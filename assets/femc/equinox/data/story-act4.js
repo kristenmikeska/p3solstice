@@ -40,7 +40,7 @@
   const MINE = ['eqx-supper-mine', 'eqx-hill1-mine', 'eqx-hill2-mine', 'eqx-hill3-mine', 'eqx-choose-house', 'eqx-choose-hyein',
     'eqx-choose-jaehyun', 'eqx-ferry-mine', 'eqx-moon-mine', 'eqx-oka-night-mine', 'eqx-choose-fathers', 'eqx-xmas-mine',
     'eqx-oka-plums-mine', 'eqx-oka-persimmon-mine', 'eqx-oka-spring-mine', 'eqx-aigis-own-door', // ranks 4-6 (Nov 16)
-    'eqx-choose-parents-runners', 'eqx-choose-parents-hoax',
+    'eqx-choose-parents-runners', 'eqx-choose-parents-hoax', 'eqx-choose-trio', 'eqx-choose-hateclub',
     'eqx-choose-haechan', 'eqx-choose-jihoon', 'eqx-oka-room-mine', 'eqx-oka-name-mine']; // + ranks 7-8
   // The names the three new Personas answer to (to be designed with Kat; change here only).
   const PERSONA = { yunjin: 'Bari', hanni: 'Âu Cơ', hyein: 'Jiknyeo' };
@@ -1530,13 +1530,14 @@
     { n: "*Stay. All of you. It's only me.*" },
     { n: "*Here, nobody goes home to an empty house. Here, nobody's ever the one nobody stopped for. Here, you can be all of them at once, child, all three of you, every one of them, for everyone, forever, and you'll never have to choose. Stay. It's only me. Open the door.*" },
     { n: "And Solar understood that this was it. That this was the question the whole year had been asking her, at every supper and every door and every bridge, and that whatever she said now in this field was what she'd said. The others felt it too; she saw it in their faces. Haechan with his hands in his pockets. Akihiko with his hand open at his side, not closing. Yunjin beside her with her shoulders down. Nobody looked at her. Nobody said anything. They were letting it be hers." },
+    // Nov 17: the parents' check is rank 6 (their ranks run 8/26 → 12/19; rank 9, "stop asking", is Act V's and gates the ending's door).
     anyRank(['hanni', 'hyein', 'minji', 'jaehyun', 'mark', 'danielle', 'haechan'], 7, 'eqx-red-anchor-R'),
     anyRank(['yunjin', 'jungwon', 'haechan', 'trio'], 7, 'eqx-red-anchor-S'),
     anyRank(['jihoon', 'cherry', 'jungwon', 'hateclub', 'trio'], 7, 'eqx-red-anchor-H'),
     anyRank(['akihiko', 'mitsuru', 'yukari', 'junpei', 'aigis', 'ken-koromaru', 'fuuka-chenle', 'shinjiro'], 7, 'eqx-red-sees'),
-    all([{ ifCount: { of: ['eqx-home-R1', 'eqx-home-R2', 'eqx-home-R3'], min: 2 } }, { ifFlag: 'eqx-red-anchor-R' }, { ifRank: { 'parents-runners': 9 } }], [{ flag: 'eqx-red-open-R' }]),
-    all([{ ifCount: { of: ['eqx-home-S1', 'eqx-home-S2', 'eqx-home-S3'], min: 2 } }, { ifFlag: 'eqx-red-anchor-S' }, { ifRank: { 'parents-strangers': 9 } }], [{ flag: 'eqx-red-open-S' }]),
-    all([{ ifCount: { of: ['eqx-home-H1', 'eqx-home-H2', 'eqx-home-H3'], min: 2 } }, { ifFlag: 'eqx-red-anchor-H' }, { ifRank: { 'parents-hoax': 9 } }], [{ flag: 'eqx-red-open-H' }]),
+    all([{ ifCount: { of: ['eqx-home-R1', 'eqx-home-R2', 'eqx-home-R3'], min: 2 } }, { ifFlag: 'eqx-red-anchor-R' }, { ifRank: { 'parents-runners': 6 } }], [{ flag: 'eqx-red-open-R' }]),
+    all([{ ifCount: { of: ['eqx-home-S1', 'eqx-home-S2', 'eqx-home-S3'], min: 2 } }, { ifFlag: 'eqx-red-anchor-S' }, { ifRank: { 'parents-strangers': 6 } }], [{ flag: 'eqx-red-open-S' }]),
+    all([{ ifCount: { of: ['eqx-home-H1', 'eqx-home-H2', 'eqx-home-H3'], min: 2 } }, { ifFlag: 'eqx-red-anchor-H' }, { ifRank: { 'parents-hoax': 6 } }], [{ flag: 'eqx-red-open-H' }]),
     all([{ ifCount: { of: DEAD, max: 0 } }, { ifCount: { of: ASKED, max: 0 } }, { ifCount: { of: MINE, min: 7 } }, { ifRank: { unknown: 8 } },
       { ifFlag: ['eqx-red-anchor-R', 'eqx-red-anchor-S', 'eqx-red-anchor-H', 'eqx-red-sees'] }], [{ flag: 'eqx-red-open-E' }]),
     { choose: [

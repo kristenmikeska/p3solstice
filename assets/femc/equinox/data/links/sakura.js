@@ -1,13 +1,13 @@
 /* Persona 3: Equinox · Miyawaki Sakura · XXI The World. Link data (femc-equinox-game.html). Format: link fields in
    assets/femc/game/core.js ("Links" header), scene lines in assets/femc/game/scene.js.
-   Written: ranks 1–3. Rank 1 (after 6/27: she came through on 6/26, story-act2 'eqx-stage'; her home is Game Panic on
+   Written: ranks 1–6. Rank 1 (after 6/27: she came through on 6/26, story-act2 'eqx-stage'; her home is Game Panic on
    Tuesday, Thursday and Saturday evenings, so 6/29 at the earliest). Rank 2 'tendencies' (after 8/17: Game Panic (she calls
    Asahi), the back streets (her prep sheet IWATODAI), the boarding house gate at supper (she calls the long table; Mrs. Oka
    has no tell), the post-office corner: the sentence gains a word, *and that's the one—*; reads eqx-table-op (the parents
    block, only before eqx-equinox) and eqx-sakura-sentence). Rank 3 'on the record' (after 9/14: Game Panic, then the closed
    arcade after ten, the toy microphone, *and that's the one who—*, her ask, the last train; branches hard on eqx-equinox
    (before: the mothers' aprons as a new tendency; after: she can't call anything since the bridge), also dead.shinjiro and
-   eqx-persimmon for the walk home). Ranks 4–10 still to write. Shape: the stub fields from
+   eqx-persimmon for the walk home). Ranks 7–10 still to write. Shape: the stub fields from
    assets/femc/equinox/data/links.js. Card art (World) still to make.
    Shared memory: the Runners epilogue (she cast Solar's Kiriko at Regionals: "what a Suzu"), the strangers epilogue (mahjong
    nights, dry: "Don't do it again. It's insulting."), and the 6/26 atrium ("I was in the middle of a sentence").
@@ -20,7 +20,35 @@
    For later ranks: the sentence so far, *and that's the one who—* (never finish it before her last ranks); the prep sheet
    (Mrs. Oka is the one person she can't get a tell off); the toy microphone (in her jacket on yes / asked / choose, back in
    the case on no); "keep giving me some tape" (the keep-her-alive hint). Speakers without a portrait: Asahi speaks only in
-   narration here. */
+   narration here.
+   Rank 4 '4: color' (after 10/7, Thu; always after the equinox, so she still can't call): Game Panic; she sits on the
+   player's side for the first time since she was fifteen (eleven days on a team, put on the mic for talking on comms) and
+   Solar calls; her voice comes back under her breath, in the third person; the back streets (new tendencies since the bridge:
+   Haechan faces out of doorways now); the boarding-house gate: the three September aprons on the kitchen hooks, ties found
+   knotted some mornings (her drawings since 9/24; guesthouse lobby instead if eqx-girls-left, sets eqx-sakura-aprons-kept);
+   she ends a sign-off for the first time, "and that's a wrap". Reads asks.sakura (yes: sleeps nine hours, forgot a player's
+   name; no: the mic locked in the case, key round her neck, sheet twice a day; else choose: the diving board),
+   eqx-asked-sakura, dead.shinjiro (his line: *Put the bowl down and went.*), eqx-sakura-tells-*, eqx-fathers-moved.
+   Rank 5 '5: the sound off' (after 11/2, Tue; the owner's monthly tournament, whatever night it falls): she casts twelve
+   middle-schoolers with Solar as co-caster (Kouta jumps; the girl in the cardigan); Mrs. Oka at the open front with a white
+   box, waiting to be asked in; Sakura calls everything but her, and nobody says come in; the box is left square on the line;
+   the prize-case step: her mother watches her streams with the sound off, and the face on the player cam is mostly her mother
+   now, lately in a white apron; Solar calls her home over the bridge. Reads eqx-culture-stage, eqx-1122, asks.sakura,
+   eqx-girls-left.
+   Rank 6 '6: tape' (after 11/25, Thu, after the tree): a dictaphone from a junk shop under the tracks; her shoebox of tapes of
+   the household (dead.aigis: a gap kept where AIGIS would stand; dead.shinjiro: an empty case labelled); Solar's tape; her own
+   tape (*and that's the one who—* then a minute of dead air, with two soft knocks on it at 0:40 that nobody made); Fuuka
+   texts her ask floor at midnight (the First Hill: a broadcast booth over an arena of open, empty coffins, her voice calling
+   a match that stops in the same place, a mic held out handle first: "say it on the record. say you'll stay"); she sees
+   Solar's face and says don't tell me yet; she gives Solar a tape, *S. — for Solar. Don't play it till you need it.*, and
+   no player ("you'll have to come and borrow mine"). Reads asks.sakura (yes: her memory going, a shelf with dust round it).
+   The sentence is still *and that's the one who—* (no new word in 4–6).
+   Rank 4 flags: eqx-sakura-called-level | -loud | -true, eqx-sakura-aprons-told | -stairs | -watched | -kept. Rank 5:
+   eqx-sakura-fill-crowd | -sheet | -look, eqx-sakura-box-left | -bins | -asked, eqx-sakura-mother-guess | -call | -sat.
+   Rank 6: eqx-sakura-tape-here | -called | -broadcast, eqx-sakura-knock-erased | -kept | -answered, eqx-floor-sakura (hook:
+   her ask floor in the Well, §8). No new tallies. Nothing reads the new ones yet.
+   For ranks 7+: the tape *for Solar* (unplayed; she has the only player); the knock tape (kept / blank / answered "Not
+   yours"); the floor is to be told "when I'm ready"; four hundred tickets for the pink mic (no: 206 so far, Asahi's). */
 (window.FEMC_GAME_LINKS ||= []).push({
   id: 'sakura', name: 'Miyawaki Sakura', short: 'Sakura', arcana: 'World', numeral: 'XXI', from: 'Runners · strangers · Hoax', kind: 'arrival',
   world: 'RSH', romance: null, arrives: '6/26', starts: '6/27', lodging: 'boarding',
@@ -357,6 +385,359 @@
         { s: 'sakura', f: 'neutral', t: "...Four in. Plus Yunjin up the hill. Chaewon's got me doing it now." },
         { n: "She went in. And on the path, half in the lamplight, she turned and held up two fingers at Solar in the gate, very straight, the way a caster signs off at the end of a long night; and behind her, at the end of the dark hall, the kitchen door stood half open on no light at all, and stayed that way, and nobody knocked." }
       ] }
+    ] },
+    { after: '10/7', title: '4: color', place: 'Paulownia Mall · Game Panic', time: 'Evening', music: 'city', scene: [
+      { bg: 'gamepanic-inside' },
+      { n: "October had come into Game Panic the way it came into everywhere on the island, through the doors, on people's coats, a cold clean smell of the bay that lasted about four seconds before the hot plastic and the fried batter from the stall next door swallowed it whole. The middle-schoolers had stopped standing in the air conditioning. They were playing again. Forty cabinets were shouting their forty songs over each other, and the room was one long scream with a beat under it, the way it always was." },
+      { n: "And no voice through it. That was what Solar still heard first, every time, before she'd got through the door. The gap where it should have been. Like a stair missing in the dark." },
+      { n: "Sakura was by the fighting cabinet, behind the stools, leaning on the next machine with her arms folded and her chin up, where she always was. Two boys were hammering. One of them jumped, and jumped again, and was punished for it so hard the cabinet rocked on its feet, and Sakura watched every frame of it with her whole face, and her mouth stayed shut." },
+      { s: 'sakura', f: 'neutral', t: "...Don't. I know what you're going to say. I've been counting. Every day since the bridge. Every one of them, I haven't said anything about anything to anyone that wasn't *pass the soy sauce*." },
+      { s: 'sakura', f: 'neutral', t: "I open my mouth and I can see the whole call. I can see it, Solar, like subtitles. And then it just doesn't come out. It's like trying to whistle with a dry mouth." },
+      { ifChoice: { 'asks.sakura': 'yes' }, then: [
+        { n: "The pink toy microphone stuck up out of the inside pocket of her jacket, where it had been since September. She touched it sometimes without looking, between rounds, the way you'd touch a phone in your pocket to be sure of it." },
+        { ifFlag: 'eqx-asked-sakura', then: [
+          { s: 'sakura', f: 'happy', t: "I play it back. In my head. *I want you here.* It's the only call I've got right now. It's a good one. Terrible broadcasting. Good call." }
+        ] },
+        { s: 'sakura', f: 'neutral', t: "And I sleep. That's the funny part. I can't call a jump, and I sleep like the dead. Nine hours. Kazu has to shake me for rehearsal. I stopped doing the sheet at night. I don't need to. It's on the record." },
+        { s: 'sakura', f: 'neutral', t: "...Thursday I forgot a name." },
+        { n: "She said it to the cabinet. Lightly. A boy in the corner of her eye had just landed a combo and she watched it land." },
+        { s: 'sakura', f: 'neutral', t: "A player. From Regionals. I cast him for three days. I could tell you his main, his mouse, the brand of energy drink he hid under the desk. I sat on the futon and I couldn't get his name. It's never happened. In my life. In any of them." },
+        { s: 'sakura', f: 'happy', t: "I laughed. Isn't that funny? I laughed for ages. Kazu thought I was having a breakdown." },
+        { n: "Solar laughed with her, because she was laughing, and something under her ribs went quiet and careful, the way you go quiet in a house at night when you hear a stair take weight." }
+      ], else: [
+        { ifChoice: { 'asks.sakura': 'no' }, then: [
+          { n: "The pink toy microphone was in the prize case behind her. Solar could see it from the door, on its little stand, four hundred tickets, where Sakura had locked it back in on the night in September. The key was on a string round Sakura's neck now, under her shirt. She'd taken to touching it." },
+          { s: 'sakura', f: 'neutral', t: "I do the sheet twice now. Everybody, every day. Morning and night. If I'm going back to the booth, I'm going back with tape on everybody. Nobody's going to be dead air." },
+          { s: 'sakura', f: 'neutral', t: "...I don't sleep much. That's all right. Casters don't sleep. We sleep on the plane." }
+        ], else: [
+          { n: "The pink toy microphone stuck up out of her jacket pocket, the way it had all the way home in September, ridiculous, and she'd stopped caring who saw it. Solar had once watched her press the button on the train, by accident, and her own breath come out of the little speaker with an echo on it, and the whole carriage turn round." },
+          { s: 'sakura', f: 'neutral', t: "I try. At night. I hold it and I go, *and that's the one who*, and then I stand there with it. Like a kid on a diving board. I've been on that diving board every night for three weeks." },
+          { s: 'sakura', f: 'neutral', t: "It's my sentence. You said. So I keep thinking I should be able to just— end it. Anywhere. Put a full stop on it. *And that's the one who. Full stop.* I can't even do that. It won't take the full stop." }
+        ] }
+      ] },
+      { ifFlag: 'dead.shinjiro', then: [
+        { s: 'sakura', f: 'sad', t: "I wrote one for him. After. For Shinjiro-san. I said I never wrote him a tendency. I wrote it on the back, on a page on its own. *Put the bowl down and went.*" },
+        { s: 'sakura', f: 'sad', t: "...It's not a tendency anymore. It's a thing he did. You can't have a tendency when you can't do it again. I didn't know that. I'm a caster. I thought everything was a tendency." }
+      ] },
+      { n: "The boys gave up the cabinet. Sakura looked at the two empty stools. Then she did something Solar had never seen her do in four months. She unfolded her arms, and walked round the end of the machine, and sat down on the left-hand stool, in front of the screen, with her hands on the stick and the buttons." },
+      { s: 'sakura', f: 'neutral', t: "...I was a player. Did you know that? For eleven days. When I was fifteen. A little team, in somebody's bedroom, with a fan going." },
+      { s: 'sakura', f: 'neutral', t: "They put me on the mic because I talked too much on comms. I called every fight while we were in it. *He's low, she's rotating, he's going to jump.* They said, Sakura, you're not playing the game, you're watching it. Go and watch it somewhere you can be useful." },
+      { s: 'sakura', f: 'neutral', t: "So I did. I never sat on this side again. Not once. In any of them." },
+      { n: "She put a coin in. The cabinet sang. She looked at Solar over her shoulder, very level." },
+      { s: 'sakura', f: 'serious', t: "You call it." },
+      { s: 'solar', f: 'neutral', t: "Me?" },
+      { s: 'sakura', f: 'serious', t: "You've watched me do it for four months. You know how. If I can't say it, I'll sit here and listen to somebody else say it, and maybe it'll come back in through my ears. That's the theory. I don't have a better one." },
+      { choose: [
+        { t: "(Call it like she does. Low, level, quick.)", notes: 3, flag: 'eqx-sakura-called-level', then: [
+          { n: "Solar folded her arms and lifted her chin and called it, low and level, the way she'd heard it from the doorway a hundred times. *Sakura, on the left side, playing a character she chose in two seconds without looking. Classic. Facing the computer on the third setting, which doesn't know who she is. And she's—*" },
+          { n: "She didn't know the word for what Sakura was doing. Sakura, without taking her eyes off the screen, supplied it." },
+          { s: 'sakura', f: 'neutral', t: "Spacing. She's spacing. You say *spacing*." }
+        ] },
+        { t: "(Call it like the loudest dad at a junior football match.)", notes: 3, flag: 'eqx-sakura-called-loud', then: [
+          { n: "Solar called it like the loudest dad at a junior football match. *GO ON. GO ON, SAKURA. THAT'S IT, THAT'S MY GIRL. HIT HIM. HIT HIM IN THE—* Three boys at the next cabinet turned round. A girl at the crane machine put her hand over her mouth." },
+          { s: 'sakura', f: 'flustered', t: "Oh my God. Oh my God, stop. That's not— *nobody* calls like that. That's a crime. You're hurting the sport." },
+          { n: "She was laughing. On the stool, with her hands still going on the stick, she was laughing, silently at first and then not, and her character got hit across the screen twice because of it, and she didn't care." }
+        ] },
+        { t: "(Only say what's true. Slowly. One thing at a time.)", notes: 3, flag: 'eqx-sakura-called-true', then: [
+          { n: "Solar didn't try to be her. She said what she saw, slowly, one thing at a time, with gaps, like somebody reading a menu in a language they half knew. *She's waiting. She's still waiting. He jumped. She saw it. She's sitting up straighter. She likes this.*" },
+          { n: "Sakura's shoulders had gone up a little at *she likes this*. She didn't turn round." },
+          { s: 'sakura', f: 'neutral', t: "...That's not commentary. That's just watching somebody out loud." },
+          { s: 'sakura', f: 'neutral', t: "Keep going." }
+        ] }
+      ] },
+      { n: "She won the first round easily. On the second she was a beat slow, testing, and Solar called it badly, and on a jump she called *he's jumping* about half a second after he'd landed, and Sakura said, without meaning to, without seeming to hear herself, *late, you're late, you call it on the crouch, not the air*." },
+      { n: "And then, under her breath, very low, on the next exchange, so quietly that Solar only heard it because she was standing right behind her:" },
+      { s: 'sakura', f: 'neutral', t: "...And Miyawaki sees it. She sees the crouch. She's been waiting for that crouch since round one, and there it is, and that's a punish." },
+      { n: "Solar stopped calling. She stood behind the stool with her arms folded and listened." },
+      { n: "Sakura called the whole third round. In the third person. Under her breath, in Japanese and then English and then Korean when the round got close, never louder than somebody talking to themselves on a train, her hands going on the stick, every frame, every read, every mistake, her own included. *She's greedy there. She knows it. She doesn't care.* When it was over she sat very still on the stool with her hands on the controls and the cabinet playing its little fanfare at her, and didn't turn round." },
+      { s: 'sakura', f: 'neutral', t: "...Don't say anything. If you say anything it'll go." },
+      { n: "Solar didn't say anything. After a while Sakura got up and put the stool back exactly where it had been, square to the cabinet, and folded her arms again, and leaned on the next machine, and was a caster, and her mouth was a little open, as if she were holding something in it very carefully, like water." },
+
+      { place: 'Port Island · Back Streets', time: 'Evening', bg: 'portisland-back-streets', music: 'mystery' },
+      { n: "They walked. The back street behind the mall was dark already at seven, the shutters down along it and the bars lit, a man hosing the pavement in front of one of them the way someone always was, and the water lay on the stones and didn't steam now. It smoked a little, cold, under the lamps." },
+      { n: "Sakura took the sheet out of her back pocket. It was a different sheet. The old one had worn through at the folds; she'd copied it onto a new one in September, and the new one had two pages stapled at the corner now, and the second page was tighter-written than the first." },
+      { ifFlag: 'eqx-sakura-tells-mitsuru', then: [
+        { s: 'sakura', f: 'neutral', t: "Mitsuru-san pins a copy up now. On the board. Every Sunday. She reads it standing up with her coffee and doesn't say anything, and then she moves somebody's room or changes a shift. I've never had a better audience." }
+      ], else: [
+        { ifFlag: 'eqx-sakura-tells-stop', then: [
+          { s: 'sakura', f: 'neutral', t: "You told me to stop. In August. I did, for a night. I sat at the table and ate like a person, and Kazu cried, and it was lovely. And then I started again the next day. You knew I would. Don't look like that." }
+        ], else: [
+          { s: 'sakura', f: 'neutral', t: "Your weekly report. It's late. I'm sorry. I couldn't talk, so I couldn't read it to you, and I don't trust it to be read silently. Things get missed when they're read silently." }
+        ] }
+      ] },
+      { n: "She ran her finger down the second page without unfolding it all the way, the way you'd show someone a card without letting them hold it." },
+      { s: 'sakura', f: 'neutral', t: "New tendencies. Since the bridge. Everybody's got new ones. Mitsuru-san counts the people at breakfast and then counts them again. Junpei-san has stopped telling jokes before bad things; now he tells them after. Haechan-ssi stands in doorways still, but now he faces out." },
+      { s: 'sakura', f: 'neutral', t: "That one I like. He used to face in. To see who was in the room. Now he faces out. To see who's coming." },
+      { ifFlag: 'eqx-fathers-moved', then: [], else: [
+        { s: 'sakura', f: 'neutral', t: "Your fathers. Your Runners dad sleeps in his clothes. Your Appa sits on the seventh stair. Mr. Kim does timetables at the table with his back to the garden. They all sit with their backs to the garden, all three, now. I don't think they know they do it." }
+      ] },
+      { n: "Then she was quiet a moment. Her thumb rested on one line near the bottom of the page, and Solar saw her decide whether to show it." },
+
+      { ifFlag: 'eqx-girls-left', then: [
+        { place: 'Kirijo Guesthouse', time: 'Evening', bg: 'kirijo-guesthouse-lobby', music: 'tender' },
+        { n: "At the guesthouse she stopped at the foot of the stairs, under the lamp, in the lobby that smelled of other people's shampoo and the radiator, and she didn't show it. She folded the sheet back up along its creases and put it away." },
+        { s: 'sakura', f: 'neutral', t: "It's about the house. The old one. It doesn't matter now. We're out." },
+        { s: 'sakura', f: 'neutral', t: "...I'm keeping it on the sheet anyway. Everything stays on the sheet. That's the rule." },
+        { flag: 'eqx-sakura-aprons-kept' }
+      ], else: [
+        { place: 'Iwatodai · River Street', time: 'Evening', bg: 'eqx-oka-gate', music: 'eerie' },
+        // BG: eqx-oka-kitchen-window — the lit kitchen window of an old Japanese boarding house seen from its garden gate on an autumn night, three white aprons hanging on hooks beside the window frame, a persimmon tree heavy with orange fruit over the wall.
+        { n: "She showed it at the gate. She had to; you couldn't see it without being there. They stood at the gatepost in the cold, Sakura with her shoulder to the wood the way she stood at the back of a booth, and looked past the dark garden and the persimmon tree, heavy and orange now, to the kitchen window." },
+        { n: "It was lit. It was always lit. Beside it, on three brass hooks screwed into the frame on the inside, where you could see them through the glass from the gate, hung three white aprons. The ones from September. The ones off her hooks, that the mothers had worn to serve at the long table every night for two weeks before the bridge." },
+        { s: 'sakura', f: 'neutral', t: "They hang there every night. She washes them every morning. I hear the machine. And every night they're back on the hooks." },
+        { s: 'sakura', f: 'serious', t: "And every morning they're hanging differently. The ties. I've drawn them. Look." },
+        { n: "She showed the line on the sheet, finally. Not a sentence. A row of tiny drawings in pencil, three little aprons a day, one row per day, back to the twenty-fourth of September. Ties hanging loose. Ties hanging loose. Then, one morning, the left one's ties knotted. Then two. Then three, knotted at the back, the way you'd tie them if you'd had them on." },
+        { s: 'sakura', f: 'serious', t: "Aprons don't have tendencies. I know that. I'm a caster, I just say what I see. I see three aprons that somebody's tying at night, and untying before the machine, except some mornings they forget." },
+        { s: 'sakura', f: 'neutral', t: "...Or I'm going mad. That's a possibility. I put it on the sheet too. *Sakura: possibly going mad.* I'm very thorough." },
+        { choose: [
+          { t: "Tell Mitsuru. Tonight. Not tomorrow.", notes: 3, flag: 'eqx-sakura-aprons-told', then: [
+            { s: 'sakura', f: 'neutral', t: "Tonight. Not tomorrow. You remembered I said tomorrow." },
+            { n: "She took out her phone and did it right there, at the gatepost, with her thumbs, the drawings photographed under the gate lamp and sent before she could change her mind. They both watched the little word come up. *Read.* Then nothing, for a long time. Then one line." },
+            { phone: [
+              { from: 'mitsuru', t: "Received. Keep the light on in your room. Come to the dorm for supper tomorrow, all four of you. I'll send a car." }
+            ], contact: 'mitsuru' },
+            { s: 'sakura', f: 'neutral', t: "...She didn't say I was mad. Everybody always says I'm reading too much into it. She didn't say it." }
+          ] },
+          { t: "Stop watching the kitchen, Sakura. Watch the stairs.", notes: 3, flag: 'eqx-sakura-aprons-stairs', then: [
+            { s: 'sakura', f: 'neutral', t: "...The stairs." },
+            { s: 'sakura', f: 'serious', t: "Because the kitchen isn't what comes up to us. Because the stairs are what's between. Okay. Okay. That's a better read than mine. That's a much better read." },
+            { n: "She turned the sheet over and wrote on the back, under IWATODAI, a new heading: STAIRS. And drew a little line under it, twice, and left it empty, waiting." }
+          ] },
+          { t: "(Watch the window with her until the kitchen light goes off.)", notes: 2, flag: 'eqx-sakura-aprons-watched', then: [
+            { n: "They watched. Half an hour, in the cold, at the gatepost, with Sakura's breath going up white beside her and the river making its small noises down the street. The kitchen light didn't go off. Nothing moved in it. The three aprons hung on their hooks, white, still, ties loose." },
+            { n: "And then, at the end of the half hour, without either of them seeing a hand, one of them was turned round on its hook. Facing the room." },
+            { s: 'sakura', f: 'neutral', t: "...Okay. We're going. That's enough. I've got it. I've got it on the sheet. We're going." }
+          ] }
+        ] }
+      ] },
+      { n: "At the end she stopped, the way she always stopped, with her hand up on the frame or the post, and drew the breath. Solar knew it now. She waited for it." },
+      { s: 'sakura', f: 'neutral', t: "Thanks for calling it. You were terrible. And that's—" },
+      { n: "Dead air. But only for a second. Solar watched her stand in it, on purpose this time, with her eyes open, and step out the other side." },
+      { s: 'sakura', f: 'happy', t: "...And that's a wrap." },
+      { n: "She said it fast, the way you'd jump a gap in a pavement before you could look down, and then stood there looking astonished at herself, as if she'd found a coin in her own mouth. It wasn't the sentence. They both knew it wasn't the sentence. It was the first time since June she'd got to the end of anything she'd started saying, and she went in with her chin up, and the door shut behind her, and Solar stood outside for a while longer in the cold and listened to the quiet where the voice had been, and found she didn't mind it as much as she had." }
+    ] },
+    { after: '11/2', title: '5: the sound off', place: 'Paulownia Mall · Game Panic', time: 'Evening', music: 'joy', scene: [
+      { bg: 'gamepanic-inside' },
+      // BG: gamepanic-tournament — a small arcade on a tournament night, a fighting cabinet pulled out from the wall with two stools in front of it and a crowd of middle-schoolers and parents packed behind on folding chairs, a hand-lettered bracket taped to a pillar, a karaoke microphone on a long cable.
+      { n: "The owner of Game Panic held a tournament once a month, on a night he picked by some system known only to himself, and had done for eleven years, and in eleven years nobody but the owner had ever called it, from a stool, with a karaoke microphone from his brother's bar on a cable that reached exactly as far as the change machine and no further, and nobody had ever listened." },
+      { n: "This month he'd asked Sakura." },
+      { n: "He'd asked her twice, she told Solar, and she'd said no twice, and then he'd asked her a third time with a box of chocolate from the department store and his hat in his hand, actually in his hand, and she'd said she'd do it if she could bring a co-caster. So that was how Solar came to be standing at the end of a row of folding chairs at six o'clock on a cold night in November, beside the change machine, with a second karaoke microphone in her hand that smelled of somebody else's beer and somebody else's ballads, in front of fifty-odd people." },
+      { n: "Mostly middle-schoolers. Their parents, in coats, holding their bags and their drinks, bored and proud. Asahi behind his pillar. The two boys from June, the jumper and the other one, in the front row with their bracket numbers on stickers on their chests, swinging their legs." },
+      { n: "There was a sheet, of course. Twelve players, twelve tendencies, in the tiny slanted hand. *Kouta: jumps. Will always jump. Has jumped since June. Love him.* Sakura had made a copy for Solar and highlighted the important bits in pink." },
+      { s: 'sakura', f: 'neutral', t: "If I go quiet, you talk. Anything. The weather. Read the sheet. Read the menu from the batter stall. Dead air is the only sin. Everything else they forgive." },
+      { ifEvent: 'eqx-culture-stage', then: [
+        { s: 'sakura', f: 'neutral', t: "I danced in front of three hundred people in a gym last week and didn't say one word and it was the easiest thing I've ever done. This is fifty kids and a change machine. I'm going to be sick." }
+      ] },
+      { ifChoice: { 'asks.sakura': 'no' }, then: [
+        { n: "She'd slept, for once; Solar could tell. Kazuha had put her to bed at nine the night before by sitting on her. She looked at the cable in her hands as if it were the lead of a large dog she wasn't sure of." }
+      ], else: [
+        { n: "The toy microphone was in her jacket pocket. The real one was in her hand. She kept looking from one to the other as if she were trying to work out which one was the joke." }
+      ] },
+      { n: "The owner tapped his own mic, which squealed, and said *ladies and gentlemen*, and the parents laughed, and he handed it over." },
+      { n: "Sakura stood up in front of fifty people with a karaoke microphone in her hand and her chin up and opened her mouth." },
+      { n: "Nothing came out." },
+      { n: "Solar saw it happen from the end of the row: saw her take the breath, and hold it, and saw the call right there behind her teeth the way it had been for weeks, the subtitles, and saw it not come. One second. Two. A parent coughed. One of the boys in the front row looked round at his friend." },
+      { choose: [
+        { t: "(Fill it. Ladies and gentlemen, the crowd is on its feet. The crowd is two kids and a change machine.)", notes: 3, flag: 'eqx-sakura-fill-crowd', then: [
+          { n: "Solar lifted the beer-smelling microphone and said it. *Ladies and gentlemen. The crowd is on its feet.* Nobody was on their feet. *The crowd is two kids and a change machine.* The front row laughed. A mother laughed. And Sakura, beside her, without seeming to decide it, lifted her own mic and said, low and level and perfectly audible:" },
+          { s: 'sakura', f: 'neutral', t: "The change machine's been here eleven years. It's seen things. Respect the machine." }
+        ] },
+        { t: "(Read the first line of the sheet, very seriously. Kouta: jumps.)", notes: 3, flag: 'eqx-sakura-fill-sheet', then: [
+          { n: "Solar looked down at the pink highlighter and read it into the microphone in her most serious voice, the one for funerals. *Kouta. Jumps. Will always jump. Has jumped since June.*" },
+          { n: "The boy in the front row with *1* on his chest went red to his ears and put his face in his hands, and the whole room laughed, and Sakura said into her own mic, before the laugh had finished:" },
+          { s: 'sakura', f: 'happy', t: "...Love him. It says love him. Read the whole line, you coward." }
+        ] },
+        { t: "(Don't say a word. Turn round and look at her.)", notes: 2, flag: 'eqx-sakura-fill-look', then: [
+          { n: "Solar didn't say anything. She turned round, in front of everybody, and looked at Sakura. Just looked. The way she'd looked at her across a fountain in June. *Not finishing it is still a choice.*" },
+          { n: "Sakura looked back. And then she breathed out, through her nose, a tiny laugh with no sound in it, and lifted the mic." },
+          { s: 'sakura', f: 'neutral', t: "...Sorry. Technical difficulties. The caster was admiring the venue." }
+        ] }
+      ] },
+      { n: "And then she was calling." },
+      { n: "Not the way she'd called in June. Not yet. A little quieter, a little slower, and every so often a gap where she reached for a word and it wasn't on the shelf and Solar put one there, *spacing*, *punish*, *the crouch*, and Sakura took it without looking and went on. But calling. Twelve players. Eleven matches. Kouta jumped in every single one of them and lost in the semi-final to a girl of twelve in a cardigan who never jumped once and whom Sakura described, on the record, to fifty people and a change machine, as *the most frightening person in this building*, which the girl wrote down." },
+      { n: "Half the room was standing by the final. The parents had put their drinks down. Asahi had come out from behind his pillar." },
+
+      { place: 'Paulownia Mall · Game Panic', time: 'Evening', bg: 'gamepanic-inside', music: 'eerie', soft: true },
+      { n: "It was in the last round of the final that Solar saw her." },
+      { n: "In the doorway. The arcade's wide open front onto the mall, with no door to it at all, only the shutter rolled up out of sight: and at the very edge of it, on the line where the mall's tiles stopped and the arcade's worn black floor began, a small woman in a gray coat and gray wool gloves, holding a white box tied with string in both hands in front of her, the way you'd hold a gift you'd been told to bring." },
+      { n: "She wasn't coming in. She was standing at the line. Smiling at the room, at the children, at the bright screens, with her head a little on one side, the way you'd stand at the door of a house you'd been invited to and wait for the host to see you and say *oh, come in, come in*." },
+      { ifEvent: 'eqx-1122', then: [
+        { n: "It was the first Solar had seen of her since the tree. She looked exactly the same. That was the thing. Everybody in the household looked a year older since the tree, and she looked exactly the same." }
+      ], else: [
+        { n: "She'd been at every funeral this year. She'd been at the bridge at dawn. She'd cried at the gate when the fathers went. She looked, in the doorway of the arcade, like a woman who'd come out to see something nice for once." }
+      ] },
+      { n: "Sakura had seen her. Solar knew it by the call. It didn't stop; Sakura was a professional. But for one sentence it went flat, perfectly flat, the voice of somebody reading an autocue over a thing happening in the corner of the studio that the cameras mustn't catch." },
+      { n: "A caster says what she sees. Everything. That was the job. *Ladies and gentlemen, a late arrival in the doorway.* *Ladies and gentlemen, we've got a guest.* Solar watched it come up in her, the reflex, the welcome, the name, all of it right there behind her teeth with the rest of the subtitles." },
+      { n: "And watched her not say it." },
+      { n: "Sakura called the final. Every frame of it. The cardigan girl's patience. The other boy's panic. The last read, the last punish, *and that's*, and a breath, and *the match*, and the room came apart, the kids screaming, the parents clapping, the girl in the cardigan very calmly shaking the losing boy's hand. Sakura named every player in the room on the record. She thanked the owner, and the owner's brother for the microphones, and the change machine. She didn't once look at the doorway. And nobody, in all that noise, said *come in*." },
+      { n: "When Solar looked again, the doorway was empty. On the tiles, exactly on the line where the mall stopped and the arcade began, sat the white box tied with string. Neat. Square to the line. Not one inch over it." },
+      // CG: eqx-not-on-the-record — a small arcade on a tournament night, children cheering around a fighting cabinet, a young woman with a karaoke microphone in the foreground calling the match with her eyes fixed away from the open entrance, where a white box tied with string sits alone on the floor exactly at the threshold.
+      { choose: [
+        { t: "(Leave it where it is. Don't touch it.)", notes: 2, flag: 'eqx-sakura-box-left', then: [
+          { n: "Solar left it. The cleaners would find it, or someone would step over it, or someone would pick it up and take it home and open it at their kitchen table. She looked at it for a long time from the change machine and then made herself stop looking at it." }
+        ] },
+        { t: "(Take it out to the bins behind the mall. Unopened.)", notes: 3, flag: 'eqx-sakura-box-bins', then: [
+          { n: "Solar picked it up. It was warm through the cardboard, the way they were always warm. She carried it out through the mall and down the service corridor and out into the cold behind the loading bays and put it in the bottom of the big gray bin under the bags, unopened, string and all, and shut the lid, and stood with her hand flat on the lid for a while, the way Chaewon stood with her hand on a gate." }
+        ] },
+        { t: "(Ask Sakura what she sees.)", notes: 3, flag: 'eqx-sakura-box-asked', then: [
+          { s: 'sakura', f: 'neutral', t: "I see a box she didn't get to hand to anybody. I see a woman who's never once in her life gone through a door without being asked, standing at a door with no door in it." },
+          { s: 'sakura', f: 'serious', t: "...And I see me not saying her name. On purpose. On the record. In front of fifty people. First time I ever didn't say what I saw." },
+          { s: 'sakura', f: 'neutral', t: "Bins. Put it in the bins. Don't open it. I'll come with you." },
+          { n: "They put it in the bins together, behind the loading bays, at the bottom, under the bags, string and all. It was warm through the cardboard." }
+        ] }
+      ] },
+
+      { place: 'Paulownia Mall · Game Panic', time: 'Night', bg: 'gamepanic-inside', music: 'tender', soft: true },
+      { n: "Afterward, when the folding chairs had gone and the owner had gone home with his chocolate and his brother's microphones, they sat on the step of the prize case in the dark arcade with the attract screens playing their eight seconds to nobody. Sakura had a can of hot milk tea from the machine and held it without drinking it." },
+      { s: 'sakura', f: 'neutral', t: "My mother watches every stream with the sound off. In the booth life. Every one. She puts it on the kitchen TV and does the dishes and doesn't turn the sound up. I asked her once. She said she just likes to look at my face." },
+      { s: 'sakura', f: 'neutral', t: "In Songdo she has the radio on in the kitchen all day and never listens to it. In the Hanlim one the TV's on in the front room for company. In all three, there's a kitchen, and a screen, and my mother with her back to it." },
+      { s: 'sakura', f: 'neutral', t: "...I've been trying to see it. The player cam. The face on the monitor, when I said *and that's the one who*. For months. It was everybody. You, Yunjin, my mother." },
+      { s: 'sakura', f: 'sad', t: "Since September it's mostly her. My mother. In her kitchen. With her back to me." },
+      { s: 'sakura', f: 'sad', t: "And in the last week she's had an apron on. A white one. And I don't know if that's mine or if it's something the town put in, the way it puts things in. I can't tell anymore which tendencies are mine." },
+      { choose: [
+        { t: "Maybe the sentence is about her.", notes: 2, flag: 'eqx-sakura-mother-guess', then: [
+          { s: 'sakura', f: 'neutral', t: "Maybe. Maybe it was. *And that's the one who*— gave me the voice. Taught me to talk. Doesn't listen. Watches anyway." },
+          { s: 'sakura', f: 'sad', t: "...None of those are it. I'd know it if I heard it. I'd know it like a song. None of those are it." }
+        ] },
+        { t: "Call her. Your mother. The phones go out.", notes: 2, flag: 'eqx-sakura-mother-call', then: [
+          { s: 'sakura', f: 'neutral', t: "They go out and they come back read. You know that. I've sent four. *Read.* *Read.* *Read.* *Read.* No reply." },
+          { s: 'sakura', f: 'neutral', t: "...She's reading them, though. That's something. She's got her back to the screen and she's reading them anyway." }
+        ] },
+        { t: "(Don't guess. Sit with her until she drinks the tea.)", notes: 3, flag: 'eqx-sakura-mother-sat', then: [
+          { n: "Solar didn't guess. She sat on the step with her shoulder against Sakura's and the attract screens going round them, and after a while Sakura opened the can, and drank, and made a face because it had gone lukewarm, and drank the rest of it anyway." },
+          { s: 'sakura', f: 'neutral', t: "...You never guess. Everybody guesses. Yunjin guesses three things a minute. You just sit there till the tea's cold. It's your worst tendency." },
+          { s: 'sakura', f: 'neutral', t: "It's my favourite one." }
+        ] }
+      ] },
+      { ifChoice: { 'asks.sakura': 'no' }, then: [
+        { n: "The prize case was behind them. Solar could feel it at her back. Sakura reached up without turning round and laid her palm on the glass over the pink microphone on its stand, flat, the way you'd lay your hand on a window over a sleeping child, and left it there." },
+        { s: 'sakura', f: 'neutral', t: "I'll win it, you know. Four hundred tickets. Before I go. I've got two hundred and six. Asahi's been giving me his. He thinks I don't know." }
+      ], else: [
+        { n: "She took the toy microphone out of her jacket pocket and turned it over in her hands. Pressed the button. *Test.* Her voice came out of the little speaker, tinny, echoing, a fraction behind itself, *test, test, test*, from the bottom of a well." },
+        { s: 'sakura', f: 'neutral', t: "Fifty people tonight and I said everything except one thing. And the one thing I didn't say is the only thing I'm sure I got right." }
+      ] },
+      { n: "They walked home. Down off the island, over the bridge with the wind coming hard up the river and the lamps all lit along it. Halfway over Sakura stopped, and folded her arms, and lifted her chin, and looked at Solar." },
+      { s: 'sakura', f: 'neutral', t: "Call me home." },
+      { s: 'solar', f: 'neutral', t: "What?" },
+      { s: 'sakura', f: 'neutral', t: "Call it. Me. Walking home. I called fifty people tonight. I want to be called. Once. I want to hear what it sounds like from the other side." },
+      { n: "So Solar called her home. Across the rest of the bridge and down through the quiet streets of Iwatodai, low and level, the way she'd learned in October. *Miyawaki, crossing the bridge. Doesn't look at the water. Has never once looked at the water since September. Her left hand's in her pocket on the toy microphone. She thinks nobody knows. Everybody knows.* Sakura walked a step ahead with her chin up and her arms folded and her mouth pressed shut, and at *everybody knows* her shoulders went, once, and Solar knew she was laughing." },
+      { ifFlag: 'eqx-girls-left', then: [
+        { n: "*And she's at the guesthouse. And she's at the door. She's going in. She doesn't want to.* The glass door opened on its own, and the lobby light fell out across them, warm. *She's going in anyway. That's a tendency.*" }
+      ], else: [
+        { n: "*And she's at the gate. And she's at the gate. She's stopped.* Sakura had stopped, at the gatepost, the way she always did, and looked at the house. The kitchen was lit. On the hooks beside the window, three white aprons, ties loose. *She's going in. She doesn't want to.* Sakura's hand came up, slowly, to the latch. *She's going in anyway.*" }
+      ] },
+      { n: "On the step, Sakura turned round and looked at her. In the light, with her arms still folded, her face doing nothing at all, very professionally." },
+      { s: 'sakura', f: 'neutral', t: "...That was a terrible call. You missed the whole left side." },
+      { s: 'sakura', f: 'neutral', t: "Do it again on Thursday." }
+    ] },
+    { after: '11/25', title: '6: tape', place: 'Paulownia Mall · Game Panic', time: 'Evening', music: 'tender', scene: [
+      { bg: 'gamepanic-inside' },
+      { n: "Sakura had bought a dictaphone." },
+      { n: "A real one, an old one, from a junk shop under the tracks by the station that sold radios that didn't work and clocks that did: silver, palm-sized, scratched, with a little window in the front where you could watch the tiny cassette turn, and a red light that came on when it was listening. It had cost her more than the four hundred tickets would have. She'd bought a box of blank tapes to go with it, the small kind, twenty in a box, and a pen for the labels." },
+      { n: "She was sitting on the step of the prize case when Solar came in, in her coat, with the box on her knees and the dictaphone in her hand, and on the step beside her, a shoebox, and in the shoebox, in rows, standing on their edges like cards in a file, the tapes she'd done." },
+      { s: 'sakura', f: 'neutral', t: "Don't laugh. Sit down. I need you on tape. Everybody's on tape. You're the only one I haven't done, because you're the only one I wanted to do properly." },
+      { n: "Solar sat. She read the labels in the shoebox upside down, in the tiny slanted hand. KAZUHA. EUNCHAE. CHAEWON. YUNJIN. HANNI. HYEIN. JUNPEI, with *(took four tries, kept all four)* in brackets. MITSURU. HAECHAN. JUNGWON. CHERRY. ASAHI, with nothing under it, and Sakura said he'd held the dictaphone for two minutes without saying anything and then said *okay* and given it back, and that it was the best tape she had." },
+      { ifFlag: 'dead.aigis', then: [
+        { n: "There was a gap in the row. One tape-width of nothing, between HYEIN and JUNPEI. A label on the shoebox's side, beside the gap, where a tape would have stood. AIGIS." },
+        { s: 'sakura', f: 'sad', t: "I didn't have her. I had her on the sheet. *Answers before you've finished asking.* I've got that. I don't have her voice on anything. Nobody does. Minji-san looked. She filmed everybody all year and she never once got Aigis-san to say anything to the camera. She'd always just look at it." },
+        { s: 'sakura', f: 'sad', t: "...So I keep the gap. I'm not closing it up. If you close it up, it looks like there was never anybody there." }
+      ], else: [
+        { n: "AIGIS was there, between HYEIN and JUNPEI. Sakura said she'd said her name and then the exact time to the second and then *I am here*, and then had asked to hear it back, and had listened to it three times with her head on one side." }
+      ] },
+      { ifFlag: 'dead.shinjiro', then: [
+        { n: "At the end of the row, on its own, a tape with a label and no tape inside the case. SHINJIRO. The case was empty. She'd written the label anyway." }
+      ] },
+      { s: 'sakura', f: 'neutral', t: "After the tree. I was lying on the futon at four in the morning and I thought, I don't have anybody's voice. I remember everything everybody's ever said to me. In my head. And my head's the only place it is." },
+      { ifChoice: { 'asks.sakura': 'yes' }, then: [
+        { s: 'sakura', f: 'sad', t: "...And I don't trust my head anymore. That's the real reason. It's not just the one name now. I forgot what Kazu's grandmother's saying was, the one about the weather. She's said it fifty times. I asked her and she looked at me like I'd hit her." },
+        { s: 'sakura', f: 'neutral', t: "I'm sleeping so well. I'm sleeping like a baby. And I wake up every morning and something's gone, and I don't know what, I only know there's a space where it was. Like a shelf with dust round where a thing stood." },
+        { s: 'sakura', f: 'neutral', t: "So. Tape. Tape doesn't sleep." }
+      ], else: [
+        { ifChoice: { 'asks.sakura': 'no' }, then: [
+          { s: 'sakura', f: 'neutral', t: "For when I'm home. If I'm going back to the booth, I'm going back with everybody in my pocket. On days when I'm talking to nine thousand people and nobody's in the room, I'll put one in. Asahi saying *okay*. That'll do me for a whole tournament." }
+        ], else: [
+          { s: 'sakura', f: 'neutral', t: "And it's mine. That's the thing about tape. It's on the record, but I decide when it's played. Nobody hears it unless I press the button. That's the closest I've got to an ending I get to choose." }
+        ] }
+      ] },
+      { n: "She held up the dictaphone. Pressed the little switch. The red light came on, and the tiny cassette began to turn in its window, and she held it out between them in the space where a microphone goes, handle first." },
+      { s: 'sakura', f: 'neutral', t: "Rolling. Say whatever you want. Say your name. Say something true. I'll know if it's not." },
+      { choose: [
+        { t: "This is Solar. I was here.", notes: 3, flag: 'eqx-sakura-tape-here', then: [
+          { n: "She said it into the little silver grille. *This is Solar. I was here.* The red light took it. The cassette turned. Sakura didn't stop the tape straight away. She let it run on a few seconds, into the arcade noise, as if the words needed somewhere to land." },
+          { s: 'sakura', f: 'neutral', t: "...Was. You said *was*. Everybody else said *is*. I'm going to think about that all night." }
+        ] },
+        { t: "(Don't say anything about yourself. Call Sakura, sitting there, holding it.)", notes: 3, flag: 'eqx-sakura-tape-called', then: [
+          { n: "Solar called her. Into her own tape. Low and level. *Miyawaki, on the prize-case step, in her coat, at twenty past six. She's holding the tape out like it's the final. She's pretending this is a normal thing to do on a school night. Her hands are cold. She's very good at this. She's the best there is.*" },
+          { n: "Sakura's face didn't do anything. Very professionally. But her thumb, on the side of the dictaphone, moved to the stop switch and didn't press it, and didn't press it, and the tape ran on." },
+          { s: 'sakura', f: 'flustered', t: "...That's not your tape. That's my tape. You've put me on your tape. That's— I'm keeping it. Obviously. You've ruined the system." }
+        ] },
+        { t: "Your name, the date, and the weather. Like a broadcast.", notes: 2, flag: 'eqx-sakura-tape-broadcast', then: [
+          { n: "She did it the way they started a stream, the way Sakura had told her once over a bowl of batter balls in June. Name. Date. Venue. *Clear and cold, wind from the bay, no moon yet.* The red light took it all. Sakura nodded along like an engineer at a desk, one finger up for each item." },
+          { s: 'sakura', f: 'happy', t: "Perfect. Textbook. That's going in the archive with a gold star. You've got a future in local radio." }
+        ] }
+      ] },
+      { n: "She stopped the tape. Wound it back with a little whirring noise. Wrote the label: SOLAR, and the date, and stood it at the front of the shoebox, before all the others, on its own." },
+      { n: "Then she held the dictaphone in both hands and looked at it for a long time." },
+      { s: 'sakura', f: 'neutral', t: "I want to do me. I've never done me. I've been on air for four thousand hours and I've never once had a tape that's just me with nobody else's game on it." },
+      { s: 'sakura', f: 'neutral', t: "Stay here. Don't say anything. If you're here I'll do it right." },
+
+      { place: 'Paulownia Mall · Game Panic', time: 'Night', bg: 'gamepanic-inside', music: 'eerie', soft: true },
+      { n: "The owner went home at ten. She pulled the shutter down from the inside. The house lights went off and the forty attract screens came up in the dark, the eight seconds over and over, *FIGHT*, *GET READY*, *INSERT COIN*, the whole arcade breathing color in and out like something asleep." },
+      { n: "Sakura stood in the middle of the floor with the dictaphone held up in front of her mouth, the way you'd hold a mic on a stage, and pressed the switch. The red light came on. The little cassette turned." },
+      { s: 'sakura', f: 'neutral', t: "This is Miyawaki Sakura. On the record. And that's the one who—" },
+      { n: "Dead air." },
+      { n: "She stood in it. Solar watched her stand in it, with the red light on and the tape turning, and not reach, this time. Not try for the next word. Just stand in the gap with her chin up and let it run, the way you'd stand in the rain when you'd stopped pretending you weren't getting wet. Ten seconds. Twenty. The attract screens breathed round her. Somewhere a racing game said *GET READY*. She let it run for a full minute, Solar counted, a whole minute of nothing on a tape, and then she pressed stop." },
+      { s: 'sakura', f: 'neutral', t: "...There. That's me. That's the most me tape there is. A minute of the bit I can't say." },
+      { n: "She wound it back. She pressed play, and held it up between them, and they listened." },
+      { n: "*This is Miyawaki Sakura. On the record. And that's the one who—*" },
+      { n: "Then the hiss. The tape's own sound, the soft roar of nothing, the arcade very faint and far off behind it. Solar listened to the minute go by. Ten seconds. Twenty. Thirty." },
+      { n: "At forty seconds, on the tape, somebody knocked." },
+      { n: "Twice. Soft. Close. As close to the little silver grille as Sakura's own voice had been. Not a knock on wood; a knock on something nearer, something with give in it, the way you'd knock with one knuckle on a door you'd been told was yours to open." },
+      { n: "Nobody had knocked. Solar had been standing three feet away the whole minute, and the shutter was down, and the arcade was empty, and nobody had knocked on anything." },
+      { n: "The tape ran on. The hiss. Fifty. Sixty. The click of the stop." },
+      { n: "Sakura didn't say anything. She stood with the dictaphone in her hand and her face perfectly still in the colors of the screens, the face she'd made in the atrium in June when she'd stopped in the middle of the sentence, the face of somebody who's walked into a room and can't remember what for." },
+      { s: 'sakura', f: 'neutral', t: "...Did you hear that." },
+      { s: 'solar', f: 'neutral', t: "Yes." },
+      { s: 'sakura', f: 'neutral', t: "Okay. Okay. Good. That's good. If you heard it, it happened. If it's on the record, it happened." },
+      { s: 'sakura', f: 'serious', t: "I don't know what I do with it." },
+      { choose: [
+        { t: "Erase it. Record over it. Something good.", notes: 2, flag: 'eqx-sakura-knock-erased', then: [
+          { n: "She looked at Solar a long time. Then she pressed record, with her thumb over the little grille so it would take nothing, and let the tape run blank over the whole minute, over the voice, over the knock, until the counter said it was gone." },
+          { s: 'sakura', f: 'neutral', t: "...Dead air. Over dead air. That's a first." },
+          { n: "She wrote on the label anyway. MIYAWAKI. And under it, small: *blank*. And stood it at the back of the shoebox." }
+        ] },
+        { t: "Keep it. Label it. Don't play it again.", notes: 3, flag: 'eqx-sakura-knock-kept', then: [
+          { s: 'sakura', f: 'neutral', t: "Keep it. Yes. Everything stays on the record. That's the rule. Even this." },
+          { n: "She took the tape out and wrote on the label in the tiny slanted hand, MIYAWAKI, and under it, after a moment, *knock @ 0:40*, the way you'd timestamp a play you wanted to come back to in the replay. She didn't put it in the shoebox. She put it in her coat, in the inside pocket, over her heart." }
+        ] },
+        { t: "(Take the dictaphone. Say into it: not yours. Then stop it.)", notes: 3, flag: 'eqx-sakura-knock-answered', then: [
+          { n: "Solar took the dictaphone out of her hand and pressed record and held it to her mouth and said, very clearly, into the tape, after the knock, where whatever had knocked would hear it if it ever played itself back, *Not yours.* And stopped it." },
+          { s: 'sakura', f: 'surprised', t: "...You answered it. You're not supposed to answer. That's the first rule. Mitsuru-san's rule. You don't answer the door." },
+          { s: 'solar', f: 'neutral', t: "I didn't open it. I said whose it isn't." },
+          { s: 'sakura', f: 'neutral', t: "...Okay. That's— okay. That's a very good call. I'd have called that." }
+        ] }
+      ] },
+      { n: "At twelve the arcade went red." },
+      { dark: true },
+      { n: "The forty screens went out in the same instant, all their bright little loops stopping dead in the middle of their eight seconds, and the red came down through the skylight over the stairs like dye dropped in water, and the arcade was very quiet for the first time since it had been built. Sakura sat down on the prize-case step. Solar sat beside her. In the shoebox on Sakura's knees, in their rows, the tapes stood on their edges in the red, everybody, labelled, quiet." },
+      { n: "Solar's phone buzzed against her hip." },
+      { phone: [
+        { from: 'fuuka', t: "Solar-chan, I'm so sorry, I know it's late. Chenle-kun and I found something new tonight. On the First Hill." },
+        { from: 'fuuka', t: "A broadcast booth. High up, over an empty arena, the kind where they hold tournaments. The seats are full. They're coffins. The lids are all open. There's no one in any of them." },
+        { from: 'fuuka', t: "There's a voice on the arena speakers calling a match that isn't happening. It's Sakura-san's voice. It keeps stopping in the same place." },
+        { from: 'fuuka', t: "And there's a microphone on the desk in the booth, held out handle first, and every few minutes something says into it, very kindly, say it on the record. Say you'll stay. Then it's real." },
+        { from: 'fuuka', t: "I think it's hers. Her floor. I think it's asking her. Please don't tell her tonight. Please be careful going home." }
+      ], contact: 'fuuka' },
+      { flag: 'eqx-floor-sakura' },
+      { n: "Solar read it with the screen tilted away. She didn't tilt it far enough. Sakura was a caster; she'd watched the angle of Solar's wrist, and the length of time she'd read, and the way her mouth had gone." },
+      { s: 'sakura', f: 'neutral', t: "...Don't tell me. I can see it's about me. Your face goes still on the bit that's about the person next to you. I've got it on the sheet." },
+      { s: 'sakura', f: 'neutral', t: "Don't tell me tonight. Tell me when I'm ready to hear it. I'll know when. I'll tell you." },
+      { n: "She took a tape out of her coat pocket. Not the one with the knock. Another one, already labelled, already done; she must have made it before Solar came in, alone, in the afternoon. She held it out. On the label in the tiny slanted hand it said *S. — for Solar. Don't play it till you need it.*" },
+      { s: 'sakura', f: 'neutral', t: "That's mine. For you. So you've got some of my tape." },
+      { s: 'sakura', f: 'neutral', t: "You haven't got a player. I know. So you'll have to come and borrow mine. That's the trick. You have to keep coming back to the step to hear it." },
+      { n: "Solar took it. It was warm from her coat. She put it in her own coat, in the inside pocket, and they sat on the step in the red with the shoebox between them, and Sakura, very quietly, in the dark, called the hour. Not a match. Just the room. *Forty screens, all off. Two people on a step. One of them's holding a tape she's not going to play. The other one's pretending she isn't scared. She's very good at it. Ladies and gentlemen. The crowd is two.*" },
+      { dark: false },
+      { n: "At one the screens came back all at once, mid-loop, shouting, *FIGHT*, *GET READY*, and Sakura stopped, and didn't finish, and didn't need to." }
     ] }
   ]
 });

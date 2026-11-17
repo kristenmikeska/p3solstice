@@ -824,7 +824,7 @@
     { n: "They argued about it all the way to the corner. Solar didn't. She'd looked back at the garden once, at the turn, and Mrs. Oka had still been standing on the path with her hand up, waving, smiling at her, only at her; and the persimmon tree had a shadow, and the basket had a shadow, and the well had a shadow, a round black one, very dark, darker than the others, and the landlady standing in the middle of all of them had none." }
   ] },
 
-  { id: 'eqx-hate-club', date: '7/23', slot: 'evening', consumes: true, title: 'nobody who knows a guy', place: 'Iwatodai Strip · Game Panic', time: 'Evening',
+  { id: 'eqx-hate-club', date: '7/23', slot: 'evening', consumes: true, title: 'nobody who knows a guy', place: 'Paulownia Mall · Game Panic', time: 'Evening',
     cast: { solar: 'Solar', jihoon: 'Jihoon', cherry: 'Cherry', junkyu: 'Junkyu', jaehyuk: 'Jaehyuk', asahi: 'Asahi', hyunsuk: 'Hyunsuk' },
     scene: [
     { bg: 'gamepanic-inside', music: 'city' },
