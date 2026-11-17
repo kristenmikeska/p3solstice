@@ -1,0 +1,351 @@
+/* FemcPassit (minigames/passit.js): Pass It, the circle on the rug at Jihoon's. Pink and black UI chrome over a warm, smoky
+   room. --haze 0-1 (set by the JS). States on .mg-pi: still (reduced motion), calm (Reduce flashes), perf (Performance),
+   tut (the practice circle), ba / bb (alternate beats: restart the thump), holding (taking a hit), coughing, flash-bad, done.
+   Seats: .pi-seat (.me = Solar, .up = top half, .turn / .sturn = her turn with the joint / the chips, .has = holding the
+   joint, .puff, .asleep). */
+.mg-pi { --pk: #ff4f9e; --pk2: #ff9ac8; --pk3: #ffd1e6; --nt: #14070f; --nt2: #2a0f22; --haze: 0;
+  position: fixed; inset: 0; z-index: 3000; overflow: hidden; color: #fff; background: #120609; user-select: none; -webkit-user-select: none;
+  touch-action: none; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; cursor: pointer; }
+.mg-pi button { font-family: inherit; color: inherit; }
+
+/* the room: Kat's picture (or the background), darker and softer as the haze grows; a drawn room under it */
+.pi-room { position: absolute; inset: 0; }
+.pi-room-drawn { position: absolute; inset: 0; background:
+  radial-gradient(ellipse 30% 40% at 30% 30%, rgba(255, 196, 120, .28), transparent 70%),
+  linear-gradient(180deg, #2b1510 0 58%, #1a0c0a 58% 100%); }
+.pi-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(calc(.62 - var(--haze) * .12)) blur(calc(var(--haze) * 2px)); }
+.perf .pi-bg { filter: brightness(.55); }
+.pi-room::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 75% 70% at 50% 58%, transparent 30%, rgba(10, 3, 6, .78) 100%); }
+
+/* smoke: soft drifting layers, thicker with the haze */
+.pi-smoke { position: absolute; inset: -10%; pointer-events: none; opacity: calc(.12 + var(--haze) * .55); }
+.pi-smoke i { position: absolute; inset: 0; background:
+  radial-gradient(ellipse 30% 18% at 30% 40%, rgba(255, 228, 238, .32), transparent 70%),
+  radial-gradient(ellipse 26% 16% at 70% 30%, rgba(255, 220, 232, .26), transparent 70%),
+  radial-gradient(ellipse 34% 20% at 55% 70%, rgba(255, 236, 244, .22), transparent 70%);
+  animation: pi-drift 26s ease-in-out infinite alternate; }
+.pi-smoke i:nth-child(2) { animation-duration: 34s; animation-direction: alternate-reverse; transform: scale(1.2); opacity: .7; }
+.pi-smoke i:nth-child(3) { animation-duration: 41s; opacity: .5; transform: rotate(180deg); }
+@keyframes pi-drift { from { translate: -4% 2%; } to { translate: 5% -3%; } }
+.calm .pi-smoke { opacity: calc(.08 + var(--haze) * .32); }
+.still .pi-smoke i { animation: none; }
+.perf .pi-smoke { display: none; }
+
+/* the circle */
+.pi-ring { position: absolute; left: 50%; top: 54%; width: min(94vw, 960px); height: min(70vh, 600px); transform: translate(-50%, -50%); }
+.pi-rug { position: absolute; left: 50%; top: 50%; width: 64%; height: 58%; transform: translate(-50%, -50%); border-radius: 50%; overflow: hidden;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .55), inset 0 0 40px rgba(0, 0, 0, .45); }
+.pi-rug-drawn { position: absolute; inset: 0; border-radius: 50%; background:
+  repeating-radial-gradient(ellipse at center, #3a1626 0 14px, #2a0f1c 14px 18px, #ff4f9e33 18px 20px, #2a0f1c 20px 32px); }
+.pi-rug-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ba .pi-rug { animation: pi-thump-a .32s ease-out; } .bb .pi-rug { animation: pi-thump-b .32s ease-out; }
+@keyframes pi-thump-a { from { scale: 1.035; filter: brightness(1.3); } to { scale: 1; filter: none; } }
+@keyframes pi-thump-b { from { scale: 1.035; filter: brightness(1.3); } to { scale: 1; filter: none; } }
+.still.ba .pi-rug { animation-name: pi-glow-a; } .still.bb .pi-rug { animation-name: pi-glow-b; }
+@keyframes pi-glow-a { from { filter: brightness(1.35); } to { filter: none; } }
+@keyframes pi-glow-b { from { filter: brightness(1.35); } to { filter: none; } }
+
+.pi-seat { position: absolute; width: clamp(64px, 10.5vmin, 112px); aspect-ratio: 1; transform: translate(-50%, -50%); z-index: 2; }
+.pi-seat.me { width: clamp(78px, 13vmin, 134px); z-index: 3; }
+.pi-face { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: var(--nt2); border: 3px solid var(--nt);
+  box-shadow: 0 0 0 2px var(--pk2), 0 8px 20px rgba(0, 0, 0, .5); display: grid; place-items: center; transition: filter .6s, box-shadow .2s; }
+.pi-init { font: italic 900 2em/1 system-ui; color: var(--pk2); }
+.pi-fimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; transform: scale(1.5); transform-origin: 50% 22%; }
+.pi-seat.me .pi-face { box-shadow: 0 0 0 3px var(--pk), 0 0 24px rgba(255, 79, 158, .45); }
+.pi-seat.has .pi-face { box-shadow: 0 0 0 3px var(--pk), 0 0 22px rgba(255, 79, 158, .6); }
+.pi-name { position: absolute; left: 50%; top: 100%; translate: -50% 4px; padding: 2px 10px; background: var(--nt); color: var(--pk3);
+  font: italic 800 12px/1.2 system-ui; white-space: nowrap; transform: skewX(-12deg); }
+.pi-seat.me .pi-name { background: var(--pk); color: var(--nt); }
+.ba .pi-seat:not(.asleep) .pi-face, .bb .pi-seat:not(.asleep) .pi-face { animation: pi-bob .3s ease-out; }
+.bb .pi-seat:not(.asleep) .pi-face { animation-name: pi-bob2; }
+@keyframes pi-bob { from { translate: 0 -3px; } to { translate: 0 0; } }
+@keyframes pi-bob2 { from { translate: 0 -3px; } to { translate: 0 0; } }
+.still .pi-seat .pi-face, .perf .pi-seat .pi-face { animation: none !important; }
+.pi-zz { position: absolute; right: -14px; top: -10px; font: italic 900 14px/1 system-ui; color: var(--pk3); opacity: 0; letter-spacing: 2px; }
+.pi-seat.asleep .pi-face { filter: grayscale(.8) brightness(.55); }
+.pi-seat.asleep .pi-zz { opacity: .9; animation: pi-zz 2.4s ease-in-out infinite; }
+.still .pi-seat.asleep .pi-zz { animation: none; }
+@keyframes pi-zz { 50% { translate: 4px -6px; opacity: .5; } }
+.pi-seat.puff .pi-face { filter: brightness(1.15); }
+
+/* the ring that closes in on each beat of her turn (joint: pink; chips: pale, dashed) */
+.pi-app, .pi-app2 { position: absolute; left: 50%; top: 50%; width: 100%; height: 100%; border-radius: 50%; border: 4px solid var(--pk); opacity: 0;
+  transform: translate(-50%, -50%); pointer-events: none; box-shadow: 0 0 14px rgba(255, 79, 158, .6); }
+.pi-app2 { border: 3px dashed var(--pk3); box-shadow: none; width: 112%; height: 112%; }
+
+/* speech bubbles */
+.pi-bub { position: absolute; left: 50%; bottom: 112%; translate: -50% 6px; margin: 0; width: max-content; max-width: min(250px, 42vw); padding: 7px 12px;
+  background: #fff4f9; color: var(--nt); font: 600 13px/1.3 system-ui; border-radius: 12px; box-shadow: 0 4px 0 var(--pk), 0 8px 18px rgba(0, 0, 0, .4);
+  opacity: 0; transition: opacity .18s, translate .18s; pointer-events: none; z-index: 6; text-align: left; }
+.pi-seat.up .pi-bub { bottom: auto; top: 128%; }
+.pi-seat.me .pi-bub { bottom: 108%; }
+.pi-bub.on { opacity: 1; translate: -50% 0; }
+.still .pi-bub { transition: opacity .18s; translate: -50% 0; }
+
+/* tokens */
+.pi-joint, .pi-chips { position: absolute; transform: translate(-50%, -50%); z-index: 4; pointer-events: none;
+  transition: left var(--mv, .25s) cubic-bezier(.4, .1, .3, 1), top var(--mv, .25s) cubic-bezier(.4, .1, .3, 1); }
+.pi-joint { width: clamp(46px, 7vmin, 72px); }
+.pi-joint svg, .pi-jart, .pi-chips svg, .pi-cart { display: block; width: 100%; height: auto; }
+.pi-jart, .pi-cart { position: absolute; inset: 0; }
+.pi-jdrawn:has(+ .pi-jart) { visibility: hidden; }
+.pi-cdrawn:has(+ .pi-cart) { visibility: hidden; }
+.pi-joint .pi-ember { animation: pi-ember 1.4s ease-in-out infinite; }
+@keyframes pi-ember { 50% { fill: #ffb3d6; } }
+.still .pi-joint .pi-ember, .perf .pi-joint .pi-ember { animation: none; }
+.pi-joint.fumble { animation: pi-fumble .45s ease-out; }
+@keyframes pi-fumble { 30% { rotate: 40deg; } 60% { rotate: -25deg; } }
+.still .pi-joint.fumble { animation: none; }
+.pi-puff { position: absolute; right: -8px; top: -14px; width: 26px; height: 26px; border-radius: 50%; background: rgba(255, 236, 244, .7); opacity: 0; pointer-events: none; }
+.pi-puff.go { animation: pi-puff 1s ease-out; }
+@keyframes pi-puff { from { opacity: .8; scale: .4; } to { opacity: 0; scale: 2.6; translate: 6px -24px; } }
+.pi-chips { width: clamp(34px, 5.4vmin, 54px); }
+.still .pi-joint, .still .pi-chips { transition: none; }
+
+/* judgement pop */
+.pi-pop { position: absolute; left: 50%; top: 70%; translate: -50% 0; margin: 0; font: italic 900 clamp(20px, 4vmin, 36px)/1 system-ui; color: var(--pk);
+  -webkit-text-stroke: 1.5px var(--nt); text-shadow: 3px 3px 0 var(--nt); opacity: 0; pointer-events: none; z-index: 7; white-space: nowrap; transform: skewX(-10deg); }
+.pi-pop.on { opacity: 1; animation: pi-pop .6s ease-out forwards; }
+.pi-pop.perfect { color: var(--pk3); } .pi-pop.good { color: var(--pk2); } .pi-pop.bad { color: #fff; }
+@keyframes pi-pop { from { scale: 1.35; } 30% { scale: 1; } to { translate: -50% -18px; opacity: 0; } }
+.still .pi-pop.on { animation: pi-pop-still .6s linear forwards; }
+@keyframes pi-pop-still { 70% { opacity: 1; } to { opacity: 0; } }
+.mg-pi.flash-bad::after { content: ''; position: absolute; inset: 0; background: rgba(255, 79, 158, .14); pointer-events: none; z-index: 8; }
+.mg-pi.coughing .pi-ring { animation: pi-shake .45s ease-in-out 2; }
+@keyframes pi-shake { 25% { translate: -54% -50%; } 75% { translate: -46% -50%; } }
+.still.coughing .pi-ring, .perf.coughing .pi-ring { animation: none; }
+
+/* lungs */
+.pi-lungs { position: absolute; left: calc(50% + min(14vw, 150px)); bottom: 10%; width: 34px; height: min(36vh, 260px); z-index: 7; display: grid; grid-template-rows: auto 1fr; gap: 4px; justify-items: center; }
+.pi-lungs[hidden] { display: none; }
+.pi-lungs small { font: italic 900 11px/1 system-ui; color: var(--pk3); letter-spacing: .06em; }
+.pi-lungs span { position: relative; width: 22px; height: 100%; background: var(--nt); border: 2px solid var(--pk2); transform: skewX(-6deg); overflow: hidden; }
+.pi-band { position: absolute; left: 0; right: 0; bottom: calc(var(--lo, .6) * 100%); height: calc((var(--hi, .86) - var(--lo, .6)) * 100%); background: rgba(255, 79, 158, .45); border-block: 2px solid var(--pk); }
+.pi-fill { position: absolute; left: 3px; right: 3px; bottom: 0; height: calc(var(--l, 0) * 100%); background: linear-gradient(0deg, #fff4f9, var(--pk3)); opacity: .9; }
+.pi-lungs.in .pi-fill { background: linear-gradient(0deg, var(--pk3), #fff); box-shadow: 0 0 12px #fff; }
+
+/* the top bar */
+.pi-top { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 14px 18px; flex-wrap: wrap; padding: 12px 18px;
+  background: linear-gradient(180deg, rgba(10, 3, 6, .9), transparent); z-index: 9; cursor: default; }
+.pi-title-s { font: italic 900 24px/1 system-ui; color: var(--pk); letter-spacing: .02em; transform: skewX(-10deg); text-shadow: 2px 2px 0 var(--nt); }
+.pi-dots { display: flex; gap: 5px; }
+.pi-dots i { width: 10px; height: 10px; background: var(--nt2); border: 1.5px solid var(--pk2); transform: skewX(-12deg); }
+.pi-dots i.on { background: var(--pk); }
+.pi-time { font: 800 18px/1 ui-monospace, Menlo, monospace; color: var(--pk3); min-width: 4.4em; }
+.pi-vibes { font: italic 800 14px/1 system-ui; color: var(--pk3); }
+.pi-vibes b { font-size: 20px; color: #fff; margin-left: 4px; }
+.pi-haze { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.pi-haze small { font: italic 800 12px/1 system-ui; color: var(--pk3); }
+.pi-haze span { width: 90px; height: 8px; background: var(--nt); border: 1.5px solid var(--pk2); transform: skewX(-12deg); overflow: hidden; }
+.pi-haze i { display: block; height: 100%; width: calc(var(--haze) * 100%); background: linear-gradient(90deg, var(--pk3), var(--pk)); }
+
+/* the count-in */
+.pi-count { position: absolute; left: 50%; top: 52%; translate: -50% -50%; font: italic 900 clamp(46px, 11vmin, 110px)/1 system-ui; color: var(--pk);
+  -webkit-text-stroke: 2px var(--nt); text-shadow: 5px 5px 0 var(--nt); opacity: 0; pointer-events: none; z-index: 8; transform: skewX(-10deg); white-space: nowrap; }
+.pi-count.on { opacity: 1; animation: pi-count .5s ease-out; }
+@keyframes pi-count { from { scale: 1.4; opacity: 0; } 40% { scale: 1; opacity: 1; } }
+.still .pi-count.on { animation: none; }
+
+/* pads */
+.pi-pads { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; gap: 12px; z-index: 9; padding: 0 16px; pointer-events: none; }
+.pi-pad { pointer-events: auto; border: 0; padding: 10px 22px; background: var(--pk); color: var(--nt); transform: skewX(-12deg); cursor: pointer; display: grid; gap: 2px; text-align: left;
+  box-shadow: 4px 4px 0 var(--nt); touch-action: none; }
+.pi-pad b { font: italic 900 22px/1 system-ui; }
+.pi-pad small { font: 700 11px/1.1 system-ui; opacity: .8; }
+.pi-pad-s { background: var(--nt2); color: var(--pk3); border: 2px solid var(--pk2); opacity: .45; }
+.mg-pi:has(.pi-chips:not([hidden])) .pi-pad-s { opacity: 1; }
+.mg-pi:has(.pi-seat.sturn) .pi-pad-s { background: var(--pk3); color: var(--nt); }
+.mg-pi.holding .pi-pad-j { background: #fff; }
+.pi-help { position: absolute; left: 50%; bottom: 78px; translate: -50% 0; width: min(92vw, 640px); margin: 0; text-align: center; font: 600 12px/1.4 system-ui; color: rgba(255, 228, 238, .7);
+  pointer-events: none; z-index: 8; }
+
+/* deep thoughts */
+.pi-think { position: absolute; left: 50%; top: 13%; translate: -50% 0; display: flex; gap: 14px; align-items: center; width: min(92vw, 560px); padding: 14px 16px;
+  background: rgba(20, 7, 15, .94); border: 2px solid var(--pk2); box-shadow: 6px 6px 0 var(--pk); z-index: 10; cursor: default; }
+.pi-think[hidden] { display: none; }
+.pi-tface { position: relative; flex: none; width: 70px; height: 70px; border-radius: 50%; overflow: hidden; background: var(--nt2); display: grid; place-items: center; border: 2px solid var(--pk2); }
+.pi-tface > b { font: italic 900 28px/1 system-ui; color: var(--pk2); }
+.pi-tface img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; transform: scale(1.5); transform-origin: 50% 22%; }
+.pi-tmark { position: absolute; right: -2px; bottom: -2px; width: 28px; height: 28px; padding: 3px; background: var(--nt); border-radius: 50%; }
+.pi-tmark svg { width: 100%; height: 100%; display: block; }
+.pi-think.derail .pi-tmark svg { animation: pi-spin 2.2s linear infinite; }
+.still .pi-think.derail .pi-tmark svg { animation: none; }
+@keyframes pi-spin { to { rotate: 360deg; } }
+.pi-twho { font: italic 900 13px/1 system-ui; color: var(--pk); text-transform: uppercase; letter-spacing: .06em; }
+.pi-tline { margin: 4px 0 10px; font: italic 500 16px/1.35 Georgia, 'Times New Roman', serif; color: #fff4f9; }
+.pi-tbtns { display: flex; gap: 10px; flex-wrap: wrap; }
+.pi-tbtns button { display: flex; align-items: center; gap: 6px; border: 0; padding: 8px 14px; background: var(--pk); color: var(--nt); font: italic 900 14px/1 system-ui; transform: skewX(-10deg); cursor: pointer; }
+.pi-tbtns button[data-th="derail"] { background: var(--pk3); }
+.pi-tbtns svg { width: 18px; height: 18px; }
+.pi-tbtns kbd { font: 700 11px/1 system-ui; opacity: .7; }
+.pi-tpips { display: flex; gap: 4px; margin-top: 8px; }
+.pi-tpips i { width: 16px; height: 4px; background: var(--nt2); }
+.pi-tpips i.on { background: var(--pk); }
+
+/* who has it? */
+.pi-shell { position: absolute; inset: 0; z-index: 10; background: rgba(8, 2, 5, .78); display: grid; place-items: center; cursor: default; --sw: .4s; }
+.pi-shell[hidden] { display: none; }
+.pi-shq { position: absolute; top: 18%; margin: 0; left: 50%; translate: -50% 0; font: italic 900 clamp(20px, 4vmin, 34px)/1.1 system-ui; color: var(--pk); text-align: center;
+  text-shadow: 3px 3px 0 var(--nt); width: 92vw; transform: skewX(-8deg); }
+.pi-cards { position: relative; width: min(92vw, 640px); height: 210px; }
+.pi-card { position: absolute; top: 0; width: 25%; translate: -50% 0; border: 0; background: none; display: grid; justify-items: center; gap: 6px; cursor: pointer; padding: 0;
+  transition: left var(--sw) cubic-bezier(.45, .05, .35, 1), transform .18s ease-out; }
+.pi-card.up { transform: translateY(-26px); } .pi-card.down { transform: translateY(26px); }
+.pi-cface { position: relative; width: 78px; height: 78px; border-radius: 50%; overflow: hidden; background: var(--nt2); display: grid; place-items: center; border: 3px solid var(--pk2); }
+.pi-cface > b { font: italic 900 28px/1 system-ui; color: var(--pk2); }
+.pi-cface img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; transform: scale(1.5); transform-origin: 50% 22%; }
+.pi-fist { width: 64px; }
+.pi-fist svg, .pi-cj svg { display: block; width: 100%; }
+.pi-cj { width: 54px; position: absolute; top: 96px; opacity: 0; transition: opacity .2s; }
+.pi-shell.show .pi-card.hold .pi-cj, .pi-shell.reveal .pi-card.hold .pi-cj { opacity: 1; }
+.pi-shell.show .pi-card.hold .pi-fist, .pi-shell.reveal .pi-card.hold .pi-fist { opacity: .35; }
+.pi-card small { font: italic 800 12px/1 system-ui; color: var(--pk3); padding: 2px 8px; background: var(--nt); transform: skewX(-12deg); }
+.pi-card kbd { font: italic 900 16px/1 system-ui; color: var(--nt); background: var(--pk); padding: 3px 9px; transform: skewX(-12deg); visibility: hidden; }
+.pi-shell.ask .pi-card kbd { visibility: visible; }
+.pi-shell.ask .pi-card:hover .pi-cface, .pi-card.picked .pi-cface { border-color: var(--pk); box-shadow: 0 0 18px rgba(255, 79, 158, .7); }
+.still .pi-card { transition: left var(--sw) linear; }
+
+/* Nana */
+.pi-nana { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
+.pi-nana[hidden] { display: none; }
+.pi-dog { position: absolute; bottom: 12%; width: clamp(90px, 16vmin, 150px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--nt2); border: 3px solid var(--pk2);
+  display: grid; place-items: center; box-shadow: 0 8px 20px rgba(0, 0, 0, .5); }
+.pi-dog svg { width: 90%; }
+.pi-dimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; transform: scale(1.4); transform-origin: 50% 25%; }
+.pi-nana.left .pi-dog { left: 4%; } .pi-nana.right .pi-dog { right: 4%; }
+.pi-nana.in .pi-dog { animation: pi-bound .5s ease-out; }
+@keyframes pi-bound { from { translate: 0 60px; opacity: 0; } 60% { translate: 0 -10px; opacity: 1; } }
+.pi-item { position: absolute; width: clamp(54px, 9vmin, 80px); aspect-ratio: 1; transform: translate(-50%, -50%); border: 0; padding: 0; background: rgba(20, 7, 15, .8);
+  border-radius: 50%; pointer-events: auto; cursor: pointer; box-shadow: 0 0 0 3px var(--pk); }
+.pi-item span, .pi-item svg { display: block; width: 100%; height: 100%; }
+.pi-nana.in .pi-item span { animation: pi-wobble .5s ease-in-out infinite; }
+@keyframes pi-wobble { 50% { rotate: 18deg; } }
+.pi-iring { position: absolute; left: 50%; top: 50%; width: 100%; height: 100%; border-radius: 50%; border: 3px solid var(--pk3); transform: translate(-50%, -50%); pointer-events: none; }
+.pi-nana.caught .pi-item { box-shadow: 0 0 0 4px var(--pk3), 0 0 26px var(--pk); }
+.pi-nana.crash .pi-item span { rotate: 100deg; translate: 0 30%; opacity: .6; transition: rotate .2s, translate .2s; }
+.pi-nana.caught .pi-iring, .pi-nana.crash .pi-iring { display: none; }
+.still .pi-nana .pi-dog, .still .pi-nana .pi-item span { animation: none !important; }
+
+/* pause, the built-in how-to, the title card, the end */
+.mg-pi .mg-pause, .mg-pi .mg-end, .pi-howto { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; background: rgba(8, 2, 5, .9); z-index: 20; cursor: default; padding: 16px; }
+.mg-pi .mg-pause[hidden], .mg-pi .mg-end[hidden], .pi-howto[hidden] { display: none; }
+.mg-pi .mg-pause b { font: italic 900 40px/1 system-ui; color: var(--pk); }
+.mg-pi .mg-pause button, .mg-pi .mg-end button, .pi-howto button { min-width: 180px; padding: 12px 26px; border: 0; background: var(--pk); color: var(--nt); font: italic 900 18px/1 system-ui; transform: skewX(-12deg); cursor: pointer; }
+.mg-pi .mg-pause button:focus-visible, .mg-pi .mg-end button:focus-visible, .pi-howto button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.pi-howto > div { max-width: 600px; display: grid; gap: 12px; justify-items: center; }
+.pi-howto > div > b { font: italic 900 30px/1 system-ui; color: var(--pk); }
+.pi-howto ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; font: 500 15px/1.4 system-ui; color: #fff4f9; }
+.pi-howto ul b { color: var(--pk2); }
+.pi-howto [data-ht="skip"] { background: var(--nt2); color: var(--pk3); }
+
+.pi-title { position: absolute; inset: 0; z-index: 30; display: grid; place-content: center; justify-items: center; gap: 10px; background: radial-gradient(ellipse at center, #2a0f22, #0a0306 75%); cursor: pointer; transition: opacity .4s; }
+.pi-title.out { opacity: 0; pointer-events: none; }
+.pi-title b { font: italic 900 clamp(56px, 13vmin, 130px)/1 system-ui; color: var(--pk); -webkit-text-stroke: 2px var(--nt); text-shadow: 6px 6px 0 var(--nt), 0 0 40px rgba(255, 79, 158, .4); transform: skewX(-10deg); animation: pi-title .7s ease-out; }
+.pi-title small { font: italic 800 18px/1 system-ui; color: var(--pk3); }
+.pi-title-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; opacity: .9; }
+.pi-note { margin: 10px 0 0; font: 700 12px/1 system-ui; color: rgba(255, 228, 238, .65); letter-spacing: .04em; }
+@keyframes pi-title { from { scale: 1.3; opacity: 0; } }
+.still .pi-title b { animation: none; }
+
+.mg-pi .mg-end { background: rgba(8, 2, 5, .82); overflow: auto; place-content: start center; padding-top: max(16px, 4vh); }
+.pi-end-head { margin: 0; font: italic 900 clamp(26px, 5vmin, 44px)/1 system-ui; color: var(--pk); transform: skewX(-10deg); text-shadow: 3px 3px 0 var(--nt); }
+.pi-awake { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 12px; width: min(94vw, 920px); }
+.pi-awake figure { margin: 0; display: grid; justify-items: center; gap: 6px; text-align: center; padding: 10px 6px; background: rgba(42, 15, 34, .8); border: 1.5px solid var(--pk2); }
+.pi-awake figure.me { border-color: var(--pk); box-shadow: 4px 4px 0 var(--pk); }
+.pi-awake .pi-face { position: relative; width: 70px; height: 70px; }
+.pi-awake figure.asleep .pi-face { filter: grayscale(.85) brightness(.55); }
+.pi-awake figcaption b { display: block; font: italic 900 14px/1.1 system-ui; color: #fff; }
+.pi-awake figcaption em { font: italic 700 11px/1 system-ui; color: var(--pk2); }
+.pi-awake figcaption small { display: block; margin-top: 3px; font: 600 12px/1.25 system-ui; color: var(--pk3); }
+.mg-pi .mg-grade { font: italic 900 64px/1 system-ui; color: var(--pk); -webkit-text-stroke: 2px var(--nt); text-shadow: 4px 4px 0 var(--nt); }
+.mg-pi .mg-end dl { display: grid; grid-template-columns: auto auto; gap: 4px 20px; margin: 0; font-weight: 800; }
+.mg-pi .mg-end dd { margin: 0; text-align: right; color: var(--pk2); }
+.mg-pi .mg-end-say { margin: 0; max-width: 460px; text-align: center; font: italic 500 17px/1.4 Georgia, 'Times New Roman', serif; opacity: .9; }
+
+/* phones */
+@media (max-width: 620px) {
+  .pi-ring { top: 50%; height: min(64vh, 520px); }
+  .pi-top { gap: 8px 12px; padding: 10px 12px; }
+  .pi-title-s { font-size: 18px; }
+  .pi-haze span { width: 60px; }
+  .pi-help { display: none; }
+  .pi-bub { font-size: 12px; max-width: 46vw; }
+  .pi-pad { padding: 10px 16px; }
+  .pi-pad small { display: none; }
+  .pi-lungs { left: auto; right: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mg-pi *, .mg-pi *::before, .mg-pi *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+  .mg-pi .pi-card { transition-duration: var(--sw) !important; }
+}
+
+/* ── polish (Nov 11 2026; passit.js "polish" block): the crew swaying and reacting, smoke curls, the ceiling haze, the beat's
+   ring on the rug, the lighter's flick, chips rustling, Nana trotting through, the end card. .still: none of it; .calm: no
+   flashes or glows; .perf: no curls, ceiling haze, trotting or sway. ── */
+.pi-seat:not(.asleep) { animation: pi-sway 3.6s ease-in-out infinite; }
+.pi-seat:nth-child(2n):not(.asleep) { animation-duration: 4.2s; animation-direction: reverse; }
+.pi-seat:nth-child(3n):not(.asleep) { animation-duration: 3.1s; }
+@keyframes pi-sway { 0%, 100% { rotate: -2deg; } 50% { rotate: 2.4deg; } }
+.pi-seat.laugh { animation: pi-laugh .18s ease-in-out 6 !important; }
+@keyframes pi-laugh { 0%, 100% { rotate: -3deg; scale: 1; } 50% { rotate: 3deg; scale: 1.06 .96; } }
+.pi-seat.cough { animation: pi-cough .25s ease-in-out 3 !important; }
+@keyframes pi-cough { 0%, 100% { scale: 1; translate: 0 0; } 40% { scale: .92 1.04; translate: 0 5px; } }
+.pi-seat.cough::after { content: ''; position: absolute; left: 50%; top: 30%; width: 90%; height: 70%; margin-left: -45%; border-radius: 50%; pointer-events: none; z-index: 5;
+  background: radial-gradient(circle at 35% 55%, rgba(255, 236, 244, .65) 0 18%, transparent 40%), radial-gradient(circle at 65% 45%, rgba(255, 236, 244, .55) 0 16%, transparent 38%), radial-gradient(circle at 50% 30%, rgba(255, 236, 244, .45) 0 14%, transparent 34%);
+  animation: pi-cloud 1s ease-out forwards; }
+@keyframes pi-cloud { 0% { opacity: .9; scale: .4; } 100% { opacity: 0; scale: 2; translate: 0 -40px; } }
+/* smoke off the joint, the haze under the ceiling */
+.pi-joint::after { content: ''; position: absolute; right: 2%; bottom: 60%; width: 18px; height: 60px; pointer-events: none; transform-origin: 50% 100%;
+  background: radial-gradient(ellipse 30% 22% at 50% 92%, rgba(255, 236, 244, .45), transparent 80%), radial-gradient(ellipse 40% 20% at 35% 62%, rgba(255, 236, 244, .3), transparent 80%), radial-gradient(ellipse 50% 22% at 62% 30%, rgba(255, 236, 244, .2), transparent 80%);
+  filter: blur(1.5px); animation: pi-curl 3.2s ease-in-out infinite; }
+@keyframes pi-curl { 0% { opacity: 0; transform: translateY(4px) scaleY(.6) skewX(0); } 25% { opacity: .9; } 55% { transform: translateY(-10px) scaleY(1) skewX(14deg); } 100% { opacity: 0; transform: translateY(-26px) scaleY(1.3) skewX(-12deg); } }
+.pi-ceiling { position: absolute; left: -10%; right: -10%; top: 0; height: 46%; pointer-events: none; z-index: 1; opacity: calc(var(--haze) * .85);
+  background: radial-gradient(ellipse 50% 60% at 30% 0%, rgba(255, 220, 236, .22), transparent 70%), radial-gradient(ellipse 45% 55% at 75% 5%, rgba(255, 220, 236, .18), transparent 70%);
+  filter: blur(6px); animation: pi-ceil 26s ease-in-out infinite alternate; }
+@keyframes pi-ceil { to { translate: 6% 2%; scale: 1.1 1.15; } }
+/* the beat off the rug */
+.pi-rug::after { content: ''; position: absolute; left: 50%; top: 50%; width: 30%; height: 30%; margin: -15% 0 0 -15%; border-radius: 50%; border: 2px solid rgba(255, 79, 158, .55); opacity: 0; pointer-events: none; }
+.ba .pi-rug::after { animation: pi-wave-a .55s ease-out; } .bb .pi-rug::after { animation: pi-wave-b .55s ease-out; }
+@keyframes pi-wave-a { 0% { opacity: .8; scale: .5; } 100% { opacity: 0; scale: 3.2; } }
+@keyframes pi-wave-b { 0% { opacity: .8; scale: .5; } 100% { opacity: 0; scale: 3.2; } }
+.ba .pi-dots i.on, .bb .pi-dots i.on { animation: pi-dot .3s ease-out; }
+@keyframes pi-dot { from { scale: 1.6; } }
+/* the lighter at the count-in */
+.pi-lighter { position: absolute; right: -6%; top: 40%; width: 14px; height: 22px; z-index: 6; pointer-events: none; border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+  background: radial-gradient(ellipse at 50% 75%, #fffbe8, #ffc27a 45%, rgba(255, 120, 60, .6) 70%, transparent 75%); transform-origin: 50% 100%; animation: pi-flick 1.5s ease-out forwards; }
+.pi-lighter::before { content: ''; position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 200, 140, .4), transparent 65%); }
+@keyframes pi-flick { 0% { opacity: 0; scale: .2; } 8% { opacity: 1; scale: 1.3 .8; } 14% { scale: .9 1.15; } 30%, 75% { opacity: 1; scale: 1; rotate: 3deg; } 50% { rotate: -4deg; scale: 1 1.1; } 100% { opacity: 0; scale: .5; } }
+/* the chips */
+.pi-chips:not([hidden]) svg, .pi-chips:not([hidden]) .pi-cart { animation: pi-rustle .9s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes pi-rustle { 0%, 100% { rotate: 0deg; } 20% { rotate: -5deg; } 35% { rotate: 4deg; } 50% { rotate: -2deg; } }
+.ba .pi-chips:not([hidden])::after, .bb .pi-chips:not([hidden])::after { content: ''; position: absolute; left: 30%; top: 70%; width: 40%; height: 20%; pointer-events: none;
+  background: radial-gradient(circle at 20% 50%, #f2c46a 0 2px, transparent 2.5px), radial-gradient(circle at 70% 30%, #e8b45a 0 1.6px, transparent 2px), radial-gradient(circle at 50% 80%, #f2c46a 0 1.4px, transparent 2px); }
+.ba .pi-chips:not([hidden])::after { animation: pi-crumb-a .5s ease-in forwards; } .bb .pi-chips:not([hidden])::after { animation: pi-crumb-b .5s ease-in forwards; }
+@keyframes pi-crumb-a { to { translate: 0 14px; opacity: 0; } } @keyframes pi-crumb-b { to { translate: 0 14px; opacity: 0; } }
+/* Nana, trotting through (scenery) */
+.pi-trot { position: absolute; bottom: 3%; left: 0; width: clamp(54px, 9vmin, 90px); z-index: 1; pointer-events: none; opacity: .9; }
+.pi-trot[hidden] { display: none; }
+.pi-trot span { display: block; animation: pi-trotbob .32s ease-in-out infinite alternate; }
+.pi-trot svg { display: block; width: 100%; height: auto; }
+.pi-trot.go.ltr { animation: pi-trot-l 5s linear forwards; } .pi-trot.go.rtl { animation: pi-trot-r 5s linear forwards; }
+.pi-trot.go.rtl span { scale: -1 1; }
+@keyframes pi-trot-l { from { translate: -15vw 0; } to { translate: 112vw 0; } }
+@keyframes pi-trot-r { from { translate: 112vw 0; } to { translate: -15vw 0; } }
+@keyframes pi-trotbob { to { translate: 0 -5px; rotate: 3deg; } }
+/* the end card */
+.mg-pi .mg-end:not([hidden]) .pi-awake figure { animation: pi-figin .45s cubic-bezier(.2, 1.5, .4, 1) both; }
+.pi-awake figure:nth-child(2) { animation-delay: .08s !important; } .pi-awake figure:nth-child(3) { animation-delay: .16s !important; } .pi-awake figure:nth-child(4) { animation-delay: .24s !important; }
+.pi-awake figure:nth-child(5) { animation-delay: .32s !important; } .pi-awake figure:nth-child(6) { animation-delay: .4s !important; } .pi-awake figure:nth-child(7) { animation-delay: .48s !important; }
+@keyframes pi-figin { 0% { opacity: 0; translate: 0 18px; scale: .8; } }
+.mg-pi .mg-end:not([hidden]) .pi-awake figure.asleep .pi-face { animation: pi-snooze 3s ease-in-out infinite; }
+@keyframes pi-snooze { 50% { rotate: -8deg; translate: 0 2px; } }
+.mg-pi .mg-end:not([hidden]) .mg-grade { animation: pi-grade .7s .6s cubic-bezier(.2, 1.5, .4, 1) both; }
+@keyframes pi-grade { 0% { opacity: 0; scale: 3; rotate: -20deg; } 60% { opacity: 1; scale: .9; rotate: -5deg; } 100% { scale: 1; rotate: -6deg; } }
+.mg-pi .mg-end:not([hidden]) dl > * { animation: pi-figin .4s ease-out both; animation-delay: .9s; }
+/* settings */
+.calm .pi-lighter::before { display: none; }
+.perf .pi-joint::after, .perf .pi-ceiling, .perf .pi-trot, .perf .pi-chips::after { display: none; }
+.perf .pi-seat:not(.asleep) { animation: none; }
+.still .pi-seat, .still .pi-seat::after, .still .pi-joint::after, .still .pi-ceiling, .still .pi-rug::after, .still .pi-dots i, .still .pi-lighter, .still .pi-chips svg, .still .pi-chips .pi-cart, .still .pi-chips::after, .still .pi-trot, .still .mg-end * { animation: none !important; }
+.still .pi-trot, .still .pi-lighter { display: none; }
+.tut .pi-trot { display: none; }

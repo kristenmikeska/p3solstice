@@ -1,0 +1,3 @@
+// Written by tools/femc-polaroids.py: the epilogue polaroids that have a picture (epilogue.js POLAROIDS).
+window.FEMC_POLAROIDS = ["hoax-backwards", "hoax-four-croissants", "hoax-ice-cream-and-hugs", "hoax-sleepover", "hoax-snow-way", "hoax-swings", "runners-four-seconds", "runners-napkin-math", "runners-snow-day-at-the-valley", "runners-two-chairs", "strangers-bad-coffee", "strangers-four-frames", "strangers-good-cards", "strangers-good-morning", "strangers-hot-floor", "strangers-pleats", "strangers-the-chair-by-the-window", "strangers-the-tent", "strangers-the-wall", "strangers-white-eyebrows"];
+window.FEMC_POLAROIDS_V = "09922f54";

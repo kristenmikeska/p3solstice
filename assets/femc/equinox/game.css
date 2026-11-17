@@ -1,0 +1,69 @@
+/* Persona 3: Equinox · Equinox-only rules on top of the generated red stylesheets (assets/femc/equinox/css/, made by
+   tools/equinox-css.py; never edit those). Loaded last by femc-equinox-game.html.
+   Kat, Nov 15 2026: Equinox is gloomier and darker than Solstice, with horror and creepiness; its Dark Hour is RED, not green.
+   - Solstice's Dark Hour and Tartarus pictures are painted green: here they're bled to blood red and darker by a filter, so
+     every reused backdrop (darkhour-*, tartarus-*, the 'darkhour' look) reads as Equinox's red night. New Equinox art is
+     painted red already (EQUINOX-ART-TODO), so the filter only touches those file names.
+   - Dark Hour scenes get a breathing oxblood vignette, film grain and a rare flicker. Reduced motion: still vignette, no
+     breathing, no flicker. */
+:root { --eqx-dh-filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(4) brightness(.44) contrast(1.28); }
+
+.gs-bg[style*="/darkhour-"], .g-bg[style*="/darkhour-"],
+.gs-bg[style*="/tartarus-"], .g-bg[style*="/tartarus-"],
+.gs-bg.darkhour, .g-bg.darkhour { filter: var(--eqx-dh-filter); }
+/* Any scene set in the Dark Hour (scene.js .gs-darkhour, from its place or time) on an ordinary night picture: drained to
+   red-black, as if the colour has been bled out of the town. Equinox's own eqx-* art is painted red already: left alone. */
+.gs.gs-darkhour .gs-bg:not([style*="/darkhour-"]):not([style*="/tartarus-"]):not([style*="/eqx-"]):not(.darkhour) { filter: var(--eqx-dh-filter); }
+
+/* The dread layer: while a scene is in the Dark Hour, or a Dark Hour / Tartarus backdrop is up. */
+.gs::after {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
+  background:
+    radial-gradient(ellipse 120% 95% at 50% 45%, transparent 38%, rgba(42, 5, 9, .55) 70%, rgba(7, 2, 3, .92) 100%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 3px);
+  transition: opacity 1.6s ease;
+}
+.gs.gs-darkhour::after, .gs:has(.gs-bg[style*="/darkhour-"])::after, .gs:has(.gs-bg[style*="/tartarus-"])::after, .gs:has(.gs-bg.darkhour)::after {
+  opacity: 1; animation: eqx-dread 7s ease-in-out infinite, eqx-flicker 23s steps(1) infinite;
+}
+@keyframes eqx-dread { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(.82); } }
+/* A rare stutter, as if the light lost its nerve. */
+@keyframes eqx-flicker { 0%, 61%, 61.6%, 62.4%, 100% { opacity: 1; } 61.3% { opacity: .55; } 62% { opacity: .8; } }
+@media (prefers-reduced-motion: reduce) {
+  .gs.gs-darkhour::after, .gs:has(.gs-bg[style*="/darkhour-"])::after, .gs:has(.gs-bg[style*="/tartarus-"])::after, .gs:has(.gs-bg.darkhour)::after { animation: none; }
+}
+.reduced .gs::after { animation: none !important; }
+
+/* ── Art batch 1 (Nov 15 2026): Kat's Equinox pictures in place of Solstice's (EQUINOX-TECH.md "Art batch 1") ── */
+/* Menu backdrops: the field menu, its pages and the Social Link screen (Solstice's rules are in the generated copies). */
+.g-fmh .g-fmh-bg { background-image: url("art/menu-day.webp?v=1") !important; }
+.g-fmh.dark .g-fmh-bg { background-image: url("art/menu-dark.webp?v=1") !important; }
+.g-pg-bg, .g-sl-bg { background-image: url("art/menu-day.webp?v=1"); }
+.g-fm-ov.is-dark .g-pg-bg, .g-sl.dark .g-sl-bg { background-image: url("art/menu-dark.webp?v=1"); }
+/* A couple link's two full bodies (config.js linkFig, menu.js cfgFigure): side by side, the second a step behind. */
+.g-sl-fig img.pair.p0 { translate: -8vw 0; z-index: 1; }
+.g-sl-fig img.pair.p1 { translate: 9vw 0; }
+@media (max-width: 700px), (max-aspect-ratio: 13/10) {
+  .g-sl-fig img.pair.p0 { translate: -12vw 0; }
+  .g-sl-fig img.pair.p1 { translate: 12vw 0; }
+}
+
+/* The Go Out map: Kat's painted map is Solstice pink; in Equinox it's bled to red and darker (the pins stay on top, unfiltered). */
+.g-city.has-art .g-city-map { background: none; }
+.g-city.has-art .g-city-map::before { content: ''; position: absolute; inset: 0; background: var(--art) center / cover no-repeat; filter: hue-rotate(24deg) saturate(1.25) brightness(.78) contrast(1.08); pointer-events: none; }
+
+/* Lost links (core.js deadLink, a route death's `dead.<id>` flag): the card in the list goes dark, the tarot lies face down
+   (its back: oxblood with a stopped clock ring), the figure fades to a grey ghost. Nov 16 2026. */
+.g-sl-card.lost { filter: grayscale(1) brightness(.55); box-shadow: inset 4px 0 0 #6b0f17; }
+.g-sl-card.lost .rv { color: #c9333f; }
+.g-sl-tarot.down img, .g-sl-tarot.down span { visibility: hidden; }
+.g-sl-tarot.down::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 22%, rgba(214, 196, 180, .5) 22.5% 23.5%, transparent 24% 31%, rgba(214, 196, 180, .28) 31.5% 32%, transparent 32.5%),
+    linear-gradient(90deg, transparent 49.4%, rgba(214, 196, 180, .55) 49.4% 50.6%, transparent 50.6%) 50% 26% / 100% 26% no-repeat,
+    repeating-linear-gradient(45deg, rgba(0, 0, 0, .25) 0 6px, transparent 6px 12px),
+    linear-gradient(160deg, #3b070d, #14050a 70%);
+  border: 2px solid rgba(214, 196, 180, .55); box-shadow: inset 0 0 0 6px #14050a, inset 0 0 0 7px rgba(201, 51, 63, .6);
+}
+.g-sl-art.lost .g-sl-fig { filter: grayscale(1) brightness(.6) contrast(.9); opacity: .55; }

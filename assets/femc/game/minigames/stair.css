@@ -1,0 +1,269 @@
+/* FemcStair (minigames/stair.js): the seventh stair, the strangers epilogue's listening game. Pink, near-black and bone only;
+   the stairwell dark and drained of colour. --listen 0-1 and --dark 0-1 are set by the JS.
+   States on .mg-st: still (reduced motion), calm (Reduce flashes), perf (Performance), in-kitchen, lights-off, black (the cut
+   at the bottom of the stairs), sitting (someone on the seventh stair), sting (a wrong sound followed), data-phase move /
+   freeze, won, lost, lights-on (lost). */
+.mg-st { --pk: #ff4f9e; --pk2: #ff9ac8; --pk3: #ffd1e6; --nt: #14070f; --bone: #e8ddd0; --listen: 0; --dark: .15;
+  position: fixed; inset: 0; z-index: 3000; overflow: hidden; color: #fff; background: #050103; user-select: none; -webkit-user-select: none;
+  touch-action: manipulation; font-family: system-ui, sans-serif; }
+
+/* the stairwell */
+.st-scene { position: absolute; inset: 0; background: radial-gradient(ellipse 40% 50% at 35% 40%, #1c0a13, #050103 75%); }
+.st-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 1.2s, filter 1.4s;
+  filter: brightness(calc(.42 - var(--dark) * .22)) saturate(calc(.4 - var(--dark) * .35)) contrast(1.1); }
+.st-bg-kitchen { opacity: 0; }
+.mg-st.in-kitchen .st-bg-kitchen { opacity: 1; }
+.mg-st.in-kitchen .st-bg-stairs { opacity: 0; }
+.st-halllight { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 45% 35% at 60% 100%, rgba(255, 207, 154, .2), transparent 70%); transition: opacity .25s; }
+.mg-st.lights-off .st-halllight { opacity: 0; }
+.st-shade { position: absolute; inset: 0; pointer-events: none; background: #3a0d22; mix-blend-mode: multiply; opacity: calc(.3 + var(--dark) * .4); }
+.st-vig { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 40% 50%, transparent calc(42% - var(--listen) * 22%), rgba(4, 1, 2, calc(.72 + var(--listen) * .25)));
+  box-shadow: inset 0 0 calc(var(--listen) * 180px) rgba(120, 10, 50, calc(var(--listen) * .55)); }
+.st-grain { position: absolute; inset: -40px; pointer-events: none; opacity: calc(.06 + var(--listen) * .16); mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .91 0 0 0 0 .8 0 0 0 0 .8 0 0 0 1.4 -.5'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: st-grain .4s steps(3) infinite; }
+@keyframes st-grain { 33% { transform: translate(-17px, 9px); } 66% { transform: translate(11px, -21px); } }
+/* the big stair number, ghostly, behind everything */
+.st-num { position: absolute; left: 6%; bottom: 14%; font: italic 400 clamp(90px, 18vw, 220px)/1 Georgia, 'Times New Roman', serif; color: rgba(232, 221, 208, .09); pointer-events: none; }
+/* someone on the seventh stair (the sharp moment) */
+.st-sit { position: absolute; left: 28%; top: 18%; width: min(26vw, 34vh); opacity: 0; pointer-events: none; filter: blur(.6px); }
+.st-sit img, .st-sit svg { display: block; width: 100%; height: auto; }
+.st-sit img ~ svg { display: none; }
+/* Kat's sit.webp came with its stairs and banister painted in (Nov 14): feather its edges into the stairwell */
+.st-sit img { -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 42%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 62% 58% at 50% 42%, #000 55%, transparent 100%); }
+.mg-st.sitting .st-sit { opacity: .9; }
+.st-sitter { transition: opacity .05s; }
+.mg-st.sitting .st-sitter { opacity: 1; }
+.st-black { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: #000; opacity: 0; }
+.mg-st.black .st-black { opacity: 1; }
+.st-sting { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; background: radial-gradient(ellipse at 50% 50%, transparent 30%, rgba(160, 20, 70, .7)); }
+.mg-st.sting .st-sting { animation: st-sting .6s ease-out; }
+@keyframes st-sting { 0% { opacity: 1; background-color: rgba(232, 221, 208, .12); } 100% { opacity: 0; } }
+
+/* the house map */
+.st-map { position: absolute; right: 2.5%; top: 50%; transform: translateY(-50%); width: min(430px, 40vw); max-height: 80vh; z-index: 2; overflow: visible; }
+.st-lbl { font: italic 600 9px system-ui; fill: rgba(232, 221, 208, .55); letter-spacing: .06em; }
+.st-src .st-glow { opacity: 0; transition: opacity .25s; }
+.st-src.on .st-glow { opacity: .7; }
+.st-up .st-glow { fill: var(--bone); }
+/* Kat's house.webp (Nov 14): the picture replaces the drawn bodies */
+.st-map.art .b { display: none; }
+.st-house { opacity: .92; }
+.st-map.art .st-src.on .st-glow { opacity: .5; mix-blend-mode: screen; }
+.st-up.on .st-glow { opacity: .45; }
+.st-bulb, .st-bulbglow { transition: opacity .25s; }
+.mg-st.lights-off .st-bulb { opacity: .15; }
+.mg-st.lights-off .st-bulbglow { opacity: 0; }
+.st-me { transition: transform .32s ease-out; }
+.st-me circle:first-child { animation: st-breathe 2.4s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes st-breathe { 50% { opacity: .08; } }
+.st-echo.ping, .st-pip.ping { animation: st-ping .7s ease-out; }
+@keyframes st-ping { 0% { opacity: .9; } 100% { opacity: 0; } }
+.st-odd { animation: st-odd 2.6s ease-in-out infinite; }
+@keyframes st-odd { 50% { opacity: .35; } }
+
+/* HUD */
+.st-top { position: absolute; left: 16px; right: 16px; top: 12px; display: flex; align-items: center; gap: 14px; z-index: 3; pointer-events: none; }
+.st-name, .st-title b { font: italic 900 clamp(18px, 2.4vw, 28px)/1 system-ui; letter-spacing: .06em; color: var(--pk); text-shadow: 2px 0 rgba(232, 221, 208, .35), -2px 0 var(--nt); }
+.st-phase { padding: 4px 12px; background: rgba(10, 3, 6, .85); border: 1px solid rgba(255, 154, 200, .35); font: italic 800 14px/1 system-ui; transform: skewX(-10deg); text-transform: uppercase; letter-spacing: .1em; }
+.mg-st[data-phase="move"] .st-phase { background: var(--pk); color: var(--nt); border-color: var(--pk); }
+.st-clock { margin-left: auto; font: 800 18px/1 system-ui; font-variant-numeric: tabular-nums; text-shadow: 0 1px 4px #000; opacity: .85; }
+.mg-st .lie { color: var(--bone) !important; text-shadow: 1px 0 var(--pk), -1px 0 rgba(0, 0, 0, .8); }
+.mg-st[data-phase="move"] .st-phase.lie, .st-phase.lie { background: var(--bone); color: var(--nt) !important; }
+.st-meters { position: absolute; left: 16px; top: 52px; display: grid; gap: 8px; width: min(300px, 54vw); z-index: 3; pointer-events: none; }
+.st-m { display: grid; grid-template-columns: 84px 1fr; align-items: center; gap: 8px; }
+.st-m small { font: italic 800 12px/1 system-ui; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+.st-m > span { position: relative; height: 12px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 154, 200, .3); transform: skewX(-14deg); }
+.st-m i { display: block; height: 100%; width: 0; background: var(--pk); transition: width .12s linear; }
+.st-housem i { background: linear-gradient(90deg, var(--pk2), var(--pk)); box-shadow: 0 0 10px rgba(255, 79, 158, .5); }
+.st-housem.bone i { background: var(--bone); box-shadow: 0 0 10px rgba(232, 221, 208, .4); }
+.st-housem.bone.subtle i { background: #d98aa6; }
+/* the notch: how loud her next step is */
+.st-housem u { position: absolute; top: -5px; bottom: -5px; width: 3px; margin-left: -1.5px; background: #fff; box-shadow: 0 0 6px #000; }
+.st-housem.over u { background: var(--pk3); }
+.st-listenm i { background: var(--bone); }
+.st-listenm > span { border-color: rgba(232, 221, 208, .3); }
+.st-where { margin: 4px 0 0; display: grid; gap: 3px; }
+.st-count { font: italic 900 20px/1 system-ui; letter-spacing: .04em; }
+.st-next { font: italic 600 13px/1.2 system-ui; color: var(--pk3); opacity: .85; }
+
+/* captions: every sound gets one */
+.st-caps { position: absolute; left: 16px; bottom: 112px; margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; z-index: 3; pointer-events: none; width: min(380px, 70vw); }
+.st-cap { position: relative; display: grid; grid-template-columns: 22px 1fr; align-items: center; gap: 6px; padding: 5px 10px; background: rgba(10, 3, 6, .86); border-left: 3px solid var(--pk2);
+  font: italic 600 13px/1.25 system-ui; transform: skewX(-8deg); animation: st-cap-in .25s ease-out; overflow: hidden; }
+.st-cap b { font-style: normal; color: var(--pk2); text-align: center; }
+.st-cap .st-ico { width: 22px; height: 22px; margin: -4px 7px -4px 0; vertical-align: middle; border-radius: 3px; mix-blend-mode: screen; } /* Kat's icons sit on near-black: screen drops it */
+.st-cap i { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--pk); }
+.st-cap.ev { border-left-color: var(--pk); }
+.st-cap.ev.wc { border-left-color: var(--bone); }
+.st-cap.ev.wc i { background: var(--bone); }
+.st-cap.bad { background: var(--bone); color: var(--nt); border-left-color: #6a1a3a; }
+.st-cap.bad b { color: #6a1a3a; }
+.st-cap.odd { color: var(--bone); border-left-color: var(--bone); font-family: Georgia, 'Times New Roman', serif; }
+.st-cap.odd b { color: var(--bone); }
+.st-cap.good { color: var(--pk3); }
+@keyframes st-cap-in { from { opacity: 0; transform: skewX(-8deg) translateX(-10px); } }
+.st-say { position: absolute; left: 50%; bottom: 84px; transform: translateX(-50%) skewX(-8deg); max-width: min(560px, 86vw); margin: 0; padding: 10px 18px; z-index: 3; pointer-events: none;
+  background: rgba(10, 3, 6, .9); border-left: 4px solid var(--pk); font: italic 700 clamp(15px, 1.6vw, 18px)/1.3 system-ui; text-align: center; opacity: 0; transition: opacity .25s; }
+.st-say.on { opacity: 1; }
+.st-say.warn { border-color: var(--pk3); }
+.st-say.bad { background: var(--bone); color: var(--nt); border-color: #6a1a3a; }
+.st-ghost { position: absolute; left: 36%; top: 30%; transform: translateX(-50%); margin: 0; z-index: 3; pointer-events: none; max-width: 60vw; text-align: center;
+  font: italic 500 clamp(17px, 2vw, 24px)/1.3 Georgia, 'Times New Roman', serif; letter-spacing: .03em; color: rgba(232, 221, 208, .75); text-shadow: 0 0 10px #000; }
+.st-ghost.on::after { content: '▍'; color: var(--pk); animation: st-caret .9s steps(2) infinite; }
+@keyframes st-caret { 50% { opacity: 0; } }
+
+/* buttons */
+.st-btns { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); display: flex; gap: 12px; z-index: 4; }
+.st-btns button { padding: 14px 30px; border: 2px solid var(--pk); background: rgba(10, 3, 6, .85); color: var(--pk3); font: italic 900 17px/1 system-ui; letter-spacing: .12em; text-transform: uppercase;
+  transform: skewX(-12deg); cursor: pointer; touch-action: manipulation; }
+.st-btns .st-step { background: var(--pk); color: var(--nt); }
+.st-btns .st-long { padding: 14px 18px; font-size: 14px; }
+.st-btns button:disabled { opacity: .3; cursor: default; }
+.mg-st[data-phase="freeze"] .st-step { background: rgba(10, 3, 6, .85); color: var(--pk3); }
+.st-help { position: absolute; left: 16px; right: 16px; bottom: 4px; margin: 0; z-index: 3; pointer-events: none; text-align: center; font-size: 12px; opacity: .5; }
+
+/* title card */
+.st-title { position: absolute; inset: 0; z-index: 8; display: grid; place-content: center; justify-items: center; gap: 12px; cursor: pointer; background:
+  radial-gradient(ellipse at 50% 55%, #22091a, #030102 70%); animation: st-tt-in .35s ease-out; }
+.st-title b { font-size: clamp(42px, 8vw, 104px); text-align: center; }
+.st-title small { font: italic 700 clamp(14px, 1.7vw, 19px)/1 system-ui; letter-spacing: .18em; text-transform: uppercase; color: var(--bone); }
+.st-title img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.st-note { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); margin: 0; z-index: 1; padding: 6px 14px; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
+  background: rgba(5, 1, 3, .85); border: 1px solid rgba(232, 221, 208, .35); font: 600 clamp(11px, 1.2vw, 13px)/1.2 system-ui; letter-spacing: .1em; text-transform: uppercase; color: var(--bone); }
+.st-title.out { animation: st-tt-out .45s ease-in forwards; pointer-events: none; }
+@keyframes st-tt-in { from { opacity: 0; } }
+@keyframes st-tt-out { to { opacity: 0; filter: blur(6px); } }
+
+/* the end */
+.mg-st.won .st-bg { filter: brightness(.6) saturate(.8) sepia(.25); }
+.mg-st.won .st-shade, .mg-st.won .st-grain { opacity: 0; transition: opacity .6s; }
+.mg-st.won .st-vig { background: radial-gradient(ellipse at 40% 55%, transparent 45%, rgba(20, 7, 15, .6)); box-shadow: none; }
+.mg-st.won .st-halllight { opacity: 1; background: radial-gradient(ellipse 60% 50% at 40% 60%, rgba(255, 207, 154, .18), transparent 70%); }
+.mg-st.lost .st-bg { filter: brightness(.22) saturate(0); transition: filter 2.4s; }
+.mg-st.lights-on .st-halllight { opacity: 1; background: radial-gradient(ellipse 30% 25% at 30% 12%, rgba(232, 221, 208, .28), transparent 70%); transition: opacity 1.4s; }
+.mg-st.won .st-top, .mg-st.won .st-meters, .mg-st.won .st-btns, .mg-st.won .st-help, .mg-st.won .st-caps,
+.mg-st.lost .st-top, .mg-st.lost .st-meters, .mg-st.lost .st-btns, .mg-st.lost .st-help, .mg-st.lost .st-caps { opacity: 0; transition: opacity .8s; pointer-events: none; }
+
+/* pause / end (same shapes as the other minigames) */
+.mg-st .mg-pause, .mg-st .mg-end { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; background: rgba(8, 2, 5, .9); z-index: 9; cursor: default; }
+.mg-st .mg-end { background: rgba(8, 2, 5, .74); animation: st-tt-in .8s ease-out; }
+.mg-st.won .mg-end { background: rgba(20, 7, 15, .6); }
+/* Kat's ending pictures (Nov 14), dimmed under the text */
+.st-end-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; opacity: .5; pointer-events: none; }
+.mg-st.won .st-end-art { opacity: .6; }
+.mg-st .mg-end.pic { background: linear-gradient(90deg, rgba(8, 2, 5, .55), rgba(8, 2, 5, .82) 50%, rgba(8, 2, 5, .55)); }
+.mg-st .mg-pause[hidden], .mg-st .mg-end[hidden] { display: none; }
+.mg-st .mg-pause b { font: italic 900 40px/1 system-ui; }
+.mg-st .mg-pause button, .mg-st .mg-end button { padding: 12px 26px; border: 0; background: var(--pk); color: var(--nt); font: italic 900 18px/1 system-ui; transform: skewX(-12deg); cursor: pointer; }
+.mg-st .st-end-head { margin: 0; font: italic 900 clamp(30px, 5vw, 52px)/1 system-ui; color: var(--pk); text-shadow: 3px 0 rgba(232, 221, 208, .4); text-align: center; }
+.mg-st.lost .st-end-head { color: var(--bone); text-shadow: none; font-weight: 700; letter-spacing: .04em; }
+.mg-st .mg-grade { font: italic 900 72px/1 system-ui; color: var(--pk3); }
+.mg-st.lost .mg-grade { color: rgba(232, 221, 208, .55); }
+.mg-st .mg-end dl { display: grid; grid-template-columns: auto auto; gap: 6px 20px; margin: 0; font-weight: 800; }
+.mg-st .mg-end dd { margin: 0; text-align: right; color: var(--pk2); }
+.mg-st .mg-end-say { margin: 0; max-width: 460px; text-align: center; font: italic 500 17px/1.4 Georgia, 'Times New Roman', serif; opacity: .88; padding: 0 16px; }
+
+/* phones: the map on top, meters over it, captions above the buttons */
+@media (max-width: 720px) {
+  .st-map { left: 50%; right: auto; top: 118px; transform: translateX(-50%); width: min(92vw, 380px); max-height: 46vh; }
+  .st-meters { top: 44px; width: calc(100vw - 32px); }
+  .st-where { grid-auto-flow: column; justify-content: space-between; align-items: baseline; }
+  .st-count { font-size: 16px; }
+  .st-caps { bottom: 96px; width: calc(100vw - 32px); }
+  .st-cap { font-size: 12px; }
+  .st-say { bottom: auto; top: 46%; }
+  .st-ghost { left: 50%; top: 38%; }
+  .st-btns { bottom: 22px; }
+  .st-btns button { padding: 14px 22px; font-size: 15px; }
+  .st-help { display: none; }
+  .st-num { display: none; }
+  .st-sit { left: 50%; transform: translateX(-50%); top: 30%; width: 40vw; }
+  .st-clock { font-size: 15px; }
+}
+
+/* Performance: no grain, no breathing */
+.mg-st.perf .st-grain { display: none; }
+.mg-st.perf .st-me circle:first-child, .mg-st.perf .st-odd { animation: none; }
+.mg-st.perf .st-sit { filter: none; }
+
+/* Reduce flashes: no hard cut, a soft sting, the figure fades slowly */
+.mg-st.calm .st-black { transition: opacity .4s; }
+.mg-st.calm .st-sit, .mg-st.calm .st-sitter { transition: opacity .35s; }
+.mg-st.calm.sting .st-sting { animation: st-sting-soft .8s ease-out; }
+@keyframes st-sting-soft { 0% { opacity: .5; } 100% { opacity: 0; } }
+.mg-st.calm .st-grain { animation-duration: 1.2s; }
+.mg-st.calm .st-ghost.on::after { animation: none; }
+
+/* reduced motion: no shake or bobbing, crossfades only */
+.mg-st.still .st-grain, .mg-st.still .st-me circle:first-child, .mg-st.still .st-odd, .mg-st.still .st-ghost.on::after, .mg-st.still .st-cap { animation: none; }
+.mg-st.still .st-me { transition: none; }
+.mg-st.still .st-sit, .mg-st.still .st-sitter { transition: opacity .4s; }
+.mg-st.still .st-black { transition: opacity .4s; }
+.mg-st.still.sting .st-sting { animation: st-sting-soft .8s ease-out; }
+/* the first-time tutorial's practice stairs (Nov 11 2026): calm and lit, no grain, no ghost captions */
+.mg-st.tut .st-bg { filter: brightness(.78) saturate(.75) contrast(1.02); }
+.mg-st.tut .st-shade { opacity: .12; }
+.mg-st.tut .st-vig { opacity: .4; }
+.mg-st.tut .st-grain, .mg-st.tut .st-ghost, .mg-st.tut .st-help, .mg-st.tut .st-sit { display: none; }
+
+/* ── polish (Nov 11 2026; stair.js "polish" notes), with restraint: dust turning in the hall light, a shadow at the top of the
+   stairs that breathes, the house map's small lives (moonlight in the window, a draught, the radiator's shimmer, the koi's
+   ripples, the radio's dial, the hall clock's pendulum), a print where she sets her foot, the counter ticking, a small weight in
+   the view on each step, the meters easing, Listening's heartbeat once it's past 60. None of these is a tell: they run the same
+   whatever the house is doing. .still: none of it; .calm: no heartbeat glow; .perf: no dust, breath or map lives. ── */
+.st-dust { position: absolute; inset: 0; pointer-events: none; opacity: calc(.35 - var(--dark, .2) * .2);
+  background-image: radial-gradient(circle, rgba(255, 220, 190, .8) 0 1px, transparent 1.4px), radial-gradient(circle, rgba(255, 220, 190, .55) 0 .8px, transparent 1.2px);
+  background-size: 190px 230px, 260px 210px; background-position: 20px 40px, 120px 0;
+  mask-image: radial-gradient(ellipse 40% 45% at 60% 90%, #000, transparent 75%); -webkit-mask-image: radial-gradient(ellipse 40% 45% at 60% 90%, #000, transparent 75%);
+  animation: st-dust 46s linear infinite; }
+@keyframes st-dust { to { background-position: 80px -190px, 30px -260px; } }
+.mg-st.lights-off .st-dust { opacity: 0; transition: opacity .25s; }
+.st-breath { position: absolute; left: 10%; top: -10%; width: 60%; height: 60%; pointer-events: none; border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(8, 2, 5, .55), transparent 65%); opacity: calc(.25 + var(--dark, .2) * .5); animation: st-breath 9s ease-in-out infinite; }
+@keyframes st-breath { 0%, 100% { transform: scale(1) translate(0, 0); } 45% { transform: scale(1.08, 1.12) translate(1%, 2%); } 55% { transform: scale(1.07, 1.1) translate(1%, 2%); } }
+.mg-st.won .st-breath { opacity: 0; transition: opacity .8s; }
+.st-scene { transition: transform .2s; }
+.mg-st.stepped .st-scene { animation: st-weight .42s ease-out; }
+.mg-st.stepped-long .st-scene { animation: st-weight .75s ease-out; }
+@keyframes st-weight { 35% { transform: translateY(2px) scale(1.004); } }
+/* the map's small lives */
+.st-moon { opacity: .07; animation: st-moon 11s ease-in-out infinite; }
+@keyframes st-moon { 50% { opacity: .14; } }
+.st-draft { opacity: 0; animation: st-draft 7s ease-in-out infinite; }
+@keyframes st-draft { 0%, 40% { opacity: 0; transform: translate(0, 0); } 60% { opacity: .25; } 100% { opacity: 0; transform: translate(10px, 4px); } }
+.st-heat { opacity: .16; animation: st-heat 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes st-heat { 50% { opacity: .32; transform: translateY(-1.5px) skewX(6deg); } }
+.st-rip { opacity: 0; transform-box: fill-box; transform-origin: center; animation: st-ripple 5.5s ease-out infinite; }
+.st-rip.two { animation-delay: 2.6s; }
+@keyframes st-ripple { 0% { opacity: .5; transform: scale(.5); } 60%, 100% { opacity: 0; transform: scale(2.6); } }
+.st-koi { opacity: .5; animation: st-koi 13s ease-in-out infinite; }
+@keyframes st-koi { 0%, 100% { transform: translateX(0); } 45% { transform: translateX(6px) scaleX(-1); } 50% { transform: translateX(6px); } }
+.st-dial { opacity: .3; animation: st-dial 4.4s steps(1) infinite; }
+@keyframes st-dial { 0%, 100% { opacity: .3; } 41% { opacity: .18; } 43% { opacity: .34; } 70% { opacity: .26; } }
+.st-pend { transform-origin: 285.4px 244px; animation: st-pend 2s ease-in-out infinite alternate; }
+@keyframes st-pend { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+.st-print { fill: none; stroke: var(--pk2); stroke-width: 1; opacity: 0; transform-box: fill-box; transform-origin: center; animation: st-print 1.6s ease-out forwards; }
+.st-print.loud { stroke: var(--bone); stroke-width: 1.4; }
+@keyframes st-print { 0% { opacity: .7; transform: scale(.6); } 100% { opacity: 0; transform: scale(2.2); } }
+/* the HUD */
+.st-housem u { transition: left .25s ease-out; }
+.st-m i { transition: width .18s ease-out; }
+.st-count.tick { animation: st-tick .35s ease-out; }
+@keyframes st-tick { 0% { transform: translateY(-4px); opacity: .4; } }
+.mg-st.near-heard .st-listenm > span { animation: st-heart 1s ease-in-out infinite; }
+@keyframes st-heart { 0%, 40%, 100% { transform: skewX(-14deg) scale(1); } 10% { transform: skewX(-14deg) scale(1.04, 1.3); } 22% { transform: skewX(-14deg) scale(1.02, 1.12); } }
+.mg-st.near-heard .st-listenm i { box-shadow: 0 0 10px rgba(232, 221, 208, .55); }
+.mg-st.near-heard .st-listenm small { animation: st-heartc 1s ease-in-out infinite; }
+@keyframes st-heartc { 10% { color: var(--bone); } }
+.mg-st .mg-end:not([hidden]) .mg-grade { animation: st-grade 1.2s ease-out both; }
+@keyframes st-grade { 0% { opacity: 0; filter: blur(8px); transform: scale(1.15); } }
+.mg-st .mg-end:not([hidden]) dl > * { animation: st-tt-in .6s ease-out both; animation-delay: .6s; }
+/* settings */
+.mg-st.calm .mg-st.near-heard .st-listenm i, .mg-st.calm.near-heard .st-listenm i { box-shadow: none; }
+.mg-st.calm.near-heard .st-listenm small { animation: none; }
+.mg-st.perf .st-dust, .mg-st.perf .st-breath, .mg-st.perf .st-life { display: none; }
+.mg-st.perf.stepped .st-scene, .mg-st.perf.stepped-long .st-scene { animation: none; }
+.mg-st.tut .st-breath { display: none; }
+.mg-st.still .st-dust, .mg-st.still .st-breath, .mg-st.still .st-life *, .mg-st.still .st-scene, .mg-st.still .st-count, .mg-st.still .st-listenm > span, .mg-st.still .st-listenm small, .mg-st.still .mg-end * { animation: none !important; transition: none !important; }

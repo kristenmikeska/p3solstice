@@ -1,0 +1,261 @@
+/* FemcMarket (minigames/market.js): the fish market at Incheon. UI chrome pink and black only (Kat's palette rule: #ff4f9e /
+   #14070f family, no blue / purple / gold chrome); the scene (sea, ice, fish, sellers) may be any colour.
+   States on .mg-mk: still (reduced motion). Parts: .mk-tide (the chart), .mk-quay (the morning plays out), .mk-stall. */
+.mg-mk { --pk: #ff4f9e; --pk2: #ff9ac8; --pk3: #ffd1e6; --nt: #14070f; --nt2: #2a0f22; --paper: #fff4f9; --bone: #e8ddd0;
+  position: fixed; inset: 0; z-index: 3000; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; color: var(--paper);
+  background: var(--nt); font-family: system-ui, -apple-system, 'Helvetica Neue', sans-serif; user-select: none; -webkit-user-select: none; }
+.mg-mk button { font: inherit; cursor: pointer; }
+.mg-mk kbd { font: 700 10px/1 system-ui; padding: 2px 4px; border-radius: 4px; background: rgba(20, 7, 15, .5); color: var(--pk3); margin-left: 4px; vertical-align: 1px; }
+
+/* backdrop: art / the bg picture, else a drawn grey harbour morning */
+.mk-bg { position: absolute; inset: 0; z-index: 0; }
+.mk-drawn { position: absolute; inset: 0; background: linear-gradient(#3a2430, #5a3a46 46%, #2a1a22 46%, #14070f); }
+.mk-bgimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.42) saturate(.85); }
+.mk-bgimg:not([src]) { display: none; }
+.mk-bg::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, transparent 30%, rgba(20, 7, 15, .75)); }
+
+/* top bar */
+.mk-top { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 16px; background: linear-gradient(rgba(20, 7, 15, .95), rgba(20, 7, 15, .7)); border-bottom: 2px solid var(--pk); }
+.mk-top > b { font: italic 900 15px/1 system-ui; letter-spacing: .08em; text-transform: uppercase; color: var(--pk); }
+.mk-step { font: italic 800 14px/1 system-ui; color: var(--pk3); }
+.mk-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 0 auto; padding: 0; list-style: none; }
+.mk-list li { display: flex; align-items: center; gap: 5px; padding: 4px 9px; border: 1px solid rgba(255, 154, 200, .35); border-radius: 999px; font: 700 12px/1 system-ui; color: rgba(255, 244, 249, .7); transform: skewX(-8deg); }
+.mk-list li i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--pk2); }
+.mk-list li small { font-weight: 600; opacity: .75; }
+.mk-list li.now { border-color: var(--pk); color: var(--paper); background: rgba(255, 79, 158, .18); }
+.mk-list li.got i { border-color: transparent; }
+.mk-list li.got.good i { background: var(--pk); }
+.mk-list li.got.fair i { background: var(--pk3); }
+.mk-list li.got.bad i { background: #7a6a72; }
+.mk-list li.skip { text-decoration: line-through; opacity: .45; }
+.mk-purse { padding: 5px 12px; background: var(--pk); color: var(--nt); font: italic 900 15px/1 system-ui; transform: skewX(-10deg); }
+
+.mk-main { position: relative; z-index: 1; min-height: 0; overflow: auto; padding: 14px 16px; display: grid; }
+.mk-tip { margin: 0; font-size: 13px; line-height: 1.4; color: rgba(255, 244, 249, .78); }
+
+/* part 1: the tide chart */
+.mk-tide { align-self: center; display: grid; grid-template-columns: minmax(220px, 290px) minmax(0, 1fr); gap: 14px 18px; max-width: 1100px; width: 100%; margin: 0 auto; }
+.mk-card { grid-row: span 2; align-self: start; padding: 14px 16px; background: var(--paper); color: var(--nt); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%); box-shadow: 0 6px 0 var(--pk); }
+.mk-card b { display: block; margin-bottom: 8px; font: italic 900 16px/1.1 system-ui; color: var(--pk); text-transform: uppercase; letter-spacing: .04em; }
+.mk-card dl { margin: 0; display: grid; gap: 3px; font-size: 13px; }
+.mk-card dt { font-weight: 800; text-transform: uppercase; font-size: 10px; letter-spacing: .1em; opacity: .6; margin-top: 6px; }
+.mk-card dd { margin: 0; font-weight: 700; }
+.mk-chart { width: 100%; height: auto; max-height: 52vh; background: rgba(20, 7, 15, .82); border: 2px solid rgba(255, 79, 158, .5); border-radius: 6px; touch-action: none; cursor: ew-resize; }
+.mk-chart text { fill: rgba(255, 209, 230, .7); font: 600 11px/1 system-ui; }
+.mk-chart text.lab { font-size: 11px; fill: var(--pk3); }
+.mk-chart text.pk { fill: var(--pk); font-weight: 800; }
+.mk-chart .pinT { fill: var(--nt); font: 900 12px/1 system-ui; }
+.mk-ctl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mk-ctl [data-t] { width: 40px; height: 40px; border: 2px solid var(--pk); border-radius: 50%; background: var(--nt); color: var(--pk); font-size: 22px; line-height: 1; }
+.mk-when { min-width: 170px; text-align: center; font: italic 900 18px/1 system-ui; }
+.mk-go, .mk-qres button, .mk-buy { padding: 11px 24px; border: 0; background: var(--pk); color: var(--nt); font: italic 900 16px/1 system-ui !important; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
+.mk-go { margin-left: auto; }
+.mk-tide .mk-tip { grid-column: 2; }
+
+/* part 1, the quay */
+.mk-quay { position: relative; align-self: center; width: 100%; max-width: 1000px; margin: 0 auto; }
+.mk-qsvg { display: block; width: 100%; height: auto; max-height: 62vh; border: 2px solid rgba(255, 79, 158, .5); border-radius: 6px; background: var(--nt); }
+.mk-qsvg text.lab { fill: var(--pk3); font: 700 11px/1 system-ui; }
+.mk-qsvg text.pk { fill: var(--pk); font-weight: 900; }
+.mk-qsvg text.clock { fill: var(--paper); font: italic 900 28px/1 system-ui; }
+.mk-qres { position: absolute; left: 50%; bottom: 18px; translate: -50% 0; width: min(420px, 90%); padding: 16px 18px; display: grid; gap: 8px; justify-items: start; background: rgba(20, 7, 15, .94); border-left: 5px solid var(--pk); animation: mk-up .35s ease-out; }
+.mk-qres[hidden] { display: none; }
+.mk-qres b { font: italic 900 22px/1 system-ui; color: var(--pk); text-transform: uppercase; }
+.mk-qres p { margin: 0; font-size: 14px; line-height: 1.4; }
+.mk-qres .mk-score { font-weight: 900; color: var(--pk3); }
+
+/* part 2, the stalls */
+.mk-stall { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 16px; align-items: start; max-width: 1100px; width: 100%; margin: 0 auto; }
+.mk-stall.in { animation: mk-in .4s ease-out; }
+.mk-stall.out { animation: mk-out .38s ease-in forwards; }
+.mk-seller { display: grid; gap: 8px; justify-items: center; }
+.mk-fig { position: relative; width: 150px; height: 200px; }
+.mk-fig svg, .mk-fig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
+.mk-say { position: relative; width: 100%; padding: 10px 12px; background: var(--paper); color: var(--nt); font-size: 13px; line-height: 1.35; border-radius: 4px; min-height: 64px; }
+.mk-say::before { content: ''; position: absolute; top: -9px; left: 50%; translate: -50% 0; border: 9px solid transparent; border-top: 0; border-bottom-color: var(--paper); }
+.mk-say b { display: block; font: italic 900 12px/1.2 system-ui; color: var(--pk); text-transform: uppercase; letter-spacing: .06em; }
+.mk-say.pop { animation: mk-pop .25s ease-out; }
+.mk-temper { display: flex; gap: 5px; margin: 0; padding: 0; list-style: none; min-height: 12px; }
+.mk-temper li { width: 22px; height: 8px; background: rgba(255, 154, 200, .2); transform: skewX(-20deg); }
+.mk-temper li.on { background: var(--pk); }
+
+.mk-ice { display: grid; gap: 12px; min-width: 0; }
+.mk-specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.mk-specs button { position: relative; width: 100%; padding: 6px 6px 22px; border: 2px solid transparent; border-radius: 6px; background: linear-gradient(#eef3f4, #cfdadd); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6), 0 3px 0 rgba(20, 7, 15, .6); }
+.mk-specs button svg { display: block; width: 100%; height: auto; }
+.mk-specs button.sel { border-color: var(--pk); box-shadow: 0 0 0 3px rgba(255, 79, 158, .35), 0 3px 0 var(--pk); }
+.mk-specs button:disabled { opacity: .35; cursor: default; }
+.mk-specs .tag { position: absolute; left: 8px; bottom: 5px; padding: 2px 8px; background: var(--nt); color: var(--paper); font: italic 900 12px/1.2 system-ui; font-style: normal; transform: rotate(-3deg); }
+.mk-specs kbd { position: absolute; right: 6px; bottom: 5px; }
+
+.mk-look { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(190px, 1fr); gap: 10px 14px; align-items: center; }
+.mk-look[hidden], .mk-hag[hidden] { display: none; }
+.mk-big { width: 100%; height: auto; max-height: 40vh; padding: 8px; border-radius: 8px; background: radial-gradient(ellipse at 40% 30%, #f6fafa, #c9d6da); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .6), 0 4px 0 rgba(20, 7, 15, .6); touch-action: none; cursor: pointer; }
+.mk-tools { display: grid; gap: 7px; }
+.mk-tools [data-tool], .mk-leave, .mk-hbtn button { padding: 9px 14px; border: 2px solid var(--pk); background: rgba(20, 7, 15, .85); color: var(--paper); font: 800 14px/1.1 system-ui; text-align: left; border-radius: 3px; }
+.mk-tools [data-tool]:hover, .mk-leave:hover, .mk-hbtn button:hover:not(:disabled) { background: rgba(255, 79, 158, .22); }
+.mk-leave { border-color: rgba(255, 154, 200, .4); color: rgba(255, 244, 249, .7); }
+.mk-look .mk-tip { grid-column: 1 / -1; }
+
+/* the haggle */
+.mk-hag { display: grid; gap: 12px; padding: 14px 16px; background: rgba(20, 7, 15, .92); border: 2px solid var(--pk); border-radius: 6px; }
+.mk-hhead { margin: 0; font-size: 15px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
+.mk-hhead .mk-offer { font: italic 900 26px/1 system-ui; color: var(--pk); }
+.mk-hhead span { margin-left: auto; opacity: .8; }
+.mk-mtr { position: relative; height: 34px; margin: 6px 12px 10px; background: var(--nt2); border-radius: 4px; touch-action: none; cursor: ew-resize; outline: none; }
+.mk-mtr:focus-visible { box-shadow: 0 0 0 3px rgba(255, 79, 158, .5); }
+.mk-mtr .fill { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, rgba(255, 79, 158, .25), var(--pk)); border-radius: 4px 0 0 4px; }
+.mk-mtr .knob { position: absolute; top: -6px; width: 16px; height: 46px; translate: -50% 0; background: var(--paper); border: 3px solid var(--pk); border-radius: 4px; }
+.mk-mtr .cap { position: absolute; top: -10px; bottom: -10px; width: 3px; translate: -50% 0; background: var(--paper); }
+.mk-mtr .cap::after { content: 'his price'; position: absolute; top: -14px; left: 50%; translate: -50% 0; white-space: nowrap; font: 800 10px/1 system-ui; color: var(--pk3); }
+.mk-mtr .worth { position: absolute; top: -4px; bottom: -4px; width: 0; translate: -50% 0; border-left: 3px dashed var(--bone); }
+.mk-mtr .worth::after { content: 'worth'; position: absolute; bottom: -16px; left: 0; translate: -50% 0; font: 800 10px/1 system-ui; color: var(--bone); }
+.mk-mtr .ticks i { position: absolute; top: 4px; bottom: 4px; width: 2px; translate: -50% 0; background: rgba(255, 244, 249, .55); }
+.mk-hbtn { display: flex; flex-wrap: wrap; gap: 8px; }
+.mk-hbtn [data-h=offer] { background: var(--pk); color: var(--nt); border-color: var(--pk); font-style: italic; font-weight: 900; }
+.mk-hbtn button:disabled { opacity: .4; cursor: default; }
+.mk-hbtn button[hidden] { display: none; }
+
+/* the talk strip */
+.mk-talk { position: relative; z-index: 3; display: flex; align-items: flex-end; gap: 10px; min-height: 64px; padding: 6px 16px 12px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.mk-talk.on { opacity: 1; pointer-events: auto; cursor: pointer; }
+.mk-talk.solar { flex-direction: row-reverse; }
+.mk-talk img { width: 64px; height: 64px; object-fit: cover; object-position: 50% 12%; border-radius: 50%; border: 3px solid var(--pk); background: var(--nt2); }
+.mk-talk img[hidden] { display: none; }
+.mk-talk p { margin: 0; max-width: 640px; padding: 9px 14px; background: var(--paper); color: var(--nt); font-size: 14px; line-height: 1.35; border-radius: 4px; box-shadow: 4px 4px 0 var(--pk); }
+.mk-talk p b { display: block; font: italic 900 11px/1.2 system-ui; color: var(--pk); text-transform: uppercase; letter-spacing: .08em; }
+
+/* title card */
+.mk-title { position: absolute; inset: 0; z-index: 8; display: grid; place-content: center; justify-items: center; gap: 12px; cursor: pointer;
+  background: repeating-linear-gradient(-30deg, transparent 0 40px, rgba(255, 79, 158, .05) 40px 42px), radial-gradient(ellipse, #2a0f22, var(--nt)); animation: mk-fade .4s ease-out; }
+.mk-title b { font: italic 900 clamp(46px, 9vw, 110px)/.95 system-ui; color: var(--pk); letter-spacing: .02em; text-shadow: 4px 4px 0 var(--nt), 7px 7px 0 rgba(255, 154, 200, .35); transform: skewX(-6deg); text-align: center; }
+.mk-title small { font: italic 700 clamp(14px, 1.8vw, 19px)/1 system-ui; letter-spacing: .2em; text-transform: uppercase; color: var(--pk3); }
+.mk-title img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mk-title.out { animation: mk-fade .45s ease-in reverse forwards; pointer-events: none; }
+
+/* pause and end */
+.mg-mk .mg-pause, .mg-mk .mg-end { position: absolute; inset: 0; z-index: 9; display: grid; place-content: center; justify-items: center; gap: 14px; background: rgba(20, 7, 15, .9); }
+.mg-mk .mg-pause[hidden], .mg-mk .mg-end[hidden] { display: none; }
+.mg-mk .mg-pause b { font: italic 900 40px/1 system-ui; color: var(--pk); }
+.mg-mk .mg-pause button, .mg-mk .mg-end button { padding: 12px 28px; border: 0; border-radius: 999px; background: var(--pk); color: var(--nt); font: italic 900 18px/1 system-ui; }
+.mg-mk .mg-pause button + button { background: transparent; color: var(--pk); box-shadow: inset 0 0 0 2px var(--pk); }
+.mg-mk .mk-stamp { position: relative; display: grid; place-items: center; }
+.mg-mk .mk-stamp img { width: clamp(140px, 22vw, 240px); height: auto; }
+.mg-mk .mk-stamp img + .mg-grade { display: none; }
+.mg-mk .mg-grade { font: italic 900 clamp(90px, 16vw, 170px)/1 system-ui; color: var(--pk); text-shadow: .05em .05em 0 var(--pk2); }
+.mg-mk .mg-end dl { display: grid; grid-template-columns: auto auto; gap: 6px 22px; margin: 0; font-weight: 800; }
+.mg-mk .mg-end dd { margin: 0; text-align: right; color: var(--pk2); }
+.mg-mk .mg-end-say { margin: 0; max-width: 460px; text-align: center; font-style: italic; opacity: .85; }
+.mg-mk:has(.mg-end:not([hidden])) .mk-talk { z-index: 10; }
+
+@keyframes mk-in { from { opacity: 0; transform: translateX(40px); } }
+@keyframes mk-out { to { opacity: 0; transform: translateX(-40px); } }
+@keyframes mk-up { from { opacity: 0; transform: translateY(14px); } }
+@keyframes mk-pop { from { transform: scale(.94); } }
+@keyframes mk-fade { from { opacity: 0; } }
+.mg-mk.still *, .mg-mk.still *::before, .mg-mk.still *::after { animation: none !important; transition: none !important; }
+
+/* phones */
+@media (max-width: 720px) {
+  .mk-top { padding: 8px 12px; }
+  .mk-list { margin: 0; order: 3; width: 100%; }
+  .mk-main { padding: 10px 12px; }
+  .mk-tide { grid-template-columns: 1fr; }
+  .mk-card { grid-row: auto; }
+  .mk-tide .mk-tip { grid-column: 1; }
+  .mk-go { margin-left: 0; }
+  .mk-stall { grid-template-columns: 1fr; }
+  .mk-seller { grid-template-columns: 90px 1fr; justify-items: stretch; align-items: center; }
+  .mk-fig { width: 90px; height: 120px; grid-row: span 2; }
+  .mk-look { grid-template-columns: 1fr; }
+  .mk-talk img { width: 48px; height: 48px; }
+  .mk-talk p { font-size: 13px; }
+}
+/* the tutorial's practice card (Nov 11 2026; market.js practice(), FemcTutorial over it): its own tide, fish and stall */
+.mk-prac { position: absolute; z-index: 40; left: 50%; top: 50%; translate: -50% -50%; width: min(640px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow: auto; box-sizing: border-box;
+  display: grid; gap: 12px; padding: 16px; background: rgba(20, 7, 15, .96); border: 2px solid var(--pk); border-radius: 8px; box-shadow: 0 20px 60px rgba(0, 0, 0, .7); }
+.mk-prac [hidden] { display: none !important; }
+.mk-pr-tide { display: grid; gap: 10px; }
+.mk-pr-call { margin-left: auto; padding: 5px 12px; font: italic 900 14px/1 system-ui; color: var(--nt); background: var(--pk3); transform: skewX(-10deg); }
+.mk-pr-call.ontime { background: var(--pk); }
+.mk-pr-fish { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(170px, 1fr); gap: 12px; align-items: center; }
+.mk-pr-fish .mk-big { cursor: pointer; touch-action: none; }
+.mk-pr-hag .mk-say { min-height: 0; }
+@media (max-width: 620px) { .mk-pr-fish { grid-template-columns: 1fr; } }
+
+/* ── polish (Nov 11 2026; market.js "polish" block): the harbour alive behind everything, fish glistening on the ice, the seller
+   reacting, the haggle meter's tension, coins to the seller, the end card's stamp. .still kills it (rule above); .calm drops
+   flashes and pulses; .perf drops the ambient layer. ── */
+.mk-amb { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+.mk-shim { position: absolute; left: -10%; right: -10%; top: 46%; height: 30%; opacity: .5; mix-blend-mode: screen;
+  background: repeating-linear-gradient(90deg, transparent 0 40px, rgba(255, 209, 230, .12) 40px 46px, transparent 46px 110px), repeating-linear-gradient(90deg, transparent 0 70px, rgba(255, 209, 230, .08) 70px 74px, transparent 74px 160px);
+  mask-image: linear-gradient(transparent, #000 30%, #000 60%, transparent); -webkit-mask-image: linear-gradient(transparent, #000 30%, #000 60%, transparent); animation: mk-shim 7s linear infinite; }
+@keyframes mk-shim { to { background-position: 110px 0, -160px 0; } }
+.mk-gull { position: absolute; left: -6%; top: var(--y); width: 30px; fill: none; stroke: rgba(255, 236, 244, .75); stroke-width: 2; stroke-linecap: round; animation: mk-gull var(--t) var(--d) linear infinite, mk-flap .5s ease-in-out infinite alternate; }
+@keyframes mk-gull { 0% { transform: translate(0, 0); } 50% { transform: translate(55vw, 3vh); } 100% { transform: translate(115vw, -2vh); } }
+@keyframes mk-flap { to { scale: 1 .55; } }
+/* the ice and the fish */
+.mk-specs button { overflow: hidden; }
+.mk-specs button::after, .mk-look::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, transparent 40%, rgba(255, 255, 255, .55) 48%, transparent 56%); background-size: 260% 100%; background-position: 130% 0; animation: mk-glint 4.2s ease-in-out infinite; mix-blend-mode: soft-light; }
+.mk-specs li:nth-child(2) button::after { animation-delay: 1.3s; } .mk-specs li:nth-child(3) button::after { animation-delay: 2.6s; }
+.mk-look { position: relative; }
+.mk-look::after { bottom: auto; height: min(40vh, 60%); border-radius: 8px; animation-duration: 5.5s; }
+@keyframes mk-glint { 0%, 55% { background-position: 130% 0; } 85%, 100% { background-position: -30% 0; } }
+.mk-specs button::before { content: ''; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(circle, rgba(255, 255, 255, .9) 0 1px, transparent 1.5px), radial-gradient(circle, rgba(255, 255, 255, .7) 0 1px, transparent 1.4px); background-size: 46px 38px, 64px 52px; background-position: 6px 8px, 30px 22px; animation: mk-ice 2.6s ease-in-out infinite alternate; opacity: .5; }
+@keyframes mk-ice { to { opacity: .95; background-position: 7px 7px, 31px 23px; } }
+.mk-specs button:not(:disabled):hover svg, .mk-specs button.sel svg { animation: mk-wiggle 1.6s ease-in-out infinite; transform-origin: 50% 70%; }
+@keyframes mk-wiggle { 25% { transform: rotate(-1.2deg) translateY(-1px); } 75% { transform: rotate(1deg); } }
+/* the seller */
+.mk-fig { transform-origin: 50% 100%; animation: mk-breathe 4.4s ease-in-out infinite; }
+@keyframes mk-breathe { 50% { transform: scale(1.012, 1.02); } }
+.mk-fig[data-mood="huff"] { animation: mk-huff .5s ease-in-out 2; }
+@keyframes mk-huff { 25% { transform: translateX(-4px) rotate(-2deg) scale(1.03); } 75% { transform: translateX(4px) rotate(2deg) scale(1.03); } }
+.mk-fig[data-mood="grumble"] { animation: mk-grumble .7s ease-in-out; }
+@keyframes mk-grumble { 40% { transform: translateY(3px) scale(1.03, .97); } }
+.mk-fig[data-mood="hop"] { animation: mk-hop .8s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes mk-hop { 30% { transform: translateY(-14px) scale(.97, 1.04); } 55% { transform: translateY(0) scale(1.05, .95); } }
+.mk-fig[data-mood="turn"] { animation: mk-turn .5s ease-out forwards; }
+@keyframes mk-turn { to { transform: scaleX(-1) translateX(6px); opacity: .85; } }
+.mk-fig[data-mood="huff"]::after { content: ''; position: absolute; left: 50%; top: 4%; width: 46px; height: 30px; margin-left: -23px; background: radial-gradient(circle at 30% 60%, rgba(255, 244, 249, .7) 0 6px, transparent 7px), radial-gradient(circle at 70% 40%, rgba(255, 244, 249, .6) 0 5px, transparent 6px); animation: mk-steam .9s ease-out forwards; }
+@keyframes mk-steam { from { opacity: 1; transform: translateY(0) scale(.6); } to { opacity: 0; transform: translateY(-26px) scale(1.4); } }
+.mk-temper li { transition: transform .25s, background .25s; }
+.mk-temper li:not(.on) { animation: mk-pip .4s ease-out; }
+@keyframes mk-pip { 0% { transform: scale(1.6); } }
+/* the haggle meter: tension */
+.mk-mtr .knob { transition: left .18s cubic-bezier(.3, 1.4, .5, 1); }
+.mk-mtr .fill { transition: width .18s cubic-bezier(.3, 1.4, .5, 1); }
+.mk-mtr .cap { transition: left .6s cubic-bezier(.3, 1.2, .4, 1); }
+.mk-mtr .cap::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 10px; margin-left: -5px; background: rgba(255, 79, 158, .35); filter: blur(4px); animation: mk-cap 1.3s ease-in-out infinite; }
+@keyframes mk-cap { 50% { opacity: .3; } }
+.mk-mtr.tense { animation: mk-tense calc(1.4s - var(--tense, 0) * .9s) ease-in-out infinite; }
+@keyframes mk-tense { 50% { box-shadow: 0 0 0 2px rgba(255, 79, 158, .7), 0 0 calc(10px + var(--tense, 0) * 20px) rgba(255, 79, 158, .6); } }
+.mk-mtr.tense .knob { animation: mk-shake calc(.5s - var(--tense, 0) * .3s) linear infinite; }
+@keyframes mk-shake { 25% { translate: calc(-50% - 1px) 0; } 75% { translate: calc(-50% + 1px) 0; } }
+.mk-mtr.near .knob { background: #fff; box-shadow: 0 0 12px rgba(255, 79, 158, .9); }
+.mk-mtr.jolt { animation: mk-jolt .4s ease-out; }
+@keyframes mk-jolt { 20% { transform: translateX(-6px); } 45% { transform: translateX(5px); } 70% { transform: translateX(-2px); } }
+.mk-purse.tick { animation: mk-purse .7s ease-out; }
+@keyframes mk-purse { 15% { transform: skewX(-10deg) scale(1.14); background: #fff; } }
+.mk-fx { position: absolute; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; }
+.mk-coin { position: absolute; width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 12%, #ffb3d4 14% 45%, #e0347f 72%); box-shadow: inset 0 0 0 1.5px #8e1d52, 0 2px 3px rgba(0, 0, 0, .5); animation: mk-coin .85s cubic-bezier(.4, 0, .6, 1) forwards; }
+@keyframes mk-coin { 0% { transform: translate(0, 0) scale(.4) rotateY(0); opacity: 0; } 15% { opacity: 1; transform: translate(0, -8px) scale(1) rotateY(180deg); }
+  55% { transform: translate(calc(var(--tx) * .5), calc(var(--ty) * .5 - 50px)) rotateY(540deg); } 100% { transform: translate(var(--tx), var(--ty)) scale(.7) rotateY(900deg); opacity: .4; } }
+/* talk strip, quay result, end card */
+.mk-talk.say img { animation: mk-talkbob .45s ease-in-out 3; }
+@keyframes mk-talkbob { 30% { transform: translateY(-3px) rotate(-3deg); } 70% { transform: translateY(1px) rotate(2deg); } }
+.mk-talk.say p { animation: mk-pop .3s cubic-bezier(.2, 1.6, .4, 1); }
+.mk-qres:not([hidden]) { animation: mk-up .45s cubic-bezier(.2, 1.4, .4, 1); }
+.mk-qres:not([hidden]) b { animation: mk-slam .5s .1s cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes mk-slam { 0% { transform: scale(2.2) rotate(-6deg); opacity: 0; } }
+.mg-mk .mg-end:not([hidden]) .mk-stamp { animation: mk-stamp .7s .1s cubic-bezier(.2, 1.5, .4, 1) both; }
+@keyframes mk-stamp { 0% { transform: scale(3) rotate(-26deg); opacity: 0; } 60% { transform: scale(.9) rotate(-6deg); opacity: 1; } 100% { transform: scale(1) rotate(-8deg); } }
+.mg-mk .mg-end:not([hidden]) .mk-stamp::after { content: ''; position: absolute; inset: -10%; border: 4px solid var(--pk); border-radius: 50%; animation: mk-ring .8s .45s ease-out both; pointer-events: none; }
+@keyframes mk-ring { 0% { transform: scale(.6); opacity: 0; } 30% { opacity: .9; } 100% { transform: scale(1.5); opacity: 0; } }
+.mg-mk .mg-end:not([hidden]) dl > * { animation: mk-up .4s ease-out both; }
+.mg-mk .mg-end:not([hidden]) dl > :nth-child(n+3) { animation-delay: .35s; } .mg-mk .mg-end:not([hidden]) dl > :nth-child(n+5) { animation-delay: .5s; }
+.mg-mk .mg-end:not([hidden]) dl > :nth-child(n+7) { animation-delay: .65s; } .mg-mk .mg-end:not([hidden]) dl > :nth-child(n+9) { animation-delay: .8s; } .mg-mk .mg-end:not([hidden]) dl > :nth-child(n+11) { animation-delay: .95s; }
+/* Reduce flashes / Performance */
+.mg-mk.calm .mk-mtr.tense, .mg-mk.calm .mk-mtr .cap::before, .mg-mk.calm .mk-specs button::after, .mg-mk.calm .mk-look::after, .mg-mk.calm .mg-end .mk-stamp::after, .mg-mk.calm .mk-purse.tick { animation: none; }
+.mg-mk.calm .mk-mtr.near .knob { box-shadow: none; }
+.mg-mk.perf .mk-amb, .mg-mk.perf .mk-specs button::before { display: none; }
+.mg-mk.perf .mk-fig, .mg-mk.perf .mk-specs button svg, .mg-mk.perf .mk-specs button::after, .mg-mk.perf .mk-look::after { animation: none; }

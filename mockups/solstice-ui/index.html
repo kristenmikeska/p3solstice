@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Solstice UI Mockup</title>
+<!-- DESIGN MOCKUP ONLY (not wired to the game). Persona 3: Solstice UI in a Reload-style restyle.
+     Screens: 1 field menu (day) · 2 field menu (Dark Hour) · 3 dialogue · 4 Social Link list · 5 title.
+     Keys: 1-5 or [ ] switch screens · ↑↓ move · Enter advance/choose · P palette. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,700;1,600;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cond: "Barlow Condensed", "Avenir Next Condensed", "Arial Narrow", sans-serif;
+  --body: "Barlow Semi Condensed", "Avenir Next", "Helvetica Neue", sans-serif;
+  --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+
+  /* Day: an indigo-to-gold dawn */
+  --deep: #120d3a; --indigo: #26207a; --violet: #5a3a9e; --dusk: #b2588a; --amber: #f29a4a; --gold: #ffc53d; --gold-2: #ffe08a;
+  --paper: #fffaf0; --list: #ffe6a6; --list-shadow: rgba(18, 13, 58, .55); --ghost: rgba(255, 236, 190, .17);
+  --sil: #ffc53d; --panel: rgba(18, 13, 58, .82); --panel-edge: #ffc53d; --sel-ink: #120d3a; --bar: #fffaf0;
+  --wash: linear-gradient(165deg, #0f0b33 0%, #241e78 34%, #5b3a9f 56%, #c0628a 74%, #f59e4c 88%, #ffd36b 100%);
+  --rim: #ffc53d;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #07051a; color: var(--paper); overflow: hidden; }
+body { font-family: var(--body); -webkit-font-smoothing: antialiased; }
+img { display: block; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+/* Palette trial (P key): Dawn is the indigo-and-gold plan; Rose brings P3P's pink back as the accent; Blend keeps the gold
+   highlights and lets pink carry the silhouettes, the list text and the dawn's horizon. Dark Hour screens stay green. */
+html[data-pal="rose"] .tt { --tbar-a: #d24b8f; }
+html[data-pal="blend"] .tt { --tbar-a: #b2437f; }
+html[data-pal="rose"] .scr:not(.dark) { --glow: rgba(255, 95, 168, .55); --horizon: rgba(255, 120, 180, .45); --gold: #ff5fa8; --gold-2: #ffb3d6; --sil: #ff5fa8; --panel-edge: #ff5fa8; --list: #ffd3e8; --rim: #ff5fa8; --violet: #6a3492;
+  --wash: linear-gradient(165deg, #120a2e 0%, #33196a 34%, #74307e 56%, #d24b8f 76%, #ff8fbf 90%, #ffd0e4 100%); }
+html[data-pal="blend"] .scr:not(.dark) { --glow: rgba(255, 197, 61, .45); --horizon: rgba(255, 95, 168, .45); --sil: #ff5fa8; --panel-edge: #ff5fa8; --list: #ffd3e8; --dusk: #e04f94;
+  --wash: linear-gradient(165deg, #0f0b33 0%, #241e78 32%, #6a3492 52%, #e04f94 72%, #ff9fb8 86%, #ffd36b 100%); }
+/* The logo follows the palette: gold letters at Dawn, P3P pink for Blend and Rose */
+html[data-pal="dawn"] .tt .sl-word { stroke: url(#sl-gold); }
+html[data-pal="dawn"] .tt .sl-logo text[fill] { fill: #ffd36b; }
+.mk .pal { margin-left: 6px; border-left: 1px solid rgba(255, 255, 255, .18); border-radius: 0 999px 999px 0; }
+.mk .pal i { font-style: normal; color: var(--gold); }
+
+/* ───────── mockup chrome: the screen switcher ───────── */
+.mk { position: fixed; z-index: 50; top: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; padding: 3px;
+  background: rgba(7, 5, 26, .55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 999px; opacity: .55; transition: opacity .2s; }
+.mk:hover, .mk:focus-within { opacity: 1; }
+.mk button { font: 600 12px/1 var(--body); letter-spacing: .04em; padding: 7px 11px; border-radius: 999px; color: rgba(255, 255, 255, .78); white-space: nowrap; }
+.mk button b { color: var(--gold); margin-right: 4px; font-weight: 700; }
+.mk button[aria-selected="true"] { background: var(--paper); color: var(--deep); }
+.mk button[aria-selected="true"] b { color: #c4860a; }
+.mk-tag { font: 700 10px/1 var(--body); letter-spacing: .2em; color: var(--gold); padding: 0 8px 0 10px; align-self: center; }
+
+/* ───────── stage & screens ───────── */
+.stage { position: fixed; inset: 0; overflow: hidden; }
+.scr { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+.scr.on { visibility: visible; }
+.scr.dark {
+  --deep: #020805; --indigo: #062114; --violet: #0e3b1f; --gold: #ffc53d; --gold-2: #ffe08a;
+  --list: #9dffb4; --list-shadow: rgba(0, 0, 0, .7); --ghost: rgba(120, 255, 150, .10); --sil: #2bff74;
+  --panel: rgba(2, 10, 5, .86); --panel-edge: #4dff8a; --sel-ink: #031007; --bar: #eafff0;
+  --wash: linear-gradient(165deg, #000 0%, #02130a 40%, #0a3b1c 70%, #1d7a3a 92%, #5dff8f 100%); --rim: #4dff8a;
+}
+
+/* Background scene: monochrome photo pushed through the dawn (or Dark Hour) wash, like Reload's blue rooms */
+.bg { position: absolute; inset: 0; background: var(--deep); }
+.bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.15) brightness(1.05); }
+.bg::after { content: ""; position: absolute; inset: 0; background: var(--wash); mix-blend-mode: multiply; }
+.bg::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--wash); opacity: .42; mix-blend-mode: screen; }
+.bg.full img { filter: saturate(1.05); }
+.bg.full::after { background: linear-gradient(180deg, rgba(18, 13, 58, 0) 55%, rgba(18, 13, 58, .55) 100%), linear-gradient(200deg, rgba(255, 197, 61, .22), rgba(38, 32, 122, .1) 50%); mix-blend-mode: normal; }
+.bg.full::before { display: none; }
+/* Light streaks: thin diagonal rays of dawn across the scene */
+.rays { position: absolute; inset: -20%; pointer-events: none; background:
+  repeating-linear-gradient(115deg, transparent 0 140px, rgba(255, 224, 138, .07) 140px 150px, transparent 150px 260px, rgba(255, 255, 255, .05) 260px 262px);
+  mix-blend-mode: screen; }
+.dark .rays { background: repeating-linear-gradient(115deg, transparent 0 180px, rgba(77, 255, 138, .06) 180px 186px, transparent 186px 330px); }
+
+/* Giant ghosted words */
+.ghost { position: absolute; font: italic 900 clamp(120px, 24vw, 330px)/.78 var(--cond); letter-spacing: -.02em; text-transform: uppercase;
+  color: var(--ghost); white-space: nowrap; pointer-events: none; user-select: none; }
+.ghost.outline { color: transparent; -webkit-text-stroke: 2px var(--ghost); }
+
+/* Corona: Haenim's sun rays (SVG drawn by JS into every .corona) */
+.corona { position: absolute; pointer-events: none; color: var(--gold); }
+.corona svg { width: 100%; height: 100%; overflow: visible; animation: spin 22s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Character art bleeding off the screen, with a gold (or Dark Hour green) offset silhouette */
+.art { position: absolute; pointer-events: none; }
+.art.fade { -webkit-mask-image: linear-gradient(174deg, #000 74%, transparent 95%); mask-image: linear-gradient(174deg, #000 74%, transparent 95%); }
+.art img { width: 100%; height: auto; filter: drop-shadow(16px 6px 0 var(--sil)) drop-shadow(0 0 30px rgba(0, 0, 0, .35)); }
+.dark .art img { filter: drop-shadow(16px 6px 0 var(--sil)) drop-shadow(0 0 40px rgba(43, 255, 116, .35)) saturate(.85); }
+/* Full-body figures, zoomed by head size so everyone comes out the same size: .fig marks the top centre of the head,
+   and each image carries its own measurements (--ht head top, --hf head-to-chin, --hx head centre, --ar width/height) */
+.art.figs { inset: 0; }
+.fig { position: absolute; width: 0; height: 0; left: var(--fx); top: var(--fy); }
+.art .fig img { position: absolute; max-width: none; width: auto; --H: calc(var(--head) / var(--hf));
+  height: var(--H); top: calc(var(--H) * var(--ht) * -1); left: calc(var(--H) * var(--ar) * var(--hx) * -1); }
+
+/* Date box: WEEKDAY / DARK HOUR ghost, big date, the sun and the moon together */
+.date { position: absolute; top: clamp(44px, 6vh, 56px); right: clamp(14px, 2.4vw, 34px); z-index: 6; text-align: right; }
+.date .dg { position: absolute; right: -6px; top: -20px; font: italic 900 clamp(54px, 7.4vw, 96px)/.8 var(--cond); color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 224, 138, .55); letter-spacing: -.01em; white-space: nowrap; text-transform: uppercase;
+  background: linear-gradient(90deg, rgba(255, 197, 61, .0), rgba(255, 197, 61, .28)); -webkit-background-clip: text; background-clip: text; }
+.dark .date .dg { -webkit-text-stroke-color: rgba(77, 255, 138, .6); background-image: linear-gradient(90deg, rgba(77, 255, 138, 0), rgba(77, 255, 138, .3)); }
+.date .row { position: relative; display: flex; align-items: center; gap: 12px; justify-content: flex-end; }
+.date .d { font: italic 800 clamp(38px, 4.6vw, 58px)/.9 var(--cond); color: var(--paper); text-shadow: 3px 3px 0 var(--deep); letter-spacing: -.01em; }
+.date .wd { display: inline-block; font: italic 700 clamp(15px, 1.5vw, 19px)/1 var(--cond); background: var(--paper); color: var(--deep); padding: 3px 12px 3px 8px; margin-left: 8px; text-shadow: none; letter-spacing: .02em;
+  clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%); vertical-align: 70%; }
+.date .tod { position: relative; font: italic 500 clamp(17px, 1.7vw, 22px)/1.1 var(--serif); color: var(--gold-2); margin: 4px 74px 0 0; letter-spacing: .02em; }
+.dark .date .tod { color: #9dffb4; }
+.dl .date::before { content: ""; position: absolute; z-index: -1; right: -40px; left: -70px; top: -14px; bottom: -12px; background: linear-gradient(90deg, rgba(18, 13, 58, 0), rgba(18, 13, 58, .78) 30%); clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%); }
+.dl .date { isolation: isolate; }
+.sunmoon { width: clamp(54px, 5.4vw, 68px); height: clamp(54px, 5.4vw, 68px); flex: none; }
+.sunmoon .sm-rays { transform-origin: 34px 34px; animation: spin 30s linear infinite; }
+
+/* ───────── shared: the slanted, staggered list with a gold slash ───────── */
+.list { position: absolute; margin: 0; padding: 0; list-style: none; transform: rotate(-7deg); transform-origin: 0 50%; }
+.list li { position: relative; margin-left: var(--x, 0); }
+.list .it { position: relative; display: inline-block; font: italic 800 var(--fs, 44px)/.86 var(--cond); text-transform: uppercase; letter-spacing: -.005em;
+  color: var(--list); text-shadow: 3px 3px 0 var(--list-shadow); padding: 2px 14px 2px 8px; white-space: nowrap; transition: color .12s, transform .16s cubic-bezier(.2, .9, .3, 1.4); }
+.list .it span { position: relative; z-index: 2; }
+.list .it:hover { color: var(--paper); }
+.list .bar, .list .slash, .list .ring { position: absolute; pointer-events: none; opacity: 0; }
+.list .bar { inset: -3px -16px -3px -10px; background: var(--bar); z-index: 1; clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%); transform-origin: 0 50%; }
+.list .slash { z-index: 0; left: -34px; right: -46px; top: -12px; bottom: -14px; background: linear-gradient(100deg, var(--gold) 0%, var(--gold-2) 55%, var(--gold) 100%);
+  clip-path: polygon(0 62%, 100% 0, 100% 34%, 4% 100%); }
+.list .ring { z-index: 0; width: 1.9em; height: 1.9em; left: -1.15em; top: 50%; margin-top: -.95em; }
+.list li.sel .it { color: var(--sel-ink); text-shadow: none; transform: translateX(10px) scale(1.12); transform-origin: 0 50%; }
+.list li.sel .bar, .list li.sel .slash, .list li.sel .ring { opacity: 1; }
+.list li.sel .bar { animation: barIn .16s cubic-bezier(.2, .9, .3, 1) both; }
+.list li.sel .slash { animation: slashIn .3s cubic-bezier(.2, .9, .2, 1) both; }
+.list li.sel .ring { animation: ringIn .4s cubic-bezier(.2, .9, .3, 1.3) both; }
+@keyframes barIn { from { transform: scaleX(.15); } to { transform: none; } }
+@keyframes slashIn { from { clip-path: polygon(0 62%, 0 58%, 0 92%, 0 100%); } to { clip-path: polygon(0 62%, 100% 0, 100% 34%, 4% 100%); } }
+@keyframes ringIn { from { transform: scale(.2) rotate(-90deg); opacity: 0; } to { transform: none; opacity: 1; } }
+/* Entry: rows slide in from the right, staggered */
+.scr.enter .list li { animation: rowIn .38s cubic-bezier(.15, .9, .25, 1) both; animation-delay: calc(var(--i) * 22ms + 120ms); }
+@keyframes rowIn { from { transform: translateX(120px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* guide (bottom right) */
+.guide { position: absolute; right: clamp(14px, 2.4vw, 34px); bottom: clamp(14px, 3vh, 26px); z-index: 6; text-align: right; }
+.guide::before { content: ""; position: absolute; z-index: -1; inset: -12px -60px -40px -70px; background: linear-gradient(90deg, rgba(18, 13, 58, 0), rgba(18, 13, 58, .82) 30%); clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%); }
+.dark .guide::before { background: linear-gradient(90deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, .8) 30%); }
+.guide .g1 { font: italic 600 clamp(19px, 1.9vw, 24px)/1.1 var(--serif); color: var(--paper); }
+.guide .g2 { display: block; font: 600 10px/1 var(--body); letter-spacing: .26em; text-transform: uppercase; color: var(--gold); margin: 4px 0 8px; padding-top: 4px;
+  border-top: 1px solid currentColor; width: min(280px, 60vw); margin-left: auto; text-align: left; }
+.keys { display: flex; gap: 14px; justify-content: flex-end; font: 600 13px/1 var(--body); color: rgba(255, 255, 255, .9); }
+.keys kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; margin-right: 5px; border-radius: 11px; background: var(--paper); color: var(--deep);
+  font: 700 11px/1 var(--body); }
+
+/* ───────── 1/2 FIELD MENU ───────── */
+.fm .ghost.side { left: -2vw; top: 50%; transform: translateY(-50%) rotate(-90deg) translateX(-0%); transform-origin: center; left: -26vh; font-size: clamp(130px, 28vh, 230px); width: 100vh; text-align: center; }
+.fm .ghost.back { right: -4vw; bottom: -4vh; font-size: clamp(140px, 22vw, 300px); transform: rotate(-7deg); }
+.fm .fig { --fx: min(21vw, 40vh); --fy: 8vh; --head: 22vh; transform: rotate(-6deg); }
+.fm .wallet { position: absolute; z-index: 5; top: clamp(48px, 7vh, 64px); left: clamp(16px, 3vw, 40px); background: var(--paper); color: var(--deep);
+  padding: 6px 30px 7px 14px; clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%); box-shadow: 6px 6px 0 var(--gold); }
+.fm .wallet b { display: block; font: italic 800 clamp(24px, 2.3vw, 30px)/1 var(--cond); }
+.fm .wallet small { font: italic 500 13px/1 var(--serif); color: var(--violet); }
+.dark .fm .wallet small, .dark.fm .wallet small { color: #0e6b30; }
+.fm .wallet + .wallet { top: calc(clamp(48px, 7vh, 64px) + 62px); box-shadow: 6px 6px 0 var(--rim); }
+.fm .list { left: 41%; top: 50%; translate: 0 -50%; --fs: clamp(30px, 5.3vh, 46px); }
+.fm .list li { margin-left: var(--x); }
+.fm .party { position: absolute; z-index: 5; right: clamp(14px, 2.4vw, 34px); top: 50%; translate: 0 -46%; display: grid; gap: 10px; width: clamp(200px, 19vw, 250px); }
+.pm { position: relative; display: grid; grid-template-columns: 58px 1fr; gap: 10px; align-items: center; padding: 6px 16px 6px 6px; background: var(--panel);
+  clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%); border-left: 3px solid var(--panel-edge); }
+.pm:nth-child(2) { margin-right: 12px; } .pm:nth-child(3) { margin-right: 24px; } .pm:nth-child(4) { margin-right: 36px; }
+.pm .face { --box: 58px; position: relative; width: var(--box); height: var(--box); overflow: hidden; background: linear-gradient(160deg, var(--violet), var(--deep)); clip-path: polygon(14% 0, 100% 0, 86% 100%, 0 100%); }
+.pm .face img { position: absolute; max-width: none; width: auto; --H: calc(var(--box) * .5 / var(--fs));
+  height: var(--H); left: calc(var(--box) * .5 - var(--H) * var(--ar) * var(--cx)); top: calc(var(--box) * .56 - var(--H) * var(--cy)); }
+.pm .nm { font: italic 500 17px/1 var(--serif); color: var(--paper); display: flex; justify-content: space-between; align-items: baseline; }
+.pm .nm small { font: italic 700 12px/1 var(--cond); color: var(--gold); letter-spacing: .04em; }
+.pm .gauge { display: grid; grid-template-columns: 22px 1fr 30px; align-items: center; gap: 5px; margin-top: 5px; font: 700 10px/1 var(--cond); letter-spacing: .06em; color: rgba(255, 255, 255, .7); }
+.pm .gauge i { height: 5px; background: rgba(255, 255, 255, .14); transform: skewX(-25deg); position: relative; overflow: hidden; }
+.pm .gauge i::after { content: ""; position: absolute; inset: 0; width: var(--v); background: var(--c, var(--gold)); }
+.pm .gauge em { font: italic 700 12px/1 var(--cond); color: var(--paper); text-align: right; }
+.pm.lead { border-left-color: var(--gold); }
+.pm.lead::after { content: "LEADER"; position: absolute; right: 18px; top: 6px; font: 700 8px/1 var(--body); letter-spacing: .2em; color: var(--gold); opacity: .8; }
+.pm.lead .nm small { margin-right: 46px; }
+.fm .party h3 { margin: 0 0 2px; font: italic 900 30px/1 var(--cond); color: var(--paper); text-transform: uppercase; letter-spacing: .01em; text-shadow: 3px 3px 0 var(--deep); }
+.fm .party h3 span { color: var(--gold); }
+.dark .fm .party h3 span, .dark.fm .party h3 span { color: #4dff8a; }
+.dh-clock { position: absolute; z-index: 4; left: 50%; bottom: 3vh; translate: -50% 0; font: italic 800 12px/1 var(--body); letter-spacing: .3em; color: rgba(157, 255, 180, .65); display: none; }
+.dark .dh-clock { display: block; }
+/* entry motion for the menu */
+.scr.enter.fm .art { animation: artIn .55s cubic-bezier(.15, .9, .25, 1) both; }
+.scr.enter.fm .party .pm { animation: rowIn .4s cubic-bezier(.15, .9, .25, 1) both; }
+.scr.enter.fm .party .pm:nth-child(3) { animation-delay: 50ms; } .scr.enter.fm .party .pm:nth-child(4) { animation-delay: 100ms; } .scr.enter.fm .party .pm:nth-child(5) { animation-delay: 150ms; }
+@keyframes artIn { from { transform: translateX(-90px) rotate(-14deg); opacity: 0; } }
+.scr.enter .ghost { animation: ghostIn .9s cubic-bezier(.15, .9, .25, 1) both; }
+@keyframes ghostIn { from { opacity: 0; translate: 80px 0; } }
+
+/* ───────── 3 DIALOGUE ───────── */
+.dl .art { --ph: 78vh; bottom: 0; height: var(--ph); }
+.dl .art img { width: auto; height: 100%; }
+/* The speaker hangs from the face, not the picture's edge: their face centre lands at --fcx whatever the framing */
+.dl .art.left { --fcx: 17vw; left: calc(var(--fcx) + var(--nx, 0vw) - var(--ph) * var(--ar, .914) * var(--cx, .66)); }
+.dl .art.left img { filter: drop-shadow(-14px 4px 0 var(--indigo)) drop-shadow(8px 0 0 var(--gold)); }
+.dl .art.right { right: 0; transform: scaleX(-1); opacity: .96; }
+.dl .art.right img { filter: drop-shadow(-14px 4px 0 var(--indigo)) brightness(.86) saturate(.9); }
+.dl .art.speaking img { animation: bob .5s ease-out; }
+@keyframes bob { 40% { transform: translateY(-8px); } }
+.box { position: absolute; z-index: 5; left: 49.5%; bottom: clamp(18px, 5vh, 46px); width: min(780px, 58vw); translate: -46% 0; }
+.box .shell { position: relative; min-height: 150px; padding: 34px 54px 30px 64px; background: linear-gradient(100deg, rgba(18, 13, 58, .94), rgba(38, 32, 122, .9) 70%, rgba(90, 58, 158, .86));
+  clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%); box-shadow: inset 0 0 0 1px rgba(255, 224, 138, .18); }
+.box .shell::before { content: ""; position: absolute; left: 3%; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, var(--gold), var(--gold-2) 40%, transparent); }
+.box .shell::after { content: ""; position: absolute; right: -40px; top: -40px; width: 200px; height: 200px; opacity: .14; background: var(--corona-bg) center/contain no-repeat; }
+.box .line { margin: 0; font: 500 clamp(19px, 1.85vw, 25px)/1.42 var(--body); color: #fff; min-height: 2.84em; }
+.box .line .cur { display: inline-block; width: .5em; }
+.box .next { position: absolute; right: 7%; bottom: 14px; width: 26px; height: 15px; background: var(--gold); clip-path: polygon(0 0, 100% 0, 50% 100%); animation: nudge 1s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateY(5px); } }
+.tag { position: absolute; z-index: 2; left: -38px; top: -26px; display: flex; align-items: center; gap: 12px; padding: 7px 34px 8px 42px; background: var(--paper); color: var(--deep);
+  clip-path: polygon(0 50%, 26px 0, 100% 0, calc(100% - 12px) 100%, 26px 100%); filter: drop-shadow(0 0 0 #000); }
+.tag::after { content: ""; position: absolute; left: 0; bottom: -8px; width: 70%; height: 4px; }
+.tag b { font: italic 800 clamp(23px, 2.2vw, 29px)/1 var(--cond); letter-spacing: .015em; }
+.tag small { font: 700 9px/1 var(--body); letter-spacing: .3em; color: var(--violet); padding-left: 10px; border-left: 1px solid rgba(18, 13, 58, .3); }
+.tag-slash { position: absolute; z-index: 1; left: -60px; top: -34px; width: 300px; height: 52px; background: var(--gold); clip-path: polygon(0 80%, 100% 0, 100% 22%, 6% 100%); }
+.choices { position: absolute; z-index: 6; right: 30vw; bottom: calc(clamp(18px, 5vh, 46px) + 200px); padding: 18px 26px 18px 22px; min-width: 300px;
+  background: linear-gradient(110deg, rgba(18, 13, 58, .94), rgba(38, 32, 122, .92)); clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%); }
+.choices .list { position: relative; transform: rotate(-3deg); --fs: clamp(22px, 2.3vw, 28px); }
+.choices .list li { margin: 4px 0 4px var(--x); }
+.choices .it { text-transform: none; font-family: var(--body); font-style: italic; font-weight: 600; letter-spacing: 0; }
+.choices[hidden] { display: none; }
+.choices:not([hidden]) { animation: popIn .26s cubic-bezier(.2, .9, .3, 1.2) both; }
+@keyframes popIn { from { transform: translateX(40px) skewX(-8deg); opacity: 0; } }
+.dlhud { position: absolute; z-index: 6; right: clamp(14px, 2.4vw, 34px); bottom: clamp(10px, 2vh, 18px); }
+.scr.enter.dl .art.left { animation: slideL .5s cubic-bezier(.15, .9, .25, 1) both; }
+.scr.enter.dl .art.right { animation: slideR .5s cubic-bezier(.15, .9, .25, 1) .06s both; }
+.scr.enter.dl .box { animation: boxIn .45s cubic-bezier(.15, .9, .25, 1) .12s both; }
+.scr.enter .date { animation: dateIn .45s cubic-bezier(.15, .9, .25, 1) .1s both; }
+@keyframes slideL { from { translate: -120px 0; opacity: 0; } }
+@keyframes slideR { from { translate: 120px 0; opacity: 0; } }
+@keyframes boxIn { from { transform: translateY(40px) skewX(-6deg); opacity: 0; } }
+@keyframes dateIn { from { transform: translateX(60px); opacity: 0; } }
+
+/* ───────── 4 SOCIAL LINK LIST ───────── */
+.sl .ghost.diag { z-index: 3; opacity: .85; right: -8vw; top: 50%; translate: 0 -50%; transform: rotate(-62deg); font-size: clamp(160px, 30vh, 280px); color: transparent; -webkit-text-stroke: 0;
+  background: linear-gradient(90deg, rgba(255, 236, 190, .12), rgba(255, 236, 190, .42)); -webkit-background-clip: text; background-clip: text; }
+.sl .head { position: absolute; z-index: 5; left: clamp(16px, 4vw, 54px); top: clamp(48px, 8vh, 62px); }
+.sl .head h2 { margin: 0; font: italic 900 clamp(46px, 6vw, 72px)/.8 var(--cond); letter-spacing: -.01em; color: var(--paper); text-shadow: 4px 4px 0 var(--deep); }
+.sl .head h2::after { content: ""; display: block; width: 130%; height: 7px; margin-top: 4px; background: var(--gold); clip-path: polygon(0 40%, 100% 0, 100% 50%, 0 100%); }
+.sl .head p { margin: 8px 0 0; font: italic 500 16px/1.2 var(--serif); color: var(--gold-2); }
+.cards { position: absolute; z-index: 4; left: clamp(16px, 4vw, 54px); top: calc(clamp(48px, 8vh, 62px) + 104px); margin: 0; padding: 0; list-style: none; width: min(540px, 44vw); }
+.cards li { margin: 0 0 6px var(--x); }
+.card { position: relative; display: grid; grid-template-columns: 52px 1fr auto; gap: 0 14px; align-items: center; width: 100%; text-align: left; padding: 4px 30px 4px 10px;
+  background: linear-gradient(100deg, rgba(18, 13, 58, .95), rgba(38, 32, 122, .9)); clip-path: polygon(2.5% 0, 100% 0, 97.5% 100%, 0 100%);
+  transition: transform .18s cubic-bezier(.2, .9, .3, 1.3); }
+.card .num { display: grid; place-items: center; width: 44px; height: 50px; font: italic 600 var(--nfs, 22px)/1 var(--serif); color: var(--deep); background: var(--list);
+  clip-path: polygon(0 0, 100% 0, 100% 78%, 78% 100%, 0 100%); }
+.card .ar { font: italic 800 clamp(24px, 2.4vw, 30px)/.9 var(--cond); text-transform: uppercase; color: var(--list); letter-spacing: .005em; }
+.card .who { display: block; font: italic 500 clamp(15px, 1.4vw, 17px)/1.15 var(--serif); color: #fff; margin-top: 2px; }
+.card .who small { font: 600 10px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 230, 166, .55); margin-left: 6px; font-style: normal; }
+.card .rk { text-align: right; font: italic 700 11px/1 var(--cond); letter-spacing: .14em; color: var(--list); }
+.card .rk b { font: italic 900 clamp(34px, 3.4vw, 42px)/.8 var(--cond); margin-left: 4px; letter-spacing: -.02em; color: #fff; }
+.card .rk b.max { background: linear-gradient(180deg, var(--gold-2), var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.card .pips { grid-column: 2 / 4; display: flex; gap: 3px; margin-top: 2px; }
+.card .pips i { width: 11px; height: 4px; background: rgba(255, 255, 255, .18); transform: skewX(-30deg); }
+.card .pips i.on { background: var(--gold); }
+.card .cslash { position: absolute; right: -10px; top: 0; bottom: 0; width: 120px; background: var(--gold); clip-path: polygon(62% 0, 100% 0, 100% 100%, 22% 100%); opacity: 0; }
+.cards li.sel .card { background: var(--paper); transform: translateX(14px) scale(1.04); }
+.cards li.sel .card .ar, .cards li.sel .card .rk, .cards li.sel .card .rk b { color: var(--deep); }
+.cards li.sel .card .who { color: var(--violet); }
+.cards li.sel .card .who small { color: rgba(18, 13, 58, .5); }
+.cards li.sel .card .num { background: var(--deep); color: var(--gold); }
+.cards li.sel .card .pips i { background: rgba(18, 13, 58, .15); } .cards li.sel .card .pips i.on { background: var(--deep); }
+.cards li.sel .card .cslash { opacity: 1; animation: cslash .3s cubic-bezier(.2, .9, .2, 1) both; }
+.cards li.sel .card .rk { position: relative; z-index: 1; }
+@keyframes cslash { from { clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%); } }
+.scr.enter .cards li { animation: rowIn .38s cubic-bezier(.15, .9, .25, 1) both; animation-delay: calc(var(--i) * 40ms + 120ms); }
+.sl .art { z-index: 2; -webkit-mask-image: linear-gradient(90deg, transparent 42%, #000 56%); mask-image: linear-gradient(90deg, transparent 42%, #000 56%); }
+.sl .fig { --fx: 70vw; --fy: 15vh; --head: 21vh; }
+.sl .art img { transition: none; }
+.sl .art.swap img { animation: artSwap .42s cubic-bezier(.15, .9, .25, 1) both; }
+@keyframes artSwap { from { transform: translateX(80px); opacity: 0; } }
+.sl .tarot { position: absolute; z-index: 3; right: min(46vw, 86vh); top: 16vh; width: clamp(96px, 10vw, 136px); transform: rotate(9deg); box-shadow: 8px 8px 0 var(--gold), 0 18px 40px rgba(0, 0, 0, .5); }
+.sl .tarot img { width: 100%; }
+.sl .tarot.swap { animation: cardFlip .45s cubic-bezier(.2, .9, .3, 1.2) both; }
+@keyframes cardFlip { from { transform: rotate(9deg) rotateY(90deg); } }
+.sl .detail { position: absolute; z-index: 5; right: clamp(14px, 2.4vw, 34px); top: clamp(48px, 7vh, 64px); text-align: right; }
+.sl .detail .an { font: italic 900 clamp(40px, 4.4vw, 58px)/.85 var(--cond); text-transform: uppercase; color: var(--paper); text-shadow: 3px 3px 0 var(--deep); }
+.sl .detail .fn { font: italic 500 clamp(22px, 2.1vw, 28px)/1 var(--serif); color: var(--gold-2); margin-top: 6px; }
+
+/* ───────── 5 TITLE ───────── */
+.tt .bg img { filter: saturate(.9) brightness(.82); object-position: 40% 30%; }
+.tt .fig { --fx: 27vw; --fy: 11vh; --head: 21vh; }
+.tt .art img { filter: drop-shadow(12px 4px 0 var(--sil)) drop-shadow(0 0 40px rgba(255, 197, 61, .35)); }
+.scr.enter.tt .art { animation: slideL .6s cubic-bezier(.15, .9, .25, 1) both; }
+.tt .bg::after { background: linear-gradient(90deg, rgba(15, 11, 51, .2) 0%, rgba(15, 11, 51, .1) 40%, rgba(15, 11, 51, .82) 75%, rgba(15, 11, 51, .95) 100%),
+  linear-gradient(0deg, var(--horizon, rgba(242, 154, 74, .35)), rgba(38, 32, 122, 0) 45%); mix-blend-mode: normal; }
+.tt .bg::before { background: radial-gradient(60% 80% at 80% 110%, var(--glow, rgba(255, 197, 61, .5)), transparent 70%); opacity: 1; z-index: 1; mix-blend-mode: screen; }
+.tt .logo { position: absolute; z-index: 5; isolation: isolate; right: clamp(16px, 4vw, 60px); top: clamp(56px, 12vh, 110px); width: min(560px, 44vw); }
+.tt .logo svg { width: 100%; height: auto; display: block; }
+.tt .logo::before { content: ""; position: absolute; z-index: -1; inset: -30% -12% -34% -14%; background: radial-gradient(closest-side, rgba(10, 7, 38, .78), rgba(10, 7, 38, .5) 60%, transparent); }
+
+/* Kat's C3 cover (Oct 31): Solar is in the art, so no figure; the logo and menu sit on an indigo panel slanted like the cover's gold slash */
+.tt.cover .bg img { filter: none; object-position: 30% 40%; }
+.tt.cover .bg::before, .tt.cover .bg::after { display: none; }
+.tt .tpanel { position: absolute; z-index: 4; top: 0; bottom: 0; right: 0; width: 40vw; clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(100deg, rgba(18, 13, 58, .55), rgba(18, 13, 58, .9) 22%, rgba(12, 9, 40, .96)); }
+.tt .tpanel::before { content: ""; position: absolute; inset: 0; clip-path: polygon(24% 0, calc(24% + 6px) 0, 6px 100%, 0 100%); background: linear-gradient(180deg, var(--gold-2), var(--gold)); }
+.tt.cover .logo { width: min(440px, 28vw); right: clamp(16px, 3.4vw, 54px); top: clamp(40px, 9vh, 90px); }
+.tt.cover .logo::before { display: none; }
+.tt.cover .tmenu button { font-size: clamp(30px, 3.6vw, 48px); }
+.tt.cover .ver { left: auto; right: clamp(16px, 3.4vw, 54px); top: calc(clamp(40px, 9vh, 90px) + min(150px, 9.6vw)); bottom: auto; text-align: right; color: rgba(255, 250, 240, .85); }
+@media (max-width: 700px), (max-aspect-ratio: 13/10) {
+  .tt.cover .bg img { object-position: 37% 50%; }
+  .tt .tpanel { top: auto; height: 50%; width: 100%; clip-path: polygon(0 14%, 100% 0, 100% 100%, 0 100%); }
+  .tt .tpanel::before { clip-path: polygon(0 14%, 100% 0, 100% 5px, 0 calc(14% + 5px)); }
+  .tt.cover .logo { width: auto; left: 18px; right: 18px; top: calc(50% + 5vh); bottom: auto; }
+  .tt.cover .ver { top: auto; right: auto; left: 18px; bottom: 22px; text-align: left; }
+}
+.tt .tmenu { position: absolute; z-index: 5; right: clamp(16px, 4vw, 60px); bottom: clamp(70px, 14vh, 120px); margin: 0; padding: 0; list-style: none; text-align: right; }
+.tt .tmenu li { position: relative; }
+.tt .tmenu button { position: relative; font: italic 800 clamp(34px, 4.4vw, 54px)/.98 var(--cond); text-transform: uppercase; color: #fff; padding: 0 6px; letter-spacing: -.005em; text-shadow: 3px 3px 0 rgba(15, 11, 51, .7); }
+.tt .tmenu button span { position: relative; z-index: 2; transition: color .1s; }
+.tt .tmenu .tbar { position: absolute; z-index: 1; right: -60vw; left: -18px; top: 4px; bottom: 4px; background: linear-gradient(90deg, var(--tbar-a, var(--violet)), var(--indigo) 30%, var(--indigo)); opacity: 0;
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%); }
+.tt .tmenu .tbar::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 7px; background: var(--gold); transform: skewX(-12deg); }
+.tt .tmenu li.sel button span { color: var(--gold-2); }
+.tt .tmenu li.sel .tbar { opacity: 1; animation: tbar .22s cubic-bezier(.2, .9, .2, 1) both; }
+@keyframes tbar { from { clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%); } }
+.tt .foot { position: absolute; z-index: 5; right: clamp(16px, 4vw, 60px); bottom: clamp(18px, 4vh, 34px); }
+.tt .ver { position: absolute; z-index: 5; left: clamp(16px, 3vw, 40px); bottom: clamp(18px, 4vh, 34px); font: italic 500 14px/1.3 var(--serif); color: rgba(255, 240, 210, .7); }
+.tt .ver b { display: block; font: 700 10px/1 var(--body); letter-spacing: .3em; color: var(--gold); font-style: normal; }
+.scr.enter.tt .logo { animation: dateIn .7s cubic-bezier(.15, .9, .25, 1) .1s both; }
+.scr.enter.tt .tmenu li { animation: rowIn .4s cubic-bezier(.15, .9, .25, 1) both; animation-delay: calc(var(--i) * 50ms + 250ms); }
+
+/* ───────── ECLIPSE WIPE ───────── */
+.eclipse { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; visibility: hidden; }
+.eclipse.run, .eclipse.fade { visibility: visible; }
+.eclipse .moon { position: absolute; left: 50%; top: 50%; width: 260vmax; height: 260vmax; margin: -130vmax 0 0 -130vmax; border-radius: 50%; background: #07051a;
+  box-shadow: 0 0 0 6px var(--rim, #ffc53d), 0 0 50px 18px var(--rim, #ffc53d), 0 0 160px 60px rgba(255, 197, 61, .35); transform: translateX(200vmax); }
+.eclipse .diamond { position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; opacity: 0;
+  box-shadow: 0 0 0 2px var(--rim, #ffc53d), 0 0 26px 6px var(--rim, #ffc53d), inset 0 0 18px 4px rgba(255, 197, 61, .5); }
+.eclipse .diamond::after { content: ""; position: absolute; right: 2px; top: 10px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 0 18px 8px #fff, 0 0 50px 20px var(--rim, #ffc53d); }
+.eclipse .diamond .corona { inset: -60px; color: var(--rim, #ffc53d); opacity: .8; }
+.eclipse.run .moon { animation: eclIn .36s cubic-bezier(.6, 0, .4, 1) forwards, eclOut .38s cubic-bezier(.6, 0, .4, 1) .56s forwards; }
+.eclipse.run .diamond { animation: diamond .4s ease-out .3s; }
+@keyframes eclIn { from { transform: translateX(200vmax); } to { transform: translateX(0); } }
+@keyframes eclOut { from { transform: translateX(0); } to { transform: translateX(-200vmax); } }
+@keyframes diamond { 0% { opacity: 0; transform: scale(.6); } 35% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.15); } }
+
+/* ───────── phone ───────── */
+@media (max-width: 700px) {
+  .mk { top: 6px; left: 6px; right: 6px; transform: none; overflow-x: auto; border-radius: 14px; opacity: .9; scrollbar-width: none; }
+  .mk::-webkit-scrollbar { display: none; }
+  .mk-tag { display: none; }
+  .mk button { padding: 7px 9px; font-size: 11px; }
+  .date { top: 50px; right: 14px; }
+  .date .d { font-size: 34px; }
+  .date .dg { font-size: 54px; top: -12px; }
+  .date .tod { margin-right: 60px; font-size: 16px; }
+  .sunmoon { width: 48px; height: 48px; }
+  .guide .g1 { font-size: 17px; }
+  .keys { gap: 10px; font-size: 11px; }
+
+  .fm .fig { --fx: 22vw; --fy: 92px; --head: 15vh; }
+  .fm .ghost.side { display: none; }
+  .fm .ghost.back { font-size: 150px; right: -20px; top: 96px; bottom: auto; transform: rotate(-7deg); }
+  .fm .wallet { top: auto; bottom: 76px; left: 16px; }
+  .fm .wallet + .wallet { display: none; }
+  .fm .list { left: 34%; top: auto; bottom: 150px; translate: 0 0; --fs: clamp(22px, 3.3vh, 30px); transform: rotate(-7deg); }
+  .fm .party { top: 136px; left: 40%; right: 12px; translate: 0 0; width: auto; gap: 6px; grid-template-columns: repeat(4, 1fr); }
+  .fm .party h3 { display: none; }
+  .dh-clock, .dark .dh-clock { display: none; }
+  .pm { grid-template-columns: 1fr; gap: 3px; padding: 3px 8px 5px 3px; }
+  .pm .face { --box: 40px; margin: 0 auto; }
+  .pm .nm { display: none; } .pm .nm small, .pm.lead::after { display: none; }
+  .pm .gauge { grid-template-columns: 1fr; margin-top: 3px; } .pm .gauge span, .pm .gauge em { display: none; } .pm .gauge + .gauge { margin-top: 2px; }
+  .pm:nth-child(n) { margin-right: 0; }
+  .fm .guide .g2 { width: 200px; }
+
+  .dl .art { --ph: 34vh; top: auto; bottom: 260px; }
+  .dl .art.left { --fcx: 24vw; }
+  .dl .art.right { right: -10vw; }
+  .box { left: 10px; right: 10px; width: auto; translate: 0 0; bottom: 54px; }
+  .box .shell { padding: 30px 26px 26px 26px; min-height: 140px; clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%); }
+  .box .line { font-size: 17px; }
+  .tag { left: -4px; top: -24px; padding: 6px 24px 7px 32px; }
+  .tag-slash { left: -10px; width: 220px; }
+  .choices { right: 14px; left: 30px; bottom: 236px; min-width: 0; padding: 14px 18px 14px 14px; }
+  .choices .list { --fs: 17px; }
+  .dlhud .keys { justify-content: center; }
+  .dlhud { left: 0; right: 0; bottom: 18px; }
+
+  .sl .head { top: 54px; left: 16px; }
+  .sl .head h2 { font-size: 48px; }
+  .sl .head p { font-size: 14px; }
+  .sl .detail { top: 60px; right: 14px; }
+  .sl .detail .an { font-size: 34px; } .sl .detail .fn { font-size: 19px; }
+  .sl .art { -webkit-mask-image: none; mask-image: none; }
+  .sl .fig { --fx: 66vw; --fy: 150px; --head: 13vh; }
+  .sl .tarot { right: auto; left: 18px; top: 150px; width: 72px; }
+  .sl .ghost.diag { font-size: 170px; right: -40vw; top: 34%; }
+  .cards { top: auto; bottom: 120px; left: 12px; width: calc(100% - 30px); }
+  .cards li { margin-bottom: 5px; margin-left: calc(var(--x) * .5); }
+  .card { grid-template-columns: 40px 1fr auto; padding: 4px 22px 4px 8px; gap: 0 10px; }
+  .card .num { width: 36px; height: 42px; font-size: 18px; }
+  .card .ar { font-size: 22px; } .card .who { font-size: 14px; } .card .who small { display: none; }
+  .card .rk b { font-size: 28px; }
+  .card .pips { display: none; }
+
+  .tt .bg img { object-position: 38% 50%; }
+  .tt .fig { --fx: 34vw; --fy: 210px; --head: 13vh; }
+  .tt .bg::after { background: linear-gradient(180deg, rgba(15, 11, 51, .7) 0%, rgba(15, 11, 51, .05) 34%, rgba(15, 11, 51, .3) 55%, rgba(15, 11, 51, .95) 82%); }
+  .tt .logo { width: auto; left: 18px; right: 18px; top: 74px; }
+  .tt .tmenu { bottom: 96px; right: 22px; }
+  .tt .tmenu button { font-size: 38px; }
+  .tt .ver { bottom: 22px; }
+  .tt .foot .keys { display: none; }
+}
+@media (max-width: 700px) and (max-height: 700px) { .fm .party { display: none; } }
+
+/* ───────── reduced motion: no slides, sweeps or spins; the wipe is a short fade ───────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .eclipse .moon { display: none; }
+  .eclipse { background: #07051a; opacity: 0; visibility: visible; transition: opacity .14s !important; }
+  .eclipse.fade { opacity: 1; }
+}
+</style>
+</head>
+<body>
+<nav class="mk" role="tablist" aria-label="Mockup screens">
+  <span class="mk-tag">MOCKUP</span>
+  <button role="tab" data-go="0"><b>1</b>Menu · Day</button>
+  <button role="tab" data-go="1"><b>2</b>Menu · Dark Hour</button>
+  <button role="tab" data-go="2"><b>3</b>Dialogue</button>
+  <button role="tab" data-go="3"><b>4</b>Social Links</button>
+  <button role="tab" data-go="4"><b>5</b>Title</button>
+  <button type="button" class="pal" data-pal><b>P</b>Palette: <i>Dawn</i></button>
+</nav>
+
+<main class="stage">
+  <!-- 1. FIELD MENU · DAY -->
+  <section class="scr fm" id="s-day" aria-label="Field menu, day">
+    <div class="bg"><img src="../../assets/femc/bg/iwatodaidorm-livingroom.webp" alt=""></div>
+    <div class="rays"></div>
+    <div class="ghost side">After School</div>
+    <div class="ghost back outline">Solstice</div>
+    <div class="art figs"><div class="fig" data-fig="solar"></div></div>
+    <div class="wallet"><b>¥12,480</b><small>current wallet</small></div>
+    <ul class="list" data-list="menu"></ul>
+    <div class="date" data-date="day"></div>
+    <div class="party" data-party></div>
+    <div class="guide"><div class="g1" data-guide>Check on everyone’s condition</div><span class="g2">Command</span>
+      <div class="keys"><span><kbd>↵</kbd>Confirm</span><span><kbd>Esc</kbd>Close</span><span><kbd>[ ]</kbd>Tabs</span></div></div>
+  </section>
+
+  <!-- 2. FIELD MENU · DARK HOUR -->
+  <section class="scr fm dark" id="s-dark" aria-label="Field menu, Dark Hour">
+    <div class="bg"><img src="../../assets/femc/bg/darkhour-dorm-lounge.webp" alt=""></div>
+    <div class="rays"></div>
+    <div class="ghost side">Dark Hour</div>
+    <div class="ghost back outline">00:00</div>
+    <div class="art figs"><div class="fig" data-fig="solar"></div></div>
+    <div class="wallet"><b>¥12,480</b><small>current wallet</small></div>
+    <ul class="list" data-list="menu"></ul>
+    <div class="date" data-date="dark"></div>
+    <div class="party" data-party></div>
+    <div class="dh-clock">THE HIDDEN HOUR · TIME HAS STOPPED</div>
+    <div class="guide"><div class="g1" data-guide>Check on everyone’s condition</div><span class="g2">Command</span>
+      <div class="keys"><span><kbd>↵</kbd>Confirm</span><span><kbd>Esc</kbd>Close</span><span><kbd>[ ]</kbd>Tabs</span></div></div>
+  </section>
+
+  <!-- 3. DIALOGUE -->
+  <section class="scr dl" id="s-talk" aria-label="Dialogue">
+    <div class="bg full"><img src="../../assets/femc/bg/gekkoukan-classroom-day.webp" alt=""></div>
+    <div class="art right"><img src="../../assets/femc/portraits/solar/happy.webp" alt="Solar"></div>
+    <div class="art left speaking"><img src="../../assets/femc/portraits/junpei/happy.webp" alt="Junpei"></div>
+    <div class="date" data-date="talk"></div>
+    <div class="choices" hidden><ul class="list" data-list="choices"></ul></div>
+    <div class="box" role="button" tabindex="0" aria-label="Advance">
+      <div class="tag-slash"></div>
+      <div class="tag"><b>Junpei Iori</b><small>TALK</small></div>
+      <div class="shell"><p class="line" aria-live="polite"></p><i class="next"></i></div>
+    </div>
+    <div class="dlhud"><div class="keys"><span><kbd>L</kbd>Log</span><span><kbd>A</kbd>Auto</span><span><kbd>S</kbd>Skip</span><span><kbd>↵</kbd>Next</span></div></div>
+  </section>
+
+  <!-- 4. SOCIAL LINK LIST -->
+  <section class="scr sl" id="s-links" aria-label="Social Link list">
+    <div class="bg"><img src="../../assets/femc/bg/school-hallway.webp" alt=""></div>
+    <div class="rays"></div>
+    <div class="ghost diag">Commu</div>
+    <div class="art figs"><div class="fig" data-fig></div></div>
+    <div class="tarot"><img alt=""></div>
+    <div class="head"><h2>LIST</h2><p>Bonds · 7 of 23 met</p></div>
+    <ul class="cards" data-cards></ul>
+    <div class="detail"><div class="an"></div><div class="fn"></div></div>
+    <div class="guide"><div class="g1">Whose bond will you look in on?</div><span class="g2">Guide</span>
+      <div class="keys"><span><kbd>↵</kbd>Confirm</span><span><kbd>Esc</kbd>Back</span></div></div>
+  </section>
+
+  <!-- 5. TITLE -->
+  <section class="scr tt cover" id="s-title" aria-label="Title screen">
+    <div class="bg"><img src="../../assets/femc/title/cover.webp" alt=""></div>
+    <div class="tpanel" aria-hidden="true"></div>
+    <div class="logo"><img src="../../assets/femc/title/solstice-logo.svg" alt="Persona 3: Solstice"></div>
+    <ul class="tmenu" data-tmenu></ul>
+    <div class="ver"><b>THE LONGEST NIGHT</b>turns back toward the sun</div>
+    <div class="foot"><div class="keys"><span><kbd>↵</kbd>Select</span><span><kbd>C</kbd>Credits</span><span><kbd>Q</kbd>Quit</span></div></div>
+  </section>
+</main>
+
+<div class="eclipse" aria-hidden="true"><div class="moon"></div><div class="diamond"><div class="corona"></div></div></div>
+
+<script>
+(() => {
+  const A = '../../assets/femc/';
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* Haenim's corona: a ring of long and short sun rays around an open circle */
+  function corona(n = 24) {
+    let rays = '';
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * 360, long = i % 2 === 0, r1 = 31, r2 = long ? 49 : 41, w = long ? 2.6 : 1.8;
+      rays += `<polygon points="${-w},-${r1} ${w},-${r1} 0,-${r2}" transform="rotate(${a})"/>`;
+    }
+    return `<svg viewBox="-50 -50 100 100" aria-hidden="true"><g fill="currentColor">${rays}</g><circle r="27" fill="none" stroke="currentColor" stroke-width="2.2"/><circle r="22.5" fill="none" stroke="currentColor" stroke-width=".8" opacity=".6"/></svg>`;
+  }
+  $$('.corona').forEach(el => el.innerHTML = corona());
+  document.documentElement.style.setProperty('--corona-bg', `url("data:image/svg+xml,${encodeURIComponent(corona().replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"').replace(/currentColor/g, '#ffc53d'))}")`);
+
+  /* The title logo, inlined so its dark variant (sl-dark) applies */
+  fetch(A + 'title/solstice-logo.svg').then(r => r.ok ? r.text() : Promise.reject()).then(t => {
+    const host = $('.tt .logo'), img = $('img', host); img.insertAdjacentHTML('afterend', t); img.remove();
+    $('svg.sl-logo', host).classList.add('sl-dark');
+  }).catch(() => {});
+
+  /* Sun and moon together: Haenim's small sun with the night's moon phase tucked over its shoulder (phase 0 new … .5 full … 1 new) */
+  function sunMoon(phase, dark) {
+    const k = Math.cos(phase * 2 * Math.PI), waxing = phase < .5, r = 13, cx = 44, cy = 40;
+    const sweepOuter = waxing ? 1 : 0, rx = Math.abs(k) * r, sweepIn = (k > 0) === waxing ? 0 : 1;
+    const lit = `M${cx},${cy - r} A${r},${r} 0 0 ${sweepOuter} ${cx},${cy + r} A${rx},${r} 0 0 ${sweepIn === 1 ? sweepOuter : 1 - sweepOuter} ${cx},${cy - r}Z`;
+    const sun = dark ? '#ffc53d' : '#ffc53d', glow = dark ? '#4dff8a' : '#ffe08a';
+    let rays = ''; for (let i = 0; i < 12; i++) rays += `<polygon points="-1.6,-14 1.6,-14 0,-${i % 2 ? 18 : 21}" transform="rotate(${i * 30})"/>`;
+    return `<svg class="sunmoon" viewBox="0 0 68 68" aria-label="Sun and moon"><g transform="translate(24 26)"><g class="sm-rays" fill="${sun}" style="transform-origin:0 0">${rays}</g><circle r="11" fill="${sun}"/><circle r="11" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/></g>
+      <circle cx="${cx}" cy="${cy}" r="${r + 2.5}" fill="${dark ? '#020805' : '#120d3a'}"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="${dark ? '#0b2a16' : '#2b2580'}"/><path d="${lit}" fill="${dark ? '#d8ffe2' : '#f6f2ff'}"/>
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${glow}" stroke-width="1.2" stroke-opacity=".8"/></svg>`;
+  }
+  const DATES = { day: ['5/14', 'Thu', 'Evening', 'Weekday', .38, false], dark: ['5/14', 'Thu', 'Dark Hour', 'Dark Hour', .38, true], talk: ['5/14', 'Thu', 'Lunchtime', 'Weekday', .38, false] };
+  $$('[data-date]').forEach(el => { const [d, wd, tod, ghost, ph, dark] = DATES[el.dataset.date];
+    el.innerHTML = `<div class="dg">${ghost}</div><div class="row"><div class="d">${d}<span class="wd">${wd}</span></div>${sunMoon(ph, dark)}</div><div class="tod">${tod}</div>`; });
+
+  /* Full-body art, measured once: [file, width/height, head top, head-to-chin, head centre x], as fractions of the image */
+  const FIG = { solar: ['profile/solar-poses/arms-crossed.webp', .306, .01, .14, .47], rohan: ['profile/rohan.webp', .671, .03, .24, .52],
+    jungwon: ['profile/searchers/jungwon.webp', .349, 0, .13, .37], rio: ['profile/rio.webp', .522, .03, .25, .44],
+    saori: ['profile/saori.webp', .432, .01, .24, .44], akihiko: ['profile/sees/akihiko.webp', .405, 0, .107, .62],
+    shinjiro: ['battle/art/poses/shinjiro.webp', 1.657, .01, .19, .61], haechan: ['profile/haechan.webp', .505, .01, .21, .576] };
+  function figure(el, id, alt) {
+    const [f, ar, ht, hf, hx] = FIG[id];
+    el.innerHTML = `<img src="${A}${f}" alt="${alt || ''}" style="--ar:${ar};--ht:${ht};--hf:${hf};--hx:${hx}">`;
+  }
+  $$('[data-fig="solar"]').forEach(el => figure(el, 'solar', 'Solar'));
+  /* Party icons: each neutral portrait's face centre and eye-to-chin height, so every face fills its box the same way */
+  /* Per-character nudge for the dialogue speaker, for art whose hair or shoulders sit wide of the face */
+  const NUDGE = { yukari: '-4.5vw' };
+  const FACE = { solar: [1.013, .46, .51, .22], junpei: [.914, .66, .515, .23], yukari: [.883, .39, .535, .21], akihiko: [.982, .32, .54, .22] };
+
+  /* Slanted list builder: zig-zag stagger like Reload */
+  const stagger = i => Math.round(Math.sin(i * 1.15) * 22 + i * 4);
+  function buildList(ul, items) {
+    ul.innerHTML = items.map((t, i) => `<li style="--i:${i};--x:${stagger(i)}px"><button type="button" class="it"><i class="slash"></i><i class="ring corona">${corona()}</i><i class="bar"></i><span>${t}</span></button></li>`).join('');
+  }
+  function select(ul, i, onSel) {
+    const lis = $$('li', ul); i = (i + lis.length) % lis.length;
+    lis.forEach((li, k) => li.classList.toggle('sel', k === i)); ul.dataset.sel = i; onSel?.(i);
+  }
+
+  /* Field menu: the game's tabs (menu.js TABS) */
+  const MENU = [['Party', 'Check on everyone’s condition'], ['Personas', 'The personas you carry'], ['Skills', 'Grow Haenim’s sun'], ['Cards', 'Your cards'],
+    ['Equipment', 'Weapons, armor and accessories'], ['Items', 'Use or look over your items'], ['Collection', 'Everything you’ve gathered'], ['Wardrobe', 'Change your look'],
+    ['Status', 'Social stats at a glance'], ['Links', 'Look in on your bonds'], ['Bonds', 'What your bonds have taught you'], ['Journal', 'Requests and notes'],
+    ['Album', 'The memories you’ve kept'], ['Theater', 'Watch a scene again'], ['Calendar', 'The days ahead'], ['Compendium', 'Every persona registered']];
+  const PARTY = [['solar', 'Solar', 24, [.86, .62]], ['junpei', 'Junpei', 22, [.71, .44]], ['yukari', 'Yukari', 23, [.94, .80]], ['akihiko', 'Akihiko', 25, [.58, .91]]];
+  $$('[data-party]').forEach(el => {
+    el.innerHTML = `<h3>Party <span>·</span> 4</h3>` + PARTY.map(([id, nm, lv, [hp, sp]], i) => `<div class="pm${i ? '' : ' lead'}"><div class="face"><img src="${A}portraits/${id}/neutral.webp" alt="" style="--ar:${FACE[id][0]};--cx:${FACE[id][1]};--cy:${FACE[id][2]};--fs:${FACE[id][3]}"></div><div>
+      <div class="nm">${nm}<small>Lv ${lv}</small></div>
+      <div class="gauge"><span>HP</span><i style="--v:${hp * 100}%;--c:linear-gradient(90deg,#ffc53d,#ffe08a)"></i><em>${Math.round(hp * 260)}</em></div>
+      <div class="gauge"><span>SP</span><i style="--v:${sp * 100}%;--c:linear-gradient(90deg,#8a7bff,#c9b8ff)"></i><em>${Math.round(sp * 140)}</em></div></div></div>`).join('');
+  });
+  $$('[data-list="menu"]').forEach(ul => {
+    buildList(ul, MENU.map(m => m[0]));
+    const scr = ul.closest('.scr'), guide = $('[data-guide]', scr);
+    ul._on = i => { guide.textContent = MENU[i][1]; };
+    select(ul, scr.id === 's-dark' ? 2 : 0, ul._on);
+  });
+
+  /* Social Links (real links from the game; ranks are mock values) */
+  const LINKS = [
+    ['rohan', 'I', 'Magician', 'Rohan Kishibe', 'JoJo’s', 4, 'magician'],
+    ['jungwon', 'V', 'Hierophant', 'Yang Jungwon', 'Hoax', 6, 'hierophant'],
+    ['rio', 'VII', 'Chariot', 'Rio Iwasaki', 'P3 Portable', 10, 'chariot'],
+    ['saori', 'IX', 'Hermit', 'Saori Hasegawa', 'P3 Portable', 3, 'hermit'],
+    ['akihiko', 'XVII', 'Star', 'Akihiko Sanada', 'Persona 3', 7, 'star'],
+    ['shinjiro', 'XVIII', 'Moon', 'Shinjiro Aragaki', 'Persona 3', 2, 'moon'],
+    ['haechan', '∞', 'Universe', 'Haechan', 'Runners', 8, 'universe']];
+  const cards = $('[data-cards]'), slScr = $('#s-links');
+  cards.innerHTML = LINKS.map(([id, num, ar, nm, from, rk], i) => `<li style="--i:${i};--x:${[0, 26, 46, 58, 62, 54, 38][i]}px"><button type="button" class="card"><i class="cslash"></i><span class="num" style="--nfs:${num.length > 3 ? 16 : num.length > 2 ? 19 : 22}px">${num}</span>
+    <span><span class="ar">${ar}</span><span class="who">${nm}<small>${from}</small></span></span>
+    <span class="rk">${rk >= 10 ? '<b class="max">MAX</b>' : `RANK<b>${rk}</b>`}</span>
+    <span class="pips">${Array.from({ length: 10 }, (_, k) => `<i class="${k < rk ? 'on' : ''}"></i>`).join('')}</span></button></li>`).join('');
+  cards._on = i => {
+    const [id, , ar, nm, , , tarot] = LINKS[i], art = $('.art', slScr), tc = $('.tarot', slScr);
+    figure($('.fig', art), id, nm); $('img', tc).src = `${A}tarot/${tarot}.webp`; $('img', tc).alt = `${ar} arcana`;
+    $('.an', slScr).textContent = ar; $('.fn', slScr).textContent = nm;
+    [art, tc].forEach(e => { e.classList.remove('swap'); void e.offsetWidth; e.classList.add('swap'); });
+  };
+  const selCard = i => { const lis = $$('li', cards); i = (i + lis.length) % lis.length; lis.forEach((li, k) => li.classList.toggle('sel', k === i)); cards.dataset.sel = i; cards._on(i); };
+  selCard(4);
+
+  /* Title */
+  const TM = ['Continue', 'New Game', 'Load', 'Extras', 'Settings'], tmenu = $('[data-tmenu]');
+  tmenu.innerHTML = TM.map((t, i) => `<li style="--i:${i}"><button type="button"><i class="tbar"></i><span>${t}</span></button></li>`).join('');
+  const selTitle = i => { const lis = $$('li', tmenu); i = (i + lis.length) % lis.length; lis.forEach((li, k) => li.classList.toggle('sel', k === i)); tmenu.dataset.sel = i; };
+  selTitle(0);
+
+  /* Dialogue: a typed line, a choice, a reply */
+  const SCRIPT = [
+    { who: 'Junpei Iori', face: 'junpei/happy', text: 'Yo, Solar! You gonna eat that melon bread, or are you just gonna stare it down till the bell rings?' },
+    { choose: ['“It’s for later.”', '“Want half?”', '“…I’m winning the staring contest.”'] },
+    { who: 'Junpei Iori', face: 'junpei/surprised', text: ['Later? Nobody saves melon bread for later. That’s, like, against the rules.', 'Wait, for real? Dude, you’re the best. Ace detective Junpei owes you one.', 'Heh. My money’s on the bread. It hasn’t blinked once.'] },
+    { who: 'Yukari Takeba', face: 'yukari/neutral', text: 'Stupei. Leave her lunch alone and go buy your own.' }];
+  const talk = $('#s-talk'), line = $('.line', talk), chooser = $('.choices', talk), chUl = $('[data-list="choices"]', talk);
+  let step = 0, pick = 0, typing = null;
+  function type(text) {
+    clearInterval(typing); line.textContent = ''; $('.next', talk).style.visibility = 'hidden';
+    if (reduce.matches) { line.textContent = text; $('.next', talk).style.visibility = ''; return; }
+    let n = 0; typing = setInterval(() => { line.textContent = text.slice(0, ++n); if (n >= text.length) { clearInterval(typing); typing = null; $('.next', talk).style.visibility = ''; } }, 22);
+  }
+  function play() {
+    const s = SCRIPT[step];
+    if (s.choose) { buildList(chUl, s.choose); select(chUl, 0); chooser.hidden = false; return; }
+    chooser.hidden = true;
+    $('.tag b', talk).textContent = s.who;
+    const art = $('.art.left', talk), img = $('img', art), src = `${A}portraits/${s.face}.webp`;
+    if (!img.src.endsWith(src.replace('../../', ''))) img.src = src;
+    const [ar, cx] = FACE[s.face.split('/')[0]]; art.style.setProperty('--ar', ar); art.style.setProperty('--cx', cx);
+    art.style.setProperty('--nx', NUDGE[s.face.split('/')[0]] || '0vw');
+    art.classList.remove('speaking'); void art.offsetWidth; art.classList.add('speaking');
+    type(Array.isArray(s.text) ? s.text[pick] : s.text);
+  }
+  function advance() {
+    if (typing) { clearInterval(typing); typing = null; const s = SCRIPT[step]; line.textContent = Array.isArray(s.text) ? s.text[pick] : s.text; $('.next', talk).style.visibility = ''; return; }
+    if (SCRIPT[step].choose) { pick = +chUl.dataset.sel || 0; }
+    step = (step + 1) % SCRIPT.length; play();
+  }
+  $('.box', talk).addEventListener('click', () => { if (chooser.hidden) advance(); });
+  chUl.addEventListener('click', e => { const li = e.target.closest('li'); if (li) { select(chUl, $$('li', chUl).indexOf(li)); advance(); } });
+
+  /* Mouse: hover selects, like a pad cursor */
+  $$('[data-list="menu"]').forEach(ul => ul.addEventListener('pointerover', e => { const li = e.target.closest('li'); if (li && !li.classList.contains('sel')) select(ul, $$('li', ul).indexOf(li), ul._on); }));
+  chUl.addEventListener('pointerover', e => { const li = e.target.closest('li'); if (li && !li.classList.contains('sel')) select(chUl, $$('li', chUl).indexOf(li)); });
+  cards.addEventListener('pointerover', e => { const li = e.target.closest('li'); if (li && !li.classList.contains('sel')) selCard($$('li', cards).indexOf(li)); });
+  tmenu.addEventListener('pointerover', e => { const li = e.target.closest('li'); if (li && !li.classList.contains('sel')) selTitle($$('li', tmenu).indexOf(li)); });
+
+  /* Screens + the eclipse wipe */
+  const SCR = $$('.scr'), tabs = $$('.mk [data-go]'), ecl = $('.eclipse');
+  let cur = -1, busy = false;
+  function show(i, instant) {
+    i = (i + SCR.length) % SCR.length; if (i === cur || busy) return;
+    const swap = () => {
+      SCR.forEach((s, k) => { s.classList.toggle('on', k === i); s.classList.remove('enter'); });
+      void SCR[i].offsetWidth; SCR[i].classList.add('enter');
+      tabs.forEach((t, k) => t.setAttribute('aria-selected', k === i));
+      cur = i; history.replaceState(null, '', '#' + (i + 1));
+      if (SCR[i] === talk) { step = 0; play(); }
+    };
+    if (instant || cur < 0) return swap();
+    busy = true;
+    ecl.style.setProperty('--rim', SCR[i].classList.contains('dark') || SCR[cur].classList.contains('dark') ? '#4dff8a' : '#ffc53d');
+    if (reduce.matches) { ecl.classList.add('fade'); setTimeout(() => { swap(); ecl.classList.remove('fade'); busy = false; }, 150); return; }
+    ecl.classList.remove('run'); void ecl.offsetWidth; ecl.classList.add('run');
+    setTimeout(swap, 420);
+    setTimeout(() => { ecl.classList.remove('run'); busy = false; }, 980);
+  }
+  tabs.forEach((t, k) => t.addEventListener('click', () => show(k)));
+  addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key, s = SCR[cur];
+    if (/^[1-5]$/.test(k)) { show(+k - 1); return; }
+    if (k === ']') { show(cur + 1); return; } if (k === '[') { show(cur - 1); return; }
+    const dir = k === 'ArrowDown' ? 1 : k === 'ArrowUp' ? -1 : 0;
+    if (s.classList.contains('fm') && dir) { const ul = $('[data-list="menu"]', s); select(ul, +ul.dataset.sel + dir, ul._on); e.preventDefault(); }
+    else if (s === slScr && dir) { selCard(+cards.dataset.sel + dir); e.preventDefault(); }
+    else if (s.classList.contains('tt') && dir) { selTitle(+tmenu.dataset.sel + dir); e.preventDefault(); }
+    else if (s === talk) {
+      if (!chooser.hidden && dir) { select(chUl, +chUl.dataset.sel + dir); e.preventDefault(); }
+      else if (k === 'Enter' || k === ' ') { advance(); e.preventDefault(); }
+    }
+  });
+  const PALS = [['dawn', 'Dawn'], ['blend', 'Blend'], ['rose', 'Rose']], palBtn = $('[data-pal]');
+  let pal = 0; try { pal = Math.max(0, PALS.findIndex(p => p[0] === localStorage.getItem('solstice-mock-pal'))); } catch (e) {}
+  const setPal = i => { pal = (i + PALS.length) % PALS.length; document.documentElement.dataset.pal = PALS[pal][0]; $('i', palBtn).textContent = PALS[pal][1];
+    try { localStorage.setItem('solstice-mock-pal', PALS[pal][0]); } catch (e) {} };
+  setPal(pal); palBtn.addEventListener('click', () => setPal(pal + 1));
+  addEventListener('keydown', e => { if (!e.metaKey && !e.ctrlKey && !e.altKey && (e.key === 'p' || e.key === 'P')) setPal(pal + 1); });
+  const start = parseInt((location.hash || '#1').slice(1), 10) - 1;
+  show(isNaN(start) ? 0 : start, true);
+})();
+</script>
+</body>
+</html>

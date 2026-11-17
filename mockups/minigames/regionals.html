@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regionals Minigame</title>
+<link rel="stylesheet" href="../../assets/femc/game/minigames/regionals.css?v=5">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; background: #14070f; color: #fff; font-family: system-ui, sans-serif; display: grid; place-content: center; gap: 16px; text-align: center; padding: 24px 16px; }
+  h1 { font: italic 900 clamp(32px, 5vw, 48px)/1 system-ui; color: #ff4f9e; margin: 0; }
+  p { max-width: 620px; margin: 0 auto; opacity: .85; line-height: 1.55; }
+  table { margin: 0 auto; border-collapse: collapse; font-size: 14px; } td { padding: 4px 12px; text-align: left; } td:first-child { color: #ff9ac8; font-weight: 800; }
+  .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  button { padding: 12px 22px; border: 0; background: #ff4f9e; color: #14070f; font: italic 900 18px/1 system-ui; cursor: pointer; }
+  button.alt { background: rgba(255,255,255,.12); color: #fff; }
+  pre { text-align: left; background: rgba(255,255,255,.06); padding: 12px; max-width: 760px; margin: 0 auto; white-space: pre-wrap; font-size: 13px; }
+</style>
+</head>
+<body>
+  <h1>Regionals</h1>
+  <p>Syracuse vs. Top Seed, best of three. You're Solar on Kiriko. Keep your team up, take the point, and throw kunai when you can. Kat's art is in (art list 43); plain shapes stand in for any picture that's missing.</p>
+  <table>
+    <tr><td>Aim</td><td>Mouse</td></tr>
+    <tr><td>Kunai</td><td>Left click (aim for the head)</td></tr>
+    <tr><td>Heal (ofuda)</td><td>Right click a teammate, or 1–4</td></tr>
+    <tr><td>Suzu</td><td>Space: cleanse, invulnerable for a moment. Time it with the callouts.</td></tr>
+    <tr><td>Swift Step</td><td>Shift: escape when Genji dives you</td></tr>
+    <tr><td>Kitsune Rush</td><td>Q when the meter's full</td></tr>
+    <tr><td>Pause</td><td>Esc</td></tr>
+  </table>
+  <div class="row"><button data-d="easy" class="alt">Easy</button><button data-d="normal">Normal</button><button data-d="hard" class="alt">Hard</button><label><input type="checkbox" id="mute"> No sound</label></div>
+  <pre id="out">Last result shows here.</pre>
+  <script src="../../assets/femc/game/minigames/regionals.js?v=7"></script>
+  <script>
+    document.querySelectorAll('[data-d]').forEach(b => b.onclick = () => FemcRegionals.play({ difficulty: b.dataset.d, mute: document.getElementById('mute').checked }).then(r => { document.getElementById('out').textContent = JSON.stringify(r, null, 1); }));
+  </script>
+</body>
+</html>

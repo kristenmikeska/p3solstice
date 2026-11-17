@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Epilogue Minigames</title>
+<link rel="stylesheet" href="../../assets/femc/game/minigames/tutorial.css?v=1">
+<link rel="stylesheet" href="../../assets/femc/game/minigames/support.css?v=2">
+<link rel="stylesheet" href="../../assets/femc/game/minigames/dumplings.css?v=8">
+<link rel="stylesheet" href="../../assets/femc/game/minigames/studio.css?v=2">
+<link rel="stylesheet" href="../../assets/femc/game/minigames/listen.css?v=4">
+<link rel="stylesheet" href="../../assets/femc/game/minigames/sing.css?v=13">
+<link rel="stylesheet" href="../../assets/femc/game/minigames/holdon.css?v=5">
+<link rel="stylesheet" href="../../assets/femc/game/minigames/hwatu.css?v=3">
+<link rel="stylesheet" href="../../assets/femc/game/minigames/market.css?v=3">
+<link rel="stylesheet" href="../../assets/femc/game/minigames/stair.css?v=4">
+<link rel="stylesheet" href="../../assets/femc/game/minigames/cafe.css?v=6">
+<link rel="stylesheet" href="../../assets/femc/game/minigames/baduk.css?v=2">
+<link rel="stylesheet" href="../../assets/femc/game/minigames/planchette.css?v=3">
+<link rel="stylesheet" href="../../assets/femc/game/minigames/trip.css?v=2">
+<link rel="stylesheet" href="../../assets/femc/game/minigames/passit.css?v=2">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; background: #14070f; color: #fff; font-family: system-ui, sans-serif; display: grid; place-content: center; gap: 18px; padding: 24px 16px; }
+  h1 { font: italic 900 clamp(30px, 5vw, 46px)/1 system-ui; color: #ff4f9e; margin: 0; text-align: center; }
+  .sub { text-align: center; opacity: .7; margin: 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; max-width: 1040px; }
+  .card { background: rgba(255,255,255,.05); border-left: 4px solid #ff4f9e; padding: 16px 18px; display: grid; gap: 10px; align-content: start; }
+  .card h2 { margin: 0; font: italic 900 22px/1.1 system-ui; }
+  .card p { margin: 0; font-size: 14px; line-height: 1.45; opacity: .85; }
+  .card small { color: #ff9ac8; font-weight: 700; letter-spacing: .06em; }
+  button { justify-self: start; padding: 10px 20px; border: 0; background: #ff4f9e; color: #14070f; font: italic 900 17px/1 system-ui; cursor: pointer; }
+  pre { max-width: 1040px; margin: 0 auto; width: 100%; box-sizing: border-box; background: rgba(255,255,255,.05); padding: 12px; white-space: pre-wrap; font-size: 13px; }
+  label { text-align: center; font-size: 14px; opacity: .8; }
+  .card label.tutagain { text-align: left; font-size: 13px; }
+</style>
+</head>
+<body>
+  <h1>Epilogue minigames</h1>
+  <p class="sub">Prototypes. None of these are in the story yet. Try them, then tell Claude what to change.</p>
+  <label><input type="checkbox" id="mute"> No sound (captions still show)</label>
+  <div class="grid">
+    <div class="card"><small>REGIONALS · 12/6–7</small><h2>Support</h2><p>Keep Syracuse alive for 70 seconds. Tap teammates (1–4) to heal, Space for the Suzu on the callouts, Q for Kitsune Rush.</p><button data-g="support">Play</button></div>
+    <div class="card"><small>NEW YEAR'S EVE · 12/31</small><h2>Dumplings</h2><p>Roll the wrapper, spoon the filling, pleat it shut, then pan-fry them golden. Four dumplings. Haechan is grading.</p><button data-g="dumplings">Play</button></div>
+    <div class="card"><small>STUDIO 4B</small><h2>The mix</h2><p>Four faders, your song. Play it back and he'll tell you the one thing that's wrong. Fewer playbacks is better.</p><button data-g="studio">Play</button></div>
+    <div class="card"><small>STUDIO 4B</small><h2>The booth</h2><p><label>Song <select id="sgsong"></select></label></p><p>Sing the song for real, rhythm-game style. Arrows rise to the targets in time with the voice: <b>D F J K</b> (← ↓ ↑ →), hold the trails. Esc pauses (speed, downscroll, offset).</p><p><label><input type="radio" name="sglv" value="easy"> Easy</label> <label><input type="radio" name="sglv" value="normal" checked> Normal</label> <label><input type="radio" name="sglv" value="hard"> Hard</label></p><p><label><input type="checkbox" id="sgdraft"> Play my own chart</label> <small id="sgdraftnote"></small></p><button data-g="sing">Play</button> <button data-g="singrec">Make my own chart</button><p><small>Make my own chart: the song plays with your current chart dimmed. Tap D F J K along with her voice (hold for long notes); whatever you play over gets replaced. On duets, press <b>1</b> when Solar starts singing, <b>2</b> for Haechan, <b>3</b> for both. Mess up? Esc → Back 5 sec and play over it again. Esc → Finish &amp; save when you're done, even halfway: the rest stays.</small></p></div>
+    <div class="card"><small>FIFTH AVENUE · 12/29, 2 A.M.</small><h2>Listen</h2><p>He names a sound of the city. Tap the lights on the street to hear them, then pick the one he means.</p><button data-g="listen">Play</button></div>
+    <div class="card"><small>GLITCH NIGHTS · DEMO · HORROR</small><h2>Hold on</h2><p>2 a.m., and the room is losing track of her. Hold (mouse, finger or Space) when it pulls, let go in the quiet to breathe, and while holding rest on the glowing things to ground her. Not all of them are real: watch for the wrong colour, a pulse out of step, a word misspelled, a sound a beat late. Esc pauses.</p><p><small>Psychological horror. Flashing lights (tick Reduce flashes to soften them).</small></p><p><label><input type="radio" name="holv" value="easy"> Easy</label> <label><input type="radio" name="holv" value="normal" checked> Normal</label> <label><input type="radio" name="holv" value="hard"> Hard</label> <label><input type="checkbox" id="hocalm"> Reduce flashes</label></p><button data-g="holdon">Play</button></div>
+    <div class="card"><small>STRANGERS · INCHEON · DEMO</small><h2>Hwatu</h2><p>Go-Stop at the family table against her mother (or add an auntie). Match a card to one of the same month, flip from the pile, build sets, then decide: Go or Stop. Rules on R, Esc pauses.</p><p><label><input type="radio" name="hwlv" value="easy"> Easy</label> <label><input type="radio" name="hwlv" value="normal" checked> Normal</label> <label><input type="radio" name="hwlv" value="hard"> Hard</label> <label><input type="checkbox" id="hw3"> Three players</label></p><button data-g="hwatu">Play</button></div>
+    <div class="card"><small>STRANGERS · THE FISH MARKET · DEMO</small><h2>The fish market</h2><p>Read the tide chart and be on the quay when the boat lands, then haggle down Mrs. Bang's list: judge each fish (eyes, gills, flesh), push the price without losing the seller. Esc pauses.</p><p><label><input type="radio" name="mklv" value="easy"> Easy</label> <label><input type="radio" name="mklv" value="normal" checked> Normal</label> <label><input type="radio" name="mklv" value="hard"> Hard</label></p><button data-g="market">Play</button></div>
+    <div class="card"><small>STRANGERS · STRANGE NIGHTS · DEMO · HORROR</small><h2>The seventh stair</h2><p>Down the dark stairs to the kitchen and back to bed. Move only while the house is loud enough to cover you; freeze when it goes quiet. Some of the sounds aren't real. Count the stairs. Esc pauses.</p><p><small>Psychological horror. Flashing lights (tick Reduce flashes to soften them). Every sound has a caption.</small></p><p><label><input type="radio" name="stlv" value="easy"> Easy</label> <label><input type="radio" name="stlv" value="normal" checked> Normal</label> <label><input type="radio" name="stlv" value="hard"> Hard</label> <label><input type="checkbox" id="stcalm"> Reduce flashes</label></p><button data-g="stair">Play</button></div>
+    <div class="card"><small>HOAX · YEOBO'S · DEMO</small><h2>The café</h2><p>A shift at Sunoo's grandmother's café. Take the order (a ticket prints onto the rail), then switch stations with the tabs: pour drinks to the line, flip hotteok and toast at the right doneness, roll and slice kimbap and add toppings, then hand over the tray. Every step is scored; tips buy upgrades between rushes. Sunoo can work a station for you. Esc pauses.</p><p><label><input type="radio" name="cflv" value="easy"> Easy</label> <label><input type="radio" name="cflv" value="normal" checked> Normal</label> <label><input type="radio" name="cflv" value="hard"> Hard</label></p><button data-g="cafe">Play</button></div>
+    <div class="card"><small>STRANGERS · THE BADUK BOARD · DEMO</small><h2>Baduk puzzles</h2><p>Capture puzzles on a small board, Black to play: atari, ladders, nets, snapbacks, making eyes and killing them. A wrong move gets answered; try again. Pass skips one. Esc pauses.</p><p><label><input type="radio" name="bdlv" value="easy"> Easy</label> <label><input type="radio" name="bdlv" value="normal" checked> Normal</label> <label><input type="radio" name="bdlv" value="hard"> Hard</label></p><button data-g="baduk">Play</button></div>
+    <div class="card"><small>HOAX · DEMO · HORROR</small><h2>The planchette</h2><p>A spirit board by candlelight. The group asks questions and agrees on an answer; drag the planchette (or arrows, Space to hold steady) and rest on each letter to spell it, then GOODBYE. Something else is pushing. Not every letter is where it says it is. Esc pauses.</p><p><small>Psychological horror. Flashing lights, sudden darkness (tick Reduce flashes to soften them). Every sound has a caption.</small></p><p><label><input type="radio" name="pllv" value="easy"> Easy</label> <label><input type="radio" name="pllv" value="normal" checked> Normal</label> <label><input type="radio" name="pllv" value="hard"> Hard</label> <label><input type="checkbox" id="plcalm"> Reduce flashes</label></p><button data-g="planchette">Play</button></div>
+    <div class="card"><small>HOAX · HANLIM PARK · DEMO</small><h2>The Trip</h2><p>Mushrooms in the park at night. Walk (arrows / WASD or hold the mouse), coax each of the crew back from their side quest, and keep the vibe up (the blanket's music, streetlights, water, Nana) or the night curdles. Everyone on the blanket by sunrise. Esc pauses.</p><p><label><input type="radio" name="triplv" value="easy"> Easy</label> <label><input type="radio" name="triplv" value="normal" checked> Normal</label> <label><input type="radio" name="triplv" value="hard"> Hard</label></p><button data-g="trip">Play</button></div>
+    <div class="card"><small>HOAX · THE CIRCLE · DEMO</small><h2>Pass It</h2><p>Around the rug at Jihoon's. Tap on the beat to pass, hold to take a hit and let go in the pink, and keep up with the interruptions (deep thoughts, who has it, Nana, the chips going the other way). Esc pauses.</p><p><label><input type="radio" name="passitlv" value="easy"> Easy</label> <label><input type="radio" name="passitlv" value="normal" checked> Normal</label> <label><input type="radio" name="passitlv" value="hard"> Hard</label></p><button data-g="passit">Play</button></div>
+  </div>
+  <pre id="out">Last result shows here.</pre>
+  <script src="../../assets/femc/game/minigames/tutorial.js?v=2"></script>
+  <script src="../../assets/femc/game/minigames/support.js?v=4"></script>
+  <script src="../../assets/femc/game/minigames/dumplings.js?v=11"></script>
+  <script src="../../assets/femc/game/minigames/studio.js?v=4"></script>
+  <script src="../../assets/femc/game/minigames/listen.js?v=6"></script>
+  <script src="../../assets/femc/game/minigames/charts/runners.js?v=5"></script>
+  <script src="../../assets/femc/game/minigames/charts/you.js?v=1"></script>
+  <script src="../../assets/femc/game/minigames/charts/wantchu.js?v=1"></script>
+  <script src="../../assets/femc/game/minigames/charts/greyrain.js?v=1"></script>
+  <script src="../../assets/femc/game/minigames/sing.js?v=14"></script>
+  <script src="../../assets/femc/game/minigames/holdon.js?v=5"></script>
+  <script src="../../assets/femc/game/minigames/hwatu.js?v=4"></script>
+  <script src="../../assets/femc/game/minigames/market.js?v=4"></script>
+  <script src="../../assets/femc/game/minigames/stair.js?v=5"></script>
+  <script src="../../assets/femc/game/minigames/cafe.js?v=4"></script>
+  <script src="../../assets/femc/game/minigames/baduk.js?v=4"></script>
+  <script src="../../assets/femc/game/minigames/planchette.js?v=4"></script>
+  <script src="../../assets/femc/game/minigames/trip.js?v=4"></script>
+  <script src="../../assets/femc/game/minigames/passit.js?v=3"></script>
+  <script>
+    const G = { trip: () => FemcTrip.play({ mute: document.getElementById('mute').checked, difficulty: document.querySelector('[name=triplv]:checked').value }), passit: () => FemcPassit.play({ mute: document.getElementById('mute').checked, difficulty: document.querySelector('[name=passitlv]:checked').value }), planchette: () => FemcPlanchette.play({ mute: document.getElementById('mute').checked, difficulty: document.querySelector('[name=pllv]:checked').value, calm: document.getElementById('plcalm').checked || undefined }), baduk: () => FemcBaduk.play({ mute: document.getElementById('mute').checked, difficulty: document.querySelector('[name=bdlv]:checked').value }), hwatu: () => FemcHwatu.play({ mute: document.getElementById('mute').checked, difficulty: document.querySelector('[name=hwlv]:checked').value, seats: document.getElementById('hw3').checked ? 3 : 2 }), market: () => FemcMarket.play({ mute: document.getElementById('mute').checked, difficulty: document.querySelector('[name=mklv]:checked').value }), stair: () => FemcStair.play({ mute: document.getElementById('mute').checked, difficulty: document.querySelector('[name=stlv]:checked').value, calm: document.getElementById('stcalm').checked || undefined }), cafe: () => FemcCafe.play({ mute: document.getElementById('mute').checked, difficulty: document.querySelector('[name=cflv]:checked').value }), support: () => FemcSupport.play({}), dumplings: () => FemcDumplings.play({ mute: document.getElementById('mute').checked }), studio: () => FemcStudio.play({ mute: document.getElementById('mute').checked }), listen: () => FemcListen.play({ mute: document.getElementById('mute').checked }), holdon: () => FemcHoldOn.play({ mute: document.getElementById('mute').checked, difficulty: document.querySelector('[name=holv]:checked').value, calm: document.getElementById('hocalm').checked || undefined }), singrec: () => FemcSing.play({ song: sgSong(), record: true, mute: document.getElementById('mute').checked }).then(r => { sgNote(); if (r && r.play) { document.getElementById('sgdraft').checked = true; G.sing(); } }),
+      sing: () => FemcSing.play({ mute: document.getElementById('mute').checked, level: document.querySelector('[name=sglv]:checked').value, song: sgSong(), chart: document.getElementById('sgdraft').checked ? (FemcSing.draft(sgSong()) || {}).charts : null, singers: document.getElementById('sgdraft').checked ? (FemcSing.draft(sgSong()) || {}).singers : null }) };
+    // "Show tutorial again" (Nov 11): a ticked box forgets that game's tutorial, so it plays first (tutorial.js; café has its own)
+    document.querySelectorAll('[data-g]').forEach(b => { if (b.dataset.g !== 'cafe' && b.dataset.g !== 'singrec') b.insertAdjacentHTML('beforebegin', `<label class="tutagain"><input type="checkbox" data-tut="${b.dataset.g}"> Show tutorial again</label>`); });
+    document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => (document.querySelector(`[data-tut="${b.dataset.g}"]`)?.checked && window.FemcTutorial && FemcTutorial.reset(b.dataset.g), G[b.dataset.g]()).then(r => { document.getElementById('out').textContent = b.dataset.g + ': ' + JSON.stringify(r); }));
+    const sgSong = () => document.getElementById('sgsong').value || 'runners';
+  const sgSel = document.getElementById('sgsong'); Object.values(window.FEMC_CHARTS).forEach(c => { const n = c.charts.hard.length, w = { solar: 'Solar', haechan: 'Haechan' }[c.singer] || 'Solar'; sgSel.insertAdjacentHTML('beforeend', `<option value="${c.id}">${w}: ${c.title} (${c.artist})${n ? '' : ' · not charted yet'}</option>`); });
+  sgSel.onchange = () => sgNote();
+  const sgNote = () => { const d = FemcSing.draft(sgSong()); const n = document.getElementById('sgdraftnote'); n.textContent = d && d.charts ? `(saved ${new Date(d.saved).toLocaleString()}, ${d.charts.normal.length} notes)` : '(none yet: press Make my own chart)'; document.getElementById('sgdraft').disabled = !(d && d.charts); document.getElementById('sgdraft').checked = !!(d && d.charts); };
+  sgNote();
+</script>
+</body>
+</html>

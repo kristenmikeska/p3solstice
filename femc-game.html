@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <script src="femc-mode.js?v=104"></script>
+  <title>Persona 3: Solstice</title>
+  <link rel="icon" href="assets/femc/title/solstice-icon.svg" type="image/svg+xml">
+  <!-- Installable app (2026-11-04): Chrome menu → Cast, save and share → Install page as app. No service worker on purpose,
+       so a reload always fetches fresh files (?v= cache busting works as before). -->
+  <link rel="manifest" href="femc-game.webmanifest?v=1">
+  <meta name="theme-color" content="#14070f">
+  <link rel="apple-touch-icon" href="assets/femc/title/app-icon-192.png?v=1">
+  <link rel="stylesheet" href="assets/femc/game/game.css?v=39">
+  <link rel="stylesheet" href="assets/femc/game/epilogue.css?v=18">
+  <link rel="stylesheet" href="assets/femc/game/scrapbook.css?v=4">
+  <link rel="stylesheet" href="assets/femc/game/gacha.css?v=24">
+  <link rel="stylesheet" href="assets/femc/game/booth.css?v=4">
+  <link rel="stylesheet" href="assets/femc/game/trials.css?v=1">
+  <link rel="stylesheet" href="assets/femc/game/echoes.css?v=6">
+  <link rel="stylesheet" href="assets/femc/game/solstice-ui.css?v=8">
+  <link rel="stylesheet" href="assets/femc/game/solstice-menu.css?v=7">
+  <link rel="stylesheet" href="assets/femc/game/solstice-hud.css?v=3">
+  <link rel="stylesheet" href="assets/femc/game/solstice-links.css?v=3">
+  <link rel="stylesheet" href="assets/femc/game/solstice-pages.css?v=11">
+  <link rel="stylesheet" href="assets/femc/game/solstice-pages2.css?v=7">
+  <link rel="stylesheet" href="assets/femc/game/solstice-index.css?v=1">
+  <link rel="stylesheet" href="assets/femc/game/solstice-goout.css?v=1">
+  <link rel="stylesheet" href="assets/femc/game/solstice-scene.css?v=8">
+  <link rel="stylesheet" href="assets/femc/game/solstice-life.css?v=5">
+  <link rel="stylesheet" href="assets/femc/game/gifts.css?v=2">
+  <link rel="stylesheet" href="assets/femc/game/fitting.css?v=5">
+  <link rel="stylesheet" href="assets/femc/game/boutique.css?v=10">
+  <link rel="stylesheet" href="assets/femc/game/episim.css?v=2">
+</head>
+<body class="g-page">
+  <div id="g-app" aria-label="Persona 3: Solstice"></div>
+  <noscript><p style="padding:24px">The game needs JavaScript.</p></noscript>
+  <!-- Art indexes, and the battle game's data, rules and save shape (the field menu reads levels, Personas and gear through
+       them; the fights themselves run in femc-battle.html?embed=1 inside this page). -->
+  <script src="assets/femc/portraits/index.js?v=166"></script>
+  <script src="assets/femc/portraits/scale.js?v=183"></script>
+  <script src="assets/femc/portraits/place.js?v=17"></script>
+  <script src="assets/femc/tarot/index.js?v=132"></script>
+  <script src="assets/femc/battle/data.js?v=44"></script>
+  <script src="assets/femc/battle/build.js?v=24"></script>
+  <script src="assets/femc/battle/bonds.js?v=9"></script>
+  <script src="assets/femc/battle/tartarus.js?v=9"></script>
+  <script src="assets/femc/battle/climb.js?v=3"></script>
+  <script src="assets/femc/battle/art/echoes/index.js?v=26"></script>
+  <script src="assets/femc/battle/echoes.js?v=2"></script>
+  <script src="assets/femc/battle/shadows.js?v=3"></script>
+  <script src="assets/femc/battle/icons.js?v=10"></script>
+  <script src="assets/femc/battle/engine.js?v=20"></script>
+  <script src="assets/femc/battle/save.js?v=23"></script>
+  <script src="assets/femc/battle/sun.js?v=5"></script>
+  <!-- Content: calendar, stats, places, jobs, story, questions, texts, then the social links. -->
+  <script src="assets/femc/game/data/calendar.js?v=7"></script>
+  <script src="assets/femc/game/data/stats.js?v=4"></script>
+  <script src="assets/femc/game/data/places.js?v=78"></script>
+  <script src="assets/femc/game/data/gifts.js?v=1"></script>
+  <script src="assets/femc/game/data/gifts-links-1.js?v=1"></script>
+  <script src="assets/femc/game/data/gifts-links-2.js?v=1"></script>
+  <script src="assets/femc/game/data/gifts-links-3.js?v=1"></script>
+  <script src="assets/femc/game/data/gifts-links-4.js?v=1"></script>
+  <script src="assets/femc/game/data/jobs.js?v=5"></script>
+  <script src="assets/femc/game/data/job-scenes.js?v=8"></script>
+  <script src="assets/femc/game/data/job-scenes-more-a.js?v=4"></script>
+  <script src="assets/femc/game/data/job-scenes-more-b.js?v=4"></script>
+  <script src="assets/femc/game/data/job-scenes-more-c.js?v=5"></script>
+  <script src="assets/femc/game/data/clubs.js?v=4"></script>
+  <script src="assets/femc/game/data/flags.js?v=3"></script>
+  <script src="assets/femc/game/data/texts.js?v=7"></script>
+  <script src="assets/femc/game/data/living-texts.js?v=6"></script>
+  <script src="assets/femc/game/data/living-parents.js?v=4"></script>
+  <script src="assets/femc/game/data/questions.js?v=2"></script>
+  <script src="assets/femc/game/data/daily-life.js?v=14"></script>
+  <script src="assets/femc/game/data/living-variants.js?v=1"></script>
+  <script src="assets/femc/game/data/yakushima.js?v=5"></script>
+  <script src="assets/femc/game/data/prologue.js?v=3"></script>
+  <script src="assets/femc/game/data/story-act1.js?v=5"></script>
+  <script src="assets/femc/game/data/story-act2.js?v=6"></script>
+  <script src="assets/femc/game/data/story-act3.js?v=16"></script>
+  <script src="assets/femc/game/data/story-act4.js?v=22"></script>
+  <script src="assets/femc/game/data/story-act5.js?v=19"></script>
+  <script src="assets/femc/game/data/story-act6.js?v=18"></script>
+  <script src="assets/femc/game/data/story-endings.js?v=16"></script>
+  <script src="assets/femc/game/data/story-runners-arrivals.js?v=4"></script>
+  <script src="assets/femc/game/data/living-world.js?v=9"></script>
+  <script src="assets/femc/game/data/living-holidays.js?v=6"></script>
+  <script src="assets/femc/game/data/living-nights.js?v=7"></script>
+  <script src="assets/femc/game/data/living-runins.js?v=4"></script>
+  <script src="assets/femc/game/data/living-persona.js?v=6"></script>
+  <script src="assets/femc/game/data/living-haechan-nights.js?v=5"></script>
+  <script src="assets/femc/game/data/living-haechan-days.js?v=5"></script>
+  <script src="assets/femc/game/data/living-haechan-texts.js?v=5"></script>
+  <script src="assets/femc/game/data/living-visitors.js?v=5"></script>
+  <script src="assets/femc/game/data/living-march.js?v=10"></script>
+  <script src="assets/femc/game/data/living-r15-haechan.js?v=3"></script>
+  <script src="assets/femc/game/data/living-r15-jungwon.js?v=4"></script>
+  <script src="assets/femc/game/data/living-r15-akihiko.js?v=2"></script>
+  <script src="assets/femc/game/data/living-r15-shinjiro.js?v=1"></script>
+  <script src="assets/femc/game/data/living-r15-hanni.js?v=2"></script>
+  <script src="assets/femc/game/data/living-r15-hyein.js?v=2"></script>
+  <script src="assets/femc/game/data/living-r15-mark.js?v=4"></script>
+  <script src="assets/femc/game/data/living-r15-minji.js?v=2"></script>
+  <script src="assets/femc/game/data/living-r15-jihoon.js?v=2"></script>
+  <script src="assets/femc/game/data/living-danielle.js?v=5"></script>
+  <script src="assets/femc/game/data/living-jaemin.js?v=5"></script>
+  <script src="assets/femc/game/data/living-chenle.js?v=3"></script>
+  <script src="assets/femc/game/data/living-kat.js?v=3"></script>
+  <script src="assets/femc/game/data/living-jay.js?v=2"></script>
+  <script src="assets/femc/game/data/living-niki.js?v=3"></script>
+  <script src="assets/femc/game/data/living-sunghoon.js?v=2"></script>
+  <script src="assets/femc/game/data/crush.js?v=2"></script>
+  <script src="assets/femc/game/data/crush-akihiko.js?v=2"></script>
+  <script src="assets/femc/game/data/crush-shinjiro.js?v=3"></script>
+  <script src="assets/femc/game/data/crush-haechan.js?v=5"></script>
+  <script src="assets/femc/game/data/crush-triangle.js?v=4"></script>
+  <script src="assets/femc/game/data/crush-jungwon.js?v=5"></script>
+  <script src="assets/femc/game/data/crush-jihoon-minji.js?v=7"></script>
+  <script src="assets/femc/game/data/spice-akihiko.js?v=2"></script>
+  <script src="assets/femc/game/data/spice-haechan.js?v=7"></script>
+  <script src="assets/femc/game/data/spice-others.js?v=4"></script>
+  <script src="assets/femc/game/data/spice-dorm.js?v=1"></script>
+  <script src="assets/femc/game/data/living-weather.js?v=1"></script>
+  <script src="assets/femc/game/data/living-contacts-1.js?v=1"></script>
+  <script src="assets/femc/game/data/living-contacts-2.js?v=1"></script>
+  <script src="assets/femc/game/data/living-contacts-3.js?v=1"></script>
+  <script src="assets/femc/game/data/living-contacts-4.js?v=1"></script>
+  <script src="assets/femc/game/data/living-calls.js?v=1"></script>
+  <script src="assets/femc/game/data/outfit-lines.js?v=2"></script>
+  <script src="assets/femc/game/data/phone-calls.js?v=1"></script>
+  <script src="assets/femc/game/data/phone-calls-sees.js?v=1"></script>
+  <script src="assets/femc/game/data/phone-calls-searchers.js?v=2"></script>
+  <script src="assets/femc/game/links/akihiko.js?v=13"></script>
+  <script src="assets/femc/game/links/yukari.js?v=5"></script>
+  <script src="assets/femc/game/links/junpei.js?v=5"></script>
+  <script src="assets/femc/game/links/mitsuru.js?v=7"></script>
+  <script src="assets/femc/game/links/wren.js?v=7"></script>
+  <script src="assets/femc/game/links/rio.js?v=6"></script>
+  <script src="assets/femc/game/links/ann.js?v=8"></script>
+  <script src="assets/femc/game/links/saori.js?v=7"></script>
+  <script src="assets/femc/game/links/kasumi.js?v=7"></script>
+  <script src="assets/femc/game/links/haru.js?v=8"></script>
+  <script src="assets/femc/game/links/fuuka.js?v=7"></script>
+  <script src="assets/femc/game/links/aigis.js?v=6"></script>
+  <script src="assets/femc/game/links/ken.js?v=5"></script>
+  <script src="assets/femc/game/links/koromaru.js?v=5"></script>
+  <script src="assets/femc/game/links/shinjiro.js?v=12"></script>
+  <script src="assets/femc/game/links/elizabeth.js?v=5"></script>
+  <script src="assets/femc/game/links/kiriko.js?v=5"></script>
+  <script src="assets/femc/game/links/kuromi.js?v=6"></script>
+  <script src="assets/femc/game/links/mymelody.js?v=4"></script>
+  <script src="assets/femc/game/links/mercy.js?v=10"></script>
+  <script src="assets/femc/game/links/sebastian.js?v=6"></script>
+  <script src="assets/femc/game/links/aphrodite.js?v=6"></script>
+  <script src="assets/femc/game/links/judy.js?v=7"></script>
+  <script src="assets/femc/game/links/rohan.js?v=4"></script>
+  <script src="assets/femc/game/links/widowmaker.js?v=5"></script>
+  <script src="assets/femc/game/links/haechan.js?v=17"></script>
+  <script src="assets/femc/game/links/jungwon.js?v=19"></script>
+  <script src="assets/femc/game/links/jihoon.js?v=15"></script>
+  <script src="assets/femc/game/links/minji.js?v=15"></script>
+  <script src="assets/femc/game/links/hanni.js?v=16"></script>
+  <script src="assets/femc/game/links/hyein.js?v=16"></script>
+  <script src="assets/femc/game/links/yunjin.js?v=10"></script>
+  <script src="assets/femc/game/links/mark.js?v=13"></script>
+  <script src="assets/femc/game/links/jaehyun.js?v=9"></script>
+  <script src="assets/femc/game/links/cherry.js?v=11"></script>
+  <script src="assets/femc/game/links/sunoo.js?v=12"></script>
+  <script src="assets/femc/game/links/junkyu.js?v=13"></script>
+  <script src="assets/femc/game/links/danielle.js?v=4"></script>
+  <script src="assets/femc/game/links/jaemin.js?v=5"></script>
+  <script src="assets/femc/game/links/chenle.js?v=5"></script>
+  <script src="assets/femc/game/links/kat.js?v=2"></script>
+  <script src="assets/femc/game/links/jay.js?v=2"></script>
+  <script src="assets/femc/game/links/niki.js?v=2"></script>
+  <script src="assets/femc/game/links/sunghoon.js?v=2"></script>
+  <script src="assets/femc/game/links/stubs.js?v=4"></script>
+  <!-- Engine: rules, the scene player, the field menu, then the screens. pad.js (controllers) last. -->
+  <script src="assets/femc/game/core.js?v=107"></script>
+  <script src="assets/femc/game/weather.js?v=4"></script>
+  <script src="assets/femc/game/scene.js?v=53"></script>
+  <script src="assets/femc/game/match.js?v=1"></script>
+  <script src="assets/femc/game/art/posts/index.js?v=2"></script>
+  <!-- Text photos (Kat's real photos in epilogue texts; textphotos.js documents them, tools/femc-text-photos.py writes the index) -->
+  <script src="assets/femc/game/art/texts/index.js?v=2"></script>
+  <script src="assets/femc/game/textphotos.js?v=1"></script>
+  <script src="assets/femc/game/art/polaroids/index.js?v=5"></script>
+  <script src="assets/femc/game/art/avatars/index.js?v=5"></script>
+  <script src="assets/femc/game/menu.js?v=55"></script>
+  <script src="assets/femc/game/art/ready.js?v=53"></script>
+  <script src="assets/femc/game/art/stickers/index.js?v=2"></script>
+  <script src="assets/femc/game/gacha.js?v=16"></script>
+  <script src="assets/femc/battle/looks-art.js?v=1"></script>
+  <script src="assets/femc/game/data/boutique-layout.js?v=2"></script>
+  <script src="assets/femc/game/bq-layout.js?v=5"></script>
+  <script src="assets/femc/game/cosmetics.js?v=63"></script>
+  <script src="assets/femc/game/fitting.js?v=6"></script>
+  <script src="assets/femc/game/tryon.js?v=5"></script>
+  <script src="assets/femc/game/art/booth/index.js?v=3"></script>
+  <script src="assets/femc/game/booth.js?v=4"></script>
+  <script src="assets/femc/game/echoes-ui.js?v=3"></script>
+  <script src="assets/femc/game/requests.js?v=6"></script>
+  <script src="assets/femc/game/trials.js?v=2"></script>
+  <script src="assets/femc/game/stamps.js?v=6"></script>
+  <script src="assets/femc/game/scrapbook.js?v=5"></script>
+  <script src="assets/femc/game/epilogue.js?v=136"></script>
+  <script src="assets/femc/game/episim.js?v=2"></script>
+  <script src="assets/femc/game/glitch.js?v=8"></script>
+  <script src="assets/femc/game/sugram.js?v=4"></script>
+  <script src="assets/femc/game/ui.js?v=93"></script>
+  <script src="assets/femc/game/tips.js?v=3"></script>
+  <!-- The Index (Menu → Records → Index): index.js (header documents the data and unlock rules), one data file per world -->
+  <script src="assets/femc/game/data/index-year.js?v=3"></script>
+  <script src="assets/femc/game/data/index-runners.js?v=1"></script>
+  <script src="assets/femc/game/data/index-strangers.js?v=1"></script>
+  <script src="assets/femc/game/data/index-hoax.js?v=1"></script>
+  <script src="assets/femc/game/data/index-stay.js?v=1"></script>
+  <script src="assets/femc/game/index.js?v=1"></script>
+  <script src="assets/femc/battle/pad.js?v=3"></script>
+</body>
+</html>

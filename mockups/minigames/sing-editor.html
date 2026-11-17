@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booth Chart Editor</title>
+<link rel="stylesheet" href="../../assets/femc/game/minigames/sing.css?v=13">
+<!-- Kat's chart editor for the booth (minigames/sing.js), Nov 10 2026: "If you are unable to fully sync it, can you set up some kind
+     of simulation where I can do it for you? I would need to hear the song at the same time and probably redo small parts."
+     Draft lives in localStorage kg-femc-sing-draft:runners ({ charts: { easy, normal, hard }, saved }); the demo page's "Use my chart"
+     plays it; Copy for Claude hands it over to go into minigames/charts/runners.js. Keys are listed in the help panel below. -->
+<style>
+  :root { --pk: #ff4f9e; --pk2: #ff9ac8; --nt: #14070f; --pan: #22101b; --line: rgba(255, 154, 200, .25); color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--nt); color: #fff; font: 14px/1.4 -apple-system, "Helvetica Neue", sans-serif; overflow: hidden; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 8px 12px; background: var(--pan); border-bottom: 2px solid var(--pk); }
+  .bar h1 { margin: 0 8px 0 0; font: italic 900 18px/1 "Helvetica Neue", sans-serif; letter-spacing: .04em; color: var(--pk2); }
+  .bar .grp { display: flex; gap: 4px; align-items: center; padding-right: 10px; border-right: 1px solid var(--line); }
+  button, select, input[type=number] { background: #33192a; color: #fff; border: 1px solid #5a2a46; border-radius: 4px; padding: 5px 9px; font: inherit; cursor: pointer; }
+  input[type=number] { width: 64px; cursor: text; }
+  button:hover { border-color: var(--pk); }
+  button.on { background: var(--pk); color: var(--nt); border-color: var(--pk); font-weight: 800; }
+  button.rec.on { background: #e0204f; color: #fff; animation: blink 1s infinite; }
+  @keyframes blink { 50% { opacity: .6; } }
+  label.ck { display: flex; gap: 4px; align-items: center; cursor: pointer; }
+  main { display: grid; grid-template-columns: 1fr 300px; height: calc(100% - 52px); }
+  .view { position: relative; overflow: hidden; }
+  canvas { display: block; width: 100%; height: 100%; cursor: crosshair; }
+  aside { overflow: auto; padding: 12px 14px; background: var(--pan); border-left: 1px solid var(--line); }
+  aside h2 { margin: 14px 0 6px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--pk2); }
+  aside h2:first-child { margin-top: 0; }
+  aside p, aside li { margin: 0 0 6px; color: #e8d5df; }
+  aside ul { padding-left: 16px; margin: 0; }
+  kbd { background: #3a1d2f; border: 1px solid #5a2a46; border-radius: 3px; padding: 0 5px; font: 12px/1.6 ui-monospace, monospace; }
+  .stat { font: 13px/1.6 ui-monospace, monospace; color: var(--pk2); }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--pk); color: var(--nt); padding: 8px 16px; border-radius: 4px; font-weight: 800; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 5000; }
+  .toast.on { opacity: 1; }
+  .loading { position: absolute; inset: 0; display: grid; place-content: center; color: var(--pk2); font-weight: 800; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>Booth chart editor · Runners</h1>
+  <div class="grp"><span>Chart</span><button data-lv="easy">Easy</button><button data-lv="normal">Normal</button><button data-lv="hard">Hard</button></div>
+  <div class="grp"><button id="play" title="Space">▶ Play</button><button id="rec" class="rec" title="R">● Record</button><button id="loop" title="L">⟲ Loop</button><select id="rate" title="Playback speed"><option value="1">1×</option><option value="0.75">0.75×</option><option value="0.5">0.5×</option></select></div>
+  <div class="grp"><span>Snap</span><select id="snap"><option value="1">1/4</option><option value="0.5">1/8</option><option value="0.25" selected>1/16</option><option value="0.125">1/32</option><option value="0">off</option></select></div>
+  <div class="grp"><label class="ck"><input type="checkbox" id="claps" checked> Claps</label><label class="ck"><input type="checkbox" id="metro"> Metronome</label></div>
+  <div class="grp"><button id="undo" title="Cmd+Z">Undo</button><button id="redo" title="Shift+Cmd+Z">Redo</button></div>
+  <div class="grp"><button id="test" title="T">Test from here</button><button id="copy">Copy for Claude</button></div>
+</div>
+<main>
+  <div class="view"><canvas id="cv"></canvas><div class="loading" id="loading">Loading the song…</div></div>
+  <aside>
+    <h2>Where you are</h2>
+    <p class="stat" id="stat"></p>
+    <h2>Fix a part</h2>
+    <ul>
+      <li><b>Drag in the left strip</b> (the waveform) to mark a section. <kbd>L</kbd> loops it.</li>
+      <li>Turn on <b>● Record</b> (<kbd>R</kbd>) and press <kbd>Space</kbd>. Each pass of the loop <b>wipes that section and records what you tap</b>: <kbd>D</kbd> <kbd>F</kbd> <kbd>J</kbd> <kbd>K</kbd> = ← ↓ ↑ →. Hold a key for a long note. Keep looping until a pass feels right, then press <kbd>Space</kbd> to stop.</li>
+      <li>Slow it to 0.75× or 0.5× if a part is fast. The pitch stays the same.</li>
+      <li>Listen back with <b>Claps</b> on: every note clicks as it crosses the pink line, so you can hear if it's on her voice.</li>
+    </ul>
+    <h2>By hand</h2>
+    <ul>
+      <li><b>Click</b> a lane to add a note (it snaps to the grid). <b>Drag down</b> while adding to make it a long note.</li>
+      <li><b>Click a note</b> to delete it. <kbd>Delete</kbd> clears the marked section.</li>
+      <li>The <b>scroll wheel</b> moves through the song while it's paused. <kbd>[</kbd> <kbd>]</kbd> zoom. <kbd>Home</kbd> goes to the start.</li>
+      <li><kbd>,</kbd> <kbd>.</kbd> nudge the marked section's notes 10 ms earlier / later.</li>
+    </ul>
+    <h2>Tap delay</h2>
+    <p>Taps land a little late for most people. If your recorded notes sit after her voice, raise this. <input type="number" id="lag" step="5" value="0"> ms</p>
+    <h2>Other charts</h2>
+    <p><button id="derive">Make Easy + Normal from Hard</button></p>
+    <p><button id="reset">Reset this chart to the game's</button></p>
+    <p>Everything saves by itself in this browser. When it plays well, press <b>Copy for Claude</b> and paste it to me.</p>
+  </aside>
+</main>
+<div class="toast" id="toast"></div>
+<script src="../../assets/femc/game/minigames/charts/runners.js?v=5"></script>
+<script src="../../assets/femc/game/minigames/sing.js?v=14"></script>
+<script>
+(() => {
+  const C = window.FEMC_CHARTS.runners, KEY = 'kg-femc-sing-draft:runners', LAG_KEY = 'kg-femc-sing-lag';
+  const BEAT = 60 / C.bpm, OFF = C.offset, LANES = 4, ROT = [-Math.PI / 2, Math.PI, 0, Math.PI / 2];
+  const COL = ['#ff3d94', '#ff8fb8', '#ffd3e6', '#ff6a6a'], KEYS = { d: 0, f: 1, j: 2, k: 3, arrowleft: 0, arrowdown: 1, arrowup: 2, arrowright: 3 };
+  const $ = s => document.querySelector(s), cv = $('#cv'), cx = cv.getContext('2d');
+  // the draft: starts from the game's charts
+  let D; try { D = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  if (!D || !D.charts) D = { charts: JSON.parse(JSON.stringify(C.charts)) };
+  let lv = 'hard', undo = [], redo = [];
+  const notes = () => D.charts[lv];
+  const sortN = () => notes().sort((a, b) => a.t - b.t);
+  const save = () => { D.saved = new Date().toISOString(); try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} };
+  const snap0 = () => JSON.stringify(D.charts[lv]);
+  const push = () => { undo.push([lv, snap0()]); if (undo.length > 200) undo.shift(); redo = []; };
+  const toast = t => { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 1600); };
+  const lag = () => (+$('#lag').value || 0) / 1000;
+  try { $('#lag').value = localStorage.getItem(LAG_KEY) || 0; } catch (e) {}
+  $('#lag').onchange = () => { try { localStorage.setItem(LAG_KEY, $('#lag').value); } catch (e) {} };
+
+  /* audio: an <audio> for playback (keeps pitch when slowed), decoded once for the waveform */
+  const audio = new Audio('../../' + C.src); audio.preload = 'auto'; audio.preservesPitch = true;
+  const ac = new (window.AudioContext || window.webkitAudioContext)();
+  let peaks = null, PPS_PEAK = 200; // waveform peaks per second
+  fetch('../../' + C.src).then(r => r.arrayBuffer()).then(b => ac.decodeAudioData(b)).then(buf => {
+    const d = buf.getChannelData(0), step = Math.floor(buf.sampleRate / PPS_PEAK); peaks = new Float32Array(Math.ceil(d.length / step));
+    for (let i = 0; i < peaks.length; i++) { let m = 0; for (let j = i * step, e = Math.min(d.length, j + step); j < e; j++) { const v = Math.abs(d[j]); if (v > m) m = v; } peaks[i] = m; }
+    $('#loading').remove();
+  }).catch(() => { $('#loading').textContent = 'Could not load the song.'; });
+  const click = (f = 1800, g = 0.12, len = 0.03) => { const t = ac.currentTime, o = ac.createOscillator(), v = ac.createGain(); o.type = 'square'; o.frequency.value = f; v.gain.setValueAtTime(g, t); v.gain.exponentialRampToValueAtTime(0.0001, t + len); o.connect(v); v.connect(ac.destination); o.start(t); o.stop(t + len + 0.01); };
+
+  /* view state */
+  let T = 0, pps = 260, playing = false, recOn = false, loopOn = false, loop = null, sync = { a: -1, p: 0 }, lastT = 0;
+  const playT = () => { if (!playing) return T; const a = audio.currentTime, p = performance.now(); if (a !== sync.a) sync = { a, p }; return sync.a + (p - sync.p) / 1000 * audio.playbackRate; };
+  const snapT = t => { const s = +$('#snap').value; if (!s) return Math.max(0, t); const g = BEAT * s; return Math.max(0, OFF + Math.round((t - OFF) / g) * g); };
+  const GUT = 120; // waveform strip on the left
+  let W = 0, H = 0, laneW = 80;
+  const size = () => { const r = cv.getBoundingClientRect(), dpr = devicePixelRatio || 1; W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); laneW = Math.min(110, (W - GUT - 40) / LANES); };
+  addEventListener('resize', size); size();
+  const headY = () => H * 0.28; // the pink line: "now"
+  const yOf = t => headY() + (t - curT) * pps, tOf = y => curT + (y - headY()) / pps;
+  const laneX = l => GUT + 20 + l * laneW;
+  let curT = 0;
+
+  /* drawing */
+  const arrow = (x, y, s, rot, fill, stroke = '#fff') => {
+    cx.save(); cx.translate(x, y); cx.rotate(rot); cx.scale(s / 100, s / 100); cx.translate(-50, -50);
+    cx.beginPath(); cx.moveTo(50, 6); cx.lineTo(92, 50); cx.lineTo(66, 50); cx.lineTo(66, 94); cx.lineTo(34, 94); cx.lineTo(34, 50); cx.lineTo(8, 50); cx.closePath();
+    cx.fillStyle = fill; cx.fill(); cx.lineWidth = 7; cx.strokeStyle = stroke; cx.lineJoin = 'round'; cx.stroke(); cx.restore();
+  };
+  const draw = () => {
+    cx.clearRect(0, 0, W, H); cx.fillStyle = '#14070f'; cx.fillRect(0, 0, W, H);
+    const t0 = tOf(0), t1 = tOf(H);
+    // loop region
+    if (loop) { cx.fillStyle = loopOn ? 'rgba(255,79,158,.16)' : 'rgba(255,255,255,.06)'; const a = yOf(loop[0]), b = yOf(loop[1]); cx.fillRect(0, a, W, b - a); cx.fillStyle = loopOn ? '#ff4f9e' : '#888'; cx.fillRect(0, a, W, 2); cx.fillRect(0, b - 2, W, 2); }
+    // waveform
+    if (peaks) { cx.fillStyle = 'rgba(255,154,200,.55)'; const mid = GUT / 2; for (let y = 0; y < H; y += 2) { const t = tOf(y); if (t < 0) continue; const i = Math.floor(t * PPS_PEAK); if (i >= peaks.length) break; const w = Math.min(1, peaks[i] * 1.4) * (GUT / 2 - 6); cx.fillRect(mid - w, y, w * 2, 2); } }
+    // lanes
+    for (let l = 0; l < LANES; l++) { cx.fillStyle = l % 2 ? 'rgba(255,255,255,.03)' : 'rgba(255,255,255,.015)'; cx.fillRect(laneX(l), 0, laneW, H); }
+    // grid: 16ths, beats, bars
+    const g = BEAT / 4; let k = Math.floor((t0 - OFF) / g);
+    cx.font = 'bold 12px ui-monospace, monospace';
+    for (let t = OFF + k * g; t < t1; t += g, k++) {
+      const y = yOf(t), bar = k % 16 === 0, beat = k % 4 === 0;
+      cx.fillStyle = bar ? 'rgba(255,154,200,.55)' : beat ? 'rgba(255,154,200,.22)' : 'rgba(255,154,200,.07)';
+      cx.fillRect(GUT, y, laneW * LANES + 20, bar ? 2 : 1);
+      if (bar && t >= 0) { cx.fillStyle = '#ff9ac8'; cx.fillText(String(k / 16 + 1), laneX(LANES) + 8, y + 4); }
+    }
+    // sections
+    cx.font = 'italic 900 13px "Helvetica Neue", sans-serif'; cx.fillStyle = '#fff';
+    (C.sections || []).forEach(s => { const y = yOf(s.t); if (y > -20 && y < H + 20) { cx.fillText(s.name.toUpperCase(), laneX(LANES) + 40, y + 4); } });
+    // notes
+    const sz = Math.min(laneW * 0.78, 64);
+    for (const n of notes()) {
+      if (n.t + (n.len || 0) < t0 - 0.5 || n.t > t1 + 0.5) continue;
+      const x = laneX(n.lane) + laneW / 2, y = yOf(n.t), inLoop = loop && n.t >= loop[0] && n.t < loop[1];
+      if (n.len) { cx.fillStyle = COL[n.lane] + 'aa'; cx.fillRect(x - sz * 0.13, y, sz * 0.26, n.len * pps); }
+      arrow(x, y, sz, ROT[n.lane], COL[n.lane], inLoop && loopOn ? '#fff' : '#ffffffcc');
+    }
+    // the now line + target arrows
+    cx.fillStyle = '#ff4f9e'; cx.fillRect(0, headY() - 1, W, 3);
+    for (let l = 0; l < LANES; l++) arrow(laneX(l) + laneW / 2, headY(), sz * 0.95, ROT[l], held[l] ? COL[l] : 'rgba(40,18,30,.6)', held[l] ? '#fff' : '#8c6a7c');
+    if (recOn) { cx.fillStyle = '#e0204f'; cx.font = 'italic 900 16px "Helvetica Neue", sans-serif'; cx.fillText('● REC', laneX(0), headY() - 14); }
+    if (drag && drag.kind === 'loop') { /* drawn via loop */ }
+  };
+  const fmt = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(2).padStart(5, '0')}`;
+  const stat = () => {
+    const k = Math.floor((curT - OFF) / BEAT), n = notes();
+    $('#stat').innerHTML = `${fmt(Math.max(0, curT))} · bar ${Math.floor(k / 4) + 1}.${((k % 4) + 4) % 4 + 1}<br>${lv}: ${n.length} notes, ${n.filter(x => x.len).length} long` + (loop ? `<br>section ${fmt(loop[0])}–${fmt(loop[1])}: ${n.filter(x => x.t >= loop[0] && x.t < loop[1]).length} notes` : '') + (D.saved ? `<br><small>saved ${new Date(D.saved).toLocaleTimeString()}</small>` : '');
+  };
+
+  /* playback */
+  let clapIdx = 0, metroBeat = -1, wiped = false;
+  const setPlay = p => {
+    playing = p; $('#play').textContent = p ? '❚❚ Pause' : '▶ Play'; $('#play').classList.toggle('on', p);
+    if (p) {
+      ac.resume(); audio.playbackRate = +$('#rate').value;
+      let from = T; if (loopOn && loop && (T < loop[0] - BEAT * 4 || T >= loop[1])) from = Math.max(0, loop[0] - BEAT * 4);
+      audio.currentTime = from; sync = { a: -1, p: 0 }; wiped = false; clapIdx = notes().findIndex(n => n.t >= from); metroBeat = -1;
+      audio.play();
+    } else { audio.pause(); T = audio.currentTime; endHolds(); if (recOn && wiped) { save(); stat(); } }
+  };
+  const wipe = () => { push(); D.charts[lv] = notes().filter(n => n.t < loop[0] || n.t >= loop[1]); wiped = true; };
+  const endHolds = () => { for (let l = 0; l < LANES; l++) if (held[l]) up(l); };
+  const tick = () => {
+    if (playing) {
+      const t = playT();
+      // loop wrap: back to a bar before the section; recording wipes the section again for the new take
+      if (loopOn && loop && t >= loop[1]) { endHolds(); audio.currentTime = Math.max(0, loop[0] - BEAT * 4); sync = { a: -1, p: 0 }; wiped = false; clapIdx = notes().findIndex(n => n.t >= loop[0] - BEAT * 4); lastT = loop[0] - BEAT * 4; }
+      else {
+        if (recOn && loop && loopOn && !wiped && t >= loop[0] - 0.05) { wipe(); clapIdx = notes().findIndex(n => n.t >= t); }
+        if ($('#claps').checked) { const n = notes(); if (clapIdx < 0) clapIdx = n.length; while (clapIdx < n.length && n[clapIdx].t <= t) { if (n[clapIdx].t > lastT - 0.05 && !(recOn)) click(1600 + n[clapIdx].lane * 200); clapIdx++; } }
+        if ($('#metro').checked) { const b = Math.floor((t - OFF) / BEAT); if (b !== metroBeat) { metroBeat = b; click(b % 4 === 0 ? 2200 : 1300, 0.08); } }
+        lastT = t;
+      }
+      curT = t; T = t;
+      if (audio.ended) setPlay(false);
+    } else curT += (T - curT) * 0.35;
+    draw(); stat(); requestAnimationFrame(tick);
+  };
+
+  /* recording: taps become notes at the song's time minus your tap delay */
+  const held = [false, false, false, false], downAt = [null, null, null, null];
+  const down = l => {
+    held[l] = true;
+    if (!(playing && recOn)) return;
+    const t = snapRec(playT() - lag());
+    if (loop && loopOn && (t < loop[0] - 0.02 || t >= loop[1])) return; // only inside the section while looping
+    if (!wiped) { if (loop && loopOn) wipe(); else { push(); wiped = true; } }
+    const n = { t: +t.toFixed(3), lane: l, len: 0 }; notes().push(n); sortN(); downAt[l] = n;
+  };
+  const up = l => {
+    held[l] = false; const n = downAt[l]; downAt[l] = null;
+    if (n && playing) { const len = playT() - lag() - n.t; if (len > BEAT * 0.6) n.len = +(snapLen(len)).toFixed(3); }
+  };
+  const snapRec = t => +$('#snap').value ? snapT(t) : Math.max(0, t);
+  const snapLen = len => { const s = +$('#snap').value; if (!s) return len; const g = BEAT * s; return Math.max(g, Math.round(len / g) * g); };
+
+  /* mouse: lanes add / delete / drag a long note; the left strip marks a section */
+  let drag = null;
+  const laneAt = x => { const l = Math.floor((x - GUT - 20) / laneW); return l >= 0 && l < LANES ? l : -1; };
+  cv.addEventListener('pointerdown', e => {
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, t = tOf(y);
+    cv.setPointerCapture(e.pointerId);
+    if (x < GUT) { const a = snapT(t); loop = [a, a]; drag = { kind: 'loop', a }; return; }
+    const l = laneAt(x); if (l < 0) return;
+    const hitN = notes().find(n => n.lane === l && Math.abs(yOf(n.t) - y) < 14);
+    push();
+    if (hitN) { D.charts[lv] = notes().filter(n => n !== hitN); save(); drag = null; return; }
+    const n = { t: +snapT(t).toFixed(3), lane: l, len: 0 }; notes().push(n); sortN(); drag = { kind: 'len', n };
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!drag) return; const r = cv.getBoundingClientRect(), t = tOf(e.clientY - r.top);
+    if (drag.kind === 'loop') { const b = snapT(t); loop = [Math.min(drag.a, b), Math.max(drag.a, b)]; }
+    if (drag.kind === 'len') { const len = snapT(t) - drag.n.t; drag.n.len = len > BEAT * 0.4 ? +len.toFixed(3) : 0; }
+  });
+  cv.addEventListener('pointerup', () => { if (drag && drag.kind === 'loop' && loop[1] - loop[0] < BEAT / 2) loop = null; if (drag && drag.kind === 'loop' && loop) { loopOn = true; paintBtns(); } if (drag && drag.kind === 'len') save(); drag = null; });
+  cv.addEventListener('wheel', e => { e.preventDefault(); if (playing) return; T = Math.max(0, Math.min(C.duration, T + e.deltaY / pps)); }, { passive: false });
+
+  /* buttons and keys */
+  const paintBtns = () => { document.querySelectorAll('[data-lv]').forEach(b => b.classList.toggle('on', b.dataset.lv === lv)); $('#rec').classList.toggle('on', recOn); $('#loop').classList.toggle('on', loopOn && !!loop); };
+  document.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => { lv = b.dataset.lv; paintBtns(); });
+  $('#play').onclick = () => setPlay(!playing);
+  $('#rec').onclick = () => { recOn = !recOn; paintBtns(); toast(recOn ? (loop && loopOn ? 'Recording: each loop pass replaces the section' : 'Recording: taps add notes (mark a section to replace it)') : 'Recording off'); };
+  $('#loop').onclick = () => { if (!loop) { toast('Drag in the waveform strip to mark a section first'); return; } loopOn = !loopOn; paintBtns(); };
+  $('#rate').onchange = () => { audio.playbackRate = +$('#rate').value; };
+  const doUndo = (from, to) => { const s = from.pop(); if (!s) return; to.push([s[0], JSON.stringify(D.charts[s[0]])]); D.charts[s[0]] = JSON.parse(s[1]); lv = s[0]; paintBtns(); save(); };
+  $('#undo').onclick = () => doUndo(undo, redo); $('#redo').onclick = () => doUndo(redo, undo);
+  $('#copy').onclick = () => { const js = JSON.stringify({ song: 'runners', charts: D.charts }); navigator.clipboard.writeText(js).then(() => toast('Copied. Paste it to Claude.'), () => { prompt('Copy this:', js); }); };
+  $('#reset').onclick = () => { if (!confirm(`Put the game's ${lv} chart back? (Undo can bring yours back.)`)) return; push(); D.charts[lv] = JSON.parse(JSON.stringify(C.charts[lv])); save(); toast('Reset'); };
+  $('#derive').onclick = () => {
+    if (!confirm('Replace Easy and Normal with thinned copies of Hard?')) return;
+    const thin = gap => { const out = []; let last = -9; for (const n of D.charts.hard) { if (n.t - last >= gap - 0.01 || n.len) { out.push({ ...n }); last = n.t + (n.len || 0); } } return out; };
+    undo.push(['easy', JSON.stringify(D.charts.easy)], ['normal', JSON.stringify(D.charts.normal)]);
+    D.charts.normal = thin(BEAT / 2); D.charts.easy = thin(BEAT); save(); toast(`Normal ${D.charts.normal.length} · Easy ${D.charts.easy.length}`);
+  };
+  $('#test').onclick = () => {
+    if (playing) setPlay(false);
+    const from = Math.max(0, (loop ? loop[0] : T) - BEAT * 2);
+    FemcSing.play({ level: lv, chart: D.charts, from }).then(() => cv.focus());
+  };
+  addEventListener('keydown', e => {
+    if (document.querySelector('.mg-sing')) return; // the test game has the keys
+    if (e.target.matches?.('input, select')) return;
+    const k = e.key.toLowerCase();
+    if (k in KEYS) { e.preventDefault(); if (!e.repeat) down(KEYS[k]); return; }
+    if (k === ' ') { e.preventDefault(); setPlay(!playing); }
+    else if (k === 'r') $('#rec').click();
+    else if (k === 'l') $('#loop').click();
+    else if (k === 't') $('#test').click();
+    else if (k === 'home') T = 0;
+    else if (k === '[') pps = Math.max(80, pps / 1.25);
+    else if (k === ']') pps = Math.min(900, pps * 1.25);
+    else if ((k === 'z') && (e.metaKey || e.ctrlKey)) { e.preventDefault(); e.shiftKey ? $('#redo').click() : $('#undo').click(); }
+    else if (k === 'delete' || k === 'backspace') { if (loop) { push(); D.charts[lv] = notes().filter(n => n.t < loop[0] || n.t >= loop[1]); save(); toast('Section cleared'); } }
+    else if (k === ',' || k === '.') { if (loop) { push(); const d = k === ',' ? -0.01 : 0.01; notes().forEach(n => { if (n.t >= loop[0] && n.t < loop[1]) n.t = +(n.t + d).toFixed(3); }); sortN(); save(); toast(`Section ${d < 0 ? 'earlier' : 'later'} 10 ms`); } }
+    else if (!playing && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { /* arrows are lanes; use the wheel */ }
+  });
+  addEventListener('keyup', e => { if (document.querySelector('.mg-sing')) return; const k = e.key.toLowerCase(); if (k in KEYS) up(KEYS[k]); });
+  addEventListener('beforeunload', save);
+  paintBtns(); requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+{
+ "arms-crossed": {
+  "ar": 0.37,
+  "hf": 0.139,
+  "ht": 0.01,
+  "hx": 0.557,
+  "size": [
+   569,
+   1536
+  ],
+  "src": "velvet-armscrossed.png"
+ },
+ "cheer": {
+  "ar": 0.462,
+  "hf": 0.139,
+  "ht": 0.01,
+  "hx": 0.446,
+  "size": [
+   709,
+   1536
+  ],
+  "src": "velvet-fist.png"
+ },
+ "evoker": {
+  "ar": 0.445,
+  "hf": 0.139,
+  "ht": 0.01,
+  "hx": 0.501,
+  "size": [
+   684,
+   1536
+  ],
+  "src": "velvet-evoker.png"
+ },
+ "hair": {
+  "ar": 0.413,
+  "hf": 0.139,
+  "ht": 0.006,
+  "hx": 0.554,
+  "size": [
+   635,
+   1536
+  ],
+  "src": "velvet-handinhair.png"
+ },
+ "heart": {
+  "ar": 0.352,
+  "hf": 0.139,
+  "ht": 0.005,
+  "hx": 0.518,
+  "size": [
+   540,
+   1536
+  ],
+  "src": "velvet-hearthands.png"
+ },
+ "jump": {
+  "ar": 0.557,
+  "hf": 0.139,
+  "ht": 0.007,
+  "hx": 0.327,
+  "size": [
+   855,
+   1536
+  ],
+  "src": "velvet-jump.png"
+ },
+ "lookback": {
+  "ar": 0.341,
+  "hf": 0.139,
+  "ht": 0.006,
+  "hx": 0.559,
+  "size": [
+   524,
+   1536
+  ],
+  "src": "velvet-overshoulder.png"
+ },
+ "peace": {
+  "ar": 0.355,
+  "hf": 0.139,
+  "ht": 0.006,
+  "hx": 0.524,
+  "size": [
+   546,
+   1536
+  ],
+  "src": "velvet-peace.png"
+ },
+ "phone": {
+  "ar": 0.389,
+  "hf": 0.139,
+  "ht": 0.005,
+  "hx": 0.534,
+  "size": [
+   598,
+   1536
+  ],
+  "src": "velvet-phone.png"
+ },
+ "ramen": {
+  "ar": 0.383,
+  "hf": 0.139,
+  "ht": 0.01,
+  "hx": 0.605,
+  "size": [
+   588,
+   1536
+  ],
+  "src": "velvet-ramen.png"
+ },
+ "sewing": {
+  "ar": 0.355,
+  "hf": 0.139,
+  "ht": 0.006,
+  "hx": 0.559,
+  "size": [
+   546,
+   1536
+  ],
+  "src": "velvet-sewing.png"
+ },
+ "shy": {
+  "ar": 0.334,
+  "hf": 0.139,
+  "ht": 0.007,
+  "hx": 0.498,
+  "size": [
+   513,
+   1536
+  ],
+  "src": "velvet-shy.png"
+ },
+ "stretch": {
+  "ar": 0.411,
+  "hf": 0.139,
+  "ht": 0.007,
+  "hx": 0.674,
+  "size": [
+   631,
+   1536
+  ],
+  "src": "velvet-yawn.png"
+ },
+ "study": {
+  "ar": 0.405,
+  "hf": 0.139,
+  "ht": 0.008,
+  "hx": 0.525,
+  "size": [
+   622,
+   1536
+  ],
+  "src": "velvet-reading.png"
+ },
+ "tease": {
+  "ar": 0.375,
+  "hf": 0.139,
+  "ht": 0.007,
+  "hx": 0.51,
+  "size": [
+   576,
+   1536
+  ],
+  "src": "velvet-handonhip.png"
+ },
+ "thinking": {
+  "ar": 0.367,
+  "hf": 0.138,
+  "ht": 0.012,
+  "hx": 0.565,
+  "size": [
+   564,
+   1536
+  ],
+  "src": "velvet-thinking.png"
+ },
+ "watering": {
+  "ar": 0.571,
+  "hf": 0.139,
+  "ht": 0.007,
+  "hx": 0.667,
+  "size": [
+   877,
+   1536
+  ],
+  "src": "velvet-watering.png"
+ },
+ "wave": {
+  "ar": 0.455,
+  "hf": 0.139,
+  "ht": 0.008,
+  "hx": 0.499,
+  "size": [
+   699,
+   1536
+  ],
+  "src": "velvet-wave.png"
+ }
+}

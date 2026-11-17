@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portrait Placements</title>
+<!-- DESIGN TOOL (not wired to the game). Every character as the dialogue speaker beside Solar, placed the Solstice way:
+     sized by scale.js, dropped by FEMC_PORTRAIT_DROP, the face centre at a fixed line, plus a per-character nudge.
+     Click a scene to open it large; arrows nudge, [ ] resize, R resets. Adjustments stay in this browser until copied. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Barlow+Semi+Condensed:wght@500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cond: "Barlow Condensed", "Arial Narrow", sans-serif; --body: "Barlow Semi Condensed", "Helvetica Neue", sans-serif; --serif: "Cormorant Garamond", Georgia, serif;
+  --deep: #120d3a; --indigo: #26207a; --violet: #5a3a9e; --gold: #ffc53d; --gold-2: #ffe08a; --paper: #fffaf0;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #07051a; color: var(--paper); font-family: var(--body); -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; color: inherit; }
+
+/* Top bar */
+.top { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 16px; background: rgba(7, 5, 26, .92);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid rgba(255, 224, 138, .18); }
+.top h1 { margin: 0; font: italic 800 26px/1 var(--cond); text-transform: uppercase; letter-spacing: .01em; }
+.top h1 span { color: var(--gold); }
+.top .help { flex: 1 1 320px; margin: 0; font: italic 500 15px/1.3 var(--serif); color: var(--gold-2); }
+.top input[type=search], .top select { background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .2); border-radius: 6px; padding: 7px 10px; min-width: 0; }
+.top input[type=search] { width: 170px; }
+.top label { font-size: 13px; display: flex; gap: 6px; align-items: center; }
+.top label[hidden] { display: none; }
+.btn { background: var(--gold); color: var(--deep); border: 0; border-radius: 6px; padding: 8px 14px; font-weight: 600; cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--paper); border: 1px solid rgba(255, 255, 255, .3); }
+.count { font-size: 13px; color: rgba(255, 255, 255, .65); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 14px; padding: 16px; }
+.sec { grid-column: 1 / -1; margin: 14px 0 0; font: italic 800 28px/1 var(--cond); text-transform: uppercase; color: var(--paper); border-bottom: 2px solid var(--gold); padding-bottom: 6px; }
+.sec small { font: italic 500 16px/1 var(--serif); text-transform: none; color: var(--gold-2); margin-left: 10px; }
+.sec:first-child { margin-top: 0; }
+.card { position: relative; cursor: pointer; border: 0; padding: 0; background: none; text-align: left; border-radius: 6px; outline-offset: 3px; }
+.card .meta { display: flex; justify-content: space-between; gap: 8px; padding: 6px 2px 0; font-size: 13px; }
+.card .meta b { font-weight: 600; }
+.card .meta i { font-style: normal; color: var(--gold); }
+
+/* One scene, drawn in container units so it looks the same in a thumbnail and full size (cqw/cqh stand in for vw/vh) */
+.scene { position: relative; aspect-ratio: 16 / 9; container-type: size; overflow: hidden; border-radius: 6px; background: var(--deep); }
+.scene .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.scene .bg-veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18, 13, 58, 0) 55%, rgba(18, 13, 58, .55) 100%), linear-gradient(200deg, rgba(255, 197, 61, .22), rgba(38, 32, 122, .1) 50%); }
+/* Portraits stand on the bottom edge, sized by screen height (scale.js on top), so nobody floats */
+.scene .p { position: absolute; width: calc(var(--ph) * var(--ar)); max-width: none; --ph: calc(78cqh * var(--ps, 1));
+  height: var(--ph); top: calc(100cqh - var(--ph) + var(--ph) * var(--pd, 0) + var(--ny, 0) * 1cqh); }
+.scene .p.speaker { left: calc(17cqw + var(--nx, 0) * 1cqw - var(--ph) * var(--ar) * var(--cx)); transform: scaleX(var(--flip, 1)); filter: drop-shadow(-1cqw .3cqw 0 var(--indigo)) drop-shadow(.55cqw 0 0 var(--gold)); }
+/* Solar is mirrored, so her face centre sits cx of the picture's width in from its right edge: hang it 17% in from the screen's right */
+.scene .p.solar { right: calc(17cqw - var(--nx, 0) * 1cqw - var(--ph) * var(--ar) * var(--cx)); transform: scaleX(calc(-1 * var(--flip, 1))); filter: drop-shadow(-1cqw .3cqw 0 var(--indigo)) brightness(.86) saturate(.9); }
+.scene .box { position: absolute; z-index: 3; left: 49.5%; bottom: 5cqh; width: 58cqw; translate: -46% 0; }
+.scene .shell { min-height: 15.6cqh; padding: 3.4cqh 3.6cqw 3cqh 4.3cqw; background: linear-gradient(100deg, rgba(18, 13, 58, .94), rgba(38, 32, 122, .9) 70%, rgba(90, 58, 158, .86));
+  clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%); font: 500 1.7cqw/1.42 var(--body); color: #fff; }
+.scene .shell::before { content: ""; position: absolute; left: 3%; right: 0; top: 0; height: .3cqh; background: linear-gradient(90deg, var(--gold), var(--gold-2) 40%, transparent); }
+.scene .tag { position: absolute; left: -2.6cqw; top: -3.8cqh; padding: .6cqh 2.4cqw .7cqh 2.9cqw; background: var(--paper); color: var(--deep); font: italic 800 2cqw/1 var(--cond);
+  clip-path: polygon(0 50%, 1.8cqw 0, 100% 0, calc(100% - .8cqw) 100%, 1.8cqw 100%); white-space: nowrap; }
+.card.adj .scene { box-shadow: 0 0 0 2px var(--gold); }
+.card:focus-visible .scene { box-shadow: 0 0 0 3px #fff; }
+
+/* Full-size view */
+.big { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; background: rgba(4, 3, 16, .94); padding: 64px 12px 96px; }
+.big[hidden] { display: none; }
+.big [data-stage] { width: 100%; }
+.big .scene { width: min(100%, calc((100dvh - 170px) * 16 / 9)); margin: 0 auto; }
+.big .bar { position: fixed; left: 0; right: 0; top: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px 16px; }
+.big .bar h2 { margin: 0; font: italic 800 24px/1 var(--cond); text-transform: uppercase; flex: 1 1 auto; }
+.big .bar .vals { font-size: 13px; color: var(--gold-2); }
+.big .pad { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 12px 16px 16px; }
+.big .pad button { min-width: 44px; min-height: 40px; }
+.big .keys { width: 100%; text-align: center; font-size: 12px; color: rgba(255, 255, 255, .6); }
+
+.out { position: fixed; z-index: 50; inset: auto 16px 16px auto; width: min(420px, calc(100% - 32px)); background: #140f3d; border: 1px solid var(--gold); border-radius: 8px; padding: 12px; }
+.out[hidden] { display: none; }
+.out textarea { width: 100%; height: 140px; background: #07051a; color: var(--paper); border: 1px solid rgba(255, 255, 255, .2); border-radius: 6px; font: 12px/1.4 ui-monospace, Menlo, monospace; }
+.out p { margin: 0 0 8px; font-size: 13px; }
+@media (max-width: 600px) { .top .help { order: 9; } .top input[type=search] { width: 120px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Portrait <span>placements</span></h1>
+  <p class="help">Everyone as the speaker beside their world’s Solar. Use Show to see one world at a time, with its Solar first. Click anyone who looks off, nudge them, then press <b>Copy for Claude</b>.</p>
+  <input type="search" placeholder="Find…" aria-label="Find a character" data-q>
+  <label>Show <select data-mode><option value="speakers">Everyone, A–Z</option><option value="solar">Solar, every version</option>
+    <option value="main">World: Main game</option><option value="runners">World: Runners</option><option value="strangers">World: Strangers</option><option value="hoax">World: HOAX</option><option value="stay">World: Stay</option></select></label>
+  <label>Face <select data-face><option>neutral</option><option>happy</option><option>sad</option><option>serious</option><option>surprised</option><option>flustered</option></select></label>
+  <label>Placed <select data-only><option value="">All</option><option value="adj">Adjusted only</option><option value="not">Not adjusted yet</option></select></label>
+  <span class="count" data-count></span>
+  <button class="btn" type="button" data-copy>Copy for Claude</button>
+</header>
+<main class="grid" data-grid></main>
+
+<div class="big" hidden data-big>
+  <div class="bar"><h2 data-name></h2><span class="vals" data-vals></span>
+    <button class="btn ghost" type="button" data-prev>‹ Prev</button><button class="btn ghost" type="button" data-next>Next ›</button>
+    <button class="btn ghost" type="button" data-close>Close</button></div>
+  <div data-stage></div>
+  <div class="pad">
+    <button class="btn ghost" type="button" data-n="x,-1" aria-label="Move left">←</button><button class="btn ghost" type="button" data-n="x,1" aria-label="Move right">→</button>
+    <button class="btn ghost" type="button" data-n="y,-1" aria-label="Move up">↑</button><button class="btn ghost" type="button" data-n="y,1" aria-label="Move down">↓</button>
+    <button class="btn ghost" type="button" data-n="s,-1" aria-label="Smaller">Smaller</button><button class="btn ghost" type="button" data-n="s,1" aria-label="Bigger">Bigger</button>
+    <button class="btn ghost" type="button" data-mirror>Mirror</button>
+    <button class="btn ghost" type="button" data-reset>Reset</button>
+    <div class="keys">Keys: arrows move (Shift for big steps) · [ ] size · F mirror · R reset · , . previous/next · Esc close</div>
+  </div>
+</div>
+
+<div class="out" hidden data-out><p>Copied. Paste this to Claude (if the copy didn't work, select it here):</p><textarea readonly data-text></textarea>
+  <button class="btn ghost" type="button" data-outclose>Close</button></div>
+
+<script src="../../assets/femc/portraits/index.js"></script>
+<script src="../../assets/femc/portraits/scale.js"></script>
+<script src="placements-data.js"></script>
+<script>
+(() => {
+  const A = '../../assets/femc/', $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const SETS = window.FEMC_PORTRAITS || {}, SCALE = window.FEMC_PORTRAIT_SCALE || {}, DROP = window.FEMC_PORTRAIT_DROP || {}, FACES = window.SOLSTICE_FACES || {};
+  const KEY = 'solstice-placements';
+  /* Starting nudges agreed with Kat (x and y in % of the screen, s = size multiplier on top of scale.js) */
+  const SEED = { yukari: { x: -4.5 } };
+  let adj = {};
+  try { adj = JSON.parse(localStorage.getItem(KEY) || 'null') || structuredClone(SEED); } catch (e) { adj = structuredClone(SEED); }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(adj)); } catch (e) {} };
+  const ids = Object.keys(SETS).filter(id => !/^solar(-|$)/.test(id) && FACES[id]).sort();
+  const SOLARS = Object.keys(SETS).filter(id => /^solar(-|$)/.test(id) && FACES[id]).sort();
+  const EXPR = ['neutral', 'happy', 'sad', 'serious', 'surprised', 'flustered'];
+  /* Solar mode reviews every version in every expression: one card per "version/expression" */
+  const solarCards = SOLARS.flatMap(v => EXPR.filter(e => SETS[v].includes(e)).map(e => v + '/' + e));
+  const mode = () => $('[data-mode]').value;
+  /* Worlds: their names, Solar's base version there, and who stands opposite Solar when her own cards are reviewed in that world */
+  const WORLDS = window.SOLSTICE_WORLDS || {};
+  const WORLD = { main: ['Main game', 'solar', 'junpei'], runners: ['Runners', 'solar-runners', 'haechan-runners'], strangers: ['Strangers', 'solar-strangers', 'haechan-strangers'],
+    hoax: ['HOAX', 'solar-hoax', 'jungwon-hoax'], stay: ['Stay', 'solar', 'akihiko-stay-hanami'] };
+  /* The Solar who stands beside a speaker: her matching outfit (haechan-runners-holiday → solar-runners-holiday), else that world's Solar */
+  const solarFor = (id, w) => { const parts = id.split('-'); for (let n = parts.length - 1; n >= 1; n--) { const v = 'solar-' + parts.slice(1, n + 1).join('-'); if (SETS[v]) return v; } return (WORLD[w] || WORLD.main)[1]; };
+  /* Card keys: "id" (a speaker), "version/expression" (a Solar card), either with "@world" when shown inside a world */
+  const parse = card => { const [base, w] = card.split('@'); const [id, ex] = base.split('/'); return { id, ex, w, solar: !!ex }; };
+  const nice = id => id.split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ').replace(/^(\S+) /, '$1 · ');
+  const face = (id, want = $('[data-face]').value) => {
+    if (id.includes('/')) return id.split('/')[1].split('@')[0];
+    return (SETS[id] || []).includes(want) ? want : (SETS[id] || []).includes('neutral') ? 'neutral' : SETS[id][0]; };
+  const LINES = ['So. Are we doing this, or are you going to keep staring at me?', 'You’re late again. I saved you a seat anyway.', 'Hey. Got a minute? There’s something I wanted to ask you.'];
+
+  /* One portrait's style: size from scale.js × nudge, drop, measurements, nudge (nudges are kept per version, shared by its expressions) */
+  /* m = mirrored: drawn flipped (every expression of that version), so the face centre flips too */
+  const look = v => { const b = v.replace(/-[^-]+$/, ''), a = adj[v] || (FACES[b] && adj[b]) || {}, [ar, cx] = FACES[v]; return `--ps:${(SCALE[v] || 1) * (a.s || 1)};--pd:${DROP[v] || 0};--ar:${ar};--cx:${a.m ? 1 - cx : cx};--flip:${a.m ? -1 : 1};--nx:${a.x || 0};--ny:${a.y || 0}`; };
+  function scene(card) {
+    const c = parse(card), want = $('[data-face]').value;
+    const sv = c.solar ? c.id : solarFor(c.id, c.w), sface = c.solar ? c.ex : ((SETS[sv] || []).includes(want) ? want : 'happy');
+    const sp = c.solar ? (WORLD[c.w] || WORLD.main)[2] : c.id, spFace = c.solar ? face(sp, 'neutral') : face(c.id);
+    const who = nice(sp).split(' · ')[0];
+    return `<div class="scene"><img class="bg" src="${A}bg/gekkoukan-classroom-day.webp" alt="" loading="lazy"><div class="bg-veil"></div>
+      <img class="p solar" src="${A}portraits/${sv}/${sface}.webp" alt="${nice(sv)}" loading="lazy" style="${look(sv)}">
+      <img class="p speaker" src="${A}portraits/${sp}/${spFace}.webp" alt="${nice(sp)}" loading="lazy" style="${look(sp)}">
+      <div class="box"><div class="tag">${who}</div><div class="shell">${LINES[card.length % LINES.length]}</div></div></div>`;
+  }
+  /* The portrait a card's nudges belong to: the speaker, or in Solar mode that Solar version */
+  const target = card => parse(card).id;
+  const isAdj = card => { const a = adj[target(card)]; return !!a && (!!a.m || Object.entries(a).some(([k, v]) => k !== 'm' && v && v !== 1)); };
+  const tag = card => { const a = adj[target(card)] || {}; return isAdj(card) ? `x ${a.x || 0} · y ${a.y || 0} · size ${(a.s || 1).toFixed(2)}${a.m ? ' · mirrored' : ''}` : ''; };
+  const label = card => { const c = parse(card); return c.solar ? `${nice(c.id)} — ${c.ex}` : nice(c.id); };
+
+  /* Expressions can be cut a little wider or narrower than the neutral face: once a picture loads, use its own shape so nothing stretches */
+  document.addEventListener('load', e => { const i = e.target; if (i.matches?.('.scene .p') && i.naturalHeight) i.style.setProperty('--ar', i.naturalWidth / i.naturalHeight); }, true);
+  const grid = $('[data-grid]');
+  function render() {
+    const q = $('[data-q]').value.trim().toLowerCase(), only = $('[data-only]').value;
+    const w = mode(), keep = card => (!q || card.includes(q)) && (!only || (only === 'adj') === isAdj(card));
+    /* A world shows its Solar versions first (every expression, opposite someone from that world), then its cast */
+    const sections = WORLD[w] && WORLDS[w]
+      ? [[`Solar <small>in ${WORLD[w][0]}, every expression</small>`, solarCards.filter(c => WORLDS[w].includes(c.split('/')[0])).map(c => c + '@' + w)],
+         [`${WORLD[w][0]} <small>the cast beside her</small>`, WORLDS[w].filter(id => ids.includes(id)).map(id => id + '@' + w)]]
+      : [[null, w === 'solar' ? solarCards : ids]];
+    let shown = 0;
+    grid.innerHTML = sections.map(([title, cards]) => { const list = cards.filter(keep); shown += list.length;
+      return (title && list.length ? `<h2 class="sec">${title}</h2>` : '') + list.map(id => `<button type="button" class="card${isAdj(id) ? ' adj' : ''}" data-id="${id}">${scene(id)}<span class="meta"><b>${label(id)}</b><i>${tag(id)}</i></span></button>`).join(''); }).join('');
+    $('[data-count]').textContent = `${shown} shown · ${Object.keys(adj).length} adjusted`;
+    $('[data-face]').closest('label').hidden = mode() === 'solar';
+  }
+  ['input', 'change'].forEach(ev => { $('[data-q]').addEventListener(ev, render); $('[data-only]').addEventListener(ev, render); $('[data-face]').addEventListener(ev, render); $('[data-mode]').addEventListener(ev, render); });
+
+  /* Full-size view with nudging */
+  const big = $('[data-big]'); let cur = null;
+  const order = () => $$('.card', grid).map(c => c.dataset.id);
+  // Opening a scene takes the keyboard off the dropdowns (Kat, Nov 7: arrows on a focused Face / Show menu swapped the
+  // expression, which looked like the portrait growing and shrinking).
+  function open(id) { cur = id; big.hidden = false; document.activeElement?.blur?.(); draw(); }
+  function draw() { $('[data-stage]', big).innerHTML = scene(cur); $('[data-name]', big).textContent = label(cur); $('[data-vals]', big).textContent = tag(cur) || 'not adjusted'; }
+  function close() { big.hidden = true; const id = cur; cur = null; render(); $(`.card[data-id="${id}"]`)?.focus(); }
+  function step(d) { const o = order(), i = o.indexOf(cur); if (o.length) { cur = o[(i + d + o.length) % o.length]; draw(); } }
+  /* An outfit not placed yet borrows its base's placement (look(): cherry-hoax-party shows cherry-hoax's). The first change
+     starts from that borrowed placement, not from zero (Kat, Nov 7: the first arrow dropped the borrowed size, so Cherry's
+     new outfits shrank and it looked like the arrows resized her). */
+  const seed = t => { if (!adj[t]) { const b = t.replace(/-[^-]+$/, ''); adj[t] = FACES[b] && adj[b] ? JSON.parse(JSON.stringify(adj[b])) : {}; } return adj[t]; };
+  function nudge(k, d) {
+    const t = target(cur), a = seed(t);
+    if (k === 's') a.s = Math.round(((a.s || 1) + d * .02) * 100) / 100;
+    else a[k] = Math.round(((a[k] || 0) + d * .5) * 10) / 10;
+    for (const key of Object.keys(a)) if (!a[key] || (key === 's' && a[key] === 1)) delete a[key];
+    if (!Object.keys(a).length) delete adj[t];
+    save(); draw();
+  }
+  grid.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) open(c.dataset.id); });
+  $$('[data-n]', big).forEach(b => b.addEventListener('click', () => { const [k, d] = b.dataset.n.split(','); nudge(k, +d); }));
+  function mirror() { const t = target(cur), a = seed(t); if (a.m) delete a.m; else a.m = 1; if (!Object.keys(a).length) delete adj[t]; save(); draw(); }
+  $('[data-mirror]', big).addEventListener('click', mirror);
+  $('[data-reset]', big).addEventListener('click', () => { delete adj[target(cur)]; save(); draw(); });
+  $('[data-close]', big).addEventListener('click', close);
+  $('[data-prev]', big).addEventListener('click', () => step(-1)); $('[data-next]', big).addEventListener('click', () => step(1));
+  addEventListener('keydown', e => {
+    if (big.hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target.matches?.('select, input')) e.target.blur();
+    e.stopPropagation();
+    const m = e.shiftKey ? 4 : 1, k = e.key;
+    const map = { ArrowLeft: ['x', -m], ArrowRight: ['x', m], ArrowUp: ['y', -m], ArrowDown: ['y', m], '[': ['s', -1], ']': ['s', 1] };
+    if (map[k]) { nudge(...map[k]); e.preventDefault(); }
+    else if (k === 'f' || k === 'F') mirror();
+    else if (k === 'r' || k === 'R') { delete adj[target(cur)]; save(); draw(); }
+    else if (k === ',' || k === '<') step(-1); else if (k === '.' || k === '>') step(1);
+    else if (k === 'Escape') close();
+  }, true);
+
+  /* Hand-off: the adjustments as one line of JSON */
+  $('[data-copy]').addEventListener('click', async () => {
+    const text = 'Portrait placements: ' + JSON.stringify(adj);
+    $('[data-text]').value = text; $('[data-out]').hidden = false;
+    try { await navigator.clipboard.writeText(text); } catch (e) { $('[data-text]').select(); }
+  });
+  $('[data-outclose]').addEventListener('click', () => { $('[data-out]').hidden = true; });
+  /* With nothing stored in this browser, start from the batches Kat has already handed over (placements-kat.json) */
+  let stored = null; try { stored = localStorage.getItem(KEY); } catch (e) {}
+  if (stored) render();
+  else fetch('placements-kat.json').then(r => r.ok ? r.json() : null).then(d => { if (d) { adj = d; save(); } render(); }).catch(render);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Equinox UI Directions</title>
+<!-- DESIGN MOCKUP ONLY. Persona 3: Equinox: four UI directions side by side. Each card shows that page's title
+     screen live (a scaled iframe) and links to the full page. README.md has each direction's specs. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800;1,900&family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root { --pink: #ff4f9e; --pink-2: #ff8cc0; --night: #14070f; --ink: #fff4f9; --muted: #d9a9c0;
+  --cond: "Barlow Condensed", "Avenir Next Condensed", "Arial Narrow", sans-serif;
+  --body: "Barlow Semi Condensed", "Avenir Next", "Helvetica Neue", sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--night); color: var(--ink); font: 16px/1.45 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+.wrap { max-width: 1312px; margin: 0 auto; padding: 0 16px; }
+header { padding: 34px 0 10px; position: relative; }
+header .kick { font: 600 12px/1 var(--body); letter-spacing: .3em; text-transform: uppercase; color: var(--pink-2); }
+header h1 { margin: 10px 0 0; font: italic 900 clamp(40px, 6vw, 76px)/.85 var(--cond); text-transform: uppercase; letter-spacing: -.005em; }
+header h1 span { color: var(--pink); }
+header p { margin: 14px 0 0; max-width: 70ch; color: var(--muted); }
+header p a { color: var(--pink-2); }
+header::after { content: ""; display: block; width: min(420px, 70%); height: 6px; margin-top: 18px; background: var(--pink); clip-path: polygon(0 40%, 100% 0, 100% 50%, 0 100%); }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; padding: 26px 0 60px; }
+.card { position: relative; display: block; text-decoration: none; background: rgba(255, 255, 255, .03); border: 1px solid rgba(255, 140, 192, .16); transition: transform .18s cubic-bezier(.2, .9, .3, 1.3), border-color .15s; }
+.card:hover, .card:focus-visible { transform: translateY(-3px); border-color: var(--pink); }
+.thumb { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+.thumb iframe { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; border: 0; transform-origin: 0 0; pointer-events: none; }
+.meta { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; padding: 14px 16px 16px; align-items: baseline; }
+.num { grid-row: span 2; font: italic 900 46px/.8 var(--cond); color: var(--pink); }
+.meta h2 { margin: 0; font: italic 900 30px/1 var(--cond); text-transform: uppercase; letter-spacing: .01em; }
+.meta p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.35; }
+.sw { grid-column: 1 / -1; display: flex; gap: 4px; margin-top: 8px; }
+.sw i { width: 26px; height: 12px; background: var(--c); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .15); }
+.open { grid-column: 1 / -1; justify-self: end; margin-top: 4px; font: italic 800 15px/1 var(--cond); letter-spacing: .12em; text-transform: uppercase; color: var(--pink-2); }
+footer { padding: 0 0 40px; color: var(--muted); font-size: 13px; }
+.card.wide { grid-column: 1 / -1; }
+.meta h2 small.new { margin-left: 10px; padding: 3px 8px; font: 700 12px/1 var(--body); letter-spacing: .14em; vertical-align: middle; background: var(--pink); color: var(--night); }
+@media (max-width: 760px) { .grid { grid-template-columns: 1fr; gap: 20px; } .num { font-size: 38px; } .meta h2 { font-size: 26px; } }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="kick">Persona 3: Equinox · UI directions · mockup</span>
+    <h1>Finding <span>Equinox</span></h1>
+    <p>Four ways the sequel could look, each a sibling of Solstice (same slanted Reload shapes, pink kept in the family) but its own game. Every page has the same five screens: title, field menu, dialogue, battle commands and one Equinox-only widget, at 16:9 and on phones. Use ↑↓ and Enter on any page. For reference: <a href="../solstice-ui/">Solstice's own mockup</a>.</p>
+  </header>
+
+  <main class="grid">
+    <a class="card wide" href="equilux.html">
+      <div class="thumb"><iframe src="equilux.html?thumb&amp;v=3" title="Equilux preview" tabindex="-1" aria-hidden="true"></iframe></div>
+      <div class="meta"><span class="num">5</span><h2>Equilux <small class="new">New · your mix</small></h2>
+        <p>Halfway × The Well. The clock is the signature: the title's split is a sweeping clock hand, the HUD is a clock, time passing wipes the screen around it. The Well's eerie dark half stays; its depth gauge lives in the dungeon only. Much more motion.</p>
+        <div class="sw"><i style="--c:#0a0304"></i><i style="--c:#4a0a12"></i><i style="--c:#d7102c"></i><i style="--c:#f6efe9"></i></div>
+        <span class="open">Open →</span></div>
+    </a>
+    <a class="card" href="halfway.html">
+      <div class="thumb"><iframe src="halfway.html?thumb&amp;v=2" title="Halfway preview" tabindex="-1" aria-hidden="true"></iframe></div>
+      <div class="meta"><span class="num">1</span><h2>Halfway</h2>
+        <p>Day equals night: every screen split bone and black with a hot-pink seam, menus mirrored across it.</p>
+        <div class="sw"><i style="--c:#f4ede8"></i><i style="--c:#0e0709"></i><i style="--c:#ff4f9e"></i><i style="--c:#8c7f86"></i></div>
+        <span class="open">Open →</span></div>
+    </a>
+    <a class="card" href="well.html">
+      <div class="thumb"><iframe src="well.html?thumb&amp;v=2" title="The Well preview" tabindex="-1" aria-hidden="true"></iframe></div>
+      <div class="meta"><span class="num">2</span><h2>The Well</h2>
+        <p>Descent: crimson and blood-rose on black, tall type, depth numbers, water lines, words that sink in.</p>
+        <div class="sw"><i style="--c:#070204"></i><i style="--c:#c8102e"></i><i style="--c:#ff3b6b"></i><i style="--c:#ffd9e0"></i></div>
+        <span class="open">Open →</span></div>
+    </a>
+    <a class="card" href="thread.html">
+      <div class="thumb"><iframe src="thread.html?thumb&amp;v=2" title="Red Thread preview" tabindex="-1" aria-hidden="true"></iframe></div>
+      <div class="meta"><span class="num">3</span><h2>Red Thread</h2>
+        <p>The string of fate: paper and ink, one red-pink thread tying your choice to faces and the Thread meter.</p>
+        <div class="sw"><i style="--c:#f5ece4"></i><i style="--c:#17100f"></i><i style="--c:#e8336d"></i><i style="--c:#8a7d78"></i></div>
+        <span class="open">Open →</span></div>
+    </a>
+    <a class="card" href="mirror.html">
+      <div class="thumb"><iframe src="mirror.html?thumb&amp;v=2" title="Mirror preview" tabindex="-1" aria-hidden="true"></iframe></div>
+      <div class="meta"><span class="num">4</span><h2>Mirror</h2>
+        <p>Reflections: chrome and rose-silver on black glass, every title reflected, a crack on what you choose.</p>
+        <div class="sw"><i style="--c:#0b0809"></i><i style="--c:linear-gradient(180deg,#fff,#8d7a82 50%,#fff)"></i><i style="--c:#d9b7c2"></i><i style="--c:#ff9cc4"></i></div>
+        <span class="open">Open →</span></div>
+    </a>
+  </main>
+  <footer>Mockups only, not wired to the game. Specs for each direction: README.md in this folder.</footer>
+</div>
+<script>
+// scale each preview so a 1440-wide page fills its card
+(function () {
+  function fit() {
+    [].forEach.call(document.querySelectorAll('.thumb'), function (t) {
+      var f = t.querySelector('iframe'); f.style.transform = 'scale(' + (t.clientWidth / 1440) + ')';
+    });
+  }
+  addEventListener('resize', fit); fit();
+})();
+</script>
+</body>
+</html>

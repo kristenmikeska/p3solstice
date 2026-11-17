@@ -1,0 +1,117 @@
+/* Life sim, Nov 1 2026 (ui.js openPhone apps, commute, rank signposts, the evening look). Pink (#ff4f9e) and black (#14070f). */
+
+/* ── Phone: app tabs ── */
+.g-ph-tabs { position: sticky; top: -14px; z-index: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: -14px -14px 6px; padding: 10px 10px 8px; background: #f7f2f5; border-bottom: 1px solid #eadde4; }
+.g-ph-tabs button { min-width: 0; overflow: hidden; text-overflow: ellipsis; padding: 7px 3px; border: 1.5px solid #14070f; border-radius: 99px; background: #fff; color: #14070f; font: 800 12px/1 -apple-system, "Helvetica Neue", sans-serif; letter-spacing: .02em; white-space: nowrap; }
+.g-ph-tabs button.on { background: #14070f; color: #fff; box-shadow: inset 0 -3px 0 #ff4f9e; }
+.g-ph-tabs button:is(:hover, :focus-visible):not(.on) { background: #ff4f9e; border-color: #ff4f9e; color: #fff; outline: none; }
+.g-ph-tabs button.on:focus-visible { outline: 2px solid #ff4f9e; outline-offset: 2px; }
+.g-ph-lede { margin: 0 2px 2px; color: #8a7080; font-size: 12.5px; }
+
+/* ── Who's free ── */
+.g-ph-day { display: grid; gap: 2px; }
+.g-ph-day h3 { display: flex; align-items: baseline; gap: 8px; margin: 8px 2px 2px; padding: 0 0 4px; border-bottom: 2px solid #14070f; color: #14070f; font: italic 900 15px/1.1 var(--cond, sans-serif); letter-spacing: .04em; text-transform: uppercase; }
+.g-ph-day h3 small { color: #ff4f9e; font: 700 11.5px/1 -apple-system, sans-serif; letter-spacing: 0; text-transform: none; }
+.g-ph-day.gone h3 { border-color: #c9b3bf; color: #8a7080; }
+.g-ph-fr.done { opacity: .55; }
+.g-ph-fr.now { background: #fff0f6; box-shadow: inset 3px 0 0 #ff4f9e; }
+.g-ph-row b .g-ph-rk, .g-ph-rk { display: inline-block; margin-left: 4px; padding: 2px 6px; border-radius: 4px; background: #14070f; color: #fff; font: 800 10.5px/1.2 -apple-system, sans-serif; font-style: normal; vertical-align: 1px; }
+.g-ph-heart { color: #ff4f9e; }
+.g-ph-row small.g-ph-hint, .g-ph-hint { display: inline-block; margin-top: 3px; padding: 2px 7px; border-radius: 99px; background: #f0e4ea; color: #6e5262; font: 700 10.5px/1.25 -apple-system, sans-serif; white-space: normal; }
+.g-ph-hint.k-ready, .g-ph-row small.g-ph-hint.k-ready { background: #ff4f9e; color: #fff; }
+.g-ph-hint.k-fill, .g-ph-row small.g-ph-hint.k-fill { background: #ffd0e5; color: #8c0f4a; }
+.g-ph-empty { margin: 4px 2px 8px; color: #8a7080; font-size: 12.5px; }
+
+/* ── Jobs (ui.js jobsApp, core.js jobsAhead) ── */
+.g-ph-job { align-items: start; }
+.g-ph-job i.g-ph-jslot { width: 34px; height: 34px; margin: 2px 5px; background: #14070f; color: #ff4f9e; font: 900 17px/1 -apple-system, sans-serif; box-shadow: inset 0 -3px 0 #ff4f9e; }
+.g-ph-job em { align-self: center; max-width: 118px; white-space: normal; text-align: center; }
+.g-ph-job small.g-ph-jpay { color: #14070f; font-weight: 700; white-space: normal; }
+.g-ph-job small.g-ph-jpay s { color: #8a7080; font-weight: 500; }
+.g-ph-job small.g-ph-jst { color: #8a7080; font-size: 12px; white-space: normal; }
+.g-ph-job small.g-ph-jst.hired { color: #b0185e; font-weight: 800; }
+.g-ph-job small.g-ph-jperk { color: #b0185e; font-size: 11.5px; white-space: normal; }
+.g-ph-job small.g-ph-hint.k-quiet { background: #f0e4ea; color: #6e5262; }
+.g-ph-job.off { opacity: .5; }
+.g-ph-job.off i.g-ph-jslot { background: #c9b3bf; color: #fff; box-shadow: none; }
+.g-ph-job.off em.g-ph-due { border-color: #c9b3bf; color: #6e5262; }
+.g-ph-job.now { background: #fff0f6; box-shadow: inset 3px 0 0 #ff4f9e; }
+.g-ph-day h3 small.g-ph-dtag { margin-left: auto; padding: 2px 7px; border-radius: 4px; background: #14070f; color: #fff; font-size: 10.5px; }
+
+/* ── Contact card ── */
+.g-ph-card { display: grid; gap: 8px; }
+.g-ph-card header { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px; border-radius: 14px; background: #14070f; color: #fff; box-shadow: 5px 5px 0 #ff4f9e; }
+.g-ph-card header img, .g-ph-card header > i { width: 92px; height: 92px; border-radius: 12px; object-fit: cover; object-position: 50% 10%; background: #3a1028; display: grid; place-items: center; font: italic 900 34px/1 var(--cond, sans-serif); }
+.g-ph-card header p { margin: 0; }
+.g-ph-card .an { color: #ff8cc0; font: 800 11px/1.2 -apple-system, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.g-ph-card h3 { margin: 2px 0 4px; font: italic 900 21px/1.05 var(--cond, sans-serif); }
+.g-ph-card .rk { font: 700 12.5px/1.3 -apple-system, sans-serif; color: #f3d7e4; }
+.g-ph-card header .g-ph-hint { margin-top: 6px; background: rgba(255, 255, 255, .14); color: #fff; }
+.g-ph-card header .g-ph-hint.k-ready { background: #ff4f9e; }
+.g-ph-note { margin: 0; padding: 7px 10px; border-left: 3px solid #ff4f9e; background: #fff; color: #4a3442; font-size: 12.5px; }
+.g-ph-card dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 5px 10px; margin: 0; padding: 10px 12px; border-radius: 12px; background: #fff; font-size: 13px; }
+.g-ph-card dt { color: #b0185e; font-weight: 800; font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; padding-top: 1px; }
+.g-ph-card dd { margin: 0; color: #14070f; }
+.g-ph-card h4 { margin: 6px 2px 0; color: #14070f; font: italic 900 14px/1 var(--cond, sans-serif); letter-spacing: .05em; text-transform: uppercase; }
+.g-ph-gifts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.g-ph-gifts li { display: grid; gap: 3px; padding: 8px; border-radius: 10px; background: #fff; text-align: center; font-size: 12.5px; }
+.g-ph-gifts b { color: #b0185e; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; }
+.g-ph-learned { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.g-ph-learned li { padding: 8px 10px; border-radius: 10px; background: #fff; font-size: 13.5px; line-height: 1.35; }
+.g-ph-learned li small { display: block; color: #ff4f9e; font: 800 10px/1.2 -apple-system, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.g-ph-msgbtn { justify-self: start; margin-top: 4px; padding: 7px 14px; border: 1.5px solid #ff4f9e; border-radius: 99px; background: #fff; color: #b0185e; font: 700 13px/1 -apple-system, sans-serif; }
+.g-ph-msgbtn:is(:hover, :focus-visible) { background: #ff4f9e; color: #fff; outline: none; }
+.g-ph-reply .g-ph-hint { justify-self: start; margin: 0; }
+
+/* ── Go Out: the bank note on a person's ticket ── */
+.g-px-bank { margin: 6px 0 0; padding: 6px 10px; border-left: 3px solid #ff4f9e; background: rgba(20, 7, 15, .06); font-size: 13px; }
+.g-sl-tags span.ready { background: #ff4f9e; color: #fff; }
+
+/* ── The commute ── */
+.g-commute { display: grid; gap: 8px; margin-top: 12px; }
+.g-commute .g-kicker { margin: 0; }
+.g-cm-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.g-cm-opt { display: grid !important; gap: 3px; justify-items: start; text-align: left; padding: 10px 14px !important; }
+.g-cm-opt b { font-size: 15px; }
+.g-cm-opt small { opacity: .75; font-size: 12px; font-weight: 500; text-transform: none; letter-spacing: 0; }
+.g-cm-opt.on { background: #ff4f9e !important; color: #fff !important; }
+.g-cm-opt:disabled:not(.on) { opacity: .4; }
+.g-cm-r { margin: 2px 0 0; padding: 8px 12px; border-left: 3px solid #ff4f9e; background: rgba(20, 7, 15, .55); color: #fff; line-height: 1.45; }
+.g-cm-r b { color: #ff8cc0; white-space: nowrap; }
+
+/* ── The evening figure in an outfit (battle pose frames, wider than the home poses) ── */
+@media (min-width: 1100px) and (min-aspect-ratio: 13/10) {
+  .g-home-fig.look { top: 12vh; height: 132vh; right: clamp(-420px, -24vw, -120px); }
+}
+.g-ph-job small.g-ph-jst.top { color: #ff4f9e; font-weight: 800; }
+
+/* ── Call / Message on a contact card (2026-11-02, ui.js reachHtml) ── */
+.g-ph-reach { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.g-ph-reachbtn { display: grid; gap: 2px; justify-items: center; padding: 9px 8px; border: 0; border-radius: 12px; background: #ff4f9e; color: #fff; box-shadow: 3px 3px 0 #14070f; transform: skewX(-6deg); cursor: pointer; }
+.g-ph-reachbtn > * { transform: skewX(6deg); }
+.g-ph-reachbtn b { display: flex; gap: 6px; align-items: center; font: italic 900 15px/1 var(--cond, sans-serif); letter-spacing: .04em; text-transform: uppercase; }
+.g-ph-reachbtn b i { font-style: normal; font-size: 14px; }
+.g-ph-reachbtn small { font: 700 11px/1.2 -apple-system, sans-serif; }
+.g-ph-reachbtn:is(:hover, :focus-visible):not(.off) { background: #14070f; box-shadow: 3px 3px 0 #ff4f9e; outline: none; }
+.g-ph-reachbtn.off { background: #f1e3ea; color: #8a6d7c; box-shadow: none; cursor: default; }
+.g-ph-reachbtn.off:focus-visible { outline: 2px solid #ff4f9e; outline-offset: 2px; }
+
+/* Outfit lines (ui.js outfitLine, Nov 4 2026): a friend's speech bubble. Under the HUD on narrow / phone screens (the first-time
+   tips sit at the bottom); low and left of Solar's figure where she stands at the right edge, clear of her face. Pink and black, a paper bubble. */
+.g-oline { position: fixed; z-index: 30; left: 50%; top: 128px; width: min(440px, calc(100vw - 32px)); transform: translateX(-50%);
+  display: flex; align-items: flex-start; gap: 12px; padding: 10px 16px 12px 10px; border: 0; background: #fff4f9; color: #14070f; text-align: left;
+  box-shadow: 6px 6px 0 #ff4f9e, 0 10px 24px rgba(0, 0, 0, .45); clip-path: polygon(0 0, 100% 0, 97% 100%, 0 100%); cursor: pointer;
+  animation: g-oline-in .38s cubic-bezier(.2, 1.3, .4, 1) both; }
+.g-oline img { flex: 0 0 auto; width: 62px; height: 62px; object-fit: cover; object-position: 50% 8%; background: #2a0f22; clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); }
+.g-oline > span { display: block; flex: 1; min-width: 0; }
+.g-oline b { display: block; color: #ff4f9e; font: italic 900 14px/1.1 var(--cond); letter-spacing: .08em; text-transform: uppercase; }
+.g-oline .g-oline-t { display: block; margin-top: 4px; font: 600 15px/1.35 var(--sans, sans-serif); }
+.g-oline i { position: absolute; right: 18px; bottom: 6px; font-style: normal; font-size: 11px; color: #ff4f9e; }
+.g-oline.out { animation: g-oline-out .26s ease-in both; }
+.g-oline:focus-visible { outline: 3px solid #ff4f9e; outline-offset: 3px; }
+@keyframes g-oline-in { from { opacity: 0; translate: 0 18px; } }
+@keyframes g-oline-out { to { opacity: 0; translate: 0 12px; } }
+@media (min-width: 1100px) and (min-aspect-ratio: 13/10) {
+  .g-oline { left: auto; top: auto; right: clamp(260px, 27vw, 480px); bottom: 8vh; transform: none; width: 380px; }
+}
+@media (prefers-reduced-motion: reduce) { .g-oline, .g-oline.out { animation: none; } }
