@@ -144,7 +144,8 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
 .f-title .vig { opacity: 0; animation: none; transition: opacity 1.2s; }
 .f-title.dusk .vig { opacity: 1; }
 .f-title .grain { opacity: 0; transition: opacity 1s; } .f-title.dusk .grain { opacity: .1; }
-.t-plate { right: 3.5cqw; bottom: 6cqw; width: 37cqw; padding: 2.4cqw 2.4cqw 2.6cqw 8cqw; background: var(--deep); color: var(--foam);
+/* Kat, Nov 17: lower and a little left, narrower, so it covers less of Solar and clears the clock's middle. */
+.t-plate { right: 7cqw; bottom: 1.8cqw; width: 34cqw; padding: 2.4cqw 2.4cqw 2.6cqw 8cqw; background: var(--deep); color: var(--foam);
   clip-path: polygon(7% 0, 100% 0, 100% 100%, 0 100%); transition: background .8s; }
 .t-plate::before { content: ""; position: absolute; left: 7%; right: 0; top: 0; height: .45cqw; background: linear-gradient(90deg, var(--rose), var(--rose-2) 50%, var(--rose)); background-size: 200% 100%; transition: height .6s; }
 .f-title.dusk .t-plate { background: rgba(18, 4, 6, .82); }
