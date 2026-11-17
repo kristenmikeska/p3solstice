@@ -4,7 +4,7 @@ Loads every script femc-game.html loads (in order, plus any new data files prese
 content (job scenes more, clubs, run-ins, variants, Persona extras) and the named links: syntax, faces that exist,
 speakers with a portrait or a cast name, places with a background rule, choice options with text, ids unique."""
 import json, os, re, subprocess, sys, tempfile, pathlib
-ROOT = pathlib.Path('/Users/katarinagrande/Desktop/Narrative Universe Sites/my-works-hub')
+ROOT = pathlib.Path(__file__).resolve().parent.parent  # the p3solstice repo (moved out of my-works-hub on Nov 17 2026)
 JSC = '/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc'
 html = (ROOT / 'femc-game.html').read_text()
 srcs = [s.split('?')[0] for s in re.findall(r'<script src="([^"]+)"', html)]
