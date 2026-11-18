@@ -1694,7 +1694,10 @@
      pose (HOME_REACT); a reaction pose the set lacks keeps the scroll pose, so she never changes clothes mid-hover. Her own
      poses are HD too (profile/solar-poses/, ready.js own.hdv for ?v=). */
   const HOME_SEASON = { 12: 'sk-wintercoat', 1: 'sk-wintercoat', 2: 'sk-wintercoat', 7: 'sk-summersession', 8: 'sk-summersession' };
-  const homePose = p => `${G.base}assets/femc/profile/solar-poses/${p}.webp?v=${((window.FEMC_ART_READY || {}).own || {}).hdv || 1}`;
+  // Another game's own everyday poses (FEMC_GAME_CONFIG.homePoses = { dir, v, poses }; Equinox, Nov 17): only the poses it lists
+  // rotate, and a reaction pose it lacks keeps the scroll pose. Unset = Solstice's own set, exactly as before.
+  const ALT_POSES = (window.FEMC_GAME_CONFIG || {}).homePoses;
+  const homePose = p => ALT_POSES ? `${G.base}${ALT_POSES.dir}${p}.webp?v=${ALT_POSES.v || 1}` : `${G.base}assets/femc/profile/solar-poses/${p}.webp?v=${((window.FEMC_ART_READY || {}).own || {}).hdv || 1}`;
   function homeLook() {
     const C = window.FemcCosmetics;
     if (!C || (C.portraitsOn ? !C.portraitsOn('solar') : C.cs().portraits === false)) return null;
@@ -1708,8 +1711,9 @@
     const fig = main.querySelector('.g-home-fig'), img = fig?.querySelector('img');
     if (!img) return;
     const lk = fig.dataset.look ? homeLook() : null;
-    const POSES = lk ? lk.hd || ['5', '4'] : HOME_POSES;
-    const REACT = lk ? (lk.hd ? HOME_REACT.map(([re, p]) => [re, lk.hd.includes(p) ? p : null]) : [[/^tartarus$/, '0']]) : HOME_REACT;
+    const ALT = !lk && ALT_POSES ? HOME_POSES.filter(p => ALT_POSES.poses.includes(p)) : null;
+    const POSES = lk ? lk.hd || ['5', '4'] : ALT || HOME_POSES;
+    const REACT = lk ? (lk.hd ? HOME_REACT.map(([re, p]) => [re, lk.hd.includes(p) ? p : null]) : [[/^tartarus$/, '0']]) : ALT ? HOME_REACT.map(([re, p]) => [re, ALT.includes(p) ? p : null]) : HOME_REACT;
     const src = p => (lk ? lk.src(p) : homePose(p));
     POSES.forEach(p => { const i = new Image(); i.src = src(p); });
     let pose = POSES[0], hover = null, lastY = main.scrollTop, lean = 0, raf = 0;

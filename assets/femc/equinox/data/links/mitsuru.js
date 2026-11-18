@@ -34,7 +34,7 @@
   cast: { ken: 'Ken' },
   ranks: [
     { after: '4/13', title: '1: pending', place: 'Port Island Station · Café Terrace', time: 'Evening', music: 'city', scene: [
-      { bg: 'portisland-station-night' },
+      { bg: 'eqx-cafe-terrace-evening' },
       // BG: portisland-cafe-terrace-evening — a small café terrace beside a busy station in the blue hour of a spring evening, a few metal tables, one tall patio heater glowing orange, commuters streaming past the railing, the monorail lit up overhead.
       { n: "The café by Port Island Station put its tables out on the terrace in April whether April wanted them or not, and at half past six on a Tuesday there was nobody sitting at them but one woman in a gray suit, under the only patio heater that had been switched on, with two folders open in front of her and a cup of black coffee that had stopped steaming some time ago." },
       { n: "Mitsuru had told everyone at breakfast that she had a seminar until six. Solar had asked, very casually, where she went after. Mitsuru had looked at her over the rim of her cup for exactly as long as it took to decide whether that was a question she wanted asked, and said, the terrace by the station, Tuesdays and Thursdays, in a voice that made it sound like a meeting room number." },
@@ -152,7 +152,7 @@
           { s: 'mitsuru', f: 'sad', t: "...I'd stamp it myself. You know I would. I'm not saying that. I've said it once. Saying it twice would be asking." }
         ] }
       ] },
-      { place: 'Port Island Bridge', time: 'Evening', bg: 'rooftop-citynight', soft: true },
+      { place: 'Port Island Bridge', time: 'Evening', bg: 'eqx-port-island-bridge-night', soft: true },
       // BG: port-island-bridge-night — the long road bridge from Port Island back across the bay at night, seen from the road, streetlamps in a row, the lit town on the far shore and the dark river mouth below.
       { n: "She had the motorcycle in the station's staff lot, which the station certainly didn't allow, and the spare helmet was strapped to the back of it, and she held it out to Solar at arm's length, the way she always had, as if it might bite. Inside the shell, small and neat, where nobody but the person wearing it would ever see, was a single word." },
       // CG: eqx-mitsuru-helmet — close on a pair of hands in a gray suit sleeve holding out a white motorcycle helmet, its padded inside turned toward the viewer, one small neat word engraved in the shell; a station lamp behind, out of focus.
@@ -180,7 +180,7 @@
       { n: "Then she capped it and went up to bed. Solar heard her door, and the lock, and then, a minute later, a drawer open and shut, softly, the way you'd check that something was where you'd left it." }
     ] },
     { after: '4/22', title: '2: a second set of figures', place: 'Port Island Station · Café Terrace', time: 'Evening', music: 'city', scene: [
-      { bg: 'portisland-station-night' },
+      { bg: 'eqx-cafe-terrace-evening' },
       // BG: portisland-cafe-terrace-evening (as rank 1) — the same terrace in a thin spring rain, the awning dripping, one patio heater glowing.
       { n: "It was raining on Thursday, the thin cold rain that came in sideways off the bay in April and didn't seem to fall so much as hang, and the café had pulled its awning out over the terrace and left the tables where they were, wet, and the heater on, because Mitsuru had telephoned ahead. Solar knew she had. Nobody else was sitting out. The waiter brought the second cup before she'd finished sitting down, and didn't meet her eyes, and went back in as if he'd been told the terrace was a meeting room and the meeting had started." },
       { n: "Mitsuru had a notebook open this time instead of the folders. A plain one, black, with a ribbon. She'd ruled two columns down the first page in pencil, and at the top of the left one she'd written *M.K.*, and at the top of the right one *S.*, and the right one was empty." },
@@ -297,7 +297,7 @@
       ] }
     ] },
     { after: '6/8', title: '3: the term', place: 'Port Island Station · Café Terrace', time: 'Evening', music: 'city', scene: [
-      { bg: 'portisland-station-night' },
+      { bg: 'eqx-cafe-terrace-evening' },
       // BG: portisland-cafe-terrace-evening (as rank 1) — the same terrace in June rain, the awning out, puddles on the tiles, one patio heater glowing though it's warm.
       { n: "June made the terrace absurd. It was warm now, close and wet, the air like a towel somebody had just used, and the café had the awning out and the heater on anyway, because the heater was on Tuesdays and Thursdays at six forty-five and nobody at the café had dared ask whether it still needed to be. Mitsuru sat under it in her gray suit with her jacket off for once, folded over the back of the chair with the lining out, and the sleeves of her blouse turned back exactly twice." },
       { n: "There was a third thing on the table now, beside the black notebook and the coffee. A sheet of heavy paper with the Kirijo crest at the top, face up. A form. Solar could read it upside down: *RESIDENTIAL LEASE RENEWAL · IWATODAI DORMITORY (ANNEX)*, and down the side a column of boxes, all filled in, in Mitsuru's small upright hand, all except one." },
@@ -341,7 +341,7 @@
         { s: 'mitsuru', f: 'serious', t: "I've written a word on the whiteboard that I'd never have let anyone in this family write. I'm not sorry. I'd write it bigger." }
       ] },
 
-      { place: 'Port Island · Monorail Bridge', time: 'Night', bg: 'portisland', soft: true },
+      { place: 'Port Island · Monorail Bridge', time: 'Night', bg: 'eqx-port-island-bridge-night', soft: true },
       // BG: port-island-bridge-night — the road bridge from Port Island to Iwatodai at night in light rain, the monorail track running alongside lit up, the bay black below, the town's lights ahead.
       { n: "She paid. She always paid. Then she stood under the awning with her jacket over her arm and looked at the rain and at the staff lot, where the motorcycle stood with the spare helmet strapped to the back, the engraved one that had waited in Mitsuru's closet the whole year Solar was gone, and she said *you'll get wet*, and Solar said *so will you*, and that was the whole negotiation." },
       { n: "They went over the bridge in the rain at nine. The bay was black and the monorail ran beside them on its track, lit, empty, and the wet road threw every light back up at them doubled, so that they seemed to be riding along a seam between two towns, one right way up, one hanging under it. Solar held on round Mitsuru's waist. Mitsuru rode the way she did everything: exactly as fast as it was safe to, and not a kilometer slower." },

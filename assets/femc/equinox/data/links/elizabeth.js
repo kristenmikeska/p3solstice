@@ -90,6 +90,7 @@
       { n: "She opened the book." },
       { n: "The pages went by under her gloved fingers with that sound like cards being shuffled by someone very good at it, faster than last time, and Solar saw faces go past, names, small careful paragraphs, and then, all at once, pages she knew. Not hers. Theirs. Hanni's round face. Yunjin's scowl. Jungwon, upright, in a coat. Akihiko with his hands wrapped. Haechan. Mitsuru. Page after page of people she had last seen holding on to her." },
       // CG: eqx-threads — an old blue-bound book lying open across a woman's gloved hands, its pages fanned so a dozen of them show at once, a fine thread of gold sewn through the bottom edge of every page and running off the paper, all the threads pulled the same way.
+      { cg: 'eqx-threads' },
       { n: "Every one of them had a thread through it." },
       { n: "A single strand of gold, finer than a hair, stitched through the paper along the bottom edge of the page, the way you'd stitch a hem, and then out, off the edge, into the air, where it went on, glinting, toward something. Elizabeth fanned the pages so that a dozen showed at once, and all the threads came off the bottom of the book at once like the strings of a dozen kites in the same wind, and every one of them pulled the same way." },
       { n: "Toward Solar. She could see it, now she was looking. The faint gold lines going across the Room, catching the blue light, and meeting, somewhere about the middle of her chest, and going in." },
@@ -97,6 +98,7 @@
       { s: 'elizabeth', f: 'neutral', t: "At the end of your year, when you were pulled, they held on to you. You remember. And holding didn't keep you. Nothing was ever going to keep you, not with what had hold of you." },
       { s: 'elizabeth', f: 'happy', t: "But it went with you. The holding. That's the part nobody expected. Every hand that closed on you was tied to you by its own grip, and when the way opened wide enough, they simply followed their own hands through. Like climbing a rope you'd tied yourself." },
       { s: 'elizabeth', f: 'neutral', t: "Nobody fetched them. Nobody stole them. Nobody asked. They came because they'd hold on to you anywhere, and anywhere turned out to include here." },
+      { cg: null },
       { choose: [
         { t: "So it's my fault they're here.", notes: 1, then: [
           { s: 'elizabeth', f: 'serious', t: "No. Listen to me. It's *theirs*." },

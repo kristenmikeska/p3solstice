@@ -49524,6 +49524,438 @@
    "status": "integrated",
    "destination": "assets/femc/cg/eqx-mrs-oka.webp",
    "placement": "Equinox art batch 5 (EQUINOX-TECH.md 'Art batch 5')"
+  },
+  {
+   "batch": 167,
+   "source": "../Equinox/equinox bgs/eqx-cafe-terrace-evening.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "3bf4ae8b4b978ca630b3f6fbcd7571fa50d06695e2308e8a975a6c47b2d554af",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-cafe-terrace-evening.webp",
+   "placement": "Equinox art batch 6 (EQUINOX-TECH.md 'Art batch 6')"
+  },
+  {
+   "batch": 167,
+   "source": "../Equinox/equinox bgs/eqx-courtyard-well-evening.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "3e8a0b2284aeadda7f4fb6724d02b1faa787516ab25664c1951f4b65dbe981bb",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-courtyard-well-evening.webp",
+   "placement": "Equinox art batch 6 (EQUINOX-TECH.md 'Art batch 6')"
+  },
+  {
+   "batch": 167,
+   "source": "../Equinox/equinox bgs/eqx-harbor-low-tide-evening.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "b3bfe3bbdfc2af15162d5ccc698509d43a035a987a48c2532fef4cf4955de562",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-harbor-low-tide-evening.webp",
+   "placement": "Equinox art batch 6 (EQUINOX-TECH.md 'Art batch 6')"
+  },
+  {
+   "batch": 167,
+   "source": "../Equinox/equinox bgs/eqx-oka-front-room.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "07e017ce95639bb9fd8a96c7e126a93b293352595ee09cdf3ed221a4f3e73f04",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-oka-front-room.webp",
+   "placement": "Equinox art batch 6 (EQUINOX-TECH.md 'Art batch 6')"
+  },
+  {
+   "batch": 167,
+   "source": "../Equinox/equinox bgs/eqx-oka-upstairs.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "94e7f169a47928cacf1695c5aeddeec78dbf5bff3fe29d4fae3f7559d60c7336",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-oka-upstairs.webp",
+   "placement": "Equinox art batch 6 (EQUINOX-TECH.md 'Art batch 6')"
+  },
+  {
+   "batch": 167,
+   "source": "../Equinox/equinox bgs/eqx-oka-veranda-evening.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "1c071a852d2bf9d2cb7fe68aaa118a9b95d5ec038e371742c47966ff1428b7f7",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-oka-veranda-evening.webp",
+   "placement": "Equinox art batch 6 (EQUINOX-TECH.md 'Art batch 6')"
+  },
+  {
+   "batch": 167,
+   "source": "../Equinox/equinox bgs/eqx-port-island-beach.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "3755c01424fbd71d962f5353f20ffb4bd5b0724e65a1b0592aacb95c04cbcf3d",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-port-island-beach.webp",
+   "placement": "Equinox art batch 6 (EQUINOX-TECH.md 'Art batch 6')"
+  },
+  {
+   "batch": 167,
+   "source": "../Equinox/equinox bgs/eqx-port-island-bridge-night.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "2d431f5014764dd8de248e6c858fc258a849d64d811dc34e4c6cb5628a375e2b",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-port-island-bridge-night.webp",
+   "placement": "Equinox art batch 6 (EQUINOX-TECH.md 'Art batch 6')"
+  },
+  {
+   "batch": 167,
+   "source": "../Equinox/equinox bgs/eqx-shrine-playground.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "26e55a7a980fee021be2b1d232244bd7231a21e6fcfae92ce77ab15a14ffd7c2",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-shrine-playground.webp",
+   "placement": "Equinox art batch 6 (EQUINOX-TECH.md 'Art batch 6')"
+  },
+  {
+   "batch": 167,
+   "source": "../Equinox/equinox bgs/eqx-shrine-steps-day.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "1e29cecd27b4ce2eeec6904b6af6faca18b82f83440dfaf5cf3db5cd807bd62d",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-shrine-steps-day.webp",
+   "placement": "Equinox art batch 6 (EQUINOX-TECH.md 'Art batch 6')"
+  },
+  {
+   "batch": 167,
+   "source": "../Equinox/equinox bgs/eqx-wilduck-restroom.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "8f86db8690ea6f917df40d64b60984bd287fcdc18592a453b4e0d53804bf2ac2",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-wilduck-restroom.webp",
+   "placement": "Equinox art batch 6 (EQUINOX-TECH.md 'Art batch 6')"
+  },
+  {
+   "batch": 167,
+   "source": "../Equinox/equinox cgs/eqx-knock-shadow.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "de45f05c215b3e37a8e57fa2cbce2652f120bca6e5ac5356ecc4573aadd3f827",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-knock-shadow.webp",
+   "placement": "Equinox art batch 6 (EQUINOX-TECH.md 'Art batch 6')"
+  },
+  {
+   "batch": 167,
+   "source": "../Equinox/equinox cgs/eqx-oka-button.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "41f79ef47618fe873173380a73ff5b2c36c409843ada528627807f167cc3d296",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-oka-button.webp",
+   "placement": "Equinox art batch 6 (EQUINOX-TECH.md 'Art batch 6')"
+  },
+  {
+   "batch": 167,
+   "source": "../Equinox/equinox cgs/eqx-records.png",
+   "size": [
+    1670,
+    941
+   ],
+   "sha256": "ce9ad81b0767d827d5a4d4566cdbd37057f6da1274f97f8c6391d7375ff8d341",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-records.webp",
+   "placement": "Equinox art batch 6 (EQUINOX-TECH.md 'Art batch 6')"
+  },
+  {
+   "batch": 167,
+   "source": "../Equinox/equinox cgs/eqx-tanabe-room.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "d636545b240da074c06cf5039e2a7ad1db94fac9b2e2cf7c3d4035974bc58c6e",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-tanabe-room.webp",
+   "placement": "Equinox art batch 6 (EQUINOX-TECH.md 'Art batch 6')"
+  },
+  {
+   "batch": 167,
+   "source": "../Equinox/equinox cgs/eqx-the-knock.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "4e12ff8c5858ccfcd9f89a6ad8a8a0cd76395d703aad96063a58e4a60d15cd32",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-the-knock.webp",
+   "placement": "Equinox art batch 6 (EQUINOX-TECH.md 'Art batch 6')"
+  },
+  {
+   "batch": 167,
+   "source": "../Equinox/equinox cgs/eqx-threads.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "2803f37939a87cc79d84eb904536fc89d7a8e7726240f67f663de158b1271392",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-threads.webp",
+   "placement": "Equinox art batch 6 (EQUINOX-TECH.md 'Art batch 6')"
+  },
+  {
+   "batch": 167,
+   "source": "../Equinox/equinox cgs/eqx-viral.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "0a2916760a52d7dc5b75d30b55e82604206fd7a0161ead90ec89dfd826486570",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-viral.webp",
+   "placement": "Equinox art batch 6 (EQUINOX-TECH.md 'Art batch 6')"
+  },
+  {
+   "batch": 167,
+   "source": "../Equinox/equinox portraits:sheets/eq-chaewon/eq-body-chaewon.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "91cb27902809bd951ff4daeb0dc1a9b000628d79f85569c352e305775c0a951c",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/bodies/chaewon.webp",
+   "placement": "Equinox art batch 6 (EQUINOX-TECH.md 'Art batch 6')"
+  },
+  {
+   "batch": 167,
+   "source": "../Equinox/equinox portraits:sheets/eq-sakura/eq-sakura-body.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "38aca065874a030840210ca80755b947cd4c16de48e88b11b4bff55453144980",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/bodies/sakura.webp",
+   "placement": "Equinox art batch 6 (EQUINOX-TECH.md 'Art batch 6')"
+  },
+  {
+   "batch": 167,
+   "source": "../Equinox/equinox portraits:sheets/eq-solar/eq-solar menu pose/eq-solar-fist.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "26810a8d4f9c8c7fe6fbdc4ab23c6e1f3b85e5bdb0ecc04872f74db30a579db9",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/solar/cheer.webp",
+   "placement": "Equinox art batch 6 (EQUINOX-TECH.md 'Art batch 6')"
+  },
+  {
+   "batch": 167,
+   "source": "../Equinox/equinox portraits:sheets/eq-solar/eq-solar menu pose/eq-solar-handinhair.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "c1f8c7577c1fcdb24f33025e46a29cc551faaf7d81cc4f29bdf39496604e28e1",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/solar/hair.webp",
+   "placement": "Equinox art batch 6 (EQUINOX-TECH.md 'Art batch 6')"
+  },
+  {
+   "batch": 167,
+   "source": "../Equinox/equinox portraits:sheets/eq-solar/eq-solar menu pose/eq-solar-handonhip.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "098ed2f519c8ec07787317de24deee6c7ac26565ca9cce72cf32030e1c275291",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/solar/tease.webp",
+   "placement": "Equinox art batch 6 (EQUINOX-TECH.md 'Art batch 6')"
+  },
+  {
+   "batch": 167,
+   "source": "../Equinox/equinox portraits:sheets/eq-solar/eq-solar menu pose/eq-solar-hd-thinking.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "e186628e7576a9072085d12937a13cb1e8708907ddfcd1cdb6f3a89dacee8125",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/solar/thinking.webp",
+   "placement": "Equinox art batch 6 (EQUINOX-TECH.md 'Art batch 6')"
+  },
+  {
+   "batch": 167,
+   "source": "../Equinox/equinox portraits:sheets/eq-solar/eq-solar menu pose/eq-solar-heart-hands.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "12c43ab3d57e6355c03280e2765c9e801f623b0be25263cec25d3b5c9a6cdd98",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/solar/heart.webp",
+   "placement": "Equinox art batch 6 (EQUINOX-TECH.md 'Art batch 6')"
+  },
+  {
+   "batch": 167,
+   "source": "../Equinox/equinox portraits:sheets/eq-solar/eq-solar menu pose/eq-solar-jump.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "620a13fce0fc46325c2a0215fc9f0c8a67a23487ac7f2f6a1176d91186deb545",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/solar/jump.webp",
+   "placement": "Equinox art batch 6 (EQUINOX-TECH.md 'Art batch 6')"
+  },
+  {
+   "batch": 167,
+   "source": "../Equinox/equinox portraits:sheets/eq-solar/eq-solar menu pose/eq-solar-over-shoulder.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "718ee2a65f8fb015158dde077dbe904f086758f7bd2cfed76c412d06459f05ab",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/solar/lookback.webp",
+   "placement": "Equinox art batch 6 (EQUINOX-TECH.md 'Art batch 6')"
+  },
+  {
+   "batch": 167,
+   "source": "../Equinox/equinox portraits:sheets/eq-solar/eq-solar menu pose/eq-solar-peace.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "9cf0e79592d3454ab73094338a9e3b92ac682de5d7292f3be54c414e36a4bc06",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/solar/peace.webp",
+   "placement": "Equinox art batch 6 (EQUINOX-TECH.md 'Art batch 6')"
+  },
+  {
+   "batch": 167,
+   "source": "../Equinox/equinox portraits:sheets/eq-solar/eq-solar menu pose/eq-solar-phone.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "adfd11155be34744663db1bb79dc03bd692b765c102163e17729e67b0899c299",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/solar/phone.webp",
+   "placement": "Equinox art batch 6 (EQUINOX-TECH.md 'Art batch 6')"
+  },
+  {
+   "batch": 167,
+   "source": "../Equinox/equinox portraits:sheets/eq-solar/eq-solar menu pose/eq-solar-ramen.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "7cd8c95f5e1f1978bee9c69108fcfc12be37f999a416551871aec8bbdafe9eaa",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/solar/ramen.webp",
+   "placement": "Equinox art batch 6 (EQUINOX-TECH.md 'Art batch 6')"
+  },
+  {
+   "batch": 167,
+   "source": "../Equinox/equinox portraits:sheets/eq-solar/eq-solar menu pose/eq-solar-reading.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "5ad907c9107e5fe0ad07ea1009ae06cc81b14f55caa94be69a7513ceb89c9d0c",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/solar/study.webp",
+   "placement": "Equinox art batch 6 (EQUINOX-TECH.md 'Art batch 6')"
+  },
+  {
+   "batch": 167,
+   "source": "../Equinox/equinox portraits:sheets/eq-solar/eq-solar menu pose/eq-solar-sewing.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "a1fa8c38e81c36f64874a92495554e3c625f86ec42c4c0f5dcad287ec2e736fc",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/solar/sewing.webp",
+   "placement": "Equinox art batch 6 (EQUINOX-TECH.md 'Art batch 6')"
+  },
+  {
+   "batch": 167,
+   "source": "../Equinox/equinox portraits:sheets/eq-solar/eq-solar menu pose/eq-solar-shy.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "21cb373fada44d0aa58e438d5fd8a9d8f3c1c5157538f60e25aace6541d473f8",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/solar/shy.webp",
+   "placement": "Equinox art batch 6 (EQUINOX-TECH.md 'Art batch 6')"
+  },
+  {
+   "batch": 167,
+   "source": "../Equinox/equinox portraits:sheets/eq-solar/eq-solar menu pose/eq-solar-watering.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "05a6e6f6c1d229581481958b29d2229befdd272b888eadae6addb49964e78144",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/solar/watering.webp",
+   "placement": "Equinox art batch 6 (EQUINOX-TECH.md 'Art batch 6')"
+  },
+  {
+   "batch": 167,
+   "source": "../Equinox/equinox portraits:sheets/eq-solar/eq-solar menu pose/eq-solar-wave.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "9a2cd08e77a5badc6e9583bac7aa1af3c96475272a3d65611f1ad04dafc5788c",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/solar/wave.webp",
+   "placement": "Equinox art batch 6 (EQUINOX-TECH.md 'Art batch 6')"
+  },
+  {
+   "batch": 167,
+   "source": "../Equinox/equinox portraits:sheets/eq-solar/eq-solar menu pose/eq-solar-yawn.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "2d30f9029cd988476bc1c6d2f32ea0d73a1a5e815093da90ac77e1fcc087b7ce",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/solar/stretch.webp",
+   "placement": "Equinox art batch 6 (EQUINOX-TECH.md 'Art batch 6')"
   }
  ],
  "batch1Validation": {

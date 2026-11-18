@@ -126,10 +126,12 @@
       { n: "Then she reached across and took hold of Solar's lapel, and Solar went very still." },
       { s: 'mrsoka', f: 'neutral', t: "Look at that. Hanging by a thread. You'll lose that by Thursday, and then where will you be? Hold still. No, keep it on, it's quicker. I've got a needle in my apron. I've always got a needle in my apron." },
       // CG: eqx-oka-button — a middle-aged woman in an apron and thin white cotton gloves sewing a loose button back onto the blazer of a girl in a school uniform, close, the girl sitting very still on a kitchen stool, a window full of persimmon leaves behind them.
+      { cg: 'eqx-oka-button' },
       { n: "She stood close to sew it. Close enough that Solar could smell her: sugar, and steamed rice, and under that something older and drier, like the inside of a coat that's been in a cupboard all winter. She worked quickly and well. She held the cloth with two fingers of her left hand and the needle with her right, and the thread went in and out, in and out, and her gloved knuckles brushed Solar's collarbone through the shirt every time the needle came up." },
       { n: "The fingertips of the gloves had been darned. All of them. Over and over, in white thread on white cotton, small careful patches on patches, as if she wore through them every week." },
       { s: 'mrsoka', f: 'neutral', t: "I wear through them. Rough hands. My mother had them too. You can't do anything about the hands you're given, child, you can only cover them up nicely and get on." },
       { n: "Her hand was very warm through the cloth. Heavier than it looked, when it rested for a second on Solar's shoulder to steady itself. Solar sat on the stool with her own hands flat on her knees and her shoulders locked and her breath held without having decided to hold it, and the feeling, whatever it was, went on being only in her body, and her head went on saying, quite reasonably, *she's sewing on a button*." },
+      { cg: null },
       { choose: [
         { t: "(Hold still and let her.)", notes: 3, then: [
           { n: "She held still. It took a long time, or it felt like a long time, and Mrs. Oka hummed while she worked, low, close to her ear, the same tuneless little hum from the garden, and Solar's shoulders came down a quarter of an inch at a time on their own, the way they used to at a kitchen table a long way away when somebody fixed her hair before school. She didn't let them. They came down anyway." }
@@ -166,7 +168,7 @@
         ] }
       ] },
 
-      { place: 'The Oka Boarding House · Upstairs', time: 'After School', bg: 'iwatodaidorm-hallway', soft: true },
+      { place: 'The Oka Boarding House · Upstairs', time: 'After School', bg: 'eqx-oka-upstairs', soft: true },
       // BG: oka-boarding-house-upstairs — the upstairs corridor of an old wooden Japanese house, dark polished boards, a row of closed paper-and-wood sliding doors down one side, late afternoon light from one window at the end.
       { n: "Kirijo-san had said more were coming, Mrs. Oka said, going up the stairs ahead of her, and she wanted the rooms to be right for them. Children from far away needed a proper bed and a proper window. She'd made them all up. Would Solar have a look and tell her honestly if they'd do." },
       { n: "The upstairs was one long corridor of dark polished boards with a row of sliding doors down one side, eight of them, all shut, and a window at the far end with the afternoon going gold in it. It smelled of clean cotton and old wood and nothing else at all. No dust. A house with eight empty rooms and no dust." },
@@ -458,7 +460,7 @@
         ] }
       ] },
 
-      { place: 'The Oka Boarding House · Upstairs', time: 'Evening', bg: 'iwatodaidorm-hallway', soft: true },
+      { place: 'The Oka Boarding House · Upstairs', time: 'Evening', bg: 'eqx-oka-upstairs', soft: true },
       // BG: oka-boarding-house-upstairs (as rank 1) — the same dark upstairs corridor, rain on the end window, a lamp lit low in the passage.
       { n: "She asked for help carrying the clean sheets up. That was all. A basket of them, folded and still warm from the iron, and Solar took one handle and Mrs. Oka the other, and they went up the stairs together, and the stairs didn't creak, any of them, which Solar noticed now that she knew what a house that creaked sounded like." },
       { n: "Eight doors. Eight rooms down the one side of the dark corridor, the rain loud on the window at the far end. Mrs. Oka knocked once on each frame with one knuckle as she passed, soft, the way you'd touch a child's head going by." },

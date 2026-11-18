@@ -45,7 +45,7 @@
   cast: { 'jaesang-runners': 'Jaesang' },
   ranks: [
     { after: '4/13', title: '1: the offer stands', place: 'Naganaki Shrine · The Steps', time: 'After School', music: 'tender', scene: [
-      { bg: 'naganaki-shrine-spring' },
+      { bg: 'eqx-shrine-steps-day' },
       // BG: naganaki-shrine-steps-day — the long steep flight of old stone steps up through the trees to Naganaki Shrine on a spring afternoon, a red torii at the top, cherry petals on the treads, nobody else on them.
       { n: "The steps up to Naganaki Shrine were old and steep and uneven, worn into shallow cups in the middle by a few hundred years of feet, and on a spring afternoon they were mostly petals, pink going brown, drifted into the corners of every tread. Old women took them one at a time with a hand on the rail. Schoolkids took them two at a time and regretted it halfway." },
       { n: "Jaehyun took them at a pace. The same pace at the bottom as at the top, which shouldn't have been possible, which was the most him thing Solar could imagine: a quarterback's measured jog, chin level, arms easy, breathing through his nose. Up to the torii. A touch on the post with two fingers. Down. At the bottom he turned without stopping and went up again, and she watched him do it twice from the foot of the stairs before he saw her." },

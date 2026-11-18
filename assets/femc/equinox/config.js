@@ -52,10 +52,13 @@ window.FEMC_GAME_CONFIG = {
   /* bgs (art batch 5, Nov 16): Equinox's own picture for a shared background slug (core.js gameBg, read by background()):
      every scene, place rule or { bg } line naming the Solstice slug shows Kat's Equinox one instead. */
   bgs: { 'velvetroom-1': 'eqx-velvetroom', 'darkhour-gekkoukan-gate': 'eqx-darkhour-gekkoukan-gate' },
+  // The evening screen's poses (ui.js homeFig): Kat's Equinox set, cut by tools/femc-hd-poses.py rules (Nov 17). No evoker yet.
+  homePoses: { dir: 'assets/femc/equinox/art/solar/', v: 'd1ced3bd', poses: ['thinking', 'wave', 'peace', 'study', 'cheer', 'hair', 'ramen', 'heart',
+    'arms-crossed', 'watering', 'tease', 'shy', 'phone', 'jump', 'stretch', 'lookback', 'sewing'] },
   homeFig: { src: 'assets/femc/equinox/art/solar/arms-crossed.webp?v=1', ar: .424, ht: .02, hf: .14, hx: .47 },
   linkFig: {
-    chaewon: ['equinox/art/bodies/chaewon.webp?v=1', .4, .033, .1, .41],
-    sakura: ['equinox/art/bodies/sakura.webp?v=1', .4, .015, .115, .45],
+    chaewon: ['equinox/art/bodies/chaewon.webp?v=2', .291, .012, .107, .42],
+    sakura: ['equinox/art/bodies/sakura.webp?v=2', .275, .013, .125, .437],
     kazuha: ['equinox/art/bodies/kazuha.webp?v=1', .4, .005, .123, .38],
     eunchae: ['equinox/art/bodies/eunchae.webp?v=1', .4, .015, .115, .41],
     'parents-runners': [['equinox/art/bodies/jaesang.webp?v=1', .4, .01, .105, .37], ['equinox/art/bodies/solji.webp?v=1', .4, .01, .12, .46]],

@@ -133,7 +133,7 @@
           { n: "It went into the netting. Of course it did. They both stood and looked at it hanging there in the green mesh with petals stuck to its feathers, and Yukari said that was the most *you* thing she had ever seen, and went and got it back, and kept it, and didn't ask." }
         ] }
       ] },
-      { place: 'Gekkoukan High · Courtyard', time: 'Evening', bg: 'gekkoukanhigh', soft: true },
+      { place: 'Gekkoukan High · Courtyard', time: 'Evening', bg: 'eqx-courtyard-well-evening', soft: true },
       // BG: gekkoukan-courtyard-well-evening — Gekkoukan's courtyard at dusk in spring, empty, petals on the paving, the low ring of old mossy stone in the middle with its plank lid and small folding maintenance sign, the school windows dark above.
       { n: "They walked out through the courtyard because it was the way to the gate. The petals had drifted against everything, the steps, the bench, the low stone ring in the middle with its plank lid and its little folding sign that said *Maintenance. Do not lean.* Yukari's hand found Solar's elbow before they reached it, the way it had on the first morning, and walked her round it in a wide easy curve without looking at it once." },
       { n: "On the far side, when it was behind them, she let go." },
