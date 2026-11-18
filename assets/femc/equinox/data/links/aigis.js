@@ -127,9 +127,11 @@
       { s: 'aigis', f: 'serious', t: "Something. Large. Warm-blooded. Standing still at a door, knocking, twice, politely." },
       { s: 'aigis', f: 'serious', t: "Resting heart rate, forty." },
       // CG: eqx-aigis-reading — Aigis on the dorm roof at dusk seen from behind, the lit hillside street below her running down toward the river, her eyes reflected faintly in the glass of a window, one small readout of numbers ghosted in the air beside her head.
+      { cg: 'eqx-aigis-reading' },
       { n: "She let that sit. She didn't explain it. She didn't have to. Solar had been in the red hour enough nights, last year and this, to know what it was like to stand at a door and knock and wait, and what her own heart did, and nobody's did that. Nobody's sat at forty, knocking. Not a person who wanted in. Something that was in no hurry at all." },
       { s: 'aigis', f: 'neutral', t: "Then it was not there. It did not walk away. My sensors register walking. It stopped being at the door, the way a light is switched off." },
       { s: 'aigis', f: 'neutral', t: "I have not told Mitsuru-san. I wanted to tell you first. I did not know why. I have decided it is because you were the one I was looking for, and so I report to you first. That is a reason I made. Nobody issued it." },
+      { cg: null },
       { choose: [
         { t: "Tell me every one. Every reading you can't place.", notes: 3, flag: 'eqx-aigis-log', then: [
           { s: 'aigis', f: 'neutral', t: "Affirmative." },
@@ -207,7 +209,7 @@
       ] },
       { s: 'aigis', f: 'neutral', t: "I would like to see the door. The third house. In daylight. I have only ever heard it." },
       { s: 'aigis', f: 'neutral', t: "I do not wish to go alone. I am able to. I have checked whether I wish to. I do not." },
-      { place: 'Iwatodai · The Dorm Street', time: 'Evening', bg: 'outside-night', soft: true },
+      { place: 'Iwatodai · The Dorm Street', time: 'Evening', bg: 'eqx-iwatodai-dorm-street-dusk', soft: true },
       // BG: iwatodai-dorm-street-dusk — the steep residential street below the dorm at dusk under a flat white sky, old two-storey houses with small gardens and potted plants on the steps, lamps not yet on, the street running downhill toward the river.
       { n: "The street ran down from the dorm toward the river, steep enough that the houses on it sat at a slant to each other, each one a step lower than the last, old two-storey places with sliding doors and little front gardens that were mostly pots: geraniums, a dwarf maple, herbs in polystyrene boxes. The lamps weren't on yet. The light was the white nothing of the sky, coming down evenly on everything, so that there were no shadows at all, which Solar noticed, and didn't like noticing." },
       { n: "Aigis walked a half step ahead and slightly to the left, the side the river was on. She counted the houses under her breath. One. Two." },

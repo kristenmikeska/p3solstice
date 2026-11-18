@@ -215,7 +215,7 @@
         ] }
       ] },
       { s: 'junpei', f: 'neutral', t: "Okay. Can I show you a thing. Upstairs. It's dumb. It's gonna sound dumb." },
-      { place: 'Iwatodai Dorm · Junpei\'s Room', time: 'Evening', bg: 'iwatodaidorm-hallway', soft: true },
+      { place: 'Iwatodai Dorm · Junpei\'s Room', time: 'Evening', bg: 'eqx-junpei-room-night', soft: true },
       // BG: junpei-room-night — a messy boy's dorm room at night lit by one desk lamp: baseball posters, a cap on the bedpost, clothes on a chair, a sash window at the end with its curtain pushed aside.
       { n: "His room smelled of deodorant and old socks and the chips, and it was exactly as messy as she'd have bet, clothes on the chair and a cap on the bedpost and a baseball poster coming unstuck at one corner. The desk lamp was on. The curtain at the end of the room was pushed all the way aside and tied back with what looked like a shoelace, so the window was bare." },
       { n: "He didn't turn the big light on. He went to the window and stood beside it and pointed, not at the glass, but at a place on it, about where a face would be if someone stood outside." },
@@ -314,7 +314,7 @@
       { ifEvent: 'eqx-hunted', then: [
         { s: 'junpei', f: 'happy', t: "And we're two. Two's legal. Mitsuru-senpai can't say anything. I'll even sign the rota. Look. J plus S. That's a box." }
       ] },
-      { place: 'Iwatodai · The Dorm Street', time: 'Evening', bg: 'outside-daytime-neighborhood', music: 'tender', soft: true },
+      { place: 'Iwatodai · The Dorm Street', time: 'Evening', bg: 'eqx-iwatodai-dorm-street-dusk', music: 'tender', soft: true },
       // BG: iwatodai-dorm-street-dusk — a quiet residential slope at dusk, small houses with tiled roofs and potted plants, telephone wires, streetlights just coming on, one house near the bottom with a blue roof.
       { n: "The street outside was still warm from the day, the asphalt giving it back up through the soles of her shoes, and the sky over the river was the color of weak tea going dark at the edges. Somewhere a TV was on with the window open, a quiz show, a studio audience laughing at something every eleven seconds, like a tide." },
       { n: "Junpei walked the way he always walked, too loose, hands jammed in his hoodie pocket, but he looked at every house. She'd never seen him do that. He looked at every gate and every window and every bicycle chained to every drainpipe, quickly, the way you'd glance at a clock, and she understood after the third house that he was checking. That this was what the rounds were. A boy walking down a street, making sure it was still there." },

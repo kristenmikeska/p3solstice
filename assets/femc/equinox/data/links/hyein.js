@@ -239,6 +239,7 @@
       { s: 'hyein', f: 'serious', t: "It was eleven. It's always been eleven. I've listened to it four hundred times, Sol, I know it the way I know my own name, it is *eleven seconds*." },
       { s: 'hyein', f: 'sad', t: "And that. At the end. That wasn't there. That was never there." },
       // CG: eqx-twelve-seconds — two girls leaning on a mall balcony rail over a fountain, one holding an old phone flat on her palm between them, the other's arm round her shoulders, both looking down at the lit screen.
+      { cg: 'eqx-twelve-seconds' },
       { choose: [
         { t: "It's the phone. It's been stuck since New Year's. It's glitching.", notes: 1, then: [
           { s: 'hyein', f: 'neutral', t: "Yeah." },
@@ -257,6 +258,7 @@
           { s: 'hyein', f: 'sad', t: "...It's the same. It's the same words. It's just slower. Like she's taking her time over them. Like she's got all the time in the world now." }
         ] }
       ] },
+      { cg: null },
 
       { place: 'Iwatodai Dorm · Lounge', time: 'Night', bg: 'iwatodaidorm-livingroom-night-spring', soft: true },
       { n: "That night Hyein sewed. She'd got Mitsuru's old machine set up on the lounge table on a towel, the heavy black one with the gold lettering that Mitsuru had used for exactly one costume in her entire life, and she sat at it in her pajamas with her hair down and a mouthful of pins and fed something through it under the lamp, fast, the needle chattering, her foot on the pedal, not talking." },

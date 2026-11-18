@@ -278,9 +278,11 @@
       { n: "Solar watched her do it. She couldn't help it. The glove on the egg was empty, and the hand holding it was gloved, the same white cotton, and for a second there were two of them in the lamplight, the glove and the hand, one full and one not, and she found she was looking at the empty one more carefully than she'd ever looked at anything." },
       { n: "All four fingertips were worn through. Not the way her own tights wore through, thin and then gone. Each one had a small neat hole right at the very tip, the same size, and round each hole the threads of the cotton weren't frayed in, the way they'd fray from rubbing on a table or a broom. They were pushed out. Splayed outward, all of them, in a little ring, like the edge of a hole in paper where something has been pressed through from the inside." },
       // CG: eqx-darning — a woman's hands in thin white cotton gloves darning the fingertip of a spare white glove stretched over a dark wooden darning egg, close, lamplight, a teenage girl's hands beside them with a gray sock on another egg.
+      { cg: 'eqx-darning' },
       { s: 'mrsoka', f: 'neutral', t: "Rough hands. I told you. Long nails, my mother had them, I've got them. I wear through the ends faster than I can mend them." },
       { s: 'mrsoka', f: 'happy', t: "I'd cut them, but then where would I be? A woman needs something to open jars with." },
       { n: "She laughed, the short warm embarrassed laugh, and went across, and across, and through, over and under, very fast and very small, and closed the first hole in about the time it took Solar to breathe out." },
+      { cg: null },
       { choose: [
         { t: "(Keep your eyes on your own sock.)", notes: 3, then: [
           { n: "She looked at her own work. She made herself. Across, and through, over and under, and the gray wool closed over the wooden egg a thread at a time, and beside her the white thread went in and out of the white glove so fast it hissed, and she did not look, and did not look, and the tight place in the back of her neck went all the way down her spine and sat at the base of it like a stone." }

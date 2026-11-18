@@ -114,10 +114,12 @@
       { n: "Yukari went to pull the arrows. On the way back she stopped by her locker at the end of the shed, and opened it, and took something out, and came back with it held across both palms, like something you'd present on a cushion." },
       { n: "An arrow. Old, the fletching crushed flat on one side, the shaft scratched where it had gone through straw. On the shaft, near the nock, in pink marker, in Yukari's handwriting, a date from last December." },
       // CG: eqx-yukari-arrow — a girl in a pink hoodie over archery whites holding out an old arrow across both open palms like an offering, petals falling around her on an empty archery range, the targets blurred behind.
+      { cg: 'eqx-yukari-arrow' },
       { s: 'yukari', f: 'neutral', t: "Your arrow. The one in the outside ring. Nobody would pull it, remember? It stayed there for like two weeks. Then they changed the targets over spring break and I came in on the last day and pulled it out myself before they threw the old ones away." },
       { s: 'yukari', f: 'serious', t: "I was going to keep it. I was going to keep it in my locker forever and nobody was ever going to know what it was. That was the plan if you didn't come back." },
       { s: 'yukari', f: 'neutral', t: "So. You came back. So it's yours. Or I keep it. I don't care. Whatever. You pick." },
       { n: "*You pick.* She heard herself say it, and Solar watched her hear it, and watched her jaw set on it, as if she'd made herself a promise about those two words in particular and was going to keep it if it killed her." },
+      { cg: null },
       { choose: [
         { t: "(Take it.)", notes: 3, flag: 'eqx-yukari-arrow', then: [
           { n: "She took it. It weighed nothing. It weighed exactly as much as the afternoon she'd shot it, frost on the grass and Yukari screaming so loud the crow left." },
@@ -222,9 +224,11 @@
       { n: "And behind them, in the fourth frame, the curtain was open." },
       { n: "Not much. A finger's width, at the edge, where it met the wall of the booth. A thin vertical slice of the corridor outside, dim after the white of the flash, the dark gray of the fire door, the floor. Nothing in it. Nobody. Just the gap, a straight dark line down the side of the picture, exactly the width you'd open a curtain to if you wanted to see in without being seen." },
       // CG: eqx-yukari-strip — a photo-booth strip of four frames lying on top of a capsule-toy machine, two girls in school uniforms in each; in the last frame one girl's head on the other's shoulder, eyes shut, and at the edge of the frame the pink curtain behind them open a finger's width onto a dark corridor.
+      { cg: 'eqx-yukari-strip' },
       { s: 'yukari', f: 'serious', t: "...I shut that. I pulled it shut. I always pull it shut. I checked it when I sat down." },
       { s: 'solar', f: 'neutral', t: "I know. I saw you." },
       { n: "They looked at it. Four copies of it. In every one, the same gap, the same width, the same dark line. Yukari's eyes went from the photo to the booth, to the curtain, which hung shut now, flat and pink and ordinary against the wall, and back." },
+      { cg: null },
       { choose: [
         { t: "It's the flash. It moves the curtain.", notes: 2, then: [
           { s: 'yukari', f: 'neutral', t: "...Yeah. Heat. Air. The flash is hot. It's a, it's a thing." },

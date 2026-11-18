@@ -246,8 +246,10 @@
       { n: "They looked for forty seconds. Minji had counted the frames: twelve hundred. Nobody moved. The kite pulled at its string. The pram's wheel turned a quarter turn in the wind and stopped. Their faces weren't anything. Not curious, not frightened, not kind. Just turned toward her, all of them, like flowers to a window." },
       { n: "Then, at eleven minutes and forty-four seconds, the boy with the kite went on running. The woman went on pushing. The joggers went on. The old man offered the old woman the bag. As if nothing. As if a film had been paused and started again." },
       // CG: eqx-everyone-turns — a small camera screen held in two hands at sunset, showing a sunny seaside park where every person in the shot, a boy with a kite, a woman with a pram, two joggers, an old couple on a bench, has stopped and turned to look the same way, toward the camera.
+      { cg: 'eqx-everyone-turns' },
       { s: 'minji', f: 'serious', t: "I didn't see it. I was filming it and I didn't see it. I was looking at you." },
       { s: 'minji', f: 'neutral', t: "I asked the old man. After. When they were packing up. I asked if anything had happened. He looked at me like I was mad. He said it was a lovely evening. He said nothing had happened all day." },
+      { cg: null },
       { choose: [
         { t: "It's daylight. It's not the red. It can't be anything.", notes: 1, then: [
           { s: 'minji', f: 'neutral', t: "That's what I said to myself. Out loud. Twice." },

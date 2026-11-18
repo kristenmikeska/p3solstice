@@ -325,4 +325,4 @@ window.FEMC_PORTRAIT_SCALE = {
 window.FEMC_PORTRAIT_DROP = { fuuka: 0.08, jaemin: 0.08, chenle: 0.14 }; // jungwon's 0.1 was for the old set (batch 51)
 
 /* Bump when portrait images change, so browsers fetch the new faces. */
-window.FEMC_PORTRAIT_V = 37; // 37: Equinox art batch 4 (Solar's remade faces, Theodore's and Elizabeth's recuts; same file names). 36: Haechan's restyled Equinox faces
+window.FEMC_PORTRAIT_V = 38; // 38: Equinox art batch 7 (Yunjin's remade Equinox faces). 37: Equinox art batch 4 (Solar's remade faces, Theodore's and Elizabeth's recuts; same file names). 36: Haechan's restyled Equinox faces

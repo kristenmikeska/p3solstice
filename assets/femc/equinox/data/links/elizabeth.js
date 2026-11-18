@@ -195,7 +195,7 @@
       { s: 'elizabeth', f: 'neutral', t: "...And somebody's going to put their hand on that handle one night soon, from the other side, and I don't think the sign will help. I don't say that to be gloomy. I say it as someone who's read a lot of signs." },
       { n: "Solar looked at the handle. Brass, worn bright in the middle by every hand in the dorm. It looked like a handle. She didn't like that Elizabeth had said *soon*, and she didn't ask, and Elizabeth didn't offer, and they went down the steps." },
 
-      { place: 'Iwatodai · Konbini', time: 'After School', bg: 'shopping-street', soft: true },
+      { place: 'Iwatodai · Konbini', time: 'After School', bg: 'eqx-iwatodai-konbini-day', soft: true },
       // BG: iwatodai-konbini-day — the front of a small Japanese convenience store on a sunny shopping street in the afternoon, glass automatic doors, posters in the windows, a bicycle parked outside.
       { n: "The second door was the konbini on the corner of the strip, because she wanted to see Elizabeth meet an automatic door, and she wasn't sorry." },
       { n: "Elizabeth stopped a meter from it. It opened. She took a startled step back. It closed. She stepped forward. It opened. She stood very still, holding her book, and it stayed open, waiting, humming faintly to itself, with the cold breath of the shop's air coming out round her ankles, and her face went through astonishment and delight and a sort of slow dawning horror in about four seconds." },
@@ -334,7 +334,7 @@
       { s: 'elizabeth', f: 'happy', t: "Isn't that refreshing? I'm going to enjoy myself enormously. I'm not going to read anything all evening." },
       { n: "She went up the path. At the side of it, under the persimmon tree, she passed the well with its heavy stone cap and its blue hydrangeas and didn't look at it at all, not once, which Solar noticed only afterward, on the walk home, because Elizabeth looked at everything." },
 
-      { place: 'The Oka Boarding House · Front Room', time: 'Evening', bg: 'eqx-oka-kitchen', soft: true },
+      { place: 'The Oka Boarding House · Front Room', time: 'Evening', bg: 'eqx-oka-dining-room', soft: true },
       // BG: oka-dining-room — the long low dining table set for many with mismatched bowls, a lamp hanging low, rain on the garden window at the end.
       { n: "The long table was full. Sunday, so the guesthouse had come early: Jaehyun at his usual place, Cherry by the door, Minji with her camera in her lap, and at the end nearest the kitchen Nozomi, already on his second bowl, who looked up at Elizabeth coming in and stopped chewing for the first time Solar had ever seen him stop chewing." },
       { n: "Mrs. Oka was at the door of the front room, just inside it, her apron on, her gloves floured, and her whole face lit when she saw them, slowly and completely, the lamp in the window." },

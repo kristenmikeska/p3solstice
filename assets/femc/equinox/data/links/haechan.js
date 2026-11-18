@@ -208,8 +208,10 @@
       { n: "The vending machine stood by itself between a closed noodle shop and a gap in the buildings, lit from inside like an aquarium, humming. Rows of cans in red slots for hot and blue for cold. He fed it coins from his pocket without counting them and pressed the same button twice, and two cans dropped into the tray one after the other with two heavy, satisfied thunks, and he fished them out and held one out to her." },
       { n: "Hot. That was the thing she'd forgotten about this country: the machines sold them hot, so hot you couldn't hold them at first, so hot you had to pass them hand to hand." },
       // CG: eqx-two-cans — night, a lit vending machine on an empty shopping street, a boy in a black hoodie holding out a hot can of coffee to a girl in a cardigan, her hands already up to take it, the machine's light on both their faces.
+      { cg: 'eqx-two-cans' },
       { s: 'haechan', f: 'neutral', t: "Okay. New system. Here they come out hot. So you hold it till it isn't. Then you give it back and I drink it. Same thing as home, just backwards." },
       { s: 'haechan', f: 'smirk', t: "Everything here's backwards. The sky's in the floor, the night's red, the vending machines are kettles. I'm adapting." },
+      { cg: null },
       { choose: [
         { t: "(Hold it in both hands. Don't open it.)", notes: 3, then: [
           { n: "She held it in both hands against the front of her cardigan, the way you'd hold a small animal, and the heat went into her palms and up her wrists, and she didn't open it, because that wasn't the system. He watched her hold it and didn't say anything, and opened his own with one thumb, and drank half of it in one go, and burned his mouth, and swore in two languages, quietly, one after the other." }

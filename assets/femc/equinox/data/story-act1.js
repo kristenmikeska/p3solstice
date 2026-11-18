@@ -449,8 +449,10 @@
     { n: "Her palm came away pale." },
     { n: "She looked at it under the hall light. A fine white dust in the creases of her hand, in the lines of it, soft and dry and faintly sweet." },
     // CG: eqx-flour-handle — close on a girl's open palm under a dim hall light, a fine white powder caught in the lines of her hand, a brass door handle out of focus behind it.
+    { cg: 'eqx-flour-handle' },
     { n: "She looked at the handle. Not the outside of the door; nobody had opened the door; she'd turned the latch back herself last night with her own hand and nobody had touched it since. The inside. The handle on the inside of the dorm's front door, where you'd put your hand to let someone in. It was dusted with it. Lightly. Evenly. The way a handle gets when someone with flour on their hands has held it, from this side, and stood there, holding it, for a long time." },
     { n: "Koromaru was looking at her. He didn't lift his head. He just looked at her hand, and then at the door, and then at her, and his tail didn't move at all." },
+    { cg: null },
     { choose: [
       { t: "(Wipe it off before anyone sees.)", flag: 'eqx-flour-wiped', then: [
         { n: "She took the sleeve of her cardigan and wiped the handle clean, all of it, every trace, and wiped her palm on her skirt until it was red, and stood in the hall for a while breathing, and then went up to the roof and sat down in the end chair, and when Hanni looked at her she smiled, the good smile, the one she'd had in three lives, and Hanni didn't believe a word of it." }
@@ -745,11 +747,13 @@
     { n: "Snow. Snow on the black water, a thin skin of it, and snow falling, very slowly, from nowhere, onto their hair and their shoulders, and the cold coming up through their shoes, and ahead of them, across a still lake of black ice, a campus." },
     { n: "Solar knew it the way you know your own handwriting. The domed building on the hill. The long stone face of the hall with its rows of windows. The quad. The walks. All of it in snow, at night, the way she'd seen it a hundred times walking home late from somewhere she shouldn't have been, and all of it reflected perfectly in the black ice under her feet, upside down, so that there were two of everything, and the snow fell up in one and down in the other." },
     // CG: eqx-first-hill — a snowy university campus at night mirrored perfectly in a lake of black ice, a domed hall and a long stone building with every window blazing white like a stage light, four small figures standing at the edge of the ice, snow falling.
+    { cg: 'eqx-first-hill' },
     { n: "And every window was a stage light." },
     { n: "Every single one. Blazing, hard white, the flat merciless glare of the lights at the front of a stage or the flash going off in your face at a party, hundreds of them, in every building, all of them turned to face the ice. All of them turned to face her. She felt them land on her skin like heat. She felt her face, without her asking it to, start to arrange itself." },
     { s: 'haechan', f: 'serious', t: "...Hey. Hey. Sol. You're doing the thing." },
     { s: 'solar', f: 'neutral', t: "What thing." },
     { s: 'haechan', f: 'serious', t: "The SUnews thing. The face. You're doing the face." },
+    { cg: null },
     { n: "She was. She could feel it. Chin up, shoulders back, the smile half-loaded, the face she wore in a doorway when she knew someone was about to take a photo of her coming through it. Her body had done it on its own the moment the light hit, the way it had always done it, the way she'd trained it to in a city where every party had a camera and every camera had a feed." },
     { n: "Minji had lowered the camera. She was looking at the windows with her face perfectly blank, the way a person looks at an old photograph of a house they used to live in, and she said, quietly," },
     { s: 'minji', f: 'sad', t: "There's no one in the audience." },
@@ -796,9 +800,11 @@
     { n: "Not a door in a building. A door on its own. Standing up in the snow at the end of the path, an ordinary house door, white painted, with a brass number and a little square of glass at the top, and through the glass, warm yellow light." },
     { n: "She knew that door. She'd come in through it drunk and sober, laughing and crying, at three in the morning and at noon, a hundred times. She knew the porch it should be on and the swing on the porch and the way the second step creaked. She knew what was on the other side of it: the stairs, the hall, the smell of somebody's vanilla candle and somebody else's burnt popcorn, the sound of girls' voices upstairs, the door at the top of the stairs on the left that was hers." },
     // CG: eqx-door-r1 — a single white-painted house door standing alone in the snow at the top of a dark campus path, warm yellow light glowing through the little window in it, footprints in the snow leading toward it and stopping.
+    { cg: 'eqx-door-r1' },
     { n: "The light was on. Somebody had left the light on for her." },
     { n: "Nobody said anything. Minji had lifted her head. Haechan's hand was still out, and she watched him look at the door, and look at her, and then, very slowly, deliberately, as if it cost him something, lower his hand, and put it in his pocket, and look away, out over the ice, so that whatever she did, she'd be doing it without him holding on." },
     { flag: 'eqx-door-R1' },
+    { cg: null },
     { choose: [
       { t: "(Go toward it.)", tally: { 'doors.R': 1 }, flag: 'eqx-home-R1', then: [
         { n: "She went toward it. Across the ice. Her shoes slipping. Up the path between the dark trees, the snow squeaking, the light in the little window getting warmer and closer and more yellow, and she could hear them now, she was sure she could, faintly, through the wood, somebody laughing upstairs, somebody's music, somebody yelling at somebody else to shut the fridge." },

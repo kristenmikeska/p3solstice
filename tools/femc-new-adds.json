@@ -49956,6 +49956,654 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/art/solar/stretch.webp",
    "placement": "Equinox art batch 6 (EQUINOX-TECH.md 'Art batch 6')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox bgs/eqx-door-h1.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "3d62b60c8543d48058426e89779ca66c13ec8f6c4695c430d0b35f2607e8dc79",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-door-h1.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox bgs/eqx-door-s1.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "42d760cd545c4a18f8759ef9eb21d30a80411e5fd3e3295b66029b534f66ceab",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-door-s1.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox bgs/eqx-iwatodai-dorm-street-dusk.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "d95701f7330e012b8ed047f5e8464732e5b5f5fa229dfbae9f83ad8971bf8914",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-iwatodai-dorm-street-dusk.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox bgs/eqx-iwatodai-konbini-day.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "c69304c261b7d87145f12466524606a53f1bb84ce2888b461db0d13a03e34920",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-iwatodai-konbini-day.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox bgs/eqx-junpei-room-night.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "61744233f82b8492517e0bc74d21cca7d8c6c8012c10a22de99443c2403aa69a",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-junpei-room-night.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox bgs/eqx-oka-dining-room-dawn.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "be130408f49988158ebaf75bd65b29ca4544233443f703b62b9f4bccbfae6b70",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-oka-dining-room-dawn.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox bgs/eqx-oka-dining-room.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "5a0cc60151e143f97e288f3c109a97abf67d5b1538d40c4bee53e658bef10c6e",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-oka-dining-room.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox bgs/eqx-paulownia-atrium-redhour.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "2584463b7caf0b1f445a336d8ffc4c8be6d42cbba016c30f65b425087f7552f0",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-paulownia-atrium-redhour.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox bgs/eqx-port-island-harbor-red-hour.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "85339d390922f86c23551eda8e80bbb04d7af14e707e872c8d225965f909b442",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-port-island-harbor-red-hour.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox bgs/eqx-tatsumi-bus.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "efc2200f34254349371b145639b28789862b800bd5cd1ba32369c5894c1cb4ef",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-tatsumi-bus.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox bgs/eqx-tatsumi-hospital-lobby.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "b03cfd4e0776a92c174a6aa919071e484e1cd067dd41b9f71a0129f4440fd378",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-tatsumi-hospital-lobby.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox cgs/eqx-1958.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "4e36ce014c12e8bb083a68656283615ab8fd517f1e5df8eea6b182d74b188dbe",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-1958.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox cgs/eqx-aigis-reading.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "e482ea91fa37ee94c4ec8a2e0e4478b278004080aa649160587f5b7676f4bcc1",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-aigis-reading.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox cgs/eqx-booth-strip.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "019a42ee08fa3ec3c57a7ad5f8f1dfec7b12d57d1ce1ecc5314c5b6285ad7d7b",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-booth-strip.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox cgs/eqx-cherry-sleeve.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "dcce046badc0e2e16feaa6445c7554b64aedac7f45fc44fe240f3df8ec902d0a",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-cherry-sleeve.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox cgs/eqx-council-window.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "5715d66c01a97e5d668970a452ac3e4f5e4f1b5746a9987b9f66da8fd88419ad",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-council-window.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox cgs/eqx-darning.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "6ac3dac8bf4dc088594d5a8a0af7c71b2469def1b12dc036d174b98107471789",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-darning.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox cgs/eqx-door-h2.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "728ad1471fae171cf1c64826df36c7368f577d687cfb439e5a193f90d51e015d",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-door-h2.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox cgs/eqx-door-r1.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "9beb1b7dbe3dd9d52032a14d994b863c5e611f2d8da014b27161dfa12e868e33",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-door-r1.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox cgs/eqx-door-r2.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "42105253f175b38aca5dac73e630e75c9bc2f9df0912a0bb637ea1a56111426e",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-door-r2.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox cgs/eqx-door-s2.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "809c2576440316b3292199f8a2d4107042647b5e152247b001f73896e930bf04",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-door-s2.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox cgs/eqx-everyone-turns.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "9b029ef77edbcdcad3eba9bfb30b8d677004d68d427084e0019589d3d69163ec",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-everyone-turns.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox cgs/eqx-first-hill.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "86ed39920b238517f30ad998dd51f937570705c116d4333e97b00a5e05cffc5e",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-first-hill.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox cgs/eqx-flour-handle.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "ae5c22b739756c35cc6a6678668388d4c5e9cfa4380549803a81a0fc522aad48",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-flour-handle.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox cgs/eqx-jaehyun-procedure.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "2c1d2fd30b48406dfc254a09fac814f23a209497c2ab60969f7f1e9e745a13b8",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-jaehyun-procedure.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox cgs/eqx-ken-window.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "359d56185472c647bbeb0ceade00831fc408ba0eeb646f770c4ffc1529dd3c78",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-ken-window.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox cgs/eqx-koromaru-corner.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "bf1153375c851cdad252e4f725b9d9b85ee8ce3242467c179624943721843c39",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-koromaru-corner.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox cgs/eqx-last-grain.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "5e6f897a836280110849d83a4c1721c693378414c2006bcb8c30474a47ca7bf9",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-last-grain.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox cgs/eqx-mitsuru-helmet.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "389751d6efe9a3dab5303dafefce0a3518bb544e6279b67c05011e85e2f55a0a",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-mitsuru-helmet.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox cgs/eqx-piano.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "402fa124d5b527b23e66722617243b4d3dc64861a534f61ce973860aede0c7e7",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-piano.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox cgs/eqx-porter-cap.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "faa7387e278e817edbe9c8e7bd4aa8220fd14e76a1ce2c42ad5bce90ba89bd7c",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-porter-cap.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox cgs/eqx-rio-saori-bench.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "20d2cbde08d2d2511e609457c1a54b5cdd776186c336d59beedaa85df2475b3a",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-rio-saori-bench.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox cgs/eqx-second-hill.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "93867a5fd6b0344f3d17a98fda620ee2996685fd413e47dd7b087d5788b98741",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-second-hill.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox cgs/eqx-stage.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "7e090a44e76df8b14d6b041d8aae6409e74c82713a0b56ee3e5dd421ad2e71f0",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-stage.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox cgs/eqx-standing-tide-home.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "6114221583d05863746861e0923f83f6688b504c565c5fb5ab0af9fd86187621",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-standing-tide-home.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox cgs/eqx-standing-tide.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "969d2b8c91e1dd7b8a195ecc37637542bd2ab0ff29368bf837234d9aee389fde",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-standing-tide.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox cgs/eqx-striped-photo.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "506c958b0bf09edfbdf88aabb309ec76109c005f84393a48dca1cb40bdb13801",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-striped-photo.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox cgs/eqx-tale-book.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "e2bd6a9617ab743a4bdbde9b555b9bf255ff9a7cea0cec1e249a7c9295d23db2",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-tale-book.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox cgs/eqx-tanabata-stay.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "9b90067d8f6094fa00c2dba882f56320e39d34d1738dcdb1c5a014b689d8e39b",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-tanabata-stay.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox cgs/eqx-third-hill.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "b64d8cf4ff08f569a1aa9cecf0bb8b42f255f50d5c8e45756e179f98e1070119",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-third-hill.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox cgs/eqx-three-way-mirror.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "8cd34c8f8f5fa06962353a299c9fa9b1e08e51300d295134549d4383cec7a879",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-three-way-mirror.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox cgs/eqx-twelve-seconds.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "a93a7a3ff6da325c723fd4d3aab9841055d153d25ca728c5bfbf27bb2899cf77",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-twelve-seconds.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox cgs/eqx-two-cans.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "cbd311d1cbb365e71f86fcb2aeab5f08cb1069125184a65671584160841e2db7",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-two-cans.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox cgs/eqx-violinist-footage.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "d238438ab4b7c89442386eb268b7927491f6b590ddb562cada1c74d6a568651c",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-violinist-footage.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox cgs/eqx-violinist.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "1566b7f9e27f000dc05793dd135d4e6540cb439722dde073afd3cf5a71e1be9e",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-violinist.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox cgs/eqx-warm-step.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "5f3490f81b19d8d4471c97d84332e306ef8789cb59f2cbf6b53909eb12ef8f70",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-warm-step.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox cgs/eqx-yukari-arrow.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "be85ca2b62ea26bf99f30f574e7f98cb38065a098385e56c061a526a6ff9b5be",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-yukari-arrow.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox cgs/eqx-yukari-strip.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "f60957601cb50cf7c05369185dde4b31b69c8f882bcdd820dd0e374eb75d881a",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-yukari-strip.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox portraits:sheets/Yunjin-Equinox/flustered.png",
+   "size": [
+    483,
+    507
+   ],
+   "sha256": "23a5bb212f8913cd13fa017a93eb5e02bc7a7fec825e29d02472088e4a2f445f",
+   "status": "integrated",
+   "destination": "assets/femc/portraits/yunjin-equinox/flustered.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox portraits:sheets/Yunjin-Equinox/happy.png",
+   "size": [
+    512,
+    506
+   ],
+   "sha256": "d529cbf487f683b32546d44fe4e9349a939782d8c9fc9f1bde7902c3105b3b50",
+   "status": "integrated",
+   "destination": "assets/femc/portraits/yunjin-equinox/happy.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox portraits:sheets/Yunjin-Equinox/neutral.png",
+   "size": [
+    484,
+    506
+   ],
+   "sha256": "af782a7e5d24ec6401bf3f54324c72f4cca1785ae757cfbc7395315eee3a14c5",
+   "status": "integrated",
+   "destination": "assets/femc/portraits/yunjin-equinox/neutral.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox portraits:sheets/Yunjin-Equinox/sad.png",
+   "size": [
+    512,
+    506
+   ],
+   "sha256": "77178210783ee0c689445e6c12e86036b2dc3e417314eed936a5a2b285f5b7fb",
+   "status": "integrated",
+   "destination": "assets/femc/portraits/yunjin-equinox/sad.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox portraits:sheets/Yunjin-Equinox/serious.png",
+   "size": [
+    483,
+    507
+   ],
+   "sha256": "bbb286b4bacc3693647c96f6218f704aecee68ff6972b7cce39bdc6fd8d40db8",
+   "status": "integrated",
+   "destination": "assets/femc/portraits/yunjin-equinox/serious.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
+  },
+  {
+   "batch": 168,
+   "source": "../Equinox/equinox portraits:sheets/Yunjin-Equinox/surprised.png",
+   "size": [
+    484,
+    507
+   ],
+   "sha256": "dd461a6955ac1d70ed613865b5c5eacc330ca5dcc8df8c9e5d41a095a7f731e1",
+   "status": "integrated",
+   "destination": "assets/femc/portraits/yunjin-equinox/surprised.webp",
+   "placement": "Equinox art batch 7 (EQUINOX-TECH.md 'Art batch 7')"
   }
  ],
  "batch1Validation": {

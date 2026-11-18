@@ -76,6 +76,7 @@
       { s: 'saori', f: 'sad', t: "Ms. Ozawa asked me on Friday who the new third-year was. With no surname. She signed your library card last year. She didn't remember it." },
       { s: 'rio', f: 'serious', t: "So it's us. It's just us. Outside your dorm, at this whole school, it's us two. We checked. We spent a whole lunch checking. We asked everybody." },
       // CG: eqx-rio-saori-bench — two girls on a bench outside a tennis court fence in spring, a space between them on the bench, one with a racket across her knees and one with an old cloth-bound book, both turned toward the empty space as if someone had just sat down in it.
+      { cg: 'eqx-rio-saori-bench' },
       { choose: [
         { t: "Why you two?", notes: 3, then: [
           { s: 'saori', f: 'neutral', t: "I have a theory. I'm sorry, I always have a theory. I remember because I wrote it down. Everything. Last year. Every time you came to the library I wrote it in a notebook, the date and what you borrowed and one thing you said." },
@@ -92,6 +93,7 @@
           { s: 'saori', f: 'flustered', t: "I *am* going to put it in the notebook." }
         ] }
       ] },
+      { cg: null },
       { n: "The wind came over the fence and took a stray ball out of the cart and rolled it across the court, slowly, and it bumped against the fence at the far end and stopped. Rio watched it go with a look on her face Solar had never seen there. Not annoyance. Something that had its jaw set against something else." },
       { s: 'rio', f: 'serious', t: "Tell her about the ball." },
       { s: 'saori', f: 'neutral', t: "You tell her. It's your ball." },
@@ -127,6 +129,7 @@
       { s: 'saori', f: 'neutral', t: "Flour, I think. I'm sorry. I didn't want to brush it out. It felt like it might be evidence. That's a silly thing to think about flour." },
       { s: 'saori', f: 'neutral', t: "Someone's been reading it. Just that part. Over and over. The rest of the book is clean. I checked every page." },
       // CG: eqx-tale-book — an old cloth-bound storybook lying open on a girl's school skirt, a soft old woodcut on the left page of a figure in a woman's clothes knocking at a cottage door at night, its hand hidden in its sleeve, a thin line of white flour caught in the gutter between the pages.
+      { cg: 'eqx-tale-book' },
       { n: "Solar looked at it. At the line of white in the fold. At the illustration on the left-hand page, an old woodcut gone soft with age: a little house at night, a door, and at the door a shape in a woman's clothes, its back to the reader, one hand raised to knock. Its hand, in the woodcut, was very carefully hidden in its sleeve." },
       { choose: [
         { t: "Can I borrow it again?", notes: 3, flag: 'eqx-rs-book', then: [
@@ -142,6 +145,7 @@
           { n: "She closed it. Gently, both hands, the way Saori handled the old books, so the flour stayed where it was in the fold. Saori watched her do it and something in her shoulders came down, as if that was the right answer and she hadn't known there was a right answer until she saw it." }
         ] }
       ] },
+      { cg: null },
       { place: 'Gekkoukan High · Front Gate', time: 'Evening', bg: 'gekkoukanhigh', soft: true },
       { n: "They walked out together, the three of them, round the outside of the gym and not through the courtyard, without anyone suggesting it. Rio with her racket bag over her shoulder. Saori with the book against her chest. Solar between them, where they'd put her on the bench, which seemed to be where they'd decided she went." },
       { s: 'rio', f: 'neutral', t: "We're not going to ask you anything. We talked about it. Saturday. After the ball. Saori made a list." },
@@ -204,9 +208,11 @@
       { n: "She was standing exactly where the gate was, with her hands folded in front of her apron, the way you'd stand to see someone off. Her face was a blur. Not a scratch on the print, not damage; the photograph was sharp everywhere else, every reed, every roof tile. Her face alone was soft and smeared sideways, the way a face goes in an old photograph when someone moves during the exposure. Turns their head. Looks round at the camera, too fast." },
       { n: "Her hands weren't blurred. Folded on the apron, in the middle of the picture, perfectly sharp. White. Gloved." },
       // CG: eqx-1958 — an old square black-and-white photograph in a plastic sleeve, held in a schoolgirl's fingers: a riverside street in 1958, a two-storey wooden house, a persimmon tree and a capped stone well, and at the gate a woman in an apron whose face is a sideways blur while her folded white-gloved hands are perfectly sharp.
+      { cg: 'eqx-1958' },
       { s: 'rio', f: 'neutral', t: "Lots of people wore gloves in 1958." },
       { s: 'saori', f: 'serious', t: "In August?" },
       { s: 'rio', f: 'serious', t: "...That's what I said. That's exactly what I said, out loud, in the archive, and she said *in August?*, and then neither of us said anything for the whole of lunch." },
+      { cg: null },
       { choose: [
         { t: "It's her mother. Mrs. Oka said her mother kept the house before her.", notes: 2, then: [
           { s: 'saori', f: 'neutral', t: "That's the sensible answer. I wrote it down. Sensible answers go in the left column." },

@@ -140,7 +140,7 @@
           { s: 'sakura', f: 'sad', t: "...I'd hate it so much and I'd be so comfortable. That's the problem with this town, isn't it. Everything you'd hate is so comfortable." }
         ] }
       ] },
-      { place: 'The Oka Boarding House · Kitchen', time: 'Night', bg: 'eqx-oka-kitchen', music: 'eerie' },
+      { place: 'The Oka Boarding House · Kitchen', time: 'Night', bg: 'eqx-oka-dining-room', music: 'eerie' },
       // BG: oka-dining-room — the long front room of an old Japanese boarding house at night, sliding screens pushed back, a low table set with a dozen mismatched bowls under one hanging lamp, a kitchen doorway glowing at the far end (stand-in: eqx-oka-kitchen).
       { n: "Sakura made her come in for tea. *Two minutes. She'll be hurt otherwise. I've learned that already.* The boarding house kitchen was warm and close and smelled of sesame oil and steam, and Mrs. Oka was at the counter with her back to them and her sleeves pushed up over her cotton gloves, rolling something white and soft under the heels of her hands, slowly, the way you'd stroke a cat." },
       { n: "There was a plate of rice cakes on the table. There was always a plate of rice cakes on the table." },

@@ -127,6 +127,7 @@
       { s: 'jaehyun', f: 'serious', t: "You don't open the door. You look. If you can see me at the gate, it's me. If you can't see me at the gate, it isn't, whatever it sounds like." },
       { s: 'jaehyun', f: 'neutral', t: "Two knocks is not me. Two knocks has never been me. I want you to have that written down somewhere that isn't my phone." },
       // CG: eqx-jaehyun-procedure — a young man in a running jacket sitting on old stone shrine steps at dusk, holding his phone out to show a numbered note, his sister in a borrowed jacket beside him reading it with her chin on her knees; lamps coming on along the road below.
+      { cg: 'eqx-jaehyun-procedure' },
       { choose: [
         { t: "Three knocks. Name, name, gate. Okay.", notes: 3, flag: 'eqx-jaehyun-knock', then: [
           { s: 'jaehyun', f: 'neutral', t: "Say it back." },
@@ -145,6 +146,7 @@
           { s: 'jaehyun', f: 'serious', t: "I didn't ask her why she thought something might know everything else. I just added the step." }
         ] }
       ] },
+      { cg: null },
       { s: 'jaehyun', f: 'neutral', t: "You held on. At the end. Wherever you were." },
       { n: "It wasn't a question. He didn't look at her. He looked at the road below, the lamps." },
       { s: 'jaehyun', f: 'neutral', t: "I didn't. Not to you. I was on the other side of a door. I heard the noise and I got up and by the time I got there the room was full of people holding on to you and you were going anyway." },
@@ -243,6 +245,7 @@
       { n: "He put his hand flat on it. On the stone, the cupped middle, where a few hundred years of feet had worn it smooth. He took his hand off it fast, as if it had bitten him, and looked at his palm, and put it back, slowly, and kept it there." },
       { s: 'jaehyun', f: 'serious', t: "It's warm." },
       // CG: eqx-warm-step — a young man in a running jacket crouched on an old stone shrine staircase in the evening, his palm flat on one unnumbered step between two steps chalked 57 and 58, his sister a few steps above looking down at his hand.
+      { cg: 'eqx-warm-step' },
       { choose: [
         { t: "(Put your hand on it too.)", notes: 3, then: [
           { n: "She crouched and put her hand beside his. The stone was warm. Not sun-warm; the sun hadn't reached this part of the stairs in an hour. Warm like a seat on a train when someone's just got up from it. Warm like somebody had been sitting there, on that one step, between fifty-seven and fifty-eight, a long time, waiting for someone to come up, and had only that second stood and gone." },
@@ -259,6 +262,7 @@
           { n: "He looked at it for a long moment, the little white fraction on the old gray stone, and some of the color came back into his face. He took the chalk back. He underlined it." }
         ] }
       ] },
+      { cg: null },
       { place: 'Naganaki Shrine · The Steps', time: 'Evening', bg: 'naganaki-shrine-night', soft: true },
       { n: "They sat on the bottom step, on the gravel, with their backs to the stairs. Neither of them suggested sitting the other way round. The lamps came on along the road below, and the shrine bell rang once, far up above them, rung by nobody they could see, and Jaehyun didn't look up at it." },
       { s: 'jaehyun', f: 'neutral', t: "I'm adding a step to the procedure." },
