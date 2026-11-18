@@ -297,8 +297,10 @@
       { n: "Hanni was asleep." },
       { n: "Solar saw it through the glass before she'd got to the door: the window table, the two iced coffees sweating their rings onto the wood, one straw in, one in its paper laid at its careful angle, and Hanni with her head down on her folded arms between them, her hair fallen over her face, one hand still curled round her cup as if she'd only meant to rest her eyes for a second between sips and the second had got away from her." },
       // CG: eqx-forty-minutes — a café window table on a rainy afternoon, a girl asleep with her head on her folded arms between two iced coffees, one straw still in its paper, a stamp card under her elbow, rain on the glass.
+      { cg: 'eqx-forty-minutes' },
       { n: "The owner was behind the counter. He saw Solar come in and lifted one finger to his lips, without a word, and reached up and turned the little television on the shelf all the way down, until the baseball was only men running in silence, and went back to drying cups." },
       { n: "He'd done that last September. For a girl he didn't remember now, at a table she didn't remember either. He was doing it again." },
+      { cg: null },
       { choose: [
         { t: "(Sit down quietly. Let her sleep.)", notes: 3, flag: 'eqx-hanni-slept', then: [
           { n: "She sat down without pulling the chair, lifting it instead, and put her bag on the floor, and didn't touch the coffee, and let her sleep. The rain ran down the window beside them. The baseball went on in silence. Hanni breathed slow and deep with her mouth a little open, the way she used to sleep on the couch at home with one leg hanging off the cushions and the television still talking to her, the last way Solar could remember her sleeping like she meant it." }
@@ -590,6 +592,7 @@
       { n: "The strip came out of the slot warm, still damp at the edges, four frames in a column. Hanni flinching. Hanni laughing. Hanni laughing harder." },
       { n: "And the fourth. The one more. Hanni turned toward the screen with her eyes shut, all the way shut, the soft lids and the lashes on her cheeks, exactly the way she'd said, exactly the picture she'd been afraid of since she was fourteen; and beside her, Solar, not looking at the camera at all. Looking at Hanni. The way you'd look at somebody you were counting." },
       // CG: eqx-one-more — a narrow photo-booth strip of four frames held between two girls' fingers in a bright mall corridor, the last frame showing one girl with her eyes shut and the other turned to watch her.
+      { cg: 'eqx-one-more' },
       { s: 'hanni', f: 'sad', t: "...Of course. My eyes. Even here." },
       { s: 'hanni', f: 'neutral', t: "No, it's fine. It's actually fine. It's mine. I've got a picture of me with my eyes shut that I picked. That's completely different." },
       { ifFlag: 'eqx-home-R2', then: [
@@ -597,6 +600,7 @@
       ], else: [
         { n: "She dug a pen out of her bag to write on the back with, a fat green one from the dorm's whiteboard that she'd taken and never put back." }
       ] },
+      { cg: null },
       { s: 'hanni', f: 'neutral', t: "What do I write? You write. No, I'll write, you tell me. Quick, before I get sentimental and write a paragraph." },
       { choose: [
         { t: "Write the date. Just the date.", notes: 2, flag: 'eqx-hanni-strip-date', then: [
@@ -725,8 +729,10 @@
       { s: 'hanni', f: 'sad', t: "Here, nobody's looking. I can laugh how I want. I fell asleep in a café. And I made myself everybody's job so hard I forgot to be anybody. I'm in the corner of every page in that book. I'm just not *on* one." },
       { s: 'hanni', f: 'neutral', t: "That's why I don't want to go back to it, Sol. Not because of the account. Because over there, if I'm not useful, I'm *the short one, always with her*. *The two.* And here I could just be. And I don't know how. I don't know how to be anyone that isn't a list." },
       // CG: eqx-a-page — two girls on a dorm rooftop at night under one blanket, one holding a worn yellow notebook with a cartoon bear on the cover open on her knees to a blank page, the other holding a pencil out to her, the town's lights and a long bridge behind them.
+      { cg: 'eqx-a-page' },
       { n: "She opened the notebook. To the back. To the blank inside of the cover. And held the pencil out." },
       { s: 'hanni', f: 'neutral', t: "You do it. You write mine. You know me better than I do. I'll read it later. Not now. I'll cry on the roof and Mitsuru will hear it through the ceiling." },
+      { cg: null },
       { choose: [
         { t: "(Write: *HANNI. Laughs the real way. Make her.*)", notes: 3, flag: 'eqx-hanni-page-laugh', then: [
           { n: "She wrote it in capitals, the name, and underlined it twice, the way Hanni did every name; and under it, small, *Laughs the real way. Head back, eyes shut. Make her. Don't take a picture.* And then, because there was room, *Gets there first. Let somebody else, sometimes.*" },

@@ -318,9 +318,11 @@
       { n: "The next arrow went into the gold. So did the one after it. So did four of the next five, with that clean flat *tock* that meant the middle of something, close enough together that they had to be pulled out one at a time so as not to split each other, and the visiting captain stopped writing on her clipboard to watch, and one of the kendo boys said *whoa* out loud and was hushed by a parent." },
       { n: "Between every arrow Yukari turned her head. A few degrees. Second row, left side, end seat. She did it so fast and so smoothly that nobody else on the bench seemed to notice; it looked like a stretch of the neck. Solar noticed. Solar was the only one it was for." },
       // CG: eqx-where-i-can-see — an archery range after rain, a girl in white archery dress at full draw on the shooting line, her head turned very slightly toward the camera, a few people on a wet bench behind her out of focus, blue hydrangeas along a fence.
+      { cg: 'eqx-where-i-can-see' },
       { n: "Gekkoukan won by six points. The captain thanked the visiting school in a long formal speech, and the visiting captain thanked them back in a longer one, and while both of them were bowing Yukari walked straight across the wet gravel to the bench in her whites and stood in front of Solar with her bow and said, not quietly enough, *did you see that*." },
       { s: 'yukari', f: 'blushing', t: "Don't answer. I know you saw. You were in the right seat. You were in the exact right seat." },
 
+      { cg: null },
       { place: 'Gekkoukan High · Archery Range', time: 'Evening', bg: 'gekkoukan-archery-range', soft: true },
       { n: "They stayed after to pull the last arrows and take the targets in, because the club did that and because Yukari made a point of always doing it. The visiting school had gone. The light was going yellow and long across the wet range. Yukari pulled an arrow out of the straw and stood with it in her hand, and took her phone out of the sleeve of her whites, and showed Solar the screen." },
       { n: "A text. At seven fifty that morning. *Mom.* *good luck today yuka-chan*" },
@@ -404,7 +406,7 @@
       { n: "Then she ate her breakfast, all of it, very fast, and went to school early, and Solar sat at the table with her chopsticks in her hand and the dorm's ordinary morning going on round her, Junpei and the toast and Koromaru's bowl, and found she'd put her hand flat on the table, the way Mitsuru did, the way you'd keep a dog lying down." }
     ] },
     { after: '6/28', title: '4: eyes front', place: 'Gekkoukan High · Archery Range', time: 'After School', music: 'rain', scene: [
-      { bg: 'gekkoukan-archery-range' },
+      { bg: 'eqx-archery-range-rain' },
       // BG: gekkoukan-archery-range-rain — the school archery range in heavy June rain seen from under the roofed shooting line, the grass between the line and the targets drowned and shining, rain hanging in sheets off the roof edge, one bow rack along the back wall.
       { n: "It had rained for nine days. Not hard, most of the time; the rainy season wasn't hard, it was patient, a gray steady fall that came down in the morning and was still coming down when you went to bed and had got into everything by the second week, the shoe lockers and the tatami and the pages of every textbook, so that the whole of Gekkoukan smelled faintly of wet paper and somebody's umbrella drying in a corner." },
       { n: "The club had given up for the day. The shooting line at the range had a roof over it, a long low wooden one, but the grass between the line and the targets had gone under in the night and was shining now, drowned flat, a field of water with the straw butts standing up out of the far end of it like haystacks in a flood. Nobody was shooting. Nobody but Yukari, in her whites under the pink hoodie, alone under the roof with the rain coming off its edge in a curtain in front of her, nocking an arrow." },
@@ -558,6 +560,7 @@
       { n: "*You do it,* her mother said. *He'd like it better if it was you.*" },
       { n: "Yukari looked at the lighter for a long moment. Then she took it, and crouched, and lit the stalks, and they caught at once in the heat, a small bright crackling fire no bigger than two hands, and the smoke went up straight among all the other smoke, and Yukari stayed crouched there with the lighter in her fist and watched it, and said, very quietly, to the fire, *hi, Dad*." },
       // CG: eqx-obon-fire — a hillside cemetery at Obon in late afternoon heat, a teenage girl in a dark summer dress crouched before a family grave lighting a tiny fire of pale hemp stalks, a woman in a cream dress crouched beside her, a second girl standing a few steps back watching, incense smoke rising straight up from every grave on the terrace.
+      { cg: 'eqx-obon-fire' },
       { choose: [
         { t: "(Stay standing. A step back. Where she can see you.)", notes: 3, then: [
           { n: "She stayed where she was, a step back, standing, with the cloth in her hands. Yukari didn't look round. She didn't need to. Solar watched her shoulders know she was there, and stay down." }
@@ -569,6 +572,7 @@
           { n: "She opened the packet of crackers and laid three on the stone beside the incense, the way her own mothers had laid things on their stones, in other lives, other years. Yukari's mother watched her do it and her face did something soft and surprised. *He liked those,* she said. *How did you know?* Solar didn't. Yukari did. She'd put them in the bag." }
         ] }
       ] },
+      { cg: null },
       { n: "When the fire had gone down to a few red threads in gray ash, Yukari's mother sat back on her heels and fanned herself with the paper fan and talked. She talked the way people talk at graves when the silence gets too big, about the heat, about the train, about the temple's new roof, about a man at her work who was very funny, about nothing, quick and light and a little breathless. And then, still fanning, still light, in the same breath as the roof:" },
       { n: "*Oh, and I might be moving closer. Did I say? Just for a while. A room came up.*" },
       { n: "Yukari went still." },
@@ -709,6 +713,7 @@
       { s: 'yukari', f: 'neutral', t: "In my mom's voice. On the comms. She played it for me because I made her. She cried. I didn't. I'm saving it." },
       { s: 'yukari', f: 'serious', t: "I'm going down there. Not now. When I can. I'd like you to be there. Somewhere I can see you. I know. I know. I'm still asking. I'm working on it." },
       // CG: eqx-yukari-gate — an empty school archery range at dusk in autumn, two girls sitting side by side on the edge of the wooden shooting platform with their feet over the grass, one in white archery dress with a bow across her knees, holding the other's sleeve between two fingers, dry leaves on the gravel, the targets dark against a red sky.
+      { cg: 'eqx-yukari-gate' },
       { choose: [
         { t: "I'll be there. Not because you asked. Because I want to see you open it. Or not open it. Whichever you pick.", notes: 3, then: [
           { s: 'yukari', f: 'surprised', t: "...Whichever I pick." },
@@ -727,6 +732,7 @@
           { s: 'yukari', f: 'sad', t: "Okay. One's enough for right now. I can count to one." }
         ] }
       ] },
+      { cg: null },
       { n: "Then Yukari stood up, all at once, the way she did everything once she'd decided, and pulled Solar up by the sleeve she was still holding, and walked her, not to the gate, but along the platform to the bench behind the line. The second row. The left side. The end seat, by the post." },
       { n: "She sat Solar down on the bench. Then she went and sat down herself, on the shooting line, cross-legged on the cold boards, facing the bench instead of the targets, with her back to the whole range and her bow across her knees, and looked at Solar." },
       { s: 'yukari', f: 'neutral', t: "There. Now I'm the one where you can see me. You've had three moms walk off a bridge. I'm going to sit right here where you can see me, every Monday and Wednesday and Friday, until you get sick of my face." },

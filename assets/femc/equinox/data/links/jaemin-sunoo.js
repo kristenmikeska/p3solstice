@@ -101,11 +101,13 @@
       { s: 'jaemin', f: 'neutral', t: "At home I'm Social Chair. Everyone needs me to be fun. It's my whole job. If I walk into a room and I'm not fun, people ask if somebody died." },
       { s: 'jaemin', f: 'neutral', t: "Here nobody needs me to be anything. Turns out I'm still fun. That's been a relief, honestly. I was worried for a minute it was just the job." },
       // CG: eqx-two-suns — two young men in a karaoke booth lit by a broken disco ball and a huge screen of falling rain, one standing on the couch and one on the table among plates, both with tambourines, singing at each other across the room, both laughing.
+      { cg: 'eqx-two-suns' },
       { s: 'sunoo', f: 'neutral', t: "You know what we worked out? On Monday? We'd never have met. At home. Never. He's in America. I'm in Seoul. Different lives. We'd never have even been in the same country at the same time." },
       { s: 'jaemin', f: 'neutral', t: "We did the math. I made a chart. It's a very sad chart." },
       { s: 'sunoo', f: 'happy', t: "So this is the only place in the whole world where we're friends." },
       { n: "He said it happily. He meant it happily. And Jaemin, beside him, laughed, the big Social Chair laugh, and said *then don't go home, simple*, as a joke, the way you'd say it about a good party, and threw a fry at him, and Sunoo caught it in his mouth, and they both cheered." },
       { n: "Nobody heard it but Solar. *Then don't go home.* She heard it the way you hear your own name said in a crowded room, sharp, over everything." },
+      { cg: null },
       { choose: [
         { t: "You'd find each other. Somehow.", notes: 2, then: [
           { s: 'jaemin', f: 'neutral', t: "That's very optimistic. I respect it. I'm the optimist here, usually. You're stealing my thing." },

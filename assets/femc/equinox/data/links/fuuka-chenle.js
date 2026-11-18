@@ -105,6 +105,7 @@
       { s: 'fuuka', f: 'neutral', t: "I can hear him all the time. A little. Not his thoughts. Just that he's there. Like when someone's in the next room and you can't hear them but you know they haven't left." },
       { s: 'fuuka', f: 'sad', t: "...Sorry. That sounds strange. I've never been able to explain it. Nobody else was ever in the next room." },
       // CG: eqx-callouts — two young people at a desk in a dim cold room full of monitors, all screens showing the same hand-drawn ballpoint map of a small town, a girl with headphones round her neck and a boy in a grey hoodie with his glasses pushed up into his hair both reaching for the same pen.
+      { cg: 'eqx-callouts' },
       { choose: [
         { t: "You were always the only one who could hear, weren't you.", notes: 3, then: [
           { n: "Fuuka didn't answer for a moment. She looked down at her own hands on the desk, the left over the right, and turned her headphones slowly round and round on her neck." },
@@ -121,6 +122,7 @@
           { n: "She sat on the edge of the desk, between the two chairs, careful of the map. The monitors hummed at her back. Fuuka moved her tea so it wouldn't spill. Chenle moved his can of soda so it wouldn't spill. They did it at the same time and looked at each other's hands, and away." }
         ] }
       ] },
+      { cg: null },
       { s: 'chenle', f: 'neutral', t: "You can name one. If you want. A callout. Everybody gets one. Jaemin named the guesthouse. He named it *Home Base*. It's four syllables. I'm keeping it because he'd cry." },
       { choose: [
         { t: "The bridge. Call it *Long*.", notes: 3, flag: 'eqx-fc-map', then: [

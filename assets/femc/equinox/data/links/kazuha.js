@@ -65,7 +65,7 @@
   approach: "On the flat stones behind Naganaki's offering hall a girl in practice clothes is holding one leg up beside her ear as if it weighs nothing, perfectly still in the heat, and the shrine's cat is sitting a meter away watching her with the respect of one professional for another.",
   ranks: [
     { after: '6/29', title: '1: three floors', place: 'Naganaki Shrine · Flat Stones', time: 'After School', music: 'tender', scene: [
-      { bg: 'naganaki-shrine-summer' },
+      { bg: 'eqx-naganaki-flat-stones' },
       // BG: naganaki-flat-stones — the back of a small Shinto shrine in summer, a row of wide flat stepping stones under old camphor trees, dappled shade, a stone lantern furred with moss, cicada-loud.
       { n: "The cicadas at Naganaki had started in earnest that week, all of them at once, the way they did, as if someone had found the switch, and the noise came down out of the camphor trees and sat on the shrine like weather. Behind the offering hall, where the old flat stones ran in a line under the trees and nobody went except the cat, it was ten degrees cooler and smelled of moss and warm stone." },
       { n: "Kazuha was on the third stone. She had one foot planted and the other leg up beside her head, held there by nothing, by the hand resting very lightly on her own ankle, her back straight as a door, her face completely calm. She wasn't sweating. Everything else in Iwatodai was sweating. The cat sat a meter away with its tail round its feet and watched her." },
@@ -91,6 +91,7 @@
       { s: 'kazuha', f: 'neutral', t: "And in Songdo they know a studio floor with a sticker on it where the heating pipe is, so you don't stand there barefoot in February. And they know Yunjin's choreography. Which is not ballet. Which is a crime against ballet. Which I love." },
       { s: 'kazuha', f: 'happy', t: "So every morning I wake up and my left foot thinks it's on the barre and my right foot thinks it's late for school. I come here and I teach them they're both on stone. Then they agree. For a while." },
       // CG: eqx-three-floors — a young woman in practice clothes stretching on a wide flat stone behind a shrine in summer shade, one arm curved overhead in a ballet line, a small cat sitting on the next stone watching her, sunlight coming through camphor leaves.
+      { cg: 'eqx-three-floors' },
       { choose: [
         { t: "Teach mine.", notes: 3, then: [
           { s: 'kazuha', f: 'happy', t: "Yes. Stand up. Stand up, Solar-senpai. Feet together. No. Together. Heels touching." },
@@ -111,6 +112,7 @@
           { s: 'kazuha', f: 'happy', t: "That's a short story. Those are good too." }
         ] }
       ] },
+      { cg: null },
       { n: "When the light had gone gold and slanted and the cicadas had changed key, Kazuha put on a cardigan, even in that heat, and rolled down her sleeves, and sat on her stone with her knees under her chin, and was quiet for long enough that the cat got up, stretched in a way that was a clear parody of her, and came and lay down on the fourth stone in the last of the sun." },
       { s: 'kazuha', f: 'neutral', t: "Can I tell you something I do? You won't laugh. Asahi-kun laughed. Not at home. In my head. I imagine him laughing. He says *no one cares* and then he laughs." },
       { s: 'kazuha', f: 'neutral', t: "At the boarding house, every night, I leave a little rice. On a saucer. In the hall, on the shelf under the hooks where the coats go. For the friend." },
@@ -140,7 +142,7 @@
       { s: 'kazuha', f: 'neutral', t: "My grandmother says a house where the rice is eaten is a house that wants you to stay." },
       { s: 'kazuha', f: 'happy', t: "I think that's true. I feel it there. It wants us. All five of us at the table, all four of us upstairs. I haven't felt wanted by a house since I was small." },
       { n: "She said it lightly. She meant it with her whole body. Solar could see it in her shoulders, which had come down, finally, as if someone had taken off a heavy coat she'd been wearing for years." },
-      { place: 'The Oka Boarding House · Front Hall', time: 'Night', bg: 'eqx-oka-kitchen', music: 'eerie' },
+      { place: 'The Oka Boarding House · Front Hall', time: 'Night', bg: 'eqx-oka-front-hall-night', music: 'eerie' },
       // BG: oka-front-hall-night — the narrow front hall of an old Japanese house at night, a row of wooden coat hooks over a low shelf, one small blue saucer on the shelf, a lamp lit at the far end of the hall, a kitchen door ajar (stand-in: eqx-oka-kitchen).
       { n: "Later, at the boarding house, Kazuha took the blue saucer from the kitchen cupboard and a pinch of rice from the cooker, which Mrs. Oka kept warm all night for anyone, and carried it down the hall in both hands, the way she'd brought her leg down on the stone, like a full cup." },
       { n: "She set it on the shelf under the hooks. The hook where the cap had hung on the first morning was empty. They'd all been careful not to hang anything on it since, Kazuha said, without anyone deciding." },
@@ -159,7 +161,7 @@
       { n: "Solar didn't go and look. She put her own hand on the shelf beside the saucer, just for a second, the way you'd touch a sleeping person's arm to tell them you were there. The wood was warm. Warmer than the hall. As if something had been sitting on it a long time and had only just got up." }
     ] },
     { after: '8/3', title: '2: accepted', place: 'Naganaki Shrine · Flat Stones', time: 'Daytime', music: 'tender', scene: [
-      { bg: 'naganaki-shrine-summer' },
+      { bg: 'eqx-naganaki-flat-stones' },
       // BG: naganaki-flat-stones — the back of a small Shinto shrine in summer, a row of wide flat stepping stones under old camphor trees, dappled shade, a stone lantern furred with moss, cicada-loud.
       { n: "August came down on Iwatodai like a lid. School was out and the town had gone slow and white with it, the shutters half down on the Strip by eleven, the air over the road wobbling, the river low and green and smelling of warm weed, and up at Naganaki the cicadas had stopped sounding like a switch someone had found and started sounding like the heat itself, as if the noise were what the sun did when it hit the camphor leaves." },
       { n: "Kazuha wasn't stretching. That was the first thing. She was standing on the third stone in her practice clothes with her feet together and her arms loose at her sides, perfectly still, looking down at her own feet the way you'd look at two dogs who'd started behaving and you didn't trust it yet. The cat was on the fourth stone, flat on its side, in the only patch of shade that moved." },

@@ -416,6 +416,7 @@
       { s: 'shinjiro', f: 'sad', t: "I'm no good at that question. I never was. Nobody ever asked it and I never thought there'd be a winter to ask it about. You're good at it. You want things for people all the time. Just do one for me." },
       { n: "The pen lay on the paper between them. The gas ring ticked. Outside, the rain had picked up again and was running down the window in long bent lines, and the lamp over the counter made a warm circle with the two of them inside it and the sheet in the middle, white, empty, waiting, like a plate set for somebody who hadn't come yet." },
       // CG: eqx-by-winter — a dorm kitchen at evening in the rain, a tall young man in a long coat leaning on a counter, a blank form and a pen lying between him and a girl under a single warm lamp, an empty omelet pan on the stove behind them.
+      { cg: 'eqx-by-winter' },
       { choose: [
         { t: "(Write it for him. *Be here next summer.*)", notes: 3, tally: { cakes: 1, 'asks.shinjiro': 'yes' }, then: [
           { n: "She picked up the pen and wrote it, in the neat print she used for forms, so the therapist could read it. *Be here next summer.* She turned the sheet round so it faced him." },
@@ -440,6 +441,7 @@
           { s: 'shinjiro', f: 'neutral', t: "Don't look at it. I'm not ready for anybody to have looked at it. Including me." }
         ] }
       ] },
+      { cg: null },
       { n: "She stayed till Junpei came in, loudly, wanting dinner, and Shinjiro got up and started making it without a word, left-handed, and she set the table for him, all the way round, nineteen places, and he watched her do it and said nothing, and when she put the last plate down at the chair by the door, his chair, he reached over and moved it one place in, away from the hall, toward hers." },
       { choose: [
         { t: "(Stop him by the sink. Kiss him, quickly, before Junpei turns round.)", notes: 3, flag: 'eqx-shinji-sink-kiss', then: [
@@ -518,6 +520,7 @@
       { n: "He laughed. It was a good laugh, a warm one, the laugh of a man who'd been fed. Shinjiro didn't laugh. He'd gone still beside her, the cart handle in his left hand, the way he'd gone still in the kitchen on the day of the discharge with a rice cake between two fingers." },
       { s: 'kuroda', t: "I've been every night since. Wouldn't miss it. She keeps a cup for me. You know the way they do, for a guest. Upside down by the plate, so the dust won't get in." },
       // CG: eqx-tea-aisle — a brightly lit Japanese supermarket aisle at night in the rain, a small old man in a wrongly buttoned cardigan smiling with a single box of tea in his basket, a tall young man in a long coat gone very still behind a cart with a rice sack in it.
+      { cg: 'eqx-tea-aisle' },
       { choose: [
         { t: "Kuroda-san. Eat at home tonight.", notes: 3, flag: 'eqx-shinji-kuroda-warned', then: [
           { s: 'kuroda', t: "Home? Ha. It's not a home, love, it's a room. A room with a kettle in it and a picture of my wife. She doesn't cook." },
@@ -536,6 +539,7 @@
           { s: 'shinjiro', f: 'neutral', t: "Nothing. Mind the step out. It's wet." }
         ] }
       ] },
+      { cg: null },
       { n: "When he'd gone Shinjiro stood in the aisle for a long moment with the cart. Then he took a second box of the same tea off the shelf, the same brand, and looked at it, and put it back, very precisely, so the label faced front like the others." },
       { s: 'shinjiro', f: 'neutral', t: "...He wouldn't take the bed. In April. Sat in a corridor six hours sooner than lie down by that window. Smartest man on the ward." },
       { s: 'shinjiro', f: 'sad', t: "And now he's walking to her house every night in the rain. Because she asked nice." },
@@ -738,6 +742,7 @@
       { s: 'shinjiro', f: 'serious', t: "Every night. In here. It works. Like it never happened." },
       { s: 'shinjiro', f: 'neutral', t: "...And then one o'clock comes and it goes back. Like somebody lending you something and taking it back at the door." },
       // CG: eqx-steady-hand — a rooftop garden in the red hour, everything lit blood red and black, a tomato plant staked with dish-towel strips, a tall young man sitting on a thin futon holding a full watering can perfectly level at arm's length with his right hand, staring at it, a girl beside him watching his face.
+      { cg: 'eqx-steady-hand' },
       { choose: [
         { t: "That's a good thing. Isn't it?", notes: 1, then: [
           { s: 'shinjiro', f: 'neutral', t: "That's what it wants me to think." },
@@ -753,6 +758,7 @@
           { s: 'shinjiro', f: 'serious', t: "...Couldn't eat it. Threw it off the roof. Something about it. Like eating at somebody's house you don't know." }
         ] }
       ] },
+      { cg: null },
       { n: "They sat. Down on the river, a long way off, where the river bent round behind the old houses, there was a light. Small and low and yellow, by the water, where nothing should have been lit, because nothing was lit in the red, nothing, not a streetlamp, not a phone, not a match. It sat there at the bend like a lamp left on in a window for somebody coming home late." },
       { n: "She looked at it for a long time. It could have been the moon on the water. The moon was the wrong color for that. She didn't say anything, and he didn't, and she knew he'd seen it, because his right hand, the lent one, had closed on the edge of the futon and was holding on." },
       { s: 'shinjiro', f: 'neutral', t: "...Every night. Same place. Don't look at it too long." },
@@ -837,6 +843,7 @@
       { n: "It came up off the burner an inch, and tipped, and he caught the tip with his wrist, his whole forearm in it, and held it level, and lifted it another inch, and another, until it was clear of the stove and hanging in the air in front of him at the height of his belt, full, with the mortar sitting on the rice in it like a stone in a nest." },
       { n: "His arm began to shake at once. Not the fine tremor. The big one, from the shoulder, the whole limb going like a branch in wind." },
       // CG: eqx-hold-a-pan — a dorm kitchen at night, a tall young man in an apron holding a heavy black frying pan full of rice with a stone mortar on top level at his waist with his right hand, his whole arm shaking, jaw set, a girl beside him counting on her fingers, a creased hospital form weighted flat on the counter.
+      { cg: 'eqx-hold-a-pan' },
       { choose: [
         { t: "(Count out loud. Slowly. Don't cheat.)", notes: 3, then: [
           { n: "She counted. *One.* Out loud, and not fast, and not slow either, the honest speed, the speed the therapist used. *Two.* The pan dipped and came back. *Three. Four.* Sweat had come out on his temple and was running down his jaw and he didn't wipe it. *Five.* His lips had gone white. *Six. Seven.* The rice shifted and the mortar slid an inch toward the rim and he tilted his wrist without looking and it slid back. *Eight.* His breath was coming through his teeth. *Nine.*" },
@@ -850,6 +857,7 @@
           { s: 'shinjiro', f: 'neutral', t: "...Leave it there next time anyway." }
         ] }
       ] },
+      { cg: null },
       { n: "For a long moment neither of them said anything. The thin cicadas went on outside, sharpening their knives. Somewhere upstairs Junpei was laughing at something on the television. Shinjiro straightened up, slowly, and looked at his right hand, which was shaking so hard now he couldn't have held a pencil, and turned it over, and looked at the palm, where the handle had pressed a long red line." },
       { s: 'shinjiro', f: 'neutral', t: "...Done." },
       { s: 'shinjiro', f: 'neutral', t: "That's the first time I ever did a thing I said I'd do by a date. Ever. In my life." },
@@ -925,7 +933,7 @@
       ] },
       { choose: [
         { t: "(Go up with him. Not to your room.)", notes: 3, flag: 'eqx-shinji-stayed-night', then: [
-          { place: 'Iwatodai Dorm · Shinjiro’s Room', time: 'Late Night', bg: 'green-bedroom', soft: true },
+          { place: 'Iwatodai Dorm · Shinjiro’s Room', time: 'Late Night', bg: 'eqx-shinjiro-room', soft: true },
           // BG: eqx-shinjiro-room — a sparse dorm bedroom at night, a futon on the floor, a long coat on a hook, a cast-iron pan on the desk instead of books, a jar of seed packets on the windowsill, streetlight through the blind.
           { n: "His room was the barest room in the dorm. She'd never been in it. A futon on the floor, made, square, the corners tight as a hospital bed. His coat on the hook. A desk with no books on it, only a jar of seed packets from the hundred-yen shop, a sharpened pencil, and, folded small on its own in the middle of the desk, a paper napkin with a grease stain on it from a rice ball, kept." },
           { n: "He stood just inside the door with his back against it, the way he'd stood with his back to the tank on the roof, facing the one door, except that he was the door now, and she was on the inside." },

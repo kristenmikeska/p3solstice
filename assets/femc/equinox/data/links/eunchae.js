@@ -86,11 +86,13 @@
       { s: 'eunchae', f: 'neutral', t: "I don't know which is which anymore. Not in my head. In my head they're all just mine. So I check the pictures. The pictures know. That's the snow one. That's the Hanlim one. That's Songdo." },
       { s: 'eunchae', f: 'neutral', t: "So now I take pictures of everything. Everything, so I'll always know which life a thing happened in. Here's easy. Here's the one with the red." },
       // CG: eqx-camera-roll — a phone screen held in two hands on a station's stone steps, a grid of photos from three different winters shuffled together (a snowy college quad, a Korean school hallway with a camera on a tripod, a dance studio with a cracked mirror and an orange heater), a melon soda can sweating on the step beside it.
+      { cg: 'eqx-camera-roll' },
       { n: "She took the phone back and kept scrolling, slower now, and stopped on one, and turned the screen to Solar." },
       { n: "A hallway. A university hallway, old radiators and a corkboard of flyers and a window full of snow, and in the middle distance, small and out of focus, the back of a girl leaning against a doorframe with her head tipped back, mouth open. Singing. You couldn't hear it. You could see it." },
       { s: 'eunchae', f: 'neutral', t: "That's you. That's you in December. On the tour. Everybody else walked on and I stopped and took that and the guide had to come back for me." },
       { s: 'eunchae', f: 'neutral', t: "I didn't know you then. You were just a girl singing in a hallway. I stood there till you stopped. I didn't even go to the next building. I just went home and told my mom I'd decided." },
       { s: 'solar', f: 'neutral', t: "Decided what?" },
+      { cg: null },
       { s: 'eunchae', f: 'flustered', t: "...That I'd go there. To that school. For the hallway. That's a terrible reason. Don't tell anyone." },
       { choose: [
         { t: "It's not a terrible reason.", notes: 3, then: [

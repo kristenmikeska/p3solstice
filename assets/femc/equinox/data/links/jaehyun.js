@@ -299,7 +299,7 @@
       { n: "She stopped. She stood on the landing in the dark with her hand on the banister and the number in her mouth, and the house quiet below her and above her, and she didn't finish. She didn't look back down to check. She went on up the last flight to her room without counting at all, fast, the way you'd walk past a window you didn't want to see into, and shut her door, and stood with her back against it until the red came." }
     ] },
     { after: '6/14', title: '3: pace', place: 'Naganaki Shrine · The Steps', time: 'After School', music: 'tender', scene: [
-      { bg: 'naganaki-shrine-summer' },
+      { bg: 'eqx-shrine-steps-rain' },
       // BG: naganaki-shrine-steps-rain — the long stone stairs up to Naganaki Shrine in a summer drizzle, wet and dark, moss in the joins, the trees closed over them like a tunnel, the torii small at the top.
       { n: "It was raining the thin, warm, endless rain of the rainy season, the kind that didn't so much fall as hang in the air and wait for you to walk into it, and the shrine steps were dark with it from top to bottom, every stone slick and shining, moss coming up green and fat in the joins. The chalk was gone. Of course it was gone. The rain had taken every little white number weeks ago." },
       { n: "Jaehyun was running them anyway. Up, at the even pace that didn't change, turn at the torii, down. He wore a running jacket with the hood down so the rain went straight into his hair, and he didn't seem to notice. He didn't seem to be counting either, and that was new; his lips weren't moving." },
@@ -369,6 +369,7 @@
       ] },
       { s: 'jaehyun', f: 'sad', t: "So tell me I don't have to put it back on. That's it. That's all I want. Tell me I can just stay somewhere nobody's waiting to hear how I did. If you say it, I'll throw it in the sea off the pier. I'll do it tonight. I'll take Akihiko as a witness." },
       // CG: eqx-pace — the bottom of long wet stone shrine stairs in a summer drizzle; a young man in a soaked running jacket holding an umbrella over a girl beside him, a dead black running watch lying face up on his open palm between them.
+      { cg: 'eqx-pace' },
       { n: "The rain hung. The bell rope knocked. She sat beside him on the wet stone with his arm holding the umbrella over both of them and the watch on his palm, its blank gray face full of the sky, and her heart had gone very quiet, the way it went quiet in the red, as if it were listening for something on the other side of a door." },
       { choose: [
         { t: "Whether you put it back on is yours. Whether you stay is yours. Run because you want to.", notes: 2, tally: { choose: 1, 'asks.jaehyun': 'choose' }, then: [
@@ -393,6 +394,7 @@
           { n: "He ran the stairs. Up, turn, down. She sat at the bottom with the umbrella and watched him do it twice, three times, at the pace that didn't change, and the third time, at the top, under the torii, he stopped, and stood there in the rain for a long time with his back to her, and she could see his lips moving. Counting." }
         ] }
       ] },
+      { cg: null },
       { place: 'Iwatodai Dorm · Front Gate', time: 'Evening', bg: 'iwotodaidorm-outside', soft: true },
       { n: "He walked her home. He always did. The rain had thinned to almost nothing by the time they reached the dorm, a fine wet dust in the light of the gate lamp, and he stopped where he always stopped, under the lamp, where she'd be able to see him from her window." },
       { ifEvent: 'eqx-hunted', then: [
@@ -610,11 +612,13 @@
       { s: 'jaesang-runners', f: 'neutral', t: "Your last run. Seven forty-one in the morning. Four point two miles. The loop at the reservoir. Seven minutes eleven a mile. Your heart rate went up on the hill on the west side the way it always does." },
       { s: 'jaesang-runners', f: 'neutral', t: "I know because I looked at it every morning. At seven fifteen. Before I called. Every morning after you didn't come home. It was the last thing I had of you that moved." },
       // CG: eqx-no-splits — the foot of old stone shrine stairs in late-summer evening light, a young man in a soaked T-shirt standing three steps up with one hand on the rail, a man in rolled shirtsleeves at the bottom with his hands in his pockets looking up at him, a girl a half step off the father's shoulder; bars of gold light across the steps.
+      { cg: 'eqx-no-splits' },
       { n: "Nobody said anything." },
       { n: "Jaehyun stood on the third step. Solar watched it go into him, all of it, the seven fifteens, the phone ringing through his bedroom wall, the alarm he'd set for seven sixteen every morning in this town so he'd know it was over; the man in the box with the glass on the front, writing down a number; the number, every morning for five months, being looked at by somebody who had nothing else of him to look at. She watched him understand that the question had never been the question. That the splits were the only language either of them had." },
       { n: "His face didn't do anything. He'd learned that from the man in front of him. It didn't do anything for a long time, and then his chin went, very slightly, and he looked away up the steps, fast, at the torii, and wiped his face with the back of his wrist, the bare one or the dead one, as if it were sweat." },
       { s: 'jaehyun', f: 'neutral', t: "...You never said. You never once said you looked." },
       { s: 'jaesang-runners', f: 'neutral', t: "No. I didn't think it needed saying. I thought it was obvious." },
+      { cg: null },
       { ifEvent: 'eqx-equinox', then: [
         { s: 'jaesang-runners', f: 'neutral', t: "...Your mother always said it wasn't." }
       ], else: [
@@ -687,7 +691,7 @@
       { n: "He went. He walked, at the uneven pace he'd taught himself in July, a little fast and then a little slow. At the corner he stopped, and stood, and Solar from the step saw him take his phone out of his pocket and look at it a long moment, the screen lighting his face, and put it away again without calling anyone, and go on." }
     ] },
     { after: '10/4', title: '6: a hundred and thirteen', place: 'Naganaki Shrine · The Steps', time: 'After School', music: 'tender', scene: [
-      { bg: 'naganaki-shrine-autumn' },
+      { bg: 'eqx-shrine-steps-autumn' },
       // BG: naganaki-shrine-steps-autumn — the long stone stairs up to Naganaki Shrine in October, red and yellow leaves drifted in the cupped middles of the treads, the trees half bare overhead, a cold white sky, the red torii small at the top.
       { n: "The leaves had come down. A week of wind off the sea had stripped the maples over the shrine steps by half, and what was left was red, and what had fallen lay in the cupped middles of the treads all the way up, red and yellow and brown, so that the staircase looked like something you weren't supposed to walk on, a long rug laid down for somebody important who hadn't arrived. The air smelled of wet leaves and cold stone and, faintly, from somewhere down the hill, woodsmoke." },
       { n: "Jaehyun was at the bottom, stretching. He'd been stretching, she thought, for a long time. He had one foot up on the second step and his forehead nearly on his knee, in his running jacket zipped to the chin, and he didn't look up when she came, and when he changed legs he did it slowly, like a man putting off a phone call." },
@@ -730,6 +734,7 @@
       { n: "She crouched beside him. It was warm. Not sun-warm; there'd been no sun all day, only the white sky. Warm the way a chair is warm when somebody's just got up out of it. And there was something on it. In the cupped middle, under the leaves, when Jaehyun moved his hand: a fine pale dust, finer than talc, lying very evenly, the shape of somebody who had sat there a long time." },
       { n: "And caught in the dust, at the edge of the step, where it would have hung down if someone had sat there with a cardigan round her shoulders, a thread. Wool. Long. Soft. Cream." },
       // CG: eqx-a-hundred-and-thirteen — an old stone shrine staircase in October, red leaves in the worn treads; a young man crouched on one unnumbered step with his palm lifted off a dusting of pale flour, a long cream wool thread held up between his fingers, his sister crouched beside him looking not at the thread but at his face.
+      { cg: 'eqx-a-hundred-and-thirteen' },
       { n: "Jaehyun picked it up. He held it up between his finger and his thumb, against the white sky, and it moved a little in the wind off the sea." },
       { s: 'jaehyun', f: 'neutral', t: "...That's Mom's." },
       { s: 'jaehyun', f: 'neutral', t: "The cream cardigan. The one with the— she had it on, on the bridge. She had it round her shoulders. She'd been cold at the park. Dad gave her his jacket and she gave it back and put on the cardigan instead because she said his jacket smelled of airports." },
@@ -738,6 +743,7 @@
         { n: "He looked at the thread in his fingers, and at the warm step, and at the pale dust in the cup of it, and she saw him put it together, all of it, slowly, the way he read a defense, and get to the end of it, and not be able to go back to the beginning." },
         { s: 'jaehyun', f: 'serious', t: "...She sat here. It sat here. In her. On my step. Waiting for me to come up." }
       ], else: [
+      { cg: null },
         { n: "His face did something Solar had never seen it do. It hoped." },
         { s: 'jaehyun', f: 'neutral', t: "She was here. She came this way. She was— Solar, she was *here*, she sat here, it's warm, she— she came to watch me run. She always said she would. She always said she'd come and watch one day without telling me and I'd never know." },
         { ifFlag: 'eqx-saw-face', then: [

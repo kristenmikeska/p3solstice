@@ -275,7 +275,7 @@
       { n: "She lay in the dark and smelled the harbor on her own skin, two harbors, the salt and diesel of this one and, under it, faint and cold and fading as she breathed it, the frost of the other one. By morning it was gone. She checked. She checked twice." }
     ] },
     { after: '6/7', title: '3: two tables', place: 'Port Island · Harbor', time: 'After School', music: 'tender', scene: [
-      { bg: 'harbor' },
+      { bg: 'eqx-harbor-high-tide-summer' },
       // BG: port-island-harbor-high-tide-summer — the Port Island seawall in early summer at high water: gray-green sea right up to the concrete, wet bollards, gulls on the rail, a low sky, cranes on the far side.
       { n: "The tide was in. For the first time since April Solar came down to the harbor and there was no mud at all, nothing to hang your legs over, just the sea right up against the seawall, gray-green and thick and heaving very slightly, as if something under it were breathing in its sleep. The gulls had moved up onto the rail. They watched her come along the wall with the flat, unimpressed faces of people waiting for a bus." },
       { n: "Yunjin was at her place. Two cans of the bad coffee beside her on the concrete, one opened, one not. But she wasn't looking at the water. She was looking at her lap, where she had two pieces of paper spread out side by side and held down against the wind with a can on each, and she was writing on the back of her own left hand with a pen." },
@@ -340,6 +340,7 @@
       { s: 'yunjin', f: 'neutral', t: "So I'm asking you. Not it. You. Because you're the only one who's been to both. You know what it's like here, and you know what it's like there, and you're not going to lie to me, because you never have, not even when I wanted you to." },
       { s: 'yunjin', f: 'serious', t: "Tell me I can stay. Tell me here's still better. Even with one. Even with whatever it is. Tell me it's still better than there, and I'll believe you, and I'll turn my light off, and I'll stop doing maths on my hand." },
       // CG: eqx-two-tables — a seawall at high water; two tide tables side by side on the concrete, one printed, one hand-copied in pencil, each weighed down by a coffee can; a girl's hand palm-down on the handwritten one, two times inked on the back of it.
+      { cg: 'eqx-two-tables' },
       { n: "She'd held her left hand out, palm up, as she said it, between them, on the concrete, the two times on the back of it turned down and hidden. She didn't seem to know she'd done it. It was the shape her hand made in the night, Solar thought. Open. Waiting for something to be put in it, or taken out." },
       { choose: [
         { t: "Stay, Jin. Here's better. Turn your light off.", notes: 3, tally: { cakes: 1, 'asks.yunjin': 'yes' }, then: [
@@ -362,6 +363,7 @@
           { n: "She didn't go anywhere. She sat there with her arms folded and her shoulders up round her ears, and after a minute she leaned sideways, hard, against Solar's shoulder, and stayed, and didn't say anything else, and the light was going." }
         ] }
       ] },
+      { cg: null },
       { n: "The sun went down behind the cranes on the far side, and the water went from green to gray to the color of a knife. The gulls lifted off the rail, all at once, the way they did, for no reason anybody had ever discovered, and wheeled out over the harbor and came back and settled again, a little further along." },
       { ifEvent: 'eqx-hunted', then: [
         { s: 'yunjin', f: 'neutral', t: "Come on. Twos. I'm walking the girls home after. They won't leave that house. Mitsuru boxed their names on the whiteboard like they're on a watch list. They are on a watch list. My watch list." }
@@ -456,6 +458,7 @@
       { s: 'yunjin', f: 'sad', t: "We were wearing the same clothes. Like a group. And I looked at you and said a word I don't know. I woke up saying it. Wifey. What is that. Where did I get that. I've never called anybody that in my life, and I said it in my sleep like I'd been saying it for years." },
       { n: "She said it fast, the way you'd say something you'd been holding in your mouth too long. Her arm was still a little out to the left. She hadn't noticed. Below them on the steps nobody was counting anymore, and Kazuha was looking up at the two of them with a very still face." },
       // CG: eqx-left-side — a girl in a yellow puffer dancing on top of a harbor seawall under a heavy gray sky, mid-turn, her left arm held out, palm up, to the empty air beside her; four girls sitting on the slipway steps below, looking up.
+      { cg: 'eqx-left-side' },
       { choose: [
         { t: "(Step up onto the wall. Stand on her left. Take her hand.)", notes: 3, flag: 'eqx-yunjin-left', then: [
           { n: "She stood up on the wall. On Yunjin's left. She didn't think about it; her feet went there, the way they'd go to the top stair in the dark. She put her hand in Yunjin's open one, and Yunjin's fingers closed on it at once, exactly, as if her hand had been shaped for that grip and had been waiting for it." },
@@ -474,6 +477,7 @@
           { n: "She sat back down on the wall, hard, and picked up her can, and didn't look at her left side again for the rest of the afternoon. Solar watched her not look. It took effort. You could see it in her neck." }
         ] }
       ] },
+      { cg: null },
       { ifEvent: 'eqx-tanabata', then: [
         { s: 'yunjin', f: 'neutral', t: "Did you see the strips? At the shrine. After Tanabata. Every one of them, on the back. *Stay.* In that writing. The heavy one." },
         { s: 'yunjin', f: 'neutral', t: "I didn't write a wish on mine. I wrote a time. The tide at home, the morning after. Twelve-forty. I wanted to see if it'd still be the time I wrote when I came back." },
@@ -612,7 +616,7 @@
       ], contact: 'yunjin 🦋' }
     ] },
     { after: '9/29', title: '6: where nobody dies', place: 'Port Island · Harbor', time: 'After School', music: 'tender', scene: [
-      { bg: 'harbor' },
+      { bg: 'eqx-harbor-autumn-rain' },
       // BG: port-island-harbor-autumn-rain — the Port Island seawall in a cold late-September rain, the tide out, the mud gray and pocked with rain, boats on their keels, gulls hunched on the rail, the far cranes lost in cloud.
       { n: "It was raining at the harbor, the first cold rain of the autumn, thin and slanted and steady, coming in off the bay in long gray sheets that you could watch cross the mud before they reached you. The tide was out. The rain pocked the mud all over in a fine shivering grain, like the skin on something cold, and the boats lay over on their keels with the water running off their sides, and the gulls had gone, all of them, somewhere Solar couldn't see." },
       { n: "Yunjin was on the seawall. Same place. No umbrella. Her hood was up and the puffer was dark with wet across the shoulders, and she had two cans beside her on the concrete, one opened and one not, the rain ticking off them, and she wasn't drinking either." },

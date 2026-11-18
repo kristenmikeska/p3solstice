@@ -364,6 +364,7 @@
       { s: 'haechan', f: 'neutral', t: "And then at the end of the hour—" },
       { n: "On the tape, in the rain-shaped silence, something went off like a crowd. One sound. One enormous soft sound, all at once, a whole hour of rain landing on the whole town in the same instant, so that it sounded like nothing so much as applause." },
       // CG: eqx-rain-hangs — a dorm window in the red hour, rain hanging motionless in the air outside all the way down to a dark yard, a boy and a girl in silhouette at the glass, his hand flat on the pane.
+      { cg: 'eqx-rain-hangs' },
       { choose: [
         { t: "That's beautiful.", notes: 2, then: [
           { s: 'haechan', f: 'slight-surprise', t: "...Yeah? I thought so too. And then I thought, that's a weird thing to think about something that's wrong." },
@@ -376,6 +377,7 @@
           { n: "She didn't take the headphone off. She put her own hand over his where it held it to her ear, and he went still, and let the tape run on to the end, both their hands on one side of her head, and when it stopped neither of them moved for a while." }
         ] }
       ] },
+      { cg: null },
       { n: "The loop was sixteen bars now. He'd built it out from the eight she'd heard on the roof in April. The hum gone warm and round like a cello, the dryer kept in as the kick, the rain's applause at the turn into the second half, and then the second half itself, which was new, and which went somewhere the first half hadn't dared to." },
       { ifFlag: 'eqx-hc-gap-sang', then: [
         { n: "And in the middle of the fourth bar, the gap, which wasn't a gap anymore. It was four notes, under somebody's breath, on a roof in April, so quiet she'd forgotten she'd done it. Her. He'd kept them. He'd built the whole second half out of them, the four notes turned upside down and slowed and laid under everything like a floor." },
@@ -588,6 +590,7 @@
       { n: "That was all. That was all that came out. His hand had closed on the staff paper so hard she heard it crumple. He was shaking. In the red, in the heat, a boy who'd climbed down a well in the dark with no light to find her, lying on a futon on a roof, shaking with how badly he wanted to say four words and how badly he didn't." },
       { s: 'haechan', f: 'sad', t: "Tell me what to do with it. Please. That's not— I'm not asking you to *stay*. I'm asking you what to do. With this. I can't carry it any more on my own. Tell me what to do and I'll do it." },
       // CG: eqx-the-favor — a dorm roof in the blood-red hour, fans frozen mid-turn and a thread of smoke standing still over a saucer; a boy on a futon turned toward a girl on the next one, a crumpled strip of staff paper in his fist, his mouth just open on a word he isn't saying.
+      { cg: 'eqx-the-favor' },
       { choose: [
         { t: "Then ask me. Go on. I'd say yes.", notes: 3, tally: { cakes: 1, 'asks.haechan': 'yes' }, then: [
           { n: "She said it softly, across the hand's width, the way you'd say it to somebody standing on a ledge. It came out warm. It came out exactly right. She watched it reach him." },
@@ -615,6 +618,7 @@
           { n: "It wasn't easy. She could see it not be easy. He folded the strip of staff paper into a smaller square, and a smaller one, until it wouldn't fold any more, and put it under his pillow, and lay looking at the sky with his hands on his chest like a man laid out, and didn't reach across the gap at all." }
         ] }
       ] },
+      { cg: null },
       { n: "On the far side of the roof, Akihiko had clicked his stopwatch. Nobody else moved. Junpei slept with his cap over his face. Ken slept with his fist in Koromaru's ruff. Hanni hadn't taken her eyes off the stairwell door. And in the corner, under the frozen coil smoke, the boy on the next futon lay very still with his head turned toward her." },
       { ifCount: { of: ['eqx-hc-roof-kiss', 'eqx-hc-stayed-night'], min: 1 }, then: [
         { n: "She came across the gap. It wasn't a decision any more than breathing in the heat was a decision; she was on her futon and then she was on his, half on him, her knee between his and her hair coming down over both their faces like a curtain, and he made the small sound against her mouth that she'd been thinking about since April at the worst possible moments, and the red lay over them like a sheet nobody had to pull up." },
@@ -722,7 +726,7 @@
       { s: 'haechan', f: 'neutral', t: "It's finished. The loop. The track. It's done. It's done except for one thing." },
       { s: 'haechan', f: 'serious', t: "I'm not asking. There's a microphone. That's all I'm saying. There's a microphone in the laundry room and it's set up and it's pointing at a place where a person might stand. Make of that what you like." },
 
-      { place: 'Iwatodai Dorm · Laundry Room', time: 'Night', bg: 'iwatodaidorm-laundryroom-night', soft: true },
+      { place: 'Iwatodai Dorm · Laundry Room', time: 'Night', bg: 'eqx-laundry-booth', soft: true },
       // BG: eqx-laundry-booth — the dorm laundry room turned into a makeshift recording booth at night: blankets and futon quilts hung over the machines and pinned to the walls, a single microphone on a stand in the middle, a small silver recorder on the cold dryer, one bare bulb.
       { n: "He'd built a booth. Out of the dorm's whole stock of spare blankets, by the look of it, and two futon quilts that Mitsuru would one day want to know about, hung over the machines and pinned along the walls with laundry pegs, so that the room had gone soft and close and quiet in a way she'd never heard it be. Every sound died a foot from where it was made. Her own breathing sounded like someone else's, very near." },
       { n: "In the middle, on a stand he must have taken from the command room's old karaoke box, a microphone. A cable ran from it to the little silver recorder on the lid of the cold dryer, where it always sat, red light off, waiting. On the dryer beside it, the sampler from 1990, with its lights going green and amber in the dark like a city seen from the air." },
@@ -779,8 +783,10 @@
       { n: "*Stay.*" },
       { n: "Just the one word. Just once. Then the room tone again, and his breathing, and the click of him stopping the tape." },
       // CG: eqx-take-one — a laundry room hung with blankets in the blood-red hour, a microphone on a stand in the middle; a girl in headphones and a boy at the dryer sharing one headphone cord, both of them frozen, staring at a small silver recorder whose red light is still on.
+      { cg: 'eqx-take-one' },
       { n: "She hadn't said it. She knew she hadn't said it. She'd been standing on the X a meter back from the stand with her mouth shut, listening to him breathe; she'd have known. Her body knew before she did. Her hands had gone cold in the red heat, all at once, to the wrist, and the back of her neck was cold, and the headphones felt very heavy." },
       { n: "Haechan's face had gone white under the red. He wasn't looking at her. He was looking at the microphone, at the place a foot in front of it, at the air, where nobody was standing." },
+      { cg: null },
       { ifChoice: { 'asks.haechan': 'yes' }, then: [
         { s: 'haechan', f: 'serious', t: "...That's what you sounded like. On the roof. When you said okay." },
         { s: 'haechan', f: 'serious', t: "That's exactly what you sounded like." },
@@ -946,8 +952,10 @@
       { s: 'haechan', f: 'neutral', t: "Yeah. That's mine. That's my floor. I'm going to have to go down there one of these nights and sit in a room that sounds like this and not say anything for an hour." },
       { s: 'haechan', f: 'smirk', t: "Good thing I've had practice." },
       // CG: eqx-whose-voice — a dorm laundry room at night in October, a boy and a girl sitting on the concrete floor against a running dryer, his face turned toward the chained back door with its small black window, her hand flat on his chest as if holding something in.
+      { cg: 'eqx-whose-voice' },
       { s: 'haechan', f: 'serious', t: "So I need a— I need a rule. Like your brother has. Three knocks and a gate. I need something I can hold on to down there. Something that's you and can't be it." },
       { s: 'haechan', f: 'neutral', t: "Because it's going to use your voice. I know it is. And I need to know, when I'm sitting in that room with my hands over my ears, how I'll know." },
+      { cg: null },
       { choose: [
         { t: "Then I'll never say it to you. That word. Not once, not ever. If you hear it in my voice, it isn't me.", notes: 3, flag: 'eqx-hc-never-say', then: [
           { n: "He looked at her for a long moment. Then something in his face came loose, all at once, the way a knot comes loose when you finally find the right end of it." },

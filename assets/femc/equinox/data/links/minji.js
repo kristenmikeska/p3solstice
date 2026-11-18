@@ -481,7 +481,7 @@
         ] }
       ] },
 
-      { place: 'Kirijo Guesthouse · Minji’s Room', time: 'Evening', bg: 'kirijo-guesthouse-night', music: 'night', soft: true },
+      { place: 'Kirijo Guesthouse · Minji’s Room', time: 'Evening', bg: 'eqx-guesthouse-minji-room', music: 'night', soft: true },
       // BG: kirijo-guesthouse-minji-room — a small plain tatami room in a company guesthouse at night, a futon on the floor, a camera on a mini tripod on the windowsill aimed at the street, film reels and memory cards in a shoebox, a strip of fairy lights.
       { n: "Her room at the guesthouse was the smallest one, at the end of the second floor, over the kitchen, so it smelled faintly of rice all evening. Six mats. A futon. A low table with three hard drives on it in a stack with tape labels in her small capitals, *APR*, *MAY*, *JUN*. A shoebox of memory cards. A strip of cheap fairy lights she'd bought at the hundred-yen shop and tacked round the window frame." },
       { n: "And on the windowsill, the camera. The old one, Jaehyun's, *PROPERTY OF JAEHYUN LEE. PLEASE ASK. (MINJI.)*, on its rubber tripod, pointed down at the street the way it had been pointed every night since the sixth of April, waiting for twelve." },
@@ -689,11 +689,13 @@
       ] },
       { s: 'minji', f: 'serious', t: "So I put it in my bag. Lens cap on. And I watched the moon come up out of the sea with my own eyes, and it was so beautiful I cried a bit, and I didn't take it out again. Not for the walk. Not for the bridge." },
       { s: 'minji', f: 'sad', t: "Fourteen thousand two hundred and six frames of the night you went, and I've got nothing of the night they did. Not one. The one night of my whole life I didn't roll." },
+      { cg: 'eqx-lens-cap' },
       { n: "The wind came off the water and took her hair across her face and she didn't move it." },
       { s: 'minji', f: 'serious', t: "I know it's not true. I know a camera doesn't. I know. I'm not stupid. I know it was something on the bridge and not the lens cap." },
       { s: 'minji', f: 'sad', t: "But I've rolled every night since April, Sol. Every night. On the sill, on the roof, on the bridge. And nobody I was filming got taken. Not once. And the night I stopped." },
       { s: 'minji', f: 'sad', t: "...That's what it is. The camera. It's not to catch the frame where you go. It's my hands. It's how I hold on to things without having to touch them. As long as it's rolling, I've got you, I've got all of you, nobody can take a thing that's on a card. That's what I really meant when I asked you. *Let me keep the camera on you.* I meant *let me keep holding on.*" },
       // CG: eqx-lens-cap — a girl sitting on a sea wall in the cold wind with both arms wrapped tight round a canvas bag on her knees, the outline of a camera inside it, her hair across her face, a gray choppy bay and a lit ferry behind her.
+      { cg: null },
       { ifChoice: { 'asks.minji': 'yes' }, then: [
         { s: 'minji', f: 'sad', t: "I've got the second. The day's one. I took it at twenty to six, when the moon came up. You, between Haechan and Hanni, with the light on your face. It's the last one in the file before. It's the last second before." },
         { s: 'minji', f: 'sad', t: "I haven't watched it. I can't. I know exactly what it looks like and I can't." }

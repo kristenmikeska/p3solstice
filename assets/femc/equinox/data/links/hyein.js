@@ -344,10 +344,12 @@
       { s: 'hyein', f: 'serious', t: "I haven't played it. I'm not going to play it. Don't ask me to and don't ask me not to." },
       { s: 'hyein', f: 'sad', t: "Two seconds, Sol. What do you say in two seconds. *Hyein-ah.* That's two seconds. That's exactly two seconds. I've timed it. I've said it to myself in the mirror with a stopwatch like a crazy person." },
       // CG: eqx-one-new — a girl's hand holding an old smartphone flat on her palm over a mall balcony rail, the screen showing a voicemail list with one unplayed message, a fountain blurred far below.
+      { cg: 'eqx-one-new' },
       { ifFlag: 'eqx-hyein-phone-kept', then: [
         { s: 'hyein', f: 'neutral', t: "You said it was warm. That night you kept it. You thought I didn't hear you say it at breakfast, under your breath, to Hanni. *It was warm for a second.*" },
         { s: 'hyein', f: 'sad', t: "...It's warm every full moon now. I sleep with it on my chest and at twelve it gets warm, like a hand, for a second. That's when it came. The second time it got warm, it came." }
       ] },
+      { cg: null },
       { choose: [
         { t: "Give it to me. I'll put it somewhere you can't reach in the night.", notes: 2, then: [
           { s: 'hyein', f: 'neutral', t: "No." },
@@ -372,6 +374,7 @@
       { s: 'aigis', f: 'neutral', t: "Since the twelfth of April. I did not want you to know. It is not a thing you need to carry." },
       { n: "Hyein looked at her. In the low hall light her face went through four things very fast, the way it did, offended and embarrassed and touched and then, last, something softer that she covered by folding her arms." },
       { s: 'hyein', f: 'neutral', t: "Wait there. Don't move. Don't check anything." },
+      { cg: 'eqx-ribbon' },
       { n: "She went upstairs and came back with something in her fist, and stood in front of Aigis and held it up: a ribbon. Plain white cotton, the edges hemmed so fine and even you couldn't see the stitches, a long strip cut from the plain sheet she'd sat up hemming at the lounge table one night in the spring and wouldn't say what it was for." },
       { s: 'hyein', f: 'neutral', t: "Turn around. I'm doing your hair. You've had the same headband since the dawn of time and you deserve a moment." },
       { n: "Aigis turned around. She stood perfectly still in the front hall while Hyein tied the white ribbon into her hair at the back, in a bow, and retied it, and retied it, three times, the way Hanni did knots, until it sat exactly right." },
@@ -380,6 +383,7 @@
       { s: 'hyein', f: 'flustered', t: "You can take it off to *wash*, Aigis, my God." },
       { s: 'aigis', f: 'neutral', t: "I will think about it." },
       // CG: eqx-ribbon — a dim dormitory front hall at night, a girl in pajamas tying a plain white ribbon into the hair of a still, straight-backed blonde girl, a white dog lying across the mat by the front door.
+      { cg: null },
 
       { place: 'Iwatodai Dorm · Stairs', time: 'Late Night', bg: 'iwatodaidorm-stairs-night', soft: true },
       { n: "They sat on the stairs after, the two of them, on the fourth step from the top, which was the one you could see the front door from. Hyein had her knees up in her pajama pants and the phone in her lap, face up. The red dot. The *1*." },
@@ -564,9 +568,11 @@
       { s: 'hyein', f: 'happy', t: "See? Twice a day it's right. Well, once. At midnight I'm not looking. But every day at lunch for one minute my phone's on time. I come and watch it. It's so stupid. It makes me so happy." },
       { n: "The phone rang." },
       // CG: eqx-twelve-oh-one — a crowded summer mall atrium at noon, a big white clock on chains over a fountain, a girl at a balcony rail staring at an old phone ringing in her open hand while the girl beside her reaches toward her wrist.
+      { cg: 'eqx-twelve-oh-one' },
       { n: "In her hand. On the rail. Loud. A ringtone neither of them had heard in eight months, the default one, the marimba, bright and silly and enormous in the atrium, so loud a grandmother on the bench below looked up. The screen had gone white. Across the top, in plain letters, the word Hyein had seen on that screen ten thousand times in her life and not once since New Year's." },
       { n: "*Mom*" },
       { n: "Hyein didn't move. Solar watched her not move. Her hand open on the rail with the phone ringing in it like something alive, and her face completely empty, the way faces go in the second before they decide what they're going to be." },
+      { cg: null },
       { ifChoice: { 'asks.hyein': 'yes' }, then: [
         { n: "And then she remembered. Solar saw her remember. Daytime. Her voice. *If it's really her, pick up. She's your mom.* Solar had said it. On the stairs. It was the kindest thing Solar could think of, and she'd said it, and Hyein had gone up to bed holding the phone against her chest." },
         { n: "Hyein's thumb went across the screen." },
@@ -684,12 +690,14 @@
         { s: 'hyein', f: 'serious', t: "I said I'd think about it. I walked back up the river street so fast Kazuha thought I'd seen a dog. Everybody in that house gets asked for something tiny, Sol. Have you noticed? Everybody. Tiny, nice, *an hour*." }
       ] },
       { n: "She got the phone out. The one from home. She didn't look at it. She held it in her lap in both hands and turned it over, and over, the way she'd turned it on the stairs in June." },
+      { cg: 'eqx-door-girl' },
       { s: 'hyein', f: 'neutral', t: "Can I tell you why I never pick up? At home. The real why. Not the shower. I've never told anybody. Not even Hanni. Hanni thinks I'm just bad at phones." },
       { s: 'hyein', f: 'neutral', t: "Every time she calls, every single time, she asks when I'm coming home. That's it. That's the whole call. *How are you, are you eating, when are you coming home.* Thanksgiving, Christmas, spring break, a random weekend in October. *When are you coming home, Hyein-ah.*" },
       { s: 'hyein', f: 'sad', t: "And I never know what to say. I left first. Out of everybody in my family, I went the furthest, and I went the fastest, and I never once said why, because I don't know why. I just wanted to be somewhere where I was the one who got to decide." },
       { s: 'hyein', f: 'sad', t: "So I let it go to voicemail. And she leaves *call me back, why do you never pick up*, and I listen to it fifty times, and I love her so much, and I don't call. Because if I call she'll ask. And one day I'm going to say *now*. I'm going to say *I'm coming home now, Mom.* Just to make her happy. Just because she asked." },
       { s: 'hyein', f: 'serious', t: "That's what it knows, Sol. That thing at the door. That's the end of the voicemail. That's the soft part I could never catch. It's her asking. And I'm the door girl. I can't stand a knock with nobody going." },
       // CG: eqx-door-girl — two girls sitting on the stone edge of a mall fountain in amber evening light, one tall girl turning an old phone over and over in her lap, behind them through the glass a lit shop window with a mannequin in a cream coat about to knock on a white door.
+      { cg: null },
       { ifChoice: { 'asks.hyein': 'yes' }, then: [
         { ifFlag: 'eqx-hyein-picked-up', then: [
           { s: 'hyein', f: 'sad', t: "I heard the kitchen. You were there. I heard our tap. And I've been waiting for it to ring again every day at lunch, at the clock, and it hasn't, and I keep thinking, next time she'll hear me. Next time I'll say it louder." }

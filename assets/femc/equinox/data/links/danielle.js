@@ -133,7 +133,7 @@
           { n: "Solar didn't react. Didn't look, didn't ask, didn't shift on the rail. She watched the gates. And Danielle, beside her, after a while, made a small sound that might have been a laugh, very quiet, and something in the set of her shoulders said *fine. fine. respect*, which was as close as she came." }
         ] }
       ] },
-      { place: 'Iwatodai Station · Overpass, East End', time: 'Evening', bg: 'iwatodai-station-overpass', music: 'eerie', soft: true },
+      { place: 'Iwatodai Station · Overpass, East End', time: 'Evening', bg: 'eqx-iwatodai-overpass-east-dusk', music: 'eerie', soft: true },
       // BG: iwatodai-overpass-east-dusk — the far end of a glass station overpass at dusk, looking down over low rooftops toward a river and a narrow street lined with old houses, one lamp lit at a gate.
       { n: "At the east end, where the overpass looked out over the low roofs of the old town, you could see the river. And the river street. And, if you knew where to look, the boarding house gate, and the persimmon tree over the wall, and the lamp in the hall that was always lit." },
       { n: "Danielle didn't point her phone at it. Solar noticed that. She photographed everything else from up here, and when her eyes came round to the river street, the phone dipped, and stayed dipped, and came up again only when she'd looked past it." },
@@ -369,7 +369,7 @@
         ] }
       ] },
 
-      { place: 'Iwatodai Station · Overpass, East End', time: 'Evening', bg: 'iwatodai-station-overpass', music: 'eerie', soft: true },
+      { place: 'Iwatodai Station · Overpass, East End', time: 'Evening', bg: 'eqx-iwatodai-overpass-east-dusk', music: 'eerie', soft: true },
       // BG: iwatodai-overpass-east-dusk — the far end of a glass station overpass at dusk, looking down over low rooftops toward a river and a narrow street lined with old houses, one lamp lit at a gate.
       { n: "The sun went down while they sat there. It went fast, the way it did now, and the glass went from white to gold to gray, and the cold came up through the floor, and at some point Danielle got up without saying anything and went to the east end and stood at the glass with her arms folded, looking down at the river street, and Solar went and stood beside her." },
       { ifEvent: 'eqx-1221', then: [
@@ -542,7 +542,7 @@
       { n: "Danielle sat with the envelope on her knees and didn't open it." },
       { s: 'danielle', f: 'neutral', t: "...Not here. Up there. The east end. I want to look at the street while I look at them." },
 
-      { place: 'Iwatodai Station · Overpass, East End', time: 'Evening', bg: 'iwatodai-station-overpass', music: 'eerie', soft: true },
+      { place: 'Iwatodai Station · Overpass, East End', time: 'Evening', bg: 'eqx-iwatodai-overpass-east-dusk', music: 'eerie', soft: true },
       // BG: iwatodai-overpass-east-dusk — the far end of a glass station overpass at dusk, looking down over low rooftops toward a river and a narrow street lined with old houses, one lamp lit at a gate.
       { n: "They sat on the floor at the east end with their backs to the glass and the envelope between them, the way they'd sat for the video, and the sun went down behind them over the station, and the glass at their backs went cold. Danielle took the prints out. A thin stack, glossy, the corners sharp. She dealt them onto the matting in rows, like cards, face up, one at a time, without commenting, the way she'd have read out a list." },
       { n: "The gates from above. A pigeon on the rail, very close, an orange eye. The seven-fourteen pulling out, a long gray blur. The overpass floor with her own feet on it in their loafers. A blurred man with an umbrella. Fine. All fine. Ordinary, slightly underexposed, a little greenish, the way cheap film is." },
@@ -723,7 +723,7 @@
       { s: 'danielle', f: 'neutral', t: "Nothing. It costs nothing. That's the horrible part. I thought it'd cost something and I'd feel it go. It just went into the air." },
       { n: "Solar reached over and tipped the umbrella back up over her head. Danielle let her. That was the second most frightening thing Danielle had done all year." },
 
-      { place: 'Iwatodai Station · Overpass, East End', time: 'Evening', bg: 'iwatodai-station-overpass', music: 'eerie', soft: true },
+      { place: 'Iwatodai Station · Overpass, East End', time: 'Evening', bg: 'eqx-iwatodai-overpass-east-dusk', music: 'eerie', soft: true },
       // BG: iwatodai-overpass-east-dusk — the far end of a glass station overpass at dusk, looking down over low rooftops toward a river and a narrow street lined with old houses, one lamp lit at a gate.
       { n: "They went back up because Danielle wanted to, and stood at the east end in the dark with the rain running down the glass, and the lamp at the end of the river street was a smear of gold through the water, there and not there, like something seen through tears." },
       { n: "Danielle took her phone out. She opened the old list, the long one, the arrows, the one she'd said in September she'd stopped keeping and had never stopped keeping. She scrolled to the bottom, to tonight's date, to put the grandmother on it. Or not to. Solar could see her thumb deciding." },
@@ -848,7 +848,7 @@
         ] }
       ] },
 
-      { place: 'Iwatodai Station · Overpass, East End', time: 'Evening', bg: 'iwatodai-station-overpass', music: 'eerie', soft: true },
+      { place: 'Iwatodai Station · Overpass, East End', time: 'Evening', bg: 'eqx-iwatodai-overpass-east-dusk', music: 'eerie', soft: true },
       // BG: iwatodai-overpass-east-dusk — the far end of a glass station overpass at dusk, looking down over low rooftops toward a river and a narrow street lined with old houses, one lamp lit at a gate.
       { n: "The east end was colder. The Christmas lights didn't reach it. They stood at the glass in the duvet together, Danielle's idea, shuffling down the length of the overpass in it like a pantomime horse while the commuters gave them a wide berth, and looked down at the river street going blue in the last of the light." },
       { ifEvent: 'eqx-1221', then: [

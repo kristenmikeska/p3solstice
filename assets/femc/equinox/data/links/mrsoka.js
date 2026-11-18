@@ -368,7 +368,7 @@
       { n: "On the dorm's front step, Koromaru was waiting for her. Not lying across the mat. Standing, in the middle of the step, legs set, his eyes on her blazer pocket. He didn't growl. He just stood there, and didn't let her past, until she took the darning egg out and put it down on the wall by the gate, and stepped away from it, and then he came and pushed his whole head into her stomach, hard, and stayed there." }
     ] },
     { after: '6/1', title: '3: let it rest', place: 'Iwatodai · The Oka Boarding House', time: 'After School', music: 'tender', scene: [
-      { bg: 'eqx-oka-gate' },
+      { bg: 'eqx-oka-garden-rain' },
       // BG: oka-boarding-house-garden-rain — the same garden in the rainy season, the persimmon tree dense and dark with small hard green fruit, blue hydrangeas heavy with water round the old stone well, rain beaded on its moss-furred cap, a low wooden gate.
       { n: "The rainy season had come in the way it always came, not as weather so much as a change in the air's whole idea of itself, and by the first week of June the river road smelled of wet stone and cut grass and the river, and everything on it had gone soft at the edges, the walls and the gates and the shop awnings, as if the town had been left out overnight and was slowly being absorbed." },
       { ifEvent: 'eqx-hunted', then: [
@@ -476,11 +476,13 @@
       ] },
       { n: "The window looked down into the garden, onto the persimmon tree, and the well under it, and the blue hydrangeas leaning in round the cap with the rain beading on the moss." },
       // CG: eqx-end-room — an upstairs room in an old Japanese house on a rainy evening, a futon turned down, a cup upside down on a tray by the pillow, an indigo cotton yukata with small white cranes folded at its foot, a window onto a garden with a persimmon tree.
+      { cg: 'eqx-end-room' },
       { s: 'mrsoka', f: 'neutral', t: "This one's yours. It's been yours since April. I knew the minute I made it up which of you it was for." },
       { s: 'mrsoka', f: 'happy', t: "Feel the futon. Go on. Proper cotton, not like those dorm things. I air it every day. You'd sleep like a baby in it. Like you've never slept." },
       { n: "Solar didn't feel the futon. She stood in the doorway with the basket handle still in one hand and looked at the yukata with the cranes, folded, waiting, and Mrs. Oka stood just behind her, close, not touching, sugar and rice and the cupboard, and the rain came down on the window at the end of the corridor, and down on the well, and down." },
       { s: 'mrsoka', f: 'neutral', t: "Stay tonight." },
       { s: 'mrsoka', f: 'neutral', t: "Just the one night, child. The rain's set in. I'll do you a breakfast you'll tell your grandchildren about. You've been carrying that whole dorm on your back since April, I see it on you, I see it every time you come up my path. One night where nobody needs anything from you. Just one." },
+      { cg: null },
       { n: "It was the kindest thing anyone had said to her in weeks. She felt it go into her, warm, under the ribs, and sit down there, the way the dough had sat under its cloth, and rise." },
       { choose: [
         { t: "(Stay.)", notes: 3, tally: { cakes: 1, 'asks.solar.night': 'yes' }, flag: 'eqx-oka-night-stayed', then: [
@@ -524,7 +526,7 @@
       { n: "Nobody came to the door. She lifted the latch from the street side and let herself in and stood on the path, and the river's hush went out behind her like a light, and then a voice came round the side of the house, warm, a little out of breath." },
       { s: 'mrsoka', f: 'happy', t: "Round the back, child! I've got my hands full. Mind the drainpipe, it's loose." },
 
-      { place: 'The Oka Boarding House · Out the Back', time: 'After School', bg: 'eqx-oka-garden', soft: true },
+      { place: 'The Oka Boarding House · Out the Back', time: 'After School', bg: 'eqx-oka-back-yard', soft: true },
       // BG: oka-boarding-house-back — the narrow back yard of an old wooden Japanese house in summer shade: deep eaves, a row of brown glazed crocks with wooden lids and a round river stone on each, an old stone hand mill under a tarp, a back door, a high wall.
       { n: "Out the back was a strip of beaten earth between the house and the high rear wall, in deep shade under the eaves, cool after the street the way a cellar is cool. Along the wall under the eaves stood a row of crocks. Brown glazed earthenware, waist-high, eight of them, each with a wooden lid, and on each lid a round gray river stone, smooth, the size of a baby's head." },
       { n: "At the end of the row, under a blue tarp weighted at the corners with bricks, there was something squat and round that she could see the shape of and didn't ask about. A handle stuck out from under the tarp's edge, wooden, worn dark and smooth by a great many years of one hand." },
@@ -553,9 +555,11 @@
       { n: "She took a fistful of the purple leaves out of the bowl and scattered salt over them from a cup and began to rub, hard, the heels of her gloved hands grinding the leaves against the bowl's rough side, and the leaves went dark and limp and wet, and a juice came out of them, black-purple, like an old bruise. She squeezed the dark mass in both fists till the juice ran out between her fingers. Threw the juice away in the gutter. Then she dropped the wrung leaves into a dish of the gold liquid from the crock, and stirred." },
       { n: "It went red. Not slowly. All at once, the moment the leaves touched the liquid, a bright clean blooming red that spread out from them through the dish like ink through water. The red of the inside of a cheek. The red of a cut, the second before it bleeds." },
       // CG: eqx-oka-shiso — close on two hands in white cotton gloves, the fingertips stained bright red, squeezing a dark fistful of purple shiso leaves over an earthenware bowl, red liquid running between the fingers, in the shade of old eaves.
+      { cg: 'eqx-oka-shiso' },
       { n: "The fingertips of her gloves had gone red with it. All ten. Up to the first knuckle, as if she'd dipped them." },
       { s: 'solar', f: 'neutral', t: "Your gloves." },
       { s: 'mrsoka', f: 'happy', t: "I'll bleach them. I've bleached them a hundred times. Every July, the same. My mother used to say you could tell a good housewife by her July hands." },
+      { cg: null },
       { choose: [
         { t: "(Rub the next batch yourself, so she doesn't have to.)", notes: 3, then: [
           { n: "She took the bowl. Mrs. Oka let her, and sat back on her heels and watched, and told her harder, harder than that, it doesn't want gentle; and Solar rubbed, and the salt bit into the soft skin between her fingers, and the juice came out black and ran down her wrists, and when she squeezed it out and dropped the leaves into the gold they bloomed red under her hands." },
@@ -639,11 +643,13 @@
       ] },
       { s: 'mrsoka', f: 'happy', t: "There she is. In the worst of the heat, too. Come here, under the hat, there's room. Come and turn with me. It's the second day. They want turning twice, or they dry flat on the bottom." },
       // CG: eqx-oka-trays — a summer garden in hard afternoon light, rows of round bamboo trays on sawhorses covered in drying red plums crusted with salt, a heavy dark persimmon tree over an old capped well, a woman in a wide straw hat and white gloves bent over the trays, no insects, no birds, nothing moving.
+      { cg: 'eqx-oka-trays' },
       { n: "She showed her. You picked each plum up between finger and thumb and turned it over and set it back in exactly its place, so its other cheek got the sun. That was all. Three days in the sun, three nights out under the sky." },
       { n: "The plums were hot. Hot as skin, hotter, and wrinkled, and they gave a little under her thumb, the way the pad of a fingertip gives, and the salt came off on her fingers and the red came off with it, and after a row her hands were pink to the first knuckle again, over the last of the July stain." },
       { s: 'mrsoka', f: 'neutral', t: "The sun dries them by day. At night they stay out, and the dew comes down on them, and softens them again. That's the secret. Dry and soft, dry and soft, three times over, and between the two they turn into themselves." },
       { s: 'mrsoka', f: 'neutral', t: "People think you just leave them in the sun. You don't. You have to leave them out in the dark, too. That's the part nobody likes to do." },
       { ifEvent: 'eqx-last-grain', then: [
+      { cg: null },
         { n: "They turned the second row in silence. Then the third. The sun went over the top of the tree and stood straight over the garden, and the shadows went small and hard under the trays." },
         { s: 'mrsoka', f: 'sad', t: "He asked me, you know. Nozomi-kun. On the Sunday, the last one. Could he help me with the drying when they came out." },
         { s: 'mrsoka', f: 'sad', t: "I said wait till they're out. You always think there's more time, with a boy like that. You think he'll be at that table for ever." },
@@ -734,7 +740,7 @@
         { n: "Jaehyun walked her down. He was going anyway; he went every afternoon now, straight from school, to sit at the long table beside his father and not talk about it. He held the gate for her and went in ahead, the way you'd go into a hospital room ahead of someone to check what kind of day it was." }
       ] },
       { n: "On the grass under the tree the windfalls lay where they'd dropped, split open, soft, dark orange going brown, sweet-smelling in the cool. Nothing was touching them. Not a wasp. Not an ant. In September, under fallen fruit." },
-      { place: 'The Oka Boarding House · Veranda', time: 'After School', bg: 'eqx-oka-garden', soft: true },
+      { place: 'The Oka Boarding House · Veranda', time: 'After School', bg: 'eqx-oka-veranda-autumn', soft: true },
       // BG: oka-boarding-house-veranda-autumn — the long wooden veranda of an old Japanese house in thin autumn afternoon light, rows and rows of peeled orange persimmons hanging on strings from the eaves like a bead curtain, a basket of whole fruit and a pile of curled peel on the boards, the persimmon tree heavy with fruit beyond.
       { n: "Mrs. Oka was on the veranda, sitting on the edge of the boards with a basket of persimmons at her knee and a small knife, peeling. She did it in one long curl every time, round and round, the orange peel coming away unbroken and dropping onto a pile at her feet like sleeping things, and the fruit underneath was paler and wet and glistening." },
       { n: "When she'd peeled one she tied it by its stem to a length of string with two turns of her gloved fingers, and when a string had ten or twelve on it, one below another, she stood and hung it from a nail under the eaves. There were dozens of strings already. The whole front of the veranda was curtained with them, rows and rows of pale orange fruit hanging in the thin light, turning very slightly on their strings, all together." },
@@ -758,6 +764,7 @@
       { s: 'mrsoka', f: 'neutral', t: "You have to do this every few days. Squeeze them. Soft, mind. It breaks them up inside, so they go soft all the way through instead of just on the outside. Otherwise they go hard in the middle and they're no good to anybody." },
       { s: 'mrsoka', f: 'neutral', t: "And then in a few weeks the sugar comes out on them. All over. White, like a bloom. Like flour. People see it and think they've gone bad. They haven't. It's only all the sweetness inside coming out to the skin." },
       // CG: eqx-oka-hoshigaki — an old wooden veranda curtained with rows of peeled orange persimmons hanging on strings from the eaves, a woman in a white apron and white cotton gloves reaching up to squeeze one gently between finger and thumb, thin autumn light, a heavy persimmon tree behind.
+      { cg: 'eqx-oka-hoshigaki' },
       { choose: [
         { t: "(Squeeze one yourself. Gently.)", notes: 3, then: [
           { n: "She reached up and took one of the week-old fruit between her fingers and squeezed, softly, all the way round. It was cool. It gave under her fingers with a slow, deep, yielding softness, the give of something that had stopped resisting a while ago and was only being polite about it, and something inside it moved under the skin." },
@@ -771,6 +778,7 @@
           { n: "She didn't touch them. She took a fresh persimmon out of the basket and peeled it, badly, in five pieces of peel instead of one, and tied it on, and felt Mrs. Oka watching the peel come off in her hands, every piece, all the way down to the wet orange underneath." }
         ] }
       ] },
+      { cg: null },
       { place: 'The Oka Boarding House · Kitchen', time: 'After School', bg: 'eqx-oka-kitchen', soft: true },
       { n: "She went in to help with the tea. That was all. Mrs. Oka asked, and she went, and at the kitchen door she stood on the line where the pale boards began and waited to be asked in, and was asked, and went in, and only then noticed she'd done it." },
       { n: "The kitchen was warm and close and smelled the way it always smelled, sugar and steamed rice, and under them the cupboard. The tin on the counter was full. On the shelf above the stove, the splinter in the old wood had been sanded smooth." },

@@ -96,6 +96,7 @@
       { s: 'hyunsuk', f: 'neutral', t: "Can I ask you something? Like, actually ask? Not a joke. I can do not-a-joke. I've done it before. Twice." },
       { s: 'hyunsuk', f: 'neutral', t: "What's he been like? Here? Since spring? Before we came?" },
       // CG: eqx-the-club — four young men in the back of a neon-lit arcade, one on a dance machine, one at a fighting cabinet, one holding a plastic light gun, one standing very still in front of a crane machine full of plush toys, all four of them turned toward the arcade's entrance as if waiting for someone.
+      { cg: 'eqx-the-club' },
       { choose: [
         { t: "He's been okay. Better than okay, some days.", notes: 3, then: [
           { n: "Junkyu let out a breath like a tire going down. Hyunsuk looked at the ceiling. Jaehyuk took off his glasses and cleaned them, which he did, Solar remembered, when he didn't want anybody to see his face for a second." },
@@ -113,6 +114,7 @@
           { s: 'junkyu', f: 'neutral', t: "We're here now. We're here. We'll be so annoying. He won't have time to be lonely." }
         ] }
       ] },
+      { cg: null },
       { n: "Hyunsuk was quiet for a while after that. He went back to the fighting cabinet and put a coin in and didn't play, just let the character stand there on the screen, breathing its idle animation, while the clock ran down." },
       { s: 'hyunsuk', f: 'neutral', t: "The thing I said. On the roof. About my cousin knowing a guy. And Jaehyuk saying *wonder if there's a guy here*. As a joke." },
       { s: 'jaehyuk', f: 'serious', t: "I've apologized. I've apologized to him twice. He said it was funny. He laughed." },

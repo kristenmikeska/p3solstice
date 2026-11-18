@@ -346,6 +346,7 @@
       { s: 'jungwon', f: 'serious', t: "...Tell me I can write it. Just for the records. Just for here. You're the only one who knows both of them. If you say it's all right, it's all right." },
       { n: "The rain had picked up. It came down the windows in sheets now, so that the courtyard outside went soft and gray and far away, and the man at the gate was a black umbrella and nothing else, and the room was very small and very warm and smelled of damp wood and the clean soap smell of him, and he was looking at her the way he'd looked at the diary on the thirteenth of April, waiting for something to be written on it." },
       // CG: eqx-one-line — a student council room in heavy rain, the windows running gray, a boy in a school blazer turned in his chair toward a girl beside him, a cream enrollment form with one empty address line and a pen laid parallel to it on the long table between them.
+      { cg: 'eqx-one-line' },
       { choose: [
         { t: "Write it. Be one boy here. You've earned it.", notes: 3, tally: { cakes: 1, 'asks.jungwon': 'yes' }, then: [
           { n: "His whole face changed. She'd never seen it do that, not in either house: everything in it that was holding something up just put it down, all at once, and what was left looked about fifteen." },
@@ -367,6 +368,7 @@
           { s: 'jungwon', f: 'neutral', t: "That's probably what it's supposed to feel like." }
         ] }
       ] },
+      { cg: null },
       { n: "The long soft chime went at five, the one that told the last club to go home, and the corridor outside filled with the noise of it, lockers and shoes and somebody's umbrella catching on a doorframe, and went quiet again. The light in the windows had gone from gray to a deeper gray." },
       { n: "He got up and went to the door and stood with his hand on the lock, the little brass catch on the inside that the old president had used when the budget meetings got loud, and he looked at her over his shoulder." },
       { s: 'jungwon', f: 'flustered', t: "...It's an item on the agenda. I'm not sure what number." },
@@ -394,7 +396,7 @@
       { n: "At the gate Mr. Ueda nodded to them from under his umbrella and wished them good evening. The lunch box was gone from the stool. Jungwon wished him good evening back, and asked if he'd eaten, the way you asked anyone here, and the old man smiled and patted his stomach and said he had, very well, he always did, and it was a pity about the weather, and he'd stay a bit longer." }
     ] },
     { after: '7/2', title: '4: the summer item', place: 'Gekkoukan High · Student Council Room', time: 'After School', music: 'tender', scene: [
-      { bg: 'gekkoukan-student-council' },
+      { bg: 'eqx-council-room-summer' },
       // BG: gekkoukan-student-council-summer — the student council room on a hot July afternoon, every window propped open, a standing fan turning on the long table, cardboard archive boxes stacked by the door, cicadas in the trees outside.
       { n: "The rainy season had gone out of the council room all at once, the way a fever goes, and left the heat behind it. Somebody had propped every window open with a binder. The standing fan in the corner turned its face slowly from one end of the long table to the other and back, and every time it reached the far end the loose papers there lifted and settled like something breathing, and outside, in the cherry trees along the courtyard, the cicadas had started, all of them at once, a wall of sound so thick you could have leaned on it." },
       { n: "Jungwon had taken his blazer off. That was the first thing. It was over the back of the chair that wasn't the president's, folded once lengthwise so it wouldn't crease, and he was in his shirtsleeves with his tie still knotted all the way up, packing the year's minutes into an archive box, Gekkoukan's minutes, not his, binder by binder, in date order, with a label for the spine of each one written out in his small upright hand." },
@@ -448,6 +450,7 @@
       { s: 'jungwon', f: 'serious', t: "I didn't eat it. I couldn't tell you why. Shinjiro-sunbae said something about the flour once, at the dorm, when I was there for dinner, and I wasn't even sure I'd heard him properly, and I've thought about it every time I opened this drawer." },
       { s: 'jungwon', f: 'neutral', t: "I can't throw it away either. Mr. Ueda would see it in the bin. He'd be hurt. He's been so happy." },
       // CG: eqx-handkerchief — a long council-room table in summer light, a white rice cake on an unfolded handkerchief, fine pale powder on the cotton around it; through the open window behind, far off, a man on a folding stool by a stone well, eating from a lunch box.
+      { cg: 'eqx-handkerchief' },
       { choose: [
         { t: "(Fold the handkerchief over it. Put it in your own bag.)", notes: 3, flag: 'eqx-jw-cake-taken', then: [
           { n: "She folded the corners of the handkerchief over it, one, two, three, four, the way you'd wrap something to post, and put it in the inside pocket of her bag and zipped the pocket shut. It weighed nothing. She could feel exactly where it was anyway, against her hip, for the rest of the afternoon." },
@@ -463,6 +466,7 @@
           { n: "She didn't touch it. Neither did he. It sat on the handkerchief between them on the long table with the fan going back and forth over it, and every time the fan reached it a little of the pale dust lifted off and drifted and settled on the wood, fine as smoke, and after a while he folded the cloth over it without looking and put it back in the drawer." }
         ] }
       ] },
+      { cg: null },
       { ifEvent: 'eqx-second-hill', then: [
         { n: "He sat down on the edge of the table, which he never did, and looked at his watch. The one he'd turned face down at the gate on the Doorstep in June, in the red, when it stopped. It was running now. He'd started wearing it with the face on the inside of his wrist, against the pulse, so that to read it he had to turn his hand over, palm up, like a man asking for something." },
         { s: 'jungwon', f: 'neutral', t: "The calendar. On the Second Hill. In the kitchen on the mud. You saw it." },
@@ -631,7 +635,7 @@
       ] },
       { n: "By six the sun had come round to the window and the room was a kiln. He opened the door onto the roof, a fire door at the end of the hall that wasn't supposed to be used, propped with the guesthouse's own fire extinguisher, and they went up and sat on the warm concrete in the shade of the water tank with their backs against it and their legs out in the sun, and the whole town was spread out below them, gold and hazy, the river, the bridge, the station, the bay." },
       // BG: kirijo-guesthouse-roof-summer — the flat concrete roof of a small two-storey guesthouse on a late-August evening, a water tank throwing a long shadow, a propped fire door, a low parapet, the town and a river below in gold haze.
-      { place: 'Kirijo Guesthouse · Roof', time: 'Evening', bg: 'kirijo-guesthouse-roof-night', soft: true },
+      { place: 'Kirijo Guesthouse · Roof', time: 'Evening', bg: 'eqx-guesthouse-roof-summer', soft: true },
       { n: "From up here you could see the river street. The boarding house, small at this distance, the persimmon tree over its wall, the garden; and from the garden, even at this distance, a thin line of steam going straight up into the windless evening, as if somebody had a pot on the boil out of doors. You could smell it if the air moved. It didn't. You could almost smell it anyway. Something sweet." },
       { s: 'jungwon', f: 'neutral', t: "Mr. Ueda isn't at the school anymore. Did you know? There's nobody to watch at the gate in the holidays, so the Group stood him down." },
       { s: 'jungwon', f: 'neutral', t: "He goes to her house instead. Every afternoon at four. He helps in the garden. He was digging round the persimmon on Monday when I went past, in his vest, and he waved at me with the trowel. He said he'd never been so happy in his life. He said she's asked him to stay to supper so many times now that she's stopped asking. He just stays." },
@@ -767,9 +771,11 @@
       { s: 'jungwon', f: 'serious', t: "Fuuka-sunbae looked at it as closely as she could reach, from the top of the stairs. She said there's a plate on it. Brass. Like the ones on the guesthouse doors. In that heavy hand, pressed in so deep it's nearly through the metal." },
       { s: 'jungwon', f: 'serious', t: "*Room 4.*" },
       // CG: eqx-room-four-door — a dim school corridor in red light running out into dark mud, and at the very end, alone, a plain guesthouse door with a brass number plate pressed deep with the figure 4, a single paper sign hanging on its handle.
+      { cg: 'eqx-room-four-door' },
       { n: "The window knocked in its frame. Once. The wind. He didn't flinch, and she didn't, and they both heard how close the room came to holding its breath." },
       { s: 'jungwon', f: 'neutral', t: "It's mine. Whatever's behind it. It's the room I asked for. Fuuka-sunbae says the Shadow behind a door like that is what somebody's been asked for. She says if I go in with it, it might be something I can answer myself." },
       { s: 'jungwon', f: 'flustered', t: "...I'd like you to come. That's not on any agenda either. I'm just asking." },
+      { cg: null },
       { choose: [
         { t: "We go down together. Both of you and me.", notes: 3, flag: 'eqx-jw-floor-together', then: [
           { s: 'jungwon', f: 'surprised', t: "...Both of me." },

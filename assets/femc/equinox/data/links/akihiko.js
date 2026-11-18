@@ -337,6 +337,7 @@
       ] },
       { n: "They sat on the bench under the ticket office's overhang, which kept off about half the rain, with a towel from his bag over both their heads like a tent, and he took the roll of white tape out of his inside pocket, where he kept it dry now, and unrolled a length of it across his knee so she could read the strips." },
       // CG: eqx-under-the-towel — a rainy gray pier, a tall silver-haired young man and a girl sitting on a bench under a ticket-office overhang with one towel over both their heads, a roll of white tape unrolled across his knee, his taped hand resting palm-up near her wrist.
+      { cg: 'eqx-under-the-towel' },
       { ifBefore: '6/18', then: [
         { n: "Sixty-one fifteen. Sixty-one fifteen. Sixty-one sixteen. Sixty-one sixteen. A second some nights, nothing on others, in his square small capitals, one strip a night, each dated." },
         { s: 'akihiko', f: 'neutral', t: "It's slowed down. After April. After it jumped. Some nights it's not hungry, I think. And then it is." },
@@ -348,6 +349,7 @@
       ] },
       { n: "He rolled it back up. His right hand was taped, the way it always was now, and he did it left-handed, which he was bad at, and she watched the right one lie on his knee while he worked, and watched its fingers, very slowly, curl." },
       { n: "Not into a fist. Round something. Round nothing, the shape of a wrist, a little wrist, hers." },
+      { cg: null },
       { s: 'akihiko', f: 'sad', t: "...Yeah. It's doing that in the daytime now. Since last week. I'll be holding a cup and look down and it's holding something else." },
       { ifEvent: 'eqx-bridge', then: [
         { s: 'akihiko', f: 'neutral', t: "On the bridge. When you said her name and the music stopped. It closed on you before I'd decided anything. I'd have pulled your arm off to get you off that bridge. I'm not sorry. I'm telling you so you know what it does without me." }
@@ -504,7 +506,7 @@
           { n: "He lost on purpose. She watched him do it over the last fifty meters, the stride going short, the most visible thing she'd ever seen a person do on purpose, and he came in a full second behind her and bent over with his hands on his knees and said *damn* to the pavement with enormous satisfaction." }
         ] }
       ] },
-      { place: 'Port Island · Seaside Park', time: 'Late Afternoon', bg: 'port-island-seaside-park-sunset', soft: true },
+      { place: 'Port Island · Seaside Park', time: 'Late Afternoon', bg: 'eqx-seaside-shallows', soft: true },
       // BG: eqx-seaside-shallows — a narrow strip of coarse gray sand below a seaside park at sunset, between two concrete groynes, an empty lifeguard chair, a faded NO SWIMMING sign, warm clear water going pink toward an island skyline.
       { n: "The seaside park had a beach below it, if you were generous with the word: a strip of coarse gray sand between two concrete groynes, a lifeguard chair with nobody in it, a sign that said NO SWIMMING in three languages, and a fair number of people swimming. At five on a weekday in high summer it had a few families packing up, two old women in sun hats standing up to their knees in the water talking, and the bay going pink at the far end where the sun was coming down behind the island." },
       { n: "He didn't know what to do with it. She watched him not know. He stood at the top of the steps with his bag over his shoulder and his hands open at his sides, looking at the water as if it were an opponent who'd climbed into the ring, sat down and started reading a book." },
@@ -671,7 +673,7 @@
           ] }
         ] }
       ] },
-      { place: 'Port Island Station · Post Box', time: 'Afternoon', bg: 'portisland', soft: true },
+      { place: 'Port Island Station · Post Box', time: 'Afternoon', bg: 'eqx-station-postbox', soft: true },
       // BG: eqx-station-postbox — a red cylindrical Japanese post box on a hot white pavement outside a modern island station, heat shimmer, a vending machine and a bicycle rack, the monorail track overhead.
       { n: "The post box outside Port Island Station was the old kind, red and round with a little hat, standing in the full sun beside a vending machine that hummed. Its slot was hot. She could feel the heat coming off it from a step away." },
       { n: "He stood in front of it with the envelope in his right hand. The taped one. She watched the hand hold it. She watched it not let go." },

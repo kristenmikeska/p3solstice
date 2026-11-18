@@ -326,6 +326,7 @@
       { n: "Solar stopped. Junpei didn't. He walked right up to the gate the way you'd walk up to a friend's, and leaned on it, and looked at the window to the left of the door, where a lamp was on behind a lace curtain and a small shape was moving about." },
       { s: 'junpei', f: 'neutral', t: "That's her. Arai-san. She's like a hundred. She's not, she's like seventy-something, but she moves like she's a hundred and she's not sad about it. She waters those plants twice a day. She gave me a tomato once. It was a bad tomato. I ate it in front of her and said it was the best tomato of my life." },
       { n: "The shape in the window saw them. The curtain moved aside, and a small old woman in a cardigan looked out, and saw Junpei at her gate, and lifted her hand, and waved, the way you'd wave to a grandson. Junpei waved back with his whole arm." },
+      { cg: 'eqx-the-rounds' },
       { n: "Then he took the frog notebook out of his pocket and ticked the square, there on the street, against the gatepost, carefully, and only then did his shoulders come down." },
       { s: 'junpei', f: 'neutral', t: "She leaves that out every night. The rice cake. For her son. She told me. He comes home late, she said. Real late. A lady by the river told her if you leave something out, they know they're expected." },
       { s: 'junpei', f: 'sad', t: "...He's not coming home, Sol. I don't think. Nobody comes to that house. I've been past at, like, every time of day. It's just her and the plants." },
@@ -347,6 +348,7 @@
         ] }
       ] },
       // CG: eqx-the-rounds — dusk on a quiet residential street; a boy in a hoodie leaning on a low gate, ticking a cheap green notebook against the gatepost; a small blue-rimmed saucer among potted plants on the step; a lamp behind a lace curtain.
+      { cg: null },
       { n: "Halfway back up the hill Akihiko passed them going down, running, the even flat slap of his shoes on the asphalt, and raised his taped hand without breaking stride, and Junpei raised the frog notebook back at him like a salute, and then, when Akihiko had gone round the corner, ticked him too." },
       { place: 'Iwatodai Dorm · Lounge', time: 'Night', bg: 'iwatodaidorm-livingroom-night-summer', music: 'dorm', soft: true },
       { n: "The lounge was empty when they got back, which was so rare it felt staged. Somebody had left a light on in the kitchen. Somebody had left a pot soaking in the sink, and the fan was still turning, moving the warm air around for nobody." },
@@ -539,7 +541,7 @@
           { n: "She got up and got her shoes. He watched her tie them on the step with an expression like a man watching a lifeboat get lowered, and when she stood up he didn't say anything, just bumped her shoulder with his on the way out of the door, once, the thank-you he still couldn't get his mouth round." }
         ] }
       ] },
-      { place: 'Iwatodai · Riverside Ball Park', time: 'Evening', bg: 'iwatodai-riverside-night', music: 'tender', soft: true },
+      { place: 'Iwatodai · Riverside Ball Park', time: 'Evening', bg: 'eqx-riverside-ballpark', music: 'tender', soft: true },
       // BG: eqx-riverside-ballpark — a small scrubby park at the end of a river path at summer dusk: a chain-link backstop, a patch of worn dirt, one tall light on a pole just coming on with moths round it, the river and the far bank's apartment lights beyond.
       { n: "The park at the end of the river path was exactly as small and scrubby as she remembered: a backstop, a patch of worn dirt, one tall light on a pole that buzzed when it came on. It had been October last time, cold, leaves in the gutters. Now the dirt was baked pale and cracked, and the grass round it had gone to seed and stood up to her knees, and the light came on at half past seven with a sound like a held breath and a cloud of moths already waiting for it." },
       { n: "His father was under the light. Thinner. A windbreaker in August, the same one, washed even more. The same glove tucked under the same arm. He was standing exactly where he'd stood last fall, and when he saw them coming he took his hands out of his pockets the same way, like a man who'd been caught at something and didn't know where to put them, and Solar's whole body remembered it before she did: the cold bench, the bad first pitch, the buzz of this light." },
@@ -595,7 +597,7 @@
       { n: "Something in the long grass behind the backstop moved. Just the grass. Just a breath of air off the river, finally, after the whole hot day. It went through the seed heads in a long slow line, all the way along, as if something low had walked the length of the park and stopped at the gate." },
       { n: "Junpei didn't turn round. He took his hand off the bin and put it in his pocket." },
       { s: 'junpei', f: 'neutral', t: "Let's go home. Long way. Past Arai-san's. I didn't do the rounds today." },
-      { place: 'Iwatodai · The Dorm Street', time: 'Night', bg: 'outside-daytime-neighborhood', music: 'mystery', soft: true },
+      { place: 'Iwatodai · The Dorm Street', time: 'Night', bg: 'eqx-dorm-street-night', music: 'mystery', soft: true },
       // BG: iwatodai-dorm-street-night — the same quiet residential slope at night in summer, small tiled-roof houses, potted plants on steps, streetlights with moths, a blue-roofed house near the bottom with a lamp on behind a lace curtain.
       { n: "The long way home went up the river path and back along the dorm street from the bottom, past the blue roof. The street was warm and dark and smelled of somebody's mosquito coil and of the geraniums on every step, and Junpei looked at every house the way he'd looked at them in June, quick glances, like checking a clock, and every house was there." },
       { n: "Mrs. Arai was on her step. That had never happened, Junpei said under his breath; she was always behind the curtain, at night. She was sitting on the top step in a cotton summer robe with a paper fan, among her pots, in the light from her own front door, and when she saw Junpei at the gate her whole face lit up like a girl's." },
@@ -690,7 +692,7 @@
         ] },
         { s: 'kim-dad', f: 'happy', t: "The funny boy with the hat! And my— sweetheart. You came. Good. Three's better odds. More eyes." },
         { s: 'kim-dad', f: 'neutral', t: "Tonight it's the one with the bakery. Junpei says short odds. I say she hates that bakery, it's a chain, she'd never. But we have to check. You check them all. That's the rule." },
-        { place: 'A Station on the Green Line · Exit', time: 'Evening', bg: 'station-concourse-evening', music: 'tender', soft: true },
+        { place: 'A Station on the Green Line · Exit', time: 'Evening', bg: 'eqx-station-clock', music: 'tender', soft: true },
         // BG: eqx-station-clock — the exit of a small suburban station at dusk, a round white clock over the ticket gates, a bakery's lit window beside the exit, a few commuters, one man in a fleece standing alone under the clock looking out.
         { n: "The station was four stops down the green line, a small one, two platforms and a footbridge and one exit with a round white clock over it, and a bakery beside the exit with its lights on and its shelves nearly empty, the end of the day. A few commuters came through the gates and went past them into the dusk with their bags of bread." },
         { n: "Mr. Kim went and stood under the clock. Exactly under it. He put his hands in his fleece pockets and looked out at the street, at the bakery, at the bus stop, at the people coming and going, with an expression of polite, patient, enormous attention, the expression of a man meeting a plane." },

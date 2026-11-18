@@ -291,7 +291,7 @@
       { n: "Koromaru didn't sleep. He lay with his nose to the gap under the door and his eyes open, and every time a car went by on the hill outside his ears turned, and every time it didn't stop they turned back, and under Ken's hand, slow, steady, he breathed, and waited, and kept the door." }
     ] },
     { after: '6/5', title: '3: request', place: 'Naganaki Shrine · Playground', time: 'After School', music: 'tender', scene: [
-      { bg: 'naganaki-shrine-summer' },
+      { bg: 'eqx-shrine-playground-summer' },
       // BG: naganaki-shrine-playground-summer — the small playground below Naganaki Shrine in early summer: wet sand, a swing set, a bench under a heavy green ginkgo, puddles, the stone path up to the torii.
       { n: "It had rained all morning and stopped at noon, and the playground below the shrine hadn't dried. The sand under the swings was dark and packed and printed all over with paw marks, the slide had a puddle at the bottom of it like a full stop, and the ginkgo over the bench dripped every time the wind moved, big slow drops that landed on the back of your neck exactly when you'd stopped expecting them." },
       { n: "Ken was throwing the ball. Koromaru was bringing it back. That was the same. What was different took Solar a minute, standing at the top of the path, to see." },
@@ -339,6 +339,7 @@
       { n: "He held out the card." },
       { n: "She took it. It was folded once. Inside, in his careful pencil, with the edges of the letters gone over twice so they were darker than the rest, it said: *REQUEST. That Solar-san stay. Not one more year. All of them. — Amada K.* And under that, small, not crossed out this time, not crossed out and restored, just written, plainly, and left: *please.*" },
       // CG: eqx-request-card — a wet playground under a ginkgo; a boy on a bench holding out a folded index card with both hands, very formally; a white dog sitting upright on the ground between him and a girl, watching the card.
+      { cg: 'eqx-request-card' },
       { s: 'ken', f: 'serious', t: "I know what I said. I said I wasn't asking anybody. I've changed my mind. I'm allowed to change my mind. I'm twelve." },
       { s: 'ken', f: 'sad', t: "People keep going, Solar-san. My mom went. Shinjiro-san nearly went. You went. Tanabe-san went, and I only ever saw him once, through the guesthouse window, doing a crossword." },
       { ifEvent: 'eqx-last-grain', then: [
@@ -346,6 +347,7 @@
       ], else: [
         { s: 'ken', f: 'sad', t: "So I think I've earned it. I think one request is a reasonable amount. For a year like that." }
       ] },
+      { cg: null },
       { s: 'ken', f: 'neutral', t: "If you say yes, I'll stop counting. I'll rub the whole thing out. My maths book will be very grateful." },
       { n: "He didn't look at her. He looked at the dog. Koromaru sat between them with his ears up and his eyes going from the card in Solar's hand to Ken's face and back, steady, alert, the way he watched a door; he didn't growl, and he didn't wag, and he didn't lie down. He waited, the way he waited for everything, to see what the people would do." },
       { n: "The ginkgo dripped. A drop landed on the card in her hand and spread, one soft gray circle, across the word *stay*." },
@@ -387,7 +389,7 @@
       { n: "In the red, at the bottom of the door, Koromaru's ears turned toward the river, and stayed there, the whole hour, and he didn't sleep, and he didn't move, and under Ken's open hand he breathed, slow, steady, keeping the door." }
     ] },
     { after: '6/29', title: '4: stay', place: 'Naganaki Shrine · Playground', time: 'After School', music: 'joy', scene: [
-      { bg: 'naganaki-shrine-summer' },
+      { bg: 'eqx-shrine-playground-summer' },
       // BG: naganaki-shrine-playground-summer (as rank 3) — the same small playground on a muggy break in the rainy season, puddles drying in the sand, the swings still wet, steam coming off the stone path.
       { n: "The rain had stopped for an afternoon, the way it did sometimes in the last week of June, not because it was finished but because it needed to catch its breath, and the whole of the shrine hill was steaming. The stone path smoked. The sand under the swings was drying in pale patches round the puddles like a map of somewhere, and the ginkgo over the bench had stopped dripping and started to smell green, the heavy wet green of something growing too fast to be polite about it." },
       { n: "Ken had a book. A library book, in a plastic cover, open on the bench beside him with a stone on each page to keep it flat: *Your Dog and You: A Complete Course in Obedience*, with a photograph on the cover of a golden retriever looking at its owner with the expression of a creature that had never once had an independent thought." },
@@ -461,11 +463,13 @@
       { n: "They followed him up. The stone steps, wet and green at the edges, the torii at the top black against the pink sky, the shrine's little hall shut up for the night with its paper lanterns unlit. Koromaru went past all of it. He went to the top of the far steps, the old ones on the river side of the hill that nobody used, that went down steep through the trees toward the town below, and sat down at the very top of them, square, his front paws together, and looked down." },
       { n: "Not at anything. Down the steps, and through the trees, and down the hill, toward the river and the old tiled roofs along it, very still, the way he lay at the door. His ears forward. His tail flat on the stone. Waiting." },
       // CG: eqx-koromaru-steps — a white dog sitting alone at the top of steep old stone steps at a hilltop shrine at dusk, his back to the viewer, looking down through dark trees toward the roofs of a riverside town and a river catching the last pink light; a torii gate behind him.
+      { cg: 'eqx-koromaru-steps' },
       { s: 'ken', f: 'neutral', t: "He used to do this before. Before I knew him properly. Before any of us." },
       { s: 'ken', f: 'neutral', t: "He belonged to the priest here. The old one. He's gone; he died before I came to the dorm, there was an accident. And Koromaru stayed here. At the shrine. Every day. On his own. Waiting for him to come back up the steps. Months. Everybody in Iwatodai knew about the white dog at the shrine who waited." },
       { s: 'ken', f: 'neutral', t: "Then he stopped, and came to live with us. Mitsuru-san says it's because he understood. That the priest wasn't coming." },
       { s: 'ken', f: 'serious', t: "He started again in May. Here. Every evening. Same steps. Same way he sits." },
       { s: 'ken', f: 'serious', t: "Before, he was waiting for somebody who wasn't coming back. I didn't like it, but I understood it. Now it's like he's waiting for something that *is* coming." },
+      { cg: null },
       { s: 'ken', f: 'neutral', t: "I like that less. I'm not scared. I'd just like to be clear that I like it less." },
       { choose: [
         { t: "(Sit down on the top step beside him.)", notes: 3, then: [
@@ -507,7 +511,7 @@
         ] }
       ] },
 
-      { place: 'Port Island · Seaside Park Beach', time: 'Daytime', bg: 'port-island-seaside-park', soft: true },
+      { place: 'Port Island · Seaside Park Beach', time: 'Daytime', bg: 'eqx-seaside-beach-august', soft: true },
       // BG: eqx-seaside-beach-august — the small sandy beach below Seaside Park on Port Island in late August, almost empty, a few umbrellas, the bay flat and glittering, a long concrete seawall behind, the bridge far off in haze.
       { n: "The beach below Seaside Park was a short curve of yellow sand between the seawall and the bay, and it should have been full. It was the middle of August and thirty-three degrees. There were four umbrellas on it. A family with a cool box. Two old men fishing off the end of the breakwater. A girl in a sun hat reading under a tree. The sea was flat and blue and glittering all the way to the haze where the bridge was, and nobody was in it." },
       { s: 'ken', f: 'neutral', t: "It's after Obon. Nobody swims after Obon. My mom used to say." },
@@ -624,7 +628,7 @@
       { n: "In the front pocket of his bag, on the shoe shelf, wrapped in plastic, there was half a rice ball. Solar saw it when she went past for her water. In the morning it was gone, and the plastic was folded very small and put in the kitchen bin, and nobody said anything about where." }
     ] },
     { after: '10/3', title: '6: the fourth', place: 'Naganaki Shrine · Playground', time: 'Daytime', music: 'tender', scene: [
-      { bg: 'naganaki-shrine-autumn' },
+      { bg: 'eqx-shrine-playground-autumn' },
       // BG: naganaki-shrine-playground-autumn — the small playground below Naganaki Shrine on a clear cold October morning, the ginkgo over the bench gone bright yellow and dropping its fan-shaped leaves in a gold carpet over the sand and the bench.
       { n: "The ginkgo had turned. It did it every year in a week, all at once, and this year it had done it in the week after the bridge, as if it hadn't noticed anything, so that on the first Sunday in October the little playground below the shrine was gold. Gold overhead, gold on the bench, gold on the sand in a thick soft carpet of small fan-shaped leaves that smelled, when you walked through them, faintly and unmistakably of something rotten and sweet, the way ginkgo always did." },
       { n: "Ken was sitting on the bench in his school blazer on a Sunday, with a white shirt with a collar under it, and his hair combed flat with water, and a bunch of white chrysanthemums from the florist by the station on his knees in their cellophane, and Koromaru lying on his feet." },
@@ -644,7 +648,7 @@
         ] }
       ] },
 
-      { place: 'Iwatodai · Behind the Strip', time: 'Daytime', bg: 'portisland-back-streets', soft: true },
+      { place: 'Iwatodai · Behind the Strip', time: 'Daytime', bg: 'eqx-iwatodai-corner-lot', soft: true },
       // BG: eqx-iwatodai-corner-lot — a quiet back corner of a Japanese town on a bright autumn morning: a small fenced car park where a building used to stand, a utility pole, a vending machine, a few faded bunches of flowers tied to the fence, newer apartment blocks behind.
       { n: "It wasn't far. Behind the Strip, two streets back, where the shops gave out and the town turned into apartment blocks and vending machines and laundry on balconies. A corner. A small car park with a chain-link fence round it and six spaces and two cars, and a utility pole, and a vending machine humming to itself in the sun." },
       { n: "There'd been a building here. Solar could see where. The car park was too new for the street, the asphalt too black, and the apartment blocks on either side had blank walls where they'd once joined something." },
@@ -727,6 +731,7 @@
       { s: 'ken', f: 'neutral', t: "And somebody's counting. In my voice. She said it's my voice. She played it for me. It counts to fourteen and starts again." },
       { s: 'ken', f: 'neutral', t: "I'd like to go down there. With Koromaru. When I'm ready. I'd like to see what happens if I stop counting." },
       // CG: eqx-ken-ginkgo — a small playground carpeted in bright yellow ginkgo leaves, a boy in a school blazer on a bench with a small worn notebook open on his knee, a girl beside him, a white dog resting his chin on their stacked hands, a bunch of white chrysanthemums' empty cellophane folded on the bench.
+      { cg: 'eqx-ken-ginkgo' },
       { choose: [
         { t: "I'll be there. And so will he. He'll go wherever you go.", notes: 3, then: [
           { n: "Koromaru, at his name, lifted his head off their hands and looked at Ken, and then at her, and then, without any fuss at all, got up and put his front paws on the bench and his head on Ken's shoulder, heavily, the whole weight, the way he had in June when the card went back in a pocket." },
@@ -741,6 +746,7 @@
           { n: "She didn't say anything. She sat beside him in the gold leaves and let him want it, the whole enormous impossible thing, out loud, on a bench, without telling him it was too big or too small or anything at all, and after a while he took a long breath, all the way down, and let it go, the way you'd put a heavy bag down at the end of a long walk." }
         ] }
       ] },
+      { cg: null },
 
       { place: 'Iwatodai Dorm · Front Hall', time: 'Night', bg: 'iwatodaidorm-livingroom-night-spring', soft: true },
       { n: "At the dorm Koromaru went to the door and turned twice and lay down along the bottom of it. Ken's futon was there. Ken took his blazer off and hung it up and put the notebook in the inside pocket and lay down on the futon in his good shirt, on top of the covers, with his hand on the dog's back." },

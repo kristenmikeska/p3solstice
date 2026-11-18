@@ -404,6 +404,7 @@
       { s: 'jihoon', f: 'neutral', t: "...So tell me. Tell me I can stay. If you say it, I'll stop thinking about it and just do it. That's how it works with me. You know that. You've known that since we were six." },
       { n: "He wasn't looking at her. He was looking at the lamps in the water, broken up and put back, broken up and put back. The dog on his knee looked at them too, with its stitched face that had never done anything wrong in its life. The cough drop clicked against his teeth. He was waiting the way he waited at the crane game, with his whole body, as if the answer might come down over the pile and pick something up." },
       // CG: eqx-cough-drops — a canal at dusk after rain, a line of lamps doubled and broken in fast water, a boy in a jacket on the low wall with a white dog plush on his knee and a little paper pharmacy bag in his hand, a girl beside him, both looking at the water.
+      { cg: 'eqx-cough-drops' },
       { choose: [
         { t: "Then stay. Nobody here will watch you fall.", notes: 3, tally: { cakes: 1, 'asks.jihoon': 'yes' }, then: [
           { n: "He let out a breath that went all the way down, and his shoulders came down with it, and for a second he looked younger than she'd ever seen him, younger than the old mall, younger than six." },
@@ -422,6 +423,7 @@
           { s: 'jihoon', f: 'neutral', t: "...Okay. Mine. It's heavy. It's really heavy. I'm going to have to carry it round like the rice ball." }
         ] }
       ] },
+      { cg: null },
       { ifFlag: 'eqx-jihoon-roof', then: [
         { n: "The lamps along the canal were all lit now. He looked at them, and at her, and his mouth went sideways." },
         { s: 'jihoon', f: 'neutral', t: "...It's not as good as the roof. The lighting. I want to be honest. I've had better." },
@@ -602,7 +604,7 @@
       { s: 'hyunsuk', f: 'happy', t: "Hyunsuk's cousin's guy's never gonna find him, that's the bridge—" },
       { n: "Jaehyuk put a hand flat over Hyunsuk's mouth without looking up from the high-score list. It was very fast, and very practiced, and the whole bench went quiet for exactly as long as it took, and then Jihoon laughed, too loud, and the noise came back." },
       { s: 'jihoon', f: 'happy', t: "It's fine. It's a joke. It's the oldest joke we've got. Come on. I need air. I'm going to die of carpet." },
-      { place: 'Paulownia Mall · Service Alley', time: 'Evening', bg: 'portisland-back-alley-night', music: 'eerie', soft: true },
+      { place: 'Paulownia Mall · Service Alley', time: 'Evening', bg: 'eqx-mall-alley-dusk', music: 'eerie', soft: true },
       // BG: paulownia-service-alley-dusk — the narrow service alley behind a shopping mall at a hot summer dusk: bins, stacked crates, a dripping AC unit, a fire door propped open with a brick, a strip of orange sky at the far end where the alley meets the street.
       { n: "The fire door at the back of the arcade let out onto the service alley behind the mall, and the heat came up off the concrete like a hand on the face. It was the end of the day. The sky at the end of the alley was orange over the street, and the alley itself was already in shadow, bins and stacked crates and the big AC units of every shop in the mall dripping onto the concrete in a row, and it smelled of hot rubbish and frying oil and, faintly, under it, the sea." },
       { n: "Jihoon kicked the brick back into the door so it wouldn't shut on them and leaned against the wall with his eyes closed and his hands in his pockets." },
@@ -629,6 +631,7 @@
       { n: "Jihoon opened his eyes. Solar felt every muscle in his body arrive at the same place at once, the way an animal's does." },
       { n: "*Somebody said you were looking,* the man went on, kindly. *Back in May. Asking around.* He unclasped his gloved hands. In one of them, held out on the flat of his palm, the way a pharmacist hands you a powder, was a little paper fold. White. Neat. The size of a stamp. *For later. No charge. You'll stay a while, won't you. Nobody here will mind.*" },
       // CG: eqx-a-guy — a hot dusk service alley behind a mall, a neat man in a white short-sleeved shirt and thin white cotton gloves holding out a tiny folded paper on his flat palm, his face in shadow against an orange street, a boy against the wall and a girl half in front of him.
+      { cg: 'eqx-a-guy' },
       { choose: [
         { t: "(Step in front of Jihoon.)", notes: 3, then: [
           { n: "She stepped in front of him. She didn't decide to. Her body did it before she'd finished understanding what the paper was, one step to the side, so that she was between the white glove and Jihoon's chest, and she felt Jihoon's hand close on the back of her shirt, a fistful of it, hard, and hold on." }
@@ -640,6 +643,7 @@
           { n: "She took Jihoon's wrist. Inside up. Her fingers over the place where the number was, or wasn't. His pulse was going like something trying to get out of a box. She held on, and he didn't pull away, and he didn't look at her; he was looking at the paper." }
         ] }
       ] },
+      { cg: null },
       { n: "The man waited. He waited with the patience of somebody who had all the time in the world and didn't mind spending it here, in this alley, on this. Then, when nobody moved, he set the little paper fold down on the lid of the nearest bin, carefully, squaring it with one gloved fingertip so it sat neat, and bowed again, and turned, and walked back up the alley toward the street." },
       { n: "He walked out into the orange light, into the crowd going past the alley's mouth on the pavement, and was a white shirt among white shirts, and then wasn't anything." },
       { n: "Jihoon didn't move for a long time. Neither did she. The AC units dripped. Somewhere inside the arcade, faint through the propped door, the racing game played its little victory tune for somebody who wasn't Junkyu." },
@@ -671,7 +675,7 @@
       { n: "At the guesthouse they went round to the kitchen door. Everybody did. Cherry's paper doily was still taped over the glass, white lace, the kitchen light coming through it onto the step in little flowers. Jihoon stopped with his hand on the door." },
       { s: 'jihoon', f: 'neutral', t: "...Come up. Not for— just come up. Just for a bit. I don't want to sit in my room with the window and think about him standing in it." },
       { s: 'jihoon', f: 'serious', t: "And your boyfriend's door is the third one on the left and he's going to hear us on the stairs because he hears everything, and I'm not pretending he won't. I'm just asking anyway." },
-      { place: "Kirijo Guesthouse · Jihoon's Room", time: 'Night', bg: 'kirijo-flat', music: 'romance', soft: true },
+      { place: "Kirijo Guesthouse · Jihoon's Room", time: 'Night', bg: 'eqx-guesthouse-room-night', music: 'romance', soft: true },
       // BG: kirijo-guesthouse-room-night — a small plain guest room at night: a single bed against the wall, a window with the curtain half drawn on a hot summer street, a desk lamp, a white plush dog on the pillow, a photo strip tucked into the mirror frame.
       { n: "His room was small and plain and smelled of him, soap and cough drops and the sweet chemical ghost of the arcade, and it was the messiest room in the guesthouse by a distance, clothes on the chair and the floor and the end of the bed, but the windowsill was clean. The windowsill was the only clean thing in the room. On it, in a row, like things on an altar: the hard gray rice ball in its cling film; the pharmacy's paper bag, folded small; and, propped against the glass, his half of the photo strip, folded along the line so only three showed." },
       { n: "He saw her see them. He didn't say anything. He went and drew the curtain across the window, all the way, and checked the edges, and turned on the desk lamp instead of the ceiling light, so the room went small and gold." },
@@ -711,7 +715,7 @@
     { after: '10/7', title: '6: under the clock', place: 'Port Island Station · Under the Clock', time: 'After School', music: 'tender', scene: [
       { bg: 'gamepanic-inside' },
       { n: "He wasn't at Game Panic. Asahi was at the crane machine on his own, playing it without any interest, the way you'd keep a seat warm for somebody, and when he saw Solar he took one hand off the stick and pointed, without a word, at the floor, and then sideways, toward the station, and went back to the claw." },
-      { place: 'Port Island Station · Central Concourse', time: 'After School', bg: 'station-concourse-evening', soft: true },
+      { place: 'Port Island Station · Central Concourse', time: 'After School', bg: 'eqx-station-concourse-clock', soft: true },
       // BG: portisland-station-clock — a big station concourse on an autumn afternoon, a tall old-fashioned clock on a post in the middle of the floor, a low bench beneath it, crowds going past in long coats, light slanting through high windows.
       { n: "October had come into the station before it came anywhere else. It came in through the doors with the crowds, on their coats, the first coats of the year, and on the wind that pushed in every time the doors slid open, and it smelled of rain on the platforms and roasted chestnuts from a cart by the north exit. The big clock stood in the middle of the concourse on its iron post, old-fashioned, with a white face and black hands and a second hand that ticked, actually ticked, you could hear it if you stood under it between trains." },
       { ifEvent: 'eqx-1023', then: [
@@ -777,6 +781,7 @@
         { n: "At the far exit. Across the concourse, through the crowd, under the other clock, the small one over the south doors. Navy. Quilted. Over a gray sweater. A woman's back, short, brisk, black hair cut blunt at the shoulder, standing still in a river of people going past her, facing the doors, as if she were waiting for somebody who'd taken too long." },
         { n: "Solar didn't breathe. The woman didn't turn round. The crowd closed over her and opened again, and she was still there, still facing away, perfectly still, and there was something about the way the vest sat on her shoulders, a little high, a little loose, like a coat on the back of a chair, and Solar knew, the way she'd known in the garden, without seeing it, where the seam was." },
         // CG: eqx-under-the-clock — a busy station concourse in autumn seen from a bench beneath a tall old clock: a boy with a thermos looking the other way, and far across the crowd under a second, smaller clock, the back of a short woman in a navy quilted vest, standing perfectly still while everyone flows past her.
+        { cg: 'eqx-under-the-clock' },
         { choose: [
           { t: "(Stand up. Stand where he can't see the far exit.)", notes: 3, flag: 'eqx-jihoon-vest', then: [
             { n: "She stood up. She didn't decide to; she was up, stepping in front of the bench as if she wanted to stretch, putting her body between Jihoon's eyes and the south doors, and she stood there with her back to the clock and her heart going like a fist on a door, and looked at him, and smiled, the brightest one she had." },
@@ -793,7 +798,8 @@
             { n: "She kept watching. She made herself. She watched the back of the navy vest under the small clock with Jihoon talking beside her about noodle stands and didn't look away, didn't blink, the way Cherry watched a mirror, the way you'd watch a door you knew something was behind, and the woman stood there, and stood there, waiting." },
             { n: "Then the down train came in and the crowd came through the barrier in a wave and when it had passed the woman was gone, and nobody had come through the south doors to meet her, and Solar realized her own hands were folded in her lap, tight, one over the other, like somebody at a funeral, and made them come apart." }
           ] }
-        ] }
+        ] },
+        { cg: null },
       ] },
       { n: "Jihoon stood up. He put the thermos down on the bench and wiped his palms on his jeans and looked across the concourse at the little drugstore by the east exit. White light, a green cross, rows of shelves you could see through the glass. People going in and out of it with their umbrellas." },
       { s: 'jihoon', f: 'neutral', t: "I need cough drops. Actual cough drops. It's October, everybody's got a throat." },

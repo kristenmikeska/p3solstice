@@ -357,10 +357,12 @@
       { n: "She looked at the line through *one year*. It was a very neat line. It had been drawn with a ruler." },
       { s: 'mitsuru', f: 'neutral', t: "Legal has given me until the end of the month. They've given me until the end of the month twice. I've never been late with a signature in my life. I've had it on my desk for weeks with a line through the only box that matters." },
       // CG: eqx-the-term — a dim command room with dark monitors, one green-shaded lamp on a long polished table lighting a printed form with one box crossed out, a pen laid exactly parallel to its edge, a woman's hand flat beside it.
+      { cg: 'eqx-the-term' },
       { s: 'mitsuru', f: 'neutral', t: "So. The question. The one I rehearsed." },
       { s: 'mitsuru', f: 'serious', t: "Tell me what to write. I'd like someone else's hand on it. I can't seem to make mine do it. I'd like you to say a term out loud, any term, and I'll write it down, and the legal office will stop phoning, and I'll be able to sleep." },
       { n: "She held the pen out. Not to give it. Just to have it in the air between them, the way you'd hold out a hand to see if somebody would take it." },
       { s: 'mitsuru', f: 'sad', t: "If you said *indefinitely*, I'd write *indefinitely*. I want to be very honest that that's the word I'd like to hear. I've written it on scrap paper. Several times. It looks wonderful." },
+      { cg: null },
       { choose: [
         { t: "Write indefinitely. Keep it. Keep all of us.", notes: 3, tally: { cakes: 1, 'asks.mitsuru': 'yes' }, then: [
           { n: "Mitsuru let out a breath. It went on for a long time. She didn't write it on the form. She opened the black notebook to a clean page and wrote it there first, small and upright and perfect, *indefinitely*, the way you'd copy out a word you meant to learn, and looked at it, and laid the pen down parallel to the edge again." },
@@ -402,7 +404,7 @@
       { n: "She capped the marker and went up the stairs. Solar stood in the lounge looking at the board in the light from the hall, at the two small gray numbers in the corner of a column full of names, and found she'd started counting the rooms in this building instead, the doors down every corridor upstairs with somebody asleep behind each one, and that there were a great many more than eight, and that it didn't help at all." }
     ] },
     { after: '7/8', title: '4: from the back', place: 'Port Island Station · Café Terrace', time: 'Evening', music: 'city', scene: [
-      { bg: 'portisland-station-night' },
+      { bg: 'eqx-cafe-terrace-july' },
       // BG: portisland-cafe-terrace-evening (as rank 1) — the same terrace on a hot July evening, the awning rolled back, the patio heater dark for once, the sky still light over the monorail.
       { n: "The café had turned the heater off. It had taken them until the second week of July, and somebody had finally been brave enough, or hot enough, to reach up behind the tall steel column on the terrace and flick the switch, and when Solar came up the steps at six forty-four Mitsuru was sitting under it in a white blouse with her jacket folded on the next chair, looking up at the dark grille where the orange had been as if it had resigned without notice." },
       { s: 'mitsuru', f: 'neutral', t: "They didn't consult me. Which is correct. It's their heater." },
@@ -472,7 +474,7 @@
         ] }
       ] },
 
-      { place: 'Port Island · Waterfront Lot', time: 'Evening', bg: 'port-island-pier', soft: true },
+      { place: 'Port Island · Waterfront Lot', time: 'Evening', bg: 'eqx-kirijo-lot-evening', soft: true },
       // BG: port-island-kirijo-lot-evening — a wide empty concrete lot behind a pale warehouse on a bay waterfront at summer dusk, painted parking lines faded nearly to nothing, two tall floodlights coming on, stacked shipping containers at one edge and the water at the other.
       { n: "The lot was a flat gray plain the size of two football pitches, behind a warehouse with KIRIJO in tall pale letters along the top and nothing in its windows, and the floodlights were coming on as they rolled in, one, then the other, buzzing, so that the concrete went from gold to white under them in two stages while the sky over the water was still pink. There were faded parking lines on it that nobody had parked in for years. There were gulls. There was one guard in a hut by the gate, who saluted Mitsuru with two fingers and then went very carefully back to his newspaper." },
       { n: "Mitsuru stopped the bike in the middle of all of it and got off and stood beside it with the engine still ticking, and pointed at the seat." },
@@ -509,6 +511,7 @@
       { s: 'mitsuru', f: 'flustered', t: "You've got it. Yes. You've got it. I'm aware that you've got it. I'm simply— I'm holding on. That's what it's for. That's what this part's for." },
       { n: "She went round again, along the water side of the lot where the floodlights ended and the concrete ran out to a low steel rail and then nothing but the bay, black now, the lights of Iwatodai across it in a long low scatter, and the warm wind came off the water and into her face, and Mitsuru's hands stayed where they were. Then, on the long straight, slowly, Solar felt them change. Not let go. Settle. The fingers loosening, and the weight coming forward, and Mitsuru's helmet coming to rest, very lightly, between Solar's shoulder blades, the way a tired person leans their head on a train window." },
       // CG: eqx-mitsuru-passenger — a red motorcycle on a wide floodlit lot by a dark bay at night, a girl driving with her visor up and her eyes on the road, a red-haired woman riding behind her for once, both hands on the girl's waist, her helmet tipped forward against the girl's back, the lights of a town across the water.
+      { cg: 'eqx-mitsuru-passenger' },
       { choose: [
         { t: "(Keep going. Don't say anything.)", notes: 3, then: [
           { n: "She kept going. Round the lot, and round again, along the water and back under the lights, and didn't say anything, and Mitsuru didn't say anything, and the engine said everything there was to say for both of them, steady, low, the only sound for a kilometer." }
@@ -524,6 +527,7 @@
           { n: "She didn't take her head off Solar's back while she said it." }
         ] }
       ] },
+      { cg: null },
       { n: "When she stopped, finally, back in the middle of the lot, and put her feet down flat the way she'd been told, Mitsuru didn't get off at once. She sat there behind her with her hands still on Solar's waist and the engine ticking and the gulls complaining somewhere over the containers, and then she took her hands back, one and then the other, and put them on her own knees, and sat up straight." },
       { s: 'mitsuru', f: 'neutral', t: "Look at your watch." },
       { n: "Solar looked. Mitsuru, behind her, was already looking at her own. Forty minutes, by both of them, since the gate. The guard's clock in the hut window, when they rolled past it on the way out, said the same, to the minute. The sky had gone from pink to dark blue in exactly the time a sky should take." },
@@ -558,7 +562,7 @@
       { n: "And next to it, after a moment, where she'd always drawn the dash, she drew nothing at all." }
     ] },
     { after: '8/27', title: '5: a paper bag', place: 'Port Island Station · Café Terrace', time: 'Evening', music: 'city', scene: [
-      { bg: 'portisland-station-night' },
+      { bg: 'eqx-cafe-terrace-august' },
       // BG: portisland-cafe-terrace-evening (as rank 1) — the same terrace at the very end of August, the light going orange early, a few dry leaves blown in against the railing, the heater dark.
       { n: "The last Tuesday of the summer holidays had the smell of every last day of every summer, hot dust and sunscreen and the first dry leaf that had come down too soon, and the terrace was full for once, students who'd come into the city to buy their stationery and had sat down because the light was nice, so that Mitsuru's table under the dead heater was the only quiet one, and the waiter had put a little RESERVED card on it that Solar was fairly sure the café had never owned before this year." },
       { n: "Mitsuru wasn't alone at it." },
@@ -682,7 +686,7 @@
       { n: "At midnight, in the red, Solar lay awake and heard it through the wall: not the drawer, this time, and not the watch. A small dry crinkle of paper. Then nothing. Then, a long time later, very quietly, the crack of something small and sugary between someone's back teeth, the way a girl eats the last one on a staircase, when nobody's going to come up it tonight after all." }
     ] },
     { after: '9/28', title: '6: three names', place: 'Port Island Station · Café Terrace', time: 'Evening', music: 'tender', scene: [
-      { bg: 'portisland-station-night' },
+      { bg: 'eqx-cafe-terrace-autumn' },
       // BG: portisland-cafe-terrace-evening (as rank 1) — the same terrace on the first cold evening of autumn, the tables empty, dry leaves under them, the one patio heater lit orange again.
       { n: "The heater was on." },
       { n: "That was the first thing Solar saw, coming up the station steps on Tuesday at six forty-four, before she'd let herself look for anything else. The first cold evening of the autumn, a thin wind off the bay with an edge on it, the trees round the station dropping their leaves all at once as if they'd had enough, and the tall steel column on the terrace glowing orange again over one table. Somebody had switched it on. Somebody had come out and reached up behind it and flicked the switch, on a Tuesday, at the usual time, for the usual table, five days after the bridge, without knowing whether anyone would come and sit under it." },
@@ -762,6 +766,7 @@
       { n: "She stopped. She sat with her hand on the paper bag and her eyes on the bridge, and Solar understood, all at once, the way you understand a word you've been reading for a year without looking up: what it was Mitsuru had been asked for, all year, by every cup and every form and every room made up in a house by the river. Not to stay. To keep. To hold on to all of them, so hard, so carefully, so lovingly, that none of them could ever go anywhere again. Mitsuru, of all people, who'd spent a whole year last year learning to let one girl go." },
       { n: "And that she knew. That she'd known since the bridge. That she was sitting on her hands." },
       // CG: eqx-mitsuru-heater — a red-haired young woman in a gray suit alone at a small metal café table under a glowing orange patio heater on a cold autumn evening, one hand flat on top of a creased brown paper bag, dry leaves under the table, a long lit bridge far off across the dark bay behind her.
+      { cg: 'eqx-mitsuru-heater' },
       { choose: [
         { t: "Don't sign it. Not because I'm asking. Because you already know you won't.", notes: 3, then: [
           { s: 'mitsuru', f: 'neutral', t: "...No. I won't." },
@@ -783,6 +788,7 @@
           { n: "She didn't let go of the wrist for a long time. When she did, it was one finger at a time, the way you'd unpick a knot you wanted to be able to tie again." }
         ] }
       ] },
+      { cg: null },
       { flag: 'eqx-floor-mitsuru' },
       { ifFlag: 'eqx-mitsuru-pending', then: [
         { s: 'mitsuru', f: 'neutral', t: "Your form is still in my folder. *PENDING.* In coffee. It's the only thing in that folder that isn't finished." },

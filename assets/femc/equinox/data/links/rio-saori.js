@@ -288,7 +288,7 @@
       { n: "She found she didn't mind. She found she was glad. She stood there on the hill with her hands in her pockets and watched them until the bus came, and they both got on it, both of them, though only one of them lived that way." }
     ] },
     { after: '6/8', title: '3: next year (if)', place: 'Gekkoukan High · Tennis Courts', time: 'After School', music: 'tender', scene: [
-      { bg: 'gekkoukan-tennis-courts' },
+      { bg: 'eqx-tennis-courts-rain' },
       // BG: gekkoukan-tennis-courts-rain — the school tennis courts on a wet summer afternoon: puddles on the green surface, the net sagging with rain, a covered bench under the gym eaves with drips running off the gutter.
       { n: "The courts were under water. Not deep, a skin of it, the whole green surface gone glassy and gray and printed with the sky, the net sagging in the middle under the weight of its own wet, and every white line drowned and wavering like something seen through a fish tank. Nobody was playing. Nobody could have. The tennis club had been sent to do sit-ups in the gym, and Solar could hear them through the open fire door, counting, forty voices, out of time." },
       { n: "Rio and Saori were on the bench under the gym eaves, the only dry strip of anything, with the gutter above them dripping a bead curtain in front of their knees. Rio had her racket across her lap and was re-taping the grip, slowly, very badly, with a lot of muttering. Saori had the gray notebook open and wasn't writing in it." },
@@ -348,6 +348,7 @@
       { s: 'saori', f: 'sad', t: "I want to rub it out. I've had the eraser on it four times. I just want to know if I'm allowed. If you say I can, I'll rub it out, and then it's just *next year*, like a normal person's list, like everybody else's, and I'll stop being frightened of my own handwriting." },
       { n: "She held the eraser over the page. A small pink one, the kind you'd buy in a pack of ten, already worn to a slant at one end. Rio was looking at the courts, at the drowned lines, very hard, with her jaw set, and her hand had found the edge of the bench between them and was gripping it." },
       // CG: eqx-next-year-if — an open gray notebook on a bench under dripping gym eaves, a pencilled list headed 'Next year (if)', a small pink eraser held over the word in brackets; three girls' knees in school skirts, a tennis racket across one lap.
+      { cg: 'eqx-next-year-if' },
       { n: "The rain dripped off the gutter in its curtain. On the other side of it the courtyard was gray and wet and empty, and the forty voices in the gym had stopped counting, and in the quiet Solar could hear, very faintly, from somewhere past the courtyard, from the direction of the well, rain falling on wood, softly, like rain on a drum with a hand laid flat on it." },
       { choose: [
         { t: "The if is mine. The page is yours. Write it like you'd do all of it anyway.", notes: 2, tally: { choose: 1, 'asks.rio-saori': 'choose' }, then: [
@@ -371,6 +372,7 @@
           { s: 'rio', f: 'serious', t: "It's fine. It's fine. We've got this year. The list's still good. We'll do the whole list. With the if on. Brackets are just punctuation. I passed punctuation." }
         ] }
       ] },
+      { cg: null },
       { place: 'Gekkoukan High · Front Gate', time: 'Evening', bg: 'gekkoukanhigh-summer', soft: true },
       { n: "The rain stopped while they were walking out. All at once, the way it did that June, as if somebody had turned off a tap, and the three of them came out of the gate into a street gone suddenly bright and steaming, every puddle with the sky in it, every leaf dripping in the low gold light." },
       { n: "They went the long way, round the gym, not through the courtyard. They always did now. Nobody had said so." },
@@ -451,6 +453,7 @@
       { n: "*stay*" },
       { s: 'saori', f: 'sad', t: "It wasn't there in April. I'd have seen it. I look at that card every week. It came the same night as the strips. I think it came the same night as everything." },
       // CG: eqx-pressed-word — a worn buff library card held up against a white summer sky between a girl's fingers, a first name in faded ink and a long blank space after it, and in the blank, visible only where the light comes through, a heavy word pressed into the card with no ink.
+      { cg: 'eqx-pressed-word' },
       { choose: [
         { t: "(Give it back to her. Gently.)", notes: 3, then: [
           { n: "She gave it back. Saori took it in both hands and slid it into the back of the notebook, face down, behind the strips, and closed the cover, and put her hand flat on it again." },
@@ -468,6 +471,7 @@
           { s: 'rio', f: 'serious', t: "She's not looking. I'm watching her not look. Every day. It's a full-time job." }
         ] }
       ] },
+      { cg: null },
       { n: "Rio stood up. She stood up all at once, the way she did when she'd decided something and didn't want to give it time to be argued with, and picked up two rackets from beside the cart and held them out, one to Saori, one to Solar." },
       { s: 'rio', f: 'serious', t: "Okay. That's enough. That's enough reading. We're playing tennis." },
       { s: 'saori', f: 'flustered', t: "There are three of us. Three people can't play tennis. It's a game for two or four. I've read the rules. I'm sorry. I read the rules." },
@@ -505,7 +509,7 @@
       { n: "She put them back. Rio walked her to the bus. Solar went up the hill, and at the top she looked back, the way she always did now, and they were at the bus stop under the shelter's light, side by side, with the space between them, and Rio was holding up her racket against the sky, swinging it slowly, showing Saori something, a serve, the shape of a serve, over and over, while Saori watched and didn't write anything down." }
     ] },
     { after: '7/29', title: '5: from the stands', place: 'Port Island · Municipal Courts', time: 'Daytime', music: 'joy', scene: [
-      { bg: 'gekkoukan-tennis-courts' },
+      { bg: 'eqx-municipal-courts' },
       // BG: eqx-municipal-courts — a public tennis complex by the bay in high summer: eight hard courts in a row, a small concrete grandstand with a shade roof on one side, banners for a prefectural high-school tournament, heat shimmering off the surface, the sea glinting past the far fence.
       { n: "The municipal courts were on the bay side of Port Island, eight of them in a row with the sea glittering behind the far fence, and the heat came up off the hard green surface in a shimmer you could see, so that the players at the far end wobbled like reflections in a pool. Banners on the fence. A tent with a scoreboard and a man with a megaphone. The smell of sunscreen and hot rubber and the sea." },
       { n: "Saori had drawn a map, and the map was right. The stands were a little concrete grandstand on the shady side, six rows, and she was in the third row, at the end, under a white parasol, with a cool box at her feet, a towel folded on her knee, a bag of rice crackers, a bottle of sports drink for Rio wrapped in a wet cloth to keep it cold, and the gray notebook open on her lap with a pencil in the spine. She'd saved the seat beside her with a hat." },
@@ -659,6 +663,7 @@
       { s: 'saori', f: 'neutral', t: "And Rio's in there too. I can hear her laughing. At the table. You're both in there and it's warm and the lamp's on and you're both asking me to come in and I want to so much I wake up with my hand out." },
       { n: "Solar felt it go down her back, the line, nape to spine, cold and exact, the way it had gone all year. Her own voice. At a gate. Saying *all three of us*. She knew how it would sound. She knew exactly how kind she would sound." },
       // CG: eqx-at-the-gate — a dream: a riverside gate at dusk with a lamp lit in a long low room beyond it and a persimmon tree over the wall, and at the gate, seen from behind, a schoolgirl with a gray notebook held to her chest, one hand lifted toward the latch.
+      { cg: 'eqx-at-the-gate' },
       { choose: [
         { t: "It isn't me. I'd never ask you to come in there.", notes: 3, then: [
           { s: 'saori', f: 'neutral', t: "I know. I know that. Awake I know that. I'm sorry. Asleep it's just your voice, and I've never once in my life not done something your voice asked." },
@@ -677,6 +682,7 @@
           { s: 'saori', f: 'sad', t: "...Okay. Okay. I'll remember that. That's a thing I can remember asleep. Somebody holding it shut." }
         ] }
       ] },
+      { cg: null },
       { n: "Rio stood up. She stood up the way she did when she'd decided something, all at once, and walked to the fence, and stood there with her back to them and her fingers hooked in the wire, looking at court two, where Mori was serving into the net." },
       { s: 'rio', f: 'serious', t: "I got a letter." },
       { n: "She said it to the court. Saori went very still on the bench." },

@@ -590,7 +590,7 @@
     cast: { solar: 'Solar', mitsuru: 'Mitsuru', mrsoka: 'Mrs. Oka', 'kim-dad': 'Mr. Kim', 'taesang-strangers': 'Taejoon', 'jaesang-runners': 'Jaesang', akihiko: 'Akihiko', ken: 'Ken', chaewon: 'Chaewon' },
     scene: [
     { ifFlag: 'dead.shinjiro', then: [
-      { place: 'Iwatodai · Funeral Hall', time: 'Evening', bg: 'naganaki-shrine-night', music: 'tender' },
+      { place: 'Iwatodai · Funeral Hall', time: 'Evening', bg: 'eqx-funeral-hall', music: 'tender' },
       // BG: eqx-funeral-hall — (as Act III) a small plain funeral hall in a Japanese residential street at dusk, white and black striped curtains over the entrance, paper lanterns, wreaths on stands.
       { n: "They buried him on Tuesday." },
       { n: "The same small hall two stops down the line, the same black and white curtains, the same street of shuttered shops; the man at the desk recognised Mitsuru and bowed very low and didn't say anything. There was no photograph. Nobody had one. In the end Minji gave them a frame from her camera, from June, from the dorm kitchen: Shinjiro at the stove with his back half turned, the ladle in his left hand, looking over his shoulder at something off the edge of the frame with an expression that wasn't quite a smile. She'd printed it at the konbini at midnight. It was a little blurred. It was the most like him of anything." },

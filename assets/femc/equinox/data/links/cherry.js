@@ -311,7 +311,7 @@
           { n: "She put it in her bag, carefully, on top of her books. It would be squashed by the time she got there. Cherry would notice. Cherry noticed everything, and would make a face about it, and the face was half the point." }
         ] }
       ] },
-      { place: 'Iwatodai Station · The Bakery', time: 'Evening', bg: 'iwatodai-station', soft: true },
+      { place: 'Iwatodai Station · The Bakery', time: 'Evening', bg: 'eqx-bakery-inside', soft: true },
       // BG: iwatodai-bakery-inside — a tiny old bakery by a train station at closing: a glass counter with cream buns and melon bread on paper doilies, wooden trays on racks, a flour-dusted back counter, warm yellow light, rain on the window.
       { n: "The bakery by the station was the size of a large closet, warm as an oven because it more or less was one, and smelled so strongly of butter and burnt sugar that it hit you in the doorway like a hand on the chest. Wooden trays on racks, mostly empty at this hour. A glass counter with the last of the day laid out on paper doilies: three melon breads, a curry bun, a row of cream buns like a row of sleeping cats." },
       { n: "Behind the counter, in a white apron and a white paper cap pinned to the top of her head at an angle that was either deliberate or a crime, was Cherry." },
@@ -385,6 +385,7 @@
       { s: 'cherry', f: 'serious', t: "If I stayed. If I just— didn't go back. Nobody'd need a bouncer. I could stop counting. Forever. I could hand in the job. I could just be some girl in a paper hat who sings enka badly." },
       { s: 'cherry', f: 'neutral', t: "So tell me I can stop. That's all. You're the only person who knows both of me. Tell me I'm allowed to stop counting, and I'll stop. I'll just stop. I'll put it down right here on this wall." },
       // CG: eqx-bread-girl — a low wall by a fast canal at dusk after rain; a girl with flour on her forearms and a rolled bakery apron in her lap holding half a melon bread, a friend beside her, lamps doubled in the water.
+      { cg: 'eqx-bread-girl' },
       { n: "She didn't look at Solar while she said it. She looked at her hand on the wall between them, flat, floury, the nails with the white crescents under them, and Solar realized she'd put it there palm down on purpose, the way you'd put down something you'd been carrying a long way, not quite letting go of it yet, just resting it." },
       { choose: [
         { t: "Whether you count is yours. Whether you stay is yours. I'm not your shift manager.", notes: 2, tally: { choose: 1, 'asks.cherry': 'choose' }, then: [
@@ -408,6 +409,7 @@
           { n: "She picked her hand up off the wall and put it back in her pocket, and Solar could see her fingers moving in there, finger and thumb, rubbing together over nothing, counting something, all the way back to the guesthouse." }
         ] }
       ] },
+      { cg: null },
       { place: 'Kirijo Guesthouse · Kitchen Door', time: 'Night', bg: 'kirijo-guesthouse-night', soft: true },
       { n: "At the guesthouse they went round to the kitchen door. Cherry stopped with her hand on it, the way she always did now, and looked at the small square of glass in the top half, where the kitchen light behind made a mirror of it." },
       { n: "She didn't look long this time. She'd stuck something over it. A paper doily, from the bakery, taped at the corners, white lace over the glass, so that the light came through it in little flowers and there was nothing to see in it at all." },
@@ -453,7 +455,7 @@
         ] }
       ] },
       { s: 'cherry', f: 'neutral', t: "Come to the bakery. He closes at six. He lets me use the oven after, if I clean it after. It's the best deal anybody ever gave me." },
-      { place: 'Iwatodai Station · The Bakery', time: 'Evening', bg: 'iwatodai-station', music: 'tender', soft: true },
+      { place: 'Iwatodai Station · The Bakery', time: 'Evening', bg: 'eqx-bakery-inside', music: 'tender', soft: true },
       // BG: iwatodai-bakery-inside — a tiny old bakery by a train station at closing: a glass counter with cream buns and melon bread on paper doilies, wooden trays on racks, a flour-dusted back counter, warm yellow light, rain on the window.
       { n: "The bakery after closing was a different place. The shutter was half down over the front so the station's light came in under it in a long low bar across the floor, and the racks were empty, and the glass counter was wiped clean and smelled of vinegar, and the whole room was warm still from the day's ovens, warm as the inside of a coat, and dim, except for one bulb over the back counter where Mr. Bakery had left out a bowl, a whisk, a sieve, a bag of flour, and a dozen eggs in a row in their carton like a class photograph." },
       { n: "The radio in the back was playing enka, very softly. A woman singing about a harbor. Mr. Bakery was nowhere; Cherry said he went up the stairs at the back at six every evening and came down again at four in the morning and in between, as far as she could tell, did not exist." },
@@ -473,6 +475,7 @@
       { s: 'cherry', f: 'serious', t: "...It's warm." },
       { n: "It was. Solar crouched and put two fingers in beside Cherry's hand and it was warm, all the way down, the way a bed is warm when someone's just got up out of it. Fine. So fine it was hardly there, finer than the powder at the bottom of a box of chalk, nothing like the flour in Mr. Bakery's bin, nothing like flour at all. It slid off her fingers like water. It smelled sweet. Sweet at the very back, the way a room smells sweet when you come in from the cold and somebody's been sleeping in it." },
       // CG: eqx-crane-sack — dusk in a tiny wet back yard behind a bakery, geraniums in pots, a brown paper flour sack printed with faded red cranes sitting on a step, and two girls crouched over it, one with her hand buried to the wrist in flour so fine it looks like smoke.
+      { cg: 'eqx-crane-sack' },
       { choose: [
         { t: "Cherry. Take your hand out.", notes: 3, then: [
           { n: "Cherry looked at her. Then at her own hand, buried to the wrist in the warm white. She took it out. It came out clean, which was wrong, which Solar noticed and Cherry didn't, or did and wouldn't say: flour sticks, flour always sticks, and her hand came out of the sack with nothing on it at all, as if the sack had let go of her rather than the other way round." }
@@ -485,6 +488,7 @@
           { n: "She folded the top over, twice, the way it had been, so the cranes lined up, and pressed it flat with both hands, and kept her hands on it. Cherry watched her do it. Cherry's own hand was still white to the wrist, and she held it a little away from her body, the way you'd hold a hand you'd burned." }
         ] }
       ] },
+      { cg: null },
       { n: "Mr. Bakery came out through the beads." },
       { n: "He didn't look at either of them. He went past them into the yard in his slippers and picked the sack up, with the card still in it, by the very top, at arm's length, the way you'd pick up something dead, and carried it across the yard to the drain by the bins and tipped it." },
       { n: "It poured out of the sack in a long soft white rope and went into the drain and didn't go down. It sat on the water in the grate. It lay on the rain in the yard in a skin, white, and floated, and didn't sink, and didn't dissolve, and Mr. Bakery stood over it with the empty sack and watched it float for a long time, and then he folded the sack small and opened the little iron door in the back wall where he burned the trays' paper, and put it in, card and all, and shut the door." },
@@ -587,6 +591,7 @@
       { n: "Cherry turned her head and looked at the real bench. Solar did. Asahi at one end with his can. At the other end, where his free hand rested on the slats, nobody. Nothing. A paper plate with a few chips on it." },
       { n: "They looked back at the glass." },
       // CG: eqx-twelve — the dark little window of a roof door holding the reflection of a rooftop party under fairy lights; on a bench by a water tank, one boy with a can at one end and, at the other end, only in the glass, a very upright woman with white-gloved hands folded in her lap, watching the dancing.
+      { cg: 'eqx-twelve' },
       { choose: [
         { t: "(Count with her. Out loud. Again.)", notes: 3, flag: 'eqx-cherry-headcount', then: [
           { n: "They counted again, together, out loud, quietly, Solar's shoulder against Cherry's knee. Real roof first. *One, two, three*, the trio, the boys, Jihoon, Sunoo, Jungwon, Solar herself, *eleven*. Then the glass. *One, two, three.* Slowly. Pointing with their eyes, the way you'd count sheep across a gate." },
@@ -607,6 +612,7 @@
           { n: "Across the roof, by the door, Cherry was looking at the little window. Solar watched her count. Watched her lips. Watched her get to eleven and stop, and close her eyes, and nod, once, short, the way you'd nod to somebody who'd done their job." }
         ] }
       ] },
+      { cg: null },
       { n: "At eleven-fifty Cherry stood up off the crate and clapped her hands twice, hard, like a teacher." },
       { s: 'cherry', f: 'serious', t: "Okay! Off the roof. Everybody. Nobody's on a roof when it goes red, that's my rule, that's Mitsuru's rule, that's everybody's rule. Downstairs. Now. Bring your trash." },
       { n: "They went. Grumbling, laughing, carrying bowls. Cherry stood at the roof door with the clipboard and counted them past her one at a time, a touch on each shoulder as they went, the way you'd count children off a bus. Jungwon. The trio. The boys. Jihoon, last but one, still in his crown, who stopped in the doorway and looked at her face." },
@@ -618,7 +624,7 @@
       { n: "She went down. Solar stood on the step below the door. She didn't look at the little window above her head. She didn't need to. She could feel the warm coming off the glass on the back of her neck the whole way down the stairs, like somebody watching a child in a school play, fondly, without blinking." }
     ] },
     { after: '10/1', title: '6: the key', place: 'Iwatodai Station · The Bakery', time: 'After School', music: 'tender', scene: [
-      { bg: 'iwatodai-station' },
+      { bg: 'eqx-bakery-inside' },
       // BG: iwatodai-bakery-inside — a tiny old bakery by a train station at closing: a glass counter with cream buns and melon bread on paper doilies, wooden trays on racks, a flour-dusted back counter, warm yellow light, rain on the window.
       { n: "The shutter on the bakery was half down at four in the afternoon, which it never was. Solar ducked under it into the smell of butter and the warm, and it took her a moment, the way it takes a moment to understand what's missing from a room, to hear what was wrong." },
       { n: "The radio was off. No enka. No harbor, no rain, no woman singing about a man who'd gone to sea. Just the oven ticking as it cooled, and the station announcements through the wall, and Cherry." },

@@ -56,7 +56,7 @@
   approach: "At the velvet rope outside Club Escapade a girl in a borrowed staff lanyard is standing very straight with a metal hand counter in her fist, clicking once for every person who goes in, her lips moving, and she doesn't look up until the number comes out right.",
   ranks: [
     { after: '6/27', title: '1: headcount', place: 'Paulownia Mall · Club Escapade', time: 'Evening', music: 'city', scene: [
-      { bg: 'clubescapade-outside' },
+      { bg: 'eqx-clubescapade-door-summer' },
       // BG: clubescapade-door-summer — the side entrance of a nightclub inside a shopping mall on a humid summer evening, a velvet rope on brass posts, a bored doorman on a stool, purple light spilling from the doorway onto tiled floor.
       { n: "Club Escapade didn't open its doors until eight, and even then it opened them the way a cat opens its eyes, slowly, without interest, a slice of purple light and a bass line you felt in your back teeth before you heard it. By half past, on a Friday in summer, the line ran past the shuttered flower shop and round the corner toward the fountain, office workers with their ties in their pockets and girls from the university with their heels in their hands, all of them sticky with the kind of heat that came off the bay at night and sat on the mall like a lid." },
       { n: "At the rope, beside the doorman, there was a girl Solar had last seen sitting in a pile on the atrium floor in the red." },
@@ -83,6 +83,7 @@
       { n: "The first column was in a round, careful hand, the kind you'd learn copying out characters for a teacher. The second leaned forward in a hurry and looped its sevens. The third was small and square and pressed hard enough to dent the page underneath. All three were hers. You could see it in the way every one of them crossed its fives, the same little hook at the end of the stroke." },
       { s: 'chaewon', f: 'neutral', t: "I don't pick. I just write, and whichever one of me is holding the pencil, that's the hand. It changes in the middle of a number sometimes." },
       // CG: eqx-headcount — a young woman in a temporary staff lanyard at a nightclub's velvet rope at night, a chrome hand counter in one fist and a small open notebook in the other, its page ruled with tally marks in three visibly different handwritings, purple light from the doorway behind her.
+      { cg: 'eqx-headcount' },
       { choose: [
         { t: "Mine does that too. Since April.", notes: 3, then: [
           { n: "Chaewon looked up from the page. For a second she didn't say anything at all, and the counter hung still in her fist, and somebody stepped past the rope without being counted." },
@@ -96,6 +97,7 @@
           { n: "Solar took the pencil and made a gate of five strokes at the bottom of the third column, without thinking, the way she'd made them in three different classrooms in three different years. Her fifth stroke had a hook at the end. They both looked at it. Chaewon didn't say anything. She shut the notebook very gently, as if it might wake up." }
         ] }
       ] },
+      { cg: null },
       { place: 'Paulownia Mall · Fountain', time: 'Night', bg: 'paulownia-mall-night', music: 'tender', soft: true },
       { n: "At ten the doorman took over and Chaewon gave him back the counter, reluctantly, the way you hand over a baby, and the two of them walked down to the fountain and sat on its rim with two cans of peach soda from the vending machine. The water had been turned off for the night. It sat in the basin flat and black and full of coins." },
       { s: 'chaewon', f: 'neutral', t: "Five. That's the number I like." },

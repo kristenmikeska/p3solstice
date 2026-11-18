@@ -355,11 +355,13 @@
       { s: 'aigis', f: 'neutral', t: "It is not distance. The warehouses are further. It is the way Fuuka-san says the bridge is. A room where somebody has put a hand over your mouth." },
       { n: "She said it in the voice for sunset times. Then she went back to the top of the street and began again, from one, from the dorm, Mitsuru-san sixty, Akihiko-san fifty-two, and Solar sat beside her on the wall in the red with the blanket round her and listened to her count the whole hill down to the corner, and stop, and go back up to the top, and begin again, all hour, the way you'd walk a perimeter, the way you'd check a latch three times, and didn't ask her to stop." },
       // CG: eqx-census — a dormitory rooftop in the red Dark Hour, the town below drained of light, a straight-backed blonde girl with a ribbon in her hair sitting on the low wall with her head tilted, listening, another girl beside her wrapped in a blanket, the laundry on the line hanging lifted and motionless.
+      { cg: 'eqx-census' },
       { n: "At the end of the hour the lights came back, street by street, from the river outward, and the wind finished its gust, and the laundry fell, and Aigis stopped counting in the middle of a number and turned to Solar on the wall as if she'd only just noticed she was there." },
       { s: 'aigis', f: 'neutral', t: "May I ask you something that is not for the file." },
       { s: 'aigis', f: 'neutral', t: "Last year I had a purpose. It was given to me. I was made for a thing and then I was given a thing to do and the two were the same, and that was very restful, Solar. I did not know until it was gone how restful it was." },
       { s: 'aigis', f: 'sad', t: "This year nobody has given me anything. I keep a census. I check a latch. I stand in doorways. I have given myself small purposes, like Junpei-san gives himself small jobs in the kitchen so that no one will ask him how he is." },
       { s: 'aigis', f: 'neutral', t: "I would like an order. From you. I would like you to tell me to stay beside you. This year. Wherever you go in it. Then I will know what I am for, and I will not have to keep deciding it every night at twenty-three fifty-nine." },
+      { cg: null },
       { n: "She said it the way she said a sunset time. Perfectly level. And she stood very straight at the rail with her hands folded in front of her and her hair lifting at the back in the wind off the bay, and waited to be told." },
       { choose: [
         { t: "Stay beside me, Aigis. That's an order.", notes: 3, tally: { cakes: 1, 'asks.aigis': 'yes' }, then: [
@@ -469,6 +471,7 @@
       { s: 'aigis', f: 'neutral', t: "It began on the ninth of June. The left wrist. When I close the hand. It is not the old hand; the old hand is in a drawer. This one has learned the old one's sound. I do not know how. I did not teach it." },
       { s: 'aigis', f: 'neutral', t: "I believe it is wear. Nobody has looked inside me since March. The Group has a laboratory here. It has the building and the doors and the coffee machine. It does not have my files. Mitsuru-san asked. My files were in the other year too." },
       // CG: eqx-aigis-wrist — on a damp dormitory rooftop at dusk, a girl holding a straight-backed blonde girl's left hand cupped against her own ear like a shell, both of them very still, one red tomato among green ones on a stake behind them.
+      { cg: 'eqx-aigis-wrist' },
       { choose: [
         { t: "Let Mitsuru find someone. Please.", notes: 2, then: [
           { s: 'aigis', f: 'neutral', t: "She has found someone. He is very kind and he has a screwdriver, and he has never seen anything like me. He told me so, twice. I did not let him open the wrist." },
@@ -485,6 +488,7 @@
           { s: 'aigis', f: 'neutral', t: "I find I do not want it repaired. Everything else in me was made to last a very long time. I would like one thing that is wearing out the way a person's things do. So that I know what it is like." }
         ] }
       ] },
+      { cg: null },
       { n: "The red tomato moved on its chopstick in a breath of wind off the bay. Down the hill the streetlamps hadn't come on yet. The sky over the island was the color of the inside of a shell." },
       { s: 'aigis', f: 'neutral', t: "There is a space on my list. The fifth thing. I left it in April. I said I would wait." },
       { s: 'aigis', f: 'neutral', t: "I have stopped wanting to wait. I do not know why. It is not a date. Nothing is due. I only find that I would like the space filled before it rains again." },
@@ -551,7 +555,7 @@
       ] },
       { s: 'aigis', f: 'neutral', t: "Two of us is twos. I checked with the whiteboard." },
 
-      { place: 'Port Island · Seaside Park Beach', time: 'Evening', bg: 'port-island-seaside-park-sunset', soft: true },
+      { place: 'Port Island · Seaside Park Beach', time: 'Evening', bg: 'eqx-seaside-beach-dusk', soft: true },
       // BG: eqx-seaside-beach-dusk — a small city beach on a man-made island at summer sunset, warm flat pink water, an empty lifeguard chair, the long bridge and the lit mainland across the bay, the sand nearly empty.
       { n: "The beach at Seaside Park was emptying out by the time they got there, families folding parasols and shaking out towels and calling children up from the water, and a man with a megaphone on the lifeguard chair saying something about jellyfish to nobody in particular. After Obon you didn't swim, Solar's grandmother would have said in one life and Miseon in another. The dead came back on the tide and the jellyfish came with them." },
       { n: "The sea didn't look like it had heard. It lay flat and pink and warm under the last of the light, barely breathing, and across the bay the mainland was coming on window by window, and the bridge was a long dark line over the water with its lamps not yet lit." },
@@ -569,11 +573,13 @@
         { s: 'aigis', f: 'neutral', t: "That was sinking. Again, please." },
         { n: "The second time Solar was ready. Feet wide, knees bent, hands spread flat under the cool blades of Aigis's back, and when the weight came she took it and held it at the surface, just, and her arms burned, and the water lapped at Aigis's ears and chin and the corners of her mouth and didn't go over." },
         // CG: eqx-aigis-float — a blonde girl lying back on warm pink evening sea, held at the surface by another girl standing chest-deep with her arms braced under her shoulders, both looking up, the bridge a long dark line behind them.
+        { cg: 'eqx-aigis-float' },
         { s: 'aigis', f: 'happy', t: "...This. This is floating." },
         { s: 'aigis', f: 'neutral', t: "I have decided that if somebody is holding you up, it counts. I have decided it just now. I am entering it on the list as done." },
         { n: "She looked at the sky. Solar looked at her looking at it. The first star came out over the island, and Aigis's eyes refocused on it with their small soft click, under the water's edge, the sound coming up through Solar's hands." },
         { s: 'aigis', f: 'neutral', t: "I could walk out from here. Along the bottom. I do not need air. I could walk to the island and back and nobody would have to come with me. Nobody else here could." },
         { s: 'aigis', f: 'neutral', t: "It is the one place I am certain what I am for. Anywhere without air. I said so in April. I have been thinking about it more than I said I would." },
+        { cg: null },
         { choose: [
           { t: "Not tonight.", notes: 3, then: [
             { s: 'aigis', f: 'neutral', t: "Not tonight. Understood." },
@@ -692,11 +698,13 @@
       { s: 'mrsoka', f: 'neutral', t: "You're the one who counts, aren't you. The girl at the big house. Hyein-chan told me. Counting everybody's heart, every night, so you know they're all still there." },
       { s: 'mrsoka', f: 'happy', t: "Well, go on, then, dear. Count me. I don't mind. I've nothing to hide but my age." },
       // CG: eqx-aigis-gate — dusk at a low wooden gate, a persimmon tree heavy with orange fruit bending over the wall, rows of peeled persimmons hanging on strings under the eaves of an old house, a small woman in white gloves on the lit threshold with a paring knife and a curl of peel, a straight-backed blonde girl outside the gate with her head tipped, listening.
+      { cg: 'eqx-aigis-gate' },
       { n: "Aigis's eyes refocused with their small soft click. Solar heard it from where she stood. She heard, too, the other sound, under it, from Aigis's left wrist, as her folded hands tightened on each other: a page turning, once." },
       { s: 'aigis', f: 'neutral', t: "...Seventy-two." },
       { s: 'mrsoka', f: 'neutral', t: "Is that good?" },
       { s: 'aigis', f: 'neutral', t: "It is exactly right." },
       { s: 'mrsoka', f: 'happy', t: "Well. That's all any of us can hope for, isn't it." },
+      { cg: null },
       { n: "She laughed, the short warm embarrassed laugh, and drew the knife round the persimmon the last time, and the peel came away whole and fell coiled onto the step like a sleeping thing." },
       { s: 'mrsoka', f: 'neutral', t: "You're a good girl. Standing guard. Somebody has to, in a town like this." },
       { s: 'mrsoka', f: 'neutral', t: "Only mind you're standing in the right doorway, dear, when it matters. They're so easy to mix up, doorways. They all look the same from the outside." },

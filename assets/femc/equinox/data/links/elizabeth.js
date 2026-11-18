@@ -496,6 +496,7 @@
       { s: 'fisherman', t: "It's a fish, miss." },
       { s: 'elizabeth', f: 'sad', t: "I know. I know it is. I just. I've got hold of it now." },
       // CG: eqx-small-fish — the end of a long concrete pier on a bright hazy summer afternoon, a woman in a blue dress and little blue cap holding a tiny silver fish cupped in her gloved hands over the rail above green water, an open book lying at her feet, an old fisherman on a stool looking up at her.
+      { cg: 'eqx-small-fish' },
       { choose: [
         { t: "(Put your hands under hers. Open them together.)", notes: 3, then: [
           { n: "She put her own hands under Elizabeth's cupped ones, over the rail, so the fish was held in four hands now, and Elizabeth's were shaking very slightly, and then Solar opened hers, and Elizabeth's opened with them, the way they had on the café door, a half-second after, and the fish fell a meter through the bright air and went into the green with a small sound and was gone." },
@@ -512,6 +513,7 @@
           { s: 'elizabeth', f: 'neutral', t: "...I made it a shorter way down. That was the best I could do." }
         ] }
       ] },
+      { cg: null },
 
       { n: "She sat back down on her bucket, slowly, and picked her book up off the concrete, and held it on her knees, and didn't open it for a while. When she did, she turned the pages without looking, the shuffle of cards, and stopped near the back, and held it so Solar could see." },
       { n: "New pages. She knew the faces before she could read the names. Four girls she'd seen last week in the boarding house's big tatami room, dancing to a song with no music, and Yunjin in the doorway watching them as if she'd been punched." },
@@ -608,6 +610,7 @@
       { n: "Flour." },
       { s: 'elizabeth', f: 'neutral', t: "It was there in the morning. On the twenty-seventh. I don't know where it came from. I've tried to brush it out. It won't brush out. It comes back into the fold." },
       // CG: eqx-page-stopped — an old blue-bound book lying open on a small velvet-covered table in a blue room, one page of careful handwriting that stops halfway across a line, a fine pale dust of flour gathered in the fold of the spine, a gloved hand resting beside it and a cold cup of tea.
+      { cg: 'eqx-page-stopped' },
       { choose: [
         { t: "It's flour.", notes: 2, then: [
           { s: 'elizabeth', f: 'neutral', t: "Flour. From baking." },
@@ -618,6 +621,7 @@
           { n: "She wiped it on her black skirt and it left a pale smear that wouldn't come off when she rubbed it, and Elizabeth watched her rub at it, and didn't ask, and Solar didn't say, and the smear stayed there on the black like a fingerprint on glass." }
         ] }
       ] },
+      { cg: null },
 
       { s: 'elizabeth', f: 'neutral', t: "I'd like to do the thing. The thing people do. When somebody's page stops. You had one yesterday. A wake." },
       { s: 'elizabeth', f: 'sad', t: "I wasn't asked. I wouldn't have known what to wear. I'd like to do one here, a small one, if you'll show me how it goes. I've read about it, but I've read about everything, and it's never the same as being shown." },
@@ -754,6 +758,7 @@
       { s: 'elizabeth', f: 'neutral', t: "As if nobody had ever stood here at all." },
       { n: "Solar had heard her say that before. Those words, in that voice, that small puzzled lift at the end. Once. About something else. A door. She stood on the bridge in the wind and tried to remember which door, and for a moment she couldn't, and then for a moment she could, and she didn't say anything, and the bus went past behind them, and she found that her own hand had gone to the rail and was holding on." },
       // CG: eqx-where-they-stood — the middle of a long white bridge over a glittering bay on a bright cold autumn day, a woman in a blue dress and a little crooked blue cap crouched on the walkway with her bare palm flat on a pale scrubbed patch of paving, an old book against her knees, a girl standing behind her holding the rail.
+      { cg: 'eqx-where-they-stood' },
       { choose: [
         { t: "Elizabeth. The mothers. Their pages.", notes: 3, flag: 'eqx-eliz-pages-open', then: [
           { n: "Elizabeth stood up. Slowly. She opened the book, there, in the wind, on the bridge, holding the pages down with the flat of her hand so they wouldn't go, and turned to three pages she didn't have to look for: a woman with a tortoiseshell clip in her hair, a woman with a ring on her right hand, a woman with a laugh you could see even in a photograph." },
@@ -768,6 +773,7 @@
           { s: 'elizabeth', f: 'sad', t: "...Thank you. I don't think I'd have got up on my own. I'd have stayed there reading nothing until someone moved me along." }
         ] }
       ] },
+      { cg: null },
       { ifEvent: 'eqx-pencil', then: [
         { n: "On the way back toward the city Elizabeth stopped once more, at a lamp near the island end, and put her fingertips to the rail, lightly, the way you'd touch the shoulder of someone asleep." },
         { s: 'elizabeth', f: 'neutral', t: "She stands here. Every night. In her coat. With her case at her feet." },

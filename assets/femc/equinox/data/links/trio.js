@@ -102,6 +102,7 @@
       { s: 'jay', f: 'neutral', t: "—all over town. With your bananas. Folding your peels like a psycho." },
       { s: 'niki', f: 'happy', t: "I fold them so they don't make a mess. It's *considerate*." },
       // CG: eqx-three-bowls — three young men in a row at a steaming ramen counter in summer, towels round their necks, one tasting broth from a little spoon with his eyes closed, one laughing with the old cook across the counter, one sitting sideways on his stool with his back to the wall watching the door.
+      { cg: 'eqx-three-bowls' },
       { n: "Solar watched them do it, step off and step on, and thought of Jungwon on the guesthouse step on Sunday with his watch in his hand. *Nobody needed me to be one or the other.* Here were three more. Two ages each, two kinds of trouble each, at a counter, eating ramen in two lives at once, and nobody looking." },
       { choose: [
         { t: "Is it strange? Being both here?", notes: 3, then: [
@@ -119,6 +120,7 @@
           { n: "She ate, and let them talk, and the broth was so rich it coated the back of her throat like a hand, and the steam rolled down the counter, and for a whole bowl nobody asked her to be anything, which was its own kind of meal." }
         ] }
       ] },
+      { cg: null },
       { place: 'Iwatodai Strip', time: 'Night', bg: 'iwatodai-strip-night', music: 'eerie', soft: true },
       { n: "Outside, the Strip was lit up and steaming after the day, the pavement still giving back heat, the neon over the arcade buzzing pink. Sunghoon went back in for his bag. Niki went to the vending machine and stood in front of it for a long time with his hand in his pocket, not choosing anything." },
       { n: "Jay stood beside Solar at the curb and took a cigarette from behind his ear, and didn't light it, and turned it over in his fingers." },
