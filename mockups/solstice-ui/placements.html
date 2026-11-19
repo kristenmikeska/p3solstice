@@ -113,8 +113,8 @@ button, input, select { font: inherit; color: inherit; }
   <button class="btn ghost" type="button" data-outclose>Close</button></div>
 
 <script src="../../assets/femc/portraits/index.js"></script>
-<script src="../../assets/femc/portraits/scale.js?v=186"></script>
-<script src="placements-data.js?v=3"></script>
+<script src="../../assets/femc/portraits/scale.js?v=187"></script>
+<script src="placements-data.js?v=4"></script>
 <script>
 (() => {
   const A = '../../assets/femc/', $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -125,6 +125,12 @@ button, input, select { font: inherit; color: inherit; }
   let adj = {};
   try { adj = JSON.parse(localStorage.getItem(KEY) || 'null') || structuredClone(SEED); } catch (e) { adj = structuredClone(SEED); }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(adj)); } catch (e) {} };
+  /* One-time fixes for nudges saved in this browser before a portrait's canvas changed (Nov 18 2026: Elizabeth's Equinox
+     faces got their shoulders back, a canvas 100 px taller at the bottom, so her y moves down 9.5 to keep her face in place) */
+  const FIXES = [['eliz-shoulders', 'elizabeth-equinox', 9.5]];
+  try { const done = JSON.parse(localStorage.getItem(KEY + '-fixes') || '[]');
+    FIXES.forEach(([id, who, dy]) => { if (done.includes(id)) return; if (adj[who]) { adj[who].y = Math.round(((adj[who].y || 0) + dy) * 10) / 10; save(); } done.push(id); });
+    localStorage.setItem(KEY + '-fixes', JSON.stringify(done)); } catch (e) {}
   const ids = Object.keys(SETS).filter(id => !/^solar(-|$)/.test(id) && FACES[id]).sort();
   const SOLARS = Object.keys(SETS).filter(id => /^solar(-|$)/.test(id) && FACES[id]).sort();
   const EXPR = ['neutral', 'happy', 'sad', 'serious', 'surprised', 'flustered'];
