@@ -86,7 +86,7 @@ button, input, select { font: inherit; color: inherit; }
   <p class="help">Everyone as the speaker beside their world’s Solar. Use Show to see one world at a time, with its Solar first. Click anyone who looks off, nudge them, then press <b>Copy for Claude</b>.</p>
   <input type="search" placeholder="Find…" aria-label="Find a character" data-q>
   <label>Show <select data-mode><option value="speakers">Everyone, A–Z</option><option value="solar">Solar, every version</option>
-    <option value="main">World: Main game</option><option value="runners">World: Runners</option><option value="strangers">World: Strangers</option><option value="hoax">World: HOAX</option><option value="stay">World: Stay</option></select></label>
+    <option value="main">World: Main game</option><option value="runners">World: Runners</option><option value="strangers">World: Strangers</option><option value="hoax">World: HOAX</option><option value="stay">World: Stay</option><option value="equinox">Equinox only</option></select></label>
   <label>Face <select data-face><option>neutral</option><option>happy</option><option>sad</option><option>serious</option><option>surprised</option><option>flustered</option></select></label>
   <label>Placed <select data-only><option value="">All</option><option value="adj">Adjusted only</option><option value="not">Not adjusted yet</option></select></label>
   <span class="count" data-count></span>
@@ -134,7 +134,10 @@ button, input, select { font: inherit; color: inherit; }
   /* Worlds: their names, Solar's base version there, and who stands opposite Solar when her own cards are reviewed in that world */
   const WORLDS = window.SOLSTICE_WORLDS || {};
   const WORLD = { main: ['Main game', 'solar', 'junpei'], runners: ['Runners', 'solar-runners', 'haechan-runners'], strangers: ['Strangers', 'solar-strangers', 'haechan-strangers'],
-    hoax: ['HOAX', 'solar-hoax', 'jungwon-hoax'], stay: ['Stay', 'solar', 'akihiko-stay-hanami'] };
+    hoax: ['HOAX', 'solar-hoax', 'jungwon-hoax'], stay: ['Stay', 'solar', 'akihiko-stay-hanami'], equinox: ['Equinox', 'solar-equinox', 'haechan-equinox'] };
+  /* Persona 3: Equinox (Nov 18 2026): only the faces that speak in Equinox (its story and link files, through config.js `faces`), so it isn't mixed
+     into the main game's long list. Open this view straight away with placements.html?world=equinox. */
+  WORLDS.equinox = WORLDS.equinox || ["aigis-equinox", "akihiko-equinox", "asahi", "chaewon", "chenle-equinox", "cherry-equinox", "danielle", "edogawa", "elizabeth-equinox", "eunchae", "fuuka-equinox", "haechan-equinox", "hanni-equinox", "hyein-equinox", "hyunsuk", "jaehyuk", "jaehyun-equinox", "jaemin", "jaesang-equinox", "jay", "jihoon-equinox", "jungwon-equinox", "junkyu", "junpei-equinox", "kazuha", "ken-equinox", "kimdad-equinox", "kimmom-equinox", "koromaru-equinox", "mark-equinox", "minji-equinox", "miseon-equinox", "mitsuru-equinox", "mrsoka", "niki", "rio", "sakura", "saori", "shinjiro-equinox", "solar-equinox", "solji-equinox", "sunghoon", "sunoo", "taejoon-equinox", "theodore", "yukari-equinox", "yunjin-equinox"];
   /* The Solar who stands beside a speaker: her matching outfit (haechan-runners-holiday → solar-runners-holiday), else that world's Solar */
   const solarFor = (id, w) => { const parts = id.split('-'); for (let n = parts.length - 1; n >= 1; n--) { const v = 'solar-' + parts.slice(1, n + 1).join('-'); if (SETS[v]) return v; } return (WORLD[w] || WORLD.main)[1]; };
   /* Card keys: "id" (a speaker), "version/expression" (a Solar card), either with "@world" when shown inside a world */
@@ -153,7 +156,7 @@ button, input, select { font: inherit; color: inherit; }
     const sv = c.solar ? c.id : solarFor(c.id, c.w), sface = c.solar ? c.ex : ((SETS[sv] || []).includes(want) ? want : 'happy');
     const sp = c.solar ? (WORLD[c.w] || WORLD.main)[2] : c.id, spFace = c.solar ? face(sp, 'neutral') : face(c.id);
     const who = nice(sp).split(' · ')[0];
-    return `<div class="scene"><img class="bg" src="${A}bg/gekkoukan-classroom-day.webp" alt="" loading="lazy"><div class="bg-veil"></div>
+    return `<div class="scene"><img class="bg" src="${A}bg/${c.w === 'equinox' ? 'eqx-oka-front-room-day' : 'gekkoukan-classroom-day'}.webp" alt="" loading="lazy"><div class="bg-veil"></div>
       <img class="p solar" src="${A}portraits/${sv}/${sface}.webp" alt="${nice(sv)}" loading="lazy" style="${look(sv)}">
       <img class="p speaker" src="${A}portraits/${sp}/${spFace}.webp" alt="${nice(sp)}" loading="lazy" style="${look(sp)}">
       <div class="box"><div class="tag">${who}</div><div class="shell">${LINES[card.length % LINES.length]}</div></div></div>`;
@@ -232,6 +235,9 @@ button, input, select { font: inherit; color: inherit; }
   });
   $('[data-outclose]').addEventListener('click', () => { $('[data-out]').hidden = true; });
   /* With nothing stored in this browser, start from the batches Kat has already handed over (placements-kat.json) */
+  /* ?world=<id> opens that view (placements.html?world=equinox) */
+  const askWorld = new URLSearchParams(location.search).get('world');
+  if (askWorld && $(`[data-mode] option[value="${askWorld}"]`)) $('[data-mode]').value = askWorld;
   let stored = null; try { stored = localStorage.getItem(KEY); } catch (e) {}
   if (stored) render();
   else fetch('placements-kat.json').then(r => r.ok ? r.json() : null).then(d => { if (d) { adj = d; save(); } render(); }).catch(render);
