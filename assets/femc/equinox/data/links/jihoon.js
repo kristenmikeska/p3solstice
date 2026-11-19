@@ -894,7 +894,7 @@
       { s: 'jihoon', f: 'sad', t: "...They came through a hole in the world for me and now they're scared of a claw machine. I did that. I brought them to a town where the claw machines are scary." },
       { n: "She had. With his hand closed round something in his pocket. She hadn't known he'd kept it, the word, the address. She should have. He kept everything." },
 
-      { place: 'Naganaki Shrine · The Side Hall', time: 'Evening', bg: 'naganaki-shrine-autumn', music: 'tender', soft: true },
+      { place: 'Naganaki Shrine · The Side Hall', time: 'Evening', bg: 'eqx-shrine-offering-shelf', music: 'tender', soft: true },
       // BG: naganaki-shrine-offering-shelf — the side hall of a small hilltop shrine at November dusk: a narrow plank shelf under the eaves crowded with small left things (a stopped wristwatch, child's mittens, a chipped teacup, a folded crossword), a stone incense burner on the path, gold ginkgo leaves on the gravel, one lantern just lit.
       { n: "Naganaki at dusk in November smelled of wet gravel and cold incense and the bitter green of the ginkgo by the gate, which had turned all at once that week and was dropping gold on the steps in drifts the old woman at the amulet stall swept, and swept, and gave up on. The lanterns were coming on along the path. Nobody was there. In November nobody ever was; the shrine belonged to the crows and the cold and whoever had something to put down." },
       { n: "The shelf was under the eaves of the side hall, round the back, where the wind didn't reach. Solar had walked past it a hundred times last year without once looking. A plank of old dark wood on two iron brackets, about the height of a hand, and on it the things people left." },
@@ -920,6 +920,7 @@
       { s: 'jihoon', f: 'neutral', t: "...It's for me. It's a shelf for leaving things, and somebody left me something. That's funny. That's actually really funny." },
       { n: "He wasn't laughing." },
       // CG: eqx-the-shelf — a narrow wooden offering shelf under shrine eaves at dusk, crowded with small left things in lantern light; a boy's hand holding a gray, stone-hard rice ball in clouded cling film just above the plank, and at the far end of the shelf a tiny white paper fold squared neatly to the edge.
+      { cg: 'eqx-the-shelf' },
       { choose: [
         { t: "(Put your hand under his. Set it down together, right on top of the fold.)", notes: 3, flag: 'eqx-jihoon-shelf', then: [
           { n: "She put her hand under his, her palm against the back of his hand, the way you'd steady a cup somebody was carrying too full, and he let her, and they set it down together. Not at the near end. At the far end. Right on top of the little white fold, so it was underneath and you couldn't see it any more: a gray stone on a white square, a paperweight on somebody's letter." },
@@ -937,6 +938,7 @@
           { n: "He put it back in his pocket and kept his hand round it there all the way down the steps, the way you'd keep a hand on your wallet in a crowd. Neither of them looked back at the shelf. Neither of them had to." }
         ] }
       ] },
+      { cg: null },
 
       { place: 'Naganaki Shrine · The Steps', time: 'Evening', bg: 'naganaki-shrine-night', music: 'tender', soft: true },
       { n: "They sat on the long stone steps under the gate with the town going blue below them. The monorail went over the bay lit up like a string of beads somebody was pulling slowly through their fingers. The river was black. On the river side of town, low down, where Aigis said the count went quiet, one window was yellow, a kitchen window, square and warm, and Solar didn't look at it, and felt it not being looked at the whole time, like a hand on the back of her neck." },
@@ -1076,9 +1078,11 @@
       { n: "The strip came out of the slot warm. He held it up between them in the white light." },
       { n: "One: the two of them, not smiling, just looking. Two: him laughing at something she'd said. Three: her looking at him and not the camera. Four: the same, and at the very edge of the frame, where the curtain met the wall, a hand. His. A fist full of plastic, holding the gap shut. Nothing behind it. Nothing at all." },
       // CG: eqx-right-lighting — inside a photo booth at night, a plain white-bordered four-frame strip held up in hard ring light; in the fourth frame a boy's fist at the edge clenched on the curtain, holding the gap shut, and nothing behind it.
+      { cg: 'eqx-right-lighting' },
       { s: 'jihoon', f: 'neutral', t: "...There. Four. That's me in four. That's the first time I've been in four." },
       { n: "He didn't put it in his pocket. He held it, looking at it, and the ring light hummed, and the sleigh bells came very faintly through the curtain, and he turned on the little bench until his knee was against hers and looked at her instead." },
       { s: 'jihoon', f: 'serious', t: "I gave notice. On the steps. I'm asking now. What am I. Here. Not the scandal. Not the thread. Not the kid with the spoon. Here, where nobody's keeping the score, what am I to you." },
+      { cg: null },
       { ifChoice: { 'asks.jihoon': 'yes' }, then: [
         { s: 'jihoon', f: 'sad', t: "You told me once nobody here would watch me fall. You were right. It turns out I don't want to fall, I want somebody to see me not fall. That's so much less cool. Answer me anyway." }
       ] },
@@ -1099,7 +1103,7 @@
           { s: 'jihoon', f: 'flustered', t: "Yeah. Yeah, you are. That's— okay. That's the best one. That's the best version of that sentence there's ever been." },
           { s: 'jihoon', f: 'neutral', t: "Come home with me. Not like August. Not because I'm scared of a window. Because I want you to." },
 
-          { place: "Kirijo Guesthouse · Jihoon's Room", time: 'Early Morning', bg: 'kirijo-flat', music: 'romance', soft: true },
+          { place: "Kirijo Guesthouse · Jihoon's Room", time: 'Early Morning', bg: 'eqx-guesthouse-room-winter', music: 'romance', soft: true },
           // BG: kirijo-guesthouse-room-winter-morning — the same small plain guest room on a December dawn: frost on the window glass, gray light, a single bed with the blanket pushed back, a white plush dog on the desk facing the wall, a clean windowsill with a few small kept things in a row.
           { n: "She woke because the light had changed. Gray and thin, coming through a window with frost on it in ferns from the corners, and the room was cold everywhere except where he was, which was all along her back, his arm over her waist and his breath slow on the back of her neck, and the radiator under the window knocking, once, twice, like somebody wanting to be let in, and then settling into its ordinary tick." },
           { n: "Nana Two was on the desk facing the wall. He'd done it again in the dark, she remembered, laughing, *he doesn't need to see this*, before the lamp went off and the laughing stopped." },

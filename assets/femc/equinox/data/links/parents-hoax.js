@@ -357,11 +357,13 @@
         { n: "And at the very last second, as his thumb went down, her mother leaned in. Sideways. Her shoulder into Solar's shoulder, her head tipping an inch toward her daughter's, and her mouth went, despite everything, despite herself, at one corner." },
         { flag: 'eqx-kim-photo' },
         // CG: eqx-kim-step — a small dark-red flip phone's screen held up at the bottom of lantern-lit shrine steps at dusk, on it a girl and her mother sitting close on the top step, the mother upright with a planner on her knee, just beginning to lean in and smile.
+        { cg: 'eqx-kim-step' },
         { n: "He brought the phone back up the steps and showed them. The little screen. The two of them on the top step in the lantern light, grainy, a little blurred at the edge from his hand: Solar looking at the camera, and her mother leaning in, beginning to smile, her face turned a little toward her daughter, both of them facing him." },
         { s: 'kim-dad', f: 'happy', t: "*Look* at that. Look at that. Great blessing." },
         { s: 'kim-mom', f: 'neutral', t: "Delete it." },
         { s: 'kim-dad', f: 'happy', t: "I will never delete it. I'll get it printed. I'll put it on the fridge at the boarding house." },
         { n: "Her mother took the cat planner off Solar's knee. She opened it to the twenty-third, a week ahead, a Thursday, and took the pen, and wrote in it herself, in her own blunt square hand, pressing hard, in the format of every line above it." },
+        { cg: null },
         { n: "*Thurs. 23. Moon. Park. Home by 9. I'll check.*" },
         { n: "She gave the planner back. She closed Solar's fingers round it." },
         { s: 'kim-mom', f: 'neutral', t: "Home by nine. Not a minute after. I'll be standing at that door." },
@@ -455,7 +457,7 @@
             { s: 'kim-dad', f: 'neutral', t: "Good. Then they'll know what to do." }
           ] }
         ] },
-        { place: 'Naganaki Shrine · The Plaque Rack', time: 'Evening', bg: 'naganaki-shrine-night', music: 'eerie', soft: true },
+        { place: 'Naganaki Shrine · The Plaque Rack', time: 'Evening', bg: 'eqx-ema-rack-night', music: 'eerie', soft: true },
         // BG: naganaki-ema-rack-night — a wooden rack crowded with hundreds of small house-shaped prayer plaques at a shrine at night, red maple leaves caught among them, one paper lantern lighting them from below, the strings knocking softly in the wind.
         { n: "The rack was by the stall: a long wooden frame with hooks, and on the hooks hundreds of plaques, layered three and four deep, all the little wooden houses with their horses, knocking together softly in the wind off the sea with a sound like someone tapping a pencil on a desk. Wishes in every hand. Exams, babies, a job in Osaka, a cat that had got out. Red leaves caught between them." },
         { n: "Her father went along it looking for a hook. Solar went the other way, to help, holding the lantern the old woman had lent them, low, so its light came up from under the plaques." },
@@ -503,13 +505,15 @@
           { n: "Solar opened the phone. The dark red one, warm from her pocket. She went to the pictures. She knew it before she got there; her thumb knew, it didn't want to press." },
           { n: "The two of them on the top step in the lantern light. Grainy, blurred at the edge from his hand. Solar, looking at the camera." },
           { n: "And beside her, her mother. Turned round. Not leaning in; turned away, all the way, her back to the lens, as if at the last second she'd heard her name called from the trees behind them and twisted round on the step to look. Her face was gone. There was only the back of her: the blunt black hair, the navy vest she hadn't been wearing that night, and at the small of her back, tied over the vest, the strings of a white apron in a hard double knot." },
+          { cg: 'eqx-turned-round' },
           { n: "The knot sat on a line. A thin dark line, straight down the vest from the collar. On a screen the size of a matchbox, in the grain, it could have been anything. A crease. A flaw in the lens." },
           { s: 'kim-dad', f: 'neutral', t: "...Oh. She turned round." },
           { s: 'kim-dad', f: 'happy', t: "She always does that. Every photo. The last second. Eighteen New Years and she turned round in every one. I never got her face. I always thought I'd get it the next year." },
           { n: "He didn't see the line. Solar watched him not see it. Or it wasn't there for him; she couldn't tell, and she would lie awake that night trying to decide which was worse." },
           { s: 'kim-dad', f: 'neutral', t: "Send it to me. On the funny phone. Can it send things? I'll keep it anyway. She'll hate it. That's how I'll know it's her." },
           // CG: eqx-turned-round — a dark-red flip phone's tiny screen in a man's large hand at night under shrine lanterns; on it a grainy photo of a girl on a step beside a woman turned completely away from the camera, a navy vest, white apron strings knotted at the small of her back over a thin dark line.
-          { n: "She closed the phone. She said it wouldn't send. It was true; nothing ever sent from it but the things it chose. He nodded, unsurprised, as if that were how all phones worked for him." }
+          { n: "She closed the phone. She said it wouldn't send. It was true; nothing ever sent from it but the things it chose. He nodded, unsurprised, as if that were how all phones worked for him." },
+          { cg: null },
         ] },
         { place: 'Naganaki Shrine · Steps', time: 'Night', bg: 'naganaki-shrine-night', music: 'night', soft: true },
         { n: "He walked her down. Slowly. One step at a time, his hand on the rail and her arm through his, the leaves coming down past them through the lantern light." },

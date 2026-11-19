@@ -761,7 +761,7 @@
     // eqx-yukari-arrow. Sets eqx-yukari-door-hers (+choose: Solar leaves the handle to her and she lets go of it) or
     // eqx-yukari-door-held (Solar puts her hand over Yukari's and they hold it shut together till the hour ends).
     { after: '11/8', title: '7: hand on the handle', place: 'Gekkoukan High · Archery Range', time: 'After School', music: 'badfeeling', scene: [
-      { bg: 'gekkoukan-archery-range' },
+      { bg: 'eqx-archery-range-november' },
       // BG: gekkoukan-archery-range-november — the school archery range on a gray raw November afternoon, the cherry trees by the fence bare, wet black leaves pasted on the gravel, the targets dark with damp, a low white sky.
       { n: "November had taken the leaves off the cherry trees and pasted them flat and black on the gravel with a week of thin rain, and the range smelled of wet straw and cold wood and the smoke from somebody burning leaves on the other side of the school wall, a smell that got into your hair and stayed. The sky was low and white and didn't move. The targets had gone dark with damp. The club shot anyway, twelve girls in their whites with cardigans over them, breath going up off the line in small gray puffs between arrows." },
       { ifFlag: 'eqx-yukari-turned', then: [
@@ -823,7 +823,7 @@
         ] }
       ] },
 
-      { place: 'The Well · The Knocking Floor', time: 'The Red Hour', bg: 'eq-well-5', music: 'eerie' },
+      { place: 'The Well · The Knocking Floor', time: 'The Red Hour', bg: 'eqx-well-door-in-water', music: 'eerie' },
       // BG: eqx-well-door-in-water — a wide underground floor flooded ankle-deep with still black water under a red half-light, and standing alone in the middle of it, attached to nothing, an ordinary pale apartment front door in its frame, a little height chart of pencil marks on the frame, its handle catching the light.
       { n: "Fuuka's voice in their ears, gentle, very steady, the voice of somebody who'd decided to be steady on purpose. *Straight ahead. About forty meters. The water's only shallow. I'm right here. I'm not going to say anything else unless you need me to.*" },
       { n: "The floor was water. Ankle-deep, black, perfectly still, so still that the red light lay on it in a sheet and their feet broke the sheet and it closed again behind them without a ripple, as if they'd never been there. It was cold through Solar's boots in a way that had nothing to do with temperature. It was cold the way the ball in the road had been cold in June." },
@@ -841,8 +841,10 @@
       { n: "Yukari walked to the door. Solar went with her, a step behind, on the left. Yukari didn't touch it. She looked at it for a long time, at the peephole and the yellow number and the pencil marks, and then she did what Solar had known she would do since the range, since October, since the floor of the dorm in April: she sat down. In the black water, in her school skirt, with her back against the door, and reached up over her head, and put her hand on the handle." },
       { n: "Not turning it. Not holding it shut. Just her hand on it, her arm up, her fingers closed round the brass, exactly the way she'd sat in her room on the night of the knock, till the red went, till her hand was too stiff to make a fist." },
       // CG: eqx-yukari-handle — a teenage girl in a school uniform sitting in ankle-deep black water with her back against a lone apartment door standing in a red underground dark, one arm raised over her head with her hand on the brass handle, pencil height-marks on the frame above her, her face turned toward someone just out of frame.
+      { cg: 'eqx-yukari-handle' },
       { s: 'yukari', f: 'serious', t: "...This is it. This is exactly it. I'm sitting exactly like this." },
       { s: 'yukari', f: 'sad', t: "Solar. Where are you. Say something. I can't turn my head, if I turn my head I'll—" },
+      { cg: null },
       { choose: [
         { t: "(Sit down in the water in front of her. Right where she's looking.)", notes: 3, then: [
           { n: "She sat down. In front of Yukari, in the black water, close enough that their knees touched, so that Yukari didn't have to turn her head at all, so that the only thing in front of her was Solar's face in the red." },
@@ -938,7 +940,7 @@
     // eqx-yukari-mom-newyear (let her come), eqx-yukari-mom-spring (not this winter; spring) or eqx-yukari-mom-hers (+choose).
     // Rank 9 is left her own "stop watching" turn; nothing here decides her mother's fate.
     { after: '12/13', title: '8: the one who holds the hair', place: 'Gekkoukan High · Archery Range', time: 'After School', music: 'tender', scene: [
-      { bg: 'gekkoukan-archery-range' },
+      { bg: 'eqx-archery-range-winter' },
       // BG: gekkoukan-archery-range-winter — the school archery range on a bright freezing December afternoon, frost still white in the shade of the shooting line's roof, the bare cherry trees black against a hard blue sky, breath visible, the targets stark.
       { n: "The last club day before the holidays came in blue and hard and freezing, the kind of December afternoon where the sky looked polished and the frost never left the shade, so that half the range was white and half was gold and the line between them ran straight down the grass like somebody had ruled it. The club was shooting in coats. The captain had given up on the dress code at the start of the month, and the line was a row of girls in navy duffels and scarves over their whites, drawing with their breath going up in front of their faces, and the arrows going *tock*, *tock*, into straw so cold it rang." },
       { ifFlag: 'eqx-yukari-door-hers', then: [
@@ -992,11 +994,13 @@
       { s: 'yukari', f: 'neutral', t: "...I try every night. It doesn't take. I don't know why. It takes on everything. It took on Junpei's arm in July. It doesn't take on this." },
       { s: 'yukari', f: 'neutral', t: "Mitsuru-senpai says it's because it's not an injury. She says the body thinks it's how it's supposed to be. It's been told." },
       // CG: eqx-seam-dressing — a small dorm bedroom at night lit by one lamp, a woman in her forties sitting very straight on the edge of a bed with a cardigan folded down off her shoulders, eyes shut, smiling bravely, her hands locked in her lap; behind her a teenage girl with gentle pale light under one palm pressing gauze to her back; a younger woman on a chair at her side watching her face.
+      { cg: 'eqx-seam-dressing' },
       { n: "Solar's stomach went. First the long drop, the floor of the lift; then the cold in the hands; and then something new, something that didn't stop at cold. It came up. She felt it come up from somewhere under her ribs, fast, and her mouth filled with water, and she stood up so suddenly the chair went over." },
       { n: "*Sweetheart—*" },
       { n: "She was in the bathroom at the end of the hall. She didn't remember the hall. She was on her knees on the cold tile in front of the toilet and it was coming up, all of it, dinner and the tea and something that felt like it had been down there since September, and her hair was falling forward into her face, and she couldn't stop to hold it back, because she couldn't stop." },
       { n: "Then there were hands in her hair." },
       { n: "Gathering it. Both sides, from her face, back, together, the way you'd gather it to put it up, and holding it, in one fist at the back of her neck, firm, not pulling, and the other hand flat between her shoulder blades. Back, not arms. Warm through her shirt. Staying there while she was sick, and sick again, and then just shaking, with nothing left, her forehead nearly on the cold porcelain and the hand on her back moving, slowly, in a small circle, the way you'd do it for a child." },
+      { cg: null },
       { s: 'yukari', f: 'neutral', t: "...I've got it. I've got your hair. You're fine. Keep going if you need to. I've got it." },
       { n: "Solar didn't need to. She stayed where she was, on her knees, with her eyes shut, breathing, and Yukari didn't let go of her hair, and didn't take her hand off her back, and the radiator in the hall knocked, twice, the way it did, the way Yukari had told her mother it would, and neither of them jumped." },
       { choose: [

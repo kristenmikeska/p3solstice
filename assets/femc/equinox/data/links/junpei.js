@@ -800,7 +800,7 @@
           { n: "She closed it. He watched her stand up with an expression like a man watching his number come up at a counter he'd been waiting at all day, and said nothing, which for Junpei was a speech." }
         ] }
       ] },
-      { place: 'Iwatodai · Side Street', time: 'Night', bg: 'iwatodai-strip-night', music: 'mystery', soft: true },
+      { place: 'Iwatodai · Side Street', time: 'Night', bg: 'eqx-meeting-hall-night', music: 'mystery', soft: true },
       // BG: eqx-meeting-hall-night — a narrow side street in a Japanese town at night, a small church with a lit basement stairwell going down beside it, a hand-lettered sign on an easel, a vending machine glowing, folding chairs visible through a half-window at pavement level.
       { n: "The meeting hall was the basement of a small church on a side street off the Strip, which she hadn't known was there, which she thought was probably the point. A lit stairwell going down. A hand-lettered sign on an easel at the top that said only TONIGHT 7:30, ALL WELCOME, and a vending machine humming beside it with a moth going round and round its face. Through a half-window at the level of the pavement she could see the tops of folding chairs, and a table with an urn on it, and the backs of men's heads." },
       { n: "Junpei leaned on the wall across the street with his hands in his jacket pockets and the scarf up to his nose, and she leaned beside him, and they waited. It was cold enough that their breath showed. Somewhere on the Strip a karaoke bar had its door propped open and a man was singing an enka song very badly and very sincerely, the same verse over and over, as if he'd got stuck in it and was happy there." },

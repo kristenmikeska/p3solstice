@@ -841,7 +841,7 @@
     ] },
     { after: '10/27', title: '7: one', place: 'Gekkoukan High · Student Council Room', time: 'After School', music: 'tender', scene: [
       // BG: gekkoukan-student-council-autumn — the student council room on a cold November afternoon, the old radiator under the windows ticking, a box of rolled festival posters by the door, the courtyard's cherry trees bare and black outside the glass.
-      { bg: 'gekkoukan-student-council' },
+      { bg: 'eqx-council-room-autumn' },
       { n: "The radiator under the council room windows had come on for the first time that week, and it ticked. It ticked the way old iron ticks when it warms, irregular, a knuckle here and a knuckle there along the length of it, so that every so often the room sounded as if somebody were tapping on it from the inside, very politely, to be let out. Outside, the cherry trees along the courtyard had dropped everything in two days of wind and stood black and bare over the paving, and the light that came in through them was thin and white and had no heat in it at all." },
       { n: "Jungwon wasn't writing. That was the first thing, and she'd learned this year to read the first thing the way you'd read the first line of a letter. He was sitting in the chair that wasn't the president's with the black diary open in front of him and the pen capped beside it, laid parallel, and both his hands flat on the table on either side of the book, the way he'd held them in April when he'd thought it might get up." },
       { s: 'jungwon', f: 'neutral', t: "You came. Good afternoon. Shut the door, please. Not because of anything. It's cold." },
@@ -1093,6 +1093,7 @@
       { n: "The persimmon tree over Mrs. Oka's wall was bare. A few last fruit still hung on it, high up, gone dark and soft and wrinkled, the size of fists. Every window in the house was lit. In the garden, on the bench by the capped well, under a blanket, in the frost, an old man was asleep." },
       { n: "Mr. Ueda. On his back, with his hands folded on his chest on top of the blanket and his face turned up to the sky, and he was smiling. There was frost on the blanket. There was frost on the bench all round him and on the stones under it and on the lid of the well. There was no frost on him at all. His face was pink and warm-looking and perfectly peaceful, the way a face looks when someone has been asleep for a very long time and is dreaming about somewhere he likes." },
       // CG: eqx-garden-bench — an old man asleep and smiling on a garden bench under a blanket on a frosty night, frost white on the blanket, the bench and the stones of a capped stone well beside him but none on his face; a bare persimmon tree overhead with a few dark fruit, every window of the wooden house behind him lit.
+      { cg: 'eqx-garden-bench' },
       { n: "Jungwon had stopped at the gate. He didn't touch it. He stood with his hands in his coat pockets, and she could see his right hand closed round something in there, through the cloth. The keys." },
       { choose: [
         { t: "(Call his name from the gate. Don't go in.)", notes: 3, flag: 'eqx-jw-ueda-called', then: [
@@ -1104,9 +1105,10 @@
           { n: "She didn't call. She stood beside him at the gate and they watched the blanket rise and fall, rise and fall, slow, even, the deep breathing of a man who wasn't going to wake for anything as small as a voice from the street; and after a while Jungwon took out the diary and wrote the time, and under it, in the smaller hand, *breathing*." }
         ] }
       ] },
+      { cg: null },
       { n: "They walked on. Neither of them looked back until the corner. At the corner she did, and the bench was there, and the blanket, and the lit windows, and the bare tree, and she thought she'd remember it exactly like that for the rest of the year, and she was right." },
       // BG: kirijo-guesthouse-roof-winter — the flat concrete roof of a small guesthouse on a frosty late-November night, the water tank rimed white, a propped fire door spilling yellow light, the town's lamps and a black river below, stars hard and close.
-      { place: 'Kirijo Guesthouse · Roof', time: 'Night', bg: 'kirijo-guesthouse-roof-night' },
+      { place: 'Kirijo Guesthouse · Roof', time: 'Night', bg: 'eqx-guesthouse-roof-winter' },
       { n: "The fire door at the end of the hall was still propped with the guesthouse's own extinguisher. Nobody had ever moved it back. The roof was white with frost and the water tank was furred with it, and the cold came up through the soles of her shoes the moment she stepped out, and the town lay below them in the dark the way it had in August, the river, the bridge, the station, the bay, except that now every light in it was sharp, and every star over it was sharp, and there wasn't any haze to soften anything at all." },
       { n: "He'd brought two cans of hot coffee from the machine in the lobby. He gave her one. He held his between both hands and didn't drink it, and stood at the low parapet with his back to the town, facing her, the way he'd faced her in the council room in October, and she saw him take a breath, and let it out, white, and take another." },
       { s: 'jungwon', f: 'neutral', t: "The last item. I've been drafting it since April. I've drafted it more times than the form. This is the version where I stop drafting." },
@@ -1137,6 +1139,7 @@
       { s: 'jungwon', f: 'flustered', t: "So. What am I to you. Here. Now. You're allowed to say it's complicated. I'll minute that too." },
       { n: "The cold was in everything. In the can between her hands, which had stopped being hot and was only warm, in the concrete under her feet, in his breath going up white between them and hanging there with hers. Below them the town was perfectly still. Somewhere a train went over the bridge, far off, the long falling note of it, and stopped, and she realized she'd been waiting for it to stop so she could answer, and that he'd been waiting too." },
       // CG: eqx-roof-frost — a boy in a school blazer and scarf at the low parapet of a frosted guesthouse roof at night, a can of coffee steaming between his hands, facing a girl across a few meters of white concrete; behind him a sharp clear town, a black river, hard stars.
+      { cg: 'eqx-roof-frost' },
       { route: [
         { t: "You're mine. Here too. Chosen.", route: 'romance', notes: 3, flag: 'eqx-jw-chosen', then: [
           { s: 'jungwon', f: 'surprised', t: "..." },
@@ -1178,6 +1181,7 @@
           { n: "He walked her home. At the dorm gate he stopped, and bowed, the short precise one, and she went in, and from the lounge window she looked out, the way she had in August; and he was still at the gate under the lamp with his hands in his coat pockets, looking up at the lit windows, counting them, until hers came on." }
         ] }
       ] },
+      { cg: null },
       { place: 'Iwatodai Dorm', time: 'Late Night', bg: 'solar-dormroom-night', soft: true },
       { ifFlag: 'eqx-jw-chosen', then: [
         { phone: [

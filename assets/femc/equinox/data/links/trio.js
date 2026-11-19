@@ -222,6 +222,7 @@
       { s: 'jay', f: 'neutral', t: "You went on the Viking four times because you're twelve." },
       { s: 'niki', f: 'neutral', t: "Both. Both things." },
       // CG: eqx-back-kitchen — a tiny white-tiled ramen-shop kitchen at night, steam rising off a huge stockpot, a young man with a towel on his shoulder and an unlit cigarette behind his ear skimming it, a tall boy sitting on the steel counter folding a banana peel, a third sitting on a crate by a propped-open back door onto a dark alley.
+      { cg: 'eqx-back-kitchen' },
       { choose: [
         { t: "You don't have to pick. Not here.", notes: 2, then: [
           { s: 'jay', f: 'neutral', t: "Yeah. That's what everybody keeps saying. *Here, here.* Like here's a coat. Like you just put it on." },
@@ -238,6 +239,7 @@
           { s: 'sunghoon', f: 'neutral', t: "Let her. Sunghoon would like to be next." }
         ] }
       ] },
+      { cg: null },
       { n: "Jay turned the heat down under the pot to the faintest blue, and put the lid on half, and leaned back against the sink with his arms folded. The fan in the high window turned over slowly and did nothing. Outside in the alley a cat knocked something off a bin and Sunghoon's head went round to the door and came back." },
       { s: 'jay', f: 'neutral', t: "I'm going to tell you something and I need you to not do the face." },
       { s: 'jay', f: 'neutral', t: "The cakes. The rice cakes. The tin with the cranes that goes up the hill to your dorm on Mondays. The guy with the coat at your place, the one who cooks, he said the flour was wrong. In May. Jungwon told me. Too fine. Sweet at the back." },
@@ -374,6 +376,7 @@
       { s: 'niki', f: 'neutral', t: "I am. I'm asking. I'm the youngest. I'm allowed." },
       { s: 'niki', f: 'serious', t: "Tell me I can put it down, noona. Tell me we can stay here, the three of us, where it never rings. Where I never have to answer it again. If you say it, I'll do it. I'll do it right now. Look. I'm holding it over the water." },
       // CG: eqx-if-it-rings — three young men sitting on wet concrete steps going down to a dark swollen river at night, the youngest in the middle holding an old silver folding phone open over the water, its tiny screen lit, the other two either side of him, the far bridge's lamps red-blurred in the rain behind them.
+      { cg: 'eqx-if-it-rings' },
       { n: "He was. His arm was out straight over the step below, over the brown water, the phone open in his fingers, its little screen gone dark, and he was looking at her and not at it, and his hand was perfectly steady now, which was worse." },
       { choose: [
         { t: "That's yours to decide. Each of you. Even if it's three different answers.", notes: 2, tally: { choose: 1, 'asks.trio': 'choose' }, then: [
@@ -409,6 +412,7 @@
           { s: 'jay', f: 'neutral', t: "She's not wrong. That's what makes it so bad, bro. She's not wrong at all." }
         ] }
       ] },
+      { cg: null },
       { place: 'Iwatodai Dorm · Front Gate', time: 'Night', bg: 'iwotodaidorm-outside', music: 'night', soft: true },
       { n: "They walked her home in threes. Nobody argued about whether it was a party. At the dorm gate, under the lamp, Jay stood with the unlit cigarette behind his ear and his hands in his pockets and his shoulders up against the new cold, and Niki stood behind him, ducking a little under a sky that wasn't low." },
       { n: "Sunghoon stood a half step out from the other two, facing the street. Then, before she went in, he turned his back on it, all the way, and looked at her." },

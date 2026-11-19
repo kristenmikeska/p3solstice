@@ -971,7 +971,7 @@
       { n: "The voices behind the door stopped. All of them. All at once, the way a room stops when someone walks in who everyone was just talking about." },
       { n: "Then the door opened by itself, inward, an inch, onto a dark room. And from inside, very kindly, in Solar's own voice, warm and low and certain, the voice Hanni had asked on a roof in June to say the thing she needed: *You don't have to go back. Come in. Stay. Nobody will ever look at you again.*" },
       { n: "Hanni's face did nothing. For one second, nothing at all. Then she pushed the door open the rest of the way with the flat of her hand and walked in." },
-      { place: 'The Well · Hanni’s Door', time: 'The Red Hour', bg: 'epi-r-hanni-hyein-room', music: 'mystery', soft: true },
+      { place: 'The Well · Hanni’s Door', time: 'The Red Hour', bg: 'eqx-well-hanni-room', music: 'mystery', soft: true },
       // BG: eqx-well-hanni-room — a small college dorm room for two at night drained to deep red, two narrow beds, one made perfectly and one unmade, a phone face up on a pillow glowing, a little whiteboard on the inside of the door covered top to bottom in the same three words.
       { n: "Their room. Hanni and Hyein's, at Syracuse, the way it had been the night they went: Hyein's bed unmade, the quilt half on the floor, the fruity candle on the sill burnt down to a puddle; Hanni's bed made, tight, the corners tucked, and on the pillow a stuffed rabbit with one ear sewn back on in Hyein's tiny stitches. In the red it looked like a photograph left in the sun." },
       { n: "On Hanni's pillow, beside the rabbit, a phone. Face up. Lit. Scrolling by itself, slowly, the way a phone scrolls when somebody's thumb is on it, and every post that went past was a picture of Hanni with her eyes shut, laughing, and every comment under every picture was being read out loud, quietly, by the room." },
@@ -989,6 +989,7 @@
       { n: "The phone under her hand went dark. The voices didn't come back. The room was only a room, red, quiet, with a candle puddle on the sill and a rabbit on a pillow." },
       { n: "Hanni stood in it, breathing hard, with the cords still running out of the woman's hands behind her to everybody she'd ever counted; and then she turned round to the whiteboard on the inside of the door, *WHERE IS HANNI* a hundred times, and looked at Solar, and held out the marker on its string." },
       // CG: eqx-let-them-talk — a small red-lit college dorm room, a short girl standing with her palm flat on a phone turned face down on a made bed, behind her a vast gentle woman of mist and green with birds in her hair, golden cords running from her open hands out through the open door.
+      { cg: 'eqx-let-them-talk' },
       { choose: [
         { t: "(Write *HERE* under all of it. Big.)", notes: 3, flag: 'eqx-hanni-board-here', then: [
           { n: "She took the marker and wrote it under the hundred questions, in capitals, as big as the bottom of the board would take: *HERE.* And underlined it twice, the way Hanni underlined every name." },
@@ -1005,6 +1006,7 @@
           { s: 'hanni', f: 'sad', t: "I don't know what to put on it, though. That's the thing. Every time somebody wipes it, I stand there with the marker." }
         ] }
       ] },
+      { cg: null },
       { flag: 'eqx-hanni-floor-cleared' },
       { n: "On the way out she picked the rabbit up off the pillow. She didn't say anything about it. She put it inside her coat, against her chest, where the bruises were, and zipped the coat up over it." },
 

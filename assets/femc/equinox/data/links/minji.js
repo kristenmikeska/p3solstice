@@ -864,7 +864,7 @@
       { s: 'minji', f: 'neutral', t: "...Sixteen. I'm counting. Front room, long table, sixteen settings. Four-forty." },
       { n: "The kitchen they did from the doorway, because she was in it. Minji framed it tight on the far wall and the hooks by the back door, and stopped when the gray sleeve came into the edge of the screen, and started again when it had gone. On the hooks, three aprons. Cream. Gray. Navy. Washed. Ironed. Hung up side by side by their neck straps, with their ties left long, as if somebody were coming down in the morning to put them on." },
       { n: "Minji's hand didn't shake. Solar watched it not shake. It was the most frightening thing she'd seen her do." },
-      { place: 'The Oka Boarding House · Stairs', time: 'After School', bg: 'epi-s-stairs-night', soft: true },
+      { place: 'The Oka Boarding House · Stairs', time: 'After School', bg: 'eqx-oka-stairs-day', soft: true },
       // BG: oka-stairs-day — the steep wooden staircase of an old Japanese house in gray afternoon light, the treads worn pale in the middle, a small window at the turn, a long upstairs corridor of paper doors at the top with a mirror at its far end.
       { n: "The stairs. Fourteen. Minji counted them out loud going up, the way Taejoon had sat on them, and on the seventh she stopped and filmed the tread itself, close, the wood worn into a dip in the middle by a hundred years of feet; and there was a second dip, Solar saw, beside the first, smaller, newer, where somebody had sat every night for a month with his hands on his knees." },
       { n: "Upstairs, the corridor. Paper doors on one side. At the far end, a tall old mirror in a dark frame, and in it the two of them coming, small, and behind them the top of the stairs." },
@@ -1004,7 +1004,7 @@
         ] }
       ] },
 
-      { place: 'The Well · The Third Hill', time: 'The Red Hour', bg: 'eq-well-5', music: 'eerie' },
+      { place: 'The Well · The Third Hill', time: 'The Red Hour', bg: 'eqx-well-lockers', music: 'eerie' },
       // BG: eqx-well-lockers — a long school corridor upside down in red light deep underground, every locker door hanging open, a small video camera in each with a lit red record light, all turned toward a single taped X on the floor at the far end under one bare bulb.
       { n: "The Third Hill had been Hanlim's halls since July, white static and lockers and ballot boxes, and Solar had walked it enough nights now to know which floors hummed and which ones only buzzed. This one was silent. That was the first wrong thing. A corridor with no hum." },
       { n: "Lockers down both sides, as far as the red light went. Every door open. And in every locker, on the top shelf, where you'd keep your books, a camera." },
@@ -1022,6 +1022,7 @@
       { n: "Minji's fist in the back of her coat closed so hard Solar felt the seam go." },
       { s: 'minji', f: 'sad', t: "...That's me. That's my voice. That's what I said on the roof in June. That's what I meant. That's what I *meant*." },
       // CG: eqx-every-red-light — a long upside-down school corridor in deep red light, hundreds of small cameras in open lockers with their red record lights lit, a girl holding one silver camera up with a second girl behind her gripping the back of her coat, a taped X on the floor far ahead under a single bulb.
+      { cg: 'eqx-every-red-light' },
       { choose: [
         { t: "(Point the camera at the mark. Show her it's empty.)", notes: 3, flag: 'eqx-minji-floor-mark', then: [
           { n: "She pointed Minji's camera down the corridor at the mark and held it there, and on its little screen, the only screen in the whole corridor that was Minji's, the mark was empty. Two strips of tape on a floor under a bulb, and nobody on them." },
@@ -1039,6 +1040,7 @@
           { n: "The one in the nearest locker went out too. Then the next. Then the next, down both sides of the corridor, two at a time, a long double row of red going dark from her end to the far end like a fuse burning backward, until the only light left was the bulb over the empty cross, swinging a little on its wire." }
         ] }
       ] },
+      { cg: null },
       { n: "Minji let go of her coat. She came round in front of Solar and walked down the corridor, between the lockers, past all of them, and Solar went after her with the camera, and Minji didn't stop until she was at the end under the bulb, and stood in front of the cross, and looked down at it." },
       { s: 'minji', f: 'serious', t: "I don't want the frame where you go." },
       { s: 'minji', f: 'serious', t: "I don't. I thought I did. I thought if I had it I'd know, and knowing would be better than this. It isn't. I don't want the last one. I want the ones where you don't. All of them. I want so many of them that I lose count." },

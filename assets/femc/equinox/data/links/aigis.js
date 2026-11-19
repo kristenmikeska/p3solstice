@@ -846,7 +846,7 @@
       { s: 'aigis', f: 'neutral', t: "I would like to show you something. Not here. In my room. It is warmer there, for you. I am told my room is cold. I have put a heater in it. I have never switched on a heater for anyone before." },
       { s: 'aigis', f: 'neutral', t: "In June I said I would tell you why when I knew why. I know why." },
 
-      { place: 'Iwatodai Dorm · Aigis’s Room', time: 'Evening', bg: 'solar-dormroom-night', soft: true },
+      { place: 'Iwatodai Dorm · Aigis’s Room', time: 'Evening', bg: 'eqx-aigis-room', soft: true },
       // BG: aigis-dorm-room — a bare dormitory bedroom at night, a neatly made bed nobody sleeps in, a desk with a single lamp, a small electric heater glowing orange on the floor, a laminated list propped on the windowsill beside a jar of sand and a dried tomato stem.
       { n: "Solar had never been in it. Nobody had, as far as she knew, except Mitsuru, and the man with the screwdriver, once, for twenty minutes in July, with the door open. It was the corner room at the end of the third floor, and it was so tidy it looked unoccupied, like a room in a showroom, or a hotel at ten in the morning: the bed made with its corners folded square, the desk clear, the chair pushed in exactly." },
       { n: "But there were things. That was what surprised her. There were things in it, very few, set out along the windowsill in a row with a hand's width between each, the way a museum sets things out: the laminated list from the summer, propped against the glass, its back still shiny and almost blank; Junpei's frog notebook, squared to the edge; and between them, the rest." },
@@ -870,11 +870,13 @@
       ] },
       { n: "There were four screws, so small Solar could barely see the heads, in a plate on the inside of the wrist, where on anybody else the veins would be. Aigis took them out one at a time, without hurrying, and laid them on the desk in a row a finger's width apart; and lifted the plate off with her thumbnail; and turned her arm a little, toward the lamp, toward Solar, the way you'd turn a book round so somebody else could read the page." },
       // CG: eqx-aigis-wrist-open — a girl holding a desk lamp low over the open inner wrist of a straight-backed blonde girl sitting on a neat dorm bed, a tiny yellow-handled screwdriver and four screws in a row on the desk, an orange heater glowing on the floor, deep red-black shadows round the lamplight.
+      { cg: 'eqx-aigis-wrist-open' },
       { n: "Solar didn't know what she'd expected. Wires. Something like the inside of a watch. It was more like the inside of a watch than anything, and less: small and close and absolutely clean, layer under layer of fine pale metal fitted so exactly she couldn't see where one part ended, and somewhere in the middle of it, where the hand met the arm, a thin bright leaf of something like brass, no wider than a fingernail, lying against the curve of a joint." },
       { s: 'aigis', f: 'neutral', t: "Watch." },
       { n: "She closed her fingers. The joint turned under the leaf, and the leaf bent, and lifted, and dragged across its edge, and there it was. The page. Turned, in a room down a long hall. She opened her hand, and it turned back." },
       { n: "And Solar could see now what it had done. Where the brass leaf lay, the edge of the joint was bright. A fine bright line, newer than anything round it, the way the edge of a stair goes bright where everybody puts their foot." },
       { s: 'aigis', f: 'neutral', t: "It is wearing. I measure it with the kind man's gauge on the first of every month. I took the average. At that rate it wears through the leaf in four hundred and nine days. Then it will stop making the sound. Some time after that, the hand will stop." },
+      { cg: null },
       { s: 'aigis', f: 'neutral', t: "Four hundred and nine. I checked whether that is a good number. It is longer than the year." },
       { n: "She said it quite calmly, looking at her own open wrist under the lamp with the same interest she gave the waves and the tomatoes and the sunsets, and Solar held the lamp very still, and the heater ticked, and something went cold and fixed under her ribs without telling her what it was for." },
       { s: 'aigis', f: 'neutral', t: "This is why. You asked, in June. I said I would tell you." },
@@ -1052,6 +1054,7 @@
       { s: 'aigis', f: 'surprised', t: "...I have no number." },
       { s: 'solar', f: 'neutral', t: "You're on the list." },
       // CG: eqx-aigis-count — two girls sitting close on the top step of a dormitory staircase in deep red light, one writing in a small soft-covered notebook with a short yellow pencil, the other, blonde and straight-backed with a white ribbon in her hair, looking down at the page.
+      { cg: 'eqx-aigis-count' },
       { n: "Aigis looked at the name for a long time. In the red her face did nothing at all, and her eyes refocused on it, once, the small soft click, and refocused again, as if it were very small print." },
       { choose: [
         { t: "(Leave the space beside her name empty.)", notes: 3, flag: 'eqx-aigis-counted', then: [
@@ -1065,6 +1068,7 @@
           { s: 'aigis', f: 'happy', t: "...Then it is in two places." }
         ] }
       ] },
+      { cg: null },
       { ifBefore: '11/22', then: [
         { s: 'aigis', f: 'neutral', t: "The moon is full on the twenty-second. I will be in Hyein-san's building that night. I am always in Hyein-san's building. I am telling you so that it is in two places as well." }
       ] },

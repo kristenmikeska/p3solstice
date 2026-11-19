@@ -779,7 +779,7 @@
       { s: 'cherry', f: 'sad', t: "...It's the right one. Of all the words. It's exactly the right one." },
       { s: 'cherry', f: 'neutral', t: "Come at four. Tomorrow. Not six, four. I'll show you the real thing. Not cake. Bread. The bit nobody sees." },
 
-      { place: 'Iwatodai Station · The Bakery', time: 'Early Morning', bg: 'iwatodai-station', music: 'night', soft: true },
+      { place: 'Iwatodai Station · The Bakery', time: 'Early Morning', bg: 'eqx-bakery-predawn', music: 'night', soft: true },
       // BG: iwatodai-bakery-predawn — the same tiny bakery at four in the morning: the shutter down, one bulb over a floured back counter, dough rising under cloths on wooden trays, the oven's door glowing, the small window in the back door black, frost at its edges.
       { n: "At four in the morning the station was a black shape with no trains in it, and the plaza was frost and one vending machine humming to itself, and under the half-down shutter of the bakery there was a bar of yellow light on the paving, and inside it was warm. Warm the way a coat is warm that somebody else has just taken off. The oven ticked. Dough was rising under damp cloths on the wooden trays, a whole row of them, breathing very slowly, like animals asleep." },
       { n: "Cherry had Mr. Bakery's radio on. It was between stations. She'd turned it on out of habit, Solar thought, and couldn't find the enka, and had left it on the static anyway, very low, and was humming over the top of it, badly, a song about a harbor." },
@@ -942,6 +942,7 @@
       { s: 'cherry', f: 'serious', t: "So if there's ever a night I'm not on the door. If it's ever me that's not there when somebody counts. You count me. You notice. You come and find me. Because nobody else is going to think to. I'm the one who counts. Who counts the one who counts." },
       { n: "She didn't look at Solar while she said it. She looked at her own hand flat on the bolted door, floury, the nails with the white crescents under them, the one she'd bitten in April painted over now in dark red, very neat." },
       // CG: eqx-count-me — the back room of a tiny bakery at dusk, a girl in an oversized apron with her floury hand flat on a bolted back door, its small window frosted and smeared white on the outside, a friend beside her; a white strawberry cake under a cloth on the counter behind them.
+      { cg: 'eqx-count-me' },
       { choose: [
         { t: "(Take her hand off the door. Count her fingers. Out loud. Ten.)", notes: 3, flag: 'eqx-cherry-counted', then: [
           { n: "She took Cherry's hand off the door. It came easily, which surprised them both. She turned it palm up in the bulb light, flour in all the creases, and counted the fingers out loud, touching each one, slowly, the way you'd count for a child who'd just learned how." },
@@ -960,6 +961,7 @@
           { s: 'cherry', f: 'sad', t: "...Just count me. You don't have to promise. Just do it." }
         ] }
       ] },
+      { cg: null },
       { place: 'Iwatodai · Station Plaza', time: 'Evening', bg: 'station-concourse-evening', music: 'tender', soft: true },
       { n: "The plaza was strung with Christmas lights now, white ones, in the bare trees, and the station played a carol through a speaker that crackled on the high notes, and everybody going home had their collars up and their breath going ahead of them in the cold." },
       { n: "At the crossing Cherry stood with her hands in her pockets and the cake's empty dome under one arm, borrowed back for the morning. The light changed. They crossed. On the far side she stopped, and turned, the way she always did, back toward the shop, the shutter, the bar of yellow, the door." },

@@ -280,7 +280,7 @@
       ] },
       { n: "The owner closed at ten, but he let Sakura stay on to sweep, because she'd asked once and swept better than he did, and he went home, and she pulled the big shutter down behind him from the inside, and they were alone in the arcade with the house lights off." },
 
-      { place: 'Paulownia Mall · Game Panic', time: 'Night', bg: 'gamepanic-inside', music: 'tender', soft: true },
+      { place: 'Paulownia Mall · Game Panic', time: 'Night', bg: 'eqx-arcade-closed', music: 'tender', soft: true },
       // BG: gamepanic-closed — the inside of a small arcade after closing, house lights off, rows of cabinets still running their attract screens in the dark so the whole room is lit only in shifting colors, a broom leaning against a fighting cabinet, a pulled-down shutter at the far end.
       { n: "Nobody ever turned the cabinets off at night. It was cheaper to leave them on. So with the house lights down the whole room glowed: forty screens playing their attract loops to nobody, little demo fights, little demo races, the same eight seconds over and over, and every so often one of them would say its own name out loud, brightly, to the empty room, *FIGHT*, *GET READY*, *INSERT COIN*, like somebody talking in their sleep." },
       { n: "Sakura swept. She did it properly, the way she did everything, every row, under every stool. Solar sat on the edge of the crane machine's step and watched her, and after a while got up and found the dustpan and held it." },
@@ -341,6 +341,7 @@
       { s: 'sakura', f: 'serious', t: "Say we stay together. The five of us. Six, with you, on the end, on Yunjin's left, I don't care what it is. Say it into this, so it's on the record. Say it like a call. If it's on the record it's real, and if it's real I never have to go back to the booth, and if I never go back I never have to find out who I was talking about. I'll just keep the two words. I'll keep them forever. They're enough." },
       { n: "She picked the microphone up again and held it out to Solar, handle first, the way a caster hands the mic to a player after the final, and the little silver ball caught all forty screens at once." },
       // CG: eqx-on-the-record — a young woman in a dark closed-up arcade lit only by the shifting colors of forty attract screens, holding a cheap pink toy microphone out handle-first toward the viewer, her face very steady and very tired.
+      { cg: 'eqx-on-the-record' },
       { choose: [
         { t: "(Take it. Press the button.) We stay together. Here. It's on the record.", notes: 3, tally: { cakes: 1, 'asks.sakura': 'yes' }, then: [
           { n: "She took it and held the button down and said it, and her own voice came back to her out of the little speaker, tinny, echoing, a fraction behind itself, *on the record, record, record*, and Sakura closed her eyes when she heard it, as if somebody had read out a score she'd been waiting all night for." },
@@ -368,6 +369,7 @@
           { n: "She didn't put it back in the case. She held it a while longer, the button under her thumb, not pressing it. Then she put it in her jacket pocket, where it stuck out, pink and ridiculous, all the way home." }
         ] }
       ] },
+      { cg: null },
 
       { place: 'Port Island Station · Last Train', time: 'Night', bg: 'station-platform-night', music: 'tender', soft: true },
       { ifEvent: 'eqx-equinox', then: [

@@ -746,7 +746,7 @@
     ] },
     { after: '11/7', title: '7: bari', place: 'Port Island · Harbor', time: 'After School', music: 'tender', scene: [
       // BG: port-island-harbor-november — the Port Island seawall on a clear cold November afternoon, the tide coming in fast under a north wind, whitecaps in the harbor, gulls hanging still on the wind over the moorings, the far cranes sharp against a hard blue sky.
-      { bg: 'harbor' },
+      { bg: 'eqx-harbor-november' },
       { n: "The wind had come round in the night and was blowing from the north now, and the harbor was all edges. Whitecaps on the incoming tide, short and hard and slapping at the foot of the seawall; the gulls hanging on the wind over the moorings without moving their wings, as if somebody had pinned them there; the cranes on the far side so sharp against the hard blue sky that you could have counted the cables. Everything smelled of salt and cold iron. It was the first afternoon of the year that felt like winter, and the whole town had noticed, and put its coat on." },
       { n: "Yunjin was on the seawall. Same place. Two cans. But she was sitting the wrong way round, with her back to the water and her legs hanging down over the walkway side, facing the town, and she wasn't wearing the puffer. The puffer was on the dorm's laundry rack. It had been since the garden; the salt had got into it and it wouldn't go soft. She had Haechan's old jacket on instead, the brown one with the corduroy collar he'd given up on in March, zipped to the chin, the sleeves pulled down over her hands." },
       { s: 'yunjin', f: 'happy', t: "Sol! Sit. Sit, sit. This way. I'm facing the town now. I've decided. I've looked at that water enough for a whole life." },
@@ -837,7 +837,7 @@
         { n: "She went up. Yunjin stood at the bottom of the stairs with her hands in Haechan's pockets and didn't move until the fourth door shut." }
       ], else: [
         // BG: eqx-oka-gate-night-winter — (as eqx-oka-gate) the Oka boarding house's wooden gate on a cold November night, a lamp over it, the persimmon tree bare above the wall, the house's windows lit behind.
-        { place: 'Iwatodai · River Street', time: 'Evening', bg: 'eqx-oka-gate' },
+        { place: 'Iwatodai · River Street', time: 'Evening', bg: 'eqx-oka-gate-night-winter' },
         { n: "They walked the girls home from practice at seven, down the river street, under the lamps. The four of them in front with their arms linked against the wind, Eunchae in the middle complaining about her calves; and Yunjin behind them with Solar, and for the first time since July she wasn't at the front of the line. She was at the back. Where you'd walk if you wanted to see the whole of it at once." },
         { n: "Mrs. Oka was at the gate. Of course she was. She'd changed her gloves; they were wool now, gray, for the winter. She had a tray with five cups of hot barley tea on it, steaming in the cold, already poured, as if she'd heard them turn the corner by the bridge." },
         { s: 'mrsoka', f: 'worried', t: "Yunjin-chan. Look at you. You've been in the sea, haven't you. I can smell it on you from here. You'll catch your death. Come in and get warm, child, just for a minute. There's plenty." },

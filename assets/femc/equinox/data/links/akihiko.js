@@ -986,7 +986,7 @@
         { s: 'akihiko', f: 'happy', t: "Don't tell him. He'll say his watch was right and yours is broken. He'll be insufferable. I need him insufferable for at least another forty years." }
       ] },
       { s: 'akihiko', f: 'neutral', t: "Come on. I've got somewhere. It's got walls." },
-      { place: 'Port Island · Boxing Gym', time: 'Evening', bg: 'gekkoukan-boxing-club', music: 'tender', soft: true },
+      { place: 'Port Island · Boxing Gym', time: 'Evening', bg: 'eqx-station-boxing-gym', music: 'tender', soft: true },
       // BG: eqx-station-boxing-gym — a small old boxing gym under the monorail tracks by Port Island Station at night: one ring with sagging ropes, a row of patched heavy bags, a bench by the ring with a dent in its cushion, peeling fight posters, one buzzing fluorescent tube.
       { n: "The gym was under the monorail, two minutes from the station, down a flight of concrete steps that smelled of rain and old cigarettes: one ring with its ropes gone slack, six heavy bags patched with silver tape, a mirror along one wall that made the whole place look twice as big and twice as tired, and a smell she remembered with her whole body from a year ago, leather and liniment and sweat and the dust that comes off canvas when somebody falls on it." },
       { n: "It was empty. He had a key. He had it on a bootlace round his neck, under his shirt, and he unlocked the door with it and turned on one long fluorescent tube that took three tries to catch." },

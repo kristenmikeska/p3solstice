@@ -775,7 +775,7 @@
       { s: 'rio', f: 'neutral', t: "Saturday. The cold beach. It's on the list. It's cold now. It's a beach. We're doing it." },
       { s: 'saori', f: 'neutral', t: "I've checked the tides. And the wind. And the bus. Sorry. I made a timetable." },
 
-      { place: 'Port Island · Seaside Park Beach', time: 'Daytime', bg: 'port-island-seaside-park', music: 'tender', soft: true },
+      { place: 'Port Island · Seaside Park Beach', time: 'Daytime', bg: 'eqx-seaside-beach-winter', music: 'tender', soft: true },
       // BG: eqx-seaside-beach-winter — the little sand beach below Seaside Park on a gray late-autumn day: an empty lifeguard chair, a long tide line of weed and shells, low pewter water, a sea wall with steps, wind flattening the dune grass, the bridge far off in haze.
       { n: "The beach below Seaside Park in November was the color of a pencil drawing. Gray sand, gray water, gray sky with the light coming through it in one pale patch over the bay like a thumbprint, and the wind straight off the sea, so cold it made your teeth ache. The lifeguard chair stood empty at the top of the sand with its ladder chained. A long ragged tide line ran the whole length of the beach, weed and broken shells and a single child's sandal, and past it the water came in low and flat and tired and went out again." },
       { n: "There was nobody. A man with a metal detector at the far end, very small. A vending machine on the sea wall still selling cold drinks, humming, lit." },
@@ -820,6 +820,7 @@
       { n: "Small. Close together. Standing. Not walking in from anywhere and not walking away. Just standing there, side by side, in the exact place the space after Solar's name had been, the toes pointing up the beach toward the steps where the three of them had sat all afternoon with their backs to the warm vending machine, eating cake." },
       { n: "Saori stopped. Rio stopped with her shoes in her hand. Nobody said anything. The man with the metal detector was gone. The wind went over the smooth place and didn't lift a single grain." },
       // CG: eqx-cold-beach — a gray winter beach at dusk, above a far-off tide a neat smoothed oblong of pale sand where three names had been written, and in its middle one pair of small bare footprints standing still, facing up the beach toward a lit vending machine on a sea wall where three girls stand frozen.
+      { cg: 'eqx-cold-beach' },
       { choose: [
         { t: "(Take Saori's stick. Write the names again, deeper, right beside it.)", notes: 3, flag: 'eqx-rs-names', then: [
           { n: "She took the driftwood out of Saori's hand and walked to the edge of the smooth place, not in it, and wrote the names again in the dry sand beside it, deep, leaning her weight on the stick, the furrows a finger deep. *RIO. SOLAR. SAORI.* And no space. She wrote them close, the letters nearly touching, so there wasn't room between any of them for anybody else to stand." },
@@ -836,6 +837,7 @@
           { s: 'rio', f: 'serious', t: "Yeah. They are. Come here. Come here right now and stand on dry sand next to me." }
         ] }
       ] },
+      { cg: null },
       { place: 'Port Island · Bus Stop', time: 'Evening', bg: 'port-island-seaside-park-sunset', soft: true },
       { n: "At the bus stop by the park gate they stood under the shelter's light with sand in everything. The bus came. Both of them got on; Rio didn't pretend it was on her way any more. Through the back window, as it pulled out, Solar saw them sit down side by side, and Rio take Saori's hand in her lap and fold the fingers shut, all of them, one at a time, and hold the fist closed in both of hers, and look out of the window at the dark, keeping it shut, the whole way, until the bus went round the bend and took the light with it." }
     ] },
@@ -895,6 +897,7 @@
       { n: "Saori didn't move. She was looking at the envelope, and then at Solar, and her face was very still and very open, and her hand was flat on the face-down date stamp, pressing, as if something underneath it might turn." },
       { n: "And Solar, holding nothing yet, standing at a library desk in the rain, heard how easy it would be. One word, either word. Rio would do it. Rio had never once, in the two years Solar had known her, not done what she said she'd do. It would be over, the whole weight of it, lifted off an eighteen-year-old girl in a borrowed jacket and put down where Solar could carry it for her, which was the kindest thing she could do, which was exactly how kind it would sound." },
       // CG: eqx-the-letter — a school library on a rainy afternoon under yellow lamps, a tall girl in an oversized tennis jacket holding a sealed, stamped envelope out across the issue desk, a smaller girl in a scarf behind the desk with her hand pressed flat on a face-down rubber date stamp, rain running down the windows.
+      { cg: 'eqx-the-letter' },
       { choose: [
         { t: "It's yours, Rio. Both of you. I'm not going to say.", notes: 3, flag: 'eqx-rs-theirs', tally: { choose: 1 }, then: [
           { n: "Rio's hand stayed out across the desk with the envelope in it. For a long moment she didn't understand. Then she did, and her face went red, and her eyes went wet, and her jaw set, all at once, the way it did when she lost a point she'd been sure of." },
@@ -914,6 +917,7 @@
           { n: "She didn't look at Saori. She looked very hard at the stamp in the corner of the envelope, straight, the right price, and her thumb moved over it, and over it." }
         ] }
       ] },
+      { cg: null },
       { s: 'saori', f: 'serious', t: "I'm not going to." },
       { n: "They both looked at her. Saori had taken her hand off the date stamp. She was sitting very straight behind the issue desk with her scarf still wound three times round her neck and her hands folded on the gray notebook, closed, and she wasn't apologizing." },
       { s: 'saori', f: 'serious', t: "I'm not going to ask you anything, Rio. Not stay. Not go. Nothing. I've written down every single thing you've said to me since the eighth of April. I'm not writing this one down. It isn't mine." },

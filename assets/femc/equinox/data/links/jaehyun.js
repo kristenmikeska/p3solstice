@@ -907,11 +907,13 @@
       { n: "On the screen, in the little square letters the watch used for everything, a workout. The kind it logged by itself when it felt you climb." },
       { n: "*STAIRS. 113 STEPS. 4:50 PM. AVG HEART RATE 40. SYNCED.*" },
       // CG: eqx-forty — a young man and his sister sitting on wet stone shrine steps in late October, bare maples overhead, his open palm holding a heavy black sports watch whose face glows green with a single line of small square text, both of them staring at it.
+      { cg: 'eqx-forty' },
       { n: "She read it twice. The second time her stomach turned over, slowly, the way it turned over when the hour came, before her head had finished reading." },
       { s: 'jaehyun', f: 'neutral', t: "Tuesday. Four fifty. A hundred and thirteen. I was in your dorm at four fifty on Tuesday. I was on the third floor watching my father not eat a pear. I've got witnesses. Akihiko gave me the pear." },
       { s: 'jaehyun', f: 'serious', t: "And forty. Average heart rate forty. Up a hundred and thirteen stairs." },
       { s: 'jaehyun', f: 'serious', t: "My resting heart rate is fifty-two. It was fifty-two at my last physical. Nobody on earth climbs a hundred and thirteen stairs at forty. Nothing *alive* does." },
       { n: "*Large, warm-blooded, resting heart rate forty.* She didn't know where she'd heard it. Somewhere in April, in a flat careful voice, at a breakfast table. It came up out of the bottom of her and sat in her mouth and she didn't say it." },
+      { cg: null },
       { choose: [
         { t: "It's the lady with the basket. Four fifty.", notes: 3, then: [
           { n: "He didn't say anything. He looked down the road toward the bend. It was a quarter past four. Nobody was there." },
@@ -1039,7 +1041,7 @@
       ] },
       { n: "Jaehyun stared at her. Hanni didn't smile. Then she did, very slightly, at one corner, and pulled her coat collar up, and at midnight the courtyard went red, and the well opened its stone mouth, and they went down the rope." },
 
-      { place: 'The Well · The Steps', time: 'The Red Hour', bg: 'eq-well-6', music: 'eerie' },
+      { place: 'The Well · The Steps', time: 'The Red Hour', bg: 'eqx-well-steps', music: 'eerie' },
       { dark: true },
       // BG: eqx-well-steps — a long flight of worn old stone shrine steps going straight down into darkness under a red light, frost in the cupped treads, faded chalk numbers on every step, no rail, no walls, nothing at the bottom but more steps.
       { n: "It was under the Road Home. Past the last hill, past the place where the stone steps with the shoes on them went down into the dark, Fuuka took them off the road onto a path nobody had walked, and the path became a staircase, and the staircase was his." },
@@ -1071,6 +1073,7 @@
       { n: "*Sit with me. Just for a minute. Nobody's timing you. I've never once timed you, have I. I only wanted to know you'd come home. And you have. You're home. Sit down, sweetheart. I'll write it down. I'll write it down every day, forever. Up there she won't. Up there she doesn't even remember to ask.*" },
       { n: "Jaehyun had stopped breathing. Solar felt it in the air beside her, the way you feel a door close somewhere in a house. His hand had gone to the pocket of his jacket, where the real notebook was. It stayed there, flat over it." },
       // CG: eqx-one-more-steps — an endless flight of old stone steps going down into blood-red darkness, chalk numbers on the treads; a young man in a running jacket and a badly knitted gray scarf standing on the last numbered step with his hand flat over his chest pocket, looking at the back of a woman's head below him; the woman seated on a lower step in a cream cardigan, writing in a small notebook, a dark seam open down her back.
+      { cg: 'eqx-one-more-steps' },
       { choose: [
         { t: "Sit with her, Jae. Just a minute. You can. It's all right.", notes: 1, tally: { cakes: 1 }, flag: 'eqx-jaehyun-floor-sat', then: [
           { n: "She heard herself say it in the voice she used in doorways, warm, exactly right, and felt the small warm thing go out from under her ribs as she said it, and a fullness come after, terrible and satisfied, like a stomach after a meal." },
@@ -1098,6 +1101,7 @@
           { s: 'solar', f: 'neutral', t: "No. It's his. You left it on his step. You don't get to ask for it." }
         ] }
       ] },
+      { cg: null },
       { ifFlag: 'eqx-jaehyun-floor-sat', then: [], else: [
         { n: "Jaehyun took the notebook out of his pocket. The real one. He opened it, there, on the hundred and twelfth step, in the red, with his back to nothing and the woman below him with hers to him, and took the pencil out of the spine." },
         { s: 'jaehyun', f: 'neutral', t: "...You're writing the wrong thing." },

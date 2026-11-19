@@ -887,7 +887,7 @@
         { n: "Elizabeth took the plate. She held it in both hands with the book clamped under her arm, and ate it standing up by the bike sheds with the disposable chopsticks, very slowly, every strand, the way you'd read something you'd been waiting a long time to be sent; and Shinjiro watched her eat it, from his folding chair, all of it, and when she'd finished he said *good*, and she looked as if he'd given her a medal." }
       ] },
 
-      { place: 'Gekkoukan High · 2-B', time: 'Culture Festival', bg: 'gekkoukan-classroom-evening', soft: true },
+      { place: 'Gekkoukan High · 2-B', time: 'Culture Festival', bg: 'eqx-haunted-house', soft: true },
       // BG: gekkoukan-haunted-house — a school classroom blacked out with cardboard and black bin bags for a festival haunted house, a narrow taped-off corridor, strings of konnyaku and paper ghosts hanging from the ceiling, red light from a single bulb, a hand-painted sign reading ABSOLUTELY TERRIFYING!!
       { n: "2-B had blacked out every window with bin bags and cardboard and gaffer tape, and the sign over the door said *ABSOLUTELY TERRIFYING!!* in red paint that had been made to drip, and there was a queue, and a second-year in a sheet with eyeholes taking a hundred yen a head into a biscuit tin. Elizabeth paid for both of them with a coin she took from inside her glove and held up to the light first, as if she weren't sure it was real." },
       { s: 'elizabeth', f: 'happy', t: "I've read about these. In a guidebook. The ghosts are students. The blood is paint. The screaming is the guests. One goes in frightened and comes out laughing. It's the most extraordinary arrangement I've ever heard of." },

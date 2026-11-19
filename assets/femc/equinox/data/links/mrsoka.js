@@ -883,7 +883,7 @@
       { s: 'hanni', f: 'serious', t: "Same post. Same rules. Except it's dark at five now, so you're out by half four, and if you're not out by half four I'm not coming in after you, I'm coming in *through* that hedge, and I'm bringing everyone." },
       { s: 'hanni', f: 'neutral', t: "...Watch her hands, Sol. Mitsuru's not the only one who'd like to know." },
       { n: "Solar lifted the latch from the street side. The gate swung in on its own weight, without a sound, and knocked shut behind her, *there*, and the river went, two steps in, the way it always went." },
-      { place: 'The Oka Boarding House · Garden', time: 'After School', bg: 'eqx-oka-garden', soft: true },
+      { place: 'The Oka Boarding House · Garden', time: 'After School', bg: 'eqx-oka-garden-shoji', soft: true },
       // BG: oka-garden-shoji — the garden of an old wooden Japanese house in late-autumn afternoon light, every paper screen taken out of the house and laid across sawhorses on the grass or leaned against the veranda, the rooms behind standing open like a doll's house, a bare-leaved persimmon tree still hung with orange fruit over a capped stone well.
       { n: "The house was open." },
       { n: "That was the first thing, and it stopped her on the path. Every paper screen had been taken out of its track, every one, the front room's and the kitchen's and the long row along the veranda and, she saw, looking up, the upstairs ones too, and the house stood with all its rooms showing, the way a doll's house stands with its front swung back: the long table, the stove, the stairs, the eight small rooms upstairs side by side with their futons rolled, all lit flat and gray by the low afternoon, all empty. She'd never seen into it all at once before. It looked smaller. It looked like a drawing of a house." },
@@ -948,6 +948,7 @@
       { n: "It was older than the others. Yellower. And near the bottom of it, low, at the height a person's hand would be if they were kneeling on the floor inside the room, there were four holes in the paper. In a row. Small, round, the same size, a finger's width apart." },
       { n: "The paper round each one wasn't torn in. It was pushed out. Splayed outward, every one, in a little ring of fibers standing up toward the garden, toward Solar, like the edge of a hole in a glove where something has been pressed through from the inside." },
       // CG: eqx-oka-shoji — an old yellowed paper screen laid across sawhorses beside a capped stone well, four small holes in a row near its bottom edge with the paper splayed outward around each, a woman's wet white-gloved hand resting on the wooden frame beside them, late gray light.
+      { cg: 'eqx-oka-shoji' },
       { s: 'mrsoka', f: 'happy', t: "Children. There's always one. They can't help it, can they, a nice tight paper screen, they have to put a finger through. I never mind. My mother said a house with no holes in its paper is a house nobody's ever been little in." },
       { choose: [
         { t: "There aren't any children here.", notes: 1, then: [
@@ -963,6 +964,7 @@
           { s: 'mrsoka', f: 'neutral', t: "Good girl. Get it all off. It comes away so much easier wet." }
         ] }
       ] },
+      { cg: null },
       { place: 'The Oka Boarding House · Kitchen', time: 'After School', bg: 'eqx-oka-kitchen', soft: true },
       { n: "The paste was rice. Of course it was. Mrs. Oka made it at the stove in a small pan from a scoop out of the tall dark bin at the end of the counter, flour and water stirred over a low flame until it went thick and white and glossy, and the kitchen with its open sides was cold enough that the steam off the pan stood up straight, and the paste smelled the way the whole house smelled, sweet and warm and, under that, the cupboard." },
       { s: 'mrsoka', f: 'neutral', t: "Thin, mind. Just along the wood. The paper does the rest. You lay it on and it shrinks as it dries, tighter and tighter, till you could play it like a drum." },
@@ -1093,11 +1095,13 @@
       { s: 'mrsoka', f: 'happy', t: "Look. Didn't I tell you? The sugar's come out. All of it, all the way through. It took them nine weeks." },
       { s: 'mrsoka', f: 'neutral', t: "They're ready to come down. For New Year. Come and help me. You've got good hands for it, I've always said." },
       // CG: eqx-oka-bloom — rows of small shriveled dried persimmons hanging on strings under the eaves of an old wooden veranda, every one dusted thick and white as flour, a woman's gray wool-gloved hand cupping one from beneath, frost on the boards, bone-white winter light.
+      { cg: 'eqx-oka-bloom' },
       { n: "She showed her. You took each one off its string, gently, by the stem, and held it in your palm, and rubbed it all over with the flat of your thumb, round and round, slowly, so the white came up thicker; and then you laid it in the lacquered box on the boards between two sheets of paper, and took the next. The fruit was cold and heavy for its size and gave under the thumb, very slightly, the way a closed eyelid gives, and the white came off on Solar's fingers, soft, dry, fine as talc, and got into the creases of her knuckles and the edges of her nails." },
       { s: 'mrsoka', f: 'neutral', t: "People see the white and think they've gone bad. They haven't. That's only what was inside them, all along, coming out to the skin. You can't stop it. You only have to wait." },
       { n: "They worked down a string, and another. The box filled in layers: paper, fruit, paper. Mrs. Oka's gloves were white to the wrist with it. So were Solar's hands. She looked at them in her lap and for a second didn't know them; they looked like somebody else's hands, gloved." },
       { s: 'mrsoka', f: 'neutral', t: "And how are they. Your mothers." },
       { n: "She asked it to the fruit in her palm, rubbing, round and round." },
+      { cg: null },
       { s: 'mrsoka', f: 'neutral', t: "Does the American one sleep on her front now? She'll have to, I should think, for a while. And Mrs. Kim sitting up, with all those pillows. Three won't be enough. She'll want four, and somebody on the floor beside her." },
       { s: 'mrsoka', f: 'sad', t: "And the quiet one. I wonder if she still minds gloves. She was always so good about my gloves, before." },
       { n: "Solar's thumb stopped on the persimmon. She hadn't told her. She'd never told anyone on this side of the hill. She went through it, fast, under her breath, the way Aigis went through a census: the Kirijo ward in Tatsumi, the doctors, Mitsuru's men, the dorm, the girls who came up the hill some evenings, any of them, all of them, anybody could have said. Anybody. It was a small town and people talked. She held on to that." },

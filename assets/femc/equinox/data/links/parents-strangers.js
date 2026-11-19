@@ -271,11 +271,13 @@
           { n: "Her father didn't answer. He turned the empty bottle round in his fingers, the paper cap tucked into his breast pocket, and Solar watched him not answer and understood that her mother was right, and that he'd been letting an old man win at a game for four evenings running in a bathhouse in a town where nobody knew who he was, and that he'd never in his life done anything like it, and that he liked it." },
           { place: 'Iwatodai Strip · Bench', time: 'Evening', bg: 'iwatodai-strip-night', soft: true },
           // CG: eqx-coffee-milk — a wooden bench outside an old Japanese bathhouse on a summer evening, a gray-templed man with wet hair and a towel round his neck holding an empty glass milk bottle, a woman sitting very straight with two huge napa cabbages in a bag at her feet, a girl between them, blue curtains on the bathhouse doors and steam off the chimney.
+          { cg: 'eqx-coffee-milk' },
           { n: "The sky went from white to apricot to the color of weak tea. The takoyaki man started turning things again. Her mother, who did not ask things, asked a thing." },
           { s: 'miyeon-strangers', f: 'neutral', t: "The American one does your egg whites. In the morning. And coffee. Black." },
           { s: 'miyeon-strangers', f: 'neutral', t: "And the other one puts ketchup on rice." },
           { n: "She said *ketchup* the way you'd say *arson*. Solar laughed again, but her mother was looking at her now, properly, not at the door or the cabbages; and her father had gone still on the other side of her in the way that meant he was listening with all of himself; and Solar understood that this wasn't a joke, or not only one. That her mother had sat at a breakfast table six days ago and watched two other women know her daughter. And had said nothing about it for six days. And had been carrying it about in her like a stone in her shoe." },
           { s: 'miyeon-strangers', f: 'neutral', t: "Tell me what it's like. Their kitchens." },
+          { cg: null },
           { choose: [
             { t: "(Tell her about the marble counter on Seventy-Fourth Street.)", notes: 2, flag: 'eqx-ps-told-r', then: [
               { n: "So she told her. The kitchen on the Upper East Side with the island in the middle like a ship, and her other father reading the paper behind it on Sundays and saying *you two are spoiled* without looking up, and her other mother on her toes reaching for the good glasses, laughing at herself. Standing up to eat. Never sitting. Her bag on her shoulder. The elevator." },
@@ -468,7 +470,7 @@
           { s: 'miyeon-strangers', f: 'serious', t: "They just sit in it, Solar." },
           { n: "She said it as if describing a moral failing in a whole nation. Solar sat down on the bench and put her face in her hands and laughed into them, and her mother waited for her to stop with tremendous patience, and then handed her a mitt." },
           { s: 'miyeon-strangers', f: 'neutral', t: "Your father went in at six. He knows we're here. He'll take his time. He's been warned." },
-          { place: 'Iwatodai Strip · Bathhouse · Women\'s Side', time: 'Evening', bg: 'bathhouse-night', music: 'tender' },
+          { place: 'Iwatodai Strip · Bathhouse · Women\'s Side', time: 'Evening', bg: 'eqx-sento-women', music: 'tender' },
           // BG: eqx-sento-women — the women's side of an old neighborhood bathhouse in Japan, tiled walls with a faded mural of a mountain and the sea, low stools and taps along one wall, a big steaming pool, a few old women in the water, steam softening everything.
           { n: "The women's side was nearly empty. Three old women in the big pool with their towels folded on their heads, a girl of about four being washed by her grandmother on a stool at the far tap, and on the back wall, enormous, faded, a painted mountain with snow on top and a blue sea at its feet, peeling at one corner where the steam had got under it for fifty years." },
           { n: "Her mother undressed the way she did everything. Without hurry and without any embarrassment at all, folding each thing as it came off into the locker basket in a neat stack, cardigan, blouse, skirt, all of it square, as if she'd be inspected. Solar, who had stood in front of two thousand people in three lives and not blinked, stood with her back to the lockers and took her shirt off as if somebody were going to photograph it." },
@@ -515,6 +517,7 @@
           { s: 'miyeon-strangers', f: 'serious', t: "Harder. You scrub like your father." },
           { s: 'solar', f: 'surprised', t: "When has Appa ever—" },
           { s: 'miyeon-strangers', f: 'neutral', t: "Once. In nineteen eighty-nine. Never again. Harder." },
+          { cg: 'eqx-the-scrub' },
           { n: "She scrubbed harder. Shoulder to hip, the long strokes, the way her mother had done it, and her mother's back went red and her mother sighed, once, low, the sound of somebody being looked after for the first time in a long time and not wanting to be caught at it." },
           { n: "It was a small back. Smaller than Solar had thought. Smooth, pale, a little brown mole under the left shoulder blade that Solar remembered, suddenly, from being very small, from being carried, her cheek on her mother's shoulder and her eyes on that mole through a thin summer blouse. The knobs of the spine in a long straight line down the middle, from the nape, where the hair was pinned up, to the small of the back." },
           { n: "Her hand stopped." },
@@ -526,6 +529,7 @@
           { s: 'miyeon-strangers', f: 'neutral', t: "Then find it." },
           { n: "She found it. She scrubbed her mother's back until her own arm ached, and the cold went out of her bit by bit in the heat, and she didn't think about why it had come, because there was nothing to think about. It was a back. It was whole." },
           // CG: eqx-the-scrub — two women on low wooden stools at a bathhouse tap seen from behind at shoulder height through steam, the younger one scrubbing the older one's back with a green mitt, the older one's black hair pinned up high, a faded painted mountain on the tiled wall beyond.
+          { cg: null },
           { place: 'Iwatodai Strip · Bathhouse · Women\'s Side', time: 'Evening', bg: 'bathhouse-night', soft: true },
           { n: "They sat in the hot pool afterward, up to their chins, side by side, not talking, with their towels folded on their heads like the three old women, who had moved down the pool to make room and were now openly listening, in the way of old women who don't speak a word of what they're listening to and are enjoying it enormously." },
           { n: "Her mother had her hands folded under the water. Her face was pink, finally, all of it, even the place at the jaw that never went any color. The pins were all still in." },
@@ -570,7 +574,7 @@
           { s: 'taesang-strangers', f: 'neutral', t: "She bought them before. From the woman with the shop. She said, Tuesday. She was going to bring you." },
           { s: 'taesang-strangers', f: 'neutral', t: "I can't take you in there. It's the other side." },
           { n: "He looked at the blue curtain with *woman* on it as if it were a door in a house he'd never been allowed into, which, Solar supposed, in one life, it always had been." },
-          { place: 'Iwatodai Strip · Bathhouse · Women\'s Side', time: 'Evening', bg: 'bathhouse-night', music: 'tender' },
+          { place: 'Iwatodai Strip · Bathhouse · Women\'s Side', time: 'Evening', bg: 'eqx-sento-women', music: 'tender' },
           // BG: eqx-sento-women — the women's side of an old neighborhood bathhouse in Japan, tiled walls with a faded mural of a mountain and the sea, low stools and taps along one wall, a big steaming pool, a few old women in the water, steam softening everything.
           { n: "She went in alone. She washed on a low stool at a tap under a painted mountain, alone, with three old women in the pool watching her with mild interest, and then she put the mitt on and tried to do her own back." },
           { n: "You couldn't. That was the thing about it. You could do your arms and your legs and your front and your neck, and you could reach round and do the top of your shoulders and the small of your back, but there was a place in the middle, between the shoulder blades, a long strip down the spine, that nobody could reach on themselves. That was the whole point. That was why you went with somebody. She sat on the stool with her arm bent behind her and the mitt not reaching and felt something come up her throat that she sat on, hard, with her teeth." },
@@ -601,7 +605,7 @@
           { n: "Her mother wanted to go to the baths." },
           { n: "Her father told Solar that, at the dorm, on the stairs, in the voice of a man reporting something he'd tried to stop and couldn't. Tuesdays and Fridays. She'd always gone. She was going." },
           { n: "So they went, the three of them, along the hill and not the river, in the cold, and at the blue curtains her father stood back and let them go in, and stood there a moment longer than he needed to with his hands at his sides, watching the curtain fall shut behind his wife." },
-          { place: 'Iwatodai Strip · Bathhouse · Women\'s Side', time: 'Evening', bg: 'bathhouse-night', music: 'tender' },
+          { place: 'Iwatodai Strip · Bathhouse · Women\'s Side', time: 'Evening', bg: 'eqx-sento-women', music: 'tender' },
           // BG: eqx-sento-women — the women's side of an old neighborhood bathhouse in Japan, tiled walls with a faded mural of a mountain and the sea, low stools and taps along one wall, a big steaming pool, a few old women in the water, steam softening everything.
           { n: "She undressed with her back to the lockers. Flat against them, almost. For the first time in Solar's life, her mother took her clothes off as if somebody were going to see, slowly, folding each thing into the basket, and then stood with the small towel held behind her, in both hands, against her own spine, and walked to the stools backward along the wall." },
           { n: "The old women in the pool looked away. All of them, at once, the way people do who've lived long enough to know when to." },
@@ -642,7 +646,7 @@
         ], [
           { n: "She knew who'd put it there. He'd put it there every Tuesday and Friday since the bridge, Haechan said, and kept putting it there after the ward, after the dorm, after his wife came home and couldn't sit with her back to anything; on her end, so it would be dry, in case she came." }
         ]),
-        { place: 'Iwatodai Strip · Bathhouse · Front Room', time: 'Evening', bg: 'bathhouse-night', music: 'night' },
+        { place: 'Iwatodai Strip · Bathhouse · Front Room', time: 'Evening', bg: 'eqx-sento-front', music: 'night' },
         // BG: eqx-sento-front — the front room of an old Japanese bathhouse at night, a raised wooden counter by the door, a massage chair, a small television, a low table with a go board on it, two men on cushions playing, rain on the window.
         { n: "The front room of the bathhouse was where the men sat after, the ones who didn't want to go home yet. A raised wooden counter by the door where the owner took your coins. A massage chair that had been broken since the Showa era, by the look of it, with a sign on it in marker saying so. A television in a corner on a high shelf with the sound off and a baseball game going on in silence. A fridge with a glass door full of coffee milk. And a low table by the window with a go board on it, the old thick kind on legs, and two men on cushions either side of it." },
         { n: "One of them was Mr. Goto. Eighty-one, Solar knew now, because her father had told her, which was itself a thing. Bald, brown, small, in a padded jacket over his yukata, with enormous ears and enormous hands and a way of putting a stone down on the board that was like a man knocking on a door he expected to be opened." },
@@ -780,6 +784,7 @@
         { n: "At her group. Twenty stones and one eye, and his white wall round it." },
         { s: 'taesang-strangers', f: 'neutral', t: "Make two. If you can. There's a way. There's one move. Count first." },
         { n: "She counted. She'd counted at a desk since she was six and never trusted the count. She counted now, with the rain on the window and his eyes on her and not on the board, which was where he kept them when he wanted her to think he wasn't looking; and she found it, or thought she did, a point at the edge, on the second line, where if she played, the hole split in two." },
+        { cg: 'eqx-two-eyes' },
         { n: "She put the stone down. Black. It clicked on the old wood." },
         { n: "Her father looked at it for a long time." },
         { s: 'taesang-strangers', f: 'neutral', t: "...There. That one lives." },
@@ -788,6 +793,7 @@
         { s: 'taesang-strangers', f: 'neutral', t: "You've got three. That's what they tell me. Three houses. Three of us at a table, every one sure what you eat." },
         { s: 'taesang-strangers', f: 'neutral', t: "...Greedy." },
         // CG: eqx-two-eyes — a thick old go board on legs by a rain-streaked window in a bathhouse's front room at night, a big group of black stones with two small empty spaces inside it surrounded by a wall of white, a gray-templed man's finger resting at the board's edge and a girl's hand just lifting from the last black stone.
+        { cg: null },
         { ifChoice: { [ASK]: 'yes' }, then: [
           { s: 'taesang-strangers', f: 'neutral', t: "You said you'd come home. On the river. She heard you." },
           { s: 'taesang-strangers', f: 'neutral', t: "I hold on to that. In the night. It's the one thing I've got that's finished." },

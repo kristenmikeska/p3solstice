@@ -282,7 +282,7 @@
           { s: 'solji-runners', f: 'happy', t: "Mrs. Oka says there's a moon coming. A big one. On the equinox. She says we'll all go down to the sea for it. I said to myself, Solji, you haven't dressed that girl for anything in two years." }
         ] },
         { s: 'solji-runners', f: 'neutral', t: "So. There's a shop on the second floor with a three-way mirror and a woman who doesn't speak to you until you speak to her, which is the only kind of shop worth going into on any continent. Come on." },
-        { place: 'Paulownia Mall · Boutique', time: 'Evening', bg: 'inside-mall', music: 'tender', soft: true },
+        { place: 'Paulownia Mall · Boutique', time: 'Evening', bg: 'eqx-boutique-fitting-room', music: 'tender', soft: true },
         // BG: paulownia-boutique-fitting-room — a small upscale boutique fitting area in a Japanese mall at evening, a curtained cubicle and a tall three-panel mirror, soft warm light, a velvet stool with a shopping bag on it.
         { n: "The shop was small and cool and smelled of new fabric and the kind of candle that cost more than the dresses. The woman at the counter bowed and said nothing, as promised. Her mother went along the rails the way she went along the rails at Bergdorf's, touching everything with two fingers and taking nothing, until she took something, and that was the one." },
         { n: "It was green. Of course it was green. A deep soft green with a narrow belt, a little longer than Solar would ever have picked, the kind of dress you could see from across a lawn." },

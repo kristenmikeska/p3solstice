@@ -1158,11 +1158,13 @@
       { n: "He turned it over." },
       { n: "One new message. From *me*. The Korean one. The date stamp on it read *Tue 4/6, 0:00*, which was the night they'd all been taken, seven months ago; and it was a gray bubble with a little play triangle in it, and the length beside the triangle said four minutes and fifty-one seconds. One second longer than the song." },
       // CG: eqx-read — a dark dorm staircase in the blood-red hour, an old man in a cardigan on the top step with a can in both hands, a boy on the step below him holding up a lit phone, a girl on the step below that, all three faces lit from below by the one impossible screen.
+      { cg: 'eqx-read' },
       { s: 'haechan', f: 'serious', t: "...It's written back." },
       { n: "His thumb went toward the triangle. It moved without him; she saw it move, the way a hand goes to a ringing phone after a lifetime of answering." },
       { n: "Taejoon's hand came down off the top of his head and closed over the phone. All of it. The big square hand, the one that had held a baduk stone and a coffee milk and a pair of green garden clogs all the way up a well, closed over the boy's hand and the screen and the light, so that the stair went dark again except for the red." },
       { s: 'taesang-strangers', f: 'neutral', t: "...Not in the dark." },
       { n: "Korean. Low. Not an order; Taejoon didn't give orders; it was a fact about the house, like *we take our shoes off at the door*. He didn't take his hand away. Haechan didn't pull his away either. They sat like that, the two of them, with the phone between their hands like something caught, through the whole of the hour, and Solar sat on the stair below with her can gone cold, and listened." },
+      { cg: null },
       { n: "Far down. At the bottom of the stairwell, by the front door, where Koromaru slept. Somebody humming. Three up, two down, a long one. It went on for a while, patient, and then it stopped, as if whoever it was had been waiting to see if anyone would play something back to them, and nobody had." },
       { dark: false },
       { music: 'night' },
@@ -1289,7 +1291,7 @@
       { s: 'haechan', f: 'neutral', t: "Three." },
       { n: "At midnight the courtyard went red, and the well opened its stone mouth, and they went down the rope." },
 
-      { place: 'The Well · Between the Hills', time: 'The Red Hour', bg: 'eq-well-3', music: 'eerie' },
+      { place: 'The Well · Between the Hills', time: 'The Red Hour', bg: 'eqx-well-between-hills', music: 'eerie' },
       { dark: true },
       // BG: eqx-well-between-hills — the bottom of a vast well shaft where black snow-covered ice gives way to gray tidal mud, the line between them sharp as a seam, and standing alone on the line a single wooden back door with a small square window and a chain on the inside, a yard light above it.
       { n: "The First Hill was snow and black ice, the upside-down campus, the stage lights that were faces. They went through it fast, the two of them and the voices in their ears, Chenle calling the turns, *left, left, there's a Worn by the steps, it's looking at the dorm windows, go round*. Deeper, the snow went gray. Deeper, it went soft. And then it stopped, all at once, in a line, as if somebody had cut it with scissors, and on the other side of the line the floor was mud, wet and flat and silver to the edge of the dark, the Second Hill's tide-floor, with the smell of the sea coming off it." },
@@ -1332,6 +1334,7 @@
       ] },
       { n: "Beside her Haechan had stopped breathing. She felt it. His hand on hers on the concrete had gone to iron. He was looking at the floor between his knees and his jaw was doing the small sideways thing, over and over, as if he were chewing on something he couldn't swallow; and the thing in the hood waited, with its head on one side, for her." },
       // CG: eqx-one-hour — a replica dorm laundry room in the blood-red hour at the bottom of a well, a figure in a black hoodie with the hood up sitting on a running dryer, the inside of the hood pure dark; on the floor against the other machine a boy and a girl sitting shoulder to shoulder, his hand locked on hers, his eyes on the floor and hers on the hood.
+      { cg: 'eqx-one-hour' },
       { choose: [
         { t: "...Okay.", notes: 1, tally: { cakes: 1 }, flag: 'eqx-hc-floor-okay', then: [
           { n: "She didn't decide to. It was his voice. It was his voice on a pillow at two in the morning, saying the one thing she'd watched him not say all year, and it came out of her the way a hand goes out to catch something falling, warm and certain and exactly right, the voice she used in doorways." },
@@ -1352,6 +1355,7 @@
           { n: "She squeezed his hand. Three times. Not two. She felt him feel it, felt the count go into him through the bones of his fingers, *one, two, three*, Akihiko's number on the rope, the number that wasn't the knock; and his hand, which had gone to iron, squeezed back. Three." }
         ] }
       ] },
+      { cg: null },
       { ifFlag: 'eqx-hc-floor-okay', then: [
         { n: "He stood between her and the dryer with his back to her, the way she'd seen people stand in front of a car. He was shaking. In the red his hands were fists at his sides." },
         { s: 'haechan', f: 'angry', t: "That wasn't me. You hear me? That wasn't me. You asked her. I didn't. I never asked her. *You don't get to be me.*" },

@@ -817,7 +817,7 @@
     // eqx-mitsuru-key, eqx-mitsuru-watch, ifEvent eqx-1122. Sets eqx-mitsuru-drawer-key (Solar takes the key to the drawer
     // with the eleven pages in it) and, cosmetic, eqx-mitsuru-noodles. Her rope burns are from 10/23 (the fathers on her line).
     { after: '10/28', title: '7: page one', place: 'Port Island Station · Café Terrace', time: 'Evening', music: 'tender', scene: [
-      { bg: 'portisland-station-night' },
+      { bg: 'eqx-cafe-terrace-rain' },
       // BG: portisland-cafe-terrace-evening (as rank 1) — the same terrace in a cold late-October rain, the awning out and sagging with water, the one patio heater glowing orange over a single table, wet leaves stuck flat to the tiles.
       { n: "The first cold rain of the year came in on the Thursday after the funeral, or the Thursday after the steps, depending on how you counted, and it came in sideways off the bay the way the April rain had, except that this rain had teeth. It found the gap between your collar and your neck. It found your wrists. The awning over the terrace had filled in the middle like a hammock and was letting go of its water in a thin steady rope off one corner, onto the tiles, where it had made a small loud puddle that nobody had moved the table away from." },
       { n: "The heater was on. Mitsuru was under it. She had her coat on, for once, a dark wool one buttoned to the throat, and a folder in front of her, a thick one, gray, with a Kirijo crest and no name on the tab, and her two hands on either side of it, palms down." },
@@ -901,6 +901,7 @@
       { s: 'mitsuru', f: 'neutral', t: "It's on the table. That's all. It's a fact about the table." },
       { n: "The heater ticked. The rain ran off the awning. The key lay on the gray folder with its black cord curled round it like something asleep, and Mitsuru looked at the bay and not at it, with the exact posture of a woman on a train who has put her bag down on the seat beside her and is pretending not to watch it." },
       // CG: eqx-mitsuru-key-cord — a small brass desk key on a thin black cord lying coiled on a closed gray folder on a wet café table under a glowing orange patio heater, two hands wrapped in white gauze resting either side of it, cold rain falling past the edge of an awning.
+      { cg: 'eqx-mitsuru-key-cord' },
       { choose: [
         { t: "(Take it. Put the cord over your own head.)", notes: 3, flag: 'eqx-mitsuru-drawer-key', then: [
           { n: "She picked it up, the cord and the key, and put the cord over her own head, and the key went down inside her collar, cold, warm, a small brass weight against her breastbone where the watch would be if the watch were a heart." },
@@ -920,6 +921,7 @@
           { s: 'mitsuru', f: 'neutral', t: "We'll leave it here, then. Between us. I'll pick it up when I go. You'll watch me pick it up. That'll have to do." }
         ] }
       ] },
+      { cg: null },
       { ifFlag: 'dead.aigis', then: [
         { s: 'mitsuru', f: 'sad', t: "I built Aigis a room. In the lab. Before any of you came. A real one, with a window, and a bed she didn't need, because I thought she ought to have the choice of not needing it." },
         { s: 'mitsuru', f: 'sad', t: "She never once slept in it. I went down on the Thursday with the divers. I'm not going to tell you what we found. I'm going to tell you that the room's still made up, and I can't sign anything about it, and I've stopped trying." }
@@ -951,7 +953,7 @@
         ] }
       ] },
 
-      { place: 'Port Island · Under the Monorail', time: 'Night', bg: 'portisland-back-alley-night', soft: true },
+      { place: 'Port Island · Under the Monorail', time: 'Night', bg: 'eqx-noodle-stall-rain', soft: true },
       // BG: portisland-noodle-stall-rain — a tiny noodle stall wedged under concrete monorail pillars beside a canal on a rainy night, a short blue cloth curtain over the counter, steam rising, four stools, a single bulb, wet asphalt shining.
       { n: "She drove them there slowly, in the rain, with Mitsuru behind her holding on by the wrists, her forearms locked round Solar's waist because her hands couldn't, and her helmet against Solar's back the whole way, not resting, braced. Solar took the corner by the canal without her knees. Behind her, against her spine, she felt Mitsuru notice." },
       { n: "The stall was four stools and a blue cloth curtain under the concrete legs of the monorail, wedged between a pillar and the canal wall, with a single bulb and a great deal of steam, and a man behind the counter in a white headcloth who looked up as they ducked under the curtain, at Mitsuru, and then past her, at the rain, at the place behind her where somebody else ought to be." },
@@ -1022,7 +1024,7 @@
     // (needs eqx-mitsuru-pending; +choose) or eqx-mitsuru-floor-hers (the pen to Mitsuru; +choose). Then eqx-mitsuru-stayed-up
     // (Solar stays in the command room till she sleeps) is cosmetic. Rank 9-10 are left her "stop keeping" turn.
     { after: '12/7', title: '8: in my own hand', place: 'Port Island Station · Café Terrace', time: 'Evening', music: 'tender', scene: [
-      { bg: 'portisland-station-night' },
+      { bg: 'eqx-cafe-terrace-winter' },
       // BG: portisland-cafe-terrace-winter — the same station café terrace on a dark December evening, frost on the metal tables, the bare trees round the station strung with small white lights, the one patio heater glowing orange, breath showing in the air.
       { n: "December had come in hard and clear and dry, the kind of cold that didn't bother with rain, that just stood in the street with its hands in its pockets and waited for you. There was frost on the terrace tables by six. The station had strung small white lights through the bare trees along the railing, hundreds of them, and they shivered when the wind came up the steps, so that the whole terrace looked, for a second at a time, like something seen through water." },
       { n: "Mitsuru was under the heater with her coat buttoned and her hands bare on the frosted metal. Bare. Red to the knuckle, the skin of the backs gone rough and pink, and across each palm, when she turned one over to take the cup, a shiny pale line where the rope had been, healed now, the way a thing heals that hasn't been allowed to finish hurting." },
@@ -1085,7 +1087,7 @@
         { n: "When they left he gave her a paper bag. Folded at the top. *For the stairs,* he said. Mitsuru didn't open it. She knew by the weight. She put it inside her coat, against her chest, and kept her hand there all the way to the bike." }
       ] },
 
-      { place: 'The Well · A Floor of Desks', time: 'The Red Hour', bg: 'eq-well-6', music: 'eerie' },
+      { place: 'The Well · A Floor of Desks', time: 'The Red Hour', bg: 'eqx-well-office-floor', music: 'eerie' },
       // BG: eqx-well-office-floor — a vast dim office floor deep underground in a red half-light, rows of identical wooden desks going away into darkness, a green-shaded lamp lit on every desk over a single printed form, no walls in sight, the ceiling lost in shadow.
       { n: "Fuuka's voice in their ears, low and careful, the way she talked when she didn't want to say a thing and was saying it anyway. *It's this one. B-one-forty-two. It's... it's reading. Mitsuru-senpai, it's reading again. I'm sorry. I'll turn the gain down.*" },
       { n: "The stairs came down into an office." },
@@ -1118,11 +1120,13 @@
         { n: "And in the corner of the form, very faint, brown, the color of coffee gone cold, a stamp that had been pressed once and then scrubbed at until the paper furred. You could still read it if you knew what it was. *PENDING.*" }
       ] },
       // CG: eqx-mitsuru-desks — endless rows of old wooden desks in a red underground dark, each with a green-shaded lamp lit over one sheet of paper, a red-haired young woman in a long coat standing in the central aisle with her bare reddened hands clenched at her sides, a second girl beside her looking ahead at one small school desk lit alone at the end.
+      { cg: 'eqx-mitsuru-desks' },
       { n: "The voice was closer now. It had come down the aisle behind them while they walked, desk by desk. It stopped a few rows back, between two lamps, where nobody was standing. It sounded kind. It sounded like Mitsuru at her kindest, which was very kind, which nobody but Solar and Ishida and maybe Ken had ever heard." },
       { n: "*Sign it, Solar. It's only a form. Then she can stop. Then she'll never have to sign anything again. Isn't that what you'd like for her? You could give her that.*" },
       { n: "Mitsuru turned round. She looked down the aisle at the place between the lamps where her own voice was standing, and her face was white, and very still, and there was nothing in it of the Group at all." },
       { s: 'mitsuru', f: 'serious', t: "I said I'd never ask you twice. I said it in April. *Saying it twice would be asking.*" },
       { s: 'mitsuru', f: 'sad', t: "That's me asking. That's me, Solar. That's what I sound like when I ask. I'd like you to know I'd never have used that voice on you. I'd like you to know I've wanted to every single day." },
+      { cg: null },
       { choose: [
         { t: "(Pick up the pen. Sign it. So she can stop.)", notes: 2, flag: 'eqx-mitsuru-floor-signed', tally: { cakes: 1 }, then: [
           { n: "She picked up the pen. It was warm, as if someone had only just put it down. She signed on the line under the word in the box, her first name, only that, the one name all three of her lives agreed on, and the nib went through the paper a little at the end, and somewhere down the aisle behind her the voice let out a breath, a long one, contented, the breath of somebody setting down something heavy at last." },

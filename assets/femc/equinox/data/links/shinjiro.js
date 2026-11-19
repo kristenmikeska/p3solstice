@@ -1049,6 +1049,7 @@
       ] },
       { s: 'shinjiro', f: 'neutral', t: "It's lent. I know it's lent. I'm not stupid. Nothing nice comes up out of that hour for free. I know what it'd cost. I just don't know what it'd cost yet." },
       // CG: eqx-one-in-thirty — a dorm rooftop garden at dusk, overgrown tomato plants on their canes, a tall young man in a long coat sitting on the edge of a planter with his right hand hanging open between his knees, a pink rubber ball on the concrete beside him, a girl sitting close at his side, a white dog crashing through the leaves behind them.
+      { cg: 'eqx-one-in-thirty' },
       { choose: [
         { t: "Then don't take it. It's lent. Let it go back.", notes: 3, flag: 'eqx-shinji-lent-no', then: [
           { s: 'shinjiro', f: 'neutral', t: "...Yeah." },
@@ -1071,6 +1072,7 @@
           { n: "He didn't say anything about the other hand, the lent one, the good one that came on at midnight. He sat on the planter holding on with the bad one, and didn't let go, and she understood that that was the answer, and that he'd given it to himself." }
         ] }
       ] },
+      { cg: null },
       { n: "Koromaru came back out of the tomatoes with the ball in his mouth and leaves in his ears and a split tomato squashed red down one side of his white coat, delighted with himself, and dropped the ball at Shinjiro's feet this time, not hers, and sat, and waited." },
       { s: 'shinjiro', f: 'neutral', t: "...Yeah, yeah. You're a good dog. You're the only one up here who can catch." },
       { n: "He threw it for him, left-handed, out over the garden. Then he got up and went to the tomatoes and began picking the last of them, the small split dark ones, with his right hand, slowly, dropping one in four, and put them in the front of his coat, held up like an apron." },
@@ -1224,6 +1226,7 @@
       { s: 'shinjiro', f: 'neutral', t: "I don't. Never did. Thought that was the one good thing about me." },
       { s: 'shinjiro', f: 'serious', t: "...So I'm just gonna ask what I am to you. Once. And then whatever it is, it's fine. I mean that. I'll still burn Ken his toast. I'll still text you at twelve." },
       // CG: eqx-be-awake — a dorm kitchen at night, two strings of peeled orange persimmons hanging across a black window, a tall young man in a long coat sitting at the table with his right hand open on the wood, looking up at a girl across from him, a calendar by the fridge with something written in its December box.
+      { cg: 'eqx-be-awake' },
       { route: [
         { t: "I'm in love with you. I have been since a kitchen at one in the morning.", route: 'romance', notes: 3, then: [
           { n: "He didn't say anything. His hand on the table closed, slowly, the slow ones last, on nothing, and opened again, as if checking it still worked." },
@@ -1259,6 +1262,7 @@
           { n: "He reached across the table and put his right hand over hers, briefly, the way you'd tap a counter to say *done*, and took it back. It was shaking. It didn't stop for her. It didn't have to." }
         ] }
       ] },
+      { cg: null },
       { place: 'Iwatodai Dorm · Kitchen', time: 'Late Night', bg: 'iwatodaidorm-kitchen-night', soft: true },
       { n: "Later, she went down for water. She didn't know why she went down; she wasn't thirsty. The kitchen was dark. The red was coming in at the window round the edges of the persimmons, turning their orange to something darker, the color of the inside of a mouth, and they turned slowly on their strings, twelve of them, and she stood in the doorway and counted them twice." },
       { n: "His coat was on the back of his chair by the door. Somebody had hung it there. The long one, the only one he had, the one he'd worn on the hospital roof and on the bridge and down the Well every time; its hem was frayed where he caught it on the rope, and its pockets were full of folded paper, and she'd seen it a thousand times. She looked at it now as if she'd been told to remember it." },

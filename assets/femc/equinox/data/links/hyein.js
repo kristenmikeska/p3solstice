@@ -955,6 +955,7 @@
       { s: 'hyein', f: 'surprised', t: "What? Oh— was I? I don't know. It's just a— I've always had it. It's not from anywhere." },
       { s: 'solji-runners', f: 'neutral', t: "It sounds like something you'd sing to a baby. In the dark. Doesn't it? It's so pretty. I wish I knew it." },
       // CG: eqx-no-seam — a dorm lounge at night, a tall girl in a long dark coat kneeling in front of a middle-aged woman on the edge of a couch, measuring her shoulders from the front with a yellow tape, while behind the couch another girl holds the far end of the tape level in the air a hand's width from the woman's back.
+      { cg: 'eqx-no-seam' },
       { n: "Hyein looked up at her. Then past her, over the back of the couch, at Solar, standing behind her own mother with the end of a tape measure held out in the air; and whatever was on Solar's face, Hyein read it in one look, the way she read a hem." },
       { choose: [
         { t: "(Say nothing. Hold the tape steady.)", notes: 3, flag: 'eqx-hyein-held-tape', then: [
@@ -971,6 +972,7 @@
           { s: 'solji-runners', f: 'neutral', t: "...You two. Your secret song. Okay. I won't pry." }
         ] }
       ] },
+      { cg: null },
       { n: "When it was done Solji said thank you three times and asked what it was for, and Hyein said *a secret*, and Solji said *oh, I love a secret*, and leaned back without thinking, and the cushion touched her, and she was up off the couch before anybody saw her move, standing, her hand flat at the small of her back, her face white, breathing through her teeth." },
       { n: "Nobody said anything. Hyein stood up too. She didn't touch her. She stood in front of her, close, tall in her coat, the way you'd stand in front of somebody in a crowd to keep them from being jostled; and when Solji could breathe again she was looking at Hyein's collar, and she reached up and turned it down the last inch on the left, where it had folded, and smoothed it." },
       { s: 'solji-runners', f: 'neutral', t: "...There. You're so tall. Somebody should do your collar." },

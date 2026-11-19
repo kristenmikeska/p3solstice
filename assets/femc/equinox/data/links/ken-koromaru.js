@@ -763,7 +763,7 @@
     // eqx-ken-list-ken (she holds the notebook and he writes it himself) or neither (she closes it: not today).
     // Taejoon speaks in narration only, a word of Korean or two (no war, no numbers: fence). Koromaru is never in danger.
     { after: '11/4', title: '7: the onions', place: 'Naganaki Shrine · Playground', time: 'After School', music: 'tender', scene: [
-      { bg: 'naganaki-shrine-autumn' },
+      { bg: 'eqx-shrine-playground-november' },
       // BG: naganaki-shrine-playground-november — the small playground below Naganaki Shrine in early November, the ginkgo over the bench nearly bare, a last few yellow leaves on it and a thick rotting gold carpet under it, the sand gray, a cold pale sky.
       { n: "The ginkgo had let go. It had done it the way it did everything, all at once, in one night of wind at the end of October, so that the tree over the bench stood nearly bare now with a few last yellow fans hanging on at the very top like people who'd missed the announcement, and the gold was all on the ground, a thick soft carpet over the sand and the bench and the bottom of the slide, gone brown at the edges and sweet with rot. It squelched. It smelled. Koromaru loved it. He was rolling in it when Solar came down the path, on his back with all four legs in the air, twisting, the whole white length of him gone yellow-brown." },
       { n: "And there was a man throwing the ball." },
@@ -937,7 +937,7 @@
     // eqx-ken-come: he spends "come" on Koromaru, who is lying across the empty futon so Ken can't). Koromaru is never in
     // danger on the floor: nothing there attacks; he only keeps the futon. Rank 9-10 left for "stop asking the world to stay".
     { after: '12/5', title: '8: the same one twice', place: 'Naganaki Shrine · Playground', time: 'Daytime', music: 'tender', scene: [
-      { bg: 'naganaki-shrine-winter' },
+      { bg: 'eqx-shrine-playground-frost' },
       // BG: naganaki-shrine-playground-frost — the small playground below Naganaki Shrine on a bright frozen December morning, white frost on the bench, the swings and the bare ginkgo, the sand gone hard and pale, long blue shadows, the torii at the top of the stone path.
       { n: "The first hard frost came on the first Sunday of December, and the playground below the shrine had gone white overnight, every surface, the bench and the swings and the bars of the climbing frame and the bare black ginkgo, all of it furred with a fine pale fur of ice that caught the low sun and threw it back in small hard sparks. The sand had set like concrete. Every step on it crunched. The air smelled of nothing at all, the way very cold air does, clean and empty, and your breath went up in front of you and hung there like a word you hadn't finished saying." },
       { n: "Ken was sitting on the bench in his school coat and a scarf wound three times, on a folded newspaper he'd brought to keep the frost off, with his notebook on his knee and his mittens off, writing. Koromaru was lying on his feet, the whole warm white weight of him across both shoes, which was, Ken said when Solar came down the path, a very sensible arrangement, scientifically." },
@@ -1014,7 +1014,7 @@
         ] }
       ] },
 
-      { place: 'The Well · A Hallway of Doors', time: 'The Red Hour', bg: 'eq-well-6', music: 'eerie' },
+      { place: 'The Well · A Hallway of Doors', time: 'The Red Hour', bg: 'eqx-well-hallway-futons', music: 'eerie' },
       // BG: eqx-well-hallway-futons — an endless narrow apartment-building corridor deep underground in a red half-light, plain front doors in a row down both sides, all shut, and in front of every door a neatly made futon laid on the floor across the threshold, going away into darkness.
       { n: "*It's this one,* Fuuka said in their ears, very softly. *Ken-kun. It's still counting. I'm right here. I'll turn it down if you want.* And Ken said, very correctly, *no thank you, Fuuka-san, I'd like to hear it*, and they went down the last of the steps into the red." },
       { n: "A corridor. The plain narrow kind, in a building where people lived in apartments: a strip of worn linoleum down the middle, a skirting board, a ceiling light every few meters giving nothing, and down both sides, as far as the red went, front doors. Ordinary doors. Shut. A number on each, a little mat in front of each, a shoe-rack beside some of them with shoes in it, small, large, a pair of rain boots." },
@@ -1051,11 +1051,13 @@
       { n: "And lying across it, sideways, the whole white length of him over the turned-down quilt from one edge to the other, his chin on his paws on the pillow, his eyes open and fixed on Ken, was Koromaru." },
       { n: "He'd gone ahead. Solar hadn't seen him go. One moment he'd been against Ken's leg, and now he was there, at the end, across the fourteenth futon, the way he lay across the dorm door every night, keeping it. He didn't growl. He didn't move. He looked at Ken, and his tail moved once on the quilt, slowly, and stopped." },
       // CG: eqx-fourteen — a long red-lit underground apartment corridor lined with shut front doors, a made futon across each threshold with a sleeping smiling figure in it, and at the far end a small empty futon with its quilt turned down, a white dog lying across it sideways with his chin on the pillow, watching a boy in a school coat who stands a few steps away with a small notebook in his hand.
+      { cg: 'eqx-fourteen' },
       { n: "*Fourteen,* said the voice again, Ken's voice, gently, the way you'd say it to somebody who'd lost their place. And then, as if it had always been part of the count: *Fourteen. Lie down, Ken. Then it'll be the same every night. Forever. Isn't that what you wanted? Everybody, all the time, behind the door. You'd never have to count again.*" },
       { n: "Ken stood there with the notebook in his hand. Solar saw his shoulders. She saw them want it. She saw the whole small body lean, a centimeter, toward the empty futon with the turned-down quilt, the way you lean toward a warm room when you've been out in the cold all day, and she saw the dog across it, not moving, not looking away, keeping it." },
       { s: 'ken', f: 'sad', t: "...It's right. That's the worst part. It's what I said. On the bench. I said it out loud. *Everybody, all the time, behind the door, with Koromaru on it.*" },
       { s: 'ken', f: 'sad', t: "And here it is. Everybody. Asleep. Smiling. Nobody going out. Nobody on any list. And Koromaru on the door." },
       { s: 'ken', f: 'serious', t: "He's not on the door, though. Look. He's on mine. He's not keeping it for me. He's keeping me *out* of it." },
+      { cg: null },
       { choose: [
         { t: "(Take his hand. Count the real house. Out loud. Over it.)", notes: 3, flag: 'eqx-ken-real-count', then: [
           { n: "She took his hand. Cold, bare, the pencil still in it. And she started to count. Out loud. Not the doors in front of them; the other ones. The ones at home. The second floor first, the way he did it, door by door, every name." },
