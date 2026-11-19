@@ -194,7 +194,7 @@
       { n: "Then she looked at her watch, and the brightness went out of her the way a tide goes out, not all at once, but so you notice it's already gone." },
       { s: 'chaewon', f: 'neutral', t: "...Okay. It's twenty to. Come inside. I'm going to show you the part I didn't tell you." },
 
-      { place: 'Paulownia Mall · Club Escapade', time: 'The Red Hour', bg: 'clubescapade', music: 'eerie' },
+      { place: 'Paulownia Mall · Club Escapade', time: 'The Red Hour', bg: 'eqx-club-red', music: 'eerie' },
       // BG: clubescapade-red — the inside of a small nightclub frozen in the Dark Hour, the dance floor full of upright black coffins all turned the same way, a DJ booth above it, every light dead and the room lit only by a deep red glow through the high windows.
       { n: "The DJ booth was up a short iron ladder at the back, a box of black-painted plywood with stickers all over the front of it and a little window onto the floor. The DJ had gone for a cigarette and left a long track playing. Chaewon climbed up like she owned it and sat on an upturned crate in the corner with her knees up and her notebook on them, and Solar climbed up after her and sat on the floor, and below them two hundred and six people danced in a fog of dry ice and sweat to a song with no words in it, and the bass came up through the plywood into the bones of Solar's legs." },
       { s: 'chaewon', f: 'neutral', t: "I do this every night. I come up here at quarter to. He lets me. He thinks I'm checking the fire exits." },
@@ -210,8 +210,10 @@
       { s: 'solar', f: 'neutral', t: "Two hundred and five." },
       { n: "Two hundred and six had gone in. Two hundred and five were standing on the floor, in their coffins, facing the wall. Solar looked at the counter in her own hand, dead now, its little window black in the red. She didn't need it. She knew what it said." },
       // CG: eqx-coffin-count — two girls in a cramped sticker-covered DJ booth looking down through its small window at a nightclub floor packed with upright black coffins all turned the same way, a notebook full of tally marks on one girl's knees, the whole room lit deep red.
+      { cg: 'eqx-coffin-count' },
       { s: 'chaewon', f: 'neutral', t: "Every night. One less in the red than went in. And then at two, when they all go out, one less than that. Always the same one missing. I think it's the same one. I don't know how I'd know." },
       { s: 'chaewon', f: 'serious', t: "Somebody goes in, and doesn't turn into one of those, and doesn't come out." },
+      { cg: null },
       { choose: [
         { t: "People like us don't turn into those.", notes: 3, then: [
           { n: "Chaewon looked at her. She'd thought of it, Solar could see; she'd thought of it a long time ago, in the first week, and put it away somewhere and not taken it out again, the way you don't take out a letter you already know says the wrong thing." },

@@ -273,6 +273,7 @@
       { n: "Junkyu had drawn a dog over three of them. Small and silver and fluffy, Nana-shaped, with dots for eyes, sitting exactly where the hand was. He was drawing the fourth now. His hand was shaking. The dog's ear came out wrong and he drew over it again." },
       { s: 'junkyu', f: 'neutral', t: "...Don't tell them. Please. Hyunsuk's having such a good week. He's doing his not-jokes. He drew a heart. Jihoon's at a hundred and fifty something and he made it a song. Don't." },
       // CG: eqx-four-frames — a purikura photo strip of four frames lying on a little counter under a pink light, five young people squashed together laughing in each, the words THE CLUB across the top, and at the left edge of every frame a curtain held open a hand's width by white-gloved fingers, three of them half-hidden under small silver hand-drawn dogs.
+      { cg: 'eqx-four-frames' },
       { choose: [
         { t: "(Take the other pen. Help him draw over the last one.)", notes: 3, flag: 'eqx-hc-strip', then: [
           { n: "She took the pink pen from the cup and drew the dog's other ear, and its tail, and a little bone for it, over the white fingers, until you couldn't see anything at the edge of the fourth frame but a silver dog with a bone looking pleased with itself. Junkyu watched her do it. His hand stopped shaking." },
@@ -292,6 +293,7 @@
           { n: "She gave it back. Junkyu took it without a word and drew a dog on the last one so hard the pen went through the shiny paper, and then cut the strip apart, and put all four frames in his inside pocket, flat, against his chest, and zipped it." }
         ] }
       ] },
+      { cg: null },
       { place: 'Paulownia Mall · Atrium', time: 'Night', bg: 'paulownia-mall-night', music: 'tender', soft: true },
       { n: "They walked her to the monorail in fours. The mall was closing round them shop by shop, shutters coming down with long tired rattles, the fountain in the atrium switched off and its water lying flat and black and full of the ceiling lights. Hyunsuk and Junkyu went ahead arguing about whether you could make a parade with two people. Asahi walked at the back. Jaehyuk fell into step beside her, his hands in his pockets, and walked a while without speaking, which in Jaehyuk was a kind of throat-clearing." },
       { s: 'jaehyuk', f: 'neutral', t: "Your mother said good evening to me. On Tuesday. In the konbini by the station. Your Hanlim mother, I mean; I'm being precise." },
@@ -397,6 +399,7 @@
       { s: 'hyunsuk', f: 'neutral', t: "So tell us. You know him. You know him better than any of us now, maybe. Should we? Stay together. Here. All five of us, where nobody's posting about him." },
       { s: 'junkyu', f: 'neutral', t: "Just say it. Whatever it is. We'll do it. You're the one who knows." },
       // CG: eqx-four-good-boys — four young men sitting in a row on the wet concrete base of a rooftop water tank at night after rain, puddles full of orange cloud at their feet, the lit town and a dark river below, all four looking at a girl seated on a crate opposite them, one with white dust on his fingers.
+      { cg: 'eqx-four-good-boys' },
       { choose: [
         { t: "That's yours to choose. Yours, and his. Not mine. Not hers.", notes: 2, tally: { choose: 1, 'asks.hateclub': 'choose' }, then: [
           { n: "Nobody said anything for a long time. The water tank dripped. Far off over the river a train went across the bridge, a line of lit windows, and was gone." },
@@ -432,6 +435,7 @@
           { n: "He said it to the puddles. Junkyu looked at him along the row. It was very clearly, between the two of them, the exact opposite of what it meant." }
         ] }
       ] },
+      { cg: null },
       { n: "At half past ten the rain came back, softly first, rings opening in all the puddles at once, and Jaehyuk stood up and said *motion to adjourn* and nobody objected. They went down the wet stairs in a line, Hyunsuk at the front announcing every step like a lift, and at the bottom, in the guesthouse's back hall, Junkyu caught her sleeve." },
       { s: 'junkyu', f: 'neutral', t: "Say thank you for something. Anything. For the roof." },
       { s: 'solar', f: 'neutral', t: "Thank you for the roof, Junkyu." },

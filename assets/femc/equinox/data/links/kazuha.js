@@ -202,6 +202,7 @@
           { s: 'kazuha', f: 'neutral', t: "Maybe. Maybe it's okay. I'd like to be the one who decides that. Not my feet. Stand up, please. Hold the lantern." }
         ] }
       ] },
+      { cg: 'eqx-stone-barre' },
       { n: "The stone lantern at the end of the row was the right height, Kazuha said, almost exactly, a barre for a girl a little shorter than a ballerina, and the moss on top of it was cool and damp and gave under Solar's palm like a wet sponge. Kazuha stood behind her and took her other wrist and lifted the arm out to the side, low, curved, and turned Solar's feet out by the heels with her own bare foot, briskly, the way you'd turn a stubborn tap." },
       { s: 'kazuha', f: 'serious', t: "First position. Heels together. Knees over your toes. Over. Your knees are from a different country again." },
       { s: 'kazuha', f: 'serious', t: "And down. Demi. Slow. Like you're sitting into very warm water. And up. Again. Breathe out on the way down. Your teacher would say, you're not a lift. Lifts don't breathe. Again." },
@@ -211,6 +212,7 @@
       { s: 'kazuha', f: 'happy', t: "Honey. The burn mark. Third mirror. Again, again, don't stop, Solar-ssi, don't stop, I'm looking at it." },
       // CG: eqx-stone-barre — two young women at the back of a summer shrine, one holding a moss-covered stone lantern like a ballet barre, knees bent in a plié, the other standing close behind her holding her wrist out in a curve, eyes shut, smiling, dappled shade, a small cat asleep on a stepping stone.
       { n: "So Solar didn't stop. She went down into the warm water and came up out of it, again and again, with her legs shaking and the moss going warm under her hand, and behind her Kazuha stood with her eyes shut and her hand on Solar's wrist and watched a floor in another country through the bones of someone else's arm. The cat on the fourth stone rolled onto its back in the moving shade and showed them its belly, which, Kazuha said afterward, it had never once done for her alone." },
+      { cg: null },
       { place: 'Naganaki Shrine · Flat Stones', time: 'Daytime', bg: 'naganaki-shrine-summer', music: 'tender', soft: true },
       { n: "They were sitting on the stones with their legs out and Solar's thighs still trembling when someone came round the side of the offering hall. Slowly. A small old woman in a cotton summer cardigan, buttoned to the top despite the heat, with a paper fan in one hand and a little cloth bundle in the other, and a straw hat with a ribbon that had been blue a long time ago." },
       { n: "Solar knew her. Not to speak to. The blue-roofed house at the bottom of the dorm street, the one with the pots on the step and the nameplate worn soft at the edges; the woman who watered them twice a day; Mrs. Arai. She'd passed her gate a hundred times." },

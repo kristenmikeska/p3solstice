@@ -235,7 +235,7 @@
       { n: "She slid off the rail, and picked up her cup, and her little white bag, and the goldfish fan, and pushed her sunglasses up into her hair and down again, the way some people crack their knuckles." },
       { s: 'danielle', f: 'neutral', t: "Come on, then. But I'm not going on the end. You can go on the end. I'm going to stand somewhere with good light and judge you." },
 
-      { place: 'Port Island · Fishing Pier', time: 'Afternoon', bg: 'port-island-pier', music: 'badfeeling', soft: true },
+      { place: 'Port Island · Fishing Pier', time: 'Afternoon', bg: 'eqx-fishing-pier', music: 'badfeeling', soft: true },
       // BG: portisland-fishing-pier-afternoon — a long empty concrete fishing pier on Port Island on a hot August afternoon, rusted bollards, a forgotten bucket, the bay flat and white with glare, a small white saucer upside down on the last bollard.
       { n: "The pier was hotter than the overpass. There was nothing on it to make shade. The concrete went out a long way into the bay, white with glare and streaked with old fish scales gone to glitter, and the bollards stood along it at their even intervals, iron, crusted with rust like brown sugar, and the water on either side was flat and bright and slapping softly at the pilings with a sound like someone patting a baby's back." },
       { n: "Nobody was fishing. Nobody had been fishing for a week. A plastic bucket had blown against the railing halfway out and stayed there. The gulls were standing in a row along the rail facing out to sea, all of them, the same way, not making a sound." },
@@ -343,11 +343,13 @@
         { t: "(Watch it with her.)", notes: 3, flag: 'eqx-danielle-video', then: [
           { n: "Danielle looked at her for a long time. Then she unlocked the phone, and found it, and held it between them, one earbud for each of them, the wire hanging in a loop between their heads like a skipping rope." },
           // CG: eqx-danielle-video — two girls sitting on the floor of a glass station overpass on a cold October afternoon, shoulder to shoulder, sharing one pair of earbuds over a single phone whose screen glows red, the low sun behind them on the glass.
+          { cg: 'eqx-danielle-video' },
           { n: "The east end at dusk on the twenty-third. Her own breathing, close. The river street at the bottom of the frame, blurred. Then the camera swung and zoomed and the picture went soft and grainy and settled on it: the bridge, far down the river, a thin dark line with its lamps coming on, one by one, a string of small gold beads." },
           { n: "Danielle's voice on the video, under her breath, counting. *Thirty-eight. Thirty-nine. Forty. Forty-one.* Forty-one lamps. Then the moon came up out of the sea beyond the bridge, enormous, and red. Not orange. Red, the red of the inside of a mouth. And the light went." },
           { n: "Two minutes ten. On the video the whole picture flushed red at once, as if someone had laid a hand over the lens, and the gates below stopped going *pon*, and the overpass went silent around the phone, the silence of a hall full of coffins. Danielle beside her on the floor went rigid. She didn't stop it. Her hand was on Solar's knee and it was squeezing." },
           { n: "On the screen the lamps on the bridge kept coming. Danielle's voice, on the video, still counting, faster and thinner. *Forty-four. Forty-six. Fifty. That's not. Fifty-three.* The bridge was getting longer. It was laying itself out across the water, lamp after lamp after lamp, a long thin table being set for more and more people." },
           { n: "And then, at four minutes and some seconds, under Danielle's counting, closer than her counting, close to the microphone, as close as someone standing right at her shoulder on the overpass with their mouth by her ear, somebody started to hum." },
+          { cg: null },
           { n: "Three notes up. Two down. A lullaby. Slow, warm, perfectly in tune, the way a mother hums over a cot when the child's nearly gone." },
           { n: "On the video Danielle hadn't heard it. You could tell. Her counting didn't change. *Sixty-one. Sixty-two.* She'd been alone on the overpass in the red with her phone up and something leaning in at her shoulder humming her to sleep, and she'd been counting lamps." },
           { n: "The real Danielle, on the floor, took the earbud out. Very carefully. She wound the wire round her finger. Her face was white to the lips and perfectly calm." },

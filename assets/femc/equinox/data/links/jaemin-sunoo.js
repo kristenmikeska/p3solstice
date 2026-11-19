@@ -227,7 +227,7 @@
       { s: 'jaemin', f: 'neutral', t: "...Would you come? Tomorrow. Five. I'll set an alarm. I'll set four alarms. I just— if you're there, I'll say it. I won't do the bit in front of you. You'd look at me." },
       { s: 'solar', f: 'neutral', t: "Quarter to five. The guesthouse gate." },
       { s: 'jaemin', f: 'happy', t: "Quarter to five. Iconic. Nobody has ever said that sentence to me and meant it." },
-      { place: 'Kirijo Guesthouse · Gate', time: 'Early Morning', bg: 'kirijo-guesthouse-day', music: 'tender' },
+      { place: 'Kirijo Guesthouse · Gate', time: 'Early Morning', bg: 'eqx-guesthouse-dawn', music: 'tender' },
       // BG: kirijo-guesthouse-dawn — the Kirijo guesthouse gate at first light in late summer: a low stone wall and an iron gate under a pale grey-pink sky, a streetlamp still on, the road running down a hill toward a river mist.
       { n: "At a quarter to five the sky over the bay was the colour of the inside of a shell, grey going pink at the bottom, and the streetlamps were still on, burning for nobody, and the air was the only cool it would be all day, wet and soft, smelling of cut grass and the sea. The cicadas hadn't started. Somewhere a crow was saying one thing over and over." },
       { n: "Jaemin was already at the gate. He was in a Syracuse sweatshirt with the hood up and sweatpants and slides with socks, holding two cans of coffee from the machine, one of them out toward her before she'd reached him. His eyes were puffy. His hair was flat on one side. He looked, for once, like nobody had ever told him which angle the camera wanted." },
@@ -247,6 +247,7 @@
       { s: 'sunoo', f: 'happy', t: "See? She knew I was coming. She always knows. She's like my grandmother. She hears the gate before you touch it." },
       { n: "He put his hand on the gate. And Jaemin, beside Solar, made a sound in his throat, very small, a breath with the start of a word on it, and stopped, and looked at her." },
       // CG: eqx-five-am — the wooden gate of an old house at dawn, mist lying along the street at knee height, a lit kitchen window with a woman's back and floured gloved hand raised in a wave behind the steamed glass; a boy in a green café apron with his hand on the gate, another boy in a hooded sweatshirt beside him reaching for his sleeve.
+      { cg: 'eqx-five-am' },
       { choose: [
         { t: "(Look at Jaemin. Wait.)", notes: 3, flag: ['eqx-js-five', 'eqx-js-plain'], then: [
           { n: "She looked at him. She didn't say anything. She watched him reach, the way you'd watch someone at the end of a diving board, for the pitch, the joke, the bit, the hand going up to gesture, and find nothing there, and his hand came down instead on Sunoo's sleeve, on the cardigan, and held it." },
@@ -275,6 +276,7 @@
           { s: 'jaemin', f: 'neutral', t: "...I'll do it tomorrow. I'll say it tomorrow. Without the bit. Tomorrow." }
         ] }
       ] },
+      { cg: null },
       { place: 'Kirijo Guesthouse · Kitchen', time: 'Early Morning', bg: 'kirijo-guesthouse-lobby', soft: true },
       { ifFlag: 'eqx-js-five', then: [
         { n: "At five past six the guesthouse kitchen had a sign on its door. A sheet of printer paper, felt-tip, Sunoo's round handwriting with little stars round it: *YEOBO'S (TEMPORARY). OPEN 5–7. NO RESERVATIONS.* and under it in Jaemin's loops *ask about our loyalty program*." },
@@ -354,11 +356,13 @@
       { s: 'jaemin', f: 'neutral', t: "That wasn't us. That turned up on Monday. We don't know who. Some kid, probably. Somebody in this booth on a Sunday thought it was cute." },
       { s: 'sunoo', f: 'neutral', t: "We thought about rubbing it out. And then we didn't. Because it's what we were going to write anyway." },
       // CG: eqx-under-the-table — three young people lying on their backs under a karaoke table in the dark, a phone torch lighting the raw wood above them, black marker letters J + S and 'here', and below them one word pressed deep into the grain in a heavy pencil hand; the edge of a mute screen of falling rain behind.
+      { cg: 'eqx-under-the-table' },
       { n: "They lay there. The phone torch shone up at the word. Through the floor came the bass from the next booth, a slow thump, like something very large walking a long way off." },
       { s: 'sunoo', f: 'neutral', t: "Here's the thing. Here's what we decided. On the bridge, people went. From right beside us. From the back of the line. One second there and then just their shoes." },
       { s: 'sunoo', f: 'neutral', t: "Mitsuru-senpai says one day there might be doors. Home. And everybody's talking about who'll go and who won't. And at home, Jaemin's in America, and I'm in Seoul, and we'd never even have been in the same country. There's no door that goes to a place where we're both." },
       { s: 'jaemin', f: 'neutral', t: "So we stay. Both of us. That's the plan. If a door comes, we don't go through it. Either of us. We stay together. Here. Where we're friends. Where I can keep him at arm's length forever like a very small, very nice bodyguard situation." },
       { s: 'sunoo', f: 'neutral', t: "Tell us it's okay. Tell us we're allowed. You're the only one who's in both our columns." },
+      { cg: null },
       { n: "Jaemin turned his head on the carpet and looked at her. Not the pitch. Not the bit. The plain face from the gate, with the hood down." },
       { s: 'jaemin', f: 'neutral', t: "Just say it. Or don't. I'll take either. I just want to hear it from you." },
       { choose: [

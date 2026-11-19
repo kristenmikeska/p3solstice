@@ -185,7 +185,7 @@
         { s: 'eunchae', f: 'neutral', t: "In June I said, I'm going to find the best somewhere in this whole city, and then I'm going to ask you again. You thought I was joking. Everyone thinks I'm joking." },
         { s: 'eunchae', f: 'happy', t: "I found it. I measured it. Come on. Bring the tiger." }
       ] },
-      { place: 'Port Island Station · Old Stairwell', time: 'Daytime', bg: 'gekkoukan-stairwell', music: 'tender' },
+      { place: 'Port Island Station · Old Stairwell', time: 'Daytime', bg: 'eqx-station-stairwell', music: 'tender' },
       // BG: port-island-station-stairwell — an old concrete service stairwell inside a station building, painted pale green gone gray, a single caged light on a timer, a chained door at the top marked OBSERVATION DECK CLOSED, dust in a shaft of light from a high narrow window.
       { n: "It was behind a door by the lost property office that said STAFF ONLY in letters so faded they'd given up, a door that wasn't locked because, Eunchae said, the lock had been broken since before she was born in any of her lives. Behind it a concrete stairwell went up and up in square turns, painted a green that had gone the color of old soap, with a caged light on a timer at every landing and a chained door at the very top marked OBSERVATION DECK, and under that, on a newer sign, CLOSED." },
       { n: "It was cool in there. Cooler than the concourse. It smelled of dust and concrete and very faintly of the sea, through some gap somewhere, and their footsteps went up ahead of them and came back down, doubled, a fraction late." },
@@ -273,11 +273,13 @@
       { s: 'eunchae', f: 'neutral', t: "And them. At the back. With the three men. Laughing." },
       { n: "She unzipped the pocket. Slowly. She took the phone out as if it were hot and didn't look at it, and found the picture without looking, by feel, the way you find a light switch in your own room in the dark, and held it out." },
       // CG: eqx-last-picture — a phone held out in a girl's hand on a station's stone steps, its screen showing a photo of three middle-aged women laughing together on a picnic blanket at dusk by the sea, a cream cardigan, a green hanbok, a sensible jacket, a huge orange moon just touching the horizon behind them.
+      { cg: 'eqx-last-picture' },
       { n: "The three mothers at the back of the row of blankets, at Seaside Park, at a quarter to five, in the gold before the moon. Solji in her cream cardigan with her hair down and her head thrown back, laughing at something with her eyes shut. Miseon in the green hanbok, one hand up over her mouth the way she laughed when she thought laughing was rude, her eyes creased right up. Mrs. Kim in her flat shoes and her sensible jacket, mid-sentence, pointing at someone out of frame with a dango on a stick, her car keys a glint in her other fist." },
       { n: "Behind them the sea, flat and gold. And on the very edge of the sea, just touching it, an orange curve that was the top of the moon." },
       { s: 'eunchae', f: 'neutral', t: "That's the last one. Of them. Mrs. Kim was pointing at Mr. Kim. He'd sat on a tray of dango. Solji-ssi said, *let them have her for a bit*, after that. That's after. I didn't take that." },
       { s: 'eunchae', f: 'sad', t: "It's the last picture anybody took of them. And it's mine. Again. I took the last one of Nozomi-kun and he was saluting and I took the last one of them and they were laughing." },
       { s: 'eunchae', f: 'sad', t: "I don't want to be the one who takes the last picture anymore. I want to stop being that girl." },
+      { cg: null },
       { ifEvent: 'eqx-seams', then: [
         { n: "She looked at it. She looked at it for a long time." },
         { s: 'eunchae', f: 'neutral', t: "...They came back. I know. I know they did. I saw them in the courtyard. I'm so glad I can't breathe sometimes." },

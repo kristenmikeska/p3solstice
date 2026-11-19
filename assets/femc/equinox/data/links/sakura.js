@@ -197,7 +197,7 @@
         { n: "Solar didn't say anything. She folded the paper over so she couldn't see the second side, and gave it back, and Sakura took it and looked at her, and didn't say anything either, and wrote nothing down, which Solar understood was a kindness." }
       ] }] },
 
-      { place: 'Iwatodai · River Street', time: 'Evening', bg: 'eqx-oka-gate', music: 'eerie' },
+      { place: 'Iwatodai · River Street', time: 'Evening', bg: 'eqx-oka-gate-supper', music: 'eerie' },
       // BG: eqx-oka-gate-supper — the wooden gate of an old Japanese boarding house at summer dusk, the front room's sliding screens pushed wide open beyond the garden so a long low table full of people eating under one hanging lamp can be seen from the street, a persimmon tree over the wall.
       { n: "By the time they came down the river street the sky over the river had gone the color of a peach going soft, and the boarding house had its front room open. All the screens slid back to the garden for the air, so you could see in from the gate the way you'd see into a lit dollhouse: the long low table, the one hanging lamp, the mismatched bowls, and all along both sides of it, people eating." },
       { n: "Sakura stopped at the gate. Not in it. At the post, with her shoulder against the wood, the way you'd stand at the back of a booth to watch a match you weren't calling." },

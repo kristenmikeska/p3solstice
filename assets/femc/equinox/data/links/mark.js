@@ -259,11 +259,13 @@
       ] },
       { place: 'Port Island Station · Central Concourse', time: 'The Red Hour', bg: 'portisland-station-night', music: 'eerie', soft: true },
       // CG: eqx-floured-keys — a station concourse in deep red light, a chipped upright piano with painted seagulls, its lid up and its keys dusted white with long, too-long fingerprints, rows of black coffins on the floor all turned to face it like an audience.
+      { cg: 'eqx-floured-keys' },
       { n: "By the time he got there it had stopped. He told it like that, plainly, in order, the way you'd tell a policeman." },
       { n: "The concourse in the red. The big windows black and the light coming from nowhere, from the air itself, the color of the inside of an eyelid. The coffins where the commuters had been, standing up, dozens of them, the way they always stood in the red, only these weren't standing the way they'd been left. They'd turned. Every one. Shuffled round in the dark on their own somehow, so that they all faced the far end of the hall, the piano end, in rows, like chairs set out for a recital." },
       { n: "The piano lid was up. The bench was pushed back, a long way back from the keys, the way you'd push it for someone much bigger than you." },
       { n: "And the keys were white. Not their own white. Dusted. A fine pale powder lying over the whole keyboard like the first snow on a step, and in it, pressed into it, the prints of the hands that had played: ten of them, laid out exactly where the four notes would go, up, and up, and over, and down. And they were wrong. They were too long. Not fingertips. Something longer, and narrower at the ends, that had come down on the keys and pressed and lifted again, and left a dragged tail in the powder behind each one, like a nail." },
       { s: 'mark', f: 'serious', t: "And the last key was still going down. The chord one. The one I always stop on. It was going down, really slow, like somebody had just that second taken their hand off it, and the note was still in the hall, the very end of it." },
+      { cg: null },
       { s: 'mark', f: 'serious', t: "And Sol. The really messed up part. Do you want the really messed up part?" },
       { s: 'mark', f: 'sad', t: "I almost sat down. I stood there in all those coffins and I thought, it'd be rude. Somebody came all this way to play my song and they couldn't finish it. And I know the fifth. Kind of. I could try. I had my hand out. I was going to sit down and finish it for them." },
       { s: 'mark', f: 'sad', t: "Because they'd asked. You know? It felt like being asked. Really nicely." },

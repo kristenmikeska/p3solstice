@@ -293,11 +293,13 @@
       { s: 'fuuka', f: 'neutral', t: "*You did. You did, Chenle-kun. That's good. That's the rule.*" },
       { place: 'Iwatodai Dorm · Roof', time: 'Evening', bg: 'iwatodaidorm-roof-evening', music: 'eerie', soft: true },
       // CG: eqx-blind-walk — a girl on a dorm roof at dusk with a pink sleep mask pushed up into her hair and an oversized headset round her neck, a white dog sitting pressed against her legs, two navigators coming up through the stairwell door behind her, the town and a dark line of river trees below.
+      { cg: 'eqx-blind-walk' },
       { n: "They finished the route anyway. Chenle said so: *you finish a drill, you don't leave it half done, that's how you get bad habits*. She walked the last stairs with the mask down and both voices careful in her ears, and pushed the roof door open on the evening, and took the mask off, and they came up behind her a minute later, Fuuka first, Chenle with the napkin, both of them out of breath from the stairs, though they'd only been sitting." },
       { n: "The roof was still warm from the day. The planters smelled of hot soil. Down the hill the town was lighting itself, street by street, all the way to the river, where it stopped." },
       { n: "Chenle took out his pencil. He had the folded copy of the map in his hoodie pocket; he always had it. He flattened it on the low wall and found the dorm and the road down the hill from it, and held the pencil over the road for a long time, the side of the lead ready." },
       { s: 'chenle', f: 'neutral', t: "...It's our hill. It's our side. Everything else is down by the water. I don't want to put grey on our side." },
       { s: 'fuuka', f: 'sad', t: "It was just walking. It didn't come up. It stopped and it went away again." },
+      { cg: null },
       { choose: [
         { t: "Shade it. And tell Mitsuru tonight. Both of you.", notes: 3, flag: 'eqx-fc-grey', then: [
           { n: "He shaded it. A small patch, on the road below the dorm, where the hill bent, no bigger than his fingernail. Then he looked at it, and Fuuka took the pencil off him, and under it, in her round careful hand, she wrote *(walking, stopped, went away)*, and then, smaller, *Chenle heard*, and gave the pencil back." },
@@ -324,7 +326,7 @@
       { n: "Neither of them got up. Down the hill the streetlamps went on burning toward the river, and stopped where they always stopped now, and past that line there was only dark, and somewhere in the dark something that walked, and listened, and went away again, and Fuuka beside her was turning her head, very slightly, following it, though she'd said she couldn't hear it at all." }
     ] },
     { after: '10/8', title: '3: two chairs', place: 'Iwatodai Dorm · Command Room', time: 'Evening', music: 'tender', scene: [
-      { bg: 'iwatodaidorm-commandroom' },
+      { bg: 'eqx-commandroom-rain' },
       // BG: iwatodaidorm-commandroom-rain — the dorm's command room at night in autumn rain: the wall of monitors glowing over two desk chairs side by side, a hand-drawn map taped across the screens, rain running down the one black window.
       { n: "It had rained since Tuesday. Not hard. The thin, patient October kind that didn't fall so much as hang, that got into the dorm through every window frame and made the stairwell smell of wet concrete and the lounge smell of wet coats, drying on the backs of chairs, that nobody moved. The command room had its window shut for the first time since April. The rain ran down the black glass in long threads, and the monitors hummed, and the room was warm now, warm and close, like a room somebody had been sick in." },
       { n: "Nobody came up any more without a reason. Since the bridge. Junpei didn't do his homework up here. Ken read in the lounge, where the fathers were. The sign on the door still said *NAVIGATION PRACTICE. PLEASE BE QUIET. (SORRY.)*, and nobody had taken it down, and nobody needed it." },
@@ -400,6 +402,7 @@
       { s: 'chenle', f: 'neutral', t: "...I want to, though. I want to stay in the chair. I want somebody to say I'm allowed. I don't even care who. I'd like it to be you." },
       { s: 'chenle', f: 'neutral', t: "Tell me I'm allowed to stay in the chair." },
       // CG: eqx-two-chairs — two desk chairs side by side in a dim room of glowing monitors at night, rain on the black window, a girl in headphones and a boy in a grey hoodie sitting in them with their hands in their laps, both looking up at someone standing in front of them, a hand-drawn map with a torn grey bridge on the screens behind.
+      { cg: 'eqx-two-chairs' },
       { n: "They both looked at her. The rain ran down the window. On the shelf the kettle ticked as it cooled. The two chairs stood side by side the way he'd left them every night since July, rolled in tidily to the desk, their backs to the room, and she understood that whatever she said next, one of them would write it down." },
       { choose: [
         { t: "Stay, Chenle. Both of you. Keep the two chairs.", notes: 3, tally: { cakes: 1, 'asks.fuuka-chenle': 'yes' }, then: [
@@ -425,6 +428,7 @@
           { s: 'chenle', f: 'neutral', t: "Like a tank. You hold till you can't. Then you swap." }
         ] }
       ] },
+      { cg: null },
       { place: 'Iwatodai Dorm · Command Room', time: 'The Red Hour', bg: 'iwatodaidorm-commandroom', music: 'eerie', soft: true },
       { n: "She stayed. Nobody asked her to. At ten to twelve Fuuka put her headphones on and Chenle put his on, and Fuuka reached up to the shelf without looking and took down the other spare, the old one, the cracked band mended with electrical tape, and held it out to Solar without a word, and Solar put it on." },
       { n: "At twelve the town went red. The monitors went to the dark red they went to now, every screen, the hand-drawn map glowing on them like a map drawn in blood. The rain stopped in the air outside the window, hanging, every drop, a curtain of red beads. The hum of the room stopped. And in the headset, all at once, the town." },

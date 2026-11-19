@@ -545,7 +545,7 @@
         { s: 'yukari', f: 'sad', t: "I didn't know how she knew I'd placed. I didn't ask. I'm getting really good at not asking things." }
       ] },
 
-      { place: 'Iwatodai · Temple Cemetery', time: 'Afternoon', bg: 'naganaki-shrine-summer', soft: true },
+      { place: 'Iwatodai · Temple Cemetery', time: 'Afternoon', bg: 'eqx-temple-cemetery-obon', soft: true },
       // BG: eqx-temple-cemetery-obon — a small hillside temple cemetery in midsummer, rows of gray stone family graves on stepped terraces, wooden memorial tablets standing behind them, cicadas in the cedars, fresh flowers and rising incense smoke, the bay visible far below between the trees.
       { n: "The temple was a small one, up a long flight of stone steps behind the station that Solar had walked past a hundred times without seeing, and the cemetery went up the hill behind it in terraces, row after row of gray family stones with their tall wooden tablets standing behind them like people waiting in line, and every stone this week had fresh flowers on it, and every terrace had a family on it, crouched, washing, lighting, talking in low summer voices, children running between the rows with buckets." },
       { n: "The cicadas in the cedars were so loud they felt like heat. The incense smoke stood straight up off every grave in the dead air, a hundred thin gray threads going up into the trees, and the smell of it was everywhere, sweet and dusty, mixed with hot stone and cut chrysanthemums and the iron smell of the ladles in the water buckets." },
@@ -630,7 +630,7 @@
       { n: "She stood up, and brushed down her dress, twice, and held out her hand to pull Solar up, and Solar took it, and Yukari didn't let go of it at the bottom of the steps, or at the station, or on the hill, and at the corner by the post office she didn't look down the river road at all. She looked straight up the hill, at the dorm, at the lit windows, and counted them under her breath, and Solar heard her lose count, and start again." }
     ] },
     { after: '10/4', title: '6: it’s only me', place: 'Gekkoukan High · Archery Range', time: 'After School', music: 'badfeeling', scene: [
-      { bg: 'gekkoukan-archery-range' },
+      { bg: 'eqx-archery-range-autumn' },
       // BG: gekkoukan-archery-range-autumn — the school archery range on a clear cold October afternoon, the cherry trees by the fence turned rust and yellow, dry leaves blown across the gravel and the grass, long low sun across the targets, a few students on the bench behind the line.
       { n: "October came in clear and cold, all at once, the way it does after a bad summer, as if the year had decided to stop pretending. The cherry trees along the range fence had gone rust and yellow in a week and were dropping their leaves onto the gravel in dry handfuls that skittered when the wind moved, and the light came in long and low across the grass by four, so that every target threw a shadow twice its own length toward the shooting line, and every archer on the line stood in a stripe of gold with a stripe of shade behind her." },
       { n: "The club was back to full practice. Twelve girls on the line in their whites, the captain walking behind them with her whistle, the thud and crack of arrows going in, and on the bench behind the line a few of the first-years' friends and a boy from the kendo club with his homework on his knee." },

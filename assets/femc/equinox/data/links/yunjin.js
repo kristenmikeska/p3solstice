@@ -660,6 +660,7 @@
       { s: 'yunjin', f: 'serious', t: "*Stay where nobody dies.* That's what it says. That's the whole thing. Every time. In the water, in my sleep. It's not even lying, that's the bit that gets me. It means it. There is a place where nobody dies. It's just that nobody's there." },
       { n: "She said it flat, to the mud. Not a question. A thing she'd found and turned over and held up so Solar could see it, the way you'd hold up something you'd dug out of the sand that you didn't want to be holding: there, that's it, that's what it is." },
       // CG: eqx-where-nobody-dies — a girl in a soaked yellow puffer with her hood up on a seawall in cold autumn rain, her arms round her knees, looking out at a harbor at dead low tide where the mud shines gray under the rain; a closed umbrella and two coffee cans on the wet concrete beside her.
+      { cg: 'eqx-where-nobody-dies' },
       { choose: [
         { t: "I know. I've heard it too. Not in those words. But I know the voice.", notes: 3, then: [
           { s: 'yunjin', f: 'surprised', t: "...You've heard it?" },
@@ -671,6 +672,7 @@
           { n: "She didn't say anything. There wasn't anything to say to it that it hadn't already said better. She took Yunjin's hand off her knee and held on, and Yunjin's fingers closed on hers the way they closed in the night, hard, nails in, and then, slowly, on purpose, let go a little, until they were just holding." }
         ] }
       ] },
+      { cg: null },
       { ifFlag: 'eqx-yunjin-ticket-held', then: [
         { s: 'yunjin', f: 'neutral', t: "You've still got my ticket. Haven't you. In your pocket." },
         { s: 'solar', f: 'neutral', t: "I've still got it." },
