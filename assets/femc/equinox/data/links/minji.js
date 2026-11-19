@@ -337,6 +337,7 @@
       { s: 'minji', f: 'serious', t: "That's the real reason. I'm telling you the real reason because you'd know anyway. I can't stop rolling, Solar. I've tried. I don't think I'm supposed to. I think if I'm rolling, I'll at least know. Let me keep the camera on you. Just say it's all right." },
       { n: "The red light on the front of the silver camera was on. It was already running. It had been running since she turned it, and she knew Solar knew, and she didn't apologize for it. She sat with her knees drawn up and her arms round them and the gold coming in under the clouds onto both of them, and waited, and the camera waited with her, patient, its little red eye on." },
       // CG: eqx-one-second — a seaside park in the first sun after rain, a girl sitting on damp grass with her arms round her knees beside a tiny tripod, the silver camera on it turned toward a second girl lying in the grass in low gold light, its red record light on.
+      { cg: 'eqx-one-second' },
       { choose: [
         { t: "Keep rolling. I won't go anywhere you can't see.", notes: 3, tally: { cakes: 1, 'asks.minji': 'yes' }, then: [
           { n: "Minji's whole face opened. She put her forehead down on her knees and laughed into them, short, wet, and lifted her head again with her eyes shining, and reached out and touched the top of the camera with two fingers, like you'd pat a dog that had done well." },
@@ -356,6 +357,7 @@
           { n: "She left it running. Then, after a minute, she turned it off. Then she sat there with her hand on it, not knowing which one she'd meant, and Solar didn't tell her." }
         ] }
       ] },
+      { cg: null },
       { ifEvent: 'eqx-hunted', then: [
         { n: "Later, packing up, she took the old camera out of her bag and flipped its screen out and held it so Solar could see, and didn't say anything, and didn't need to." },
         { n: "The guesthouse roof, the night of the twenty-seventh, from midnight. Across the street, in the bedrooms of the houses, in the red, the coffins. Every one of them, frame by frame, very slowly, all together, turning on their beds, a degree, two degrees, the way a crowd turns when somebody walks into a room. Away from the island. Toward the river." },

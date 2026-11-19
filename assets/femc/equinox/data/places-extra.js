@@ -10,6 +10,22 @@
     about: 'An old wooden house by the river, with a persimmon tree and a capped well in the garden. Mrs. Oka keeps the kettle on.' };
   const at = P.areas.findIndex(a => a.id === 'dorm');
   if (!P.areas.some(a => a.id === area.id)) P.areas.splice(at < 0 ? P.areas.length : at, 0, area);
+  /* Equinox's soundtrack (Kat, Nov 18 2026: her `equinox soundtrack` folder, mixed in with Solstice's songs, which Equinox
+     still uses). Only the moods listed change; every pool keeps its Solstice tracks. This file loads only on the Equinox page. */
+  const M = P.music || (P.music = {});
+  const pool = (mood, ...add) => { const cur = M[mood] == null ? [] : [].concat(M[mood]); M[mood] = [...cur, ...add.filter(t => !cur.includes(t))]; };
+  pool('tender', 'unbreakable-tie', 'a-corner-of-memories', 'yukino-theme');
+  pool('mystery', 'dream-of-butterfly');
+  pool('school', 'school-days'); pool('class', 'school-days');
+  pool('joy', 'backside-of-the-tv-remix', 'mayas-theme'); pool('city', 'backside-of-the-tv-remix', 'mayas-theme');
+  pool('date', 'like-a-dream-come-true-reincarnation', 'signs-of-love-reincarnation', 'your-affection');
+  pool('romance', 'signs-of-love-reincarnation', 'mayas-theme-rearrange');
+  pool('battle', 'p2-battle', 'ill-face-myself-battle');
+  pool('fullmoon', 'p2-boss-battle');
+  pool('trip', 'time-to-make-history-special');
+  pool('hopeful', 'fate-is-in-our-hands'); pool('awakening', 'fate-is-in-our-hands');
+  pool('late', 'snowflakes');
+  pool('ending', 'never-more', 'light-in-starless-sky');
   P.cgFocus = Object.assign(P.cgFocus || {}, {
     'eqx-ribbon-glove': '40% 55%', 'eqx-well-waking': '56% 30%', 'eqx-holders-wake': '48% 35%', 'eqx-minji-frame': '45% 50%',
     'eqx-there-you-are': '50% 35%'

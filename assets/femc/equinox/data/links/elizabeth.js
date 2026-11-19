@@ -374,10 +374,12 @@
       { s: 'mrsoka', f: 'neutral', t: "Stay, child. You've been on your own a very long time. I can always tell." },
       { n: "Elizabeth looked at her. At the lit, kind, lamp-in-the-window face, close, and the gloved hands round hers. And she smiled, the whole smile, brighter than Solar had ever seen it, and said it as if it were the most delightful thing in the world." },
       // CG: eqx-not-allowed — the lamplit doorway of an old Japanese house at night, a woman in an apron and white cotton gloves holding both hands of a smiling woman in a blue dress and cap who holds a large book under one arm, rain beyond the door.
+      { cg: 'eqx-not-allowed' },
       { s: 'elizabeth', f: 'happy', t: "I'm not allowed. Isn't that a shame?" },
       { n: "Mrs. Oka's face didn't change. It stayed lit, warm, the lamp. But her hands, round Elizabeth's, went still. Completely still, the way a cat goes still, and stayed that way for exactly as long as it took the rain to sound loud in the hall, and then patted, twice, and let go." },
       { s: 'mrsoka', f: 'neutral', t: "Well. Rules are rules. I'll keep your place anyway." },
 
+      { cg: null },
       { place: 'Iwatodai · River Road', time: 'Night', bg: 'iwatodai-riverside-night', soft: true },
       { n: "They walked back along the river because Elizabeth wanted to see the water at night, and the rain had thinned to almost nothing, a fine cold mist that hung in the lamp light and made halos round everything. Elizabeth had her book shut against her chest. She'd been quiet since the gate, which wasn't like her." },
       { s: 'elizabeth', f: 'neutral', t: "She asked me to stay. Did you hear? Nobody has ever asked me to stay anywhere. People ask me to leave, mostly. Politely. Igor asks me to *return*, which is different." },

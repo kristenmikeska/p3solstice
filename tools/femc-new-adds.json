@@ -48303,7 +48303,7 @@
   },
   {
    "batch": 162,
-   "source": "../Equinox/eq-body-kazuha.png",
+   "source": "../Equinox/equinox portraits:sheets/eq-body-kazuha.png",
    "size": [
     793,
     1983
@@ -48315,7 +48315,7 @@
   },
   {
    "batch": 162,
-   "source": "../Equinox/eq-body-eunchae.png",
+   "source": "../Equinox/equinox portraits:sheets/eq-body-eunchae.png",
    "size": [
     793,
     1983
@@ -48327,7 +48327,7 @@
   },
   {
    "batch": 162,
-   "source": "../Equinox/eq-body-jaesang.png",
+   "source": "../Equinox/equinox portraits:sheets/eq-body-jaesang.png",
    "size": [
     793,
     1983
@@ -48339,7 +48339,7 @@
   },
   {
    "batch": 162,
-   "source": "../Equinox/eq-body-solji.png",
+   "source": "../Equinox/equinox portraits:sheets/eq-body-solji.png",
    "size": [
     793,
     1983
@@ -48351,7 +48351,7 @@
   },
   {
    "batch": 162,
-   "source": "../Equinox/eq-body-taejoon.png",
+   "source": "../Equinox/equinox portraits:sheets/eq-body-taejoon.png",
    "size": [
     793,
     1983
@@ -48363,7 +48363,7 @@
   },
   {
    "batch": 162,
-   "source": "../Equinox/eq-body-miseon.png",
+   "source": "../Equinox/equinox portraits:sheets/eq-body-miseon.png",
    "size": [
     793,
     1983
@@ -48375,7 +48375,7 @@
   },
   {
    "batch": 162,
-   "source": "../Equinox/eq-body-hoax-mom.png",
+   "source": "../Equinox/equinox portraits:sheets/eq-body-hoax-mom.png",
    "size": [
     793,
     1983
@@ -48387,7 +48387,7 @@
   },
   {
    "batch": 162,
-   "source": "../Equinox/eq-body-hoax-dad.png",
+   "source": "../Equinox/equinox portraits:sheets/eq-body-hoax-dad.png",
    "size": [
     793,
     1983
@@ -50607,7 +50607,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-three-floors.png",
+   "source": "../Equinox/equinox cgs/eqx-three-floors.png",
    "size": [
     1672,
     941
@@ -50619,7 +50619,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-headcount.png",
+   "source": "../Equinox/equinox cgs/eqx-headcount.png",
    "size": [
     1672,
     941
@@ -50631,7 +50631,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-camera-roll.png",
+   "source": "../Equinox/equinox cgs/eqx-camera-roll.png",
    "size": [
     1672,
     941
@@ -50643,7 +50643,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-two-suns.png",
+   "source": "../Equinox/equinox cgs/eqx-two-suns.png",
    "size": [
     1672,
     941
@@ -50655,7 +50655,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-three-bowls.png",
+   "source": "../Equinox/equinox cgs/eqx-three-bowls.png",
    "size": [
     1672,
     941
@@ -50667,7 +50667,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-callouts.png",
+   "source": "../Equinox/equinox cgs/eqx-callouts.png",
    "size": [
     1672,
     941
@@ -50679,7 +50679,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-the-club.png",
+   "source": "../Equinox/equinox cgs/eqx-the-club.png",
    "size": [
     1672,
     941
@@ -50691,7 +50691,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-oka-tatami-room.png",
+   "source": "../Equinox/equinox bgs/eqx-oka-tatami-room.png",
    "size": [
     1672,
     941
@@ -50703,7 +50703,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-funeral-hall.png",
+   "source": "../Equinox/equinox bgs/eqx-funeral-hall.png",
    "size": [
     1672,
     941
@@ -50715,7 +50715,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-hydrofoil.png",
+   "source": "../Equinox/equinox bgs/eqx-hydrofoil.png",
    "size": [
     1672,
     941
@@ -50727,7 +50727,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-incheon-empty-lot.png",
+   "source": "../Equinox/equinox bgs/eqx-incheon-empty-lot.png",
    "size": [
     1672,
     941
@@ -50739,7 +50739,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-riverside-obon.png",
+   "source": "../Equinox/equinox bgs/eqx-riverside-obon.png",
    "size": [
     1672,
     941
@@ -50751,7 +50751,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-oka-hall-redhour.png",
+   "source": "../Equinox/equinox bgs/eqx-oka-hall-redhour.png",
    "size": [
     1672,
     941
@@ -50763,7 +50763,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-oka-dining-room-redhour.png",
+   "source": "../Equinox/equinox bgs/eqx-oka-dining-room-redhour.png",
    "size": [
     1672,
     941
@@ -50775,7 +50775,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-oka-dining-room-morning.png",
+   "source": "../Equinox/equinox bgs/eqx-oka-dining-room-morning.png",
    "size": [
     1672,
     941
@@ -50787,7 +50787,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-konbini-day.png",
+   "source": "../Equinox/equinox bgs/eqx-konbini-day.png",
    "size": [
     1672,
     941
@@ -50799,7 +50799,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-faculty-office.png",
+   "source": "../Equinox/equinox bgs/eqx-faculty-office.png",
    "size": [
     1672,
     941
@@ -50811,7 +50811,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-tsukimi.png",
+   "source": "../Equinox/equinox bgs/eqx-tsukimi.png",
    "size": [
     1672,
     941
@@ -50823,7 +50823,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-wheel.png",
+   "source": "../Equinox/equinox cgs/eqx-wheel.png",
    "size": [
     1672,
     941
@@ -50835,7 +50835,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-three-cards.png",
+   "source": "../Equinox/equinox cgs/eqx-three-cards.png",
    "size": [
     1672,
     941
@@ -50847,7 +50847,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-long-table-six.png",
+   "source": "../Equinox/equinox cgs/eqx-long-table-six.png",
    "size": [
     1672,
     941
@@ -50859,7 +50859,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-surname-box.png",
+   "source": "../Equinox/equinox cgs/eqx-surname-box.png",
    "size": [
     1672,
     941
@@ -50871,7 +50871,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-hanne-page.png",
+   "source": "../Equinox/equinox cgs/eqx-hanne-page.png",
    "size": [
     1672,
     941
@@ -50883,7 +50883,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-bridge-rail.png",
+   "source": "../Equinox/equinox cgs/eqx-bridge-rail.png",
    "size": [
     1672,
     941
@@ -50895,7 +50895,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-shoes.png",
+   "source": "../Equinox/equinox cgs/eqx-shoes.png",
    "size": [
     1672,
     941
@@ -50907,7 +50907,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-walking-home.png",
+   "source": "../Equinox/equinox cgs/eqx-walking-home.png",
    "size": [
     1672,
     941
@@ -50919,7 +50919,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-glove.png",
+   "source": "../Equinox/equinox cgs/eqx-glove.png",
    "size": [
     1672,
     941
@@ -50931,7 +50931,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-there-there.png",
+   "source": "../Equinox/equinox cgs/eqx-there-there.png",
    "size": [
     1672,
     941
@@ -50943,7 +50943,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-rain-hangs.png",
+   "source": "../Equinox/equinox cgs/eqx-rain-hangs.png",
    "size": [
     1672,
     941
@@ -50955,7 +50955,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-by-winter.png",
+   "source": "../Equinox/equinox cgs/eqx-by-winter.png",
    "size": [
     1672,
     941
@@ -50967,7 +50967,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-under-the-towel.png",
+   "source": "../Equinox/equinox cgs/eqx-under-the-towel.png",
    "size": [
     1672,
     941
@@ -50979,7 +50979,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-one-line.png",
+   "source": "../Equinox/equinox cgs/eqx-one-line.png",
    "size": [
     1672,
     941
@@ -50991,7 +50991,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-cough-drops.png",
+   "source": "../Equinox/equinox cgs/eqx-cough-drops.png",
    "size": [
     1672,
     941
@@ -51003,7 +51003,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-tennis-courts-rain.png",
+   "source": "../Equinox/equinox bgs/eqx-tennis-courts-rain.png",
    "size": [
     1672,
     941
@@ -51015,7 +51015,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-bakery-inside.png",
+   "source": "../Equinox/equinox bgs/eqx-bakery-inside.png",
    "size": [
     1672,
     941
@@ -51027,7 +51027,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-shrine-playground-summer.png",
+   "source": "../Equinox/equinox bgs/eqx-shrine-playground-summer.png",
    "size": [
     1672,
     941
@@ -51039,7 +51039,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-shrine-steps-rain.png",
+   "source": "../Equinox/equinox bgs/eqx-shrine-steps-rain.png",
    "size": [
     1672,
     941
@@ -51051,7 +51051,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-oka-garden-rain.png",
+   "source": "../Equinox/equinox bgs/eqx-oka-garden-rain.png",
    "size": [
     1672,
     941
@@ -51063,7 +51063,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-harbor-high-tide-summer.png",
+   "source": "../Equinox/equinox bgs/eqx-harbor-high-tide-summer.png",
    "size": [
     1672,
     941
@@ -51075,7 +51075,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-forty-minutes.png",
+   "source": "../Equinox/equinox cgs/eqx-forty-minutes.png",
    "size": [
     1672,
     941
@@ -51087,7 +51087,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-one-new.png",
+   "source": "../Equinox/equinox cgs/eqx-one-new.png",
    "size": [
     1672,
     941
@@ -51099,7 +51099,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-ribbon.png",
+   "source": "../Equinox/equinox cgs/eqx-ribbon.png",
    "size": [
     1672,
     941
@@ -51111,7 +51111,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-bread-girl.png",
+   "source": "../Equinox/equinox cgs/eqx-bread-girl.png",
    "size": [
     1672,
     941
@@ -51123,7 +51123,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-census.png",
+   "source": "../Equinox/equinox cgs/eqx-census.png",
    "size": [
     1672,
     941
@@ -51135,7 +51135,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-end-room.png",
+   "source": "../Equinox/equinox cgs/eqx-end-room.png",
    "size": [
     1672,
     941
@@ -51147,7 +51147,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-next-year-if.png",
+   "source": "../Equinox/equinox cgs/eqx-next-year-if.png",
    "size": [
     1672,
     941
@@ -51159,7 +51159,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-pace.png",
+   "source": "../Equinox/equinox cgs/eqx-pace.png",
    "size": [
     1672,
     941
@@ -51171,7 +51171,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-request-card.png",
+   "source": "../Equinox/equinox cgs/eqx-request-card.png",
    "size": [
     1672,
     941
@@ -51183,7 +51183,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-the-rounds.png",
+   "source": "../Equinox/equinox cgs/eqx-the-rounds.png",
    "size": [
     1672,
     941
@@ -51195,7 +51195,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-the-term.png",
+   "source": "../Equinox/equinox cgs/eqx-the-term.png",
    "size": [
     1672,
     941
@@ -51207,7 +51207,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-two-tables.png",
+   "source": "../Equinox/equinox cgs/eqx-two-tables.png",
    "size": [
     1672,
     941
@@ -51219,7 +51219,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-where-i-can-see.png",
+   "source": "../Equinox/equinox cgs/eqx-where-i-can-see.png",
    "size": [
     1672,
     941
@@ -51231,7 +51231,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-seaside-beach-dusk.png",
+   "source": "../Equinox/equinox bgs/eqx-seaside-beach-dusk.png",
    "size": [
     1672,
     941
@@ -51243,7 +51243,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-seaside-shallows.png",
+   "source": "../Equinox/equinox bgs/eqx-seaside-shallows.png",
    "size": [
     1672,
     941
@@ -51255,7 +51255,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-station-postbox.png",
+   "source": "../Equinox/equinox bgs/eqx-station-postbox.png",
    "size": [
     1672,
     941
@@ -51267,7 +51267,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-laundry-booth.png",
+   "source": "../Equinox/equinox bgs/eqx-laundry-booth.png",
    "size": [
     1672,
     941
@@ -51279,7 +51279,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-shrine-steps-autumn.png",
+   "source": "../Equinox/equinox bgs/eqx-shrine-steps-autumn.png",
    "size": [
     1672,
     941
@@ -51291,7 +51291,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-mall-alley-dusk.png",
+   "source": "../Equinox/equinox bgs/eqx-mall-alley-dusk.png",
    "size": [
     1672,
     941
@@ -51303,7 +51303,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-guesthouse-room-night.png",
+   "source": "../Equinox/equinox bgs/eqx-guesthouse-room-night.png",
    "size": [
     1672,
     941
@@ -51315,7 +51315,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-station-concourse-clock.png",
+   "source": "../Equinox/equinox bgs/eqx-station-concourse-clock.png",
    "size": [
     1672,
     941
@@ -51327,7 +51327,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-council-room-summer.png",
+   "source": "../Equinox/equinox bgs/eqx-council-room-summer.png",
    "size": [
     1672,
     941
@@ -51339,7 +51339,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-guesthouse-roof-summer.png",
+   "source": "../Equinox/equinox bgs/eqx-guesthouse-roof-summer.png",
    "size": [
     1672,
     941
@@ -51351,7 +51351,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-riverside-ballpark.png",
+   "source": "../Equinox/equinox bgs/eqx-riverside-ballpark.png",
    "size": [
     1672,
     941
@@ -51363,7 +51363,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-dorm-street-night.png",
+   "source": "../Equinox/equinox bgs/eqx-dorm-street-night.png",
    "size": [
     1672,
     941
@@ -51375,7 +51375,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-station-clock.png",
+   "source": "../Equinox/equinox bgs/eqx-station-clock.png",
    "size": [
     1673,
     940
@@ -51387,7 +51387,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-seaside-beach-august.png",
+   "source": "../Equinox/equinox bgs/eqx-seaside-beach-august.png",
    "size": [
     1672,
     941
@@ -51399,7 +51399,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-shrine-playground-autumn.png",
+   "source": "../Equinox/equinox bgs/eqx-shrine-playground-autumn.png",
    "size": [
     1672,
     941
@@ -51411,7 +51411,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-iwatodai-corner-lot.png",
+   "source": "../Equinox/equinox bgs/eqx-iwatodai-corner-lot.png",
    "size": [
     1672,
     941
@@ -51423,7 +51423,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-guesthouse-minji-room.png",
+   "source": "../Equinox/equinox bgs/eqx-guesthouse-minji-room.png",
    "size": [
     1672,
     941
@@ -51435,7 +51435,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-cafe-terrace-july.png",
+   "source": "../Equinox/equinox bgs/eqx-cafe-terrace-july.png",
    "size": [
     1672,
     941
@@ -51447,7 +51447,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-kirijo-lot-evening.png",
+   "source": "../Equinox/equinox bgs/eqx-kirijo-lot-evening.png",
    "size": [
     1672,
     941
@@ -51459,7 +51459,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-cafe-terrace-august.png",
+   "source": "../Equinox/equinox bgs/eqx-cafe-terrace-august.png",
    "size": [
     1672,
     941
@@ -51471,7 +51471,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-cafe-terrace-autumn.png",
+   "source": "../Equinox/equinox bgs/eqx-cafe-terrace-autumn.png",
    "size": [
     1672,
     941
@@ -51483,7 +51483,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-oka-veranda-autumn.png",
+   "source": "../Equinox/equinox bgs/eqx-oka-veranda-autumn.png",
    "size": [
     1672,
     941
@@ -51495,7 +51495,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-oka-back-yard.png",
+   "source": "../Equinox/equinox bgs/eqx-oka-back-yard.png",
    "size": [
     1672,
     941
@@ -51555,7 +51555,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-municipal-courts.png",
+   "source": "../Equinox/equinox bgs/eqx-municipal-courts.png",
    "size": [
     1672,
     941
@@ -51567,7 +51567,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-shinjiro-room.png",
+   "source": "../Equinox/equinox bgs/eqx-shinjiro-room.png",
    "size": [
     1673,
     940
@@ -51579,7 +51579,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-archery-range-rain.png",
+   "source": "../Equinox/equinox bgs/eqx-archery-range-rain.png",
    "size": [
     1672,
     941
@@ -51591,7 +51591,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-harbor-autumn-rain.png",
+   "source": "../Equinox/equinox bgs/eqx-harbor-autumn-rain.png",
    "size": [
     1672,
     941
@@ -51603,7 +51603,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-aigis-wrist.png",
+   "source": "../Equinox/equinox cgs/eqx-aigis-wrist.png",
    "size": [
     1672,
     941
@@ -51615,7 +51615,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-aigis-float.png",
+   "source": "../Equinox/equinox cgs/eqx-aigis-float.png",
    "size": [
     1672,
     941
@@ -51627,7 +51627,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-aigis-gate.png",
+   "source": "../Equinox/equinox cgs/eqx-aigis-gate.png",
    "size": [
     1672,
     941
@@ -51639,7 +51639,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-crane-sack.png",
+   "source": "../Equinox/equinox cgs/eqx-crane-sack.png",
    "size": [
     1672,
     941
@@ -51651,7 +51651,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-twelve.png",
+   "source": "../Equinox/equinox cgs/eqx-twelve.png",
    "size": [
     1672,
     941
@@ -51663,7 +51663,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-small-fish.png",
+   "source": "../Equinox/equinox cgs/eqx-small-fish.png",
    "size": [
     1672,
     941
@@ -51675,7 +51675,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-page-stopped.png",
+   "source": "../Equinox/equinox cgs/eqx-page-stopped.png",
    "size": [
     1672,
     941
@@ -51687,7 +51687,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-where-they-stood.png",
+   "source": "../Equinox/equinox cgs/eqx-where-they-stood.png",
    "size": [
     1672,
     941
@@ -51699,7 +51699,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-the-favor.png",
+   "source": "../Equinox/equinox cgs/eqx-the-favor.png",
    "size": [
     1672,
     941
@@ -51711,7 +51711,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-take-one.png",
+   "source": "../Equinox/equinox cgs/eqx-take-one.png",
    "size": [
     1672,
     941
@@ -51723,7 +51723,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-whose-voice.png",
+   "source": "../Equinox/equinox cgs/eqx-whose-voice.png",
    "size": [
     1672,
     941
@@ -51735,7 +51735,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-one-more.png",
+   "source": "../Equinox/equinox cgs/eqx-one-more.png",
    "size": [
     1672,
     941
@@ -51747,7 +51747,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-a-page.png",
+   "source": "../Equinox/equinox cgs/eqx-a-page.png",
    "size": [
     1672,
     941
@@ -51759,7 +51759,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-twelve-oh-one.png",
+   "source": "../Equinox/equinox cgs/eqx-twelve-oh-one.png",
    "size": [
     1672,
     941
@@ -51771,7 +51771,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-door-girl.png",
+   "source": "../Equinox/equinox cgs/eqx-door-girl.png",
    "size": [
     1672,
     941
@@ -51783,7 +51783,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-no-splits.png",
+   "source": "../Equinox/equinox cgs/eqx-no-splits.png",
    "size": [
     1672,
     941
@@ -51795,7 +51795,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-a-hundred-and-thirteen.png",
+   "source": "../Equinox/equinox cgs/eqx-a-hundred-and-thirteen.png",
    "size": [
     1672,
     941
@@ -51807,7 +51807,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-a-guy.png",
+   "source": "../Equinox/equinox cgs/eqx-a-guy.png",
    "size": [
     1672,
     941
@@ -51819,7 +51819,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-under-the-clock.png",
+   "source": "../Equinox/equinox cgs/eqx-under-the-clock.png",
    "size": [
     1672,
     941
@@ -51831,7 +51831,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-handkerchief.png",
+   "source": "../Equinox/equinox cgs/eqx-handkerchief.png",
    "size": [
     1672,
     941
@@ -51843,7 +51843,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-room-four-door.png",
+   "source": "../Equinox/equinox cgs/eqx-room-four-door.png",
    "size": [
     1672,
     941
@@ -51855,7 +51855,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-koromaru-steps.png",
+   "source": "../Equinox/equinox cgs/eqx-koromaru-steps.png",
    "size": [
     1672,
     941
@@ -51867,7 +51867,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-ken-ginkgo.png",
+   "source": "../Equinox/equinox cgs/eqx-ken-ginkgo.png",
    "size": [
     1672,
     941
@@ -51879,7 +51879,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-lens-cap.png",
+   "source": "../Equinox/equinox cgs/eqx-lens-cap.png",
    "size": [
     1672,
     941
@@ -51891,7 +51891,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-mitsuru-passenger.png",
+   "source": "../Equinox/equinox cgs/eqx-mitsuru-passenger.png",
    "size": [
     1672,
     941
@@ -51903,7 +51903,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-mitsuru-heater.png",
+   "source": "../Equinox/equinox cgs/eqx-mitsuru-heater.png",
    "size": [
     1672,
     941
@@ -51915,7 +51915,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-oka-shiso.png",
+   "source": "../Equinox/equinox cgs/eqx-oka-shiso.png",
    "size": [
     1672,
     941
@@ -51927,7 +51927,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-oka-trays.png",
+   "source": "../Equinox/equinox cgs/eqx-oka-trays.png",
    "size": [
     1672,
     941
@@ -51939,7 +51939,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-oka-hoshigaki.png",
+   "source": "../Equinox/equinox cgs/eqx-oka-hoshigaki.png",
    "size": [
     1672,
     941
@@ -51951,7 +51951,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-pressed-word.png",
+   "source": "../Equinox/equinox cgs/eqx-pressed-word.png",
    "size": [
     1672,
     941
@@ -51963,7 +51963,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-at-the-gate.png",
+   "source": "../Equinox/equinox cgs/eqx-at-the-gate.png",
    "size": [
     1672,
     941
@@ -51975,7 +51975,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-tea-aisle.png",
+   "source": "../Equinox/equinox cgs/eqx-tea-aisle.png",
    "size": [
     1672,
     941
@@ -51987,7 +51987,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-steady-hand.png",
+   "source": "../Equinox/equinox cgs/eqx-steady-hand.png",
    "size": [
     1672,
     941
@@ -51999,7 +51999,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-hold-a-pan.png",
+   "source": "../Equinox/equinox cgs/eqx-hold-a-pan.png",
    "size": [
     1672,
     941
@@ -52011,7 +52011,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-obon-fire.png",
+   "source": "../Equinox/equinox cgs/eqx-obon-fire.png",
    "size": [
     1672,
     941
@@ -52023,7 +52023,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-yukari-gate.png",
+   "source": "../Equinox/equinox cgs/eqx-yukari-gate.png",
    "size": [
     1672,
     941
@@ -52035,7 +52035,7 @@
   },
   {
    "batch": 169,
-   "source": "../Equinox/eqx-left-side.png",
+   "source": "../Equinox/equinox cgs/eqx-left-side.png",
    "size": [
     1672,
     941
@@ -52044,6 +52044,42 @@
    "status": "integrated",
    "destination": "assets/femc/cg/eqx-left-side.webp",
    "placement": "Equinox art batch 8, item 19BN (EQUINOX-TECH.md 'Art batch 8')"
+  },
+  {
+   "batch": 170,
+   "source": "../Equinox/equinox cgs/eqx-one-second.png",
+   "size": [
+    1671,
+    941
+   ],
+   "sha256": "a3c96d6efefce27ead905c959ae3eb351d4006c5718923f3122dc4e5ee06fc87",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-one-second.webp",
+   "placement": "Equinox art batch 9, item 15AA (EQUINOX-TECH.md 'Art batch 9')"
+  },
+  {
+   "batch": 170,
+   "source": "../Equinox/equinox cgs/eqx-not-allowed.png",
+   "size": [
+    1671,
+    941
+   ],
+   "sha256": "7bd7da569bd56042fbec575ac22a8e0160f050ce4321218c18005484f4a36014",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-not-allowed.webp",
+   "placement": "Equinox art batch 9, item 16N (EQUINOX-TECH.md 'Art batch 9')"
+  },
+  {
+   "batch": 170,
+   "source": "../Equinox/equinox cgs/eqx-daytime-tide.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "f1033d957b58caffcef8b0973523902c46a1af253c69fd0bf591176ac87b6e1c",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-daytime-tide.webp",
+   "placement": "Equinox art batch 9, item 19BO (EQUINOX-TECH.md 'Art batch 9')"
   }
  ],
  "batch1Validation": {
