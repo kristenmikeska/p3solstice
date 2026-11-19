@@ -113,8 +113,8 @@ button, input, select { font: inherit; color: inherit; }
   <button class="btn ghost" type="button" data-outclose>Close</button></div>
 
 <script src="../../assets/femc/portraits/index.js"></script>
-<script src="../../assets/femc/portraits/scale.js"></script>
-<script src="placements-data.js"></script>
+<script src="../../assets/femc/portraits/scale.js?v=185"></script>
+<script src="placements-data.js?v=2"></script>
 <script>
 (() => {
   const A = '../../assets/femc/', $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -157,8 +157,8 @@ button, input, select { font: inherit; color: inherit; }
     const sp = c.solar ? (WORLD[c.w] || WORLD.main)[2] : c.id, spFace = c.solar ? face(sp, 'neutral') : face(c.id);
     const who = nice(sp).split(' · ')[0];
     return `<div class="scene"><img class="bg" src="${A}bg/${c.w === 'equinox' ? 'eqx-oka-front-room-day' : 'gekkoukan-classroom-day'}.webp" alt="" loading="lazy"><div class="bg-veil"></div>
-      <img class="p solar" src="${A}portraits/${sv}/${sface}.webp" alt="${nice(sv)}" loading="lazy" style="${look(sv)}">
-      <img class="p speaker" src="${A}portraits/${sp}/${spFace}.webp" alt="${nice(sp)}" loading="lazy" style="${look(sp)}">
+      <img class="p solar" src="${A}portraits/${sv}/${sface}.webp?v=${window.FEMC_PORTRAIT_V || 1}" alt="${nice(sv)}" loading="lazy" style="${look(sv)}">
+      <img class="p speaker" src="${A}portraits/${sp}/${spFace}.webp?v=${window.FEMC_PORTRAIT_V || 1}" alt="${nice(sp)}" loading="lazy" style="${look(sp)}">
       <div class="box"><div class="tag">${who}</div><div class="shell">${LINES[card.length % LINES.length]}</div></div></div>`;
   }
   /* The portrait a card's nudges belong to: the speaker, or in Solar mode that Solar version */
