@@ -856,7 +856,7 @@
       { s: 'minji', f: 'neutral', t: "Thank you. Just the rooms. Not you. I don't film people without asking." },
       { s: 'mrsoka', f: 'happy', t: "Of course not me. Nobody wants a picture of an old woman. I'll be in the kitchen if you want tea. You'll want tea, after. Everybody does, after." },
       { n: "She went back down the hall. She didn't hurry and she didn't make a sound on the boards, and Minji, beside Solar on the step, didn't lift the camera until the kitchen door had slid shut." },
-      { place: 'The Oka Boarding House · Front Room', time: 'After School', bg: 'eqx-oka-kitchen', music: 'mystery', soft: true },
+      { place: 'The Oka Boarding House · Front Room', time: 'After School', bg: 'eqx-oka-front-room-day', music: 'mystery', soft: true },
       // BG: oka-front-room-day — the front room of an old Japanese house turned into a dining room on a gray autumn afternoon, sliding screens taken out, a long low table of several tables pushed together and set with bowls and chopsticks for many people, a cold hanging lamp.
       { n: "She did it properly. That was the thing about Minji; even here, even now, she did it the way she'd do a real job. Every room from the door first, a wide shot, slow, left to right. Then in. Then the corners. Then the details: a light switch, a crack in the plaster, the place where the boards were worn pale in front of the sink. She narrated under her breath, not for the tape, for herself, the date and the time and the room." },
       { n: "The front room. The long table. It was set." },

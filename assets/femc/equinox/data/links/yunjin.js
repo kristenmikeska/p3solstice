@@ -879,7 +879,7 @@
     ] },
     { after: '11/29', title: '8: the bridge part', place: 'Port Island · Harbor', time: 'After School', music: 'tender', scene: [
       // BG: port-island-harbor-winter-dusk — the Port Island seawall at dusk in early winter, dead low tide, a thin skin of ice at the edges of the puddles on the mud, frost on the decks of the boats lying over on their keels, the sodium lamps coming on, breath-white air.
-      { bg: 'harbor' },
+      { bg: 'eqx-harbor-winter-dusk' },
       { n: "There was ice at the harbor. Not on the water. On the mud, at dead low tide, in the puddles the sea had left behind it in the ruts: a thin gray skin over every one of them, cracked at the edges where the gulls had tried it, so that the whole flat shone dull and broken under the low sun like a mirror somebody had dropped. There was frost on the decks of the boats lying over on their keels. Her breath went up in front of her and stood there." },
       { n: "Yunjin wasn't sitting. She was standing on top of the seawall, on the flat concrete a meter wide, in Haechan's jacket with her hands out of the sleeves for once, red with cold, her feet apart, counting under her breath. She turned, and reached, and dropped, and came up, and turned again, small and careful on the meter of concrete, her sneakers squeaking, and at the end of it she stood still with her chest going and her left arm out, palm up, to nobody." },
       { s: 'yunjin', f: 'serious', t: "Don't talk. Eight counts. I'm nearly— okay. There." },
@@ -966,9 +966,11 @@
           { n: "Yunjin saw. She stopped counting. She looked at Solar's feet, and then at Solar's face, for a long moment, under the lamp, with her breath going up white between them; and then she started counting again, from five, as if nothing had happened, a little louder than before." },
           { n: "On the reach Yunjin turned to her left, the way she always did, every time, her arm going out, palm up, for somebody to take. And Solar was there. Her hand was there, already, before she'd decided, the way you'd put your foot on the top stair in the dark; and Yunjin's fingers closed on it, exactly, and held." },
           // CG: eqx-bridge-part — two girls on top of a harbor seawall at dusk in winter, under sodium lamps, mid-dance, one turning to her left with her arm out and the other's hand already in hers; breath white between them; below, ice on the low-tide mud shining copper.
+          { cg: 'eqx-bridge-part' },
           { n: "They did it nine more times. Eleven. The gulls left. A man walking a dog along the walkway stopped and watched them for a whole eight counts and then walked on, smiling at nothing. On the twelfth time they got it right together, the turn, the reach, the drop, the hand, and came up out of the drop at the same moment, and stood on the wall breathing, and Yunjin didn't let go." },
           { s: 'yunjin', f: 'happy', t: "...There. That's it. That's the whole bridge. You've got it. Your body had it." },
-          { s: 'yunjin', f: 'sad', t: "It's the right place, Sol. It's exactly the place. I don't know where it is yet. I know that's the place." }
+          { s: 'yunjin', f: 'sad', t: "It's the right place, Sol. It's exactly the place. I don't know where it is yet. I know that's the place." },
+          { cg: null },
         ] },
         { t: "(Sit on the wall. Count her in.)", notes: 2, then: [
           { n: "She sat on the wall with the cans beside her and counted Yunjin in, *five, six, seven, eight*, in her own voice, which wasn't gravel, which was just hers. And Yunjin danced the bridge part alone on the meter of concrete above the ice, turn, reach, drop, and on the reach she turned to her left and her arm went out, palm up, to nobody." },

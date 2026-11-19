@@ -53112,6 +53112,258 @@
    "status": "integrated",
    "destination": "assets/femc/bg/eqx-oka-gate-night-winter.webp",
    "placement": "Equinox art batch 11, item 22BA (EQUINOX-TECH.md 'Art batch 11')"
+  },
+  {
+   "batch": 173,
+   "source": "../Equinox/equinox bgs/eqx-harbor-winter-dusk.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "56beaea7f4a4a0605601cf60fad7f362453fb496ce061752ccf85df987850d3e",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-harbor-winter-dusk.webp",
+   "placement": "Equinox art batch 12, item 22BB (EQUINOX-TECH.md 'Art batch 12')"
+  },
+  {
+   "batch": 173,
+   "source": "../Equinox/equinox cgs/eqx-bridge-part.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "2942d2bb853b58514cbd6e9fce00621cd419fef3df3cca73fa4a52ba81aeed14",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-bridge-part.webp",
+   "placement": "Equinox art batch 12, item 22BC (EQUINOX-TECH.md 'Art batch 12')"
+  },
+  {
+   "batch": 173,
+   "source": "../Equinox/equinox cgs/eqx-pencil.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "f1285d45ee86c0bf6e7652af81234d3cb0afa2006c423e5d38f1347488f854fd",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-pencil.webp",
+   "placement": "Equinox art batch 12, item 20A (EQUINOX-TECH.md 'Art batch 12')"
+  },
+  {
+   "batch": 173,
+   "source": "../Equinox/equinox bgs/eqx-oka-front-room-day.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "ff7f76fd1ce2904d5370c93a734d45f6b121c8dca7df5e724c3efecef0477bd5",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-oka-front-room-day.webp",
+   "placement": "Equinox art batch 12, item 20B (EQUINOX-TECH.md 'Art batch 12')"
+  },
+  {
+   "batch": 173,
+   "source": "../Equinox/equinox bgs/eqx-oka-stairs-night.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "619747e63595ea9b851688107bfc9aa6abba88f2310d268e5e9e968dc2149f29",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-oka-stairs-night.webp",
+   "placement": "Equinox art batch 12, item 20C (EQUINOX-TECH.md 'Art batch 12')"
+  },
+  {
+   "batch": 173,
+   "source": "../Equinox/equinox cgs/eqx-seventh-stair.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "9ad4b54432c80b2e5baf5c63e5191b770dd639a0011fbd47c196335de62144ae",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-seventh-stair.webp",
+   "placement": "Equinox art batch 12, item 20D (EQUINOX-TECH.md 'Art batch 12')"
+  },
+  {
+   "batch": 173,
+   "source": "../Equinox/equinox cgs/eqx-road-home.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "c95c06b6192bce86431226b7e6158eb85fa05d04589cf1565fafbf681c822a7c",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-road-home.webp",
+   "placement": "Equinox art batch 12, item 20E (EQUINOX-TECH.md 'Art batch 12')"
+  },
+  {
+   "batch": 173,
+   "source": "../Equinox/equinox cgs/eqx-burnt-toast.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "a842f7daa57cc59311bb2ceea0a1eb6766af388f299f260eb5f9ee5f8fe6480c",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-burnt-toast.webp",
+   "placement": "Equinox art batch 12, item 20F (EQUINOX-TECH.md 'Art batch 12')"
+  },
+  {
+   "batch": 173,
+   "source": "../Equinox/equinox bgs/eqx-gym-festival.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "84371095b03ae8f6571665b49e1b9d401c25c80d989aa03e0eb67cb3cc0eff21",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-gym-festival.webp",
+   "placement": "Equinox art batch 12, item 20G (EQUINOX-TECH.md 'Art batch 12')"
+  },
+  {
+   "batch": 173,
+   "source": "../Equinox/equinox cgs/eqx-five-girls.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "569d52a7e1ba0b35b91ae817316a86fa52ca0c9185940880d0af7e2a1464d6ca",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-five-girls.webp",
+   "placement": "Equinox art batch 12, item 20H (EQUINOX-TECH.md 'Art batch 12')"
+  },
+  {
+   "batch": 173,
+   "source": "../Equinox/equinox cgs/eqx-bari.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "b63f6d7217688731026448bce8f591bb90df9c08e56cceda44ed06b4ec02cad7",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-bari.webp",
+   "placement": "Equinox art batch 12, item 20I (EQUINOX-TECH.md 'Art batch 12')"
+  },
+  {
+   "batch": 173,
+   "source": "../Equinox/equinox cgs/eqx-jiknyeo.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "31ac51c5606c8f31b3cf3b4dacfedce2233b06c5547b1fa75785c7b7ba7b216c",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-jiknyeo.webp",
+   "placement": "Equinox art batch 12, item 20J (EQUINOX-TECH.md 'Art batch 12')"
+  },
+  {
+   "batch": 173,
+   "source": "../Equinox/equinox cgs/eqx-au-co.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "1c1d3de514b409f9304e08cff9459747188c8a2d659fd605acd62a370dc88241",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-au-co.webp",
+   "placement": "Equinox art batch 12, item 20K (EQUINOX-TECH.md 'Art batch 12')"
+  },
+  {
+   "batch": 173,
+   "source": "../Equinox/equinox cgs/eqx-hollow.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "dd7cac769f1c9d3b5f2217065434a6eea4aa489607020ec8d97aa7a9439ec3c7",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-hollow.webp",
+   "placement": "Equinox art batch 12, item 20L (EQUINOX-TECH.md 'Art batch 12')"
+  },
+  {
+   "batch": 173,
+   "source": "../Equinox/equinox cgs/eqx-three-mothers.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "e903e019fbbd5e192f0ce1be179e47832496f166f3308c2139abc184207e9569",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-three-mothers.webp",
+   "placement": "Equinox art batch 12, item 20M (EQUINOX-TECH.md 'Art batch 12')"
+  },
+  {
+   "batch": 173,
+   "source": "../Equinox/equinox bgs/eqx-oka-garden-dawn.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "27e6eea5dbe3d4b63737546391811492f1b38d126267575fdcfa8f5df0ac7e4c",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-oka-garden-dawn.webp",
+   "placement": "Equinox art batch 12, item 20N (EQUINOX-TECH.md 'Art batch 12')"
+  },
+  {
+   "batch": 173,
+   "source": "../Equinox/equinox cgs/eqx-persimmon.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "ab8750b13436dde3ecdd739acd0871d2f31011c01518094ce9f0d74f953c66f5",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-persimmon.webp",
+   "placement": "Equinox art batch 12, item 20O (EQUINOX-TECH.md 'Art batch 12')"
+  },
+  {
+   "batch": 173,
+   "source": "../Equinox/equinox cgs/eqx-red-moon-door.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "b8bc060acc0cc03be4c020087d26be7844c3e5333b0886ad248719c755fff33f",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-red-moon-door.webp",
+   "placement": "Equinox art batch 12, item 20P (EQUINOX-TECH.md 'Art batch 12')"
+  },
+  {
+   "batch": 173,
+   "source": "../Equinox/equinox bgs/eqx-oka-garden-red.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "8636c9adc069802be7652d5664aca018f1044b448f7d211e8b1d0a550358c4a5",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-oka-garden-red.webp",
+   "placement": "Equinox art batch 12, item 20Q (EQUINOX-TECH.md 'Art batch 12')"
+  },
+  {
+   "batch": 173,
+   "source": "../Equinox/equinox cgs/eqx-sorghum.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "8cca44a2bdc2eb3d2ac3ff6639735dd0a4daa8dca590b12eac596180d6a8ba33",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-sorghum.webp",
+   "placement": "Equinox art batch 12, item 20R (EQUINOX-TECH.md 'Art batch 12')"
+  },
+  {
+   "batch": 173,
+   "source": "../Equinox/equinox cgs/eqx-velvet-quiet.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "db1fb35604b26c2a11365e69f53fa042b0ecf82484ee4ea31cf7b13a42fe3782",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-velvet-quiet.webp",
+   "placement": "Equinox art batch 12, item 20S (EQUINOX-TECH.md 'Art batch 12')"
   }
  ],
  "batch1Validation": {
