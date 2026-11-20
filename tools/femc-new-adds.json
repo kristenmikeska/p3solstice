@@ -53364,6 +53364,282 @@
    "status": "integrated",
    "destination": "assets/femc/cg/eqx-velvet-quiet.webp",
    "placement": "Equinox art batch 12, item 20S (EQUINOX-TECH.md 'Art batch 12')"
+  },
+  {
+   "batch": 174,
+   "source": "../Equinox/equinox battle/eq-hanni-posesheet.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "71fbe3f63ed3db69dacb5155565b85f181f8c072a0c96c2122e93ff825d08030",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/poses/hanni-pose-0..5.webp",
+   "placement": "Equinox new fighters, item 17A1 (EQUINOX-TECH.md 'New fighters: Hanni and Yunjin')"
+  },
+  {
+   "batch": 174,
+   "source": "../Equinox/equinox battle/eq-hanni-posesheet-2.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "8d096492feb97be5ddcdc9df646cc4cf979061166f7dd3ff2e4b047d73a83fd7",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/poses/hanni-pose2-0..5.webp",
+   "placement": "Equinox new fighters, item 17A2 (EQUINOX-TECH.md 'New fighters: Hanni and Yunjin')"
+  },
+  {
+   "batch": 174,
+   "source": "../Equinox/equinox battle/eq-hanni-theurgy.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "571b9ee1c6956640b15b53cb381cb763f204db5f7abb4e2174fb59743accf535",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/theurgy/hanni.webp",
+   "placement": "Equinox new fighters, item 17A3 (EQUINOX-TECH.md 'New fighters: Hanni and Yunjin')"
+  },
+  {
+   "batch": 174,
+   "source": "../Equinox/equinox battle/eq-hanni-strikesheet.png",
+   "size": [
+    2155,
+    730
+   ],
+   "sha256": "625b764a3edbafa70d69cd8dd5775def324fbabb5f82d69d738864ce76a6700c",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/theurgy/hanni-strike-0..2.webp",
+   "placement": "Equinox new fighters, item 17A4 (EQUINOX-TECH.md 'New fighters: Hanni and Yunjin')"
+  },
+  {
+   "batch": 174,
+   "source": "../Equinox/equinox battle/eq-hanni-onemore.png",
+   "size": [
+    2172,
+    724
+   ],
+   "sha256": "ecf09afa83688d7d35aeb651607fee6d0d065f5bf44750c3863df8a8e461781c",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/onemore/hanni.webp",
+   "placement": "Equinox new fighters, item 17A5 (EQUINOX-TECH.md 'New fighters: Hanni and Yunjin')"
+  },
+  {
+   "batch": 174,
+   "source": "../Equinox/equinox battle/eq-hanni-onemore-2.png",
+   "size": [
+    2172,
+    724
+   ],
+   "sha256": "37020415cbdbcd9705d19acc5dd61a50ab01b551f946166858713378938e67bc",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/onemore/hanni-v2.webp",
+   "placement": "Equinox new fighters, item 17A5 (EQUINOX-TECH.md 'New fighters: Hanni and Yunjin')"
+  },
+  {
+   "batch": 174,
+   "source": "../Equinox/equinox battle/eq-hanni-entrance.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "73bfb3026f13d885ed7f92f82865163bc493be5b0eacf49a8a4eb5fad46685be",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/entrance/hanni.webp",
+   "placement": "Equinox new fighters, item 17A6 (EQUINOX-TECH.md 'New fighters: Hanni and Yunjin')"
+  },
+  {
+   "batch": 174,
+   "source": "../Equinox/equinox battle/eq-hanni-finish.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "6757b2d2abbc8cbecdebd8899f06be2eabed1d0a15c053dda5fdb2444a007871",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/finish/hanni.webp",
+   "placement": "Equinox new fighters, item 17A7 (EQUINOX-TECH.md 'New fighters: Hanni and Yunjin')"
+  },
+  {
+   "batch": 174,
+   "source": "../Equinox/equinox battle/eq-yunjin-posesheet.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "6f29bbe7e8b842b03681d4fb119a529eef83990847947751c5f0ab630384e086",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/poses/yunjin-pose-0..5.webp",
+   "placement": "Equinox new fighters, item 17B1 (EQUINOX-TECH.md 'New fighters: Hanni and Yunjin')"
+  },
+  {
+   "batch": 174,
+   "source": "../Equinox/equinox battle/eq-yunjin-posesheet-2.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "75c47a29c36374a58877a2e861a4c058946702a8fb7bd15eae456f1dd6abc8ba",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/poses/yunjin-pose2-0..5.webp",
+   "placement": "Equinox new fighters, item 17B2 (EQUINOX-TECH.md 'New fighters: Hanni and Yunjin')"
+  },
+  {
+   "batch": 174,
+   "source": "../Equinox/equinox battle/eq-yunjin-theurgy.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "5bf767ecfa53185870b9c409040abf9f784ff5405086b5d172cfa8b7525d06d0",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/theurgy/yunjin.webp",
+   "placement": "Equinox new fighters, item 17B3 (EQUINOX-TECH.md 'New fighters: Hanni and Yunjin')"
+  },
+  {
+   "batch": 174,
+   "source": "../Equinox/equinox personas/eq-persona-hanni-concept.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "2f064042daa1c2217579b70a982d5b70102de9ddd4d81b1dff009a71cac8cfb7",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/personas/au-co.webp (front figure)",
+   "placement": "Equinox new fighters: the Persona art (EQUINOX-TECH.md 'New fighters: Hanni and Yunjin')"
+  },
+  {
+   "batch": 174,
+   "source": "../Equinox/equinox personas/eq-persona-yunjin-concept.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "06b10fc548fd582e5cb7960bb8b389f4694732160a538ba99ba7a993e71fd7ee",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/personas/bari.webp (front figure)",
+   "placement": "Equinox new fighters: the Persona art (EQUINOX-TECH.md 'New fighters: Hanni and Yunjin')"
+  },
+  {
+   "batch": 174,
+   "source": "../Equinox/equinox battle/eq-yunjin-strike-sheet.png",
+   "size": [
+    2157,
+    729
+   ],
+   "sha256": "097df4e3e380e0e6cdbbea620c5c7380f134c6df7dc83823f3b508603c3fb9e7",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/theurgy/yunjin-strike-0..2.webp",
+   "placement": "Equinox new fighters, item 17B4 (EQUINOX-TECH.md 'New fighters: Hanni and Yunjin')"
+  },
+  {
+   "batch": 174,
+   "source": "../Equinox/equinox battle/eq-yunjin-onemore.png",
+   "size": [
+    2172,
+    724
+   ],
+   "sha256": "02b0683b1ab4194f71803b3005ae89596026c6793f2739b40ebf8c21438ce1fa",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/onemore/yunjin.webp",
+   "placement": "Equinox new fighters, item 17B5 (EQUINOX-TECH.md 'New fighters: Hanni and Yunjin')"
+  },
+  {
+   "batch": 174,
+   "source": "../Equinox/equinox battle/eq-yunjin-onemore-2.png",
+   "size": [
+    2172,
+    724
+   ],
+   "sha256": "eed62fd95555e0d97fa64352c62d691cb1e716b2775424e17a45cbe402d38001",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/onemore/yunjin-v2.webp",
+   "placement": "Equinox new fighters, item 17B5 (EQUINOX-TECH.md 'New fighters: Hanni and Yunjin')"
+  },
+  {
+   "batch": 174,
+   "source": "../Equinox/equinox battle/eq-yunjin-entrance.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "32b9deb0dd81e91f18095983c7f5bbf9c0ac3bc325d77a805f3e9552405e92f4",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/entrance/yunjin.webp",
+   "placement": "Equinox new fighters, item 17B6 (EQUINOX-TECH.md 'New fighters: Hanni and Yunjin')"
+  },
+  {
+   "batch": 174,
+   "source": "../Equinox/equinox battle/eq-yunjin-finish.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "55a68727a40383f03a569472f447a839d1d47f00c4852c4c60d21068ebd2ce15",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/finish/yunjin.webp",
+   "placement": "Equinox new fighters, item 17B7 (EQUINOX-TECH.md 'New fighters: Hanni and Yunjin')"
+  },
+  {
+   "batch": 174,
+   "source": "../Equinox/equinox battle/eq-hyein-posesheet.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "5aecafb2a5531a82760120ec4b3634a9ea755a03296b158795c054e87272327b",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/poses/hyein-pose-0..5.webp",
+   "placement": "Equinox new fighters, item 17C1 (EQUINOX-TECH.md 'New fighters: Hanni and Yunjin')"
+  },
+  {
+   "batch": 174,
+   "source": "../Equinox/equinox battle/eq-hyein-posesheet-2.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "737929d312af70865f6e95212277e8ae30ade9b7a751f23ef9b0b7490ce05fbf",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/poses/hyein-pose2-0..5.webp",
+   "placement": "Equinox new fighters, item 17C2 (EQUINOX-TECH.md 'New fighters: Hanni and Yunjin')"
+  },
+  {
+   "batch": 174,
+   "source": "../Equinox/equinox battle/eq-hyein-theurgy.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "fe95d6de243d5cb02f4055b5833215287611e8baa16e663669b72360399b96b3",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/theurgy/hyein.webp",
+   "placement": "Equinox new fighters, item 17C3 (EQUINOX-TECH.md 'New fighters: Hanni, Yunjin and Hyein')"
+  },
+  {
+   "batch": 174,
+   "source": "../Equinox/equinox battle/eq-hyein-strike-sheet.png",
+   "size": [
+    2156,
+    729
+   ],
+   "sha256": "0bfdae19aac6c3bb002cfa9525a4554310778c772ba40e92465eacdae9b793d7",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/theurgy/hyein-strike-0..2.webp",
+   "placement": "Equinox new fighters, item 17C4 (EQUINOX-TECH.md 'New fighters: Hanni, Yunjin and Hyein')"
+  },
+  {
+   "batch": 174,
+   "source": "../Equinox/equinox personas/eq-persona-hyein-concept.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "9303470121977fb7c64aa4b515ac405c6bf0e5cf53727b29a54017b35f7d1db4",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/personas/jiknyeo.webp (front figure)",
+   "placement": "Equinox new fighters: the Persona art"
   }
  ],
  "batch1Validation": {

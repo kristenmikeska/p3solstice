@@ -208,7 +208,7 @@ window.FemcBuild = (() => {
     sj_starter: '#9aa0aa', sj_steel: '#3a3a40', sj_cleaver: '#c9d0dc', sj_chain: '#a0603a', sj_ember: '#ff6a2a', sj_moonlit: '#6ab0ff'
   });
   // What the drop and gift lines call a set ("one of Haechan’s knives!").
-  const SET_NOUN = { knife: 'knives', rapier: 'rapiers', gloves: 'pairs of gloves', bow: 'bows', greatsword: 'swords', gun: 'arm guns', axe: 'axes' };
+  const SET_NOUN = { shuttle: 'shuttles', chain: 'chains', knife: 'knives', rapier: 'rapiers', gloves: 'pairs of gloves', bow: 'bows', greatsword: 'swords', gun: 'arm guns', axe: 'axes' };
   const OWNED = [[HK, 'haechan', 'knife', HK_TINT], [JW, 'jungwon', 'rapier', OWN_TINT], [JH, 'jihoon', 'gloves', OWN_TINT], [MJ, 'minji', 'bow', OWN_TINT],
     [AK, 'akihiko', 'gloves', OWN_TINT], [YK, 'yukari', 'bow', OWN_TINT], [JP, 'junpei', 'greatsword', OWN_TINT], [MT, 'mitsuru', 'rapier', OWN_TINT],
     [AG, 'aigis', 'gun', OWN_TINT], [KM, 'koromaru', 'knife', OWN_TINT], [SJ, 'shinjiro', 'axe', OWN_TINT]];

@@ -13,6 +13,10 @@ window.FemcIcons = (() => {
   const rod = (d, w, c) => `<path d="${d}" fill="none" ${ow(w + 2.6)}/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
   const I = {
     // ── Weapons (all point up-right, grip bottom-left)
+    // A chain whip ending in bells (Equinox: Yunjin's weapon type `chain`, equinox/battle/fighters.js)
+    chain: c => `${rod('M4 28C9 22 7 16 13 13s9-1 12-6', 2.4, c || '#c9ccd6')}<circle cx="26.5" cy="6" r="3.6" fill="#d9a441" ${o}/><circle cx="21.5" cy="5" r="2.8" fill="#d9a441" ${o}/>${glint('M25.4 4.6l1 .8')}`,
+    // A weaver's shuttle blade on a thread (Equinox: Hyein's weapon type `shuttle`, equinox/battle/fighters.js)
+    shuttle: c => `${rod('M3 29C8 25 9 22 12 20', 1.2, '#e6e9f2')}<path d="M10 22L22 6l8-4-4 8L14 26z" fill="${c || '#e6e9f2'}" ${o}/>${shade('M14 26L26 10l4-8-12 18z')}${glint('M15 19l8-10')}`,
     naginata: c => `${rod('M4.5 28.5L17 16', 3.6, '#a0603a')}<path d="M14.5 18.5C18 10 23 5.5 30 2c-.6 8.6-5.2 15-12.6 19.6z" fill="${c || '#eef2fa'}" ${o}/>${shade('M17.4 21.6C24 17 28.6 11 30 2c-2.4 7.4-7 13-14.2 17.6z')}${rod('M12.6 15.4l5 5', 2.6, '#ffd36b')}${glint('M19.5 13c2.2-3.4 4.6-6 7.6-8.2')}`,
     gloves: c => `<path d="M9 21c-3.6-1.4-5.2-5-4.4-9C5.6 6.8 10 3.6 16 3.6c6.4 0 11 4.4 11 10.4 0 4-2 7.2-5.4 8.4z" fill="${c || '#ff5b3d'}" ${o}/>${shade('M27 14c0 4-2 7.2-5.4 8.4L9 21c5 0 10-1 13.6-4.4 2.4-2.2 3.6-5 3.6-8.4.5 1.8.8 3.8.8 5.8z')}<path d="M8.5 13.5c2.2-1.6 5.2-1.6 7 .4" fill="none" ${ow(2)}/><rect x="8" y="20.5" width="15" height="8" rx="1.6" fill="#fff3e6" ${o}/><path d="M11 24.5h9" stroke="${c || '#ff5b3d'}" stroke-width="2.4" stroke-linecap="round"/>${glint('M10.5 8.4c1.6-1.6 3.6-2.4 6-2.4')}`,
     bow: c => `${rod('M10 3c8.6 3.4 11.6 9 11.6 13S18.6 25.6 10 29', 3.4, c || '#ff8cc0')}<path d="M10 3v26" stroke="#fff" stroke-width="1.3"/><path d="M3.5 16H25" ${ow(4.4)}/><path d="M3.5 16H25" stroke="#ffd36b" stroke-width="2"/><path d="M23 11.6l6.4 4.4-6.4 4.4z" fill="#eef2fa" ${o}/><path d="M3 12.6l3.4 3.4L3 19.4" fill="#ff4f9e" ${o}/>`,

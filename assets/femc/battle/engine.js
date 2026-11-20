@@ -721,7 +721,9 @@ window.FemcBattleEngine = (() => {
        Orgia Mode kindles), lance (light hits + a share of Solar's level), loyal (35%: a counter when Solar is hit), lastStand
        (once a battle below a third: his next hit can't miss, her next hit ×1.3), lightOfLife (his first buff: the whole party,
        three levels), cutPrint (once a battle, Solar's landed skill plays again free), appointed (start: the strongest Shadow
-       takes ×1.35 from Solar), everyUniverse (Solar's crit: he strikes the same Shadow at once). */
+       takes ×1.35 from Solar), everyUniverse (Solar's crit: he strikes the same Shadow at once); Equinox: letThemTalk (Hanni: the first knockout of
+       anyone in the party leaves them at 1 HP, once a battle), bringHome (Yunjin: the first to fall comes back with half HP), sewShut (Hyein: the
+       strongest foe starts Bound for a turn). */
     const crownBy = id => alive(party()).find(p => p.crown === id && p !== leader()) || null;
     /* ── Late-game hooks (2026-10-31, FEMC-LATE-BRANCHES-DESIGN.md). Second crowns (unit.crown2, NG+): champion (Undisputed's jab
          may Down, 50%), guardianArrow (Second Wind also catches the first other member who would fall), encore (while Junpei
@@ -1297,6 +1299,12 @@ window.FemcBattleEngine = (() => {
       // Guardian Arrow: Second Wind also catches the first other member who would fall (once a battle).
       const arrow = tgt.hp <= 0 && tgt.side === 'party' && !isLead(tgt) && !tgt.assistOf && !S.crownUsed.has('guardianArrow') && crownBy('secondWind') && crown2By('guardianArrow');
       if (arrow) { S.crownUsed.add('guardianArrow'); tgt.hp = 1; }
+      // Equinox crowns (Nov 19 2026). Let Them Talk (Hanni): once a battle, the first hit that would knock someone in the party out
+      // leaves them at 1 HP. Bring Them Home (Yunjin): the first party member to fall each battle comes back at once with half HP.
+      const talk = tgt.hp <= 0 && tgt.side === 'party' && !tgt.assistOf && !S.crownUsed.has('letThemTalk') && crownBy('letThemTalk');
+      if (talk) { S.crownUsed.add('letThemTalk'); tgt.hp = 1; }
+      const home = tgt.hp <= 0 && tgt.side === 'party' && !tgt.assistOf && !S.crownUsed.has('bringHome') && crownBy('bringHome');
+      if (home) { S.crownUsed.add('bringHome'); tgt.hp = 1; }
       // Respawn (the Runners branch): once a battle, a blow that would end Solar leaves her at 15% HP.
       const respawn = tgt.hp <= 0 && isLead(tgt) && tgt.respawn && !S.crownUsed.has('respawn');
       if (respawn) { S.crownUsed.add('respawn'); tgt.hp = Math.max(1, Math.round(tgt.maxHp * 0.15)); }
@@ -1308,6 +1316,8 @@ window.FemcBattleEngine = (() => {
       ev.push({ t: 'hit', src: src.id, tgt: tgt.id, el: sk.el, aff, crit, amount, hp: tgt.hp, maxHp: tgt.maxHp, killed, downed, shatter, skill: sk.id, theurgy: !!sk.theurgy, keen: keen && crit, flank: crit && flanking(src) });
       if (endured) ev.push({ t: 'endure', tgt: tgt.id });
       if (wind) { ev.push({ t: 'status', tgt: tgt.id, label: 'SECOND WIND', cls: 'buff', crown: 'secondWind' }); heal(wind, tgt, tgt.maxHp * 0.5, ev); }
+      if (talk) ev.push({ t: 'status', tgt: tgt.id, label: 'LET THEM TALK', cls: 'buff', crown: 'letThemTalk' });
+      if (home) { ev.push({ t: 'status', tgt: tgt.id, label: 'BRING THEM HOME', cls: 'buff', crown: 'bringHome' }); heal(home, tgt, tgt.maxHp * 0.5, ev); }
       if (arrow) { ev.push({ t: 'status', tgt: tgt.id, label: 'GUARDIAN ARROW', cls: 'buff', crown2: 'guardianArrow' }); heal(arrow, tgt, tgt.maxHp * 0.5, ev); }
       if (respawn) ev.push({ t: 'status', tgt: tgt.id, label: 'RESPAWN', cls: 'buff', late: 'respawn' });
       // Justice Served: a party Light kill gives Solar 8 SP back.
@@ -1759,6 +1769,10 @@ window.FemcBattleEngine = (() => {
         (T.buffs || []).forEach(st => alive(party()).forEach(p => buff(p, st, 1, ev)));
       }
       if (T.heal && T.type !== 'support') alive(party()).forEach(p => heal(u, p, p.maxHp * T.heal, ev));
+      // Equinox's new fighters (Nov 19 2026): a damaging Theurgy may also raise the party's stats (Hanni's Hundred Feathers: buffs)
+      // and bring the fallen back (Yunjin's The Road Home: revive, a share of max HP). Nothing in Solstice sets either.
+      if (T.buffs && T.type !== 'support') T.buffs.forEach(st => alive(party()).forEach(p => buff(p, st, 1, ev)));
+      if (T.revive) party().filter(p => p.dead && !p.assistOf).forEach(p => { p.dead = false; p.hp = 0; p.endured = false; ev.push({ t: 'revive', tgt: p.id }); heal(u, p, p.maxHp * T.revive, ev); });
       // Mark's Key Change: after Rise and Shine, Solar's gauge restarts at 30% and the party's next attacks hit harder.
       let kc;
       S.thNow = null;
@@ -2159,6 +2173,12 @@ window.FemcBattleEngine = (() => {
       if (crownBy('appointed')) {
         const f = alive(foes()).filter(x => !x.unreachable && !x.scenery).sort((a, b) => (b.boss - a.boss) || (b.maxHp * Math.max(b.st, b.ma)) - (a.maxHp * Math.max(a.st, a.ma)))[0];
         if (f) { f.appointed = true; ev.push({ t: 'status', tgt: f.id, label: 'APPOINTED', cls: 'debuff', crown: 'appointed' }); }
+      }
+      // Equinox crown (Nov 19 2026): Sew It Shut (Hyein): the strongest foe starts the battle Bound for a turn (unless it shrugs off binds).
+      const sewer = crownBy('sewShut');
+      if (sewer) {
+        const f = alive(foes()).filter(x => !x.unreachable && !x.scenery && !x.ail && !ailImmune(x, 'bind')).sort((a, b) => (b.boss - a.boss) || (b.maxHp * Math.max(b.st, b.ma)) - (a.maxHp * Math.max(a.st, a.ma)))[0];
+        if (f) { f.ail = { id: 'bind', t: 1 }; ev.push({ t: 'ail', src: sewer.id, tgt: f.id, id: 'bind', turns: 1 }); ev.push({ t: 'status', tgt: f.id, label: 'SEWN SHUT', cls: 'debuff', crown: 'sewShut' }); }
       }
       (setup.startBuffs || []).forEach(b => alive(party()).forEach(u => { buff(u, b.stat || b, b.v || 1, ev); if (b.turns) u.buffT[b.stat || b] = Math.max(u.buffT[b.stat || b], b.turns); }));
       if ((p = perkOn('countIn'))) { perkEv(ev, 'countIn', { quiet: true }); [].concat(p.v).forEach(st => alive(party()).forEach(u => buff(u, st, 1, ev))); }

@@ -197,6 +197,10 @@
      shared canvas and scale): the number is how many action frames the All-Out cloud cycles (each sheet's last frame is a
      victory pose, cut but not used here). Members without one use their pose-sheet attack frames, or the silhouette (Ken). */
   const CHIBI = { solar: 5, akihiko: 5, yukari: 5, junpei: 5, mitsuru: 5, aigis: 5, koromaru: 5, shinjiro: 5, haechan: 7, jungwon: 5, jihoon: 5, minji: 5 };
+  /* Equinox's own fighters (equinox/battle/fighters.js, Nov 19 2026; loaded only inside Equinox) add their rows to the tables above:
+     D.fighterArt = { poses: { id: scale }, poses2: [ids], hand2: { id: [x, y] }, finish: [ids], clean: [ids], shift: { id: '%' }, chibi: { id: n } }. */
+  { const FA = D.fighterArt || {}; Object.assign(FIGHTER_POSES, FA.poses || {}); (FA.poses2 || []).forEach(m => FIGHTER_POSES2.add(m)); Object.assign(FIGHTER_HAND2, FA.hand2 || {});
+    (FA.finish || []).forEach(m => FINISH_CARDS.add(m)); (FA.clean || []).forEach(m => FIGHTER_CLEAN.add(m)); Object.assign(FIGHTER_SHIFT, FA.shift || {}); Object.assign(CHIBI, FA.chibi || {}); }
   const BRAWL = [2, 3];
   const brawlFrames = mid => (CHIBI[mid] ? Array.from({ length: CHIBI[mid] }, (_, i) => `assets/femc/battle/art/chibi/${mid}-${i}.webp?v=${ART_V}`)
     : FIGHTER_POSES[mid] ? BRAWL.map(i => posedFrames(mid)[i]) : null);
