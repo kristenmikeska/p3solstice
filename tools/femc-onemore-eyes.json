@@ -1,4 +1,13 @@
 {
+ "assets/femc/game/art/onemore/hanni-v2.webp": {
+  "eyes": [
+   38.4,
+   81.4,
+   68.5,
+   81.9
+  ],
+  "sha256": "0b5df2ed7ad3ad45e7f07fb89aff75f36b5aeabf00435a910aae8d6bcd9b3add"
+ },
  "assets/femc/game/art/onemore/solar-v2.webp": {
   "eyes": [
    44.4,
@@ -7,6 +16,15 @@
    56.4
   ],
   "sha256": "63c9c5d6736b3d8ae35c32632e65bdf936bd8fddd3692061b701463ec1ef6d75"
+ },
+ "assets/femc/game/art/onemore/yunjin-v2.webp": {
+  "eyes": [
+   36.3,
+   71.1,
+   67.7,
+   70.8
+  ],
+  "sha256": "37e9a263fdc85f8c4158c1ea9e9bd6f6c4b9500ab85b4b7685cf6b8c47c0199f"
  },
  "assets/femc/game/art/skins/sk-alphaphi/solar-onemore-v2.webp": {
   "eyes": [
