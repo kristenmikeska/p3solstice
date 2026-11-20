@@ -16,7 +16,7 @@
    Art in: both pose sheets and second sheets (battle/art/poses/<id>-pose-0..5, -pose2-0..5), Theurgy cut-ins and strike sheets,
    finish cards, eye strips (two beats each) and entrance cards. Not yet (each falls back as for any fighter without it): both
    Evoker close-ups, chibi brawl sheets, bond art. Hyein (Jiknyeo, Lovers, Ice; shuttle blades, a new weapon type `shuttle` on the bow
-   line's numbers; crown sewShut) is built too: pose sheets, Theurgy cut-in and strike sheet in; her strips and cards to come. */
+   line's numbers; crown sewShut) is built too: pose sheets, Theurgy cut-in, strike sheet, eye strips and entrance card in; her finish card to come. */
 (function () {
   const W = window;
   let cfg = W.FEMC_GAME_CONFIG;

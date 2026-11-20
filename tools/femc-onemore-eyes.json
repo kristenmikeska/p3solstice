@@ -8,6 +8,15 @@
   ],
   "sha256": "0b5df2ed7ad3ad45e7f07fb89aff75f36b5aeabf00435a910aae8d6bcd9b3add"
  },
+ "assets/femc/game/art/onemore/hyein-v2.webp": {
+  "eyes": [
+   35.9,
+   68.3,
+   66.4,
+   68.1
+  ],
+  "sha256": "cd7971442ea279db960e5ac33f05b76602e6ed8dc011fdd2107cb090dfe71e67"
+ },
  "assets/femc/game/art/onemore/solar-v2.webp": {
   "eyes": [
    44.4,

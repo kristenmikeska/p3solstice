@@ -53640,6 +53640,42 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/art/personas/jiknyeo.webp (front figure)",
    "placement": "Equinox new fighters: the Persona art"
+  },
+  {
+   "batch": 175,
+   "source": "../Equinox/equinox battle/eq-hyein-onemore.png",
+   "size": [
+    2172,
+    724
+   ],
+   "sha256": "e092a41dc6b05252f122f5ec58e851a65f1fc5858e325153364abee148c4b976",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/onemore/hyein.webp",
+   "placement": "Equinox new fighters, item 17C5 (EQUINOX-TECH.md 'New fighters: Hanni, Yunjin and Hyein')"
+  },
+  {
+   "batch": 175,
+   "source": "../Equinox/equinox battle/eq-hyein-onemore-2.png",
+   "size": [
+    2172,
+    724
+   ],
+   "sha256": "5e01a6457f535abd3b9448ed22e36c08bb6a0f1a1d29b03b341826673be826ac",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/onemore/hyein-v2.webp",
+   "placement": "Equinox new fighters, item 17C5 (EQUINOX-TECH.md 'New fighters: Hanni, Yunjin and Hyein')"
+  },
+  {
+   "batch": 175,
+   "source": "../Equinox/equinox battle/eq-hyein-entrance.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "b87ccb7481d94088985c4abfa5237f331ebb0cdffcb558a76e8cd71a5655982e",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/entrance/hyein.webp",
+   "placement": "Equinox new fighters, item 17C6 (EQUINOX-TECH.md 'New fighters: Hanni, Yunjin and Hyein')"
   }
  ],
  "batch1Validation": {
