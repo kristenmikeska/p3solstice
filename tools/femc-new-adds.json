@@ -53676,6 +53676,42 @@
    "status": "integrated",
    "destination": "assets/femc/game/art/entrance/hyein.webp",
    "placement": "Equinox new fighters, item 17C6 (EQUINOX-TECH.md 'New fighters: Hanni, Yunjin and Hyein')"
+  },
+  {
+   "batch": 176,
+   "source": "../Equinox/equinox battle/eq-hyein-finish.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "5aeabb12d4b39bc049628a28a4854e3a40faa570769970a351df5e2327b1fd79",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/finish/hyein.webp",
+   "placement": "Equinox item 17C7 (EQUINOX-TECH.md 'The flip phone' / 'New fighters')"
+  },
+  {
+   "batch": 176,
+   "source": "../Equinox/equinox ui:assets/eq-phone-open.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "9f57454231acdcf471dd463f898657301930ca8333c8c9b60341198a14214fa1",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/phone-open.webp",
+   "placement": "Equinox item 18A (EQUINOX-TECH.md 'The flip phone' / 'New fighters')"
+  },
+  {
+   "batch": 176,
+   "source": "../Equinox/equinox ui:assets/eq-phone-closed.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "f5485712321b6cdb3044525de8940495c3e73ab1767a8e75efb6c1b7a7fc1561",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/phone-closed.webp",
+   "placement": "Equinox item 18B (EQUINOX-TECH.md 'The flip phone' / 'New fighters')"
   }
  ],
  "batch1Validation": {

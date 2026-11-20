@@ -16,7 +16,7 @@
    Art in: both pose sheets and second sheets (battle/art/poses/<id>-pose-0..5, -pose2-0..5), Theurgy cut-ins and strike sheets,
    finish cards, eye strips (two beats each) and entrance cards. Not yet (each falls back as for any fighter without it): both
    Evoker close-ups, chibi brawl sheets, bond art. Hyein (Jiknyeo, Lovers, Ice; shuttle blades, a new weapon type `shuttle` on the bow
-   line's numbers; crown sewShut) is built too: pose sheets, Theurgy cut-in, strike sheet, eye strips and entrance card in; her finish card to come. */
+   line's numbers; crown sewShut) is built too: pose sheets, Theurgy cut-in, strike sheet, eye strips, entrance and finish cards in. */
 (function () {
   const W = window;
   let cfg = W.FEMC_GAME_CONFIG;
@@ -214,5 +214,5 @@
     max: { from: 'bufula', to: 'bufudyne', name: 'Bufudyne' } };
 
   /* ── battle.js's fighter tables (read once there; see its "Equinox's own fighters" line) ── */
-  D.fighterArt = { poses: { hanni: 1, yunjin: 1.03, hyein: 1.01 }, poses2: ['hanni', 'yunjin', 'hyein'], finish: ['hanni', 'yunjin'] };
+  D.fighterArt = { poses: { hanni: 1, yunjin: 1.03, hyein: 1.01 }, poses2: ['hanni', 'yunjin', 'hyein'], finish: ['hanni', 'yunjin', 'hyein'] };
 })();

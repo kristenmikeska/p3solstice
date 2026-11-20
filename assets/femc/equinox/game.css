@@ -67,3 +67,21 @@
   border: 2px solid rgba(214, 196, 180, .55); box-shadow: inset 0 0 0 6px #14050a, inset 0 0 0 7px rgba(201, 51, 63, .6);
 }
 .g-sl-art.lost .g-sl-fig { filter: grayscale(1) brightness(.6) contrast(.9); opacity: .55; }
+
+/* ── Solar's flip phone (EQUINOX-ART-TODO 18A / 18B, Kat's art Nov 19 2026; art/phone-open.webp, phone-closed.webp) ──
+   The phone panel (ui.js openPhone, .g-phone-ov .g-panel) becomes the flip phone's screen: the open phone is drawn behind it,
+   scaled so its screen (measured: x .3188, y .0944, w .3624, h .3294 of the art, 963 × 1536) sits exactly on the panel, the
+   keypad running off the bottom of the window like a phone held up. Fits the window's height and width. The capsule
+   machine's phone cases (gacha.js [data-case]) only change the frame colour in Solstice; Equinox always shows this phone.
+   The closed phone marks the HUD's Phone button and new-message banners. */
+.g-phone-ov { --scr-h: min(600px, calc(100dvh - 72px), calc((100vw - 28px) / .6897)); --art-h: calc(var(--scr-h) / .3294); --art-w: calc(var(--art-h) * 963 / 1536); overflow: hidden; }
+.g-phone-ov::before { content: ''; position: absolute; z-index: 0; pointer-events: none; width: var(--art-w); height: var(--art-h);
+  left: calc(50% - var(--art-w) * (.3188 + .3624 / 2)); top: calc(50% - var(--art-h) * (.0944 + .3294 / 2));
+  background: url("art/phone-open.webp?v=1") center / 100% 100% no-repeat; filter: drop-shadow(0 22px 40px rgba(0, 0, 0, .6)); }
+.g-phone-ov .g-panel, .g-phone-ov[data-case] .g-panel { position: relative; z-index: 1; width: calc(var(--scr-h) * .6897); height: var(--scr-h);
+  border: 0; border-radius: 5px; box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .55); }
+.g-hud .g-menu [data-ui="phone"]::before { content: ''; display: inline-block; width: 17px; height: 17px; margin: -4px 6px -3px -3px; vertical-align: middle;
+  background: url("art/phone-closed.webp?v=1") center / contain no-repeat; filter: drop-shadow(1px 1px 0 rgba(0, 0, 0, .5)); }
+.g-banner:not(.g-news) { position: relative; }
+.g-banner:not(.g-news)::before { content: ''; position: absolute; left: -12px; top: -14px; width: 32px; height: 32px; pointer-events: none; transform: rotate(-12deg);
+  background: url("art/phone-closed.webp?v=1") center / contain no-repeat; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .5)); }
