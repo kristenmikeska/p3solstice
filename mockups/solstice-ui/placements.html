@@ -113,7 +113,7 @@ button, input, select { font: inherit; color: inherit; }
   <button class="btn ghost" type="button" data-outclose>Close</button></div>
 
 <script src="../../assets/femc/portraits/index.js"></script>
-<script src="../../assets/femc/portraits/scale.js?v=191"></script>
+<script src="../../assets/femc/portraits/scale.js?v=192"></script>
 <script src="placements-data.js?v=4"></script>
 <script>
 (() => {
@@ -143,7 +143,7 @@ button, input, select { font: inherit; color: inherit; }
     hoax: ['HOAX', 'solar-hoax', 'jungwon-hoax'], stay: ['Stay', 'solar', 'akihiko-stay-hanami'], equinox: ['Equinox', 'solar-equinox', 'haechan-equinox'] };
   /* Persona 3: Equinox (Nov 18 2026): only the faces that speak in Equinox (its story and link files, through config.js `faces`), so it isn't mixed
      into the main game's long list. Open this view straight away with placements.html?world=equinox. */
-  WORLDS.equinox = WORLDS.equinox || ["aigis-equinox", "akihiko-equinox", "asahi", "chaewon", "chenle-equinox", "cherry-equinox", "danielle-equinox", "edogawa", "elizabeth-equinox", "eunchae", "fuuka-equinox", "haechan-equinox", "hanni-equinox", "hyein-equinox", "hyunsuk", "jaehyuk", "jaehyun-equinox", "jaemin", "jaesang-equinox", "jay", "jihoon-equinox", "jungwon-equinox", "junkyu", "junpei-equinox", "kazuha", "ken-equinox", "kimdad-equinox", "kimmom-equinox", "koromaru-equinox", "mark-equinox", "minji-equinox", "miseon-equinox", "mitsuru-equinox", "mrsoka", "niki", "rio-equinox", "sakura", "saori-equinox", "shinjiro-equinox", "solar-equinox", "solji-equinox", "sunghoon", "sunoo-equinox", "taejoon-equinox", "theodore", "yukari-equinox", "yunjin-equinox"];
+  WORLDS.equinox = WORLDS.equinox || ["aigis-equinox", "akihiko-equinox", "asahi-equinox", "chaewon", "chenle-equinox", "cherry-equinox", "danielle-equinox", "edogawa", "elizabeth-equinox", "eunchae", "fuuka-equinox", "haechan-equinox", "hanni-equinox", "hyein-equinox", "hyunsuk", "jaehyuk", "jaehyun-equinox", "jaemin-equinox", "jaesang-equinox", "jay", "jihoon-equinox", "jungwon-equinox", "junkyu", "junpei-equinox", "kazuha", "ken-equinox", "kimdad-equinox", "kimmom-equinox", "koromaru-equinox", "mark-equinox", "minji-equinox", "miseon-equinox", "mitsuru-equinox", "mrsoka", "niki", "rio-equinox", "sakura", "saori-equinox", "shinjiro-equinox", "solar-equinox", "solji-equinox", "sunghoon", "sunoo-equinox", "taejoon-equinox", "theodore", "yukari-equinox", "yunjin-equinox"];
   /* The Solar who stands beside a speaker: her matching outfit (haechan-runners-holiday → solar-runners-holiday), else that world's Solar */
   const solarFor = (id, w) => { const parts = id.split('-'); for (let n = parts.length - 1; n >= 1; n--) { const v = 'solar-' + parts.slice(1, n + 1).join('-'); if (SETS[v]) return v; } return (WORLD[w] || WORLD.main)[1]; };
   /* Card keys: "id" (a speaker), "version/expression" (a Solar card), either with "@world" when shown inside a world */
