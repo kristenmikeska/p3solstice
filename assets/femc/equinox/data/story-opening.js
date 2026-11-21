@@ -1,4 +1,5 @@
-/* Equinox opening: scene lines (format: scene.js). Story events for the first week, 4/8 to 4/12. */
+/* Equinox opening: scene lines (format: scene.js). Story events for the first week, 4/8 to 4/14 (4/13-4/14: the Nov 20
+   reunion events, eqx-back-door and eqx-catching-up, at the end of the file). */
 (window.FEMC_GAME_EVENTS ||= []).push(
 
   { id: 'eqx-breakfast', date: '4/8', slot: 'early', consumes: true, title: 'breakfast for too many', place: 'Iwatodai Dorm · Dining Room', time: 'Early Morning',
@@ -18,6 +19,15 @@
     { s: 'haechan', f: 'neutral', t: "...In every breakfast. I've seen her eat. It's an egg situation." },
     { s: 'jihoon', f: 'happy', t: "Smooth. Really smooth. Ten out of ten. Nobody noticed." },
     { n: "Jihoon and Minji had come up the front path together at seven, because the whiteboard said visitors at seven, and knocked, because Mitsuru had a rule about guests knocking, and taken their shoes off in the hall like guests in somebody else's house. That had lasted about four minutes too." },
+    // Nov 20 2026 (Kat: nobody reacted to each other): who's at the table, and with whom.
+    { n: "The table had sorted itself without anyone deciding to, back into last autumn's shapes, the way a room does when everybody in it has been in it before. Ken had ended up next to Hyein, because Ken always had, and Koromaru was going round under the table from foot to foot in his red scarf, checking everyone in, the way he'd done all of yesterday. Hanni had put chicken on Akihiko's plate without asking him. Mitsuru passed Yunjin the sugar before Yunjin had reached for it, and Yunjin looked at the sugar and then at Mitsuru and then put three spoons in her coffee, slowly, holding eye contact, and Mitsuru looked away first, and very nearly smiled." },
+    { n: "Aigis had come down in her uniform with a cream sweater over it, three sizes too big, the cuffs turned twice, which was not regulation and which nobody, not even Mitsuru, mentioned. Hyein had seen it from the stairs and had to hold on to the banister." },
+    { n: "Across the table, Jihoon and Haechan had been looking at each other on and off since the rice, the way two cats look at each other across a garden they've both been told is theirs." },
+    { s: 'jihoon', f: 'neutral', t: "Oh, it's the well guy." },
+    { s: 'haechan', f: 'neutral', t: "It's the arcade guy." },
+    { s: 'jihoon', f: 'happy', t: "The *almighty Hoon*. We've met. Last year. You were very rude to me at a vending machine." },
+    { s: 'haechan', f: 'neutral', t: "I remember. You were in front of it for nine minutes." },
+    { n: "Minji had her camera up, lens cap off for the first time since the platform, and was filming none of this, she said, if anyone asked; she was filming the light on the table. Junpei asked her if he was in the light. She said nobody was in the light. He moved his chair into it anyway." },
     { n: "Then Junpei stood up on his chair." },
     { s: 'junpei', f: 'happy', t: "Ladies. Gentlemen. Koromaru. Aigis." },
     { s: 'aigis', f: 'neutral', t: "I am not certain why I was listed separately." },
@@ -314,6 +324,9 @@
     { s: 'jungwon', f: 'neutral', t: "...That isn't how forks work, Jihoon." },
     { s: 'cherry', f: 'serious', t: "Oh my god. It's been three days. It's been *three days*, and you two are doing cutlery." },
     { n: "Cherry was on the couch with her feet on the coffee table and a magazine she wasn't reading. She looked up when Solar came in, and didn't say hello, and moved her feet so there was room on the couch, which for Cherry was a whole welcome speech with flowers." },
+    // Nov 20 2026 (Kat: nobody reacted to each other): the guesthouse, half full.
+    { n: "The lobby was the same lobby as last autumn, the same couch and the same long table and the same laminated cards, and it was wrong in a way that took Solar a minute to name. It was quiet. Last year there'd been a crew in the rooms at the end of the corridor and somebody always on the stairs and a radio on somewhere. Now there were six of them and eleven rooms, and the doors at the end of the hall had had names on them in the autumn and had none now, and nobody went down that end of the corridor if they could help it." },
+    { n: "They'd filled the quiet the way people do. Minji and Cherry had reopened last year's war over the one good hair dryer, which lived, by treaty, in the bathroom on the second floor and nowhere else. Jihoon had told Jaehyun, twice, that he had a car at home, as if that made them colleagues. Junpei had texted Jaehyun the name of the ramen place on the Strip four times since Wednesday, with increasing numbers of exclamation marks, and Jaehyun had replied to every one of them with a single *Noted.*" },
     { n: "Both boys looked up at the same time. Solar watched it happen. Jungwon stood, because he always stood, and Jihoon didn't stand, because he never did, and leaned back in his chair instead, and smiled at her, slow, the smile he'd use across a room at a party he'd decided was going to go his way." },
     { n: "And that was the shape of it. It always had been, at home, in one of her lives. She knew it the way she knew the stairs at the dorm. Jungwon was hers, there; he'd been hers in the hallways and the council room and on the walk home, and everyone at Hanlim knew it. And Jihoon was the thing nobody said out loud. Both of them knew it too, every inch, and here they were across a table from each other in a guesthouse in Japan, arguing about forks." },
     { n: "Nobody had broken up with anybody. Nobody had decided anything. Everybody remembered all of it." },
@@ -420,6 +433,15 @@
     { n: "Akihiko sat down on the edge of the bed, heavily, the way he'd sat on the edge of this same bed for a year when the boy in it couldn't hear him, and put his hand on the blanket by Shinjiro's bad hand, not on it, beside it, close enough." },
     { s: 'akihiko', f: 'neutral', t: "You're not the only one up anymore." },
     { s: 'shinjiro', f: 'neutral', t: "...Yeah. I can see that. There's like thirty of you. Junpei texted me a picture of breakfast. I counted." },
+    // Nov 20 2026 (Kat: nobody reacted to each other): who's been to see him since Tuesday.
+    { s: 'shinjiro', f: 'neutral', t: "And they keep coming. The tea one and the needle one, Wednesday. Fixed my coat in the locker without asking. Yamagishi, Thursday, with a radio. Ken brought me a get well card. He drew a *border*." },
+    { s: 'shinjiro', f: 'neutral', t: "And yours came Friday." },
+    { n: "He said it to Solar. Akihiko, on the edge of the bed, went still." },
+    { s: 'akihiko', f: 'serious', t: "...Lee came here?" },
+    { s: 'shinjiro', f: 'neutral', t: "Sat in that chair twenty minutes. Didn't say much. Asked me what it felt like on the roof. Like I'd know. Left me a can of coffee and went." },
+    { s: 'shinjiro', f: 'neutral', t: "Never met him before. Awake, I mean. He's alright." },
+    { s: 'akihiko', f: 'neutral', t: "...He's alright." },
+    { n: "He said it the way you'd agree with a referee. Shinjiro looked at him sideways under his hair, and then at Solar, and something went across his face very fast that on anybody else would have been a grin." },
     { s: 'shinjiro', f: 'neutral', t: "And you stayed." },
     { n: "He said it to Akihiko. Flat, not a question. Akihiko didn't answer for a moment." },
     { s: 'akihiko', f: 'neutral', t: "I postponed. It's different." },
@@ -513,5 +535,182 @@
     { s: 'hyein', f: 'neutral', t: "...It sounded like it was being nice." },
     { n: "Nobody answered her. Hanni put an arm round her and steered her in, and the door shut behind them, and Solar was last, and checked the latch twice, and didn't know why." },
     { n: "Downstairs, on her way past, she saw Koromaru. He was lying across the inside of the front door, the whole length of him pressed against the gap at the bottom, the way you'd push a towel against a door to keep out smoke. He didn't get up when she said his name. He thumped his tail once on the floor, and kept his eyes on the door." }
+  ] },
+
+  /* Nov 20 2026 (Kat: "everyone just kind of didn't even react to seeing each other"): two reunion events between the cast
+     themselves. eqx-back-door (4/13 early) is Haechan, Jungwon and Jihoon in one kitchen; eqx-catching-up (4/14 after school,
+     the free afternoon) is a "who to catch up with" mingle. No flags set or read except the eqx-from-* route lines. */
+  { id: 'eqx-back-door', date: '4/13', slot: 'early', consumes: true, title: 'the back door', place: 'Iwatodai Dorm · Kitchen', time: 'Early Morning',
+    cast: { solar: 'Solar', haechan: 'Haechan', jungwon: 'Jungwon', jihoon: 'Jihoon' },
+    scene: [
+    { bg: 'iwatodaidorm-kitchen', music: 'tender' },
+    { n: "Nobody had slept much after the knocking. Solar came down at a quarter to seven for a glass of water she didn't want, and the kitchen light was already on, and Haechan was at the sink." },
+    { n: "He was washing a pot. Not a pot: the pot, the guesthouse's big steel stockpot, the only one on the island big enough for the whole household, which Hanni had borrowed on Sunday for the rota's curry and which had sat in the dorm sink ever since, with everyone walking past it. Sleeves past the elbow, the tap running hot enough to fog the black window, the slow thorough scrubbing of a man who has decided to do one thing properly because he can't do anything about the rest." },
+    { s: 'haechan', f: 'neutral', t: "Couldn't sleep either?" },
+    { s: 'solar', f: 'neutral', t: "No." },
+    { s: 'haechan', f: 'neutral', t: "Yeah. It goes back clean or it doesn't go back. Hand me the towel." },
+    { n: "She handed him the towel. And somebody knocked on the back door." },
+    { n: "Three knocks. Evenly spaced. At a considerate volume." },
+    { n: "Haechan stopped with the towel in both hands. Solar's glass stopped halfway to her mouth. Neither of them said it, and both of them heard it anyway, the thing everyone in the house had been hearing in their heads since one o'clock: two knocks, patient, polite, at the bottom of the street, at doors no one could have knocked on." },
+    { n: "Then she counted, and it was three, not two. And it was morning, gray and ordinary, with a crow on the wall outside. And there was only one person on earth who knocked like that." },
+    { n: "Haechan looked at the frosted glass of the back door, where a shape stood on the far side of it, very straight, in a long coat. He let his breath out through his nose." },
+    { s: 'haechan', f: 'neutral', t: "...He's come for the pot." },
+    { n: "He opened the door. Yang Jungwon was on the back step with his coat buttoned to the throat and his watch on and a paper bag from the konbini in one hand, and the cold came in round him smelling of the bay." },
+    { s: 'jungwon', f: 'neutral', t: "Good morning. I apologize for the hour. The guesthouse kitchen opens at seven, and the cook will ask where it is, and I would prefer to have an answer." },
+    { s: 'jungwon', f: 'neutral', t: "Donghyuck." },
+    { s: 'haechan', f: 'neutral', t: "Young master." },
+    { n: "Haechan held the pot out. Jungwon took a handle. Haechan didn't let go of his. They stood on either side of the threshold with the stockpot between them, each with a hand on it, neither of them pulling, and Solar, at the counter with her glass, watched them both realise it at the same moment." },
+    { s: 'jungwon', f: 'neutral', t: "We've done this." },
+    { s: 'haechan', f: 'neutral', t: "February. You had a better coat." },
+    { s: 'jungwon', f: 'neutral', t: "It's the same coat." },
+    { s: 'haechan', f: 'neutral', t: "It looked better in February." },
+    // CG: eqx-back-door — the dorm kitchen's back door at dawn: Haechan (sleeves pushed up, wet hands) inside and Yang Jungwon (long navy coat buttoned to the throat, watch on) on the step outside, each holding one handle of a big steel stockpot across the threshold; Solar at the counter behind Haechan with a glass of water, watching.
+    { n: "Neither of them let go. It was the first time since the well, Solar thought, that she'd seen the two of them in a room without a crowd in it, without seventeen other people and every eye on her. It had been a month for this town. It had been a whole other ending for each of them, and a door, and a rope. They were looking at each other now properly, over a pot, in the gray light, like two men checking a bridge they'd both crossed once in a storm and weren't sure was still up." },
+    { n: "Then Jungwon said something in Korean, low, the way he only spoke when there was nobody in earshot who hadn't been where he'd been. And Haechan answered him in it, and they were somewhere else." },
+    { s: 'jungwon', f: 'neutral', t: "This is the third town I've been in with you." },
+    { s: 'haechan', f: 'neutral', t: "I didn't like the first two either." },
+    { s: 'jungwon', f: 'neutral', t: "Incheon was fine." },
+    { s: 'haechan', f: 'serious', t: "Incheon was *not* fine." },
+    { n: "Jungwon's mouth moved. Not a smile. The place a smile would have been, if he'd allowed it." },
+    { ifFlag: 'eqx-from-strangers-jungwon', then: [
+      { n: "Haechan's eyes had gone to Jungwon's wrist. To the watch on it. He listened, the way you listen to somebody's heart through a door, and it was ticking." },
+      { s: 'haechan', f: 'neutral', t: "...It's going. Your watch." },
+      { s: 'jungwon', f: 'neutral', t: "It started again. In the red. At the gate." },
+      { s: 'haechan', f: 'sad', t: "Good. That's— good." }
+    ] },
+    { ifFlag: 'eqx-from-strangers-haechan', then: [
+      { n: "Jungwon's right hand, the one not on the pot, kept closing and opening at his side, slowly, as if it ached and he was trying not to let it. Haechan saw. He didn't say anything. He put the dry towel into that hand, folded, and closed Jungwon's fingers round it, and went back to holding his handle." },
+      { s: 'haechan', f: 'neutral', t: "Hold that. Something to hold. It helps. Trust me." }
+    ] },
+    { ifFlag: 'eqx-from-hoax-jungwon', then: [
+      { s: 'jungwon', f: 'neutral', t: "You came. I knew at the gate. Before anyone told me. I knew you'd go down after her." },
+      { s: 'haechan', f: 'neutral', t: "I said I wouldn't come looking. Didn't count this one." }
+    ] },
+    { s: 'haechan', f: 'neutral', t: "I went looking for it again. You know. The part of me that hates you. Over there. It's even smaller than last time. It's really annoying." },
+    { s: 'jungwon', f: 'neutral', t: "Mine's the size of a coin now. I keep it in my pocket. For emergencies." },
+    { s: 'jungwon', f: 'serious', t: "...I didn't come for the pot." },
+    { n: "He let go of it, finally. Haechan was left holding the whole weight and nearly dropped it, and swore, in both his languages, and put it on the counter." },
+    { s: 'jungwon', f: 'serious', t: "Hanni sent the rota at one. She said two knocks, at the bottom of your street. I walked over at six. I wanted to look at the doors." },
+    { s: 'haechan', f: 'neutral', t: "You walked here at six to look at doors." },
+    { s: 'jungwon', f: 'neutral', t: "Four doors. All shut. Nothing on the paint. The milk still on every step, four bottles, nobody'd taken it in. Nobody had come out to see who'd knocked." },
+    { s: 'jungwon', f: 'sad', t: "I stood there and counted the bottles four times. I don't know what I was hoping to find." },
+    { n: "He held out the konbini bag. Inside were four cans of the hot coffee from the machine on the corner, still warm. Four. He'd counted the house, too, before he'd walked over: who'd be up." },
+    { n: "Then the front door went, at the other end of the hall, and feet, fast, in slippers, and Park Jihoon came into the kitchen in a guesthouse sweatshirt with his hair flat on one side and his phone in his hand, and stopped." },
+    { s: 'jihoon', f: 'surprised', t: "You left without me. You *never* leave without me. I woke up and your shoes were gone and I thought— okay. Okay. It's a kitchen thing. It's a whole kitchen thing." },
+    { n: "Jungwon and Haechan had both stopped talking. All at once, the moment he'd come through the door, mid-sentence, like a radio switched off. Jihoon looked from one to the other. He'd seen it. He'd have had to be blind not to see it." },
+    { s: 'jihoon', f: 'neutral', t: "Wow. You both stopped. The second I walked in. That's so rude it's almost a compliment." },
+    { s: 'jungwon', f: 'neutral', t: "You don't get up before eight." },
+    { s: 'jihoon', f: 'serious', t: "I set an *alarm*. For you. Do you know what that cost me? Emotionally? I don't know how alarms work, Yang, I had to ask Cherry." },
+    { n: "He looked round the kitchen. At Haechan with his wet arms, at Jungwon on the step, at Solar at the counter between them with her water glass, and Solar watched him do the sum. Three people in a kitchen at seven in the morning. Every one of whom had held her hand at the end of some year, in some world. He did it fast, and his face did the thing it did, the bit sliding off for one second and the boy underneath showing, and then the bit came back on, brighter." },
+    { s: 'jihoon', f: 'happy', t: "Cool. Love this. Very relaxed. Is one of those coffees mine or am I the fourth wheel on a three-wheeled— what's a three-wheeled thing." },
+    { s: 'haechan', f: 'neutral', t: "A tricycle." },
+    { s: 'jihoon', f: 'neutral', t: "Thank you, well guy. Is one of the coffees mine." },
+    { choose: [
+      { t: "(Put the kettle on.)", then: [
+        { n: "She put the kettle on. It was the only neutral country in the room. Jihoon came and leaned on the counter next to her, very close, on purpose, and watched the two of them over it like a man watching a match he'd bet on both sides of." },
+        { s: 'jihoon', f: 'neutral', t: "...They were talking about the other place. Weren't they. Whatever it is. Don't tell me. I can tell by his ears." }
+      ] },
+      { t: "All three of you, sit down.", then: [
+        { n: "They sat. All three of them, at once, at the little kitchen table that had seats for four, and then looked at each other, sitting, as if they'd been tricked. Jungwon sat upright. Jihoon sat backwards on his chair. Haechan sat with his wet arms folded and looked at the ceiling." },
+        { s: 'haechan', f: 'neutral', t: "This is the worst breakfast I've ever been to and it hasn't started." }
+      ] },
+      { t: "Jihoon. Of course one's yours.", then: [
+        { n: "She took a can out of the bag and handed it to him. Four cans. One each for the three of them, and one for Jihoon, who wasn't supposed to be up for another hour. Jihoon looked at the can, and then at Jungwon, who was looking at the window." },
+        { s: 'jihoon', f: 'flustered', t: "...You counted me. You knew I'd come." },
+        { s: 'jungwon', f: 'neutral', t: "You always come." }
+      ] }
+    ] },
+    { n: "Haechan made eggs, in the end. Nobody asked him to. He made four, without asking how anybody took them, and got all four right, and put Jungwon's down first, which nobody mentioned, and which Jungwon ate, every bite, upright and exact, with his watch where he could see it." },
+    { n: "At ten to eight they walked out of the front gate together, the three of them carrying a stockpot between them back to the guesthouse, arguing about whose turn it was, in two languages, and Solar watched them go from the step and thought it was the strangest thing she had ever seen walk down this hill, and she had seen Shadows." }
+  ] },
+
+  { id: 'eqx-catching-up', date: '4/14', slot: 'after', consumes: true, title: 'catching up', place: 'Iwatodai', time: 'After School',
+    cast: { solar: 'Solar', jaehyun: 'Jaehyun', junpei: 'Junpei', akihiko: 'Akihiko', ken: 'Ken', jihoon: 'Jihoon', cherry: 'Cherry', minji: 'Minji', yukari: 'Yukari' },
+    scene: [
+    { bg: 'iwatodai-station', music: 'city' },
+    { n: "By Wednesday the town had started to fit them. Not well. The way a borrowed coat fits: the sleeves wrong, the pockets full of someone else's things, but warm." },
+    { n: "Solar came out of school at half past three with nothing she had to do, which hadn't happened yet, not once since the well. Her phone buzzed in her bag three times before she'd reached the gate. Three threads, three different places, all of them people she'd come back to, and none of them, she realized, reading them on the station steps, were asking about her." },
+    { n: "They were asking her to come and watch them find each other." },
+    { mingle: { pick: 2, min: 2 }, choose: [
+      { t: "(Hagakure. Junpei finally got Jaehyun to the ramen place.)", then: [
+        { place: 'Iwatodai Strip · Hagakure', time: 'After School', bg: 'hagakure-ramen', soft: true },
+        // CG: eqx-protein-guys — the counter of a small steamy ramen shop: Jaehyun in a very good shirt with sleeves pushed up behind three empty bowls, Junpei beside him in his cap pointing at the bowls in disbelief, Akihiko on Jaehyun's other side pressing two fingers into Jaehyun's right shoulder like a trainer, Solar on the end stool laughing.
+        { n: "The three of them were in a row at the counter, Jaehyun in the middle in a shirt too good for the place, Junpei on his left with his cap on backwards in honor of the occasion, Akihiko on his right, and in front of Jaehyun there were already two empty bowls, stacked." },
+        { s: 'junpei', f: 'surprised', t: "Sol. Sol, look. He's doing it again. Three. He's on his *third*. Where does it GO? I've been asking for six months. Nobody knows where it goes." },
+        { s: 'jaehyun', f: 'neutral', t: "I have a nutritionist at home. She isn't here. I'm making the most of it." },
+        { s: 'junpei', f: 'happy', t: "Protein Guys. Reunion tour. I said it last year and I'm saying it again, you two should have a club." },
+        { s: 'akihiko', f: 'neutral', t: "We'd need a third member." },
+        { s: 'junpei', f: 'happy', t: "I'll be the third member. I'll be the guy who holds the towel." },
+        { n: "Akihiko had his eyes on Jaehyun's right shoulder. He'd had them there since Solar sat down. Jaehyun was eating with his left hand, a little stiffly, the way you do when the right one has been told to rest and hasn't agreed." },
+        { s: 'akihiko', f: 'serious', t: "Your shoulder's still bad." },
+        { s: 'jaehyun', f: 'neutral', t: "It's jammed. Not broken. I fell on it. On some steps." },
+        { s: 'junpei', f: 'neutral', t: "Everybody knows you fell on the steps, man. You told *me*." },
+        { s: 'jaehyun', f: 'flustered', t: "I said don't tell anyone." },
+        { n: "Akihiko reached over without asking and pressed two fingers into the top of Jaehyun's shoulder, hard, in a place that made Jaehyun go white and then, a second later, let out a long breath through his teeth like a tyre going down. Junpei winced for him. Akihiko took his hand back and went back to his noodles as if nothing had happened." },
+        { s: 'akihiko', f: 'neutral', t: "Ice. Twenty minutes, twice a day. And stop sleeping sitting up in doorways." },
+        { s: 'jaehyun', f: 'neutral', t: "...How did you know about that?" },
+        { s: 'akihiko', f: 'neutral', t: "You did it Tuesday night in our lounge. I was there." },
+        { n: "For a while they just ate. The shop was loud and hot and steamy, and the cook was shouting at somebody in the back, and it was so ordinary that nobody wanted to be the one to stop it. Then Jaehyun put his chopsticks down across the bowl, very neatly, and said, to the counter, not quite to either of them," },
+        { s: 'jaehyun', f: 'serious', t: "What was it like. The month. Here. After she went." },
+        { n: "Junpei stopped with his noodles halfway up." },
+        { ifFlag: 'eqx-from-true', then: [
+          { s: 'junpei', f: 'sad', t: "...That's the thing, man. We don't know. We didn't know there was anything missing. We just walked past her room. Thirty-one days. I called it the guest room." },
+          { s: 'akihiko', f: 'sad', t: "Worse than missing someone. Not knowing you are." }
+        ], else: [
+          { s: 'junpei', f: 'sad', t: "...Quiet. The worst kind. Like the TV's on and nobody's watching it. Fuuka kept her room dusted. Nobody asked her to. Nobody asked her to stop." },
+          { s: 'akihiko', f: 'sad', t: "I ran past her door every morning. I didn't stop running past it. I didn't know what else to do with it." }
+        ] },
+        { n: "Jaehyun nodded slowly, as if he'd been handed a number he'd been expecting and was sorry to be right about." },
+        { s: 'jaehyun', f: 'neutral', t: "My father would have hired someone to say thank you to you. He'd have sent a card with a firm's name on it." },
+        { s: 'jaehyun', f: 'neutral', t: "I'm saying it myself. Thank you. For the month. For running past the door." },
+        { n: "Junpei went red to the cap. Akihiko looked at his bowl. Neither of them knew what to do with it, and Jaehyun didn't make them; he picked his chopsticks back up and ordered a fourth bowl, and the cook laughed out loud, and so did Junpei, too loud, wiping his eyes with his wrist, and paid for nobody, because Jaehyun had already paid for all of it at the door." }
+      ] },
+      { t: "(The dorm lounge. Jihoon is teaching Ken something on the carpet.)", then: [
+        { place: 'Iwatodai Dorm · Lounge', time: 'After School', bg: 'iwatodaidorm-livingroom', soft: true },
+        { n: "Jihoon was on his back on the lounge carpet with his knees up and his arms out, and Ken was on the carpet next to him in exactly the same position, very seriously, and Koromaru was lying between them in his red scarf, also on his back, though nobody had asked him to." },
+        { s: 'jihoon', f: 'neutral', t: "And breathe. Into the ribs. Not the stomach, Ken, the *ribs*, the stomach's for amateurs." },
+        { s: 'ken', f: 'serious', t: "You said this would make me taller. Last year." },
+        { s: 'jihoon', f: 'neutral', t: "Did it?" },
+        { s: 'ken', f: 'neutral', t: "...I grew four centimeters." },
+        { s: 'jihoon', f: 'happy', t: "Then it worked. Science. You're welcome." },
+        { n: "Cherry was on the couch above them with her feet up and a magazine, not reading it, watching them over the top of it with the face of someone filming a nature documentary." },
+        { s: 'cherry', f: 'neutral', t: "He did pilates for one month because a girl he liked did pilates. Ken. You're being taught by a fraud." },
+        { s: 'jihoon', f: 'flustered', t: "It was *two* months and it was for my *core*." },
+        { s: 'ken', f: 'neutral', t: "I don't mind. It's nice that somebody shows me things. Everyone here's always busy being sad about something." },
+        { n: "He said it simply, lying on his back, looking at the ceiling. Jihoon turned his head on the carpet and looked at him. Cherry put the magazine down." },
+        { s: 'ken', f: 'serious', t: "Can I ask you something? When you went home last time. In March. Was anyone waiting?" },
+        { n: "Jihoon didn't do a bit. Solar watched him decide not to, and it cost him something, the way a hand costs something when you uncurl it." },
+        { s: 'jihoon', f: 'neutral', t: "...Not her. That was the thing. Everyone was waiting for her. I came home and walked round being the guy who got back and she didn't." },
+        { s: 'ken', f: 'neutral', t: "That's what it was like here. Everyone being the one who stayed." },
+        { s: 'ken', f: 'neutral', t: "I know about waiting for somebody who isn't coming back. I was good at it. I'd like to not be good at it anymore." },
+        { n: "Nobody said anything for a moment. Koromaru, on his back between them, put one paw on Ken's chest, flat, and left it there. Then Jihoon reached across the dog and flicked Ken lightly in the middle of the forehead." },
+        { s: 'jihoon', f: 'neutral', t: "Ribs. Breathe into the ribs. You're getting taller, I can see it happening. Cherry, is he getting taller?" },
+        { s: 'cherry', f: 'happy', t: "He's taller than you lying down." }
+      ] },
+      { t: "(The dorm roof. Minji is filming the island, and Yukari has gone up.)", then: [
+        { place: 'Iwatodai Dorm · Roof', time: 'After School', bg: 'iwatodaidorm-roof-planters', soft: true },
+        { n: "Minji was at the rail with the camera to her eye, filming the island across the water, and Yukari was sitting on an upturned planter behind her in her school uniform with her bow case across her knees, and they weren't talking, and it wasn't uncomfortable. It was the kind of not-talking two people do when they've done it before." },
+        { s: 'minji', f: 'neutral', t: "Hold still. Don't move. You're in the corner of the frame." },
+        { s: 'yukari', f: 'neutral', t: "I'm always in the corner of your frame." },
+        { s: 'minji', f: 'happy', t: "You were the middle of it once. Last October. Right here. You with the bow." },
+        { n: "She turned the camera round and found it, scrubbing back with her thumb through a year of footage like flipping through a book she knew by heart, and held it out. A roof, this roof, in October light. Yukari, drawing, holding, loosing, at a target pinned to the laundry line, missing, laughing at herself, trying again." },
+        { ifFlag: 'eqx-from-true', then: [
+          { s: 'yukari', f: 'sad', t: "...I don't remember you filming that. I mean, I do now. I didn't on Monday. I didn't for a whole month. I was on this roof with a bow and somebody was filming me and I *forgot*." },
+          { s: 'minji', f: 'neutral', t: "That's what it's for. The camera. So it isn't only in somebody's head." }
+        ], else: [
+          { s: 'yukari', f: 'neutral', t: "...You kept that. I look so stupid. I'm missing on purpose, practically." },
+          { s: 'minji', f: 'neutral', t: "I kept everything. I keep everything. That's what it's for." }
+        ] },
+        { n: "Yukari watched herself loose another arrow on the little screen. Then she looked past it, at Minji, and at the island across the water, where the school was, and the courtyard was." },
+        { s: 'yukari', f: 'serious', t: "Don't film the well. Okay? I don't know why. I just don't want it on anything." },
+        { n: "Minji was quiet for a second too long." },
+        { s: 'minji', f: 'neutral', t: "I don't. I point it at the island and I don't zoom in. But the camera drifts. Every time. A little left. Toward the courtyard. Like a dog pulling on a lead." },
+        { s: 'minji', f: 'serious', t: "I stopped filming the island yesterday. I'm filming the planters now. And you. You don't drift." },
+        { n: "She turned the camera on Yukari again, close, and Yukari didn't hide from it, for once. She looked straight down the lens, and then past it, at Solar coming over to sit on the next planter, and lifted her chin, and smiled, the real one, and Minji held very still and got it." }
+      ] }
+    ] },
+    { place: 'Iwatodai Dorm · Front Steps', time: 'Evening', bg: 'iwatodaidorm-front-night', soft: true },
+    { n: "She walked home at dusk. Somebody had added to the whiteboard while she was out. On the old half, under Hanni's rota, under Mitsuru's initials, in a corner, in Junpei's marker, somebody had started a list with no title. Hagakure: 4 bowls (J). Ken: +4cm. Yuka-tan, on camera, smiling, CONFIRMED." },
+    { n: "Under it, in Minji's small leaning capitals, someone had written *still counting.* And under that, in a careful upright hand that counted everything, three words in Korean that meant *four bottles, untouched*, and nobody had wiped it off." }
   ] }
 );

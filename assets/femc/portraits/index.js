@@ -2195,12 +2195,14 @@ window.FEMC_PORTRAITS = {
   "surprised"
  ],
  "akihiko-equinox": [
+  "blushing",
   "competitive",
   "earnest",
   "flustered",
   "happy",
   "neutral",
   "sad",
+  "sad-2",
   "serious",
   "surprised"
  ],

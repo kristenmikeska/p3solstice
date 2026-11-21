@@ -757,6 +757,179 @@ window.FEMC_GAME_PROLOGUE = {
     { n: "Her room. Her bed. Her name, all three of them, sitting in her head where they belonged, like keys on a hook by a door." },
     { n: "She lay there for a minute and listened to the house being too full, and found she was smiling at the ceiling, and let herself." },
     { n: "Then she thought about a word, pressed into paper, warm under her fingers, written over and over in a hand she didn't know. She sat up. She turned the lamp off." },
-    { n: "Downstairs, someone shouted that breakfast was ready, and someone else shouted that it was not, and she went down."  }
+    { n: "Downstairs, someone shouted that breakfast was ready, and someone else shouted that it was not, and she went down."  },
+
+    // Nov 20 2026 (Kat, after playing the opening: "it felt like everyone just kind of didn't even react to seeing each other"):
+    // 4/7, the day after. The reunions between them, not only with Solar: Koromaru's rounds, Ken and Hyein, a mingle of five
+    // rooms (pick 3), then a third-person cutaway to Shinjiro's first visitors (Hanni, Hyein). Works on every eqx-from-* route:
+    // to S.E.E.S. the searchers left a month ago; on the true route S.E.E.S. only got that month back last night.
+    { place: 'Iwatodai Dorm · Lounge', time: 'Daytime', bg: 'iwatodaidorm-livingroom', music: 'joy' },
+    { n: "The seventh of April was a Wednesday, the last day of the spring break, and nobody went anywhere." },
+    { n: "The guesthouse lot had slept where they fell. Jihoon was still in the armchair, upside down now, his feet over the back of it and a cushion on his face. Minji had made it as far as the stairs and no further. Jaehyun had slept sitting up by the door in his coat, the way men sleep in airports, and woken at seven and refused to admit he'd slept at all. Mitsuru had phoned the guesthouse at eight and told the night manager, in a voice that left no room for a reply, that his guests had been unavoidably detained." },
+    { n: "Breakfast was at eleven and it was rice, eggs, whatever Fuuka could find, and Hanni's toast, which came in shifts. Nobody sat down for it properly. They ate it standing and leaning and on the floor, the way you eat at a wedding the morning after, and every few minutes somebody would stop chewing and look at somebody else across the room as if they'd only just seen them." },
+    { n: "That was what it was, Solar thought, watching it from the end of the couch with a plate on her knees. Last night had been about her. They'd all looked at her, and only at her, the whole walk home and all the hours in the lounge, the way you look at the one lit window in a dark street. Now it was daylight and she was eating an egg, and they were starting, one by one, to look at each other." },
+    { n: "Koromaru had started first. Koromaru had been doing his rounds since six." },
+    { n: "He'd done the whole house. Person to person, room to room, the way he'd once walked the dorm's halls at night checking doors, and he took it as seriously as anything he'd ever done. He'd put his nose in Hanni's palm and then in Hyein's and stood between their knees with his eyes half shut, which was the welcome he gave people he'd decided were his. He'd climbed into Yunjin's lap on the floor, which he was far too big for and knew it, and lain across her like a rug until she said *okay, okay, babe, I missed you too,* into his ear, and meant it, and didn't care who heard. He'd smelled Jaehyun from the shoes up, very thoroughly, the whole length of the coat, and then sat on his foot, and Jaehyun had looked down at him and accepted it with the grave face of a man signing a merger." },
+    { n: "He'd given Jihoon his left paw when Jihoon asked for the right. He'd sneezed directly into Minji's lens. In the hall he'd stopped in front of Jungwon and dropped his front end into a bow, tail up, and Jungwon had looked at him for a long moment and then bowed back, from the waist, properly, and Koromaru had seemed to find that completely correct." },
+    { n: "And Haechan, who'd come down last and sat on the bottom stair with a mug and his taped hands, Koromaru had looked at for a while from across the hall. Then he'd come over and lain down across Haechan's feet, the whole length of him, facing the front door. The way he'd lain at the door last night, before anyone knew. Guarding the one who'd gone down to get her." },
+    { s: 'haechan', f: 'neutral', t: "...I can't get up now. You know that, right? I live here now. On this stair." },
+    { n: "Koromaru's tail went once against the floorboards. He didn't move." },
+    { n: "On the rug by the television Ken was sitting with something red in his lap, folded small, and Hyein had seen it from across the room and stopped with a piece of toast halfway to her mouth." },
+    { s: 'hyein', f: 'surprised', t: "Ken. Ken, is that— is that the *scarf*?" },
+    { s: 'ken', f: 'flustered', t: "...It's Koromaru's. It's his property. I'm only holding it." },
+    { ifFlag: 'eqx-from-true', then: [
+      { s: 'ken', f: 'sad', t: "I found it in my drawer in March. I didn't know why I had a dog's scarf. It didn't fit anything I remembered. I almost gave it away. I didn't, though. I kept moving it to the top of the drawer and I didn't know why." },
+      { n: "He said it very evenly, the way he'd said everything at the courtyard, standing straight. Hyein put her toast down on somebody's plate, anybody's, and came and sat on the rug in front of him with her knees touching his, and didn't say anything at all for a second, which from Hyein was a whole speech." }
+    ], else: [
+      { s: 'ken', f: 'neutral', t: "He hasn't worn it since you went. He wouldn't let me put it on him. Not once in a month. I think he was waiting." },
+      { n: "Hyein put her toast down on somebody's plate, anybody's, and came and sat on the rug in front of him with her knees touching his." }
+    ] },
+    { s: 'hyein', f: 'happy', t: "Trial basis. That's what you said. A red one, on a trial basis. And then you wrote me a note. *Dear Hyein-san. After careful consideration the scarf is satisfactory.*" },
+    { s: 'ken', f: 'flustered', t: "You don't have to say it out *loud*." },
+    { s: 'hyein', f: 'happy', t: "I'm going to say it at your wedding." },
+    { n: "Koromaru had got up off Haechan's feet. He came across the lounge at a walk, sat down square in front of the two of them, and held his chin up. Ken looked at him. Hyein looked at Ken. Then Ken unfolded the scarf, very carefully, and tied it, and Hyein fixed the knot without asking, and Koromaru went back to Haechan's feet wearing it like a medal and lay down again, and the whole room, for some reason, had gone a little quiet watching." },
+    { n: "The house was too full. In every room of it, somebody was finding out that somebody else was real." },
+    { mingle: { pick: 3, min: 2 }, choose: [
+      { t: "(The kitchen. Hanni and Hyein have Akihiko cornered.)", then: [
+        { place: 'Iwatodai Dorm · Kitchen', time: 'Daytime', bg: 'iwatodaidorm-kitchen', soft: true },
+        { n: "Akihiko was against the counter by the rice cooker with a plate in his hand, and Hanni was in front of him with a spatula, and Hyein was on the counter beside him with her knees up, which meant he couldn't leave in either direction without going through one of them. He looked like a man who'd been in worse corners and wasn't sure, today, that this wasn't one." },
+        { s: 'hanni', f: 'serious', t: "There's chicken in that. I put chicken in it on purpose. You only eat at parties if there's chicken. I wrote it down last year." },
+        { s: 'akihiko', f: 'surprised', t: "...You wrote that down?" },
+        { s: 'hanni', f: 'neutral', t: "I write everybody down. Eat it." },
+        { n: "He ate it. Hanni watched every bite go in with her arms folded, satisfied, the way you watch a plant you've been told wouldn't take." },
+        { s: 'hyein', f: 'neutral', t: "How long's it been? For you. Since we went." },
+        { s: 'akihiko', f: 'neutral', t: "A month. Thirty-one days." },
+        { s: 'hyein', f: 'sad', t: "...Huh. Okay. I don't know what it's been for us. It's been, like. A lot of snow. I don't know how many days snow is." },
+        { n: "Nobody said anything to that. There wasn't a clock for it. Akihiko looked at her over his plate, and then, slowly, as if he'd been carrying it around all month and had only now found the right pocket, he said," },
+        { s: 'akihiko', f: 'serious', t: "You said hypothetical." },
+        { s: 'hyein', f: 'surprised', t: "Oh my god." },
+        { s: 'akihiko', f: 'serious', t: "The jacket. In September. You measured me, and you said it was hypothetical, and then you went home. I've been thinking about that jacket for a month." },
+        { s: 'hyein', f: 'flustered', t: "You paid me in *protein bars*." },
+        { s: 'akihiko', f: 'neutral', t: "They're currency here." },
+        { s: 'hanni', f: 'happy', t: "They are not currency anywhere." },
+        { ifFlag: 'eqx-from-true', then: [
+          { n: "He laughed, short, and then the laugh went out of his face as fast as it had come, and he put the plate down." },
+          { s: 'akihiko', f: 'sad', t: "...I didn't remember you. Either of you. Until last night. I had a tape measure in my jacket pocket all through March and I couldn't think why I'd own one." }
+        ], else: [
+          { n: "He laughed, short, and then the laugh went out of his face as fast as it had come, and he put the plate down." },
+          { s: 'akihiko', f: 'sad', t: "...I ran past your window last night. At twenty past twelve. The light was off. I thought you were both still gone. I didn't stop." }
+        ] },
+        { s: 'hanni', f: 'neutral', t: "You were going to get her. You don't stop for windows when you're going to get her. That's the right answer, senpai." },
+        { s: 'hanni', f: 'serious', t: "...Also, you let me win that race. In the park. I know you did. I've known for a month. Or a lot of snow. I want it back." },
+        { s: 'akihiko', f: 'neutral', t: "I didn't let you win." },
+        { s: 'hanni', f: 'serious', t: "Rematch. Tomorrow. Six. Don't let me win." },
+        { n: "He looked at her, and at Hyein on the counter swinging her feet, and something in his shoulders let go that had been holding since midnight on Tuesday. He picked the plate back up. He said six was late for him, but fine." }
+      ] },
+      { t: "(The stairs. Mitsuru has found Yunjin with an envelope.)", then: [
+        { place: 'Iwatodai Dorm · Stairs', time: 'Daytime', bg: 'iwatodaidorm-hallway', soft: true },
+        { n: "Yunjin was halfway up the stairs, sitting, with her elbows on her knees, and Mitsuru was standing two steps below her holding out a plain white envelope, and neither of them was saying anything, which with those two could go on for a while." },
+        { s: 'yunjin', f: 'neutral', t: "...Is that what I think it is?" },
+        { s: 'mitsuru', f: 'neutral', t: "It's for necessities." },
+        { s: 'yunjin', f: 'flustered', t: "That's what you said last time. Last time I bought shoes." },
+        { s: 'mitsuru', f: 'neutral', t: "I remember. They were very good shoes. You walked a great deal in them." },
+        { n: "Yunjin took the envelope. She didn't open it. She turned it over in her hands, and Solar, at the bottom of the stairs, watched her face do a thing it almost never did in front of anybody, which was go soft and stay there." },
+        { s: 'yunjin', f: 'sad', t: "Nobody does it like you. You know that? Nobody's ever just *handed* me something and not made it a thing. Not once. Not at home. You're the classiest person I've ever met and you do it in a bathrobe." },
+        { s: 'mitsuru', f: 'flustered', t: "...I'm dressed now." },
+        { s: 'yunjin', f: 'happy', t: "In my heart you're in the bathrobe." },
+        { n: "Mitsuru didn't laugh. She didn't move, either. She stood on the step below with her hands folded and looked at Yunjin for a long time, carefully, the way she'd looked at Solar in the courtyard, top to bottom, and Solar understood she was doing the count again, one person at a time." },
+        { s: 'mitsuru', f: 'serious', t: "You woke by the river." },
+        { s: 'yunjin', f: 'neutral', t: "...Yeah." },
+        { s: 'mitsuru', f: 'serious', t: "Tell me what you saw. All of it. I'd rather hear it from you than read it in Yamagishi's logs." },
+        { n: "Yunjin looked down the stairs at Solar. Then she looked back at Mitsuru, and lowered her voice to the gravel at the bottom of the bucket, and told her: the river lying flat and red as glass, not a ripple, and out in the middle, under the skin of it, something turning over once, slowly, like a sleeper in a bed." },
+        { n: "Mitsuru listened to the whole of it without interrupting. Then she took a small notebook out of her jacket and wrote it down, and underlined something, and put the notebook away." },
+        { s: 'mitsuru', f: 'neutral', t: "Thank you. Don't walk by the river alone. Not at night, and not, for now, in the day." },
+        { s: 'yunjin', f: 'neutral', t: "I wasn't going to." },
+        { s: 'yunjin', f: 'serious', t: "...I was totally going to. Fine. Fine. Shoes, then. I'll go to the mall. The mall doesn't have a river." }
+      ] },
+      { t: "(Yukari's door is open. Cherry is asleep on her floor.)", then: [
+        { place: 'Iwatodai Dorm · Hallway', time: 'Daytime', bg: 'iwatodaidorm-hallway', soft: true },
+        { n: "Yukari's door was standing open and Yukari was standing in it in her pajama bottoms and a hoodie, with her arms folded, looking down at her own floor with an expression of great patience that was very close to breaking." },
+        { n: "Cherry was asleep on it. On a spare futon she must have dragged out of the hall cupboard herself at some point after three, between the desk and the bed, wrapped in Yukari's good blanket with only the top of her head showing, one foot sticking out, a sock on it that didn't match the one by Solar's door." },
+        { s: 'yukari', f: 'neutral', t: "She knocked at four. She said your floor was taken. Your floor was not taken. I checked." },
+        { s: 'solar', f: 'neutral', t: "And you let her in." },
+        { s: 'yukari', f: 'flustered', t: "It was four in the morning, Solar, what was I going to do, have a *conversation*?" },
+        { n: "The blanket spoke. It didn't move, it just spoke, from underneath, clear and unbothered." },
+        { s: 'cherry', f: 'neutral', t: "Her floor's better. It's got a rug. Yours has a dog." },
+        { s: 'yukari', f: 'serious', t: "You're awake." },
+        { s: 'cherry', f: 'neutral', t: "I've been awake since you started standing there. You stand loud." },
+        { n: "The blanket came down an inch. Cherry looked up at both of them from the floor with her hair everywhere and her eyeliner from a party in another world smudged halfway to her ear, and Yukari reached into the pocket of her hoodie and held something out, without a word. A highlighter. Yellow. The cap chewed flat." },
+        { s: 'yukari', f: 'neutral', t: "This was in my pencil case. You put it in your mouth like a cigarette. In December. During finals." },
+        { ifFlag: 'eqx-from-true', then: [
+          { s: 'yukari', f: 'sad', t: "I found it in March and I didn't know whose teeth those were. I nearly threw it out. I kept putting it back." }
+        ], else: [
+          { s: 'yukari', f: 'sad', t: "I kept it. I don't know why I kept it. It's disgusting. I kept it in my pencil case for a month like a— like a *relic*." }
+        ] },
+        { n: "Cherry looked at the highlighter for a long moment. Then she reached up out of the blanket and took it, and put it in her mouth, sideways, like a cigarette, and lay back down." },
+        { s: 'cherry', f: 'happy', t: "Thanks, Yukari." },
+        { n: "It was the first time Solar had ever heard her use Yukari's name without anything after it. Yukari heard it too. She stood in her own doorway a moment longer, and then she went and sat down on her own bed above the futon, and pulled her knees up, and didn't tell Cherry to get out, and didn't, Solar was fairly sure, mean to for the rest of the week." }
+      ] },
+      { t: "(The hall. Aigis has come down in a cream sweater.)", then: [
+        { place: 'Iwatodai Dorm · Hallway', time: 'Daytime', bg: 'iwatodaidorm-hallway', soft: true },
+        { n: "Aigis came down the stairs in a cream sweater three sizes too big, the cuffs over her hands, and Hyein, coming the other way with a stack of plates, saw it and stopped so suddenly that the top plate slid, and Solar caught it." },
+        { s: 'hyein', f: 'surprised', t: "...That's the sweater." },
+        { s: 'aigis', f: 'neutral', t: "Yes." },
+        { s: 'hyein', f: 'sad', t: "That's *my* sweater. I mean it's your sweater. I mean I *fixed* it. From the lost property. You're wearing it." },
+        { s: 'aigis', f: 'neutral', t: "I have worn it every day since the seventh of March. It provides no tactical advantage. I have worn it anyway." },
+        { ifFlag: 'eqx-from-true', then: [
+          { s: 'aigis', f: 'serious', t: "I did not know why. There is a label inside it, on the left, in a hand I could not identify. I asked Mitsuru-san to run the handwriting. She could not match it either. I put it on every morning regardless and I did not know who I was wearing it for." },
+          { s: 'aigis', f: 'neutral', t: "At twelve forty last night, in the courtyard, I identified it." }
+        ], else: [
+          { s: 'aigis', f: 'serious', t: "There is a label inside it. On the left. You put it there because I asked you to. I find I check that it is still there. Several times a day. I do not have a reason that would satisfy Mitsuru-san." }
+        ] },
+        { n: "Hyein put the plates down on the stairs, all of them, and stood there with her hands empty. She looked at the sweater, at the seam she'd taken in at the shoulder, at the cuffs she'd turned twice, the way you'd look at your own handwriting on a letter somebody had kept." },
+        { s: 'hyein', f: 'neutral', t: "Can I— can I check the label?" },
+        { n: "Aigis turned the left side of the sweater out, over her heart, without a word, and held it there. Hyein looked. It was still there, small and neat, still in her stitches. She pressed it flat with one fingertip, once, and let go." },
+        { s: 'hyein', f: 'happy', t: "...Holding up really well." },
+        { s: 'aigis', f: 'happy', t: "I have been careful with it." }
+      ] },
+      { t: "(The dining table. Fuuka is drawing Jaehyun a map.)", then: [
+        { place: 'Iwatodai Dorm · Dining Room', time: 'Daytime', bg: 'iwatodaidorm-diningroom', soft: true },
+        { n: "Jaehyun had taken the corner of the dining table, the same corner he'd taken last autumn, and Fuuka was sitting beside him with a pencil and the back of an envelope, and there was a drawing on it that wasn't going well." },
+        { n: "Last year she'd drawn him the first floor of the tower, so he could look at it like a coach the night before a match and understand where his sister went every night. She'd been proud of that map. It had had corridors on it." },
+        { s: 'fuuka', f: 'sad', t: "I'm sorry. I can't. I keep trying to draw it and there isn't anything to draw. It isn't floors. It's just... down." },
+        { n: "On the envelope there was a circle, for the stone lip of the well. Under it there was a line, going down. Under that, nothing. She'd tried twice to put something at the bottom and rubbed it out both times, and the paper had gone gray and soft there, worn through almost, like a place someone keeps touching." },
+        { s: 'jaehyun', f: 'neutral', t: "Then draw me that." },
+        { s: 'fuuka', f: 'surprised', t: "...That's not a map." },
+        { s: 'jaehyun', f: 'neutral', t: "It's an honest one. I'd rather have an honest one." },
+        { n: "He took the envelope and folded it once and put it in the inside pocket of his coat, with his passport, and Fuuka watched him do it with her pencil still in her hand." },
+        { s: 'fuuka', f: 'neutral', t: "You kept the first one too. Didn't you. The tower." },
+        { s: 'jaehyun', f: 'neutral', t: "It was in this pocket when I woke up on the platform." },
+        { n: "He said it plainly. Fuuka looked at the pocket, and at him, and then, slowly, without any fuss about it, her eyes filled, and she laughed at herself at the same time, and wiped them with the back of her wrist." },
+        { s: 'fuuka', f: 'happy', t: "I'll do a better one. When I can hear it properly. I promise. With corridors." }
+      ] },
+      { t: "(Sit down. Let the house be loud.)", leave: true, then: [
+        { n: "She sat down on the end of the couch with her cold egg and didn't go looking for anyone. She let them come and go past her, through the lounge and up and down the stairs, and listened to the house being too full, and let it be." }
+      ] }
+    ] },
+
+    { place: 'Tatsumi Memorial Hospital · Ward', time: 'Evening', bg: 'hospital-room', music: 'tender' },
+    { away: true },
+    // CG: eqx-coat-hem — a hospital ward at dusk: Hyein sitting on the edge of a visitor's chair sewing up the hem of a long dark coat across her knees, Shinjiro in the bed in a gray hospital shirt pretending not to watch, Hanni pouring tea from a thermos into a paper cup on the tray table.
+    { n: "At five o'clock, two girls in borrowed sweaters and somebody else's shoes walked into the ward at Tatsumi Memorial with a thermos, and the nurse at the desk took one look at them and decided not to ask." },
+    { n: "Shinjiro Aragaki had met Hanni Pham exactly twice, a year ago, before October, and Hyein once more than that, and he looked up from the bed by the window and knew both of them at once, and his face did nothing, which was a great deal." },
+    { s: 'shinjiro', f: 'neutral', t: "...The tea one. And the needle one." },
+    { s: 'hanni', f: 'happy', t: "Hi. Yes. I'm the tea one." },
+    { s: 'hyein', f: 'neutral', t: "Where's your coat?" },
+    { n: "He looked at her. She looked back. He pointed, with his left hand, at the narrow locker by the bed, and Hyein went and opened it and took out the long dark coat he'd been brought in wearing in October, and turned the hem up in her hands, and made a small sound, professional and wounded." },
+    { s: 'hyein', f: 'sad', t: "It's gone again. Right where I did it. It's gone *exactly* where I did it." },
+    { s: 'shinjiro', f: 'neutral', t: "Got dragged on a stretcher. Wasn't up to me." },
+    { s: 'hyein', f: 'neutral', t: "Okay. Okay. Sit still. You're not going anywhere anyway." },
+    { n: "She sat down in the visitor's chair with the coat across her knees and pulled a thread out of the cuff of her own sleeve and started, and didn't ask a single question, and Shinjiro watched her hands for a long moment and then looked at the window instead, which was as close as he came to saying thank you." },
+    { n: "Hanni poured the tea. Barley, too strong. She'd made tea every evening last autumn, after the bridge, in the dorm kitchen, for a boy she'd met twice, and nobody had drunk it, and she'd made it anyway, and she didn't tell him that. She put the cup on his tray table on the left side, where his good hand was, without being told, and he noticed, and she saw him notice." },
+    { s: 'shinjiro', f: 'neutral', t: "...She come home okay? Last night." },
+    { s: 'hanni', f: 'serious', t: "She's on the couch with a dog on her feet. She ate two eggs. Hyein counted." },
+    { s: 'hyein', f: 'neutral', t: "Two and a half. Somebody gave her a half." },
+    { n: "Something in his jaw let go. He picked the cup up with his left hand and drank it, too strong and all, and put it down, and didn't make a face." },
+    { s: 'shinjiro', f: 'neutral', t: "...Red, last night. You see it?" },
+    { s: 'hanni', f: 'serious', t: "We were in it. On the steps. Everybody's a coffin and they're all facing the same way." },
+    { s: 'shinjiro', f: 'neutral', t: "Yeah. Toward the water." },
+    { n: "Nobody said anything for a while. Hyein's needle went in and out. Outside the window the sun was going down over the bay, ordinary and orange, and all three of them watched it go the way you'd watch a dog that had once bitten you go past on the other side of the street." },
+    { s: 'hanni', f: 'neutral', t: "I'm making a rota. For midnight. Nobody alone." },
+    { s: 'shinjiro', f: 'neutral', t: "I'm in a hospital." },
+    { s: 'hanni', f: 'serious', t: "You're on it anyway. I'll phone you. You'll pick up." },
+    { n: "He looked at her like she'd said something in a language he hadn't heard since he was small. Then he looked back at the window." },
+    { s: 'shinjiro', f: 'neutral', t: "...Tch. Fine." },
+    { n: "Hyein bit the thread off and shook the coat out and held it up to the light, and the hem fell straight." },
+    { away: false }
   ]
 };
