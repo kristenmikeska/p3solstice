@@ -1,7 +1,24 @@
 /* Persona 3: Equinox · Yang Jungwon · V The Hierophant. Link data (femc-equinox-game.html). Format: link fields in
    assets/femc/game/core.js ("Links" header), scene lines in assets/femc/game/scene.js.
    Written: ranks 1–8 (rank 1 from 4/13, rank 2 from 4/30 so it always follows Mr. Tanabe, both the student council room
-   after school). Ranks 9–15 still to write.
+   after school). Ranks 9–15 written Nov 20 (round 5; all 15 now written).
+   Ranks 9–15 (round 5): 9 '9: the box under the bed' 1/11 (the two lists filed in one folder labelled YANG JUNGWON;
+   eqx-jw-third-list option; Mr. Ueda and Kanda-san at the dark Oka gate at six, his thermos; reads eqx-jw-ueda-called).
+   10 '10: lost property' 1/25 (he found Mr. Ueda dead, sitting, in an unreached row on 1/20; writes him into the
+   guesthouse lost-property ledger; reads eqx-kept-jihoon / eqx-reached-jihoon, dead.cherry, eqx-jw-key-*; he lets Solar
+   read the black diary → eqx-jw-diary-read). 11 '11: something kept' 2/1 (Mrs. Kim's crossword: "near" 14 down, "promise"
+   = something kept; she gives him the pen, says he was right; "near" is his word for both tables). 12 '12: two eyes' 2/8
+   (Taejoon's baduk: one eye dies, two eyes live; not one word about any table; his hand on Jungwon's head; romance: last
+   train missed, Taejoon "Eat."). 13 '13: one boy' 2/21 (after the rope: his Room 4 door fell past him; the April dent
+   going shallow (eqx-jw-page-*); his name twice, once in each hand, under the 1; optional Solar's name → eqx-jw-her-name;
+   asks.jungwon yes = his grey strand). 14 '14: near' 2/24 (guesthouse roof: the Saturday list he'll carry and never read
+   = HOAX ending's unread list; "near" per ifChoice red = strangers ending's "Near"; ifRomance jihoon / haechan lines).
+   15 '15: any other business' 3/2 (last council meeting; the black diary closed; a new gray notebook with only her name at
+   the top = the true ending's list "with her name at the top"; Stay's "Here" list is left to endings.js).
+   Romance beats read eqx-jw-chosen (spice, cut away). CG comments: eqx-jw-two-names, eqx-jw-third-book. New flags:
+   eqx-jw-diary-read, eqx-jw-her-name (nothing outside reads them). Invented (round 5): Mr. Ueda's 1/20 death (no reachable
+   row) and his first name looked up at the security office; the guesthouse lost-property ledger since 1974; Taejoon's
+   baduk board; Mrs. Kim's Tuesday/Thursday crosswords with Jungwon; Room 4's sign moved into the gray book.
    Ranks 7–8 (Nov 16, round 3): rank 7 '7: one' from 10/27, council room, then the dorm steps / dining room / Solar's room
    (Mr. Kim lives at the dorm since 10/26). Reads dead.shinjiro, dead.aigis, asks.jungwon (ifChoice), eqx-culture-stage,
    eqx-seams (+ ifBefore 12/1), the kiss flags (ifCount). Sets eqx-jw-page-torn | -three | -held (a numeral 1 pressed into
@@ -1195,6 +1212,421 @@
           { from: 'jungwon', t: "I've written it down. Friend. In the good book. Underlined once. Not twice. Twice would be a lot." },
           { from: 'jungwon', t: "Tomorrow at four. Your mother wants oranges. I'm buying the expensive ones. Don't argue, it's my job now." }
         ], contact: 'jungwon' }
+      ] }
+    ] },
+    // ── Ranks 9–15 (Nov 20, round 5). 9–10 in January (10 after The Kept), 11–12 before the rope, 13–15 after it. ──
+    { after: '1/11', title: '9: the box under the bed', place: 'Gekkoukan High · Student Council Room', time: 'After School', music: 'tender', scene: [
+      { bg: 'gekkoukan-student-council' },
+      { n: "Third term began on a Saturday morning with frost on the gym roof and half the school coughing, and by Tuesday the council room had its heater back, an old kerosene one the new president had found in a storeroom, that ticked and smelled of petrol and made the windows run; and Jungwon was at the long table with a cardboard box in front of him." },
+      { n: "She knew the box. She'd never seen it, but she knew it. He'd told her in October where the lists had gone: off the floor of Room 4, into a box, under the bed. It was a fruit box from the market by the station, *Ehime mikan* on the side in orange letters, and he'd taped the lid down and then, evidently, untaped it again, because the tape was lying beside it in a neat curl." },
+      { s: 'jungwon', f: 'neutral', t: "Good afternoon. Shut the door, please. Not because it's cold. Because I'd rather nobody saw me do this." },
+      { n: "He took the lid off. Paper. Hundreds of sheets of it, every size, the backs of council agendas, guesthouse notepaper, squared exam pads, a paper napkin from Hagakure. All of it in his hand. Lists." },
+      { s: 'jungwon', f: 'neutral', t: "There are two. There were always two. I sorted them in October. This pile—" },
+      { n: "He laid his hand flat on the left one." },
+      { s: 'jungwon', f: 'neutral', t: "—is what a boyfriend at Hanlim does. Walks her to the gate. Remembers her mother's oranges. Doesn't hold her hand in the corridor because the vice president has a reputation. Doesn't mind. Says he doesn't mind. Eighty-one items." },
+      { n: "His hand went to the right one." },
+      { s: 'jungwon', f: 'neutral', t: "And this is the other house. What you are, at that table, when it's been decided at a table. When to bow and how low. Which door to use. What you don't say on the stairs. What you never, ever say on a roof. A hundred and four items. Some of them are in my mother's handwriting. I copied them out so I'd stop hearing her say them." },
+      { ifFlag: 'eqx-jw-third-list', then: [
+        { n: "And under both, at the bottom of the box, a single folded sheet on its own. She knew that one too. The third list. The one he'd started in August on the roof, at her suggestion, and that he'd never once let her read." }
+      ] },
+      { s: 'jungwon', f: 'serious', t: "It's been asking me all year to be one boy. You know that. You've heard it in the walls. *Choose. One address. One line.* And it's right that I can't go on being two lists. I'm so tired. I'd like to be tired of something else." },
+      { s: 'jungwon', f: 'serious', t: "So I brought them in. I thought: there's a heater. There's a match in the president's drawer for the candles at the culture festival. I could put one of them in the heater today and walk out of here one boy." },
+      { n: "He didn't reach for the match. He sat with his hands flat on the two piles, one on each, the way he'd held the diary shut in April." },
+      { s: 'jungwon', f: 'neutral', t: "I've been sitting here since four. I can't work out which one." },
+      { choose: [
+        { t: "Why does it have to be one?", notes: 3, then: [
+          { s: 'jungwon', f: 'neutral', t: "...Because it's been asking. Because it's been asking nicely for nine months and when something asks nicely for that long you start to think it must be reasonable." },
+          { s: 'jungwon', f: 'surprised', t: "Oh. Oh, that's— that's exactly how it works, isn't it. That's the whole trick. I sat here for an hour and nearly did its homework for it." }
+        ] },
+        { t: "(Say nothing. It's his box.)", notes: 3, then: [
+          { n: "She didn't say anything. She sat down across the table from him and folded her hands on it and waited, the way he waited for a motion to be seconded, and the heater ticked, and the windows ran." },
+          { n: "After a long time he laughed. Not happily. At the box." },
+          { s: 'jungwon', f: 'neutral', t: "You're doing the thing. The not deciding for me. You learned it from me. I'd like it back, please. It's very annoying from this side." }
+        ] },
+        { ifFlag: 'eqx-jw-third-list', t: "What's on the third one?", notes: 3, then: [
+          { n: "He went red to the ears. He didn't take it out. He put one finger on it, through the gap between the piles, as if to keep it where it was." },
+          { s: 'jungwon', f: 'flustered', t: "Things I'd like. Not things I'm meant to do. Things I'd like, if anybody asked. Nobody did, so I asked myself, on a roof, in August. It's got nine items. One of them is *learn to swim properly*. One of them is you. I'm not going to tell you which number." }
+        ] }
+      ] },
+      { n: "He took a clear plastic folder out of the president's drawer. The kind the council kept budgets in. He put the left pile in it, squared. Then the right pile, on top, squared. Then, if it was there, the single folded sheet, last, on top of both. Then he closed the folder and took the president's label maker, which he had never once been allowed to use, and typed something, and peeled it, and pressed it down on the front with his thumb." },
+      { n: "*YANG JUNGWON.*" },
+      { s: 'jungwon', f: 'neutral', t: "One name. Both lists. I'm not burning either. I'm not choosing. It can ask all it likes. This is the filing system now." },
+      { s: 'jungwon', f: 'happy', t: "...That was the most frightening five minutes of my year and I've been down a well." },
+      { place: 'Iwatodai · River Street', time: 'Evening', bg: 'eqx-oka-gate-night-winter', music: 'eerie', soft: true },
+      { n: "He walked her home the river way. He'd started doing it again in January, since the house went dark, and she knew why, and he knew she knew, and they didn't talk about it till they got there." },
+      { n: "There were two old men at Mrs. Oka's gate at six o'clock. One in a good dark overcoat with a scarf his wife must have knitted forty years ago, standing very straight. And beside him, in his gray security jacket with the Kirijo patch on the shoulder, on his little folding stool, Mr. Ueda, with his hands on his knees, smiling at the dark front door as if it were about to open." },
+      { n: "Jungwon had a thermos. She hadn't seen him bring it. He crouched by the stool and unscrewed the cup and poured, and put it in Mr. Ueda's hands, and closed the old man's fingers round it with his own, carefully, the way you'd wrap something to post." },
+      { s: 'jungwon', f: 'neutral', t: "It's cold, Ueda-san. Drink it while it's hot." },
+      { n: "*Oh, you're a good boy. You're a good boy. She'll be out in a minute. She's never late.* He drank it. He drank all of it, and gave the cup back, and patted Jungwon's hand. *You'll stay? One more. She always says, one more.*" },
+      { ifFlag: 'eqx-jw-ueda-called', then: [
+        { n: "He looked at Solar then, over Jungwon's shoulder, and something went over his face, slow, like a cloud's shadow over a field. *You called me. In the autumn. From the gate. I heard you.* He smiled at her. *I waved.*" }
+      ] },
+      { n: "Jungwon took the diary out of his coat and wrote the time. Under it, the same word as in November, in the smaller hand. *Breathing.* Then he capped the pen and stood, and bowed to both old men, and walked her on." },
+      { s: 'jungwon', f: 'sad', t: "Every night since the house went dark. Six o'clock. I bring tea. He drinks it. He asks me to stay. I say *not tonight, Ueda-san*. I've said it eleven times. It's the only thing I've ever said no to eleven times running." },
+      { s: 'jungwon', f: 'sad', t: "I don't know if it's doing anything. I think it might only be doing something for me." },
+      { ifFlag: 'eqx-jw-chosen', then: [
+        { place: 'Kirijo Guesthouse · Room 4', time: 'Night', bg: 'eqx-guesthouse-room-winter', music: 'romance', soft: true },
+        { n: "The sign was still on the door. He'd added a line under *(Not twice.)* in December, very small: *(Unless it's her.)* She knocked twice anyway, to see what he'd do, and heard him laugh on the other side before he opened it." },
+        { n: "The room was cold, the window open its crack, the heater off because he never remembered. He remembered tonight. He knelt and lit it while she watched from the bed with her coat still on, and then he stayed kneeling there on the floor in front of her, with the little blue flame catching behind him, and undid her boots. Both of them, the laces, slowly, the way he did everything, and set them side by side by the door, paired, toes out." },
+        { s: 'jungwon', f: 'flustered', t: "...That's from the left list. Item forty. Shoes by the door. I can't help it." },
+        { s: 'solar', f: 'happy', t: "Do the right list next." },
+        { s: 'jungwon', f: 'flustered', t: "There's nothing on the right list about this. There's nothing on *any* list about this. I'm entirely off the record." },
+        { n: "He was. He came up off the floor and she pulled him down by the front of his blazer and he forgot about the list, all of them, and the heater ticked, and the boots stood by the door in the dark exactly where he'd put them, waiting for the morning, the only things in the room that knew where they were supposed to be." }
+      ], else: [
+        { n: "At the dorm gate he stopped and bowed, the short precise one, and she went in, and from the lounge window she watched him stand under the lamp with his hands in his coat pockets, counting windows, until hers came on. Then he turned, and went back down the hill toward the river. Not toward the guesthouse. Toward the gate, and the stool, and the thermos he'd left there by mistake, or not by mistake." }
+      ] }
+    ] },
+
+    { after: '1/25', title: '10: lost property', place: 'Gekkoukan High · Student Council Room', time: 'After School', music: 'tender', scene: [
+      { bg: 'gekkoukan-student-council' },
+      { n: "He'd found Mr. Ueda himself." },
+      { n: "She knew that before she knew anything else about the twentieth, because Fuuka had told her on the stairs at the hospital in a whisper, as if it were the one thing about that night that might still break something. At dawn, when the light came up over the field and the rows went still and they all stopped running, Jungwon had walked back alone down a row nobody had chosen. He'd known which one. He'd watched the gate every night for a month. He'd known exactly where a man who sat on a folding stool would be sitting." },
+      { n: "Mr. Ueda had been sitting. That was the thing. Not standing, like the others. Sitting, in the dirt between the stalks, on nothing, with his knees bent the way they'd bent on his stool, his hands on his knees, his face turned up, pink, warm-looking, smiling. The stalks had come up through the gray security jacket in four places and gone on growing, heads bowed, over him, like people leaning down to hear something he was saying." },
+      { n: "Jungwon had knelt down in front of him in the dirt and poured the last of the thermos into the cup, which he'd brought, which he'd carried all night through the field in his coat for no reason he could have given, and put it in the old man's hands, and closed the fingers round it with his own. And then stayed there till Mitsuru came." },
+      { n: "There was nothing to bury. The field didn't give anything back. At the temple, on the twenty-second, there'd been a row of raked ground with nothing under it and small wooden markers with names, and his had said UEDA in Jungwon's handwriting, because nobody else had known his first name. Jungwon had gone to the security office to find out. They'd had to look it up." },
+      { n: "Now he was at the long table in the council room. Not writing. In front of him, a ledger, cloth-bound, gray, very old. *KIRIJO GUESTHOUSE · LOST PROPERTY.*" },
+      { ifFlag: 'eqx-kept-jihoon', then: [
+        { ifFlag: 'eqx-reached-jihoon', then: [
+          { s: 'jungwon', f: 'neutral', t: "Jihoon came out with his eyes all right. Somebody reached him in time. He's been very rude to everyone since. It's the most relieved I've ever been about anybody being rude." }
+        ], else: [
+          { s: 'jungwon', f: 'neutral', t: "I read this to Jihoon. For seven nights. While the bandages were on. He couldn't see, and he wouldn't let anybody hold his hand, and he wouldn't let anybody be kind to him, so I found the most boring book in Iwatodai and read it to him in my most boring voice." },
+          { s: 'jungwon', f: 'neutral', t: "*One umbrella, black, found in the lobby, unclaimed.* He smiled at that one. I don't know why. I read it to him again on the fourth night and he smiled again. I'd have read it to him a hundred times." }
+        ] }
+      ] },
+      { ifFlag: 'dead.cherry', then: [
+        { n: "There was a bruise along his jaw, going yellow now, and another on his forearm where a sleeve had ridden up. She knew where they were from. He'd got Jihoon round the chest from behind in the rows and dragged him off Cherry backward through the stalks, and Jihoon had fought him the whole way, with his elbows and his head and his torn hands, and Jungwon had held on and said nothing and not let go." },
+        { s: 'jungwon', f: 'sad', t: "He hasn't spoken to me since. I'd hold on again. I'd hold on every time. I'm not sorry, and I'd give a great deal to be." }
+      ] },
+      { s: 'jungwon', f: 'neutral', t: "I asked the guesthouse if I could have it. The ledger. Since 1974. Every umbrella anyone ever left in that lobby and never came back for." },
+      { s: 'jungwon', f: 'sad', t: "I'm going to put him in it. Ueda-san. It's not the right book. There isn't a right book. But it's a book where somebody writes down the things that got left behind and keeps them, in case. That's the closest I can find." },
+      { n: "He opened it at the last page with writing on. October 2009: *one glove, wool, gray, left hand*. He uncapped his pen. And under it, in the smaller hand, slowly, he wrote the date, and then a name, both names, the family name and the given one that he'd had to go to the security office to find out, and then, in the column headed *Description*:" },
+      { n: "*Gate. Sat on a stool. Drank the tea.*" },
+      { n: "And in the column headed *Claimed by*, after a long time, nothing. He left it blank. He capped the pen." },
+      { ifFlag: 'eqx-jw-key-his', then: [
+        { n: "There was a key on the table by the ledger. Brass, old, with a paper tag. Room 6. He'd offered it to Mr. Ueda in October and been refused, kindly, and kept it. He looked at it now and didn't pick it up." }
+      ] },
+      { ifFlag: 'eqx-jw-key-again', then: [
+        { n: "There was a key on the table by the ledger. Brass, old, with a paper tag. Room 6. He'd gone back every Sunday since October and held it out at the gate, and every Sunday Mr. Ueda had patted his hand and said *next week*. He'd held it out on the last Sunday too. He looked at it now and didn't pick it up." }
+      ] },
+      { s: 'jungwon', f: 'serious', t: "I'd like you to read something. Not the ledger. Mine." },
+      { n: "He took the black diary out of his blazer. He'd never let it out of arm's length; she'd seen him in two lives sleep with it under a pillow, go into a bath with it in a plastic bag. He put it on the table between them and took his hand off it and slid it across. Two fingers." },
+      { s: 'jungwon', f: 'neutral', t: "All of it. Since April. Both hands. I'd like one person to have read it, all the way through, so that if I go through a door in March and the year goes in the field with everything else, there's somebody who knows what was written. So it isn't only me remembering." },
+      { s: 'jungwon', f: 'neutral', t: "That's what the minutes are for. I told Aigis-san that in May. So nobody has to remember things on their own." },
+      { choose: [
+        { t: "(Read it. All of it. Here, now, while he sits with you.)", notes: 3, flag: 'eqx-jw-diary-read', then: [
+          { n: "She read it. All of it. It took until the heater ran out. Two scripts down every page, the rounder hand and the sharper one, the boy from Hanlim and the boy from the house on the hill, the same boy, saying different things about the same days, and some days only one of them had anything to say and some days both did and argued with each other in the margins." },
+          { n: "April, the thirteenth, the page with the dent. October, *breathing*. November, *Chosen*, or *Friend*, underlined once. Christmas. The twentieth of January, the field: two lines, one in each hand, and both of them said the same thing, which they had never once done before on any page. *I couldn't reach him.*" },
+          { n: "She closed it. He'd been watching her the whole time, from across the table, with his hands flat on the wood. He took it back without a word and put it inside his blazer. His ears had gone red. His eyes hadn't." },
+          { s: 'jungwon', f: 'neutral', t: "...Thank you. Now there's two of us." }
+        ] },
+        { t: "(Don't open it. Put your hand flat on the cover.)", notes: 3, then: [
+          { n: "She didn't open it. She put her hand flat on the cover, the way she'd held the April page shut in October, and left it there." },
+          { s: 'solar', f: 'neutral', t: "I don't need to read it to remember. I was there." },
+          { s: 'jungwon', f: 'surprised', t: "..." },
+          { s: 'jungwon', f: 'neutral', t: "...Yes. Yes, you were. Every page." },
+          { n: "He put his hand on top of hers on the cover. They stayed like that till the heater ran out." }
+        ] }
+      ] },
+      { s: 'jungwon', f: 'neutral', t: "I'm going to take the thermos back to the gate tonight. I know there's nobody there. I'm going to leave it on the post. Somebody'll take it, or nobody will. I'd like there to be one more night of it being there at six." },
+      { ifFlag: 'eqx-jw-chosen', then: [
+        { place: 'Kirijo Guesthouse · Room 4', time: 'Night', bg: 'eqx-guesthouse-room-winter', soft: true },
+        { n: "He was so tired he couldn't do his own buttons, which he'd never once admitted to in either life. She did them. She made him lie down. She lay down behind him with her arm over him and her face in the back of his neck, and he lay very still with his eyes open in the dark for a long time, and then turned over all at once and put his face against her collarbone and held on so hard she could feel his heartbeat in her own ribs, and said nothing, and she said nothing, and somewhere in the nothing he kissed her, and then didn't stop, slowly, as if every touch were a line in a book he wanted to be sure he'd remember, and the heater went out and neither of them got up to light it." },
+        { n: "She woke at five because he was writing. In the dark, on his knees, by the light of his phone. Not the black diary. The good book. One line. She didn't look. He didn't hide it." }
+      ], else: [
+        { n: "She went to the gate with him at six. There was nobody there. The stool was gone; somebody from the Group had collected it. He stood the thermos on the gate post, full, hot, with the cup screwed on, and bowed to the dark house, and walked her home." },
+        { n: "In the morning it was still there. In the afternoon it was gone. Neither of them ever found out who had taken it." }
+      ] }
+    ] },
+
+    { after: '2/1', title: '11: something kept', place: 'Iwatodai Dorm · Lounge', time: 'After School', music: 'dorm', scene: [
+      { bg: 'iwatodaidorm-livingroom-night-winter' },
+      { n: "Mrs. Kim had decided that Jungwon was to come to the dorm on Tuesdays and Thursdays at half past four to help with the crossword. Nobody had asked Jungwon. Nobody had asked anybody. She'd said it at dinner on a Sunday to the table at large, in the voice she used for parking wardens, and on Tuesday at four twenty-eight he'd come up the hill with a box of oranges, the expensive ones, and his shoes paired at the door." },
+      { n: "They were at it in the lounge when Solar came in. Mrs. Kim in her armchair by the window, bolt upright against her cushions, a newspaper folded to a square on her knee and her pen held like a scalpel. Jungwon on a dining chair pulled up beside her, very straight, hands on his knees. Mr. Kim on the floor by her feet, peeling an orange into one long unbroken spiral with enormous concentration and offering her the segments over his shoulder without looking, one at a time, like a man feeding a bird." },
+      { s: 'kim-mom', f: 'neutral', t: "Fourteen down. *Not quite there.* Four letters." },
+      { s: 'jungwon', f: 'neutral', t: "Near." },
+      { s: 'kim-mom', f: 'neutral', t: "Hm. Fits. I don't like it, but it fits." },
+      { n: "She wrote it in. Then she looked up at Solar in the doorway over her glasses, the long once-over." },
+      { s: 'kim-mom', f: 'neutral', t: "There you are. Sit. Not there. There. He's very good at this. It's the only thing he's good at. He's useless at everything else, he can't even peel an orange." },
+      { s: 'kim-dad', f: 'happy', t: "He peels them beautifully, yeobo." },
+      { s: 'kim-mom', f: 'neutral', t: "He peels them like a surgeon. Nobody wants an orange from a surgeon." },
+      { n: "Solar sat. For half an hour she watched the three of them do the crossword, which meant watching Mrs. Kim read clues out in a tone of accusation and Jungwon answer them in a tone of apology and Mr. Kim say *ooh* at every answer, and somewhere in it she realized she'd been holding her shoulders up round her ears since October and let them down." },
+      { s: 'kim-mom', f: 'neutral', t: "Twenty-two across. I've had this one since the hospital. *Something kept.* Seven letters. It's been driving me mad for three months. I've tried everything. It isn't *secrets*, that's seven but the second letter's wrong." },
+      { s: 'jungwon', f: 'neutral', t: "Memento?" },
+      { s: 'kim-mom', f: 'neutral', t: "Doesn't fit. The fourth letter's an M from *summer*." },
+      { n: "Jungwon looked at the grid for a long moment, over her shoulder, with his head on one side. Then his face did something small and private, and he went a little red." },
+      { s: 'jungwon', f: 'neutral', t: "...Promise." },
+      { n: "Mrs. Kim looked at the squares. Counted them, with the tip of the pen. P, R, O, M. She wrote it in, slowly, a letter at a time, pressing hard. Then she didn't say anything for so long that Mr. Kim stopped peeling." },
+      { s: 'kim-mom', f: 'neutral', t: "...Promise. Something kept." },
+      { n: "She looked at Jungwon over her glasses. Then at her daughter. Then at Jungwon again." },
+      { s: 'kim-mom', f: 'neutral', t: "You're the one who keeps things. My husband told me. A hundred and twelve stations. Every one." },
+      { s: 'jungwon', f: 'neutral', t: "He needed them kept, eommeoni." },
+      { s: 'kim-mom', f: 'neutral', t: "I know what he needed. I'm not asking you about him. I'm not asking you anything. I asked you something in November and you said no to me in my own— in whatever this is, and I've been thinking about it for two months." },
+      { s: 'kim-mom', f: 'serious', t: "You were right. I'll say that once. Don't make me say it again. My husband'll put it on a plaque." },
+      { s: 'kim-dad', f: 'happy', t: "I *will* put it on a plaque." },
+      { n: "She held the pen out. To Jungwon. Not to give him the crossword. To give him the pen. A cheap black ballpoint with the Kirijo crest on it from the hospital ward, chewed at the end." },
+      { s: 'kim-mom', f: 'neutral', t: "You finish it. I'm tired. Fourteen down's wrong, by the way. It isn't *near*. I don't care if it fits." },
+      { n: "She shut her eyes against the cushions. Mr. Kim gave her the last segment of orange without looking and she took it without looking. Jungwon sat holding the pen in both hands on his knees, and didn't finish the crossword, and didn't move, until she was asleep." },
+      { place: 'Gekkoukan High · Student Council Room', time: 'Evening', bg: 'gekkoukan-student-council', music: 'tender', soft: true },
+      { n: "He took her back to the council room after. It was empty and dark and the heater was cold. He didn't turn the light on. He stood at the window looking down at the courtyard, at the well, with the pen still in his hand." },
+      { s: 'jungwon', f: 'neutral', t: "At home, if I'm with her family, I sit in that chair. Beside her mother. Not beside you. Item twelve on the left list. You do the crossword with the mother. You don't touch the daughter at the table. You're allowed near." },
+      { s: 'jungwon', f: 'neutral', t: "It's on the other list too. The house on the hill. Different reasons. Same rule. Near. Never closer at the table. I've been near you at two tables in two lives for as long as I've known you, and I've never once minded, and I've never once said that out loud." },
+      { s: 'jungwon', f: 'neutral', t: "Your mother says it's the wrong word. I think it might be the only right one I've got." },
+      { choose: [
+        { t: "There's no table here.", notes: 3, then: [
+          { s: 'jungwon', f: 'neutral', t: "...No. There isn't. There's a heater that doesn't work and a well out of the window." },
+          { n: "He turned round. He put the pen down on the long table, parallel to the edge, where it lived." }
+        ] },
+        { t: "(Go and stand beside him at the window. Near.)", notes: 3, then: [
+          { n: "She went and stood beside him at the window. Not touching. Near. The width of a hand between their shoulders, the width you'd leave at a table where everybody was watching. He didn't look at her. She watched him not look at her, and felt the hand's width like the warmth off a stove." },
+          { s: 'jungwon', f: 'flustered', t: "...That's exactly it. That's exactly the distance. How did you— you've measured it." },
+          { s: 'solar', f: 'neutral', t: "I've been sitting in it for two lives." }
+        ] }
+      ] },
+      { ifFlag: 'eqx-jw-chosen', then: [
+        { n: "Then he closed it. The hand's width. All at once, the way he did things once he'd decided them, and turned her by the shoulders and kissed her against the cold window with the whole dark courtyard behind her and the well in it, and she felt him shaking, and laughed into his mouth, and he said *point of order* and she said *no*, and he locked the council room door without looking, one-handed, behind her, which was a thing she hadn't known he could do and which he was clearly very proud of." },
+        { n: "The heater stayed cold. Neither of them noticed for an hour. The president's chair took more than it had been built for and complained about it, and the label maker fell off the shelf, and somewhere in the middle of it he said her name in the house-on-the-hill voice, the one for stairs, and then in the Hanlim one, the one for corridors, and then stopped trying to choose, and so did she." }
+      ], else: [
+        { n: "They stood at the window till the lights in the courtyard came on. Near. Then he walked her home the long way, past the shrine, and at the gate he bowed, and then, which he'd never done, he held out his hand. Not to hold. To shake. She shook it. He held on exactly one second longer than a handshake, and let go, and went red, and went." }
+      ] }
+    ] },
+
+    { after: '2/8', title: '12: two eyes', place: 'Iwatodai Dorm · Lounge', time: 'After School', music: 'tender', scene: [
+      { bg: 'iwatodaidorm-livingroom-night-winter' },
+      { n: "Taejoon had brought a board." },
+      { n: "Nobody knew where from. A baduk board, a real one, thick, pale wood, the grid scored into it by hand and gone gray with a hundred years of fingers, and two lidded bowls, black and white, that clicked. It had appeared on the low table in the lounge on a Sunday and nobody had touched it, the way nobody touched the paper tiger on the shoe shelf. It was Taejoon's. It was his the way the seventh stair had been his." },
+      { n: "He was sitting at it on the floor, cross-legged, in the cardigan buttoned right, with the black stones. Across the board from him, kneeling very straight, with the white, was Jungwon." },
+      { n: "They weren't talking. They'd been playing, Hanni whispered to Solar in the doorway, for two hours. Since Jungwon came up the hill with oranges for Mrs. Kim and Taejoon looked at him once, from the floor, and lifted the lid off the white bowl and set it on the other side of the board, and that had been the whole conversation." },
+      { s: 'hanni', f: 'neutral', t: "It's terrifying. It's the most terrifying thing I've ever seen in this lounge. Hyein left. I've been here an hour. I can't leave. I need to know who wins." },
+      { n: "Solar sat down on the arm of the couch. Neither of them looked up." },
+      { n: "She'd watched Taejoon play in another life, on the low table in the house on the hill, with her when she was small, when he let her lose slowly enough to learn something; and in this one, at the bathhouse, with Mr. Goto. She'd never once seen him play with Jungwon. She'd never seen anyone sit at a board across from Taejoon and Jungwon at the same time and come out of it the same shape, and she found she was holding her breath, and that Jungwon was too." },
+      { n: "He was losing. Not badly. Carefully, the way he did everything, but losing: a group of his white stones on the left side of the board, a long one, a good one, was being closed in, black on every side, slow, patient, the way the tide comes in round a sandbar." },
+      { n: "Taejoon put a black stone down. Click. And sat back." },
+      { n: "Jungwon looked at the board for a long time. Then he did something with his white stones, one, then one more, in the middle of his own group, making a space inside it, a hollow, a single empty point with white all round it." },
+      { n: "Taejoon looked at it. Then, without a word, he reached out and put a black stone down inside the hollow. Into the one empty point. Click. And picked up, one by one, every white stone in the long group, and put them in the lid of his bowl, twenty-two of them, quietly, the way you'd clear plates." },
+      { n: "Jungwon sat looking at the empty place on the board where his group had been." },
+      { s: 'taesang-strangers', f: 'neutral', t: "One eye." },
+      { n: "Korean. Low. The first words he'd said in two hours. He touched the empty point with one finger." },
+      { s: 'taesang-strangers', f: 'neutral', t: "One eye, it dies. Always. They fill it." },
+      { n: "He set a white stone down himself, from Jungwon's bowl, on the empty board. Then two more round it, and two more, building a little shape, a group, with his blunt careful fingers. And left two hollows in it. Two empty points, apart from each other, each one closed in by white." },
+      { s: 'taesang-strangers', f: 'neutral', t: "Two eyes. It lives." },
+      { s: 'taesang-strangers', f: 'neutral', t: "They can't fill two. You put a stone in one, it's dead. The other's still there. Two eyes. It lives. Forever. Nothing on the board can kill it." },
+      { n: "He took his hand away from the stones. He looked at Jungwon across the board, the look Solar had seen him give a stone that had been put in the right place, and said nothing else at all. Not about anything. Not about any table. Not about any date." },
+      { n: "Jungwon sat very still, looking at the little white shape with its two holes in it. She watched it go into him. She watched him understand it, all the way down, the way you understand a thing you've known your whole life and never had the word for." },
+      { s: 'jungwon', f: 'surprised', t: "..." },
+      { s: 'jungwon', f: 'neutral', t: "...Two. You need two. Or it dies." },
+      { s: 'taesang-strangers', f: 'neutral', t: "Mm." },
+      { n: "Taejoon began to clear the stones. Black into black, white into white, slowly, with the clicks going round the quiet lounge like a clock. Jungwon helped him. Neither of them looked at the other. When the board was clear Taejoon put the lids on the bowls and stood up, stiffly, a hand on the couch arm, and on his way out of the lounge he put one hand on top of Jungwon's head, heavy, for the length of a breath, the way he did it to Haechan, the way he'd done it to Solar at the bottom of a hundred stairs; and took it back; and went upstairs." },
+      { s: 'hanni', f: 'surprised', t: "...Who won? I don't— who *won*?" },
+      { n: "Nobody answered her." },
+      { place: 'Iwatodai Dorm · Stairs', time: 'Evening', bg: 'iwatodaidorm-stairs-night', music: 'night', soft: true },
+      { n: "Jungwon sat on the dorm stairs afterward with his blazer on his knees and his hands flat on it. She sat a step below. He didn't speak for a long time." },
+      { s: 'jungwon', f: 'neutral', t: "I've been trying all year to be one. Because it asked. Because I thought one was the honest number. One boy, one address, one book. I thought being two was the lie." },
+      { s: 'jungwon', f: 'serious', t: "And he just— with stones. In two hours. Without one word about either house. One eye, it fills. Two, it can't." },
+      { s: 'jungwon', f: 'neutral', t: "He didn't say anything about the other table. I'd like that minuted. Not one word. He sat across from me for two hours and didn't say a single thing about anything that's ever been decided about me, and I've never been so seen in my life." },
+      { choose: [
+        { t: "Two eyes. That's you.", notes: 3, then: [
+          { s: 'jungwon', f: 'happy', t: "...That's me. Two holes in the middle and nothing can fill them. I'm putting that on the label maker." }
+        ] },
+        { t: "(Lean back against his knees. Don't say anything.)", notes: 3, then: [
+          { n: "She leaned back against his knees on the stair, the way Haechan sat against Taejoon's, and felt him go still, and then felt his hand come down on top of her head, light, uncertain, the way you'd copy something you'd just seen done and weren't sure you were allowed to." },
+          { s: 'jungwon', f: 'flustered', t: "...Is that— is that how he does it? I don't know how he does it. I'm doing it wrong." },
+          { s: 'solar', f: 'happy', t: "You're doing it right." }
+        ] }
+      ] },
+      { ifFlag: 'eqx-jw-chosen', then: [
+        { n: "He missed the last train. He'd done it on purpose once, in October, and pretended he hadn't. This time he looked at his watch at eleven-forty on the stairs and said *I'm going to miss the last train* out loud, in the minutes voice, as a statement of intent, and didn't move, and she laughed so hard she had to put her face in his blazer." },
+        { place: 'Iwatodai Dorm · Solar’s Room', time: 'Late Night', bg: 'solar-dormroom-night', soft: true },
+        { n: "In her room, in the dark, he said he'd like it noted that there were three fathers on two floors of this building and one of them had a baduk board and he was going to have to cross that landing at six in the morning. She noted it. With her mouth, on his throat. He stopped noting anything. The bed was narrow and the radiator banged and he laughed every time it did, quietly, into her hair, and she held his face in her hands and said his name the house-on-the-hill way and the Hanlim way, one after the other, two, both, and felt him hear it." },
+        { n: "At six he crossed the landing. Taejoon was on the top step of the third-floor flight, where he always was, with his forearms on his knees. He looked at Jungwon coming out of her door with his blazer over his arm and his shoes in his hand. His face did nothing, for a long time, very loudly." },
+        { s: 'taesang-strangers', f: 'neutral', t: "...Eat." },
+        { n: "Jungwon bowed so low his shoes nearly touched the floor." }
+      ], else: [
+        { n: "He caught the last train. He stood up at eleven-forty and bowed to her on the stairs, and went, and at the bottom of the stairs he turned round and held up two fingers at her, like a peace sign, except it wasn't. Two. And went out into the cold." }
+      ] }
+    ] },
+
+    { after: '2/21', title: '13: one boy', place: 'Gekkoukan High · Student Council Room', time: 'After School', music: 'tender', scene: [
+      { bg: 'gekkoukan-student-council' },
+      { n: "There were no floors in the Well now. Only the rope." },
+      { n: "On the eighteenth, on the rope, with the Well coming down around them in pieces, she'd been above him. She'd looked down once, which she'd been told not to, and seen him below her on the gold, climbing steadily, the way he did everything, one hand and then the other, with the falling floors going past him into the dark; and one of them had been a door. A guesthouse door, with a number on it, *4*, going past him end over end, knocking. Twice. Not twice. He hadn't looked at it. He'd kept climbing." },
+      { ifFlag: 'dead.junpei', then: [
+        { n: "He'd worn the black tie again since the nineteenth. A second one, from the guesthouse. Nobody at Gekkoukan said anything. Nobody at Gekkoukan said anything about the empty desk in the third-years' room with the cap on it, either, and the flowers, and Yukari in the next seat, who'd asked to be." }
+      ] },
+      { n: "He had the black diary open on the long table at April. At the page." },
+      { ifFlag: 'eqx-jw-page-torn', then: [
+        { n: "Not in the binding. He'd unfolded it from under the elastic in the back cover, where it had lived since October, and smoothed it flat on the table with the side of his hand. The stroke was still in it. *1.* But it was shallower. She could see that from the door. The groove had gone soft at the edges, the way a dent in a car door goes soft when somebody's been at it from behind with a hammer, slowly, for a long time." }
+      ] },
+      { ifFlag: 'eqx-jw-page-three', then: [
+        { n: "The stroke was still in it. *1.* And beside it her blue three, light, ordinary, a page number. But the one was shallower. She could see that from the door. The groove had gone soft at the edges, as if whatever had been pressing down on it all year had taken its weight off." }
+      ] },
+      { ifFlag: 'eqx-jw-page-held', then: [
+        { n: "The stroke was still in it. *1.* But it was shallower. She could see that from the door. And when she sat down and put her hand flat on it, the way she had in October, it wasn't cold. It was paper. It was the temperature of paper." }
+      ] },
+      { s: 'jungwon', f: 'neutral', t: "Since the eighteenth. It's been going down. Every morning I check and it's a little shallower. Like a bruise." },
+      { s: 'jungwon', f: 'neutral', t: "My door went past me on the rope. Room 4. The one on the Third Hill. Knocking. I heard it knock all the way down until I couldn't hear it." },
+      { ifChoice: { 'asks.jungwon': 'yes' }, then: [
+        { s: 'jungwon', f: 'sad', t: "And there was a grey strand on the rope where my hands were. I knew whose. June, this room, a locked door. I said yes to it because it asked so nicely. I climbed round it. It came apart behind me. I felt it go." }
+      ], else: [
+        { s: 'jungwon', f: 'neutral', t: "There wasn't a grey strand where I was. I was waiting for one the whole way. I'd have climbed round it. I'd prepared a procedure." }
+      ] },
+      { s: 'jungwon', f: 'serious', t: "It wanted one. It's written one on my page. *Choose.* And I'd like to answer it. In writing. On its own paper. Once. While it can still read." },
+      { n: "He uncapped the pen. He looked at her, across the table, the look that asked her to watch and not help, and she watched." },
+      { n: "Under the one, in the rounder hand, the Hanlim hand, the one he used for council minutes and for notes passed in class to a girl with a star on her blazer, he wrote his name. *Yang Jungwon.*" },
+      { n: "Then he moved the pen down a line. And in the other hand, the sharper one, the one from the house on the hill, the one he used for things that were decided at tables and things he never said on stairs, he wrote it again. *Yang Jungwon.*" },
+      { n: "Two lines. The same name. Two hands. Under a numeral one." },
+      // CG: eqx-jw-two-names — a black diary open on a long wooden council table, the left page headed with an April date and a single numeral pressed deep into the paper, under it the same Korean name written twice in two different handwritings, one rounder and one sharper; a boy's hand in a school blazer cuff holding a capped fountain pen beside it, and a girl's hand flat on the table near his, not touching.
+      { cg: 'eqx-jw-two-names' },
+      { s: 'jungwon', f: 'neutral', t: "Two eyes. It can't fill both." },
+      { s: 'jungwon', f: 'serious', t: "That's my answer. I'm not one boy. I'm one person with two lives and I'm going through whatever door in March as both of them, and I'm not leaving either of them in the field for it to wear." },
+      { choose: [
+        { t: "Carried.", notes: 3, then: [
+          { s: 'jungwon', f: 'happy', t: "...You can't say carried. You're not on the council." },
+          { s: 'solar', f: 'neutral', t: "Carried." },
+          { s: 'jungwon', f: 'happy', t: "...Carried. Unanimously. I'm minuting that you said it. Out of order. It stands anyway." }
+        ] },
+        { t: "(Pick up his pen. Write your own name under both. Once.)", notes: 3, flag: 'eqx-jw-her-name', then: [
+          { n: "She took the pen out of his hand and wrote her name under his two. Once. In no particular script. Just hers." },
+          { n: "He looked at it for a long time. Three lines on a page that had been kept empty for a year for something that never came." },
+          { s: 'jungwon', f: 'neutral', t: "...Your arithmetic again." },
+          { s: 'solar', f: 'neutral', t: "Still how I'm doing it." }
+        ] },
+        { t: "(Close the book for him. Gently.)", notes: 3, then: [
+          { n: "She reached over and closed the book. Gently, the way you'd close a door on someone sleeping. He let her. He put his hand flat on the cover." },
+          { s: 'jungwon', f: 'neutral', t: "...Yes. That's enough. It's said. It doesn't need saying twice." }
+        ] }
+      ] },
+      { cg: null },
+      { n: "Outside, the courtyard was bright with a thin February sun, and the well's lid lay across the well with frost only at its edges, and for the first time since April, when she looked at it, it was just a well." },
+      { ifFlag: 'eqx-jw-chosen', then: [
+        { place: 'Kirijo Guesthouse · Room 4', time: 'Night', bg: 'eqx-guesthouse-room-winter', music: 'romance', soft: true },
+        { n: "He was quiet all evening. Not sad. Quiet the way a room is quiet after somebody's finally said the thing. In Room 4 he lit the heater without being reminded and sat on the edge of the bed and took off his glasses, the ones he didn't need, the ones he wore here because his other life did, and folded them and put them on the sill, and looked at her without them." },
+        { s: 'jungwon', f: 'neutral', t: "Both of me would like to say something. We've conferred." },
+        { s: 'solar', f: 'happy', t: "Go on." },
+        { s: 'jungwon', f: 'flustered', t: "...We'd like to stop talking." },
+        { n: "She laughed and he kissed her in the middle of it, slow, deliberate, as if he'd been given the floor and meant to use every second of it; and he undressed her like he was taking minutes, item by item, and then lost his place, and didn't look for it. Later, much later, with the heater gone low and her head on his chest and his heart steady under her ear, he said the date out loud into the dark, today's, and then, after a while, *noted*, so softly she nearly didn't hear it, and she laughed again, and he said that was out of order too, and fell asleep in the middle of saying it." }
+      ], else: [
+        { n: "He walked her home the long way, past the shrine. At the gate he didn't bow. He stood there under the lamp for a second as if he'd forgotten how. Then he laughed at himself, and bowed, twice, once for each of him, and went." }
+      ] }
+    ] },
+
+    { after: '2/24', title: '14: near', place: 'Kirijo Guesthouse · Roof', time: 'Evening', music: 'night', scene: [
+      { bg: 'eqx-guesthouse-roof-winter' },
+      { n: "The fire door was still propped with the extinguisher. It had been propped since August. Somebody from the Group had come round in January to do a safety inspection and looked at it for a long time and then, apparently, decided to leave it; and the roof was clear of frost tonight for the first time since November, the concrete dry and pale under a sky that was very nearly spring." },
+      { n: "He'd brought two cans of hot coffee from the machine in the lobby, and a folded piece of paper, and he gave her the coffee and kept the paper." },
+      { s: 'jungwon', f: 'neutral', t: "I've written a list. For Saturday. Of things to say. At whatever door, before whatever happens. I wrote it on Tuesday and I've revised it four times and it's very good. It's the best list I've ever written." },
+      { s: 'jungwon', f: 'neutral', t: "I'm not going to read it to you." },
+      { n: "He put it in the inside pocket of his coat. Over his heart. And buttoned the coat over it." },
+      { s: 'jungwon', f: 'neutral', t: "I'm going to carry it. Through. Elizabeth says whatever you're holding comes with you. I'm going to hold it and I'm never going to read it, to you or anybody. It's going to stay in my pocket at whatever gate I'm standing at, and I'm going to know what's on it, and that's going to be enough." },
+      { s: 'jungwon', f: 'flustered', t: "That sounds insane. I'm aware. It's the most sensible decision I've made all year." },
+      { choose: [
+        { t: "Why not read it?", notes: 3, then: [
+          { s: 'jungwon', f: 'neutral', t: "Because if I read it to you at a door, it's a speech. And a speech at a door is a kind of asking. It's standing in front of somebody with your hands full so they have to take something before they can go through." },
+          { s: 'jungwon', f: 'neutral', t: "I'd like your hands to be empty. At the door. Whichever door." }
+        ] },
+        { t: "(Don't ask. Drink your coffee.)", notes: 3, then: [
+          { n: "She didn't ask. She held her coffee and drank it, which she never did, and he watched her do it and understood that she wasn't going to ask, and his face went, quietly, the way it went when somebody seconded a motion he'd been afraid nobody would." }
+        ] }
+      ] },
+      { s: 'jungwon', f: 'neutral', t: "Your mother said near was the wrong word. On the crossword. I've thought about it for three weeks. She's wrong. I'd like you to know I'll never tell her that." },
+      { s: 'jungwon', f: 'neutral', t: "Near's the word for the house on the hill. At that table I don't touch you. Not a hand. Not where anyone can see. I've been near you there for as long as I've been in that house, the width of a hand, and it's been the most honest thing in a house full of things nobody says." },
+      { s: 'jungwon', f: 'neutral', t: "And at Hanlim I'm your boyfriend and I hold your hand at the gate and your mother knows my shoe size and it's also true. It's also the most honest thing. Both. Two eyes." },
+      { ifChoice: { red: 'S' }, then: [
+        { s: 'jungwon', f: 'neutral', t: "You said the ring. In the field. The house on the hill. So it'll be the table, at home. Near. I'll be across it. I'll be very upright and I'll eat everything and I won't look at you once, and under the table, if you want to know where I am, I'll be there. That's all. Near." }
+      ] },
+      { ifChoice: { red: 'H' }, then: [
+        { s: 'jungwon', f: 'neutral', t: "You said the star. In the field. Hanlim. So it'll be the gate at home. I live a block away. I'll be at the gate. I'll have a watch on and I'll know exactly how long I've been standing there and I won't tell you. And this list in my pocket. Not read." }
+      ] },
+      { ifChoice: { red: 'R' }, then: [
+        { s: 'jungwon', f: 'neutral', t: "You said the bell. In the field. Syracuse. I'm not in that one. I'll be in both of mine, at two tables, near nobody, and I'll know where you are, and that you chose it. That's enough. I'm surprised how much that's enough." }
+      ] },
+      { ifChoice: { red: ['stay', 'equinox'] }, then: [
+        { s: 'jungwon', f: 'neutral', t: "And your door. The one you chose in the field. I don't know what's on the other side of it. Nobody does. I'll find out when I'm standing there. I'll have the list. I won't read it." }
+      ] },
+      { ifRomance: 'jihoon', then: [
+        { s: 'jungwon', f: 'neutral', t: "And Jihoon will be wherever Jihoon is. With his car running and his lights off. I know. I'm not near about that. I'm across the room about that. It's also honest." }
+      ] },
+      { ifRomance: 'haechan', then: [
+        { s: 'jungwon', f: 'neutral', t: "And Donghyuck in the yard. Before light. Being cold. We'll be very polite. We've had practice." }
+      ] },
+      { n: "He put his hand on the parapet between them. Not on hers. Beside it. The width of a hand away. Exactly." },
+      { s: 'jungwon', f: 'neutral', t: "That's where I'll be. Whichever door. Near. I'm not asking you to close it. I'm telling you where it is." },
+      { choose: [
+        { t: "(Leave it. A hand's width. Let him have the distance he chose.)", notes: 3, then: [
+          { n: "She left it. She put her own hand on the parapet, a hand's width from his, and they stood like that with the town below them, near, the most exact distance in the world, and she understood for the first time that it wasn't a wall. It was a place. He'd been standing in it for her for two lives and calling it nothing." }
+        ] },
+        { t: "(Close it.)", notes: 3, then: [
+          { n: "She closed it. She put her hand on his, on the cold concrete, and he looked down at it, and then up at her, and his face went the third way, the one she'd only ever seen on this roof." },
+          { s: 'jungwon', f: 'neutral', t: "...That's yours to do. I'd like that minuted. You did that." }
+        ] }
+      ] },
+      { ifFlag: 'eqx-jw-chosen', then: [
+        { place: 'Kirijo Guesthouse · Room 4', time: 'Night', bg: 'eqx-guesthouse-room-winter', music: 'romance', soft: true },
+        { n: "The list stayed in his coat pocket. The coat stayed on the back of the chair, buttoned, with the list in it, all night, and every so often she caught him looking at it across the dark room over her shoulder, the way you look at a door you've locked to make sure it's still locked; and the third time she caught him she turned his face back to her with one hand and said *it's still there*, and he said *I know, I'm sorry*, and kissed her as if he meant to make her forget he'd looked, and very nearly managed it." },
+        { n: "Sunghoon was in the hall at six with a towel round his neck. He looked at her coming out of Room 4, and at the coat over Jungwon's arm behind her, buttoned, and at Jungwon's hand flat on the pocket of it. He held the stairwell door. He nodded, once. Then, which he'd never done, he said something, in the low Korean of the other house, very quietly, as she went past. *Near.* And let the door shut." }
+      ], else: [
+        { n: "He walked her to the station. At the ticket gate he patted the pocket of his coat, once, flat, as if to check it was still there, and then saw her see him do it, and laughed, and went red, and said goodnight in two languages, and went back to the guesthouse with his hand on the pocket the whole way." }
+      ] }
+    ] },
+
+    { after: '3/2', title: '15: any other business', place: 'Gekkoukan High · Student Council Room', time: 'After School', music: 'tender', scene: [
+      { bg: 'gekkoukan-student-council' },
+      { n: "The last meeting of the year. The president had called it for four, and run it in eleven minutes, the budget, the graduation flowers, the thank-you cards for the cleaners, and then said *any other business* and looked round the table in a panic in case anybody had any, and nobody did, and everybody went home. Except Jungwon. He always stayed. He'd stayed after every meeting since April." },
+      { n: "He was at the long table, alone, with three books in front of him in a row, squared to the edge. The council's minutes book. The black diary. And a third one she'd never seen, new, still in its cellophane, plain gray, the kind they sold at the stationer's by the station for three hundred yen." },
+      { s: 'jungwon', f: 'neutral', t: "You came. Good afternoon. Shut the door, please. I'd like to close the year." },
+      { n: "He opened the council's minutes book at today. He wrote the date. He wrote the eleven minutes, in the rounder hand, item by item, budget, flowers, cards. Then *Any other business*, and under it, *None*, and then he paused, and looked at her, and wrote, smaller: *Noted: a guest. She was here.* Then he signed it, and blotted it, and closed it, and pushed it to the end of the table for the president, squared." },
+      { n: "Then the black diary. He opened it at the last page he'd written, and read it over, and didn't add anything. He closed it and put both hands flat on the cover." },
+      { s: 'jungwon', f: 'neutral', t: "I'm not going to write in this one again. Not because it's over. Because it's full. Not the pages. It's got enough in it. Everything that happened here is in it, in both hands, and you've—" },
+      { ifFlag: 'eqx-jw-diary-read', then: [
+        { s: 'jungwon', f: 'neutral', t: "—you've read it. All of it. So it's kept. Twice. That's two. That's alive." }
+      ], else: [
+        { s: 'jungwon', f: 'neutral', t: "—you were there. Every page. So it's kept. Twice. That's two. That's alive." }
+      ] },
+      { s: 'jungwon', f: 'neutral', t: "I'm going to hold it on Saturday. Whatever door. It'll come with me or it won't. I've decided I don't mind which. I've decided that today, at about four-fifteen, during the flowers." },
+      { n: "Then the third book. He took the cellophane off it, carefully, and folded the cellophane into a small square and put it in his pocket, because he was who he was. He opened it at the first page. White. Ruled. Nothing on it." },
+      { s: 'jungwon', f: 'neutral', t: "This is for wherever. After. Whichever door. Whatever I am, there. I bought it at the stationer's on the way in. It's not black. It's not a diary. It's not minutes. I don't know what it's for yet. That's the point of it." },
+      { s: 'jungwon', f: 'serious', t: "It asked me all year to be one boy. I'm two. I'm going through as two. And this is the book for the third thing, which is whatever I turn out to be when nobody's decided it at any table. I don't know what goes in it. I'd like it to start empty." },
+      { n: "He uncapped the pen. He held it over the first page for a long time, the way he'd held it over the form in June, over the April page in October. Then he looked up at her." },
+      { s: 'jungwon', f: 'neutral', t: "Except one thing. I'd like to put one thing at the top. Not an item. Not a motion. Just where it starts." },
+      { n: "He wrote her name. At the very top of the first page, in the middle, small. Not the Hanlim spelling and not the house-on-the-hill one. Just her name, in his ordinary hand, the one that wasn't either of his, a third hand she'd never seen him use, plain and a little uneven, like a boy writing on the first day of school." },
+      { n: "And nothing under it." },
+      // CG: eqx-jw-third-book — a new plain gray notebook open on a long wooden student council table in late-winter afternoon light, a girl's name written small at the very top of the first page and the rest of the page empty; beside it a closed black diary and a closed minutes book squared to the table's edge, and Yang Jungwon in a school blazer leaning back in his chair with the pen capped in his hand, looking across the table at Solar.
+      { cg: 'eqx-jw-third-book' },
+      { s: 'jungwon', f: 'neutral', t: "That's not asking. I want that clear. It's not *come with me*. It's not *stay*. It's not anything. It's the top of a page. It's where the book starts. Whatever comes after it, it comes after you, because you happened. That's all. That's just the order things happened in." },
+      { choose: [
+        { t: "What goes under it?", notes: 3, then: [
+          { s: 'jungwon', f: 'neutral', t: "I don't know. That's the first time in my life I've said that about a book and been glad." },
+          { s: 'jungwon', f: 'happy', t: "Not a list. I promise. I'd like that on the record. If I start a list in it you're allowed to take it off me." }
+        ] },
+        { t: "(Take the pen. Write today's date under your name. Nothing else.)", notes: 3, then: [
+          { n: "She took the pen and wrote the date under her name. Today's. In her own hand, which was nobody's but hers in any life. Then capped it and laid it down parallel to the edge, where it lived." },
+          { s: 'jungwon', f: 'surprised', t: "...That's the first entry. You've made the first entry." },
+          { s: 'solar', f: 'neutral', t: "It's just the date." },
+          { s: 'jungwon', f: 'happy', t: "It's the most important item. Every set of minutes starts with it. You'd know that if you'd been on the council." }
+        ] },
+        { t: "(Don't touch it. Look at him.)", notes: 3, then: [
+          { n: "She didn't touch the book. She looked at him, across the table, in the late light. At the boy in the blazer with the scarf he'd forgotten to take off, who'd been two people all year in one town and had just, at a long table at four in the afternoon, written down that he was three." },
+          { s: 'jungwon', f: 'flustered', t: "...You're looking at me like I've done something." },
+          { s: 'solar', f: 'happy', t: "You have." }
+        ] }
+      ] },
+      { cg: null },
+      { s: 'jungwon', f: 'neutral', t: "Any other business." },
+      { n: "He said it to the empty room, to the president's chair, to the heater, to the well in the window. The way you'd say it at the end of a meeting, to see if anybody had anything. Nobody did. He listened to nobody having anything for a long time." },
+      { s: 'jungwon', f: 'neutral', t: "...None. Meeting closed." },
+      { ifFlag: 'eqx-jw-chosen', then: [
+        { n: "He didn't lock the door this time. He just stood up and came round the long table to her and put his hands on either side of her face, the way he'd done on the roof in November, and kissed her, in the council room, at a quarter to five, in the last of the light, with the three books squared on the table behind him and the door unlocked and anybody at all able to walk in, and nobody did." },
+        { place: 'Kirijo Guesthouse · Room 4', time: 'Night', bg: 'eqx-guesthouse-room-winter', music: 'romance', soft: true },
+        { n: "The sign on Room 4's door was gone. He'd taken it down that morning. There was a clean rectangle on the paint where it had been, and four little holes from the drawing pins, and he looked at it with her as he unlocked the door and said he'd tried to work out where to put it, and in the end he'd put it in the gray book, flat, at the back, so the book would have something in it from here." },
+        { n: "It was their last night in that room and both of them knew it and neither of them said it. He lit the heater. She took his glasses off for him and put them on the sill. He laughed and said that was item one. She said there weren't any items. He said *no*, *no*, *there aren't*, as if he'd only just found out, and pulled her down, and the narrow bed complained the way it always had, and he said her name in all three of his hands, one after another, so quietly, the house-on-the-hill way and the Hanlim way and then the new one, which was just her name, and she said his back the same way, three times, and then neither of them was counting." },
+        { place: 'Kirijo Guesthouse · Room 4', time: 'Early Morning', bg: 'eqx-guesthouse-dawn', soft: true },
+        { n: "She woke because he wasn't writing. That was the first thing. Gray light, the window open its crack, the sound of the river, and him lying beside her on his side, awake, watching her, with his hands under his cheek and nothing in them. No pen. No book. The gray notebook was on the sill by his glasses, shut." },
+        { s: 'jungwon', f: 'neutral', t: "...Good morning. I've been awake an hour. I didn't write anything down. I wanted to see if I'd remember it anyway." },
+        { s: 'solar', f: 'happy', t: "Will you?" },
+        { s: 'jungwon', f: 'happy', t: "Every second. Off the record. Forever." }
+      ], else: [
+        { n: "He walked her home the long way. Past the shrine. Not the river. At the dorm gate he stopped under the lamp and didn't bow." },
+        { s: 'jungwon', f: 'neutral', t: "Near. Whatever door. That's where I'll be. I'd like you to know exactly where, so you never have to look." },
+        { n: "Then he bowed, the short precise one, and she went in, and from the lounge window she looked out, the way she had in August and in November and every time since; and he was at the gate under the lamp with his hands in his coat pockets, the gray book under his arm, looking up at the lit windows. Counting. Until hers came on." }
       ] }
     ] }
   ]

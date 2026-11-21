@@ -35,14 +35,21 @@
    Flags this file sets: eqx-cherry-mirror (rank 1: Solar looks back at the restroom mirror). Nothing reads it yet.
    Rank 2 (after 4/23): reads eqx-cherry-mirror and ifAfter 4/29. Sets nothing.
    Rank 3 (after 6/12, Wild-Duck, the station bakery, the canal, the guesthouse kitchen door; branches ifBefore 7/15,
-   eqx-hate-club, eqx-last-grain) records her ask: tally asks.cherry (+ cakes / choose). Sets nothing else. */
+   eqx-hate-club, eqx-last-grain) records her ask: tally asks.cherry (+ cakes / choose). Sets nothing else.
+   Round 5 (Nov 20): ranks 9-10. Rank 9 (after 1/2, '9: lucky bags'): New Year bags; nothing white in the shop since the tin, brown
+   Osaka flour only, no gloves ever; Theodore gets a row on her wall (a drawn door); the 12/21 cake verdict: eqx-cherry-best |
+   eqx-cherry-nearly; "if I'm not here at six": eqx-cherry-find-first | eqx-cherry-open-first. Rank 10 (MAX, after 1/25, '10: off the
+   door'; only if alive after 1/20): Solar and Junkyu open at six while she sleeps on purpose; she comes in as a customer; reads
+   eqx-reached-cherry (she was kept and pulled out: strapped wrists, "I wasn't counting"), eqx-kept-jihoon, the LE SSERAFIM / Mark dead
+   flags; she chooses the door at home for herself; Solar writes CHERRY on the list. afterMax: doing nothing at Wild-Duck. Cast junkyu,
+   asahi. [INVENTED] the lucky bags, the rota with Junkyu, Mr. Bakery back in spring. */
 (window.FEMC_GAME_LINKS ||= []).push({
   id: 'cherry', name: 'Cherry', short: 'Cherry', arcana: 'Chariot', numeral: '', from: 'Hoax', kind: 'searcher',
   world: 'H', romance: null, starts: '4/8', lodging: 'guesthouse',
   home: { area: 'strip', spot: 'Wild-Duck Burger', slot: 'after', days: [0, 1, 3, 5, 6],
           hint: 'Afternoons at Wild-Duck Burger on the Strip, in the corner booth, eating other people’s fries.' },
   approach: "There's a girl in the corner booth at Wild-Duck Burger with her arms folded so tightly it looks structural, glaring at a menu like it owes her money, and when she sees you through the window she doesn't wave. She points at the seat across from her.",
-  cast: {},
+  cast: { junkyu: 'Junkyu', asahi: 'Asahi' },
   ranks: [
     { after: '4/13', title: '1: off duty', place: 'Iwatodai Strip · Wild-Duck Burger', time: 'After School', music: 'city', scene: [
       { bg: 'wilduckburger' },
@@ -968,6 +975,203 @@
       { s: 'cherry', f: 'neutral', t: "Twenty-one days. Then it's the real one. Then you can tell me if it's the best one or just nearly." },
       { s: 'cherry', f: 'serious', t: "And Sol. I counted you. Just now. Crossing. I always count you. I'm just telling you so you know it's mutual." },
       { n: "She went. She didn't look back; Cherry never looked back. Solar stood under the white lights in the trees with the carol crackling and watched her the whole length of the street, a small straight figure in a coat over an apron, and counted her, one, out loud, under her breath, all the way to the corner, and then a while after." }
+    ] },
+    { after: '1/2', title: '9: lucky bags', place: 'Iwatodai Station · The Bakery', time: 'Daytime', music: 'tender', scene: [
+      { bg: 'iwatodai-station' },
+      { n: "On the second of January every shop in Iwatodai opened its shutters at once, as if somebody had blown a whistle, and put a table out on the pavement piled with paper bags, sealed, stapled, with a price on the front and no way of knowing what was inside. Lucky bags. The station plaza was full of people carrying them, comparing them, tearing them open on benches in the cold and holding things up and groaning or shrieking." },
+      { n: "The bakery had a table too. A small one, Mr. Bakery's old pasting table with a cloth over it, and on it, in a pyramid, brown paper bags stapled shut, each with *¥500* on the front in black marker and, under that, in red, in capitals, NO REFUNDS. NO QUESTIONS. GOOD LUCK." },
+      { n: "Cherry was behind it in a coat over her apron and a knitted hat pulled down to her eyebrows, with her arms folded so tightly it looked structural, glaring at the plaza like it owed her money." },
+      { s: 'cherry', f: 'serious', t: "Forty bags. I've sold thirty-one. Junkyu bought four, he thinks if he buys enough one of them'll have the strawberry thing in it. There is no strawberry thing. I told him. He doesn't believe in me." },
+      { s: 'cherry', f: 'neutral', t: "Happy New Year. Buy one. You get a discount, you're staff. It's still five hundred. The discount's emotional." },
+      { choose: [
+        { t: "(Buy one. Open it right there.)", notes: 3, then: [
+          { n: "She paid and tore the staples out on the spot. Inside: a curry bun, a sweet potato roll, a melon bread with the cookie crust gone dark and crackled in a way that meant cocoa in it, a bag of rusks, and, at the bottom, in a twist of wax paper, a single chocolate coin with the foil already a little dented, as if it had been held in someone's hand for a while before it went in." },
+          { s: 'cherry', f: 'neutral', t: "...You got the coin. There's one coin in forty bags. That's the strawberry thing. Don't tell Junkyu." }
+        ] },
+        { t: "What's in them?", notes: 1, then: [
+          { s: 'cherry', f: 'serious', t: "It says no questions. It's on the bag. In red. I did it in red so people would stop asking questions." },
+          { s: 'cherry', f: 'neutral', t: "...Bread. It's bread. What do you think's in a bag from a bakery. Buy one." },
+          { n: "She bought one. Cherry put it in her hands and then, when she thought Solar wasn't looking, slipped something small into the coat pocket on top of it. Solar found it on the walk home. A chocolate coin, its foil a little dented." }
+        ] }
+      ] },
+      { n: "Everything in the bags was brown. Solar saw it when she looked at the shelves behind the glass. Everything in the shop was brown. Whole wheat, rye, buckwheat, the melon breads dark with cocoa, the rolls glazed till they shone like chestnuts. Not one white loaf. Not one cream bun. The shelf where the milk bread used to go was empty, wiped clean, with a card on it in Cherry's hand: *NOT TODAY.*" },
+      { n: "Cherry saw her see it." },
+      { s: 'cherry', f: 'neutral', t: "...Not today. Not for a while. I threw out every sack in the back. The day after. The twenty-second. Every sack in the shop, the good ones, Mr. Bakery's, the ones I'd checked myself, all of them. Asahi helped. We carried them to the bins at the back of the station at midnight and Asahi didn't ask one question." },
+      { s: 'cherry', f: 'sad', t: "Then I stood at the counter for the whole of the twenty-third and didn't open. First day I didn't open since September. I couldn't touch it. Any of it. I'd put my hands in a bowl of it every morning since I was fourteen and I couldn't put them near the bag." },
+      { s: 'cherry', f: 'neutral', t: "Mr. Bakery's daughter got me sacks from a mill in Osaka. Brown ones. Rough. Whole grain, the stuff with bits in. You can see what's in it. You can see every bit. That's the only flour I'm touching. I can check it." },
+      { s: 'cherry', f: 'serious', t: "And no gloves. I'm never wearing gloves in here. Bare hands. So everybody can see them the whole time. I don't care about hygiene. I wash them forty times a day. Look." },
+      { n: "She held them up over the bags. Red. Raw at the knuckles from the washing and the cold, the skin cracked across the backs, flour in the cracks, brown flour, with bits in it." },
+      { choose: [
+        { t: "(Take her hands. Look at them properly. Both sides.)", notes: 3, then: [
+          { n: "She took them across the table, the way she'd taken them off the bolted door in November, and turned them over, palms, backs, between the fingers, the way you'd check a child's hands before dinner, and Cherry stood and let her and stared over her head at the plaza with her jaw set very hard." },
+          { s: 'solar', f: 'neutral', t: "They're yours. All ten." },
+          { s: 'cherry', f: 'sad', t: "...I know. I count them in the morning. Isn't that stupid. I count my own fingers." }
+        ] },
+        { t: "You need hand cream.", notes: 2, then: [
+          { s: 'cherry', f: 'neutral', t: "I need a lot of things. Hand cream's not top." },
+          { n: "The next day, there was a tube of hand cream on the counter by the till, the cheap kind from the drugstore by the station, in a pharmacy bag folded small. She didn't say who'd brought it. Solar knew the fold." }
+        ] }
+      ] },
+      { place: 'Iwatodai Station · The Bakery', time: 'Daytime', bg: 'eqx-bakery-inside', soft: true },
+      { n: "Inside, behind the counter, the wall list. Seven sheets now. Every row ticked across the last week of December, small and hard, in pencil; every day since the twenty-second; she'd gone up the hill every morning at half six with a bag of brown rolls and ticked them off at the dorm door, one by one, as they came down the stairs sick and gray and apologising." },
+      { n: "At the bottom of the seventh sheet there was a row with no name. Just a pencil line where a name would go, and empty boxes after it all the way across." },
+      { s: 'cherry', f: 'neutral', t: "...That's for the blue one's brother. I didn't know his name. Nobody ever told me. He never came in for bread. I don't think he could." },
+      { s: 'cherry', f: 'sad', t: "He held a door all night. Mitsuru said, at the wake. And I thought, that's my job. That's my exact job. And nobody counted him. Not once. Not ever. So I made him a row." },
+      { n: "Solar told her. *Theodore.* Cherry wrote it in, at the start of the row, carefully, in her small hard hand. Then she stood with the pencil over the first box for a long time and didn't tick it and didn't dash it, and in the end she drew a very small door in it. A rectangle with a dot for the handle." },
+      { s: 'cherry', f: 'neutral', t: "The cake, though." },
+      { s: 'cherry', f: 'serious', t: "Two hundred and fifty-nine. On the twenty-first. You ate two slices. I counted. You said you'd tell me. On the day. Best cake anybody ever made for anybody, or nearly." },
+      { s: 'cherry', f: 'sad', t: "...And then the moon came up and nobody told me anything ever again. So I'm asking. I'm asking now. I need to know one thing about that day that isn't the other thing." },
+      { choose: [
+        { t: "The best. Not nearly. The best one anybody ever made for anybody.", notes: 3, flag: 'eqx-cherry-best', then: [
+          { n: "Cherry looked at her. Then at the plaza. Then at the pyramid of bags, and straightened one that didn't need it." },
+          { s: 'cherry', f: 'neutral', t: "...Okay." },
+          { s: 'cherry', f: 'sad', t: "Okay. Good. Because I put everything in it. Everything I had. And everybody ate it, every single person, the whole room, before the door. I watched them eat it. I counted every plate. And I've been standing here for twelve days thinking, was that the last good thing. Was that it." },
+          { s: 'cherry', f: 'neutral', t: "...The best one. Okay. I'll take the best one. I'll put it on the list." }
+        ] },
+        { t: "Nearly. You can do better. You'll have to make another one.", notes: 3, flag: 'eqx-cherry-nearly', then: [
+          { s: 'cherry', f: 'surprised', t: "...Nearly." },
+          { s: 'cherry', f: 'neutral', t: "*Nearly.* You're telling me nearly. After everything. After the strawberries cost more than rent." },
+          { n: "And then she laughed. The real one, short, cracked like a crust, surprised out of her, so loud the people at the noodle stall's table turned round." },
+          { s: 'cherry', f: 'happy', t: "Okay. Okay. Nearly. Then I've got to do another one. That's— okay. That's a reason. You just gave me a reason to make a cake. That's so sneaky. That's the sneakiest thing anybody's ever done to me." }
+        ] },
+        { t: "It was the last thing I tasted before. I keep coming back to it. That's what it was.", notes: 2, then: [
+          { s: 'cherry', f: 'sad', t: "...Yeah. Me too. Me too. Strawberries. I keep tasting strawberries at night. Over the other taste. The one from the tin." },
+          { s: 'cherry', f: 'neutral', t: "I'm glad it was mine. If something had to be the last thing, I'm glad it was mine and it was good. That's all. That's all I wanted to know." }
+        ] }
+      ] },
+      { n: "They sold the last nine bags by two o'clock. Junkyu came back for a fifth and was refused on principle. When the table was empty Cherry folded the cloth into a small hard square and put it under her arm and stood with her back to the shutter, looking at the plaza, at all the people going home with their lucky bags, and said, without turning round:" },
+      { s: 'cherry', f: 'neutral', t: "If I'm ever not here at six. One day. If you come down and the shutter's down and nobody's in the back." },
+      { s: 'cherry', f: 'serious', t: "Open first. You've got the key. Open, get the rolls in, do Jihoon's wrist at the counter. Then come and find me. Because people need bread at six whether I'm here or not, and that's the job, and the job's the thing that doesn't stop." },
+      { choose: [
+        { t: "No. I come and find you first. The bread can wait.", notes: 3, flag: 'eqx-cherry-find-first', then: [
+          { s: 'cherry', f: 'surprised', t: "...The bread can't wait. Bread's the one thing that can't wait. It goes hard." },
+          { s: 'solar', f: 'neutral', t: "Then it goes hard. I said I'd count you first. Before anybody. Before the bread." },
+          { n: "Cherry didn't say anything for a while. She looked at the plaza. Then she put the folded cloth on top of her head, flat, like a mortarboard, for no reason at all, and left it there, and Solar understood it was so she'd have something to do with her face." },
+          { s: 'cherry', f: 'sad', t: "...That's so stupid. That's so stupid of you. Okay." }
+        ] },
+        { t: "Okay. I'll open first. Then I'll come.", notes: 2, flag: 'eqx-cherry-open-first', then: [
+          { s: 'cherry', f: 'neutral', t: "Good. That's the right order. That's professional." },
+          { s: 'cherry', f: 'sad', t: "...Don't take too long over the rolls, though. You're slow with the rolls. Just so you know. I've timed you." }
+        ] }
+      ] },
+      { n: "She went in. Solar heard the bolts on the back door, both, and then again, and then the radio, and then, after a moment, Cherry singing along to it under her breath, badly, in Korean, a song from home about a girl on a bicycle; and Solar stood on the plaza with a lucky bag in her arms and a chocolate coin in her pocket, and the sun going down orange behind the station, and didn't go home for a long time." }
+    ] },
+    { after: '1/25', title: '10: off the door', place: 'Iwatodai Station · The Bakery', time: 'Early Morning', music: 'tender', scene: [
+      { bg: 'eqx-bakery-predawn' },
+      { n: "The text came at nine the night before, from Cherry's number, in Cherry's capitals, and nothing else." },
+      { phone: [{ from: 'cherry', t: "TOMORROW. 5:30. BAKERY. BRING THE KEY. DON'T BE LATE. I MEAN IT. THIS IS A WORK THING." }], contact: 'cherry' },
+      { n: "So she was there at five-thirty, in the dark, in the cold, with her breath going up white under the one streetlamp on the station side, and the key in her fist, warm, the one she'd carried since October. The shutter was down. The bakery was dark. Nobody in the back." },
+      { n: "For one second, standing in front of it, she couldn't move. Then she saw the note. Taped to the shutter at eye level, in capitals." },
+      { n: "*OPEN UP. I'M FINE. I'M ASLEEP. I'M ASLEEP ON PURPOSE. THE ROTA'S ON THE WALL. JUNKYU'S COMING AT 5:45. DON'T LET HIM NEAR THE OVEN. — C.*" },
+      { n: "And under it, smaller, in a different pen, as if it had been added afterwards, at the last minute, by somebody standing in the cold with the tape still in her teeth: *you counted me. this is me being counted. it's weird. bear with me.*" },
+      { n: "Solar stood on the pavement and read it three times. Then she unlocked the shutter." },
+      { place: 'Iwatodai Station · The Bakery', time: 'Early Morning', bg: 'eqx-bakery-inside', soft: true },
+      { n: "The rota was on the wall by the till, under the clock, under the Osaka postcards. A new sheet. Written out in Cherry's small hard hand, with a ruler: the days of the week across the top, and the hours down the side, five a.m. to seven p.m., and names in the boxes. JUNKYU. ASAHI. HYUNSUK + JAEHYUK (SUPERVISED). JIHOON (FRIDAYS, CUSTOMERS ONLY, DON'T LET HIM BAKE). SOLAR." },
+      { n: "And in the box for today, five a.m. to nine, the box that had said CHERRY every single day since the twenty-fourth of September, in pencil, gone over so many times it had worn a shine in the paper; in that box, today, it said SOLAR + JUNKYU. And beside it, in the margin, very small: *C. off. (Asleep.)*" },
+      { n: "Junkyu came in at five forty-four with his hair flat on one side and two coffees, and stood in the doorway in the dark looking at the rota on the wall as if it were a ransom note." },
+      { s: 'junkyu', f: 'neutral', t: "...She's actually asleep. I went past the guesthouse. Her light's off. Her light's never off. I stood there like a stalker for a minute. Asahi thinks she's dead. She's not dead. She's snoring. Jihoon put his ear to the door." },
+      { ifFlag: 'eqx-reached-cherry', then: [
+        { n: "He didn't say the other thing. Neither of them did. That five days ago she'd gone out of the guesthouse at half four in the morning to *do the dough early*, smiling, and her phone ringing on the bed behind her; and that the bakery had been dark that morning too, with nobody in the back, and nobody had opened it at six, because everybody who would have opened it was in a field." },
+        { n: "That she'd come out of the ward on Saturday with her wrists and her ankles strapped where the roots had come out, and walked straight past the guesthouse to the bakery and been physically carried home by Jihoon, over his shoulder, swearing, at ten past four in the afternoon, past half the station." }
+      ] },
+      { n: "They baked. Badly. Solar knew the rolls, more or less, from Wednesdays; Junkyu knew where everything was and nothing about what to do with it. They got the first trays in late and the second tray in crooked and the melon breads came out with the cocoa crust cracked like the bed of a dry river, and at six exactly, by the clock, while the shop filled up with the smell of them, she put her hand on the shutter's chain and didn't pull it." },
+      { n: "Six o'clock. Who opens at six. Cherry, at three in the morning, in November, lying awake: *if there's a door and I go through it, who opens at six.*" },
+      { choose: [
+        { t: "(Pull the chain. Open.)", notes: 3, then: [
+          { n: "She pulled it. The shutter went up with its long tin rattle, into the dark of the station plaza, the lamp, the frost, the first salaryman already standing there in his coat with his breath going up, looking at his watch, looking at her, not surprised. Someone had opened at six. Someone always would." }
+        ] },
+        { t: "(Let Junkyu do it.)", notes: 2, then: [
+          { s: 'junkyu', f: 'flustered', t: "Me? I'm not— I'm day shift. I'm a Tuesdays-and-Thursdays man." },
+          { n: "He pulled it anyway. The shutter went up with its long tin rattle, and he stood in the opening with both arms out, in his tea-colored apron tied twice round, facing the dark plaza and the one salaryman in it like a man facing a stadium, and said, in his gravest voice, *good morning, welcome*, and the salaryman said *one melon bread*, and Junkyu looked as if he'd been knighted." }
+        ] }
+      ] },
+      { n: "Jihoon was the first. He always was. He came across the plaza at four minutes past with his hands in his coat and his collar up, and stopped dead at the counter when he saw who was behind it." },
+      { ifFlag: 'eqx-kept-jihoon', then: [
+        { n: "His eyes were still red at the rims. Not crying. The roots. He'd worn sunglasses all week, at night, indoors, and nobody had made a single joke about it, which he'd said was the worst part. He took them off now, at the counter, so she could see his face, and squinted against the light of the cases." }
+      ] },
+      { s: 'jihoon', f: 'surprised', t: "...Where is she." },
+      { s: 'solar', f: 'neutral', t: "Asleep. On purpose." },
+      { n: "Jihoon looked at her for a long moment. Then at the rota on the wall. Then he did a thing she'd never seen him do in two lives: he laughed with his whole face, quietly, with his eyes shut, and leaned his forehead on the glass of the case for a second, and stayed there." },
+      { s: 'jihoon', f: 'neutral', t: "Okay. Okay. Do my wrist, then. She'll kill you if you don't. She'll check." },
+      { n: "He pushed his sleeve up and laid his arm on the counter, palm up, the way he did every morning for her. The number in blue on the inside of the wrist. Solar read it out. He nodded, very seriously, as if she'd passed something." },
+      { n: "At nine, Cherry came in." },
+      { n: "Through the front. Not the back. Through the front door, with the bell, like a customer, in her coat and her knitted hat, with her hair still flat on one side from the pillow and a pillow-crease down her cheek, and she stood in the middle of the shop with her hands in her pockets and looked at everything. The trays. The crooked rolls. The cracked melon breads. Junkyu wiping the glass. Solar behind the counter in Cherry's own apron, tied twice round." },
+      { ifFlag: 'eqx-reached-cherry', then: [
+        { n: "Her wrists, where her sleeves rode up, were bandaged. Thin white strips. Under them, Solar knew, the marks went round like bracelets, the shape of the roots that had held her in the row. She didn't hide them. She'd stopped hiding her hands in January." }
+      ] },
+      { s: 'cherry', f: 'neutral', t: "...One melon bread. Please." },
+      { n: "Solar gave her one. In a paper bag. The best of the cracked ones, the least cracked, and Cherry paid for it, exactly, in coins, counting them out onto the counter one by one, and took the bag, and held it in both hands." },
+      { s: 'cherry', f: 'sad', t: "Nobody's ever served me in here. Two years. In both places. I've never once been on this side." },
+      { s: 'cherry', f: 'neutral', t: "...The crust's cracked. You overproofed. It's fine. It's good. It's nearly." },
+      // CG: eqx-off-the-door — morning light in a tiny station bakery, Cherry in a coat and knitted hat with a pillow crease on her cheek standing on the customer side of the glass counter holding a paper bag in both hands, Solar behind the counter in an oversized tea-colored apron tied twice round, Junkyu wiping the glass beside her, trays of cracked brown melon breads in the cases.
+      { ifFlag: 'eqx-reached-cherry', then: [
+        { n: "She sat on the crate in the doorway to the back, the customer's crate now, with the bag on her knee, and didn't open it. She looked at the plaza through the glass." },
+        { s: 'cherry', f: 'sad', t: "I wasn't counting. In the row. Did you know that? I was standing in the field with roots in me and I wasn't counting anybody. Not one person. For the first time since eighth grade." },
+        { s: 'cherry', f: 'sad', t: "It was the best I've ever felt. That's what I can't get past. It was so quiet. Nobody was mine to count. And I was so happy." },
+        { s: 'cherry', f: 'neutral', t: "And then Jihoon was shouting in my ear, calling me an idiot, and my whole body was on fire, and I was counting again before I'd even opened my eyes. Him. You. Akihiko. The rope. I counted my way up the rope." },
+        { choose: [
+          { t: "We came and found you. That's what counting's for. Not the door. That.", notes: 3, then: [
+            { s: 'cherry', f: 'neutral', t: "...You came and found me." },
+            { s: 'cherry', f: 'sad', t: "You said you would. On the back step. You said I'll start at the door. I didn't believe you. I believed you a bit. I believed you enough to ask." },
+            { s: 'cherry', f: 'neutral', t: "Okay. So it's for that. Not the door. The finding. Okay. I can do that one. That's a better job." }
+          ] },
+          { t: "You can stop. Not because something takes it off you. Because you choose to.", notes: 3, then: [
+            { s: 'cherry', f: 'neutral', t: "...Yeah. That's the difference, isn't it. In the row it was taken off me. Today I took it off. That's why the bed was so weird. I lay there at five and I could feel it, the not-going. And I made myself stay. On purpose. It was the hardest shift I ever did." }
+          ] }
+        ] }
+      ], else: [
+        { n: "She sat on the crate in the doorway to the back, the customer's crate now, with the bag on her knee, and didn't open it. She looked at the plaza through the glass." },
+        { s: 'cherry', f: 'sad', t: "On the twentieth. I was on the door. At the guesthouse. I always am. I counted them out at four. I didn't know I was doing it. I was half asleep on the stairs and I heard the front door, and I counted, out of habit, one, two, and went back to sleep." },
+        { ifCount: { of: ['dead.chaewon', 'dead.sakura', 'dead.kazuha', 'dead.eunchae', 'dead.mark'], min: 1 }, then: [
+          { s: 'cherry', f: 'sad', t: "Some of the people I counted out that night didn't come back in. I've got their rows on the wall. I don't know what to put in their boxes. I've put a line. Like you did for Shinjiro. A straight one. I keep going over it." }
+        ], else: [
+          { s: 'cherry', f: 'neutral', t: "Everybody I counted out came back in. All of them. I ticked every one. I've never been so glad of a tick in my life." }
+        ] },
+        { s: 'cherry', f: 'neutral', t: "So I lay there this morning at five. And I didn't get up. On purpose. I lay there with my eyes open and I thought, who's on the door. And I thought, Solar is. And Junkyu, God help us. And I let them be." },
+        { s: 'cherry', f: 'sad', t: "It was the hardest shift I ever did. Lying down. I nearly came down at six. I had my shoes on." }
+      ] },
+      { s: 'cherry', f: 'neutral', t: "Mr. Bakery's coming back. His daughter wrote. Spring. When his knees let him. And spring's when everybody thinks there's a door." },
+      { s: 'cherry', f: 'serious', t: "I've decided. If there's a door, I'm going through it. I'm going home. And I'm going to be on the door, at home, at every party, every Friday, top of the stairwell, counting." },
+      { s: 'cherry', f: 'neutral', t: "Not because nobody else will. Because I like it. Because I'm good at it, and it's mine. I picked it. I picked it lying in bed this morning, not counting anyone, with the ceiling and everything. It's a totally different job when you pick it. I can't explain it. It's the same stairwell." },
+      { choose: [
+        { t: "Then I'll see you at the top of it. Hey, VP.", notes: 3, then: [
+          { s: 'cherry', f: 'surprised', t: "...*Hey, VP.* You can't— that's my line. That's what I say to you. You can't say it to me." },
+          { s: 'solar', f: 'neutral', t: "Somebody's got to count you in." },
+          { n: "Cherry looked at her, and her mouth went, at one corner, and she looked very hard at the oven, which wasn't on, and said *overproofed* again, to the oven, for no reason, and wiped her eyes on her coat sleeve with the paper bag still in her hand." }
+        ] },
+        { t: "And the bakery?", notes: 2, then: [
+          { s: 'cherry', f: 'neutral', t: "Junkyu. I'm leaving it to Junkyu. Until Mr. Bakery's back. Don't laugh. He opened the shutter today like it was a wedding. He's got the heart for it. He's just got no hands." },
+          { s: 'junkyu', f: 'surprised', t: "...I'm right here." },
+          { s: 'cherry', f: 'neutral', t: "I know. I counted you." }
+        ] }
+      ] },
+      { n: "She got up. She went to the wall, to the list, the seven sheets of it, every name in the household ticked across every day since September; and from the till she took the pencil, and held it out." },
+      { s: 'cherry', f: 'serious', t: "You do it. You've got the neat hand. Bottom of the last sheet. There's room." },
+      { n: "Solar took the pencil. At the bottom of the seventh sheet, under Theodore's row with its small drawn door, she wrote one more name, in capitals, as neat as she could make them." },
+      { n: "*CHERRY.*" },
+      { n: "And in the box for today, a tick. Small. Hard. The way Cherry made them." },
+      { s: 'cherry', f: 'sad', t: "...There. That's all of me. That's the right number." },
+      { n: "Something settled in Solar as she said it, low, steady, a weight that went all the way down and sat, like a key turning in a back door, both bolts, and then again. She knew what it was. The Chariot. All the way round. It felt exactly like being counted." },
+      { n: "Cherry ate the melon bread standing up at the window, in her coat, as a customer, the whole thing, every crumb, while the plaza filled up with people going to work, and Junkyu sold them bread badly and beamed, and the shutter stayed up, and nobody was on the door; and when she'd finished she folded the paper bag into a small hard square and put it in her pocket, and said, to the window, *it was good, actually*, and went home to sleep until noon." }
+    ] }
+  ],
+  // After MAX (February): off duty. Plays at her home, rotating.
+  afterMax: [
+    { place: 'Iwatodai Strip · Wild-Duck Burger', time: 'After School', scene: [
+      { bg: 'wilduckburger' },
+      { n: "She was in the corner booth at Wild-Duck Burger with her feet up on the opposite seat and a tray of fries in front of her and nothing else, no notebook, no list, no phone face up; just fries. She was eating them one at a time, slowly, looking out of the window at the Strip, at nothing." },
+      { s: 'cherry', f: 'neutral', t: "Don't. I know. I'm doing nothing. It's a new thing. Hyein says I have to practise. She gave me a schedule for it. It says *2-4 p.m.: nothing.* It's highlighted." },
+      { s: 'cherry', f: 'neutral', t: "...Sit. You can do nothing too. There's room. I'm not counting the booth." },
+      { choose: [
+        { t: "(Sit. Steal a fry.)", notes: 3, then: [
+          { n: "She sat and took a fry. Cherry watched her take it with narrowed eyes, as a matter of form, and then pushed the tray an inch toward her across the table, which in Cherry was a speech." }
+        ] },
+        { t: "How's nothing going?", notes: 2, then: [
+          { s: 'cherry', f: 'serious', t: "Terribly. I've counted the ketchup bottles. Eleven. I've counted the people in the queue. Six. I counted the fries. I'm doing it in my head now so nobody can see." },
+          { s: 'cherry', f: 'happy', t: "...I didn't count you, though. When you came in. I just looked up and went, oh, Solar. That's progress. Hyein's going to give me a sticker." }
+        ] }
+      ] },
+      { n: "They did nothing until four. The fries ran out. Cherry ordered more and didn't eat them. At four exactly she looked at the clock above the counter, and Solar watched her not get up, and not get up, and not get up; and then she put her feet back on the opposite seat, crossed at the ankle, and folded her arms, and stayed." }
     ] }
   ]
 });

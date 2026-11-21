@@ -35,14 +35,19 @@
    Rank 2 (after 4/23): reads eqx-jaehyun-knock, ifAfter 4/29, ifEvent eqx-read. Sets nothing.
    Rank 3 (after 6/14, after the 6/9 long table; the steps in the rain, the dorm gate; branches on eqx-last-grain,
    eqx-hunted, eqx-owed, eqx-table-op) records his own ask: tally asks.jaehyun (+ cakes / choose). The owed ask from the long table
-   stays story-act3.js eqx-owed's (8/6); rank 3 only shows him still carrying it. Sets nothing else. */
+   stays story-act3.js eqx-owed's (8/6); rank 3 only shows him still carrying it. Sets nothing else.
+   Round 5 (Nov 20): ranks 9-10 (the parents' own rank 9 is untouched). Rank 9 (from 1/10, dawn, '9: the old man runs'): Jaesang asks
+   "may I come" and runs the frosted steps in Akihiko's shoes, no counting, no splits; reads eqx-jaehyun-watch-dad (Jaesang keeps the
+   watch buttoned in), -watch-unlinked, -floor-sat; Solji writes *Out together. Back together.* Rank 10 (MAX, from 2/8, '10: did you see
+   it'): steps buried in snow, he climbs without counting; "did you see it?"; the procedure's last step is going through. afterMax:
+   Jaesang's too-hot tea on the bottom step. Cast solji-runners. [INVENTED] Feb snow, the tea. */
 (window.FEMC_GAME_LINKS ||= []).push({
   id: 'jaehyun', name: 'Jaehyun Lee', short: 'Jaehyun', arcana: 'Emperor', numeral: '', from: 'Runners', kind: 'searcher',
   world: 'R', romance: null, starts: '4/8', lodging: 'guesthouse',
   home: { area: 'shrine', spot: 'The Steps', slot: 'after', days: [1, 2, 4, 5, 6],
           hint: 'Afternoons at Naganaki Shrine, running the hundred and twelve steps until the light goes.' },
   approach: "Someone is running the long stone stairs up to Naganaki Shrine, all the way, at an even pace that doesn't change between the bottom and the top, and turning at the torii, and coming back down, and doing it again.",
-  cast: { 'jaesang-runners': 'Jaesang' },
+  cast: { 'jaesang-runners': 'Jaesang', 'solji-runners': 'Solji' },
   ranks: [
     { after: '4/13', title: '1: the offer stands', place: 'Naganaki Shrine · The Steps', time: 'After School', music: 'tender', scene: [
       { bg: 'eqx-shrine-steps-day' },
@@ -1166,6 +1171,173 @@
         { n: "She wrote in the notebook. Slowly. In the crooked slanted hand she didn't know was hers. *Back 7:58.* And then stopped, with the pencil still on the page, and looked at it, at her own hand holding it, as if it belonged to somebody she'd met once and liked very much and couldn't place." }
       ], else: [
         { n: "There was nothing to write in. She looked round the table for something, frowning. Then she took the paper napkin from under her cup and wrote on that, in a crooked slanted hand, *Back 7:58*, and folded it, and held it out to him across the table without a word; and he took it, and looked at it, and put it in the pocket over his heart, and buttoned the pocket, and kept his hand flat there." }
+      ] }
+    ] },
+    { after: '1/10', title: '9: the old man runs', place: 'Naganaki Shrine · The Steps', time: 'Early Morning', music: 'tender', scene: [
+      { bg: 'naganaki-shrine-winter' },
+      { n: "Jaehyun texted at five forty in the morning, on the holiday, the day the town's twenty-year-olds put on kimono and suits and went to the ward office to be told they were grown up. One line. No punctuation. The way he texted when he'd been awake a while." },
+      { phone: [{ from: 'jaehyun', t: "steps. now if youre up. dont bring anything. bring a coat" }], contact: 'jaehyun' },
+      { n: "She was up. Everyone was up, most mornings, now, at odd hours, in odd places. She put her coat on over her pajamas and went." },
+      { n: "The shrine in January at six was gray and blue and so cold it rang. Frost on everything. Frost on the steps in the cups of them, all hundred and twelve, white, so that from the bottom the whole long flight looked like a ladder of shallow white bowls going up into the dark under the trees to the red torii, small, at the top. Nobody had been up them yet. Not a print." },
+      { n: "Jaehyun was at the bottom. In his running jacket and the scarf with eleven holes in it, stretching one calf against the bottom step, slowly, the way he'd done it ten thousand times." },
+      { n: "And next to him, in a long dark overcoat over what were very obviously pajama trousers and a pair of borrowed running shoes two sizes too new, holding the stone balustrade with one hand and attempting the same stretch with an expression of grave executive concentration, was their father." },
+      { s: 'jaehyun', f: 'neutral', t: "Don't say anything. Don't say a single thing. Don't make a face. You're making a face." },
+      { s: 'jaesang-runners', f: 'neutral', t: "Good morning, Solar." },
+      { choose: [
+        { t: "...Dad. Are those Akihiko's shoes?", notes: 3, then: [
+          { s: 'jaesang-runners', f: 'neutral', t: "He lent them to me. He was extremely enthusiastic about it. He said a great many things about arches. I don't think I've ever been spoken to that sincerely by a young man in my life." },
+          { s: 'jaehyun', f: 'flustered', t: "He offered to come. Dad said no. He's at the bottom of the hill pretending to stretch. Look. There. By the vending machine. That's him. He thinks we can't see him." }
+        ] },
+        { t: "(Don't say anything. Make the face anyway.)", notes: 2, then: [
+          { n: "She made the face. Jaehyun saw it and his own face went, at the mouth, in the way that meant he was trying very hard not to, and their father looked from one of them to the other, and something passed over his features that might, in a man who'd smiled less in his life, have been a smile." },
+          { s: 'jaesang-runners', f: 'neutral', t: "Your mother made the same face. In the kitchen. At four. She held my shoes out to me at the door and made exactly that face." }
+        ] },
+        { t: "(Stretch with them. Badly.)", notes: 3, then: [
+          { n: "She put her hand on the cold balustrade on their father's other side and stretched one calf in her pajamas, badly, and the three of them stood in a row at the bottom of the frosted stairs in the blue dark, stretching, saying nothing, like people at the start of some solemn and completely pointless ritual, which it was." }
+        ] }
+      ] },
+      { n: "Jaehyun told her about it in a low voice while their father, a few steps off, did something to his hamstring that looked like a man trying to read a document on the floor." },
+      { s: 'jaehyun', f: 'neutral', t: "He came down last night. Eleven. I was in the kitchen doing my shoes for the morning, and he came in and stood there. You know how he stands. Like the room's a meeting and he's waiting for it to start." },
+      { s: 'jaehyun', f: 'neutral', t: "And he said, *what time tomorrow*. And I said *six*. And he said *may I come*." },
+      { s: 'jaehyun', f: 'sad', t: "*May I.* Sol. My whole life. He's never once asked if he could come to anything. He just came, or he didn't, and either way you knew what he'd have to say about it." },
+      { ifFlag: 'eqx-jaehyun-watch-dad', then: [
+        { n: "Their father came back to the bottom step. He took something out of the inside pocket of the overcoat, the buttoned one. A watch. Jaehyun's, the dead one, the one that had lit up in October with a run nobody had done; Jaesang had kept it there since, buttoned in, against his chest, the way you'd keep something you didn't trust out of your sight." },
+        { s: 'jaesang-runners', f: 'neutral', t: "You'll want this back." },
+        { n: "Jaehyun looked at it on his father's palm. He didn't take it." },
+        { s: 'jaehyun', f: 'neutral', t: "...No. Keep it. Keep it in your pocket. Don't look at it. That's— if you want to do something. That's the thing." },
+        { n: "Their father closed his hand on it, slowly, and put it back, and buttoned the pocket over it, and didn't say anything. He put his hand flat on the outside of the coat over the place, once." }
+      ] },
+      { ifFlag: 'eqx-jaehyun-watch-unlinked', then: [
+        { n: "Jaehyun's wrist was bare. The watch wasn't linked to anybody's phone any more; *you'll have to ask me*, he'd told their father in October. Their father looked at the bare wrist and then away, and didn't ask, which was the most he'd ever not asked about anything." }
+      ] },
+      { s: 'jaesang-runners', f: 'neutral', t: "How does this work. Do we count. I'm told there's counting." },
+      { n: "Jaehyun looked at him. Solar watched it go through him; ten years of this stair, every number in his head, every morning since he'd come through, *a hundred and twelve, a hundred and twelve*, the count he'd lost for a week on the floor below the Road Home and found again like a dropped key, the count that was the only thing that had held him up some nights." },
+      { ifFlag: 'eqx-jaehyun-floor-sat', then: [
+        { s: 'jaehyun', f: 'sad', t: "...I lost it. In December. On the floor down there. For nine days I couldn't count past five. Hanni said it'd come back and it came back. I can do a hundred and twelve again. I checked every morning." }
+      ] },
+      { s: 'jaehyun', f: 'neutral', t: "No. No counting. Not today. You go up, you come down. Nobody counts. Nobody times. Nobody says how it went." },
+      { s: 'jaesang-runners', f: 'neutral', t: "...No splits." },
+      { s: 'jaehyun', f: 'neutral', t: "No splits, Dad." },
+      { n: "They went up." },
+      { n: "Solar stayed at the bottom with her hands in her coat pockets over her pajamas and watched them go. Her brother first, at the pace that didn't change, the one he could have run in his sleep; and then, after the first twenty, not that pace. Slower. On purpose. Dropping back step by step until he was level with their father, who was not a runner, who had never been a runner, who went up a frozen flight of shrine steps in borrowed shoes the way he went up the steps of a courthouse: steadily, without hurry, with his head up, as if somebody at the top were expecting him and could wait." },
+      { n: "Halfway, their father slipped. On the frost in a cup. Not a fall. A hitch, a foot going, a hand going out to nothing." },
+      { n: "Jaehyun had his arm. Before Solar had finished breathing in. He'd had his arm the whole way; she saw that now; he'd been running at his father's elbow with his hand an inch off it the entire time, not touching, the way their father had walked behind their mother at New Year with his hand out at her waist, not quite there." },
+      { n: "Their father looked down at the hand on his arm. Then up at his son. They stood like that on the frozen steps, halfway, a long time, in the blue. Solar couldn't hear what they said. She didn't try." },
+      // CG: eqx-old-man-runs — frosted stone shrine steps going up into blue predawn under bare trees toward a small red torii; halfway up, a young man in a running jacket and a holed scarf holding the arm of an older man in a dark overcoat and pajama trousers who has slipped on the frost; at the foot of the steps, small, Solar in a coat over pajamas.
+      { n: "They went on up. Slower than anybody had ever gone up those steps. At the top, by the torii, against the sky going gray, two figures, side by side, both bent over with their hands on their knees, one of them because he'd run up a hundred and twelve stairs in the cold at his age and the other, Solar was quite sure, out of politeness." },
+      { n: "They came down the same way. When they reached her, at the bottom, their father's face was red and his breath was going up in clouds and his hair, which nobody in two lives had ever seen out of place, was standing up at the back like a boy's." },
+      { s: 'jaesang-runners', f: 'neutral', t: "...Well." },
+      { n: "He didn't say anything else. Solar watched him not say it. Every word that had always followed *well*, at every dinner, every recital, every report card laid on the table in the apartment on Seventy-Second Street: *well, what happened in the second half; well, what did the coach say; well, next time.* He didn't say any of them. He stood at the bottom of the stairs with his hands on his hips, breathing, and looked at his son, and said nothing at all about how it had gone." },
+      { choose: [
+        { t: "You were slow, Dad. Really slow.", notes: 3, then: [
+          { n: "Their father turned and looked at her. And laughed. Out loud. One short real bark of it in the frosted silence, so surprised out of him that he put his hand up to his mouth afterward, as if to check where it had come from." },
+          { s: 'jaesang-runners', f: 'happy', t: "I was. I was extraordinarily slow. I'd like that noted." },
+          { s: 'jaehyun', f: 'happy', t: "...Noted. Not timed. Noted." }
+        ] },
+        { t: "(Say nothing. Let it be theirs.)", notes: 3, then: [
+          { n: "She said nothing. She watched them stand there, two men at the bottom of a staircase in the cold, breathing in the same rhythm without knowing it, and let it be theirs, and their father looked at her not saying anything and gave her the smallest nod, the one he gave across boardrooms, that meant *thank you, that's handled*." }
+        ] },
+        { t: "Again tomorrow?", notes: 2, then: [
+          { s: 'jaesang-runners', f: 'neutral', t: "...If he'll have me." },
+          { s: 'jaehyun', f: 'neutral', t: "Six. Same time. Wear socks this time, Dad, I can see your ankles, it's upsetting." }
+        ] }
+      ] },
+      { n: "Walking home, ahead of them on the hill, Jaesang walked a step in front, the way he always had; and then, at the corner by the vending machine where Akihiko was very badly pretending to read the drinks, he stopped, and waited, without seeming to wait, until Jaehyun was beside him; and then walked on beside him, not in front." },
+      { n: "At the dorm gate Solji was on the step in her coat. Outside. In the cold, at six forty in the morning, with the notebook in her hands, the cream one, open. She'd come out to wait. She didn't ask how it had gone. She looked at the two of them, at her husband's hair standing up at the back, at his ankles; and she looked down at the notebook, and wrote something in it, and showed them." },
+      { n: "*Out together. Back together. 6:41.*" }
+    ] },
+    { after: '2/8', title: '10: did you see it', place: 'Naganaki Shrine · The Steps', time: 'After School', music: 'tender', scene: [
+      { bg: 'naganaki-shrine-winter' },
+      // BG: eqx-shrine-steps-snow — the long stone stairway up to Naganaki Shrine buried under fresh snow on a white February afternoon, the edges of the steps lost so the whole flight is one smooth white slope between dark trees, a red torii at the top, no footprints.
+      { n: "It had snowed for two days. Properly. The heavy wet kind that came in off the sea and didn't care that the town had no idea what to do with it, so that the trains ran late and the shops ran out of bread and the dorm's front steps disappeared under a drift that Akihiko shoveled at dawn, shirtless, until Mitsuru came out and told him to stop showing off for the fathers." },
+      { n: "The shrine steps were gone." },
+      { n: "Not gone. Buried. The snow had filled every cup in every step and then filled the steps themselves, edge to edge, so that from the bottom you couldn't see a single one of them: only a long smooth white slope going up between the black trees, unbroken, perfectly even, to the red torii at the top. You couldn't tell where one step ended and the next began. You couldn't tell there were steps at all." },
+      { n: "Jaehyun was standing at the bottom of it, looking up, in his running jacket and the scarf with eleven holes, with snow on his shoulders and in his hair, as if he'd been standing there a while." },
+      { s: 'jaehyun', f: 'neutral', t: "...I can't count it." },
+      { s: 'jaehyun', f: 'neutral', t: "I've been standing here twenty minutes trying. I can't see where they are. I know where they are. I know where every one of them is. I've known for ten years. And I'm looking at it and it's just white." },
+      { n: "He didn't sound upset. He sounded like somebody who'd been told something unexpected and good by a doctor and didn't believe it yet." },
+      { choose: [
+        { t: "Then don't.", notes: 3, then: [
+          { s: 'jaehyun', f: 'neutral', t: "Then don't. Yeah. That's what Dad'd say now. That's what Dad says now, that's the insane part. *Then don't.* He said it about the dishwasher on Friday." }
+        ] },
+        { t: "You could count it from memory.", notes: 2, then: [
+          { s: 'jaehyun', f: 'neutral', t: "I could. I did, actually, in my head, standing here. A hundred and twelve. Came out right. Of course it came out right." },
+          { s: 'jaehyun', f: 'sad', t: "...It didn't help. It's never once helped. I just thought it did, because I kept doing it." }
+        ] },
+        { t: "(Stand next to him. Look at the white with him.)", notes: 2, then: [
+          { n: "She stood next to him and looked. The slope went up white and smooth and soundless into the trees, and the snow was still coming, a little, the last of it, small flakes coming down slow out of a white sky onto a white stair, and there was nothing to count anywhere, and it was the quietest she'd ever heard him be." }
+        ] }
+      ] },
+      { s: 'jaehyun', f: 'neutral', t: "I'm going up. Not running. You can't run that. You'd break your neck. I'm going to walk up it. And I'm not going to count. Not out loud, not in my head. If I start, you hit me." },
+      { s: 'jaehyun', f: 'neutral', t: "And you stay at the top. Not the bottom. Go up first, round by the path, the back way, by the playground. Be at the top when I get there." },
+      { n: "She went round by the path. It took fifteen minutes in the snow, past the playground with the jungle gym turned into a white sculpture of itself, past the offering shelf with its little hats of snow on every rice ball and coin and folded paper, up the back way to the hall; and came round the corner of it to the top of the steps, to the torii, and looked down." },
+      { n: "He was a third of the way up. A dark figure on the white, small, coming up the slope through the falling snow; and behind him, the only marks on the whole long white stair, his footprints." },
+      { n: "They didn't line up. That was what she saw first. He wasn't putting his feet where the steps were. He couldn't see where the steps were. He was just walking up, a little to the left and then a little to the right, the way you'd walk up a hill, the way a child would, wherever the snow would hold him, and the prints went up behind him crooked and uneven and uncounted and his." },
+      // CG: eqx-did-you-see-it — looking down from beside a red torii at the top of a long shrine stairway buried in smooth snow, a young man in a dark running jacket and a holed scarf climbing up through falling snow, a single crooked line of his footprints the only mark on the whole white slope behind him.
+      { n: "Halfway, he stopped. He stood on the white, breathing, with his hands on his hips, and looked down at his own feet. She saw his lips move. Then stop. She saw him look up, at her, at the top, small, by the torii; and shake his head, once, to himself, the way you'd shake off a fly; and come on." },
+      { n: "At the top he stopped one step below her. Or where a step would be. He was red in the face and his breath was going up in clouds and there was snow to his knees and in his eyebrows and on the eleven holes in the scarf." },
+      { n: "He didn't say *how did I do*. She'd heard him say it ten thousand times, in two lives, at the top of things, at the end of games, to coaches and to their father across a table and to her, on a curb outside a stadium at night, with the floodlights going off one bank at a time. *How did I do.* He didn't say it." },
+      { s: 'jaehyun', f: 'neutral', t: "...Did you see it?" },
+      { n: "That was all. Not how. Whether. Whether somebody had been at the top, watching, while he did a thing for nobody, badly, crooked, in the snow." },
+      { choose: [
+        { t: "I saw it. All of it. Every step.", notes: 3, then: [
+          { s: 'jaehyun', f: 'neutral', t: "...You didn't count them." },
+          { s: 'solar', f: 'neutral', t: "No. I watched them." },
+          { n: "He looked at her. Then he looked back down the slope at his prints going away crooked into the snow, and his face did the thing at the mouth, and kept doing it, and he let it." }
+        ] },
+        { t: "You stopped halfway. You started counting, didn't you.", notes: 2, then: [
+          { s: 'jaehyun', f: 'flustered', t: "Fifty-one. I got to fifty-one. Out of nowhere. My mouth just did it." },
+          { s: 'jaehyun', f: 'happy', t: "...And then I looked up and you were up here and I thought, who cares. Who cares what step this is. She's up there. That's the top. And I stopped." }
+        ] },
+        { t: "(Don't answer. Hold your hand out and pull him up the last one.)", notes: 3, then: [
+          { n: "She held out her hand. He looked at it. Then he took it, his glove wet and cold, and she pulled, and he came up the last one, the one that wasn't there, onto the flat at the top beside her, by the torii, and didn't let go of her hand for a second after he was standing." },
+          { s: 'jaehyun', f: 'neutral', t: "...Yeah. You saw it." }
+        ] }
+      ] },
+      { n: "They sat on the top step. In the snow. It soaked straight through her skirt and his track pants and neither of them moved. Below them the town was white and quiet, the roofs gone soft, the river a dark line through it, the dorm on its hill with every window lit in the middle of the afternoon because it was so gray." },
+      { s: 'jaehyun', f: 'neutral', t: "I'm going home. When there's a door. I'm going home with them. Mom and Dad. And I'm going to keep running. Wherever there are stairs. There are always stairs." },
+      { s: 'jaehyun', f: 'neutral', t: "And I'm not going to count them. I'm not going to time them. I'm not going to tell anyone how it went. I'm going to run them because I like going up stairs. Turns out I like it. I didn't know. I thought I did it to be good at it." },
+      { s: 'jaehyun', f: 'sad', t: "...You asked me once. Last January, on these steps. What I was running. I didn't answer. I didn't know." },
+      { s: 'jaehyun', f: 'neutral', t: "Neither. I'm just running. That's allowed. It's taken me a whole other universe to work out it's allowed." },
+      { choose: [
+        { t: "Big bro.", notes: 3, then: [
+          { n: "His ears went red. At the tips, at once, in the cold. He looked away, fast, at the town." },
+          { s: 'jaehyun', f: 'flustered', t: "...It's a contact name. I've told you. It's for phones." },
+          { s: 'jaehyun', f: 'neutral', t: "...Say it again, though. Nobody's here. Nobody's counting." },
+          { s: 'solar', f: 'neutral', t: "Big bro." }
+        ] },
+        { t: "I'll be at the top. Wherever it is. Whenever you look up.", notes: 3, then: [
+          { s: 'jaehyun', f: 'neutral', t: "...You'll be at the top of a lot of things, Sol. In a lot of places. I can't look up at all of them." },
+          { s: 'jaehyun', f: 'happy', t: "I'll look up anyway. Out of habit. That one I'm keeping." }
+        ] }
+      ] },
+      { n: "He took the notebook out of his jacket. The cream one, their mother's. Soft-covered, the pencil in the spine. Most of it was hers now again, since December; she'd started writing in it every morning, small, crooked, slanted, the hand she didn't remember being hers, and he'd stopped writing in it at all, because it wasn't his job any more." },
+      { n: "He opened it at the newest page. Under their mother's line from that morning, *Out early. Snow. Back when he's back.*, he wrote something, and tore the corner of the page off very carefully along a fold, and gave the torn piece to Solar." },
+      { n: "It said: *Up. Didn't count. She saw it.*" },
+      { n: "Then, in front of her, he put the notebook down on the top step, open, in the snow, and took a photograph of it with his phone. The page, the pencil, the white. He showed her the picture. He didn't send it to anybody. He looked at it for a while, and then he put the phone away." },
+      { s: 'jaehyun', f: 'neutral', t: "That's the last one. Of the procedure. I've been writing you procedures since April. Three knocks. Left hand. Back by eight. I had a whole last step planned. For the door, when there's a door." },
+      { s: 'jaehyun', f: 'neutral', t: "There isn't one. I worked it out on the way up. The last step's you go through it. That's it. That's the whole step. You don't count it, you don't time it, you don't ask anybody how you did. You just go through." },
+      { n: "Something settled in Solar on the top step, in the snow, under the torii. Heavy and sure and quiet, the way her brother's hand had been on their father's arm on a frozen stair in January; a card turning all the way round, the Emperor, the one that had always been about who was in charge and was, it turned out, about who was watching. It felt like being seen do something badly by the one person who would never once tell you how it went." },
+      { n: "They went down the back way, by the path, by the playground, together. They didn't go down the steps. Jaehyun said he wanted to leave them the way they were, with only one line of prints on them, crooked, going up, and none coming down." },
+      { n: "When they looked back from the bottom, from the road, it was snowing again, softly, and the prints were already filling; and by the time they got to the dorm, Solar was sure, the stair would be white and smooth and uncounted again from top to bottom, as if nobody had ever been up it at all; and he didn't seem to mind in the least." }
+    ] }
+  ],
+  // After MAX (February): he never closes; he goes home on 3/6 with the house. Plays at his home, rotating.
+  afterMax: [
+    { place: 'Naganaki Shrine · The Steps', time: 'After School', scene: [
+      { bg: 'naganaki-shrine-winter' },
+      { n: "He was running the steps. Not at the pace that didn't change. At a different one every time; fast and then very slow and then fast again, for no reason Solar could see, and at the top, instead of turning at the torii, he stood there for a moment looking at the town, and then came down." },
+      { n: "At the bottom, on the bottom step, there was a paper cup of hot barley tea with a lid on it, steaming. Nobody else was there. Solar knew whose it was. Their father had started leaving one at four o'clock on the bottom step on his way back from the station, and not staying, and not saying." },
+      { s: 'jaehyun', f: 'neutral', t: "He doesn't stay. He doesn't watch. He puts it there and goes. I asked him why. He said, *so you'll know someone came by.*" },
+      { s: 'jaehyun', f: 'happy', t: "...It's always too hot. He doesn't know how long it takes me. He doesn't time it. It's perfect. It's the worst tea I've ever had." },
+      { choose: [
+        { t: "(Sit on the step with him while it cools.)", notes: 3, then: [
+          { n: "She sat with him on the bottom step while it cooled, which took a long time in the cold, and he passed it to her for the first sip, the way you'd pass someone the first sip of anything that was a gift, and it burned her mouth, and she said so, and he laughed." }
+        ] },
+        { t: "How many today?", notes: 1, then: [
+          { s: 'jaehyun', f: 'neutral', t: "No idea." },
+          { n: "He said it so happily that she didn't ask again." }
+        ] }
       ] }
     ] }
   ]

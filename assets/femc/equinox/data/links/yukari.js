@@ -26,7 +26,8 @@
    Solstice link standing. Yukari has no 'happy' portrait: her smiles are written in narration.
    Flags this file sets: eqx-yukari-arrow (rank 1: Solar keeps last year's arrow). Nothing reads it yet.
    Rank 2 (after 4/21): reads eqx-yukari-arrow and ifEvent eqx-knock; sets eqx-yukari-frame (Solar keeps the fourth frame).
-   Nothing reads the new flag yet. */
+   Nothing reads the new flag yet.
+   Ranks 9–10 written (Nov 20, round 5): 9 'back, not arms (again)' (after 1/10), 10 'from behind' (MAX, after 2/21) and two afterMax. [INVENTED]: her mother safe on every path (midnight hatsumode 12/31 and home on 1/3 / a rabbit New Year card dated April 9 / invited to graduation on 3/4); Yukari teaches Solar to shoot with her hands on Solar's back; her last arrow of three years is shot with Solar behind her, out of sight; the third-years' last arrows stay on the target board till the blossom; on the dead.junpei path she can't loose until then. Sets eqx-yukari-shot-gold / -sand, eqx-yukari-last-arrow, eqx-yukari-roof-frame / -roof-arrow. CG comment: eqx-from-behind. */
 (window.FEMC_GAME_LINKS ||= []).push({
   id: 'yukari', name: 'Yukari Takeba', short: 'Yukari', arcana: 'Lovers', numeral: 'VI', from: 'Persona 3', kind: 'sees',
   romance: null, starts: '4/8', lodging: 'dorm',
@@ -1067,6 +1068,243 @@
       { s: 'yukari', f: 'neutral', t: "You're where I can see you. I'm just saying. I'm not counting. I'm just noticing." },
       { s: 'yukari', f: 'neutral', t: "...And I'm where you can see me. That's the deal now. That's the whole deal. I don't know what it's for yet." },
       { n: "Down the hall, Solar's mother's radiator knocked twice, and somewhere on the floor below, very faintly, someone's door answered it, a soft wooden settle in the cold; and Yukari, in the dark, turned her head on the pillow, not to the door, not to the window, but toward Solar, and kept it there, and fell asleep like that, and didn't move all night." }
+    ] },
+    // Rank 9 (after 1/10, Monday, the first club day of the new term: the range in January, the hill road at dusk). What
+    // Yukari did about her mother: eqx-yukari-mom-newyear (she came to Naganaki at midnight on the 31st, before the
+    // household's daytime visit on 1/1; Yukari stood beside her and didn't look at the fireworks; she went home safe on the
+    // 3rd) / eqx-yukari-mom-spring (April; her mother sent a New Year card with the date in it) / eqx-yukari-mom-hers (Yukari
+    // answered on Christmas morning: "come in March, for graduation"). Her mother is safe on every path; nothing decides her
+    // beyond that. Yukari makes Solar shoot ("back, not arms"). Reads eqx-yukari-door-held / -hers, eqx-yukari-turned,
+    // eqx-yukari-arrow, dead.shinjiro, dead.aigis. Sets eqx-yukari-shot-gold (Solar hits the target) or eqx-yukari-shot-sand
+    // (into the sand bank). Cosmetic.
+    { after: '1/10', title: '9: back, not arms (again)', place: 'Gekkoukan High · Archery Range', time: 'After School', music: 'tender', scene: [
+      { bg: 'eqx-archery-range-winter' },
+      { n: "The first club day of the new term the range was so cold the bowstrings sang when you touched them. There'd been snow on the twenty-fourth and it was still in the shade of the targets' roof, gray and hard, and the sand bank behind the targets was frozen in ridges, and the cherry trees along the fence held their bare black arms up to a white sky that looked as if it had been wiped clean with a cloth." },
+      { n: "Yukari was alone on the line. The others had gone at four, the captain last, with a look at Yukari that Solar couldn't read, and now it was half past and Yukari was standing in her whites with the pink hoodie over them and the white ribbon round the grip of her bow, not shooting. Holding the bow at her side. Looking at the target." },
+      { n: "She didn't turn round. She said, to the target, *you're late*, and Solar realized she'd known exactly when Solar came through the gate, without looking, by sound." },
+      { s: 'yukari', f: 'neutral', t: "Don't sit on the bench. You're not watching today. You're shooting." },
+      { s: 'yukari', f: 'neutral', t: "I've got a spare bow. Kids' draw weight. The first-years use it. Don't be insulted. You'd be insulted by the real one in about four seconds, it'd take your arm off." },
+      { choose: [
+        { t: "I haven't shot since last year.", notes: 2, then: [
+          { s: 'yukari', f: 'neutral', t: "I know. I was there. You were terrible. You held it with your arms. Everybody holds it with their arms." },
+          { s: 'yukari', f: 'neutral', t: "Back, not arms. I told you in April a year ago. I'm going to tell you again till it goes in." }
+        ] },
+        { t: "(Take the bow.)", notes: 3, then: [
+          { n: "She took it. It was lighter than she remembered and the grip was cold and somebody had wrapped it in pink tape, badly, a first-year, and Yukari watched her take it and nodded once, as if Solar had passed something." }
+        ] }
+      ] },
+      { n: "Yukari stood behind her on the line. Not beside. Behind, close, the way you'd stand behind someone at a sink to show them how to wash a pan, and put her hands on Solar's shoulder blades, both of them, flat, through her coat." },
+      { s: 'yukari', f: 'neutral', t: "Here. That's where it comes from. Not your hands. Your hands just hold. This pulls. Feel that? When you draw, I want to feel these come together. Like you're closing a door behind you with your back." },
+      { n: "Solar drew. Badly. Her arms did it, her shoulders up round her ears, the string biting her fingers through the glove; and Yukari's hands on her back pressed, once, a correction, *down*, and her shoulders went down, and something under Yukari's palms moved together like two doors meeting, and the bow came back the last of the way by itself." },
+      { s: 'yukari', f: 'neutral', t: "...There. That. Hold it. Don't look at me. Look at the gold." },
+      { s: 'yukari', f: 'neutral', t: "You're going to want to look back and check I'm still here. Don't. I'm here. My hands are on your back. You can feel me. You don't have to see me." },
+      { n: "Her voice changed on the last part. Only a little. Solar heard it go, the way you hear a string go a fraction slack." },
+      { choose: [
+        { t: "(Don't look back. Loose.)", notes: 3, flag: 'eqx-yukari-shot-gold', then: [
+          { n: "She didn't look back. She looked at the gold, and felt the two hands on her back, warm through the coat, and let go." },
+          { n: "The string slapped her arm guard. The arrow went. Not in the gold. Not near it. But in the target, in the outer white, at the bottom, at an angle, a short ugly arrow stuck in the straw like a dropped pencil; and it was in, and it stayed." },
+          { n: "Behind her, Yukari made a sound she'd never heard her make. A laugh that started in her chest and came out her nose. She didn't take her hands off Solar's back." },
+          { s: 'yukari', f: 'neutral', t: "...Terrible. Completely terrible. It's in. It's in the target. You didn't look back." }
+        ] },
+        { t: "(Look back. Just once.)", notes: 2, flag: 'eqx-yukari-shot-sand', then: [
+          { n: "She looked back. Just her eyes, just once, over her shoulder, at Yukari's face. Yukari was looking at the target, not at her; and as Solar's eyes moved, her fingers moved, and the string went, and the arrow went somewhere over the top of the target into the frozen sand bank behind it with a sound like a spade." },
+          { s: 'yukari', f: 'neutral', t: "...You looked." },
+          { s: 'solar', f: 'neutral', t: "I wanted to see you." },
+          { s: 'yukari', f: 'sad', t: "I know. I know you did. That's the thing. That's exactly the thing. You were right there with my hands on you and you still had to see." },
+          { s: 'yukari', f: 'neutral', t: "...It's okay. That's what I'm like too. Now you know how it feels from the front. Again. Back, not eyes." }
+        ] }
+      ] },
+      { n: "They shot for an hour. Solar hit the target three times in thirty. Yukari didn't shoot at all. She stood behind her the whole hour with her hands on Solar's shoulder blades, and on the last arrow, the thirtieth, Solar felt her take the hands away, before the draw, and step back, one step, two, onto the boards behind the line; and Solar drew, on her own, with her back, and didn't look round to check, and the arrow went into the sand." },
+      { s: 'yukari', f: 'neutral', t: "...Sand. Good. Sand's good. Sand means you didn't look." },
+
+      { place: 'Iwatodai · Hill Road', time: 'Evening', bg: 'outside-daytime-neighborhood', music: 'tender', soft: true },
+      { n: "They walked home up the hill road at five with the bow cases over their shoulders and the light going off the sky in one long blue breath. The streetlamps came on. Yukari walked on Solar's left, the way she always had, close, not touching." },
+      { ifFlag: 'eqx-yukari-mom-newyear', then: [
+        { s: 'yukari', f: 'neutral', t: "She came. At New Year. I didn't tell you properly. You were with everybody on the first, at the shrine, in the daytime. She came the night before. Midnight. The bells." },
+        { s: 'yukari', f: 'neutral', t: "In her stupid sunglasses. At midnight. At a shrine. In the dark. Everyone looking at her. She doesn't care. She's never cared. She wore them so people would look and then she'd pretend she didn't want them to." },
+        { s: 'yukari', f: 'neutral', t: "I stood right next to her. The whole time. I didn't look at the fireworks. I didn't look at the bonfire. I looked at her. She noticed. She said *Yuka-chan, the fireworks are that way*, and I said I know, and kept looking at her." },
+        { s: 'yukari', f: 'sad', t: "She cried. At the fireworks. She said it was the fireworks. She held my arm with both hands so tight I had marks in the morning. She said I'd grown. I haven't. I've been this height since I was fifteen." },
+        { s: 'yukari', f: 'neutral', t: "Nothing knocked. All night. I had my bow case on my back in the crowd like a total psycho and nothing knocked and she went home on the third on the bullet train and she called me from the platform at the other end, and from her front door, and from her kitchen. Three calls. She's never called me three times in one day in my life." },
+        { s: 'yukari', f: 'neutral', t: "...She's fine. She's at home. She's safe. I keep saying it. She's fine. I was right next to her and she's fine." }
+      ] },
+      { ifFlag: 'eqx-yukari-mom-spring', then: [
+        { s: 'yukari', f: 'neutral', t: "She sent a card. For New Year. With a picture of a rabbit on it, because it's the year of the rabbit, and she's never once sent me a New Year card in my life. On the back she wrote the date. *April 9th. Range? Lunch?*" },
+        { s: 'yukari', f: 'neutral', t: "With a question mark. Two question marks. She asked. On a card. In writing. She did the voice for about a week after I said April, the hurt one, on the phone. And then she sent a card with a rabbit and two question marks." },
+        { s: 'yukari', f: 'sad', t: "I've got it on my desk. In Fuuka's room. I look at it every night. I don't know if I'll be here in April. Nobody knows. She doesn't know that. I'm going to look at the card anyway. It's a date. It's got a date on it. Things with dates on them feel like they're going to happen." }
+      ] },
+      { ifFlag: 'eqx-yukari-mom-hers', then: [
+        { s: 'yukari', f: 'neutral', t: "I called her back. On Christmas morning. You said it was mine to say and I sat on it for two weeks and I called her on Christmas morning at seven while everybody was still asleep and the tree lights were still on." },
+        { s: 'yukari', f: 'neutral', t: "I said: not New Year. I said: come in March. For graduation. On the fourth. Sit in the parents' seats. Wear the sunglasses. I don't care. Come and see me get the certificate." },
+        { s: 'yukari', f: 'sad', t: "It was the first thing I've asked her for since I was nine. She didn't say anything for so long I thought the line had gone. Then she said *yes* in a voice I've never heard her use. Like somebody had given her something." },
+        { s: 'yukari', f: 'neutral', t: "...So she's coming. In March. Unless there's no March. I'm not thinking about that. I'm thinking about her in the parents' seats in sunglasses being embarrassing. That's what I'm thinking about." }
+      ] },
+      { ifCount: { of: ['eqx-yukari-mom-newyear', 'eqx-yukari-mom-spring', 'eqx-yukari-mom-hers'], max: 0 }, then: [
+        { s: 'yukari', f: 'neutral', t: "My mom called. On New Year's Day. Just to say happy New Year. I said it back. That was it. Two minutes. It was the best two minutes. I didn't ask her anything and she didn't ask me anything and we just said it." }
+      ] },
+      { n: "At the top of the hill, where the road turned toward the dorm, Yukari stopped under a lamp and turned round and looked back down it, the whole way, at the town and the river and the dark place on the far side where a house stood empty with its gate off the catch. She looked for a long time. Then she turned back and looked at Solar." },
+      { s: 'yukari', f: 'neutral', t: "I'm still doing it. Turning round. I want you to know I know. I'm not pretending I've stopped." },
+      { ifFlag: 'eqx-yukari-door-hers', then: [
+        { s: 'yukari', f: 'neutral', t: "But I let go of that handle. In November. On my own. And it didn't open. You were right there and you didn't put your hand on mine and I let go and it stayed shut." },
+        { s: 'yukari', f: 'sad', t: "I think about that every time I turn round. That it stayed shut. That I didn't have to hold it." }
+      ] },
+      { ifFlag: 'eqx-yukari-door-held', then: [
+        { s: 'yukari', f: 'neutral', t: "We held that door shut all hour. In November. Your hand on mine. I think about it every time I turn round. That it took two of us. That I couldn't on my own." },
+        { s: 'yukari', f: 'sad', t: "I'd like to find out if I could. Before March. Just once. I'd like to know." }
+      ] },
+      { ifFlag: 'dead.shinjiro', then: [
+        { s: 'yukari', f: 'sad', t: "I couldn't hold the one on the steps. In October. I had my hands lit up all the way up the rope and I got to the top and Akihiko-senpai had him on his back and there was nothing to put them on." }
+      ] },
+      { choose: [
+        { t: "You don't have to stop turning round. Just know I'm here when you don't.", notes: 3, then: [
+          { s: 'yukari', f: 'neutral', t: "...That's the hard part. The when I don't." },
+          { s: 'yukari', f: 'neutral', t: "Okay. Okay. I'll practise. Like the bow. Back, not eyes. Thirty in an hour and I'll get three." }
+        ] },
+        { t: "(Turn round with her. Look back down the hill too.)", notes: 3, then: [
+          { n: "She turned round and looked back down the hill with her, the whole way, the town and the river and the dark. Side by side under the lamp, two girls with bow cases looking back at where they'd come from. Yukari looked at her, sideways, surprised; and then laughed, short, through her nose." },
+          { s: 'yukari', f: 'neutral', t: "...Idiot. Now we're both doing it. Now nobody's looking where we're going." },
+          { s: 'solar', f: 'neutral', t: "We know where we're going. It's the dorm. It's been the dorm all year." },
+          { s: 'yukari', f: 'neutral', t: "...Yeah. Yeah, okay. It's been the dorm all year." }
+        ] }
+      ] },
+      { n: "They turned round. They walked the last of the hill to the dorm with the lamps on and their breath going up, and at the step Yukari stopped and looked at the four pale gouges in the doorframe at the height of a dog's head, the way everybody did, and then reached out and touched them, quickly, with two fingers, the way you'd touch wood for luck, and went in ahead of her without looking back." }
+    ] },
+    // Rank 10, MAX (after 2/21, Monday: after the 2/18 op; the range on the last club day before graduation, then the dorm
+    // roof at night). Her "where I can see you" answered: the last arrow of her three years, shot with Solar behind her and
+    // out of sight; she doesn't turn round. Reads dead.junpei (Yukari sat in the dent on 2/19; she'll write *won* on 3/1),
+    // eqx-iori-dead, eqx-yukari-shot-gold / -sand, eqx-yukari-mom-*, eqx-yukari-frame (the fourth frame), eqx-yukari-arrow
+    // (last year's arrow), dead.shinjiro, dead.aigis, eqx-her-call. Sets eqx-yukari-last-arrow (always) and one of
+    // eqx-yukari-roof-frame / eqx-yukari-roof-arrow (cosmetic). Graduation (3/4) is Act V's; nothing here pre-empts it.
+    { after: '2/21', title: '10: from behind', place: 'Gekkoukan High · Archery Range', time: 'After School', music: 'tender', scene: [
+      { bg: 'eqx-archery-range-winter' },
+      { n: "The last club day before graduation was gray and soft and dripping. The snow had gone from the shade of the targets' roof at last. The sand bank was dark and wet. Somebody had left a window open in the clubhouse, and a radio in there was playing the same graduation song every radio in Japan played in February, thin and far off, over and over, like a thing being practised." },
+      { ifFlag: 'dead.junpei', then: [
+        { n: "Yukari hadn't come to the range since the eighteenth. The captain had told Solar, at the gate, in a low voice, as if it were a medical thing. She'd come today because it was the last day, and because, the captain said, she'd said she'd come, and she always did what she'd said." },
+        { n: "She was on the line. Not shooting. She had an arrow nocked and the bow half drawn and she'd been standing like that, the captain said, for about four minutes. Her arms were shaking. Her back wasn't doing it. Her arms were." },
+        { n: "Solar knew why. She'd been in the lounge on the nineteenth at ten at night when Yukari came down and sat in the dent at the left end of the couch, deliberately, with her knees up and the remote in her hand, and turned the television on loud to something stupid and sat there with her face perfectly still until the screen went to the menu. Nobody had said anything to her. She hadn't said anything to anybody. She'd sat in it every night since." },
+        { n: "Yukari let the string down. Slowly, the way you're supposed to, not just letting go, and lowered the bow, and stood with it at her side, and didn't turn round." },
+        { s: 'yukari', f: 'sad', t: "...I can't. I keep drawing and I can't let go. My fingers won't. I've been doing this since I was twelve and my fingers won't open." },
+        { s: 'yukari', f: 'sad', t: "Akihiko-senpai's hands won't close and mine won't open. We're a matching set. Somebody should put us on a shelf." }
+      ], else: [
+        { n: "Yukari was on the line. Shooting. Six arrows, eight, ten, into the gold, the old rhythm, draw and hold and loose, and she didn't turn her head. Not once. Not on any of them. Solar stood at the gate and watched her not do it for ten arrows and felt something go loose in her own chest that had been tight since April." },
+        { s: 'yukari', f: 'neutral', t: "...You're late. Again. You're always late to the last one. Last year too." }
+      ] },
+      { ifFlag: 'eqx-her-call', then: [
+        { s: 'yukari', f: 'neutral', t: "Did you hear him? On the rope? Junpei? *IT'S HER CALL.* He's been practising that in the shower for two months. Everybody heard him. Ken thought he had a girlfriend." },
+        { s: 'yukari', f: 'neutral', t: "...He was right, though. That's the worst part. He was so loud and so right. I'm going to have to tell him at graduation and he's going to be unbearable." }
+      ] },
+      { ifFlag: 'eqx-iori-dead', then: [
+        { s: 'yukari', f: 'sad', t: "I found him at the stone. Junpei's dad's. In January. At midnight. Sitting with his back to it, talking. I sat with him. I didn't say anything. He talked for two hours. None of it was a joke." }
+      ] },
+      { s: 'yukari', f: 'neutral', t: "Okay. I want to do something. It's the last time I'll shoot on this range. After graduation it's not mine. I want the last one to be a certain way." },
+      { s: 'yukari', f: 'serious', t: "I want you behind me. Not at the gate. Not on the bench. Not where I can see you. Behind. On the boards. Back by the wall." },
+      { s: 'yukari', f: 'serious', t: "And I'm not going to look. Not before. Not during. Not after it lands. I'm going to shoot and I'm going to stand there, and I'm going to know you're there without checking." },
+      { s: 'yukari', f: 'sad', t: "...That's what I'd like. That's the whole thing. I'd like to find out I can." },
+      { choose: [
+        { t: "(Go and stand at the back wall. Out of her sight.)", notes: 3, then: [
+          { n: "She went to the back of the shooting hall, across the boards, to the wooden wall where the bows hung on their pegs in a row, and stood with her back against it, and her hands at her sides, out of sight. She didn't say *I'm here*. Saying it would have been the same as being seen." }
+        ] },
+        { t: "I'll be at the wall. I won't say anything. You'll just have to believe me.", notes: 3, then: [
+          { s: 'yukari', f: 'sad', t: "...That's the worst thing you could say. That's exactly the right thing. You're so annoying." },
+          { n: "Solar went to the back wall and stood against it, under the pegs where the bows hung in a row, out of sight, and didn't say anything else." }
+        ] }
+      ] },
+      { n: "Yukari faced the target. She drew." },
+      { ifFlag: 'dead.junpei', then: [
+        { n: "Her arms shook. Solar could see it from the back wall, the bow trembling at the top of the draw, the string at the corner of Yukari's mouth, the arrow's point wavering in a small circle round the gold. Four seconds. Eight. Her head moved. A degree. To the left, toward the gate, toward where Solar had always stood; and stopped; and Solar saw her shoulders, under the pink hoodie, come together. Not her arms. Her back. Like two doors meeting." }
+      ], else: [
+        { n: "Her back came together. Solar saw it from the wall, under the pink hoodie: the two shoulder blades closing like doors. The bow came to full draw and held, perfectly still, the string at the corner of her mouth, the white ribbon round the grip. Her head didn't move. Not a degree." }
+      ] },
+      { n: "She loosed." },
+      { n: "The arrow went. The string sang in the cold. And the arrow went into the gold, the very middle of it, with the small hard sound of something arriving exactly where it was meant to; and Yukari stood on the line with the bow out in front of her, after, the follow-through, and didn't lower it, and didn't turn round." },
+      { flag: 'eqx-yukari-last-arrow' },
+      // CG: eqx-from-behind — an empty winter archery range seen from the back of the wooden shooting hall, Yukari Takeba on the line in club whites and a pink hoodie with her bow still raised in follow-through and a white ribbon round the grip, an arrow in the centre of the far target; in the foreground, out of her sight, Solar standing against the back wall under a row of hanging bows.
+      { n: "She stood like that for a long time. Ten seconds. Twenty. The range dripped. A crow walked along the top of the target roof and looked at the arrow. Yukari didn't turn round." },
+      { s: 'yukari', f: 'neutral', t: "...You're there." },
+      { n: "Not a question. She said it to the target. And then she lowered the bow, and stood with it at her side, facing away, and her shoulders went, once, and she let them." },
+      { s: 'yukari', f: 'sad', t: "I didn't look. I didn't look and you were there. I can feel it. I can feel exactly where you are. I don't know how. Back, not eyes." },
+      { ifFlag: 'dead.junpei', then: [
+        { s: 'yukari', f: 'sad', t: "...I couldn't feel him. On the rope. I was above him. I didn't look down. Fuuka said don't look down and I didn't, I climbed, and he was right there below me and I couldn't feel him and then I couldn't hear him." },
+        { s: 'yukari', f: 'sad', t: "I've been sitting in his spot on the couch every night so somebody's in it. So it's not just a dent. I don't know if that's holding on or letting go. I can't tell anymore. They feel the same." }
+      ] },
+      { choose: [
+        { t: "(Stay at the wall. Let her come to you.)", notes: 3, then: [
+          { n: "She stayed where she was. After a while Yukari put the bow on its stand, and took off her glove, finger by finger, and walked back across the boards toward the wall without hurrying, and stopped in front of Solar, close, the way she stood now; and then put her forehead on Solar's shoulder, and left it there, and Solar put her arms round her, and the range dripped round them both." }
+        ] },
+        { t: "(Walk to the line. Stand beside her. Not behind, not in front.)", notes: 3, then: [
+          { n: "She walked across the boards to the line and stood beside her. On her left, the way they walked. Not touching. Facing the target. Yukari didn't look at her. She didn't need to. After a while her shoulder came against Solar's, the whole weight, and stayed there." }
+        ] }
+      ] },
+
+      { place: 'Iwatodai Dorm · Rooftop', time: 'Night', bg: 'iwatodaidorm-roof-night', music: 'tender', soft: true },
+      { n: "On the roof that night, at ten, with the planters wet and dark and the bay black and the town's lights going down to the water, Yukari had something in her hand. She'd brought it up from Fuuka's room in her pocket. She held it out on her palm under the light from the stairwell door." },
+      { ifFlag: 'eqx-yukari-frame', then: [
+        { n: "A strip of four photographs. The photo booth by the arcade, from April. The first three frames Solar had seen a hundred times: the two of them pulling faces, the two of them not, Yukari looking at Solar while Solar looked at the lens. And the fourth frame, cut off, the one Solar had kept since April in her own desk drawer. Yukari had it. Solar had given it to her, she realized, without remembering when; or Yukari had taken it, and it didn't matter which." },
+        { n: "In the fourth frame Yukari was looking at the lens. Straight at it. Not at Solar. The only frame of the four." },
+        { s: 'yukari', f: 'neutral', t: "That's the only picture of me all year where I'm not checking where you are. In the fourth frame. In April. I didn't know I'd done it until I saw it." },
+        { s: 'yukari', f: 'neutral', t: "I want to put it back with the other three. Make it a strip again. I want you to have the strip. The whole thing. Me checking on you three times and once not." },
+        { choose: [
+          { t: "(Take it. Keep the whole strip.)", notes: 3, flag: 'eqx-yukari-roof-frame', then: [
+            { n: "She took it. Four frames, a little curled, the edge of the fourth not quite square where it had been cut. She held them together in her fingers under the stairwell light. Three of Yukari looking at her. One of Yukari looking at the world." },
+            { s: 'yukari', f: 'neutral', t: "...Keep that one on top. The fourth. That's the one I'd like you to look at when you're— wherever. That's the one I'd like you to remember." }
+          ] },
+          { t: "You keep it. It's the one where you're looking at the world.", notes: 3, then: [
+            { s: 'yukari', f: 'neutral', t: "...Yeah. Okay. Yeah. I'll keep that one. You keep the three where I'm looking at you. Then we've both got the half we need." },
+            { n: "She tore the strip, carefully, along the line between the third frame and the fourth, the way you'd tear a ticket, and gave Solar the three, and kept the one, and put it in the inside pocket of her hoodie and zipped it." }
+          ] }
+        ] }
+      ], else: [ { ifFlag: 'eqx-yukari-arrow', then: [
+        { n: "An arrow. Not hers. The one Solar had kept since another year, from the range, the first arrow she'd ever got into a target; the one she'd shown Yukari in April and Yukari had pretended not to recognize. Yukari must have taken it out of the cup on Solar's desk. She held it out flat across both palms." },
+        { s: 'yukari', f: 'neutral', t: "Today's goes on top of the target board at the range. That's tradition. The last arrow of the third-years stays there till the cherry blossom. Mine's up there now. In the gold." },
+        { s: 'yukari', f: 'neutral', t: "I asked the captain. She said one more could go up. From somebody who wasn't in the club. If I vouched. I vouched." },
+        { choose: [
+          { t: "Put it up next to yours.", notes: 3, flag: 'eqx-yukari-roof-arrow', then: [
+            { s: 'yukari', f: 'neutral', t: "...Okay. Tomorrow. Before school. Next to mine. Two arrows. The best one and the worst one. Nobody'll know which is which. Well. Everybody'll know." }
+          ] },
+          { t: "Keep it. You put it up somewhere you'll see it.", notes: 3, then: [
+            { s: 'yukari', f: 'neutral', t: "...Somewhere I'll see it. Yeah. I've got just the place. It's a dumb place. I'm not telling you. You'll have to trust me." }
+          ] }
+        ] }
+      ], else: [
+        { n: "Her phone. She held it out, the screen lit. A photograph. From the range that afternoon; the captain had taken it, from the gate, without telling either of them: Yukari on the line with her bow still up in follow-through and, in the background, against the back wall, small, a girl standing with her hands at her sides under a row of hanging bows." },
+        { s: 'yukari', f: 'neutral', t: "I didn't see you. When I shot. This is the first time I've seen where you were. You were exactly where I felt you." },
+        { s: 'yukari', f: 'neutral', t: "...I'm sending it to my mom. With no caption. She'll know." }
+      ] }] },
+      { n: "They sat on the edge of the wet planter, side by side, and looked at the bay. Yukari didn't turn round to check the stairwell door, or the street, or the dark on the far side of the river where a house stood empty. She looked at the water. Out loud, after a long time, quietly, she said:" },
+      { s: 'yukari', f: 'neutral', t: "First night. A year ago. I said I'd walk you up because somebody had to. That was a lie. I told you that. I wanted to." },
+      { s: 'yukari', f: 'neutral', t: "This year I wanted you where I could see you. Every second. That was true. I'm not taking it back." },
+      { s: 'yukari', f: 'sad', t: "...And now I'd like you wherever you want to be. And I'd like to not need to see it. I'd like to just know. Like the wall. I think I can. I found out today I can." },
+      { s: 'yukari', f: 'neutral', t: "That's not me saying go. Don't you dare. That's me saying I'll be fine if you do. Which is worse. Which is the worst thing I've ever said to anybody. I'm going to go to bed now before I say anything else." },
+      { n: "She got up. She went to the stairwell door and opened it and stood there with the light behind her, and Solar watched her do it, the whole year in her shoulders, the reflex; and Yukari didn't look back. She went down the stairs. Solar heard her on them, steady, all the way down, not stopping, and the door of Fuuka's room open and close." },
+      { n: "Then, a minute later, her phone on the planter beside her." },
+      { phone: [
+        { from: 'yukari', t: "didnt look back" },
+        { from: 'yukari', t: "on the stairs. you saw. dont say anything" },
+        { from: 'yukari', t: "night" }
+      ], contact: 'Yukari Takeba' }
+    ] }
+  ],
+  // After MAX. Shown in order, then rotated (the range, Monday / Wednesday / Friday after school).
+  afterMax: [
+    { place: 'Gekkoukan High · Archery Range', time: 'After School', scene: [
+      { bg: 'eqx-archery-range-winter', music: 'tender' },
+      { n: "The first-years had asked Yukari to teach them, now that she wasn't in the club any more, which made no sense and which she'd agreed to at once. She stood behind a girl of fifteen on the line with her hands flat on the girl's shoulder blades and said *back, not arms*, and *there, that*, and *don't look at me, look at the gold*." },
+      { s: 'yukari', f: 'neutral', t: "...Don't laugh. You're on the bench. Benches don't laugh." },
+      { choose: [
+        { t: "(Don't laugh. Watch her teach.)", notes: 3, then: [
+          { n: "She didn't laugh. She watched. The first-year loosed, and missed, and turned round to check if Yukari had seen, and Yukari said *you looked*, very gently, the way somebody had said it to her, and the girl went red, and nocked another arrow, and didn't turn round." }
+        ] },
+        { t: "You're good at this.", notes: 2, then: [
+          { s: 'yukari', f: 'neutral', t: "...I'm terrible at this. I keep wanting to fix their arms with my hands. I keep stopping myself. I'm stopping myself about eleven times a minute." },
+          { s: 'yukari', f: 'neutral', t: "So yeah. Maybe I'm good at it. The stopping part." }
+        ] }
+      ] }
+    ] },
+    { place: 'Iwatodai Dorm · Lounge', time: 'Night', scene: [
+      { bg: 'iwatodaidorm-livingroom-night-winter', music: 'dorm' },
+      { n: "Yukari was on the couch with Fuuka, the two of them under one blanket with their feet on the coffee table, writing graduation speeches. Fuuka was writing hers. Yukari was writing one she'd never give, out loud, in a terrible voice, to make Fuuka laugh, and it was working." },
+      { s: 'yukari', f: 'neutral', t: "*And finally, I'd like to thank the Kirijo Group for the excellent dormitory and the many, many, many forms.* Too much? It's too much." },
+      { s: 'fuuka', f: 'happy', t: "It's perfect. Mitsuru-senpai would frame it." },
+      { n: "Solar sat on the arm of the couch and Yukari moved her feet without looking to make room on the blanket, and kept reading, and didn't check, once, the whole speech, that Solar was still there; and at the end, at the line *and to the people we can't see from up here*, her voice went, and she stopped, and Fuuka took her hand under the blanket, and Yukari said *anyway* and folded the paper up very small." }
     ] }
   ]
 });

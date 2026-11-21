@@ -24,7 +24,8 @@
    Solstice's ranks are shared memory here (the list, the spare helmet, the PENDING stamp); nothing reads Solstice link standing.
    Flags this file sets: eqx-mitsuru-pending (rank 1: Solar stamps the blank form PENDING). Nothing reads it yet.
    Rank 2 (after 4/22): reads eqx-supper-stayed / eqx-supper-mine (story-act1 4/16) for Solar's figures; sets eqx-mitsuru-watch
-   (Solar wears the loaned watch); ifAfter 4/29 for Mr. Tanabe. Nothing reads the new flag yet. */
+   (Solar wears the loaned watch); ifAfter 4/29 for Mr. Tanabe. Nothing reads the new flag yet.
+   Ranks 9–10 written (Nov 20, round 5): 9 'page nine' (after 1/11), 10 'residents may' (MAX, after 2/22) and two afterMax. [INVENTED]: Miseon knitted Mitsuru gray gloves (uneven thumb); the plan was v.14; page nine is the residents list; it's burned in an oil drum at the Kirijo lot (Ishida brought it); the renewal's TERM box filled by asks.mitsuru / PENDING (she borrowed Solar's stamp in December) / left blank; three new house rules (no lock before midnight, forty keys on a hook board by the shoe shelf, tell one other person); the breakwater on the far side of Port Island she visited at fourteen; Junpei wrote IT'S HER CALL on the command room door (her-call path). Sets eqx-mitsuru-plan-burned / -page-nine, eqx-mitsuru-term-year / -blank / -pending, eqx-mitsuru-ride. CG comments: eqx-page-nine, eqx-term. */
 (window.FEMC_GAME_LINKS ||= []).push({
   id: 'mitsuru', name: 'Mitsuru Kirijo', short: 'Mitsuru', arcana: 'Empress', numeral: 'III', from: 'Persona 3', kind: 'sees',
   romance: null, starts: '4/8', lodging: 'dorm',
@@ -1189,6 +1190,253 @@
           { n: "She went up. On the landing between the second floor and the third she found Ken asleep on the step with his notebook open on his chest and a number written in it that she couldn't read in the dark, and she put his pencil back in the notebook's spine for him, very carefully, and went on up, and at the top she looked back down the stairwell, four floors, to the line of green lamplight under the command room door. It was still on at four. Then it went out." }
         ] }
       ] }
+    ] },
+    // Rank 9 (after 1/11, Tuesday: the terrace in January, the Group's waterfront lot at night, an oil drum). Her "stop
+    // keeping" turn, first half: the eleven-page plan comes out of the drawer and is burned. After 12/23 (she read the year's
+    // dead aloud). Reads eqx-mitsuru-drawer-key (Solar has the key round her neck), eqx-mitsuru-floor-signed / -pending /
+    // -hers, eqx-mitsuru-key, eqx-mitsuru-noodles, dead.shinjiro, dead.aigis. Sets eqx-mitsuru-plan-burned (all eleven pages)
+    // or eqx-mitsuru-page-nine (she keeps page nine, the names, and burns the rest). Cosmetic. Ishida in narration only.
+    { after: '1/11', title: '9: page nine', place: 'Port Island Station · Café Terrace', time: 'Evening', music: 'tender', scene: [
+      { bg: 'eqx-cafe-terrace-winter' },
+      { n: "January on the terrace was a different animal from December. December had stood in the street with its hands in its pockets; January sat down at your table. The heater glowed and did nothing. The waiter had stopped coming out, and left a thermos of coffee and two cups on the table by the door with a note in careful English, *for Kirijo-san, please help yourself*, as if she were weather." },
+      { n: "Mitsuru was wearing gloves. Wool ones. Pale gray, slightly uneven, the left thumb a little longer than the right. She saw Solar look at them and lifted one hand off the table and turned it over, palm up, so the uneven thumb showed." },
+      { s: 'mitsuru', f: 'neutral', t: "Six forty-one. Sit down. Yes. Your Korean mother finished the second thumb. She gave them to me at New Year on the shrine steps and said something I didn't understand and Yunjin wouldn't translate it. She just laughed." },
+      { s: 'mitsuru', f: 'neutral', t: "I've worn them to the board. Twice. Nobody said anything. One of the directors looked at them for the whole of item four. I think it was the best meeting the Group has had in a decade." },
+      { n: "She poured two cups from the thermos without asking and pushed one across and sat with hers in both gray hands, not drinking it. The terrace was empty but for them. Across the bay the bridge had its lamps on, the whole line, and she looked at it the way she always did, the way you'd look across a room at someone you'd decided not to speak to." },
+      { s: 'mitsuru', f: 'serious', t: "I read their names. On the twenty-third. You were there." },
+      { s: 'mitsuru', f: 'serious', t: "The Group asked me to say a few words for Theodore and I said seven names that weren't his first. Then his. I hadn't planned to. I had a card. I didn't look at it. I'd known the names for months. I'd had them on page nine since the first one." },
+      { s: 'mitsuru', f: 'sad', t: "Page nine is the residents list. Of the plan. *Persons to be secured.* Every name, in order of arrival. I'd been adding to it all year. And I'd been taking them off. In pencil. And then in December I stopped taking them off and started writing the dates beside them instead, and I realized somewhere around the ninth that the list had turned into the other kind." },
+      { ifFlag: 'dead.shinjiro', then: [
+        { s: 'mitsuru', f: 'sad', t: "Aragaki's still on it in pencil. I told you. I can't rub it out and I can't write it in ink. He's the only name on page nine that's neither." }
+      ] },
+      { ifFlag: 'dead.aigis', then: [
+        { s: 'mitsuru', f: 'sad', t: "Aigis is on it with no surname. I left a space for one. I've been leaving a space for one since the eighth of April last year. It's still there." }
+      ] },
+      { s: 'mitsuru', f: 'neutral', t: "I'd like to burn it. The plan. All eleven pages. Tonight. While I still want to." },
+      { s: 'mitsuru', f: 'serious', t: "Not because it's wrong. Every page of it is correct. I'd like to burn it because if I don't I'll read it again on the couch at two in the morning, and one night I'll sign it, and I'll call it the right thing to do, and it will be, and I'll have become him." },
+      { ifFlag: 'eqx-mitsuru-drawer-key', then: [
+        { n: "She looked at Solar's collar. At the cord under it, the thin black one, and the small brass key that had lain against Solar's breastbone since October, warm, so long now that Solar only noticed it when she took a bath." },
+        { s: 'mitsuru', f: 'neutral', t: "You have the key. I gave it to you so I'd have to ask. I haven't asked. Not once since October. I'd like that noted." },
+        { s: 'mitsuru', f: 'neutral', t: "I'm asking now. It's the only thing I'll ask you for this year that I'm sure of." },
+        { choose: [
+          { t: "(Take the cord off over your head. Put the key in her gloved hand.)", notes: 3, then: [
+            { n: "She took it off. The cord caught in her hair and she had to work it free, and Mitsuru watched her do it, and when Solar put the key in her gloved palm, still warm, Mitsuru closed her fingers on it and held it a long time without looking at it, the way you'd hold a stone somebody had carried for you up a hill." },
+            { s: 'mitsuru', f: 'sad', t: "...It's warm. It's been in a person for three months. I'd forgotten keys could be warm." }
+          ] },
+          { t: "I'll open it. You burn it. We both do a part.", notes: 3, then: [
+            { s: 'mitsuru', f: 'neutral', t: "...Division of labour. Yes. That's sensible. That's a sensible proposal." },
+            { n: "She said it like she was accepting terms. She also, Solar saw, had to look away at the bridge for a moment before she could say anything else." }
+          ] }
+        ] }
+      ], else: [
+        { s: 'mitsuru', f: 'neutral', t: "I've had the key round my own neck since October. I've reached for it every night. I'm going to stop reaching for it. I'd like you to be there when I do." }
+      ] },
+
+      { place: 'Port Island · Kirijo Lot', time: 'Night', bg: 'eqx-kirijo-lot-evening', music: 'tender', soft: true },
+      { n: "The Group's lot on the waterfront was empty at nine at night but for three company cars in a row under a sodium lamp and, by the chain-link at the water's edge, an oil drum. Mr. Ishida had had it brought. Of course he had. He'd also had it half filled with dry wood, and laid a box of long kitchen matches on the lid, and then gone and sat in the farthest of the three cars with the engine off and the light off and his hat over his face, at a distance from which, he'd told Mitsuru on the phone, he would be unable to see anything at all." },
+      { n: "She had the plan in a plain brown envelope. She'd brought it from the drawer in the command room in her inside pocket, against her chest, the whole way over on the bike, and Solar had felt the flat stiff shape of it against her own arms through Mitsuru's coat, the way you'd feel somebody's heart." },
+      { n: "She took the pages out under the lamp. Eleven. Typed, single spaced, version number in the header, *v.14*. Fourteen drafts. Solar hadn't known there'd been fourteen." },
+      { s: 'mitsuru', f: 'neutral', t: "Page two. Hours of curfew. Page three. Roll call. Page six. Consolidation of residents." },
+      { n: "She said them the way she'd said the names at the funeral hall. Not reading. Knowing." },
+      { s: 'mitsuru', f: 'neutral', t: "Page nine." },
+      { n: "She held it up to the light. The residents list. Every name in the house, and the guesthouse, and the boarding house when there'd been one, and the fathers, and the mothers, and Koromaru, in her upright hand, in order of arrival, from the sixth of April: and beside some of them, in pencil, a date; and beside one or two, a pencil line that had been rubbed at and not rubbed out." },
+      { n: "At the bottom, alone, last, under a space: *Solar.* No surname. The box for it left empty in the margin." },
+      // CG: eqx-page-nine — a waterfront car park at night under one orange sodium lamp, Mitsuru Kirijo in a long dark coat and pale gray hand-knitted gloves holding a single typed page up to the light over a rusty oil drum with a small fire starting in it, Solar beside her with her hands in her coat pockets, the dark bay and a lit bridge behind them.
+      { choose: [
+        { t: "Burn all of it. Page nine too.", notes: 3, flag: 'eqx-mitsuru-plan-burned', then: [
+          { s: 'mitsuru', f: 'neutral', t: "...All of it." },
+          { s: 'solar', f: 'neutral', t: "The names aren't on paper. You said them out loud. They're in the room now. They don't need page nine." },
+          { n: "Mitsuru looked at the page for a long time. Then she struck a match, and the flame went up blue and then yellow in the cold, and she touched it to the bottom corner of page nine first, before any of the others, under Solar's name, and held it while it caught." },
+          { n: "She didn't drop it until it reached her gloves. Then she dropped it into the drum, and then the other ten, one at a time, in order, two, three, six, the way she'd read them, and they went up in the drum with the wood under them and the fire stood up out of the rusty mouth of it, sudden and orange and loud, and threw their two shadows back across the lot, very long, all the way to the cars." }
+        ] },
+        { t: "Keep page nine. Burn the rest. The names are the only part that was ever yours.", notes: 3, flag: 'eqx-mitsuru-page-nine', then: [
+          { n: "Mitsuru looked at her. Then at the page. Then, slowly, she folded page nine in half, and in half again, with her gloved fingers, very precisely, edge to edge, and put it in the inside pocket of her coat, against her chest, where the envelope had been." },
+          { s: 'mitsuru', f: 'sad', t: "...Not as a plan. As a list. I'll copy the names into something with no header on it. Something that doesn't say *secured*." },
+          { n: "Then she struck a match and burned the other ten. One at a time, in order. Two, three, six. They went up in the drum with the wood under them and the fire stood up out of its rusty mouth, sudden and loud, and threw their shadows back across the lot, very long, all the way to the cars." }
+        ] },
+        { t: "(Hold out your hand for the matches. Let her decide which page goes first.)", notes: 2, then: [
+          { n: "She held out her hand. Mitsuru put the box of matches in it, and then, without being asked, took them back, and struck one herself; and stood with it burning down toward her gloves, looking at the eleven pages in her other hand, for exactly as long as the match took." },
+          { n: "When it was nearly at her fingers she touched it to the corner of the whole stack at once, all eleven, and let them catch together, and dropped them in the drum together, and the fire stood up out of it sudden and loud, and Solar saw page nine go last, curling, her own name going brown and then black at the bottom of it and then gone." },
+          { s: 'mitsuru', f: 'neutral', t: "...All of them at once. I find I didn't want to choose an order. I've chosen the order of everything for a year." }
+        ] }
+      ] },
+      { n: "They stood at the drum and held their hands out to it, the way people stand at a fire on a building site at night, and didn't say anything for a long time. The bay slapped at the stones beyond the fence. A container ship went by out in the dark, lit up like a town, very slowly." },
+      { s: 'mitsuru', f: 'neutral', t: "I'll draft it again. You know that. By spring. I'm very well prepared." },
+      { s: 'mitsuru', f: 'neutral', t: "And I'll bring it here. And burn it. And draft it again. I think that may simply be what I'm like. I think I may have to burn a plan every few months for the rest of my life." },
+      { s: 'mitsuru', f: 'sad', t: "...My father never burned one. Not one. He had every draft in a safe. I found them after. Thirty years of plans for things nobody wanted." },
+      { choose: [
+        { t: "Then this is the difference. Not that you don't write them. That you burn them.", notes: 3, then: [
+          { n: "Mitsuru turned her head and looked at her across the drum, through the heat shimmer, with the fire on one side of her face." },
+          { s: 'mitsuru', f: 'neutral', t: "...Yes. I'd like that to be the difference. I'll accept that as the difference. Provisionally." },
+          { s: 'mitsuru', f: 'flustered', t: "That's a joke. Provisionally. Mr. Ishida says I should signal them. I'm signalling." }
+        ] },
+        { t: "Call me when you've drafted it. I'll bring the matches.", notes: 3, then: [
+          { s: 'mitsuru', f: 'neutral', t: "...You might not be here. In spring. I don't know where you'll be. I'm not asking." },
+          { s: 'solar', f: 'neutral', t: "Then call Ishida. He'll bring the drum." },
+          { n: "From the farthest car, a long way off, with its windows shut and its light off and a hat over a face that could see nothing at all, there came, very faintly, the sound of a man coughing in a way that was almost certainly a laugh." }
+        ] }
+      ] },
+      { ifFlag: 'eqx-mitsuru-noodles', then: [
+        { n: "On the way home she stopped at the stall under the monorail. It was Thursday on the old man's calendar, whatever day it was on everyone else's. Two bowls under the blue curtain, steaming, with the trains going over. She ate all of hers, and the egg, and drank the broth, holding the bowl in both gray gloves, and the old man watched her do it and said nothing, and when she'd finished he took the bowl and said *good*, just that, the way you'd say it to a child who had finished something hard." }
+      ] },
+      { n: "At the dorm she went down to the command room, and Solar went with her to the door and stopped there. The old desk against the wall under the terminal. The drawer. She pulled it open. It was empty but for the lease, with its heavy pressed signature, and a pen that didn't work." },
+      { n: "She looked at it empty for a while. Then she shut it, and didn't lock it, and lay down on the couch in her coat with her gloves still on, on her back, with her hands folded on her chest, and looked at the ceiling." },
+      { s: 'mitsuru', f: 'neutral', t: "...It's unlocked. I'd like you to know I'm lying here knowing it's unlocked." },
+      { s: 'mitsuru', f: 'neutral', t: "Goodnight, Solar. I'm not going to wake at four. I've decided. I'll let you know on Thursday whether it worked." }
+    ] },
+    // Rank 10, MAX (after 2/22, Tuesday: after the 2/18 op; the terrace on the first evening it's warm enough to sit out
+    // without the heater, the dorm at night, Moonlight Bridge on the bike). Her "stop keeping" turn, second half: the
+    // dorm's renewal is due to the Group by the end of February; she files it, and she rewrites the house rules: the 16:00
+    // lock comes off, every resident gets a key. Then the ride: she doesn't ask Solar where to go; for once she says where
+    // she wants to go. Reads eqx-mitsuru-floor-signed / -pending / -hers, asks.mitsuru, eqx-mitsuru-plan-burned / -page-nine,
+    // eqx-mitsuru-key, eqx-mitsuru-pending, dead.junpei, dead.shinjiro, dead.aigis, eqx-aki-let-go / eqx-her-call. Sets one of
+    // eqx-mitsuru-term-blank / -term-year / -term-pending (what she writes in TERM), and eqx-mitsuru-ride (cosmetic).
+    { after: '2/22', title: '10: residents may', place: 'Port Island Station · Café Terrace', time: 'Evening', music: 'tender', scene: [
+      { bg: 'eqx-cafe-terrace-evening' },
+      { n: "The heater was off. That was the first thing. The first evening since October that the terrace's one patio heater had stood cold over its table, a tall dead lamp, because the air coming up from the bay at six had something soft in it, wet earth and salt and the faint green smell of the plane trees round the station thinking about it." },
+      { n: "Mitsuru was at the table under it anyway, from habit. No gloves. Her hands bare on the metal, the knuckles still a little rough but not red any more, and between them, flat, squared to the table's edge, a form." },
+      { ifFlag: 'dead.junpei', then: [
+        { n: "She looked tired. Not the old tiredness, the four-in-the-morning kind. Something underneath it, newer, that hadn't been there in January. She'd been on the rope on the eighteenth, two people above Akihiko. She'd heard all of it on the comms. She'd been the one, at dawn, in the courtyard, who'd said his name first, *Iori*, out loud, to the frozen paving, before anyone else could, because she'd decided at the funeral hall in December that she would always be the one who said them." },
+        { s: 'mitsuru', f: 'sad', t: "Six forty. Sit down. I'm sorry. I'm going to be poor company for the first few minutes. I've just come from the stone." },
+        { s: 'mitsuru', f: 'sad', t: "His father's beside him. Or he's beside his father. I had them put in the same row. I don't know if that was right. Nobody was left to ask." }
+      ], else: [
+        { s: 'mitsuru', f: 'neutral', t: "Six forty. Sit down. No heater. I asked them not to light it. I'd like to find out what this terrace is like when it's simply evening." }
+      ] },
+      { n: "She turned the form round so it faced Solar. The dorm's renewal. The real one, from the Group, with the crest at the top and the column of boxes down the side. Every box filled in, in her small upright hand, except one." },
+      { n: "*TERM:* and the box." },
+      { s: 'mitsuru', f: 'neutral', t: "It's due on the twenty-eighth. To the board. I've had it in my folder since April with that box empty. Ten months. It's the longest I've ever left a form." },
+      { ifFlag: 'eqx-mitsuru-floor-signed', then: [
+        { s: 'mitsuru', f: 'sad', t: "You signed the one in the Well for me. In December. Under *stay*. I slept through every night that month. I woke at four, every morning, exactly, rested, and lay there feeling the shape of what you'd paid." },
+        { s: 'mitsuru', f: 'sad', t: "I'm not going to let you sign this one. I'd like you to know that's not a punishment. It's the opposite. I'd like to pay for one thing myself." }
+      ] },
+      { ifFlag: 'eqx-mitsuru-floor-pending', then: [
+        { s: 'mitsuru', f: 'neutral', t: "In the Well you stamped it. PENDING. In red. On a legal document. I've thought about that every day since. I've decided it was the most correct thing anybody has ever done to paperwork in my presence." }
+      ] },
+      { ifFlag: 'eqx-mitsuru-floor-hers', then: [
+        { s: 'mitsuru', f: 'neutral', t: "In the Well you gave me the pen. I put it down. I said no. I've been finding out what I'm like when I don't. It turns out I'm a person who sleeps badly and is sometimes, briefly, quite happy. I hadn't known that about myself." }
+      ] },
+      { s: 'mitsuru', f: 'serious', t: "And there's this." },
+      { n: "She took a second sheet out of the folder. Not a Group form. Plain paper, one page, typed, with no crest and no version number and a title at the top in capitals." },
+      { n: "*IWATODAI DORMITORY. HOUSE RULES. (DRAFT.)*" },
+      { n: "There were three of them." },
+      { n: "*1. The front door is not locked before midnight.*" },
+      { n: "*2. Every resident will be given a key. Residents may come and go.*" },
+      { n: "*3. Anyone who leaves the building after dark will tell one other person where they are going. Any other person. Not necessarily the chair.*" },
+      { s: 'mitsuru', f: 'neutral', t: "The old ones were eleven pages. You burned them. With me. These are one. I've had Ishida cut forty keys. He did it this morning. He says the locksmith asked if we were opening a hotel." },
+      { s: 'mitsuru', f: 'sad', t: "I've locked that door at four o'clock every afternoon since September. Every afternoon. I've stood in the hall with the key and turned it and listened to the bolt go and felt, every single time, *there, now they're safe*. And it was true. And it was the tiger's sentence, word for word. I read it on a floor of desks in my own voice." },
+      { s: 'mitsuru', f: 'serious', t: "It's gone now. The Well. There's no floors. Chenle says there's only the rope and the field. On the fifth there's one more night and then, one way or another, there isn't a Dark Hour to lock a door against." },
+      { s: 'mitsuru', f: 'neutral', t: "So I'd like to find out what it's like to leave a door open for two weeks. While it's still a little dangerous. While it still costs something." },
+      { choose: [
+        { t: "Rule three's the best rule anybody's ever written.", notes: 3, then: [
+          { s: 'mitsuru', f: 'neutral', t: "...It took me nine days. Rule three. The first draft said *will inform the chair*. The second said *will inform a senior resident*. It got shorter every draft. I kept taking myself out of it." },
+          { s: 'mitsuru', f: 'sad', t: "*Not necessarily the chair.* I wrote that at four in the morning. I cried a little. I'm telling you because rule three applies to that as well." }
+        ] },
+        { t: "Forty keys. You counted us.", notes: 2, then: [
+          { s: 'mitsuru', f: 'neutral', t: "Of course I counted you. I'll always count you. I've accepted that. Counting isn't keeping. I'm learning to tell them apart. It's like learning to tell two of Mrs. Kim's soups apart. They taste identical until suddenly they don't." }
+        ] }
+      ] },
+      { n: "She took the cap off her pen. The good one. She held it over the empty box on the renewal, *TERM:*, and her hand was steady, and she didn't write." },
+      { s: 'mitsuru', f: 'neutral', t: "I'm not going to ask you what to put. I want you to watch me decide. That's all. That's the whole request. Sit there and watch Mitsuru Kirijo fill in a box." },
+      // CG: eqx-term — a café terrace table at dusk with a cold patio heater overhead, Mitsuru Kirijo bare-handed holding an uncapped fountain pen over a single empty box on an official form, a plain typed page beside it headed HOUSE RULES, and Solar across the table watching her, chin in her hand, a lit station behind them.
+      { choose: [
+        { t: "(Watch. Say nothing at all.)", notes: 3, then: [
+          { n: "She watched. She put her chin in her hand and watched Mitsuru Kirijo fill in a box, and said nothing at all, and it was, she thought afterward, one of the hardest things she'd done all year, because she wanted very badly to say something, and every possible thing would have been a hand on the pen." }
+        ] },
+        { t: "(Watch. And when she looks up, smile.)", notes: 3, then: [
+          { n: "She watched. Mitsuru didn't look up for a long time. When she did, once, quickly, over the pen, the way you'd glance at a clock, Solar smiled at her; not encouragement, not anything; just a smile, the kind you'd give someone across a table on an ordinary evening. Mitsuru looked down again, and her ear had gone pink." }
+        ] }
+      ] },
+      { ifChoice: { 'asks.mitsuru': 'yes' }, then: [
+        { n: "She wrote. *One year.* The way she'd filed it the year before. Then she stopped, and looked at it, and drew a single neat ruled line through it, the way the Well had shown her, and under it, smaller, in the same hand, wrote: *Until the last resident leaves. Then one day more, to air the rooms.*" },
+        { flag: 'eqx-mitsuru-term-year' },
+        { s: 'mitsuru', f: 'sad', t: "...You said stay, in June. To the dorm. I've kept it on file all year. I'm keeping it. I'm just adding a date it ends. Everything I keep from now on has a date it ends. I'm told that's how other people keep things." }
+      ], else: [ { ifChoice: { 'asks.mitsuru': 'no' }, then: [
+        { n: "She wrote, small, upright, in the box: *As required.* And then, after a long moment, crossed out *required* and wrote above it, very neatly, *wanted*." },
+        { flag: 'eqx-mitsuru-term-blank' },
+        { s: 'mitsuru', f: 'neutral', t: "*As wanted.* The board will hate it. Legal will send it back. I'll send it back to Legal. That's a fight I'd like to have." }
+      ], else: [
+        { ifFlag: 'eqx-mitsuru-pending', then: [
+          { n: "She didn't write. She opened her bag and took out a small wooden stamp with the handle worn pale, a stamp she'd had in her bag, Solar realized, since April. Solar's. The one from the council. She must have taken it out of Solar's bag in the command room, at some point, and kept it." },
+          { n: "She pressed it once, square, in the box. *PENDING.* In red." },
+          { flag: 'eqx-mitsuru-term-pending' },
+          { s: 'mitsuru', f: 'flustered', t: "...I borrowed it. In December. From your bag. I'll give it back tonight. I'd like it noted that I borrowed it. Not kept. I'm not keeping anything without a date it ends." }
+        ], else: [
+          { n: "She didn't write anything. She looked at the empty box for a long time with the pen over it. Then she capped the pen, and signed the bottom of the form, her full name, the long stroke under the surname exactly the length it always was, and left *TERM:* empty, clean, and squared the form in the folder." },
+          { flag: 'eqx-mitsuru-term-blank' },
+          { s: 'mitsuru', f: 'neutral', t: "...Empty. The board will send it back. I'll file it again. Empty. Until somebody tells me what goes in it, and I'd like that somebody to be the residents, and I'd like them to tell me by leaving or not leaving, and not by being asked." }
+        ] }
+      ] }] },
+      { s: 'mitsuru', f: 'neutral', t: "There. That's done. It took ten months and four seconds." },
+
+      { place: 'Moonlight Bridge', time: 'Night', bg: 'moonlightbridge-night', music: 'night', soft: true },
+      { n: "She had the bike in the station's staff lot, which the station still didn't allow, and the spare helmet was strapped on the back with Solar's name engraved small and neat in the shell, the way it had been in another year. She took it off the strap and held it out at arm's length, the way she always had." },
+      { s: 'mitsuru', f: 'neutral', t: "I've driven you everywhere this year. Home, mostly. The long way and the short way and over this bridge more times than I'd like to count, and I've counted." },
+      { s: 'mitsuru', f: 'serious', t: "Tonight I'd like to drive somewhere I want to go. For no reason. Not to get anybody home. I'd like you to come. I'm not asking where you'd like to go. I'm telling you where I'm going." },
+      { s: 'mitsuru', f: 'neutral', t: "...That's a request. Not an order. I've been practising the difference on Ishida. He says I'm improving." },
+      { choose: [
+        { t: "(Put the helmet on. Get on behind her.)", notes: 3, flag: 'eqx-mitsuru-ride', then: [
+          { n: "She put it on. Mitsuru reached over and did the buckle under her chin, carefully, the way you'd do it for a child, out of a year's habit, and then stopped halfway, and took her hands back, and let Solar do the last of it herself." }
+        ] },
+        { t: "Where are we going?", notes: 2, flag: 'eqx-mitsuru-ride', then: [
+          { s: 'mitsuru', f: 'neutral', t: "The sea. The other side of the island. There's a place at the end of the old breakwater where you can see nothing at all but water. I used to go there when I was fourteen. I haven't been since my father died. I'd like to see if it's still there." }
+        ] }
+      ] },
+      { n: "She took the bridge, and then not the turn for Iwatodai. She went on. Out across the island in the dark, past the station and the Group's tower lit up to the top, past the hospital, past the last streetlights, onto a road along the water with nothing on one side but the bay and nothing on the other but reeds, and the bike's light going ahead of them along it, and Solar's arms round her waist and the wind coming soft off the water, almost warm." },
+      { n: "At the end of the old breakwater she stopped the engine. The silence came down all at once. There was nothing. Water in front, black, going out to a line where it turned into sky. No lights. No bridge. No town. The sound of the sea against the concrete under them, slow, and their two breaths." },
+      { n: "Mitsuru took her helmet off and sat on the bike with it in her lap and looked at nothing." },
+      { s: 'mitsuru', f: 'neutral', t: "...It's still here. I'd wondered. It's exactly the same. It doesn't care about any of it. I used to find that very comforting." },
+      { s: 'mitsuru', f: 'neutral', t: "I'd come here and sit for an hour and nobody knew where I was. Not Ishida. Not my father. It was the only hour of the week that wasn't on anybody's form." },
+      { s: 'mitsuru', f: 'sad', t: "I haven't had one of those since. Not one hour in four years that wasn't on a form somewhere. I'd forgotten I used to want them." },
+      { ifFlag: 'dead.junpei', then: [
+        { s: 'mitsuru', f: 'sad', t: "Iori asked me once, the first spring he lived in the dorm, what I did for fun. I said I read the minutes of other companies' board meetings. He thought it was a joke. He laughed for about a minute. I didn't correct him. I'd like to have told him about this place. I'd like to have had something to tell him." }
+      ] },
+      { ifFlag: 'eqx-her-call', then: [
+        { s: 'mitsuru', f: 'neutral', t: "Iori wrote *IT'S HER CALL* on the inside of my front door. The command room's. In marker. On the eighteenth, at dawn, when we got back. I haven't had it cleaned. It's the first graffiti I've ever approved." }
+      ] },
+      { choose: [
+        { t: "Then this hour's not on any form. I won't tell anyone where you were.", notes: 3, then: [
+          { s: 'mitsuru', f: 'neutral', t: "...Rule three. I have to tell one other person where I'm going after dark." },
+          { s: 'solar', f: 'neutral', t: "You told me. I'm the other person." },
+          { s: 'mitsuru', f: 'flustered', t: "...So I did. So I'm in compliance. That's— yes. That's very satisfying, actually. I've written a rule I can keep by sitting on a breakwater." }
+        ] },
+        { t: "(Don't say anything. Sit on the bike and look at nothing with her.)", notes: 3, then: [
+          { n: "She didn't say anything. She sat on the back of the bike with her helmet in her lap and her arms loose round Mitsuru's waist and looked at nothing with her, the black water, the line where it turned into sky, and after a long time Mitsuru leaned back, very slightly, against her, the way you'd lean back against a wall you'd only just noticed was there, and didn't straighten up again." }
+        ] }
+      ] },
+      { s: 'mitsuru', f: 'neutral', t: "I'm going to say something and then I'm going to start the engine and we're not going to discuss it." },
+      { s: 'mitsuru', f: 'serious', t: "I don't know where you'll be in a fortnight. I've stopped trying to find out. If it's here, there's a key with your name on it on the hook by the door. If it isn't, there's a key with your name on it on the hook by the door." },
+      { s: 'mitsuru', f: 'sad', t: "It's the same key either way. That's the only thing about it I've decided. Everything else is yours." },
+      { n: "She put her helmet on. She started the engine. The light went out ahead of them along the breakwater, and the sea went back to being a sound behind them, and she drove home the long way, by the river, which none of them had taken since October, slowly, the whole length of it, without once looking in her mirror to see if Solar was still holding on." },
+      { place: 'Iwatodai Dorm · Front Hall', time: 'Late Night', bg: 'iwatodaidorm-front-night', soft: true },
+      { n: "The front door was unlocked. It was twelve-forty. Mitsuru put her hand on the handle and stopped, and Solar saw her do it: the year's whole reflex, the key coming up in her other hand toward a lock that didn't need it. She stood like that for a second." },
+      { n: "Then she put the key back in her pocket, and opened the door, and went in, and left it on the latch behind her for whoever was still out." },
+      { n: "On the wall inside, by the shoe shelf, there was a new board. Forty hooks in four rows, screwed in very straight, with a key on each, and a name on a strip of white tape above each key in Mitsuru's upright hand. The household. The guesthouse. The parents. Koromaru, whose key was on a hook at dog height, which was absurd, which she had clearly done on purpose." },
+      { n: "At the end of the bottom row, a hook with a key on it, and above it on its strip of tape, no surname, just the one name all three of her lives agreed on." }
+    ] }
+  ],
+  // After MAX. Shown in order, then rotated (Tuesday and Thursday evenings, the terrace).
+  afterMax: [
+    { place: 'Port Island Station · Café Terrace', time: 'Evening', scene: [
+      { bg: 'eqx-cafe-terrace-evening', music: 'city' },
+      { n: "Mitsuru had a book. Not a folder. A novel, a fat paperback with a cracked spine and a woman on the cover looking out to sea, open face down on the table beside her coffee, and when Solar sat down she put her hand flat on it as if it might get away." },
+      { s: 'mitsuru', f: 'flustered', t: "Saori recommended it. From the library. I asked her for something with no useful information in it whatsoever. She thought about it for a long time and came back with this. It's about a lighthouse. Nothing happens. I'm on page two hundred. I'm furious about how much I care." },
+      { choose: [
+        { t: "What happens on page two hundred?", notes: 2, then: [
+          { s: 'mitsuru', f: 'neutral', t: "A woman knits a stocking. For forty pages. I'd have had Legal look at it. I couldn't put it down." }
+        ] },
+        { t: "(Order two more coffees. Let her read.)", notes: 3, then: [
+          { n: "She ordered two more coffees and sat with hers while Mitsuru read, the terrace emptying round them and the lights coming on in the station, and every few pages Mitsuru made a small sound through her nose, at a sentence, and once turned the book round without a word and pointed at a line, and it was a line about somebody waiting for a boat, and Solar read it and gave the book back, and neither of them said anything about it." }
+        ] }
+      ] }
+    ] },
+    { place: 'Iwatodai Dorm · Front Hall', time: 'Night', scene: [
+      { bg: 'iwatodaidorm-front-night', music: 'dorm' },
+      { n: "Mitsuru was in the front hall at eleven with a cup of tea, standing by the board of keys, not counting them. She said so. *I'm not counting them*, she said, when Solar came down the stairs, without turning round. *I'd like that understood. I'm looking at them.*" },
+      { n: "Four hooks were empty. Hanni and Hyein, at the late film in Paulownia Mall, Hyein had written it on the pad by the board under rule three, *cinema, back by 1, HANNI WILL BE LOUD ON THE STAIRS, sorry in advance*. Jaehyun, at the guesthouse with his father. Akihiko, running." },
+      { s: 'mitsuru', f: 'neutral', t: "Four out. In the dark. Of their own accord. With a note. I've been standing here for twenty minutes trying to decide how I feel about it." },
+      { s: 'solar', f: 'neutral', t: "How do you feel about it?" },
+      { s: 'mitsuru', f: 'sad', t: "...Terrified. And something else. Something with no name on the form. I think it may be what people mean by proud." },
+      { n: "At five to one there was a crash on the front step, and Hanni's voice, loud, on the stairs, exactly as promised, and Hyein hushing her, and the door opening on its latch; and Mitsuru turned round to the stairs with her tea, very quickly, so they wouldn't see her standing by the board, and went up ahead of them, and Solar heard her say, on the landing, to nobody, *four*, very softly, like a sigh." }
     ] }
   ]
 });

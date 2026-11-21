@@ -33,11 +33,11 @@
   const all = (conds, then) => conds.reduceRight((inner, c) => [Object.assign({}, c, { then: inner, else: [] })], then)[0];
   // The year's route deaths (Act IV's two) and the flags that mean somebody said "Stay. Please."
   const DEAD = ['dead.shinjiro', 'dead.aigis'];
-  const ASKED = ['eqx-asked-hyein', 'eqx-asked-house', 'eqx-asked-akihiko', 'eqx-asked-hanni', 'eqx-asked-jaehyun', 'eqx-asked-fathers', 'eqx-asked-aigis',
+  const ASKED = ['eqx-asked-hyein', 'eqx-asked-house', 'eqx-asked-jaemin-sunoo', 'eqx-asked-fuuka-chenle', 'eqx-asked-akihiko', 'eqx-asked-hanni', 'eqx-asked-jaehyun', 'eqx-asked-fathers', 'eqx-asked-aigis',
     'eqx-asked-chaewon', 'eqx-asked-sakura', 'eqx-asked-mark', 'eqx-asked-danielle', 'eqx-asked-trio', 'eqx-asked-hateclub',
     'eqx-asked-parents-runners', 'eqx-asked-parents-hoax',
     'eqx-asked-haechan', 'eqx-asked-jihoon', 'eqx-asked-rio-saori']; // + ranks 7-8 // + the summer arrivals' and parents' rank asks (Nov 16)
-  const MINE = ['eqx-supper-mine', 'eqx-hill1-mine', 'eqx-hill2-mine', 'eqx-hill3-mine', 'eqx-choose-house', 'eqx-choose-hyein',
+  const MINE = ['eqx-supper-mine', 'eqx-choose-fuuka-chenle', 'eqx-oka-mirror-mine', 'eqx-oka-gloves-mine', 'eqx-hill1-mine', 'eqx-hill2-mine', 'eqx-hill3-mine', 'eqx-choose-house', 'eqx-choose-hyein',
     'eqx-choose-jaehyun', 'eqx-ferry-mine', 'eqx-moon-mine', 'eqx-oka-night-mine', 'eqx-choose-fathers', 'eqx-xmas-mine',
     'eqx-oka-plums-mine', 'eqx-oka-persimmon-mine', 'eqx-oka-spring-mine', 'eqx-aigis-own-door', // ranks 4-6 (Nov 16)
     'eqx-choose-parents-runners', 'eqx-choose-parents-hoax', 'eqx-choose-trio', 'eqx-choose-hateclub',

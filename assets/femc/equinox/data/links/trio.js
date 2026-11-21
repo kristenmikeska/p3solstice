@@ -45,7 +45,7 @@
    choice (r6): eqx-trio-floor-left (tally cakes +1: shoes turn toes-in; Sunghoon forgets which side of the chair) /
    eqx-trio-floor-taken (they wear the cold coats; the phone rings forever below) / eqx-choose-trio (tally choose +1: Jay carries
    the apron folded, Sunghoon sits in the chair once then stands on the left by choice, Niki shuts the phone unanswered and keeps
-   both; should join story-act4.js MINE). Ranks 7–10 still to write. Shape: the stub fields from assets/femc/equinox/data/links.js
+   both; should join story-act4.js MINE). Ranks 7–10: see the end of this header. Shape: the stub fields from assets/femc/equinox/data/links.js
    (members / cast kept). All three speak in every rank.
    Shared memory: Solstice's Jay / Niki / Sunghoon links. HOAX: Jay the blunt football star ("bro"), Niki the youngest chaos
    agent, Sunghoon the third-person prince who skates in secret and hasn't looked at anyone but Cherry. strangers, kept
@@ -58,11 +58,43 @@
    Reads: ifEvent eqx-last-grain (7/27 morning).
    Flags this file sets: eqx-trio-phone (rank 1: Solar tells Niki to keep the phone charged; ranks 2–3 read it),
    eqx-trio-flour (rank 2: Jay will tell Mitsuru about the flour; nothing reads it yet), eqx-asked-trio (rank 3, hidden ask;
-   not yet in story-act4.js's ASKED list). Tallies: asks.trio, cakes, choose, asked (rank 3). */
+   not yet in story-act4.js's ASKED list). Tallies: asks.trio, cakes, choose, asked (rank 3).
+   Ranks 7–10 (round 5, Nov 20; all [INVENTED — confirm]). Rank 7 '7: tare' (after 12/13, Mon, sleet; Hagakure, the back,
+   the river street): the town talks of the teacher in the tree; eqx-trio-wednesdays: the cook opens the 41-year tare crock for
+   Jay (never emptied; a cupful from a Kobe cook before the war), told the river lady no ("another time, then"), offers Jay the
+   shop in spring; a crane lunch box left on the Oka gatepost / else: he gives Jay the keys, is moving to the river room after
+   New Year, his bicycle already inside her gate. Floor aftermath (eqx-trio-floor-left: Sunghoon sits back to the door,
+   unknowing, Jay ties the football knot / -taken: they're cold, the phone rings in Niki's bath drain / eqx-choose-trio: the
+   folded apron on the shelf, Sunghoon on the left by choice, two phones / none: unchanged). Jay asks if he should take the shop:
+   eqx-trio-shop-take | -shop-two | -shop-his (Solar hands him the tasting spoon). Christmas Day noon strawberry ramen invite.
+   Sunghoon's torn page ("December in both houses"). Rank 8 '8: six letters' (after 1/12, Wed): Act V aftermath (the town
+   sick 12/22; Theodore's funeral); wednesdays: the cook was teaching Jay on 12/22 and never ate a rice cake ("no sweet tooth")
+   / else: on Wednesday 12/22 he took his suitcase to the empty river house and sat at the floured long table till Jay fetched
+   him ("she said there'd be a room"); hollowed, sleeps in the shop, Jay does the eggs. Jungwon's letter paper: two letters each,
+   one per life, unsent (Jay the tare recipe twice; Niki to two grandmothers; Sunghoon's strangers letter three lines, "the house
+   on the hill"). The 집 phone rings again: asks.trio yes → Niki answers, sleepy breathing, sleeps smiling / choose → lets it ring
+   / no → battery out. Solar: eqx-trio-letters-both | -picked | -back. Sunghoon counts them nightly; "it matters" (time hint).
+   Rank 9 "9: six o'clock" (after 1/31, Mon): dead.cherry → Sunghoon on the bakery step every night (HOAX: he loved her, never
+   said); he says "I" for the first time; else eqx-reached-cherry (she reopened, bandaged, "oh, it's the prince", 40 buns) / not
+   kept. eqx-kept-jihoon: the trio's ward reading shifts. The cook: wednesdays → sat up all night 1/20 keeping the stock on /
+   else → did the eggs himself at six, first time since December. Niki: "I could stay." The ask tested: "Stay. Please." (tally
+   asked +1, cakes +1, flag eqx-asked-trio: ASKED list already has it) / "choose it yourselves… three doors" (tally choose +1,
+   eqx-trio-own-doors) / "go home" (eqx-trio-told-go). Dawn: eggs at six, all four. Rank 10 '10: the wheel' (MAX; after 2/23,
+   Wed; Hagakure, the river street in snow): after the rope (the trio climbed); dead.junpei: "IORI. Karaoke machine. Owes one
+   bowl." left on the chalkboard; Jay runs the shop one night for the whole household; wednesdays: Jay bows and declines the
+   shop, the recipe taped inside the cupboard door / else: the cook takes the pot back from Jay; eqx-trio-shop-his: the spoon
+   returned. Niki dials 집 himself (an answering machine in both his languages: "I'm coming home… I'm walking"); Sunghoon gives
+   Solar the third notebook and keeps saying "Sunghoon" by choice; Jay keeps the cigarette (dead.shinjiro: took it to his stone
+   with the stew); the chopstick wheel points at Solar: eqx-trio-max-spin | -max-door ("whichever door, same door": endings send
+   them through one door together) | -max-stool. Four hands piled at the gate. Sets eqx-trio-max (nothing reads it).
+   afterMax: 'eggs at six', 'one argument', 'the left side'. Cast adds cherry, jihoon. Fences: no strangers content beyond habits
+   and "the house on the hill"; nothing decided about which door. Art: CG eqx-six-letters (Jay, Niki, Sunghoon, Solar),
+   eqx-trio-last-service (Jay, Niki, Sunghoon, the old Hagakure cook, Solar), eqx-niki-calls-home (Niki, Jay, Sunghoon, Solar),
+   eqx-four-hands (Solar, Jay, Niki, Sunghoon). */
 (window.FEMC_GAME_LINKS ||= []).push({
   id: 'trio', name: 'Jay, Niki & Sunghoon', short: 'The Trio', arcana: 'Fortune', numeral: 'X', from: 'Hoax · strangers', kind: 'group',
   world: 'HS', romance: null, arrives: '7/17', starts: '7/18', lodging: 'guesthouse',
-  members: ['jay', 'niki', 'sunghoon'], cast: { jay: 'Jay', niki: 'Niki', sunghoon: 'Sunghoon', jungwon: 'Jungwon', shinjiro: 'Shinjiro', chenle: 'Chenle', fuuka: 'Fuuka' },
+  members: ['jay', 'niki', 'sunghoon'], cast: { jay: 'Jay', niki: 'Niki', sunghoon: 'Sunghoon', jungwon: 'Jungwon', shinjiro: 'Shinjiro', chenle: 'Chenle', fuuka: 'Fuuka', cherry: 'Cherry', jihoon: 'Jihoon' },
   home: { area: 'strip', spot: 'Hagakure Ramen', slot: 'evening', days: [1, 3, 6],
           hint: 'Monday, Wednesday and Saturday evenings, at the long counter in Hagakure, three bowls and one argument.' },
   approach: "At the long counter in Hagakure three boys are sitting in a row in front of three bowls, the tallest one translating the menu for the other two in an Osaka accent the old cook clearly adores, the middle one tasting the broth with the frown of a professional, and the third one sitting sideways on his stool so he can see the door.",
@@ -769,6 +801,445 @@
       { s: 'niki', f: 'happy', t: "All three of us. Three stools. Four. Somebody'll put a bag on yours." },
       { n: "She didn't say yes. He hadn't asked. She said she'd heard, and he grinned, and Jay said *bro, it's freezing, go in*, and pushed her lightly at the door by the shoulder, the way he had in September." },
       { n: "On the step she turned round. They'd gone to the corner already, the three of them, in the white morning, and at the corner they stopped, all three, without discussing it, and looked back at her; and then Sunghoon looked left, and right, and Jay touched the cigarette behind his ear, and Niki put his hand flat on his pocket, and they went round it and were gone. She stood there until she couldn't hear them. Somewhere a long way off, down toward the river, very faint, a little bell rang once over a door that wasn't there, and stopped." }
+    ] },
+
+    { after: '12/13', title: '7: tare', place: 'Iwatodai Strip · Hagakure Ramen', time: 'Evening', music: 'tender', scene: [
+      { bg: 'iwatodai-strip-rain' },
+      { n: "It sleeted on the second Monday of December. Not snow, not rain, the thing in between that couldn't decide, and it came down on the Strip slantwise out of a sky the color of a pot left to soak, and melted the second it touched anything, so that the whole street at six o'clock was wet and shining and cold in a way that got into the joints of your fingers and sat there." },
+      { n: "Everybody on the Strip was talking about the same thing, quietly, in doorways, the way people talk about a fire two streets over. A teacher from the high school. Found on Thursday morning in the old lady's garden down by the river, in her persimmon tree. A heart, they said. At his age. And in a tree, they said, and then stopped saying it, and looked at the sleet." },
+      { n: "Solar walked past all of it with her hood up and her eyes on the pavement, and didn't stop, and pushed Hagakure's door open into the steam." },
+      { n: "The three of them were at the end stools. Coats off this time. Jay had his sleeves pushed up to the elbow, and there was a burn on his left forearm, small, shiny, new, the size of a coin, and he kept turning his arm so nobody would look at it, which made everybody look at it." },
+      { s: 'niki', f: 'neutral', t: "Noona. Sit. Sit, sit. You have to see this. He's going to do the jar. He said tonight. He's never said tonight before, he's always said *later*, he's said *later* since October." },
+      { s: 'sunghoon', f: 'neutral', t: "Sunghoon has been here since four. Sunghoon was not leaving without seeing the jar." },
+      { ifFlag: 'eqx-trio-wednesdays', then: [
+        { n: "The old cook came out of the back with it in both arms. A crock, brown glaze gone almost black, the size of a child's head, with a wooden lid and a cloth over the lid tied down with string. He set it on the counter in front of Jay as if it were a baby he was handing over at a christening, and untied the string, and took the cloth off, and the lid, and stood back." },
+        { n: "The smell came out of it into the shop and every head at the counter turned. Soy and something darker under the soy, and something sweet under that, and under that, far down, something Solar couldn't name that was just *old*: the smell of a thing that had been kept going a very long time by somebody who never once let it run out." },
+        { n: "He told it to Jay in his slow Osaka Japanese, with Niki translating the hard words in a whisper. Forty-one years. Never emptied. Never once. Every night he took out what he'd used and put back the same, the same weight, by eye, and the old went on into the new, a little of the first night's still in there, somewhere, in every bowl. His wife's hands were in it. His father's. A cook in Kobe before the war who'd given his father a cupful to start it. It was the only thing in the shop older than him." },
+        { s: 'jay', f: 'neutral', t: "...He's saying you don't make it. You keep it. You feed it every night with what you took out." },
+        { n: "The old man put a small spoon in Jay's hand and nodded at the crock. Jay dipped it. Tasted. Shut his eyes. The whole counter waited, Niki with his mouth a little open, Sunghoon with his back, for once, to the door, his whole body turned to watch." },
+        { s: 'jay', f: 'sad', t: "...Oh. Oh, that's not fair. That's not fair, ojisan, how am I supposed to do anything after that." },
+        { n: "The old man laughed. It was a real laugh, from the stomach, and it set off a cough, and he leaned on the counter coughing and laughing and waving a hand, and when he'd stopped he said something that made Niki go quiet before he translated it." },
+        { s: 'niki', f: 'neutral', t: "He says... he says the lady by the river asked him again. On Wednesday. Through the shop window. If he'd like the room. She said it was ready. She said it's warm and the quilt's new." },
+        { s: 'niki', f: 'serious', t: "He says he told her he can't. He's got a boy on Wednesdays learning the tare and you can't leave a tare halfway, it goes sour. He says she smiled and said *another time, then*, very nicely, and went away. He says she had flour on her gloves." },
+        { s: 'niki', f: 'neutral', t: "And he says when he's done, the shop's Jay's. If he wants it. In spring. When he's too old to lift the pot." },
+        { n: "Jay put the spoon down on the counter very carefully, as if it might break. The old cook put the lid back on the crock and tied the cloth over it and carried it back through the curtain, and didn't look round, the way you don't look round after you've said a thing you mean." }
+      ], else: [
+        { n: "The old cook came out of the back with his good jacket on. The one he wore on Wednesdays. On a Monday. He had a paper bag in one hand and a ring of keys in the other, and he put the keys on the counter in front of Jay, and the bag on the stool beside him, and stood there doing up his top button with his big careful fingers." },
+        { n: "He told it to Jay in his slow Osaka Japanese, with Niki translating in a whisper that got smaller and smaller as it went. He was closing up for the New Year a little early. The lady by the river had made up a room for him, at the front, with a window on the garden, and the quilt was new, and it was so warm. He'd slept there three Wednesdays now and it was the best he'd slept since he was a boy. He was going to go after New Year and stay. Just for the winter. Just to see." },
+        { s: 'niki', f: 'neutral', t: "He says... the keys are for Jay-hyung. He says do the eggs. Six o'clock. He says somebody ought to do the eggs." },
+        { s: 'niki', f: 'serious', t: "He says the jar's in the back. He says it'll keep a while without him. Hyung. He's never once said it'd keep without him." },
+        { n: "Jay looked at the keys. He didn't pick them up. Behind the counter the old man was smiling, the way people smiled now, more and more, all over town: gently, at nothing, like someone who'd been told a very good secret and promised not to say." },
+        { n: "When he'd gone out into the sleet with his bag, Jay went through the curtain without a word, and Solar heard the cloth come off something, and the lid, and then nothing for a long time. When he came back he was holding a spoon, and his face was wet, and he said it was steam." },
+        { s: 'jay', f: 'neutral', t: "Forty-one years. You don't make it. You keep it. You feed it every night with what you took out. And he's leaving it. Like an umbrella on a train." }
+      ] },
+
+      { place: 'Iwatodai Strip · Hagakure, the Back Kitchen', time: 'Night', bg: 'hagakure-kitchen', music: 'tender', soft: true },
+      { n: "After close, the back. The shutter down, the sleet loud on it, the big pot ticking as it cooled. Jay at the board doing tomorrow's spring onions because his hands needed doing something. Niki on the steel counter with his legs swinging. Sunghoon on the crate by the back door." },
+      { n: "It had been two weeks since the doorstep on the mud. Two weeks since the coats. Solar had watched for it in them every day since, the way you watch a cut for redness." },
+      { ifFlag: 'eqx-trio-floor-left', then: [
+        { n: "Sunghoon was sitting on the crate with his back to the door." },
+        { n: "He didn't know he was. That was the thing. He was talking to Niki about a skating show on the television and he was sitting square on the crate facing into the kitchen, with the door behind him, the bolt not shot, and the sleet coming under it in a thin line of wet. In July he couldn't have sat like that for a second. He'd have stood up mid-word." },
+        { s: 'solar', f: 'neutral', t: "Sunghoon. The door." },
+        { s: 'sunghoon', f: 'surprised', t: "...What about it?" },
+        { n: "He turned round and looked at it, and she watched him try to find the thing he was supposed to feel, and not find it, the way you put your tongue in the gap of a pulled tooth. He frowned. He got up, after a while, and shot the bolt, and sat down again with his back to it." },
+        { s: 'sunghoon', f: 'neutral', t: "Sunghoon used to mind about doors. Sunghoon remembers minding. Sunghoon doesn't remember why. It's very restful. Sunghoon doesn't like how restful it is." },
+        { n: "Jay tied his apron while they talked, without looking: round the back, twice, a bow at the front. The football-camp way. Not the four-in-the-morning knot. Niki watched his hands do it and said nothing at all, and Solar saw him not say it, and knew they'd both been watching for this, too." }
+      ] },
+      { ifFlag: 'eqx-trio-floor-taken', then: [
+        { n: "They were cold. All three of them. They had been since the mud." },
+        { n: "Jay worked in two jumpers under his apron. Niki sat on the counter with the silver puffer zipped to his chin, over his hoodie, over a shirt, and his hands in its pockets, and his lips still had a faint blue to them at the corners that the heat of the kitchen didn't touch. Sunghoon's long dark coat was buttoned to the throat. When Solar brushed his hand passing him a bowl it was like touching a railing in January." },
+        { s: 'niki', f: 'neutral', t: "It rings at night. You know that? Down there. I can hear it. In the bath. When I pull the plug, in the drain, as it goes down. Really small. The tune. Up and up." },
+        { s: 'niki', f: 'serious', t: "I don't go. I just listen till the water's gone. Then I put the plug back so it stops." },
+        { s: 'jay', f: 'neutral', t: "We're fine. We're cold. You don't die of cold in a ramen kitchen. I checked." }
+      ] },
+      { ifFlag: 'eqx-choose-trio', then: [
+        { n: "On the shelf above the back ring, between the radio and the tin of matches, there was a white cook's apron folded in a square, strings tucked in, with the stub of an unlit cigarette in its breast pocket. Nobody had put anything on top of it. Nobody touched it. It was just there, the way a photograph on a shelf is there." },
+        { n: "Sunghoon was standing on the left of the back door. Not guarding it. Leaning, with a cup of barley tea, because he liked the draft from the gap, he said, it kept him awake. He'd chosen the spot. You could tell from the way he stood in it; easily, like a man in his own doorway." },
+        { n: "Niki had both phones out on the counter beside his knee. The two of them, the same, side by side, shut. Every so often he touched one of them, then the other, the way you'd touch two sleeping cats to check they were still warm." },
+        { s: 'niki', f: 'neutral', t: "Neither of them's rung. Two weeks. I keep them both charged. Fuuka-noona says the floor's still just mud." },
+        { s: 'niki', f: 'happy', t: "I like having two. I didn't think I'd like it. It's like having two umbrellas. You never get caught." }
+      ] },
+      { ifCount: { of: ['eqx-trio-floor-left', 'eqx-trio-floor-taken', 'eqx-choose-trio'], max: 0 }, then: [
+        { n: "They were the same as they'd been in November, and that frightened her more than any change would have. Sunghoon on the crate facing the door. Jay's four-in-the-morning knot. Niki's hand going to his pocket every few minutes, flat, checking. Nobody had gone down to the doorstep on the mud. It was still down there, she thought. Waiting, with the bell, and the coats on their hooks." }
+      ] },
+
+      { n: "Jay put the knife down. He wiped his hands on the apron, slowly, front and back, and didn't turn round from the board." },
+      { s: 'jay', f: 'neutral', t: "Can I ask you something. Not a big thing. A kitchen thing." },
+      { s: 'jay', f: 'neutral', t: "The shop. If it's mine. Whenever. If it's—if he hands me those keys for real." },
+      { s: 'jay', f: 'serious', t: "I've got two kitchens already, Solar. One where I'm eighteen and I'm supposed to be at practice and I'm in the school canteen after hours making fried rice for the guys because I can't sit still. One where I'm up at four with nobody's mom in the room, for a house that eats whatever I make and says nothing. And here's a third one. A real one. With a jar in it that's older than my dad." },
+      { s: 'jay', f: 'serious', t: "Should I take it? You'd know. You've done three. Tell me if you take the third one, it eats the other two." },
+      { n: "Niki stopped swinging his legs. Sunghoon put his tea down. The sleet kept on, steady, on the shutter." },
+      { choose: [
+        { t: "Take it. Something here that's only yours.", notes: 2, flag: 'eqx-trio-shop-take', then: [
+          { n: "He nodded slowly, still facing the board. She saw his shoulders go down a little. Something set down. Something easy. She'd meant it kindly, and it had landed kindly, and she didn't like how easily it had landed." },
+          { s: 'jay', f: 'neutral', t: "...Yeah. Yeah. Only mine. I've never had a thing that was only mine. Both of me have to share everything." },
+          { s: 'niki', f: 'neutral', t: "You'd make me wash up forever." },
+          { s: 'jay', f: 'happy', t: "Forever's a long time, Nishimura. Get gloves." }
+        ] },
+        { t: "You don't have to pick a kitchen. Cook in all of them.", notes: 3, flag: 'eqx-trio-shop-two', then: [
+          { s: 'jay', f: 'surprised', t: "...That's not an answer." },
+          { s: 'solar', f: 'neutral', t: "It's the only one I've got. I tried picking. It doesn't take." },
+          { n: "He turned round then. He looked at her for a long moment, the knife hand loose at his side, and then he laughed, short, through his nose, the way he laughed at a bad pass in practice that turned out good." },
+          { s: 'jay', f: 'neutral', t: "Cook in all of them. Okay. That's very tiring advice. I'm writing it down anyway." }
+        ] },
+        { t: "(Don't answer. Hand him the spoon from the jar.)", notes: 3, flag: 'eqx-trio-shop-his', then: [
+          { n: "The tasting spoon was on the side by the crock. Solar picked it up and held it out to him across the steel counter, handle first. Not a yes. Not a no. A spoon." },
+          { n: "He looked at it. Then he took it, and looked at it in his hand, the small dented thing that forty-one years of tasting had worn thin at the lip, and put it in his breast pocket, behind the cigarette, and buttoned the pocket." },
+          { s: 'jay', f: 'neutral', t: "...Yeah. Okay. That's mine to work out. I knew that. I just wanted somebody to hand me something." }
+        ] }
+      ] },
+
+      { place: 'Iwatodai · River Street', time: 'Late Night', bg: 'iwatodai-riverside-night', music: 'eerie' },
+      { n: "They walked her home the long way, along the river, because Niki wanted to see the water when it sleeted, he said; he liked how it went dimpled, like a pot just under the boil. The street lamps had halos. The river was black and fast and loud with the melt off the hills." },
+      { n: "At the gate of the Oka boarding house they all three slowed without discussing it, the way you slow passing an accident." },
+      { n: "The gate was shut. The persimmon over the wall was bare, every leaf gone, a few last fruit on the top branches gone black and soft. Under the lowest bough, where Solar didn't look, the frosty grass had been raked flat and clean, very clean, cleaner than grass should be. A lamp was on in the kitchen. A shape was in it. Moving back and forth. Back and forth. Humming, very faintly, through the glass." },
+      { ifFlag: 'eqx-trio-wednesdays', then: [
+        { n: "On the gatepost, on the flat top of the stone, there was a lunch box. Wrapped in white cloth with cranes printed on it, the knot tied neat. The sleet had wet the cloth through. Nobody had collected it. Jay looked at it and didn't touch it, and they walked on." },
+        { s: 'jay', f: 'serious', t: "That was for him. That was put out for him. She leaves it for him every Wednesday and he doesn't come and she puts it out again." }
+      ], else: [
+        { n: "Inside the gate, against the wall, under the dripping eave, there was a bicycle. Old, black, with a wire basket on the front and a bell on the handlebar. Solar knew it. Everybody on the Strip knew it. It had been chained outside Hagakure every morning for forty-one years." },
+        { s: 'niki', f: 'neutral', t: "...He said after New Year. He said after New Year, hyung." },
+        { s: 'jay', f: 'serious', t: "He's just visiting. It's Monday. He's just visiting." }
+      ] },
+      { n: "They walked on faster. Sunghoon was on the river side, the outside, between the three of them and the black water, and Solar noticed it and didn't say." },
+      { n: "At the foot of the hill Niki stopped under a lamp and held out his phone so she could see the screen. A photograph. A bowl of ramen, the full Hagakure works, chashu and egg and nori and all, with a ring of strawberries laid round the rim of the broth like a crown, very red, very wrong." },
+      { s: 'niki', f: 'happy-2', t: "Test run. For Christmas. Ojisan made it to make a point. It's disgusting. I ate all of it. Christmas Day, at the counter, at noon. The twenty-fifth. You'll come. I'm still not asking." },
+      { s: 'sunghoon', f: 'neutral', t: "Sunghoon will save the fourth stool. Sunghoon will sit on the fourth stool's bag." },
+      { n: "She said she'd heard. Niki grinned. Then Sunghoon took out his notebook, one of the three, and wrote something in it under the lamp with the sleet spotting the page, and tore it out, which he never did, and folded it and put it in her hand." },
+      { n: "*December in both houses. Sunghoon doesn't know which December it is in the other one. Snow, probably. Sunghoon would like to keep this one. With the sleet in it. The strawberries. Jay's burn. Please keep it for Sunghoon.*" },
+      { ifFlag: 'eqx-trio-solar-keeps', then: [
+        { n: "She put it in the pocket where she kept the others. There were a lot of them now. Small square folded things, a house-fact a night since October, soft at the edges from her hand." }
+      ] },
+      { n: "At the dorm gate they stood in a row in the sleet. Then Jay pushed her lightly at the door by the shoulder, and they went, and at the corner all three looked back, and she lifted her hand. Down by the river, very faint, a little bell rang once over a door, and stopped. Or it was a bicycle bell, she thought. A bicycle at a gate, in the sleet, shifting on its stand." }
+    ] },
+
+    { after: '1/12', title: '8: six letters', place: 'Iwatodai Strip · Hagakure Ramen', time: 'Evening', music: 'tender', scene: [
+      { bg: 'iwatodai-strip-night' },
+      { n: "The Strip came back after New Year slowly, shutter by shutter, like somebody getting up after being ill, which in a way it was. For three days before Christmas the whole of Iwatodai had been sick. Not only the dorm. The Strip, the station, the whole hill, everyone who'd ever taken a rice cake from a gloved hand for the walk home, which was everyone. The pharmacy ran out of everything. Nobody said why. The house by the river stood empty with its gate off the catch, and people crossed the road to pass it now, and didn't know they were doing it." },
+      { n: "Hagakure had opened again on the fourth. By the second Wednesday in January it was full by seven, steam on the window so thick the street outside was only lights." },
+      { place: 'Iwatodai Strip · Hagakure Ramen', time: 'Evening', bg: 'hagakure-ramen', soft: true },
+      { ifFlag: 'eqx-trio-wednesdays', then: [
+        { n: "The old cook was at the pot. In his apron, sleeves rolled, the white towel round his neck, shouting orders at Jay in Osaka Japanese and being shouted back at in worse Osaka Japanese, the two of them working the counter shoulder to shoulder like a man and his son who'd been doing it for years." },
+        { n: "He hadn't been sick. Not for an hour, on the twenty-second, when the rest of the Strip was on its knees. He'd been at the counter that Wednesday evening with Jay and the crock, teaching, and Jay had gone white and run for the back, and the old man had stood over him with a glass of water saying he'd never in his life eaten one of the lady's cakes. He didn't eat sweets. Forty years of ramen, a man loses his sweet tooth. He'd said it as a joke. It had come out, Niki said, as something else." },
+        { s: 'niki', f: 'neutral', t: "He didn't go. Not one Wednesday. Because of the jar. Because of Jay-hyung going *tare* at him from the back like a parrot. Noona. That's the only reason. A jar." },
+        { s: 'jay', f: 'neutral', t: "It's not the jar. Don't make it the jar. It's that somebody was waiting for him on Wednesdays who wasn't her." }
+      ], else: [
+        { n: "The old cook was at the pot. Older. That was the only way Solar could put it. A month ago he'd been a big slow man with a big slow laugh, and now he was the same man with something taken out of the middle, the way a coat looks on a hook. His hands shook on the ladle. Jay stood at his elbow the whole service and caught it every time without seeming to." },
+        { n: "The twenty-second had been a Wednesday. He'd gone at supper time, as he did every Wednesday, in the good jacket, with his suitcase this time. After New Year, he'd said. He hadn't waited. Jay had found him at ten at night, when he hadn't come back to lock up: in the house by the river, in the long dining room, the gate off its catch and the front door open and forty pairs of slippers in the hall facing the door, sitting at the long table in his good jacket with his suitcase on his knees and his hands on the suitcase, in front of a place laid for him, a bowl and a cup and chopsticks on a rest, all of it furred white with flour." },
+        { s: 'jay', f: 'serious', t: "He said, *she said there'd be a room.* That's all he said. All the way home. *She said there'd be a room.* Like a kid at a station." },
+        { s: 'niki', f: 'sad', t: "He doesn't do the eggs anymore. He sleeps in the shop. On the bench in the back. Jay-hyung does the eggs at six. Jay-hyung doesn't sleep." }
+      ] },
+      { n: "It had been a long three weeks. They'd sat in the back of the funeral hall on the twenty-third, the three of them, in the borrowed black again, for a boy from the Velvet Room none of them had ever really spoken to, and Niki had said afterward that funerals here were getting easier to go to, and then had looked horrified at himself, and nobody had disagreed." },
+      { n: "But it was warm in here. The window was white. Somebody's kid was blowing on noodles too hot to eat. Jungwon was at the far end in his school coat with his homework and a bowl, not looking up, the way he came on Wednesdays now to be near them without saying he'd come. And there was a bag on the fourth stool." },
+      { s: 'niki', f: 'happy', t: "Noona's stool. Nobody sits there. I've had to fight a man." },
+
+      { place: 'Iwatodai Strip · Hagakure Ramen', time: 'Late Night', bg: 'hagakure-ramen', music: 'tender', soft: true },
+      { n: "After close the shutter came down halfway and the old cook went to bed in the back and the four of them had the counter with the lights off over the stove and on over the bar. Jungwon had gone. He'd left a pad of good letter paper on his stool, the lined kind with the faint blue margin, and three envelopes, and Jay had picked it up and looked at it and said, *that little—*, fondly, and not finished." },
+      { s: 'jay', f: 'neutral', t: "It was his idea. Kind of. He said on New Year's, at the shrine, everybody was tying things to branches, and he said writing it down is the only way he knows it's true. So." },
+      { s: 'jay', f: 'neutral', t: "Letters. Home. Two each. One for each life. You don't send them. You can't send them. Where'd you send them. You just write them so they're written." },
+      { s: 'sunghoon', f: 'neutral', t: "Sunghoon has been writing his since the second. Sunghoon has thrown away eleven drafts. Sunghoon's handwriting gets worse every draft." },
+      { n: "So they wrote. Jay at the end with his elbows out and his tongue in the corner of his mouth. Niki lying half across the counter, writing very small with a borrowed pen. Sunghoon sitting very straight, writing a line and stopping, writing a line and stopping, the way he'd skate a figure and stop to look at the mark in the ice." },
+      // CG: eqx-six-letters — the long counter of a small ramen shop after closing, the shutter half down, one light on over the bar, Jay, Niki and Sunghoon writing letters side by side on lined paper among empty bowls, Solar on the fourth stool beside them with her chin on her hand watching, steam still rising from a big pot behind the counter.
+      { n: "Solar sat on her stool with her chin on her hand and didn't write. She'd tried, at New Year. Three letters. She'd got as far as the three first lines, *Mom*, *엄마*, *Mom*, and then sat looking at them until the ink dried." },
+      { n: "Jay finished first. He folded both of his and pushed them along to her without being asked, and when she looked at him he shrugged." },
+      { s: 'jay', f: 'neutral', t: "Read them. I don't care. They're the same letter. I wrote the tare down. The whole thing, how he does it, weights and everything, by eye. One in Korean and one in Korean. It's the only thing I've got that's true in both kitchens." },
+      { n: "They were the same letter. Two pages of a recipe in his square hand, and at the bottom of each, under the recipe, one line that was different. On the first one, *Mom, I'm eating properly, tell Coach I'm sorry about the season.* On the second, *For whoever's on the stove at four. You don't make it. You keep it.*" },
+      { n: "Niki's took longest. When he slid them to her they were both covered on both sides, the handwriting going smaller and smaller to fit, and both of them started the same: *Obaachan.* And then went somewhere different. She didn't read them. She could see from across the counter that one of them had a drawing at the bottom, a bowl with strawberries round it, and the other had a sentence written over and over, the same one, a whole line of it, like a punishment, and she didn't read that either." },
+      { s: 'niki', f: 'neutral', t: "Two grannies. Both of them call me in for dinner. Both of them are going to kill me. I told them both about the strawberry ramen. One of them's going to think it's funny." },
+      { n: "Sunghoon finished last. He put down the pen and looked at his two sheets for a long time, side by side on the counter. One was full. One had three lines on it." },
+      { s: 'sunghoon', f: 'neutral', t: "...Sunghoon can't write the other one. There isn't anything in it Sunghoon's allowed to say. Not allowed. Sunghoon isn't sure who'd stop him. But there isn't." },
+      { s: 'sunghoon', f: 'sad', t: "So Sunghoon wrote, *Sunghoon is well. Sunghoon has been eating. Sunghoon stood on the left every day.* And the address is *the house on the hill*. That's the whole letter. That's the most Sunghoon has ever said to them." },
+
+      { n: "Then the phone rang." },
+      { n: "Not loud. In Niki's pocket, muffled, the tune going up and up, tinny, old. The same tune. For the first time since the mud." },
+      { n: "Niki went very still. Jay put his hand flat on the counter. Sunghoon turned on his stool to face the shutter, slowly, without getting up." },
+      { s: 'niki', f: 'neutral', t: "...She's gone. Isn't she. The lady. Everyone says she's gone. The house is empty." },
+      { s: 'jay', f: 'serious', t: "Somebody's still asking. She was only the one who knocked." },
+      { ifChoice: { 'asks.trio': 'yes' }, then: [
+        { n: "Niki answered it before anyone could move. He didn't run. That was the thing. He just flipped it open and put it to his ear, easily, lazily, the way you answer a friend, and listened, with a soft smile coming on his face, and Solar's whole skin went cold." },
+        { s: 'niki', f: 'happy', t: "...Nobody. Just breathing. Like somebody asleep. Really slow. It's nice." },
+        { n: "He listened a long time. Jay reached over and took the phone out of his hand and shut it, gently, and Niki let him, and blinked, and yawned, and put his head down on his folded arms on the counter beside his letters, and was asleep in a minute, smiling, like a kid after a long car ride." },
+        { s: 'jay', f: 'sad', t: "He sleeps all the time now. Since September. Since the river. Twelve hours. Fourteen. He's never been happier, he says. He says it doesn't ring here." },
+        { s: 'jay', f: 'serious', t: "It rings. It just rings for him and he picks up." }
+      ], else: [
+        { ifChoice: { 'asks.trio': 'choose' }, then: [
+          { n: "Niki took it out. He looked at the screen. *집.* He held it in his open hand, on the counter, among the letters, and let it ring." },
+          { n: "It rang ten times. Eleven. The tune going up and up and starting again. Niki watched it the way you'd watch a dog you weren't sure of, and didn't touch it, and didn't run, and on the fourteenth ring it stopped." },
+          { s: 'niki', f: 'neutral', t: "...Not tonight. I'll call when I call. Nobody gets to ring me home." }
+        ], else: [
+          { n: "Niki had the phone out and the back off it before it had rung three times. His thumb hooked the battery and it came out with a little click and the tune stopped mid-note. He sat looking at the pieces in his palm." },
+          { s: 'niki', f: 'serious', t: "...It's still warm. The battery. Like somebody was holding it." },
+          { n: "He put the battery back in his pocket and the phone in the other pocket, apart, the way you'd keep two dogs apart." }
+        ] }
+      ] },
+
+      { n: "Nobody said anything for a while. The pot ticked. In the back, the old cook turned over in his sleep on the bench." },
+      { n: "Then Niki, or Jay, or Sunghoon, depending on who was awake, pushed the six letters along the counter into a pile in front of her." },
+      { s: 'sunghoon', f: 'neutral', t: "Solar. Read them. All of them. And tell us which one sounds happier. Each of us. Which life. Sunghoon wants to know if it shows." },
+      { s: 'jay', f: 'neutral', t: "Don't. I mean, do. But it's a stupid question. Sunghoon asks stupid questions after ten." },
+      { choose: [
+        { t: "They both sound like you. Every one of them.", notes: 3, flag: 'eqx-trio-letters-both', then: [
+          { n: "She didn't read them. She didn't need to. She put her hand flat on the pile, all six, the way Jay had put his hand on the counter, and left it there." },
+          { s: 'sunghoon', f: 'neutral', t: "...Sunghoon was hoping you'd say that. Sunghoon was also hoping you wouldn't, so Sunghoon would know which one to throw away." },
+          { s: 'sunghoon', f: 'neutral', t: "That was a bad hope. Sunghoon is withdrawing it." }
+        ] },
+        { t: "(Read them. Pick one for each of them.)", notes: 2, flag: 'eqx-trio-letters-picked', then: [
+          { n: "She read them. All six, slowly, in the light over the bar, while the boys pretended not to watch. Then she laid them out in two rows, and pushed one of each pair forward an inch. Jay's canteen letter. Niki's letter with the strawberries. Sunghoon's full one, the one that wasn't the house on the hill." },
+          { n: "They looked at the three that had gone forward. Then at the three that hadn't. Nobody picked any of them up." },
+          { s: 'jay', f: 'neutral', t: "...Yeah. Probably. Probably that's right." },
+          { n: "He said it easily. That was what she'd remember. All three of them looked at the three letters left behind the way you look at a station you're passing through without stopping, and nobody minded." }
+        ] },
+        { t: "(Fold them up and give them back unread.)", notes: 3, flag: 'eqx-trio-letters-back', then: [
+          { n: "She folded each one along its creases, the way they'd folded them, and put each pair into its envelope, and wrote nothing on the outside, and handed them back down the counter. Jay's, Niki's, Sunghoon's. Two each." },
+          { s: 'solar', f: 'neutral', t: "It's not mine to say. They're your letters." },
+          { s: 'sunghoon', f: 'surprised', t: "...Sunghoon will keep them together. In the same envelope. Both. Sunghoon didn't know you were allowed." }
+        ] }
+      ] },
+
+      { place: 'Iwatodai Dorm · Front Gate', time: 'Late Night', bg: 'iwatodaidorm-front-winter', music: 'night' },
+      { n: "They walked her up. It wasn't sleeting now. It was clear and very cold and the stars were out over the bay hard and white, and the hill was quiet, and every house on it had a light on somewhere, because people on the hill didn't sleep in the dark anymore." },
+      { n: "At the gate Sunghoon stopped. He had his notebook out, and he didn't write in it. He held it shut." },
+      { s: 'sunghoon', f: 'neutral', t: "Sunghoon counts us now. Every night. Like Chaewon does. Four on Wednesdays, with you. Three the rest. Sunghoon started after the river house was empty and Sunghoon doesn't know why." },
+      { ifBefore: '1/20', then: [
+        { s: 'sunghoon', f: 'serious', t: "Monday. Wednesday. Saturday. Come. Sunghoon isn't asking you to. Sunghoon is telling you it matters. Sunghoon doesn't know why it matters. Sunghoon only knows it's January, and everybody on this hill keeps smiling in their sleep." }
+      ], else: [
+        { s: 'sunghoon', f: 'serious', t: "Monday. Wednesday. Saturday. Come. Sunghoon isn't asking you to. Sunghoon is telling you it matters. After the field, Sunghoon thinks it always mattered. Sunghoon just didn't know how much." }
+      ] },
+      { s: 'jay', f: 'neutral', t: "He's right. For once. Don't tell him." },
+      { s: 'niki', f: 'neutral', t: "...I'm awake. I'm awake, I'm here. I heard. Monday." },
+      { n: "They went. At the corner all three looked back. Niki was leaning on Jay a little, sleepy; Sunghoon was on the outside, the left. She stood at the gate until she'd counted them round it, three, the way Chaewon would have, and found she was holding her breath, and let it go, white, into the cold." }
+    ] },
+    { after: '1/31', title: '9: six o\'clock', place: 'Iwatodai Strip · Hagakure Ramen', time: 'Evening', music: 'tender', scene: [
+      { bg: 'iwatodai-strip-night' },
+      { n: "The last Monday of January was so cold the Strip's puddles had frozen in the shape of footprints. The sky over the bay at six was a deep clean blue going black, with one star, and the shops had their lights on early, and everyone who passed Solar on the hill walked a little faster than they needed to, and nobody, she noticed, smiled at nothing anymore. Not since the twentieth. Whatever had been smiling in them had been pulled out at dawn with the roots." },
+      { n: "There were new stones in the temple cemetery behind the hill. Over empty ground. You could see the tops of them from the Strip if you knew where to look, and everybody knew where to look." },
+      { place: 'Iwatodai Strip · Hagakure Ramen', time: 'Evening', bg: 'hagakure-ramen', soft: true },
+      { ifFlag: 'dead.cherry', then: [
+        { n: "There were two of them at the counter. Jay and Niki. The third stool was empty, and Niki had his hand on it, flat on the seat, as if to keep it warm." },
+        { s: 'niki', f: 'sad', t: "He's at the bakery. He's been there every night. Since. He sits on the step till they close the Strip and then he walks back. He doesn't eat. Jay-hyung brings him a bowl and he holds it till it's cold." },
+        { s: 'jay', f: 'serious', t: "Come with us. Please. He won't talk to us. He talks to you. He gives you the notebook bits." },
+        { place: 'Iwatodai Station · The Bakery', time: 'Night', bg: 'eqx-bakery-predawn', music: 'tender' },
+        { n: "The bakery's shutter was down. It had been down since the twentieth. Somebody had taped a sheet of paper to it, in careful Japanese, *closed for the time being, thank you for everything*, and somebody else, under that, in pen, in Korean, had written *who opens at six*, and crossed it out, and written it again." },
+        { n: "Sunghoon was sitting on the step. In the long dark coat. Not facing the street. Facing the shutter, with his back to the whole of the night, and his hands between his knees." },
+        { n: "He'd known her in one of his lives. That was all Solar knew, and all she'd ever needed to: that in the one with the gym lights and the school forum, the third-person prince who skated in secret had never once looked at anybody but the loud girl in the bakery apron who pulled Jihoon's sleeve. Never said it. Not once. Jay had told her that in August, laughing, and then stopped laughing, because Sunghoon had heard." },
+        { n: "They sat down on the step with him. Jay on one side, Niki on the other. Solar on the curb, in front, so he'd have to see her." },
+        { s: 'sunghoon', f: 'sad', t: "...Sunghoon comes at six. In the morning. Every morning. In case." },
+        { s: 'sunghoon', f: 'sad', t: "She said in April somebody had to open at six. She said it at the counter. Sunghoon wrote it down. *Cherry opens at six.* It's in the first notebook. Sunghoon keeps checking. It's still written down. It's still true in the notebook." },
+        { n: "Then he did a thing none of them had heard him do, in any life." },
+        { s: 'sunghoon', f: 'sad', t: "I never told her." },
+        { n: "Niki's head came up. Jay went very still." },
+        { s: 'sunghoon', f: 'sad', t: "I never told her. I. Me. Not Sunghoon. Sunghoon is the one who says the nice things in the third person so they don't count. I'm the one who didn't say it. I had a whole year in one life and a whole year here and I stood on the left of her the whole time like it was a job." },
+        { s: 'sunghoon', f: 'sad', t: "Jihoon got there first. In the field. He ran the whole field. I didn't even know which row." },
+        { choose: [
+          { t: "(Sit down on the step. Shoulder to shoulder. Say nothing.)", notes: 3, then: [
+            { n: "She got up off the curb and sat on the step, the fourth one, at his feet, against his shin, and leaned back on it, and didn't say anything at all. After a long time his hand came down and rested on the top of her head, the way you'd rest your hand on a dog you trusted, and stayed there." }
+          ] },
+          { t: "She knew. Everybody knew. You weren't hiding it from anyone.", notes: 3, then: [
+            { s: 'sunghoon', f: 'surprised', t: "...She knew?" },
+            { s: 'solar', f: 'sad', t: "She called you *prince*. In every room. She called you prince, Sunghoon." },
+            { n: "He put his face in his hands. Jay put an arm round him and pulled him over sideways against his shoulder, roughly, the football way, and held on, and Sunghoon let him, and they sat like that, the three of them, shaking." }
+          ] },
+          { t: "Tell her now. Out loud. I'll keep it for you.", notes: 2, then: [
+            { n: "He looked at the shutter for a long time. Then he said it. Very quietly, in Korean, to the paper sign and the crossed-out *who opens at six*. Solar didn't listen to the words. She listened to the voice, and it was his own, all the way through, first person, no prince in it anywhere." },
+            { s: 'sunghoon', f: 'neutral', t: "...You keep that one. Not Sunghoon. I'll write it down myself." }
+          ] }
+        ] },
+        { n: "They walked him back to Hagakure. Jay put a bowl in front of him. He ate all of it. Niki watched every mouthful go down like a parent." }
+      ], else: [
+        { n: "All three of them were at the end stools. Sunghoon on the outside, facing the door. Jay with his sleeves up. Niki with a bandage on his left palm where he'd cut it on the well's rim at dawn on the twenty-first, hauling on the rope with everybody else, waiting for the ones coming up." },
+        { ifFlag: 'eqx-reached-cherry', then: [
+          { n: "Cherry had opened the bakery again on Saturday. With both hands bandaged to the wrist, and a red mark round her jaw like a burn that hadn't faded, and the roots still coming out of her arms a thread at a time, she said, in the dough, which was disgusting, which was why she wore gloves now. She'd laughed saying it. Nobody else had." },
+          { s: 'niki', f: 'happy-2', t: "Sunghoon-hyung was first in the queue. Saturday. Six o'clock. It was dark. He'd been there since five-thirty. She opened the shutter and looked at him and said *oh, it's the prince*, and he—noona. Noona, he went the color of the strawberry ramen." },
+          { s: 'sunghoon', f: 'flustered', t: "Sunghoon was buying bread. For the guesthouse. As a service." },
+          { s: 'jay', f: 'neutral', t: "He bought forty buns. There's eleven of us." }
+        ], else: [
+          { s: 'niki', f: 'neutral', t: "Cherry-noona says the bakery's never been busier. Everybody wants bread from somebody who wasn't in a row. She says she's going to put it on a sign. She won't." },
+          { s: 'sunghoon', f: 'flustered', t: "Sunghoon has started buying the six o'clock buns. Sunghoon is just awake at six. It's not related." }
+        ] },
+        { ifFlag: 'eqx-kept-jihoon', then: [
+          { n: "They'd taken shifts at the ward, the week Jihoon couldn't see. Jungwon had the nights. The trio had the afternoons, one each, so he'd never be read to by the same voice twice in a row, Jay said, or he'd get comfortable and that wasn't fair on anyone. Jay read him the sports pages. Sunghoon read him a skating magazine and explained every jump. Niki read him a comic, all the sound effects, at full volume, until a nurse came." },
+          { s: 'niki', f: 'happy', t: "He laughed. Jihoon-hyung. With the bandages on. He said *you're the worst thing that's ever happened to me* and Jungwon said *no, I am*, from the door, and Jihoon said *you're both tied*." }
+        ] }
+      ] },
+
+      { ifFlag: 'eqx-trio-wednesdays', then: [
+        { n: "The old cook was at the pot, shouting. The crock was on the shelf behind him with its cloth tied over the lid. On the twentieth, while the field had them, he'd stayed up all night at the counter with the radio on, he said, the way you'd sit up with a sick child, because the boy had gone up the hill to wait at the well and somebody had to keep the stock on. He hadn't known what for. He'd just known." }
+      ], else: [
+        { n: "The old cook was on the bench in the back, awake, with a bowl in his hands. He'd got up at six that morning on his own. First time since December. Jay had come down to do the eggs and found them already done, in a row on the board, peeled, and the old man asleep on his chair beside them with his apron on, like a man who'd walked a long way back from somewhere." }
+      ] },
+
+      { place: 'Iwatodai Strip · Hagakure, the Back Kitchen', time: 'Late Night', bg: 'hagakure-kitchen', music: 'tender', soft: true },
+      { n: "After close they sat in the back with the heater on and the door bolted. February was three days off. Nobody had said it out loud in the lounge, but since the field everybody had been thinking it, you could see it on them at breakfast: when the year was done there'd be a way home, or there wouldn't. And if there was, it wouldn't only be Solar who had to choose." },
+      { n: "Everyone. Not only her. She'd watched the household work it out, one face at a time, over the rice." },
+      { s: 'niki', f: 'neutral', t: "Can I say a weird thing." },
+      { s: 'jay', f: 'neutral', t: "You always say the weird thing. Say it." },
+      { s: 'niki', f: 'neutral', t: "...I could stay. Couldn't I. Here. Nobody rings here. Not really. Not anymore. Ojisan would give Jay-hyung the shop. Sunghoon-hyung could skate on the river when it freezes, it's going to freeze. I could just be Niki. One. In one place." },
+      { s: 'niki', f: 'serious', t: "I'm not saying I want to. I'm saying I could. I'm saying it out loud so I can hear what it sounds like." },
+      { n: "Nobody said anything. Jay was looking at the board. Sunghoon at the door. Both of them, Solar saw, were waiting for her. Not for Niki. For her." },
+      { s: 'jay', f: 'neutral', t: "...Go on. You've got a face. Say it." },
+      { choose: [
+        { t: "Stay. Please. I'd like the three of you here.", notes: 3, tally: { asked: 1, cakes: 1 }, flag: 'eqx-asked-trio', then: [
+          { n: "It came out warm. It came out exactly right. She heard it come out and wished, the second it was out, that it hadn't, because she watched it land on all three of them like a quilt." },
+          { s: 'niki', f: 'happy', t: "...Yeah? Yeah. Okay. Okay, noona. If you want us." },
+          { n: "He smiled. Easy. Sleepy, already, in the warm. Jay's shoulders went down. Sunghoon turned his back on the door, slowly, the way you'd turn over in bed, and didn't seem to notice he had." },
+          { s: 'sunghoon', f: 'neutral', t: "That's easier. Sunghoon didn't know it would be so much easier." },
+          { n: "Out on the frozen street, very far off, down by the river, a little bell rang once over a door, and Solar was the only one in the kitchen who heard it." }
+        ] },
+        { t: "Whatever you choose, choose it yourselves. Even if it's three different doors.", notes: 3, tally: { choose: 1 }, flag: 'eqx-trio-own-doors', then: [
+          { n: "She said it and it cost her. She felt it go. The three of them, in her head, at three different doors in March, and her at a fourth, and nobody holding anybody's sleeve." },
+          { s: 'niki', f: 'surprised', t: "...Three doors? We've never been three doors. We've never even been three buses." },
+          { s: 'sunghoon', f: 'neutral', t: "We could be. That's what she means. We could be, and it'd still be us. Sunghoon thinks that's the scariest thing anybody's ever said in this kitchen." },
+          { s: 'jay', f: 'neutral', t: "Scarier than the lady with the lunch box?" },
+          { s: 'sunghoon', f: 'neutral', t: "Much." },
+          { n: "But they were all looking at each other, the three of them, in the light over the stove, the way people look at each other when they've just found out they could leave and so they're checking, each one, whether they want to; and Solar watched each of them check, and each of them, separately, without saying, decide." }
+        ] },
+        { t: "You'd hate it. Go home. All of you is who you are.", notes: 2, flag: 'eqx-trio-told-go', then: [
+          { s: 'niki', f: 'neutral', t: "...Yeah. Yeah, probably." },
+          { n: "He didn't argue. He looked at his hands. Jay looked at the pot. It was the right thing, she thought, and it had come out like a door shutting, and she saw it shut on Niki's face, and he let it." },
+          { s: 'jay', f: 'neutral', t: "She's right. You'd get bored. You'd set something on fire in a week." },
+          { s: 'niki', f: 'sad', t: "I'd set something on fire in a day." }
+        ] }
+      ] },
+      { n: "Jay got up and went to the back ring and lifted the lid off the stock pot, and stood there over it with his back to them, breathing it, the way other people stand at a window." },
+      { s: 'jay', f: 'neutral', t: "Eggs at six. Somebody come. I'm not asking. I'm just saying I'll be peeling forty eggs at six in the morning in the dark and it's very lonely." },
+      { place: 'Iwatodai Strip · Hagakure Ramen', time: 'Early Morning', bg: 'iwatodai-strip-night', music: 'tender', soft: true },
+      { n: "She went. Of course she went. At five-fifty, in the black, with her scarf over her mouth, and the shutter was up a foot with light under it, and she ducked under it and there they all were, all three, at the steel counter in the back, in a row, peeling eggs, in total silence, half asleep. Sunghoon had his back to the door. Jay had his four-in-the-morning knot. Niki had shell in his hair." },
+      { n: "Nobody said good morning. Jay pushed a bowl of eggs at her and a bowl for the shells. She sat on the crate and peeled, and the light came up gray in the gap under the shutter, and the old cook snored in the back, and she thought she had never in any life been anywhere so ordinary, or so held." }
+    ] },
+
+    { after: '2/23', title: '10: the wheel', place: 'Iwatodai Strip · Hagakure Ramen', time: 'Evening', music: 'joy', scene: [
+      { bg: 'iwatodai-strip-night' },
+      { n: "There was no Well anymore. Not really. After the eighteenth there was the shaft, and the rope, and nothing else; no floors, no Hills, no doors knocking in the dark. Nineteen people had come up that rope hand over hand with the stone falling past them, and the three of them had been on it, Jay behind Sunghoon, Niki behind Jay, nobody letting anybody climb last. Jay's palms were still raw. He'd stopped bandaging them. He said the stock was better for it, which was disgusting, which was a joke, which was the first joke he'd made in five days." },
+      { ifFlag: 'dead.junpei', then: [
+        { n: "On the chalkboard by Hagakure's door, under the specials, there was a line in the old cook's hand that had been there since December. *IORI. Karaoke machine. Owes one bowl.* He'd lent Junpei the machine for the party before the solstice. Junpei had brought it back with a dent in it and a promise. The cook wiped the specials every morning. He didn't wipe that line. He wiped round it." }
+      ] },
+      { place: 'Iwatodai Strip · Hagakure Ramen', time: 'Evening', bg: 'hagakure-ramen', soft: true },
+      { n: "The old cook had given Jay the night. One night. *Spring cleaning*, the sign on the door said, *closed tomorrow*, and tonight the counter was Jay's, all of it, the pot and the crock and the board and the till. The old man sat on the customer side for the first time in forty-one years, on the end stool, in his good jacket, with a bowl in front of him that Jay had made, and wouldn't say a word about it, and ate it very slowly." },
+      { n: "Everybody came. That was the thing about the household now; you said a place out loud and it filled. The three fathers in a row at the counter, Taejoon in the middle, all three eating in exactly the same rhythm. The mothers at the little table by the window with their coats on. Ken and Koromaru, Koromaru outside the door on the mat with his own bowl, plain noodles, no salt, which Jay had made separately with enormous seriousness. Jungwon at the end with Chenle, Chenle talking, Jungwon listening. The whole hill, it felt like, and the steam so thick on the window that from the street Hagakure must have looked like a lantern." },
+      { n: "Niki ran the floor. Sunghoon ran the door. Not guarding it: opening it, for everyone, with a little bow, the way he'd seen the old cook do it, saying *irasshaimase* in a voice so grave that all three mothers laughed out loud. Jay ran the pot. He didn't look up once in three hours. When the last bowl went out he leaned both raw hands on the steel and shut his eyes." },
+      // CG: eqx-trio-last-service — a small ramen shop on a winter night, the window white with steam, Jay at the big pot behind the counter with his sleeves rolled and a towel round his neck, Niki carrying bowls along the counter, Sunghoon holding the door open with a small bow, the old Hagakure cook in a good jacket eating on the end stool, Solar on the fourth stool laughing.
+      { ifFlag: 'eqx-trio-wednesdays', then: [
+        { n: "The old cook put down his chopsticks. He wiped his mouth with the paper napkin, folded it, put it in the empty bowl. Then he said something to Jay across the counter, very quietly, and Niki, clearing, stopped clearing." },
+        { s: 'niki', f: 'neutral', t: "...He's asking. About spring. The shop. He says he needs to know by March." },
+        { ifFlag: 'eqx-trio-shop-take', then: [
+          { n: "Jay looked at the crock. Solar had told him to take it, in December, in the back with the sleet on the shutter. She remembered how easily it had landed. She watched him remember too." }
+        ] },
+        { n: "Jay came round the counter. He stood in front of the old man, in his apron, the four-in-the-morning knot, and bowed. Properly. From the waist. A long time." },
+        { s: 'jay', f: 'serious', t: "...No. Thank you. No. It's yours. It's your wife's hands and your dad's and a guy in Kobe. I'm just a guy who learned to feed it." },
+        { s: 'jay', f: 'neutral', t: "I wrote it down. All of it. It's in the cupboard door. For whoever comes after. Somebody will. Somebody always comes in out of the cold wanting a bowl." },
+        { n: "The old man looked up at him for a long moment. Then he nodded, once, and put out his big hand, and Jay shook it, and the old man didn't let go of it, and Jay didn't take it back, and they stayed like that across the end of the counter until Niki said *hyung, the pot*, in a wobbly voice, to give them a reason." }
+      ], else: [
+        { n: "The old cook ate all of it. Then he stood up, slowly, one hand on the counter, and went round to the back without a word, and they heard him in there, and when he came out he had his apron on over the good jacket and a ladle in his hand, and he took the pot off Jay. Gently. The way you take a baby off someone who's been holding it too long." },
+        { n: "He'd come back. Bit by bit, since January. The eggs first. Then the stock. Then the shouting. Tonight, at the pot, with his sleeves rolled, the thing that had been taken out of the middle of him wasn't all the way back, and never would be, Solar thought; but there was enough of him there to stand at his own stove, and he stood at it." },
+        { s: 'jay', f: 'sad', t: "...Yeah. Yeah, ojisan. It's yours. It was always yours. I just kept it warm." },
+        { n: "He'd written it down anyway. All of it. Taped inside the cupboard door, in square Korean, for whoever came after." }
+      ] },
+      { ifFlag: 'eqx-trio-shop-his', then: [
+        { n: "He took the little dented spoon out of his breast pocket, the one she'd handed him in December across the steel counter, and dropped it back in the jar of spoons by the crock, where it belonged, with a small clink." }
+      ] },
+
+      { place: 'Iwatodai Strip · Hagakure Ramen', time: 'Late Night', bg: 'hagakure-ramen', music: 'tender', soft: true },
+      { n: "After. The shutter down. The household gone up the hill in twos and threes, the old cook asleep in the back. The four of them at the counter with the light on over the bar and four bowls in front of them, the last of the pot, and nobody hungry." },
+      { n: "Niki took the phone out of his pocket." },
+      { ifChoice: { 'asks.trio': 'yes' }, then: [
+        { n: "He was wide awake. That was the first thing she noticed. For months he'd been sleepy at this hour, warm and slow, his head on his arms by ten. Tonight his eyes were very clear." },
+        { s: 'niki', f: 'neutral', t: "I want to be awake for this one. I've been asleep since September. I want to be awake for this." }
+      ] },
+      { n: "He opened it. The old silver folding thing, scuffed, with its strap. He looked at the little screen for a long moment. Then he did something none of them had ever seen him do with it." },
+      { n: "He dialed." },
+      { n: "*집.* He held it to his ear. It rang. Out. Away from him. Somewhere a long way off. Jay and Sunghoon sat on either side of him not breathing." },
+      { n: "It rang eight times, and nobody answered, and then there was a click and a recorded voice: an old woman's, a little impatient, saying a number and then *leave it after the beep*, in a language Solar couldn't place, because it was both of his, at once, the way Jay's two letters had been one letter." },
+      { s: 'niki', f: 'neutral', t: "...Hi. It's me. It's Riki. It's Niki. It's both. I'm fine. I'm eating. I've got shell in my hair." },
+      { s: 'niki', f: 'neutral', t: "I'm coming home. Soon. On my own. You don't have to ring. I'm not running. I'm walking. Okay. Okay, bye. Bye, Obaachan." },
+      { n: "He shut it. The click was very small. He put it face down on the counter and put his forehead down next to it on the steel, and Jay put his raw hand on the back of Niki's neck and kept it there." },
+      // CG: eqx-niki-calls-home — a ramen counter late at night under one light, Niki with his forehead on the steel next to an old silver folding phone lying face down, Jay's bandaged hand on the back of his neck, Sunghoon on his other side looking at him, Solar on the fourth stool, four bowls going cold.
+      { s: 'niki', f: 'sad', t: "...Nobody answered. That's fine. That's right. Nobody's supposed to answer. That's how you know you called." },
+
+      { n: "Sunghoon took a notebook out of his coat. The third one. The newest. Full to the last page, she could see from the edges, every page written on both sides." },
+      { s: 'sunghoon', f: 'neutral', t: "Solar. Sunghoon wants to give you this. The third one. The one with the house in it, here. The mud and the shoes and the eggs at six." },
+      { s: 'sunghoon', f: 'neutral', t: "I'm keeping the other two. Those are for the doors. This one's for you to keep." },
+      { n: "He heard himself. He stopped. Then he smiled, slightly, at one corner of his mouth, the way Jungwon had in the frosted courtyard in November." },
+      { s: 'sunghoon', f: 'neutral', t: "...Sunghoon can say I now. Sunghoon found out in January. It turns out it isn't hard." },
+      { s: 'sunghoon', f: 'neutral', t: "Sunghoon is going to keep saying Sunghoon. Because Sunghoon likes it. Because nobody needs him to say it either way. That's the difference. That's the whole difference." },
+      { n: "Then he got up, and went to the door, and sat down on the crate in front of it with his back to it, and drank his tea. Not because he'd forgotten. He looked straight at her while he did it, so she'd know." },
+
+      { n: "Jay took the cigarette from behind his ear. The unlit one. It had been there since July. Since before July; since a kitchen where nobody's mom came in at four in the morning. He turned it over in his fingers." },
+      { ifFlag: 'dead.shinjiro', then: [
+        { s: 'jay', f: 'sad', t: "I took one up the hill. In January. To his stone. With a pot of the stew, Monday. Less salt. I put the cigarette on top of the stone, and I sat there, and then I took it back, because he'd have said *don't make it a thing*." }
+      ] },
+      { s: 'jay', f: 'neutral', t: "I was going to leave it here. On the shelf. On the apron. One kitchen stays, one kitchen goes. That's what I thought the end was. That's what she wanted. Pick." },
+      { n: "He put it back behind his ear." },
+      { s: 'jay', f: 'neutral', t: "It goes home with me. Both of them do. I'm going to be tired for the rest of my life. That's fine. I'm a cook. Cooks are always tired." },
+
+      { n: "Niki sat up. His eyes were red. He picked up a chopstick off the counter and laid it flat on the steel in the middle of the four of them, and spun it." },
+      { s: 'niki', f: 'happy-2', t: "Wheel of fortune. Whoever it points at pays. House rule. Nobody's allowed to cheat." },
+      { n: "It spun a long time on the smooth steel, ticking against the rim of a bowl and going on. It slowed. It pointed, finally, after a long wobble, past Jay, past Sunghoon, past Niki, at her." },
+      { s: 'jay', f: 'happy', t: "Ha. The wheel has spoken. Noona pays. Noona pays for forty-one years of tare." },
+      { choose: [
+        { t: "(Spin it again.)", notes: 3, flag: 'eqx-trio-max-spin', then: [
+          { n: "She spun it. It went round and round, faster this time, and slowed, and wobbled, and pointed at Sunghoon, and Sunghoon said *that's cheating* in the first person, and they all laughed so loud the old cook shouted something from the back." },
+          { s: 'niki', f: 'happy', t: "It's fine. It's fine. It's a wheel. It goes round. Everybody gets a turn. That's the whole point of a wheel, noona." }
+        ] },
+        { t: "Same door? In March. The three of you.", notes: 3, flag: 'eqx-trio-max-door', then: [
+          { n: "They looked at each other. Not at her. At each other, the three of them, the way they had in the back in January, checking." },
+          { s: 'sunghoon', f: 'neutral', t: "Whichever door. Same door. Not because anyone asked. Sunghoon asked Jay, and Jay asked Niki, and Niki asked Sunghoon, and nobody said yes. Everybody just said *which one are you going to*. And it was the same." },
+          { s: 'jay', f: 'neutral', t: "We'll know at the door. You'll see us. We'll be the three idiots holding each other's coats." }
+        ] },
+        { t: "(Take the bag off the fourth stool. Sit properly.)", notes: 3, flag: 'eqx-trio-max-stool', then: [
+          { n: "There'd been a bag on the fourth stool since December. Niki's. To keep it. She took it off and put it on the floor and sat, properly, square on the stool, in the row, the fourth bowl in front of her." },
+          { s: 'niki', f: 'happy', t: "...Four. Sunghoon-hyung. Count it." },
+          { s: 'sunghoon', f: 'neutral', t: "Four. Sunghoon counted. Sunghoon's going to write it down." }
+        ] }
+      ] },
+      { n: "She paid. All of it. The old cook came out of the back in his vest to take the money and refused it, and Jay refused his refusal, and they had the argument in two languages and a dialect, the three of them, while the old man stood there with the notes in his hand pretending to be angry; and Solar sat on the fourth stool, in the light over the bar, and watched the wheel turn." },
+
+      { place: 'Iwatodai · River Street', time: 'Late Night', bg: 'iwatodai-riverside-night-snow', music: 'night' },
+      { n: "It snowed on the walk home. The first proper snow of the year, late, in big slow flakes that came down out of the dark over the river and didn't melt, and lay on the black water a second each before they went. The house by the river was dark behind its wall. Nobody slowed passing it. The persimmon stood bare and white." },
+      { n: "They walked four abreast, which on the river road meant somebody was always in the gutter. Sunghoon on the outside, on the left, the river side. Not watching the dark. Watching the snow come down into it." },
+      { s: 'sunghoon', f: 'neutral', t: "Sunghoon likes it here. On the left. He's just going to stand here. It's a nice place to stand." },
+      { n: "At the dorm gate they stopped in a row with the snow on their hair. Nobody pushed her at the door. Jay put his hand out, palm up, raw, and she put hers in it; and then Niki's went on top, and Sunghoon's, four hands in a pile in the snow like a team before a match, and nobody said *on three*, and they held it there anyway, and let go all at once." },
+      { s: 'niki', f: 'neutral', t: "Monday. Wednesday. Saturday. Till the doors. And then, whatever, noona. Then whatever. We'll find you. In whichever one. We're very good at two places at once." },
+      { n: "They went. At the corner all three looked back, and Sunghoon looked left, and right, and then straight at her, and lifted his hand. Down by the river, very faint, a little bell rang once over a door. Somebody coming in out of the snow, she thought, wanting a bowl. That was all. That was all it was." },
+      // CG: eqx-four-hands — the snowy gate of a dormitory at night under a street lamp, Solar, Jay, Niki and Sunghoon with their four hands piled together between them like a team before a match, snow in their hair, a long dark river street behind them.
+      { flag: 'eqx-trio-max' }
+    ] }
+  ],
+  afterMax: [
+    { title: 'eggs at six', place: 'Iwatodai Strip · Hagakure Ramen', time: 'Evening', music: 'tender', scene: [
+      { bg: 'hagakure-kitchen' },
+      { n: "The back kitchen. Tomorrow's eggs in the big pan, forty of them rolling in the boil, and Jay standing over them with the timer in his raw hand, counting under his breath in two languages, which came out, Niki said, as one very stupid language." },
+      { s: 'jay', f: 'neutral', t: "Six minutes forty. Not six-thirty. Not seven. Six-forty. Into the ice. Peel them tonight, they sit in the tare overnight. Ojisan's way. Here. You do this batch." },
+      { choose: [
+        { t: "(Do it. Six-forty exactly.)", notes: 3, then: [
+          { n: "She did it. Six-forty, into the ice, and she peeled the first one and it came out perfect, the yolk just jammy at the middle, and Jay looked at it and looked at her and said *okay, now I'm worried about my job*." }
+        ] },
+        { t: "You do it. I'll count.", notes: 2, then: [
+          { s: 'sunghoon', f: 'neutral', t: "Sunghoon counts. Sunghoon has the best counting voice. Ask Chaewon." },
+          { n: "He counted the whole six minutes forty out loud, every second, in the gravest voice in Iwatodai, and Niki lay on the steel counter laughing so hard he cried, and the eggs came out perfect anyway." }
+        ] }
+      ] }
+    ] },
+    { title: 'one argument', place: 'Iwatodai Strip · Hagakure Ramen', time: 'Evening', music: 'city', scene: [
+      { bg: 'hagakure-ramen' },
+      { n: "Three bowls and one argument. Tonight's: whether the best ramen in the world was this one, here, or a place Jay knew by a bus terminal at home, or a place Niki knew by a different bus terminal at a different home, or, Sunghoon said, the cup kind at four in the morning with somebody you'd known six years." },
+      { s: 'niki', f: 'happy-2', t: "Noona decides. Noona's had all of them. In all her lives. Noona's the judge." },
+      { choose: [
+        { t: "This one. Here. Tonight.", notes: 3, then: [
+          { s: 'jay', f: 'happy', t: "Correct. The only correct answer. Ojisan, she said yours." },
+          { n: "At the far end the old cook didn't look up from his paper. He did turn the page with a very satisfied snap." }
+        ] },
+        { t: "The cup kind. At four in the morning.", notes: 3, then: [
+          { s: 'sunghoon', f: 'neutral', t: "...Sunghoon wins. Sunghoon has never won one of these." },
+          { s: 'jay', f: 'neutral', t: "You won by being sad about it. That's not winning, that's a technique." }
+        ] }
+      ] }
+    ] },
+    { title: 'the left side', place: 'Iwatodai · River Street', time: 'Night', music: 'night', scene: [
+      { bg: 'iwatodai-riverside-night' },
+      { n: "The walk home along the river. Four abreast. Niki in the gutter, kicking a can. Jay with his hands in his pockets and the cigarette behind his ear. Sunghoon on the outside, on the left, the river side, looking at the water." },
+      { s: 'sunghoon', f: 'neutral', t: "Sunghoon is standing on the left because he likes the view. Sunghoon wants that on the record." },
+      { s: 'jay', f: 'neutral', t: "It's on the record. Everybody's got it on the record. You say it every night." },
+      { n: "At the dorm gate they stopped, and looked at her, and then at each other, and went. At the corner all three looked back. She counted them round it. Three. Always three." }
     ] }
   ]
 });

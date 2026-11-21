@@ -2,8 +2,10 @@
    their stub in ../links.js (same id). Format: link fields in assets/femc/game/core.js ("Links" header), scene lines in
    assets/femc/game/scene.js. Speakers: taesang-strangers (Taejoon), miyeon-strangers (Miseon), goto (the bathhouse's owner,
    no portrait), haechan, mrsoka.
-   Written: ranks 1–6. Ranks 7–10 still to write (rank 9 is where each of them stops asking; see the private plan:
-   Taejoon's "...Not my question.", Miseon letting her hair down for Solar; ranks 4–6 don't spend either).
+   Written: ranks 1–10 (MAX) and afterMax (ranks 7–10 and afterMax Nov 20, round 5). Rank 9 is where each of them stops
+   asking: Miseon lets her hair down for Solar; Taejoon starts a question and puts it down unasked (his "...Not my question."
+   is spoken at dinner on 3/1 in story-act5.js eqx-packing, which reads ifRank parents-strangers 9). Extra speakers in ranks
+   7–10: solji-runners, kim-mom (rank 8, the mothers' table), haechan (rank 7).
    The whole file is wrapped in an IIFE so its helpers (three / late / dormOr and the shared line arrays) don't collide with other scripts' globals.
    Every rank can be played late, so each one follows where the mothers are (story events, not dates):
      before eqx-equinox (9/23)            both here, the boarding house, Ishida ten paces behind (state A)
@@ -49,6 +51,60 @@
      eqx-ps-daylight ("ask me in the day, where I can see your face"; she'll still ask) | nothing. She paints the
      doorposts: eqx-ps-painted-door | nothing. Branches: dead.shinjiro, dead.aigis (one bowl fewer), eqx-1221 (the gouge
      low on the frame). No Mrs. Oka in it.
+   Ranks 7–10 all play after the mothers are back and in the dorm (no three-way split). Shared canon with parents-runners /
+   parents-hoax (round 5): the mothers' table (from 1/2 the three mothers sit up at the end of the dorm dining table under
+   the lamp nobody may turn off; three coffins facing the door at midnight) and the tale book (a blue school notebook; each
+   mother writes her third of the tale back from Solar's 1/1 telling: Solji the beginning in English, Miseon the middle in
+   Korean, Mrs. Kim the end and the tiger's voice); the fourth fortune stays tied, unread.
+   Rank 7 (after 12/28, Tue; Taejoon leads; the bathhouse shut for the year-end scrub, the drained men's pool, the front room,
+     the Strip, the dorm genkan): Taejoon asked Mr. Goto if he could help scrub; Haechan sits with Miseon (twos); the drain
+     trap packed with fine white flour: Mrs. Oka bathed after hours every Monday since April ("Bakers"). Choice: eqx-ps-told-
+     goto (Goto: "I know... I never once saw her shadow on the tiles") | eqx-ps-left-goto (Taejoon: "kind to my wife. For a
+     month.") | eqx-ps-gone-goto (Goto will fit a bolt). Taejoon digs the trap out (four buckets). The go book's margin
+     blank since the solstice ("There's nothing to count"). Goto releases him from Thursdays; "I'll come Thursday." "That's
+     why." Reads eqx-ps-river-cakes, eqx-ps-ate-cake, ifAfter 1/2 (Miseon mentions the mothers' table and a notebook).
+   Rank 8 (after 1/25, Tue; Miseon leads; the bench, then the dorm dining room at night and through the Red Hour): the tale
+     book; Miseon reads her middle (the knock, "show us your hand" is asking too, the tree by the well, the sister who tells
+     the tiger about the axe: "Why does she tell it." "Because it asked."). Reads eqx-kept-yunjin (Miseon peeled oranges for
+     Yunjin at the ward), eqx-ny-told-tiger / eqx-ny-skipped-tiger (two blank pages; Solji: leave it, Mrs. Kim: ask) / neither,
+     asks.parents-strangers, eqx-ps-daylight ("Is it at the bottom. Still." "Then I'll write the well deep."), ifAfter 2/4
+     (the paper-plate tiger on the shoe shelf). Choice: eqx-ps-middle-true ("because it asked her nicely" / Miseon adds "Not
+     anymore.") | eqx-ps-middle-changed (axe crossed out; Miseon writes it back in the margin: "We'll keep both") |
+     eqx-ps-middle-hers ("Somebody should have told her she didn't have to. / I should have."). Midnight: Solar reads the
+     middle aloud to three coffins; Koromaru across the doorway; at one Miseon finishes her word (sky) and knows she was read to.
+   Rank 9 (after 2/8, Tue; both; the step, the front room, the women's side after hours, the Strip): Miseon asked Goto in
+     Japanese for his late wife's Tuesday (the pool after hours, half an hour); Taejoon stops before putting her first stone
+     in the corner for her ("...Wherever you like."): eqx-ps-his-corner | eqx-ps-own-corner (tengen; "Greedy.") | she asks
+     him to open (no flag); he starts "Sol-ah. When this is finished. When the doors—" and stops ("...No. Play."); the book:
+     Lee. Lee. The bath: Miseon lifts her arms all the way, takes her pins out herself, hair down; her New Year fortune (lost
+     article: "It is not lost. Stop searching. It is where it means to be."), told to Solar alone; by asks.parents-strangers
+     she gives the river yes back / stops / means "it's yours"; reads eqx-ps-seam, eqx-ps-hair-asked, eqx-ps-daylight,
+     eqx-ps-taught-pins. She walks home up the Strip with her hair down, pins wrapped in the purple cloth (she keeps the long
+     one). Choice: eqx-ps-street-side | eqx-ps-held-hand | (walk behind with Appa). Sets eqx-ps-hair-down (always).
+   Rank 10 (after 2/22, Tue; MAX; both; the bench, the front room, the dorm stairs at night through the Red Hour): reads
+     dead.junpei (the dorm's silence, Akihiko's hands, Taejoon squaring the paper-plate tiger) / else Junpei retiring from
+     "the rope business"; three bottles on the Strip; Miseon offers Goto's wife's pin back and he won't take it ("Keep it.
+     Or give it to somebody. Somebody with a head. When you know whose.": leaves the Stay ending's gift open); Goto: don't
+     ask anyone to take your Thursdays, "a widow at the noodle stall who cheats at shogi"; Taejoon plays him properly for
+     the first time and loses by half a point; Goto writes 木 (Thursday) in the margin. The stairs: Taejoon on the sixth
+     (leaves the seventh empty), Solar on the seventh, Miseon on the eighth with her hair down. By ifChoice red: S / equinox
+     (the lamp at the top of the stairs at home; "It's for the hall.") | R / H ("It's a different house." "Then eat, in it...";
+     "wear your gloves") | stay (Miseon pins Solar's hair her way, over and over) | else silence. Miseon: "...Stay up with
+     us. If you want." Sets nothing.
+   afterMax (2): the bench with three bottles sitting down ("It still counts sitting down"); the three stairs (Goto lost to
+     the widow).
+   Ranks 7–10 flags (new; nothing reads them yet): eqx-ps-told-goto, eqx-ps-left-goto, eqx-ps-gone-goto, eqx-ps-middle-true,
+   eqx-ps-middle-changed, eqx-ps-middle-hers, eqx-ps-his-corner, eqx-ps-own-corner, eqx-ps-street-side, eqx-ps-held-hand,
+   eqx-ps-hair-down. Reads (new): dead.junpei, eqx-kept-yunjin, eqx-ny-told-tiger, eqx-ny-skipped-tiger, red (ifChoice).
+   Art comments added in ranks 7–10: BG eqx-sento-mens-drained; CGs eqx-year-end, eqx-tale-book-three, eqx-hair-down,
+   eqx-three-bottles, eqx-seventh-stair-three.
+   Invented in ranks 7–10 [INVENTED — confirm]: the bathhouse shuts 12/29–1/3 for the year-end scrub; Goto's late wife's
+   rubber boots and her goldfish; Mrs. Oka bathed at Goto's after hours every Monday since April and the drain trap filled
+   with white (her flour); Goto never saw her shadow under the door light; Goto fits a bolt on the side door; Taejoon keeps
+   Thursdays by choice; the go book's margin blank since the solstice; Miseon's new black shoes from the mall; the mothers'
+   table and the tale book (shared canon); Miseon's fortune (lost article, "It is where it means to be"); Goto's wife's
+   Tuesday after-hours bath, given to Miseon; the plum tree in a tub outside Aohige; Goto keeps the pin with Miseon and
+   finds his own Thursdays (the noodle-stall widow who cheats at shogi); Taejoon's sixth stair, the seventh left for Solar.
    New choice key: asks.parents-strangers (yes / no / choose). New cosmetic flags (nothing reads them yet): eqx-ps-told-r,
    eqx-ps-told-h, eqx-ps-told-same, eqx-ps-pinned, eqx-ps-hair-asked, eqx-ps-scrubbed, eqx-ps-seam, eqx-ps-ate-cake,
    eqx-ps-river-cakes, eqx-ps-told-deep, eqx-ps-lied-deep; ranks 4–6: eqx-ps-bare-hands, eqx-ps-promised-ripe,
@@ -212,7 +268,7 @@
   (window.FEMC_GAME_LINKS ||= []).push({
     id: 'parents-strangers', name: 'Taejoon & Miseon', short: 'Appa & Eomma', arcana: 'Temperance', numeral: 'XIV', from: 'strangers', kind: 'parent',
     world: 'S', romance: null, arrives: '8/25', starts: '8/26', lodging: 'boarding',
-    members: ['taesang-strangers', 'miyeon-strangers'], cast: { 'taesang-strangers': 'Taejoon', 'miyeon-strangers': 'Miseon', goto: 'Mr. Goto' },
+    members: ['taesang-strangers', 'miyeon-strangers'], cast: { 'taesang-strangers': 'Taejoon', 'miyeon-strangers': 'Miseon', goto: 'Mr. Goto', 'solji-runners': 'Solji', 'kim-mom': 'Mrs. Kim' },
     home: { area: 'strip', spot: 'Bathhouse', slot: 'evening', days: [2, 5],
             hint: 'Tuesday and Friday evenings, on the Strip by the bathhouse, finding out what everything in the konbini is.' },
     approach: "On the bench outside the bathhouse on the Strip there is a woman sitting very straight with a man's clean shirt folded on her knees, watching the door the men's side lets out of, the way you'd watch a pot.",
@@ -1303,10 +1359,511 @@
         { n: "Koromaru lifted his head off her knee and looked at the door for a long time, his ears forward, very still. Then he sighed, the long sigh dogs give when they've decided something, and put his chin back down, and Solar put her hand on his head and kept the hour there on the bottom stair, with the door, and didn't once look away from it." }
       ] },
 
-      { todo: 'Rank 7.' },
-      { todo: 'Rank 8.' },
-      { todo: 'Rank 9 (each of them stops asking).' },
-      { todo: 'Rank 10.' }
+      // ───────────────────────── Rank 7 ─────────────────────────
+      // Taejoon leads: the bathhouse's year-end scrub, the night before it shuts for New Year. After the tin (12/22), the wake
+      // and Christmas; the mothers are back and in the dorm. Mr. Goto's drain, and what used to come on Mondays. He keeps
+      // coming on Thursdays now because he wants to. Played after New Year (ifAfter 1/2) the walk home knows the mothers' table.
+      { after: '12/28', title: '7: year-end', place: 'Iwatodai Strip · Bathhouse', time: 'Evening', music: 'tender', scene: [
+        { bg: 'iwatodai-bathhouse' },
+        { n: "The Strip had gone into the end of the year the way an old man goes into a cold bath: slowly, complaining, all at once. Pine and bamboo stood bound in straw at the doors of the shops that still bothered. The bookshop's shutter was already down with a paper on it in brush. The takoyaki man had gone home to Osaka for the holiday and left his stall roped in blue tarpaulin, and the wind came down the Strip and found the tarpaulin and played it like a drum, slowly, all evening, as if nobody had told it to stop." },
+        { n: "There was a paper on the bathhouse door too. Big careless characters in black, the brush pressed so hard it had torn the paper at the end of each stroke. *Closed 29th to 3rd. Year-end cleaning. Happy New Year. Goto.*" },
+        { n: "Her mother was on the bench. A hand's width off the back. Scarf to the jaw, the long pin through her knot, Mitsuru's gloves on her lap where she carried them and never wore them; and on her feet, a pair of plain black shoes from the mall, too new, the leather still stiff and shining. The bridge shoes were gone. Solar had stood in the boarding house's genkan six days ago and looked at the three clean shapes they'd left in the dust, and her father had walked past them in his outdoor shoes, and nobody had said a word about it since." },
+        { n: "Haechan was on the bench beside her. Not close. At the far end, slouched, his hands in his jacket and his chin in his collar, talking in Korean, low and steady, about nothing: a dog he'd once had to walk for a man at the fish market, and how it had pulled him the whole length of the harbor to a bin and then sat down in front of the bin and refused to leave. Her mother wasn't laughing. Her mouth was doing the thing it did instead." },
+        { s: 'haechan', f: 'neutral', t: "Sol. Twos. I'm the two. Abeonim's inside. He's been inside since four." },
+        { s: 'solar', f: 'surprised', t: "Since *four*? They're closed." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "He's scrubbing." },
+        { n: "She said it to the curtain over the men's door, the way she said everything she didn't want looked at." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "The old man does the whole bath himself at the end of the year. Every year since his wife. Your father asked him on Tuesday if he could help." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "...He asked a man if he could scrub his floor. In Japanese. Thirty years, I never once saw him pick up a cloth." },
+        { s: 'haechan', f: 'smirk', t: "I offered. I got told I'd do it wrong. By both of them. In two languages." },
+        { n: "Her mother looked at the door a moment longer. Then at Solar." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "Go in. He won't say he wants you. Go in anyway." },
+        { place: "Iwatodai Strip · Bathhouse · Men's Side", time: 'Evening', bg: 'eqx-sento-front', music: 'tender', soft: true },
+        // BG: eqx-sento-mens-drained — the men's side of an old neighborhood bathhouse closed for cleaning: the big tiled pool drained to the bottom, a faded mural of Mount Fuji over it, low stools stacked, buckets and deck brushes, bare bulbs, steam gone and the tiles wet and gleaming.
+        { n: "It was strange to see it empty. The front room with its cushions stacked and the go board pushed against the wall and the television off for the first time Solar had ever seen it, a black square on its shelf; and then through the curtain, the men's side with nobody in it, and no steam, so that for the first time she could see the whole of the mural over the pool: Mount Fuji, enormous and blue and faded to the color of a vein, with a sea under it full of little white boats." },
+        { n: "The pool was drained. It was much deeper empty than it looked full, waist-deep on a man, a long tiled box with steps at one end, wet and gleaming under the bare bulbs. Mr. Goto stood in the bottom of it in white rubber boots to the knee and a towel round his head, shouting." },
+        { s: 'goto', f: 'neutral', t: "No! In circles! Small circles! You're not painting a fence. Small. Like this. Like you're washing a baby." },
+        { n: "Her father was on his knees on the tiles at the far end with his trousers rolled to the knee and his shirt off, in his undershirt, his reading glasses pushed up into his gray hair, a deck brush in both hands. He was going in small circles. He'd clearly been going in small circles for some time. His arms were red to the elbow and there was a stripe of something gray across his forehead where he'd wiped it with the back of a wrist." },
+        { n: "He looked up when she came through the curtain. He didn't stop scrubbing." },
+        { s: 'taesang-strangers', f: 'neutral', t: "...Shoes off." },
+        { s: 'goto', f: 'neutral', t: "Ha! The daughter! Good. Boots by the door, the small ones are my wife's, nobody's worn them in eleven years, they won't mind. Take a brush. Not that one. That's the good one. He gets the good one, he asked first." },
+        { n: "So she took her shoes off, and her socks, and put on a dead woman's white rubber boots, which fit, and took a brush that wasn't the good one, and climbed down the steps into the empty pool, and scrubbed." },
+        { n: "It was hard work, and stupid, and wonderful. The cold in the tiles came up through the boots. The brushes rasped. Mr. Goto walked the bottom of the pool from end to end like a man inspecting a ship, pointing with a hook on a pole at places they'd missed, and told them, without stopping, about every year-end cleaning he'd done in that bath since nineteen sixty-four: the year the boiler blew, the year his wife found a goldfish in the overflow and kept it for nine years in a bowl on the counter, the year the Emperor died and nobody came for a week. Her father said *mm* at the right places. Once he said *a goldfish?* in Japanese, and Mr. Goto was so delighted to be asked that he stopped walking and told the whole thing again from the beginning." },
+        { n: "Solar watched her father's back while he worked. The broad back in the undershirt, bent, the brush going round. In the other life she'd seen that back go up the stairs at home at three in the morning and never once seen it bend over anything but a desk. He'd asked for this. He'd asked a man on a Tuesday if he could kneel on his floor." },
+        { s: 'goto', f: 'neutral', t: "He asks me things now. Did you know? Every week a new thing. Can I help with the boiler. Can I carry that. Where do you buy good tea. A man shouldn't start asking so late in life. It's not decent. It's like seeing your doctor in his pajamas." },
+        { s: 'taesang-strangers', f: 'neutral', t: "...I'll stop." },
+        { s: 'goto', f: 'neutral', t: "Don't you dare. I've nobody else to say no to." },
+        { n: "Then he went to the drain." },
+        { n: "It was at the deep end, under the mural, a square iron grate set into the tiles, black with age, the size of a floor cushion. Mr. Goto fitted his hook into it, and braced his rubber boots, and heaved; and her father put down his brush and came and took the other side of it without being asked, and they lifted it out together and laid it on the tiles with a clank that went all round the empty room." },
+        { n: "Under the grate there was a trap. A square stone well a hand deep, where the water went before it went wherever water went." },
+        { n: "It was full. Packed. To the lip. With something white." },
+        { n: "Not soap. Solar knew what soap scum looked like; there'd been a ring of it round the whole pool, gray, and they'd scrubbed it off. This was white. Fine and white and pale, packed down hard where the water had settled it and gone, so that it had set like plaster, like rice water left in a pan for a week; and where Mr. Goto's hook broke the crust of it, it was soft underneath, and dry, and a little of it lifted on the cold air off the tiles and drifted, and settled." },
+        // CG: eqx-year-end — the drained men's pool of an old Japanese bathhouse under bare bulbs, a faded mural of Mount Fuji above it; a bald old man in white rubber boots and a towel round his head (Mr. Goto) holding up a heavy iron drain grate on a hook, a gray-templed Korean man in an undershirt with his trousers rolled (Taejoon) kneeling at the open drain, a girl in borrowed white rubber boots with a deck brush (Solar) standing very still behind them; the drain packed with something fine and white.
+        { s: 'goto', f: 'neutral', t: "Ah. That. Women's side's worse. Wait till you see the women's side." },
+        { n: "He said it the way you'd say the roof leaked. He leaned on his hook and looked down into it, pleased, almost, the way old men are pleased by any trouble they've seen before." },
+        { s: 'goto', f: 'neutral', t: "The lady from the boarding house. Up the hill. Mondays, when I'm shut. She came to the side door in the spring and asked could she bathe after hours, she liked it hot and nobody looking. Polite as you like. Who says no to that." },
+        { s: 'goto', f: 'neutral', t: "Every Monday. Since April. And every Tuesday morning, this. Women's side and men's both, though I never once saw her go in the men's. Bakers. Flour gets into everything. My wife was the same with her dye." },
+        { n: "Nobody in the pool moved." },
+        { n: "Solar stood in the dead woman's boots and felt the cold come up out of the tiles into her shins, and into her knees, and keep coming. Every Monday. In the hot water with nobody looking. She thought of a back opened down the middle like a coat, and the coat being taken off, after hours, in the steam, under Mount Fuji, by somebody who liked it hot; and the water running off whatever was underneath, down the length of the pool, to the drain. And the old man in the morning with his hook. *Bakers.*" },
+        { n: "Her father had gone very still on his knees by the trap. He was looking at his own hands. They were white to the wrist with it, where he'd steadied the grate. He didn't wipe them. He held them out a little from his body, palms up, the way you'd hold your hands if you'd been told not to touch anything else until you'd washed." },
+        { s: 'goto', f: 'neutral', t: "Hasn't been since the solstice. Gone away, they say. Left her gate open and gone. You were all up there, weren't you, Lee-san. All that summer. You'd know her. Kind woman. She always asked after my knees." },
+        { choose: [
+          { t: "She wasn't kind, Goto-san. She only knew what to ask.", notes: 2, flag: 'eqx-ps-told-goto', then: [
+            { n: "Mr. Goto looked at her for a long time, leaning on his hook. His small sharp eyes went over her face the way they went over a board when somebody had made a move he hadn't expected and he was deciding whether it was clever or a mistake." },
+            { s: 'goto', f: 'neutral', t: "...I know." },
+            { s: 'goto', f: 'neutral', t: "I'm old, child, I'm not stupid. Eighty-one years. I never once saw her shadow on the tiles. I've got a light right over that door; everybody throws a shadow coming in under it. I used to stand and watch for it. Then I'd tell myself I was a silly old man, and run her bath." },
+            { s: 'goto', f: 'neutral', t: "She asked me to supper too. Every week. And then your father came along and asked me first." },
+            { n: "He looked at her father, kneeling on the tiles with his white hands held out. Her father didn't look up." }
+          ] },
+          { t: "(Say nothing. Let Appa answer him.)", notes: 2, flag: 'eqx-ps-left-goto', then: [
+            { n: "She said nothing. She looked at her father. After a while he looked up, from the bottom of the pool, at the old man with the hook." },
+            { s: 'taesang-strangers', f: 'neutral', t: "...She was kind to my wife. For a month." },
+            { n: "He said it exactly the way he'd have read out a figure in a meeting: correct, complete, and nothing in it anyone could hold him to. Mr. Goto looked at him for a long time. Then he nodded, slowly, as if he'd been told something quite different, and understood it." }
+          ] },
+          { t: "She's gone. She won't come back. You can lock the side door now.", notes: 2, flag: 'eqx-ps-gone-goto', then: [
+            { s: 'goto', f: 'neutral', t: "Lock it? I've never locked it. Sixty years. Who'd come in a bathhouse to steal? The towels?" },
+            { n: "He laughed his short dry bark. Then he stopped, and looked at the drain, and at her, and at her father's hands; and something went across his face, quick, and was put away." },
+            { s: 'goto', f: 'neutral', t: "...Tuesday I'll get a bolt. Lee-san can carry it. He likes carrying." }
+          ] }
+        ] },
+        { n: "Her father got up off his knees. He went to the tap at the end of the pool and washed his hands, a long time, with the yellow soap, to the elbow, twice, the way surgeons do it in films, and dried them on the towel round his neck, and came back. Then he knelt down at the trap again with a flat scraper from Mr. Goto's bucket, and began to dig it out." },
+        { n: "Nobody told him to. Nobody stopped him. He dug it out in slabs into a bucket, steadily, the way he'd salted cabbages, the way he'd mashed beans through a sieve: as if he'd been handed something by a court and would be asked to account for every grain. When the bucket was full Solar carried it up the steps and out to the yard behind the boiler house and tipped it into the drain there, and came back, and he'd filled the next. It took four buckets. Mr. Goto boiled the big kettle on the boiler and poured it down the trap, three times, and the steam came up white and smelled of nothing at all." },
+        { n: "Then they put the grate back. The two men together, without a word, and it went into its square with the same clank as before, and the empty room took it and gave it back." },
+        { place: 'Iwatodai Strip · Bathhouse · Front Room', time: 'Evening', bg: 'eqx-sento-front', music: 'night', soft: true },
+        { n: "Afterward Mr. Goto ran the small tub in the back for the two of them, the family one, because a man who'd scrubbed a bath didn't go home dirty from it; and her father went in first and came out pink and wet-combed and fogged, the way he came out every Tuesday and Friday, and stood in the front room wiping his glasses on his towel, and then put them on and saw the go book open on the low table where Solar had been looking at it." },
+        { n: "The last line was today's. *Goto. Lee.* And who won, which was Goto. And in the margin, where there'd been numbers going up since September, and then a flat ruled stroke, and then the character for *home*, there was nothing. Beside every game since the solstice. Nothing at all. A clean white margin, game after game, all the way down." },
+        { s: 'solar', f: 'neutral', t: "You stopped writing in the margin." },
+        { s: 'taesang-strangers', f: 'neutral', t: "...There's nothing to count." },
+        { n: "He said it as if that were good news, and as if he were still deciding whether it was." },
+        { n: "Mr. Goto came out from behind the counter with three bottles of coffee milk, one in each hand and one tucked under his chin, and handed them round, and they stood in the front room of the closed bathhouse at eight o'clock at night on the twenty-eighth of December, three people with their left hands on their hips, and drank them all at once, the way it counted." },
+        { s: 'goto', f: 'neutral', t: "Thursday, then. After the holiday. Or not." },
+        { n: "Her father put his empty bottle in the crate, label out." },
+        { s: 'goto', f: 'neutral', t: "You don't have to, you know. Come Thursdays. I'm not a fool. I know why you started. There's no supper up that hill now to keep me from. You can stop losing to me." },
+        { n: "Her father didn't say anything for a while. He stood with his hand on the crate. Solar watched his face do nothing, the long careful nothing he did at home across a board when he was deciding which of three moves to make and had already decided and was letting the other man think he hadn't." },
+        { s: 'taesang-strangers', f: 'neutral', t: "...I'll come Thursday." },
+        { s: 'goto', f: 'neutral', t: "Why? Nobody's asking you now." },
+        { s: 'taesang-strangers', f: 'neutral', t: "That's why." },
+        { n: "Mr. Goto stared at him. Then he barked, the short dry laugh, so loud it came back off the black television; and he hit her father on the arm with the flat of his hand, hard, the way you'd hit a man who'd just made a joke you'd have liked to make yourself, and went off through the curtain still laughing, saying *that's why, that's why, he says*, to nobody." },
+        { place: 'Iwatodai Strip · Bathhouse', time: 'Night', bg: 'iwatodai-strip-night', music: 'night' },
+        { n: "Outside, the wind had dropped and the tarpaulin on the takoyaki stall hung still. Haechan was on his feet by the bench with his scarf gone; it was round her mother's neck now, over her own, so that she had two, and looked put out about it, and was keeping it." },
+        { n: "Her mother stood up when the men's curtain moved. She looked at her husband for a long moment, pink in the streetlight, his hair wet, his sleeves still damp to the elbow, and her nose did something very small." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "...You smell of the bath." },
+        { s: 'taesang-strangers', f: 'neutral', t: "I was in the bath." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "You smell of somebody else's bath." },
+        { n: "She didn't ask what that meant. She looked at his hands instead, at the red to the elbow, at the clean scrubbed nails; and then she took one of them, the right one, in both of hers, bare, and turned it over in the streetlight, the palm and the back, as if she were checking a coat for stains before it went in the wardrobe. Then she let it go. Then she put her arm through his, which Solar had never once seen her do on a street in her life." },
+        { ifFlag: 'eqx-ps-river-cakes', then: [
+          { n: "On the walk home he said, without looking at anybody, *I threw hers in the river. In October. The ones she gave me for your mother.* And then, after a few more steps, *they didn't float*, and her mother's arm tightened on his, and nobody said anything else about it." }
+        ] },
+        { ifFlag: 'eqx-ps-ate-cake', then: [
+          { n: "On the walk home he said, without looking at anybody, *you ate one. In October. In front of me. So I'd see.* And then, after a few more steps, *I should have knocked it out of your hand*, which was the most he'd ever said about a thing he should have done." }
+        ] },
+        { ifAfter: '1/2', then: [
+          { n: "They went up the hill in a row, the four of them, at her mother's pace. Her mother talked, a little, the way she did now when her arm was through something: about the dining table at the dorm, where the three of them sat up at night, the mothers, because none of them could sleep in a bed yet and it was easier not to sleep together; about the lamp Solji wouldn't let anyone turn off, and Mrs. Kim upright in her chair with a blanket over her knees, falling asleep mid-sentence and waking up and finishing it; about a notebook." },
+          { s: 'miyeon-strangers', f: 'neutral', t: "We're writing something down. Before we lose the rest of it. You'll see. Not yet." }
+        ], else: [
+          { n: "They went up the hill in a row, the four of them, at her mother's pace. At the corner by the konbini her father stopped under the streetlight and looked back down the Strip at the bathhouse, dark now, the paper on its door a pale square. Then he looked up the hill the other way, toward where the boarding house was, which nobody in the family looked toward if they could help it." },
+          { s: 'taesang-strangers', f: 'neutral', t: "...New Year at the shrine. All of us. Mitsuru says sixes." },
+          { s: 'haechan', f: 'neutral', t: "We're five with Yunjin. We'll borrow Ken. Ken comes with a dog, that's six and a half." }
+        ] },
+        { n: "At the dorm, her father held the door for all of them, and went in last, and took his shoes off in the genkan, and set them side by side, toes to the door, the way the bridge shoes had stood in a house that had nobody in it now; and then, after a moment, turned them round the other way." }
+      ] },
+
+      // ───────────────────────── Rank 8 ─────────────────────────
+      // Miseon leads: the tale book (shared canon with parents-runners / parents-hoax rank 8). The mothers sit up at the dorm
+      // dining table at night; each is writing her third of the tale back down from what Solar told them on 1/1. Miseon's is
+      // the middle, in Korean: the door, the hand, the tree by the well, the little sister who answers. After the Kept and the
+      // ward (reads eqx-kept-yunjin). Reads eqx-ny-told-tiger / eqx-ny-skipped-tiger (neither: they're writing from nothing),
+      // eqx-ps-daylight, asks.parents-strangers, ifAfter 2/4 (the paper-plate mask on the shoe shelf).
+      { after: '1/25', title: '8: the middle', place: 'Iwatodai Strip · Bathhouse', time: 'Evening', music: 'tender', scene: [
+        { bg: 'iwatodai-bathhouse' },
+        { n: "January on the Strip was the color of a knife. The New Year pine had come down off the doors, and what was left was the plain cold under a sky so clear it looked thin, and the bathhouse chimney's steam went straight up in a white rope and was taken apart at the top by a wind nobody at street level could feel." },
+        { n: "Her mother was on the bench with a notebook on her knees." },
+        { n: "A plain school notebook, the cheap kind from the school store, a blue cardboard cover with a white label on it where you'd write your name and class, and nothing written there. Her bare hands were folded on top of it. Mitsuru's gloves were in her coat pocket; Solar could see the fingers of one of them sticking out over the edge, empty, like something waving." },
+        { n: "Solar sat down beside her, in her eyeline, slowly. Her mother looked her over, shoes, hem, hands, face, the way she always did, and stopped on her face this time, and stayed there longer than usual." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "You haven't slept." },
+        { s: 'solar', f: 'neutral', t: "Nobody's slept, Eomma." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "I know nobody's slept. I'm talking about you." },
+        { ifFlag: 'eqx-kept-yunjin', then: [
+          { n: "She looked down the Strip, at nothing. Then she said, to the street:" },
+          { s: 'miyeon-strangers', f: 'neutral', t: "I sat with Yunjin today. At the ward. Her arm." },
+          { n: "She didn't say any more about the arm. She didn't need to. Solar had seen it on the twenty-first, white to the shoulder, the pale lines still running through it under the skin like a map of rivers." },
+          { s: 'miyeon-strangers', f: 'neutral', t: "She can't peel an orange with one hand. So I peeled them. She ate five. She talked the whole time about nothing, the way she does in my kitchen at home, about some boy at the studio and a song. And then she stopped in the middle and said, *Eomeoni, I was so happy in there. Is that terrible.*" },
+          { s: 'miyeon-strangers', f: 'neutral', t: "I said yes. It's terrible. Eat your orange." },
+          { n: "Her mouth did the thing at one corner, and put itself back. Solar knew exactly how Yunjin had laughed." }
+        ], else: [
+          { n: "She looked down the Strip, at nothing." },
+          { s: 'miyeon-strangers', f: 'neutral', t: "We sat on the bench at the ward again. The three of us. Under the window. For the others' children, this time. Nobody asked us to. It's where we sit, in that building. We sat there until they turned the lights down." },
+          { s: 'miyeon-strangers', f: 'neutral', t: "...They came out of that field smiling. Mrs. Kim saw them. She won't stop saying it." }
+        ] },
+        { n: "The men's curtain moved and her father came out, pink, fogged, with two bottles. He saw the notebook on his wife's knees and stopped on the step, and wiped his glasses on his towel for longer than they needed; and then he handed Solar her bottle and sat down on the far end of the bench and drank his own, alone, without the hand on the hip, and didn't say anything at all, the way a man doesn't say anything when he's been told by his wife at breakfast that this evening is not his." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "Come. Not here. It's for the table." },
+        { place: 'Iwatodai Dorm · Dining Room', time: 'Late Night', bg: 'iwatodaidorm-diningroom-night', music: 'night' },
+        { n: "The mothers' table was the end of the long dining table nearest the kitchen, under the lamp. It had been theirs since the second of January. Nobody had decided it. The three of them had simply been found there one morning by Fuuka, who came down at six, sitting where they'd sat all night with cold cups in front of them, and the next night they were there again, and the night after that; and the house, which had learned this year how to make room for things without talking about them, made room." },
+        { n: "They couldn't sleep in beds yet. That was all it was, and it was everything. Mrs. Kim slept sitting up now or not at all. Solji couldn't lie on her back, and couldn't sleep with a light off anywhere in the building, and the lamp over the table was the one nobody was allowed to touch. And her mother didn't sleep much anyway, and never had, and had found that it was easier not to sleep in company." },
+        { n: "Solji was already there, at eleven, at the end, in a cardigan buttoned wrong, with the lamp tipped round to face her, because she couldn't be in a room now without the light full on her. Mrs. Kim was upright in the armchair someone had carried in from the lounge, a blanket over her knees and a pencil behind her ear, her own planner open on the blanket at a page of nothing but crossings-out. Three cups. Barley tea. The pot under a tea towel to keep warm." },
+        { s: 'kim-mom', f: 'happy', t: "She brought her! Good. Sit, Solar, sit, not there, that's Solji's draught, there. Your mother won't let us see her pages till you've seen them. She's very strict. She marks us." },
+        { s: 'solji-runners', f: 'neutral', t: "She does. She gave me a check mark yesterday. I almost cried." },
+        { n: "Her mother sat down in her place, which was the corner, back to the wall, the whole room in front of her, and put the notebook on the table under the lamp, and opened it." },
+        // CG: eqx-tale-book-three — late at night at the end of a long dormitory dining table under one lamp, three women in cardigans writing in one open school notebook (Miseon, slight and very straight, with a long black pin through her hair, in the corner with her back to the wall; Solji at the other end with the lamp turned toward her; Mrs. Kim, upright in an armchair with a blanket over her knees), and a girl (Solar) leaning in between them to read; three cups of barley tea and a teapot under a tea towel.
+        { n: "Three hands. Solar knew all three before she read a word." },
+        { n: "The first pages in English, in Solji's round, generous, slanting hand, the hand that had written *Love, Mom* on a decade of lunch-bag napkins in another life, with little drawings in the margin of hills, and a basket, and a woman walking. The last pages in Korean, big and blunt and fast, the pencil pressed hard, with small neat Japanese in the margins where Mrs. Kim had tried a word one way and then another. And in the middle, in a narrow careful Korean that leaned very slightly forward, like somebody walking into a wind, her mother's." },
+        { ifFlag: 'eqx-ny-told-tiger', then: [
+          { s: 'miyeon-strangers', f: 'neutral', t: "You told it on the steps. At New Year. All of it. I wrote down what you said that night, everything I could keep. The other two did theirs." },
+          { s: 'miyeon-strangers', f: 'neutral', t: "...Mine's wrong. I can see it's wrong. I can't see where." }
+        ], else: [ { ifFlag: 'eqx-ny-skipped-tiger', then: [
+          { s: 'miyeon-strangers', f: 'neutral', t: "You told it on the steps. At New Year. You left something out. I knew you did. I said so." },
+          { n: "She turned a page. And another. In the middle of her middle, two whole pages with nothing on them. Not crossed out. Not torn. Left, clean, the way you'd leave a chair at a table for someone who wasn't coming." },
+          { s: 'miyeon-strangers', f: 'neutral', t: "Solji says leave it. Mrs. Kim says ask. I said I wouldn't ask you anything at this table. So I'm not asking. I'm showing you a page." },
+          { s: 'solji-runners', f: 'sad', t: "I said leave it because she left it out for a reason. She's always had reasons. Even at nine." },
+          { s: 'kim-mom', f: 'neutral', t: "And I said there's no story with a hole in the middle. Something chases them up that tree. You don't climb a tree for nothing." }
+        ], else: [
+          { s: 'miyeon-strangers', f: 'neutral', t: "We're writing it from nothing. The three of us. What we can find. It's like finding a room in the dark by the furniture." },
+          { s: 'miyeon-strangers', f: 'neutral', t: "...Mine's mostly holes." }
+        ] } ] },
+        { n: "Her mother put her finger on the first line of her part and read it. Not aloud, the way she'd read to a room. Low, the way she'd read at the side of a bed with the lamp off, in the voice that Solar had not heard read anything in fourteen years and had thought she'd forgotten." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "*The brother and the sister waited for their mother. It got dark. Then there was a knock.*" },
+        { s: 'miyeon-strangers', f: 'neutral', t: "*Open the door. It's only me.*" },
+        { n: "Mrs. Kim had stopped smiling. Solji had her cup in both hands under her chin and wasn't drinking it." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "*And the brother said, Show us your hand.*" },
+        { n: "She stopped. She looked at the line for a while." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "...That's asking too. I never noticed. The boy asks. Show us your hand. And it does. Through the gap in the door. And it's covered in hair." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "*I've been working in the fields, it says. My hands are rough.* And they want so much to believe it." },
+        { n: "Her hand on the page had pulled itself in a little, into her sleeve, the way it did now whenever anyone at the dorm came into a room in gloves; and Solar saw Solji see it, and saw Solji put her own hand on the table beside it, flat, bare, not touching, the way Haechan put his hand on a counter." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "Then they go out the back. They climb the tree. The tree by the well." },
+        { n: "She stopped again. Her finger had stopped on a word. *우물.* Well." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "There was always a well. In every telling. My mother had a well in it. I never once thought about why." },
+        { s: 'solar', f: 'neutral', t: "So it could see them. In the water. It can't see them up the tree. It sees them in the well." },
+        { n: "Nobody said anything. Mrs. Kim put her hand flat on her own breastbone, the way you'd hold a door shut from the inside." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "...Yes. It sees them in the water. And it laughs. And it asks." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "*How did you get up there?*" },
+        { n: "She turned the page. Her writing went on, narrower, more careful, leaning harder into its wind." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "The boy lies. *Rub oil on your hands and climb.* So it slips. Good boy." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "And then the little one. The sister. It asks her too. Nicely. And she tells it." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "*Use the axe. Cut steps in the trunk.*" },
+        { n: "She put the pencil down. She put both hands flat on the table on either side of the notebook." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "Why does she tell it." },
+        { n: "It wasn't to the table. It was to Solar. Straight, the way she'd looked at her across the flour in December; and Solji and Mrs. Kim went very quiet in the lamp, the way you go quiet at a table when two people at it have stopped talking to anybody else." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "I told this to you every year of your life and I never once asked. Every child knows the brother is right. The brother lies to it. Why does the little one tell it the truth. It's going to eat them." },
+        { s: 'solar', f: 'neutral', t: "...Because it asked, Eomma." },
+        { n: "Her mother looked at her for a long time." },
+        { s: 'solar', f: 'neutral', t: "Because it asked so nicely. Because it was standing at the bottom of the tree in her mother's clothes. Because she was little, and she'd been taught that when someone asks you something you answer." },
+        { ifChoice: { [ASK]: 'yes' }, then: [
+          { s: 'miyeon-strangers', f: 'neutral', t: "...On the river. Your father asked you. And you answered." },
+          { n: "She didn't say anything else. She didn't need to. Solar felt the place under her ribs where the river was and didn't press on it this time. It was there. It hurt by itself." }
+        ], else: [ { ifChoice: { [ASK]: 'no' }, then: [
+          { s: 'miyeon-strangers', f: 'neutral', t: "...And you didn't. On the river. You told your father not to ask. I was so angry with you." },
+          { s: 'miyeon-strangers', f: 'neutral', t: "You were the brother. I didn't know." }
+        ], else: [
+          { s: 'miyeon-strangers', f: 'neutral', t: "...And you didn't. On the river. You said it was yours to decide. You didn't lie to us and you didn't answer us. I didn't know there was a third thing." },
+          { s: 'miyeon-strangers', f: 'neutral', t: "It's not in the story. There's no third child." }
+        ] } ] },
+        { ifFlag: 'eqx-ps-daylight', then: [
+          { n: "Her mother looked up, at the lamp over the table, the ordinary white lamp with the moth still dead in its shade, as if checking it was on. It was on. It was always on, now." },
+          { s: 'miyeon-strangers', f: 'neutral', t: "The lights are on. I can see your face. So I'll ask you one thing, here, where you said." },
+          { s: 'miyeon-strangers', f: 'neutral', t: "...Is it at the bottom. Still. The thing that wore me." },
+          { s: 'solar', f: 'neutral', t: "Yes." },
+          { n: "Her mother nodded, once, as if she'd been told the price of something and found it fair." },
+          { s: 'miyeon-strangers', f: 'neutral', t: "Then I'll write the well deep." }
+        ] },
+        { n: "She picked the pencil up again and held it out. Not to Solar's hand. She laid it down on the open notebook, across the little sister's line, and took her own hand away, and folded it with the other in her lap." },
+        { choose: [
+          { t: "(Leave the sister's line as it is. Write under it: because it asked.)", notes: 3, flag: 'eqx-ps-middle-true', then: [
+            { n: "She left it. *Use the axe. Cut steps in the trunk.* Under it, in her own Korean, which had always been a little rounder than her mother's and leaned the other way, she wrote: *because it asked her nicely, and she was little.*" },
+            { n: "Her mother read it upside down across the table. She read it twice. Then she reached over and took the pencil back and, under Solar's line, in her narrow forward-leaning hand, added two words." },
+            { n: "*Not anymore.*" }
+          ] },
+          { t: "(Change it. Cross out the axe. The sister says nothing.)", notes: 2, flag: 'eqx-ps-middle-changed', then: [
+            { n: "She crossed out the axe. One line through it, neat, the way her father ruled off a column. Above it she wrote: *The little one didn't answer. She looked down at it in the water and kept her mouth shut.*" },
+            { n: "Her mother read it. Something went across her face that wasn't approval and wasn't the opposite." },
+            { s: 'miyeon-strangers', f: 'neutral', t: "...Then how does it get up the tree." },
+            { s: 'solar', f: 'neutral', t: "It doesn't." },
+            { s: 'miyeon-strangers', f: 'neutral', t: "Then where does the rope come down to. Who needs a rope, if nothing's climbing." },
+            { n: "Solar didn't have an answer. Her mother watched her not have one, and then, very gently, took the pencil back and wrote the axe in again, small, in the margin, beside the crossing-out, so that both were there." },
+            { s: 'miyeon-strangers', f: 'neutral', t: "We'll keep both. Mrs. Kim can argue with it." }
+          ] },
+          { t: "It's your part, Eomma. You write it. (Push the pencil back to her.)", notes: 2, flag: 'eqx-ps-middle-hers', then: [
+            { n: "She pushed the pencil back across the page, to her mother's side, and left it there." },
+            { n: "Her mother looked at it a long time. Then she picked it up, and wrote, and Solar read it upside down as it went: *She told it, because it asked. She was little. Somebody should have told her she didn't have to.*" },
+            { n: "And then, under it, smaller: *I should have.*" },
+            { n: "She closed the notebook on it before Solar could say anything, and put both hands flat on the cover." }
+          ] }
+        ] },
+        { place: 'Iwatodai Dorm · Dining Room', time: 'The Red Hour', bg: 'iwatodaidorm-diningroom-night', music: 'eerie', soft: true },
+        { n: "At a quarter to twelve Mrs. Kim said *it's nearly the hour, Solar, you'll want to be up there with your friends*, and Solar said she'd stay, and nobody argued, because nobody at that table had won an argument with her in any world." },
+        { n: "At midnight the room went red." },
+        { n: "All at once, the way it always did: the lamp, the tea, the black window over the sink, everything gone over to the color of a cut. And at the end of the table, where three women had been sitting a breath ago, three coffins." },
+        { n: "Upright. Side by side. Black and plain and narrow, standing in the three places at the table the way you'd stand three suitcases by a door. All three facing the same way. Not the table. Not each other. The door to the hall, and past it, down the length of the house, the front door." },
+        { n: "The notebook lay open on the table in front of them in the red light. The pencil had rolled into the fold." },
+        { ifAfter: '2/4', then: [
+          { n: "Out in the hall, on the shoe shelf, Junpei's paper-plate tiger lay face up where somebody had put it after Setsubun, facing the front door, the way it had lain every night since. In the red its yellow stripes had gone black, and its felt-tip grin was the same color as everything else." }
+        ] },
+        { n: "Koromaru came in from the hall. He walked the length of the dining room with his claws clicking on the boards, slowly, and lay down across the doorway between the coffins and the hall, the way he lay across the front door every night, with his chin on his paws, and watched the dark." },
+        { n: "Solar picked up the notebook. She didn't know why. She found her mother's middle, and in the red light, in Korean, to three coffins at a table, she read it aloud." },
+        { n: "The knock. *It's only me.* The hand through the gap. The tree. The well, and the face in it, and the laughing. *How did you get up there.* She read the boy's lie and the sister's answer, and whatever was written under it, and then the next line, the children at the top of the tree with nowhere left to climb, looking up at a clear sky, and praying for a rope." },
+        { n: "She read it the way her mother had read it at the side of her bed with the lamp off. Low. Unhurried. She didn't do the tiger's voice. She didn't do anybody's voice. Halfway through she realized she was reading it in exactly her mother's, and kept going, and didn't stop to be afraid of it." },
+        { n: "The coffins didn't move. Koromaru didn't move. When she'd finished, the red went on, and she sat with the closed book in her lap at the end of the table with three black shapes beside her facing the door, and kept the hour with them, and didn't look away from the hall once." },
+        { place: 'Iwatodai Dorm · Dining Room', time: 'Late Night', bg: 'iwatodaidorm-diningroom-night', music: 'tender', soft: true },
+        { n: "At one, the room came back." },
+        { n: "The lamp. The tea, stone cold. Mrs. Kim in her armchair with her eyes shut, upright, breathing. Solji at the far end with the lamp turned full on her and her eyes open, blinking, the way you blink when someone turns on a light. And her mother, in the corner, exactly as she'd been, her hands folded, her mouth a little open on the end of a word." },
+        { n: "She finished the word. It was the last word of the middle, the one before the rope. *하늘.* Sky. She said it as if nobody had interrupted her, and then looked down at the closed notebook in Solar's lap, and up at Solar's face." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "...You read it to us." },
+        { n: "It wasn't a question. Solar didn't know how she knew. Her mother didn't explain, and Solar didn't ask; she'd never once in her life asked her mother how she knew a thing." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "In my voice." },
+        { s: 'solar', f: 'neutral', t: "In yours, Eomma. Not its. I could tell the difference." },
+        { n: "Her mother looked at her for a long time across the end of the table, under the lamp that nobody was allowed to turn off. Then she held her hand out for the notebook, and Solar gave it to her, and she put it in her lap under both of hers, the way she'd held a box of cabbages in August, and the paper bag of red beans in December, and Solar's hand on the first of January." },
+        { s: 'solji-runners', f: 'neutral', t: "...Was it good? Solar. Was it good, the middle?" },
+        { s: 'solar', f: 'neutral', t: "It's the best part." },
+        { s: 'kim-mom', f: 'neutral', t: "No it isn't. The end's the best part. The end's mine. Go to bed." }
+      ] },
+
+      // ───────────────────────── Rank 9 ─────────────────────────
+      // Both stop asking (Act V reads ifRank parents-strangers 9 on 3/1: Taejoon's "...Not my question." at dinner is spoken
+      // THERE, not here). Taejoon: the last game he opens for her, then lets her take the first move; he begins a question and
+      // puts it down unasked. Miseon: the women's side after hours (Goto keeps it open), she can lift her arms again, takes her
+      // own pins out, tells Solar (alone, once) what her New Year fortune said, gives back the river answer, and walks home
+      // up the Strip with her hair down. She keeps the long pin. After Setsubun (2/3) and before 2/18.
+      // Reads asks.parents-strangers, eqx-ps-hair-asked, eqx-ps-taught-pins, eqx-ps-pinned, eqx-ps-seam, eqx-ps-daylight.
+      { after: '2/8', title: '9: hair down', place: 'Iwatodai Strip · Bathhouse', time: 'Evening', music: 'tender', scene: [
+        { bg: 'iwatodai-bathhouse' },
+        { n: "The plum tree outside the pharmacy had come out. One tree, in a tub, by Aohige's door, which Solar had walked past forty times since August without knowing what it was; and now it was covered, every bare black twig of it, in small white flowers with red hearts, in February, in the cold, as if nobody had told it what month it was. It smelled of nothing until you were right up against it. Then it smelled of the end of winter." },
+        { n: "Her father was on the step with two bottles. Not her mother. Her mother was nowhere on the Strip. Her father held out a bottle, and Solar took it, and they drank them, left hands on hips; and then he took her empty bottle and put both in the crate, labels out, and said:" },
+        { s: 'taesang-strangers', f: 'neutral', t: "Your mother's inside. The women's side. Goto's keeping it open for her after. Half an hour. Nobody else." },
+        { s: 'solar', f: 'surprised', t: "She's *bathing*? Here?" },
+        { s: 'taesang-strangers', f: 'neutral', t: "She asked him." },
+        { n: "He let that sit on the step between them for a while, in the cold, with the steam going up off his hair." },
+        { s: 'taesang-strangers', f: 'neutral', t: "...She asked Goto. On Thursday. Over the board. She came to watch us play and halfway through she asked him if she could have the bath after hours on Tuesday, for half an hour, with her daughter. In Japanese. She's been practicing it. I heard her in the night." },
+        { s: 'taesang-strangers', f: 'neutral', t: "He said yes before she finished. Then he went and got a bolt for the side door himself. On his own. Nobody asked him." },
+        { s: 'taesang-strangers', f: 'neutral', t: "She'll be twenty minutes. Come and lose to me first." },
+        { place: 'Iwatodai Strip · Bathhouse · Front Room', time: 'Evening', bg: 'eqx-sento-front', music: 'tender', soft: true },
+        { n: "Mr. Goto wasn't at the board. He was behind the counter with the newspaper, very ostentatiously not watching the women's curtain, a man guarding a door by sitting with his back to it; and the board was set up on the low table with nobody at it, the stones in their bowls, the book beside it open at today." },
+        { n: "Her father sat down on the cushion on the far side. He put his glasses on. He took the lid off the bowl of white stones and set it down beside him, and then he took the bowl of black and pushed it across the board to her side, and sat back." },
+        { n: "She knew this. She'd known it since she was six, at a desk under a lamp with her feet not reaching the floor: he played white, and she played black, and black went first, and every single time, before she could put her first stone down, he reached across and put a white one in the top right corner for her and said *there*, as if he were setting her table. She'd been nineteen in one life and grown in another before she noticed that she'd never once in her life chosen where to start." },
+        { n: "His hand went to the white bowl. It took a stone. It went out across the board, toward the corner." },
+        { n: "And stopped. Over the board, a hand's height above the top right corner, with the stone between his first two fingers the way you hold it. It stayed there. Solar watched it stay there. The clock behind the counter went round. Mr. Goto turned a page of his newspaper very loudly." },
+        { n: "Then her father brought his hand back, and opened it over the bowl, and let the stone fall in among the others with a small dry click." },
+        { s: 'taesang-strangers', f: 'neutral', t: "...Wherever you like." },
+        { choose: [
+          { t: "(Put your first stone in the top right corner. His corner. Because you want it there.)", notes: 3, flag: 'eqx-ps-his-corner', then: [
+            { n: "She took a black stone and put it in the top right corner. Exactly where his had always gone." },
+            { n: "He looked at it for a long time." },
+            { s: 'taesang-strangers', f: 'neutral', t: "...That's where I'd have put it." },
+            { s: 'solar', f: 'neutral', t: "I know. I like it there. I liked it there every time. I just never got to put it there myself." },
+            { n: "Something went across his face, and stayed a moment longer than things usually stayed on it, and went." }
+          ] },
+          { t: "(Put it in the middle. Tengen. Nobody opens there.)", notes: 2, flag: 'eqx-ps-own-corner', then: [
+            { n: "She put it in the dead center of the board. The star point in the middle, the one nobody sane opened on, the one he'd told her at seven was for show-offs and Chinese professionals." },
+            { n: "Behind the counter, Mr. Goto lowered his newspaper and made a sound like a kettle." },
+            { n: "Her father looked at the stone in the middle of the board for a very long time. Then he took his glasses off and polished them, and put them back on, and looked again." },
+            { s: 'taesang-strangers', f: 'neutral', t: "...Greedy." },
+            { s: 'solar', f: 'neutral', t: "You've said that before." },
+            { s: 'taesang-strangers', f: 'neutral', t: "I'll say it again. ...Play, then." }
+          ] },
+          { t: "(Push the bowl back to him. Let him open, this once, because you're asking him to.)", notes: 2, then: [
+            { n: "She pushed the black bowl back across to his side, and took the white, and looked at him." },
+            { s: 'solar', f: 'neutral', t: "You open. Once. I'm asking." },
+            { n: "He looked at her over his glasses. He understood exactly what she'd done, she could see him understand it, the way he'd understood the sink and the river and every other thing she'd ever tried to hand him without his noticing." },
+            { s: 'taesang-strangers', f: 'neutral', t: "...Then I'll take it. Because it's asked." },
+            { n: "He put a black stone in the top right corner. On his own side. For himself. And then sat back and waited for her, the way he'd never once had to." }
+          ] }
+        ] },
+        { n: "They played. He didn't lose on purpose and he didn't win on purpose; he played the way he played against men at home whose names were in the newspaper, slowly, completely, not giving anything away, and she lost by eleven and it was the closest she'd ever been." },
+        { n: "Halfway through, with his hand on a stone, he said:" },
+        { s: 'taesang-strangers', f: 'neutral', t: "Sol-ah. When this is finished. When the doors—" },
+        { n: "He stopped." },
+        { n: "His hand stayed on the stone on the board, not pressing it, not lifting it. His face did nothing at all. Solar waited. Behind the counter Mr. Goto had stopped turning pages." },
+        { n: "Then he took his hand off the stone, and put it on his knee, and looked at it there as if it were somebody else's." },
+        { s: 'taesang-strangers', f: 'neutral', t: "...No. Play." },
+        { n: "She played. He didn't finish it. He didn't say what he'd been going to say, and she didn't ask, and somewhere in the not-saying she understood that he was holding it the way you hold a stone over a board, deciding where it goes; and that he'd decided it didn't go here, at this table, tonight; and that he hadn't decided yet where it did." },
+        { n: "He wrote the game in the book. *Lee. Lee.* Two of them, for the first time, one above the other. And who won. And in the margin, nothing." },
+        { place: "Iwatodai Strip · Bathhouse · Women's Side", time: 'Evening', bg: 'eqx-sento-women', music: 'tender' },
+        { n: "The women's side after hours was a different country. No old women on the stools, no children shrieking in the cold plunge, no radio. Only the steam, and the tap at the far end dripping into a bucket with a sound like a slow clock, and the mural of the sea and the mountain gone soft and gray behind the steam, and her mother in the big pool alone, up to her shoulders in it, at the far end, with her back to the tiles." },
+        { n: "Her hair was still up. Seven pins and the long one, crooked, a little to the left, the way her father did it every morning now." },
+        { n: "Solar washed, on a stool, the way you do, and came and got in, slowly, the heat taking her by the ankles and the knees and the waist, and sat beside her mother in the water, in her eyeline, where she could see." },
+        { n: "For a long time neither of them said anything. The heat did what it did. It got into the places the cold had been all winter and opened them, one at a time, and Solar felt her own shoulders come down from round her ears for the first time since December." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "...It doesn't hurt in here. The seam. It's the only place it doesn't." },
+        { ifFlag: 'eqx-ps-seam', then: [
+          { s: 'miyeon-strangers', f: 'neutral', t: "You washed round it. In November. On the stool. You went round it like a puddle and you thought I couldn't tell. I could tell." }
+        ] },
+        { s: 'miyeon-strangers', f: 'neutral', t: "Goto's wife used to keep it open for herself. On Tuesdays. After. He told me. She liked the whole pool with nobody in it. He said it was the only thing she ever asked him for in forty-one years." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "...So I asked for her Tuesday. I thought he'd say no. He cried. He gave me a towel with a crane on it." },
+        { n: "Then she lifted her arms." },
+        { n: "Both of them, up out of the water, slowly, behind her head. Solar watched them go and held her breath without meaning to; past her ears, past where they'd stopped in the ward in December, past where they'd stopped every morning since while her father stood behind her with the pins; and the seam under the water did whatever it did, and her mother's face did nothing at all, and her hands reached the knot." },
+        { n: "She took the long one out first. Then the seven, one at a time, without looking, the way she'd done it at a dressing table every night of Solar's life, and laid them in a row on the tile ledge at the edge of the pool, side by side, the same way, the long one across the top." },
+        { n: "And her hair came down." },
+        { n: "All of it. Black, long, heavy with steam, down over her shoulders, down her back, into the water, and spread on the surface round her like ink; and Solar had seen it down three times in her life, in either life, and every one of those times her mother had been ill, or asleep, or worn by something that wasn't her. She'd never once seen it come down because her mother had decided it would." },
+        // CG: eqx-hair-down — an old Japanese bathhouse's women's pool after hours, steam and a faded mural of the sea and a mountain; a slight middle-aged Korean woman (Miseon) up to her shoulders in the water with her long black hair just let down and spreading on the surface, her arms still lifted behind her head; beside her a girl (Solar) watching her; on the tile ledge, seven black hairpins in a row with one long black lacquered pin laid across them.
+        { ifFlag: 'eqx-ps-hair-asked', then: [
+          { s: 'miyeon-strangers', f: 'neutral', t: "You asked me to leave it down. In September. Here. For the walk home. Nobody here knows you, you said." },
+          { s: 'miyeon-strangers', f: 'neutral', t: "...You didn't ask again. I told you not to, in December, and you didn't. Not once." },
+          { s: 'miyeon-strangers', f: 'neutral', t: "So it's not because you asked. You understand. It's mine." }
+        ], else: [
+          { s: 'miyeon-strangers', f: 'neutral', t: "Don't look like that. It's only hair." },
+          { s: 'solar', f: 'neutral', t: "It's not only hair, Eomma." },
+          { s: 'miyeon-strangers', f: 'neutral', t: "...No. It isn't." }
+        ] },
+        { n: "She sat in the water with her hair spread round her and her hands in her lap under the surface, and looked at the mural through the steam, the sea and the mountain and the little white boats, and talked. The way she talked with her hands full and nobody's face turned to her. Except that her hands were empty, and she turned, and looked at Solar while she said it." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "At New Year. The fortune. I didn't read it out. You saw." },
+        { s: 'solar', f: 'neutral', t: "You held it out to them. You didn't want to read it twice." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "No. I didn't." },
+        { n: "She was quiet a moment. The tap dripped into its bucket." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "It was the part about lost things. They all have it. Lost article. Mine said: *It is not lost. Stop searching. It is where it means to be.*" },
+        { n: "Solar didn't say anything. She couldn't have. The steam was in her throat." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "I came across a whole world to find you. Your father counted the days in an old man's notebook. I sat in a field with my back opened and a thing wearing me to supper, and in my voice it said *please, come home* a thousand times. And a piece of paper from a box at a shrine in a town I can't read tells me to stop looking. In February. With a branch full of snow." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "...I tied it on the branch so I wouldn't have to carry it. Then I carried it anyway. Every day. In here." },
+        { n: "She touched her own breastbone, under the water, with two fingers, once." },
+        { ifChoice: { [ASK]: 'yes' }, then: [
+          { s: 'miyeon-strangers', f: 'neutral', t: "You said yes. On the river. To your father. *I'll come home, Appa.* I heard it. I held you to it every day since, the way you'd hold a child's wrist crossing a road." },
+          { s: 'miyeon-strangers', f: 'neutral', t: "I'm letting go of the wrist. You can keep the yes or put it down. It's not mine any more. I'm giving it back." },
+          { n: "Solar felt the place under her ribs. The river. It was still there; you couldn't give a thing like that back and have it gone. But it sat differently now. Like something set down on a table instead of something held." }
+        ], else: [ { ifChoice: { [ASK]: 'no' }, then: [
+          { s: 'miyeon-strangers', f: 'neutral', t: "You told him not to ask. On the river. *Don't start.* I was angry for a week. I was angry in that field, some days, when I could think." },
+          { s: 'miyeon-strangers', f: 'neutral', t: "You were right. I'm not starting. I'm stopping. You'll never hear it from me again. Not in my voice. Not in anybody's." }
+        ], else: [
+          { s: 'miyeon-strangers', f: 'neutral', t: "You said it was yours. On the river. Going home. That you'd decide." },
+          { s: 'miyeon-strangers', f: 'neutral', t: "I said you were right so your father would sleep. Then I said it in December and half meant it. I mean it now. All of it. It's yours. I won't ask you again." }
+        ] } ] },
+        { ifFlag: 'eqx-ps-daylight', then: [
+          { s: 'miyeon-strangers', f: 'neutral', t: "You told me to ask you in the day, where you could see my face. I said I wasn't finished asking." },
+          { s: 'miyeon-strangers', f: 'neutral', t: "...I'm finished. Look at my face. That's what it looks like." }
+        ] },
+        { n: "She stood up in the water. Her hair came with her, dark and streaming, down her back, over the seam, covering it; and she stood there in the steam with her hair down to her waist and the water running off it, and for one second Solar saw her the way someone would have seen her at twenty, in a different town, before anyone had told her what to wear, or where to stand, or what to say at a gate." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "Get out. You'll go red. Your father's been waiting long enough to start complaining." },
+        { place: 'Iwatodai Strip · Bathhouse', time: 'Night', bg: 'iwatodai-strip-night', music: 'night' },
+        { n: "She didn't put it up." },
+        { n: "She dried it, roughly, on the towel with the crane on it, standing in front of the women's mirror, and combed it out from the crown with Solar's comb, and then put the comb down, and picked up the pins, all eight, and wrapped them in the purple cloth from her coat pocket, and put the cloth back in the pocket, and buttoned the pocket." },
+        { n: "Then she walked out through the women's curtain onto the Strip with her hair down her back. In February. At half past eight at night. Past the pharmacy and the plum tree in its tub, past the pachinko parlor's glass doors with the music coming through them, past two salarymen at the vending machine who looked, the way men look at a woman who has done something they can't name, and the old woman at the tobacco window, who looked longer." },
+        { n: "Her father was on the bench. He stood up when the curtain moved, the way he always did, and saw her, and didn't sit back down, and didn't move at all." },
+        { n: "Solar watched his face. It did nothing. It went on doing nothing, there on the Strip under the streetlight, for so long that a bicycle went by and rang its bell and was gone round the corner and the bell was still going in the cold air somewhere; and it was the most she'd ever seen it do." },
+        { s: 'taesang-strangers', f: 'neutral', t: "...You'll catch cold." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "Then I'll catch cold." },
+        { n: "He took his scarf off and held it out. She looked at it. Then she took it, and didn't put it on, and carried it over her arm, and went past him up the Strip toward the hill, with her hair down, and her husband's scarf over her arm, and her new shoes going carefully on the paving." },
+        { ifFlag: 'eqx-ps-taught-pins', then: [
+          { n: "*I'll put it up in the morning*, her father said, behind her, to nobody, low, in Korean. *Seven and the long one. I know how now.*" }
+        ] },
+        { choose: [
+          { t: "(Walk beside her on the street side, the way Appa always walks.)", notes: 3, flag: 'eqx-ps-street-side', then: [
+            { n: "She caught up and fell in beside her mother on the street side, between her and the road, the way her father walked beside his wife on every pavement in every city; and her mother looked at her sideways through her hair and didn't send her round to the other side." },
+            { n: "Behind them, ten paces back, her father walked alone, with no scarf, the way men from the house had walked behind her mother all her life. Except that he'd chosen the distance, this time. Solar could tell by the way he kept it." }
+          ] },
+          { t: "(Take her hand. Bare.)", notes: 3, flag: 'eqx-ps-held-hand', then: [
+            { n: "She caught up and took her mother's hand. Bare, cold, the knuckles still pink from the water." },
+            { n: "Her mother let her. She didn't hold back. She didn't hold hard. She held exactly as hard as you'd hold the rail of a ferry when you weren't frightened at all, and didn't need anybody to think anything." }
+          ] },
+          { t: "(Walk behind with Appa. Let her go first, the whole way.)", notes: 2, then: [
+            { n: "She waited for her father on the step, and they walked together, ten paces behind, and watched her go up the Strip in front of them under the streetlights with her hair down her back, black, catching the light at every lamp and losing it between; and neither of them said a word the whole way, and her father's hand, once, came out of his pocket, and went back." }
+          ] }
+        ] },
+        { n: "At the dorm door she stopped and turned round, under the lamp, her hair down and the frame behind her still faintly red where the bean had been painted on it in December, and the gouges low in the wood. She looked at the two of them coming up the steps. She didn't say *go to bed*, or *the hour*, or *come home*, or anything at all." },
+        { n: "She went in. She left the door open behind her for them." },
+        { flag: 'eqx-ps-hair-down' }
+      ] },
+
+      // ───────────────────────── Rank 10 (MAX) ─────────────────────────
+      // Both. After the Rotten Rope (2/18): reads dead.junpei (the paper-plate tiger on the shoe shelf; Akihiko's hands) and
+      // the 12/21 answer (ifChoice red: 'S' / 'equinox' they go home through the same door; 'R' / 'H' she goes to another
+      // house; 'stay' she stays). The last Tuesday bath: Miseon tries to give Mr. Goto his wife's pin back and he won't take
+      // it (the pin's fate stays open for the endings: Stay has her give it to Solar); Goto lets Taejoon off Thursdays and
+      // keeps them anyway, his own way. Then the dorm stairs at night, the three of them, the seventh stair.
+      { after: '2/22', title: '10: the seventh stair', place: 'Iwatodai Strip · Bathhouse', time: 'Evening', music: 'tender', scene: [
+        { bg: 'iwatodai-bathhouse' },
+        { ifFlag: 'dead.junpei', then: [
+          { n: "Nobody in the dorm had said a full sentence since Friday that wasn't about food or the time. Akihiko's hands still wouldn't close on their own; at breakfast Yukari had folded his fingers round his cup for him, one at a time, without a word, and he'd let her. On the shoe shelf in the front hall, Junpei's paper-plate tiger lay face up where it had lain since Setsubun, facing the door. Nobody had moved it. On Saturday morning Solar had come down at six and found her father standing in the hall in his cardigan in front of the shoe shelf, looking at the paper plate, a big silent man in front of a child's drawing, with his hands at his sides, exactly the way he'd stood in the lounge with it over his face while everyone threw beans at him and the boy who'd made it laughed until he cried." },
+          { n: "He'd stood there a long time. Then he'd straightened it on the shelf, a few degrees, square to the edge, the way he squared everything, and gone into the kitchen and put the kettle on for everyone." }
+        ], else: [
+          { n: "Junpei had come up out of the Well on Friday with both his arms and nobody else's blood on him and had slept for nineteen hours, and on Sunday he'd stood on the coffee table in the lounge and announced that he was retiring from the rope business and taking up gardening, and everybody had laughed, too loud, too long, and he'd let them. On the shoe shelf in the front hall the paper-plate tiger still lay face up, facing the door. Taejoon had straightened it on Saturday. Nobody had asked him to." }
+        ] },
+        { n: "The Strip at the end of February had given up on winter without quite admitting it. The plum outside the pharmacy was dropping its petals now, white on the wet paving like a spill of rice, and the takoyaki man was back from Osaka with a new tarpaulin and the same griddle, and the light at a quarter to seven was still in the sky, thin and blue over the roofs, where a month ago it had been dark by five." },
+        { n: "They were both on the bench." },
+        { n: "Her mother at one end, a hand's width off the back, her hair up: seven and the long one, crooked, a little to the left, the way her father did it every morning now and the way she'd decided to let him. Her father at the other end, pink, wet-combed, with two bottles beside him on the slats, and a third in his coat pocket. Between them a gap exactly Solar's size, the way there'd been a gap exactly her size at a table, and on a ferry bench, and on the seventh stair, in every house she'd ever lived in with them." },
+        { n: "She sat in it." },
+        { n: "Her father handed her a bottle, and took the third out of his pocket and handed it across her to her mother; and the three of them stood up off the bench together without anybody saying so, and put their left hands on their hips, there on the Strip, in front of the takoyaki man and the plum tree and the two schoolgirls going by with their bags, and drank them all at once, the way Mr. Goto said, the way it counted." },
+        { n: "The schoolgirls stopped and stared and then ran off up the Strip shrieking with laughter. The takoyaki man applauded with his tongs." },
+        { s: 'taesang-strangers', f: 'neutral', t: "...Now we've done it in front of the whole town." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "We did it in front of the whole town in December. You weren't looking. You were looking at me." },
+        // CG: eqx-three-bottles — a narrow shopping street at dusk in late February, white plum petals on the wet paving, a gray-templed Korean man in a coat (Taejoon), a slight Korean woman with her hair pinned up crooked with one long black pin (Miseon) and a girl between them (Solar), all three standing in front of a bathhouse's blue curtain with their left hands on their hips, drinking bottles of coffee milk at the same moment, heads tipped back.
+        { place: 'Iwatodai Strip · Bathhouse · Front Room', time: 'Evening', bg: 'eqx-sento-front', music: 'tender', soft: true },
+        { n: "Mr. Goto was at the board. He looked up when the door went, and saw the three of them, and his face folded up the way it did; and then it did something else, underneath, that he didn't let come to the top." },
+        { s: 'goto', f: 'neutral', t: "Ha. All three Lees. It's an invasion. Sit, sit. Not you, missus, you'll want the good cushion, it's behind the counter, I hid it from him." },
+        { n: "Her mother didn't sit. She stood in front of the low table in her coat with her hands folded, and Mr. Goto looked up at her from his cushion, and Solar saw him understand that she'd come to say something and that she'd rehearsed it." },
+        { n: "She reached up behind her head. Her arms went up, all the way, the way they could now, and she took the long pin out of her knot, carefully, so that only the middle of it loosened and the seven held; and she held it out to him across the board, in both hands, on her two flat palms, the way you'd hand back something precious that had been lent." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "...Your wife's. Thank you. I said I'd give it back to her. When we go." },
+        { n: "In Japanese. Every word in the right place. Solar heard her father go still behind her." },
+        { n: "Mr. Goto looked at the pin on her palms for a long time. The black lacquer, the pale wood at the tip where it had worn through. He didn't take it." },
+        { s: 'goto', f: 'neutral', t: "...What would she do with it. In a drawer. I told your husband. A pin's for a head." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "It's hers." },
+        { s: 'goto', f: 'neutral', t: "It was hers. Forty-one years. Now it's been yours three months, and it's gone in crooked every morning, and that's the best three months it's had since she went." },
+        { s: 'goto', f: 'neutral', t: "Keep it. Or give it to somebody. Somebody with a head. When you know whose. Don't bring it back here, missus, I'll only cry on it, and then I'll have to dry it, and I'm too old." },
+        { n: "Her mother stood with the pin on her palms. Then, slowly, she closed her hands on it, and bowed to him, from the waist, low, lower than Solar had ever seen her bow to anybody who wasn't dead; and stayed down; and came up; and put the pin back through the middle of her knot without looking, and it went in right, first time." },
+        { n: "Her father let his breath out. Mr. Goto blew his nose very loudly into a handkerchief and said the boiler was making a noise, and went to see about it, and was gone some time." },
+        { n: "When he came back, he sat down at the board and set out the stones, and didn't look at any of them, and said to the stones:" },
+        { s: 'goto', f: 'neutral', t: "Thursdays. When you go. Don't you go asking anybody to come and lose to me. I know you. You'll ask that boy with the dog. You'll ask the girl with the bow. Don't." },
+        { s: 'taesang-strangers', f: 'neutral', t: "...I wasn't going to." },
+        { s: 'goto', f: 'neutral', t: "You were. You've got the face. You've learned to ask and now you can't stop, it's like a man who's taken up drink." },
+        { s: 'goto', f: 'neutral', t: "I'll find my own Thursdays. I'm eighty-one, not dead. There's a widow at the noodle stall who cheats at shogi. I've had my eye on her since the Olympics." },
+        { n: "Her father looked at him for a long moment. Then he sat down across the board, and took the lid off the white, and pushed the black across to the old man, and waited." },
+        { n: "They played. It was the last game in the book. Solar watched her father play it, and she knew by the third stone what he was doing, because she'd sat across a board from him since she was six: he wasn't losing. For the first time since September, in that room, he was playing the old man exactly as hard as he could. Mr. Goto knew it too. By the twentieth stone he'd stopped talking. By the fortieth he'd taken his towel off his head. Behind them her mother had found the good cushion behind the counter and sat on it by the radiator with her hands folded, and watched them both, and her mouth did the thing at one corner and didn't put itself back." },
+        { n: "Mr. Goto won by half a point." },
+        { n: "He sat back off the board and looked at it, and laughed, the short dry bark, and then not short at all, his whole brown face gone to pieces with it, his hands on his knees; and he picked up the pen and wrote it in the book himself. *Goto. Lee.* And who won. And then, in the margin, in his own big careless hand, the brush pressed so hard into a ballpoint that it tore the paper at the end of the stroke, one character." },
+        { n: "*木.* Thursday." },
+        { s: 'goto', f: 'neutral', t: "There. That's the last one with you in it. I'll fill the rest in with the widow." },
+        { place: 'Iwatodai Dorm · Stairs', time: 'Late Night', bg: 'iwatodaidorm-stairs-night', music: 'night' },
+        { n: "That night Solar couldn't sleep, and went out to sit on the stairs, and found she wasn't the first." },
+        { n: "Her father was on the sixth stair from the bottom of the second flight. In his cardigan, with his hands on his knees and his back to the wall and his eyes on the landing below, where you could see the front door if you leaned. The way he'd sat on the seventh stair at home at three in the morning every night of her life, waiting, saying nothing very loudly. He'd come down one, here. Solar understood, standing on the landing above him, that he'd left the seventh empty." },
+        { n: "She came down and sat on it. Above him. Behind his shoulder. He didn't turn round. He moved over two inches on his own stair, the way you'd move along a bench." },
+        { n: "After a while the stair above her creaked, and her mother came down in her house slippers and a cardigan over her nightdress, with her hair down her back, and sat on the eighth, above Solar, with her knees together and her hands in her lap. Nobody said anything. The dorm ticked and settled round them. Somewhere upstairs, someone turned over in bed and the springs went." },
+        { n: "Three Lees on three stairs. Solar in the middle. It was the first time in either life she'd sat on a staircase with both of them, at the same time, at night, with nobody waiting for anybody." },
+        { ifChoice: { red: ['S', 'equinox'] }, then: [
+          { s: 'taesang-strangers', f: 'neutral', t: "...There's a lamp at the top of the stairs. At home." },
+          { s: 'solar', f: 'neutral', t: "I know which one, Appa." },
+          { s: 'taesang-strangers', f: 'neutral', t: "Your mother leaves it on. All night. She says it's for the hall. It isn't for the hall." },
+          { s: 'miyeon-strangers', f: 'neutral', t: "It's for the hall." },
+          { n: "Solar laughed. She couldn't help it. It came out of her into the dark stairwell, and her father's shoulders moved, once, in front of her, and her mother's hand came down onto the top of her head, the way it had come down on the shrine step at New Year, and stayed." },
+          { n: "They didn't say anything about going. About the door, or when, or what was waiting on the other side of it in a house by the sea before light. They didn't need to. They'd be going through it together. Everyone on that staircase knew it, and nobody had asked anybody, and that was the whole of it." }
+        ], else: [ { ifChoice: { red: ['R', 'H'] }, then: [
+          { s: 'taesang-strangers', f: 'neutral', t: "...It's a different house. Where you're going." },
+          { n: "It wasn't a question. Solar didn't answer it like one." },
+          { s: 'solar', f: 'neutral', t: "It's my house too, Appa. They're all my houses." },
+          { s: 'taesang-strangers', f: 'neutral', t: "I know." },
+          { n: "He was quiet for a long time. Above her, her mother's hand came down on the top of her head and stayed there, light, not holding." },
+          { s: 'taesang-strangers', f: 'neutral', t: "...Then eat, in it. Sleep, in it. Somebody there will leave a light on. Let them." },
+          { s: 'miyeon-strangers', f: 'neutral', t: "And wear your gloves. In your hands. Not your pocket." },
+          { n: "That was all. Nobody asked her to come home. Nobody said the word. They sat on the stairs with her between them as if there were nowhere in any world she was going, and she understood that this was how they were letting her go: by not holding the wrist." }
+        ], else: [ { ifChoice: { red: 'stay' }, then: [
+          { n: "They knew. Somebody had told them in December what she'd said in the field, and what it meant, and since then neither of them had said a word about it, at the table, on the bench, anywhere." },
+          { n: "Her father said nothing now. He sat on the sixth stair with his hands on his knees and looked at the front door below, the way he'd looked at a door every night of her life, and Solar understood that in a week he'd be looking at a different door, in a different house, by the sea, and she wouldn't be on the other side of it, and that he knew it, and that he was sitting here anyway, tonight, so that tonight at least she'd have him on the stair below her." },
+          { n: "Her mother's hand came down on the top of her head, and stayed there, and after a while began, very slowly, to take Solar's hair down. The tie out. Her fingers through it from the crown. Then she twisted it, and lifted it, and pinned it low at the nape, with two of the pharmacy pins out of her cardigan pocket, her way, the low one; and took them out again; and did it again; the way you'd do a thing over and over so your hands would remember it after." }
+        ], else: [
+          { n: "Nobody said anything about the doors. Nobody said anything at all. Her mother's hand came down on the top of her head and stayed there, light, not holding." }
+        ] } ] } ] },
+        { n: "At a quarter to twelve her mother said *the hour, Solar*, the way she'd said it every night since November. And then, after a moment, she said something else, which she'd never once said in Solar's life, at the top of any staircase, in any house." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "...Stay up with us. If you want." },
+        { n: "Not *come home*. Not *go to bed*. Not *please*. *If you want.*" },
+        { n: "So Solar stayed. At midnight the stairwell went red, and her father on the stair below and her mother on the stair above went where they went in the hour, two black shapes upright on two stairs, one below and one above, both facing the door; and she sat on the seventh stair between them in the color of a cut, with the dark at the bottom of the stairwell and the dark at the top, and wasn't afraid of either." },
+        { n: "At one, they came back. Her father finished breathing out. Her mother's hand was still on her head." },
+        // CG: eqx-seventh-stair-three — a dormitory staircase at night lit by one hall lamp, three people sitting on three stairs one above the other: a gray-templed Korean man in a cardigan (Taejoon) on the lowest, hands on his knees, watching the door below; a girl (Solar) on the stair above him; a slight Korean woman with long black hair down her back (Miseon) on the stair above her, one hand resting on the girl's head.
+        { n: "Nobody said anything about it. They sat until the lamp in the hall was the only light in the building, and then her father got up first, the way he went first through every door, and stood at the bottom of the stairs, and waited; and her mother came down past Solar, and touched her shoulder going by, from the front, where she could see; and they went up together, the long way, her father a step behind and to the side." },
+        { n: "Solar stayed on the seventh stair a while longer. It was the only one in the building that creaked, she realized. She'd never noticed. She put her hand on it, flat, as she got up, the way her father had put his hand on a stair at the boarding house once in October, the way you'd put your hand on the head of a dog that had kept watch all night; and went up to bed." }
+      ] }
+    ],
+    // After MAX (rank 10, after 2/22): time together at the bathhouse until the story's last days. Plays in turn, then rotates.
+    afterMax: [
+      { place: 'Iwatodai Strip · Bathhouse', time: 'Evening', music: 'tender', scene: [
+        { bg: 'iwatodai-bathhouse' },
+        { n: "Three bottles on the slats of the bench, and the three of them beside them, and the steam going up off her father's hair into the last of the light. Nobody said anything for a long time. A bicycle went by. The takoyaki man scraped his griddle." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "...You're not drinking it right. Hand on the hip." },
+        { s: 'solar', f: 'neutral', t: "We're sitting down, Eomma." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "It still counts sitting down. Goto says." },
+        { s: 'taesang-strangers', f: 'neutral', t: "Goto says a lot of things." },
+        { n: "All three of them put their left hands on their hips, sitting down, on a bench on the Strip, and drank. It counted. Her father wrote nothing down anywhere, and didn't need to." }
+      ] },
+      { place: 'Iwatodai Dorm · Stairs', time: 'Late Night', music: 'night', scene: [
+        { bg: 'iwatodaidorm-stairs-night' },
+        { n: "The sixth stair, the seventh, the eighth. Her father below with his hands on his knees and his eyes on the front door. Her mother above, with her hair down, because it was late, and nobody here knew her, and she'd decided." },
+        { s: 'taesang-strangers', f: 'neutral', t: "...Goto lost to the widow. Thursday. He came round to tell me. He was delighted." },
+        { s: 'miyeon-strangers', f: 'neutral', t: "He let her win." },
+        { s: 'taesang-strangers', f: 'neutral', t: "He did not let her win. He told me so four times." },
+        { n: "Her mother's hand came down onto the top of Solar's head, and stayed. Nobody asked anybody anything. They kept the stairs until the lamp in the hall was the only light, and then went up, her father first, the way he went first through every door." }
+      ] }
     ]
   });
 })();

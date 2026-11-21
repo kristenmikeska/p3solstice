@@ -30,7 +30,7 @@
   const all = (conds, then, els) => conds.reduceRight((inner, c) => [Object.assign({}, c, { then: inner, else: els || [] })], then)[0];
   // The year's route deaths (Act IV's and Act V's) and the flags that mean somebody said "Stay. Please." (Act IV's list + Act V's).
   const DEAD = ['dead.shinjiro', 'dead.aigis', 'dead.cherry', 'dead.chaewon', 'dead.sakura', 'dead.kazuha', 'dead.eunchae', 'dead.mark', 'dead.junpei'];
-  const ASKED = ['eqx-asked-hyein', 'eqx-asked-house', 'eqx-asked-akihiko', 'eqx-asked-hanni', 'eqx-asked-jaehyun', 'eqx-asked-fathers', 'eqx-asked-aigis',
+  const ASKED = ['eqx-asked-hyein', 'eqx-asked-house', 'eqx-asked-jaemin-sunoo', 'eqx-asked-fuuka-chenle', 'eqx-asked-akihiko', 'eqx-asked-hanni', 'eqx-asked-jaehyun', 'eqx-asked-fathers', 'eqx-asked-aigis',
     'eqx-asked-chaewon', 'eqx-asked-sakura', 'eqx-asked-mark', 'eqx-asked-danielle', 'eqx-asked-trio', 'eqx-asked-hateclub',
     'eqx-asked-parents-runners', 'eqx-asked-parents-hoax', 'eqx-asked-haechan', 'eqx-asked-jihoon', 'eqx-asked-rio-saori', 'eqx-asked-late'];
   // The Thread: one strand for every link at rank 7 or more (eqx-strand-<id>), counted with { ifCount }.
@@ -118,7 +118,7 @@
     { s: 'mitsuru', f: 'serious', t: "The Group asked me to say a few words for Theodore. I didn't know him well. I don't think any of us did. He held a door for us, once, all night, and I never thanked him for it." },
     { s: 'mitsuru', f: 'serious', t: "I'd like to say the others, too. All of them. This year's. Because nobody has said them out loud in one place, and I think if we don't, it will be as if the town only ever had a run of bad luck." },
     { n: "She said them. Slowly. One at a time, with a breath between, the way you'd read the names off a memorial." },
-    { s: 'mitsuru', f: 'serious', t: "Hata Isamu. Tanabe Kōji. Suemitsu Nozomi. Sakai Daichi. Morioka Ren. Kubota Tetsuya. Edogawa-sensei." },
+    { s: 'mitsuru', f: 'serious', t: "Hata Isamu. Tanabe Kōji. Suemitsu Nozomi. Ishida Masao. Kubo Ren. Sakai Daichi. Edogawa-sensei." },
     { ifFlag: 'dead.shinjiro', then: [
       { s: 'mitsuru', f: 'sad', t: "Aragaki Shinjiro." },
       { n: "Akihiko, in the second row, put his hands on his knees. They lay there open. They hadn't closed properly since October; when he tried, the fingers stopped halfway, as though they'd forgotten the end of the movement. He didn't try now." }
@@ -218,7 +218,7 @@
       ] },
       { t: "(Text Minji.)", ifFlag: 'eqx-xc-minji', flag: { 'xmas-minji': true }, tally: { xmas: 'minji' }, then: [
         { place: 'Iwatodai · Riverside', time: 'Night', bg: 'iwatodai-riverside-night-snow', music: 'romance' },
-        { n: "Minji met her on the river path in the snow, with her camera inside her coat to keep it warm and the lens cap on. She'd kept the cap on since April. Solar had stopped noticing, the way you stop noticing a bandage." },
+        { n: "Minji met her on the river path in the snow, with her camera inside her coat to keep it warm and the lens cap on. Tonight the cap stayed on. Solar noticed, the way you notice a bandage on someone who never wears one." },
         { s: 'minji', f: 'neutral', t: "I'm not going to film tonight. I wanted to tell you that first. Every frame I've got this year has something in the edge of it I don't want to see again." },
         { n: "They walked the whole length of the river to the bridge and back, slowly, their gloved hands bumping and then not bumping because Minji had taken hold, and at the bridge Minji stopped, and took the camera out after all, and held it out to Solar, cap still on." },
         { s: 'minji', f: 'flustered', t: "You do it. Take one of me. You've never once taken one of me. I want there to be one of me in here that I didn't take." },

@@ -2,7 +2,7 @@
    assets/femc/game/core.js ("Links" header), scene lines in assets/femc/game/scene.js.
    Written: rank 1 (after 6/27: she came through on 6/26, story-act2 'eqx-stage'; her home is the Port Island Station
    concourse on Wednesday after school and weekend daytimes, so 6/27 itself, the Sunday they arrived, is possible: the
-   scene is written to hold on any date). Ranks 7–10 still to write. Shape: the stub fields from
+   scene is written to hold on any date). Shape: the stub fields from
    assets/femc/equinox/data/links.js.
    Shared memory: the Runners epilogue (on a snowy campus tour she heard a girl singing in a hallway and stopped: Solar), the
    HOAX epilogue (Hanlim Unfiltered, the stream board she started because nobody talked to her at lunch and a camera gave her
@@ -22,7 +22,7 @@
    send the mothers' photo to Solar's red phone (eqx-eunchae-sent-mothers). Her ask ("stay together"; "a table where
    nobody saves my seat"): tally asks.eunchae yes (+cakes) / choose (+choose) / no ("be the first one at the table").
    Reads eqx-eunchae-tiger-renamed, eqx-persimmon (the guesthouse). Nothing reads the new flags yet.
-   Written: ranks 1–6 (Nov 17, round 4). Ranks 7–10 still to write.
+   Written: ranks 1–6 (Nov 17, round 4); ranks 7–10 (MAX) and afterMax (Nov 20, round 5).
    Rank 4 '4: thirty seconds' (after 10/20, Wed; the concourse at dusk): a hand-sized tripod, 30-second exposures (everything
    that moves goes, only what stays still stays). Lives with asks.eunchae (yes = she photographs the saved seat and the one
    beside it for Solar; choose = she sits where nobody saved a seat; no = she's first at the table, alone with Mrs. Oka setting
@@ -51,7 +51,37 @@
    Cast: chenle (phone). New flags (nothing reads them yet): eqx-eunchae-in-picture, eqx-eunchae-deleted,
    eqx-eunchae-cardigan-sent, eqx-eunchae-kitchen-door, eqx-eunchae-541-told, eqx-eunchae-541-covered, eqx-eunchae-solo,
    eqx-eunchae-oka-deleted, eqx-eunchae-oka-sent, eqx-eunchae-oka-covered, eqx-eunchae-floor-told, eqx-eunchae-floor-kept,
-   eqx-floor-eunchae; rank 5 can also set eqx-eunchae-541 / -sang / -duet. No new tallies. */
+   eqx-floor-eunchae; rank 5 can also set eqx-eunchae-541 / -sang / -duet. No new tallies.
+   Round 5 (Nov 20): Rank 7 '7: nobody at the stove' (after 12/26, Sun, winter break; the concourse as the tree comes down,
+   the monorail platform): since 12/22 every blur of Mrs. Oka has gone out of her roll (218 photos: a bowl in midair, a teapot
+   pouring itself, the hose running out of nothing); only the 5:41 dawn photo still has the curve of the glove (the gloves
+   weren't in the house); she was sick on 12/22 ("the fourth one"); reads eqx-eunchae-oka-sent. The 5:41 photo:
+   eqx-eunchae-541-deleted / -541-cropped / -541-hers (kept "for the ten minutes before"). Paper albums for everyone, "in
+   case phones don't go through the door" (eqx-eunchae-album: Solar picked her first page). Ask lines (yes: she still wants
+   the warm table). She now flashes everyone to check their eyes come back red. Rank 8 '8: long exposure' (after 1/8, Sat;
+   Seaside Park's winter rink, then the bench at night): 30-second exposures keep only what stays (the old man in the flat
+   cap); asks.eunchae yes: rested, sleeping through 5:40, a dream of a set table in a field, she hums the lullaby without
+   hearing it; else still waking at forty. Solar in the exposure: eqx-eunchae-stood-still / -went-round / -both-still. The
+   pre-1/20 beats (asks yes, the hint) sit in ifBefore '1/20' with short after-field variants. The
+   unmarked hint: "I'm never late. If I'm late, it's something else. Come and find me" (eqx-eunchae-find-me). Rank 9 '9: whose
+   song' (after 1/29, Sat; the girls' guesthouse room, then the concourse): eqx-kept-eunchae (alive, so reached): ten bandaged
+   fingertips, can't work the touchscreen; her phone left under her pillow; a 3:58 photo of the four pairs of indoor shoes
+   she doesn't remember taking; she hums the lullaby: eqx-eunchae-song-told (it's Mrs. Oka's) / -song-kept / -song-over (Solar
+   sings the festival song over it). Not kept: on the beds with the shoes (another girl kept) or the lobby all night. Reads
+   eqx-kept-chaewon/-sakura/-kazuha, dead.chaewon / dead.sakura / dead.kazuha (their beds; the stones she can't photograph),
+   dead.mark (a blue cloth and a fresh cold coffee on the seagull piano every day). She decides to go home (no tally):
+   eqx-eunchae-going-hers / -going-held. Rank 10 '10: the whole roll' (MAX; after 2/23, Wed; the platform steps, then the
+   guesthouse roof, then the platform): first line sets eqx-lsf-max-eunchae. 34 albums (also for the dead, left at the stones;
+   dead.junpei: his goes to Yukari); Solar's album's last page is a picture of Eunchae that Solar takes: eqx-eunchae-last-under
+   / -last-candid / -last-long; reads eqx-eunchae-album, eqx-kept-eunchae (new nails). 242 days = 20.9 million seconds, "too
+   long to take a picture of". The five (LE SSERAFIM group beat, §12): ifFlag eqx-lsf-together else ifCount of the four
+   eqx-lsf-max-* + four dead.* min 4: Yunjin's roof meeting, "on purpose this time", Eunchae's ten-second timer and her run into
+   the line; dead girls' places left open (Yunjin's arm round the gap); reads eqx-kept-yunjin; sets eqx-lsf-together.
+   afterMax: 'underneath' (the departures game), 'red' (Solar checks her eyes), 'the stairwell' (flags eqx-eunchae-sang: the
+   four-second echo, once more). New flags: all the eqx-eunchae-* above, eqx-lsf-max-eunchae, eqx-lsf-together. Nothing in
+   the acts reads them. [INVENTED — confirm]: the blurs erased from every photo after 12/22 but the 5:41 glove remains; paper
+   albums for all 34; the red-eye check; Seaside Park's winter rink; Eunchae's dream of the field table and her unheard
+   lullaby before 1/20; the 3:58 shoe photo; nails as a clock; the blue cloth on Mark's piano; the roof timer photo. */
 (window.FEMC_GAME_LINKS ||= []).push({
   id: 'eunchae', name: 'Hong Eunchae', short: 'Eunchae', arcana: 'Fool', numeral: '0', from: 'Runners · strangers · Hoax', kind: 'arrival',
   world: 'RSH', romance: null, arrives: '6/26', starts: '6/27', lodging: 'boarding',
@@ -615,6 +645,509 @@
       ] },
       { n: "They lay under the tree until the station's lights changed for evening and a man in a uniform came and stood over them, politely, and said that the area round the display was for looking, please. Eunchae said sorry to him four times and got up, and put the tote on her shoulder with the tiger's head out of it looking at the tree, and stood in front of the fir with everyone else, in the crowd, one more person with her phone up." },
       { n: "She didn't take a picture. She looked at it. With her eyes, the way she'd asked for on the steps in June, one thing that wasn't a picture. All the red and white glass, and the crooked star, and the board clattering above it, and the dark outside the glass; and she stood still in front of it for a long time while the crowd went round her, longer than thirty seconds, much longer, and Solar stood beside her and didn't move either, and if anything was watching the two of them from anywhere in that bright hall, patiently, waiting for them to come out clear, they didn't give it the satisfaction of turning round to look." }
+    ] },
+
+    // Rank 7 (round 5, Nov 20): Act V. The house is empty (12/22), and every blur of Mrs. Oka has gone out of the roll.
+    { after: '12/26', title: '7: nobody at the stove', place: 'Port Island Station · Central Concourse', time: 'Daytime', music: 'tender', scene: [
+      { bg: 'station-concourse-evening' },
+      { n: "On the twenty-sixth the station took Christmas down. Japan didn't wait. By ten in the morning the tall fir in the middle of the concourse was half undressed, two men in gray overalls on stepladders unhooking the red and white glass balls one at a time and laying them in cardboard trays like eggs, and by noon there were pine-and-bamboo kadomatsu either side of the ticket gates and a banner over the board for the New Year, and the speaker in the tree had stopped mid-carol, on the slight delay, so that the last line of it had come twice and then not again." },
+      { n: "It was winter break. The concourse was full of people going home: suitcases, paper bags of presents for relatives, children asleep on shoulders. The cold came in every time the plaza doors opened, the hard dry cold of the end of the year, and the light through the curved glass roof was white and low and made everyone's face look like it was being remembered rather than seen." },
+      { n: "Eunchae was sitting on the edge of the empty tree platform with her knees up and her tote beside her, the tiger's head out of it watching the men on the ladders. She wasn't lying down. She wasn't taking pictures. She was scrolling, very slowly, with one finger, the way you'd turn the pages of something that might tear." },
+      { n: "She'd been sick on the twenty-second like everyone. Solar had heard it through the guesthouse phone when she'd rung Yunjin at two in the morning: somebody being sick in the background, and Yunjin saying *that's Chae, she's fine, she's the fourth one*, very tired. Her face still had that look. Scraped. As if something had been rinsed out of it with cold water." },
+      { s: 'eunchae', f: 'neutral', t: "Hi. Don't sit on the tree. There's a wire. Sit here." },
+      { n: "Solar sat. The platform was cold through her coat. Eunchae didn't look up from the phone." },
+      { s: 'eunchae', f: 'neutral', t: "I've been going through them. All of them. Since the twenty-second. I haven't slept much. I sleep and then I wake up and I go through them again." },
+      { s: 'eunchae', f: 'neutral', t: "Look." },
+      { n: "She turned the screen. The long table at the boarding house, in July. Sakura with her elbows on it. Chaewon with her mouth full. A bowl, steaming. And at the left of the frame, where there had been, Solar remembered, a white smear of a gloved hand setting the bowl down, faster than the shutter—" },
+      { n: "Nothing. The bowl was there. The steam was there. The bowl was in midair, an inch above the table, tilted a little, the way a bowl is when it's being put down. Nobody's hand under it." },
+      { s: 'eunchae', f: 'neutral', t: "All of them. Every one she was a blur in. I counted. Two hundred and eighteen. The blur's gone out of every single one. Like somebody went through with an eraser." },
+      { s: 'eunchae', f: 'neutral', t: "There's a whole one of the kitchen door where she was standing in it and now it's just the door. Open. With the light on behind. You can see the stove. Nobody's at the stove." },
+      { n: "She scrolled. A bowl in midair. A teapot pouring into a cup with nothing holding the teapot. A row of four pairs of slippers in the genkan with a fifth pair, small, straw, at the end, set out by nobody. The garden in August with the persimmon tree and a white shape that wasn't there anymore, so that the hose on the grass was running into the air by itself, a curve of water coming out of nothing." },
+      // CG: eqx-midair — a phone screen held in two hands, showing a warm summer supper photo at a long low table in an old Japanese dining room: Sakura Miyawaki with her elbows on the table and Kim Chaewon with her cheeks full of rice, and a steaming bowl hanging tilted in midair an inch above the table with no hand holding it.
+      { n: "Solar's stomach turned over, slowly, the way it had at the tin. She'd eaten at that table. She'd eaten what came out of that kitchen. They all had. They'd all been sick at three in the morning, on their knees on cold tiles, apologising to each other." },
+      { s: 'eunchae', f: 'sad', t: "I photographed every supper. You know I did. I photographed what we ate. Every night. The rice cakes on the plate with the cranes. I've got a hundred and forty pictures of the rice cakes. I used to think they were the prettiest thing I'd ever seen." },
+      { s: 'eunchae', f: 'sad', t: "I can't look at them. I can't delete them either. They're the only ones of the summer where everyone's in." },
+      { choose: [
+        { t: "You don't have to look at them.", notes: 2, then: [
+          { s: 'eunchae', f: 'neutral', t: "I know. I know I don't. I keep looking anyway. You know when you've got a tooth that hurts and you keep touching it with your tongue? It's like that. My eyes keep touching it." }
+        ] },
+        { t: "(Put your hand on the back of her neck. Leave it there.)", notes: 3, then: [
+          { n: "Solar put her hand on the back of Eunchae's neck, under her hair, where the skin was cold. Eunchae stopped scrolling. She let her head go forward a little, onto her knees, with the phone still in her hand against her shin, and breathed, and Solar felt her breathe, in and out, the small bones of her neck moving under her palm, for a long time." },
+          { s: 'eunchae', f: 'sad', t: "...Okay. Okay. That's nicer than the tooth." }
+        ] },
+        { t: "Show me the rest.", notes: 3, then: [
+          { s: 'eunchae', f: 'surprised', t: "...Really?" },
+          { s: 'solar', f: 'neutral', t: "You shouldn't be the only one who's seen all of them." },
+          { n: "So Eunchae showed her. All of them, more or less, the summer going past under her thumb, a hundred suppers, a garden, a stair, a veranda, and on every one the empty place where the blur had been, like a coat taken off a hook. They looked at it together. It was worse than the tin. It was much better than looking at it alone." }
+        ] }
+      ] },
+      { s: 'eunchae', f: 'neutral', t: "Except one." },
+      { n: "She knew where it was. She didn't have to scroll. She went to the very beginning, past the summer, past the stage, to the first morning, and held it up." },
+      { n: "The tatami room at dawn. Gray light at the paper screens. Four futons. Four girls asleep. Taken from the doorway, from a little above head height, looking down. *5:41*." },
+      { n: "And at the bottom of the frame, blurred, so close to the lens it was nearly nothing: the pale curve. The edge of a cuff. The white of a cotton glove." },
+      { s: 'eunchae', f: 'neutral', t: "It's still there. In this one. Only this one. Everywhere else she's gone and in this one she's still standing in the door." },
+      { s: 'eunchae', f: 'neutral', t: "The gloves weren't in the house. Yunjin told me. Everything was there, the apron on the well, everything. Not the gloves." },
+      { n: "Solar looked at the curve of the glove. She thought about the well's lip on the twenty-second, the apron folded on it, and the space beside the apron where you'd have put a pair of gloves down, if you'd taken them off; and about the tin, and the flour in it, and what had been in the flour." },
+      { ifFlag: 'eqx-eunchae-oka-sent', then: [
+        { n: "Her red phone was in her pocket. On it, a square the size of a stamp: a woman on a veranda with two gold dots for eyes. She hadn't looked at it since the twenty-second. She didn't take it out now." },
+        { s: 'eunchae', f: 'neutral', t: "...Is the other one still on yours? The veranda?" },
+        { s: 'solar', f: 'neutral', t: "I haven't checked." },
+        { s: 'eunchae', f: 'neutral', t: "Don't. Not here. Not where there's people." }
+      ] },
+      { s: 'eunchae', f: 'neutral', t: "I want to delete it. I've wanted to since June. I never could, because it's the one picture of the four of us asleep, the first morning, and it was so— we were so happy, that morning. We'd only been asleep ten minutes. We'd only just found each other." },
+      { s: 'eunchae', f: 'neutral', t: "Tell me what to do with it. I'll do what you say. I can't decide this one, Solar, I've tried all week." },
+      { choose: [
+        { t: "Delete it. You've got the four of you in a hundred others.", notes: 2, flag: 'eqx-eunchae-541-deleted', then: [
+          { n: "Eunchae looked at it for a while longer. Then she pressed the trash can, and *delete*, and the dawn room went, and the next picture slid along: the five of them on the boarding house steps in July, squinting, Yunjin at the end with her arm round nobody." },
+          { s: 'eunchae', f: 'neutral', t: "...Gone. The first morning's gone." },
+          { s: 'eunchae', f: 'happy', t: "That's okay. That's okay. There's mornings after it. I've got loads of mornings after it." }
+        ] },
+        { t: "Keep it. Crop her out.", notes: 3, flag: 'eqx-eunchae-541-cropped', then: [
+          { n: "Eunchae opened the edit, and dragged the bottom edge of the frame up, slowly, past the curve of the glove, until there was only the paper screens and the gray light and four girls asleep, and pressed *done*." },
+          { n: "It was a different picture. Smaller. You couldn't tell anymore that it had been taken from a doorway. It could have been anyone's. It could have been taken by someone who loved them." },
+          { s: 'eunchae', f: 'happy', t: "...Oh. That's better. That's so much better. It's just us." }
+        ] },
+        { t: "It's not mine to decide. It's your first morning.", notes: 3, flag: 'eqx-eunchae-541-hers', then: [
+          { n: "Eunchae looked at her. From the side, from the angle nobody used, for a long moment." },
+          { s: 'eunchae', f: 'neutral', t: "...You do that. You always do that. I ask you and you give it back. Yunjin says you do it to everybody now." },
+          { s: 'eunchae', f: 'neutral', t: "Okay. Then I'm keeping it. Not for her. For the ten minutes before. I'm keeping the ten minutes." },
+          { n: "She put the phone face down on her knee, and her hand over it, flat. The glove was under her palm. Solar watched her decide that she could live with that." }
+        ] }
+      ] },
+      { n: "The men on the ladders had reached the star. One of them handed it down to the other, and it caught the white light from the roof as it went, and Eunchae's hand went to her pocket, for the phone, the way it always did, and stopped there." },
+      { s: 'eunchae', f: 'neutral', t: "I'm making albums. I've decided. Printed ones. Paper." },
+      { s: 'eunchae', f: 'neutral', t: "I don't know if phones go through the door. When we go. Nobody knows. Yunjin says she woke up holding nothing. Mark says he had his coat. A phone might come and the pictures might not. But paper's older than phones. Paper's older than all of it. I think paper might be allowed." },
+      { s: 'eunchae', f: 'neutral', t: "One for everyone. Everyone who was here. I've got the pictures. I've got everyone. I'll print them at the place by the north exit, they do it in an hour, and I'll put them in books, and everyone can take theirs home. In case." },
+      { s: 'eunchae', f: 'neutral', t: "Yours first. I want to start with yours. Pick one. The first page. Any of them." },
+      { choose: [
+        { t: "Under the board. The first day.", notes: 3, flag: 'eqx-eunchae-album', then: [
+          { n: "Eunchae found it in one go. The two of them, flat on their backs on the concourse tiles in June, the departure board above, her arm stretched up out of the frame, and Solar's face doing the thing it hadn't known it could still do in public." },
+          { s: 'eunchae', f: 'happy', t: "That's the one I'd have picked. I didn't want to say. I wanted to see if you'd pick it." }
+        ] },
+        { t: "The hallway. In the snow.", notes: 3, flag: 'eqx-eunchae-album', then: [
+          { n: "Eunchae went still. Then she scrolled back, a long way, past all of the year, to the university hallway, the radiators and the corkboard and the window full of snow, and the girl in the doorframe, small and blurred, singing." },
+          { s: 'eunchae', f: 'sad', t: "...That's from before. That's not from here." },
+          { s: 'solar', f: 'neutral', t: "It's the first one you took of me." },
+          { s: 'eunchae', f: 'flustered', t: "...Okay. Okay. First page. I'm going to cry in the print shop. That's fine." }
+        ] },
+        { t: "You pick. You know them better than I do.", notes: 2, flag: 'eqx-eunchae-album', then: [
+          { s: 'eunchae', f: 'neutral', t: "...Then it's a secret. You'll see it when you open it. You're not allowed to open it till you're home. Wherever home is." }
+        ] }
+      ] },
+      { ifChoice: { 'asks.eunchae': 'yes' }, then: [
+        { s: 'eunchae', f: 'neutral', t: "I know what I said. In October. That I'd stay." },
+        { s: 'eunchae', f: 'neutral', t: "I know what was in the tin. I know. And I still— Solar, this is the bad part. I still want to. I lie in the guesthouse and I think about a table where everyone saves my seat and it's so warm. It's the warmest thing I've ever thought about. I don't know how to stop wanting a warm thing." }
+      ], else: [
+        { ifChoice: { 'asks.eunchae': 'choose' }, then: [
+          { s: 'eunchae', f: 'neutral', t: "I'm still picking where I sit. Every morning. It's hard. Nobody tells you it's hard. Today I picked here." }
+        ], else: [
+          { s: 'eunchae', f: 'neutral', t: "First at the table. I keep thinking it. It's going to be a real table, at home. With nobody there yet. I'll be first. I'll sit down. And then I'll wait, and someone will come in, and it'll be a person." }
+        ] }
+      ] },
+
+      { place: 'Port Island Station · Monorail Platform', time: 'Evening', bg: 'station-platform-night', music: 'tender', soft: true },
+      { n: "On the platform she took one picture. Only one, all afternoon. She held the phone up at Solar, close, and said *don't blink*, and the flash went, white, in the cold dark under the roof." },
+      { n: "She looked at it straight away. Not at Solar's face. At her eyes. Close, with two fingers, the way Solar had spread the dawn room in June." },
+      { s: 'eunchae', f: 'happy', t: "...Red. Good. You're red." },
+      { s: 'eunchae', f: 'neutral', t: "I do it to everybody now. Since the twenty-second. Chaewon lets me. Sakura makes me ask first. Kazu shuts her eyes, on purpose, every time, so I have to do it again. Yunjin said if I flash her one more time she'll throw my phone in the bay." },
+      { s: 'eunchae', f: 'neutral', t: "Everybody's been red. So far. Every single one." },
+      { n: "The monorail came in with its long sigh. Solar got on. Eunchae stood on the platform with the tiger under her arm, and waved, and as the doors closed she lifted the phone and took one more, through the glass, of Solar's face in the lit window going away; and Solar, from inside, saw her look at it at once, close, and nod, and put the phone in her pocket, and zip the pocket, and stand there on the platform under the lamp until the train had gone round the curve and she couldn't see her anymore." }
+    ] },
+
+    // Rank 8 (round 5): meant as her last scene before 1/20; the pre-field beats sit in ifBefore '1/20' with short after-field variants. The rink: a long exposure only keeps what stays.
+    { after: '1/8', title: '8: long exposure', place: 'Port Island · Seaside Park', time: 'Daytime', music: 'tender', scene: [
+      { bg: 'seaside-park-rink-day' },
+      { n: "The rink at Seaside Park opened every January on the flat ground by the sea wall, a white oval under strings of bulbs with a hut that rented skates for five hundred yen and sold cocoa in paper cups so hot you couldn't hold them, and on the last Saturday of the holidays the whole of Port Island seemed to be on it, going round and round in the same direction like water in a drain, children holding the barrier, couples holding each other, one old man in a flat cap going backward with his hands behind him, perfectly, the only one who looked like he'd been born to it." },
+      { n: "The wind came off the bay so cold it made your teeth ache. The sky was the hard bright blue of a January that hadn't snowed yet and meant to." },
+      { n: "Eunchae couldn't skate. She'd said so on the phone, cheerfully, three times. She was standing at the barrier in borrowed skates with her ankles bent in at an angle that hurt to look at, holding on with one hand, and with the other she'd fixed the little tripod from October to the top of the barrier with a hair tie, the phone on it pointed out across the ice." },
+      { s: 'eunchae', f: 'happy', t: "Solar! Don't hug me, I'll fall. I'll fall and take you with me and we'll both die on the ice in front of all these families." },
+      { s: 'eunchae', f: 'neutral', t: "I'm doing a long one. Thirty seconds. Watch." },
+      { n: "She pressed the button. They watched the little screen together. Thirty seconds of the rink: all those people, going round, round, round, and the shutter open the whole time, taking all of it in." },
+      { n: "What came out was the ice. White, empty, perfectly smooth. The barrier. The hut. The bulbs. And round the oval, faint, a pale ghostly smear like breath on glass, which was everyone, all two hundred of them, going round too fast to stay. And in the middle of the ice, sharp, clear, alone, the old man in the flat cap, who'd stopped in the center to fix his glove." },
+      // CG: eqx-long-exposure — a phone on a tiny tripod on a rink barrier, its screen showing a long-exposure photo of an outdoor ice rink by the sea under strings of bulbs: the ice white and empty, a pale circular blur where skaters had been, and in the middle one tiny, faceless, anonymous stranger (an old man in a flat cap, not anyone from the cast, too small to identify) standing perfectly sharp, fixing his glove; no other people.
+      { s: 'eunchae', f: 'happy', t: "*Him.* He's the only one in it. Because he stood still. Everyone else went." },
+      { s: 'eunchae', f: 'neutral', t: "That's what I like about these. You can't be in it by being there for a second. Everybody's there for a second. You have to stay. You have to be there the whole time the light's coming in, and then you're in it, and everybody else is just weather." },
+      { n: "She said it lightly, rubbing her nose with the back of her glove. It went into Solar the way the June thing had gone in, the splinter of it; and stayed." },
+      { ifBefore: '1/20', then: [
+        { ifChoice: { 'asks.eunchae': 'yes' }, then: [
+          { n: "There was something wrong with her, and it took Solar a while to see what it was, because it looked like the opposite of wrong." },
+          { n: "She was rested. That was it. Since October Eunchae had had the look of a girl who woke at 5:40 every morning to make sure she was still there; gray under the eyes, a little too quick, a little too bright. Now her skin was clear and her eyes were soft, and she moved slowly, and smiled at nothing, at the bulbs, at the ice, at the old man, the way you smile in the first warm minute after you've come in out of the cold and haven't yet taken your coat off." },
+          { s: 'eunchae', f: 'happy', t: "I've been sleeping so well. Isn't that funny? Since New Year. I sleep through. I don't wake up at forty. I haven't woken up at forty for a week." },
+          { s: 'eunchae', f: 'happy', t: "I keep having the same dream. It's nice. It's a field, at night, and there's a long table in it, all set, going a long way, and everybody's seat's saved, and mine's in the middle. I don't even sit down. I just stand by it. Everybody's standing by theirs. It's so quiet." },
+          { n: "And then, fixing the hair tie on the tripod, not thinking about it, she hummed. Six notes, low, the tune going down and round on itself like someone rocking a cradle." },
+          { n: "Solar knew it. She knew it the way you know a smell from a house you lived in as a child. The kitchen at the boarding house in May, with the door open on the garden and the rice steaming. The bottom of the Well, in April, in the red, from somewhere under the floor." },
+          { s: 'solar', f: 'neutral', t: "...Eunchae. What's that song?" },
+          { s: 'eunchae', f: 'neutral', t: "Hm? What song?" },
+          { n: "She hadn't heard herself. She looked at Solar with her soft rested face, kind, puzzled, waiting; and Solar opened her mouth, and found she didn't know how to say it without frightening her, and shut it again." }
+        ], else: [
+          { ifChoice: { 'asks.eunchae': 'choose' }, then: [
+            { s: 'eunchae', f: 'neutral', t: "I'm still waking up at forty. Every day. I wake up and I lie there and I pick. Stay, go. Which seat. It's tiring. I think it's supposed to be tiring. I think if it stopped being tiring I'd worry." }
+          ], else: [
+            { s: 'eunchae', f: 'neutral', t: "I still wake up at forty. Every day. I count the others breathing. Then I get up first and I'm first in the kitchen, and there's nobody there now, it's the guesthouse, it's just a kettle. I like that. A kettle doesn't save your seat. A kettle just boils." }
+          ] }
+        ] },
+      ], else: [
+        { n: "She looked thinner than she had at New Year. Everyone who'd been in the field that night looked thinner, the ones who'd been in a row and the ones who'd gone down after them, and the ones who'd sat up waiting; it was the same thinness, Solar had noticed, whichever you'd been." },
+        { s: 'eunchae', f: 'neutral', t: "I can't do the house pictures anymore. Or the field ones. I've decided. Only things that are here now. Ice. Old men. You." }
+      ] },
+      { s: 'eunchae', f: 'neutral', t: "Will you be in one? Out there. On the ice. Thirty seconds." },
+      { n: "She didn't wait for an answer. She gave Solar a little push off the barrier, gently, and Solar slid out onto the white with her arms out, in the borrowed skates she hadn't meant to rent, into the middle of everyone going round." },
+      { s: 'eunchae', f: 'happy', t: "Okay! Go! Thirty from now! Do whatever you want!" },
+      { choose: [
+        { t: "(Stand perfectly still in the middle of the ice. Let them all go round you.)", notes: 3, flag: 'eqx-eunchae-stood-still', then: [
+          { n: "Solar stood still. It was harder than it sounded. The ice wanted her to slide. People went past close enough to touch, a boy, two girls arm in arm, the old man going backward, a whole family in a chain, and the wind came across the bay and pushed, and she stood with her feet planted and her arms a little out and looked straight down the oval at the small black eye of the phone on the barrier and didn't move, for thirty seconds, which was a long time, and longer on ice." },
+          { n: "When she wobbled back Eunchae turned the screen round without a word. The white empty rink. The ghost of everyone going round. And in the middle, alone, sharp, a girl standing with her arms a little out, looking straight into the lens." },
+          { s: 'eunchae', f: 'sad', t: "...You stayed the whole time. You're the only one who's in it." },
+          { s: 'eunchae', f: 'happy', t: "That's the best one I've ever taken. Don't tell the old man." }
+        ] },
+        { t: "(Skate. Badly. Go round with everybody.)", notes: 2, flag: 'eqx-eunchae-went-round', then: [
+          { n: "Solar skated. Badly, round, with everyone, her arms going, nearly down twice and saved once by the old man, who took her elbow without slowing and let go of it again as if he did it every day." },
+          { n: "When she wobbled back Eunchae showed her. The white rink. The pale smear going round. Somewhere in the smear, if you knew, a darker thread that was her coat." },
+          { s: 'eunchae', f: 'neutral', t: "...You're in the weather. Look. That's you. That bit." },
+          { s: 'eunchae', f: 'neutral', t: "It's nice in the weather too. Everybody's in the weather together. It just doesn't keep." }
+        ] },
+        { t: "(Skate back to the barrier and pull her out onto the ice with you.)", notes: 3, flag: 'eqx-eunchae-both-still', then: [
+          { n: "Solar went back for her. Eunchae shrieked, and laughed, and was pulled out off the barrier onto the white with both hands in Solar's and her ankles going in two directions, and they got about four meters before she said *stop, stop, stop, if we stop we're in it*, and they stopped, holding each other up by the forearms in the middle of everybody, swaying, and stayed." },
+          { n: "Thirty seconds. Eunchae counted them out loud. People went round them like water round a rock." },
+          { n: "In the picture there were two of them. Holding on. A little blurred at the edges where they'd swayed, sharp in the middle where their hands were." },
+          { s: 'eunchae', f: 'happy', t: "...Two. I've never been in a long one before. I always take them. I never stay in one." }
+        ] }
+      ] },
+
+      { place: 'Port Island · Seaside Park', time: 'Evening', bg: 'seaside-park-rink-night', music: 'tender', soft: true },
+      { n: "They sat on the bench by the hut as it got dark with cocoa going cold in their hands, and the bulbs came on, and the rink turned gold, and the sea behind the wall went from blue to black without anybody noticing the moment it happened." },
+      { ifBefore: '1/20', then: [
+        { s: 'eunchae', f: 'neutral', t: "Can I tell you a thing? It's a small thing. It's not a scary thing." },
+        { s: 'eunchae', f: 'neutral', t: "In all three of me I'm never late. Ever. I'm early for everything. In Songdo I'm there before the teacher. At Hanlim I'm in the lunch hall before they open the shutters. On the tour I was at the gate forty minutes early and it was snowing." },
+        { s: 'eunchae', f: 'neutral', t: "So if I'm ever late. For you. For anything. That's not me being late. That's something else. Okay? Come and find me." },
+        { choose: [
+          { t: "I'll come and find you.", notes: 3, flag: 'eqx-eunchae-find-me', then: [
+            { s: 'eunchae', f: 'happy', t: "...Okay. Good. That's all. That's the small thing." },
+            { n: "She drank the last of her cold cocoa as if it was medicine and made a face at it, and Solar sat beside her and didn't say what she was thinking, which was that it wasn't small." }
+          ] },
+          { t: "Where would I look?", notes: 3, flag: 'eqx-eunchae-find-me', then: [
+            { n: "Eunchae thought about it. Properly, the way she thought about an angle." },
+            { s: 'eunchae', f: 'neutral', t: "Wherever I'd be standing still. Look where everything else is going round and find the bit that isn't." },
+            { s: 'eunchae', f: 'flustered', t: "That's so dramatic. Sorry. I've been doing long exposures all week. Everything sounds like a long exposure." }
+          ] },
+          { t: "You won't be late.", notes: 2, then: [
+            { s: 'eunchae', f: 'neutral', t: "No. I won't. I just wanted somebody to know. In case." }
+          ] }
+        ] },
+      ], else: [
+        { s: 'eunchae', f: 'neutral', t: "In all three of me I'm early for everything. I used to think that was just a thing about me. Now I think it's so I'm already there when somebody comes looking." },
+        { s: 'eunchae', f: 'neutral', t: "Somebody did, didn't they. Come looking. For all of us. That's the only thing about that night I'm keeping." }
+      ] },
+      { n: "She took Solar's hand on the bench. Her glove and Solar's glove, wool on wool. She didn't hold it tightly. She held it the way you'd hold the tripod still for a long one: lightly, carefully, not moving at all." },
+      { s: 'eunchae', f: 'neutral', t: "Thirty seconds. Don't move." },
+      { n: "Solar didn't. The rink went round and round in the gold light in front of them, two hundred people going and going, the old man in the flat cap still out there in the middle, backward, his hands behind him; and they sat on the bench with their hands together and their breath going up, and counted it out in their heads without saying so, and when it was over neither of them let go." }
+    ] },
+
+    // Rank 9 (round 5): after 1/20 and the ward. Branches on eqx-kept-eunchae (she lives, so a kept Eunchae was reached),
+    // the other girls' and Mark's deaths.
+    { after: '1/29', title: '9: whose song', place: 'Kirijo Guesthouse', time: 'Daytime', music: 'tender', scene: [
+      { bg: 'eqx-guesthouse-room-winter' },
+      { n: "She hadn't been on the concourse for nine days. Solar had gone on the Wednesday and the Saturday and stood under the board where she'd always been and found only the tiles, and the people stepping over nothing." },
+      { n: "On the second Saturday a text came. *come to the guesthouse? second floor. the door with the doily. sorry. sorry. I'll explain.*" },
+      { n: "The girls' room at the guesthouse was long and narrow and too warm, the heater going under the window with its three clanks an hour, and it had four beds in it in a row along one wall, the way they'd always slept, made up with guesthouse blankets, a strip of tape on the floor between each one where Chaewon had marked out whose was whose. Somebody had stuck photographs to the wall over the beds. A lot of photographs. Edge to edge, all the way along, the summer and the autumn in little printed squares." },
+      { ifFlag: 'eqx-kept-eunchae', then: [
+        { n: "Eunchae was sitting cross-legged on the bed nearest the window with her hands in her lap, palms up, like something set down to dry." },
+        { n: "Her fingertips were bandaged. All ten. Small neat white caps of gauze taped round each one, the way you'd dress a child's fingers that had been shut in a door. Under them, Solar knew, because she'd been there, because she'd held them, were ten nails gone, and the beds of them raw where the roots had come out one by one in the field, ten small red threads." },
+        { s: 'eunchae', f: 'happy', t: "Hi. Sorry. I can't work the phone. That's why. It doesn't feel the bandages. I've been tapping it with my knuckles like a pigeon. I couldn't text you properly, Kazu typed it." },
+        { n: "She held up her hands to show, cheerfully, ten little white flags. Then put them back down in her lap, palms up, very carefully, as if they belonged to somebody else and she'd been asked to mind them." },
+        { s: 'eunchae', f: 'neutral', t: "The nurse says they come back. Nails. Three months, maybe four. She said I'll be able to tell how long it's been by looking at them. Like rings in a tree." },
+        { s: 'eunchae', f: 'neutral', t: "I'm going to look at them a lot. I think. Wherever I am." },
+        { n: "Solar sat on the end of the bed. Eunchae shifted her feet up out of the way without being asked." },
+        { s: 'eunchae', f: 'neutral', t: "They found my phone under my pillow. Here. In this bed. After." },
+        { s: 'eunchae', f: 'neutral', t: "I left it. That day. I got up and put on my coat and walked out at four in the afternoon and I left my phone under my pillow. I've never left it anywhere. In any of me. I sleep with my hand on it. Sakura says I sleep-scroll." },
+        { s: 'eunchae', f: 'neutral', t: "There's one picture on it from that day. Three fifty-eight. Before I went." },
+        { n: "She nudged the phone across the blanket to Solar with the back of her wrist." },
+        { n: "The door of this room. From inside, from low down. The indoor shoes in a row on the mat, four pairs, toes out to the corridor, neat, the way you'd leave them if you were coming straight back." },
+        { s: 'eunchae', f: 'sad', t: "I took that. It's my angle. It's from lower down. It's exactly how I'd take it." },
+        { s: 'eunchae', f: 'sad', t: "I don't remember taking it. I don't remember putting the shoes there. I remember being so happy. I remember thinking, oh, there they are, everybody's waiting, I'm going to be late, I'm never late. And then I was in a row and somebody was pulling my hands." }
+      ], else: [
+        { n: "Eunchae was sitting cross-legged on the bed nearest the window with her phone in her lap, not looking at it." },
+        { s: 'eunchae', f: 'happy', t: "Hi. Sorry. Sorry for the text. I didn't want to be at the station. Everybody stops at the station. I wanted somewhere with a door." },
+        { ifCount: { of: ['eqx-kept-chaewon', 'eqx-kept-sakura', 'eqx-kept-kazuha'], min: 1 }, then: [
+          { s: 'eunchae', f: 'neutral', t: "I was one of the ones left. That day. Yunjin told you. On the beds, looking at the shoes." },
+          { s: 'eunchae', f: 'neutral', t: "I took a picture of them. Of course I did. My hand went. The shoes by the door, toes out. I've never hated a picture more. I can't delete it. It's the last one where we're all still— where it's all still four pairs." }
+        ], else: [
+          { s: 'eunchae', f: 'neutral', t: "We sat up. All of us, that night. In the lobby, with every light on, the four of us and Cherry-san's doily and the fathers' thermos, waiting for the phone. Kazu did splits on the carpet for six hours so she wouldn't have to think. I didn't take one picture. Not one. All night." }
+        ] }
+      ] },
+      // The girls who didn't come back (story-act5 1/20: Yunjin found them; their stones are in a row).
+      { ifCount: { of: ['dead.chaewon', 'dead.sakura', 'dead.kazuha'], min: 1 }, then: [
+        { n: "Solar had seen it already, from the door. She'd known before she came up the stairs. But she looked now, properly, at the beds." },
+        { ifFlag: 'dead.chaewon', then: [
+          { n: "Chaewon's was made up. Tight, square, the corners folded under the way she did them. Her counter was on the pillow. The window still said one." },
+          { s: 'eunchae', f: 'sad', t: "Nobody's touched it. It still says one. She counted herself in. You know that? In December. She told me. She was so pleased. She said, *Chae-ya, I'm a number.*" }
+        ] },
+        { ifFlag: 'dead.sakura', then: [
+          { n: "Sakura's had her headphones on it, the big ones, folded, with the cord wound round them in a neat figure eight, and the little shoebox of tapes at the foot." },
+          { s: 'eunchae', f: 'sad', t: "Her tapes are labeled. All of them. I can't play them. I keep thinking one of them's going to be her saying something to me, and I'll have to hear it, and I won't be able to answer." }
+        ] },
+        { ifFlag: 'dead.kazuha', then: [
+          { n: "Kazuha's had her pointe shoes on it. The ribbons tied together. She'd always tied them together so they wouldn't get lost." },
+          { s: 'eunchae', f: 'sad', t: "Kazu always laughed at me for saying sorry to everyone. She said, *Eunchae, you'd say sorry to a chair.* I've been saying sorry to her bed. Every night. It doesn't laugh." }
+        ] },
+        { n: "The stones were in a row at the temple behind Iwatodai. Over nothing. Yunjin had insisted on the row." },
+        { s: 'eunchae', f: 'neutral', t: "I go every day. I stand where I'd stand. In the line, I mean. Left of Kazu, right of Sakura, wherever I'd be." },
+        { s: 'eunchae', f: 'sad', t: "I tried to take a picture. Of the stones. The first day. I lifted the phone and I couldn't. My hand wouldn't. It's the only thing all year it wouldn't." },
+        { s: 'eunchae', f: 'sad', t: "I have a hundred pictures of them. Of us. I've got them on the wall, look. All the way along. But I don't have one of them standing still. They never stood still. That's the— the field had them standing still. That's the only time they ever did. And I wasn't there." },
+        { n: "Solar didn't say anything. There wasn't anything. She reached out and put her hand on the blanket beside Eunchae's, close, not touching, the way you put a hand near a bird; and Eunchae looked at it for a long time, and then moved hers over, a little, so the edges were together." }
+      ] },
+      { ifFlag: 'dead.mark', then: [
+        { s: 'eunchae', f: 'neutral', t: "Somebody put a cloth over the piano at the station. The one with the seagulls. Mark's. A blue cloth, and a cup of coffee on it, gone cold. Every day there's a new cup. I don't know who. I didn't take a picture of that either." }
+      ] },
+
+      // The song.
+      { ifFlag: 'eqx-kept-eunchae', then: [
+        { n: "The heater clanked. Once, twice, three times. Eunchae counted it under her breath, the way Chaewon did, and then, with her bandaged hands in her lap and her eyes on the photographs on the wall, she began to hum." },
+        { n: "Six notes. Low. Going down and round on themselves like someone rocking a cradle. Perfect, every one, the way she picked up any tune after a single hearing." },
+        { n: "She stopped in the middle of the seventh. Her face went still." },
+        { s: 'eunchae', f: 'sad', t: "...I was doing it again. Wasn't I. I do it all the time now. Kazu kicks me under the table. Yunjin leaves the room." },
+        { s: 'eunchae', f: 'serious', t: "Solar. Whose song is that? It's not one of ours. It's not anything I've ever learned, in any of me. I know every song I know. I know where I got all of them. Not that one. It was just in me when I woke up. Like the roots." },
+        { s: 'eunchae', f: 'serious', t: "You know. I can tell. Your face. Tell me." },
+        { choose: [
+          { t: "It's hers. Oka-san's. She hummed it in the kitchen.", notes: 3, flag: 'eqx-eunchae-song-told', then: [
+            { n: "Eunchae didn't move. She sat with her ten white fingers in her lap and took it, the way she'd taken the gold eyes under the Christmas tree: all at once, without looking away." },
+            { s: 'eunchae', f: 'sad', t: "...In the kitchen. While she cooked. While we sat at the table and waited and I took pictures of the rice cakes." },
+            { s: 'eunchae', f: 'sad', t: "I've been humming it to Kazu's bed. Oh, Solar. I've been singing her song to everyone." },
+            { s: 'eunchae', f: 'serious', t: "Okay. Okay. Then I'm going to learn something else. Something so loud there's no room. You're going to have to teach me something." }
+          ] },
+          { t: "It's nobody's. It's just stuck in you. It'll go.", notes: 2, flag: 'eqx-eunchae-song-kept', then: [
+            { s: 'eunchae', f: 'neutral', t: "...Okay." },
+            { n: "She didn't believe it. She didn't say she didn't. She looked at the wall of photographs, at a bowl in midair, a teapot pouring by itself, and pressed her lips together so hard they went white, so nothing could get out of them." }
+          ] },
+          { t: "(Sing over it. One of yours. The festival song.)", notes: 3, flag: 'eqx-eunchae-song-over', then: [
+            { n: "Solar didn't answer. She sang. Not loudly; the walls at the guesthouse were thin. The girls' song from the culture festival, the one they'd danced in October in a hall full of people, the part with the bridge in it she'd had to learn from Yunjin on a harbor wall." },
+            { n: "Eunchae stared at her. Then, on the second line, she came in. A fraction behind. Then with her. Then, because she couldn't help it, a third above, the harmony she'd sung on the stage, and her voice came out cracked and small at first and then wasn't." },
+            { n: "They sang the whole thing, in the hot little room, with the heater clanking out of time. When it was over Eunchae was crying and didn't seem to have noticed." },
+            { s: 'eunchae', f: 'happy', t: "...That one. That one's ours. I know exactly where I got that one." },
+            { s: 'eunchae', f: 'neutral', t: "Every time it comes, sing that at me. Even if I'm asleep. Promise." }
+          ] }
+        ] }
+      ] },
+
+      // What she's decided (her ask, tested; nothing here is tallied: Act V's asks are closed).
+      { s: 'eunchae', f: 'neutral', t: "I've decided something. I wanted to tell you first. Before the others. You're the one I tell first." },
+      { ifChoice: { 'asks.eunchae': 'yes' }, then: [
+        { s: 'eunchae', f: 'neutral', t: "I said yes. In October. To staying. To the table. You were there. You remember." },
+        { s: 'eunchae', f: 'sad', t: "And it was a field. The table was a field, Solar. Everybody's seat was saved and it was a field and I was planted in it, and I was so happy, I was the happiest I've been in any of me." }
+      ] },
+      { s: 'eunchae', f: 'neutral', t: "I'm going home. When it's time. To all of them. I'm going to go and be the first one at a table that's just a table, with nobody saving anything, and I'm going to sit down on purpose and wait for a person to come in." },
+      { s: 'eunchae', f: 'neutral', t: "That's all. That's it. I wanted to say it out loud to somebody so it was real." },
+      { choose: [
+        { t: "That's yours. Whatever you pick, it's yours.", notes: 3, flag: 'eqx-eunchae-going-hers', then: [
+          { s: 'eunchae', f: 'happy', t: "...I know. That's why I'm telling you. You're the one who always gives it back. I wanted to give you something back for once. So: here. It's mine. I picked." }
+        ] },
+        { t: "Good. Go home.", notes: 2, then: [
+          { s: 'eunchae', f: 'neutral', t: "...Yeah. Yeah. Go home. You say it like it's easy. It's so hard. It's the hardest seat I've ever picked." }
+        ] },
+        { t: "(Don't say anything. Take her hands, carefully.)", notes: 3, flag: 'eqx-eunchae-going-held', then: [
+          { n: "Solar took her hands. Carefully, by the wrists first, and then, when Eunchae didn't flinch, the hands themselves, the way you'd hold something you'd been asked to mind." },
+          { ifFlag: 'eqx-kept-eunchae', then: [
+            { n: "She'd held these hands in the field. Pulled on them. She'd felt the roots come out of them one at a time, through her own palms, like strings snapping." }
+          ], else: [
+            { n: "Eunchae's fingers were cold, and whole, and she curled them round Solar's and held on." }
+          ] },
+          { s: 'eunchae', f: 'sad', t: "...Yeah. Okay. That's an answer too." }
+        ] }
+      ] },
+
+      { place: 'Port Island Station · Central Concourse', time: 'Evening', bg: 'station-concourse-evening', music: 'tender', soft: true },
+      { n: "They went to the station afterward, because it was Saturday, and that was where she'd have been; walked there in the cold with Eunchae's hands in Solar's coat pockets, one each side, so the bandages would keep warm." },
+      { n: "Under the board she stopped. People went round them. The flaps clattered over." },
+      { ifFlag: 'eqx-kept-eunchae', then: [
+        { s: 'eunchae', f: 'neutral', t: "Will you press it for me? I can't. I want one. The first one since. It has to be from underneath." },
+        { n: "So they lay down. On their backs, on the tiles, in the middle of the evening rush, and people stepped round them like water round a rock, and Eunchae held the phone up in her two bandaged hands over both their faces and Solar reached up and pressed the button for her, and the board turned over above them, white letters going to new places, and the picture came out with both their arms in it, reaching up, Solar's finger on the glass and Eunchae's ten white caps holding the phone steady around it." }
+      ], else: [
+        { s: 'eunchae', f: 'neutral', t: "One. From underneath. The first one since." },
+        { n: "So they lay down. On their backs, on the tiles, in the middle of the evening rush, and people stepped round them like water round a rock, and Eunchae held the phone up over both their faces in her two hands and took it, the board turning over above them, white letters going to new places." }
+      ] },
+      { s: 'eunchae', f: 'neutral', t: "Don't blink." },
+      { n: "The flash. She looked at it straight away, close, at the eyes." },
+      { s: 'eunchae', f: 'happy', t: "...Red. Both of us. Red." },
+      { n: "She left the phone face up on her chest and lay there with her eyes shut, breathing, under the board, while the station went round her, and didn't hum. Solar listened for it the whole time. She didn't hum once." }
+    ] },
+
+    // Rank 10 (MAX, round 5): the albums, the one picture she didn't take, the seconds; the five on the guesthouse roof (the last
+    // girl to reach MAX plays it; dead girls leave their gap).
+    { after: '2/23', title: '10: the whole roll', place: 'Port Island Station · Central Concourse', time: 'After School', music: 'joy', scene: [
+      { flag: 'eqx-lsf-max-eunchae' },
+      { bg: 'station-concourse-busy' },
+      { n: "By the last week of February the light came back. Not the warmth; the light. You noticed it at four o'clock, coming out of school, that it was still day, a thin clean yellow day lying long across the concourse floor through the curved roof, and the plum trees in the plaza outside the glass had put out a few white flowers on bare black branches, early, the way plum trees do, before anyone's ready." },
+      { n: "Eunchae was sitting on the steps up to the monorail platform where they'd sat in June with the melon sodas, and beside her on the step, in two stacks as high as her knee, there were albums." },
+      { n: "Little ones. The cheap kind from the print shop by the north exit, with plastic sleeves, each in a different color, each with a name on the front in silver marker in her careful hand. Solar could read the top ones from the bottom of the stairs. YUKARI. JUNPEI. KOROMARU (FOR KEN). MRS. KIM. HAECHAN. MITSURU (FORMAL)." },
+      { ifFlag: 'eqx-kept-eunchae', then: [
+        { n: "Her fingertips were bare now. Pink and new and shiny at the ends, the nails grown back a careful half, so that she held everything delicately, between the pads, like a girl holding a cup with her nails still wet." }
+      ] },
+      { s: 'eunchae', f: 'happy', t: "Solar! Sit! Don't knock them over, they're in order. They're in the order I'm giving them out." },
+      { s: 'eunchae', f: 'neutral', t: "Thirty-four. I counted. Everyone who was here. I've done twenty-one. My hands smell like the print shop. The man there knows my name now. He gave me a discount. He said, *are you leaving*, and I said, *sort of*, and he gave me a discount." },
+      { ifCount: { of: ['dead.chaewon', 'dead.sakura', 'dead.kazuha', 'dead.mark', 'dead.cherry', 'dead.junpei', 'dead.shinjiro', 'dead.aigis'], min: 1 }, then: [
+        { s: 'eunchae', f: 'neutral', t: "I made them for everyone. Everyone. I made them for the ones who aren't here too. I took them to the stones. I put them on the steps in plastic bags so the rain doesn't get them." },
+        { s: 'eunchae', f: 'sad', t: "The monk asked me what they were for. I said they're so they've got their pictures. He didn't say anything. He just helped me tie the bags." },
+        { ifFlag: 'dead.junpei', then: [
+          { s: 'eunchae', f: 'sad', t: "Junpei-sunbae's I gave to Yukari-sunbae instead. She said she'd put it with his book. I put one of him on the stairs at the dorm on the first page, pulling a face. He was always pulling a face. I don't have one of him not." }
+        ] }
+      ] },
+      { s: 'eunchae', f: 'neutral', t: "Yours is done. Nearly. It's nearly done." },
+      { n: "She found it without looking, the way she found everything. A plain one, cream, SOLAR on the front in silver, and under it, smaller, in Korean, and then, smaller still, in English, the same word written three times in three of her hands, the round one and the quick one and the small square one that dented the cover." },
+      { ifFlag: 'eqx-eunchae-album', then: [
+        { s: 'eunchae', f: 'neutral', t: "You can't open it. You know the rule. Not till you're home. But you picked the first page, so I'll tell you that it's there. It's there. It came out really well." }
+      ], else: [
+        { s: 'eunchae', f: 'neutral', t: "You can't open it. Not till you're home. Wherever that is. I picked everything in it. You'll have to trust me." }
+      ] },
+      { s: 'eunchae', f: 'neutral', t: "There's one page left. The last one. It's empty. I saved it." },
+      { s: 'eunchae', f: 'flustered', t: "I want one picture I didn't take. Of me. Just one. Every picture in every one of these is mine. I'm not in any of them. I'm never in them, Solar. In three lives. There's a picture of me asleep in June and I didn't take it and it was her." },
+      { s: 'eunchae', f: 'neutral', t: "So I want one taken by somebody who— somebody it's okay to be taken by. For the last page. You." },
+      { n: "She held out the phone. Solar took it. It was warm from her hand." },
+      { choose: [
+        { t: "(From underneath. Lie down on the step below her and shoot up.)", notes: 3, flag: 'eqx-eunchae-last-under', then: [
+          { n: "Solar lay down on the step below her, on her back, the hard edge of the stone across her shoulders, and held the phone up. From there Eunchae was all sky: the curved glass roof behind her and the thin February light coming through it and her face looking down, surprised, delighted, the stacks of albums either side of her like two little towers." },
+          { s: 'eunchae', f: 'happy', t: "...From underneath. Nobody does it from underneath. You *did* it." },
+          { n: "Solar pressed. And Eunchae, at the last instant, laughed; so the picture caught her laughing down at the person taking it, the way you laugh at someone who's lying on a step for you, and it was a little out of focus, and it was perfect." }
+        ] },
+        { t: "(Wait till she forgets you're holding it.)", notes: 3, flag: 'eqx-eunchae-last-candid', then: [
+          { n: "Solar held the phone and didn't lift it. Eunchae waited. Then she got bored of waiting, and turned to straighten the stacks, and started telling Solar about the print-shop man's cat, and her hands went the way they went when she talked, quick and small, and her face went the way it went, all of it at once; and Solar lifted the phone and took it then." },
+          { s: 'eunchae', f: 'surprised', t: "Oh! That's cheating! I was talking!" },
+          { s: 'solar', f: 'neutral', t: "That's what you look like. When you're talking." },
+          { s: 'eunchae', f: 'flustered', t: "...Oh. Is it? Is that what I look like? Oh." }
+        ] },
+        { t: "(Hold it still. Thirty seconds. Ask her to stay where she is.)", notes: 3, flag: 'eqx-eunchae-last-long', then: [
+          { n: "There was a long-exposure setting. She'd shown Solar where. Solar braced her elbows on her knees and said *thirty seconds, don't move*, and Eunchae went still on the step, her hands flat on the albums either side, her chin up, perfectly still, the whole station going past behind her." },
+          { n: "In the picture the concourse was a pale river of everyone going somewhere. And on the step, sharp, clear, alone, a girl with her hands on two stacks of books, looking straight into the lens." },
+          { s: 'eunchae', f: 'sad', t: "...I stayed the whole time. I'm in it." }
+        ] }
+      ] },
+      { n: "She looked at it for a long time. She didn't check the eyes. It wasn't a flash; there was nothing to check. She just looked at herself, the way you'd look at a stranger you'd turned out to like." },
+      { s: 'eunchae', f: 'neutral', t: "I worked something out. Last night. I couldn't sleep, so I did sums." },
+      { s: 'eunchae', f: 'neutral', t: "Since the twenty-sixth of June. Since the atrium. It's two hundred and forty-two days. That's twenty million, nine hundred thousand and something seconds. I did it three times." },
+      { s: 'eunchae', f: 'neutral', t: "I've always measured things in seconds. Four seconds in the stairwell. Five in the pool. Thirty on the ice. I thought if I measured everything I'd always know which life it was in." },
+      { s: 'eunchae', f: 'happy', t: "This one's too long. That's the thing. It's the first thing I've ever had that's too long to take a picture of. You can't leave the shutter open on twenty million seconds. Everything would go. Everything would just be weather." },
+      { s: 'eunchae', f: 'sad', t: "...Except the bits that stayed. I suppose. I suppose they'd be in it." },
+      { n: "Solar thought about the rink. The old man fixing his glove. The girl in the middle of the ice." },
+      { s: 'solar', f: 'neutral', t: "You'd be in it." },
+      { s: 'eunchae', f: 'flustered', t: "...Shut up. You'd be in it. You're always the one in it. That's so unfair." },
+      { n: "She bumped Solar with her shoulder. Solar bumped her back. One of the stacks went over, softly, down two steps, MITSURU (FORMAL) at the bottom, and they both looked at it, and Eunchae said *sorry* to it, and then they were both laughing, on the steps, in the thin light, the way they had in June with melon soda on their lips; and a woman going past with a pram looked up at the two of them and smiled without knowing why." },
+
+      // The five (§12): plays once, for whichever of the four girls reaches MAX last; a dead girl's place is kept open.
+      { ifFlag: 'eqx-lsf-together', else: [
+        { ifCount: { of: ['eqx-lsf-max-chaewon', 'eqx-lsf-max-sakura', 'eqx-lsf-max-kazuha', 'eqx-lsf-max-eunchae', 'dead.chaewon', 'dead.sakura', 'dead.kazuha', 'dead.eunchae'], min: 4 }, then: [
+          { place: 'Kirijo Guesthouse · Roof', time: 'Dusk', bg: 'eqx-guesthouse-roof-winter', music: 'tender' },
+          { n: "Her phone buzzed on the way home. Yunjin. *roof. now. bring sol. chae says it's a meeting. it's not a meeting, she's got a notebook.*" },
+          { n: "The guesthouse roof in the last of the light. Washing lines with nothing on them, the water tank, the low wall, the whole of Port Island going blue and gold below, and the bay beyond it, and the monorail sliding across the dusk with its windows lit like a string of beads." },
+          { n: "Yunjin was sitting on the wall with her legs hanging over the street, the way she sat on every wall. She looked round when the door banged and didn't smile, and then did." },
+          { ifFlag: 'eqx-kept-yunjin', then: [
+            { n: "Her sleeve was pushed up. The arm under it was still pale to the shoulder, the fine lines in it like a map of rivers. She'd stopped hiding it." }
+          ] },
+          { ifFlag: 'dead.chaewon', then: [
+            { n: "There was a notebook on the water tank. Chaewon's. Open at the roll call. Yunjin had brought it up. Nobody was holding a counter." }
+          ], else: [
+            { n: "Chaewon was standing very straight by the water tank with the notebook open and the counter in her fist, and when Solar and Eunchae came through the door she pressed it twice, *click, click*, and then, after a second, as if it still surprised her, once more, for herself." }
+          ] },
+          { ifFlag: 'dead.sakura', else: [
+            { n: "Sakura was sitting on an upturned crate with her coat round her knees and one earphone in, listening to something, the other dangling, and she held up a finger, *one second*, and finished listening to whatever it was, and took the earphone out." }
+          ] },
+          { ifFlag: 'dead.kazuha', else: [
+            { n: "Kazuha was stretching against the wall with one leg up on it as if it weighed nothing, in the cold, in her coat, because she stretched everywhere, she'd stretch at her own funeral, Sakura said." }
+          ] },
+          { s: 'yunjin', f: 'neutral', t: "Okay. Sit. Everybody. This is the thing. We said we'd do the thing, so we're doing the thing." },
+          { s: 'yunjin', f: 'neutral', t: "We're all going. When the door opens. Home. All of us, to wherever we are." },
+          { s: 'yunjin', f: 'serious', t: "And at home we're strangers. Two lives out of three. I walk past some of you in the street. Some of you I've never met. You know. We all know." },
+          { s: 'yunjin', f: 'serious', t: "So this is the thing. We find each other. At home. In whichever one. We don't wait for it to happen. It never happens. We go and look. On purpose this time." },
+          { ifFlag: 'dead.chaewon', else: [
+            { s: 'chaewon', f: 'neutral', t: "I'm writing it down. Rule one. Second rule one. The first one was a bad rule. *Find everyone. On purpose.* And then the date. And then everybody signs." }
+          ] },
+          { ifFlag: 'dead.sakura', else: [
+            { s: 'sakura', f: 'neutral', t: "I'll be easy. I'm on television in one of them. Just turn it on. In the other two I'll be at an arcade, losing. You'll hear me." }
+          ] },
+          { ifFlag: 'dead.kazuha', else: [
+            { s: 'kazuha', f: 'neutral', t: "I'll be at a barre. There's always a barre. Look for the one at the end, with the window. That's always me." }
+          ] },
+          { n: "They all looked at Eunchae. The youngest. The one who'd stand there with the phone up while everybody else made speeches." },
+          { s: 'eunchae', f: 'neutral', t: "...I'll be early. Wherever it is. I'll be first. I'll save you all a seat. On purpose." },
+          { s: 'eunchae', f: 'happy', t: "And I want a picture. Of this. With me in it. I'm putting it on the timer. Nobody move." },
+          { n: "She set the phone on the water tank, on Chaewon's notebook, and framed it, and frowned, and moved it an inch, and set the timer: ten seconds. And then she ran." },
+          { n: "Small and fast, saying *sorry, sorry* to nobody, across the roof in the blue dusk to the wall where the others were, the youngest, the one who was never in it; and the little light on the phone blinking behind her, counting." },
+          { ifCount: { of: ['dead.chaewon', 'dead.sakura', 'dead.kazuha'], min: 1 }, then: [
+            { n: "They stood in the line the way they'd stood on the culture-festival stage. Yunjin at the end. And where the others should have been, they left the space. Nobody said to. Nobody had to. Yunjin held her arm out a little at her side into the empty air, as if round a shoulder, and Eunchae, running in, stopped short of the gap, and didn't fill it, and stood on the far side of it instead." },
+            { ifFlag: 'dead.chaewon', then: [{ n: "Chaewon's place, by the tank, where she'd have stood counting." }] },
+            { ifFlag: 'dead.sakura', then: [{ n: "Sakura's place, a half step early, the way she always stood, already on the turn." }] },
+            { ifFlag: 'dead.kazuha', then: [{ n: "Kazuha's place, very straight, at the barre of the wall." }] },
+            { n: "The phone blinked faster. Eunchae counted it under her breath. *Three. Two.*" }
+          ], else: [
+            { n: "She got into the line on *three*. Between Kazuha and Sakura, where she always went, and Chaewon took her hand on one side without looking and Kazuha on the other, and Yunjin at the end put her arm out round all of them, round as many as it would go round, and they stood there in a row against the dusk the way they'd stood on the culture-festival stage, five girls in coats on a roof, and the phone blinked faster. *Two.*" }
+          ] },
+          // CG: eqx-five-on-the-roof — dusk on a guesthouse rooftop above a bay city, washing lines and a water tank, a self-timer photograph: Yunjin, Kim Chaewon, Miyawaki Sakura, Nakamura Kazuha and Hong Eunchae standing in a row against the low wall in winter coats, arms round each other, Eunchae at the last moment still half-running into the line, laughing.
+          { n: "*One.*" },
+          { n: "The flash. White, on the roof, over all of them." },
+          { n: "Eunchae ran back for the phone. She looked at it straight away, close, with two fingers. Not at the faces. At the eyes. Every one of them, one by one, along the line." },
+          { s: 'eunchae', f: 'happy', t: "...Red. Everybody. Everybody's red." },
+          { ifCount: { of: ['dead.chaewon', 'dead.sakura', 'dead.kazuha'], min: 1 }, then: [
+            { n: "And in the line, where they'd left it, the gap. Clear. Sharp. Nobody in it. The wall behind and the dusk through it and Yunjin's arm out into the air, round nothing, round somebody." },
+            { s: 'eunchae', f: 'sad', t: "...She's in it. Look. She's in it. You can tell exactly where she'd be." }
+          ] },
+          { s: 'yunjin', f: 'neutral', t: "Send it to all of us. Then go put it in the books. Every one. On the last page." },
+          { s: 'eunchae', f: 'neutral', t: "Solar's is full. Solar's last page is me." },
+          { s: 'yunjin', f: 'happy', t: "...Then she gets two last pages. Get the glue, maknae." },
+          { flag: 'eqx-lsf-together' }
+        ] }
+      ] },
+
+      { place: 'Port Island Station · Monorail Platform', time: 'Evening', bg: 'station-platform-night', music: 'tender', soft: true },
+      { n: "She walked Solar to the monorail. She always did, now. On the platform under the lamp she put the cream album into Solar's hands, the one with her name on it three times, with the last page full, and closed Solar's fingers round it the way you'd close a child's fingers round a coin." },
+      { s: 'eunchae', f: 'neutral', t: "Don't open it. Not till home." },
+      { s: 'eunchae', f: 'neutral', t: "And if it doesn't come. If paper doesn't go through. If you wake up somewhere and your hands are empty—" },
+      { s: 'eunchae', f: 'happy', t: "—that's okay. I've got it here. I've got it twice. Once with the phone and once after. That's the thing about me." },
+      { n: "The train came in with its long sigh. The doors opened." },
+      { s: 'eunchae', f: 'neutral', t: "Don't blink." },
+      { n: "She didn't take a picture. She held the phone up, and then, slowly, lowered it, and just looked: at Solar in the lit doorway of the train with the album held against her coat; for a long time, longer than thirty seconds, so long the doors chimed twice and the guard leaned out to see what the matter was. Then the doors closed. And Eunchae stood on the platform under the lamp with her hands at her sides, empty, perfectly still, while the train took Solar away round the curve; and as far as Solar could see, all the way, she was the only thing on that platform that stayed." }
+    ] }
+  ],
+  // After MAX (round 5): time on the concourse. Short; she's there Wednesdays and weekends till March.
+  afterMax: [
+    { title: 'underneath', place: 'Port Island Station · Central Concourse', time: 'Daytime', music: 'joy', scene: [
+      { bg: 'station-concourse-busy' },
+      { n: "The board, from underneath. Their place now. Two girls flat on their backs on the tiles in the middle of the concourse with the flaps clattering over, and people stepping round them, and Eunchae saying sorry to every one of them without moving." },
+      { s: 'eunchae', f: 'neutral', t: "Okay. Game. Pick a departure. Any one. Where's it going, in one of me?" },
+      { choose: [
+        { t: "Platform two. Syracuse.", notes: 3, then: [
+          { s: 'eunchae', f: 'happy', t: "Via a snowy hallway. Stopping at the student center. Delayed forty minutes because I'm early." }
+        ] },
+        { t: "The 4:12. Songdo.", notes: 3, then: [
+          { s: 'eunchae', f: 'happy', t: "Stopping at the studio with the cracked mirror. The heater's on. Yunjin's late. Yunjin's always late." }
+        ] },
+        { t: "The last one. Hanlim. Lunch.", notes: 3, then: [
+          { s: 'eunchae', f: 'neutral', t: "...Terminating at an empty table. I'll be first. Somebody'll sit down. I've decided." }
+        ] }
+      ] },
+      { n: "The board turned over. All the places went somewhere else. They lay and watched it until a man in a uniform came and stood over them, politely, and Eunchae said sorry to him four times." }
+    ] },
+    { title: 'red', place: 'Port Island Station · Monorail Platform', time: 'Evening', music: 'tender', scene: [
+      { bg: 'station-platform-night' },
+      { n: "On the platform, waiting, she held the phone up close at Solar's face." },
+      { s: 'eunchae', f: 'neutral', t: "Don't blink." },
+      { n: "The flash. She checked at once, with two fingers, at the eyes." },
+      { s: 'eunchae', f: 'happy', t: "Red." },
+      { choose: [
+        { t: "(Take the phone. Do her.)", notes: 3, then: [
+          { n: "Solar took it and held it up and said *don't blink*, and Eunchae didn't, on purpose, very hard, with her eyes stretched wide like a child's. The flash. Solar spread the picture. Two small red points in a startled face." },
+          { s: 'solar', f: 'neutral', t: "Red." },
+          { s: 'eunchae', f: 'happy', t: "...Oh, that's nice. That's so nice. Nobody's ever checked mine." }
+        ] },
+        { t: "You can stop checking, you know.", notes: 2, then: [
+          { s: 'eunchae', f: 'neutral', t: "I know. I'm going to. In March. I'm going to stop on the last day and never do it again. I just want to do it till then." }
+        ] }
+      ] }
+    ] },
+    { title: 'the stairwell', place: 'Port Island Station · Old Stairwell', time: 'After School', music: 'tender', flags: ['eqx-eunchae-sang'], scene: [
+      { bg: 'eqx-station-stairwell' },
+      { n: "The old stairwell to the closed observation deck, the one with the four-second echo. She'd brought her up by the sleeve without saying why, and stood on the landing with her phone face down in her pocket and her hands, both of them, flat over the pocket." },
+      { s: 'eunchae', f: 'neutral', t: "Not for a picture. Just one more. For me. I want to have it four times. The echo does the other three." },
+      { n: "Solar sang. A few lines, not loud. And the stairwell gave it back, four seconds later, from somewhere above them, softer, and then again, softer, and then a last time so faint it was only the shape of it." },
+      { n: "Eunchae stood with her eyes shut and her hands on her pocket until the last one had gone, and then stayed a little longer, to be sure." },
+      { s: 'eunchae', f: 'happy', t: "...Four. I've got it four times. Nobody else has got it four times." }
     ] }
   ]
 });

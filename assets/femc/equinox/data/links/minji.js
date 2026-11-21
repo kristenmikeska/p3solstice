@@ -35,7 +35,8 @@
    Left for 9–10: her stay/go (stay.minji), the file / notebook endings by asks.minji, Jaesang getting the tape.
    Speakers: jaehyun, haechan (rank 4), chenle and minji texts; mrsoka and chaewon (rank 7).
    Shape: the stub fields from assets/femc/equinox/data/links.js (this file wins over the stub, core.js indexLinks).
-   Picks up her promise in the prologue's lounge (the footage of the night Solar went). Solstice's ranks are shared memory. */
+   Picks up her promise in the prologue's lounge (the footage of the night Solar went). Solstice's ranks are shared memory.
+   Ranks 9–10 written (Nov 20, round 5): 9 'the edges' (after 12/26), 10 'there you are' (MAX, after 1/27) and two afterMax (they play until ranks 11–15 exist). [INVENTED]: Mrs. Oka is in the edge of 312 frames, never the middle; Jaesang asks for any footage of Solar and gets a clean 41-minute reel (and/or the true one with the edges); the only edge-free frame (4/8, guesthouse lobby) kept on paper in her wallet; she stops counting at 31,006 frames of Solar this year; the bridge lamps stopped growing after 1/20 (sixty); Minji didn't film 1/20; prints for the dead girls' stones. Her stay/go is not decided ("I'll decide at the door"). Sets eqx-minji-reel-clean / -edges, eqx-minji-last-count, eqx-minji-cam-solar / -hers. */
 (window.FEMC_GAME_LINKS ||= []).push({
   id: 'minji', name: 'Minji Kim', short: 'Minji', arcana: 'Moon', numeral: '', from: 'Runners', kind: 'searcher',
   world: 'R', romance: 'canon', maxRank: 15, starts: '4/8', lodging: 'guesthouse', cast: { chenle: 'Chenle', mrsoka: 'Mrs. Oka', chaewon: 'Chaewon' },
@@ -1093,6 +1094,217 @@
       ] },
       { n: "At the bottom of the stairs Jaehyun's door opened a crack, and closed again, and they heard him go back to bed, satisfied, like a man who'd counted to two." },
       { n: "Solar walked back to the dorm along the river in the low gold light with the frost going to water on the railings, past the post office, past the end of the river street where the boarding house's persimmon stood over the wall with its last fruit black on the branches. She didn't look at the gate. She looked at the river, and at her own breath, and at her hands, which were warm, for some reason, still, from the camera, which had never once been warm in her life." }
+    ] },
+    // Rank 9 (after 12/26, Sunday, winter break: Seaside Park in the snow, then her guesthouse room). After the 12/21 reveal:
+    // Minji has gone back through the whole year's footage and found the glove in 312 frames; Jaesang comes to the guesthouse
+    // for the tape (rank 7's card) or, if she kept it, for any frame of his daughter from this year. Reads eqx-minji-tape-
+    // jaesang / -mitsuru / -kept, xmas-minji (the eleven minutes of black), route (ifRoute romance / friend), asks.minji,
+    // dead.shinjiro, dead.aigis. Sets eqx-minji-reel-clean (Solar helps her cut a reel with no edges in it) or
+    // eqx-minji-reel-edges (she keeps the edges in: the true record). Cosmetic. Romance: a night in her room, cut away.
+    { after: '12/26', title: '9: the edges', place: 'Port Island · Seaside Park', time: 'Daytime', music: 'tender', scene: [
+      { bg: 'port-island-seaside-park' },
+      { n: "It had snowed on Christmas Eve and then not stopped being cold enough for the snow to leave, and two days later the slope down to the sea wall at Seaside Park was still white under the pines, crusted, printed all over with the tracks of crows and one dog and a child who had walked in circles, and the sea beyond the wall was the flat gray of a screen that had been switched off." },
+      { n: "Minji wasn't on the wall. She was on the bench under the pines with her laptop open on her knees, a thick blue one with a sticker of a cartoon cat on the lid, and her camera beside her on the bench, and a carrier bag of memory cards, actual dozens of them, in little plastic cases, each labelled in her tiny handwriting with a date." },
+      { s: 'minji', f: 'neutral', t: "Hi. Don't sit there, that's April. Sit there. That's September. September's done." },
+      { ifFlag: 'xmas-minji', then: [
+        { n: "She looked up at Solar and something went across her face, quick, the memory of a river path in the snow and a heater ticking and eleven minutes of black, and she looked down again at the laptop very fast, and her ears went red under her hat." },
+        { s: 'minji', f: 'flustered', t: "...Hi. Again. Still hi. I'm working. Don't look at me like that while I'm working, I'll lose my place." }
+      ] },
+      { n: "On the screen, a frame. Frozen. The Oka boarding house's front room in June, the long table laid, the light through the shoji soft and yellow, and the household at supper: Hanni turning to say something, Junpei with his mouth full, Chaewon laughing. Ordinary. Lovely. Solar had been there." },
+      { s: 'minji', f: 'neutral', t: "Look at the edge. Right side. Down by the door." },
+      { n: "At the right edge of the frame, where the shoji met the passage, cut by the edge of the picture so only half of it was in: a hand. Gloved. Resting on the doorframe. Pale cotton, the cuff dusted white." },
+      { s: 'minji', f: 'serious', t: "Three hundred and twelve. Since the twenty-second. I've been through every card. Every frame from April. Three hundred and twelve frames with her in the edge." },
+      { s: 'minji', f: 'serious', t: "Never in the middle. Not once. Always the edge. A glove on a door. A back going round a corner. An apron string. Once just her shadow on a wall with no shadow of the person she was standing next to. Like she knew exactly where the frame stopped. Like she was standing just outside it, all year, looking in." },
+      { ifFlag: 'eqx-minji-tape-jaesang', then: [
+        { s: 'minji', f: 'neutral', t: "Your dad had the card from October. The fourteen cuts. He watched it every night, Jaehyun says. In the fathers' room. With the sound off. Jaehyun says he went white at the mirror one and then he watched it again." },
+        { s: 'minji', f: 'sad', t: "He brought it back on the twenty-second. To the guesthouse. He put it in my hand and said *thank you* in his board-meeting voice and then he said *I should have watched it with her. With Solji. I should have shown her*. And then he went." }
+      ] },
+      { ifFlag: 'eqx-minji-tape-mitsuru', then: [
+        { s: 'minji', f: 'neutral', t: "Mitsuru had the card from October. She gave it back on the twenty-second. She'd had it copied and filed and cross-referenced. She said *you were right, Kim, and I'm sorry I needed it in triplicate*. She said it like an apology from a whole company." }
+      ] },
+      { ifFlag: 'eqx-minji-tape-kept', then: [
+        { s: 'minji', f: 'neutral', t: "I kept the card from October. You know I did. In the drawer with the lens cloths. I didn't show anybody. I watched it once more on the twenty-second, after the tin, and threw up in the guesthouse sink, and Jaehyun held my hair. He's very good at holding hair. He's had practice." }
+      ] },
+      { s: 'minji', f: 'neutral', t: "Your dad's coming. This afternoon. The Runners one. He asked if he could see the tapes. Not the glove. Not the edges. You." },
+      { s: 'minji', f: 'sad', t: "He said he hasn't got a single picture of you from this year. He said *I've seen her every day and I haven't got one picture*. He said it like it was a crime he'd committed." },
+      { choose: [
+        { t: "Then show him. All of them.", notes: 3, then: [
+          { s: 'minji', f: 'neutral', t: "I'm going to. I want to. I just. I have to get the edges out first. I can't show a man his daughter with that standing in the door." }
+        ] },
+        { t: "Show him the ones where I'm laughing.", notes: 3, then: [
+          { s: 'minji', f: 'surprised', t: "...You laugh a lot. In the frames. Did you know that? I didn't know until I went through them. You laugh more here than you did in Syracuse. I've got proof." },
+          { s: 'minji', f: 'sad', t: "That's going to be hard for him. I think. Seeing you laugh more somewhere he wasn't." }
+        ] }
+      ] },
+      { place: 'Kirijo Guesthouse · Minji’s Room', time: 'Evening', bg: 'eqx-guesthouse-minji-room', music: 'tender', soft: true },
+      { n: "Her room at the guesthouse was a cutting room now. The desk under the window had two laptops on it and a stack of cards and a roll of white tape, and on the wall above the bed she'd pinned up printouts, frame grabs, fifty or sixty of them in rows, the whole year in stills; and on every one, at an edge, she'd put a small red dot in marker. A glove. A back. An apron string." },
+      { n: "Jaesang came at five. He knocked three times, the way Jaehyun knocked, because Jaehyun had brought him and was standing behind him in the corridor, and he came in in his good coat and stood in the middle of the small room with his hands at his sides and looked at the wall of frames, at sixty pictures of his daughter in a year he hadn't been in for half of." },
+      { n: "He didn't say anything for a long time." },
+      { s: 'jaesang-runners', f: 'neutral', t: "...The dots." },
+      { s: 'minji', f: 'neutral', t: "That's her. Every dot. I'm taking them out. I'm cutting a reel with none of her in it. It's taking forever. She's in everything. She was in everything, Mr. Lee." },
+      { n: "Jaesang looked at the wall. At a frame from August: Solar on the boarding house's veranda with a slice of watermelon, mid-laugh, her head back. And at the edge, at the bottom right, a red dot on a pale hand holding out a plate." },
+      { s: 'jaesang-runners', f: 'neutral', t: "She was handing her food. In that one. She's feeding her." },
+      { s: 'jaesang-runners', f: 'sad', t: "...I'd like that one. With the dot. If I may. I'd like to know what was standing next to her when she laughed like that. I don't want it cut. I've had enough of my life cut to look right." },
+      { n: "Minji looked at Solar. Over his shoulder, quick, the way she looked at her across a room when she needed someone else to have heard a thing." },
+      { choose: [
+        { t: "(To Minji.) Cut the reel. Clean. Every edge. Give him a year with nobody in the door.", notes: 3, flag: 'eqx-minji-reel-clean', then: [
+          { n: "Minji nodded, once. She sat down at the desk and pulled the laptop toward her and started, and Solar sat on the floor beside her chair and read the card numbers out, and Jaesang sat on the end of the bed in his coat and watched them work, and didn't leave, and at some point Jaehyun brought three cups of tea and a fourth for his father, and stood in the door with his own and didn't come in." },
+          { n: "It took till eleven. Forty-one minutes of a year, when it was done, with no edges in it. Solar on the bench by the sea. Solar on the stairs. Solar asleep on the guesthouse couch with her mouth open, which she would never forgive. Solar laughing, and laughing, and laughing." },
+          { n: "Jaesang watched it on the laptop on his knees on the end of the bed, all forty-one minutes, without moving. When it finished he closed the lid very gently, the way you'd close a door on a sleeping child, and sat with his hands flat on it." },
+          { s: 'jaesang-runners', f: 'sad', t: "...Thank you, Minji. Thank you. I'll have it put on a disc. I'll give a copy to her mother. She'll want to see the laughing. She'll want to see it more than anything." }
+        ] },
+        { t: "(To Minji.) Give him the edges too. It's what happened.", notes: 3, flag: 'eqx-minji-reel-edges', then: [
+          { n: "Minji looked at her a long time. Then she pulled the August frame off the wall, pin and all, with the red dot on the hand at the bottom, and gave it to him, and he held it in both hands under the lamp." },
+          { s: 'minji', f: 'neutral', t: "...I'll do two. One clean, for her mom. For your wife. And one with everything in. For you. The true one. If you want it." },
+          { s: 'jaesang-runners', f: 'neutral', t: "The true one. Yes." },
+          { n: "It took till one in the morning, the two reels. Jaesang stayed for all of it. At midnight he took his coat off. At half past he asked Minji, very formally, what a jump cut was, and she told him, and he nodded as if she'd explained a clause in a contract that he'd always suspected was there." }
+        ] },
+        { t: "(Say nothing. It's hers to cut.)", notes: 2, then: [
+          { n: "She didn't say anything. Minji looked at her, and then at Jaesang, and then at the wall, and Solar watched her decide, the way she decided a cut: fast, then slow, then fast." },
+          { s: 'minji', f: 'neutral', t: "...Both. I'll do both. You get the clean one for your wife and the true one for you, Mr. Lee. I'm the editor. Editors don't ask. We just make it so it's right." }
+        ] }
+      ] },
+      { n: "When he left he stopped at the door and looked back at the wall of frames, at sixty Solars, at sixty red dots, and then at his daughter, sitting on the floor by the desk with her knees up." },
+      { s: 'jaesang-runners', f: 'neutral', t: "...You look happy. In them. I hadn't— I'd like you to know I saw it." },
+      { n: "Then he went, and Jaehyun went with him, and they heard the two of them going down the guesthouse stairs together, slow, the son's step and the father's, and neither of them saying anything all the way down." },
+      { ifRoute: 'romance', then: [
+        { n: "Minji shut the laptop. She turned the desk lamp off, so the only light was the streetlamp through the snow on the window, and sat on the floor beside Solar with her back against the bed and her shoulder against Solar's, and was quiet for a long time." },
+        { s: 'minji', f: 'neutral', t: "I'm not going to film tonight. I've seen enough of us tonight. Sixty of you. I want the one that's actually here." },
+        { n: "She turned her head and kissed Solar's jaw, then her mouth, slowly, like somebody checking a frame for focus, and then not slowly; and Solar's hands were in her hair, and the wall of frames watched them from over the bed, sixty girls with sixty red dots, and Minji reached up without looking and pulled the nearest one down off its pin and turned it face down on the floor, and then the next, and then gave up and pulled the blanket off the bed over both of them instead." },
+        { n: "Later, much later, with the heater ticking and the snow on the window and their clothes in a heap on the cards labelled *September*, Minji lay with her ear on Solar's chest and said, *don't move, I'm counting your heart*, and Solar said *are you filming*, and Minji said *no*, and then, *I'm memorizing. It's different. It's worse. It doesn't have a backup.*" }
+      ], else: [
+        { n: "Minji shut the laptop and sat on the floor beside Solar with her back against the bed, and took Hyein's gray scarf off and wound it round both their necks at once, which didn't really work, and they sat there choking slightly in it and laughing." },
+        { s: 'minji', f: 'neutral', t: "Best friend with a camera. Item five. You know what's the best part of item five? I'm allowed to sit on the floor with you at midnight and not have to wonder if it means anything. It just means midnight." },
+        { s: 'minji', f: 'sad', t: "...I still wonder. A bit. I said I'd be sad on my own time. This is a bit of my own time. I'm sharing it. You're allowed to be here for it." }
+      ] },
+      { n: "At one she got up and took the last frame off the wall, the one in the top corner, from April, the first night: the guesthouse lobby on the eighth, Solar in the doorway in a borrowed coat two sizes too big, looking straight at the lens with her face wide open. No dot. Minji had checked it eleven times. There was nothing at its edges at all." },
+      { s: 'minji', f: 'neutral', t: "This is the only one. The only frame all year with nothing in the edge. The first one. Before she knew where the frame was." },
+      { s: 'minji', f: 'neutral', t: "I'm going to keep that one. Just that one. Not on a card. On paper. In my wallet. So there's one picture of you I don't have to check." }
+    ] },
+    // Rank 10, MAX (after 1/27, Thursday: after The Kept; Seaside Park at the end of January, the guesthouse roof at dusk).
+    // Minji's "keep filming" answered: she stops counting frames. Branches on eqx-kept-minji (+ eqx-reached-minji: "there you
+    // are" / else her fingers set in the frame for four days), dead.mark, the LE SSERAFIM dead (Chaewon is in her cast),
+    // dead.cherry, route (romance / friend), asks.minji, xmas-minji. Her stay or go isn't decided here (the endings follow the
+    // Christmas partner): "I'll decide at the door". Sets eqx-minji-last-count (the count she stops at) and one of
+    // eqx-minji-cam-solar (Solar keeps the camera for a day) / eqx-minji-cam-hers. Cosmetic.
+    { after: '1/27', title: '10: there you are', place: 'Port Island · Seaside Park', time: 'After School', music: 'tender', scene: [
+      { bg: 'port-island-seaside-park' },
+      { n: "The last week of January had a wind in it that came straight off the bay and through every coat in Iwatodai as if coats were a rumor. The sea wall at Seaside Park was empty but for gulls standing into it with their eyes shut, and the pines on the slope roared, and the sea was white at the tops of the waves all the way out to the bridge." },
+      { n: "Minji was on the wall anyway. Of course she was. In the gray scarf, wound to the eyes, with the camera in both hands in her lap." },
+      { ifFlag: 'eqx-kept-minji', then: [
+        { ifFlag: 'eqx-reached-minji', then: [
+          { n: "She'd come out of the ward on the twenty-fourth. Roots out of the joints of her fingers, the doctors had said, every one, a thread at a time, over three days; and the knuckles were still swollen, and pink, and she held the camera now with her fingers a little straight, a little careful, like somebody holding a cup that was too full." },
+          { s: 'minji', f: 'neutral', t: "Hi. Don't look at my hands. Everybody looks at my hands. Hyein made me fingerless gloves. She's making everybody fingerless gloves. She says it's because of me. I think she just likes knitting the thumb bit." },
+          { s: 'minji', f: 'neutral', t: "...You found me. In the row. I keep thinking about it. I was framing the dark. I couldn't find you in the frame. And then you pulled my hands down and there you were. Not in it. In front of it." },
+          { s: 'minji', f: 'sad', t: "*There you are.* That's what I said. I don't remember saying it. Jungwon told me. He heard it on the comms. He said I said it like I'd been looking for an hour." }
+        ], else: [
+          { n: "She'd come out of the ward on the twenty-fifth. Four days to straighten her fingers; the roots had set them in the shape of a frame, thumbs and forefingers squared, and the ward had done it one joint at a time with warm water and splints and a nurse who hummed. The knuckles were still swollen. She held the camera now as if it were very hot, or very full, with her fingers not quite closing." },
+          { s: 'minji', f: 'neutral', t: "Hi. Don't look at my hands. Hyein made me fingerless gloves. Everybody's got fingerless gloves now. We look like a gang." },
+          { s: 'minji', f: 'sad', t: "I was framing. In the row. All night. That's what the roots did. They didn't make me do anything new. They just held me doing the thing I always do, forever, with nothing in it." },
+          { s: 'minji', f: 'sad', t: "I couldn't hold it for four days. The camera. Something happened every day for four days and nobody got it. Hanni said a terrible joke on Tuesday. Haechan fell down the guesthouse stairs. Nobody got it." },
+          { s: 'minji', f: 'neutral', t: "...And it was fine. I was so scared, Sol. For a year. And it happened, and nobody got it, and it was fine. Hanni told me the joke again. It was worse the second time. I laughed anyway." }
+        ] }
+      ], else: [
+        { n: "She'd been on the rope on the twentieth with the rest of them. Down in the field in the red, in the rows, with her camera on its strap round her neck and never once lifted, pulling people out of the sorghum with both hands while Fuuka cried in their ears. She'd pulled Hyein's arm. She'd pulled Jihoon's collar. She hadn't filmed any of it." },
+        { s: 'minji', f: 'neutral', t: "Hi. Sit close. I didn't film the twentieth. Did you notice? Not one frame. I had it round my neck all night and I never lifted it." },
+        { s: 'minji', f: 'sad', t: "Somebody should have a record. I know. I know. I just couldn't point it at that. At the rows. At the faces. Nobody should have that on a card." }
+      ] },
+      { ifFlag: 'dead.mark', then: [
+        { n: "She didn't say his name. She didn't need to. Two days after the field she'd gone through every card for a frame of Mark, any frame, and found nine; and in all nine of them he was at a piano with his back to the lens. She'd given the best one to Haechan. Haechan had looked at it for a long time and said, in English, *figures*, and kept it." }
+      ] },
+      { ifCount: { of: ['dead.chaewon', 'dead.sakura', 'dead.kazuha', 'dead.eunchae', 'dead.cherry'], min: 1 }, then: [
+        { n: "She'd made prints for the girls' stones. Yunjin had asked her to. Small ones, laminated, for the temple; each girl looking at the lens, laughing or not. Minji had done them in one night at the guesthouse with the door locked and had come out in the morning with her eyes like holes and said *done* and not one other word till dinner." }
+      ] },
+      { s: 'minji', f: 'neutral', t: "Okay. So. I want to tell you a number. Then I'm never saying it again." },
+      { n: "She turned the camera over in her careful hands and opened the little door on the side where the card went, and took the card out. Then she held it up between her finger and thumb, a little square of plastic, in the wind." },
+      { s: 'minji', f: 'neutral', t: "Since April. On this year. Not counting the edges. Not counting the twentieth, there aren't any. Just you." },
+      { s: 'minji', f: 'neutral', t: "Thirty-one thousand and six frames." },
+      { s: 'minji', f: 'serious', t: "That's the number. That's the last time I count. I'm stopping. Not the camera. I love the camera. I'm going to film till I die. I'm stopping *counting*. The fourteen thousand from Syracuse and the thirty-one thousand from here. I'm not adding them up. I'm not looking for the last one." },
+      { ifChoice: { 'asks.minji': 'yes' }, then: [
+        { s: 'minji', f: 'sad', t: "The one-second file. The one I made every day since June because you said yes, keep filming, hold on. It's two hundred and twenty-six seconds long. I watched it on the ward with my fingers in splints. Every second of you turning your head. It went by so fast it was one movement." },
+        { s: 'minji', f: 'sad', t: "...I'm not deleting it. I'm just not making the next one. Tomorrow there's no second. That's the bravest thing I've ever done and it's nothing. It's not doing something." }
+      ], else: [ { ifChoice: { 'asks.minji': 'no' }, then: [
+        { s: 'minji', f: 'neutral', t: "You said no in June. You said I couldn't keep you. You were right. I filled the black notebook and started a new one and the new one's got everybody in it. Jaehyun. Hanni. Your three dads. Taejoon looking at a vending machine like it insulted him." }
+      ], else: [
+        { s: 'minji', f: 'neutral', t: "You said it was mine to decide, in June. Keep or don't. I've been deciding every day. Ninety-one seconds kept. A hundred and something days I didn't. I've stopped knowing which pile I'm prouder of. I think that means I'm done deciding." }
+      ] }] },
+      { n: "She held the card out. Over the wall. Over the gray water slapping at the stones below, the wind trying to take it out of her fingers." },
+      { s: 'minji', f: 'neutral', t: "This is the last card from this year. I'm not throwing it. I'm not that dramatic. I'm just showing you that I could." },
+      { choose: [
+        { t: "(Close her careful hand round it. Put it in her pocket for her.)", notes: 3, flag: 'eqx-minji-last-count', then: [
+          { n: "She took Minji's hand, carefully, the swollen knuckles, and closed the fingers round the card one at a time, gently, the way you'd fold a hand round something you were giving someone, and put the hand and the card together into the pocket of Minji's coat, and left her own hand in there with it." },
+          { s: 'minji', f: 'flustered', t: "...That's cheating. That's a Sol thing. You're keeping it for me without keeping it." },
+          { s: 'solar', f: 'neutral', t: "It's in your pocket." },
+          { s: 'minji', f: 'neutral', t: "...Yeah. Okay. It's in my pocket. That's where it lives now. Not on a wall. In a pocket. With your hand in it, apparently." }
+        ] },
+        { t: "You could. You won't. Neither of us needs to see you do it.", notes: 3, flag: 'eqx-minji-last-count', then: [
+          { s: 'minji', f: 'neutral', t: "...No. I won't. I just wanted to hold it over the water once. To see what it felt like. To know I wouldn't." },
+          { n: "She put it back in the camera, and shut the little door with a click, and the camera went back into her lap, and she put both her hands on top of it, careful, flat, the way she'd put her hand on Solar's chest in a cold room in December to count her heart." }
+        ] }
+      ] },
+      { s: 'minji', f: 'neutral', t: "And now I want you to have it. The camera. For a day. Tomorrow. You film. Anything. I won't look at it till you give it back. I won't even ask what's on it." },
+      { s: 'minji', f: 'serious', t: "I've been behind it so long I don't know what it's like to be the person who doesn't know what's on the card. I want to know. I want to be on the other side of not knowing. With you holding it." },
+      { choose: [
+        { t: "(Take it. For one day.)", notes: 3, flag: 'eqx-minji-cam-solar', then: [
+          { n: "She took it. Strap first. Minji unwound it from her own wrist, slowly, with her careful fingers, and wound it round Solar's, twice, and then didn't hold the back of Solar's coat this time. She put her hands in her own pockets and looked at the sea." },
+          { s: 'minji', f: 'neutral', t: "...It's so light. When you're not holding it. I didn't know my wrist was this light." }
+        ] },
+        { t: "Keep it. It's yours. Film me tomorrow, and don't count.", notes: 3, flag: 'eqx-minji-cam-hers', then: [
+          { s: 'minji', f: 'surprised', t: "...Film you and not count." },
+          { s: 'solar', f: 'neutral', t: "Just film. Like it's a Tuesday. Like there's always going to be another Tuesday." },
+          { n: "Minji looked at her for a long time. Then she laughed, a real one, in the wind, and the gulls on the wall opened their eyes at it and shut them again." },
+          { s: 'minji', f: 'happy', t: "That's the hardest thing anybody's ever asked me to do. I'm going to be so bad at it. Okay. Tomorrow. Whatever day it is. I'm calling it Tuesday." }
+        ] }
+      ] },
+
+      { place: 'Kirijo Guesthouse · Roof', time: 'Evening', bg: 'eqx-guesthouse-roof-winter', music: 'tender', soft: true },
+      { n: "They went up to the guesthouse roof at dusk because Minji said she wanted to see the bridge lamps come on without a frame round them. The wind had dropped the way it sometimes did at sunset, as if the day had run out of breath. The bay was dark violet. The bridge stood up black against what was left of the light, and the lamps came on along it one at a time as the timer found them, the way they had in November, and they stopped where the bridge stopped." },
+      { s: 'minji', f: 'neutral', t: "They used to grow. In the autumn. Danielle filmed it. Every night one more lamp than there was bridge for. Sixty-one. Sixty-four. Seventy." },
+      { s: 'minji', f: 'neutral', t: "Since the twentieth they don't. There's sixty. There's just sixty. They just come on. I don't know what that means. I'm not going to find out. I'm just going to watch them come on." },
+      { n: "They watched them come on. Sixty. Neither of them counted out loud." },
+      { s: 'minji', f: 'neutral', t: "In March there's going to be a door. Elizabeth says. A door with snow on the other side, for us. For the Runners people. A radiator door, Hanni calls it." },
+      { s: 'minji', f: 'serious', t: "I'm not going to tell you if I'm going through it. Not because it's a secret. Because I don't know. I'm going to stand in front of it with the camera off and see where my feet go. I've never once in my life not known where I was going to be standing." },
+      { ifRoute: 'romance', then: [
+        { s: 'minji', f: 'neutral', t: "I know where I'd like to be standing. I'm not stupid. It's wherever you are, in whatever frame, in whatever world, with the cap off." },
+        { s: 'minji', f: 'sad', t: "But I'm not going to ask you which world. That was always the deal. I'm in the picture. I don't get to choose the location. That's the director's call. You're the director. God help us all." },
+        { n: "She turned round on the low wall to face Solar, with the bridge lamps behind her and the dark coming up the bay, and took Solar's face in both of her careful, swollen hands, the knuckles pink in the cold, and looked at her. Just looked. Without anything between them. For a long time." },
+        { s: 'minji', f: 'neutral', t: "...There you are." },
+        { n: "Then she kissed her, slowly, a long take, no cut; and somewhere down in the guesthouse a door opened and closed, three soft knocks on somebody else's door, Jaehyun, going round with tea, a man counting to two; and Minji laughed against Solar's mouth and didn't stop kissing her, and the lamps stayed on." },
+        { n: "Later, in her room, under the empty wall where sixty frames had been and weren't any more, she fell asleep first, for the first time since April, before Solar, with her careful hand open on Solar's stomach; and Solar lay awake in the streetlight and watched her sleep, and didn't film it, and didn't count, and knew she'd keep it anyway." }
+      ], else: [
+        { s: 'minji', f: 'neutral', t: "But wherever I'm standing, you're on the card. Every card. Thirty-one thousand and six, plus Syracuse. My best friend. That was always the shot. Item five." },
+        { n: "She put her arm through Solar's and leaned her head on her shoulder, the way she had at dawn on this roof in November, and they sat on the low wall with the lamps on and the dark coming up the bay, and Minji said, after a while, without lifting her head, *I'm still a bit sad. On my own time. I'm getting less sad. You should know that too. Two items*; and Solar said *noted*, and Minji laughed into her coat." }
+      ] },
+      { n: "At midnight her phone went on the desk." },
+      { phone: [
+        { from: 'minji', t: "lamps are still on" },
+        { from: 'minji', t: "i didnt film them" },
+        { from: 'minji', t: "there you are" }
+      ], contact: 'Minji Kim' }
+    ] }
+  ],
+  // After MAX: these play from rank 10 until February's ranks 11-15 are written and due (core.js maxRank 15), then rotate.
+  afterMax: [
+    { place: 'Port Island · Seaside Park', time: 'After School', scene: [
+      { bg: 'port-island-seaside-park', music: 'tender' },
+      { n: "Minji was filming the sea. Not anything on it. Just the sea, the gray of it going green where the sun got in, for no reason at all, for a whole minute, with the camera on the wall and her chin on her folded arms beside it, watching it watch." },
+      { s: 'minji', f: 'neutral', t: "It's a Tuesday shot. I'm practicing. I don't know what I'll do with it. Nothing, probably. It's not for anything." },
+      { choose: [
+        { t: "(Sit beside her. Watch the sea too.)", notes: 3, then: [
+          { n: "She sat beside her on the cold wall and watched the sea, and after a while Minji reached out without looking and pressed stop, and didn't play it back, and they kept watching it anyway, unrecorded, which was, Minji said later, the most expensive thing she'd ever done." }
+        ] },
+        { t: "(Walk into the frame. Stand in front of the sea.)", notes: 2, then: [
+          { n: "She climbed up on the wall and walked into the frame and stood there with her back to the sea and her hands in her pockets, and Minji lifted her head off her arms and looked at the little screen and then at her and then at the screen, and laughed, and didn't stop the camera." },
+          { s: 'minji', f: 'happy', t: "You ruined my Tuesday shot. It's so much better. Stay there. No. Don't stay. Do whatever you want. Ugh. Stay." }
+        ] }
+      ] }
+    ] },
+    { place: 'Iwatodai Dorm · Dining Room', time: 'Evening', scene: [
+      { bg: 'iwatodaidorm-diningroom-night', music: 'dorm' },
+      { n: "Minji had brought the camera to dinner at the dorm. Everybody saw it and everybody got very slightly better posture, the way people do; Mr. Kim smoothed his hair, and Hanni did a pose with her chopsticks, and Taejoon put his hand over his face." },
+      { s: 'minji', f: 'neutral', t: "One shot. Wide. Everybody. No cuts. Then it goes away. You can eat. I'm not going to make anybody do anything twice." },
+      { n: "She put it on the sideboard and pressed record and came and sat down at the table, in the frame, between Solar and Jaehyun, and picked up her bowl, and ate. It ran for the whole dinner. Nobody looked at it after the first minute. Somebody spilled. Somebody told a story about a ramen cup that only Mr. Kim understood. Ken asked for more rice twice. The fathers argued gently about whose turn it was." },
+      { n: "When it was over she took the camera off the sideboard and put the cap on without playing it back, and put it in her bag, and Jaesang, at the far end of the table, watched her do it, and nodded to her once, slowly, across all of them, like a man signing off on something he'd read the whole of." }
     ] }
   ]
 });

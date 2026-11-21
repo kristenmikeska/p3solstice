@@ -12,7 +12,7 @@
   // The year's dead, in the order they died. `lead` opens the roll; the last line is the same on every ending.
   const roll = lead => [
     { n: lead },
-    { n: "Mr. Hata, in the bed by the window. Mr. Tanabe, at his little table. Nozomi, at the long one. Three men on a bridge, whose names Mitsuru said out loud in December so that somebody had: Sakai, Morioka, Kubota. Mr. Edogawa, in the persimmon tree." },
+    { n: "Mr. Hata, in the bed by the window. Mr. Tanabe, at his little table. Nozomi, at the long one. Three men on a bridge, whose names Mitsuru said out loud in December so that somebody had: Ishida, Kubo, Sakai. Mr. Edogawa, in the persimmon tree." },
     { ifFlag: 'dead.shinjiro', then: [{ n: "Shinjiro, on the steps, in October, with his coat open, asking whether she'd eaten." }] },
     { ifFlag: 'dead.aigis', then: [{ n: "Aigis, in the water, in November, with her hand still closed on someone else's coat." }] },
     { n: "Theodore, on the velvet, who held a door." },

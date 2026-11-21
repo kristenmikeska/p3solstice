@@ -43,7 +43,8 @@
        3/1 betting book). His ask of Solar ("promise me the couch in March"): eqx-junpei-promise (tally cakes +1, an
        advance tick) / eqx-junpei-promise-mine (tally choose +1). ifEvent eqx-1221: he walks round the river street. He
        leaves the reel vol. 2 on her desk ("hold this for me till March").
-   Speakers: ken (rank 8). */
+   Speakers: ken (rank 8).
+   Ranks 9–10 written (Nov 20, round 5; ranks 1–10 now written): 9 'the fetch' (after 1/8), 10 'the house plays a hand' (MAX, after 2/5, before 2/18) and two afterMax. Details in the comments above each. [INVENTED]: since 12/22, on the eqx-iori-supper path, Mr. Iori walks to the empty boarding house at six and sits at the floured long table smiling at a rice cake nobody set, by an oil lamp nobody owns; Junpei fetches him nightly and fitted a second bolt; the Iori flat over a shuttered noodle shop by the station and its blue room (painted in January, 478 days sober); reel volume three (green); the father's glove strap "He'll want it back"; Junpei's "up or down" house survey; Taejoon smiles at a ballgame tape. Sets eqx-junpei-fetch / -blue, eqx-junpei-catch / -ball-his. CG comment: eqx-house-plays; BG comment: eqx-iori-flat-blue-room. */
 (window.FEMC_GAME_LINKS ||= []).push({
   id: 'junpei', name: 'Junpei Iori', short: 'Junpei', arcana: 'Magician', numeral: 'I', from: 'Persona 3', kind: 'sees',
   romance: null, starts: '4/8', lodging: 'dorm',
@@ -1093,6 +1094,318 @@
       { n: "In the morning, on her desk, when she came back from brushing her teeth, there was a blue notebook with soft corners. HIGHLIGHT REEL. VOL. 2. On top of it, a strip of white tape, which he must have stolen from Akihiko's roll, and on the tape, in his big careless capitals:" },
       { n: "*HOLD THIS FOR ME TILL MARCH. NOT AN ASK. A SCHEDULING NOTE. I KEEP LOSING STUFF.*" },
       { n: "She held it. She sat on the end of her bed in her pajamas with the blue cover against her chest, the way she'd held volume one on a cold roof in another year, and listened to him downstairs at the table at seven sharp with his pen, tick, tick, tick, tick, all the way down, every name, and the long pause in the middle where the empty ones were; and then, very softly, the last one." }
+    ] },
+    // Rank 9 (after 1/8, Saturday; winter): the lounge, then the river street at six (oka path: the empty boarding house,
+    // Mr. Iori at the floured long table every evening since 12/22; fetching him home) or the Iori flat (the blue room,
+    // painted). Reads eqx-iori-supper, eqx-junpei-room-go / -his, eqx-junpei-promise / -promise-mine, dead.shinjiro, dead.aigis.
+    // Nothing here changes 1/20: the kept are already decided. Sets eqx-junpei-fetch (Solar goes on the fetch) or
+    // eqx-junpei-blue (she paints the blue room with them). Cosmetic.
+    { after: '1/8', title: '9: the fetch', place: 'Iwatodai Dorm · Lounge', time: 'Evening', music: 'dorm', scene: [
+      { bg: 'iwatodaidorm-livingroom-night-winter' },
+      { n: "January came in hard and bright and nobody trusted it. The sky over the river was a clean cold blue all week, the kind of sky you saw on calendars, and the frost on the dorm's front step didn't melt till noon, and every afternoon at five the light went from gold to nothing in about the time it took to put the kettle on, and the household drew the curtains early, all of them, without anybody saying they should." },
+      { n: "Junpei was joking again. That was the first thing anybody would have told you about January. He'd gone three days without one after the tin, three whole days of eating what was put in front of him and going up to his room, and then on the fourth day he'd come down to breakfast and said something terrible about Akihiko's hair, and the whole table had laughed much harder than the joke deserved, the way you'd laugh at a man who'd come back from a long way off and was still standing in the door with his bag." },
+      { n: "He was on the couch. Lengthwise. The Giants weren't on; there was no baseball in January, he said, it was the cruellest month, and so he was watching a cooking program with the sound down and doing the grid on his knee and keeping one eye on the clock over the kitchen door, which said a quarter to six." },
+      { s: 'junpei', f: 'neutral', t: "Sol. Good. You're here. You're on the bench. Don't get comfortable, though. Bench is mobile tonight." },
+      { ifFlag: 'eqx-iori-supper', then: [
+        { s: 'junpei', f: 'neutral', t: "I gotta go get my dad. It's six. I go get him at six." },
+        { n: "He said it the way you'd say you had to go and get milk. He got up and put his jacket on and checked the pocket for the frog notebook, and the other pocket for something else, and stood in the lounge doorway with his hand on the frame, not going yet." },
+        { s: 'junpei', f: 'serious', t: "You can come. I'm not asking. I'm saying the bench is mobile. You can stay right here and it's still a bench." },
+        { choose: [
+          { t: "(Get your coat.)", notes: 3, flag: 'eqx-junpei-fetch', then: [
+            { n: "She got her coat. He watched her do it and didn't say anything, and didn't make a joke, and held the front door for her, and Koromaru lifted his head off his paws as they went past and watched them go all the way down the step and along the street, the way he watched anybody go anywhere now." }
+          ] },
+          { t: "Where is he?", notes: 2, then: [
+            { s: 'junpei', f: 'sad', t: "Where do you think. Come on. I'll show you. It's easier to show you. I've been not telling anybody for two weeks and it's making my teeth hurt." },
+            { n: "She got her coat." }
+          ] }
+        ] },
+        { place: 'Iwatodai · River Street', time: 'Evening', bg: 'eqx-dorm-street-night', music: 'eerie', soft: true },
+        { n: "They went down the hill in the dark with their hands in their pockets. He didn't take the long way round. He took the short way, straight down the river street, past the post office, past the place where Koromaru sat down now and wouldn't go on, and the street got quieter as they went, the windows fewer, the streetlamps further apart, until they were walking down the middle of it because nobody else was." },
+        { s: 'junpei', f: 'neutral', t: "Every night since the twenty-second. Six o'clock. He puts his good coat on. He shaves. He combs his hair with water like he's going to a wedding. And he walks down here." },
+        { s: 'junpei', f: 'neutral', t: "He doesn't know he does it. I asked him. I asked him on the second night, I said Dad, where'd you go, and he said nowhere, he said he went for a walk. He wasn't lying. He doesn't lie anymore. He just doesn't know." },
+        { place: 'The Oka Boarding House · Gate', time: 'Evening', bg: 'eqx-oka-gate-night-winter', soft: true },
+        { n: "The gate was open. It was always open now. Somebody kept leaving it off the catch, Junpei said, and he'd stopped closing it, because closing it didn't do anything except make the latch sound in the dark behind you, and he didn't like the latch sound." },
+        { n: "The house was dark. All of it. No lamp in the front room, none upstairs, the shoji gray and blank. Only at the back, through the passage, down at the end where the long table was, there was a light. Not electric. Something lower and yellower. A candle, or a lamp somebody had found." },
+        { n: "They went in in their shoes. Junpei didn't even look at the slippers on the step any more. The forty pairs, all still turned to face the door." },
+        { place: 'The Oka Boarding House · The Long Table', time: 'Evening', bg: 'eqx-oka-dining-room', soft: true },
+        { n: "He was at the table." },
+        { n: "Halfway down the long side, in his good coat, a gray wool one with the collar turned up, sitting very straight with his hands folded on the table in front of him the way you'd fold them in church. Shaved. His hair combed flat with water. The flour lay over everything still, the bowls and the cups and the folded napkins, the way it had lain since the day they'd opened the tin, and it lay on him too, a little, on the shoulders of the coat, on the backs of his folded hands, as if he'd been sitting there while it settled." },
+        { n: "He was smiling. A small pleased patient smile, at the empty place across the table from him. The smile of a man waiting for the food to come out, in a house where the food always came out." },
+        { n: "There was an oil lamp beside him. Lit. Nobody in the house had an oil lamp. Nobody knew where it came from. Junpei said it was lit every night when he got there and he blew it out every night when they left, and it was lit again the next night, and he'd stopped asking." },
+        { s: 'junpei', f: 'neutral', t: "Hey, Dad. It's me. It's six-twenty. Time to go home." },
+        { n: "Mr. Iori turned his head. Slowly. He looked at his son in the doorway and his face did nothing for a moment, the smile staying exactly where it was, as if it had been left there and nobody had come back for it. Then he blinked, and it was him." },
+        { s: 'mriori', t: "...Junpei. What are you doing here? I was just... I came for a walk." },
+        { s: 'junpei', f: 'neutral', t: "Yeah. I know. Long walk. Come on. You're getting flour on your good coat." },
+        { n: "He went down the long table and stood behind his father's chair and brushed the flour off his shoulders, both sides, with the flat of his hand, the way you'd brush snow off somebody who'd come in from outside, and his father let him, and looked up at him over his shoulder with an expression Solar couldn't read, puzzled and fond and somewhere very far back, frightened." },
+        { n: "In front of the empty place across the table, where Mr. Iori had been smiling, there was a plate. And on the plate, white, round, fresh, dusted with flour so fine it was almost not there, a rice cake." },
+        { n: "Nobody had set it. Solar knew that the way she knew the shape of her own room in the dark. The tin had been empty since the twenty-second; she'd watched Mitsuru take it away in a sealed bag. And there it was, soft, new, on a clean plate, in the place you'd set for somebody you'd been expecting." },
+        { s: 'junpei', f: 'serious', t: "Don't. Don't look at it. I don't look at it. It's there every night. It's never been touched. He never touches it. He just sits and smiles at it like it's a person." },
+        { choose: [
+          { t: "(Pick up the plate. Take it out to the garden. Tip it into the dark.)", notes: 3, then: [
+            { n: "She picked up the plate. It was warm. She didn't think about that. She carried it down the passage and out of the back door into the garden, where the persimmon stood black and bare against a sky full of hard little stars, and the capped well sat in the frost with its sign on it, and she tipped the rice cake off the plate into the dark under the tree and heard it land, soft, on the frozen ground, like something that had been dropped from a height." },
+            { n: "When she came back in, Junpei had his father's coat buttoned to the collar and was holding his elbow. He looked at her and at the empty plate, and nodded once, a thank-you he didn't have time for." }
+          ] },
+          { t: "(Blow out the lamp.)", notes: 2, then: [
+            { n: "She bent and blew out the lamp. The flame went sideways and out, and the dark came down over the long table all at once, and for one second, in the dark, she heard somebody at the far end of the room, at the head of the table where nobody sat, draw a breath as if to say something, and not." },
+            { n: "Then Junpei's phone came on, a square of blue light, and he was standing there with his father's arm through his, and there was nobody at the head of the table, and there never had been." }
+          ] },
+          { t: "Junpei. Let's go. Now.", notes: 2, then: [
+            { s: 'junpei', f: 'neutral', t: "Yeah. Yeah, we're going. Dad. Up. Arm. There you go." }
+          ] }
+        ] },
+        { place: 'Iwatodai · River Street', time: 'Night', bg: 'eqx-dorm-street-night', music: 'tender', soft: true },
+        { n: "They walked him home between them. Up the river street in the dark, Junpei on one side and Solar on the other, the old man's arm through his son's, and he talked the whole way, cheerfully, about nothing: the price of cabbages, the bus timetable, a man at the employment office who wore the same tie every day and was, Mr. Iori said, a philosopher. He didn't mention the table. He didn't mention the lamp. He hummed, once, between the post office and the corner, four notes, and Junpei's arm went tight in his, and he stopped." },
+        { n: "At the door of the flat, under the outside light, Junpei did the thing he did every night. He took the frog notebook out and showed his father the grid, the page with the Ioris on it, both of them, and the ticks, and pointed at today's box, and his father looked at it, and nodded seriously, and took the pen, and ticked his own box himself." },
+        { s: 'mriori', t: "There. Present and correct. Your old man. Go on, go home, you'll catch cold. You and your girlfriend." },
+        { s: 'junpei', f: 'flustered', t: "She's not— Dad. She's my leader. I told you. Fourteen times." },
+        { s: 'mriori', t: "Leader, then. Go on, leader. Take him home." },
+        { n: "The door shut. They heard the chain go on, and the bolt, and then, after a moment, the second bolt, the one Junpei had bought in December and fitted himself, crooked." },
+        { n: "Junpei stood on the step looking at the door for a long time." },
+        { s: 'junpei', f: 'sad', t: "...He'll go again tomorrow. Six. I know he will. I can lock him in, I thought about it, I bought the bolt for that. It's on the inside. He's the one who opens it." },
+        { s: 'junpei', f: 'sad', t: "You can't bolt a guy in from the inside, Sol. That's the thing nobody tells you. It's his door." },
+        { choose: [
+          { t: "Then you go and get him. Every night. And I'll come when I can.", notes: 3, then: [
+            { s: 'junpei', f: 'neutral', t: "...Yeah. Yeah. That's the plan. That was always the plan. I'm a fetch guy. I'm the best fetch guy in Iwatodai. Koromaru's got nothing on me." },
+            { s: 'junpei', f: 'sad', t: "...Thanks. For coming. For seeing it. I needed somebody else to have seen it. So I know it's real and I'm not just a guy walking his dad home from nowhere." }
+          ] },
+          { t: "You can't hold him every night forever, Junpei.", notes: 2, then: [
+            { s: 'junpei', f: 'serious', t: "I know. I know that. You told me in June. I wrote it down." },
+            { s: 'junpei', f: 'sad', t: "I can hold him tonight, though. Tonight's on the grid. Tomorrow's a different box." }
+          ] },
+          { t: "(Take his hand. Walk him home the way you walked his father.)", notes: 3, then: [
+            { n: "She took his hand. He looked at it, and then at her, and then laughed, short, through his nose, and didn't take it back. They walked up the hill like that, the two of them, hand in hand in the cold like two kids coming home from a shrine, and he didn't say a word the whole way, which for Junpei was the same as saying a great deal." }
+          ] }
+        ] }
+      ], else: [
+        { s: 'junpei', f: 'neutral', t: "My dad's painting the blue room. Tonight. He said he'd do it after New Year and he actually did it after New Year, which is, like, the first time in my life a plan's happened on the date it said." },
+        { s: 'junpei', f: 'neutral', t: "He's doing it wrong. I know he's doing it wrong. He's gonna do the ceiling last and drip on everything. You wanna come watch him do it wrong? You can tell him. He'll listen to you. He doesn't listen to me, I'm his kid." },
+        { choose: [
+          { t: "(Get your coat.)", notes: 3, flag: 'eqx-junpei-blue', then: [
+            { n: "She got her coat. He did a small victory thing with his fist that he thought she didn't see." }
+          ] },
+          { t: "Is it blue?", notes: 2, flag: 'eqx-junpei-blue', then: [
+            { s: 'junpei', f: 'happy', t: "It's SO blue. It's a crime how blue it is. It's like being inside a swimming pool. Come on." }
+          ] }
+        ] },
+        { place: 'Iwatodai · The Iori Flat', time: 'Evening', bg: 'eqx-junpei-room-night', music: 'tender', soft: true },
+        // BG: eqx-iori-flat-blue-room — a small spare room in an old Iwatodai apartment at night, newspaper on the floor, half its walls freshly painted a loud swimming-pool blue and half still a tired cream, a ladder, a paint tray, a single bare bulb, a window with frost on it.
+        { n: "The flat was two rooms and a kitchen over a shuttered noodle shop by the station, up an outside stair with a rail that shook, and the second room had been, for as long as Junpei could remember, the room where things went: boxes, a broken fan, a bicycle without its front wheel, his mother's sewing machine under a sheet. It was empty now. Newspaper on the floor. A stepladder. And on two of the walls, wet, gleaming under the one bulb, a blue so loud it seemed to hum." },
+        { n: "Mr. Iori was on the ladder in a pair of overalls that had clearly been bought that day, with the price tag still on the back, painting the ceiling. Paint was running down the roller handle into his sleeve. He looked round when they came in and beamed, a whole-face beam, the one Junpei had." },
+        { s: 'mriori', t: "Ah! The leader! Junpei said he'd bring a professional. Tell me honestly. Is it too blue?" },
+        { choose: [
+          { t: "It's exactly blue enough.", notes: 3, then: [
+            { s: 'mriori', t: "Ha! You see? Exactly blue enough. Write that down, Junpei. That's a review." },
+            { s: 'junpei', f: 'flustered', t: "I'm not writing that down. I'm not writing down a paint review." },
+            { n: "He wrote it down." }
+          ] },
+          { t: "You're supposed to do the ceiling first.", notes: 2, then: [
+            { n: "Mr. Iori looked at the ceiling. Then at the two blue walls under it, which the ceiling was now dripping onto. Then at his son." },
+            { s: 'mriori', t: "...Is that so. Is that so. Well. Now I know. A man learns something every day if he's sober long enough. Four hundred and seventy-eight days, leader. I learned about ceilings." }
+          ] }
+        ] },
+        { n: "They painted till ten. Solar did the skirting with a brush the width of a finger, kneeling on the newspaper. Junpei did the bits round the window, badly, talking the whole time. His father did the ceiling and dripped on both of them and apologized every time, and every time Junpei said *it's fine, Dad, it's fine*, in a voice Solar had never heard him use with anybody else, patient and very gentle, like a man holding a ladder." },
+        { ifFlag: 'eqx-junpei-room-go', then: [
+          { s: 'junpei', f: 'neutral', t: "I'm moving in. After graduation. You told me to go, in November. I went. Well, I'm going. He's painting it because I said yes. That's what this is." }
+        ] },
+        { ifFlag: 'eqx-junpei-room-his', then: [
+          { s: 'junpei', f: 'neutral', t: "I haven't said if I'm moving in. You said it was mine. He's painting it anyway. He says a room should be ready whether anybody comes or not. He says that's what rooms are for." }
+        ] },
+        { n: "At half past nine Mr. Iori came down off the ladder and stood in the middle of the room with the roller in his hand and turned round slowly, looking at all four walls, the blue and the cream, and said, to nobody in particular, *your mother would have hated this*, and laughed, and then didn't, and Junpei went over and took the roller off him and put it in the tray and stood beside him, not touching, and looked at the walls too." },
+        { s: 'mriori', t: "...She asked me, you know. The landlady. The lady by the river. In the summer. She asked me to supper. I nearly went. Did he tell you that, leader? I nearly went." },
+        { s: 'mriori', t: "I don't know why I didn't. I was lonely. She smelled of bread. I stood at her gate with my hand on it, and I thought, no, Junpei's got a game on Sunday. That was all. That was the whole reason. A game on Sunday." },
+        { n: "Junpei didn't say anything. He looked at the wall. His jaw was doing something." },
+        { s: 'mriori', t: "They're saying on the street she's gone away. Good riddance, I said. Somebody said that wasn't kind. I said I'm not a kind man, I'm a sober one, it's different." }
+      ] },
+      { place: 'Iwatodai Dorm · Lounge', time: 'Late Night', bg: 'iwatodaidorm-livingroom-night-winter', music: 'dorm', soft: true },
+      { n: "Back at the dorm, at eleven, he lay on the couch lengthwise with his shoes still on and the grid open on his chest and didn't write in it. The lounge was dark but for the kitchen light. Upstairs somebody was running a bath. Mrs. Kim was asleep in her chair by the window, sitting up, with her hands folded the way his father's had been folded, and Junpei looked at her hands for a long time." },
+      { s: 'junpei', f: 'neutral', t: "Hey. Sol. Can I ask you a thing for the record. Not an ask. A question." },
+      { s: 'junpei', f: 'neutral', t: "When you're holding on to somebody. Like, really holding. How do you know if you're holding them up or holding them down?" },
+      { choose: [
+        { t: "You ask them.", notes: 3, then: [
+          { s: 'junpei', f: 'surprised', t: "...Huh." },
+          { s: 'junpei', f: 'neutral', t: "That's it? You just. Ask them. Like, out loud. Hey, am I holding you up or down." },
+          { s: 'solar', f: 'neutral', t: "And then you believe what they say." },
+          { s: 'junpei', f: 'sad', t: "...That's the hard part. That's always the hard part with you. The believing what they say part." }
+        ] },
+        { t: "You don't. You find out when you let go.", notes: 2, then: [
+          { s: 'junpei', f: 'sad', t: "That's the worst answer anybody's ever given me. That's a terrible answer. That's a horror movie answer." },
+          { s: 'junpei', f: 'neutral', t: "...It's true, though. Isn't it. Yeah. I hate it." }
+        ] },
+        { t: "You're holding him up. I saw.", notes: 2, then: [
+          { s: 'junpei', f: 'neutral', t: "Yeah?" },
+          { s: 'solar', f: 'neutral', t: "Yeah." },
+          { s: 'junpei', f: 'sad', t: "...Okay. Okay. I'm gonna believe that tonight. On the record. Tonight only. I'll ask again tomorrow." }
+        ] }
+      ] },
+      { ifFlag: 'eqx-junpei-promise', then: [
+        { n: "He turned the grid's pages to March. The box he'd ruled in December, in the snow, with the tick already in it, beside her name. He looked at it and then shut the book on it, quickly, the way you'd shut a door on a room you weren't ready to go back into." }
+      ] },
+      { ifFlag: 'eqx-junpei-promise-mine', then: [
+        { n: "He turned the grid's pages to December. To one clean box, ticked, in the snow, under the light. *Tonight.* He looked at it for a while. Then he ruled a new one, today's, and ticked it, small, and showed her without saying anything." }
+      ] },
+      { n: "He got the reel out. Volume three. Green this time; he'd filled two since April. He wrote in it with the pen held over his face, lying down, the way he wrote everything now, and tipped it so she could read." },
+      { ifFlag: 'eqx-iori-supper', then: [
+        { n: "*January. Fetched Dad. Sol came. She saw the plate. Now it's real. Highlight: he ticked his own box.*" }
+      ], else: [
+        { n: "*January. Painted the blue room. Too blue. Exactly blue enough. Dad did the ceiling last. Highlight: a game on Sunday.*" }
+      ] },
+      { n: "And under it, after the pause:" },
+      { n: "*Note to self. Ask them.*" }
+    ] },
+    // Rank 10, MAX (after 2/5, Saturday; before the 2/18 op, so it can't play after Junpei's death: deadLink stops it).
+    // The riverside ball park in early February, the dorm roof at night. Reads eqx-iori-dead, eqx-reached-iori, eqx-kept-iori,
+    // eqx-iori-supper, eqx-junpei-her-call, eqx-junpei-bet-all / -bet-him, asks.junpei, dead.*, eqx-rope-done (if the meter
+    // only fills after 2/18 and he lived). The IORI: line stays open (Act V's 3/1 fills it). Sets eqx-junpei-catch (Solar
+    // catches his last throw) or eqx-junpei-ball-his (she lets him keep it). Cosmetic. His Persona's MAX evolution is the
+    // engine's (rank 10).
+    { after: '2/5', title: '10: the house plays a hand', place: 'Iwatodai · Riverside Ball Park', time: 'Daytime', music: 'tender', scene: [
+      { bg: 'eqx-riverside-ballpark' },
+      { n: "The first week of February had a day in it that didn't belong there. Saturday. The wind dropped in the night and the sun came up over the bay with something in it that had been missing since October, a faint thin warmth like a hand held near your face, and by noon the frost had gone off the riverside ball park and left the dirt dark and soft and steaming a little in the light, and the plum tree by the backstop had three flowers on it. Three. White. Ken had counted them on the way past and reported them at lunch as if they were a sighting." },
+      { n: "Junpei was on the mound. Not throwing. Standing on it with the bucket of old balls at his feet and his father's glove under his arm, looking at the backstop, the way you'd look at somebody you'd had an argument with and hadn't made up with yet." },
+      { ifFlag: 'eqx-iori-dead', then: [
+        { n: "He hadn't been to the ball park since January. Since the twentieth. Since he'd walked down a row in a field at the bottom of the world in the red and found his father standing in it in his good coat, shaved, combed, smiling, with the stalks up through him." },
+        { n: "He'd come to the funeral, at the temple, in a borrowed black suit of Akihiko's with the sleeves too long, and stood at the front, and bowed when you were supposed to bow, and not said one word. He hadn't said one word, Yukari said, at the stone either, the first time. Then she'd found him there at midnight a week later talking his head off, the most she'd ever heard him talk, and none of it a joke." },
+        { n: "He made jokes now. Some. At breakfast. They came out on time and they were funny and nobody laughed at them the way they'd laughed in January, too hard, a man back from a long way off. They laughed at them normally. He'd asked them to. He'd stood up at dinner on the first of February and said, *okay, new rule, laugh at me like I'm a regular guy, it's freaking me out*, and they had, and it had been the best dinner in weeks." },
+        { s: 'junpei', f: 'neutral', t: "...Hey. You came. Ken told you, right? Ken tells everybody everything now. He's like a newspaper. He's got a column." },
+        { s: 'junpei', f: 'neutral', t: "First time back. I figured. Three flowers. That's a sign. I don't believe in signs. I believe in this one." }
+      ], else: [ { ifFlag: 'eqx-reached-iori', then: [
+        { n: "His father had come out of the Kirijo ward on the third. Thin, with the backs of his hands scarred white in little lines, like somebody had drawn on them with a pin, where the roots had come out. He didn't remember the field. He remembered being very happy somewhere and then being very cold. He'd asked Junpei, on the ward, whether he'd been drinking, and Junpei had said no, Dad, four hundred and something days, and his father had cried with relief, which was, Junpei said, the stupidest possible thing to cry about after being planted." },
+        { n: "He didn't go down the river street at six any more. There wasn't anything down there to go to. The house was just a house now, empty, cold, with its gate off the catch. Junpei still walked past it every night at six to check, and every night it was empty, and every night he ticked it." },
+        { s: 'junpei', f: 'happy', t: "Sol! You came! Dad's coming at two. He says. He's got a lot of opinions about my follow-through now. He had a lot of time to think in the ward." }
+      ], else: [
+        { s: 'junpei', f: 'happy', t: "Sol! You came! Dad's coming at two. He's bringing the kids' team, they've got the field after us. He coaches now. Assistant coach. He's got a whistle. It's horrible. I've never been prouder." }
+      ] }] },
+      { ifFlag: 'eqx-rope-done', then: [
+        { n: "His hands were still raw. Both palms, across the middle, where the rope had burned them on the climb on the eighteenth. Akihiko's were worse. Akihiko's were bandaged. Junpei kept looking at his own as if they belonged to somebody braver, and then putting them in his pockets." }
+      ] },
+      { n: "He picked a ball out of the bucket. Old, gray, swollen with a winter's damp. He turned it in his fingers." },
+      { s: 'junpei', f: 'neutral', t: "Okay. So. I've been thinking about the thing. The holding thing. Since January. Since you said *ask them*." },
+      { s: 'junpei', f: 'neutral', t: "So I asked them. All of them. I went round the house with the grid. I asked everybody. *Am I holding you up or holding you down.* I asked Mitsuru-senpai. I asked Ken. I asked your strangers dad, through Yunjin, it was very awkward." },
+      { choose: [
+        { t: "What did they say?", notes: 3, then: [
+          { s: 'junpei', f: 'happy', t: "Mitsuru-senpai said *up, Iori, now get out of my doorway*. Ken said *up* and then asked if he could do the grid with me sometimes. Yunjin translated your dad and your dad said one word and Yunjin wouldn't tell me what it was, she just laughed for like a minute." },
+          { s: 'junpei', f: 'neutral', t: "Hanni said up. Hyein said both. Hyein's always honest. I like that about her. It's terrifying." }
+        ] },
+        { t: "You asked Taejoon?", notes: 2, then: [
+          { s: 'junpei', f: 'flustered', t: "I asked EVERYBODY. That's the point of a survey. You don't skip the scary guy, then it's not science." },
+          { s: 'junpei', f: 'happy', t: "He said one word. Yunjin wouldn't tell me what. She laughed for a full minute. I've decided it was *up*. That's in the book now. Scientifically." }
+        ] }
+      ] },
+      { s: 'junpei', f: 'serious', t: "And then I asked Aki-senpai. On the stairs. And he looked at me for, like, a long time, and he said *I don't know, Junpei. I've never known that about anybody.*" },
+      { s: 'junpei', f: 'serious', t: "And I thought, okay. Okay. That's the guy. That's the one who doesn't know. That's the one I gotta keep an eye on." },
+      { ifFlag: 'eqx-junpei-her-call', then: [
+        { n: "He took the betting book out of his jacket and opened the back cover. *IT'S HER CALL.* Underlined twice, and the tiny megaphone. Under it now, in pencil, practice: the same three words written over and over in different sizes, the way you'd practise a signature, and in the margin, *(louder)*, *(LOUDER)*, *(say SENPAI first, he likes it)*." },
+        { s: 'junpei', f: 'neutral', t: "I've been practising. In the shower. Ken thinks I've got a girlfriend called Hercall. I'm not correcting him." }
+      ] },
+      { ifFlag: 'eqx-rope-done', then: [
+        { ifFlag: 'eqx-her-call', then: [
+          { s: 'junpei', f: 'happy', t: "And I yelled it. On the rope. I actually yelled it. The best thing I ever yelled in my life. He let go, Sol. He let go 'cause I yelled the thing. It's in the book. It's in the book in red." }
+        ], else: [
+          { s: 'junpei', f: 'neutral', t: "And on the rope he didn't need it. He let go on his own. He looked up at you and let go. I had the whole thing ready. I had it in my mouth. I'm so glad I didn't need it. I'm so glad." }
+        ] }
+      ] },
+      { n: "He threw the ball. Not at the backstop. Up. Straight up into the white winter sky over the river, as high as he could, and they both tipped their heads back and watched it go, small, smaller, and hang there for a second at the top, and come down. He caught it in his father's glove without looking." },
+      { s: 'junpei', f: 'neutral', t: "In April you said you'd pitch. In the other year. On the roof. Lifetime contract. You said yes, you can't take it back." },
+      { s: 'junpei', f: 'neutral', t: "I'm taking it back." },
+      { n: "He said it lightly. Then he looked at her, and it wasn't light." },
+      { s: 'junpei', f: 'serious', t: "Not 'cause I don't want it. 'Cause I want it too much. I've been holding on to it for two years. *My pitcher.* Like it's a thing I own. Like I've got you on the grid in pen and you can't get off." },
+      { s: 'junpei', f: 'sad', t: "You don't owe me a pitch. You don't owe me a couch in March. I asked you for that in the snow and you said what you said and it's in the book and I'm leaving it in the book, but it's not a contract. It's just a thing I wanted. Out loud. Once. That's all an ask is, right? A thing somebody wanted out loud." },
+      { s: 'junpei', f: 'neutral', t: "So. New deal. No contract. You pitch if you want to. Right now. Today. And if you don't, you don't, and we go get hot chocolate, and I'm still buying." },
+      { n: "He held the ball out to her. On his open palm, the glove under his arm, the way you'd hold out food to an animal you didn't want to frighten." },
+      // CG: eqx-house-plays — the riverside ball park on a bright February day, a boy in a baseball cap with an old glove under his arm holding a single gray baseball out on his open palm to Solar, the river behind them and a plum tree by the backstop with three white flowers.
+      { choose: [
+        { t: "(Take the ball. Walk to the mound. Pitch. Because you want to.)", notes: 3, flag: 'eqx-junpei-catch', then: [
+          { n: "She took the ball. It was cold and gritty and swollen and it fitted her hand the way it had in another April, wrongly, the seams in the wrong places. She walked to the bald patch that served as a mound. He went and crouched behind the plate, in the dirt, with his father's glove up, the way a catcher does, and she realized she'd never once seen him catch. He always hit. In two years he'd only ever stood at the plate." },
+          { s: 'junpei', f: 'happy', t: "I'm catching. Don't say anything. Throw it. I'm a catcher now. It's my new thing. Catchers are the ones who see the whole field." },
+          { n: "She threw it. Overhand, properly, the way she'd watched his father throw, and it went straight, more or less, low and a little outside; and he went for it, sideways, all of him, the way he'd gone up the rope, the way he went for everything, and it smacked into the old glove with a sound like a door closing in another room, and he held it up from the dirt, laughing." },
+          { s: 'junpei', f: 'happy', t: "STRIKE! That's a strike! That's a strike in any league! Somebody write that down!" },
+          { n: "Nobody was there to write it down. He wrote it down himself, kneeling in the dirt, in the reel, with the ball still in the glove." }
+        ] },
+        { t: "(Close his fingers round it. Let him keep it.)", notes: 3, flag: 'eqx-junpei-ball-his', then: [
+          { n: "She put her hand over his and closed his fingers round the ball, one at a time, the way you'd fold somebody's hand round something you were giving them, and left her hand there for a second, and took it away." },
+          { s: 'junpei', f: 'surprised', t: "...You're giving me my own ball." },
+          { s: 'solar', f: 'neutral', t: "I'm giving you the pitch. Throw it whenever you want. At anybody. You don't need a pitcher." },
+          { n: "He looked at the ball in his fist for a long time. Then he laughed, and it went wrong in the middle, the way a bat cracks, the way it had on a cold roof in another year; and he let it, out there on the mound in the thin sun, and she let him." },
+          { s: 'junpei', f: 'sad', t: "...Okay. Okay. That's the best one anybody's ever given me. That's my ball. I'm keeping it forever. I'm gonna be buried with it. Not soon. Like, at ninety. Way after you've all got sick of me." }
+        ] },
+        { t: "Hot chocolate. You're buying.", notes: 2, then: [
+          { s: 'junpei', f: 'happy', t: "...YES. A woman of taste. A woman who knows the value of a free drink. That's the right answer too, you know. There's no wrong answer. That's the whole new deal." },
+          { n: "He put the ball in his pocket. It made a lump there, all afternoon, and he kept touching it, the way he touched the folded paper in his cap." }
+        ] }
+      ] },
+      { ifFlag: 'eqx-iori-dead', then: [
+        { n: "Afterward he sat on the bench by the backstop with the glove on his knee and turned it over and showed her the inside of the wrist strap, where something was written in faded marker in his father's careful square hand that she'd never seen before." },
+        { n: "*Iori J. If found please return. He'll want it back.*" },
+        { s: 'junpei', f: 'sad', t: "He wrote that when I was eight. I lost it every week. Every week somebody'd bring it back to the door. He'd say, see? He'll want it back. Every week." },
+        { s: 'junpei', f: 'sad', t: "...He said yes to supper, Sol. That's all. He was lonely and some lady said come eat. I keep thinking I should have gone and got him that first night in August. I keep thinking if I'd just been a fetch guy sooner." },
+        { choose: [
+          { t: "You fetched him every night you could. He knew.", notes: 3, then: [
+            { s: 'junpei', f: 'sad', t: "...He ticked his own box. Every night. At the door. I used to think he was humoring me." },
+            { s: 'junpei', f: 'neutral', t: "He wasn't. Was he. He was holding on too. To the box. To me coming. That was his rope." }
+          ] },
+          { t: "(Don't say anything. Put your hand on the glove beside his.)", notes: 3, then: [
+            { n: "She put her hand on the glove, on the old leather beside his, and he put his on top of hers, and they sat like that on the bench in the thin sun with the river going by, and the three flowers on the plum tree moving a little in a wind she couldn't feel." }
+          ] }
+        ] }
+      ], else: [
+        { n: "At two his father came along the river path with a straggling line of children in two hats each behind him like ducklings and a whistle round his neck, and blew it, at nothing, for the pleasure of it, and the children cheered, and Junpei put his face in his hands and said *oh no*, and was smiling into them." },
+        { n: "Solar pitched to the kids for an hour, badly, with total commitment. Mr. Iori corrected Junpei's follow-through eleven times. Once, between innings, he stood beside Solar at the edge of the field and watched his son coach a seven-year-old on how to stand at the plate, crouched in the dirt, very serious, with his cap turned round, and said, quietly, not to her exactly, *he gets that from his mother. The patience. Not from me*; and Solar said *he gets some of it from you*, and the old man looked at her, and away, and blew his whistle." }
+      ] },
+      { place: 'Iwatodai Dorm · Rooftop', time: 'Night', bg: 'iwatodaidorm-roof-night', music: 'tender', soft: true },
+      { n: "That night he took her up on the roof. It was cold again; the warm day had been a mistake, and the sky knew it, and had taken it back. The laundry line was bare and the planters were dead and the stars were small and white over the bay and much too many, the way they'd been in another year on another February night up here." },
+      { n: "He'd brought the reels. All three. Red, blue, green. He set them out on the planter in a row, like a man laying out evidence." },
+      { s: 'junpei', f: 'neutral', t: "Okay. Last thing. Then we go in, 'cause your nose is red and Mitsuru-senpai's gonna make a face." },
+      { s: 'junpei', f: 'neutral', t: "You're holding volume two. Till March. I asked you to. Scheduling note." },
+      { s: 'junpei', f: 'serious', t: "You can give it back now. If you want. Or keep it. I'm not gonna tell you which. I'm practicing not telling people which." },
+      { choose: [
+        { t: "(Keep it. Say nothing about March.)", notes: 3, then: [
+          { n: "She didn't say anything. She didn't give it back. He watched her not give it back and nodded once, slowly, as if she'd said something in a language he was just learning and he'd understood most of it." },
+          { s: 'junpei', f: 'neutral', t: "...Okay. Okay. You hold it. That's yours to hold. Not 'cause I asked. 'Cause you're holding it." }
+        ] },
+        { t: "(Give it back. Put it in his hands. It's his.)", notes: 3, then: [
+          { n: "She'd brought it up with her, under her coat. She took it out and put it in his hands, the blue cover soft with handling, and closed his fingers on it." },
+          { s: 'junpei', f: 'surprised', t: "...You brought it. You knew I was gonna say that." },
+          { s: 'solar', f: 'neutral', t: "It was always yours. I was only keeping it warm." },
+          { n: "He held it against his chest with both hands. Then he put it in the row with the others, red, blue, green, a whole series, and looked at the three of them for a long time on the cold planter under the stars." }
+        ] }
+      ] },
+      { n: "He opened the green one, the newest, to the first blank page, and wrote, and this time he didn't tip it so she could read. He wrote for a long time. Then he closed it, and put all three back inside his jacket against his chest, and zipped it up over them, and stood." },
+      { s: 'junpei', f: 'happy', t: "Highlight reel's done. I mean, it's not done, it's never done, I'm gonna do it till I'm ninety. But that page is done. That's the last page of the first season. You'll see it. Someday. When I'm famous." },
+      { s: 'junpei', f: 'neutral', t: "...Thanks, leader. For the whole season. Two seasons. For being on the bench. And for not being, when I needed the bench empty." },
+      { n: "He held out his fist. She bumped it. He grinned the real grin, the one that made him look twelve, and went in ahead of her, down the stairs, two at a time, yelling for Ken to come and see something, and Ken yelling back from somewhere that he was asleep, and Junpei yelling that people who were asleep didn't yell; and the house took him back into it, the full loud winter house, the way a river takes back a stone." },
+      { n: "She stayed up a minute longer. On the planter, where he'd been sitting, there was a small dent in the frost where the reels had lain in a row. Three shapes. She didn't touch them. She left them for the frost to fill." }
+    ] }
+  ],
+  // After MAX (rank 10 is before 2/18; if he dies on 2/18 the link is lost and none of these play). Shown in order, then rotated.
+  afterMax: [
+    { place: 'Iwatodai Dorm · Lounge', time: 'Evening', scene: [
+      { bg: 'iwatodaidorm-livingroom-night-winter', music: 'dorm' },
+      { n: "There was still no baseball in February, so Junpei had found a tape. A season highlights tape from a year none of them had been alive for, bought from the bargain bin at the electronics shop, and he was showing it to whoever sat still long enough, which tonight was Mr. Kim, who didn't understand a word of the commentary and had decided this didn't matter, and Taejoon, who sat at the far end of the couch with his arms folded and his face like a closed shop and hadn't left in forty minutes." },
+      { s: 'junpei', f: 'serious', t: "Watch the infield. Watch it. You see that? Every pitch, nine guys deciding at once. It's chess. It's chess with dirt." },
+      { n: "Mr. Kim said something in Korean that sounded admiring. Taejoon said nothing, very loudly. When the batter on the tape hit a home run Taejoon's foot moved, once, on the carpet, and Junpei saw it, and pointed at it, and said *THAT. That right there. He's in. He's a fan now. I've converted a scary guy*, and Taejoon looked at him for a long, long moment, and then, unbelievably, very slightly, smiled." },
+      { n: "Junpei moved his legs off the cushion beside him without looking, without stopping talking, the way you'd move a bag off a seat on a train for somebody you'd been expecting. She sat. He passed her a mandarin he'd been peeling." },
+      { choose: [
+        { t: "Who's winning?", notes: 2, then: [
+          { s: 'junpei', f: 'happy', t: "Everybody. Nobody. It's from 1983. It's been over for like twenty-eight years. That's not the point. Sit down, you're blocking Mr. Kim." }
+        ] },
+        { t: "(Eat the mandarin. Watch the infield.)", notes: 3, then: [
+          { n: "She ate the mandarin and watched the infield, nine men in old-fashioned uniforms deciding something at once on a bright green field a long time ago, and Junpei glanced at her sideways halfway through an inning, and wrote something down, and didn't show her." }
+        ] }
+      ] },
+      { n: "At ten, without a word, Taejoon got up and went to the kitchen and came back with three cups of barley tea on a tray, one for each of the men on the couch, and then went back for a fourth, and put it down in front of Solar, and went upstairs." },
+      { s: 'junpei', f: 'surprised', t: "...Did that just happen? Did your scary dad just make me tea? Write that down. No. I'll write it down. I've got the pen." }
+    ] },
+    { place: 'Iwatodai Dorm · Stairs', time: 'Night', flags: ['eqx-her-call'], scene: [
+      { bg: 'iwatodaidorm-stairs-night', music: 'tender' },
+      { n: "She found the two of them on the stairs at eleven. Akihiko two steps up, Junpei two steps down, both of them sitting with their knees up and their backs against the wall, the way you'd sit in a dugout in the rain. Akihiko's hands were out of the bandages. Raw pink across both palms. He kept opening and closing them, slowly, on his knees, the way you'd test a hinge." },
+      { s: 'akihiko', f: 'neutral', t: "...Solar. He's been telling me what I looked like. On the rope. Apparently I looked like a cat in a tree." },
+      { s: 'junpei', f: 'happy', t: "A wet cat. A wet cat in a tree who won't come down for the nice fireman. I'm the fireman. In this story." },
+      { s: 'akihiko', f: 'earnest', t: "He wrote it in the book. In red. *2/18. IT'S HER CALL. He heard.* With a megaphone. A drawing of a megaphone." },
+      { s: 'junpei', f: 'neutral', t: "It's a good megaphone. I practiced the megaphone." },
+      { n: "Akihiko looked at his hands. Then at Junpei, two steps down, grinning, in the light from the landing. Something went across his face that he didn't try to hide. He was learning, Solar thought, to leave things on his face." },
+      { s: 'akihiko', f: 'earnest', t: "...Thank you. I never said. I'm saying." },
+      { s: 'junpei', f: 'flustered', t: "Don't. Senpai. Don't do the thing. I'm gonna cry on the stairs and Ken's gonna count it." },
+      { n: "Akihiko reached down and put one raw hand on top of Junpei's cap and pushed it down over his eyes, hard, the way you'd do it to a younger brother, and left it there a second, and took it away; and Junpei sat there with his cap over his face and didn't fix it for a long time." }
     ] }
   ]
 });
