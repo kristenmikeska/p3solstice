@@ -67,6 +67,9 @@ else:
 s = fb[2] / nh; print('scale', round(s, 4), 'new face', round(nh, 1), 'base face', round(fb[2], 1), 'canvas', CW, CH)
 g0 = gray(n_p); by0 = int(ncy + .75 * nh); by1 = min(int(ncy + 1.6 * nh), ys[1] - 3); bx0 = int(max(xs[0], ncx - 1.3 * nh)); bx1 = int(min(xs[1], ncx + 1.3 * nh))
 body = g0[by0:by1, bx0:bx1]
+# FULL=1 (Kat, Nov 20: never crop a portrait; she trims it herself on the placement page): the canvas grows to hold every
+# cell whole (the base canvas is only where the face goes); prints the new canvas, offset and the scale.js / face-centre fix.
+jobs = []
 for k, name in enumerate(faces):
     if name == '-': continue
     p, ybot = cell(k)
@@ -77,13 +80,25 @@ for k, name in enumerate(faces):
         reg = g[sy0: by1 + oy + 120, sx0: bx1 + ox + 120]
         rr = cv2.matchTemplate(reg, body, cv2.TM_CCOEFF_NORMED); _, v, _, L = cv2.minMaxLoc(rr)
         dx, dy = sx0 + L[0] - bx0, sy0 + L[1] - by0
-    # canvas = (sheet - (ncx+dx, ncy+dy)) * s + (fbx, fby)
-    M = np.float32([[s, 0, fb[0] - (ncx + dx) * s], [0, s, fb[1] - (ncy + dy) * s]])
+    jobs.append((name, p, dx, dy, v))
+OX = OY = 0; NW, NH = CW, CH
+if os.environ.get('FULL'):
+    lo_x = lo_y = 1e9; hi_x = hi_y = -1e9
+    for name, p, dx, dy, v in jobs:
+        yy, xx = np.nonzero(p[..., 3] > 8)
+        X0, X1 = (xx.min() - (ncx + dx)) * s + fb[0], (xx.max() + 1 - (ncx + dx)) * s + fb[0]
+        Y0, Y1 = (yy.min() - (ncy + dy)) * s + fb[1], (yy.max() + 1 - (ncy + dy)) * s + fb[1]
+        lo_x, hi_x, lo_y, hi_y = min(lo_x, X0), max(hi_x, X1), min(lo_y, Y0), max(hi_y, Y1)
+    m = 10; OX, OY = int(np.ceil(m - lo_x)), int(np.ceil(m - lo_y))
+    NW, NH = int(np.ceil(hi_x + OX + m)), int(np.ceil(hi_y + OY))
+    print('FULL canvas', NW, NH, 'offset', OX, OY, 'base', CW, CH, 'face centre x frac', round((fb[0] + OX) / NW, 4))
+for name, p, dx, dy, v in jobs:
+    M = np.float32([[s, 0, fb[0] + OX - (ncx + dx) * s], [0, s, fb[1] + OY - (ncy + dy) * s]])
     pm = p.copy(); pm[..., :3] *= pm[..., 3:4] / 255
-    cv = cv2.warpAffine(pm, M, (CW, CH), flags=cv2.INTER_AREA if s < 1 else cv2.INTER_LINEAR, borderValue=0)
+    cv = cv2.warpAffine(pm, M, (NW, NH), flags=cv2.INTER_AREA if s < 1 else cv2.INTER_LINEAR, borderValue=0)
     last = int(np.nonzero((p[..., 3] > 200).sum(1) > 30)[0].max()) - 2
-    lastc = int(np.floor((last - (ncy + dy)) * s + fb[1]))
-    if lastc < CH - 1: cv[lastc + 1:] = cv[lastc][None]
+    lastc = int(np.floor((last - (ncy + dy)) * s + fb[1] + OY))
+    if lastc < NH - 1: cv[lastc + 1:] = cv[lastc][None]
     a = cv[..., 3:4]; rgb = np.where(a > 0, cv[..., :3] / np.maximum(a, 1e-3) * 255, 0)
     o = np.dstack([np.clip(rgb, 0, 255), np.clip(a, 0, 255)]).astype(np.uint8)
     Image.fromarray(o).save(f'{out}/{name}.png'); print(name, 'body %.3f' % v, 'shift', dx, dy, 'bust row', lastc)

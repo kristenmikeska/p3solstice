@@ -195,17 +195,17 @@ window.FEMC_PORTRAIT_SCALE = {
   'mitsuru-stay-hanami': 0.96,
   'fuuka-stay-hanami': 1.08,
   // Nov 1 2026 (art batch 129): seasonal S.E.E.S. faces, each matched to its year face's head (core.js seasonFace)
-  'haechan-equinox': 1.01, // Equinox: Kat's eight Equinox faces (Nov 15), face matched to his base portrait's size and height
+  'haechan-equinox': 1.115, // Equinox: Kat's eight Equinox faces (Nov 15), face matched to his base portrait's size and height
   'solar-equinox': 1.131, // Equinox art batch 1: her Equinox look, cut onto Solar's own canvas (femc-skin-portraits.py)
-  mrsoka: 1.08, // Equinox art batch 2: Mrs. Oka (speaker id mrsoka; Solstice's 'oka' is someone else), face height matched to the anime cast (Solar, Aigis, Oka)
+  mrsoka: 1.089, // Equinox art batch 2: Mrs. Oka (speaker id mrsoka; Solstice's 'oka' is someone else), face height matched to the anime cast (Solar, Aigis, Oka)
   // Equinox art batch 3 (Nov 15): Personaverse faces from Kat's sheets; scale x Vision face height (x Kat's size where one is
   // inherited) ~0.40 for the women (Solar) and ~0.43 for the men (between Solar and Haechan)
-  chaewon: 1.13, sakura: 1.07, kazuha: 1.03, eunchae: 1.13, theodore: 1.08, 'elizabeth-equinox': 1.099,
-  'jaesang-equinox': 0.97, 'solji-equinox': 0.96, 'taejoon-equinox': 0.98, 'miseon-equinox': 0.93, 'kimdad-equinox': 1.0, 'kimmom-equinox': 0.95,
+  chaewon: 1.101, sakura: 1.086, kazuha: 1.03, eunchae: 1.134, theodore: 1.495, 'elizabeth-equinox': 1.099,
+  'jaesang-equinox': 0.981, 'solji-equinox': 0.97, 'taejoon-equinox': 0.974, 'miseon-equinox': 0.942, 'kimdad-equinox': 1.015, 'kimmom-equinox': 0.938,
   // Equinox art batch 4 (Nov 16): Kat's Personaverse faces, each on its Solstice canvas at its Solstice size (Fuuka's canvas widened to 800)
-  'aigis-equinox': 1.0, 'akihiko-equinox': 1.066, 'hanni-equinox': 0.987, 'hyein-equinox': 1.032, 'jungwon-equinox': 1.005, 'ken-equinox': 1.0, 'koromaru-equinox': 1.1, 'minji-equinox': 0.942, 'shinjiro-equinox': 1.1, 'yunjin-equinox': 1.047, 'fuuka-equinox': 1.106, 'jihoon-equinox': 1.05, 'mitsuru-equinox': 0.96, 'yukari-equinox': 1.067, 'junpei-equinox': 0.97,
-  'cherry-equinox': 0.9, 'danielle-equinox': 0.983, 'sunoo-equinox': 1.0, 'rio-equinox': 0.991, 'saori-equinox': 1.117, // Nov 20: Equinox remakes, sized like their Solstice faces
-  'jaehyun-equinox': 1.0, 'mark-equinox': 0.95, 'chenle-equinox': 1.021, // Chenle's canvas cut at his bust (837 -> 712 tall), scale lowered to keep his face size
+  'aigis-equinox': 0.984, 'akihiko-equinox': 1.167, 'hanni-equinox': 1.124, 'hyein-equinox': 1.136, 'jungwon-equinox': 1.014, 'ken-equinox': 0.984, 'koromaru-equinox': 0.999, 'minji-equinox': 0.997, 'shinjiro-equinox': 1.084, 'yunjin-equinox': 1.219, 'fuuka-equinox': 1.18, 'jihoon-equinox': 1.127, 'mitsuru-equinox': 1.113, 'yukari-equinox': 1.121, 'junpei-equinox': 0.978,
+  'cherry-equinox': 1.02, 'danielle-equinox': 1.087, 'sunoo-equinox': 0.91, 'rio-equinox': 1.112, 'saori-equinox': 1.105, // Nov 20: Equinox remakes, sized like their Solstice faces
+  'jaehyun-equinox': 0.989, 'mark-equinox': 1.095, 'chenle-equinox': 1.047, // Chenle's canvas cut at his bust (837 -> 712 tall), scale lowered to keep his face size
   'solar-summer': 0.96,
   'solar-winter': 0.99,
   'akihiko-summer': 1.05,
@@ -326,4 +326,4 @@ window.FEMC_PORTRAIT_SCALE = {
 window.FEMC_PORTRAIT_DROP = { fuuka: 0.08, jaemin: 0.08, chenle: 0.14 }; // jungwon's 0.1 was for the old set (batch 51)
 
 /* Bump when portrait images change, so browsers fetch the new faces. */
-window.FEMC_PORTRAIT_V = 44; // 44: Danielle, Rio, Saori (Equinox) heads no longer cut off. 43: Haechan's remake sheet. 42: 42: Nov 20 remakes (Solar, Haechan, Yukari, Theodore, Minji; new Danielle, Sunoo, Rio, Saori Equinox faces). // 41: Elizabeth (Equinox) shoulders back. // 39-40: Equinox heads no longer cut off (Solar, Haechan, Hanni, Hyein, Yunjin, then Minji, Jungwon, Yukari, Akihiko, Fuuka; taller canvases, scale bumped to match). 38: Equinox art batch 7 (Yunjin's remade Equinox faces). 37: Equinox art batch 4 (Solar's remade faces, Theodore's and Elizabeth's recuts; same file names). 36: Haechan's restyled Equinox faces
+window.FEMC_PORTRAIT_V = 46; // 46: every Equinox face re-cut whole (tools/femc-uncrop.py). 45: Nov 20 faces re-cut whole (no cropping; Kat trims on the placement page). 44: Danielle, Rio, Saori (Equinox) heads no longer cut off. 43: Haechan's remake sheet. 42: 42: Nov 20 remakes (Solar, Haechan, Yukari, Theodore, Minji; new Danielle, Sunoo, Rio, Saori Equinox faces). // 41: Elizabeth (Equinox) shoulders back. // 39-40: Equinox heads no longer cut off (Solar, Haechan, Hanni, Hyein, Yunjin, then Minji, Jungwon, Yukari, Akihiko, Fuuka; taller canvases, scale bumped to match). 38: Equinox art batch 7 (Yunjin's remade Equinox faces). 37: Equinox art batch 4 (Solar's remade faces, Theodore's and Elizabeth's recuts; same file names). 36: Haechan's restyled Equinox faces
