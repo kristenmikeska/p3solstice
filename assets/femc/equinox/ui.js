@@ -58,7 +58,7 @@
       `<line class="sec" x1="100" y1="114" x2="100" y2="${big ? 12 : 10}"/><circle class="pv" cx="100" cy="100" r="${big ? 6 : 8}"/></svg>`;
   }
   function dial(cls, ang, big) {
-    const d = document.createElement('span');
+    const d = document.createElement('i'); // not a <span>: scene.js writes the place into '.gs-place span' (Kat saw it twice)
     d.className = `eqx-dial ${cls || ''}`;
     d.setAttribute('aria-hidden', 'true');
     d.innerHTML = dialSvg(big);
