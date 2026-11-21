@@ -14,10 +14,11 @@
   <link rel="stylesheet" href="assets/femc/battle/tartarus.css?v=7">
   <link rel="stylesheet" href="assets/femc/battle/solstice-battle.css?v=7">
   <!-- Inside a Persona 3: Equinox game (the parent page sets FEMC_GAME_CONFIG.id 'equinox'): the battle stylesheets become their
-       blood-red copies (tools/equinox-css.py) and equinox/battle.css turns the Dark Hour red. Solstice and practice: untouched. -->
+       blood-red copies (tools/equinox-css.py) and equinox/battle.css turns the Dark Hour red; equinox/battle-ui.css / .js add
+       Equilux's battle look (command dial, HP / SP rings, the Well's depth gauge). Solstice and practice: untouched. -->
   <script>try { if (window.parent !== window && (window.parent.FEMC_GAME_CONFIG || {}).id === 'equinox') {
     document.querySelectorAll('link[rel=stylesheet][href^="assets/femc/battle/"]').forEach(l => { l.href = l.getAttribute('href').replace(/^assets\/femc\/battle\/([a-z-]+\.css)\?v=\d+/, 'assets/femc/equinox/css/battle-$1?v=1'); });
-    document.write('<link rel="stylesheet" href="assets/femc/equinox/battle.css?v=1"><script src="assets/femc/equinox/recolor.js?v=1"><\/script>'); document.documentElement.dataset.game = 'equinox';
+    document.write('<link rel="stylesheet" href="assets/femc/equinox/battle.css?v=1"><link rel="stylesheet" href="assets/femc/equinox/battle-ui.css?v=1"><script src="assets/femc/equinox/recolor.js?v=1"><\/script><script src="assets/femc/equinox/battle-ui.js?v=1"><\/script>'); document.documentElement.dataset.game = 'equinox';
   } } catch (e) {}</script>
 </head>
 <body class="bt-page">

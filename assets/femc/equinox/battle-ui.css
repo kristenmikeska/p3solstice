@@ -1,0 +1,75 @@
+/* Persona 3: Equinox · Equilux in the battle frame (Nov 20 2026): mockup screen D on battle.js's DOM (equinox/battle-ui.js adds
+   the dial, the rings, the depth gauge and the slam). Written in by femc-battle.html only inside an Equinox game, after the red
+   battle stylesheets and equinox/battle.css. Motion: off under .bt-perf / reduced motion; no shudders under .bt-calm. */
+:root { --eq-ink: #0a0304; --eq-deep: #120406; --eq-blood: #2a0509; --eq-clot: #4a0a12; --eq-crim: #8f0b1f; --eq-red: #d7102c; --eq-red2: #ff5a5f;
+  --eq-bone: #f6efe9; --eq-ash: #9a7f7c; --eq-tick: cubic-bezier(.3, 1.9, .45, 1); --eq-spring: cubic-bezier(.2, 1.4, .4, 1); }
+@property --eqx-v { syntax: '<number>'; inherits: true; initial-value: 0; }
+
+/* ── The command dial: a ring with ticks behind the list, turning with the chosen command; a spoke points at it ── */
+.bt-cmd { isolation: isolate; }
+.eqx-cdial { --R: min(24vw, 340px); position: absolute; z-index: -1; left: calc(-1 * var(--R) * .6); top: 50%; width: var(--R); height: var(--R); margin-top: calc(var(--R) * -.5); pointer-events: none; }
+.eqx-cdial svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.eqx-cdial .r1 { fill: rgba(10, 3, 4, .22); stroke: var(--eq-red); stroke-width: .5; }
+.eqx-cdial .r2 { fill: none; stroke: var(--eq-red); stroke-width: .3; stroke-dasharray: .6 2.2; }
+.eqx-cdial .tks { transform-origin: 50px 50px; transform: rotate(calc(var(--s, 0) * -24deg)); transition: transform .45s cubic-bezier(.2, 1.25, .35, 1); }
+.eqx-cdial .tks line { stroke: var(--eq-red2); stroke-width: .35; }
+.eqx-cdial .spoke { position: absolute; left: 50%; top: 50%; width: var(--len, 40%); height: 6px; margin-top: -3px; transform-origin: 0 50%; transform: rotate(var(--spoke, -20deg));
+  background: linear-gradient(90deg, var(--eq-red), rgba(215, 16, 44, 0)); clip-path: polygon(0 0, 100% 40%, 100% 60%, 0 100%); transition: transform .35s var(--eq-tick), width .35s var(--eq-tick); }
+.eqx-cdial .sec { position: absolute; left: 50%; top: 50%; width: 2px; height: 46%; margin-left: -1px; transform-origin: 50% 0; transform: rotate(180deg); background: rgba(255, 90, 95, .7); }
+.eqx-cdial::after { content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--eq-deep); box-shadow: 0 0 0 3px var(--eq-red), 0 0 14px var(--eq-red); }
+:root:not(.bt-perf) .eqx-cdial .sec { animation: eqx-bspin 60s steps(60) infinite; }
+@keyframes eqx-bspin { from { transform: rotate(180deg); } to { transform: rotate(540deg); } }
+@media (max-width: 700px), (max-height: 520px) { .eqx-cdial { display: none; } }
+
+/* The chosen command: the jagged bone bar, an offset blood outline, the word stamped in and twitching */
+.bt-mi.sel { background: var(--eq-bone); clip-path: polygon(1.5% 6%, 22% 0, 47% 5%, 74% 0, 100% 3%, 98.5% 94%, 77% 100%, 52% 95%, 26% 100%, 0 97%); }
+.bt-menu li:has(> .bt-mi.sel)::after { content: ""; position: absolute; z-index: 0; inset: 0; pointer-events: none; transform: translate(5px, 5px) skewX(-14deg); box-shadow: inset 0 0 0 2px var(--eq-red); }
+.bt-mi.sel.off { background: #cdbfba; color: #5e4f4c; }
+:root:not(.bt-perf) .bt-mi.sel > span { display: inline-block; animation: eqx-bstamp .3s steps(6, end) both, eqx-btwitch 3.4s 1s steps(1) infinite; }
+:root.bt-calm .bt-mi.sel > span { animation: eqx-bstamp .3s steps(6, end) both; }
+@keyframes eqx-bstamp { 0% { transform: skewX(14deg) scale(1.3); filter: blur(3px); opacity: 0; } 34% { opacity: 1; } 50% { opacity: .35; } 67% { opacity: 1; } 100% { transform: skewX(14deg); filter: none; } }
+@keyframes eqx-btwitch { 0%, 90% { transform: skewX(14deg); } 91% { transform: translate(.05em, -.02em) skewX(7deg); } 93% { transform: translate(-.04em, .03em) skewX(14deg); } 95% { transform: skewX(18deg); } 96% { transform: skewX(14deg); } }
+
+/* ── HP / SP rings round each party face (HP blood outside, SP bone inside), from the card's own bars ── */
+.bt-card { position: relative; }
+.eqx-rings { position: absolute; z-index: 3; pointer-events: none; border-radius: 50%; }
+.eqx-rings i { position: absolute; inset: 0; border-radius: 50%; }
+.eqx-rings .hp { background: conic-gradient(var(--eq-red) calc(var(--hp, 100) * 1%), rgba(246, 239, 233, .12) 0);
+  -webkit-mask: radial-gradient(closest-side, transparent 86%, #000 87% 99%, transparent 100%); mask: radial-gradient(closest-side, transparent 86%, #000 87% 99%, transparent 100%); }
+.eqx-rings .sp { inset: 7%; background: conic-gradient(var(--eq-bone) calc(var(--sp, 100) * 1%), rgba(246, 239, 233, .1) 0);
+  -webkit-mask: radial-gradient(closest-side, transparent 88%, #000 89% 99%, transparent 100%); mask: radial-gradient(closest-side, transparent 88%, #000 89% 99%, transparent 100%); }
+:root:not(.bt-perf):not(.bt-calm) .eqx-rings.low .hp { animation: eqx-lowhp 1s steps(2) infinite; }
+@keyframes eqx-lowhp { 50% { opacity: .35; } }
+
+/* ── The depth gauge: the dungeon only (a floor label B<n>F), down the right edge ── */
+.bt-screen > .eqx-depth { position: absolute !important; z-index: 4 !important; right: 6px; left: auto; margin: 0; top: 50vh; bottom: 12vh; width: 104px; pointer-events: none; color: var(--eq-bone); }
+.eqx-depth .hd { position: absolute; right: 0; top: -22px; font: italic 800 11px/1 var(--cond, "Avenir Next Condensed", sans-serif); letter-spacing: .3em; color: var(--eq-red2); text-transform: uppercase; white-space: nowrap; }
+.eqx-depth .shaft { position: absolute; right: 2px; top: 0; bottom: 0; width: 12px; overflow: hidden; background: rgba(246, 239, 233, .06); box-shadow: inset 0 0 0 1px rgba(215, 16, 44, .45); }
+.eqx-depth .fill { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--f) * 100%); background: linear-gradient(var(--eq-blood), var(--eq-crim)); transform-origin: top; }
+.eqx-depth .ticks { position: absolute; right: 16px; top: 0; bottom: 0; width: 10px; opacity: .8;
+  background: repeating-linear-gradient(transparent 0 calc(5% - 1px), rgba(255, 90, 95, .55) calc(5% - 1px) 5%); }
+.eqx-depth .bub { position: absolute; left: 30%; top: calc(var(--f) * 100% - 8px); width: 4px; height: 4px; border-radius: 50%; border: 1px solid var(--eq-red2); opacity: 0; }
+.eqx-depth .blk { position: absolute; right: 30px; top: calc(var(--y) * 100%); translate: 0 -50%; font: 700 9px/1 var(--sans, "Avenir Next", sans-serif); letter-spacing: .12em; text-transform: uppercase; color: var(--eq-ash); white-space: nowrap; text-shadow: 0 0 6px #000; }
+.eqx-depth .blk.here { color: var(--eq-red2); }
+.eqx-depth .mark { position: absolute; right: 0; top: calc(var(--f) * 100%); translate: 0 -50%; display: flex; align-items: center; gap: 4px; }
+.eqx-depth .lv { padding: 3px 6px; text-align: right; background: var(--eq-ink); box-shadow: inset 0 0 0 1px var(--eq-red); }
+.eqx-depth .lv b { display: block; font: italic 900 18px/.9 var(--cond, "Avenir Next Condensed", sans-serif); color: var(--eq-bone); }
+.eqx-depth .lv small { display: block; font: 700 9px/1.2 var(--sans, "Avenir Next", sans-serif); letter-spacing: .1em; color: var(--eq-red2); }
+.eqx-depth .wl { width: 16px; height: 2px; background: var(--eq-red); box-shadow: 0 0 8px var(--eq-red); }
+:root:not(.bt-perf) .eqx-depth .fill { animation: eqx-filldown 1.4s .3s cubic-bezier(.6, 0, .2, 1) both; }
+:root:not(.bt-perf) .eqx-depth .bub { animation: eqx-bub 3.4s linear infinite; } .eqx-depth .bub.b2 { left: 55%; animation-delay: 1.3s; } .eqx-depth .bub.b3 { animation-delay: 2.4s; }
+:root:not(.bt-perf) .eqx-depth .wl { animation: eqx-blink 1.2s ease-in-out infinite; }
+@keyframes eqx-filldown { from { transform: scaleY(0); } }
+@keyframes eqx-bub { 15% { opacity: .9; } to { transform: translateY(-120px); opacity: 0; } }
+@keyframes eqx-blink { 50% { opacity: .3; } }
+/* the battle: shorter, on the left under the floor label (the right side is Solar's portrait and the commands) */
+.bt-screen.bt-battle > .eqx-depth { top: 13vh; bottom: auto; left: 8px; right: auto; height: min(24vh, 210px); }
+.bt-battle > .eqx-depth .blk { display: none; }
+@media (max-width: 700px), (max-height: 520px) { .eqx-depth { display: none; } }
+
+/* ── A pick slams across the screen ── */
+.bt-screen > .eqx-slam { position: absolute !important; z-index: 40 !important; left: 0; right: 0; top: 34%; text-align: center; pointer-events: none; opacity: 0; animation: eqx-slam .9s cubic-bezier(.2, 1, .3, 1); }
+.eqx-slam b { display: inline-block; padding: .05em .5em; font: italic 900 clamp(56px, 9vw, 140px)/1 var(--cond, "Avenir Next Condensed", sans-serif); text-transform: uppercase; color: var(--eq-bone);
+  background: var(--eq-crim); clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%); text-shadow: .05em .05em 0 var(--eq-ink); }
+@keyframes eqx-slam { 0% { opacity: 0; transform: scale(2.4) rotate(-8deg); } 18% { opacity: 1; transform: scale(.94) rotate(-4deg); } 30% { transform: scale(1) rotate(-4deg); } 75% { opacity: 1; } 100% { opacity: 0; transform: translateX(30vw) skewX(-30deg) rotate(-4deg); } }
+@media (prefers-reduced-motion: reduce) { .eqx-cdial *, .eqx-depth *, .eqx-rings *, .bt-mi.sel > span { animation: none !important; transition: none !important; } .eqx-slam { display: none; } }
