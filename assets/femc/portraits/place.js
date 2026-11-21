@@ -123,6 +123,7 @@ window.FEMC_PORTRAIT_PLACE = {
   "ignis": [0.498, -3.5, 8.5, 1.1, 0],
   "ikutsuki": [0.554, 0, 6, 1.28, 0],
   "jaehyuk": [0.445, 0.5, 0.5, 1.02, 1],
+  "jaehyuk-equinox": [0.509, 0.5, 0.5, 1.02, 1],
   "jaehyuk-hoax": [0.512, 0, 3.5, 1.14, 0],
   "jaehyuk-hoax-school": [0.508, -0.5, 5, 1.14, 0],
   "jaehyun": [0.457, 0, 2, 1.04, 1],
