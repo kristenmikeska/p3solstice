@@ -478,6 +478,77 @@ window.FEMC_GAME_PROLOGUE = {
     { n: "Haechan put his foot on it. Nobody said anything." },
     { n: "Then the gate at the front of the school banged open, and there were feet on the gravel, a lot of them, and somebody shouting her name in a voice that cracked in the middle, and a dog barking, and barking, and barking." },
 
+    // Nov 20 2026 (Kat: the intro jumped from the well straight to the lounge): the others reach the courtyard, then the walk home.
+    { n: "Koromaru got there first. He always would have. He came round the corner of the building low and white and flat out, his claws skittering on the flagstones, and he didn't bark at her, he didn't jump, he hit her in the chest with his whole body and his whole weight and knocked her back on her heels between the two boys, and then he stood on her, front paws on her shoulders, and whined, a high thin sound she had never once heard him make, and put his nose in her neck and kept it there." },
+    { n: "She got her arms round him. He was warm. He was shaking. His collar was cold against her jaw and the little tag on it rang once, and she held on to him with her face in the fur at his neck and breathed, and for a moment that was all there was, a dog and the smell of a dog, the most ordinary smell in any world." },
+    { n: "Then the rest of them came round the corner." },
+    { n: "Not together. Nobody had come from the same place. They came in twos and threes and alone, out of the red, from every side of the town where they'd woken up or gone looking, and every single one of them did the same thing when they saw her: stopped, all at once, as if the air in the courtyard had turned solid. Yukari with her cardigan buttoned wrong and her hair in her face. Junpei with no cap, which was wrong, which was the first thing Solar noticed, that she'd never seen him outside without it. Fuuka holding her side, out of breath, her phone still lit in her hand. Ken. Mitsuru, in her robe with a coat thrown over it, the hem of the robe wet to the knee." },
+    { ifFlag: 'eqx-from-true', then: [
+      { n: "And then she watched them remember." },
+      { n: "It happened to all of them at once. A year, landing on them in the time it took to breathe in. She saw it go across Yukari's face first, a flinch, like someone had said her name from very close behind her, and then both of Yukari's hands came up over her mouth. Junpei sat down. Not on purpose. His legs just stopped, and he sat down on the paving where he stood, and stared at her. Ken started crying without any sound at all, standing very straight, the way he'd been taught to stand. Mitsuru went so white that Aigis, coming up last and silent behind her, put a hand under her elbow without being asked." },
+      { s: 'junpei', f: 'surprised', t: "...Oh. Oh, no. Oh, *no*, I—" },
+      { s: 'yukari', f: 'sad', t: "Don't. Junpei. Not yet. Just— not yet." }
+    ], else: [
+      { n: "Aigis came last, without hurrying, and stood behind them all with her hands folded, and Solar saw her look once at the well and once at the rope and once at Haechan's foot on it, and file all three away." },
+      { s: 'yukari', f: 'sad', t: "...You *idiot*. You absolute— where *were* you?" },
+      { n: "She didn't wait for an answer. She came across the courtyard and dropped to her knees on the paving and put her arms round Solar and the dog both, which took some doing, and held on so hard it hurt, and said *idiot* twice more into her wet shoulder, quieter each time, until it wasn't a word anymore." }
+    ] },
+    { n: "Behind them came the others. Hanni and Hyein in their party dresses with dorm blankets round their shoulders like capes, Hyein's heels in her hand, both of them barefoot and limping and not caring. Yunjin, alone, walking, not running, because Yunjin did not run toward things, with her jaw set and her eyes on Solar the whole way across the courtyard as if she might vanish if she blinked. Minji with her camera hanging off her wrist by the strap, swinging, forgotten. Jaehyun, his coat open, his breath coming hard, who stopped at the edge of the paving and put one hand flat on the wall of the school, and stayed there, holding himself up, and didn't come closer. Jungwon beside him, with his phone in one hand and his watch turned to the inside of his wrist, which she had never seen him do." },
+    { ifFlag: 'eqx-from-hoax-jihoon', else: [
+      { n: "And Jihoon, last, at a jog that turned into a walk the moment he saw her, as if he'd suddenly remembered he was cool, with Cherry beside him carrying both their bags and rolling her eyes so hard it had to hurt." }
+    ] },
+    { n: "Nobody said anything for a long time. There were too many of them for the courtyard, and too many things to say, and the red light lay on all of them the same." },
+    { choose: [
+      { t: "(Keep holding Koromaru.)", then: [
+        { n: "She didn't let go of the dog. She kept her face in his fur and her arms round his neck, and he stood on her and let her, and whined once more, softer, and then stopped, and was just there, and breathing." },
+        { s: 'ken', f: 'sad', t: "...He knew. Before any of us. He was at your door. He was at the front door when the clock stopped, crying at it, and he wouldn't come away." },
+        { n: "Ken's voice cracked on *away*. He was trying very hard to stand up straight. Koromaru's tail moved once against the flagstones, slow, as if to say: and I was right." }
+      ] },
+      { t: "(Hold a hand out to Hanni and Hyein.)", then: [
+        { n: "She held one hand out over Koromaru's back, palm up, and Hanni and Hyein came across the courtyard at once, as if they'd been waiting for permission, and got down on the cold paving in their party dresses, and Hyein took the hand and held it in both of hers and pressed it to her own cheek, and Hanni put her arms round all of it, girl and dog and girl, and closed her eyes." },
+        { s: 'hyein', f: 'sad', t: "I'm holding it. I'm holding it. See? Hanni, look, it's a *real hand*—" },
+        { s: 'hanni', f: 'serious', t: "I see it. I see it. Don't let go." }
+      ] },
+      { t: "(Look for Yunjin.)", then: [
+        { n: "She looked past the dog and the others and found Yunjin at the back, still standing, still not running, her hands in fists at her sides." },
+        { n: "Yunjin looked back at her for a long second. Then she looked at the well, and the gold rope over its lip, and Haechan's foot on the rope, and her mouth went thin." },
+        { s: 'yunjin', f: 'serious', t: "The river's quiet now. I'm telling you because I want it on record that I checked." },
+        { s: 'yunjin', f: 'sad', t: "...I'm coming over there. Don't say anything nice. I'm just coming over there." }
+      ] }
+    ] },
+    { n: "It was Mitsuru who moved first, in the end. Of course it was. She came across the courtyard in her wet robe and her coat, and crouched down in front of Solar, and looked at her, carefully, the way she would have looked at a report, top to bottom: eyes, hands, the scrapes on her knees, her bare feet. Her own hands didn't touch Solar. They stayed folded on her knees, very still, so still that Solar understood they were shaking." },
+    { s: 'mitsuru', f: 'neutral', t: "Can you walk?" },
+    { s: 'solar', f: 'neutral', t: "I think so." },
+    { s: 'mitsuru', f: 'serious', t: "Then we're going home. All of us. Now." },
+    { n: "She stood and turned to the well, and looked down at the rope under Haechan's shoe for a long moment, and something in her face closed like a door." },
+    { s: 'mitsuru', f: 'serious', t: "Nobody touches that. Nobody pulls it up and nobody follows it down. Not tonight, and not alone, ever. Is that understood?" },
+    { s: 'haechan', f: 'neutral', t: "...Wasn't planning to. I've been down. It's not great." },
+    { n: "He took his foot off the rope. It didn't move. Everybody watched it not move, for longer than was reasonable, before anybody turned their back on it." },
+
+    { place: 'Iwatodai · The Way Home', time: 'The Dark Hour', bg: 'darkhour-iwatodai-street', music: 'mystery' },
+    { n: "They walked her home through the red." },
+    { n: "There was no other way to do it. No trains in the hour, no taxis, nothing that ran. So they walked, all of them, down the hill from the school and along the main road toward the river, a clump of people in pajamas and party clothes and coats with a dog in the middle, past the coffins." },
+    { n: "The coffins were where people had been. At the bus stop. Outside the konbini, one with a shopping basket still standing on the pavement beside it. A tall one and a little one at the crossing, side by side, waiting for a light that wasn't going to change. Nobody walked too close to them, and nobody said why." },
+    { n: "She was barefoot. She hadn't noticed until the asphalt. It was cold, and gritty, and wet in places where nothing had rained." },
+    { s: 'junpei', f: 'happy', t: "Okay, I'll carry you. Piggyback. I'm offering. This is a one-time offer from Iori Junpei, ace defender, very strong back." },
+    { s: 'solar', f: 'happy', t: "You hurt your back carrying a bag of rice in March." },
+    { s: 'junpei', f: 'surprised', t: "That was *one time* and it was a *big bag*— wait. Wait. You remember that?" },
+    { n: "He stopped in the middle of the road. Everybody stopped with him. He looked at her with his mouth open, and then he laughed, a big cracked laugh that went off the dead shop fronts and came back, and wiped his face hard with the back of his wrist, and kept walking, and didn't say anything else for a whole block." },
+    { n: "In the end Hyein gave her the heels, which were two sizes too small and which Solar wore with the backs folded down like slippers, and Hyein walked barefoot beside her on the cold road and said it didn't hurt, and was lying, and Hanni took off her own socks and made Hyein put them on, and then Hanni was barefoot, and it went on like that, nobody letting anybody be the one who was cold, all the way to the river." },
+    { n: "Haechan walked at the back. She knew without looking. Every time she looked anyway, he was there, ten steps behind the last of them, with his scraped hands in his jacket pockets and his eyes not on her but on the road behind them, on the dark the way they'd come, the way you walk at the back of a group at night when you think something might be following it." },
+    { n: "Akihiko walked at her shoulder. Not touching. Close enough that if she went down, she wouldn't hit the ground. He'd fallen in there at the school gate without asking and he didn't move out of it once, not at the crossing, not on the bridge, not when Jungwon came up on her other side and the two of them looked at each other over her head and arrived, silently, at some arrangement she wasn't consulted on." },
+    { place: 'Iwatodai · Moonlight Bridge', time: 'The Dark Hour', bg: 'darkhour-moonlight-bridge', soft: true },
+    { n: "On the bridge she stopped and looked down at the water." },
+    { n: "It lay in the river below them flat and dark red and perfectly still, a long red mirror with the moon in it, and the moon in it was the wrong size. Bigger than the one in the sky. Closer. Nobody else had stopped. Nobody else was looking. She watched the moon in the water for a breath, two, and on the third breath it blinked." },
+    { n: "She didn't say anything. She started walking again, a little faster, and Akihiko's shoulder came with her, and behind them all, at the back, she heard Haechan's footsteps stop on the bridge for exactly as long as hers had, and then start again, faster too." },
+    { place: 'Iwatodai Dorm · Front Steps', time: 'The Dark Hour', bg: 'iwatodaidorm-front-night', soft: true },
+    { n: "The dorm was dark, every window, except one on the second floor. Hers. Gold. The lamp somebody had left on." },
+    { n: "Fuuka got the front door open with a key she was holding so tightly it had left a mark in her palm, and stood aside to let them in, and as Solar went past her she said, very quietly, not quite to anyone," },
+    { s: 'fuuka', f: 'sad', t: "I couldn't hear you. For an hour. I listened for you everywhere, the whole town, and you weren't anywhere. I thought that meant—" },
+    { s: 'fuuka', f: 'neutral', t: "...It doesn't matter what I thought. You're loud now. You're the loudest thing in the city. I'm never going to stop listening to it." },
+    { n: "Solar went up the front steps in a stranger's heels with a dog against her legs and half the town behind her, into the dark lounge, where the clock over the television said ten to one and wasn't moving." },
+    { n: "It was very nearly the hour's end. Nobody went to bed." },
+
     { place: 'Iwatodai Dorm · Lounge', time: 'Late Night', bg: 'iwatodaidorm-livingroom-night-spring', music: 'tender', date: '4/7' },
     { dark: false },
     // CG: eqx-lounge-full — a crowded dormitory lounge at two in the morning, every couch and armrest and bit of floor taken by young people in pajamas, party clothes and coats, a dog in the middle, Solar in a towel at the center of it.
@@ -492,8 +563,7 @@ window.FEMC_GAME_PROLOGUE = {
     { n: "Akihiko leaning on the wall by the stairs with his arms folded, still in his tracksuit, grass on his knees. He was looking at her enough for both of them." },
     { cg: null },
     { ifFlag: 'eqx-from-true', then: [
-      { n: "Nobody in S.E.E.S. had said much since the courtyard. They'd come round the corner of the school at a run, all of them, with Koromaru out ahead, and seen her on her knees on the flagstones between two boys, and stopped, every one of them, as if they'd run into glass." },
-      { n: "And then remembered. She'd watched it happen. All of them at once, a year landing on them in the time it took to breathe in, and Junpei had sat down on the paving where he stood, and Yukari had put both hands over her mouth, and Ken had started crying without any sound, and Mitsuru had gone so white that Aigis had put a hand under her elbow." },
+      { n: "Nobody in S.E.E.S. had said much since the courtyard. Junpei had held it in the whole way home. He'd managed one block. Then two. Then the whole bridge. In the lounge, under the lamps, he stopped managing." },
       { s: 'junpei', f: 'sad', t: "...I called it the guest room. Your room. I called it the *guest room*, I walked past it every day, I—" },
       { s: 'yukari', f: 'sad', t: "Junpei." },
       { s: 'junpei', f: 'sad', t: "We *forgot* you, Yuka-tan. How do you forget a whole— she lived *here*—" },
