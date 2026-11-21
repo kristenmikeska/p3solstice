@@ -57,11 +57,11 @@
 .eqx-fx { position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; }
 .eqx-fx i { position: absolute; pointer-events: none; }
 .eqx-fx .vig { inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 50%, rgba(10, 3, 4, .6)); }
-.eqx-fx .grain, .gs > .eqx-grain { position: absolute; inset: -50%; pointer-events: none; opacity: .08; mix-blend-mode: overlay; background: var(--eq-grain); }
+.eqx-fx .grain, .gs > .eqx-grain { position: absolute; inset: -10%; pointer-events: none; opacity: .5; background: var(--eq-grain); will-change: transform; contain: strict; } /* Nov 21: no overlay blend, smaller layer (lag) */
 .eqx-fx .scan { left: 0; right: 0; top: -12vh; height: 9vh; background: linear-gradient(transparent, rgba(215, 16, 44, .06), transparent); opacity: 0; }
 .gs > .eqx-grain { z-index: 4; }
 :root:not(.eqx-still) .eqx-fx .vig { animation: eqx-breathe 7s ease-in-out infinite; }
-:root:not(.eqx-still) :is(.eqx-fx .grain, .gs > .eqx-grain) { animation: eqx-grain .5s steps(4) infinite; }
+:root:not(.eqx-still) :is(.eqx-fx .grain, .gs > .eqx-grain) { animation: eqx-grain 1s steps(4) infinite; }
 :root:not(.eqx-still) .eqx-fx .scan { opacity: 1; animation: eqx-scan 9s linear infinite; }
 @keyframes eqx-breathe { 50% { opacity: .65; } }
 @keyframes eqx-grain { 25% { transform: translate(-3%, 2%); } 50% { transform: translate(2%, -3%); } 75% { transform: translate(-2%, -1%); } }

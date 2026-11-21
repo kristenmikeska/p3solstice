@@ -27,6 +27,17 @@
   const retrigger = (el, cls) => { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
 
   /* ── Motion flags, re-read whenever something is drawn (the settings can change mid-game) ── */
+  // Grain baked once into a small PNG (Nov 21, Kat noticed lag when choices came up): the SVG feTurbulence noise was
+  // re-rasterised on every repaint under a full-screen overlay blend. A plain PNG tile is drawn once and only moved.
+  (function bakeGrain() {
+    try {
+      const n = 160, c = document.createElement('canvas'); c.width = c.height = n;
+      const x = c.getContext('2d'), img = x.createImageData(n, n), d = img.data;
+      for (let i = 0; i < d.length; i += 4) { const v = Math.random() * 255 | 0; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 40; }
+      x.putImageData(img, 0, 0);
+      root.style.setProperty('--eq-grain', `url(${c.toDataURL('image/png')})`);
+    } catch (e) {}
+  })();
   function flags() {
     let st = {};
     try { st = G()?.settings?.() || {}; } catch (e) { st = {}; }
