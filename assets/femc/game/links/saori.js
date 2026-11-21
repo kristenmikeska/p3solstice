@@ -300,7 +300,7 @@
           { n: "Solar reached across, took the brass stamp, rolled the date wheels with her thumb, stamped the card with enormous care, the way she'd watched Saori do it a hundred times, slid the magazine back across the desk, and looked at Ōmori with nothing on her face at all. Ōmori waited for something. Nothing came. She took the magazine and went, and at the door she glanced back, uncertain, which Solar suspected didn't happen to her much." }
         ] },
         { t: "She is brave. Thanks for noticing.", notes: 2, then: [
-          { s: 'omori', t: "...Sure. Anytime, senpai." },
+          { s: 'omori', t: "...Sure. Anytime, Solar-san." },
           { n: "She took the magazine herself. The smile stayed on her face all the way to the door, a little too long, like a light left on in an empty room." }
         ] },
         { t: "What's that supposed to mean?", notes: 1, then: [
@@ -451,7 +451,7 @@
           { n: "It wasn't, though. Everybody at the table could tell it wasn't." }
         ] }
       ] },
-      { s: 'omori', t: "Oh, and you'd know all about educational, wouldn't you, senpai? The transfer from the dorm full of boys. My friend lives on your street. She says you come home at one in the morning. What do you even do out there?" },
+      { s: 'omori', t: "Oh, and you'd know all about educational, wouldn't you, Solar-san? The transfer from the dorm full of boys. My friend lives on your street. She says you come home at one in the morning. What do you even do out there?" },
       { n: "Solar had a dozen answers. All of them dry, all of them ready, all of them true in a way nobody at this table would ever be able to check, and she opened her mouth to pick one, and never got to." },
       { s: 'saori', f: 'serious', t: "Don't." },
       { n: "Saori was standing. Solar hadn't seen her stand. Her voice wasn't loud. It was just completely, frighteningly level, the voice she used for due dates, and it went all the way to the back of the room and didn't come back." },
@@ -713,9 +713,9 @@
     { place: 'Iwatodai Strip · Bookworms', time: 'After School', scene: [
       { n: "Bookworms was the secondhand shop on the Strip with the bell over the door and the old couple behind the counter, the husband asleep in a chair with a newspaper over his chest and the wife reading with her glasses on the end of her nose, and it smelled of dust and paper and the kerosene heater ticking in the back. Saori came here, she said, the way other people went to the shrine. Solar had come with her because she'd been asked, and because it was cold out, and because she'd stopped needing reasons." },
       { n: "They'd been there an hour. Saori had found a lighthouse book and a book about the history of umbrellas, which she said was a sign, and was standing in the poetry aisle with both of them held against her chest when she went very quiet, and stayed quiet, and Solar turned around." },
-      { s: 'saori', f: 'sad', t: "You're a third-year." },
-      { s: 'solar', f: 'sad', t: "...I've been a third-year all year." },
-      { s: 'saori', f: 'sad', t: "I know. I knew. I just didn't do the math. I always do the math. I didn't do it on purpose. Third-years leave in March. You'll graduate and the chair will just be a chair." },
+      { s: 'saori', f: 'sad', t: "You're not from here." },
+      { s: 'solar', f: 'sad', t: "...I've never been from here." },
+      { s: 'saori', f: 'sad', t: "I know. I knew. I just didn't do the math. I always do the math. I didn't do it on purpose. Transfers leave when the year ends. You'll go in March and the chair will just be a chair." },
       { n: "The heater ticked. The old man behind the counter turned a page in his sleep. Solar looked at Saori in the narrow aisle with the books held against her like a shield, and thought about March, and about everything between here and March that she couldn't see the far side of, and didn't know what to say that would be true." },
       { choose: [
         { t: "Keep the chair anyway.", notes: 3, then: [

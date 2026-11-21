@@ -17,9 +17,9 @@ window.FEMC_GAME_CLUBS = {
       { place: 'Gekkoukan High · Tennis Courts', time: 'After School' },
       { n: "The sign-up sheet had hung outside the gym for two weeks with the same eleven names on it, and Solar had written hers at the bottom in the gap between a first-year's careful kanji and somebody's doodle of a racket with a face, and that, apparently, was all it took, because by the next practice she was standing at the gate of the tennis courts in borrowed shorts with a borrowed racket and the distinct feeling of having signed something without reading the back." },
       { n: "The courts ran in two rows along the edge of the grounds. The front four were bright and busy behind the fence, where the team proper was running a drill to a voice that carried all the way to the gym, and the back two were tucked behind the clubhouse, older, the lines gone soft, a crack across one service box that somebody had filled with white tape. The back two were where the sheet had sent her." },
-      { s: 'chiba', t: "You're the new one. Third-year, right? Same as me. Nobody joins in third year. I love it. Welcome to the back courts, which is where tennis comes to have a nice time." },
+      { s: 'chiba', t: "You're the new one. Second-year, right? Nobody joins in second year. I love it. Welcome to the back courts, which is where tennis comes to have a nice time." },
       { n: "Chiba was tall and unhurried, with her hair in a low knot and a cardigan over her whites that nobody had ever managed to make her take off, and she had the calm, faintly amused manner of someone who had quit the competitive team in her first year and never once regretted it. She said so in the first minute, cheerfully. She'd liked tennis more than she liked winning, and the front courts had found that very confusing." },
-      { s: 'tsuji', t: "Chiba-senpai, you can't open with that, it sounds like a cult. Hi! Tsuji, second-year. I'm good, I'm not on the team, don't ask, it's political." },
+      { s: 'tsuji', t: "Chiba-senpai, you can't open with that, it sounds like a cult. Hi! Tsuji, first-year. I'm good, I'm not on the team, don't ask, it's political." },
       { s: 'nishi', t: "...Nishi. First-year. Sorry. Hello." },
       { n: "Nishi was the smallest person Solar had ever seen holding a racket, and she held it the way you'd hold a frying pan someone had handed you hot, and every time a stray ball came off the front courts and over the clubhouse roof she ducked, a full flinch from the shoulders, even when it landed nowhere near her." },
       { ifRank: { rio: 1 }, then: [
@@ -46,7 +46,7 @@ window.FEMC_GAME_CLUBS = {
         { t: "(Feed Nishi with a little backspin, so the ball sits up and waits for her.)", stat: { proficiency: 1 }, needs: { proficiency: 10 }, hide: true, then: [
           { n: "Solar dropped the ball and brushed under it with the strings as it came up, a small soft chop, and it crossed the net, bounced, and checked, almost stopped, hanging in the air at Nishi's waist like it was being polite." },
           { n: "Nishi hit it. With her eyes open, mostly by accident. It went over. So did the next one, and the one after, because every ball arrived in the same place at the same lazy height and gave her a whole extra half second to be afraid in and then not be." },
-          { s: 'chiba', t: "...Where did you learn to feed with slice? I've been trying to teach Tsuji that for a year." },
+          { s: 'chiba', t: "...Where did you learn to feed with slice? I've been trying to teach Tsuji that since she joined." },
           { s: 'tsuji', t: "And I've been refusing to learn it for a year. That's commitment." },
           { s: 'nishi', t: "It waits for you. Sorry. The ball. It waits." }
         ] }
@@ -321,7 +321,7 @@ window.FEMC_GAME_CLUBS = {
         { choose: [
           { t: "Nishi, you're in. I'll practice with you every week until then.", stat: { kindness: 1 }, then: [
             { s: 'nishi', t: "I... you can't just put me in." },
-            { s: 'solar', f: 'happy', t: "I'm a third-year. I can do anything." },
+            { s: 'solar', f: 'happy', t: "I'm eighteen. I can do anything." },
             { n: "Nishi looked at her, and then, very slowly, held out her hand to Tsuji for the pen, and wrote her own name on the back of Tsuji's other hand, in tiny careful letters, under Tsuji's." }
           ] },
           { t: "(Write your name first. Let her see it's not scary.)", stat: { courage: 1 }, then: [
@@ -467,9 +467,9 @@ window.FEMC_GAME_CLUBS = {
         { n: "When she was done it pulled left slightly less, and shrieked slightly more, and Chiba declared it a draw." }
       ] },
       { id: 'tn-q-rumor', scene: [
-        { s: 'tsuji', t: "So there's this rumor going around about a third-year who runs at five in the morning and never seems tired and has a really intimidating face. Apparently she's secretly a spy." },
+        { s: 'tsuji', t: "So there's this rumor going around about a second-year who runs at five in the morning and never seems tired and has a really intimidating face. Apparently she's secretly a spy." },
         { s: 'solar', f: 'neutral', t: "Tsuji. That's me." },
-        { s: 'tsuji', t: "I know. I started it. I wanted to see how far it'd get. It's on the second floor now." }
+        { s: 'tsuji', t: "I know. I started it. I wanted to see how far it'd get. It's on the third floor now." }
       ] },
       { id: 'tn-q-water', scene: [
         { n: "Halfway through the drill Nishi appeared at Solar's elbow with a cup of water from the jug, held out in both hands, without having been asked, and went straight back to her own court before Solar could thank her." },
@@ -531,7 +531,7 @@ window.FEMC_GAME_CLUBS = {
       { place: 'Gekkoukan High · Library', time: 'After School' },
       { n: "The library on a Tuesday afternoon smelled of floor wax and warm radiators and the particular dust that comes off paper nobody has opened in a long time, and the light came in through the tall windows at a slant and lay across the long tables in pale stripes, and the only sound was the brass date stamp at the desk going down, and down, and down, like a slow and very polite heartbeat." },
       { n: "The woman behind the desk had reading glasses on a beaded chain and a cardigan the color of weak tea, and she looked at Solar over the top of the glasses for exactly as long as it took Solar to ask, and then took the glasses off, which seemed to be how she smiled." },
-      { s: 'ozawa', t: "Committee seats are decided by homeroom in April, I'm afraid. Two to a class. And third-years are excused for their exams, so nobody ever asks." },
+      { s: 'ozawa', t: "Committee seats are decided by homeroom in April, I'm afraid. Two to a class, and 2-F's were spoken for before you ever arrived." },
       { s: 'ozawa', t: "But I have never in my life turned away a volunteer. Volunteers get all the work and none of the armband. Is that alright?" },
       { n: "It was more than alright. It was, Solar realized as Ms. Ozawa wrote her name in a ledger in green ink, exactly what she'd wanted without knowing it: a place to be on Tuesdays and Thursdays that came with a job and didn't come with a title." },
       { s: 'kuga', t: "Kuga. 3-C. Committee chair. We use the Nippon Decimal Classification here. Do you know it? You don't. That's fine. Nobody does. They think it's just numbers. It isn't just numbers." },
@@ -690,7 +690,7 @@ window.FEMC_GAME_CLUBS = {
       ] },
       { id: 'lb-s-overdue', scene: [
         { place: 'Gekkoukan High · Library', time: 'After School' },
-        { n: "Once a month the overdue notices went out, little pink slips that had to be hand-delivered to homerooms, and Kuga gave Solar the third-years' pile because, he said, third-years were frightening and she was one, so it evened out." },
+        { n: "Once a month the overdue notices went out, little pink slips that had to be hand-delivered to homerooms, and Kuga gave Solar the third-years' pile because, he said, third-years were frightening and so was she, so it evened out." },
         { n: "Most of them were easy. A girl in 3-A who'd forgotten. A boy in 3-D who swore the book was in his locker and then found it there and looked at it with real betrayal. And one, at the bottom of the pile, for a boy on the kendo team who had borrowed a book about the history of the katana in his first year and had not been seen with it since." },
         { n: "He was in the corridor outside the kendo hall, enormous, in his practice gear with his helmet under his arm, and he took the pink slip and read it and went, slowly, the color of a tomato." },
         { s: 'solar', f: 'neutral', t: "It's two years overdue." },
@@ -1276,7 +1276,7 @@ window.FEMC_GAME_CLUBS = {
       { n: "Officially, according to the form on the door, this was the Computer Literacy Research Circle. Unofficially, according to the much smaller piece of paper taped underneath it, in a careful hand, it was the gaming club, and there were three of them, and they all turned around in their chairs at once when Solar came in, like owls." },
       { s: 'hayato', t: "Hayato. Third-year. President. You're the one who signed the sheet. I've calculated that there's a seventy percent chance you thought this was the actual computer club." },
       { n: "He was thin and very upright, with his tie loosened exactly two centimeters, and he had a black notebook open on the desk beside his keyboard full of numbers in tiny columns, frame data, he said, when she looked at it, as if that explained anything." },
-      { s: 'yuzu', t: "Ignore him, he does percentages when he's nervous. Yuzu! Second-year. I do rhythm games. I have wrist problems. They're worth it." },
+      { s: 'yuzu', t: "Ignore him, he does percentages when he's nervous. Yuzu! First-year. I do rhythm games. I have wrist problems. They're worth it." },
       { s: 'kenji', t: "Kenji. First-year. I'm mostly in Innocent Sin Online. My guild needs me. Sorry. I'm AFK in real life a lot." },
       { s: 'yuzu', t: "He means he's not here. Even when he's here. He's a healer in that game. He keeps forty people alive and he can't remember to eat lunch." },
       { n: "Hayato explained the system. On Wednesdays they had the computer room, because the actual computer club had dissolved two years ago and nobody had told the teachers. On the school machines, in a folder called Typing Practice, a president from 2004 had hidden an old castle-building strategy game that ran over the school network, and nobody had ever found it, and they would like that to stay true." },

@@ -27,8 +27,8 @@
    Haechan now lives in the dorm (r7). Hanni never hands it over: r8 she stops Hyein mid-sentence; r9 she took Hyein's
    "make him ask her home" speech away. r3 notices Akihiko (gated on his rank). Arcana: '?' (open question, plot doc §16.6).
    Ranks 11-15 (maxRank 15; meter ranks, 2026-10-22 batch): 2/1 Chagall (the third receipt), 2/8 Chagall then the dorm kitchen
-   (her cold; Solar does the fruit), 2/15 the mall's flower stall (Solar picks her own graduation flowers; the bouquet Hanni
-   brings on 3/5 is ordered here), 2/22 the riverside (the heavy truth from rank 4), 3/1 Chagall (the notebook's last page;
+   (her cold; Solar does the fruit), 2/15 the mall's flower stall (Solar picks her own flowers for graduation day; she's a second-year
+   seeing the third-years off, and the bouquet Hanni brings on 3/5 is ordered here), 2/22 the riverside (the heavy truth from rank 4), 3/1 Chagall (the notebook's last page;
    sets hanni-r15). The route is locked by then: each rank has one key passage branched by heading (H / S / R / stay / true)
    and reads hanni-pinky (r14) only in passing; she's a friendship link, so no romance branch. Every path's best answers
    total 12 notes. stretchHangouts: three February hangouts for a meter a rank scene didn't fill. afterMax 'handover' steps
@@ -858,7 +858,7 @@
     ] },
 
     { after: '2/1', title: '11: the third receipt', place: 'Paulownia Mall · Chagall Café', time: 'After School', music: 'tender', scene: [
-      { n: "February came in on a Monday, gray and stiff with cold, and the third-years at Gekkoukan went to free attendance, which meant half of Solar's class had simply stopped existing between one Friday and the next, and the other half came in anyway and sat at their desks with their coats on, and Solar, who could have stayed in bed, didn't, and went to the café after school the way you'd go home." },
+      { n: "February came in on a Monday, gray and stiff with cold, and the third-years at Gekkoukan went to free attendance, which meant the whole floor above Solar's class had simply stopped existing between one Friday and the next, and 2-F sat at its desks with its coats on and listened to the quiet overhead, and Solar went to the café after school the way you'd go home." },
       { n: "Hanni was at the window table. Two iced coffees, in February, because the café was heated like a greenhouse and she refused, she said, to let the weather tell her what to drink. One straw still in its paper. And in front of her, smoothed flat on the wood under both hands, a new receipt, long and white and completely empty, the owner's latest crooked printing, still curling at the ends like it wanted to roll itself back up." },
       { s: 'hanni', f: 'happy', t: "Sol! Look. It's the third one. He saved it for me on Friday and said *for February,* in English. He's been practicing. I nearly died at the counter." },
       { s: 'hanni', f: 'neutral', t: "It's the last one. I mean, not the last receipt, he'd give me a hundred. It's the last one I'm starting here. So I want to do it properly." },
@@ -1108,7 +1108,7 @@
 
     { after: '2/15', title: '13: she hasn\'t picked', place: 'Paulownia Mall · Flower Stall', time: 'After School', music: 'day', scene: [
       { n: "The flower stall in February had gone red for the fourteenth and was going back, slowly, a bucket at a time, the cellophane roses marked down to half and then to nothing and given away to anyone who looked like they needed one, and Hanni had walked Solar there from the café by the arm without saying where they were going, and stopped in front of it, and turned her by the shoulders to face the buckets, like the mirror." },
-      { s: 'hanni', f: 'happy', t: "Okay. Graduation's on the fifth. I'm bringing you flowers. That's not a question, that's happening, I've already got Hyein on wrapping." },
+      { s: 'hanni', f: 'happy', t: "Okay. Graduation's on the fifth. You're not graduating, I know, I don't care. I'm bringing you flowers. That's not a question, that's happening, I've already got Hyein on wrapping." },
       { s: 'hanni', f: 'serious', t: "But you told me once you've never picked. You didn't know what kind you liked. Nobody's ever asked you, they just handed you whatever went with the dress." },
       { s: 'hanni', f: 'neutral', t: "So pick. Any of them. Take as long as you want. I'm not going to say anything. Look at my face. My face isn't saying anything." },
       { n: "Her face was saying a great deal. It was saying *please pick the yellow ones* and *no, don't, pick what you want* and *oh, those are pretty* in quick succession, and she knew it, and turned around and looked at the bus stop instead, very hard, so as not to cheat." },
@@ -1188,7 +1188,7 @@
           ] }
         ] }
       ] }] }] },
-      { n: "Hanni ordered the graduation bouquet. She did it at the counter with a notebook page of instructions in Japanese she had clearly made someone at the dorm write out for her, and the stall woman read it, and looked at Hanni, and looked at the instructions again, and asked, carefully, how big." },
+      { n: "Hanni ordered the bouquet for the fifth. She did it at the counter with a notebook page of instructions in Japanese she had clearly made someone at the dorm write out for her, and the stall woman read it, and looked at Hanni, and looked at the instructions again, and asked, carefully, how big." },
       { s: 'hanni', f: 'happy', t: "Big. Very big. Enormous. Can you say enormous? Sol, what's enormous?" },
       { choose: [
         { t: "(Translate *enormous.* Then add *as big as she is.*)", notes: 3, stat: { charm: 1 }, then: [

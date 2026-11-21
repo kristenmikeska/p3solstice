@@ -487,8 +487,8 @@
       { n: "Solar had been in the second row, one seat in from the aisle, with her hands still smelling of tape. She hadn't cheered. She'd counted. Forty-one seconds into the final round the other boy's guard had dropped the way Kondo's used to, and she had seen it a half-beat before Akihiko did, and then Akihiko had seen it, and that had been the end of that, and the whole gym had come up out of its seats at once like a flock of birds off a wire." },
       { n: "She hadn't come up. The lights over the ring were the big sodium kind, hot and white and humming, and every time the crowd roared they seemed to get brighter, and somewhere around the second round she'd started to feel them on the back of her neck like a hand. Like being looked at by something with no face. She'd sat very still in the noise with her shoulders up, the way you sit in a dentist's chair, and waited for it to be over, and hadn't been able to say why." },
       { n: "That was three days ago, or a week, she wasn't keeping track. The bedsheet had not gone away. Neither had the girls." },
-      { n: "There were four of them at the shoe lockers when she came down after class, a loose half circle of second-years with matching hair clips and the bright, hungry patience of a committee that has already voted." },
-      { s: 'fanclub', t: "Excuse me? You're the transfer student. The third-year." },
+      { n: "There were four of them at the shoe lockers when she came down after class, a loose half circle of first-years with matching hair clips and the bright, hungry patience of a committee that has already voted." },
+      { s: 'fanclub', t: "Excuse me? You're the transfer student. The second-year." },
       { s: 'fanclub', t: "We just wanted to ask. Because people are saying things. Are you dating Akihiko-senpai?" },
       { n: "Something in her went click, small and clean, like a light switch in another room. She felt her face arrange itself before she'd asked it to, her chin coming up a fraction and her mouth curving into a smile so warm and easy and well-made that she could feel the edges of it, the way you feel the seam of a dress, and she knew without knowing how she knew that she had worn this one a hundred times." },
       { choose: [
@@ -772,7 +772,7 @@
             { s: 'akihiko', f: 'blushing', t: "We're late. I've never been late. Not once. Three years." },
             { s: 'solar', f: 'happy', t: "How does it feel?" },
             { s: 'akihiko', f: 'blushing', t: "Great. Terrible. Great." },
-            { n: "He let go of her hand at the stairwell door, because there was a first-year on the stairs, and took it again on the landing, where there wasn't, for exactly one flight, and let go at the bottom like a man finishing a set, and went down the corridor to his classroom very fast without looking back. She stood at the bottom of the stairs with her face hot. She didn't decide anything about the wind on any landing at all. She'd already decided." }
+            { n: "He let go of her hand at the stairwell door, because there was a first-year on the stairs, and took it again on the landing, where there wasn't, for exactly one flight, and let go at the bottom like a man finishing a set, and went down the third-floor corridor to his classroom very fast without looking back. She stood at the bottom of the stairs with her face hot and one more flight to go. She didn't decide anything about the wind on any landing at all. She'd already decided." }
           ] },
           { t: "(Let him go red. Don't say anything.)", notes: 3, then: [
             { s: 'akihiko', f: 'blushing', t: "...Class. We should go to class." },
@@ -1063,9 +1063,9 @@
     //    route (stay: she's staying; R / S / H: she leaves in March; true: restraint) and by romance / best friend. ──
     { after: '2/1', title: '11: the same question', place: 'Gekkoukan High · Shoe Lockers', time: 'After School', scene: [
       { n: "February came in hard and bright and mean, the kind of cold that didn't bother with snow, and on the first day of it the third floor of Gekkoukan went quiet. Free attendance. Half the desks in every third-year classroom empty, their owners at cram school or at entrance exams or at home under a kotatsu calling it cram school, and the ones who came in anyway came in with scarves up to their eyes and flashcards on rings, and left the minute the bell let them." },
-      { n: "Solar came in anyway. So, she'd been told by three separate people before lunch, did Sanada-senpai, every single day, which nobody could understand, since as far as anyone knew he had nothing left to sit for, and since he spent every lesson looking out of the window at the track like a dog at a closed door." },
+      { n: "Solar came in because second-years didn't get a choice. Sanada-senpai did, and came in anyway, she'd been told by three separate people before lunch, every single day, which nobody could understand, since as far as anyone knew he had nothing left to sit for, and since he spent every lesson looking out of the window at the track like a dog at a closed door." },
       { n: "There were four of them at the shoe lockers when she came down. The same four. Seven months older and in winter scarves, and the hair clips the same, which she found she was oddly glad about, the way you're glad about a shop that hasn't changed its sign. The one in front was called Ōta. Solar had learned it sometime in the autumn without ever meaning to, the way you learn the name of a weather system." },
-      { s: 'ota', t: "Solar-senpai. We're sorry. We know it's free attendance. We know you probably have somewhere to be." },
+      { s: 'ota', t: "Solar-senpai. We're sorry. We know he's on free attendance. We know you probably have somewhere to be." },
       { s: 'ota', t: "We just have to ask. One more time. Properly. Because it's February, and he graduates in March, and we have to know what we're dealing with before the fourteenth." },
       { ifRoute: 'romance', then: [
         { s: 'ota', t: "Is it true? You and Akihiko-senpai?" },
@@ -1204,9 +1204,9 @@
         ] }
       ] },
       { ifRoute: 'romance', then: [
-        { n: "At the bottom of the hill he took her hand and put it in his coat pocket with his, where it was warm, and where four second-years at the bike racks by the gate could see it, and she suspected, from the color of his ears, that that was at least half the point." }
+        { n: "At the bottom of the hill he took her hand and put it in his coat pocket with his, where it was warm, and where four first-years at the bike racks by the gate could see it, and she suspected, from the color of his ears, that that was at least half the point." }
       ], else: [
-        { n: "At the bottom of the hill he bumped her shoulder with his, hard enough that she had to put a hand out to the wall, which was the most Akihiko thing he could possibly have done, and four second-years at the bike racks watched it happen and looked, she thought, very slightly relieved." }
+        { n: "At the bottom of the hill he bumped her shoulder with his, hard enough that she had to put a hand out to the wall, which was the most Akihiko thing he could possibly have done, and four first-years at the bike racks watched it happen and looked, she thought, very slightly relieved." }
       ] }
     ] },
 
@@ -1360,7 +1360,7 @@
     ] },
 
     { after: '2/12', title: '13: her desk', place: 'Gekkoukan High · Classroom', time: 'After School', scene: [
-      { n: "Two days before Valentine's the whole school smelled faintly of chocolate, the way a house smells of a cake somebody is hiding, and the third floor was nearly empty. Free attendance had thinned her homeroom to nine people by lunch, and by the last bell to four, and by the time the radiators started knocking at half past three, to her, and Maki and Sonoda, who sat behind her and had spent the whole year being kind about the blank after her name on the register without once mentioning it." },
+      { n: "Two days before Valentine's the whole school smelled faintly of chocolate, the way a house smells of a cake somebody is hiding, and the third floor overhead was nearly empty with free attendance. The flu going round had thinned her homeroom to nine people by lunch, and by the last bell to four, and by the time the radiators started knocking at half past three, to her, and Maki and Sonoda, who sat behind her and had spent the whole year being kind about the blank after her name on the register without once mentioning it." },
       { n: "Then Akihiko put his head round the door." },
       { s: 'akihiko', f: 'neutral', t: "So this is it. I've never been in here. Three years. I've never once been in this room." },
       { n: "He came in the way he went into any room he hadn't been in, checking the corners first, the windows, the door at the back, the way you look for the exits in a gym before a fight. Then he asked which desk was hers. She pointed. He sat down at the one in front of it, backwards, his arms folded on the back of the chair and his chin on his arms, and looked at her desk, and then at her, and then out of the window, at whatever it was she looked at every day." },
@@ -1503,7 +1503,7 @@
     ] },
 
     { after: '2/19', title: '14: the banner', place: 'Gekkoukan High · Boxing Club', time: 'After School', scene: [
-      { n: "They came at four in a delegation, the four of them in a line with Ōta at the front holding something folded in her arms like a flag at a funeral, and the whole boxing club stopped what it was doing, because nobody who wasn't in the boxing club had ever come into the boxing club on purpose, and certainly not four second-years in hair clips walking in step." },
+      { n: "They came at four in a delegation, the four of them in a line with Ōta at the front holding something folded in her arms like a flag at a funeral, and the whole boxing club stopped what it was doing, because nobody who wasn't in the boxing club had ever come into the boxing club on purpose, and certainly not four first-years in hair clips walking in step." },
       { n: "Akihiko was at the heavy bag. He saw them in the mirror. He did not stop hitting the bag. He hit it, if anything, harder, with the total focus of a man who has decided that if he doesn't turn around this isn't happening." },
       { s: 'ota', t: "Solar-senpai. Could we have a minute. It's official." },
       { n: "The thing in her arms was the banner. Solar knew it before Ōta had it unfolded, the bedsheet from July, SANADA-SENPAI in pink letters that ran downhill at the end because whoever was painting had run out of sheet. It had been washed since. Not well." },

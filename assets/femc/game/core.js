@@ -2122,7 +2122,8 @@ window.FemcGame = (() => {
     save();
     return x.answers[q.id];
   }
-  // The ranking board: Knowledge carries most of it, the answers move you up or down. 3rd-years only.
+  // The ranking board: Knowledge carries most of it, the answers move you up or down. Solar's own year only (Kat, Nov 20 2026:
+  // a second-year in Solstice, a third-year in Equinox; the P3 classmates Kenji, Kazushi, Yuko and Hidetoshi are her year in both).
   function examResult(id) {
     const x = S.exams[id] || { answers: {} };
     const total = (D.q.exams[id]?.questions || []).length || 1;
@@ -2132,8 +2133,7 @@ window.FemcGame = (() => {
     const top = Math.min(RW().firstMax || 5, statDef('knowledge').at.length), bonus = examBonus();
     const acc = right / total, ac = (Math.min(statRank('knowledge'), top) - 1) / Math.max(1, top - 1);
     const score = Math.round(100 * (0.55 * acc + 0.45 * ac) + (seeded(dayOf('5/1') + id.length) * 6 - 3)) + bonus;
-    const SECOND_YEARS = ['Kenji Tomochika', 'Kazushi Miyamoto', 'Yuko Nishiwaki', 'Hidetoshi Odagiri'];
-    const names = (D.q.rivals || []).filter(n => !SECOND_YEARS.includes(n));
+    const names = D.q.rivals || [];
     const board = names.map((n, i) => ({ name: n, score: Math.round(40 + seeded(i * 17 + id.length * 3) * 58) }));
     board.push({ name: 'Solar', score: Math.max(0, Math.min(100, score)), me: true });
     board.sort((a, b) => b.score - a.score || (a.me ? -1 : 1));

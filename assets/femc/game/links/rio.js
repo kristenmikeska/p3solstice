@@ -32,7 +32,7 @@
           { s: 'rio', f: 'happy', t: "THAT. That one. Do that forever." }
         ] },
         { t: "Can't I just hit it from the ground?", notes: 2, then: [
-          { s: 'rio', f: 'neutral', t: "That's called a drop serve, and you're a third-year, and I refuse." },
+          { s: 'rio', f: 'neutral', t: "That's called a drop serve, and you're eighteen, and I refuse." },
           { n: "She showed her anyway, later, when she thought Solar wasn't paying attention, and pretended it was an accident." }
         ] },
         { t: "The ball hates me.", notes: 1, then: [
@@ -104,9 +104,10 @@
         ] }
       ] },
       { n: "Up close she was a second-year in the white of the tennis team, with a sweatband pushed up on one wrist and sneakers worn gray at the toes from dragging, and a face that looked like someone had once told it to relax and it had taken that as an insult. The bag slung on the bench behind her said IWASAKI in marker, underlined twice." },
-      { s: 'rio', f: 'neutral', t: "You're the transfer. Third-year. The one who runs with Sanada-senpai in the mornings." },
+      { s: 'rio', f: 'neutral', t: "You're the transfer. In 2-F. The one who runs with Sanada-senpai in the mornings." },
       { s: 'solar', f: 'neutral', t: "Is that what I'm known for?" },
       { s: 'rio', f: 'serious', t: "That, and half the girls in my homeroom want you dead. I don't care either way. Rio Iwasaki. Second-year. Tennis." },
+      { s: 'rio', f: 'neutral', t: "You're eighteen, though. They say. That's a senpai. I don't care what year they put you in." },
       { register: 'rio' },
       { s: 'rio', f: 'neutral', t: "Do you have somewhere to be?" },
       { choose: [
@@ -151,7 +152,7 @@
       { n: "The first-year she was yelling at went red to the ears and missed the next ball by a meter, and Rio said nothing at all, which was louder." },
       { n: "Solar had been told to be there to stand on the far side and feed for the second group, so she stood on the far side and fed for the second group, and was looked at with polite, careful curiosity by girls who seemed to be wondering what she'd done to deserve this." },
       { n: "On the water break, one of them drifted over to the fence beside her. She was a second-year too, round-faced and soft-voiced, with her racket strings stuffed full of a dozen little rubber dampeners in different colors, like a girl who couldn't choose and didn't want to." },
-      { s: 'ryoko', t: "You're the senpai who feeds her balls. She talks about you." },
+      { s: 'ryoko', t: "You're the one who feeds her balls. She talks about you." },
       { s: 'ryoko', t: "Well. She said \"the transfer throws properly.\" That's talking, for Rio." },
       { s: 'ryoko', t: "I'm Ryoko. We've been on the same team since we were twelve. She was like this then, too. She just used to laugh more in between." },
       { choose: [
@@ -749,8 +750,8 @@
           { n: "Solar didn't know what to do with that, so she opened her soup." }
         ] }
       ] },
-      { s: 'rio', f: 'sad', t: "You're graduating in March. I did the math in class yesterday. I got so mad I broke my pencil, and the teacher asked if I was alright, and I said I hated fractions." },
-      { s: 'rio', f: 'neutral', t: "Where are you going? After. University? Work? You never say. You never say anything about after. You never say anything about before, either." },
+      { s: 'rio', f: 'sad', t: "You're not staying. After March. I did the math in class yesterday. I got so mad I broke my pencil, and the teacher asked if I was alright, and I said I hated fractions." },
+      { s: 'rio', f: 'neutral', t: "Where are you going? After. Home? Somewhere? You never say. You never say anything about after. You never say anything about before, either." },
       { n: "Solar didn't know. She didn't know in a way she couldn't have explained to anybody on this side of the bay, and she sat there on the cold seawall with the question in her lap like the unopened can, and the not-knowing was very loud, and Rio, for once in her life, waited." },
       { s: 'solar', f: 'sad', t: "I don't know yet." },
       { s: 'rio', f: 'neutral', t: "...Okay. You don't have to. I'm bad at not knowing. You're allowed to be good at it." },

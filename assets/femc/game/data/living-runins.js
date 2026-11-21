@@ -173,7 +173,7 @@ window.FEMC_GAME_RUNINS = [
   { id: 'ri-fuuka-computer-room', who: 'fuuka', where: { clubs: ['club-gaming'] }, days: [3],
     after: '6/20', until: '10/3', scene: [
       { n: "When the club packed up and the computer room emptied out, one machine at the back stayed on with its case open, and Fuuka was kneeling beside it with a tiny screwdriver held in her teeth and a look of complete peace." },
-      { s: 'fuuka', f: 'surprised', t: "Mm— oh! Solar-senpai. Sorry. Somebody spilled tea in this one in May and never told anyone. It's been dying very slowly. I'm keeping it company." },
+      { s: 'fuuka', f: 'surprised', t: "Mm— oh! Solar-chan. Sorry. Somebody spilled tea in this one in May and never told anyone. It's been dying very slowly. I'm keeping it company." },
       { s: 'fuuka', f: 'happy', t: "Could you hold the light? Just there. It's a capacitor. They're like people. They puff up a little before they go." },
       { choose: [
         { t: "(Hold the light steady.)", stat: { proficiency: 1 }, then: [

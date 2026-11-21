@@ -228,7 +228,7 @@ Object.assign((window.FEMC_GAME_JOB_SCENES_MORE ||= {}), {
         { choose: [
           { t: "(Open the side panel and get in there.)", stat: { proficiency: 1 }, then: [
             { n: "She had never opened a copy machine in her life. There were green levers and a numbered diagram that didn't match anything and a heat inside that smelled like toast, and she worked a crumpled page out of the rollers a millimeter at a time, the first-year holding her breath behind her, until it slid free, warm and creased and whole, page four, the handwriting still perfectly readable." },
-            { s: 'kbFirstyear', t: "...You're a *senpai*. Oh my god. You're the third-year from the... thank you. Thank you so much." }
+            { s: 'kbFirstyear', t: "...You're a *senpai*. Oh my god. You're the second-year from the... thank you. Thank you so much." }
           ] },
           { t: "Read it to me. I'll write it out by hand for you while you copy the rest.", stat: { knowledge: 1 }, then: [
             { n: "They sat at the little window counter by the magazines, and the first-year read page four aloud from the corner that still showed through the rollers, and Solar copied it fair onto the back of a receipt roll in her neatest hand, chemistry, valence electrons and a joke in the margin about the teacher's tie, and by the end the first-year had stopped shaking." }

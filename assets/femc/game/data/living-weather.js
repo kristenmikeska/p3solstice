@@ -54,14 +54,14 @@
     lunch: {
       rain: [
         "Lunch indoors. The corridor windows were running with rain and every bench by them was taken, so she ate standing at the end of the hall, watching the courtyard turn into a lake and the sports clubs give up one by one.",
-        "Rain had driven the whole third year inside, and the classroom at lunch was damp coats over every chair and the windows steamed white, and someone had drawn a cat in the fog that was getting slowly rained off from the outside."
+        "Rain had driven the whole second year inside, and the classroom at lunch was damp coats over every chair and the windows steamed white, and someone had drawn a cat in the fog that was getting slowly rained off from the outside."
       ],
       storm: [
         "Storm at lunch. The hallway lights flickered every time the wind hit, and the whole floor cheered each time they came back, and a teacher went past saying *walk, please* to nobody in particular while the rain went sideways past the windows.",
         "Nobody went near the roof. Lunch was the hallway floor, backs to the lockers, the storm a constant gray roar outside, and someone's phone playing the weather report out loud like a radio drama."
       ],
       snow: [
-        "Snow outside the hallway windows at lunch, and the whole school had lost its mind about it, half the third year pressed to the glass and the other half pretending to be too old to care and pressed to the glass anyway.",
+        "Snow outside the hallway windows at lunch, and the whole school had lost its mind about it, half the second year pressed to the glass and the other half pretending to be too old to care and pressed to the glass anyway.",
         "Lunch indoors with the snow coming down past the windows. The radiators were on full, everyone's cheeks were pink, and a boy from the next class had brought a ball of snow inside in his bento box to prove a point nobody remembered.",
         "The courtyard was white and untouched at lunch, perfect, and then a first-year ran across it, and then everybody did, and she watched from the window with her bread and felt, absurdly, like she'd been there for a hundred of these."
       ]

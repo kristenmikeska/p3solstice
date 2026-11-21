@@ -3,7 +3,7 @@
    - counters: numbers scene choices add to with { tally: { name: n } }.
    - choices: one-off answers recorded with { tally: { name: 'value' } }.
    - hooks / cosmetic: flags reserved for later scenes (set with { flag: 'id' }). Act I (data/story-act1.js), Act II (story-act2.js), Act III
-     (story-act3.js) and Act IV (story-act4.js) set the ones listed; nothing reads them yet (Act III reads a few of its own and the romance ranks' kiss flags).
+     (story-act3.js), Act IV (story-act4.js) and Act V (story-act5.js, endings.js) set the ones listed; nothing reads them yet (Act III reads a few of its own and the romance ranks' kiss flags).
    endingName(flags): the name written into Equinox's clears list ('kg-femc-equinox-clears') at the end; core.js calls it in
    place of Solstice's route-* names. */
 window.FEMC_GAME_FLAGS = {
@@ -33,7 +33,9 @@ window.FEMC_GAME_FLAGS = {
     'asks.chaewon', 'asks.danielle', 'asks.eunchae', 'asks.fuuka-chenle', 'asks.hateclub', 'asks.jaemin-sunoo', 'asks.kazuha',
     'asks.mark', 'asks.parents-hoax', 'asks.parents-runners', 'asks.sakura', 'asks.trio',
     // Ranks 7-8 (Nov 17): Mrs. Oka's asks of Solar.
-    'asks.solar.name', 'asks.solar.room'],
+    'asks.solar.name', 'asks.solar.room',
+    // Act V (data/story-act5.js): Solar's last ask (3/3) and Christmas Eve's pick (core.js reads `xmas` for the clears list).
+    'asks.solar.late', 'xmas'],
   hooks: ['eqx-supper-stayed', 'eqx-supper-mine', 'eqx-asked-hyein', 'eqx-choose-hyein', 'eqx-hill1-smiled', 'eqx-hill1-mine',
     'eqx-door-R1', 'eqx-home-R1', 'eqx-away-R1', 'eqx-watch-R1',
     // Act II (data/story-act2.js): the owed Act I doors (S1, H1), Act II's doors (S2, R2, H2), the hills' asks, the ghost
@@ -177,7 +179,28 @@ window.FEMC_GAME_FLAGS = {
     'eqx-solji-back-hand', 'eqx-solji-back-held', 'eqx-solji-back-later', 'eqx-solji-not-same', 'eqx-solji-same',
     'eqx-solji-vm-deleted', 'eqx-solji-vm-heard', 'eqx-solji-vm-hid', 'eqx-solji-vm-kept', 'eqx-solji-vm-told',
     'eqx-trio-both-names', 'eqx-trio-counted', 'eqx-trio-floor-left', 'eqx-trio-floor-taken', 'eqx-trio-solar-keeps',
-    'eqx-trio-wednesdays'],
+    'eqx-trio-wednesdays',
+    // Act V (data/story-act5.js, data/endings.js): route deaths (dead.<id>), who's kept and reached on 1/20, the Thread's strands,
+    // the rope on 2/18, Christmas Eve's partner check (eqx-xc-*) and pick (xmas-<id>), the ending (eqx-end-*).
+    'dead.cherry', 'dead.chaewon', 'dead.sakura', 'dead.kazuha', 'dead.eunchae', 'dead.mark', 'dead.junpei', 'eqx-iori-dead',
+    'eqx-kept-cherry', 'eqx-kept-chaewon', 'eqx-kept-sakura', 'eqx-kept-kazuha', 'eqx-kept-eunchae', 'eqx-kept-mark', 'eqx-kept-yunjin',
+    'eqx-kept-hyein', 'eqx-kept-jihoon', 'eqx-kept-hanni', 'eqx-kept-minji', 'eqx-kept-iori', 'eqx-kept-bunkichi',
+    'eqx-reached-cherry', 'eqx-reached-chaewon', 'eqx-reached-sakura', 'eqx-reached-kazuha', 'eqx-reached-eunchae', 'eqx-reached-mark',
+    'eqx-reached-yunjin', 'eqx-reached-hyein', 'eqx-reached-jihoon', 'eqx-reached-hanni', 'eqx-reached-minji', 'eqx-reached-iori',
+    'eqx-reached-bunkichi', 'eqx-reach-1', 'eqx-reach-2', 'eqx-reach-3', 'eqx-reach-4', 'eqx-kept-done',
+    'eqx-strand-akihiko', 'eqx-strand-shinjiro', 'eqx-strand-mitsuru', 'eqx-strand-yukari', 'eqx-strand-aigis', 'eqx-strand-junpei',
+    'eqx-strand-ken-koromaru', 'eqx-strand-fuuka-chenle', 'eqx-strand-elizabeth', 'eqx-strand-rio-saori', 'eqx-strand-haechan',
+    'eqx-strand-minji', 'eqx-strand-hanni', 'eqx-strand-hyein', 'eqx-strand-jaehyun', 'eqx-strand-mark', 'eqx-strand-danielle',
+    'eqx-strand-jaemin-sunoo', 'eqx-strand-parents-runners', 'eqx-strand-yunjin', 'eqx-strand-jungwon', 'eqx-strand-trio',
+    'eqx-strand-parents-strangers', 'eqx-strand-jihoon', 'eqx-strand-cherry', 'eqx-strand-hateclub', 'eqx-strand-parents-hoax',
+    'eqx-strand-chaewon', 'eqx-strand-sakura', 'eqx-strand-kazuha', 'eqx-strand-eunchae', 'eqx-strand-unknown',
+    'eqx-aki-holds', 'eqx-junpei-short', 'eqx-her-call', 'eqx-aki-let-go', 'eqx-rope-done',
+    'eqx-xc-haechan', 'eqx-xc-minji', 'eqx-xc-jungwon', 'eqx-xc-jihoon', 'eqx-xc-akihiko', 'eqx-xc-shinjiro', 'eqx-xc-grave',
+    'xmas-haechan', 'xmas-minji', 'xmas-jungwon', 'xmas-jihoon', 'xmas-akihiko', 'xmas-shinjiro', 'xmas-household', 'eqx-xmas-grave', 'eqx-xmas-door',
+    'eqx-asked-late', 'eqx-choose-late', 'eqx-late-go', 'eqx-yunjin-staying', 'eqx-final-bet-won', 'eqx-hanne-fell', 'eqx-equinox-climbed', 'eqx-tiger-fell',
+    'eqx-end-R', 'eqx-end-S', 'eqx-end-H', 'eqx-end-stay', 'eqx-end-equinox', 'eqx-end-bad',
+    'eqx-tin-opened', 'eqx-names-done', 'eqx-new-year-done', 'eqx-ward-done', 'eqx-setsubun-done', 'eqx-of-his-done', 'eqx-valentine-done',
+    'eqx-one-line-done', 'eqx-packing-done', 'eqx-three-phones-done', 'eqx-last-supper-done', 'eqx-steady-done', 'eqx-graduated'],
   cosmetic: ['eqx-flour-wiped', 'eqx-flour-shown', 'eqx-gw-ate', 'eqx-gw-left', 'eqx-gw-dog', 'eqx-tale-tiger',
     'eqx-shin-tin', 'eqx-mark-fifth', 'eqx-wish-home', 'eqx-wish-here', 'eqx-wish-blank', 'eqx-jihoon-roof',
     // Romance rank 3s.
@@ -192,6 +215,11 @@ window.FEMC_GAME_FLAGS = {
     // Rank 3s (Mrs. Oka, Hanni).
     'eqx-oka-ate-own', 'eqx-hanni-slept',
     // Act IV.
-    'eqx-looked-kitchen', 'eqx-culture-stage', 'eqx-hc-what-us', 'eqx-hc-what-lean', 'eqx-hc-what-receipts'],
-  endingName: () => 'here'
+    'eqx-looked-kitchen', 'eqx-culture-stage', 'eqx-hc-what-us', 'eqx-hc-what-lean', 'eqx-hc-what-receipts',
+    // Act V.
+    'eqx-wake-sat', 'eqx-wake-said', 'eqx-wake-tea', 'eqx-ny-told-tiger', 'eqx-ny-skipped-tiger', 'eqx-eliz-not-there', 'eqx-eliz-promised',
+    'eqx-eliz-given', 'eqx-hanne-listened', 'eqx-hanne-invited', 'eqx-grad-lee', 'eqx-grad-kim', 'eqx-grad-all', 'eqx-grad-blank'],
+  // The ending's name (Act V: data/endings.js; the flag the 3/5 finale or 12/24 set).
+  endingName: f => f['eqx-end-bad'] ? 'it’s only me' : f['eqx-end-equinox'] ? 'sun and moon' : f['eqx-end-R'] ? 'the long way round'
+    : f['eqx-end-S'] ? 'before the tide' : f['eqx-end-H'] ? 'a life nobody arranged' : 'here, again'
 };

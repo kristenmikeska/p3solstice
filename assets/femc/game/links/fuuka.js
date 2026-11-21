@@ -11,12 +11,12 @@
   invite: {
     ask: ["um, are you busy? i made something. you don't have to eat it. but if you wanted to", "sorry if this is sudden! i'm at the supermarket and i don't know which tofu is the right tofu", "the lounge tv is making a noise again and i think i can fix it. would you hold the flashlight? sorry", "i'm trying a new recipe tonight and i need someone brave. i'm sorry that it's you", "are you free? i found a radio station from very far away and i wanted someone else to hear it", "i made too much. i always make too much. please help (sorry)"],
     ok: ["thank you!! i'll put the kettle on", "really? okay. okay! the kitchen, whenever you're ready", "thank you. i'll try not to burn anything before you get here"],
-    no: ["that's okay! another time. sorry for asking", "oh, of course. i'll save you some. if it's good. i'll save you some anyway", "okay! good night, senpai. please don't stay up too late"]
+    no: ["that's okay! another time. sorry for asking", "oh, of course. i'll save you some. if it's good. i'll save you some anyway", "okay! good night, solar-chan. please don't stay up too late"]
   },
   hangouts: [
     [
       { n: "There was a pot on the stove and a bowl beside it, and in the bowl was miso soup, or something that had set out to be miso soup and taken a detour, and Fuuka was standing over it with her hands clasped under her chin like a girl at a recital waiting for her turn." },
-      { s: 'fuuka', f: 'neutral', t: "It's the same recipe as last time. I only added one thing. It's for iron. Senpai, you're always running, and I read that people who run need iron." },
+      { s: 'fuuka', f: 'neutral', t: "It's the same recipe as last time. I only added one thing. It's for iron. Solar-chan, you're always running, and I read that people who run need iron." },
       { n: "Solar didn't ask what the one thing was. She had learned, by now, that knowing made it harder. She drank. It was warm and salty and had, somewhere at the bottom of it, a note like a coin you'd held in your mouth as a child, which she supposed was the iron, being thorough." },
       { choose: [
         { t: "It's good. The iron's a little loud.", notes: 3, then: [
@@ -79,7 +79,7 @@
       { n: "It had been raining for nine days, the soft relentless June rain that didn't so much stop as change its mind about how hard to fall, and the dorm smelled of it, of wet umbrellas in the stand by the door and somebody's socks drying on the radiator and, tonight, faintly and then not faintly at all, of something burning." },
       { n: "Solar followed it down the stairs the way she followed most things, quietly, counting doors, and found the kitchen lit up like an operating theater and Fuuka Yamagishi standing in the middle of it in an apron two sizes too big, holding a baking tray out at arm's length in both oven mitts as if it might go off." },
       { n: "On the tray were twelve small black discs, arranged in a perfect grid, three by four, the spacing so even that someone had very probably used a ruler. They had been cookies. They had been cookies with enormous care." },
-      { s: 'fuuka', f: 'surprised', t: "Ah—! Senpai! I'm sorry, did the smell wake you? I opened the window. I opened two windows." },
+      { s: 'fuuka', f: 'surprised', t: "Ah—! Solar-chan! I'm sorry, did the smell wake you? I opened the window. I opened two windows." },
       { s: 'fuuka', f: 'sad', t: "I followed the recipe exactly. Well. Almost exactly. I made one or two small improvements." },
       { n: "She had been living in the dorm for less than a week, and in that time Solar had heard her apologize to Mitsuru, to Junpei, to the stairs she'd tripped on, and once, quietly, in the hallway, to nobody at all. She was small and pale and stood at the edges of rooms as if she were waiting to be told she could come in." },
       { choose: [
@@ -142,9 +142,9 @@
         // Nov 14 2026 (Kat): stat rank 10 choice
         { t: "(Weigh a pinch on the kitchen scale. Then show her what golden looks like.)", needs: { proficiency: 10 }, hide: true, notes: 3, then: [
           { n: "Solar took a pinch of salt between two fingers without thinking about it and dropped it onto the little kitchen scale. Point four grams. She did it twice more. Point four. Point four." },
-          { s: 'fuuka', f: 'surprised', t: "It's the same every time. Senpai, your fingers are calibrated." },
+          { s: 'fuuka', f: 'surprised', t: "It's the same every time. Solar-chan, your fingers are calibrated." },
           { n: "Then she took one of the burnt discs and turned it over and showed her the very edge, where a ring of it had gone the color of toast before the rest went black. That, she said. Stop when the edges are that, and the middle still looks a little underdone. It finishes on the tray." },
-          { n: "Fuuka wrote *pinch = 0.4 g (Senpai's fingers)* on the card, and under it *golden = edges like toast, middle not yet*, and looked at both lines with deep, quiet relief, like someone who'd been handed the missing page of a manual." },
+          { n: "Fuuka wrote *pinch = 0.4 g (Solar-chan's fingers)* on the card, and under it *golden = edges like toast, middle not yet*, and looked at both lines with deep, quiet relief, like someone who'd been handed the missing page of a manual." },
           { s: 'fuuka', f: 'happy', t: "That's a time. Now it's a time." }
         ] }
       ] },
@@ -155,7 +155,7 @@
       { n: "She wrote *Attempt 2* in the notebook and, after it, after some thought, *no improvements*, and underlined it. Then she wrapped six of the good ones in a paper napkin for Natsuki and, carefully, in a separate napkin, two of the black ones." },
       { s: 'fuuka', f: 'neutral', t: "For data." },
       { register: 'fuuka' },
-      { s: 'fuuka', f: 'neutral', t: "Senpai. Would you taste the next ones? I'm going to make a lot of next ones. I'm sorry in advance." },
+      { s: 'fuuka', f: 'neutral', t: "Solar-chan. Would you taste the next ones? I'm going to make a lot of next ones. I'm sorry in advance." },
       { n: "Solar ate four more before she went back upstairs, which was three more than she wanted and exactly as many as it took for Fuuka to stop watching her face. The stairwell smelled of butter now instead of smoke, which counted, on balance, as an improvement. She didn't tell Fuuka that word. Fuuka had had enough of improvements for one night." }
     ] },
 
@@ -163,7 +163,7 @@
       { n: "The lounge television had started making a noise. Not a loud one. A thin, high whine, right at the top of hearing, like a mosquito that had learned to sustain a note, and it came on whenever the set was on and went on whether or not anything was playing, and for a week the whole dorm had been watching the evening news with their jaws set." },
       { n: "Tonight the set was face down on a towel on the coffee table with its back off, and its insides were out in the lamplight, green boards and silver solder and a tangle of colored wires like the veins on the underside of a leaf, and Fuuka was kneeling in front of it with her hair clipped back and a screwdriver in her teeth." },
       { n: "Beside her, on the floor, her laptop was open. Not to anything in particular. A black window with white text scrolling slowly up it that Solar couldn't read and suspected nobody in the building but Fuuka could." },
-      { s: 'fuuka', f: 'surprised', t: "Mm—! Senpai." },
+      { s: 'fuuka', f: 'surprised', t: "Mm—! Solar-chan." },
       { n: "She took the screwdriver out of her mouth and immediately looked embarrassed to have had it there." },
       { s: 'fuuka', f: 'neutral', t: "It's the flyback transformer. I think. Or a capacitor near it that's drying out. Machines get tired, the same as people, and when they get tired they start to sing." },
       { s: 'fuuka', f: 'sad', t: "Mitsuru-senpai said she'd call someone. I said I'd look first. I'm sorry. I couldn't stand it. It's been asking for help for a week." },
@@ -254,7 +254,7 @@
       { n: "She held the list against her chest so hard the graph paper crumpled." },
       { s: 'natsuki', t: "For nothing. With a list. You've got a list for nothing." },
       { n: "Then her eyes came to Solar, and stopped there, and went slowly up and down her the way girls like her had always looked at girls they hadn't decided about yet, and Solar knew the look the way you know a song you can't name, and stood still for it, and let her face go pleasant and smooth and closed." },
-      { s: 'natsuki', t: "You're the third-year. The transfer. From her dorm." },
+      { s: 'natsuki', t: "You're the one from 2-F. The transfer. From her dorm." },
       { choose: [
         { t: "Solar. Nice to meet you.", notes: 3, then: [
           { s: 'natsuki', t: "...Yeah. Natsuki." },
@@ -263,12 +263,12 @@
         { t: "And you're the one who locked her in the gym.", notes: 1, then: [
           { n: "Natsuki's chin came up, and her face went red and then hard, and for a second the aisle was very narrow." },
           { s: 'natsuki', t: "Yeah. I am. Everybody knows that. You want a prize for saying it out loud?" },
-          { s: 'fuuka', f: 'sad', t: "Senpai. Please." },
+          { s: 'fuuka', f: 'sad', t: "Solar-chan. Please." },
           { n: "It was the please that did it. Solar looked at Fuuka, who was looking at her, not at Natsuki, and said she was sorry, and was surprised to find she meant it." }
         ] },
         { t: "(Wait to see what Fuuka does.)", notes: 2, then: [
           { n: "Fuuka stepped in, small and pink-faced, directly into the space between them, which Solar suspected she didn't know she'd done." },
-          { s: 'fuuka', f: 'neutral', t: "This is Solar-senpai. She's... she's my friend. She's helping me shop for nothing." },
+          { s: 'fuuka', f: 'neutral', t: "This is Solar-chan. She's... she's my friend. She's helping me shop for nothing." },
           { s: 'natsuki', t: "...Huh." }
         ] }
       ] },
@@ -353,7 +353,7 @@
         ] }
       ] },
       { n: "The curry hadn't burned. Fuuka checked the bottom of the pot with the spoon, scraping, and found it smooth, and looked up at Solar with a gratitude that was out of all proportion to a stirred pot." },
-      { s: 'fuuka', f: 'neutral', t: "Senpai. Can I ask— no. I'm sorry. It's rude." },
+      { s: 'fuuka', f: 'neutral', t: "Solar-chan. Can I ask— no. I'm sorry. It's rude." },
       { s: 'fuuka', f: 'sad', t: "...Do you think you have parents? Somewhere? Do you ever wonder if they're on the phone to someone saying everything's fine?" },
       { choose: [
         { t: "Sometimes I can feel where they'd be. Like a missing tooth.", notes: 3, then: [
@@ -508,7 +508,7 @@
     { after: '10/8', title: '7: rice', place: 'Iwatodai Dorm · Kitchen', time: 'Evening', music: 'tender', scene: [
       { n: "The dorm had been quiet since October in a way it had never been quiet before, not the comfortable quiet of people reading in separate rooms but the other kind, the kind that sat in the hallways and on the stairs and at the long table in the dining room at dinnertime, where there were more people than there had ever been and fewer of them ate. Plates went back to the kitchen full. The television stayed off. Somebody had moved the extra chair away from the end of the table, and then somebody else had moved it back, and nobody had said anything about either." },
       { n: "Solar came down at eleven for water and found the kitchen light on and Fuuka at the stove, in a cardigan over her pajamas, stirring a small pot with a wooden spoon very slowly, as if the pot were asleep and she didn't want to wake it." },
-      { s: 'fuuka', f: 'neutral', t: "Oh. Senpai. It's okay. I'm not making anything strange." },
+      { s: 'fuuka', f: 'neutral', t: "Oh. Solar-chan. It's okay. I'm not making anything strange." },
       { s: 'fuuka', f: 'sad', t: "It's rice porridge. Just rice and water and a little salt. It's what they gave me in the hospital, when I couldn't eat anything else. It's what you make when nobody's eating." },
       { choose: [
         { t: "(Sit down at the counter and keep her company.)", notes: 3, then: [
@@ -672,13 +672,13 @@
       ] },
       { n: "The third roll held. It came out of the pan uneven and too brown on one side and unmistakably a tamagoyaki, and Fuuka cut it into four with great ceremony and they looked at the cross-section together, the layers, the slight spiral, like a pair of scientists looking at a slide." },
       { n: "Out in the dining room somebody laughed, loud, and somebody else shushed them, and somebody else said Solar's name in a way that had nothing to do with tamagoyaki, the way you'd say the name of someone in a photograph. The dorm was full these days of voices that said her name like that. Fuuka heard it too. Solar saw her hear it." },
-      { s: 'fuuka', f: 'neutral', t: "Senpai. Can I say something? You don't have to answer. I'm not asking anything." },
-      { s: 'fuuka', f: 'neutral', t: "Whoever you turn out to be, wherever it is, you were Solar-senpai in this kitchen. You tasted forty-one tamagoyaki that were wrong. You held the flashlight. You stayed when my father called." },
+      { s: 'fuuka', f: 'neutral', t: "Solar-chan. Can I say something? You don't have to answer. I'm not asking anything." },
+      { s: 'fuuka', f: 'neutral', t: "Whoever you turn out to be, wherever it is, you were Solar-chan in this kitchen. You tasted forty-one tamagoyaki that were wrong. You held the flashlight. You stayed when my father called." },
       { s: 'fuuka', f: 'happy', t: "That one's real too. I have it written down." },
       { n: "She put her hand on the green notebook on its shelf, just touched it, the way you'd touch a photograph on a desk, and took it away again." },
       { choose: [
         { t: "Thank you for writing it down.", notes: 3, then: [
-          { s: 'fuuka', f: 'neutral', t: "Every time. Your name's on nearly every page. *Senpai tasted. Senpai said too loud. Senpai ate four.*" },
+          { s: 'fuuka', f: 'neutral', t: "Every time. Your name's on nearly every page. *Solar-chan tasted. Solar-chan said too loud. Solar-chan ate four.*" },
           { n: "Solar laughed, and it came out wrong, wet at the bottom, and she covered it by eating a piece of the tamagoyaki, which was too sweet, because she'd put in too much sugar, without measuring, the way you'd do if someone you loved had once put their finger on their lips." }
         ] },
         { t: "I don't know who I'll turn out to be.", notes: 2, then: [
@@ -736,7 +736,7 @@
       { n: "Then Fuuka reached under her chair and brought out a notebook, a third one, new, with a cream-colored cover, and slid it across the cloth." },
       { s: 'fuuka', f: 'neutral', t: "It's for you. Everything you liked this year. Every recipe." },
       { n: "Solar opened it. Fuuka's tidy hand filled every page. The curry for everyone. The nikujaga. The porridge, rice and water and salt, which had its own page all to itself and nothing else on it but the three ingredients and, at the bottom, *for when nobody's eating*. And all through it, wherever a recipe would have said *a pinch*, Fuuka had crossed it out and written a weight instead, very precise, to a tenth of a gram, with a small note in the margin." },
-      { n: "*A pinch (Solar-senpai's fingers) = 0.8 g. Measured on the kitchen scale.*" },
+      { n: "*A pinch (Solar-chan's fingers) = 0.8 g. Measured on the kitchen scale.*" },
       { s: 'fuuka', f: 'neutral', t: "So you can make them anywhere. Without me there to tell you. Wherever you are." },
       { s: 'fuuka', f: 'sad', t: "...I'm not saying anything. I don't know anything. I just thought, recipes are good to have. In case." },
       { choose: [
@@ -752,11 +752,11 @@
           { n: "Solar closed the notebook and held it against her chest with both arms, the way Fuuka had once held a shopping list in a supermarket aisle, and Fuuka saw her do it and recognized it, and laughed, and wiped her eyes with the back of her wrist." }
         ] }
       ] },
-      { s: 'fuuka', f: 'neutral', t: "Senpai. One more thing. And then I'll stop. I'm sorry." },
+      { s: 'fuuka', f: 'neutral', t: "Solar-chan. One more thing. And then I'll stop. I'm sorry." },
       { s: 'fuuka', f: 'neutral', t: "I listen for a living now. It's what I'm for. And if you ever get lost, anywhere, even somewhere very far, I think I'll be able to hear it. I'll be turning the dial very slowly. I'll find you." },
       { s: 'fuuka', f: 'happy', t: "...No. That's not right. It's not what I'm for. It's what I want to do. That's better. I'm allowed to want it." },
       { n: "They washed up together, Fuuka washing, Solar drying, the way they always had, and the window over the sink fogged, and the street outside went soft and gold, and the new notebook sat on the counter where Solar could see it, cream-colored and full, with her name written on the cover in Fuuka's hand." },
-      { n: "*SOLAR-SENPAI (PRACTICAL).*" },
+      { n: "*SOLAR-CHAN (PRACTICAL).*" },
       { n: "She didn't cry until she got upstairs. Then she sat on the edge of her bed with the notebook in her lap and the radiator clanking and let herself, for a minute, with the door shut, the way you did. It was the good kind. She checked. She had, by now, enough practice to tell." }
     ] }
   ],
@@ -764,7 +764,7 @@
     { place: 'Iwatodai Dorm · Kitchen', time: 'Evening', scene: [
       { n: "It snowed in the afternoon, the first snow that stuck, and by dinnertime the dorm was so full of people that the kitchen had become a sort of command center, with Fuuka at the stove at the heart of it, in her apron, with her hair pinned up with two pencils, running a nabe for more people than the building had chairs." },
       { n: "There were two pots going, and a third waiting, and people kept coming through the doorway, people Solar's age, people who said her name the way you'd say the name of a street you grew up on, carrying plates and asking where things went, and Fuuka told every one of them, without looking up, in the radio voice, low and level and a little ahead of every step." },
-      { s: 'fuuka', f: 'neutral', t: "Bowls, top shelf, left. Not those, those are the good ones. Rice is ready in four minutes. Senpai, the tofu. Gently. It's shy." },
+      { s: 'fuuka', f: 'neutral', t: "Bowls, top shelf, left. Not those, those are the good ones. Rice is ready in four minutes. Solar-chan, the tofu. Gently. It's shy." },
       { s: 'fuuka', f: 'happy', t: "Junpei-kun, if you touch the meat before it's done I will tell Mitsuru-senpai." },
       { n: "Somebody laughed in the dining room, loud and familiar in a way that made the back of Solar's neck prickle, and somebody else started arguing about whether you put the noodles in at the end or never, and the windows had fogged so thick that the snow outside was only a soft white suggestion, and the whole building smelled of kelp and soy and steam." },
       { choose: [
@@ -776,7 +776,7 @@
           { s: 'fuuka', f: 'happy', t: "...Okay. In the kitchen. Only in the kitchen." }
         ] },
         { t: "(Steal a piece of meat from the pot.)", notes: 1, then: [
-          { s: 'fuuka', f: 'surprised', t: "Senpai!" },
+          { s: 'fuuka', f: 'surprised', t: "Solar-chan!" },
           { n: "Fuuka pointed the ladle at her with real menace, and then, because she couldn't hold it, laughed, and pointed it at the door instead." }
         ] }
       ] },
@@ -789,7 +789,7 @@
       { n: "Fuuka turned the dial slowly. The static came and went like breath. She had stopped apologizing for this a long time ago. She just did it now, the way you'd do anything that was yours." },
       { s: 'fuuka', f: 'neutral', t: "I thought, the far stations would be better in winter. The air's clearer. The signal goes further. Things can reach you from a long way off." },
       { n: "The shipping weather came up out of the static, the same calm woman, the same list of coasts, the wind and the sea and the visibility, far away and already in the middle of the night, telling the ships where it was safe and where it wasn't. Fuuka sighed when she found it, the way you'd sigh at a friend coming through a door." },
-      { s: 'fuuka', f: 'neutral', t: "I don't know where you're going to be, Senpai. After all this. Nobody's told me and I haven't asked." },
+      { s: 'fuuka', f: 'neutral', t: "I don't know where you're going to be, Solar-chan. After all this. Nobody's told me and I haven't asked." },
       { s: 'fuuka', f: 'neutral', t: "But wherever it is, I think it'll be like this. You'll be very far away, and it'll be the middle of the night where you are, and if I turn the dial slowly enough I'll be able to hear you. Even if I don't know it's you." },
       { s: 'fuuka', f: 'sad', t: "I'm sorry. That's not a very cheerful thing to say on a roof." },
       { choose: [

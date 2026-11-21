@@ -139,7 +139,7 @@
         { t: 'u drive way too fast', link: 'mitsuru', notes: 2, then: [{ from: 'mitsuru', t: 'I drive precisely. The speed is incidental.' }] }] }
   });
   add('fuuka', {
-    1: { slot: 'evening', msgs: [{ from: 'fuuka', t: 'senpai, thank you for tasting attempt 2!!' }, { from: 'fuuka', t: "attempt 3 is tomorrow. i'm sorry in advance" }],
+    1: { slot: 'evening', msgs: [{ from: 'fuuka', t: 'solar-chan, thank you for tasting attempt 2!!' }, { from: 'fuuka', t: "attempt 3 is tomorrow. i'm sorry in advance" }],
       reply: [{ t: 'ill be there', link: 'fuuka', notes: 2, then: [{ from: 'fuuka', t: 'thank you!! please bring water' }] },
         { t: 'retire the ruler', link: 'fuuka', notes: 1, then: [{ from: 'fuuka', t: 'the ruler stays :(' }, { from: 'fuuka', t: '(stirring, with the ruler)', sticker: 'fuuka-2' }] }] },
     4: { slot: 'late', msgs: [{ from: 'fuuka', t: 'seconds: 5. i crossed it out and wrote 6' }, { from: 'fuuka', t: "i'm counting mitsuru-senpai twice" }],
@@ -220,9 +220,9 @@
       { from: 'junpei', t: 'results are up who wants to see a man ranked 200-something' }, { from: 'yukari', t: 'out of how many' }, { from: 'junpei', t: 'we dont talk about that' }
     ], reply: [{ t: 'proud of u', then: [{ from: 'junpei', t: 'THANK U. finally someone with taste' }] }, { t: 'lol', then: [{ from: 'junpei', t: 'the lol hurt more than the ranking' }, { from: 'junpei', t: '...ok', sticker: 'junpei-9' }] }] },
     { id: 'am-sees-fuuka', thread: 'sees', from: '6/14', to: '6/30', events: ['a3-radios'], msgs: [
-      { from: 'junpei', t: 'junpei added fuuka to the group' }, { from: 'fuuka', t: 'hi everyone!! thank you for having me :)' }, { from: 'junpei', t: 'welcome to the official S.E.E.S. group chat (seniors not invited)' }, { from: 'fuuka', t: "but solar-senpai's a senior?" }, { from: 'yukari', t: "she's honorary. don't ask" }
-    ], reply: [{ t: 'welcome fuuka!!', then: [{ from: 'fuuka', t: 'thank you senpai!! (honorary)' }] }, { t: 'i am an honorary junior. its a whole thing', then: [{ from: 'fuuka', t: 'i see!! i will write that down' }] }] },
-    { id: 'am-fuuka-data', thread: 'fuuka', from: '6/20', to: '7/10', events: ['a3-radios'], msgs: [{ from: 'fuuka', t: 'senpai, quick question. strawberry or chocolate?' }, { from: 'fuuka', t: "it's for data" }],
+      { from: 'junpei', t: 'junpei added fuuka to the group' }, { from: 'fuuka', t: 'hi everyone!! thank you for having me :)' }, { from: 'junpei', t: 'welcome to the official S.E.E.S. group chat (seniors not invited)' }, { from: 'fuuka', t: "but solar-chan's eighteen?" }, { from: 'yukari', t: "she's 2-F. she counts. don't ask" }
+    ], reply: [{ t: 'welcome fuuka!!', then: [{ from: 'fuuka', t: 'thank you solar-chan!! (honorary)' }] }, { t: 'i am a second-year on a technicality. its a whole thing', then: [{ from: 'fuuka', t: 'i see!! i will write that down' }] }] },
+    { id: 'am-fuuka-data', thread: 'fuuka', from: '6/20', to: '7/10', events: ['a3-radios'], msgs: [{ from: 'fuuka', t: 'solar-chan, quick question. strawberry or chocolate?' }, { from: 'fuuka', t: "it's for data" }],
       reply: [{ t: 'strawberry', link: 'fuuka', notes: 2, then: [{ from: 'fuuka', t: 'noted!!' }, { from: 'fuuka', t: '(typing it up)', sticker: 'fuuka-8' }] }, { t: 'data for what', link: 'fuuka', notes: 1, then: [{ from: 'fuuka', t: "i can't say. it's classified" }, { from: 'fuuka', t: 'mitsuru-senpai taught me that word' }] }] },
     { id: 'am-sees-heat', thread: 'sees', from: '7/26', to: '8/16', events: ['a3-yakushima'], msgs: [
       { from: 'junpei', t: 'the AC is a LIAR' }, { from: 'yukari', t: "it's not lying. it's just not doing anything" }, { from: 'fuuka', t: 'aigis says the lounge is 34 degrees' }, { from: 'junpei', t: 'aigis is a thermometer now??' }
@@ -277,7 +277,7 @@
     { id: 'am-hateclub-bath', thread: 'hateclub', from: '1/8', to: '2/28', flag: 'year-goes-on', msgs: [
       { from: 'hyunsuk', t: 'geniusuk: jihoon fell asleep in the guesthouse bath' }, { from: 'jaehyuk', t: 'jaehyukkie: is he breathing. someone answer me.' }, { from: 'hyunsuk', t: 'geniusuk: hes SNORING. hes fine. i checked twice' }, { from: 'asahi', t: "asanoonecares: we're leaving him. snoring" }, { from: 'junkyu', t: 'junkyute: im putting a towel on him!!!' }
     ], reply: [{ t: 'HEHEHEHE take a pic', then: [{ from: 'asahi', t: 'asanoonecares: already did' }, { from: 'jihoon', t: 'jihoney: DELETE IT' }] }, { t: 'kyu ur a saint', then: [{ from: 'junkyu', t: 'junkyute: :D' }] }] },
-    { id: 'am-yukari-graduation', thread: 'yukari', from: '1/12', to: '3/3', flag: 'year-goes-on', msgs: [{ from: 'yukari', t: 'the third years are all crying in the hallway about graduation' }, { from: 'yukari', t: "you're not allowed to graduate. i decided" }],
+    { id: 'am-yukari-graduation', thread: 'yukari', from: '1/12', to: '3/3', flag: 'year-goes-on', msgs: [{ from: 'yukari', t: 'the third years are all crying in the hallway about graduation' }, { from: 'yukari', t: "you're not allowed to leave either. i decided" }],
       reply: [{ t: 'i accept ur ruling', link: 'yukari', notes: 2, then: [{ from: 'yukari', t: 'good' }, { from: 'yukari', t: 'ok good', sticker: 'yukari-3' }] }, { t: 'ill visit', link: 'yukari', notes: 3, then: [{ from: 'yukari', t: "you'd better" }] }] },
     { id: 'am-minji-editing', thread: 'minji', from: '1/18', to: '3/5', flag: 'year-goes-on', msgs: [{ from: 'minji', t: "i'm editing all of it. everything i shot here" }, { from: 'minji', t: "it's going to take forever. i don't want it to be done" }],
       reply: [{ t: 'then dont finish it', link: 'minji', notes: 3, then: [{ from: 'minji', t: 'ok' }, { from: 'minji', t: "i'll leave one frame out. so it's never done" }] }, { t: 'can i see it when it is', link: 'minji', notes: 2, then: [{ from: 'minji', t: "you'll be the first. you're always the first" }] }] }
@@ -296,7 +296,7 @@
       reply: [{ t: 'not a minute before??', link: 'mitsuru', notes: 1, then: [{ from: 'mitsuru', t: 'Not a minute.' }] }, { t: 'ok', link: 'mitsuru', notes: 1, then: [{ from: 'mitsuru', t: 'Thank you.' }] }] },
     { id: 't-0706-junpei', thread: 'junpei', date: '7/6', slot: 'late', msgs: [{ from: 'junpei', t: 'yo leader. u nervous' }, { from: 'junpei', t: 'me neither. totally not. haha' }],
       reply: [{ t: 'a little', link: 'junpei', notes: 3, then: [{ from: 'junpei', t: '...ok me too. a lot actually' }, { from: 'junpei', t: 'glad its u calling it tho' }] }, { t: 'go to sleep junpei', link: 'junpei', notes: 2, then: [{ from: 'junpei', t: 'aye aye' }] }] },
-    { id: 't-0805-fuuka', thread: 'fuuka', date: '8/5', slot: 'late', msgs: [{ from: 'fuuka', t: 'senpai, the readings are already strange tonight' }, { from: 'fuuka', t: "i'll be listening the whole time tomorrow. you won't be alone in there" }],
+    { id: 't-0805-fuuka', thread: 'fuuka', date: '8/5', slot: 'late', msgs: [{ from: 'fuuka', t: 'solar-chan, the readings are already strange tonight' }, { from: 'fuuka', t: "i'll be listening the whole time tomorrow. you won't be alone in there" }],
       reply: [{ t: 'i know. i always hear u', link: 'fuuka', notes: 3, then: [{ from: 'fuuka', t: ':)' }] }, { t: 'get some sleep too', link: 'fuuka', notes: 2, then: [{ from: 'fuuka', t: 'i will try!! goodnight' }] }] },
     { id: 't-0904-akihiko', thread: 'akihiko', date: '9/4', slot: 'late', msgs: [{ from: 'akihiko', t: 'early night' }, { from: 'akihiko', t: 'i mean it' }],
       reply: [{ t: 'yes senpai', link: 'akihiko', notes: 2, then: [{ from: 'akihiko', t: "don't senpai me. sleep" }] }, { t: 'u first', link: 'akihiko', notes: 2, then: [{ from: 'akihiko', t: "i'm in bed" }, { from: 'akihiko', t: "...i'm getting in bed" }] }] },

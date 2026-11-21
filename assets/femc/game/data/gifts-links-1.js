@@ -307,12 +307,12 @@
     no: ['handwraps', 'basketball', 'musclerub'],
     say: {
       valveradio: [
-        { s: 'fuuka', f: 'surprised', t: 'Oh. Oh, senpai. It has valves. Real ones.' },
+        { s: 'fuuka', f: 'surprised', t: 'Oh. Oh, Solar-chan. It has valves. Real ones.' },
         { n: 'She had it turned around to look at the back before she remembered to say thank you, and then said it three times in a row to make up for it.' },
         { s: 'fuuka', f: 'happy', t: 'It hums. Do you hear it? That’s the transformer. It’s fine. It’s just warming up. Like a person.' }
       ],
       pencil: [
-        { s: 'fuuka', f: 'surprised', t: 'It’s a metal barrel. Senpai, this is a drafting pencil.' },
+        { s: 'fuuka', f: 'surprised', t: 'It’s a metal barrel. Solar-chan, this is a drafting pencil.' },
         { n: 'She clicked it once and watched the lead come out, exactly half a millimetre, and smiled at it.' },
         { s: 'fuuka', f: 'happy', t: 'I always borrow one from the tech room and then I have to give it back. Now I don’t have to give it back.' }
       ],
@@ -322,12 +322,12 @@
         { s: 'fuuka', f: 'happy', t: 'This is for the important ones. I’ll write neatly. I’ll try to write neatly.' }
       ],
       liked: [
-        [ { s: 'fuuka', f: 'surprised', t: 'For me? Senpai, you didn’t have to.' }, { s: 'fuuka', f: 'happy', t: 'Thank you. I really like it.' } ],
+        [ { s: 'fuuka', f: 'surprised', t: 'For me? Solar-chan, you didn’t have to.' }, { s: 'fuuka', f: 'happy', t: 'Thank you. I really like it.' } ],
         [ { s: 'fuuka', f: 'happy', t: 'Oh, {gift}. That’s so nice.' }, { s: 'fuuka', f: 'neutral', t: 'I’m going to keep it somewhere I can see it.' } ],
         [ { s: 'fuuka', f: 'neutral', t: 'Um. Thank you. I don’t know what else to say, so I’ll just say thank you again. Thank you.' } ]
       ],
       meh: [
-        [ { s: 'fuuka', f: 'neutral', t: 'Oh, thank you, senpai. That’s kind of you.' } ],
+        [ { s: 'fuuka', f: 'neutral', t: 'Oh, thank you, Solar-chan. That’s kind of you.' } ],
         [ { s: 'fuuka', f: 'neutral', t: 'Thank you!' }, { n: 'She looked at it carefully from several sides, like it might have a back panel.' } ]
       ],
       no: [
@@ -346,7 +346,7 @@
       ],
       notebook: [
         { later: { delay: 1, msgs: [
-          { from: 'fuuka', t: 'senpai, i wrote the first page in the notebook!!' },
+          { from: 'fuuka', t: 'solar-chan, i wrote the first page in the notebook!!' },
           { from: 'fuuka', t: 'it says "attempt 1" and then nothing yet because i was too nervous to ruin the second page' },
           { from: 'solar', t: 'you can\'t ruin it. it\'s a notebook' },
           { from: 'fuuka', t: 'okay. okay, you\'re right. attempt 1: tamagoyaki. i\'ll tell you how it goes. thank you again :)' }

@@ -85,9 +85,9 @@
     }
   };
   inv('mymelody', {
-    ask: ["Senpai! I'm baking tonight. Will you come to the kitchen? I'll save you the flakes!", "Good morning, Senpai! The butter is softening for this evening. Are you free?", "Senpai, would you come to the kitchen later? Koromaru-kun is already in charge of the floor."],
+    ask: ["Solar-chan! I'm baking tonight. Will you come to the kitchen? I'll save you the flakes!", "Good morning, Solar-chan! The butter is softening for this evening. Are you free?", "Solar-chan, would you come to the kitchen later? Koromaru-kun is already in charge of the floor."],
     ok:  ["Yay! I'll put the kettle on when it's nearly time!", "Oh, good! I'll make the butter extra soft for you."],
-    no:  ["That's all right! There'll be a slice on the counter for you.", "Okay! You don't have to carry chairs tonight. Rest, Senpai."],
+    no:  ["That's all right! There'll be a slice on the counter for you.", "Okay! You don't have to carry chairs tonight. Rest, Solar-chan."],
     sad: ["I've been leaving a slice on the counter. It's always gone by morning, so that's nice!", "You must be very busy carrying chairs. I'll keep baking. The kitchen light will be on."]
   });
 

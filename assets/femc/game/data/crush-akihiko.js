@@ -1,6 +1,6 @@
 /* Akihiko's crush track (2026-10-23): the moments. Track, world lines and texts are in crush.js; the format is core.js
    "Crushes". April through August is the build-up (the opt-in on or after 4/21, then noticed → crush → puppy → almost),
-   at school (they're both third-years, his classroom next door), in the dorm, and on Tartarus nights. From September the
+   at school (she's a second-year in 2-F, he's a third-year upstairs; April PE and the June dodgeball are joint second/third-year classes), in the dorm, and on Tartarus nights. From September the
    flow is lighter and follows where it went: dating (his romance route), still unresolved, or a friendship (faded / out).
    Shared moments (gate ASKED) play for everyone who's been asked and branch inside with ifCrush, so a player who said no
    still lives alongside him. Nothing here changes his link: the rank scenes stay where they are and the romance still
@@ -12,10 +12,10 @@
   const WARM = n => ({ akihiko: n });
 
   C.moments.push(
-    /* ── April: the opt-in. PE with the class next door. (A save that missed April gets it later, any term day to 8/20.) ── */
+    /* ── April: the opt-in. A joint PE class with his year. (A save that missed April gets it later, any term day to 8/20.) ── */
     { id: 'cr-aki-optin', who: 'akihiko', optIn: 'akihiko', slot: 'afternoon', after: '4/21', until: '8/20', schoolOnly: true,
       place: 'Gekkoukan High · Gym', time: 'Afternoon', bg: 'gekkoukan-gym', cast: CLASS, scene: [
-        { n: "Fifth period was PE with the class next door, which at Gekkoukan meant two classrooms of third-years standing around the gym in tracksuits while a teacher with a whistle explained the shuttle run in the voice of a man reading out a sentence. Twenty meters. A beep. Another beep, a little sooner. Keep going until you can't." },
+        { n: "Fifth period was the spring fitness test, which at Gekkoukan meant 2-F and a third-year class sharing the gym in tracksuits while a teacher with a whistle explained the shuttle run in the voice of a man reading out a sentence. Twenty meters. A beep. Another beep, a little sooner. Keep going until you can't." },
         { ifBefore: '4/30', then: [
           { n: "Akihiko was sitting on the edge of the stage at the far end with his tracksuit zipped to the chin over the tape on his ribs, excused, which he was taking about as well as a dog takes a bath. He had the face of somebody who had personally invented the shuttle run and then been told he wasn't allowed to play it." }
         ], else: [
@@ -35,12 +35,12 @@
           { t: "(Run the next level for him. He'll never know.)", crush: A('in'), then: [
             { n: "She ran it for him. It was a stupid thing to decide in the middle of a shuttle run, and she decided it anyway, between one beep and the next, without looking at him, and her legs found something they hadn't had a second ago and carried her two levels further than they had any right to." }
           ] },
-          { t: "(Keep your eyes on the line. It's PE. He's a classmate who counts things.)", crush: A('out'), then: [
+          { t: "(Keep your eyes on the line. It's PE. He's a senpai who counts things.)", crush: A('out'), then: [
             { n: "She kept her eyes on the line. It was a line. It was twenty meters away and then it was under her shoes and then it was twenty meters away again, and the count from the other end of the gym was just a count, and she let it be one." }
           ] }
         ] },
         { n: "She went out at fifteen. The teacher wrote it on his clipboard without comment, the way you'd write down the temperature. She lay on the floor next to Maki with the ceiling going round and the varnish cool against her back." },
-        { s: 'maki', t: "You're insane. Also, I'm just saying. Sanada-kun counted every single one of your levels. Out loud. I don't think he knows he did it." },
+        { s: 'maki', t: "You're insane. Also, I'm just saying. Sanada-senpai counted every single one of your levels. Out loud. I don't think he knows he did it." },
         { ifCrush: A(P.BUILD), then: [
           { n: "Her heart was still going at level fifteen speed. It went on going at level fifteen speed long after her legs had stopped, down the corridor and up the stairs and into the classroom and all the way through sixth period, and she told herself it was the shuttle run, and knew, in the specific way you know you've left something switched on at home, that it wasn't." }
         ], else: [
@@ -96,7 +96,7 @@
 
     { id: 'cr-aki-hallway-steps', who: 'akihiko', crush: A(P.BUILD), slot: 'morning', after: '4/27', until: '5/22', schoolOnly: true,
       place: 'Gekkoukan High · Classroom', time: 'Morning', bg: 'gekkoukan-classroom-day', cast: CLASS, scene: [
-        { n: "There was a sound the third-year corridor made every morning at eight twenty-six, two minutes before the bell, which was the sound of Akihiko Sanada coming up the stairs from roadwork two at a time and down the corridor past her door to his own, the classroom next to hers, at a speed you weren't technically allowed to move indoors." },
+        { n: "There was a sound the second-floor stairwell made every morning at eight twenty-six, two minutes before the bell, which was the sound of Akihiko Sanada coming up from roadwork two at a time, past the open door of 2-F and on up the next flight to his own floor, at a speed you weren't technically allowed to move indoors." },
         { n: "She had no idea when she'd learned it. Some morning in April. Now she heard it every day through the open door before she saw him, the quick hard rhythm of it under the noise of everybody else's morning, the way you hear your own name in a crowded room." },
         { n: "This morning she looked up at it. She didn't decide to. Her head just came up, and he went past the door, a blur of uniform and damp hair, and his head turned too, quick, and then he was gone, and Maki behind her was leaning forward over her desk with her chin on her fists." },
         { s: 'maki', t: "Okay. Wait. You looked up before he got to the door." },
@@ -270,7 +270,7 @@
     { id: 'cr-aki-desk-note', who: 'akihiko', crush: A(P.PUP), slot: 'morning', after: '6/1', until: '6/30', schoolOnly: true,
       place: 'Gekkoukan High · Classroom', time: 'Morning', bg: 'gekkoukan-classroom-day', cast: CLASS, scene: [
         { n: "When she came into homeroom there was a folded piece of paper on her desk, squared off and creased hard, the way you'd fold something you wanted to stay folded, and the whole class was looking at it. Not at her. At it. With the strained casual faces of thirty people who had all just watched something happen." },
-        { s: 'maki', t: "He came in. Sanada-kun. Ten minutes ago. In OUR classroom. He walked straight to your desk and put it there and walked out and didn't look at anybody. Sonoda nearly died." },
+        { s: 'maki', t: "He came in. Sanada-senpai. Ten minutes ago. Came DOWN a floor. Into OUR classroom. He walked straight to your desk and put it there and walked out and didn't look at anybody. Sonoda nearly died." },
         { n: "Sonoda, behind Maki, nodded slowly, like a witness." },
         { n: "She unfolded it. Square blunt capitals, pressed hard into the paper with a ballpoint. *RIVER 5. RAIN OR NOT. BRING WATER. YOU FORGOT YESTERDAY.* And under it, smaller, in the same hand but clearly added after a pause, as though he'd stood there with the pen deciding: *(IF YOU WANT.)*" },
         { choose: [
@@ -281,7 +281,7 @@
             { s: 'maki', t: "It's a LETTER." }
           ] },
           { t: "(Write under it, *I didn't forget, you drank it.* Send it back by Sonoda.)", crush: WARM(2), then: [
-            { n: "She wrote it under his line and folded it and held it over her shoulder without turning round, and Sonoda took it like he'd been handed classified papers, and at the break he walked it next door with tremendous gravity, and came back, and sat down, and said, to nobody, the first full sentence anybody had heard from him that term." },
+            { n: "She wrote it under his line and folded it and held it over her shoulder without turning round, and Sonoda took it like he'd been handed classified papers, and at the break he walked it upstairs with tremendous gravity, and came back, and sat down, and said, to nobody, the first full sentence anybody had heard from him that term." },
             { s: 'sonoda', t: "He read it and went red and put it in his pocket and said *she's right* to the window." }
           ] },
           { t: "It's for running. He does this.", then: [
@@ -315,7 +315,7 @@
 
     { id: 'cr-aki-dodgeball', who: 'akihiko', crush: A(P.ASKED), slot: 'afternoon', after: '6/10', until: '7/10', schoolOnly: true,
       place: 'Gekkoukan High · Gym', time: 'Afternoon', bg: 'gekkoukan-gym', cast: CLASS, scene: [
-        { n: "PE with the class next door again, and the teacher had given up on teaching and rolled out a bag of dodgeballs, which on a wet June afternoon in a gym full of third-years who had been told for two years that they were adults now was very close to declaring war." },
+        { n: "Joint PE with Sanada's class again, and the teacher had given up on teaching and rolled out a bag of dodgeballs, which on a wet June afternoon in a gym full of second- and third-years who had been told for years that they were nearly adults now was very close to declaring war." },
         { n: "It came down, the way it always did, to the last three. Two of them were on his side. One of them was her." },
         { n: "Akihiko had the ball. He'd had it for nearly ten seconds, which in dodgeball was a geological age. He stood at the line with it held at his shoulder and his arm cocked and his whole body set to throw it, and he did not throw it, and both classes slowly began to notice that he was not throwing it." },
         { s: 'maki', t: "THROW IT, SANADA." },
@@ -379,7 +379,7 @@
           ] },
           { t: "(Put a pillow over your face. Say something into it.)", crush: WARM(2), then: [
             { n: "She put the pillow over her face and said something into it, and they both leaned in, and Yukari said *what*, and she took the pillow off her face just long enough to say *I don't know what to do with my hands when he's in the room* and put it back." },
-            { s: 'fuuka', f: 'happy', t: "Oh, Solar-senpai." },
+            { s: 'fuuka', f: 'happy', t: "Oh, Solar-chan." },
             { s: 'yukari', f: 'blushing', t: "Oh no. Oh no, it's real. Fuuka, it's real, I was joking, I was ninety percent joking." },
             { n: "Yukari lay down across the foot of the bed and stared at the ceiling and said this was the worst thing that had ever happened to her personally and she lived with Junpei, and then, after a long pause, without moving, said *he looks at the door too, you know*, and Solar kept the pillow on her face for a long time after that." }
           ] },
@@ -680,18 +680,18 @@
       place: 'Gekkoukan High · Rooftop', time: 'Lunch', bg: 'rooftop-day', cast: FC, scene: [
         { n: "September lunch on the roof, the heat finally thinking about leaving, the sky high and pale and full of dragonflies. The dorm had got so full lately, so many voices on the stairs and shoes by the door, that the roof had become the only place in her day with any air in it." },
         by([
-          { n: "His bag was on the bench beside him, holding her place like a dog told to stay, and two second-years asked him if the seat was free and he said *no* without looking up from his onigiri, and then she came through the door, and he moved the bag, and the two second-years looked at each other and then at the bag and then went and sat by the fence and wrote something down." },
+          { n: "His bag was on the bench beside him, holding her place like a dog told to stay, and two first-years asked him if the seat was free and he said *no* without looking up from his onigiri, and then she came through the door, and he moved the bag, and the two first-years looked at each other and then at the bag and then went and sat by the fence and wrote something down." },
           { s: 'ota', t: "...The newsletter's going to have to do a special issue." },
           { s: 'akihiko', f: 'neutral', t: "Tell them I said hi." },
           { n: "He said it to his onigiri. She ate her lunch with her shoulder against his and the dragonflies going over, and it was the least anybody had asked of her all week." }
         ], [
-          { n: "His bag was on the bench beside him. He moved it when she came through the door, quickly, as if he'd only just noticed it was there, which he hadn't, and she sat, and the second-years by the fence had stopped pretending not to look a long time ago and just looked, openly, like people at an aquarium." },
+          { n: "His bag was on the bench beside him. He moved it when she came through the door, quickly, as if he'd only just noticed it was there, which he hadn't, and she sat, and the first-years by the fence had stopped pretending not to look a long time ago and just looked, openly, like people at an aquarium." },
           { s: 'akihiko', f: 'neutral', t: "...You okay? You look tired. The house is loud." },
           { s: 'solar', f: 'neutral', t: "The house is loud." },
           { s: 'akihiko', f: 'neutral', t: "Up here's not." },
           { n: "He said it like an offer. It was one. She took it every day that week." }
         ], [
-          { n: "Junpei had claimed the bench and Akihiko was sitting on the ground in front of it with his back against it, because he said benches made you soft, and she sat on the end next to Junpei's bento, which was mostly fried things, and the three of them talked about nothing while the dragonflies went over, and two second-years by the fence watched with the slightly deflated air of people whose favorite show had turned out to be about friendship." }
+          { n: "Junpei had claimed the bench and Akihiko was sitting on the ground in front of it with his back against it, because he said benches made you soft, and she sat on the end next to Junpei's bento, which was mostly fried things, and the three of them talked about nothing while the dragonflies went over, and two first-years by the fence watched with the slightly deflated air of people whose favorite show had turned out to be about friendship." }
         ])
       ] },
 
@@ -807,17 +807,17 @@
 
     { id: 'cr-aki-classroom-door', who: 'akihiko', crush: A(P.ASKED), slot: 'lunch', after: '1/12', until: '1/30', flags: ['year-goes-on'], schoolOnly: true,
       place: 'Gekkoukan High · Classroom', time: 'Lunch', bg: 'gekkoukan-classroom-day', cast: CLASS, scene: [
-        { n: "January, and the third-year floor had gone strange and quiet with entrance exams, everybody hunched over flashcards on rings, and the classroom next door had started emptying out at lunch for cram sessions, and at twelve fifteen Akihiko appeared in her doorway, filling it, holding two cans of hot tea from the machine downstairs." },
+        { n: "January, and the third-year floor upstairs had gone strange and quiet with entrance exams, everybody hunched over flashcards on rings, and his classroom had started emptying out at lunch for cram sessions, and at twelve fifteen Akihiko appeared in the doorway of 2-F, a floor down from his own, filling it, holding two cans of hot tea from the machine downstairs." },
         by([
           { n: "Thirty heads came up. He didn't seem to notice them. He walked down the aisle between the desks like it was a boxing club, and put one can on her desk, and sat on the edge of Maki's, which Maki allowed in total silence, and drank the other." },
           { s: 'akihiko', f: 'neutral', t: "Our room's empty. It's depressing. Everybody's at cram school. Your room has people." },
-          { s: 'maki', t: "...Sanada-kun. You're sitting on my English." },
+          { s: 'maki', t: "...Sanada-senpai. You're sitting on my English." },
           { s: 'akihiko', f: 'neutral', t: "Sorry." },
           { n: "He didn't move. Maki didn't make him. She looked at Solar over his back with an expression of such deep and complicated satisfaction that Solar had to look at her tea." }
         ], [
-          { n: "Thirty heads came up. He stood in the doorway holding the two cans, looking for a second as though he'd forgotten why he'd come, and then held one out across three desks, and she got up and went and took it, and he said *your room has people, ours is empty*, and went back next door, and Maki said *he crossed the THRESHOLD* to nobody, in a voice like a sports commentator." }
+          { n: "Thirty heads came up. He stood in the doorway holding the two cans, looking for a second as though he'd forgotten why he'd come, and then held one out across three desks, and she got up and went and took it, and he said *your room has people, ours is empty*, and went back upstairs, and Maki said *he crossed the THRESHOLD* to nobody, in a voice like a sports commentator." }
         ], [
-          { n: "Thirty heads came up. He held out a can to her and another to Sonoda, who'd lent him notes in November and hadn't been allowed to forget it, and asked whether either of them had the physics from Tuesday, and Sonoda said yes, and Akihiko said *you're a hero*, and Sonoda went pink, and Maki said this classroom was turning into a boxing club and she wanted it stopped." }
+          { n: "Thirty heads came up. He held out a can to her and another to Sonoda, who'd lent him his notes for exam review in November and hadn't been allowed to forget it, and asked whether either of them still had the physics on circular motion, and Sonoda said yes, and Akihiko said *you're a hero*, and Sonoda went pink, and Maki said this classroom was turning into a boxing club and she wanted it stopped." }
         ])
       ] },
 

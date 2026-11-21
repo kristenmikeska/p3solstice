@@ -294,7 +294,7 @@
         { s: 'mymelody', f: 'happy', t: 'They smell like a garden somebody’s grandmother keeps. I’m putting them by the kitchen window, so everybody gets some.' }
       ],
       teddy: [
-        { s: 'mymelody', f: 'surprised', t: 'It says get well. Senpai, I’m not sick.' },
+        { s: 'mymelody', f: 'surprised', t: 'It says get well. Solar-chan, I’m not sick.' },
         { s: 'mymelody', f: 'happy', t: 'That’s all right. I’ll keep it until somebody is. And then I’ll lend it. And then they’ll give it back, because it’s mine.' },
         { n: 'She sat the bear on the counter facing the oven, so it could watch.' }
       ],
@@ -302,7 +302,7 @@
         { s: 'mymelody', f: 'happy', t: 'Oh, the Chagall tin!' },
         { n: 'She ate one very slowly, with her eyes half closed, the way bakers eat other people’s biscuits, working out the butter.' },
         { s: 'mymelody', f: 'neutral', t: 'More butter than I’d dare. A little salt. Hm.' },
-        { s: 'mymelody', f: 'happy', t: 'I’m keeping the tin, Senpai. For my own biscuits. When I make some that deserve it.' }
+        { s: 'mymelody', f: 'happy', t: 'I’m keeping the tin, Solar-chan. For my own biscuits. When I make some that deserve it.' }
       ],
       fruitbasket: [
         { s: 'mymelody', f: 'surprised', t: 'A whole basket? With a bow?' },
@@ -310,15 +310,15 @@
         { s: 'mymelody', f: 'happy', t: 'Come on Wednesday. You can have the first slice. You’ll have to tell me the truth about it.' }
       ],
       liked: [
-        [ { s: 'mymelody', f: 'happy', t: 'For me? Oh, thank you, Senpai!' }, { s: 'mymelody', f: 'happy', t: 'I love {gift}. I mean it. I’m not only saying it.' } ],
+        [ { s: 'mymelody', f: 'happy', t: 'For me? Oh, thank you, Solar-chan!' }, { s: 'mymelody', f: 'happy', t: 'I love {gift}. I mean it. I’m not only saying it.' } ],
         [ { s: 'mymelody', f: 'surprised', t: 'Oh! A present!' }, { n: 'She clapped her hands together once, very softly, as if presents were something that might startle.' } ]
       ],
       meh: [
-        [ { s: 'mymelody', f: 'neutral', t: 'Thank you, Senpai. That’s very kind.' } ],
+        [ { s: 'mymelody', f: 'neutral', t: 'Thank you, Solar-chan. That’s very kind.' } ],
         [ { s: 'mymelody', f: 'neutral', t: 'Oh, thank you. I’ll put it somewhere nice.' } ]
       ],
       no: [
-        [ { s: 'mymelody', f: 'surprised', t: 'Oh. Oh my.' }, { s: 'mymelody', f: 'neutral', t: 'I don’t think {gift} is for me, Senpai. But Kuromi might like it. Can I give it to her? I won’t say it was a hand-me-down.' } ],
+        [ { s: 'mymelody', f: 'surprised', t: 'Oh. Oh my.' }, { s: 'mymelody', f: 'neutral', t: 'I don’t think {gift} is for me, Solar-chan. But Kuromi might like it. Can I give it to her? I won’t say it was a hand-me-down.' } ],
         [ { s: 'mymelody', f: 'flustered', t: 'It’s a little scary. Sorry. Clumsy me.' }, { s: 'mymelody', f: 'happy', t: 'Thank you for thinking of me, though. That part isn’t scary at all.' } ]
       ]
     }

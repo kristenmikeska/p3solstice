@@ -1,5 +1,5 @@
 /* Crushes (2026-10-23, Kat's ruling in the lore bible): the crush and puppy-love stretch before a canon romance's route,
-   lived where Solar actually lives (Gekkoukan's third-year hallway, the dorm, the story's big nights, her phone), so the
+   lived where Solar actually lives (Gekkoukan's second-year hallway, the dorm, the story's big nights, her phone), so the
    romance the link offers later has a before. The engine and every field are documented in core.js ("Crushes"); adding a
    character is in CLAUDE.md ("Adding a crush track"). This file: the tracks, the world's reactions, and the texts.
    Moments are in crush-<id>.js (loaded after this file).
@@ -76,8 +76,8 @@
   };
 
   /* ── The world reacts: phase lines for spots the player sees every day (core.js crushLine). On about half the days a line
-     fits it replaces the usual one. Classmates: Maki and Sonoda sit behind her; the fan club is four second-years, Ōta
-     their president (living-r15-akihiko.js). His classroom is next door to hers. ── */
+     fits it replaces the usual one. Classmates: Maki and Sonoda sit behind her; the fan club is four first-years, Ōta
+     their president (living-r15-akihiko.js). She's in 2-F; his classroom is a floor up, with the third-years. ── */
   const A = ph => ({ akihiko: ph }), S = ph => ({ shinjiro: ph });
   const add = (path, list) => { C.world[path] = [...(C.world[path] || []), ...list]; };
   C.add = add; // for crush-<id>.js files
@@ -93,12 +93,12 @@
     { t: "Lunch on the roof stairs, out of the wind. Shinjiro was sitting three steps up with a bento he'd obviously made himself, and when she sat two steps down he passed down half a rolled omelette without a word, and went back to looking at nothing.", crush: S(UP), months: [9] }
   ]);
   add('lunch.rain', [
-    { t: "Lunch indoors, the hallway loud with everybody who'd meant to eat on the roof. She ate by the window at the end of the third-year corridor, which was by the door of the classroom next to hers, which had nothing to do with anything.", crush: A(BUILD) },
-    { t: "Lunch in the corridor, rain on the glass. Ōta and another second-year in matching hair clips went past her twice, slowly, the second time with their heads together, and she heard *that's her* and *the umbrella* and something about a newsletter, and ate her bread, and did not turn round.", crush: A(UP), ...SCHOOL_TERM1 },
+    { t: "Lunch indoors, the hallway loud with everybody who'd meant to eat on the roof. She ate by the window on the stairwell landing up to the third-year floor, which was on the way to his classroom, which had nothing to do with anything.", crush: A(BUILD) },
+    { t: "Lunch in the corridor, rain on the glass. Ōta and another first-year in matching hair clips went past her twice, slowly, the second time with their heads together, and she heard *that's her* and *the umbrella* and something about a newsletter, and ate her bread, and did not turn round.", crush: A(UP), ...SCHOOL_TERM1 },
     { t: "Lunch indoors. He found her by the window, sat on the radiator because the radiator was off and he liked to sit on things that weren't chairs, and ate four onigiri while explaining a combination that she could see in her head, afterward, every time it rained.", crush: A(['puppy', 'almost', 'dating']) }
   ]);
   add('classQuiet', [
-    { t: "Chalk dust and the clock above the door. Through the wall, from the classroom next door, a teacher she'd never had said *Sanada* in the voice teachers used for boys who were looking out of the window, and she found she'd written the S of it in her margin before she'd noticed her hand move.", crush: A(UP) },
+    { t: "Chalk dust and the clock above the door. Through the open window, from the classroom above, a teacher she'd never had said *Sanada* in the voice teachers used for boys who were looking out of the window, and she found she'd written the S of it in her margin before she'd noticed her hand move.", crush: A(UP) },
     { t: "The lesson took its time. Somewhere outside, on the track, somebody was running laps in the wrong period, and she knew the stride before she'd looked, and then she looked, and then she spent the next ten minutes taking very careful notes on nothing.", crush: A(BUILD), months: [4, 5, 6, 7, 9, 10] },
     { t: "Class. Sonoda passed her a folded note from behind that said *Maki wants to know if it's true* and nothing else, and she wrote *no* on it and passed it back, and a minute later it came back saying *Maki says that's a yes*, and she put it in her pencil case and didn't answer.", crush: A(PUP) },
     { t: "The period went by in a long warm blur. She caught herself counting the seconds between the bells the way she counted benches at five in the morning, and lost count, and started again, and the only thing on her page at the end was a time she didn't remember writing down.", crush: A(UP) },
@@ -130,7 +130,7 @@
   ]);
   add('monorail.clear', [
     { t: "The monorail across the bay. He got on at the same stop she did, because they lived in the same building, and stood by the door because he always stood by the door, and she stood by the same door because it was the nearest one. That was all it was. It was the nearest door.", crush: A(BUILD) },
-    { t: "The monorail, sun on the water. Two second-years with matching hair clips got on at the next stop, saw who was standing by the door, saw who was standing next to him, and spent the whole ride whispering, and Akihiko asked her if she'd stretched, and she said yes, and she hadn't.", crush: A(PUP), ...SCHOOL_TERM1 },
+    { t: "The monorail, sun on the water. Two first-years with matching hair clips got on at the next stop, saw who was standing by the door, saw who was standing next to him, and spent the whole ride whispering, and Akihiko asked her if she'd stretched, and she said yes, and she hadn't.", crush: A(PUP), ...SCHOOL_TERM1 },
     { t: "The monorail across the bay. He held the strap and she held his sleeve, because the strap was too high and his sleeve was right there, and a first-year across the aisle looked at her hand on his sleeve and then very carefully out of the window.", crush: A('dating') }
   ]);
   add('monorail.rain', [
@@ -178,7 +178,7 @@
     ] },
     // crush: things in the shoe lockers, a question asked twice.
     { id: 'cr-tx-aki-umbrella', thread: 'akihiko', from: '5/14', to: '6/8', slot: 'evening', crush: A(UP), msgs: [
-      ak('you left your umbrella in the third-year lockers'), ak("i'm bringing it home. i'm not using it"), ak("it's pink")
+      ak('you left your umbrella in the second-year lockers'), ak("i'm bringing it home. i'm not using it"), ak("it's pink")
     ], reply: [
       { t: 'use it. its raining', crush: A(1), then: [ak("i'm not using a pink umbrella"), ak('...'), ak("i used it. junpei took a picture. don't look at the group chat")] },
       { t: 'thank u!!', then: [ak("it's on your shoe shelf. dry"), ak('i dried it')] }

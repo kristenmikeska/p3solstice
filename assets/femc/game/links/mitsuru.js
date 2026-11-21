@@ -179,7 +179,7 @@
     ] },
     { after: '5/20', title: '3: four ways out', place: 'Gekkoukan High · Student Council Room', time: 'After School', scene: [
       { music: 'tender' },
-      { n: "The midterm rankings had gone up in the main hallway that morning, and the crowd around them had the hot, crushed, slightly hysterical energy of a train platform at rush hour. Mitsuru's name was at the top of the third-year list, where it had apparently been every term since she enrolled. Solar's was in the top ten, with no surname after it, which looked like a typo and which three separate people had already pointed out to her, as if she might not have noticed." },
+      { n: "The midterm rankings had gone up in the main hallway that morning, and the crowd around them had the hot, crushed, slightly hysterical energy of a train platform at rush hour. Mitsuru's name was at the top of the third-year list, where it had apparently been every term since she enrolled. Solar's was in the top ten of the second-year list, one board over, with no surname after it, which looked like a typo and which three separate people had already pointed out to her, as if she might not have noticed." },
       { n: "By the afternoon the rain had come back, a steady gray rinse that turned the window of the council room into a smeared watercolor of the bay, and Mitsuru was sitting very straight at the head of the long table with her phone held to her ear, and she raised one finger when Solar came in. Wait. So Solar waited, by the door, and tried not to listen, and listened." },
       { s: 'mitsuru', f: 'neutral', t: "Yes, Father. First. Yes." },
       { s: 'mitsuru', f: 'neutral', t: "No, there's nothing to report. The operations are proceeding as planned." },

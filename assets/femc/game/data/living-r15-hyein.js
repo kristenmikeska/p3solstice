@@ -115,7 +115,7 @@
   (W.FEMC_GAME_DAILY_LIFE ||= []).push(
     { id: 'r15-hyein-collar', after: '2/5', until: '3/3', slot: 'early', schoolOnly: true, flags: ['year-goes-on'], ranks: { hyein: 11 },
       place: 'Iwatodai Dorm · Front', time: 'Morning', scene: [
-        { n: "Hyein was at the front door at ten to eight in her pajamas and her coat, with her hair in a towel, which was not a way anyone left the house, and she wasn't leaving the house. She'd come down to do Solar's collar. She'd done it every morning that week, and when Solar had asked why, she'd said that third-years on free attendance had nothing to hold them together but their collars, and that she was providing a public service." },
+        { n: "Hyein was at the front door at ten to eight in her pajamas and her coat, with her hair in a towel, which was not a way anyone left the house, and she wasn't leaving the house. She'd come down to do Solar's collar. She'd done it every morning that week, and when Solar had asked why, she'd said that with the third-years gone to free attendance, somebody left in that school had to have a decent collar, and that she was providing a public service." },
         { s: 'hyein', f: 'neutral', t: "Chin up. Not like that. Like you've been asked a question you already know the answer to." },
         { choose: [
           { t: "(Hold still. Let her.)", stat: { charm: 1 }, then: [

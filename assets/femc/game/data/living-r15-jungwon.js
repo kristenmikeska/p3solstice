@@ -155,7 +155,7 @@
   (W.FEMC_GAME_DAILY_LIFE ||= []).push(
     { id: 'r15-jungwon-monorail', after: '2/4', until: '2/26', slot: 'early', schoolOnly: true, flags: ['year-goes-on'], ranks: { jungwon: 11 },
       place: 'Iwatodai Station · Monorail', time: 'Morning', bg: 'train-car-inside', scene: [
-        { n: "He was on the monorail platform at twenty to eight with a ring of flashcards in one gloved hand, the way he'd been on it every morning that week, although nobody at Gekkoukan expected either of them, and although he'd have had to explain to anybody who asked why a boy who didn't go to the school was riding the school train." },
+        { n: "He was on the monorail platform at twenty to eight with a ring of flashcards in one gloved hand, the way he'd been on it every morning that week, although nobody at Gekkoukan expected him, and although he'd have had to explain to anybody who asked why a boy who didn't go to the school was riding the school train." },
         { n: "Nobody asked. The third-years who were still coming in had stopped asking anybody anything around the first of the month. They stood in the carriage with their own flashcards on their own rings, gray-faced, mouthing, and the bay went by underneath them flat and pale as a sheet of paper." },
         { s: 'jungwon', f: 'neutral', t: "Vocabulary. Ten words between here and the bridge. I've timed it." },
         { choose: [

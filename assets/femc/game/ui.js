@@ -1185,7 +1185,7 @@
     const top = r.board.slice(0, 10);
     const mine = r.place > 10 ? `<li class="me gap"><b>${r.place}</b><span>Solar</span><i>${r.board[r.place - 1].score}</i></li>` : '';
     setBg('school-hallway');
-    show(`<section class="g-board"><p class="g-kicker">${esc(name)} · results</p><h2>Third-year rankings</h2>
+    show(`<section class="g-board"><p class="g-kicker">${esc(name)} · results</p><h2>${esc(G.CFG.yearLabel || 'Second-year')} rankings</h2>
       <ol class="g-board-list">${top.map((b, i) => `<li class="${b.me ? 'me' : ''}"><b>${i + 1}</b><span>${esc(b.name)}</span><i>${b.score}</i></li>`).join('')}${mine}</ol>
       <p class="g-board-note">Solar answered ${r.right} of ${r.total} correctly. ${r.place <= 3 ? 'People she didn’t know said her name in the hallway all day.' : r.place <= 10 ? 'A few people looked at her differently.' : 'Nobody said anything, which was its own kind of review.'}</p>
       <div class="g-row"><button type="button" class="g-btn pink" data-next>Continue ▸</button></div></section>`, 'is-board');

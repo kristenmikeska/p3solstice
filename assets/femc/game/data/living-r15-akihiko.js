@@ -7,7 +7,7 @@
      rumor in class), September (the roof: a couple confirmed, or friends denying), November-December (the newsletter for
      a couple; the best-friend belt in the lounge), January (the Valentine's countdown), February (the chocolate logistics;
      the buzz from outside for someone who never got close; the fan club's last newsletter). The fan club is four
-     second-years (rank 5's "Fan Club Girl"); their president is Ōta. Solar's classmates Maki and Sonoda sit behind her.
+     first-years (rank 5's "Fan Club Girl"); their president is Ōta. Solar's classmates Maki and Sonoda sit behind her.
      living-march.js's 'second-button' (3/1-3/4) and the 2/14 holiday follow on from these and are not touched.
    - Run-in `r15-akihiko-ri-birthday` (the mall, 9/14-9/21: the fan club shopping for his birthday, 9/22).
    - Ambient texts `r15-am-akihiko-*` (Yukari, Junpei, the S.E.E.S. group) for the same beats.
@@ -27,7 +27,7 @@
       place: 'Gekkoukan High · 2F Hallway', time: 'Lunch', bg: 'school-hallwaysecondfloor', cast: FC, scene: [
         { n: "Yukari caught her on the second-floor landing on the way back from the vending machines, to give her back a borrowed pen, which was the official reason, and kept her there by the stairs to give her the real one, in a low voice, with her back to the wall, like somebody passing on news of a war." },
         { s: 'yukari', f: 'serious', t: "You've been noticed. I'm sorry. I should've warned you. It's not your fault. It's the nodding." },
-        { n: "On the landing below, two second-years in matching hair clips had stopped dead and were looking up at Solar the way you look at a car that has parked in your space. One of them was writing something down." },
+        { n: "On the landing below, two first-years in matching hair clips had stopped dead and were looking up at Solar the way you look at a car that has parked in your space. One of them was writing something down." },
         { s: 'ota', t: "That's her. The transfer student. He nodded at her at the gate. Twice. On Monday and on Thursday." },
         { s: 'hiyori', t: "Somebody's brother says she goes running with him. At five in the morning. Nobody goes running with him. He runs alone. It's in the newsletter." },
         { s: 'yukari', f: 'serious', t: "Sanada-senpai has a fan club. It has a newsletter. It has a president. I'm not joking. I wish I was joking. I'm so embarrassed to live in the same building as him I could die." },
@@ -136,7 +136,7 @@
     // November-December, a couple: the fan club newsletter makes a statement.
     { id: 'r15-akihiko-buzz-newsletter', after: '11/6', until: '12/19', slot: 'lunch', schoolOnly: true, ranks: { akihiko: 9 }, route: { akihiko: 'romance' },
       place: 'Gekkoukan High · Classroom', time: 'Lunch', bg: 'gekkoukan-classroom-day', cast: CLASS, scene: [
-        { n: "The fan club's newsletter came out on Mondays, photocopied, folded in three, left on desks on the second floor by people nobody ever saw. This Monday a copy had made it up to the third floor, and Maki had it open on her desk like a broadsheet, reading aloud to the room." },
+        { n: "The fan club's newsletter came out on Mondays, photocopied, folded in three, left on desks on the first floor by people nobody ever saw. This Monday a copy had made it up to the second floor, and Maki had it open on her desk like a broadsheet, reading aloud to the room." },
         { s: 'maki', t: "*The Club has received confirmation from a reliable source.* That's you, by the way. You're the reliable source. *The Club respects the senpai's choices. The Club wishes them well.*" },
         { s: 'maki', t: "And then, underlined twice. *The Club does not wish them TOO well.*" },
         { s: 'sonoda', t: "There's a crossword on the back. One down is your name. It's the only clue they didn't make hard." },
@@ -285,7 +285,7 @@
     13: { slot: 'early', msgs: [A('5.'), A('your desk has a dent where you put your elbow'), A("i noticed. i'm not apologizing")],
       reply: [R('creep', 2, ["it's a good dent", 'a hard-working dent']), R('u can have the chair. im not using it', 3, ['i graduate soon', "i'll take the dent"])] },
     // 2/19 the banner, Hagakure.
-    14: { slot: 'early', msgs: [A('5.'), A('four second-years said good morning to me at the gate. in a line. like a drill'), A("i don't know what's happening")],
+    14: { slot: 'early', msgs: [A('5.'), A('four first-years said good morning to me at the gate. in a line. like a drill'), A("i don't know what's happening")],
       reply: [R('ur in good hands', 3, ['...yeah', 'i know']), R('theyre MY club now', 2, ["i know. that's what's scaring me"])] },
     // 2/26 the record board, the river.
     15: { slot: 'early', msgs: [A('5.'), A("last week of this as a student. it's the same river. i checked")],

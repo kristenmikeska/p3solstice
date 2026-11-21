@@ -111,7 +111,7 @@
       { s: 'junpei', f: 'happy', t: "Which is cool! Totally cool. You woke up in the tower, dude. That's a hero origin. That's chapter one." },
       { s: 'junpei', f: 'neutral', t: "Mine's a convenience store. I'm the guy in chapter one who gets saved so the hero has somebody to save." },
       { n: "He said it like a joke, with a grin on the end, and the grin was a beat late. Solar, whose own face seemed to know a great deal about arriving a beat late, didn't laugh." },
-      { s: 'junpei', f: 'surprised', t: "Wait. You're a third-year. Do I gotta call you senpai? You don't really feel like a senpai." },
+      { s: 'junpei', f: 'surprised', t: "Wait. You're eighteen. You're older than all of 2-F. Do I gotta call you senpai? You don't really feel like a senpai." },
       { choose: [
         { t: "Please don't.", notes: 3, then: [
           { s: 'junpei', f: 'happy', t: "Oh, thank god. Solar it is." },
@@ -174,7 +174,7 @@
     { after: '5/12', title: '3: highlight reel', place: 'Iwatodai Dorm · Lounge', time: 'Evening', scene: [
       { music: 'school' },
       { n: "Midterms were close enough now that the whole dorm had started to smell like them, that particular mix of highlighter and instant coffee and the slow sour panic of people who had been meaning to start studying in April. Outside it had been raining since lunch, warm and steady, the windows fogged at the bottom where the radiator couldn't reach. Junpei had his textbooks spread across the coffee table in what he called a system and what was, from any angle, a landslide." },
-      { s: 'junpei', f: 'sad', t: "Solar. Solar. You did second-year already, right? You were a second-year once? Tell me you were a second-year once." },
+      { s: 'junpei', f: 'sad', t: "Solar. Solar. You're eighteen, right? You got a whole extra year somewhere? Tell me you learned this in your extra year." },
       { n: "She had no idea. She sat down next to him anyway, because he looked like a man going down with his ship, and pulled the history book toward her, and found, somewhat to her own surprise, that the page made sense." },
       { s: 'junpei', f: 'serious', t: "It's the dates. I can't do dates. They're just numbers. Why do they need to be in order? Who decided that?" },
       { choose: [

@@ -15,7 +15,7 @@
    - `end`: in the first week of March 2011 and must stay well before 3/11/2011 (the Tohoku earthquake and tsunami: never in
      range, never mentioned). The end date, graduation and the final stretch may move once the plot writer decides (the
      private plot file decides; this file doesn't read it).
-   - `ops`: the full-moon operations written so far (Act I: 4/28, 5/28; Act II: 6/26, 7/26; Act III: 8/25, 9/23, both in town; Act IV: 10/23, 11/22, 12/21, the Well's reserved ids). `trips`, `ngpFloorCaps`: empty until the story
+   - `ops`: the full-moon operations written so far (Act I: 4/28, 5/28; Act II: 6/26, 7/26; Act III: 8/25, 9/23, both in town; Act IV: 10/23, 11/22, 12/21, the Well's reserved ids; Act V: 1/20, 2/18, 3/5). `trips`, `ngpFloorCaps`: empty until the story
      batches. `floorCaps`: the Well's (battle side 1). */
 window.FEMC_GAME_CALENDAR = {
   // `year` + `start` are day 0 for core.js's date maths; a month before April is in the next year (2011).
@@ -76,7 +76,11 @@ window.FEMC_GAME_CALENDAR = {
     // Act IV: data/story-act4.js. The Well (blocks 5-7; well.js opens the next block when each is beaten).
     { date: '10/23', op: 'eqx-1023', name: 'The Fathers’ Hill', kind: 'operation', scripted: true },
     { date: '11/22', op: 'eqx-1122', name: 'The Tree by the Well', kind: 'operation', scripted: true },
-    { date: '12/21', op: 'eqx-1221', name: 'Red Moon', kind: 'operation', scripted: true }
+    { date: '12/21', op: 'eqx-1221', name: 'Red Moon', kind: 'operation', scripted: true },
+    // Act V: data/story-act5.js (fights: well.js D.ops). 3/5 isn't a full moon; it's listed so nothing else plays that night.
+    { date: '1/20', op: 'eqx-0120', name: 'The Kept', kind: 'operation', scripted: true },
+    { date: '2/18', op: 'eqx-0218', name: 'The Rotten Rope', kind: 'operation', scripted: true },
+    { date: '3/5', op: 'eqx-0305', name: 'The Golden Rope', kind: 'operation', scripted: true }
   ],
   // The Well (battle side 1; assets/femc/equinox/battle/well.js): the deepest floor open from each date (a block opens when the
   // cap reaches its last floor; going below a block also needs its full moon). The first date opens the Well at night at all.
@@ -92,7 +96,10 @@ window.FEMC_GAME_CALENDAR = {
     '9/23': 'clear', '9/24': 'cloudy',
     // Act IV (story-act4.js).
     '9/25': 'clear', '9/27': 'rain', '10/2': 'clear', '10/22': 'clear', '10/23': 'clear', '10/26': 'cloudy', '10/30': 'clear',
-    '11/6': 'clear', '11/22': 'clear', '11/23': 'clear', '12/4': 'cloudy', '12/9': 'clear', '12/18': 'cloudy', '12/19': 'snow', '12/21': 'clear' },
+    '11/6': 'clear', '11/22': 'clear', '11/23': 'clear', '12/4': 'cloudy', '12/9': 'clear', '12/18': 'cloudy', '12/19': 'snow', '12/21': 'clear',
+    // Act V (story-act5.js).
+    '12/22': 'cloudy', '12/23': 'cloudy', '12/24': 'snow', '1/1': 'clear', '1/20': 'clear', '1/21': 'cloudy', '2/3': 'cloudy', '2/14': 'clear',
+    '2/18': 'clear', '3/1': 'cloudy', '3/3': 'clear', '3/4': 'clear', '3/5': 'clear', '3/6': 'clear' },
   weatherLevels: {},
   // Chance of each weather by month (the rest is clear), as Solstice's.
   climate: {

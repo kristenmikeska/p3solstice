@@ -66,7 +66,7 @@
       { music: 'epi-st-evening' },
       { n: "The book was a Korean phrasebook, the pocket kind, with a cartoon of a smiling woman in a hanbok on the cover and about forty pink sticky tabs coming out of the top like feathers. Fuuka had it open on her knees and was mouthing at it, very quietly, with her eyes shut, the way she did her English vocabulary before a test." },
       { n: "She jumped when Solar came down. She closed the book on her finger, and then opened it again, because hiding it was clearly worse." },
-      { s: 'fuuka', f: 'surprised', t: "Senpai! I. Hi. I couldn't sleep. I'm not doing anything." },
+      { s: 'fuuka', f: 'surprised', t: "Solar-chan! I. Hi. I couldn't sleep. I'm not doing anything." },
       { s: 'solar', f: 'happy', t: "You're doing something with forty tabs in it." },
       { s: 'fuuka', f: 'sad', t: "...I bought it in December. For Hyein-chan and the others. I thought if I could say even one real thing to them in their own words. I got as far as *where is the bathroom.* And *baby carrots*, for some reason. It's on the food page." },
       { n: "She turned it so Solar could see. The pages were soft with use. Somebody had underlined things in three colors of pen, and in the margin by GOODNIGHT, in Fuuka's tidy handwriting, she'd written *ask Yunjin how she says it, she says it different*, and never crossed it out." },
@@ -152,7 +152,7 @@
       { choose: [
         { t: "(Leave it there.)", then: [
           { n: "She left it. Nobody touched it. It sat on the board at the end of the counter with the fridge light on it, the way Fuuka's box had sat at the end of the tarp, and Junpei ate his slice standing up and didn't look at it again, and the conversation went on around it the way water goes round a rock." },
-          { s: 'fuuka', f: 'sad', t: "...You do it too, Senpai. The counting." },
+          { s: 'fuuka', f: 'sad', t: "...You do it too, Solar-chan. The counting." },
           { s: 'solar', f: 'sad', t: "Every time." }
         ] },
         { t: "Koromaru. Good boy. Extra one.", then: [

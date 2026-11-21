@@ -368,11 +368,11 @@
 
     { after: '9/14', title: '5: is that so', place: 'Iwatodai Dorm · Lounge', time: 'Evening', scene: [
       { n: "Aigis had been a student at Gekkoukan for two weeks, and the school had not recovered." },
-      { n: "On her first morning she had stood at the front of the classroom, Solar's homeroom, by an arrangement Mitsuru described as administrative and everybody else described as Mitsuru, and introduced herself to thirty-four third-years in a clear, carrying voice as Aigis, whose priority was to remain at Solar-san's side. Then she had bowed, at precisely forty-five degrees, and walked down the aisle and stood beside Solar's desk until the teacher, very gently, found her a chair." },
+      { n: "On her first morning she had stood at the front of the classroom, Solar's homeroom, by an arrangement Mitsuru described as administrative and everybody else described as Mitsuru, and introduced herself to thirty-four second-years in a clear, carrying voice as Aigis, whose priority was to remain at Solar-san's side. Then she had bowed, at precisely forty-five degrees, and walked down the aisle and stood beside Solar's desk until the teacher, very gently, found her a chair." },
       { n: "By lunch it was all over the school. By the end of the week there were three theories, two of which were about Solar, and a first-year had asked Solar in the shoe lockers, shaking, whether it was true she was secretly a princess and Aigis was her bodyguard. Solar had said yes. She regretted nothing." },
       { n: "Tonight Aigis came into the lounge holding a pale blue envelope out in front of her in both hands, at arm's length, the way you'd carry something that might go off." },
       { s: 'aigis', f: 'serious', t: "Solar-san. Please analyze this." },
-      { n: "It was a letter. It had a sticker of a cartoon bear on the flap. Inside, on lined paper, in the careful handwriting of a boy who had done several drafts, a boy from 3-C asked whether Aigis would meet him on the school roof after classes tomorrow, as he had something important to say." },
+      { n: "It was a letter. It had a sticker of a cartoon bear on the flap. Inside, on lined paper, in the careful handwriting of a boy who had done several drafts, a boy from 2-C asked whether Aigis would meet him on the school roof after classes tomorrow, as he had something important to say." },
       { s: 'aigis', f: 'neutral', t: "He requests my answer. I do not know what the question is." },
       { n: "From the armchair, Junpei made a noise like a balloon being let go." },
       { s: 'junpei', f: 'happy', t: "Dude. Dude! Aigis got a love letter!" },

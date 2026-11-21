@@ -96,7 +96,7 @@ window.FEMC_STORY_KIT ||= (() => {
 
   { id: 'a2-croissant', date: '5/21', slot: 'after', title: 'between two things', place: 'Paulownia Mall · Chagall Café', time: 'After School', scene: [
     { music: 'city' },
-    { n: "The last midterm ended at half past twelve on Thursday, and by one o'clock the entire third year had poured out of the gate like water out of a burst pipe, loud and loose and a little unhinged, and Junpei had decided that the three of them were going to Chagall to celebrate, despite the fact that he had, by his own count, failed chemistry in four separate and creative ways." },
+    { n: "The last midterm ended at half past twelve on Thursday, and by one o'clock the entire second year had poured out of the gate like water out of a burst pipe, loud and loose and a little unhinged, and Junpei had decided that the three of them were going to Chagall to celebrate, despite the fact that he had, by his own count, failed chemistry in four separate and creative ways." },
     { s: 'junpei', f: 'happy', t: "It's not about the grade. It's about the journey. And the journey was me writing photosynthesis on a chemistry test." },
     { s: 'yukari', f: 'neutral', t: "That's not even the right subject, Junpei." },
     { s: 'junpei', f: 'happy', t: "And yet I felt very strongly about it." },

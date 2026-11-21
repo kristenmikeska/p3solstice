@@ -4,6 +4,7 @@
      key / clearsKey / titleKey   Equinox's own save, clears list and title-colour copy (Solstice's are never written).
      title                        the name on the credits, Extras and the menu screen's ghost word.
      prologueSlot                 the slot the year starts in after the prologue (Solstice: lunch; Equinox's 4/8 starts early).
+     yearLabel                    Solar's school year on the exam results board (Solstice: Second-year; Equinox: Third-year).
      titleScreen()                ui.js calls this instead of drawing Solstice's title. The title is its own page
                                   (femc-equinox.html, the Equilux clock), so this:
                                     ?go=new       starts the year from the starting point the title page left in
@@ -22,6 +23,7 @@ window.FEMC_GAME_CONFIG = {
   titleKey: 'kg-femc-equinox-title-theme',
   title: { name: 'Persona 3: Equinox', tagline: 'Day Equals Night', ghost: 'Equinox' },
   prologueSlot: 'early',
+  yearLabel: 'Third-year',
   // Everyone who woke on 4/6 already knows Solar: met from the first school day (core.js knownTick), not "???" before rank 1.
   // Later arrivals are met in their own first scenes.
   knownFrom: { akihiko: '4/8', mitsuru: '4/8', yukari: '4/8', junpei: '4/8', aigis: '4/8', 'ken-koromaru': '4/8', shinjiro: '4/8',
@@ -69,7 +71,7 @@ window.FEMC_GAME_CONFIG = {
   },
   loading(kind, req) {
     const id = (req && (req.script || (req.op && (req.op.id || req.op)))) || '';
-    const well = kind === 'tartarus' || /^eqx-(well|first-hill|second-hill|third-hill|1023|1122|1221)/.test(String(id)); // the Well's own fights (the Hills' full moons: 5/28, 6/26, 7/26; Act IV's 10/23, 11/22, 12/21)
+    const well = kind === 'tartarus' || /^eqx-(well|first-hill|second-hill|third-hill|1023|1122|1221|0120|0218|0305)/.test(String(id)); // the Well's own fights (the Hills' full moons: 5/28, 6/26, 7/26; Act IV's 10/23, 11/22, 12/21; Act V's 1/20, 2/18, 3/5)
     return `assets/femc/equinox/art/loading-${well ? 'well' : 'between'}.webp?v=1`;
   },
   /* Battle side 1 (Nov 15; EQUINOX-TECH.md "Battle side 1: party and the Well"):

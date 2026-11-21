@@ -739,7 +739,7 @@
     { s: 'mitsuru', f: 'neutral', t: "Is something the matter?" },
     { n: "Mitsuru had come out of the council room with a stack of folders, and she stopped beside Solar and read the poster with the same total attention she gave budget reports and Shadows. Then she looked at the photograph. Then at Solar. Then back at the photograph." },
     { s: 'mitsuru', f: 'surprised', t: "...Kim." },
-    { s: 'mitsuru', f: 'neutral', t: "There's no candidate by that name. There's no Kim in the third year. I would know." },
+    { s: 'mitsuru', f: 'neutral', t: "There's no candidate by that name. There's no Kim in 2-F. There's no Kim in the second year. I would know." },
     { choose: [
       { t: "It's not me.", then: [
         { s: 'mitsuru', f: 'neutral', t: "No. Of course not. It's someone with your face, in another school's uniform, running for an office you've never mentioned." },

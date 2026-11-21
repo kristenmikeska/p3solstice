@@ -34,7 +34,7 @@
       { from: 'fuuka', t: 'i brought the extra box home' },
       { from: 'fuuka', t: "it's in the fridge. nobody has to eat it. i just didn't want to throw it away" }
     ], reply: [
-      { t: "leave it there as long as you want", then: [{ from: 'fuuka', t: 'ok' }, { from: 'fuuka', t: 'thank you senpai. i was worried that was weird' }] },
+      { t: "leave it there as long as you want", then: [{ from: 'fuuka', t: 'ok' }, { from: 'fuuka', t: 'thank you solar-chan. i was worried that was weird' }] },
       { t: "i'll have it for breakfast", then: [{ from: 'fuuka', t: 'really??' }, { from: 'fuuka', t: "it's the best one. the gold side is up" }] }
     ] },
     { id: 'epi-st-tx-sees-clocks', thread: 'sees', date: '4/3', slot: 'evening', events: ['epi-st-clocks'], msgs: [

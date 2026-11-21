@@ -108,7 +108,7 @@
     }
   };
   inv('fuuka', {
-    ask: ['senpai, are you free tonight? i\'m trying something in the kitchen. it might be bad', 'um, kitchen later? i need a taster. sorry in advance!!', 'if you\'re not busy tonight, i saved you a stool in the kitchen :)'],
+    ask: ['solar-chan, are you free tonight? i\'m trying something in the kitchen. it might be bad', 'um, kitchen later? i need a taster. sorry in advance!!', 'if you\'re not busy tonight, i saved you a stool in the kitchen :)'],
     ok: ['thank you!! please bring water', 'yay. i\'m writing you down as taster'],
     no: ['that\'s ok!! i\'ll save you some', 'ok! next time. i\'ll take notes for you'],
     sad: ['i made extra again. i\'ll stop doing that. (i won\'t)', 'the stool by the rice cooker is still yours. just for the record']

@@ -23,7 +23,7 @@
       { n: "The girl at the counter had her back to the door. A pink hood with two long rabbit ears hanging down behind, sleeves pushed up to the elbow, flour to the wrists. She was humming something with no particular tune that went up at the end like a question, and weighing sugar on a little kitchen scale with the total concentration of a chemist." },
       { n: "Solar knew who she was, in the way you know a person you've passed on the stairs forty times. My Melody. The second-year from the mountains, the other half of the exchange from somewhere called Mariland, the one in the room next to Kuromi's who said good morning to everybody in the hall, including, once, a coat on a hook. The whole dorm adored her already, from a slight distance, the way people adore a nice day. Solar had said maybe ten words to her since July. Most of them had been good morning." },
       { s: 'mymelody', f: 'surprised', t: "Oh! Hello! I didn't hear you come in. I never hear anybody. Kuromi says I'd sleep through a parade." },
-      { s: 'mymelody', f: 'happy', t: "You're Solar-senpai. From upstairs. You always look like you're thinking about something very far away, so I never wanted to interrupt." },
+      { s: 'mymelody', f: 'happy', t: "You're Solar-chan. From upstairs. You always look like you're thinking about something very far away, so I never wanted to interrupt." },
       { n: "The oven timer went. She took out a loaf tin with both hands in a pair of oven mitts shaped like rabbits, and turned it out onto a rack, and the smell doubled, and the cake sat there golden and cracked down the middle the way a good pound cake cracks, with flaked almonds toasted brown across the top." },
       { s: 'mymelody', f: 'happy', t: "It's almond pound cake. It's my mama's recipe. On Wednesdays my mama bakes at home, at eight o'clock, every week, so I bake on Wednesdays too, at eight o'clock. Then it's like we're in the same kitchen." },
       { s: 'mymelody', f: 'neutral', t: "Even though we're not. I know it's a little bit silly." },
@@ -68,7 +68,7 @@
           { n: "It came out of the oven looking like neither, and My Melody ate it first, before any of the perfect ones, because she said it had tried the hardest." }
         ] },
         { t: "(Eat the dough.)", notes: 1, then: [
-          { s: 'mymelody', f: 'serious', t: "Senpai. My mama says that's how you get a tummy ache." },
+          { s: 'mymelody', f: 'serious', t: "Solar-chan. My mama says that's how you get a tummy ache." },
           { n: "She said it very sternly, and then broke off a piece for herself." }
         ] }
       ] },
@@ -76,7 +76,7 @@
     ],
     [
       { n: "My Melody washed and Solar dried, because My Melody said she liked the bubbles and didn't trust anybody else with her mama's mixing bowl, which had come from Mariland too, in its own box, with a note on the lid that said FRAGILE in a round careful hand. The window over the sink was black and showed the two of them back to themselves, a pink hood and a tired face, side by side." },
-      { s: 'mymelody', f: 'neutral', t: "Senpai. Do you like it here? In the dorm, I mean. Not Wednesdays. I know you like Wednesdays." },
+      { s: 'mymelody', f: 'neutral', t: "Solar-chan. Do you like it here? In the dorm, I mean. Not Wednesdays. I know you like Wednesdays." },
       { choose: [
         { t: "I do. More than I thought I would.", notes: 3, then: [
           { s: 'mymelody', f: 'happy', t: "Me too. I didn't think I would at all. I thought I'd only like it because Kuromi was here. But I like the kitchen, and the stairs that creak, and you." },
@@ -117,7 +117,7 @@
       ], else: [
         { n: "The kitchen light was on again, a little before eight, and the smell came up the hall to meet her on the stairs like a hand on her sleeve. Solar had meant to go up to her room and do something responsible. She stood on the bottom step for a while, losing an argument with herself, and then went down." }
       ] },
-      { s: 'mymelody', f: 'happy', t: "Senpai! You came! I made the butter soft for you. I mean, I made it soft for the cake. But I was thinking of you while it got soft." },
+      { s: 'mymelody', f: 'happy', t: "Solar-chan! You came! I made the butter soft for you. I mean, I made it soft for the cake. But I was thinking of you while it got soft." },
       { n: "There was an apron waiting on the back of a chair, pink, with a rabbit on the pocket, and a second bowl, and a little card propped against the sugar tin. The card was soft at the corners from being handled. The recipe on it was written in a round, looping, grown-up hand, with a coffee ring over the oven temperature and a tiny drawing of a rabbit in the corner." },
       { s: 'mymelody', f: 'neutral', t: "That's my mama's writing. I know it by heart, but I keep the card in my pocket anyway. It's nice to have something with her handwriting on it." },
       { s: 'mymelody', f: 'happy', t: "Butter first. It has to be soft like it's been sitting in the sun for a while thinking about things. Then sugar. Then you beat it until it goes pale, and that takes longer than you want it to, and that's the most important part." },
@@ -191,7 +191,7 @@
       { n: "Koromaru had learned what Wednesdays were. He'd only lived at the dorm a few weeks and he already knew, the way dogs know, the sound of the oven door and the particular rattle of the rabbit-shaped mitts coming off their hook, and he was lying across the kitchen doorway like a draught excluder when Solar came down, so that she had to step over him, and he thumped his tail once on the floor in what was either a greeting or a toll." },
       { s: 'mymelody', f: 'happy', t: "Koromaru-kun is helping. He's in charge of the floor. If anything falls on it, it's his." },
       { n: "Solar sat at the table while the cake baked and put her head down on her folded arms for a second, only a second, because the kitchen was warm and the light was low and it had been a long week, and longer nights. When she lifted it again My Melody was sitting across from her with her chin on her hands, studying her." },
-      { s: 'mymelody', f: 'neutral', t: "Senpai. You always look tired. Not sleepy tired. The other kind." },
+      { s: 'mymelody', f: 'neutral', t: "Solar-chan. You always look tired. Not sleepy tired. The other kind." },
       { s: 'mymelody', f: 'neutral', t: "My mama looks like that at the end of festival week, when she's been carrying chairs for three days and smiling at everybody. Like she's been carrying chairs." },
       { s: 'solar', f: 'flustered', t: "...It's exams." },
       { s: 'mymelody', f: 'neutral', t: "It's the summer holidays." },
@@ -206,10 +206,10 @@
           { n: "Solar didn't answer. My Melody nodded, as if she had, and let it go, gently, the way you'd put a bird back out of a window." }
         ] },
         { t: "(Change the subject. Ask about the cake.)", notes: 1, then: [
-          { s: 'mymelody', f: 'happy', t: "Twelve more minutes! You're very good at changing the subject, Senpai. Kuromi's good at it too, but she does it louder." }
+          { s: 'mymelody', f: 'happy', t: "Twelve more minutes! You're very good at changing the subject, Solar-chan. Kuromi's good at it too, but she does it louder." }
         ] }
       ] },
-      { n: "When the cake came out she cut the first slice, the good one from the middle, wrapped it in wax paper, and wrote on the paper in pen, SOLAR-SENPAI, with a rabbit after it. Then she opened the fridge and put it on the top shelf at the back, behind the milk, where nobody would take it by accident." },
+      { n: "When the cake came out she cut the first slice, the good one from the middle, wrapped it in wax paper, and wrote on the paper in pen, SOLAR-CHAN, with a rabbit after it. Then she opened the fridge and put it on the top shelf at the back, behind the milk, where nobody would take it by accident." },
       { s: 'mymelody', f: 'happy', t: "From now on there'll be one there every Wednesday. Even if you can't come down. Even if you're very busy carrying chairs." },
       { s: 'mymelody', f: 'neutral', t: "Then I'll know at least you ate something. My mama always says, you can't help with what you can't see, but you can always help with dinner." },
       { choose: [
@@ -231,7 +231,7 @@
       { bg: 'iwatodaidorm-kitchen-night-cake' },
       { n: "Tonight it was something with apples, because September had come in cool at last and the greengrocer on the strip had a crate of them by the door, red and small and freckled. My Melody peeled them in one long curl each, round and round without the knife ever leaving the skin, and laid the peels out on the counter side by side like ribbons, and didn't seem to think there was anything remarkable about it." },
       { n: "The lounge door was open. Through it, Solar could see the back of the couch, and the top of a black jester hat with a pink skull on it, which had not moved in twenty minutes, and which was the most attentive hat she'd ever seen." },
-      { s: 'mymelody', f: 'neutral', t: "Senpai. Do you know why Kuromi came here?" },
+      { s: 'mymelody', f: 'neutral', t: "Solar-chan. Do you know why Kuromi came here?" },
       { s: 'solar', f: 'neutral', t: "The exchange?" },
       { s: 'mymelody', f: 'neutral', t: "She signed up for the exchange so she could go somewhere nobody would say *Melody and Kuromi*. Like it's one word. Everybody in Mariland says it like it's one word. I heard her tell our teacher. She didn't know I was in the corridor." },
       { s: 'mymelody', f: 'neutral', t: "So then I signed up too." },
@@ -296,7 +296,7 @@
       { n: "Kuromi didn't come in. She stood in the hall at the bottom of the stairs with her hands jammed in her hoodie pocket for a long time, long enough that Solar could see the toes of her boots past the door frame, and then came in fast and took two rolls without looking at anybody and went back up, and they heard her door shut, and then, a minute later, the door next to it, Melody's, open and close again, very softly." },
       { s: 'mymelody', f: 'neutral', t: "She's put one on my pillow. She does that when she thinks I'm sad. She thinks I don't know it's her." },
       { s: 'mymelody', f: 'neutral', t: "I wasn't sad, really. I was only sorry. But I'll eat it anyway. It would be rude not to." },
-      { s: 'mymelody', f: 'neutral', t: "Senpai. Are you all right? You don't have to say. I only want to have asked." },
+      { s: 'mymelody', f: 'neutral', t: "Solar-chan. Are you all right? You don't have to say. I only want to have asked." },
       { choose: [
         { t: "No. Not really.", notes: 3, then: [
           { s: 'mymelody', f: 'neutral', t: "Okay." },
@@ -315,7 +315,7 @@
       { n: "She was on her fourth pound cake of the evening when Junpei came in. He came in the way he came into rooms when he wanted something, which was sideways, with his hands in his pockets and his cap at an angle that was meant to look accidental." },
       { s: 'junpei', f: 'happy', t: "Melody-chan. Melody-chaaan. Has anyone ever told you you're, like, an angel? Sent down from heaven? To bring cake to the people?" },
       { s: 'mymelody', f: 'neutral', t: "Yes. A lot. Every day, nearly." },
-      { s: 'mymelody', f: 'neutral', t: "It doesn't mean anything any more, Junpei-senpai. It's like being told it's Wednesday." },
+      { s: 'mymelody', f: 'neutral', t: "It doesn't mean anything any more, Junpei-kun. It's like being told it's Wednesday." },
       { n: "Junpei stopped. His whole face did the thing a balloon does when you let go of it before you've tied it." },
       { s: 'junpei', f: 'surprised', t: "...Dude. That's cold." },
       { s: 'mymelody', f: 'surprised', t: "Is it? I didn't mean it to be. I only meant you don't have to say it. You can just ask." },
@@ -353,7 +353,7 @@
     { after: '11/18', title: '7: the blanket', place: 'Iwatodai Dorm · Rooftop', time: 'Evening', music: 'night', scene: [
       { n: "It was cold enough now that the cake had to wait. My Melody made cocoa instead, in the dorm's one saucepan that didn't stick, with real chocolate she'd grated by hand and a pinch of salt she said was a secret and then told Solar about immediately, and they carried two mugs up four flights of stairs and out onto the roof, because My Melody said you had to drink the first cocoa of winter somewhere you could see your breath." },
       { n: "You could. The city was a smear of lights all the way down to the water, and the wind came in off the bay with a bite in it, and their breath went up in two pale puffs side by side and vanished. My Melody had both hands around her mug and her hood up and her ears, the rabbit ones, blowing sideways." },
-      { s: 'mymelody', f: 'neutral', t: "Senpai. Can I tell you a thing about Kuromi? You can't tell her. You have to promise." },
+      { s: 'mymelody', f: 'neutral', t: "Solar-chan. Can I tell you a thing about Kuromi? You can't tell her. You have to promise." },
       { s: 'mymelody', f: 'neutral', t: "Some mornings, when I open my door, Kuromi's there. Asleep. Sitting up against it, outside, in the hall, with a pillow. Not every night. Only some." },
       { s: 'mymelody', f: 'neutral', t: "Always when the moon's very big. Isn't that funny? Like a werewolf, but backwards." },
       { n: "Solar's hands went still around the mug. The cocoa was very hot and she couldn't feel it at all. She kept her eyes on the bay, on the lights moving along the bridge, and made her face do nothing, the way she'd learned to make it do nothing, and was suddenly, sharply aware of what it must look like from the inside of a door, to wake up on the morning after a full moon and find somebody keeping watch over you from something you'd never know was there." },
@@ -367,7 +367,7 @@
           { s: 'mymelody', f: 'happy', t: "I know. That's why it's Kuromi." }
         ] },
         { t: "Maybe she sleepwalks.", notes: 1, then: [
-          { s: 'mymelody', f: 'neutral', t: "She doesn't. She brings a pillow, Senpai. And a flashlight. And a bag of chips." },
+          { s: 'mymelody', f: 'neutral', t: "She doesn't. She brings a pillow, Solar-chan. And a flashlight. And a bag of chips." },
           { s: 'mymelody', f: 'happy', t: "Sleepwalkers don't pack." }
         ] }
       ] },
@@ -385,7 +385,7 @@
           { s: 'mymelody', f: 'neutral', t: "No. I think some things are better if you just keep them, like a candy in your pocket. If you take it out to show people, it gets fluff on it." }
         ] }
       ] },
-      { s: 'mymelody', f: 'neutral', t: "You promised, Senpai. Remember." },
+      { s: 'mymelody', f: 'neutral', t: "You promised, Solar-chan. Remember." },
       { s: 'solar', f: 'neutral', t: "I remember." },
       { n: "They finished the cocoa. The wind dropped a little. My Melody leaned against her shoulder, lightly, the way you'd lean on a wall you trusted, and Solar thought about a girl with a pillow and a flashlight sitting up all night in a hallway against a door, and a girl on the other side of it who knew, and folded blankets, and never said, and how much love it took on both sides to keep a secret that neither of you understood." }
     ] },
@@ -397,7 +397,7 @@
       { s: 'mymelody', f: 'happy', t: "Yes, Mama. I love you too. Say hello to the lady at the sweet shop. Bye. Bye-bye." },
       { n: "She hung up. She didn't put the phone away. She sat on the step with it in her lap, looking at the dark screen, while the streetlamp at the end of the path buzzed and the wind went through the bare hedges with a dry papery sound, and her breath went up white and didn't come back." },
       { n: "Solar sat down next to her. The step was so cold it went straight through her skirt." },
-      { s: 'mymelody', f: 'neutral', t: "Senpai. I've never made a cake that was mine." },
+      { s: 'mymelody', f: 'neutral', t: "Solar-chan. I've never made a cake that was mine." },
       { s: 'mymelody', f: 'neutral', t: "Everything I make is Mama's. The almond cake. The jelly. The bread is out of a book at the Mariland library, I copied it out by hand. I've won three prizes with a cake my mama made up before I was born, and everybody clapped, and I curtsied, and I've never once thought that was strange until right now, on this step." },
       { s: 'mymelody', f: 'sad', t: "If I made my own, it might be bad. I've never made anything bad. I don't know what that's like. I don't know if I'd be all right." },
       { choose: [
@@ -429,7 +429,7 @@
       { bg: 'iwatodaidorm-kitchen-night-cake' },
       { n: "The kitchen looked like a crime scene. There was flour on the ceiling, which Solar had not known was possible, and black sesame seeds on every surface like a fine dark sand, and a bowl of strawberries that had been mashed into something that looked frankly forensic. In the middle of the counter, on the rack, sat a cake. It had fallen in on itself in the middle like a sinkhole. It was the color of a storm." },
       { n: "My Melody was standing in front of it with her hands clasped and her hood pushed back and a look on her face Solar had never seen before, which was absolute, stunned, radiant horror." },
-      { s: 'mymelody', f: 'surprised', t: "Senpai. Senpai, it's terrible. I made something terrible!" },
+      { s: 'mymelody', f: 'surprised', t: "Solar-chan. Solar-chan, it's terrible. I made something terrible!" },
       { s: 'mymelody', f: 'happy', t: "I've never made anything terrible before in my whole life! Look at it! It's all sunk down! It tastes like a burnt pencil!" },
       { n: "She cut a slice and held it out, and Solar, out of loyalty and against every instinct she had, took a bite. It was dense in the wrong way and bitter in a way that wasn't the almond kind, and somewhere in the middle of it there was a pocket of strawberry that was, briefly, devastatingly good, before the pencil came back." },
       { choose: [
@@ -455,7 +455,7 @@
       { s: 'kuromi', f: 'neutral', t: "Less sesame. And bake it LONGER, it's raw in the middle. Not that I care." },
       { n: "My Melody sat on the kitchen floor in the flour with her knees up and her hands over her mouth, and her eyes over the top of them were wet and shining, and she didn't look sad at all." },
       { s: 'mymelody', f: 'neutral', t: "She's never told me how to make anything better. Not ever. Because I always won. Nobody tells you how to do it better when you win." },
-      { s: 'mymelody', f: 'serious', t: "Senpai. If Kuromi ever beats me at something, I want it to be real. I want her to really beat me. So I'll have to really try. I've never really tried at anything." },
+      { s: 'mymelody', f: 'serious', t: "Solar-chan. If Kuromi ever beats me at something, I want it to be real. I want her to really beat me. So I'll have to really try. I've never really tried at anything." },
       { choose: [
         { t: "Then you'd better learn to bake it longer.", notes: 3, then: [
           { s: 'mymelody', f: 'happy', t: "And less sesame! I'm writing it down." }
@@ -472,7 +472,7 @@
       { n: "The smell met her on the stairs, the way it had the very first time, except that it was different. Not almond. Something darker and warmer underneath, toasted, nutty, and over it something bright and sharp and sweet, like a window opened in winter. Solar stopped on the bottom step and breathed in, and didn't know what it was, and that was the point." },
       { n: "My Melody was standing at the counter with the oven mitts still on, both rabbits, and in front of her on the rack was a cake. It had risen evenly. It was dark at the edges, almost black, and through the middle where she'd cut into it ran a ribbon of pink, strawberry, set in swirls through the black sesame like a stripe of dawn through a night sky. It hadn't sunk at all." },
       { n: "Beside it the plain notebook lay open, and the first page wasn't the first page any more. There were six of them, crossed out and rewritten and crossed out again, notes in the margins, a coffee ring, a tiny drawing of a rabbit in the corner of the last one. At the top of the last page, in pencil, in her own small round hand, it said: *Melody's cake.*" },
-      { s: 'mymelody', f: 'happy', t: "Senpai. It's the seventh one. Kuromi ate the other six. She said every single one was the worst thing she'd ever eaten." },
+      { s: 'mymelody', f: 'happy', t: "Solar-chan. It's the seventh one. Kuromi ate the other six. She said every single one was the worst thing she'd ever eaten." },
       { s: 'mymelody', f: 'neutral', t: "She said this one was okay." },
       { n: "She cut the first slice, the good one from the middle, and put it on a plate, and held it out in both hands. Solar took a bite. It was rich and nutty and a little bitter, the grown-up kind of bitter, and then the strawberry came through it all at once like somebody laughing in a quiet room, and it didn't taste like anybody's mother. It tasted like a girl standing in a kitchen who'd made something and wasn't sure, and was going to stand behind it anyway." },
       { choose: [
@@ -487,14 +487,14 @@
           { s: 'mymelody', f: 'neutral', t: "I haven't told her yet. I wanted it to be only mine for a little while first. Just a week. Then I'll tell her." }
         ] }
       ] },
-      { s: 'mymelody', f: 'neutral', t: "Senpai, I think it's good." },
+      { s: 'mymelody', f: 'neutral', t: "Solar-chan, I think it's good." },
       { n: "She said it plainly, the way she said everything, and it took Solar a moment to hear what was missing from it. Not *my mama always says*. Not *everybody says*. *I think.* My Melody seemed to hear it a second later, too, because she put her mitt over her mouth, and her ears went pink to the tips." },
       { s: 'mymelody', f: 'flustered', t: "Oh. I said that like it was mine." },
       { s: 'solar', f: 'neutral', t: "It is yours." },
       { s: 'mymelody', f: 'neutral', t: "I'm going to put it in at the spring festival. Not Mama's. This one. It might lose. It might lose to something on fire." },
       { s: 'mymelody', f: 'happy', t: "I think I'd like that, a bit. To find out what it's like. I've waited my whole life to find out." },
       { n: "Then she took the oven mitts off, both rabbits, and put them down on the counter, and came around it, and hugged Solar without asking, the way she did everything, entirely and at once. It was a good hug. It smelled of sesame and sugar and the vanilla on her hands, and it was warm all the way through, the kind that doesn't have anything to prove, and it went on for a while, and Solar, who wasn't good at these, found that her own arms had come up without being told and stayed." },
-      { s: 'mymelody', f: 'happy', t: "The exchange is over in March. I'll go home. But on Wednesdays, at eight o'clock, I'll be baking. Every week. So you should bake something too, Senpai. Wherever you are." },
+      { s: 'mymelody', f: 'happy', t: "The exchange is over in March. I'll go home. But on Wednesdays, at eight o'clock, I'll be baking. Every week. So you should bake something too, Solar-chan. Wherever you are." },
       { s: 'mymelody', f: 'happy', t: "Then it'll be like we're in the same kitchen." },
       { choose: [
         { t: "Every Wednesday. I promise.", notes: 3, then: [
@@ -519,7 +519,7 @@
     { title: 'your recipe', place: 'Iwatodai Dorm · Kitchen', time: 'Evening', scene: [
       { bg: 'iwatodaidorm-kitchen-night-cake' },
       { n: "It was Solar's turn, My Melody had decided. She'd put the plain notebook on the counter open to a clean page, and a pencil on top of it, and folded her hands, and was waiting with the bright expectant patience of a teacher who already knows you haven't done the homework." },
-      { s: 'mymelody', f: 'happy', t: "What do you like, Senpai? Not what's good. What do *you* like?" },
+      { s: 'mymelody', f: 'happy', t: "What do you like, Solar-chan? Not what's good. What do *you* like?" },
       { n: "Solar opened her mouth and nothing came. She stood in the warm kitchen with the pencil in her hand and realized she didn't know, that she'd been eating whatever was put in front of her for most of a year and liking it well enough, the way you like weather, and had never once stopped to ask. It was an odd thing to find a hole in yourself in a kitchen. It was odder that it didn't hurt." },
       { choose: [
         { t: "(Write down the first thing that comes to mind.)", notes: 0, then: [

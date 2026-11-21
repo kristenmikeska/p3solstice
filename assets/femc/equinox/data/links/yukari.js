@@ -46,7 +46,7 @@
       { n: "She'd taught Solar how to string a bow last autumn. She'd shown her twice, patiently, and then a third time less patiently, and laughed about it afterward. It was a perfectly friendly *please*. It went in under the ribs anyway, small and exact, like a splinter you only find when you lean on it." },
       { s: 'yukari', f: 'neutral', t: "She's with me. She knows where the line is." },
       { n: "Yukari didn't turn round to say it. She nocked another arrow." },
-      { s: 'yukari', f: 'serious', t: "She doesn't remember you. None of them do. I asked on Thursday. I said, you remember the third-year who kept shooting the netting, and she said, which third-year, and I said never mind." },
+      { s: 'yukari', f: 'serious', t: "She doesn't remember you. None of them do. I asked on Thursday. I said, you remember the transfer from my class who kept shooting the netting, and she said, which transfer, and I said never mind." },
       { s: 'yukari', f: 'neutral', t: "I didn't say never mind nicely." },
       { choose: [
         { t: "It's okay. Last year nobody knew me either.", notes: 2, then: [

@@ -110,7 +110,7 @@
       ] },
       { s: 'kasumi', f: 'happy', t: "I'm Kasumi Yoshizawa! First-year. I do rhythmic gymnastics. Well, all gymnastics, really, but the ribbon is my favorite." },
       { n: "She looked Solar over, the uniform and the bag and the way she was standing, and seemed to decide something, and brightened like she'd remembered a word she'd been trying to think of." },
-      { s: 'kasumi', f: 'happy', t: "You're a third-year, aren't you? I can always tell. You stand like a senpai." },
+      { s: 'kasumi', f: 'happy', t: "You're a second-year, aren't you? I can always tell. You stand like a senpai." },
       { s: 'solar', f: 'neutral', t: "How does a senpai stand?" },
       { s: 'kasumi', f: 'serious', t: "Like you're about to be disappointed in someone, but you'll be very nice about it." },
       { choose: [

@@ -276,7 +276,7 @@
         ] }
       ] },
       { n: "It was a bad game, the way old arcade games were bad, a stick on a stand instead of a mouse and a screen that smeared when you turned too fast, and none of that mattered, because a minute in she understood something about the boy in the next seat that she had no right to understand. He went forward when she was ready. Not when she said so, she hadn't said anything. He went forward on the exact half second her repair came off cooldown, as if he could hear it, and she was already moving after him before she knew she'd decided to." },
-      { n: "They won. Then they won again. On the third a pair of high schoolers in the next cabinet joined on the other side and lost loudly, and one of them came round to see who was beating him and found a short blonde foreigner and a Gekkoukan third-year sitting perfectly still, and said something to his friend about cheating, and Chenle pushed his glasses up with one finger and didn't look at him." },
+      { n: "They won. Then they won again. On the third a pair of high schoolers in the next cabinet joined on the other side and lost loudly, and one of them came round to see who was beating him and found a short blonde foreigner and a Gekkoukan second-year sitting perfectly still, and said something to his friend about cheating, and Chenle pushed his glasses up with one finger and didn't look at him." },
       { s: 'chenle', f: 'neutral', t: "Sixty." },
       { s: 'solar', f: 'neutral', t: "What?" },
       { s: 'chenle', f: 'serious', t: "You repair me at sixty percent. Every time. Not fifty. Not when I'm low. Not when I ask. Sixty." },

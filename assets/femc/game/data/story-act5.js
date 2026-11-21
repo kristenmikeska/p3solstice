@@ -151,7 +151,7 @@
     { n: "The doors were open. Outside, the afternoon. A whole school year. A whole life, loud and hers, that she'd been told to run for and had started, somewhere along the way, to want." }
   ], [
     { n: "She went toward it. She walked into the arms at the exit doors and let herself be hugged and shoved and squeezed and yelled at, and a girl with perfect eyeliner said *did you tell him he was fucked*, and Solar said *not in so many words*, and everyone screamed, and she laughed, and she was nobody's candidate and nobody's daughter and nobody's anything, just theirs." },
-    { n: "Then it was the Gekkoukan front gate at the end of the day and the third years streaming past her and nobody hugging her at all. She stood in the gate with her arms a little open, the way you stand when somebody's just let go of you. Down the road, by the station, she could see Jihoon and Cherry arguing about something on the corner. She could hear them from here. She walked toward them, and didn't stop to think about why it felt like walking home." }
+    { n: "Then it was the Gekkoukan front gate at the end of the day and the whole school streaming past her and nobody hugging her at all. She stood in the gate with her arms a little open, the way you stand when somebody's just let go of you. Down the road, by the station, she could see Jihoon and Cherry arguing about something on the corner. She could hear them from here. She walked toward them, and didn't stop to think about why it felt like walking home." }
   ], [
     { n: "She looked away from the doors. When she looked back, she was at the Gekkoukan gate, alone, and everybody was going home. She went home too. It wasn't the same word. She didn't know when that had happened." }
   ], [

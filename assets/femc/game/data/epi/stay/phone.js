@@ -309,7 +309,7 @@
         calls: [
           { id: 'epi-st-call-fuuka-1', after: '3/24', until: '3/27', scene: [
             { n: "Fuuka called from the kitchen. Something was sizzling on her end, gently." },
-            { s: 'them', f: 'happy', t: "Senpai! Sorry, is this okay? I have a very small question. About boxes." },
+            { s: 'them', f: 'happy', t: "Solar-chan! Sorry, is this okay? I have a very small question. About boxes." },
             { s: 'solar', f: 'neutral', t: "Go ahead." },
             { s: 'them', f: 'neutral', t: "There's a red one with a crane on it and a black one with nothing on it. Which one do you want? You don't have to know. I can pick." },
             { choose: [
@@ -317,7 +317,7 @@
                 { s: 'them', f: 'happy', t: "The crane! Okay. I thought so. I wrote it down before I called, just to see." }
               ] },
               { t: "Whichever's left.", then: [
-                { s: 'them', f: 'sad', t: "...Senpai, that's what everyone says. Then I'm left with all of them." },
+                { s: 'them', f: 'sad', t: "...Solar-chan, that's what everyone says. Then I'm left with all of them." },
                 { s: 'them', f: 'happy', t: "Crane. I'm giving you the crane." }
               ] }
             ] },

@@ -244,7 +244,7 @@
     calls: [
       { id: 'pc-fuuka-1', min: 3, scene: [
         { n: "Fuuka sounded slightly out of breath, and behind her, something was sizzling more than it should have been." },
-        { s: 'fuuka', f: 'surprised', t: "Senpai! Sorry! Do you know if you're supposed to put the oil in before the pan is hot or after?" },
+        { s: 'fuuka', f: 'surprised', t: "Solar-chan! Sorry! Do you know if you're supposed to put the oil in before the pan is hot or after?" },
         { s: 'solar', f: 'neutral', t: "After. Why is it hissing?" },
         { s: 'fuuka', f: 'sad', t: "...Because I did before." },
         { s: 'solar', f: 'serious', t: "Turn the heat down. Don't add water." },
@@ -254,7 +254,7 @@
         { s: 'fuuka', f: 'happy', t: "I'm not allowed to say yet. But you'll be the first to taste it. Sorry in advance!" }
       ] },
       { id: 'pc-fuuka-2', min: 3, scene: [
-        { s: 'fuuka', f: 'neutral', t: "Senpai, can you hear me okay? I'm testing something." },
+        { s: 'fuuka', f: 'neutral', t: "Solar-chan, can you hear me okay? I'm testing something." },
         { s: 'solar', f: 'neutral', t: "Loud and clear. What are you testing?" },
         { s: 'fuuka', f: 'happy', t: "My phone! I opened it up. There was dust in the microphone. A lot of dust." },
         { s: 'solar', f: 'surprised', t: "You opened your phone?" },
@@ -270,7 +270,7 @@
       ] },
       { id: 'pc-fuuka-3', min: 6, scene: [
         { n: "There was music faintly on the line, old and crackly, and it took Solar a moment to place it as a radio." },
-        { s: 'fuuka', f: 'happy', t: "Senpai, listen. Can you hear it?" },
+        { s: 'fuuka', f: 'happy', t: "Solar-chan, listen. Can you hear it?" },
         { s: 'solar', f: 'neutral', t: "...Is that a weather report?" },
         { s: 'fuuka', f: 'happy', t: "From the coast! On the radio from the flea market. It didn't work when I bought it. It works now." },
         { s: 'solar', f: 'happy', t: "That's amazing. What's the weather on the coast?" },
@@ -285,7 +285,7 @@
       ] },
       { id: 'plans', label: 'Plans this weekend?', v: [
         { min: 3, msgs: [ { me: 'plans this weekend?' }, { them: 'there\'s an electronics flea market on sunday!!' }, { them: 'i\'m going to look at things i can\'t afford' }, { me: 'love that for u' }, { them: 'i love it too :)' } ] },
-        { min: 6, end: 'invite', msgs: [ { me: 'plans this weekend?' }, { them: 'i was going to try tamagoyaki again' }, { them: 'number 42' }, { me: 'i\'ll be there for 42' }, { them: 'thank you senpai!! i\'ll make one for you that\'s actually good. statistically' } ] }
+        { min: 6, end: 'invite', msgs: [ { me: 'plans this weekend?' }, { them: 'i was going to try tamagoyaki again' }, { them: 'number 42' }, { me: 'i\'ll be there for 42' }, { them: 'thank you solar-chan!! i\'ll make one for you that\'s actually good. statistically' } ] }
       ] },
       { id: 'own', label: 'Need a taste tester?', v: [
         { min: 3, end: 'invite', msgs: [ { me: 'need a taste tester?' }, { them: 'always!!' }, { them: 'it\'s curry. it\'s a little bit blue' }, { me: 'blue???' }, { them: 'i don\'t know either', sticker: 'fuuka-3' } ] },

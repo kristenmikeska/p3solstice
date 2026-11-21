@@ -33,8 +33,8 @@ window.FEMC_GAME_TEXTS = {
       { from: 'junpei', t: 'welcome to the official S.E.E.S. group chat!!!! (seniors not invited)' },
       { from: 'yukari', t: 'junpei you can’t just make a group chat and call it official' },
       { from: 'junpei', t: 'i literally just did' },
-      { from: 'yukari', t: 'also solar and mitsuru-senpai and akihiko-senpai are ALL seniors' },
-      { from: 'junpei', t: '...ok solar is an honorary junior' }
+      { from: 'yukari', t: 'also solar is eighteen. she’s older than half the seniors' },
+      { from: 'junpei', t: '...ok solar is a junior on a technicality' }
     ], reply: [
       { t: 'i accept this honor', then: [{ from: 'junpei', t: 'LEGEND' }, { from: 'yukari', t: 'don’t encourage him' }] },
       { t: '(Leave it on read.)', silent: true, then: [{ from: 'junpei', t: 'she left us on read. she’s so cool' }] }

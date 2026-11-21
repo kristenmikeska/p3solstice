@@ -48,7 +48,7 @@ window.FEMC_GAME_TRIP = {
           { id: 'yukari', who: 'yukari', label: 'Yukari and Fuuka', sub: 'Shells, sunscreen and very serious opinions.', place: 'Yakushima · Beach', time: 'Afternoon', music: 'joy', scene: [
             { n: "Yukari had laid out a towel with the precision of someone setting up a base camp, sunscreen and magazines and a cooler of canned tea, and Fuuka was crouched at the waterline with a plastic bucket collecting shells according to a system she'd devised on the ferry." },
             { s: 'yukari', f: 'serious', t: "Sunscreen. Back. Now. You've been out here an hour and you're already going pink. I'm not explaining that to Mitsuru-senpai." },
-            { s: 'fuuka', f: 'happy', t: "Senpai! Look! This one's perfect. Not one chip. I'm calling it Attempt One." },
+            { s: 'fuuka', f: 'happy', t: "Solar-chan! Look! This one's perfect. Not one chip. I'm calling it Attempt One." },
             { choose: [
               { t: "(Let Yukari do your back. Do hers after.)", notes: 3, then: [
                 { n: "Yukari did her back with brisk efficient strokes like she was frosting a cake and then turned around for her turn without being asked. Her shoulders were tight. Solar didn't say anything about it. She just went slow, and halfway through Yukari let out a long breath and said, to the sea, that this was nice, that she hadn't been on a beach since she was little, and then didn't say anything else, and didn't need to." }

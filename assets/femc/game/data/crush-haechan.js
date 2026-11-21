@@ -382,7 +382,7 @@
             ] }
           ] },
           { cg: null },
-          { n: "Behind them, at the gate, Maki was telling the whole third-year floor that the transfer student had a *man*, an *older* man, a *foreign* man, with an *umbrella*, and Sonoda was writing it down." }
+          { n: "Behind them, at the gate, Maki was telling the whole second-year floor that the transfer student had a *man*, an *older* man, a *foreign* man, with an *umbrella*, and Sonoda was writing it down." }
         ])
       ] },
 

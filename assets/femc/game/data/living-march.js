@@ -141,9 +141,9 @@
 
     { id: 'free-attendance', after: '2/8', until: '2/19', slot: 'lunch', schoolOnly: true, flags: ['year-goes-on'],
       place: 'Gekkoukan High · Classroom', time: 'Lunch', bg: 'gekkoukan-classroom-day', cast: { classmate: 'A Classmate' }, scene: [
-        { n: "February was free attendance for the third year, which meant the classroom had gone thin. Half the desks empty every day, their owners at cram school or exams or home in bed pretending to be at cram school, and the ones who came in came in tired, with flashcards on rings and the flat gray faces of people sleeping four hours a night." },
+        { n: "February was free attendance for the third year, which meant the floor above had gone thin, half its desks empty every day, their owners at cram school or exams or home in bed pretending to be at cram school. Down in 2-F a flu had emptied a third of the desks, and the end-of-year exams were close enough that the rest came in tired, with flashcards on rings and the flat gray faces of people sleeping four hours a night." },
         { n: "Aigis came every day. She sat in her seat in perfect posture through every empty period, and when a teacher didn't turn up she read the textbook from the beginning, and at lunch she turned her chair round to face Solar's with the air of someone keeping an appointment." },
-        { s: 'classmate', t: "You're here again? You don't have exams? Lucky. I've got three next week. I've stopped dreaming in Japanese. I dream in multiple choice." },
+        { s: 'classmate', t: "You're not even worried about the end-of-years? Lucky. I've got three next week. I've stopped dreaming in Japanese. I dream in multiple choice." },
         { s: 'aigis', f: 'happy', t: "Solar-san attends because the room is here. I attend because Solar-san is here. It is a very simple system." },
         { choose: [
           { t: "(Quiz the classmate on her flashcards.)", stat: { knowledge: 1 }, then: [
@@ -266,7 +266,7 @@
     { id: 'am-akihiko-rehearsal', thread: 'akihiko', from: '2/22', to: '3/3', flag: 'year-goes-on', msgs: [
       { from: 'akihiko', t: 'graduation rehearsal. two hours of standing up and sitting down' }, { from: 'akihiko', t: "i'm the best at it. this is not a joke" }],
       reply: [{ t: 'u trained ur whole life for this', link: 'akihiko', notes: 2, then: [{ from: 'akihiko', t: 'i did. squats' }] },
-        { t: 'save me a seat', link: 'akihiko', notes: 2, then: [{ from: 'akihiko', t: "you're two rows back. i checked" }, { from: 'akihiko', t: "i'm not turning around. i want you to know i thought about it" }] }] },
+        { t: 'save me a seat', link: 'akihiko', notes: 2, then: [{ from: 'akihiko', t: "you're at the back with 2-F. i checked" }, { from: 'akihiko', t: "i'm not turning around. i want you to know i thought about it" }] }] },
     { id: 'am-mitsuru-key', thread: 'mitsuru', from: '2/24', to: '3/2', flag: 'year-goes-on', msgs: [
       { from: 'mitsuru', t: "I've returned the council room key. It's the first time in two years I haven't had it on me." }, { from: 'mitsuru', t: "My pocket feels very light. I don't care for it." }],
       reply: [{ t: 'want mine? i have a dorm key and a gum wrapper', link: 'mitsuru', notes: 2, then: [{ from: 'mitsuru', t: '...I would like the gum wrapper.' }, { from: 'mitsuru', t: "Don't ask me to explain that." }] },
@@ -274,7 +274,7 @@
     { id: 'am-sees-banner', thread: 'sees', from: '2/26', to: '3/4', flag: 'year-goes-on', msgs: [
       { from: 'junpei', t: "we're making a banner for the senpais" }, { from: 'yukari', t: 'we are NOT making a banner' },
       { from: 'fuuka', t: 'i already bought the paint :)' }, { from: 'junpei', t: "WE'RE MAKING A BANNER" }
-    ], reply: [{ t: 'put my name on it', then: [{ from: 'junpei', t: 'ur literally a senpai. ur ON it' }, { from: 'yukari', t: "fine. it's a small banner" }] },
+    ], reply: [{ t: 'put my name on it', then: [{ from: 'junpei', t: 'ur literally 2-F. ur ON it' }, { from: 'yukari', t: "fine. it's a small banner" }] },
       { t: 'mitsuru will confiscate it', then: [{ from: 'yukari', t: "that's what i SAID" }, { from: 'junpei', t: "she can't confiscate love" }] }] },
     { id: 'am-searchparty-warm', thread: 'searchparty', from: '3/1', to: '3/4', flag: 'year-goes-on', msgs: [
       { from: 'hanni', t: "hanni: IT'S WARM OUT" }, { from: 'hanni', t: 'hanni: sol go outside right now. the plum trees by the river!!!' },
@@ -474,37 +474,39 @@
     { id: 'a6-graduation', date: '3/5', slot: 'morning', flag: 'year-goes-on', title: 'graduation', place: 'Gekkoukan High · Front Gate', time: 'Morning', scene: [
       { music: 'tender' },
       { n: "The cherry trees along the path to the gate had come out early, a week ahead of anybody's arithmetic. Not all the way, just the first blossoms open and pale at the ends of the black branches and the rest still deciding, and every third-year coming up the hill in a pressed uniform with a paper flower pinned to their chest looked up at them on the way in and did the same small arithmetic anyway, and came out with an answer nobody had expected. They'd made it. Just." },
+      { place: 'Gekkoukan High · Classroom', time: 'Morning' },
+      { n: "Before they filed down, Ms. Toriumi took 2-F's roll one last time, for the gym's seating plan, in the careful voice of someone who'd practiced it in the staff room to be sure. Her row. Aigis upright beside her. Ms. Toriumi read down the list, and came to her, and stopped." },
+      { s: 'teacher', t: "Solar." },
+      { n: "Just that. The teacher looked at the line a moment longer, where something else should have come next, and the classroom waited, thirty-four people and the ticking heaters, and nothing else came. It had been blank in April. It was blank now. She'd stopped noticing sometime around June. She noticed it now, on the morning the whole school was going to hear names read out in full." },
+      { choose: [
+        { t: "Here.", then: [
+          { n: "She stood and said it clearly, to the whole room, the way you answer to a name you've decided is enough. Somewhere at the back somebody started clapping, which you were not supposed to do, and Yukari hissed at Junpei, and Junpei kept going, and by the time Solar sat down half of 2-F was doing it too." }
+        ] },
+        { t: '(Stand. Let the quiet be what it is.)', then: [
+          { n: "She stood and didn't say anything, not right away. She let the gap sit there in front of everyone, where the rest of her name should have been, and found she wasn't ashamed of it. Then she said *here*, quietly, and sat down, and Aigis, without turning her head, put her hand over Solar's on the desk between them and left it there for the rest of the names." }
+        ] }
+      ] },
+
       { place: 'Gekkoukan High · Gymnasium', time: 'Morning' },
-      { n: "The gym had been turned into somewhere else for the morning. Red and white bunting on every wall, folding chairs in long straight rows, the heaters ticking under the windows and losing. The graduates at the front, the parents behind them in good coats, and at the back, with the rest of the second year, Yukari with a handkerchief already in her fist, Junpei with something rolled up under his chair he'd been told twice he couldn't unroll, and Fuuka, who wasn't graduating, who had nothing to graduate from, crying steadily since the anthem." },
+      { n: "The gym had been turned into somewhere else for the morning. Red and white bunting on every wall, folding chairs in long straight rows, the heaters ticking under the windows and losing. The graduates at the front, the parents behind them in good coats, and at the back, with the rest of the second year, Solar, and Aigis, and Yukari with a handkerchief already in her fist, Junpei with something rolled up under his chair he'd been told twice he couldn't unroll, and Fuuka, who wasn't graduating either, who had nothing to graduate from, crying steadily since the anthem." },
       { n: "Mitsuru gave the graduates' address. She walked to the podium with a folded paper she never once unfolded and spoke for four minutes in the clear carrying voice that had been running this school for two years, about the building and the teachers and the years, and every word was exactly right, the way every word she said in public was." },
       { s: 'mitsuru', f: 'sad', t: "...And to those of us who came here not knowing whether we belonged. You did. I'm told it's customary to say so. I'm saying it because it's true." },
       { n: "She bowed. For one second at the bottom of the bow, where only the front rows could see, her composure went, completely, and came back, and she walked to her seat with her chin up and sat down beside Akihiko, who didn't look at her, and leaned his shoulder against hers, once, and let her be." },
       { n: "Then the names. Class by class, each graduate standing at their own and answering and sitting down again, a long patient wave going through the rows. Akihiko answered his so loud the microphone squealed. Somebody's grandmother laughed. He went red to the ears and didn't sit down one bit faster." },
-      { n: "Her homeroom. Her row. Aigis upright beside her. Their teacher read down the list in the careful voice of someone who'd practiced it in the staff room to be sure, and came to her, and stopped." },
-      { s: 'teacher', t: "Solar." },
-      { n: "Just that. The teacher looked at the line a moment longer, where something else should have come next, and the gym waited, three hundred people and the ticking heaters, and nothing else came. It had been blank in April. It was blank now. She'd stopped noticing sometime around June. She noticed it now." },
-      { choose: [
-        { t: "Here.", then: [
-          { n: "She stood and said it clearly, to the whole gym, the way you answer to a name you've decided is enough. Somewhere at the back somebody started clapping, which you were not supposed to do, and Yukari hissed at Junpei, and Junpei kept going, and by the time Solar sat down half the second year was doing it too." }
-        ] },
-        { t: '(Stand. Let the quiet be what it is.)', then: [
-          { n: "She stood and didn't say anything, not right away. She let the gap sit there in front of everyone, where the rest of her name should have been, and found she wasn't ashamed of it. Then she said *here*, quietly, and sat down, and Aigis, without turning her head, put her hand over Solar's on the chair between them and left it there for the rest of the names." }
-        ] }
-      ] },
       { place: 'Gekkoukan High · Front Gate', time: 'Late Morning', music: 'sun' },
-      { n: "They were all outside the gate when the third-years came out. Outside it, not in; they'd never once come through it all year, not even today, as if there were a line painted on the pavement only they could see. Hanni with a bouquet so big Hyein had to help hold it up. Minji with the camera already rolling. Jihoon on the wall with a cardboard sign that said CONGRATULATIONS in letters that got smaller toward the end because he'd run out of room. Koromaru in the middle of all of them, in a bow tie Ken had chosen." },
-      { s: 'hanni', f: 'happy', t: "You graduated! Sol! You graduated! Hyein, she graduated!" },
-      { s: 'hyein', f: 'sad', t: "I'm standing right next to you. I watched her come out the door. I'm crying, leave me alone." },
+      { n: "They were all outside the gate when the third-years came out, the rest of the school spilling out behind them to see them off. Outside it, not in; they'd never once come through it all year, not even today, as if there were a line painted on the pavement only they could see. Hanni with a bouquet so big Hyein had to help hold it up. Minji with the camera already rolling. Jihoon on the wall with a cardboard sign that said CONGRATULATIONS in letters that got smaller toward the end because he'd run out of room. Koromaru in the middle of all of them, in a bow tie Ken had chosen." },
+      { s: 'hanni', f: 'happy', t: "You passed! Sol! You passed second year! Hyein, she passed!" },
+      { s: 'hyein', f: 'sad', t: "I'm standing right next to you. I watched her come out the door. She's not even graduating. I'm crying, leave me alone." },
       { n: "Behind them, half a step back, the rest. People who'd come a very long way to stand outside a school gate in the cold with flowers and a sign and a dog in a bow tie, and who didn't say a word about tomorrow. Not one of them. Mitsuru came out with her diploma tube under her arm and stopped dead at the sight of them all, and Akihiko walked straight into her back." },
       { ifFlag: 'shinji-awake', then: [
-        { n: "Akihiko had a disposable camera. He'd had it all morning, in his blazer pocket, against every rule in the program, and he'd taken pictures from his seat during the anthem and during Mitsuru's speech and during his own name, blind, over his shoulder, and now he stood at the gate and took one of everything. The gate. The blossoms. The sign that ran out of room. The dog in the bow tie. Solar, with her tube, squinting. Thirty-nine exposures, and he used every one." },
+        { n: "Akihiko had a disposable camera. He'd had it all morning, in his blazer pocket, against every rule in the program, and he'd taken pictures from his seat during the anthem and during Mitsuru's speech and during his own name, blind, over his shoulder, and now he stood at the gate and took one of everything. The gate. The blossoms. The sign that ran out of room. The dog in the bow tie. Solar, with her bouquet, squinting. Thirty-nine exposures, and he used every one." },
         { s: 'akihiko', f: 'happy', t: "He told me not to bother. In about four words a minute. That's how I knew to buy the big one." },
         { n: "He'd be at Tatsumi by two, with the camera and the paper flower off his chest and a full report, round by round, for a man in a bed who should have been standing in that gym too, and had never once in his life come to school when anyone wanted him to, and would say *tch* at every single picture, and keep them all." }
       ] },
       { n: "Then somebody's mother in a good coat, with a real camera, the kind with a lens, waved at the five of them to squeeze in, and they did, the way you do for a stranger, all at once and badly." },
       { cg: 'story-graduation' },
-      { n: "Yukari took Akihiko's diploma tube off him so he'd stop pointing with it, and Junpei had Aigis's, because Aigis had handed it to him at the gym doors to have both hands free for Koromaru and had not, so far, asked for it back, and Mitsuru kept hold of her own, and Solar ended up in the middle with hers, laughing at something Junpei said that she would never, afterwards, be able to remember." },
-      { n: "Solar stood at the gate with the tube in her hand and the paper flower on her chest. Above her the early blossoms had started coming down, one at a time, in no hurry at all, as if they had a week. Maybe less." }
+      { n: "Yukari had confiscated Junpei's rolled-up something and was holding it like a weapon, and Solar had Akihiko's diploma tube, because she'd taken it off him so he'd stop pointing with it and he had not, so far, asked for it back, and Mitsuru kept hold of her own, and Solar ended up in the middle with his, laughing at something Junpei said that she would never, afterwards, be able to remember." },
+      { n: "Solar stood at the gate with somebody else's diploma in her hand and no paper flower on her chest. Above her the early blossoms had started coming down, one at a time, in no hurry at all, as if they had a week. Maybe less." }
     ] }
   );
 })();

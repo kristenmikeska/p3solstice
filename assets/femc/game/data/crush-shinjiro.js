@@ -168,7 +168,7 @@
 
     { id: 'cr-shin-stairwell', who: 'shinjiro', crush: S(P.UP), slot: 'lunch', after: '9/1', until: '9/30', schoolOnly: true,
       place: 'Gekkoukan High · Rooftop', time: 'Lunch', bg: 'rooftop-day', cast: CLASS, scene: [
-        { n: "He came to school some days now. Not many. He sat at the back of his classroom on the other side of the corridor with his coat on in September and his beanie off because a teacher had made him, and at lunch he disappeared, and she'd found out on the second day where to: the top of the roof stairs, the last flight, where nobody went because the door was usually locked." },
+        { n: "He came to school some days now. Not many. He sat at the back of his classroom up on the third-year floor with his coat on in September and his beanie off because a teacher had made him, and at lunch he disappeared, and she'd found out on the second day where to: the top of the roof stairs, the last flight, where nobody went because the door was usually locked." },
         { n: "She brought him a can of tea from the machine. He took it without looking up. He had a bento, obviously made by him, and he passed half a rolled omelette down to her on the lid without a word, and she sat two steps below him and ate it, and the stairwell was cool and smelled of dust and the summer finally leaving." },
         { n: "Maki came up the stairs looking for her, saw who she was sitting with, stopped dead, and went back down without a sound, and Solar heard her say *ARAGAKI* in a whisper on the landing like it was the name of a ghost." },
         { s: 'shinjiro', f: 'neutral', t: "Your friend's scared of me." },

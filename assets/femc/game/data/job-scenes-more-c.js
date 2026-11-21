@@ -89,7 +89,7 @@ Object.assign((window.FEMC_GAME_JOB_SCENES_MORE ||= {}), {
       { id: 'am-s-firstyear', scene: [
         { place: 'Naganaki Shrine · Amulet Stall' },
         { n: "The first-year circled the stall four times before she came close enough to buy anything, in a Gekkoukan uniform with the bow tied so precisely it had to have been redone at least twice, and when she finally stood at the table she looked at the love amulets the way you'd look at a dog you weren't sure would bite." },
-        { s: 'girl', t: "Senpai. You're... you're a third-year. At Gekkoukan. Aren't you." },
+        { s: 'girl', t: "Senpai. You're... you're a second-year. At Gekkoukan. Aren't you." },
         { s: 'girl', t: "Please don't tell anyone. Please. If anyone in 1-D finds out I'll have to move to Hokkaido. I'll change my name. I'll become a nun." },
         { s: 'kubo', t: "There aren't any nuns in Hokkaido, dear. I don't think." },
         { choose: [
@@ -1285,7 +1285,7 @@ Object.assign((window.FEMC_GAME_JOB_SCENES_MORE ||= {}), {
         { place: "Iwatodai Strip · Yeobo's Cafe" },
         { n: "Two Gekkoukan first-years had started coming in after school every day Yeobo's was open, a tall one and a short one, Miho and Rika, and they sat at the window table and ordered the smallest tea between them and stared at Sunoo over their textbooks with an intensity normally reserved for exam results posted on a wall." },
         { n: "Today they saw Solar come out of the back in her apron, and both of them went rigid, and the tall one grabbed the short one's sleeve." },
-        { s: 'miho', t: "Senpai? Senpai works *here*? The third-year from... you work *here*?" },
+        { s: 'miho', t: "Senpai? Senpai works *here*? The second-year from... you work *here*?" },
         { s: 'rika', t: "Senpai. Senpai, sorry. Can we ask you something. It's very important. It's a matter of life and death." },
         { s: 'miho', t: "Is he your boyfriend? The barista. Is he. You don't have to say. You can blink once for yes." },
         { n: "Across the café Sunoo was talking to the espresso machine in a low encouraging voice and patting it, entirely unaware that his romantic availability was under review at table two." },

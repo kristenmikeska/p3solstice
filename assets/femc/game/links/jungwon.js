@@ -200,7 +200,7 @@
       ] }
     ],
     [
-      { n: "He'd made her an entrance exam. A whole one, the national kind the other third-years were sitting that month at desks all across the city, copied out by hand from a book he'd borrowed from the library, forty questions with a cover sheet and a box for her name and a time limit written across the top in red." },
+      { n: "He'd made her an entrance exam. A whole one, the national kind the third-years were sitting that month at desks all across the city, copied out by hand from a book he'd borrowed from the library, forty questions with a cover sheet and a box for her name and a time limit written across the top in red." },
       { s: 'jungwon', f: 'neutral', t: "I know you're not sitting it. Nobody here thinks you are. I made it anyway." },
       { s: 'jungwon', f: 'neutral', t: "In case." },
       { choose: [
@@ -791,10 +791,10 @@
     /* ── Ranks 11–15 (February to 3/1). The route is locked; every rank branches by heading (H, S, R, stay, true) in one
        key passage and by romance / friendship at the end. Each path's best answers: 12 notes (four choices, best 3). ── */
     { after: '2/2', title: '11: two books', place: 'Gekkoukan High · Student Council Room', time: 'After School', scene: [
-      { n: "February at Gekkoukan meant free attendance for the third-years, which meant the whole top floor had gone quiet in the way a house goes quiet the morning after a party, half the desks empty, the radiators clanking for nobody, and Solar came in anyway, every day, and couldn't have told anyone why if they'd asked. Nobody asked. Mitsuru came in too." },
+      { n: "February at Gekkoukan meant free attendance for the third-years, which meant the whole top floor had gone quiet in the way a house goes quiet the morning after a party, half the desks empty, the radiators clanking for nobody, and after the last bell Solar went up there anyway, every day, and couldn't have told anyone why if they'd asked. Nobody asked. Mitsuru came in too." },
       { n: "The council room light was on. It was always on. He was at the long table with his blazer buttoned against the cold and two books open in front of him, side by side, squared to the edge of the wood, and he was writing in one and then the other, back and forth, like a man keeping two sets of accounts and trying very hard not to let them find out about each other." },
       { n: "One was the minutes book. She knew it by now, the soft cover and the red pen and the corners gone round from being carried in a bag since October. The other she'd never seen. Black leather, small enough for the inside pocket of a coat, a ribbon marker, the gilt on the page edges worn away at the exact place a thumb would go. It looked like it belonged to someone much older than a boy in a school blazer. It looked like it belonged to somebody's father." },
-      { s: 'jungwon', f: 'neutral', t: "Good afternoon. You don't have to be here. It's free attendance." },
+      { s: 'jungwon', f: 'neutral', t: "Good afternoon. You don't have to be up here. The whole floor's on free attendance." },
       { s: 'solar', f: 'neutral', t: "Neither do you. You don't even go here." },
       { s: 'jungwon', f: 'happy', t: "I've been made aware. Iori-san made me aware at the shoe lockers this morning, at some volume." },
       { s: 'jungwon', f: 'neutral', t: "February has twenty-eight days. I've scheduled twenty-six of them. I'm leaving two blank on principle. Sunoo says people need blank days. I'm told it's healthy." },
@@ -932,7 +932,7 @@
       ] },
       { ifRoute: 'romance', then: [
         { n: "He wrote one more line before he closed the red book. He saw her not see it, and turned the book a quarter turn on the table so it faced her, and waited, with his hands folded, the way he'd waited the first afternoon." },
-        { n: "*Tue 2/2. Present: Yang Jungwon, Solar. Item: she came in on free attendance. She didn't have to.*" },
+        { n: "*Tue 2/2. Present: Yang Jungwon, Solar. Item: she came up on free attendance. She didn't have to.*" },
         { choose: [
           { t: "(Write *neither did you* underneath.)", notes: 3, then: [
             { n: "She wrote it, and he read it, and put his hand over hers on the page, flat, warm, the pen still in her fingers, and left it there, and neither of them said anything about it for the length of a whole paragraph of minutes nobody would ever read." },
@@ -944,7 +944,7 @@
         ] }
       ], else: [
         { n: "He wrote one more line before he closed the red book, and turned it a quarter turn so she could read it, and waited, very straight, for her verdict." },
-        { n: "*Tue 2/2. Present: Yang Jungwon, Solar. Item: the vice president came in on free attendance. Motion to make it a habit.*" },
+        { n: "*Tue 2/2. Present: Yang Jungwon, Solar. Item: the vice president came up on free attendance. Motion to make it a habit.*" },
         { choose: [
           { t: "(Second it.)", notes: 3, then: [
             { s: 'jungwon', f: 'happy', t: "Carried. You're very easy to govern. Nobody at home would believe it." }
@@ -1455,7 +1455,7 @@
       { n: "He opened the book to the first page. The red pen. The neat slanted print. *Present:*, and his own name, and then hers, and in front of it a surname crossed out so thoroughly that the paper had torn, and under that, in January, in a different hand, her own signature in the gap." },
       { choose: [
         { t: "(Let him read it all out. Every meeting.)", notes: 3, then: [
-          { n: "He read it all. The budget and the binders and the occult club's six hundred and sixty-six yen. *November sixth. Sea bream. She said it was terrible.* *February second. She came in on free attendance.* He read every item in the same even voice, not hurrying, the way you'd read the names on a memorial, and she sat across the table and listened to five months of her own life read back to her by the only person who'd written it down." }
+          { n: "He read it all. The budget and the binders and the occult club's six hundred and sixty-six yen. *November sixth. Sea bream. She said it was terrible.* *February second. She came up on free attendance.* He read every item in the same even voice, not hurrying, the way you'd read the names on a memorial, and she sat across the table and listened to five months of her own life read back to her by the only person who'd written it down." }
         ] },
         { t: "(Take the book. Read the last page first.)", notes: 3, then: [
           { n: "She turned to the back. The last page had today's date on it, and *Present: Yang Jungwon, Solar*, and below it a single word, *Item:*, and then nothing at all, the line left empty, and the pen marks around it where he'd started to write something several times and stopped." },

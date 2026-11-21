@@ -105,7 +105,7 @@
 
   { id: 'a3-campus', date: '7/10', slot: 'after', title: 'the way to a building', place: 'Gekkoukan High · Library', time: 'After School', scene: [
     { music: 'school' },
-    { n: "Finals started on Monday, and the library had become a field hospital, every table taken, every chair occupied by a third year in some stage of collapse, the air thick with the smell of highlighters and anxiety and somebody's convenience-store onigiri being eaten against the rules. Solar stayed until the librarian started turning lights off at them, one bank at a time, like a hint." },
+    { n: "Finals started on Monday, and the library had become a field hospital, every table taken, every chair occupied by a student in some stage of collapse, the air thick with the smell of highlighters and anxiety and somebody's convenience-store onigiri being eaten against the rules. Solar stayed until the librarian started turning lights off at them, one bank at a time, like a hint." },
     // The Gekkoukan buzz (rank-15 batch): the night before his tournament, if she's said she'll be there (rank 4).
     { ifRank: { akihiko: 4 }, then: [
       { n: "At the table by the returns desk, four second-years in matching hair clips were not studying. They had a bedsheet spread across two chairs and the floor between them and were painting letters on it in pink, in a whisper, on their knees, SANADA-SEN, and had very clearly started too big. One of them looked up as Solar went past, and recognized her, and nudged the others, and all four watched her the whole way to the door with the steady, patient, slightly wounded attention of people guarding something they'd made." }

@@ -248,7 +248,7 @@
       { s: 'yukari', f: 'blushing', t: "He's going to try it on the seventh. In uniform. I'm going to be there with Fuuka's camera. Don't look at me like that, you're coming too." },
       { n: "Solar laughed with her mouth full and got cream on her chin, and Yukari handed her a napkin without being asked, and for a minute it was just a Wednesday, sun on the tiles, a crêpe, a girl beside her planning a small cruelty with enormous love. She'd sat on this exact rim a year ago with her head full of three cities and an hour that didn't exist. She tried to remember what that had felt like and found, to her surprise, that she had to reach for it." },
       { n: "She ate. She picked at the paper around her crêpe, too casually, folding the corner down and down again, which was how Yukari asked things she'd already decided to ask." },
-      { s: 'yukari', f: 'neutral', t: "Mitsuru-senpai says there's a form. For whatever you do next. University, a job, anything. There's always a form." },
+      { s: 'yukari', f: 'neutral', t: "Mitsuru-senpai says there's a form. For next year. The university track, a job, anything. There's always a form." },
       { s: 'solar', f: 'neutral', t: "There's a form." },
       { s: 'yukari', f: 'serious', t: "And it's got a box." },
       { n: "Solar looked at the fountain. Everybody in the dorm knew about the box by now, the way everybody in a family knows which chair you don't sit in, and nobody had said the word out loud since graduation, and Yukari was saying it now to a crêpe." },
@@ -389,7 +389,7 @@
       { n: "She set the clipboard down on a box marked FRAGILE · SENSORS · DO NOT LET JUNPEI CARRY, and squared it to the edge, and then squared it again." },
       // Nov 11 2026 (Kat): length. The room coming apart; the label maker; the chair.
       { n: "Solar looked round. She'd stood in this room the night before every full moon for a year, listening to Mitsuru read out floor numbers and Fuuka read out weaknesses, and it had always seemed bigger than it was, the way a room does when the most important thing in your life keeps happening in it. Now it was just carpet with pale squares on it where the equipment had stood, and a smell of dust and warm plastic, and the evening coming in yellow through blinds nobody had opened in months." },
-      { n: "Fuuka's chair was still at the console. Nobody had boxed it. It was turned slightly toward the door, the way she'd always left it, ready to swing round and say *senpai, there's something on the next floor.*" },
+      { n: "Fuuka's chair was still at the console. Nobody had boxed it. It was turned slightly toward the door, the way she'd always left it, ready to swing round and say *Solar-chan, there's something on the next floor.*" },
       { s: 'mitsuru', f: 'neutral', t: "Hold this, please. The label maker. Akihiko labelled four boxes this afternoon and all four say STUFF." },
       { s: 'solar', f: 'happy', t: "Is it stuff?" },
       { s: 'mitsuru', f: 'serious', t: "It is a great deal of very specific stuff. That is rather the point of a label." },
@@ -461,7 +461,7 @@
     { id: 'epi-st-fuuka-1', title: 'attempt nine', hint: "There is smoke coming from the dorm kitchen, but gently. Fuuka is in there with a ruler.",
       after: '3/24', until: '3/26', slots: BOTH, place: 'Iwatodai Dorm · Kitchen', time: 'Daytime', scene: [
       { n: "Fuuka was making the hanami bento. She'd been making it since Monday, in drafts, the way other people wrote essays, and attempt nine was tamagoyaki, rolled in the square pan with a pair of long chopsticks and a concentration so total that the tip of her tongue showed, and a ruler on the counter beside the board because the slices were going to be the same width this time if it killed everyone." },
-      { s: 'fuuka', f: 'happy', t: "Senpai! You can be a taster. Sit. Please. I mean, if you want. Sit if you want." },
+      { s: 'fuuka', f: 'happy', t: "Solar-chan! You can be a taster. Sit. Please. I mean, if you want. Sit if you want." },
       { n: "She cut a slice and held it out on the chopsticks. Burnt on one side, gold on the other, sweet, the layers coming apart in her mouth the way they were supposed to. It was good. It was, genuinely and for the first time in a year of trying, good, and Solar told her so with her mouth full, and Fuuka wrote it down." },
       // Nov 11 2026 (Kat): length. The kitchen fills up: Junpei, Koromaru, Aigis's opinion.
       { n: "The smell had got out into the hall. Junpei arrived first, drawn in by it like something in a cartoon, and tried to take a slice off the board, and Fuuka rapped his knuckles with the ruler without looking up, a reflex so fast and so unlike her that all three of them stood there for a second in silence afterwards." },
@@ -497,7 +497,7 @@
       { s: 'solar', f: 'flustered', t: "Nobody did see." },
       { s: 'fuuka', f: 'happy', t: "Juno saw. Juno sees everything. She thought it was very good dancing." },
       { n: "The wind came up off the bay and riffled the herbs, and somewhere below a train went over the bridge into the station, its sound arriving late and soft, the ordinary night going on all round them. Fuuka pulled the sleeves of her cardigan down over her hands and looked at the screen and didn't delete anything." },
-      { s: 'fuuka', f: 'neutral', t: "Senpai, could you sit here? Just for a minute. Closer, maybe?" },
+      { s: 'fuuka', f: 'neutral', t: "Solar-chan, could you sit here? Just for a minute. Closer, maybe?" },
       { n: "Solar sat. Fuuka shut her eyes, and for a while there was nothing, and then there was a little of something, a cool presence at the edge of the air like the inside of a shell held up to an ear." },
       { ifGlitch: 3, then: [{ glitch: 'sound' }] },
       { s: 'fuuka', f: 'surprised', t: "There. Did you, no. You didn't hear it." },
@@ -520,10 +520,10 @@
         ] }
       ] },
       // Nov 11 2026 (Kat): length.
-      { s: 'fuuka', f: 'neutral', t: "Senpai. I'm going to make a new log. Not for Tartarus. Just a normal one. Spring." },
+      { s: 'fuuka', f: 'neutral', t: "Solar-chan. I'm going to make a new log. Not for Tartarus. Just a normal one. Spring." },
       { s: 'solar', f: 'neutral', t: "What goes in it?" },
       { s: 'fuuka', f: 'happy', t: "Things that happened. Tonight. You sat on the roof. Nothing came up the stairs. Junpei-kun burnt the rice. That kind of thing." },
-      { n: "She opened a new file then and there and typed the date and the time, and under it, after a moment's thought, *Senpai was here.* Then she saved it, and looked at it, and didn't say anything about why that was the first entry, and Solar didn't ask, and the stairwell light went off on its timer and left them in the blue of the screen." }
+      { n: "She opened a new file then and there and typed the date and the time, and under it, after a moment's thought, *Solar-chan was here.* Then she saved it, and looked at it, and didn't say anything about why that was the first entry, and Solar didn't ask, and the stairwell light went off on its timer and left them in the blue of the screen." }
     ] }
   ] };
 
@@ -715,7 +715,7 @@
       { from: 'mitsuru', t: 'You graduated. I retired. There is a difference, and it is paperwork.' }
     ], reply: [
       { t: "i like it", then: [{ from: 'junpei', t: 'SEE. the people have spoken' }, { from: 'yukari', t: "she's one person" }] },
-      { t: "(Leave it on read.)", silent: true, then: [{ from: 'fuuka', t: 'senpai read it!! that counts as a vote i think' }] }
+      { t: "(Leave it on read.)", silent: true, then: [{ from: 'fuuka', t: 'solar-chan read it!! that counts as a vote i think' }] }
     ] },
     { id: 'epi-st-tx-aki-five', thread: 'akihiko', date: '3/24', slot: 'late', msgs: [
       { from: 'akihiko', t: 'five tomorrow?' },
@@ -732,7 +732,7 @@
       { t: "(Leave it on read.)", silent: true, then: [{ from: 'mitsuru', t: 'Goodnight, Solar.' }] }
     ] },
     { id: 'epi-st-tx-fuuka-bento', thread: 'fuuka', date: '3/26', slot: 'after', msgs: [
-      { from: 'fuuka', t: 'senpai!! is anyone allergic to anything??' },
+      { from: 'fuuka', t: 'solar-chan!! is anyone allergic to anything??' },
       { from: 'fuuka', t: 'junpei says pride. i think he means shrimp but i am not sure' }
     ], reply: [
       { t: "he means shrimp", then: [{ from: 'fuuka', t: 'thank you!! no shrimp for junpei' }, { from: 'fuuka', t: 'one shrimp for junpei. as a test' }] },

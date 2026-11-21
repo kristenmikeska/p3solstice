@@ -20,7 +20,7 @@
       { from: 'junpei', t: "asking for a friend (me)" }
     ] },
     { id: 'epi-st-up-fuuka-book', who: 'fuuka', hang: 'epi-st-fuuka-phrase', msgs: [
-      { from: 'fuuka', t: "senpai, are you awake? sorry!! you don't have to be" },
+      { from: 'fuuka', t: "solar-chan, are you awake? sorry!! you don't have to be" },
       { from: 'fuuka', t: "the lounge light is on. it's just me and a book with too many sticky tabs" }
     ] },
     { id: 'epi-st-up-aigis', who: 'aigis', hang: 'epi-st-aigis-watch', msgs: [
@@ -42,7 +42,7 @@
       { from: 'junpei', t: "ok cool me neither" }
     ] },
     { id: 'epi-st-up-fuuka-late', who: 'fuuka', msgs: [
-      { from: 'fuuka', t: "senpai!! sorry, it's late!! are you still awake?" },
+      { from: 'fuuka', t: "solar-chan!! sorry, it's late!! are you still awake?" },
       { from: 'fuuka', t: "it's okay if not!! goodnight!! (if not)" }
     ] },
     // ── the S.E.E.S. chat ──

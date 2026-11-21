@@ -81,7 +81,7 @@
       { n: "There were two chairs at the desk now. There had always been one. The second was a cheap rolling office chair, still with the plastic on its arms, which Mitsuru had had sent over from the guesthouse the morning after he came, without a word, and which nobody had been told about, and which Fuuka had looked at for a long time when she came in and then quietly peeled the plastic off." },
       { n: "Chenle was in it. He was sitting cross-legged on it, which it was not designed for, in the grey hoodie with his hands lost in the front pocket and his glasses pushed up into his hair, staring at the middle monitor. On the middle monitor, on every monitor, there was a map." },
       { n: "Not the Kirijo map. A hand-drawn one, photographed and blown up, done in ballpoint on a sheet of graph paper with the corners curling. Iwatodai, from above. The station, the strip, the river, the hill, the bridge going off the edge of the page toward the island. And all over it, in small block capitals, names." },
-      { s: 'fuuka', f: 'happy', t: "Senpai! You came up. Sorry, it's very cold. Sorry. We've been making a map. Chenle-kun's been making a map. I've been watching." },
+      { s: 'fuuka', f: 'happy', t: "Solar-chan! You came up. Sorry, it's very cold. Sorry. We've been making a map. Chenle-kun's been making a map. I've been watching." },
       { s: 'chenle', f: 'neutral', t: "She's been correcting. She says watching. She's corrected eleven things." },
       { s: 'fuuka', f: 'surprised', t: "Only because you called the konbini by the station *Big Shop*. It isn't big. It's a very small shop." },
       { s: 'chenle', f: 'neutral', t: "It's a callout. It's not supposed to be accurate. It's supposed to be fast. *Big Shop* is one syllable faster than *konbini by the station*. That's a whole second in a teamfight." },
@@ -317,7 +317,7 @@
         ] }
       ] },
       { n: "They sat on the wall, three of them, the dog lying across all their feet, until the cicadas stopped and the bats came out over the planters. Chenle talked about games. Fuuka listened to him talk about games with the expression of someone being read a long letter in a language she'd only just started learning, and asked good questions about it, and every so often, while he was talking, she turned her head a little, toward the town, toward the river, and listened to something else." },
-      { s: 'fuuka', f: 'neutral', t: "...Senpai. Can I say something strange? It's not about tonight." },
+      { s: 'fuuka', f: 'neutral', t: "...Solar-chan. Can I say something strange? It's not about tonight." },
       { s: 'fuuka', f: 'sad', t: "I didn't know it was lonely. Before. Being the only one listening. I thought that's just what it was like. I thought everybody's job felt like that." },
       { s: 'fuuka', f: 'neutral', t: "I didn't know until there were two chairs." },
       { n: "Chenle had gone quiet. He was looking at the bats. He pushed his glasses up, which were on his face this time, and left his hand there, over his eyes, a little too long, as if the light from the town was very bright." },
@@ -362,7 +362,7 @@
       { s: 'chenle', f: 'sad', t: "...Here I'm a dot on a screen everybody's watching. When I say *left* five people go left. I'm the only one who heard the door." },
       { s: 'chenle', f: 'neutral', t: "I don't want to go back to the corner, Sol. That's a bad thing to want. I know it's a bad thing to want, in a town where people's moms— I know. I still want it." },
       { n: "Fuuka moved in her sleep. Her hand came up, slowly, the way a hand comes up in a dream, and went to the headset, and pressed it flatter against her ear, and her face changed: listening, frowning, the small line between the brows. Then she opened her eyes, all at once, wide, and said *sorry* before she knew where she was." },
-      { s: 'fuuka', f: 'surprised', t: "Sorry— sorry. Senpai. You're here. How long have you— I wasn't asleep. I was resting my eyes. I was listening with my eyes closed. Sorry." },
+      { s: 'fuuka', f: 'surprised', t: "Sorry— sorry. Solar-chan. You're here. How long have you— I wasn't asleep. I was resting my eyes. I was listening with my eyes closed. Sorry." },
       { s: 'chenle', f: 'neutral', t: "You were asleep for an hour and ten minutes. I timed it. It's your record." },
       { s: 'fuuka', f: 'sad', t: "...Oh. Was I. Did anything— did you hear anything?" },
       { s: 'chenle', f: 'neutral', t: "Rain. Junpei's music. Koromaru having a dream about running. Nothing." },
@@ -395,7 +395,7 @@
       { s: 'chenle', f: 'neutral', t: "Noona." },
       { s: 'fuuka', f: 'sad', t: "I can't hear the bottom. I can't hear the doors. I can't hear the mothers. If he goes I'll be up here on my own again in the cold with the whole town in my ears and the Well getting deeper every month, further away from me, and nobody to say *confirm*, and I'll call it wrong and somebody will—" },
       { n: "She stopped. She put the tea down. She put her hands together in her lap, left over right." },
-      { s: 'fuuka', f: 'sad', t: "...Senpai. Tell him to stay. Please. He'd listen to you. Everybody listens to you." },
+      { s: 'fuuka', f: 'sad', t: "...Solar-chan. Tell him to stay. Please. He'd listen to you. Everybody listens to you." },
       { n: "It went into Solar like cold water, the shape of it. *She'd listen to you.* She'd heard that sentence before, in a kitchen, in a kinder voice, about someone else, and it had sounded like the most reasonable thing in the world then too." },
       { s: 'chenle', f: 'flustered', t: "Don't— you can't make her— that's not fair on her, that's—" },
       { n: "He stopped. He looked at the map, at the tiny door he'd drawn on the mud, at the bridge torn through in the middle where Fuuka had gone over it too hard. He pushed his glasses up. They were on his face. His hand stayed there." },
@@ -482,7 +482,7 @@
       { s: 'chenle', f: 'neutral', t: "Okay. Stop there. Pause it. Take them off. Not those, the big ones. Noona, you've got two pairs on." },
       { s: 'fuuka', f: 'flustered', t: "Sorry. I didn't want to take mine off. It felt wrong. Like going outside without a coat." },
       { n: "She took the arcade's pair off and held them in her lap and looked round, and saw Solar, and her face lit, and then did the other thing, the small wince, the one that meant she'd been caught enjoying something." },
-      { s: 'fuuka', f: 'happy', t: "Senpai! You came. Sorry. It's very loud. Chenle-kun is teaching me footsteps." },
+      { s: 'fuuka', f: 'happy', t: "Solar-chan! You came. Sorry. It's very loud. Chenle-kun is teaching me footsteps." },
       { s: 'chenle', f: 'neutral', t: "She's top of the board. I want that said too. First time on a cabinet in her life. Four hundred hours I've got on this game. She's been here forty minutes." },
       { choose: [
         { t: "(Look at the high-score board.)", notes: 3, then: [
@@ -499,7 +499,7 @@
         { t: "(Climb into the next cabinet. Challenge her.)", notes: 2, then: [
           { n: "She fed a coin into the cabinet beside Fuuka's and climbed in and pulled the headphones on. It took Fuuka ninety seconds. Solar never saw where it came from; she was walking down a grey street listening to her own footsteps and then the screen went white and the robot said OH NO! with real feeling." },
           { s: 'chenle', f: 'neutral', t: "She heard you stop at the corner. You stopped to look. You can't stop to look. Stopping's the loudest thing you can do." },
-          { s: 'fuuka', f: 'flustered', t: "Sorry! Sorry, senpai. I didn't mean to. I just heard you get scared." }
+          { s: 'fuuka', f: 'flustered', t: "Sorry! Sorry, Solar-chan. I didn't mean to. I just heard you get scared." }
         ] }
       ] },
       { n: "They let the cabinet run its demo and sat on its step, the three of them, Fuuka in the middle with the arcade's headphones in her lap, while the crane machines sang and the rain came and went against the front windows. Somebody at the racing seats was losing very loudly. The fried-octopus smell came in in waves." },

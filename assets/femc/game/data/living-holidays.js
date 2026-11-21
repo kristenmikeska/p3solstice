@@ -158,7 +158,7 @@
 
   add('fuuka', {
     '7/20': { rank: 1, title: 'marine day', place: 'Port Island · Seaside Park', time: 'Daytime', bg: 'port-island-seaside-park', music: 'sun',
-      ask: "senpai, it's marine day. i want to listen to the sea. is that strange? i'd like to listen to it with someone", yes: 'not strange. lets go', ok: 'thank you!! i’ll bring the radio. and lunch. attempt 41', sorry: 'cant today, sorry fuuka', no: 'that’s ok!! i’ll record it for you',
+      ask: "solar-chan, it's marine day. i want to listen to the sea. is that strange? i'd like to listen to it with someone", yes: 'not strange. lets go', ok: 'thank you!! i’ll bring the radio. and lunch. attempt 41', sorry: 'cant today, sorry fuuka', no: 'that’s ok!! i’ll record it for you',
       scene: [
         { n: "Fuuka had brought an old portable radio from the dorm's storeroom and a small recorder of her own and a bento she'd labeled *Attempt 41: Marine Day*, and she set all three out on the sea wall at the edge of the park in a neat row and then just sat with her eyes closed and her hands in her lap, listening." },
         { s: 'fuuka', f: 'neutral', t: "When I hear the tower, it sounds like this. Waves. A long way out. Coming in and going out." },
@@ -172,7 +172,7 @@
           ] },
           { t: "What does the tower sound like on a bad night?", notes: 2, stat: { knowledge: 1 }, then: [
             { s: 'fuuka', f: 'sad', t: "Like the sea, but nobody's ever coming in. Just going out." },
-            { s: 'fuuka', f: 'neutral', t: "And then you call my name, senpai, on the comm, and it comes back in. Every time." }
+            { s: 'fuuka', f: 'neutral', t: "And then you call my name, Solar-chan, on the comm, and it comes back in. Every time." }
           ] }
         ] }
       ] }
@@ -240,7 +240,7 @@
     '10/30': { rank: 3, events: ['a4-names'], title: 'culture festival', place: 'Gekkoukan High · Classroom', time: 'After School', bg: 'gekkoukan-classroom-evening', music: 'joy',
       ask: "sol!! ur school festival is open to the public?? we're coming. hyein's coming. hyein's wearing something", yes: 'come to my class cafe!! ill save u a table', ok: 'OMW!! (hyein says the aprons better be the ones she made)', sorry: 'cant today, im working the cafe. im sorry!!', no: 'ok!! next time!! work hard!!',
       scene: [
-        { n: "The storm had blown the outdoor stalls into the gym and the gym into chaos, and Solar's class café was the only room on the third floor still serving, by candlelight, because the power kept flickering, and Hanni and Hyein came through the door dripping and laughing with an umbrella that had turned itself inside out on the bridge." },
+        { n: "The storm had blown the outdoor stalls into the gym and the gym into chaos, and Solar's class café was the only room on the second floor still serving, by candlelight, because the power kept flickering, and Hanni and Hyein came through the door dripping and laughing with an umbrella that had turned itself inside out on the bridge." },
         { s: 'hyein', f: 'happy', t: "THE APRONS. Look at them. Look at them on actual people. Hanni. I've been published." },
         { s: 'hanni', f: 'happy', t: "Two coffees and whatever's the cutest thing on the menu! And whatever she recommends! We're very important customers!" },
         { n: "Solar served them. She did it properly, in the apron with the ruffle, the tray balanced on one hand the way her hand seemed to know, and they sat at the table by the window with the rain going sideways against it and watched her work like it was a show they'd bought tickets for." },

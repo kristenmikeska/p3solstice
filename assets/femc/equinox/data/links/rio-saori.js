@@ -53,7 +53,7 @@
       { n: "Solar knew them both. She'd known them both last year, separately, a court and a library, two people who as far as she'd ever seen had never said a word to each other in their lives. She stood at the gate in the fence for a second just looking at that. Rio on the court. Saori on the bench. Twelve meters and a fence apart, and clearly, unmistakably, together." },
       { s: 'rio', f: 'neutral', t: "Senpai." },
       { n: "Rio said it without turning round, mid-toss, and then the ball came down and she didn't hit it, she caught it, and stood there with it in her hand, and turned, red to the ears." },
-      { s: 'rio', f: 'flustered', t: "...I know. I know. We're the same year now. I'm a third-year. I keep doing it. I can't stop doing it. It's like a hiccup." },
+      { s: 'rio', f: 'flustered', t: "...I know. I know. We're the same year. We were always the same year. I keep doing it. I can't stop doing it. It's like a hiccup." },
       { s: 'saori', f: 'happy', t: "She's said it nineteen times since Thursday. I've been counting. I'm sorry. Not for counting. For telling you." },
       { choose: [
         { t: "Don't stop. I like it.", notes: 3, then: [

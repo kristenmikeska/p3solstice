@@ -55,6 +55,41 @@
     wg_old_root: guard('castle', 43, 'The Old Root', 'A root that came down through the dark looking for water and found you instead.'),
     wg_scarecrow: guard('seeker', 50, 'The Scarecrow', 'It stands over the rows with its arms out. Nothing lands in this field, and nothing leaves it.')
   });
+  /* Act V's operations (story-act5.js): 1/20 The Kept, 2/18 The Rotten Rope, 3/5 The Golden Rope. Bosses cloned from existing
+     Shadows the guardians' way (existing art; no battle.js SCRIPTS needed: battle.js plays any op D.ops knows). The finale's
+     tiger uses climb.js's Horangi art ('climb-horangi') and engine.js's `zenith` gimmick (its `phases` call the next Hill, change
+     affinities and skills), tuned to the story's levels instead of the New Game+ climb's. */
+  const hillOf = (base, lvl, name, aff, skills) => Object.assign(S(lvl, { hp: 1.7, st: 1.08, ma: 1.1, en: 1.1 }), {
+    name, arcana: E[base].arcana, aff, skills, ai: 'exploit', img: E[base].img, svg: E[base].svg, idle: E[base].idle, h: Math.round((E[base].h || 220) * 1.1),
+    exp: Math.round(P.expFor(lvl) * 2), yen: P.yenFor(lvl) * 3, cls: 'guardian', ailImmune: ['charm', 'fear'], alloutResist: 0.3,
+    note: 'A hill on the road home. On every hill, in the story, the tiger asked for something.' });
+  Object.assign(E, {
+    eqb_sower: guard('seeker', 49, 'The Sower', 'A scarecrow of grain sacks and a garden coat, walking the rows with its arms out. Every handful it sows, the roots go deeper.'),
+    // The Hanged Man's look, not its gimmick: plain skills and AI (no effigies to call).
+    eqb_rope: Object.assign(guard('hanged', 53, 'The Rotten Rope', 'A rope plaited out of the field, grey and wet and as thick as a man. It hangs off the golden one with all its weight.'),
+      { skills: ['e_megidola', 'e_mazionga', 'e_mabufula', 'e_evil_smile', 'e_matarunda'], ai: 'exploit' }),
+    eqb_hill_r: hillOf('flash_shadow', 54, 'The First Hill', { dark: 'weak', elec: 'resist', light: 'null' }, ['e_ziodyne', 'e_mazionga', 'e_evil_smile', 'e_matarunda']),
+    eqb_hill_s: hillOf('tide_shadow', 54, 'The Second Hill', { elec: 'weak', ice: 'drain', light: 'null', dark: 'null' }, ['e_bufudyne', 'e_mabufula', 'e_marakunda', 'e_mediarama']),
+    eqb_hill_h: hillOf('ballot_box', 54, 'The Third Hill', { fire: 'weak', strike: 'resist', dark: 'null', light: 'null' }, ['e_maragion', 'e_mazionga', 'e_ominous', 'e_masukunda'])
+  });
+  (() => {
+    const b = E.beast, lvl = 58;
+    E.eqb_tiger = Object.assign(S(lvl, { hp: 6.5, st: 1.18, ma: 1.12, en: 1.25, ag: 1.1, lu: 1.2 }), {
+      name: 'Horangi', arcana: 'Sun', aff: { ice: 'weak', fire: 'resist', strike: 'resist', light: 'null', dark: 'null' },
+      skills: ['e_herculean', 'e_kill_rush', 'e_megidola', 'e_evil_smile', 'e_tarukaja'], ai: 'exploit', acts: 2, gimmick: 'zenith',
+      phases: [
+        { at: 0.66, summon: ['eqb_hill_s'], aff: { fire: 'weak', ice: 'resist', strike: 'resist', light: 'null', dark: 'null' },
+          skills: ['e_herculean', 'e_megidola', 'e_mabufula', 'e_marakunda', 'e_tarukaja'],
+          line: 'Horangi speaks in three mothers\u2019 voices at once. \u201cOpen the door, child. It\u2019s only me.\u201d' },
+        { at: 0.33, summon: ['eqb_hill_h'], aff: { fire: 'resist', ice: 'resist', strike: 'resist', light: 'null', dark: 'null' },
+          skills: ['e_herculean', 'e_kill_rush', 'e_megidola', 'e_evil_smile', 'e_matarunda'],
+          line: 'Horangi looks up at the golden rope. It wants to climb. It has no weakness left to hide.' }
+      ],
+      img: 'climb-horangi', svg: b && b.svg, idle: 'breathe', h: 380, cls: 'superboss', boss: true,
+      exp: Math.round(P.expFor(lvl) * 10), yen: P.yenFor(lvl) * 12, drop: 'guardian_crest', dropChance: 1,
+      ailImmune: ['charm', 'fear', 'bind', 'freeze', 'shock', 'poison', 'distress'], alloutResist: 0.5,
+      note: 'The tiger from the tale. It asked for one rice cake on every hill, and then for everything. It has found the right rope.' });
+  })();
 
   /* ── The blocks (deepest floor = the block's cap; the calendar opens them by date) ── */
   // Main floors every `step` floors from `a` to `b`; a landing (a short floor) halfway along every gap of 3 or more.
@@ -133,7 +168,9 @@
     op('eqx-1023', 'The Fathers\u2019 Hill', 'Full Moon · October', 'The Well', 6, ['strength@37', 'effigy@34', 'effigy@34', 'effigy@34'], 37),
     op('eqx-1122', 'The Tree by the Well', 'Full Moon · November', 'The Well', 7, ['hanged@42'], 42),
     op('eqx-1221', 'Red Moon', 'Full Moon · December', 'The Well', 8, ['sx_black_sun@47', 'tower@44', 'tower@44'], 47),
-    op('eqx-0218', 'Full Moon · February', 'Full Moon · February', 'The Well', 8, ['seeker@52', 'wn_harvester@50'], 52));
+    op('eqx-0120', 'The Kept', 'Full Moon · January', 'The Well', 8, ['eqb_sower@49', 'wn_harvester@46', 'wn_harvester@46'], 49),
+    op('eqx-0218', 'The Rotten Rope', 'Full Moon · February', 'The Well', 8, ['eqb_rope@53', 'wn_harvester@50', 'wn_harvester@50'], 53),
+    op('eqx-0305', 'The Golden Rope', 'The Last Night', 'The Well', 8, ['eqb_tiger@58', 'eqb_hill_r@54'], 58));
 
   /* ── Fuuka, from the top of the rope ── */
   Object.assign(D.nav, {

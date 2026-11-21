@@ -30,7 +30,7 @@
 (window.FEMC_GAME_EVENTS ||= []).push(
   { id: 'a6-route-form', date: '12/22', slot: 'evening', flag: 'year-goes-on', title: 'what shines', place: 'Iwatodai Dorm · Rooftop', time: 'Night', scene: [
     { music: 'night' },
-    { n: "The closing ceremony was at ten in the morning and nobody heard a word of it. The whole third year sat in the gym in their coats with the heaters ticking, thinking about winter break, and Solar sat among them with her hands in her lap and felt it the whole time, under her ribs, where the charms lived. Something that had been ringing all year had stopped. Something else had started." },
+    { n: "The closing ceremony was at ten in the morning and nobody heard a word of it. The whole school sat in the gym in their coats with the heaters ticking, thinking about winter break, and Solar sat among them with her hands in her lap and felt it the whole time, under her ribs, where the charms lived. Something that had been ringing all year had stopped. Something else had started." },
     { n: "She went up to the roof after dinner, alone, and stood in the cold with the Evoker in her hand, and for the first time since April she didn't want to fight anything. She just wanted to see." },
     { n: "She raised it. The barrel against her temple, cold. Her arm steady. Her own choice, all the way down." },
     { music: 'awakening' },

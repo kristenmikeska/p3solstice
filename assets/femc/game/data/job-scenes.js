@@ -170,7 +170,7 @@ window.FEMC_GAME_JOB_SCENES = {
           ] },
           { t: "(Sit down and do number six yourself, badly, out loud.)", then: [
             { n: "She got as far as dividing the wrong side by two before he snatched the pencil out of her hand with a noise of physical pain and did it properly, explaining every step in a voice dripping with contempt, which was, she noted, technically him doing his homework." },
-            { s: 'kenta', t: "How are you a third-year." },
+            { s: 'kenta', t: "How are you in high school." },
             { stat: { charm: 1 } }
           ] }
         ] },

@@ -608,7 +608,7 @@ window.FEMC_GAME_DAILY_LIFE = [
   { id: 'fuuka-laptop-roof', after: '6/15', until: '7/12', slot: 'lunch', schoolOnly: true, events: ['a3-radios'],
     place: 'Gekkoukan High · Rooftop', time: 'Lunch', bg: 'rooftop-day', scene: [
       { n: "Fuuka ate lunch on the roof now, in the corner by the water tank where the wifi from the computer room just barely reached, with her bento untouched beside her and her laptop open on her knees and her face lit blue by a screen full of numbers." },
-      { s: 'fuuka', f: 'surprised', t: "Oh! Senpai. Sorry. I'm not being antisocial. I'm graphing." },
+      { s: 'fuuka', f: 'surprised', t: "Oh! Solar-chan. Sorry. I'm not being antisocial. I'm graphing." },
       { s: 'fuuka', f: 'neutral', t: "Every reading Lucia took in the tower this month. If I can see the shape of it, maybe I can see it coming. Like weather." },
       { choose: [
         { t: "Show me how it works.", stat: { knowledge: 1 }, then: [
@@ -640,12 +640,12 @@ window.FEMC_GAME_DAILY_LIFE = [
 
   { id: 'junpei-asleep-2f', after: '6/22', until: '7/12', slot: 'afternoon', schoolOnly: true, events: ['a1-junpei-joins'],
     place: 'Gekkoukan High · 2F Hallway', time: 'Afternoon', bg: 'school-hallwaysecondfloor', cast: { toriumi: 'Ms. Toriumi' }, scene: [
-      { n: "Solar's class went down to the second floor for chemistry on Thursdays, past the second-years' rooms, and on Thursdays, through the little window in the door of 2-F, Junpei was always asleep." },
+      { n: "On Thursdays Solar ran the class register down to the staff room for Ms. Toriumi after lunch, and on the way back, through the little window in the door of 2-F, Junpei was always asleep." },
       { n: "Not secretly. Not head-propped-on-a-hand asleep. Fully, gloriously asleep, face down on his textbook with his cap over the back of his head like a lid, while Ms. Toriumi went on talking at the board in a voice that had long ago stopped expecting anything from anyone." },
       { n: "Today, as Solar passed, Ms. Toriumi walked down the aisle without stopping her sentence and set a dictionary on his desk, beside his ear, from about a foot up." },
       { choose: [
         { t: "(Knock on the glass. Wave.)", stat: { charm: 1 }, then: [
-          { n: "Junpei shot upright, saw her through the window, and saluted, cap askew, with a crease across his cheek from the page. Half of 2-F turned to look. Ms. Toriumi looked too, at Solar, the long flat look of a teacher who had a third-year's name on a list somewhere and would find it." },
+          { n: "Junpei shot upright, saw her through the window, and saluted, cap askew, with a crease across his cheek from the page. Half of 2-F turned to look. Ms. Toriumi looked too, at Solar, the long flat look of a teacher who already knew which of her students to blame." },
           { n: "At dinner Junpei told everybody she'd saved his life. Yukari said she'd ruined his reputation. Solar said those were the same thing, and Junpei pointed at her with his chopsticks and said *exactly*." }
         ] },
         { t: "(Keep walking. Pretend you didn't see.)", then: [
@@ -858,7 +858,7 @@ window.FEMC_GAME_DAILY_LIFE = [
       { choose: [
         { t: "She means we're friends.", stat: { charm: 1 }, then: [
           { s: 'aigis', f: 'happy', t: "Yes. Friends. That is the correct word. I am still calibrating." },
-          { n: "The crowd decided this was adorable, which it was, and dispersed with the satisfied murmur of people who had a new thing to repeat, and by the afternoon the whole third year knew that the transfer student was calibrating, and said it about everything." }
+          { n: "The crowd decided this was adorable, which it was, and dispersed with the satisfied murmur of people who had a new thing to repeat, and by the afternoon the whole second year knew that the transfer student was calibrating, and said it about everything." }
         ] },
         { t: "(Sit down next to her and eat your lunch.)", stat: { kindness: 1 }, then: [
           { n: "She sat down with her lunch on Aigis's desk. Aigis moved her own empty hands off it to make room, precisely, and the crowd, seeing that the attraction now had a keeper, drifted away a few at a time, and by the bell it was just the two of them, and Aigis said, quietly, that that had been a great deal of attention, and thank you." }
@@ -1140,16 +1140,16 @@ window.FEMC_GAME_DAILY_LIFE = [
 
   { id: 'post-finals-roof', after: '12/17', until: '12/20', slot: 'lunch', schoolOnly: true, events: ['a5-crossroad-3'],
     place: 'Gekkoukan High · Rooftop', time: 'Lunch', bg: 'rooftop-day', scene: [
-      { n: "The last exam let out at noon, and the third years came up onto the roof in their coats like people let out of a building after a fire drill, blinking. The sky was white and very high. Somebody had brought a ball. Nobody was playing with it." },
+      { n: "The last exam let out at noon, and half the school came up onto the roof in their coats like people let out of a building after a fire drill, blinking. The sky was white and very high. Somebody had brought a ball. Nobody was playing with it." },
       { n: "Akihiko was at the fence with a shake. Yukari was on the bench with her scarf over her mouth. Aigis was standing, as always, but she was standing next to the bench now, which was progress." },
-      { s: 'akihiko', f: 'neutral', t: "That's the last exam we'll ever take here. Third years. Did you think about that?" },
+      { s: 'akihiko', f: 'neutral', t: "That's the last exam I'll ever take here. Third year, done. Did you think about that?" },
       { choose: [
         { t: "I didn't. I'm thinking about it now.", then: [
           { s: 'akihiko', f: 'sad', t: "Yeah. Me too. Just now." },
           { n: "They stood at the fence and looked at the school laid out below them, the field and the gate and the long roof of the gym, as if they were memorizing it, which they were, and neither of them said that either." }
         ] },
         { t: "(Throw the ball at him.)", stat: { courage: 1 }, then: [
-          { n: "She threw the ball. He caught it one-handed without spilling the shake and threw it back, harder, and then Yukari was up, and Aigis, and some second-years from the stairs, and for twenty minutes the third years of Gekkoukan played a game with no rules in their winter coats on the roof, shouting, like children, like people who knew exactly what they were doing." }
+          { n: "She threw the ball. He caught it one-handed without spilling the shake and threw it back, harder, and then Yukari was up, and Aigis, and some first-years from the stairs, and for twenty minutes the upper years of Gekkoukan played a game with no rules in their winter coats on the roof, shouting, like children, like people who knew exactly what they were doing." }
         ] }
       ] }
     ] },
@@ -1188,7 +1188,7 @@ window.FEMC_GAME_DAILY_LIFE = [
 
   { id: 'after-graduation-talk', after: '1/12', until: '3/2', slot: 'lunch', schoolOnly: true, flags: ['year-goes-on'],
     place: 'Gekkoukan High · Classroom', time: 'Lunch', bg: 'gekkoukan-classroom-day', cast: { classmate: 'A Classmate' }, scene: [
-      { n: "Everybody in the third year had started talking about after. Universities, and entrance exams, and somebody's cousin's company, and a boy at the back who was going to be a chef in Osaka and said it like a dare. It came around the lunch table like a bowl being passed, and it got to Solar." },
+      { n: "Everybody in 2-F had started talking about after. The course forms for third year, and universities, and cram schools, and somebody's cousin's company, and a boy at the back who was going to be a chef in Osaka and said it like a dare. It came around the lunch table like a bowl being passed, and it got to Solar." },
       { s: 'classmate', t: "What about you? Where are you going after graduation?" },
       { choose: [
         { t: "I haven't decided yet.", then: [
@@ -1323,7 +1323,7 @@ window.FEMC_GAME_DAILY_LIFE = [
 
   { id: 'gate-after-school', after: '9/29', until: '10/28', slot: 'after', schoolOnly: true, events: ['a4-ice-cream'],
     place: 'Gekkoukan High · Front Gate', time: 'After School', bg: 'gekkoukanhigh', scene: [
-      { n: "There was a committee at the school gate after the last bell. Hanni and Hyein on one side of it, Jihoon on the other, arguing about her, in front of her, while the whole third year filed past and looked." },
+      { n: "There was a committee at the school gate after the last bell. Hanni and Hyein on one side of it, Jihoon on the other, arguing about her, in front of her, while the whole second year filed past and looked." },
       { s: 'hyein', f: 'serious', t: "She's coming shopping. She needs a coat. It's going to be cold and she has a blazer and a dream." },
       { s: 'jihoon', f: 'neutral', t: "She's coming to the arcade. The crane game has disrespected me for the last time. I need a witness." },
       { s: 'hanni', f: 'happy', t: "Or! Or she could choose! Because she's a person! Sol, what do you want to do?" },
