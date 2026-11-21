@@ -565,6 +565,7 @@
     { s: 'jungwon', f: 'neutral', t: "It's the same coat." },
     { s: 'haechan', f: 'neutral', t: "It looked better in February." },
     // CG: eqx-back-door — the dorm kitchen's back door at dawn: Haechan (sleeves pushed up, wet hands) inside and Yang Jungwon (long navy coat buttoned to the throat, watch on) on the step outside, each holding one handle of a big steel stockpot across the threshold; Solar at the counter behind Haechan with a glass of water, watching.
+    { cg: 'eqx-back-door' },
     { n: "Neither of them let go. It was the first time since the well, Solar thought, that she'd seen the two of them in a room without a crowd in it, without seventeen other people and every eye on her. It had been a month for this town. It had been a whole other ending for each of them, and a door, and a rope. They were looking at each other now properly, over a pot, in the gray light, like two men checking a bridge they'd both crossed once in a storm and weren't sure was still up." },
     { n: "Then Jungwon said something in Korean, low, the way he only spoke when there was nobody in earshot who hadn't been where he'd been. And Haechan answered him in it, and they were somewhere else." },
     { s: 'jungwon', f: 'neutral', t: "This is the third town I've been in with you." },
@@ -572,6 +573,7 @@
     { s: 'jungwon', f: 'neutral', t: "Incheon was fine." },
     { s: 'haechan', f: 'serious', t: "Incheon was *not* fine." },
     { n: "Jungwon's mouth moved. Not a smile. The place a smile would have been, if he'd allowed it." },
+    { cg: null },
     { ifFlag: 'eqx-from-strangers-jungwon', then: [
       { n: "Haechan's eyes had gone to Jungwon's wrist. To the watch on it. He listened, the way you listen to somebody's heart through a door, and it was ticking." },
       { s: 'haechan', f: 'neutral', t: "...It's going. Your watch." },
@@ -635,12 +637,14 @@
       { t: "(Hagakure. Junpei finally got Jaehyun to the ramen place.)", then: [
         { place: 'Iwatodai Strip · Hagakure', time: 'After School', bg: 'hagakure-ramen', soft: true },
         // CG: eqx-protein-guys — the counter of a small steamy ramen shop: Jaehyun in a very good shirt with sleeves pushed up behind three empty bowls, Junpei beside him in his cap pointing at the bowls in disbelief, Akihiko on Jaehyun's other side pressing two fingers into Jaehyun's right shoulder like a trainer, Solar on the end stool laughing.
+        { cg: 'eqx-protein-guys' },
         { n: "The three of them were in a row at the counter, Jaehyun in the middle in a shirt too good for the place, Junpei on his left with his cap on backwards in honor of the occasion, Akihiko on his right, and in front of Jaehyun there were already two empty bowls, stacked." },
         { s: 'junpei', f: 'surprised', t: "Sol. Sol, look. He's doing it again. Three. He's on his *third*. Where does it GO? I've been asking for six months. Nobody knows where it goes." },
         { s: 'jaehyun', f: 'neutral', t: "I have a nutritionist at home. She isn't here. I'm making the most of it." },
         { s: 'junpei', f: 'happy', t: "Protein Guys. Reunion tour. I said it last year and I'm saying it again, you two should have a club." },
         { s: 'akihiko', f: 'neutral', t: "We'd need a third member." },
         { s: 'junpei', f: 'happy', t: "I'll be the third member. I'll be the guy who holds the towel." },
+        { cg: null },
         { n: "Akihiko had his eyes on Jaehyun's right shoulder. He'd had them there since Solar sat down. Jaehyun was eating with his left hand, a little stiffly, the way you do when the right one has been told to rest and hasn't agreed." },
         { s: 'akihiko', f: 'serious', t: "Your shoulder's still bad." },
         { s: 'jaehyun', f: 'neutral', t: "It's jammed. Not broken. I fell on it. On some steps." },

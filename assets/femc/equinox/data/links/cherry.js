@@ -1099,10 +1099,12 @@
       { ifFlag: 'eqx-reached-cherry', then: [
         { n: "Her wrists, where her sleeves rode up, were bandaged. Thin white strips. Under them, Solar knew, the marks went round like bracelets, the shape of the roots that had held her in the row. She didn't hide them. She'd stopped hiding her hands in January." }
       ] },
+      { cg: 'eqx-off-the-door' },
       { s: 'cherry', f: 'neutral', t: "...One melon bread. Please." },
       { n: "Solar gave her one. In a paper bag. The best of the cracked ones, the least cracked, and Cherry paid for it, exactly, in coins, counting them out onto the counter one by one, and took the bag, and held it in both hands." },
       { s: 'cherry', f: 'sad', t: "Nobody's ever served me in here. Two years. In both places. I've never once been on this side." },
       { s: 'cherry', f: 'neutral', t: "...The crust's cracked. You overproofed. It's fine. It's good. It's nearly." },
+      { cg: null },
       // CG: eqx-off-the-door — morning light in a tiny station bakery, Cherry in a coat and knitted hat with a pillow crease on her cheek standing on the customer side of the glass counter holding a paper bag in both hands, Solar behind the counter in an oversized tea-colored apron tied twice round, Junkyu wiping the glass beside her, trays of cracked brown melon breads in the cases.
       { ifFlag: 'eqx-reached-cherry', then: [
         { n: "She sat on the crate in the doorway to the back, the customer's crate now, with the bag on her knee, and didn't open it. She looked at the plaza through the glass." },

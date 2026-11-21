@@ -1163,12 +1163,14 @@
       { n: "Her wrist was covered. Not the small notes Solar had seen there all year, a line at a time, *it's just closed*, *21st. Party. Cake.* The whole inside of her forearm, from the heel of her hand to past the elbow, as far as the sleeve would go back, was written over in blue ink. Small. Close. Line under line, in her neat slanted hand, some of it faded nearly to nothing and some of it fresh, written over itself in places where she'd run out of arm." },
       { n: "And at the end of every line, the same two words. *Tell Theo.*" },
       // CG: eqx-tell-theo — a woman's bare forearm held out over a gray winter sea, from wrist to elbow written over in small blue ink lines, every line ending in the same two words; a blue coat sleeve pushed back, the other gloved hand on a pier rail.
+      { cg: 'eqx-tell-theo' },
       { s: 'elizabeth', f: 'neutral', t: "I started in May. He asked me to. He said, sister, if you are going to go outside without me, at least bring me back the descriptions. So I did. Every time I came out. I wrote them down so I wouldn't lose them on the way home, and I told him, every evening, at the table, and he'd ask twenty questions about each one, and I'd wash them off in the morning and start again." },
       { s: 'elizabeth', f: 'neutral', t: "I haven't washed since the twenty-first. I've kept writing. I can't seem to stop. Everything I see, I write down for him, and then there's nobody at the table, and I can't wash it off, because then it'll be as if I never saw it." },
       { s: 'elizabeth', f: 'sad', t: "Read some. Please. I'd like to hear them in somebody else's voice. I've only ever heard them in mine." },
       { n: "Solar took her wrist. It was cold, and very thin, and the ink was raised a little on the skin where it had been gone over and over. She read from the heel of the hand up." },
       { n: "*Cake: white, strawberries, Cherry's, very good. Tell Theo.* *Snow on the shrine steps. It squeaks. Nobody told me snow squeaks. Tell Theo.* *Funeral: the incense goes up in a straight line when nobody breathes. Tell Theo.* *Junpei does not make jokes now. I did not know how much noise he was until he stopped. Tell Theo.* *The music is back in the Room. I don't know who put it back. Tell Theo.*" },
       { n: "Her own voice went, somewhere around the music. Elizabeth didn't look at her. She was looking at the sea." },
+      { cg: null },
       { ifFlag: 'eqx-eliz-promised', then: [
         { n: "Near the elbow, small, newer: *Solar has been down to look. She walked every row. She says he is not there. Tell Theo she looked.*" },
         { s: 'elizabeth', f: 'neutral', t: "You looked. I knew you would. I knew you'd find nothing. I wanted somebody to have walked it who wasn't me, and you did, and I've written it down so I'll remember that you did. That's all." }
@@ -1245,7 +1247,7 @@
       { n: "The card was blue, and folded once, and the copperplate was neat again. Quick. Every stroke where it should be, and a little flourish on the *E* that she hadn't done since the autumn." },
       { n: "*The shrine. Two o'clock. I have a request, and it isn't mine. — E.*" },
       { n: "And under it, smaller: *I have been outside four times this week. Theodore would have said that is a great deal of outside. I've decided he would have been proud and a little jealous.*" },
-      { place: 'Naganaki Shrine', time: 'Daytime', bg: 'naganaki-shrine-winter', soft: true },
+      { place: 'Naganaki Shrine', time: 'Daytime', bg: 'eqx-shrine-plum', soft: true },
       // BG: eqx-shrine-plum — Naganaki Shrine's grounds on a still, pale late-February afternoon, old plum trees in early bloom beside the worship hall, small five-petalled flowers thick on bare dark branches, a few petals on the gravel, the red torii behind.
       { n: "The cold had broken in the night. Not gone; broken, the way ice on a puddle breaks and you can see the water under it. The sky was the pale washed blue of very old china, and the air at the top of the hundred and twelve steps smelled of wet stone and woodsmoke and something else, faint and sweet, that Solar couldn't place until she came round the side of the worship hall and saw them." },
       { n: "The plums were out. The old trees by the hall that had been black sticks all winter, gnarled and bent, propped up on wooden crutches like old men; every bare branch was crusted thick with small flowers, five petals each, close to the wood, so many and so pale that from the gate the trees looked like they'd been out in the snow and come back in with it still on them." },
@@ -1280,11 +1282,13 @@
       { s: 'elizabeth', f: 'surprised', t: "...Oh." },
       { s: 'elizabeth', f: 'surprised', t: "Oh, it isn't. It isn't white at all." },
       // CG: eqx-not-white — a woman in a blue coat and small blue cap standing close beneath an old gnarled plum tree in early bloom, her face turned up into the flowers, lips parted; beside her a girl in a school coat holding a large old book against her chest, both lit by pale late-winter sun.
+      { cg: 'eqx-not-white' },
       { s: 'elizabeth', f: 'surprised', t: "It's green. At the middle. Look, look there, where the little threads come out, it's green, it's the green of a pear. And the edges aren't white, they're— they've got pink in them, only at the very edge, as if somebody's breathed on them. And the backs are a different colour from the fronts. The backs are nearly blue. Nobody tells you the backs are blue." },
       { s: 'elizabeth', f: 'happy', t: "And there's a smell. He didn't say anything about a smell. He didn't know. It smells like— it smells like the inside of a sugar bowl. In the cold. It smells like somebody put the lid back on a sugar bowl a moment ago." },
       { n: "She turned to Solar with her whole face open. Delighted. Exactly, completely delighted, the old way, the way she'd been delighted by the size of the sea and the squeak of the snow and a jellyfish and a bus; as if she'd forgotten for one second what had happened and then remembered, and been delighted anyway, through it, on purpose." },
       { s: 'elizabeth', f: 'happy', t: "He was right. Of course he was right. He was always right about things he'd never seen, it was unbearable. *You'll say white.* I would have. I nearly did." },
       { n: "Then the delight went out of her face, slowly, the way the light goes out of the sea when a cloud comes over; not all of it. Most. And she stood holding nothing, with her hands in her pockets, under the tree." },
+      { cg: null },
       { s: 'elizabeth', f: 'sad', t: "...And now I have to go back and tell him. And there's nobody to tell." },
       { choose: [
         { t: "Tell him here. Out loud. He asked you to come back and tell him. You're back.", notes: 3, then: [

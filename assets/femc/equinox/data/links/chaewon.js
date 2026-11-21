@@ -851,7 +851,7 @@
       { s: 'chaewon', f: 'serious', t: "I'm coming. Not because you asked. You didn't. I noticed you didn't." },
       { s: 'chaewon', f: 'serious', t: "I'm coming because if something down there is counting me, I want to see if it's right." },
 
-      { place: 'The Well · The Road Home', time: 'The Red Hour', bg: 'eq-well-6', music: 'eerie' },
+      { place: 'The Well · The Road Home', time: 'The Red Hour', bg: 'eqx-well-rest-stop', music: 'eerie' },
       // BG: eqx-well-rest-stop — a floor of the Well made into a motorway rest stop at night under a red sky: an empty car park, a lit row of vending machines humming, a wooden bench, a long-distance coach parked with its door open and its engine running, exhaust drifting red.
       { ifAfter: '12/22', then: [
         { n: "Mitsuru had said nobody went back to the boarding house, and nobody did. This was the other way down, the one that still went somewhere: the rope in the courtyard, the Well, the Road Home, and whatever had stood behind the landlady all year, still standing in it." }
@@ -919,6 +919,7 @@
       { n: "She pressed the counter. Once. Down. Thirty-eight." },
       { n: "And the coach's lights went out, all along its side, one window after another, front to back, like a row of people closing their eyes, and the engine kept running in the dark, and the door stayed open, and the woman on the step went back to the top of the page and began to read the list again in her warm patient voice to nobody, as if nothing at all had happened, as if she'd do it every night until there was somebody there to hear it." },
       { s: 'haechan', f: 'serious', t: "...Okay. We're going. Right now. I'm not being dramatic. Sol. Now." },
+      { cg: 'eqx-everybody-here' },
       { n: "They walked back across the car park. They didn't run. Yunjin said you don't run, you walk, and nobody argued. Chaewon walked in the middle of them, between Solar and Yunjin, with Haechan behind, and she didn't look back once, and her lips moved the whole way to the slip road, and Solar knew without asking what she was doing. Four. Four. Four. Four." },
       // CG: eqx-everybody-here — a long-distance coach at night in an empty motorway rest stop under a red sky, all its windows dark, its door open, a figure in a gray hooded raincoat on the step reading a clipboard with her back turned; in the foreground, walking away across the wet tarmac, Chaewon between Solar and Yunjin, Haechan a step behind, nobody looking back.
 
@@ -1140,7 +1141,7 @@
       ] },
 
       { ifCount: { of: ['dead.sakura', 'dead.kazuha', 'dead.eunchae'], min: 1 }, then: [
-        { place: 'Iwatodai · Temple Cemetery', time: 'Night', bg: 'eqx-temple-cemetery-obon', music: 'tender' },
+        { place: 'Iwatodai · Temple Cemetery', time: 'Night', bg: 'eqx-temple-cemetery-winter', music: 'tender' },
         // BG: eqx-temple-cemetery-winter — the small temple cemetery behind Iwatodai on a January night, frost on the gravel paths, new pale stones in a short row over bare ground, no lanterns, one bare tree, a streetlamp beyond the wall.
         { n: "She wanted to go to the cemetery. She didn't say so. She just walked there, after her shift, off the island, over the bridge, through the back of Iwatodai, and Solar walked with her, in twos, the way you did after dark, the way they'd always done." },
         { n: "The new stones were at the end of a row behind the temple, pale, the cuts in them still sharp, standing on ground that had nothing under it. The field had kept what it had been given. The stones were in a row because Yunjin had insisted. There was a gap at the end, kept open, grass not allowed to grow." },
@@ -1246,6 +1247,7 @@
       { s: 'chaewon', f: 'neutral', t: "Zero." },
       { s: 'chaewon', f: 'happy', t: "True. It's true. Everybody's out. Me too." },
       // CG: eqx-count-out — Chaewon alone just outside the brass-posted entrance of a nightclub inside a shopping mall at two in the morning, the club's work lights up on an empty sticky floor behind her, holding up a chrome hand counter that reads 0000 toward the empty room, smiling; Solar a little apart on the mall tiles, watching.
+      { cg: 'eqx-count-out' },
       { n: "The doorman, who had been standing by the shutter pole with his stool under his arm waiting to pull it down, looked at the window of her counter over her shoulder, and then at her, and said a whole sentence in Japanese that Solar caught only the end of, *good work, kid*, and pulled the shutter down on the empty room, slow, all the way to the floor, and locked it." },
       { n: "He held out his hand for the counter. She looked at it. Then she gave it to him." },
       { n: "He put it back in her palm and closed her fingers on it with his big hand, the way you'd close a child's hand over a coin for the bus, and went off down the dead escalator without a word, his tinsel from December still, absurdly, wound once round the handle of his stool." },
@@ -1304,10 +1306,12 @@
         { ifCount: { of: ['eqx-lsf-max-chaewon', 'eqx-lsf-max-sakura', 'eqx-lsf-max-kazuha', 'eqx-lsf-max-eunchae', 'dead.chaewon', 'dead.sakura', 'dead.kazuha', 'dead.eunchae'], min: 4 }, then: [
           { place: 'Kirijo Guesthouse · The Girls\' Room', time: 'Late Night', bg: 'eqx-guesthouse-room-winter', music: 'tender' },
           // CG: eqx-on-purpose — the girls' room at the Kirijo guesthouse at three in the morning, futons pushed edge to edge, a heater glowing; Chaewon kneeling at the head of them with a small notebook open and a chrome hand counter, Yunjin, Sakura, Kazuha and Eunchae sitting up in blankets round her, all five holding up a hand; Solar in the doorway. (If a girl is dead, her futon is there and made up, and empty.)
+          { cg: 'eqx-on-purpose' },
           { n: "She didn't go to bed. She went to the girls' room at the guesthouse at three in the morning with Solar behind her and turned the light on." },
           { n: "Nobody complained. That was how Solar knew they'd been waiting. They were all awake, sitting up in the dark, in blankets, the futons edge to edge the way they'd been since the summer, and Yunjin, who'd come down from the dorm, was sitting across the door with her back against it as she always did, and moved her legs to let them in." },
           { s: 'chaewon', f: 'neutral', t: "Roll call." },
           { n: "She knelt at the head of the futons with the doorman's counter. Reset it. And this time, first, before anyone, she pressed it for herself, looking at nobody, eyes on her own knees." },
+          { cg: null },
           { s: 'chaewon', f: 'neutral', t: "Chaewon. Here." },
           { ifFlag: 'dead.sakura', then: [
             { n: "Sakura's futon was made up. The sheet tucked in hard at the corners, the way Sakura had tucked it, the pillow with a dent in it nobody had smoothed. Chaewon looked at it. Her thumb pressed. *Click.*" },

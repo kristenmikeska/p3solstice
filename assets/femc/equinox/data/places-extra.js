@@ -30,4 +30,11 @@
     'eqx-ribbon-glove': '40% 55%', 'eqx-well-waking': '56% 30%', 'eqx-holders-wake': '48% 35%', 'eqx-minji-frame': '45% 50%',
     'eqx-there-you-are': '50% 35%'
   });
+  // Weather on Kat's Nov 21 backgrounds (weather.js placeKind): the cemetery, shrine and station steps are outdoors; Hagakure
+  // and the graduation gym have no windows; the Well's floors are another world (no town weather).
+  const W = P.weatherFx || (P.weatherFx = {});
+  const add = (k, ...v) => { W[k] = [...(W[k] || []), ...v.filter(x => !(W[k] || []).includes(x))]; };
+  add('outdoor', 'eqx-temple-cemetery-', 'eqx-shrine-plum', 'eqx-station-steps-night');
+  add('sealed', 'eqx-hagakure-ramen', 'eqx-gym-graduation');
+  add('none', 'eqx-well-');
 })();

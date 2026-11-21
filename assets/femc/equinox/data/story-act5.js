@@ -61,7 +61,7 @@
     { n: "Eight of them went, at one in the afternoon, under a white sky with no sun in it. Mitsuru with a clipboard she didn't write on. Akihiko. Aigis. Haechan. Junpei, because he'd said he was coming in a voice nobody argued with. Yukari, with her bow case over her shoulder, which was absurd in daylight and which nobody mentioned. Taejoon, who hadn't asked anyone. And Solar." },
     { n: "Koromaru came as far as the corner. He sat down there, on the pavement, in front of Ken, and wouldn't move another step, and Ken stayed with him, and didn't look like he minded." },
     { n: "The gate was open. Its latch was on the street side, the way it had always been. Somebody had left it off the catch, the way you leave a gate when you've gone out to fetch something and mean to be right back." },
-    { place: 'The Oka Boarding House · Front Hall', time: 'Daytime', bg: 'eqx-oka-front-hall-night', music: 'eerie', soft: true },
+    { place: 'The Oka Boarding House · Front Hall', time: 'Daytime', bg: 'eqx-oka-front-hall-day', music: 'eerie', soft: true },
     // BG: eqx-oka-front-hall-day — the boarding house's front hall by flat winter daylight: the genkan step, the row of slippers, the shoe shelf empty, the passage running back into the dark of the house.
     { n: "The house was cold. Not winter-cold. Cold the way a house is cold when nobody has lived in it for a long time; dust on the shoe shelf, a stale smell of tatami and closed windows. The slippers were in their row on the step, forty pairs, every one turned to face the door." },
     { n: "The bridge shoes were gone. The three pairs that had stood in the genkan since September, Solji's and Miseon's and Mrs. Kim's, side by side, toes toward home. The place they'd stood was a clean shape on the dusty floor. Three clean shapes." },
@@ -77,10 +77,12 @@
     { n: "Aigis touched it. She took the lid off and set it on the counter, very precisely, painted side up, and looked in." },
     { n: "It was full. To the brim. Not with rice cakes. Flour. Fine and white and soft, finer than any flour Solar had ever seen, so fine it moved a little in the draught from the door, breathing; and Aigis put two fingers into it, straight down, the way she'd once put two fingers into a wound on Junpei's arm in July to check its depth, and brought them out, and opened them over her palm." },
     // CG: eqx-the-tin — a round lacquered tin painted with white cranes, its lid off, full to the brim with fine white flour; a gloved mechanical hand held open over it, and in the flat of the palm, dusted white, a few small hard shapes.
+    { cg: 'eqx-the-tin' },
     { n: "Flour sifted off her fingers onto her palm. And in the flour, as it settled, small things. Pale, hard, a little yellow at the root. Five of them." },
     { n: "Teeth." },
     { s: 'aigis', f: 'neutral', t: "Human. Adult. The wear on these two is consistent with a person who ground their teeth at night for many years. I can tell you how many people are in this tin. I am going to stop counting now." },
     { n: "She put the five teeth back into the flour, gently, one by one, as if they belonged to someone, and put the lid back on." },
+    { cg: null },
     { n: "Junpei went out of the kitchen. They heard the back door, and then they heard him in the garden, on his knees by the persimmon tree, being sick, for a long time, with the noise a person makes when there's nothing left and their body keeps trying anyway." },
     { n: "Then Yukari went. Then Akihiko, who walked out very fast with his jaw set and almost made it to the gate." },
     { n: "Solar didn't. She stood at the counter looking at the cranes on the lid, and did the sum, and couldn't stop doing it. Every supper since April. Every *take one for the walk home*. Every box of them carried back to the dorm wrapped in a furoshiki and set down on the lounge table and eaten in the evening in front of the television, all of them, all of them, laughing." },
@@ -270,7 +272,7 @@
         { n: "His room was at the end of the hall. He shut the door very quietly, so as not to wake the house. It was the most careful she'd ever seen him be with anything, and she'd watched him chop onions for a year." }
       ] },
       { t: "(Go to the cemetery.)", ifFlag: 'eqx-xc-grave', flag: { 'eqx-xmas-grave': true }, tally: { xmas: 'grave' }, then: [
-        { place: 'Iwatodai · Temple Cemetery', time: 'Night', bg: 'eqx-temple-cemetery-obon', music: 'tender' },
+        { place: 'Iwatodai · Temple Cemetery', time: 'Night', bg: 'eqx-temple-cemetery-snow', music: 'tender' },
         // BG: eqx-temple-cemetery-snow — the small temple cemetery behind Iwatodai at night in falling snow: rows of stone markers capped white, a single new grave near the wall, a paper lantern unlit.
         { n: "The cemetery was white and empty and the snow was coming down through the lamps at the gate in big slow pieces. His stone was new, near the back wall, still raw at the edges where the mason's chisel had been. Somebody had already been. There was a bowl on the step in front of it, covered with a plate, and a pair of chopsticks laid across the plate." },
         { n: "Ken, she thought. Or Akihiko. Or both, at different times, not knowing about each other." },
@@ -300,6 +302,7 @@
     { n: "The three mothers drew theirs together. Mrs. Kim read hers out at once, in Korean, then in her careful Japanese, *a long journey, a safe return*, and laughed at it, a little too loud. Solji read hers to herself and said only *it says wait*, and folded it. Miseon didn't read hers aloud at all. She looked at it, and turned the ring on her right hand once, all the way round, and then held the paper out to the other two." },
     { s: 'miyeon-strangers', f: 'neutral', t: "...The same branch. All three. If we tie them apart, we'll lose track." },
     // CG: eqx-three-fortunes — three women's hands in winter gloves tying three folded paper fortunes side by side onto one bare branch at a shrine, snow on the twigs; one glove is pulled back from a red seam at the wrist.
+    { cg: 'eqx-three-fortunes' },
     { n: "They tied them to the same branch. Three white knots in a row on a bare twig, so close the papers touched. Mrs. Kim's gloves were too thick to do the knot and she took one off, and the cold got at the seam round her wrist, and she hissed, and Miseon did her knot for her without being asked." },
     { place: 'Naganaki Shrine · Steps', time: 'Daytime', bg: 'eqx-shrine-steps-day', soft: true },
     { n: "Afterward, they sat on the long bench by the steps with amazake, mothers and children and dog, while the fathers queued for the fire to burn last year's amulets. Ken was in front of the three of them on the step below with Koromaru's head in his lap." },
@@ -411,7 +414,9 @@
     { n: "The rows ran away from them in every direction under the red sky. And in the rows, standing, among the stalks, where you'd look for a scarecrow: people." },
     { n: "Asleep on their feet with their eyes closed and their hands at their sides, like children told to stand still for a photograph. Smiling. Every one of them smiling the same small, private, satisfied smile, the smile of someone who has been told something lovely. The sorghum had grown up round them to the shoulder. Thin white roots came out of the ground and went into their sleeves and their collars and their open mouths; into their ears; under their fingernails, threading up the backs of their hands under the skin, pale lines, branching, like veins drawn on in pencil, toward the wrist, toward the heart." },
     // CG: eqx-the-kept — a field of tall red sorghum under a red sky, the stars reflected underfoot; among the rows, people standing asleep on their feet with their eyes closed and small smiles, pale roots threading from the soil into their sleeves and the backs of their hands.
+    { cg: 'eqx-the-kept' },
     { n: "There were strangers in the rows. Dozens. A woman from the flower shop. The old man from the bathhouse who'd stopped coming in November. The station grandmother. People Solar half-knew by sight from a year of walking past them. Further off, more. The field went on, and the rows went on, and the people in them went on." },
+    { cg: null },
     { n: "And nearer, she found them. The ones she knew by name." },
     // The rows (an option shows only for someone kept tonight): pick in order until the Thread runs out.
     ...(() => {
@@ -608,9 +613,11 @@
     { n: "Taejoon stood up. Everybody stopped laughing. He walked across the lounge, took the paper-plate tiger off the table, looked at it, put the elastic over his head, settled it on his face, and stood there, a big silent man in a cardigan with a child's drawing of a tiger where his face should be, his arms at his sides." },
     { s: 'taesang-strangers', f: 'neutral', t: "...Throw." },
     // CG: eqx-setsubun — a big man in a cardigan standing in a dorm lounge wearing a child's paper-plate tiger mask, arms at his sides, while a crowd of people of all ages throw roasted soybeans at him, laughing.
+    { cg: 'eqx-setsubun' },
     { n: "Miseon threw first. Hard. A whole fistful, overhand, straight at her husband's chest, with a face like a woman throwing salt over a threshold, and the beans hit him and bounced and scattered across the floorboards, and he didn't flinch." },
     { s: 'miyeon-strangers', f: 'serious', t: "Out. Get out of my house." },
     { n: "And then everybody. Beans everywhere. *Oni wa soto! Fuku wa uchi!* Ken screaming it, Yukari screaming it, Solji throwing underhand and missing every time and laughing so hard she had to sit down on the stairs, the fathers, the girls, Koromaru going berserk after the beans on the floor in a frenzy of joy, Mitsuru throwing with grim, beautiful precision at the exact centre of the paper plate. Taejoon stood there and took it, every bean, until the bags were empty and the floor crunched." },
+    { cg: null },
     { n: "Then he took the mask off. His face was red from the elastic. He was very nearly smiling." },
     { s: 'taesang-strangers', f: 'neutral', t: "...Good. Now eat your age." },
     { n: "They sat on the floor in the beans, all of them, counting out their age in soybeans from the floor, which was disgusting, and eating them, and Solar counted out nineteen and then stopped, and looked at them in her hand, and thought about which age she was, in which world, and how many of her there were, and ate a twentieth one for luck." },
@@ -887,7 +894,9 @@
       { n: "On the last page, FINAL BET. *Everybody makes it to March.* Under it, the house's names, every one of them, with a tick against each. Solar's. Mitsuru's. Ken's, in Ken's own handwriting. And the last line: *IORI:*" },
       { n: "Left open. He'd never filled in his own." },
       // CG: eqx-one-line-open — an open handwritten notebook on a desk under a lamp, a page headed FINAL BET with a list of names ticked off and the last line, IORI:, left blank; a baseball cap lying beside it.
-      { n: "Yukari sat on his bed with the book in her lap for a long time. Then she took a pen out of his desk drawer, and very carefully, in her neatest handwriting, wrote after IORI: *lost.* And then crossed it out. And then wrote *won*, because he had; because he'd bet everybody would make it, and he'd made sure the one he could reach did." }
+      { cg: 'eqx-one-line-open' },
+      { n: "Yukari sat on his bed with the book in her lap for a long time. Then she took a pen out of his desk drawer, and very carefully, in her neatest handwriting, wrote after IORI: *lost.* And then crossed it out. And then wrote *won*, because he had; because he'd bet everybody would make it, and he'd made sure the one he could reach did." },
+      { cg: null }
     ], else: [
       { n: "Junpei called in the FINAL BET in the lounge after dinner, standing on the coffee table with the book open, the way he'd called every bet all year." },
       { ifCount: { of: DEAD.concat(['eqx-iori-dead']), min: 1 }, then: [
@@ -980,7 +989,7 @@
   { id: 'eqx-steady', date: '3/3', slot: 'late', consumes: true, title: 'steady', place: 'Iwatodai Station · Steps', time: 'Late Night',
     cast: { solar: 'Solar' },
     scene: [
-    { place: 'Iwatodai Station · Steps', time: 'Late Night', bg: 'iwatodai-station', music: 'night' },
+    { place: 'Iwatodai Station · Steps', time: 'Late Night', bg: 'eqx-station-steps-night', music: 'night' },
     // BG: eqx-station-steps-night — the steps up to Iwatodai station at night, wet, under one buzzing lamp, a woman's black instrument case open on the top step.
     { n: "She couldn't sleep. She walked. She ended up at the station steps without deciding to, the way she always did; and Hanne was there, on the top step, under the one lamp that buzzed, in her blue coat buttoned to the throat, with the viola." },
     { n: "Four fingers. Two and two. She held the bow with her right thumb and first finger, and stopped the strings with her left thumb and first finger, and that was all she had, and she was playing anyway. Badly. Slowly. One long note at a time, held, and let go, and the next." },
@@ -1006,7 +1015,7 @@
   { id: 'eqx-graduation', date: '3/4', slot: 'after', consumes: true, title: 'the surname box', place: 'Gekkoukan High · Gymnasium', time: 'Daytime',
     cast: { solar: 'Solar', fuuka: 'Fuuka', yukari: 'Yukari', mitsuru: 'Mitsuru', akihiko: 'Akihiko', haechan: 'Haechan', junpei: 'Junpei', 'solji-runners': 'Solji', 'kim-mom': 'Mrs. Kim' },
     scene: [
-    { place: 'Gekkoukan High · Gymnasium', time: 'Daytime', bg: 'gekkoukan-gym', music: 'tender' },
+    { place: 'Gekkoukan High · Gymnasium', time: 'Daytime', bg: 'eqx-gym-graduation', music: 'tender' },
     // BG: eqx-gym-graduation — Gekkoukan's gymnasium set for a graduation: rows of folding chairs, a red-and-white curtain, a podium with flowers, early March light through the high windows.
     { n: "She graduated from Gekkoukan. Her first time, in this world; the third-years' rows, with Yukari on one side of her and Fuuka on the other, and Junpei somewhere behind them already whispering. The gym she'd stood in a year ago to watch Mitsuru and Akihiko go. The same folding chairs in rows. The same red-and-white curtain, the same smell of floor polish and flowers and a hundred pairs of new shoes." },
     { n: "This time the chairs were for them." },
@@ -1062,16 +1071,18 @@
     { s: 'elizabeth', f: 'neutral', t: "When it's over, if it's over, I'll open the doors. Wherever I can. Go through any one that's yours. Don't hold anything you can't carry." },
     { s: 'elizabeth', f: 'neutral', t: "And don't wait for me. I'm afraid I've got a door of my own to see to." },
     { n: "They went down the rope. The Well had no floors anymore. It was only the rope, gold, and the dark, and the long drop past the places the floors had been; and at the bottom, where the sky was underfoot, the field." },
-    { place: 'The Well · The Bottom', time: 'The Red Hour', bg: 'eq-well-8', music: 'fullmoon', soft: true },
+    { place: 'The Well · The Bottom', time: 'The Red Hour', bg: 'eqx-well-final', music: 'fullmoon', soft: true },
     // BG: eqx-well-final — the very bottom of the Well: an endless field of red sorghum under a red sky, the stars bright underfoot as if the ground were water, and a single golden rope hanging down out of the dark into the middle of the field.
     { n: "It was standing up." },
     { n: "In December it had lain among the rows like a hill. Now it stood, on its hind legs, the way a person stands, and it was taller than the rows and taller than the dark, and the red sky had come down to sit on its shoulders like a shawl. Striped. Dusted white. One forepaw still wrapped in the scrap of a white apron, tied round the wrist like a bandage, like a woman who'd cut herself in the kitchen." },
     // CG: eqx-golden-rope — a colossal tiger standing upright like a person in a red sorghum field, a scrap of white apron tied round one forepaw, a golden rope hanging between it and a small group of people below; the stars reflected under everyone's feet.
+    { cg: 'eqx-golden-rope' },
     { n: "It looked down at them, and its face was the kindest face Solar had ever seen in her life." },
     { n: "*There you are. All of you. You came all the way down. You must be so tired.*" },
     { n: "Its voice was Solji's. Then Miseon's. Then Mrs. Kim's, doing the tiger, doing the voice, so well it made the real Mrs. Kim at the back of the group make a sound like she'd been hit." },
     { n: "Then it was Akihiko's voice. *Hold on.* Then Haechan's. *Ask her. She'd stay.* Then Yunjin's, gravel, low, *stay where nobody dies*. Every voice in the year. Every ask, in the mouth of whoever it had been asked through." },
     { n: "*Open the door, child. It's only me. It's only ever been me.*" },
+    { cg: null },
     { s: 'haechan', f: 'serious', t: "...That's not my voice. I never once said that." },
     { s: 'akihiko', f: 'serious', t: "Neither did I. Not like that." },
     { s: 'yunjin', f: 'serious', t: "I said it. I said it in November. I'm taking it back." },
@@ -1089,9 +1100,11 @@
       { n: "She took it. Her choice. She felt it be her choice, all the way down, the way she'd never in three lives felt anything be." },
       { summon: 'haenim-unveiled', name: 'Equinox', sub: 'The sun and the moon.' },
       // CG: eqx-equinox — a girl and a boy climbing a golden rope hand in hand into a dark sky, a veiled woman of light rising behind one and a pale figure with a moon behind the other, their light meeting so that it is day on one side of the rope and night on the other, exactly halved.
+      { cg: 'eqx-equinox' },
       { n: "Haenim came up behind her with the veil gone. Not lifted. Gone. And behind Haechan, Dalnim, pale, the moon on his shoulders; and the two of them took the golden rope together, the sun and the moon, and climbed." },
       { n: "They went up past the tiger like light goes past a hand. It turned its head as they passed, on the rope, and looked at them, and its kind eyes were full of the most terrible longing Solar had ever seen in a face." },
       { n: "At the top of the rope, the tiger had hold of the gold. Its claws were in it. It was hanging off the golden strands with all its weight and they were holding, because they were the strongest thing in the world, and they couldn't let go of it any more than it could let go of them." },
+      { cg: null },
       { n: "Somebody had to be on the rotten rope to cut it loose." },
       { n: "Hanne was on the rotten rope." },
       { n: "Nobody had seen her climb. She'd come down at the start of the hour with the rest of them and gone straight to the grey coils of the rotten thing lying in the field since February, and taken hold of it, and climbed it, all the way up, alongside the gold, with four fingers, in her blue coat; and nobody had asked her to." },

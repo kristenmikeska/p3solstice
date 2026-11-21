@@ -976,6 +976,7 @@
       { n: "Hundreds of faces. Thousands. A woman in the front row with Danielle's mouth. Girls from Alpha Phi with their hair done. A professor. The bakery girl who'd gone to Kobe. Mr. Hata. The grandmother in the visor, the station-piano boy's. Mr. Edogawa, with his brown book. All of them looking up through the glass at the rail, patient, the way a crowd looks up at a window where someone is about to make a speech." },
       { n: "Nobody said anything. That was the floor's whole trick. It didn't need to." },
       // CG: eqx-danielle-the-faces — Danielle Marsh in a borrowed black wool coat standing very still on an endless red-lit glass overpass, Solar Lee at her left shoulder and Haechan and Hanni Pham a step behind them, while below the glass, in the front row of the crowd, Danielle's mother, Mr. Hata, Mr. Edogawa holding his brown book and Ishida Fumi in her visor look up at the rail in silence, every face behind them a featureless pale blur receding into the red; every Christmas bulb along the glass is dark.
+      { cg: 'eqx-danielle-the-faces' },
       { s: 'danielle', f: 'neutral', t: "...Oh. It's a crowd." },
       { s: 'danielle', f: 'neutral', t: "I always thought of it as me looking at them. I never once thought about what it looks like from down there. Somebody on a rail. Watching." },
       { n: "The phone was on the rail where Chenle had said it would be, face up, lit. Lines were writing themselves on it in her lowercase, in a column, too fast to read, with a little sound like a fingernail on paper; and there were no arrows on this list. Just names. Every face below, one by one, as fast as the eye could go, and against every one, the same small word." },
@@ -983,6 +984,7 @@
       { n: "And beside the phone, the seat. There was no seat. There was the rail, the same steel as everywhere else on the overpass, and in one place on it, just past the phone, the cold of the air stopped. You could see it stop. The red light lay on the steel there a different way, the way light lies on a cushion somebody has just got up from." },
       { s: 'hanni', f: 'serious', t: "Don't. Dani. Don't even put your hand near it." },
       { s: 'danielle', f: 'neutral', t: "I wasn't going to. I'm looking. I'm allowed to look. Looking is literally my whole thing." },
+      { cg: null },
       { ifChoice: { 'asks.danielle': 'yes' }, then: [
         { n: "But she'd taken a step. Solar saw it. A small step, the step you take toward a fire in a room that's gone cold, and her hand had come out of her coat pocket, the right one, the empty one, and was hanging at her side open, toward the warm place on the rail, the fingers a little curled." },
         { s: 'danielle', f: 'neutral', t: "It's so warm, Solar. Feel it from here. Can you feel it? I could sit there and never have to know another thing in my life. They'd all just be known. Somebody else would be doing it. The list does itself." },
@@ -1079,11 +1081,13 @@
       { n: "There was a little table by the step that Solar remembered from April: a vase that had never had flowers in it, a brass bell, and a book. A long, narrow, clothbound book, the color of weak tea, with a pencil on a string. The guest book. *Kindly sign in.* Everyone who'd ever come to supper had signed it. Solar had signed it, on the ninth of April, in a hand she'd tried to make neat and that had come out, she remembered, not quite like her own." },
       { n: "Danielle opened it." },
       // CG: eqx-danielle-guestbook — Danielle Marsh in a borrowed black wool coat bent over a long tea-colored guest book on a little hall table in the cold, empty front hall of the Oka boarding house, Solar Lee beside her holding the pencil on its string out of the way; forty pairs of slippers line the step behind them, all facing the door, gray light through frosted glass.
+      { cg: 'eqx-danielle-guestbook' },
       { n: "It went the way a guest book goes. Names and dates. Mr. Hata in April, his last line, the line under his in the heavy pressed hand Solar had learned to know this year: *Oka.* The fathers, every night of August and September, Jaesang's tiny architect's capitals, Taejoon's characters, Mr. Kim's signature that was only a loop. Townspeople. The grandmother's, shaky, *Ishida Fumi*, and then pages and pages of it, *Ishida Fumi, Ishida Fumi*, every night from October. Mr. Edogawa, the eighth of December, a very elaborate flourish." },
       { n: "Then December stopped." },
       { n: "And there was a page after it. Danielle turned it. A whole page, clean, cream, with a date at the top in the heavy hand, pressed so hard into the paper that it had come through as a ridge on the back." },
       { n: "*The twentieth.*" },
       { n: "No month. No year. And under it, names. Not in the heavy hand. Each one in its own. The way people sign their own names. Somebody had come to this table, one by one, and signed in for a supper nobody had had yet." },
+      { cg: null },
       { ifBefore: '1/20', then: [
         { s: 'danielle', f: 'neutral', t: "...Solar. What's the twentieth." },
         { n: "Solar didn't know. She knew. She didn't know how she knew. Something in her chest had gone very small and very cold, the way it had at the bottom of the Well in April with the rope in her hands, and she read the page because Danielle was reading it, because you couldn't not." }
@@ -1199,8 +1203,10 @@
       { s: 'danielle', f: 'neutral', t: "Out of the station. Out of the shops. Off the trains. In their good coats. Shaved. Hair done. Smiling. All of them smiling, Solar, the way people smile at a wedding when they see the bride. And they went the same way. Under me. Down there. Toward the river." },
       { s: 'danielle', f: 'neutral', t: "And I had my phone in my hand. And I wrote them down. Arrows. Because I didn't know what else to do with my hands. I wrote seventeen arrows in nineteen minutes. I hadn't written an arrow since December." },
       // CG: eqx-danielle-four-oclock — Danielle Marsh on Iwatodai Station's glass overpass in a borrowed black coat, phone up, alone at the rail in the winter afternoon, while below her Bunkichi, smiling, in his best coat, walks through the ticket gates toward the river, every other figure only a soft blur of backs going the same way; the glass is fogged at the edges.
+      { cg: 'eqx-danielle-four-oclock' },
       { s: 'danielle', f: 'serious', t: "I went down. I want that known. I didn't sit there. I went down the stairs and I took the first one I could reach by the sleeve. A man. Fishmonger's apron under his coat. I said *ikanaide*. Like with the grandma. I said it right this time, I'd practiced." },
       { s: 'danielle', f: 'sad', t: "He looked at me like I was a sweet kid. He patted my hand. And he took his sleeve back, very gently, like you'd take your sleeve back from a branch, and he went." },
+      { cg: null },
       { ifFlag: 'eqx-kept-mark', then: [
         { s: 'danielle', f: 'neutral', t: "And then Mark." },
         { n: "Danielle's hands came out of her pockets. One of them was holding the phone. She didn't unlock it. She held it against her chest, face in." },
@@ -1337,8 +1343,10 @@
           { n: "She'd known. She'd known for a week, and she'd been saving coins in a sock in her desk drawer like a child, hundreds and fifties and tens, and she took the sock out of her blazer now and emptied it on the rail, and the coins went everywhere, and three of them rolled off and went *tink, tink, tink* down through the gap onto the matting, and a businessman stopped and picked them up and handed them up to her without a word and went on." },
           { n: "She counted them out in a line along the steel. Danielle watched every one. When she got to the end Danielle counted them again, under her breath, with her lips moving, the way she'd once counted people going down the river street; and when she got to the end, she nodded." },
           // CG: eqx-danielle-paid — Danielle Marsh and Solar Lee sitting on the rail of Iwatodai Station's glass overpass on a gray late-February afternoon, a long careful line of yen coins laid out on the steel between them, an empty sock, an iced coffee sweating, Danielle looking at the coins with her sunglasses pushed up into her hair and the start of a real smile.
+          { cg: 'eqx-danielle-paid' },
           { s: 'danielle', f: 'neutral', t: "...That's correct. That's exactly correct. You're the first person who's ever paid me exactly what they owed." },
-          { s: 'danielle', f: 'happy', t: "God. That's so boring. That's the most boring thing that's ever happened to me. Look at it. A row of coins. I could cry." }
+          { s: 'danielle', f: 'happy', t: "God. That's so boring. That's the most boring thing that's ever happened to me. Look at it. A row of coins. I could cry." },
+          { cg: null }
         ] },
         { t: "No. I'm keeping it open.", notes: 3, flag: 'eqx-danielle-paid-open', then: [
           { s: 'danielle', f: 'surprised', t: "...You're defaulting. You're defaulting on me. Nobody defaults on me. People have moved *states*." },

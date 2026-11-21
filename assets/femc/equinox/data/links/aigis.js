@@ -1229,9 +1229,11 @@
       { n: "Then she was under, and there was nothing." },
       { n: "Nothing at all. The sea, gray, moving, the same everywhere, coming in and going out. No mark where she'd gone. No bubbles. She didn't breathe; there was nothing to come up. Solar stood and looked at the place where the bow had been, and then at the whole sea, all of it, to the dark line where it met the sky, and there was no part of it that was different from any other part." },
       // CG: eqx-waited-for — a long gray winter beach at dusk, the sea empty and wide to the horizon, two pairs of school shoes side by side on the dry sand with socks folded inside them, and Solar standing alone at the edge of the water, arms wrapped round herself, looking out.
+      { cg: 'eqx-waited-for' },
       { n: "She waited." },
       { n: "She waited the way you wait at a station when the train is late and you don't know why, and then the way you wait when you've stopped expecting the board to change. The man with the dog went past again, the other way, and looked at her, and looked at the two pairs of shoes, and decided it was none of his business. The light went. The lamps came on along the promenade behind her one by one with a small electric sound. The tide came in a meter and took the shoes, nearly, and she moved them back without taking her eyes off the water." },
       { n: "Ten minutes. Twenty. She'd stopped feeling her hands. She wasn't counting. She'd thought she would count, she'd thought it would help, and then she found she didn't want to, because counting was what you did when you were waiting for something to be over, and she wasn't. She was only waiting for Aigis." },
+      { cg: null },
       { choose: [
         { t: "(Keep watching the water.)", notes: 3, then: [
           { n: "She kept watching. The same gray, everywhere, moving. She watched it the way Aigis watched everything, as if any piece of it might be about to do something important, and none of it did, and she watched it anyway." }
@@ -1252,12 +1254,14 @@
       { n: "She said it across fifty meters of sea, not loud, and the wind should have taken it, and somehow didn't." },
       { s: 'aigis', f: 'happy', t: "I knew you would be. I knew it on the bottom. I checked it every minute and it was true every minute. I have never been anywhere where I knew that, before. That somebody was at the edge. Not sending me. Not waiting to see if I was operational. Only waiting." },
       // CG: eqx-aigis-shore — at dusk, a blonde girl in a soaked school uniform walking up out of a gray winter sea toward the beach, water streaming off her, a white bow in her wet hair, her face lifted and smiling at someone on the sand; the lamps of a seaside promenade coming on behind the beach.
+      { cg: 'eqx-aigis-shore' },
       { ifFlag: 'eqx-aigis-knees', then: [
         { n: "She walked the rest of the way in to where Solar was standing in the sea to her knees, and Solar realised she was, she'd gone back in at the bow and not noticed, and was standing at the edge of the place she couldn't go with her skirt in her fists and the water black round her shins; and Aigis stopped in front of her, close, and took both of Solar's hands off her skirt, and held them, and they were the same temperature, exactly, the sea's." },
         { s: 'aigis', f: 'neutral', t: "The edge of it was exactly where you were standing. I could tell, the whole way out. I could tell how far I was from it." }
       ], else: [
         { n: "She walked the rest of the way in and up the sand to where Solar was, streaming, her feet bare and white and coated with sand to the ankle, and stood in front of her, and held out her left hand. Solar took it. It was the temperature of the sea. It closed on hers, and the page turned in the wrist, and Aigis didn't hide the sound." }
       ] },
+      { cg: null },
       { s: 'aigis', f: 'neutral', t: "How long?" },
       { s: 'solar', f: 'neutral', t: "...You didn't count?" },
       { s: 'aigis', f: 'happy', t: "No. For the first time. I left it to you. I wanted to be the one who did not know." },

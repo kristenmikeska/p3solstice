@@ -664,9 +664,11 @@
       { s: 'eunchae', f: 'neutral', t: "There's a whole one of the kitchen door where she was standing in it and now it's just the door. Open. With the light on behind. You can see the stove. Nobody's at the stove." },
       { n: "She scrolled. A bowl in midair. A teapot pouring into a cup with nothing holding the teapot. A row of four pairs of slippers in the genkan with a fifth pair, small, straw, at the end, set out by nobody. The garden in August with the persimmon tree and a white shape that wasn't there anymore, so that the hose on the grass was running into the air by itself, a curve of water coming out of nothing." },
       // CG: eqx-midair — a phone screen held in two hands, showing a warm summer supper photo at a long low table in an old Japanese dining room: Sakura Miyawaki with her elbows on the table and Kim Chaewon with her cheeks full of rice, and a steaming bowl hanging tilted in midair an inch above the table with no hand holding it.
+      { cg: 'eqx-midair' },
       { n: "Solar's stomach turned over, slowly, the way it had at the tin. She'd eaten at that table. She'd eaten what came out of that kitchen. They all had. They'd all been sick at three in the morning, on their knees on cold tiles, apologising to each other." },
       { s: 'eunchae', f: 'sad', t: "I photographed every supper. You know I did. I photographed what we ate. Every night. The rice cakes on the plate with the cranes. I've got a hundred and forty pictures of the rice cakes. I used to think they were the prettiest thing I'd ever seen." },
       { s: 'eunchae', f: 'sad', t: "I can't look at them. I can't delete them either. They're the only ones of the summer where everyone's in." },
+      { cg: null },
       { choose: [
         { t: "You don't have to look at them.", notes: 2, then: [
           { s: 'eunchae', f: 'neutral', t: "I know. I know I don't. I keep looking anyway. You know when you've got a tooth that hurts and you keep touching it with your tongue? It's like that. My eyes keep touching it." }
@@ -765,9 +767,11 @@
       { n: "She pressed the button. They watched the little screen together. Thirty seconds of the rink: all those people, going round, round, round, and the shutter open the whole time, taking all of it in." },
       { n: "What came out was the ice. White, empty, perfectly smooth. The barrier. The hut. The bulbs. And round the oval, faint, a pale ghostly smear like breath on glass, which was everyone, all two hundred of them, going round too fast to stay. And in the middle of the ice, sharp, clear, alone, the old man in the flat cap, who'd stopped in the center to fix his glove." },
       // CG: eqx-long-exposure — a phone on a tiny tripod on a rink barrier, its screen showing a long-exposure photo of an outdoor ice rink by the sea under strings of bulbs: the ice white and empty, a pale circular blur where skaters had been, and in the middle one tiny, faceless, anonymous stranger (an old man in a flat cap, not anyone from the cast, too small to identify) standing perfectly sharp, fixing his glove; no other people.
+      { cg: 'eqx-long-exposure' },
       { s: 'eunchae', f: 'happy', t: "*Him.* He's the only one in it. Because he stood still. Everyone else went." },
       { s: 'eunchae', f: 'neutral', t: "That's what I like about these. You can't be in it by being there for a second. Everybody's there for a second. You have to stay. You have to be there the whole time the light's coming in, and then you're in it, and everybody else is just weather." },
       { n: "She said it lightly, rubbing her nose with the back of her glove. It went into Solar the way the June thing had gone in, the splinter of it; and stayed." },
+      { cg: null },
       { ifBefore: '1/20', then: [
         { ifChoice: { 'asks.eunchae': 'yes' }, then: [
           { n: "There was something wrong with her, and it took Solar a while to see what it was, because it looked like the opposite of wrong." },

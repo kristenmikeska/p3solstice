@@ -40,7 +40,7 @@
       { n: "The lounge was loud in the ordinary way. Junpei losing at something on the television and blaming the controller. Koromaru asleep across the bottom stair so that everybody who went up had to step over him and apologise. Somebody's rice cooker clicking over to warm in the kitchen. Solar sat on the arm of the couch with a magazine open on her knee that she hadn't read a word of, and under all of it, so far down she'd have said it was the pipes, she heard it." },
       { n: "Up toward the top of a tune. And turning away." },
       { n: "Nobody else looked up. She put the magazine down and went to the door and put her shoes on, and Yukari said *where are you going* without taking her eyes off the screen, and Solar said *konbini*, which was the answer everybody gave, and nobody had ever once checked." },
-      { place: 'Iwatodai Station · Steps', time: 'Evening', bg: 'iwatodai-station', music: 'mystery' },
+      { place: 'Iwatodai Station · Steps', time: 'Evening', bg: 'eqx-station-steps-night', music: 'mystery' },
       // BG: eqx-station-steps-night — the steps up to Iwatodai station at night, wet, under one buzzing lamp, a woman's black instrument case open on the top step (Act V asks for it too).
       { n: "The evening rush was nearly over. People came down the station steps in twos and threes with their jackets over their arms and their ties pulled loose, and went off along the street toward the strip and the river and their own front doors, and none of them looked back up the steps, and none of them looked at the top one." },
       { n: "There was a case on the top step. Black. Long, with a curved shoulder and a narrow waist, the shape of something sleeping on its side. Open. The lining inside it was blue velvet worn shiny in two places, and there was nothing in it, only the hollow where something had lain, and a little white dust in the corners, and the lamp over the top step buzzing and buzzing the way it always had, because nobody in Iwatodai had ever reported it." },
@@ -118,7 +118,7 @@
   ],
   ranks: [
     { after: '7/8', title: '1: the step below', place: 'Iwatodai Station · Steps', time: 'Evening', music: 'mystery', scene: [
-      { bg: 'iwatodai-station' },
+      { bg: 'eqx-station-steps-night' },
       { ifEvent: 'eqx-glove', then: [
         { n: "It was raining a little, and the case was on the top step again, closed this time, standing on its end against the wall under the overhang, where the rain didn't reach. Somebody sat beside it with her back to the street. A blue coat. Her head down. Solar saw the white of a splint on one hand before she looked away, quickly, at the vending machine, as if she hadn't." },
         { n: "She sat down on the step below. With her back to her. It was the only rule she'd been given, and she'd kept it once, and she found she wanted to keep it again, now, more than ever; as if the not looking were the only polite thing left that anyone could do for her." }
@@ -184,7 +184,7 @@
     ] },
 
     { after: '7/22', title: '2: an empty flat', place: 'Iwatodai Station · Steps', time: 'Evening', music: 'tender', scene: [
-      { bg: 'iwatodai-station' },
+      { bg: 'eqx-station-steps-night' },
       { n: "Summer break had started, and the whole town had gone soft and slow with heat. Even at seven the steps were warm through her skirt. The vending machine at the bottom hummed louder than the lamp, and the cans came out of it sweating." },
       { n: "She bought two. Cold barley tea. She came up the steps with her eyes on her shoes, past the music, turned, sat; and then, without looking, she reached back over her own shoulder and set the second can on the top step, beside where the sound was coming from, the way you'd put a saucer of milk out for something that didn't like to be watched eating." },
       { s: 'solar', f: 'neutral', t: "Hanne. That one's yours." },
@@ -301,7 +301,7 @@
     ] },
 
     { after: '8/17', title: '4: in the light', place: 'Iwatodai Station · Steps', time: 'Evening', music: 'tender', scene: [
-      { bg: 'iwatodai-station' },
+      { bg: 'eqx-station-steps-night' },
       { ifEvent: 'eqx-lanterns', then: [
         { n: "The night after the lanterns she'd lain awake seeing it: the bridge in the ordinary blue dusk, the traffic going over in two bright lines, the long coat at the rail. In daylight. Akihiko saying *she's never been there in daylight.* The shape, just before the traffic hid her, turning its head upriver." }
       ] },
@@ -372,7 +372,7 @@
     ] },
 
     { after: '9/6', title: '5: ten', place: 'Iwatodai Station · Steps', time: 'Evening', music: 'eerie', scene: [
-      { bg: 'iwatodai-station' },
+      { bg: 'eqx-station-steps-night' },
       { n: "September came in hot and stayed hot, and the evenings got shorter anyway, the way they do whether the weather agrees or not. By seven the steps were in shadow. By eight the lamp was the only light on them, and the moths had found it." },
       { s: 'solar', f: 'neutral', t: "Hanne." },
       { n: "The note went up. And the paper came, and it was already long; she'd been writing it before Solar came. Solar could tell, because the pencil was blunt at the end and sharp at the beginning." },
@@ -433,7 +433,7 @@
     ] },
 
     { after: '9/28', title: '6: turning round', place: 'Iwatodai Station · Steps', time: 'Evening', music: 'rain', scene: [
-      { bg: 'iwatodai-station' },
+      { bg: 'eqx-station-steps-night' },
       { n: "It rained most of that week, and on the evening it stopped she went to the steps without deciding to, and Hanne was under the overhang at the side, where she'd been on Monday. Against the wall, out of the wet. The case standing beside her. Her knees up. Both hands in her lap, held together, the way you'd hold something you'd been asked to carry and weren't sure you were allowed to put down." },
       { n: "Solar came up the steps and stopped on the second from the top, and her body began, out of habit, to turn round." },
       { n: "*Don't,* Hanne said. Out loud. Hoarse, and low, and very tired. *Don't. There's no point now. You've seen my face. In the café. Sit where I can see you.*" },
@@ -493,7 +493,7 @@
     ] },
 
     { after: '10/25', title: '7: twice', place: 'Iwatodai Station · Steps', time: 'Evening', music: 'tender', scene: [
-      { bg: 'iwatodai-station' },
+      { bg: 'eqx-station-steps-night' },
       { n: "Autumn now. Really autumn. The vending machine had changed over to hot drinks, red buttons instead of blue, and Solar bought two cans of milk tea that burned her palms through her sleeves, and Hanne held hers between her two good fingers and her two good thumbs and her face against the steam." },
       { ifFlag: 'dead.shinjiro', then: [
         { n: "*Someone fell on Saturday,* Hanne said. Quietly, before anything else. *Off the rope. I felt it go. Like a string you've been tuning going slack under your thumb all at once.*" },
@@ -546,7 +546,7 @@
     ] },
 
     { after: '11/28', title: '8: tied at the wrist', place: 'Iwatodai Station · Steps', time: 'Evening', music: 'night', scene: [
-      { bg: 'iwatodai-station' },
+      { bg: 'eqx-station-steps-night' },
       { n: "It was cold enough now that the lamp over the top step had a ring round it, and Hanne was sitting in the ring, against the wall, with the case open and the viola in her lap and her right hand held up close to her face, working at something with her teeth." },
       { n: "A strip of blue cloth. The coat's lining, Solar saw: she'd cut a long strip out of the inside of the hem. She was trying to tie the bow to her wrist with it. The frog of the bow against the heel of her hand, the cloth round both, and the knot that wouldn't come, because you can't tie a knot with a thumb and one finger and your teeth. She'd been at it a while. The cloth was wet at one end." },
       { n: "She looked up. She didn't stop." },
@@ -594,7 +594,7 @@
     ] },
 
     { after: '1/8', title: '9: the knock', place: 'Iwatodai Station · Steps', time: 'Evening', music: 'night', scene: [
-      { bg: 'iwatodai-station' },
+      { bg: 'eqx-station-steps-night' },
       // BG: eqx-station-steps-winter — the steps of Iwatodai station on a winter night, a thin crust of old snow along the edges, the lamp over the top step haloed in the cold, an empty vending machine glowing at the bottom.
       { n: "January. The new year had come in with three mothers tying fortunes to one branch, and the holidays had gone quiet and gray, and there was snow along the edges of the station steps, old snow, gone hard and dirty where nobody swept." },
       { n: "Hanne was on the top step. She hadn't been there all through the holidays; Solar had gone up every night and found the step empty and the lamp buzzing over nothing. Now she was back, in the blue coat, with the case, not playing. Just sitting." },
@@ -650,7 +650,7 @@
     ] },
 
     { after: '2/19', title: '10: held', place: 'Iwatodai Station · Steps', time: 'Evening', music: 'tender', scene: [
-      { bg: 'iwatodai-station' },
+      { bg: 'eqx-station-steps-night' },
       { ifFlag: 'dead.junpei', then: [
         { n: "The day after the rope, everything was too loud and too quiet at once. The dorm had a cap on the back of a chair that nobody would touch. Solar couldn't be in it. She went to the steps at seven because there was nowhere else in Iwatodai that didn't have somebody's absence in it, and she wanted, very badly, to sit next to someone who'd been nobody's for a long time and had lived." }
       ], else: [
@@ -708,7 +708,7 @@
   ],
   afterMax: [
     { place: 'Iwatodai Station · Steps', time: 'Evening', music: 'night', scene: [
-      { bg: 'iwatodai-station' },
+      { bg: 'eqx-station-steps-night' },
       { n: "Hanne on the top step, playing her one note, held, steady. The green blanket still round her shoulders; Hanni had meant it about not taking it back. Solar sat on the step below and leaned against her shins and told her about the day, small things, and the note held under all of it like a floor." },
       { choose: [
         { t: "(Stay till the last train.)", then: [{ n: "She stayed till the last train. When the tones came down the stairwell, Hanne stopped, and they listened to the train come and go together, and neither of them got on it." }] },
@@ -716,7 +716,7 @@
       ] }
     ] },
     { place: 'Iwatodai Station · Steps', time: 'Evening', music: 'tender', scene: [
-      { bg: 'iwatodai-station' },
+      { bg: 'eqx-station-steps-night' },
       { n: "Somebody had been to the steps before her. There was a can of hot milk tea on the top step, unopened, and another one beside Hanne, half drunk, and a third by the rail. Hanne didn't know who'd left them. She said it happened most evenings now. People she didn't know. Nobody said anything; they just left a can and went on." },
       { n: "*I've started counting again,* she said. *Not the people who go past. The cans.*" },
       { choose: [

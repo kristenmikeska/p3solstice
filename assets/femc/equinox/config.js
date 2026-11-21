@@ -55,7 +55,10 @@ window.FEMC_GAME_CONFIG = {
   art: { 'battle/art/personas/haenim.webp': 'equinox/art/personas/haenim.webp?v=1', 'battle/art/personas/dalnim.webp': 'equinox/art/personas/dalnim.webp?v=1' },
   /* bgs (art batch 5, Nov 16): Equinox's own picture for a shared background slug (core.js gameBg, read by background()):
      every scene, place rule or { bg } line naming the Solstice slug shows Kat's Equinox one instead. */
-  bgs: { 'velvetroom-1': 'eqx-velvetroom', 'darkhour-gekkoukan-gate': 'eqx-darkhour-gekkoukan-gate' },
+  bgs: { 'velvetroom-1': 'eqx-velvetroom', 'darkhour-gekkoukan-gate': 'eqx-darkhour-gekkoukan-gate',
+    // Kat's Equinox remakes (Nov 21): Hagakure, Solar's room by day and night
+    'hagakure-ramen': 'eqx-hagakure-ramen', 'hagakureramen': 'eqx-hagakure-ramen',
+    'solar-dormroom-day': 'eqx-solar-dormroom-day', 'solar-dormroom-night': 'eqx-solar-dormroom-night' },
   // The evening screen's poses (ui.js homeFig): Kat's Equinox set, cut by tools/femc-hd-poses.py rules (Nov 17). No evoker yet.
   homePoses: { dir: 'assets/femc/equinox/art/solar/', v: 'd1ced3bd', poses: ['thinking', 'wave', 'peace', 'study', 'cheer', 'hair', 'ramen', 'heart',
     'arms-crossed', 'watering', 'tease', 'shy', 'phone', 'jump', 'stretch', 'lookback', 'sewing'] },

@@ -57,10 +57,12 @@
     { dark: false },
     { music: 'world-runners' },
     // CG: eqx-runners-sill — snow banked on the sill of a narrow dorm-room window in grey morning light, pink curtains, a bell tower white with frost outside, a phone on the desk lit with messages.
+    { cg: 'eqx-runners-sill' },
     { n: "Snow on the sill." },
     { n: "That was the first thing. Snow on the sill of a narrow window, and pink curtains, and a radiator banging, and through the wall a hairdryer going and Hyein swearing at it in a voice that cracked on the second word, and Hanni's laugh. A bell tower out the window, white with frost. Syracuse. Or Manhattan, a room on the Upper East Side with the same snow on its sill; she was never afterward sure which she'd woken in first, and it didn't matter, because the snow was the same." },
     { n: "Her phone on the desk, lit. The girls' chat. Nobody had asked where she'd been. Her mother's thread, at the top: *call me when you wake up. love you*." },
     { n: "She called." },
+    { cg: null },
     { ifFlag: 'xmas-haechan', then: [
       { n: "In the afternoon, when the snow had stopped, she walked across the quad without deciding to, and he was there on the steps of the music building, of course he was, with his hands in his jacket pockets and his headphones round his neck, not looking at the door, looking at the street." },
       { n: "He looked at her. Flat. Then not. He'd come the long way round, too; she didn't ask how. He had two lives and he'd brought both of them, and he held out one earbud to her, and the song in it was hers, and it had an ending now." },
@@ -91,11 +93,13 @@
     { dark: false },
     { music: 'world-strangers' },
     // CG: eqx-before-light — a staircase in a quiet Korean house before dawn, one lamp left on at the top, a girl's bare feet on the seventh stair, blue light at the window.
+    { cg: 'eqx-before-light' },
     { n: "Before light. The house in Incheon, quiet, cold, the floor heating not yet on. A lamp left on at the top of the stairs. She was sitting on the seventh one." },
     { n: "She didn't remember sitting down. She sat there with her hands in her lap and listened to the house: the sea, far off; the clock in the hall; a door, somewhere below, very softly, and her father's step on the stair under her, stopping." },
     { n: "He didn't ask. He sat down on the stair below hers, a big silent man in a cardigan, and looked at the lamp." },
     { n: "Her mother's voice from the kitchen, low. *Your father hasn't slept.*" },
     { n: "Nobody said what was coming, or when, or what the date on the kitchen calendar meant. There was a date. There was a tide. The house was waiting for both, the way it always had. She'd come home before either." },
+    { cg: null },
     { ifFlag: 'xmas-haechan', then: [
       { n: "In the yard, when the light came, Haechan was by the gate with his hands in his pockets and his breath smoking, looking at the street. Two lives, both of them here this morning. He looked at her through the window. His left hand came up out of his pocket, and he showed it to her, palm out, flat, through the glass. Still got it." }
     ] },
@@ -124,8 +128,10 @@
     { dark: false },
     { music: 'world-hoax' },
     // CG: eqx-hoax-keys — a girl's hand holding a set of car keys under a winter street lamp outside a house in Seoul, a small dog's nose pressed to the glass of the front door behind her.
+    { cg: 'eqx-hoax-keys' },
     { n: "The Kims' front step, at night, in the cold, the porch light on. She was standing on it with something in her hand. Car keys. The little silver car's. She didn't know how she had them." },
     { n: "Behind the door, a dog. Nana, nose to the glass, going absolutely out of his mind." },
+    { cg: null },
     { n: "Her mother opened the door before she knocked. Of course she did. She didn't buy cover stories. She looked at her daughter on the step for a long moment and said *rice in the cooker*, and then her face went, and she pulled Solar in by the coat." },
     { n: "On the hall table, her phone. The council chat, two hundred messages. Jungwon's thread, at the top. *Home?* Just that. Her boyfriend, here, at home, the way he'd been before any of it." },
     { ifFlag: 'xmas-jihoon', then: [
@@ -157,8 +163,10 @@
     { dark: false },
     { music: 'tender' },
     // CG: eqx-stay-morning — the Iwatodai dorm lounge in early spring morning light, a girl alone at the window in a borrowed sweater, the room behind her quiet, a dog asleep across the doorway.
+    { cg: 'eqx-stay-morning' },
     { n: "Morning. The dorm. Spring, nearly. The lounge was very quiet." },
     { n: "The bridge had closed behind them. She'd felt it go. A long sigh through the whole town, like a house settling after a party. Three worlds had lost her again, and this time she'd said goodbye at the door." },
+    { cg: null },
     { ifFlag: 'eqx-xmas-grave', then: [
       { n: "She went to the cemetery in the afternoon. His stone, near the back wall. Somebody had left a bowl on the step with a plate over it. She stayed here alone. That was the shape of it now. Here, and alone, and choosing it every morning." }
     ] },
@@ -194,9 +202,11 @@
     { dark: false },
     { music: 'hopeful' },
     // CG: eqx-sun-moon-sky — a sky divided exactly in half, day on one side and night on the other, a sun and a moon level with each other on either side of a golden rope that hangs down between them to a city below.
+    { cg: 'eqx-sun-moon-sky' },
     { n: "Up the rope. All of them, the last time. And at the top, where the Well came up into the courtyard, there was no courtyard. There was sky. All of it, at once, day on one side and night on the other, exactly halved, the line between them running straight down the golden rope." },
     { n: "Haenim went on up. Solar felt her go. Out of her, gently, the way a held breath goes; up the rope, unveiled, into the day half of the sky, and stayed there. And Dalnim beside her, out of Haechan, into the night half, pale, level with her." },
     { n: "The sun and the moon. In one sky. Neither of them chasing the other." },
+    { cg: null },
     { n: "Solar didn't have a Persona anymore. Neither did Haechan. She looked at her hands. Nothing. No veil, no gold, no light. Ordinary hands. He looked at his and laughed, once, out loud, like he'd put something heavy down." },
     { n: "Everyone else kept theirs. S.E.E.S. had a world to go on looking after. But the Dark Hour went out of Iwatodai that night and never came back, red or green. Mitsuru stood in the courtyard at 12:01 and watched the town not change colour, and sat down on the edge of the well with her hand over her eyes." },
     { n: "At the very bottom of the rope, when they looked down for the last time, there was something tied to it. A ribbon. Pink. Small. Knotted to the last strand by someone with no time to do it properly. Nobody had seen it on the way down. Solar didn't untie it." },
@@ -205,6 +215,7 @@
     { s: 'elizabeth', f: 'neutral', t: "And on those nights, if you listen at the bottom, I'm told you can hear a viola. Steady. Not wide." },
     { n: "Then everyone went home. All of them. To all three worlds at once, the way she had once before; and this time, every one of them free to come back. Some chose to stay a while longer, here, freely, for nothing; it cost nothing now. Nobody was asked." },
     // CG: eqx-everyone-looks — a girl standing in ordinary spring light in a crowd of people of all ages who are all, at once, looking at her; she is looking back.
+    { cg: 'eqx-everyone-looks' },
     { n: "She woke in three places. A room with snow on the sill. A house by the sea before light. A front step in Seoul with a dog at the glass. She didn't choose. She'd never have to again." },
     { ifFlag: 'xmas-haechan', then: [{ n: "And in all three, sooner or later, him. Two lives and no moon, ordinary, hands in his pockets, not asking her anything. He'd never have to either." }] },
     { ifFlag: 'xmas-akihiko', then: [{ n: "And on the first night of spring, at the top of a rope in a courtyard by the sea, a boy with his hands open at his sides, waiting, not holding on." }] },
@@ -222,9 +233,11 @@
     { place: 'The Oka Boarding House · The Long Table', time: 'Dusk', bg: 'eqx-oka-dining-room-redhour', music: 'eerie' },
     ...roll("Before the door, there had been a roll. Names, said aloud, the way you say them at the end of a year. Nobody said them anymore. Nobody needed to."),
     // CG: eqx-every-place — a long dining table in a wooden house at an endless dusk, every place set, people of all ages sitting along it smiling with their eyes half closed, a woman in a white apron at the head with her gloved hands folded.
+    { cg: 'eqx-every-place' },
     { n: "It was always dusk at the boarding house. That was the first thing she stopped noticing. The light lay long and gold through the shoji, an equinox light, day and night exactly the same length and neither of them ever ending, and the table was always set." },
     { n: "Everyone was there. Everyone who'd come through the door on Christmas Eve behind her. They sat down the long table in the gold, eating, laughing, passing the pickles. Nobody ever had to go home. Nobody was ever the one nobody stopped for. Mrs. Oka went up and down behind the chairs with the teapot, and remembered everyone's tea." },
     { n: "And every evening, after supper, she touched someone on the shoulder, gently, and said *come and help me in the kitchen, child*, and they got up, smiling, and went." },
+    { cg: null },
     { n: "From the next room, after, a sound. Humming. A lullaby. Something wet, and patient, and slow. Everyone at the table heard it. Everyone went on smiling. They'd said yes." },
     { n: "In the morning, which was dusk, there was one chair fewer. Nobody moved the table. It simply fit." },
     { n: "Some of them, she never took to the kitchen. Haechan. Jungwon. Yunjin. Hanni and Hyein. Jihoon. Minji. Jaehyun. Akihiko. Yukari. The six parents, side by side, the mothers' seams aching in the gold. She didn't eat them. She kept them. They sat at the table in their places, asleep with their eyes open, smiling, and she laid their places every night, and cleared them, and laid them again." },
