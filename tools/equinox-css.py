@@ -29,12 +29,23 @@ EXACT = {'ff4f9e': 'd7102c', 'ff8cc0': 'ff5a5f', 'ffd6e8': 'f6d0d2', 'fff4f9': '
          'b0185e': 'a00d24', '3a1028': '3a0710', '1b0b15': '1b0507', 'ffb3d6': 'ff9a9e'}
 
 
+# The battle page's own UI greens, blues and purples (Kat, Nov 22: the Well's fights still looked like Solstice): HP bars,
+# "good" / heal / stat-up colours, the navigator panel, buff and enemy-turn chips, resist / drain tags. Battle copies only;
+# element and ailment colours (fire, ice, freeze, fear…) stay as they are so they still read at a glance.
+BATTLE_EXACT = {'7dffc0': 'f3d6a4', '47e6a0': '8f0b1f', '0c6a40': '6e3a10', '1d6b4a': '6e3a10', '2b62d9': '6a4a46', '0b1a5a': '1a0f0f', '1b3f8f': '2a1a1a',
+                '7fb6ff': 'c9a2a5', '6a7cff': '9a7f7c', '3fd28c': 'f3d6a4', '2f6e74': '4a0a12', '4b9bff': 'c9a2a5', '3a1a55': '3a0710',
+                'e6d0ff': 'f6d0d2', 'a98bff': 'c9a2a5', 'c07bff': 'c9a2a5'}
+
+
 GREEN = False  # set per rule: inside Dark Hour rules the Dark Hour's green turns red too (Kat, Nov 15: Equinox's Dark Hour is red)
 DH_SEL = re.compile(r'g-dh|gs-tint|darkhour|dark-hour|\.dh\b|g-hud\.dark|is-dark')
 
 
 def shift(r, g, b):
     k = '%02x%02x%02x' % (r, g, b)
+    if BASE == 'battle' and k in BATTLE_EXACT:
+        v = BATTLE_EXACT[k]
+        return tuple(int(v[i:i + 2], 16) for i in (0, 2, 4))
     if k in EXACT:
         v = EXACT[k]
         return tuple(int(v[i:i + 2], 16) for i in (0, 2, 4))

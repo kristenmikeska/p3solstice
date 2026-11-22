@@ -21,7 +21,7 @@
 .bt-mi.sel { background: var(--paper); color: var(--deep); box-shadow: 6px 6px 0 var(--deep); }
 .bt-mi.sel .bt-ico { color: var(--deep); }
 .bt-mi.sel .r { color: var(--acc-dk); }
-.bt-mi.sel .r.hp { color: #0c6a40; }
+.bt-mi.sel .r.hp { color: #6e3a10; }
 .bt-mi.sel::after { border-right-color: var(--acc); filter: drop-shadow(2px 2px 0 var(--deep)); }
 .bt-menu li:has(> .bt-mi.sel)::before { content: ""; position: absolute; z-index: 0; left: -26px; right: -34px; top: -11px; bottom: -13px; pointer-events: none;
   background: linear-gradient(100deg, var(--acc) 0%, var(--acc-hi) 55%, var(--acc) 100%); clip-path: polygon(0 66%, 100% 0, 100% 30%, 3% 100%);

@@ -200,5 +200,18 @@
     ['Solar, Haenim reacted to something in this room. Does it feel familiar?', 'neutral']);
 
   // battle.js: the hub, the barrier and the stairs (unset = Tartarus's words).
-  D.dungeon = { name: 'The Well', caps: 'THE WELL', up: 'down', higher: 'deeper', climb: 'Go on down', top: 'Bottom', hint: 'Go as deep as you like', entrance: 'The mouth of the Well', tonight: 'Tonight’s descent', floor: n => `B${n}F` };
+  D.dungeon = { name: 'The Well', caps: 'THE WELL', up: 'down', higher: 'deeper', climb: 'Go on down', top: 'Bottom', hint: 'Go as deep as you like', entrance: 'The mouth of the Well', tonight: 'Tonight’s descent', floor: n => `B${n}F`, keep: 'Keep going down' };
+  // Nov 22 (Kat: the Well still said Tartarus): the key, Fuuka's lines that named the tower, two events' wording.
+  if (D.items && D.items.tartarus_key) Object.assign(D.items.tartarus_key, { name: 'Well Key', desc: 'An old iron key on a wet string. Opens one locked chest in the Well.' });
+  Object.assign(D.nav, {
+    arrive: ['Something’s waiting right at the bottom of the stairs.', 'neutral'],
+    locked: ['It’s locked. A Well Key would open it.', 'neutral'],
+    sealed: ['The way down is sealed for now. The Well hasn’t opened any deeper.', 'neutral'],
+    vault: ['A vault! A Well Key would open it… or its guards will, if you beat them.', 'neutral']
+  });
+  const TTW = W.FemcTartarus;
+  (TTW && TTW.EVENTS || []).forEach(e => {
+    if (e.id === 'lift') e.body = e.body.replace('Tartarus doesn’t have elevators.', 'The Well doesn’t have elevators.');
+    if (e.id === 'charm') e.body = e.body.replace('on the way up', 'on the way down');
+  });
 })();

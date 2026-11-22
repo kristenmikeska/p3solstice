@@ -33,6 +33,9 @@
    window.__ttArrive (an event id forces an arrival event; false: none). */
 window.FemcTartarus = (() => {
   const D = window.FEMC_BATTLE_DATA;
+  // Inside Equinox the dungeon is the Well and its key the Well Key (well.js, loaded after this file: read when used).
+  const dunName = () => (D && D.dungeon && D.dungeon.name) || 'Tartarus';
+  const keyName = () => (D && D.items && D.items.tartarus_key && D.items.tartarus_key.name) || 'Tartarus Key';
   if (!D) return null;
   const P = D.progression;
   const pick = (R, a) => a[Math.floor(R() * a.length)];
@@ -438,8 +441,8 @@ window.FemcTartarus = (() => {
       if (n.opened) return null;
       const keys = c.save.items.tartarus_key || 0;
       const v = await panel(c, floor, { bg: TREASURE, cls: 'chest locked tt-vault', title: 'A VAULT', name: 'vault',
-        body: `<p>A door of banded iron set into the wall, a heavy lock in the middle, and Shadows curled asleep in front of it.</p><p class="tt-note">${keys ? `You have ${keys} Tartarus Key${keys > 1 ? 's' : ''}.` : 'No key? Its guards might have one on them.'}</p>`,
-        buttons: [{ v: 'key', label: 'Use a Tartarus Key', pink: !!keys, off: !keys }, { v: 'fight', label: 'Wake the guards', pink: !keys, small: 'Strong Shadows' }, { v: 'no', label: 'Leave it' }], fuuka: c.navLine('vault') });
+        body: `<p>A door of banded iron set into the wall, a heavy lock in the middle, and Shadows curled asleep in front of it.</p><p class="tt-note">${keys ? `You have ${keys} ${keyName()}${keys > 1 ? 's' : ''}.` : 'No key? Its guards might have one on them.'}</p>`,
+        buttons: [{ v: 'key', label: `Use a ${keyName()}`, pink: !!keys, off: !keys }, { v: 'fight', label: 'Wake the guards', pink: !keys, small: 'Strong Shadows' }, { v: 'no', label: 'Leave it' }], fuuka: c.navLine('vault') });
       if (v === 'key' && keys) { c.save.items.tartarus_key--; if (!c.save.items.tartarus_key) delete c.save.items.tartarus_key; c.mark('vault-key'); }
       else if (v === 'fight') {
         const r = await c.fight({ group: n.guard, strong: true });
@@ -570,7 +573,7 @@ window.FemcTartarus = (() => {
           body: zen ? '<p>There are no more stairs. Above the last floor there’s only sky, and the sun in it, very close.</p>'
             : wait ? '<p>The door at the top is warm now, and it gives a little under your hand. Not tonight.</p>'
             : floor.top ? '<p>The stairs end at a door with no handle. Whatever is past it isn’t for tonight.</p>' : `<p>The way up is sealed. ${esc(floor.block)} hasn’t opened any higher yet.</p>`,
-          buttons: [{ v: 'no', label: 'Back to the map', pink: true }, { v: 'leave', label: 'Leave Tartarus' }], fuuka: c.navLine(zen ? 'zenithTop' : wait ? 'climbWait' : 'sealed') });
+          buttons: [{ v: 'no', label: 'Back to the map', pink: true }, { v: 'leave', label: `Leave ${dunName()}` }], fuuka: c.navLine(zen ? 'zenithTop' : wait ? 'climbWait' : 'sealed') });
         if (v === 'leave') { c.mark('leave'); return 'leave'; }
         return null;
       }
@@ -1025,7 +1028,7 @@ window.FemcTartarus = (() => {
     const t = look(n);
     if (t === 'guardian') { const d = D.enemies[(n.group || [n.kind || ''])[0].split('@')[0]] || {}; return n.cleared ? '<b>Guardian</b><span>Beaten. The way to the stairs is clear.</span>' : `<b>Guardian</b><span>${esc(d.name || 'Guardian')} · it blocks the stairs. Strong; beat it once.</span>`; }
     if (t === 'super') { const d = D.enemies[n.kind || ''] || {}; return n.cleared ? '<b>Sealed door</b><span>Beaten. Its seal is broken.</span>' : `<b>Sealed door</b><span>${esc(d.name || 'Something')} · Lv ${d.lvl || '?'}. Optional and far stronger than this floor.</span>`; }
-    if (t === 'vault') return `<b>Vault</b><span>${n.opened ? 'Opened.' : 'Sealed. A Tartarus Key opens it, or beat its guards.'}</span>`;
+    if (t === 'vault') return `<b>Vault</b><span>${n.opened ? 'Opened.' : `Sealed. A ${keyName()} opens it, or beat its guards.`}</span>`;
     if (t === 'puzzle') return `<b>Puzzle</b><span>${n.used ? 'Done here.' : `A ${esc((PUZZLES[n.puzzle] || PUZZLES.lantern).name)}. Solve it for a chest.`}</span>`;
     if (t === 'rest') return `<b>Rest spot</b><span>${n.used ? 'You rested here.' : 'Recover 35% HP and SP. Once.'}</span>`;
     if (t === 'rare') { const d = D.enemies[(n.group || ['golden_hand'])[0].split('@')[0]] || {}; return n.cleared ? '<b>Rare Shadow</b><span>Caught.</span>' : `<b>Rare Shadow</b><span>${esc(d.name || 'A golden Shadow')} · big rewards. It runs${n.flee != null ? ` in ${n.flee} move${n.flee === 1 ? '' : 's'}` : ''}, and on round 3 of a fight.</span>`; }

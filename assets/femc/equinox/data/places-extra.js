@@ -37,4 +37,16 @@
   add('outdoor', 'eqx-temple-cemetery-', 'eqx-shrine-plum', 'eqx-station-steps-night');
   add('sealed', 'eqx-hagakure-ramen', 'eqx-gym-graduation');
   add('none', 'eqx-well-');
+  // Nov 22: every older Equinox background sorted by eye (unlisted = indoors with a window, as before).
+  add('outdoor', 'eqx-archery-range-', 'eqx-cafe-terrace-', 'eqx-courtyard-well-', 'eqx-dorm-street-night', 'eqx-ema-rack-night',
+    'eqx-fishing-pier', 'eqx-guesthouse-roof-', 'eqx-guesthouse-dawn', 'eqx-harbor-', 'eqx-hydrofoil', 'eqx-incheon-empty-lot',
+    'eqx-iwatodai-corner-lot', 'eqx-iwatodai-dorm-street-dusk', 'eqx-iwatodai-konbini-day', 'eqx-kirijo-lot-evening', 'eqx-mall-alley-dusk',
+    'eqx-municipal-courts', 'eqx-naganaki-flat-stones', 'eqx-noodle-stall-rain', 'eqx-oka-back-yard', 'eqx-oka-garden-dawn',
+    'eqx-oka-garden-rain', 'eqx-oka-garden-shoji', 'eqx-oka-garden$', 'eqx-oka-gate', 'eqx-oka-veranda-', 'eqx-port-island-beach',
+    'eqx-port-island-bridge-night', 'eqx-riverside-', 'eqx-seaside-', 'eqx-shrine-offering-shelf', 'eqx-shrine-playground',
+    'eqx-shrine-steps-', 'eqx-station-postbox', 'eqx-tennis-courts-rain', 'eqx-tsukimi');
+  add('sealed', 'eqx-arcade-closed', 'eqx-haunted-house', 'eqx-laundry-booth', 'eqx-boutique-fitting-room', 'eqx-wilduck-restroom');
+  // the Red Hour and the Velvet Room have no town weather
+  add('none', 'eqx-oka-dining-room-redhour', 'eqx-oka-hall-redhour', 'eqx-oka-garden-red$', 'eqx-paulownia-atrium-redhour',
+    'eqx-port-island-harbor-red-hour', 'eqx-club-red', 'eqx-darkhour-', 'eqx-velvetroom');
 })();

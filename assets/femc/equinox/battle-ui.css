@@ -73,3 +73,26 @@
   background: var(--eq-crim); clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%); text-shadow: .05em .05em 0 var(--eq-ink); }
 @keyframes eqx-slam { 0% { opacity: 0; transform: scale(2.4) rotate(-8deg); } 18% { opacity: 1; transform: scale(.94) rotate(-4deg); } 30% { transform: scale(1) rotate(-4deg); } 75% { opacity: 1; } 100% { opacity: 0; transform: translateX(30vw) skewX(-30deg) rotate(-4deg); } }
 @media (prefers-reduced-motion: reduce) { .eqx-cdial *, .eqx-depth *, .eqx-rings *, .bt-mi.sel > span { animation: none !important; transition: none !important; } .eqx-slam { display: none; } }
+
+/* ── Nov 22 (Kat: the Well's fights still looked like Solstice) ──
+   Bars as in the Equilux mockup: HP blood, SP bone. Map rooms: battle.js writes each room's Solstice colour inline (--c); these
+   win over it (!important) with Equinox's reds, ambers and bone, so every room still reads apart. The icons themselves are the
+   red copies (equinox/battle/faces.js, tools/equinox-icons.py). */
+:root { --hp: #e8323f; --sp: #f6efe9; }
+.bt-mapsvg .node.t-shadow { --c: #d7102c !important; }
+.bt-mapsvg .node.t-shadow.strong, .bt-mapsvg .node.t-guardian { --c: #ff3b3b !important; }
+.bt-mapsvg .node.t-chest, .bt-mapsvg .node.t-vault { --c: #e2b04a !important; }
+.bt-mapsvg .node.t-rare { --c: #ffcf7a !important; }
+.bt-mapsvg .node.t-locked { --c: #c98a5a !important; }
+.bt-mapsvg .node:is(.t-clock, .t-trap) { --c: #ff7a3d !important; }
+.bt-mapsvg .node.t-access { --c: #f6efe9 !important; }
+.bt-mapsvg .node.t-stairs { --c: #ff9a8a !important; }
+.bt-mapsvg .node.t-event { --c: #e07a7a !important; }
+.bt-mapsvg .node:is(.t-empty, .t-start) { --c: #8a6a6c !important; }
+.bt-mapsvg .node:is(.t-shrine, .t-altar) { --c: #c9a2a5 !important; }
+.bt-mapsvg .node.t-puzzle { --c: #f6d0d2 !important; }
+.bt-mapsvg .node.t-rest { --c: #f3d6a4 !important; }
+.bt-mapsvg .node.t-crack { --c: #b8a0a0 !important; }
+.bt-mapsvg .node.t-super { --c: #8f0b1f !important; }
+/* Tartarus's room backdrops (treasure, access point…) are green-lit: tinted toward the Well's red where they show in Equinox. */
+[style*="bg/tartarus-"] { filter: hue-rotate(-130deg) saturate(1.3) brightness(.85); }

@@ -33,6 +33,9 @@
   // Another game's dungeon (Persona 3: Equinox's Well: assets/femc/equinox/battle/well.js sets D.dungeon): its name, which way the
   // stairs go and how floors are written, on the hub, the barrier, the stairs and the floor label. Unset: Tartarus, as always.
   const DUN = Object.assign({ name: 'Tartarus', caps: 'TARTARUS', up: 'up', higher: 'higher', climb: 'Climb', top: 'Top', floor: n => `${n}F`, hint: 'Climb as far as you like', entrance: 'The Tartarus entrance', tonight: 'Tonight’s climb' }, D.dungeon || {});
+  // The dungeon's name inside a sentence ('the Well') and its key's name (well.js renames the Tartarus Key in Equinox, Nov 22).
+  const DN = DUN.name.replace(/^The /, 'the '), KEYNAME = (D.items && D.items.tartarus_key && D.items.tartarus_key.name) || 'Tartarus Key';
+  const KEEP = DUN.keep || 'Keep climbing';
   const TT = window.FemcTartarus || null; // Tartarus's newer rooms, puzzles, events, loot and chatter (tartarus.js)
   const PROTO_KEY = 'kg-femc-battle-proto', UNI_KEY = 'kg-femc-revamp-settings';
   // The old page-jump handoff: the life sim now runs the fight in its own page.
@@ -732,7 +735,7 @@
     { k: 'rushWhere', label: 'Rush allowed in', opts: [['normal', 'Normal rooms'], ['strong', '+ Strong rooms'], ['all', 'Every fight']], desc: v => RUSH_WHERE[v] },
     { k: 'rushStop', label: 'Rush stops below', opts: [[30, '30% HP'], [50, '50% HP']], desc: v => `Rush hands control back when anyone drops below ${v}% HP, or Solar below 50%.` },
     { k: 'rushPace', label: 'Rush pace', opts: [['fast', 'Fast'], ['normal', 'Normal (Auto)']], desc: v => (v === 'normal' ? 'Rush plays at your battle speed and the tag reads AUTO. Smoother if Rush lags.' : 'Rush doubles your battle speed while it runs.') },
-    { k: 'easySkip', label: 'Skip easy fights', opts: [['off', 'Off'], ['on', 'On']], desc: () => 'Skip a Tartarus fight your party far outlevels (average 8+ levels over its strongest Shadow; 15+ for a Strong room): you go straight to the results with the usual rewards. Rare Shadows, guardians, superbosses, full moons, the Reaper and story fights are always fought.' },
+    { k: 'easySkip', label: 'Skip easy fights', opts: [['off', 'Off'], ['on', 'On']], desc: () => 'Skip a fight in ' + DN + ' that your party far outlevels (average 8+ levels over its strongest Shadow; 15+ for a Strong room): you go straight to the results with the usual rewards. Rare Shadows, guardians, superbosses, full moons, the Reaper and story fights are always fought.' },
     { k: 'shake', label: 'Screen shake', opts: ON_OFF, desc: () => 'The screen shakes on criticals, weaknesses and All-Out Attacks.' },
     { k: 'calm', label: 'Reduce flashes', opts: OFF_ON, desc: () => 'Softens white flashes and bursts (Evoker, Theurgy, lightning, criticals).' },
     { k: 'numbers', label: 'Damage numbers', opts: ON_OFF, desc: () => 'Damage and healing numbers. WEAK, CRITICAL and the rest still show.' },
@@ -1694,9 +1697,9 @@
       const names = [...new Set(n.group.map(k => D.enemies[k.split('@')[0]].name))];
       return `<b>${n.strong ? 'Strong Shadows' : 'Shadows'}</b><span>${esc(names.join(' · '))}${n.strong ? ' · tougher, better rewards' : ''}</span>`;
     }
-    if (n.type === 'chest' || n.type === 'locked') return `<b>${esc(r.name)}</b><span>${n.opened ? 'Already opened.' : n.type === 'locked' ? `Needs a Tartarus Key (you have ${save.items.tartarus_key || 0}).` : 'Something glints inside.'}</span>`;
+    if (n.type === 'chest' || n.type === 'locked') return `<b>${esc(r.name)}</b><span>${n.opened ? 'Already opened.' : n.type === 'locked' ? `Needs a ${KEYNAME} (you have ${save.items.tartarus_key || 0}).` : 'Something glints inside.'}</span>`;
     if (n.type === 'clock') return `<b>Clock</b><span>${n.used ? 'It has stopped chiming.' : 'Heals everyone fully and clears fatigue. Once.'}</span>`;
-    if (n.type === 'access') return `<b>Access point</b><span>Saves your progress. You can leave Tartarus from here.</span>`;
+    if (n.type === 'access') return `<b>Access point</b><span>Saves your progress. You can leave ${DN} from here.</span>`;
     if (n.type === 'stairs') return `<b>Stairs</b><span>The way up.</span>`;
     if (n.type === 'event') return `<b>Something here</b><span>${n.used ? 'Quiet now.' : 'Fuuka senses something odd.'}</span>`;
     if (n.type === 'shrine') return `<b>Night Orchid</b><span>${n.used ? 'The orchids have closed.' : 'A small shrine: 30% HP and SP. Once.'}</span>`;
@@ -1863,8 +1866,8 @@
     if (n.type === 'locked' && !n.opened) {
       const keys = save.items.tartarus_key || 0, pickOk = !!TP().lockpick && !run.map.picked;
       const v = await roomPanel({ bg: T, cls: 'chest locked', kicker: `${floor.label} · ${floor.block}`, title: 'LOCKED CHEST', name: 'locked',
-        body: `<p>An iron-banded chest with an old brass lock. ${keys ? `You have ${keys} Tartarus Key${keys > 1 ? 's' : ''}.` : 'Mayoido Antiques sells Tartarus Keys.'}</p>`,
-        buttons: (pickOk ? [{ v: 'pick', label: 'Pick the lock', pink: true, small: 'Lockpick · once a floor' }] : []).concat([{ v: 'open', label: 'Use a Tartarus Key', pink: !pickOk, off: !keys }, { v: 'no', label: 'Leave it' }]), fuuka: navLine('locked') });
+        body: `<p>An iron-banded chest with an old brass lock. ${keys ? `You have ${keys} ${KEYNAME}${keys > 1 ? 's' : ''}.` : `Mayoido Antiques sells ${KEYNAME}s.`}</p>`,
+        buttons: (pickOk ? [{ v: 'pick', label: 'Pick the lock', pink: true, small: 'Lockpick · once a floor' }] : []).concat([{ v: 'open', label: `Use a ${KEYNAME}`, pink: !pickOk, off: !keys }, { v: 'no', label: 'Leave it' }]), fuuka: navLine('locked') });
       if (v === 'pick' && pickOk) {
         run.map.picked = true; n.opened = true; grant(n.chest); sfx('unlock'); mark('lockpick'); mark('locked-open');
         await roomPanel({ bg: T, cls: 'chest', kicker: 'Lockpick', title: 'RARE TREASURE', body: lootHtml(n.chest), name: 'chest-rare' });
@@ -1913,8 +1916,8 @@
         const extraBtn = tpa.moodPick ? [{ v: 'mood', label: 'Pick a mood', small: mood ? `Next floor: ${mood[1]}` : 'Yunjin · sad, angry or shoes' }] : [];
         const v = await roomPanel({ bg: AP, cls: 'access', kicker: `${floor.label} · ${floor.block}`, title: 'ACCESS POINT', name: 'access',
           body: `<p>${better ? `Progress saved. Next time you can start from <b>${esc(floor.label)}</b>.` : 'A green terminal hums quietly.'}</p>${notes.map(t => `<p class="bt-perknote">${esc(t)}</p>`).join('')}`,
-          buttons: BR ? [{ v: 'stay', label: 'Keep climbing', pink: true }, { v: 'menu', label: 'Menu', small: 'Party · Equipment · Items' }, { v: 'tree', label: 'Skills', small: `Haenim · ${save.pts} SP` }].concat(extraBtn, [{ v: 'leave', label: 'Leave Tartarus' }])
-            : [{ v: 'stay', label: 'Keep climbing', pink: true }, { v: 'equip', label: 'Equip' }, { v: 'party', label: 'Party' }, { v: 'tree', label: 'Haenim’s Tree', small: `${save.pts} SP` }].concat(extraBtn, [{ v: 'leave', label: 'Leave Tartarus' }]),
+          buttons: BR ? [{ v: 'stay', label: KEEP, pink: true }, { v: 'menu', label: 'Menu', small: 'Party · Equipment · Items' }, { v: 'tree', label: 'Skills', small: `Haenim · ${save.pts} SP` }].concat(extraBtn, [{ v: 'leave', label: 'Leave Tartarus' }])
+            : [{ v: 'stay', label: KEEP, pink: true }, { v: 'equip', label: 'Equip' }, { v: 'party', label: 'Party' }, { v: 'tree', label: 'Haenim’s Tree', small: `${save.pts} SP` }].concat(extraBtn, [{ v: 'leave', label: 'Leave Tartarus' }]),
           fuuka: navLine('access') });
         if (v === 'mood') {
           // Yunjin's Sad, Angry or Shoes: a mood for the next floor's fights.
@@ -5173,7 +5176,7 @@
         <div class="bt-mem-grid">${all.filter(m => m.world === w).map(m => save.memories.includes(m.id)
           ? `<button type="button" class="bt-btn bt-mem" data-mem="${m.id}"><img src="${m.img}" alt="${esc(m.title)}" loading="lazy"><b>${esc(m.title)}</b></button>`
           : '<div class="bt-mem lock"><span>?</span></div>').join('')}</div></section>`).join('')}</div>
-      <p class="bt-hub-hint" style="text-align:center">Fragments turn up in Tartarus event rooms. Each one gives Haenim’s tree a skill point.</p>`, 'bt-tree bt-memscr');
+      <p class="bt-hub-hint" style="text-align:center">Fragments turn up in ${DN}’s event rooms. Each one gives Haenim’s tree a skill point.</p>`, 'bt-tree bt-memscr');
     el.querySelector('[data-act="back"]').addEventListener('click', () => { sfx('back'); ctl = null; onClose(); });
     el.querySelectorAll('[data-mem]').forEach(b => b.addEventListener('click', () => {
       const m = all.find(x => x.id === b.dataset.mem);
