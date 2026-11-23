@@ -40,7 +40,7 @@
   // Nov 22: every older Equinox background sorted by eye (unlisted = indoors with a window, as before).
   add('outdoor', 'eqx-archery-range-', 'eqx-cafe-terrace-', 'eqx-courtyard-well-', 'eqx-dorm-street-night', 'eqx-ema-rack-night',
     'eqx-fishing-pier', 'eqx-guesthouse-roof-', 'eqx-guesthouse-dawn', 'eqx-harbor-', 'eqx-hydrofoil', 'eqx-incheon-empty-lot',
-    'eqx-iwatodai-corner-lot', 'eqx-iwatodai-dorm-street-dusk', 'eqx-iwatodai-konbini-day', 'eqx-kirijo-lot-evening', 'eqx-mall-alley-dusk',
+    'eqx-iwatodai-corner-lot', 'eqx-iwatodai-dorm-street-dusk', 'eqx-iwatodai-overpass-east-dusk', 'eqx-iwatodai-konbini-day', 'eqx-kirijo-lot-evening', 'eqx-mall-alley-dusk',
     'eqx-municipal-courts', 'eqx-naganaki-flat-stones', 'eqx-noodle-stall-rain', 'eqx-oka-back-yard', 'eqx-oka-garden-dawn',
     'eqx-oka-garden-rain', 'eqx-oka-garden-shoji', 'eqx-oka-garden$', 'eqx-oka-gate', 'eqx-oka-veranda-', 'eqx-port-island-beach',
     'eqx-port-island-bridge-night', 'eqx-riverside-', 'eqx-seaside-', 'eqx-shrine-offering-shelf', 'eqx-shrine-playground',

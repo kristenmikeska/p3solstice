@@ -247,6 +247,38 @@
     hand = null; // the HUD's hand starts the new day where the card left it
   }
 
+  /* ── Flip phone: the Red Hour glitches and read receipts (texts pass, Nov 22) ──
+     equinox/data/texts.js marks a message `glitch: true` (+ `stamp`: a wrong-day stamp, "Returned · unread") or `sys: true`
+     (a read receipt from a home that never answers). The engine copies the message and ignores the fields; ui.js draws the
+     bubble with only its text, so this finds each new .g-ph-msg in the phone by its text (every glitch / receipt text is
+     unique in texts.js) and adds .eqx-glitch / .eqx-sys and data-stamp. Look: equinox/game.css. */
+  let phoneMarks = null;
+  function phoneMarksOf() {
+    if (phoneMarks) return phoneMarks;
+    phoneMarks = new Map();
+    const T = window.FEMC_GAME_TEXTS || {};
+    const note = m => { if (m && (m.glitch || m.sys) && typeof m.t === 'string') phoneMarks.set(m.t, m); };
+    [...(T.texts || []), ...(T.ambient || [])].forEach(t => {
+      (t.msgs || []).forEach(note);
+      (t.reply || []).forEach(o => (o.then || []).forEach(note));
+    });
+    return phoneMarks;
+  }
+  function markBubble(p) {
+    if (!p.classList?.contains('g-ph-msg') || p.dataset.eqxSeen) return;
+    p.dataset.eqxSeen = '1';
+    const last = p.lastChild, text = last && last.nodeType === 3 ? last.data : null;
+    const m = text != null && phoneMarksOf().get(text);
+    if (!m) return;
+    if (m.sys) p.classList.add('eqx-sys');
+    if (m.glitch) { p.classList.add('eqx-glitch'); if (m.stamp) p.dataset.stamp = m.stamp; }
+  }
+  function hookPhone(ov) {
+    ov.querySelectorAll('.g-ph-msg').forEach(markBubble);
+    new MutationObserver(recs => recs.forEach(r => r.addedNodes.forEach(n => { if (n.nodeType === 1) { markBubble(n); n.querySelectorAll?.('.g-ph-msg').forEach(markBubble); } })))
+      .observe(ov, { childList: true, subtree: true });
+  }
+
   /* ── Watchers ── */
   function start() {
     const app = document.getElementById('g-app');
@@ -267,8 +299,9 @@
       if (n.classList.contains('gs')) hookScene(n);
       else if (n.classList.contains('g-fm-ov')) hookMenu(n);
       else if (n.classList.contains('g-datecard')) hookDateCard(n);
+      else if (n.classList.contains('g-phone-ov')) hookPhone(n);
     };
-    document.querySelectorAll('body > .gs, body > .g-fm-ov, body > .g-datecard').forEach(each);
+    document.querySelectorAll('body > .gs, body > .g-fm-ov, body > .g-datecard, body > .g-phone-ov').forEach(each);
     new MutationObserver(recs => recs.forEach(r => r.addedNodes.forEach(each))).observe(document.body, { childList: true });
   }
   window.FemcEquilux = { dial, dialSvg, angOf, forward, flags };

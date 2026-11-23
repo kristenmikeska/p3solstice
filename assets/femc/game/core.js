@@ -1739,6 +1739,15 @@ window.FemcGame = (() => {
     if (e.ranksBelow && !Object.entries(e.ranksBelow).every(([id, r]) => progress(id).rank < r)) return false;
     if (e.route && !routeFits(e.route)) return false;
     if (e.heading && !headingIs(e.heading)) return false;
+    /* spentWith / spentOn (Equinox's walks home, Nov 22 2026; equinox/data/walks.js; no Solstice routine sets either): the free
+       slot just before this one (after school for an evening routine, the evening for a late one) was spent with that link,
+       in time together that didn't rank up today and isn't lost (deadLink); or (spentOn: tag prefixes, e.g. ['job:', 'act:'])
+       on a job or an activity out. */
+    if (e.spentWith || e.spentOn) {
+      const tag = String(S.spent[`${d}-${SLOT_ORDER[SLOT_ORDER.indexOf(slot) - 1]}`] || '');
+      if (e.spentWith && (tag !== e.spentWith || deadLink(e.spentWith) || Object.values(progress(e.spentWith).rankDay || {}).includes(d))) return false;
+      if (e.spentOn && ![].concat(e.spentOn).some(p => tag.startsWith(p))) return false;
+    }
     return true;
   }
   // { link: 'romance' | 'friend' | 'none' (no route yet) } for routines and run-ins; a reversed link fits nothing.

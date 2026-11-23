@@ -85,3 +85,16 @@
 .g-banner:not(.g-news) { position: relative; }
 .g-banner:not(.g-news)::before { content: ''; position: absolute; left: -12px; top: -14px; width: 32px; height: 32px; pointer-events: none; transform: rotate(-12deg);
   background: url("art/phone-closed.webp?v=1") center / contain no-repeat; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .5)); }
+
+/* ── The flip phone's Red Hour glitches and read receipts (texts pass, Nov 22; data/texts.js, marked by ui.js "Flip phone") ──
+   .eqx-sys: a home's read receipt ("Read · 2:12 AM"): no bubble, small, bone-grey, under her last message on the right.
+   .eqx-glitch: a message that shouldn't be there: a faint red split, a rare flicker, and its stamp (data-stamp) in red
+   under it. Blood red and black only. Reduce flashes / reduced motion / Performance: no flicker. */
+.g-phone-ov .g-ph-msg.eqx-sys { background: none !important; border: 0 !important; box-shadow: none !important; margin-left: auto; padding: 0 6px;
+  max-width: 80%; text-align: right; font-size: .72em; font-style: italic; letter-spacing: .06em; color: rgba(214, 196, 180, .55); }
+.g-phone-ov .g-ph-msg.eqx-glitch { position: relative; text-shadow: 1px 0 rgba(201, 51, 63, .8), -1px 0 rgba(0, 0, 0, .65);
+  box-shadow: inset 0 0 0 1px rgba(201, 51, 63, .45); animation: eqx-ph-flick 6.5s steps(1) infinite; }
+.g-phone-ov .g-ph-msg.eqx-glitch[data-stamp]::after { content: attr(data-stamp); display: block; margin-top: 5px;
+  font: 600 .64em/1.2 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .14em; text-transform: uppercase; color: #c9333f; opacity: .9; }
+@keyframes eqx-ph-flick { 0%, 93%, 100% { transform: none; opacity: 1; } 94% { transform: translateX(2px); opacity: .55; } 95.5% { transform: translateX(-1px); opacity: .85; } }
+html.eqx-calm .g-phone-ov .g-ph-msg.eqx-glitch, html.eqx-still .g-phone-ov .g-ph-msg.eqx-glitch { animation: none; }

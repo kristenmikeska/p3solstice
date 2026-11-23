@@ -49,7 +49,11 @@ window.FEMC_GAME_CALENDAR = {
     '4/8': 'Opening Ceremony', '4/29': 'Golden Week', '5/1': 'Golden Week', '5/2': 'Golden Week', '5/3': 'Golden Week', '5/4': 'Golden Week', '5/5': 'Golden Week',
     '7/20': 'Closing Ceremony', '9/1': 'Second Term', '10/29': 'Culture Festival', '10/30': 'Culture Festival',
     '12/22': 'Closing Ceremony', '12/24': 'Christmas Eve', '12/25': 'Christmas', '12/31': "New Year's Eve", '1/8': 'Third Term',
-    '2/3': 'Setsubun', '2/14': "Valentine's Day", '3/4': 'Graduation'
+    '2/3': 'Setsubun', '2/14': "Valentine's Day", '3/4': 'Graduation',
+    // The old customs (data/customs.js, side life Nov 22): folk rites on the phone's calendar. A day that's already a holiday or
+    // has a label above keeps it (12/31 New Year's Eve).
+    '5/10': 'Kōshin Night', '6/16': 'Dano', '6/30': 'Nagoshi no Harae', '8/13': 'Obon · Welcome Fire', '9/9': 'Chrysanthemum Day',
+    '10/20': 'The Thirteenth Night', '11/9': 'Boar Day', '1/7': 'Nanakusa', '2/8': 'First Horse Day', '2/17': 'Daeboreum'
   },
   trips: [],
   // Mon-Thu of the same term weeks as Solstice's (one day earlier in 2010); results the following Monday or Saturday.
