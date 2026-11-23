@@ -49,6 +49,13 @@
 .t10 .fg { position: absolute; z-index: 1; right: 14%; bottom: 0; width: 46px; height: 150px; background: #000; border-radius: 45% 45% 8% 8% / 18% 18% 4% 4%; box-shadow: 0 0 30px 10px rgba(0, 0, 0, .7); }
 .t10 .fg::before, .t10 .fg::after { content: ""; position: absolute; top: 18px; width: 4px; height: 4px; border-radius: 50%; background: #ff2a2a; box-shadow: 0 0 6px #ff2a2a; } .t10 .fg::before { left: 15px; } .t10 .fg::after { right: 15px; }
 .t10 .m { position: absolute; z-index: 1; left: 14px; bottom: 30px; width: 55%; height: 8px; background: var(--blood); } .t10 .m::after { content: ""; position: absolute; inset: 0 30% 0 0; background: var(--red); }
+.t11 { background: #000 !important; } .t11::after { display: none; }
+.t11 .gl { position: absolute; left: 0; right: 0; top: 70%; height: 3px; background: #3d0e14; }
+.t11 .cn { position: absolute; left: 52%; top: 36%; width: 46%; height: 40%; background: radial-gradient(ellipse at 0 50%, rgba(246, 239, 233, .28), rgba(143, 11, 31, .18) 45%, transparent 75%); clip-path: polygon(0 45%, 100% 0, 100% 100%, 0 55%); }
+.t11 .p { position: absolute; z-index: 1; bottom: 30%; width: 14px; height: 58px; border: 2px solid var(--red); border-radius: 8px 8px 3px 3px; background: #0b0304; } .t11 .p::before { content: ""; position: absolute; left: -1px; top: -16px; width: 12px; height: 12px; border-radius: 50%; border-width: 2px; border-style: solid; border-color: inherit; background: #0b0304; }
+.t11 .p.a { left: 46%; border-color: var(--bone); } .t11 .p.b { left: 37%; } .t11 .p.c { left: 28%; border-color: var(--ash); } .t11 .p.d { left: 19%; border-color: var(--red2); }
+.t11 .ey { position: absolute; z-index: 1; right: 12%; top: 54%; width: 16px; height: 4px; background: radial-gradient(circle, #ff5a5f 0 2px, transparent 2.5px) 0 0 / 8px 4px; filter: drop-shadow(0 0 4px #ff2a2a); }
+.t11 i { position: absolute; z-index: 1; right: 8%; top: 16%; font: italic 700 14px/1 var(--body); color: var(--ash); }
 .more { max-width: 1240px; margin: 0 auto; padding: 0 16px 60px; color: var(--ash); font-size: 15px; }
 .more code { color: var(--bone); }
 </style>
@@ -101,6 +108,10 @@
   <a class="card" href="well-dread.html">
     <div class="pic t10"><span class="no">10</span><img src="../../assets/femc/bg/eqx-well-lockers.webp" alt=""><i class="fg"></i><i class="m"></i></div>
     <div class="txt"><h2>The <span>dread</span></h2><p>Something follows you down. As dread rises the screen goes wrong: misprints, faces turned away, a lying map.</p><span class="q">Kat: replace the Reaper, or both?</span></div>
+  </a>
+  <a class="card" href="well-walk.html">
+    <div class="pic t11"><span class="no">11</span><span class="cn"></span><i>…thirty-four…</i><span class="gl"></span><span class="p d"></span><span class="p c"></span><span class="p b"></span><span class="p a"></span><span class="ey"></span></div>
+    <div class="txt"><h2>Walk <span>the Well</span></h2><p>The Well side-on: Solar leads the party down a shaft by phone light, ladders and drops, Shadows as eyes, dread at the screen's edge. Playable.</p><span class="q">Kat: every floor, or the deep blocks only?</span></div>
   </a>
 </nav>
 <p class="more">More ideas, one or two lines each, are in <code>mockups/equinox-ideas/IDEAS.md</code>.</p>
