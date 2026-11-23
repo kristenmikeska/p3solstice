@@ -818,7 +818,7 @@
       { n: "There was a rail. Metal, cold, the kind you got in every arena in the world, painted a color that had been blue once. The steps went up under their feet, concrete, with yellow paint on the edge of each one, and at the top there was a door with a little window in it at head height, and a laminated sign on the door that said BROADCAST — CREW ONLY, in English and Korean and Japanese, all three, the same font." },
       { s: 'sakura', f: 'neutral', t: "...They spelled it right in all three. That's the creepiest thing so far. Nobody spells it right in all three." },
       { n: "Sakura opened the door." },
-      { place: 'The Well · The Booth', time: 'The Red Hour', bg: 'eq-well-3', music: 'eerie', soft: true },
+      { place: 'The Well · The Booth', time: 'The Red Hour', bg: 'eqx-well-broadcast-booth', music: 'eerie', soft: true },
       // BG: eqx-well-broadcast-booth — a cramped esports casting booth high over a huge dark arena, drained to deep red, two chairs and a desk with monitors and a single microphone on a stand turned outward, and through the long glass window rows and rows of arena seats that are all open coffins, empty, under dead stage lights.
       { n: "The booth was exactly a booth. Two chairs. A desk with two monitors and a talkback button and a coffee ring. Headphones hung on a hook. Through the long window, below them, the arena went down and down into the red, tier on tier, every seat a coffin standing on its end with its lid open, thousands of them, the same dark wood, the same brass handles, a full house, and nobody in any of them." },
       { n: "On the stage at the bottom, two empty player booths faced each other with their screens on, showing the same game paused on the same frame." },
@@ -827,6 +827,7 @@
       { n: "Over and over. Sakura's voice, the bright one, the one from the stream, the one that had said *what a Suzu* to nine thousand people. Stopping in the same place every time like a record with a scratch in it." },
       { n: "On the desk, in the middle, was a microphone. Not the toy. A real one, black, heavy, the kind with a foam cap. It wasn't on a stand. It was being held. A white glove held it, out of the dark under the desk, at the end of an arm that came up from somewhere below the floor of the booth, too long by a joint, holding the microphone out across the desk, handle first, toward the door, toward Sakura, perfectly still." },
       // CG: eqx-handle-first — inside a dark red casting booth, a white-gloved hand and a too-long arm reaching up out of the shadow under the desk, holding a black microphone out handle first toward Miyawaki Sakura, who stands in the doorway in a gray coat with a silver dictaphone in her fist, Solar and Huh Yunjin just behind her.
+      { cg: 'eqx-handle-first' },
       { n: "Yunjin said something in Korean that Solar's strangers self knew was very rude." },
       { ifAfter: '12/22', then: [
         { n: "The house by the river had stood empty since the twenty-second, its gate off the catch and its gloves gone. Whatever was under the desk hadn't heard. Or had, and didn't care, and had kept its shift anyway." }
@@ -857,6 +858,7 @@
       { s: 'sakura', f: 'serious', t: "Nobody's in any of them. Not one. I've been through every tier from up here and they're empty. Nobody came. Nobody's staying. It's a full house of nobody." },
       { s: 'sakura', f: 'serious', t: "On the desk there's a hand that isn't a hand, in a glove, holding a microphone it copied off me. It wants me to say a thing so it'll be real. And it's doing my voice on the speakers, and it's doing it badly. It's doing it a beat late. I'm never a beat late." },
       { s: 'sakura', f: 'serious', t: "That's the call. That's what's here. It's on the record now. My record. Not yours." },
+      { cg: null },
       { n: "The speakers stopped." },
       { n: "Not the scratch. All of it. The bright voice cut off in the middle of *she's going in* and the arena went silent, thousands of open coffins under the dead lights, and in the silence Solar heard the tiny cassette in Sakura's fist turning, and the hiss of it, and her own heart." },
       { n: "The glove stayed where it was for a long moment, holding the microphone out. Then, very slowly, the way a hand goes back under a blanket on a cold morning, it drew back into the dark under the desk and took the microphone with it, and the desk was a desk, with a coffee ring." },
@@ -1203,6 +1205,7 @@
           { n: "Sakura held out the pink microphone. Handle first. Down the row." },
           { n: "And they passed it along, girl to girl, each one saying it into the little speaker, *on purpose*, *on purpose*, their voices coming back tinny and echoing and a fraction behind themselves, until it came to the end of the line, to Solar, who'd been standing at the end of it on Yunjin's left the whole time without noticing she was standing in it." },
           // CG: eqx-pink-mic — a dark arcade after closing lit only by the colors of attract screens, LE SSERAFIM standing in a loose line on the floor, Miyawaki Sakura holding a pink toy microphone out handle first down the row, Huh Yunjin, Kim Chaewon, Nakamura Kazuha and Hong Eunchae beside her (any who died on 1/20 left out, their places kept as gaps), and Solar at the end of the line on Yunjin's left, a half-raised shutter behind them showing the cold night.
+          { ifCount: { of: ['dead.chaewon', 'dead.kazuha', 'dead.eunchae'], min: 1 }, else: [{ cg: 'eqx-pink-mic' }] },
           { choose: [
             { t: "(Take it. Say it.) On purpose this time.", notes: 3, then: [
               { n: "She took the mic. Twice in one night. Sakura didn't say anything. She didn't need to. Her face did it for her, in the colors of forty screens." }

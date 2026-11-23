@@ -1292,10 +1292,12 @@
       { s: 'solar', f: 'neutral', t: "It is." },
       { n: "He went past her down the hall to the window at the end, the big one over the stairs, and stood at it with his hands at his sides, and looked out." },
       { n: "It was coming down properly now. Over the dorm street, over the roofs, over the bay where it went into the black water and vanished, and onto the street under the lamp where it was already beginning, very faintly, to stay; the first white on the dark asphalt like breath on a mirror. He watched it for a long time. She stood beside him and watched him watch it." },
+      // CG: eqx-there-it-is — the dark top-floor hallway of a dormitory before dawn, Shinjiro Aragaki in a long mended coat standing at a big window with his right hand flat on the cold glass, Solar beside him in pajamas and socks, both watching the first snow come down past the streetlamp over the roofs and the black bay.
+      { cg: 'eqx-there-it-is' },
       { s: 'shinjiro', f: 'neutral', t: "...Huh. There it is." },
       { n: "That was all he said. He said it exactly the way he'd said in October that he wanted to; *look out the window, and go, huh, there it is*. He said it to the glass, very quietly, and then he didn't say anything else, and his right hand came up, the bad one, and lay flat on the cold window, fingers spread, the way you'd put your hand on the side of something alive to feel it breathing." },
       { flag: 'eqx-shinji-snow-up' },
-      // CG: eqx-there-it-is — the dark top-floor hallway of a dormitory before dawn, Shinjiro Aragaki in a long mended coat standing at a big window with his right hand flat on the cold glass, Solar beside him in pajamas and socks, both watching the first snow come down past the streetlamp over the roofs and the black bay.
+      { cg: null },
       { ifRoute: 'romance', then: [
         { n: "After a while he took his hand off the glass and put his arm round her instead, without looking away from the window, and pulled her in against his side under the open coat, into the warm of him, and she put her cold feet on top of his boots, and he let her." },
         { s: 'shinjiro', f: 'neutral', t: "...Your feet are freezing. You came down the hall in your socks. You're an idiot." },

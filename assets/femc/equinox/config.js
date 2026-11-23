@@ -49,7 +49,9 @@ window.FEMC_GAME_CONFIG = {
     'jaesang-runners': 'jaesang-equinox', 'solji-runners': 'solji-equinox', 'taesang-strangers': 'taejoon-equinox',
     'miyeon-strangers': 'miseon-equinox', 'kim-dad': 'kimdad-equinox', 'kim-mom': 'kimmom-equinox',
     /* Nov 20: Kat's Equinox remakes of four Solstice faces */
-    jaemin: 'jaemin-equinox', jaehyuk: 'jaehyuk-equinox', asahi: 'asahi-equinox', danielle: 'danielle-equinox', sunoo: 'sunoo-equinox', rio: 'rio-equinox', saori: 'saori-equinox' },
+    jaemin: 'jaemin-equinox', jaehyuk: 'jaehyuk-equinox', asahi: 'asahi-equinox', danielle: 'danielle-equinox', sunoo: 'sunoo-equinox', rio: 'rio-equinox', saori: 'saori-equinox',
+    /* art batch 16 (Nov 23): Jay, Sunghoon and Niki's Equinox faces */
+    jay: 'jay-equinox', sunghoon: 'sunghoon-equinox', niki: 'niki-equinox' },
   /* art (art batch 3): Equinox's own picture for a Solstice one, keyed by the path under assets/femc/. Read by battle/data.js
      (the Personas' art: the menu's Personas tab and Forms, the battle frame's cards) and scene.js { summon } lines. */
   art: { 'battle/art/personas/haenim.webp': 'equinox/art/personas/haenim.webp?v=1', 'battle/art/personas/dalnim.webp': 'equinox/art/personas/dalnim.webp?v=1' },
@@ -66,8 +68,10 @@ window.FEMC_GAME_CONFIG = {
   linkFig: {
     chaewon: ['equinox/art/bodies/chaewon.webp?v=2', .291, .012, .107, .42],
     sakura: ['equinox/art/bodies/sakura.webp?v=2', .275, .013, .125, .437],
-    kazuha: ['equinox/art/bodies/kazuha.webp?v=1', .4, .005, .123, .38],
-    eunchae: ['equinox/art/bodies/eunchae.webp?v=1', .4, .015, .115, .41],
+    // art batch 16 (Nov 23): Kazuha's and Eunchae's remade bodies and Yunjin's Equinox body, whole 1024 × 1536 canvas (not cropped)
+    kazuha: ['equinox/art/bodies/kazuha.webp?v=2', .667, .003, .128, .508],
+    eunchae: ['equinox/art/bodies/eunchae.webp?v=2', .667, .008, .145, .454],
+    yunjin: ['equinox/art/bodies/yunjin.webp?v=1', .667, .008, .148, .493],
     'parents-runners': [['equinox/art/bodies/jaesang.webp?v=1', .4, .01, .105, .37], ['equinox/art/bodies/solji.webp?v=1', .4, .01, .12, .46]],
     'parents-strangers': [['equinox/art/bodies/taejoon.webp?v=1', .4, .013, .122, .46], ['equinox/art/bodies/miseon.webp?v=1', .4, .013, .122, .46]],
     'parents-hoax': [['equinox/art/bodies/hoax-dad.webp?v=1', .4, .007, .138, .41], ['equinox/art/bodies/hoax-mom.webp?v=1', .4, .003, .132, .42]]

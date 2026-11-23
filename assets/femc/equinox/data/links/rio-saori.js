@@ -1101,9 +1101,11 @@
       { n: "She pressed the lever. It began to whirr, a small dry clockwork sound, and she ran, in her two scarves, across the drive, the ten steps from the wall to the gate, and didn't fall over, and slid into the space on Solar's right and caught her arm to stop herself and held on, and Rio on the other side had already got Solar round the shoulders, and the camera on the wall went on whirring, and whirring, and Saori said *oh no, it's slow, he said it was slow, I forgot, sorry*, and Rio started laughing, and then all three of them were laughing, helplessly, at the gate in the gold, holding on to each other, waiting for a picture that wouldn't come, and it went." },
       { n: "*Click.*" },
       // CG: eqx-by-the-gate — a school front gate at sunset with an old red post box beside it, three girls in Gekkoukan winter uniforms caught mid-laugh with their arms round each other: Rio Iwasaki tall on the left, Solar in the middle, Saori Hasegawa in two scarves on the right holding Solar's arm; the picture slightly blurred, as if taken by an old camera on a self-timer.
+      { cg: 'eqx-by-the-gate' },
       { flag: 'eqx-rs-photo' },
       { s: 'saori', f: 'sad', t: "...We were laughing. We were all laughing. It's going to be blurred. It's going to be completely blurred." },
       { s: 'rio', f: 'happy', t: "Good. Good! It should be blurred. We were moving. That's what it was like. Nobody holds still at a gate." },
+      { cg: null },
       { n: "Saori looked at the camera on the wall. Then she didn't go and get it. She stood at the gate with Solar's arm in both her hands, holding on, the way she'd held the crook of Rio's arm down the hill in the rain in November, and didn't let go for a while." },
       { s: 'saori', f: 'neutral', t: "...I've got something for you. I've had it since April. I've had it longer than that." },
       { n: "She let go of Solar's arm and took a book out of her bag. Cloth-bound, cracked at the spine, the color of a faded red that had once been very red. The book of the sun and the moon. The one nobody had borrowed in eleven years before Solar did, in another year; the one she'd borrowed again in April. Saori held it out, both hands." },

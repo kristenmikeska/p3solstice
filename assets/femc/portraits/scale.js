@@ -205,6 +205,8 @@ window.FEMC_PORTRAIT_SCALE = {
   // Equinox art batch 4 (Nov 16): Kat's Personaverse faces, each on its Solstice canvas at its Solstice size (Fuuka's canvas widened to 800)
   'aigis-equinox': 0.984, 'akihiko-equinox': 1.091, 'hanni-equinox': 1.124, 'hyein-equinox': 1.136, 'jungwon-equinox': 1.014, 'ken-equinox': 0.984, 'koromaru-equinox': 0.999, 'minji-equinox': 0.997, 'shinjiro-equinox': 1.084, 'yunjin-equinox': 1.219, 'fuuka-equinox': 1.18, 'jihoon-equinox': 1.127, 'mitsuru-equinox': 1.113, 'yukari-equinox': 1.121, 'junpei-equinox': 0.978,
   'cherry-equinox': 1.02, 'jaemin-equinox': 0.992, 'asahi-equinox': 1.165, 'jaehyuk-equinox': 1.013, 'danielle-equinox': 1.087, 'sunoo-equinox': 0.91, 'rio-equinox': 1.112, 'saori-equinox': 1.105, // Nov 20: Equinox remakes, sized like their Solstice faces
+  // Equinox art batch 16 (Nov 23): Kat's sheets on their Solstice canvases grown to hold each whole picture (scale x new / old height)
+  'jay-equinox': 1.086, 'sunghoon-equinox': 1.069, 'niki-equinox': 1.116,
   'jaehyun-equinox': 0.989, 'mark-equinox': 1.095, 'chenle-equinox': 1.047, // Chenle's canvas cut at his bust (837 -> 712 tall), scale lowered to keep his face size
   'solar-summer': 0.96,
   'solar-winter': 0.99,

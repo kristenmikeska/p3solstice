@@ -54372,6 +54372,162 @@
    "status": "integrated",
    "destination": "assets/femc/cg/eqx-hair-down.webp",
    "placement": "Equinox art batch 15, item 25BU (EQUINOX-TECH.md 'Art batch 15')"
+  },
+  {
+   "batch": 180,
+   "source": "../Equinox/equinox cgs/eqx-three-bottles.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "f11e8f6ec8e786355b5d2d848a41bc8cb53bc279e1cc138aa9900b5b404cabe3",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-three-bottles.webp",
+   "placement": "Equinox art batch 16, item 25BV (EQUINOX-TECH.md 'Art batch 16')"
+  },
+  {
+   "batch": 180,
+   "source": "../Equinox/equinox cgs/eqx-seventh-stair-three.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "e5f8bb9d17de30ce4446b1c00b2c9611786488bee1c3bf836c9fdc11cea5d760",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-seventh-stair-three.webp",
+   "placement": "Equinox art batch 16, item 25BW (EQUINOX-TECH.md 'Art batch 16')"
+  },
+  {
+   "batch": 180,
+   "source": "../Equinox/equinox cgs/eqx-by-the-gate.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "9887023e8dbf110ffe57bf4feb2ed38a11fb96b17320a131c2bf7143d695f472",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-by-the-gate.webp",
+   "placement": "Equinox art batch 16, item 25BX (EQUINOX-TECH.md 'Art batch 16')"
+  },
+  {
+   "batch": 180,
+   "source": "../Equinox/equinox bgs/eqx-well-broadcast-booth.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "5c075bd5495f561930bc18367e7042f2940ceb381bb1820cfb204b207d1a5c0a",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-well-broadcast-booth.webp",
+   "placement": "Equinox art batch 16, item 25BY (EQUINOX-TECH.md 'Art batch 16')"
+  },
+  {
+   "batch": 180,
+   "source": "../Equinox/equinox cgs/eqx-handle-first.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "a719420eb76229597e47bdfbad769ac626d5446606772781095852b44e268b23",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-handle-first.webp",
+   "placement": "Equinox art batch 16, item 25BZ (EQUINOX-TECH.md 'Art batch 16')"
+  },
+  {
+   "batch": 180,
+   "source": "../Equinox/equinox cgs/eqx-pink-mic.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "70228d6aec1e45f6763a88a6d92d60c071bfd22a610ed665062f38b6adc9fb80",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-pink-mic.webp",
+   "placement": "Equinox art batch 16, item 25CA (EQUINOX-TECH.md 'Art batch 16')"
+  },
+  {
+   "batch": 180,
+   "source": "../Equinox/equinox cgs/eqx-there-it-is.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "5e5d63317f0e4425596c37022aee3e816c9cf6d39da0e2345a1274eadbb9607f",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-there-it-is.webp",
+   "placement": "Equinox art batch 16, item 25CB (EQUINOX-TECH.md 'Art batch 16')"
+  },
+  {
+   "batch": 180,
+   "source": "../Equinox/equinox portraits:sheets/eq-kazuha-body.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "e5bfcdb59f0005907a12f6b401ca71c5125d7fc371f82b7f9e861f3d1bea3907",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/bodies/kazuha.webp",
+   "placement": "Equinox art batch 16, Kazuha's remade link body (replaces batch 1's) (EQUINOX-TECH.md 'Art batch 16')"
+  },
+  {
+   "batch": 180,
+   "source": "../Equinox/equinox portraits:sheets/eq-eunchae-body.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "2def9e2ac7dfa619c7d603621458ebe1275137b75ae99f698be4d9f8e2368d6b",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/bodies/eunchae.webp",
+   "placement": "Equinox art batch 16, Eunchae's remade link body (replaces batch 1's) (EQUINOX-TECH.md 'Art batch 16')"
+  },
+  {
+   "batch": 180,
+   "source": "../Equinox/equinox portraits:sheets/eq-yunjin-body.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "e9a95d16e751fd3c77fc37dc3f8a8846840d43d89318770e1e69db54aec76031",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/bodies/yunjin.webp",
+   "placement": "Equinox art batch 16, Yunjin's Equinox link body (EQUINOX-TECH.md 'Art batch 16')"
+  },
+  {
+   "batch": 180,
+   "source": "../Equinox/equinox portraits:sheets/eq-jay-portraits.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "7f9c8bbb59b5a30cf6626b40bb7d60dee68a831fe62948dc56f6e2bff0eb7bee",
+   "status": "integrated",
+   "destination": "assets/femc/portraits/jay-equinox/",
+   "placement": "Equinox art batch 16, Jay's Equinox faces (6) (EQUINOX-TECH.md 'Art batch 16')"
+  },
+  {
+   "batch": 180,
+   "source": "../Equinox/equinox portraits:sheets/eq-sunghoon-portraits.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "ae122e5f30783e5eabe3d7f0d3d8df1f503d43664af5d51dfaac8bf6a2fd36f7",
+   "status": "integrated",
+   "destination": "assets/femc/portraits/sunghoon-equinox/",
+   "placement": "Equinox art batch 16, Sunghoon's Equinox faces (6) (EQUINOX-TECH.md 'Art batch 16')"
+  },
+  {
+   "batch": 180,
+   "source": "../Equinox/equinox portraits:sheets/eq-niki-portraits.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "4980c5ae4474abff27dc3b11c0587357b8402773dc9fb736008a29e80ed3fd43",
+   "status": "integrated",
+   "destination": "assets/femc/portraits/niki-equinox/",
+   "placement": "Equinox art batch 16, Niki's Equinox faces (6) (EQUINOX-TECH.md 'Art batch 16')"
   }
  ],
  "batch1Validation": {

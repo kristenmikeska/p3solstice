@@ -1783,10 +1783,11 @@
         { n: "Her mother at one end, a hand's width off the back, her hair up: seven and the long one, crooked, a little to the left, the way her father did it every morning now and the way she'd decided to let him. Her father at the other end, pink, wet-combed, with two bottles beside him on the slats, and a third in his coat pocket. Between them a gap exactly Solar's size, the way there'd been a gap exactly her size at a table, and on a ferry bench, and on the seventh stair, in every house she'd ever lived in with them." },
         { n: "She sat in it." },
         { n: "Her father handed her a bottle, and took the third out of his pocket and handed it across her to her mother; and the three of them stood up off the bench together without anybody saying so, and put their left hands on their hips, there on the Strip, in front of the takoyaki man and the plum tree and the two schoolgirls going by with their bags, and drank them all at once, the way Mr. Goto said, the way it counted." },
+        // CG: eqx-three-bottles — a narrow shopping street at dusk in late February, white plum petals on the wet paving, a gray-templed Korean man in a coat (Taejoon), a slight Korean woman with her hair pinned up crooked with one long black pin (Miseon) and a girl between them (Solar), all three standing in front of a bathhouse's blue curtain with their left hands on their hips, drinking bottles of coffee milk at the same moment, heads tipped back.
+        { cg: 'eqx-three-bottles' },
         { n: "The schoolgirls stopped and stared and then ran off up the Strip shrieking with laughter. The takoyaki man applauded with his tongs." },
         { s: 'taesang-strangers', f: 'neutral', t: "...Now we've done it in front of the whole town." },
         { s: 'miyeon-strangers', f: 'neutral', t: "We did it in front of the whole town in December. You weren't looking. You were looking at me." },
-        // CG: eqx-three-bottles — a narrow shopping street at dusk in late February, white plum petals on the wet paving, a gray-templed Korean man in a coat (Taejoon), a slight Korean woman with her hair pinned up crooked with one long black pin (Miseon) and a girl between them (Solar), all three standing in front of a bathhouse's blue curtain with their left hands on their hips, drinking bottles of coffee milk at the same moment, heads tipped back.
         { place: 'Iwatodai Strip · Bathhouse · Front Room', time: 'Evening', bg: 'eqx-sento-front', music: 'tender', soft: true },
         { n: "Mr. Goto was at the board. He looked up when the door went, and saw the three of them, and his face folded up the way it did; and then it did something else, underneath, that he didn't let come to the top." },
         { s: 'goto', f: 'neutral', t: "Ha. All three Lees. It's an invasion. Sit, sit. Not you, missus, you'll want the good cushion, it's behind the counter, I hid it from him." },
@@ -1845,9 +1846,11 @@
         { s: 'miyeon-strangers', f: 'neutral', t: "...Stay up with us. If you want." },
         { n: "Not *come home*. Not *go to bed*. Not *please*. *If you want.*" },
         { n: "So Solar stayed. At midnight the stairwell went red, and her father on the stair below and her mother on the stair above went where they went in the hour, two black shapes upright on two stairs, one below and one above, both facing the door; and she sat on the seventh stair between them in the color of a cut, with the dark at the bottom of the stairwell and the dark at the top, and wasn't afraid of either." },
-        { n: "At one, they came back. Her father finished breathing out. Her mother's hand was still on her head." },
         // CG: eqx-seventh-stair-three — a dormitory staircase at night lit by one hall lamp, three people sitting on three stairs one above the other: a gray-templed Korean man in a cardigan (Taejoon) on the lowest, hands on his knees, watching the door below; a girl (Solar) on the stair above him; a slight Korean woman with long black hair down her back (Miseon) on the stair above her, one hand resting on the girl's head.
+        { cg: 'eqx-seventh-stair-three' },
+        { n: "At one, they came back. Her father finished breathing out. Her mother's hand was still on her head." },
         { n: "Nobody said anything about it. They sat until the lamp in the hall was the only light in the building, and then her father got up first, the way he went first through every door, and stood at the bottom of the stairs, and waited; and her mother came down past Solar, and touched her shoulder going by, from the front, where she could see; and they went up together, the long way, her father a step behind and to the side." },
+        { cg: null },
         { n: "Solar stayed on the seventh stair a while longer. It was the only one in the building that creaked, she realized. She'd never noticed. She put her hand on it, flat, as she got up, the way her father had put his hand on a stair at the boarding house once in October, the way you'd put your hand on the head of a dog that had kept watch all night; and went up to bed." }
       ] }
     ],
