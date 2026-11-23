@@ -30,7 +30,11 @@
     'eqx-ribbon-glove': '40% 55%', 'eqx-well-waking': '56% 30%', 'eqx-holders-wake': '48% 35%', 'eqx-minji-frame': '45% 50%',
     'eqx-there-you-are': '50% 35%',
     // art batch 13 (Nov 23): only the ones whose people sit off-centre
-    'eqx-step-below': '42% 50%', 'eqx-whenever': '68% 50%', 'eqx-old-man-runs': '58% 50%', 'eqx-did-you-see-it': '35% 45%'
+    'eqx-step-below': '42% 50%', 'eqx-whenever': '68% 50%', 'eqx-old-man-runs': '58% 50%', 'eqx-did-you-see-it': '35% 45%',
+    // art batch 14 (Nov 23)
+    'eqx-two-seats': '60% 50%', 'eqx-jw-two-names': '35% 45%', 'eqx-jw-third-book': '62% 50%', 'eqx-allowed-both': '62% 45%',
+    'eqx-mark-floured-upright': '22% 45%', 'eqx-coming-of-age-piano': '68% 40%', 'eqx-mark-coat-off': '68% 40%',
+    'eqx-kagami': '40% 50%', 'eqx-white-gloves': '38% 55%', 'eqx-hollow-fruit': '55% 45%'
   });
   // Weather on Kat's Nov 21 backgrounds (weather.js placeKind): the cemetery, shrine and station steps are outdoors; Hagakure
   // and the graduation gym have no windows; the Well's floors are another world (no town weather).
@@ -41,6 +45,8 @@
   add('none', 'eqx-well-');
   // art batch 13 (Nov 23): the station steps' overhang / winter pictures and the mall roof are outdoors
   add('outdoor', 'eqx-station-steps-', 'eqx-mall-roof-');
+  // art batch 14 (Nov 23): the mochi garden is outdoors ('eqx-oka-garden$' is exact)
+  add('outdoor', 'eqx-oka-garden-mochi');
   // Nov 22: every older Equinox background sorted by eye (unlisted = indoors with a window, as before).
   add('outdoor', 'eqx-archery-range-', 'eqx-cafe-terrace-', 'eqx-courtyard-well-', 'eqx-dorm-street-night', 'eqx-ema-rack-night',
     'eqx-fishing-pier', 'eqx-guesthouse-roof-', 'eqx-guesthouse-dawn', 'eqx-harbor-', 'eqx-hydrofoil', 'eqx-incheon-empty-lot',

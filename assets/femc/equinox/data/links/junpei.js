@@ -1187,7 +1187,7 @@
             { s: 'junpei', f: 'happy', t: "It's SO blue. It's a crime how blue it is. It's like being inside a swimming pool. Come on." }
           ] }
         ] },
-        { place: 'Iwatodai · The Iori Flat', time: 'Evening', bg: 'eqx-junpei-room-night', music: 'tender', soft: true },
+        { place: 'Iwatodai · The Iori Flat', time: 'Evening', bg: 'eqx-iori-flat-blue-room', music: 'tender', soft: true },
         // BG: eqx-iori-flat-blue-room — a small spare room in an old Iwatodai apartment at night, newspaper on the floor, half its walls freshly painted a loud swimming-pool blue and half still a tired cream, a ladder, a paint tray, a single bare bulb, a window with frost on it.
         { n: "The flat was two rooms and a kitchen over a shuttered noodle shop by the station, up an outside stair with a rail that shook, and the second room had been, for as long as Junpei could remember, the room where things went: boxes, a broken fan, a bicycle without its front wheel, his mother's sewing machine under a sheet. It was empty now. Newspaper on the floor. A stepladder. And on two of the walls, wet, gleaming under the one bulb, a blue so loud it seemed to hum." },
         { n: "Mr. Iori was on the ladder in a pair of overalls that had clearly been bought that day, with the price tag still on the back, painting the ceiling. Paint was running down the roller handle into his sleeve. He looked round when they came in and beamed, a whole-face beam, the one Junpei had." },
@@ -1313,6 +1313,7 @@
       { s: 'junpei', f: 'neutral', t: "So. New deal. No contract. You pitch if you want to. Right now. Today. And if you don't, you don't, and we go get hot chocolate, and I'm still buying." },
       { n: "He held the ball out to her. On his open palm, the glove under his arm, the way you'd hold out food to an animal you didn't want to frighten." },
       // CG: eqx-house-plays — the riverside ball park on a bright February day, a boy in a baseball cap with an old glove under his arm holding a single gray baseball out on his open palm to Solar, the river behind them and a plum tree by the backstop with three white flowers.
+      { cg: 'eqx-house-plays' },
       { choose: [
         { t: "(Take the ball. Walk to the mound. Pitch. Because you want to.)", notes: 3, flag: 'eqx-junpei-catch', then: [
           { n: "She took the ball. It was cold and gritty and swollen and it fitted her hand the way it had in another April, wrongly, the seams in the wrong places. She walked to the bald patch that served as a mound. He went and crouched behind the plate, in the dirt, with his father's glove up, the way a catcher does, and she realized she'd never once seen him catch. He always hit. In two years he'd only ever stood at the plate." },
@@ -1333,6 +1334,7 @@
           { n: "He put the ball in his pocket. It made a lump there, all afternoon, and he kept touching it, the way he touched the folded paper in his cap." }
         ] }
       ] },
+      { cg: null },
       { ifFlag: 'eqx-iori-dead', then: [
         { n: "Afterward he sat on the bench by the backstop with the glove on his knee and turned it over and showed her the inside of the wrist strap, where something was written in faded marker in his father's careful square hand that she'd never seen before." },
         { n: "*Iori J. If found please return. He'll want it back.*" },

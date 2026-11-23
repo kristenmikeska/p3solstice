@@ -1195,7 +1195,7 @@
       { s: 'haechan', f: 'neutral', t: "...And if she's got a knife out for any reason at all, I don't care if it's for carrots, you walk back to this gate. Backwards. Facing her." },
       { s: 'solar', f: 'neutral', t: "She's never once had a knife out." },
       { s: 'haechan', f: 'sad', t: "Yeah, Sol. That's what I mean." },
-      { place: 'The Oka Boarding House · Garden', time: 'After School', bg: 'eqx-oka-garden', soft: true },
+      { place: 'The Oka Boarding House · Garden', time: 'After School', bg: 'eqx-oka-garden-mochi', soft: true },
       // BG: eqx-oka-garden-mochi — the walled garden of the old wooden house on a frosty December afternoon, white steam rolling over the grass from a black pot on a brick fire ring, a knee-high stone mortar with a long wooden mallet leaning on it, the bare persimmon tree and the capped well half hidden in the steam.
       { n: "There was steam in the garden." },
       { n: "It came off a great black pot on a ring of bricks by the back step, where a wood fire was burning low and red under it, and it rolled across the frosted grass in slow white sheets and hung there, under the bare persimmon, round the capped well, so that the whole garden looked like a bath house in the cold, and smelled of hot rice. Sweet, heavy, clean. The smell of every New Year she'd ever had, in any house." },
@@ -1256,6 +1256,7 @@
       { s: 'mrsoka', f: 'neutral', t: "Now the big one. For your table. The mirror." },
       { n: "She made it herself. Two rounds, a large and a smaller, set one on the other, smoothed with her thumb until there was no join between them; and on the top, out of her apron pocket, a small bitter orange, still with a leaf on its stem. Kagami mochi. The mirror cake. The kind that sits on a shelf in the best room from the end of the year until the eleventh of January, for the god of the year to stay in while he visits." },
       // CG: eqx-kagami — a stacked New Year mirror rice cake, two smooth white rounds with a small bitter orange and one green leaf on top, on a wooden stand on frosted veranda boards; a gray wool-gloved hand resting beside it, dusted white, and behind it rows of small round rice cakes on a floured tray.
+      { cg: 'eqx-kagami' },
       { s: 'mrsoka', f: 'happy', t: "For the dorm. Put it somewhere high. Somewhere the whole house passes. He likes to see everyone come in." },
       { s: 'mrsoka', f: 'neutral', t: "And on the eleventh you break it. Not cut. You never cut it, that's bad luck, a knife on a god's house. You break it with a mallet, all together, and everybody eats a piece, and then the year's let in properly. Everybody. Even the ones who don't like it." },
       { n: "She smoothed a last fingermark out of the top round with her thumb. Then she looked at Solar across the white boards, the long look, the fond one." },
@@ -1278,6 +1279,7 @@
           { s: 'mrsoka', f: 'happy', t: "I'll keep one anyway. I always do. It's only a piece of rice, child. Nobody has to come for it." }
         ] }
       ] },
+      { cg: null },
       { place: 'Iwatodai · The Oka Boarding House', time: 'Evening', bg: 'eqx-oka-gate-night-winter', soft: true },
       { n: "She carried it up to the gate in both arms on its wooden stand, wrapped in a white cloth, with the orange showing at the top like a small sun. It was warm still, under the cloth, against her chest. It was heavier than it looked." },
       { n: "Haechan was at the post. He'd been there an hour and a half. His nose was red and his hands were in his armpits and he looked at the bundle in her arms and then at her forehead and then at her hands, white to the wrist, and his face shut like a door." },
@@ -1376,6 +1378,7 @@
       { s: 'mrsoka', f: 'happy', t: "I've made you something. Don't look at me like that. It isn't food." },
       { n: "Gloves. A pair of white wool gloves, hand-knitted, plain, very soft. Her size exactly; she could see it before she touched them. And at the tip of every finger, already, before they'd ever been worn, small careful patches in white thread on white wool. Darned. All ten." },
       // CG: eqx-white-gloves — a pair of plain white hand-knitted wool gloves lying open in white tissue paper with a loose red cord, every fingertip already darned in neat white thread, on old veranda boards beside a basin of steaming water with small yellow citrus floating in it.
+      { cg: 'eqx-white-gloves' },
       { s: 'mrsoka', f: 'neutral', t: "I've done the fingertips already. To save you the trouble. Everyone gets rough hands in the end, child. You can't do anything about the hands you're given. You can only cover them nicely, and get on." },
       { s: 'mrsoka', f: 'neutral', t: "Wear them for me. When I come to the door. I'd like to see you've got them on, so I'll know it's you. That's all. It's such a small thing." },
       { n: "She held them out across the basin in both hands, the way you'd hold out something that might spill. The steam went up between them. Somewhere in the house, in one of the lit empty rooms upstairs, something set down a cup." },
@@ -1396,6 +1399,7 @@
           { s: 'mrsoka', f: 'happy', t: "It's so lovely, giving. You don't know. You've never had anyone to give to, have you, not really, not anything that was only yours." }
         ] }
       ] },
+      { cg: null },
       { n: "It happened then. Kneeling on the cold boards with the basin between them, the light gone, every window in the house lit at her back. Under her breastbone, where they all sat, the card settled." },
       { n: "She felt it the way she'd felt all of them reach the top, over two years, a dozen different ways; a warmth, a fullness, a click like a key going all the way round. The Empress. Round and kind and floury at the edges, face up, complete. It sat in her chest as heavy and warm as the mirror cake against her coat, and it was the best she'd felt all month, and she knelt very still on the boards and hated it, and couldn't stop feeling it, and knew that the woman across from her could see it on her face." },
       { s: 'mrsoka', f: 'happy', t: "There. There, there. All the way round." },
@@ -1438,7 +1442,9 @@
       { n: "She turned it over in her palm. Down its back, from the stem to the base, there was a line. A fine split, neat and dry, the edges of it turned in very slightly, the way the edges of a seam turn in. And the fruit was empty. Hollow. The skin of a persimmon, whole, with the white bloom on it, and the shape of it, and nothing inside it at all; a glove taken off." },
       { n: "She lifted the next one. The same. And the next. Every one in the top layer. Every one under the paper. Every one in the box." },
       // CG: eqx-hollow-fruit — an open lacquered box on a dim kitchen counter, rows of small dried persimmons dusted white between sheets of paper; one held up on a girl's open palm, split neatly down its back and hollow inside.
+      { cg: 'eqx-hollow-fruit' },
       { n: "Miseon got up from the table. She didn't say anything. She took the lid out of Solar's hand and put it back on the box, and tied the red cord, firmly, in a knot, not a bow; and took the box in both arms, and went out of the back door into the yard in her slippers, in the cold, to the oil drum where her husband was waiting for it, as if he'd been waiting all along." },
+      { cg: null },
       { n: "Solar stood at the counter with her hand still open. On her palm, where the hollow fruit had been, the white was there again, in the creases, the way it had been in November. She washed it off at the sink. Hot water. The nail brush." },
       { n: "It came out this time. All of it. First try." },
       { n: "That was what she couldn't stop thinking about, later, lying awake. That it came out so easily now. As if whatever had wanted to stay in the lines of her hands didn't need to any more. As if it had got what it came for." }

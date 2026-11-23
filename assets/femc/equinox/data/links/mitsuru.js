@@ -1242,6 +1242,7 @@
       { n: "She held it up to the light. The residents list. Every name in the house, and the guesthouse, and the boarding house when there'd been one, and the fathers, and the mothers, and Koromaru, in her upright hand, in order of arrival, from the sixth of April: and beside some of them, in pencil, a date; and beside one or two, a pencil line that had been rubbed at and not rubbed out." },
       { n: "At the bottom, alone, last, under a space: *Solar.* No surname. The box for it left empty in the margin." },
       // CG: eqx-page-nine — a waterfront car park at night under one orange sodium lamp, Mitsuru Kirijo in a long dark coat and pale gray hand-knitted gloves holding a single typed page up to the light over a rusty oil drum with a small fire starting in it, Solar beside her with her hands in her coat pockets, the dark bay and a lit bridge behind them.
+      { cg: 'eqx-page-nine' },
       { choose: [
         { t: "Burn all of it. Page nine too.", notes: 3, flag: 'eqx-mitsuru-plan-burned', then: [
           { s: 'mitsuru', f: 'neutral', t: "...All of it." },
@@ -1260,6 +1261,7 @@
           { s: 'mitsuru', f: 'neutral', t: "...All of them at once. I find I didn't want to choose an order. I've chosen the order of everything for a year." }
         ] }
       ] },
+      { cg: null },
       { n: "They stood at the drum and held their hands out to it, the way people stand at a fire on a building site at night, and didn't say anything for a long time. The bay slapped at the stones beyond the fence. A container ship went by out in the dark, lit up like a town, very slowly." },
       { s: 'mitsuru', f: 'neutral', t: "I'll draft it again. You know that. By spring. I'm very well prepared." },
       { s: 'mitsuru', f: 'neutral', t: "And I'll bring it here. And burn it. And draft it again. I think that may simply be what I'm like. I think I may have to burn a plan every few months for the rest of my life." },
@@ -1338,6 +1340,7 @@
       { n: "She took the cap off her pen. The good one. She held it over the empty box on the renewal, *TERM:*, and her hand was steady, and she didn't write." },
       { s: 'mitsuru', f: 'neutral', t: "I'm not going to ask you what to put. I want you to watch me decide. That's all. That's the whole request. Sit there and watch Mitsuru Kirijo fill in a box." },
       // CG: eqx-term — a café terrace table at dusk with a cold patio heater overhead, Mitsuru Kirijo bare-handed holding an uncapped fountain pen over a single empty box on an official form, a plain typed page beside it headed HOUSE RULES, and Solar across the table watching her, chin in her hand, a lit station behind them.
+      { cg: 'eqx-term' },
       { choose: [
         { t: "(Watch. Say nothing at all.)", notes: 3, then: [
           { n: "She watched. She put her chin in her hand and watched Mitsuru Kirijo fill in a box, and said nothing at all, and it was, she thought afterward, one of the hardest things she'd done all year, because she wanted very badly to say something, and every possible thing would have been a hand on the pen." }
@@ -1366,6 +1369,7 @@
           { s: 'mitsuru', f: 'neutral', t: "...Empty. The board will send it back. I'll file it again. Empty. Until somebody tells me what goes in it, and I'd like that somebody to be the residents, and I'd like them to tell me by leaving or not leaving, and not by being asked." }
         ] }
       ] }] },
+      { cg: null },
       { s: 'mitsuru', f: 'neutral', t: "There. That's done. It took ten months and four seconds." },
 
       { place: 'Moonlight Bridge', time: 'Night', bg: 'moonlightbridge-night', music: 'night', soft: true },

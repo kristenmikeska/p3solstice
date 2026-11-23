@@ -53988,6 +53988,270 @@
    "status": "reference",
    "destination": null,
    "placement": "Equinox art batch 13: Haechan's new Equinox neutral as a single picture; reference only (the game uses the sheet's neutral so expressions line up)"
+  },
+  {
+   "batch": 178,
+   "source": "../Equinox/equinox bgs/eqx-well-jihoon-roof.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "96ae8b132231ee971a32289fbfbd0e4b61a89ba511a4be3e022d0ff0df503acd",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-well-jihoon-roof.webp",
+   "placement": "Equinox art batch 14, item 25AP (EQUINOX-TECH.md 'Art batch 14')"
+  },
+  {
+   "batch": 178,
+   "source": "../Equinox/equinox cgs/eqx-two-seats.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "a6370a7d1232f9cc4d49d1427a32fd4e438c5e793ec964fa6cd7cb41d93f2cae",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-two-seats.webp",
+   "placement": "Equinox art batch 14, item 25AQ (EQUINOX-TECH.md 'Art batch 14')"
+  },
+  {
+   "batch": 178,
+   "source": "../Equinox/equinox cgs/eqx-jw-two-names.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "fc202dff188239ba6d96a7ee6150cea9d5e6bf0ba1b3260efe871f4e16117344",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-jw-two-names.webp",
+   "placement": "Equinox art batch 14, item 25AR (EQUINOX-TECH.md 'Art batch 14')"
+  },
+  {
+   "batch": 178,
+   "source": "../Equinox/equinox cgs/eqx-jw-third-book.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "0af087e13a60bf6cd3d0ae64f6439fb24a5db04089914b7814b24ca7326c8527",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-jw-third-book.webp",
+   "placement": "Equinox art batch 14, item 25AS (EQUINOX-TECH.md 'Art batch 14')"
+  },
+  {
+   "batch": 178,
+   "source": "../Equinox/equinox bgs/eqx-iori-flat-blue-room.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "3fce615a3665c3645a486302777c1e35654aa34ca368cde3837cbb8c0bb0fbd5",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-iori-flat-blue-room.webp",
+   "placement": "Equinox art batch 14, item 25AT (EQUINOX-TECH.md 'Art batch 14')"
+  },
+  {
+   "batch": 178,
+   "source": "../Equinox/equinox cgs/eqx-house-plays.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "9011738796e316767dbac1cafd6f79a78c6671c645a7fb80afd97697b45a10e3",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-house-plays.webp",
+   "placement": "Equinox art batch 14, item 25AU (EQUINOX-TECH.md 'Art batch 14')"
+  },
+  {
+   "batch": 178,
+   "source": "../Equinox/equinox bgs/eqx-well-kazuha-floor.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "f1a4a75ee7fc8dc89408c26ff73feca0fce04d42663899ab199b3b016d6c2b35",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-well-kazuha-floor.webp",
+   "placement": "Equinox art batch 14, item 25AV (EQUINOX-TECH.md 'Art batch 14')"
+  },
+  {
+   "batch": 178,
+   "source": "../Equinox/equinox bgs/eqx-naganaki-flat-stones-snow.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "2e7773a5ff0402fedeb06106ca6fea2f13829b654bef0ce1b12b3da925bf170d",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-naganaki-flat-stones-snow.webp",
+   "placement": "Equinox art batch 14, item 25AW (EQUINOX-TECH.md 'Art batch 14')"
+  },
+  {
+   "batch": 178,
+   "source": "../Equinox/equinox bgs/eqx-naganaki-flat-stones-plum.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "56ca5e232d3d53c729989ec5b256b66c7a5748cd5baf96578b1fd7b45de185a9",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-naganaki-flat-stones-plum.webp",
+   "placement": "Equinox art batch 14, item 25AX (EQUINOX-TECH.md 'Art batch 14')"
+  },
+  {
+   "batch": 178,
+   "source": "../Equinox/equinox cgs/eqx-five-stones.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "7d3e1352ed3cf42fa82c091b092e6bc9d045332237c0254b1e3882be1c2e6120",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-five-stones.webp",
+   "placement": "Equinox art batch 14, item 25AY (EQUINOX-TECH.md 'Art batch 14')"
+  },
+  {
+   "batch": 178,
+   "source": "../Equinox/equinox cgs/eqx-allowed-both.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "ea9a75bedaf961f447ff28c2173152efec1f5926a46e613151e4adb82ee2a8e2",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-allowed-both.webp",
+   "placement": "Equinox art batch 14, item 25AZ (EQUINOX-TECH.md 'Art batch 14')"
+  },
+  {
+   "batch": 178,
+   "source": "../Equinox/equinox bgs/eqx-oka-gate-winter-dusl.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "696e07c165e21e7eeeba3ebbb5651276590516f54d403d1596f672e909f8674b",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-oka-gate-winter-dusk.webp",
+   "placement": "Equinox art batch 14, item 25BA (EQUINOX-TECH.md 'Art batch 14'); Kat's file name has a typo (-dusl), saved under the TODO's name"
+  },
+  {
+   "batch": 178,
+   "source": "../Equinox/equinox bgs/eqx-oka-front-room-empty.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "ba4813f5a47b85cceb8dff1278f5a00f00e883f7abb49ec28c7aca8eb00fc52a",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-oka-front-room-empty.webp",
+   "placement": "Equinox art batch 14, item 25BB (EQUINOX-TECH.md 'Art batch 14')"
+  },
+  {
+   "batch": 178,
+   "source": "../Equinox/equinox cgs/eqx-mark-floured-upright.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "5d1628c3e35c53fe4bdb1d882a78272e0d65cb75acf0979f65422a79255d9e98",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-mark-floured-upright.webp",
+   "placement": "Equinox art batch 14, item 25BC (EQUINOX-TECH.md 'Art batch 14')"
+  },
+  {
+   "batch": 178,
+   "source": "../Equinox/equinox cgs/eqx-coming-of-age-piano.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "15a411407dd9bd0f473bb0ad29c8f7361f7031fc2a52736a7ae6d8ea9dd246e1",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-coming-of-age-piano.webp",
+   "placement": "Equinox art batch 14, item 25BD (EQUINOX-TECH.md 'Art batch 14')"
+  },
+  {
+   "batch": 178,
+   "source": "../Equinox/equinox cgs/eqx-mark-coat-off.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "c643796a3498c0c00acb6571ac3a5761d3ee00e703e0f6b706d7d0a15000062f",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-mark-coat-off.webp",
+   "placement": "Equinox art batch 14, item 25BE (EQUINOX-TECH.md 'Art batch 14')"
+  },
+  {
+   "batch": 178,
+   "source": "../Equinox/equinox cgs/eqx-page-nine.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "0587cfa2b1649aeeb38a40f10b5d80a07f4e4e3f4311ef3d297f706e99ed803e",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-page-nine.webp",
+   "placement": "Equinox art batch 14, item 25BF (EQUINOX-TECH.md 'Art batch 14')"
+  },
+  {
+   "batch": 178,
+   "source": "../Equinox/equinox cgs/eqx-term.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "f6e5e2a358514e9020c751f2c1cd436da846386e54006f3ccebfca42b8604759",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-term.webp",
+   "placement": "Equinox art batch 14, item 25BG (EQUINOX-TECH.md 'Art batch 14')"
+  },
+  {
+   "batch": 178,
+   "source": "../Equinox/equinox bgs/eqx-oka-garden-mochi.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "7793c8dd730bcf83c783f3dc851acfc50c102ba670b6fe7dadb52331c1120a9c",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-oka-garden-mochi.webp",
+   "placement": "Equinox art batch 14, item 25BH (EQUINOX-TECH.md 'Art batch 14')"
+  },
+  {
+   "batch": 178,
+   "source": "../Equinox/equinox cgs/eqx-kagami.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "b95c7b3afc63a1538cdd780eb29e64043afe69c2d59b77cec6c7fb89f515d46a",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-kagami.webp",
+   "placement": "Equinox art batch 14, item 25BI (EQUINOX-TECH.md 'Art batch 14')"
+  },
+  {
+   "batch": 178,
+   "source": "../Equinox/equinox cgs/eqx-white-gloves.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "5f4317ab1376b5dc8de4523ddba8cea81dac6293ec91b7e0cf9da79a0bce34ea",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-white-gloves.webp",
+   "placement": "Equinox art batch 14, item 25BJ (EQUINOX-TECH.md 'Art batch 14')"
+  },
+  {
+   "batch": 178,
+   "source": "../Equinox/equinox cgs/eqx-hollow-fruit.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "4ae9788481ff58c5e24d0a5b3496c489f3c642bc76add7fc1827abe703c1bde6",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-hollow-fruit.webp",
+   "placement": "Equinox art batch 14, item 25BK (EQUINOX-TECH.md 'Art batch 14')"
   }
  ],
  "batch1Validation": {

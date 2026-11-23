@@ -1263,6 +1263,7 @@
       { n: "Down. Not running. Walking, the way he walked in the town when it was crowded, steady, his white back going down step by step into the dusk under the trees, twenty steps, thirty, until he was a pale shape at the bottom where the steps met the road, and he stopped there, and sat, and looked along the road toward the river, the way you'd look along a platform for a train." },
       { n: "Ken didn't move. Solar heard him breathe. In, and hold, and out. He didn't call. He had the lead in his lap and both hands round it and his knuckles were white through the bandages and he didn't say a single word." },
       // CG: eqx-allowed-both — the top of old stone shrine steps at dusk going down through bare trees toward a lit Japanese town, Ken Amada sitting on the top step with an unclipped dog lead coiled in his bandaged hands, Solar sitting beside him, and far below at the bottom of the steps Koromaru, small and white, sitting alone looking along the road.
+      { cg: 'eqx-allowed-both' },
       { choose: [
         { t: "(Sit beside Ken. Wait with him. As long as it takes.)", notes: 3, then: [
           { n: "She sat down beside him on the top step. The stone was cold and wet through her skirt. She didn't say anything. She put her shoulder against his, the way Koromaru leaned, the whole weight, and he leaned back, and the two of them sat on the top of the steps in the dusk and waited for a dog who was waiting for a priest who was never coming, and it was, she thought, the most honest thing she'd done all year." }
@@ -1280,6 +1281,7 @@
       { n: "Then Koromaru got up. Not because anything had happened. Nothing had happened on the road. He got up the way you'd get up from a bench where you'd sat for long enough, and shook himself, ears flapping, and turned round, and looked up the steps." },
       { n: "At Ken. Thirty steps up, in the dusk, sitting very still with his hands open on his knees." },
       { n: "And came. Not fast. Not called. Step by step, the white back coming up out of the dark under the trees, steady, the way he'd gone down, until he was at the top, and he walked once all the way round Ken where he sat, slowly, the way he walked round people who were going to be sad; and then lay down across Ken's feet, the whole weight of him, with his chin on Ken's shoe, and sighed." },
+      { cg: null },
       { n: "Ken looked down at him. His face did the difficult thing, and he let it, and didn't get hold of it, and didn't try." },
       { s: 'ken', f: 'sad', t: "...I didn't make him. You saw. I didn't say anything." },
       { s: 'ken', f: 'happy', t: "It's different. It's completely different. I can feel it in my feet. It's the heaviest he's ever been." },

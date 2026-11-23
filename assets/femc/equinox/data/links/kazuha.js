@@ -786,6 +786,7 @@
       { ifAfter: '12/22', then: [{ n: "The hills had been quieter since the house emptied, the red thinner, as if something that had been leaning on the whole Well had stood up and gone further down. Her floor hadn't gone with it. Fuuka had checked twice." }] },
       { n: "They heard it. A piano, one bar of it, over and over, the bar a class waits through at the start of an exercise. And a stick on wood. *Tok. Tok. Tok.* Keeping time for nobody." },
       { n: "Then the mud stopped, and the floor began." },
+      { bg: 'eqx-well-kazuha-floor' },
       { n: "It was exactly as Fuuka had said and worse for being exact. The honey-colored boards laid down on the black mud as neatly as a tablecloth, the edges of them clean, the grain warm. The barre on the left, waist high, the wood of it worn pale in a line where hands had gone for years. The mirrors on the right, standing in the water, tall as doors, and in every one of them a row of girls in black leotards at a barre that wasn't there, their hands resting on nothing, their heads all turned the same way, toward the front, toward a count that hadn't come." },
       { n: "In front of the third mirror, on the boards, a brown mark the shape of a curling iron put down once, and lifted, too late." },
       { n: "Kazuha let go of Yunjin's hand. She stood at the edge of the wood in her boots and looked at the burn mark for a long time, and her face did nothing at all, and Solar understood that this was what it looked like when Kazuha was holding very still inside so that nothing would spill." },
@@ -855,7 +856,7 @@
       { n: "Kazuha laughed, once, out of her nose, and put her head on Yunjin's shoulder, and her hand on Solar's knee, the one with the writing on the back of it, *don't take anything*, smudged now, blue on her cold skin, and none of them said anything else until the priest's lamp came on in the house behind the hall and they were three girls on a stone in the dark who should, by any measure, have been in bed." }
     ] },
     { after: '1/11', title: '8: first position', place: 'Naganaki Shrine · Flat Stones', time: 'After School', music: 'tender', scene: [
-      { bg: 'naganaki-shrine-winter' },
+      { bg: 'eqx-naganaki-flat-stones-snow' },
       // BG: eqx-naganaki-flat-stones-snow — the flat stepping stones behind a small Japanese shrine's offering hall under a thin January snow, dark camphor trees heavy with it, a stone lantern capped white, footprints in a straight line across the stones; no people.
       { n: "It snowed the second week of January, the thin dry kind that didn't settle so much as sit on things, on the lantern's cap and the camphors' dark leaves and the rope over the offering hall, and the flat stones behind the hall wore it like a sheet of paper, five white squares in a row with the black ground between. Somebody had walked across them already this afternoon, one, two, three, and stopped on the third, and stood. The prints were turned out. Ten to two." },
       { n: "She was on the third stone. Not the first. Solar saw that before anything else, and something under her ribs that had been held since December let go a little." },
@@ -1038,7 +1039,7 @@
     ] },
     { after: '2/22', title: '10: on purpose', place: 'Naganaki Shrine · Flat Stones', time: 'After School', music: 'tender', scene: [
       { flag: 'eqx-lsf-max-kazuha' },
-      { bg: 'naganaki-shrine-spring' },
+      { bg: 'eqx-naganaki-flat-stones-plum' },
       // BG: eqx-naganaki-flat-stones-plum — the flat stepping stones behind a small Japanese shrine's offering hall in late February, a white plum tree in full bloom by the side gate, petals on the pale stones, the camphors dark, a stone lantern, thin warm afternoon light; no people.
       { n: "The last week of February came in soft, the first soft days of the year, a wind off the bay that smelled of salt and mud and something green, the plum by the side gate in full white now and the petals on the flat stones like rice spilled at a wedding. The priest had given up sweeping them. He swept round them, carefully, as if they were guests." },
       { n: "Kazuha was standing on the fifth stone with a trowel." },
@@ -1090,7 +1091,7 @@
 
       { ifFlag: 'eqx-lsf-together', else: [
         { ifCount: { of: ['eqx-lsf-max-chaewon', 'eqx-lsf-max-sakura', 'eqx-lsf-max-kazuha', 'eqx-lsf-max-eunchae', 'dead.chaewon', 'dead.sakura', 'dead.kazuha', 'dead.eunchae'], min: 4 }, then: [
-          { place: 'Naganaki Shrine · Flat Stones', time: 'Evening', bg: 'naganaki-shrine-spring', music: 'joy', soft: true },
+          { place: 'Naganaki Shrine · Flat Stones', time: 'Evening', bg: 'eqx-naganaki-flat-stones-plum', music: 'joy', soft: true },
           // CG: eqx-five-stones — at dusk under a white plum in bloom, Kazuha, Yunjin, Chaewon, Sakura and Eunchae each standing on one of five flat stepping stones in a row behind a small shrine, mid-step in the same dance move, arms up, petals in the air; Solar sitting on the shrine steps at the edge watching; a fat gray cat on the end; a tiny red-leafed maple sapling planted beside the last stone. (Any girl who died on 1/20 is left out of the row, her stone empty.)
           { n: "They came up the steps at six, when it was going blue. Kazuha had texted them. Solar had watched her do it, sitting on the stone with the earth still under her nails, one text, the same to everyone: *flat stones. now. bring your feet.*" },
           { n: "Yunjin first, two steps at a time, with her coat open. Then the others." },
@@ -1114,6 +1115,7 @@
           { n: "Nobody said anything. Then Yunjin laughed, once, roughly, and took her coat off, and threw it on the lantern, and turned out her feet on her stone." },
           { s: 'yunjin', f: 'happy', t: "On purpose this time. Fine. Count it, ballerina." },
           { s: 'kazuha', f: 'happy', t: "Five. Six. Seven. Eight." },
+          { ifCount: { of: ['dead.chaewon', 'dead.sakura', 'dead.eunchae'], min: 1 }, else: [{ cg: 'eqx-five-stones' }] },
           { n: "And they danced it. On five stones, or fewer, on a hill in the blue February dark with the plum shedding over them, the last eight counts of the culture-festival song, the bit everyone always got wrong, and they got it wrong, all of them, somebody's arm going up when everybody's went down, and did it again, and again, Kazuha calling *again* in the voice her teacher had used, warm and dry and patient, the voice that had said it ten thousand times and meant something else by it every time." },
           { ifCount: { of: ['dead.chaewon', 'dead.sakura', 'dead.eunchae'], min: 1 }, then: [
             { n: "There was a gap in the line every time. A place where an arm should have gone up beside another arm and didn't. They danced round it. They didn't close it up. On the fourth time through, Solar saw, each girl on either side of the gap had started reaching a little into it on the last count, an arm out over the empty stone, so that the shape of the dance had someone in it after all, made out of where everyone else's hands went." }
@@ -1121,6 +1123,7 @@
           { n: "Solar watched from the offering hall's steps with her hands round her knees. At the end of the row, beside the last stone, there was a little room left, a stone's width of black earth and a maple a hand high. Kazuha, on the last count, turned her head and looked at it, and then at Solar, and then away, smiling, and didn't say anything at all." },
           { s: 'kazuha', f: 'neutral', t: "...Not yet. But we'll leave room. We always leave room." },
           { n: "When it was too dark to see their feet they stopped, and stood on their stones breathing, five girls or fewer and a cat, and the priest's lamp came on in the house behind the hall, and somebody's phone buzzed in a pocket, and nobody took it out." },
+          { cg: null },
           { flag: 'eqx-lsf-together' }
         ] }
       ] },

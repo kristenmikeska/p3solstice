@@ -1005,14 +1005,14 @@
         ] }
       ] },
 
-      { place: 'Iwatodai · River Street', time: 'Dusk', bg: 'eqx-oka-gate-night-winter', music: 'eerie' },
+      { place: 'Iwatodai · River Street', time: 'Dusk', bg: 'eqx-oka-gate-winter-dusk', music: 'eerie' },
       // BG: eqx-oka-gate-winter-dusk — the Oka boarding house's wooden gate on the river street at winter dusk, the gate standing a hand's width open off its catch, the bare persimmon over the wall, no lights in any window, frost on the lamp post.
       { n: "Akihiko was at the gate when they got there, because Solar had texted him from the train, and because Akihiko these days was somewhere near that gate more evenings than he'd admit. He was in his running things with a scarf wound twice round his neck, and he looked at Mark, and then at Solar, and didn't ask, and held the gate for them." },
       { s: 'akihiko', f: 'serious', t: "Ten minutes. I'll count. If you're not out at ten I'm coming in, and I'm not knocking." },
       { n: "The gate had been off its catch since the twenty-second. Nobody had shut it. It was as if everyone who passed had agreed, without saying so, that shutting it would be a kind of answer." },
       { n: "The garden was gray and stiff with frost. The well's cap had a white crust on it. The apron was gone off its lip now, and nobody knew who'd taken it, and nobody had asked. The front door slid open on the first try. It wasn't locked. It had never once, all year, been locked." },
 
-      { place: 'The Oka Boarding House · Front Room', time: 'Dusk', bg: 'eqx-oka-front-room', music: 'eerie' },
+      { place: 'The Oka Boarding House · Front Room', time: 'Dusk', bg: 'eqx-oka-front-room-empty', music: 'eerie' },
       // BG: eqx-oka-front-room-empty — the boarding house's front room at winter dusk, emptied and cold, the long low table bare, cushions stacked, an old black upright piano against the wall with its lid open and its keys white with a fine dust, the last light coming gray through the paper screens.
       { n: "The front room was colder than outside. That was the first thing. Colder than the garden, colder than the river, a still, deep, cellar cold that came up through her socks off the tatami and sat in her shins. The forty pairs of slippers were still in the hall, toes to the door. Someone had turned them all round the other way, toward the house, and someone else had turned half of them back." },
       { n: "The piano was where it had always been, against the wall under the scroll with the crane on it. The lid was up. And the keys were white." },
@@ -1026,7 +1026,9 @@
       { n: "And under it, in the same pressed hand, where a title would go if it had one:" },
       { n: "*for Mark, who stays*" },
       // CG: eqx-mark-floured-upright — Mark Lee in his dark wool coat standing very still in the doorway of a cold, empty Japanese front room at dusk, looking at an old black upright piano whose lid is open and whose keys are dusted white with long, too-long fingerprints; a single handwritten sheet of music on its stand; Solar Lee half a step behind him, one hand lifted toward his sleeve.
+      { cg: 'eqx-mark-floured-upright' },
       { ifChoice: { 'asks.mark': 'yes' }, then: [
+        { cg: null },
         { n: "He walked to the bench. She didn't see him decide to. One moment he was in the doorway and the next he was sitting on it, the long-pulled-back bench, and it fitted him. It shouldn't have. It was set for someone a foot taller with arms like a crane's. But he sat down on it and his shoulders went down and his hands went out toward the white keys, slowly, palms down, the way you'd hold your hands out to a stove." },
         { s: 'mark', f: 'neutral', t: "It's warm. Sol. Feel. The bench is warm." },
         { n: "It was. She could feel it from where she stood, coming off the wood, the warmth of a seat somebody has only just got up from. His fingertips were a centimeter from the flour. She took him by the collar of the coat with both hands and pulled, the way you'd pull someone back from the edge of a platform, and he came up off the bench and stumbled back into her and they both nearly went over on the tatami." },
@@ -1041,6 +1043,7 @@
         { s: 'mark', f: 'neutral', t: "...She wrote my mistake in. On purpose. Look. That's my wrong note. She learned the song with the mistake in it and she wrote it down like it was the right one." },
         { s: 'mark', f: 'sad', t: "Who stays. Okay. Okay, wow. That's a title. That's a really mean title." }
       ] },
+      { cg: null },
       { n: "Outside, at the gate, Akihiko said *five* to nobody, loud enough to carry." },
       { choose: [
         { t: "(Close the lid. Over the flour, the prints, all of it.)", notes: 3, flag: 'eqx-mark-lid-closed', then: [
@@ -1100,6 +1103,7 @@
       { n: "The week of Coming of Age Day the station was full of girls in silk." },
       { n: "Coming of Age Day. Solar had forgotten, or never known, or known in some other life and let it go. All afternoon they'd been coming through the concourse in twos and threes from the ward offices and the photo studios and the hotel ballrooms, twenty years old today, in long-sleeved furisode so bright they made the gray station look like a black-and-white photograph somebody had colored in by hand: scarlet and cream, peacock, a gold that went green when it moved, white fur stoles round their shoulders, their hair up and stuck with silk flowers and little silver things that shivered when they laughed. The boys were in dark suits too big for them, or in hakama, a few, looking proud and embarrassed in exactly equal parts." },
       // CG: eqx-coming-of-age-piano — Port Island Station's concourse on a January evening, the chipped upright piano with painted seagulls; Mark Lee in his dark wool coat playing it, laughing; Solar Lee leaning on the piano's side; no one else in frame, only a white fur stole left lying on the piano's top and a silk hair flower dropped on the tiles beside the bench.
+      { cg: 'eqx-coming-of-age-piano' },
       { n: "And they'd found the piano. Of course they had. There was a knot of them round it when Solar came up from the platform, a whole bouquet of silk, phones out, and in the middle of them Mark, in his coat, playing something with a bounce in it that she half knew and couldn't place, and a girl in peacock blue was dancing to it on the spot in her zori, very small steps, her sleeves swinging, and her friends were screaming." },
       { s: 'mark', f: 'happy', t: "Sol! Sol, help, I don't know what this is, they hummed it at me, I'm faking the whole middle!" },
       { s: 'solar', f: 'neutral', t: "It's a commercial. For curry. It's on every night." },
@@ -1117,6 +1121,7 @@
           { s: 'mark', f: 'flustered', t: "You can't just— in the middle of a— Sol, that's a commercial for *curry*." }
         ] }
       ] },
+      { cg: null },
       { n: "They went off at seven, in a cloud of perfume and silk and complaints about their feet, to a dinner somewhere with their old class. The concourse went gray again. The commuters came back into it as if they'd been waiting politely at the edges." },
       { s: 'mark', f: 'neutral', t: "We don't have that. A day. At home. You turn twenty-one and somebody buys you a drink you don't like and that's it, you're a grown-up. Nobody puts you in silk and walks you through a train station so everybody can see you made it." },
       { s: 'mark', f: 'sad', t: "Made it. That's what it's for. I asked one of them. She said her grandmother told her it's because a long time ago not everybody did." },
@@ -1335,6 +1340,7 @@
       { n: "He took the coat off." },
       { n: "He did it the way you'd take off a cast. Slowly, one arm and then the other, his shoulders coming back out of it as if they'd forgotten they were allowed to. Underneath he was wearing a gray sweatshirt with the sleeves pushed up, the kind of thing he'd have worn to the practice rooms at home on a Tuesday, and he looked thinner in it, and younger, and colder, and he stood in the middle of Port Island Station holding the heavy dark coat in both arms like a sleeping child." },
       // CG: eqx-mark-coat-off — Mark Lee in a gray sweatshirt with the sleeves pushed up, standing beside the chipped upright piano with painted seagulls in Port Island Station's concourse, folding his dark wool coat over the piano's top with great care; Solar Lee on the bench, watching; February light from the north exit.
+      { cg: 'eqx-mark-coat-off' },
       { n: "He folded it. Carefully, lining the shoulders up, the sleeves in, the inside pocket on the inside, against itself, where the square stiff shape in it sat flat and sealed and unspoken. He laid it on top of the piano, on the painted gulls, smoothed it once with his palm, and took his hand away, and left it there." },
       { s: 'mark', f: 'neutral', t: "First time all year. In public. Since the station in June. I've been practicing in my room. Off, on. Off, on. Jaemin thought I was doing a magic trick." },
       { choose: [
@@ -1351,6 +1357,7 @@
           { n: "He didn't touch the pocket. Neither did she. It sat on the piano between them, folded in on itself, and stayed what it was." }
         ] }
       ] },
+      { cg: null },
       { n: "He sat down beside her. The bench creaked. He put his hands on the keys, the scarred ones or the unscarred, and played the long piece. The one with no name." },
       { n: "He played it the way he'd never played it in front of her: all the way through without stopping to make a joke, without looking up, without leaning toward anybody's face. He played it to the keys. Through the warm parts and the long walking middle that had always sounded to her like someone going home in the dark, through the part he'd played every night for three fathers and a woman with gloves on, through the part Kazuha had asked for, just the counting, eight and eight and eight; and it was longer than she remembered, and sadder, and it went somewhere at the end she'd never heard it go." },
       { n: "The four notes. Up, and up, and over, and down." },
