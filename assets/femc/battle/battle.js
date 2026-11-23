@@ -217,7 +217,7 @@
   const tacticOf = u => (u.mid === 'solar' ? 'direct' : ((screen === 'battle' && curSpec && curSpec.rules && curSpec.rules.tactic) || save.tactics[u.mid] || 'direct'));
   /* The navigator: Fuuka, or Mitsuru before Fuuka joins (handoff request.navigator). Mitsuru has no 'happy' face. */
   const NAVI = HO && HO.request.navigator === 'mitsuru' ? { id: 'mitsuru', name: 'Mitsuru' } : { id: 'fuuka', name: 'Fuuka' };
-  const navFace = f => (NAVI.id === 'fuuka' ? f : ({ happy: 'neutral' }[f] || f || 'neutral'));
+  const navFace = (f, who = NAVI) => (who.id !== 'mitsuru' ? f : ({ happy: 'neutral' }[f] || f || 'neutral'));
   const AFF_SHORT = { normal: '–', weak: 'WK', resist: 'RS', null: 'NU', drain: 'DR', repel: 'RP' };
   const AFF_WORD = { weak: 'WEAK!', resist: 'RESIST', null: 'NULL', drain: 'DRAIN', repel: 'REPEL' };
   const STAT_SHORT = { atk: 'ATK', def: 'DEF', agi: 'AGI' };
@@ -1291,11 +1291,11 @@
 
   /* One Tartarus fight (a Shadow room, the Reaper, or one of tartarus.js's rooms). Handles game over → retry.
      Returns 'win' | 'escaped' | 'fled' (a rare Shadow got away: rules.fleeAt) | 'over' | 'savepoint'. */
-  async function fight(floor, { group, strong = false, reaper = false, rules = null, music: tune = null, nav: navKey = null }) {
+  async function fight(floor, { group, strong = false, reaper = false, rules = null, music: tune = null, nav: navKey = null, bg: arena = null }) {
     applyLooks(); // a look changed in the Dark Hour menu shows from this fight on
     for (;;) {
       const snap = JSON.stringify({ carry: run.carry, items: save.items, th: save.th, fights: run.fights, tired: run.tired });
-      const out = await battle({ group, bg: floor.bg, label: floor.label, block: floor.block, boss: reaper, reaper, strong, rules, music: tune || (reaper || strong ? 'danger' : 'battle'), nav: reaper ? 'reaper' : navKey || floor.nav, heat: reaper ? 0 : save.cycle * D.progression.heat });
+      const out = await battle({ group, bg: arena || floor.bg, label: floor.label, block: floor.block, boss: reaper, reaper, strong, rules, music: tune || (reaper || strong ? 'danger' : 'battle'), nav: reaper ? 'reaper' : navKey || floor.nav, heat: reaper ? 0 : save.cycle * D.progression.heat });
       if (out.result === 'fled') return 'fled';
       if (out.result === 'win') {
         await afterWin(out, { title: `${floor.label} · ${floor.block}`, strong, reaper, back: 'Back to the map' });
@@ -1576,7 +1576,7 @@
       const map = run.map;
       let busy = false, sel = 0, done = false;
       const finish = r => { if (done) return; done = true; ctl = null; resolve(r); };
-      const say = (key, vars) => { const l = D.nav[key]; if (!l) return; mapLine = [String(pickOne(l[0])).replace(/\{(\w+)\}/g, (_, k) => (vars && vars[k] != null ? vars[k] : '')), l[1] || 'neutral']; mark('mapnav-' + key); };
+      const say = (key, vars) => { const [l, who] = navPick(key); if (!l) return; mapLine = [String(pickOne(l[0])).replace(/\{(\w+)\}/g, (_, k) => (vars && vars[k] != null ? vars[k] : '')), l[1] || 'neutral', null, who.id]; mark('mapnav-' + key); };
       let mode = null; // 'roads': Sebastian's Back Roads, two steps at once
       const options = () => (mode === 'roads'
         ? (() => { const { dist } = MAP.bfs(map, map.pos); return map.nodes.filter(n => dist[n.id] === 2 && n.type !== 'start'); })()
@@ -1771,7 +1771,7 @@
     }).join('');
     const line = mapLine || ['…', 'neutral'];
     // A line can be someone in the party's (tartarus.js chatter: [text, face, member id]); else it's the navigator's.
-    const spk = line[2] && member(line[2]) ? member(line[2]) : null;
+    const spk = line[2] && member(line[2]) ? member(line[2]) : null, nv = navById(line[3]) || navHere();
     const cur = opts[sel];
     const gl = TT ? TT.goal(map) : null;
     return `<div class="bt-map-bg" style="background-image:url('${floor.bg}')"></div><div class="bt-map-shade${floor.hiddenFloor ? ' tt-hidden' : ''}" style="--bc:${floor.color};--bc2:${floor.tint || floor.color}"></div>
@@ -1793,24 +1793,33 @@
         </div>
         <p class="bt-hint">${phone() ? 'Tap a lit room to move' : '←→ pick a room · Enter move · S scan · I items'}</p>
       </aside>
-      <div class="bt-map-nav${spk ? ' mate' : ''}"${spk ? ` style="--mc:${spk.color || '#ff8cc0'}"` : ''}><div class="pic fcb">${spk ? fimg(spk.id, line[1]) : fimg(NAVI.id, navFace(line[1]))}</div><p><b>${esc(spk ? spk.name : NAVI.name)}</b><span class="tx">${esc(line[0])}</span></p></div>`;
+      <div class="bt-map-nav${spk ? ' mate' : ''}"${spk ? ` style="--mc:${spk.color || '#ff8cc0'}"` : ''}><div class="pic fcb">${spk ? fimg(spk.id, line[1]) : fimg(nv.id, navFace(line[1], nv))}</div><p><b>${esc(spk ? spk.name : nv.name)}</b><span class="tx">${esc(line[0])}</span></p></div>`;
   }
 
   /* A full-screen room panel (chest, access point, clock, stairs, events). Resolves with the chosen button's value. */
   function roomPanel({ bg, cls = '', kicker = '', title = '', body = '', buttons = [{ v: 'ok', label: 'Continue', pink: true }], fuuka = null, name = 'room' }) {
     screen = 'room';
     root.classList.remove('bt-in-battle');
+    const nv = fuuka ? navById(fuuka[3]) || navHere() : NAVI;
     return new Promise(res => {
       const el = show(`<div class="bt-room-bg" style="background-image:url('${bg}')"></div><div class="bt-room-shade"></div>
         <div class="bt-room-in">${kicker ? `<p class="bt-kicker">${esc(kicker)}</p>` : ''}<h1>${title}</h1><div class="bt-room-body">${body}</div>
-        ${fuuka ? `<div class="bt-nav bt-room-nav"><div class="pic fcb">${fimg(NAVI.id, navFace(fuuka[1] || 'neutral'))}</div><p><b>${esc(NAVI.name)}</b>${esc(fuuka[0])}</p></div>` : ''}
+        ${fuuka ? `<div class="bt-nav bt-room-nav"><div class="pic fcb">${fimg(nv.id, navFace(fuuka[1] || 'neutral', nv))}</div><p><b>${esc(nv.name)}</b>${esc(fuuka[0])}</p></div>` : ''}
         <div class="row">${buttons.map(b => `<button type="button" class="bt-btn${b.pink ? ' pink' : ''}" data-v="${esc(b.v)}"${b.off ? ' disabled' : ''}><span>${esc(b.label)}</span>${b.small ? `<small>${esc(b.small)}</small>` : ''}</button>`).join('')}</div></div>`, `bt-room ${cls}`);
       el.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => { sfx('ok'); res(b.dataset.v); }));
       buttonNav(el, { back: () => { sfx('back'); res(buttons[buttons.length - 1].v); } });
       mark('room-' + name);
     });
   }
-  const navLine = key => { const l = D.nav[key]; return l ? [String(pickOne(l[0])), l[1]] : null; };
+  const navLine = key => { const [l, who] = navPick(key); return l ? [String(pickOne(l[0])), l[1], null, who.id] : null; };
+  /* A second navigator on the deep floors (Equinox's well.js sets D.navigator2 = { id, name, from: gameFloor, on(HO) → bool,
+     lines: { navKey: [text, face] } }). On a floor at or below `from` (when on() allows) the map, rooms and fights hear them; a
+     key they have no line for stays the first navigator's. Unset (Solstice, practice): always NAVI, exactly as before. A line
+     can name its speaker as its 4th element ([text, face, member, navigator id]). */
+  function nav2() { const n = D.navigator2, f = run && D.floors[run.fi]; return n && f && (f.gameFloor || 0) >= n.from && (!n.on || n.on(HO)) ? n : null; }
+  function navHere() { return nav2() || NAVI; }
+  function navById(id) { const n = D.navigator2; return !id ? null : id === NAVI.id ? NAVI : n && id === n.id ? n : id === 'fuuka' ? { id: 'fuuka', name: 'Fuuka' } : null; }
+  function navPick(key) { const n = nav2(), l2 = n && n.lines && n.lines[key]; return l2 ? [l2, n] : [D.nav[key], NAVI]; }
   /* What tartarus.js gets to work with on a floor (its rooms, puzzles and chatter). say: the map's Fuuka line (explore). */
   function ttCtx(floor, say = () => {}) {
     return {
@@ -2581,13 +2590,13 @@
     epiContact: ['I’ve got her— I’ve GOT her! She’s here! She’s really here!', 'surprised'],
     epiVisitors: ['Two more signals, right beside you! I know them— they’re the ones who went home! One second, that’s all I can hold!', 'surprised'] };
   function nav(key, vars = {}, { once = false } = {}) {
-    const line = D.nav[key] || NAV_LOCAL[key];
+    const [l0, who] = navPick(key), line = l0 || NAV_LOCAL[key], nw = l0 ? who : NAVI;
     if (!line || !BT) return;
     if (curSpec && curSpec.rules && curSpec.rules.noNav) return;
     if (once && navSaid.has(key)) return;
     navSaid.add(key);
     const text = String(pickOne(line[0])).replace(/\{(\w+)\}/g, (_, k) => (vars[k] != null ? vars[k] : ''));
-    BT.nav.innerHTML = `<div class="pic fcb">${fimg(NAVI.id, navFace(line[1] || 'neutral'))}</div><p><b>${esc(NAVI.name)}</b><span></span></p>`;
+    BT.nav.innerHTML = `<div class="pic fcb">${fimg(nw.id, navFace(line[1] || 'neutral', nw))}</div><p><b>${esc(nw.name)}</b><span></span></p>`;
     const typed = typeInto(BT.nav.querySelector('p span'), text);
     BT.nav.hidden = false;
     BT.nav.classList.remove('out');

@@ -38,6 +38,8 @@
     'haechan', 'minji', 'hanni', 'hyein', 'jaehyun', 'mark', 'danielle', 'jaemin-sunoo', 'parents-runners', 'yunjin', 'jungwon', 'trio',
     'parents-strangers', 'jihoon', 'cherry', 'hateclub', 'parents-hoax', 'chaewon', 'sakura', 'kazuha', 'eunchae', 'unknown'];
   const STRANDS = STRAND_IDS.map(id => `eqx-strand-${id}`);
+  window.FEMC_EQX_STRANDS = STRAND_IDS.slice(); // the Thread meter (equinox/thread.js) draws this same list and rule
+
   const strands = () => STRAND_IDS.map(id => ({ ifRank: { [id]: 7 }, then: [{ flag: `eqx-strand-${id}` }], else: [] }));
   // Names the three new Personas answer to (as story-act4.js; change both together).
   const PERSONA = { yunjin: 'Bari', hanni: 'Âu Cơ', hyein: 'Jiknyeo' };

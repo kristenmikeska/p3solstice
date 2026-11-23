@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Stage</title>
+<!-- DESIGN MOCKUP ONLY (Nov 23 2026). Idea 2: LE SSERAFIM performances on the booth rhythm game (assets/femc/game/minigames/sing.js),
+     dressed as an Equinox stage: a red stage, a crowd, an LED wall of the girls' existing portraits, four lanes on the right.
+     A demo autoplays on a free clock; D F J K (or the arrows) flash the targets. No sound. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.frame { background: radial-gradient(ellipse at 40% 30%, var(--clot), var(--blood) 40%, var(--ink) 80%); }
+/* the LED wall: five faces, the one singing lit */
+.wall { position: absolute; left: 3cqw; top: 6cqh; width: 52cqw; height: 40cqh; display: grid; grid-template-columns: repeat(5, 1fr); gap: .6cqw; z-index: 2;
+  padding: .8cqw; background: #050102; box-shadow: 0 0 0 .3cqw var(--blood), 0 2cqh 6cqh rgba(0, 0, 0, .8); transform: perspective(60cqw) rotateY(8deg); }
+.wall figure { position: relative; margin: 0; overflow: hidden; background: var(--deep); }
+.wall img { position: absolute; left: 50%; top: 0; height: 125%; width: auto; max-width: none; transform: translateX(-50%);
+  filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(3) brightness(.35); transition: filter .25s; }
+.wall figure::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, rgba(0, 0, 0, .5) 35%, transparent 38%) 0 0 / .45cqw .45cqw; pointer-events: none; }
+.wall figure.on img { filter: saturate(1.1) brightness(1.05) contrast(1.05); }
+.wall figure.on { box-shadow: inset 0 0 0 .3cqw var(--red); }
+.wall figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: .4cqh 0; text-align: center; background: rgba(10, 3, 4, .7); font: italic 900 2cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; color: var(--ash); }
+.wall figure.on figcaption { background: var(--red); color: var(--ink); }
+.frame.beat .wall { animation: wallbop .25s ease-out; }
+@keyframes wallbop { from { filter: brightness(1.3); } }
+/* the stage floor and beams */
+.floor { position: absolute; left: -10cqw; right: -10cqw; top: 52cqh; height: 30cqh; z-index: 1; transform: perspective(40cqw) rotateX(55deg);
+  background: repeating-linear-gradient(90deg, rgba(215, 16, 44, .25) 0 .2cqw, transparent .2cqw 6cqw), linear-gradient(var(--crim), var(--blood)); box-shadow: 0 -.4cqh 0 var(--red2); }
+.beam { position: absolute; z-index: 1; top: -10cqh; width: 16cqw; height: 120cqh; transform-origin: 50% 0; background: linear-gradient(rgba(255, 90, 95, .38), transparent 85%);
+  clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%); mix-blend-mode: screen; animation: beam 4s ease-in-out infinite alternate; }
+@keyframes beam { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+/* crowd: heads, shoulders, lightsticks */
+.crowd { position: absolute; left: -2cqw; right: -2cqw; bottom: -2cqh; height: 26cqh; z-index: 5; display: flex; align-items: flex-end; justify-content: space-between; }
+.crowd i { position: relative; flex: none; width: 5.2cqw; height: calc(15cqh + var(--h) * 1cqh); background: #050102; border-radius: 50% 50% 0 0 / 30% 30% 0 0; }
+.crowd i::before { content: ""; position: absolute; left: 50%; top: -5cqh; width: 3.4cqw; height: 3.4cqw; margin-left: -1.7cqw; border-radius: 50%; background: #050102; }
+.crowd i.st::after { content: ""; position: absolute; left: 70%; top: -14cqh; width: .5cqw; height: 9cqh; border-radius: .3cqw; background: linear-gradient(var(--bone), var(--red) 40%, #300); box-shadow: 0 0 1.4cqh var(--red2);
+  transform-origin: 50% 100%; animation: wave .5s ease-in-out infinite alternate; animation-delay: calc(var(--d) * -.1s); }
+@keyframes wave { from { transform: rotate(-18deg); } to { transform: rotate(18deg); } }
+.frame.beat .crowd i { animation: hop .25s ease-out; }
+@keyframes hop { 40% { transform: translateY(-.8cqh); } }
+/* the lanes */
+.strum { position: absolute; right: 3cqw; top: 0; bottom: 0; width: 34cqw; z-index: 6; background: linear-gradient(90deg, transparent, rgba(10, 3, 4, .55) 8%, rgba(10, 3, 4, .55) 92%, transparent); }
+.lane { position: absolute; top: 0; bottom: 0; width: 25%; }
+.lane:nth-child(1) { left: 0; } .lane:nth-child(2) { left: 25%; } .lane:nth-child(3) { left: 50%; } .lane:nth-child(4) { left: 75%; }
+.tgt, .note { position: absolute; left: 50%; width: 6.6cqw; height: 6.6cqw; margin-left: -3.3cqw; }
+.tgt { top: 9cqh; opacity: .55; transition: transform .08s, opacity .08s; }
+.tgt svg, .note svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.tgt path { fill: none; stroke: var(--bone); stroke-width: 7; }
+.tgt.hit { opacity: 1; transform: scale(1.18); }
+.tgt.hit path { stroke: var(--red2); filter: drop-shadow(0 0 6px var(--red)); }
+.note { top: 0; will-change: transform; }
+.note path { stroke: var(--ink); stroke-width: 5; paint-order: stroke; filter: drop-shadow(0 0 4px rgba(215, 16, 44, .8)); }
+.lane:nth-child(1) .note path { fill: var(--red); } .lane:nth-child(2) .note path { fill: var(--crim); }
+.lane:nth-child(3) .note path { fill: var(--bone); } .lane:nth-child(4) .note path { fill: var(--red2); }
+.burst { position: absolute; left: 50%; top: 9cqh; width: 6.6cqw; height: 6.6cqw; margin-left: -3.3cqw; border-radius: 50%; border: .4cqw solid var(--red2); animation: burst .4s ease-out forwards; pointer-events: none; }
+@keyframes burst { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
+/* the HUD */
+.rate { position: absolute; z-index: 8; right: 39cqw; top: 54cqh; font: italic 900 5cqh/1 var(--loud); letter-spacing: .03em; text-transform: uppercase; color: var(--bone);
+  text-shadow: .06em .06em 0 var(--red), 0 0 1em var(--red); transform: skewX(-12deg); }
+.rate.go { animation: rate .6s cubic-bezier(.2, .9, .3, 1) both; }
+@keyframes rate { 0% { opacity: 0; transform: skewX(-12deg) translateY(1cqh) scale(.9); } 20% { opacity: 1; transform: skewX(-12deg) translateY(-1cqh) scale(1.08); } 100% { opacity: 0; transform: skewX(-12deg) translateY(-2cqh); } }
+.combo { position: absolute; z-index: 8; right: 39cqw; top: 61cqh; font: italic 900 3cqh/1 var(--loud); color: var(--red2); letter-spacing: .1em; }
+.song { position: absolute; z-index: 8; left: 3cqw; top: 50cqh; padding: .8cqh 1.6cqw .7cqh 1.2cqw; background: var(--bone); color: var(--deep); clip-path: polygon(0 0, 100% 0, 95% 100%, 0 100%); }
+.song small { display: block; font: 600 1.6cqh/1.2 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--crim); }
+.song b { display: block; font: italic 900 3.6cqh/1 var(--loud); letter-spacing: .02em; text-transform: uppercase; }
+.hp { position: absolute; z-index: 8; left: 3cqw; top: 2cqh; width: 52cqw; height: 1.6cqh; background: var(--ink); border: .15cqw solid var(--crim); }
+.hp i { position: absolute; left: 0; top: 0; bottom: 0; width: 72%; background: linear-gradient(90deg, var(--crim), var(--red)); transition: width .3s; }
+.mic { position: absolute; z-index: 8; left: 3cqw; top: 63cqh; font: 600 1.7cqh/1.2 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--ash); }
+.mic b { color: var(--bone); font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .08em; }
+@media (max-width: 720px) {
+  .wall { left: 4cqw; right: 4cqw; width: auto; top: 6cqh; height: 22cqh; transform: none; }
+  .strum { left: 4cqw; right: 4cqw; width: auto; top: 30cqh; bottom: 0; }
+  .tgt, .burst { top: 2cqh; width: 15cqw; height: 15cqw; margin-left: -7.5cqw; } .note { width: 15cqw; height: 15cqw; margin-left: -7.5cqw; }
+  .song { top: auto; bottom: 2cqh; left: 4cqw; z-index: 9; } .mic { display: none; }
+  .rate { right: auto; left: 50%; top: 52cqh; transform: translateX(-50%) skewX(-12deg); } .combo { right: auto; left: 46%; top: 58cqh; }
+  .floor { top: 26cqh; }
+  .hp { left: 4cqw; width: 92cqw; }
+}
+@media (prefers-reduced-motion: reduce) { .note { transition: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="./">‹ All ideas</a>
+  <span class="kick">Equinox · idea 2 · LE SSERAFIM</span>
+  <h1>The <span>stage</span></h1>
+  <p>The booth rhythm game, moved onto a stage: four lanes, a red stage, a crowd with lightsticks and the girls on the screen behind.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F">
+    <i class="beam" style="left:8cqw"></i><i class="beam" style="left:30cqw;animation-delay:-2s"></i><i class="beam" style="left:50cqw;animation-delay:-1s"></i>
+    <div class="floor"></div>
+    <div class="hp"><i id="hp"></i></div>
+    <div class="wall" id="wall"></div>
+    <div class="song"><small>Now performing · Hard</small><b id="songName">Song to be charted</b></div>
+    <div class="mic">At the mic<br><b id="micName"></b></div>
+    <div class="strum" id="strum"></div>
+    <div class="rate" id="rate"></div><div class="combo" id="combo"></div>
+    <div class="crowd" id="crowd"></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl">
+    <span class="lbl">Mode</span>
+    <button type="button" data-mode="stage" aria-pressed="true">A · Solar on stage</button>
+    <button type="button" data-mode="crowd" aria-pressed="false">B · Solar in the crowd</button>
+    <span class="lbl" style="margin-left:12px">Keys</span><span class="lbl" style="color:var(--bone)">D F J K</span>
+  </div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>LE SSERAFIM's performances played on the same rhythm game as the Runners booth (same keys, same judging, Kat's own charts), but set on a stage instead of a studio. The screen behind lights up whoever is singing the line, the crowd bops on the beat and waves its lightsticks harder as the combo grows.</p>
+    <h2>How it would play</h2>
+    <p>Each performance is one song, charted by Kat on Hard (Normal and Easy thinned from it, as with the booth). A good run could raise the girls' links a little or unlock a backstage scene; a miss streak just dims the lights, never a game over in the story.</p>
+    <p class="art">Art: none needed for this look (portraits, drawn stage). Optional later: a stage backdrop and the girls' dance poses.</p>
+  </div>
+  <div>
+    <h2>What Kat decides</h2>
+    <ul>
+      <li><b class="opt">A</b><strong>Solar on stage</strong>: she sings with them and the lanes are her part (this page).</li>
+      <li><b class="opt">B</b><strong>Solar in the crowd</strong>: the lanes are the fan chant and lightstick waves, and the girls perform. Different from the booth, and no new Solar poses needed.</li>
+      <li><b class="opt">?</b><strong>Which songs, and when:</strong> one song at the school festival only; or one per girl, tied to her link; or a practice room in town where any charted song can be replayed. Kat charts each song herself, so fewer songs = less charting.</li>
+    </ul>
+  </div>
+</section>
+<script>
+(function () {
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var P = '../../assets/femc/portraits/';
+  var GIRLS = [['chaewon', 'Chaewon', 'chaewon/happy.webp'], ['sakura', 'Sakura', 'sakura/happy.webp'], ['yunjin', 'Yunjin', 'yunjin-equinox/happy.webp'],
+    ['kazuha', 'Kazuha', 'kazuha/happy.webp'], ['eunchae', 'Eunchae', 'eunchae/happy.webp']];
+  var wall = document.getElementById('wall');
+  wall.innerHTML = GIRLS.map(function (g) { return '<figure data-g="' + g[0] + '"><img src="' + P + g[2] + '" alt="' + g[1] + '"><figcaption>' + g[1] + '</figcaption></figure>'; }).join('');
+  var crowd = document.getElementById('crowd'), h = '';
+  for (var i = 0; i < 22; i++) h += '<i class="' + (i % 3 ? 'st' : '') + '" style="--h:' + ((i * 37) % 9) + ';--d:' + (i % 5) + '"></i>';
+  crowd.innerHTML = h;
+  var ARROW = '<svg viewBox="-50 -50 100 100"><path d="M0 -40 L38 0 L16 0 L16 40 L-16 40 L-16 0 L-38 0 Z"/></svg>';
+  var ROT = [-90, 180, 0, 90]; // left, down, up, right (arrows point up)
+  var strum = document.getElementById('strum');
+  strum.innerHTML = ROT.map(function (r) { return '<div class="lane"><div class="tgt" style="transform:rotate(' + r + 'deg)">' + ARROW + '</div></div>'; }).join('');
+  var lanes = strum.querySelectorAll('.lane'), tgts = strum.querySelectorAll('.tgt');
+  [].forEach.call(tgts, function (t, k) { t.dataset.r = ROT[k]; });
+  var F = document.getElementById('F'), rate = document.getElementById('rate'), combo = document.getElementById('combo'), hp = document.getElementById('hp');
+  var mode = 'stage';
+  function mic() { document.getElementById('micName').textContent = mode === 'stage' ? 'Solar + the singer on screen' : 'The fan chant (you)'; }
+  mic();
+  // a free clock: 128 bpm, a note every half beat or beat from a fixed pattern
+  var BEAT = 60 / 128, TRAVEL = 1.6, PAT = [0, 2, 1, 3, 0, 0, 2, 3, 1, 1, 3, 2, 0, 3, 1, 2], notes = [], n = 0, t0 = performance.now() / 1000, last = -1, cmb = 0, singer = 0;
+  function flash(k) {
+    var t = tgts[k]; t.classList.add('hit'); setTimeout(function () { t.classList.remove('hit'); }, 110);
+    var b = document.createElement('i'); b.className = 'burst'; lanes[k].appendChild(b); setTimeout(function () { b.remove(); }, 420);
+  }
+  function judge(word) {
+    rate.textContent = word; rate.classList.remove('go'); void rate.offsetWidth; rate.classList.add('go');
+    cmb = word === 'Miss' ? 0 : cmb + 1; combo.textContent = cmb > 2 ? cmb + ' combo' : '';
+    hp.style.width = Math.max(20, Math.min(96, parseFloat(hp.style.width || 72) + (word === 'Miss' ? -8 : 1.5))) + '%';
+  }
+  function sing(i) { [].forEach.call(wall.children, function (f, k) { f.classList.toggle('on', k === i); }); }
+  sing(0);
+  function frame() {
+    var t = performance.now() / 1000 - t0, H = strum.clientHeight, tgtY = tgts[0].offsetTop;
+    var step = Math.floor(t / (BEAT / 2));
+    if (step !== last) {
+      last = step;
+      if (step % 2 === 0) { F.classList.remove('beat'); void F.offsetWidth; F.classList.add('beat'); }
+      if (step % 16 === 0) { singer = (singer + 1) % GIRLS.length; sing(singer); }
+      if (step % 3 !== 2) { // spawn a note to land TRAVEL seconds from now
+        var k = PAT[n++ % PAT.length], el = document.createElement('div'); el.className = 'note'; el.innerHTML = '<div style="transform:rotate(' + ROT[k] + 'deg);width:100%;height:100%">' + ARROW + '</div>';
+        lanes[k].appendChild(el); notes.push({ el: el, k: k, at: t + TRAVEL });
+      }
+    }
+    notes = notes.filter(function (o) {
+      var left = o.at - t;
+      if (left <= 0) { o.el.remove(); flash(o.k); judge(n % 11 === 0 ? 'Good' : 'Perfect'); return false; }
+      o.el.style.transform = 'translateY(' + (tgtY + (left / TRAVEL) * (H - tgtY)) + 'px)';
+      return true;
+    });
+    requestAnimationFrame(frame);
+  }
+  if (still) { sing(2); rate.textContent = 'Perfect'; combo.textContent = '24 combo'; }
+  else requestAnimationFrame(frame);
+  var KEYS = { d: 0, f: 1, j: 2, k: 3, ArrowLeft: 0, ArrowDown: 1, ArrowUp: 2, ArrowRight: 3 };
+  document.addEventListener('keydown', function (e) { if (e.key in KEYS) { flash(KEYS[e.key]); e.preventDefault(); } });
+  [].forEach.call(document.querySelectorAll('[data-mode]'), function (b) {
+    b.addEventListener('click', function () {
+      mode = b.dataset.mode; mic();
+      [].forEach.call(document.querySelectorAll('[data-mode]'), function (c) { c.setAttribute('aria-pressed', c === b); });
+      document.querySelector('.song small').textContent = mode === 'stage' ? 'Now performing · Hard' : 'Fan chant · Hard';
+    });
+  });
+})();
+</script>
+</body>
+</html>

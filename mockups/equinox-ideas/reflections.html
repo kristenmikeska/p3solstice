@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reflection Rooms</title>
+<!-- DESIGN MOCKUP ONLY (Nov 23 2026). Idea 1: a Well room where the enemies are the party's own reflections, who ask instead of attack.
+     Reflections are the fighters' existing battle poses (battle/art/poses), flipped under a water line by CSS, tinted red, with red eyes. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.35) saturate(.7); }
+.sky { position: absolute; inset: 0; background: linear-gradient(rgba(10, 3, 4, .6), transparent 40%, rgba(42, 5, 9, .5) 58%, rgba(10, 3, 4, .92)); }
+/* the water line at 58% */
+.water { position: absolute; left: 0; right: 0; top: 58%; bottom: 0; z-index: 2; overflow: hidden;
+  background: linear-gradient(rgba(143, 11, 31, .25), rgba(10, 3, 4, .55)); }
+.water::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: .3cqh; background: var(--red2); box-shadow: 0 0 2cqh var(--red); opacity: .8; }
+.ripple { position: absolute; top: 0; width: 18cqw; height: 3cqh; margin-left: -9cqw; border-radius: 50%; border: .25cqh solid rgba(255, 90, 95, .55); opacity: 0;
+  animation: rip 4.5s ease-out infinite; }
+@keyframes rip { 0% { transform: scale(.2); opacity: .9; } 100% { transform: scale(1.6); opacity: 0; } }
+.party { position: absolute; left: 0; right: 0; top: 0; height: 58%; z-index: 3; }
+.refls { position: absolute; left: 0; right: 0; top: 58%; height: 42%; z-index: 3; overflow: hidden; }
+.fig { position: absolute; bottom: 0; transform: translateX(-50%); }
+.fig img { height: 100%; width: auto; max-width: none; }
+.party .fig { filter: drop-shadow(0 0 1cqh rgba(0, 0, 0, .9)); }
+/* a reflection: the same picture flipped under the line, red-tinted, a breath out of step */
+.refls .fig { top: 0; bottom: auto; }
+.rf { position: relative; height: 100%; transform-origin: 50% 0; transform: scaleY(-.7) translateY(-100%); } /* flipped and foreshortened by the water */
+.rf img { filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(4) brightness(.6) contrast(1.3); opacity: .92; }
+.rf .eye { position: absolute; width: 1.7cqh; height: 1.1cqh; margin: -.55cqh 0 0 -.85cqh; border-radius: 50%; background: #ff2a2a;
+  box-shadow: 0 0 .8cqh #ff2a2a, 0 0 2.4cqh var(--red); animation: eye 5s steps(1) infinite; }
+@keyframes eye { 0%, 92% { opacity: 1; } 93%, 95% { opacity: 0; } 96% { opacity: 1; } }
+.refls .fig .sway { height: 100%; animation: sway 6s ease-in-out infinite; transform-origin: 50% 0; }
+@keyframes sway { 0%, 100% { transform: skewX(0) translateX(0); } 30% { transform: skewX(3deg) translateX(.4cqw); } 60% { transform: skewX(-2deg) translateX(-.3cqw); } }
+.refls .fig::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(transparent 0 1.4cqh, rgba(10, 3, 4, .5) 1.4cqh 1.7cqh); animation: wav 3s linear infinite; pointer-events: none; }
+@keyframes wav { to { background-position: 0 3.4cqh; } }
+.wrongstep .refls .fig .sway { animation-duration: 2.6s; }
+.wrongstep .refls .fig.asking .sway { animation: lean 2s var(--swing) infinite alternate; }
+@keyframes lean { to { transform: skewX(-6deg) translate(-1cqw, -1cqh) scaleY(1.04); } }
+/* the asker rises toward the surface; the rest dim */
+.refls .fig { transition: filter .5s, transform .6s var(--spring); }
+.refls .fig.asking { transform: translateX(-50%) translateY(-2cqh); }
+.refls .fig:not(.asking) { filter: brightness(.7); }
+.refls.done .fig.asking { transform: translateX(-50%) translateY(10cqh); filter: brightness(.3) blur(2px); }
+.party .fig.asking { filter: drop-shadow(0 0 1.4cqh var(--red)); }
+/* the ask plate */
+.ask { position: absolute; z-index: 10; right: 2.5cqw; top: 6cqh; width: 31cqw; }
+.ask .who { display: inline-block; padding: .6cqh 1.6cqw .5cqh 1.2cqw; background: var(--red); color: var(--ink); font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase;
+  clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%); transform: rotate(-2deg); }
+.ask .line { margin-top: 1cqh; padding: 1.8cqh 2cqw; background: rgba(10, 3, 4, .86); border-left: .5cqw solid var(--red); font: italic 600 3.1cqh/1.3 var(--body); color: var(--bone); min-height: 9cqh; }
+.ask .line i { color: var(--red2); font-style: normal; }
+.ask ol { list-style: none; margin: 1.4cqh 0 0; padding: 0; }
+.ask li { margin: .6cqh 0 .6cqh calc(var(--i) * 1.4cqw); }
+.ask li button { font: italic 900 3.6cqh/1.1 var(--loud); text-transform: uppercase; color: var(--bone); text-shadow: .06em .06em 0 var(--deep); }
+.ask li button .pick { padding-right: .6em; }
+.ask .res { margin-top: 1.4cqh; padding: 1.2cqh 1.4cqw; background: var(--bone); color: var(--deep); font: 600 2.4cqh/1.35 var(--body);
+  clip-path: polygon(1% 0, 100% 3%, 99% 100%, 0 96%); display: none; }
+.ask .res b { color: var(--crim); font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .06em; text-transform: uppercase; }
+.ask.answered .res { display: block; animation: stamp .3s steps(5) both; }
+@keyframes stamp { 0% { transform: scale(1.3); opacity: 0; filter: blur(3px); } 100% { transform: none; } }
+.ask.in .line { animation: sinkin .6s cubic-bezier(.2, 1, .3, 1) both; }
+@keyframes sinkin { from { transform: translateY(-1.4cqh); opacity: 0; filter: blur(6px); } }
+.label { position: absolute; z-index: 10; left: 2cqw; top: 3cqh; font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--red2); }
+.label b { display: block; margin-top: .6cqh; font-size: 4.4cqh; letter-spacing: .02em; color: var(--bone); }
+.tag { position: absolute; z-index: 10; left: 2cqw; bottom: 3cqh; font: 600 1.8cqh/1.3 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--ash); }
+@media (max-width: 720px) {
+  .ask { left: 4cqw; right: 4cqw; width: auto; top: auto; bottom: 3cqh; }
+  .party { height: 40%; } .refls { top: 40%; height: 26%; } .water { top: 40%; }
+  .label b { font-size: 3.4cqh; }
+  .tag { display: none; }
+  .ask .line { font-size: 2.3cqh; min-height: 0; } .ask li button { font-size: 2.7cqh; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="./">‹ All ideas</a>
+  <span class="kick">Equinox · idea 1 · the Well</span>
+  <h1>Reflection <span>rooms</span></h1>
+  <p>Some rooms in the Well hold the party's reflections instead of Shadows. They don't attack first. They ask.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F">
+    <img class="bg" src="../../assets/femc/bg/eq-well-2.webp" alt="">
+    <div class="sky"></div>
+    <div class="water"><i class="ripple" style="left:20%"></i><i class="ripple" style="left:46%;animation-delay:-1.5s"></i><i class="ripple" style="left:72%;animation-delay:-3s"></i></div>
+    <div class="party" id="party"></div>
+    <div class="refls" id="refls"></div>
+    <div class="label">Reflection room<b>Someone is looking up</b></div>
+    <div class="tag">↑↓ choose · Enter answer</div>
+    <div class="ask" id="ask">
+      <span class="who" id="who"></span>
+      <div class="line" id="line"></div>
+      <ol id="opts"></ol>
+      <div class="res" id="res"></div>
+    </div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl">
+    <span class="lbl">Reflections</span>
+    <button type="button" data-mode="still" aria-pressed="true">A · just the art, flipped</button>
+    <button type="button" data-mode="wrongstep" aria-pressed="false">B · out of step (creepier)</button>
+    <span class="lbl" style="margin-left:12px">Demo</span>
+    <button type="button" id="next">Next ask ›</button>
+  </div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>A Well room where the water under the party shows their reflections, and the reflections are the enemies. Instead of a normal fight, one of them looks up and asks its fighter a question, with two or three answers and a silent option.</p>
+    <h2>How it would play</h2>
+    <p>The answer decides the room. An honest answer and the reflection sinks away, leaving a small boost for the floor. A lie and it copies your lie back and the fight starts with it acting first. Silence and it keeps asking while the water rises. The asks would be short and mood-only, written per fighter, so each room feels personal without being a story scene.</p>
+    <p class="art">Art: none needed for A or B (the fighters' own battle poses, flipped and tinted by CSS). The lines here are samples only.</p>
+  </div>
+  <div>
+    <h2>What Kat decides</h2>
+    <ul>
+      <li><b class="opt">A</b><strong>Reflections from the fighters' own art</strong>, flipped and tinted by CSS (this page). Buildable now. Outfits from the Wardrobe would show up in the water too.</li>
+      <li><b class="opt">B</b><strong>New reflection art</strong>: one dark-mirror pose sheet per fighter, drawn wrong on purpose (hair floating up, the pose a beat behind). Creepier, but 15 sheets to make.</li>
+      <li><b class="opt">?</b><strong>How often:</strong> one reflection room per block, or a rare room anywhere? Can a refused ask come back later on a deeper floor?</li>
+    </ul>
+  </div>
+</section>
+<script>
+(function () {
+  var P = '../../assets/femc/battle/art/poses/';
+  // eye points are % of each picture (measured by eye on the pose art)
+  var FIGHTERS = [
+    { id: 'solar', name: 'Solar', img: 'solar.webp', x: 12, h: 92, eyes: [[51, 20.5], [58, 20]],
+      ask: 'You came down again. <i>Who are you looking for tonight?</i>', opts: ['Everyone.', 'You.', '(Look away.)'] },
+    { id: 'haechan', name: 'Haechan', img: 'haechan-pose-0.webp', x: 31, h: 74, eyes: [[59.5, 22.5], [65.5, 22]],
+      ask: 'You always stand in front of her. <i>Does she know why?</i>', opts: ['She knows.', 'Not yet.', '(Say nothing.)'] },
+    { id: 'minji', name: 'Minji', img: 'minji-pose-0.webp', x: 49, h: 68, eyes: [[50.5, 22], [55.5, 22]],
+      ask: 'You smile first so nobody has to ask. <i>Who was tonight’s smile for?</i>', opts: ['Them.', 'Me.', '(Smile anyway.)'] },
+    { id: 'jungwon', name: 'Jungwon', img: 'jungwon-pose-0.webp', x: 64, h: 90, eyes: [[44, 24.5], [50, 24.5]],
+      ask: 'Two lives, one face. <i>Which one of you is looking at me?</i>', opts: ['Both.', 'The one she knows.', '(Look away.)'] }
+  ];
+  var RES = [
+    ['The truth', 'The reflection nods and sinks out of sight. The party feels steadier for the rest of the floor.'],
+    ['It knows', 'It smiles your smile back at you. The water breaks, and it moves first.'],
+    ['Silence', 'It keeps asking, softer. The water climbs a step. It will ask again.']
+  ];
+  var party = document.getElementById('party'), refls = document.getElementById('refls');
+  FIGHTERS.forEach(function (f) {
+    var a = document.createElement('div'); a.className = 'fig'; a.style.left = f.x + '%'; a.style.height = f.h + '%';
+    a.innerHTML = '<img src="' + P + f.img + '" alt="' + f.name + '">'; party.appendChild(a); f.up = a;
+    var b = document.createElement('div'); b.className = 'fig'; b.style.left = f.x + '%'; b.style.height = (f.h * 58 / 42) + '%';
+    var eyes = f.eyes.map(function (e) { return '<i class="eye" style="left:' + e[0] + '%;top:' + e[1] + '%"></i>'; }).join('');
+    b.innerHTML = '<div class="sway"><div class="rf"><img src="' + P + f.img + '" alt="">' + eyes + '</div></div>'; refls.appendChild(b); f.down = b;
+  });
+  // phones: the reflection box is shorter, keep the same scale as the party
+  function fit() {
+    var ph = matchMedia('(max-width: 720px)').matches;
+    FIGHTERS.forEach(function (f) { f.down.style.height = (f.h * (ph ? 40 / 26 : 58 / 42)) + '%'; var x = (ph ? 4 + f.x * 1.3 : f.x) + '%'; f.up.style.left = x; f.down.style.left = x; });
+  }
+  fit(); addEventListener('resize', fit);
+
+  var cur = 0, sel = 0, answered = false;
+  var ask = document.getElementById('ask'), who = document.getElementById('who'), line = document.getElementById('line'), opts = document.getElementById('opts'), res = document.getElementById('res');
+  function paintSel() { [].forEach.call(opts.querySelectorAll('.pick'), function (p, i) { p.classList.toggle('on', i === sel); }); }
+  function show(i) {
+    cur = i; sel = 0; answered = false; var f = FIGHTERS[i];
+    FIGHTERS.forEach(function (g, k) { g.up.classList.toggle('asking', k === i); g.down.classList.toggle('asking', k === i); });
+    refls.classList.remove('done'); ask.classList.remove('answered', 'in'); void ask.offsetWidth; ask.classList.add('in');
+    who.textContent = f.name + '’s reflection';
+    line.innerHTML = f.ask;
+    opts.innerHTML = f.opts.map(function (o, k) { return '<li style="--i:' + k + '"><button type="button" data-k="' + k + '"><span class="pick"><b>' + o + '</b></span></button></li>'; }).join('');
+    paintSel();
+  }
+  function answer(k) {
+    if (answered) return; answered = true; sel = k; paintSel();
+    res.innerHTML = '<b>' + RES[k][0] + '</b><br>' + RES[k][1];
+    ask.classList.add('answered'); if (k === 0) refls.classList.add('done');
+  }
+  opts.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) answer(+b.dataset.k); });
+  opts.addEventListener('pointerover', function (e) { var b = e.target.closest('button'); if (b && !answered) { sel = +b.dataset.k; paintSel(); } });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (answered) return; sel = (sel + (e.key === 'ArrowDown' ? 1 : 2)) % 3; paintSel(); e.preventDefault(); }
+    else if (e.key === 'Enter') { if (answered) show((cur + 1) % FIGHTERS.length); else answer(sel); }
+  });
+  document.getElementById('next').addEventListener('click', function () { show((cur + 1) % FIGHTERS.length); });
+  [].forEach.call(document.querySelectorAll('[data-mode]'), function (b) {
+    b.addEventListener('click', function () {
+      document.getElementById('F').classList.toggle('wrongstep', b.dataset.mode === 'wrongstep');
+      [].forEach.call(document.querySelectorAll('[data-mode]'), function (c) { c.setAttribute('aria-pressed', c === b); });
+    });
+  });
+  show(0);
+})();
+</script>
+</body>
+</html>

@@ -829,7 +829,7 @@ window.FemcTartarus = (() => {
     c.mark('event'); c.mark('event-' + e.id);
     const body = typeof e.body === 'function' ? e.body(c, floor) : e.body;
     const ch = e.choices.filter(x => !x.need || team(c).includes(x.need));
-    const v = await panel(c, floor, { cls: 'event tt-event', kicker: o.arrive ? `${kick(floor)} · At the top of the stairs` : kick(floor), title: e.title, name: o.arrive ? 'arrive' : 'event', body: `<p>${esc(body)}</p>${e.who && e.say ? sayHtml(c, e.who, e.say[0], e.say[1]) : ''}`,
+    const v = await panel(c, floor, { cls: 'event tt-event', kicker: o.arrive ? `${kick(floor)} · ${(D.dungeon && D.dungeon.atStairs) || 'At the top of the stairs'}` : kick(floor), title: e.title, name: o.arrive ? 'arrive' : 'event', body: `<p>${esc(body)}</p>${e.who && e.say ? sayHtml(c, e.who, e.say[0], e.say[1]) : ''}`,
       buttons: ch.map((x, i) => ({ v: x.v, label: x.label, small: x.small, pink: i === 0, off: x.off ? x.off(c) : false })), fuuka: o.arrive && !e.who ? c.navLine('arrive') : null });
     const x = ch.find(y => y.v === v) || ch[ch.length - 1];
     const out = await x.run(c, floor);

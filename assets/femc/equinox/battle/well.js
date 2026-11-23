@@ -194,13 +194,17 @@
     ['The walls keep shifting. The Well never looks the same twice.', 'neutral'],
     ['Everyone’s doing great. I’m keeping an eye on all of you.', 'happy'],
     ['There’s a coffin here… no, it’s empty. That’s strange.', 'sad'],
-    ['Junpei, please stop poking things. …That goes for you too, Koromaru.', 'neutral'],
+    ['Please stop poking things. …I can hear you poking things.', 'neutral'],
+    ['I can hear the rope from up here. Not the people on it. Say something, so I know.', 'sad'],
+    ['Every time you go round a corner my map draws a door there. I keep erasing them.', 'surprised'],
     ['I picked up a signal that doesn’t belong here. It sounded like a phone ringing.', 'surprised'],
     ['I can hear the rope creaking from here. It’s holding. It’s fine.', 'neutral'],
     ['Solar, Haenim reacted to something in this room. Does it feel familiar?', 'neutral']);
+  // Fuuka's, wherever they play (battle.js reads a line's 4th element as its speaker; below Chenle's floors she still talks from the top).
+  D.events.lines.forEach(l => { l[3] = 'fuuka'; });
 
   // battle.js: the hub, the barrier and the stairs (unset = Tartarus's words).
-  D.dungeon = { name: 'The Well', caps: 'THE WELL', up: 'down', higher: 'deeper', climb: 'Go on down', top: 'Bottom', hint: 'Go as deep as you like', entrance: 'The mouth of the Well', tonight: 'Tonight’s descent', floor: n => `B${n}F`, keep: 'Keep going down' };
+  D.dungeon = { name: 'The Well', caps: 'THE WELL', up: 'down', higher: 'deeper', climb: 'Go on down', top: 'Bottom', hint: 'Go as deep as you like', entrance: 'The mouth of the Well', tonight: 'Tonight’s descent', floor: n => `B${n}F`, keep: 'Keep going down', atStairs: 'At the bottom of the stairs' };
   // Nov 22 (Kat: the Well still said Tartarus): the key, Fuuka's lines that named the tower, two events' wording.
   if (D.items && D.items.tartarus_key) Object.assign(D.items.tartarus_key, { name: 'Well Key', desc: 'An old iron key on a wet string. Opens one locked chest in the Well.' });
   Object.assign(D.nav, {
@@ -214,4 +218,374 @@
     if (e.id === 'lift') e.body = e.body.replace('Tartarus doesn’t have elevators.', 'The Well doesn’t have elevators.');
     if (e.id === 'charm') e.body = e.body.replace('on the way up', 'on the way down');
   });
+
+  /* ══════════ The Well's own rooms (Nov 23 2026; EQUINOX-TECH.md "The Well is its own place") ══════════
+     tartarus.js plays event rooms and arrival events from FemcTartarus.EVENTS (same array, changed here in place, Equinox only):
+     the Tartarus events that only make sense going up a tower leave the list, a few are reworded, and the Well's own join it.
+     Format as tartarus.js (id, who, when(c, floor), weight, title, body, say, choices[{ v, label, small, need, off, run }]).
+     `floor.bi` is the Well's block (1 Doorstep … 7 Sorghum Field); `since(c, 'M/D')` reads the night's date from the handoff.
+     A member moment needs that member in the party (`who`, or `when` for two); nobody who can die speaks unless they're there. */
+  const TT = W.FemcTartarus;
+  if (!TT || !TT.EVENTS) return;
+  const ord = md => { const [m, d] = String(md).split('/').map(Number); return (m >= 4 ? m - 4 : m + 8) * 100 + d; }; // the year runs April → March
+  const since = (c, md) => !!(c.HO && c.HO.date && c.HO.date.md) && ord(c.HO.date.md) >= ord(md);
+  const one = (c, a) => a[Math.floor(c.rand() * a.length)];
+  const team = c => c.roster().map(m => m.id);
+  const has = (c, ...ids) => { const t = team(c); return ids.every(id => t.includes(id)); };
+  const heal = (c, hp, sp, only) => c.carryEach(u => { if (only && u.mid !== only) return; u.hp = Math.min(u.maxHp, Math.round(u.hp + u.maxHp * hp)); u.sp = Math.min(u.maxSp, Math.round(u.sp + u.maxSp * sp)); });
+  const th = (c, n) => c.carryEach(u => { u.th = Math.min(100, (u.th || 0) + n); });
+  const steps = (c, n) => { if (c.run.map) c.run.map.steps = Math.max(0, c.run.map.steps + n); }; // + sooner, − further off
+  const edge = (c, n = 1) => { c.run.ttEdge = (c.run.ttEdge || 0) + n; };
+  const ward = (c, n = 1) => { c.run.ttWard = (c.run.ttWard || 0) + n; };
+  const favour = (c, n = 1) => { c.run.ttExp = { n, v: 0.25 }; };
+  const item = (c, f, up = 0) => { const T = D.map.chest.items, id = one(c, T[Math.min((f.bi || 0) + up, T.length - 1)]); c.addItem(id, 1); c.persist(); return D.items[id].name; };
+  const cash = (c, f, base) => { const y = Math.round(base * (1 + (f.bi || 0)) * (1 + c.rand()) / 10) * 10; c.save.yen += y; c.persist(); return c.yen(y); };
+  const ambush = (c, f) => c.fight({ group: one(c, f.pool).slice() });
+  const toStairs = c => { const map = c.run.map, { prev } = c.MAP.bfs(map, map.stairs); let k = map.pos, i = 0; while (k && k !== map.stairs && i++ < 40) { const n = c.MAP.get(map, k); n.seen = n.known = true; n.route = true; k = prev[k]; } };
+  const look = (c, depth) => { const map = c.run.map, { dist } = c.MAP.bfs(map, map.pos); let found = 0; map.nodes.forEach(n => { if (dist[n.id] <= depth) { if (n.hidden && !n.found) { n.found = true; found++; } n.seen = n.known = true; } }); return found; };
+  // One of whatever Solar carries most of (never a key): what the Well takes when it's given something.
+  const take = c => { const e = Object.entries(c.save.items || {}).filter(([k, n]) => n > 0 && D.items[k] && D.items[k].type !== 'key').sort((a, b) => b[1] - a[1])[0]; if (!e) return null; c.save.items[e[0]]--; if (!c.save.items[e[0]]) delete c.save.items[e[0]]; c.persist(); return D.items[e[0]].name; };
+  const inBlock = (...bis) => (c, f) => bis.includes(f.bi);
+
+  // Tartarus's own: out where they only fit a tower going up (or say "the Dark Hour"), reworded where one word was wrong.
+  const OUT = ['echo', 'tiny', 'yuka-arrow', 'phone'];
+  for (let i = TT.EVENTS.length - 1; i >= 0; i--) if (OUT.includes(TT.EVENTS[i].id)) TT.EVENTS.splice(i, 1);
+  TT.EVENTS.forEach(e => {
+    if (e.id === 'bag') e.choices.forEach(x => { if (x.v === 'take') x.run = (c, f) => `You find a ${item(c, f)} and leave the rest. It’ll be by the wall when the red hour ends.`; });
+    if (e.id === 'radio') e.body = e.body.replace('counting up', 'counting down');
+    if (e.id === 'vending') e.choices.forEach(x => { if (x.v === 'kick') { const r = x.run; x.run = c => String(r(c)).replace('Something above may have heard', 'Something below may have heard'); } });
+  });
+  if (TT.BANTER) {
+    const sw = (id, a, b) => { const L = TT.BANTER[id]; if (L) L.forEach((t, i) => { if (t === a) L[i] = b; }); };
+    sw('jihoon', 'This tower has zero respect for my cardio.', 'This well has zero respect for my cardio. Going down is still cardio. I checked.');
+    sw('minji', 'The light up here is unreal. I wish I could film it.', 'The light down here is wrong. I keep filming it anyway.');
+    sw('haechan', 'Who decided stairs were a good idea. Who.', 'Who decided down was a direction you could just keep going in. Who.');
+    sw('junpei', 'Yo, how many floors does this thing even have?', 'Yo, how deep does this thing even go? …Don’t answer that.');
+  }
+  // Map chatter by block (tartarus.js chatter(): the navigator's line when nobody in the party talks). Fuuka above, Chenle from the Third Hill.
+  if (TT.BLOCK_LINES) Object.assign(TT.BLOCK_LINES, {
+    mouth: ['The rope’s right above you. I can see it from here. It’s the brightest thing on my screen.', 'It’s so quiet. Wells are supposed to echo.'],
+    doorstep: ['Somebody’s knocking. Not on a door near you. On all of them, a little.', 'The streets are on the ceiling. Please don’t look up for too long, you’ll get dizzy.'],
+    firsthill: ['There’s applause on my readings. Nobody’s clapping. I checked twice.', 'It’s snowing on you and nowhere else.'],
+    secondhill: ['The water hasn’t moved since you came in. Not once.', 'Something in the tide wall is breathing in time with you. Please breathe differently.'],
+    thirdhill: ['Static on the left. Static on the right. You’re in the quiet bit. Stay in the quiet bit.', 'Every phone on this block just lit up. Not yours. Don’t check yours.'],
+    roadhome: ['The road’s longer than the floor. I don’t know how. Just walk, I’ll count.', 'Someone’s walking behind you, same speed. When you stop, they stop. Don’t stop.'],
+    tree: ['The roots are dripping on my map. Like actually, I can hear it in the headset.', 'The fruit’s talking. Low volume. Don’t turn it up.'],
+    field: ['Everything down here is breathing slow. Like a server with nobody on it.', 'Fuuka-noona can’t hear you this far down. I can. Barely. Keep talking.']
+  });
+
+  const WELL_EVENTS = [
+    /* ── The Doorstep: Iwatodai upside down, doors everywhere, every one knocking ── */
+    { id: 'wl-knock', when: inBlock(1), title: 'TWO KNOCKS', body: 'A door set flat into the floor, like a cellar hatch. Something knocks on it from underneath. Twice. Then it waits, politely, for someone to answer.',
+      choices: [
+        { v: 'knock', label: 'Knock back', run: async (c, f) => (c.rand() < 0.5 ? `The knocking stops. After a while the hatch opens a crack, and a ${item(c, f)} is pushed through it. Then it shuts.` : ambush(c, f)) },
+        { v: 'stand', label: 'Stand on it until it stops', run: c => { steps(c, -3); return 'It takes a long time. Everyone stands on it. When it finally stops, the floor feels quieter: the Reaper is 3 steps further off.'; } }] },
+    { id: 'wl-ceiling', when: inBlock(1), title: 'A ROOM IN THE CEILING', body: 'A door in the ceiling hangs open. Through it, upside down, a kitchen: a table, a lamp, a chair, someone sitting in the chair with their back to you. The back of their shirt is split from the collar to the belt, neatly, along a seam that isn’t a seam, and there is nothing inside but dark.',
+      choices: [
+        { v: 'shut', label: 'Reach up and close it', run: c => { ward(c); return 'The door is heavier than it looks and it doesn’t want to close. It closes. Nobody says anything for a while. The next fight starts with Defense up.'; } },
+        { v: 'look', label: 'Keep looking', run: c => { th(c, 15); steps(c, 2); return 'It doesn’t turn round. It doesn’t have to. Everyone’s Theurgy gauge rises, and the Reaper comes 2 steps sooner.'; } }] },
+    { id: 'wl-milk', when: inBlock(1), title: 'MILK BOTTLES', body: 'Four milk bottles on a doorstep, the doorstep on the ceiling. They don’t fall. Three are cold. One is warm, like it was just put out for somebody.',
+      choices: [
+        { v: 'warm', label: 'Take the warm one', run: c => { heal(c, 0.1, 0.1); return 'It’s milk. It’s just milk. Everyone has a mouthful, and everyone gets 10% HP and SP back, and nobody says where it came from.'; } },
+        { v: 'leave', label: 'Leave them for whoever lives here', run: (c, f) => `You leave them. Under the fourth bottle, held down like a note for the milkman: ${cash(c, f, 40)}.` }] },
+    { id: 'wl-sign', when: inBlock(1), title: 'A SIGN ON A DOOR', body: 'A door with a hand-written sign taped to it: PLEASE KNOCK. Under it, in smaller writing, in a different pen: PLEASE DON’T.',
+      choices: [
+        { v: 'knock', label: 'Knock', run: async (c, f) => (c.rand() < 0.4 ? `Nobody answers. The door swings open on a coat closet with ${cash(c, f, 60)} in a pocket. Nobody feels better about it.` : ambush(c, f)) },
+        { v: 'dont', label: 'Don’t', run: c => { steps(c, -2); return 'A voice behind the door says thank you. That’s worse. Everyone walks quickly: the Reaper is 2 steps further off.'; } }] },
+
+    /* ── The First Hill: a snowed-in campus, mirrored; every stage light is a face; the audience is coffins with the lids off ── */
+    { id: 'wl-light', when: inBlock(2), title: 'A STAGE LIGHT', body: 'A stage light on a stand swings round to follow Solar. When it’s close you can see it isn’t a bulb. It’s a face, eyes shut, lit from the inside and warm as a lamp. Its mouth is open a little, as if it’s waiting for its cue.',
+      choices: [
+        { v: 'line', label: 'Give it a line', small: '“Thank you for coming.”', run: c => { favour(c); return 'The face smiles with its eyes still shut and goes dark, satisfied. The next fight gives 25% more EXP.'; } },
+        { v: 'turn', label: 'Turn it to the wall', run: c => { look(c, 2); return 'With the light off, the dark is easier to read. The rooms nearby show on the map.'; } }] },
+    { id: 'wl-seats', when: inBlock(2), title: 'THE AUDIENCE', body: 'Rows of coffins stood on their ends like theatre seats, lids off, every one of them empty, and every one of them warm, as if the audience only just got up. A printed programme on each.',
+      choices: [
+        { v: 'prog', label: 'Take a programme', run: (c, f) => `The programme lists tonight’s cast. It’s you. Everyone. In order of who falls first. Folded inside it: a ${item(c, f)}.` },
+        { v: 'bow', label: 'Bow', run: c => { edge(c); return 'Solar bows. Somewhere, on the wrong beat, applause. Everyone wants to hit something: the next fight starts with Attack up.'; } }] },
+    { id: 'wl-snow', when: inBlock(2), title: 'SNOW, GOING UP', body: 'Snow is falling upward off the quad, slowly, past the dark windows, back into a sky that isn’t there.',
+      choices: [
+        { v: 'catch', label: 'Catch some', run: c => { heal(c, 0, 0.12); return 'It tastes of nothing. It’s cold enough to wake everyone up: 12% SP back.'; } },
+        { v: 'go', label: 'Keep your head down', run: c => { toStairs(c); return 'Heads down, nobody watching the sky, the path is easy to follow. The way to the stairs is marked on the map.'; } }] },
+    { id: 'wl-encore', when: inBlock(2), title: 'ENCORE', body: 'Somewhere past the stage lights a crowd is chanting for an encore. It’s chanting Solar’s name. It doesn’t know how to say it, so it’s doing its best.',
+      choices: [
+        { v: 'give', label: 'Give them one', small: 'A fight', run: async (c, f) => ambush(c, f) },
+        { v: 'exit', label: 'Exit, stage left', run: c => { steps(c, -3); return 'You leave to thunderous silence. The Reaper is 3 steps further off.'; } }] },
+
+    /* ── The Second Hill: the tide out, the mud as a floor, the tide standing up in walls (nameless shapes in it, never people) ── */
+    { id: 'wl-tide', when: inBlock(3), title: 'THE WALL OF WATER', body: 'The tide stands straight up beside the path, flat as glass. A long way in, something hangs in the water. It might once have been the shape of a person and isn’t now. As you watch, a thin string of bubbles leaves it and climbs. It’s breathing.',
+      choices: [
+        { v: 'touch', label: 'Put a hand on the water', run: c => { th(c, 15); steps(c, 2); return 'Cold. The shape turns toward the warmth, very slowly, and Solar takes her hand back before it gets there. Everyone’s Theurgy gauge rises, and the Reaper comes 2 steps sooner.'; } },
+        { v: 'walk', label: 'Keep walking', run: c => { steps(c, -2); return 'Nobody looks at the wall again. The Reaper is 2 steps further off.'; } }] },
+    { id: 'wl-bucket', when: inBlock(3), title: 'A TIN BUCKET', body: 'A tin bucket on the mud with a stone on its lid. Something inside is knocking to be let out, patiently.',
+      choices: [
+        { v: 'open', label: 'Lift the lid', run: async (c, f) => (c.rand() < 0.6 ? `Clams. Just clams, opening and closing. Under them, in the cold water: a ${item(c, f)}.` : ambush(c, f)) },
+        { v: 'leave', label: 'Leave the stone where it is', run: () => 'Somebody put it there for a reason.' }] },
+    { id: 'wl-boat', when: inBlock(3), title: 'A ROWING BOAT', body: 'A rowing boat sits on the mud, oars shipped, with a painted sign: BOATS FOR HIRE · ¥200 AN HOUR. The tide hasn’t moved in hours. Possibly years.',
+      choices: [
+        { v: 'pay', label: 'Pay anyway · ¥200', off: c => c.save.yen < 200, run: c => { c.save.yen -= 200; c.persist(); favour(c, 2); return 'You leave the coins on the seat. It feels like the polite thing to do. The next two fights give 25% more EXP.'; } },
+        { v: 'sit', label: 'Sit in it for a minute', run: c => { heal(c, 0.08, 0.08); return 'Nobody rows. Nobody goes anywhere. It’s the best minute of the night: 8% HP and SP back.'; } }] },
+    { id: 'wl-salt', when: inBlock(3), title: 'A LINE OF SALT', body: 'Someone has poured a line of salt across the path, carefully, without a gap. On the far side the mud is smooth. On this side it’s covered in footprints, all of them stopping at the line.',
+      choices: [
+        { v: 'step', label: 'Step over it carefully', run: c => { ward(c, 2); return 'Nobody’s shoe touches the salt. The prints don’t follow. The next two fights start with Defense up.'; } },
+        { v: 'scuff', label: 'Scuff a way through', small: 'Faster', run: c => { toStairs(c); steps(c, 3); return 'It’s quicker, and the way to the stairs is marked on the map. Behind you, a lot of somebodies step over the gap. The Reaper comes 3 steps sooner.'; } }] },
+
+    /* ── The Third Hill: school halls in white static; lockers that bleed flour; phones lit with messages that only say stay ── */
+    { id: 'wl-lockers', when: inBlock(4), title: 'LOCKERS', body: 'A row of lockers. From under every door, flour runs out in a thin white trickle and heaps on the floor like sand in an hourglass. One locker has a padlock and a name tag scratched blank.',
+      choices: [
+        { v: 'open', label: 'Open the padlocked one', run: (c, f) => `It isn’t locked; the padlock was for show. Packed in flour to the brim: a ${item(c, f, 1)}. Solar’s hands stay white for the rest of the night.` },
+        { v: 'shut', label: 'Leave them shut', run: c => { steps(c, -2); return 'The trickle keeps going behind you, a little faster, like it’s cross. The Reaper is 2 steps further off.'; } }] },
+    { id: 'wl-phones', when: inBlock(4), title: 'PHONES', body: 'A classroom with a phone on every desk, face up, every screen lit. The same message on each, from a number with no name: stay. A new one comes in while you watch. stay.',
+      choices: [
+        { v: 'down', label: 'Turn them face down', run: c => { steps(c, -3); return 'One at a time. Thirty-one of them. The last one buzzes under Solar’s palm as she turns it. The Reaper is 3 steps further off.'; } },
+        { v: 'reply', label: 'Reply', small: '“no.”', run: async (c, f) => { c.run.ttSnare = true; const r = await ambush(c, f); return r; } }] },
+    { id: 'wl-ballot', when: inBlock(4), title: 'A BALLOT BOX', body: 'A ballot box on a desk in the hall, for an election that seems to be going on right now. Every slip in it has the same name on it. It’s Solar’s.',
+      choices: [
+        { v: 'count', label: 'Count them', run: (c, f) => `Four hundred and twelve, unanimous. Taped to the bottom of the box, like a campaign donation: ${cash(c, f, 50)}.` },
+        { v: 'concede', label: 'Concede', run: c => { edge(c); return 'Solar declines the office. The static claps politely. The next fight starts with Attack up.'; } }] },
+    { id: 'wl-pa', when: inBlock(4), title: 'AN ANNOUNCEMENT', body: 'The chime for an announcement, the one every school has. Then a voice made of static reads out a list of names to report to the office. None of them are names. It’s getting closer to the end of the list.',
+      choices: [
+        { v: 'listen', label: 'Listen to the end', run: c => { look(c, 2); th(c, 10); return 'The last name is just the sound of someone breathing in. Then the chime. Everyone’s ears are sharper for it: the rooms nearby show on the map, and Theurgy rises a little.'; } },
+        { v: 'pull', label: 'Pull the speaker wire', run: c => { steps(c, -4); return 'Quiet. Real quiet, the first all night. The Reaper is 4 steps further off.'; } }] },
+
+    /* ── The Road Home: a night road over hills; baskets of rice cakes left on it; shoes on the steps with feet still in them ── */
+    { id: 'wl-basket', when: inBlock(5), title: 'A BASKET ON THE ROAD', body: 'A basket in the middle of the road under a clean cloth. Rice cakes, white, still soft. Solar counts twelve. She counts again and there are eleven.',
+      choices: [
+        { v: 'eat', label: 'Take one each', run: c => { heal(c, 0.2, 0.2); steps(c, 3); return 'They’re good. They’re so good. Far down the road, something that was walking has stopped. Everyone gets 20% HP and SP back, and the Reaper comes 3 steps sooner.'; } },
+        { v: 'leave', label: 'Leave them', run: c => { ward(c); return 'You leave them for whoever they were left for. The next fight starts with Defense up.'; } }] },
+    { id: 'wl-shoes', when: inBlock(5), title: 'SHOES ON THE STEPS', body: 'A flight of stone steps up the bank, a pair of shoes set neatly on every step, toes pointing up the hill, toward home. The fourth pair still has feet in them, ankles and all, cut very clean. Those are facing back the way you came.',
+      choices: [
+        { v: 'turn', label: 'Turn them round', run: c => { edge(c); return 'Somebody should get to face home. They’re heavier than shoes. The next fight starts with Attack up.'; } },
+        { v: 'leave', label: 'Leave them as they are', run: c => { steps(c, -2); return 'Everyone steps round the fourth step. The Reaper is 2 steps further off.'; } }] },
+    { id: 'wl-stone', when: inBlock(5), title: 'A MILESTONE', body: 'A stone at the roadside, cut with old letters: HOME · 1 RI. On the back of the stone, facing the other way: HOME · 1 RI.',
+      choices: [
+        { v: 'front', label: 'Believe the front', run: c => { toStairs(c); return 'Forward it is. The way to the stairs is marked on the map.'; } },
+        { v: 'back', label: 'Believe the back', run: (c, f) => `Solar takes three steps back the way you came and finds ${cash(c, f, 60)} in the road, like a toll somebody paid in the wrong direction. Then forward again.` }] },
+    { id: 'wl-lamp', when: inBlock(5), title: 'A LAMP IN A WINDOW', body: 'A house by the road with one lamp lit, the door open a hand’s width, a smell of soup. A woman’s voice inside, kind and tired: “Come in, you must be frozen. There’s plenty.”',
+      choices: [
+        { v: 'in', label: 'Go in', run: async (c, f) => c.fight({ group: one(c, f.strong).slice(), strong: true }) },
+        { v: 'on', label: 'Keep walking', run: c => { th(c, 10); return 'Nobody answers her. It gets easier to walk once the lamp’s behind the hill. Everyone’s Theurgy gauge rises a little.'; } }] },
+
+    /* ── The Tree: a persimmon tree growing down through the Well; the fruit are faces and whisper; the roots overhead drip ── */
+    { id: 'wl-windfall', when: inBlock(6), title: 'WINDFALL', body: 'Persimmons all over the floor, split and soft, too ripe. Every one has a face. They’re whispering, all at once, very low, and if you stand still long enough the whisper turns into words: give me one. give me one.',
+      choices: [
+        { v: 'step', label: 'Walk through on tiptoe', run: c => { steps(c, -2); return 'Nobody steps on a face. It takes a long time. The Reaper is 2 steps further off.'; } },
+        { v: 'pick', label: 'Pick one up', run: async (c, f) => (c.rand() < 0.5 ? `It goes quiet in Solar’s hand and stays quiet. Inside, where the stone should be: a ${item(c, f, 1)}.` : ambush(c, f)) }] },
+    { id: 'wl-drip', when: inBlock(6), title: 'THE ROOTS', body: 'The roots overhead are dripping. Not water. Something warm and slow that smells sweet, like fruit left on a sill.',
+      choices: [
+        { v: 'hand', label: 'Hold out a hand', run: c => { heal(c, 0, 0.2); return 'It tastes like persimmon. It works like a meal. Everyone gets 20% SP back, and everyone hates that it worked.'; } },
+        { v: 'hood', label: 'Hoods up, keep going', run: c => { ward(c); return 'It ticks on everyone’s shoulders all the way across. The next fight starts with Defense up.'; } }] },
+    { id: 'wl-still', when: inBlock(6), title: 'STILL WATER', body: 'A pool on the floor, flat and black. In it, the party, and behind Solar, very close, one more person, standing with their head down. Solar turns round. Nobody. She looks back at the water. They’re closer.',
+      choices: [
+        { v: 'away', label: 'Don’t look again', run: c => { steps(c, -3); return 'Nobody looks at the water again for the rest of the floor. The Reaper is 3 steps further off.'; } },
+        { v: 'stone', label: 'Throw a stone in', run: async (c, f) => ambush(c, f) }] },
+    { id: 'wl-swing', when: inBlock(6), title: 'A SWING', body: 'A swing hangs from a root on two ropes, a plank for a seat. It’s moving, gently, as if someone just got off.',
+      choices: [
+        { v: 'push', label: 'Give it a push', run: c => { th(c, 15); return 'It swings out and comes back heavier than it went. Everyone’s Theurgy gauge rises.'; } },
+        { v: 'stop', label: 'Stop it', run: c => { steps(c, -2); return 'Solar catches the ropes. They’re warm where hands would go. The Reaper is 2 steps further off.'; } }] },
+
+    /* ── The Sorghum Field: red sorghum under a red moon, a sky underfoot, the kept asleep in the rows (after 1/20, gaps) ── */
+    { id: 'wl-row', when: (c, f) => f.bi === 7 && !since(c, '1/20'), title: 'SOMEONE IN THE ROW', body: 'A man is asleep on his feet in the row, the stalks grown up through his coat and out of his collar. His chest goes up and down, very slowly, in time with the field. You don’t know him. Somebody does.',
+      choices: [
+        { v: 'quiet', label: 'Don’t wake him', run: c => { steps(c, -3); return 'You go round him by the next row. The Reaper is 3 steps further off.'; } },
+        { v: 'coat', label: 'Button his coat', run: c => { ward(c, 2); return 'Solar does up the top button, round the stalks. It’s a stupid thing to do. It feels like the only right thing on this floor. The next two fights start with Defense up.'; } }] },
+    { id: 'wl-gap', when: (c, f) => f.bi === 7 && since(c, '1/20'), title: 'A GAP IN THE ROW', body: 'A gap in the stalks the exact shape of a person, and the soil at the bottom of it turned over. Someone has stood a jar of flowers there, and a pair of shoes, and a paper cup of tea gone cold.',
+      choices: [
+        { v: 'leave', label: 'Leave something too', small: '¥100', off: c => c.save.yen < 100, run: c => { c.save.yen -= 100; c.persist(); ward(c, 2); return 'Solar leaves a coin by the cup. Nobody says anything until the next floor. The next two fights start with Defense up.'; } },
+        { v: 'bow', label: 'Bow your head and go on', run: c => { th(c, 10); return 'Everyone does. Even the ones who don’t usually. Theurgy rises a little.'; } }] },
+    { id: 'wl-keepoff', when: inBlock(7), title: 'A SIGN', body: 'A board on a stick in the soil: KEEP OFF THE CROP. Under it, in pencil, in another hand: too late.',
+      choices: [
+        { v: 'pencil', label: 'Take the pencil', run: (c, f) => `It’s tied to the post with string. Behind the post, in a tin: a ${item(c, f)}. Solar leaves the pencil.` },
+        { v: 'go', label: 'Keep off the crop', run: c => { toStairs(c); return 'It means walking the edge of the field the long way. It’s the right way, it turns out: the way to the stairs is marked on the map.'; } }] },
+    { id: 'wl-moon', when: inBlock(7), title: 'THE MOON UNDERFOOT', body: 'The soil thins to nothing between the rows, and under it, as if the field were a window, is the red moon. Solar is standing on it. It’s warm.',
+      choices: [
+        { v: 'stand', label: 'Stand still a moment', run: c => { heal(c, 0.15, 0.15); return 'Everyone stands on the moon for a moment and gets their breath back: 15% HP and SP.'; } },
+        { v: 'on', label: 'Walk on', run: c => { favour(c, 2); return 'Nobody wants to stand on it longer than they have to. The next two fights give 25% more EXP.'; } }] },
+
+    /* ── Anywhere below the Mouth: a Worn that asks first ── */
+    { id: 'wl-ask', weight: 0.7, when: (c, f) => f.bi >= 1, title: 'IT ASKS', body: 'A Worn stands in the middle of the room with its empty hand held out, palm up. It doesn’t come at you. It says, in a voice that is nobody’s: give me one.',
+      choices: [
+        { v: 'give', label: 'Give it something', small: 'One of whatever you carry most of', run: c => { const t = take(c); steps(c, -4); ward(c); return t ? `Solar puts a ${t} in its hand. The hand closes. The Worn folds up like a coat dropped on a chair, and is a coat on the floor, and then is nothing. The Reaper is 4 steps further off, and the next fight starts with Defense up.` : 'Solar has nothing to give. She shows it her empty hands. It looks at them for a long time, then folds away like a dropped coat. The Reaper is 4 steps further off, and the next fight starts with Defense up.'; } },
+        { v: 'no', label: '“No.”', run: async (c, f) => c.fight({ group: one(c, f.strong).slice(), strong: true }) }] },
+
+    /* ── Member moments (only with them in the party) ── */
+    { id: 'wl-jw-doors', who: 'jungwon', when: inBlock(1), title: 'FOURTEEN DOORS', body: 'Jungwon tries the handle of every door he passes. He doesn’t say why. He’s counting under his breath.', say: ['Fourteen. All locked from this side. …I’d like to know who has the keys.', 'idle'],
+      choices: [{ v: 'ok', label: '“Let’s not find out.”', run: c => { toStairs(c); return 'He’s already worked out which way the locks face. The way to the stairs is marked on the map.'; } }] },
+    { id: 'wl-shin-smell', who: 'shinjiro', when: inBlock(1, 5), title: 'SOMETHING COOKING', body: 'A door with light under it, and a smell coming out that makes everyone’s stomach turn over at once. Shinjiro breathes it in and his face shuts like a door of its own.', say: ['Too much sugar. Whoever’s cookin’ that wants you to come in. Don’t.', 'idle'],
+      choices: [{ v: 'ok', label: 'Don’t', run: c => { steps(c, -3); ward(c); return 'He stands between the party and the door until everyone’s past it. The Reaper is 3 steps further off, and the next fight starts with Defense up.'; } }] },
+    { id: 'wl-hc-snow', who: 'haechan', when: inBlock(2), title: 'A SNOWBALL', body: 'Haechan scrapes snow off a railing, packs it, weighs it, and throws it hard at the nearest stage light. It hits the face square on the nose. The face opens its eyes.', say: ['What? It was staring. Somebody had to say something.', 'win'],
+      choices: [
+        { v: 'run', label: 'Run', run: c => { edge(c); steps(c, -2); return 'Everyone runs, and everyone is laughing by the end of the corridor, which is not the correct response. The next fight starts with Attack up, and the Reaper is 2 steps further off.'; } },
+        { v: 'sorry', label: 'Make him apologise', run: c => { heal(c, 0, 0.1); return '“…Sorry.” The face closes its eyes again. Everyone gets 10% SP back from the sheer relief.'; } }] },
+    { id: 'wl-jun-seat', who: 'junpei', when: inBlock(2), title: 'FRONT ROW', body: 'Junpei drops into a coffin seat in the front row, arms spread along the edges like it’s a recliner.', say: ['Front row, baby. Best seat in the house. …Why’s it warm.', 'win'],
+      choices: [{ v: 'ok', label: '“Get out of the coffin, Junpei.”', run: c => { edge(c); return 'He gets out a lot faster than he got in. The lid, which nobody saw move, is a little more closed than it was. The next fight starts with Attack up.'; } }] },
+    { id: 'wl-mj-count', who: 'minji', when: (c, f) => f.bi >= 2, title: 'ONE MORE', body: 'Minji lowers the camera, looks at the party, raises it again, and goes very quiet.', say: ['Count us. …Okay. Count us again. In the viewfinder.', 'hurt'],
+      choices: [
+        { v: 'stop', label: '“Stop filming.”', run: c => { steps(c, -2); return 'She stops. Nobody counts again. The Reaper is 2 steps further off.'; } },
+        { v: 'roll', label: '“Keep rolling.”', run: c => { look(c, 2); steps(c, 2); return 'The extra one walks off screen and through a wall that turns out to be thin. The rooms nearby show on the map, and the Reaper comes 2 steps sooner.'; } }] },
+    { id: 'wl-yuk-shoe', who: 'yukari', when: inBlock(3), title: 'A SHOE IN THE MUD', body: 'The mud takes Yukari’s left shoe in one swallow. Everyone stares at the place it went. A minute later the mud gives it back, cleaner than it went in.', say: ['I’m not putting that on. …I’m putting it on. Don’t look at me.', 'hurt'],
+      choices: [{ v: 'ok', label: 'Don’t look at her', run: c => { ward(c); return 'It fits better than before, which she says is the worst part. The next fight starts with Defense up.'; } }] },
+    { id: 'wl-ken-phone', who: 'ken', when: inBlock(4), title: 'HIS PHONE', body: 'Ken’s phone buzzes in his pocket. He looks at the screen for one second, and turns it off, and puts it back.', say: ['It’s fine. It was just a phone.', 'idle'],
+      choices: [{ v: 'ok', label: 'Let it be just a phone', run: c => { th(c, 15); return 'He walks a little closer to Solar for the rest of the floor and doesn’t notice. Everyone’s Theurgy gauge rises.'; } }] },
+    { id: 'wl-aig-signal', who: 'aigis', when: inBlock(4), title: 'FOUR HUNDRED AND TWELVE', body: 'Aigis stops in the hall, her head on one side, listening to something on a frequency nobody else has.', say: ['I am receiving every phone on this floor at once. There are four hundred and twelve messages. They all say the same thing. I have not answered.', 'idle'],
+      choices: [{ v: 'ok', label: '“Good. Don’t.”', run: c => { look(c, 3); return '“Understood.” She files them somewhere and maps the floor off their echoes instead. The rooms nearby show on the map.'; } }] },
+    { id: 'wl-jh-poster', who: 'jihoon', when: inBlock(4), title: 'A POSTER', body: 'A school festival poster on the notice board, thirty smiling students. Every face on it has been scratched out with something sharp, except one. It’s Jihoon’s.', say: ['…Okay, I’m flattered, but I’m also scared.', 'idle'],
+      choices: [
+        { v: 'take', label: 'Take it down', run: (c, f) => `He rolls it up and keeps it, which nobody comments on. Pinned under it: ${cash(c, f, 50)}.` },
+        { v: 'leave', label: 'Leave it', run: c => { edge(c); return '“The almighty Hoon is a survivor. Noted.” He’s rattled enough to hit hard: the next fight starts with Attack up.'; } }] },
+    { id: 'wl-aki-loop', who: 'akihiko', when: inBlock(5), title: 'THE ROAD LOOPS', body: 'Akihiko jogs ahead to scout the road and is back in under a minute, from behind, breathing hard, which isn’t possible.', say: ['It loops. I ran out that way and came in behind you. …I’d like a different road.', 'idle'],
+      choices: [{ v: 'ok', label: 'Find a different road', run: c => { toStairs(c); return 'He finds the one that doesn’t loop by running every other one. The way to the stairs is marked on the map.'; } }] },
+    { id: 'wl-koro-steps', who: 'koromaru', when: inBlock(5), title: 'THE LONG WAY', body: 'Koromaru stops at the bottom of a flight of steps, sniffs once, sneezes, and very deliberately leads the party the long way round, looking back to check you’re following.', say: ['*a short, firm woof*', 'idle'],
+      choices: [{ v: 'ok', label: 'Follow him', run: c => { steps(c, -3); return 'Nobody asks what was on the steps. Good boy. The Reaper is 3 steps further off.'; } }] },
+    { id: 'wl-hc-fruit', who: 'haechan', when: inBlock(6), title: 'A TALKING FRUIT', body: 'A persimmon by Haechan’s foot whispers at him. He crouches down, listens politely, and whispers something back. It stops talking.', say: ['I told it I’d already given. It’s fine. Don’t ask me what I said.', 'idle'],
+      choices: [{ v: 'ok', label: 'Don’t ask', run: c => { th(c, 15); return 'He doesn’t let go of Solar’s sleeve for the next three rooms. Everyone’s Theurgy gauge rises.'; } }] },
+    { id: 'wl-mit-rows', who: 'mitsuru', when: inBlock(7), title: 'EVERY ROW', body: 'Mitsuru has a notebook out and is marking the rows on a hand-drawn map as you pass them, the way she would file a report, very neatly, without looking at what’s in them.', say: ['Every row accounted for. If we can come back for them, we’ll know where to look.', 'idle'],
+      choices: [{ v: 'ok', label: 'Help her count', run: c => { toStairs(c); return 'She doesn’t miss one. The way to the stairs is marked on the map.'; } }] },
+    { id: 'wl-jw-hc', when: (c, f) => f.bi >= 3 && has(c, 'jungwon', 'haechan'), title: 'TWO OF THEM', body: 'Somewhere around the third turn Jungwon and Haechan end up walking either side of Solar without anyone deciding it. Haechan says something under his breath in Korean. Jungwon answers in the same words, and they both look surprised, and neither of them explains.',
+      choices: [{ v: 'ok', label: 'Don’t ask', run: c => { ward(c, 2); return 'It’s the safest she’s felt all night. The next two fights start with Defense up.'; } }] },
+
+    /* ── Home bleeds (from October; the First, Second and Third Hills): a door onto a place from home, empty of people ── */
+    { id: 'wl-bleed', weight: 0.6, when: (c, f) => [2, 3, 4].includes(f.bi) && since(c, '10/1') && !c.run.wlBleed, title: 'A DOOR FROM HOME',
+      body: (c, f) => `A door stands on its own in the middle of ${f.block}, with no wall round it: ${BLEED_DOOR[f.bi]} Light comes from under it. It isn’t the Well’s light.`,
+      choices: [
+        { v: 'in', label: 'Go through', small: 'A few rooms · the block’s strongest Shadows', run: (c, f) => bleed(c, f) },
+        { v: 'no', label: 'Leave it shut', run: () => 'Nobody touches it. When Solar looks back from the next room, it’s gone, and there’s only wall.' }] }
+  ];
+  TT.EVENTS.push(...WELL_EVENTS);
+
+  /* Home bleeds (§8 "Home bleeds"): one a night at most. Three rooms of the place (existing epilogue backgrounds, as themselves),
+     the block's strong groups fought on that backdrop (battle.js fight({ bg })), then the ask at the end: refuse = a Velvet Plume;
+     give = the whole party healed, and it takes one of whatever Solar carries most of (the tale's rice cake). */
+  const BLEED_DOOR = {
+    2: 'a back door with a porch light over it, and a welcome mat worn half away by boots.',
+    3: 'a plain door with a brass knob, standing in the mud as if the house had been rinsed away from round it.',
+    4: 'a front door with a shoe rack beside it and a sticker on it from a school club.'
+  };
+  const BLEEDS = {
+    2: [
+      { place: 'A House at Night', rooms: [
+        ['epi-r-home-night', 'A living room at night, the lamps on, the heating ticking. A throw on the sofa still holding the shape of someone curled up in it. The TV is on with the sound off, showing snow.'],
+        ['epi-r-her-room-night', 'A bedroom with the bed made badly, the way you make it when you’re late. A phone charger plugged in with nothing on the end of it. The window is black.'],
+        ['epi-r-dining-hall', 'A dining hall after close, chairs up on the tables, one tray left out with a full meal on it, still steaming.']] },
+      { place: 'A Campus in Snow', rooms: [
+        ['epi-r-bird-library', 'A library at two in the morning, every desk lamp on, every chair pushed back. Open textbooks. Highlighters with the caps off. Nobody.'],
+        ['epi-r-lecture-hall', 'A lecture hall, the projector humming, a slide on the screen that’s only the date. Every seat folded down, as if everyone stood up at once.'],
+        ['epi-r-marshall-st', 'A street of shops with the lights on and the doors open and the snow coming in. Music from somewhere. Footprints going in and none coming out.']] }],
+    3: [
+      { place: 'A House in Incheon', rooms: [
+        ['epi-s-lee-kitchen', 'A kitchen: rice cooker on warm, its little light on, a pot on the stove gone cold. Two bowls set out. A radio murmuring under the table about the weather.'],
+        ['epi-s-her-room-night', 'A bedroom with the curtains open on a dark town. School things on the desk. The bed turned down for someone who hasn’t come.'],
+        ['epi-s-harbor-night', 'The harbour at night, the boats knocking together. Lights on in every cabin. Not a single person, not on the boats, not on the quay.']] },
+      { place: 'A Town at Low Tide', rooms: [
+        ['epi-s-garden-night', 'A garden after dark. A hose left running into a flowerbed. Washing on the line, stiff with cold.'],
+        ['epi-s-dining-room', 'A dining room set for a meal, the good dishes out, every chair pulled back an inch. The food is real. Nobody touches it.'],
+        ['epi-s-stairs-night', 'Steps up a hill between houses, every window lit, every door shut. Somewhere above, a television laughing.']] }],
+    4: [
+      { place: 'A House After Dark', rooms: [
+        ['epi-h-kim-kitchen', 'A kitchen with the rice cooker on warm and a note under the salt cellar in a hand you can’t read from here. The fridge humming.'],
+        ['epi-h-her-room-night', 'A bedroom, the desk lamp on over homework half done, a pencil laid down mid-sentence. The window shows a street with no cars.'],
+        ['epi-h-hallway-night', 'A school corridor at night, the exit signs lit over the doors, every classroom door open an inch. A mop in a bucket. The water still moving.']] },
+      { place: 'A Neighbourhood After Dark', rooms: [
+        ['epi-h-yeobos-night', 'A little restaurant at closing time, chairs not yet up, a grill still ticking as it cools. Two glasses on a table, both half full.'],
+        ['epi-h-winter-street', 'A winter street of lit shopfronts and nobody. The crossing lights change, and change, and change, for nobody.'],
+        ['epi-h-noraebang', 'A karaoke room with the screen on and a song queued, the lyrics scrolling, the microphones lying on the table, warm.']] }]
+  };
+  async function bleed(c, f) {
+    const set = one(c, BLEEDS[f.bi]), out = [];
+    c.run.wlBleed = true; c.mark('well-bleed');
+    for (let i = 0; i < set.rooms.length; i++) {
+      const [bg, text] = set.rooms[i], url = `${BG}${bg}.webp`;
+      await c.roomPanel({ bg: url, cls: 'event tt-event', kicker: `${f.label} · ${set.place}`, title: i ? 'FURTHER IN' : 'A DOOR FROM HOME', name: 'well-bleed', body: `<p>${c.esc(text)}</p>`,
+        buttons: [{ v: 'on', label: i ? 'Go on' : 'Look round', pink: true }], fuuka: bleedLine(c, f, i) });
+      const r = await c.fight({ group: one(c, f.strong).slice(), strong: true, music: 'danger', bg: url });
+      if (r === 'over' || r === 'savepoint') return r;
+      if (r !== 'win') return 'You back out through the door the way you came. When you look round, it’s a wall.';
+    }
+    const last = `${BG}${set.rooms[set.rooms.length - 1][0]}.webp`;
+    const v = await c.roomPanel({ bg: last, cls: 'event tt-event', kicker: `${f.label} · ${set.place}`, title: 'IT ASKS', name: 'well-bleed-ask',
+      body: '<p>When the last of them is gone the room is very quiet, and very warm, and from somewhere in it, from everywhere, comes a voice that sounds like whoever you most want it to be. It isn’t angry. It’s only asking.</p><p>“You look so tired. Stay a minute. Just give me one thing, and you can rest.”</p>',
+      buttons: [{ v: 'give', label: 'Give it one', small: 'Everyone fully healed · it takes something', pink: true }, { v: 'no', label: '“No.”', small: 'Walk out' }], fuuka: bleedLine(c, f, 3) });
+    if (v === 'give') {
+      heal(c, 1, 1); const t = take(c); c.mark('well-bleed-give');
+      out.push(`Solar’s whole body unknots at once, everyone’s does, like sitting down after a long day: full HP and SP.${t ? ` Afterwards she can’t find one ${t}. She’s sure she had it.` : ' Afterwards she can’t say what she gave. Her pockets were empty already.'}`);
+    } else {
+      c.plumes(1); c.mark('well-bleed-refuse');
+      out.push('Solar says no, out loud, and walks out, and everyone walks out behind her. The door is a wall when she turns. Something light is caught in her collar: a Velvet Plume.');
+    }
+    return out.join(' ');
+  }
+  // Who speaks in a bleed: Chenle where he's navigating (he sees the doors; Fuuka can't hear inside them), else Fuuka.
+  const BLEED_SAY = {
+    fuuka: [['It’s a door from somewhere else. I can see it, but I can’t hear anything behind it. Please be careful.', 'surprised'], ['There’s nothing on my readings in there. Not even you. Say something!', 'sad'], ['I lost you for a second. You’re back. You’re back, right?', 'surprised'], ['I can’t hear what it’s saying. I can only hear you all going quiet.', 'sad']],
+    chenle: [['That’s not the Well. That’s a room. Somebody’s room. Fuuka-noona can’t see it at all.', 'surprised'], ['Shadows. Big ones. And nobody else. Like a lobby with the game already over.', 'serious'], ['Two more rooms, I think. Maybe one. It keeps changing its mind.', 'neutral'], ['Don’t listen to the voice. Listen to me. I’m the voice. Okay?', 'serious']]
+  };
+  const bleedLine = (c, f, i) => { const who = navOn(c, f) ? 'chenle' : 'fuuka', l = BLEED_SAY[who][Math.min(i, 3)]; return [l[0], l[1], null, who]; };
+
+  /* ── Chenle, the second navigator (§8): from the Third Hill down (B96), from his first night navigating (7/26). battle.js (nav2)
+     gives him the map, room and fight lines below that floor; a key he has no line for stays Fuuka's, from the top of the rope.
+     Faces: config.js faces chenle → portraits/chenle-equinox (flustered, happy, neutral, sad, serious, surprised). ── */
+  const CHENLE_FROM = 96, CHENLE_DATE = '7/26';
+  const navOn = (c, f) => (f.gameFloor || 0) >= CHENLE_FROM && since(c, CHENLE_DATE);
+  D.navigator2 = { id: 'chenle', name: 'Chenle', from: CHENLE_FROM,
+    on: ho => !!(ho && ho.date && ho.date.md) && ord(ho.date.md) >= ord(CHENLE_DATE),
+    lines: {
+      block_thirdhill: ['Chenle here. Fuuka-noona hands you over at the static. Left side’s loud, right side’s louder. Go down the middle.', 'serious'],
+      block_roadhome: ['The Road Home. It’s a straight line on my map and it is not a straight line. Walk, don’t run. Running’s loud.', 'serious'],
+      block_tree: ['There’s a tree growing down through all of it. I can hear the roots going. Like a hard drive. Stay off the soft floor.', 'surprised'],
+      block_field: ['The field. Everything here is breathing slow. Don’t match it. If you catch yourself matching it, say so.', 'sad'],
+      floor: [['Shadows. Callout: they’re in front. Go.', 'Contact ahead. I’ll call weaknesses.', 'More of them. They’re not quiet but they think they are.'], 'serious'],
+      mapStart: [['Okay. I’ve got you. Stairs are somewhere ahead, I’ll call it when I hear them.', 'You’re on. Back two steps if anything stops.'], 'neutral'],
+      mapScan: ['Fuuka-noona’s scan, through me. Here’s what we’ve got.', 'neutral'],
+      mapScanJuno: ['Fuuka-noona sent the whole floor down the rope. Got it. Marked.', 'happy'],
+      stairs: ['Stairs. Clean. Down when you’re ready.', 'neutral'],
+      stairsNear: ['Stairs right ahead. You’re basically there.', 'happy'],
+      skip: ['I know these floors. Straight through, no stops.', 'happy'],
+      barrier: ['Sealed. Something big is sitting under this one. It’s waiting for the moon. So are we.', 'serious'],
+      barrierOpen: ['Open. We already cleared what was under it.', 'happy'],
+      sealed: ['Sealed. The Well hasn’t opened deeper than this. Don’t push it.', 'neutral'],
+      arrive: ['Hold up. Something’s right at the bottom of the stairs.', 'surprised'],
+      access: ['Access point. Saved. We can pull you up from here.', 'happy'],
+      chest: [['Chest. Loot. Nice.', 'Something shiny on the left.'], 'happy'],
+      locked: ['Locked. A Well Key gets it. I don’t make the rules.', 'neutral'],
+      vault: ['Vault. A Well Key opens it, or beat what’s guarding it.', 'neutral'],
+      empty: [['Nothing here.', 'Empty. Keep moving.'], 'neutral'],
+      guardian: ['That’s the block’s guardian. Big. It’s sitting on the stairs like it pays rent there.', 'surprised'],
+      guardianSpot: ['There’s something huge between you and the stairs.', 'surprised'],
+      guardianWin: ['Guardian down. Stairs are open. GG.', 'happy'],
+      crackFound: [['That wall’s hollow. I hear the space behind it.', 'Thin wall. There’s a room back there.'], 'surprised'],
+      hiddenRoom: ['A room nobody was meant to find. I like it already.', 'happy'],
+      rest: ['Quiet corner. Real quiet. Sit for a second.', 'happy'],
+      rareSpot: ['Golden one! It’s gonna run. Go go go.', 'surprised'],
+      rareGone: ['It’s gone. They never stay.', 'sad'],
+      rareWin: ['Got it! Okay that was actually sick.', 'happy'],
+      trapSpot: ['Trap marked. Walk round it.', 'neutral'],
+      trapHit: ['Sorry. Sorry. I heard it a second late.', 'sad'],
+      puzzle: ['There’s a mechanism in here. Puzzle room. You got this.', 'neutral'],
+      reaperNear: ['Something’s coming. It isn’t hurrying. That’s worse. Find the stairs.', 'surprised'],
+      reaperCame: ['It’s here. Stairs. Now. Don’t fight it, just go.', 'sad'],
+      weak: [['Weakness! Down!', 'That’s the one. It’s down.', 'Bullseye.'], 'happy'],
+      crit: [['Crit!', 'Huge hit.'], 'happy'],
+      allDown: ['They’re all down. All-out. Now.', 'surprised'],
+      null: [['No effect. Swap.', 'It ate that. Try something else.'], 'sad'],
+      repel: ['It bounced that back! Careful!', 'surprised'],
+      drain: ['It drank that. Don’t feed it.', 'surprised'],
+      resist: [['Resisted. Not that.', 'It’s tanking that one.'], 'neutral'],
+      danger: ['{name}, you’re low. Heal. Heal now.', 'surprised'],
+      hurt: ['{name}, that’s your weak spot. Watch it.', 'surprised'],
+      ko: ['{name}’s down! Revival Bead!', 'sad'],
+      solarDown: ['Solar— Solar. Get up. Please get up.', 'sad'],
+      last: ['One left.', 'neutral'],
+      telegraph: ['It’s winding up. Guard.', 'surprised'],
+      charge: ['Big one coming. Guard, everyone, guard.', 'surprised'],
+      summon: ['It called friends. Of course it did.', 'surprised'],
+      win: [['Clear. Nice.', 'GG. Keep moving.', 'Clean.'], 'happy'],
+      escape: ['You’re out. Okay. Breathe.', 'neutral'],
+      escapeFail: ['Couldn’t shake it!', 'sad'],
+      analyze: ['Scan’s in. Here.', 'neutral'],
+      tired: ['{name} sounds wrecked. Heavy breathing on my end. A Clock or home would help.', 'sad'],
+      theurgyReady: ['{name}’s ready. Send it.', 'happy'],
+      rushOn: ['Rush. I’ll watch the HP bars. Go.', 'happy'],
+      rushStop: ['{name}’s hurt. Taking you off Rush.', 'surprised'],
+      rushBoss: ['No Rush on this one. Too big. Hands on.', 'surprised'],
+      rushNo: ['Rush is off for fights like this. Settings, if you want it back.', 'neutral']
+    } };
 })();

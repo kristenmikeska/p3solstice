@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Equinox Ideas</title>
+<!-- DESIGN MOCKUPS ONLY (Nov 23 2026, overnight): six ideas for Persona 3: Equinox that need Kat's decision before they're built.
+     Static pages, no build step; shared shell eqi.css. Spoiler-free: systems and moods only. Longer list: IDEAS.md in this folder. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.grid { max-width: 1240px; margin: 0 auto; padding: 18px 16px 60px; display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 22px; }
+@media (max-width: 400px) { .grid { grid-template-columns: 1fr; } }
+.card { position: relative; display: block; text-decoration: none; background: var(--deep); border: 1px solid var(--blood); overflow: hidden; transition: transform .25s var(--tick), border-color .2s; }
+.card:hover, .card:focus-visible { transform: translateY(-4px) rotate(-.6deg); border-color: var(--red); }
+.card .pic { position: relative; height: 190px; overflow: hidden; background: var(--ink); }
+.card .pic img { position: absolute; }
+.card .pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 50%, var(--deep)); }
+.card .no { position: absolute; z-index: 2; left: 14px; top: 10px; font: italic 900 54px/1 var(--loud); color: transparent; -webkit-text-stroke: 1.5px var(--red2); }
+.card .txt { padding: 4px 18px 20px; }
+.card h2 { margin: 0; font: italic 900 32px/.95 var(--loud); text-transform: uppercase; color: var(--bone); }
+.card h2 span { color: var(--red); }
+.card p { margin: 8px 0 0; font-size: 15px; line-height: 1.45; color: #d9c9c3; }
+.card .q { display: inline-block; margin-top: 12px; padding: 5px 12px 4px 9px; background: var(--red); color: var(--ink); font: italic 800 14px/1 var(--loud); letter-spacing: .1em; text-transform: uppercase;
+  clip-path: polygon(0 0, 100% 0, 93% 100%, 0 100%); }
+/* thumbnails from existing art */
+.t1 img.a { height: 58%; left: 40%; top: 2%; } .t1 img.b { height: 58%; left: 40%; top: 60%; transform-origin: 50% 0; transform: scaleY(-.6) translateY(-100%); filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(4) brightness(.55); }
+.t1::after { display: none; } .t1 { background: radial-gradient(ellipse at 50% 60%, var(--clot), var(--ink) 70%) !important; } .t1 .wl { position: absolute; z-index: 1; left: 0; right: 0; top: 60%; height: 2px; background: var(--red2); box-shadow: 0 0 10px var(--red); }
+.t2 img { height: 100%; top: 10%; } .t2 img:nth-child(1) { left: 2%; } .t2 img:nth-child(2) { left: 21%; } .t2 img:nth-child(3) { left: 40%; } .t2 img:nth-child(4) { left: 59%; } .t2 img:nth-child(5) { left: 78%; }
+.t2 img { filter: saturate(.9) brightness(.9); }
+.t3 { background: linear-gradient(100deg, var(--bone) 50%, var(--ink) 50%) !important; }
+.t3 img.a { height: 170%; left: 4%; top: -10%; } .t3 img.b { height: 170%; right: 4%; top: -10%; }
+.t4 img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.6); }
+.t5 img { width: 72%; left: 14%; top: 14px; border: 8px solid #efe6de; border-bottom-width: 26px; transform: rotate(-3deg); }
+.t6 { background: #ece2d8 !important; }
+.t6 .lines { position: absolute; inset: 22px 28px; background: repeating-linear-gradient(transparent 0 26px, rgba(143, 11, 31, .45) 26px 27px); }
+.t6 .lines::after { content: "Sat 4/17 · 24:00"; position: absolute; left: 6px; top: 6px; font: italic 700 18px/1 var(--loud); color: #1e0d0a; }
+.t6 .lines::before { content: "Mon 4/12 · 19:30"; position: absolute; left: 6px; top: 33px; font: italic 700 18px/1 var(--loud); color: rgba(30, 13, 10, .45); text-decoration: line-through var(--red) 2px; }
+.more { max-width: 1240px; margin: 0 auto; padding: 0 16px 60px; color: var(--ash); font-size: 15px; }
+.more code { color: var(--bone); }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../equinox-ui/">‹ Equinox UI looks</a>
+  <span class="kick">Persona 3: Equinox · ideas for Kat</span>
+  <h1>Six <span>ideas</span></h1>
+  <p>Mockups of things that need your yes, no or pick before they're built. Each page has a working demo and a short "what Kat decides" with options. No story on any of them: systems and moods only.</p>
+</header>
+<nav class="grid">
+  <a class="card" href="reflections.html">
+    <div class="pic t1"><span class="no">1</span><i class="wl"></i><img class="a" src="../../assets/femc/battle/art/poses/haechan-pose-0.webp" alt=""><img class="b" src="../../assets/femc/battle/art/poses/haechan-pose-0.webp" alt=""></div>
+    <div class="txt"><h2>Reflection <span>rooms</span></h2><p>Well rooms where the enemies are the party's own reflections, and they ask before they fight.</p><span class="q">Art from the fighters, or new art?</span></div>
+  </a>
+  <a class="card" href="stage.html">
+    <div class="pic t2"><span class="no">2</span>
+      <img src="../../assets/femc/portraits/chaewon/happy.webp" alt=""><img src="../../assets/femc/portraits/sakura/happy.webp" alt=""><img src="../../assets/femc/portraits/yunjin-equinox/happy.webp" alt=""><img src="../../assets/femc/portraits/kazuha/happy.webp" alt=""><img src="../../assets/femc/portraits/eunchae/happy.webp" alt=""></div>
+    <div class="txt"><h2>The <span>stage</span></h2><p>LE SSERAFIM's performances on the booth rhythm game, set on a red stage with a crowd.</p><span class="q">On stage or in the crowd? Which songs?</span></div>
+  </a>
+  <a class="card" href="duo.html">
+    <div class="pic t3"><span class="no">3</span><img class="a" src="../../assets/femc/equinox/art/personas/haenim.webp?v=1" alt=""><img class="b" src="../../assets/femc/equinox/art/personas/dalnim.webp?v=1" alt=""></div>
+    <div class="txt"><h2>Sun <span>and moon</span></h2><p>The duo attack's cut-in for Haenim and Dalnim, ending in an eclipse.</p><span class="q">Loud or quiet cut-in? Its name?</span></div>
+  </a>
+  <a class="card" href="well-map.html">
+    <div class="pic t4"><span class="no">4</span><img src="../../assets/femc/bg/eq-well-2.webp" alt=""></div>
+    <div class="txt"><h2>The descent <span>map</span></h2><p>The Well's hub and teleport screen as a shaft, with a lantern on a rope.</p><span class="q">Show the unknown, or darkness?</span></div>
+  </a>
+  <a class="card" href="album.html">
+    <div class="pic t5"><span class="no">5</span><img src="../../assets/femc/cg/eqx-breakfast.webp" alt=""></div>
+    <div class="txt"><h2>Photos that <span>develop wrong</span></h2><p>Equinox's memory cards as stained instant photos that change after you've kept them.</p><span class="q">Code effects or painted ones?</span></div>
+  </a>
+  <a class="card" href="ledger.html">
+    <div class="pic t6"><span class="no">6</span><div class="lines"></div></div>
+    <div class="txt"><h2>The sign-out <span>book</span></h2><p>A save screen inside the world, where overwritten saves are crossed out, never erased.</p><span class="q">The book, or the old slot list?</span></div>
+  </a>
+</nav>
+<p class="more">More ideas, one or two lines each, are in <code>mockups/equinox-ideas/IDEAS.md</code>.</p>
+</body>
+</html>

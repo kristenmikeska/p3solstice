@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Photographs That Develop Wrong</title>
+<!-- DESIGN MOCKUP ONLY (Nov 23 2026). Idea 5: Equinox's memory cards / album as water-stained instant photos that develop, then
+     go subtly wrong some time later. Uses one CG Kat has already seen (cg/eqx-breakfast.webp, the first week). All effects are CSS. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.frame { background: radial-gradient(ellipse at 40% 40%, #2a0d0b, #120406 60%, #050102); }
+.frame::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(3deg, rgba(255, 255, 255, .015) 0 .4cqh, transparent .4cqh 1.6cqh); }
+/* other cards on the table, face down */
+.cardb { position: absolute; width: 40cqw; aspect-ratio: 1.35; background: #e9ded6; box-shadow: 0 2cqh 4cqh rgba(0, 0, 0, .7); }
+.cardb::after { content: ""; position: absolute; inset: 6% 5% 22%; background: #1a0b0a; }
+.cardb.a { left: 10cqw; top: 16cqh; transform: rotate(-11deg); filter: brightness(.45); }
+.cardb.b { left: 18cqw; top: 22cqh; transform: rotate(6deg); filter: brightness(.6); }
+/* the photo */
+.photo { position: absolute; left: 16cqw; top: 9cqh; width: 46cqw; z-index: 3; padding: 1.6cqw 1.6cqw 7cqw; background: #efe6de; transform: rotate(-3deg);
+  box-shadow: 0 2cqh 5cqh rgba(0, 0, 0, .75), inset 0 0 3cqw rgba(120, 60, 40, .25); }
+.pic { position: relative; aspect-ratio: 1.6; overflow: hidden; background: #2b2724; }
+.pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+/* developing: from a pale grey blank to the picture */
+.pic img { filter: grayscale(1) brightness(1.9) contrast(.25) blur(2px); opacity: .35; transition: filter 4.5s ease-in, opacity 3s ease-in; }
+.photo.dev .pic img { filter: none; opacity: 1; }
+.cap { position: absolute; left: 2.4cqw; right: 2.4cqw; bottom: 2.2cqw; font: italic 800 2.4cqw/1 var(--loud); color: #3a1612; letter-spacing: .02em; transform: rotate(-1deg); }
+.stamp { position: absolute; right: 2.2cqw; bottom: 8.6cqw; z-index: 4; font: 700 1.5cqw/1 "Courier New", monospace; color: #ff6a3a; text-shadow: 0 0 .5cqw rgba(255, 90, 40, .8); letter-spacing: .1em; opacity: 0; transition: opacity 2s 3s; }
+.photo.dev .stamp { opacity: .9; }
+/* water damage: rings and a tide line, always there */
+.water { position: absolute; inset: 0; z-index: 5; pointer-events: none; mix-blend-mode: multiply;
+  background: radial-gradient(circle at 88% 92%, transparent 16%, rgba(120, 50, 30, .3) 17%, transparent 19%, transparent 24%, rgba(120, 50, 30, .22) 25%, transparent 27%),
+    radial-gradient(ellipse at 6% 8%, rgba(110, 40, 30, .35), transparent 26%), linear-gradient(transparent 86%, rgba(110, 40, 30, .25) 88%, transparent 92%); }
+/* WRONG 1: a red bloom creeps in from the corner and drains the colour */
+.bloom { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; mix-blend-mode: multiply;
+  background: radial-gradient(circle at 100% 100%, #8f0b1f 0%, rgba(143, 11, 31, .7) 30%, transparent 70%); transform-origin: 100% 100%; transform: scale(.2); transition: transform 6s ease-out, opacity 3s; }
+.w-bloom .bloom { opacity: 1; transform: scale(1.6); }
+.w-bloom .pic img { filter: sepia(.6) hue-rotate(-20deg) saturate(1.5) contrast(1.1); transition: filter 6s; }
+/* WRONG 2: a slice of the picture is its own mirror image */
+.slice { position: absolute; top: 0; bottom: 0; left: 58%; width: 14%; z-index: 2; overflow: hidden; opacity: 0; transition: opacity 2.5s; }
+.slice img { position: absolute; top: 0; left: -414%; width: 714%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 40%; transform: scaleX(-1); }
+.slice::after { content: ""; position: absolute; inset: 0; box-shadow: inset .15cqw 0 0 rgba(246, 239, 233, .4), inset -.15cqw 0 0 rgba(246, 239, 233, .4); }
+.w-mirror .slice { opacity: 1; }
+/* WRONG 3: one more at the table than there was */
+.extra { position: absolute; z-index: 2; left: 84%; top: 4%; width: 11%; height: 70%; opacity: 0; transition: opacity 5s ease-in; filter: blur(.25cqw);
+  background: radial-gradient(ellipse 34% 15% at 50% 12%, #050102 96%, transparent), radial-gradient(ellipse 52% 60% at 50% 66%, #050102 96%, transparent); }
+.extra::after { content: ""; position: absolute; left: 34%; top: 9%; width: 32%; height: 2%; background: radial-gradient(circle, #ff2a2a 30%, transparent 32%) 0 0 / 50% 100%; opacity: 0; transition: opacity 1s 4.5s; }
+.w-extra .extra { opacity: .9; } .w-extra .extra::after { opacity: 1; }
+/* WRONG 4: the time stamp stops at midnight */
+.w-clock .stamp { color: var(--red); text-shadow: 0 0 .6cqw var(--red); animation: twitch 2.4s 1s steps(1) infinite; }
+@keyframes twitch { 0%, 88% { transform: none; } 90% { transform: translateX(.2cqw) skewX(-8deg); } 93% { transform: none; } }
+.w-clock .pic img { filter: brightness(.8) contrast(1.15); transition: filter 4s; }
+/* the side label */
+.side { position: absolute; right: 4cqw; top: 12cqh; width: 28cqw; z-index: 6; }
+.side .k { font: italic 800 2.2cqh/1 var(--loud); letter-spacing: .4em; text-transform: uppercase; color: var(--red2); }
+.side h2 { margin: 1.2cqh 0 0; font: italic 900 6.6cqh/.92 var(--loud); text-transform: uppercase; color: var(--bone); text-shadow: .05em .05em 0 var(--crim); }
+.side .state { margin-top: 3cqh; display: inline-block; padding: 1cqh 2cqw .8cqh 1.4cqw; background: var(--bone); color: var(--deep); font: italic 900 3cqh/1 var(--loud); letter-spacing: .06em; text-transform: uppercase;
+  clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%); }
+.side .state.wrong { background: var(--red); color: var(--ink); animation: twitch 2.4s steps(1) infinite; }
+.side p { margin: 2cqh 0 0; font: italic 500 2.4cqh/1.45 var(--body); color: var(--ash); }
+@media (max-width: 720px) {
+  .photo { left: 6cqw; width: 88cqw; top: 6cqh; padding: 3cqw 3cqw 12cqw; } .cap { font-size: 4.4cqw; left: 4cqw; bottom: 4cqw; } .stamp { font-size: 3cqw; bottom: 15cqw; right: 4cqw; }
+  .cardb { width: 70cqw; } .cardb.a { left: 8cqw; top: 10cqh; } .cardb.b { left: 18cqw; top: 14cqh; }
+  .side { left: 6cqw; right: 6cqw; width: auto; top: auto; bottom: 4cqh; } .side h2 { font-size: 4.6cqh; } .side p { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .pic img, .bloom, .slice, .extra, .extra::after, .stamp { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="./">‹ All ideas</a>
+  <span class="kick">Equinox · idea 5 · the album</span>
+  <h1>Photographs that <span>develop wrong</span></h1>
+  <p>Equinox's memory cards as water-stained instant photos. They develop when you get them. Later, some of them change.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F">
+    <div class="cardb a"></div><div class="cardb b"></div>
+    <div class="photo" id="photo">
+      <div class="pic">
+        <img src="../../assets/femc/cg/eqx-breakfast.webp" alt="A crowded breakfast table">
+        <div class="slice"><img src="../../assets/femc/cg/eqx-breakfast.webp" alt=""></div>
+        <div class="extra"></div>
+        <div class="bloom"></div>
+        <div class="water"></div>
+      </div>
+      <span class="stamp" id="stamp">'10 4 8 07:12</span>
+      <span class="cap">breakfast for too many</span>
+    </div>
+    <div class="side">
+      <span class="k">Album · memory</span>
+      <h2>First week</h2>
+      <span class="state" id="state">Developing…</span>
+      <p id="sideNote">Fresh from the camera. Give it a moment.</p>
+    </div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl">
+    <button type="button" id="again">▶ Develop again</button>
+    <span class="lbl" style="margin-left:12px">What goes wrong</span>
+    <button type="button" data-w="extra" aria-pressed="true">Someone extra</button>
+    <button type="button" data-w="mirror" aria-pressed="false">A mirrored strip</button>
+    <button type="button" data-w="bloom" aria-pressed="false">Red bloom</button>
+    <button type="button" data-w="clock" aria-pressed="false">Stopped clock</button>
+  </div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>Kat's "photographs that develop wrong", shown on a real card. A new memory arrives blank and pale, then develops over a few seconds into the picture, with a water stain and a date stamp. Some time later (a day, a week, a full moon), when you open the album again, that photo has quietly changed. Solstice's cards stay clean; Equinox's are always a little damp.</p>
+    <h2>How it would play</h2>
+    <p>Changes would be rare and never explained by the album itself, so you notice them yourself. A changed photo could get a tiny mark in the album list, and the Theater or the Index could say "this photo looked different before" with the original still viewable.</p>
+    <p class="art">Art: none needed for the four effects here (all CSS over existing CGs). New art only if Kat wants hand-made "wrong" versions of chosen pictures.</p>
+  </div>
+  <div>
+    <h2>What Kat decides</h2>
+    <ul>
+      <li><b class="opt">A</b><strong>Subtle and drawn by code</strong> (this page): someone extra in a doorway, a mirrored strip, a red bloom from the stain, the time stamp stuck at midnight. Works on every card.</li>
+      <li><b class="opt">B</b><strong>Hand-picked and drawn</strong>: a few chosen photos get a second, painted "wrong" version. Stronger, but each one is a new picture.</li>
+      <li><b class="opt">?</b><strong>Which photos change, and when</strong>: a few chosen by the story's writers, or random ones after each full moon? And should they ever change back?</li>
+    </ul>
+  </div>
+</section>
+<script>
+(function () {
+  var photo = document.getElementById('photo'), state = document.getElementById('state'), note = document.getElementById('sideNote'), stamp = document.getElementById('stamp');
+  var wrong = 'extra', timers = [];
+  var NOTES = { extra: 'Was there always someone in the doorway?', mirror: 'One strip of it doesn’t line up any more.', bloom: 'The stain is spreading. It wasn’t that colour.', clock: 'The time on it says midnight now.' };
+  function clear() { timers.forEach(clearTimeout); timers = []; }
+  function run() {
+    clear();
+    photo.className = 'photo'; state.className = 'state'; state.textContent = 'Developing…'; note.textContent = 'Fresh from the camera. Give it a moment.'; stamp.textContent = '’10 4 8 07:12';
+    void photo.offsetWidth;
+    timers.push(setTimeout(function () { photo.classList.add('dev'); }, 300));
+    timers.push(setTimeout(function () { state.textContent = 'Developed'; note.textContent = 'Kept in the album.'; }, 5200));
+    timers.push(setTimeout(function () {
+      photo.classList.add('w-' + wrong); state.textContent = 'Something’s different'; state.classList.add('wrong'); note.textContent = NOTES[wrong];
+      if (wrong === 'clock') stamp.textContent = '’10 4 8 00:00';
+    }, 8200));
+  }
+  document.getElementById('again').addEventListener('click', run);
+  [].forEach.call(document.querySelectorAll('[data-w]'), function (b) {
+    b.addEventListener('click', function () {
+      wrong = b.dataset.w;
+      [].forEach.call(document.querySelectorAll('[data-w]'), function (c) { c.setAttribute('aria-pressed', c === b); });
+      run();
+    });
+  });
+  var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { run(); io.disconnect(); } }, { threshold: .4 });
+  io.observe(document.getElementById('F'));
+})();
+</script>
+</body>
+</html>
