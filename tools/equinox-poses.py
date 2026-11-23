@@ -16,7 +16,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 IMAGES = Path.home() / 'Documents/UniverseHub-Images/Femc Mode Images'
 OUT = ROOT / 'assets/femc/equinox/art/poses'
-SHEET1 = {'solar': 'equinox portraits:sheets/eq-solar/eq-solar-posesheet.png'}
+SHEET1 = {'solar': 'equinox portraits:sheets/eq-solar/eq-solar-posesheet.png',
+          'junpei': 'equinox portraits:sheets/eq-junpei/junpei-equinox-posesheet.png'}  # batch 19: his sheet 1 lives with his portraits
 
 
 def tool(name, file):

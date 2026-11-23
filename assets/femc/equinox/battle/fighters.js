@@ -219,8 +219,9 @@
   /* ── Equinox battle bodies (art batch 18, Nov 23 2026; EQUINOX-ART-TODO 27) ──
      Kat's Equinox pose sheets for the returning fighters, both sheets cut by tools/equinox-poses.py into equinox/art/poses/
      (<id>-pose-0..5, -pose2-0..5); battle.js reads them through D.fighterArt.dir (a worn Wardrobe look still wins). Only ids with
-     BOTH sheets are listed (battle.js never mixes one look's sheet 1 with another sheet 2): Junpei waits for his sheet 2; Aigis,
-     Ken, Koromaru and Shinjiro for theirs. scale = the on-screen figure height of the Solstice frames (FIGHTER_POSES × figure /
+     BOTH sheets are listed (battle.js never mixes one look's sheet 1 with another sheet 2). Art batch 19 added Junpei, Aigis, Ken,
+     Koromaru (a dog: the cast "hand" is his raised paw, hand2 his collar gem, as Solstice's sit about mid-body) and Shinjiro;
+     Ken has no Solstice frames, so his scale makes him about 80% of Yukari's height, and his clean cast frame joins FA.clean. scale =the on-screen figure height of the Solstice frames (FIGHTER_POSES × figure /
      canvas, in a 340 × 460 box); hand = the pose-3 cast hand, hand2 = the pose2-0 open hand (by eye); Haechan's new canvas is
      centred on his body, so his Solstice lunge shift is cleared. */
   const BODIES = {
@@ -231,10 +232,15 @@
     minji: { scale: 1, hand: [0.2, 0.11], hand2: [0.27, 0.32] },
     akihiko: { scale: 0.97, hand: [0.21, 0.23], hand2: [0.23, 0.3] },
     mitsuru: { scale: 1.24, hand: [0.73, 0.3], hand2: [0.67, 0.36] },
-    yukari: { scale: 1.02, hand: [0.26, 0.17], hand2: [0.26, 0.32] }
+    yukari: { scale: 1.02, hand: [0.26, 0.17], hand2: [0.26, 0.32] },
+    junpei: { scale: 1.28, hand: [0.85, 0.17], hand2: [0.76, 0.28] },
+    aigis: { scale: 0.95, hand: [0.19, 0.3], hand2: [0.75, 0.26] },
+    ken: { scale: 0.97, hand: [0.8, 0.17], hand2: [0.75, 0.29] },
+    koromaru: { scale: 0.87, hand: [0.12, 0.52], hand2: [0.48, 0.5] },
+    shinjiro: { scale: 1.53, hand: [0.78, 0.16], hand2: [0.71, 0.28] }
   };
   const FA = D.fighterArt;
-  FA.dir = {}; FA.hand = {}; FA.hand2 = {}; FA.shift = { haechan: '0%' }; FA.clean = ['minji']; // her Equinox cast frame came clean (her Solstice one isn't)
+  FA.dir = {}; FA.hand = {}; FA.hand2 = {}; FA.shift = { haechan: '0%' }; FA.clean = ['minji', 'ken']; // their Equinox cast frames came clean (Minji's Solstice one isn't; Ken had none)
   Object.entries(BODIES).forEach(([id, b]) => {
     FA.dir[id] = 'assets/femc/equinox/art/poses/'; FA.poses[id] = b.scale; FA.hand[id] = b.hand; FA.hand2[id] = b.hand2;
     if (!FA.poses2.includes(id)) FA.poses2.push(id);

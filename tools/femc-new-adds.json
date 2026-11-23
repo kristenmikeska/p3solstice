@@ -55260,6 +55260,294 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/art/poses/solar-pose-0..5.webp",
    "placement": "Equinox art batch 18, item 27 (Solar sheet 1, batch 1 source) (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 183,
+   "source": "../Equinox/equinox battle/junpei-equinox-posesheet-2.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "d944a0899f1460c37e46220f1c51d3a719c8e25c40728e3b1415fe47b9b273d5",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/poses/junpei-pose2-0..5.webp",
+   "placement": "Equinox art batch 19, item 27 (EQUINOX-TECH.md 'Art batch 19')"
+  },
+  {
+   "batch": 183,
+   "source": "../Equinox/equinox battle/aigis-equinox-posesheet.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "e702af03562c78a29f556aa80b4e780df9106be9307037d4137592dc358b01b1",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/poses/aigis-pose-0..5.webp",
+   "placement": "Equinox art batch 19, item 27 (EQUINOX-TECH.md 'Art batch 19')"
+  },
+  {
+   "batch": 183,
+   "source": "../Equinox/equinox battle/aigis-equinox-posesheet-2.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "9128f91fcadc392cc4ee0d0433f480d47a1b7b1f82fc090727821a82b6fa03f0",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/poses/aigis-pose2-0..5.webp",
+   "placement": "Equinox art batch 19, item 27 (EQUINOX-TECH.md 'Art batch 19')"
+  },
+  {
+   "batch": 183,
+   "source": "../Equinox/equinox battle/ken-equinox-posesheet.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "65e6f8af357f11e623cb4dd0991c322c498d1300b538698cbbb2b717b2b6d981",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/poses/ken-pose-0..5.webp",
+   "placement": "Equinox art batch 19, item 27 (EQUINOX-TECH.md 'Art batch 19')"
+  },
+  {
+   "batch": 183,
+   "source": "../Equinox/equinox battle/ken-equinox-posesheet-2.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "a12a2311fa9ed24126e2ab51a1a4117c86fd4916f2e8d72aac9990a59d9ed75b",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/poses/ken-pose2-0..5.webp",
+   "placement": "Equinox art batch 19, item 27 (EQUINOX-TECH.md 'Art batch 19')"
+  },
+  {
+   "batch": 183,
+   "source": "../Equinox/equinox battle/koromaru-equinox-posesheet.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "42466e033b48650400e5a92fcc2c48c4d2bf44959d46696b2be8b5d41b0e0671",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/poses/koromaru-pose-0..5.webp",
+   "placement": "Equinox art batch 19, item 27 (EQUINOX-TECH.md 'Art batch 19')"
+  },
+  {
+   "batch": 183,
+   "source": "../Equinox/equinox battle/koromaru-equinox-posesheet-2.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "066040c1235c9ebc5864ce9c8f042b552b65d8ecd5c31f611368e4a6fe03d61d",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/poses/koromaru-pose2-0..5.webp",
+   "placement": "Equinox art batch 19, item 27 (EQUINOX-TECH.md 'Art batch 19')"
+  },
+  {
+   "batch": 183,
+   "source": "../Equinox/equinox battle/shinjiro-equinox-posesheet.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "ea6fbc5d9e91a50434cd385e93828c3c346d7798e117ad2e72a50f2886c99b83",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/poses/shinjiro-pose-0..5.webp",
+   "placement": "Equinox art batch 19, item 27 (EQUINOX-TECH.md 'Art batch 19')"
+  },
+  {
+   "batch": 183,
+   "source": "../Equinox/equinox battle/shinjiro-equinox-posesheet-2.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "cbb15096c2f4042a7dd425519a62287b0711d4d3ff293af6926a96b533780f8b",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/poses/shinjiro-pose2-0..5.webp",
+   "placement": "Equinox art batch 19, item 27 (EQUINOX-TECH.md 'Art batch 19')"
+  },
+  {
+   "batch": 184,
+   "source": "../Equinox/equinox battle/eq-reflection-akihiko.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "6b36e6ff3e34395c4ed9bb33a016de52550e0687104cecc8eef4dad36c0e906b",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-reflection-akihiko.webp + -pose-0..5.webp",
+   "placement": "Equinox art 34 (akihiko), reflection room enemy / figure (EQUINOX-TECH.md 'Reflection rooms') (manifest batch 184, Nov 23 2026)"
+  },
+  {
+   "batch": 184,
+   "source": "../Equinox/equinox battle/eq-reflection-hanni.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "b313c611ed72ea1ac8f06f5374a854e3acb1fffc67ae30cc74c15b02ef1f6615",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-reflection-hanni.webp + -pose-0..5.webp",
+   "placement": "Equinox art 34 (hanni), reflection room enemy / figure (EQUINOX-TECH.md 'Reflection rooms') (manifest batch 184, Nov 23 2026)"
+  },
+  {
+   "batch": 184,
+   "source": "../Equinox/equinox battle/eq-reflection-hyein.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "25b1fac726ed7c7bc1d3422cb69f748a7a4777bef32d22bdb1da0d94f433d01f",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-reflection-hyein.webp + -pose-0..5.webp",
+   "placement": "Equinox art 34 (hyein), reflection room enemy / figure (EQUINOX-TECH.md 'Reflection rooms') (manifest batch 184, Nov 23 2026)"
+  },
+  {
+   "batch": 184,
+   "source": "../Equinox/equinox battle/eq-reflection-jihoon.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "9f2ecaa16df2d9a1647a337bd465b0bfcca06fb8333385257f6f973966cf9cf8",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-reflection-jihoon.webp + -pose-0..5.webp",
+   "placement": "Equinox art 34 (jihoon), reflection room enemy / figure (EQUINOX-TECH.md 'Reflection rooms') (manifest batch 184, Nov 23 2026)"
+  },
+  {
+   "batch": 184,
+   "source": "../Equinox/equinox battle/eq-reflection-junpei.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "e8ac3fe7e2abfc5e8eddc89f9cd84637c8d9972dc2a79c879928af34d665c688",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-reflection-junpei.webp + -pose-0..5.webp",
+   "placement": "Equinox art 34 (junpei), reflection room enemy / figure (EQUINOX-TECH.md 'Reflection rooms') (manifest batch 184, Nov 23 2026)"
+  },
+  {
+   "batch": 184,
+   "source": "../Equinox/equinox battle/eq-reflection-mitsuru.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "261a6ed8dbdbb93dc086d9bff965d5177f1808b4996c982fd671a2a0da864564",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-reflection-mitsuru.webp + -pose-0..5.webp",
+   "placement": "Equinox art 34 (mitsuru), reflection room enemy / figure (EQUINOX-TECH.md 'Reflection rooms') (manifest batch 184, Nov 23 2026)"
+  },
+  {
+   "batch": 184,
+   "source": "../Equinox/equinox battle/eq-reflection-yukari.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "f48d0ebd9350d6803a41167c64abc388034ce3ddabb592a456eeaa5dcb4af59a",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-reflection-yukari.webp + -pose-0..5.webp",
+   "placement": "Equinox art 34 (yukari), reflection room enemy / figure (EQUINOX-TECH.md 'Reflection rooms') (manifest batch 184, Nov 23 2026)"
+  },
+  {
+   "batch": 184,
+   "source": "../Equinox/equinox battle/eq-reflection-yunjin.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "0b490c994cd7248d945ab629e2c6866e22978ffd168eee1e6aadbecca36aeee6",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-reflection-yunjin.webp + -pose-0..5.webp",
+   "placement": "Equinox art 34 (yunjin), reflection room enemy / figure (EQUINOX-TECH.md 'Reflection rooms') (manifest batch 184, Nov 23 2026)"
+  },
+  {
+   "batch": 184,
+   "source": "../Equinox/equinox battle/eq-reflection-solar.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "a0355c15b4f8ba1248418841c99c8d20e7c9506c62cb8725ae99ec7d350caecf",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-reflection-solar.webp + -pose-0..5.webp (re-cut from batch 182 into the Shadow index; equinox/art/reflections/ copies kept)",
+   "placement": "Equinox art 34 (solar), reflection room enemy / figure (manifest batch 184, Nov 23 2026)"
+  },
+  {
+   "batch": 184,
+   "source": "../Equinox/equinox battle/eq-reflection-haechan.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "ec99c2dc586c7a80b1d98d104017b0b4b0fb5cc5417e58c83781d0a431be2c35",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-reflection-haechan.webp + -pose-0..5.webp (re-cut from batch 182 into the Shadow index; equinox/art/reflections/ copies kept)",
+   "placement": "Equinox art 34 (haechan), reflection room enemy / figure (manifest batch 184, Nov 23 2026)"
+  },
+  {
+   "batch": 184,
+   "source": "../Equinox/equinox battle/eq-reflection-jungwon.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "2a0a00a3a188b77a479eda3ae3f9df515b2dc541916beb851a347fd0bc48c3a1",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-reflection-jungwon.webp + -pose-0..5.webp (re-cut from batch 182 into the Shadow index; equinox/art/reflections/ copies kept)",
+   "placement": "Equinox art 34 (jungwon), reflection room enemy / figure (manifest batch 184, Nov 23 2026)"
+  },
+  {
+   "batch": 184,
+   "source": "../Equinox/equinox battle/eq-reflection-minji.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "60fe72e03433050523093c421caaedb3fe4ad490f9b160af35ec455850607f9e",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-reflection-minji.webp + -pose-0..5.webp (re-cut from batch 182 into the Shadow index; equinox/art/reflections/ copies kept)",
+   "placement": "Equinox art 34 (minji), reflection room enemy / figure (manifest batch 184, Nov 23 2026)"
+  },
+  {
+   "batch": 184,
+   "source": "../Equinox/equinox battle/eq-returned-solar.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "09eb293ad4a99b09f1e46cf53c79a52ea5c24eeca77fb8f77121c0d98c28da00",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-returned-solar.webp + -pose-0..5.webp",
+   "placement": "Equinox art 35A, a refused ask returned (manifest batch 184, Nov 23 2026)"
+  },
+  {
+   "batch": 184,
+   "source": "../Equinox/equinox battle/eq-reflection-glass.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "e61aa88eea368a09880357b20c8df869da2b093662d64118407b05b6239c0126",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well/reflection-glass.webp",
+   "placement": "Equinox art 34Q, reflection room overlay (manifest batch 184, Nov 23 2026)"
+  },
+  {
+   "batch": 184,
+   "source": "../Equinox/equinox battle/eqx-well-reflection-room.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "d529f5ec01639b2f691726b1055982eae38c298670f7149acdb0ebe874457101",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-well-reflection-room.webp",
+   "placement": "Equinox art 34R, reflection room backdrop (manifest batch 184, Nov 23 2026)"
   }
  ],
  "batch1Validation": {
@@ -56789,5 +57077,19 @@
   "date": "2026-11-23",
   "checks": "jsc (battle.js, well.js, fighters.js, config.js); femc-check-scenes; every cut frame viewed; shadows index: only new eqx-* keys added; one muted pane fight in the Well (see EQUINOX-TECH.md Art batch 18)",
   "note": "Equinox art batch 18: 55 files sorted into Femc Mode Images/Equinox/equinox battle/ (source paths relative to New Adds). Shadows 28-31 wired (well.js, D.opArt); battle bodies 27 for 8 fighters (Junpei held: no sheet 2); Haenim 33A wired; duo cut-in 33B-F and reflections 34A/B/C/E stored only (no feature yet)."
+ },
+ "batch183Validation": {
+  "date": "2026-11-23",
+  "sources": 9,
+  "outputs": 60,
+  "notes": "tools/equinox-poses.py junpei aigis ken koromaru shinjiro (Junpei's sheet 1 read from equinox portraits:sheets/eq-junpei/, already recorded); every frame viewed on contact sheets; fighters.js BODIES + jsc load with an Equinox config; sources moved into equinox battle/ (mv -n)."
+ },
+ "batch184Validation": {
+  "date": "2026-11-23",
+  "checks": [
+   "femc-shadow-poses.py cut, frames viewed on a contact sheet",
+   "shadows/index.js gained only 13 new keys (diffed)",
+   "jsc load: every enemy img in FEMC_SHADOW_ART; reflection events simulated for all 12 askers x 3 answers + Solar returned"
+  ]
  }
 }

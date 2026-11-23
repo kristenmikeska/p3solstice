@@ -424,6 +424,13 @@ for _n in ('worn-mask worn-glove worn-audience worn-net worn-uniform worn-pilgri
   'boss-knock boss-first-hill boss-second-hill boss-third-hill boss-long-table boss-equinox boss-hill boss-tree boss-red-moon '
   'boss-sower boss-rotten-rope').split():
  ALPHA_GRIDS[f'eqx-{_n}.png']={'slug':'eqx-'+_n,'static':None,'cols':3,'rows':2,'opaque':250/255,'states':BOSS_STATES}
+# Equinox's reflection Shadows (EQUINOX-ART-TODO 34 / 35, manifest batch 184, Nov 23 2026): eq-reflection-<fighter id>.png ->
+# eqx-reflection-<id>, eq-returned-<id>.png -> eqx-returned-<id>, same 3x2 BOSS_STATES sheets, kept in Equinox/equinox battle/.
+# Drawn mirror-reversed on purpose: never flip them in code. Wired in equinox/battle/well.js "Reflection rooms".
+for _n in 'solar haechan jungwon minji akihiko hanni hyein jihoon junpei mitsuru yukari yunjin'.split():
+ ALPHA_GRIDS[f'eq-reflection-{_n}.png']={'slug':'eqx-reflection-'+_n,'static':None,'cols':3,'rows':2,'opaque':250/255,'states':BOSS_STATES}
+for _n in 'solar'.split():
+ ALPHA_GRIDS[f'eq-returned-{_n}.png']={'slug':'eqx-returned-'+_n,'static':None,'cols':3,'rows':2,'opaque':250/255,'states':BOSS_STATES}
 # Wren's last phase (batch 51): Kat made two versions; ver2 (true-black hair, no green cast) is used, ver1 is the alternate.
 STATICS={'wren-shadow-phase3-ver2.png':'wren-shadow-phase3',
  'wren-shadow-phase1.png':'wren-shadow-phase1',  # batch 56: her phase 1 (the bench), real transparency

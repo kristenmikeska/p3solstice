@@ -1746,11 +1746,21 @@ window.FemcBattleEngine = (() => {
       return f ? Object.assign({}, base, { power: base.power && Math.round(base.power * (f.mult || 1)), down: f.down != null ? f.down : base.down, heal: f.heal || base.heal, unveiled: true }) : base;
     }
     const canTheurgy = u => !!(u && u.side === 'party' && !u.dead && u.th >= 100 && theurgyDef(u));
-    function theurgy(u, ev) {
-      const T = theurgyDef(u);
+    /* Equinox's duo Theurgy (Nov 23 2026; default off: D.duo is set only by equinox/battle/duo.js, so Solstice never has it).
+       D.duo { pair: [mid, mid], when(u, partner), theurgy: {…a Theurgy entry, duo} }: both in the party, conscious, able to act,
+       both gauges full, once a battle; fired through theurgy() below with the duo's entry; it empties both gauges. */
+    function duoPartner(u) {
+      const X = D.duo, i = X && u && u.side === 'party' ? X.pair.indexOf(u.mid) : -1;
+      if (i < 0 || S.duoUsed) return null;
+      const P = party().find(p => p.mid === X.pair[1 - i] && !p.assistOf);
+      if (!P || u.dead || P.dead || helpless(P) || u.th < 100 || P.th < 100) return null;
+      return !X.when || X.when(u, P) ? P : null;
+    }
+    function theurgy(u, ev, over) {
+      const T = over || theurgyDef(u);
       u.th = 0; S.thNow = u.id;
       ev.push({ t: 'theurgy', src: u.id, mid: u.mid, name: T.name, look: T.look || T.el, img: T.img || null, video: T.video || null, unveiled: !!T.unveiled,
-        focus: T.focus || null, layers: T.layers || null, sheet: T.sheet || null, sequence: T.sequence || null, form: T.form || null });
+        focus: T.focus || null, layers: T.layers || null, sheet: T.sheet || null, sequence: T.sequence || null, form: T.form || null, duo: T.duo || null });
       let downs = 0;
       if (T.type === 'dmg' || T.type === 'orgia') {
         const sk = { id: 'theurgy', name: T.name, el: T.el, power: T.power, target: T.target, multi: T.multi, crit: T.crit || 10, sure: T.sure !== false, ail: T.ail, down: T.down, weakEl: T.weakEl, theurgy: true, type: 'dmg' };
@@ -2038,6 +2048,11 @@ window.FemcBattleEngine = (() => {
       } else if (action.type === 'theurgy') {
         if (!canTheurgy(u)) { S.oneMore = wasOneMore; return [{ t: 'msg', text: 'The Theurgy gauge isn’t full yet.' }]; }
         afterAction(u, theurgy(u, ev), ev);
+      } else if (action.type === 'duo') { // Equinox only (duoPartner: null without D.duo)
+        const P = duoPartner(u);
+        if (!P) { S.oneMore = wasOneMore; return [{ t: 'msg', text: 'Both Theurgy gauges have to be full.' }]; }
+        P.th = 0; S.duoUsed = true;
+        afterAction(u, theurgy(u, ev, Object.assign({}, D.duo.theurgy, { duo: P.mid })), ev);
       } else if (action.type === 'bond') {
         const inf = bondInfo(u, action.bond);
         if (!inf.ok) { S.oneMore = wasOneMore; return [{ t: 'msg', text: inf.why }]; }
@@ -2567,7 +2582,7 @@ window.FemcBattleEngine = (() => {
 
     return {
       S, U, party, foes, alive, leader, act, openBuff, autoAction, forcedAct, helpless, analyze, allOut, declineAllOut, enemyAct, nextTurn, upcoming, canPay, canShiftTo,
-      canTheurgy, theurgyDef, shieldUp, outcome: () => S.outcome || check(), skillOf, attackSkill, known: kind => S.known[kind] || {},
+      canTheurgy, theurgyDef, duoPartner, shieldUp, outcome: () => S.outcome || check(), skillOf, attackSkill, known: kind => S.known[kind] || {},
       costOf, usedOnce, aggro, flanking, kitsuneOn, atkM, defM, start, perkOn: k => perkOn(k), perks: () => S.perks, bondInfo, bondsFor
     };
   }

@@ -1050,6 +1050,461 @@ window.FEMC_SHADOW_ART = {
   "small": false,
   "w": 398
  },
+ "eqx-reflection-akihiko": {
+  "h": 530,
+  "poses": {
+   "frames": [
+    "eqx-reflection-akihiko-pose-0",
+    "eqx-reflection-akihiko-pose-1",
+    "eqx-reflection-akihiko-pose-2",
+    "eqx-reflection-akihiko-pose-3",
+    "eqx-reflection-akihiko-pose-4",
+    "eqx-reflection-akihiko-pose-5"
+   ],
+   "scale": 1.0433,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 514
+ },
+ "eqx-reflection-haechan": {
+  "h": 530,
+  "poses": {
+   "frames": [
+    "eqx-reflection-haechan-pose-0",
+    "eqx-reflection-haechan-pose-1",
+    "eqx-reflection-haechan-pose-2",
+    "eqx-reflection-haechan-pose-3",
+    "eqx-reflection-haechan-pose-4",
+    "eqx-reflection-haechan-pose-5"
+   ],
+   "scale": 1.0474,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 446
+ },
+ "eqx-reflection-hanni": {
+  "h": 530,
+  "poses": {
+   "frames": [
+    "eqx-reflection-hanni-pose-0",
+    "eqx-reflection-hanni-pose-1",
+    "eqx-reflection-hanni-pose-2",
+    "eqx-reflection-hanni-pose-3",
+    "eqx-reflection-hanni-pose-4",
+    "eqx-reflection-hanni-pose-5"
+   ],
+   "scale": 1.0433,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 502
+ },
+ "eqx-reflection-hyein": {
+  "h": 530,
+  "poses": {
+   "frames": [
+    "eqx-reflection-hyein-pose-0",
+    "eqx-reflection-hyein-pose-1",
+    "eqx-reflection-hyein-pose-2",
+    "eqx-reflection-hyein-pose-3",
+    "eqx-reflection-hyein-pose-4",
+    "eqx-reflection-hyein-pose-5"
+   ],
+   "scale": 1.0558,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 620
+ },
+ "eqx-reflection-jihoon": {
+  "h": 570,
+  "poses": {
+   "frames": [
+    "eqx-reflection-jihoon-pose-0",
+    "eqx-reflection-jihoon-pose-1",
+    "eqx-reflection-jihoon-pose-2",
+    "eqx-reflection-jihoon-pose-3",
+    "eqx-reflection-jihoon-pose-4",
+    "eqx-reflection-jihoon-pose-5"
+   ],
+   "scale": 1.1287,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 502
+ },
+ "eqx-reflection-jungwon": {
+  "h": 494,
+  "poses": {
+   "frames": [
+    "eqx-reflection-jungwon-pose-0",
+    "eqx-reflection-jungwon-pose-1",
+    "eqx-reflection-jungwon-pose-2",
+    "eqx-reflection-jungwon-pose-3",
+    "eqx-reflection-jungwon-pose-4",
+    "eqx-reflection-jungwon-pose-5"
+   ],
+   "scale": 1.0533,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 426
+ },
+ "eqx-reflection-junpei": {
+  "h": 520,
+  "poses": {
+   "frames": [
+    "eqx-reflection-junpei-pose-0",
+    "eqx-reflection-junpei-pose-1",
+    "eqx-reflection-junpei-pose-2",
+    "eqx-reflection-junpei-pose-3",
+    "eqx-reflection-junpei-pose-4",
+    "eqx-reflection-junpei-pose-5"
+   ],
+   "scale": 1.0947,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 526
+ },
+ "eqx-reflection-minji": {
+  "h": 532,
+  "poses": {
+   "frames": [
+    "eqx-reflection-minji-pose-0",
+    "eqx-reflection-minji-pose-1",
+    "eqx-reflection-minji-pose-2",
+    "eqx-reflection-minji-pose-3",
+    "eqx-reflection-minji-pose-4",
+    "eqx-reflection-minji-pose-5"
+   ],
+   "scale": 1.0493,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 522
+ },
+ "eqx-reflection-mitsuru": {
+  "h": 546,
+  "poses": {
+   "frames": [
+    "eqx-reflection-mitsuru-pose-0",
+    "eqx-reflection-mitsuru-pose-1",
+    "eqx-reflection-mitsuru-pose-2",
+    "eqx-reflection-mitsuru-pose-3",
+    "eqx-reflection-mitsuru-pose-4",
+    "eqx-reflection-mitsuru-pose-5"
+   ],
+   "scale": 1.103,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 610
+ },
+ "eqx-reflection-solar": {
+  "h": 438,
+  "poses": {
+   "frames": [
+    "eqx-reflection-solar-pose-0",
+    "eqx-reflection-solar-pose-1",
+    "eqx-reflection-solar-pose-2",
+    "eqx-reflection-solar-pose-3",
+    "eqx-reflection-solar-pose-4",
+    "eqx-reflection-solar-pose-5"
+   ],
+   "scale": 1.0478,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 392
+ },
+ "eqx-reflection-yukari": {
+  "h": 524,
+  "poses": {
+   "frames": [
+    "eqx-reflection-yukari-pose-0",
+    "eqx-reflection-yukari-pose-1",
+    "eqx-reflection-yukari-pose-2",
+    "eqx-reflection-yukari-pose-3",
+    "eqx-reflection-yukari-pose-4",
+    "eqx-reflection-yukari-pose-5"
+   ],
+   "scale": 1.048,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 496
+ },
+ "eqx-reflection-yunjin": {
+  "h": 524,
+  "poses": {
+   "frames": [
+    "eqx-reflection-yunjin-pose-0",
+    "eqx-reflection-yunjin-pose-1",
+    "eqx-reflection-yunjin-pose-2",
+    "eqx-reflection-yunjin-pose-3",
+    "eqx-reflection-yunjin-pose-4",
+    "eqx-reflection-yunjin-pose-5"
+   ],
+   "scale": 1.0894,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 522
+ },
+ "eqx-returned-solar": {
+  "h": 538,
+  "poses": {
+   "frames": [
+    "eqx-returned-solar-pose-0",
+    "eqx-returned-solar-pose-1",
+    "eqx-returned-solar-pose-2",
+    "eqx-returned-solar-pose-3",
+    "eqx-returned-solar-pose-4",
+    "eqx-returned-solar-pose-5"
+   ],
+   "scale": 1.1471,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 564
+ },
  "eqx-stalker": {
   "h": 520,
   "poses": {

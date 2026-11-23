@@ -32,7 +32,10 @@
   const BDS = window.FemcBonds || null; // bond skills: Solar and a partner (bonds.js)
   // Another game's dungeon (Persona 3: Equinox's Well: assets/femc/equinox/battle/well.js sets D.dungeon): its name, which way the
   // stairs go and how floors are written, on the hub, the barrier, the stairs and the floor label. Unset: Tartarus, as always.
-  const DUN = Object.assign({ name: 'Tartarus', caps: 'TARTARUS', up: 'up', higher: 'higher', climb: 'Climb', top: 'Top', floor: n => `${n}F`, hint: 'Climb as far as you like', entrance: 'The Tartarus entrance', tonight: 'Tonight’s climb' }, D.dungeon || {});
+  // reaper / reaperWord / reaperIntro: the stalker's name on the map, the steps meter, its fight card and the Escape button (Nov 23 2026).
+  const DUN = Object.assign({ name: 'Tartarus', caps: 'TARTARUS', up: 'up', higher: 'higher', climb: 'Climb', top: 'Top', floor: n => `${n}F`, hint: 'Climb as far as you like', entrance: 'The Tartarus entrance', tonight: 'Tonight’s climb',
+    reaper: 'The Reaper', reaperWord: 'Reaper', reaperIntro: 'something followed you' }, D.dungeon || {});
+  const reaperLow = () => DUN.reaper.replace(/^The /, 'the ');
   // The dungeon's name inside a sentence ('the Well') and its key's name (well.js renames the Tartarus Key in Equinox, Nov 22).
   const DN = DUN.name.replace(/^The /, 'the '), KEYNAME = (D.items && D.items.tartarus_key && D.items.tartarus_key.name) || 'Tartarus Key';
   const KEEP = DUN.keep || 'Keep climbing';
@@ -1759,7 +1762,7 @@
     let reaper = '';
     if (map.reaper) {
       const rn = MAP.get(map, map.reaper.node), rp = pos(rn);
-      reaper = `<g class="reaper-mark" transform="translate(${rp.x} ${rp.y})"><circle r="${S + 12}" class="rm-aura"/><image href="${sart('reaper')}" x="-${S + 6}" y="-${S + 22}" width="${(S + 6) * 2}" height="${(S + 6) * 2.4}" preserveAspectRatio="xMidYMid meet"/><text y="${S + 22}" class="lbl reaper">THE REAPER</text></g>`;
+      reaper = `<g class="reaper-mark" transform="translate(${rp.x} ${rp.y})"><circle r="${S + 12}" class="rm-aura"/><image href="${sart(D.enemies.reaper.img || 'reaper')}" x="-${S + 6}" y="-${S + 22}" width="${(S + 6) * 2}" height="${(S + 6) * 2.4}" preserveAspectRatio="xMidYMid meet"/><text y="${S + 22}" class="lbl reaper">${esc(DUN.reaper.toUpperCase())}</text></g>`;
     }
     const svg = `<svg class="bt-mapsvg${vert ? ' vert' : ''}" style="--bt:${floor.color};--bt2:${floor.tint || floor.color}" viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(floor.label)} map">
       <defs><pattern id="mgrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(125,255,192,.07)" stroke-width="1"/></pattern></defs>
@@ -1780,7 +1783,7 @@
     return `<div class="bt-map-bg" style="background-image:url('${floor.bg}')"></div><div class="bt-map-shade${floor.hiddenFloor ? ' tt-hidden' : ''}" style="--bc:${floor.color};--bc2:${floor.tint || floor.color}"></div>
       <header class="bt-top bt-map-top">
         <div class="bt-floorlabel"><b>${esc(floor.label)}</b><span>${esc(floor.hiddenFloor ? 'Hidden floor' : floor.block)}<em><br>${esc(DUN.name)}${floor.top ? ' · block top' : ''}${floor.hiddenFloor ? ` · ${esc(floor.block)}` : ''}</em></span></div>
-        <div class="bt-steps${map.reaper ? ' hunted' : danger > 0.75 ? ' near' : ''}" title="Linger too long and the Reaper comes."><span>Steps <b>${steps}</b>${tp.timetable && !map.reaper && !map.reaperGone && !calmFloor ? ` / ${R + tp.timetable.v}` : ''}</span><i style="--p:${danger}"></i><em>${map.reaper ? (diff().reaper ? 'THE REAPER IS HERE' : 'The Reaper isn’t chasing') : map.reaperGone ? 'The Reaper is gone' : calmFloor ? 'Story · no Reaper' : danger > 0.75 ? 'Something is coming…' : 'Quiet'}</em></div>
+        <div class="bt-steps${map.reaper ? ' hunted' : danger > 0.75 ? ' near' : ''}" title="Linger too long and ${esc(reaperLow())} comes."><span>Steps <b>${steps}</b>${tp.timetable && !map.reaper && !map.reaperGone && !calmFloor ? ` / ${R + tp.timetable.v}` : ''}</span><i style="--p:${danger}"></i><em>${map.reaper ? (diff().reaper ? `${esc(DUN.reaper.toUpperCase())} IS HERE` : `${esc(DUN.reaper)} isn’t chasing`) : map.reaperGone ? `${esc(DUN.reaper)} is gone` : calmFloor ? `Story · no ${esc(DUN.reaperWord)}` : danger > 0.75 ? 'Something is coming…' : 'Quiet'}</em></div>
         <div class="bt-tools"><span class="bt-yen">${ICON.svg('yen')}${yen(save.yen)}</span>${tools()}</div>
       </header>
       <div class="bt-map-stage">${svg}</div>
@@ -2119,7 +2122,7 @@
       const fh = curPerks.freshHarvest;
       return { result: 'win', rew: E.rewards(B, rand, fh ? { drop: fh.v } : {}), boss: false, rating: null, skipped: true };
     }
-    blogAdd(`${spec.label} · ${spec.block}${spec.boss && !spec.reaper ? ' · Full Moon' : spec.reaper ? ' · The Reaper' : spec.strong ? ' · Strong Shadows' : ''} · ${diff().name}`, 'sys');
+    blogAdd(`${spec.label} · ${spec.block}${spec.boss && !spec.reaper ? ' · Full Moon' : spec.reaper ? ` · ${DUN.reaper}` : spec.strong ? ' · Strong Shadows' : ''} · ${diff().name}`, 'sys');
     buildBattle(spec);
     root.classList.add('bt-in-battle');
     music.play(spec.music || 'battle', { restart: true });
@@ -3182,6 +3185,8 @@
      clip are dropped (they show the base outfit). Name, line, mechanics and the form name are unchanged. */
   const lookTheurgy = (e, mid) => { const src = LOOKS && LOOKS.theurgy && LOOKS.theurgy[mid]; return src ? Object.assign({}, e, { img: src, sheet: null, sequence: null, layers: null, video: null, lookArt: true }) : e; };
   async function theurgyCut(e) {
+    // Equinox's duo Theurgy (default off: only an event with e.duo, which only Equinox's D.duo makes, and its cut-in from equinox/battle/duo.js).
+    if (e.duo && window.FemcDuoCut) { hideMenu(); mark('theurgy'); mark('theurgy-duo'); const a = B.U(e.src), b = B.party().find(p => p.mid === e.duo); log(`${a.name}${b ? ' & ' + b.name : ''}: Duo Theurgy · ${e.name}!`, 'say'); blogAdd(`${a.name}${b ? ' & ' + b.name : ''}: Duo Theurgy · ${e.name}!`, 'pf'); await window.FemcDuoCut(e, { root: BT.root, cut: BT.cut, calm: !!ST().calm, reduced: !FX || FX.reduced(), style: rushActive() || save.cutins === 'off' ? 'short' : 'full', speed: speed(), sfx, shake, mark }); mark('theurgy-done'); return; }
     e = lookTheurgy(e, B.U(e.src).mid);
     const u = B.U(e.src), m = member(u.mid), per = D.personas[u.personaId] || D.personas[m.persona];
     if (e.lookArt) mark('theurgy-look');
@@ -4157,6 +4162,7 @@
     const canShift = B.S.oneMore && B.party().some(p => B.canShiftTo(p));
     const foe = focusFoe(u), wt = affTag(foe, u.weapon);
     if (B.canTheurgy(u)) { const T = B.theurgyDef(u); it.push({ v: 'theurgy', label: 'Theurgy', icon: 'allout', cls: 'theurgy', wide: true, right: esc(T.name), desc: `<b>${esc(T.name)}</b>${esc(T.desc)}${T.unveiled ? ' Unveiled: stronger, always knocks Down, and heals the party.' : ''}` }); }
+    if (B.duoPartner && D.duo && B.duoPartner(u)) { const X = D.duo.theurgy; it.push({ v: 'duo', label: D.duo.label || 'Duo', icon: 'allout', cls: 'theurgy', wide: true, right: esc(X.name), desc: `<b>${esc(X.name)}</b>${esc(X.desc)}` }); } // Equinox only (D.duo)
     if (canShift) it.push({ v: 'shift', label: 'Shift', icon: 'shift', cls: 'shift', wide: true, desc: `<b>Shift</b>Pass the One More to someone who hasn’t gone yet. They hit ×${B.S.mods.shiftMult} harder.` });
 
     const usable = Object.keys(B.S.items).filter(k => B.S.items[k] > 0 && D.items[k].use !== 'field');
@@ -4168,7 +4174,7 @@
       { v: 'guard', label: 'Guard', icon: 'guard', desc: '<b>Guard</b>Halve damage and cover your weakness until your next turn.' },
       { v: 'analyze', label: 'Analyze', icon: 'analyze', desc: '<b>Analyze</b>Fuuka scans a Shadow’s affinities and status, or check an ally’s Persona. Free action.' },
       { v: 'tactics', label: 'Tactics', icon: 'tactics', off: B.party().length < 2, why: B.party().length < 2 ? 'ALONE' : '', offWhy: 'No one else to give orders to.', desc: '<b>Tactics</b>' + (B.party().filter(p => p.mid !== 'solar').map(p => `${esc(p.name)}: ${esc(D.tactics[tacticOf(p)].short)}`).join(' · ') || 'Solar is alone.') + '. Free action.' },
-      { v: 'escape', label: 'Escape', icon: 'escape', wide: true, off: B.S.boss && !B.S.reaper, why: B.S.boss && !B.S.reaper ? 'FULL MOON' : '', offWhy: 'There’s no escape from the full moon!', desc: B.S.reaper ? '<b>Escape</b>Run from the Reaper. It’s hard to get away, but it’s your best chance.' : B.S.boss ? '<b>Escape</b>There’s no escape from the full moon!' : '<b>Escape</b>Try to run. Easier when Shadows are Down.' }
+      { v: 'escape', label: 'Escape', icon: 'escape', wide: true, off: B.S.boss && !B.S.reaper, why: B.S.boss && !B.S.reaper ? 'FULL MOON' : '', offWhy: 'There’s no escape from the full moon!', desc: B.S.reaper ? `<b>Escape</b>Run from ${esc(reaperLow())}. It’s hard to get away, but it’s your best chance.` : B.S.boss ? '<b>Escape</b>There’s no escape from the full moon!' : '<b>Escape</b>Try to run. Easier when Shadows are Down.' }
     );
     // Story fights (handoff mode) can limit the commands (the prologue: Attack and Guard only) and rename them (the finale's Hold).
     const R = curSpec && curSpec.rules;
@@ -4189,8 +4195,9 @@
       const c = await listMenu({ items, cls: 'root', start: startAt(items, last) });
       if (c === RUSH) return RUSH;
       last = c;
-      if (c !== 'theurgy' && c !== 'shift') cur.root = c;
+      if (c !== 'theurgy' && c !== 'shift' && c !== 'duo') cur.root = c;
       if (c === 'theurgy') return { type: 'theurgy' };
+      if (c === 'duo') return { type: 'duo' };
       if (c === 'attack') { const t = await pickTarget(u, { target: 'one', el: u.weapon }, 'Attack → choose a Shadow'); if (t === RUSH) return RUSH; if (t) return { type: 'attack', target: t }; }
       else if (c === 'skill') { const r = await skillMenu(u); if (r) return r; }
       else if (c === 'bond') { const r = await bondMenu(u); if (r === RUSH) return RUSH; if (r) return r; }
@@ -4440,7 +4447,7 @@
       await sleep(floor.epi.stage === 'contact' ? 2300 : 2000);
     } else if (floor.reaper) {
       el.className = 'bt-moon reaper';
-      el.innerHTML = `<div><p>${esc(floor.label)} · something followed you</p><h2>THE REAPER</h2></div>`;
+      el.innerHTML = `<div><p>${esc(floor.label)} · ${esc(DUN.reaperIntro)}</p><h2>${esc(DUN.reaper.toUpperCase())}</h2></div>`;
       el.style.animationDuration = `${2600 / speed()}ms`;
       BT.root.appendChild(el);
       sfx('ko');
