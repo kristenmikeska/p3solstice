@@ -1084,11 +1084,13 @@
       { n: "They were wearing them." },
       { n: "All three. At the long table, in a row, the way the mothers sat everywhere now, shoulder to shoulder. Solji in the pale gray with the wide neck, sitting back. Sitting *back*. In the chair. Her back against the slats, all the way, for the first time since November; with her eyes closed and a cup of tea in both hands and an expression on her face like someone in the first warm bath after a very long walk. Mrs. Kim in the rust, with the little collar turned up, upright, pink in the face, talking. Miseon in the charcoal, saying nothing, with her hand flat on the table by her cup, and on her other hand the ring, turned so the stone was on the inside, against her palm." },
       // CG: eqx-three-blouses — three middle-aged women sitting close in a row at a long dorm dining table on a winter evening, wearing three new soft hand-made blouses, pale gray, charcoal, and rust with a little stand-up collar; the one in gray leaning back in her chair with her eyes closed and a teacup in both hands; Solar and Hyein in their coats in the doorway.
+      { cg: 'eqx-three-blouses' },
       { n: "Nobody said anything about it. That was the thing Hyein would talk about afterwards, for weeks, lying awake. Nobody made a fuss. Nobody stood up. Solji opened her eyes and saw them in the doorway and smiled, and said *there you are, girls, sit, sit, it's getting cold*, and moved her chair to make room, and leaned back in it again." },
       { n: "Only when Hyein was sitting down, with a bowl in front of her that somebody had saved, Mrs. Kim leaned across the table and took her wrist, not her hand, her wrist, and turned it over, and looked at the gold drifting off her fingertips, and held it." },
       { s: 'kim-mom', f: 'neutral', t: "It's warm at the back. Without touching. You wrote that. How did you know that's what I wanted? I didn't know that's what I wanted." },
       { s: 'hyein', f: 'flustered', t: "...I just— I measured. I watched how you sat. That's all. It's just measuring." },
       { s: 'kim-mom', f: 'happy', t: "Nobody's watched how I sit since I was a girl. Eat. You're thin. You're all thin. Eat." },
+      { cg: null },
       { ifFlag: 'eqx-hyein-told-solji', then: [
         { n: "At the end of the table Solji hummed, under her breath, three notes up and two down. She stopped herself. She looked at Hyein and smiled, a little embarrassed, and didn't finish it, and Hyein didn't either." }
       ] },
@@ -1117,7 +1119,7 @@
         { s: 'hyein', f: 'neutral', t: "Look at it. A paper tree. In February. They've stuck the blossoms on with a glue gun, you can see the strings. It looks like a cake that gave up." }
       ] },
       { s: 'hyein', f: 'neutral', t: "Come up to the roof. Of the mall. There's a door at the back of the car park that doesn't lock. I've got something. I need you to hold it." },
-      { place: 'Paulownia Mall · Rooftop', time: 'After School', bg: 'rooftop-day-winter', soft: true },
+      { place: 'Paulownia Mall · Rooftop', time: 'After School', bg: 'eqx-mall-roof-winter', soft: true },
       // BG: eqx-mall-roof-winter — the flat roof of a shopping mall on a clear cold February afternoon, a car-park ramp, ventilation ducts, a low wall, the town and the bay spread out beyond under a pale sky.
       { n: "The roof of the mall was a car park, mostly empty in February, and beyond the last row of spaces there was a low concrete wall and then the whole of Iwatodai laid out under a sky so clear and pale it looked washed: the station, the river, the dorm on its hill, the bay going silver to the horizon. The wind came across it with nothing in the way." },
       { n: "Hyein sat on the low wall with her back to the town. She took the phone out of her coat. The dead one. The clock still stuck. She'd charged it every night for ten months; it was the only thing it ever did." },
@@ -1170,10 +1172,12 @@
       { s: 'hyein', f: 'sad', t: "...Okay. That's it. Bye. I love you. Bye." },
       { n: "She pressed the button. Then she sat on the wall with her hands in her lap and her face perfectly still, the way it went still when something was too big for it, and the gold came off her fingertips in the wind and went away over the edge of the roof toward the town in long fine threads, more than Solar had ever seen, a whole skein of it, unwinding." },
       // CG: eqx-own-voice — Hyein sitting on a low wall on a winter mall rooftop with the town and a silver bay behind her, eyes closed, while Solar holds an old phone up near her mouth; fine gold threads streaming off Hyein's fingertips into the wind.
+      { cg: 'eqx-own-voice' },
       { n: "The phone in Solar's hand said *0:21*. Twenty-one seconds. Saved." },
       { s: 'hyein', f: 'neutral', t: "...Twenty-one. That's ten longer than hers. Ha. I win." },
       { n: "She took it back and looked at the list. Two entries now. *Mom. 12/29. 0:11.* And under it, new: *Voice memo 1. 0:21.*" },
       { n: "She renamed it. Solar watched her thumbs. *For Mom. From me.*" },
+      { cg: null },
       { choose: [
         { t: "She's going to listen to it a hundred times.", notes: 3, then: [
           { s: 'hyein', f: 'neutral', t: "She's going to listen to it once and call me back and say *why do you sound like that, what's wrong with your voice, are you smoking*." },

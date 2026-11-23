@@ -1157,11 +1157,13 @@
       { s: 'hanni', f: 'sad', t: "That's the rota. That's the real one. Not one sheet with everyone on it. Everybody gets their own. And I'll come when they call." },
       { n: "She held out the first card to Solar. Not Solar's. She held the whole stack out, the hair tie round it, and Solar understood she was meant to help give them out." },
       // CG: eqx-whenever — a crowded dorm lounge on a winter night, Hanni in her coat standing in front of a corkboard with a pale empty rectangle where a schedule used to hang, holding out a white index card to Solar; behind them Mr. Kim, Jaesang and Taejoon at a card table looking up, Ken at the kitchen table with Koromaru, Hyein on the couch with a scarf round her throat.
+      { cg: 'eqx-whenever' },
       { n: "They went round the lounge together. Hanni gave every card herself, into people's hands, one at a time. The fathers at their card game: *Mr. Kim. Lee-ssi. Lee-ssi, the other one.* Ken at the table, Koromaru's card too, which Ken took for him with great seriousness. Junpei on the floor. Yukari. Fuuka in the doorway with her headphones round her neck. Upstairs, when they'd done the lounge, door by door: the mothers, Mitsuru, Akihiko, Haechan, who read his and laughed and then didn't and put it in his shirt pocket." },
       { n: "Every card had the person's name, and the line under it, and under the line, in Hanni's capitals, one word." },
       { n: "*WHENEVER.*" },
       { s: 'hanni', f: 'neutral', t: "You fill in the rest. When you want somebody. Who you want. You write it on the line and you put it under my door, or you knock, three times, polite, and I'll come. Or you don't, and that's yours too." },
       { s: 'hanni', f: 'neutral', t: "But nobody's on my sheet any more. Nobody's held by my pencil. You're held by your own hand." },
+      { cg: null },
       { ifFlag: 'dead.aigis', then: [
         { n: "There was one card left over at the end, when they'd given out every other one. Hanni looked at it in her hand on the landing. Solar didn't need to see the name. Hanni looked at it for a long time, and then put it back in her coat pocket, by itself, and kept her hand on it." }
       ], else: [

@@ -969,6 +969,7 @@
       { n: "Fuuka had her eyes closed. Her lips were moving, very slightly, the way they did when she counted, and Solar listened to her count and understood after a while that she was counting the slow ones. Under her breath. *Seven. Eight.* And then stopped, and didn't say nine, and opened her eyes." },
       { s: 'fuuka', f: 'sad', t: "*They're in step with the field. That's what it is. All of them. A little more every night. They're keeping time with it.*" },
       // CG: eqx-next-year — a dark command room in red light, Fuuka with her eyes closed and a headset on, counting on her fingers, Chenle beside her bent over a hand-drawn map that runs off the desk and down to the floor, its bottom sheet ruled in hundreds of thin crooked rows, and Solar in an old taped headset sitting on the edge of the desk, a winter window behind them.
+      { cg: 'eqx-next-year' },
       { choose: [
         { t: "Then we write them down. Every one. Names, if we've got names.", notes: 3, flag: 'eqx-fc-yes-list', then: [
           { n: "Chenle tore a clean sheet off the pad without a word, and Fuuka said them, the ones she knew, and he wrote. The station grandmother. Mr. Ueda, who'd taken a room at the boarding house in October and still slept on its bench. A woman from the flower shop. A man from the bathhouse who'd stopped going in November. A name Fuuka knew only as *the one with the cough*." },
@@ -986,6 +987,7 @@
           { n: "She took it off and held it in her lap, and the slow clocks went small and tinny, and stopped being anyone's. Fuuka didn't take hers off. She sat with her eyes shut and listened to all of them for the rest of the hour, every one, because someone ought to, she said afterward, and she was the one who could." }
         ] }
       ] },
+      { cg: null },
       { n: "At one the red went, and the radiator finished its knock, and the hill outside was a hill again with a little white crust on the slush." },
       { n: "Chenle sat back in the cheap chair and pushed his glasses up into his hair and looked at the map running down off the desk to the floor: the town with its thousand faint lines, the doors, and the field at the bottom with its long ruled rope and its rows and its dots." },
       { s: 'chenle', f: 'neutral', t: "...You know what I want next year. I want to be bored. I want to sit in a lab and lose a scrim to a bunch of guys from Buffalo and be mad about it for a whole day. A whole day. About nothing." },
@@ -1336,9 +1338,11 @@
         { n: "Fuuka didn't answer. She was looking at his chair. Solar looked too. He'd rolled it in to the desk to say it, and it hadn't made a sound. Not a squeak. Not since the roof, she realised; not once, all week. It had settled." },
         { n: "Fuuka got down on her knees beside it without a word and looked at the wheels. Solar didn't need to. She saw Fuuka's face when she looked." },
         // CG: eqx-settled — a command room at night, Fuuka kneeling on the floor beside an office chair, looking at its casters packed with white flour, Chenle sitting in the chair above her with his hood back and his hands in his lap, Solar standing in the doorway, a wall clock above them two hours fast.
+        { cg: 'eqx-settled' },
         { s: 'fuuka', f: 'sad', t: "...I'll clean them. Every night. With the toothbrush. Every night till March and after. I asked for this. I asked her for it. So I'll clean them." },
         { s: 'chenle', f: 'neutral', t: "...Noona. It's just flour. Chairs settle." },
-        { n: "He didn't sound sure. For the first time since July he didn't sound sure of a single thing." }
+        { n: "He didn't sound sure. For the first time since July he didn't sound sure of a single thing." },
+        { cg: null }
       ], else: [
             { tally: { 'stay.fuuka-chenle': 'stay' } },
             { s: 'chenle', f: 'neutral', t: "I'm staying. In the chair. You said in October I was allowed. I never stopped being allowed. It's the only rule anybody ever gave me here that I liked." },
@@ -1395,6 +1399,7 @@
       { n: "And then, together, without deciding to, they both turned in their chairs and looked at her on the edge of the desk in the old taped headset, and said it in the same breath, his flat fast consonants and her round careful vowels, braided, one voice made of two, so exactly that you couldn't hear the join. And this time she knew whose it was." },
       { s: 'fuuka', f: 'happy', t: "*Solar.*" },
       // CG: eqx-confirmed — the command room in the Red Hour, Fuuka and Chenle turned in their two desk chairs toward Solar, who sits on the edge of the desk in an old headset mended with electrical tape, all three smiling, the hand-drawn map hanging behind them with a single ruled line running down its whole length.
+      { cg: 'eqx-confirmed' },
       { choose: [
         { t: "Here.", notes: 3, then: [
           { n: "One syllable. The callout they'd made for the dorm in July, on the first night, in this room, with the plastic still on the arm of the second chair. If someone yells it in the red, everyone knows where to run." },
@@ -1410,6 +1415,7 @@
           { s: 'fuuka', f: 'neutral', t: "*...There. I'd know it in a stadium.*" }
         ] }
       ] },
+      { cg: null },
       { n: "At one the red went, and the clock went on two hours fast, and the room was a cold room with too many screens and two chairs." },
       { s: 'fuuka', f: 'neutral', t: "...I know the last line now. Of the speech. I worked it out just now. I'm not telling you. You'll hear it." },
       { s: 'chenle', f: 'neutral', t: "Is it a list?" },

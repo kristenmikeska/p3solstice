@@ -28,7 +28,9 @@
   pool('ending', 'never-more', 'light-in-starless-sky');
   P.cgFocus = Object.assign(P.cgFocus || {}, {
     'eqx-ribbon-glove': '40% 55%', 'eqx-well-waking': '56% 30%', 'eqx-holders-wake': '48% 35%', 'eqx-minji-frame': '45% 50%',
-    'eqx-there-you-are': '50% 35%'
+    'eqx-there-you-are': '50% 35%',
+    // art batch 13 (Nov 23): only the ones whose people sit off-centre
+    'eqx-step-below': '42% 50%', 'eqx-whenever': '68% 50%', 'eqx-old-man-runs': '58% 50%', 'eqx-did-you-see-it': '35% 45%'
   });
   // Weather on Kat's Nov 21 backgrounds (weather.js placeKind): the cemetery, shrine and station steps are outdoors; Hagakure
   // and the graduation gym have no windows; the Well's floors are another world (no town weather).
@@ -37,6 +39,8 @@
   add('outdoor', 'eqx-temple-cemetery-', 'eqx-shrine-plum', 'eqx-station-steps-night');
   add('sealed', 'eqx-hagakure-ramen', 'eqx-gym-graduation');
   add('none', 'eqx-well-');
+  // art batch 13 (Nov 23): the station steps' overhang / winter pictures and the mall roof are outdoors
+  add('outdoor', 'eqx-station-steps-', 'eqx-mall-roof-');
   // Nov 22: every older Equinox background sorted by eye (unlisted = indoors with a window, as before).
   add('outdoor', 'eqx-archery-range-', 'eqx-cafe-terrace-', 'eqx-courtyard-well-', 'eqx-dorm-street-night', 'eqx-ema-rack-night',
     'eqx-fishing-pier', 'eqx-guesthouse-roof-', 'eqx-guesthouse-dawn', 'eqx-harbor-', 'eqx-hydrofoil', 'eqx-incheon-empty-lot',

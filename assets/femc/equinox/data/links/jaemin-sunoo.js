@@ -898,10 +898,12 @@
       { n: "It took them an hour to get one line. They argued about every word. Sunoo wanted *morning*; Jaemin said *morning* was a word for people who'd never been to a party. Jaemin wanted *baby*; Sunoo said if he put *baby* in it he'd go home tonight, door or no door. In the end it was Solar who read the two halves out side by side, his and his, and they both went quiet, because it was already there." },
       { n: "*You open at five. I close at two. Somewhere it's always morning for one of us.*" },
       // CG: eqx-open-at-five — Jaemin and Sunoo side by side on a karaoke booth couch under an unlit disco ball, bent over the back of a paper menu covered in crossed-out lyrics, Jaemin writing, Sunoo humming with his eyes shut and one hand on Jaemin's sleeve; Solar at the edge of the frame holding a dark red flip phone.
+      { cg: 'eqx-open-at-five' },
       { s: 'sunoo', f: 'happy', t: "...That's good. That's actually good. Jaemin. That's actually good." },
       { s: 'jaemin', f: 'neutral', t: "It needs a title. We're not finishing it without a title. That's the rule. That's the only rule." },
       { s: 'sunoo', f: 'neutral', t: "Then we'll finish it when we've got one. Not before. Okay?" },
       { s: 'jaemin', f: 'neutral', t: "...Okay." },
+      { cg: null },
       { n: "They walked out into the mall at ten and Haechan was there under the escalator with Hanni and Hyein and three cans of hot corn soup he'd bought from the machine for no reason, and the six of them walked to the monorail in a loose untidy knot, the way Mitsuru wanted, and on the platform, while they waited, Solar heard Sunoo humming beside her, and it was his tune, and Jaemin heard it too, and smiled at nothing, and didn't say a word." }
     ] },
     { after: '1/28', title: '8: paid in full', place: 'Paulownia Mall · Karaoke', time: 'Evening', music: 'tender', scene: [

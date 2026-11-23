@@ -1081,13 +1081,15 @@
             { ifFlag: 'dead.kazuha', then: [{ n: "Kazuha's place, very straight, at the barre of the wall." }] },
             { n: "The phone blinked faster. Eunchae counted it under her breath. *Three. Two.*" }
           ], else: [
-            { n: "She got into the line on *three*. Between Kazuha and Sakura, where she always went, and Chaewon took her hand on one side without looking and Kazuha on the other, and Yunjin at the end put her arm out round all of them, round as many as it would go round, and they stood there in a row against the dusk the way they'd stood on the culture-festival stage, five girls in coats on a roof, and the phone blinked faster. *Two.*" }
+            { n: "She got into the line on *three*. Between Kazuha and Sakura, where she always went, and Chaewon took her hand on one side without looking and Kazuha on the other, and Yunjin at the end put her arm out round all of them, round as many as it would go round, and they stood there in a row against the dusk the way they'd stood on the culture-festival stage, five girls in coats on a roof, and the phone blinked faster. *Two.*" },
+            { cg: 'eqx-five-on-the-roof' }
           ] },
           // CG: eqx-five-on-the-roof — dusk on a guesthouse rooftop above a bay city, washing lines and a water tank, a self-timer photograph: Yunjin, Kim Chaewon, Miyawaki Sakura, Nakamura Kazuha and Hong Eunchae standing in a row against the low wall in winter coats, arms round each other, Eunchae at the last moment still half-running into the line, laughing.
           { n: "*One.*" },
           { n: "The flash. White, on the roof, over all of them." },
           { n: "Eunchae ran back for the phone. She looked at it straight away, close, with two fingers. Not at the faces. At the eyes. Every one of them, one by one, along the line." },
           { s: 'eunchae', f: 'happy', t: "...Red. Everybody. Everybody's red." },
+          { cg: null },
           { ifCount: { of: ['dead.chaewon', 'dead.sakura', 'dead.kazuha'], min: 1 }, then: [
             { n: "And in the line, where they'd left it, the gap. Clear. Sharp. Nobody in it. The wall behind and the dusk through it and Yunjin's arm out into the air, round nothing, round somebody." },
             { s: 'eunchae', f: 'sad', t: "...She's in it. Look. She's in it. You can tell exactly where she'd be." }

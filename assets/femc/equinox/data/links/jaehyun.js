@@ -1224,8 +1224,10 @@
       { n: "Jaehyun had his arm. Before Solar had finished breathing in. He'd had his arm the whole way; she saw that now; he'd been running at his father's elbow with his hand an inch off it the entire time, not touching, the way their father had walked behind their mother at New Year with his hand out at her waist, not quite there." },
       { n: "Their father looked down at the hand on his arm. Then up at his son. They stood like that on the frozen steps, halfway, a long time, in the blue. Solar couldn't hear what they said. She didn't try." },
       // CG: eqx-old-man-runs — frosted stone shrine steps going up into blue predawn under bare trees toward a small red torii; halfway up, a young man in a running jacket and a holed scarf holding the arm of an older man in a dark overcoat and pajama trousers who has slipped on the frost; at the foot of the steps, small, Solar in a coat over pajamas.
+      { cg: 'eqx-old-man-runs' },
       { n: "They went on up. Slower than anybody had ever gone up those steps. At the top, by the torii, against the sky going gray, two figures, side by side, both bent over with their hands on their knees, one of them because he'd run up a hundred and twelve stairs in the cold at his age and the other, Solar was quite sure, out of politeness." },
       { n: "They came down the same way. When they reached her, at the bottom, their father's face was red and his breath was going up in clouds and his hair, which nobody in two lives had ever seen out of place, was standing up at the back like a boy's." },
+      { cg: null },
       { s: 'jaesang-runners', f: 'neutral', t: "...Well." },
       { n: "He didn't say anything else. Solar watched him not say it. Every word that had always followed *well*, at every dinner, every recital, every report card laid on the table in the apartment on Seventy-Second Street: *well, what happened in the second half; well, what did the coach say; well, next time.* He didn't say any of them. He stood at the bottom of the stairs with his hands on his hips, breathing, and looked at his son, and said nothing at all about how it had gone." },
       { choose: [
@@ -1247,7 +1249,7 @@
       { n: "*Out together. Back together. 6:41.*" }
     ] },
     { after: '2/8', title: '10: did you see it', place: 'Naganaki Shrine · The Steps', time: 'After School', music: 'tender', scene: [
-      { bg: 'naganaki-shrine-winter' },
+      { bg: 'eqx-shrine-steps-snow' },
       // BG: eqx-shrine-steps-snow — the long stone stairway up to Naganaki Shrine buried under fresh snow on a white February afternoon, the edges of the steps lost so the whole flight is one smooth white slope between dark trees, a red torii at the top, no footprints.
       { n: "It had snowed for two days. Properly. The heavy wet kind that came in off the sea and didn't care that the town had no idea what to do with it, so that the trains ran late and the shops ran out of bread and the dorm's front steps disappeared under a drift that Akihiko shoveled at dawn, shirtless, until Mitsuru came out and told him to stop showing off for the fathers." },
       { n: "The shrine steps were gone." },
@@ -1274,11 +1276,13 @@
       { n: "He was a third of the way up. A dark figure on the white, small, coming up the slope through the falling snow; and behind him, the only marks on the whole long white stair, his footprints." },
       { n: "They didn't line up. That was what she saw first. He wasn't putting his feet where the steps were. He couldn't see where the steps were. He was just walking up, a little to the left and then a little to the right, the way you'd walk up a hill, the way a child would, wherever the snow would hold him, and the prints went up behind him crooked and uneven and uncounted and his." },
       // CG: eqx-did-you-see-it — looking down from beside a red torii at the top of a long shrine stairway buried in smooth snow, a young man in a dark running jacket and a holed scarf climbing up through falling snow, a single crooked line of his footprints the only mark on the whole white slope behind him.
+      { cg: 'eqx-did-you-see-it' },
       { n: "Halfway, he stopped. He stood on the white, breathing, with his hands on his hips, and looked down at his own feet. She saw his lips move. Then stop. She saw him look up, at her, at the top, small, by the torii; and shake his head, once, to himself, the way you'd shake off a fly; and come on." },
       { n: "At the top he stopped one step below her. Or where a step would be. He was red in the face and his breath was going up in clouds and there was snow to his knees and in his eyebrows and on the eleven holes in the scarf." },
       { n: "He didn't say *how did I do*. She'd heard him say it ten thousand times, in two lives, at the top of things, at the end of games, to coaches and to their father across a table and to her, on a curb outside a stadium at night, with the floodlights going off one bank at a time. *How did I do.* He didn't say it." },
       { s: 'jaehyun', f: 'neutral', t: "...Did you see it?" },
       { n: "That was all. Not how. Whether. Whether somebody had been at the top, watching, while he did a thing for nobody, badly, crooked, in the snow." },
+      { cg: null },
       { choose: [
         { t: "I saw it. All of it. Every step.", notes: 3, then: [
           { s: 'jaehyun', f: 'neutral', t: "...You didn't count them." },

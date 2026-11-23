@@ -67,12 +67,14 @@
         ] }
       ] },
       // CG: eqx-step-below — dusk on the steps of Iwatodai station under one buzzing lamp: Solar, in her summer school uniform, sitting on the second step from the top facing the street with her bag on her knees, and on the top step behind her, back to back with her, Hanne in a long blue coat buttoned to the throat playing a viola, her face turned away out of frame; an open black instrument case beside them.
+      { cg: 'eqx-step-below' },
       { n: "She didn't turn round. It was the hardest thing she'd done in weeks, and she'd been down a well." },
       { n: "It wasn't a song. It was the long way round one, the way it had been on the bridge, going up and turning back before the top, going up again. But it wasn't the bridge. There was no red and nothing getting longer. It was an ordinary July evening at an ordinary station, and the air smelled of exhaust and someone's dinner, and the music was just music, played by a person, on the step behind her, for nobody." },
       { n: "For her. She knew it the way you know someone's looking at the back of your neck." },
       { n: "It stopped. And a piece of paper came down over her shoulder. Folded once. Held between two long fingers, pale, the nails cut very short, a callus on the side of the first one, there just long enough for her to take it, and gone." },
       { n: "Music paper. The five lines, ruled across in faded gray, and a few bars of something in pencil at the top, and under them, in a hand she'd never seen, small and slanting, a hand that had written in the corners of a great many sheets of music:" },
       { n: "*Please don't turn round.*" },
+      { cg: null },
       { n: "She held it on her knee and read it twice. Behind her, the case latches went: one, two. Footsteps, light, going up the steps, into the station. She didn't turn round." },
       { n: "When the lamp stopped buzzing at nine, she looked. There was nobody on the top step, and nothing on it but a dry patch the shape of a case, and caught on the metal edge of the step, one long blue thread." },
       { n: "She took the thread home in the music paper, and put both in the drawer of her desk, and didn't tell anybody. She didn't decide not to. She just didn't." }
@@ -416,11 +418,13 @@
       ] },
       { flag: 'eqx-hanne-ten' },
       // CG: eqx-ten — from behind and above, at night under a single station lamp with moths: Solar sitting on a step facing the empty street, and two long pale hands resting on her shoulders from someone on the step above, the edge of a blue coat sleeve at each wrist; Hanne's face is not in the picture.
+      { cg: 'eqx-ten' },
       { choose: [
         { t: "(Don't move.)", notes: 2, then: [{ n: "She didn't move. She hardly breathed. It seemed the only thing to do with something that might fly off." }] },
         { t: "(Lay your cheek against the back of her hand.)", notes: 3, then: [{ n: "She tipped her head until her cheek was against the hand on her shoulder. Behind her, a breath went in and stayed in." }] }
       ] },
       { n: "They stayed like that. The moths went round the lamp. A train came in and went out underneath them, and the steps hummed with it, and the hands didn't move." },
+      { cg: null },
       { n: "Then one of them lifted, and she heard the pencil, close, right behind her ear; and the paper came round in front of her face, held, so she could read it without turning." },
       { n: "*Will you*" },
       { n: "That was all. Two words and a gap. The pencil had stopped on the *u* and stayed there, a little gray dot where the lead had rested." },
@@ -433,7 +437,7 @@
     ] },
 
     { after: '9/28', title: '6: turning round', place: 'Iwatodai Station · Steps', time: 'Evening', music: 'rain', scene: [
-      { bg: 'eqx-station-steps-night' },
+      { bg: 'eqx-station-steps-overhang' },
       { n: "It rained most of that week, and on the evening it stopped she went to the steps without deciding to, and Hanne was under the overhang at the side, where she'd been on Monday. Against the wall, out of the wet. The case standing beside her. Her knees up. Both hands in her lap, held together, the way you'd hold something you'd been asked to carry and weren't sure you were allowed to put down." },
       { n: "Solar came up the steps and stopped on the second from the top, and her body began, out of habit, to turn round." },
       { n: "*Don't,* Hanne said. Out loud. Hoarse, and low, and very tired. *Don't. There's no point now. You've seen my face. In the café. Sit where I can see you.*" },
@@ -571,8 +575,10 @@
         ] }
       ] },
       // CG: eqx-bow-tied — close on two pairs of hands under a station lamp on a cold night: Solar's hands tying a strip of blue cloth round Hanne's right wrist and the frog of a viola bow, Hanne's hand in a metal splint with only the thumb and first finger free; the hem of a blue coat and the curve of a viola in the background.
+      { cg: 'eqx-bow-tied' },
       { n: "She played. The bow went where her arm went now, and her arm was steady, even if her fingers weren't, and the note came out cleaner than any note Solar had heard her make since September. Long. Level. Held." },
       { n: "Solar had something to say. She'd carried it up the steps from the Velvet Room, where Elizabeth had stood with her back to a door and a line of gold under it and said *hers, the violist's, Hanne's*, and *that's how it got its paw in.*" },
+      { cg: null },
       { choose: [
         { t: "(Tell her about the door.)", notes: 3, then: [
           { n: "She told her. The door Elizabeth had held on the sixth of March so Hanne could go home; held, and never let go of, because nobody had ever told her how; the finger's width it had stayed open, for a year and a half. And what had come through." },
@@ -594,7 +600,7 @@
     ] },
 
     { after: '1/8', title: '9: the knock', place: 'Iwatodai Station · Steps', time: 'Evening', music: 'night', scene: [
-      { bg: 'eqx-station-steps-night' },
+      { bg: 'eqx-station-steps-winter' },
       // BG: eqx-station-steps-winter — the steps of Iwatodai station on a winter night, a thin crust of old snow along the edges, the lamp over the top step haloed in the cold, an empty vending machine glowing at the bottom.
       { n: "January. The new year had come in with three mothers tying fortunes to one branch, and the holidays had gone quiet and gray, and there was snow along the edges of the station steps, old snow, gone hard and dirty where nobody swept." },
       { n: "Hanne was on the top step. She hadn't been there all through the holidays; Solar had gone up every night and found the step empty and the lamp buzzing over nothing. Now she was back, in the blue coat, with the case, not playing. Just sitting." },
@@ -692,12 +698,14 @@
       { n: "*That one cuts,* she said, and ran her good thumb along it, lightly, not pressing. *When you're learning. It's the one that cuts your fingers. You get calluses for it first.*" },
       { n: "Then she played. One note. Long. Low. Held. Steady." },
       // CG: eqx-held — the steps of Iwatodai station on a cold February night under one haloed lamp: Hanne on the top step in her blue coat with a green blanket round her shoulders, a viola under her chin and the bow tied to her wrist with a strip of blue cloth; Hanni beside her under the same blanket; below them on the steps Mitsuru, Akihiko, Solar and Haechan, sitting close together; Elizabeth standing at the rail; nobody looking at the camera.
+      { cg: 'eqx-held' },
       { n: "Six people sat on the station steps in the cold and listened to it, and the evening crowd came up out of the stairwell and parted round them, the way it always had; and then, one by one, some of them didn't. A woman with shopping stopped at the bottom and stood for the length of the note. A boy in a Gekkoukan blazer. The man from the konbini by the ramp, in his apron, with his arms folded. Nobody had asked them either." },
       { n: "When the note ended Hanne lowered the bow on its blue strip and looked at all of them; at the step full of people, and the people at the bottom of it, and the lamp, and the street." },
       { n: "*So this is what it's like,* she said." },
       { n: "She didn't say what. She didn't need to. Hanni's arm was round her under the blanket, and Mitsuru had put one gloved hand flat on the step beside her shoe, and Akihiko's shoulder was against her knee, and Elizabeth at the rail had taken off one glove, the first time Solar had ever seen her hand bare, and laid it very lightly on the top of Hanne's head, the way you'd bless someone, or check them for a fever." },
       { n: "Every one of them was holding on to some part of her. Nobody had planned it. Nobody had asked." },
       { flag: 'eqx-hanne-held' },
+      { cg: null },
       { n: "Later, when the others had gone home in twos, the way they still did out of habit, Solar stayed. She sat on the step below the top one, facing the street, the way she had in July, and Hanne sat on the top step behind her with the blanket round her and her free foot against Solar's back through her coat." },
       { n: "*I'm glad you walked past me twice,* Hanne said. *Otherwise you wouldn't have known which step to come back to.*" },
       { choose: [

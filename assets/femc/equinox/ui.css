@@ -60,6 +60,8 @@
 .eqx-fx .grain, .gs > .eqx-grain { position: absolute; inset: -10%; pointer-events: none; opacity: .5; background: var(--eq-grain); will-change: transform; contain: strict; } /* Nov 21: no overlay blend, smaller layer (lag) */
 .eqx-fx .scan { left: 0; right: 0; top: -12vh; height: 9vh; background: linear-gradient(transparent, rgba(215, 16, 44, .06), transparent); opacity: 0; }
 .gs > .eqx-grain { z-index: 1; } /* Nov 23 (Kat): grain on the background only: under the portraits (z 2) and the text box (z 4) */
+/* Nov 23 (Kat, readability): no grain over full-screen story pictures or the menu and its pages (the vignette and scanline stay) */
+.gs.gs-cg-on > .eqx-grain, .eqx-fx .grain { display: none; }
 :root:not(.eqx-still) .eqx-fx .vig { animation: eqx-breathe 7s ease-in-out infinite; }
 :root:not(.eqx-still) :is(.eqx-fx .grain, .gs > .eqx-grain) { animation: eqx-grain 1s steps(4) infinite; }
 :root:not(.eqx-still) .eqx-fx .scan { opacity: 1; animation: eqx-scan 9s linear infinite; }

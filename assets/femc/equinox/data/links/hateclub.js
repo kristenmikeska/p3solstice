@@ -1027,8 +1027,10 @@
       { place: 'Iwatodai Station · The Bakery', time: 'Before Dawn', bg: 'eqx-bakery-predawn', music: 'night', soft: true },
       { ifFlag: 'dead.cherry', then: [
         // CG: eqx-six-am — Junkyu, Jaehyuk, Asahi and Hyunsuk in too-short bakery aprons in a small station bakery before dawn, flour on everything, Jaehyuk reading a handwritten notebook propped against the scales, Solar in a borrowed apron shaping rolls beside Junkyu, the shop window black with one string of white lights.
+        { cg: 'eqx-six-am' },
         { n: "They opened at six. She went, the next morning, at twenty past five, and the four of them were waiting for her at the dorm gate in the dark, in a row, five with Jaehyuk's coat. The bakery was cold and smelled of yesterday. Jaehyuk propped the notebook against the scales and read the milk bread out loud like scripture, and Asahi lit the ovens, and Hyunsuk swept a floor that was already clean, and Junkyu and Solar stood at the long table with their hands in the dough." },
-        { n: "The rolls came out wrong. They put them in the window anyway. At six exactly Junkyu pulled the shutter up, and stood there with his hand still on the cord, and said, very quietly, to nobody, to the empty platform and the dark and the first lit train coming in across the bay, *we're open*." }
+        { n: "The rolls came out wrong. They put them in the window anyway. At six exactly Junkyu pulled the shutter up, and stood there with his hand still on the cord, and said, very quietly, to nobody, to the empty platform and the dark and the first lit train coming in across the bay, *we're open*." },
+        { cg: null }
       ], else: [
         { n: "In the morning she went at twenty past five, because she'd said she would, and the four of them were already there, and so was Cherry, at the counter with her sleeves over her wrists, counting them in as they came through the shutter. One, two, three, four. And then, when Solar ducked under, five, and a look, as if to say she'd been expected and was late." }
       ] },
@@ -1224,9 +1226,11 @@
         { n: "Four frames. Five people. Laughing, in the way you laugh in a booth, because the flash makes you. When the strip came out of the slot Hyunsuk caught it, and looked at it, and stopped laughing, and put it in his pocket before anybody else could see, and didn't take it out again. Solar saw. In the last frame, at the left edge of the curtain, four white fingers. Holding it open. Patient." }
       ], else: [
         // CG: eqx-a-hundred — Junkyu, Jaehyuk (glasses knocked crooked), Asahi, Hyunsuk and Solar squashed into a pink-curtained photo booth in a shopping mall, Junkyu on Asahi's knee, all mid-laugh in the flash, a strip of four frames sliding out of the slot below.
+        { cg: 'eqx-a-hundred' },
         { n: "Four frames. Five people. Laughing. When the strip came out of the slot Hyunsuk caught it, and held it up to the atrium's light, and checked every frame, the edges, the curtain, slowly, all four, while the others waited and pretended they weren't waiting." },
         { n: "Nothing. The curtain shut. Five people, pink, squashed, Junkyu mid-word, Asahi almost smiling. Nobody holding anything open." },
-        { s: 'hyunsuk', f: 'happy', t: "...Clean. It's clean. Look. Look at it. We're just in it. It's just us." }
+        { s: 'hyunsuk', f: 'happy', t: "...Clean. It's clean. Look. Look at it. We're just in it. It's just us." },
+        { cg: null }
       ] },
       { n: "At the dorm corner under the lamp Junkyu stopped and turned round the way he always did, and opened his mouth, and shut it again, and laughed at himself, and waved instead, the whole arm, from the shoulder." },
       { s: 'asahi', f: 'neutral', t: "...I care. About all of it. You can tell them. They know." },
