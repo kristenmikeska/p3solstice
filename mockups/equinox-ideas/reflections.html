@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Reflection Rooms</title>
 <!-- DESIGN MOCKUP ONLY (Nov 23 2026). Idea 1: a Well room where the enemies are the party's own reflections, who ask instead of attack.
-     Reflections are the fighters' existing battle poses (battle/art/poses), flipped under a water line by CSS, tinted red, with red eyes. -->
+     Reflections are the fighters' existing battle poses (battle/art/poses), flipped under a water line by CSS, tinted red, with red eyes.
+     Nov 23 (Kat's pick: B, "even creepier"): B now runs late, smears its face, grins, whispers and cracks the glass; C is a refused ask
+     coming back on a deeper floor. All drawn / CSS stand-ins: Kat wants new reflection art (prompts written separately). -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
@@ -71,6 +73,76 @@
   .tag { display: none; }
   .ask .line { font-size: 2.3cqh; min-height: 0; } .ask li button { font-size: 2.7cqh; }
 }
+
+/* ── Nov 23: the body moves; A's reflection moves with it, B's a beat late and too far ── */
+.mv { position: relative; height: 100%; transform-origin: 50% 100%; }
+.party .mv { animation: tilt 9s ease-in-out infinite; }
+.rf .mv { animation: tilt 9s ease-in-out infinite; }
+@keyframes tilt { 0%, 62%, 100% { transform: none; } 70% { transform: rotate(-1.4deg); } 80% { transform: rotate(.9deg); } 88% { transform: none; } }
+.wrongstep .rf .mv { animation: tiltLate 9s 1.7s ease-in-out infinite; }
+@keyframes tiltLate { 0%, 62%, 100% { transform: none; } 72% { transform: rotate(-3.8deg) translateX(-.6cqw); } 84% { transform: rotate(2.6deg); } 93% { transform: rotate(-.6deg); } }
+/* B: a face that doesn't quite match (a second copy of the head, slipped sideways), one eye wrong, a grin the fighter isn't wearing */
+.rf .dup { display: none; position: absolute; left: 0; top: 0; height: 100%; width: auto; max-width: none; clip-path: inset(9% 0 71% 0); opacity: 0; }
+.wrongstep .rf .dup { display: block; animation: slip 11s steps(1) infinite; }
+@keyframes slip { 0%, 30% { opacity: 0; transform: none; } 31%, 58% { opacity: .78; transform: translateX(2.8%) skewX(-4deg); } 59%, 77% { opacity: .5; transform: translateX(-1.6%); } 78% { opacity: 0; } }
+.wrongstep .rf .eye { animation: eyeB 7.3s steps(1) infinite; }
+.wrongstep .rf .eye + .eye { animation: eyeB 5.1s 1.3s steps(1) infinite; transform: translateY(.7cqh) scaleY(1.5); }
+@keyframes eyeB { 0%, 88% { opacity: 1; } 89%, 94% { opacity: 0; } 95% { opacity: 1; } }
+.rf .mouth { display: none; position: absolute; height: 1.4cqh; margin-left: -1.6cqh; width: 3.2cqh; border-bottom: .32cqh solid #ff2a2a; border-radius: 0 0 50% 50%;
+  filter: drop-shadow(0 0 .6cqh var(--red)); transform-origin: 50% 0; }
+.wrongstep .rf .mouth { display: block; animation: grin 14s ease-in-out infinite; }
+@keyframes grin { 0%, 40% { transform: scaleX(.4); opacity: .5; } 70%, 90% { transform: scaleX(1.7); opacity: 1; } 100% { transform: scaleX(.4); opacity: .5; } }
+.rf .eye.x { display: none; }
+/* B: the others drift toward whoever is asking; darker water, a redder edge */
+.refls .fig .rf { transition: translate 18s linear; }
+.wrongstep .refls .fig:not(.asking) .rf { translate: var(--drift, 0) 0; }
+.wrongstep .vig { background: radial-gradient(ellipse at 50% 45%, transparent 32%, rgba(42, 5, 9, .92)); }
+.wrongstep .water { background: linear-gradient(rgba(143, 11, 31, .4), rgba(10, 3, 4, .75)); }
+.wrongstep .refls .fig.asking { transition: filter .5s, transform 4.5s cubic-bezier(.4, 0, .2, 1); }
+/* whispers: faint words that come up out of the water, some backwards */
+.wh { position: absolute; inset: 0; z-index: 9; pointer-events: none; overflow: hidden; }
+.wh span { position: absolute; white-space: nowrap; font: italic 600 2.2cqh/1 var(--body); letter-spacing: .2em; text-transform: lowercase; color: rgba(246, 239, 233, .62);
+  text-shadow: 0 0 1cqh rgba(215, 16, 44, .8); opacity: 0; animation: whisper 7s ease-in-out forwards; }
+.wh span.rev { transform: scaleX(-1); }
+.wh span.red { color: rgba(255, 90, 95, .75); }
+@keyframes whisper { 0% { opacity: 0; filter: blur(5px); translate: 0 0; } 30% { opacity: .9; filter: blur(.4px); } 70% { opacity: .5; } 100% { opacity: 0; filter: blur(3px); translate: 0 -7cqh; } }
+/* cracks in the surface, drawn in as the ask goes on */
+.cracks { position: absolute; inset: 0; z-index: 8; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.cracks path { fill: none; stroke: rgba(246, 239, 233, .7); stroke-width: 1.3; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1;
+  filter: drop-shadow(0 0 2px rgba(215, 16, 44, .9)); transition: stroke-dashoffset var(--t, 7s) cubic-bezier(.3, 0, .2, 1); }
+.cracks path.on { stroke-dashoffset: 0; }
+.frame:not(.wrongstep) .cracks { display: none; }
+.frame.shake { animation: shake .45s steps(6); }
+@keyframes shake { 20% { translate: -.5% .3%; } 40% { translate: .6% -.4%; } 60% { translate: -.3% .2%; } 80% { translate: .2% 0; } }
+/* the line types itself out, unevenly */
+.ask .line .cur { display: inline-block; width: .5em; border-bottom: .2cqh solid var(--red2); animation: eye 1s steps(1) infinite; }
+/* ── C: a refused ask comes back. Empty room, black water, the reflection pressed up under the surface, mirrored the wrong way ── */
+.back .bg { filter: brightness(.16) saturate(.4); }
+.back .sky { background: linear-gradient(rgba(10, 3, 4, .85), rgba(42, 5, 9, .4) 50%, rgba(10, 3, 4, .95)); }
+.back .water { background: linear-gradient(rgba(143, 11, 31, .6), #050102 70%); }
+.back .ripple { display: none; }
+.back .party .fig:not(.asking), .back .refls .fig:not(.asking) { opacity: 0; transition: opacity 1.2s; }
+.back .party .fig.asking { filter: brightness(.45) grayscale(.5) drop-shadow(0 0 1.4cqh var(--red)); }
+.back .refls .fig.asking { transform: translateX(-50%) translateY(-5cqh) scale(1.3); filter: brightness(1.15) contrast(1.2); transition: transform 6s cubic-bezier(.4, 0, .2, 1), filter 1s; }
+.back .rf { scale: -1 1; }
+.back .rf .eye.x { display: block; }
+.back .rf .mouth { animation: grin 6s ease-in-out infinite; }
+.back .rf .dup { animation-duration: 5s; }
+.back .vig { background: radial-gradient(ellipse at 50% 50%, transparent 22%, rgba(10, 3, 4, .96)); animation: breathe 3.4s ease-in-out infinite; }
+.back .ask .who { background: var(--bone); color: var(--crim); }
+.back .ask .line { border-left-color: var(--red2); background: rgba(5, 1, 2, .93); animation: jit 4.2s steps(1) infinite; }
+@keyframes jit { 0%, 88% { translate: 0 0; } 89% { translate: .3cqw 0; } 91% { translate: -.2cqw .1cqh; } 93% { translate: 0 0; } }
+.ask .prev { display: none; margin-top: .8cqh; font: 600 1.8cqh/1.2 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--ash); }
+.ask .prev s { color: var(--red2); text-decoration-thickness: .25cqh; }
+.back .ask .prev { display: block; }
+.ask li.no button { color: var(--ash); opacity: .55; cursor: not-allowed; text-decoration: line-through var(--red) .3cqh; }
+.ask li.no small { display: block; font: italic 600 1.8cqh/1.2 var(--body); letter-spacing: .06em; text-transform: none; color: var(--red2); text-decoration: none; }
+/* Reduce flashes: no blinking, no shake, no jitter */
+.calm .rf .eye, .calm .rf .eye + .eye, .calm .rf .dup { animation: none !important; }
+.calm .rf .dup { opacity: .5; transform: translateX(2.8%); }
+.calm.shake, .calm .ask .line { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .wh span { animation: none !important; opacity: .45; } .rf .dup { opacity: .5; transform: translateX(2.8%); } }
+@media (max-width: 720px) { .ask .prev { font-size: 1.5cqh; } .wh span { font-size: 1.8cqh; } }
 </style>
 </head>
 <body>
@@ -87,10 +159,13 @@
     <div class="water"><i class="ripple" style="left:20%"></i><i class="ripple" style="left:46%;animation-delay:-1.5s"></i><i class="ripple" style="left:72%;animation-delay:-3s"></i></div>
     <div class="party" id="party"></div>
     <div class="refls" id="refls"></div>
-    <div class="label">Reflection room<b>Someone is looking up</b></div>
+    <svg class="cracks" id="cracks" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="wh" id="wh" aria-hidden="true"></div>
+    <div class="label" id="label">Reflection room<b>Someone is looking up</b></div>
     <div class="tag">↑↓ choose · Enter answer</div>
     <div class="ask" id="ask">
       <span class="who" id="who"></span>
+      <div class="prev" id="prev"></div>
       <div class="line" id="line"></div>
       <ol id="opts"></ol>
       <div class="res" id="res"></div>
@@ -100,9 +175,12 @@
   <div class="ctrl">
     <span class="lbl">Reflections</span>
     <button type="button" data-mode="still" aria-pressed="true">A · just the art, flipped</button>
-    <button type="button" data-mode="wrongstep" aria-pressed="false">B · out of step (creepier)</button>
+    <button type="button" data-mode="wrongstep" aria-pressed="false">B · out of step (Kat's pick, creepier)</button>
     <span class="lbl" style="margin-left:12px">Demo</span>
     <button type="button" id="next">Next ask ›</button>
+    <button type="button" id="comeback" aria-pressed="false">C · a refused ask comes back</button>
+    <span class="lbl" style="margin-left:12px">Flash</span>
+    <button type="button" id="calm" aria-pressed="false">Reduce flashes</button>
   </div>
 </main>
 <section class="notes">
@@ -110,82 +188,183 @@
     <h2>What it is</h2>
     <p>A Well room where the water under the party shows their reflections, and the reflections are the enemies. Instead of a normal fight, one of them looks up and asks its fighter a question, with two or three answers and a silent option.</p>
     <h2>How it would play</h2>
-    <p>The answer decides the room. An honest answer and the reflection sinks away, leaving a small boost for the floor. A lie and it copies your lie back and the fight starts with it acting first. Silence and it keeps asking while the water rises. The asks would be short and mood-only, written per fighter, so each room feels personal without being a story scene.</p>
-    <p class="art">Art: none needed for A or B (the fighters' own battle poses, flipped and tinted by CSS). The lines here are samples only.</p>
+    <p>The answer decides the room. An honest answer and the reflection sinks away, leaving a small boost for the floor. A lie and it copies your lie back and the fight starts with it acting first. Silence and it keeps asking while the water rises, and <strong>it comes back</strong>: on a deeper floor the same reflection is waiting alone, remembers what you refused, and won't let you stay silent twice (try C).</p>
+    <h2>B, creepier (Nov 23)</h2>
+    <p>The party leans now and then; in A the water copies it exactly, in B the reflection does it almost two seconds late and too far. Its face slips sideways out of line, one eye sits lower than the other, it grins when nobody above is smiling, the others drift toward whoever is asking, words come up out of the water (some backwards), the ask types itself out unevenly and the surface cracks the longer it goes on. Reduce flashes stops the blinking, the shake and the jitter; reduced motion holds everything still.</p>
+    <p class="art">Art: this page uses drawn / CSS stand-ins over the fighters' battle poses. <strong>Kat wants new reflection art for this for sure</strong>; the prompts are being written separately for the art list. The lines here are samples only.</p>
   </div>
   <div>
-    <h2>What Kat decides</h2>
+    <h2>Kat's picks</h2>
     <ul>
-      <li><b class="opt">A</b><strong>Reflections from the fighters' own art</strong>, flipped and tinted by CSS (this page). Buildable now. Outfits from the Wardrobe would show up in the water too.</li>
-      <li><b class="opt">B</b><strong>New reflection art</strong>: one dark-mirror pose sheet per fighter, drawn wrong on purpose (hair floating up, the pose a beat behind). Creepier, but 15 sheets to make.</li>
-      <li><b class="opt">?</b><strong>How often:</strong> one reflection room per block, or a rare room anywhere? Can a refused ask come back later on a deeper floor?</li>
+      <li><b class="opt">B</b><strong>Picked: the creepier one</strong>, and "even creepier": this page's B is the pushed version. A stays for comparison.</li>
+      <li><b class="opt">✓</b><strong>New art, for sure</strong>: dark-mirror sheets drawn wrong on purpose (prompts coming on the art list); the code effects stay on top of them.</li>
+      <li><b class="opt">C</b><strong>A refused ask comes back</strong>, scarier and eerier: yes (Kat's idea). Demo C here.</li>
+      <li><b class="opt">?</b><strong>Still open:</strong> how often (one reflection room per block, or rare and anywhere), and how many floors later a refused one returns.</li>
     </ul>
   </div>
 </section>
 <script>
 (function () {
   var P = '../../assets/femc/battle/art/poses/';
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // eye points are % of each picture (measured by eye on the pose art)
   var FIGHTERS = [
     { id: 'solar', name: 'Solar', img: 'solar.webp', x: 12, h: 92, eyes: [[51, 20.5], [58, 20]],
-      ask: 'You came down again. <i>Who are you looking for tonight?</i>', opts: ['Everyone.', 'You.', '(Look away.)'] },
+      ask: 'You came down again. <i>Who are you looking for tonight?</i>', opts: ['Everyone.', 'You.', '(Look away.)'],
+      back: 'You looked away. <i>I didn’t.</i> I’ve been looking up at you every night since. <i>Who are you looking for?</i>', bopts: ['I’m looking now.', 'Leave me alone.'] },
     { id: 'haechan', name: 'Haechan', img: 'haechan-pose-0.webp', x: 31, h: 74, eyes: [[59.5, 22.5], [65.5, 22]],
-      ask: 'You always stand in front of her. <i>Does she know why?</i>', opts: ['She knows.', 'Not yet.', '(Say nothing.)'] },
+      ask: 'You always stand in front of her. <i>Does she know why?</i>', opts: ['She knows.', 'Not yet.', '(Say nothing.)'],
+      back: 'You said nothing last time. <i>So I kept saying it for you, down here, every night.</i> Do you want to hear how it sounds?', bopts: ['Then say it.', 'Stop.'] },
     { id: 'minji', name: 'Minji', img: 'minji-pose-0.webp', x: 49, h: 68, eyes: [[50.5, 22], [55.5, 22]],
-      ask: 'You smile first so nobody has to ask. <i>Who was tonight’s smile for?</i>', opts: ['Them.', 'Me.', '(Smile anyway.)'] },
+      ask: 'You smile first so nobody has to ask. <i>Who was tonight’s smile for?</i>', opts: ['Them.', 'Me.', '(Smile anyway.)'],
+      back: 'You smiled at me and walked away. <i>I kept the smile.</i> It’s been down here with me. <i>Do you want it back?</i>', bopts: ['Keep it.', 'Give it back.'] },
     { id: 'jungwon', name: 'Jungwon', img: 'jungwon-pose-0.webp', x: 64, h: 90, eyes: [[44, 24.5], [50, 24.5]],
-      ask: 'Two lives, one face. <i>Which one of you is looking at me?</i>', opts: ['Both.', 'The one she knows.', '(Look away.)'] }
+      ask: 'Two lives, one face. <i>Which one of you is looking at me?</i>', opts: ['Both.', 'The one she knows.', '(Look away.)'],
+      back: 'You looked away, so I chose for you. <i>I wear the other one now.</i> Which of us did you come back for?', bopts: ['Both.', 'Neither.'] }
   ];
   var RES = [
     ['The truth', 'The reflection nods and sinks out of sight. The party feels steadier for the rest of the floor.'],
     ['It knows', 'It smiles your smile back at you. The water breaks, and it moves first.'],
-    ['Silence', 'It keeps asking, softer. The water climbs a step. It will ask again.']
+    ['Silence', 'It keeps asking, softer. The water climbs a step. It will ask again. (Try C.)']
   ];
-  var party = document.getElementById('party'), refls = document.getElementById('refls');
+  var RES_BACK = [
+    ['It lets go', 'It sinks, slower this time, still looking up. Something of it stays under the water.'],
+    ['It was waiting', 'It was waiting for that one. The glass gives way. It moves first, twice.']
+  ];
+  var WHISPER = ['look down', 'you blinked first', 'we stay when you go up', 'closer', 'it’s warmer down here', 'we counted your steps', 'don’t look away', 'say it again', 'we know the way you breathe', 'stay'];
+  var WHISPER_BACK = ['you looked away', 'again', 'we remember', 'not twice', 'we kept it', 'it’s still here', 'you came back', 'you said nothing'];
+  var F = document.getElementById('F'), party = document.getElementById('party'), refls = document.getElementById('refls');
+  var cracks = document.getElementById('cracks'), wh = document.getElementById('wh'), label = document.getElementById('label');
   FIGHTERS.forEach(function (f) {
     var a = document.createElement('div'); a.className = 'fig'; a.style.left = f.x + '%'; a.style.height = f.h + '%';
-    a.innerHTML = '<img src="' + P + f.img + '" alt="' + f.name + '">'; party.appendChild(a); f.up = a;
+    a.innerHTML = '<div class="mv"><img src="' + P + f.img + '" alt="' + f.name + '"></div>'; party.appendChild(a); f.up = a;
     var b = document.createElement('div'); b.className = 'fig'; b.style.left = f.x + '%'; b.style.height = (f.h * 58 / 42) + '%';
     var eyes = f.eyes.map(function (e) { return '<i class="eye" style="left:' + e[0] + '%;top:' + e[1] + '%"></i>'; }).join('');
-    b.innerHTML = '<div class="sway"><div class="rf"><img src="' + P + f.img + '" alt="">' + eyes + '</div></div>'; refls.appendChild(b); f.down = b;
+    var mx = (f.eyes[0][0] + f.eyes[1][0]) / 2, my = (f.eyes[0][1] + f.eyes[1][1]) / 2;
+    var extra = '<i class="mouth" style="left:' + mx + '%;top:' + (my + 4.2) + '%"></i><i class="eye x" style="left:' + mx + '%;top:' + (my - 3.6) + '%"></i>';
+    b.innerHTML = '<div class="sway"><div class="rf"><div class="mv"><img src="' + P + f.img + '" alt=""><img class="dup" src="' + P + f.img + '" alt="">' + eyes + extra + '</div></div></div>';
+    refls.appendChild(b); f.down = b;
   });
+  function phone() { return matchMedia('(max-width: 720px)').matches; }
   // phones: the reflection box is shorter, keep the same scale as the party
   function fit() {
-    var ph = matchMedia('(max-width: 720px)').matches;
+    var ph = phone();
     FIGHTERS.forEach(function (f) { f.down.style.height = (f.h * (ph ? 40 / 26 : 58 / 42)) + '%'; var x = (ph ? 4 + f.x * 1.3 : f.x) + '%'; f.up.style.left = x; f.down.style.left = x; });
   }
   fit(); addEventListener('resize', fit);
 
-  var cur = 0, sel = 0, answered = false;
-  var ask = document.getElementById('ask'), who = document.getElementById('who'), line = document.getElementById('line'), opts = document.getElementById('opts'), res = document.getElementById('res');
+  // cracks: jagged branches from the surface under the asker
+  function crackPaths(ox, oy, n, seed) {
+    var r = seed, h = '';
+    function rnd() { r = (r * 9301 + 49297) % 233280; return r / 233280; }
+    for (var i = 0; i < n; i++) {
+      var ang = (i / n) * Math.PI * 1.2 - Math.PI * .1 + (rnd() - .5) * .5, x = ox, y = oy, d = 'M' + x.toFixed(1) + ' ' + y.toFixed(1);
+      var segs = 4 + Math.floor(rnd() * 4);
+      for (var k = 0; k < segs; k++) { ang += (rnd() - .5) * .9; var len = 1.5 + rnd() * 4; x += Math.cos(ang) * len; y += Math.sin(ang) * len * 1.6; d += ' L' + x.toFixed(1) + ' ' + y.toFixed(1); }
+      h += '<path pathLength="1" d="' + d + '" style="--t:' + (5 + rnd() * 6).toFixed(1) + 's"/>';
+    }
+    return h;
+  }
+  function crack(f, n) {
+    var ox = parseFloat(f.up.style.left), oy = phone() ? 40 : 58;
+    cracks.innerHTML = crackPaths(ox, oy, n, Math.round(ox * 97));
+    void cracks.getBoundingClientRect();
+  }
+  function grow(count) { [].forEach.call(cracks.querySelectorAll('path'), function (p, i) { if (i < count) p.classList.add('on'); }); }
+
+  // whispers
+  var whT = null;
+  function whisperOnce() {
+    var back = F.classList.contains('back'), pool = back ? WHISPER_BACK.concat([FIGHTERS[cur].name.toLowerCase()]) : WHISPER;
+    var s = document.createElement('span'); s.textContent = pool[Math.floor(Math.random() * pool.length)];
+    if (Math.random() < .3) s.className = 'rev'; if (back && Math.random() < .5) s.className += ' red';
+    var top = phone() ? 42 + Math.random() * 22 : 61 + Math.random() * 32;
+    s.style.left = (3 + Math.random() * (phone() ? 70 : 52)) + '%'; s.style.top = top + '%';
+    wh.appendChild(s); setTimeout(function () { s.remove(); }, 7200);
+  }
+  function whispers() {
+    clearInterval(whT); wh.innerHTML = '';
+    if (!F.classList.contains('wrongstep')) return;
+    if (still) { for (var i = 0; i < 3; i++) whisperOnce(); return; }
+    whisperOnce(); whT = setInterval(whisperOnce, F.classList.contains('back') ? 1300 : 2600);
+  }
+
+  // the line types itself out, unevenly (B and C only)
+  var typeT = null, typing = false;
+  function type(html) {
+    clearTimeout(typeT); typing = false;
+    if (!F.classList.contains('wrongstep') || still) { line.innerHTML = html; return; }
+    var i = 0; typing = true;
+    (function step() {
+      if (html[i] === '<') i = html.indexOf('>', i) + 1; else i++;
+      line.innerHTML = html.slice(0, i) + (i < html.length ? '<span class="cur"></span>' : '');
+      if (i >= html.length) { typing = false; return; }
+      var ch = html[i - 1], wait = 30 + Math.random() * 70;
+      if (ch === '.' || ch === '?' || ch === ',') wait += 520 + Math.random() * 500;
+      if (Math.random() < .04) wait += 700; // it stops, as if listening
+      typeT = setTimeout(step, wait);
+    })();
+  }
+
+  var cur = 0, sel = 0, answered = false, back = false, refused = {};
+  var ask = document.getElementById('ask'), who = document.getElementById('who'), line = document.getElementById('line'), opts = document.getElementById('opts'), res = document.getElementById('res'), prev = document.getElementById('prev');
+  var cb = document.getElementById('comeback');
+  function nOpts() { return back ? 2 : 3; }
   function paintSel() { [].forEach.call(opts.querySelectorAll('.pick'), function (p, i) { p.classList.toggle('on', i === sel); }); }
-  function show(i) {
-    cur = i; sel = 0; answered = false; var f = FIGHTERS[i];
-    FIGHTERS.forEach(function (g, k) { g.up.classList.toggle('asking', k === i); g.down.classList.toggle('asking', k === i); });
+  function show(i, returning) {
+    cur = i; sel = 0; answered = false; back = !!returning; var f = FIGHTERS[i];
+    F.classList.toggle('back', back); cb.setAttribute('aria-pressed', back);
+    if (back) setMode('wrongstep');
+    FIGHTERS.forEach(function (g, k) {
+      g.up.classList.toggle('asking', k === i); g.down.classList.toggle('asking', k === i);
+      g.down.style.setProperty('--drift', (k === i ? 0 : (k < i ? 2.6 : -2.6)) + 'cqw');
+    });
     refls.classList.remove('done'); ask.classList.remove('answered', 'in'); void ask.offsetWidth; ask.classList.add('in');
-    who.textContent = f.name + '’s reflection';
-    line.innerHTML = f.ask;
-    opts.innerHTML = f.opts.map(function (o, k) { return '<li style="--i:' + k + '"><button type="button" data-k="' + k + '"><span class="pick"><b>' + o + '</b></span></button></li>'; }).join('');
+    who.textContent = f.name + '’s reflection' + (back ? ', again' : '');
+    prev.innerHTML = back ? 'Last time you chose <s>' + f.opts[2] + '</s>' : '';
+    label.innerHTML = back ? 'A deeper floor<b>It remembers you</b>' : 'Reflection room<b>Someone is looking up</b>';
+    var list = back ? f.bopts.concat([f.opts[2]]) : f.opts;
+    opts.innerHTML = list.map(function (o, k) {
+      if (back && k === 2) return '<li class="no" style="--i:2"><button type="button" disabled><span class="pick"><b>' + o + '</b></span></button><small>You can’t look away twice.</small></li>';
+      return '<li style="--i:' + k + '"><button type="button" data-k="' + k + '"><span class="pick"><b>' + o + '</b></span></button></li>';
+    }).join('');
     paintSel();
+    type(back ? f.back : f.ask);
+    crack(f, back ? 11 : 6);
+    if (F.classList.contains('wrongstep')) setTimeout(function () { grow(back ? 11 : 3); }, back ? 200 : 2400);
+    whispers();
   }
   function answer(k) {
-    if (answered) return; answered = true; sel = k; paintSel();
-    res.innerHTML = '<b>' + RES[k][0] + '</b><br>' + RES[k][1];
-    ask.classList.add('answered'); if (k === 0) refls.classList.add('done');
+    if (answered || k >= nOpts()) return; answered = true; sel = k; paintSel();
+    if (typing) { clearTimeout(typeT); typing = false; line.innerHTML = back ? FIGHTERS[cur].back : FIGHTERS[cur].ask; }
+    var r = back ? RES_BACK[k] : RES[k];
+    res.innerHTML = '<b>' + r[0] + '</b><br>' + r[1];
+    ask.classList.add('answered');
+    if (k === 0) refls.classList.add('done');
+    if (!back && k === 2) refused[cur] = true;
+    if (k === 1 && F.classList.contains('wrongstep')) { grow(99); if (!still) { F.classList.remove('shake'); void F.offsetWidth; F.classList.add('shake'); } }
   }
-  opts.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) answer(+b.dataset.k); });
-  opts.addEventListener('pointerover', function (e) { var b = e.target.closest('button'); if (b && !answered) { sel = +b.dataset.k; paintSel(); } });
+  opts.addEventListener('click', function (e) { var b = e.target.closest('button[data-k]'); if (b) answer(+b.dataset.k); });
+  opts.addEventListener('pointerover', function (e) { var b = e.target.closest('button[data-k]'); if (b && !answered) { sel = +b.dataset.k; paintSel(); } });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (answered) return; sel = (sel + (e.key === 'ArrowDown' ? 1 : 2)) % 3; paintSel(); e.preventDefault(); }
-    else if (e.key === 'Enter') { if (answered) show((cur + 1) % FIGHTERS.length); else answer(sel); }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (answered) return; var n = nOpts(); sel = (sel + (e.key === 'ArrowDown' ? 1 : n - 1)) % n; paintSel(); e.preventDefault(); }
+    else if (e.key === 'Enter' && !(e.target.closest && e.target.closest('.ctrl'))) { if (answered) show((cur + 1) % FIGHTERS.length); else answer(sel); }
   });
   document.getElementById('next').addEventListener('click', function () { show((cur + 1) % FIGHTERS.length); });
-  [].forEach.call(document.querySelectorAll('[data-mode]'), function (b) {
-    b.addEventListener('click', function () {
-      document.getElementById('F').classList.toggle('wrongstep', b.dataset.mode === 'wrongstep');
-      [].forEach.call(document.querySelectorAll('[data-mode]'), function (c) { c.setAttribute('aria-pressed', c === b); });
-    });
+  // C: the one you refused (or, if none yet, whoever is asking now) comes back
+  cb.addEventListener('click', function () {
+    var ids = Object.keys(refused), i = ids.length ? +ids[ids.length - 1] : cur;
+    show(i, true);
   });
+  function setMode(m) {
+    F.classList.toggle('wrongstep', m === 'wrongstep');
+    [].forEach.call(document.querySelectorAll('[data-mode]'), function (c) { c.setAttribute('aria-pressed', c.dataset.mode === m); });
+  }
+  [].forEach.call(document.querySelectorAll('[data-mode]'), function (b) {
+    b.addEventListener('click', function () { setMode(b.dataset.mode); show(cur, false); });
+  });
+  var calm = document.getElementById('calm');
+  calm.addEventListener('click', function () { var on = !F.classList.contains('calm'); F.classList.toggle('calm', on); calm.setAttribute('aria-pressed', on); });
   show(0);
 })();
 </script>

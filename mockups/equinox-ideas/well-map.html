@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Descent Map</title>
 <!-- DESIGN MOCKUP ONLY (Nov 23 2026). Idea 4: the Well as a vertical shaft for the hub / teleport screen. A lantern on a rope goes
-     down to the chosen gate. Only blocks already reached are named (like the in-game depth gauge); deeper ones are "· · ·".
+     down to the chosen gate. Only blocks already reached are shown; below the deepest one is pure darkness (Kat's pick, Nov 23):
+     no names, no bands, no shapes, only the faintest grain. The "Reached so far" toggle sets how deep you've been.
      Names and floor ranges are the three the game already shows (assets/femc/equinox/battle/well.js). -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
@@ -31,12 +32,6 @@
 .blk.sel .nm-wrap::before { content: ""; position: absolute; inset: -.3em -.6em -.25em -.4em; z-index: -1; background: var(--bone);
   clip-path: polygon(1.5% 6%, 22% 0, 47% 5%, 74% 0, 100% 3%, 98.5% 94%, 77% 100%, 52% 95%, 26% 100%, 0 97%); }
 .nm-wrap { position: relative; }
-.blk.unk { cursor: default; background: repeating-linear-gradient(-12deg, rgba(74, 10, 18, .55) 0 1cqh, rgba(18, 4, 6, .6) 1cqh 2.4cqh); }
-.blk.unk .nm { color: var(--red); font-size: 5cqh; letter-spacing: .5em; text-shadow: 0 0 1.2cqh rgba(215, 16, 44, .6); }
-.blk.unk::after { background: linear-gradient(90deg, transparent, rgba(10, 3, 4, .5)); }
-.blk.unk { border-top-color: rgba(215, 16, 44, .6); }
-.blk.unk .gate { border-color: var(--clot); }
-.blk.unk:nth-last-child(-n+3) { opacity: .7; } .blk.unk:last-child { opacity: .45; }
 /* the rope and the lantern */
 .rope { position: absolute; left: calc(6cqw + 50cqw + 2.4cqw); top: 0; width: .3cqw; margin-left: -.15cqw; z-index: 4; background: linear-gradient(var(--bone), #8a6a5a); height: var(--y, 20cqh);
   transition: height 1.2s var(--swing); }
@@ -75,6 +70,13 @@
   .panel h2 { font-size: 5cqh; } .panel .meta { display: none; } .panel .enter { margin-top: 1.4cqh; font-size: 3cqh; } .panel .note { display: none; }
   .blk .nm { font-size: 2.8cqh; } .blk .fl { font-size: 1.8cqh; } .keys { display: none; } .ruler { display: none; }
 }
+
+/* Nov 23 (Kat): below the deepest block reached, only darkness. It sits over the ruler and the bubbles too. */
+.blk.void { flex: 1; border: 0; cursor: default; background: none; }
+.blk.void::after { display: none; }
+.dark { position: absolute; left: 0; width: 100%; z-index: 4; pointer-events: none; background: #000;
+  -webkit-mask: linear-gradient(transparent, #000 4cqh); mask: linear-gradient(transparent, #000 4cqh); transition: top .8s var(--swing), height .8s var(--swing); }
+.dark::after { content: ""; position: absolute; inset: 0; background: var(--grain); opacity: .035; }
 </style>
 </head>
 <body>
@@ -92,6 +94,7 @@
       <div class="blocks" id="blocks"></div>
     </div>
     <div class="glow" id="glow"></div>
+    <div class="dark" id="dark"></div>
     <div class="rope" id="rope"></div>
     <div class="lantern" id="lantern"></div>
     <div class="panel">
@@ -106,11 +109,9 @@
   </div>
   <div class="ctrl">
     <span class="lbl">Reached so far</span>
+    <button type="button" data-r="1" aria-pressed="false">The Mouth</button>
     <button type="button" data-r="2" aria-pressed="false">The Doorstep</button>
     <button type="button" data-r="3" aria-pressed="true">The First Hill</button>
-    <span class="lbl" style="margin-left:12px">Below the deepest block</span>
-    <button type="button" data-u="show" aria-pressed="true">A · show · · ·</button>
-    <button type="button" data-u="hide" aria-pressed="false">B · just darkness</button>
   </div>
 </main>
 <section class="notes">
@@ -118,15 +119,15 @@
     <h2>What it is</h2>
     <p>A new look for the Well's hub and teleport screen. Tartarus was a list; the Well becomes a cross-section of a shaft, the surface glowing at the top, each block a band of its own backdrop, and a lantern on a rope that drops to the gate you choose and swings when it stops.</p>
     <h2>How it would play</h2>
-    <p>Up and down move the lantern between gates you've reached; Enter goes down. Blocks you haven't reached have no name and no picture, the same rule as the depth gauge in fights, so the map grows deeper as the year goes on. The rope could fray a little after a hard night, just for mood.</p>
+    <p>Up and down move the lantern between gates you've reached; Enter goes down. Below the deepest block you've reached there is nothing at all: no name, no band, no outline, just darkness, so you never know how far down it goes. The map grows deeper as the year goes on (try the "Reached so far" buttons). The rope could fray a little after a hard night, just for mood.</p>
     <p class="art">Art: none needed (the block backdrops already in the game; the lantern and shaft are drawn).</p>
   </div>
   <div>
-    <h2>What Kat decides</h2>
+    <h2>Kat's picks</h2>
     <ul>
-      <li><b class="opt">A</b><strong>Show the blocks you haven't reached</strong> as nameless "· · ·" bands, so you can feel how far down it goes.</li>
-      <li><b class="opt">B</b><strong>Just darkness</strong> below the deepest block you've reached: you never know how deep it is.</li>
-      <li><b class="opt">?</b><strong>Where it lives:</strong> the hub screen every night, or only the Teleport button (the hub keeps today's list)?</li>
+      <li><b class="opt">✓</b><strong>Loved the descent map.</strong></li>
+      <li><b class="opt">B</b><strong>Picked: just darkness</strong> for the blocks you haven't reached (this page now). The old "· · ·" bands are gone.</li>
+      <li><b class="opt">?</b><strong>Still open:</strong> where it lives: the hub screen every night, or only the Teleport button (the hub keeps today's list)?</li>
     </ul>
   </div>
 </section>
@@ -138,16 +139,17 @@
     { name: 'The Doorstep', fl: 'B6F–B25F', img: 'eq-well-2.webp', best: 'B25F', note: 'Something keeps knocking.' },
     { name: 'The First Hill', fl: 'B26F–B60F', img: 'eq-well-3.webp', best: 'B41F', note: 'Deepest gate reached.' }
   ];
-  var TOTAL = 8, reached = 3, sel = 2, showUnknown = true;
+  var TOTAL = 8, reached = 3, sel = 2;
   var blocks = document.getElementById('blocks'), F = document.getElementById('F');
   function paint() {
     var h = '';
     for (var i = 0; i < TOTAL; i++) {
       if (i < reached) { var b = KNOWN[i]; h += '<div class="blk' + (i === sel ? ' sel' : '') + '" data-i="' + i + '"><i class="bg" style="background-image:url(' + BG + b.img + ')"></i><i class="gate"></i><span class="nm-wrap"><span class="nm">' + b.name + '</span></span><span class="fl">' + b.fl + '</span></div>'; }
-      else if (showUnknown) h += '<div class="blk unk"><i class="gate"></i><span class="nm">· · ·</span></div>';
     }
-    if (!showUnknown) h += '<div class="blk unk" style="flex:' + (TOTAL - reached) + ';background:linear-gradient(rgba(42,5,9,.4),#000);border:0"></div>';
+    h += '<div class="blk void" style="flex:' + (TOTAL - reached) + '"></div>';
     blocks.innerHTML = h;
+    var v = blocks.lastChild, dk = document.getElementById('dark');
+    dk.style.top = (blocks.offsetTop + blocks.parentNode.offsetTop + v.offsetTop) + 'px'; dk.style.height = v.offsetHeight + 'px';
     var k = KNOWN[sel];
     var p = document.getElementById('pname'); p.textContent = k.name; p.classList.remove('go'); void p.offsetWidth; p.classList.add('go');
     document.getElementById('pfl').textContent = k.fl; document.getElementById('pbest').textContent = k.best; document.getElementById('pnote').textContent = k.note;
@@ -170,7 +172,6 @@
     });
   }
   group('data-r', function (v) { reached = +v; sel = Math.min(sel, reached - 1); });
-  group('data-u', function (v) { showUnknown = v === 'show'; });
   var bh = ''; for (var i = 0; i < 9; i++) bh += '<i class="bub" style="left:' + (8 + i * 5.5) + 'cqw;animation-delay:' + (-i * 1.1) + 's"></i>';
   F.insertAdjacentHTML('beforeend', bh);
   paint(); addEventListener('resize', paint);

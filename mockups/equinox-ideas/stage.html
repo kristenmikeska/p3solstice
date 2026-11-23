@@ -6,7 +6,9 @@
 <title>The Stage</title>
 <!-- DESIGN MOCKUP ONLY (Nov 23 2026). Idea 2: LE SSERAFIM performances on the booth rhythm game (assets/femc/game/minigames/sing.js),
      dressed as an Equinox stage: a red stage, a crowd, an LED wall of the girls' existing portraits, four lanes on the right.
-     A demo autoplays on a free clock; D F J K (or the arrows) flash the targets. No sound. -->
+     A demo autoplays on a free clock; D F J K (or the arrows) flash the targets. No sound.
+     Nov 23 (Kat: "I would want Solar in it for sure"): Solar stands on the stage in her existing Equinox figure (equinox/art/solar/cheer.webp)
+     and has her own screen on the wall (portraits/solar-equinox), as stand-ins until any stage art exists. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
@@ -79,6 +81,23 @@
   .hp { left: 4cqw; width: 92cqw; }
 }
 @media (prefers-reduced-motion: reduce) { .note { transition: none; } }
+/* Nov 23: Solar on the stage (existing Equinox figure as a stand-in) */
+.wall { grid-template-columns: repeat(6, 1fr); }
+.solar { position: absolute; z-index: 4; left: 30cqw; bottom: 14cqh; height: 66cqh; width: auto; max-width: none; transform-origin: 50% 100%;
+  filter: drop-shadow(0 0 2cqh rgba(215, 16, 44, .55)) drop-shadow(0 2cqh 3cqh rgba(0, 0, 0, .8)); transition: left .6s var(--swing), bottom .6s var(--swing), height .6s var(--swing), filter .4s; }
+.frame.beat .solar { animation: solarbop .25s ease-out; }
+@keyframes solarbop { 40% { transform: translateY(-.8cqh) rotate(-.6deg); } }
+.solar.sing { filter: drop-shadow(0 0 3cqh rgba(255, 90, 95, .9)) drop-shadow(0 2cqh 3cqh rgba(0, 0, 0, .8)) brightness(1.08); }
+.spot { position: absolute; z-index: 3; left: 26cqw; bottom: 8cqh; width: 26cqw; height: 10cqh; border-radius: 50%; background: radial-gradient(rgba(255, 90, 95, .45), transparent 70%); transition: opacity .4s; }
+/* B: she's in the crowd, front row, seen from the stage, dimmer */
+.crowdmode .solar { left: 38cqw; bottom: -26cqh; height: 58cqh; z-index: 6; filter: brightness(.55) drop-shadow(0 0 1.4cqh rgba(215, 16, 44, .6)); }
+.crowdmode .spot { opacity: 0; }
+@media (max-width: 720px) {
+  .wall { grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; }
+  .solar { left: 4cqw; bottom: auto; top: 30cqh; height: 44cqh; z-index: 5; } .spot { display: none; }
+  .crowdmode .solar { left: 4cqw; top: auto; bottom: -14cqh; height: 34cqh; }
+}
+
 </style>
 </head>
 <body>
@@ -86,7 +105,7 @@
   <a class="back" href="./">‹ All ideas</a>
   <span class="kick">Equinox · idea 2 · LE SSERAFIM</span>
   <h1>The <span>stage</span></h1>
-  <p>The booth rhythm game, moved onto a stage: four lanes, a red stage, a crowd with lightsticks and the girls on the screen behind.</p>
+  <p>The booth rhythm game, moved onto a stage: four lanes, a red stage, a crowd with lightsticks, the girls on the screen behind, and Solar up there with them.</p>
 </header>
 <main class="wrap">
   <div class="frame" id="F">
@@ -94,6 +113,8 @@
     <div class="floor"></div>
     <div class="hp"><i id="hp"></i></div>
     <div class="wall" id="wall"></div>
+    <i class="spot"></i>
+    <img class="solar" id="solar" src="../../assets/femc/equinox/art/solar/cheer.webp" alt="Solar">
     <div class="song"><small>Now performing · Hard</small><b id="songName">Song to be charted</b></div>
     <div class="mic">At the mic<br><b id="micName"></b></div>
     <div class="strum" id="strum"></div>
@@ -111,17 +132,20 @@
 <section class="notes">
   <div>
     <h2>What it is</h2>
-    <p>LE SSERAFIM's performances played on the same rhythm game as the Runners booth (same keys, same judging, Kat's own charts), but set on a stage instead of a studio. The screen behind lights up whoever is singing the line, the crowd bops on the beat and waves its lightsticks harder as the combo grows.</p>
+    <p>LE SSERAFIM's performances played on the same rhythm game as the Runners booth (same keys, same judging, Kat's own charts), but set on a stage instead of a studio. Solar stands on the stage with them and has her own screen on the wall; the screen lights up whoever is singing the line, the crowd bops on the beat and waves its lightsticks harder as the combo grows.</p>
     <h2>How it would play</h2>
     <p>Each performance is one song, charted by Kat on Hard (Normal and Easy thinned from it, as with the booth). A good run could raise the girls' links a little or unlock a backstage scene; a miss streak just dims the lights, never a game over in the story.</p>
-    <p class="art">Art: none needed for this look (portraits, drawn stage). Optional later: a stage backdrop and the girls' dance poses.</p>
+    <p class="art">Art: none needed for this look. Solar is her existing Equinox figure and face as stand-ins; optional later: a stage backdrop, Solar's stage poses and the girls' dance poses.</p>
   </div>
   <div>
-    <h2>What Kat decides</h2>
+    <h2>Kat's picks</h2>
     <ul>
-      <li><b class="opt">A</b><strong>Solar on stage</strong>: she sings with them and the lanes are her part (this page).</li>
-      <li><b class="opt">B</b><strong>Solar in the crowd</strong>: the lanes are the fan chant and lightstick waves, and the girls perform. Different from the booth, and no new Solar poses needed.</li>
-      <li><b class="opt">?</b><strong>Which songs, and when:</strong> one song at the school festival only; or one per girl, tied to her link; or a practice room in town where any charted song can be replayed. Kat charts each song herself, so fewer songs = less charting.</li>
+      <li><b class="opt">A</b><strong>Picked: Solar on stage</strong>, "for sure" (this page). B (Solar in the crowd) is kept only for comparison.</li>
+      <li><b class="opt">?</b><strong>Where it fits in the year</strong> (Kat isn't sure yet and hasn't played through, so this can wait). Some options:
+        <br>· <strong>A festival night</strong>: one performance as the big moment of a school or town festival.
+        <br>· <strong>A hangout or link rank</strong> with the girls: a practice room or a rank where they pull her up on stage.
+        <br>· <strong>A dream</strong>: a strange red stage she finds herself on one night, half memory, half Equinox.</li>
+      <li><b class="opt">?</b><strong>Which songs:</strong> Kat charts each song herself, so fewer songs = less charting.</li>
     </ul>
   </div>
 </section>
@@ -130,7 +154,8 @@
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var P = '../../assets/femc/portraits/';
   var GIRLS = [['chaewon', 'Chaewon', 'chaewon/happy.webp'], ['sakura', 'Sakura', 'sakura/happy.webp'], ['yunjin', 'Yunjin', 'yunjin-equinox/happy.webp'],
-    ['kazuha', 'Kazuha', 'kazuha/happy.webp'], ['eunchae', 'Eunchae', 'eunchae/happy.webp']];
+    ['kazuha', 'Kazuha', 'kazuha/happy.webp'], ['eunchae', 'Eunchae', 'eunchae/happy.webp'], ['solar', 'Solar', 'solar-equinox/happy.webp']];
+  var solarEl = document.getElementById('solar');
   var wall = document.getElementById('wall');
   wall.innerHTML = GIRLS.map(function (g) { return '<figure data-g="' + g[0] + '"><img src="' + P + g[2] + '" alt="' + g[1] + '"><figcaption>' + g[1] + '</figcaption></figure>'; }).join('');
   var crowd = document.getElementById('crowd'), h = '';
@@ -144,7 +169,7 @@
   [].forEach.call(tgts, function (t, k) { t.dataset.r = ROT[k]; });
   var F = document.getElementById('F'), rate = document.getElementById('rate'), combo = document.getElementById('combo'), hp = document.getElementById('hp');
   var mode = 'stage';
-  function mic() { document.getElementById('micName').textContent = mode === 'stage' ? 'Solar + the singer on screen' : 'The fan chant (you)'; }
+  function mic() { document.getElementById('micName').textContent = mode === 'stage' ? ((singer | 0) === GIRLS.length - 1 ? 'Solar' : 'Solar + ' + GIRLS[singer | 0][1]) : 'The fan chant (you)'; }
   mic();
   // a free clock: 128 bpm, a note every half beat or beat from a fixed pattern
   var BEAT = 60 / 128, TRAVEL = 1.6, PAT = [0, 2, 1, 3, 0, 0, 2, 3, 1, 1, 3, 2, 0, 3, 1, 2], notes = [], n = 0, t0 = performance.now() / 1000, last = -1, cmb = 0, singer = 0;
@@ -157,7 +182,7 @@
     cmb = word === 'Miss' ? 0 : cmb + 1; combo.textContent = cmb > 2 ? cmb + ' combo' : '';
     hp.style.width = Math.max(20, Math.min(96, parseFloat(hp.style.width || 72) + (word === 'Miss' ? -8 : 1.5))) + '%';
   }
-  function sing(i) { [].forEach.call(wall.children, function (f, k) { f.classList.toggle('on', k === i); }); }
+  function sing(i) { [].forEach.call(wall.children, function (f, k) { f.classList.toggle('on', k === i); }); solarEl.classList.toggle('sing', mode === 'stage' && i === GIRLS.length - 1); mic(); }
   sing(0);
   function frame() {
     var t = performance.now() / 1000 - t0, H = strum.clientHeight, tgtY = tgts[0].offsetTop;
@@ -185,7 +210,7 @@
   document.addEventListener('keydown', function (e) { if (e.key in KEYS) { flash(KEYS[e.key]); e.preventDefault(); } });
   [].forEach.call(document.querySelectorAll('[data-mode]'), function (b) {
     b.addEventListener('click', function () {
-      mode = b.dataset.mode; mic();
+      mode = b.dataset.mode; mic(); F.classList.toggle('crowdmode', mode === 'crowd');
       [].forEach.call(document.querySelectorAll('[data-mode]'), function (c) { c.setAttribute('aria-pressed', c === b); });
       document.querySelector('.song small').textContent = mode === 'stage' ? 'Now performing · Hard' : 'Fan chant · Hard';
     });

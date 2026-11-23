@@ -30,6 +30,44 @@
   var GAME = '../p3equinox/femc-equinox-game.html', SAVE_KEY = 'kg-femc-equinox';
   function hasSave() { try { var s = JSON.parse(lsGet(SAVE_KEY) || 'null'); return !!(s && s.started); } catch (e) { return false; } }
 
+  /* ── Sound (Nov 23 2026, Kat: the title had none). Menu sounds are Solstice's (entrance-sounds.js, as femc-mode.js plays them);
+     the title song loops at the game's music volume. Both follow the shared settings ('kg-femc-revamp-settings': music 0-100,
+     sfx on / off) and the Sound badge's 'kg-femc-sound' = 'off'. Browsers block audio until the first click or key, so the song
+     starts then. Leaving the page fades it out first. TITLE_SONG is any file in assets/femc/music/ (no .mp3). */
+  var TITLE_SONG = 'dream-of-butterfly';
+  function prefs() { try { return JSON.parse(lsGet('kg-femc-revamp-settings') || '{}') || {}; } catch (e) { return {}; } }
+  function soundOff() { return lsGet('kg-femc-sound') === 'off'; }
+  var sfxReady = null;
+  function sfx(name) {
+    if (soundOff() || prefs().sfx === false) return;
+    if (!sfxReady) sfxReady = new Promise(function (res) {
+      if (window.EntranceSounds) return res();
+      var sc = document.createElement('script'); sc.src = 'entrance-sounds.js?v=22'; sc.onload = sc.onerror = function () { res(); }; document.head.appendChild(sc);
+    });
+    sfxReady.then(function () { try { window.EntranceSounds && window.EntranceSounds.home(name, { force: true }); } catch (e) {} });
+  }
+  var song = null;
+  function musicVol() { var m = prefs().music; m = m == null ? 60 : +m; return Math.max(0, Math.min(100, m)) / 100 * 0.5; }
+  function startSong() {
+    if (soundOff() || !musicVol()) return;
+    if (!song) { song = new Audio('assets/femc/music/' + TITLE_SONG + '.mp3'); song.loop = true; song.volume = 0; }
+    if (!song.paused) return;
+    song.play().then(function () { fadeSong(musicVol(), 1600); }).catch(function () {});
+  }
+  function fadeSong(to, ms, done) {
+    if (!song) { if (done) done(); return; }
+    clearInterval(song._f); var step = (to - song.volume) / Math.max(1, ms / 50);
+    song._f = setInterval(function () {
+      var v = song.volume + step;
+      if ((step >= 0 && v >= to) || (step < 0 && v <= to)) { song.volume = Math.max(0, Math.min(1, to)); clearInterval(song._f); if (done) done(); }
+      else song.volume = Math.max(0, Math.min(1, v));
+    }, 50);
+  }
+  function leave(url) { if (song && !song.paused) fadeSong(0, 450, function () { location.href = url; }); else setTimeout(function () { location.href = url; }, 120); }
+  startSong();
+  ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { document.addEventListener(ev, startSong, { passive: true }); });
+  document.addEventListener('visibilitychange', function () { if (song) { if (document.hidden) song.pause(); else startSong(); } });
+
   /* ── The clock face, logos and drifting specks (drawn in code: no art files) ── */
   [].forEach.call(T.querySelectorAll('[data-logo]'), function (l) {
     l.innerHTML = '<span class="kick">Persona 3</span><span class="eq">' + 'EQUINOX'.split('').map(function (c, k) { return '<span style="--k:' + k + '">' + c + '</span>'; }).join('') + '</span><span class="tag">Day equals night</span>';
@@ -84,16 +122,18 @@
     [].forEach.call(menu.children, function (li) { li.classList.toggle('sel', !!btn && li.contains(btn)); });
     var li = btn && btn.closest('li'); if (li) plate.style.setProperty('--s', li.dataset.i);
   }
-  menu.addEventListener('focusin', function (e) { var b = e.target.closest('.it'); if (b) { select(b); dusk(true); } });
+  var lastSel = null;
+  menu.addEventListener('focusin', function (e) { var b = e.target.closest('.it'); if (b) { if (lastSel && lastSel !== b) sfx('femc-hover'); lastSel = b; select(b); dusk(true); } });
   menu.addEventListener('pointermove', function (e) { var b = e.target.closest('.it'); if (b && !b.disabled && document.activeElement !== b) b.focus({ preventScroll: true }); });
   menu.addEventListener('click', function (e) {
     var b = e.target.closest('[data-go]'); if (!b || b.disabled) return;
     var li = b.closest('li'); retrigger(li, 'pick'); dusk(true);
     var go = b.dataset.go;
+    sfx(go === 'back' ? 'femc-back' : go === 'continue' ? 'femc-on' : 'femc-click');
     if (go === 'new') openNew();
     else if (go === 'import') openImport();
-    else if (go === 'continue') location.href = GAME + '?go=continue';
-    else if (go === 'back') location.href = 'femc-game.html';
+    else if (go === 'continue') leave(GAME + '?go=continue');
+    else if (go === 'back') leave('femc-game.html');
   });
 
   /* ── Panels ── */
@@ -103,17 +143,18 @@
     card.innerHTML = html; panel.hidden = false; dusk(true);
     var f = card.querySelector(focusSel || 'button:not(:disabled)'); if (f) f.focus({ preventScroll: true });
   }
-  function closePanel() { panel.hidden = true; paintMenu(returnTo); }
+  function closePanel() { sfx('femc-back'); panel.hidden = true; lastSel = null; paintMenu(returnTo); }
   panel.addEventListener('click', function (e) {
     if (e.target === panel) return closePanel();
     var b = e.target.closest('button'); if (!b || b.disabled) return;
     var a = b.dataset.act;
+    if (a !== 'close') sfx(a === 'begin' ? 'femc-on' : 'femc-click');
     if (a === 'close') closePanel();
     else if (a === 'fresh') { lsSet(START_KEY, JSON.stringify({ v: 1, at: Date.now(), fresh: true })); openSummary(start()); }
     else if (a === 'slot') previewSlot(b.dataset.key);
     else if (a === 'import-list') openImport();
     else if (a === 'import-go') doImport(b.dataset.key);
-    else if (a === 'begin') location.href = GAME + '?go=new';
+    else if (a === 'begin') leave(GAME + '?go=new');
   });
 
   var WORLD = { runners: 'Runners', strangers: 'strangers', hoax: 'HOAX', stay: 'Stay', true: 'True' };
@@ -191,7 +232,7 @@
     var list = focusables(); if (!list.length) return;
     var i = list.indexOf(document.activeElement), d = k === 'ArrowDown' || k === 'ArrowRight' ? 1 : -1;
     var n = list[(i < 0 ? 0 : i + d + list.length) % list.length];
-    e.preventDefault(); n.focus({ preventScroll: true });
+    e.preventDefault(); if (!panel.hidden && n !== document.activeElement) sfx('femc-hover'); n.focus({ preventScroll: true });
   });
 
   hint.textContent = start() ? 'Your Equinox save is set: Continue shows it' : '';
