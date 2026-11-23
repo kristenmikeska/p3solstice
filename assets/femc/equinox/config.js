@@ -54,7 +54,8 @@ window.FEMC_GAME_CONFIG = {
     jay: 'jay-equinox', sunghoon: 'sunghoon-equinox', niki: 'niki-equinox' },
   /* art (art batch 3): Equinox's own picture for a Solstice one, keyed by the path under assets/femc/. Read by battle/data.js
      (the Personas' art: the menu's Personas tab and Forms, the battle frame's cards) and scene.js { summon } lines. */
-  art: { 'battle/art/personas/haenim.webp': 'equinox/art/personas/haenim.webp?v=1', 'battle/art/personas/dalnim.webp': 'equinox/art/personas/dalnim.webp?v=1' },
+  art: { 'battle/art/personas/haenim.webp': 'equinox/art/personas/haenim.webp?v=1', 'battle/art/personas/dalnim.webp': 'equinox/art/personas/dalnim.webp?v=1',
+    'battle/art/personas/haenim-unveiled.webp': 'equinox/art/personas/haenim-equinox.webp?v=1' }, // art batch 18 (Nov 23): Haenim's Equinox form
   /* bgs (art batch 5, Nov 16): Equinox's own picture for a shared background slug (core.js gameBg, read by background()):
      every scene, place rule or { bg } line naming the Solstice slug shows Kat's Equinox one instead. */
   bgs: { 'velvetroom-1': 'eqx-velvetroom', 'darkhour-gekkoukan-gate': 'eqx-darkhour-gekkoukan-gate',

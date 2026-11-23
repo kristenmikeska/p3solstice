@@ -215,4 +215,28 @@
 
   /* ── battle.js's fighter tables (read once there; see its "Equinox's own fighters" line) ── */
   D.fighterArt = { poses: { hanni: 1, yunjin: 1.03, hyein: 1.01 }, poses2: ['hanni', 'yunjin', 'hyein'], finish: ['hanni', 'yunjin', 'hyein'] };
+
+  /* ── Equinox battle bodies (art batch 18, Nov 23 2026; EQUINOX-ART-TODO 27) ──
+     Kat's Equinox pose sheets for the returning fighters, both sheets cut by tools/equinox-poses.py into equinox/art/poses/
+     (<id>-pose-0..5, -pose2-0..5); battle.js reads them through D.fighterArt.dir (a worn Wardrobe look still wins). Only ids with
+     BOTH sheets are listed (battle.js never mixes one look's sheet 1 with another sheet 2): Junpei waits for his sheet 2; Aigis,
+     Ken, Koromaru and Shinjiro for theirs. scale = the on-screen figure height of the Solstice frames (FIGHTER_POSES × figure /
+     canvas, in a 340 × 460 box); hand = the pose-3 cast hand, hand2 = the pose2-0 open hand (by eye); Haechan's new canvas is
+     centred on his body, so his Solstice lunge shift is cleared. */
+  const BODIES = {
+    solar: { scale: 1.21, hand: [0.07, 0.17], hand2: [0.18, 0.26] },
+    haechan: { scale: 1.14, hand: [0.19, 0.17], hand2: [0.77, 0.38] },
+    jungwon: { scale: 1.25, hand: [0.08, 0.17], hand2: [0.21, 0.26] },
+    jihoon: { scale: 1.05, hand: [0.16, 0.15], hand2: [0.18, 0.28] },
+    minji: { scale: 1, hand: [0.2, 0.11], hand2: [0.27, 0.32] },
+    akihiko: { scale: 0.97, hand: [0.21, 0.23], hand2: [0.23, 0.3] },
+    mitsuru: { scale: 1.24, hand: [0.73, 0.3], hand2: [0.67, 0.36] },
+    yukari: { scale: 1.02, hand: [0.26, 0.17], hand2: [0.26, 0.32] }
+  };
+  const FA = D.fighterArt;
+  FA.dir = {}; FA.hand = {}; FA.hand2 = {}; FA.shift = { haechan: '0%' }; FA.clean = ['minji']; // her Equinox cast frame came clean (her Solstice one isn't)
+  Object.entries(BODIES).forEach(([id, b]) => {
+    FA.dir[id] = 'assets/femc/equinox/art/poses/'; FA.poses[id] = b.scale; FA.hand[id] = b.hand; FA.hand2[id] = b.hand2;
+    if (!FA.poses2.includes(id)) FA.poses2.push(id);
+  });
 })();

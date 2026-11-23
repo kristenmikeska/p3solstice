@@ -1180,9 +1180,11 @@
       { choose: [
         { t: "(Get up on the wall. Stand on her left. The whole song.)", notes: 3, flag: 'eqx-yunjin-bridge-whole', then: [
           { n: "She got up on the wall, on Yunjin's left, on the meter of concrete over the high water, and Yunjin counted them in low in the gravel voice, *five, six, seven, eight*, and they danced it. The whole song. Badly, on Solar's side. The verses she half knew from watching a hundred rehearsals in the tatami room through a door. The chorus her feet knew from somewhere she couldn't place. And the bridge." },
-          { n: "On the reach Yunjin turned to her left, her arm going out, palm up, the way she always did, every time, for somebody to take. And Solar's hand was there. Already. Before she'd decided. And Yunjin didn't leave her arm out a second too long this time. She didn't need to. It was taken on the count." },
           // CG: eqx-whole-song — the Port Island seawall at spring dusk, high tide standing at the foot of the wall, sodium lamps coming on; Huh Yunjin in a T-shirt with a jacket tied round her waist turning to her left with her arm out, and Solar already holding her hand, both mid-step on top of the wall, laughing; a man with a dog far off on the walkway watching.
+          { cg: 'eqx-whole-song' },
+          { n: "On the reach Yunjin turned to her left, her arm going out, palm up, the way she always did, every time, for somebody to take. And Solar's hand was there. Already. Before she'd decided. And Yunjin didn't leave her arm out a second too long this time. She didn't need to. It was taken on the count." },
           { n: "They finished. Out of breath, on top of a seawall in February, with the tide standing still under them and a man with a dog on the walkway who'd stopped to watch the whole thing and now clapped, three times, gravely, and walked on." },
+          { cg: null },
           { s: 'yunjin', f: 'happy', t: "...That's it. That's the whole thing. That's the whole song, Sol. You did the whole song." },
           { s: 'yunjin', f: 'sad', t: "I don't know where that stage is. The one in the dream. I don't know which world it's in or if it's in one yet. I know that was the place. On the left. On the count." }
         ] },

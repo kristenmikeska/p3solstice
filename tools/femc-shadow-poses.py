@@ -215,7 +215,7 @@ def theurgy_tool():
  spec=importlib.util.spec_from_file_location('femc_theurgy',ROOT/'tools/femc-theurgy.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
 
 def find(name):
- for d in ('Added to Game','New Adds'):
+ for d in ('Added to Game','New Adds','Equinox/equinox battle'):  # the last: Equinox's own Shadows (art batch 18, Nov 23 2026)
   if (IMAGES/d/name).exists():return IMAGES/d/name
  raise SystemExit('missing source: '+name)
 
@@ -416,6 +416,14 @@ for _n in ('black-sun candle-mass coffin-moth dawn-wisp detention-desk drift-jel
   'hall-monitor insomnia-aquarium joya-bell kendo-husk letter-locker mirror-compact moonglass-rabbit overtime paper-crane-choir '
   'petal-veil red-ink-crow sleepwalker snow-globe sodium-lamp solstice-herald static-set torii-worm twelve-oclock vending-oni').split():
  ALPHA_GRIDS[f'shadow-{_n}.png']={'slug':'sx-'+_SX.get(_n,_n),'static':None,'cols':3,'rows':2,'opaque':250/255,'states':BOSS_STATES}
+# Equinox's Shadows (EQUINOX-ART-TODO 28-31, art batch 18, Nov 23 2026): Kat's transparent 3x2 sheets in BOSS_STATES order, kept in
+# Femc Mode Images/Equinox/equinox battle/ (find() looks there last). eqx-<kind>-<name>.png -> slug eqx-<kind>-<name>; new ids only,
+# nothing Solstice uses. Wired in equinox/battle/well.js (EQUINOX-ART-WIRING 28-31).
+for _n in ('worn-mask worn-glove worn-audience worn-net worn-uniform worn-pilgrim worn-windfall worn-harvester stalker '
+  'guard-latch guard-front-row guard-slack-water guard-roll-call guard-last-step guard-old-root guard-scarecrow '
+  'boss-knock boss-first-hill boss-second-hill boss-third-hill boss-long-table boss-equinox boss-hill boss-tree boss-red-moon '
+  'boss-sower boss-rotten-rope').split():
+ ALPHA_GRIDS[f'eqx-{_n}.png']={'slug':'eqx-'+_n,'static':None,'cols':3,'rows':2,'opaque':250/255,'states':BOSS_STATES}
 # Wren's last phase (batch 51): Kat made two versions; ver2 (true-black hair, no green cast) is used, ver1 is the alternate.
 STATICS={'wren-shadow-phase3-ver2.png':'wren-shadow-phase3',
  'wren-shadow-phase1.png':'wren-shadow-phase1',  # batch 56: her phase 1 (the bench), real transparency

@@ -189,8 +189,9 @@
   const hand2Of = mid => (wornPose(mid) ? (alt2On(mid) && LOOK_HAND2[LOOKS.look[mid] + ':b']) || LOOK_HAND2[LOOKS.look && LOOKS.look[mid]] : FIGHTER_HAND2[mid]) || handOf(mid);
   const statesOf = mid => (has2(mid) ? Object.assign({}, FIGHTER_STATES, STATES2) : FIGHTER_STATES);
   const alt2On = mid => !!(ALT2 && wornPose(mid) && LOOKS.pose2b && LOOKS.pose2b[mid] && LOOKS.look);
+  const POSE_DIR = {}; // a fighter's own frames from another folder (Equinox's battle bodies: D.fighterArt.dir, below); empty in Solstice
   const posedFrames = mid => {
-    const dir = wornPose(mid) ? LOOKS.pose[mid] : 'assets/femc/battle/art/poses/';
+    const dir = wornPose(mid) ? LOOKS.pose[mid] : (POSE_DIR[mid] || 'assets/femc/battle/art/poses/');
     const p2 = alt2On(mid) ? 'pose2b' : 'pose2';
     return [0, 1, 2, 3, 4, 5].map(i => `${dir}${mid}-pose-${i}.webp?v=${ART_V}`).concat(has2(mid) ? [0, 1, 2, 3, 4, 5].map(i => `${dir}${mid}-${p2}-${i}.webp?v=${ART_V}`) : []);
   };
@@ -201,8 +202,10 @@
      victory pose, cut but not used here). Members without one use their pose-sheet attack frames, or the silhouette (Ken). */
   const CHIBI = { solar: 5, akihiko: 5, yukari: 5, junpei: 5, mitsuru: 5, aigis: 5, koromaru: 5, shinjiro: 5, haechan: 7, jungwon: 5, jihoon: 5, minji: 5 };
   /* Equinox's own fighters (equinox/battle/fighters.js, Nov 19 2026; loaded only inside Equinox) add their rows to the tables above:
-     D.fighterArt = { poses: { id: scale }, poses2: [ids], hand2: { id: [x, y] }, finish: [ids], clean: [ids], shift: { id: '%' }, chibi: { id: n } }. */
-  { const FA = D.fighterArt || {}; Object.assign(FIGHTER_POSES, FA.poses || {}); (FA.poses2 || []).forEach(m => FIGHTER_POSES2.add(m)); Object.assign(FIGHTER_HAND2, FA.hand2 || {});
+     D.fighterArt = { poses: { id: scale }, poses2: [ids], hand2: { id: [x, y] }, finish: [ids], clean: [ids], shift: { id: '%' }, chibi: { id: n } }.
+     Nov 23 2026 (Equinox art batch 18): also dir: { id: folder } (that fighter's pose / pose2 frames come from there) and hand: { id: [x, y] }
+     (FIGHTER_HAND, the pose-3 cast hand), for Equinox's own battle bodies of existing fighters. */
+  { const FA = D.fighterArt || {}; Object.assign(POSE_DIR, FA.dir || {}); Object.assign(FIGHTER_HAND, FA.hand || {}); Object.assign(FIGHTER_POSES, FA.poses || {}); (FA.poses2 || []).forEach(m => FIGHTER_POSES2.add(m)); Object.assign(FIGHTER_HAND2, FA.hand2 || {});
     (FA.finish || []).forEach(m => FINISH_CARDS.add(m)); (FA.clean || []).forEach(m => FIGHTER_CLEAN.add(m)); Object.assign(FIGHTER_SHIFT, FA.shift || {}); Object.assign(CHIBI, FA.chibi || {}); }
   const BRAWL = [2, 3];
   const brawlFrames = mid => (CHIBI[mid] ? Array.from({ length: CHIBI[mid] }, (_, i) => `assets/femc/battle/art/chibi/${mid}-${i}.webp?v=${ART_V}`)
@@ -2344,8 +2347,12 @@
     </svg>`;
   }
   // Turn-order icons: the lanterns' own window, story foes' portrait, Shadow art (a crop), the generic blob for SVG-only Shadows.
+  /* Nov 23 2026 (Equinox art batch 18): D.opArt = { '<op id>': { '<enemy kind>': { img, h, idle } } } dresses a kind in its own art
+     during that operation only (equinox/battle/well.js sets it for Equinox's full moons, whose bosses are renamed Solstice Shadows
+     that keep their gimmicks). Unset (Solstice, practice) = D.enemies as always. */
+  const foeDef = u => { const d = D.enemies[u.kind], o = D.opArt && curSpec && curSpec.op && D.opArt[curSpec.op.id]; return d && o && o[u.kind] ? Object.assign({}, d, o[u.kind]) : d; };
   function orderIcon(u) {
-    const d = D.enemies[u.kind] || {};
+    const d = foeDef(u) || {};
     const art = d.img && (window.FEMC_SHADOW_ART || {})[d.img];
     if (d.gimmick === 'lantern' && !art) return lanternSvg(d.world, 'o' + u.id, 'oi-ln' + (u.unreachable ? ' far' : ''));
     if (d.pic) return `<img class="oi" src="${d.pic}" alt="" style="object-position:50% 22%">`;
@@ -2354,7 +2361,7 @@
     return '';
   }
   function addEnemy(u) {
-    const d = D.enemies[u.kind];
+    const d = foeDef(u);
     const el = document.createElement('div');
     el.className = 'bt-enemy';
     if (d.cls) el.classList.add(d.cls); // tartarus.js: 'golden' rare Shadows, 'guardian' block guardians, 'superboss'

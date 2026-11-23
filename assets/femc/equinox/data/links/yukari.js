@@ -1218,8 +1218,10 @@
       { n: "The arrow went. The string sang in the cold. And the arrow went into the gold, the very middle of it, with the small hard sound of something arriving exactly where it was meant to; and Yukari stood on the line with the bow out in front of her, after, the follow-through, and didn't lower it, and didn't turn round." },
       { flag: 'eqx-yukari-last-arrow' },
       // CG: eqx-from-behind — an empty winter archery range seen from the back of the wooden shooting hall, Yukari Takeba on the line in club whites and a pink hoodie with her bow still raised in follow-through and a white ribbon round the grip, an arrow in the centre of the far target; in the foreground, out of her sight, Solar standing against the back wall under a row of hanging bows.
+      { cg: 'eqx-from-behind' },
       { n: "She stood like that for a long time. Ten seconds. Twenty. The range dripped. A crow walked along the top of the target roof and looked at the arrow. Yukari didn't turn round." },
       { s: 'yukari', f: 'neutral', t: "...You're there." },
+      { cg: null },
       { n: "Not a question. She said it to the target. And then she lowered the bow, and stood with it at her side, facing away, and her shoulders went, once, and she let them." },
       { s: 'yukari', f: 'sad', t: "I didn't look. I didn't look and you were there. I can feel it. I can feel exactly where you are. I don't know how. Back, not eyes." },
       { ifFlag: 'dead.junpei', then: [

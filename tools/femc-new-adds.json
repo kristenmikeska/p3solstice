@@ -54528,6 +54528,738 @@
    "status": "integrated",
    "destination": "assets/femc/portraits/niki-equinox/",
    "placement": "Equinox art batch 16, Niki's Equinox faces (6) (EQUINOX-TECH.md 'Art batch 16')"
+  },
+  {
+   "batch": 181,
+   "source": "../Equinox/equinox cgs/eqx-six-letters.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "295c52b4288dfb736f53a5ba2d6e499fcc6082448d98d0dc3bd822edf61655fa",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-six-letters.webp",
+   "placement": "Equinox art batch 17, item 25CC (EQUINOX-TECH.md 'Art batch 17')"
+  },
+  {
+   "batch": 181,
+   "source": "../Equinox/equinox cgs/eqx-trio-last-service.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "c804250e6afdae74a5909bd9e42af1526fb4fb6bb163dfb651b2652a7cbcacc0",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-trio-last-service.webp",
+   "placement": "Equinox art batch 17, item 25CD (EQUINOX-TECH.md 'Art batch 17')"
+  },
+  {
+   "batch": 181,
+   "source": "../Equinox/equinox cgs/eqx-niki-calls-home.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "f4763e29e1b41afdb6969c25e9a347cc50f7147fdbc94ffeb740893699400c42",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-niki-calls-home.webp",
+   "placement": "Equinox art batch 17, item 25CE (EQUINOX-TECH.md 'Art batch 17')"
+  },
+  {
+   "batch": 181,
+   "source": "../Equinox/equinox cgs/eqx-four-hands.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "89a43afcee05c413682af889d2401b641cd7d8c9359b3ddc96b2d754faef4d79",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-four-hands.webp",
+   "placement": "Equinox art batch 17, item 25CF (EQUINOX-TECH.md 'Art batch 17')"
+  },
+  {
+   "batch": 181,
+   "source": "../Equinox/equinox cgs/eqx-from-behind.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "838aea97000fcd41728296e791578ca543b5f700cd89ddced2f2a2cd721ec15f",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-from-behind.webp",
+   "placement": "Equinox art batch 17, item 25CG (EQUINOX-TECH.md 'Art batch 17')"
+  },
+  {
+   "batch": 181,
+   "source": "../Equinox/equinox cgs/eqx-whole-song.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "a6c8f2f73d243f1badf7034f0345fb052f90e19525260b2a08047b1028db4244",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-whole-song.webp",
+   "placement": "Equinox art batch 17, item 25CH (EQUINOX-TECH.md 'Art batch 17')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eqx-worn-mask.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "41711a3c3bbcba63e467a86b3607b983bb363dc5da754bd1a9f1cefe15572f31",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-worn-mask.webp (+ -pose-0..5)",
+   "placement": "Equinox art batch 18, item 28A (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eqx-worn-glove.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "491f7409e52678e926fd7e33985d108a88351151a1f860fdcf35b1378d0f60ec",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-worn-glove.webp (+ -pose-0..5)",
+   "placement": "Equinox art batch 18, item 28B (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eqx-worn-audience.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "9f8086bb7a60ba127aae74f0254edcf30268a98159f290d7478d6204e82817ed",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-worn-audience.webp (+ -pose-0..5)",
+   "placement": "Equinox art batch 18, item 28C (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eqx-worn-net.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "fb36b43b1caed61905d6ec6606daa6eda4a4a12959c0c9896d6945c96cfb4cf0",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-worn-net.webp (+ -pose-0..5)",
+   "placement": "Equinox art batch 18, item 28D (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eqx-worn-uniform.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "007a0389287d980bac1828bea0ea645ac7c1066fb1ff519553842027ac67746d",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-worn-uniform.webp (+ -pose-0..5)",
+   "placement": "Equinox art batch 18, item 28E (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eqx-worn-pilgrim.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "ef84d4592a5229a2692f7740eb2472eb89f0be9315d376a8d416707ff49c60c3",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-worn-pilgrim.webp (+ -pose-0..5)",
+   "placement": "Equinox art batch 18, item 28F (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eqx-worn-windfall.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "9358b9fd608ce3b2b60c1d237f5e77729ca8c66e535a760254345c8b30b32518",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-worn-windfall.webp (+ -pose-0..5)",
+   "placement": "Equinox art batch 18, item 28G (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eqx-worn-harvester.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "821775e339ce397c4aac47480ba66e45c850bc2e19fce1cf7952b0ab4b1f0d06",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-worn-harvester.webp (+ -pose-0..5)",
+   "placement": "Equinox art batch 18, item 28H (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eqx-stalker.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "0e165e0ee020455d9e2ad6230d0b387fa80951c4601379f36ce7c8bbef02b2f8",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-stalker.webp (+ -pose-0..5)",
+   "placement": "Equinox art batch 18, item 29 (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eqx-guard-latch.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "8cedb26649fe25c51ece60b147dfb285ebb5149b28bd8144a14004652fc0d868",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-guard-latch.webp (+ -pose-0..5)",
+   "placement": "Equinox art batch 18, item 30A (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eqx-guard-front-row.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "289317a2a4dad95e895f9f2f5e92913bb5cb91bfafe770ad63cb4150a2d7de84",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-guard-front-row.webp (+ -pose-0..5)",
+   "placement": "Equinox art batch 18, item 30B (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eqx-guard-slack-water.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "7b6d745253625258e58e20b2996dc308ed0f912b5fc1d618ddb4bf0ee4e1e691",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-guard-slack-water.webp (+ -pose-0..5)",
+   "placement": "Equinox art batch 18, item 30C (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eqx-guard-roll-call.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "3c771dcce3984b2a61d9ba6d9094245562115401df4f465bb947d916ec9250dd",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-guard-roll-call.webp (+ -pose-0..5)",
+   "placement": "Equinox art batch 18, item 30D (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eqx-guard-last-step.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "588c3d7ba09aca52b88d4c7ab7d17b277002e0c1bc13b4ba570cb8cf3670b551",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-guard-last-step.webp (+ -pose-0..5)",
+   "placement": "Equinox art batch 18, item 30E (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eqx-guard-old-root.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "042a68995f6b64313f60d75eefc30e83ace8d035d42921a7aa9cbf30df27fd2e",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-guard-old-root.webp (+ -pose-0..5)",
+   "placement": "Equinox art batch 18, item 30F (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eqx-guard-scarecrow.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "a7272243b62ab57d1bf6ec73774e65b2b7f6618238660d622435c46ad35f2a9b",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-guard-scarecrow.webp (+ -pose-0..5)",
+   "placement": "Equinox art batch 18, item 30G (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eqx-boss-knock.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "22ef2f9cdb886b6506840e2185500c1a164552edf865c428dffe6cbce0784f83",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-boss-knock.webp (+ -pose-0..5)",
+   "placement": "Equinox art batch 18, item 31A (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eqx-boss-first-hill.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "56f3b4a8e16a617faf5d15e85135fc33b9cc29f9b25e8652e784fd96f14b3fec",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-boss-first-hill.webp (+ -pose-0..5)",
+   "placement": "Equinox art batch 18, item 31B (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eqx-boss-second-hill.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "bb803def007f56c190b8b28f4cb7c81b9e406bfefc1653f8401787d3c45cf4ed",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-boss-second-hill.webp (+ -pose-0..5)",
+   "placement": "Equinox art batch 18, item 31C (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eqx-boss-third-hill.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "f2bd1ad637498b0a18210bc9224a2d09da28f48291842cfefde271b06433d013",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-boss-third-hill.webp (+ -pose-0..5)",
+   "placement": "Equinox art batch 18, item 31D (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eqx-boss-long-table.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "4150867ba8b8b23dc1aafbb73b02940ca202e2354e8d57925c177ab4922707f6",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-boss-long-table.webp (+ -pose-0..5)",
+   "placement": "Equinox art batch 18, item 31E (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eqx-boss-equinox.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "10b7e7219097c1442de2e740abeca9b9fa01744d1799846aafc800433bf8ef99",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-boss-equinox.webp (+ -pose-0..5)",
+   "placement": "Equinox art batch 18, item 31F (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eqx-boss-hill.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "759aa73de30450e02573e9c054fe59c830d08b19613f760a68200dd2029080dc",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-boss-hill.webp (+ -pose-0..5)",
+   "placement": "Equinox art batch 18, item 31G (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eqx-boss-tree.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "c0949cd185f4b58f333a54ec8c94da836bfbde8497031b90ee2a565a26f322bd",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-boss-tree.webp (+ -pose-0..5)",
+   "placement": "Equinox art batch 18, item 31H (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eqx-boss-red-moon.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "6820e282d8aa07ff979fd84e7e0d2e0b123e2756eb2424b37dbd14a3789861c5",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-boss-red-moon.webp (+ -pose-0..5)",
+   "placement": "Equinox art batch 18, item 31I (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eqx-boss-sower.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "43ec67ece37c5dac7b50fd3ce916bedabdfd9027a9de18309a9f92e6530b1c4e",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-boss-sower.webp (+ -pose-0..5)",
+   "placement": "Equinox art batch 18, item 31J (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eqx-boss-rotten-rope.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "cc16104c96966901d1d67f4b9a90281b8223358455bb5a29188e88ed0ceb9846",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-boss-rotten-rope.webp (+ -pose-0..5)",
+   "placement": "Equinox art batch 18, item 31K (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/solar-equinox-posesheet-2.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "d96fd6c60bce5578db6d34a64e93f05e7dc50356cbf2067756ee4a739c5237c0",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/poses/solar-pose2-0..5.webp",
+   "placement": "Equinox art batch 18, item 27 (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/haechan-equinox-posesheet.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "7245fba167c744b858ae57bcedf6d0297a5326189f865b57dc23fd9645b0e4ce",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/poses/haechan-pose-0..5.webp",
+   "placement": "Equinox art batch 18, item 27 (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/haechan-equinox-posesheet-2.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "3be1756a0bc84a092ad0f76b77cda8e49206be906fc580264e3b11743ea1fed4",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/poses/haechan-pose2-0..5.webp",
+   "placement": "Equinox art batch 18, item 27 (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/jungwon-equinox-posesheet.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "a2d3a7d7b8760d39f11d501e9868462b8b159522d0e679b6169398f1742b9348",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/poses/jungwon-pose-0..5.webp",
+   "placement": "Equinox art batch 18, item 27 (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/jungwon-equinox-posesheet-2.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "cbdcaf679be2911ccc5a55bd1587ff356dded0e317098d062509390dab6ca391",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/poses/jungwon-pose2-0..5.webp",
+   "placement": "Equinox art batch 18, item 27 (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/jihoon-equinox-posesheet.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "02b34d788150647d8114deca9b2f08f8dd73605625b7058a38423de8408cc711",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/poses/jihoon-pose-0..5.webp",
+   "placement": "Equinox art batch 18, item 27 (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/jihoon-equinox-posesheet-2.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "c2bcd1058415a920e019367af38b8874ada8f95d115d2b087c91e765dea5e20a",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/poses/jihoon-pose2-0..5.webp",
+   "placement": "Equinox art batch 18, item 27 (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/minji-equinox-posesheet.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "d1538df33561488344da114ce5a50dcebe66cb25b274944370164f3c4e649583",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/poses/minji-pose-0..5.webp",
+   "placement": "Equinox art batch 18, item 27 (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/minji-equinox-posesheet-2.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "ffab1c62cf20f2a4cc6ff659d9a9d5379c656d6e2604d1d72608acdeff7fa892",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/poses/minji-pose2-0..5.webp",
+   "placement": "Equinox art batch 18, item 27 (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/akihiko-equinox-posesheet.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "8bfd3c49e32fb3257118187c85529df97d31a61adf7aa00a5f42629748b6a871",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/poses/akihiko-pose-0..5.webp",
+   "placement": "Equinox art batch 18, item 27 (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/akihiko-equinox-posesheet-2.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "1b76623951164d1a199d64f9346f8a96b04128388452ef454107be20b865d407",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/poses/akihiko-pose2-0..5.webp",
+   "placement": "Equinox art batch 18, item 27 (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/mitsuru-equinox-posesheet.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "6f16dee248f9008d0834346381d456e646173ec2de6a0077e9c0cc8da15e9e51",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/poses/mitsuru-pose-0..5.webp",
+   "placement": "Equinox art batch 18, item 27 (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/mitsuru-equinox-posesheet-2.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "84cd6111d76ad46d9d4488def96a8c907f0c75ae2e9bbebf97396c6fd7b81985",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/poses/mitsuru-pose2-0..5.webp",
+   "placement": "Equinox art batch 18, item 27 (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/yukari-equinox-posesheet.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "6346b6a53f461f55066ca352dc1694525612326b842e562f690cc4565dc260ac",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/poses/yukari-pose-0..5.webp",
+   "placement": "Equinox art batch 18, item 27 (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/yukari-equinox-posesheet-2.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "7da03f8fa37fdfbac631f74551a3be8d820fc5c205c4d0de3fd5667b2626f41b",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/poses/yukari-pose2-0..5.webp",
+   "placement": "Equinox art batch 18, item 27 (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/junpei-equinox-posesheet.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "61733e320fe85e937077fc315d1569d82228298cb65183b55787525804bb9a70",
+   "status": "held",
+   "destination": "held: no sheet 2 yet (never mix sheets)",
+   "placement": "Equinox art batch 18, item 27 (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eq-persona-haenim-equinox.png",
+   "size": [
+    1022,
+    1538
+   ],
+   "sha256": "c0a805151a68d78803ae132dd45f0d86fb8d199e4817d49c1efd35293ee86c4f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/personas/haenim-equinox.webp",
+   "placement": "Equinox art batch 18, item 33A (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eq-theurgy-equinox.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "998c1e6865a89a3cb1604c6578ea69016a429eba90542d7463e3af27c453bad8",
+   "status": "stored",
+   "destination": "assets/femc/equinox/art/theurgy/equinox-duo.webp",
+   "placement": "Equinox art batch 18, item 33B (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eq-duo-hands.png",
+   "size": [
+    2169,
+    725
+   ],
+   "sha256": "49fd8aa7ff4e7a01b7d556692b68703d0921831a1d8df165646bfd71312ae6cd",
+   "status": "stored",
+   "destination": "assets/femc/equinox/art/theurgy/duo-hand-solar.webp + duo-hand-haechan.webp",
+   "placement": "Equinox art batch 18, item 33C (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eq-duo-sun.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "38061031ef8d6140cdeb023ae7488ceefc23f1f589ed22d1cfdae540c0754e89",
+   "status": "stored",
+   "destination": "assets/femc/equinox/art/theurgy/duo-sun.webp",
+   "placement": "Equinox art batch 18, item 33D (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eq-duo-sun-glow.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "e590be2b6083d01987f8a156a1f433979756b38c1a9cb1e8078919488da629f8",
+   "status": "stored",
+   "destination": "assets/femc/equinox/art/theurgy/duo-sun-glow.webp",
+   "placement": "Equinox art batch 18, item 33D (extra) (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eq-duo-moon.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "98dca125f6477ffdc0f322c188b6058e15b0110b0cbebfe7d9ea776c49858b0c",
+   "status": "stored",
+   "destination": "assets/femc/equinox/art/theurgy/duo-moon.webp",
+   "placement": "Equinox art batch 18, item 33E (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eq-duo-dial.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "45cbe45614df43eb71d5433def041082ad29c4dc56c4392462d533a99494eb12",
+   "status": "stored",
+   "destination": "assets/femc/equinox/art/theurgy/duo-dial.webp",
+   "placement": "Equinox art batch 18, item 33F (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eq-reflection-solar.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "a0355c15b4f8ba1248418841c99c8d20e7c9506c62cb8725ae99ec7d350caecf",
+   "status": "stored",
+   "destination": "assets/femc/equinox/art/reflections/solar-0..5.webp",
+   "placement": "Equinox art batch 18, item 34A (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eq-reflection-haechan.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "ec99c2dc586c7a80b1d98d104017b0b4b0fb5cc5417e58c83781d0a431be2c35",
+   "status": "stored",
+   "destination": "assets/femc/equinox/art/reflections/haechan-0..5.webp",
+   "placement": "Equinox art batch 18, item 34B (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eq-reflection-jungwon.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "2a0a00a3a188b77a479eda3ae3f9df515b2dc541916beb851a347fd0bc48c3a1",
+   "status": "stored",
+   "destination": "assets/femc/equinox/art/reflections/jungwon-0..5.webp",
+   "placement": "Equinox art batch 18, item 34C (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox battle/eq-reflection-minji.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "60fe72e03433050523093c421caaedb3fe4ad490f9b160af35ec455850607f9e",
+   "status": "stored",
+   "destination": "assets/femc/equinox/art/reflections/minji-0..5.webp",
+   "placement": "Equinox art batch 18, item 34E (EQUINOX-TECH.md 'Art batch 18')"
+  },
+  {
+   "batch": 182,
+   "source": "../Equinox/equinox portraits:sheets/eq-solar/eq-solar-posesheet.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "6f5b15ff35614cbe2f4895ee403b220f1e6f241aeb9c2ee42f9f0d075f7d8bfe",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/poses/solar-pose-0..5.webp",
+   "placement": "Equinox art batch 18, item 27 (Solar sheet 1, batch 1 source) (EQUINOX-TECH.md 'Art batch 18')"
   }
  ],
  "batch1Validation": {
@@ -56052,5 +56784,10 @@
   "date": "2026-11-15",
   "checks": "jsc (config.js, links.js, battle/data.js, scene.js parse, portraits index/scale/place, placements-data.js); jsc: Persona art swap on with config and off without; built-in pane 1440x900 muted: Haechan next to Solar in his 4/14 rank, LE SSERAFIM / Theodore / six parents in a test scene beside Solar, Elizabeth 4/13 Velvet Room rank, Social Link screen (Chaewon), Personas tab and a summon line with the new Haenim, battle frame inside Equinox swaps Haenim only; femc-game.html Solstice faces and Haenim unchanged, no errors; Equinox test keys removed",
   "note": "Equinox art batch 3: 22 files from Femc Mode Images/Equinox/ (sources stay there, unchanged; source paths are relative to New Adds). 9A-9L, Haechan's restyle, Elizabeth's Equinox faces. The five newer-looking eqx CGs match batch 163's hashes (unchanged, not redone). Kat saved 9I/9J as eq-kimdad/eq-kimmom-portraits.png and 9L as eq-haenim-rework.png."
+ },
+ "batch182Validation": {
+  "date": "2026-11-23",
+  "checks": "jsc (battle.js, well.js, fighters.js, config.js); femc-check-scenes; every cut frame viewed; shadows index: only new eqx-* keys added; one muted pane fight in the Well (see EQUINOX-TECH.md Art batch 18)",
+  "note": "Equinox art batch 18: 55 files sorted into Femc Mode Images/Equinox/equinox battle/ (source paths relative to New Adds). Shadows 28-31 wired (well.js, D.opArt); battle bodies 27 for 8 fighters (Junpei held: no sheet 2); Haenim 33A wired; duo cut-in 33B-F and reflections 34A/B/C/E stored only (no feature yet)."
  }
 }

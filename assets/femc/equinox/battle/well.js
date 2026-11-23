@@ -91,6 +91,35 @@
       note: 'The tiger from the tale. It asked for one rice cake on every hill, and then for everything. It has found the right rope.' });
   })();
 
+  /* ── The Well's own Shadow art (art batch 18, Nov 23 2026; EQUINOX-ART-WIRING 28–31) ──
+     Kat's sheets cut by tools/femc-shadow-poses.py into battle/art/shadows/eqx-*.webp (+ -pose-0..5, BOSS_STATES order). `h` is the
+     idle figure's height on the field, set by eye against the old art (wide figures lower so they don't swamp the row). The old
+     `svg` stays as the fallback. A slug missing from FEMC_SHADOW_ART falls back to it too, so nothing breaks without the art. */
+  const dress = (id, img, h) => { if (E[id]) Object.assign(E[id], { img, h, idle: 'breathe' }); };
+  [['wn_mask', 'eqx-worn-mask', 200], ['wn_glove', 'eqx-worn-glove', 210], ['wn_audience', 'eqx-worn-audience', 220], ['wn_net', 'eqx-worn-net', 230],
+    ['wn_uniform', 'eqx-worn-uniform', 250], ['wn_pilgrim', 'eqx-worn-pilgrim', 260], ['wn_fruit', 'eqx-worn-windfall', 190], ['wn_harvester', 'eqx-worn-harvester', 270],
+    ['wg_latch', 'eqx-guard-latch', 290], ['wg_front_row', 'eqx-guard-front-row', 320], ['wg_slack_water', 'eqx-guard-slack-water', 260], ['wg_roll_call', 'eqx-guard-roll-call', 290],
+    ['wg_last_step', 'eqx-guard-last-step', 330], ['wg_old_root', 'eqx-guard-old-root', 320], ['wg_scarecrow', 'eqx-guard-scarecrow', 310],
+    ['eqb_sower', 'eqx-boss-sower', 320], ['eqb_rope', 'eqx-boss-rotten-rope', 360],
+    ['eqb_hill_r', 'eqx-boss-first-hill', 330], ['eqb_hill_s', 'eqx-boss-second-hill', 320], ['eqb_hill_h', 'eqx-boss-third-hill', 310]
+  ].forEach(([id, img, h]) => dress(id, img, h));
+  // The stalker: data.js's Reaper keeps its rules, name and lines in the Well (renaming it is the story's call); only its look changes.
+  if (E.reaper) Object.assign(E.reaper, { img: 'eqx-stalker', idle: 'breathe', h: 300 });
+  // The full moons fight renamed Solstice bosses (battle.js SCRIPTS `eqx-*` setup lines) that keep their gimmicks, so their art is
+  // swapped per operation (battle.js foeDef reads D.opArt) instead of cloning the kinds. Minions that are worn things wear the Worn's art.
+  const oa = (img, h) => ({ img, h, idle: 'breathe' });
+  D.opArt = Object.assign(D.opArt || {}, {
+    'eqx-knock': { magician: oa('eqx-boss-knock', 300) },
+    'eqx-first-hill': { flash_shadow: oa('eqx-boss-first-hill', 320) },
+    'eqx-second-hill': { tide_shadow: oa('eqx-boss-second-hill', 310) },
+    'eqx-third-hill': { ballot_box: oa('eqx-boss-third-hill', 300) },
+    'eqx-table-op': { fortune: oa('eqx-boss-long-table', 260) },
+    'eqx-equinox': { justice: oa('eqx-boss-equinox', 190) },
+    'eqx-1023': { strength: oa('eqx-boss-hill', 230) },
+    'eqx-1122': { hanged: oa('eqx-boss-tree', 320), effigy: oa('eqx-worn-windfall', 170) },
+    'eqx-1221': { sx_black_sun: oa('eqx-boss-red-moon', 320), tower: oa('eqx-worn-harvester', 250) }
+  });
+
   /* ── The blocks (deepest floor = the block's cap; the calendar opens them by date) ── */
   // Main floors every `step` floors from `a` to `b`; a landing (a short floor) halfway along every gap of 3 or more.
   const span = (a, b, step) => {

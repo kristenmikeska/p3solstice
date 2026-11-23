@@ -9,7 +9,15 @@
      by ladders, stairs and drops; doors open stand-in cards for the game's existing rooms; lamps are rest spots; Shadows show as eyes
      at the light's edge; the dread meter and its UI-going-wrong stages from idea 10. Everything is drawn on one canvas.
      STAND-INS: the walking people are drawn articulated silhouettes (no walk art exists yet). Sprite sheets drop in through the
-     SPRITES map in the script (per character id; transparent 3×2 grid, 6 walk frames facing right, mirrored for left).
+     SPRITES map in the script, per character id and per sheet kind (art list section 38: eq-<kind>-<id>), every sheet a
+     transparent 3×2 grid facing RIGHT (mirrored for left), same cell size and ground line:
+       walk  : 6 frames, one full stride (frame 0 doubles as standing when there's no idle sheet)
+       run   : 6 frames, one full running stride (falls back to walk)
+       jump  : 6 frames in order: crouch, take-off, rise, peak, fall, land (falls back to the drawn figure)
+       climb : 6 frames, one full ladder cycle, seen from the side (falls back to walk)
+       idle  : 6 moments: breathe in, breathe out, look back, startled, crouch, own (Solar: raising the phone)
+     Jump (Nov 23, Kat): Space or W/↑ when not at a door/ladder, hold = higher, a little air control; the party jumps where
+     Solar jumped with their own timing. Interact moved to E / Enter. Also: hair/cloth sway, breath puffs, the phone sweep.
      Art used as itself: Equinox portraits (party strip, navigator). -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
@@ -72,7 +80,8 @@
 .keys { position: absolute; left: 50%; bottom: 1.2cqh; transform: translateX(-50%); z-index: 6; font: 600 1.5cqh/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--ash); white-space: nowrap; pointer-events: none; opacity: .8; }
 .tag { position: absolute; left: 50%; top: 2cqh; transform: translateX(-50%); z-index: 6; padding: .4cqh .8cqw; border: .15cqh dashed var(--crim); font: italic 800 1.5cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--ash); pointer-events: none; }
 /* touch pad (phones and touch screens) */
-.pad { position: absolute; right: 2.5cqw; bottom: 3cqh; z-index: 12; display: none; grid-template-columns: repeat(3, 7cqh); grid-template-rows: repeat(2, 7cqh); gap: .6cqh; }
+.pad { position: absolute; right: 2.5cqw; bottom: 3cqh; z-index: 12; display: none; grid-template-columns: repeat(3, 7cqh) 9cqh; grid-template-rows: repeat(2, 7cqh); gap: .6cqh; }
+.pad .jp { grid-area: 1 / 4 / 3 / 5; font-size: 1.9cqh; letter-spacing: .1em; border-color: var(--crim); }
 .pad button { background: rgba(18, 4, 6, .82); border: .2cqh solid var(--clot); color: var(--bone); font: 900 2.6cqh/1 var(--loud); display: grid; place-items: center; touch-action: none; }
 .pad button.on, .pad button:active { background: var(--red); color: var(--ink); }
 .pad .u { grid-area: 1 / 2; } .pad .l { grid-area: 2 / 1; } .pad .r { grid-area: 2 / 3; } .pad .d { grid-area: 2 / 2; }
@@ -110,7 +119,7 @@
   <p>The Well side-on: Solar walks down a shaft with the party behind her, a phone light in front, ledges that only go down, and something that keeps its distance at the edge of the screen.</p>
 </header>
 <main class="wrap">
-  <div class="frame s0" id="F" tabindex="0" aria-label="A Well floor seen from the side. Left and right or A and D to walk, Shift to run, Up to enter or climb up, Down to descend, Space to interact.">
+  <div class="frame s0" id="F" tabindex="0" aria-label="A Well floor seen from the side. Left and right or A and D to walk, Shift to run, Space to jump (hold for higher; Up or W jumps too when there is no door or ladder), Up to enter or climb up, Down to descend, E or Enter to interact.">
     <canvas id="cv"></canvas>
     <div class="cuel" id="cuel"></div>
     <div class="hint" id="hint"></div>
@@ -124,10 +133,11 @@
     <div class="nav"><div class="face"><img src="../../assets/femc/portraits/fuuka-equinox/neutral.webp" alt="Fuuka"></div><div class="line"><small>Fuuka</small><span id="nl">…</span></div></div>
     <div class="party" id="party"></div>
     <span class="tag">Stand-in figures · drawn, not art</span>
-    <div class="keys">← → / A D walk · Shift run · ↑ enter · ↓ descend · Space interact</div>
+    <div class="keys">← → / A D walk · Shift run · Space / ↑ jump (hold = higher) · ↑ enter · ↓ descend · E interact</div>
     <div class="pad" id="pad" aria-label="Controls">
       <button type="button" class="rn" data-k="run" aria-label="Run (toggle)">RUN</button>
-      <button type="button" class="u" data-k="up" aria-label="Up: enter or climb up">▲</button>
+      <button type="button" class="u" data-k="up" aria-label="Up: enter, climb up, or jump">▲</button>
+      <button type="button" class="jp" data-k="jump" aria-label="Jump (hold for higher)">JUMP</button>
       <button type="button" class="ac" data-k="act" aria-label="Interact">ACT</button>
       <button type="button" class="l" data-k="left" aria-label="Walk left">◀</button>
       <button type="button" class="d" data-k="down" aria-label="Down: descend">▼</button>
@@ -149,7 +159,8 @@
     <h2>What it is</h2>
     <p>The Well as a <strong>side-on walk down a shaft</strong>, built on ideas 9 and 10. One floor is several screens wide and several ledges deep; the camera follows Solar. The only way is down: ladders and stairs go both ways, but a ledge that just ends is a drop you can't climb back up. Fights stay Persona-style, exactly as they are now; this only changes how you get to them.</p>
     <h2>How it plays</h2>
-    <p><strong>Walk</strong> with ← → or A D, <strong>Shift</strong> to run, <strong>↓</strong> at a ladder, stairs or the hatch to go down, <strong>↑</strong> at a door to go in (or at the bottom of a ladder to climb back), <strong>Space</strong> at a lamp to rest or to strike a Shadow in front of you. On a phone, the pad (RUN is a toggle).</p>
+    <p><strong>Walk</strong> with ← → or A D, <strong>Shift</strong> to run, <strong>↓</strong> at a ladder, stairs or the hatch to go down, <strong>↑</strong> at a door to go in (or at the bottom of a ladder to climb back), <strong>E</strong> (or Enter) at a lamp to rest or to strike a Shadow in front of you. On a phone, the pad (RUN is a toggle).</p>
+    <p><strong>Jump</strong> with <strong>Space</strong> (or ↑ / W anywhere there's no door or ladder): a crouch, the take-off, the rise, the peak, the fall and a squashed landing with dust. Hold it longer to jump higher and further, and steer a little in the air; a long drop lands heavier and shakes the screen. The floor has gaps (miss one and the party hauls you back out), a fallen beam and a low ledge. The party jumps where Solar jumped, each a beat apart, and hops along if she jumps on the spot.</p>
     <p><strong>The light:</strong> a cone from Solar's phone, flipped with her facing; everything else is black except the lamps. <strong>Sounds</strong> drift up as words from where they come from (a music box, a voice counting, breathing), bigger the closer they are, and land in the "Heard" list with a direction. Her footsteps are written under her feet.</p>
     <p><strong>Shadows</strong> show only as eyes at the edge of the light. If one sees you it drifts toward you. Touch one face to face for a normal fight; come at it from behind (or strike it with Space while its back is turned) for an <strong>ambush</strong>; let it reach you while you face the other way and <strong>it</strong> gets the first move, as in Persona.</p>
     <p><strong>Dread</strong> (idea 10) rises in the dark and with time, falls at lamps. Uneasy: misprints, footsteps behind you after you stop. Wrong: a portrait turns away, sounds read backwards, and something stands at the edge of the screen behind the party (turn to face it and it's gone); one of the party keeps looking back at it. Lying: the floor number and HP lie, the map shows two of you, a door appears that isn't there. 100: it catches up.</p>
@@ -163,19 +174,34 @@
       <li><b class="opt">?</b><strong>Who's in the line:</strong> the party you picked for the night (always three behind Solar), or everyone who came down?</li>
       <li><b class="opt">?</b><strong>Walk art:</strong> painted sprite sheets for each fighter (the prompt list would grow by one sheet per person), or keep figures as dark silhouettes on purpose, lit only by the phone?</li>
     </ul>
-    <p class="art">Swap-in for art: the script has a <code>SPRITES</code> map, empty now. Add an entry per character id with a sheet (transparent, a 3 × 2 grid, 6 walk frames facing right; mirrored for left; frame 1 is the standing frame) and that character draws from the sheet instead of the stand-in. Mapping onto the game is in <code>IDEAS.md</code>.</p>
+    <p class="art">Swap-in for art: the script has a <code>SPRITES</code> map, empty now. Per character id it takes up to five sheets, <code>walk</code>, <code>run</code>, <code>jump</code>, <code>climb</code> and <code>idle</code> (each transparent, a 3 × 2 grid facing right, mirrored for left; the jump sheet is crouch, take-off, rise, peak, fall, land), matching the art list's section 38. Each kind a character has replaces the stand-in for that move; the rest fall back. Mapping onto the game is in <code>IDEAS.md</code>.</p>
   </div>
 </section>
 <script>
 (function () {
   'use strict';
   var A = '../../assets/femc/';
-  /* ── Swap-in art. Per character id: { src: 'path/to/sheet.webp', cols: 3, rows: 2, frames: 6, h: 1 }.
-     Sheet = transparent PNG/WebP, 3 × 2 grid, 6 walk frames facing RIGHT (mirrored in code for left); frame 0 doubles as standing.
+  /* ── Swap-in art. Per character id, up to five sheet kinds (art list section 38 names them eq-<kind>-<id>):
+       solar: { walk:  { src: A + 'equinox/well/eq-walk-solar.webp' },   // 6 frames, one stride; frame 0 = standing
+                run:   { src: … },   // 6 frames, one running stride
+                jump:  { src: … },   // 6 frames: 0 crouch, 1 take-off, 2 rise, 3 peak, 4 fall, 5 land
+                climb: { src: … },   // 6 frames, one ladder cycle
+                idle:  { src: … } }  // 0 breathe in, 1 breathe out, 2 look back, 3 startled, 4 crouch, 5 own (Solar: phone up)
+     Each sheet: transparent PNG/WebP, 3 × 2 grid (override with cols / rows / frames), facing RIGHT (mirrored in code for left),
+     same cell size and ground line on every sheet; optional h scales the figure. A bare { src } is read as the walk sheet.
+     A kind a character lacks falls back (run → walk, climb → walk, idle → walk frame 0, jump → the drawn figure).
      Empty = every character uses the drawn stand-in figure below. ── */
   var SPRITES = {};
-  var SHEETS = {};
-  Object.keys(SPRITES).forEach(function (id) { var im = new Image(); im.src = SPRITES[id].src; SHEETS[id] = im; });
+  var KINDS = ['walk', 'run', 'jump', 'climb', 'idle'], SHEETS = {};
+  Object.keys(SPRITES).forEach(function (id) {
+    if (SPRITES[id].src) SPRITES[id] = { walk: SPRITES[id] };
+    SHEETS[id] = {};
+    KINDS.forEach(function (k) { if (!SPRITES[id][k]) return; var im = new Image(); im.src = SPRITES[id][k].src; SHEETS[id][k] = im; });
+  });
+  function sheetFor(id, kind) {
+    var sp = SPRITES[id] && SPRITES[id][kind], im = SHEETS[id] && SHEETS[id][kind];
+    return sp && im && im.complete && im.naturalWidth ? { sp: sp, im: im } : null;
+  }
 
   var F = document.getElementById('F'), cv = document.getElementById('cv'), cx = cv.getContext('2d');
   var mk = document.createElement('canvas'), mx = mk.getContext('2d');
@@ -204,7 +230,24 @@
   var STAIRS = [{ xa: 2990, a: 2, xb: 3250, b: 3 }];
   var DOORS, LAMPS = [{ x: 200, s: 0 }, { x: 2180, s: 1 }, { x: 3640, s: 3 }];
   var EXIT = { x: 3900, s: 3 };
-  var DRIPS = [{ x: 470, s: 0 }, { x: 1160, s: 0 }, { x: 1950, s: 1 }, { x: 2380, s: 2 }, { x: 3120, s: 3 }, { x: 3720, s: 3 }];
+  var DRIPS = [{ x: 470, s: 0 }, { x: 1160, s: 0 }, { x: 1950, s: 1 }, { x: 2440, s: 2 }, { x: 3120, s: 3 }, { x: 3720, s: 3 }];
+  // things you jump: gaps in the floor (miss and the party hauls you out), a fallen beam to clear, a low ledge to climb onto
+  var GAPS = [{ s: 0, x0: 548, x1: 630 }, { s: 2, x0: 2010, x1: 2090 }, { s: 3, x0: 3536, x1: 3610 }];
+  var BLOCKS = [{ s: 1, x0: 1540, x1: 1604, h: 24, k: 'beam' }, { s: 2, x0: 2250, x1: 2380, h: 40, k: 'ledge' }];
+  function gapAt(s, x) { for (var i = 0; i < GAPS.length; i++) { var g = GAPS[i]; if (g.s === s && x > g.x0 && x < g.x1) return g; } return null; }
+  function groundAt(s, x) {
+    var sg = SEG[s]; if (x < sg.x0 || x > sg.x1 || gapAt(s, x)) return null;
+    var y = sg.y;
+    BLOCKS.forEach(function (b) { if (b.s === s && x >= b.x0 && x <= b.x1) y = Math.min(y, sg.y - b.h); });
+    return y;
+  }
+  function pieces(s) {   // a ledge's floor minus its gaps
+    var out = [], a = SEG[s].x0;
+    GAPS.filter(function (g) { return g.s === s; }).sort(function (p, q) { return p.x0 - q.x0; }).forEach(function (g) { out.push([a, g.x0]); a = g.x1; });
+    out.push([a, SEG[s].x1]); return out;
+  }
+  // jump tuning (world units; Solar is ~78 tall)
+  var G = 1500, JV = 470, HOLD = .24, HOLD_G = .42, CROUCH = .09, HEAVY = 140;
   var SOUND = {
     chest: ['tink… tink…', 'a music box, slowing down', 'tink…'],
     asks: ['…thirty-three…', '…thirty-four…', '…thirty-four…', '…thirty-four…'],
@@ -216,9 +259,9 @@
   var VH = 540, VW = 960, S = 1, W = 0, H = 0, dpr = 1;
   var cam = { x: 0, y: 0 }, shake = { t: 0, m: 0 }, now = 0, last = 0;
   var P, FOL, crumbs, SH, dread, cardOpen, lights = false, lastTurn = -9, flick = 1, flickT = 0, backT = 0;
-  var dripS = [], parts = [], motes = [], CUES = [], heard = [], timers = [], thing = { a: 0 }, glitch = 0, said = {}, navT = -9;
-  var reveal = [];
-  var keys = { left: false, right: false, run: false }, padRun = false;
+  var dripS = [], parts = [], puffs = [], motes = [], CUES = [], heard = [], timers = [], thing = { a: 0 }, glitch = 0, said = {}, navT = -9;
+  var reveal = [], cBase = 0;
+  var keys = { left: false, right: false, run: false, jump: false }, padRun = false;
   var GAP = 13, STEP = 3;
   function hsh(i) { var v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); }
   function rnd(a, b) { return a + Math.random() * (b - a); }
@@ -227,12 +270,15 @@
 
   function reset() {
     DOORS = [{ x: 700, s: 0, k: 'chest' }, { x: 1650, s: 1, k: 'asks' }, { x: 2600, s: 2, k: 'shadow' }, { x: 2820, s: 3, k: 'rest' }, { x: 3470, s: 3, k: 'fake' }];
-    P = { x: 330, y: 380, s: 0, f: 1, st: 'walk', ph: 0, moving: false, run: false, vx: 0, vy: 0, a: 1, mv: null, stepN: 0, wasMoving: false };
-    crumbs = [];
-    for (var k = 60; k >= 0; k--) crumbs.push({ x: P.x - k * STEP, y: P.y, st: 'walk', run: false });
+    P = { x: 330, y: 380, s: 0, f: 1, st: 'walk', ph: 0, moving: false, run: false, vx: 0, vy: 0, a: 1, mv: null, stepN: 0, wasMoving: false,
+      jc: 0, jf: -1, sq: 0, landT: 0, landT0: 1, landK: 0, coy: 0, buf: 0, hold: 0, jumped: false, peakY: 380, safeX: 330, idle: 0, sweep: 0,
+      hs: 0, hsv: 0, hl: 0, hlv: 0, brT: 1.5, px: 330, py: 380 };
+    crumbs = []; cBase = 0; puffs = [];
+    for (var k = 60; k >= 0; k--) crumbs.push({ x: P.x - k * STEP, y: P.y, st: 'walk', run: false, jf: -1 });
     FOL = ['haechan', 'jungwon', 'minji'].map(function (id, i) {
-      var c = crumbs[crumbs.length - 1 - (i + 1) * GAP];
-      return { id: id, x: c.x, y: c.y, f: 1, ph: i * 1.3, moving: false, st: 'walk', run: false, look: 0, lookT: 2 + i * 1.7 };
+      var n = crumbs.length - 1 - (i + 1) * GAP, c = crumbs[n];
+      return { id: id, x: c.x, y: c.y, f: 1, ph: i * 1.3, moving: false, st: 'walk', run: false, look: 0, lookT: 2 + i * 1.7,
+        cn: n, hold: 0, jf: -1, sq: 0, landT: 0, landT0: 1, hop: -1, hopT: 0, hy: 0, hs: 0, hsv: 0, hl: 0, hlv: 0, brT: 2.2 + i * .9, px: c.x, py: c.y };
     });
     SH = [
       { s: 0, x: 1060, min: 900, max: 1300 }, { s: 1, x: 1900, min: 1480, max: 2060 },
@@ -249,32 +295,36 @@
   }
 
   /* ── Input ── */
-  var KEYMAP = { ArrowLeft: 'left', a: 'left', A: 'left', ArrowRight: 'right', d: 'right', D: 'right', ArrowUp: 'up', w: 'up', W: 'up', ArrowDown: 'down', s: 'down', S: 'down', ' ': 'act', Shift: 'run' };
+  var KEYMAP = { ArrowLeft: 'left', a: 'left', A: 'left', ArrowRight: 'right', d: 'right', D: 'right', ArrowUp: 'up', w: 'up', W: 'up', ArrowDown: 'down', s: 'down', S: 'down',
+    ' ': 'jump', e: 'act', E: 'act', Enter: 'act', Shift: 'run' };
   document.addEventListener('keydown', function (e) {
     if (cardOpen) { if (e.key === 'Escape') { e.preventDefault(); var b = document.querySelector('#cb button'); if (b) b.click(); } return; }
     var k = KEYMAP[e.key]; if (!k) return;
-    if (e.target && e.target.closest && e.target.closest('.ctrl, .top, a')) { if (k === 'act') return; }
+    if (e.target && e.target.closest && e.target.closest('.ctrl, .top, a')) { if (k === 'act' || k === 'jump') return; }
     e.preventDefault();
     if (k === 'left' || k === 'right' || k === 'run') keys[k] = true;
-    else if (!e.repeat) press(k);
+    else {
+      if (k === 'jump' || k === 'up') keys.jump = true;   // held = a higher jump
+      if (!e.repeat) press(k);
+    }
   });
-  document.addEventListener('keyup', function (e) { var k = KEYMAP[e.key]; if (k === 'left' || k === 'right' || k === 'run') keys[k] = false; if (e.key === 'Shift') keys.run = false; });
-  window.addEventListener('blur', function () { keys.left = keys.right = keys.run = false; });
+  document.addEventListener('keyup', function (e) { var k = KEYMAP[e.key]; if (k === 'left' || k === 'right' || k === 'run') keys[k] = false; if (k === 'jump' || k === 'up') keys.jump = false; if (e.key === 'Shift') keys.run = false; });
+  window.addEventListener('blur', function () { keys.left = keys.right = keys.run = keys.jump = false; });
   F.addEventListener('pointerdown', function (e) { if (!e.target.closest('.co, .pad')) F.focus({ preventScroll: true }); });
   Array.prototype.forEach.call(document.querySelectorAll('#pad button'), function (b) {
     var k = b.getAttribute('data-k');
     function on(e) { e.preventDefault(); if (cardOpen) return; b.classList.add('on');
       if (k === 'left' || k === 'right') keys[k] = true;
       else if (k === 'run') { padRun = !padRun; b.setAttribute('aria-pressed', padRun ? 'true' : 'false'); }
-      else press(k); }
-    function off() { if (k !== 'run' || !padRun) b.classList.remove('on'); if (k === 'left' || k === 'right') keys[k] = false; }
+      else { if (k === 'jump' || k === 'up') keys.jump = true; press(k); } }
+    function off() { if (k !== 'run' || !padRun) b.classList.remove('on'); if (k === 'left' || k === 'right') keys[k] = false; if (k === 'jump' || k === 'up') keys.jump = false; }
     b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointerleave', off); b.addEventListener('pointercancel', off);
     b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   });
 
   /* ── What's here (context for ↑ ↓ Space) ── */
   function here() {
-    if (P.st !== 'walk') return null;
+    if (P.st !== 'walk' || P.jc > 0) return null;
     var i, o;
     for (i = 0; i < LADDERS.length; i++) { o = LADDERS[i];
       if (P.s === o.a && Math.abs(P.x - o.x) < 24) return { k: 'ladDown', o: o, h: '↓ climb down' };
@@ -285,8 +335,16 @@
     for (i = 0; i < DOORS.length; i++) { o = DOORS[i];
       if (o.gone || (o.k === 'fake' && stage() < 3)) continue;
       if (P.s === o.s && Math.abs(P.x - o.x) < 26) return { k: 'door', o: o, h: o.v ? '↑ look again' : '↑ enter' }; }
-    for (i = 0; i < LAMPS.length; i++) { o = LAMPS[i]; if (P.s === o.s && Math.abs(P.x - o.x) < 46) return { k: 'lamp', o: o, h: 'Space · rest' }; }
+    for (i = 0; i < LAMPS.length; i++) { o = LAMPS[i]; if (P.s === o.s && Math.abs(P.x - o.x) < 46) return { k: 'lamp', o: o, h: 'E · rest' }; }
     if (P.s === EXIT.s && Math.abs(P.x - EXIT.x) < 34) return { k: 'exit', h: '↓ down to B14F' };
+    var j = jumpAhead(); if (j) return { k: 'jumpHint', h: 'Space · jump' };
+    return null;
+  }
+  // something to jump just ahead of Solar (gap edge, beam or ledge face)
+  function jumpAhead() {
+    var i, o, fx = P.f > 0;
+    for (i = 0; i < GAPS.length; i++) { o = GAPS[i]; if (o.s === P.s && (fx ? o.x0 - P.x : P.x - o.x1) > -2 && (fx ? o.x0 - P.x : P.x - o.x1) < 70) return { k: 'gap', o: o }; }
+    for (i = 0; i < BLOCKS.length; i++) { o = BLOCKS[i]; var gy = groundAt(P.s, P.x); if (o.s === P.s && gy !== null && gy > SEG[o.s].y - o.h && (fx ? o.x0 - P.x : P.x - o.x1) > -2 && (fx ? o.x0 - P.x : P.x - o.x1) < 60) return { k: o.k, o: o }; }
     return null;
   }
   function press(k) {
@@ -301,6 +359,7 @@
       if (c.k === 'stUp') return stairs(c.o, -1);
       if (c.k === 'door') { P.st = 'enter'; P.et = 0; P.door = c.o; P.x += (c.o.x - P.x) * .6; return; }
     }
+    if (k === 'up' || k === 'jump') return tryJump();
     if (k === 'act') {
       var e = shadowInFront();
       if (e) return contact(e, true);
@@ -322,6 +381,7 @@
   function update(dt) {
     var st0 = stage();
     upPlayer(dt);
+    poseP(dt);
     record();
     upFollowers(dt);
     upShadows(dt);
@@ -352,21 +412,67 @@
     if (c && c.k === 'door' && !c.o.v) nav('door', 'A door. Something on the other side is making noise.');
     if (c && c.k === 'lamp') nav('lamp', 'A lamp. Sit a minute. I can see all of you again.');
     if (c && c.k === 'exit') nav('exit', 'That\'s the way down to the next floor.');
+    if (c && c.k === 'jumpHint') {
+      var ja = jumpAhead();
+      if (ja && ja.k === 'gap') nav('gap', 'The floor just stops there. Jump it. Hold it longer to go further.');
+      if (ja && ja.k === 'beam') nav('beam', 'Something came down across the path. Over it, carefully.');
+      if (ja && ja.k === 'ledge') nav('ledge', 'A step up. You\'ll have to jump onto it.');
+    }
+    upSway(P, dt);
+    upIdle(dt);
     // reveal the strip map where Solar walks
     if (P.st === 'walk') { var r = reveal[P.s]; r[0] = Math.min(r[0], P.x - 260); r[1] = Math.max(r[1], P.x + 260); }
   }
   var ambT = 2;
   function upPlayer(dt) {
     var dir = (keys.right ? 1 : 0) - (keys.left ? 1 : 0), mv = P.mv;
-    P.moving = false;
-    if (P.st === 'walk') {
+    P.moving = false; P.px = P.x; P.py = P.y;
+    if (P.landT > 0) P.landT -= dt;
+    P.buf -= dt;
+    if (P.st === 'walk' && P.jc > 0) {   // crouch: the anticipation before take-off
+      P.jc -= dt;
+      if (dir && dir !== P.f) { P.f = dir; lastTurn = now; }
+      if (P.jc <= 0) takeoff(dir);
+    } else if (P.st === 'walk') {
       P.run = (keys.run || padRun) && dir !== 0;
       if (dir && dir !== P.f) { P.f = dir; lastTurn = now; }
-      var seg = SEG[P.s], nx = P.x + dir * (P.run ? 230 : 125) * dt;
+      var lk = P.landT > 0 ? (P.landK > .9 && P.landT > P.landT0 - .12 ? 0 : 1 - .45 * P.landT / P.landT0) : 1;   // a heavy landing roots her a moment
+      var seg = SEG[P.s], nx = P.x + dir * (P.run ? 230 : 125) * dt * lk;
       if (seg.dropR && dir > 0 && nx > seg.x1 - 10) { P.x = nx; fall(); return; }
       nx = clamp(nx, seg.x0 + 10, seg.x1 - 10);
+      var gN = groundAt(P.s, nx);
+      var gF = dir ? groundAt(P.s, nx + dir * 7) : gN;   // the toe meets it first
+      if (gF !== null && gF < P.y - 4) { nx = P.x; gN = groundAt(P.s, nx); }   // the face of a beam or ledge: jump it
       var d = Math.abs(nx - P.x); P.moving = d > .01; P.x = nx;
+      if (gN === null || gN > P.y + 4) {   // walked off: into a gap or down off a ledge (a short grace to still jump)
+        P.st = 'air'; P.vx = dir * (P.run ? 230 : 125); P.vy = 0; P.coy = .1; P.jumped = false; P.peakY = P.y; P.hold = 0;
+        return;
+      }
+      P.y = gN; P.safeX = P.x;
       if (P.moving) advance(d / (P.run ? 34 : 24) * Math.PI, true);
+    } else if (P.st === 'air') {
+      P.coy -= dt; P.moving = true;
+      if (dir && dir !== P.f) { P.f = dir; lastTurn = now; }
+      var tv = dir * ((keys.run || padRun) ? 230 : 125), ac = (dir ? 560 : 200) * dt;   // a little air control
+      P.vx += clamp(tv - P.vx, -ac, ac);
+      var held = keys.jump && P.hold > 0 && P.vy < 0;
+      P.hold = keys.jump ? P.hold - dt : 0;
+      P.vy = Math.min(900, P.vy + G * (held ? HOLD_G : 1) * dt);
+      var sg = SEG[P.s], ax = P.x + P.vx * dt, ay = P.y + P.vy * dt;
+      if (sg.dropR && ax > sg.x1 - 10) { P.x = ax; P.y = ay; P.st = 'fall'; P.fy0 = sg.y; return; }
+      if (ax < sg.x0 + 10 || ax > sg.x1 - 10) { ax = clamp(ax, sg.x0 + 10, sg.x1 - 10); P.vx = 0; }
+      var gW = groundAt(P.s, ax + (P.vx > 1 ? 7 : P.vx < -1 ? -7 : 0));
+      if (gW !== null && gW < Math.min(P.y, ay) - 1) { ax = P.x; P.vx = 0; }   // bumped the side of something
+      P.x = ax;
+      var gL = groundAt(P.s, P.x);
+      if (P.vy >= 0 && gL !== null && ay >= gL && P.y <= gL + 2) { land(gL, false); return; }
+      P.y = ay; P.peakY = Math.min(P.peakY, P.y);
+      if (gL === null && P.y > sg.y + 26) { P.st = 'pit'; P.pt = 0; P.pitG = gapAt(P.s, P.x); }
+    } else if (P.st === 'pit') {
+      P.pt += dt; P.moving = true;
+      P.vy = Math.min(900, P.vy + G * dt); P.y += P.vy * dt; P.x += P.vx * .3 * dt;
+      P.a = Math.max(0, 1 - P.pt / .4);
+      if (P.pt > .55) rescue();
     } else if (P.st === 'climb') {
       P.x += (mv.x - P.x) * Math.min(1, dt * 14);
       var dy = mv.y1 - P.y, sp = 95 * dt;
@@ -380,18 +486,60 @@
       if (mv.u >= 1) { P.s = mv.s1; P.st = 'walk'; P.mv = null; }
     } else if (P.st === 'fall') {
       P.vy += 1500 * dt; P.x += P.vx * dt; P.y += P.vy * dt; P.moving = true;
-      var land = null;
-      SEG.forEach(function (sg, i) { if (sg.y > P.fy0 + 10 && P.x >= sg.x0 && P.x <= sg.x1 && (!land || sg.y < SEG[land].y)) land = i; });
-      if (land !== null && P.y >= SEG[land].y) {
-        P.y = SEG[land].y; P.s = land; P.st = 'walk';
-        doShake(12, .45); dust(P.x, P.y, 16);
-        cue('thud', P.x, P.y - 40, 'thud');
+      var ls = null;
+      SEG.forEach(function (sg, i) { if (sg.y > P.fy0 + 10 && P.x >= sg.x0 && P.x <= sg.x1 && groundAt(i, P.x) !== null && (ls === null || sg.y < SEG[ls].y)) ls = i; });
+      if (ls !== null && P.y >= groundAt(ls, P.x)) {
+        P.s = ls; land(groundAt(ls, P.x), true);
+        doShake(12, .45); dust(P.x, P.y, 10);
         nav('landed', 'Careful! That ledge just ends. Everyone okay? …Everyone\'s okay. You can\'t climb back up that.', true);
       }
     } else if (P.st === 'enter') {
       P.et += dt; P.a = Math.max(0, 1 - P.et / .4);
       if (P.et > .45) card(CARDS.door(P.door));
     }
+  }
+  // the frame Solar shows (jump sheet order: 0 crouch, 1 take-off, 2 rise, 3 peak, 4 fall, 5 land) and her squash / stretch
+  function poseP(dt) {
+    if (P.st === 'walk' && P.jc > 0) { P.jf = 0; P.sq = .55; }
+    else if (P.st === 'air') { P.jf = airFrame(P.jt, P.vy, P.jumped); P.sq = P.jf === 1 ? -.6 : P.jf === 2 ? -.25 : 0; P.jt += dt; }
+    else if (P.st === 'pit' || P.st === 'fall') { P.jf = 4; P.sq = 0; }
+    else if (P.st === 'walk' && P.landT > 0) { P.jf = 5; P.sq = P.landK * P.landT / P.landT0; }
+    else { P.jf = -1; P.sq = 0; }
+  }
+  function airFrame(jt, vy, jumped) { return jumped && jt < .07 ? 1 : vy < -140 ? 2 : vy < 140 ? 3 : 4; }
+  function tryJump() {
+    if (cardOpen) return;
+    if (P.st === 'walk' && P.jc <= 0) { P.jc = RM ? .05 : CROUCH; P.idle = 0; return; }
+    if (P.st === 'air' && P.coy > 0 && !P.jumped) { takeoff((keys.right ? 1 : 0) - (keys.left ? 1 : 0)); return; }
+    if (P.st === 'air') P.buf = .14;   // pressed just before landing: jump again on touch-down
+  }
+  function takeoff(dir) {
+    P.st = 'air'; P.vy = -JV; P.vx = dir * ((keys.run || padRun) ? 230 : 125); P.hold = keys.jump ? HOLD : 0;
+    P.jt = 0; P.jumped = true; P.coy = 0; P.peakY = P.y; P.jx0 = P.x; P.pj0 = true;
+    dust(P.x, P.y, 4);
+  }
+  function land(g, fromDrop) {
+    var h = g - P.peakY, heavy = fromDrop || h > HEAVY;
+    P.y = g; P.st = 'walk'; P.vy = 0; P.vx = 0; P.safeX = P.x;
+    P.landT = P.landT0 = heavy ? .28 : .15; P.landK = heavy ? 1 : .6;
+    dust(P.x, g, heavy ? 16 : 7);
+    if (heavy) { if (!fromDrop) doShake(5, .25); cue('thud', P.x, g - 40, 'thud'); } else cue('tp.', P.x - P.f * 4, g - 4, 'step');
+    var lc = crumbs[crumbs.length - 1];
+    if (lc && lc.st === 'air') crumbs.push({ x: P.x, y: g, st: 'air', jf: 4, run: P.run, j1: heavy ? 2 : 1 });   // the trail ends on the ground, so the party lands where she did
+    if (P.jumped && Math.abs(P.x - P.jx0) < 30) FOL.forEach(function (m, i) { if (m.hop < 0) m.hopT = .14 + i * .13 + rnd(0, .08); });   // she hopped on the spot: they copy her, a beat apart
+    P.jumped = false;
+    if (P.buf > 0) { P.buf = 0; P.jc = RM ? .05 : CROUCH; }
+  }
+  function rescue() {   // missed: the party hauls her back up on the side she came from
+    var g = P.pitG || gapAt(P.s, P.x) || { x0: P.x - 40, x1: P.x + 40 };
+    P.x = P.safeX < (g.x0 + g.x1) / 2 ? g.x0 - 22 : g.x1 + 22;
+    P.y = groundAt(P.s, P.x); if (P.y === null) P.y = SEG[P.s].y;
+    P.st = 'walk'; P.a = 1; P.vx = P.vy = 0; P.landT = P.landT0 = .22; P.landK = .8; P.jumped = false;
+    while (crumbs.length > 2) { var lc = crumbs[crumbs.length - 1]; if (lc.st === 'walk' && lc.y <= SEG[P.s].y + 1) break; crumbs.pop(); }
+    FOL.forEach(function (m) { m.j0Seen = 0; });
+    dread = clamp(dread + 5, 0, 100); doShake(4, .2); dust(P.x, P.y, 8);
+    cue('hands. a sleeve. up.', P.x, P.y - 70, 'close');
+    nav('pit' + Math.floor(now), 'Got you. Don\'t look down there. Hold the jump longer to clear it.', true);
   }
   function advance(dp, steps) {
     var before = Math.floor(P.ph / Math.PI);
@@ -400,23 +548,59 @@
   }
   function fall() { P.st = 'fall'; P.vx = P.f * 95; P.vy = -90; P.fy0 = P.y; }
   function record() {
-    var lc = crumbs[crumbs.length - 1], dx = P.x - lc.x, dy = P.y - lc.y, d = Math.hypot(dx, dy);
-    var st = P.st === 'climb' || P.st === 'fall' ? P.st : 'walk';
+    if (P.st === 'pit') return;   // never lay a trail into a pit
+    var air = P.st === 'air';
+    var lc = crumbs[crumbs.length - 1], dx = P.x - lc.x, dy = P.y - lc.y, d = air ? Math.abs(dx) : Math.hypot(dx, dy);
+    var st = P.st === 'climb' || P.st === 'fall' || air ? P.st : 'walk';
+    // in the air the trail is laid by distance across, so a jump on the spot doesn't drag the party forward
     while (d >= STEP) {
-      lc = { x: lc.x + dx / d * STEP, y: lc.y + dy / d * STEP, st: st, run: P.run };
-      crumbs.push(lc); dx = P.x - lc.x; dy = P.y - lc.y; d = Math.hypot(dx, dy);
+      var u = STEP / d;
+      lc = { x: lc.x + dx * u, y: lc.y + dy * u, st: st, run: P.run, jf: air ? P.jf : -1 };
+      if (P.pj0 && air) { lc.j0 = 1; P.pj0 = false; }
+      crumbs.push(lc); dx = P.x - lc.x; dy = P.y - lc.y; d = air ? Math.abs(dx) : Math.hypot(dx, dy);
     }
-    if (crumbs.length > 300) crumbs.splice(0, crumbs.length - 300);
+    if (crumbs.length > 300) { var cut = crumbs.length - 300; crumbs.splice(0, cut); cBase += cut; }
   }
+  function crumbAt(n) { var i = clamp(Math.floor(n) - cBase, 0, crumbs.length - 1); return crumbs[i]; }
   function upFollowers(dt) {
-    var s = stage();
+    var s = stage(), lastN = cBase + crumbs.length - 1;
     FOL.forEach(function (m, i) {
-      var c = crumbs[Math.max(0, crumbs.length - 1 - (i + 1) * GAP)];
-      var dx = c.x - m.x, dy = c.y - m.y, d = Math.hypot(dx, dy);
+      m.px = m.x; m.py = m.y;
+      if (m.cn < cBase) m.cn = cBase;
+      var tgt = lastN - (i + 1) * GAP, cur = crumbAt(m.cn);
+      // never stop mid-air: once Solar is down, carry on to the landing; while in the air, keep moving along the arc
+      if (P.st === 'walk') while (tgt < lastN && crumbAt(tgt).st === 'air') tgt++;
+      if (cur.st === 'air') tgt = Math.max(tgt, Math.min(lastN, m.cn + 44 * dt));
+      if (m.landT > 0) m.landT -= dt;
+      if (m.hold > 0) m.hold -= dt;   // their own crouch at the lip, then they go
+      else if (tgt > m.cn) {
+        var nn = Math.min(tgt, m.cn + 130 * dt), k;
+        for (k = Math.floor(m.cn) + 1; k <= Math.floor(nn); k++) {
+          var ck = crumbAt(k);
+          if (ck.j0 && m.j0Seen !== k) { nn = k - 1; m.hold = .07 + rnd(0, .07) + i * .025; m.j0Seen = k; break; }
+          if (ck.j1) { m.landT = m.landT0 = ck.j1 > 1 ? .26 : .15; dust(ck.x, ck.y, ck.j1 > 1 ? 9 : 4); if (ck.j1 > 1 && !RM) doShake(2, .12); }
+        }
+        if (nn > m.cn) m.cn = nn;
+        if (m.j0Seen && m.cn >= m.j0Seen) m.j0Seen = 0;
+      }
+      m.cn = Math.min(m.cn, lastN);
+      var c0 = crumbAt(m.cn), c1 = crumbAt(m.cn + 1), fr = m.cn - Math.floor(m.cn);
+      if (Math.floor(m.cn) + 1 > lastN) fr = 0;
+      var c = c0, nx = c0.x + (c1.x - c0.x) * fr, ny = c0.y + (c1.y - c0.y) * fr;
+      var dx = nx - m.x, dy = ny - m.y, d = Math.hypot(dx, dy);
       m.moving = d > .05;
-      if (m.moving) { m.ph += d / (c.run ? 34 : 24) * Math.PI; if (Math.abs(dx) > .05 && c.st !== 'climb') m.f = dx > 0 ? 1 : -1; }
-      if (m.st === 'fall' && c.st === 'walk') { dust(c.x, c.y, 8); if (!RM) doShake(3, .15); }
-      m.x = c.x; m.y = c.y; m.st = c.st; m.run = c.run;
+      if (m.moving && c.st !== 'air') { m.ph += d / (c.run ? 34 : 24) * Math.PI; }
+      if (m.moving && Math.abs(dx) > .05 && c.st !== 'climb') m.f = dx > 0 ? 1 : -1;
+      if (m.st === 'fall' && c.st === 'walk') { dust(c.x, c.y, 8); if (!RM) doShake(3, .15); m.landT = m.landT0 = .26; }
+      m.x = nx; m.y = ny; m.st = c.st; m.run = c.run;
+      // their pose: crouch at the lip, the trail's jump frames in the air, a squash on landing, or a hop of their own
+      if (m.hold > 0) { m.jf = 0; m.sq = .5; }
+      else if (c.st === 'air') { m.jf = c.jf; m.sq = c.jf === 1 ? -.5 : c.jf === 2 ? -.2 : 0; }
+      else if (m.landT > 0) { m.jf = 5; m.sq = .6 * m.landT / m.landT0; }
+      else { m.jf = -1; m.sq = 0; }
+      upHop(m, dt);
+      upSway(m, dt);
+      breath(m, m.id, dt);
       // glancing back: idle more often; at Wrong the last one keeps looking toward the thing
       m.lookT -= dt;
       if (s >= 2 && i === FOL.length - 1 && thing.a > .3) { m.look = 1; m.lookT = 1; return; }
@@ -427,11 +611,49 @@
       }
     });
   }
+  // a follower's own little hop when Solar jumps on the spot
+  function upHop(m, dt) {
+    if (m.hop < 0) { if (m.hopT > 0 && m.st === 'walk' && !m.moving) { m.hopT -= dt; if (m.hopT <= 0) m.hop = 0; } m.hy = 0; return; }
+    m.hop += dt; var t = m.hop;
+    if (t < .08) { m.jf = 0; m.sq = .5; m.hy = 0; }
+    else if (t < .48) { var u = (t - .08) / .4; m.hy = -Math.sin(Math.PI * u) * 30; m.jf = u < .12 ? 1 : u < .4 ? 2 : u < .6 ? 3 : 4; m.sq = m.jf === 1 ? -.5 : 0; }
+    else if (t < .62) { m.hy = 0; m.jf = 5; m.sq = .6 * (.62 - t) / .14; if (!m.hopDust) { m.hopDust = 1; dust(m.x, m.y, 4); } }
+    else { m.hop = -1; m.hy = 0; m.hopDust = 0; }
+  }
+  // hair and coat-tail lag: a damped spring on how fast they move across (hs) and up / down (hl)
+  function upSway(e, dt) {
+    if (!dt) return;
+    var yy = e.y + (e.hy || 0), vx = (e.x - e.px) / dt, vy = (yy - (e.pyy == null ? yy : e.pyy)) / dt; e.pyy = yy;
+    if (Math.abs(vx) > 600) vx = 0; if (Math.abs(vy) > 1400) vy = 0;   // teleports (rescue, test hook)
+    var ht = clamp(Math.abs(vx) / 230, 0, 1.2) + (RM ? 0 : Math.sin(now * 1.3 + CH[e.id || 'solar'].off * 2) * .1);
+    var lt = clamp(vy / 600, -.6, 1);
+    if (RM) { e.hs = ht; e.hl = lt; return; }
+    e.hsv += ((ht - e.hs) * 60 - e.hsv * 7) * dt; e.hs += e.hsv * dt;
+    e.hlv += ((lt - e.hl) * 70 - e.hlv * 8) * dt; e.hl += e.hlv * dt;
+  }
+  // breath puffs: the Well is cold; quicker when running
+  function breath(e, id, dt) {
+    e.brT -= dt * (e.run && e.moving ? 2.4 : 1);
+    if (e.brT > 0) return;
+    e.brT = rnd(2.3, 3.4);
+    if (e.st !== 'walk' || e.a === 0) return;
+    var k = CH[id].h, hx = e.x + e.f * 8 * k, hy = e.y + (e.hy || 0) - 60 * k + (e.jf === 0 || e.jf === 5 ? 8 : 0);
+    for (var i = 0; i < 3; i++) puffs.push({ x: hx + e.f * i * 2, y: hy + rnd(-1, 1), vx: e.f * (rnd(10, 22) + (e.moving ? 40 : 0)), vy: rnd(-10, -4), r: 2 + i, l: 1.3 + i * .15, m: 1.3 + i * .15 });
+  }
+  // standing still a while: Solar sweeps the phone light up and down the dark
+  function upIdle(dt) {
+    var still = P.st === 'walk' && !P.moving && P.jc <= 0 && P.landT <= 0;
+    P.idle = still ? P.idle + dt : 0;
+    var tw = !RM && P.idle > 4 ? Math.sin((P.idle - 4) * 1.15) * .5 * Math.min(1, (P.idle - 4) * .8) : 0;
+    P.sweep += (tw - P.sweep) * Math.min(1, dt * 6);
+    if (P.idle > 6.5) nav('sweep', 'Looking for something? …I\'ll keep watching the dark ahead.');
+    breath(P, 'solar', dt);
+  }
   function upShadows(dt) {
     SH.forEach(function (e) {
       if (!e.alive) { if (e.die > 0) e.die -= dt; return; }
       e.t += dt;
-      var same = e.s === P.s && P.st === 'walk', dx = P.x - e.x, ad = Math.abs(dx), sg = SEG[e.s];
+      var same = e.s === P.s && (P.st === 'walk' || P.st === 'air'), dx = P.x - e.x, ad = Math.abs(dx), sg = SEG[e.s];
       var facing = (dx > 0 ? 1 : -1) === e.dir;
       if (e.st === 'wander') {
         e.x += e.dir * 26 * dt;
@@ -446,7 +668,7 @@
         e.x = clamp(e.x + e.dir * 64 * dt, sg.x0 + 20, sg.x1 - 20);
         if (!same || ad > 480) e.st = 'wander';
       }
-      if (same && ad < 26 && !cardOpen) contact(e, false);
+      if (same && ad < 26 && P.st === 'walk' && !cardOpen) contact(e, false);   // jumping over one is a dodge
     });
   }
   function shadowInFront() {
@@ -467,6 +689,7 @@
     var rg = rig('solar', P.x, P.y, P.f, poseOf(P, 'solar'));
     LO.x = rg.hand[0]; LO.y = rg.hand[1];
     LO.a = P.st === 'climb' ? Math.PI / 2 : (P.f > 0 ? .1 : Math.PI - .1);
+    if (P.st !== 'climb') LO.a += P.sweep * P.f;
     if (backT > 0) LO.a += Math.PI;
     LO.r = 360 * (P.st === 'enter' ? P.a : 1);
   }
@@ -489,13 +712,29 @@
   /* ── Stand-in figures: articulated silhouettes ── */
   function J(x, y, a, l, f) { return [x + Math.sin(a) * l * f, y + Math.cos(a) * l]; }
   function poseOf(m, id) {
-    return { st: m.st === 'stairs' || m.st === 'enter' ? 'walk' : m.st, ph: m.ph, run: m.run, moving: m.moving, look: m.look || 0, phone: id === 'solar' };
+    var st = m.st === 'stairs' || m.st === 'enter' || m.st === 'air' || m.st === 'pit' ? 'walk' : m.st;
+    return { st: st, ph: m.ph, run: m.run, moving: m.moving, look: m.look || 0, phone: id === 'solar', jf: m.jf == null ? -1 : m.jf,
+      sq: m.sq || 0, hs: m.hs || 0, hl: m.hl || 0, sweep: m.sweep || 0, idle: m.idle || 0 };
   }
+  // jump frames (same order as the jump sheet): thigh / knee bend / upper arm / forearm offset per leg or arm [back, front], lean
+  var JPOSE = [
+    { th: [.95, .7],   kn: [1.7, 1.5],  ua: [-.75, -.55], fa: [.35, .35], lean: .45 },   // 0 crouch
+    { th: [-.35, .12], kn: [.15, .5],   ua: [2.4, 1.95],  fa: [.2, .2],   lean: .14 },   // 1 take-off
+    { th: [1.1, -.15], kn: [1.55, .35], ua: [2.6, -.5],   fa: [.3, .45],  lean: .05 },   // 2 rise
+    { th: [.9, .55],   kn: [1.75, 1.4], ua: [1.75, 1.25], fa: [.6, .6],   lean: 0 },     // 3 peak
+    { th: [.35, -.22], kn: [.55, .3],   ua: [2.5, 2.1],   fa: [.2, .25],  lean: -.08 },  // 4 fall
+    { th: [1.05, .8],  kn: [1.95, 1.7], ua: [.9, .6],     fa: [.5, .5],   lean: .5 }     // 5 land
+  ];
   function rig(id, x, y, f, o) {
     var ch = CH[id], k = ch.h, t = now + ch.off, q = o.ph;
     var LT = 16 * k, LS = 16 * k, TOR = 22 * k, UA = 11 * k, FA = 10 * k, HR = 7.2 * k;
     var th = [0, 0], kn = [0, 0], ua = [0, 0], fa = [0, 0], lean = 0, bob = 0, br = 0, i;
-    if (o.st === 'climb') {
+    var jp = o.jf >= 0 && o.st !== 'climb' && o.st !== 'fall' ? JPOSE[o.jf] : null;
+    if (jp) {
+      var fl = RM ? 0 : Math.sin(t * 16);
+      for (i = 0; i < 2; i++) { th[i] = jp.th[i]; kn[i] = jp.kn[i]; ua[i] = jp.ua[i] + (o.jf === 4 ? fl * .18 * (i ? -1 : 1) : 0); fa[i] = ua[i] + jp.fa[i]; }
+      lean = jp.lean;
+    } else if (o.st === 'climb') {
       for (i = 0; i < 2; i++) { var qc = q + i * Math.PI; th[i] = .5 + .35 * Math.sin(qc); kn[i] = 1.1; ua[i] = 2.75 + .28 * Math.sin(qc + Math.PI); fa[i] = ua[i] + .2; }
     } else if (o.st === 'fall') {
       for (i = 0; i < 2; i++) { th[i] = -.2 + i * .55; kn[i] = .9; ua[i] = 2.3 + .4 * Math.sin(t * 18 + i * 2); fa[i] = ua[i] + .5; }
@@ -509,8 +748,13 @@
       br = RM ? 0 : Math.sin(t * 1.7) * .9;
       for (i = 0; i < 2; i++) { th[i] = i ? .07 : -.07; kn[i] = .05; ua[i] = (i ? -.06 : .06) + (RM ? 0 : Math.sin(t * 1.2 + i) * .035); fa[i] = ua[i] + .14; }
     }
-    if (o.phone && o.st !== 'climb' && o.st !== 'fall') { ua[1] = 1.15 + (RM ? 0 : Math.sin(t * 2.2) * .03); fa[1] = 1.58; }
-    var hip = [x, y - (LT + LS) * .96 + bob];
+    if (o.phone && o.st !== 'climb' && o.st !== 'fall') { ua[1] = 1.15 - o.sweep * .7 + (RM ? 0 : Math.sin(t * 2.2) * .03) + (jp && o.jf >= 1 && o.jf <= 4 ? .3 : 0); fa[1] = ua[1] + .43; }
+    var hipDy = -(LT + LS) * .96 + bob;
+    if (jp) {   // jump frames: put the lower foot on the ground line (crouch / land) or at the body's feet (air)
+      var lowF = 0; for (i = 0; i < 2; i++) lowF = Math.max(lowF, Math.cos(th[i]) * LT + Math.cos(th[i] - kn[i]) * LS);
+      hipDy = -lowF;
+    }
+    var hip = [x, y + hipDy];
     var knee = [], foot = [], elb = [], hand = [];
     for (i = 0; i < 2; i++) { knee[i] = J(hip[0], hip[1], th[i], LT, f); foot[i] = J(knee[i][0], knee[i][1], th[i] - kn[i], LS, f); }
     var top = [hip[0] + Math.sin(lean) * TOR * f, hip[1] - Math.cos(lean) * TOR - br];
@@ -524,7 +768,10 @@
   function limb(c, a, b, d, w) { c.lineWidth = w; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.lineTo(d[0], d[1]); c.stroke(); }
   function shapes(c, r, add) {
     var k = r.k, i;
-    var back = 0, front = 1;
+    var back = 0, front = 1, hs = r.o.hs || 0, hl = r.o.hl || 0;
+    // coat tail: swings behind with speed, lifts on the way down
+    c.lineWidth = 3.4 * k + add; c.beginPath(); c.moveTo(r.hip[0] - r.f * 2, r.hip[1] - 4);
+    c.quadraticCurveTo(r.hip[0] - r.f * (5 + hs * 4), r.hip[1] + 3 - hl * 3, r.hip[0] - r.f * (6 + hs * 9), r.hip[1] + 9 - hl * 9); c.stroke();
     limb(c, r.sh, r.elb[back], r.hands[back], 4.4 * k + add);
     limb(c, r.hip, r.knee[back], r.foot[back], 6 * k + add);
     seg2(c, [r.hip[0], r.hip[1] + 2], r.top, 11 * k + add);
@@ -537,31 +784,44 @@
     c.beginPath(); c.moveTo(hx + hf * (R - 1), hy - 1); c.lineTo(hx + hf * (R + 2.2), hy + 1.6); c.lineTo(hx + hf * (R - 1), hy + 3); c.fill();
     var hair = CH[r.id].hair;
     if (hair === 'long') {
-      sway = r.o.moving ? Math.sin(r.q) * 3 : (RM ? 0 : Math.sin(r.t * 1.3) * 1.2);
-      var lift = r.o.run && r.o.moving ? 8 : 0;
+      sway = (r.o.moving && r.o.jf < 0 ? Math.sin(r.q) * 3 : (RM ? 0 : Math.sin(r.t * 1.3) * 1.2)) + hs * 6;
+      var lift = (r.o.run && r.o.moving ? 8 : 0) + hl * 14;
       c.beginPath(); c.arc(hx - hf * 1, hy - 1, R + 1, 0, 7); c.fill();
       c.lineWidth = 4.6 * k + add; c.beginPath(); c.moveTo(hx - hf * R * .7, hy - R * .5);
       c.quadraticCurveTo(hx - hf * (R + 7), hy + 2 - lift * .5, hx - hf * (R + 10 + lift) + sway * -hf, hy + 15 * k - lift); c.stroke();
     } else if (hair === 'fluffy') {
-      [[-.55, -.75], [.1, -.95], [.65, -.6], [-.9, -.15]].forEach(function (p) { c.beginPath(); c.arc(hx + p[0] * R * hf, hy + p[1] * R, R * .55 + add / 2, 0, 7); c.fill(); });
+      [[-.55, -.75], [.1, -.95], [.65, -.6], [-.9, -.15]].forEach(function (p, j) { var bx = j === 3 || p[0] < 0 ? hs * 1.4 : hs * .5; c.beginPath(); c.arc(hx + (p[0] * R - bx) * hf, hy + p[1] * R - hl * (1 + j * .4), R * .55 + add / 2, 0, 7); c.fill(); });
     } else if (hair === 'fringe') {
       c.beginPath(); c.arc(hx - hf * .8, hy - 1.2, R + .6, Math.PI, 2 * Math.PI); c.fill();
-      c.beginPath(); c.moveTo(hx - hf * R, hy - R * .7); c.lineTo(hx + hf * (R + 1.5), hy - R * .55); c.lineTo(hx + hf * R * .5, hy + 1.5); c.fill();
+      c.beginPath(); c.moveTo(hx - hf * R, hy - R * .7); c.lineTo(hx + hf * (R + 1.5 - hs * 1.2), hy - R * .55 - hl * 2.5); c.lineTo(hx + hf * (R * .5 - hs), hy + 1.5 - hl * 3); c.fill();
     } else if (hair === 'bob') {
       c.beginPath(); c.arc(hx - hf * .6, hy - .8, R + 1.4, Math.PI * .95, Math.PI * 2.05); c.fill();
-      c.beginPath(); c.rect(hf > 0 ? hx - R - 1.6 : hx - 1, hy - 2, R + 2.6, R + 3); c.fill();
+      c.beginPath(); c.rect(hf > 0 ? hx - R - 1.6 - hs * 1.5 : hx - 1 + hs * 1.5, hy - 2 - hl * 2, R + 2.6, R + 3 - hl * 2); c.fill();
     }
     limb(c, r.sh, r.elb[front], r.hands[front], 4.4 * k + add);
   }
+  // which sheet and frame a character shows (null = the drawn stand-in)
+  function spritePick(id, o) {
+    if (!SPRITES[id]) return null;
+    var s, n = function (s) { return s.sp.frames || 6; }, cyc = function (s) { return Math.floor((o.ph / (2 * Math.PI)) * n(s)) % n(s); };
+    if (o.jf >= 0 && (s = sheetFor(id, 'jump'))) return { s: s, fr: o.jf };
+    if ((o.jf === 0 || o.jf === 5) && (s = sheetFor(id, 'idle'))) return { s: s, fr: 4 };   // crouch from the idle sheet
+    if (o.st === 'climb') { s = sheetFor(id, 'climb') || sheetFor(id, 'walk'); return s ? { s: s, fr: cyc(s) } : null; }
+    if (o.moving && o.run && (s = sheetFor(id, 'run'))) return { s: s, fr: cyc(s) };
+    if (o.moving || o.jf >= 0) { s = sheetFor(id, 'walk'); return s ? { s: s, fr: o.moving && o.jf < 0 ? cyc(s) : 0 } : null; }
+    if ((s = sheetFor(id, 'idle'))) return { s: s, fr: o.look ? 2 : Math.abs(o.sweep) > .15 ? 5 : Math.floor((now + CH[id].off) / 1.7) % 2 };
+    s = sheetFor(id, 'walk'); return s ? { s: s, fr: 0 } : null;
+  }
   function drawFig(id, x, y, f, o, alpha, rim) {
     if (alpha <= .01) return;
-    var sp = SPRITES[id], im = SHEETS[id];
+    var pk = spritePick(id, o);
     cx.save(); cx.globalAlpha = alpha;
-    if (sp && im && im.complete && im.naturalWidth) {
-      var fr = o.moving ? Math.floor((o.ph / (2 * Math.PI)) * sp.frames) % sp.frames : 0;
-      var fw = im.naturalWidth / sp.cols, fh = im.naturalHeight / sp.rows, hh = 78 * CH[id].h * (sp.h || 1), ww = hh * fw / fh;
+    if (o.sq) { var sq = RM ? o.sq * .4 : o.sq; cx.translate(x, y); cx.scale(1 + .1 * sq, 1 - .15 * sq); cx.translate(-x, -y); }   // squash (+) / stretch (−) about the feet
+    if (pk) {
+      var sp = pk.s.sp, im = pk.s.im, cols = sp.cols || 3, rows = sp.rows || 2, fr = pk.fr % (sp.frames || 6);
+      var fw = im.naturalWidth / cols, fh = im.naturalHeight / rows, hh = 78 * CH[id].h * (sp.h || 1), ww = hh * fw / fh;
       cx.translate(x, y); if (f < 0) cx.scale(-1, 1);
-      cx.drawImage(im, (fr % sp.cols) * fw, Math.floor(fr / sp.cols) * fh, fw, fh, -ww / 2, -hh, ww, hh);
+      cx.drawImage(im, (fr % cols) * fw, Math.floor(fr / cols) * fh, fw, fh, -ww / 2, -hh, ww, hh);
       cx.restore(); return;
     }
     var r = rig(id, x, y, f, o);
@@ -615,14 +875,51 @@
     cx.fillStyle = '#0a0304'; cx.fillRect(-600, -400, 600, 2200); cx.fillRect(WORLD_W, -400, 600, 2200);
     // ledges
     SEG.forEach(function (s, si) {
-      cx.fillStyle = '#1b070a';
-      cx.beginPath(); cx.moveTo(s.x0, s.y);
-      cx.lineTo(s.x1, s.y);
-      for (var x = s.x1; x >= s.x0; x -= 40) cx.lineTo(x, s.y + 34 + hsh(x * .1 + si) * 26);
-      cx.closePath(); cx.fill();
-      cx.fillStyle = '#3d0e14'; cx.fillRect(s.x0, s.y, s.x1 - s.x0, 3);
-      for (var g = s.x0 + 30; g < s.x1; g += 70) { var h = hsh(g + si * 3); cx.fillStyle = 'rgba(10,3,4,.7)'; cx.fillRect(g + h * 30, s.y + 6 + h * 8, 18 + h * 30, 3); }
+      pieces(si).forEach(function (pc) {
+        var a = pc[0], b = pc[1];
+        cx.fillStyle = '#1b070a';
+        cx.beginPath(); cx.moveTo(a, s.y); cx.lineTo(b, s.y);
+        for (var x = b; x >= a; x -= 40) cx.lineTo(x, s.y + 34 + hsh(x * .1 + si) * 26);
+        cx.lineTo(a, s.y + 40); cx.closePath(); cx.fill();
+        cx.fillStyle = '#3d0e14'; cx.fillRect(a, s.y, b - a, 3);
+        for (var g = a + 30; g < b - 20; g += 70) { var h = hsh(g + si * 3); cx.fillStyle = 'rgba(10,3,4,.7)'; cx.fillRect(g + h * 30, s.y + 6 + h * 8, Math.min(18 + h * 30, b - g - h * 30), 3); }
+      });
       if (s.dropR) { cx.fillStyle = '#2a0509'; cx.fillRect(s.x1 - 6, s.y - 2, 6, 6); }
+    });
+    // gaps: broken lips and a pit that goes down past the light, breathing a little red
+    GAPS.forEach(function (g, gi) {
+      var y = SEG[g.s].y, gr = cx.createLinearGradient(0, y, 0, y + 260);
+      gr.addColorStop(0, '#050102'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      cx.fillStyle = gr; cx.fillRect(g.x0, y, g.x1 - g.x0, 260);
+      var pulse = RM ? .5 : .5 + .5 * Math.sin(now * 1.1 + gi * 2);
+      cx.fillStyle = 'rgba(74,10,18,' + (.12 + .1 * pulse).toFixed(3) + ')'; cx.fillRect(g.x0 + 8, y + 150, g.x1 - g.x0 - 16, 70);
+      cx.fillStyle = '#1b070a';
+      [[g.x0, 1], [g.x1, -1]].forEach(function (e) {   // jagged teeth hanging off each lip
+        cx.beginPath(); cx.moveTo(e[0], y);
+        for (var j = 0; j <= 4; j++) cx.lineTo(e[0] + e[1] * (j * 3 + hsh(gi * 9 + j) * 3), y + 6 + j * 9 + hsh(gi + j * 5) * 8);
+        cx.lineTo(e[0] - e[1] * 6, y + 46); cx.closePath(); cx.fill();
+      });
+      cx.fillStyle = '#4a0a12'; cx.fillRect(g.x0 - 4, y, 4, 2); cx.fillRect(g.x1, y, 4, 2);
+    });
+    // a fallen beam across the path, and a low ledge of piled masonry
+    BLOCKS.forEach(function (b) {
+      var y = SEG[b.s].y, w = b.x1 - b.x0;
+      if (b.k === 'beam') {
+        cx.fillStyle = '#26100d';
+        cx.beginPath(); cx.moveTo(b.x0 - 4, y); cx.lineTo(b.x0 + 2, y - b.h); cx.lineTo(b.x1 - 6, y - b.h + 1); cx.lineTo(b.x1 + 2, y - b.h + 6);
+        cx.lineTo(b.x1 + 8, y - b.h + 3); cx.lineTo(b.x1 + 5, y - 8); cx.lineTo(b.x1 + 10, y); cx.closePath(); cx.fill();   // splintered end on the right
+        cx.strokeStyle = '#4a1a16'; cx.lineWidth = 2; seg2(cx, [b.x0 + 2, y - b.h], [b.x1 - 6, y - b.h + 1], 2);
+        cx.strokeStyle = 'rgba(10,3,4,.8)'; cx.lineWidth = 1.2;
+        for (var k = 0; k < 3; k++) seg2(cx, [b.x0 + 6, y - b.h + 6 + k * 6], [b.x1 - 4, y - b.h + 7 + k * 6 + hsh(k) * 2], 1.2);
+        cx.fillStyle = '#6a1019'; cx.fillRect(b.x0 + w * .4, y - b.h - 4, 2, 5);   // a bent nail
+        cx.fillStyle = '#1b070a'; cx.beginPath(); cx.ellipse(b.x0 + 4, y - b.h / 2, 4, b.h / 2, 0, 0, 7); cx.fill();   // its sawn end
+      } else {
+        cx.fillStyle = '#1f080b'; cx.fillRect(b.x0, y - b.h, w, b.h + 3);
+        cx.fillStyle = '#4a1219'; cx.fillRect(b.x0, y - b.h, w, 3);
+        cx.fillStyle = 'rgba(10,3,4,.85)';
+        for (var r = 0; r < 3; r++) { var ry = y - b.h + 4 + r * 13, off = r % 2 ? 0 : 20; cx.fillRect(b.x0, ry + 11, w, 1.5); for (var bx = b.x0 + off; bx < b.x1; bx += 40) cx.fillRect(bx, ry, 1.5, 12); }
+        cx.fillStyle = '#1b070a'; cx.beginPath(); cx.moveTo(b.x1, y - b.h + 6); cx.lineTo(b.x1 + 10, y - 10); cx.lineTo(b.x1 + 16, y); cx.lineTo(b.x1, y); cx.fill();   // rubble spill
+      }
     });
     // ladders
     LADDERS.forEach(function (l) {
@@ -771,6 +1068,7 @@
   }
   function drawParts() {
     worldT(cx, 1);
+    puffs.forEach(function (p) { var a = .17 * (p.l / p.m) * Math.max(.3, lightAt(p.x, p.y)); cx.fillStyle = 'rgba(246,239,233,' + a.toFixed(3) + ')'; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill(); });
     parts.forEach(function (p) { var a = p.l / p.m; cx.fillStyle = 'rgba(' + p.c + ',' + (a * Math.max(.35, lightAt(p.x, p.y))).toFixed(3) + ')'; cx.fillRect(p.x, p.y, p.r, p.r); });
   }
   function render() {
@@ -785,7 +1083,7 @@
     // people: last in line first, Solar on top; lit by the phone spill, never fully gone
     for (var i = FOL.length - 1; i >= 0; i--) {
       var m = FOL[i], L = lightAt(m.x, m.y - 36);
-      drawFig(m.id, m.x, m.y, m.f, poseOf(m, m.id), Math.max(.45, Math.min(1, .35 + L)), .25 + L * .75);
+      drawFig(m.id, m.x, m.y + m.hy, m.f, poseOf(m, m.id), Math.max(.45, Math.min(1, .35 + L)), .25 + L * .75);
     }
     drawThing();
     SH.forEach(drawShadowE);
@@ -800,6 +1098,8 @@
   function doShake(m, t) { if (RM) return; shake.m = Math.max(shake.m, m); shake.t = Math.max(shake.t, t); shake.T = shake.t; }
   function upSmall(dt) {
     parts = parts.filter(function (p) { p.l -= dt; p.vy += 260 * dt; p.x += p.vx * dt; p.y += p.vy * dt; return p.l > 0; });
+    puffs = puffs.filter(function (p) { p.l -= dt; if (!RM) { p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 1 - dt * 1.6; p.r += dt * 5; } return p.l > 0; });
+    if (puffs.length > 60) puffs.splice(0, puffs.length - 60);
     DRIPS.forEach(function (d, i) {
       var ds = dripS[i], y = SEG[d.s].y;
       if (ds.y === null) { ds.next -= dt; if (ds.next <= 0) { ds.y = y - 264; ds.v = 0; } }
@@ -920,7 +1220,7 @@
     mpx.clearRect(0, 0, w, h);
     function X(x) { return 6 * dpr + x / WORLD_W * (w - 12 * dpr); } function Y(y) { return 5 * dpr + (y - 380) / 800 * (h - 10 * dpr); }
     mpx.lineWidth = 2 * dpr; mpx.strokeStyle = '#9a7f7c';
-    SEG.forEach(function (sg, i) { var r = reveal[i], a = Math.max(sg.x0, r[0]), b = Math.min(sg.x1, r[1]); if (b > a) { mpx.beginPath(); mpx.moveTo(X(a), Y(sg.y)); mpx.lineTo(X(b), Y(sg.y)); mpx.stroke(); } });
+    SEG.forEach(function (sg, i) { var r = reveal[i]; pieces(i).forEach(function (pc) { var a = Math.max(pc[0], r[0]), b = Math.min(pc[1], r[1]); if (b > a) { mpx.beginPath(); mpx.moveTo(X(a), Y(sg.y)); mpx.lineTo(X(b), Y(sg.y)); mpx.stroke(); } }); });
     mpx.strokeStyle = '#4a0a12';
     LADDERS.forEach(function (l) { if (l.x > reveal[l.a][0] && l.x < reveal[l.a][1]) { mpx.beginPath(); mpx.moveTo(X(l.x), Y(SEG[l.a].y)); mpx.lineTo(X(l.x), Y(SEG[l.b].y)); mpx.stroke(); } });
     mpx.fillStyle = '#d7102c';
@@ -1005,7 +1305,14 @@
   // test hook (read-only state + a teleport for checks)
   window.__wellWalk = { state: function () { return { x: Math.round(P.x), y: Math.round(P.y), s: P.s, st: P.st, dread: Math.round(dread), card: cardOpen, fol: FOL.map(function (m) { return [Math.round(m.x), m.st, m.look]; }) }; },
     step: function (n) { for (var i = 0; i < n; i++) { now += 1 / 60; if (!cardOpen) update(1 / 60); upSmall(1 / 60); upCues(1 / 60); } size(); render(); paintHud(); },
-    tp: function (x, s) { P.x = x; P.s = s; P.y = SEG[s].y; P.st = 'walk'; crumbs.push({ x: x, y: P.y, st: 'walk' }); } };
+    tp: function (x, s) { P.x = P.safeX = x; P.s = s; P.y = groundAt(s, x) === null ? SEG[s].y : groundAt(s, x); P.st = 'walk'; P.jc = P.landT = 0; crumbs.push({ x: x, y: P.y, st: 'walk', jf: -1 }); },
+    // hold or release a key as the player would: left, right, run, jump (press + hold), up, down, act
+    key: function (k, on) {
+      if (k === 'left' || k === 'right' || k === 'run') { keys[k] = on; return; }
+      if (k === 'jump' || k === 'up') keys.jump = on;
+      if (on) press(k);
+    },
+    jumpState: function () { return { st: P.st, jf: P.jf, y: Math.round(P.y), peak: Math.round(P.peakY), vy: Math.round(P.vy), landT: +P.landT.toFixed(2), fol: FOL.map(function (m) { return [Math.round(m.x), Math.round(m.y + m.hy), m.jf, m.st]; }) }; } };
   reset();
   requestAnimationFrame(frame);
 })();

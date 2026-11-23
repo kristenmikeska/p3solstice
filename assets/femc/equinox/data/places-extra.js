@@ -39,7 +39,9 @@
     'eqx-own-hand': '42% 50%', 'eqx-tale-book-solji': '45% 45%', 'eqx-the-plan': '42% 55%', 'eqx-what-you-hold': '38% 50%',
     'eqx-hair-down': '42% 45%',
     // art batch 16 (Nov 23)
-    'eqx-handle-first': '32% 45%', 'eqx-seventh-stair-three': '66% 45%'
+    'eqx-handle-first': '32% 45%', 'eqx-seventh-stair-three': '66% 45%',
+    // art batch 17 (Nov 23)
+    'eqx-from-behind': '56% 50%', 'eqx-whole-song': '42% 45%'
   });
   // Weather on Kat's Nov 21 backgrounds (weather.js placeKind): the cemetery, shrine and station steps are outdoors; Hagakure
   // and the graduation gym have no windows; the Well's floors are another world (no town weather).
