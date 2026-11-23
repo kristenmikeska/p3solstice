@@ -1093,6 +1093,7 @@
       { n: "They sat in the red with their hands over their headsets and listened to the field, and the field was quiet; and then, as the quiet went on, slowly, from far down, one creak, and a long pause, and another, and another, very slow, in the exact tempo of Fuuka's count. Counting on. Thirty. Thirty-one. Past the house. Past anybody living. Counting the rows." },
       { s: 'fuuka', f: 'sad', t: "*It's doing my count. It's been listening to me count the house every night and it's learned it and it's counting its own. It thinks they're the house. It thinks they're ours.*" },
       // CG: eqx-six-forty-one — a command room in red light, a cheap white wall clock stopped at 6:41, Fuuka in her chair with both hands pressed over her headset and bruised wrists showing below her cardigan sleeves, Chenle beside her leaning in with his glasses pushed up into his hair, the hand-drawn map hanging off the desk to the floor with small crosses at the ends of its rows.
+      { cg: 'eqx-six-forty-one' },
       { n: "Chenle was looking at Solar. Fuuka was looking at Solar. The field went on counting under them, patient, a creak and a pause, a creak and a pause." },
       { choose: [
         { t: "Keep counting, Fuuka. Out loud. Ours. Don't give it the room.", notes: 2, then: [
@@ -1111,6 +1112,7 @@
           { s: 'fuuka', f: 'sad', t: "*...I don't know who's here. I don't know who's here. That's what it's like for everybody else. All the time. How do you bear it.*" }
         ] }
       ] },
+      { cg: null },
       { n: "At one the red went, and the clock went on from wherever it had stopped." },
       { n: "Fuuka got up first. She stood with her hand on the back of her chair, and then she put it on the back of his, the cheap one, beside his shoulder, the way she had in October; and he didn't move; and she said, low, without looking at him, the thing Solar had known she'd say since the night of the twentieth." },
       { s: 'fuuka', f: 'sad', t: "He stays up after. Every night since. After I go down. He puts the headset back on at two and he listens to the field till it's light. To the rows. To the ones standing in them." },

@@ -986,6 +986,7 @@
       { n: "It was so warm in there. That was the thing. Out here on the mud it was the red hour, the steaming flats and the tide standing up in walls and the shapes in the water all turned to watch; and in there it was July, and the disco ball turned, and everybody was happy, and nobody went anywhere ever again." },
       { n: "Jaemin had his hand on Sunoo's sleeve. Not pulling. Just there. And he was looking at Solar. They both were. Akihiko, at the end of the carpet with his back to them and his fists up, didn't turn round. Haechan did. He looked at her across the carpet and gave her the smallest shake of his head, not no, not yes: *not mine either*." },
       // CG: eqx-paid-in-full — a strip of karaoke-bar carpet laid across flat grey steaming mud under a red sky, a row of lit booth doors beside it, the last door open on a warm room where two boys on a couch in summer clothes hold a note with their mouths open; in front of it Sunoo in a winter coat with his hand half raised and Jaemin holding his sleeve, Solar a step behind them, Haechan watching from the middle of the carpet and Akihiko at the far end with his back turned.
+      { cg: 'eqx-paid-in-full' },
       { choose: [
         { t: "Go in, then. It's warm. It's yours. Stay together.", notes: 2, tally: { cakes: 1 }, flag: 'eqx-js-floor-in', then: [
           { n: "It came out of her in the voice from the booth. The same one. She heard it come out and couldn't tell, for a second, which of them had said it, her or the room." },
@@ -1017,6 +1018,7 @@
           { n: "Nobody answered him. At the end of the carpet Akihiko took Sunoo's other arm without a word, and the four of them walked him off the mud like that, and behind them, all the way to the stairs, the note didn't stop." }
         ] }
       ] },
+      { cg: null },
       { place: 'Kirijo Guesthouse · Kitchen', time: 'Early Morning', bg: 'kirijo-guesthouse-lobby', music: 'tender', soft: true },
       { n: "At five, Sunoo opened." },
       { n: "He didn't go to bed. None of them did. They came up out of the Well at one and walked back down the hill in the five of them and sat in the guesthouse kitchen in the dark with the lamp on over the counter, and at five o'clock exactly, by the clock over the door, Sunoo got up and put on the green apron and turned the sign, and started cracking eggs." },

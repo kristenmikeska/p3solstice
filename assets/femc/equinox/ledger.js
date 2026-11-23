@@ -12,7 +12,7 @@
    - Where: the slots don't carry a place, so it is read off the slot and the day type (school / exam / off) the same way the
      field picks its screen (classroom, hallway, monorail, the dorm); the photo is an existing background.
    - Crossing out: confirming "Overwrite?" first copies the old line (date · time) into localStorage '<save key>-ledger'
-     ({ "3": ["Mon 4/12 · 19:30", …] }, newest first, three kept). The save slots themselves are never touched.
+     ({ "3": ["Mon 4/12 · 19:30", …] }, newest first, kept forever (Kat, Nov 23); the page shows the newest six and counts the rest). The save slots themselves are never touched.
    Motion: the new line writes itself in and the old one is struck through, only under :root:not(.eqx-still) (equinox/ui.js:
    reduced motion or the Performance setting). Look: equinox/ledger.css. */
 (function () {
@@ -33,7 +33,7 @@
   function readLog() { try { return JSON.parse(localStorage.getItem(logKey()) || '{}') || {}; } catch (e) { return {}; } }
   function strike(n, line) {
     if (!line) return;
-    try { const L = readLog(); L[n] = [line, ...(L[n] || [])].slice(0, 3); localStorage.setItem(logKey(), JSON.stringify(L)); } catch (e) {}
+    try { const L = readLog(); L[n] = [line, ...(L[n] || [])]; localStorage.setItem(logKey(), JSON.stringify(L)); } catch (e) {}
   }
 
   /* ── One line of the book: the slot's state read as the engine reads it ── */
@@ -150,7 +150,7 @@
       $('.eqx-facts').textContent = r.empty ? '' : [i.epi ? `Epilogue · ${i.epi}` : null, i.prologue ? 'Prologue' : i.lv ? `Solar Lv ${i.lv}` : 'Solar', i.ngp ? `New Game+ ${i.ngp}` : null,
         `Play ${i.play}`, r.at ? `signed ${new Date(r.at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}` : null].filter(Boolean).join(' · ');
       const struck = sel ? readLog()[sel] || [] : [];
-      $('.eqx-struck').innerHTML = struck.length ? `Crossed out: ${struck.map(s => `<s>${esc(s)}</s>`).join(' ')}` : '';
+      $('.eqx-struck').innerHTML = struck.length ? `Crossed out: ${struck.slice(0, 6).map(s => `<s>${esc(s)}</s>`).join(' ')}${struck.length > 6 ? ` and ${struck.length - 6} more` : ''}` : '';
       $('.eqx-struck').hidden = !struck.length;
       // The two buttons press the row's own Save / Load (so the engine's confirm step runs).
       const sb = card && card.querySelector('[data-save]'), lb = card && card.querySelector('[data-load]');
