@@ -34,7 +34,10 @@
     // art batch 14 (Nov 23)
     'eqx-two-seats': '60% 50%', 'eqx-jw-two-names': '35% 45%', 'eqx-jw-third-book': '62% 50%', 'eqx-allowed-both': '62% 45%',
     'eqx-mark-floured-upright': '22% 45%', 'eqx-coming-of-age-piano': '68% 40%', 'eqx-mark-coat-off': '68% 40%',
-    'eqx-kagami': '40% 50%', 'eqx-white-gloves': '38% 55%', 'eqx-hollow-fruit': '55% 45%'
+    'eqx-kagami': '40% 50%', 'eqx-white-gloves': '38% 55%', 'eqx-hollow-fruit': '55% 45%',
+    // art batch 15 (Nov 23)
+    'eqx-own-hand': '42% 50%', 'eqx-tale-book-solji': '45% 45%', 'eqx-the-plan': '42% 55%', 'eqx-what-you-hold': '38% 50%',
+    'eqx-hair-down': '42% 45%'
   });
   // Weather on Kat's Nov 21 backgrounds (weather.js placeKind): the cemetery, shrine and station steps are outdoors; Hagakure
   // and the graduation gym have no windows; the Well's floors are another world (no town weather).

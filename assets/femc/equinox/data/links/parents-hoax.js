@@ -1146,9 +1146,11 @@
       { n: "At eleven, the mothers' table." },
       { n: "Solar sat on the third stair, where you could see into the dining room through the open door without being in it, with her knees up and her chin on them. The lamp over the table. Solji at the end of it with the light turned her way, writing in English, her lips moving. Miseon at the far end with her back flat to the wall, writing in Korean, very fast, not moving her lips at all. And in the middle, in the lounge chair, propped upright on three cushions with the blue notebook on the table in front of her, her mother, with her pen in her hand and her eyes on the page and her mouth, every so often, shaping something low and slow that didn't come out." },
       // CG: eqx-mothers-table — late at night in a dormitory dining room under one hanging lamp, three women writing in one open blue school notebook between them: Solji Lee at the end with the lamp turned toward her, Miseon Lee with her back flat against the wall, and Mrs. Kim (Han Soyeon) in the middle propped upright on cushions in an armchair; Solar sitting on the stairs outside the open door, chin on her knees, watching.
+      { cg: 'eqx-mothers-table' },
       { n: "At five to twelve her mother looked up, straight at the stairs, as if she'd known all along." },
       { s: 'kim-mom', f: 'neutral', t: "Go to bed." },
       { n: "Solar didn't. Her mother looked at her a moment longer and then went back to the page." },
+      { cg: null },
       { n: "At midnight the room went red." },
       { n: "It went the way it always went, everything at once: the lamp, the clock over the door, the hum of the fridge through the wall; and the color of everything gone over to the color of the inside of an eyelid. And at the dining table, where three women had been sitting, there were three coffins. Upright, in their chairs, side by side, facing the door. The notebook lay open on the table between them where the hands had been. Three pens on the page." },
       { n: "Solar went in. She hadn't decided to. She stood at the end of the table and looked down at the book." },
@@ -1248,10 +1250,12 @@
         ] }
       ] },
       // CG: eqx-dont-turn-back — night, lantern-lit stone steps at a shrine seen from halfway: at the bottom under a torii hung with a new straw rope, Solar standing with her back to the climb; at the top, small against a red pillar, her mother Mrs. Kim (Han Soyeon) with her hands in her coat pockets, not following; between them, turned round on the steps, Mr. Kim (Kim Jaeseok) filming with a small camcorder, its red light on.
+      { cg: 'eqx-dont-turn-back' },
       { n: "Her father came down last, filming the backs of them, the only way he'd ever got either of them. At the bottom he played it back on the little screen with his glasses pushed up, and looked at it, and closed it, and didn't say what was on it." },
       { s: 'kim-dad', f: 'neutral', t: "...Good. That's a good one. That's the twentieth." },
       { s: 'kim-mom', f: 'neutral', t: "It isn't New Year." },
       { s: 'kim-dad', f: 'neutral', t: "It is in my book." },
+      { cg: null },
       { n: "They walked home along the river street, her mother in front, Solar in the middle, her father behind, catching up. Nobody held anybody. At the dorm door her mother went in first and didn't look back to see if Solar was coming, and Solar came." }
     ] },
 
@@ -1303,9 +1307,11 @@
       ] },
       { n: "She hung hers on the rack. Facing out. Halfway along, at eye height, with her bare hand, the seam round her wrist showing red at the edge of her cuff when she reached up, and she didn't pull the cuff down over it." },
       // CG: eqx-own-hand — a winter evening at a shrine's plaque rack under lanterns, a middle-aged woman, Mrs. Kim (Han Soyeon), hanging a small wooden ema with her bare hand, a thin red scar round her wrist showing at the cuff; her daughter Solar beside her looking at the plaque; behind them Mr. Kim (Kim Jaeseok) holding a small camcorder; one branch of white plum blossom over the rack.
+      { cg: 'eqx-own-hand' },
       { s: 'kim-dad', f: 'neutral', t: "One. Just one. The two of you at the rack. The twenty-first." },
       { s: 'kim-mom', f: 'neutral', t: "It isn't New Year." },
       { s: 'kim-dad', f: 'neutral', t: "It's been New Year every week since I bought the tapes." },
+      { cg: null },
       { n: "He lifted the camcorder. The little red light came on. Her mother stood with her back to the rack, upright, chin up, her bank face on, facing him, the way she'd faced him in December because she couldn't put her back to anything she couldn't see." },
       { n: "And then, at the last second, she turned round." },
       { n: "On purpose. Solar saw her decide it. She turned her back to the camera and to her husband and to the whole open dark at the top of the hill, the trees and the steps and the lanterns and the night, for one second, two, and looked away into the trees as if somebody had called her name from them; the way she'd done in eighteen New Years out of nineteen, and hadn't been able to do since November." },

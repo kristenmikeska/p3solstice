@@ -1122,6 +1122,8 @@
           { s: 'solji-runners', f: 'neutral', t: "...There was something about streets. Wasn't there. I can feel there was something about streets. Don't tell me. I want to find it myself one night. That's a thing I want." }
         ] }
       ] },
+      // CG: eqx-tale-book-solji — Solji Lee, a woman in her forties in a bright yellow coat, sitting at the very edge of a lit mall fountain in winter writing in a blue school notebook on her knee with a bare, cold hand, her daughter Solar beside her leaning in to read; behind them, out of focus at a café counter, Jaesang Lee in a gray coat holding a coffee he isn't drinking.
+      { cg: 'eqx-tale-book-solji' },
       { n: "She wrote. On her knee, on the rim of the fountain, in the cold, with the pen going stiff in her bare hand. Solar watched the words go down the page in her mother's birthday-card hand: and the hills were." },
       { s: 'solji-runners', f: 'neutral', t: "Do you know, at the ward. On the twenty-first. We sat on that bench under the window again, the three of us, the bench from November. And they brought them past us. The ones from the rows." },
       { s: 'solji-runners', f: 'sad', t: "They were smiling. Some of them. In their sleep, on the trolleys, with those red threads coming out of their hands. Soyeon said it in the night: *they were all so happy*. She said it like a confession." },
@@ -1135,8 +1137,8 @@
         { s: 'solji-runners', f: 'neutral', t: "And Jaehyun says you stand in the dining room door at midnight. With your phone up. Every night. He's seen you from the stairs." },
         { s: 'solji-runners', f: 'neutral', t: "I'm not asking why. I've decided I don't need to know why. I just wanted you to know that somebody saw." }
       ] },
+      { cg: null },
       { n: "When her father came back from the café with the coffee he hadn't drunk, her mother stood up, and gave him the notebook to carry, which she had never once let anyone do in a week; and he took it in both hands, the way he'd taken the cabbage box from Taejoon in August, and didn't open it, and walked an inch from her back all the way to the escalator." },
-      // CG: eqx-tale-book-solji — Solji Lee, a woman in her forties in a bright yellow coat, sitting at the very edge of a lit mall fountain in winter writing in a blue school notebook on her knee with a bare, cold hand, her daughter Solar beside her leaning in to read; behind them, out of focus at a café counter, Jaesang Lee in a gray coat holding a coffee he isn't drinking.
       { place: 'Iwatodai Dorm · Dining Room', time: 'Late Night', bg: 'iwatodaidorm-diningroom-night', music: 'night', soft: true },
       { n: "At one in the morning the dining room lamp was pulled low over the end of the table, and every other light in the room was on as well, and the three of them were there. Mrs. Kim upright with the cushion behind her neck. Miseon with her hands folded over her own pages so nobody could see. Her mother with the notebook open at *and the hills were*." },
       { n: "Solar brought the water. Three glasses. She sat at the end. Nobody told her to; Mrs. Kim pushed the fourth chair out with her foot without looking up." },
@@ -1213,10 +1215,11 @@
         ] }
       ] },
       { n: "When they stood up to go, her father stood up first, and buttoned his coat, and looked down at the notebook on the stone, and then at Solar, and then went round to her mother's front so she could see him come." },
+      // CG: eqx-the-plan — a worn graph-paper notebook with its spine taped lying alone on the wet stone rim of a mall fountain under strings of pink paper hearts; beyond it, walking away toward an escalator, Jaesang Lee in a gray coat with his hand an inch from the back of Solji Lee in a yellow coat, neither looking back.
+      { cg: 'eqx-the-plan' },
       { n: "He left it there. On the rim. He walked away from it with his hand an inch from his wife's back, and didn't look round once, all the way to the escalator." },
       { n: "Solar picked it up. Of course she did. She'd always been going to. She put it in her own coat, the inside pocket, where it sat square over her heart and made the coat hang wrong; and at the top of the escalator she looked back down at the fountain, and the wet ring on the stone where it had been, already drying." },
       { flag: 'eqx-jaesang-plan-left' }
-      // CG: eqx-the-plan — a worn graph-paper notebook with its spine taped lying alone on the wet stone rim of a mall fountain under strings of pink paper hearts; beyond it, walking away toward an escalator, Jaesang Lee in a gray coat with his hand an inch from the back of Solji Lee in a yellow coat, neither looking back.
     ] },
 
     { after: '2/20', title: '10: what you hold', place: 'Paulownia Mall · Fountain', time: 'Evening', music: 'tender', scene: [
@@ -1292,6 +1295,8 @@
           { n: "So her mother showed him. She took his hand, the one he'd decided to carry, and walked him round the way she'd always gone, slowly, stopping where she liked, telling him what was in every window; and Solar walked behind them, an inch away, and didn't say a word the whole three laps." }
         ] }
       ] },
+      // CG: eqx-what-you-hold — Jaesang Lee in a gray coat and Solji Lee in a bright yellow coat walking hand in hand round a gold-lit mall fountain at night, his hand finally holding hers, their daughter Solar a step behind them, the paper decorations gone and the concourse empty.
+      { cg: 'eqx-what-you-hold' },
       dating('haechan', [
         { n: "On the third lap, at the stationer's, her mother said without turning round, *bring the boy with the Greek letters to the door. When it's time. I want to see his face when your father shakes his hand*, and her father said *I've already shaken his hand*, and her mother said *properly*." }
       ], [
@@ -1308,7 +1313,6 @@
       { n: "Her father didn't say *you're coming home*. He hadn't since the night he left the notebook on the stone. He said, instead, standing at the foot of the escalator with his wife's hand in his and his pockets empty but for a pen, *twos*, and then, catching himself, *sixes*, and then, very quietly, as if it were a figure he'd only just arrived at and wanted to say out loud once to be sure of it, *I'm proud of you*." },
       { n: "He'd never once said it. Not at the Foundation dinner. Not on any stage. She'd waited eighteen years at the bottom of a lot of staircases for it and here it was at the bottom of an escalator in a shopping mall in Japan, in February, in front of a fountain, with nobody to hear it but her mother." },
       { n: "It was enough. It was, she thought, going up behind them with the notebook still square in her inside pocket over her heart, exactly enough." }
-      // CG: eqx-what-you-hold — Jaesang Lee in a gray coat and Solji Lee in a bright yellow coat walking hand in hand round a gold-lit mall fountain at night, his hand finally holding hers, their daughter Solar a step behind them, the paper decorations gone and the concourse empty.
     ] }
   ],
   afterMax: [

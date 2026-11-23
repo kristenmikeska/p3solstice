@@ -1378,7 +1378,7 @@
         { s: 'haechan', f: 'smirk', t: "I offered. I got told I'd do it wrong. By both of them. In two languages." },
         { n: "Her mother looked at the door a moment longer. Then at Solar." },
         { s: 'miyeon-strangers', f: 'neutral', t: "Go in. He won't say he wants you. Go in anyway." },
-        { place: "Iwatodai Strip · Bathhouse · Men's Side", time: 'Evening', bg: 'eqx-sento-front', music: 'tender', soft: true },
+        { place: "Iwatodai Strip · Bathhouse · Men's Side", time: 'Evening', bg: 'eqx-sento-mens-drained', music: 'tender', soft: true },
         // BG: eqx-sento-mens-drained — the men's side of an old neighborhood bathhouse closed for cleaning: the big tiled pool drained to the bottom, a faded mural of Mount Fuji over it, low stools stacked, buckets and deck brushes, bare bulbs, steam gone and the tiles wet and gleaming.
         { n: "It was strange to see it empty. The front room with its cushions stacked and the go board pushed against the wall and the television off for the first time Solar had ever seen it, a black square on its shelf; and then through the curtain, the men's side with nobody in it, and no steam, so that for the first time she could see the whole of the mural over the pool: Mount Fuji, enormous and blue and faded to the color of a vein, with a sea under it full of little white boats." },
         { n: "The pool was drained. It was much deeper empty than it looked full, waist-deep on a man, a long tiled box with steps at one end, wet and gleaming under the bare bulbs. Mr. Goto stood in the bottom of it in white rubber boots to the knee and a towel round his head, shouting." },
@@ -1399,6 +1399,7 @@
         { n: "It was full. Packed. To the lip. With something white." },
         { n: "Not soap. Solar knew what soap scum looked like; there'd been a ring of it round the whole pool, gray, and they'd scrubbed it off. This was white. Fine and white and pale, packed down hard where the water had settled it and gone, so that it had set like plaster, like rice water left in a pan for a week; and where Mr. Goto's hook broke the crust of it, it was soft underneath, and dry, and a little of it lifted on the cold air off the tiles and drifted, and settled." },
         // CG: eqx-year-end — the drained men's pool of an old Japanese bathhouse under bare bulbs, a faded mural of Mount Fuji above it; a bald old man in white rubber boots and a towel round his head (Mr. Goto) holding up a heavy iron drain grate on a hook, a gray-templed Korean man in an undershirt with his trousers rolled (Taejoon) kneeling at the open drain, a girl in borrowed white rubber boots with a deck brush (Solar) standing very still behind them; the drain packed with something fine and white.
+        { cg: 'eqx-year-end' },
         { s: 'goto', f: 'neutral', t: "Ah. That. Women's side's worse. Wait till you see the women's side." },
         { n: "He said it the way you'd say the roof leaked. He leaned on his hook and looked down into it, pleased, almost, the way old men are pleased by any trouble they've seen before." },
         { s: 'goto', f: 'neutral', t: "The lady from the boarding house. Up the hill. Mondays, when I'm shut. She came to the side door in the spring and asked could she bathe after hours, she liked it hot and nobody looking. Polite as you like. Who says no to that." },
@@ -1426,6 +1427,7 @@
             { s: 'goto', f: 'neutral', t: "...Tuesday I'll get a bolt. Lee-san can carry it. He likes carrying." }
           ] }
         ] },
+        { cg: null },
         { n: "Her father got up off his knees. He went to the tap at the end of the pool and washed his hands, a long time, with the yellow soap, to the elbow, twice, the way surgeons do it in films, and dried them on the towel round his neck, and came back. Then he knelt down at the trap again with a flat scraper from Mr. Goto's bucket, and began to dig it out." },
         { n: "Nobody told him to. Nobody stopped him. He dug it out in slabs into a bucket, steadily, the way he'd salted cabbages, the way he'd mashed beans through a sieve: as if he'd been handed something by a court and would be asked to account for every grain. When the bucket was full Solar carried it up the steps and out to the yard behind the boiler house and tipped it into the drain there, and came back, and he'd filled the next. It took four buckets. Mr. Goto boiled the big kettle on the boiler and poured it down the trap, three times, and the steam came up white and smelled of nothing at all." },
         { n: "Then they put the grate back. The two men together, without a word, and it went into its square with the same clank as before, and the empty room took it and gave it back." },
@@ -1505,6 +1507,7 @@
         { s: 'solji-runners', f: 'neutral', t: "She does. She gave me a check mark yesterday. I almost cried." },
         { n: "Her mother sat down in her place, which was the corner, back to the wall, the whole room in front of her, and put the notebook on the table under the lamp, and opened it." },
         // CG: eqx-tale-book-three — late at night at the end of a long dormitory dining table under one lamp, three women in cardigans writing in one open school notebook (Miseon, slight and very straight, with a long black pin through her hair, in the corner with her back to the wall; Solji at the other end with the lamp turned toward her; Mrs. Kim, upright in an armchair with a blanket over her knees), and a girl (Solar) leaning in between them to read; three cups of barley tea and a teapot under a tea towel.
+        { cg: 'eqx-tale-book-three' },
         { n: "Three hands. Solar knew all three before she read a word." },
         { n: "The first pages in English, in Solji's round, generous, slanting hand, the hand that had written *Love, Mom* on a decade of lunch-bag napkins in another life, with little drawings in the margin of hills, and a basket, and a woman walking. The last pages in Korean, big and blunt and fast, the pencil pressed hard, with small neat Japanese in the margins where Mrs. Kim had tried a word one way and then another. And in the middle, in a narrow careful Korean that leaned very slightly forward, like somebody walking into a wind, her mother's." },
         { ifFlag: 'eqx-ny-told-tiger', then: [
@@ -1520,6 +1523,7 @@
           { s: 'miyeon-strangers', f: 'neutral', t: "We're writing it from nothing. The three of us. What we can find. It's like finding a room in the dark by the furniture." },
           { s: 'miyeon-strangers', f: 'neutral', t: "...Mine's mostly holes." }
         ] } ] },
+        { cg: null },
         { n: "Her mother put her finger on the first line of her part and read it. Not aloud, the way she'd read to a room. Low, the way she'd read at the side of a bed with the lamp off, in the voice that Solar had not heard read anything in fourteen years and had thought she'd forgotten." },
         { s: 'miyeon-strangers', f: 'neutral', t: "*The brother and the sister waited for their mother. It got dark. Then there was a knock.*" },
         { s: 'miyeon-strangers', f: 'neutral', t: "*Open the door. It's only me.*" },
@@ -1692,6 +1696,7 @@
         { n: "And her hair came down." },
         { n: "All of it. Black, long, heavy with steam, down over her shoulders, down her back, into the water, and spread on the surface round her like ink; and Solar had seen it down three times in her life, in either life, and every one of those times her mother had been ill, or asleep, or worn by something that wasn't her. She'd never once seen it come down because her mother had decided it would." },
         // CG: eqx-hair-down — an old Japanese bathhouse's women's pool after hours, steam and a faded mural of the sea and a mountain; a slight middle-aged Korean woman (Miseon) up to her shoulders in the water with her long black hair just let down and spreading on the surface, her arms still lifted behind her head; beside her a girl (Solar) watching her; on the tile ledge, seven black hairpins in a row with one long black lacquered pin laid across them.
+        { cg: 'eqx-hair-down' },
         { ifFlag: 'eqx-ps-hair-asked', then: [
           { s: 'miyeon-strangers', f: 'neutral', t: "You asked me to leave it down. In September. Here. For the walk home. Nobody here knows you, you said." },
           { s: 'miyeon-strangers', f: 'neutral', t: "...You didn't ask again. I told you not to, in December, and you didn't. Not once." },
@@ -1701,6 +1706,7 @@
           { s: 'solar', f: 'neutral', t: "It's not only hair, Eomma." },
           { s: 'miyeon-strangers', f: 'neutral', t: "...No. It isn't." }
         ] },
+        { cg: null },
         { n: "She sat in the water with her hair spread round her and her hands in her lap under the surface, and looked at the mural through the steam, the sea and the mountain and the little white boats, and talked. The way she talked with her hands full and nobody's face turned to her. Except that her hands were empty, and she turned, and looked at Solar while she said it." },
         { s: 'miyeon-strangers', f: 'neutral', t: "At New Year. The fortune. I didn't read it out. You saw." },
         { s: 'solar', f: 'neutral', t: "You held it out to them. You didn't want to read it twice." },
