@@ -231,7 +231,7 @@
         ] },
         { t: "Sing with me. You start.", notes: 3, flag: 'eqx-eunchae-duet', then: [
           { s: 'eunchae', f: 'flustered', t: "Me? No. I can't. In all three of me I can't. In Songdo they put me at the back so I'd mouth it." },
-          { s: 'solar', f: 'neutral', t: "Then mouth it. I'll do the sound." },
+          { s: 'solar', f: 'happy', t: "Then mouth it. I'll do the sound." },
           { n: "Eunchae laughed, a high helpless squeak that the stairwell took and turned into four seconds of a much bigger laugh, which made her laugh harder, and then she started, very quietly, very flat, the chorus of a song everyone in Korea knew from a convenience-store speaker, and Solar came in under her and lifted it, and between them they made something the stairwell liked, it seemed; it kept every line of it, and handed each one back over the top of the next, so for a while there were four of them singing, two of them a fraction late." },
           { s: 'eunchae', f: 'happy', t: "...I sounded good. In the echo. The echo makes me sound good. I'm going to live in this stairwell." }
         ] },
@@ -273,7 +273,7 @@
       { choose: [
         { t: "Next time, wake me. Call me. I'll stay on the phone till forty-two.", notes: 3, flag: 'eqx-eunchae-541', then: [
           { s: 'eunchae', f: 'surprised', t: "At five-forty? In the morning? You'll be asleep. You'll be so angry." },
-          { s: 'solar', f: 'neutral', t: "I'm always up. Ask anyone." },
+          { s: 'solar', f: 'happy', t: "I'm always up. Ask anyone." },
           { n: "Eunchae laughed, and the stairwell gave her four seconds of it back, and she put Solar's number at the top of her favorites, above her mother's from three lives, and said she wouldn't use it, and they both knew she would." }
         ] },
         { t: "Then don't look. You don't have to look.", notes: 2, then: [
@@ -438,7 +438,7 @@
         { t: "Send it to me. And don't look at it again.", notes: 3, flag: 'eqx-eunchae-cardigan-sent', then: [
           { n: "Solar held out the red phone. Eunchae sent it. The bar crawled across the little screen, the way it had with the mothers' picture, and the envelope turned over, and the woman at the stove was there on the red phone in a square the size of a stamp, her back to everyone." },
           { s: 'eunchae', f: 'neutral', t: "...Now you're holding it. Like the other one. You're holding all my worst ones." },
-          { s: 'solar', f: 'neutral', t: "That's fine. I've got room." }
+          { s: 'solar', f: 'happy', t: "That's fine. I've got room." }
         ] },
         { t: "Don't take any more of the kitchen door. Face the window when you take the table.", notes: 3, flag: 'eqx-eunchae-kitchen-door', then: [
           { s: 'eunchae', f: 'neutral', t: "Face the window. With my back to the kitchen." },
@@ -679,7 +679,7 @@
         ] },
         { t: "Show me the rest.", notes: 3, then: [
           { s: 'eunchae', f: 'surprised', t: "...Really?" },
-          { s: 'solar', f: 'neutral', t: "You shouldn't be the only one who's seen all of them." },
+          { s: 'solar', f: 'happy', t: "You shouldn't be the only one who's seen all of them." },
           { n: "So Eunchae showed her. All of them, more or less, the summer going past under her thumb, a hundred suppers, a garden, a stair, a veranda, and on every one the empty place where the blur had been, like a coat taken off a hook. They looked at it together. It was worse than the tin. It was much better than looking at it alone." }
         ] }
       ] },
@@ -693,7 +693,7 @@
       { ifFlag: 'eqx-eunchae-oka-sent', then: [
         { n: "Her red phone was in her pocket. On it, a square the size of a stamp: a woman on a veranda with two gold dots for eyes. She hadn't looked at it since the twenty-second. She didn't take it out now." },
         { s: 'eunchae', f: 'neutral', t: "...Is the other one still on yours? The veranda?" },
-        { s: 'solar', f: 'neutral', t: "I haven't checked." },
+        { s: 'solar', f: 'serious', t: "I haven't checked." },
         { s: 'eunchae', f: 'neutral', t: "Don't. Not here. Not where there's people." }
       ] },
       { s: 'eunchae', f: 'neutral', t: "I want to delete it. I've wanted to since June. I never could, because it's the one picture of the four of us asleep, the first morning, and it was so— we were so happy, that morning. We'd only been asleep ten minutes. We'd only just found each other." },
@@ -729,7 +729,7 @@
         { t: "The hallway. In the snow.", notes: 3, flag: 'eqx-eunchae-album', then: [
           { n: "Eunchae went still. Then she scrolled back, a long way, past all of the year, to the university hallway, the radiators and the corkboard and the window full of snow, and the girl in the doorframe, small and blurred, singing." },
           { s: 'eunchae', f: 'sad', t: "...That's from before. That's not from here." },
-          { s: 'solar', f: 'neutral', t: "It's the first one you took of me." },
+          { s: 'solar', f: 'happy', t: "It's the first one you took of me." },
           { s: 'eunchae', f: 'flustered', t: "...Okay. Okay. First page. I'm going to cry in the print shop. That's fine." }
         ] },
         { t: "You pick. You know them better than I do.", notes: 2, flag: 'eqx-eunchae-album', then: [
@@ -780,7 +780,7 @@
           { s: 'eunchae', f: 'happy', t: "I keep having the same dream. It's nice. It's a field, at night, and there's a long table in it, all set, going a long way, and everybody's seat's saved, and mine's in the middle. I don't even sit down. I just stand by it. Everybody's standing by theirs. It's so quiet." },
           { n: "And then, fixing the hair tie on the tripod, not thinking about it, she hummed. Six notes, low, the tune going down and round on itself like someone rocking a cradle." },
           { n: "Solar knew it. She knew it the way you know a smell from a house you lived in as a child. The kitchen at the boarding house in May, with the door open on the garden and the rice steaming. The bottom of the Well, in April, in the red, from somewhere under the floor." },
-          { s: 'solar', f: 'neutral', t: "...Eunchae. What's that song?" },
+          { s: 'solar', f: 'surprised', t: "...Eunchae. What's that song?" },
           { s: 'eunchae', f: 'neutral', t: "Hm? What song?" },
           { n: "She hadn't heard herself. She looked at Solar with her soft rested face, kind, puzzled, waiting; and Solar opened her mouth, and found she didn't know how to say it without frightening her, and shut it again." }
         ], else: [
@@ -1015,7 +1015,7 @@
         { t: "(Wait till she forgets you're holding it.)", notes: 3, flag: 'eqx-eunchae-last-candid', then: [
           { n: "Solar held the phone and didn't lift it. Eunchae waited. Then she got bored of waiting, and turned to straighten the stacks, and started telling Solar about the print-shop man's cat, and her hands went the way they went when she talked, quick and small, and her face went the way it went, all of it at once; and Solar lifted the phone and took it then." },
           { s: 'eunchae', f: 'surprised', t: "Oh! That's cheating! I was talking!" },
-          { s: 'solar', f: 'neutral', t: "That's what you look like. When you're talking." },
+          { s: 'solar', f: 'happy', t: "That's what you look like. When you're talking." },
           { s: 'eunchae', f: 'flustered', t: "...Oh. Is it? Is that what I look like? Oh." }
         ] },
         { t: "(Hold it still. Thirty seconds. Ask her to stay where she is.)", notes: 3, flag: 'eqx-eunchae-last-long', then: [
@@ -1031,7 +1031,7 @@
       { s: 'eunchae', f: 'happy', t: "This one's too long. That's the thing. It's the first thing I've ever had that's too long to take a picture of. You can't leave the shutter open on twenty million seconds. Everything would go. Everything would just be weather." },
       { s: 'eunchae', f: 'sad', t: "...Except the bits that stayed. I suppose. I suppose they'd be in it." },
       { n: "Solar thought about the rink. The old man fixing his glove. The girl in the middle of the ice." },
-      { s: 'solar', f: 'neutral', t: "You'd be in it." },
+      { s: 'solar', f: 'happy', t: "You'd be in it." },
       { s: 'eunchae', f: 'flustered', t: "...Shut up. You'd be in it. You're always the one in it. That's so unfair." },
       { n: "She bumped Solar with her shoulder. Solar bumped her back. One of the stacks went over, softly, down two steps, MITSURU (FORMAL) at the bottom, and they both looked at it, and Eunchae said *sorry* to it, and then they were both laughing, on the steps, in the thin light, the way they had in June with melon soda on their lips; and a woman going past with a pram looked up at the two of them and smiled without knowing why." },
 

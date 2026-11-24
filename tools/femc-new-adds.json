@@ -55596,6 +55596,1134 @@
    "status": "integrated",
    "destination": "assets/femc/battle/art/shadows/eqx-reflection-shinjiro.webp + -pose-0..5.webp",
    "placement": "Equinox art 34 (shinjiro), reflection room enemy / figure (EQUINOX-TECH.md 'Reflection rooms'; manifest batch 185, Nov 24 2026)"
+  },
+  {
+   "batch": 186,
+   "source": "../Equinox/eq-returned-aigis.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "de8971f6f970c0575258f9544ae598bcd19378b2bd3a9e818a08e7d8f58f92fb",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-returned-aigis.webp + -pose-0..5.webp",
+   "placement": "Equinox art 35, a refused ask returned (manifest batch 186, Nov 24 2026; source left loose at the top of Equinox/)"
+  },
+  {
+   "batch": 186,
+   "source": "../Equinox/eq-returned-akihiko.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "0b892f875a968cda6987db378b33041e891267a7dd12387ab819d2f45a4c6b40",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-returned-akihiko.webp + -pose-0..5.webp",
+   "placement": "Equinox art 35, a refused ask returned (manifest batch 186, Nov 24 2026; source left loose at the top of Equinox/)"
+  },
+  {
+   "batch": 186,
+   "source": "../Equinox/eq-returned-haechan.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "d7519e60e0cc4650f192a7a19eadc0652588757b60cca814909a5d88a8e0d42a",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-returned-haechan.webp + -pose-0..5.webp",
+   "placement": "Equinox art 35, a refused ask returned (manifest batch 186, Nov 24 2026; source left loose at the top of Equinox/)"
+  },
+  {
+   "batch": 186,
+   "source": "../Equinox/eq-returned-hanni.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "53014e15607f7e58c896c591a94791a7eb53d212d7ffb56f79ed284fa07d98b0",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-returned-hanni.webp + -pose-0..5.webp",
+   "placement": "Equinox art 35, a refused ask returned (manifest batch 186, Nov 24 2026; source left loose at the top of Equinox/)"
+  },
+  {
+   "batch": 186,
+   "source": "../Equinox/eq-returned-hyein.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "8365e30450f4d53304044d2bf8f3676fb58afed716dc742cf7bcef413ae9c5f9",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-returned-hyein.webp + -pose-0..5.webp",
+   "placement": "Equinox art 35, a refused ask returned (manifest batch 186, Nov 24 2026; source left loose at the top of Equinox/)"
+  },
+  {
+   "batch": 186,
+   "source": "../Equinox/eq-returned-jihoon.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "f5d9e501acb1c6f0448f20c3767d8e50e4f1928959713e08f366a5ac14a5efb6",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-returned-jihoon.webp + -pose-0..5.webp",
+   "placement": "Equinox art 35, a refused ask returned (manifest batch 186, Nov 24 2026; source left loose at the top of Equinox/)"
+  },
+  {
+   "batch": 186,
+   "source": "../Equinox/eq-returned-jungwon.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "686e2fcf676da0dd228f6a40c218cfdd298614692083475fb808678a86558dbb",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-returned-jungwon.webp + -pose-0..5.webp",
+   "placement": "Equinox art 35, a refused ask returned (manifest batch 186, Nov 24 2026; source left loose at the top of Equinox/)"
+  },
+  {
+   "batch": 186,
+   "source": "../Equinox/eq-returned-junpei.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "e70550c0ec7db99965b0902de65ea051fa50da6424c915e4707534cd8f3dd5d8",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-returned-junpei.webp + -pose-0..5.webp",
+   "placement": "Equinox art 35, a refused ask returned (manifest batch 186, Nov 24 2026; source left loose at the top of Equinox/)"
+  },
+  {
+   "batch": 186,
+   "source": "../Equinox/eq-returned-koromaru.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "ddb6cfb057f7a45130a523511e62ce6ae4f310847f46ee29ab26913748e6f9d4",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-returned-koromaru.webp + -pose-0..5.webp",
+   "placement": "Equinox art 35, a refused ask returned (manifest batch 186, Nov 24 2026; source left loose at the top of Equinox/)"
+  },
+  {
+   "batch": 186,
+   "source": "../Equinox/eq-returned-minji.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "b5e4b3004e5df847ef13ff40611dc512fbb158dafa8e3b41a0729a9bbda9f19f",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-returned-minji.webp + -pose-0..5.webp",
+   "placement": "Equinox art 35, a refused ask returned (manifest batch 186, Nov 24 2026; source left loose at the top of Equinox/)"
+  },
+  {
+   "batch": 186,
+   "source": "../Equinox/eq-returned-mitsuru.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "c04e32cd4d4005be5163500fc9bb4e6c6cf2b89c6fc24743b2e5cba5d7826a40",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-returned-mitsuru.webp + -pose-0..5.webp",
+   "placement": "Equinox art 35, a refused ask returned (manifest batch 186, Nov 24 2026; source left loose at the top of Equinox/)"
+  },
+  {
+   "batch": 186,
+   "source": "../Equinox/eq-returned-shinjiro.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "aa2f37a8eb110127bc1da995e7b389695b90bc4407683172b52bbb5b88435636",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-returned-shinjiro.webp + -pose-0..5.webp",
+   "placement": "Equinox art 35, a refused ask returned (manifest batch 186, Nov 24 2026; source left loose at the top of Equinox/)"
+  },
+  {
+   "batch": 186,
+   "source": "../Equinox/eq-returned-yukari.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "1f6d0bf73fd58066a800f7460657caa88f207bae5e82c7cb835bbd4b85aa9175",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-returned-yukari.webp + -pose-0..5.webp",
+   "placement": "Equinox art 35, a refused ask returned (manifest batch 186, Nov 24 2026; source left loose at the top of Equinox/)"
+  },
+  {
+   "batch": 186,
+   "source": "../Equinox/eq-returned-yunjin.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "fc23d973794c20d91cd776f77f8990def4d41e71d7ee10abee212eadb075672a",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-returned-yunjin.webp + -pose-0..5.webp",
+   "placement": "Equinox art 35, a refused ask returned (manifest batch 186, Nov 24 2026; source left loose at the top of Equinox/)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-act-akihiko.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "3c0505d8ed1cfcd8df9a19fb8ddf8386a0c845d0716d8c99bf4c768f1045c491",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/akihiko-act-0..5.webp",
+   "placement": "Equinox art 38 (akihiko act), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-act-haechan.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "a73fe6a7a1993f547958917bf7cf04964b5a15a30553915219d98654c4afd2db",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/haechan-act-0..5.webp",
+   "placement": "Equinox art 38 (haechan act), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-act-mitsuru.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "28e6638cccd1a1f4c4fec7d98ec13f25380ac4fe05f0f43ec62c2d8dd89578a0",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/mitsuru-act-0..5.webp",
+   "placement": "Equinox art 38 (mitsuru act), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-act-solar.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "6890e48244239c881af8f3614fcdcb48cf5e620989a46463a37e26b85f692e11",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/solar-act-0..5.webp",
+   "placement": "Equinox art 38 (solar act), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-dread-walk.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "173e3d695b978575d53d16da1f19e13fa31c50d709d10f7a8512b2d07c676fc3",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/dread-walk-0..5.webp",
+   "placement": "Equinox art 38R1 (the follower, creeping) (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-drop-akihiko.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "c1b5866a380ab8890a6d66e9ff0495567d4d75e7f8ad73ea4823f297453b2263",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/akihiko-drop-0..5.webp",
+   "placement": "Equinox art 38 (akihiko drop), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-drop-haechan.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "c76d96cc0e2cc43c3cf567ab2c6048da930cee569475c60f77c236484b93f7b6",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/haechan-drop-0..5.webp",
+   "placement": "Equinox art 38 (haechan drop), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-drop-mitsuru.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "b4fee3c731c9cbfa95198d19fa320938aa302f99e7822cb8334824dce18e4652",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/mitsuru-drop-0..5.webp",
+   "placement": "Equinox art 38 (mitsuru drop), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-drop-solar.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "c15693763b2daf455cf33b1deee8124240c831c937c2a2402b554f9790fea3e8",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/solar-drop-0..5.webp",
+   "placement": "Equinox art 38 (solar drop), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-hurt-akihiko.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "5c6d66587ed21ddab1834d21c69f78f439321995daefe24dfe03c5266b4ad69f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/akihiko-hurt-0..5.webp",
+   "placement": "Equinox art 38 (akihiko hurt), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-hurt-haechan.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "0dfd487506731847bc3cc5f57b01269e8f5b4313009fc1cbe37537c8a2afede5",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/haechan-hurt-0..5.webp",
+   "placement": "Equinox art 38 (haechan hurt), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-hurt-mitsuru.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "f0f2672ca4d9f145d04d51a8050832a416ec31e2995f1869364b13f2992c81af",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/mitsuru-hurt-0..5.webp",
+   "placement": "Equinox art 38 (mitsuru hurt), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-hurt-solar.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "f320030725ffddd0e32a3a7f116d872dbb3d99493214c5f77c6a18663c447810",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/solar-hurt-0..5.webp",
+   "placement": "Equinox art 38 (solar hurt), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-idle-aigis.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "db1385fd22795b2d6baef45436856a598c1d9b8b6e509fcf8d549be1fcfff0fd",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/aigis-idle-0..5.webp",
+   "placement": "Equinox art 38 (aigis idle), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-idle-akihiko.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "40d5cbf650a2348ca7b9b847f0e7a8a32bc14b99701b2dea3c33031f0c7be29b",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/akihiko-idle-0..5.webp",
+   "placement": "Equinox art 38 (akihiko idle), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-idle-haechan.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "0b7c2f7dcb8719fe38e5623c2d9a2d2d7e7841aeadc4b962dcc027b882a7928a",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/haechan-idle-0..5.webp",
+   "placement": "Equinox art 38 (haechan idle), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-idle-hanni.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "35f2f36781ce2eb420e57d5b14d6ed96aa187ab8bc3c3d0c20ee423145946dbc",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/hanni-idle-0..5.webp",
+   "placement": "Equinox art 38 (hanni idle), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-idle-jihoon.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "0b1b72a4ddce1b485e5c174f8c26170ed2447927806a9c4e0da3e5f2c2d47bab",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/jihoon-idle-0..5.webp",
+   "placement": "Equinox art 38 (jihoon idle), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-idle-junpei.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "757405a8ffcb6f1575780b24d2686e6f1262875b9400ffe9111da9add6a70d8c",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/junpei-idle-0..5.webp",
+   "placement": "Equinox art 38 (junpei idle), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-idle-minji.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "8b960fe75c97fc7b159ae3affa4bce61796c645f074d95e580bd00482fe1a283",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/minji-idle-0..5.webp",
+   "placement": "Equinox art 38 (minji idle), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-idle-mitsuru.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "060f703be7d4dbe8e3db2ed5c3e559b52b430d88acb06596ca841163028fea25",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/mitsuru-idle-0..5.webp",
+   "placement": "Equinox art 38 (mitsuru idle), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-idle-shinjiro.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "283a41e3ee692d015c7d3110338f6b647afbc32c34cb46bd2bbb869fe4295072",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/shinjiro-idle-0..5.webp",
+   "placement": "Equinox art 38 (shinjiro idle), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-idle-solar.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "d3f2ac90a350ce05241774163468f20bde87023eae126cceb8f5d4e3389cd4f4",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/solar-idle-0..5.webp",
+   "placement": "Equinox art 38 (solar idle), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-idle-yukari.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "76fe8901393f171d62844dc6f8c1c16b5753ab2d4dae7ee1158bbf3b6e7518ab",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/yukari-idle-0..5.webp",
+   "placement": "Equinox art 38 (yukari idle), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-jump-akihiko.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "6dd59ede8a00c0ddd126639ca948aae948887ac5f9d7b130f6d9856b6bd4e5bc",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/akihiko-jump-0..5.webp",
+   "placement": "Equinox art 38 (akihiko jump), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-jump-haechan.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "a2cd12f8fc5755009f765b39377f47c2512662c9ec0de9d61d8cf3826ef49190",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/haechan-jump-0..5.webp",
+   "placement": "Equinox art 38 (haechan jump), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-jump-mitsuru.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "1059a8f2ad097d7700361dbcbac3bb34d2e1c8263206aa0cc88103a14bff0ad1",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/mitsuru-jump-0..5.webp",
+   "placement": "Equinox art 38 (mitsuru jump), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-jump-solar.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "2b45f9f64fdc6caa07dcc518d738bac17875fccad3997f7cbb84cac95ae693d4",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/solar-jump-0..5.webp",
+   "placement": "Equinox art 38 (solar jump), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-jump-yukari.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "c2cb4b43ed799184f792b6e76952adc219f30f8e443c4735296ec80288475fa1",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/yukari-jump-0..5.webp",
+   "placement": "Equinox art 38 (yukari jump), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-ladder-akihiko.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "4d031ffc685a5120cda991b5d251914b8b544eae32b18eef0d7451dde0719a13",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/akihiko-climb-0..5.webp",
+   "placement": "Equinox art 38 (akihiko climb), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-ladder-haechan.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "49380f3f135dbf38524268966a608125a0d7af7351593ef697e0285242013061",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/haechan-climb-0..5.webp",
+   "placement": "Equinox art 38 (haechan climb), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-ladder-mitsuru.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "b994495cdc84b3690e8ffac67cc104bb0ba39b3e38e8fd258657c11b2ef1f103",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/mitsuru-climb-0..5.webp",
+   "placement": "Equinox art 38 (mitsuru climb), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-ladder-solar.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "28def18d7aed87fad2773570c4c94cd8092a6e2c6454a66d0f1ff9657a24cc74",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/solar-climb-0..5.webp",
+   "placement": "Equinox art 38 (solar climb), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-light-solar.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "37097a4c6a79dbd7efebfc29d377d3196a34e1dc0fc63ef840f122833102c5c0",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/solar-light-0..5.webp",
+   "placement": "Equinox art 38 (solar light), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-run-akihiko.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "812bd8b1ae750feb10022037286f2e63f28e98edb1c7d44cdadcc2aa8491f46b",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/akihiko-run-0..5.webp",
+   "placement": "Equinox art 38 (akihiko run), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-run-haechan.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "621ae5e399e89159f22af1d024ef38b9d8cfa2ddb232e23756de56f8ba5cba3c",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/haechan-run-0..5.webp",
+   "placement": "Equinox art 38 (haechan run), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-run-mitsuru.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "30cd5070757394eaf2c0a9c1e2a80e7e9419848872e839c828b455ae83506e7a",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/mitsuru-run-0..5.webp",
+   "placement": "Equinox art 38 (mitsuru run), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-run-solar.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "1f1d1b896a982bb6ff51443de133bbd46c1981ae003b1f661ab715629721cb8b",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/solar-run-0..5.webp",
+   "placement": "Equinox art 38 (solar run), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-scared-akihiko.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "24a43ccc1675b3af1147b865dcf75eb3370d0cff07d1374cda5c1460003cb83c",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/akihiko-scared-0..5.webp",
+   "placement": "Equinox art 38 (akihiko scared), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-scared-haechan.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "5deb6b9343900c29973947d18d1cf4217ca082038a8a83e66725c069472c36be",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/haechan-scared-0..5.webp",
+   "placement": "Equinox art 38 (haechan scared), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-scared-mitsuru.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "faed33e5dc5262c1375ec912f3e19d226577ce5ab938927aa96a864d849f5e5c",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/mitsuru-scared-0..5.webp",
+   "placement": "Equinox art 38 (mitsuru scared), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-scared-solar.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "1bcb83f2a1d9505889942e72e0643c59f9ead1666bf6b574bf1333de02b70a6f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/solar-scared-0..5.webp",
+   "placement": "Equinox art 38 (solar scared), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-signal-solar.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "fadccefe970b042c735d7b19e23535c35a08a709e2b63ef755b6ea7beb7c1152",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/solar-signal-0..5.webp",
+   "placement": "Equinox art 38 (solar signal), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-sneak-akihiko.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "7760e99bbe06b57b2fb8fb44d131ed604837a6128ac0e2e7ff50638064e6aad4",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/akihiko-sneak-0..5.webp",
+   "placement": "Equinox art 38 (akihiko sneak), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-sneak-haechan.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "1023c20691b54667122dff166d5c7b3c0b07dea5f8e1c994b1e28fefe29b0eb3",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/haechan-sneak-0..5.webp",
+   "placement": "Equinox art 38 (haechan sneak), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-sneak-mitsuru.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "27d22c7c6935cbea9aed2f8233a505ef775858aaecb111c1783a7767403092ae",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/mitsuru-sneak-0..5.webp",
+   "placement": "Equinox art 38 (mitsuru sneak), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-sneak-solar.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "2db580159bb07c6ce7b48a024aff3b262af5c008c05227cd5e34d4d34a00c2b7",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/solar-sneak-0..5.webp",
+   "placement": "Equinox art 38 (solar sneak), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-stairs-akihiko.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "1699130761eeac9e69f1042fd13c696ba72cb8768033e940c77314e2a40cfd8e",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/akihiko-stairs-0..5.webp",
+   "placement": "Equinox art 38 (akihiko stairs), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-stairs-haechan.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "f3cb2c44bc61977d8a6cea3eb0924385748adb9aeb94f4304046af01e0b77d4e",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/haechan-stairs-0..5.webp",
+   "placement": "Equinox art 38 (haechan stairs), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-stairs-mitsuru.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "d81b952376bbbcb8dd80a340a9f621bee026b5d52052f0eaedbaed6f878e341f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/mitsuru-stairs-0..5.webp",
+   "placement": "Equinox art 38 (mitsuru stairs), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-stairs-solar.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "ed0476836b3db9e385425b0915e188469882d71edd8b01ed0e1054738ec7775f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/solar-stairs-0..5.webp",
+   "placement": "Equinox art 38 (solar stairs), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-walk-aigis.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "a5077e836f13561deef04f3eec15d1027932abacb49910822ec1fe5e18e710b5",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/aigis-walk-0..5.webp",
+   "placement": "Equinox art 38 (aigis walk), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-walk-akihiko.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "a7557557792cdd050854390c259f4e494ca9d54666dbb836d91294ad8da4403c",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/akihiko-walk-0..5.webp",
+   "placement": "Equinox art 38 (akihiko walk), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-walk-haechan.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "ebcc3de27ad91ce6ed06d4f78cc3b031b7387bc5816e60c56b28345f65b49853",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/haechan-walk-0..5.webp",
+   "placement": "Equinox art 38 (haechan walk), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-walk-hanni.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "2bd9d20b7761c88606ce78a49165f7ae1c895693f58987529719461bf7a82f8f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/hanni-walk-0..5.webp",
+   "placement": "Equinox art 38 (hanni walk), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-walk-jihoon.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "70794e0cf0f33e29febcbd092c9682a42f93c262a1fc61f562e35b7daa8cba40",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/jihoon-walk-0..5.webp",
+   "placement": "Equinox art 38 (jihoon walk), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-walk-jungwon-1.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "390715ce47319b8fbd39baa5490e85d41507a286baa14430fa37fc9fdee6e8a1",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/jungwon-walk-0.webp",
+   "placement": "Equinox art 38 (Jungwon walk, frame 1 of 9) (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-walk-jungwon-2.png",
+   "size": [
+    1247,
+    1261
+   ],
+   "sha256": "923deac5404a13225ad9e967c2b66245b93e7f21dab7a27832f6964a624c5cc3",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/jungwon-walk-1.webp",
+   "placement": "Equinox art 38 (Jungwon walk, frame 2 of 9) (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-walk-jungwon-3.png",
+   "size": [
+    1247,
+    1261
+   ],
+   "sha256": "9163fc907d0c7954c9c6328d9c9978d24c0c3551acd49f4b9bec788b3e3a2726",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/jungwon-walk-2.webp",
+   "placement": "Equinox art 38 (Jungwon walk, frame 3 of 9) (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-walk-jungwon-4.png",
+   "size": [
+    1247,
+    1261
+   ],
+   "sha256": "610456b4dfd4fe54c19241bde432147f850b4d29a118bc13efc64203ceb5650d",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/jungwon-walk-3.webp",
+   "placement": "Equinox art 38 (Jungwon walk, frame 4 of 9) (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-walk-jungwon-5.png",
+   "size": [
+    1247,
+    1261
+   ],
+   "sha256": "88bb276f5de3fa8291f57ef568741bd4f6a631e6e49426d30b558ec1283ec59a",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/jungwon-walk-4.webp",
+   "placement": "Equinox art 38 (Jungwon walk, frame 5 of 9) (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-walk-jungwon-6.png",
+   "size": [
+    1247,
+    1261
+   ],
+   "sha256": "e3a4e9279221ea7edd2051a1ab61ea93a7cd09d5a1b7b88d1342ca29124ccadf",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/jungwon-walk-5.webp",
+   "placement": "Equinox art 38 (Jungwon walk, frame 6 of 9) (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-walk-jungwon-7.png",
+   "size": [
+    1247,
+    1261
+   ],
+   "sha256": "b6634ce3f553da4479afc6624a955795d522706f00e7c0fd9694182a81ccd591",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/jungwon-walk-6.webp",
+   "placement": "Equinox art 38 (Jungwon walk, frame 7 of 9) (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-walk-jungwon-8.png",
+   "size": [
+    1247,
+    1261
+   ],
+   "sha256": "bd714d8bdd13c853e87273ed36fd344b88b5b05a3e0bb6e8948be74236376743",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/jungwon-walk-7.webp",
+   "placement": "Equinox art 38 (Jungwon walk, frame 8 of 9) (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-walk-jungwon-9.png",
+   "size": [
+    1247,
+    1261
+   ],
+   "sha256": "19481296ed4eef3f3ff47898057502e9ca2b78d1c61a5bb5cb7a9b2cf04219be",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/jungwon-walk-8.webp",
+   "placement": "Equinox art 38 (Jungwon walk, frame 9 of 9) (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-walk-junpei.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "5c865ac7d82742de79ea536baaa5930c67179201be90968bcd4b202dc2507548",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/junpei-walk-0..5.webp",
+   "placement": "Equinox art 38 (junpei walk), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-walk-minji.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "9c5e29df49eb4fe55ce990cd82b4399760892297b43ca05e82bce7292e91cca1",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/minji-walk-0..5.webp",
+   "placement": "Equinox art 38 (minji walk), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-walk-mitsuru.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "57876edfd8284f32242addc1d524c0c1d276dcf09430610d4731fb8e2c801dd2",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/mitsuru-walk-0..5.webp",
+   "placement": "Equinox art 38 (mitsuru walk), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-walk-shinjiro.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "1bf2675c095fbdd0dc9ab911e1f7524497c5389c7ff6ecf2379690b6693c5a07",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/shinjiro-walk-0..5.webp",
+   "placement": "Equinox art 38 (shinjiro walk), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-walk-solar.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "ea6c0eba094808d849603c5865ee182037ef36c0d34056256571d15886529395",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/solar-walk-0..5.webp",
+   "placement": "Equinox art 38 (solar walk), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-walk-yukari.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "c9ec5c1a73a9c16ec6fe4056d9e8a99bf926866973f096b47163ddc335fb0e61",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/yukari-walk-0..5.webp",
+   "placement": "Equinox art 38 (yukari walk), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-walk-yunjin.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "903ec1d864062eb5b79a3c1b67ae21a2b4a9eae46738dc12fddbffecb1ba3690",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/yunjin-walk-0..5.webp",
+   "placement": "Equinox art 38 (yunjin walk), side-on Well walk sheet (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-well-1-build.png",
+   "size": [
+    1774,
+    887
+   ],
+   "sha256": "757526bbd7ca2504e43c23c402ee250a402eb412bc074bdfd983338be604ad9c",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-1-build-0..5.webp",
+   "placement": "Equinox art 38B (the Mouth, build layer) (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-well-1-far.png",
+   "size": [
+    1913,
+    822
+   ],
+   "sha256": "0c38534fef8333c001448dd9c2d8d9e0e357444f140fe852ee11ad9d9cebdb3c",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-1-far.webp",
+   "placement": "Equinox art 38B (the Mouth, far layer) (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-well-1-floor.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "64f58441a2403f8085a3c4855cc44a2b7e32cbe161ffab715ed8c3c1ad922cef",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-1-floor.webp",
+   "placement": "Equinox art 38B (the Mouth, floor layer) (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-well-1-mid.png",
+   "size": [
+    1817,
+    866
+   ],
+   "sha256": "73a39dda3dce8fedb6b5fddc7ea35f2c1080f734171014ae73f800b91804ad0b",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-1-mid.webp",
+   "placement": "Equinox art 38B (the Mouth, mid layer) (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-well-1-near.png",
+   "size": [
+    1914,
+    822
+   ],
+   "sha256": "96d7c12a095d04d4fcb8a716950a2ed9bc7e9dcb5936585582b61b2f3b007a1c",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-1-near.webp",
+   "placement": "Equinox art 38B (the Mouth, near layer) (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-well-1-open.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "af9e1fba311b724b7764306d8ecf970508976611ea99b4f2f1de77e9ce42e9c8",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-1-open-0..5.webp",
+   "placement": "Equinox art 38B (the Mouth, open layer) (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-well-1-props.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "bbd56314e6bdb9868f4b1e1dac58c96fb8ded8192b134bb79052851d3b91c45e",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-1-prop-0..5.webp",
+   "placement": "Equinox art 38B (the Mouth, props layer) (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 187,
+   "source": "../Equinox/eq-well-1-title.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "78aa27123bb0d5108fdccce4cb38b52bdb7d7d5666e8650dfff170db0396a099",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-1-title.webp",
+   "placement": "Equinox art 38B (the Mouth, title layer) (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
   }
  ],
  "batch1Validation": {
@@ -57146,6 +58274,23 @@
    "femc-shadow-poses.py cut (empty-share fix for Koromaru), frames viewed on a contact sheet",
    "shadows/index.js gained only 4 new keys (diffed)",
    "jsc stub run: the four ask x truth / lie / silence"
+  ]
+ },
+ "batch186Validation": {
+  "date": "2026-11-24",
+  "checks": [
+   "femc-shadow-poses.py cut (find() also looks at the top of Equinox/; Jihoon recut with solid=0.2 so his idle baseline sits at his feet), all 84 frames viewed on a contact sheet",
+   "shadows/index.js gained only 14 new keys (diffed)",
+   "jsc: well.js syntax, 11 new ASKS back lines"
+  ]
+ },
+ "batch187Validation": {
+  "date": "2026-11-24",
+  "checks": [
+   "tools/equinox-walk.py cut every sheet; every sheet viewed as frames over a red ground line (scratchpad contact sheets), walk lineup at measured s, heads compared across kinds",
+   "block 1: far layer seam viewed offset by half; open doors 0-2 overlaid on prop 0 (overlap 0.96-0.97)",
+   "walk-sizes.html opened once in the built-in pane: 79 walk frames loaded, no failures, sprites on the 82% line",
+   "jsc syntax on walk/index.js, well-layers/index.js, walk-place.js"
   ]
  }
 }

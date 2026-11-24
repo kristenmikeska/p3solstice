@@ -150,7 +150,7 @@
       { n: "When the light had gone gold and slanted and the cicadas had changed key, Kazuha put on a cardigan, even in that heat, and rolled down her sleeves, and sat on her stone with her knees under her chin, and was quiet for long enough that the cat got up, stretched in a way that was a clear parody of her, and came and lay down on the fourth stone in the last of the sun." },
       { s: 'kazuha', f: 'neutral', t: "Can I tell you something I do? You won't laugh. Asahi-kun laughed. Not at home. In my head. I imagine him laughing. He says *no one cares* and then he laughs." },
       { s: 'kazuha', f: 'neutral', t: "At the boarding house, every night, I leave a little rice. On a saucer. In the hall, on the shelf under the hooks where the coats go. For the friend." },
-      { s: 'solar', f: 'neutral', t: "What friend?" },
+      { s: 'solar', f: 'serious', t: "What friend?" },
       { s: 'kazuha', f: 'neutral', t: "The one who follows you. You know. The one in the photo booth. At Hanlim, in the winter, there was a white shape at your shoulder in every picture. I drew it a face. You remember." },
       { n: "Solar remembered. A strip of four small bright pictures, the two of them in bunny ears, and in the last frame a pale smear at her shoulder like a thumbprint on the lens, and Kazuha's careful stylus drawing it two round eyes and a smile and a little bow. She remembered the cold of the arcade outside the booth. She remembered what she'd thought the smear was, and hadn't said, and still didn't." },
       { s: 'kazuha', f: 'neutral', t: "On the first morning there was a cap on the hook. Nobody's. Then it was gone. So I thought, ah, someone has come in, and gone out again, and they might be hungry. My grandmother in Osaka does it for my grandfather. Every night. A little rice." },
@@ -159,7 +159,7 @@
       { choose: [
         { t: "Can I put the rice out with you tonight?", notes: 3, flag: 'eqx-kazuha-rice', then: [
           { s: 'kazuha', f: 'surprised', t: "...Really? You don't think it's silly?" },
-          { s: 'solar', f: 'neutral', t: "I think whoever's following me should eat." },
+          { s: 'solar', f: 'happy', t: "I think whoever's following me should eat." },
           { n: "Kazuha smiled, the wide one, the one that took up her whole face and made her look about twelve, and said that was the nicest thing anyone had said to her in this whole country, in any of her lives, and that she'd get the good saucer, the blue one, not the one with the chip." }
         ] },
         { t: "Kazuha. Who's licking the saucer?", notes: 3, then: [
@@ -333,7 +333,7 @@
         ] },
         { t: "I don't know. I'd have said yes too.", notes: 3, then: [
           { s: 'kazuha', f: 'surprised', t: "...You would? You?" },
-          { s: 'solar', f: 'neutral', t: "I'm very good at being who people need. It's my worst thing." },
+          { s: 'solar', f: 'sad', t: "I'm very good at being who people need. It's my worst thing." },
           { n: "Kazuha looked at her over the armful of grass for a long moment, and then nodded, slowly, as if Solar had told her where she'd been born." },
           { s: 'kazuha', f: 'neutral', t: "Then I'm in good company. Bad company. Good company." }
         ] },
@@ -490,7 +490,7 @@
         ] },
         { t: "Nobody has to ask for you, Arai-san. Where you spend the winter is yours.", notes: 3, flag: 'eqx-kazuha-arai-hers', then: [
           { s: 'arai', t: "Mine? Oh, nothing's been mine in years, dear. It's his, the house. The plums are his. I just keep it all." },
-          { s: 'solar', f: 'neutral', t: "The winter's yours. Nobody else gets to spend it." },
+          { s: 'solar', f: 'happy', t: "The winter's yours. Nobody else gets to spend it." },
           { n: "Mrs. Arai laughed, a little puzzled, and patted Solar's hand, and looked at it for a moment, at the young hand under her old one; and then she looked out of the window at the step, at the maple in its chipped pot, and didn't say anything for a while." },
           { s: 'arai', t: "...That's a funny thing to say to an old woman. I'll think about it. I don't think anyone's said that to me since I was a bride." }
         ] }
@@ -661,7 +661,7 @@
         { choose: [
           { t: "Then I'll come at nine and hold your hands.", notes: 3, flag: 'eqx-kazuha-nine', then: [
             { s: 'kazuha', f: 'surprised', t: "...Every night? It's a long way. It's dark by the river." },
-            { s: 'solar', f: 'neutral', t: "I'll bring Yunjin. She's on the rota anyway." },
+            { s: 'solar', f: 'serious', t: "I'll bring Yunjin. She's on the rota anyway." },
             { n: "Kazuha didn't say yes. She didn't say no either. She looked at her own hands in her lap, the right one holding the left by the wrist, as if it might get away." }
           ] },
           { t: "Your hands aren't hers. They're yours. They'll listen if you're loud.", notes: 2, then: [

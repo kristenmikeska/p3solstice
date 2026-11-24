@@ -215,7 +215,7 @@ def theurgy_tool():
  spec=importlib.util.spec_from_file_location('femc_theurgy',ROOT/'tools/femc-theurgy.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
 
 def find(name):
- for d in ('Added to Game','New Adds','Equinox/equinox battle','Equinox/equinox portraits:sheets'):  # Equinox's own Shadows (art batch 18, Nov 23 2026); its reflection / returned sheets (Kat, Nov 24)
+ for d in ('Added to Game','New Adds','Equinox/equinox battle','Equinox/equinox portraits:sheets','Equinox/equinox portraits:sheets/eq-solar','Equinox'):  # Equinox's own Shadows (art batch 18, Nov 23 2026); its reflection / returned sheets (Kat, Nov 24); the loose eq-returned-<id>.png at the top of Equinox/ (batch 186, never moved)
   if (IMAGES/d/name).exists():return IMAGES/d/name
  raise SystemExit('missing source: '+name)
 
@@ -279,14 +279,14 @@ def white_frames(src,rim=False):
  masks=grid_figures(a)
  return place(TH,[a[...,3]*ndimage.binary_dilation(mk,iterations=2) for mk in masks],[a]*len(masks),rim)
 
-def place(TH,alphas,arrays,rim=False):
+def place(TH,alphas,arrays,rim=False,solid_at=0.8):
  """Put each figure (its alpha over its RGBA array) on one fixed canvas: body mass centred, lowest solid row on one
  baseline. Returns the frames and the idle (first) figure's height on the canvas."""
  info=[]
  for al,a in zip(alphas,arrays):
   W=a.shape[1]
   ys,xs=np.nonzero(al>0.02)
-  solid=al>0.8
+  solid=al>solid_at  # solid_at: an ALPHA_GRIDS 'solid' override for figures whose legs fade (batch 186)
   lab,_=ndimage.label(solid);sizes=np.bincount(lab.ravel());sizes[0]=0;body=lab==sizes.argmax()
   by=np.nonzero(body.any(1))[0].max()+1  # baseline: the body's lowest solid row (glows and sparks below it don't lift it)
   w=al*body;cx=float((w.sum(0)*np.arange(W)).sum()/w.sum())
@@ -432,8 +432,11 @@ for _n in 'solar haechan jungwon minji akihiko hanni hyein jihoon junpei mitsuru
 # Kat's second drop (Nov 24) came with mixed names; sources keep them, slugs follow the rule.
 for _src,_n in (('eq-aigis-reflection.png','aigis'),('eq-koromaru-reflection.png','koromaru'),('eq-reflection-ken.png','ken'),('eq-shinjiro-reflection.png','shinjiro')):
  ALPHA_GRIDS[_src]={'slug':'eqx-reflection-'+_n,'static':None,'cols':3,'rows':2,'opaque':250/255,'states':BOSS_STATES}
-for _n in 'solar'.split():
+# Batch 186 (Nov 24): the other fourteen returned sheets, saved loose at the top of Equinox/ (find() looks there; sources not moved). Ken has none.
+for _n in 'solar aigis akihiko haechan hanni hyein jihoon jungwon junpei koromaru minji mitsuru shinjiro yukari yunjin'.split():
  ALPHA_GRIDS[f'eq-returned-{_n}.png']={'slug':'eqx-returned-'+_n,'static':None,'cols':3,'rows':2,'opaque':250/255,'states':BOSS_STATES}
+# Jihoon's returned idle fades at the waist: a lower solid cut keeps his legs in the body so the baseline sits at his feet.
+ALPHA_GRIDS['eq-returned-jihoon.png']['solid']=0.2
 # Wren's last phase (batch 51): Kat made two versions; ver2 (true-black hair, no green cast) is used, ver1 is the alternate.
 STATICS={'wren-shadow-phase3-ver2.png':'wren-shadow-phase3',
  'wren-shadow-phase1.png':'wren-shadow-phase1',  # batch 56: her phase 1 (the bench), real transparency
@@ -491,7 +494,7 @@ def build_alpha(only=()):
   slug=g['slug'];a=np.asarray(Image.open(find(name)).convert('RGBA'),np.float32)/255
   if g.get('opaque'):a[...,3]=np.clip(a[...,3]/g['opaque'],0,1)
   masks=alpha_figures(a,g['cols'],g['rows'])
-  frames,idle_h=place(TH,[a[...,3]*ndimage.binary_dilation(mk,iterations=2) for mk in masks],[a]*len(masks),rim=True)
+  frames,idle_h=place(TH,[a[...,3]*ndimage.binary_dilation(mk,iterations=2) for mk in masks],[a]*len(masks),rim=True,solid_at=g.get('solid',0.8))
   for i,f in enumerate(frames):f.save(ROOT/f'assets/femc/battle/art/shadows/{slug}-pose-{i}.webp','WEBP',quality=90,method=5)
   if g['static']:im=write_static(TH,np.asarray(Image.open(find(g['static'])).convert('RGBA'),np.float32)/255,slug)
   else:im=frames[0];im.save(ROOT/f'assets/femc/battle/art/shadows/{slug}.webp','WEBP',quality=90,method=5)

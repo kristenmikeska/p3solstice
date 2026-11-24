@@ -485,7 +485,7 @@
           { n: "She got one back. Properly. Rio's hard one, the one she always regretted, came over the net low and fast and Solar didn't think, her body remembered something from last year, from a ball cart and a first racket, and she swung through it, and it went back over the net and landed on the line, just on it, chalk flying." },
           { n: "Rio stood there and watched it go past her. She didn't move for it. She turned round and looked at the chalk mark on the line, and back at Solar, and her face went through about four things." },
           { s: 'rio', f: 'surprised', t: "...That was in. That was *in*. You can't do that! You couldn't do that last year! Who taught you that!" },
-          { s: 'solar', f: 'neutral', t: "You did." },
+          { s: 'solar', f: 'happy', t: "You did." },
           { s: 'rio', f: 'flustered', t: "I *know* I did. That's what's so annoying." }
         ] },
         { t: "(Cover Saori's side as well as yours. Run for everything.)", notes: 2, then: [
@@ -668,13 +668,13 @@
       { choose: [
         { t: "It isn't me. I'd never ask you to come in there.", notes: 3, then: [
           { s: 'saori', f: 'neutral', t: "I know. I know that. Awake I know that. I'm sorry. Asleep it's just your voice, and I've never once in my life not done something your voice asked." },
-          { s: 'solar', f: 'neutral', t: "Then hear this one. Don't go in. Not for me. Not for anybody's voice." },
+          { s: 'solar', f: 'serious', t: "Then hear this one. Don't go in. Not for me. Not for anybody's voice." },
           { n: "Saori looked at her. Then she took the pencil out of the spine and wrote it down, under the dream, in her ordinary hand, slowly, so it would be in a different handwriting from the rest of the page: *Solar said: not for anybody's voice. September, awake.*" },
           { s: 'saori', f: 'neutral', t: "...So I can read it. At the gate. If I remember to look." }
         ] },
         { t: "Next time, Saori, ask the voice where I'm sitting.", notes: 2, then: [
           { s: 'saori', f: 'surprised', t: "...Where you're sitting?" },
-          { s: 'solar', f: 'neutral', t: "I always sit between you. On the bench. In the space. If it says I'm anywhere else, it isn't me." },
+          { s: 'solar', f: 'serious', t: "I always sit between you. On the bench. In the space. If it says I'm anywhere else, it isn't me." },
           { n: "Saori stared at her. Then she laughed, the small astonished laugh, and wrote it down, fast: *ask where she's sitting. if not between us, not her.*" },
           { s: 'rio', f: 'neutral', t: "That's good. That's really good. That's a password. We've got a password now." }
         ] },
@@ -709,12 +709,12 @@
         ] },
         { t: "Snow, Rio. You'd be good in snow.", notes: 2, flag: 'eqx-rs-snow', then: [
           { s: 'rio', f: 'sad', t: "...Don't. Don't you start. Not you too." },
-          { s: 'solar', f: 'neutral', t: "I'm not telling you to go. I'm telling you you'd be good." },
+          { s: 'solar', f: 'happy', t: "I'm not telling you to go. I'm telling you you'd be good." },
           { n: "Rio looked at her a long time. Then she sat down hard on the end of the bench, next to Saori, and put her face in her hands, and laughed into them, short and wet, and Saori put her hand flat on Rio's back between her shoulder blades and left it there and didn't say sorry for it." }
         ] },
         { t: "Whatever you choose. Both of you. It's yours.", notes: 3, then: [
           { s: 'saori', f: 'neutral', t: "...Both of us." },
-          { s: 'solar', f: 'neutral', t: "Both of you. Not me. Not the list. Not anybody's voice." },
+          { s: 'solar', f: 'serious', t: "Both of you. Not me. Not the list. Not anybody's voice." },
           { n: "Rio and Saori looked at each other over Solar's head. A long look. The look from the bench in April, of two people who'd agreed something in private and were finding out whether they had to say it out loud. They didn't say it. Saori looked down first, and opened the notebook, and turned to the list." }
         ] }
       ] },
@@ -903,7 +903,7 @@
         { t: "It's yours, Rio. Both of you. I'm not going to say.", notes: 3, flag: 'eqx-rs-theirs', tally: { choose: 1 }, then: [
           { n: "Rio's hand stayed out across the desk with the envelope in it. For a long moment she didn't understand. Then she did, and her face went red, and her eyes went wet, and her jaw set, all at once, the way it did when she lost a point she'd been sure of." },
           { s: 'rio', f: 'sad', t: "...That's the worst thing you could have said. You know that. You did the bench thing to me. In June. You've done it to me twice now." },
-          { s: 'solar', f: 'neutral', t: "I know." },
+          { s: 'solar', f: 'sad', t: "I know." },
           { s: 'rio', f: 'serious', t: "I hate it. I'm going to think about it on my own floor for a week. Again." },
           { n: "She drew the envelope back across the desk, slowly, and held it against her chest in both hands, and didn't put it away." }
         ] },
@@ -1129,7 +1129,7 @@
           { s: 'solar', f: 'neutral', t: "Put it back on the bottom shelf. Next to the thing of yours. So it isn't on its own next year." },
           { n: "Saori looked at the book in her hands for a long time." },
           { s: 'saori', f: 'sad', t: "...They'll sell it. In March." },
-          { s: 'solar', f: 'neutral', t: "It's yours. You paid the fifty yen. You can put it on any shelf you like." },
+          { s: 'solar', f: 'happy', t: "It's yours. You paid the fifty yen. You can put it on any shelf you like." },
           { s: 'saori', f: 'neutral', t: "...I can, can't I. I own a shelf. I own a book on a shelf. Next to a thing of mine. Oh. I hadn't thought of that. Sorry. Thank you. I'm going to cry on my grandfather's camera case." }
         ] }
       ] },

@@ -654,7 +654,7 @@
         { t: "Riki. And Niki. Both. Whichever one's in front of me.", notes: 3, flag: 'eqx-trio-both-names', then: [
           { n: "He looked at her. Then he grinned, slowly, all the way, the grin of a kid who'd been told he could have two desserts." },
           { s: 'niki', f: 'happy', t: "Both. Okay. Say it then. Say the kitchen one. Not like her. Like you." },
-          { s: 'solar', f: 'neutral', t: "Riki." },
+          { s: 'solar', f: 'happy', t: "Riki." },
           { s: 'niki', f: 'happy', t: "...Yeah. That's me. That's what it sounds like when it's somebody real. Hers was too good. Hers was perfect. Nobody's ever said my name perfect." }
         ] },
         { t: "Niki. Here you're Niki.", notes: 2, then: [
@@ -839,7 +839,7 @@
       { ifFlag: 'eqx-trio-floor-left', then: [
         { n: "Sunghoon was sitting on the crate with his back to the door." },
         { n: "He didn't know he was. That was the thing. He was talking to Niki about a skating show on the television and he was sitting square on the crate facing into the kitchen, with the door behind him, the bolt not shot, and the sleet coming under it in a thin line of wet. In July he couldn't have sat like that for a second. He'd have stood up mid-word." },
-        { s: 'solar', f: 'neutral', t: "Sunghoon. The door." },
+        { s: 'solar', f: 'serious', t: "Sunghoon. The door." },
         { s: 'sunghoon', f: 'surprised', t: "...What about it?" },
         { n: "He turned round and looked at it, and she watched him try to find the thing he was supposed to feel, and not find it, the way you put your tongue in the gap of a pulled tooth. He frowned. He got up, after a while, and shot the bolt, and sat down again with his back to it." },
         { s: 'sunghoon', f: 'neutral', t: "Sunghoon used to mind about doors. Sunghoon remembers minding. Sunghoon doesn't remember why. It's very restful. Sunghoon doesn't like how restful it is." },
@@ -878,7 +878,7 @@
         ] },
         { t: "You don't have to pick a kitchen. Cook in all of them.", notes: 3, flag: 'eqx-trio-shop-two', then: [
           { s: 'jay', f: 'surprised', t: "...That's not an answer." },
-          { s: 'solar', f: 'neutral', t: "It's the only one I've got. I tried picking. It doesn't take." },
+          { s: 'solar', f: 'sad', t: "It's the only one I've got. I tried picking. It doesn't take." },
           { n: "He turned round then. He looked at her for a long moment, the knife hand loose at his side, and then he laughed, short, through his nose, the way he laughed at a bad pass in practice that turned out good." },
           { s: 'jay', f: 'neutral', t: "Cook in all of them. Okay. That's very tiring advice. I'm writing it down anyway." }
         ] },

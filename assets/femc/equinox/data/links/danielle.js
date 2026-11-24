@@ -238,7 +238,7 @@
         ] }
       ] },
       { n: "She'd been at the festival. Not in it. Solar had seen her on the fourteenth outside the torii, under the lamppost, with her phone, and the list on the screen, and the arrows." },
-      { s: 'solar', f: 'neutral', t: "The arrows on your list. At the festival. They all pointed the same way." },
+      { s: 'solar', f: 'serious', t: "The arrows on your list. At the festival. They all pointed the same way." },
       { n: "Danielle stopped fanning." },
       { s: 'danielle', f: 'neutral', t: "You looked. Rude. Good, though. Good eyes." },
       { s: 'danielle', f: 'neutral', t: "Toward the river. They point toward the river. That's all an arrow means on my list. *Went down the river street that night.* I'm not being artistic. I just ran out of ways to write it." },
@@ -743,7 +743,7 @@
       { n: "Then she looked at Danielle. Up at her, under the umbrella. At her face." },
       { n: "She shifted the furoshiki bundle to one arm and reached up with her free hand and patted Danielle's cheek. Twice. Her hand was cold and dry and smelled faintly, sweetly, of rice. And she said something to her, slowly, kindly, the way you'd speak to a foreign girl who might need it slow." },
       { s: 'danielle', f: 'surprised', t: "What. What did she say. Solar. What did she say." },
-      { s: 'solar', f: 'neutral', t: "She says you're too thin. She says you have a kind face for such a sharp girl." },
+      { s: 'solar', f: 'sad', t: "She says you're too thin. She says you have a kind face for such a sharp girl." },
       { n: "Danielle didn't say anything at all." },
       { choose: [
         { t: "(Ask her to come for coffee with the two of you instead. Tomorrow.)", notes: 3, flag: 'eqx-danielle-grandma-coffee', then: [
@@ -1002,7 +1002,7 @@
         { t: "(Stand in front of the seat. Between her and it.)", notes: 3, flag: 'eqx-danielle-seat-blocked', then: [
           { n: "Solar stepped past her and stood with her back to the warm place on the rail, close enough to feel it on the backs of her legs like a stove, and didn't sit. It was very warm. It was much warmer than it had looked. Something in it wanted her, too, a little, from the side, the way a cat in a strange house tries everyone's lap." },
           { s: 'danielle', f: 'surprised', t: "...What are you doing. Get off it. That's mine. That's my horrible chair." },
-          { s: 'solar', f: 'neutral', t: "Then come and get me off it." },
+          { s: 'solar', f: 'happy', t: "Then come and get me off it." },
           { n: "Danielle took her by the sleeve. Not gently. And pulled, and Solar came, and the warm place stayed where it was, empty, and Danielle didn't let go of the sleeve for the whole walk back to the stairs." }
         ] },
         { t: "(Take the phone off the rail.)", notes: 2, flag: 'eqx-danielle-seat-phone', then: [
@@ -1052,7 +1052,7 @@
       { s: 'danielle', f: 'neutral', t: "One-three-oh-oh. That's a round number. I hate it. It looks like an agreement." },
       { n: "Below them the gates went *pon, pon*. A man in a suit. A girl with a cello case. Two grandmothers holding each other's elbows on the step. Nobody looked up. Nobody had looked up since December. Solar caught herself checking." },
       { s: 'danielle', f: 'neutral', t: "I want to go in." },
-      { s: 'solar', f: 'neutral', t: "In where?" },
+      { s: 'solar', f: 'surprised', t: "In where?" },
       { s: 'danielle', f: 'neutral', t: "The house. Hers. While it's empty. I've watched that gate every evening since July and I've never once been through it. I'm the only person in this town who never went in. I want to see it. Once. Now there's nobody to say *come in, dear*." },
       { s: 'danielle', f: 'serious', t: "And I want you with me, because you've been in, and you'll know what's wrong with it, and I won't, because I'll think everything's wrong with it." },
       { choose: [
@@ -1350,7 +1350,7 @@
         ] },
         { t: "No. I'm keeping it open.", notes: 3, flag: 'eqx-danielle-paid-open', then: [
           { s: 'danielle', f: 'surprised', t: "...You're defaulting. You're defaulting on me. Nobody defaults on me. People have moved *states*." },
-          { s: 'solar', f: 'neutral', t: "Then you'll have to find me. Wherever I am. And collect." },
+          { s: 'solar', f: 'happy', t: "Then you'll have to find me. Wherever I am. And collect." },
           { n: "Danielle looked at her for a long time with the phone in her hand. Then she looked at the note. *SOLAR LEE. TAB.* And she didn't close it. She saved it, and put the phone away with the note still open on the screen, so it would be the first thing she saw the next time she unlocked it, and the next." },
           { s: 'danielle', f: 'neutral', t: "...That's a terrible financial decision. That's the worst deal I've ever been offered. I accept." }
         ] },

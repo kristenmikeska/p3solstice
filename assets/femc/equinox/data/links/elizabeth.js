@@ -208,7 +208,7 @@
       { n: "Elizabeth stopped a meter from it. It opened. She took a startled step back. It closed. She stepped forward. It opened. She stood very still, holding her book, and it stayed open, waiting, humming faintly to itself, with the cold breath of the shop's air coming out round her ankles, and her face went through astonishment and delight and a sort of slow dawning horror in about four seconds." },
       { s: 'elizabeth', f: 'happy', t: "It's *waiting* for me. It knew I was coming. How marvelous. How polite." },
       { s: 'elizabeth', f: 'serious', t: "...Does it do that for everyone?" },
-      { s: 'solar', f: 'neutral', t: "Everyone. Anyone who walks up to it." },
+      { s: 'solar', f: 'serious', t: "Everyone. Anyone who walks up to it." },
       { s: 'elizabeth', f: 'serious', t: "Anyone at all. Without asking who they are. It simply sees something standing in front of it and opens." },
       { n: "She looked at it for a long time. The door hummed, open. A schoolboy squeezed past her with a bag of crisps, and then a woman with a baby, and the door stayed open for all of them, and Elizabeth watched each of them go in with an expression Solar couldn't read." },
       { s: 'elizabeth', f: 'neutral', t: "No. Not this one. This is the opposite of what I came for. This is a door that's forgotten what it's for. I find it rather tragic. I'm going to buy something from it anyway, out of pity." },
@@ -229,7 +229,7 @@
       { n: "At the third house from the bottom Elizabeth stopped." },
       { n: "It was nothing. An ordinary house. A little gray two-storey with a wooden door painted dark green, a mat, a plant in a pot going yellow at the edges. The curtains were drawn, upstairs and down, in the middle of the afternoon." },
       { s: 'elizabeth', f: 'serious', t: "This one's been knocked on." },
-      { s: 'solar', f: 'neutral', t: "...How do you know?" },
+      { s: 'solar', f: 'surprised', t: "...How do you know?" },
       { s: 'elizabeth', f: 'serious', t: "Doors keep it. I told you. In the wood." },
       { s: 'elizabeth', f: 'serious', t: "Somebody stood here a long time. Very still. Being very polite. Knocking, and waiting, and knocking. Twice, and waiting, and twice. Not to get in. Just to be heard knocking." },
       { s: 'elizabeth', f: 'neutral', t: "...Whoever lives here didn't answer. Good for them. But they heard. You can tell that too. Look at the curtains." },
@@ -267,9 +267,9 @@
       { choose: [
         { t: "(Show her. Look. Let go. Listen for the latch.)", notes: 3, flag: 'eqx-eliz-door-shown', then: [
           { n: "She took Elizabeth's hand off the door, gently, one finger at a time, the way you'd unhook a child's hand from a railing, and then she looked out at the mall. Nobody coming. She looked the other way, into the café. Nobody coming." },
-          { s: 'solar', f: 'neutral', t: "You look. Both ways. If somebody's coming, you wait for them. If nobody is, you let go." },
+          { s: 'solar', f: 'happy', t: "You look. Both ways. If somebody's coming, you wait for them. If nobody is, you let go." },
           { n: "She let go. The door swung slowly closed on its heavy hinge, and met the frame, and the latch went into the strike with a small clean click, the sound of something finished." },
-          { s: 'solar', f: 'neutral', t: "That's it. That's all it is. If somebody comes later, they knock, and you open it again. It's not forever. It's just closed." },
+          { s: 'solar', f: 'happy', t: "That's it. That's all it is. If somebody comes later, they knock, and you open it again. It's not forever. It's just closed." },
           { n: "Elizabeth stood looking at the closed door with an expression of such complete attention that a man coming toward it with a tray of coffees stopped and went round to the other entrance." },
           { s: 'elizabeth', f: 'neutral', t: "...*It's just closed.* Not forever. Just closed." },
           { s: 'elizabeth', f: 'happy', t: "Again. Do it again. No, let me. I'll look both ways. I'm very good at looking." },
@@ -798,7 +798,7 @@
       { choose: [
         { t: "The thing that came through. Nobody else.", notes: 3, flag: 'eqx-eliz-fault-thing', then: [
           { s: 'elizabeth', f: 'neutral', t: "...You say that very quickly." },
-          { s: 'solar', f: 'neutral', t: "Because it's true." },
+          { s: 'solar', f: 'serious', t: "Because it's true." },
           { s: 'elizabeth', f: 'sad', t: "It may be. I'd like it to be. I'll keep it, the way you said it, quickly. In case I need it later, when it's not so windy." }
         ] },
         { t: "Partly theirs. But holding a door for someone isn't the same as opening it for something.", notes: 3, flag: 'eqx-eliz-fault-holder', then: [
@@ -831,7 +831,7 @@
         { t: "(Take her fingers off the rail. One at a time.)", notes: 3, then: [
           { n: "She took Elizabeth's hand off the rail, gently, one finger at a time, the way you'd unhook a child's hand from a railing, the way she'd done it at the café in April; and Elizabeth watched her do it with an expression of great attention, as if being shown again something she'd learned once and lost." },
           { s: 'elizabeth', f: 'sad', t: "...I was holding it. I didn't know. I keep doing that. My hands have started deciding things without me." },
-          { s: 'solar', f: 'neutral', t: "It's just a rail. It'll be here." },
+          { s: 'solar', f: 'happy', t: "It's just a rail. It'll be here." },
           { s: 'elizabeth', f: 'neutral', t: "*It'll be here.* Yes. Things one lets go of are mostly still there. I'll try to remember that's how it usually goes." }
         ] },
         { t: "(Put your hand on the rail beside hers. Hold on with her.)", notes: 3, then: [
@@ -966,7 +966,7 @@
         ] },
         { t: "Not today. You said an hour. It's not been an hour.", notes: 3, then: [
           { s: 'elizabeth', f: 'surprised', t: "...Hasn't it?" },
-          { s: 'solar', f: 'neutral', t: "Fifty minutes. You've got ten more of being frightened of things that aren't true." },
+          { s: 'solar', f: 'happy', t: "Fifty minutes. You've got ten more of being frightened of things that aren't true." },
           { n: "Elizabeth looked at her for a long time. Then she laughed, the small real one, and took a bite of the chocolate banana at last, a very large bite, and got chocolate on her glove and looked at it in horror and then, deliberately, licked it off." },
           { s: 'elizabeth', f: 'happy', t: "Ten minutes. Then I'll tell you. Or I won't. I'll decide in ten minutes. That's mine." }
         ] }
@@ -1068,7 +1068,7 @@
       { choose: [
         { t: "Give it to him today. Don't wait. You never know.", notes: 3, flag: 'eqx-eliz-gift-given', then: [
           { s: 'elizabeth', f: 'surprised', t: "...Today? Childishly?" },
-          { s: 'solar', f: 'neutral', t: "Today. Things you mean to give people, you give them. You don't hold on to them." },
+          { s: 'solar', f: 'happy', t: "Today. Things you mean to give people, you give them. You don't hold on to them." },
           { n: "Elizabeth looked at her for a long time over the green paper. Then she looked down at the parcel in her arms, and Solar saw her hear it, the last two words, and turn them over, and put them somewhere careful." },
           { s: 'elizabeth', f: 'neutral', t: "...You don't hold on to them. No. I'm learning that one the hard way, aren't I. All year." },
           { s: 'elizabeth', f: 'happy', t: "Today, then. Childishly. Come with me to the door." }
@@ -1202,7 +1202,7 @@
           { n: "*Elizabeth came out on a Sunday. Tell Theo.*" },
           { n: "Elizabeth looked at it. At the ink on somebody else's skin, in somebody else's hand. Then she laughed, the small cracked one from the Velvet Room on the sixth, surprised out of her, and put her bare hand over her mouth." },
           { s: 'elizabeth', f: 'happy', t: "...In two places. You've put it in two places. Aigis's trick. Is that allowed? Can one steal a trick from a machine?" },
-          { s: 'solar', f: 'neutral', t: "She'd want you to." }
+          { s: 'solar', f: 'happy', t: "She'd want you to." }
         ] }
       ] },
       { ifFlag: 'eqx-eliz-gift-kept', then: [

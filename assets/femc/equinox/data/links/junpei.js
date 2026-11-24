@@ -122,7 +122,7 @@
         ] },
         { t: "Put yourself on it.", notes: 3, then: [
           { s: 'junpei', f: 'surprised', t: "Huh?" },
-          { s: 'solar', f: 'neutral', t: "You're not on the list. Everyone's on it but you." },
+          { s: 'solar', f: 'serious', t: "You're not on the list. Everyone's on it but you." },
           { n: "He looked. He hadn't noticed. She watched him not have noticed, and then notice, and the joke he reached for didn't come, and he wrote *Junpei* at the very bottom, under Shinjiro, smaller than the rest, and ticked it, hard, and didn't look at her." }
         ] },
         { t: "That's a lot to carry every morning.", notes: 2, then: [
@@ -207,7 +207,7 @@
         ] },
         { t: "Leave it. You don't have to do anything with it.", notes: 3, then: [
           { s: 'junpei', f: 'sad', t: "Yeah? I can just. Leave it?" },
-          { s: 'solar', f: 'neutral', t: "You can just leave it." },
+          { s: 'solar', f: 'happy', t: "You can just leave it." },
           { n: "He nodded, slowly, at the page. Something in his jaw let go a notch. He put his thumb over the three boxes, flat, and kept it there a moment, the way you'd put your hand on somebody's shoulder at a funeral when you didn't know them well enough for more." }
         ] },
         { t: "It's not your fault, Junpei.", notes: 2, then: [
@@ -375,10 +375,10 @@
         ] },
         { t: "Who stays on it is theirs to say. Mine too. Yours too.", notes: 2, tally: { choose: 1, 'asks.junpei': 'choose' }, then: [
           { s: 'junpei', f: 'surprised', t: "...Huh?" },
-          { s: 'solar', f: 'neutral', t: "It's not your grid to fill. It's not mine to promise you. Everybody on it gets to decide for themselves." },
+          { s: 'solar', f: 'serious', t: "It's not your grid to fill. It's not mine to promise you. Everybody on it gets to decide for themselves." },
           { n: "He looked at her for a long moment. Then he looked down at the notebooks, at all the names, and she watched him try to do it, try to hold the idea in his hands, every single person on two books deciding something without him, and watched it be heavy." },
           { s: 'junpei', f: 'sad', t: "...Theirs. Yeah. That's— man. That's a lot of people deciding stuff. I don't get a vote? I'm the guy with the books." },
-          { s: 'solar', f: 'neutral', t: "You get one. Yours." },
+          { s: 'solar', f: 'happy', t: "You get one. Yours." },
           { s: 'junpei', f: 'neutral', t: "...One. Okay. One's not nothing. One's like, a tick." },
           { n: "It wasn't what he'd wanted. She could see that, all over him. He didn't put his feet in her lap. But after a while he leaned, a little, until his shoulder was against hers, and stayed there, and turned the TV on low, and didn't pick up the pen at all." }
         ] }
@@ -483,7 +483,7 @@
       { n: "He had the betting book open on his knee. The grid. In the flashlight it was all shadows, every crooked line, every tick. She read the names down the side the way you'd read the names on a memorial: the dorm, the guesthouse, the girls, the town on its own page in the frog book. Tanabe-san with his line through him. Everybody." },
       { n: "There was no Iori on it." },
       { n: "She'd seen the grid a dozen times, and it was only now, in the dark, with the phone still ringing in her ears, that she saw who wasn't there. Junpei's own name was at the bottom where she'd made him put it in April. Nobody else of his. Not one." },
-      { s: 'solar', f: 'neutral', t: "Your dad's not on it." },
+      { s: 'solar', f: 'serious', t: "Your dad's not on it." },
       { s: 'junpei', f: 'neutral', t: "...Nah." },
       { n: "He didn't say anything for a while. The rain came down. He turned the flashlight with one finger, slowly, so the circle on the ceiling went round like a searchlight looking for something it had lost." },
       { s: 'junpei', f: 'neutral', t: "He's doing good. He's still going. To the meetings. Last fall he called me, like, out of nowhere, and we threw a ball in the park. You remember. You were on the bench." },
@@ -494,7 +494,7 @@
       { choose: [
         { t: "Put him on.", notes: 3, flag: 'eqx-junpei-dad', then: [
           { s: 'junpei', f: 'surprised', t: "...Huh?" },
-          { s: 'solar', f: 'neutral', t: "You put everybody on. That's the rule. You see someone twice, they're on. You've seen him more than twice." },
+          { s: 'solar', f: 'serious', t: "You put everybody on. That's the rule. You see someone twice, they're on. You've seen him more than twice." },
           { n: "He looked at her for a long time in the flashlight. Then he found the pen, by feel, and wrote, at the very bottom of the page, under his own name, very small, *IORI (DAD)*. He didn't tick it. He drew the box and left it empty, and then, after a second, put a tiny question mark in the corner of it, the way you'd write a note to yourself to call somebody back." }
         ] },
         { t: "(Take the pen. Write *IORI* at the bottom yourself, in pencil, so it can come off.)", notes: 3, flag: 'eqx-junpei-dad', then: [
@@ -898,7 +898,7 @@
         { choose: [
           { t: "Go. Take the blue room.", notes: 3, flag: 'eqx-junpei-room-go', then: [
             { s: 'junpei', f: 'surprised', t: "...Yeah?" },
-            { s: 'solar', f: 'neutral', t: "He painted it twice. Go and sleep in it." },
+            { s: 'solar', f: 'happy', t: "He painted it twice. Go and sleep in it." },
             { n: "He laughed, short and wet, and wiped his nose on Akihiko's scarf, and looked down the hill at the town, every lit window, every dark one, the whole round he walked every day." },
             { s: 'junpei', f: 'happy', t: "Okay. Okay! I'll— yeah. I'll think about it really hard and then I'll do what you said. That's how leadership works." }
           ] },
@@ -1041,13 +1041,13 @@
         { t: "(Bet on everybody.)", notes: 3, flag: 'eqx-junpei-bet-all', then: [
           { n: "She took the pen and wrote under the others. *Sol: everybody.* He read it upside down." },
           { s: 'junpei', f: 'neutral', t: "No stake. You didn't put a stake." },
-          { s: 'solar', f: 'neutral', t: "Everybody's the stake." },
+          { s: 'solar', f: 'serious', t: "Everybody's the stake." },
           { s: 'junpei', f: 'sad', t: "...Yeah. Okay. That's the house's line too. Same bet. I'll take it." }
         ] },
         { t: "(Bet on him. Write his name and nothing else.)", notes: 3, flag: 'eqx-junpei-bet-him', then: [
           { n: "She took the pen and wrote *Sol: Junpei.* Nothing else. He read it upside down, and his face did something under the light that he didn't have a joke ready for." },
           { s: 'junpei', f: 'flustered', t: "...That's a terrible bet. Long odds. I'm a long shot, Sol. I'm, like, a guy who got hit by a pitch on purpose to get on base." },
-          { s: 'solar', f: 'neutral', t: "I like long shots." },
+          { s: 'solar', f: 'happy', t: "I like long shots." },
           { s: 'junpei', f: 'sad', t: "...Okay. It's in the book. I can't take it out now. That's the rule. Once it's in the book it's in." }
         ] },
         { t: "Don't run that book, Junpei.", notes: 2, then: [
@@ -1069,7 +1069,7 @@
         ] },
         { t: "I'll be wherever I choose to be in March. Tonight that's here.", notes: 3, tally: { choose: 1 }, flag: 'eqx-junpei-promise-mine', then: [
           { s: 'junpei', f: 'sad', t: "...That's not a promise. That's a Sol thing. That's a theirs thing." },
-          { s: 'solar', f: 'neutral', t: "It's a true thing." },
+          { s: 'solar', f: 'serious', t: "It's a true thing." },
           { n: "He looked at her a long time. Then he laughed, short, through his nose, and bumped her shoulder with his." },
           { s: 'junpei', f: 'neutral', t: "Yeah. Okay. Tonight's here. I'll take tonight. I'll tick tonight." },
           { n: "He ticked it. Tonight. Not March. One clean box, in the snow, under the light." }
@@ -1325,7 +1325,7 @@
         { t: "(Close his fingers round it. Let him keep it.)", notes: 3, flag: 'eqx-junpei-ball-his', then: [
           { n: "She put her hand over his and closed his fingers round the ball, one at a time, the way you'd fold somebody's hand round something you were giving them, and left her hand there for a second, and took it away." },
           { s: 'junpei', f: 'surprised', t: "...You're giving me my own ball." },
-          { s: 'solar', f: 'neutral', t: "I'm giving you the pitch. Throw it whenever you want. At anybody. You don't need a pitcher." },
+          { s: 'solar', f: 'happy', t: "I'm giving you the pitch. Throw it whenever you want. At anybody. You don't need a pitcher." },
           { n: "He looked at the ball in his fist for a long time. Then he laughed, and it went wrong in the middle, the way a bat cracks, the way it had on a cold roof in another year; and he let it, out there on the mound in the thin sun, and she let him." },
           { s: 'junpei', f: 'sad', t: "...Okay. Okay. That's the best one anybody's ever given me. That's my ball. I'm keeping it forever. I'm gonna be buried with it. Not soon. Like, at ninety. Way after you've all got sick of me." }
         ] },
@@ -1367,7 +1367,7 @@
         { t: "(Give it back. Put it in his hands. It's his.)", notes: 3, then: [
           { n: "She'd brought it up with her, under her coat. She took it out and put it in his hands, the blue cover soft with handling, and closed his fingers on it." },
           { s: 'junpei', f: 'surprised', t: "...You brought it. You knew I was gonna say that." },
-          { s: 'solar', f: 'neutral', t: "It was always yours. I was only keeping it warm." },
+          { s: 'solar', f: 'happy', t: "It was always yours. I was only keeping it warm." },
           { n: "He held it against his chest with both hands. Then he put it in the row with the others, red, blue, green, a whole series, and looked at the three of them for a long time on the cold planter under the stars." }
         ] }
       ] },

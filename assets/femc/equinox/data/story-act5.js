@@ -257,7 +257,7 @@
         { n: "Akihiko was already outside, which shouldn't have surprised her. He'd been running. In the snow, on Christmas Eve, in a hoodie, and he'd stopped at the dorm gate on what he'd clearly meant to be his last lap and stood there with his breath smoking, and when her text came his phone buzzed in his hand and he jumped like he'd been hit." },
         { n: "They walked the river path. His hands were in his pockets, and he kept taking them out and looking at them and putting them back." },
         { s: 'akihiko', f: 'earnest', t: "I'm trying to figure out how to stand next to you without holding on. That's what I've been doing all month. It's harder than any fight I've ever had." },
-        { s: 'solar', f: 'neutral', t: "You can hold my hand. That's not the same thing." },
+        { s: 'solar', f: 'flustered', t: "You can hold my hand. That's not the same thing." },
         { s: 'akihiko', f: 'flustered', t: "...Isn't it?" },
         { n: "She took his hand out of his pocket for him. Turned it over. It was the hand that closed properly. She put hers in it and closed his fingers over hers herself, and then let go of them, so that it was his hand holding, not hers making it." },
         { n: "He looked at it for a long time. Then he laughed, short, shaky, and pulled her into his chest so suddenly they both nearly went over in the snow, and kissed her the way he did everything, all at once, no half measures; and said, against her mouth, *my room's warmer than this*, and then looked appalled that he'd said it." },
@@ -326,7 +326,7 @@
         { n: "So she told it. The mother walking home over the hills. The brother and sister. The golden rope, coming down out of a clear sky. She left the tiger out. It wasn't that sort of day." },
         { n: "When she got to the end, the two of them climbing up into the light, Solji opened her eyes and said, *Oh. I know this,* the way you'd say it about a song you'd forgotten you knew. Mrs. Kim was nodding. Miseon was very still." },
         { s: 'miyeon-strangers', f: 'neutral', t: "...There's a part missing." },
-        { s: 'solar', f: 'neutral', t: "I know. It isn't that sort of day." },
+        { s: 'solar', f: 'sad', t: "I know. It isn't that sort of day." },
         { n: "Miseon looked at her for a long moment. Then she nodded, once, and took Solar's cold hand off the cup and held it in her lap between both of hers, and that was where it stayed until the fathers came back." }
       ] }
     ] },
@@ -574,7 +574,7 @@
       { ifFlag: 'eqx-kept-minji', then: [
         { n: "Minji's hands were splinted, every finger, in a row on the blanket. The camera was on the table by the bed, facing the wall." },
         { s: 'minji', f: 'sad', t: "I can't hold it. They say four days. I keep thinking: what if something happens in four days. What if something happens and nobody gets it." },
-        { s: 'solar', f: 'neutral', t: "Then it happens and nobody gets it." },
+        { s: 'solar', f: 'serious', t: "Then it happens and nobody gets it." },
         { s: 'minji', f: 'sad', t: "...Yeah. I know. That's what scares me. That's always what scared me." }
       ] },
       { ifFlag: 'eqx-reached-iori', then: [
@@ -661,7 +661,7 @@
         { n: "She put the bean on the white tablecloth in front of Elizabeth." },
         { n: "Elizabeth looked at it. Then she laughed. Not her old laugh, the bright delighted one. A small one, cracked, surprised out of her." },
         { s: 'elizabeth', f: 'happy', t: "Fuku wa uchi. Luck in, demons out. Is that what this is? You've brought me luck?" },
-        { s: 'solar', f: 'neutral', t: "It's what I had." },
+        { s: 'solar', f: 'sad', t: "It's what I had." },
         { s: 'elizabeth', f: 'sad', t: "...He'd have wanted to know what it tasted like. He'd have asked you twenty questions about it. Whether you have to roast them first. Whether it counts if you throw it at your own house." }
       ] }
     ] },

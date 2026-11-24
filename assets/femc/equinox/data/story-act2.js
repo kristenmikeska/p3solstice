@@ -122,7 +122,7 @@
     { n: "Mitsuru had started sending them down on Saturdays. Not to the bottom. To the Doorstep only, the town upside down at the top of the Well, a night at a time, four at a time, for the reason she gave at breakfast, which was practice, and the reason she didn't, which was that the hour was sixty-one minutes and fifteen seconds now and nobody in the dorm could sit through it anymore without something to do with their hands." },
     { n: "This Saturday it was Haechan, Jungwon, Aigis, and her. Yunjin had come to the lip of the well to see them off in her pajamas and a cardigan, against Hanni's rule, which only said doors, and sat on the stone with her knees up and her arms round them and watched them climb in." },
     { s: 'yunjin', f: 'neutral', t: "Low tide's at twelve-forty. At home, I mean. I worked it out." },
-    { s: 'solar', f: 'neutral', t: "Why does that matter?" },
+    { s: 'solar', f: 'serious', t: "Why does that matter?" },
     { s: 'yunjin', f: 'neutral', t: "I don't know. It's just what I'd want to know. If I was going down." },
     { place: 'The Well · The Doorstep', time: 'The Dark Hour', bg: 'eq-well-2', music: 'mystery' },
     { n: "The Doorstep was the same as it had been every Saturday since the full moon: the streets of Iwatodai hanging overhead, the houses hanging off them by their roofs, the black water underfoot holding the town again the right way up, and doors. Doors in the walls, doors in the ceiling, doors in the water like trapdoors under a skin of ice. Most of them shut. Some of them knocking, softly, when you passed, from the other side." },
@@ -149,7 +149,7 @@
         { n: "The light over the gate went out. Not off. Out, the way the porch light had gone out in the snow. And the gate was only a wall, and the wall was only the back of a ramen shop in an upside-down town, and her hand was flat on wet plaster with nothing in it." },
         { n: "When she turned round, Haechan had taken his hands out of his pockets. Jungwon had put his watch back on. It was running." },
         { s: 'haechan', f: 'sad', t: "...You were going to knock." },
-        { s: 'solar', f: 'neutral', t: "I don't know what I was going to do." },
+        { s: 'solar', f: 'sad', t: "I don't know what I was going to do." },
         { s: 'haechan', f: 'neutral', t: "You were going to knock. You always knock. Nobody in that house ever knocks, it's the only house in the world where nobody knocks, and you still knock." }
       ] },
       { t: "(Turn your back on it.)", flag: 'eqx-away-S1', then: [
@@ -167,7 +167,7 @@
     ] },
     { n: "They went up early. Nobody said why. Yunjin was still on the lip of the well when they came out into the red, sitting exactly where they'd left her, and she looked at the three of them coming up the rope one after another, and at their faces, and she didn't ask anything either. She took Solar's wrist when she came up, the way Hanni did, and held it, and turned it over, and looked at the inside of it as if checking for salt." },
     { s: 'yunjin', f: 'sad', t: "...Was it low tide?" },
-    { s: 'solar', f: 'neutral', t: "Yeah." },
+    { s: 'solar', f: 'sad', t: "Yeah." },
     { n: "Yunjin nodded, slowly, as if that settled something. She didn't let go of her wrist all the way back across the courtyard, and in the morning, Solar found her asleep on the lounge couch with the lights off and the tide table from the ferry office open on her chest." }
   ] },
 
@@ -330,7 +330,7 @@
     { s: 'akihiko', f: 'neutral', t: "Seventeen seconds. In one night. While she played." },
     { n: "He took a strip of white tape off the roll and wrote it on, and then, under it, smaller, in the handwriting that looked like it had been written running, a word Solar didn't see, and stuck it in the inside of his jacket instead of on the wall." },
     { s: 'fuuka', f: 'neutral', t: "*...Solar? Akihiko-senpai? I lost you on the bridge. You just went quiet. Both of you. Like somebody put their hand over—*" },
-    { s: 'solar', f: 'neutral', t: "We're here. We're coming back." },
+    { s: 'solar', f: 'serious', t: "We're here. We're coming back." },
     { n: "She didn't tell Fuuka what she'd seen. She didn't tell anybody, that night. She lay in her bed in the dorm with her wrist aching where Akihiko's hand had been and listened to the rain start again, and somewhere very far off, so far she couldn't have sworn to it, so faint it might have been the pipes, something went up toward the top of a tune, and turned away." }
   ] },
 
@@ -445,7 +445,7 @@
       { t: "(Count the stairs from here. Leave it.)", flag: 'eqx-watch-S2', then: [
         { n: "She counted them from where she stood. Seven. She counted them twice. Then she let them be, and watched the light on the landing go down slowly, the way it went down when the last person in the house turned it off on their way past, and the stairs went with it." },
         { s: 'haechan', f: 'sad', t: "...He'd have still been sitting there. If you'd gone up. On that one." },
-        { s: 'solar', f: 'neutral', t: "I know." }
+        { s: 'solar', f: 'sad', t: "I know." }
       ] }
     ] },
     { n: "The walls of the sea came in." },
@@ -503,7 +503,7 @@
     { n: "And then they had her. All four. Not a hug, exactly. A pile. Eunchae up off the floor and Kazuha's arms round her neck and Chaewon's hand on the back of her head and Sakura laughing and crying at the same time with her face in Yunjin's shoulder, and Yunjin in the middle of it with her eyes wide open, looking over the top of all of them at Solar." },
     { n: "She held out her hand. Over Chaewon's shoulder. Toward Solar, in the doorway." },
     { s: 'yunjin', f: 'neutral', t: "...You're on the wrong side." },
-    { s: 'solar', f: 'neutral', t: "What?" },
+    { s: 'solar', f: 'surprised', t: "What?" },
     { s: 'yunjin', f: 'neutral', t: "You're supposed to be on my left. I don't— I don't know why I said that." },
     { n: "She didn't know. Solar could see that she didn't. And for one second, less, the red atrium went bright, white-bright, stage-bright, the flat hard glare of real lights, and there was a sound under everything like a crowd a long way off, and Solar was standing on Yunjin's left in matching clothes, and then she wasn't, and it was the red, and the dead fountain, and her own muddy shoes." },
     { n: "Nobody else saw it. Haechan had his hand on her back, very lightly, between her shoulder blades, as if he'd felt her sway." },
@@ -513,7 +513,7 @@
       ] },
       { t: "Welcome to Iwatodai.", then: [
         { s: 'eunchae', f: 'neutral', t: "...Is that where this is?" },
-        { s: 'solar', f: 'neutral', t: "It's where it is tonight." },
+        { s: 'solar', f: 'serious', t: "It's where it is tonight." },
         { n: "Eunchae laughed. It came out wet. Kazuha put her hand on the top of Eunchae's head, the way you would with a younger sister, and left it there." }
       ] }
     ] },
@@ -540,7 +540,7 @@
     { n: "Hanni's rota had been rewritten twice since the girls came. It ran down the whole of the corkboard by the dorm's front door now, a grid in four colors of marker, initials in every box, the boarding house added along the bottom with a new column of its own; and in every single night's box, at the top, small, in Hanni's handwriting, an *H*. In case." },
     { n: "Wednesday was Solar's. She'd taken it off Hanni in April and never given it back, and Hanni had let her, and then come up anyway, every Wednesday, with two cans of barley tea and a blanket, and sat on the roof beside her for the red without saying she was on duty, and Solar had let her too. That was the arrangement. Neither of them had ever said it out loud." },
     { s: 'hanni', f: 'neutral', t: "Sixty-two thirty-one last night. Akihiko put it on the fridge. On a post-it. He's started putting them on the fridge." },
-    { s: 'solar', f: 'neutral', t: "It jumped. After Saturday." },
+    { s: 'solar', f: 'serious', t: "It jumped. After Saturday." },
     { s: 'hanni', f: 'neutral', t: "Yeah. Like something got fed." },
     { n: "She said it lightly. She drank her tea. She'd said it on purpose, Solar thought, so it would be said, and then nobody else would have to." },
     { n: "At twelve the town went red." },
@@ -550,7 +550,7 @@
     { n: "Solar was on her feet before she knew she'd stood up." },
     { s: 'hanni', f: 'surprised', t: "...Solar. What. What is it?" },
     { s: 'fuuka', f: 'neutral', t: "*Solar? Hanni-chan? There's somebody at Port Island Station. One heartbeat. Standing up. In the concourse. He's— I think he's playing the piano.*" },
-    { s: 'solar', f: 'neutral', t: "I know who it is." },
+    { s: 'solar', f: 'serious', t: "I know who it is." },
     { place: 'Port Island Station · Concourse', time: 'The Dark Hour', bg: 'portisland-station-night', music: 'darkhour' },
     { dark: true },
     { n: "Hanni came. Of course she came. And Haechan, who'd come up onto the roof at the first note, barefoot, with his face doing something Solar had never seen it do, and had gone back down the stairs for his shoes without a word, and was waiting at the dorm door with hers in his hand." },
@@ -591,7 +591,7 @@
     { n: "Jungwon walked him to the guesthouse at one, when the lights came back, with a spare key card and Hanni's rule written out on the back of it in Korean and English. He went in his coat. He wouldn't take it off. It was twenty-six degrees out and he walked up the hill in a wool coat with his hand flat on the left side of his chest, and nobody said anything about it, because everybody in that town had something they wouldn't take off." },
     { n: "Hanni wrote an *M* in the guesthouse column on the rota before she went to bed. Then she wrote an *H* above it, small. Then she stood looking at the board in the dark hall for a long time with the marker in her hand." },
     { s: 'hanni', f: 'sad', t: "...He didn't hold on. At the end. He wasn't one of the ones holding on." },
-    { s: 'solar', f: 'neutral', t: "No." },
+    { s: 'solar', f: 'sad', t: "No." },
     { s: 'hanni', f: 'neutral', t: "So what pulled him?" },
     { n: "Solar didn't have an answer. Hanni hadn't expected one. She capped the marker and went up the stairs, and stopped on the landing, and came back down, and moved her futon back across Hyein's door, where it had been every night since April, and lay down on it with her eyes open." }
   ] },
@@ -709,7 +709,7 @@
         { n: "She stood where she was and listened. Hanni's real laugh. Hyein's voice too fast. A song she knew from the house speaker, the one everyone in the house hated and played anyway. She let it all go into her and sit there." },
         { n: "It got quieter, after a while, the way a room gets quieter when the people in it are falling asleep, until it was only the snow." },
         { s: 'yukari', f: 'sad', t: "...You can't tell them. About that. Hanni would— you can't tell them." },
-        { s: 'solar', f: 'neutral', t: "I know." }
+        { s: 'solar', f: 'sad', t: "I know." }
       ] }
     ] },
     { n: "On the climb up, Akihiko went first, then Yukari, then Solar, then Haechan. Halfway, in the dark of the shaft, Akihiko's voice came down the rope, low, not to her." },
@@ -739,18 +739,18 @@
     { choose: [
       { t: "(Answer it.)", then: [
         { n: "She answered it. Her thumb was shaking." },
-        { s: 'solar', f: 'neutral', t: "...Chenle?" }
+        { s: 'solar', f: 'surprised', t: "...Chenle?" }
       ] },
       { t: "(Let it ring once more. Then answer.)", then: [
         { n: "She let it ring once more, because she couldn't make her hand move, and in that ring she heard it, through the speaker, before anyone spoke: breathing. Two people breathing, fast, close to a phone, the way you breathe when you've been running. Then she picked it up." },
-        { s: 'solar', f: 'neutral', t: "...Chenle?" }
+        { s: 'solar', f: 'surprised', t: "...Chenle?" }
       ] }
     ] },
     { s: 'chenle', f: 'surprised', t: "*...Oh. Oh, you picked up. You picked up. Jaemin. Jaemin, she picked up.*" },
     { s: 'jaemin', f: 'neutral', t: "*Put her on speaker. Put her on— hi. Hi! Solar! Hi. Okay. Where are we?*" },
     { s: 'chenle', f: 'neutral', t: "*It's red. Everything's red. There are coffins. Like, actual coffins. Standing up. In a— it's an arcade. I know this arcade. I know the back row. I've been in the back row of this arcade. This is Game Panic. Why do I know that? Solar, why do I know the name of this arcade?*" },
     { n: "His voice was the voice she remembered. Precise, a little high when he was rattled, every sentence going in a straight line toward the next fact. And under it, for the first time in all the time she'd known him, something else. Fright. Plain fright, the kind a child has in the dark." },
-    { s: 'solar', f: 'neutral', t: "Because you've been there. You've been here before. Stay where you are. Don't open any doors. Don't answer if anyone knocks. Not even if it's someone you know. Especially not then." },
+    { s: 'solar', f: 'serious', t: "Because you've been there. You've been here before. Stay where you are. Don't open any doors. Don't answer if anyone knocks. Not even if it's someone you know. Especially not then." },
     { s: 'jaemin', f: 'neutral', t: "*Why would someone we know be—*" },
     { s: 'solar', f: 'serious', t: "Jaemin. Please." },
     { s: 'jaemin', f: 'neutral', t: "*...Okay. Okay. Nobody's knocking. Nobody's here but coffins and a claw machine.*" },
@@ -819,7 +819,7 @@
       { t: "You don't have to trust it. You can just have it.", then: [
         { n: "He looked at her sideways. For a second she thought he was going to argue, the way he argued with motions in the council room, point by point. He didn't. He leaned, very slightly, until his shoulder was against hers, and left it there, in the heat, with the cicadas going." },
         { s: 'jungwon', f: 'neutral', t: "...You say that like it's simple." },
-        { s: 'solar', f: 'neutral', t: "It's not. I just say it like it is." }
+        { s: 'solar', f: 'happy', t: "It's not. I just say it like it is." }
       ] },
       { t: "Me neither.", then: [
         { s: 'jungwon', f: 'neutral', t: "Good. Then there's two of us not trusting it. That's a quorum." },
@@ -898,7 +898,7 @@
       { t: "That's yours to think. Whatever you do with it.", then: [
         { n: "He turned his head and looked at her for a long moment. He'd expected something else. A no. A please. He'd braced for it, she saw; she watched him unbrace, slowly, from the shoulders down." },
         { s: 'jihoon', f: 'neutral', t: "...You're supposed to tell me not to." },
-        { s: 'solar', f: 'neutral', t: "Would it work?" },
+        { s: 'solar', f: 'happy', t: "Would it work?" },
         { s: 'jihoon', f: 'happy', t: "No. It'd make me want to. Okay. Okay. I hate that you know that." }
       ] },
       { t: "Don't. Not that. Not here either.", then: [
@@ -1189,7 +1189,7 @@
       { t: "You're allowed to want things out loud. Wanting isn't asking.", then: [
         { n: "He turned his head and looked at her. For a long time. In the lamp light from the stairwell door his face did something she'd only seen it do at the bottom of the Well, in April, the first second after he'd found her." },
         { s: 'haechan', f: 'neutral', t: "...Yeah? Okay. Okay. Then I want— I want a lot of things. I'm going to need a minute. I'm going to need, like, a year." },
-        { s: 'solar', f: 'neutral', t: "You've got one." }
+        { s: 'solar', f: 'flustered', t: "You've got one." }
       ] },
       { t: "(Take his hand. Don't say anything.)", then: [
         { n: "She took it. He let her. His palm was warm, and there was the scar across it from the rope, a straight pink line, and she ran her thumb along it, once, and he made a small sound and didn't look at her and didn't let go." }

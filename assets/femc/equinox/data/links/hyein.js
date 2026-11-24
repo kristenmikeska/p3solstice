@@ -81,7 +81,7 @@
       { choose: [
         { t: "Keep it the way it is.", notes: 3, flag: 'eqx-hyein-dress-keep', then: [
           { s: 'hyein', f: 'neutral', t: "...Yeah?" },
-          { s: 'solar', f: 'neutral', t: "It's what you came in. Wear it home." },
+          { s: 'solar', f: 'happy', t: "It's what you came in. Wear it home." },
           { n: "Hyein looked at the bag in her arms for a long time. Then she nodded, once, the way you'd nod at a doctor, and held it a little tighter, and some knot in her shoulders that Solar hadn't even seen until it went, went." },
           { s: 'hyein', f: 'happy', t: "Okay. Okay. It stays a dress. I'm going to get it a garment bag. A nice one. With a zip. It deserves a zip." }
         ] },
@@ -108,7 +108,7 @@
         ] },
         { t: "I like the trench.", notes: 1, then: [
           { s: 'hyein', f: 'surprised', t: "You do *not*." },
-          { s: 'solar', f: 'neutral', t: "I'd wear it." },
+          { s: 'solar', f: 'happy', t: "I'd wear it." },
           { s: 'hyein', f: 'serious', t: "Then I've failed. Then the whole year failed. Everything I've ever taught you. Gone. Washed away like a party dress you're not allowed to wash." }
         ] }
       ] },
@@ -146,7 +146,7 @@
         ] },
         { t: "If it knocks again, wake me. I'll go with you to not open it.", notes: 3, then: [
           { s: 'hyein', f: 'surprised', t: "...To *not* open it. Together." },
-          { s: 'solar', f: 'neutral', t: "We'll stand there and not open it so hard." },
+          { s: 'solar', f: 'happy', t: "We'll stand there and not open it so hard." },
           { s: 'hyein', f: 'happy', t: "Okay. Okay, that's actually so good. That's a plan. That's a two-person plan. I'll wake you. I'll be so annoying about it." }
         ] },
         { t: "It's not a door-girl instinct. It's because it sounded like somebody.", notes: 1, then: [
@@ -254,10 +254,10 @@
         ] },
         { t: "Give it to me. I'll keep it tonight. You don't have to hold it.", notes: 3, flag: 'eqx-hyein-phone-kept', then: [
           { s: 'hyein', f: 'surprised', t: "...Keep it?" },
-          { s: 'solar', f: 'neutral', t: "Just tonight. You can have it back at breakfast. It'll still be eleven seconds of her. I'll just be the one holding it." },
+          { s: 'solar', f: 'serious', t: "Just tonight. You can have it back at breakfast. It'll still be eleven seconds of her. I'll just be the one holding it." },
           { n: "Hyein looked at the phone on her palm for a long time. Then she put it in Solar's hand, carefully, the way you'd hand someone a baby bird, and folded Solar's fingers over it, and held them folded for a second." },
           { s: 'hyein', f: 'sad', t: "Don't play it. Promise. Don't listen to it without me." },
-          { s: 'solar', f: 'neutral', t: "I promise." }
+          { s: 'solar', f: 'serious', t: "I promise." }
         ] },
         { t: "Did you hear the end? The soft part? Is it still the same?", notes: 2, then: [
           { s: 'hyein', f: 'neutral', t: "I'm not telling you." },
@@ -495,7 +495,7 @@
       { choose: [
         { t: "Hyein. What's that song?", notes: 2, flag: 'eqx-hyein-hum-asked', then: [
           { s: 'hyein', f: 'neutral', t: "Mm? What song?" },
-          { s: 'solar', f: 'neutral', t: "You were humming." },
+          { s: 'solar', f: 'surprised', t: "You were humming." },
           { s: 'hyein', f: 'surprised', t: "Was I? Oh. I don't know. It's a— my mom used to—" },
           { n: "She stopped, with a pin halfway in. She stood with her hand on Solar's shoulder and the pin in her fingers and her eyes on nothing." },
           { s: 'hyein', f: 'neutral', t: "...No. She didn't. My mom never sang anything. She can't sing. She sings in the car and Dad turns the radio up." },
@@ -504,7 +504,7 @@
         { t: "(Put your hand over hers. Stop the pin.)", notes: 3, flag: 'eqx-hyein-hum-asked', then: [
           { n: "She put her hand over Hyein's on her own shoulder, over the pin, and Hyein stopped, and the humming stopped with her hands, as if it had been coming out of them." },
           { s: 'hyein', f: 'surprised', t: "What? Did I stick you?" },
-          { s: 'solar', f: 'neutral', t: "You were humming." },
+          { s: 'solar', f: 'serious', t: "You were humming." },
           { s: 'hyein', f: 'neutral', t: "...Was I? I don't hum. I'm a talker. Ask anyone. I'm a talker, not a hummer." },
           { n: "She took her hand back and looked at it, at her own steady fingers, and put the pin in, very carefully, and didn't hum again, and Solar watched her not hum for the rest of the fitting the way you'd watch somebody not scratch a bite." }
         ] },
@@ -610,7 +610,7 @@
           { n: "It stopped. She didn't lift her hand for a long time after." },
           { flag: 'eqx-hyein-let-ring' },
           { s: 'hyein', f: 'sad', t: "...That was mine. Right? That was me. Nobody told me." },
-          { s: 'solar', f: 'neutral', t: "That was you." }
+          { s: 'solar', f: 'sad', t: "That was you." }
         ] }
       ] },
       { n: "Below them, the grandmother who'd looked up had gone back to her fanning. Nobody else had noticed anything. The little boy in the bucket hat had caught his coin. He held it up, dripping, to show somebody, and nobody was looking, and he held it up anyway." },
@@ -720,7 +720,7 @@
       { choose: [
         { t: "Then when it knocks, wake me first. We'll stand there and not open it. Together.", notes: 3, flag: 'eqx-hyein-two-person', then: [
           { s: 'hyein', f: 'surprised', t: "...The two-person plan. From April. You remember the two-person plan." },
-          { s: 'solar', f: 'neutral', t: "I remember all your plans." },
+          { s: 'solar', f: 'happy', t: "I remember all your plans." },
           { s: 'hyein', f: 'sad', t: "...Okay. Okay. The two-person plan. I'll wake you. I'll be so annoying about it. You'll have to be right there. You'll have to be *in the building*, Sol." },
           { n: "She said that last part lightly, and then heard it, and didn't take it back." }
         ] },
@@ -916,7 +916,7 @@
         { choose: [
           { t: "You didn't ask her to stay. You asked her to be next to you. That's different.", notes: 3, then: [
             { s: 'hyein', f: 'neutral', t: "...Is it?" },
-            { s: 'solar', f: 'neutral', t: "She'd asked you a question. You answered it. That's not the same as asking." },
+            { s: 'solar', f: 'serious', t: "She'd asked you a question. You answered it. That's not the same as asking." },
             { s: 'hyein', f: 'neutral', t: "Okay. Okay. She asked. I answered. I'm going to hold on to that so hard." }
           ] },
           { t: "Ask her. Ask her what she wants. Then you'll know.", notes: 3, flag: 'eqx-hyein-asked-aigis', then: [

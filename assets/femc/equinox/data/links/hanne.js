@@ -129,7 +129,7 @@
         { n: "It didn't stop. That was new. She came up the steps from the street with her eyes on her own shoes and the music went on right in front of her, getting louder, the long slow bow, and she knew exactly where on the top step the player was standing from the sound, and she didn't look up once. She turned round on the second step from the top, with her back to all of it, and sat." }
       ] },
       { n: "Her mouth said it before she'd decided to." },
-      { s: 'solar', f: 'neutral', t: "Hanne." },
+      { s: 'solar', f: 'surprised', t: "Hanne." },
       { n: "The note that was going went up instead of down. Just that. A note that had been about to fall, lifting, at the last moment, the way a face lifts when somebody calls it from across a room." },
       { n: "Then a paper over her shoulder. The same music paper, a fresh sheet. The same small slanting hand, pressed hard enough this time that she could feel the letters through the back with her thumb." },
       { ifFlag: 'eqx-bridge-name', then: [
@@ -189,7 +189,7 @@
       { bg: 'eqx-station-steps-night' },
       { n: "Summer break had started, and the whole town had gone soft and slow with heat. Even at seven the steps were warm through her skirt. The vending machine at the bottom hummed louder than the lamp, and the cans came out of it sweating." },
       { n: "She bought two. Cold barley tea. She came up the steps with her eyes on her shoes, past the music, turned, sat; and then, without looking, she reached back over her own shoulder and set the second can on the top step, beside where the sound was coming from, the way you'd put a saucer of milk out for something that didn't like to be watched eating." },
-      { s: 'solar', f: 'neutral', t: "Hanne. That one's yours." },
+      { s: 'solar', f: 'happy', t: "Hanne. That one's yours." },
       { n: "The music went on to the end of the phrase. Then it stopped. A pause. And then, behind her, small and ordinary and so surprising that she nearly turned round after all, the crack and hiss of a ring-pull." },
       { flag: 'eqx-hanne-tea' },
       { ifEvent: 'eqx-glove', then: [
@@ -334,7 +334,7 @@
         ] },
         { t: "(Tell her what you did, after.)", notes: 3, then: [
           { ifFlag: 'eqx-hanne-told', then: [
-            { s: 'solar', f: 'neutral', t: "I told them your name. Mitsuru. Akihiko. I said I knew you, last year, and you went home. I'm sorry. It's on a whiteboard now." },
+            { s: 'solar', f: 'sad', t: "I told them your name. Mitsuru. Akihiko. I said I knew you, last year, and you went home. I'm sorry. It's on a whiteboard now." },
             { n: "The pencil, slowly." },
             { n: "*Good,* it said. *Somebody should write it down somewhere. Is it spelled right.*" },
             { s: 'solar', f: 'neutral', t: "...She asked me how. Mitsuru. She wrote it very carefully." },
@@ -342,7 +342,7 @@
           ], else: [
             { s: 'solar', f: 'neutral', t: "Akihiko asked me your name. On the path, after. I didn't tell him. I didn't tell anybody." },
             { n: "*Why not.*" },
-            { s: 'solar', f: 'neutral', t: "Because it's yours. And they'd have put it on a board under a word I didn't like." },
+            { s: 'solar', f: 'serious', t: "Because it's yours. And they'd have put it on a board under a word I didn't like." },
             { n: "The pencil, a long time. *Thank you. Though I wouldn't have minded, I think. Being on a board. Being on something.*" }
           ] }
         ] }
@@ -470,7 +470,7 @@
       ], else: [
         { ifFlag: 'eqx-hanne-reported', then: [
           { n: "*You told her I'm alive,* Hanne said. *The one with the board.*" },
-          { s: 'solar', f: 'neutral', t: "Just that. She didn't ask where. She drew a line under your name. Not through it. Under it." },
+          { s: 'solar', f: 'happy', t: "Just that. She didn't ask where. She drew a line under your name. Not through it. Under it." },
           { n: "Hanne was quiet a moment. *Under,* she said. *Like it's the answer to a sum.*" }
         ] }
       ] },
@@ -483,7 +483,7 @@
       { choose: [
         { t: "That's better than the bridge.", notes: 3, then: [
           { n: "Hanne laughed. A real one, short, astonished, out of her nose. *It's the worst thing I've ever played,* she said. *I'd have been sent out of the room for it at nine.*" },
-          { s: 'solar', f: 'neutral', t: "It's still better." },
+          { s: 'solar', f: 'happy', t: "It's still better." },
           { n: "*Yes,* Hanne said, and looked at the bow in her two fingers. *It is, isn't it.*" }
         ] },
         { t: "Teach me what you're doing. So I know what to listen for.", notes: 3, then: [
@@ -535,13 +535,13 @@
       { choose: [
         { t: "Hanne.", notes: 3, then: [
           { n: "She said it the way she said it every time, plainly, to the street; and then she turned and said it again, to her face, because she could now." },
-          { s: 'solar', f: 'neutral', t: "Hanne." },
+          { s: 'solar', f: 'happy', t: "Hanne." },
           { n: "Hanne shut her eyes. Her mouth did something. *There,* she said. *That's all right, then. That's two.*" },
           { flag: 'eqx-hanne-name-said' }
         ] },
         { t: "It's not the kind of asking that costs anything. I'd say it anyway.", notes: 3, then: [
           { n: "*How do you know,* Hanne said. *How can you tell the difference.*" },
-          { s: 'solar', f: 'neutral', t: "Because I want to. Hanne." },
+          { s: 'solar', f: 'happy', t: "Because I want to. Hanne." },
           { n: "Hanne opened her eyes and looked at her, and something in her shoulders, under the blue coat, came down an inch, for the first time since Solar had known her." },
           { flag: 'eqx-hanne-name-said' }
         ] }
@@ -645,7 +645,7 @@
         ] },
         { t: "Your mother sang it. The song. It was hers first.", notes: 3, then: [
           { n: "Hanne turned and stared at her." },
-          { s: 'solar', f: 'neutral', t: "Three up, two down, a long one. You said she sang it. Before. So it's not its song. It just used it. Same as the voice. It's still hers." },
+          { s: 'solar', f: 'serious', t: "Three up, two down, a long one. You said she sang it. Before. So it's not its song. It just used it. Same as the voice. It's still hers." },
           { n: "Hanne didn't answer. But after a long time she opened the case with her left hand, and lifted the viola out, and tucked it under her chin; and played it. The lullaby. Badly, with four fingers. Not wide, not steady even. Just slow, and plain, and once all the way through to the end, with the end she'd said she'd forgotten." },
           { n: "When she lowered the bow her face was wet and she didn't wipe it." }
         ] }
@@ -680,7 +680,7 @@
         { t: "(Go up and give her the tea.)", notes: 3, then: [
           { n: "She went up the steps between them, past Akihiko's knees and Mitsuru's gloves, and put the can into Hanne's good hand, and Hanne closed her two fingers round it and held it against her chest under the blanket." },
           { n: "*There are so many people on my step,* she said. *I don't know what to do.*" },
-          { s: 'solar', f: 'neutral', t: "You don't have to do anything. That's the whole thing." }
+          { s: 'solar', f: 'happy', t: "You don't have to do anything. That's the whole thing." }
         ] },
         { t: "(Stay where you are. Let it be theirs.)", notes: 3, then: [
           { n: "She stayed on the step by Haechan. It wasn't hers, tonight. It had been hers since July, and tonight it wasn't, and that was exactly right." },

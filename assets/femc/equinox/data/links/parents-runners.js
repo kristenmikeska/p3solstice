@@ -224,7 +224,7 @@
           { t: "Don't go back. Stay here when it's March. Both of you. With me. Please.", notes: 3, tally: { asked: 1, cakes: 1, 'asks.parents-runners': 'yes' }, flag: 'eqx-asked-parents-runners', then: [
             { n: "It came out of her before she knew it was in there. Her mother's mouth opened. Her father, with the pen uncapped over the page, went completely still." },
             { s: 'jaesang-runners', f: 'surprised', t: "...You've never asked me for anything. Not a ride. Not a dollar. Not once since you were twelve." },
-            { s: 'solar', f: 'neutral', t: "I'm asking." },
+            { s: 'solar', f: 'serious', t: "I'm asking." },
             { n: "Her mother put both arms round her. Right there, by the fountain, in front of the shoe shop and the stationer and Ishida, the way she hadn't since Solar was small enough to be picked up, and held on, and said into her hair, in a voice Solar had never heard her use, *yes, of course, of course we will, sweetheart, yes*." },
             { n: "Over her mother's shoulder Solar watched her father look at the page. At *MARCH*. He didn't cross it out. He drew a small question mark beside it, very neatly, the first she'd ever seen him put on paper." },
             { n: "And something small and warm went out of her, from under her ribs, into the concourse, into the falling water. Gone. She stood in her mother's arms and felt lighter, and didn't know why lighter felt like that." }
@@ -407,7 +407,7 @@
           ] },
           { t: "You could say no to her, Mom. Once. Just to see what it's like.", notes: 3, then: [
             { s: 'solji-runners', f: 'happy', t: "To what? To dinner? To a hundred dango?" },
-            { s: 'solar', f: 'neutral', t: "To anything. One thing." },
+            { s: 'solar', f: 'serious', t: "To anything. One thing." },
             { n: "Her mother looked at her, amused, and then, slowly, less amused, the piece of rice cake still in her fingers. She looked at it. She put it back on the napkin." },
             { s: 'solji-runners', f: 'neutral', t: "...I'll practice. On your father. He could stand to hear it." },
             { n: "She folded the napkin back up round it and put it in her handbag, and closed the bag, and kept her hand on the clasp. Solar watched her hand stay there. It stayed there a long time." }
@@ -441,7 +441,7 @@
           { t: "(Tell it the way she did. Skip the tiger.)", notes: 3, flag: 'eqx-jaesang-tale-skipped', then: [
             { n: "She told it walking. The mother going home over the hills with a basket of rice cakes, and then, the way her mother had always done it, a little breath, and *then the children climbed up and up and up*, and the golden rope, and the sun and the moon. No tiger. No door. Her father walked beside her and listened with his head on one side, the way he listened to a pitch, and at the end he didn't say anything for most of a lap." },
             { s: 'jaesang-runners', f: 'neutral', t: "...That's very short." },
-            { s: 'solar', f: 'neutral', t: "She made it short. She made it short on purpose." },
+            { s: 'solar', f: 'sad', t: "She made it short. She made it short on purpose." },
             { s: 'jaesang-runners', f: 'sad', t: "Yes. That sounds like her. She always cut the part that would keep you up." }
           ] },
           { t: "(Tell all of it. The tiger and the door too.)", notes: 2, flag: 'eqx-jaesang-tale-whole', then: [
@@ -521,7 +521,7 @@
           ] },
           { t: "Dad. Call again.", notes: 2, then: [
             { s: 'jaesang-runners', f: 'surprised', t: "...What?" },
-            { s: 'solar', f: 'neutral', t: "Just once more. Humor me." },
+            { s: 'solar', f: 'serious', t: "Just once more. Humor me." },
             { n: "He looked at her strangely. Then he did it. He held the phone to his ear again, and the dead flat silence came out of it, and Solar stood with her whole body turned toward the dark end of the concourse, and listened, and listened, and nothing rang. Nothing at all. The fountain fell." },
             { s: 'jaesang-runners', f: 'neutral', t: "...Nothing. What did you think it would do?" },
             { s: 'solar', f: 'neutral', t: "Nothing. I don't know. Sorry." }
@@ -545,7 +545,7 @@
             { n: "No tiger. No hills eaten one by one. No door." },
             { n: "Her father listened the way he listened to a pitch, his head a little on one side, his eyes on the floor ahead of him, and at the end he didn't say anything for most of a lap." },
             { s: 'jaesang-runners', f: 'neutral', t: "...That's very short." },
-            { s: 'solar', f: 'neutral', t: "She made it short. On purpose. She always stopped before the bad part." },
+            { s: 'solar', f: 'sad', t: "She made it short. On purpose. She always stopped before the bad part." },
             { s: 'jaesang-runners', f: 'sad', t: "Yes. That sounds like her. She always cut the part that would keep you up." },
             { s: 'jaesang-runners', f: 'neutral', t: "I used to think that was a weakness. In a negotiation. Leaving the bad part out." }
           ] },
@@ -555,7 +555,7 @@
             { n: "She didn't do the voice. Her own voice did something on the line and she let it." },
             { n: "Her father had stopped walking. He was standing by the shoe shop window with his arm still crooked for nobody, and his face had gone very still, the way it went still when somebody at the other end of a table said a number he hadn't modeled." },
             { s: 'jaesang-runners', f: 'neutral', t: "...She left that out. All year. Every night." },
-            { s: 'solar', f: 'neutral', t: "Every night." },
+            { s: 'solar', f: 'sad', t: "Every night." },
             { s: 'jaesang-runners', f: 'neutral', t: "And you knew it anyway. You knew the whole time what she was leaving out." },
             { n: "He looked at the shoe shop window for a long time. At his own reflection in it, and hers beside him, and the space on his left where nobody stood." },
             { s: 'jaesang-runners', f: 'neutral', t: "...I'd have told you the whole thing. At four. I'd have thought you should know how it ends. That's the difference between us. She was right and I'd have been right and you'd have been frightened either way." }
@@ -981,7 +981,7 @@
         { t: "No. Every light in the town goes out. Even that one.", notes: 3, then: [
           { n: "He took it the way he took a number he'd modeled: with a small nod, at once, as if he'd already priced it in. Then he sat with it. That was the part that wasn't like him. He sat with his hand on the box and let it be true for a long time." },
           { s: 'jaesang-runners', f: 'neutral', t: "...Every night. For an hour. In the dark. And she doesn't know." },
-          { s: 'solar', f: 'neutral', t: "She doesn't know, Dad. She isn't there for it. Nobody is. It's just... a shape, standing. It doesn't feel the dark." },
+          { s: 'solar', f: 'sad', t: "She doesn't know, Dad. She isn't there for it. Nobody is. It's just... a shape, standing. It doesn't feel the dark." },
           { s: 'jaesang-runners', f: 'neutral', t: "That's what Miss Kirijo said. In more words. I was hoping you'd say it with fewer and I'd believe it." }
         ] },
         { t: "I don't know. I've never looked.", notes: 1, then: [
@@ -1008,23 +1008,23 @@
       { choose: [
         { t: "(Tell him.)", notes: 3, flag: 'eqx-jaesang-told-red', then: [
           { ifChoice: { red: 'R' }, then: [
-            { s: 'solar', f: 'neutral', t: "I said I had to go home. Ours. The snow and the radiator and Seventy-Second Street. I said it with my bell in my hand." },
+            { s: 'solar', f: 'sad', t: "I said I had to go home. Ours. The snow and the radiator and Seventy-Second Street. I said it with my bell in my hand." },
             { n: "He didn't move. His face didn't move. Then he took his glasses off and folded them and held them in his lap, and looked at the fountain without them, the gold blur of it, for a long time." },
             { s: 'jaesang-runners', f: 'neutral', t: "...I'm not going to write that down. I don't want it to be an item. I want it to be a thing you said." }
           ], else: [ { ifChoice: { red: 'S' }, then: [
-            { s: 'solar', f: 'neutral', t: "I said I had to go home. Not ours. The house by the sea. The other mother. The other father. I'm sorry, Dad." },
+            { s: 'solar', f: 'sad', t: "I said I had to go home. Not ours. The house by the sea. The other mother. The other father. I'm sorry, Dad." },
             { n: "He was quiet for a long time. Then he nodded. Once. A small nod, the one he gave a deal he'd lost fairly." },
             { s: 'jaesang-runners', f: 'neutral', t: "Don't be sorry. Taejoon gets up at five and makes your mother's tea before anybody's awake and never once says that he does it. You'll be looked after. I've seen how." }
           ], else: [ { ifChoice: { red: 'H' }, then: [
-            { s: 'solar', f: 'neutral', t: "I said I had to go home. Not ours. The house in Seoul with the gate and the dog. I'm sorry, Dad." },
+            { s: 'solar', f: 'sad', t: "I said I had to go home. Not ours. The house in Seoul with the gate and the dog. I'm sorry, Dad." },
             { n: "He was quiet for a long time. Then he laughed, once, through his nose, which she hadn't expected." },
             { s: 'jaesang-runners', f: 'neutral', t: "The man with the camcorder. He'll film you leaving for school every morning of your life and play it back to his wife at dinner. Good. Somebody should. I never did." }
           ], else: [ { ifChoice: { red: 'stay' }, then: [
-            { s: 'solar', f: 'neutral', t: "I said I'm staying. Here. Because I want to. Not because anybody asked." },
+            { s: 'solar', f: 'serious', t: "I said I'm staying. Here. Because I want to. Not because anybody asked." },
             { n: "He didn't say anything. He put his hand flat on top of the lantern's box and pressed, gently, as if to keep it from blowing away, though there was no wind in the mall at all." },
             { s: 'jaesang-runners', f: 'sad', t: "...Because you want to. All right. I've never in my life argued with a sentence that had *want* in it. I'm not going to start with yours." }
           ], else: [ { ifChoice: { red: 'equinox' }, then: [
-            { s: 'solar', f: 'neutral', t: "I didn't pick a door. I held my hand out. I said all of them. All three of you. I don't know yet if that's an answer anybody's allowed." },
+            { s: 'solar', f: 'serious', t: "I didn't pick a door. I held my hand out. I said all of them. All three of you. I don't know yet if that's an answer anybody's allowed." },
             { n: "He looked at her for a long time, the way he'd look at a structure on a whiteboard that somebody junior had drawn and that he couldn't, at first, find the flaw in." },
             { s: 'jaesang-runners', f: 'neutral', t: "All of them. That's not an answer. That's a merger. Nobody's ever pulled one of those off cleanly in the history of the world." },
             { s: 'jaesang-runners', f: 'neutral', t: "...If anyone could. I'm not saying anything. I'm saying if." }
@@ -1053,7 +1053,7 @@
           { n: "She stood there the whole hour with her arm up, until her shoulder burned and then stopped burning, and then she changed arms. Nothing came to the door. Nothing walked in the hall. Down at the bottom of the town, in a garden with nobody in it, a well with its cap off breathed, and was patient, and she didn't think about it." },
           { n: "At one the lantern came back on by itself, white, pointing at the door. She shut the phone. Behind her, the bedsprings creaked as somebody sat down on the front edge of a bed in the middle of a sentence." },
           { s: 'solji-runners', f: 'surprised', t: "...Sweetheart? What are you doing in the door? Is it morning?" },
-          { s: 'solar', f: 'neutral', t: "No. Go back to sleep. The light's on." },
+          { s: 'solar', f: 'sad', t: "No. Go back to sleep. The light's on." },
           { s: 'solji-runners', f: 'happy', t: "It is, isn't it. It's a very good light. It's from the hardware store." }
         ] },
         { t: "(Shut the door. Go back down. He said she'd never know.)", notes: 1, then: [

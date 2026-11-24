@@ -356,9 +356,9 @@
         { t: "Where I go is mine, Ken. What you hope is yours. I'm not going to answer it for either of us.", notes: 2, tally: { choose: 1, 'asks.ken-koromaru': 'choose' }, then: [
           { n: "He went very still. For a second she thought he was going to cry, and then she saw that he wasn't, that he was doing the other thing, the thing he did instead, which was think, hard, with his whole face." },
           { s: 'ken', f: 'sad', t: "...That isn't a yes." },
-          { s: 'solar', f: 'neutral', t: "No." },
+          { s: 'solar', f: 'sad', t: "No." },
           { s: 'ken', f: 'neutral', t: "It isn't a no either." },
-          { s: 'solar', f: 'neutral', t: "No." },
+          { s: 'solar', f: 'sad', t: "No." },
           { s: 'ken', f: 'serious', t: "...You're allowed both. That's what you mean. Hoping and not knowing. I'm allowed both." },
           { n: "He held his hand out for the card. She gave it back. He folded it once more, smaller, and put it in his breast pocket and buttoned the pocket, and sat with his hand over it, and his chin was doing something difficult, and he didn't let it." },
           { s: 'ken', f: 'neutral', t: "I'll keep it, then. For my records. In case I need it later." },
@@ -565,7 +565,7 @@
       { choose: [
         { t: "I knew it. All three of my mothers told it to me. All the way through.", notes: 3, then: [
           { s: 'ken', f: 'neutral', t: "...All the way through. Even the tiger." },
-          { s: 'solar', f: 'neutral', t: "Especially the tiger. One of them did the voice. It made her cry." },
+          { s: 'solar', f: 'sad', t: "Especially the tiger. One of them did the voice. It made her cry." },
           { n: "Ken thought about that for a long time, looking at the water." },
           { s: 'ken', f: 'neutral', t: "Then she skipped it on purpose. The river lady. Because everybody's mother tells that part. That's the part that's for." }
         ] },
@@ -686,7 +686,7 @@
           { s: 'ken', f: 'neutral', t: "I won't. I'm going to remind him every September. In writing. And verbally. And I'm going to tell Akihiko-san, so he's got two people reminding him." },
           { n: "He turned from the fence and looked at her, properly, for the first time since the bench." },
           { s: 'ken', f: 'neutral', t: "You'd remind him too. If I wasn't here. You'd make sure." },
-          { s: 'solar', f: 'neutral', t: "I'd make sure." }
+          { s: 'solar', f: 'serious', t: "I'd make sure." }
         ] },
         { t: "He'll come. He'll keep coming. It's the kind of thing he keeps.", notes: 2, then: [
           { s: 'ken', f: 'neutral', t: "...Yes. He keeps things. He kept my composition. I found it in his coat. It's all soft at the folds. He's read it a lot." }
@@ -1007,7 +1007,7 @@
       { choose: [
         { t: "I'll bring all of them with me. Every one you counted.", notes: 3, then: [
           { s: 'ken', f: 'neutral', t: "...You can't bring that many people down a well, Solar-san." },
-          { s: 'solar', f: 'neutral', t: "In my head. I'll count them on the way down." },
+          { s: 'solar', f: 'happy', t: "In my head. I'll count them on the way down." },
           { s: 'ken', f: 'neutral', t: "Oh. Yes. That's allowed. I'll count them on the way down as well. We'll check each other." }
         ] },
         { t: "I'll be there. So will Koromaru. Wherever you go.", notes: 2, then: [
@@ -1174,7 +1174,7 @@
         { t: "He went for her because she was at my door. He was keeping it.", notes: 3, then: [
           { s: 'ken', f: 'neutral', t: "...Yes. Yes. He was keeping it. Since April. Every night. And when it finally knocked he did exactly what he'd been lying there for." },
           { s: 'ken', f: 'sad', t: "And I didn't let him. I took it off him. The one thing." },
-          { s: 'solar', f: 'neutral', t: "You kept him. That's yours." },
+          { s: 'solar', f: 'serious', t: "You kept him. That's yours." },
           { s: 'ken', f: 'neutral', t: "...We were both keeping something. At the same time. In opposite directions. I hadn't thought of it like that. That's quite a good way to think of it. Thank you." }
         ] },
         { t: "(Put your hand on Koromaru's head. Let him decide what to say.)", notes: 2, then: [

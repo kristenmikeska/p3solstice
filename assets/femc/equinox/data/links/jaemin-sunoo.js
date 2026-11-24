@@ -411,7 +411,7 @@
         { t: "Whether you go is yours, Sunoo. And yours, Jaemin. Each of yours. Not each other's. Nobody gets to stay for somebody else.", notes: 2, tally: { choose: 1, 'asks.jaemin-sunoo': 'choose' }, then: [
           { n: "Neither of them said anything. Sunoo's face, lit from underneath by the phone, went through several things in a row and didn't settle on any of them." },
           { s: 'sunoo', f: 'sad', t: "...That's not what we asked." },
-          { s: 'solar', f: 'neutral', t: "I know." },
+          { s: 'solar', f: 'sad', t: "I know." },
           { n: "Jaemin was looking at the word in the wood. For a long time. Then he reached up, with the marker he'd clearly brought, uncapped it with his teeth, and under the heavy pencil, between it and the edge of the table, he wrote, smaller, in his loops: *J — mine.* And held the marker out sideways, without looking, to Sunoo." },
           { s: 'jaemin', f: 'neutral', t: "...Two charts. It's two charts. I've been doing one chart. That's the problem with the chart." },
           { n: "Sunoo took the marker. He held it over the wood for a long time, and the phone torch shook a little in Jaemin's other hand, and then he wrote, very small, *S —*, and stopped, with the marker on the wood, and the ink spreading into the grain in a little black star, and didn't finish it, and didn't take it away." },
@@ -522,7 +522,7 @@
       { n: "Jaemin went to the drink bar. He said he'd get refills and took Solar with him to carry them, which he didn't need to, and in the corridor, with the door shut behind them and a ballad bleeding out of the next booth, he stopped." },
       { place: 'Paulownia Mall · Karaoke', time: 'Evening', bg: 'paulownia-karaoke', soft: true },
       { s: 'jaemin', f: 'neutral', t: "Okay. Watch. When we go back in. Watch the plate." },
-      { s: 'solar', f: 'neutral', t: "The room's plate." },
+      { s: 'solar', f: 'serious', t: "The room's plate." },
       { s: 'jaemin', f: 'neutral', t: "Since the bridge. Every night. You go out, you come back, and it's clean. Not eaten. Clean. Like someone licked it. And there's a ring round the edge. White." },
       { s: 'jaemin', f: 'neutral', t: "Sunoo thinks it's funny. He says the room's hungry. He says it like a nice thing. I laughed the first time. I laughed the second time. I've stopped laughing at about the fifteenth time and I don't know how to tell him without making it a bit." },
       { ifChoice: { 'asks.jaemin-sunoo': 'yes' }, then: [
@@ -545,7 +545,7 @@
         { t: "Stop ordering one for the room. From tonight.", notes: 3, flag: 'eqx-js-no-room', then: [
           { s: 'jaemin', f: 'neutral', t: "...Ten. Okay. Ten. Ten's a good number. Ten's a party." },
           { s: 'sunoo', f: 'surprised', t: "But then the room won't get any." },
-          { s: 'solar', f: 'neutral', t: "The room's had enough." },
+          { s: 'solar', f: 'serious', t: "The room's had enough." },
           { n: "Sunoo looked at her, and at Jaemin, and at the clean plate. His smile stayed where it was. Something just behind it moved, the way it had in July at the counter with the spatula in his hand. He picked up the plate and put it on the stack by the door with the dirty ones, and stopped humming." }
         ] },
         { t: "(Pick up the plate. Take it out to the front desk yourself.)", notes: 2, then: [
@@ -673,7 +673,7 @@
           { n: "The shape bent, slowly, the way somebody bends to put a box down on a step, and straightened, and went. They heard the gate. They didn't hear footsteps." },
           { n: "Sunoo was looking at Solar from behind the counter. Not hurt. Not relieved. Something else, careful, the look he'd given her at the gate in August with Jaemin's coffee steaming between them." },
           { s: 'sunoo', f: 'neutral', t: "...You said it for me." },
-          { s: 'solar', f: 'neutral', t: "Yeah." },
+          { s: 'solar', f: 'sad', t: "Yeah." },
           { s: 'sunoo', f: 'sad', t: "I'd have opened it. In the end. You know that. If you hadn't. I was going to open it." }
         ] }
       ] },
@@ -731,7 +731,7 @@
         ] },
         { t: "Jaemin. Who checks on you, on the hall?", notes: 3, then: [
           { s: 'jaemin', f: 'neutral', t: "...What?" },
-          { s: 'solar', f: 'neutral', t: "You walk the hall. Who walks it for you?" },
+          { s: 'solar', f: 'serious', t: "You walk the hall. Who walks it for you?" },
           { n: "He opened his mouth for the bit. Solar watched it come up and not arrive." },
           { s: 'sunoo', f: 'neutral', t: "Me. I wait till he's done and then I check his door. He doesn't know. He thinks I'm asleep. I go to bed at nine, I'm not dead." }
         ] }
@@ -874,7 +874,7 @@
           { n: "They didn't pose. Jaemin was halfway through a sentence. Sunoo was looking at the napkin. She took it anyway." },
           { n: "It came out right. She looked at it for a long time, standing there in the booth with the screen's rain going behind her. Two boys on a couch, one talking, one not, under a disco ball that didn't turn. No hand. No extra chair. No flour. Nothing in it that shouldn't be. It was the only picture on the phone all year that had nothing wrong with it." },
           { s: 'jaemin', f: 'neutral', t: "...Why are you looking at it like that. Is my hair doing the thing." },
-          { s: 'solar', f: 'neutral', t: "No. It's just right. That's all. It's just right." }
+          { s: 'solar', f: 'happy', t: "No. It's just right. That's all. It's just right." }
         ] },
         { t: "Whoever goes home goes home remembering. You'll know. Both of you.", notes: 2, then: [
           { s: 'sunoo', f: 'neutral', t: "Knowing's not the same as having. My grandmother knew everybody who'd ever come into the café. That's not the same as them coming in." },
@@ -1083,7 +1083,7 @@
         ] },
         { t: "(Don't answer. Pick up the song. Put it in his hands.)", notes: 3, then: [
           { n: "She picked up the sheet of paper and put it in Sunoo's hands, the way you'd put a cup in somebody's hands who was cold. He looked down at it. His own tune, dotted like a staircase. Jaemin's loops. Their fights, crossed out and rewritten." },
-          { s: 'solar', f: 'neutral', t: "That's what it sounds like when it's you. Not me. You." },
+          { s: 'solar', f: 'happy', t: "That's what it sounds like when it's you. Not me. You." },
           { s: 'sunoo', f: 'neutral', t: "...That's cheating. That's a cheating answer." },
           { s: 'jaemin', f: 'neutral', t: "It's a good cheating answer. It's the best one I've heard. I'm stealing it for something." }
         ] }

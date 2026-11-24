@@ -59,7 +59,7 @@
         ] },
         { t: "Only if I get to do you after.", notes: 3, then: [
           { s: 'minji', f: 'flustered', t: "Me? I'm not— nobody films the person filming. That's the rule. That's like the one rule." },
-          { s: 'solar', f: 'neutral', t: "Reverse shot. You taught me that." },
+          { s: 'solar', f: 'happy', t: "Reverse shot. You taught me that." },
           { s: 'minji', f: 'flustered', t: "...I did teach you that. I regret teaching you that." }
         ] },
         { t: "(Turn and look at the water instead.)", notes: 2, then: [
@@ -274,7 +274,7 @@
         { t: "(Pick up her camera. Point it at her.)", notes: 3, flag: 'eqx-minji-filmed', then: [
           { n: "She picked up the silver camera off the grass and turned it round and pointed it at Minji, and pressed record, and Minji put both hands over her face at once like a celebrity outside a club." },
           { s: 'minji', f: 'flustered', t: "*No*. No no no. I'm not. I don't go on that side. That's not where I go." },
-          { s: 'solar', f: 'neutral', t: "Somebody should have a frame of you." },
+          { s: 'solar', f: 'flustered', t: "Somebody should have a frame of you." },
           { n: "Minji went still behind her hands. Then, slowly, she took them down. She looked at the lens, not at Solar, straight into it, with the sunset on half her face and her hair coming out of its pencil, and didn't smile, and didn't perform, and didn't do anything at all but let herself be filmed, for maybe ten seconds, which for Minji was a long, long time." },
           { s: 'minji', f: 'neutral', t: "...Okay. Cut. That's enough. That's a whole film. Give it back." }
         ] },
@@ -285,7 +285,7 @@
         ] },
         { t: "Then stop looking for the in-between. Look at the frames I'm in.", notes: 2, then: [
           { s: 'minji', f: 'neutral', t: "...There's a lot of those." },
-          { s: 'solar', f: 'neutral', t: "There's going to be more." },
+          { s: 'solar', f: 'happy', t: "There's going to be more." },
           { n: "Minji didn't answer that. She leaned her shoulder against Solar's and stayed there, and the sun finished going, and neither of them picked the camera up for a long time." }
         ] }
       ] },
@@ -352,7 +352,7 @@
         ] },
         { t: "Film what you want. Where I go is mine. What you keep is yours.", notes: 2, tally: { choose: 1, 'asks.minji': 'choose' }, then: [
           { s: 'minji', f: 'neutral', t: "...That's not a yes." },
-          { s: 'solar', f: 'neutral', t: "It's not a no either." },
+          { s: 'solar', f: 'happy', t: "It's not a no either." },
           { n: "Minji looked at her for a long time over the top of the camera. Then she looked down at it. The red eye. She put her finger on the button and didn't press it, and didn't take her finger away, and Solar saw her understand that whichever she did now, it was going to be her doing it, and nobody else's, and that she'd have to remember which." },
           { s: 'minji', f: 'serious', t: "...You're really annoying. You know that. You're the most annoying person I've ever been in love with. That's a lot of people. That's a long list." },
           { n: "She left it running. Then, after a minute, she turned it off. Then she sat there with her hand on it, not knowing which one she'd meant, and Solar didn't tell her." }
@@ -435,7 +435,7 @@
           { n: "Minji looked at her. Not through anything. Just looked, for a long time, with the rain coming in over the sea behind her face." },
           { s: 'minji', f: 'neutral', t: "...Thank you. That's the thing I actually wanted. Not an answer. Just you not doing the face." },
           { s: 'minji', f: 'serious', t: "One rule. Mine, not yours. Don't come to me to feel better about somewhere else. I won't be that. I'd rather be a friend with a camera forever than the place you go after." },
-          { s: 'solar', f: 'neutral', t: "You're not somewhere after." },
+          { s: 'solar', f: 'flustered', t: "You're not somewhere after." },
           { s: 'minji', f: 'neutral', t: "...Okay. Okay. I'm writing that down. That's item five." }
         ] },
         { t: "I don't know what this is yet.", notes: 3, flag: 'eqx-minji-honest', then: [
@@ -717,7 +717,7 @@
         ] },
         { t: "It wasn't the lens cap, Minji.", notes: 2, then: [
           { s: 'minji', f: 'serious', t: "I said don't fix it." },
-          { s: 'solar', f: 'neutral', t: "I'm not fixing it. I'm just saying it once, out loud, so it's not only inside." },
+          { s: 'solar', f: 'sad', t: "I'm not fixing it. I'm just saying it once, out loud, so it's not only inside." },
           { n: "Minji looked at her for a long time. Then she laughed, short and wet, through her nose, at having her own words handed back to her, and put her forehead down on her bag." }
         ] },
         { t: "(Don't say anything. Put your arms round her, bag and all.)", notes: 3, then: [
@@ -760,7 +760,7 @@
         ] },
         { t: "(Take it. Point it at the two of you.)", notes: 3, flag: 'eqx-minji-held-it', then: [
           { n: "She took it. She set it on the low wall, the way Minji had in June, and turned it by its body until the lens looked at the two of them, side by side, in the cold, with the bridge behind them like a line drawn under something." },
-          { s: 'solar', f: 'neutral', t: "Coverage. If it's on us, it's on the bridge too. You've got both." },
+          { s: 'solar', f: 'happy', t: "Coverage. If it's on us, it's on the bridge too. You've got both." },
           { n: "Minji looked at the little red eye, and at the two of them in its frame, and at the bridge behind their heads in the frame, and something in her face that had been held shut since the bridge came open, a crack, the width of a door left on the latch." },
           { s: 'minji', f: 'neutral', t: "...Coverage. You stole my word." }
         ] }
@@ -780,7 +780,7 @@
       { flag: 'eqx-floor-minji' },
       { n: "Minji felt the phone go and lifted her head. Solar didn't show her. She turned it face down on her knee and put her hand over it, and Minji looked at the hand, and then at her, and didn't ask. She'd learned that from somebody, Solar thought. Asking twenty times, and then, once, not." },
       { s: 'minji', f: 'neutral', t: "...Is it bad?" },
-      { s: 'solar', f: 'neutral', t: "It's a floor. In the Well. It's yours, Chenle thinks." },
+      { s: 'solar', f: 'serious', t: "It's a floor. In the Well. It's yours, Chenle thinks." },
       { s: 'minji', f: 'neutral', t: "Mine." },
       { s: 'minji', f: 'neutral', t: "...Okay. When we go down there, you hold the camera. Deal? And I'll hold you. And we'll see what's on it." },
       { n: "On the wall the camera rolled. On its little screen, if anybody had been looking, the two of them sitting in the red with the dark bridge behind them, very small, very still, the only things in the frame that weren't waiting for anything." },
@@ -1027,13 +1027,13 @@
       { choose: [
         { t: "(Point the camera at the mark. Show her it's empty.)", notes: 3, flag: 'eqx-minji-floor-mark', then: [
           { n: "She pointed Minji's camera down the corridor at the mark and held it there, and on its little screen, the only screen in the whole corridor that was Minji's, the mark was empty. Two strips of tape on a floor under a bulb, and nobody on them." },
-          { s: 'solar', f: 'neutral', t: "Look. Look at yours. Not theirs. Yours." },
+          { s: 'solar', f: 'serious', t: "Look. Look at yours. Not theirs. Yours." },
           { n: "Minji looked over her shoulder at the little screen. At the empty cross. She looked at it the way she'd looked at frame two-oh-six for three hours in April, and Solar felt her understand it, through the fist in her coat: the empty mark wasn't the cut. It was the girl not being there because she was here. Holding the camera. Breathing." },
           { s: 'minji', f: 'neutral', t: "...You're not on it. You're on this side." }
         ] },
         { t: "(Turn round. Point it at Minji.)", notes: 3, flag: 'eqx-minji-floor-her', then: [
           { n: "She turned round in Minji's grip and pointed the camera at her. At Minji. The reverse shot. Minji's face on the little screen, red-lit, wet, with the scarf down round her chin and her mouth open to say *no*, and the word not coming." },
-          { s: 'solar', f: 'neutral', t: "Somebody should have a frame of you. Down here too." },
+          { s: 'solar', f: 'serious', t: "Somebody should have a frame of you. Down here too." },
           { n: "And down the corridor, Solar heard it: hundreds of small motors whirring, all at once, lenses hunting. Turning. Looking for the girl on the mark and not finding her in the shot, because the shot had turned round. The red eyes in the lockers flickered. Searched. Couldn't find anything to keep." }
         ] },
         { t: "(Turn it off.)", notes: 2, flag: 'eqx-minji-floor-off', then: [
@@ -1069,7 +1069,7 @@
           { n: "She took the camera and set it on the low wall, on its back, so the lens looked up at the two of them and the paling sky behind their heads, and pressed the button, and the little red eye came on. Minji watched her do it with her mouth open." },
           { n: "Then Solar kissed her. In the frame. On purpose. With the lens on them and the bay going gold behind them, and Minji made a sound like somebody who'd been holding her breath underwater for a long time and had just come up; and she kissed back with both hands in Solar's hair, and didn't look at the camera once, and didn't need to. She knew exactly where it was. She always knew where everybody was in a frame." },
           { s: 'minji', f: 'flustered', t: "...That's. Okay. That's the shot. That's the one. I'm in it." },
-          { s: 'solar', f: 'neutral', t: "You're in it." },
+          { s: 'solar', f: 'happy', t: "You're in it." },
           { s: 'minji', f: 'sad', t: "I know there's other people. I know there's Haechan. I'm not stupid and I'm not new. I'm not asking you to be only mine. I'm asking you to let me be in the picture." },
           { s: 'minji', f: 'happy', t: "...And you just did. On a roof. At dawn. With the light coming up behind you like a cheat. You're so annoying. You're the most annoying person I've ever been in love with. It's a very short list now. It's one name." },
           { n: "She put her forehead against Solar's in front of the lens, and they stayed like that until the sun came over the bridge and the little screen whited out with it, and neither of them moved to fix the exposure." }
@@ -1234,7 +1234,7 @@
         { t: "(Close her careful hand round it. Put it in her pocket for her.)", notes: 3, flag: 'eqx-minji-last-count', then: [
           { n: "She took Minji's hand, carefully, the swollen knuckles, and closed the fingers round the card one at a time, gently, the way you'd fold a hand round something you were giving someone, and put the hand and the card together into the pocket of Minji's coat, and left her own hand in there with it." },
           { s: 'minji', f: 'flustered', t: "...That's cheating. That's a Sol thing. You're keeping it for me without keeping it." },
-          { s: 'solar', f: 'neutral', t: "It's in your pocket." },
+          { s: 'solar', f: 'happy', t: "It's in your pocket." },
           { s: 'minji', f: 'neutral', t: "...Yeah. Okay. It's in my pocket. That's where it lives now. Not on a wall. In a pocket. With your hand in it, apparently." }
         ] },
         { t: "You could. You won't. Neither of us needs to see you do it.", notes: 3, flag: 'eqx-minji-last-count', then: [
@@ -1251,7 +1251,7 @@
         ] },
         { t: "Keep it. It's yours. Film me tomorrow, and don't count.", notes: 3, flag: 'eqx-minji-cam-hers', then: [
           { s: 'minji', f: 'surprised', t: "...Film you and not count." },
-          { s: 'solar', f: 'neutral', t: "Just film. Like it's a Tuesday. Like there's always going to be another Tuesday." },
+          { s: 'solar', f: 'happy', t: "Just film. Like it's a Tuesday. Like there's always going to be another Tuesday." },
           { n: "Minji looked at her for a long time. Then she laughed, a real one, in the wind, and the gulls on the wall opened their eyes at it and shut them again." },
           { s: 'minji', f: 'happy', t: "That's the hardest thing anybody's ever asked me to do. I'm going to be so bad at it. Okay. Tomorrow. Whatever day it is. I'm calling it Tuesday." }
         ] }

@@ -114,7 +114,7 @@
       { s: 'cherry', f: 'serious', t: "Can I tell you something weird." },
       { s: 'cherry', f: 'serious', t: "The first night. When we woke up. I was under the arcade sign with Jihoon. In the red. Everything stopped. Everybody else a coffin. He was holding my sleeve, I was holding his, we were both like, what the fuck, what the fuck, and I looked at the window of Game Panic to see if my face was as bad as I thought." },
       { s: 'cherry', f: 'serious', t: "And my reflection was late." },
-      { s: 'solar', f: 'neutral', t: "Late?" },
+      { s: 'solar', f: 'serious', t: "Late?" },
       { s: 'cherry', f: 'serious', t: "Like a video on bad wifi. I turned my head and it turned its head after. Half a second. Less. Like it had to think about it first. Like it was copying me and it wasn't very good at it yet." },
       { n: "She said it flatly, the way she said everything, her whole face deadpan, and only her hands gave her away: the wrapper in them folded down to a hard white wedge the size of a tooth, pressed and pressed between her finger and her thumb." },
       { s: 'cherry', f: 'neutral', t: "Jihoon didn't see it. I didn't tell him. He'd make a joke, and then he'd look, and then he'd never stop looking, and he's got enough to look at." },
@@ -126,7 +126,7 @@
         ] },
         { t: "Show me. The next mirror.", notes: 3, then: [
           { s: 'cherry', f: 'surprised', t: "...You believe me." },
-          { s: 'solar', f: 'neutral', t: "You don't make things up. You don't have the patience." },
+          { s: 'solar', f: 'happy', t: "You don't make things up. You don't have the patience." },
           { s: 'cherry', f: 'happy', t: "That's the nicest thing anyone's ever said about me. That's going on my headstone. *She didn't have the patience.*" }
         ] },
         { t: "It was the red. Everything's wrong in the red.", notes: 2, then: [
@@ -256,13 +256,13 @@
       { cg: 'eqx-three-way-mirror' },
       { n: "Then it hadn't. Then it was facing out like the others, small and green and scowling, and the corridor went back into the glass, perfectly in order, and the shop's speakers played the second of the four songs." },
       { ifFlag: 'eqx-cherry-mirror', then: [
-        { s: 'solar', f: 'neutral', t: "I saw it. And at Wild-Duck. In the restroom. Mine. The hand on the sink." },
+        { s: 'solar', f: 'serious', t: "I saw it. And at Wild-Duck. In the restroom. Mine. The hand on the sink." },
         { s: 'cherry', f: 'surprised', t: "...You saw yours? You saw yours and you didn't tell me?" },
         { s: 'cherry', f: 'serious', t: "I've been walking round for two weeks thinking it was just me. Thinking I was the only broken one. You let me." },
         { s: 'cherry', f: 'sad', t: "...No. Okay. I wouldn't have told me either. I'd have wanted it to be nothing. Okay. Okay. So it's both of us. That's. Okay." }
       ], else: [
         { s: 'cherry', f: 'serious', t: "You saw it. Tell me you saw it. Don't be nice. Don't be careful. Just say it." },
-        { s: 'solar', f: 'neutral', t: "I saw it." },
+        { s: 'solar', f: 'serious', t: "I saw it." },
         { s: 'cherry', f: 'sad', t: "...Thank you. God. Thank you. I'm not crazy. I'm just haunted. That's so much better." }
       ] },
       { cg: null },
@@ -401,7 +401,7 @@
           { n: "She looked at the water for a long time. A leaf went by. Another one. She pulled her hand back off the wall and put it in her lap with the other one and held them both there, together, as if they might go somewhere if she didn't." },
           { s: 'cherry', f: 'neutral', t: "...Fine. Mine. Then I'll decide on my own clock. Some days I'll count and some days I'll count buns. That's allowed, I guess. Nobody ever told me that was allowed." },
           { s: 'cherry', f: 'sad', t: "I wanted you to just say it. You know I did." },
-          { s: 'solar', f: 'neutral', t: "I know." }
+          { s: 'solar', f: 'sad', t: "I know." }
         ] },
         { t: "Stop counting. Stay. Be the bread girl.", notes: 3, tally: { cakes: 1, 'asks.cherry': 'yes' }, then: [
           { n: "Cherry closed her eyes. Then she laughed, short and surprised, the laugh of somebody who's been holding a door shut against wind for a very long time and has just been told she can take her shoulder off it." },
@@ -515,7 +515,7 @@
         ] },
         { t: "Then keep practicing. I'll come and eat the practice ones.", notes: 3, then: [
           { s: 'cherry', f: 'happy', t: "...Yeah? Every one? Even the flat ones?" },
-          { s: 'solar', f: 'neutral', t: "Especially the flat ones." },
+          { s: 'solar', f: 'happy', t: "Especially the flat ones." },
           { s: 'cherry', f: 'neutral', t: "Okay. Deal. Practice cakes. Till it's perfect. You're my official taster. That's a job. I'm giving you a job. That's how much I like you." }
         ] }
       ] },
@@ -577,7 +577,7 @@
       { choose: [
         { t: "I'll count. Go dance.", notes: 3, then: [
           { s: 'cherry', f: 'surprised', t: "...You can't count. You set fire to a waffle iron." },
-          { s: 'solar', f: 'neutral', t: "Eleven. Every ten minutes. Nobody up the stairs who isn't on the list." },
+          { s: 'solar', f: 'serious', t: "Eleven. Every ten minutes. Nobody up the stairs who isn't on the list." },
           { n: "Cherry looked at her. Then at the dancing. Then at her. She held out the clipboard, slowly, the way you'd hand over a baby, and Solar took it, and Cherry stood up off the crate, and didn't move. Stood there by the door in the pink light with her hands at her sides, and Solar watched her try to walk away from it, and not be able to, and then do it anyway, one step, two, out into the lights, stiff, like somebody walking into cold water." },
           { n: "Jihoon saw her coming. He stopped dancing. Then he held out both hands, and she took them, and she didn't dance, exactly. She stood there holding his hands while he swayed, and she swayed a little because he did, and she looked back at the door over his shoulder every few seconds, and every time she looked Solar held up the clipboard and mouthed *eleven*, and every time Cherry's face did something it had never done in any life Solar had known it in." }
         ] },
@@ -682,7 +682,7 @@
       { choose: [
         { t: "Then stand at the door. If that's yours.", notes: 3, then: [
           { s: 'cherry', f: 'surprised', t: "...You're not going to tell me to sit down?" },
-          { s: 'solar', f: 'neutral', t: "You've never once sat down. Why would I start telling you to now." },
+          { s: 'solar', f: 'happy', t: "You've never once sat down. Why would I start telling you to now." },
           { n: "Cherry laughed. It came out of her short and cracked, like the crust on a melon bread, and she put the cream bun down on the tray in its exact place, in its row, and looked at it there." },
           { s: 'cherry', f: 'neutral', t: "...Okay. Okay. Door. Mine. Not because anybody asked. Because I'm good at it and I like it and I'm the best there is." }
         ] },
@@ -838,7 +838,7 @@
         { t: "(Put it in Cherry's hand. Close her fingers round it.)", notes: 3, flag: 'eqx-cherry-first-bun', then: [
           { n: "She took the bun off its paper and put it in Cherry's hand and closed Cherry's floury fingers round it, one at a time, the way Cherry had closed hers round the key." },
           { s: 'cherry', f: 'surprised', t: "...The first one's for whoever's there." },
-          { s: 'solar', f: 'neutral', t: "You're there." },
+          { s: 'solar', f: 'happy', t: "You're there." },
           { n: "Cherry stood behind the counter holding the bun. She looked at it. She looked at Jihoon, who had gone very quiet on the paving, and at Solar, and her mouth went tight and then went soft and then went tight again, and she ate it. Standing at the till. Looking furious. Her eyes red at the rims from the oven, she'd have said, from the oven. Jihoon clapped. Slowly. On his own, on the cold paving, like the end of a film." }
         ] },
         { t: "(Break it in three.)", notes: 3, then: [
@@ -885,9 +885,9 @@
       { choose: [
         { t: "(Taste it. Seriously. Eyes shut.)", notes: 3, then: [
           { n: "She ate it with her eyes shut, like a judge on television, the way she had in July with the flat one. The sponge gave. It was light, and damp in the right way, and the cream wasn't too sweet, and the strawberry was sharp against it. It tasted like a birthday somebody had planned for months. She opened her eyes and Cherry was leaning over the counter with her whole body." },
-          { s: 'solar', f: 'neutral', t: "...It's good, Cherry. It's really good." },
+          { s: 'solar', f: 'happy', t: "...It's good, Cherry. It's really good." },
           { s: 'cherry', f: 'serious', t: "*Good* is what you say about a baby. Is it *good*, or is it the best cake anybody ever made for anybody." },
-          { s: 'solar', f: 'neutral', t: "It's nearly the best cake anybody ever made for anybody." },
+          { s: 'solar', f: 'happy', t: "It's nearly the best cake anybody ever made for anybody." },
           { s: 'cherry', f: 'neutral', t: "...Nearly. Okay. Nearly I can work with. Nearly's three weeks." }
         ] },
         { t: "The middle's empty.", notes: 2, then: [
@@ -954,13 +954,13 @@
         { t: "(Take her hand off the door. Count her fingers. Out loud. Ten.)", notes: 3, flag: 'eqx-cherry-counted', then: [
           { n: "She took Cherry's hand off the door. It came easily, which surprised them both. She turned it palm up in the bulb light, flour in all the creases, and counted the fingers out loud, touching each one, slowly, the way you'd count for a child who'd just learned how." },
           { n: "*One. Two. Three. Four. Five.* Then the other hand, which Cherry gave her without being asked. *Six. Seven. Eight. Nine. Ten.*" },
-          { s: 'solar', f: 'neutral', t: "All of you. Every time. I'll come and find you." },
+          { s: 'solar', f: 'serious', t: "All of you. Every time. I'll come and find you." },
           { s: 'cherry', f: 'sad', t: "...Okay. Okay. That's the right number. That's all of me." },
           { n: "She didn't take her hands back for a while. When she did, she wiped them on her apron and looked very hard at the oven." }
         ] },
         { t: "I'll count you. Every time. First, before anybody.", notes: 3, flag: 'eqx-cherry-counted', then: [
           { s: 'cherry', f: 'surprised', t: "...First? I'm not first. I'm never first. I'm the last one in and the one who shuts the door." },
-          { s: 'solar', f: 'neutral', t: "Then I'll start at the door." },
+          { s: 'solar', f: 'happy', t: "Then I'll start at the door." },
           { n: "Cherry looked at her. Then she laughed, short and cracked like the crust on a melon bread, and took her hand off the bolt, and put it on Solar's sleeve, between finger and thumb, on purpose this time, and held it, and didn't call it a habit." }
         ] },
         { t: "You won't go missing, Cherry.", notes: 2, then: [
@@ -1004,7 +1004,7 @@
       { choose: [
         { t: "(Take her hands. Look at them properly. Both sides.)", notes: 3, then: [
           { n: "She took them across the table, the way she'd taken them off the bolted door in November, and turned them over, palms, backs, between the fingers, the way you'd check a child's hands before dinner, and Cherry stood and let her and stared over her head at the plaza with her jaw set very hard." },
-          { s: 'solar', f: 'neutral', t: "They're yours. All ten." },
+          { s: 'solar', f: 'sad', t: "They're yours. All ten." },
           { s: 'cherry', f: 'sad', t: "...I know. I count them in the morning. Isn't that stupid. I count my own fingers." }
         ] },
         { t: "You need hand cream.", notes: 2, then: [
@@ -1045,7 +1045,7 @@
       { choose: [
         { t: "No. I come and find you first. The bread can wait.", notes: 3, flag: 'eqx-cherry-find-first', then: [
           { s: 'cherry', f: 'surprised', t: "...The bread can't wait. Bread's the one thing that can't wait. It goes hard." },
-          { s: 'solar', f: 'neutral', t: "Then it goes hard. I said I'd count you first. Before anybody. Before the bread." },
+          { s: 'solar', f: 'serious', t: "Then it goes hard. I said I'd count you first. Before anybody. Before the bread." },
           { n: "Cherry didn't say anything for a while. She looked at the plaza. Then she put the folded cloth on top of her head, flat, like a mortarboard, for no reason at all, and left it there, and Solar understood it was so she'd have something to do with her face." },
           { s: 'cherry', f: 'sad', t: "...That's so stupid. That's so stupid of you. Okay." }
         ] },
@@ -1138,7 +1138,7 @@
       { choose: [
         { t: "Then I'll see you at the top of it. Hey, VP.", notes: 3, then: [
           { s: 'cherry', f: 'surprised', t: "...*Hey, VP.* You can't— that's my line. That's what I say to you. You can't say it to me." },
-          { s: 'solar', f: 'neutral', t: "Somebody's got to count you in." },
+          { s: 'solar', f: 'happy', t: "Somebody's got to count you in." },
           { n: "Cherry looked at her, and her mouth went, at one corner, and she looked very hard at the oven, which wasn't on, and said *overproofed* again, to the oven, for no reason, and wiped her eyes on her coat sleeve with the paper bag still in her hand." }
         ] },
         { t: "And the bakery?", notes: 2, then: [

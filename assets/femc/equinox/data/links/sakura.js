@@ -160,7 +160,7 @@
       { choose: [
         { t: "When you do remember it, I'd like to be there.", notes: 3, flag: 'eqx-sakura-sentence', then: [
           { s: 'sakura', f: 'surprised', t: "...Why?" },
-          { s: 'solar', f: 'neutral', t: "Because you said it about someone. Somebody should hear it." },
+          { s: 'solar', f: 'happy', t: "Because you said it about someone. Somebody should hear it." },
           { n: "Sakura looked at her for a long time with an expression she'd clearly never had to make on a headset, and then looked away, at the fountain, and nodded very slightly, as if accepting a rematch." }
         ] },
         { t: "Not finishing it is still a choice. It's yours.", notes: 3, then: [
@@ -398,7 +398,7 @@
           { n: "Sakura looked at the microphone in her own hand, held out between them, and at Solar's hands not taking it, and for a long moment neither of them moved, and the screens around them played their eight seconds, and played them again." },
           { s: 'sakura', f: 'neutral', t: "...That's a terrible answer. That's the worst answer anyone's ever given me. You're supposed to take the mic. Everybody takes the mic." },
           { s: 'sakura', f: 'sad', t: "Nobody's ever handed me the end of something before. In any of them. I always get the middle. I talk over the middle of other people's things." },
-          { s: 'solar', f: 'neutral', t: "I know." },
+          { s: 'solar', f: 'sad', t: "I know." },
           { n: "She didn't put it back in the case. She held it a while longer, the button under her thumb, not pressing it. Then she put it in her jacket pocket, where it stuck out, pink and ridiculous, all the way home." }
         ] }
       ] },
@@ -460,7 +460,7 @@
       { s: 'sakura', f: 'neutral', t: "So I did. I never sat on this side again. Not once. In any of them." },
       { n: "She put a coin in. The cabinet sang. She looked at Solar over her shoulder, very level." },
       { s: 'sakura', f: 'serious', t: "You call it." },
-      { s: 'solar', f: 'neutral', t: "Me?" },
+      { s: 'solar', f: 'surprised', t: "Me?" },
       { s: 'sakura', f: 'serious', t: "You've watched me do it for four months. You know how. If I can't say it, I'll sit here and listen to somebody else say it, and maybe it'll come back in through my ears. That's the theory. I don't have a better one." },
       { choose: [
         { t: "(Call it like she does. Low, level, quick.)", notes: 3, flag: 'eqx-sakura-called-level', then: [
@@ -653,7 +653,7 @@
       ] },
       { n: "They walked home. Down off the island, over the bridge with the wind coming hard up the river and the lamps all lit along it. Halfway over Sakura stopped, and folded her arms, and lifted her chin, and looked at Solar." },
       { s: 'sakura', f: 'neutral', t: "Call me home." },
-      { s: 'solar', f: 'neutral', t: "What?" },
+      { s: 'solar', f: 'surprised', t: "What?" },
       { s: 'sakura', f: 'neutral', t: "Call it. Me. Walking home. I called fifty people tonight. I want to be called. Once. I want to hear what it sounds like from the other side." },
       { n: "So Solar called her home. Across the rest of the bridge and down through the quiet streets of Iwatodai, low and level, the way she'd learned in October. *Miyawaki, crossing the bridge. Doesn't look at the water. Has never once looked at the water since September. Her left hand's in her pocket on the toy microphone. She thinks nobody knows. Everybody knows.* Sakura walked a step ahead with her chin up and her arms folded and her mouth pressed shut, and at *everybody knows* her shoulders went, once, and Solar knew she was laughing." },
       { ifFlag: 'eqx-girls-left', then: [
@@ -732,7 +732,7 @@
       { n: "The tape ran on. The hiss. Fifty. Sixty. The click of the stop." },
       { n: "Sakura didn't say anything. She stood with the dictaphone in her hand and her face perfectly still in the colors of the screens, the face she'd made in the atrium in June when she'd stopped in the middle of the sentence, the face of somebody who's walked into a room and can't remember what for." },
       { s: 'sakura', f: 'neutral', t: "...Did you hear that." },
-      { s: 'solar', f: 'neutral', t: "Yes." },
+      { s: 'solar', f: 'serious', t: "Yes." },
       { s: 'sakura', f: 'neutral', t: "Okay. Okay. Good. That's good. If you heard it, it happened. If it's on the record, it happened." },
       { s: 'sakura', f: 'serious', t: "I don't know what I do with it." },
       { choose: [
@@ -748,7 +748,7 @@
         { t: "(Take the dictaphone. Say into it: not yours. Then stop it.)", notes: 3, flag: 'eqx-sakura-knock-answered', then: [
           { n: "Solar took the dictaphone out of her hand and pressed record and held it to her mouth and said, very clearly, into the tape, after the knock, where whatever had knocked would hear it if it ever played itself back, *Not yours.* And stopped it." },
           { s: 'sakura', f: 'surprised', t: "...You answered it. You're not supposed to answer. That's the first rule. Mitsuru-san's rule. You don't answer the door." },
-          { s: 'solar', f: 'neutral', t: "I didn't open it. I said whose it isn't." },
+          { s: 'solar', f: 'serious', t: "I didn't open it. I said whose it isn't." },
           { s: 'sakura', f: 'neutral', t: "...Okay. That's— okay. That's a very good call. I'd have called that." }
         ] }
       ] },

@@ -73,7 +73,7 @@
       { choose: [
         { t: "Hanni. When did you last sleep through?", notes: 3, then: [
           { s: 'hanni', f: 'neutral', t: "I sleep! I sleep in the day. In bits. Fuuka showed me this thing where you sleep twenty minutes and then you're fine, it's for astronauts." },
-          { s: 'solar', f: 'neutral', t: "You're not an astronaut." },
+          { s: 'solar', f: 'happy', t: "You're not an astronaut." },
           { s: 'hanni', f: 'sad', t: "...No. I'm not an astronaut." }
         ] },
         { t: "(Turn the grid round and read it.)", notes: 2, then: [
@@ -159,12 +159,12 @@
       { n: "When she did wake, it was gone six and the mall's lights had come on behind the glass, and she sat up with a jolt and grabbed for the grid and stopped, looking at it, at tonight, at the small pencil letter where her own had been." },
       { ifFlag: 'eqx-hanni-slot', then: [
         { s: 'hanni', f: 'serious', t: "...Sol. That's my shift." },
-        { s: 'solar', f: 'neutral', t: "Not tonight." },
+        { s: 'solar', f: 'serious', t: "Not tonight." },
         { n: "Hanni looked at her for a long time across the table. Then she folded the grid in four, and put it in her pocket, and didn't rub the letter out." },
         { s: 'hanni', f: 'flustered', t: "Course, girlie." }
       ], else: [
         { s: 'hanni', f: 'flustered', t: "Oh no. Oh, I fell asleep in *public*. In front of *him*. He's going to think I'm a girl who falls asleep in cafés." },
-        { s: 'solar', f: 'neutral', t: "You are a girl who falls asleep in cafés." },
+        { s: 'solar', f: 'happy', t: "You are a girl who falls asleep in cafés." },
         { s: 'hanni', f: 'happy', t: "Not *here*, though. Here I'm new. I was going to be so mysterious." }
       ] },
       { n: "On the way out she stacked both cups and carried them to the counter, the way she always did, and thanked him, in Japanese, the whole sentence, with all the words in the right places. He blinked at her, and said she was welcome, and then, after a second, as if he'd surprised himself, asked if she'd like a stamp card." },
@@ -223,7 +223,7 @@
         ] },
         { t: "Get two. One for her door, one for yours.", notes: 3, flag: 'eqx-hanni-two-bells', then: [
           { s: 'hanni', f: 'surprised', t: "...Mine? Nobody's knocking on mine." },
-          { s: 'solar', f: 'neutral', t: "Everybody's door knocked, Hanni." },
+          { s: 'solar', f: 'serious', t: "Everybody's door knocked, Hanni." },
           { n: "Hanni looked at her for a long moment. Then she looked at the row of bells, and took two down, and held them in her fist so they couldn't ring." }
         ] },
         { t: "You know a bell won't stop it.", notes: 1, then: [
@@ -247,16 +247,16 @@
       { choose: [
         { t: "Then sleep in your bed tonight. I'll take the floor.", notes: 3, flag: 'eqx-hanni-floor', then: [
           { s: 'hanni', f: 'serious', t: "No. No. It's my job." },
-          { s: 'solar', f: 'neutral', t: "It's a rota, Hanni. You wrote it. Rotas rotate." },
+          { s: 'solar', f: 'happy', t: "It's a rota, Hanni. You wrote it. Rotas rotate." },
           { n: "Hanni opened her mouth, and closed it, and looked at the futon, and at her own door down the hall, the one by the boiler, and her whole body leaned toward it like a plant toward a window." },
           { s: 'hanni', f: 'sad', t: "...Just tonight. Just one. Wake me if the bell even *thinks* about it." },
-          { s: 'solar', f: 'neutral', t: "I will." },
+          { s: 'solar', f: 'happy', t: "I will." },
           { s: 'hanni', f: 'flustered', t: "Promise. Not a normal promise. A Hanni promise. With the pinky and the thumb." },
           { n: "They did the Hanni promise in the corridor, pinky and thumb, and Hanni went down the hall to her own room and stopped at the door and looked back, twice, and went in, and didn't shut it all the way." }
         ] },
         { t: "Then let's split it. You till two. Me after.", notes: 3, flag: 'eqx-hanni-split', then: [
           { s: 'hanni', f: 'neutral', t: "...Two's after the red." },
-          { s: 'solar', f: 'neutral', t: "That's the point. You do the red, because you'll do it anyway. Then you sleep." },
+          { s: 'solar', f: 'happy', t: "That's the point. You do the red, because you'll do it anyway. Then you sleep." },
           { n: "Hanni thought about arguing. Solar watched her think about it, and decide she was too tired, and nod, and get the grid out from under the pillow and write it in, in pencil, *H 12–2 / S 2–7*, small, in the margin, where Mitsuru wouldn't see it till morning." }
         ] },
         { t: "You can't do this every night forever.", notes: 1, then: [
@@ -404,7 +404,7 @@
           { n: "Hanni didn't say anything for a long time. Solar watched the words go in, and not be what she'd wanted, and watched her turn them over anyway, the way she'd turned over *mine* in the corridor in April." },
           { s: 'hanni', f: 'neutral', t: "...You keep doing that. You keep handing me things and saying they're mine. I don't know where to put them all. I've never had this many things that were mine." },
           { s: 'hanni', f: 'sad', t: "It's so much harder than if you'd just said it. You know that, right? It would've been so easy if you'd just said it." },
-          { s: 'solar', f: 'neutral', t: "I know." },
+          { s: 'solar', f: 'sad', t: "I know." },
           { n: "Hanni laughed, wet, and wiped her nose on the blanket, and leaned over until her shoulder was against Solar's, not her head, her shoulder, and stayed there, awake, through the red, and at some point in the hour, very quietly, so quietly Solar wasn't sure it was meant to be heard, she said *mine*, once, to the town, the way you'd try a word in a new language." }
         ] }
       ] },
@@ -429,7 +429,7 @@
           { n: "He wrote it on the cup in katakana, square and slow, two characters, and showed it to her before he filled it to check he had it right, and she nodded, and he nodded, and it was the most formal thing Solar had ever seen happen over a coffee." }
         ] },
         { t: "(Say it for her.)", notes: 2, then: [
-          { s: 'solar', f: 'neutral', t: "Hanni. Her name's Hanni." },
+          { s: 'solar', f: 'happy', t: "Hanni. Her name's Hanni." },
           { n: "He wrote it on the cup, square and slow. Hanni turned round and looked at Solar with her mouth open, outraged and grateful in about equal parts." },
           { s: 'hanni', f: 'flustered', t: "I was *getting* there. I was building up to it. It was going to be a moment." }
         ] },
@@ -524,7 +524,7 @@
         { t: "(Take the pencil. Write your initial in tonight's box.)", notes: 3, flag: 'eqx-hanni-more-nights', then: [
           { n: "She took the pencil out of Hanni's fingers and turned the grid over and wrote *S* beside tonight's date, small, under Hanni's *H*, the way she'd done in April at the café table, and Hanni watched her do it and didn't take the pencil back." },
           { s: 'hanni', f: 'flustered', t: "That's tonight. You're *already* here. That's just writing down a thing that's true." },
-          { s: 'solar', f: 'neutral', t: "You're a scientist. Write down the true things." }
+          { s: 'solar', f: 'happy', t: "You're a scientist. Write down the true things." }
         ] }
       ] },
       { ifEvent: 'eqx-hunted', then: [
@@ -552,7 +552,7 @@
         ] },
         { t: "Is it legal?", notes: 2, then: [
           { s: 'hanni', f: 'flustered', t: "It's *so* legal. It's the most legal thing. Children do it. Say yes." },
-          { s: 'solar', f: 'neutral', t: "...Yes." }
+          { s: 'solar', f: 'flustered', t: "...Yes." }
         ] },
         { t: "(Hold out your hand. Let her lead.)", notes: 3, then: [
           { n: "She held out her hand, palm up, and Hanni looked at it, and then took it with her whole face lit up and towed her across the second floor like a tugboat with a much bigger ship." }
@@ -617,7 +617,7 @@
         ] },
         { t: "Write *one more*.", notes: 2, flag: 'eqx-hanni-strip-more', then: [
           { s: 'hanni', f: 'neutral', t: "Like she said? The machine?" },
-          { s: 'solar', f: 'neutral', t: "Like we'll come back and do one more." },
+          { s: 'solar', f: 'happy', t: "Like we'll come back and do one more." },
           { n: "Hanni wrote it, slowly. She looked at it, and at Solar, and something in her face that had gone tight in the booth let go a notch." }
         ] }
       ] },
@@ -689,7 +689,7 @@
         ] },
         { t: "You still have the bear.", notes: 3, then: [
           { s: 'hanni', f: 'surprised', t: "...You remember the bear?" },
-          { s: 'solar', f: 'neutral', t: "I remember everything about that bear." },
+          { s: 'solar', f: 'happy', t: "I remember everything about that bear." },
           { s: 'hanni', f: 'sad', t: "It was in my coat. On the steps. New Year's. I had the bear in my pocket and I held on to you with the other hand. It's the only thing I came with that I wanted." }
         ] },
         { t: "What are you writing?", notes: 2, then: [
@@ -715,7 +715,7 @@
       ] },
       { n: "Solar turned the last page. There was nothing after it. The inside of the back cover, blank, and the bear on the outside." },
       { n: "She turned back through it, slowly, all of it, the whole house, every name in capitals. She knew before she got to the end that she was looking for one, and that it wasn't there." },
-      { s: 'solar', f: 'neutral', t: "...There's no page for you." },
+      { s: 'solar', f: 'sad', t: "...There's no page for you." },
       { n: "Hanni looked at the notebook as if it had said it, not Solar. As if she hadn't noticed. And then Solar watched her decide not to pretend she hadn't." },
       { s: 'hanni', f: 'sad', t: "...No. I know. I started one. Three times. I wrote *HANNI* and underlined it and then I sat there." },
       { s: 'hanni', f: 'neutral', t: "I didn't know what to put. What do you put? *Short. Fine. Does the rota.* That's not a person. That's a job description." },
@@ -750,7 +750,7 @@
         ] },
         { t: "(Write only her name. Give the pencil back.)", notes: 3, flag: 'eqx-hanni-page-blank', then: [
           { n: "She wrote *HANNI* in capitals and underlined it twice, and nothing under it, and put the pencil back in Hanni's hand, and closed Hanni's fingers on it." },
-          { s: 'solar', f: 'neutral', t: "You start it. I'll add things. As long as it takes." },
+          { s: 'solar', f: 'serious', t: "You start it. I'll add things. As long as it takes." },
           { n: "Hanni looked down at her own name with nothing under it for a long time. Then, very slowly, she wrote one word. Solar didn't look. She heard the pencil go, five letters, and stop, and the notebook close." }
         ] }
       ] },
@@ -818,7 +818,7 @@
         { t: "(Take the pencil from behind her ear. Write *HANNI* in the margin. Under the other name.)", notes: 3, flag: 'eqx-hanni-margin', then: [
           { n: "She reached over and took the pencil from behind Hanni's ear, and Hanni let her, and she wrote it in the margin, in capitals, under *KIM SOLAR*, the same size, and underlined it twice, the way Hanni underlined everybody else." },
           { s: 'hanni', f: 'neutral', t: "...What's that for?" },
-          { s: 'solar', f: 'neutral', t: "So if you're keeping track of me there, I'm keeping track of you here." },
+          { s: 'solar', f: 'happy', t: "So if you're keeping track of me there, I'm keeping track of you here." },
           { n: "Hanni looked at the two names, one on top of the other, for a long time, and didn't say anything, and put the pencil back behind her own ear herself." }
         ] }
       ] },
@@ -1093,14 +1093,14 @@
       { choose: [
         { t: "Then twist. Two's a rope too. Sailors use it. It holds if you twist it right.", notes: 3, flag: 'eqx-hanni-two-strands', then: [
           { s: 'hanni', f: 'surprised', t: "...Sailors." },
-          { s: 'solar', f: 'neutral', t: "Two strands, twisted. Against each other. It's how you make a rope with what you've got. It doesn't need a third. It needs you to hold the ends." },
+          { s: 'solar', f: 'serious', t: "Two strands, twisted. Against each other. It's how you make a rope with what you've got. It doesn't need a third. It needs you to hold the ends." },
           { n: "Hanni looked at her for a long time across the table. Then she let go of the braid, the three strands of it, and took two of them, only two, and began to twist them, slowly, one over the other, against each other, the way you'd twist a thread to thread a needle; and it held. Badly. Crookedly. It held." },
           { s: 'hanni', f: 'neutral', t: "...Syracuse. And here. That's two. That's my two. Syracuse and here. I'm not taking a third. I don't care how nice the lunch lady is." },
           { s: 'hanni', f: 'happy', t: "I'm a two-strand girl. I'm going to get it on a shirt." }
         ] },
         { t: "It's yours. Whatever it's reaching for, you get to say no.", notes: 3, flag: 'eqx-hanni-said-no', then: [
           { s: 'hanni', f: 'neutral', t: "...Do I? Does anybody? It didn't ask. It just started." },
-          { s: 'solar', f: 'neutral', t: "Then say it anyway. Out loud. Things here listen when you say them out loud." },
+          { s: 'solar', f: 'serious', t: "Then say it anyway. Out loud. Things here listen when you say them out loud." },
           { n: "Hanni looked at the window. At the half-dressed mall, the bauble on the ledge under the straw rope. Then she said it, clearly, not loud, the way she'd said *let them talk* in a red room at the bottom of the Well: *No. Not that one. I've got mine.*" },
           { n: "Nothing happened. A woman went past the window with a lucky bag. Hanni let out her breath." },
           { s: 'hanni', f: 'neutral', t: "...Okay. That felt stupid. That felt really good. I'm going to say it every night before I sleep. Like a prayer for people who don't pray." }

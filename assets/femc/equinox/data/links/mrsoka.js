@@ -567,7 +567,7 @@
       // CG: eqx-oka-shiso — close on two hands in white cotton gloves, the fingertips stained bright red, squeezing a dark fistful of purple shiso leaves over an earthenware bowl, red liquid running between the fingers, in the shade of old eaves.
       { cg: 'eqx-oka-shiso' },
       { n: "The fingertips of her gloves had gone red with it. All ten. Up to the first knuckle, as if she'd dipped them." },
-      { s: 'solar', f: 'neutral', t: "Your gloves." },
+      { s: 'solar', f: 'surprised', t: "Your gloves." },
       { s: 'mrsoka', f: 'happy', t: "I'll bleach them. I've bleached them a hundred times. Every July, the same. My mother used to say you could tell a good housewife by her July hands." },
       { cg: null },
       { choose: [
@@ -1193,7 +1193,7 @@
       { n: "At the gate he stopped at the post. Hanni's post. Somebody had chalked a little X on the stone at knee height, months ago, to mark where you stood; it had been rained on and chalked again, and again, and was very white now." },
       { s: 'haechan', f: 'serious', t: "I'll be right here. You know the rules. Don't eat. Don't drink. Don't say yes to anything you'd have to say again." },
       { s: 'haechan', f: 'neutral', t: "...And if she's got a knife out for any reason at all, I don't care if it's for carrots, you walk back to this gate. Backwards. Facing her." },
-      { s: 'solar', f: 'neutral', t: "She's never once had a knife out." },
+      { s: 'solar', f: 'serious', t: "She's never once had a knife out." },
       { s: 'haechan', f: 'sad', t: "Yeah, Sol. That's what I mean." },
       { place: 'The Oka Boarding House · Garden', time: 'After School', bg: 'eqx-oka-garden-mochi', soft: true },
       // BG: eqx-oka-garden-mochi — the walled garden of the old wooden house on a frosty December afternoon, white steam rolling over the grass from a black pot on a brick fire ring, a knee-high stone mortar with a long wooden mallet leaning on it, the bare persimmon tree and the capped well half hidden in the steam.

@@ -170,7 +170,7 @@
       { choose: [
         { t: "That's very noble of you.", notes: 2, then: [
           { s: 'haechan', f: 'flustered', t: "It's not noble. It's strategy. If I don't ask, you can't say no." },
-          { s: 'solar', f: 'neutral', t: "That's not strategy. That's cowardice with a haircut." },
+          { s: 'solar', f: 'happy', t: "That's not strategy. That's cowardice with a haircut." },
           { s: 'haechan', f: 'happy', t: "Ha! Okay. Yeah. That's fair. That's going in a song." }
         ] },
         { t: "And if I ask you something?", notes: 3, then: [
@@ -288,7 +288,7 @@
       { ifEvent: 'eqx-knock', then: [
         { s: 'haechan', f: 'serious', t: "From the twenty-eighth. From my door. You know my door knocked. Everybody's knocked." },
         { s: 'haechan', f: 'neutral', t: "Mine didn't say what yours said. Mine wasn't a mom. Mine wasn't anybody's mom." },
-        { s: 'solar', f: 'neutral', t: "Who was it?" },
+        { s: 'solar', f: 'serious', t: "Who was it?" },
         { s: 'haechan', f: 'serious', t: "Someone I know. That's all you're getting. That's all *I'm* getting, and I was there." },
         { n: "He turned the can round in his hands, a quarter turn and back, and she thought of Hanni doing that with a cup, and of every person she knew who had a thing they did with their hands when they were coming to the edge of something." },
         { s: 'haechan', f: 'serious', t: "It asked me for something. Same as the tape, before, the bit I couldn't hear. Only on the twenty-eighth I could hear it. Clear as you." },
@@ -424,7 +424,7 @@
         { n: "He was quiet for a while. Then he said, looking at the receipts and not at her," },
         { s: 'haechan', f: 'neutral', t: "Since I said it out loud. On the roof. The favor. It's quieter. Not gone. Quieter. Like it's waiting to see if I meant it." },
         { s: 'haechan', f: 'serious', t: "So I've been practicing. The other thing. Wanting out loud. You said I'm allowed. I'm bad at it. I've been doing it to Koromaru." },
-        { s: 'solar', f: 'neutral', t: "Do it to me." },
+        { s: 'solar', f: 'flustered', t: "Do it to me." },
         { n: "He looked at her. Then he looked at the ceiling, as if the list were written up there, and his ears went red, and he did." },
         { s: 'haechan', f: 'blushing', t: "I want you to sing on it. I want the second can, every night, the warm one, the one you hold. I want to know what day it is at home. I want you warm. I want the T-shirt back, no I don't, keep it, I want to see you in it. I want—" },
         { s: 'haechan', f: 'neutral', t: "...That's enough. That's a lot. That's more than I've said out loud in a year. I'm going to lie down on the floor now." }
@@ -535,7 +535,7 @@
       { n: "He sat up eventually. He did it in stages, like an old man, and put his back against the cold machine and his forearms on his knees, and looked at the recorder and not at her." },
       { s: 'haechan', f: 'neutral', t: "I haven't slept. Not properly. Not since the lounge. Not since I played them the— you know. The board. The hands on the board." },
       { s: 'haechan', f: 'neutral', t: "It's not the kneading that keeps me up. I thought it'd be the kneading. It's not." },
-      { s: 'solar', f: 'neutral', t: "It's the line." },
+      { s: 'solar', f: 'serious', t: "It's the line." },
       { s: 'haechan', f: 'serious', t: "...Yeah. It's the line." },
       { n: "He'd told her on the roof that night, under the coffins turning toward the river. He'd told her what it said and whose voice it said it in, which was his, and then he'd told her he was never going to say it, and he hadn't. She'd watched him not say it every day since. At breakfast, on the stairs, in the doorway of the kitchen with his hands in his pockets. It had a look. She hadn't known before that week that not saying something had a look, and now she'd have known it on him from across a stadium." },
       { s: 'haechan', f: 'neutral', t: "It used to come at night. Under the humming. Now it's just there. It's there when I brush my teeth. It's there when Junpei's talking. I was in the konbini yesterday looking at the rice balls and it said it. In the konbini. To the rice balls." },
@@ -543,7 +543,7 @@
       { choose: [
         { t: "Say it to me. The exact words. So I know them.", notes: 3, then: [
           { s: 'haechan', f: 'surprised', t: "...You want the exact words." },
-          { s: 'solar', f: 'neutral', t: "If you ever say them, I want to know whose they are." },
+          { s: 'solar', f: 'serious', t: "If you ever say them, I want to know whose they are." },
           { n: "He looked at her for a long moment. Then he reached into the pocket of his shorts and took out a strip of staff paper folded very small, and didn't open it, and held it between two fingers, the way he'd held the receipt up in April, like evidence." },
           { s: 'haechan', f: 'neutral', t: "Up top. Not in here. In here it sounds too much like the tapes." }
         ] },
@@ -616,7 +616,7 @@
           { n: "She said it softly, across the hand's width, the way you'd say it to somebody standing on a ledge. It came out warm. It came out exactly right. She watched it reach him." },
           { n: "He made a sound she'd never heard him make, in any life. Then he said it." },
           { s: 'haechan', f: 'sad', t: "...Stay with me." },
-          { s: 'solar', f: 'neutral', t: "Okay." },
+          { s: 'solar', f: 'sad', t: "Okay." },
           { n: "His whole body let go. She saw it go out of him from the shoulders down, the way a rope goes slack when the weight on the end of it is set down, all at once, after a long time. He shut his eyes. He reached across the gap between the futons and found her hand and held it, hard, the scar across his palm against her knuckles, and his face did something open and young and enormously relieved, and he laughed, once, with his eyes still shut, a cracked breath of a laugh." },
           { n: "And Solar lay on the futon in the red holding his hand and felt something go out of her as she'd said it. Small. Warm. From somewhere under her ribs, the way it had gone in the lounge, in front of the lens, at the edge of the tide. It went, and it didn't come back, and she couldn't have said where it went, only that the boy beside her was happier than she'd seen him in a year, and that she felt, for no reason she could name, very slightly hungry." },
           { s: 'haechan', f: 'neutral', t: "...That was mine. Right? That was me. I said it." },
@@ -625,9 +625,9 @@
         { t: "Want it as loud as you like. Don't ask, and don't let it ask for you. If I stay, it'll be because I chose to. Not for you. Not for anyone.", notes: 2, tally: { choose: 1, 'asks.haechan': 'choose' }, then: [
           { n: "He looked at her for a long time. She watched it land, and watched it hurt, because it did hurt; she saw the exact place it went in. *Not for you.* His mouth closed. The line stopped behind his teeth and stayed there." },
           { s: 'haechan', f: 'sad', t: "...So I don't get to give it to you. Even if I wanted to. I don't get to be the reason." },
-          { s: 'solar', f: 'neutral', t: "You get to want it. That's yours. The rest is mine." },
+          { s: 'solar', f: 'serious', t: "You get to want it. That's yours. The rest is mine." },
           { s: 'haechan', f: 'neutral', t: "That's so much worse. That's so much worse than yes and so much worse than no. You know that, right?" },
-          { s: 'solar', f: 'neutral', t: "I know." },
+          { s: 'solar', f: 'sad', t: "I know." },
           { n: "He breathed out. It shook. Then he let go of the staff paper, finally, and it lay crumpled on his chest, and he reached across the gap and didn't take her hand; he put his own down on the floor between the futons, palm up, on the warm concrete, the way he had on the dryer in April. Not reaching. Just there." },
           { s: 'haechan', f: 'neutral', t: "...Okay. Mine. Okay. I'll be terrible at it." }
         ] },
@@ -813,7 +813,7 @@
         { n: "He said it very quietly. He didn't say anything else. He didn't need to. She had heard it too." }
       ], else: [
         { s: 'haechan', f: 'serious', t: "...You didn't say that." },
-        { s: 'solar', f: 'neutral', t: "No." },
+        { s: 'solar', f: 'serious', t: "No." },
         { s: 'haechan', f: 'serious', t: "I know you didn't. I was looking at you. I was looking right at you the whole time." }
       ] },
       { choose: [
@@ -832,7 +832,7 @@
       ] },
       { n: "They didn't go to the door. They didn't go anywhere near the back door with the chain on it, the one to the yard. They sat down on the floor of the booth in the corner furthest from it, under the blankets, with their backs against the warm dead machine, and he pulled one of the quilts down off its pegs and put it over both of them, in August, in the heat, because it was something to do with his hands." },
       { s: 'haechan', f: 'neutral', t: "...The song's good, though. Right? Tell me the song's good. I need one thing tonight to be just what it is." },
-      { s: 'solar', f: 'neutral', t: "The song's good." },
+      { s: 'solar', f: 'happy', t: "The song's good." },
       { s: 'haechan', f: 'sad', t: "It's the best thing I ever made. In either life. And it's got a— it's got something living in the end of it." },
       { ifCount: { of: ['eqx-hc-roof-kiss', 'eqx-hc-stayed-night'], min: 1 }, then: [
         { n: "She kissed him to stop him talking, and then because she wanted to, and then because neither of them could have stood the quiet. It started careful and stayed careful for a while, under the quilt, in the dead red hush where every sound died a foot away; and then it wasn't careful, his hands in her hair and then lower, the quilt sliding off, her back against the cold steel of the dryer and his mouth at her throat, and he said her name against her collarbone, once in each language, the way he had at the window in June, and she pulled him closer by the front of his hoodie and the zip of the pocket with the tape in it, or without, pressed cold for a second against her skin." },
@@ -854,7 +854,7 @@
         { s: 'taesang-strangers', f: 'neutral', t: "...Eat." },
         { n: "She took it. He nodded once. Then he looked up at the window of the laundry room, low by the side of the building, where the blankets were still pinned up behind the glass, and lifted one hand, the way he'd lifted it at the corner the night before, at nobody she could see; and behind the glass, after a second, a hand lifted back." },
         { s: 'taesang-strangers', f: 'neutral', t: "Tell him." },
-        { s: 'solar', f: 'neutral', t: "Tell him what, Appa?" },
+        { s: 'solar', f: 'surprised', t: "Tell him what, Appa?" },
         { n: "But he'd already turned, and was walking on up the hill toward nowhere, with his hands behind his back, and she understood that *tell him* was the whole sentence, and that it would be a long time before she worked out everything it meant." }
       ], else: [
         { n: "He reached into his cardigan pocket and took out two rice balls in their plastic, both opened perfectly, all three tabs, and held them out to her over the gate. Two. One for her and one, plainly, for whoever's hoodie that was." },
@@ -925,7 +925,7 @@
 
       { n: "The dryer turned. The bulb buzzed. Outside the little black window in the back door the yard light was on, as it was every night now, Mitsuru's order, so that there would be no dark directly outside any door in the building. He sat up. He took his head off her shoulder, and his hand out of hers, and rubbed his face with both palms, hard, and sat with his elbows on his knees, the way he sat when he was coming to the edge of a thing." },
       { s: 'haechan', f: 'neutral', t: "I've got to tell you something. I should have told you in April. On the roof. You asked me who." },
-      { s: 'solar', f: 'neutral', t: "Your door." },
+      { s: 'solar', f: 'serious', t: "Your door." },
       { s: 'haechan', f: 'serious', t: "My door. The night of the knock. Everybody's door said something. Ken's said his mom. Hyein's said hers. Yours said all three of yours at once. Mine wasn't a mom. I said it was someone I know." },
       { n: "He looked at the back door. At the chain. At the black square of window with the yard light behind it." },
       { s: 'haechan', f: 'serious', t: "It was you." },
@@ -980,7 +980,7 @@
         { t: "Then I'll never say it to you. That word. Not once, not ever. If you hear it in my voice, it isn't me.", notes: 3, flag: 'eqx-hc-never-say', then: [
           { n: "He looked at her for a long moment. Then something in his face came loose, all at once, the way a knot comes loose when you finally find the right end of it." },
           { s: 'haechan', f: 'neutral', t: "...Never." },
-          { s: 'solar', f: 'neutral', t: "Never. Not to you. Not even if I mean it. Especially if I mean it." },
+          { s: 'solar', f: 'serious', t: "Never. Not to you. Not even if I mean it. Especially if I mean it." },
           { s: 'haechan', f: 'sad', t: "That's— okay. Okay. That's the best thing anyone's ever not going to say to me." },
           { n: "He laughed, cracked, and put his face in his hands, and said through his fingers, *agasshi*, like a complaint, and she could hear that he was crying a little and that he didn't want her to say so, so she didn't." }
         ] },
@@ -994,9 +994,9 @@
         { t: "(Take the recorder. Say something true into it, in your own voice, so there's one of you on tape it can't touch.)", notes: 3, flag: 'eqx-hc-true-tape', then: [
           { n: "She reached past him and took the recorder off the dryer and pressed the button, and the red light came on, and she held it up to her mouth, and said something into it." },
           { n: "She didn't let him hear it. She held it close, the way you'd tell a secret into a cupped hand, and he turned his face away to give her the room, and she said it, all of it, a minute and a half, low, in her own voice, the one nobody else had ever got to borrow; and when she was done she pressed stop, and took the little tape out, and put it in his hand, and closed his fingers over it." },
-          { s: 'solar', f: 'neutral', t: "Don't play it. Not unless you're down there and you can't tell anymore. Then play it." },
+          { s: 'solar', f: 'serious', t: "Don't play it. Not unless you're down there and you can't tell anymore. Then play it." },
           { s: 'haechan', f: 'neutral', t: "...What's on it?" },
-          { s: 'solar', f: 'neutral', t: "Me." },
+          { s: 'solar', f: 'flustered', t: "Me." },
           { n: "He looked at his closed hand. He put it inside his hoodie, against his chest, and held it there, and didn't ask again." }
         ] }
       ] },
@@ -1125,7 +1125,7 @@
         { t: "Then find out. Pick for yourself. Even if it isn't where I go. Especially then.", notes: 3, tally: { choose: 1 }, flag: 'eqx-choose-haechan', then: [
           { n: "It cost her. She felt exactly what it cost: a small hard shape under the breastbone, the shape of *come with me* swallowed whole and sitting there, undigested. He watched her say it. He watched it cost her. She saw him see the exact place it went." },
           { s: 'haechan', f: 'sad', t: "...Even if it isn't where you go." },
-          { s: 'solar', f: 'neutral', t: "Even then. It's yours." },
+          { s: 'solar', f: 'serious', t: "Even then. It's yours." },
           { s: 'haechan', f: 'neutral', t: "That's the worst thing you've ever said to me and I've been called a golden retriever with a record deal." },
           { n: "But he didn't look away. He put his hand down on the warm lid of the dryer between them, palm up, open, the way he had in April. Not reaching. Just there. And this time it was shaking, very slightly, and he let her see it shake." },
           { s: 'haechan', f: 'neutral', t: "...Okay. Mine. I'll find out. I'm going to be so bad at it." }
@@ -1237,9 +1237,9 @@
         { t: "Then here's mine. If I ever hear you ask me to stay, I'll know it isn't you. Because you don't.", notes: 3, flag: 'eqx-hc-his-rule', then: [
           { n: "He looked up at her from the floor. She watched it go in. Watched him turn it over, the way he turned a can a quarter turn and back, to see if it held." },
           { s: 'haechan', f: 'neutral', t: "...Because I don't." },
-          { s: 'solar', f: 'neutral', t: "Because you don't. That's the whole you, this year. It's the easiest rule I've ever made." },
+          { s: 'solar', f: 'happy', t: "Because you don't. That's the whole you, this year. It's the easiest rule I've ever made." },
           { s: 'haechan', f: 'sad', t: "You're very confident about me for somebody who's watched me nearly say it on a roof." },
-          { s: 'solar', f: 'neutral', t: "Nearly." },
+          { s: 'solar', f: 'happy', t: "Nearly." },
           { n: "He put his face in his hands, and said *agasshi* through his fingers, like a complaint, and when he took them away his eyes were wet and he was laughing, a little, at nothing, at the floor." }
         ] },
         { t: "Delete it. Both threads. Let them stay read.", notes: 2, flag: 'eqx-hc-reply-deleted', then: [
@@ -1443,7 +1443,7 @@
         { t: "(Take his face in your hands. Kiss him. Then tell him it's yours: you're choosing this.)", route: 'romance', notes: 3, then: [
           { n: "She took his face in her two hands, cold from the Well, and turned it toward her, the way you'd turn a face toward a light, and kissed him on the floor of the laundry room at two in the morning with the dryer thumping behind his head; not the way you kiss someone to answer a question; the way you kiss someone because you've decided." },
           { n: "When she pulled back she didn't go far. Her forehead stayed on his." },
-          { s: 'solar', f: 'neutral', t: "This is mine. I'm choosing it. Not because you want it. Not because anything asked. Because I do." },
+          { s: 'solar', f: 'flustered', t: "This is mine. I'm choosing it. Not because you want it. Not because anything asked. Because I do." },
           { n: "He didn't say anything for a long time. His eyes were shut. His hand had come up off the concrete and was flat on her back between her shoulder blades, not pulling, just there, the way you'd put a hand on a wall to be sure it was a wall." },
           { s: 'haechan', f: 'blushing', t: "...You can't just say things like that on a floor. People need warning. I need a— a count-in." },
           { s: 'solar', f: 'happy', t: "Five, six, seven, eight." },
@@ -1453,13 +1453,13 @@
           { n: "She said it to the frost on the window, the way he said things to doors and towns and rivers, and then turned her head and said it again to him, in the low Korean of the other house, the one for hallways and the bottom of stairs, and then once more in English, so both of him had heard it." },
           { n: "He went completely still. The way he'd gone still in April, the first time, as if a bird had landed on him and he didn't want to be the reason it left." },
           { s: 'haechan', f: 'slight-surprise', t: "...That's not asking." },
-          { s: 'solar', f: 'neutral', t: "No. It's the forecast." },
+          { s: 'solar', f: 'happy', t: "No. It's the forecast." },
           { n: "He put his face in his hands. Then he took them away and put them on her instead, both of them, either side of her face, palms over her ears the way he'd held headphones on her on a roof in April, so the whole world went soft and far, and kissed her like a man putting down something he'd carried for a very long way." }
         ] },
         { t: "You're my person, Hyuck. In every world. But not like that. Not here.", route: 'friend', notes: 3, then: [
           { n: "She said it gently. She said it with her hand on his, on the concrete, so he'd have something to hold while it landed. She watched it land. It went in, she saw the exact place, under the breastbone; and his face did the small sideways thing at the jaw, once; and then something she hadn't expected. It settled." },
           { s: 'haechan', f: 'neutral', t: "...Not like that." },
-          { s: 'solar', f: 'neutral', t: "Not this year. Not with everything. I don't want to be with you because a well's been asking us both to. I want you to be mine in the way that doesn't need a door." },
+          { s: 'solar', f: 'serious', t: "Not this year. Not with everything. I don't want to be with you because a well's been asking us both to. I want you to be mine in the way that doesn't need a door." },
           { s: 'haechan', f: 'sad', t: "That's a really good speech. You should've given me a count-in." },
           { n: "He breathed out. Long. It shook at the end and he let it. Then he turned his hand over under hers and held on, palm to palm, the white line against her skin." },
           { s: 'haechan', f: 'neutral', t: "...Okay. Then I'll be the best person you've got. In every world. I'll be so good at it the boxer's going to file a complaint." },
@@ -1520,7 +1520,7 @@
             { n: "They sat on the floor against the cold machine. His hand found hers. Fuuka counted the minutes and nothing else. At fifty-two it turned its hood toward her and opened its mouth, his voice, hoarse, two in the morning, and before it had got past her name she spoke first." },
             { s: 'solar', f: 'serious', t: "You're not him. He doesn't ask. He's never once asked me. That's how I know you." },
             { n: "She said it to the hood. Then, because the hood waited, because it always waited, she turned her head and said the rest to the real one on the floor beside her, which was the only place she'd meant it to go." },
-            { s: 'solar', f: 'neutral', t: "I said okay to the wrong one. I'm taking it back. It wasn't yours to have. It wasn't even his. It was mine." },
+            { s: 'solar', f: 'serious', t: "I said okay to the wrong one. I'm taking it back. It wasn't yours to have. It wasn't even his. It was mine." },
             { n: "The hood held still for a long moment. Then it sagged. Not dramatically. The way a balloon does in a room the day after a party: one shoulder and then the other, the sleeves sliding off the knees, the whole shape folding down onto the warm metal; and the flour came out of the neck of it, not in a pour this time, in a sigh, a small soft heap, the size of a rice cake, and no more." },
             { n: "The dryer stopped. The room was a room." },
             { s: 'chenle', f: 'happy', t: "...Gone. Okay. Okay, it's gone. It's so quiet. Haechan-ge, it's *so quiet*, you can hear the snow up there." },
@@ -1675,7 +1675,7 @@
       { ifRomance: 'haechan', then: [
         { n: "She sat down on the floor and climbed into his lap, and he stopped talking, and his hands, healed now except for the pink tracks across the palms, went to her waist and stayed there, holding, not pulling. Two floors up, two fathers sat guarding a hallway she wasn't in." },
         { s: 'haechan', f: 'blushing', t: "...We can't. Your dads are on the stairs. Both of them. There's a man on a *chair*." },
-        { s: 'solar', f: 'neutral', t: "Then be quiet." },
+        { s: 'solar', f: 'flustered', t: "Then be quiet." },
         { n: "He reached up behind him without looking and turned the dryer on. It took three tries. It thumped into its turn, loud, steady, the best cover in the building, and he laughed against her mouth, helplessly, and then neither of them was quiet at all, and the dryer covered it, and it went on covering it until the end of the cycle." }
       ], else: [
         { n: "She sat down on the floor beside him and he put his head on her shoulder and they ate a cup of instant noodles between them, one fork, passing it, and at some point he said, very quietly, that his own father had never once asked anybody's intentions about him, and she didn't say anything, and he didn't need her to." }
@@ -1697,7 +1697,7 @@
         ] },
         { t: "Sing one of yours. Just once. Just for me.", notes: 2, then: [
           { s: 'haechan', f: 'neutral', t: "...That's asking." },
-          { s: 'solar', f: 'neutral', t: "I'm allowed to ask you for a song." },
+          { s: 'solar', f: 'happy', t: "I'm allowed to ask you for a song." },
           { n: "He looked at her for a long moment. Then he put the song book down." },
           { s: 'haechan', f: 'neutral', t: "Yeah. You are. That's a different thing. Okay." },
           { n: "It wasn't in the machine. He sang it anyway, with no backing, the karaoke beach going round silently behind him: one verse of something from the other life, in Korean, low, a thing she'd heard him hum on a stair in a house on a hill and never all the way through. He didn't look at her while he sang it. He looked at the beach." }
@@ -1750,7 +1750,7 @@
       ] },
       { n: "He was at the parapet with his hood up and the cans in his pockets. He gave her one without turning round. She held it till it wasn't hot. The system." },
       { s: 'haechan', f: 'neutral', t: "The grey ones. On the rope. You saw." },
-      { s: 'solar', f: 'neutral', t: "Every yes." },
+      { s: 'solar', f: 'sad', t: "Every yes." },
       { s: 'haechan', f: 'neutral', t: "Every yes. I was climbing below you. I was counting them. I couldn't stop counting them. I kept thinking, that one, whose is that one. Like I could tell by the feel." },
       { ifCount: { of: ['eqx-asked-haechan', 'eqx-hc-floor-okay'], min: 1 }, then: [
         { s: 'haechan', f: 'sad', t: "There was one right where my hands were. At my height. Grey all the way through. I put my hand on it and it went soft like bread and I knew. I knew exactly whose it was." },

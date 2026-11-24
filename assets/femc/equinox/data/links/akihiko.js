@@ -85,7 +85,7 @@
         { t: "(Hold your hand out for it.)", notes: 3, then: [
           { n: "She held her hand out. He looked at it for a second like he didn't understand what it was for, and then he did, and something in his shoulders came down an inch, and he lifted the lanyard over his head and put the stopwatch in her palm, still warm from his chest." },
           { s: 'akihiko', f: 'happy', t: "Gate to bollard and back. Don't go easy on me." },
-          { s: 'solar', f: 'neutral', t: "I've never once gone easy on you." },
+          { s: 'solar', f: 'happy', t: "I've never once gone easy on you." },
           { s: 'akihiko', f: 'happy', t: "Ha! That's true. That's actually true." }
         ] },
         { t: "You're still timing everything.", notes: 2, then: [
@@ -101,7 +101,7 @@
       { choose: [
         { t: "What happened to your hand?", notes: 2, then: [
           { s: 'akihiko', f: 'neutral', t: "Nothing. It aches. It's fine." },
-          { s: 'solar', f: 'neutral', t: "Akihiko." },
+          { s: 'solar', f: 'serious', t: "Akihiko." },
           { s: 'akihiko', f: 'serious', t: "...It closed. At the well. On your wrist. And afterward it didn't want to open. I had to think about it. *Open.* Like a first-year who's never made a fist." }
         ] },
         { t: "(Take his right hand. Turn it over.)", notes: 3, then: [
@@ -133,7 +133,7 @@
       { ifAfter: '4/14', then: [
         { n: "And on. A strip a night, every night since, the roll fatter with them than she'd thought, each number one more than the one before, up to last night's, in the same blunt capitals, not one of them skipped." }
       ] },
-      { s: 'solar', f: 'neutral', t: "What is this?" },
+      { s: 'solar', f: 'surprised', t: "What is this?" },
       { s: 'akihiko', f: 'serious', t: "The hour." },
       { s: 'akihiko', f: 'serious', t: "Last year I timed it. For months. From my window, every night. Sixty minutes. Never a second either way. You could set a clock by it. I did." },
       { s: 'akihiko', f: 'neutral', t: "This year it's a second longer every night." },
@@ -164,7 +164,7 @@
           { n: "She didn't move. She stood at the rail with her wrist in his hand and watched the water and waited. It took him a long time. Then she felt him notice, all at once, a jolt through the hand like he'd touched a stove, and he looked down at it with real alarm, as if he'd found it on someone else." },
           { n: "He let go one finger at a time. The way he had in the courtyard. Like he was making himself." },
           { s: 'akihiko', f: 'sad', t: "...Sorry. It does that." },
-          { s: 'solar', f: 'neutral', t: "I know." }
+          { s: 'solar', f: 'sad', t: "I know." }
         ] },
         { t: "(Turn your hand and hold his back.)", notes: 3, then: [
           { n: "She turned her wrist in his grip until it wasn't a grip, until her fingers were through his and his tape was rough against her knuckles, and held on. He went very still. Then he breathed out, long, all the way down, and his hand stopped being a thing that was holding on and turned back into a hand." },
@@ -194,7 +194,7 @@
         { t: "(Hand him back the stopwatch. Keep your fingers on it a second too long.)", notes: 3, then: [
           { n: "She put the stopwatch back in his hand and didn't let go of it right away, so that for a second they were both holding a cheap yellow thing that beeped, in the dark, by a gate." },
           { s: 'akihiko', f: 'blushing', t: "...You keep it. Bring it back on Wednesday. Then I'll know you're coming. Without asking." },
-          { s: 'solar', f: 'neutral', t: "That's cheating." },
+          { s: 'solar', f: 'happy', t: "That's cheating." },
           { s: 'akihiko', f: 'happy', t: "That's strategy. You'd know the difference if you boxed." }
         ] },
         { t: "Ask me properly. Like before.", notes: 2, then: [
@@ -217,7 +217,7 @@
         { t: "(Hold out the yellow stopwatch.)", notes: 3, then: [
           { n: "She held it out on her palm. The cheap yellow konbini one, with its chipped corner and its beep. He looked at it and then at her, and didn't take it straight away; he looked at it the way he'd looked at the strip of tape with the first number on it, as if it were a result." },
           { s: 'akihiko', f: 'blushing', t: "You brought it back." },
-          { s: 'solar', f: 'neutral', t: "You told me to." },
+          { s: 'solar', f: 'happy', t: "You told me to." },
           { s: 'akihiko', f: 'happy', t: "I told you to *if you were coming.* That's different. That's you deciding. I just supplied the stopwatch." }
         ] },
         { t: "Noted. Now time me.", notes: 3, then: [
@@ -231,7 +231,7 @@
       { n: "She ran it. She hadn't run properly since the Well; she found that out at about the eightieth meter, when her lungs filed a formal complaint and her legs started discussing it among themselves. The pier went by under her, gray boards and black gaps and the sea moving underneath, and the bollard at the end came up rusted and squat and huge, and she slapped it with her whole palm and turned and saw him at the gate, small, with the stopwatch up, not looking at it, looking at her." },
       { n: "She came in wrecked. He caught her by the elbow when she pulled up, not hard, just enough, and let go the second she had her feet." },
       { s: 'akihiko', f: 'happy', t: "One-oh-nine. That's good. That's actually good, for somebody who spent the winter at the bottom of a hole." },
-      { s: 'solar', f: 'flustered', t: "I spent the winter in three different countries." },
+      { s: 'solar', f: 'happy', t: "I spent the winter in three different countries." },
       { s: 'akihiko', f: 'neutral', t: "Exactly. None of which had a pier. I'm making allowances." },
       { n: "They walked it after, slowly, out to the end and back, the way he always walked a run off, with his hands laced on top of his head and his elbows out. The light was going gold on the water. At the far end, where the old men used to fish in a row on their upturned buckets, there was one old man, alone, with a blue cool box and a line in the water and a radio on low playing a baseball game." },
       { n: "Last week there'd been five." },
@@ -242,7 +242,7 @@
         ] },
         { t: "Ask him again. Nicely this time.", notes: 2, then: [
           { s: 'akihiko', f: 'neutral', t: "I asked nicely. I always ask nicely." },
-          { s: 'solar', f: 'neutral', t: "You asked like you were about to take his blood pressure." },
+          { s: 'solar', f: 'happy', t: "You asked like you were about to take his blood pressure." },
           { s: 'akihiko', f: 'blushing', t: "...Fine. You ask him." }
         ] }
       ] },
@@ -282,7 +282,7 @@
         ] }
       ] },
       { n: "He'd been working the end of the tape on his right hand with his thumb the whole time. The hand-tape. It was gray at the knuckles and coming up at one edge, and she watched him pick at the edge, and pick at it, and saw the fingers under it twitch, all four, very slightly, toward the palm, and stop." },
-      { s: 'solar', f: 'neutral', t: "Is it still doing it? At night?" },
+      { s: 'solar', f: 'serious', t: "Is it still doing it? At night?" },
       { s: 'akihiko', f: 'neutral', t: "...Every night. I wake up and it's shut. Round nothing. Tight, like there's a wrist in it. Once I had to use the other hand to get it open." },
       { s: 'akihiko', f: 'sad', t: "I dream about the mouth. The well. Your arm coming up out of it, and his hand on your other wrist, and both of us pulling. That's not the bad part. The bad part is in the dream I let go. Every night. I open my hand and you go back down." },
       { s: 'akihiko', f: 'serious', t: "And I wake up with it shut so hard it hurts. So I don't know which of me is the one who's wrong. The one who lets go, or the one who won't." },
@@ -348,7 +348,7 @@
         ] },
         { t: "Time me. In the wet.", notes: 3, then: [
           { s: 'akihiko', f: 'surprised', t: "In this? You'll go over on the boards." },
-          { s: 'solar', f: 'neutral', t: "Then catch me." },
+          { s: 'solar', f: 'happy', t: "Then catch me." },
           { n: "She ran it. She didn't go over. She came in at one-oh-four, five off April, soaked to the skin, and he'd run beside her the last fifty meters without being asked, just off her shoulder, not pacing her, just there, the way he'd been there at the mouth of the Well, and he was laughing when she pulled up, the real laugh, the one from a year ago." },
           { s: 'akihiko', f: 'happy', t: "One-oh-four! That's— that's a real time. That's a time a person could be proud of." }
         ] }
@@ -392,7 +392,7 @@
       { n: "Foreign stamps. A coach's name she half recognized from a poster on the boxing club wall last year. A training program, a place held, a year abroad that should have started in April and hadn't. They'd held it. They'd hold it till next spring. They'd like to know, please, by the end of the summer, whether he was coming." },
       { s: 'akihiko', f: 'neutral', t: "I told them I had a family thing. Which is true. It's the biggest family thing anyone's ever had. There's thirty-odd of us and a dog." },
       { s: 'akihiko', f: 'neutral', t: "They want an answer. By the end of August. Confirm or withdraw." },
-      { s: 'solar', f: 'neutral', t: "And?" },
+      { s: 'solar', f: 'serious', t: "And?" },
       { s: 'akihiko', f: 'serious', t: "And I'm not going." },
       { n: "He said it at once and very simply, as if he'd been saying it to himself every morning on this pier and had got it down to its fewest words. Then he turned on the bench to face her under the towel, with the rain on his eyelashes and his taped hand round her wrist, or open on her palm, either way still touching her." },
       { s: 'akihiko', f: 'serious', t: "I let go once. At the mouth. You went down and I was at the top and I let go, because it was your call, and it was the right thing, and I've dreamed about it every night since." },
@@ -507,7 +507,7 @@
       { n: "He picked up the yellow stopwatch off the bollard, looked at it, and put it back down face down, which she had never once seen him do." },
       { s: 'akihiko', f: 'neutral', t: "Mitsuru's taken me off the board. Rest day. She wrote it on the fridge under the hour, in red. *SANADA. REST.* She underlined it twice." },
       { s: 'akihiko', f: 'serious', t: "I haven't missed a day since the seventh of April. Not one. I don't know how you rest. I tried this morning. I sat on my bed for six minutes, and then I came here." },
-      { s: 'solar', f: 'neutral', t: "And stretched until your hand got stuck to a railing." },
+      { s: 'solar', f: 'happy', t: "And stretched until your hand got stuck to a railing." },
       { s: 'akihiko', f: 'flustered', t: "...That's what resting looks like when I do it, apparently." },
       { choose: [
         { t: "(Pick up the stopwatch and put it in your own pocket.)", notes: 3, then: [
@@ -563,7 +563,7 @@
         { t: "(Hold his locked hand over your heart until it opens.)", notes: 3, then: [
           { n: "She didn't pull away. She put her own hand over his where it held her and slid the whole locked grip, slowly, down off her arm and round and up, until his closed fingers were pressed to her breastbone through the wet blouse, and held it there." },
           { n: "He could feel it going. She watched him feel it. His face did something she'd never seen it do, a slow giving-way from the eyes down, as if every muscle in it had been holding a weight and someone had told it it could put it down." },
-          { s: 'solar', f: 'neutral', t: "Count that." },
+          { s: 'solar', f: 'flustered', t: "Count that." },
           { s: 'akihiko', f: 'sad', t: "...I can't. It's too fast. I keep losing it." },
           { n: "It took a long time. The sun went down a finger's width behind the island. Then she felt his fingers move against her, one and then the next, uncurling, until his hand lay open and flat on her chest and was only resting there, and he looked at it, and went red to the collarbones, and didn't take it away." }
         ] },
@@ -742,7 +742,7 @@
           { n: "She took the towel off her head and put it round the back of his neck and pulled him down by both ends of it, and kissed him in front of the wall of numbers, and he made a sound into her mouth like the air going out of him." },
           { n: "It wasn't like the pier, or the gate, or the sea. It was slower. It was a closed door and a storm and nobody on this floor but Junpei and a ball game. He walked her back without meaning to until the backs of her knees found the edge of his bed and she sat down on it, hard, and he came down with her, one knee on the blanket, his hands on either side of her, and stopped there, braced, breathing, looking at her as if he were reading a number he didn't trust." },
           { s: 'akihiko', f: 'serious', t: "...My hand. If it closes— on you, on anything. I can't promise it won't." },
-          { s: 'solar', f: 'neutral', t: "Then let it." },
+          { s: 'solar', f: 'flustered', t: "Then let it." },
           { n: "He let it. She felt it come round her wrist on the blanket and close, and stay, and she turned her hand inside it until her fingers were laced with his and his grip was something she was holding too, and he put his face in her neck and laughed, once, unsteadily, against her wet skin, and she pulled the towel over both their heads like a tent, the way they'd sat on the pier in June, and under it the world was very small and very warm and smelled of rain and him." },
           { n: "Thunder went over. Down the hall, Junpei's ball game went into extra innings. Neither of them heard who won." },
           { n: "Later, a long time later, when the rain had thinned to a hiss and the light in the room had gone the color of weak tea, she lay with her head on his chest and her blouse still damp at the collar and listened to his heart come down, slowly, from the pier to a walk." },
@@ -844,7 +844,7 @@
       { choose: [
         { t: "If you ever go through it, I'll come and get you.", notes: 3, flag: 'eqx-aki-door-come', then: [
           { s: 'akihiko', f: 'surprised', t: "...You'd come in after me." },
-          { s: 'solar', f: 'neutral', t: "You came down after me. At the mouth. Both of you." },
+          { s: 'solar', f: 'serious', t: "You came down after me. At the mouth. Both of you." },
           { s: 'akihiko', f: 'neutral', t: "That's different. That was— okay. It's not different. It's exactly the same and I hate it." },
           { n: "He laughed, once, and it came out wrong, and he looked away at the water, and his hand inside his jacket stayed where it was, flat against his chest, over the tape, over his heart." }
         ] },
@@ -862,7 +862,7 @@
         { t: "(Take his hand out of his jacket. Hold it open, in both of yours.)", notes: 3, flag: 'eqx-aki-door-hand', then: [
           { n: "She reached inside his jacket and took his hand by the wrist and brought it out, into the cold air, and opened it in both of hers, palm up, and held it like that, open, between her two, the way you'd hold a bowl of water you didn't want to spill." },
           { s: 'akihiko', f: 'sad', t: "...It wants to close. I can feel it wanting." },
-          { s: 'solar', f: 'neutral', t: "I know." },
+          { s: 'solar', f: 'sad', t: "I know." },
           { n: "It didn't. She held it open, and he let her, and they sat on the bench and watched the rain on the bay until the light went, and his hand stayed open in hers the whole time, trembling a little at the fingertips, like a runner's legs at the end of a race." }
         ] }
       ] },
@@ -929,7 +929,7 @@
           ] },
           { t: "Then run at me. I'll stand at the far end.", notes: 3, then: [
             { s: 'akihiko', f: 'surprised', t: "...At you." },
-            { s: 'solar', f: 'neutral', t: "You said you couldn't think what. I'm giving you a what." },
+            { s: 'solar', f: 'flustered', t: "You said you couldn't think what. I'm giving you a what." },
             { n: "He looked at her for a long time with the wind pulling at his hair. Something in his face moved, not much, the way ice moves on a pond in March before anybody's willing to walk on it." },
             { s: 'akihiko', f: 'neutral', t: "That's a terrible idea. Don't go anywhere yet. I'm thinking about it." }
           ] }
@@ -971,13 +971,13 @@
           { n: "She walked out. The boards were slick and gray and the wind pushed at her back the whole way, as if it wanted her there sooner. The new saucer sat on the iron with a fine pale ring round the bottom of it, where something had sifted out from under the rim and caught in the rust. It smelled of nothing. Then, when she bent closer, of something sweet and starchy, like rice steamed too long in a covered pan." },
           { n: "When she came back he hadn't moved from the gate. He'd watched her the whole way out and the whole way back with the stopwatch running in his hand, and he stopped it when she reached him, and didn't look at the number." },
           { s: 'akihiko', f: 'neutral', t: "Well?" },
-          { s: 'solar', f: 'neutral', t: "Flour." },
+          { s: 'solar', f: 'sad', t: "Flour." },
           { s: 'akihiko', f: 'serious', t: "...Yeah. I knew. I wanted somebody else to say it." }
         ] },
         { t: "Then run the whole pier. Past both of them.", notes: 3, then: [
           { ifFlag: 'dead.shinjiro', then: [
             { s: 'akihiko', f: 'sad', t: "...I haven't run since the steps." },
-            { s: 'solar', f: 'neutral', t: "I know." }
+            { s: 'solar', f: 'sad', t: "I know." }
           ], else: [
             { s: 'akihiko', f: 'happy', t: "Ha! He said that. In fewer words. He said *go on, then*, and then he timed me wrong on purpose." }
           ] }
@@ -1074,7 +1074,7 @@
       close([
         { n: "He was looking at her. She felt it before she saw it, the way she felt the sun on one side of her face, and turned, and he didn't look away, and his wrapped hand was on the canvas between them, open, and she put hers on top of it." },
         { s: 'akihiko', f: 'flustered', t: "...We're in a gym." },
-        { s: 'solar', f: 'happy', t: "You've got a key." },
+        { s: 'solar', f: 'flustered', t: "You've got a key." },
         { n: "He made a sound that might have been a laugh and kissed her, and it tasted of the blue drink and the cold they'd come in out of, and then it didn't taste of anything at all, and somewhere in it she ended up with her back against the ring post and the slack rope at her shoulders and his wrapped hands either side of her head on the turnbuckle, not touching her, holding the ropes, as if he'd decided that if his hands were going to hold on to something tonight they'd hold on to the ring. She pulled one of them down to her waist herself. It stayed. It shook a little." },
         { n: "He kissed her neck under her ear, where her pulse was, and stopped there, and she felt him not count it, felt him choose not to, his breath going out against her skin very slowly; and she put her wrapped fingers into his hair and the train went over again and the whole gym trembled on its foundations, every bag, every rope, and neither of them noticed when." }
       ], [
@@ -1203,9 +1203,9 @@
         ] },
         { t: "You do it too. You just don't notice.", notes: 3, then: [
           { s: 'akihiko', f: 'surprised', t: "...I don't." },
-          { s: 'solar', f: 'neutral', t: "At the mouth. On the pier in April. In the sea. You let go every time. One finger at a time, but you did it." },
+          { s: 'solar', f: 'serious', t: "At the mouth. On the pier in April. In the sea. You let go every time. One finger at a time, but you did it." },
           { s: 'akihiko', f: 'neutral', t: "That's prying. That's not the same as an inch." },
-          { s: 'solar', f: 'neutral', t: "It's how you get to an inch." },
+          { s: 'solar', f: 'serious', t: "It's how you get to an inch." },
           { n: "He didn't answer that. He looked at his own hands for a long time, the bare one and the taped one, as if somebody had told him they were worth something and he was trying to work out how much." }
         ] }
       ] },
@@ -1251,7 +1251,7 @@
         ] },
         { t: "I've been falling since the shuttle run. Whatever happens in March is mine. Tonight, this is mine too.", route: 'romance', notes: 3, then: [
           { s: 'akihiko', f: 'surprised', t: "...The shuttle run." },
-          { s: 'solar', f: 'neutral', t: "Before the ruler. You don't get to have fallen first." },
+          { s: 'solar', f: 'happy', t: "Before the ruler. You don't get to have fallen first." },
           { n: "He stared at her. Then he laughed, out loud, into the wind, helplessly, and the inch closed by itself, from both sides at once, and neither of them could have said afterward whose hand had moved." },
           { s: 'akihiko', f: 'happy', t: "That's— you can't just— I've been *winning* that one for a year." },
           { n: "She kissed him in the middle of the complaint. He didn't finish it." }
@@ -1430,7 +1430,7 @@
       { n: "Nine saucers. The last one four bollards from the gate. She'd stopped counting them twice. Once was enough now. You could see them from the road." },
       { n: "He was stretching at the gate when she came down, with the stopwatch round his neck on its cord and a new roll of tape round his split knuckles, white, clean, and when he saw her he straightened and did something she'd never seen him do. He held the stopwatch out. Not to read. To take." },
       { s: 'akihiko', f: 'neutral', t: "You set it today. The pace. I'll run behind you." },
-      { s: 'solar', f: 'surprised', t: "I'm not fast enough for you." },
+      { s: 'solar', f: 'flustered', t: "I'm not fast enough for you." },
       { s: 'akihiko', f: 'neutral', t: "I know. That's the point. I've been running in front of everyone my whole life. I want to know what it's like to go at somebody else's speed and not mind." },
       { n: "So she ran. Not fast. Her pace, her breath, her feet on the ringing boards, and behind her, close, just off her shoulder, the sound of him not passing her. She could feel how much he wanted to. It came off him like heat. Every stride he could have taken two and didn't, and every stride he didn't, she felt him decide again." },
       { n: "At the last bollard she didn't slap it and turn. She went right. Off the end of the walkway, down the concrete steps to the sand, onto the winter beach where nobody went, gray sand and gray water and a line of black weed along the tide." },

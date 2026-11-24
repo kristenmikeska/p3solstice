@@ -78,7 +78,7 @@
       { n: "They watched the sun go a little further down. Below them the town was doing its evening things: a bus, the monorail crossing the bay in its slow silver line, a woman on a balcony taking in her washing, the shrine bell somewhere up the hill. Aigis watched all of it. Not the way people watch a view. The way you'd watch a room you'd been asked to guard." },
       { s: 'aigis', f: 'neutral', t: "I conduct a census. Every night. Mitsuru-san did not order it. I ordered it." },
       { s: 'aigis', f: 'neutral', t: "At twenty-three fifty-nine I count heartbeats in this building. When the hour ends I count them again. I compare the figures." },
-      { s: 'solar', f: 'neutral', t: "How many?" },
+      { s: 'solar', f: 'serious', t: "How many?" },
       { ifBefore: '4/29', then: [
         { s: 'aigis', f: 'neutral', t: "Eleven, in this building. Twelve, including Koromaru-san, who is at the front door. Hanni-san is in the hallway outside Hyein-san's room and not in her own bed, which I have stopped entering as an error. Six at the guesthouse, at the edge of my range: five of ours, and the night manager, who sleeps sitting up. One at the hospital, beyond it, who sends a text message at midnight and so is counted by another method." },
         { s: 'aigis', f: 'neutral', t: "The figures have matched every night. I would like you to know that. It is the most important thing I have to report." }
@@ -129,7 +129,7 @@
       { s: 'aigis', f: 'serious', t: "There is one more figure. I have not entered it in the census, because I do not know which census it belongs to." },
       { s: 'aigis', f: 'serious', t: "On the night of the twelfth, at midnight, I was in the front hall with Koromaru-san. The knock came from the river side first. I could not reach it. Then it came from the bottom of this street." },
       { s: 'aigis', f: 'serious', t: "Every person on this street was in a coffin. I counted them. Then, at the bottom of the street, at the door of the third house, for eleven seconds, there was a heartbeat that was not in a coffin." },
-      { s: 'solar', f: 'neutral', t: "Someone else awake." },
+      { s: 'solar', f: 'serious', t: "Someone else awake." },
       { s: 'aigis', f: 'serious', t: "Something. Large. Warm-blooded. Standing still at a door, knocking, twice, politely." },
       { s: 'aigis', f: 'serious', t: "Resting heart rate, forty." },
       // CG: eqx-aigis-reading — Aigis on the dorm roof at dusk seen from behind, the lit hillside street below her running down toward the river, her eyes reflected faintly in the glass of a window, one small readout of numbers ghosted in the air beside her head.
@@ -186,7 +186,7 @@
         { s: 'aigis', f: 'neutral', t: "The twelfth, midnight. The third house. Forty. You know this one." },
         { s: 'aigis', f: 'neutral', t: "The courtyard well at school. Every evening I pass it, it is three point one degrees warmer than the air around it. At the gap in the boards. Always three point one. Stone does not do that. Stone takes the temperature of the evening." },
         { s: 'aigis', f: 'serious', t: "The nineteenth, twenty-three fifty-nine. My census of this building was eleven, and Koromaru-san. Then, for zero point four seconds, it was twelve, and Koromaru-san. The twelfth was on the front step. On the other side of the door from him." },
-        { s: 'solar', f: 'neutral', t: "Inside?" },
+        { s: 'solar', f: 'serious', t: "Inside?" },
         { s: 'aigis', f: 'serious', t: "Outside. Directly outside. Where you would stand if you were about to knock." },
         { s: 'aigis', f: 'neutral', t: "It did not knock. Koromaru-san lifted his head. Then it was eleven again. I have not told anyone but you. It is your file." }
       ], else: [
@@ -386,7 +386,7 @@
           { s: 'aigis', f: 'neutral', t: "...Mine." },
           { s: 'aigis', f: 'neutral', t: "That is much less restful. I want to be very clear that it is much less restful. Nobody has ever given me a thing that was mine before. Not a purpose. Not a place to stand." },
           { s: 'aigis', f: 'neutral', t: "I will have to choose it. Every time. I do not know how often a person has to choose where to stand. I would like a figure." },
-          { s: 'solar', f: 'neutral', t: "As often as you want." },
+          { s: 'solar', f: 'happy', t: "As often as you want." },
           { n: "Aigis thought about that. Then she took one step, deliberately, the way you'd step onto ice to test it, and stood at Solar's left shoulder, and looked at her sideways." },
           { s: 'aigis', f: 'happy', t: "Here. I choose here. Tonight. I will choose again tomorrow. It is very inefficient. I find I do not mind." }
         ] }
@@ -770,7 +770,7 @@
         ] },
         { t: "That's yours to choose. You'll choose right.", notes: 3, flag: 'eqx-aigis-own-door', then: [
           { s: 'aigis', f: 'neutral', t: "You do not know that." },
-          { s: 'solar', f: 'neutral', t: "No." },
+          { s: 'solar', f: 'serious', t: "No." },
           { s: 'aigis', f: 'neutral', t: "...Nobody has ever said that to me without knowing it. Everything anyone has ever told me about myself, they knew first. They had the files." },
           { s: 'aigis', f: 'happy', t: "I will try to deserve it. I believe that is what people do with a thing like that. I will look into it." }
         ] },
@@ -1058,7 +1058,7 @@
       { n: "She looked at it. Then, at the bottom, under *Koromaru, 90*, she wrote one more line. Without asking. Without deciding to." },
       { n: "*Aigis.*" },
       { s: 'aigis', f: 'surprised', t: "...I have no number." },
-      { s: 'solar', f: 'neutral', t: "You're on the list." },
+      { s: 'solar', f: 'happy', t: "You're on the list." },
       // CG: eqx-aigis-count — two girls sitting close on the top step of a dormitory staircase in deep red light, one writing in a small soft-covered notebook with a short yellow pencil, the other, blonde and straight-backed with a white ribbon in her hair, looking down at the page.
       { cg: 'eqx-aigis-count' },
       { n: "Aigis looked at the name for a long time. In the red her face did nothing at all, and her eyes refocused on it, once, the small soft click, and refocused again, as if it were very small print." },
@@ -1070,7 +1070,7 @@
         { t: "(Write: here.)", notes: 3, flag: 'eqx-aigis-counted', then: [
           { n: "Beside the name, where the number would go, she wrote *here*." },
           { s: 'aigis', f: 'neutral', t: "That is not a reading." },
-          { s: 'solar', f: 'neutral', t: "It's mine." },
+          { s: 'solar', f: 'happy', t: "It's mine." },
           { s: 'aigis', f: 'happy', t: "...Then it is in two places." }
         ] }
       ] },
@@ -1097,7 +1097,7 @@
         ] },
         { t: "You're doing it correctly.", notes: 2, then: [
           { s: 'aigis', f: 'neutral', t: "How do you know?" },
-          { s: 'solar', f: 'neutral', t: "Because it isn't helping." },
+          { s: 'solar', f: 'serious', t: "Because it isn't helping." },
           { s: 'aigis', f: 'sad', t: "...Then I am doing it very well." }
         ] },
         { t: "(Stand next to her. Don't say anything. Four hours is a long time to stand alone.)", notes: 3, then: [
@@ -1119,7 +1119,7 @@
         ] },
         { t: "Then don't lose it. Put something next to it.", notes: 3, flag: 'eqx-aigis-number-beside', then: [
           { s: 'aigis', f: 'surprised', t: "...Next to it?" },
-          { s: 'solar', f: 'neutral', t: "You file things next to each other. So file something next to it. Something from today. Something good, so whenever you go to that number, there's that, right beside it, and you get both." },
+          { s: 'solar', f: 'happy', t: "You file things next to each other. So file something next to it. Something from today. Something good, so whenever you go to that number, there's that, right beside it, and you get both." },
           { n: "Aigis went still. The click in her eyes, refocusing, once, twice, as if on very small print a long way off." },
           { s: 'aigis', f: 'neutral', t: "...A cross-reference. You are telling me to cross-reference it." },
           { s: 'aigis', f: 'neutral', t: "I have chosen one. I chose it while you were speaking. It is the prints. The prints from the door to here, in the snow. I have filed them beside it." },
@@ -1220,7 +1220,7 @@
           { n: "She took her shoes off and put them beside Aigis's on the dry sand, side by side, two pairs, and rolled her tights down and put them in the shoes, and walked into the sea." },
           { n: "It was so cold it wasn't cold. It was a noise. It went up through the soles of her feet and into her teeth and she made a sound she'd never made, and Aigis turned round in the water at once with her hands out, and Solar said *keep going, keep going*, and stopped where the water was at her knees, with her skirt held up in both fists, shaking so hard her teeth knocked." },
           { s: 'aigis', f: 'surprised', t: "...Your heart rate is a hundred and forty." },
-          { s: 'solar', f: 'neutral', t: "G-go. I'll be here. This is the edge. This is where it starts." },
+          { s: 'solar', f: 'flustered', t: "G-go. I'll be here. This is the edge. This is where it starts." },
           { n: "Aigis looked at her standing in the sea, and her face did the slightly-too-wide thing it had done in the photo booth, the smile she'd learned by watching, late and too big; and then it settled, and was only hers." }
         ] }
       ] },
@@ -1263,7 +1263,7 @@
       ] },
       { cg: null },
       { s: 'aigis', f: 'neutral', t: "How long?" },
-      { s: 'solar', f: 'neutral', t: "...You didn't count?" },
+      { s: 'solar', f: 'surprised', t: "...You didn't count?" },
       { s: 'aigis', f: 'happy', t: "No. For the first time. I left it to you. I wanted to be the one who did not know." },
       { s: 'solar', f: 'neutral', t: "Forty-one minutes." },
       { s: 'aigis', f: 'neutral', t: "Forty-one." },

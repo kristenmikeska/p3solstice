@@ -196,7 +196,7 @@
         ] },
         { t: "If one of you hears something the other doesn't, say it. Out loud. Every time.", notes: 3, then: [
           { s: 'fuuka', f: 'neutral', t: "...Every time?" },
-          { s: 'solar', f: 'neutral', t: "That's what two of you is for." },
+          { s: 'solar', f: 'serious', t: "That's what two of you is for." },
           { n: "Chenle picked up the pen and wrote it at the top of the map, in the margin, in his square capitals: *IF ONE HEARS, SAY.* And under it, after a second, Fuuka took the pen from him and wrote *(sorry if it's nothing)*, and he took the pen back and crossed that out, very neatly, one straight line, and she let him." }
         ] },
         { t: "(Look at the river street on the map.)", notes: 3, then: [
@@ -269,7 +269,7 @@
         ] },
         { t: "Chenle. You're not just early.", notes: 3, then: [
           { s: 'chenle', f: 'neutral', t: "I'm a little bit just early." },
-          { s: 'solar', f: 'neutral', t: "You heard the pier. You heard the thing by the water in July. She didn't." },
+          { s: 'solar', f: 'serious', t: "You heard the pier. You heard the thing by the water in July. She didn't." },
           { n: "He didn't say anything for a while. He put the pencil down, lined up with the edge of the desk, the way he had in July." },
           { s: 'chenle', f: 'serious', t: "...Yeah. I know. That's the part I don't like. In a game if you hear something nobody else heard, you're either cracked or you're wrong. And I'm not cracked." }
         ] },
@@ -455,7 +455,7 @@
         { t: "The chair's his, Fuuka. Whether he sits in it in March is his. And whether you're alone up here is yours. I'm not going to say it for either of you.", notes: 2, tally: { choose: 1, 'asks.fuuka-chenle': 'choose' }, then: [
           { n: "Fuuka took her hands out of her lap. She looked at Solar with her face open and stricken, the way you look at someone who has handed you back a present, and for one long second Solar watched it hurt her, and didn't take it back." },
           { s: 'fuuka', f: 'sad', t: "...That's. That's not what I asked." },
-          { s: 'solar', f: 'neutral', t: "I know." },
+          { s: 'solar', f: 'sad', t: "I know." },
           { n: "Chenle was very still. Then he pulled the pencil toward him, slowly, and in the top margin, beside the rubbed-out words, he wrote, in capitals, *MINE*, and next to it, after a second, he drew a small arrow, pointing at the good chair, and wrote under it *(HERS)*." },
           { s: 'chenle', f: 'neutral', t: "...That's fair. That's an annoying amount of fair. I'd have to pick. Every night. Like a ready check." },
           { s: 'fuuka', f: 'neutral', t: "And I'd have to... not be the one who asks." },
@@ -598,7 +598,7 @@
       { choose: [
         { t: "Don't listen at that house again. Either of you. Not for a second.", notes: 3, flag: 'eqx-fc-house-off', then: [
           { s: 'chenle', f: 'neutral', t: "*...It's the only blank thing on the map, Sol.*" },
-          { s: 'solar', f: 'neutral', t: "Leave it blank." },
+          { s: 'solar', f: 'serious', t: "Leave it blank." },
           { n: "He looked at the square for a long time. Then he nodded, the short captain's-call nod, and took the pencil, and didn't write anything on the house. He drew a line round it instead, all the way round, a box round the box, and at the corner of it in small square capitals: *NO.* Fuuka took the pencil from him and added, smaller, underneath, *(not even a little)*, and gave it back." }
         ] },
         { t: "Then you only ever listen at it together. Never one of you alone.", notes: 3, flag: 'eqx-fc-house-two', then: [
@@ -821,7 +821,7 @@
           { n: "The copies never stopped. That was it. They never once paused, never caught a breath in the middle of a word, never trailed off. They were perfect. They were what a kind girl and a careful boy should sound like." },
           { s: 'fuuka', f: 'sad', t: "*...Solar, I'm sorry, I don't know which is which either, I'm sorry, I can hear myself on the desk and I don't know if it's me—*" },
           { n: "*Sorry.* In her right ear. And on the desk, in the left, the other Fuuka went on asking, smooth as poured cream, and had never said sorry in its life." },
-          { s: 'solar', f: 'neutral', t: "Right ear's ours. The one that apologises." },
+          { s: 'solar', f: 'happy', t: "Right ear's ours. The one that apologises." },
           { s: 'chenle', f: 'neutral', t: "*...Ha. Ha. That's— okay. That's actually the best tell I've ever heard. Noona's a tell.*" }
         ] },
         { t: "Fuuka. Chenle. Say something only you would say.", notes: 3, flag: 'eqx-fc-only-you', then: [
@@ -934,7 +934,7 @@
         { t: "Do it, Fuuka. Say yes when she asks again.", notes: 2, flag: 'eqx-fc-speech-do', then: [
           { n: "Fuuka looked at her. It was the look she'd had in October with the blind-walk mask in her hand: a person being pushed off a high board by someone she trusted, who had decided to trust them anyway." },
           { s: 'fuuka', f: 'neutral', t: "...You think so. You think I should." },
-          { s: 'solar', f: 'neutral', t: "I think everybody in that gym will want to hear the one who heard them. All year." },
+          { s: 'solar', f: 'happy', t: "I think everybody in that gym will want to hear the one who heard them. All year." },
           { s: 'fuuka', f: 'sad', t: "Not everybody in that gym will be there to hear it. That's what I'm scared of. I'm scared I'll stand up in March and count the room and get the wrong number." }
         ] },
         { t: "It's yours. Say no every time if you want to. I'll still be in the row.", notes: 3, flag: 'eqx-fc-speech-hers', then: [
@@ -1063,7 +1063,7 @@
         { t: "Put the battery back, Fuuka. Let it be the twenty-fourth.", notes: 2, flag: 'eqx-fc-clock', then: [
           { n: "Fuuka put her hand in her cardigan pocket and held the battery there for a long time without taking it out. Then she took it out and looked at it. A plain double A, warm from her." },
           { s: 'fuuka', f: 'sad', t: "If I put it back it's just the time. It's just a Monday. It's just a quarter to eight on a Monday and they're still down there." },
-          { s: 'solar', f: 'neutral', t: "They're down there either way." },
+          { s: 'solar', f: 'sad', t: "They're down there either way." },
           { n: "She stood on the cheap chair to reach. Chenle held it still for her by the back without being asked. She put the battery in, and the second hand jerked, and caught, and went on, and she stood on the chair with her hands at her sides watching it go round once, all the way, and then got down, and sat, and put her face in her hands." },
           { s: 'chenle', f: 'neutral', t: "...It's fast. It's two hours fast. It thinks it's still six forty-one plus four days. You'll have to set it." },
           { s: 'fuuka', f: 'sad', t: "Leave it. Leave it two hours fast. I don't mind being early for things now." }
@@ -1188,7 +1188,7 @@
       { choose: [
         { t: "Leave them in. Read them like they're in the room. Some of us will hear it that way.", notes: 3, then: [
           { s: 'fuuka', f: 'sad', t: "...And if I can't get through them? If I get to one and stop and the whole gym's waiting?" },
-          { s: 'solar', f: 'neutral', t: "Then you stop. And the whole gym waits. And that's the speech." },
+          { s: 'solar', f: 'serious', t: "Then you stop. And the whole gym waits. And that's the speech." },
           { n: "Fuuka looked at the draft for a long time. Then she took the pencil and, at the very top, above *I was asked to talk about the year*, she wrote one word, small, in brackets, the way she wrote her notes on the map. *(stop if you need to)*." }
         ] },
         { t: "You don't have to read the list. You could say why you made it.", notes: 3, then: [
@@ -1226,7 +1226,7 @@
         ] },
         { t: "It's yours, Chenle. Going or staying. Hers is hers. Nobody else gets to pick it.", notes: 3, tally: { choose: 1 }, flag: 'eqx-choose-fuuka-chenle', then: [
           { s: 'chenle', f: 'sad', t: "...Sol. That's the most annoying answer. That's the support answer. That's *I'll back whatever you call*." },
-          { s: 'solar', f: 'neutral', t: "It is. I'll back it." },
+          { s: 'solar', f: 'serious', t: "It is. I'll back it." },
           { n: "He looked at the snow coming down past the lamp for a long time." },
           { s: 'chenle', f: 'neutral', t: "...Okay. Then I'm going to do a ready check. Not now. On the last night. On my own. And whatever I say then, that's it. That's the call." },
           { s: 'chenle', f: 'neutral', t: "And you don't get to look at me while I do it. Or I'll do your face instead of mine." }
@@ -1235,7 +1235,7 @@
           { s: 'chenle', f: 'neutral', t: "...Okay. Okay. You said it. Out loud. That's on record." },
           { n: "He laughed, a little, into the can. And then he didn't, and stood there with his shoulders up round his ears in the snow." },
           { s: 'chenle', f: 'sad', t: "I asked you to say that and you said it and I still feel like somebody told me to get out of a room. How does that work. How does it work that it's what I asked for and it still feels like that." },
-          { s: 'solar', f: 'neutral', t: "I don't know. It does that to me every time." }
+          { s: 'solar', f: 'sad', t: "I don't know. It does that to me every time." }
         ] }
       ] },
       { place: 'Iwatodai Dorm · Command Room', time: 'The Red Hour', bg: 'iwatodaidorm-commandroom', music: 'eerie', soft: true },
@@ -1270,7 +1270,7 @@
           { t: "(Pick up her headset. Turn the cup face up. Hold it out to her.)", notes: 3, then: [
             { n: "Fuuka looked at it in Solar's hands for a long time." },
             { s: 'fuuka', f: 'sad', t: "...If I put it on, I'll listen for him. I won't be able to help it. I'll do the count and I'll get to him and wait." },
-            { s: 'solar', f: 'neutral', t: "Then wait. And say his name anyway. Out loud. That's the count now. You made it that way." },
+            { s: 'solar', f: 'serious', t: "Then wait. And say his name anyway. Out loud. That's the count now. You made it that way." },
             { n: "She took it. She didn't put it on. She held it in her lap, both hands round the band, the way you'd hold someone's face." }
           ] },
           { t: "You heard him all the way down, Fuuka. You didn't close the line. He wasn't alone on it.", notes: 3, then: [

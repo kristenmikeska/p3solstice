@@ -82,7 +82,7 @@
         ] }
       ] },
       { s: 'mitsuru', f: 'neutral', t: "Did you notice that there's no clock in that house?" },
-      { s: 'solar', f: 'neutral', t: "...No." },
+      { s: 'solar', f: 'surprised', t: "...No." },
       { s: 'mitsuru', f: 'serious', t: "I was there forty minutes on Friday. I checked my watch at the gate on the way in and on the way out. It said I'd been there two hours." },
       { s: 'mitsuru', f: 'neutral', t: "I've had the watch serviced. There's nothing wrong with the watch." },
       { n: "The heater ticked. A train came in below them and let out its people, and they streamed past the railing in their coats, and a child on a woman's hip looked over her shoulder at Mitsuru's table with great seriousness all the way to the stairs." },
@@ -379,7 +379,7 @@
         { t: "It's your dorm and your pen. I'm not going to write it for you. Whatever's in that box, I'll still come home tonight.", notes: 2, tally: { choose: 1, 'asks.mitsuru': 'choose' }, then: [
           { n: "Mitsuru looked at her. A long, level look across the polished table, the look she'd given the whiteboard with the marker raised. Then the pen went back to the edge of the form, parallel." },
           { s: 'mitsuru', f: 'serious', t: "...That's not what I asked for." },
-          { s: 'solar', f: 'neutral', t: "I know." },
+          { s: 'solar', f: 'sad', t: "I know." },
           { s: 'mitsuru', f: 'neutral', t: "No. You're right. It's not what I asked for. It's a great deal heavier." },
           { n: "She sat for a long time. Then she opened the notebook to a clean page and curled her left arm round the top of it, the way girls did in exams, the way Mitsuru Kirijo had certainly never done in her life, and wrote something Solar couldn't see, and tore the page out along the ribbon, and folded it in three, and put it in the inside pocket of her jacket, and didn't say what it was." },
           { s: 'mitsuru', f: 'neutral', t: "When I've decided whether I meant it, it goes on the form. Not before. If you want to know what it says, you'll have to work for the Group for twenty years and get very senior. I'd recommend against it." }
@@ -458,7 +458,7 @@
       ] } ] },
       { n: "She folded the form back into three and put it away. Then she drank the last of her coffee, which was cold, and set the cup down on its saucer exactly in the ring it had left, and looked at Solar across the table with the expression she used for budgets." },
       { s: 'mitsuru', f: 'neutral', t: "You can't drive." },
-      { s: 'solar', f: 'neutral', t: "...No?" },
+      { s: 'solar', f: 'surprised', t: "...No?" },
       { s: 'mitsuru', f: 'neutral', t: "It wasn't a question. I checked. You've never held a license in any of your— in any country. I'd like to correct that. Tonight. Now, in fact. I've arranged it." },
       { choose: [
         { t: "You've arranged it.", notes: 2, then: [
@@ -508,7 +508,7 @@
       { n: "She went. First gear, second. The lot opened out in front of her under the white lights, and the bike was heavier with two, and slower to answer, and she felt it lean and felt herself lean with it and for one second felt the whole thing start to go and then it didn't, it came up, and behind her there was a sharp intake of breath and two hands landed on her waist." },
       { n: "Not lightly. Not politely. Mitsuru's hands closed on her sides through her shirt and held on, hard, the grip of somebody grabbing a rail in the dark, and stayed there." },
       { s: 'mitsuru', f: 'surprised', t: "*Solar.*" },
-      { s: 'solar', f: 'neutral', t: "I've got it." },
+      { s: 'solar', f: 'serious', t: "I've got it." },
       { s: 'mitsuru', f: 'flustered', t: "You've got it. Yes. You've got it. I'm aware that you've got it. I'm simply— I'm holding on. That's what it's for. That's what this part's for." },
       { n: "She went round again, along the water side of the lot where the floodlights ended and the concrete ran out to a low steel rail and then nothing but the bay, black now, the lights of Iwatodai across it in a long low scatter, and the warm wind came off the water and into her face, and Mitsuru's hands stayed where they were. Then, on the long straight, slowly, Solar felt them change. Not let go. Settle. The fingers loosening, and the weight coming forward, and Mitsuru's helmet coming to rest, very lightly, between Solar's shoulder blades, the way a tired person leans their head on a train window." },
       // CG: eqx-mitsuru-passenger — a red motorcycle on a wide floodlit lot by a dark bay at night, a girl driving with her visor up and her eyes on the road, a red-haired woman riding behind her for once, both hands on the girl's waist, her helmet tipped forward against the girl's back, the lights of a town across the water.
@@ -554,7 +554,7 @@
         { t: "If something happens to you at night, Mitsuru, I'm not getting the bike. I'm getting you.", notes: 3, then: [
           { n: "Mitsuru looked at her for a long time, on the step, under the light, with the key held out between them and the moths going round and round the lamp." },
           { s: 'mitsuru', f: 'sad', t: "...That's not what the key is for." },
-          { s: 'solar', f: 'neutral', t: "I know." },
+          { s: 'solar', f: 'sad', t: "I know." },
           { n: "She put the key in Solar's hand anyway, and closed Solar's fingers over it with her own, and held them closed a second longer than she needed to, and went in without saying goodnight, which she'd never once done." }
         ] }
       ] },
@@ -778,14 +778,14 @@
         { t: "Ishida stayed because he wanted to. He told me. He said he'd retire when you didn't need a man in the hall.", notes: 3, then: [
           { n: "Mitsuru turned her head and looked at her. Her face did something Solar had never seen it do, not at the hospital, not on the bridge with the jacket in her lap; it came apart, very quietly, around the eyes, and then she got hold of it, and it didn't come back together quite the way it had been." },
           { s: 'mitsuru', f: 'sad', t: "...He said that?" },
-          { s: 'solar', f: 'neutral', t: "In August. While you were on the phone." },
+          { s: 'solar', f: 'sad', t: "In August. While you were on the phone." },
           { s: 'mitsuru', f: 'sad', t: "That was a joke. He told jokes so dryly that nobody ever knew. I knew. I always knew." },
           { n: "She put her other hand over her mouth, briefly, and took it away, and sat very straight, and didn't cry, on the terrace, in front of the waiter, because she was Mitsuru Kirijo and it was Tuesday." }
         ] },
         { t: "Then hold on to me. Just me. Tonight. I'm here. I'm choosing to be.", notes: 2, then: [
           { n: "Mitsuru looked at her for a long time. Then she reached over, without a word, and took hold of Solar's wrist. Not her hand. Her wrist, where the watch would be, the bones of it, in a grip like somebody checking a rail is there in the dark." },
           { s: 'mitsuru', f: 'sad', t: "...Choosing to be. You'd have to keep saying that. Every day. I'm not good at believing things I'm only told once." },
-          { s: 'solar', f: 'neutral', t: "Every Tuesday." },
+          { s: 'solar', f: 'happy', t: "Every Tuesday." },
           { n: "She didn't let go of the wrist for a long time. When she did, it was one finger at a time, the way you'd unpick a knot you wanted to be able to tie again." }
         ] }
       ] },
@@ -1039,7 +1039,7 @@
         ] },
         { t: "She noticed you stopped. She asked me why the tall girl's hands are always red.", notes: 3, then: [
           { s: 'mitsuru', f: 'surprised', t: "...She asked?" },
-          { s: 'solar', f: 'neutral', t: "She made you a pair. Knitted. She's on the second thumb." },
+          { s: 'solar', f: 'happy', t: "She made you a pair. Knitted. She's on the second thumb." },
           { n: "Mitsuru looked at the bay for a long time. Her face did what it had done in September when Solar told her about Ishida, and then got hold of itself, and didn't quite get all the way back." },
           { s: 'mitsuru', f: 'sad', t: "I'll wear them. I'll wear them indoors. I'll wear them to the board." }
         ] },
@@ -1143,7 +1143,7 @@
           { n: "The voice stopped reading." },
           { n: "For a long moment nothing on the floor made a sound at all, not the lamps, not the paper, not the voice between the desks. Then Mitsuru laughed. Out loud. Once. A short, cracked, helpless sound in the red dark, the snort from the lot in July, entirely undignified." },
           { s: 'mitsuru', f: 'flustered', t: "That's— you've stamped a legal document with— it's the same stamp. In the Well. In front of— you've done it *again*." },
-          { s: 'solar', f: 'neutral', t: "It's what we had." },
+          { s: 'solar', f: 'serious', t: "It's what we had." },
           { n: "One by one, from the far end, the lamps went out. Not satisfied, this time. The other way. The way lights go off in an office at the end of a day when nothing's been decided and everyone has simply gone home." }
         ] },
         { t: "(Pick up the pen. Hold it out to her. It's her floor.)", notes: 3, flag: 'eqx-mitsuru-floor-hers', tally: { choose: 1 }, then: [
@@ -1246,7 +1246,7 @@
       { choose: [
         { t: "Burn all of it. Page nine too.", notes: 3, flag: 'eqx-mitsuru-plan-burned', then: [
           { s: 'mitsuru', f: 'neutral', t: "...All of it." },
-          { s: 'solar', f: 'neutral', t: "The names aren't on paper. You said them out loud. They're in the room now. They don't need page nine." },
+          { s: 'solar', f: 'serious', t: "The names aren't on paper. You said them out loud. They're in the room now. They don't need page nine." },
           { n: "Mitsuru looked at the page for a long time. Then she struck a match, and the flame went up blue and then yellow in the cold, and she touched it to the bottom corner of page nine first, before any of the others, under Solar's name, and held it while it caught." },
           { n: "She didn't drop it until it reached her gloves. Then she dropped it into the drum, and then the other ten, one at a time, in order, two, three, six, the way she'd read them, and they went up in the drum with the wood under them and the fire stood up out of the rusty mouth of it, sudden and orange and loud, and threw their two shadows back across the lot, very long, all the way to the cars." }
         ] },
@@ -1274,7 +1274,7 @@
         ] },
         { t: "Call me when you've drafted it. I'll bring the matches.", notes: 3, then: [
           { s: 'mitsuru', f: 'neutral', t: "...You might not be here. In spring. I don't know where you'll be. I'm not asking." },
-          { s: 'solar', f: 'neutral', t: "Then call Ishida. He'll bring the drum." },
+          { s: 'solar', f: 'happy', t: "Then call Ishida. He'll bring the drum." },
           { n: "From the farthest car, a long way off, with its windows shut and its light off and a hat over a face that could see nothing at all, there came, very faintly, the sound of a man coughing in a way that was almost certainly a laugh." }
         ] }
       ] },
@@ -1400,7 +1400,7 @@
       { choose: [
         { t: "Then this hour's not on any form. I won't tell anyone where you were.", notes: 3, then: [
           { s: 'mitsuru', f: 'neutral', t: "...Rule three. I have to tell one other person where I'm going after dark." },
-          { s: 'solar', f: 'neutral', t: "You told me. I'm the other person." },
+          { s: 'solar', f: 'happy', t: "You told me. I'm the other person." },
           { s: 'mitsuru', f: 'flustered', t: "...So I did. So I'm in compliance. That's— yes. That's very satisfying, actually. I've written a rule I can keep by sitting on a breakwater." }
         ] },
         { t: "(Don't say anything. Sit on the bike and look at nothing with her.)", notes: 3, then: [

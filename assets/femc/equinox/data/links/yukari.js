@@ -227,7 +227,7 @@
       // CG: eqx-yukari-strip — a photo-booth strip of four frames lying on top of a capsule-toy machine, two girls in school uniforms in each; in the last frame one girl's head on the other's shoulder, eyes shut, and at the edge of the frame the pink curtain behind them open a finger's width onto a dark corridor.
       { cg: 'eqx-yukari-strip' },
       { s: 'yukari', f: 'serious', t: "...I shut that. I pulled it shut. I always pull it shut. I checked it when I sat down." },
-      { s: 'solar', f: 'neutral', t: "I know. I saw you." },
+      { s: 'solar', f: 'serious', t: "I know. I saw you." },
       { n: "They looked at it. Four copies of it. In every one, the same gap, the same width, the same dark line. Yukari's eyes went from the photo to the booth, to the curtain, which hung shut now, flat and pink and ordinary against the wall, and back." },
       { cg: null },
       { choose: [
@@ -248,7 +248,7 @@
       { choose: [
         { t: "Give me one. I'll keep it.", notes: 3, flag: 'eqx-yukari-frame', then: [
           { s: 'yukari', f: 'surprised', t: "Why would you want that one?" },
-          { s: 'solar', f: 'neutral', t: "Because it's the good one. Look at your face." },
+          { s: 'solar', f: 'happy', t: "Because it's the good one. Look at your face." },
           { n: "Yukari looked. At herself with her eyes shut on Solar's shoulder. She went pink, slowly, all the way, and put one square in Solar's hand without a word and threw the other three away, hard, like you'd throw something at a dog." }
         ] },
         { t: "Throw them out.", notes: 2, then: [
@@ -457,7 +457,7 @@
         { t: "Your turn's over. Mine now.", notes: 2, then: [
           { n: "Yukari lifted her head off her knees and stared at her. Then, slowly, she started to laugh, a small worn-out laugh with no air behind it." },
           { s: 'yukari', f: 'neutral', t: "You want to shoot. In this. In front of me. After the netting incident." },
-          { s: 'solar', f: 'neutral', t: "You'll be behind me. You'll be able to see me the whole time." },
+          { s: 'solar', f: 'happy', t: "You'll be behind me. You'll be able to see me the whole time." },
           { s: 'yukari', f: 'surprised', t: "...Oh. Oh, that's sneaky. That's really sneaky. Fine. *Fine.* Get a glove." }
         ] }
       ] },
@@ -584,7 +584,7 @@
       { s: 'yukari', f: 'neutral', t: "Mom. Give me a second. I need— I need to get more water." },
       { n: "She got up. She didn't pick up the bucket. She walked to the end of the terrace, to the tap, and past it, to the low wall at the edge where the hill dropped away and you could see the whole of Iwatodai below through the trees, the station and the roofs and, down to the left, the dark line of the river and the old tiled houses along it, and stood there with both hands on the hot stone of the wall, and Solar went after her." },
       { s: 'yukari', f: 'serious', t: "There's one boarding house by the river." },
-      { s: 'solar', f: 'neutral', t: "I know." },
+      { s: 'solar', f: 'serious', t: "I know." },
       { s: 'yukari', f: 'serious', t: "She had my mom's number in June. In *June*, Solar. She called my mom about the qualifier before I'd even told anybody I'd been picked." },
       { s: 'yukari', f: 'sad', t: "And my mom's so happy. Look at her. She's *happy*. Someone asked her to stay somewhere. That's the nicest thing anyone's done for her in years, and it's—" },
       { n: "She didn't finish it. She stood with her hands on the wall and looked down at the river street, at the persimmon tree you could just see from up here, a dark green smudge over a dark roof, and her knuckles went white on the stone." },
@@ -602,7 +602,7 @@
         ] },
         { t: "That's yours to say, Yukari. I'll be right here while you find it.", notes: 2, then: [
           { s: 'yukari', f: 'sad', t: "...You're doing it again. The thing. Where you don't." },
-          { s: 'solar', f: 'neutral', t: "I'm standing here. I'm not going anywhere till you've said it." },
+          { s: 'solar', f: 'serious', t: "I'm standing here. I'm not going anywhere till you've said it." },
           { n: "Yukari stood at the wall a while longer. Then she went back. Solar stayed by the tap, where Yukari could see her, and watched her crouch down beside her mother at the grave and start to talk, haltingly, the way you'd walk across ice, and didn't hear the words, and didn't need to. She saw her mother's fan stop. She saw Yukari's hand go out, after a long time, and rest on her mother's knee." }
         ] }
       ] },
@@ -692,7 +692,7 @@
       { s: 'yukari', f: 'serious', t: "Because mothers get taken here, Solar. That's a thing that happens in this town now. Mothers walk home over a bridge and they get—" },
       { n: "She stopped. She looked at Solar sideways, very fast, the look you'd give somebody whose hand you'd just stepped on." },
       { s: 'yukari', f: 'sad', t: "...Sorry. Sorry. I keep doing that. I keep saying it like it's mine." },
-      { s: 'solar', f: 'neutral', t: "It's yours too." },
+      { s: 'solar', f: 'sad', t: "It's yours too." },
       { n: "Yukari looked at her for a long time. Then she looked down at the grass, at the long shadow of the nearest target lying across it, and said the thing. Solar could tell it was the thing. Her voice went flat, the score voice, the one she used to say things that would break if she said them any other way." },
       { ifEvent: 'eqx-knock', then: [
         { s: 'yukari', f: 'neutral', t: "The night of the knock. In April. I told you my door knocked twice and I said it was saving it." },
@@ -718,7 +718,7 @@
       { choose: [
         { t: "I'll be there. Not because you asked. Because I want to see you open it. Or not open it. Whichever you pick.", notes: 3, then: [
           { s: 'yukari', f: 'surprised', t: "...Whichever I pick." },
-          { s: 'solar', f: 'neutral', t: "It's your door." },
+          { s: 'solar', f: 'serious', t: "It's your door." },
           { n: "Yukari looked at her for a long time in the gray. Then her mouth did something at the corner, small and crooked and very tired, that the captain would never know was a smile." },
           { s: 'yukari', f: 'neutral', t: "You're so annoying. That's the most annoying thing you've said all year, and you've said a lot." }
         ] },
@@ -729,7 +729,7 @@
         { t: "(Turn her chin. Gently. Toward you, and away from the bench.)", notes: 3, then: [
           { n: "She put two fingers under Yukari's chin and turned her face, slowly, away from the empty bench she'd been counting, away from the gate and the path, until she was looking at Solar and only at Solar, and held it there, and Yukari let her." },
           { s: 'yukari', f: 'sad', t: "...One." },
-          { s: 'solar', f: 'neutral', t: "One." },
+          { s: 'solar', f: 'sad', t: "One." },
           { s: 'yukari', f: 'sad', t: "Okay. One's enough for right now. I can count to one." }
         ] }
       ] },
@@ -779,7 +779,7 @@
         { choose: [
           { t: "If you'd been on the steps, it would have been you in front of my father.", notes: 3, then: [
             { s: 'yukari', f: 'sad', t: "...Don't." },
-            { s: 'solar', f: 'neutral', t: "Mitsuru put you at the top because she couldn't stand it being you." },
+            { s: 'solar', f: 'sad', t: "Mitsuru put you at the top because she couldn't stand it being you." },
             { n: "Yukari looked at her. Then she looked down at the bow on her knees, at her own hands on it, and her jaw worked, and she didn't say anything for a long time." },
             { s: 'yukari', f: 'sad', t: "...I know. I know that. She told me. I yelled at her. I'm going to have to say sorry. I hate saying sorry to her, she says *accepted* like it's a memo." }
           ] },
@@ -966,7 +966,7 @@
       { choose: [
         { t: "I saw. You didn't look round once.", notes: 3, then: [
           { s: 'yukari', f: 'neutral', t: "...Once. On the eighth. You saw that, didn't you." },
-          { s: 'solar', f: 'neutral', t: "I saw it come back." },
+          { s: 'solar', f: 'happy', t: "I saw it come back." },
           { s: 'yukari', f: 'flustered', t: "Okay. Okay. That's— okay. I'm counting that. I'm counting it coming back." }
         ] },
         { t: "The ribbon suits the bow.", notes: 2, then: [
@@ -1049,7 +1049,7 @@
         ] },
         { t: "Ask her to come in the spring. When the cherry trees are out. When this town's quieter.", notes: 3, flag: 'eqx-yukari-mom-spring', then: [
           { s: 'yukari', f: 'neutral', t: "...The spring." },
-          { s: 'solar', f: 'neutral', t: "Something to look forward to. Not something to watch." },
+          { s: 'solar', f: 'happy', t: "Something to look forward to. Not something to watch." },
           { n: "Yukari sat with that. She turned the phone over in her hands, twice, three times." },
           { s: 'yukari', f: 'neutral', t: "We'd go to the range. I'd show her the range. She's never seen me shoot. She left before they called it, at the qualifier." },
           { s: 'yukari', f: 'sad', t: "...She'll be hurt. She'll do the voice. The hurt one, so I say sorry first." },
@@ -1109,7 +1109,7 @@
         { t: "(Look back. Just once.)", notes: 2, flag: 'eqx-yukari-shot-sand', then: [
           { n: "She looked back. Just her eyes, just once, over her shoulder, at Yukari's face. Yukari was looking at the target, not at her; and as Solar's eyes moved, her fingers moved, and the string went, and the arrow went somewhere over the top of the target into the frozen sand bank behind it with a sound like a spade." },
           { s: 'yukari', f: 'neutral', t: "...You looked." },
-          { s: 'solar', f: 'neutral', t: "I wanted to see you." },
+          { s: 'solar', f: 'happy', t: "I wanted to see you." },
           { s: 'yukari', f: 'sad', t: "I know. I know you did. That's the thing. That's exactly the thing. You were right there with my hands on you and you still had to see." },
           { s: 'yukari', f: 'neutral', t: "...It's okay. That's what I'm like too. Now you know how it feels from the front. Again. Back, not eyes." }
         ] }
@@ -1162,7 +1162,7 @@
         { t: "(Turn round with her. Look back down the hill too.)", notes: 3, then: [
           { n: "She turned round and looked back down the hill with her, the whole way, the town and the river and the dark. Side by side under the lamp, two girls with bow cases looking back at where they'd come from. Yukari looked at her, sideways, surprised; and then laughed, short, through her nose." },
           { s: 'yukari', f: 'neutral', t: "...Idiot. Now we're both doing it. Now nobody's looking where we're going." },
-          { s: 'solar', f: 'neutral', t: "We know where we're going. It's the dorm. It's been the dorm all year." },
+          { s: 'solar', f: 'happy', t: "We know where we're going. It's the dorm. It's been the dorm all year." },
           { s: 'yukari', f: 'neutral', t: "...Yeah. Yeah, okay. It's been the dorm all year." }
         ] }
       ] },

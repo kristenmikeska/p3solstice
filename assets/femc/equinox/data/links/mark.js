@@ -254,7 +254,7 @@
       { n: "The grandmother had stopped on her way past, with the boy tugging at her hand. She bowed to Mark, and said something to Solar, slowly and kindly, the way you'd speak to a foreign girl who might need it slow, and patted Mark's damp sleeve twice, and went." },
       { s: 'mark', f: 'neutral', t: "And what'd *she* say? She always says something. I always say *arigatō* and hope." },
       { n: "Solar watched the visor go away through the crowd, toward the river exit, not the beach one." },
-      { s: 'solar', f: 'neutral', t: "She says you're too thin. She says there's a lady by the river who feeds everyone, and you should go. She says there's always enough." },
+      { s: 'solar', f: 'sad', t: "She says you're too thin. She says there's a lady by the river who feeds everyone, and you should go. She says there's always enough." },
       { n: "Mark's smile stayed exactly where it was. That was the thing about his smile; it could stay where it was while everything behind it went somewhere else." },
       { s: 'mark', f: 'neutral', t: "Yeah. Yeah, I know the lady." },
 
@@ -325,7 +325,7 @@
         ] },
         { t: "We tell Mitsuru. Tonight. Both of us.", notes: 3, flag: 'eqx-mark-told', then: [
           { s: 'mark', f: 'flustered', t: "She's going to kill me." },
-          { s: 'solar', f: 'neutral', t: "She's going to be very calm at you for a long time." },
+          { s: 'solar', f: 'happy', t: "She's going to be very calm at you for a long time." },
           { s: 'mark', f: 'sad', t: "...That's so much worse. Okay. Yeah. Both of us. You talk first." },
           { n: "He said it like a man agreeing to the dentist, and his hand went flat on his chest, on the pocket, and pressed, and he didn't notice." }
         ] },
@@ -419,7 +419,7 @@
       { choose: [
         { t: "It's not stupid.", notes: 3, then: [
           { s: 'mark', f: 'neutral', t: "It's a little stupid." },
-          { s: 'solar', f: 'neutral', t: "It's a little stupid." },
+          { s: 'solar', f: 'happy', t: "It's a little stupid." },
           { n: "He laughed, through his nose, short, and it was a real one, and it seemed to surprise him." }
         ] },
         { t: "What did you see, on the bridge?", notes: 2, then: [
@@ -481,7 +481,7 @@
         { t: "Whether you stay is yours, Mark. Not hers. Not mine. Yours.", notes: 2, tally: { choose: 1, 'asks.mark': 'choose' }, then: [
           { n: "He didn't say anything for a long time. She watched it go in and not be what he'd wanted, and watched him turn it over anyway, slowly, like a thing found in a pocket that he didn't remember putting there." },
           { s: 'mark', f: 'neutral', t: "...That's so much harder, Sol. You know that? That's so much harder than if you'd just said it." },
-          { s: 'solar', f: 'neutral', t: "I know." },
+          { s: 'solar', f: 'sad', t: "I know." },
           { s: 'mark', f: 'serious', t: "Mine. Okay. Nobody's ever handed me one of those. I don't know where you put it." },
           { n: "He turned back to the piano. He played the four notes, up and up and over and down, and stopped on the chord, and sat, and then, very carefully, as if the key might bite, he reached for the fifth. He missed it. The one next to it, as always. But he'd reached, and he left his hand there on the wrong key afterward, pressing it, until the note was all the way gone." }
         ] }
@@ -523,7 +523,7 @@
       { n: "His grandmother wasn't with him. A young woman stood back by the pillar instead, in a supermarket uniform under an unbuttoned coat, a name badge still pinned on, looking at her phone with the particular blankness of someone at the end of a ten-hour shift who has one more thing to do before she can sit down." },
       { n: "The boy didn't climb on the bench. He stood beside it and looked at Mark's arm, and then he put his small hand flat on Mark's sleeve, and patted it, twice, the way his grandmother had in August, and looked up with his eyebrows all the way up under the pompom, and said something fast." },
       { s: 'mark', f: 'surprised', t: "What'd he say? That's a new one. I don't have that one." },
-      { s: 'solar', f: 'neutral', t: "He says Kōto-san's coat isn't wet anymore." },
+      { s: 'solar', f: 'sad', t: "He says Kōto-san's coat isn't wet anymore." },
       { n: "Mark looked down at his own sleeve, where the small hand was. He looked at it for slightly too long. Then he rubbed the back of his neck." },
       { s: 'mark', f: 'neutral', t: "Tell him... tell him it's a magic coat. Tell him it dried itself because I've been really good." },
       { n: "She told him. The boy considered this with enormous seriousness, his mouth pulled in at one corner, the way children consider a thing they suspect is a lie and would like to be true. Then he said something else, quieter, not to either of them, to the coat; and at the pillar his mother said his name, sharp, the tired kind of sharp, and he ran." },
@@ -572,7 +572,7 @@
       { n: "He played the long thing again, from the top, slowly, with the flat B leaning in the middle of it like a tired man against a wall. Two women stopped with their shopping and listened to the whole of the first part and went on. A man in a suit put a hundred-yen coin on the lid of the piano, and Mark said *oh, no, it's not, I'm not*, and the man was already gone, and the coin sat there on the black wood shining." },
       { s: 'mark', f: 'neutral', t: "It's been three months. It should have a name by now. You can't keep playing a thing for three months and call it *the long thing*. That's what you'd call a guy you met at a party." },
       { s: 'mark', f: 'neutral', t: "You name it. You're good at names. You gave me Kōto-san." },
-      { s: 'solar', f: 'neutral', t: "The kid gave you Kōto-san." },
+      { s: 'solar', f: 'happy', t: "The kid gave you Kōto-san." },
       { s: 'mark', f: 'neutral', t: "You *translated* it. That's basically authorship. Go on. Name it." },
       { choose: [
         { t: "Wednesday.", notes: 3, flag: 'eqx-mark-piece-wednesday', then: [
@@ -720,12 +720,12 @@
           { t: "(Give it back to him. For good.)", notes: 3, flag: 'eqx-mark-pick-back', then: [
             { n: "She slid it out of the case and held it out on her palm. Tortoiseshell, thin at the tip, the little nick out of one side. It was warm from the phone." },
             { s: 'mark', f: 'neutral', t: "...For good? You don't want the collateral?" },
-            { s: 'solar', f: 'neutral', t: "You came back. You don't need collateral if you come back." },
+            { s: 'solar', f: 'happy', t: "You came back. You don't need collateral if you come back." },
             { n: "He took it off her palm. He held it for a second between his finger and thumb and looked at it, not at her, and something went across his face that she'd only seen on it once before, in the Sigma kitchen, a long time ago, at three in the morning, when somebody had said a kind thing to him and meant it and he hadn't known where to look." }
           ] },
           { t: "(Lend it to him. It comes back to you after.)", notes: 3, flag: 'eqx-mark-pick-lent', then: [
             { n: "She slid it out of the case and held it up between two fingers, out of his reach, like a ticket." },
-            { s: 'solar', f: 'neutral', t: "On loan. It comes back after. That's how picks work. I don't make the rules." },
+            { s: 'solar', f: 'happy', t: "On loan. It comes back after. That's how picks work. I don't make the rules." },
             { s: 'mark', f: 'neutral', t: "...You remembered. That's my line. You stole my line." },
             { n: "He took it, grinning, and rubbed the back of his neck with the hand that had it." }
           ] }
@@ -1054,7 +1054,7 @@
         { t: "(Take the page off the stand. Fold it. Put it in your own pocket.)", notes: 3, flag: 'eqx-mark-page-taken', then: [
           { n: "She took the sheet off the stand. The paper was soft, the way old paper is, and it smelt of steamed rice. She folded it in four with the writing inside and put it in her own coat pocket, and kept her hand on it." },
           { s: 'mark', f: 'surprised', t: "Sol. What are you going to do with it?" },
-          { s: 'solar', f: 'neutral', t: "Nothing. I'm going to keep it where it can't sit on a stand and wait for you." },
+          { s: 'solar', f: 'serious', t: "Nothing. I'm going to keep it where it can't sit on a stand and wait for you." },
           { n: "He looked at her pocket a long moment. Then he went to the piano and shut the lid himself, quickly, not looking at the keys, and it went down with a bang that made Akihiko say *Solar?* sharply from the gate." }
         ] },
         { t: "It's your piece. You decide what happens to it.", notes: 2, flag: 'eqx-mark-page-his', then: [
@@ -1091,7 +1091,7 @@
       { n: "His wrong one." },
       { n: "Mark didn't move. Akihiko, fifty meters on, had stopped too, and turned, and had his fists up without seeming to know it. The note went on longer than a piano can hold a note, and then it didn't." },
       { s: 'mark', f: 'sad', t: "...I closed it. Didn't I? We closed it." },
-      { s: 'solar', f: 'neutral', t: "We closed it." },
+      { s: 'solar', f: 'sad', t: "We closed it." },
       { s: 'mark', f: 'neutral', t: "Okay. Then that's not mine. That's somebody else's piano. Okay." },
       { n: "He said it twice more on the walk up the hill, under his breath, like a thing you say so your feet will believe it. At the dorm door he hugged her, which he never did, quickly, one-armed, coat and all, and went off down the hill toward the guesthouse with his hands in his pockets, and at the corner he turned round and walked backward for three steps, to wave, the way he used to on the quad at home, when she was always the one left standing on the path." }
     ] },
@@ -1176,7 +1176,7 @@
           ] },
           { t: "I'll come find you. Wherever you are on Thursday.", notes: 3, flag: 'eqx-mark-thursday', then: [
             { s: 'mark', f: 'surprised', t: "Wherever I am? I'll be here. Where else would I be?" },
-            { s: 'solar', f: 'neutral', t: "Wherever. You said it in October. If you're not where you said, come find you. I'm saying it back." },
+            { s: 'solar', f: 'serious', t: "Wherever. You said it in October. If you're not where you said, come find you. I'm saying it back." },
             { s: 'mark', f: 'neutral', t: "...Yeah. Yeah, I did say that. Okay. Wherever. Deal." }
           ] },
           { t: "You can just ask, you know. You don't have to make it small.", notes: 2, then: [
@@ -1335,7 +1335,7 @@
       { n: "Mark was at the seagull piano." },
       { n: "He was standing beside it, not sitting, with his hands in his coat pockets, and when he saw her he took one out and waved, a small, nervous wave from the wrist, the wave of someone at an airport who has just seen the person they came to meet and is suddenly not sure what to do with their face." },
       { s: 'mark', f: 'neutral', t: "Hey. Hi. You came. I was going to make you wait till Wednesday. I couldn't wait till Wednesday." },
-      { s: 'solar', f: 'neutral', t: "Then it's Wednesday." },
+      { s: 'solar', f: 'flustered', t: "Then it's Wednesday." },
       { s: 'mark', f: 'neutral', t: "Okay. Okay. Then I'm going to do a thing, and you're going to not make a face, and then I'm going to play you something. In that order. Ready?" },
       { n: "He took the coat off." },
       { n: "He did it the way you'd take off a cast. Slowly, one arm and then the other, his shoulders coming back out of it as if they'd forgotten they were allowed to. Underneath he was wearing a gray sweatshirt with the sleeves pushed up, the kind of thing he'd have worn to the practice rooms at home on a Tuesday, and he looked thinner in it, and younger, and colder, and he stood in the middle of Port Island Station holding the heavy dark coat in both arms like a sleeping child." },

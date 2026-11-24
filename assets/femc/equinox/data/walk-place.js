@@ -20,5 +20,15 @@
           another height scales them by (Solar's height / 38).
      m    1 = the picture faces LEFT, so draw it mirrored (facing right is the rule); "*" and the sheet's flip each other
      fps  frames a second for that sheet's loop (the sheet's wins over "*"; default per kind in walk-sizes.html KIND)
-   Anything left out is the default. Empty = nothing corrected yet (no walk art is cut yet). */
-window.EQX_WALK_PLACE = {};
+   Anything left out is the default.
+   First pass (Claude, Nov 24, art batch 187): the measured s put the men at Solar's height (her hair and bow add to her
+   head-to-heel) and Mitsuru below Yukari, so those seven are raised by eye; Kat's sizes replace all of this. */
+window.EQX_WALK_PLACE = {
+  "akihiko": { "*": { "s": 1.07 } },
+  "haechan": { "*": { "s": 1.07 } },
+  "jihoon": { "*": { "s": 1.1 } },
+  "jungwon": { "*": { "s": 1.05 } },
+  "junpei": { "*": { "s": 1.06 } },
+  "mitsuru": { "*": { "s": 1.13 } },
+  "shinjiro": { "*": { "s": 1.08 } }
+};

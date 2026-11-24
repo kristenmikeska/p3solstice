@@ -151,9 +151,9 @@
       { choose: [
         { t: "Next time, I'll come at two. We'll count it together.", notes: 3, flag: 'eqx-chaewon-count', then: [
           { s: 'chaewon', f: 'surprised', t: "...You'd come at two? In the morning?" },
-          { s: 'solar', f: 'neutral', t: "Two counters. If we both get one, it's not you." },
+          { s: 'solar', f: 'serious', t: "Two counters. If we both get one, it's not you." },
           { s: 'chaewon', f: 'happy', t: "And if we both get one?" },
-          { s: 'solar', f: 'neutral', t: "Then we leave. Fast. Together." },
+          { s: 'solar', f: 'serious', t: "Then we leave. Fast. Together." },
           { n: "Chaewon laughed, a short startled laugh, and then stopped laughing and nodded, seriously, as if Solar had told her the procedure for a fire, which was more or less what she'd done." }
         ] },
         { t: "Maybe the counter's broken.", notes: 2, then: [
@@ -162,7 +162,7 @@
         ] },
         { t: "Don't go back in. Next time, just leave it at one.", notes: 2, then: [
           { s: 'chaewon', f: 'sad', t: "Leave somebody in a room? Even if there's nobody?" },
-          { s: 'solar', f: 'neutral', t: "Especially if there's nobody." },
+          { s: 'solar', f: 'serious', t: "Especially if there's nobody." },
           { n: "Chaewon thought about it for a long time, frowning, and then wrote it in her notebook, on the back page, under a heading that just said RULES, in the square hard hand. Solar couldn't read the rules above it. There were a lot of them." }
         ] }
       ] },
@@ -229,7 +229,7 @@
       { n: "She was counting. Her lips moving, her pencil moving, little gates of five going down the page, her eyes going row by row across the red floor, steady, unhurried, the way you'd count sheep in a field if the sheep had been made out of the dark. Solar counted too. She didn't decide to. Her eyes just went where Chaewon's went, and the number came up in her, row by row, one, two, three, the way her body had known Yunjin's bridge part." },
       { n: "It took a long time. It took so long the red seemed to get thicker. When Chaewon finally put the pencil down, the page was full." },
       { s: 'chaewon', f: 'neutral', t: "...Two hundred and five." },
-      { s: 'solar', f: 'neutral', t: "Two hundred and five." },
+      { s: 'solar', f: 'serious', t: "Two hundred and five." },
       { n: "Two hundred and six had gone in. Two hundred and five were standing on the floor, in their coffins, facing the wall. Solar looked at the counter in her own hand, dead now, its little window black in the red. She didn't need it. She knew what it said." },
       // CG: eqx-coffin-count — two girls in a cramped sticker-covered DJ booth looking down through its small window at a nightclub floor packed with upright black coffins all turned the same way, a notebook full of tally marks on one girl's knees, the whole room lit deep red.
       { cg: 'eqx-coffin-count' },
@@ -265,10 +265,10 @@
       { n: "Solar looked through the door into the bright empty club. The tables. The stage. The ladder up to the DJ booth. The little office with its door half open and its light on. Nothing moved anywhere. It was a room. It was just a room with the lights on." },
       { ifFlag: 'eqx-chaewon-count', then: [
         { s: 'chaewon', f: 'serious', t: "...Both of us. Both one. You said. If we both get one, then we—" },
-        { s: 'solar', f: 'neutral', t: "We leave. Fast. Together." }
+        { s: 'solar', f: 'serious', t: "We leave. Fast. Together." }
       ], else: [
         { s: 'chaewon', f: 'serious', t: "...It's not me. It's not me. You got one too." },
-        { s: 'solar', f: 'neutral', t: "Then we leave. Now. Together." }
+        { s: 'solar', f: 'serious', t: "Then we leave. Now. Together." }
       ] },
       { n: "They didn't go back in. That was the thing Chaewon would say later, more than once, as if it were the surprising part: that for the first time since she'd come, she didn't go back in. She gave the doorman his counter, and Solar gave him hers, and the shutter came down with a long iron rattle between them and the empty room, and the doorman turned the key, and Chaewon took Solar's wrist and walked, fast, the way you walk in a dream when you're not allowed to run, all the way down the mall and out of the doors and into the hot night, and only at the bottom of the steps did she stop, and breathe, and let go." },
 
@@ -426,7 +426,7 @@
           { n: "Chaewon didn't say anything. She looked at the notebook, at the empty space at the top of the page above all the other rules, and held the pencil over it, and Solar watched her not write in it, the way you watch someone not step off a ledge." },
           { s: 'chaewon', f: 'neutral', t: "...That's so much worse. You know that? That's so much harder than if you'd just told me." },
           { s: 'chaewon', f: 'sad', t: "I've never written one of those. Where I stay. I write what everybody else does. Who's in, who's out. I've never once written down where I go." },
-          { s: 'solar', f: 'neutral', t: "I know." },
+          { s: 'solar', f: 'sad', t: "I know." },
           { n: "She left the top of the page empty. But she didn't put the pencil away either. She put it behind her ear, the way you'd keep a thing for later, and sat with it there, and once, near eight, Solar saw her reach up and touch it, the way you'd touch a key in your pocket to check it's still there." }
         ] }
       ] },
@@ -540,7 +540,7 @@
         { t: "(Turn her phone face down on the stone.)", notes: 3, flag: 'eqx-chaewon-over-down', then: [
           { n: "Solar reached over and turned the phone face down on the fountain's rim, gently, the way you'd turn a photograph to the wall. The red went on glowing round the edges of it for a second on the stone. Then it didn't." },
           { s: 'chaewon', f: 'neutral', t: "...It's still there. It's still there under it." },
-          { s: 'solar', f: 'neutral', t: "It doesn't have to be looked at." },
+          { s: 'solar', f: 'serious', t: "It doesn't have to be looked at." },
           { n: "Chaewon put her hand flat on top of the phone, as if it might get up, and kept it there, and didn't take it off for the rest of the hour." }
         ] },
         { t: "(Write it down. One box, at the very bottom. Put nothing in it.)", notes: 2, flag: 'eqx-chaewon-over-noted', then: [
@@ -716,9 +716,9 @@
       { s: 'chaewon', f: 'happy', t: "True. It's true. Nobody here." },
       { n: "Solar had seen her do it in October, and had thought it was the saddest and sweetest thing in the building. She looked at the counter. Zero. She looked at Chaewon, standing in the room, in her coat, holding it, her breath going up white in the work light." },
       { n: "And the thing that had been sitting at the back of her head since the cloakroom, since the second click at the top of the escalator, turned round and showed her its face." },
-      { s: 'solar', f: 'neutral', t: "...Chaewon. You're in the room." },
+      { s: 'solar', f: 'surprised', t: "...Chaewon. You're in the room." },
       { s: 'chaewon', f: 'neutral', t: "What?" },
-      { s: 'solar', f: 'neutral', t: "It says zero. You're standing in it." },
+      { s: 'solar', f: 'serious', t: "It says zero. You're standing in it." },
       { n: "Chaewon looked down at the counter. Then at the room. Then at her own feet, on the gray floor, in the middle of the swirls of the dried mop, as if she'd been asked to find something in a drawer she'd thought was empty." },
       { s: 'chaewon', f: 'neutral', t: "...That's not— no. That's not how it works. The counter's not for me. I'm the one holding it. You don't count the one holding it." },
       { s: 'solar', f: 'neutral', t: "Who says?" },
@@ -738,7 +738,7 @@
         ] },
         { t: "(Reset the second counter. Press it once, for her. Hold it up.)", notes: 3, flag: 'eqx-chaewon-self-held', then: [
           { n: "The second counter was on the bar where the doorman always left it. Solar picked it up and reset it to nothing and pressed it once, looking straight at Chaewon while she did it, and held it up in the work light so she could read the window. 0001." },
-          { s: 'solar', f: 'neutral', t: "That's you. I counted you. You're in." },
+          { s: 'solar', f: 'happy', t: "That's you. I counted you. You're in." },
           { n: "Chaewon stared at it. Then, slowly, as if somebody had told her the procedure for a fire, she lifted her own counter and pressed it too. Two windows. Both one. She'd said it in August: same number." }
         ] }
       ] },
@@ -1027,7 +1027,7 @@
         { t: "(Take it. Press it once, now, looking at her.)", notes: 3, flag: ['eqx-chaewon-spare', 'eqx-chaewon-come-quiet'], then: [
           { n: "Solar took it and pressed it, looking straight at her. *Click.* The window rolled. 0002. One for whatever had pressed it at the gate in June, and one for Chaewon, here, on the fountain, now, counted by somebody who could see her." },
           { s: 'chaewon', f: 'flustered', t: "...You can't just— that's two now. You've ruined it. It said one for seven months." },
-          { s: 'solar', f: 'neutral', t: "It's right now." },
+          { s: 'solar', f: 'happy', t: "It's right now." },
           { s: 'chaewon', f: 'happy', t: "...Yeah. Yeah, it is." }
         ] }
       ] },
@@ -1259,7 +1259,7 @@
       { ifFlag: 'eqx-chaewon-ticket', then: [
         { s: 'chaewon', f: 'neutral', t: "Give me my ticket back." },
         { n: "Solar turned her phone over. The yellow edge. *41.* Behind the plastic, where it had been since November, through the ward, through the rows." },
-        { s: 'solar', f: 'neutral', t: "You said March. You said especially if you asked." },
+        { s: 'solar', f: 'happy', t: "You said March. You said especially if you asked." },
         { s: 'chaewon', f: 'happy', t: "...I did. I did say that. Good. Good, that was a test. You passed. I'd have been so angry if you'd given it to me." },
         { s: 'chaewon', f: 'neutral', t: "The last door. Give it to me there. Whichever door it is. I'll know I've got everything, then." }
       ] },

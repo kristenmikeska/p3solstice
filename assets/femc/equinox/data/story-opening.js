@@ -196,7 +196,7 @@
     { n: "There was a question standing between them on the overpass, a big one, and they were both very carefully not looking at it, the way you don't look at somebody you know at the next table. Everyone remembered. Everyone remembered everything. That meant she knew what he'd been to her, every version of it, and he knew what she'd been to him, and that none of those versions were this one. Here. Year two, in a town that wasn't home for either of them, with all of it behind them and none of it settled." },
     { n: "So what were they now. After everything." },
     { s: 'haechan', f: 'neutral', t: "...I'm not asking. For the record. You can see me not asking." },
-    { s: 'solar', f: 'neutral', t: "I can see you not asking very loudly." },
+    { s: 'solar', f: 'happy', t: "I can see you not asking very loudly." },
     { s: 'haechan', f: 'flustered', t: "Yeah, well. I'm doing my best. I climbed down a *well*. I'm allowed one loud thing a week." },
     { choose: [
       { t: "I don't know yet.", then: [
@@ -242,7 +242,7 @@
     ] },
     { n: "Yunjin tied his lead to the gatepost and stayed with him for a moment, saying something low in Korean, and then came after them, looking back twice." },
     { s: 'mitsuru', f: 'neutral', t: "The lease is already signed." },
-    { s: 'solar', f: 'neutral', t: "By you?" },
+    { s: 'solar', f: 'surprised', t: "By you?" },
     { s: 'mitsuru', f: 'serious', t: "By the Group. I'm told. I have a copy. I don't recognize the signature, and I've asked three people in the Group's property office, and none of them remember drafting it, and all of them, very quickly, remembered that they must have." },
     { n: "She said it calmly. She said it the way she'd said *in case* at two in the morning, and Solar looked at her profile against the old dark wood of the house and thought she had never once seen Mitsuru Kirijo arrive somewhere she hadn't arranged." },
     { place: 'The Oka Boarding House · Kitchen', time: 'After School', bg: 'eqx-oka-kitchen', soft: true },
@@ -367,9 +367,9 @@
         { n: "He walked on the road side of her, the whole way, without seeming to have decided to. At the corner by the dorm he stopped, because he always stopped short of a door, and looked at his watch, and then at her." },
         { s: 'jungwon', f: 'neutral', t: "Nine twenty-six." },
         { s: 'jungwon', f: 'sad', t: "...At home I'd be calling to say I got back. I don't know who I'd call here." },
-        { s: 'solar', f: 'neutral', t: "Call me." },
+        { s: 'solar', f: 'happy', t: "Call me." },
         { s: 'jungwon', f: 'happy', t: "I'm standing in front of you." },
-        { s: 'solar', f: 'neutral', t: "Call me anyway." },
+        { s: 'solar', f: 'happy', t: "Call me anyway." },
         { n: "He walked back toward the station. At nine forty-one, her phone buzzed, once. *Back.* Nothing else. She looked at it for a long time." }
       ] },
       { t: "Jihoon, walk me back?", then: [

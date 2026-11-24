@@ -99,7 +99,7 @@
     { place: 'Iwatodai · River Street', time: 'Daytime', bg: 'outside-daytime-neighborhood', music: 'badfeeling', soft: true },
     { n: "They walked back in the worst of the heat, the cicadas screaming, the river street empty, the shimmer coming up off the stones. Hanni didn't say anything until the corner by the post office, where Koromaru always stopped and set his legs and wouldn't go on." },
     { s: 'hanni', f: 'serious', t: "She used it. Did you hear her? She used Mitsuru's rule. Nobody alone. She said it like it was hers." },
-    { s: 'solar', f: 'neutral', t: "It's a good rule." },
+    { s: 'solar', f: 'serious', t: "It's a good rule." },
     { s: 'hanni', f: 'serious', t: "I know it's a good rule. I wrote it out forty times last night. I know it's a good rule." },
     { n: "She stopped at the corner. She looked back down the street, at the wall, at the persimmon tree over it, at the upstairs window of the big room with the screens open, where the song had started again, faint, carrying in the heat." },
     { s: 'hanni', f: 'sad', t: "...It just sounded different. When she said it. It sounded like a door." }
@@ -188,14 +188,14 @@
       { t: "Wanting to stay is yours. Nobody asked you to want it. Keep that part.", tally: { choose: 1 }, flag: 'eqx-choose-jaehyun', then: [
         { n: "He looked at her through the bars for a long time, his face doing the thing it did when a teacher gave back a test with a mark on it he didn't understand." },
         { s: 'jaehyun', f: 'neutral', t: "...That's it? That's all you're going to say?" },
-        { s: 'solar', f: 'neutral', t: "That's all I get to say." },
+        { s: 'solar', f: 'sad', t: "That's all I get to say." },
         { n: "He let go of the bars. He stood there with his hands open at his sides, in the light, and then he nodded, slowly, a different nod from the one at the sink, and something in his face loosened, not all the way, the way a knot loosens before it comes undone." },
         { s: 'jaehyun', f: 'neutral', t: "...Yeah. Okay. Mine. I'll— I'll think about it. On my own. That's allowed?" },
-        { s: 'solar', f: 'neutral', t: "That's the only way it's allowed." }
+        { s: 'solar', f: 'serious', t: "That's the only way it's allowed." }
       ] },
       { t: "Don't give her anything. Not a nod. Not a cup back. Nothing she asks for.", then: [
         { s: 'jaehyun', f: 'surprised', t: "...Solar. She's a sixty-year-old woman who makes us dinner." },
-        { s: 'solar', f: 'neutral', t: "I know." },
+        { s: 'solar', f: 'serious', t: "I know." },
         { s: 'jaehyun', f: 'neutral', t: "You sound like Danielle. She won't go in. She stands on the street with a list. Of who goes in." },
         { n: "He didn't argue. That was what frightened her. He stood with his hands on the bars and thought about it, carefully, as if she'd said something he'd been waiting for someone to say, and then he nodded, once, the way their father nodded when a meeting was over, and said *okay*. And she knew he'd be at the long table on Saturday, because everyone would, because where else was there." }
       ] }
@@ -238,7 +238,7 @@
     { cg: 'eqx-wheel' },
     { n: "Jungwon found her by the Ferris wheel." },
     { s: 'jungwon', f: 'neutral', t: "...It goes round once. Eleven minutes. I timed one." },
-    { s: 'solar', f: 'neutral', t: "Are you asking me?" },
+    { s: 'solar', f: 'flustered', t: "Are you asking me?" },
     { s: 'jungwon', f: 'flustered', t: "I'm telling you how long it is. In case it's relevant. To anyone." },
     { cg: null },
     { choose: [
@@ -246,7 +246,7 @@
         { n: "They sat on opposite benches with their knees almost touching and the door shut on the noise, and the wheel went up, slowly, and the harbor came out below them all at once, the cranes and the ships and the bridge and the city climbing its hills in lights." },
         { n: "He looked at it. She watched him look at it. He was looking for something, she knew, the way she was, the way all of them had been since the terminal: a roof, a wall, a gate, a window with a light on. He went over the whole of the hill above the harbor with his eyes the way he'd go over a document, line by line." },
         { s: 'jungwon', f: 'neutral', t: "...It isn't there." },
-        { s: 'solar', f: 'neutral', t: "No." },
+        { s: 'solar', f: 'sad', t: "No." },
         { s: 'jungwon', f: 'neutral', t: "In one of my lives this city is the whole world. In the other one it's somewhere I've only seen from a train. I'm sitting in a gondola above it and I'm both of those people, and it's neither of those cities." },
         { s: 'jungwon', f: 'sad', t: "Nobody's waiting for me in it. Nobody's waiting for either of me. I keep waiting to feel terrible about that." },
         { n: "At the top the wheel stopped, the way they always do at the top, to let someone off at the bottom. The gondola swung, gently. He reached across the gap between the benches and took her hand, not to hold it, just to have it, his thumb on her knuckles, and they sat at the top of the night with the city under them, both of them very still." },
@@ -271,7 +271,7 @@
     { s: 'haechan', f: 'neutral', t: "Nobody in this whole city has ever been in danger, Sol. You can feel it. Can you feel it? It's like the air's got no corners." },
     { n: "He gave her a peach. She held it. It was warm from his hand and from the sun, and the skin of it was soft as the inside of a wrist." },
     { s: 'haechan', f: 'serious', t: "...You know what it wants me to say. Sitting here. You know exactly what the whole hill wants me to say." },
-    { s: 'solar', f: 'neutral', t: "I know." },
+    { s: 'solar', f: 'sad', t: "I know." },
     { s: 'haechan', f: 'neutral', t: "I'm not going to." },
     { n: "He bit into his peach instead. The juice ran down his wrist. He didn't wipe it. He sat with his elbows on his knees looking at the parking lot where the house wasn't, eating a peach, and his eyes were wet and his face wasn't doing anything at all, and she understood that this was what it looked like when Haechan wanted something so loudly that you could hear it from across a city and wasn't going to say it, and she ate her own peach, and didn't say anything either, and the bag on the fence tore loose in the wind and went over the edge of the hill toward the sea." },
     { place: 'Incheon · Chinatown', time: 'Evening', bg: 'epi-s-chinatown', music: 'city', date: '8/10', soft: true },
@@ -393,7 +393,7 @@
       { t: "(Jungwon.)", flag: 'eqx-fireworks-jungwon', then: [
         { n: "He sat down one step below her, so that his shoulder was against her knee, and leaned back against her legs as if it were the most natural thing in the world, which from Jungwon, in public, at a shrine, with Jay three steps away, it was not." },
         { s: 'jungwon', f: 'neutral', t: "...I'm told this is what people do. At these. I read about it." },
-        { s: 'solar', f: 'neutral', t: "You read about leaning on someone at fireworks?" },
+        { s: 'solar', f: 'happy', t: "You read about leaning on someone at fireworks?" },
         { s: 'jungwon', f: 'flustered', t: "I read about a lot of things. I'm very prepared." },
         { n: "The first one went up. Gold. It lit the whole of the bay, and the long white line of the bridge across it, and his face tipped back against her knee looking up. She put her hand in his hair. He went very still under it, and then less still, and then, by the third one, not still at all, his head resting back against her, his eyes half shut, the most unguarded she'd ever seen him in any life." },
         { s: 'jungwon', f: 'neutral', t: "...Nobody here needs me to be anybody. I keep saying it. I'm going to keep saying it until I believe it's bad." }
@@ -440,7 +440,7 @@
         { s: 'hanni', f: 'neutral', t: "It's on the rota. I wrote it on the rota. *Fireworks: H, H, S.* Mitsuru initialled it." },
         { n: "The first one went up. Gold. Hyein flinched at the bang and then laughed at herself and didn't lift her head. Hanni held on harder." },
         { s: 'hyein', f: 'sad', t: "...We used to do this. At home. Remember? The roof, the Fourth. The three of us and a blanket and you being a nightmare about the blanket." },
-        { s: 'solar', f: 'neutral', t: "You took the whole blanket." },
+        { s: 'solar', f: 'happy', t: "You took the whole blanket." },
         { s: 'hyein', f: 'happy', t: "*You* took the whole blanket. Hanni, tell her." },
         { s: 'hanni', f: 'neutral', t: "You both took the whole blanket. I sat on the roof." },
         { n: "They watched the rest of it like that, the three of them in a knot on the top step, and nobody said anything about home again, and Hanni didn't let go of her arm until the last one had fallen all the way into the bay and gone out." }
@@ -453,7 +453,7 @@
     { n: "Then they stopped. Halfway. With half the lane dark and half of it lit, and the line between them very straight, like a tide line." },
     { n: "Junpei, beside her, had seen it too. He'd stopped on the step with the betting book under his arm, the one he carried everywhere now, and was looking at the dark half of the lane with his mouth a little open." },
     { s: 'junpei', f: 'neutral', t: "...Which way's the river from here?" },
-    { s: 'solar', f: 'neutral', t: "That way." },
+    { s: 'solar', f: 'serious', t: "That way." },
     { n: "She didn't need to point. The dark half of the lane was the half nearest the river. Junpei looked at it for a long moment, and then put the book inside his shirt, against his chest, and buttoned the shirt over it, and went down the steps without making a single joke, and caught up with Ken and the bear, and walked the whole way home on the side of Ken nearest the river." }
   ] },
 
@@ -504,7 +504,7 @@
         { n: "She told them. All of it, on the riverside path in the dark, with the viola going faint over the water the whole time and Aigis standing very still at the top of the steps listening the way she listened to everything, as if it would be needed later." },
         { n: "The woman on the station steps, twice, the year before last, a case and a coat and a face like a held breath; walked past, both times, because everyone walked past. The Last Train. The platform at the end of everything, and saying her name, and the woman waking up, and a door. Elizabeth's door. Hanne going home through it. The door closing. Solar watching it close." },
         { s: 'mitsuru', f: 'neutral', t: "...She went home. You saw her go." },
-        { s: 'solar', f: 'neutral', t: "I saw the door close." },
+        { s: 'solar', f: 'serious', t: "I saw the door close." },
         { s: 'akihiko', f: 'neutral', t: "Then what's she doing on our bridge." },
         { n: "Nobody had an answer. Mitsuru looked downriver at the bridge for a long time. Then she took her phone out and typed something into it, with her thumb, slowly, and Solar knew without seeing it that in the morning there would be a new line on the whiteboard, under HUNTING, under the boxed names, in red, with a question mark after it." },
         { s: 'mitsuru', f: 'neutral', t: "Hanne. The violist. Thank you." },
@@ -605,7 +605,7 @@
     { ifFlag: 'eqx-from-strangers-family', then: [
       { n: "Taejoon didn't hold her. He stood behind his wife with his hands at his sides and looked at Solar over Miseon's shoulder, and his jaw worked, and when he spoke it was so low that only she heard it." },
       { s: 'taesang-strangers', f: 'neutral', t: "...Was the light still on? When you went. The one on the stairs. I left it on." },
-      { s: 'solar', f: 'neutral', t: "It was on, Appa." },
+      { s: 'solar', f: 'sad', t: "It was on, Appa." },
       { n: "He nodded. Once. As if a figure had come out right. Then he looked away at the wall, for a long time, and didn't say anything else at all, very loudly." }
     ], else: [
       { n: "Taejoon didn't hold her. He stood behind his wife with his hands at his sides and looked at Solar over Miseon's shoulder, and his jaw worked, and when he spoke it was so low that only she heard it." },
@@ -781,7 +781,7 @@
       { s: 'kim-dad', f: 'neutral', t: "And— hm. Page nine. *Park Jihoon: arcade, photo booth, the roof of the guesthouse, nobody knows anything, nobody saw anything, Cherry's counting. Long odds. LONG.*" },
       { n: "Mr. Kim stopped reading. He looked at the page for a long time. He closed the book on his finger. When he spoke again his voice was very different, quiet and careful, the voice of a man who'd known a boy since the boy was in short trousers and taught her to play crane games at the old mall." },
       { s: 'kim-dad', f: 'neutral', t: "...Does your mother know?" },
-      { s: 'solar', f: 'neutral', t: "There's nothing to know." },
+      { s: 'solar', f: 'flustered', t: "There's nothing to know." },
       { s: 'kim-dad', f: 'neutral', t: "She knows. Your mother always knows. She knew at breakfast. You saw her face." },
       { s: 'kim-dad', f: 'sad', t: "Sweetheart, I'm not going to say anything. I've never said anything. I'm the one who doesn't say anything, that's my whole job. I just— he's a sweet boy. He was always a sweet boy. He used to bring you the prizes. I just don't want anybody to get hurt." },
       { n: "Jaesang, leaning over the book, read the line and looked at Solar with an expression she'd seen on his face in another life over a newspaper, and said nothing. Taejoon, on the end, didn't need to read it; he'd watched Mrs. Kim not look at Jihoon all through breakfast, and he was a man who knew exactly what it meant when a mother didn't look at somebody." }
@@ -789,7 +789,7 @@
     dating('akihiko', [
       { s: 'kim-dad', f: 'neutral', t: "And who's this. Page eleven. *Senpai: lamp post, pier, ask him about his split times and watch him go red. Rival odds.*" },
       { s: 'jaesang-runners', f: 'neutral', t: "...Senpai." },
-      { s: 'solar', f: 'neutral', t: "Akihiko. He's— he was in the dorm. Last year. He's the one who runs." },
+      { s: 'solar', f: 'flustered', t: "Akihiko. He's— he was in the dorm. Last year. He's the one who runs." },
       { s: 'jaesang-runners', f: 'neutral', t: "The silver-haired boy. With the tape on his hand. Who stood up when we came in at breakfast and stayed standing until your mother sat down." },
       { s: 'jaesang-runners', f: 'neutral', t: "...Hm. Good posture." },
       { s: 'kim-dad', f: 'surprised', t: "He boxes, apparently. The funny boy says he boxes." },
@@ -961,7 +961,7 @@
     { n: "Solar put her hand on it. She didn't mean to. The paper was warm, and under her palm, very faintly, it was moving. Not the page. Something under the page. The way the skin on a wrist moves over a pulse." },
     { n: "It was keeping time." },
     { s: 'elizabeth', f: 'neutral', t: "You know her. Don't you. You said her name on a platform. You're the only one who ever said it. I wrote it down myself, that night. It was the last thing on this page that was in anyone's hand but hers." },
-    { s: 'solar', f: 'neutral', t: "...She plays on the bridge. In the red. Since June. And in the daytime, once. And when she plays, the hour gets longer." },
+    { s: 'solar', f: 'serious', t: "...She plays on the bridge. In the red. Since June. And in the daytime, once. And when she plays, the hour gets longer." },
     { s: 'elizabeth', f: 'serious', t: "Yes. She's on your side of the door. She shouldn't be able to be. I held that door. I held it rather a long time, I think. I wanted to be quite sure it had shut behind her." },
     { cg: null },
     { n: "She said it lightly. Her hands, folded in front of her apron, had gone very tight. Theodore, at the shelves, looked at his sister's hands and then very carefully at the book on his palm." },
@@ -974,7 +974,7 @@
       ] },
       { t: "She isn't the one doing it. She's being made to.", then: [
         { s: 'elizabeth', f: 'neutral', t: "...Why do you say that?" },
-        { s: 'solar', f: 'neutral', t: "Because when she stops playing, she looks at the river. Like she's waiting to be told off." },
+        { s: 'solar', f: 'sad', t: "Because when she stops playing, she looks at the river. Like she's waiting to be told off." },
         { n: "Elizabeth looked at her for a long time. Then down at the page. At the word, over and over. Her face did something it almost never did; it was, very briefly, frightened, and then it was put away." },
         { s: 'elizabeth', f: 'neutral', t: "Yes. That's what this hand writes like, isn't it. Like somebody telling a child to practise." }
       ] }
@@ -1015,7 +1015,7 @@
     { s: 'solar', f: 'neutral', t: "I noticed." },
     { s: 'kim-mom', f: 'neutral', t: "I did the tiger. All of it. I did it so well she cried. Every time. And then she'd make me do it again. *Do the door, Mom. Do the door.*" },
     { s: 'miyeon-strangers', f: 'neutral', t: "I stopped at the rope. Every night. I said, and then heaven let down a rope. And then I said, and that's enough for tonight. And turned the light off. She never asked what happened after." },
-    { s: 'solar', f: 'neutral', t: "...I didn't want to know." },
+    { s: 'solar', f: 'sad', t: "...I didn't want to know." },
     { n: "Miseon looked at her. Her hands in the dough. For a long time. And then, very slightly, so slightly that only Solar would have seen it, her face moved." },
     { n: "Mrs. Oka, at the stove, with her back to them, laid the last of the pine needles in the steamer, and began, softly, without turning round, to finish it for them." },
     { s: 'mrsoka', f: 'neutral', t: "*And on the last hill the tiger ate her all up. And it put on her clothes. And it put on her apron, and her headscarf. And it went down the hill to the little house where the children were waiting, and it knocked on the door. Twice. And it said—*" },
@@ -1030,7 +1030,7 @@
     { s: 'aigis', f: 'serious', t: "...Forty." },
     { s: 'aigis', f: 'neutral', t: "Large. Warm-blooded. Resting heart rate forty. The same as the twelfth of April, at the third house, knocking. The same exactly." },
     { flag: 'eqx-aigis-forty' },
-    { s: 'solar', f: 'neutral', t: "Who?" },
+    { s: 'solar', f: 'serious', t: "Who?" },
     { n: "Aigis didn't answer for a long moment." },
     { s: 'aigis', f: 'sad', t: "...I can't separate it. There are four of them at the counter. Their hands are in the same bowl. They're touching. The flour is in the air; it's in everything; it's on all their hands." },
     { s: 'aigis', f: 'serious', t: "It is one of the four women at that counter. I'm certain of that. I have never been more certain of a reading. I can't tell you which." },

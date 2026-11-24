@@ -299,7 +299,7 @@
         ] },
         { t: "Keep the number. Lose the joke.", notes: 3, then: [
           { s: 'hyunsuk', f: 'neutral', t: "...What?" },
-          { s: 'solar', f: 'neutral', t: "He's your cousin. He taught you to ride a bike. Save him as his name." },
+          { s: 'solar', f: 'happy', t: "He's your cousin. He taught you to ride a bike. Save him as his name." },
           { n: "Hyunsuk looked at her for a long time. Then he took the phone back and went into the contact and held down on *cousin (guy)* until it let him change it, and deleted the brackets, and the word inside them, and the word *cousin*, and typed a name instead, a plain Korean name, three syllables, and saved it." },
           { s: 'hyunsuk', f: 'neutral', t: "That's harder. That's so much harder. I hate it. Now he's just a guy I know." },
           { s: 'jaehyuk', f: 'neutral', t: "He was always just a guy you know. That was the problem with the joke." }
@@ -484,7 +484,7 @@
       { s: 'junkyu', f: 'neutral', t: "Say thank you for something. Anything. For the roof." },
       { s: 'solar', f: 'neutral', t: "Thank you for the roof, Junkyu." },
       { s: 'junkyu', f: 'happy', t: "That's twelve. I'm going to get to a hundred. I told you. Don't stop, okay? Don't stop before I get there." },
-      { s: 'solar', f: 'neutral', t: "Before what?" },
+      { s: 'solar', f: 'serious', t: "Before what?" },
       { s: 'junkyu', f: 'neutral', t: "...Before nothing. Before we're old. Go home, it's raining." },
       { place: 'Iwatodai · Station Road', time: 'Night', bg: 'iwatodai-strip-rain', music: 'rain', soft: true },
       { n: "They walked her home in fours, under two umbrellas, which didn't work. At the dorm corner the others went on ahead to the gate, arguing about whose umbrella it was, and Asahi stopped under the streetlamp beside her with his hands in his pockets, the rain coming down between them in the orange light in long straight lines." },
@@ -735,7 +735,7 @@
       ] },
       { n: "At the gate the others went through. Junkyu turned round on the far side of the barrier and called it back over." },
       { s: 'junkyu', f: 'happy', t: "Say thank you. Quick. Before the train." },
-      { s: 'solar', f: 'neutral', t: "Thank you for the strawberries, Junkyu." },
+      { s: 'solar', f: 'happy', t: "Thank you for the strawberries, Junkyu." },
       { s: 'junkyu', f: 'happy', t: "Fifteen! They're not even here yet! You thanked me for future strawberries! That's advanced!" },
       { s: 'junkyu', f: 'neutral', t: "Don't stop. Okay? Keep saying it. Even when it's stupid. I want to get there before— I want to get there." },
       { n: "The train came in, white and humming. In its dark windows, as it slowed, she saw the four of them on the platform and the silver stars behind them turning on their lines, and she looked, she couldn't help it, at the edges of the windows; and in the last one, for a second, she thought she saw a white glove resting on the glass from the inside, flat, the way you'd rest your hand on a window to feel the cold. Then the doors opened, and it was a woman's scarf, white, on a hook, and the four of them were waving." }
@@ -822,7 +822,7 @@
       { n: "The red ended at one-forty. They walked back from the school in the dark, the four of them and Solar, Hanni peeling off at the dorm turning with a lifted hand. Nobody wanted to go in. They sat on the low wall outside the guesthouse in a row, in the cold, in their coats, under the one lamp, and watched the sky go from black to the gray of dishwater over the bay, and didn't talk much." },
       { n: "Junkyu had his head on Asahi's shoulder. Asahi let it stay there. Jaehyuk had his glasses off, folded, held in both hands. Hyunsuk was looking at the strip in the lamplight; or at the place in his coat where it was." },
       { s: 'junkyu', f: 'neutral', t: "Say thank you for something. Please. It's been a long night." },
-      { s: 'solar', f: 'neutral', t: "Thank you for coming down, Junkyu." },
+      { s: 'solar', f: 'sad', t: "Thank you for coming down, Junkyu." },
       { s: 'junkyu', f: 'sad', t: "...Sixteen. That's sixteen. It's going so slow. I thought by now. I thought by Christmas." },
       { s: 'junkyu', f: 'neutral', t: "It's fine. I'll get there. You'll just have to say it more. You'll have to say thank you for stupid things. For toast. For weather. Every day. Every single day. Okay? Don't skip any." },
       { s: 'asahi', f: 'neutral', t: "She won't skip any." },
@@ -941,7 +941,7 @@
       { n: "Hyunsuk cropped it, standing in the atrium, with his thumb, and the four of them came out of it close and laughing and the branch went away into the edge, and he showed her, and she said it was good, and it was. He made it his lock screen. Nobody mentioned it again." },
       { n: "At the dorm corner Junkyu stopped and turned round under the lamp the way he always did." },
       { s: 'junkyu', f: 'happy', t: "Thank-you. Quick. It's a new year. First one of the year counts triple. I've decided." },
-      { s: 'solar', f: 'neutral', t: "Thank you for the mikan, Junkyu." },
+      { s: 'solar', f: 'happy', t: "Thank you for the mikan, Junkyu." },
       { s: 'junkyu', f: 'happy', t: "Seventeen. Seventeen! Triple's fifty-one but I'm an honest man. Seventeen." },
       { s: 'junkyu', f: 'neutral', t: "Every meeting, okay? Sunday, Tuesday, Friday, Saturday. You're on the list. Hyunsuk put you on it in pen. You can't come off it now, it's pen." },
       { n: "She went in. At the door she looked back, and the four of them were still on the corner under the lamp, not walking yet, Hyunsuk counting them off on his fingers, one, two, three, four, and then pointing at the dorm door, five, and then, after a second, at the dark, six, for luck." }
@@ -986,7 +986,7 @@
           ] },
           { t: "Can I come at six tomorrow?", notes: 3, flag: 'eqx-hc-six', then: [
             { s: 'junkyu', f: 'neutral', t: "...You want to? It's so cold. It's dark till nearly seven. Mitsuru won't let you walk it." },
-            { s: 'solar', f: 'neutral', t: "Then walk me. You're five. Six with Jaehyuk's coat." },
+            { s: 'solar', f: 'happy', t: "Then walk me. You're five. Six with Jaehyuk's coat." },
             { s: 'hyunsuk', f: 'sad', t: "...She remembered the coat ruling. Write that down. Somebody write down that she remembered." }
           ] }
         ] }
@@ -1051,7 +1051,7 @@
         ] }
       ] },
       { s: 'junkyu', f: 'neutral', t: "You haven't said it. The thank-you. You always say it when I ask. I didn't ask this time." },
-      { s: 'solar', f: 'neutral', t: "Thank you for walking me, Junkyu." },
+      { s: 'solar', f: 'sad', t: "Thank you for walking me, Junkyu." },
       { n: "He didn't say a number. She waited for it. He stood on the step with his hands in his apron pocket and his eyes going very bright, and then he turned round and went back down toward the bakery without saying it, and halfway down he lifted one hand, flat, over his shoulder, five fingers, then three: eighteen." }
     ] },
 
@@ -1105,7 +1105,7 @@
           { n: "She didn't vote. She sat on the crate in the wind with her hands in her sleeves and looked back at them, at each of them, one at a time, and didn't say anything at all, and let it be theirs." },
           { n: "Jaehyuk waited. Then he nodded, once, the way you'd nod at a council member who'd said exactly what the bylaws required, and wrote on the paper on his knee, *Guest abstains (properly)*." },
           { s: 'hyunsuk', f: 'sad', t: "...You're not going to tell me. You're really not. Even now." },
-          { s: 'solar', f: 'neutral', t: "You told me. *I'm tired. That's mine.* I heard you." },
+          { s: 'solar', f: 'serious', t: "You told me. *I'm tired. That's mine.* I heard you." },
           { n: "Hyunsuk took his hands off his face. He looked at her a long time across the ice. Then he laughed, short, surprised, and wiped his nose on his sleeve." },
           { s: 'hyunsuk', f: 'neutral', t: "...Yeah. Yeah, I did say that. That was mine, wasn't it. Nobody put that in me." }
         ] },
@@ -1122,7 +1122,7 @@
           { n: "It came out of her before she'd decided it. It came out in a voice she didn't use. And the four of them went very still on the base of the tank, the way people go still when they've been handed something heavy and warm and are afraid to drop it." },
           { s: 'jaehyuk', f: 'neutral', t: "...You asked. You don't ask. I've watched you since first year. You never ask anybody for anything." },
           { s: 'junkyu', f: 'sad', t: "Sol. Nana." },
-          { s: 'solar', f: 'neutral', t: "I know." },
+          { s: 'solar', f: 'sad', t: "I know." },
           { n: "Junkyu looked at her for a long time. Then he looked at the town. Then he said *okay*, very small, the way you'd say it to a nurse, and Asahi, beside him, closed his white hand slowly into a fist, and kept it closed." }
         ] }
       ] },
@@ -1143,7 +1143,7 @@
       { place: 'Kirijo Guesthouse · Lobby', time: 'Night', bg: 'kirijo-guesthouse-lobby', music: 'tender', soft: true },
       { n: "In the lobby Junkyu was waiting by the door with his coat on, to walk her, and the others behind him, five with the coat. He held up his hand before she could say anything." },
       { s: 'junkyu', f: 'happy', t: "Valentine's is Monday. If you give anybody chocolate, I'm counting it as a thank-you. Even if it's not to me. Any chocolate in my sight line is a thank-you. That's the new rule." },
-      { s: 'solar', f: 'neutral', t: "Thank you for the rule, Junkyu." },
+      { s: 'solar', f: 'happy', t: "Thank you for the rule, Junkyu." },
       { s: 'junkyu', f: 'happy', t: "Nineteen! You did it before I asked! That's two in a row! That's a streak!" },
       { n: "Behind him, Asahi looked at the floor. Hyunsuk looked at Asahi. And Jaehyuk, with the folded minutes in his inside pocket, said the meeting was adjourned, and held the door, and the cold came in, and they all went out into it together." }
     ] },

@@ -136,7 +136,7 @@
       { choose: [
         { t: "Three knocks. Name, name, gate. Okay.", notes: 3, flag: 'eqx-jaehyun-knock', then: [
           { s: 'jaehyun', f: 'neutral', t: "Say it back." },
-          { s: 'solar', f: 'neutral', t: "Three knocks. My name. Yours. Gate. I look. I don't open." },
+          { s: 'solar', f: 'serious', t: "Three knocks. My name. Yours. Gate. I look. I don't open." },
           { s: 'jaehyun', f: 'happy', t: "Good. That's good. That's a clean call." },
           { n: "He put the phone away. His shoulders came down an inch, the way they did after a drive that had ended in the end zone, and he rolled the left one, twice, which was the only celebration he'd ever allowed himself in public." }
         ] },
@@ -230,13 +230,13 @@
         ] },
         { t: "You didn't delete it. You looked first.", notes: 3, then: [
           { s: 'jaehyun', f: 'surprised', t: "...How do you know that." },
-          { s: 'solar', f: 'neutral', t: "Because you're you." },
+          { s: 'solar', f: 'happy', t: "Because you're you." },
           { s: 'jaehyun', f: 'flustered', t: "Four point five one. Don't tell anyone. Fifty-three. Don't tell anyone that I told you." }
         ] }
       ] },
       { n: "He reached the top at a hundred and twelve. He wrote it under the torii, on the last stone before the gravel, and straightened, and looked at it, and she came up the last few steps reading the numbers aloud behind him, every one present, every one in order, *a hundred and ten, a hundred and eleven*, and stopped beside him." },
       { s: 'jaehyun', f: 'neutral', t: "A hundred and twelve." },
-      { s: 'solar', f: 'neutral', t: "A hundred and twelve. You miscounted. Write it down. I want it framed." },
+      { s: 'solar', f: 'happy', t: "A hundred and twelve. You miscounted. Write it down. I want it framed." },
       { s: 'jaehyun', f: 'happy', t: "Fine. I miscounted. I'm a fallible man. Witness it. I'll sign it." },
       { n: "He looked relieved. He looked so relieved it embarrassed her to see it, and he turned away to hide it, and looked down the stairs, all hundred and twelve of them falling away into the trees in their neat white chalk numbers, and his face went still." },
       { s: 'jaehyun', f: 'serious', t: "...Count them going down." },
@@ -246,7 +246,7 @@
       { n: "At the bottom they both stood on the gravel and neither of them said the number, because they both had it, and it was a hundred and thirteen." },
       { n: "Jaehyun turned round. He went back up, two at a time, fast, and she went after him, and he stopped a third of the way up and crouched, and she saw it before he pointed. Between fifty-seven and fifty-eight. A step with no number on it. Plain, worn, old stone, cupped in the middle like all the others, petals in its corners like all the others. They had both, going up, stepped over it." },
       { s: 'jaehyun', f: 'serious', t: "I wrote every one. I didn't skip. I'd know if I skipped." },
-      { s: 'solar', f: 'neutral', t: "I checked every one. It wasn't there." },
+      { s: 'solar', f: 'serious', t: "I checked every one. It wasn't there." },
       { n: "He put his hand flat on it. On the stone, the cupped middle, where a few hundred years of feet had worn it smooth. He took his hand off it fast, as if it had bitten him, and looked at his palm, and put it back, slowly, and kept it there." },
       { s: 'jaehyun', f: 'serious', t: "It's warm." },
       // CG: eqx-warm-step — a young man in a running jacket crouched on an old stone shrine staircase in the evening, his palm flat on one unnumbered step between two steps chalked 57 and 58, his sister a few steps above looking down at his hand.
@@ -263,7 +263,7 @@
         { t: "(Write a number on it. 57 and a half.)", notes: 2, then: [
           { n: "She took the chalk from him and wrote on it, neat, in his style, *57½*. He stared at her. Then he laughed, short, appalled, the laugh coming out of him like a cough." },
           { s: 'jaehyun', f: 'happy', t: "You can't— that's not a number. That's not a number you put on a step." },
-          { s: 'solar', f: 'neutral', t: "It is now. Now it's counted." },
+          { s: 'solar', f: 'happy', t: "It is now. Now it's counted." },
           { n: "He looked at it for a long moment, the little white fraction on the old gray stone, and some of the color came back into his face. He took the chalk back. He underlined it." }
         ] }
       ] },
@@ -274,7 +274,7 @@
       { ifFlag: 'eqx-jaehyun-knock', then: [
         { s: 'jaehyun', f: 'neutral', t: "Three knocks, your name, mine, the gate, the left hand. And now. If you're ever on any stairs in this town, anywhere, counting, and it comes out one more than it should, you stop. You don't go up the extra one. You turn round and come down, and you call me." },
         { s: 'jaehyun', f: 'serious', t: "Say it back." },
-        { s: 'solar', f: 'neutral', t: "One more than it should, I stop, I come down, I call you." },
+        { s: 'solar', f: 'serious', t: "One more than it should, I stop, I come down, I call you." },
         { s: 'jaehyun', f: 'neutral', t: "Good. Clean." }
       ], else: [
         { s: 'jaehyun', f: 'neutral', t: "You didn't want the last one. That's fine. I'm giving you this one anyway, because it's not a knock, it's stairs, and stairs are my department." },
@@ -380,7 +380,7 @@
         { t: "Whether you put it back on is yours. Whether you stay is yours. Run because you want to.", notes: 2, tally: { choose: 1, 'asks.jaehyun': 'choose' }, then: [
           { n: "He was quiet for so long that she thought he hadn't heard. The rain hung. Then he let out a breath through his nose, the not-laugh, and it shook a little at the end." },
           { s: 'jaehyun', f: 'sad', t: "...That's a terrible answer. That's the worst answer anybody's ever given me. I hold it out to you and you put it back in my hand." },
-          { s: 'solar', f: 'neutral', t: "It was always in your hand." },
+          { s: 'solar', f: 'sad', t: "It was always in your hand." },
           { s: 'jaehyun', f: 'neutral', t: "...Yes. Fine. I know. That's what makes it terrible." },
           { n: "He closed his fingers on the watch. He didn't put it on. He didn't throw it anywhere. He put it back in his jacket pocket and zipped the pocket shut, slowly, all the way to the top, and kept his hand flat over it." },
           { s: 'jaehyun', f: 'neutral', t: "In the pocket, then. Till I decide. Nobody gets to decide but me. That's new. I'm going to be terrible at it." }
@@ -422,7 +422,7 @@
       { n: "Jaehyun wasn't running. He was standing at the bottom of the steps with his hands on his hips, in a soaked gray T-shirt, looking up. Solar followed his eyes all the way up the hundred and twelve, through the trees and the heat-shimmer, to the torii at the top." },
       { n: "There was somebody sitting under it. A girl, in a white sundress and sunglasses, on the top step, in the one patch of shade, with her phone held up in front of her face in both hands." },
       { s: 'jaehyun', f: 'neutral', t: "She's been there three days." },
-      { s: 'solar', f: 'neutral', t: "Is that—" },
+      { s: 'solar', f: 'surprised', t: "Is that—" },
       { s: 'jaehyun', f: 'serious', t: "Danielle. Yes. Three days. Every day. When I get to the top she's there. She doesn't say anything. She just looks at her phone. Then she looks at me. Then she looks at her phone." },
       { choose: [
         { t: "Maybe she likes the view.", notes: 2, then: [
@@ -480,7 +480,7 @@
       { s: 'danielle', f: 'neutral', t: "Mm. Weird thing to stop being." },
       { n: "She went to go. Two steps down she stopped, and turned, and looked not at Jaehyun but at Solar, and lowered her voice in the way she'd lowered it at parties in another life when she had something to sell and wasn't selling it." },
       { s: 'danielle', f: 'serious', t: "Change his time. That's free advice. I'm not the only one who knows it." },
-      { s: 'solar', f: 'neutral', t: "What does that mean?" },
+      { s: 'solar', f: 'serious', t: "What does that mean?" },
       { s: 'danielle', f: 'neutral', t: "There's a lady who comes along the road at four fifty. Every day. From the river end. Basket on her arm, gloves, little hat. She stops at the bottom of the steps and she watches him go up. Once. Just the once. Then she goes on. He never sees her, because he's always facing the top." },
       { s: 'danielle', f: 'neutral', t: "She's very sweet. She's on my list too. She's on my list a *lot*." },
       { n: "Then she was going down, in the white dress, through the cicadas and the heat-shimmer, taking the steps one at a time in her sandals like the old women did, with a hand on the rail, and didn't look back." },
@@ -501,20 +501,20 @@
       { place: 'Naganaki Shrine · The Steps', time: 'Evening', bg: 'naganaki-shrine-night', soft: true },
       { n: "They sat at the bottom when the light went, on the last step, which had cooled at last; the stone gave back the day's heat into the backs of her legs like a sleeping animal. The cicadas stopped one tree at a time. The lamps came on along the road." },
       { s: 'jaehyun', f: 'neutral', t: "I need a procedure. For not having a procedure." },
-      { s: 'solar', f: 'neutral', t: "That's the most you thing you've ever said." },
+      { s: 'solar', f: 'happy', t: "That's the most you thing you've ever said." },
       { s: 'jaehyun', f: 'neutral', t: "I know. I heard it. I'm not proud of it." },
       { s: 'jaehyun', f: 'neutral', t: "I can't just pick a different time. If I pick it, it's a time. It's the same thing. It's just a different number. I need it to come from outside me. I need it to not be mine." },
       { choose: [
         { t: "Then I'll text you a time every morning. A different one. You don't get to know till I send it.", notes: 3, flag: 'eqx-jaehyun-time-solar', then: [
           { s: 'jaehyun', f: 'surprised', t: "...Every morning." },
-          { s: 'solar', f: 'neutral', t: "Every morning. Before seven fifteen. So it's the first thing." },
+          { s: 'solar', f: 'serious', t: "Every morning. Before seven fifteen. So it's the first thing." },
           { n: "He looked at her for a long time. Then he looked away, at the road, fast, and his ears had gone red at the tips the way they did when she said *big bro* out loud, and he rolled his left shoulder twice, which was the only celebration he'd ever allowed himself in public." },
           { s: 'jaehyun', f: 'neutral', t: "...That's a procedure. That's a good procedure. That's a clean call." },
           { s: 'jaehyun', f: 'neutral', t: "Don't send four forty. Ever. I'll know you did it on purpose." }
         ] },
         { t: "Run when you want to. Just when you want to. That's the procedure.", notes: 2, then: [
           { s: 'jaehyun', f: 'neutral', t: "...I don't know when I want to. I've never once in my life known when I want to do anything. Somebody always told me first." },
-          { s: 'solar', f: 'neutral', t: "Then find out." },
+          { s: 'solar', f: 'happy', t: "Then find out." },
           { s: 'jaehyun', f: 'neutral', t: "That's not a procedure. That's a threat." },
           { n: "But he was smiling, at the road, a little, the way he smiled at a play he didn't know how to read yet and was going to read anyway." }
         ] },
@@ -730,7 +730,7 @@
       { n: "She counted it again in her head, backward, the way you check a sum. She didn't have to. She'd known the second her mouth made the number. Her body had known; her stomach had gone over, once, slowly, the way it went over when the hour came." },
       { n: "He'd stopped at the bottom. He was standing on the gravel with his hands on his hips and his chest going, not looking at her, looking back up the steps, and his lips were moving." },
       { s: 'jaehyun', f: 'neutral', t: "...You counted." },
-      { s: 'solar', f: 'neutral', t: "A hundred and thirteen." },
+      { s: 'solar', f: 'serious', t: "A hundred and thirteen." },
       { s: 'jaehyun', f: 'serious', t: "Yes." },
       { n: "They went up together. They didn't have to talk about it. He walked on the outside, by the rail, between her and nothing, and they counted out loud together, *fifty-five, fifty-six, fifty-seven*, and stopped." },
       { n: "There it was. Between fifty-seven and fifty-eight. Worn into a shallow cup in the middle like all the others, leaves drifted into its corners like all the others. It had been gone since June. Since the tenth of June, he'd told her in the rain: the day after the long table, the day after he'd nodded at a woman at a sink. And it was back." },
@@ -770,7 +770,7 @@
         ] },
         { t: "Put it back, Jae. Leave it where it was.", notes: 2, then: [
           { s: 'jaehyun', f: 'surprised', t: "...Put it back." },
-          { s: 'solar', f: 'neutral', t: "Please." },
+          { s: 'solar', f: 'serious', t: "Please." },
           { n: "He looked at her for a long time. Then he did, very slowly, he laid it back on the warm step in the pale dust, exactly where it had been, the way you'd put something back in a room you'd been told not to go into. He wiped his hand on his jacket. Twice, hard. Then once more." }
         ] }
       ] },
@@ -800,13 +800,13 @@
       { choose: [
         { t: "When you go down there, I'm counting with you. Out loud. Like the house.", notes: 3, then: [
           { s: 'jaehyun', f: 'neutral', t: "...Out loud." },
-          { s: 'solar', f: 'neutral', t: "And I'll say one more than it is. Every time. So we never come out the same. So you'll know it's me." },
+          { s: 'solar', f: 'happy', t: "And I'll say one more than it is. Every time. So we never come out the same. So you'll know it's me." },
           { n: "He looked at her. Then his face went, all at once, the real laugh, the one from the dorm step in the red, wet and broken and real, and he put his arm round her neck and pulled her head against his shoulder in the rough sideways hug that knocked the breath out of her, and held it, and didn't let go for a long time." },
           { s: 'jaehyun', f: 'happy', t: "Thirty-two. You little— yes. Yes. Clean call. That's a procedure." }
         ] },
         { t: "Write in it, Jae. Every time you come home. Somebody should.", notes: 3, flag: 'eqx-jaehyun-notebook', then: [
           { s: 'jaehyun', f: 'neutral', t: "...Write in her book." },
-          { s: 'solar', f: 'neutral', t: "So it's written down somewhere that you did." },
+          { s: 'solar', f: 'sad', t: "So it's written down somewhere that you did." },
           { n: "He looked at the notebook on his knee for a long time. Then he took the pencil out of its spine, slowly, and opened the book to the first blank page after her crooked last line, and held the pencil over it for a long time, and then wrote, in his square scoreboard capitals that looked nothing like hers, the date, and *OUT AT 4. COLD. 113. HOME.*" },
           { n: "Then, after a second, smaller: *ATE.*" },
           { s: 'jaehyun', f: 'neutral', t: "That's a lie. I haven't eaten. I'll eat. I'll make it true. That's a procedure." }
@@ -1103,7 +1103,7 @@
           { n: "She'd carried it since October. In the inside pocket of her coat, against her chest, where she'd know if anything went near it. She took it out now. Long, soft, cream. She took his wrist, the bare one, where a watch had been, and tied the thread round it, twice, in a knot she pulled tight with her teeth, the way you tie something you can't afford to lose." },
           { n: "The woman on the step lifted her head. Not round. Just lifted it, the way you lift your head when you hear your own name in another room." },
           { n: "*That's mine*, she said, in Solji's voice, and for the first time it wasn't fond. *That's mine. Give it back.*" },
-          { s: 'solar', f: 'neutral', t: "No. It's his. You left it on his step. You don't get to ask for it." }
+          { s: 'solar', f: 'serious', t: "No. It's his. You left it on his step. You don't get to ask for it." }
         ] }
       ] },
       { cg: null },
@@ -1286,7 +1286,7 @@
       { choose: [
         { t: "I saw it. All of it. Every step.", notes: 3, then: [
           { s: 'jaehyun', f: 'neutral', t: "...You didn't count them." },
-          { s: 'solar', f: 'neutral', t: "No. I watched them." },
+          { s: 'solar', f: 'happy', t: "No. I watched them." },
           { n: "He looked at her. Then he looked back down the slope at his prints going away crooked into the snow, and his face did the thing at the mouth, and kept doing it, and he let it." }
         ] },
         { t: "You stopped halfway. You started counting, didn't you.", notes: 2, then: [
@@ -1308,7 +1308,7 @@
           { n: "His ears went red. At the tips, at once, in the cold. He looked away, fast, at the town." },
           { s: 'jaehyun', f: 'flustered', t: "...It's a contact name. I've told you. It's for phones." },
           { s: 'jaehyun', f: 'neutral', t: "...Say it again, though. Nobody's here. Nobody's counting." },
-          { s: 'solar', f: 'neutral', t: "Big bro." }
+          { s: 'solar', f: 'happy', t: "Big bro." }
         ] },
         { t: "I'll be at the top. Wherever it is. Whenever you look up.", notes: 3, then: [
           { s: 'jaehyun', f: 'neutral', t: "...You'll be at the top of a lot of things, Sol. In a lot of places. I can't look up at all of them." },

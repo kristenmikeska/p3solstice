@@ -54,7 +54,7 @@
         { n: "She stopped. Her voice had gone up on the last word and she brought it back down by force, the way you put a lid on a pot, and took Solar's wrist, not gently, and turned it over and looked at the watch on it as if she might catch it lying." },
         { n: "Eleven forty-one. Solar looked at it too. She'd sat down at a quarter to six. She'd eaten one bowl of rice, she would have sworn to it, one bowl and some soup and the green thing, and it had been dusk out of the window the last time she'd looked, and she had no idea, none, where the rest of the evening had gone." },
         { s: 'hanni', f: 'sad', t: "Your phone didn't ring?" },
-        { s: 'solar', f: 'neutral', t: "...No." },
+        { s: 'solar', f: 'surprised', t: "...No." },
         { n: "She took it out. Nine missed calls, and a tenth while she was looking at it, from Hanni's own phone, in Hanni's own hand, which buzzed against her palm a second after she'd seen it on the screen. Hanni looked down at the phone in her hand, at the call she hadn't meant to make, and put it away very slowly." },
         { s: 'hanni', f: 'serious', t: "Inside. Now. You're on the roof with me tonight and you're sitting where I can see you." }
       ] },
@@ -65,7 +65,7 @@
         { s: 'mrsoka', f: 'neutral', t: "There's always another night. I'll keep your place." },
         { n: "She didn't clear the second setting. When they went out with the box of bedding between them, Solar looked back down the hall, and the little table by the window was still laid for one, the covers still on the dishes, the steam still coming out from under them, waiting." },
         { s: 'hyein', f: 'sad', t: "...I feel bad. Is it weird that I feel bad? She made all that." },
-        { s: 'solar', f: 'neutral', t: "She made it before we got here." },
+        { s: 'solar', f: 'sad', t: "She made it before we got here." },
         { s: 'hyein', f: 'neutral', t: "Yeah. That's what I mean." }
       ] },
       { t: "That's up to me, isn't it?", tally: { choose: 1, 'asks.solar.supper': 'choose' }, flag: 'eqx-supper-mine', then: [
@@ -104,7 +104,7 @@
       { t: "(Touch the screen where the first spike is.)", then: [
         { n: "She put her finger on the glass. It was warm from the monitor. The spike went up under her fingertip like a needle, thin, sharp, the shape of a single cry in a quiet room." },
         { s: 'fuuka', f: 'sad', t: "You know what that is. Don't you." },
-        { s: 'solar', f: 'neutral', t: "That's me." }
+        { s: 'solar', f: 'surprised', t: "That's me." }
       ] }
     ] },
     { s: 'fuuka', f: 'sad', t: "I've been going over and over them. Since you came back. Trying to work out what I was looking for, those nights. Because I was looking. I reached out further than I've ever reached for anything, and I didn't know what for." },
@@ -126,7 +126,7 @@
     { cg: null },
     { s: 'elizabeth', f: 'neutral', t: "You see it. Good. I wanted to be sure it wasn't only me. I'm told I see patterns in things. I'm told it's a character flaw." },
     { s: 'elizabeth', f: 'neutral', t: "When you were home, and the dark came where it shouldn't, you were fighting at your end. And at this end, here, in their pajamas, they were fighting at theirs. The same thing. Reaching both ways at once." },
-    { s: 'solar', f: 'neutral', t: "What was it?" },
+    { s: 'solar', f: 'serious', t: "What was it?" },
     { s: 'elizabeth', f: 'serious', t: "Hands, I think. I don't know whose. Hands coming through a gap, feeling for something, the way you feel for a light switch in a room you don't know." },
     { s: 'elizabeth', f: 'neutral', t: "And they hit them. Every time. They didn't know there was a rope, Solar. They didn't know there was anything to hold. They just stood in the road in the green and held on to their end of it, without knowing it was an end, because the other one was you." },
     { choose: [
@@ -208,7 +208,7 @@
       { t: "(Take his hand on the rail.)", then: [
         { n: "She put her hand over his on the banister. It was cold; he'd been holding the rail for a long time without noticing. He turned his hand over under hers so their palms met, and held on, briefly, hard, and let go before anybody in the lobby could look up." },
         { s: 'jungwon', f: 'flustered', t: "...Your tea's getting cold." },
-        { s: 'solar', f: 'neutral', t: "So's your hand." }
+        { s: 'solar', f: 'flustered', t: "So's your hand." }
       ] },
       { t: "You can't keep everyone, Jungwon.", then: [
         { s: 'jungwon', f: 'serious', t: "I know. I know that. I keep being told." },
@@ -460,7 +460,7 @@
       { t: "Akihiko. Come down here.", flag: 'eqx-flour-shown', then: [
         { n: "He came down two stairs at a time and stopped dead at the sight of her hand. He looked at the handle. He looked at it for a long time without touching it, his whole body gone very still, the way it went before a fight." },
         { s: 'akihiko', f: 'serious', t: "...Did anybody in this house bake today?" },
-        { s: 'solar', f: 'neutral', t: "Nobody in this house bakes." },
+        { s: 'solar', f: 'serious', t: "Nobody in this house bakes." },
         { n: "He took the roll of white tape out of his jacket, tore off a strip, and laid it carefully over the inside handle, sealing the dust under it, and wrote on it in marker, *4/29. Don't touch. —A.S.*, and stood back, and looked at it, and put his arm round her shoulders, hard, and walked her up to the roof without a word." }
       ] }
     ] },
@@ -690,7 +690,7 @@
       { t: "If there's ever a door, it's yours to walk through.", tally: { choose: 1 }, flag: 'eqx-choose-hyein', then: [
         { n: "Hyein looked at her. Hanni looked at her too, sharply, and opened her mouth, and closed it." },
         { s: 'hyein', f: 'surprised', t: "...You wouldn't stop me?" },
-        { s: 'solar', f: 'neutral', t: "I'd hate it. I'd walk you to it. I wouldn't stop you." },
+        { s: 'solar', f: 'sad', t: "I'd hate it. I'd walk you to it. I wouldn't stop you." },
         { n: "It cost something to say. She felt it go out of her, a small hard coin of it, and leave a gap. Hyein stared at her for a long time, and then her eyes filled, and she laughed, wetly, and wiped her face with the back of her wrist." },
         { s: 'hyein', f: 'happy', t: "That's so mean. That's the nicest mean thing anyone's ever said to me." }
       ] },
@@ -818,7 +818,7 @@
         { n: "When she looked back it was gone. Only snow, and the end of the path, and the trees." },
         { n: "Haechan took his hand out of his pocket. He didn't look at her. He held it out sideways, toward her, without turning his head, and she took it." },
         { s: 'haechan', f: 'neutral', t: "...It'll come back. Those things always come back." },
-        { s: 'solar', f: 'neutral', t: "I know." },
+        { s: 'solar', f: 'sad', t: "I know." },
         { s: 'haechan', f: 'sad', t: "I'm not asking which way you'll walk when it does. I said I wouldn't. I meant it." }
       ] },
       { t: "(Stay where you are and watch it.)", flag: 'eqx-watch-R1', then: [
@@ -829,7 +829,7 @@
       ] }
     ] },
     { s: 'fuuka', f: 'surprised', t: "*—lar? Solar? Can you hear me? I lost you, I lost all four of you, I couldn't— please say something—*" },
-    { s: 'solar', f: 'neutral', t: "We're here. We're coming up." },
+    { s: 'solar', f: 'serious', t: "We're here. We're coming up." },
     { n: "They climbed. It took a long time. Hand under hand up the gold rope, Akihiko first this time, then Minji, then Solar, then Haechan last, right below her, so close his hand on the rope kept brushing her heel, on purpose, she thought, so she'd know he was there in the dark without having to say so." },
     { place: 'Gekkoukan High · Courtyard', time: 'The Dark Hour', bg: 'eqx-courtyard-well-night', soft: true },
     { n: "Hanni was at the top. Hanni wasn't supposed to be at the top; Hanni was supposed to be in the dorm lounge with the others, and she was kneeling on the lip of the well in the red with both hands down the shaft, reaching, and when Solar's hand came up out of the dark she grabbed it by the wrist with both of hers and pulled, hard, harder than she needed to, and didn't let go even when Solar was out and sitting on the paving." },
@@ -842,7 +842,7 @@
       ] },
       { t: "It's gone now.", then: [
         { s: 'hanni', f: 'neutral', t: "That's not what I asked." },
-        { s: 'solar', f: 'neutral', t: "I know." },
+        { s: 'solar', f: 'sad', t: "I know." },
         { n: "Hanni held on to her wrist the whole way home." }
       ] }
     ] },

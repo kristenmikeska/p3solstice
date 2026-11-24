@@ -139,14 +139,14 @@
     { s: 'taesang-strangers', f: 'neutral', t: "We asked you to come home. On the river. And the same month she went across the water and paid for your winter. Here. Four cabbages. *For the girl*, the woman said. *She gets cold by eleven. She'll need it till March.*" },
     { s: 'taesang-strangers', f: 'neutral', t: "I've been sitting here an hour working out which one she meant." },
     { n: "Solar's throat did something she had to swallow past. The wind came down the Strip again and lifted the corner of the newspaper on the far end of the bench, and the stone held it, and it settled." },
-    { s: 'solar', f: 'neutral', t: "Both. She meant both. She always means both." },
+    { s: 'solar', f: 'sad', t: "Both. She meant both. She always means both." },
     { s: 'taesang-strangers', f: 'neutral', t: "...Mm." },
     { n: "He looked down at the box between his feet as if it might at any moment try something." },
     { s: 'taesang-strangers', f: 'neutral', t: "I can't make it. Thirty years I've eaten it every day of my life and I've never once seen it made. They do it in the courtyard. I'm told to stay in the study." },
     { n: "Solar could see it. She didn't have to try. The courtyard at home in the first cold week of November, the plastic mats laid end to end on the stones, the big red tubs, the gray salt in heaps like snow that had gone wrong; Mrs. Bang and Auntie Song on their knees in headscarves with their sleeves pushed up, arguing about garlic; and her mother at the head of the mats in an apron and red rubber gloves to the elbow, not touching anything, walking the line, saying the one thing she said every year, the only instruction Solar could ever remember her giving in that courtyard. And Solar at nine, at ten, at twelve, at the far end of a mat with half a cabbage in her lap and salt in a cut, crying, and a gloved hand coming down over hers, and lifting a leaf, and showing her. *Between. Not on top. Between.*" },
-    { s: 'solar', f: 'neutral', t: "I can. I think I can. I watched every year." },
+    { s: 'solar', f: 'happy', t: "I can. I think I can. I watched every year." },
     { s: 'taesang-strangers', f: 'neutral', t: "You hated it. Your hands went red and you cried and your mother sent you in." },
-    { s: 'solar', f: 'neutral', t: "I came back out, though. Every year. Didn't I." },
+    { s: 'solar', f: 'happy', t: "I came back out, though. Every year. Didn't I." },
     { n: "He looked at her for a long time, the way he looked at a board when he'd been told something about it he hadn't seen." },
     { s: 'taesang-strangers', f: 'neutral', t: "...Every year." },
     { n: "He stood up. He picked the box up off the paving against his chest with both arms, the way he'd carried two cabbages along the river in August like babies out of a fire, and they went up the hill, not along the river, because nobody went along the river now; and at the corner by the konbini Haechan was waiting under the streetlight with a bag of something, the way he waited for her everywhere now, and he looked at the box, and at her father's face over the top of it, and said a word in Korean, low, the harbor Korean, that made the corner of her father's mouth do something it hadn't done in a month." }
@@ -217,7 +217,7 @@
     { n: "Her mother looked at it for a long time." },
     { s: 'miyeon-strangers', f: 'neutral', t: "...Whose is that." },
     { s: 'taesang-strangers', f: 'neutral', t: "An old man's wife's. From the bathhouse. Forty-one years." },
-    { s: 'solar', f: 'neutral', t: "He bowed for it. Low." },
+    { s: 'solar', f: 'sad', t: "He bowed for it. Low." },
     { n: "Her mother's eyes went to Solar, and back to her husband's face, and stayed there. Something went across her own face, quick, and was put away." },
     { s: 'miyeon-strangers', f: 'neutral', t: "...He's never bowed low to anybody." },
     { n: "She lifted her arms to take the knot down. Both hands up behind her head, the way she'd lifted them at the bathhouse mirror in September, seven and the long one, every one at the same angle. They went up as far as her ears. Then the seam pulled, and Solar saw it pull, saw her mother's whole back go rigid under the cardigan and her breath stop, and her arms stayed where they were, halfway, held, her face doing nothing at all." },
@@ -242,7 +242,7 @@
         { n: "She took the stick out, and her mother's hair came down over her shoulders, and she combed it out from the crown, slowly, working the knots with her fingers, and her father held the pins in his cupped palm beside her, at her elbow, and gave them to her one at a time without being told, the way she'd held the dish for her mother at four, at five, standing on a stool." },
         { ifFlag: 'eqx-ps-pinned', then: [
           { s: 'miyeon-strangers', f: 'neutral', t: "...You know two ways. You said." },
-          { s: 'solar', f: 'neutral', t: "This is yours. The low one." },
+          { s: 'solar', f: 'sad', t: "This is yours. The low one." },
           { s: 'miyeon-strangers', f: 'neutral', t: "I know which one it is. I can feel which one it is." }
         ] },
         { n: "Seven. Then she held her hand out for the long one, and her father didn't put it in her palm. He looked at it on its purple cloth, and then he reached past her, carefully, and put it through the middle himself, and it went in right, first time, straight, as if it had been waiting forty-one years to go into somebody's hair and didn't much mind whose." }
@@ -288,7 +288,7 @@
           { s: 'miyeon-strangers', f: 'neutral', t: "There's a woman by the big station. Across the water. Down a street with a laundry. She has a shop the size of a cupboard and she's from Osaka and her grandmother was from Jeju, and she sells gochugaru from a sack with a scoop." },
           { s: 'miyeon-strangers', f: 'neutral', t: "I found her on Saturday. Mr. Ishida found the street. I found the shop." },
           { n: "She said it the way she'd have said she found a lost earring. Solar looked past her shoulder and there he was, Ishida, ten paces down the Strip at the vending machine, in his dark suit in the heat, with his hands folded in front of him, studying the drinks as if the choice were very difficult and might take him all evening. He saw her see him. He bowed his head a centimeter and went back to the drinks." },
-          { s: 'solar', f: 'neutral', t: "You're making kimchi. Here." },
+          { s: 'solar', f: 'happy', t: "You're making kimchi. Here." },
           { s: 'miyeon-strangers', f: 'serious', t: "Somebody has to." },
           { n: "She folded her hands on top of the shirt. She was quiet for a moment, in the particular way she was quiet before she said something unkind about someone she liked, which was the only way she ever said anything unkind." },
           { s: 'miyeon-strangers', f: 'serious', t: "It's sweet. The kimchi at that table. Somebody has put sugar in it. A great deal of sugar." },
@@ -405,7 +405,7 @@
               { n: "It cost something. She felt exactly what, as she said it: the yes she could have given them, warm and easy, sitting in her mouth like a sweet she wasn't allowed, and her own teeth closing on it." },
               { n: "Her father looked at her a long time. In the last of the light his face was very plain." },
               { s: 'taesang-strangers', f: 'neutral', t: "...Did we." },
-              { s: 'solar', f: 'neutral', t: "You never asked me where I'd been. Not once. You let me decide what to tell you. I thought that was the whole point of you." },
+              { s: 'solar', f: 'serious', t: "You never asked me where I'd been. Not once. You let me decide what to tell you. I thought that was the whole point of you." },
               { n: "Her father didn't answer. He looked down at the cabbages under his arms as if he'd forgotten he was holding them. And her mother, beside him, made a small sound Solar had never heard her make, not a laugh, close to one, and put her hand on her husband's arm." },
               { s: 'miyeon-strangers', f: 'neutral', t: "She's right. She's your daughter. You can't ask her and you can't make her. You never could." },
               { s: 'taesang-strangers', f: 'neutral', t: "...Mm." },
@@ -430,7 +430,7 @@
           { n: "The left end of the bench was empty. He hadn't sat in it. There was a dry patch there the size of a woman, where nobody had sat in the rain, because he'd put his own jacket down over it before the rain came and taken it up again after, and was holding it now, folded, on his knee." },
           { n: "Solar sat down in the middle. There was no Ishida ten paces off at the vending machine. There wouldn't be again." },
           { s: 'taesang-strangers', f: 'neutral', t: "...Sol-ah." },
-          { s: 'solar', f: 'neutral', t: "You didn't drink it." },
+          { s: 'solar', f: 'serious', t: "You didn't drink it." },
           { n: "He looked at the bottle as if he'd forgotten it. Then he gave it to her. She took the paper cap off with her thumbnail and held it out back to him and he shook his head, so she drank it, standing up, hand on hip, the whole thing in one go, the way the old men did, and put the empty bottle down on the bench beside him; and he looked at the bottle, and at her, and something in his face moved for the first time since the bridge, a centimeter, and was put back." },
           { s: 'taesang-strangers', f: 'neutral', t: "She sat there. Every time. With my shirt. Tuesdays and Fridays." },
           { s: 'taesang-strangers', f: 'neutral', t: "I've been coming. In case." },
@@ -454,7 +454,7 @@
             { t: "When I go home, it'll be because I decided. You taught me that. You and Eomma.", notes: 2, tally: { choose: 1, [ASK]: 'choose' }, then: [
               { n: "It cost something. The yes was right there in her mouth, warm and easy, and she closed her teeth on it." },
               { s: 'taesang-strangers', f: 'neutral', t: "...Did we." },
-              { s: 'solar', f: 'neutral', t: "You never asked me where I'd been. You let me decide what to tell you." },
+              { s: 'solar', f: 'serious', t: "You never asked me where I'd been. You let me decide what to tell you." },
               { n: "He looked at the empty end of the bench a long time." },
               { s: 'taesang-strangers', f: 'neutral', t: "She'd say you're right. She'd say it in that voice." },
               { s: 'taesang-strangers', f: 'neutral', t: "...Mm." },
@@ -472,7 +472,7 @@
           { n: "She sat with her back a hand's width off the back of the bench. Not touching it. She sat like that everywhere now." },
           { n: "Solar sat down beside her. Her mother's eyes went over her once, top to bottom and back, fast, shoes, hem, hands, face, and settled. That hadn't changed. That was the first thing that had come back, in the ward, before her voice." },
           { s: 'miyeon-strangers', f: 'neutral', t: "You've not been wearing a hat." },
-          { s: 'solar', f: 'neutral', t: "Eomma. It's freezing. You should be inside." },
+          { s: 'solar', f: 'serious', t: "Eomma. It's freezing. You should be inside." },
           { s: 'miyeon-strangers', f: 'neutral', t: "He goes in at six. Tuesdays and Fridays. I sit here. I've always sat here." },
           { n: "She'd sat there for nine days in August and September. *Always.* Solar didn't correct her. Her mother looked at the blue curtain over the men's door the way you'd look at a pot, and Solar sat beside her with her shoulder not quite touching her mother's shoulder, because her mother couldn't be touched from behind and Solar had learned, these last two weeks, to come at her from the front, in her eyeline, slowly, like you'd come up to a horse." },
           { n: "He came out at a quarter to seven. Pink to the ears, his glasses fogged, a towel round his neck, a bottle of coffee milk in his hand. He stood on the step and wiped his glasses and put them on and saw the two of them on the bench, together, and stood there a moment longer than he needed to." },
@@ -581,7 +581,7 @@
           { n: "Without deciding to, she ran the mitt down it. Once. Slowly. Nape to waist, along the bone, the way you'd run your thumb down a hem to find the place where it's coming loose." },
           { n: "It held. It was a back. It was her mother's back, whole, red from the scrubbing, with a mole under the shoulder blade." },
           { s: 'miyeon-strangers', f: 'neutral', t: "...What is it." },
-          { s: 'solar', f: 'neutral', t: "Nothing. Nothing, Eomma. I lost my place." },
+          { s: 'solar', f: 'sad', t: "Nothing. Nothing, Eomma. I lost my place." },
           { s: 'miyeon-strangers', f: 'neutral', t: "Then find it." },
           { n: "She found it. She scrubbed her mother's back until her own arm ached, and the cold went out of her bit by bit in the heat, and she didn't think about why it had come, because there was nothing to think about. It was a back. It was whole." },
           // CG: eqx-the-scrub — two women on low wooden stools at a bathhouse tap seen from behind at shoulder height through steam, the younger one scrubbing the older one's back with a green mitt, the older one's black hair pinned up high, a faded painted mountain on the tiled wall beyond.
@@ -790,10 +790,10 @@
             ] },
             { t: "(Take both. And his breakfast ones tomorrow. Tell him you'll eat them all.)", notes: 3, flag: 'eqx-ps-river-cakes', then: [
               { n: "She took both. She folded the handkerchief round them and put it in her pocket, and then held out her hand, flat, on the board, palm up." },
-              { s: 'solar', f: 'neutral', t: "And tomorrow's. Whatever she gives you in the morning. Bring them to me. I'll eat them." },
+              { s: 'solar', f: 'serious', t: "And tomorrow's. Whatever she gives you in the morning. Bring them to me. I'll eat them." },
               { n: "It wasn't asking. She was careful. She said it the way you'd say you were taking the bins out. He looked at her hand on the board for a long time." },
               { s: 'taesang-strangers', f: 'neutral', t: "...You'll eat them all." },
-              { s: 'solar', f: 'neutral', t: "All of them. I'm too thin. You said." },
+              { s: 'solar', f: 'happy', t: "All of them. I'm too thin. You said." },
               { n: "He knew she was lying. She watched him know it. He let it be, the way he'd let every lie she'd ever told him at the bottom of the stairs be, and nodded once, and the next morning there were four rice cakes in a handkerchief in her shoe locker at school, and the morning after, three, and she fed every one of them to the river, and he got thinner anyway, and ate Shinjiro's stew when she brought it, and didn't ask." }
             ] }
           ] }
@@ -816,10 +816,10 @@
             ] },
             { t: "(Take both. And his breakfast ones tomorrow. Tell him you'll eat them all.)", notes: 3, flag: 'eqx-ps-river-cakes', then: [
               { n: "She took both. She folded the handkerchief round them and put it in her pocket, and then held out her hand, flat, on the board, palm up." },
-              { s: 'solar', f: 'neutral', t: "And tomorrow's. Whatever she gives you in the morning. Bring them to me. I'll eat them." },
+              { s: 'solar', f: 'serious', t: "And tomorrow's. Whatever she gives you in the morning. Bring them to me. I'll eat them." },
               { n: "It wasn't asking. She was careful. She said it the way you'd say you were taking the bins out. He looked at her hand on the board for a long time." },
               { s: 'taesang-strangers', f: 'neutral', t: "...You'll eat them all." },
-              { s: 'solar', f: 'neutral', t: "All of them. I'm too thin. You said." },
+              { s: 'solar', f: 'happy', t: "All of them. I'm too thin. You said." },
               { n: "He knew she was lying. She watched him know it. He let it be, the way he'd let every lie she'd ever told him at the bottom of the stairs be, and nodded once, and the next morning there were four rice cakes in a handkerchief in her shoe locker at school, and the morning after, three, and she fed every one of them to the river, and he got thinner anyway, and ate Shinjiro's stew when she brought it, and didn't ask." }
             ] }
           ] }
@@ -829,7 +829,7 @@
         { n: "She was losing. Of course she was losing. Her stones were all over the board in little anxious clumps, the way they always were, and his were long calm walls going round them, and in the middle there was a group of hers, a big one, twenty stones, that he'd been circling for ten moves without closing, the way a man walks round a house at night checking the windows." },
         { n: "He stopped. He took his glasses off and held them and looked at the board without them, which he did when he was going to say something, and which she'd seen him do at a desk under a lamp perhaps five times in her life." },
         { s: 'taesang-strangers', f: 'neutral', t: "That one's dead." },
-        { s: 'solar', f: 'neutral', t: "It's not dead. It's got a hole in it. Look. There. I've got that space. You can't go there." },
+        { s: 'solar', f: 'serious', t: "It's not dead. It's got a hole in it. Look. There. I've got that space. You can't go there." },
         { s: 'taesang-strangers', f: 'neutral', t: "One. It's got one." },
         { n: "He put a stone down, white, on the outside of it, quietly, closing a gap she hadn't seen. Then he reached over with one finger and touched the empty point in the middle of her group, the hole, her space, the one place inside it he couldn't play." },
         { s: 'taesang-strangers', f: 'neutral', t: "One eye. A group with one eye, I can fill all round it. All round. Every side. Take my time. And at the end I put a stone in the eye, and the whole thing's mine, and it comes off the board." },
@@ -988,7 +988,7 @@
               { t: "She'll be out before it's ripe, Appa. She'll taste it out of the jar.", notes: 2, flag: 'eqx-ps-promised-ripe', then: [
                 { n: "He looked at her for a long time over his glasses." },
                 { s: 'taesang-strangers', f: 'neutral', t: "...You never promised me anything. Not once. You'd say *probably*. You'd say *we'll see, Appa*." },
-                { s: 'solar', f: 'neutral', t: "I'm saying it now." },
+                { s: 'solar', f: 'serious', t: "I'm saying it now." },
                 { s: 'taesang-strangers', f: 'neutral', t: "Mm. I heard." }
               ] }
             ] }
@@ -1048,7 +1048,7 @@
               { n: "She opened her mouth, and her mother put it in, with her bare red fingers, the way you'd feed a child at a table; and it burned, and it was cold and sharp and salt and alive, and under it, at the back, it wasn't sweet. It wasn't sweet at all." },
               { n: "Her mother watched her chew. Watched her swallow. Her eyes went over Solar's face, once, fast, top to bottom, has she eaten, has she slept, and settled." },
               { s: 'miyeon-strangers', f: 'neutral', t: "...Well." },
-              { s: 'solar', f: 'neutral', t: "It's right, Eomma." },
+              { s: 'solar', f: 'happy', t: "It's right, Eomma." },
               { s: 'miyeon-strangers', f: 'neutral', t: "I know it's right. I was asking if you'd eaten today." }
             ] },
             { t: "(Take it from her fingers. Make one for her.)", notes: 2, flag: 'eqx-ps-fed-her', then: [
@@ -1074,7 +1074,7 @@
           { n: "She looked at Solar for a long moment, across the corner of the table, with her head a little on one side, the way you'd listen for a kettle you thought you'd heard in another room. Then she looked at her husband's hands in the cabbage. Then back." },
           { s: 'miyeon-strangers', f: 'neutral', t: "...Say that again." },
           { n: "Solar heard it. Her father heard it; his hands stopped in the leaves. Her mother heard it last, after it was already out in the kitchen, and her face did nothing, and her ring hand moved on the table toward her other hand, to turn the ring, and stopped, because the ring was under a glove of red, and there was nothing to turn." },
-          { s: 'solar', f: 'neutral', t: "Between. Not on top. Between." },
+          { s: 'solar', f: 'serious', t: "Between. Not on top. Between." },
           { n: "Her mother closed her eyes. Only for a second. When she opened them she was looking at the jar." },
           { s: 'miyeon-strangers', f: 'neutral', t: "Yes. Like that. ...That's how it goes." },
           { n: "Her father did the leaf again, between, too much, clumsily, every one; and her mother watched him do the whole half, all of it, without a word, and when he'd folded it over on itself and laid it in the jar, she reached over with one red finger and pressed it down, once, flat, into its place, the way you'd tuck in a blanket." },
@@ -1124,7 +1124,7 @@
         ], [
           { n: "He didn't say what. He put the empty bottles in the crate by the door, labels out, and set off up the Strip with his hands in his coat pockets, and on the way, without looking at her, he told her." },
           { s: 'taesang-strangers', f: 'neutral', t: "Your mother's putting her hair up with a chopstick." },
-          { s: 'solar', f: 'neutral', t: "I know. One of the wooden ones. Junpei told her it was very stylish." },
+          { s: 'solar', f: 'happy', t: "I know. One of the wooden ones. Junpei told her it was very stylish." },
           { s: 'taesang-strangers', f: 'neutral', t: "She threw a dish towel at him. ...She's never thrown anything at anybody." },
           { s: 'taesang-strangers', f: 'neutral', t: "Seven pins. I brought them from the boarding house, from the dish. The long one's gone. Down there. She's been putting the chopstick through where it goes and she doesn't look in the mirror when she does it." }
         ]),
@@ -1134,7 +1134,7 @@
         { n: "The hair things were at the back. A whole wall of them, on hooks. Elastics in packets of fifty. Velvet scrunchies in every color a scrunchie had ever been. Plastic claw clips with rhinestones on them, shaped like butterflies, shaped like bows, shaped like a little cat's face. Black bobby pins on cards. Brown bobby pins on cards. Gold ones, for some reason." },
         { n: "Her father put his reading glasses on and stood in front of it." },
         { n: "He stood there for a long time. He took things down off the hooks one at a time and held them up to the white light and read the backs, in a language he couldn't read, with the face he wore for a contract somebody had tried to sneak something into; and put them back, exactly where they'd come from, on the right hook, facing the right way." },
-        { s: 'solar', f: 'neutral', t: "Appa. That's hair dye." },
+        { s: 'solar', f: 'surprised', t: "Appa. That's hair dye." },
         { n: "He looked at the box in his hand. A woman on it was laughing, with burgundy hair, on a beach." },
         { s: 'taesang-strangers', f: 'neutral', t: "...I know it's hair dye." },
         { n: "He put it back. On the right hook. Facing the right way." },
@@ -1248,7 +1248,7 @@
         ] },
         { n: "She said it to the curtain over the men's door. Solar looked at the bag of red beans, and the bag of white flour, and at her mother's bare red hands folded on top of them, and knew what it was for, the way you know a song from the first two notes. Patjuk. The red bean porridge, thick and dark, with the little white rice balls in it, one for every year you'd lived, that every house on the hill at home made on the winter solstice; and that you ate, and then took out to the gate and put on the gateposts, because red kept out what shouldn't come in." },
         { n: "Her mother had never made it. Not in Solar's life. Mrs. Bang made it. Mrs. Bang went out to the gate with the spoon, and her mother stood at the window of the front room and watched her do it, and said every year that it was a country thing, that it was for people who believed in things." },
-        { s: 'solar', f: 'neutral', t: "...Eomma. You said it was for country people." },
+        { s: 'solar', f: 'surprised', t: "...Eomma. You said it was for country people." },
         { s: 'miyeon-strangers', f: 'neutral', t: "I did. I said that." },
         { n: "She didn't take it back. She folded the top of the bag over again, twice, along the old creases, and put her hands on it." },
         { s: 'miyeon-strangers', f: 'neutral', t: "Mrs. Kanemoto had them. She said nobody buys them in December but old women and Koreans. She said, which are you. I said both." },
@@ -1305,7 +1305,7 @@
             { n: "Her mother's hands, on the table, closed. Slowly. Flour came up between her fingers." },
             { n: "She looked at Solar for a long time. Then she looked up, at the lamp over the table, the ordinary white kitchen lamp with a dead moth in the shade, as if she were checking it was on." },
             { s: 'miyeon-strangers', f: 'neutral', t: "...In the day. With the lights on." },
-            { s: 'solar', f: 'neutral', t: "Where I can see your face. It can't do your face. Not while I'm looking at it. I've seen it try." },
+            { s: 'solar', f: 'serious', t: "Where I can see your face. It can't do your face. Not while I'm looking at it. I've seen it try." },
             { n: "She hadn't meant to say the last part. It was out. Her mother heard it. Her mother heard all of it, Solar watched her hear it: a kitchen, a stove, a cardigan with a line down the back. She didn't ask. She'd never once in her life asked Solar what she'd seen." },
             { s: 'miyeon-strangers', f: 'neutral', t: "Then I'll ask you in the day. I'll still ask. I'm not finished asking." },
             { s: 'miyeon-strangers', f: 'neutral', t: "...But I'll ask you where you can see me." }
@@ -1434,7 +1434,7 @@
         { place: 'Iwatodai Strip · Bathhouse · Front Room', time: 'Evening', bg: 'eqx-sento-front', music: 'night', soft: true },
         { n: "Afterward Mr. Goto ran the small tub in the back for the two of them, the family one, because a man who'd scrubbed a bath didn't go home dirty from it; and her father went in first and came out pink and wet-combed and fogged, the way he came out every Tuesday and Friday, and stood in the front room wiping his glasses on his towel, and then put them on and saw the go book open on the low table where Solar had been looking at it." },
         { n: "The last line was today's. *Goto. Lee.* And who won, which was Goto. And in the margin, where there'd been numbers going up since September, and then a flat ruled stroke, and then the character for *home*, there was nothing. Beside every game since the solstice. Nothing at all. A clean white margin, game after game, all the way down." },
-        { s: 'solar', f: 'neutral', t: "You stopped writing in the margin." },
+        { s: 'solar', f: 'sad', t: "You stopped writing in the margin." },
         { s: 'taesang-strangers', f: 'neutral', t: "...There's nothing to count." },
         { n: "He said it as if that were good news, and as if he were still deciding whether it was." },
         { n: "Mr. Goto came out from behind the counter with three bottles of coffee milk, one in each hand and one tucked under his chin, and handed them round, and they stood in the front room of the closed bathhouse at eight o'clock at night on the twenty-eighth of December, three people with their left hands on their hips, and drank them all at once, the way it counted." },
@@ -1483,7 +1483,7 @@
         { n: "A plain school notebook, the cheap kind from the school store, a blue cardboard cover with a white label on it where you'd write your name and class, and nothing written there. Her bare hands were folded on top of it. Mitsuru's gloves were in her coat pocket; Solar could see the fingers of one of them sticking out over the edge, empty, like something waving." },
         { n: "Solar sat down beside her, in her eyeline, slowly. Her mother looked her over, shoes, hem, hands, face, the way she always did, and stopped on her face this time, and stayed there longer than usual." },
         { s: 'miyeon-strangers', f: 'neutral', t: "You haven't slept." },
-        { s: 'solar', f: 'neutral', t: "Nobody's slept, Eomma." },
+        { s: 'solar', f: 'sad', t: "Nobody's slept, Eomma." },
         { s: 'miyeon-strangers', f: 'neutral', t: "I know nobody's slept. I'm talking about you." },
         { ifFlag: 'eqx-kept-yunjin', then: [
           { n: "She looked down the Strip, at nothing. Then she said, to the street:" },
@@ -1536,7 +1536,7 @@
         { s: 'miyeon-strangers', f: 'neutral', t: "Then they go out the back. They climb the tree. The tree by the well." },
         { n: "She stopped again. Her finger had stopped on a word. *우물.* Well." },
         { s: 'miyeon-strangers', f: 'neutral', t: "There was always a well. In every telling. My mother had a well in it. I never once thought about why." },
-        { s: 'solar', f: 'neutral', t: "So it could see them. In the water. It can't see them up the tree. It sees them in the well." },
+        { s: 'solar', f: 'serious', t: "So it could see them. In the water. It can't see them up the tree. It sees them in the well." },
         { n: "Nobody said anything. Mrs. Kim put her hand flat on her own breastbone, the way you'd hold a door shut from the inside." },
         { s: 'miyeon-strangers', f: 'neutral', t: "...Yes. It sees them in the water. And it laughs. And it asks." },
         { s: 'miyeon-strangers', f: 'neutral', t: "*How did you get up there?*" },
@@ -1548,9 +1548,9 @@
         { s: 'miyeon-strangers', f: 'neutral', t: "Why does she tell it." },
         { n: "It wasn't to the table. It was to Solar. Straight, the way she'd looked at her across the flour in December; and Solji and Mrs. Kim went very quiet in the lamp, the way you go quiet at a table when two people at it have stopped talking to anybody else." },
         { s: 'miyeon-strangers', f: 'neutral', t: "I told this to you every year of your life and I never once asked. Every child knows the brother is right. The brother lies to it. Why does the little one tell it the truth. It's going to eat them." },
-        { s: 'solar', f: 'neutral', t: "...Because it asked, Eomma." },
+        { s: 'solar', f: 'serious', t: "...Because it asked, Eomma." },
         { n: "Her mother looked at her for a long time." },
-        { s: 'solar', f: 'neutral', t: "Because it asked so nicely. Because it was standing at the bottom of the tree in her mother's clothes. Because she was little, and she'd been taught that when someone asks you something you answer." },
+        { s: 'solar', f: 'sad', t: "Because it asked so nicely. Because it was standing at the bottom of the tree in her mother's clothes. Because she was little, and she'd been taught that when someone asks you something you answer." },
         { ifChoice: { [ASK]: 'yes' }, then: [
           { s: 'miyeon-strangers', f: 'neutral', t: "...On the river. Your father asked you. And you answered." },
           { n: "She didn't say anything else. She didn't need to. Solar felt the place under her ribs where the river was and didn't press on it this time. It was there. It hurt by itself." }
@@ -1565,7 +1565,7 @@
           { n: "Her mother looked up, at the lamp over the table, the ordinary white lamp with the moth still dead in its shade, as if checking it was on. It was on. It was always on, now." },
           { s: 'miyeon-strangers', f: 'neutral', t: "The lights are on. I can see your face. So I'll ask you one thing, here, where you said." },
           { s: 'miyeon-strangers', f: 'neutral', t: "...Is it at the bottom. Still. The thing that wore me." },
-          { s: 'solar', f: 'neutral', t: "Yes." },
+          { s: 'solar', f: 'serious', t: "Yes." },
           { n: "Her mother nodded, once, as if she'd been told the price of something and found it fair." },
           { s: 'miyeon-strangers', f: 'neutral', t: "Then I'll write the well deep." }
         ] },
@@ -1580,7 +1580,7 @@
             { n: "She crossed out the axe. One line through it, neat, the way her father ruled off a column. Above it she wrote: *The little one didn't answer. She looked down at it in the water and kept her mouth shut.*" },
             { n: "Her mother read it. Something went across her face that wasn't approval and wasn't the opposite." },
             { s: 'miyeon-strangers', f: 'neutral', t: "...Then how does it get up the tree." },
-            { s: 'solar', f: 'neutral', t: "It doesn't." },
+            { s: 'solar', f: 'serious', t: "It doesn't." },
             { s: 'miyeon-strangers', f: 'neutral', t: "Then where does the rope come down to. Who needs a rope, if nothing's climbing." },
             { n: "Solar didn't have an answer. Her mother watched her not have one, and then, very gently, took the pencil back and wrote the axe in again, small, in the margin, beside the crossing-out, so that both were there." },
             { s: 'miyeon-strangers', f: 'neutral', t: "We'll keep both. Mrs. Kim can argue with it." }
@@ -1613,10 +1613,10 @@
         { s: 'miyeon-strangers', f: 'neutral', t: "...You read it to us." },
         { n: "It wasn't a question. Solar didn't know how she knew. Her mother didn't explain, and Solar didn't ask; she'd never once in her life asked her mother how she knew a thing." },
         { s: 'miyeon-strangers', f: 'neutral', t: "In my voice." },
-        { s: 'solar', f: 'neutral', t: "In yours, Eomma. Not its. I could tell the difference." },
+        { s: 'solar', f: 'sad', t: "In yours, Eomma. Not its. I could tell the difference." },
         { n: "Her mother looked at her for a long time across the end of the table, under the lamp that nobody was allowed to turn off. Then she held her hand out for the notebook, and Solar gave it to her, and she put it in her lap under both of hers, the way she'd held a box of cabbages in August, and the paper bag of red beans in December, and Solar's hand on the first of January." },
         { s: 'solji-runners', f: 'neutral', t: "...Was it good? Solar. Was it good, the middle?" },
-        { s: 'solar', f: 'neutral', t: "It's the best part." },
+        { s: 'solar', f: 'happy', t: "It's the best part." },
         { s: 'kim-mom', f: 'neutral', t: "No it isn't. The end's the best part. The end's mine. Go to bed." }
       ] },
 
@@ -1651,7 +1651,7 @@
             { n: "She took a black stone and put it in the top right corner. Exactly where his had always gone." },
             { n: "He looked at it for a long time." },
             { s: 'taesang-strangers', f: 'neutral', t: "...That's where I'd have put it." },
-            { s: 'solar', f: 'neutral', t: "I know. I like it there. I liked it there every time. I just never got to put it there myself." },
+            { s: 'solar', f: 'sad', t: "I know. I like it there. I liked it there every time. I just never got to put it there myself." },
             { n: "Something went across his face, and stayed a moment longer than things usually stayed on it, and went." }
           ] },
           { t: "(Put it in the middle. Tengen. Nobody opens there.)", notes: 2, flag: 'eqx-ps-own-corner', then: [
@@ -1703,13 +1703,13 @@
           { s: 'miyeon-strangers', f: 'neutral', t: "So it's not because you asked. You understand. It's mine." }
         ], else: [
           { s: 'miyeon-strangers', f: 'neutral', t: "Don't look like that. It's only hair." },
-          { s: 'solar', f: 'neutral', t: "It's not only hair, Eomma." },
+          { s: 'solar', f: 'sad', t: "It's not only hair, Eomma." },
           { s: 'miyeon-strangers', f: 'neutral', t: "...No. It isn't." }
         ] },
         { cg: null },
         { n: "She sat in the water with her hair spread round her and her hands in her lap under the surface, and looked at the mural through the steam, the sea and the mountain and the little white boats, and talked. The way she talked with her hands full and nobody's face turned to her. Except that her hands were empty, and she turned, and looked at Solar while she said it." },
         { s: 'miyeon-strangers', f: 'neutral', t: "At New Year. The fortune. I didn't read it out. You saw." },
-        { s: 'solar', f: 'neutral', t: "You held it out to them. You didn't want to read it twice." },
+        { s: 'solar', f: 'sad', t: "You held it out to them. You didn't want to read it twice." },
         { s: 'miyeon-strangers', f: 'neutral', t: "No. I didn't." },
         { n: "She was quiet a moment. The tap dripped into its bucket." },
         { s: 'miyeon-strangers', f: 'neutral', t: "It was the part about lost things. They all have it. Lost article. Mine said: *It is not lost. Stop searching. It is where it means to be.*" },
@@ -1821,7 +1821,7 @@
         { n: "Three Lees on three stairs. Solar in the middle. It was the first time in either life she'd sat on a staircase with both of them, at the same time, at night, with nobody waiting for anybody." },
         { ifChoice: { red: ['S', 'equinox'] }, then: [
           { s: 'taesang-strangers', f: 'neutral', t: "...There's a lamp at the top of the stairs. At home." },
-          { s: 'solar', f: 'neutral', t: "I know which one, Appa." },
+          { s: 'solar', f: 'sad', t: "I know which one, Appa." },
           { s: 'taesang-strangers', f: 'neutral', t: "Your mother leaves it on. All night. She says it's for the hall. It isn't for the hall." },
           { s: 'miyeon-strangers', f: 'neutral', t: "It's for the hall." },
           { n: "Solar laughed. She couldn't help it. It came out of her into the dark stairwell, and her father's shoulders moved, once, in front of her, and her mother's hand came down onto the top of her head, the way it had come down on the shrine step at New Year, and stayed." },
