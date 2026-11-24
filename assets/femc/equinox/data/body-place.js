@@ -11,5 +11,16 @@
      hand: [0.07, 0.17]   the cast hand on sheet 1 (pose-3), [x, y] shares of the frame's canvas: where the spell charge plays
      hand2: [0.18, 0.26]  the open hand on sheet 2 (pose2-0, the support cast)
    Sheet 2 is cut onto sheet 1's canvas, so scale / x / y serve both sheets; only the hand differs per sheet.
-   Example: window.EQX_BODY_PLACE = { ken: { scale: 1.02, y: 1 }, koromaru: { hand: [0.14, 0.5] } }; */
-window.EQX_BODY_PLACE = {};
+   Example: window.EQX_BODY_PLACE = { ken: { scale: 1.02, y: 1 }, koromaru: { hand: [0.14, 0.5] } }.
+   Claude's first sizing pass (Nov 24 2026; Kat fixes only what needs it). Target standing heights, Solar = 1.00 (~163 cm):
+   Haechan 1.06, Jungwon 1.08, Jihoon 1.10, Akihiko 1.10, Shinjiro 1.14, Junpei 1.07, Mitsuru 1.04, Yukari 0.98, Minji 1.00,
+   Hanni 0.97, Hyein 0.99, Yunjin 1.01, Aigis 1.00, Ken 0.88; Koromaru keeps his Solstice size (shoulder ~0.38 of Solar; asked ~0.42).
+   Measured on pose 0 at the 1440 x 900 box (308 x 460), crown of the head (by eye: Solar's ponytail, Akihiko's spikes, Hanni's bun
+   and Junpei's / Shinjiro's caps left out) to the lowest painted row, times the scale. Jungwon's and Jihoon's tall canvases fill the
+   box by height, so on the 390-wide phone screen they read ~4% shorter (1.04 / 1.06). The poses' stances differ (Shinjiro crouches
+   lowest), so the same height can look bigger or smaller by eye. */
+window.EQX_BODY_PLACE = {
+  haechan: { scale: 0.97 }, jungwon: { scale: 0.93 }, jihoon: { scale: 0.87 }, minji: { scale: 1.01 }, akihiko: { scale: 1.21 },
+  mitsuru: { scale: 1.52 }, yukari: { scale: 1.18 }, junpei: { scale: 1.55 }, aigis: { scale: 1.15 }, ken: { scale: 1.19 },
+  shinjiro: { scale: 1.84 }, hanni: { scale: 0.99 }, yunjin: { scale: 1.21 }, hyein: { scale: 1.37 }
+};
