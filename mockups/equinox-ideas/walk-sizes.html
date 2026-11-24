@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Walk Sizes</title>
+<!-- DESIGN TOOL (Nov 24 2026), modelled on mockups/solstice-ui/placements.html: sizes and ground lines for the Well's side-on
+     walking sprites (EQUINOX-ART-WIRING 38), so everyone comes out the same size and stands on the same line.
+     Reads: assets/femc/equinox/data/walk-place.js (EQX_WALK_PLACE, the values the game uses: the base here) and
+     assets/femc/equinox/art/walk/index.js (EQX_WALK_INDEX, what the future cutter has cut: frames <id>-<kind>-<n>.webp).
+     Only repo files. A sheet not cut yet shows the drawn stand-in figure from well-walk.html, marked "stand-in".
+     Adjustments stay in this browser (localStorage eqx-walk-sizes) until "Copy for Claude"; Claude pastes the object into
+     walk-place.js. Stage = 16:9, ground line 82% down, Solar head-to-heel 38% of the stage height. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.frame { background: #000; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.frame .bg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; filter: brightness(.5) saturate(.7); }
+#cv { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; display: block; cursor: pointer; }
+.tag { position: absolute; left: 50%; top: 2cqh; transform: translateX(-50%); z-index: 6; padding: .5cqh 1cqw; border: .15cqh dashed var(--crim); background: rgba(10, 3, 4, .7);
+  font: italic 800 max(10px, 1.7cqh)/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--ash); pointer-events: none; white-space: nowrap; }
+.tag.art { border-style: solid; color: var(--bone); }
+.frameno { position: absolute; right: 1.5cqw; top: 2cqh; z-index: 6; font: italic 900 max(12px, 2.6cqh)/1 var(--loud); letter-spacing: .1em; color: var(--bone); pointer-events: none; }
+.frameno small { color: var(--ash); font-size: .7em; letter-spacing: .2em; margin-left: .4em; }
+
+.panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 22px; margin-top: 14px; }
+@media (max-width: 860px) { .panel { grid-template-columns: minmax(0, 1fr); } }
+.box { background: var(--deep); border-left: 3px solid var(--crim); padding: 12px 14px; min-width: 0; }
+.box h2 { margin: 0 0 10px; font: italic 900 20px/1 var(--loud); letter-spacing: .06em; text-transform: uppercase; color: var(--red2); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0 0 10px; }
+.row:last-child { margin-bottom: 0; }
+.lb { font: 600 12px/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--ash); }
+select { max-width: 100%; background: var(--ink); color: var(--bone); border: 1px solid var(--clot); padding: 7px 8px; font: 600 15px/1.1 var(--body); }
+.b { padding: 9px 12px 8px; min-height: 40px; background: var(--ink); border: 1px solid var(--clot); font: italic 800 15px/1 var(--loud); letter-spacing: .1em; text-transform: uppercase;
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
+.b:hover, .b[aria-pressed="true"] { background: var(--red); color: var(--ink); border-color: var(--red); }
+.b.main { background: var(--red); color: var(--ink); border-color: var(--red); }
+.seg { display: inline-flex; }
+.seg .b + .b { margin-left: -2px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips label { display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px; border: 1px solid var(--blood); font: 600 13px/1 var(--body); cursor: pointer; }
+.chips input { accent-color: var(--red); margin: 0; }
+.chips label:has(input:checked) { border-color: var(--red); color: var(--bone); background: var(--blood); }
+.vals { font: 600 14px/1.5 var(--body); color: #e4d6d0; }
+.vals b { color: var(--bone); }
+.vals .chg { color: var(--red2); font: italic 800 12px/1 var(--loud); letter-spacing: .16em; text-transform: uppercase; margin-left: 6px; }
+.keys { font: 500 13px/1.5 var(--body); color: var(--ash); }
+@media (max-width: 720px) { .tag { top: auto; bottom: 2cqh; } }
+.out { position: fixed; z-index: 50; right: 16px; bottom: 16px; width: min(440px, calc(100% - 32px)); background: var(--deep); border: 1px solid var(--red); padding: 12px; }
+.out[hidden] { display: none; }
+.out p { margin: 0 0 8px; font-size: 14px; }
+.out textarea { width: 100%; height: 150px; background: var(--ink); color: var(--bone); border: 1px solid var(--clot); font: 12px/1.4 ui-monospace, Menlo, monospace; }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="./">‹ All ideas</a>
+  <span class="kick">Equinox · tool · the Well's walk art</span>
+  <h1>Walk <span>sizes</span></h1>
+  <p>Everyone who walks the Well, standing in a row on one ground line beside Solar. Pick someone and a sheet, play it or step its frames, then nudge, resize or mirror until they match. Press <b>Copy for Claude</b> when you're done.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" aria-label="The walk stage: the chosen characters standing on the Well's ground line, Solar first">
+    <img class="bg" id="bg" src="../../assets/femc/bg/eq-well-2.webp" alt="">
+    <canvas id="cv"></canvas>
+    <span class="tag" id="tag">Stand-in figures · drawn, not art</span>
+    <span class="frameno" id="fno"></span>
+    <i class="vig"></i>
+  </div>
+  <div class="panel">
+    <div class="box">
+      <h2>Who and what</h2>
+      <div class="row"><span class="lb">Character</span>
+        <button class="b" type="button" id="pPrev" aria-label="Previous character">‹</button>
+        <select id="who" aria-label="Character"></select>
+        <button class="b" type="button" id="pNext" aria-label="Next character">›</button></div>
+      <div class="row"><span class="lb">Sheet</span><select id="kind" aria-label="Sheet kind"></select>
+        <button class="b" type="button" id="play" aria-pressed="true">Pause</button>
+        <button class="b" type="button" id="fPrev" aria-label="Previous frame">‹ Frame</button>
+        <button class="b" type="button" id="fNext" aria-label="Next frame">Frame ›</button></div>
+      <div class="row"><span class="lb">Backdrop</span><select id="bgSel" aria-label="Backdrop"></select>
+        <button class="b" type="button" id="face" aria-pressed="false">Walking left</button></div>
+      <div class="row"><span class="lb">Also in the row</span></div>
+      <div class="chips" id="line"></div>
+    </div>
+    <div class="box">
+      <h2>Adjust</h2>
+      <div class="row"><span class="lb">Change</span>
+        <span class="seg"><button class="b" type="button" data-scope="kind" aria-pressed="true">This sheet</button><button class="b" type="button" data-scope="*" aria-pressed="false">Whole character</button></span></div>
+      <div class="row">
+        <button class="b" type="button" data-n="x,-1" aria-label="Move left">←</button><button class="b" type="button" data-n="x,1" aria-label="Move right">→</button>
+        <button class="b" type="button" data-n="y,-1" aria-label="Move up">↑</button><button class="b" type="button" data-n="y,1" aria-label="Move down">↓</button>
+        <button class="b" type="button" data-n="s,-1">Smaller</button><button class="b" type="button" data-n="s,1">Bigger</button></div>
+      <div class="row">
+        <button class="b" type="button" data-n="fps,-1">Slower</button><button class="b" type="button" data-n="fps,1">Faster</button>
+        <button class="b" type="button" id="mir">Mirror</button>
+        <button class="b" type="button" id="reset">Reset</button>
+        <button class="b main" type="button" id="copy">Copy for Claude</button></div>
+      <div class="vals" id="vals"></div>
+      <p class="keys">Keys: arrows move (Shift = bigger steps) · [ ] or the wheel over the stage: size · F mirror · R reset · Space play / pause · Z X step frames · - = speed · , . previous / next character · K next sheet. Click a figure to pick it.</p>
+    </div>
+  </div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it's for</h2>
+    <p>The walk sheets are painted one at a time, so some will come out a little big, small, high or low. This page stands everyone on the Well's ground line (82% down the stage) next to Solar, whose head-to-heel is 38% of the stage height. The dashed line is Solar's head; the red one is the picked character's.</p>
+    <p><strong>This sheet</strong> changes only the picked sheet (a jump sheet drawn smaller than the walk, say); <strong>Whole character</strong> changes every sheet of theirs at once. The two add up. Mirror is for a sheet painted facing left. Speed is the frames a second the game plays that sheet at.</p>
+    <p>Values start from the game's file; anything changed is marked and kept in this browser until you copy it.</p>
+  </div>
+  <div>
+    <h2>How the art gets here</h2>
+    <p>When sheets arrive, Claude cuts them (each frame on one canvas with the feet on a shared line), sets first sizes, and you fix anything off here.</p>
+    <p class="art">Files: cut frames <code>assets/femc/equinox/art/walk/&lt;id&gt;-&lt;kind&gt;-0..5.webp</code>, listed in <code>walk/index.js</code> by the cutter; the sizes from this page go in <code>assets/femc/equinox/data/walk-place.js</code>, which <code>well-walk.html</code> reads too. Until a sheet is cut, its drawn stand-in shows (marked).</p>
+  </div>
+</section>
+<div class="out" hidden id="out"><p>Copied. Paste this to Claude (if the copy didn't work, select it here):</p><textarea readonly id="outT"></textarea>
+  <button class="b" type="button" id="outX">Close</button></div>
+
+<script src="../../assets/femc/equinox/data/walk-place.js?v=1"></script>
+<script src="../../assets/femc/equinox/art/walk/index.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var A = '../../assets/femc/', $ = function (s) { return document.querySelector(s); };
+  var BASE = JSON.parse(JSON.stringify(window.EQX_WALK_PLACE || {})), IDX = window.EQX_WALK_INDEX || {};
+  var KEY = 'eqx-walk-sizes';
+  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  /* Sheet kinds (art list 38) and their default speed in frames a second */
+  var KIND = {
+    walk: ['Walk', 9], idle: ['Idle', 1.1], jump: ['Jump', 10], run: ['Run', 15], climb: ['Climb (ladder)', 8], stairs: ['Stairs', 8],
+    drop: ['Drop', 10], sneak: ['Sneak', 7], hurt: ['Hurt', 8], scared: ['Scared', 7], act: ['Doors and things (act)', 6],
+    light: ['Phone light', 3], signal: ['Signals', 10],
+    close: ['Close (one frame)', 1], reach: ['Reach', 5], vanish: ['Vanish', 6], appear: ['Appear', 5], peek: ['Peek', 2], wander: ['Wander', 5]
+  };
+  var PEOPLE = ['walk', 'idle', 'jump', 'run', 'climb', 'stairs', 'drop', 'sneak', 'hurt', 'scared', 'act'];
+  var DREAD_K = ['walk', 'close', 'reach', 'vanish', 'appear', 'peek'];
+  /* Who walks: the fighters (ids of battle/art/poses), the follower, the Shadows on the floors. h = height vs Solar for the
+     stand-in (the cutter's measured s replaces it once a sheet is cut); hair / tint only shape the stand-in. */
+  var CH = {}, ORDER = [];
+  function add(id, nm, grp, h, extra) { CH[id] = Object.assign({ id: id, nm: nm, grp: grp, h: h, off: ORDER.length * 1.3 }, extra || {}); ORDER.push(id); }
+  [['solar', 'Solar', 1, 'long', '#f6efe9'], ['haechan', 'Haechan', 1.06, 'fluffy', '#d7102c'], ['akihiko', 'Akihiko', 1.08, 'fringe', '#9a7f7c'],
+   ['mitsuru', 'Mitsuru', 1.02, 'long', '#d7102c'], ['yukari', 'Yukari', .98, 'bob', '#ff5a5f'], ['junpei', 'Junpei', 1.06, 'fringe', '#9a7f7c'],
+   ['aigis', 'Aigis', 1, 'bob', '#f6efe9'], ['ken', 'Ken', .9, 'fringe', '#ff5a5f'], ['koromaru', 'Koromaru', .37, 'dog', '#f6efe9'],
+   ['jungwon', 'Jungwon', 1.03, 'fringe', '#9a7f7c'], ['jihoon', 'Jihoon', 1.07, 'fringe', '#d7102c'], ['minji', 'Minji', .97, 'bob', '#ff5a5f'],
+   ['shinjiro', 'Shinjiro', 1.12, 'fringe', '#9a7f7c'], ['yunjin', 'Yunjin', .98, 'long', '#d7102c'], ['hyein', 'Hyein', .95, 'long', '#f6efe9'],
+   ['hanni', 'Hanni', .97, 'long', '#ff5a5f']].forEach(function (r) {
+    add(r[0], r[1], 'party', r[2], { hair: r[3], tint: r[4], kinds: r[0] === 'solar' ? PEOPLE.concat(['light', 'signal']) : PEOPLE });
+  });
+  add('dread', 'The follower', 'dread', 1.5, { kinds: DREAD_K });
+  [['mask', 'Mask', 1], ['glove', 'Glove', .5], ['audience', 'Audience', 1], ['net', 'Net', 1], ['uniform', 'Uniform', 1], ['pilgrim', 'Pilgrim', 1],
+   ['windfall', 'Windfall', .5], ['harvester', 'Harvester', 1.5]].forEach(function (r) { add('wander-' + r[0], 'Worn ' + r[1], 'shadow', .86 * r[2], { kinds: ['wander'] }); });
+  add('wander-stalker', 'The Well\'s stalker', 'shadow', 1.2, { kinds: ['wander'] });
+
+  /* ── State ── */
+  var adj;
+  try { adj = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { adj = null; }
+  if (!adj || typeof adj !== 'object') adj = JSON.parse(JSON.stringify(BASE));
+  var UI = { who: 'solar', kind: 'walk', scope: 'kind', play: !RM, fr: 0, left: false, line: ['haechan', 'jungwon', 'minji'], bg: 2 };
+  try { Object.assign(UI, JSON.parse(localStorage.getItem(KEY + '-view') || '{}')); } catch (e) {}
+  if (!CH[UI.who]) UI.who = 'solar';
+  if (CH[UI.who].kinds.indexOf(UI.kind) < 0) UI.kind = CH[UI.who].kinds[0];
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(adj)); localStorage.setItem(KEY + '-view', JSON.stringify({ who: UI.who, kind: UI.kind, scope: UI.scope, line: UI.line, bg: UI.bg, left: UI.left })); } catch (e) {} }
+
+  function get(src, id, k) { return (src[id] && src[id][k]) || {}; }
+  /* What the game would draw for one character's sheet: "*" and the sheet's own, combined */
+  function eff(id, kind, src) {
+    src = src || adj; var a = get(src, id, '*'), b = get(src, id, kind);
+    return { s: (a.s || 1) * (b.s || 1), x: (a.x || 0) + (b.x || 0), y: (a.y || 0) + (b.y || 0), m: (a.m ? 1 : 0) ^ (b.m ? 1 : 0), fps: b.fps || a.fps || KIND[kind][1] };
+  }
+  var r2 = function (v, n) { var p = Math.pow(10, n); return Math.round(v * p) / p; };
+  function tidy(id, sk) {
+    var o = adj[id] && adj[id][sk]; if (!o) return;
+    Object.keys(o).forEach(function (k) { if (!o[k] || (k === 's' && o[k] === 1)) delete o[k]; });
+    if (!Object.keys(o).length) delete adj[id][sk];
+    if (adj[id] && !Object.keys(adj[id]).length) delete adj[id];
+  }
+  function scopeKey() { return UI.scope === '*' ? '*' : UI.kind; }
+  function nudge(k, d) {
+    var id = UI.who, sk = scopeKey(); adj[id] = adj[id] || {}; var o = adj[id][sk] = adj[id][sk] || {};
+    if (k === 's') o.s = r2((o.s || 1) + d * .01, 3);
+    else if (k === 'fps') o.fps = Math.max(1, Math.min(30, r2((o.fps || eff(id, sk === '*' ? UI.kind : sk).fps) + d * (KIND[UI.kind][1] < 3 ? .1 : 1), 1)));
+    else o[k] = r2((o[k] || 0) + d * .25, 2);
+    tidy(id, sk); save(); paint();
+  }
+  function mirror() { var id = UI.who, sk = scopeKey(); adj[id] = adj[id] || {}; var o = adj[id][sk] = adj[id][sk] || {}; o.m = o.m ? 0 : 1; tidy(id, sk); save(); paint(); }
+  function reset() {
+    var id = UI.who, sk = scopeKey(), b = BASE[id] && BASE[id][sk];
+    if (b) { adj[id] = adj[id] || {}; adj[id][sk] = JSON.parse(JSON.stringify(b)); } else if (adj[id]) { delete adj[id][sk]; tidy(id, sk); }
+    if (adj[id] && !Object.keys(adj[id]).length) delete adj[id];
+    save(); paint();
+  }
+  var same = function (a, b) { return JSON.stringify(a || {}) === JSON.stringify(b || {}); };
+
+  /* ── Cut art (walk/index.js): frames <id>-<kind>-<n>.webp ── */
+  var IMG = {};
+  function artOf(id, kind) {
+    var ix = IDX[id] && IDX[id][kind]; if (!ix || typeof ix !== 'object') return null;
+    var n = ix.n || 6, key = id + '-' + kind;
+    if (!IMG[key]) { IMG[key] = []; for (var i = 0; i < n; i++) { var im = new Image(); im.src = A + 'equinox/art/walk/' + id + '-' + kind + '-' + i + '.webp?v=' + (ix.v || 1); IMG[key].push(im); } }
+    return { ix: ix, ims: IMG[key], n: n };
+  }
+  function baseH(id) { return (IDX[id] && IDX[id].s) || CH[id].h; }
+
+  /* ── Stand-in figures (from well-walk.html: articulated silhouettes), drawn in units where Solar is ~70 tall ── */
+  var now = 0;
+  function J(x, y, a, l, f) { return [x + Math.sin(a) * l * f, y + Math.cos(a) * l]; }
+  var JPOSE = [
+    { th: [.95, .7], kn: [1.7, 1.5], ua: [-.75, -.55], fa: [.35, .35], lean: .45 }, { th: [-.35, .12], kn: [.15, .5], ua: [2.4, 1.95], fa: [.2, .2], lean: .14 },
+    { th: [1.1, -.15], kn: [1.55, .35], ua: [2.6, -.5], fa: [.3, .45], lean: .05 }, { th: [.9, .55], kn: [1.75, 1.4], ua: [1.75, 1.25], fa: [.6, .6], lean: 0 },
+    { th: [.35, -.22], kn: [.55, .3], ua: [2.5, 2.1], fa: [.2, .25], lean: -.08 }, { th: [1.05, .8], kn: [1.95, 1.7], ua: [.9, .6], fa: [.5, .5], lean: .5 }
+  ];
+  function rig(id, o) {
+    var ch = CH[id], k = 1, t = now + ch.off, q = o.ph, x = 0, y = 0, f = 1;
+    var LT = 16 * k, LS = 16 * k, TOR = 22 * k, UA = 11 * k, FA = 10 * k, HR = 7.2 * k;
+    var th = [0, 0], kn = [0, 0], ua = [0, 0], fa = [0, 0], lean = 0, bob = 0, br = 0, i;
+    var jp = o.jf >= 0 && o.st !== 'climb' && o.st !== 'fall' ? JPOSE[o.jf] : null;
+    if (jp) { for (i = 0; i < 2; i++) { th[i] = jp.th[i]; kn[i] = jp.kn[i]; ua[i] = jp.ua[i]; fa[i] = ua[i] + jp.fa[i]; } lean = jp.lean; }
+    else if (o.st === 'climb') { for (i = 0; i < 2; i++) { var qc = q + i * Math.PI; th[i] = .5 + .35 * Math.sin(qc); kn[i] = 1.1; ua[i] = 2.75 + .28 * Math.sin(qc + Math.PI); fa[i] = ua[i] + .2; } }
+    else if (o.st === 'fall') { for (i = 0; i < 2; i++) { th[i] = -.2 + i * .55; kn[i] = .9; ua[i] = 2.3 + .4 * Math.sin(q * 3 + i * 2); fa[i] = ua[i] + .5; } }
+    else if (o.moving) {
+      var run = o.run, amp = run ? .75 : .42; lean = run ? .22 : .05; bob = (run ? 3.4 : 1.8) * Math.abs(Math.sin(q));
+      for (i = 0; i < 2; i++) { var qq = q + i * Math.PI; th[i] = amp * Math.sin(qq); kn[i] = .12 + (run ? 1.3 : .7) * Math.max(0, Math.cos(qq));
+        ua[i] = -amp * .85 * Math.sin(qq); fa[i] = ua[i] + (run ? 1.1 : .32) + .15 * Math.max(0, -Math.sin(qq)); }
+    } else {
+      br = o.br || 0;
+      for (i = 0; i < 2; i++) { th[i] = i ? .07 : -.07; kn[i] = .05; ua[i] = (i ? -.06 : .06); fa[i] = ua[i] + .14; }
+      if (o.arms) { ua[1] = o.arms; fa[1] = ua[1] + .3; }
+    }
+    if (o.phone && o.st !== 'climb' && o.st !== 'fall') { ua[1] = 1.15 - (o.sweep || 0) * .7; fa[1] = ua[1] + .43; }
+    var hipDy = -(LT + LS) * .96 + bob;
+    if (jp) { var lowF = 0; for (i = 0; i < 2; i++) lowF = Math.max(lowF, Math.cos(th[i]) * LT + Math.cos(th[i] - kn[i]) * LS); hipDy = -lowF; }
+    var hip = [x, y + hipDy], knee = [], foot = [], elb = [], hand = [];
+    for (i = 0; i < 2; i++) { knee[i] = J(hip[0], hip[1], th[i], LT, f); foot[i] = J(knee[i][0], knee[i][1], th[i] - kn[i], LS, f); }
+    var top = [hip[0] + Math.sin(lean) * TOR * f, hip[1] - Math.cos(lean) * TOR - br], sh = [top[0], top[1] + 2.5 * k];
+    for (i = 0; i < 2; i++) { elb[i] = J(sh[0], sh[1], ua[i], UA, f); hand[i] = J(elb[i][0], elb[i][1], fa[i], FA, f); }
+    var head = [top[0] + Math.sin(lean) * (HR + 3) * f, top[1] - HR - 2.5 * k];
+    return { id: id, k: k, f: f, hf: o.look ? -f : f, hip: hip, knee: knee, foot: foot, top: top, sh: sh, elb: elb, hand: hand[1], hands: hand, head: head, HR: HR, q: q, o: o };
+  }
+  function seg2(c, a, b, w) { c.lineWidth = w; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+  function limb(c, a, b, d, w) { c.lineWidth = w; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.lineTo(d[0], d[1]); c.stroke(); }
+  function shapes(c, r, add) {
+    var k = r.k, i;
+    c.lineWidth = 3.4 * k + add; c.beginPath(); c.moveTo(r.hip[0] - r.f * 2, r.hip[1] - 4); c.quadraticCurveTo(r.hip[0] - r.f * 5, r.hip[1] + 3, r.hip[0] - r.f * 6, r.hip[1] + 9); c.stroke();
+    limb(c, r.sh, r.elb[0], r.hands[0], 4.4 * k + add);
+    limb(c, r.hip, r.knee[0], r.foot[0], 6 * k + add);
+    seg2(c, [r.hip[0], r.hip[1] + 2], r.top, 11 * k + add);
+    limb(c, r.hip, r.knee[1], r.foot[1], 6 * k + add);
+    for (i = 0; i < 2; i++) seg2(c, r.foot[i], [r.foot[i][0] + 4 * k * r.f, r.foot[i][1]], 3.6 * k + add);
+    var hx = r.head[0], hy = r.head[1], R = r.HR + add / 2, hf = r.hf;
+    c.beginPath(); c.arc(hx, hy, R, 0, 7); c.fill();
+    c.beginPath(); c.moveTo(hx + hf * (R - 1), hy - 1); c.lineTo(hx + hf * (R + 2.2), hy + 1.6); c.lineTo(hx + hf * (R - 1), hy + 3); c.fill();
+    var hair = CH[r.id].hair;
+    if (hair === 'long') {
+      c.beginPath(); c.arc(hx - hf, hy - 1, R + 1, 0, 7); c.fill();
+      c.lineWidth = 4.6 * k + add; c.beginPath(); c.moveTo(hx - hf * R * .7, hy - R * .5); c.quadraticCurveTo(hx - hf * (R + 7), hy + 2, hx - hf * (R + 10), hy + 15 * k); c.stroke();
+    } else if (hair === 'fluffy') {
+      [[-.55, -.75], [.1, -.95], [.65, -.6], [-.9, -.15]].forEach(function (p) { c.beginPath(); c.arc(hx + p[0] * R * hf, hy + p[1] * R, R * .55 + add / 2, 0, 7); c.fill(); });
+    } else if (hair === 'fringe') {
+      c.beginPath(); c.arc(hx - hf * .8, hy - 1.2, R + .6, Math.PI, 2 * Math.PI); c.fill();
+      c.beginPath(); c.moveTo(hx - hf * R, hy - R * .7); c.lineTo(hx + hf * (R + 1.5), hy - R * .55); c.lineTo(hx + hf * (R * .5), hy + 1.5); c.fill();
+    } else if (hair === 'bob') {
+      c.beginPath(); c.arc(hx - hf * .6, hy - .8, R + 1.4, Math.PI * .95, Math.PI * 2.05); c.fill();
+      c.beginPath(); c.rect(hf > 0 ? hx - R - 1.6 : hx - 1, hy - 2, R + 2.6, R + 3); c.fill();
+    }
+    limb(c, r.sh, r.elb[1], r.hands[1], 4.4 * k + add);
+  }
+  /* One frame of a sheet kind as stand-in pose options (rough: the real sheets decide) */
+  function poseFor(id, kind, fr) {
+    var ph = fr / 6 * 2 * Math.PI, o = { ph: ph, jf: -1, st: 'walk', moving: false, run: false, look: 0, phone: id === 'solar', br: 0, sq: 1, lift: 0 };
+    if (kind === 'walk' || kind === 'stairs') o.moving = true;
+    else if (kind === 'run') { o.moving = true; o.run = true; }
+    else if (kind === 'sneak') { o.moving = true; o.sq = .74; o.ph = ph; }
+    else if (kind === 'scared') { o.moving = fr > 0 && fr < 5; o.ph = -ph; o.look = 1; }
+    else if (kind === 'jump') { o.jf = fr; o.lift = [0, 0, 6, 10, 6, 0][fr]; }
+    else if (kind === 'climb') o.st = 'climb';
+    else if (kind === 'drop') { if (fr === 1 || fr === 2) o.st = 'fall'; else if (fr === 3) o.jf = 5; else if (fr === 4) o.jf = 0; }
+    else if (kind === 'hurt') { if (fr < 2) o.st = 'fall'; else if (fr < 4) o.jf = 5; else if (fr === 4) o.jf = 0; }
+    else if (kind === 'idle') { o.br = fr === 1 ? .9 : 0; o.look = fr === 2 ? 1 : 0; if (fr === 3) o.arms = 2.3; if (fr === 4) o.jf = 0; if (fr === 5 && id === 'solar') o.sweep = -.6; }
+    else if (kind === 'act') { if (fr < 2) o.arms = 1.5; if (fr === 2) o.jf = 0; if (fr === 4) o.arms = 2.8; if (fr === 5) o.look = 1; }
+    else if (kind === 'light') { o.sweep = [-.45, 0, .6, 0, 0, .9][fr]; if (fr === 3) o.jf = 0; }
+    else if (kind === 'signal') { o.look = fr < 3 ? fr % 2 : 0; if (fr === 4) o.arms = 2; }
+    if (o.jf >= 0 && kind !== 'jump') o.phone = false;
+    return o;
+  }
+  function drawPerson(c, id, kind, fr) {
+    if (CH[id].hair === 'dog') return drawDog(c, kind, fr);
+    var o = poseFor(id, kind, fr), r = rig(id, o);
+    c.save(); c.translate(0, -o.lift); if (o.sq !== 1) c.scale(1, o.sq);
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    c.strokeStyle = c.fillStyle = CH[id].tint; c.globalAlpha = .85; shapes(c, r, 2.6);
+    c.globalAlpha = 1; c.strokeStyle = c.fillStyle = '#0b0304'; shapes(c, r, 0);
+    if (o.phone && o.st !== 'climb' && o.st !== 'fall') { c.fillStyle = '#f6efe9'; c.shadowColor = '#f6efe9'; c.shadowBlur = 8; c.fillRect(r.hand[0] - 1.5, r.hand[1] - 3, 3, 6); c.shadowBlur = 0; }
+    c.restore();
+  }
+  // Koromaru: a small dog shape, ~26 units tall (0.37 of Solar), four legs on the walk cycle
+  function drawDog(c, kind, fr) {
+    var ph = fr / 6 * 2 * Math.PI, mv = kind !== 'idle' && kind !== 'act' && kind !== 'close', run = kind === 'run', lift = kind === 'jump' ? [0, 2, 8, 12, 8, 0][fr] : 0;
+    function body(add, col) {
+      c.strokeStyle = c.fillStyle = col; c.lineCap = 'round';
+      [[-11, 0], [-7, Math.PI], [7, Math.PI / 2], [11, Math.PI * 1.5]].forEach(function (l) { var a = mv ? Math.sin(ph + l[1]) * (run ? .6 : .35) : 0;
+        c.lineWidth = 3 + add; c.beginPath(); c.moveTo(l[0], -12); c.lineTo(l[0] + Math.sin(a) * 9, -12 + Math.cos(a) * 12); c.stroke(); });
+      c.beginPath(); c.ellipse(0, -15, 14 + add / 2, 6 + add / 2, 0, 0, 7); c.fill();
+      c.beginPath(); c.arc(14, -22, 5.5 + add / 2, 0, 7); c.fill();
+      c.beginPath(); c.moveTo(16, -26); c.lineTo(15, -30 - add / 2); c.lineTo(19, -26); c.fill();
+      c.lineWidth = 2.6 + add; c.beginPath(); c.moveTo(-13, -17); c.quadraticCurveTo(-19, -22, -18, -27 + (mv ? Math.sin(ph * 2) * 2 : 0)); c.stroke();
+    }
+    c.save(); c.translate(0, -lift); body(2.4, CH.koromaru.tint); body(0, '#0b0304'); c.restore();
+  }
+  // The follower: tall and thin, red eyes, ~105 units (1.5x a person)
+  function drawDread(c, kind, fr) {
+    var sw = Math.sin(fr / 6 * 2 * Math.PI), a = kind === 'vanish' ? 1 - fr / 6 : kind === 'appear' ? (fr + 1) / 6 : 1, reach = kind === 'reach' ? fr / 5 : 0;
+    c.save(); c.globalAlpha = a; c.fillStyle = c.strokeStyle = '#000'; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(-6, 0); c.lineTo(-3 + (kind === 'walk' ? sw * 4 : 0), -44); c.lineTo(3, -44); c.lineTo(6 - (kind === 'walk' ? sw * 4 : 0), 0); c.fill();
+    c.beginPath(); c.moveTo(-9, -44); c.quadraticCurveTo(-11, -80, -4, -92); c.lineTo(5, -92); c.quadraticCurveTo(11, -80, 9, -44); c.fill();
+    c.lineWidth = 4; c.beginPath(); c.moveTo(6, -86); c.quadraticCurveTo(12 + reach * 20, -66 + reach * -6, 10 + reach * 34, -40 - reach * 26); c.stroke();
+    c.beginPath(); c.moveTo(-6, -86); c.quadraticCurveTo(-11, -64, -9, -36); c.stroke();
+    c.beginPath(); c.ellipse(1, -98, 6.5, 8, 0, 0, 7); c.fill();
+    c.fillStyle = '#ff2a2a'; c.shadowColor = '#ff2a2a'; c.shadowBlur = 6; c.fillRect(1, -100, 2, 2); c.fillRect(5, -100, 2, 2); c.shadowBlur = 0;
+    c.strokeStyle = 'rgba(143,11,31,.7)'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(-9, -44); c.quadraticCurveTo(-11, -80, -4, -92); c.stroke();
+    if (kind === 'peek') { c.globalAlpha = 1; c.fillStyle = '#050102'; c.fillRect(-14, -110, 18, 110); c.strokeStyle = 'rgba(74,10,18,.9)'; c.lineWidth = 1; c.strokeRect(-14, -110, 18, 110); }
+    c.restore();
+  }
+  // A Worn Shadow on the floor: a dark mass with red eyes, ~60 units at 1x
+  function drawShade(c, fr, notice) {
+    var bob = Math.sin(fr / 6 * 2 * Math.PI) * 2, lean = fr >= 4 ? .25 : 0;
+    c.save(); c.rotate(lean); c.fillStyle = '#060102';
+    c.beginPath(); c.moveTo(-20, 0);
+    for (var i = 0; i <= 8; i++) { var t = i / 8, x = -20 + t * 40, y = -48 - Math.sin(t * Math.PI) * 14 + Math.sin(t * 9 + fr) * 3 + bob; if (i === 0) c.lineTo(-22, -30 + bob); c.lineTo(x, y); }
+    c.lineTo(22, -26 + bob); c.lineTo(20, 0);
+    for (var j = 0; j < 5; j++) c.lineTo(16 - j * 9, (j % 2 ? -5 : 0));
+    c.fill(); c.strokeStyle = 'rgba(143,11,31,.75)'; c.lineWidth = 1.4; c.stroke();
+    var big = notice ? 1.8 : 1; c.fillStyle = '#ff2a2a'; c.shadowColor = '#ff2a2a'; c.shadowBlur = 8;
+    c.beginPath(); c.arc(4, -40 + bob, 1.8 * big, 0, 7); c.arc(12, -40 + bob, 1.8 * big, 0, 7); c.fill(); c.shadowBlur = 0;
+    c.restore();
+  }
+
+  /* ── The stage ── */
+  var F = $('#F'), cv = $('#cv'), cx = cv.getContext('2d'), W = 0, H = 0, dpr = 1, hits = [];
+  function size() { dpr = Math.min(2, window.devicePixelRatio || 1); var w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr); if (w !== W || h !== H) { W = cv.width = w; H = cv.height = h; } }
+  function row() {
+    var r = ['solar'];
+    if (UI.who !== 'solar') r.push(UI.who);
+    UI.line.forEach(function (id) { if (r.indexOf(id) < 0) r.push(id); });
+    return r;
+  }
+  // a figure's kind: the picked sheet when it has one, else its standing sheet
+  function kindFor(id) { var ks = CH[id].kinds; return ks.indexOf(UI.kind) >= 0 ? UI.kind : ks.indexOf('idle') >= 0 ? 'idle' : ks[0]; }
+  var clock = 0;
+  function frameOf(id, kind, n) { if (!UI.play) return UI.fr % n; return Math.floor(clock * eff(id, kind).fps) % n; }
+  function render() {
+    size(); if (!W || !H) return;
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, W, H);
+    var G = H * .82, SOL = H * .38, ids = row();
+    // floor under the ground line
+    var g = cx.createLinearGradient(0, G, 0, H); g.addColorStop(0, 'rgba(10,3,4,.72)'); g.addColorStop(1, 'rgba(10,3,4,.95)'); cx.fillStyle = g; cx.fillRect(0, G, W, H - G);
+    // spacing by each figure's rough width (half-widths as a share of its height), squeezed to fit the stage
+    var half = ids.map(function (id) { var e = eff(id, kindFor(id)), g = CH[id].grp; return SOL * baseH(id) * e.s * (g === 'shadow' ? .42 : g === 'dread' ? .2 : CH[id].hair === 'dog' ? .7 : .3) + H * .015; });
+    var tot = half.reduce(function (a, v) { return a + 2 * v; }, 0), sq = Math.min(1, W * .94 / tot), xs = [], acc = (W - tot * sq) / 2;
+    half.forEach(function (h) { xs.push(acc + h * sq); acc += 2 * h * sq; });
+    var pickTop = null, solTop = null; hits = [];
+    ids.forEach(function (id, i) {
+      var kind = kindFor(id), e = eff(id, kind), x = xs[i] + (UI.left ? -1 : 1) * e.x / 100 * H, y = G + e.y / 100 * H;
+      var hgt = SOL * baseH(id) * e.s, flip = (UI.left ? -1 : 1) * (e.m ? -1 : 1), art = artOf(id, kind), fr, drawn = false;
+      cx.save();
+      if (art) {
+        fr = frameOf(id, kind, art.n); var im = art.ims[fr], ix = art.ix, k = hgt / (ix.fig || ix.h);
+        if (im && im.complete && im.naturalWidth) { cx.translate(x, y); cx.scale(flip, 1); cx.drawImage(im, -ix.ax * k, -ix.gy * k, ix.w * k, ix.h * k); drawn = true; }
+      }
+      if (!drawn) {
+        fr = frameOf(id, kind, 6);
+        // the stand-in's own head-to-heel in drawing units: person 70, Koromaru 31, the follower 106, a Shadow 62
+        var nat = CH[id].grp === 'dread' ? 106 : CH[id].grp === 'shadow' ? 62 : CH[id].hair === 'dog' ? 31 : 70, unit = hgt / nat;
+        cx.translate(x, y); cx.scale(flip * unit, unit);
+        if (CH[id].grp === 'dread') drawDread(cx, kind, fr);
+        else if (CH[id].grp === 'shadow') drawShade(cx, fr, fr === 3);
+        else drawPerson(cx, id, kind, fr);
+      }
+      cx.restore();
+      var top = y - hgt;
+      if (id === 'solar') solTop = top;
+      if (id === UI.who) pickTop = top;
+      hits.push({ id: id, x0: x - half[i] * sq, x1: x + half[i] * sq, y0: top, y1: y + 4 });
+      // name (and "stand-in") under the feet
+      var fs = Math.max(10 * dpr, H * .022);
+      if (sq < .8 && id !== 'solar' && id !== UI.who) return;   // crowded: names only for Solar and the picked one
+      cx.font = 'italic 800 ' + fs + 'px "Barlow Condensed", "Arial Narrow", sans-serif'; cx.textAlign = 'center';
+      cx.fillStyle = id === UI.who ? '#ff5a5f' : '#f6efe9'; cx.fillText(CH[id].nm.toUpperCase(), x, G + fs * 1.5);
+      if (!drawn) { cx.fillStyle = '#9a7f7c'; cx.font = '600 ' + (fs * .8) + 'px "Barlow Semi Condensed", sans-serif'; cx.fillText('stand-in', x, G + fs * 2.6); }
+      if (id === UI.who) { cx.fillStyle = '#d7102c'; cx.beginPath(); cx.moveTo(x, G + fs * .25); cx.lineTo(x - fs * .4, G + fs * .25 + fs * .45); cx.lineTo(x + fs * .4, G + fs * .25 + fs * .45); cx.fill(); }
+    });
+    // guides: ground line, Solar's head, the picked character's head
+    var lab = Math.max(10 * dpr, H * .02);
+    cx.font = '600 ' + lab + 'px "Barlow Semi Condensed", sans-serif'; cx.textAlign = 'left';
+    function line(yy, col, dash, txt) { cx.strokeStyle = col; cx.lineWidth = Math.max(1, dpr); cx.setLineDash(dash); cx.beginPath(); cx.moveTo(0, yy); cx.lineTo(W, yy); cx.stroke(); cx.setLineDash([]);
+      cx.fillStyle = col; cx.fillText(txt, 8 * dpr, yy - 4 * dpr); }
+    line(G, '#d7102c', [], 'ground · 82%');
+    if (solTop !== null) line(solTop, 'rgba(246,239,233,.75)', [6 * dpr, 5 * dpr], 'Solar\'s head · 38%');
+    if (pickTop !== null && UI.who !== 'solar') line(pickTop, 'rgba(255,90,95,.9)', [3 * dpr, 4 * dpr], CH[UI.who].nm + '\'s head · ' + r2((G - pickTop) / H * 100, 1) + '%');
+  }
+
+  /* ── Controls ── */
+  var who = $('#who'), kindSel = $('#kind'), bgSel = $('#bgSel');
+  who.innerHTML = [['party', 'The party'], ['dread', 'The follower'], ['shadow', 'Shadows on the floors']].map(function (g) {
+    return '<optgroup label="' + g[1] + '">' + ORDER.filter(function (id) { return CH[id].grp === g[0]; }).map(function (id) { return '<option value="' + id + '">' + CH[id].nm + '</option>'; }).join('') + '</optgroup>';
+  }).join('');
+  for (var b = 1; b <= 8; b++) bgSel.insertAdjacentHTML('beforeend', '<option value="' + b + '">Well block ' + b + '</option>');
+  $('#line').innerHTML = ORDER.filter(function (id) { return id !== 'solar'; }).map(function (id) {
+    return '<label><input type="checkbox" value="' + id + '"' + (UI.line.indexOf(id) >= 0 ? ' checked' : '') + '>' + CH[id].nm + '</label>'; }).join('');
+  $('#line').addEventListener('change', function () { UI.line = Array.prototype.map.call(document.querySelectorAll('#line input:checked'), function (i) { return i.value; }); save(); paint(); });
+  function fillKinds() { kindSel.innerHTML = CH[UI.who].kinds.map(function (k) { return '<option value="' + k + '">' + KIND[k][0] + (artOf(UI.who, k) ? '' : ' · stand-in') + '</option>'; }).join(''); kindSel.value = UI.kind; }
+  function pick(id) { UI.who = id; if (CH[id].kinds.indexOf(UI.kind) < 0) UI.kind = CH[id].kinds.indexOf('walk') >= 0 ? 'walk' : CH[id].kinds[0]; fillKinds(); save(); paint(); }
+  function stepWho(d) { var i = ORDER.indexOf(UI.who); pick(ORDER[(i + d + ORDER.length) % ORDER.length]); }
+  function stepKind(d) { var ks = CH[UI.who].kinds, i = ks.indexOf(UI.kind); UI.kind = ks[(i + d + ks.length) % ks.length]; kindSel.value = UI.kind; save(); paint(); }
+  function stepFrame(d) { if (UI.play) { UI.fr = frameOf(UI.who, UI.kind, 6); setPlay(false); } UI.fr = (UI.fr + d + 6) % 6; paint(); }
+  function setPlay(on) { UI.play = on; var p = $('#play'); p.textContent = on ? 'Pause' : 'Play'; p.setAttribute('aria-pressed', on ? 'true' : 'false'); paint(); }
+  who.addEventListener('change', function () { pick(who.value); });
+  kindSel.addEventListener('change', function () { UI.kind = kindSel.value; save(); paint(); });
+  bgSel.addEventListener('change', function () { UI.bg = +bgSel.value; $('#bg').src = A + 'bg/eq-well-' + UI.bg + '.webp'; save(); });
+  $('#pPrev').addEventListener('click', function () { stepWho(-1); }); $('#pNext').addEventListener('click', function () { stepWho(1); });
+  $('#fPrev').addEventListener('click', function () { stepFrame(-1); }); $('#fNext').addEventListener('click', function () { stepFrame(1); });
+  $('#play').addEventListener('click', function () { setPlay(!UI.play); });
+  $('#face').addEventListener('click', function () { UI.left = !UI.left; this.setAttribute('aria-pressed', UI.left ? 'true' : 'false'); save(); paint(); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-scope]'), function (bt) {
+    bt.addEventListener('click', function () { UI.scope = bt.getAttribute('data-scope'); save(); paint(); }); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-n]'), function (bt) {
+    bt.addEventListener('click', function () { var p = bt.getAttribute('data-n').split(','); nudge(p[0], +p[1]); }); });
+  $('#mir').addEventListener('click', mirror); $('#reset').addEventListener('click', reset);
+  cv.addEventListener('click', function (e) {
+    var r = cv.getBoundingClientRect(), x = (e.clientX - r.left) * dpr, y = (e.clientY - r.top) * dpr;
+    for (var i = hits.length - 1; i >= 0; i--) { var h = hits[i]; if (x >= h.x0 && x <= h.x1 && y >= h.y0 && y <= h.y1) { if (h.id !== UI.who) pick(h.id); return; } }
+  });
+  cv.addEventListener('wheel', function (e) { e.preventDefault(); nudge('s', e.deltaY < 0 ? 1 : -1); }, { passive: false });
+  addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey || !$('#out').hidden) return;
+    var k = e.key, m = e.shiftKey ? 4 : 1;
+    var map = { ArrowLeft: ['x', -m], ArrowRight: ['x', m], ArrowUp: ['y', -m], ArrowDown: ['y', m], '[': ['s', -m], ']': ['s', m], '-': ['fps', -1], '=': ['fps', 1] };
+    var act = map[k] || ({ f: 1, F: 1, r: 1, R: 1, ' ': 1, z: 1, Z: 1, x: 1, X: 1, ',': 1, '.': 1, k: 1, K: 1 }[k] ? k : null);
+    if (!act) return;
+    if (e.target && e.target.matches && e.target.matches('select, input')) e.target.blur();
+    e.preventDefault();
+    if (map[k]) nudge(map[k][0], map[k][1]);
+    else if (k === 'f' || k === 'F') mirror();
+    else if (k === 'r' || k === 'R') reset();
+    else if (k === ' ') setPlay(!UI.play);
+    else if (k === 'z' || k === 'Z') stepFrame(-1); else if (k === 'x' || k === 'X') stepFrame(1);
+    else if (k === ',') stepWho(-1); else if (k === '.') stepWho(1);
+    else if (k === 'k') stepKind(1); else if (k === 'K') stepKind(-1);
+  });
+  $('#copy').addEventListener('click', function () {
+    var text = 'Walk sizes: ' + JSON.stringify(adj);
+    $('#outT').value = text; $('#out').hidden = false;
+    try { navigator.clipboard.writeText(text).catch(function () { $('#outT').select(); }); } catch (e) { $('#outT').select(); }
+  });
+  $('#outX').addEventListener('click', function () { $('#out').hidden = true; });
+
+  function fmt(o) { return 'size <b>' + (o.s || 1).toFixed(2) + '</b> · x <b>' + (o.x || 0) + '</b> · y <b>' + (o.y || 0) + '</b>' + (o.m ? ' · <b>mirrored</b>' : '') + (o.fps ? ' · <b>' + o.fps + '</b> fps' : ''); }
+  function paint() {
+    var id = UI.who, kd = UI.kind, e = eff(id, kd), base = eff(id, kd, BASE);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-scope]'), function (bt) { bt.setAttribute('aria-pressed', bt.getAttribute('data-scope') === UI.scope ? 'true' : 'false'); });
+    var chA = !same(get(adj, id, '*'), get(BASE, id, '*')), chK = !same(get(adj, id, kd), get(BASE, id, kd));
+    $('#vals').innerHTML = '<div>Whole ' + CH[id].nm + ': ' + fmt(get(adj, id, '*')) + (chA ? '<span class="chg">changed</span>' : '') + '</div>'
+      + '<div>' + KIND[kd][0] + ' sheet: ' + fmt(get(adj, id, kd)) + (chK ? '<span class="chg">changed</span>' : '') + '</div>'
+      + '<div>Drawn: size <b>' + e.s.toFixed(2) + '</b> × ' + baseH(id) + ' of Solar · x <b>' + r2(e.x, 2) + '</b> · y <b>' + r2(e.y, 2) + '</b> (% of stage height) · <b>' + e.fps + '</b> fps'
+      + (e.m ? ' · mirrored' : '') + (same(e, base) ? ' · <span style="color:var(--ash)">as in the game file</span>' : '') + '</div>';
+    var art = artOf(id, kd), tg = $('#tag'); tg.textContent = art ? 'Cut art · ' + KIND[kd][0] : 'Stand-in figures · drawn, not art'; tg.classList.toggle('art', !!art);
+    who.value = id; bgSel.value = UI.bg; $('#face').setAttribute('aria-pressed', UI.left ? 'true' : 'false');
+    if (!UI.play) render();
+  }
+  var last = 0;
+  function loop(ts) {
+    var dt = Math.min(.1, (ts - last) / 1000 || 0); last = ts; now += dt;
+    if (UI.play) clock += dt;
+    render();
+    var fr = UI.play ? frameOf(UI.who, UI.kind, (artOf(UI.who, UI.kind) || { n: 6 }).n) : UI.fr;
+    $('#fno').innerHTML = 'Frame ' + fr + '<small>of 0-5</small>';
+    requestAnimationFrame(loop);
+  }
+  $('#bg').src = A + 'bg/eq-well-' + UI.bg + '.webp';
+  fillKinds(); setPlay(UI.play); paint();
+  requestAnimationFrame(loop);
+  window.__walkSizes = { state: function () { return { ui: UI, adj: adj, eff: eff(UI.who, UI.kind) }; } };
+})();
+</script>
+</body>
+</html>

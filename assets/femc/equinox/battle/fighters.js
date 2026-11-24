@@ -245,4 +245,27 @@
     FA.dir[id] = 'assets/femc/equinox/art/poses/'; FA.poses[id] = b.scale; FA.hand[id] = b.hand; FA.hand2[id] = b.hand2;
     if (!FA.poses2.includes(id)) FA.poses2.push(id);
   });
+
+  /* ── Kat's placement fixes (Nov 24 2026; EQUINOX-TECH.md "Battle body sizes") ──
+     equinox/data/body-place.js (window.EQX_BODY_PLACE, loaded right before this file; its header has the format), made on
+     mockups/equinox-ideas/battle-sizes.html. Each entry overrides that fighter's rows: scale → FA.poses, x → FA.shift (%),
+     hand / hand2 → FA.hand / FA.hand2, y → a --pdy rule added below (only when some entry sets y). Empty or missing = no change. */
+  let PL = W.EQX_BODY_PLACE;
+  try { if (!PL && W.parent !== W) PL = W.parent.EQX_BODY_PLACE; } catch (e) {}
+  const okPt = p => Array.isArray(p) && p.length === 2 && p.every(n => typeof n === 'number' && n >= 0 && n <= 1);
+  const lift = [];
+  Object.entries(PL || {}).forEach(([id, p]) => {
+    if (!p || typeof p !== 'object' || !FA.poses[id]) return;
+    if (typeof p.scale === 'number' && p.scale > 0) FA.poses[id] = p.scale;
+    if (typeof p.x === 'number') FA.shift[id] = p.x + '%';
+    if (okPt(p.hand)) FA.hand[id] = p.hand;
+    if (okPt(p.hand2)) FA.hand2[id] = p.hand2;
+    if (typeof p.y === 'number' && p.y) lift.push(`body .bt-fighter img.posed[data-mid="${id}"] { --pdy: ${p.y}%; }`);
+  });
+  if (lift.length && W.document && W.document.head) {
+    const st = W.document.createElement('style'); st.id = 'eqx-body-place';
+    st.textContent = 'body .bt-fighter img.posed { transform: translate(var(--pdx, 0%), var(--pdy, 0%)) scale(var(--pz, 1)); }\n' + lift.join('\n');
+    W.document.head.appendChild(st);
+  }
+  FA.placed = PL ? Object.keys(PL) : []; // tests / the sizes page: which fighters the file touched
 })();

@@ -177,6 +177,7 @@
     <p class="art">Swap-in for art: the script has a <code>SPRITES</code> map, empty now. Per character id it takes up to five sheets, <code>walk</code>, <code>run</code>, <code>jump</code>, <code>climb</code> and <code>idle</code> (each transparent, a 3 × 2 grid facing right, mirrored for left; the jump sheet is crouch, take-off, rise, peak, fall, land), matching the art list's section 38. Each kind a character has replaces the stand-in for that move; the rest fall back. Mapping onto the game is in <code>IDEAS.md</code>.</p>
   </div>
 </section>
+<script src="../../assets/femc/equinox/data/walk-place.js?v=1"></script>
 <script>
 (function () {
   'use strict';
@@ -812,15 +813,25 @@
     if ((s = sheetFor(id, 'idle'))) return { s: s, fr: o.look ? 2 : Math.abs(o.sweep) > .15 ? 5 : Math.floor((now + CH[id].off) / 1.7) % 2 };
     s = sheetFor(id, 'walk'); return s ? { s: s, fr: 0 } : null;
   }
+  /* Kat's sizes from walk-sizes.html (assets/femc/equinox/data/walk-place.js, header there): per character "*" and per sheet
+     kind; x / y are % of a stage where Solar is 38 tall, so here (Solar 78 world units) one is 78 / 38 units. Mirror applies
+     to art only (the stand-ins are drawn facing the right way already). */
+  var PLACE = window.EQX_WALK_PLACE || {};
+  function kindOf(o) { return o.jf >= 0 ? 'jump' : o.st === 'climb' ? 'climb' : o.st === 'fall' ? 'drop' : o.moving ? (o.run ? 'run' : 'walk') : 'idle'; }
+  function placeOf(id, kind) {
+    var a = (PLACE[id] && PLACE[id]['*']) || {}, b = (PLACE[id] && PLACE[id][kind]) || {};
+    return { s: (a.s || 1) * (b.s || 1), x: (a.x || 0) + (b.x || 0), y: (a.y || 0) + (b.y || 0), m: (a.m ? 1 : 0) ^ (b.m ? 1 : 0) };
+  }
   function drawFig(id, x, y, f, o, alpha, rim) {
     if (alpha <= .01) return;
-    var pk = spritePick(id, o);
+    var pk = spritePick(id, o), pl = placeOf(id, kindOf(o)), pu = 78 / 38;
     cx.save(); cx.globalAlpha = alpha;
+    if (pl.s !== 1 || pl.x || pl.y) { cx.translate(x + pl.x * pu * f, y + pl.y * pu); cx.scale(pl.s, pl.s); cx.translate(-x, -y); }
     if (o.sq) { var sq = RM ? o.sq * .4 : o.sq; cx.translate(x, y); cx.scale(1 + .1 * sq, 1 - .15 * sq); cx.translate(-x, -y); }   // squash (+) / stretch (−) about the feet
     if (pk) {
       var sp = pk.s.sp, im = pk.s.im, cols = sp.cols || 3, rows = sp.rows || 2, fr = pk.fr % (sp.frames || 6);
       var fw = im.naturalWidth / cols, fh = im.naturalHeight / rows, hh = 78 * CH[id].h * (sp.h || 1), ww = hh * fw / fh;
-      cx.translate(x, y); if (f < 0) cx.scale(-1, 1);
+      cx.translate(x, y); if ((f < 0) !== !!pl.m) cx.scale(-1, 1);
       cx.drawImage(im, (fr % cols) * fw, Math.floor(fr / cols) * fh, fw, fh, -ww / 2, -hh, ww, hh);
       cx.restore(); return;
     }
