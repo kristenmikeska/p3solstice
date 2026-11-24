@@ -1595,6 +1595,20 @@
         root.classList.remove('bt-in-battle');
         const opts = options();
         sel = Math.min(sel, opts.length - 1);
+        // Equinox's side-on Well (equinox/battle/walk.js sets window.FemcWalk = { on(floor, map) → bool, render(api) }): it draws
+        // this floor instead of the node map and moves through the same go() / act(). Unset or on() false (Solstice): the map.
+        const WK = window.FemcWalk;
+        if (WK && mode !== 'roads' && WK.on(floor, map)) {
+          const tpw = TP(), Rw = D.map.reaperSteps + (tpw.timetable ? tpw.timetable.v : 0), calmW = !diff().reaper && !map.reaper;
+          const ln = mapLine || ['…', 'neutral'], spk = ln[2] && member(ln[2]) ? member(ln[2]) : null, nv = navById(ln[3]) || navHere();
+          WK.render({ floor, map, opts, go, act, show, esc, sfx, mark, member, fimg, wireTools, D, MAP, TT, phone, sleep,
+            tools: tools(), busy: () => busy || done, setCtl: c => { ctl = c; }, isCtl: c => ctl === c, roomInfo, look: n => (TT ? TT.look(n) : n.type),
+            units: fieldUnits(), goal: TT ? TT.goal(map) : null, scans: map.scans, juno: hasJuno(), items: Object.values(save.items).reduce((a, b) => a + b, 0),
+            danger: map.reaperGone || calmW ? 0 : Math.min(1, map.steps / Rw), calm: calmW, stepsMax: Rw, reaperName: DUN.reaper, reaperOn: !!diff().reaper, roads: tpw.backRoads ? !map.roadsUsed : null, ticket: tpw.throughTicket && map.pos !== map.stairs ? !run.ticketUsed : null,
+            navHtml: `<div class="pic fcb">${spk ? fimg(spk.id, ln[1]) : fimg(nv.id, navFace(ln[1], nv))}</div><p><b>${esc(spk ? spk.name : nv.name)}</b><span class="tx">${esc(ln[0])}</span></p>`,
+            navColor: spk ? spk.color || '' : '', line: l => { mapLine = l; }, newLine: mapLine && mapLine !== mapTyped ? (mapTyped = mapLine, true) : false, typeInto });
+          animFrom = null; mark('map'); return;
+        }
         const el = show(mapHtml(floor, map, opts, sel, animFrom, mode), 'bt-map');
         animFrom = null;
         wireTools(el);
@@ -1706,7 +1720,7 @@
     if (n.type === 'chest' || n.type === 'locked') return `<b>${esc(r.name)}</b><span>${n.opened ? 'Already opened.' : n.type === 'locked' ? `Needs a ${KEYNAME} (you have ${save.items.tartarus_key || 0}).` : 'Something glints inside.'}</span>`;
     if (n.type === 'clock') return `<b>Clock</b><span>${n.used ? 'It has stopped chiming.' : 'Heals everyone fully and clears fatigue. Once.'}</span>`;
     if (n.type === 'access') return `<b>Access point</b><span>Saves your progress. You can leave ${DN} from here.</span>`;
-    if (n.type === 'stairs') return `<b>Stairs</b><span>The way up.</span>`;
+    if (n.type === 'stairs') return `<b>Stairs</b><span>The way ${DUN.up}.</span>`;
     if (n.type === 'event') return `<b>Something here</b><span>${n.used ? 'Quiet now.' : 'Fuuka senses something odd.'}</span>`;
     if (n.type === 'shrine') return `<b>Night Orchid</b><span>${n.used ? 'The orchids have closed.' : 'A small shrine: 30% HP and SP. Once.'}</span>`;
     return `<b>${esc(r.name)}</b><span>${n.type === 'start' ? 'Where you arrived.' : 'An empty corridor.'}</span>`;

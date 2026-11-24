@@ -142,6 +142,7 @@
       out.push(['rt', F.rushOn ? 'Stop Rush' : 'Rush'], ['x', 'Log'], ['start', 'Settings']);
       return out;
     }
+    if (sc === 'map' && c && Array.isArray(c.prompts)) return c.prompts; // a screen's own list (Equinox's side-on Well walk); unset = as before
     if (sc === 'map') return [['a', 'Move'], ['b', 'Items'], ['y', 'Scan'], ['start', 'Settings'], ['select', 'Help']];
     if (sc === 'hub') return [['a', 'Choose'], ['b', 'Settings'], ['select', 'Help']];
     if (sc === 'tree' || sc === 'shop' || sc === 'equip' || sc === 'personas') return [['a', 'Choose'], ['b', 'Back'], ['lb', '', 'rb', sc === 'tree' ? 'Branch' : sc === 'shop' ? 'Tab' : sc === 'equip' ? 'Member' : 'Page'], ['start', 'Settings']];

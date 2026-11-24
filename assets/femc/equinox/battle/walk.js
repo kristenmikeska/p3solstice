@@ -1,0 +1,958 @@
+/* Persona 3: Equinox · the side-on Well (Nov 24 2026; Kat's pick Nov 23: "Down in the dark", EQUINOX-ART-WIRING 38,
+   EQUINOX-TECH.md "The side-on Well (block 1)"). Loaded only inside Equinox, with well.js (femc-battle.html's Equinox line).
+   It does nothing unless FEMC_GAME_CONFIG.id is 'equinox' (this page's or the parent's).
+
+   What it is: a floor of the Well seen from the side. Solar walks left / right with the party trailing her (snake-follow on her
+   trail), her phone light drawn in code, the dread meter and the follower behind the party. It replaces the node map's VIEW
+   only: battle.js explore() still owns the floor (run.map), the moves (go → map.js move, the Mother, tartarus.js afterMove) and
+   every room (room() → panels and fights, unchanged). Rooms are laid out along the floor by map layer:
+     fight / event / other rooms = doors (props 0, opening open 0-2), stairs = the way down (prop 1), rest / shrine = a lamp
+     (prop 2), chest / locked / vault = a chest (props 3 / 4, opening open 3), the arrival point = the ladder down (build 0)
+     (a landing floor: a ledge end, build 3), dressing prop 5 beside it; jump rubble (build 5) between some layers, drips
+     (build 4). A door can be walked into only when the map could pick that room from here (map.js neighbours: battle.js
+     `opts`); the others stay shut ("not from this side").
+   Same outcomes as the map: nothing here changes a rule, a step count or a room. The dread meter is the map's step meter
+   (map.steps / reaperSteps; full when the Mother is on the floor); Story difficulty's calm floors only show its mood
+   (stage at most "Wrong", the meter says Story).
+   Save / resume: the map isn't saved mid-floor, so neither is the walk (Solar's spot is always derived from map.pos).
+
+   battle.js hook (default-off): explore() render() calls window.FemcWalk.on(floor, map); true → FemcWalk.render(api) instead
+   of the map (api: floor, map, opts, go, act, show, sfx, units, danger, navHtml, setCtl, busy …). Back Roads (a perk) shows the
+   map for that one pick. pad.js hook: a ctl with `prompts` gives the pad bar its own list.
+   When: a Well floor (floor.blockId, not a hidden floor) whose block has its layers in EQX_WELL_LAYERS (far, floor, prop, open)
+   and Solar's walk in EQX_WALK_INDEX. Today: block 1 (the Mouth). Every other block keeps the map (no stand-in art).
+   Who walks: Solar and the party in battle order (up to three) that have a walk sheet; a fighter with no walk art (Ken,
+   Koromaru, Hyein) stays off-screen. A kind someone lacks falls back (run / sneak / scared / stairs → walk, jump → walk with
+   the arc, act / hurt / light / signal → idle → walk frame 0). Solar's signal 5 (hiding) is not used (not approved).
+   Keys: ← → / A D walk, Shift / R run (hold), Space / L jump (hold = higher), ↑ / W / Enter / E enter a door, rest at a lamp,
+   take the way down (↑ with nothing there jumps), ↓ crouch / at the way down: go down, ↓ + ← → back away (scared), C / [
+   sneak, F / ] aim the light, Q / Tab "come on", S / Y scan, I / Esc items. Pad: the same keys (pad.js); its bar reads
+   `ctl.prompts`. Touch: on-screen pad on phones / coarse pointers; tap a lit door to walk to it and go in.
+   Settings: reduced motion (no arrival climb / slam / shake / sway; frames still change), Performance (DPR 1, no motes,
+   fewer particles), Reduce flashes (no flicker, no red pulse, no shake).
+   Test hooks: window.__eqxWalk = false keeps the map everywhere; window.__eqxWalkState() → state; __eqxWalkKey(k, on) presses /
+   releases a key; __eqxWalkStep(n) runs n frames of 1/60 s and draws (a hidden pane barely runs requestAnimationFrame). */
+(function () {
+  const W = window;
+  let cfg = W.FEMC_GAME_CONFIG;
+  try { if (!cfg && W.parent !== W) cfg = W.parent.FEMC_GAME_CONFIG; } catch (e) {}
+  if (!cfg || cfg.id !== 'equinox') return;
+
+  const WALK = 'assets/femc/equinox/art/walk/', WL = 'assets/femc/equinox/art/well-layers/';
+  const IDX = () => W.EQX_WALK_INDEX || {}, LAY = () => W.EQX_WELL_LAYERS || {}, PLACE = () => W.EQX_WALK_PLACE || {};
+  const root = document.documentElement;
+  const RMQ = W.matchMedia ? W.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  const RM = () => !!RMQ.matches, PERF = () => root.classList.contains('bt-perf'), CALM = () => root.classList.contains('bt-calm');
+
+  /* ── The stage (world units: the stage is 540 tall; ground line at 82%, Solar 38% tall) ── */
+  const VH = 540, GY = VH * 0.82, SH = VH * 0.38;
+  const WALK_V = SH * 1.35, RUN_V = SH * 2.5, SNEAK_K = 0.55, STRIDE = SH * 0.9, RUN_STRIDE = SH * 1.5;
+  const G = 3900, JV = 1180, HOLD = 0.24, HOLD_G = 0.42, CROUCH = 0.09;
+  const STEP = 6, GAP = Math.round(SH * 0.55 / STEP);
+  const FPS = { walk: 9, idle: 1.1, jump: 10, run: 15, climb: 8, stairs: 8, drop: 10, sneak: 7, hurt: 8, scared: 7, act: 6, light: 3, signal: 10 };
+  const FB = { run: 'walk', sneak: 'walk', scared: 'walk', stairs: 'walk', climb: 'walk', drop: 'jump', jump: 'walk', act: 'idle', hurt: 'idle', light: 'idle', signal: 'idle', idle: 'walk' };
+  const STAGES = ['Quiet', 'Uneasy', 'Wrong', 'Lying', ''];
+
+  const imgs = new Map();
+  function img(src) {
+    let im = imgs.get(src);
+    if (!im) { im = new Image(); im.decoding = 'async'; im.src = src; imgs.set(src, im); }
+    return im;
+  }
+  const ok = im => im && im.complete && im.naturalWidth > 0;
+  const sheet = (id, kind) => { const c = IDX()[id]; return c && c[kind] ? c[kind] : null; };
+  const has = (id, kind) => !!sheet(id, kind);
+  const frameSrc = (id, kind, n) => `${WALK}${id}-${kind}-${n}.webp?v=${sheet(id, kind).v}`;
+  const layer = (bn, part, n) => { const L = LAY()[bn][part]; return `${WL}eq-well-${bn}-${part}${n != null ? '-' + n : ''}.webp?v=${L.v}`; };
+  function place(id, kind) {
+    const P = PLACE()[id] || {}, a = P['*'] || {}, b = P[kind] || {};
+    return { s: (a.s || 1) * (b.s || 1), x: (a.x || 0) + (b.x || 0), y: (a.y || 0) + (b.y || 0), m: (a.m ? 1 : 0) ^ (b.m ? 1 : 0), fps: b.fps || a.fps || FPS[kind] || 8 };
+  }
+  const hsh = i => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const strHash = s => { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 100003; return h; };
+
+  /* ── When the walk draws a floor ── */
+  function blockOf(floor) { return floor && floor.blockId && !floor.hiddenFloor && !floor.secret ? (floor.bi || 0) + 1 : 0; }
+  function ready(bn) { const L = LAY()[bn]; return !!(L && L.far && L.floor && L.prop && L.open && has('solar', 'walk')); }
+  function on(floor) { if (W.__eqxWalk === false) return false; const bn = blockOf(floor); return !!bn && ready(bn); }
+
+  /* ── State (one floor at a time; rebuilt when run.map changes) ── */
+  let S = null, api = null, raf = 0, last = 0, dom = null;
+  const keys = { left: false, right: false, run: false, jump: false, down: false, light: false };
+
+  function layout(floor, map) {
+    const L = map.layers || 5, byL = [];
+    map.nodes.forEach(n => { (byL[n.layer] || (byL[n.layer] = [])).push(n); });
+    const DOOR = SH * 1.15 / 516 * 460, spots = {}, rubble = [], drips = [];
+    const LADX = SH * 1.6;
+    let x = LADX;
+    const start = map.nodes.find(n => n.type === 'start');
+    spots[start.id] = LADX;
+    const seed = strHash(String(floor.id));
+    for (let l = 1; l < L; l++) {
+      const row = (byL[l] || []).slice().sort((a, b) => (a.row - b.row) || (a.y - b.y));
+      // hidden rooms (a cracked wall) sit right after their parent room
+      const order = [];
+      row.filter(n => !n.hidden).forEach(n => { order.push(n); row.filter(h => h.hidden && h.links.includes(n.id)).forEach(h => order.push(h)); });
+      row.filter(n => n.hidden && !order.includes(n)).forEach(n => order.push(n));
+      const gap = SH * 1.9;
+      const gx = x + gap * 0.5 + DOOR * 0.3;
+      if (l > 1 && hsh(seed + l * 7) < 0.55) rubble.push({ x: gx, w: SH * 0.84, h: SH * 0.27 });
+      x += gap;
+      order.forEach((n, i) => { x += DOOR * 0.5; spots[n.id] = x; x += DOOR * 0.5 + (i < order.length - 1 ? SH * 0.45 : 0); });
+    }
+    const end = x + SH * 2.4;
+    for (let d = SH * 3; d < end; d += SH * (2.6 + hsh(seed + d) * 2.4)) drips.push({ x: d + hsh(d) * SH, next: 1 + hsh(d * 3) * 4, y: null, v: 0 });
+    return { spots, rubble, drips, LADX, end, DOOR };
+  }
+
+  function fresh(floor, map) {
+    const bn = blockOf(floor), lay = layout(floor, map);
+    const party = (api.units || []).map(u => u.mid).filter(id => id !== 'solar' && has(id, 'walk')).slice(0, 3);
+    const landing = !!floor.landing, arrive = map.steps === 0 && !RM();
+    S = { map, floor, bn, lay, party, landing, t: 0, cam: { x: 0 }, shake: { t: 0, m: 0, T: 1, x: 0, y: 0 },
+      P: mk('solar'), F: party.map((id, i) => Object.assign(mk(id), { i, look: 0, lookT: 2 + i * 1.7 })), crumbs: [], cBase: 0,
+      doors: {}, parts: [], cues: [], motes: [], thing: { a: 0, x: -9999, ph: 0, gone: 0 }, phase: 'walk', enter: null,
+      aim: 0, sneak: false, auto: null, stage: 0, lastTurn: -9, said: {}, knockT: 2, ambT: 3, title: arrive || map.steps === 0 ? 1 : 0, arrive: null };
+    const P = S.P;
+    P.x = lay.spots[map.pos] != null ? lay.spots[map.pos] : lay.LADX; P.y = GY; P.f = 1;
+    seedCrumbs(P.x - (S.party.length + 2) * GAP * STEP, P.x);
+    S.F.forEach((m, i) => { m.cn = S.crumbs.length - 1 - (i + 1) * GAP; const c = S.crumbs[m.cn]; m.x = c.x; m.y = c.y; });
+    S.cam.x = P.x - viewW() * 0.38;
+    map.nodes.forEach(n => { S.doors[n.id] = { f: isOpenNow(n) ? 3 : 0, t: 0, chest: 0 }; });
+    if (arrive) startArrival();
+    else if (map.steps === 0) arrivedLine();
+  }
+  function mk(id) { return { id, x: 0, y: GY, f: 1, ph: 0, moving: false, st: 'walk', run: false, vx: 0, vy: 0, a: 1, jc: 0, jf: -1, landT: 0, coy: 0, hold: 0, jumped: false, one: null, idle: 0, hy: 0, turn: null, back: false, sink: 0 }; }
+  function seedCrumbs(x0, x1) {
+    S.crumbs = []; S.cBase = 0;
+    for (let x = x0; x <= x1; x += STEP) S.crumbs.push({ x, y: GY, st: 'walk' });
+    S.crumbs.push({ x: x1, y: GY, st: 'walk' });
+  }
+  const isOpenNow = n => n.type !== 'start' && (n.visited || n.opened || n.used || n.cleared);
+
+  /* ── What each room is on the floor ── */
+  function propOf(n) {
+    if (n.type === 'start') return 'start';
+    if (!n.known) return 'door';
+    const t = api.look(n);
+    if (t === 'stairs') return 'stairs';
+    if (t === 'rest' || t === 'shrine') return 'lamp';
+    if (t === 'chest' || t === 'locked' || t === 'vault') return 'chest';
+    return 'door';
+  }
+  const live = n => api.opts.some(o => o.id === n.id);
+  const visible = n => !n.hidden || n.found;
+  function nameOf(n) {
+    if (!n.known) return '???';
+    const m = /<b>([^<]*)<\/b>/.exec(api.roomInfo(n) || '');
+    return m ? m[1].replace(/&amp;/g, '&').replace(/&rsquo;|&#8217;/g, '’') : '';
+  }
+  function nearRoom() {
+    const P = S.P; let best = null, bd = 1e9;
+    S.map.nodes.forEach(n => {
+      if (!visible(n)) return;
+      const x = S.lay.spots[n.id]; if (x == null) return;
+      const d = Math.abs(P.x - x), reach = propOf(n) === 'door' || propOf(n) === 'stairs' ? SH * 0.38 : SH * 0.5;
+      if (d < reach && d < bd) { bd = d; best = n; }
+    });
+    return best;
+  }
+  function rubbleAt(x) { for (const r of S.lay.rubble) if (x > r.x - r.w * 0.36 && x < r.x + r.w * 0.36) return r; return null; }
+  const groundAt = x => { const r = rubbleAt(x); return r ? GY - r.h : GY; };
+
+  /* ── Input ── */
+  const KEYS = { ArrowLeft: 'left', a: 'left', A: 'left', ArrowRight: 'right', d: 'right', D: 'right', ArrowUp: 'up', w: 'up', W: 'up',
+    ArrowDown: 'down', ' ': 'jump', l: 'jump', L: 'jump', Enter: 'act', e: 'act', E: 'act', z: 'act', Z: 'act', Shift: 'run', r: 'run', R: 'run',
+    c: 'sneak', C: 'sneak', '[': 'sneak', f: 'light', F: 'light', ']': 'light', q: 'come', Q: 'come', Tab: 'come',
+    s: 'scan', S: 'scan', y: 'scan', Y: 'scan', i: 'items', I: 'items', Escape: 'items', Backspace: 'items', x: 'items', X: 'items' };
+  function keyDown(e) {
+    const k = KEYS[e.key]; if (!k) return false;
+    if (!S || frozen()) return true;
+    if (k === 'left' || k === 'right' || k === 'run' || k === 'down') { keys[k] = true; if (k !== 'run' && k !== 'down') S.auto = null; if (k === 'down' && !e.repeat) press('down'); return true; }
+    if (k === 'light') { keys.light = true; if (!e.repeat) aimLight(); return true; }
+    if (e.repeat) return true;
+    if (k === 'jump') { keys.jump = true; tryJump(); return true; }
+    if (k === 'up') { keys.jump = true; press('up'); return true; }
+    press(k); return true;
+  }
+  function keyUp(e) {
+    const k = KEYS[e.key]; if (!k) return;
+    if (k === 'left' || k === 'right' || k === 'run' || k === 'down' || k === 'light') keys[k] = false;
+    if (k === 'jump' || k === 'up') keys.jump = false;
+    if (e.key === 'Shift') keys.run = false;
+  }
+  const clearKeys = () => { Object.keys(keys).forEach(k => { keys[k] = false; }); };
+  document.addEventListener('keyup', keyUp);
+  W.addEventListener('blur', clearKeys);
+  const frozen = () => !api || api.busy() || S.phase !== 'walk' || S.arrive;
+  function press(k) {
+    if (!S || frozen()) return;
+    const n = nearRoom();
+    if (k === 'act' || k === 'up') { if (n) return use(n); if (k === 'up') return tryJump(); return; }
+    if (k === 'down') { if (n && propOf(n) === 'stairs') return use(n); return; }
+    if (k === 'sneak') { S.sneak = !S.sneak; api.sfx(S.sneak ? 'ok' : 'back'); flash(S.sneak ? 'Sneaking' : 'Walking'); return; }
+    if (k === 'come') return comeOn();
+    if (k === 'scan') { clearKeys(); return api.act('scan'); }
+    if (k === 'items') { clearKeys(); return api.act('items'); }
+  }
+  function aimLight() { S.aim = S.aim === 0 ? 1 : S.aim === 1 ? -1 : 0; flash(S.aim > 0 ? 'Light up' : S.aim < 0 ? 'Light down' : 'Light level'); }
+  function comeOn() { const P = S.P; if (P.st !== 'walk' || P.moving) return; play(P, 'signal', [4], 0.7); S.F.forEach(m => { m.hurry = 1.2; }); }
+  function flash(t) { if (!dom) return; const el = dom.querySelector('.wk-flash'); if (!el) return; el.textContent = t; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); }
+
+  /* one-shot animations: kind + frames, seconds total (or per frame with fps) */
+  function play(e, kind, frames, dur, then) { e.one = { kind, frames, dur, t: 0, then }; }
+
+  /* ── Walking into a room ── */
+  function walkTo(x) { return new Promise(res => { S.auto = { x, res }; }); }
+  async function use(n) {
+    if (!live(n)) {
+      api.sfx('back');
+      if (n.id === S.map.pos) say(n.type === 'start' ? 'This is where we came down. The rooms are ahead.' : 'We just came out of there.', 'neutral');
+      else say(propOf(n) === 'stairs' ? 'The way down won’t open from here. We have to get through the rooms next to it first.' : 'That one won’t open from this side. Try a door with light under it.', 'serious');
+      return;
+    }
+    S.phase = 'going'; clearKeys();
+    const P = S.P, x = S.lay.spots[n.id], kind = propOf(n), d = S.doors[n.id];
+    await walkTo(x + (kind === 'lamp' ? -SH * 0.25 : 0));
+    S.auto = null;
+    const R = S.map.reaper && S.map.reaper.node === n.id;
+    if (R) { play(P, 'hurt', [0, 1], 0.5); S.F.forEach(m => play(m, 'scared', [0], 0.6)); shake(10, 0.4); api.sfx('ko'); await wait(560); }
+    if (kind === 'door' || kind === 'start') {
+      play(P, 'act', [0], 0.2); await wait(200);
+      if (kind === 'door' && d.f < 3) { api.sfx('move'); d.t = 0; d.opening = true; }
+      play(P, 'act', [1], 0.45); await wait(420);
+      api.sfx('ok'); fadeOut();
+      await wait(380);
+    } else if (kind === 'chest') {
+      play(P, 'act', [2], 0.6);
+      if (n.type === 'chest' && !(n.opened || n.used)) { d.chest = 1; d.t = 0; api.sfx('move'); }
+      await wait(560); api.sfx('ok');
+    } else if (kind === 'lamp') {
+      play(P, has('solar', 'light') ? 'light' : 'idle', has('solar', 'light') ? [3] : [4], 0.9);
+      S.F.forEach((m, i) => play(m, 'idle', [5], 0.9 - i * 0.1));
+      api.sfx('ok'); await wait(820);
+    } else if (kind === 'stairs') {
+      api.sfx('ok'); P.st = 'down'; P.sink = 0; S.F.forEach((m, i) => { m.goDown = { x, t: -0.25 - i * 0.3 }; });
+      await wait(RM() ? 300 : 1300 + S.F.length * 300);
+    }
+    S.phase = 'entering'; S.enter = { id: n.id, hp: hpSum(), was: { cleared: !!n.cleared, type: n.type } };
+    api.go(n.id);
+  }
+  function fadeOut() { S.P.fade = -1; S.F.forEach((m, i) => { m.toDoor = { x: S.P.x, t: -i * 0.12 }; }); }
+  const wait = ms => new Promise(r => setTimeout(r, RM() ? Math.min(ms, 250) : ms));
+  const hpSum = () => (api.units || []).reduce((a, u) => a + (u.hp || 0), 0);
+
+  /* Back out of a room (render after room() / a fight): Solar steps out of the door of map.pos. */
+  function emerge() {
+    const P = S.P, map = S.map, n = MAPget(map.pos), x = S.lay.spots[map.pos] != null ? S.lay.spots[map.pos] : P.x;
+    const was = S.enter || {};
+    S.phase = 'walk'; S.enter = null;
+    P.x = x; P.y = GY; P.st = 'walk'; P.a = 0; P.fade = 1; P.sink = 0; P.vx = P.vy = 0; P.jf = -1; P.one = null;
+    // everyone comes out of the same door: the trail starts there, so they spread out behind her as she walks off
+    S.crumbs = []; S.cBase = 0; for (let k = 0; k <= (S.party.length + 1) * GAP; k++) S.crumbs.push({ x, y: GY, st: 'walk' });
+    S.F.forEach((m, i) => { m.cn = S.crumbs.length - 1 - (i + 1) * GAP; m.x = x; m.y = GY; m.a = 0; m.fade = 1; m.delay = 0.25 + i * 0.22; m.toDoor = null; m.goDown = null; m.sinkOn = false; m.one = null; m.st = 'walk'; m.sink = 0; m.jf = -1; });
+    Object.keys(S.doors).forEach(id => { const nn = MAPget(id); if (nn && isOpenNow(nn) && S.doors[id].f < 3) S.doors[id].f = 3; if (nn && (nn.opened || nn.used)) S.doors[id].chest = 2; });
+    const hp = hpSum();
+    if (was.hp && hp < was.hp * 0.7 && has('solar', 'hurt')) play(P, 'hurt', [3, 4, 5], 1.1);
+    else if (n && (n.type === 'shadow' || n.type === 'guardian' || n.type === 'rare') && n.cleared && !(was.was && was.was.cleared)) play(P, 'act', [4], 0.8, () => play(P, 'act', [5], 0.6));
+    else if (n && (n.type === 'rest' || n.type === 'shrine')) play(P, 'act', [3], 0.9);
+    else play(P, 'signal', [4], 0.7);
+  }
+  const MAPget = id => S.map.nodes.find(n => n.id === id);
+
+  /* ── Arrival: down the ladder (a main floor) or off a ledge (a landing), then the title card ── */
+  function startArrival() {
+    const P = S.P, x = S.lay.LADX;
+    S.arrive = { t: 0 };
+    P.x = x; P.f = 1;
+    if (S.landing) { P.st = 'ledge'; P.y = GY - SH * 0.95; P.x = x - SH * 0.4; P.vy = 0; P.vx = 0; P.t0 = 0; }
+    else { P.st = 'climb'; P.y = GY - VH * 0.95; }
+    S.F.forEach((m, i) => { m.arr = { t: -(0.9 + i * 0.7) }; m.a = 0; m.x = x; m.y = P.y; });
+  }
+  function arrivedLine() {
+    say(S.landing ? 'A short landing. Find the way on; it’s close.' : 'Down the ladder… The light from the top barely reaches here. Stay close to each other.', 'neutral');
+  }
+  function upArrival(dt) {
+    const P = S.P, A = S.arrive; A.t += dt;
+    if (P.st === 'climb') {
+      P.y += SH * 1.35 * dt; P.ph += dt * place('solar', 'climb').fps;
+      if (P.y >= GY) { P.y = GY; P.st = 'walk'; dust(P.x, GY, 6); play(P, has('solar', 'light') ? 'light' : 'idle', has('solar', 'light') ? [5] : [2], 1.1, () => { S.auto = { x: S.lay.LADX + SH * 1.7, res: null }; }); }
+    } else if (P.st === 'ledge') {
+      P.t0 += dt;
+      if (P.t0 > 0.5) { P.st = 'drop'; P.vx = SH * 0.9; P.vy = -SH * 1.2; P.df = 0; }
+    } else if (P.st === 'drop') {
+      P.vy += G * dt; P.x += P.vx * dt; P.y += P.vy * dt;
+      if (P.y >= GY) { P.y = GY; P.st = 'walk'; P.vx = 0; dust(P.x, GY, 12); shake(9, 0.35); play(P, 'drop', [3, 4, 5], 0.7, () => { S.auto = { x: S.lay.LADX + SH * 1.6, res: null }; }); }
+    }
+    // the party follows, one at a time
+    let all = P.st === 'walk' && !P.one;
+    S.F.forEach((m, i) => {
+      const r = m.arr; if (!r) return;
+      r.t += dt; all = false;
+      if (r.t < 0) return;
+      if (!r.st) { r.st = S.landing ? (has(m.id, 'drop') || has(m.id, 'jump') ? 'drop' : 'fade') : (has(m.id, 'climb') ? 'climb' : has(m.id, 'jump') ? 'hop' : 'fade');
+        m.x = S.lay.LADX + (S.landing ? -SH * 0.4 : 0); m.y = r.st === 'climb' ? GY - VH * 0.95 : r.st === 'hop' ? GY - SH * 0.75 : r.st === 'drop' ? GY - SH * 0.95 : GY; m.a = r.st === 'fade' ? 0 : 1; m.vy = 0; m.vx = 0; m.dt0 = 0; }
+      if (r.st === 'climb') { m.st = 'climb'; m.y += SH * 1.35 * dt; m.ph += dt * place(m.id, 'climb').fps; if (m.y >= GY) { m.y = GY; land(m); } }
+      else if (r.st === 'hop') { m.st = 'air'; m.jf = 4; m.vy += G * dt; m.y += m.vy * dt; if (m.y >= GY) { m.y = GY; land(m); } }
+      else if (r.st === 'drop') { m.dt0 += dt; if (m.dt0 < 0.3) { m.st = 'ledge'; } else { m.st = 'drop'; m.vx = SH * 0.9; if (!m.vy) m.vy = -SH * 1.2; m.vy += G * dt; m.x += m.vx * dt; m.y += m.vy * dt; if (m.y >= GY) { m.y = GY; dust(m.x, GY, 8); shake(4, 0.2); land(m); } } }
+      else { m.a = Math.min(1, m.a + dt * 2.5); if (m.a >= 1) land(m); }
+    });
+    function land(m) {
+      m.arr = null; m.st = 'walk'; m.a = 1; m.jf = -1;
+      if (S.landing && has(m.id, 'drop')) play(m, 'drop', [3, 4, 5], 0.6);
+      // join the trail where they touched down
+      let best = 0, bd = 1e9; S.crumbs.forEach((c, k) => { const d = Math.abs(c.x - m.x); if (d < bd) { bd = d; best = k; } });
+      m.cn = S.cBase + best;
+    }
+    if (all && S.F.every(m => !m.arr) && !S.auto && A.t > 1) { S.arrive = null; arrivedLine(); play(P, 'signal', [4], 0.7); }
+  }
+
+  /* ── Update ── */
+  function viewW() { return dom ? dom.cv.clientWidth / Math.max(1, dom.cv.clientHeight) * VH : VH * 16 / 9; }
+  function update(dt) {
+    S.t += dt;
+    const P = S.P;
+    if (S.arrive) { upArrival(dt); if (S.arrive) { upPlayer(dt, true); } }
+    else upPlayer(dt, false);
+    record();
+    upFollowers(dt);
+    upOne(P, dt); S.F.forEach(m => upOne(m, dt));
+    upDread(dt);
+    upDoors(dt);
+    upSmall(dt);
+    // camera: ahead of Solar the way she faces
+    const vw = viewW(), want = P.x - vw * (P.f > 0 ? 0.42 : 0.58);
+    S.cam.x += (clamp(want, -SH * 0.6, Math.max(-SH * 0.6, S.lay.end - vw)) - S.cam.x) * Math.min(1, dt * (RM() ? 10 : 3.2));
+    if (S.shake.t > 0) { S.shake.t -= dt; const k = S.shake.m * Math.max(0, S.shake.t / S.shake.T); S.shake.x = rnd(-k, k); S.shake.y = rnd(-k, k); } else S.shake.x = S.shake.y = 0;
+    paintHud();
+  }
+  function upPlayer(dt, arriving) {
+    const P = S.P;
+    let dir = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+    if (S.auto && !arriving || (S.auto && arriving && P.st === 'walk' && !P.one)) {
+      const dx = S.auto.x - P.x;
+      if (Math.abs(dx) < 6) { const r = S.auto.res; S.auto = null; dir = 0; if (r) r(); }
+      else dir = dx > 0 ? 1 : -1;
+    } else if (arriving || S.phase !== 'walk') dir = S.auto ? dir : 0;
+    if (S.phase === 'going' && !S.auto) dir = 0;
+    P.moving = false; P.px = P.x;
+    if (P.fade) { P.a = clamp(P.a + P.fade * dt * (P.fade < 0 ? 2.6 : 2.2), 0, 1); if ((P.fade < 0 && P.a <= 0) || (P.fade > 0 && P.a >= 1)) P.fade = 0; }
+    if (P.st === 'down') { P.sink = Math.min(1, P.sink + dt * 0.95); P.ph += dt * place('solar', 'stairs').fps; P.x -= SH * 0.25 * dt; P.moving = true; return; }
+    if (P.st === 'climb' || P.st === 'drop' || P.st === 'ledge') return;
+    if (P.landT > 0) P.landT -= dt;
+    if (P.st === 'walk' && P.jc > 0) { P.jc -= dt; if (dir) face(P, dir); if (P.jc <= 0) takeoff(dir); return; }
+    if (P.st === 'walk') {
+      if (P.one && (P.one.kind === 'act' || P.one.kind === 'hurt' || P.one.kind === 'drop' || (P.one.kind === 'light' && P.one.frames[0] >= 3))) dir = 0;
+      const back = keys.down && dir !== 0 && !S.auto;
+      P.back = back;
+      if (dir && !back) face(P, dir);
+      P.run = (keys.run || (S.auto && Math.abs(S.auto.x - P.x) > SH * 3)) && dir !== 0 && !back;
+      const v = back ? WALK_V * 0.6 : P.run ? RUN_V : S.sneak ? WALK_V * SNEAK_K : WALK_V;
+      const lk = P.landT > 0 ? 0.5 : 1;
+      let nx = clamp(P.x + dir * v * dt * lk, -SH * 0.4, S.lay.end - SH * 0.4);
+      const gF = dir ? groundAt(nx + dir * SH * 0.06) : GY;
+      if (gF < P.y - 4) { nx = P.x; if (S.auto) tryJump(); }
+      const d = Math.abs(nx - P.x); P.moving = d > 0.01; P.x = nx;
+      const gN = groundAt(P.x);
+      if (gN > P.y + 4) { P.st = 'air'; P.vx = dir * v; P.vy = 0; P.coy = 0.1; P.jumped = false; P.jt = 0; return; }
+      P.y = gN;
+      if (P.moving) step(P, d, P.run ? RUN_STRIDE : S.sneak && !back ? STRIDE * 0.6 : STRIDE, P.run ? 'run' : back ? 'scared' : S.sneak ? 'sneak' : 'walk');
+    } else if (P.st === 'air') {
+      P.coy -= dt; P.moving = true; P.jt += dt;
+      if (dir) face(P, dir);
+      const tv = dir * (keys.run ? RUN_V : WALK_V), ac = (dir ? 1500 : 500) * dt;
+      P.vx += clamp(tv - P.vx, -ac, ac);
+      const held = keys.jump && P.hold > 0 && P.vy < 0;
+      P.hold = keys.jump ? P.hold - dt : 0;
+      P.vy = Math.min(2400, P.vy + G * (held ? HOLD_G : 1) * dt);
+      let ax = clamp(P.x + P.vx * dt, -SH * 0.4, S.lay.end - SH * 0.4);
+      const ay = P.y + P.vy * dt;
+      if (groundAt(ax) < Math.min(P.y, ay) - 1) { ax = P.x; P.vx = 0; }
+      P.x = ax;
+      const g = groundAt(P.x);
+      if (P.vy >= 0 && ay >= g) { P.y = g; P.st = 'walk'; P.landT = 0.15; P.vy = 0; dust(P.x, g, 7); const lc = S.crumbs[S.crumbs.length - 1]; if (lc && lc.st === 'air') S.crumbs.push({ x: P.x, y: g, st: 'air', jf: 5, j1: 1 }); P.jumped = false; return; }
+      P.y = ay;
+      P.jf = P.jumped && P.jt < 0.07 ? 1 : P.vy < -300 ? 2 : P.vy < 300 ? 3 : 4;
+    }
+  }
+  function face(e, dir) {
+    if (dir === e.f) return;
+    if (e === S.P) { S.lastTurn = S.t; if (has('solar', 'signal') && !e.run && e.st === 'walk' && !RM()) e.turn = { from: e.f, t: 0 }; }
+    e.f = dir;
+  }
+  function step(e, d, stride, kind) {
+    const n = (sheet(e.id, kind) || sheet(e.id, 'walk')).n;
+    const before = Math.floor(e.ph / (n / 2));
+    e.ph += d / stride * n;
+    if (e === S.P && Math.floor(e.ph / (n / 2)) !== before && !S.sneak) cue(e.run ? 'step' : 'step.', e.x - e.f * 8, e.y - 6, 'step');
+  }
+  function tryJump() {
+    const P = S.P;
+    if (!S || frozen() && !S.auto) return;
+    if (P.st === 'walk' && P.jc <= 0 && !(P.one && P.one.kind !== 'signal')) { P.jc = RM() ? 0.04 : CROUCH; return; }
+    if (P.st === 'air' && P.coy > 0 && !P.jumped) takeoff((keys.right ? 1 : 0) - (keys.left ? 1 : 0));
+  }
+  function takeoff(dir) {
+    const P = S.P;
+    P.st = 'air'; P.vy = -JV; P.vx = dir * (keys.run ? RUN_V : WALK_V); P.hold = keys.jump ? HOLD : 0; P.jt = 0; P.jumped = true; P.coy = 0; P.pj0 = true;
+    dust(P.x, P.y, 4);
+  }
+  function record() {
+    const P = S.P;
+    if (S.arrive && P.st !== 'walk' && P.st !== 'air') return;
+    if (P.st === 'down') return;
+    const air = P.st === 'air';
+    let lc = S.crumbs[S.crumbs.length - 1], dx = P.x - lc.x, dy = P.y - lc.y, d = air ? Math.abs(dx) : Math.hypot(dx, dy);
+    while (d >= STEP) {
+      const u = STEP / d;
+      lc = { x: lc.x + dx * u, y: lc.y + dy * u, st: air ? 'air' : 'walk', run: P.run, sneak: S.sneak, jf: air ? P.jf : -1 };
+      if (P.pj0 && air) { lc.j0 = 1; P.pj0 = false; }
+      S.crumbs.push(lc); dx = P.x - lc.x; dy = P.y - lc.y; d = air ? Math.abs(dx) : Math.hypot(dx, dy);
+    }
+    if (S.crumbs.length > 600) { const cut = S.crumbs.length - 600; S.crumbs.splice(0, cut); S.cBase += cut; }
+  }
+  const crumbAt = n => S.crumbs[clamp(Math.floor(n) - S.cBase, 0, S.crumbs.length - 1)];
+  function upFollowers(dt) {
+    const lastN = S.cBase + S.crumbs.length - 1, P = S.P;
+    S.F.forEach((m, i) => {
+      if (m.arr) return;
+      m.px = m.x;
+      if (m.fade) { if (m.delay > 0) { m.delay -= dt; } else { m.a = clamp(m.a + m.fade * dt * 2.4, 0, 1); if (m.a >= 1 || m.a <= 0) m.fade = 0; } }
+      if (m.toDoor) { // following Solar through a door
+        m.toDoor.t += dt; if (m.toDoor.t < 0) return;
+        const dx = m.toDoor.x - m.x; if (Math.abs(dx) > 4) { const s = Math.sign(dx) * Math.min(Math.abs(dx), WALK_V * dt); m.x += s; m.f = Math.sign(dx); m.moving = true; step(m, Math.abs(s), STRIDE, 'walk'); }
+        else { m.moving = false; m.a = Math.max(0, m.a - dt * 3); }
+        return;
+      }
+      if (m.goDown) {
+        m.goDown.t += dt; if (m.goDown.t < 0) return;
+        const dx = m.goDown.x - m.x;
+        if (Math.abs(dx) > 4 && !m.sinkOn) { const s = Math.sign(dx) * Math.min(Math.abs(dx), WALK_V * dt); m.x += s; m.f = Math.sign(dx); m.moving = true; step(m, Math.abs(s), STRIDE, 'walk'); }
+        else { m.sinkOn = true; m.st = 'down'; m.moving = true; m.sink = Math.min(1, (m.sink || 0) + dt * 0.95); m.x -= SH * 0.25 * dt; m.ph += dt * place(m.id, 'stairs').fps; }
+        return;
+      }
+      if (m.cn < S.cBase) m.cn = S.cBase;
+      let tgt = lastN - (i + 1) * GAP;
+      const cur = crumbAt(m.cn);
+      if (P.st === 'walk') while (tgt < lastN && crumbAt(tgt).st === 'air') tgt++;
+      if (cur.st === 'air') tgt = Math.max(tgt, Math.min(lastN, m.cn + 44 * dt * (RUN_V / 230)));
+      if (m.landT > 0) m.landT -= dt;
+      if (m.hold > 0) m.hold -= dt;
+      else if (tgt > m.cn) {
+        const sp = (m.hurry > 0 ? 1.4 : 1) * (crumbAt(Math.max(m.cn, tgt)).run ? RUN_V : WALK_V) * 1.08 / STEP;
+        let nn = Math.min(tgt, m.cn + sp * dt);
+        for (let k = Math.floor(m.cn) + 1; k <= Math.floor(nn); k++) {
+          const ck = crumbAt(k);
+          if (ck.j0 && m.j0Seen !== k) { nn = k - 1; m.hold = 0.07 + rnd(0, 0.07) + i * 0.025; m.j0Seen = k; break; }
+          if (ck.j1) { m.landT = 0.15; dust(ck.x, ck.y, 4); }
+        }
+        if (nn > m.cn) m.cn = nn;
+        if (m.j0Seen && m.cn >= m.j0Seen) m.j0Seen = 0;
+      }
+      if (m.hurry > 0) m.hurry -= dt;
+      m.cn = Math.min(m.cn, lastN);
+      const c0 = crumbAt(m.cn), c1 = crumbAt(m.cn + 1), fr = Math.floor(m.cn) + 1 > lastN ? 0 : m.cn - Math.floor(m.cn);
+      const nx = c0.x + (c1.x - c0.x) * fr, ny = c0.y + (c1.y - c0.y) * fr;
+      const dx = nx - m.x, d = Math.abs(dx);
+      m.moving = d > 0.05;
+      m.run = !!c0.run; m.sneak = !!c0.sneak;
+      if (m.moving && c0.st !== 'air') step(m, d, m.run ? RUN_STRIDE : m.sneak ? STRIDE * 0.6 : STRIDE, m.run ? 'run' : m.sneak ? 'sneak' : 'walk');
+      if (m.moving && d > 0.05) m.f = dx > 0 ? 1 : -1;
+      else if (!m.moving && Math.abs(P.x - m.x) > 2) m.f = P.x > m.x ? 1 : -1;
+      m.x = nx; m.y = ny; m.st = c0.st === 'air' ? 'air' : 'walk';
+      m.jf = m.hold > 0 ? 0 : c0.st === 'air' ? c0.jf : m.landT > 0 ? 5 : -1;
+      // glancing back: more when standing; the last one keeps looking toward the follower once it shows
+      m.lookT -= dt;
+      if (i === S.F.length - 1 && S.thing.a > 0.3) { m.look = 1; m.lookT = 1; return; }
+      if (m.lookT <= 0) {
+        if (m.look) { m.look = 0; m.lookT = rnd(2.5, 6); }
+        else if (Math.random() < (m.moving ? 0.15 : 0.5)) { m.look = 1; m.lookT = rnd(1, 2); }
+        else m.lookT = rnd(1, 3);
+      }
+    });
+  }
+  function upOne(e, dt) {
+    if (e.turn) { e.turn.t += dt; if (e.turn.t > 0.18) e.turn = null; }
+    if (!e.one) return;
+    e.one.t += dt;
+    if (e.one.t >= e.one.dur) { const th = e.one.then; e.one = null; if (th) th(); }
+  }
+
+  /* ── Dread: the map's step meter as a mood ── */
+  function dreadNow() {
+    if (S.map.reaper) return 100;
+    if (S.map.reaperGone) return 0;
+    const v = S.map.steps / Math.max(1, api.stepsMax) * 100;
+    return api.calm ? Math.min(60, v) : Math.min(100, v);
+  }
+  function upDread(dt) {
+    const d = dreadNow(), st = S.map.reaper ? 4 : d >= 75 ? 3 : d >= 50 ? 2 : d >= 25 ? 1 : 0, P = S.P;
+    if (st !== S.stage) {
+      if (st > S.stage && S.phase === 'walk' && !S.arrive) {
+        play(P, 'idle', [3], 0.45, () => { if (st === 2 && has('solar', 'signal')) play(P, 'signal', [3], 0.7); });
+        S.F.forEach((m, i) => { if (st >= 3) play(m, 'scared', [0], 0.5 + i * 0.1); });
+        if (st >= 2) shake(3, 0.2);
+      }
+      S.stage = st;
+    }
+    // the follower: behind the tail, faint, closer as dread rises; it's never there when Solar turns to face it
+    const T = S.thing, want = [0, 0.16, 0.36, 0.6, 0.82][st], dist = [9, 560, 430, 320, 230][st];
+    const tail = S.F.length ? S.F[S.F.length - 1] : P;
+    const facing = T.x > -9000 && Math.sign(T.x - P.x) === P.f;
+    if (facing && T.a > 0.02) T.gone = 2.5;
+    if (T.gone > 0) T.gone -= dt;
+    const tw = T.gone > 0 || S.phase !== 'walk' || S.arrive ? 0 : want;
+    // it keeps to the edge of the screen behind the party (never in front of Solar)
+    const vw = viewW(), side = Math.sign(P.x - T.x) || P.f;
+    let tx = tail.x - side * dist;
+    tx = side > 0 ? Math.max(tx, S.cam.x + SH * 0.7) : Math.min(tx, S.cam.x + vw - SH * 0.7);
+    if (T.a < 0.02 && tw > 0) { T.x = P.f > 0 ? Math.max(tail.x - dist, S.cam.x + SH * 0.7) : Math.min(tail.x + dist, S.cam.x + vw - SH * 0.7); }
+    else T.x += clamp(tx - T.x, -90 * dt, 90 * dt);
+    T.a += (tw - T.a) * Math.min(1, dt * (tw < T.a ? 5 : 0.7));
+    T.ph += dt * place('dread', 'walk').fps * (RM() ? 0 : 1);
+    // sounds: knocking where the Mother is; humming when she's near
+    S.knockT -= dt;
+    if (S.map.reaper && S.knockT <= 0) {
+      S.knockT = rnd(3, 4.5);
+      const rx = S.lay.spots[S.map.reaper.node];
+      if (rx != null) cue('knock. knock.', rx, GY - SH * 1.2, Math.abs(rx - P.x) < SH * 4 ? 'close' : 'far');
+    }
+    S.ambT -= dt;
+    if (S.ambT <= 0) { S.ambT = rnd(3.5, 7); ambient(st); }
+  }
+  function ambient(st) {
+    const P = S.P, pool = [];
+    S.map.nodes.forEach(n => {
+      const x = S.lay.spots[n.id]; if (x == null || !visible(n) || Math.abs(x - P.x) > SH * 6) return;
+      if (n.known && n.type === 'shadow' && !n.cleared) pool.push(['breathing', x]);
+      if (n.known && (n.type === 'chest' || n.type === 'locked') && !n.opened) pool.push(['tink… tink…', x]);
+      if (n.known && n.type === 'event' && !n.used) pool.push(['…someone counting…', x]);
+      if (n.known && (n.type === 'rest' || n.type === 'shrine') && !n.used) pool.push(['bzzz', x]);
+    });
+    if (S.map.warned && !S.map.reaper) pool.push(['humming, far off', P.x - P.f * SH * 5]);
+    if (st >= 1) pool.push(['step.', (S.F.length ? S.F[S.F.length - 1].x : P.x) - P.f * SH * 0.8]);
+    if (!pool.length) return;
+    const p = pool[Math.floor(Math.random() * pool.length)];
+    cue(p[0], p[1], GY - SH * (0.7 + Math.random() * 0.5), Math.abs(p[1] - P.x) < SH * 2 ? 'close' : 'far');
+  }
+  function upDoors(dt) {
+    Object.keys(S.doors).forEach(id => {
+      const d = S.doors[id];
+      if (d.opening) { d.t += dt; d.f = Math.min(3, Math.floor(d.t / (RM() ? 0.03 : 0.07)) + 1); if (d.f >= 3) d.opening = false; }
+      if (d.chest === 1) { d.t += dt; if (d.t > 0.25) d.chest = 1.5; }
+    });
+  }
+  function upSmall(dt) {
+    S.parts = S.parts.filter(p => { p.l -= dt; p.vy += 600 * dt; p.x += p.vx * dt; p.y += p.vy * dt; return p.l > 0; });
+    S.cues = S.cues.filter(c => { c.t += dt; c.y -= dt * 14; return c.t < c.life; });
+    S.lay.drips.forEach(d => {
+      if (d.y === null) { d.next -= dt; if (d.next <= 0) { d.y = SH * 0.55; d.v = 0; } }
+      else { d.v += 1800 * dt; d.y += d.v * dt; if (d.y >= GY - 2) { d.y = null; d.next = rnd(2.4, 5.5); splash(d.x, GY); if (Math.abs(d.x - S.P.x) < SH * 5) cue('drip.', d.x, GY - SH * 0.15, Math.abs(d.x - S.P.x) < SH * 2 ? 'close' : 'far'); } }
+    });
+    if (!PERF() && !S.motes.length) for (let k = 0; k < 70; k++) S.motes.push({ x: rnd(0, 1), y: rnd(0, 1), vx: rnd(-8, 8), vy: rnd(-6, 8), r: rnd(1.4, 3) });
+    S.motes.forEach(m => { m.x = (m.x + m.vx * dt / 2000 + 1) % 1; m.y = (m.y + m.vy * dt / 900 + 1) % 1; });
+  }
+  function dust(x, y, n) { if (PERF()) n = Math.ceil(n / 2); for (let i = 0; i < n; i++) S.parts.push({ x: x + rnd(-30, 30), y: y - rnd(0, 10), vx: rnd(-140, 140), vy: rnd(-150, -20), l: 0.8, m: 0.8, r: rnd(2.5, 5), c: '154,127,124' }); }
+  function splash(x, y) { for (let i = 0; i < 5; i++) S.parts.push({ x, y: y - 2, vx: rnd(-80, 80), vy: rnd(-180, -60), l: 0.45, m: 0.45, r: 3, c: '143,11,31' }); }
+  function shake(m, t) { if (RM() || CALM()) return; S.shake.m = Math.max(S.shake.m, m); S.shake.t = Math.max(S.shake.t, t); S.shake.T = S.shake.t; }
+  function cue(txt, x, y, cls) { if (S.cues.length > 14) S.cues.shift(); S.cues.push({ txt, x, y, cls, t: 0, life: cls === 'step' ? 1.1 : 3 }); }
+  function say(t, face) { api.line([t, face || 'neutral']); const tx = dom && dom.querySelector('.wk-nav .tx'); if (tx) { if (api.typeInto) api.typeInto(tx, t); else tx.textContent = t; } }
+
+  /* ── Which frame someone shows ── */
+  function frameOf(e) {
+    const id = e.id, moving = e.moving;
+    let kind, fr;
+    if (e.one) {
+      const o = e.one, i = Math.min(o.frames.length - 1, Math.floor(o.t / o.dur * o.frames.length));
+      kind = o.kind; fr = o.frames[i];
+    } else if (e.turn && e === S.P) { kind = 'signal'; fr = Math.min(2, Math.floor(e.turn.t / 0.06)); }
+    else if (e.st === 'climb') { kind = 'climb'; fr = Math.floor(e.ph); }
+    else if (e.st === 'down') { kind = 'stairs'; fr = Math.floor(e.ph); }
+    else if (e.st === 'ledge') { kind = 'drop'; fr = 0; }
+    else if (e.st === 'drop') { kind = 'drop'; fr = 1 + Math.floor(S.t * 10) % 2; if (!has(id, 'drop')) { kind = 'jump'; fr = 4; } }
+    else if (e.jc > 0) { kind = 'jump'; fr = 0; }
+    else if (e.st === 'air' || e.jf >= 0) { kind = 'jump'; fr = e.jf >= 0 ? e.jf : 3; }
+    else if (moving) {
+      kind = e === S.P ? (e.back ? 'scared' : e.run ? 'run' : S.sneak ? 'sneak' : 'walk') : (e.run ? 'run' : e.sneak ? 'sneak' : 'walk');
+      fr = Math.floor(e.ph);
+      if (kind === 'scared') fr = 1 + Math.floor(e.ph) % 4;
+    } else if (e === S.P) {
+      if (keys.down) { kind = 'idle'; fr = 4; }
+      else if (keys.light) { kind = 'idle'; fr = 5; }
+      else if (S.aim && has(id, 'light')) { kind = 'light'; fr = S.aim > 0 ? 2 : 0; }
+      else if (S.stage >= 2 && Math.sin(S.t * 0.9) > 0.75) { kind = 'idle'; fr = 2; }
+      else { kind = 'idle'; fr = Math.floor(S.t / 0.9) % 2; }
+    } else {
+      if (S.stage >= 3 && has(id, 'scared') && S.F.indexOf(e) === S.F.length - 1) { kind = 'scared'; fr = 5; }
+      else if (e.look) { kind = 'idle'; fr = 2; }
+      else { kind = 'idle'; fr = Math.floor((S.t + e.i * 0.37) / 0.9) % 2; }
+    }
+    // fall back to what this character has
+    let guard = 0;
+    while (!has(id, kind) && guard++ < 5) {
+      const nk = FB[kind]; if (!nk) break;
+      if (nk === 'walk') fr = moving || kind === 'jump' ? (kind === 'jump' ? 2 : Math.floor(e.ph)) : 0;
+      else if (nk === 'idle') fr = kind === 'hurt' || kind === 'act' && fr === 2 ? 4 : Math.floor(S.t / 0.9) % 2;
+      else if (nk === 'jump') fr = 4;
+      kind = nk;
+    }
+    const sh = sheet(id, kind);
+    if (!sh) return null;
+    return { kind, fr: ((fr % sh.n) + sh.n) % sh.n, sh };
+  }
+
+  /* ── Drawing ── */
+  let cx = null, mx = null, mk2 = null, Wpx = 0, Hpx = 0, SC = 1;
+  function tr(c, kf) { c.setTransform(SC, 0, 0, SC, (-S.cam.x * kf) * SC + S.shake.x * SC, S.shake.y * SC); }
+  function tiled(c, src, w, h, kf, y) {
+    const im = img(src); if (!ok(im)) return;
+    const vw = viewW(), x0 = S.cam.x * kf;
+    tr(c, kf);
+    for (let i = Math.floor((x0 - 2) / w); i * w < x0 + vw + 2; i++) c.drawImage(im, i * w, y, w + 1, h);
+  }
+  function sprite(c, id, x, y, f, alpha, clipY) {
+    const e = typeof id === 'object' ? id : null;
+    const pick = e ? frameOf(e) : null; if (!pick) return null;
+    const wid = e.id, idx = IDX()[wid], pl = place(wid, pick.kind), sh = pick.sh;
+    const hgt = SH * (idx.s || 1) * pl.s, k = hgt / sh.fig;
+    const im = img(frameSrc(wid, pick.kind, pick.fr));
+    // keep the old frame up while the new one loads, so nobody blinks out
+    let use = im;
+    if (!ok(im)) { use = e.lastIm && ok(e.lastIm) ? e.lastIm : null; } else e.lastIm = im;
+    const face = e.turn && e === S.P ? e.turn.from : f, flip = (face < 0) !== !!pl.m;
+    const nx = x + (pl.x / 100 * VH) * face, ny = y + pl.y / 100 * VH;
+    if (use && alpha > 0.01) {
+      c.save(); c.globalAlpha = alpha;
+      if (clipY != null) { c.beginPath(); c.rect(nx - SH * 3, ny - SH * 4, SH * 6, clipY - (ny - SH * 4)); c.clip(); }
+      c.translate(nx, ny); if (flip) c.scale(-1, 1);
+      const sq = e.jc > 0 && !RM() ? 0.06 : 0;
+      if (sq) c.scale(1 + sq, 1 - sq);
+      c.drawImage(use, -sh.ax * k, -sh.gy * k, sh.w * k, sh.h * k);
+      c.restore();
+    }
+    const hx = -sh.ax * k + sh.w * k * 0.64, hy = -sh.gy * k + sh.h * k * (0.35 + (pick.kind === 'light' ? (pick.fr === 0 ? 0.06 : pick.fr === 2 ? -0.06 : 0) : 0));
+    return { hx: nx + (face < 0 ? -hx : hx), hy: ny + hy, kind: pick.kind, fr: pick.fr };
+  }
+  function prop(c, src, x, scale, w, h, alpha) {
+    const im = img(src); if (!ok(im)) return;
+    c.globalAlpha = alpha == null ? 1 : alpha;
+    c.drawImage(im, x - w * scale / 2, GY - h * scale, w * scale, h * scale);
+    c.globalAlpha = 1;
+  }
+  function render() {
+    const L = LAY()[S.bn], vw = viewW(), P = S.P;
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.fillStyle = '#050102'; cx.fillRect(0, 0, Wpx, Hpx);
+    // far ×0.25 (tiled), mid ×0.7
+    const fh = VH, fw = L.far.w * fh / L.far.h;
+    tiled(cx, layer(S.bn, 'far'), fw, fh, 0.25, 0);
+    if (L.mid) { const mh = VH * 0.86, mw = L.mid.w * mh / L.mid.h; tiled(cx, layer(S.bn, 'mid'), mw, mh, 0.7, 0); }
+    // the floor strip, its top on the ground line
+    const flh = VH * 0.26, flw = L.floor.w * flh / L.floor.h;
+    tiled(cx, layer(S.bn, 'floor'), flw, flh, 1, GY - (L.floor.top || 0) * flh / L.floor.h);
+    tr(cx, 1);
+    drawProps();
+    // people: last in line first, Solar on top
+    const lit = [];
+    for (let i = S.F.length - 1; i >= 0; i--) {
+      const m = S.F[i]; if (m.a <= 0.01 && !m.arr) continue;
+      const clip = m.st === 'down' ? GY + 2 - 0 : null;
+      sprite(cx, m, m.x, m.y + (m.st === 'down' ? m.sink * SH * 0.9 : 0), m.f, m.a * (m.st === 'down' ? 1 - Math.max(0, m.sink - 0.6) / 0.4 : 1), clip);
+      lit.push(m);
+    }
+    const sp = sprite(cx, P, P.x, P.y + (P.st === 'down' ? P.sink * SH * 0.9 : 0), P.f, P.a * (P.st === 'down' ? 1 - Math.max(0, P.sink - 0.6) / 0.4 : 1), P.st === 'down' ? GY + 2 : null);
+    drawMask(sp);
+    drawGlows(sp);
+    drawThing();
+    drawParts();
+    // near ×1.3, over everything
+    if (L.near) { const nh = VH, nw = L.near.w * nh / L.near.h; tiled(cx, layer(S.bn, 'near'), nw, nh, 1.3, 0); }
+    drawCues();
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+  }
+  function drawProps() {
+    const L = LAY()[S.bn], ps = SH * 1.15 / L.prop.h, P = S.P;
+    // the arrival: a ladder down from above (main floors) or a ledge end (landings), the block's dressing beside it
+    const lx = S.lay.LADX;
+    if (L.build) {
+      if (S.landing) {
+        const b = L.build.wh[3], s = SH * 0.85 / b[1], bw = b[0] * s, bh = b[1] * s;
+        const im = img(layer(S.bn, 'build', 3)); if (ok(im)) cx.drawImage(im, lx - SH * 0.15 - bw, GY - SH * 0.95 - bh * 0.1, bw, bh);
+      } else {
+        const b = L.build.wh[0], s = SH * 0.42 / b[0] * (b[0] / 148), bw = b[0] * s, bh = b[1] * s;
+        const im = img(layer(S.bn, 'build', 0));
+        if (ok(im)) for (let y = GY - bh; y > -bh - 40; y -= bh - 2) cx.drawImage(im, lx - bw / 2, y, bw, bh);
+      }
+      if (L.prop.n > 5) prop(cx, layer(S.bn, 'prop', 5), lx - SH * 0.95, ps * 0.8, L.prop.w, L.prop.h, 0.95);
+      // jump rubble, drip sources
+      S.lay.rubble.forEach(r => { const b = L.build.wh[5], s = r.w / b[0]; const im = img(layer(S.bn, 'build', 5)); if (ok(im)) cx.drawImage(im, r.x - r.w / 2, GY - b[1] * s + SH * 0.04, r.w, b[1] * s); });
+      S.lay.drips.forEach(d => {
+        const b = L.build.wh[4], s = SH * 0.62 / b[1]; const im = img(layer(S.bn, 'build', 4));
+        if (ok(im)) cx.drawImage(im, d.x - b[0] * s / 2, -SH * 0.08, b[0] * s, b[1] * s);
+        if (d.y !== null) { cx.fillStyle = 'rgba(106,16,25,.9)'; cx.beginPath(); cx.ellipse(d.x, d.y, 3.5, 8, 0, 0, 7); cx.fill(); }
+      });
+    }
+    S.map.nodes.forEach(n => {
+      if (!visible(n) || n.type === 'start') return;
+      const x = S.lay.spots[n.id]; if (x == null) return;
+      const kind = propOf(n), d = S.doors[n.id], a = n.seen ? 1 : 0.55;
+      if (kind === 'door') {
+        const f = d.f;
+        prop(cx, f === 0 ? layer(S.bn, 'prop', 0) : layer(S.bn, 'open', f - 1), x, ps, L.prop.w, L.prop.h, a);
+      } else if (kind === 'stairs') prop(cx, layer(S.bn, 'prop', 1), x, ps * 1.05, L.prop.w, L.prop.h, a);
+      else if (kind === 'lamp') prop(cx, layer(S.bn, 'prop', 2), x, ps, L.prop.w, L.prop.h, a);
+      else if (kind === 'chest') {
+        const opened = n.opened || n.used || (n.type === 'vault' && n.cleared) || d.chest >= 2;
+        const src = opened ? layer(S.bn, 'prop', 4) : d.chest >= 1 ? layer(S.bn, 'open', 3) : layer(S.bn, 'prop', 3);
+        prop(cx, src, x, ps * 0.9, L.prop.w, L.prop.h, a);
+      }
+    });
+  }
+  function drawMask(sp) {
+    const P = S.P, st = S.stage;
+    mx.setTransform(1, 0, 0, 1, 0, 0);
+    mx.globalCompositeOperation = 'source-over';
+    mx.clearRect(0, 0, Wpx, Hpx);
+    const flick = flicker();
+    mx.fillStyle = `rgba(3,0,1,${(0.8 + st * 0.03).toFixed(3)})`; mx.fillRect(0, 0, Wpx, Hpx);
+    mx.globalCompositeOperation = 'destination-out';
+    tr(mx, 1);
+    const hand = sp && P.a > 0.05 ? [sp.hx, sp.hy] : [P.x + P.f * SH * 0.2, P.y - SH * 0.65];
+    const up = keys.light && !P.moving, aim = P.st === 'climb' ? Math.PI / 2 : (S.aim > 0 ? -0.6 : S.aim < 0 ? 0.45 : 0.05) + (sp && sp.kind === 'light' && sp.fr === 5 ? -1 : 0);
+    const ang = P.f > 0 ? aim : Math.PI - aim, R = SH * (up ? 3 : 2.6) * Math.max(0.2, P.a), half = up ? 0.55 : 0.38;
+    [[half * 1.45, 0.45], [half, 1]].forEach(([h, k]) => {
+      const g = mx.createRadialGradient(hand[0], hand[1], 0, hand[0], hand[1], R);
+      g.addColorStop(0, `rgba(0,0,0,${k * flick})`); g.addColorStop(0.55, `rgba(0,0,0,${0.8 * k * flick})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+      mx.fillStyle = g; mx.beginPath(); mx.moveTo(hand[0], hand[1]); mx.arc(hand[0], hand[1], R, ang - h, ang + h); mx.closePath(); mx.fill();
+    });
+    hole(mx, P.x, P.y - SH * 0.45, SH * 0.95, 0.62 * Math.max(0.3, P.a));
+    S.F.forEach(m => { if (m.a > 0.05) hole(mx, m.x, m.y - SH * 0.45, SH * 0.8, 0.5); });
+    // lamps (rest spots), lit doors, the ladder's light from above
+    const L = LAY()[S.bn], ps = SH * 1.15 / L.prop.h;
+    S.map.nodes.forEach(n => {
+      if (!visible(n)) return; const x = S.lay.spots[n.id]; if (x == null) return;
+      const kind = propOf(n);
+      if (kind === 'lamp') hole(mx, x + (0.42 - 0.5) * L.prop.w * ps, GY - (1 - 0.33) * L.prop.h * ps, SH * (n.used ? 1.1 : 1.7), RM() ? 0.9 : 0.86 + Math.sin(S.t * 2.3) * 0.05);
+      else if (live(n)) hole(mx, x, GY - SH * 0.25, SH * 0.55, 0.32);
+    });
+    if (!S.landing) hole(mx, S.lay.LADX, GY - SH * 1.4, SH * 1.2, 0.35);
+    mx.globalCompositeOperation = 'source-over';
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(mk2, 0, 0);
+    tr(cx, 1);
+  }
+  function flicker() {
+    if (RM() || CALM() || S.stage < 3) return 1;
+    const t = S.t, v = Math.sin(t * 13) * Math.sin(t * 7.3) * Math.sin(t * 2.1);
+    return v > 0.55 ? 0.45 : 1;
+  }
+  function hole(c, x, y, r, a) { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(0,0,0,${a})`); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }
+  function glow(x, y, r, col) { const g = cx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fill(); }
+  function drawGlows(sp) {
+    const L = LAY()[S.bn], ps = SH * 1.15 / L.prop.h, P = S.P;
+    tr(cx, 1);
+    cx.globalCompositeOperation = 'lighter';
+    S.map.nodes.forEach((n, i) => {
+      if (!visible(n)) return; const x = S.lay.spots[n.id]; if (x == null) return;
+      const kind = propOf(n);
+      if (kind === 'lamp') {
+        const fl = RM() ? 1 : 0.85 + Math.sin(S.t * 9 + i) * 0.08 + Math.sin(S.t * 23 + i * 3) * 0.05, lx = x + (0.42 - 0.5) * L.prop.w * ps, ly = GY - (1 - 0.33) * L.prop.h * ps;
+        glow(lx, ly, SH * 0.9, `rgba(143,11,31,${(n.used ? 0.12 : 0.3) * fl})`); glow(lx, ly, SH * 0.1, `rgba(255,110,90,${(n.used ? 0.3 : 0.8) * fl})`);
+      }
+      // a strip of red light under every door you can go through from here; the Mother's door pulses
+      if (live(n) && kind !== 'lamp') {
+        const a = RM() ? 0.55 : 0.4 + 0.25 * Math.sin(S.t * 1.4 + i * 2), w = kind === 'door' ? SH * 0.42 : SH * 0.6;
+        cx.fillStyle = `rgba(215,16,44,${a})`; cx.fillRect(x - w / 2, GY - 4, w, 3.5);
+        glow(x, GY - 2, SH * 0.3, `rgba(143,11,31,${a * 0.4})`);
+      }
+      if (S.map.reaper && S.map.reaper.node === n.id && !CALM()) glow(x, GY - SH * 0.5, SH * 1.1, `rgba(200,10,30,${0.18 + (RM() ? 0 : 0.12 * Math.sin(S.t * 3))})`);
+    });
+    if (sp && P.a > 0.05) glow(sp.hx, sp.hy, SH * 0.3, `rgba(246,239,233,${0.08 * P.a})`);
+    if (!PERF()) {
+      const vw = viewW();
+      S.motes.forEach(m => {
+        const x = S.cam.x + m.x * vw, y = m.y * VH;
+        const dx = x - (sp ? sp.hx : P.x), dy = y - (sp ? sp.hy : P.y - SH * 0.6), d = Math.hypot(dx, dy);
+        if (d > SH * 2.4 || Math.sign(dx) !== P.f) return;
+        cx.fillStyle = `rgba(246,239,233,${(0.5 * (1 - d / (SH * 2.4))).toFixed(3)})`; cx.fillRect(x, y, m.r, m.r);
+      });
+    }
+    cx.globalCompositeOperation = 'source-over';
+  }
+  function drawThing() {
+    const T = S.thing; if (T.a < 0.02 || !has('dread', 'walk')) return;
+    const sh = sheet('dread', 'walk'), idx = IDX().dread, pl = place('dread', 'walk'), k = SH * (idx.s || 1.5) * pl.s / sh.fig;
+    const im = img(frameSrc('dread', 'walk', Math.floor(T.ph) % sh.n)); const use = ok(im) ? im : T.lastIm;
+    if (!use || !ok(use)) return; T.lastIm = use;
+    const toward = Math.sign(S.P.x - T.x) || 1;
+    cx.save(); tr(cx, 1); cx.globalAlpha = T.a * 0.85;
+    if (!PERF()) { cx.shadowColor = 'rgba(200,18,40,.6)'; cx.shadowBlur = 7 * SC; } // a faint red edge, so the black shape reads in the dark
+    cx.translate(T.x, GY); if ((toward < 0) !== !!pl.m) cx.scale(-1, 1);
+    cx.drawImage(use, -sh.ax * k, -sh.gy * k, sh.w * k, sh.h * k);
+    cx.restore();
+  }
+  function drawParts() {
+    tr(cx, 1);
+    S.parts.forEach(p => { cx.fillStyle = `rgba(${p.c},${(p.l / p.m * 0.8).toFixed(3)})`; cx.fillRect(p.x, p.y, p.r, p.r); });
+  }
+  function drawCues() {
+    tr(cx, 1);
+    cx.textAlign = 'center';
+    S.cues.forEach(c => {
+      const a = c.t < 0.3 ? c.t / 0.3 : c.t > c.life - 0.8 ? (c.life - c.t) / 0.8 : 1;
+      const sz = c.cls === 'close' ? 26 : c.cls === 'step' ? 15 : 19;
+      cx.font = `italic 700 ${sz}px "Avenir Next Condensed", "Arial Narrow", sans-serif`;
+      cx.fillStyle = c.cls === 'close' && /knock/.test(c.txt) ? `rgba(255,90,95,${a})` : c.cls === 'step' ? `rgba(154,127,124,${a * 0.8})` : `rgba(240,226,220,${a * (c.cls === 'far' ? 0.6 : 0.9)})`;
+      cx.shadowColor = '#000'; cx.shadowBlur = 8; cx.fillText(c.txt, c.x, c.y); cx.shadowBlur = 0;
+    });
+    // names over the doors near Solar
+    const P = S.P;
+    cx.font = 'italic 800 15px "Avenir Next Condensed", "Arial Narrow", sans-serif';
+    S.map.nodes.forEach(n => {
+      if (!visible(n) || n.type === 'start') return; const x = S.lay.spots[n.id]; if (x == null || Math.abs(x - P.x) > SH * 2.2) return;
+      const nm = nameOf(n).toUpperCase(), lv = live(n);
+      cx.fillStyle = lv ? 'rgba(255,214,200,.92)' : 'rgba(154,127,124,.55)';
+      cx.shadowColor = '#000'; cx.shadowBlur = 6; cx.fillText(nm, x, GY - SH * (propOf(n) === 'door' ? 1.24 : 0.75)); cx.shadowBlur = 0;
+    });
+  }
+
+  /* ── HUD ── */
+  function hudHtml() {
+    const f = S.floor, a = api;
+    const units = a.units || [];
+    const party = units.map(u => { const m = a.member(u.mid) || {}; return `<div class="wk-pc${u.hp <= 0 ? ' ko' : ''}" style="--c:${m.color || '#d7102c'}"><i class="fcb">${a.fimg(u.mid, (m.faces && m.faces.idle) || 'neutral')}</i><b>${a.esc(u.name)}<small>Lv ${u.lvl}</small></b><span class="bar hp"><i style="width:${(u.hp / u.maxHp * 100).toFixed(1)}%"></i></span><span class="bar sp"><i style="width:${(u.sp / u.maxSp * 100).toFixed(1)}%"></i></span></div>`; }).join('');
+    const gl = a.goal;
+    return `<div class="wk-stage"><canvas class="wk-cv" aria-hidden="true"></canvas>
+      <div class="wk-hud"><div class="wk-fl"><b>${a.esc(f.label)}</b><span>${a.esc(f.block)}</span></div>
+        <div class="wk-meter"><div class="l"><span>Dread</span><b class="wk-dv">0</b></div><div class="bar"><i class="wk-db"></i><span class="ticks"></span></div><div class="wk-stg"></div></div>
+        ${gl ? `<div class="wk-goal"><span class="${gl.stairs ? 'ok' : ''}">Find the way down</span><span>Side rooms ${gl.done} / ${gl.side}</span></div>` : ''}</div>
+      <div class="wk-top bt-tools">${a.tools}</div>
+      <div class="wk-hint" aria-live="polite"></div>
+      <div class="wk-flash"></div>
+      <div class="wk-title" hidden><img alt="" src="${layer(S.bn, 'title')}"><p><b>${a.esc(f.label)}</b><span>${a.esc(f.block)}</span></p></div>
+      </div>
+      <div class="wk-low">
+      <div class="wk-pad" aria-label="Controls">
+        <button type="button" data-k="left" aria-label="Walk left">◀</button><button type="button" data-k="up" aria-label="Go in / up">▲</button><button type="button" data-k="right" aria-label="Walk right">▶</button>
+        <button type="button" data-k="run" aria-label="Run (toggle)">RUN</button><button type="button" data-k="down" aria-label="Down">▼</button><button type="button" data-k="jump" aria-label="Jump">JUMP</button>
+      </div>
+        <div class="bt-map-nav wk-nav"${a.navColor ? ` style="--mc:${a.navColor}"` : ''}>${a.navHtml}</div>
+        <div class="wk-side"><div class="wk-info bt-map-info"></div>
+          <div class="wk-acts">
+            <button type="button" class="bt-btn" data-wk="scan"${a.scans ? '' : ' disabled'}><span>Scan</span><small>${a.scans ? (a.juno ? 'Whole floor' : 'Nearby rooms') : 'Used'}</small></button>
+            <button type="button" class="bt-btn" data-wk="items"><span>Menu</span><small>${a.items} items</small></button>
+            ${a.roads != null ? `<button type="button" class="bt-btn" data-wk="roads"${a.roads ? '' : ' disabled'}><span>Back Roads</span><small>${a.roads ? 'Pick on the map' : 'Used'}</small></button>` : ''}
+            ${a.ticket != null ? `<button type="button" class="bt-btn" data-wk="ticket"${a.ticket ? '' : ' disabled'}><span>Through Ticket</span><small>${a.ticket ? 'Straight to the stairs' : 'Used tonight'}</small></button>` : ''}
+          </div>
+          <div class="wk-party">${party}</div>
+          <p class="wk-keys">← → walk · Shift run · Space jump · ↑ / Enter go in · ↓ crouch · C sneak · F light · S scan · I menu</p></div>
+      </div>`;
+  }
+  let hudSig = '';
+  function paintHud() {
+    if (!dom) return;
+    const d = Math.round(dreadNow()), st = S.stage;
+    const sig = d + '|' + st + '|' + (S.map.reaper ? 1 : 0);
+    if (sig !== hudSig) {
+      hudSig = sig;
+      dom.querySelector('.wk-dv').textContent = S.map.reaper ? '!!' : String(d);
+      dom.querySelector('.wk-db').style.width = d + '%';
+      dom.querySelector('.wk-stg').textContent = S.map.reaper ? (api.reaperOn ? `${api.reaperName} is here` : `${api.reaperName} isn’t chasing`) : api.calm ? 'Story · calm' : STAGES[st];
+      dom.root.dataset.stage = String(st);
+    }
+    // the hint over Solar
+    const n = !frozen() ? nearRoom() : null, hint = dom.querySelector('.wk-hint');
+    const key = n ? n.id + (live(n) ? 'L' : '') : '';
+    if (key !== dom.hintKey) {
+      dom.hintKey = key;
+      if (n && n.type !== 'start' || n && live(n)) {
+        const k = propOf(n), lv = live(n);
+        hint.textContent = !lv ? (n.id === S.map.pos ? 'Came from here' : 'Shut from this side') : k === 'stairs' ? '↓ Go down' : k === 'lamp' ? '↑ Rest here' : k === 'chest' ? '↑ Open' : k === 'start' ? '↑ Back to the ladder' : '↑ Go in';
+        hint.classList.toggle('dim', !lv); hint.classList.add('on');
+        const info = dom.querySelector('.wk-info'); if (info) info.innerHTML = api.roomInfo(n) || '';
+      } else { hint.classList.remove('on'); }
+    }
+    if (hint.classList.contains('on')) {
+      const x = (S.P.x - S.cam.x) / viewW() * 100;
+      hint.style.left = clamp(x, 6, 94) + '%';
+    }
+  }
+  function showTitle() {
+    const t = dom.querySelector('.wk-title'); if (!t) return;
+    t.hidden = false; t.classList.toggle('rm', RM());
+    setTimeout(() => { if (t.isConnected) t.hidden = true; }, RM() ? 1800 : 2600);
+  }
+
+  /* ── The loop ── */
+  function size() {
+    const cv = dom.cv, r = cv.getBoundingClientRect(), dpr = Math.min(W.devicePixelRatio || 1, PERF() ? 1 : 1.5);
+    const w = Math.max(2, Math.round(r.width * dpr)), h = Math.max(2, Math.round(r.height * dpr));
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; mk2.width = w; mk2.height = h; }
+    Wpx = w; Hpx = h; SC = h / VH;
+  }
+  function frame(ts) {
+    if (!dom || !dom.cv.isConnected) { raf = 0; return; }
+    const dt = Math.min(0.05, last ? (ts - last) / 1000 : 0.016); last = ts;
+    if (!api.isCtl(dom.ctl)) clearKeys();
+    size();
+    if (!(W.FemcBattle && W.FemcBattle.frozen)) update(dt);
+    render();
+    raf = requestAnimationFrame(frame);
+  }
+
+  /* ── battle.js calls this instead of drawing the map ── */
+  function renderWalk(a) {
+    api = a;
+    const newFloor = !S || S.map !== a.map;
+    if (newFloor) fresh(a.floor, a.map);
+    else if (S.phase === 'entering' && !a.busy()) emerge();
+    const el = a.show(hudHtml(), 'bt-walk');
+    root.classList.remove('bt-in-battle');
+    a.wireTools(el);
+    const cv = el.querySelector('.wk-cv');
+    mk2 = document.createElement('canvas'); mx = mk2.getContext('2d'); cx = cv.getContext('2d');
+    dom = { root: el, cv, hintKey: null };
+    dom.querySelector = s => el.querySelector(s);
+    hudSig = '';
+    el.querySelectorAll('[data-wk]').forEach(b => b.addEventListener('click', () => { if (frozen()) return; clearKeys(); a.act(b.dataset.wk); }));
+    // touch pad
+    let padRun = false;
+    el.querySelectorAll('.wk-pad [data-k]').forEach(b => {
+      const k = b.dataset.k;
+      const down = e => { e.preventDefault(); b.classList.add('on');
+        if (k === 'left' || k === 'right') { keys[k] = true; S.auto = null; }
+        else if (k === 'run') { padRun = !padRun; keys.run = padRun; b.classList.toggle('lock', padRun); }
+        else if (k === 'jump') { keys.jump = true; tryJump(); }
+        else if (k === 'up') { keys.jump = true; press('up'); }
+        else if (k === 'down') press('down'); };
+      const up = () => { b.classList.remove('on'); if (k === 'left' || k === 'right') keys[k] = false; if (k === 'jump' || k === 'up') keys.jump = false; };
+      b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up);
+      b.addEventListener('contextmenu', e => e.preventDefault());
+    });
+    // tap the floor: walk there; tap a lit door: walk there and go in
+    cv.addEventListener('click', e => {
+      if (frozen()) return;
+      const r = cv.getBoundingClientRect(), wx = S.cam.x + (e.clientX - r.left) / r.width * viewW();
+      let hit = null;
+      S.map.nodes.forEach(n => { const x = S.lay.spots[n.id]; if (x != null && visible(n) && Math.abs(x - wx) < SH * 0.4) hit = n; });
+      if (hit && live(hit)) use(hit); else S.auto = { x: wx, res: null };
+    });
+    dom.ctl = {
+      kind: 'map', prompts: [['dpad', 'Walk'], ['a', 'Go in'], ['x', 'Jump'], ['rt', 'Run'], ['lb', 'Sneak'], ['rb', 'Light'], ['b', 'Menu'], ['y', 'Scan']],
+      key: keyDown, move() {}, pick() { press('act'); }, back() { press('items'); }, go: id => a.go(id)
+    };
+    a.setCtl(dom.ctl);
+    if (a.newLine) { const tx = el.querySelector('.wk-nav .tx'); if (tx && a.typeInto) a.typeInto(tx, tx.textContent); }
+    if (newFloor && S.title) showTitle();
+    if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
+  }
+
+  W.FemcWalk = { on, render: renderWalk, ready, blockOf };
+  // tests
+  W.__eqxWalkState = () => S && { x: Math.round(S.P.x), st: S.P.st, phase: S.phase, pos: S.map.pos, stage: S.stage, dread: Math.round(dreadNow()), party: S.F.map(m => [m.id, Math.round(m.x), m.st]),
+    near: (nearRoom() || {}).id || null, live: api.opts.map(o => o.id), spots: S.lay.spots, frame: (frameOf(S.P) || {}).kind, thing: +S.thing.a.toFixed(2), tx: Math.round(S.thing.x), cam: Math.round(S.cam.x), arrive: !!S.arrive };
+  W.__eqxWalkStep = n => { if (!S || !dom) return; size(); for (let i = 0; i < (n || 1); i++) update(1 / 60); render(); return W.__eqxWalkState(); };
+  W.__eqxWalkKey = (k, on) => { if (on) keyDown({ key: k, repeat: false }); else keyUp({ key: k }); };
+})();

@@ -1,0 +1,100 @@
+/* Persona 3: Equinox · the side-on Well (walk.js; EQUINOX-TECH.md "The side-on Well (block 1)"). Blood red and black.
+   Desktop: the stage fills the screen, the HUD sits over it (floor + dread top left, tools top right, navigator bottom left,
+   room info / buttons / party on the right). Phones and tall windows: the stage on top, the rest under it, an on-screen pad. */
+.bt-screen.bt-walk { background: #000; color: #f0e2dc; --wr: #d7102c; --wr2: #ff5a5f; --wblood: #3a0609; --wbone: #f0e2dc; --wash: #9a7f7c; }
+.bt-walk .wk-stage { position: absolute; inset: 0; overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; }
+.bt-walk .wk-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; }
+.bt-walk .wk-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 80% 75% at 50% 55%, transparent 55%, rgba(0, 0, 0, .7)); transition: background .8s; }
+.bt-walk[data-stage="2"] .wk-stage::after { background: radial-gradient(ellipse 80% 75% at 50% 55%, transparent 50%, rgba(20, 0, 2, .7)); }
+.bt-walk[data-stage="3"] .wk-stage::after, .bt-walk[data-stage="4"] .wk-stage::after { background: radial-gradient(ellipse 80% 75% at 50% 55%, transparent 45%, rgba(40, 0, 4, .65)); }
+.bt-walk[data-stage="4"] .wk-stage::after { animation: wk-pulse 2.2s ease-in-out infinite; }
+@keyframes wk-pulse { 50% { opacity: .7; } }
+html.bt-calm .bt-walk .wk-stage::after, html.bt-perf .bt-walk .wk-stage::after { animation: none; }
+
+/* floor label + dread meter */
+.bt-walk .wk-hud { position: absolute; left: 22px; top: 18px; z-index: 3; pointer-events: none; width: min(320px, 34vw); }
+.bt-walk .wk-fl b { display: block; font: italic 900 44px/1 var(--cond); letter-spacing: .02em; color: var(--wbone); text-shadow: .05em .05em 0 var(--wr); }
+.bt-walk .wk-fl span { display: block; margin-top: 4px; font: 800 13px/1 var(--cond); letter-spacing: .3em; text-transform: uppercase; color: var(--wash); }
+.bt-walk .wk-meter { margin-top: 12px; }
+.bt-walk .wk-meter .l { display: flex; justify-content: space-between; font: italic 800 13px/1 var(--cond); letter-spacing: .24em; text-transform: uppercase; color: var(--wash); }
+.bt-walk .wk-meter .l b { color: var(--wbone); }
+.bt-walk .wk-meter .bar { position: relative; height: 9px; margin-top: 6px; background: var(--wblood); clip-path: polygon(0 0, 100% 0, 98% 100%, 0 100%); }
+.bt-walk .wk-meter .bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: linear-gradient(90deg, #6b0a12, var(--wr) 70%, var(--wr2)); transition: width .4s; }
+.bt-walk .wk-meter .ticks { position: absolute; inset: 0; background: linear-gradient(90deg, transparent 24.6%, #000 24.6% 25.4%, transparent 25.4% 49.6%, #000 49.6% 50.4%, transparent 50.4% 74.6%, #000 74.6% 75.4%, transparent 75.4%); }
+.bt-walk .wk-stg { margin-top: 6px; min-height: 18px; font: italic 900 18px/1 var(--cond); letter-spacing: .12em; text-transform: uppercase; color: var(--wr2); }
+.bt-walk .wk-goal { margin-top: 8px; display: flex; gap: 12px; font: 700 12px/1.2 var(--cond); letter-spacing: .12em; text-transform: uppercase; color: var(--wash); }
+.bt-walk .wk-goal .ok { color: var(--wbone); }
+.bt-walk .wk-top { position: absolute; right: 18px; top: 14px; z-index: 4; }
+
+/* the hint over Solar, the small flash under it */
+.bt-walk .wk-hint { position: absolute; top: 34%; z-index: 3; transform: translateX(-50%); pointer-events: none; padding: 6px 12px 5px; background: var(--wbone); color: #12030a;
+  font: italic 900 15px/1 var(--cond); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; opacity: 0; transition: opacity .15s;
+  clip-path: polygon(1.5% 6%, 22% 0, 47% 5%, 74% 0, 100% 3%, 98.5% 94%, 77% 100%, 52% 95%, 26% 100%, 0 97%); }
+.bt-walk .wk-hint.on { opacity: 1; animation: wk-hint 1.6s ease-in-out infinite; }
+.bt-walk .wk-hint.dim { background: #2a0a0e; color: var(--wash); }
+@keyframes wk-hint { 50% { margin-top: -5px; } }
+.bt-walk .wk-flash { position: absolute; left: 50%; top: 12%; z-index: 3; transform: translateX(-50%); pointer-events: none; font: italic 900 20px/1 var(--cond); letter-spacing: .2em; text-transform: uppercase; color: var(--wr2); opacity: 0; text-shadow: 0 0 8px #000; }
+.bt-walk .wk-flash.on { animation: wk-flash 1.1s ease-out both; }
+@keyframes wk-flash { 15% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }
+
+/* the title card on arrival: slam in, hold, out */
+.bt-walk .wk-title { position: absolute; left: 50%; top: 42%; z-index: 6; width: min(820px, 76vw); transform: translate(-50%, -50%); pointer-events: none; animation: wk-title 2.5s cubic-bezier(.2, .9, .2, 1) both; }
+.bt-walk .wk-title[hidden] { display: none; }
+.bt-walk .wk-title img { display: block; width: 100%; height: auto; }
+.bt-walk .wk-title p { position: absolute; left: 7%; top: 28%; width: 52%; margin: 0; }
+.bt-walk .wk-title b { display: block; font: italic 900 clamp(40px, 9vw, 112px)/.9 var(--cond); color: var(--wbone); text-shadow: .05em .05em 0 var(--wr); }
+.bt-walk .wk-title span { display: block; margin-top: 8px; font: italic 900 clamp(16px, 2.6vw, 34px)/1 var(--cond); letter-spacing: .18em; text-transform: uppercase; color: var(--wr2); }
+@keyframes wk-title { 0% { opacity: 0; transform: translate(-50%, -50%) scale(1.5) rotate(-4deg); } 18% { opacity: 1; transform: translate(-50%, -50%) scale(.97) rotate(1deg); } 24% { transform: translate(-50%, -50%) scale(1) rotate(0); } 80% { opacity: 1; transform: translate(-50%, -50%); } 100% { opacity: 0; transform: translate(-46%, -50%); } }
+.bt-walk .wk-title.rm { animation: wk-fade 1.8s ease both; }
+@keyframes wk-fade { 0%, 100% { opacity: 0; } 20%, 80% { opacity: 1; } }
+
+/* under / beside the stage */
+.bt-walk .wk-low { position: absolute; inset: auto 0 0 0; z-index: 4; pointer-events: none; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 0 18px 16px; }
+.bt-walk .wk-low > * { pointer-events: auto; }
+.bt-walk .wk-nav { margin: 0; max-width: min(620px, 52vw); }
+.bt-walk .wk-nav .pic { background: radial-gradient(circle at 50% 35%, #4a0a12, #0c0204); border-color: var(--wr); }
+.bt-walk .wk-nav p { background: rgba(10, 3, 4, .9); border-left-color: var(--wr); }
+.bt-walk .wk-nav b { color: var(--wr2); }
+.bt-walk .wk-side { width: min(330px, 30vw); display: flex; flex-direction: column; gap: 8px; }
+.bt-walk .wk-info { min-height: 0; padding: 8px 12px; background: rgba(10, 3, 4, .85); border-left: 3px solid var(--wr); font-size: 13px; }
+.bt-walk .wk-info:empty { display: none; }
+.bt-walk .wk-info b { display: block; font: italic 900 15px/1.1 var(--cond); letter-spacing: .1em; text-transform: uppercase; color: var(--wbone); }
+.bt-walk .wk-info span { color: var(--wash); }
+.bt-walk .wk-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+.bt-walk .wk-acts .bt-btn { flex: 1 1 40%; min-width: 0; padding: 7px 10px; }
+.bt-walk .wk-party { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+.bt-walk .wk-pc { display: grid; grid-template-columns: 30px minmax(0, 1fr); grid-template-rows: auto auto auto; column-gap: 6px; padding: 4px 6px; background: rgba(10, 3, 4, .85); border-bottom: 2px solid var(--wr); }
+.bt-walk .wk-pc .fcb { grid-row: 1 / 4; width: 30px; height: 30px; overflow: hidden; display: block; }
+.bt-walk .wk-pc .fcb { position: relative; background: #1a0508; }
+.bt-walk .wk-pc .fcb img { position: absolute !important; inset: 0 !important; left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; max-width: none; transform: none !important; object-fit: cover; object-position: 50% 12%; }
+.bt-walk .wk-pc b { font: italic 900 12px/1.1 var(--cond); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bt-walk .wk-pc b small { margin-left: 5px; color: var(--wash); font-weight: 700; }
+.bt-walk .wk-pc .bar { display: block; height: 4px; margin-top: 2px; background: var(--wblood); }
+.bt-walk .wk-pc .bar i { display: block; height: 100%; background: var(--wr2); }
+.bt-walk .wk-pc .bar.sp i { background: #b8a39e; }
+.bt-walk .wk-pc.ko { opacity: .5; }
+.bt-walk .wk-keys { margin: 0; font: 600 11px/1.35 var(--cond); letter-spacing: .08em; text-transform: uppercase; color: var(--wash); }
+
+/* the touch pad (phones, coarse pointers) */
+.bt-walk .wk-pad { display: none; grid-template-columns: repeat(3, 54px); grid-template-rows: repeat(2, 50px); gap: 5px; }
+.bt-walk .wk-pad button { background: rgba(18, 4, 6, .82); border: 2px solid #5a0c12; color: var(--wbone); font: 900 18px/1 var(--cond); display: grid; place-items: center; touch-action: none; padding: 0; }
+.bt-walk .wk-pad button[data-k="run"], .bt-walk .wk-pad button[data-k="jump"] { font-size: 13px; letter-spacing: .08em; }
+.bt-walk .wk-pad button.on, .bt-walk .wk-pad button.lock { background: var(--wr); color: #000; }
+
+@media (pointer: coarse), (max-width: 760px), (max-aspect-ratio: 11/10) {
+  .bt-walk .wk-stage { inset: 0 0 auto 0; height: min(64vh, 108vw); border-bottom: 2px solid var(--wblood); }
+  .bt-walk .wk-pad { display: grid; }
+  .bt-walk .wk-keys { display: none; }
+  .bt-walk .wk-hud { left: 12px; top: 10px; width: 48vw; }
+  .bt-walk .wk-fl b { font-size: 30px; } .bt-walk .wk-fl span { font-size: 10px; letter-spacing: .22em; }
+  .bt-walk .wk-meter { margin-top: 7px; } .bt-walk .wk-stg { font-size: 14px; } .bt-walk .wk-goal { display: none; }
+  .bt-walk .wk-top { top: 8px; right: 8px; }
+  .bt-walk .wk-low { top: min(64vh, 108vw); bottom: 0; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 8px; padding: 8px 10px 12px; overflow-y: auto; }
+  .bt-walk .wk-nav { max-width: none; }
+  .bt-walk .wk-side { width: auto; }
+  .bt-walk .wk-hint { top: 32%; font-size: 13px; }
+  .bt-walk .wk-title { width: 92vw; top: 40%; }
+}
+@media (pointer: coarse), (max-width: 760px), (max-aspect-ratio: 11/10) {
+  .bt-walk .wk-pad { position: static; order: -1; align-self: center; grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(2, 48px); }
+}
