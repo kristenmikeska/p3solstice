@@ -1050,6 +1050,41 @@ window.FEMC_SHADOW_ART = {
   "small": false,
   "w": 398
  },
+ "eqx-reflection-aigis": {
+  "h": 532,
+  "poses": {
+   "frames": [
+    "eqx-reflection-aigis-pose-0",
+    "eqx-reflection-aigis-pose-1",
+    "eqx-reflection-aigis-pose-2",
+    "eqx-reflection-aigis-pose-3",
+    "eqx-reflection-aigis-pose-4",
+    "eqx-reflection-aigis-pose-5"
+   ],
+   "scale": 1.0577,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 548
+ },
  "eqx-reflection-akihiko": {
   "h": 530,
   "poses": {
@@ -1295,6 +1330,76 @@ window.FEMC_SHADOW_ART = {
   "small": false,
   "w": 526
  },
+ "eqx-reflection-ken": {
+  "h": 532,
+  "poses": {
+   "frames": [
+    "eqx-reflection-ken-pose-0",
+    "eqx-reflection-ken-pose-1",
+    "eqx-reflection-ken-pose-2",
+    "eqx-reflection-ken-pose-3",
+    "eqx-reflection-ken-pose-4",
+    "eqx-reflection-ken-pose-5"
+   ],
+   "scale": 1.0431,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 580
+ },
+ "eqx-reflection-koromaru": {
+  "h": 568,
+  "poses": {
+   "frames": [
+    "eqx-reflection-koromaru-pose-0",
+    "eqx-reflection-koromaru-pose-1",
+    "eqx-reflection-koromaru-pose-2",
+    "eqx-reflection-koromaru-pose-3",
+    "eqx-reflection-koromaru-pose-4",
+    "eqx-reflection-koromaru-pose-5"
+   ],
+   "scale": 1.2085,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 600
+ },
  "eqx-reflection-minji": {
   "h": 532,
   "poses": {
@@ -1364,6 +1469,41 @@ window.FEMC_SHADOW_ART = {
   },
   "small": false,
   "w": 610
+ },
+ "eqx-reflection-shinjiro": {
+  "h": 526,
+  "poses": {
+   "frames": [
+    "eqx-reflection-shinjiro-pose-0",
+    "eqx-reflection-shinjiro-pose-1",
+    "eqx-reflection-shinjiro-pose-2",
+    "eqx-reflection-shinjiro-pose-3",
+    "eqx-reflection-shinjiro-pose-4",
+    "eqx-reflection-shinjiro-pose-5"
+   ],
+   "scale": 1.0541,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 552
  },
  "eqx-reflection-solar": {
   "h": 438,

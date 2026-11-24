@@ -649,7 +649,7 @@
 
   /* ══════════ Reflection rooms (Nov 23 2026; Kat's picks on mockups/equinox-ideas/reflections.html: B "even creepier", C "a refused
      ask comes back"; EQUINOX-TECH.md "Reflection rooms") ══════════
-     An event room (below the Mouth, one a night): the floor is still black water and one party member's reflection looks up and asks
+     An event room (below the Mouth, at most one a night, on about one night in two (NIGHT)): the floor is still black water and one party member's reflection looks up and asks
      them a question. Three answers in a shuffled order: the truth (it sinks; Defense up for two fights, Theurgy +10), a lie (it
      knows: the party starts slowed and fights that reflection, which is fast and hits its own fighter's weakness), silence (it keeps
      asking; the Mother 3 steps sooner, and the refusal is kept in the battle save, `save.eqxAsks.refused[id] = { at: gameFloor }`).
@@ -660,7 +660,10 @@
      Nothing here sets a story flag (asks.*, cakes, choose): these are the Well's, not the year's.
      Test hooks: window.__ttEvent = 'wl-reflect' / 'wl-returned' (tartarus.js), window.__eqxReflect = '<member id>' (who asks),
      window.__eqxAnswer = 'truth' | 'lie' | 'silence' (answers for you), window.__eqxReturnNow = true (ignore the depth rule). */
-  const RETURN = 10;
+  const RETURN = 10, NIGHT = 0.5;
+  // About one night in two has a reflection room at all (Kat, Nov 24): rolled once a night on the first room that asks; window.__eqxNight
+  // = true / false forces it.
+  const tonight = c => (W.__eqxNight != null ? !!W.__eqxNight : c.run.eqrNight != null ? c.run.eqrNight : (c.run.eqrNight = c.rand() < NIGHT));
   const ART = () => W.FEMC_SHADOW_ART || {};
   const ROOM_BG = `${BG}eqx-well-reflection-room.webp`, GLASS = 'assets/femc/equinox/art/well/reflection-glass.webp?v=1';
   // [truth, lie, silence]; back: the returned one's line and [let it go, fight it]. Lines never touch who lives or dies, or the year's asks.
@@ -680,7 +683,11 @@
     jihoon: { ask: 'Everyone knows your face. <i>Does anyone know you?</i>', a: ['One person.', 'Everyone does.', '(Pull the hood up.)'] },
     hanni: { ask: 'You stay up so everyone else can sleep. <i>Who stays up for you?</i>', a: ['Nobody. That’s fine.', 'Everybody does.', '(Hum something.)'] },
     yunjin: { ask: 'You sing it like you mean it, every single time. <i>Who is it for?</i>', a: ['Me. Finally.', 'The crowd.', '(Keep singing.)'] },
-    hyein: { ask: 'Everyone checks that you’ve eaten. <i>Do you tell them the truth?</i>', a: ['Not always.', 'Always.', '(Smile at it.)'] }
+    hyein: { ask: 'Everyone checks that you’ve eaten. <i>Do you tell them the truth?</i>', a: ['Not always.', 'Always.', '(Smile at it.)'] },
+    aigis: { ask: 'You keep watch so the others can sleep. <i>What do you do when nobody needs watching?</i>', a: ['I do not know yet.', 'Maintenance.', '(Turn her head away.)'] },
+    ken: { ask: 'You carry everything yourself so nobody treats you like a kid. <i>Who do you let carry you?</i>', a: ['…Koromaru, sometimes.', 'Nobody. I’m fine.', '(Grip the spear.)'] },
+    koromaru: { ask: 'It whines up at him once, and tilts its head the way he does. <i>Who are you guarding tonight?</i>', a: ['(Stand in front of Solar.)', '(Wag.)', '(Look away.)'] },
+    shinjiro: { ask: 'You growl so nobody gets close. <i>Who got close anyway?</i>', a: ['Too many of ’em.', 'Nobody.', '(Turn his back.)'] }
   };
   // Hyein's reflection never asks on the Tree (block 6): that block's water belongs to the story.
   const SKIP = { hyein: [6] };
@@ -851,10 +858,10 @@
   }
 
   TT.EVENTS.push(
-    { id: 'wl-reflect', weight: 0.9, when: (c, f) => f.bi >= 1 && !c.run.eqrDone && askers(c, f).length > 0, title: 'STILL BLACK WATER',
+    { id: 'wl-reflect', weight: 0.9, when: (c, f) => f.bi >= 1 && !c.run.eqrDone && askers(c, f).length > 0 && tonight(c), title: 'STILL BLACK WATER',
       body: 'The floor ends in water, wall to wall, so still it’s a mirror. Everyone’s reflection stands upside down under them, the way reflections do. One of them isn’t standing the way its owner is. It’s looking up.',
       choices: [{ v: 'look', label: 'Look down', run: (c, f) => reflect(c, f) }] },
-    { id: 'wl-returned', weight: 2, when: (c, f) => f.bi >= 1 && !c.run.eqrDone && returners(c, f).length > 0, title: 'THE WATER AGAIN',
+    { id: 'wl-returned', weight: 2, when: (c, f) => f.bi >= 1 && !c.run.eqrDone && returners(c, f).length > 0 && tonight(c), title: 'THE WATER AGAIN',
       body: (c, f) => { const id = c.run.eqrPick = one(c, returners(c, f)); return `The water again, deeper down, and blacker. Only one reflection in it this time, and it isn’t standing under anyone. It’s ${nameOf(c, id)}’s. It’s been waiting.`; },
       choices: [{ v: 'look', label: 'Look down', run: (c, f) => returned(c, f) }] });
 })();

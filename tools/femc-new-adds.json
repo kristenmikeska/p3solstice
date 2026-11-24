@@ -55371,7 +55371,7 @@
   },
   {
    "batch": 184,
-   "source": "../Equinox/equinox battle/eq-reflection-akihiko.png",
+   "source": "../Equinox/equinox portraits:sheets/eq-reflection-akihiko.png",
    "size": [
     1536,
     1024
@@ -55383,7 +55383,7 @@
   },
   {
    "batch": 184,
-   "source": "../Equinox/equinox battle/eq-reflection-hanni.png",
+   "source": "../Equinox/equinox portraits:sheets/eq-reflection-hanni.png",
    "size": [
     1536,
     1024
@@ -55395,7 +55395,7 @@
   },
   {
    "batch": 184,
-   "source": "../Equinox/equinox battle/eq-reflection-hyein.png",
+   "source": "../Equinox/equinox portraits:sheets/eq-reflection-hyein.png",
    "size": [
     1536,
     1024
@@ -55407,7 +55407,7 @@
   },
   {
    "batch": 184,
-   "source": "../Equinox/equinox battle/eq-reflection-jihoon.png",
+   "source": "../Equinox/equinox portraits:sheets/eq-reflection-jihoon.png",
    "size": [
     1536,
     1024
@@ -55419,7 +55419,7 @@
   },
   {
    "batch": 184,
-   "source": "../Equinox/equinox battle/eq-reflection-junpei.png",
+   "source": "../Equinox/equinox portraits:sheets/eq-reflection-junpei.png",
    "size": [
     1536,
     1024
@@ -55431,7 +55431,7 @@
   },
   {
    "batch": 184,
-   "source": "../Equinox/equinox battle/eq-reflection-mitsuru.png",
+   "source": "../Equinox/equinox portraits:sheets/eq-reflection-mitsuru.png",
    "size": [
     1536,
     1024
@@ -55443,7 +55443,7 @@
   },
   {
    "batch": 184,
-   "source": "../Equinox/equinox battle/eq-reflection-yukari.png",
+   "source": "../Equinox/equinox portraits:sheets/eq-reflection-yukari.png",
    "size": [
     1536,
     1024
@@ -55455,7 +55455,7 @@
   },
   {
    "batch": 184,
-   "source": "../Equinox/equinox battle/eq-reflection-yunjin.png",
+   "source": "../Equinox/equinox portraits:sheets/eq-reflection-yunjin.png",
    "size": [
     1536,
     1024
@@ -55467,7 +55467,7 @@
   },
   {
    "batch": 184,
-   "source": "../Equinox/equinox battle/eq-reflection-solar.png",
+   "source": "../Equinox/equinox portraits:sheets/eq-reflection-solar.png",
    "size": [
     1536,
     1024
@@ -55479,7 +55479,7 @@
   },
   {
    "batch": 184,
-   "source": "../Equinox/equinox battle/eq-reflection-haechan.png",
+   "source": "../Equinox/equinox portraits:sheets/eq-reflection-haechan.png",
    "size": [
     1536,
     1024
@@ -55491,7 +55491,7 @@
   },
   {
    "batch": 184,
-   "source": "../Equinox/equinox battle/eq-reflection-jungwon.png",
+   "source": "../Equinox/equinox portraits:sheets/eq-reflection-jungwon.png",
    "size": [
     1536,
     1024
@@ -55503,7 +55503,7 @@
   },
   {
    "batch": 184,
-   "source": "../Equinox/equinox battle/eq-reflection-minji.png",
+   "source": "../Equinox/equinox portraits:sheets/eq-reflection-minji.png",
    "size": [
     1536,
     1024
@@ -55515,7 +55515,7 @@
   },
   {
    "batch": 184,
-   "source": "../Equinox/equinox battle/eq-returned-solar.png",
+   "source": "../Equinox/equinox portraits:sheets/eq-returned-solar.png",
    "size": [
     1536,
     1024
@@ -55548,6 +55548,54 @@
    "status": "integrated",
    "destination": "assets/femc/bg/eqx-well-reflection-room.webp",
    "placement": "Equinox art 34R, reflection room backdrop (manifest batch 184, Nov 23 2026)"
+  },
+  {
+   "batch": 185,
+   "source": "../Equinox/equinox portraits:sheets/eq-aigis-reflection.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "1d07a3345fe27b90c9f80c34c82cc3de2900c20cf03710fd4a3da7572f0a0fc4",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-reflection-aigis.webp + -pose-0..5.webp",
+   "placement": "Equinox art 34 (aigis), reflection room enemy / figure (EQUINOX-TECH.md 'Reflection rooms'; manifest batch 185, Nov 24 2026)"
+  },
+  {
+   "batch": 185,
+   "source": "../Equinox/equinox portraits:sheets/eq-koromaru-reflection.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "428487c184482faecd8f5f8e3a38a2a45a78e39cb158b94695b1b1f8a4241a0c",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-reflection-koromaru.webp + -pose-0..5.webp",
+   "placement": "Equinox art 34 (koromaru), reflection room enemy / figure (EQUINOX-TECH.md 'Reflection rooms'; manifest batch 185, Nov 24 2026)"
+  },
+  {
+   "batch": 185,
+   "source": "../Equinox/equinox portraits:sheets/eq-reflection-ken.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "41f7ead201d3b5e3fe79b485b0a822171629fd4f8893ef2f73e4b3017ab1ca6e",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-reflection-ken.webp + -pose-0..5.webp",
+   "placement": "Equinox art 34 (ken), reflection room enemy / figure (EQUINOX-TECH.md 'Reflection rooms'; manifest batch 185, Nov 24 2026)"
+  },
+  {
+   "batch": 185,
+   "source": "../Equinox/equinox portraits:sheets/eq-shinjiro-reflection.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "8f84cb53ab539ed30dde158baca569e93767517263c02e7e27a66eb4d17d311c",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-reflection-shinjiro.webp + -pose-0..5.webp",
+   "placement": "Equinox art 34 (shinjiro), reflection room enemy / figure (EQUINOX-TECH.md 'Reflection rooms'; manifest batch 185, Nov 24 2026)"
   }
  ],
  "batch1Validation": {
@@ -57090,6 +57138,14 @@
    "femc-shadow-poses.py cut, frames viewed on a contact sheet",
    "shadows/index.js gained only 13 new keys (diffed)",
    "jsc load: every enemy img in FEMC_SHADOW_ART; reflection events simulated for all 12 askers x 3 answers + Solar returned"
+  ]
+ },
+ "batch185Validation": {
+  "date": "2026-11-24",
+  "checks": [
+   "femc-shadow-poses.py cut (empty-share fix for Koromaru), frames viewed on a contact sheet",
+   "shadows/index.js gained only 4 new keys (diffed)",
+   "jsc stub run: the four ask x truth / lie / silence"
   ]
  }
 }

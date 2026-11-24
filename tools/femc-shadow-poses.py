@@ -215,7 +215,7 @@ def theurgy_tool():
  spec=importlib.util.spec_from_file_location('femc_theurgy',ROOT/'tools/femc-theurgy.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
 
 def find(name):
- for d in ('Added to Game','New Adds','Equinox/equinox battle'):  # the last: Equinox's own Shadows (art batch 18, Nov 23 2026)
+ for d in ('Added to Game','New Adds','Equinox/equinox battle','Equinox/equinox portraits:sheets'):  # Equinox's own Shadows (art batch 18, Nov 23 2026); its reflection / returned sheets (Kat, Nov 24)
   if (IMAGES/d/name).exists():return IMAGES/d/name
  raise SystemExit('missing source: '+name)
 
@@ -425,10 +425,13 @@ for _n in ('worn-mask worn-glove worn-audience worn-net worn-uniform worn-pilgri
   'boss-sower boss-rotten-rope').split():
  ALPHA_GRIDS[f'eqx-{_n}.png']={'slug':'eqx-'+_n,'static':None,'cols':3,'rows':2,'opaque':250/255,'states':BOSS_STATES}
 # Equinox's reflection Shadows (EQUINOX-ART-TODO 34 / 35, manifest batch 184, Nov 23 2026): eq-reflection-<fighter id>.png ->
-# eqx-reflection-<id>, eq-returned-<id>.png -> eqx-returned-<id>, same 3x2 BOSS_STATES sheets, kept in Equinox/equinox battle/.
+# eqx-reflection-<id>, eq-returned-<id>.png -> eqx-returned-<id>, same 3x2 BOSS_STATES sheets, kept in Equinox/equinox portraits:sheets/ (Kat, Nov 24).
 # Drawn mirror-reversed on purpose: never flip them in code. Wired in equinox/battle/well.js "Reflection rooms".
 for _n in 'solar haechan jungwon minji akihiko hanni hyein jihoon junpei mitsuru yukari yunjin'.split():
  ALPHA_GRIDS[f'eq-reflection-{_n}.png']={'slug':'eqx-reflection-'+_n,'static':None,'cols':3,'rows':2,'opaque':250/255,'states':BOSS_STATES}
+# Kat's second drop (Nov 24) came with mixed names; sources keep them, slugs follow the rule.
+for _src,_n in (('eq-aigis-reflection.png','aigis'),('eq-koromaru-reflection.png','koromaru'),('eq-reflection-ken.png','ken'),('eq-shinjiro-reflection.png','shinjiro')):
+ ALPHA_GRIDS[_src]={'slug':'eqx-reflection-'+_n,'static':None,'cols':3,'rows':2,'opaque':250/255,'states':BOSS_STATES}
 for _n in 'solar'.split():
  ALPHA_GRIDS[f'eq-returned-{_n}.png']={'slug':'eqx-returned-'+_n,'static':None,'cols':3,'rows':2,'opaque':250/255,'states':BOSS_STATES}
 # Wren's last phase (batch 51): Kat made two versions; ver2 (true-black hair, no green cast) is used, ver1 is the alternate.
@@ -466,7 +469,7 @@ def alpha_figures(a,cols,rows):
   _,(iy,ix)=ndimage.distance_transform_edt(reg==0,return_indices=True);reg=np.where(mk,reg[iy,ix],0)
   parts+=[(sl,reg==c+1) for c in big]
  full=lambda sl,mk:np.pad(mk,((sl[0].start,H-sl[0].stop),(sl[1].start,W-sl[1].stop)))
- masks=[full(sl,mk) for sl,mk in parts];sizes=[mk.sum() for mk in masks]
+ masks=[full(sl,mk) for sl,mk in parts if mk.any()];sizes=[mk.sum() for mk in masks]  # (Nov 24) an empty split share is dropped (Koromaru's reflection)
  cent=[ndimage.center_of_mass(mk) for mk in masks];home=[int(cell[min(H-1,int(cy)),min(W-1,int(cx))]) for cy,cx in cent]
  figs=[max([i for i in range(len(masks)) if home[i]==c],key=lambda i:sizes[i]) for c in range(N)]
  boxes=[ndimage.find_objects(masks[f].astype(int))[0] for f in figs];out=[masks[f].copy() for f in figs]
