@@ -56724,6 +56724,18 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/art/well-layers/eq-well-1-title.webp",
    "placement": "Equinox art 38B (the Mouth, title layer) (EQUINOX-TECH.md \"Art batch 187\"; tools/equinox-walk.py; manifest batch 187, Nov 24 2026)"
+  },
+  {
+   "batch": 188,
+   "source": "../Equinox/eq-walk-hyein.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "bd7331861ed5852232a1bd61d09afe871a1863cb239b22d81327bcab060a5734",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/hyein-walk-0..5.webp",
+   "placement": "Equinox art 38P1 (Hyein: walk) (EQUINOX-TECH.md \"Art batch 188\"; tools/equinox-walk.py walk hyein; manifest batch 188, Nov 25 2026)"
   }
  ],
  "batch1Validation": {
