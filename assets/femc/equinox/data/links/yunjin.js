@@ -40,7 +40,9 @@
   cast: { kazuha: 'Kazuha', mrsoka: 'Mrs. Oka' },
   ranks: [
     { after: '4/13', title: '1: till it turns', place: 'Port Island · Harbor', time: 'After School', music: 'tender', scene: [
-      { bg: 'harbor' },
+      // Nov 25 2026 (Kat: bugs in rank 1): was Solstice's 'harbor' (old sailing ships); the low-tide harbor is the closest
+      // Equinox picture until a daytime one exists.
+      { bg: 'eqx-harbor-low-tide-evening' },
       { n: "The tide was going out at Port Island, the way it had gone out every afternoon of last autumn: the water pulling back off the mud in long slow sheets, the boats settling one by one onto their keels with small wooden complaints, everything smelling of salt and diesel and the green underside of things. The gulls were working the edge of it. The light was low and gold and came in sideways off the bay, so that the wet mud shone like a road somebody had just finished paving." },
       { n: "Yunjin was on the seawall. Same place. Same yellow puffer, unzipped over a hoodie, legs hanging down toward the mud, two cans of the vending-machine coffee beside her, the sweet canned kind she called coffee for taxi drivers. She was singing under her breath, something in English, wrecked and low. She didn't stop when Solar came down the steps. She held one can out behind her, without looking, the way you'd hold out a hand to somebody you knew would take it." },
       { s: 'yunjin', f: 'neutral', t: "You're late. The tide's been waiting. It's very rude to make a tide wait, Sol." },
@@ -72,7 +74,9 @@
           { s: 'yunjin', f: 'serious', t: "It's fine. I'll send them again. I've got them memorized. They're all the same two letters, it's not hard." }
         ] },
         { t: "(Get your phone out. Text her back.)", notes: 2, then: [
-          { n: "She got her phone out and typed with her thumbs and sent it, and beside her on the wall Yunjin's phone buzzed in her puffer pocket, and Yunjin took it out and looked at it and looked at Solar and put it back in her pocket very slowly with her mouth pressed into a line." },
+          { n: "She got her phone out and typed with her thumbs and sent it." },
+          { phone: [{ from: 'solar', t: "up" }], contact: 'yunjin 🦋' },
+          { n: "Beside her on the wall Yunjin's phone buzzed in her puffer pocket, and Yunjin took it out and looked at it and looked at Solar and put it back in her pocket very slowly with her mouth pressed into a line." },
           { s: 'yunjin', f: 'flustered', t: "...You sent me *up* back. You can't send it back. It's mine. That's like saying I love you too, it's cheating." }
         ] }
       ] },
@@ -158,7 +162,9 @@
         { from: 'yunjin', t: "(light on tonight)" },
         { from: 'yunjin', t: "(dont make it a thing)" }
       ], contact: 'yunjin 🦋' },
-      { n: "Down the hall, through two doors, she heard the switch. Then, a long minute later, the switch again. Then nothing. Then the red came up through the window like something rising through water, and whatever Yunjin had decided, Solar couldn't tell, because in the red every light in the world was out." }
+      { n: "Down the hall, through two doors, she heard the switch. Then, a long minute later, the switch again. Then nothing." },
+      { dark: true },
+      { n: "Then the red came up through the window like something rising through water, and whatever Yunjin had decided, Solar couldn't tell, because in the red every light in the world was out." }
     ] },
     { after: '4/21', title: '2: the standing water', place: 'Port Island · Harbor', time: 'After School', music: 'tender', scene: [
       { bg: 'harbor' },
