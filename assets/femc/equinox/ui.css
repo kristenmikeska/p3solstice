@@ -310,3 +310,7 @@
 .g-ph-top .eqx-batt { position: absolute; right: 48px; top: 50%; transform: translateY(-50%); display: flex; gap: 3px; align-items: center; pointer-events: none;
   font: 700 10px/1 var(--cond); letter-spacing: .04em; opacity: .6; }
 .g-ph-top .eqx-batt i { display: block; width: 15px; height: 7px; padding: 1px; border: 1.5px solid currentColor; border-radius: 2px; background: currentColor content-box; }
+
+/* Nov 26 2026 (Kat's 125% screenshot): the field HUD's ghost word (Day Off, Weekday…) ran behind the weather, the moon and the
+   dial, so with the dial up it's gone; the dial is the date box's big shape here. */
+.g-hud-day.eqx-has-dial > .g-hud-ghost { display: none; }

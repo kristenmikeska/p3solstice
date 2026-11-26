@@ -169,7 +169,7 @@
 .g-tk-body { position: absolute; inset: calc(var(--tk-pic) + 22px) 22px 18px 26px; display: grid; align-content: start; gap: 8px; overflow: auto; padding-right: 4px;
   scrollbar-width: thin; scrollbar-color: var(--pink) transparent; animation: g-tk-in .26s var(--ease) both; }
 @keyframes g-tk-in { from { opacity: 0; translate: 14px 0; } }
-.g-tk .g-kicker { margin: 0; color: var(--pink-2); font: italic 800 12px/1.25 var(--cond); letter-spacing: .26em; text-transform: uppercase; }
+.g-tk .g-kicker { margin: 0; text-wrap: balance; color: var(--pink-2); font: italic 800 12px/1.25 var(--cond); letter-spacing: .26em; text-transform: uppercase; }
 .g-tk h2 { margin: 0 0 2px; font: italic 900 clamp(26px, 2.6vw, 38px)/.92 var(--cond); text-transform: uppercase; letter-spacing: -.005em; color: var(--paper); transform: none;
   text-shadow: 3px 3px 0 var(--pink); }
 .g-tk h3 { margin: 6px 0 0; color: var(--pink); font: italic 900 12px/1 var(--cond); letter-spacing: .3em; text-transform: uppercase; }
@@ -215,7 +215,7 @@
 /* People: hexagon portraits on the cut */
 .g-main .g-city-area .g-ca-people { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 16px; padding: 0 6px 4px 0; }
 .g-main .g-city-area .g-ca-people h2 { flex-basis: 100%; }
-.g-main .g-city-area .g-pcard.who { all: unset; box-sizing: border-box; position: relative; display: grid; justify-items: center; align-content: start; width: 108px; min-height: 0; padding: 4px 0 0;
+.g-main .g-city-area .g-pcard.who { all: unset; box-sizing: border-box; position: relative; display: grid; justify-items: center; align-content: start; width: auto; min-width: 108px; min-height: 0; padding: 4px 0 0;
   text-align: center; color: var(--paper); cursor: pointer; transition: transform .2s var(--ease); animation: g-hx-in .38s var(--ease) calc(var(--k) * 45ms) both; -webkit-tap-highlight-color: transparent; }
 .g-main .g-city-area .g-pcard.who > * { transform: none; }
 .g-main .g-city-area .g-pcard.who .g-px-art { display: none !important; }
@@ -227,10 +227,10 @@
   color: var(--pink); font: italic 900 64px/1 var(--cond); font-style: normal; }
 .g-main .g-city-area .g-pcard.who .g-pc-pic img { position: absolute; left: -12%; top: 4%; width: 124%; height: auto; max-width: none; object-fit: fill; transform: none; scale: 1; background: none; }
 .g-main .g-city-area .g-pcard.who.unmet .g-pc-pic { background: repeating-linear-gradient(135deg, var(--indigo) 0 9px, var(--violet) 9px 18px); text-shadow: 3px 3px 0 var(--deep); }
-.g-main .g-city-area .g-pcard.who .g-pc-txt { display: grid; justify-items: center; gap: 3px; padding: 0; margin-top: 8px; max-width: 124px; }
+.g-main .g-city-area .g-pcard.who .g-pc-txt { display: grid; justify-items: center; gap: 3px; padding: 0; margin-top: 8px; }
 .g-main .g-city-area .g-pcard.who .g-pc-txt b { order: 1; display: inline-block; padding: 3px 12px 3px 8px; font: italic 900 16px/1 var(--cond); text-transform: uppercase; white-space: nowrap; color: var(--paper);
   text-shadow: 2px 2px 0 var(--deep); clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
-.g-main .g-city-area .g-pcard.who .g-pc-kick { order: 2; display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+.g-main .g-city-area .g-pcard.who .g-pc-kick { order: 2; display: block; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   font: italic 800 10px/1.1 var(--cond) !important; letter-spacing: .18em !important; color: var(--pink-2) !important; text-shadow: 1px 1px 0 #000; }
 .g-main .g-city-area .g-pcard.who .g-pc-txt > small:not(.g-pc-kick) { display: none; }
 .g-main .g-city-area .g-pcard.who:is(:hover, :focus-visible, .px-on) { transform: translateY(-8px) scale(1.08); z-index: 2; outline: none; box-shadow: none; }
@@ -239,7 +239,7 @@
 .g-main .g-city-area .g-pcard.who:focus-visible .g-pc-txt b { outline: 2px dashed var(--pink-3); outline-offset: 3px; }
 .g-main .g-city-area .g-pcard.who[aria-disabled="true"] { opacity: .5; filter: saturate(.4); }
 .g-main .g-city-area .g-pcard.who[aria-disabled="true"]:is(:hover, :focus-visible, .px-on) { opacity: .85; }
-.g-main .g-city-area .g-pcard.who[aria-disabled="true"] .g-pc-txt > small:last-child { display: block; color: var(--pink-3); font-size: 10px; line-height: 1.2; }
+.g-main .g-city-area .g-pcard.who[aria-disabled="true"] .g-pc-txt > small:last-child { display: block; max-width: 130px; color: var(--pink-3); font-size: 10px; line-height: 1.2; }
 .g-main .g-city-area .g-pcard.who.trace .g-pc-pic { filter: grayscale(.55); opacity: .85; }
 .g-main .g-city-area .g-pcard.who.trace::before { background: repeating-linear-gradient(135deg, var(--paper) 0 6px, var(--pink-2) 6px 12px); }
 @keyframes g-hx-in { from { opacity: 0; translate: 0 22px; } }
@@ -336,7 +336,7 @@
   .g-main .g-city-area .g-ca-people { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; gap: 10px; padding: 2px 4px 6px; margin: 0 calc(-1 * var(--pad)); padding-left: var(--pad); padding-right: var(--pad); }
   .g-main .g-city-area .g-ca-people::-webkit-scrollbar { display: none; }
   .g-main .g-city-area .g-ca-people h2 { display: none; }
-  .g-main .g-city-area .g-pcard.who { flex: none; width: 84px; }
+  .g-main .g-city-area .g-pcard.who { flex: none; width: auto; min-width: 84px; }
   .g-main .g-city-area .g-pcard.who::before { left: calc(50% - 40px); width: 80px; height: 90px; }
   .g-main .g-city-area .g-pcard.who .g-pc-pic { width: 74px; height: 84px; font-size: 46px; }
   .g-main .g-city-area .g-pcard.who .g-pc-txt b { font-size: 13px; padding: 3px 8px 3px 6px; }
@@ -369,7 +369,7 @@
   .g-city-keys { display: none; }
   .g-pin-lb b { font-size: 14px; }
   .g-tk h2 { font-size: 24px; }
-  .g-main .g-city-area .g-pcard.who { width: 90px; }
+  .g-main .g-city-area .g-pcard.who { width: auto; min-width: 90px; }
   .g-main .g-city-area .g-pcard.who::before { left: calc(50% - 42px); width: 84px; height: 94px; }
   .g-main .g-city-area .g-pcard.who .g-pc-pic { width: 78px; height: 88px; font-size: 50px; }
   .g-main .g-city-area .g-pcard:is(.place, .job) { min-height: 50px; }
