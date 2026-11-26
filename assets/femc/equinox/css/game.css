@@ -395,6 +395,8 @@ button.g-chip:is(:hover, :focus-visible) { outline: none; box-shadow: 3px 3px 0 
 .g-ph-msg b { display: block; font-size: 11px; opacity: .6; }
 .g-ph-msg.them { align-self: flex-start; background: #e7dcde; }
 .g-ph-msg.me { align-self: flex-end; background: var(--pink); color: #fff; }
+/* Nov 26 2026: .g-panel p (8px margins) outranked .g-ph-msg, so every bubble sat 24px from the next (the gap counted three times) */
+.g-ph-body > .g-ph-msg { margin: 0; }
 .g-phone .g-note { color: #755d5f; text-align: center; margin: auto; }
 .g-ph-reply { display: grid; gap: 6px; padding: 0 12px; }
 .g-ph-reply:not(:empty) { padding: 10px 12px 14px; border-top: 1px solid #ebdcde; background: #fff; }
