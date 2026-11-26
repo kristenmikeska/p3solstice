@@ -13,7 +13,7 @@
     home: { area: 'portisland', spot: 'Back Alley', slot: 'evening', days: [0, 1, 2, 3, 4, 5, 6] } },
   // The Velvet Room
   { id: 'elizabeth', name: 'Elizabeth', short: 'Elizabeth', arcana: 'Velvet Room', numeral: '', from: 'Persona 3', kind: 'frame', romance: null, starts: '4/7', hidden: true, status: 'stub', todo: 'Requests and Velvet Room visits.' },
-  // Visitors
+  // Persona-world exchange student // Nov 26 2026 (Kat): visitors removed (this was the Visitors group)
   { id: 'kuromi', name: 'Kuromi', short: 'Kuromi', arcana: 'Tower', numeral: 'XVI', from: 'Mariland Girls’ Academy', kind: 'persona', romance: null, starts: '6/10', status: 'stub', todo: 'Ranks 1–10.' },
   // Searchers (arcana for most is an open question)
   { id: 'hanni', name: 'Hanni', short: 'Hanni', arcana: '?', numeral: '', kind: 'searcher', world: 'R', romance: null, starts: '9/12', gate: { R: 3 }, status: 'stub', todo: 'Ranks 1–10. Separate link from Hyein; they appear in each other’s scenes.' },

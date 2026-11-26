@@ -772,7 +772,7 @@
   { id: 'eqx-low-tide', date: '11/6', slot: 'late', consumes: true, title: 'where nobody dies', place: 'The Well · The Second Hill', time: 'The Red Hour',
     cast: { solar: 'Solar', yunjin: 'Yunjin', haechan: 'Haechan', jungwon: 'Jungwon', fuuka: 'Fuuka', chenle: 'Chenle' },
     scene: [
-    { place: 'Port Island · Harbor', time: 'Evening', bg: 'harbor', music: 'night' },
+    { place: 'Port Island · Harbor', time: 'Evening', bg: 'eqx-harbor-november', music: 'night' },
     { n: "Yunjin had been going to the harbor every night since the bridge." },
     { n: "Not to watch the tide stop. She'd done that in April, in May, in the red, a dozen times, climbing out the laundry window with her tide table folded in her back pocket. She went now in the evening, before the hour, at the low water, and stood on the end of the pier where the last fisherman used to stand before he wasn't there anymore, and looked at the mud." },
     { n: "Solar found her there on Saturday at nine. Hanni had told her where. Hanni knew where everybody was, all the time, now; she kept it in her head the way she used to keep the rota on the corkboard." },

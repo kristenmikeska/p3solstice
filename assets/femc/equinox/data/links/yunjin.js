@@ -167,7 +167,7 @@
       { n: "Then the red came up through the window like something rising through water, and whatever Yunjin had decided, Solar couldn't tell, because in the red every light in the world was out." }
     ] },
     { after: '4/21', title: '2: the standing water', place: 'Port Island · Harbor', time: 'After School', music: 'tender', scene: [
-      { bg: 'harbor' },
+      { bg: 'eqx-harbor-low-tide-evening' },
       { n: "The tide was coming in this time. It came up over the mud in a long slow skin, gray under a gray sky, lifting the boats off their sides one at a time with small sucking sounds, and the harbor smelled the way it always smelled on the turn, salt and weed and diesel and something cold underneath that came in from a long way out. Yunjin was on the seawall. Same place. Two cans. She didn't hold one out this time. She'd put it down beside her, on Solar's side, already opened, and kept her hands in her puffer pockets." },
       { ifAfter: '4/29', then: [
         { n: "She didn't say anything when Solar sat down. She didn't sing. She looked at the water coming in and her jaw was set the way it had been set on the end of the couch on the twenty-eighth, watching the front door, and she'd been setting it like that ever since." },
@@ -252,7 +252,7 @@
       { n: "From inside. From behind the glass of it, from the other harbor, from somewhere in that cold reflected night, two knocks, soft and polite, *tock, tock*, the sound a knuckle makes on a window, and the whole face of the standing water shivered with each one, a ring going out across it like a pebble dropped from the wrong side." },
       { n: "Neither of them screamed. Solar would remember that afterward, that neither of them made any sound at all. They went up the slipway backward, holding each other, and up the steps onto the seawall, and didn't take their eyes off the water, and it didn't knock again. It stood there, glass and red, with somebody's home in it and one light on, and waited, very patiently, for the rest of the hour." },
       { n: "At one in the morning the red went out of everything like a tide going out, and the lamps buzzed back on, and a gull shook itself on its post and complained, and the water fell. All at once, the whole standing edge of it, with a long tired sound like a breath let go, and ran away down the mud toward the sea as if it had never been anywhere else." },
-      { place: 'Port Island · Harbor', time: 'Late Night', bg: 'harbor', soft: true },
+      { place: 'Port Island · Harbor', time: 'Late Night', bg: 'eqx-harbor-low-tide-evening', soft: true },
       { n: "They sat on the seawall under a lamp with their muddy shoes and didn't go home for a while." },
       { s: 'yunjin', f: 'serious', t: "It showed me home. And then it knocked." },
       { s: 'yunjin', f: 'serious', t: "I don't know which way that door goes, Sol. I don't know if it wanted me to go through it, or wanted me to open it so it could come through. I don't know which one's worse." },
@@ -399,7 +399,7 @@
       ], contact: 'yunjin 🦋' }
     ] },
     { after: '7/4', title: '4: the space on my left', place: 'Port Island · Harbor', time: 'After School', music: 'tender', scene: [
-      { bg: 'harbor' },
+      { bg: 'eqx-harbor-high-tide-summer' },
       { n: "July had come in wet and stayed wet. Not raining, exactly; the rain had stopped for the afternoon, but the air hadn't been told, and it hung over the harbor so thick and warm you could feel it settle on your arms like a damp cloth, and the gulls sat on the rail with their feathers puffed out and their eyes half shut, too heavy to bother. The tide was halfway. Going out. The mud showing in long shining tongues between the moorings." },
       { n: "Yunjin was on the seawall with her legs over the drop. Two cans. But she wasn't alone." },
       { n: "There were four girls on the steps below her. Not on the wall; on the slipway steps going down to the mud, in a row, one to a step, the way birds sit on a wire. Chaewon with a notebook on her knees. Sakura flat on her back on the warm concrete with her arm over her eyes. Kazuha with her legs stretched out and her toes pointed, absently, as if her feet couldn't help it. Eunchae, on the lowest step, closest to the mud, with her phone up, filming the water." },

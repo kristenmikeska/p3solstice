@@ -660,7 +660,7 @@
       { s: 'yunjin', f: 'surprised', t: "BLANK? They give you blank ones here? That's so spooky. That's so spooky and so you." },
       { choose: [
         { t: "Blank means it isn't written yet.", notes: 3, then: [
-          { s: 'yunjin', f: 'neutral', t: "Who told you that? The fox girl? The one who sweeps at people?" },
+          { s: 'yunjin', f: 'neutral', t: "Who told you that? The priest? The one who frowns at people?" }, // Nov 26 2026 (Kat): visitors removed
           { s: 'yunjin', f: 'happy', t: "...She's right, though. I like that. Not written yet. You can do anything with that." }
         ] },
         { t: "What did yours say?", notes: 3, then: [

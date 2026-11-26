@@ -1,5 +1,5 @@
 /* Act III story events (guests, 6/9 → 8/23). Revamp story data (femc-game.html). Same format as story-act1.js.
-   Visitors' own scenes live in their link files; here they appear only as glimpses and, once met, at the table (ifRank). */
+   The visitors are nameless now (Nov 26 2026, Kat): only glimpses in the hour; the friends at the 7/18 table are Persona-world locals. */
 (window.FEMC_GAME_EVENTS ||= []).push(
   { id: 'a3-radios', date: '6/12', slot: 'evening', title: 'far stations', place: 'Iwatodai Dorm · Command Room', time: 'Evening', scene: [
     { music: 'mystery' },
@@ -41,7 +41,7 @@
 
   { id: 'a3-the-pull', date: '6/17', slot: 'after', title: 'water toward a drain', place: 'The Velvet Room', time: '', scene: [
     { music: 'velvet' },
-    { n: "Elizabeth had a new page open. A small girl in a black jester's hood with a pink skull on the front, drawn mid-scowl. Under it, two lines of fine blue writing, no more. The page was filling the way pages were supposed to, slowly, a line a day, like a photograph coming up in the tray." },
+    { n: "Elizabeth had a new page open. An old man in a traveling coat with his hat held against his chest, drawn mid-bow. Under it, two lines of fine blue writing, no more. The page was filling the way pages were supposed to, slowly, a line a day, like a photograph coming up in the tray." },
     { s: 'elizabeth', f: 'happy', t: "Two new guests in a single night. I haven't had a week like this since the book was bound. And they're behaving. Their pages are writing themselves exactly as they should." },
     { s: 'elizabeth', f: 'serious', t: "Which means I can finally see what's bringing them. I've been looking at it all week. It's like trying to watch the wind by watching the washing." },
     { bg: 'velvetroom-1' },
@@ -59,7 +59,7 @@
         { s: 'elizabeth', f: 'serious', t: "I don't know. It hasn't happened yet. I would very much like it not to happen while I'm the one holding the book." }
       ] },
       { t: "Is that what happened to me?", then: [
-        { n: "Elizabeth didn't answer straight away. She turned the pages back, past the girl in the jester's hood, past Ann and Kasumi and Haru, to the white page with the three gray smudges on it." },
+        { n: "Elizabeth didn't answer straight away. She turned the pages back, past the man with the hat, past Ann and Kasumi and Haru, to the white page with the three gray smudges on it." },
         { s: 'elizabeth', f: 'neutral', t: "Your page isn't faint. Faint is ink going away. Yours never had any to lose." },
         { s: 'elizabeth', f: 'serious', t: "But I'll ask, since you've raised it. What are you running from?" },
         { n: "She didn't know. She opened her mouth to say so, and three different answers came up into her throat at once, all of them in the shape of a date, and none of them had words in them, and she closed her mouth again." }
@@ -148,7 +148,8 @@
       { n: "Which wasn't a no, Junpei pointed out, and kept pointing out, at intervals, for the rest of the night, and Akihiko ate his hot pot in thirty-one degrees with his ears going steadily redder, and didn't once look down the table at Solar, very carefully, all evening." }
     ] },
     { n: "And Mitsuru had set out extra bowls. Six of them, white and stacked at the end of the long table, and she hadn't explained them and nobody had asked, and Solar had looked at them and felt, uncomfortably, like they were addressed to her." },
-    { s: 'mitsuru', f: 'neutral', t: "You said some of your strangers have found their feet. I thought they might be hungry." },
+    // Nov 26 2026 (Kat): visitors removed: the bowls are for Fuuka's far-off voices and Solar's friends; nobody who comes is a visitor.
+    { s: 'mitsuru', f: 'neutral', t: "Fuuka says the ones she hears are still out there. And you've been making friends of your own. I thought somebody might be hungry." },
     { ifRank: { ann: 1 }, then: [
       { s: 'ann', f: 'happy', t: "Okay, I brought crepes for after, and also, can somebody explain why there's a gun next to your TV remote?" },
       { n: "Junpei, who had left it there, put it in his pocket with the speed of the deeply guilty." },
@@ -168,14 +169,15 @@
       { s: 'mitsuru', f: 'surprised', t: "...I live here." },
       { s: 'kuromi', f: 'serious', t: "A toll's a toll." }
     ] },
-    ...window.FEMC_STORY_KIT.anyRank('a3-dinner-guests', ['ann', 'haru', 'kasumi', 'kuromi'], 1),
+    // Nov 26 2026 (Kat): visitors removed; Kuromi lives in the dorm, so she doesn't count as a guest who filled a bowl.
+    ...window.FEMC_STORY_KIT.anyRank('a3-dinner-guests', ['ann', 'haru', 'kasumi'], 1),
     { ifFlag: 'a3-dinner-guests', then: [
       { cg: 'story-dorm-dinner' },
       { n: "By ten the dining room was louder than it had been since April, and warmer, and it smelled like soy and steam and somebody's perfume, and the extra bowls were all dirty. Mitsuru stood at the edge of it with a cup of tea she wasn't drinking, watching the room the way she watched the monitors upstairs, except that every so often the corner of her mouth moved." },
-      { s: 'mitsuru', f: 'neutral', t: "So these are your strangers. They're much less alarming than their readings." }
+      { s: 'mitsuru', f: 'neutral', t: "So these are your friends. They're much louder than you are." } // Nov 26 2026 (Kat): visitors removed
     ], else: [
       { n: "Nobody came to fill the extra bowls. Mitsuru put them away at nine without comment, one at a time, the way you'd put away a guest list, and the hot pot was very good anyway, and Junpei fell asleep at the table with a mushroom on his chopsticks." },
-      { s: 'mitsuru', f: 'sad', t: "Your strangers didn't come. Next time, perhaps. I'll keep the bowls where I can reach them." }
+      { s: 'mitsuru', f: 'sad', t: "Nobody came. Next time, perhaps. I'll keep the bowls where I can reach them." } // Nov 26 2026 (Kat): visitors removed
     ] },
     { s: 'mitsuru', f: 'neutral', t: "Is there anyone else?" },
     { choose: [

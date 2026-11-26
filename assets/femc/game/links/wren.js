@@ -562,7 +562,7 @@
         ] }
       ] },
       { n: "They sat down on the edge of the platform bench nearest the clock, the cold of the seat coming straight through Solar's coat, and watched the trains come and go. Wren had taken off one glove, which Solar had never seen her wear, and was holding the ticket in her bare hand, turning it over and over, so the pink ribbon went round and round her knuckles." },
-      { s: 'wren', f: 'neutral', t: "Do you know what solstice means? The fox girl told me. The one at the shrine. She said it means the sun stands still." },
+      { s: 'wren', f: 'neutral', t: "Do you know what solstice means? Somebody I gave directions to told me. A long time ago, at midnight, on a corner. He said it means the sun stands still." }, // Nov 26 2026 (Kat): visitors removed
       { s: 'wren', f: 'sad', t: "I liked that. The sun, standing still. Not going anywhere. Not having to choose which way to go down." },
       { s: 'wren', f: 'serious', t: "But it doesn't, does it. It only looks like it does, for a day. And then it has to go one way or the other." },
       { n: "She turned the ticket over once more and held it still, face down, against her knee." },

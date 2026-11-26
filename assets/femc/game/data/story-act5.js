@@ -184,20 +184,22 @@ window.FEMC_STORY_KIT.badEnding = [
   { id: 'a5-margins', date: '11/22', slot: 'after', title: 'the margins', place: 'The Velvet Room', time: '', scene: [
     { act: { numeral: 'V', title: 'solstice' } },
     // Nov 26 2026 (Kat): Rohan (a removed visitor) read the margins here; Elizabeth's version is now the only one.
-      { music: 'velvet' },
-      { n: "Elizabeth had the book open across her knees and a magnifying glass in her hand that Solar had never seen her use, and was going over the edges of Solar's page with it slowly, the way you'd go over a map looking for a town you'd been told was there." },
-      { s: 'elizabeth', f: 'serious', t: "The margins. I've been looking at the page. I should have been looking around it." },
-      { s: 'elizabeth', f: 'neutral', t: "They're full. Every margin. Top, bottom, the gutter. Tiny writing in three hands. Notes, dates, the name of a dog. A list of things you like to eat. They can't get onto the page, so they're writing you in round the edges, the way you'd write a message on a parcel." },
-      { s: 'elizabeth', f: 'serious', t: "And here, near the end, a face. A boy's. Someone drew it carefully, and someone else pressed a thumb across it and smudged it. On purpose. I can see the whorls." },
-      { choose: [
-        { t: "Whose face?", then: [
-          { s: 'elizabeth', f: 'neutral', t: "I don't know. I don't think the person who smudged it knew either. I think they simply couldn't bear to look at it yet." }
-        ] },
-        { t: "Can you clean it?", then: [
-          { s: 'elizabeth', f: 'neutral', t: "I could. I won't. It's not mine to clean, any more than the page is mine to write." }
-        ] }
+    { music: 'velvet' },
+    { n: "Elizabeth had the book open across her knees and a magnifying glass in her hand that Solar had never seen her use, and was going over the edges of Solar's page with it slowly, the way you'd go over a map looking for a town you'd been told was there." },
+    { s: 'elizabeth', f: 'serious', t: "The margins. I've been looking at the page. I should have been looking around it." },
+    { s: 'elizabeth', f: 'neutral', t: "They're full. Every margin. Top, bottom, the gutter. Tiny writing in three hands. Notes, dates, the name of a dog. A list of things you like to eat. They can't get onto the page, so they're writing you in round the edges, the way you'd write a message on a parcel." },
+    { s: 'elizabeth', f: 'serious', t: "And here, near the end, a face. A boy's. Someone drew it carefully, and someone else pressed a thumb across it and smudged it. On purpose. I can see the whorls." },
+    { choose: [
+      { t: "Whose face?", then: [
+        { s: 'elizabeth', f: 'neutral', t: "I don't know. I don't think the person who smudged it knew either. I think they simply couldn't bear to look at it yet." }
       ] },
-      { s: 'elizabeth', f: 'serious', t: "And Solar. I looked for the girl in the porter's coat. Every guest has a page. I've been through the whole book twice. She has none. Not a blank one. None. It is as though she were printed on the back of somebody else's." },
+      { t: "Can you clean it?", then: [
+        { s: 'elizabeth', f: 'neutral', t: "I could. I won't. It's not mine to clean, any more than the page is mine to write." }
+      ] }
+    ] },
+    { s: 'elizabeth', f: 'serious', t: "And Solar. I looked for the girl in the porter's coat. Every guest has a page. I've been through the whole book twice. She has none. Not a blank one. None. It is as though she were printed on the back of somebody else's." },
+    // Nov 26 2026 (Kat): visitors removed; the scene is Velvet-Room-only now, so the walk home gets its own backdrop.
+    { place: 'Iwatodai Station', time: 'Evening', music: 'mystery' },
     { n: "On the walk home she passed the station and didn't go up. She stood at the bottom of the stairs for a long time looking at the lit platform, and didn't go up, and didn't know why, except that for the first time since April she was afraid of what she'd find on the bench, and more afraid of what she wouldn't." }
   ] },
 

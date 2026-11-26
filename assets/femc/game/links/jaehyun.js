@@ -623,7 +623,7 @@
     ] },
 
     { after: '11/30', title: "6: father doesn't know", place: 'Naganaki Shrine', time: 'After School', scene: [
-      { n: "He'd been waiting at the bottom of the shrine steps every afternoon for a week. Not running. Waiting. Solar knew because the girl who swept the shrine, a girl with a purple-streaked ponytail and a look of deep disapproval, had stopped her on the street to say that there was a very large man at the bottom of her steps who had been standing there for an hour a day like a statue somebody had donated, and was he hers, and could she please collect him." },
+      { n: "He'd been waiting at the bottom of the shrine steps every afternoon for a week. Not running. Waiting. Solar knew because the smallest and fiercest of the old women who swept the shrine steps, with a look of deep disapproval, had stopped her on the street to say that there was a very large man at the bottom of her steps who had been standing there for an hour a day like a statue somebody had donated, and was he hers, and could she please collect him." }, // Nov 26 2026 (Kat): visitors removed
       { n: "She went down. He straightened when he saw her, the way you'd straighten for a coach." },
       { ifFlag: 'jaehyun-walked', then: [
         { s: 'jaehyun', f: 'sad', t: "You walked past me." },

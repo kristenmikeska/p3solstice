@@ -8,7 +8,7 @@ window.FEMC_STORY_KIT ||= (() => {
   const anyMet = (f, ids) => ids.map(id => ({ ifMet: id, then: [set(f)] }));
   // Sets flag f if every flag in one of the groups is set (an OR of ANDs).
   const anyOf = (f, groups) => groups.map(g => ({ ifFlag: g, then: [set(f)] }));
-  const VISITORS = ['kuromi']; // Nov 26 2026 (Kat): the other seven visitor links were removed
+  const VISITORS = []; // Nov 26 2026 (Kat): visitors removed (the seven links went; Kuromi is a Persona-world exchange student). Nothing reads it.
   return { set, anyRank, anyMet, anyOf, VISITORS };
 })();
 
@@ -255,11 +255,12 @@ window.FEMC_STORY_KIT ||= (() => {
     { n: "They walked home. The hour still had forty minutes left in it, and the city lay under the green like a photograph of a city, every window dark, every streetlight dead, coffins standing upright at the bus stop and outside the convenience store and in the doorway of the bakery like a queue for something that would never open." },
     { n: "Solar walked a step behind the others, the way she always did, and counted, the way she always did. Coffin. Coffin. Lamppost. Coffin. A puddle full of the moon. Coffin." },
     { n: "Then something that wasn't." },
-    // Nov 26 2026 (Kat): the fox, the woman in white and the hoodie boy were removed visitors; the city CG showed them, so it's gone.
-    { n: "High up, on the roof of a pachinko parlor, a small figure in a jester's hat was standing on the very edge with her fists on her hips, glaring down at the whole city like it had personally been rude to her. Her shadow lay across the dead sign in the green light, long and black and moving, because she was moving, tapping one foot." },
+    // Nov 26 2026 (Kat): the fox, the woman in white and the hoodie boy were removed visitors (the city CG showed them, so it's gone);
+    // the visitors left are nameless travelers. The jester-hat figure went too: Kuromi is a Persona-world exchange student, not a visitor.
+    { n: "On the steps of the little shrine on the corner, where there was only ever stone and moss, a man was sitting with a suitcase between his knees. Old-fashioned clothes, a hat in his hands that he kept turning round and round by the brim. He was looking at the coffins along the street the way you'd look at strangers on a platform, politely, waiting to find out which one was your train." },
     { n: "Not a coffin. Awake. In the hour, where nobody was awake but them." },
     { n: "Solar stopped walking. Nobody else did. Junpei was saying something to Yukari about pizza, and Yukari was saying no, and Mitsuru was on the radio to nobody, out of habit, and Akihiko was carrying Fuuka very carefully over a cracked bit of pavement, and none of them looked up." },
-    { n: "And at the very end of the street, where it met the main road, so small and far away she nearly missed it, there was a girl in a coat too big for her, standing on the corner, pointing. Pointing down a side street, patiently, the way you'd give directions to a tourist, at somebody Solar couldn't see. She held the pose a moment longer, as if whoever it was had stopped to say thank you. Then she put her hand back in her pocket. When Solar looked back, the corner was empty." },
+    { n: "And at the very end of the street, where it met the main road, so small and far away she nearly missed it, there was a girl in a coat too big for her, standing on the corner, pointing. Pointing the man with the suitcase, who had somehow got all the way down there ahead of them, down a side street, patiently, the way you'd give directions to a tourist. He stood, and put his hat on, and went. When Solar looked back, the corner was empty, and so were the shrine steps." },
     { s: 'fuuka', f: 'sad', t: "...There are people out there." },
     { n: "She said it into Akihiko's back, half asleep, her eyes still shut. He stopped." },
     { s: 'fuuka', f: 'neutral', t: "Lots of them. I can hear them. Like voices in the next room. They aren't... they aren't coffins. They're awake. They're all so far from home." },

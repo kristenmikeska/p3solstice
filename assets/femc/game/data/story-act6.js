@@ -148,7 +148,7 @@
     { dark: true },
     { n: "At midnight, in the middle of Junpei's toast, the green came up." },
     { n: "The lights went out. The television died. Every phone on the table went dark. And for one second the whole room held its breath, the way rooms did, waiting for the coffins. Waiting for half the table to go tall and dark and still." },
-    { n: "Nobody did. Not one of them. Down the whole long table, from the kitchen to the front hall, every single person stayed exactly who they were, in the green, holding their chopsticks, mid-laugh, looking at each other. S.E.E.S. and searchers and visitors. People from four worlds and more, and a girl in a porter's coat at the end by the kitchen door. All awake. All here." },
+    { n: "Nobody did. Not one of them. Down the whole long table, from the kitchen to the front hall, every single person stayed exactly who they were, in the green, holding their chopsticks, mid-laugh, looking at each other. S.E.E.S. and searchers. People from four worlds, and a girl in a porter's coat at the end by the kitchen door. All awake. All here." }, // Nov 26 2026 (Kat): visitors removed
     { s: 'junpei', f: 'surprised', t: "...Huh." },
     { s: 'junpei', f: 'happy', t: "...Anyway. Cheers." },
     { n: "Everyone said cheers. In the green, in the dark, in the hour, a whole table full of people who weren't supposed to be awake, clinking glasses, and the sound went round the room like bells." },
@@ -502,7 +502,7 @@
 
   { id: 'a6-last-train', date: '3/6', slot: 'evening', flag: 'year-goes-on', title: 'the last train', place: 'Iwatodai Station · Platform', time: 'The Dark Hour', scene: [
     { music: 'night' },
-    { n: "Everybody went. Nobody had to say so. At eleven o'clock on the sixth of March the whole impossible household put on its coats in the front hall of the dorm without a word, S.E.E.S. and searchers and every visitor who'd ever eaten at that long table, and walked to the station in the snow in a long untidy line, and nobody talked, and the snow came down on all of them the same." },
+    { n: "Everybody went. Nobody had to say so. At eleven o'clock on the sixth of March the whole impossible household put on its coats in the front hall of the dorm without a word, S.E.E.S. and searchers and everyone else who'd ever eaten at that long table, and walked to the station in the snow in a long untidy line, and nobody talked, and the snow came down on all of them the same." }, // Nov 26 2026 (Kat): visitors removed
     { n: "Elizabeth was already on the platform. She stood under the handless clock with the book held against her chest in both arms, and when she saw them coming up the stairs she lifted one gloved hand, the small formal wave, like a girl seeing someone off at a train station." },
     { n: "And on the last bench, very straight, in a porter's coat cut for somebody twice her size, with a ticket held against her chest and a scrap of pink ribbon round her knuckles, Wren." },
     { n: "Solar went and sat down beside her. Everyone else stayed back by the stairs. They knew. Everybody knew by now. It was eleven fifty-nine." },
@@ -638,7 +638,8 @@
     { n: "And Elizabeth, under the handless clock, opened the book." },
     { n: "She opened it wide, both arms, and held it up, and every page in it began to glow. Every page. Every guest. And all down the platform, in the green air, where there had only ever been the platform's edge and the dark, doors appeared. Ordinary doors. A wooden one. A metal one with a push bar. A shrine gate. A tavern door with a round top. A sliding glass door with rain on the far side of it. Dozens of them, standing on the platform in a long row, each one opening a crack, and through each crack, the smell of somewhere else." },
     { s: 'elizabeth', f: 'happy', t: "Everyone who came, may go. The doors are open. I'll hold them for as long as it takes. I've got all night. I've got, I believe, quite a lot longer than that." },
-    { n: "The visitors went first. Every one of them who'd come to the long table. One by one, to their doors, and some of them hugged her, and some of them nodded, and some of them just looked at her once over their shoulder with the face you give someone you're going to tell stories about for the rest of your life, and went through, and the doors closed softly behind them, and were gone." },
+    // Nov 26 2026 (Kat): visitors removed: no named visitors are left, so the travelers who go first are the kept and the ones Solar only glimpsed in the hour.
+    { n: "The travelers went first. The kept, still stiff from the long ride, and with them the others, the ones Solar had only ever glimpsed awake in the green, on a shrine step or a street corner or the far end of a boulevard, who had come up the station stairs behind the household as if somebody had finally told them the time. One by one, to their doors. Some of them nodded to her. Some of them looked once at the last bench, the empty one, the way you'd look for whoever had given you directions on your first night in a strange city. Some of them just looked back over their shoulder at the platform with the face you give a place you're going to tell stories about for the rest of your life, and went through, and the doors closed softly behind them, and were gone." },
     ...window.FEMC_STORY_KIT.byRoute([
       // Runners: the strangers and Hoax searchers go home without her.
       { n: "Then the others. The ones who'd come for her from places she wasn't going back to." },
