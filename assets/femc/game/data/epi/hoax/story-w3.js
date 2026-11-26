@@ -81,7 +81,7 @@
     { s: 'heeseung', f: 'serious', t: "Two days. Two days before the hearing." },
     { n: "Jungwon hadn't said anything. He was looking at the whiteboard. PROM, and the box, and nothing, and the snow behind it, and she could see him doing the maths, the way he did any maths, quickly and without wanting to: how many people had seen it, how many would by Thursday, what Chaewon would say about a story that came with a script." },
     { choose: [
-      { t: mine ? "\"It's from my phone. That's on me. I'll own it.\"" : "\"It doesn't matter whose phone. We all wrote it. We own it.\"", flag: 'epi-h-trust-owned', stat: { courage: 1 }, then: [
+      { t: mine ? "It's from my phone. That's on me. I'll own it." : "It doesn't matter whose phone. We all wrote it. We own it.", flag: 'epi-h-trust-owned', stat: { courage: 1 }, then: [
         { s: 'solar', f: 'serious', t: mine ? "It's my phone. I passed it round at a party to show people my dog, like an idiot. That's on me. Not Jake, not Heeseung. Me." : "It doesn't matter whose phone it was. Jake didn't write it. We all wrote it. We all said *radish* to our parents' faces. We own it. All of us." },
         { n: "Nobody spoke for a second. Then Heeseung, very slowly, put his clipboard down on the table, face down, which he had never done in the whole time she'd known him." },
         { s: 'heeseung', f: 'neutral', t: "Rehearsed isn't the same as lying." },

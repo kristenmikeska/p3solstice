@@ -22,7 +22,9 @@
    When: a Well floor (floor.blockId, not a hidden floor) whose block has its layers in EQX_WELL_LAYERS (far, floor, prop, open)
    and Solar's walk in EQX_WALK_INDEX. Today: block 1 (the Mouth). Every other block keeps the map (no stand-in art).
    Who walks: Solar and the party in battle order (up to three) that have a walk sheet; a fighter with no walk art (Ken,
-   Koromaru, Hyein) stays off-screen. A kind someone lacks falls back (run / sneak / scared / stairs → walk, jump → walk with
+   Koromaru) stays off-screen. The follower: its walk (creep), fading with the meter; with its `appear` / `vanish` sheets
+   (art batch 189) it gathers when it shows and comes apart when Solar faces it (fades instead under reduced motion);
+   `close`, `reach` and `peek` are cut but unused (no caught beat; no pillar spots on the mid layer yet). A kind someone lacks falls back (run / sneak / scared / stairs → walk, jump → walk with
    the arc, act / hurt / light / signal → idle → walk frame 0). Solar's signal 5 (hiding) is not used (not approved).
    Keys: ← → / A D walk, Shift / R run (hold), Space / L jump (hold = higher), ↑ / W / Enter / E enter a door, rest at a lamp,
    take the way down (↑ with nothing there jumps), ↓ crouch / at the way down: go down, ↓ + ← → back away (scared), C / [
@@ -49,7 +51,9 @@
   const WALK_V = SH * 1.35, RUN_V = SH * 2.5, SNEAK_K = 0.55, STRIDE = SH * 0.9, RUN_STRIDE = SH * 1.5;
   const G = 3900, JV = 1180, HOLD = 0.24, HOLD_G = 0.42, CROUCH = 0.09;
   const STEP = 6, GAP = Math.round(SH * 0.55 / STEP);
-  const FPS = { walk: 9, idle: 1.1, jump: 10, run: 15, climb: 8, stairs: 8, drop: 10, sneak: 7, hurt: 8, scared: 7, act: 6, light: 3, signal: 10 };
+  const FPS = { walk: 9, idle: 1.1, jump: 10, run: 15, climb: 8, stairs: 8, drop: 10, sneak: 7, hurt: 8, scared: 7, act: 6, light: 3, signal: 10,
+    appear: 5, vanish: 6 };   // the follower's one-shots (~200 / ~170 ms a frame)
+  const dreadOne = k => has('dread', k) && !RM();
   const FB = { run: 'walk', sneak: 'walk', scared: 'walk', stairs: 'walk', climb: 'walk', drop: 'jump', jump: 'walk', act: 'idle', hurt: 'idle', light: 'idle', signal: 'idle', idle: 'walk' };
   const STAGES = ['Quiet', 'Uneasy', 'Wrong', 'Lying', ''];
 
@@ -502,17 +506,24 @@
     const T = S.thing, want = [0, 0.16, 0.36, 0.6, 0.82][st], dist = [9, 560, 430, 320, 230][st];
     const tail = S.F.length ? S.F[S.F.length - 1] : P;
     const facing = T.x > -9000 && Math.sign(T.x - P.x) === P.f;
-    if (facing && T.a > 0.02) T.gone = 2.5;
+    // art batch 189: with the `vanish` / `appear` sheets cut it comes apart when faced and gathers out of nothing when it
+    // shows (one-shots, T.one); without them, or under reduced motion, the old fade
+    const vanishing = T.one && T.one.k === 'vanish';
+    if (facing && T.a > 0.02 && !vanishing) { T.gone = 2.5; if (dreadOne('vanish')) T.one = { k: 'vanish', t: 0 }; }
     if (T.gone > 0) T.gone -= dt;
     const tw = T.gone > 0 || S.phase !== 'walk' || S.arrive ? 0 : want;
     // it keeps to the edge of the screen behind the party (never in front of Solar)
     const vw = viewW(), side = Math.sign(P.x - T.x) || P.f;
     let tx = tail.x - side * dist;
     tx = side > 0 ? Math.max(tx, S.cam.x + SH * 0.7) : Math.min(tx, S.cam.x + vw - SH * 0.7);
-    if (T.a < 0.02 && tw > 0) { T.x = P.f > 0 ? Math.max(tail.x - dist, S.cam.x + SH * 0.7) : Math.min(tail.x + dist, S.cam.x + vw - SH * 0.7); }
+    if (T.a < 0.02 && tw > 0) {
+      T.x = P.f > 0 ? Math.max(tail.x - dist, S.cam.x + SH * 0.7) : Math.min(tail.x + dist, S.cam.x + vw - SH * 0.7);
+      if (dreadOne('appear') && Math.sign(T.x - P.x) !== P.f) { T.one = { k: 'appear', t: 0 }; T.a = tw; }
+    }
     else T.x += clamp(tx - T.x, -90 * dt, 90 * dt);
-    T.a += (tw - T.a) * Math.min(1, dt * (tw < T.a ? 5 : 0.7));
+    if (!(T.one && T.one.k === 'vanish')) T.a += (tw - T.a) * Math.min(1, dt * (tw < T.a ? 5 : 0.7));
     T.ph += dt * place('dread', 'walk').fps * (RM() ? 0 : 1);
+    if (T.one && (T.one.t += dt) >= sheet('dread', T.one.k).n / place('dread', T.one.k).fps) { if (T.one.k === 'vanish') T.a = 0; T.one = null; }
     // sounds: knocking where the Mother is; humming when she's near
     S.knockT -= dt;
     if (S.map.reaper && S.knockT <= 0) {
@@ -783,8 +794,10 @@
   }
   function drawThing() {
     const T = S.thing; if (T.a < 0.02 || !has('dread', 'walk')) return;
-    const sh = sheet('dread', 'walk'), idx = IDX().dread, pl = place('dread', 'walk'), k = SH * (idx.s || 1.5) * pl.s / sh.fig;
-    const im = img(frameSrc('dread', 'walk', Math.floor(T.ph) % sh.n)); const use = ok(im) ? im : T.lastIm;
+    const o = T.one && has('dread', T.one.k) ? T.one : null, kind = o ? o.k : 'walk';
+    const sh = sheet('dread', kind), idx = IDX().dread, pl = place('dread', kind), k = SH * (idx.s || 1.5) * pl.s / sh.fig;
+    const fr = o ? Math.min(sh.n - 1, Math.floor(o.t * pl.fps)) : Math.floor(T.ph) % sh.n;
+    const im = img(frameSrc('dread', kind, fr)); const use = ok(im) ? im : T.lastIm;
     if (!use || !ok(use)) return; T.lastIm = use;
     const toward = Math.sign(S.P.x - T.x) || 1;
     cx.save(); tr(cx, 1); cx.globalAlpha = T.a * 0.85;

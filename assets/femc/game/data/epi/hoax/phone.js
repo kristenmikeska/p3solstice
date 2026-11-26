@@ -40,12 +40,12 @@
             { s: 'them', f: 'happy', t: "Heeseung would be proud of me." },
             { n: "Down the line, a drawer opened and shut. Flashcards, she'd bet money. RETREAT FACTS, numbered, in his handwriting." },
             { choose: [
-              { t: "\"Quiz me.\"", then: [
+              { t: "Quiz me.", then: [
                 { s: 'them', f: 'serious', t: "What time was the wake-up bell." },
                 { s: 'solar', f: 'neutral', t: "Four. Rice porridge. Phones at the gate." },
                 { s: 'them', f: 'happy', t: "Good. You'd make a very convincing monk." }
               ] },
-              { t: "\"Talk about anything except the retreat.\"", then: [
+              { t: "Talk about anything except the retreat.", then: [
                 { s: 'them', f: 'neutral', t: "...Okay." },
                 { n: "And then he told her about the stamps his mother wanted that the corner store didn't sell, in enormous, careful detail, until she was laughing into her pillow." }
               ] }
@@ -103,10 +103,10 @@
             { s: 'solar', f: 'neutral', t: "You're already insufferable." },
             { s: 'them', f: 'happy', t: "Insufferable with *free cocoa.* Different tier. Your mom's going to frame it." },
             { choose: [
-              { t: "\"She'd frame it.\"", then: [
+              { t: "She'd frame it.", then: [
                 { s: 'them', f: 'happy', t: "She would. She likes me. Ask anyone. Ask your dad, he's scared of it." }
               ] },
-              { t: "\"Thank you for the cocoa. Really.\"", then: [
+              { t: "Thank you for the cocoa. Really.", then: [
                 { s: 'them', f: 'neutral', t: "...Don't." },
                 { s: 'them', f: 'neutral', t: "Don't do the voice. Drink it slower next year, you burnt your tongue again." }
               ] }
@@ -157,10 +157,10 @@
             { s: 'solar', f: 'neutral', t: "Did you reply?" },
             { s: 'them', f: 'flustered', t: "I replied 'ok.' Lowercase. Like a *psychopath.* I've been staring at it for an hour, Sol." },
             { choose: [
-              { t: "\"Text him a heart.\"", then: [
+              { t: "Text him a heart.", then: [
                 { s: 'them', f: 'surprised', t: "Absolutely not. A heart is a commitment. A heart is a *contract.*" }
               ] },
-              { t: "\"Make him wait. Soon.\"", then: [
+              { t: "Make him wait. Soon.", then: [
                 { s: 'them', f: 'happy', t: "...Oh, you're evil. I love you. Soon. Yes. I'm saying soon back." }
               ] }
             ] },

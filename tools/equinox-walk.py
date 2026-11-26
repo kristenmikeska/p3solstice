@@ -66,6 +66,11 @@ HIPS = {'stairs', 'climb'}                                                      
 SCALE_FIX = {('solar', 'scared'): 1.0}      # (id, kind): scale vs the walk, by hand, where the measured one looks wrong on the contact sheet
 AS_DRAWN = {'dread'}   # the follower's legs fade into smoke: no feet to find, so its cells keep their drawn heights
 S_FIX = {'jungwon': 1.03, 'dread': 1.5}   # s not measurable: Jungwon's frames are separate big pictures; the follower's spec
+# the follower's one-shot sheets (Nov 26): wisps that are nearly empty (appear / vanish), an arm that reaches (would drag the
+# torso centre), a pillar that must stay put (peek): every cell is kept where it sits in its grid cell of the sheet, the
+# ground line from the full-figure cells. Drawn at the walk sheet's own scale (same 1254 px sheets).
+GRID_DRAWN = {('dread', k) for k in ('appear', 'vanish', 'reach', 'peek')}
+SCALE_FIX.update({k: 1.0 for k in GRID_DRAWN})   # their area can't be compared (wisps, a pillar, an arm out): sheet scale
 PAD = 6
 
 
@@ -151,13 +156,29 @@ def sources():
         if a in SHEETS: got.setdefault(b, {})[SHEETS[a]] = p
         elif a == 'dread' and b in DREAD: got.setdefault('dread', {})[b] = p
         elif a == 'wander': got.setdefault('wander-' + b, {})['wander'] = p
+    # a frame list in its own folder at the top of Equinox/ (Nov 26: `eq-jungwon-run/01-contact-near.png ... 06-...`):
+    # eq-<id>-<sheet>/ or eq-<sheet>-<id>/, frames in the order of the number their names start with (only read, never moved)
+    for d in sorted(p for p in SRC.glob('eq-*') if p.is_dir()):
+        m = re.match(r'eq-([a-z]+)-([a-z]+)$', d.name)
+        if not m: continue
+        a, b = m.groups(); who, sheet = (b, a) if a in SHEETS else (a, b) if b in SHEETS else (None, None)
+        if not who: continue
+        fs = [(int(n.group(1)), p) for p in d.glob('*.png') if (n := re.match(r'(\d+)', p.name))]
+        if fs: lists[(who, SHEETS[sheet])] = fs
     for (who, kind), fs in lists.items(): got.setdefault(who, {})[kind] = [p for _, p in sorted(fs)]
     return got
 
 
-def place(frames, kind, f, drawn=False):
+def place(frames, kind, f, drawn=False, grid_drawn=False):
     """anchor of every frame in its scaled cell: (x, y) that goes on (ax, gy)"""
     meas = [m for _, _, _, m in frames]
+    if grid_drawn:   # GRID_DRAWN: every cell exactly where it sits in its third / half of the sheet (wisps, a fixed pillar)
+        W = max(o[0] + c.width for c, o, _, _ in frames); H = max(o[1] + c.height for c, o, _, _ in frames)
+        hmax = max(m['ht'] for m in meas if m)
+        full = [(i, o, r, m) for i, (_, o, r, m) in enumerate(frames) if m and m['ht'] >= 0.6 * hmax]
+        dx = float(np.median([o[0] + m['ax'] - W * (i % 3 + .5) / 3 for i, o, r, m in full]))
+        gd = float(np.median([o[1] + m['raw'] - H * r / 2 for i, o, r, m in full]))
+        return [((W * (i % 3 + .5) / 3 + dx - o[0]) * f, (H * r / 2 + gd - o[1]) * f) for i, (_, o, r, _) in enumerate(frames)]
     if drawn:   # AS_DRAWN: keep each cell's height as drawn, on its row's median ground (lowest alpha > thr row)
         rows = {}
         for _, o, r, m in frames: rows.setdefault(r, []).append(m['raw'])
@@ -256,14 +277,18 @@ def cut_walk(ids, pv):
         entry = {'s': s}
         for kind in sorted(kinds, key=KIND_ORDER.index):
             src = kinds[kind]; frames = wf if kind == ref_kind else frames_of(src, thr)
-            if any(m is None for *_, m in frames): print('EMPTY cell in', who, kind); continue
+            gdrawn = (who, kind) in GRID_DRAWN
+            if any(m is None for *_, m in frames) and not gdrawn: print('EMPTY cell in', who, kind); continue
             f, how = (g, 'ref') if kind == ref_kind else scale_to_walk(who, kind, frames, ref, g)
-            anchors = place(frames, kind, f, who in AS_DRAWN)
+            anchors = place(frames, kind, f, who in AS_DRAWN, gdrawn)
             ims, w, h, ax, gy = compose(frames, anchors, f)
             for i, im in enumerate(ims): save(im, OUT / f'{who}-{kind}-{i}.webp')
             for stale in OUT.glob(f'{who}-{kind}-*.webp'):
                 if int(stale.stem.rsplit('-', 1)[1]) >= len(ims): stale.unlink()
-            e = {'n': len(ims), 'w': w, 'h': h, 'gy': gy, 'ax': ax, 'fig': int(round(ref['ht'] * f)),
+            # fig = the walk's tallest frame in OUTPUT px: every kind is already scaled to the walk (f includes the match), so it
+            # is the same for all kinds (art batch 189 fix: it was ref ht x f, off by f / g: a few % for sheets, ~2.5x for
+            # Jungwon's kinds, whose walk is a big-picture frame list)
+            e = {'n': len(ims), 'w': w, 'h': h, 'gy': gy, 'ax': ax, 'fig': int(round(ref['ht'] * g)),
                  'v': sha(src if isinstance(src, list) else [src])}
             if kind in HIPS:
                 d = float(np.median([m['feet'] - m['hy'] for *_, m in frames])); e['hy'] = int(round(gy - d * f))
@@ -297,7 +322,14 @@ def cut_layers(blocks, pv):
         P = lambda part: SRC / f'eq-well-{n}-{part}.png'
         e = idx.get(str(n), {}); pre = f'eq-well-{n}'
         if P('far').exists():
-            im = Image.open(P('far')).convert('RGB'); save(im, LAY / f'{pre}-far.webp', 86)
+            im = Image.open(P('far')).convert('RGB')
+            # a near-black frame line on the left / right edge (block 2's far has 2-3 px each side) shows as a dark seam
+            # where the layer tiles: drop those outer columns only (darker than a third of the columns just inside; max 8 px)
+            a = np.asarray(im).astype(float).mean(2).mean(0); L, R = 0, len(a)
+            while L < 8 and a[L] < a[8:24].mean() / 3: L += 1
+            while len(a) - R < 8 and a[R - 1] < a[-24:-8].mean() / 3: R -= 1
+            if (L, R) != (0, len(a)): im = im.crop((L, 0, R, im.height)); print(f'block {n} far: edge columns dropped {L} left, {len(a) - R} right')
+            save(im, LAY / f'{pre}-far.webp', 86)
             e['far'] = {'w': im.width, 'h': im.height, 'v': sha([P('far')])}
             if pv:
                 a = np.asarray(im); sh = np.roll(a, a.shape[1] // 2, axis=1); Image.fromarray(sh).save(Path(pv) / f'{pre}-far-seam.png')

@@ -135,3 +135,12 @@
 .bt-sun.sun-vp .sun-n.hidden .gem { box-shadow: 0 0 0 2px rgba(255, 180, 215, .3), inset 0 0 0 2px rgba(255, 180, 215, .12); }
 .bt-sun.sun-vp .sun-tools button { background: rgba(20, 7, 15, .92); box-shadow: 0 0 0 1.5px #ff8cc0; }
 .bt-sun.sun-vp .sun-tools button:is(:hover, :focus-visible) { background: #ff4f9e; box-shadow: 0 0 0 2px #fff; }
+
+/* Nov 26 audit: the Persona evolution screen (battle.css .bt-evx) still had its purple backdrop and gold rays / glow;
+   pink and black like the rest (Kat's palette rule, Oct 31). */
+.bt-evx { background: radial-gradient(circle at 50% 45%, #3a0f2a, #05060c 70%); }
+.bt-evx-rays { background: repeating-conic-gradient(rgba(255, 140, 192, .12) 0 3deg, transparent 3deg 14deg); }
+.bt-evx-glow { background: radial-gradient(circle, rgba(255, 255, 255, .9), rgba(255, 79, 158, .4) 35%, transparent 70%); }
+.bt-evx-new { filter: drop-shadow(0 0 40px rgba(255, 79, 158, .55)); }
+.bt-evx-burst { background: radial-gradient(circle at 50% 45%, #fff 0 20%, rgba(255, 180, 215, .8) 40%, transparent 75%); }
+.bt-evx-txt h1 { text-shadow: .05em .05em 0 var(--pink), 0 0 40px rgba(255, 79, 158, .7); }

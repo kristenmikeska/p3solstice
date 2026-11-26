@@ -100,7 +100,7 @@
       { place: 'Iwatodai Dorm · Front', time: 'Daytime' },
       { music: 'velvet' },
       { n: "*Request. I should like to eat something that is famous. I am told there is a bowl on your street that is spoken of with reverence. Ten o'clock, the gate. E.*" },
-      { n: "The midterms had ended on Thursday and the whole dorm had slept through most of Friday as if it had been shot, and Solar came down on Sunday with her head still full of formulas she no longer needed, and found Elizabeth at the gate, as before, upright, with the book, and a small red paper parasol she must have acquired since April, open, against a sky with no sun in it." },
+      { n: "The midterms had ended on Thursday and the whole dorm had slept through most of Friday as if it had been shot, and Solar came down a few days later with her head still full of formulas she no longer needed, and found Elizabeth at the gate, as before, upright, with the book, and a small red paper parasol she must have acquired since April, open, against a sky with no sun in it." },
       { s: 'elizabeth', f: 'happy', t: "Good morning. I was told that people carry these. Nobody told me when." },
       { n: "They walked toward the Strip. Elizabeth kept the parasol up the whole way and did not seem to mind that everyone looked at it, or at her, and Solar found, a little to her surprise, that she didn't mind either." },
       { s: 'elizabeth', f: 'neutral', t: "Three pages arrived in my book this month already full. In a hand I nearly know, from a Velvet Room that is not mine. And yours is as it was." },
