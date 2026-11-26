@@ -1,7 +1,7 @@
 /* Persona 3: Equinox · Park Jihoon · Hunger. Link data (femc-equinox-game.html). Format: link fields in
    assets/femc/game/core.js ("Links" header), scene lines in assets/femc/game/scene.js.
    Written: ranks 1–8 (rank 1 from 4/13, rank 2 from 4/21, both Game Panic; rank 2 ends at the photo booth and branches on
-   eqx-tanabe and eqx-jihoon-plush). Ranks 9–15 still to write.
+   eqx-tanabe and eqx-jihoon-plush). Ranks 9–10 written Nov 20, ranks 11–15 Nov 26 (all 15 now written).
    Rank 7 (after 11/1, '7: the shelf': Game Panic → Naganaki's side-hall offering shelf → the shrine steps): the crane is
    unplugged and restocked all white rice-cake plush, facing out (reads eqx-jihoon-plush); day 200 fell on 10/23 (branches
    dead.shinjiro: Shinjiro fed him once in June, "three people… all three of them dead"; else Junpei's capitals); reads
@@ -41,13 +41,56 @@
    Shape: the stub fields from assets/femc/equinox/data/links.js (this file wins over the stub, core.js indexLinks).
    Flag: eqx-jihoon-plush (rank 1, Solar keeps the prize from the crane game). Nothing reads it yet.
    HOAX canon carries (the triangle stays open, his habits named and never shown). Solstice's ranks are shared memory.
-   Round 5 (Nov 20): ranks 9-10 (rank 10 = P3 MAX; ranks 11-15 in February still to write). Rank 9 (from 12/27, the dorm kitchen at 1
+   Round 5 (Nov 20): ranks 9-10 (rank 10 = P3 MAX; ranks 11-15 below, Nov 26). Rank 9 (from 12/27, the dorm kitchen at 1
    a.m., '9: how to hold a head'): he held everyone's head on 12/22; Mrs. Kim teaches him juk; "I do. Go to bed."; day 265; reads
    xmas-jihoon (the star ring), ifRoute romance (kiss on the kitchen floor; Jungwon's door) / friend (the old mall, "out, not in").
    Rank 10 (from 1/12, '10: watched for'; day 281): his ask floor with Solar and Jungwon (Hanlim's roof, seats all turned away, a
    sixteen-year-old him on the parapet); "two seats facing the right way"; Dokkaebi; flag eqx-jihoon-floor-cleared; Mrs. Kim: "Where
    were you" and a ten o'clock goodnight curfew. Romance: the gatepost, the text *watched for.*; friend: the mom clause. afterMax: a photo
-   booth in the crane's spot. [INVENTED] the roof floor, the curfew. */
+   booth in the crane's spot. [INVENTED] the roof floor, the curfew.
+   Ranks 11-15 (Nov 26; day count = days since 4/6: 300 on 1/31, 333 on 3/5). No tallies, no asks, no route change.
+   Rank 11 (after 1/31, '11: three hundred': Game Panic → the booth → the dorm kitchen at ten): the booth series taped inside
+   the booth; Mrs. Kim circles 300 (ifBefore 2/1); the booth's face-finder draws a third FACE OK! heart round empty curtain
+   behind Solar's shoulder every week (unexplained). Reads eqx-kept-jihoon / eqx-reached-jihoon (squint / the pink rim after a
+   blind week), dead.cherry (Junkyu found her December order in the bakery book, "PARK. 300. 1/31. brown flour. NO WHITE. do
+   not let him pay." and baked it) else Cherry's brown-flour cake (eqx-reached-cherry: wrist strapping). Romance: out the
+   front door, back in by the laundry window (Hanni's clipboard: "I didn't see anything"), Solar's room, Mrs. Kim's mug at the
+   window at 5:14 ("Tea."): sets eqx-jihoon-window. Friend: the gate, "a roommate", the saved seat.
+   Rank 12 (after 2/4, '12: lights off': Kirijo lot → Tatsumi ward → the bay road → the lot): Mitsuru lends a gray Kirijo
+   sedan on his Korean licence with eleven conditions; he drives Mrs. Kim to her Friday back check (she won't sit against a
+   seat back or ride with a stranger); his HOAX habit named: parked at the end of Solar's street, engine on, lights off,
+   watching her mother's kitchen light (seeds the HOAX ending's car); at the fish-market light the white-gloved man from rank
+   5 stands at the curb facing the car; Mrs. Kim: "Park Jihoon. Drive." through the red; a white fingertip smudge on her door.
+   Romance: the lot with the lights off (sets eqx-jihoon-lights-off), ifRomance jungwon "did you get home." / "Answer him.";
+   he waits at the street's end till the kitchen light. Friend: Solar's first driving lesson in the lot.
+   Rank 13 (after 2/12, '13: the rule': the dorm kitchen, japchae lesson → ten o'clock → the red hour → the lounge): reads
+   dead.junpei (Junpei's KISS THE COOK apron). Mrs. Kim says his mother's name aloud (never printed) and explains the nightly
+   "does your mother know"; the porch flowers ("dead, or it's been an hour"). At midnight in the red the dorm's unused hall
+   phone rings (two short rings); Mrs. Kim answers in Korean: "He's here. He's eaten. He's fine. He isn't coming. Don't call
+   this house again." / "Wrong number." Romance: the couch under her mother's eye, he says the name himself into Solar's hair.
+   Friend: he asks Solar to say the name once.
+   Rank 14 (after 2/20, '14: turn round': his room → Naganaki's offering shelf → (dead.cherry: the temple cemetery) → his
+   room / the kitchen step): the rope (he climbed looking up at her); ifChoice asks.jihoon yes = his gray strand, eqx-asked-jihoon
+   = a second; dead.junpei (the borrowed tie). He empties the windowsill (reads eqx-jihoon-shelf) to go through on 3/5 with
+   "nothing in my hands but my hands". Since 2/18 every kept thing on the shelf has turned to face the wall; they turn them all
+   back but a pair of white cotton gloves (optional flag eqx-jihoon-turned). Nana Two left and fetched back ("coats don't
+   count"; optional flag eqx-jihoon-nana-kept). dead.cherry: the month's last bun on her stone (matches story-act5's 1/21 line).
+   Romance: the bare sill, Nana Two on it, Asahi's notebook at six. Friend: Jungwon sits on Jihoon's other side on the step.
+   Rank 15 (after 2/26, '15: everybody': Game Panic → the booth, curtain hooked open → the fountain → the dorm): he invites
+   everyone (the Kims, the Hate Club, Jungwon, Cherry or, dead.cherry, Junkyu holding her blue bear); every FACE OK! heart has
+   someone in it; "does anyone know you… one person. I lied." Romance: the kiss in frame four in front of everyone (ifRomance
+   jungwon: he looks back); friend: the April pose. He gives Solar the good half. Doors by ifChoice red: H (end of her street,
+   lights off, Jungwon at the gate), R/S (he goes home and says goodnight to her mother at ten anyway), stay/equinox (he tells
+   her only in the field, like Haechan). Sets eqx-jihoon-series-done (always; switches afterMax). Romance: Mrs. Kim "a very
+   heavy sleeper"; morning, "Jihoon. Sit." Friend: at the corner he doesn't look back, and waves over the hedge anyway.
+   Flags set (nothing outside this file reads them): eqx-jihoon-window, eqx-jihoon-lights-off, eqx-jihoon-turned,
+   eqx-jihoon-nana-kept, eqx-jihoon-series-done (read by afterMax flags / noFlags).
+   CG comments: eqx-jihoon-third-face, eqx-jihoon-red-light, eqx-jihoon-the-phone, eqx-jihoon-turned-shelf,
+   eqx-jihoon-last-strip. BG comment: eqx-kirijo-car-night (stand-in eqx-kirijo-lot-evening).
+   [INVENTED] the third face heart; Cherry's December order; the KISS THE COOK apron; Mrs. Kim's Friday ward checks; the Kirijo
+   car and its conditions; Jihoon parking at the end of Solar's street at home and Mrs. Kim's porch light "for the street"; the
+   red-light glove man; the hall phone call; the japchae lesson; Solar breaking his mother's vase at nine; Junpei's lent tie;
+   the shelf turning to the wall; Solar can't drive yet; Mrs. Kim saying "Jihoon" without the Park. */
 (window.FEMC_GAME_LINKS ||= []).push({
   id: 'jihoon', name: 'Park Jihoon', short: 'Jihoon', arcana: 'Hunger', numeral: '', from: 'Hoax', kind: 'searcher',
   world: 'H', romance: 'canon', maxRank: 15, starts: '4/8', lodging: 'guesthouse',
@@ -1366,11 +1409,572 @@
         { s: 'kim-mom', f: 'neutral', t: "There's always a mom clause." }
       ] },
       { n: "Something settled in her, then, wherever she was standing, at a gatepost or at the end of a table; the card she'd carried since the guesthouse in April, Hunger, the one with the boy at the crane game on it, losing on purpose, not on purpose. It went all the way round and sat warm under her ribs. It felt like a kitchen light coming on at ten o'clock, and somebody already in the window, looking out, for one person in particular, on purpose." }
+    ] },
+
+    { after: '1/31', title: '11: three hundred', place: 'Paulownia Mall · Game Panic', time: 'After School', music: 'city', scene: [
+      { bg: 'gamepanic-inside' },
+      { n: "January had gone out of Game Panic the way it went out of everywhere that winter, slowly, without anybody noticing it leave, and the tinsel was still up along the top of the change machine because nobody had the heart to be the one who took it down, gone gray with dust and stirring every time the door opened, and the wreath was still upside down on the fire door, and the rhythm game had lost its Christmas song and gone back to screaming PERFECT at nobody in the corner, like a child that had forgotten what it was upset about." },
+      { n: "The photo booth stood in the clean rectangle where the crane had been. Old and small, its striped curtain faded at the folds, a little tilted on the carpet because one of its feet was shorter than the others and the attendant had folded a beer mat under it. Jihoon was sitting on its step with his elbows on his knees and Nana Two zipped into his coat, and he had his left sleeve pushed up before she'd got past the ticket counter." },
+      { ifBefore: '2/1', then: [
+        { n: "Three hundred. In blue, in his own hand, written that morning in the guesthouse mirror and gone over twice, the three hard, the zeroes round and careful, like a boy writing a number he wanted somebody at the back of a room to be able to read." }
+      ], else: [
+        { n: "The number had gone past three hundred. It had been three hundred on the thirty-first, and that night at ten Mrs. Kim had drawn a circle round it with the chewed Kirijo pen, one neat ring, the way you'd circle a date on a kitchen calendar; and the circle had mostly washed off since, and the ghost of it was still there in the creases of his wrist under the new number, a gray curve, like the mark a glass leaves on a table." }
+      ] },
+      { s: 'jihoon', f: 'neutral', t: "Three hundred. Do you know how long three hundred is? I worked it out. It's ten months. It's longer than I've ever been anything. I was a goalkeeper for six weeks in middle school and they made me stop because I kept chatting to the strikers." },
+      { s: 'jihoon', f: 'happy', t: "Don't clap. If you clap the attendant claps and then the kids on the drums clap and then I've got a crowd, and I've got a reputation, and the reputation is I don't cry in arcades." },
+      { ifFlag: 'eqx-kept-jihoon', then: [
+        { ifFlag: 'eqx-reached-jihoon', then: [
+          { n: "He squinted when the booth's attract screen flashed. He did that now, a little, at bright things, since the field, though she'd had him by the collar in the stalks before the roots could get far and he'd come out of the row so easily it still made her cold to think about. The doctor at the ward had said there was nothing wrong with his eyes at all. He'd said *I know, I've been told I've got lovely eyes*, and squinted anyway." }
+        ], else: [
+          { n: "He squinted when the booth's attract screen flashed, and turned his face half away from it without thinking, the way he'd learned to in the ward that week with the bandages on. The whites of his eyes still had a pink rim at the bottom, as if he'd been crying for a month, which he said he hadn't, which Jungwon, who had sat by the bed for seven nights reading him the lost-property log, said was technically true." }
+        ] }
+      ] },
+      { choose: [
+        { t: "(Don't clap. Take his wrist and read it properly.)", notes: 3, then: [
+          { n: "She didn't clap. She took his wrist and turned it to the light from the booth and read it, the way Cherry did, the way her mother did now at ten every night, the whole number, top to bottom, like a report card; and he let her, and his face did nothing at all, carefully, and she felt his pulse jump once under her thumb and then settle, and stay settled." },
+          { s: 'jihoon', f: 'neutral', t: "...That's the look. You've got the look. You're turning into her. I'd say that's terrifying but I'd be lying. It's the best thing that's ever happened to me." }
+        ] },
+        { t: "Three hundred. Say it out loud.", notes: 3, then: [
+          { s: 'jihoon', f: 'surprised', t: "...What, here?" },
+          { s: 'solar', f: 'happy', t: "Here." },
+          { s: 'jihoon', f: 'neutral', t: "Three hundred." },
+          { n: "He said it to the carpet, and then to the drums, and then, because she kept looking at him, to her. The kid on the drum game looked round and looked away again. Nobody clapped. He went red to the ears anyway, and laughed at himself, and put his sleeve down slowly, the way you'd tuck in a blanket." }
+        ] },
+        { t: "(Clap. Once. Very quietly.)", notes: 2, then: [
+          { n: "She clapped once, two fingers on her palm, the smallest applause in the world. He looked at her hands as if she'd thrown him a parade. Behind the ticket counter the attendant, who could not possibly have seen, clapped once too." }
+        ] }
+      ] },
+      { ifFlag: 'dead.cherry', then: [
+        { n: "There was a cake. That was the other thing. He told her about it the way you'd tell somebody about a car accident you'd walked away from, looking at the booth curtain instead of at her." },
+        { s: 'jihoon', f: 'neutral', t: "Junkyu found it in the order book. At the bakery. Her writing. December. In the middle of a page of New Year bags. *PARK. 300. 1/31. brown flour. NO WHITE. do not let him pay.*" },
+        { s: 'jihoon', f: 'sad', t: "She ordered it in December. For a day she wasn't— she put it in the book so somebody would make it if she— she just put it in the book. Like a normal order." },
+        { s: 'jihoon', f: 'neutral', t: "Junkyu made it. Asahi helped. It's the worst cake I've ever seen. It leans. The three on top looks like a bird. It's in the guesthouse fridge with a sign on it that says DO NOT, and I've looked at it about forty times." },
+        { n: "He didn't say he hadn't eaten any. He'd stood in front of a stone at the temple every evening since the twenty-first, Jungwon had told her, smoking, not talking, and come home and gone up to his room and not touched whatever Jungwon left outside his door until morning." }
+      ], else: [
+        { s: 'jihoon', f: 'happy', t: "Cherry made a cake. Again. She says the December one doesn't count because I cried into it and it went soggy, which is slander. She's bringing it up the hill at ten. To your mom. She says your mom has to see me eat it or it didn't happen." },
+        { ifFlag: 'eqx-reached-cherry', then: [
+          { n: "Cherry still wore the strapping on both wrists, under her sleeves, where the roots had been, and she still wouldn't touch anything white, and she'd made it anyway with the brown Osaka flour, chocolate all the way through, a dark three and two dark zeroes in cocoa on the top, he said, like a cake for a funeral that had decided halfway through to be a party." }
+        ], else: [
+          { n: "Nothing white, he said. Brown Osaka flour, chocolate all the way through, a dark three and two dark zeroes in cocoa on the top, like a cake for a funeral that had decided halfway through to be a party. Cherry hadn't touched anything white since the tin. Nobody asked her to." }
+        ] }
+      ] },
+      { s: 'jihoon', f: 'neutral', t: "Okay. Get in. Week four. Same booth, same four frames. And I need you to look at something and tell me I'm being stupid, because I've been telling myself and it isn't working." },
+      { place: 'Paulownia Mall · Photo Booth', time: 'After School', bg: 'paulownia-photo-booth', soft: true },
+      { n: "On the wall above the screen, where a hundred girls before them had stuck tiny stickers of hearts and stars and a cartoon cat, he'd taped up the series. Three strips so far, one a week since the roof, each four frames high, in a neat row, like the pencil marks on a kitchen doorframe where somebody measures a child. His face in the first was the plain one from the roof, still a little gray. In the second he'd tried a bit and abandoned it halfway, his mouth caught between two expressions. In the third he was laughing at something off the edge of the frame, and she remembered what: Junkyu's head coming through the curtain upside down." },
+      { n: "He fed the coins in. The screen woke and showed them the two of them on the little bench in the hard white ring light, younger, and the cartoon voice said something cheerful in Japanese, and then the booth did what booths do. It looked for faces. A pink heart bloomed round his face on the screen, *FACE OK!* in bubble letters, and another round hers. *FACE OK!*" },
+      { n: "And a third." },
+      { n: "Just behind her left shoulder. At the height of a head, where the curtain met the wall. A pink heart drawn neatly round nothing, round a fold of striped curtain, *FACE OK!*, and it sat there on the screen and waited for the countdown, patient, like a seat being saved." },
+      // CG: eqx-jihoon-third-face — inside a photo booth, the screen showing a boy and a girl on the bench in hard white ring light, a pink heart-shaped face frame round each of their faces with bubbly FACE OK! text, and a third pink heart frame just behind the girl's shoulder drawn round an empty fold of striped curtain; a row of photo strips taped above the screen.
+      { cg: 'eqx-jihoon-third-face' },
+      { s: 'jihoon', f: 'neutral', t: "...That. It's done it every week. Since the first one. I come in on my own, two hearts, me and Nana Two, fine, it thinks he's got a face, he has got a face. I come in with you, three. Every time. Right there." },
+      { s: 'jihoon', f: 'serious', t: "I asked the attendant. He says the camera's old and it sees faces in everything. He says it found one in his coffee once. I said fine. I said that's a normal thing for a machine to do. I've been saying it for three weeks." },
+      { choose: [
+        { t: "(Look over your shoulder.)", notes: 2, then: [
+          { n: "She looked. The curtain. The gap at its edge where it didn't quite meet the wall, a hand's width of arcade beyond it, the drum game glowing, a kid's back. Nobody. She turned round, and on the screen the third heart was still there, nearer her shoulder now, she was almost sure, by about the width of a finger." },
+          { s: 'jihoon', f: 'neutral', t: "Don't look. I looked the first time. It's worse when you look. It moves in a bit. Like it's pleased you noticed." }
+        ] },
+        { t: "(Don't look. Watch his face instead.)", notes: 3, then: [
+          { n: "She didn't look. She watched his face in the ring light instead, white and sharp and frightened and trying very hard not to be, and held his eyes until his breathing came down, and the third heart sat at the edge of the screen at the edge of everything, and she didn't give it the satisfaction." },
+          { s: 'jihoon', f: 'neutral', t: "...Okay. Okay. Don't give it a look. It doesn't get one. I'm the one who gets looked at. That's my job now. I fought a roof for it." }
+        ] },
+        { t: "It's a cheap camera. It sees faces in curtains.", notes: 2, then: [
+          { s: 'jihoon', f: 'neutral', t: "Yeah. That's what I said. That's word for word what I said, three weeks running." },
+          { s: 'jihoon', f: 'serious', t: "So why are you holding my hand." }
+        ] }
+      ] },
+      { n: "The countdown went. Three, two, one, the flash, the flash. He put his arm round her for one, and did the bored face for two, and for three he didn't do anything, he just leaned his head against hers and shut his eyes; and for four he opened them and looked straight down the lens with his chin up, the plain face, the one from the roof, like a man staring something out." },
+      { n: "The strip came out of the slot warm. Three frames of two people. And the fourth: the two of them, his eyes on the lens, and just behind her shoulder, faint, drawn into the print by the booth's own little decorating program, a pink heart round a fold of curtain with nothing in it at all." },
+      { cg: null },
+      { s: 'jihoon', f: 'neutral', t: "Documentation." },
+      { n: "He tore a piece off the roll of tape he kept in his coat for exactly this, and stuck the fourth strip up in the row beside the other three, square, careful, pressing the corners down with his thumb, and didn't say anything else about it, and she didn't either, and neither of them looked at the place on the wall behind her shoulder where there was nothing to look at." },
+
+      { place: 'Iwatodai Dorm · Kitchen', time: 'Night', bg: 'iwatodaidorm-kitchen-night-cake', music: 'tender', soft: true },
+      { n: "At five to ten the kitchen was full, which it never was at ten, because word had gone round the dorm the way word did. Mr. Kim was at the table with his reading glasses on his head and a knife he'd washed three times. Hanni was sitting on the counter in her socks. Ken had come down in his pajamas with Koromaru, who sat on Jihoon's foot the moment he came in and would not be moved. Mrs. Kim was in her chair by the window, upright, her tea in both hands, and she didn't look at the cake once, the way you don't look at a thing you've already decided about." },
+      { ifFlag: 'dead.cherry', then: [
+        { n: "Junkyu's cake leaned on its plate in the middle of the table, brown and lopsided, the three on top like a bird taking off, and nobody said anything about it except Ken, who said it looked like it had been through a lot, and Hanni, who said *that's the point, Ken*, and that was all anybody said." }
+      ], else: [
+        { n: "Cherry's cake sat in the middle of the table, dark and perfect and a little smug, and Cherry sat beside it with her arms folded so tight it looked structural, daring anybody to have an opinion." }
+      ] },
+      { n: "At ten exactly Jihoon stood in the kitchen doorway, the way he did every night now, in his coat, with his sleeve already up." },
+      { s: 'jihoon', f: 'neutral', t: "Goodnight, ma'am." },
+      { n: "Mrs. Kim put her tea down. She held out her hand without looking at it, and Mr. Kim put the chewed Kirijo pen into it without looking either, the way he passed her orange segments. Jihoon crossed the kitchen and gave her his wrist. She read it, all of it. Then she ticked it, small and upright, under the blue, and held his wrist a second longer than the tick needed, the way you'd hold a door for somebody a second longer than they need." },
+      { s: 'kim-mom', f: 'neutral', t: "Three hundred." },
+      { s: 'jihoon', f: 'neutral', t: "Yes, ma'am." },
+      { s: 'kim-mom', f: 'neutral', t: "Hm. Again tomorrow." },
+      { n: "She let go. Then she looked at the cake for the first time and said it was too sweet, before anybody had cut it, and ate the first slice, slowly, all of it, while the whole kitchen watched her and pretended not to; and Jihoon stood by the counter with his own slice on a plate and didn't touch it until she'd finished hers, as if he'd been waiting for permission all his life and had only just found out who to ask." },
+      { ifRoute: 'romance', then: [
+        { flag: 'eqx-jihoon-window' },
+        { s: 'jihoon', f: 'neutral', t: "Okay. Goodnight. Goodnight, everyone. Look at me going. Out the front door like a gentleman." },
+        { n: "He went out the front door like a gentleman, loudly, and Solar heard the gate. She went up to bed and lay in the dark with the radiator ticking and the cake still sweet at the back of her mouth, and at twenty to eleven her phone lit up on the pillow." },
+        { phone: [
+          { from: 'jihoon', t: "laundry room window. its open. dont scream" },
+          { from: 'solar', t: "jihoon" },
+          { from: 'jihoon', t: "Ground Floor. ive done my research. coming up the back stairs. if i die tell nana two he was the light of my life" }
+        ], contact: 'jihoon' },
+        { n: "He came up the back stairs in his socks with his shoes in his hand and Nana Two's head out of his coat, and on the landing Hanni was sitting against the wall in her blanket with her clipboard, the way she did some nights, keeping the hour. She looked at him. At Solar's door. At him. She wrote something on the clipboard and held it up. *11:04, JIHOON (STAIRS).* Then, under it, *I didn't see anything.* And went back to keeping watch." },
+        { place: "Iwatodai Dorm · Solar's Room", time: 'Late Night', bg: 'eqx-solar-dormroom-night', music: 'romance', soft: true },
+        { n: "Her room was dark and warm and smelled of the radiator and of cake, on both of them. He shut the door behind him with enormous care, a burglar in a film, and turned round, and stopped being funny. He stood with his back against the door and looked at her sitting up in the bed in the light from the street for so long that she said his name, and he said *I know, I know, give me a second, I've never come in through a window for somebody who wanted me to*." },
+        { n: "Then he crossed the room in two steps and she pulled him down by the front of his coat, and Nana Two went somewhere, and the coat went somewhere, and he kissed her the way he hadn't been able to all night in a kitchen full of people, slow and then not slow, his hands cold from outside and then not cold at all, laughing into her neck every time the old bed creaked, *shh, shh, your mom's got ears like a bat*, until neither of them was laughing. She felt his wrist against her jaw, the new tick under the number, and turned her head and kissed it, and he went completely still, and then not still at all, and the street light lay across the floor, and the dorm slept round them." },
+        { n: "She woke at five because he was trying to get his jeans on without moving the bed, which wasn't possible, and which he was doing anyway, with enormous concentration, in the gray." },
+        { s: 'jihoon', f: 'neutral', t: "Half five she's at the window. Watching the gate. I've got twenty-six minutes to be on the far side of that gate looking like a man who's just walked up the hill to say good morning." },
+        { s: 'solar', f: 'happy', t: "Nobody walks up a hill to say good morning at half five." },
+        { s: 'jihoon', f: 'happy', t: "I do now. I'm a new man. I'm three hundred days of new man." },
+        { n: "She watched from the window. He went out through the laundry room at fourteen minutes past five; she saw his shape drop onto the frosted grass and freeze and straighten, and walk, very casually, toward the gate. And the kitchen light was already on. Her mother was already in the chair at the kitchen window, upright, with her tea, watching the gate the way she did every morning, and she watched him cross the frozen lawn from the wrong side of the house in last night's coat with a stuffed dog's head poking out of it." },
+        { n: "Mrs. Kim didn't knock on the glass. Nobody knocked on glass any more. She lifted her mug an inch toward him through the window. *Tea.*" },
+        { n: "Jihoon stood on the grass for a long moment. Then he turned round and walked back to the house the right way, to the kitchen door, and went in, and Solar heard her mother's voice come up through the floor, dry as toast, *your collar*, and his, *yes, ma'am*, and the kettle." }
+      ], else: [
+        { place: 'Iwatodai Dorm · Front', time: 'Night', bg: 'iwatodaidorm-front-winter', music: 'night', soft: true },
+        { n: "After the cake, after everybody had gone up, she walked him to the gate. The frost had come down on the hill and the lamp at the gate had a ring round it, and the town lay quiet below, the bridge and the station and the river, and on the river street the dark house behind its bare tree where nobody lived any more. He didn't look at it. Neither did she." },
+        { s: 'jihoon', f: 'neutral', t: "I thought three hundred would feel like something. A finish line. It doesn't. It feels like a roommate. It's there when I wake up, it's there when I brush my teeth, it's there at ten when your mom reads it like the electricity bill." },
+        { s: 'jihoon', f: 'serious', t: "...That heart in the booth. I keep thinking. What if it isn't watching. What if it's just saving the seat. For when I get bored of being looked at. For when I want the roof back." },
+        { choose: [
+          { t: "Then I'll sit in it.", notes: 3, then: [
+            { s: 'jihoon', f: 'surprised', t: "...What?" },
+            { s: 'solar', f: 'neutral', t: "The seat behind my shoulder. If it's saving one, I'll take it. It can find another." },
+            { s: 'jihoon', f: 'happy', t: "You can't sit behind your own shoulder, Sol. That's not how shoulders work." },
+            { n: "But he was smiling at the frost, all the half of his face she could see, and he put his hand on top of her head on the gatepost the way you'd pat a dog that had said something clever, and left it there." }
+          ] },
+          { t: "You don't want the roof back. You turned your back on it.", notes: 3, then: [
+            { s: 'jihoon', f: 'neutral', t: "...Yeah. I did. I forget that. I keep thinking I walked away from it, and I didn't, I turned round. That's different. That's harder. Ugh. You're always right on hills." }
+          ] }
+        ] },
+        { s: 'jihoon', f: 'neutral', t: "Oldest friend. Three hundred days. That's a record for both. Goodnight. I'm going to look back at the corner. Don't move." },
+        { n: "He looked back at the corner. She hadn't moved." }
+      ] }
+    ] },
+
+    { after: '2/4', title: '12: lights off', place: 'Port Island Station · Kirijo Lot', time: 'After School', music: 'city', scene: [
+      { bg: 'eqx-kirijo-lot-evening' },
+      { n: "Mitsuru had looked at Jihoon's driving licence for a long time across the dorm's dining table, the Korean one, laminated, with a photo on it of a seventeen-year-old with blond streaks in his hair and an expression of enormous satisfaction, and then at Jihoon, and then at the licence again; and then she'd signed a form, and now there was a gray Kirijo sedan in the lot behind the station with its keys in Jihoon's hand and a clipboard on the passenger seat on which Mitsuru had written, in her beautiful slanting hand, eleven conditions." },
+      { s: 'jihoon', f: 'neutral', t: "Number four's no music above a reasonable volume. Number five defines reasonable. Number nine is *Mrs. Kim is to be driven as if she were the chairman of the Kirijo Group.* Number eleven just says *Park.* With a full stop. I don't know if that's my name or an instruction." },
+      { n: "Mrs. Kim had a check at the Tatsumi ward every Friday at five. Her back. Nobody said the word back in the dorm, the way nobody said the word tin. She wouldn't take the bus because she couldn't sit against a bus seat, and she wouldn't take a taxi because she wouldn't get into a car with a stranger, not since the gloves, not ever again, and Mr. Kim was sick on anything that went round a corner; and so on Monday Jihoon had gone to Mitsuru and asked for a car, and said he'd drive her himself, and Mitsuru had looked at the licence for a long time." },
+      { s: 'jihoon', f: 'neutral', t: "I drive at home. I've got a car. It's in my drive. It's probably got a parking ticket on it the size of a novel by now." },
+      { choose: [
+        { t: "(Read the eleven conditions out loud in Mitsuru's voice.)", notes: 3, then: [
+          { n: "She read all eleven out in Mitsuru's voice, the low exact one, and at *six, the seat is not a bed* he laughed so hard he had to put his forehead on the steering wheel, and the horn went, and a security man came out of the station office, and they both sat very straight with their hands in their laps until he went back in." }
+        ] },
+        { t: "You can actually drive?", notes: 2, then: [
+          { s: 'jihoon', f: 'neutral', t: "First in my year. I failed the parking twice. I passed the rest perfectly. I'm a natural on a straight road. I've got no idea how to stop." },
+          { s: 'solar', f: 'surprised', t: "Jihoon." },
+          { s: 'jihoon', f: 'happy', t: "That was a joke. Mostly." }
+        ] },
+        { t: "(Get in. Put your seatbelt on. Look at him until he puts his on.)", notes: 3, then: [
+          { n: "She got in and put her seatbelt on and looked at him until he put his on, which he did with great ceremony, like a pilot, and then he checked hers, leaning across her, his hand running down the strap to the buckle and staying there one second longer than any condition on any clipboard would have allowed." },
+          { s: 'jihoon', f: 'flustered', t: "...Safety. That's all that was. Number two. I'm very committed to number two." }
+        ] }
+      ] },
+      { place: 'Tatsumi · Kirijo Ward', time: 'Evening', bg: 'eqx-tatsumi-hospital-lobby', soft: true },
+      { n: "He drove like a man carrying soup across a crowded room. Mrs. Kim sat in the back on the very edge of the seat, on the cushion Mr. Kim had brought out to the car and plumped twice, her back not touching anything, her handbag on her knees, and she watched the road over Jihoon's shoulder the whole way and said nothing at all except, once, at a junction, *indicator*, and he said *yes, ma'am*, and indicated, and there was nothing behind them for half a mile." },
+      { n: "At the ward she got out by herself, all of her at once, carefully, and stood beside the car and smoothed her coat down at the front and didn't touch it at the back." },
+      { s: 'kim-mom', f: 'neutral', t: "Wait here. Don't come in." },
+      { s: 'solar', f: 'neutral', t: "Mom, I can—" },
+      { s: 'kim-mom', f: 'neutral', t: "You'll look at me. In there they look at me. I can stand it from them. I won't have it from you." },
+      { n: "She went in through the sliding doors. They watched her cross the lobby, small and straight-backed, past the vending machines and the potted fern, and the nurse at the desk stood up when she saw her, the way you'd stand for a teacher, and then the inner door shut behind her." },
+      { place: 'Tatsumi · Kirijo Ward Car Park', time: 'Evening', bg: 'eqx-kirijo-lot-evening', music: 'night', soft: true },
+      // BG: eqx-kirijo-car-night — inside a plain gray company sedan at night, seen from the back seat: two front seats, a fogged windscreen at the edges, a clipboard on the dashboard, an orange car-park lamp outside and a hospital's lit sliding doors beyond.
+      { n: "They sat in the car in the ward's car park with the engine running for the heater. The lot lamps had come on, orange, one of them flickering. The windscreen fogged at the edges. Jihoon had both hands on the wheel at ten and two, still, as if they might pull off at any moment, and his eyes on the sliding doors." },
+      { s: 'jihoon', f: 'neutral', t: "At home I sit in my car a lot. Did you know that? I don't think you knew that." },
+      { s: 'jihoon', f: 'neutral', t: "At the end of your street. At night. Engine on, for the heater. Lights off. Not to watch you. I want that clear. I never once looked at your window. I looked at the kitchen light. Your mom's. She'd get in at eleven, twelve, and the kitchen light would come on, and I'd sit there till it went off, and then I'd go home." },
+      { s: 'jihoon', f: 'serious', t: "I don't know what it was for. It wasn't for anything. It was just being on your street, with the lights off, where nobody knew I was. That's the most me thing in the world, isn't it. Watching a kitchen from a car where nobody can see me do it." },
+      { choose: [
+        { t: "She knew.", notes: 3, then: [
+          { s: 'jihoon', f: 'surprised', t: "...What?" },
+          { s: 'solar', f: 'neutral', t: "My mom. She used to put the porch light on before she went up. Every night. I asked her once who it was for and she said *the street*." },
+          { n: "He didn't say anything. He looked at the sliding doors of the ward with his hands at ten and two, and his face did something she hadn't seen it do since the roof, and he turned the heater up a notch he didn't need, and cleared his throat, and didn't manage anything after that at all." }
+        ] },
+        { t: "That's not watching. That's keeping watch.", notes: 3, then: [
+          { s: 'jihoon', f: 'neutral', t: "...Is it different?" },
+          { s: 'solar', f: 'neutral', t: "Hanni sits on the landing all night with a clipboard. Nobody calls it watching." },
+          { s: 'jihoon', f: 'happy', t: "Hanni's a saint. I'm a guy in a car. But okay. Okay. I'll take keeping. I'll put it on my business card." }
+        ] },
+        { t: "(Reach across him. Turn the headlights on.)", notes: 2, then: [
+          { n: "She reached across him and turned the headlights on. The car park jumped out of the dark in front of them: a parked ambulance, a bicycle rack, a bin with a cigarette smoking on its lid, all of it lit and ordinary. He looked at it. Then at her, with her hand still on the stalk." },
+          { s: 'jihoon', f: 'neutral', t: "...Rude. That was very rude. You can't just light a guy up." },
+          { n: "He didn't turn them off." }
+        ] }
+      ] },
+      { n: "Mrs. Kim came out at a quarter to seven and got in and sat on the edge of the cushion and said *home*, and nothing about the check, and they didn't ask." },
+
+      { place: 'Port Island · Bay Road', time: 'Night', bg: 'eqx-harbor-winter-dusk', music: 'eerie', soft: true },
+      { n: "The bay road ran along the water back toward the bridge, two lanes and a line of sodium lamps and the black sea on the left with the lights of the far shore laid across it like a necklace dropped on a floor. It was empty. It was always empty at that hour in February; the trucks had stopped and the commuters hadn't started. At the light by the fish market it went red, and Jihoon stopped at the line, perfectly, the way a man stops when somebody's mother is in the back." },
+      { n: "There was a man at the crossing." },
+      { n: "On the curb on the sea side, under a lamp. Forties. A short-sleeved white shirt, in February, and gray trousers, and his hands clasped in front of him in thin white cotton gloves, the kind taxi drivers wore. Neat. His face in the shadow of the lamp above him, the way faces are, ordinarily, under a light." },
+      // CG: eqx-jihoon-red-light — a gray sedan stopped at a red light on an empty bay road at night, seen from the back seat: a boy's hands at ten and two on the wheel, a girl in the passenger seat turned toward the window, and through the driver's window under a sodium lamp on the sea side of the crossing a neat man in a white short-sleeved shirt and thin white cotton gloves standing facing the car, his face lost in the lamp's shadow.
+      { cg: 'eqx-jihoon-red-light' },
+      { n: "He wasn't crossing. The little man in the crossing signal went green and walked in his box, and the man in the gloves stood on the curb and faced the car. Faced the driver's window. Unhurried. Patient, the way you'd stand at a bus stop whose timetable you knew by heart." },
+      { n: "Solar felt Jihoon arrive at it, all of him at once, through his hands on the wheel. She'd felt it once before, in an alley in August, with the air conditioners dripping." },
+      { s: 'jihoon', f: 'neutral', t: "...Park Jihoon-ssi." },
+      { n: "He said it himself. Quietly. In the soft Seoul voice, as if trying out how it had sounded." },
+      { n: "The man on the curb unclasped his gloved hands." },
+      { s: 'kim-mom', f: 'neutral', t: "Drive." },
+      { s: 'jihoon', f: 'neutral', t: "It's red, ma'am. It's still—" },
+      { s: 'kim-mom', f: 'serious', t: "Park Jihoon. Drive." },
+      { n: "He drove. Through the red, across the empty junction, the tyres hissing on the wet, and the lamp over the curb went past the window, and Solar turned in her seat and looked back through the rear windscreen at the crossing, at the curb under the lamp, at the little green man walking in his box." },
+      { n: "Nobody was on the curb. Nobody was anywhere. The road ran back along the black water empty for a mile, and the light at the fish market changed to green for nobody, and changed to red." },
+      { cg: null },
+      { n: "In the back, Mrs. Kim had her handbag on her knees and both hands on it and her eyes on the road over Jihoon's shoulder." },
+      { s: 'kim-mom', f: 'neutral', t: "Good. Indicator." },
+      { n: "He indicated. There was nothing behind them for a mile." },
+      { place: 'Iwatodai Dorm · Front', time: 'Night', bg: 'iwatodaidorm-front-winter', soft: true },
+      { n: "At the dorm, when Solar got out, there was a mark on the outside of the rear door, by the handle, on her mother's side. White. Fine, a little powdery, the shape a fingertip leaves on a cold window. Her mother looked at it. Then she took a tissue out of her handbag and wiped it off, and folded the tissue, and put it in the bin by the gate, and went in to make the tea for ten o'clock as if she'd just come back from the shops." },
+      { n: "At ten he said goodnight in the kitchen, and gave her his wrist, and she ticked it and held it the second longer and said *you drive like an old woman*, which from her was a medal, and then *go on, then*, and he went, and Solar went with him, because nobody had said she couldn't." },
+      { ifRoute: 'romance', then: [
+        { flag: 'eqx-jihoon-lights-off' },
+        { place: 'Port Island Station · Kirijo Lot', time: 'Late Night', bg: 'eqx-kirijo-lot-evening', music: 'romance', soft: true },
+        { n: "The car had to be back in the Kirijo lot behind the station by eleven. Condition eight. He parked it at the end of the row facing the tracks, perfectly between the lines, and turned the engine off, and then on again for the heater, and then reached down without looking and turned the headlights off, and the lot went dark round them except for one lamp at the far end and the windows of the last train going past above, lit and empty, like a row of rooms." },
+        { s: 'jihoon', f: 'neutral', t: "...Lights off. Engine on. End of a street. I'm very good at this bit. It's my area of expertise." },
+        { s: 'solar', f: 'neutral', t: "You said it was the most you thing in the world." },
+        { s: 'jihoon', f: 'neutral', t: "It is. Except you're in it. That's never once happened. I've never had anybody on the right side of the car." },
+        { n: "She leaned across the gearstick and kissed him. He made a small surprised sound, the one from the booth in April, and then his hand came up to her jaw and the other one found the lever on the side of her seat without looking, and the seat went back all at once with a clunk that made them both laugh into each other's mouths, *number six*, *I know*, *it's not a bed*, *it's not a bed, it's reclining, that's different*; and then neither of them was laughing. The windows fogged in from the edges. He kissed her as if he had all night and meant to use it, slow, his weight on his elbow over the gearstick, his cold hand under her coat at her waist, and the heater roared, and the last train went by overhead with all its empty rooms lit, and nobody in any of them looked down." },
+        { ifRomance: 'jungwon', then: [
+          { n: "Her phone lit in her coat pocket against his hip. They both felt it buzz. He went still." },
+          { phone: [{ from: 'jungwon', t: "did you get home." }], contact: 'jungwon' },
+          { s: 'jihoon', f: 'neutral', t: "...Answer him." },
+          { s: 'solar', f: 'neutral', t: "Jihoon—" },
+          { s: 'jihoon', f: 'serious', t: "Answer him. I mean it. I was that guy at home. In a car, at the end of a street, with the lights off. I'm not doing it to him here, in a car he can't see." },
+          { n: "She answered. *not yet. soon.* True, both halves. He watched her type it by the light of the screen and didn't say anything, and when she put the phone face down on the dashboard he put his forehead against hers and breathed out and stayed there, and didn't kiss her again for a long time, and then did." }
+        ] },
+        { n: "At ten to eleven he drove her to the bottom of the dorm hill. He stopped at the end of the street, where the lamps ran out, and turned the lights off and left the engine running, and she got out and walked the rest; and at the gate she turned round, and the car was there in the dark at the end of the street, a shape with its lights off and its engine going, waiting. When the kitchen light came on behind her, it went." }
+      ], else: [
+        { place: 'Port Island Station · Kirijo Lot', time: 'Late Night', bg: 'eqx-kirijo-lot-evening', music: 'joy', soft: true },
+        { n: "The car had to be back by eleven. Condition eight. On the way into the Kirijo lot he stopped at the empty end of it by the fence, where there was nothing to hit for fifty meters in any direction, and put the handbrake on, and undid his seatbelt, and got out, and came round to her side, and opened her door, and bowed." },
+        { s: 'jihoon', f: 'neutral', t: "Move over. You're driving." },
+        { s: 'solar', f: 'surprised', t: "I can't drive." },
+        { s: 'jihoon', f: 'happy', t: "I know. I've known you since you were four. It's a gap in your education and I'm a gap-filling kind of guy. Number seven says the vehicle doesn't leave Kirijo property. This is Kirijo property. It's extremely legal. Move over." },
+        { n: "She stalled it four times. The fifth time it lurched forward and she screamed and he screamed and the car rolled eleven meters toward the fence at the speed of a pram and stopped, and he laughed so hard he couldn't breathe, his forehead on the dashboard, and said *again*, and she did it again." },
+        { n: "By half past ten she'd done the whole lot twice, round and back, in second gear, with both hands white on the wheel, and he sat in the passenger seat with his arm along the back of hers saying *mirror, mirror, look at your mirror, you never look at your mirror*, in the voice of a man who'd once been taught by somebody who loved him." },
+        { s: 'jihoon', f: 'neutral', t: "When you're home. Whichever home. Get your mom to teach you. She'll be terrible at it. She'll shout indicator at you at every junction. Let her. Somebody should get to sit in the passenger seat next to you shouting. It should be her." },
+        { choose: [
+          { t: "And you?", notes: 3, then: [
+            { s: 'jihoon', f: 'neutral', t: "Me? I'll be at the end of some street with my lights off. Not watching. You'll know." }
+          ] },
+          { t: "(Indicate. Even with nobody behind you.)", notes: 3, then: [
+            { n: "She indicated at the end of the empty lot with nobody behind her for a mile. He looked at the little green arrow blinking on the dashboard. Then he looked out of his window very hard for a while, and said *good*, in exactly her mother's voice, and they both laughed, and he wiped his face with his sleeve and said it was the heater." }
+          ] }
+        ] }
+      ] }
+    ] },
+
+    { after: '2/12', title: '13: the rule', place: 'Iwatodai Dorm · Kitchen', time: 'After School', music: 'dorm', scene: [
+      { bg: 'iwatodaidorm-kitchen' },
+      { n: "Mrs. Kim had decided that Park Jihoon was going to learn japchae. He'd been eating hers at the end of her kitchen table since he was six years old, lying about where he'd been, and she'd announced on a Thursday at the long table, in the voice she used for parking wardens, that a boy who'd eaten that much of a thing owed it something." },
+      { n: "So on Saturday afternoon the dorm kitchen was full of steam and sesame oil and soy, and Mr. Kim was at the sink wringing blanched spinach in his fists with the solemnity of a man folding a flag, and Ken was slicing carrots into matchsticks so thin that Mrs. Kim had stopped criticizing them, which was the highest honor the kitchen had, and Koromaru lay across the doorway where everybody had to step over him, and Jihoon stood at the stove over a pan of glass noodles in an apron that said KISS THE COOK, which Junpei had bought as a joke in November and nobody had ever worn." },
+      { ifFlag: 'dead.junpei', then: [
+        { n: "Nobody had touched it since the nineteenth. He'd taken it off the hook without asking anyone and put it on, and Yukari had come in for water and seen it and stood very still in the doorway, and then said *it suits you* in a voice with a crack down the middle, and gone back upstairs." }
+      ] },
+      { s: 'kim-mom', f: 'neutral', t: "Don't stir them. Lift them. You're not drowning them." },
+      { s: 'jihoon', f: 'serious', t: "They keep looking at me, ma'am. The noodles. They know I don't know what I'm doing." },
+      { s: 'kim-mom', f: 'neutral', t: "Everything in this kitchen knows you don't know what you're doing. Lift." },
+      { choose: [
+        { t: "(Wring spinach beside your father.)", notes: 3, then: [
+          { n: "She stood at the sink beside her father and wrung spinach, and he passed her each warm handful without looking, the way he passed her mother orange segments, and they squeezed it out together in silence while behind them her mother told Jihoon he was cutting the onion like it had wronged him, and her father caught her eye in the black window and smiled, small, the way he smiled at a station he'd been looking for." }
+        ] },
+        { t: "He's doing fine, Mom.", notes: 2, then: [
+          { s: 'kim-mom', f: 'neutral', t: "He's doing terribly. That's what fine looks like the first time. If he were doing fine I'd be worried." },
+          { s: 'jihoon', f: 'happy', t: "...That's the nicest thing she's ever said to me. It's going on my wall." }
+        ] },
+        { t: "(Steal a noodle out of the pan.)", notes: 2, then: [
+          { n: "She stole a noodle out of the pan with her fingers and burned them and ate it anyway, and her mother rapped the back of her hand with the wooden spoon without looking, exactly as she had when Solar was seven, and Jihoon laughed so hard he forgot to lift, and the noodles stuck, and Mrs. Kim said *now look*." }
+        ] }
+      ] },
+      { n: "It was nearly good. Mrs. Kim tasted it off the end of her chopsticks at six and said *hm*, which meant nearly, and added a spoonful of sugar he hadn't been told about, and he watched her do it like a man watching a magician show the trick, and said *that's cheating*, and she said *that's cooking*. The whole house ate it at the long table and asked for more, and he sat at the end of the table, where he'd sat when he was six, and didn't say a word through the entire meal, which Hanni said afterwards was the most frightening thing she'd seen in that room since the baduk." },
+
+      { place: 'Iwatodai Dorm · Kitchen', time: 'Night', bg: 'iwatodaidorm-kitchen-night', music: 'night', soft: true },
+      { n: "At ten he stood in the kitchen doorway with his sleeve up. Everybody else had gone to bed. The kitchen was clean, the pan drying on the rack, the radiator ticking, and Mrs. Kim was in her chair by the window with her tea, and Solar was at the table with the crossword she'd been told to finish and couldn't." },
+      { s: 'jihoon', f: 'neutral', t: "Goodnight, ma'am." },
+      { n: "She ticked him. She held the wrist the second longer. Then she didn't let go of it." },
+      { s: 'kim-mom', f: 'neutral', t: "Sit." },
+      { n: "He sat, at the table across from Solar, where the light was. Mrs. Kim put her tea down on the windowsill and folded her hands on her knee." },
+      { s: 'kim-mom', f: 'neutral', t: "I'm going to say something in my kitchen. You can go, if you want. Nobody will stop you. I'll tick you tomorrow just the same." },
+      { n: "Jihoon didn't move. Solar watched him not move. She knew before her mother opened her mouth, the way you know a glass is going to fall a second before it does, and she wanted to say *Mom*, and didn't, because it wasn't hers to stop." },
+      { n: "Her mother said his mother's name." },
+      { n: "Just the name. Out loud, in a kitchen, in the ordinary voice she used for the names of women from church and the woman at the dry cleaner's and Solar's aunts. Solar hadn't heard it said out loud in five years. Nobody at home said it. Nobody at Hanlim. It was the rule, the one everybody knew without anybody ever having said it, the one Jungwon had broken once, in a fight, and nobody had forgotten." },
+      { n: "Jihoon's hands were flat on the table. They stayed flat. Everything else about him went somewhere far off and very still, the way the arcade had gone still in the blackout in June, and then, slowly, came back." },
+      { s: 'kim-mom', f: 'neutral', t: "Every night I ask you does your mother know where you are. You think I've gone senile. I haven't. I ask because somebody has to. A boy should have to say no to somebody's face. Five years nobody's asked you. So I ask, and you say no, and I say I do. That's all it is. It isn't a cruelty." },
+      { s: 'jihoon', f: 'neutral', t: "...I know, ma'am. I never thought it was." },
+      { s: 'kim-mom', f: 'neutral', t: "Good. She'd have asked. That's all I'm going to say about her. She'd have asked you every night, and she'd have hated that it was me." },
+      { n: "Something went across Jihoon's face that was almost a laugh and wasn't, and he put his hand over his mouth for a second, and took it away." },
+      { s: 'jihoon', f: 'sad', t: "...The flowers. On the porch. Hers. I water them every day, at home. After school. The hose doesn't reach the end one, I do the end one with a jug. I've been gone a year. There's nobody to— nobody's—" },
+      { n: "He stopped. He'd never once said any of it in front of her mother. Solar was almost sure he'd never said it in front of anybody." },
+      { s: 'kim-mom', f: 'neutral', t: "Then they're dead, or it's been an hour. Elizabeth's girl says nobody knows how long it's been at home. Nobody can tell you." },
+      { s: 'kim-mom', f: 'neutral', t: "If it's been an hour, you'll water them tomorrow and they won't know you went. If it's been a year, they're dead, and you'll plant new ones, and I'll stand at the end of the porch telling you it's the wrong soil. Either way you'll be on that porch. That's all a flower cares about." },
+      { choose: [
+        { t: "(Say nothing. Push the crossword across the table to him.)", notes: 3, then: [
+          { n: "She pushed the crossword across the table to him, and the pen, and he looked at it, and picked up the pen, and found the clue she'd been stuck on for an hour and filled it in without a word, and pushed it back; and her mother watched him do it and took her tea off the sill, which meant the thing was finished." }
+        ] },
+        { t: "Mom. Thank you.", notes: 2, then: [
+          { s: 'kim-mom', f: 'neutral', t: "Don't thank me in my own kitchen. I'm not a shop." }
+        ] },
+        { t: "(Go round the table. Stand behind his chair. Hands on his shoulders.)", notes: 3, then: [
+          { n: "She went round the table and stood behind his chair and put her hands on his shoulders, and he put one of his up over hers without looking and pressed, and her mother looked at the two of them for a long moment, and then at the window, the way she'd looked at the window on the night of the juk." }
+        ] }
+      ] },
+
+      { n: "It was midnight before anybody moved. Then the town went red." },
+      { dark: true },
+      { n: "It happened the way it happened every night, without a sound. The kitchen light didn't go out. It went red, the white tiles and the clean pan on the rack and the three of them at the table all dipped at once in the color of the inside of an eyelid in the sun, and the fridge stopped in the middle of its hum, and the radiator stopped ticking, and outside the window the town and the river and the bridge stood in the red with every one of their lights still on and none of them moving." },
+      { n: "And in the hall, the phone rang." },
+      { n: "The dorm's phone. The old cream one on the little table by the stairs that came with the building, that nobody had used since April, that nobody had any reason to use, because everybody who'd ever call this house was in it. It rang the old way, a real bell, inside, two short rings and a pause. Two short rings and a pause." },
+      { n: "Jihoon was on his feet. She hadn't seen him stand. He was just standing, in the kitchen doorway, looking down the red hall at the phone on its table, and his face was white even in the red, and his hands were open at his sides, and he took a step." },
+      { s: 'kim-mom', f: 'neutral', t: "Sit down." },
+      { n: "Her mother was already up, all of her at once, carefully, her back not touching anything. She went past him into the hall in her slippers, not hurrying, the way she'd go to the door for the post. Two short rings. A pause. She picked up the receiver." },
+      // CG: eqx-jihoon-the-phone — a narrow dormitory hallway drained to deep red at midnight, an old cream telephone on a small table by the foot of the stairs, a small upright Korean woman in a cardigan and slippers holding the receiver to her ear with a perfectly composed face, and at the far end of the hall in a red-lit kitchen doorway a tall boy standing very still with his hands open at his sides.
+      { cg: 'eqx-jihoon-the-phone' },
+      { n: "She listened. Solar couldn't hear anything. She could see her mother's face in the red, side on, listening, and it did nothing at all, the way it did nothing when a woman at church told her about somebody's daughter's wedding." },
+      { n: "Then her mother spoke into it. In Korean, low and clear and perfectly polite. The voice for the bank." },
+      { s: 'kim-mom', f: 'neutral', t: "He's here. He's eaten. He's fine. He isn't coming." },
+      { s: 'kim-mom', f: 'serious', t: "Don't call this house again." },
+      { n: "She put the receiver down, gently, in its cradle, the way you'd set a cup down on a saucer in somebody else's house. Then she took her handkerchief out of her cardigan sleeve and wiped the earpiece, and looked at the handkerchief, and folded it, and put it back up her sleeve, and came back down the hall and sat down in her chair by the window and picked up her tea, which had gone cold, and drank it." },
+      { cg: null },
+      { n: "Nobody said anything. The fridge didn't hum. Jihoon stood in the kitchen doorway with his hands still open." },
+      { s: 'jihoon', f: 'neutral', t: "...Who was—" },
+      { s: 'kim-mom', f: 'neutral', t: "Wrong number." },
+      { n: "He looked at her. She looked at the window. After a long time he sat back down at the table across from Solar, slowly, like a much older man, and put his hands flat on it again, and Solar put hers flat on top of them, and none of them said anything until the hour went off and the fridge took up its hum again in the middle of the note, as if it had never stopped." },
+      { dark: false },
+      { s: 'kim-mom', f: 'neutral', t: "You'll sleep on the couch tonight. Where I can see you." },
+      { s: 'jihoon', f: 'neutral', t: "Yes, ma'am." },
+      { ifRoute: 'romance', then: [
+        { place: 'Iwatodai Dorm · Lounge', time: 'Late Night', bg: 'iwatodaidorm-livingroom-night-winter', music: 'romance', soft: true },
+        { n: "Her mother slept in the lounge armchair by the window, upright, a blanket over her knees and her back not touching anything, her chin an inch down, the way she slept now. Jihoon was on the couch across from her under the spare quilt with his shoes paired on the floor and Nana Two on his chest. Solar was supposed to be upstairs. At three she came down in her socks, every stair, the one that creaked and the one that didn't, and stood at the end of the couch in the dark, and he opened his eyes as if he'd been waiting, which he had." },
+        { s: 'jihoon', f: 'neutral', t: "...No. Absolutely not. She's six feet away. I've got some class. Not a lot. Some." },
+        { s: 'solar', f: 'neutral', t: "Move over." },
+        { n: "He moved over. She lay down on the narrow couch with her back to his chest under the spare quilt, and his arm came over her waist and pulled her in, and Nana Two went on the floor, and his mouth found the back of her neck under her hair, very lightly, and stayed there; and that was all, for a long time, in the dark, with her mother asleep upright six feet off and the radiator ticking, his breath slow on her neck and his heart going hard against her back and then, while she held his hand flat against her stomach under the quilt, less hard. He kissed her shoulder through her T-shirt once, like signing for something. Then he said his mother's name himself, into her hair, so quietly it was only breath, the first time she had ever heard him say it, and she didn't turn round, because he'd said it to her back on purpose, and she let him have that." },
+        { n: "She woke at half five to gray at the window and her mother's eyes open across the room, on the two of them on the couch under one quilt. Her mother looked for a long time. Then she looked at the window, at the gate, the way she did every morning." },
+        { s: 'kim-mom', f: 'neutral', t: "Your collar's wrong." },
+        { n: "Behind Solar, asleep or pretending, Jihoon said *yes, ma'am* into her hair." }
+      ], else: [
+        { place: 'Iwatodai Dorm · Lounge', time: 'Late Night', bg: 'iwatodaidorm-livingroom-night-winter', music: 'tender', soft: true },
+        { n: "He didn't sleep. She knew because she didn't either. She came down at two and he was on the couch under the spare quilt with his eyes open on the ceiling and her mother asleep upright in the armchair by the window; and Solar sat on the floor with her back against the couch, and he put his hand down over the edge, and she held it." },
+        { s: 'jihoon', f: 'neutral', t: "...Say it." },
+        { s: 'solar', f: 'surprised', t: "Say what?" },
+        { s: 'jihoon', f: 'neutral', t: "Her name. Once. I want to hear somebody my age say it. Not a mom. Not a teacher at the funeral. You. You knew her. You ate her food. You broke her vase when we were nine and I said it was me." },
+        { n: "Solar said it. Once. Quietly, to the dark lounge, to the ceiling, with his hand in hers over the edge of the couch. It sounded strange and ordinary, a woman's name, the kind you'd hear called across a supermarket." },
+        { s: 'jihoon', f: 'neutral', t: "...Okay. Yeah. That's what it sounds like." },
+        { s: 'jihoon', f: 'neutral', t: "Thanks. I'm not going to say anything else. I'm going to lie here and think about it very quietly. You won't even know." },
+        { n: "She knew. She stayed on the floor holding his hand until the gray came and her mother woke in the chair and looked at the two of them, the boy on the couch and the girl on the floor with their hands knotted over the edge of it, and looked at the window." }
+      ] }
+    ] },
+
+    { after: '2/20', title: '14: turn round', place: "Kirijo Guesthouse · Jihoon's Room", time: 'Daytime', music: 'tender', scene: [
+      { bg: 'eqx-guesthouse-room-winter' },
+      { n: "There were no floors in the Well now. Only the rope. Everybody said it like that since the eighteenth, the way you'd say the bridge was out." },
+      { n: "On the eighteenth, on the rope, he'd been below her, and every time she looked down, which she'd been told not to, he'd been looking up. Not at the dark under him with the floors going past into it. At her. The whole way. Climbing with his face turned up like a kid on a fairground ride, as if he'd decided on the bottom step that the only thing worth looking at in the whole falling world was the person above him, and he wasn't going to waste a second of it on anything else." },
+      { ifChoice: { 'asks.jihoon': 'yes' }, then: [
+        { s: 'jihoon', f: 'sad', t: "There was a gray bit. On the rope, where my hands were. Soft. Like wet bread. I knew whose it was. June. The canal. I asked you could I stay where nobody'd watch me fall and you said yes because you loved me, and it was so nice, and there it was, rotting in my hands. I climbed round it. It came apart behind me. I heard it go." }
+      ], else: [
+        { s: 'jihoon', f: 'neutral', t: "There wasn't a gray bit where I was. I kept waiting for one. I had a whole plan. I was going to be very brave about it." }
+      ] },
+      { ifFlag: 'eqx-asked-jihoon', then: [
+        { s: 'jihoon', f: 'neutral', t: "And one higher up. Nearly gold all the way through, just gray in the middle. December. Six in the morning. You asked me to stay. I'm not sorry you did. I climbed round that one too. It's the only thing I've ever climbed round that I wanted to hang on to." }
+      ] },
+      { ifFlag: 'dead.junpei', then: [
+        { n: "He'd worn Junpei's tie to the funeral on the nineteenth, because Junpei had lent it to him in the autumn for something with a dress code and never asked for it back, and he hadn't known who to give it back to. Afterwards he'd folded it on Junpei's desk beside the cap." }
+      ] },
+      { n: "He was clearing the windowsill." },
+      { n: "She'd never seen it empty. Since August it had been the only clean thing in the messiest room in the guesthouse, its row of things laid out like things on an altar, and he had all of them out on the bed now, in a line on the blanket, and was looking at them with his hands on his hips like a man packing for a holiday he didn't want to go on." },
+      { ifFlag: 'eqx-jihoon-shelf', then: [
+        { n: "The pharmacy's paper bag, folded small, gone soft as cloth. His half of the April strip, folded to three, the crease worn white. The December strip, four plain frames, his fist in the last. The rice ball wasn't there; it had been on a shelf up the hill since November. And sitting up against the pillow, facing the room, Nana Two." }
+      ], else: [
+        { n: "The rice ball in its clouded wrap, gray as a stone. The pharmacy's paper bag, folded small, gone soft as cloth. His half of the April strip, folded to three, the crease worn white. The December strip, four plain frames, his fist in the last. And sitting up against the pillow, facing the room, Nana Two." }
+      ] },
+      { s: 'jihoon', f: 'neutral', t: "The fifth. Elizabeth says whatever you're holding comes with you. Jungwon's carrying a list he's never going to read, he told me, he thinks he's the only one in this building who tells me things. Everybody here's carrying something." },
+      { s: 'jihoon', f: 'serious', t: "I've come through every door in my life with my pockets full. Everything I couldn't throw away. I'm going through on the fifth with nothing. Nothing in my hands but my hands." },
+      { s: 'jihoon', f: 'neutral', t: "So it's all going up the hill. Today. On the shelf, with the rest. And I need somebody to make sure I don't bring any of it back down. You're very good at making sure." },
+      { choose: [
+        { t: "Okay. I'll make sure.", notes: 3, then: [
+          { s: 'jihoon', f: 'neutral', t: "...Yeah. You will. That's the problem with you. You always do the thing you say. It's a terrible quality. I've built my whole life round it." }
+        ] },
+        { t: "You don't have to give everything up to go through.", notes: 2, then: [
+          { s: 'jihoon', f: 'neutral', t: "I'm not giving it up. I'm putting it somewhere. That's different. That's the difference I learned this year. I learned about three things and that's one of them." }
+        ] },
+        { t: "(Pick up the April strip. Unfold it. Look at four.)", notes: 3, then: [
+          { n: "She picked up the April strip and unfolded it along its worn crease, the first time it had been open since June, and looked at four: the gap in the curtain, the washed-out white at hand height, four soft points. He watched her look. He didn't take it off her." },
+          { s: 'jihoon', f: 'neutral', t: "...Yeah. That one goes face down. It doesn't get to look at anybody any more." }
+        ] }
+      ] },
+
+      { place: 'Naganaki Shrine · Offering Shelf', time: 'Afternoon', bg: 'eqx-shrine-offering-shelf', music: 'eerie', soft: true },
+      { n: "The side hall at Naganaki was cold and smelled of old incense and wet cedar, and the offering shelf ran along the back wall under its paper lantern the way it had in November, with its row of small kept things people had left for their dead: a baseball glove, a hair clip, a pair of reading glasses folded, a crossword, a can of coffee, a child's shoe. More now. Many more, since the twentieth of January. You couldn't see the wood of the shelf any more." },
+      { n: "Every one of them was facing the wall." },
+      { n: "Every photograph turned face down. Every glove turned palm in. The reading glasses folded with their lenses to the plaster. The child's shoe with its toe to the wall, as if it had walked into it and stopped. All of them, the whole length of the shelf, every kept thing turned round with its back to the hall, so that if you stood in the doorway and looked, there wasn't one thing on that shelf looking at you." },
+      // CG: eqx-jihoon-turned-shelf — a long wooden offering shelf in a cold shrine side hall under a paper lantern, crowded with small kept things (gloves, folded glasses, photo frames, a child's shoe, keys, cans) every one of them turned to face the wall; a tall boy in a winter coat in the doorway with his arms full of small objects and a white plush dog's head poking out of his zip, a girl beside him.
+      { cg: 'eqx-jihoon-turned-shelf' },
+      { n: "Jihoon stood in the doorway with his arms full of the windowsill and looked at it for a long time." },
+      { s: 'jihoon', f: 'neutral', t: "...Oh. Oh, that's rude. That's personal. That's a reference." },
+      { ifFlag: 'eqx-jihoon-shelf', then: [
+        { n: "Mr. Tanabe's rice ball was at the end where she'd helped put it in November, and it had been turned too, the knot of the cling film to the wall, the way you'd turn a sleeping man's face from a light." }
+      ] },
+      { s: 'jihoon', f: 'serious', t: "It's been like this since the rope. The priest told Jungwon. He turns them back every morning and every morning they're round again. He's stopped. He says it isn't his to argue with." },
+      { cg: null },
+      { choose: [
+        { t: "(Start turning them round. One at a time.)", notes: 3, flag: 'eqx-jihoon-turned', then: [
+          { n: "She put her bag down and picked up the first thing, the baseball glove, and turned it palm out to the hall, and set it down, and picked up the next. He watched her do three. Then he put his armful down on the floor, carefully, and went to the other end of the shelf and started there." }
+        ] },
+        { t: "(Wait for him.)", notes: 3, then: [
+          { n: "She waited. He stood with his arms full for a long time. Then he set the windowsill down on the floor, all of it, and went to the end of the shelf and picked up the first photograph and turned it face up, and set it down, and picked up the next; and she went to the other end and started there." }
+        ] }
+      ] },
+      { n: "It took an hour. They met in the middle. A woman with a perm in a photo frame. A man's watch, stopped. A set of keys with a cartoon dog on the ring. A thermos with a dent in it. A pair of thin white cotton gloves, the kind taxi drivers wear, that Jihoon picked up and looked at for a long time and put back facing the wall, on purpose, the only thing on the shelf he left that way." },
+      { ifFlag: 'dead.cherry', then: [
+        { n: "And a small blue bear with a cloud on its stomach, the kind that came in a set, that Solar knew, and he knew. He turned it round and set it down and kept his hand on its head for longer than any of the others." }
+      ] },
+      { n: "When they'd finished, every kept thing on the shelf but one was facing the hall. Glasses and gloves and shoes and keys and the faces in the photographs, all of them looking out at the doorway, at the two people standing in it in the cold and the incense." },
+      { s: 'jihoon', f: 'neutral', t: "...There. Look. All of you. That's all. Somebody's looking back. That's the whole deal." },
+      { n: "Then he put his own things up in the last space at the end, by the lantern. The bag. The strips, April face down, December face up. Each one squared with a fingertip. He stood back and looked at them, and then at his empty hands, and turned his hands over and looked at those too, as if checking they were still his." },
+      { n: "Nana Two was still under his arm." },
+      { s: 'jihoon', f: 'neutral', t: "...Okay. Him too. He goes up. He's a plush. He's a plush dog out of a crane machine. He's not even the real one. The real one's at home with your mom's slippers in his mouth." },
+      { n: "He put Nana Two on the shelf at the end between the December strip and the lantern, facing out, and stood back, and turned round, and walked to the door of the side hall, and stopped in it with his back to the shelf, and stood there." },
+      { choose: [
+        { t: "Bring him, Jihoon.", notes: 3, flag: 'eqx-jihoon-nana-kept', then: [
+          { s: 'jihoon', f: 'neutral', t: "...Yeah?" },
+          { s: 'solar', f: 'neutral', t: "A man carries his son." },
+          { n: "He turned round so fast he nearly went over on the step, and went back, and took Nana Two off the shelf and put him inside his coat with his head out of the zip, and zipped it up to his chin, and came back to the door with his face doing about five things at once." },
+          { s: 'jihoon', f: 'happy', t: "Nothing in my hands but my hands. And a dog. In my coat. Coats don't count. That's in the rules. I've just decided it's in the rules." }
+        ] },
+        { t: "(Say nothing. Let him decide.)", notes: 3, then: [
+          { n: "She said nothing. She stood in the doorway beside him and let him stand there. It took him a long time. Then he laughed, short, at the floor, and went back and took Nana Two off the shelf and zipped him into his coat with his head out, and came back." },
+          { s: 'jihoon', f: 'neutral', t: "...You were going to let me leave him. You were just going to stand there. You're a terrible person and you're right, it had to be me." }
+        ] }
+      ] },
+      { ifFlag: 'dead.cherry', then: [
+        { place: 'Naganaki · Temple Cemetery', time: 'Evening', bg: 'eqx-temple-cemetery-winter', music: 'tender', soft: true },
+        { n: "On the way down he stopped at the temple cemetery, the way he had every evening for a month. Cherry's stone was at the end of the newest row, small and gray and much too clean, with nothing under it, because the field never gave anybody back. He stood in front of it with his hands in his pockets and Nana Two's head under his chin, and lit a cigarette, and didn't speak, and Solar stood beside him." },
+        { n: "After a while he took a bun out of his coat pocket. Brown flour, from the bakery. Junkyu had made it that morning and it was a bad bun, lopsided, and Jihoon looked at it in his palm for a long time, and then put it on the step of the stone, square, with a fingertip." },
+        { s: 'jihoon', f: 'neutral', t: "That's the month." },
+        { n: "He didn't explain. He finished the cigarette and put it out on the sole of his shoe and put the end in his pocket, because she'd have killed him for leaving it there, and they walked down, and he didn't look back at the stone. Solar did, once. The bun sat on the step in the last of the light, small and brown and lopsided, facing the path." }
+      ] },
+      { ifRoute: 'romance', then: [
+        { place: "Kirijo Guesthouse · Jihoon's Room", time: 'Night', bg: 'eqx-guesthouse-room-winter', music: 'romance', soft: true },
+        { n: "The windowsill was bare. That was what she couldn't stop looking at, in the lamplight, from his bed: the strip of painted wood under the glass with nothing on it at all, and the shapes in the dust where things had been, a square, a long rectangle, a circle, like the pale marks on a wall where pictures used to hang. He saw her looking. He got up in the cold in nothing and put Nana Two on it, in the middle, facing the room, and came back to bed." },
+        { s: 'jihoon', f: 'neutral', t: "He can watch. I've decided I don't mind who watches any more. I'm a changed man. I'm practically an exhibitionist." },
+        { n: "She laughed and he caught it with his mouth and they stopped talking. It was slow, the way it had never been with him, not in the booth or the dark or the car; nothing to get away with, no clock, no curtain. He kissed her as if he were learning a route by heart, the hollow of her throat, the inside of her wrist where his own number would be, the place under her ear that made her say his name, and he said hers back each time like an answer, and the radiator knocked under the window and neither of them heard it, and outside the frost came down on the guesthouse roof and the river ran under the bridge and the whole town slept with its lights on." },
+        { n: "At six Asahi was in the hall in a hoodie with the hood up and a notebook. He looked at her coming out of Jihoon's room. He looked at the notebook." },
+        { s: 'asahi', f: 'neutral', t: "I'm not writing it down." },
+        { n: "He wrote it down." }
+      ], else: [
+        { place: 'Kirijo Guesthouse · Kitchen Door', time: 'Evening', bg: 'kirijo-guesthouse-night', music: 'tender', soft: true },
+        { n: "They sat on the kitchen step under the lace doily with the cold coming up through the concrete and the yard dark in front of them, and after a while the door opened behind them and Jungwon came out with two cups of barley tea and an egg sandwich in cling film. He gave Solar one cup and Jihoon the other and held the sandwich out over Jihoon's shoulder without looking, the way he did." },
+        { s: 'jungwon', f: 'neutral', t: "You went up the hill with your arms full and came down with a dog." },
+        { s: 'jihoon', f: 'neutral', t: "Nothing in my hands but my hands. He's in my coat. Coats don't count." },
+        { s: 'jungwon', f: 'neutral', t: "...That isn't a rule." },
+        { s: 'jihoon', f: 'happy', t: "It is today." },
+        { n: "Jungwon looked at him for a long moment. Then he sat down on the step on Jihoon's other side, which he'd never done, so that Jihoon was between them, and drank his own tea and said nothing; and the three of them sat in a row on the cold step facing the dark yard, and Jihoon ate the egg sandwich slowly, all of it, and when he'd finished he said *saint* under his breath, and Jungwon said *noted*, and that was all anybody said." }
+      ] }
+    ] },
+
+    { after: '2/26', title: '15: everybody', place: 'Paulownia Mall · Game Panic', time: 'After School', music: 'city', scene: [
+      { bg: 'gamepanic-inside' },
+      { n: "Mrs. Kim was in Game Panic." },
+      { n: "On a folding chair the attendant had brought out from the back and wiped down twice, by the photo booth, in her good coat, upright, her handbag on her knees and her back not touching the chair, watching the rhythm game in the corner scream PERFECT at nobody with the expression of a woman who'd been sent the wrong order in a restaurant and was waiting for the manager. Mr. Kim stood beside her with a bag of mandarins, delighted by everything, and had already lost two hundred yen to the pusher machine and said it was worth it." },
+      { n: "The Hate Club were in a row along the drum game. Jungwon was by the ticket counter with a thermos, in his school coat, standing very straight, the way he stood at the back of assemblies." },
+      { ifFlag: 'dead.cherry', then: [
+        { n: "Junkyu had a small blue bear in his hands, the one with the cloud on its stomach, and kept it there, and didn't explain it to anybody, and nobody asked." }
+      ], else: [
+        { n: "Cherry had pushed to the front of all of them with her arms folded so tight it looked structural, and was telling the attendant that his booth had a short foot and he should be ashamed." }
+      ] },
+      { n: "Jihoon stood in front of the booth in the clean rectangle with his sleeve up and Nana Two in his coat, and he looked at all of them, and then at her, coming in past the change machine, and his face did the big easy grin, the fridge-light one, and then let go of it, on purpose, the way you'd put down something you didn't need to carry." },
+      { s: 'jihoon', f: 'neutral', t: "Last one. Week seven. Same booth, same four frames. I said every week till March. It's practically March." },
+      { s: 'jihoon', f: 'neutral', t: "And I invited people. On purpose. With texts. I've never once in my life invited anybody to watch me do anything on purpose. I usually do it where they can't." },
+      { choose: [
+        { t: "You invited my mother to an arcade.", notes: 2, then: [
+          { s: 'jihoon', f: 'neutral', t: "I asked her at ten last night. To her face. She said *what for*. I said documentation. She said *hm*. She's been here since three. She was here before the attendant." },
+          { s: 'kim-mom', f: 'neutral', t: "The floor's filthy." },
+          { s: 'jihoon', f: 'happy', t: "She loves it." }
+        ] },
+        { t: "(Count them. All of them. Out loud.)", notes: 3, then: [
+          { n: "She counted them, out loud, pointing, the way Cherry counted heads at a door. Her mother. Her father and his mandarins. Junkyu, Jaehyuk, Asahi, Hyunsuk. Jungwon with the thermos. The attendant, who looked startled to be included and then didn't. She got to the end and said the number, and Jihoon looked at her as if she'd read him his own name off a list." },
+          { s: 'jihoon', f: 'neutral', t: "...Yeah. That many. I counted last night. I counted twice. I thought I'd got it wrong." }
+        ] },
+        { t: "(Push his sleeve down for him. Everyone's seen it.)", notes: 3, then: [
+          { n: "She pushed his sleeve down for him, gently, over the number and the tick, and he let her, and looked at his covered wrist, and laughed, short, surprised, like a man who'd been told he could take his coat off indoors." },
+          { s: 'jihoon', f: 'neutral', t: "...Right. Yeah. They know. They've all seen it. I don't have to hold it up any more. Huh." }
+        ] }
+      ] },
+      { place: 'Paulownia Mall · Photo Booth', time: 'After School', bg: 'paulownia-photo-booth', soft: true },
+      { n: "He didn't pull the curtain. He hooked it back, all the way, round the little brass knob on the side of the booth that nobody ever used, so that the whole side of the booth stood open to the arcade, and sat down on the bench beside her, and fed in the coins, and the ring light came on hard and white and showed the two of them on the screen; and behind them, crowding into the opening, everyone." },
+      { n: "Hyunsuk's head and Junkyu's under it. Asahi with his hood up, pretending not to be in it, completely in it. Jaehyuk at the edge, straight-backed. Mr. Kim holding up a mandarin. Jungwon a step behind them all, at the back, half in, the way he stood at the back of things." },
+      { ifFlag: 'dead.cherry', then: [
+        { n: "And at the front, low, in Junkyu's two hands, held up to the lens where a face would be, a small blue bear." }
+      ], else: [
+        { n: "And Cherry at the very front with her elbow in Hyunsuk's ribs, glaring straight down the lens as if it owed her money." }
+      ] },
+      { n: "And at the side, on her folding chair, which the attendant had moved for her, upright, not smiling, looking at the screen, at the boy on it, the way she looked at a report card: Mrs. Kim." },
+      { n: "The booth looked for faces. The pink hearts bloomed one after another across the screen, *FACE OK!*, *FACE OK!*, *FACE OK!*, round every face in the opening, round the bear, round the mandarin, which made Mr. Kim laugh out loud. Solar counted them. She counted twice. Every heart had somebody in it." },
+      { n: "There was nobody behind her shoulder. There was only Jungwon, a step back, and the arcade behind him lit and loud and ordinary, and the drum game, and the tinsel stirring on the change machine." },
+      { s: 'jihoon', f: 'neutral', t: "...It's right. The count's right. Look at that. Something down there asked me once, does anyone know you. I said one person. I lied. That's a whole booth and a mom." },
+      { n: "The countdown went. Three, two, one. In the first frame everybody pulled their worst face, on purpose, because Hyunsuk had told them to. In the second the Hate Club were shoving each other and Mr. Kim's mandarin was mid-air. In the third Jihoon had turned on the bench to look at all of them over his shoulder, at the opening, at the crowd, and his face in it was the one she'd seen on the roof, plain, nothing on it, just his face, being looked at by people facing the right way." },
+      { ifRoute: 'romance', then: [
+        { n: "For the fourth he turned back round and kissed her. In the hard white light, with the curtain hooked open and everybody he'd invited crammed into the opening, the Hate Club screaming, Mr. Kim saying *oh* very happily, her mother not saying anything at all; and he kissed her slowly, deliberately, with his hand on her jaw, as if he'd been waiting his whole life to do something in front of people that he wasn't getting away with." },
+        { ifRomance: 'jungwon', then: [
+          { n: "At the back, Jungwon looked away. Politely, at the ticket counter. Then, after a moment, he looked back, and kept looking, which was its own sentence, and Solar would think about it later, at a long table, near." }
+        ] }
+      ], else: [
+        { n: "For the fourth he put his arm round her shoulders, the dad at the graduation, the way he had in the very first booth in April, and looked straight down the lens, and grinned, the real one, the one from the old mall with the broken stool, with everybody behind them grinning too." }
+      ] },
+      { n: "The strip came out of the slot warm, and he held it up between them, in the white light, for everyone to see. Four frames. A crowd in every one. Nothing at the edges. Nothing at all." },
+      // CG: eqx-jihoon-last-strip — a four-frame photo-booth strip held up in hard ring light with the booth's curtain hooked wide open, a crowd crammed into the opening behind the couple on the bench in every frame (four boys shoving each other, a beaming middle-aged man holding up a mandarin, a composed boy in a school coat at the back, an upright middle-aged woman on a folding chair at the side), a pink heart drawn round every face, and nothing at the edges of any frame.
+      { cg: 'eqx-jihoon-last-strip' },
+      { s: 'jihoon', f: 'neutral', t: "...That's the series. Seven weeks. That's what my face does over time. Turns out it gets more people in it." },
+      { cg: null },
+      { n: "He didn't tape it up. He tore it down the middle along the perforation the way he'd torn every strip since April, and this time he gave her the half with three and four, the good half, the half with his plain face and the end of it, and kept one and two, and put them in his coat behind Nana Two." },
+
+      { place: 'Paulownia Mall · Fountain', time: 'Evening', bg: 'paulownia-mall', music: 'tender', soft: true },
+      { n: "They sat on the edge of the fountain afterwards, with the crowd gone home in twos and threes and her parents gone ahead up the hill on foot, her father's arm under her mother's and Jungwon walking them as far as the gate, with two cans from the vending machine; and the mall's long glass roof had gone dark blue above them, and the shops were pulling their shutters down one after another along the floors, a rattle and a thump, a rattle and a thump, like a building closing its eyes." },
+      { s: 'jihoon', f: 'neutral', t: "On the fifth it'll be three hundred and thirty-three. I worked it out. That's either very lucky or it's a fire alarm." },
+      { ifChoice: { red: 'H' }, then: [
+        { s: 'jihoon', f: 'neutral', t: "You said the star. In the field. Home. Hanlim. So, fine. I'll tell you where I'll be, because it doesn't weigh anything, because you already know." },
+        { s: 'jihoon', f: 'neutral', t: "End of your street. Engine on. Lights off. Jungwon at your gate with his watch on, being a saint. Your mom's kitchen light. Same as ever. Except this time I'll know what it's for. And so will she." }
+      ] },
+      { ifChoice: { red: ['R', 'S'] }, then: [
+        { s: 'jihoon', f: 'neutral', t: "You said a door that isn't mine. In the field. That's okay. I mean it. I'm going home without you, and I'm going to walk round to your mom's every night at ten and say goodnight to her face, whether you're upstairs or not. She's told me. She'll know where I am. Somebody will." },
+        { s: 'jihoon', f: 'sad', t: "And I'll sit at the end of your street sometimes. With the lights off. Not watching. Keeping. You said that. I'm keeping it." }
+      ] },
+      { ifChoice: { red: ['stay', 'equinox'] }, then: [
+        { s: 'jihoon', f: 'neutral', t: "And I'm not telling you what I'm doing on the fifth. Not because I don't know. Because I'm not putting my weight on the rope before then. Not one gram. I'll tell you in the field, after you've picked, when it doesn't weigh anything." },
+        { s: 'jihoon', f: 'neutral', t: "All I'll say is it won't be because nobody's watching. Whatever I do. It'll be the opposite. That's new. Write it down." }
+      ] },
+      { s: 'jihoon', f: 'neutral', t: "That's not asking. I want that clear. That's the last thing I've got, and it's not a question." },
+      { choose: [
+        { t: "I know where you'll be.", notes: 3, then: [
+          { s: 'jihoon', f: 'neutral', t: "...Yeah. You do. You always have. That's been the whole problem and the whole point." }
+        ] },
+        { t: "(Take his wrist. Push the sleeve up. Read it one more time.)", notes: 3, then: [
+          { n: "She took his wrist and pushed the sleeve up and read it one more time under the dark blue glass, the number in his hand and her mother's tick under it, and he let her, and when she let go he didn't pull the sleeve back down. He left it up, in the cold, as if it didn't need covering any more, either way." }
+        ] },
+        { t: "(Put your head on his shoulder.)", notes: 3, then: [
+          { n: "She put her head on his shoulder. He put his cheek on her hair. They sat like that on the edge of the fountain while the last shutters came down, rattle and thump, and the cleaner, a real one in a gray uniform and yellow rubber gloves, mopped round their feet without looking at them." }
+        ] }
+      ] },
+      { flag: 'eqx-jihoon-series-done' },
+      { ifRoute: 'romance', then: [
+        { place: 'Iwatodai Dorm · Kitchen', time: 'Night', bg: 'iwatodaidorm-kitchen-night', music: 'romance', soft: true },
+        { n: "At ten he said goodnight in the kitchen doorway, and gave Mrs. Kim his wrist, and she ticked it, and held it the second longer; and then she put her tea down on the sill and got up, all of her at once, carefully, and went past the two of them to the stairs." },
+        { s: 'kim-mom', f: 'neutral', t: "I'm going to bed. I'm a very heavy sleeper." },
+        { n: "Nobody in that house had ever slept lighter. She went up, one stair at a time, and they heard her door, and Mr. Kim's voice, and hers, *hush*, and then nothing; and Jihoon stood in the kitchen doorway with his mouth open, and Solar laughed so hard she had to sit down on the floor." },
+        { place: "Iwatodai Dorm · Solar's Room", time: 'Late Night', bg: 'eqx-solar-dormroom-night', soft: true },
+        { n: "He came up the front stairs. In his shoes. He said he wanted it noted. On the landing Hanni looked up from her clipboard and wrote something and didn't hold it up this time, and he said *goodnight, Hanni* as he went past, and she said *goodnight, Jihoon*, as if that were the most ordinary thing in the world, and maybe by then it was." },
+        { n: "He didn't hurry. That was the thing. In her room in the dark with the door shut and nobody pretending not to know, he didn't hurry at all, as if he'd only just found out he was allowed not to: her coat, her sweater, his hands slow and warm at her back, his mouth on her shoulder, on the line of her collarbone, on the inside of her wrist, each one like he was writing it down somewhere he'd keep; and he said her name in the dark the way he'd said it on a roof in front of everyone, plain, nothing on it, and then neither of them was saying anything, and the radiator ticked, and the street light lay across the floor, and the house slept round them, or pretended to, which in that house was the same thing as a blessing." },
+        { n: "She woke at half five to gray light and him awake beside her, on his back, looking at the ceiling, not getting up. Not trying to get his jeans on without moving the bed. Just lying there." },
+        { s: 'jihoon', f: 'neutral', t: "...I'm going to go down the stairs. The front ones. And I'm going to walk into that kitchen and say good morning to her face." },
+        { s: 'solar', f: 'happy', t: "She'll say your collar's wrong." },
+        { s: 'jihoon', f: 'happy', t: "My collar's going to be so wrong. I'm going to wear it wrong on purpose. I'm going to give her the best morning of her life." },
+        { n: "She heard him go down, every stair, the one that creaked. She heard the kitchen door. She heard him, *good morning, ma'am*, and the pause, the long one, the kettle starting to tick, and then her mother's voice, dry as toast and somehow not, *your collar*, and his, *I know*, and then, after a moment, hers again, very quietly, his name without the Park in front of it, which she had never once said to him in thirteen years: *Jihoon. Sit.*" }
+      ], else: [
+        { place: 'Iwatodai Dorm · Front', time: 'Night', bg: 'iwatodaidorm-front-winter', music: 'tender', soft: true },
+        { n: "At ten he said goodnight in the kitchen, and was ticked, and she walked him to the gate. The frost hadn't come down tonight. The air on the hill was soft for the first time since November, nearly spring, and the lamp at the gate had no ring round it." },
+        { s: 'jihoon', f: 'neutral', t: "Oldest friend. Lifetime contract. It's got a mom clause and a crowd clause now. I'm going to need a lawyer." },
+        { s: 'jihoon', f: 'neutral', t: "Goodnight, Sol." },
+        { n: "He walked down the hill. She stood at the gate and watched him go, the way she'd watched him go in every world, under every lamp, waiting for the corner, where he'd turn and check she was still where he'd left her." },
+        { n: "He got to the corner. He didn't look back." },
+        { n: "He walked round it with his hands in his coat pockets and Nana Two's head out of his zip, without turning, without checking, as if, for the first time in his life, he already knew. And a second later, from round the corner, out of sight, his hand came up over the hedge, over his shoulder, and waved, once, without him." }
+      ] },
+      { n: "Something settled in her then, the card she'd carried since April, the boy at the crane game losing on purpose, not on purpose. Hunger. It didn't feel like hunger any more. It felt like a plate set down at the end of a long table, at the end where a boy had sat since he was six, with something on it, and somebody across the table watching him eat it, on purpose, every night, at ten." }
     ] }
   ],
-  // After MAX: plays between rank 10 and rank 11 (ranks 11-15, February, are still to write) and after 15.
+  // After MAX: the first scene plays between rank 10 and rank 11 (the booth series, until rank 15 ends it: noFlags);
+  // the second plays only after rank 15 (flags eqx-jihoon-series-done).
   afterMax: [
-    { place: 'Paulownia Mall · Game Panic', time: 'After School', scene: [
+    { place: 'Paulownia Mall · Game Panic', time: 'After School', noFlags: ['eqx-jihoon-series-done'], scene: [
       { bg: 'gamepanic-inside' },
       { n: "There was a new machine in the clean rectangle. Not a crane. A photo booth, small and old, with a striped curtain, wheeled in from the back where the attendant had been storing it for years. Jihoon had asked him to. He'd helped him wheel it, on a Friday, after closing." },
       { s: 'jihoon', f: 'neutral', t: "He said nobody uses it. I said I'll use it. He said one person's not a market. I said I'm not one person, I'm a lifestyle." },
@@ -1384,6 +1988,26 @@
         ] }
       ] },
       { s: 'jihoon', f: 'neutral', t: "Nine forty. I've got to go. Curfew. Don't laugh. I'm serious. If I'm late she comes to the guesthouse in her slippers and stands in the lobby until I come down, and the Hate Club watches, and Asahi takes notes." }
+    ] },
+    { place: 'Iwatodai Dorm · Kitchen', time: 'Night', music: 'tender', flags: ['eqx-jihoon-series-done'], scene: [
+      { bg: 'iwatodaidorm-kitchen-night' },
+      { n: "Ten o'clock. The kitchen clean, the radiator ticking, the pan on the rack. Her mother in the chair by the window with her tea. Jihoon in the doorway with his sleeve up and Nana Two's head out of his coat, as regular now as the clock over the stove, so regular that Koromaru got up from the mat at five to and went and sat in the doorway to wait for him." },
+      { s: 'jihoon', f: 'neutral', t: "Goodnight, ma'am." },
+      { n: "She ticked him. She held the wrist the second longer. She didn't ask whether his mother knew where he was. She hadn't, Solar realized, since the night of the phone." },
+      { s: 'kim-mom', f: 'neutral', t: "Where were you today." },
+      { choose: [
+        { t: "(Let him answer.)", notes: 3, then: [
+          { s: 'jihoon', f: 'neutral', t: "Here, ma'am. Mostly. The arcade. The shelf. Your kitchen. I'm very boring now. It's awful. Nobody's ever going to write about me again." },
+          { s: 'kim-mom', f: 'neutral', t: "Good." }
+        ] },
+        { t: "He was with me, Mom.", notes: 2, then: [
+          { s: 'kim-mom', f: 'neutral', t: "I know he was. I can always tell. He comes back with his collar wrong." },
+          { n: "Jihoon put a hand up to his collar, and it was wrong, and he left it." }
+        ] }
+      ] },
+      { s: 'kim-mom', f: 'neutral', t: "Hm. Tomorrow, then." },
+      { s: 'jihoon', f: 'neutral', t: "Tomorrow, ma'am." },
+      { n: "He said it like a promise somebody had finally let him make, and went, and at the corner of the hill, under the lamp, Solar saw from the kitchen window that he didn't look back, and that he lifted his hand anyway, over his shoulder, to a house he knew was watching." }
     ] }
   ]
 });
