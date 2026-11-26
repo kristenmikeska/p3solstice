@@ -319,7 +319,7 @@ try:
     ok(eve['eve'] and eve['pick'] == 'akihiko' and eve['slot'] in ('late', 'early'), 'an evening holiday (the summer festival) waits for the evening, then plays and spends it')
 
     # ── birthday ──
-    p.eval(r"""(()=>{const G=FemcGame,s=LW.at('6/24','early');LW.link('akihiko',4);LW.link('shinjiro',3);LW.link('kiriko',1);LW.link('mercy',1);
+    p.eval(r"""(()=>{const G=FemcGame,s=LW.at('6/24','early');LW.link('akihiko',4);LW.link('shinjiro',3);
       s.phone.done=G.D.texts.texts.filter(t=>!t.id.startsWith('t-0624')).map(t=>t.id).concat(G.D.texts.ambient.map(t=>t.id));window.__bag={med:s.inventory.medicine||0};
       document.querySelectorAll('.gs,.g-overlay').forEach(x=>x.remove());FemcGameUI.run()})()""")
     until("FemcGame.S.events.includes('lw-birthday-morning')&&FemcGame.S.slot!=='early'")
@@ -329,9 +329,9 @@ try:
     shots('birthday-party')
     until("FemcGame.S.day===FemcGame.dayOf('6/25')")
     bd = p.eval(r"""(()=>{const s=FemcGame.S;return {ev:['lw-birthday-morning','lw-birthday','lw-birthday-late'].every(e=>s.events.includes(e)),gear:['guard_ring','lucky_charm'].every(g=>s.gear.includes(g)),
-      med:(s.inventory.medicine||0)>=window.__bag.med+3,bead:(s.inventory.revival_bead||0)>=1,texts:['t-0624-sees','t-0624-mitsuru'].every(t=>s.phone.done.includes(t)),flag:!!s.flags['birthday-party']}})()""")
+      med:(s.inventory.medicine||0)>=window.__bag.med+3,texts:['t-0624-sees','t-0624-mitsuru'].every(t=>s.phone.done.includes(t)),flag:!!s.flags['birthday-party']}})()""")
     ok(bd['ev'], 'the birthday plays through the UI: the morning, the surprise party, the late scene')
-    ok(bd['gear'] and bd['med'] and bd['bead'], "the presents land: Mitsuru's ring and Yukari's charm in her gear, Junpei's kit and Mercy's bead in the bag")
+    ok(bd['gear'] and bd['med'], "the presents land: Mitsuru's ring and Yukari's charm in her gear, Junpei's kit in the bag")
     ok(bd['texts'] and bd['flag'], "the birthday's texts arrive that day; the party leaves its flag")
 
     # ── yakushima ──

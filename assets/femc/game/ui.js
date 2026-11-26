@@ -1746,7 +1746,7 @@
     const s = S();
     const spend = tag => { s.spent[`${s.day}-evening`] = tag; G.save(); };
     if (n === 'study') {
-      G.doStudy(); // rainy nights, Mitsuru's Study Hall, Jungwon's Tutor Session, Judy's Editing Bay
+      G.doStudy(); // rainy nights, Mitsuru's Study Hall, Jungwon's Tutor Session
       return SC.play({ scene: [{ n: G.vary('study', G.D.places.dorm.study.lines) }], place: "Iwatodai Dorm · Solar's Room", time: 'Evening', onDone: advance });
     }
     if (n === 'desk') return deskMenu(info);

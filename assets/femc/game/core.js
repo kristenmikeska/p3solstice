@@ -36,7 +36,9 @@ window.FemcGame = (() => {
   // Where save() writes: KEY, or the epilogue sim's sandbox key while one runs (sandbox() near the saves, episim.js).
   let SAVE_KEY = KEY;
   // Links removed from the revamp (2026-10-21; migrateRemoved). Declared up here: load() runs before the rest of the file.
-  const REMOVED_LINKS = ['leon', 'cloud', 'noctis', 'astarion', 'shadowheart'];
+  const REMOVED_LINKS = ['leon', 'cloud', 'noctis', 'astarion', 'shadowheart',
+    // Visitor links removed 2026-11-26 (Kat's ruling): old saves drop their progress quietly; skills they taught stay defined.
+    'kiriko', 'mercy', 'widowmaker', 'sebastian', 'aphrodite', 'judy', 'rohan'];
   const VERSION = 1;
   const base = window.FemcMode?.base || new URL('../../../', document.currentScript.src).href;
   const W = window;
@@ -299,7 +301,8 @@ window.FemcGame = (() => {
     });
     return changed;
   }
-  /* Links removed on 2026-10-21 (Kat's ruling): Leon, Cloud, Noctis, Astarion and Shadowheart. An old save keeps loading: their
+  /* Links removed on 2026-10-21 (Kat's ruling): Leon, Cloud, Noctis, Astarion and Shadowheart; on 2026-11-26 Kiriko, Mercy, Widowmaker,
+     Sebastian, Aphrodite, Judy and Rohan. An old save keeps loading: their
      link progress, meeting, Compendium registration, phone threads and the battle side's ranks for perks (bonds, bondsRev,
      bondsLove) are dropped quietly. Everything they already gave stays where it is: items, gear (Astarion's Black Rose), learned
      MAX skills (build.js keeps their definitions), fragments (Leon's Suture Kit), stats and yen. Runs on every load; idempotent. */
@@ -419,7 +422,7 @@ window.FemcGame = (() => {
     if (!statDef(id) || !pts) return 0;
     const mult = raw ? 1 : (D.stats.conditions[S.condition]?.gain ?? 1);
     let n = Math.max(1, Math.round(pts * mult));
-    // Sebastian's Rain Check (rainy days) and Elizabeth's Sunday Best (Sundays): every gain +1.
+    // Rain Check (rainy days) and Elizabeth's Sunday Best (Sundays): every gain +1.
     if (!raw && pts > 0) { if (wet() && perkOn('rainCheck')) n++; if (dateOf(S.day).getDay() === 0 && perkOn('sundayBest')) n++; }
     const before = statRank(id);
     S.stats[id] = statPts(id) + n;
@@ -516,7 +519,7 @@ window.FemcGame = (() => {
     const off = Math.min(30, perkVal('discount').reduce((s, o) => s + (o.acts.includes(a.id) ? o.pct : 0), 0));
     return Math.round(a.cost * (1 - off / 100));
   }
-  /* Extra stat points an activity earns from bonds (Yukari, Junpei, Ken, Aphrodite, Mark, Yunjin, Saori, Kuromi, Hyein, Minji, Jungwon). */
+  /* Extra stat points an activity earns from bonds (Yukari, Junpei, Ken, Mark, Yunjin, Saori, Kuromi, Hyein, Minji, Jungwon). */
   function actPerkStats(a, w = weather(S.day)) {
     const out = {}, add = o => Object.entries(o || {}).forEach(([k, v]) => { out[k] = (out[k] || 0) + v; });
     perkVal('actStat').forEach(m => add(m[a.id]));
@@ -1076,7 +1079,7 @@ window.FemcGame = (() => {
   /* Alternate card art for an arcana two links share (FEMC-ART-TODO 6A; tools/femc-tarot.py EXTRA -> tarot/<arcana>-2.webp).
      A link listed here shows its alternate; everyone else (and this link, if the file isn't listed) keeps the arcana's card. */
   const TAROT_ALT = { hyein: 'lovers-2', koromaru: 'strength-2', cherry: 'chariot-2', haru: 'empress-2', junkyu: 'fool-2', chenle: 'hermit-2',
-    judy: 'justice-2', rohan: 'magician-2', minji: 'moon-2', mymelody: 'star-2', sunoo: 'sun-2' };
+    minji: 'moon-2', mymelody: 'star-2', sunoo: 'sun-2' };
   function tarot(l) {
     const have = W.FEMC_TAROT || [], alt = l && TAROT_ALT[l.id];
     const k = alt && have.includes(alt) ? alt : String(l?.arcana || '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -1197,7 +1200,7 @@ window.FemcGame = (() => {
     const alt = perkVal('actLine').map(m => m[a.id]).filter(Boolean)[0];
     if (alt) text = alt;
     if (a.fortune) {
-      // Kiriko's Omikuji Pull: the Great Blessing (the first slip) comes up twice as often.
+      // The Omikuji Pull perk: the Great Blessing (the first slip) comes up twice as often.
       const F = D.places.fortunes, pool = perkOn('omikuji') ? [F[0]].concat(F) : F;
       const f = pool[Math.floor(Math.random() * pool.length)];
       text = `She unfolded the slip. “${f.t}”`;
@@ -1280,7 +1283,7 @@ window.FemcGame = (() => {
     S.books.progress[id] = (S.books.progress[id] || 0) + 1;
     let finished = false;
     if (S.books.progress[id] >= Math.max(1, b.nights - (perkOn('speedReader') ? 1 : 0))) { S.books.done.push(id); S.books.reading = null; addStats(b.stats); finished = true; }
-    const extra = dormPerkStats({ id: 'read' }); if (Object.keys(extra).length) addStats(extra); // Judy's Editing Bay
+    const extra = dormPerkStats({ id: 'read' }); if (Object.keys(extra).length) addStats(extra);
     S.spent[`${S.day}-${S.slot}`] = 'read';
     save();
     return { book: b, finished, night: S.books.progress[id] };

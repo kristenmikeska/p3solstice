@@ -1519,7 +1519,7 @@ window.FEMC_BATTLE_DATA = (() => {
         { id: 'jade-key', name: 'Mazu', cost: 3, needs: ['jade7'], keystone: true, form: 'haenim-mazu', at: [8, 0], desc: 'Keystone: Haenim’s strangers form, Mazu. Ice, precision and her Low Tide.', fx: {} }
       ] },
     { id: 'healer', ray: true, angle: 180, name: 'Healer', world: 'Bell', who: 'Runners', color: '#ffd36b', theme: 'Healing · Regen · Revival · Speed', form: 'haenim-sunna',
-      blurb: 'A gold bell from Kiriko. It rings like the end of a race.',
+      blurb: 'A gold suzu from Syracuse, the kind her Kiriko throws. It rings like the end of a race.',
       nodes: [
         { id: 'bell1', name: 'Gold Bell', cost: 1, needs: ['sun1'], at: [1, 0], desc: '+15 max SP. Haenim’s healing is 25% stronger.', fx: { sp: 15, healMult: 1.25 } },
         { id: 'bell2', name: 'Diarama', cost: 1, needs: ['bell1'], at: [2, 0], desc: 'Dia becomes Diarama (same slot): a lot of HP to one ally.', fx: { learn: 'diarama' } },

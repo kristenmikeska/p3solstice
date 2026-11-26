@@ -19,13 +19,13 @@
    The max rank is quiet: Ethan kind of saved her when she was in a bad place. It ends on the dogs.
    Found: missable, in town (secret.via 'runin', data/living-kat.js): from 5/6, eight run-ins in different places where two
    huskies drag a couple past; stop for three of them (flags KAT_STOPS) and the third becomes the link. Walk past six and
-   they stay strangers. Nothing in the game says who made it; the fourth wall stays shut (a Kiriko cosplay joke in rank 6 and Kuromi's name
+   they stay strangers. Nothing in the game says who made it; the fourth wall stays shut (Kuromi's name
    in a run-in are the closest it gets).
    Home: the Strip's riverside end, Tuesday, Friday and Sunday evenings (the dogs' walk); each rank is somewhere new.
    Perks (build.js PERKS): rank 3 Dog People (Sunday walk, weekly stats), rank 6 The Ramen List (Hagakure discount),
    rank 8 Pier Walks (the pier activity), rank 10 Pack Rush (max, the old Roundhouse hook).
    Speakers: kat, ethan, cosmo, wanda (portraits: neutral, happy, sad, serious, surprised, flustered), solar, junpei, clerk,
-   hgMaster, bunkichi; kiriko only ifMet. Flags this link sets: kat-r1-* (rank 1's pick, read in rank 9). */
+   hgMaster, bunkichi; Flags this link sets: kat-r1-* (rank 1's pick, read in rank 9). */
 (window.FEMC_GAME_LINKS ||= []).push({
   id: 'kat', name: 'Kat & Ethan', short: 'Kat & Ethan', arcana: 'Hanged Man', numeral: 'XII', from: 'Port Island (new in town)',
   kind: 'native', romance: null,
@@ -303,10 +303,6 @@
       { s: 'kat', f: 'surprised', t: "Ethan. Ethan. Take your headphones off. She's cracked. She's actually cracked. W. W Kiriko. Chat, is this real?" },
       { s: 'solar', f: 'neutral', t: "Who's chat?" },
       { s: 'kat', f: 'happy', t: "It's a SuperTF thing. It's a streamer. Don't worry about it. W is good. You're getting Ws." },
-      { ifMet: 'kiriko', then: [
-        { s: 'kat', f: 'neutral', t: "There's a girl at the shrine who does a Kiriko cosplay so good it's honestly upsetting. The bells are real. I asked. She looked at me like I was the weird one." },
-        { s: 'solar', f: 'neutral', t: "She's very committed." }
-      ] },
       { choose: [
         { t: "(Play it off.) I'm alright.", notes: 2, then: [
           { s: 'kat', f: 'serious', t: "You're Grandmaster at minimum. Don't be humble at me. Humble's for people who are mid." }

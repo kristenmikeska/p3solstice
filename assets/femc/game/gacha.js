@@ -200,7 +200,7 @@ window.FemcGacha = (() => {
   const SETS = [
     { id: 'sees', name: 'S.E.E.S.', color: '#4b9bff', ids: ['solar', 'akihiko', 'yukari', 'junpei', 'mitsuru', 'fuuka', 'aigis', 'ken', 'koromaru', 'shinjiro'] },
     { id: 'old', name: 'Old Friends', color: '#ff4f9e', ids: ['haechan', 'jungwon', 'jihoon', 'minji', 'hanni', 'hyein', 'yunjin', 'mark', 'jaehyun', 'cherry', 'sunoo', 'junkyu'] },
-    { id: 'new', name: 'New Friends', color: '#7dffc0', ids: ['ann', 'kasumi', 'haru', 'kuromi', 'mymelody', 'rio', 'saori', 'kiriko'] }
+    { id: 'new', name: 'New Friends', color: '#7dffc0', ids: ['ann', 'kasumi', 'haru', 'kuromi', 'mymelody', 'rio', 'saori'] }
   ];
   /* Kat's phone cases (batch 48, tools/femc-greens.py -> game/art/cases/<id>.webp); the drawn case if the file fails. */
   const caseArt = id => `<span class="g-case-art" data-case="${id}"><img src="${G.base}assets/femc/game/art/cases/${id}.webp" alt="" onerror="this.remove()"><i></i></span>`;

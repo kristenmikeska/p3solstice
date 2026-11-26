@@ -7,7 +7,7 @@ passive sources (exams, Tartarus nights, full moons); a rank-up firing the sun l
 (radar, cards, suns); the one-time migration of an old three-stat save (mid-December with jobs and Koromaru history: the
 autosave, a slot, a backup code), never losing a rank; every `needs` gate in the game (links, choices, jobs, activities)
 still passable, and passed by a migrated save that passed it before; the bond perks that waited on the five stats (Learning
-Mode, Walkies, Kitchen Duty and its leftovers in a real Tartarus night, Editing Bay, Fishing Trip, Sewing Machine, Garden
+Mode, Walkies, Kitchen Duty and its leftovers in a real Tartarus night, Fishing Trip, Sewing Machine, Garden
 Patch, Morning Stretch, Pilates Partner, Seven Croissants, Staff Shift); keyboard, pad, mouse and touch on the new menus; a
 normal-playthrough simulation (some stats max by January, not all); screenshots at 1000x486, 375x812 and 1440x900; no
 browser errors.
@@ -430,11 +430,11 @@ try:
 
     # ── 7. The perks that waited on the five stats now work ──
     p.goto('femc-game.html'); p.eval(SETUP)
-    ids = ['aigis-2', 'koromaru-2', 'shinjiro-2', 'judy-6', 'hyein-7', 'haru-2', 'kasumi-2', 'jihoon-4', 'sunoo-2', 'sunoo-8']
+    ids = ['aigis-2', 'koromaru-2', 'shinjiro-2', 'hyein-7', 'haru-2', 'kasumi-2', 'jihoon-4', 'sunoo-2', 'sunoo-8']
     st = p.eval("(()=>{const B=FemcBuild;return %s.map(id=>{const x=B.perkById(id);return [id,!!x&&!x.stub,B.perkState(x,{bonds:{[x.link]:10}})]})})()" % json.dumps(ids))
     ok(all(s[1] and s[2] != 'stub' for s in st), f'none of them is "coming later" any more: {st}')
     ok(p.eval("FemcBuild.PERKS.filter(p=>p.stub).map(p=>p.id).sort().join()") == 'jaehyun-4', 'the stub left is party switching (clubs came in the living world, part 2; Velvet Room draws in batch D)')
-    ranks = {'aigis': 2, 'koromaru': 2, 'shinjiro': 2, 'judy': 6, 'hyein': 7, 'haru': 2, 'kasumi': 2, 'jihoon': 4, 'sunoo': 8}
+    ranks = {'aigis': 2, 'koromaru': 2, 'shinjiro': 2, 'hyein': 7, 'haru': 2, 'kasumi': 2, 'jihoon': 4, 'sunoo': 8}
     p.eval("T.fresh('%s','after',{ranks:%s});true" % (school_wed, json.dumps(ranks)))
     # Learning Mode: a hangout (not a rank scene) is +1 Kindness.
     lm = p.eval("(()=>{const G=FemcGame,l=G.LINKS.yukari;G.progress('yukari').rank=3;const a=G.S.stats.kindness;G.finishLink(l,'hangout',3,1);const h=G.S.stats.kindness-a;const b=G.S.stats.kindness;G.progress('yukari').rank=3;G.finishLink(l,'rank',3,3);const out=[h,G.S.stats.kindness-b];G.progress('yukari').rank=0;G.save();return out})()")
@@ -443,12 +443,12 @@ try:
     wk = p.eval("""(()=>{const G=FemcGame,out={};for(const [dow,name] of [[4,'walkies'],[2,'stretch'],[6,'pilates']]){const md=T.day('9/7',dow);G.S.day=G.dayOf(md)-1;G.S.slot='late';G.S.perks.week={};const a={...G.S.stats};G.sleep();
       out[name]=Object.fromEntries(Object.keys(a).map(k=>[k,G.S.stats[k]-a[k]]).filter(([,v])=>v))}return out})()""")
     ok(wk == {'walkies': {'kindness': 2}, 'stretch': {'proficiency': 2}, 'pilates': {'proficiency': 2, 'courage': 1}}, f'Walkies, Morning Stretch, Pilates Partner: {wk}')
-    # Editing Bay: Study at the dorm is +1 Proficiency too.
+    # Study at the dorm (Judy's Editing Bay went with her link on 2026-11-26).
     dl = night('study', autumn, None, 'click')
-    ok(dl == {'knowledge': 2, 'proficiency': 1}, f'Editing Bay at the dorm: {dl}')
-    # Garden Patch: both gardens give +1 Kindness and +1 Proficiency more (with Editing Bay on the dorm roof).
+    ok(dl == {'knowledge': 2}, f'Study at the dorm: {dl}')
+    # Garden Patch: both gardens give +1 Kindness and +1 Proficiency more on the dorm roof.
     dl = night('dorm:roofgarden', autumn, None)
-    ok(dl == {'kindness': 3, 'proficiency': 2}, f'Garden Patch on the dorm roof (+ Editing Bay): {dl}')
+    ok(dl == {'kindness': 3, 'proficiency': 1}, f'Garden Patch on the dorm roof: {dl}')
     dl, _ = go_act('gekkoukan', 'schoolgarden', school_wed, 'after')
     ok(dl == {'kindness': 2, 'proficiency': 2}, f"Garden Patch in Haru's rooftop garden: {dl}")
     # (Fishing Trip, the pier as fishing, went with Noctis's link on 2026-10-21; femc_march.py checks the removed links.)
@@ -458,7 +458,7 @@ try:
     ok(dl == {'charm': 2, 'kindness': 1} and p.eval("FemcGame.S.yen") == p.eval("Math.max(%d,90000)" % y), f'Seven Croissants: {dl}, free')
     # Sewing Machine: a gold desk project with Hyein.
     dl = night('desk', autumn, None, 'click', 'sew-hyein')
-    ok(dl == {'proficiency': 4, 'charm': 1}, f'Sewing Machine (+ Editing Bay): {dl}')
+    ok(dl == {'proficiency': 3, 'charm': 1}, f'Sewing Machine: {dl}')
     # Staff Shift: Yeobo's shifts +1 Kindness.
     sh = p.eval("""(()=>{const G=FemcGame,j=G.D.jobs.find(j=>j.id==='yeobos');G.jobState('yeobos').hired=true;const a={...G.S.stats};G.finishShift(j,{scene:[]});return Object.fromEntries(Object.keys(a).map(k=>[k,G.S.stats[k]-a[k]]).filter(([,v])=>v))})()""")
     ok(sh == {'charm': 1, 'kindness': 2}, f"Staff Shift at Yeobo's: {sh}")
@@ -467,7 +467,7 @@ try:
     ok(p.eval("document.querySelector('[data-n=\"dorm:cook-shinjiro\"]').classList.contains('perk')"), 'Cook with Shinjiro is on the evening menu (gold)')
     shot('evening-perks-desktop')
     dl = night('dorm:cook-shinjiro', autumn, None)
-    ok(dl == {'proficiency': 4} and p.eval("FemcGame.S.leftovers===1"), f'Kitchen Duty (+ Editing Bay): {dl}, leftovers packed')
+    ok(dl == {'proficiency': 3} and p.eval("FemcGame.S.leftovers===1"), f'Kitchen Duty: {dl}, leftovers packed')
     kits = p.eval("(()=>{const h=FemcGame.makeHandoff('tartarus',{party:['solar','yukari']});FemcGame.save();return {kits:h.request.kits,left:FemcGame.S.leftovers}})()")
     ok(kits == {'kits': {'night_leftovers': 1}, 'left': 0}, f'the Tartarus request carries the leftovers once: {kits}')
     p.battle()
@@ -481,7 +481,7 @@ try:
     p.eval("T.fresh('%s','after',{ranks:%s});FemcMenu.open('bonds');true" % (school_wed, json.dumps(ranks)))
     time.sleep(0.4)
     txt = p.eval("document.querySelector('.g-fm-body')?.textContent||''")
-    ok(all(n in txt for n in ['Learning Mode', 'Walkies', 'Kitchen Duty', 'Editing Bay', 'Sewing Machine', 'Garden Patch', 'Morning Stretch', 'Pilates Partner']), 'the Bonds tab lists the new perks')
+    ok(all(n in txt for n in ['Learning Mode', 'Walkies', 'Kitchen Duty', 'Sewing Machine', 'Garden Patch', 'Morning Stretch', 'Pilates Partner']), 'the Bonds tab lists the new perks')
     shot('bonds-desktop')
     p.eval("FemcMenu.close();true")
 

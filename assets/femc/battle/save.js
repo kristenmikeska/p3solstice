@@ -27,7 +27,7 @@ window.FemcBattleSave = (() => {
   //          cards { list: [card], eq: { mid: { slot: uid } }, uid } (Revelation cards), wref { gearId: 0-15 } (weapon refines; +6 up forged),
   //          pboost { mid: { stat: n } } (Persona boosts), skillCards { skillId: n }, taught { mid: [skillIds] },
   //          bonds { linkId: rank } and bondsRev [linkIds] (the life sim's link ranks, for perks), bondGifts [perk ids],
-  //          floorsMapped [floor ids] (Rohan's Sketch the Floor), shuffles (Shuffle Times played).
+  //          floorsMapped [floor ids] (Sketch the Floor), shuffles (Shuffle Times played).
 // Bond skills (bonds.js, 2026-10-20; defaults, so older saves load as they were): bondsLove [link ids on their romance route],
 //          bondDate (the life sim's "m/d" at the last sync: a bond's last day).
 // echo (echoes.js, 2026-10-27; defaults, so older saves load as they were): Solar's Echoes, their Compendium, milestones paid and

@@ -27,7 +27,7 @@
    calls to Solar before he crossed, the tenth went through; twelve to Haechan) are his; no home news past the page.
    The frozen night: his phone from home stopped at the minute he crossed and its battery never moves; he'd been looking
    for three hours and eleven minutes. Time back home stays unclear.
-   Speakers used: chenle, solar, jaemin, minji, jaehyun, fuuka, akihiko, junpei, mitsuru, haechan, kiriko (ifMet), mark
+   Speakers used: chenle, solar, jaemin, minji, jaehyun, fuuka, akihiko, junpei, mitsuru, haechan, mark
    (ifEvent 'a4-mark'), danielle (ifEvent 'a4-light-on'). Chenle's faces: neutral, happy, sad, serious, surprised,
    flustered (silhouette until art). Mark never uses 'happy' (no such portrait); Mitsuru only neutral / sad / surprised.
    Flags this link sets (all chenle-*) and where they're read:
@@ -39,7 +39,7 @@
      chenle-outside  rank 9, she points out he hates being outside               → afterMax 'cold air'
    Story flags read: route-R / route-true (going home, December still ahead) in rank 6, rank 10 and afterMax 'home'; every
    other route (and none) is the else. Story events read: a4-mark (Mark, hangout 3 and rank 7), a4-light-on (Danielle,
-   hangout 6 and rank 7). ifMet kiriko (hangout 2). Rank branches never hold choices, so a rank's ♪ total is the same on
+   hangout 6 and rank 7). (Kiriko's ifMet branches removed Nov 26 2026.) Rank branches never hold choices, so a rank's ♪ total is the same on
    every path. No ifHeading here (the link test can't vary it).
    Living world (texts after ranks, holidays 12/23 and 1/3, routines, run-ins): data/living-chenle.js.
    He never closes (searchers say goodbye in the story on 3/6), so afterMax plays in person to the end. */
@@ -90,35 +90,16 @@
       ] }
     ],
     [
-      { ifMet: 'kiriko', then: [
-        { n: "Kiriko had come down from the shrine for melon pan and followed the noise into Game Panic the way she followed most noises, and stopped behind Chenle's chair to watch, and said something about his left hand being lazy, cheerfully, in the tone of a girl who'd been told she was a healer and decided that meant everything." },
-        { n: "Chenle turned round in the seat. Solar watched him see her. The ponytail, the fox charm, the way she stood on the balls of her feet like she might be about to go somewhere very fast. He didn't say anything. He went completely, totally still, the way he went still in a game the half-second before he committed, and his ears went pink from the top down." },
-        { s: 'chenle', f: 'surprised', t: "...How long's the cooldown on the teleport. In real life." },
-        { s: 'kiriko', f: 'surprised', t: "The *what*?" },
-        { s: 'chenle', f: 'serious', t: "And do you see through walls, or is that just in— never mind. Do you prefer high ground. Does the fox have a hitbox. Is it you, or is it separate." },
-        { choose: [
-          { t: "(Let him ask. All of it.)", notes: 3, then: [
-            { n: "He asked all of it, very quietly, very fast, without raising his voice once, leaning further forward on every question until his elbows were on his knees, and Kiriko answered every one of them with her whole face, delighted, and made up at least half the answers, and he wrote them all down anyway on the back of a receipt, because a source was a source." },
-            { s: 'kiriko', f: 'happy', t: "I like him. He asks better questions than the dog. Can I keep him?" }
-          ] },
-          { t: "Chenle. Breathe.", notes: 2, then: [
-            { s: 'chenle', f: 'flustered', t: "I am breathing. I'm breathing at the normal rate. My heart's a hundred and ten, that's different, that's allowed." },
-            { s: 'kiriko', f: 'happy', t: "Oh, he's *nervous.* That's so sweet. Here. Melon pan. It's good for nerves. That's not true. Eat it anyway." }
-          ] }
+      { n: "There was a girl of about thirteen at the crane machine by the stairs who had won four plushies in a row, which Chenle had stopped playing to watch, which he would deny, and Solar found him at the end of the row with his arms crossed and his head on one side, studying her the way other people studied a painting." },
+      { s: 'chenle', f: 'serious', t: "She waits for the claw to stop swinging. Everyone else drops it while it's still swinging. Then she goes a centimeter past where you'd think. Every time. A centimeter." },
+      { choose: [
+        { t: "Go ask her how she does it.", notes: 2, then: [
+          { s: 'chenle', f: 'flustered', t: "I'm not going to *ask* her. You don't ask. You watch till you know." },
+          { n: "He watched till he knew. It took eleven minutes. Then he put three hundred yen in the machine, waited for the claw to stop swinging, went a centimeter past, and won a stuffed shark with an expression on its face like it had seen things, and handed it to Solar without looking at her, as if the shark were a receipt." }
         ] },
-        { n: "Walking out, much later, he said to the floor of the mall that she was a support, and Solar said yes, and he said, *she plays the angles you play,* and didn't say anything else all the way to the station, and she could feel him thinking about it like heat off a road." }
-      ], else: [
-        { n: "There was a girl of about thirteen at the crane machine by the stairs who had won four plushies in a row, which Chenle had stopped playing to watch, which he would deny, and Solar found him at the end of the row with his arms crossed and his head on one side, studying her the way other people studied a painting." },
-        { s: 'chenle', f: 'serious', t: "She waits for the claw to stop swinging. Everyone else drops it while it's still swinging. Then she goes a centimeter past where you'd think. Every time. A centimeter." },
-        { choose: [
-          { t: "Go ask her how she does it.", notes: 2, then: [
-            { s: 'chenle', f: 'flustered', t: "I'm not going to *ask* her. You don't ask. You watch till you know." },
-            { n: "He watched till he knew. It took eleven minutes. Then he put three hundred yen in the machine, waited for the claw to stop swinging, went a centimeter past, and won a stuffed shark with an expression on its face like it had seen things, and handed it to Solar without looking at her, as if the shark were a receipt." }
-          ] },
-          { t: "(Put a coin in and try it her way.)", notes: 3, then: [
-            { n: "She waited for the swing to stop. She went a centimeter past. The claw closed on a stuffed shark with a stunned expression and carried it, wobbling, all the way to the chute, and dropped it in, and the girl by the stairs looked over and nodded at her once, like a colleague." },
-            { s: 'chenle', f: 'happy', t: "One for one. That's a perfect rate. Don't play again. You'll ruin it." }
-          ] }
+        { t: "(Put a coin in and try it her way.)", notes: 3, then: [
+          { n: "She waited for the swing to stop. She went a centimeter past. The claw closed on a stuffed shark with a stunned expression and carried it, wobbling, all the way to the chute, and dropped it in, and the girl by the stairs looked over and nodded at her once, like a colleague." },
+          { s: 'chenle', f: 'happy', t: "One for one. That's a perfect rate. Don't play again. You'll ruin it." }
         ] }
       ] }
     ],

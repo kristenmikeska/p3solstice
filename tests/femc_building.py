@@ -5,8 +5,7 @@ Run: python3 tests/femc_building.py [--only rules,menu,daily,fight,boss,knives,s
 Covers: Shuffle Time (real draws through the UI: Cups, a Major Arcana Revelation card, a penalty, Rush's auto-pick, and every
 card type and penalty applied), Revelation cards (drops, equip through the menu, set bonuses applied in battle, level, refine,
 lock, dismantle, skill cards taught), link perks (unlocking at the right ranks, the rank-up toast, a battle Assist, a
-Tartarus perk at an access point, the night kit, a daily perk, Kiriko's MAX Protective Suzu at half SP without the Bell
-branch, searchers' Assists before they join, a reversed link pausing them), Solar's naginatas (stats, refines and bonuses in
+Tartarus perk at an access point, the night kit, a daily perk, searchers' Assists before they join, a reversed link pausing them), Solar's naginatas (stats, refines and bonuses in
 a fight, gifts from bonds, a boss drop), Haechan's six knives (his alone: every equip list, shop and Shuffle draw; art,
 bonuses and refines in a real fight; his starter; the rank-7 gift; the Chariot's drop; shops and chests), Jungwon's rapiers,
 Jihoon's gloves and Minji's bows the same way (plus the one-time boss backfill, Treasure's battle yen, and Minji's finish card
@@ -122,15 +121,15 @@ try:
 
     # ── Rules (in the page): perk states by rank, every Shuffle Time card, cards, refines ──
     if want('rules'):
-        setup(p, ranks={'kiriko': 3, 'minji': 3, 'mercy': 8})
+        setup(p, ranks={'koromaru': 3, 'minji': 3})
         r = p.eval(r"""(()=>{
           const B=FemcBuild,D=FEMC_BATTLE_DATA,s=FemcGame.S.battleSave,out={};
           const st=(id,ctx)=>B.perkState(B.perkById(id),ctx);
-          out.fox3=st('kiriko-4',{bonds:{kiriko:3}}); out.fox4=st('kiriko-4',{bonds:{kiriko:4}}); out.paused=st('kiriko-4',{bonds:{kiriko:4},rev:['kiriko']});
+          out.fox3=st('koromaru-4',{bonds:{koromaru:3}}); out.fox4=st('koromaru-4',{bonds:{koromaru:4}}); out.paused=st('koromaru-4',{bonds:{koromaru:4},rev:['koromaru']});
           out.cross=st('minji-3',{bonds:{minji:3},joined:[]}); out.crossJoined=st('minji-3',{bonds:{minji:3},joined:['minji']}); out.ken=st('ken-4',{bonds:{ken:4},joined:[]});
           out.stub=st('jaehyun-4',{bonds:{jaehyun:10}});
-          const bp=B.battlePerks({bonds:{minji:5,kiriko:10,mark:4},bondsRev:[]},['minji']);
-          out.bp={duo:bp.duo&&bp.duo.by, cross:bp.crosshair&&bp.crosshair.by, suzu:bp.suzuHalf&&bp.suzuHalf.v, count:bp.countIn&&bp.countIn.assist};
+          const bp=B.battlePerks({bonds:{minji:5,mark:4},bondsRev:[]},['minji']);
+          out.bp={duo:bp.duo&&bp.duo.by, cross:bp.crosshair&&bp.crosshair.by, count:bp.countIn&&bp.countIn.assist};
           out.perks=B.PERKS.length; out.stubs=B.PERKS.filter(p=>p.stub).map(p=>p.id);
           // Every Shuffle Time card, applied to a scratch save.
           const t=FemcBattleSave.normalize(FemcBattleSave.fresh()); t.yen=10000; const R=FemcBattleEngine.rng(11); out.cards={};
@@ -149,11 +148,11 @@ try:
           const bx=B.unitBonus(t,'solar','nag_ice');
           out.wref={a0,a2:B.weaponAtk(t,'nag_ice'),lvl:B.wrefOf(t,'nag_ice'),ice:bx.el.ice,freeze:bx.freeze};
           return out;})()""")
-        ok(r['fox3'] == 'rank' and r['fox4'] == 'own' and r['paused'] == 'paused', ('Fox Spirit at rank 4, paused when reversed', r))
+        ok(r['fox3'] == 'rank' and r['fox4'] == 'own' and r['paused'] == 'paused', ('Good Nose at rank 4, paused when reversed', r))
         ok(r['cross'] == 'assist' and r['crossJoined'] == 'party' and r['ken'] == 'rank', ('searchers assist before joining; S.E.E.S. battle perks need them', r))
         # Since the living world, part 2 (clubs), only party switching and Velvet Room draws are left.
         ok(r['stub'] == 'stub' and sorted(r['stubs']) == ['jaehyun-4'], r['stubs'])
-        ok(r['bp']['duo'] == 'minji' and r['bp']['suzu'] == 0.5 and r['bp']['count'], r['bp'])
+        ok(r['bp']['duo'] == 'minji' and r['bp']['count'], r['bp'])
         kinds = r['cards']
         ok(len(kinds) == 4 + 13 + 4, len(kinds))
         ok(all(v['lines'] for v in kinds.values()), [k for k, v in kinds.items() if not v['lines']])
@@ -170,7 +169,7 @@ try:
 
     # ── The menu: Cards (equip a set, level, refine, lock, dismantle, teach), Equipment (art, refine), Bonds, Links, toasts ──
     if want('menu'):
-        setup(p, ranks={'kiriko': 6, 'kuromi': 7, 'aphrodite': 2, 'akihiko': 3}, mats={'tarot_dust': 400, 'velvet_thread': 12, 'arcana_fragment': 2})
+        setup(p, ranks={'koromaru': 4, 'kuromi': 7, 'akihiko': 3}, mats={'tarot_dust': 400, 'velvet_thread': 12, 'arcana_fragment': 2})
         p.eval(r"""(()=>{const b=FemcGame.S.battleSave,B=FemcBuild,R=FemcBattleEngine.rng(4);
           B.SLOTS.slice(0,4).forEach(sl=>B.addCard(b,B.rollCard(R,{set:'pin',slot:sl.id,r:4})));
           for(let i=0;i<6;i++) B.addCard(b,B.rollCard(R,{tier:3}));
@@ -205,62 +204,55 @@ try:
         # A skill card taught to Akihiko (a ninth skill: the Skills tab opens on "forget which?").
         click(p, '[data-teach="mediarama"]'); click(p, '[data-teach="mediarama"][data-to="akihiko"]')
         ok('mediarama' in p.eval("FemcBattleEngine.skillsFor('akihiko',FemcGame.S.battleSave)") and not p.eval(B + ".skillCards.mediarama"), 'skill card taught')
-        # Equipment: the naginatas from Kiriko (rank 6) and Kuromi (rank 7) arrived as gifts; art shows; refine.
+        # Equipment: Kuromi's naginata (rank 7) arrived as a gift; art shows; refine. (Kiriko's Autumn Fox went with her link on 2026-11-26.)
         # (Astarion's Black Rose was a gift too until his link was removed on 2026-10-21; it's the Hermit's first-clear drop now.)
         menu(p, 'equip')
-        ok(p.eval(B + ".gear.owned.nag_fox===1 && " + B + ".gear.owned.nag_kitty===1"), 'bond gifts')
+        ok(p.eval(B + ".gear.owned.nag_kitty===1 && !" + B + ".gear.owned.nag_fox"), 'bond gifts')
         click(p, '[data-slot="weapon"]')
-        ok(p.eval("!!document.querySelector('[data-pick=nag_fox] img.g-eq-art')"), 'naginata art in the list')
-        click(p, '[data-pick="nag_fox"]')
-        ok(p.eval("document.querySelector('[data-slot=weapon] img.g-eq-art').getAttribute('src').includes('weapons/autumn-fox.webp')"), 'equipped art')
-        click(p, '[data-refine="nag_fox"]')
-        ok(p.eval(B + ".wref.nag_fox") == 1 and p.eval("FemcBattleEngine.buildUnit('solar',FemcGame.S.battleSave).atk") == round(84 * 1.06), 'weapon refine')
+        ok(p.eval("!!document.querySelector('[data-pick=nag_kitty] img.g-eq-art')"), 'naginata art in the list')
+        click(p, '[data-pick="nag_kitty"]')
+        ok(p.eval("document.querySelector('[data-slot=weapon] img.g-eq-art').getAttribute('src').includes('weapons/pink-kitty.webp')"), 'equipped art')
+        click(p, '[data-refine="nag_kitty"]')
+        ok(p.eval(B + ".wref.nag_kitty") == 1 and p.eval("FemcBattleEngine.buildUnit('solar',FemcGame.S.battleSave).atk") == round(80 * 1.06), 'weapon refine')
         # Bonds tab and a link's perks.
         menu(p, 'bonds')
-        ok(p.eval("document.querySelectorAll('.g-bond').length") >= 4 and p.eval("document.querySelector('.g-bonds').textContent.includes('Swift Step')"), 'bonds listed')
+        ok(p.eval("document.querySelectorAll('.g-bond').length") >= 4 and p.eval("document.querySelector('.g-bonds').textContent.includes('Good Nose')"), 'bonds listed')
         click(p, '[data-btype="earned"]')
-        ok(not p.eval("document.querySelector('.g-bonds').textContent.includes('Protective Suzu')"), 'filter: earned only')
+        ok(not p.eval("document.querySelector('.g-bonds').textContent.includes('Good Dog')"), 'filter: earned only')
         menu(p, 'links')
-        click(p, '[data-link="kiriko"]')
-        ok(p.eval("document.querySelector('.g-link-perks').textContent.includes('Fox Spirit')"), 'link perks shown')
-        # A rank-up toast: Kiriko 6 → 7 earns nothing; Fuuka 1 → 2 earns Experimental Bento.
+        click(p, '[data-link="koromaru"]')
+        ok(p.eval("document.querySelector('.g-link-perks').textContent.includes('Good Nose')"), 'link perks shown')
+        # A rank-up toast: Fuuka 1 → 2 earns Experimental Bento.
         p.eval("FemcMenu.close()")
         p.eval("(()=>{const G=FemcGame;G.S.met.push('fuuka');G.progress('fuuka').rank=1;G.finishLink(G.LINKS.fuuka,'rank',1,99);})()")
         p.wait("[...document.querySelectorAll('.g-toast.k-perk')].some(t=>t.textContent.includes('Experimental Bento'))", 10)
-        results['menu'] = {'set': 'Star Pin 4 in battle units', 'level/refine/lock/dismantle': 'ok', 'gifts': ['nag_fox', 'nag_kitty'], 'toast': 'Experimental Bento'}
+        results['menu'] = {'set': 'Star Pin 4 in battle units', 'level/refine/lock/dismantle': 'ok', 'gifts': ['nag_kitty'], 'toast': 'Experimental Bento'}
         errs = p.console(); ok(not errs, errs)
         print('Menu: cards equip/set/level/refine/lock/dismantle, skill card, gifts, art, refine, bonds, toast OK', flush=True)
 
     # ── Daily perks in the life sim ──
     if want('daily'):
-        setup(p, ranks={'aphrodite': 2, 'mercy': 2, 'junpei': 2}, slot='after', day='8/4', evening=False)
+        setup(p, ranks={'junpei': 2}, slot='after', day='8/4', evening=False)
         d = p.eval(r"""(()=>{const G=FemcGame,A=id=>G.D.places.activities.find(a=>a.id===id),S=G.S;S.condition='good';
           S.day=Array.from({length:30},(_,i)=>S.day+i).find(x=>G.weather(x)==='clear'&&G.dateOf(x).getDay()!==0);
           const out={};
-          out.bathInfo=G.activityInfo(A('bathhouse')).benefit; S.slot='evening'; S.spent={}; const c0=S.stats.charm; G.doActivity(A('bathhouse')); out.bath=S.stats.charm-c0;
-          S.spent={}; S.slot='after'; const y0=S.yen; G.doActivity(A('clinic')); out.clinic=y0-S.yen;
+          S.slot='after';
           S.spent={}; const y1=S.yen, a0=S.stats.knowledge; G.doActivity(A('hagakure')); out.hagakure={paid:y1-S.yen, acad:S.stats.knowledge-a0};
-          S.links.mercy.rank=1; out.clinicNo=G.actCost(A('clinic'));
           return out;})()""")
-        ok(d['bath'] == 4 and 'Charm +4' in d['bathInfo'], ('Glow Up: the bathhouse (Charm +2 since the five stats) +2 Charm', d))
-        ok(d['clinic'] == 0 and d['clinicNo'] == 1000, ('House Call: the clinic is free at rank 2', d))
         ok(d['hagakure']['paid'] == 560 and d['hagakure']['acad'] == 3, ('Bro Discount: 30% off, +1 Knowledge', d))
         results['daily'] = d
         errs = p.console(); ok(not errs, errs)
-        print('Daily perks: Glow Up, House Call, Bro Discount OK', flush=True)
+        print('Daily perks: Bro Discount OK', flush=True)
 
-    # ── A real Tartarus night: night kit, assists, Kiriko's MAX, naginata and set bonuses in battle, Shuffle Time, Tea Time ──
+    # ── A real Tartarus night: night kit, assists, naginata and set bonuses in battle, Shuffle Time, Tea Time ──
     if want('fight'):
-        setup(p, ranks={'kiriko': 10, 'fuuka': 8, 'mark': 4, 'hanni': 4, 'ken': 6}, lvl=40)
+        setup(p, ranks={'fuuka': 8, 'mark': 4, 'hanni': 4, 'ken': 6}, lvl=40)
         p.eval("FemcGame.setSetting('difficulty','story')")  # no Reaper while the test walks the floor
         p.eval(r"""(()=>{const b=FemcGame.S.battleSave,B=FemcBuild,R=FemcBattleEngine.rng(9);
           b.gear.owned.nag_ice=1; b.gear.eq.solar={weapon:'nag_ice',armor:'armor0',acc:null}; b.wref={nag_ice:2};
           B.SLOTS.forEach(sl=>{const c=B.rollCard(R,{set:'bell',slot:sl.id,r:5});B.addCard(b,c);B.equipCard(b,'solar',c.u);});
           FemcGame.saveQuiet();})()""")
         night(p)
-        # The frame took the link ranks in (hoBegin): Kiriko's MAX puts Protective Suzu in Solar's kit without the Bell branch.
-        kit = p.eval("FemcBattleEngine.kitFor('solar',FemcBattle.save).slots")
-        ok('protective_suzu' in kit and 'bell6' not in p.eval('FemcBattle.save.nodes'), ('Kiriko MAX: Protective Suzu without the Bell branch', kit))
         ok(p.eval("FemcBattle.save.items.night_bento===1 && FemcBattle.save.items.kit_bead===1"), 'night kit: Fuuka’s bento and Ken’s bead')
         p.eval("window.__btGroup=['pesce','pesce'];window.__want='shadow';window.__noUp=true;document.querySelector('[data-go=run],[data-go=cont]').click()")
         drive(p, "FemcBattle.screen()==='battle' && !!FemcBattle.B && FemcBattle.ctl?.kind==='menu'", 90)
@@ -268,20 +260,7 @@ try:
         ok(u['atk'] == round(55 * 1.12) and u['bxIce'] >= 26 and abs(u['ice'] - (1 + u['bxIce'] / 100)) < 1e-6, ('Ice Crystal +2 in battle: ATK and Ice', u))
         ok(u['spRegen'] >= 4 and u['heal'] >= 1.2, ('Fox Bell 4-piece in battle', u))
         ok(all(a >= 1 for a in u['agi']) and u['marks'].get('perk-countIn'), ('Mark’s Count-In (an Assist) at the start', u))
-        # Kiriko's Protective Suzu at half SP, through the menus.
         p.eval("FemcBattle.B.foes().forEach(f=>{f.maxHp=f.hp=99999})")
-        sp = None
-        for i in range(400):
-            r = p.eval(r"""(()=>{const F=FemcBattle,B=F.B,c=F.ctl;if(c?.kind!=='menu')return null;const u=B.S.cur,v=c.items.map(i=>i.v);
-              if(u.mid!=='solar'){c.pickValue(v.includes('guard')?'guard':v[0]);return null}
-              if(v.includes('skill')&&v.includes('guard')){window.__sp0=u.sp;c.pickValue('skill');return null}
-              if(v.includes('protective_suzu')){c.pickValue('protective_suzu');return null}
-              if(v.includes('all')){c.pickValue('all');return 'cast'}return null})()""")
-            if r == 'cast': break
-            time.sleep(0.03)
-        p.wait("FemcBattle.blog.some(x=>/Protective Suzu/.test(x.t))||FemcBattle.marks['use-protective_suzu']", 30)
-        spent = p.eval("window.__sp0 - FemcBattle.B.party()[0].sp")
-        ok(spent in (18, 18 - 4), ('Protective Suzu at half SP (36 → 18; the Bell set may give 4 back first)', spent))
         # Steady Signal (Fuuka, an Assist) on round 3.
         p.eval("FemcBattle.B.party().forEach(u=>{u.hp=Math.round(u.maxHp*0.5)})")
         p.wait("(()=>{for(let i=0;i<1;i++){const F=FemcBattle,c=F.ctl;if(c?.kind==='menu'){const v=c.items.map(i=>i.v);c.pickValue(v.includes('guard')?'guard':v[0]);}}return FemcBattle.marks['perk-steadySignal']>0})()", 60)
@@ -333,7 +312,7 @@ try:
         ok(not p.eval("FemcGame.S.inventory.night_bento") and not p.eval("FemcGame.S.inventory.kit_bead"), 'night kits never come home')
         results['fight'] = {'night kit': True, 'Ice Crystal +2': u['atk'], 'Fox Bell 4pc': 'spRegen/heal', 'Count-In': True, 'Suzu SP': spent, 'Steady Signal': True, 'Shuffle': ['cups', 'tower', 'fool via Rush'], 'Tea Time': True}
         errs = p.console(); ok(not errs, errs)
-        print('Real night: kit, assists, Kiriko MAX, naginata + set in battle, Shuffle Time (cups, penalty, Rush), Tea Time OK', json.dumps(results['fight']), flush=True)
+        print('Real night: kit, assists, naginata + set in battle, Shuffle Time (cups, penalty, Rush), Tea Time OK', json.dumps(results['fight']), flush=True)
 
     # ── A boss's first clear drops a naginata; Shuffle Time is guaranteed ──
     if want('boss'):
@@ -668,7 +647,7 @@ try:
     # ── Revelation card art (batch 23): every set's art, the faces in the Cards menu, Shuffle Time's reveal and the results ──
     if want('cardart'):
         sizes = [(1000, 486, '1000x486'), (375, 812, '375x812'), (1440, 900, '1440x900')]
-        setup(p, ranks={'kiriko': 3}, mats={'tarot_dust': 300, 'velvet_thread': 8})
+        setup(p, ranks={'koromaru': 3}, mats={'tarot_dust': 300, 'velvet_thread': 8})
         a = p.eval(r"""(async()=>{const B=FemcBuild;return Promise.all(Object.entries(B.SETS).filter(([,s])=>s.img).map(([id,s])=>new Promise(res=>{const i=new Image();i.onload=()=>res([id,s.img,i.naturalWidth,i.naturalHeight]);i.onerror=()=>res([id,s.img,0,0]);i.src=s.img;})))})()""")
         ok(len(a) == 24 and all(src.startswith('assets/femc/battle/art/cards/%s.webp' % k) and w == 540 and h == 700 for k, src, w, h in a), ('all 24 sets have art', a))
         p.eval(r"""(()=>{const b=FemcGame.S.battleSave,B=FemcBuild,R=FemcBattleEngine.rng(23);
@@ -713,7 +692,7 @@ try:
 
     # ── The second wave of card sets: bonuses on the unit, damage in real engine fights, the drop pools ──
     if want('newsets'):
-        setup(p, ranks={'kiriko': 3}, evening=False)
+        setup(p, ranks={'koromaru': 3}, evening=False)
         r = p.eval(r'''(()=>{const B=FemcBuild,E=FemcBattleEngine,out={};
           const NEW=['lantern','globe','fuse','kite','shrine','candle','prism','kendo','spotlight','housekey','note'];
           out.missing=NEW.filter(k=>!B.SETS[k]||!B.SETS[k].t2||!B.SETS[k].t4||!B.SETS[k].two||!B.SETS[k].four);
@@ -799,9 +778,9 @@ try:
         ok(r['eq'] == {'weapon': 'naginata3', 'armor': 'armor2', 'acc': 'power_ring'} and r['mats'] == {'shadow_ash': 4} and r['unit'] == 78, r)
         ok(r['cards'] == {'list': [], 'eq': {}, 'uid': 0} and r['wref'] == {} and r['bonds'] == {} and r['perks'] == {'week': {}, 'pitchDay': -1}, r)
         # A hand-edited / corrupt build section is cleaned, the rest kept.
-        c = p.eval(r"""(()=>{const s=FemcBattleSave.fromRaw({v:4,lvl:20,cards:{list:[{u:3,set:'bell',slot:'crown',r:4,main:'hp',subs:[['st',1],['nope',2]],lvl:2},{u:4,set:'nope',slot:'x',r:9,main:'hp'}],eq:{solar:{crown:3,heart:99},ghost:{crown:3}},uid:1},wref:{nag_ice:9,bogus:2},pboost:{solar:{st:2,zz:1}},bonds:{kiriko:16,x:-1}});
+        c = p.eval(r"""(()=>{const s=FemcBattleSave.fromRaw({v:4,lvl:20,cards:{list:[{u:3,set:'bell',slot:'crown',r:4,main:'hp',subs:[['st',1],['nope',2]],lvl:2},{u:4,set:'nope',slot:'x',r:9,main:'hp'}],eq:{solar:{crown:3,heart:99},ghost:{crown:3}},uid:1},wref:{nag_ice:9,bogus:2},pboost:{solar:{st:2,zz:1}},bonds:{koromaru:16,x:-1}});
           return {n:s.cards.list.length,subs:s.cards.list[0].subs,eq:s.cards.eq,uid:s.cards.uid,wref:s.wref,pboost:s.pboost,bonds:s.bonds}})()""")
-        ok(c['n'] == 1 and c['subs'] == [['st', 1]] and c['eq'] == {'solar': {'crown': 3}} and c['uid'] == 3 and c['wref'] == {'nag_ice': 5} and c['pboost'] == {'solar': {'st': 2}} and c['bonds'] == {'kiriko': 15}, c)
+        ok(c['n'] == 1 and c['subs'] == [['st', 1]] and c['eq'] == {'solar': {'crown': 3}} and c['uid'] == 3 and c['wref'] == {'nag_ice': 5} and c['pboost'] == {'solar': {'st': 2}} and c['bonds'] == {'koromaru': 15}, c)
         results['migration'] = {'old battle save': 'kept', 'corrupt build fields': 'cleaned'}
         errs = p.console(); ok(not errs, errs)
         print('Migration: old saves load with nothing lost; bad build fields cleaned OK', flush=True)
@@ -810,7 +789,7 @@ try:
     if want('shots'):
         sizes = [(1000, 486, '1000x486'), (375, 812, '375x812'), (1440, 900, '1440x900')]
         p.ws.call('Emulation.setEmulatedMedia', {'features': [{'name': 'prefers-reduced-motion', 'value': 'no-preference'}]})
-        setup(p, ranks={'kiriko': 10, 'kuromi': 7, 'mark': 4, 'fuuka': 8, 'akihiko': 6, 'minji': 5}, mats={'tarot_dust': 300, 'velvet_thread': 8, 'arcana_fragment': 1})
+        setup(p, ranks={'koromaru': 10, 'kuromi': 7, 'mark': 4, 'fuuka': 8, 'akihiko': 6, 'minji': 5}, mats={'tarot_dust': 300, 'velvet_thread': 8, 'arcana_fragment': 1})
         p.eval(r"""(()=>{const b=FemcGame.S.battleSave,B=FemcBuild,R=FemcBattleEngine.rng(21);
           ['bell','bell','jade','jade','moon','needle'].forEach((set,i)=>{const c=B.rollCard(R,{set,slot:B.SLOTS[i].id,r:3+i%3});B.addCard(b,c);B.equipCard(b,'solar',c.u);});
           for(let i=0;i<10;i++) B.addCard(b,B.rollCard(R,{tier:5}));
@@ -820,7 +799,7 @@ try:
             menu(p, 'cards'); click(p, '.g-cbox-card'); no_scroll(p, 'cards ' + name); shot(p, 'cards-' + name)
             menu(p, 'equip'); click(p, '[data-slot="weapon"]'); no_scroll(p, 'equip ' + name); shot(p, 'equip-' + name)
             menu(p, 'bonds'); no_scroll(p, 'bonds ' + name); shot(p, 'bonds-' + name)
-            menu(p, 'links'); click(p, '[data-link="kiriko"]'); no_scroll(p, 'links ' + name); shot(p, 'links-' + name)
+            menu(p, 'links'); click(p, '[data-link="koromaru"]'); no_scroll(p, 'links ' + name); shot(p, 'links-' + name)
         p.eval("FemcMenu.close()")
         # Shuffle Time and a perk cut-in, frozen for the camera at each size.
         view(p, 1280, 850)

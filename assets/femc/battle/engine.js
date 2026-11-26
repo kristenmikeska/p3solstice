@@ -846,7 +846,7 @@ window.FemcBattleEngine = (() => {
       if (S.outcome || check()) return;
       const pt = alive(party()), L = leader();
       let p;
-      // Mercy's Resurrect: the first ally to fall comes back with half their HP at the end of that turn.
+      // Resurrect: the first ally to fall comes back with half their HP at the end of that turn.
       if (S.reviveNow && (p = perkOn('resurrect')) && onceOk('resurrect')) {
         const t = U(S.reviveNow); S.reviveNow = null;
         if (t && t.dead) { useOnce('resurrect'); perkEv(ev, 'resurrect'); t.dead = false; t.hp = 0; t.endured = false; ev.push({ t: 'revive', tgt: t.id }); heal(null, t, t.maxHp * p.hp, ev); }
@@ -1455,7 +1455,7 @@ window.FemcBattleEngine = (() => {
       if (!sk.cost || u.side !== 'party') return { sp: 0, hp: 0 };
       let sp = sk.cost.sp || 0, hp = sk.cost.hp || 0;
       if (kitsuneOn(u)) { sp = Math.ceil(sp / 2); hp = hp / 2; }
-      // Council Croissant (cards), Sebastian's Optimize, Kiriko's Protective Suzu at half the SP.
+      // Council Croissant (cards), Optimize, Protective Suzu at half the SP.
       if (sp && u.costCut) sp = Math.ceil(sp * (1 - u.costCut));
       if (sp && isLead(u)) { let p; if ((p = perkOn('optimize'))) sp = Math.ceil(sp * (1 - p.cut)); if (sk.id === 'protective_suzu' && (p = perkOn('suzuHalf'))) sp = Math.ceil(sp * p.v); }
       // Talking Points: the first skill on each of her turns costs less (a One More pays in full).
@@ -1944,7 +1944,7 @@ window.FemcBattleEngine = (() => {
       if (u.bondRest) { u.bondRest = false; if (canAct && !forced) { ev.push({ t: 'bondRest', tgt: u.id }); canAct = false; } }
       // Tired members sometimes lose a turn.
       if (canAct && !forced && u.side === 'party' && u.tired && R() < D.progression.tired.skip) { ev.push({ t: 'tiredSkip', tgt: u.id }); canAct = false; }
-      // Aphrodite's Back Off!: a shoved foe loses this turn.
+      // Back Off!: a shoved foe loses this turn.
       if (u.skipNext) { u.skipNext = false; if (canAct) { canAct = false; ev.push({ t: 'msg', text: `${u.name} is still reeling and loses its turn.`, src: u.id }); } }
       return { actor: u.id, canAct, forced, events: ev };
     }
@@ -2088,7 +2088,7 @@ window.FemcBattleEngine = (() => {
         S.chain.add(u.id);
         t.boost = mods.shiftMult;
         let p;
-        // Jaehyun's Field General: each pass in a chain adds another +10%. Judy's Hotwire: +10 Theurgy. Junpei's Pinch Hitter.
+        // Jaehyun's Field General: each pass in a chain adds another +10%. Hotwire: +10 Theurgy. Junpei's Pinch Hitter.
         if ((p = perkOn('fieldGeneral'))) t.boost = mods.shiftMult + p.step * S.chain.size;
         if ((p = perkOn('hotwire')) && t.th < 100) { t.th = Math.min(100, t.th + p.th); perkEv(ev, 'hotwire', { quiet: true }); ev.push({ t: 'thGain', tgt: t.id, n: p.th }); if (t.th >= 100) ev.push({ t: 'thReady', tgt: t.id }); }
         if (isLead(u) && t.mid === 'junpei' && perkOn('pinchHitter', true) && onceOk('pinchHitter')) { useOnce('pinchHitter'); t.sureCrit = 'phys'; perkEv(ev, 'pinchHitter'); }

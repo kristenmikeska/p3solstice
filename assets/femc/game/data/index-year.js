@@ -38,15 +38,6 @@
   P('kurosawa', 'Officer Kurosawa', 'The police box at Paulownia Mall', 'A policeman who sells weapons and armor over the counter, quietly, to students who need them. He asks no questions and expects the same.', ['heard:kurosawa', 'did:police'], 'kurosawa');
   P('fanclub', 'Akihiko\'s fan club', 'Ōta, Hiyori, Maki and Sonoda', 'A committee of girls who track Akihiko\'s schedule, his matches and, increasingly, whoever is walking next to him.', ['heard:ota', 'heard:hiyori', 'heard:maki', 'heard:sonoda', 'heard:fanclub'], 'ota');
 
-  /* ── People: visitors ── */
-  P('kiriko', 'Kiriko', 'A visitor · Overwatch', 'A girl with a purple-streaked ponytail who sweeps Naganaki Shrine from top to bottom, then sits on the offering box eating a melon pan. Solar\'s hands seem to know her somehow.');
-  P('mercy', 'Mercy', 'A visitor · Overwatch', 'A doctor in a white coat with no hospital badge, doing rounds on a ward she doesn\'t work on. None of the nurses have had the nerve to ask.');
-  P('sebastian', 'Sebastian', 'A visitor · Stardew Valley', 'A tall guy in a black hoodie under the Game Panic awning, watching the rain like someone who\'d rather be in a basement.');
-  P('aphrodite', 'Aphrodite', 'A visitor · Smite', 'A woman in white and gold who makes the whole Port Island concourse go quiet, then looks at you as if you\'re late.');
-  P('judy', 'Judy Alvarez', 'A visitor · Cyberpunk 2077', 'Dyed hair, a headlamp, and half her body inside Club Escapade\'s jukebox, swearing at it in two languages.');
-  P('rohan', 'Rohan Kishibe', 'A visitor · JoJo\'s Bizarre Adventure', 'A manga artist in a green headband at the back table of Bookworms, drawing so fast the pen sounds like rain.');
-  P('widowmaker', 'Widowmaker', 'A visitor · Overwatch', 'A cool, unhurried woman who turns up on Moonlight Bridge in the evenings, as though she\'s waiting for a shot that never comes.');
-
   /* ── People: searchers ── */
   P('hanni', 'Hanni Pham', 'A searcher · Syracuse', 'A small girl with thick bangs at Chagall\'s window table, two iced coffees already ordered, waving with her whole arm like you\'re late and it doesn\'t matter. She knows Solar. Solar doesn\'t know her yet.');
   P('hyein', 'Hyein Lee', 'A searcher · Syracuse', 'Very tall, very straight hair, telling a mannequin in Paulownia Mall exactly what\'s wrong with its jacket. Hanni\'s other half, and just as sure that Solar is hers.');
@@ -94,7 +85,7 @@
   L('screenshot', 'Screen Shot', 'Paulownia Mall · the cinema', 'A small theater with weekend showings. The bill changes every week.', ['did:cinema', 'at:Paulownia Mall · Screen Shot'], 'screenshot-theater');
   L('policebox', 'The police box', 'Paulownia Mall', 'Weapons and armor for Tartarus, sold quietly over the counter.', ['did:police', 'at:Paulownia Mall · Police Box'], 'policestation-outside');
   L('bebluev', 'Be Blue V', 'Paulownia Mall', 'An accessory boutique: pretty things that also help in a fight.', ['did:bebluev', 'at:Paulownia Mall · Be Blue V'], 'bebluev-outside');
-  L('escapade', 'Club Escapade', 'Paulownia Mall', 'A nightclub with a temperamental jukebox and somebody usually inside it.', ['at:Paulownia Mall · Club Escapade', 'met:judy'], 'clubescapade');
+  L('escapade', 'Club Escapade', 'Paulownia Mall', 'A nightclub with a temperamental jukebox and somebody usually inside it.', ['at:Paulownia Mall · Club Escapade'], 'clubescapade');
   L('capsule', 'Capsule Corner', 'Paulownia Mall', 'A row of capsule machines by the escalator: keychains, phone cases and the odd surprise.', ['did:capsule', 'at:Paulownia Mall · Capsule'], 'inside-mall');
   L('mayoido', 'Mayoido Antiques', 'Paulownia Mall', 'Antiques, rare goods and sealed cards. It buys the materials Shadows drop, trades rare finds for Velvet Plumes, and doesn\'t ask where you got them.', ['did:mayoido'], null);
   L('flowers', 'The flower stall', 'Paulownia Mall', 'A tiny stall by the fountain. Most customers are buying flowers for somebody else.', ['job:flowers', 'at:Paulownia Mall · Flower Stall'], 'paulownia-flower-shop');
@@ -102,7 +93,7 @@
   L('station', 'Iwatodai Station', 'The monorail', 'Benches, vending machines, the last train, and people waiting for trains with somewhere to be.', ['at:Iwatodai Station', 'did:vending', 'met:wren'], 'iwatodai-station');
   L('overpass', 'The overpass', 'Iwatodai Station', 'Glass and steel over the ticket gates. The best seat in town for watching who leaves.', ['at:Iwatodai Station · Overpass', 'met:danielle'], 'iwatodai-station-overpass');
   L('guesthouse', 'Kirijo Guesthouse', 'By the station', 'The Kirijo Group\'s guesthouse near the station, with a kitchen that locks at nine. Visitors from far away stay here.', ['at:Kirijo Guesthouse', 'at:Iwatodai Station · Kirijo Guesthouse'], 'kirijo-guesthouse-day');
-  L('portstation', 'Port Island Station', 'The busy side of the bay', 'Crowds on the concourse, a public piano painted with seagulls, and a back alley most people walk around.', ['at:Port Island Station', 'met:mark', 'met:aphrodite'], 'location-1');
+  L('portstation', 'Port Island Station', 'The busy side of the bay', 'Crowds on the concourse, a public piano painted with seagulls, and a back alley most people walk around.', ['at:Port Island Station', 'met:mark'], 'location-1');
   L('alley', 'The back alley', 'Port Island Station', 'Behind the station. Not a place to linger, unless you have the nerve.', ['did:alley', 'at:Port Island Station · Back Alley', 'met:shinjiro'], 'portisland-back-alley-night');
   L('respawn', 'Respawn', 'Port Island Station', 'A late-opening café full of glowing monitors. Solar doesn\'t remember it opening.', ['job:respawn', 'at:Port Island Station · Respawn'], 'respawn-cafe-evening');
   L('portisland', 'Port Island', 'The pier, the park, the harbor', 'Wind off the bay, room to think, and a beach cleanup on weekend mornings.', ['at:Port Island ·', 'did:pier', 'did:beachclean'], 'park');
@@ -140,7 +131,7 @@
   T('access', 'Access points', 'Tartarus', 'Glowing gates on certain floors of Tartarus. They save your climb and take you home to rest.', 'date:4/9');
   T('plumes', 'Velvet Plumes', 'The Boutique', 'Blue feathers Elizabeth pays out for new Echoes and finished sets, spent at the Boutique on new looks.', ['met:elizabeth', 'date:4/16']);
   T('jobs', 'Part-time jobs', 'Yen', 'A shift pays yen and uses up the time. Each job keeps its own days, and some regulars become stories of their own.', ['job:bookworms', 'job:konbini', 'job:tutor', 'job:respawn', 'job:fishmarket', 'job:yeobos', 'job:flowers', 'job:chagall', 'job:hagakure', 'job:amulets', 'date:4/20']);
-  T('visitors', 'Visitors', 'From other games', 'People from far-off worlds who were running from endings of their own, and woke up here. They don\'t know Solar, and they\'re as lost as she is.', ['met:kiriko', 'met:mercy', 'met:sebastian', 'met:aphrodite', 'met:judy', 'met:rohan', 'met:widowmaker']);
+  T('visitors', 'Visitors', 'From other games', 'People from far-off places who turned up in this world, a long way from wherever they started. They don\'t know Solar, and they\'re finding their feet, same as she is.', ['met:kuromi', 'met:mymelody']);
   T('searchers', 'Searchers', 'From Solar\'s other lives', 'People who know Solar, and followed the hole she left. They step through at midnight, awake and missing her. "It\'s you. Why don\'t you know me?"', ['met:hanni', 'met:hyein', 'met:minji', 'met:jaehyun', 'met:yunjin', 'met:jungwon', 'met:jihoon', 'met:cherry']);
   T('syracuse', 'Syracuse', 'A name that keeps coming back', 'Snow on a quad, a sorority porch, stage lights, a gold bell. A life in upstate New York, coming back in pieces.', ['frag:R:1', 'met:hanni', 'met:hyein']);
   T('incheon', 'Incheon', 'A name that keeps coming back', 'A harbor, a big house with a gate, the smell of the sea in winter, a jade ring on a red cord. A life in Korea, coming back in pieces.', ['frag:S:1', 'met:yunjin']);

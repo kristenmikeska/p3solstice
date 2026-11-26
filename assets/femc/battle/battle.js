@@ -1218,10 +1218,10 @@
       const r = (TT && await TT.arrive(ttCtx(floor), floor)) || await explore(floor);
       if (r === 'secret') { run.hiddenOf = base.id; continue; }
       if (r === 'monad') { run.hiddenOf = null; run.fi = D.floors.findIndex(f => f.secret); continue; }
-      // Sebastian's Save Point: the party wakes at the last access point instead of a Game Over (once a night).
+      // The Save Point perk (no link grants it now): the party wakes at the last access point instead of a Game Over (once a night).
       if (r === 'savepoint') { const ai = save.reached ? D.floors.findIndex(f => f.id === save.reached) : -1; run.fi = ai >= 0 && ai <= run.fi ? ai : run.fi; run.carry = null; run.tired = {}; run.fights = {}; continue; }
       if (r !== 'up') { run = null; if (HO) return hoFinish(r === 'over' ? 'lose' : 'win'); hub(); return; }
-      // Rohan's Sketch the Floor remembers floors whose stairs were taken; Kiriko's Fox Spirit heals on the way up.
+      // Sketch the Floor remembers floors whose stairs were taken; Fox Spirit heals on the way up (no link grants either now).
       if (!floor.hiddenFloor && !save.floorsMapped.includes(floor.id)) { save.floorsMapped.push(floor.id); persist(); }
       if (floor.hiddenFloor) { run.hiddenOf = null; if (!save.tt.secrets.includes(floor.id)) { save.tt.secrets.push(floor.id); persist(); } }
       const tpu = TP();
@@ -1308,14 +1308,14 @@
         return 'win';
       }
       if (out.result === 'escaped') {
-        // Widowmaker's Grappling Hook: the Reaper loses 2 more steps after an escape.
+        // Grappling Hook: the Reaper loses 2 more steps after an escape.
         const tpe = TP(); if (tpe.grapple && run.map && !reaper) run.map.steps = Math.max(0, run.map.steps - tpe.grapple.v);
         return 'escaped';
       }
       const tpo = TP();
       if (tpo.savePoint && !run.savePointUsed) {
         run.savePointUsed = true; mark('save-point');
-        await message('SAVE POINT', 'The world goes dark… and then green. Solar wakes at the last access point, everything she carried still with her. Sebastian would call it a checkpoint.');
+        await message('SAVE POINT', 'The world goes dark… and then green. Solar wakes at the last access point, everything she carried still with her.');
         return 'savepoint';
       }
       const c = await gameOver();
@@ -1457,7 +1457,7 @@
       music.play('floor');
       mark('shuffle'); mark('shuffle-' + why);
       const el = show(`<div class="bt-sh-bg"${ctx.bg ? ` style="background-image:url('${ctx.bg}')"` : ''}></div><div class="bt-sh-shade"></div>
-        <div class="bt-sh-in"><p class="bt-kicker">${esc(SH_WHY[why] || 'Shuffle Time')}${extra ? ' · Kiriko’s Good Fortune: one more card' : ''}</p><h1 class="bt-sh-title"><span>SHUFFLE</span> <span>TIME</span></h1>
+        <div class="bt-sh-in"><p class="bt-kicker">${esc(SH_WHY[why] || 'Shuffle Time')}${extra ? ' · Good Fortune: one more card' : ''}</p><h1 class="bt-sh-title"><span>SHUFFLE</span> <span>TIME</span></h1>
           <div class="bt-sh-hand" style="--n:${hand.length}">${hand.map((c, i) => `<button type="button" class="bt-sh-card" data-i="${i}" style="--slot:${i}" aria-label="Card ${i + 1}"><span class="in"><span class="front">${shFace(c)}</span>${shBack()}</span></button>`).join('')}</div>
           <p class="bt-sh-say" aria-live="polite">Watch the cards…</p>
           <div class="bt-sh-out" hidden></div>
@@ -1554,8 +1554,7 @@
   };
   if (TT) Object.assign(ROOM, TT.ROOMS); // guardian, vault, puzzle, rest, rare, trap, altar, crack
   /* Tartarus bond perks on a fresh floor (build.js): Koromaru's Good Nose (one more chest), Jaemin's Recovery Party (the nightOrchid hook) (a
-     shrine), Judy's Tech Savvy (locked chests roll one more item), Fuuka's Oracle Ping (chests and events marked), Widowmaker's
-     Infra-Sight (Shadow rooms marked), Mitsuru's Field Report (the way to the stairs), Rohan's Sketch the Floor (floors cleared
+     shrine), Tech Savvy (locked chests roll one more item), Fuuka's Oracle Ping (chests and events marked), Infra-Sight (Shadow rooms marked), Mitsuru's Field Report (the way to the stairs), Sketch the Floor (floors cleared
      before are fully mapped), Mark's Setlist (one more layer ahead). Mint Blossom can turn up in a chest from Arqa on. */
   function mapPerks(floor, map) {
     const tp = TP(), N = map.nodes, bi = floor.bi || 0;
@@ -1583,7 +1582,7 @@
       let busy = false, sel = 0, done = false;
       const finish = r => { if (done) return; done = true; ctl = null; resolve(r); };
       const say = (key, vars) => { const [l, who] = navPick(key); if (!l) return; mapLine = [String(pickOne(l[0])).replace(/\{(\w+)\}/g, (_, k) => (vars && vars[k] != null ? vars[k] : '')), l[1] || 'neutral', null, who.id]; mark('mapnav-' + key); };
-      let mode = null; // 'roads': Sebastian's Back Roads, two steps at once
+      let mode = null; // 'roads': Back Roads, two steps at once
       const options = () => (mode === 'roads'
         ? (() => { const { dist } = MAP.bfs(map, map.pos); return map.nodes.filter(n => dist[n.id] === 2 && n.type !== 'start'); })()
         : MAP.neighbors(map, map.pos)).sort((a, b) => (a.x - b.x) || (a.y - b.y));
@@ -1808,7 +1807,7 @@
         <div class="bt-map-acts">
           <button type="button" class="bt-btn" data-act="scan"${map.scans ? '' : ' disabled'}><span>Fuuka’s scan</span><small>${map.scans ? (hasJuno() ? 'Juno · whole floor' : 'Nearby rooms') : 'Used'}</small></button>
           <button type="button" class="bt-btn" data-act="items"><span>${BR ? 'Menu' : 'Items'}</span><small>${BR ? 'Items · Equipment · ' : ''}${Object.values(save.items).reduce((a, b) => a + b, 0)}${BR ? ' items' : ''}</small></button>
-          ${tp.backRoads ? `<button type="button" class="bt-btn${mode === 'roads' ? ' pink' : ''}" data-act="roads"${map.roadsUsed ? ' disabled' : ''}><span>Back Roads</span><small>${map.roadsUsed ? 'Used on this floor' : mode === 'roads' ? 'Pick a room two steps away' : 'Sebastian · two steps, no Reaper'}</small></button>` : ''}
+          ${tp.backRoads ? `<button type="button" class="bt-btn${mode === 'roads' ? ' pink' : ''}" data-act="roads"${map.roadsUsed ? ' disabled' : ''}><span>Back Roads</span><small>${map.roadsUsed ? 'Used on this floor' : mode === 'roads' ? 'Pick a room two steps away' : 'Two steps, no Reaper'}</small></button>` : ''}
           ${tp.throughTicket && map.pos !== map.stairs ? `<button type="button" class="bt-btn" data-act="ticket"${run.ticketUsed ? ' disabled' : ''}><span>Through Ticket</span><small>${run.ticketUsed ? 'Used tonight' : 'Wren · straight to the stairs'}</small></button>` : ''}
         </div>
         <p class="bt-hint">${phone() ? 'Tap a lit room to move' : '←→ pick a room · Enter move · S scan · I items'}</p>
@@ -2034,7 +2033,7 @@
     const it = D.items[id];
     const c = run.carry || (run.carry = Object.fromEntries(units.map(u => [u.mid, { hp: u.hp, sp: u.sp, th: u.th }])));
     units.forEach(u => { if (!c[u.mid]) c[u.mid] = { hp: u.hp, sp: u.sp, th: u.th }; });
-    const fm = TP().fieldMedicine, amt = (u, v) => (v <= 1 ? u.maxHp * v : v) * (fm ? 1 + fm.v : 1); // Mercy's Field Medicine
+    const fm = TP().fieldMedicine, amt = (u, v) => (v <= 1 ? u.maxHp * v : v) * (fm ? 1 + fm.v : 1); // Field Medicine
     const apply = u => {
       const k = c[u.mid];
       if (it.type === 'heal' || it.type === 'revive') k.hp = Math.min(u.maxHp, Math.round(k.hp + amt(u, it.hp)));
@@ -2542,7 +2541,7 @@
   }
   function paintOrder() {
     const cur = B.S.cur;
-    const ids = [cur && cur.id].concat(B.upcoming(curPerks.editMode ? 8 : 7)).filter(Boolean); // Judy's Edit Mode: one turn further
+    const ids = [cur && cur.id].concat(B.upcoming(curPerks.editMode ? 8 : 7)).filter(Boolean); // Edit Mode: one turn further
     BT.order.innerHTML = ids.map((id, i) => {
       const u = B.U(id); if (!u) return '';
       const oi = u.side === 'enemy' ? orderIcon(u) : '';

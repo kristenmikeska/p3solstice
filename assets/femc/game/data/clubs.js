@@ -7,7 +7,7 @@
      back at practice from r5). Rio's ankle: hurt at r7, cleared at r9, so Rio-on-court scenes are until 9/6 or behind r9.
    - Library: Solar is a volunteer and book-club member, never on the committee (links/saori.js r7). Saori's desk days are
      Mon/Wed/Fri; she turns up on Tue/Thu only behind her ranks. Omori has Thursday duty from Saori r7.
-   - Band and gaming are cast-only clubs; drop-ins (Fuuka, Mark, Kiriko, Minji, Haechan) are gated by date and met. */
+   - Band and gaming are cast-only clubs; drop-ins (Fuuka, Mark, Minji, Haechan) are gated by date and met. */
 window.FEMC_GAME_CLUBS = {
 
   /* ── Tennis club (Mon / Wed / Fri) ── */
@@ -1433,28 +1433,6 @@ window.FEMC_GAME_CLUBS = {
           ] }
         ] },
         { n: "Hayato said nothing through all of it, writing in his notebook. But at the end, when they were packing up, he put a melon soda from the vending machine down on the desk next to Kenji's phone without a word, and Kenji looked at it, and said thanks, and Hayato said healers have to eat too, and they didn't talk about it again." }
-      ] },
-      { id: 'gm-s-kiriko', days: [6], met: ['kiriko'], after: '6/12', scene: [
-        { place: 'Paulownia Mall · Game Panic', time: 'After School' },
-        { n: "The club was in the back on the Iron Lotus cabinets, losing, when a girl with a high ponytail streaked purple came weaving through the crowd toward them with a paper bag of melon pan in one hand and a paper cup full of tokens in the other, saying excuse me, sorry, excuse me to every single person she passed like she was announcing herself to the whole arcade." },
-        { s: 'kiriko', f: 'happy', t: "Sol-chan! I KNEW it. I could feel you from the crepe stand. Is this your club? Are these your people? Hi, people! I'm Kiriko. I brought snacks. I bring snacks everywhere, it's a whole thing." },
-        { s: 'yuzu', t: "Senpai. Who is this. Why is she so shiny." },
-        { n: "Kiriko handed out melon pan to everybody, including the four middle-school boys on the other team, who took them with deep suspicion, and then she sat down cross-legged on top of the empty cabinet stool beside Solar's pod, which was not what it was for, and asked what the score was, and when she heard it she made a face of enormous sympathy." },
-        { s: 'kiriko', f: 'serious', t: "Okay. Before the next round. Fortunes. Everybody. Shrine rules. You can't go into a fight without one, it's bad luck, I'm a professional." },
-        { n: "She had a little bundle of folded paper slips in her jacket pocket, and she went round the whole club one at a time and had each of them draw one, and read each out in a voice of great ceremony. Hayato got middle blessing, which he said was statistically the most likely. Yuzu got great blessing and screamed. Kenji got small blessing, and Kiriko patted his head and said small is still a blessing, small is very underrated." },
-        { choose: [
-          { t: "(Draw yours last. Whatever it is, read it out loud.)", stat: { courage: 1 }, then: [
-            { s: 'kiriko', f: 'surprised', t: "Bad luck. Ooh. Okay. Tie it to the cabinet. That counts as a tree. I'm deciding that it counts." },
-            { n: "Solar tied it to the joystick on her pod in a small white knot, and Kiriko pressed her palms together at it and bowed, and the middle-school boys watched this with their melon pan halfway to their mouths, and then the next round started, and the club won it, by a hair, for the first time all afternoon, and Kiriko cheered so loud the counter man came to look." },
-            { bond: { kiriko: 1 } }
-          ] },
-          { t: "Draw one for the other team too. It's only fair.", stat: { kindness: 1 }, then: [
-            { s: 'kiriko', f: 'happy', t: "Oh, you're a good person. I knew it. Okay, enemy team, line up! Everybody gets a fortune! Fortunes for everyone!" },
-            { n: "The middle-school boys lined up, deeply embarrassed, and drew their fortunes one at a time, and the smallest one got great blessing and went red to the ears and put it in his wallet very carefully, and they won the next round anyway, and nobody minded, and Kiriko said that was what fortunes were for, actually, and nobody was entirely sure what she meant." },
-            { bond: { kiriko: 1 } }
-          ] }
-        ] },
-        { n: "She left at four to go and sweep something, she said, waving her whole arm from the doors, and Yuzu turned to Solar with her eyes very wide and said, senpai, where do you FIND these people, and Solar said she didn't, they found her, and found that she was smiling about it all the way home." }
       ] },
       { id: 'gm-s-minji', days: [6], met: ['minji'], after: '9/27', scene: [
         { place: 'Paulownia Mall · Game Panic', time: 'After School' },

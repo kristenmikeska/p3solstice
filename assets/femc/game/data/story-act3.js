@@ -8,7 +8,7 @@
     { s: 'fuuka', f: 'neutral', t: "I can hear the tower. Even from here. It's like having a shell up to your ear." },
     { s: 'fuuka', f: 'sad', t: "And I can hear them. The ones from the other night. They're still out there." },
     { s: 'mitsuru', f: 'neutral', t: "How many?" },
-    { s: 'fuuka', f: 'neutral', t: "Four. No, four and... four clearly. They're all over the city. It's like radios, Mitsuru-senpai. Lots of little radios, each one tuned to a different station, and all the stations are very far away. Farther than anything. I can hear the music but not the words." },
+    { s: 'fuuka', f: 'neutral', t: "Two. No, two and... two clearly. They're all over the city. It's like radios, Mitsuru-senpai. Lots of little radios, each one tuned to a different station, and all the stations are very far away. Farther than anything. I can hear the music but not the words." },
     { s: 'junpei', f: 'surprised', t: "Okay, I'm gonna be the guy who says it. What if they're Shadows? Like, smart ones. Shadows in people suits." },
     { s: 'fuuka', f: 'neutral', t: "They're not. Shadows sound like... like a hole. These sound like people. People who are homesick." },
     { n: "Mitsuru was quiet for a long time. Then she took a pen from her blazer and a sheet of paper from the stack by her elbow and turned the paper over to the blank side, and Solar realized, with a small jolt, that it was a Kirijo Group report form, and that Mitsuru was about to not fill it in." },
@@ -41,8 +41,8 @@
 
   { id: 'a3-the-pull', date: '6/17', slot: 'after', title: 'water toward a drain', place: 'The Velvet Room', time: '', scene: [
     { music: 'velvet' },
-    { n: "Elizabeth had a new page open. A girl with a high ponytail streaked purple and a fox mask pushed up on her head, drawn mid-laugh. Under it, two lines of fine blue writing, no more. The page was filling the way pages were supposed to, slowly, a line a day, like a photograph coming up in the tray." },
-    { s: 'elizabeth', f: 'happy', t: "Four new guests in a single night. I haven't had a week like this since the book was bound. And they're behaving. Their pages are writing themselves exactly as they should." },
+    { n: "Elizabeth had a new page open. A small girl in a black jester's hood with a pink skull on the front, drawn mid-scowl. Under it, two lines of fine blue writing, no more. The page was filling the way pages were supposed to, slowly, a line a day, like a photograph coming up in the tray." },
+    { s: 'elizabeth', f: 'happy', t: "Two new guests in a single night. I haven't had a week like this since the book was bound. And they're behaving. Their pages are writing themselves exactly as they should." },
     { s: 'elizabeth', f: 'serious', t: "Which means I can finally see what's bringing them. I've been looking at it all week. It's like trying to watch the wind by watching the washing." },
     { bg: 'velvetroom-1' },
     { s: 'elizabeth', f: 'neutral', t: "There's a pull. Here, in this city, at the hour. Something is drawing people in from very far away, the way water draws toward a drain. Gently. Patiently. You'd never notice the current until you were already in the middle of the bath." },
@@ -59,13 +59,13 @@
         { s: 'elizabeth', f: 'serious', t: "I don't know. It hasn't happened yet. I would very much like it not to happen while I'm the one holding the book." }
       ] },
       { t: "Is that what happened to me?", then: [
-        { n: "Elizabeth didn't answer straight away. She turned the pages back, past the fox girl and the woman in white and the boy in the hoodie and the girl in the jester's hat, past Ann and Kasumi and Haru, to the white page with the three gray smudges on it." },
+        { n: "Elizabeth didn't answer straight away. She turned the pages back, past the girl in the jester's hood, past Ann and Kasumi and Haru, to the white page with the three gray smudges on it." },
         { s: 'elizabeth', f: 'neutral', t: "Your page isn't faint. Faint is ink going away. Yours never had any to lose." },
         { s: 'elizabeth', f: 'serious', t: "But I'll ask, since you've raised it. What are you running from?" },
         { n: "She didn't know. She opened her mouth to say so, and three different answers came up into her throat at once, all of them in the shape of a date, and none of them had words in them, and she closed her mouth again." }
       ] }
     ] },
-    { s: 'elizabeth', f: 'neutral', t: "One more thing, and then I'll let you go. Every one of these four mentions the same small kindness on the night they arrived. Someone gave them directions." },
+    { s: 'elizabeth', f: 'neutral', t: "One more thing, and then I'll let you go. Both of them mention the same small kindness on the night they arrived. Someone gave them directions." },
     { s: 'elizabeth', f: 'happy', t: "Isn't that lovely? Lost in a strange city at midnight, and someone stops to point the way. I do wish the book would tell me who." },
     { n: "Solar thought of a corner at the end of a street in the green, and a small arm in a sleeve much too long for it, pointing. She didn't say anything. She thought it was probably the kind of thing you had to see for yourself, and then she thought that was a strange thing to think, and then the light took her." }
   ] },
@@ -95,10 +95,9 @@
     { s: 'yukari', f: 'neutral', t: "You told it it had a beautiful soul." },
     { s: 'junpei', f: 'flustered', t: "CONTROLLED." },
     { bg: 'darkhour-hotel-outside' },
-    { n: "They came out onto the boulevard laughing in the way people laugh when they were scared five minutes ago and haven't caught up, and the hour still had a while to run, and Solar, a step behind, looked up the street, and the street wasn't empty." },
-    { n: "A woman was walking down the middle of the road toward them. Not walking. Processing. Tall, and dressed in something that moved like water and caught light that wasn't there, and her hair went on further than hair should, and the green of the hour bent away from her a little as she passed, the way heat bends the air over a road. She was looking around at the palm trees and the dead hotel signs with an expression of enormous professional interest." },
-    { n: "Down at the end of the boulevard, under a bamboo pole hung with motionless wishes, a small figure in a coat too big for her lifted one long sleeve and pointed the woman toward the station, and she went, unhurried, as if it had been her idea, and the small figure was gone." },
-    { s: 'fuuka', f: 'neutral', t: "Another one. Solar, there's another one now. She just... arrived. Like a door opening." },
+    // Nov 26 2026 (Kat): the woman on the boulevard was a removed visitor (Aphrodite); Wren points at someone unseen.
+    { n: "They came out onto the boulevard laughing in the way people laugh when they were scared five minutes ago and haven't caught up, and the hour still had a while to run, and Solar, a step behind, looked up the street." },
+    { n: "Down at the end of the boulevard, under a bamboo pole hung with motionless wishes, a small figure in a coat too big for her lifted one long sleeve and pointed toward the station. Patiently. At nobody Solar could see. She held it a moment, nodded once, as if somebody had thanked her, and then the small figure was gone." },
     { n: "Nobody else had seen her. Solar didn't say anything. She stood under the bamboo on the way back to the station and read a wish that was hanging at the level of her eyes, in pencil, in very small neat letters, as if whoever wrote it hadn't wanted anyone to read it. *I don't want it to come.* That was all. No name. She didn't know what *it* was. She stood there reading it until Akihiko came back for her." },
     { dark: false }
   ] },
@@ -163,31 +162,13 @@
     { ifRank: { kasumi: 1 }, then: [
       { n: "Kasumi came straight from practice with her hair still damp and her ribbon slightly crooked, bowed to every single person at the table individually, including Koromaru's empty water bowl by the door, and then ate four helpings with the steady, efficient focus of an athlete refuelling, apologizing between each one." }
     ] },
-    { ifRank: { kiriko: 1 }, then: [
-      { s: 'kiriko', f: 'happy', t: "Fortunes for the house! Everybody draws. No take-backs. I don't make the rules. I mean, I do, but still." },
-      { n: "Junpei drew a great curse and had to lie down. Mitsuru drew a great blessing and looked faintly embarrassed about it. Solar drew last, and Kiriko unfolded the slip and read it and folded it right back up again, fast, and tucked it into her own sleeve." },
-      { s: 'kiriko', f: 'neutral', t: "Middle blessing. Super boring. Don't worry about it." },
-      { n: "Solar worried about it." }
-    ] },
     { ifRank: { kuromi: 1 }, then: [
       { n: "Kuromi had claimed the couch at four, announced that the dorm was hers now and therefore so was the party, and was charging a toll at the lounge door: one compliment, sincerely meant, or one dumpling. Junpei had paid in dumplings three times. Nobody had managed a compliment." },
       { s: 'kuromi', f: 'happy', t: "You're late to my party. That's a dumpling." },
       { s: 'mitsuru', f: 'surprised', t: "...I live here." },
       { s: 'kuromi', f: 'serious', t: "A toll's a toll." }
     ] },
-    { ifRank: { mercy: 1 }, then: [
-      { n: "Mercy came at eight, straight from somewhere she'd decided to be useful, with her coat still on and her hair coming loose, apologized to Mitsuru for the hour in careful formal Japanese, and then looked down the table and found Junpei's wrist, which he had sprained on Tuesday doing something he refused to describe, and rewrapped it at the table between the tofu and the cabbage, telling him in a pleasant voice exactly how stupid he had been." }
-    ] },
-    { ifRank: { sebastian: 1 }, then: [
-      { n: "Sebastian spent most of the night against the wall by the stairs with one can of soda he never finished. He said maybe eleven words, all of them to Fuuka and all of them about computers, and left looking, by his own standards, radiant." }
-    ] },
-    { ifRank: { aphrodite: 1 }, then: [
-      { s: 'aphrodite', f: 'serious', t: "A feast. A feast, and nobody thought to invite me. Luckily, love always finds the party." },
-      { n: "She took the head of the table, which was Mitsuru's, without being offered it, and Mitsuru, astonishingly, let her. Junpei gave her the last fish ball as an offering. She laid one hand on his forehead and blessed him, at length." },
-      { s: 'aphrodite', f: 'happy', t: "You will be loved, little mortal. Eventually. By someone. Probably." },
-      { s: 'junpei', f: 'happy', t: "I'll TAKE it." }
-    ] },
-    ...window.FEMC_STORY_KIT.anyRank('a3-dinner-guests', ['ann', 'haru', 'kasumi', 'kiriko', 'kuromi', 'mercy', 'sebastian', 'aphrodite'], 1),
+    ...window.FEMC_STORY_KIT.anyRank('a3-dinner-guests', ['ann', 'haru', 'kasumi', 'kuromi'], 1),
     { ifFlag: 'a3-dinner-guests', then: [
       { cg: 'story-dorm-dinner' },
       { n: "By ten the dining room was louder than it had been since April, and warmer, and it smelled like soy and steam and somebody's perfume, and the extra bowls were all dirty. Mitsuru stood at the edge of it with a cup of tea she wasn't drinking, watching the room the way she watched the monitors upstairs, except that every so often the corner of her mouth moved." },
@@ -274,8 +255,7 @@
     { battle: { id: 'chariot', op: 'chariot', title: 'Chariot & Justice', desc: 'Two Shadows in the middle of Moonlight Bridge: one that charges, and one that weighs.', forced: true, kind: 'operation' } },
     { music: 'night' },
     { n: "Afterwards they stood in the middle of the bridge breathing hard, the ash going up off the asphalt and out over the water in long soft ribbons. Akihiko had a cut over one eye that he was very pleased about. Junpei was lying flat on his back on the roof of a stopped taxi, saying he was never moving again." },
-    { n: "Further along, where the bridge met the far bank, there was somebody again. Awake. A woman with purple hair and a lot of tattoos sitting on the guardrail with her legs over the drop, smoking something that didn't glow because nothing glowed in the hour, looking down at the water like she was waiting for it to say something." },
-    { s: 'fuuka', f: 'surprised', t: "Another one. Solar, they keep coming. And there's something else. There's something very big, and it's..." },
+    { s: 'fuuka', f: 'surprised', t: "Solar, wait. There's something else. There's something very big, and it's..." },
     { n: "She stopped. Over the radio, Solar heard her draw a breath and not let it out." },
     { s: 'fuuka', f: 'surprised', t: "It's on the bridge." },
     { n: "She heard it before she saw it. The horn. The long low note she'd heard from her window on her first night here, far off, where no train should have been running. It came across the water and went right through the deck of the bridge and up through the soles of her shoes into her teeth, and every hair on her arms stood up." },

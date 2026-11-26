@@ -14,14 +14,7 @@
   // The Velvet Room
   { id: 'elizabeth', name: 'Elizabeth', short: 'Elizabeth', arcana: 'Velvet Room', numeral: '', from: 'Persona 3', kind: 'frame', romance: null, starts: '4/7', hidden: true, status: 'stub', todo: 'Requests and Velvet Room visits.' },
   // Visitors
-  { id: 'kiriko', name: 'Kiriko', short: 'Kiriko', arcana: 'Fortune', numeral: 'X', from: 'Overwatch', kind: 'visitor', romance: null, starts: '6/10', status: 'stub', todo: 'Ranks 1–10.' },
   { id: 'kuromi', name: 'Kuromi', short: 'Kuromi', arcana: 'Tower', numeral: 'XVI', from: 'Mariland Girls’ Academy', kind: 'persona', romance: null, starts: '6/10', status: 'stub', todo: 'Ranks 1–10.' },
-  { id: 'mercy', name: 'Mercy', short: 'Mercy', arcana: 'Temperance', numeral: 'XIV', from: 'Overwatch', kind: 'visitor', romance: null, starts: '6/10', status: 'stub', todo: 'Ranks 1–10.' },
-  { id: 'sebastian', name: 'Sebastian', short: 'Sebastian', arcana: 'Fool', numeral: '0', from: 'Stardew Valley', kind: 'visitor', romance: null, starts: '6/10', status: 'stub', todo: 'Ranks 1–10.' },
-  { id: 'aphrodite', name: 'Aphrodite', short: 'Aphrodite', arcana: 'Sun', numeral: 'XIX', from: 'Smite', kind: 'visitor', romance: null, starts: '7/9', status: 'stub', todo: 'Ranks 1–10.' },
-  { id: 'judy', name: 'Judy Alvarez', short: 'Judy', arcana: 'Justice', numeral: 'VIII', from: 'Cyberpunk 2077', kind: 'visitor', romance: 'side', starts: '8/8', status: 'stub', todo: 'Ranks 1–10.' },
-  { id: 'rohan', name: 'Rohan Kishibe', short: 'Rohan', arcana: 'Magician', numeral: 'I', from: "JoJo's Bizarre Adventure", kind: 'visitor', romance: null, starts: '9/7', status: 'stub', todo: 'Ranks 1–10.' },
-  { id: 'widowmaker', name: 'Widowmaker', short: 'Widowmaker', arcana: 'Death', numeral: 'XIII', from: 'Overwatch', kind: 'visitor', romance: null, starts: '10/6', status: 'stub', todo: 'Ranks 1–10.' },
   // Searchers (arcana for most is an open question)
   { id: 'hanni', name: 'Hanni', short: 'Hanni', arcana: '?', numeral: '', kind: 'searcher', world: 'R', romance: null, starts: '9/12', gate: { R: 3 }, status: 'stub', todo: 'Ranks 1–10. Separate link from Hyein; they appear in each other’s scenes.' },
   { id: 'hyein', name: 'Hyein', short: 'Hyein', arcana: '?', numeral: '', kind: 'searcher', world: 'R', romance: null, starts: '9/12', gate: { R: 3 }, status: 'stub', todo: 'Ranks 1–10.' },

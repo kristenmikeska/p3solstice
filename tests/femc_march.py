@@ -24,6 +24,8 @@ OUT = pathlib.Path(sys.argv[sys.argv.index('--screenshots') + 1]) if '--screensh
 OUT.mkdir(parents=True, exist_ok=True)
 checks = []
 REMOVED = ['leon', 'cloud', 'noctis', 'astarion', 'shadowheart']
+# Links removed on 2026-11-26: an old save's progress for them is dropped too (their v1 pages are still in the Compendium).
+MIGRATE = REMOVED + ['kiriko', 'mercy', 'widowmaker', 'sebastian', 'aphrodite', 'judy', 'rohan']
 
 
 def ok(cond, what):
@@ -210,18 +212,18 @@ try:
     # An old save with their progress: loads, drops it, keeps what they gave.
     p.eval(r"""(()=>{const G=FemcGame,R=%s,s=MA.at('11/20','evening');
       R.forEach((id,i)=>{s.links[id]={rank:8+(i%%3),xp:3,seen:[0,1,2],rankDay:{},hung:2,push:0,reversed:false};s.met.push(id);s.registered.push(id);s.phone.threads[id]=[{from:id,t:'hey',d:100}];s.phone.unread[id]=1;});
-      s.phone.pending.leon='x';s.phone.invite={link:'cloud',d:s.day,slot:'evening'};s.met.push('kiriko');s.links.kiriko={rank:6,xp:0,seen:[],rankDay:{},push:0,reversed:false};
+      s.phone.pending.leon='x';s.phone.invite={link:'cloud',d:s.day,slot:'evening'};s.met.push('kuromi');s.links.kuromi={rank:6,xp:0,seen:[],rankDay:{},push:0,reversed:false};
       s.inventory.medicine=3;s.gear=['nag_rose'];s.fragments.push('strangers-suture-kit');s.route.frags.S=(s.route.frags.S||0)+1;
-      s.battleSave={gear:{owned:{nag_rose:1,naginata1:1},eq:{solar:{weapon:'nag_rose'}}},items:{aid_spray:1,medicine:2},bonds:{leon:8,astarion:10,kiriko:6},bondsRev:['noctis'],bondsLove:['cloud'],bondGifts:['astarion-8'],
+      s.battleSave={gear:{owned:{nag_rose:1,naginata1:1},eq:{solar:{weapon:'nag_rose'}}},items:{aid_spray:1,medicine:2},bonds:{leon:8,astarion:10,kuromi:6},bondsRev:['noctis'],bondsLove:['cloud'],bondGifts:['astarion-8'],
         learned:{solar:['suplex','fangs_out']},memories:['strangers-suture-kit']};
-      localStorage.setItem('kg-femc-revamp',JSON.stringify(MA.old(s)));})()""" % json.dumps(REMOVED))
+      localStorage.setItem('kg-femc-revamp',JSON.stringify(MA.old(s)));})()""" % json.dumps(MIGRATE))
     p.goto('femc-game.html'); p.eval(HELPERS)
     old = p.eval(r"""(()=>{const G=FemcGame,S=G.S,R=%s,b=S.battleSave;
       return {links:R.filter(id=>S.links[id]),met:R.filter(id=>S.met.includes(id)),reg:R.filter(id=>S.registered.includes(id)),threads:R.filter(id=>S.phone.threads[id]||S.phone.unread[id]||S.phone.pending[id]),invite:S.phone.invite,
-        bonds:Object.keys(b.bonds),rev:b.bondsRev,love:b.bondsLove,kiriko:S.links.kiriko&&S.links.kiriko.rank,metK:S.met.includes('kiriko'),
-        kept:{medicine:S.inventory.medicine,gear:S.gear,owned:b.gear.owned,eq:b.gear.eq.solar.weapon,items:b.items,learned:b.learned,gifts:b.bondGifts,frag:S.fragments.includes('strangers-suture-kit'),mem:b.memories}}})()""" % json.dumps(REMOVED))
+        bonds:Object.keys(b.bonds),rev:b.bondsRev,love:b.bondsLove,kuromi:S.links.kuromi&&S.links.kuromi.rank,metK:S.met.includes('kuromi'),
+        kept:{medicine:S.inventory.medicine,gear:S.gear,owned:b.gear.owned,eq:b.gear.eq.solar.weapon,items:b.items,learned:b.learned,gifts:b.bondGifts,frag:S.fragments.includes('strangers-suture-kit'),mem:b.memories}}})()""" % json.dumps(MIGRATE))
     ok(not old['links'] and not old['met'] and not old['reg'] and not old['threads'] and old['invite'] is None, f'their progress, meeting, registration and threads are dropped ({old})')
-    ok(old['bonds'] == ['kiriko'] and old['rev'] == [] and old['love'] == [] and old['kiriko'] == 6 and old['metK'], f"the battle side's ranks for them are dropped; everyone else is untouched ({old['bonds']})")
+    ok(old['bonds'] == ['kuromi'] and old['rev'] == [] and old['love'] == [] and old['kuromi'] == 6 and old['metK'], f"the battle side's ranks for them are dropped; everyone else is untouched ({old['bonds']})")
     k = old['kept']
     ok(k['medicine'] == 3 and k['gear'] == ['nag_rose'] and k['owned'].get('nag_rose') == 1 and k['eq'] == 'nag_rose' and k['items'].get('aid_spray') == 1 and k['learned'] == {'solar': ['suplex', 'fangs_out']}
        and k['frag'] and k['mem'] == ['strangers-suture-kit'] and k['gifts'] == ['astarion-8'], f'what they gave stays: items, the Black Rose (equipped), learned skills, the Suture Kit ({k})')

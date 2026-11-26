@@ -1,5 +1,5 @@
 """Real-browser regression checks for the finished links: by default Hyein, Mark, Hanni, Yunjin and Minji; also
-mercy,kiriko,sebastian (the visitor depth pass) with --links.
+any other link with --links.
 
 Run: python3 tests/femc_links.py [--links hyein,mark,...] [--screenshots /absolute/output/directory]
 Needs Chrome (set CHROME for a nonstandard installation), no Python packages.
@@ -65,10 +65,10 @@ try:
           const m=JSON.stringify(mine).match(re);if(m)bad.push(id+': '+m[0]);if(id==='mark'&&/\\bjk\\b|the gap\\b|mark-gap|mark-dad/i.test(JSON.stringify(mine)))bad.push('mark: banned word');}}
          return bad}})()''')
         assert not leaks, leaks
-    # Link-local flags of the visitor depth pass (Mercy, Kiriko, Sebastian; prefix = id or seb-): every one a scene reads
+    # Link-local flags of the depth-pass links (prefix = id): every one a scene reads
     # is set by a choice somewhere in the same link.
     orphans = p.eval(f'''(()=>{{const L=FemcGame.LINKS,bad=[];const walk=(a,fn)=>(a||[]).forEach(l=>{{fn(l);walk(l.then,fn);walk(l.else,fn);(l.choose||[]).forEach(o=>{{fn(o);walk(o.then,fn);}});}});
-     for(const id of {json.dumps([x for x in LINKS if x in ('mercy', 'kiriko', 'sebastian', 'danielle', 'jaemin', 'chenle', 'jay', 'niki', 'sunghoon')])}){{const l=L[id],read=new Set(),set=new Set(),scenes=[...l.ranks.map(r=>r.scene),...l.hangouts,...l.afterMax.map(e=>e.scene),...Object.values(l.holidays||{{}}).map(h=>h.scene),...(l.lateNights||[]).map(e=>e.scene)];
+     for(const id of {json.dumps([x for x in LINKS if x in ('danielle', 'jaemin', 'chenle', 'jay', 'niki', 'sunghoon')])}){{const l=L[id],read=new Set(),set=new Set(),scenes=[...l.ranks.map(r=>r.scene),...l.hangouts,...l.afterMax.map(e=>e.scene),...Object.values(l.holidays||{{}}).map(h=>h.scene),...(l.lateNights||[]).map(e=>e.scene)];
       scenes.forEach(s=>walk(s,x=>{{[].concat(x.ifFlag||[]).forEach(f=>read.add(f));if(x.flag)(typeof x.flag==='string'?[x.flag]:Array.isArray(x.flag)?x.flag:Object.keys(x.flag)).forEach(f=>set.add(f));}}));
       (l.lateNights||[]).forEach(e=>[].concat(e.flag||[]).forEach(f=>read.add(f)));
       const mine=f=>f.startsWith(id+'-')||f.startsWith(id.slice(0,3)+'-');

@@ -122,12 +122,6 @@
     { n: "Junpei declared bounenkai standing on the coffee table, with the authority of a man who'd read about it in a magazine. A forget-the-year party. You ate and drank and yelled until you couldn't remember a single bad thing that had happened since January, which in his case, he said, was going to take a while, so everybody had better pace themselves." },
     { n: "It had snowed on and off all week. Somebody had strung lights across the lounge windows that sagged in the middle like a smile, and somebody else had added a second string, and somebody else a third, and the room glowed like the inside of a paper lantern and smelled of soy and steam and oranges. Mitsuru had stopped setting out extra bowls. She'd borrowed two more tables from somewhere she refused to name, and they ran end to end from the lounge through the doorway into the front hall, and every seat was taken." },
     { n: "S.E.E.S., all of them, Ken and Koromaru and Aigis at the end nearest the kitchen. Hanni and Hyein, sharing a chair because there weren't enough. Jihoon and Cherry, not sharing a chair, arguing about it. Junkyu and Asahi and Hyunsuk and Jaehyuk, all four talking at once. Minji with the camera in her lap, not filming. Yunjin in the red puffer, indoors, because she said she'd earned it. Jaehyun at the very end of the table, his back to the wall, watching the door. Jungwon with Sunoo and the others, taking minutes, unasked. Haechan on the stairs, above everyone, eating off a plate on his knees, not quite at the party and not quite not." },
-    { ifRank: { kiriko: 1 }, then: [{ n: "Kiriko had brought fortunes, and made everybody draw, and read Solar's and folded it straight back up again and put it in her sleeve, again, and said, *middle blessing, super boring*, again, and this time Solar laughed instead of worrying." }] },
-    { ifRank: { mercy: 1 }, then: [{ n: "Mercy came straight from somewhere she'd decided to be useful, ate half a bowl of rice, and fell asleep sitting up with her chopsticks in her hand, and Junpei put the couch blanket over her shoulders like a man repaying a debt and wouldn't let anyone on that end of the table talk above a murmur for an hour." }] },
-    { ifRank: { aphrodite: 1 }, then: [{ n: "Aphrodite took the head of the table again without being offered it, and blessed Junpei again, at length, and he said *you said that in JULY*, and she said that was what made it a blessing and not a weather report." }] },
-    { ifRank: { sebastian: 1 }, then: [{ n: "Sebastian stood against the wall by the stairs with one can of soda, the way he had in July. This time he finished it, and sat down at the table between Ken and Fuuka, and stayed there, and nobody made a fuss about it, which he would tell Solar later was the nicest thing that had happened to him in two worlds." }] },
-    { ifRank: { rohan: 1 }, then: [{ n: "Rohan wouldn't eat. He was drawing the whole table from the stairs, one long sheet folded like a fan, and when Junpei asked to see himself Rohan turned it round without a word, and Junpei looked at it for a long time and then said, quietly, for him, *dude, that's really me*." }] },
-    { ifRank: { widowmaker: 1 }, then: [{ n: "Widowmaker didn't come in. She sat on the roof of the bicycle shed across the street in the snow where she could see the window, and Akihiko took her out a bowl at nine and came back without it and with an expression nobody could read." }] },
     { n: "And at the end of the table, by the kitchen door, in a seat Mitsuru had put there herself, Wren." },
     { n: "She'd come in. For the first time. She'd stood on the step in the snow for a long time with her cap pulled low, and Solar had gone out and stood with her, and then Mitsuru had come out too and said, very simply, *there's a seat*, and Wren had looked at Mitsuru the way she'd looked at the sea in July, and come in. She sat very straight in her coat with a bowl in front of her and her sleeves pulled over her hands, and looked at all of it. The lights. The noise. Jihoon doing an impression of Mitsuru that Mitsuru was pretending not to hear." },
     { s: 'wren', f: 'neutral', t: "Why would anyone want to forget a year?" },
@@ -317,24 +311,13 @@
     { n: "The whole impossible household went to Naganaki Shrine on New Year's Day, which meant a crowd of twenty-odd people in coats coming up the shrine steps at once, half of them in borrowed yukata over their sweaters because Hyein had found a rental shop, and the old women selling amazake by the gate stopping to stare." },
     { cg: 'holiday-new-year' },
     { n: "Minji filmed the whole climb and narrated it under her breath like a nature documentary. Hyein swung the rental shop's paper bag like a trophy. Koromaru wore a red-and-white rope collar somebody had tied on him at the gate and was very proud of it." },
-    { ifMet: 'kiriko', then: [
-      { n: "Kiriko, who had shrine duties nobody had given her, kept one hand on the bell rope and rang it for anyone who hesitated." }
-    ], else: [
-      { n: "A girl in a fox mask kept one hand on the bell rope and rang it for anyone who hesitated, as if it were her job. It might have been." }
-    ] },
+    { n: "A shrine maiden in red and white kept one hand on the bell rope and rang it for anyone who hesitated, as if it were her job. It was." },
     { n: "Everyone threw coins. Everyone clapped twice. Jihoon threw a five-hundred-yen coin and announced it was an investment. Cherry said the gods could see through him. Junpei made a wish out loud by accident and then had to throw another coin to cancel it." },
     { n: "Solar stood in front of the offering box with her eyes closed and her hands together and found, like the first time, that she didn't know what to wish for. Not because there was nothing. Because there was too much, in too many directions, and every one of them had a face." },
     { n: "Haechan stood at her shoulder with his scarf up to his nose and didn't say anything, which for him was nearly a prayer." },
     { cg: null },
-    { ifMet: 'kiriko', then: [
-      { n: "Kiriko found her by the omikuji stand. She'd been sweeping the shrine since dawn because she couldn't help it, and she had a fortune folded small between two fingers, already drawn, and she held it out." },
-      { s: 'kiriko', f: 'neutral', t: "Yours. I drew it this morning. Don't freak out." },
-      { n: "Solar unfolded it. It was blank. Not a curse. Not a blessing. A slip of white paper with the shrine's stamp at the top, and nothing written under it at all." },
-      { s: 'kiriko', f: 'happy', t: "Blank means it's not written yet. Kiriko's rules. Not bad, not good. Yours." },
-      { s: 'kiriko', f: 'neutral', t: "...It's the only one I ever drew for you that I didn't hide. So." }
-    ], else: [
-      { n: "She drew a fortune at the omikuji stand. She unfolded it. It was blank. Not a curse. Not a blessing. A slip of white paper with the shrine's stamp at the top, and nothing written under it at all. The priest at the stand looked at it and frowned and offered her another, and she shook her head, and kept it." }
-    ] },
+    // Nov 26 2026 (Kat): Kiriko (a removed visitor) drew this fortune for her; now Solar draws it herself.
+    { n: "She drew a fortune at the omikuji stand. She unfolded it. It was blank. Not a curse. Not a blessing. A slip of white paper with the shrine's stamp at the top, and nothing written under it at all. The priest at the stand looked at it and frowned and offered her another, and she shook her head, and kept it." },
     { n: "She folded it in half and put it in her student handbook, the one she carried everywhere, next to the things she'd kept this year without deciding to. A strip of photo-booth pictures, three left. A gum wrapper that smelled of cinnamon. A ticket stub from the monorail on the day she'd met two girls in a mall. Glitter that had never come off the inside cover." },
     { n: "A blank page, she thought. Not written yet. She was getting used to those." }
   ] },
@@ -379,7 +362,7 @@
     { music: 'velvet' },
     { n: "Elizabeth was holding the book closed against her chest when the elevator doors opened, both arms around it, the way she'd held it on the very first morning. She didn't open it straight away. She looked at Solar for a long time." },
     { s: 'elizabeth', f: 'serious', t: "I've done something I don't do. I've looked at a thing twice." },
-    { s: 'elizabeth', f: 'neutral', t: "In April I turned your page over and there was nothing on the back of it, and I didn't look again, because it felt like distrust. I've been thinking about Rohan. About the girl printed on the back of someone. About the smudges, pressing through from the other side, harder every time a line was written on the front." },
+    { s: 'elizabeth', f: 'neutral', t: "In April I turned your page over and there was nothing on the back of it, and I didn't look again, because it felt like distrust. I've been thinking about the margins. About the girl printed on the back of someone. About the smudges, pressing through from the other side, harder every time a line was written on the front." },
     { s: 'elizabeth', f: 'serious', t: "So this morning I turned it over again." },
     { bg: 'velvetroom-1' },
     { n: "She opened the book. She found the page, Solar's page, with its three hands of writing in the margins and its scatter of lines across the white. She lifted it by the corner, carefully, and turned it." },

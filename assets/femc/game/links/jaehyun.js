@@ -21,7 +21,7 @@
      jaehyun-told-off / jaehyun-asked / jaehyun-walked   rank 5, how she met the audible; read at the top of rank 6.
      jaehyun-call-it / jaehyun-own-play                  rank 8, who tells Father about singing; read in rank 10.
    Reads story flags route-R / route-true / route-stay (the solstice, 12/21) in rank 9, rank 10 and afterMax 'floodlights',
-   and ifMet kiriko (ranks 4, 6) and wren (rank 8: his jaw does something, plot doc §7). Branches never hold choices, so a
+   and wren (rank 8: his jaw does something, plot doc §7). Branches never hold choices, so a
    rank's meter (maxNotes) is the same on every path.
    Fragments: runners-stadium (rank 3, plot doc §8 R6); runners-lake (rank 10, camping: the fire, "Sit down", him not
    asking; Mark's rank 10 can give it first; both set flag mem-camp). Arcana: '?' (open question, plot doc §16.6). He never closes (searchers
@@ -454,11 +454,6 @@
           { n: "He meant it. That was the worst part. He was grateful to be left alone with it." }
         ] }
       ] },
-      { ifMet: 'kiriko', then: [
-        { n: "Somewhere above them, at the top of the hundred and twelve steps, a broom stopped. Then a pair of sandals came down, fast, two at a time, and Kiriko arrived at the bottom with her ponytail swinging and a cold canned coffee in one hand and a folded paper charm in the other, and held them both out to Jaehyun without a word, and he looked at them like he'd been handed a summons." },
-        { s: 'kiriko', f: 'neutral', t: "Can's for the shoulder. Not to drink. Well. Also to drink. The paper's for the rest of you. Don't open it, it's shy." },
-        { n: "She went back up before he could thank her. He sat holding the can against his shoulder and the charm in his other hand, very carefully, like a man who'd been given two things he didn't know the rules for, and Solar watched him put the charm, after a long moment, into the inside pocket of his quarter-zip, over his heart, where he'd put the paper with the number on it the first day." }
-      ] },
       { s: 'jaehyun', f: 'sad', t: "There's a game. At home. Notre Dame, away. I was supposed to be on the plane when— I don't know if I'm missing it. My phone says it's the same night it's always said." },
       { s: 'jaehyun', f: 'serious', t: "I've never missed a game. Not in three years. Not with a fever. Not with this." },
       { n: "He moved the shoulder again. It clicked, audibly, and he didn't wince, which was its own kind of wince." },
@@ -628,11 +623,7 @@
     ] },
 
     { after: '11/30', title: "6: father doesn't know", place: 'Naganaki Shrine', time: 'After School', scene: [
-      { ifMet: 'kiriko', then: [
-        { n: "He'd been waiting at the bottom of the shrine steps every afternoon for a week. Not running. Waiting. Solar knew because Kiriko told her, at the top of the steps, with a broom in her hand and a look of deep disapproval, that there was a very large man at the bottom who had been standing there for an hour a day like a statue somebody had donated." }
-      ], else: [
-        { n: "He'd been waiting at the bottom of the shrine steps every afternoon for a week. Not running. Waiting. Solar knew because the girl who swept the shrine, a girl with a purple-streaked ponytail and a look of deep disapproval, had stopped her on the street to say that there was a very large man at the bottom of her steps who had been standing there for an hour a day like a statue somebody had donated, and was he hers, and could she please collect him." }
-      ] },
+      { n: "He'd been waiting at the bottom of the shrine steps every afternoon for a week. Not running. Waiting. Solar knew because the girl who swept the shrine, a girl with a purple-streaked ponytail and a look of deep disapproval, had stopped her on the street to say that there was a very large man at the bottom of her steps who had been standing there for an hour a day like a statue somebody had donated, and was he hers, and could she please collect him." },
       { n: "She went down. He straightened when he saw her, the way you'd straighten for a coach." },
       { ifFlag: 'jaehyun-walked', then: [
         { s: 'jaehyun', f: 'sad', t: "You walked past me." },

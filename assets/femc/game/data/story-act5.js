@@ -181,45 +181,9 @@ window.FEMC_STORY_KIT.badEnding = [
 ];
 
 (window.FEMC_GAME_EVENTS ||= []).push(
-  { id: 'a5-margins', date: '11/22', slot: 'after', title: 'the margins', place: 'Iwatodai Strip · Bookworms', time: 'Daytime', scene: [
+  { id: 'a5-margins', date: '11/22', slot: 'after', title: 'the margins', place: 'The Velvet Room', time: '', scene: [
     { act: { numeral: 'V', title: 'solstice' } },
-    { music: 'mystery' },
-    { ifMet: 'rohan', then: [
-      { n: "Rohan had been waiting in Bookworms since it opened, in the art section, standing, sketching the old couple who ran the shop while they pretended not to notice. He'd sent her a message that said only *come at two, I've thought of something*, which from Rohan was either an invitation or a threat. He saw her come in and shut the sketchbook with a snap." },
-      { s: 'rohan', f: 'serious', t: "Good. You came. Sit there. No, there, where the light's better. I've been thinking about your page." },
-      { s: 'rohan', f: 'neutral', t: "That blue woman of yours says it's blank. Blank pages don't exist. Every person is a book. I've read hundreds. Even a dog is a pamphlet." },
-      { s: 'rohan', f: 'serious', t: "So. May I?" },
-      { choose: [
-        { t: "Yes.", then: [] },
-        { t: "Will it hurt?", then: [
-          { s: 'rohan', f: 'neutral', t: "Not you. It might hurt me, if there's nothing worth reading. That would be a great professional disappointment." }
-        ] }
-      ] },
-      { n: "He raised one hand and drew something in the air, fast, a figure, and her face came open. That was the only way to describe it. She felt it like a book being opened on a desk, a crack of the spine, her cheek and her forehead peeling back softly into pages, and Rohan leaned in over her with the absolute focus of a man reading the last chapter of something." },
-      { n: "He turned a page. Another. Another. His face changed." },
-      { s: 'rohan', f: 'serious', t: "...Blank. Every page. That's... that's not possible. That's not..." },
-      { s: 'rohan', f: 'serious', t: "No. Wait. The margins." },
-      { n: "He turned the book of her face toward the window and held his breath." },
-      { s: 'rohan', f: 'serious', t: "The margins are full. All of them. Every page, top to bottom, in handwriting. Three hands. Three people writing you down from the outside, notes, dates, a song lyric, something about a dog, a list of things you like to eat. They're writing you in the margins because they can't get onto the page." },
-      { s: 'rohan', f: 'neutral', t: "It's the most beautiful thing I've ever seen in a book. I'm furious about it. I want to steal it." },
-      { n: "He went on turning. Near the end he stopped." },
-      { s: 'rohan', f: 'serious', t: "Here. There's a face drawn in the margin. A boy's. Someone drew it very carefully. And someone else, later, pressed a thumb across it and smudged it. On purpose. You can see the print." },
-      { s: 'rohan', f: 'neutral', t: "I don't know whose face it is. I don't think the person who smudged it did either. I think they just couldn't stand to look at it." },
-      { n: "He closed her. It felt like a cover coming down. She sat in the art section with her heart going and her face her own again and her fingers on her cheek, checking." },
-      { s: 'rohan', f: 'serious', t: "One more thing. The girl in the porter's coat. The one at the station who sends everybody in the right direction. I tried her, the night I came. She pointed me down the strip, and I was curious, so I opened her." },
-      { s: 'rohan', f: 'sad', t: "Nothing." },
-      { s: 'rohan', f: 'serious', t: "Not blank. Nothing. No pages. No margins. No cover. As if she's printed on the back of someone. As if the only way to read her would be to turn somebody else over." },
-      { choose: [
-        { t: "Turn who over?", then: [
-          { s: 'rohan', f: 'neutral', t: "If I knew that, I'd have done it already. I'm not a nice man. You've noticed." }
-        ] },
-        { t: "Don't do that to her again.", then: [
-          { s: 'rohan', f: 'neutral', t: "...No. I won't. Whatever's in there, I don't think it wants an audience." },
-          { n: "It was the first time she'd ever heard Rohan Kishibe agree not to look at something." }
-        ] }
-      ] }
-    ], else: [
-      { place: 'The Velvet Room', time: '' },
+    // Nov 26 2026 (Kat): Rohan (a removed visitor) read the margins here; Elizabeth's version is now the only one.
       { music: 'velvet' },
       { n: "Elizabeth had the book open across her knees and a magnifying glass in her hand that Solar had never seen her use, and was going over the edges of Solar's page with it slowly, the way you'd go over a map looking for a town you'd been told was there." },
       { s: 'elizabeth', f: 'serious', t: "The margins. I've been looking at the page. I should have been looking around it." },
@@ -233,8 +197,7 @@ window.FEMC_STORY_KIT.badEnding = [
           { s: 'elizabeth', f: 'neutral', t: "I could. I won't. It's not mine to clean, any more than the page is mine to write." }
         ] }
       ] },
-      { s: 'elizabeth', f: 'serious', t: "And Solar. I looked for the girl in the porter's coat. Every guest has a page. I've been through the whole book twice. She has none. Not a blank one. None. It is as though she were printed on the back of somebody else's." }
-    ] },
+      { s: 'elizabeth', f: 'serious', t: "And Solar. I looked for the girl in the porter's coat. Every guest has a page. I've been through the whole book twice. She has none. Not a blank one. None. It is as though she were printed on the back of somebody else's." },
     { n: "On the walk home she passed the station and didn't go up. She stood at the bottom of the stairs for a long time looking at the lit platform, and didn't go up, and didn't know why, except that for the first time since April she was afraid of what she'd find on the bench, and more afraid of what she wouldn't." }
   ] },
 

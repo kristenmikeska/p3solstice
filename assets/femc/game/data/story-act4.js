@@ -197,8 +197,7 @@
     { battle: { id: 'hermit', op: 'hermit', title: 'The Hermit', desc: 'A Shadow in a shell at the foot of the tower, waiting them out.', forced: true, kind: 'operation' } },
     { music: 'night' },
     { n: "Afterward, in the last quarter of the hour, the city was very quiet. Solar stood a step behind the others in the courtyard at the foot of the tower with the ash coming down soft as snow, and listened, and found she was listening for something specific, and didn't know what." },
-    { n: "At the edge of the courtyard a man in a green headband was sitting cross-legged on the pavement in front of a coffin, sketching it, fast, with a pen, in a book balanced on his knee, his whole face lit up with a delight so pure it was almost obscene." },
-    { n: "And somewhere past him, down the long road back toward the station, at the very end of it, a small figure in a coat too big for her, pointing." },
+    { n: "And down the long road back toward the station, at the very end of it, a small figure in a coat too big for her, pointing." },
     { s: 'fuuka', f: 'surprised', t: "Wait. Everybody, wait. Do you hear that?" },
     { n: "Nobody moved. And over the city, all at once, from everywhere and nowhere, a bell rang." },
     { n: "Just once. Small and clear and gold, the size of a bell you'd hang on a cat's collar, but it went out over the whole of Iwatodai like it was ringing in the sky itself, and the hair stood up on Solar's arms, because she'd heard it before. On the rug in her room on Sunday night. In the tower, every time she summoned, under the crack of the Evoker, so faint she'd been sure it was only her." },
@@ -622,8 +621,8 @@
     { place: 'Iwatodai Dorm · Rooftop', time: 'Night · 2 AM', music: 'night' },
     { n: "He was alive. Stable, the doctor said, at half past one, in a corridor that smelled of floor polish. Alive and stable and not waking up. Nobody could tell them when. Nobody could tell them if." },
     { n: "Solar couldn't go inside the dorm. It was too full of people being quiet. She went up to the roof in the rain and stood at the railing in it, not minding, and looked out over the water toward Port Island." },
-    { n: "On the roof of the building across the street, the old office block with the broken sign, a woman was lying flat along the parapet in the rain. Long and dark and still, with skin like a bruise in the streetlight and a rifle as long as she was laid out in front of her, the scope turned toward the bay. She'd been there, Solar thought, through all of it. She'd watched the whole thing from up there and not moved, the way you'd watch weather." },
-    { n: "The woman turned her head. She looked straight across the street at Solar, at the rain, at the armband, without any expression at all. Then she lifted the rifle off the parapet, folded it somehow into something smaller, and rolled backward off the roof into the dark, gone, and on the corner below, under the streetlight, a small figure in a coat too big for her was standing in the rain, pointing up the street, and then she wasn't." },
+    // Nov 26 2026 (Kat): the woman on the roof across the street was a removed visitor (Widowmaker); Wren stays.
+    { n: "On the corner below, under the streetlight, a small figure in a coat too big for her was standing in the rain, looking up at the dorm roof. At her. Then she lifted one long sleeve and pointed up the street, toward the hospital, and then she wasn't." },
     { n: "Solar stayed until she was shaking. Then she went down and found Ken sitting in the dark kitchen, and sat with him, and neither of them said anything until it was light." }
   ] },
 

@@ -64,14 +64,6 @@ window.FEMC_PORTRAITS = {
   "serious",
   "surprised"
  ],
- "mercy": [
-  "blushing",
-  "happy",
-  "neutral",
-  "sad",
-  "serious",
-  "surprised"
- ],
  "mitsuru": [
   "happy",
   "neutral",
@@ -104,39 +96,7 @@ window.FEMC_PORTRAITS = {
   "serious",
   "surprised"
  ],
- "aphrodite": [
-  "flustered",
-  "happy",
-  "neutral",
-  "sad",
-  "serious",
-  "surprised"
- ],
  "haechan": [
-  "flustered",
-  "happy",
-  "neutral",
-  "sad",
-  "serious",
-  "surprised"
- ],
- "judy": [
-  "flustered",
-  "happy",
-  "neutral",
-  "sad",
-  "serious",
-  "surprised"
- ],
- "kiriko": [
-  "flustered",
-  "happy",
-  "neutral",
-  "sad",
-  "serious",
-  "surprised"
- ],
- "sebastian": [
   "flustered",
   "happy",
   "neutral",
@@ -173,20 +133,6 @@ window.FEMC_PORTRAITS = {
   "happy",
   "neutral",
   "sad",
-  "serious",
-  "surprised"
- ],
- "widowmaker": [
-  "flustered",
-  "happy",
-  "neutral",
-  "sad",
-  "serious",
-  "surprised"
- ],
- "abigail": [
-  "happy",
-  "neutral",
   "serious",
   "surprised"
  ],
@@ -234,12 +180,6 @@ window.FEMC_PORTRAITS = {
   "sad",
   "serious"
  ],
- "genji": [
-  "happy",
-  "neutral",
-  "sad",
-  "serious"
- ],
  "karlach": [
   "happy",
   "neutral",
@@ -253,18 +193,6 @@ window.FEMC_PORTRAITS = {
   "sad",
   "serious",
   "surprised"
- ],
- "rohan": [
-  "happy",
-  "neutral",
-  "sad",
-  "serious"
- ],
- "sam": [
-  "happy",
-  "neutral",
-  "sad",
-  "serious"
  ],
  "saori": [
   "flustered",
@@ -286,19 +214,7 @@ window.FEMC_PORTRAITS = {
   "sad",
   "serious"
  ],
- "ares": [
-  "happy",
-  "neutral",
-  "sad",
-  "serious"
- ],
  "evelyn": [
-  "happy",
-  "neutral",
-  "sad",
-  "serious"
- ],
- "panam": [
   "happy",
   "neutral",
   "sad",
@@ -323,24 +239,6 @@ window.FEMC_PORTRAITS = {
   "serious"
  ],
  "ashley": [
-  "happy",
-  "neutral",
-  "sad",
-  "serious"
- ],
- "josuke": [
-  "happy",
-  "neutral",
-  "sad",
-  "serious"
- ],
- "koichi": [
-  "happy",
-  "neutral",
-  "sad",
-  "serious"
- ],
- "jotaro": [
   "happy",
   "neutral",
   "sad",

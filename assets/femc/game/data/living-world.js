@@ -40,9 +40,6 @@ window.FEMC_GAME_LODGING = {
     { cg: 'story-birthday-surprise' },
     { s: 'junpei', f: 'happy', t: "HAPPY BIRTHDAY!" },
     { n: "All of them. Junpei with a party popper he'd set off half a second early, so that the streamers landed on Yukari. Yukari picking them out of her hair and laughing anyway. Akihiko holding the cake out in both hands, every candle already lit, with tremendous seriousness, as if he'd been put in charge of a detonation; it leaned noticeably to the left and said *HAPPY BIRTHDAY SOLAR* in pink icing with the last two letters squeezed small against the edge. Fuuka at his elbow with her hands hovering under the plate, ready to catch it if it tried to escape. Mitsuru by the sofa, very straight, clapping in a measured way. And Koromaru, the white dog from the shrine steps, who did not live here and was certainly not allowed in the lounge, in a paper party hat with paw prints on it, tail going like a flag. Junpei said later he'd been bribed down the hill with a hot dog, and that it was worth it." },
-    { ifMet: 'kiriko', then: [{ n: "Kiriko on the arm of the sofa in her hoodie, ringing a little bell she'd brought from the shrine every time anyone said the word birthday." }] },
-    { ifMet: 'mercy', then: [{ n: "Mercy by the window with a glass of something and the warm, slightly amused face of a woman who'd been to a great many parties and liked this one." }] },
-    { ifMet: 'sebastian', then: [{ n: "Sebastian in the corner by the door, as close to the exit as a person could get while still technically being at a party, holding a wrapped square that was very obviously a CD." }] },
     { s: 'solar', f: 'surprised', t: "...It's my birthday?" },
     { n: "The lounge went quiet. Junpei's second party popper drooped." },
     { cg: null },
@@ -72,9 +69,6 @@ window.FEMC_GAME_LODGING = {
     { gift: { from: 'Junpei', item: { medicine: 3 } } },
     { s: 'fuuka', f: 'happy', t: "And... the cake. That's mine. And this. It's a recording. The roof at night, before the hour. I thought, you're always up there, but you're always there alone, so. Now you can hear it from anywhere." },
     { gift: { from: 'Fuuka', id: 'recorder', keepsake: 'a recording of the dorm roof at night' } },
-    { ifMet: 'kiriko', then: [{ gift: { from: 'Kiriko', id: 'omamori', keepsake: 'a birthday omamori (the good paper)' } }] },
-    { ifMet: 'mercy', then: [{ gift: { from: 'Mercy', item: { revival_bead: 1 } } }] },
-    { ifMet: 'sebastian', then: [{ gift: { from: 'Sebastian', id: 'cd', keepsake: 'a burned CD with no tracklist' } }] },
     { ifMet: 'shinjiro', then: [
       { n: "There was a box on the front step when Junpei went out to take the rubbish down. A plain white box, no card, no name. Inside it was a second cake, small and square and perfect, the kind of cake a person makes when they've made a great many and know exactly what they're doing, and Akihiko looked at it for a long moment and then laughed under his breath and didn't say whose it was." },
       { s: 'akihiko', f: 'happy', t: "He'll say he didn't make it. Thank him anyway. It'll drive him crazy." }

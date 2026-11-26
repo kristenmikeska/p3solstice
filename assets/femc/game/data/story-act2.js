@@ -8,7 +8,7 @@ window.FEMC_STORY_KIT ||= (() => {
   const anyMet = (f, ids) => ids.map(id => ({ ifMet: id, then: [set(f)] }));
   // Sets flag f if every flag in one of the groups is set (an OR of ANDs).
   const anyOf = (f, groups) => groups.map(g => ({ ifFlag: g, then: [set(f)] }));
-  const VISITORS = ['kiriko', 'kuromi', 'mercy', 'sebastian', 'aphrodite', 'judy', 'rohan', 'widowmaker'];
+  const VISITORS = ['kuromi']; // Nov 26 2026 (Kat): the other seven visitor links were removed
   return { set, anyRank, anyMet, anyOf, VISITORS };
 })();
 
@@ -255,13 +255,11 @@ window.FEMC_STORY_KIT ||= (() => {
     { n: "They walked home. The hour still had forty minutes left in it, and the city lay under the green like a photograph of a city, every window dark, every streetlight dead, coffins standing upright at the bus stop and outside the convenience store and in the doorway of the bakery like a queue for something that would never open." },
     { n: "Solar walked a step behind the others, the way she always did, and counted, the way she always did. Coffin. Coffin. Lamppost. Coffin. A puddle full of the moon. Coffin." },
     { n: "Then something that wasn't." },
-    { n: "On the steps of the little shrine on the corner, where there was only ever stone and moss, a fox was sitting. A fox made of light, gold and soft-edged, with more tails than a fox should have, flicking, and its head turned to watch them pass, and it was the only thing on that whole street that was moving in color." },
-    { cg: 'story-city-of-the-awake' },
-    { n: "Further on, a woman in white was kneeling on the pavement beside somebody who had fallen, her hand on their back, talking to them low and steady, and Solar could have sworn that for a moment there was light behind the woman's shoulders in the shape of something folded. A boy in a black hoodie stood under the awning of a closed electronics shop with his hands jammed in his pockets, looking up at the green rain still dripping off the edge of it with the face of somebody whose day had been bad for a long time before this. And high up, on the roof of a pachinko parlor, a small figure in a jester's hat was standing on the very edge with her fists on her hips, glaring down at the whole city like it had personally been rude to her." },
-    { n: "Not coffins. Awake. In the hour, where nobody was awake but them." },
-    { cg: null },
+    // Nov 26 2026 (Kat): the fox, the woman in white and the hoodie boy were removed visitors; the city CG showed them, so it's gone.
+    { n: "High up, on the roof of a pachinko parlor, a small figure in a jester's hat was standing on the very edge with her fists on her hips, glaring down at the whole city like it had personally been rude to her. Her shadow lay across the dead sign in the green light, long and black and moving, because she was moving, tapping one foot." },
+    { n: "Not a coffin. Awake. In the hour, where nobody was awake but them." },
     { n: "Solar stopped walking. Nobody else did. Junpei was saying something to Yukari about pizza, and Yukari was saying no, and Mitsuru was on the radio to nobody, out of habit, and Akihiko was carrying Fuuka very carefully over a cracked bit of pavement, and none of them looked up." },
-    { n: "And at the very end of the street, where it met the main road, so small and far away she nearly missed it, there was a girl in a coat too big for her, standing on the corner, pointing. Pointing the boy in the hoodie down a side street, patiently, the way you'd give directions to a tourist. He nodded and went. When Solar looked back, the corner was empty." },
+    { n: "And at the very end of the street, where it met the main road, so small and far away she nearly missed it, there was a girl in a coat too big for her, standing on the corner, pointing. Pointing down a side street, patiently, the way you'd give directions to a tourist, at somebody Solar couldn't see. She held the pose a moment longer, as if whoever it was had stopped to say thank you. Then she put her hand back in her pocket. When Solar looked back, the corner was empty." },
     { s: 'fuuka', f: 'sad', t: "...There are people out there." },
     { n: "She said it into Akihiko's back, half asleep, her eyes still shut. He stopped." },
     { s: 'fuuka', f: 'neutral', t: "Lots of them. I can hear them. Like voices in the next room. They aren't... they aren't coffins. They're awake. They're all so far from home." },

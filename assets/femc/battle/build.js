@@ -65,7 +65,7 @@ window.FemcBuild = (() => {
     ['nag_mint', 'mint-flowers', 'Mint Blossom', 3, 62, 0, { spRegen: 4, heal: 10 }, 'A mint ribbon, white flowers and a strawberry charm. 4 SP back each turn, and healing +10%.', ['Tartarus chests (Arqa and up)', 'Shuffle Time · Swords']],
     ['nag_lock', 'crimson-lock', 'Crimson Lock', 3, 66, 0, { bind: 20, ail: 15 }, 'A padlock and its key on a crimson shaft. The Golden Rope binds 20% more often; her ailments land 15% more.', ['Locked chests (Arqa and up)', 'Shuffle Time · Swords']],
     ['nag_moon', 'moon-and-stars', 'Moon and Stars', 4, 82, 0, { el: { light: 20 }, insta: 10 }, 'Navy lacquer, a crescent and a ringed planet. Light skills +20%; Hama lands 10% more often.', ['The Lovers (first clear)', 'Shuffle Time · Swords']],
-    ['nag_fox', 'autumn-fox', 'Autumn Fox', 4, 84, 0, { crit: 12, critX: 20 }, 'Maple leaves and a fox charm. Critical rate +12%, and critical hits deal 20% more.', ['Kiriko’s bond (rank 6)']],
+    ['nag_fox', 'autumn-fox', 'Autumn Fox', 4, 84, 0, { crit: 12, critX: 20 }, 'Maple leaves and a fox charm. Critical rate +12%, and critical hits deal 20% more.', ['Locked chests (Arqa and up)']],
     ['nag_kitty', 'pink-kitty', 'Pink Kitty', 4, 80, 0, { heal: 25, nullAil: ['charm'] }, 'A pink ribbon, a kitty charm and an apple. Healing +25%, and Solar can’t be Charmed.', ['Kuromi’s bond (rank 7)']],
     ['nag_rose', 'black-rose', 'Black Rose', 5, 104, 0, { el: { dark: 20 }, crit: 8, insta: 10 }, 'Red roses, a skull and a chain. Dark skills +20%, crits +8%, Mudo lands 10% more often.', ['The Hermit (first clear)', 'Shuffle Time · Swords']],
     ['nag_butterfly', 'violet-butterfly', 'Violet Butterfly', 5, 100, 11000, { evade: 12, stats: { ag: 4 }, th: 20 }, 'Lavender silk and a blue butterfly. +4 Ag, big evasion, and her Theurgy fills 20% faster.', ['Mayoido Antiques (tier 5)', 'Shuffle Time · Swords']],
@@ -237,7 +237,7 @@ window.FemcBuild = (() => {
     'ak_midnight', 'yk_angel', 'jp_cleaver', 'mt_crest', 'ag_butterfly', 'km_kunai', 'sj_ember']);
   // Locked chests can hold Crimson Lock and Widow's Kiss; Shuffle Time's Swords and the bosses below give the rest.
   // Batch 23: one for each of S.E.E.S. but Shinjiro (a chest can open long after he's gone). map.js rollChest takes tier <= block + 2.
-  if (D.map && D.map.chest) D.map.chest.lockedRare = D.map.chest.lockedRare.concat(['nag_lock', 'hk_widow', 'jw_jade', 'jh_capitalized', 'mj_hitscan',
+  if (D.map && D.map.chest) D.map.chest.lockedRare = D.map.chest.lockedRare.concat(['nag_lock', 'nag_fox', 'hk_widow', 'jw_jade', 'jh_capitalized', 'mj_hitscan',
     'ak_lightning', 'yk_moon', 'jp_neon', 'mt_gold', 'ag_wing', 'km_tag']);
   // The Black Rose was Astarion's rank-8 gift until his link was removed (2026-10-21); it's the Hermit's now.
   // A first clear can leave more than one (Fortune: Solar's Prism Orb and Jihoon's Treasure).
@@ -665,7 +665,7 @@ window.FemcBuild = (() => {
     return R() < SH.chance ? 'chance' : null;
   }
   const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
-  /* A hand. ctx: { tier (1-7), extra (Kiriko's Good Fortune), hard, boss } */
+  /* A hand. ctx: { tier (1-7), extra (one more card), hard, boss } */
   // lucky (Proficiency 15, story fights; 2026-11-14): minor cards one rank higher, and a better shot at a Major Arcana (+0.1).
   function deal(R, { tier = 1, extra = 0, hard = false, boss = false, practice = false, plumes = !practice, lucky = false } = {}) {
     const n = SH.hand + extra, hand = [];
@@ -827,38 +827,6 @@ window.FemcBuild = (() => {
     ['shinjiro', 10, 'Hard Way Home', 'max', { hardWay: { dmg: 0.4, below: 0.3 } }, 'Below 30% HP, Solar’s physical damage is +40% and she can’t be knocked Down.'],
     ['shinjiro', 15, 'Up to the Knuckle', 'daily', { weekly: 'uptoknuckle', stat: { kindness: 2 }, dow: 0 }, 'Once a week (Sundays), Solar cooks from the recipe card: +2 Kindness, without using any free time.'],
     // ── Visitors
-    ['kiriko', 2, 'Omikuji Pull', 'daily', { omikuji: {} }, 'Drawing a fortune at the shrine is free, and the Great Blessing comes up twice as often.'],
-    ['kiriko', 4, 'Fox Spirit', 'tartarus', { foxSpirit: 0.2 }, 'Taking the stairs heals the party 20% HP.'],
-    ['kiriko', 6, 'Swift Step', 'assist', { swiftStep: { below: 0.25, heal: 0.3 }, gift: 'nag_fox' }, 'Once per battle, when an ally drops below 25% HP, Kiriko blinks in and heals them 30%. She also gives Solar the Autumn Fox naginata.'],
-    ['kiriko', 8, 'Good Fortune', 'battle', { goodFortune: 1 }, 'Shuffle Time shows one extra card.'],
-    ['kiriko', 10, 'Protective Suzu', 'max', { learn: 'protective_suzu', suzuHalf: 0.5 }, 'Solar learns Protective Suzu even without the Bell branch, and it costs her half the SP: the party can’t be hurt until their next turn, and every ailment is cured.'],
-    ['mercy', 2, 'House Call', 'daily', { freeAct: ['clinic'], shopOff: { shop: 'aohige', pct: 10 } }, 'Clinic visits are free, and Aohige Pharmacy is 10% off.'],
-    ['mercy', 4, 'Blue Beam', 'battle', { blueBeam: {} }, 'The first heal Solar casts each battle also gives the target attack up.'],
-    ['mercy', 6, 'Field Medicine', 'tartarus', { fieldMedicine: 0.3 }, 'Healing items restore 30% more.'],
-    ['mercy', 8, 'Resurrect', 'assist', { resurrect: { hp: 0.5 } }, 'Once per battle, the first ally to fall is revived with 50% HP at the end of that turn.'],
-    ['mercy', 10, 'Valkyrie', 'max', { learn: 'valkyrie' }, 'Solar learns Valkyrie (once per battle): for 3 turns, her single-target heals reach the whole party and she regains 4 SP a turn.'],
-    ['sebastian', 2, 'Rain Check', 'daily', { rainCheck: 1 }, 'On rainy days, every social stat gain is +1.'],
-    ['sebastian', 4, 'Optimize', 'battle', { optimize: { cut: 0.1 } }, 'Solar’s skills cost 10% less SP.'],
-    ['sebastian', 7, 'Back Roads', 'tartarus', { backRoads: {} }, 'Once per floor, the party can skip one room and move two steps, and the Reaper’s counter doesn’t move.'],
-    ['sebastian', 10, 'Save Point', 'max', { savePoint: {} }, 'Once per night, if the party falls, they wake at the last access point with items and EXP kept instead of a Game Over.'],
-    ['aphrodite', 2, 'Glow Up', 'daily', { actStat: { bathhouse: { charm: 2 } } }, 'The bathhouse gives +2 more Charm.'],
-    ['aphrodite', 4, 'Kiss', 'assist', { kiss: { share: 0.3 } }, 'Each battle, Solar is bonded to the ally with the lowest HP. Whenever Solar heals anyone, that ally also gets 30% of the heal.'],
-    ['aphrodite', 7, 'Back Off!', 'assist', { backOff: { chance: 0.5 } }, 'Once per battle, the first foe to land a physical hit on Solar is shoved back and loses its next turn (50%).'],
-    ['aphrodite', 10, 'Undying Love', 'max', { learn: 'undying_love' }, 'Solar learns Undying Love (once per battle): for 2 turns, Solar and one ally can’t drop below 1 HP.'],
-    ['judy', 2, 'Edit Mode', 'assist', { editMode: 1 }, 'The turn-order strip shows one turn further ahead (Shadows’ HP bars and buffs are always on show already).'],
-    ['judy', 4, 'Tech Savvy', 'tartarus', { techSavvy: 1 }, 'Locked chests roll one extra item.'],
-    ['judy', 6, 'Editing Bay', 'daily', { dormStat: { proficiency: 1 } }, 'Evening activities at the dorm (studying, reading, cooking, the garden, the desk, walking Koromaru) give +1 Proficiency.'],
-    ['judy', 8, 'Hotwire', 'assist', { hotwire: { th: 10 } }, 'A Shift also gives the receiver +10 Theurgy.'],
-    ['judy', 10, 'Feel Everything', 'max', { feelEverything: { sp: 3 } }, 'Solar’s crits and weakness hits each restore 3 SP.'],
-    ['rohan', 2, 'Speed Reader', 'daily', { speedReader: 1 }, 'Books take one fewer night to finish (at least one).'],
-    ['rohan', 4, 'Heaven’s Door', 'assist', { heavensDoor: { turns: 3 } }, 'Once per battle, Rohan writes a rule into one Shadow: it can’t target Solar for 3 turns.'],
-    ['rohan', 7, 'Sketch the Floor', 'tartarus', { sketchFloor: {} }, 'Floors Solar has cleared before start with the whole map revealed on later climbs.'],
-    ['rohan', 10, 'No! I Refuse!', 'max', { noRefuse: {} }, 'Once per battle, Solar flatly refuses one ailment or instant kill, and it fails.'],
-    ['widowmaker', 2, 'Infra-Sight', 'tartarus', { infraSight: {} }, 'Every Shadow room on the floor is shown, with strong groups marked.'],
-    ['widowmaker', 4, 'Venom Mine', 'assist', { venomMine: { chance: 0.5 } }, 'Each battle, one random foe starts Poisoned (50%).'],
-    ['widowmaker', 6, 'Grappling Hook', 'tartarus', { grapple: 2 }, 'Escaping a normal fight always works, and the Reaper loses 2 extra steps afterward.'],
-    ['widowmaker', 8, 'Headshot', 'battle', { headshot: { crit: 10 } }, 'Solar’s Pierce attacks (her naginata) crit 10% more often.'],
-    ['widowmaker', 10, 'Widow’s Kiss', 'max', { learn: 'widows_kiss' }, 'Solar learns Widow’s Kiss: severe Pierce damage to one foe. It ignores Resist and always crits a foe that hasn’t acted this round.'],
     // ── Searchers
     ['hanni', 2, 'Mom Mode', 'daily', { momMode: 1 }, 'Once a week, Solar wakes up Good instead of Tired after a Tartarus night (there’s fruit waiting).'],
     ['hanni', 4, 'Tea Time', 'tartarus', { teaTime: 0.15 }, 'Access points restore 15% HP and SP.'],
@@ -1005,8 +973,9 @@ window.FemcBuild = (() => {
   ];
   const PERKS = P.map(([link, rank, name, type, fx, desc, stub]) => ({ id: `${link}-${rank}`, link, rank, name, type, fx: fx || {}, desc, stub: stub || null, kat: /^Kat’s perk/.test(desc) }));
   D.perks = PERKS;
-  /* MAX skills (and Kiriko's Protective Suzu tie-in). fangs_out, cross_slash, warding_bond and suplex belonged to links removed
-     on 2026-10-21 (Astarion, Cloud, Shadowheart, Leon): no perk teaches them now, but an old save may have them learned, so they stay. */
+  /* MAX skills. fangs_out, cross_slash, warding_bond and suplex belonged to links removed on 2026-10-21 (Astarion, Cloud,
+     Shadowheart, Leon); valkyrie, undying_love and widows_kiss to links removed on 2026-11-26 (Mercy, Aphrodite, Widowmaker):
+     no perk teaches them now, but an old save may have them learned, so they stay. */
   Object.assign(D.skills, {
     grand_slam: { name: 'Grand Slam', el: 'strike', type: 'dmg', target: 'one', power: 118, cost: { hp: 14 }, crit: 10, critDown: true, desc: 'Junpei’s swing. Heavy strike damage to one foe; always a critical against a Down foe.' },
     frozen_verdict: { name: 'Frozen Verdict', el: 'ice', type: 'dmg', target: 'all', power: 70, cost: { sp: 22 }, ail: { id: 'freeze', chance: 0.45 }, desc: 'Mitsuru’s verdict. Medium ice damage to all foes, with a high chance to Freeze.' },
@@ -1103,10 +1072,10 @@ window.FemcBuild = (() => {
   /* Who each link is, for cut-ins in the battle frame (the life sim's link files aren't loaded there): name, portrait face. */
   const WHO = {};
   [['akihiko', 'Akihiko', 'happy'], ['yukari', 'Yukari', 'neutral'], ['junpei', 'Junpei', 'happy'], ['mitsuru', 'Mitsuru', 'neutral'], ['fuuka', 'Fuuka', 'happy'],
-    ['aigis', 'Aigis', 'happy'], ['ken', 'Ken', 'happy'], ['koromaru', 'Koromaru', 'happy'], ['shinjiro', 'Shinjiro', 'neutral'], ['kiriko', 'Kiriko', 'happy'],
-    ['mercy', 'Mercy', 'happy'], ['sebastian', 'Sebastian', 'happy'], ['aphrodite', 'Aphrodite', 'happy'],
-    ['judy', 'Judy', 'happy'], ['rohan', 'Rohan', 'serious'],
-    ['widowmaker', 'Widowmaker', 'serious'], ['hanni', 'Hanni', 'happy'], ['hyein', 'Hyein', 'happy'], ['jaehyun', 'Jaehyun', 'happy'], ['minji', 'Minji', 'happy'],
+    ['aigis', 'Aigis', 'happy'], ['ken', 'Ken', 'happy'], ['koromaru', 'Koromaru', 'happy'], ['shinjiro', 'Shinjiro', 'neutral'], 
+    
+    
+    ['hanni', 'Hanni', 'happy'], ['hyein', 'Hyein', 'happy'], ['jaehyun', 'Jaehyun', 'happy'], ['minji', 'Minji', 'happy'],
     ['mark', 'Mark', 'neutral'], ['haechan', 'Haechan', 'happy'], ['yunjin', 'Yunjin', 'happy'], ['jungwon', 'Jungwon', 'serious'], ['jihoon', 'Jihoon', 'happy'],
     ['junkyu', 'Junkyu', 'happy'], ['sunoo', 'Sunoo', 'happy'], ['cherry', 'Cherry', 'neutral'], ['rio', 'Rio', 'happy'], ['saori', 'Saori', 'neutral'],
     ['ann', 'Ann', 'happy'], ['haru', 'Haru', 'happy'], ['kasumi', 'Kasumi', 'happy'], ['kuromi', 'Kuromi', 'happy'], ['mymelody', 'My Melody', 'happy'],

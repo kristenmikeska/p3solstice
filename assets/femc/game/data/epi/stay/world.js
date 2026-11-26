@@ -60,7 +60,7 @@
         ['Hanlim', 'flashback-hamlim-hallway', null],
         ['Port Island · Seaside Park · Hanami', 'epi-st-seaside-hanami', null], // batch 80: the hanami event only; other park scenes keep the main rule
         ['Iwatodai Station · Bench', 'epi-tr-station-bench', null], // batch 80 (the true coda's bench art): the concourse's last bench
-        // The days pass (Nov 5 2026): the hospital's courtyard and roof have the main game's art (Mercy's link uses both); without
+        // The days pass (Nov 5 2026): the hospital's courtyard and roof have the main game's art; without
         // these they fell through to the hallway rule (shinjiro-2's courtyard).
         ['Tatsumi Memorial Hospital · Courtyard', 'hospital-outside', null],
         ['Tatsumi Memorial Hospital · Rooftop', 'hospital-rooftop', null],
