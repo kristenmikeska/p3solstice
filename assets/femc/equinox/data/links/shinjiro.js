@@ -73,7 +73,7 @@
      boy who stays" (burned); the voice at the roof door is the one he heard behind the Strip two years before P3 (never named;
      Ken is never told); a frost handprint on the warm side of the stairwell door; the rope burn; the tempering lesson; the
      list for Thursday; the folding chairs from the command room; the tomato in a peach tin, PUSHY (hers).
-     CG comments: eqx-toward-the-light, eqx-the-slow-one, eqx-tempered, eqx-two-chairs. BG comment: eqx-gym-door-night
+     CG comments: eqx-toward-the-light, eqx-the-slow-one, eqx-tempered, eqx-shinjiro-two-chairs. BG comment: eqx-gym-door-night
      (stand-in portisland-station-night). New bg used: eqx-shinjiro-room (his room; was green-bedroom in ranks 8–9).
      afterMax: five entries now, gated by flags / noFlags (see the comment above them). */
 (window.FEMC_GAME_LINKS ||= []).push({
@@ -2030,8 +2030,8 @@
       { s: 'shinjiro', f: 'neutral', t: "Practice." },
       { n: "He sat down. His weight on the left, then the rest of him. He put his hands on his knees, and then in his coat pockets, and then on his knees again, a man who didn't know what you did with your hands when you weren't doing anything. She sat down in the other one. The metal was cold through her skirt. The bay went on doing the orange thing." },
       { n: "They did nothing. For a long time. It was the hardest thing she'd seen him do all year, harder than the pan, harder than the pencil, and he did it, sitting in a cold folding chair on a roof in February with his jaw set, doing nothing on purpose, the way he'd once held a full pan out at arm's length in the light and counted to ten." },
-      // CG: eqx-two-chairs — a dormitory rooftop at dusk in late winter, an orange sky over a bay and an island skyline, bare planters of wet dirt with leaning stakes; two old metal folding chairs set an arm's length apart facing the water, a tall young man in a long mended coat sitting stiffly in one with his hands on his knees, a girl in the other, both doing nothing at all.
-      { cg: 'eqx-two-chairs' },
+      // CG: eqx-shinjiro-two-chairs — a dormitory rooftop at dusk in late winter, an orange sky over a bay and an island skyline, bare planters of wet dirt with leaning stakes; two old metal folding chairs set an arm's length apart facing the water, a tall young man in a long mended coat sitting stiffly in one with his hands on his knees, a girl in the other, both doing nothing at all.
+      { cg: 'eqx-shinjiro-two-chairs' },
       { s: 'shinjiro', f: 'neutral', t: "...This is terrible. How do people do this." },
       { s: 'solar', f: 'happy', t: "You're doing it." },
       { s: 'shinjiro', f: 'neutral', t: "I'm sitting here thinking about rice. That's not doing nothing. That's doing rice in my head." },

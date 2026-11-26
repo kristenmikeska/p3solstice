@@ -31,7 +31,7 @@ window.FEMC_GAME_FLAGS = {
     'asks.haechan', 'asks.solar.plums', 'asks.solar.persimmons', 'asks.solar.spring',
     // Round 2 (Nov 16): the summer arrivals' rank 3 asks and the parents' rank 1 asks.
     'asks.chaewon', 'asks.danielle', 'asks.eunchae', 'asks.fuuka-chenle', 'asks.hateclub', 'asks.jaemin-sunoo', 'asks.kazuha',
-    'asks.mark', 'asks.parents-hoax', 'asks.parents-runners', 'asks.sakura', 'asks.trio',
+    'asks.mark', 'asks.parents-hoax', 'asks.parents-runners', 'asks.parents-strangers', 'asks.sakura', 'asks.trio',
     // Ranks 7-8 (Nov 17): Mrs. Oka's asks of Solar.
     'asks.solar.name', 'asks.solar.room',
     // Act V (data/story-act5.js): Solar's last ask (3/3) and Christmas Eve's pick (core.js reads `xmas` for the clears list).
