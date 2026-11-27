@@ -274,7 +274,18 @@ window.FEMC_GAME_FLAGS = {
     'eqx-bday-oka-fridge', 'eqx-bday-oka-shinji', 'eqx-bday-gift-akihiko', 'eqx-bday-gift-fuuka', 'eqx-bday-gift-jaehyun',
     'eqx-bday-gift-yunjin', 'eqx-bday-gift-seoul', 'eqx-bday-gift-sisters', 'eqx-bday-gift-minji', 'eqx-bday-gift-ken',
     'eqx-bday-gift-mitsuru', 'eqx-bday-gift-junpei', 'eqx-bday-hc-receipt', 'eqx-bday-hc-woke', 'eqx-bday-jw-hour',
-    'eqx-bday-aki-uncounted', 'eqx-bday-jihoon-step', 'eqx-bday-minji-capped', 'eqx-bday-shinji-cake'],
+    'eqx-bday-aki-uncounted', 'eqx-bday-jihoon-step', 'eqx-bday-minji-capped', 'eqx-bday-shinji-cake',
+    // Birthdays (data/birthdays.js; nothing outside it reads them; eqx-bd-hc-day is read by its own 6/6 late event).
+    'eqx-bd-hyein-meter', 'eqx-bd-aigis-candles', 'eqx-bd-minji-burned', 'eqx-bd-minji-filmed', 'eqx-bd-rio-serve',
+    'eqx-bd-cherry-first', 'eqx-bd-hc-day', 'eqx-bd-hc-cooked', 'eqx-bd-hc-taught', 'eqx-bd-hc-receipt', 'eqx-bd-hc-sang',
+    'eqx-bd-hc-late-clock', 'eqx-bd-hc-late-said', 'eqx-bd-junpei-bet', 'eqx-bd-yukari-kept', 'eqx-bd-yukari-typed',
+    'eqx-bd-jaehyuk-sang', 'eqx-bd-chaewon-none', 'eqx-bd-mark-unheard', 'eqx-bd-mark-fifth', 'eqx-bd-jaemin-bought',
+    'eqx-bd-kazuha-barre', 'eqx-bd-shinji-taste', 'eqx-bd-asahi-dog', 'eqx-bd-junkyu-ticked', 'eqx-bd-ken-shared',
+    'eqx-bd-aki-lap', 'eqx-bd-miseon-leaned', 'eqx-bd-miseon-garlic', 'eqx-bd-hanni-counted', 'eqx-bd-yunjin-word',
+    'eqx-bd-yunjin-mud', 'eqx-bd-jaesang-key', 'eqx-bd-fuuka-egg', 'eqx-bd-eunchae-candid', 'eqx-bd-eunchae-both',
+    'eqx-bd-chenle-everyone', 'eqx-bd-kim-sang', 'eqx-bd-sunghoon-ice', 'eqx-bd-niki-ate', 'eqx-bd-niki-sang',
+    'eqx-bd-taejoon-stirred', 'eqx-bd-taejoon-carried', 'eqx-bd-mitsuru-folder', 'eqx-bd-mitsuru-roof', 'eqx-bd-jungwon-off',
+    'eqx-bd-jungwon-can', 'eqx-bd-saori-read', 'eqx-bd-saori-three', 'eqx-bd-jaehyun-ran', 'eqx-bd-jaehyun-counted'],
   // The ending's name (Act V: data/endings.js; the flag the 3/5 finale or 12/24 set).
   endingName: f => f['eqx-end-bad'] ? 'it’s only me' : f['eqx-end-equinox'] ? 'sun and moon' : f['eqx-end-R'] ? 'the long way round'
     : f['eqx-end-S'] ? 'before the tide' : f['eqx-end-H'] ? 'a life nobody arranged' : 'here, again'
