@@ -1150,7 +1150,7 @@
       { ifFlag: 'eqx-minji-tape-kept', then: [
         { s: 'minji', f: 'neutral', t: "I kept the card from October. You know I did. In the drawer with the lens cloths. I didn't show anybody. I watched it once more on the twenty-second, after the tin, and threw up in the guesthouse sink, and Jaehyun held my hair. He's very good at holding hair. He's had practice." }
       ] },
-      { s: 'minji', f: 'neutral', t: "Your dad's coming. This afternoon. The Runners one. He asked if he could see the tapes. Not the glove. Not the edges. You." },
+      { s: 'minji', f: 'neutral', t: "Your dad's coming. This afternoon. The New York one. He asked if he could see the tapes. Not the glove. Not the edges. You." },
       { s: 'minji', f: 'sad', t: "He said he hasn't got a single picture of you from this year. He said *I've seen her every day and I haven't got one picture*. He said it like it was a crime he'd committed." },
       { choose: [
         { t: "Then show him. All of them.", notes: 3, then: [
@@ -1287,7 +1287,7 @@
       { s: 'minji', f: 'neutral', t: "They used to grow. In the autumn. Danielle filmed it. Every night one more lamp than there was bridge for. Sixty-one. Sixty-four. Seventy." },
       { s: 'minji', f: 'neutral', t: "Since the twentieth they don't. There's sixty. There's just sixty. They just come on. I don't know what that means. I'm not going to find out. I'm just going to watch them come on." },
       { n: "They watched them come on. Sixty. Neither of them counted out loud." },
-      { s: 'minji', f: 'neutral', t: "In March there's going to be a door. Elizabeth says. A door with snow on the other side, for us. For the Runners people. A radiator door, Hanni calls it." },
+      { s: 'minji', f: 'neutral', t: "In March there's going to be a door. Elizabeth says. A door with snow on the other side, for us. For the Syracuse people. A radiator door, Hanni calls it." },
       { s: 'minji', f: 'serious', t: "I'm not going to tell you if I'm going through it. Not because it's a secret. Because I don't know. I'm going to stand in front of it with the camera off and see where my feet go. I've never once in my life not known where I was going to be standing." },
       { ifRoute: 'romance', then: [
         { s: 'minji', f: 'neutral', t: "I know where I'd like to be standing. I'm not stupid. It's wherever you are, in whatever frame, in whatever world, with the cap off." },

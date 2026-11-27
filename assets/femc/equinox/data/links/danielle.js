@@ -937,7 +937,7 @@
       { bg: 'iwatodai-station-overpass' },
       { n: "The Christmas lights along the top of the glass had lost a bulb. One, about two-thirds of the way along, dark in the middle of the string, and the bulbs either side of it blinked round it as if they hadn't noticed. Danielle had noticed. She was sitting directly under it on the rail, without the duvet today, in a long black coat that wasn't hers either, and she was looking up at the dead bulb when Solar came up the stairs, and went on looking at it while she talked." },
       { s: 'danielle', f: 'neutral', t: "It went on Tuesday. Four-fifteen. Nobody's come to fix it. I've decided it's mine. I've never owned a light bulb that didn't work. It's very freeing. It doesn't have to do anything." },
-      { s: 'danielle', f: 'neutral', t: "The duvet went back. Somebody at the guesthouse complained. I think it was Jaehyun. He said *Danielle, that's a bed*, in that voice, like he was reading it off a sign. So now I've got Mr. Kim's coat. He lent it to me at breakfast without saying anything. He just held it out. Your HOAX dad is the only person in this whole town who's never once asked me a question." },
+      { s: 'danielle', f: 'neutral', t: "The duvet went back. Somebody at the guesthouse complained. I think it was Jaehyun. He said *Danielle, that's a bed*, in that voice, like he was reading it off a sign. So now I've got Mr. Kim's coat. He lent it to me at breakfast without saying anything. He just held it out. Your Seoul dad is the only person in this whole town who's never once asked me a question." },
       { n: "She held out a can of hot coffee without looking at it. Solar took it." },
       { s: 'danielle', f: 'neutral', t: "Hundred and twenty. One-one-eight-oh. Don't do the face. You did the face." },
       { choose: [
@@ -955,7 +955,7 @@
       ] },
       { s: 'danielle', f: 'neutral', t: "Mitsuru's rule. Nobody goes alone. I know the rule. I've heard it through three walls. So who's your nobody-alone. Not Akihiko. He'll want to punch my chair." },
       { s: 'solar', f: 'neutral', t: "Haechan. And Hanni." },
-      { s: 'danielle', f: 'neutral', t: "Runners night. Cute. Syracuse in a hole. The only people I know who've seen me cry, and one of them's going to be holding a guitar pick like a weapon." },
+      { s: 'danielle', f: 'neutral', t: "Syracuse night. Cute. Syracuse in a hole. The only people I know who've seen me cry, and one of them's going to be holding a guitar pick like a weapon." },
       { n: "She said it lightly, and then she took her sunglasses off, which she almost never did, and folded them, and put them in the coat's breast pocket, and sat looking at the gates with her bare eyes. They were smaller without the glasses. Tired at the corners. A girl who hadn't slept properly since July." },
       { s: 'danielle', f: 'serious', t: "I'll come. I'll stand at the back. I won't touch anything. If it's ugly you tell me it's ugly, and if it's not ugly you lie." },
 
@@ -1256,7 +1256,7 @@
         { s: 'danielle', f: 'neutral', t: "He was at the guesthouse upright when I got back at midnight. Playing. Just playing, the four notes, over and over, the way he does when he can't sleep. He didn't know anything. He didn't know he hadn't gone. I sat on the stairs till two." }
       ] },
       { ifCount: { of: ['eqx-kept-hanni', 'eqx-kept-hyein', 'eqx-kept-minji'], min: 1 }, then: [
-        { s: 'danielle', f: 'neutral', t: "And ours. The Runners girls. I saw them go. I've got their arrows. I'll never delete them, and I'll never look at them." },
+        { s: 'danielle', f: 'neutral', t: "And ours. The Syracuse girls. I saw them go. I've got their arrows. I'll never delete them, and I'll never look at them." },
         { ifFlag: 'eqx-kept-hanni', then: [{ s: 'danielle', f: 'neutral', t: "Hanni walked like she was late for something. Arms a little out. Like she was clearing a path for someone behind her who wasn't there." }] },
         { ifFlag: 'eqx-kept-hyein', then: [{ s: 'danielle', f: 'neutral', t: "Hyein had a white ribbon in her hair. She stopped at the bottom of the stairs and fixed it in the glass. Like she was going somewhere she wanted to look nice for." }] },
         { ifFlag: 'eqx-kept-minji', then: [{ s: 'danielle', f: 'neutral', t: "Minji didn't have her camera. That's how I knew. Minji's never gone anywhere without her camera. I've got a folder on that too." }] },

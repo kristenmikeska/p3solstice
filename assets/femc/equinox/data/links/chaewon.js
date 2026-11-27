@@ -846,7 +846,7 @@
       { s: 'chaewon', f: 'neutral', t: "...A rest stop." },
       { s: 'chaewon', f: 'sad', t: "Of course it's a rest stop. Of course it is. Where else would it be." },
       { n: "She handed the counter to the doorman. She did it without looking at him, the way you'd hand your coat to someone in a hurry, and he took it and went on clicking and didn't say anything, and she walked away from the rope to the dark glass of the closed flower shop and stood with her back to it and her hands in the jacket's long sleeves." },
-      { s: 'chaewon', f: 'neutral', t: "I was nine. In the HOAX one. The class trip. The teacher counted us back on at the rest stop and got to the end and said *and Chaewon* like she'd only just remembered me, like I was an extra, and the doors shut, and I sat at the back. Every year after that I made sure I was the one with the list. I didn't tell you that part. I told you about the bench." },
+      { s: 'chaewon', f: 'neutral', t: "I was nine. In the Seoul one. The class trip. The teacher counted us back on at the rest stop and got to the end and said *and Chaewon* like she'd only just remembered me, like I was an extra, and the doors shut, and I sat at the back. Every year after that I made sure I was the one with the list. I didn't tell you that part. I told you about the bench." },
       { s: 'chaewon', f: 'neutral', t: "In the other two there's a rest stop too. A different one. Every time. I don't know why. Some people get a house, or a song. I got a motorway." },
       { s: 'chaewon', f: 'serious', t: "I'm coming. Not because you asked. You didn't. I noticed you didn't." },
       { s: 'chaewon', f: 'serious', t: "I'm coming because if something down there is counting me, I want to see if it's right." },

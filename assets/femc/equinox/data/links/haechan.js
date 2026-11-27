@@ -1104,7 +1104,7 @@
         { s: 'haechan', f: 'sad', t: "And I thought, she's memorizing the way out. Not now. For later. And I was so proud of you I couldn't breathe, and I wanted to put my hand over your eyes." }
       ] },
       { s: 'haechan', f: 'serious', t: "I had a plan. Since April. You want to hear my plan? It's a stupid plan. It's the stupidest plan anybody's ever had and I was very pleased with it." },
-      { s: 'haechan', f: 'neutral', t: "The plan was, I don't ask. You decide. Wherever you go, I go. Runners, I go. The house on the hill, I go. You stay here, I stay. I don't have to pick anything. You pick, and I follow you through the door, and I never once have to be the one who asked." },
+      { s: 'haechan', f: 'neutral', t: "The plan was, I don't ask. You decide. Wherever you go, I go. Syracuse, I go. The house on the hill, I go. You stay here, I stay. I don't have to pick anything. You pick, and I follow you through the door, and I never once have to be the one who asked." },
       { s: 'haechan', f: 'neutral', t: "I thought that was the nicest thing I could do for you. I thought that was the whole point of me this year." },
       { n: "He turned the headphones over once more and put them down on the dryer between them, very carefully, the way you'd put down something that might go off." },
       { s: 'haechan', f: 'serious', t: "And then I stood in that kitchen and I watched you look at the door, and I thought: oh. If I just follow you, then you're picking for me. You're carrying me through the door like a bag. That's not not asking. That's asking with extra steps. That's the most asking thing I could possibly do. That's *please decide where I live* in a nice voice." },

@@ -150,7 +150,7 @@
         ] }
       ] },
       { n: "Sakura wiped her fingers on the paper, one at a time, precisely." },
-      { s: 'sakura', f: 'neutral', t: "In the strangers one, Yunjin and I play mahjong on Thursdays. In the studio, after class, on the floor. She cheats. Badly. She thinks I don't see." },
+      { s: 'sakura', f: 'neutral', t: "In the Incheon one, Yunjin and I play mahjong on Thursdays. In the studio, after class, on the floor. She cheats. Badly. She thinks I don't see." },
       { s: 'sakura', f: 'neutral', t: "In the Hanlim one I'm a girl in the music room who doesn't know any of these people. I sit at the back. I'm very good at the back." },
       { s: 'sakura', f: 'neutral', t: "And in the booth, nobody I love is in the room. They're all in the chat. That's the job. You talk to everybody and nobody's there." },
       { n: "She looked round the atrium. At the dark roof. At the stage they were sitting on, which was only boards. At the doors, where on Saturday night three people had stood in the red and watched four girls dance to nothing." },
@@ -225,7 +225,7 @@
       ] },
       { ifEvent: 'eqx-table-op', then: [{ ifEvent: 'eqx-equinox', then: [], else: [
         { n: "There was a second side, newer, the ink fresher. Six names on it, in a block of their own, under a heading that just said THE PARENTS and a small drawing of a teapot." },
-        { s: 'sakura', f: 'neutral', t: "Those were easy. Parents are the easiest. They've had the same tendencies for forty years. Your Runners dad uncaps his pen when he wants to say something he isn't going to say. Your Eomma turns her ring once, to the left, and then she's decided. Mrs. Kim has her car keys in her hand for every meal. Every one. She puts them by her plate like a knife." },
+        { s: 'sakura', f: 'neutral', t: "Those were easy. Parents are the easiest. They've had the same tendencies for forty years. Your New York dad uncaps his pen when he wants to say something he isn't going to say. Your Eomma turns her ring once, to the left, and then she's decided. Mrs. Kim has her car keys in her hand for every meal. Every one. She puts them by her plate like a knife." },
         { s: 'sakura', f: 'happy', t: "And all six of them, every morning, watch you eat. Not looking. Watching. They don't eat until you've had the first bite. Not one of them. I timed it." },
         { n: "Solar didn't say anything. She folded the paper over so she couldn't see the second side, and gave it back, and Sakura took it and looked at her, and didn't say anything either, and wrote nothing down, which Solar understood was a kindness." }
       ] }] },
@@ -337,7 +337,7 @@
         ] }
       ], else: [
         { s: 'sakura', f: 'neutral', t: "New tendency. Since the eleventh. I don't like it." },
-        { s: 'sakura', f: 'neutral', t: "Your three mothers. At supper. They serve now. In three white aprons off her hooks. Every night. Like they've always done it. Your Runners mother carries a pot like it might bite her, Solar. She'd never carried one before this month. I've got it on the sheet." },
+        { s: 'sakura', f: 'neutral', t: "Your three mothers. At supper. They serve now. In three white aprons off her hooks. Every night. Like they've always done it. Your New York mother carries a pot like it might bite her, Solar. She'd never carried one before this month. I've got it on the sheet." },
         { s: 'sakura', f: 'serious', t: "Nobody changes their game in the last round unless something's about to happen. That's the first thing they teach you." },
         { n: "She swept the same piece of floor three times. Then she stopped and leaned on the broom." },
         { s: 'sakura', f: 'neutral', t: "...It's aprons. It's a nice thing. It's Chuseok soon, everybody's helping. I'm a caster. I see patterns in tea leaves. I see patterns in the crane machine. Ignore me." },
@@ -504,7 +504,7 @@
       { s: 'sakura', f: 'neutral', t: "New tendencies. Since the bridge. Everybody's got new ones. Mitsuru-san counts the people at breakfast and then counts them again. Junpei-san has stopped telling jokes before bad things; now he tells them after. Haechan-ssi stands in doorways still, but now he faces out." },
       { s: 'sakura', f: 'neutral', t: "That one I like. He used to face in. To see who was in the room. Now he faces out. To see who's coming." },
       { ifFlag: 'eqx-fathers-moved', then: [], else: [
-        { s: 'sakura', f: 'neutral', t: "Your fathers. Your Runners dad sleeps in his clothes. Your Appa sits on the seventh stair. Mr. Kim does timetables at the table with his back to the garden. They all sit with their backs to the garden, all three, now. I don't think they know they do it." }
+        { s: 'sakura', f: 'neutral', t: "Your fathers. Your New York dad sleeps in his clothes. Your Appa sits on the seventh stair. Mr. Kim does timetables at the table with his back to the garden. They all sit with their backs to the garden, all three, now. I don't think they know they do it." }
       ] },
       { n: "Then she was quiet a moment. Her thumb rested on one line near the bottom of the page, and Solar saw her decide whether to show it." },
 

@@ -435,7 +435,7 @@
 
       { n: "He played while he told her the next part, because it was easier, she thought, to say it over something. The long thing again, quietly, with the bent notes." },
       { s: 'mark', f: 'neutral', t: "She came here. The Saturday. The twenty-fifth. Mrs. Oka. With a pot of something and a cloth over it, and she stood right where you're standing, and she said *you're the one who plays.*" },
-      { s: 'mark', f: 'neutral', t: "She said the fathers can't sleep. Your dad, and the strangers dad, and Mr. Kim. She said they sit up all night in the front room with the lamp on and none of them will go to bed first. She said, *would you come and play for them, child. Something with no words in it. Every night. It would help so much.*" },
+      { s: 'mark', f: 'neutral', t: "She said the fathers can't sleep. Your dad, and the Incheon dad, and Mr. Kim. She said they sit up all night in the front room with the lamp on and none of them will go to bed first. She said, *would you come and play for them, child. Something with no words in it. Every night. It would help so much.*" },
       { s: 'mark', f: 'sad', t: "So I said yes. You knew I said yes. You knew before I said it." },
       { n: "There was a piano in the boarding house's front room, he said. An old upright, older than this one, with a fringed cloth on top and a vase of chrysanthemums on the cloth that she changed every morning. Her late husband's, she'd said. Nobody had played it since. It was perfectly in tune. Somebody had kept it in tune for years, for nobody." },
       { ifEvent: 'eqx-empty-chair', then: [
@@ -443,7 +443,7 @@
       ], else: [
         { s: 'mark', f: 'neutral', t: "Every night. Since. I go at nine and I play till they fall asleep in the chairs. They always fall asleep in the chairs. Nobody goes up first." }
       ] },
-      { s: 'mark', f: 'neutral', t: "Mr. Kim asks for stuff. He asks for the theme from a drama I've never heard of and then he hums it at me and I figure it out and he cries a little and says it needs more salt. Your strangers dad sits on the stairs. Doesn't come in. Just sits on the stairs in the dark where he can hear." },
+      { s: 'mark', f: 'neutral', t: "Mr. Kim asks for stuff. He asks for the theme from a drama I've never heard of and then he hums it at me and I figure it out and he cries a little and says it needs more salt. Your Incheon dad sits on the stairs. Doesn't come in. Just sits on the stairs in the dark where he can hear." },
       { s: 'mark', f: 'neutral', t: "Your dad doesn't come down at all. But he leaves his door open. I can see it from the bench. Open, the whole time I play, and then when I stop, after a minute, it closes. Really quietly." },
       { n: "Solar sat with that. Her father, upstairs in a borrowed room in a borrowed house, with the door open, listening to Mark Lee play the piano in the dark. She didn't know what to do with it. She held it the way you'd hold a hot cup with no handle, shifting it from hand to hand." },
       { s: 'mark', f: 'neutral', t: "And she sits with me. Mrs. Oka. While I play. She sits on the end of the bench, right where you are, with her hands in her lap in the gloves, and she hums along. She knows all of it. She hums the long thing. I never wrote it down." },
@@ -615,7 +615,7 @@
           { s: 'mark', f: 'neutral', t: "She sat with me the whole time. She said *they'll come home, child, they always come home*, and she hummed, and I played till my hands hurt. I didn't know where they'd gone. I didn't know till the morning. I'm glad I didn't know." }
         ], else: [
           { s: 'mark', f: 'neutral', t: "I still go every night. Nine o'clock. They're there in the chairs when I come in, all three, like they've been waiting for a bus. Your dad's door's still open upstairs. Mr. Kim's started asking for stuff I actually know. He asked for Billy Joel last night. He sang the whole thing in Korean, I don't know how." },
-          { s: 'mark', f: 'neutral', t: "They're weird this week, though. All three. Quiet in a new way. Your strangers dad's stopped sitting on the stairs. He sits in the chair with the others now, with his coat on. Buttoned. Inside. I know, I know, look who's talking." },
+          { s: 'mark', f: 'neutral', t: "They're weird this week, though. All three. Quiet in a new way. Your Incheon dad's stopped sitting on the stairs. He sits in the chair with the others now, with his coat on. Buttoned. Inside. I know, I know, look who's talking." },
           { s: 'mark', f: 'serious', t: "It's like they're waiting for something. And not the bus." }
         ] }
       ] },

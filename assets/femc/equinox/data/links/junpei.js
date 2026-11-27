@@ -983,7 +983,7 @@
           { s: 'junpei', f: 'neutral', t: "You told me you can't hold on to everybody. In June. I said I'd do it anyway. I did it anyway." },
           { s: 'junpei', f: 'sad', t: "You were right. That's all. I just wanted to tell you out here where nobody's ticking. You were right and I'm still doing it." }
         ], else: [
-          { s: 'junpei', f: 'neutral', t: "I still got the THEIRS column. People keep writing in it. Your mom wrote *here* in Korean and then in English. Mrs. Kim wrote *ask my husband*. Your strangers dad didn't write anything. He just put his thumb on it. Hard. There's a print." },
+          { s: 'junpei', f: 'neutral', t: "I still got the THEIRS column. People keep writing in it. Your mom wrote *here* in Korean and then in English. Mrs. Kim wrote *ask my husband*. Your Incheon dad didn't write anything. He just put his thumb on it. Hard. There's a print." },
           { s: 'junpei', f: 'sad', t: "Theirs to say. You were right. It's the only bit of the book that doesn't hurt. It's the bit I don't get a say in." }
         ] }
       ] },
@@ -1280,7 +1280,7 @@
       ] },
       { n: "He picked a ball out of the bucket. Old, gray, swollen with a winter's damp. He turned it in his fingers." },
       { s: 'junpei', f: 'neutral', t: "Okay. So. I've been thinking about the thing. The holding thing. Since January. Since you said *ask them*." },
-      { s: 'junpei', f: 'neutral', t: "So I asked them. All of them. I went round the house with the grid. I asked everybody. *Am I holding you up or holding you down.* I asked Mitsuru-senpai. I asked Ken. I asked your strangers dad, through Yunjin, it was very awkward." },
+      { s: 'junpei', f: 'neutral', t: "So I asked them. All of them. I went round the house with the grid. I asked everybody. *Am I holding you up or holding you down.* I asked Mitsuru-senpai. I asked Ken. I asked your Incheon dad, through Yunjin, it was very awkward." },
       { choose: [
         { t: "What did they say?", notes: 3, then: [
           { s: 'junpei', f: 'happy', t: "Mitsuru-senpai said *up, Iori, now get out of my doorway*. Ken said *up* and then asked if he could do the grid with me sometimes. Yunjin translated your dad and your dad said one word and Yunjin wouldn't tell me what it was, she just laughed for like a minute." },
