@@ -112,6 +112,7 @@
   filter: drop-shadow(7px 7px 0 var(--pink)); transition: opacity .18s, translate .22s var(--ease); }
 .g-pin.lft::before { left: auto; right: 14px; }
 .g-pin.px-on::before { opacity: 1; translate: 0 0; }
+.g-city .g-pin::before { display: none; } /* Nov 27 (Kat: cluttered): the ticket shows the place's photo */
 @keyframes g-pin-ping { 0% { opacity: .95; scale: .5; } 100% { opacity: 0; scale: 1.6; } }
 @keyframes g-pin-in { from { opacity: 0; translate: 0 -24px; } }
 @keyframes g-pin-lb { from { opacity: 0; translate: -14px 0; } }
@@ -125,15 +126,17 @@
 
 /* You're here: Solar's face in a paper ring over a pink tag, just under her pin on the side away from its label (her home, when it
    isn't a place to go right now, is a paper diamond marked Home) */
-.g-pin-you { position: absolute; z-index: 3; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); display: flex; flex-direction: column; align-items: flex-end;
-  translate: calc(-100% + 12px) 16px; pointer-events: none; animation: g-pin-lb .4s var(--ease) .3s both; }
-.g-pin-you.lft { align-items: flex-start; translate: -12px 16px; }
-.g-pin-you i { position: relative; z-index: 1; display: grid; place-items: center; flex: none; width: 38px; height: 38px; overflow: hidden; box-sizing: border-box; border: 3px solid var(--paper);
-  border-radius: 50%; background: var(--pink); color: var(--deep); font: italic 900 16px/1 var(--cond); font-style: normal; box-shadow: 3px 3px 0 var(--deep), 0 0 0 2px var(--pink); }
-.g-pin-you img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; scale: 1.6; transform-origin: 50% 12%; }
-.g-pin-you b { margin-top: -6px; padding: 4px 14px 4px 9px; background: var(--pink); color: #fff; white-space: nowrap; font: italic 900 11px/1 var(--cond); letter-spacing: .18em;
-  text-transform: uppercase; clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%); box-shadow: inset 0 -2px 0 rgba(7, 2, 3, .35); }
-.g-pin-you.lft b { padding: 4px 9px 4px 14px; clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%); }
+.g-pin-you { position: absolute; z-index: 3; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); display: flex; flex-direction: column; align-items: center;
+  translate: -50% -23px; pointer-events: none; animation: g-pin-you .4s var(--ease) .3s both; }
+.g-pin-you i { position: relative; z-index: 1; display: grid; place-items: center; flex: none; width: 46px; height: 46px; overflow: hidden; box-sizing: border-box; border: 3px solid var(--paper);
+  border-radius: 50%; background: var(--violet); color: var(--deep); font: italic 900 16px/1 var(--cond); font-style: normal; box-shadow: 3px 3px 0 var(--deep), 0 0 0 2px var(--pink); }
+.g-pin-you img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; scale: 1.55; transform-origin: 50% 23%; }
+.g-pin-you b { position: relative; z-index: 2; margin-top: -7px; padding: 3px 10px; background: var(--pink); color: #fff; white-space: nowrap; font: italic 900 10px/1 var(--cond); letter-spacing: .16em;
+  text-transform: uppercase; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); box-shadow: inset 0 -2px 0 rgba(7, 2, 3, .35); }
+@keyframes g-pin-you { from { opacity: 0; scale: .6; } }
+/* Nov 27: the face covers her pin, so that pin's label steps out past it. */
+.g-pin.here .g-pin-lb, .g-pin-off.home .g-pin-lb { left: 30px; }
+.g-pin.here.lft .g-pin-lb, .g-pin-off.home.lft .g-pin-lb { left: auto; right: 30px; }
 .g-pin-off.home { opacity: 1; }
 .g-pin-off.home .g-pin-pt { background: var(--paper); border: 2px solid var(--pink); box-shadow: 3px 3px 0 rgba(7, 2, 3, .8); }
 .g-pin-off.home .g-pin-lb b { background: rgba(17, 4, 6, .93); color: var(--pink-3); box-shadow: inset 3px 0 0 var(--paper); }

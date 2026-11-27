@@ -113,7 +113,7 @@ window.FEMC_GAME_CONFIG = {
   dungeon: { name: 'The Well', from: 'the Well', go: 'Go down tonight.', ask: 'Go down tonight?', enter: 'Go down the Well',
     explore: 'Go down, fight, find what\'s in the chests, come back up before the hour ends.', floor: n => (n ? `B${n}F` : 'none yet') },
   // Go Out map pins for Equinox's own areas (data/places-extra.js), in % of the map art.
-  mapPins: { okahouse: { x: 24, y: 24, l: 1 } },
+  mapPins: { okahouse: { x: 24, y: 24, l: 1, n: 'Oka House' } }, // n: the map's short label (Nov 27, Kat: the long name ran off the map)
   titlePage: '../p3equinox/femc-equinox.html', // its own site (Nov 17): the page's <base> points at /p3solstice
   startKey: 'kg-femc-equinox-start',
   titleScreen() {

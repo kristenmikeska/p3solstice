@@ -1321,16 +1321,18 @@
       const faces = h.met.slice(0, 3).map(l => faceOf(l.id)).join('') + (h.met.length > 3 ? `<i class="g-px-face more">+${h.met.length - 3}</i>` : '') + (h.unmet ? '<i class="g-px-face q">?</i>' : '') + h.traces.map(t => faceOf(t.link.id, ' trace')).join('');
       return `<button type="button" class="g-px-card g-pin${h.n ? ' busy' : ''}${a.home ? ' home' : ''}${night ? ' late' : ''}${a.id === hereId ? ' here' : ''}${p.l ? ' lft' : ''}${p.y < 26 ? ' top' : ''}" data-area="${a.id}" data-px="${a.id}" style="--pic:url('${bgUrl(img)}');--x:${p.x};--y:${p.y};--k:${k}" aria-label="${esc(a.name)}${h.n ? ` · ${h.n} here today` : ''}">
         <i class="g-pin-ring" aria-hidden="true"></i><i class="g-pin-pt" aria-hidden="true"></i>${h.n ? `<i class="g-pin-ct" aria-hidden="true">${h.n}</i>` : ''}
-        <span class="g-pin-lb"><b>${esc(a.name)}</b>${faces ? `<span class="g-px-faces" aria-label="Here today: ${esc(h.met.map(l => l.short).join(', ') || 'someone new')}">${faces}</span>` : ''}</span></button>`;
+        <span class="g-pin-lb"><b>${esc(p.n || a.name)}</b>${faces ? `<span class="g-px-faces" aria-label="Here today: ${esc(h.met.map(l => l.short).join(', ') || 'someone new')}">${faces}</span>` : ''}</span></button>`;
     };
     // Places shut right now (the school on a day off, the pier at night): faint, not choosable. Home is the "you are here" flag.
     const shut = G.D.places.areas.filter(a => !open.has(a.id) && MAP_PINS[a.id]).map(a => {
       const p = MAP_PINS[a.id], home = a.id === hereId, why = home ? 'Home' : a.schoolOnly && info.type !== 'school' ? 'No school today' : night ? 'Closed at night' : 'Not open now';
-      return `<span class="g-pin-off${p.l ? ' lft' : ''}${home ? ' home' : ''}" style="--x:${p.x};--y:${p.y}" title="${esc(`${a.name} · ${why}`)}" aria-hidden="true"><i class="g-pin-pt"></i><span class="g-pin-lb"><b>${esc(a.name)}</b><small>${esc(why)}</small></span></span>`;
+      return `<span class="g-pin-off${p.l ? ' lft' : ''}${home ? ' home' : ''}" style="--x:${p.x};--y:${p.y}" title="${esc(`${a.name} · ${why}`)}" aria-hidden="true"><i class="g-pin-pt"></i><span class="g-pin-lb"><b>${esc(p.n || a.name)}</b>${home ? `<small>${esc(why)}</small>` : ''}</span></span>`;
     }).join('');
     // "You're here": Solar's face and a tag on the side of her pin away from its label.
-    const hp = MAP_PINS[hereId], solar = G.portrait('solar', 'neutral');
-    const you = hp ? `<span class="g-pin-you${hp.l ? ' lft' : ''}" style="--x:${hp.x};--y:${hp.y}" aria-hidden="true"><i>${solar ? `<img src="${solar}" alt="">` : '◆'}</i><b>You’re here</b></span>` : '';
+    // Nov 27 2026 (Kat: her icon looked off-centre, the tag was cut off at the map's edge): the face sits on the pin itself,
+    // cropped round its place.js face centre (faceImg), with the tag centred under it.
+    const hp = MAP_PINS[hereId], solar = faceImg('solar').replace(' 8%;', ' 15%;').replace(' 12%"', ' 23%"'); // lower than a phone avatar: whole face, chin in
+    const you = hp ? `<span class="g-pin-you" style="--x:${hp.x};--y:${hp.y}" aria-hidden="true"><i>${solar || '◆'}</i><b>You’re here</b></span>` : '';
     show(`<section class="g-map g-px g-city${night ? ' late' : ''}${art ? ' has-art' : ''}${dim ? ' art-dim' : ''}" aria-label="Go out: the city map">
       <div class="g-city-view"><div class="g-city-pan"><div class="g-city-map"${art ? ` style="--art:url('${art}')"` : ''}>${art ? '' : cityPoster()}${shut}${you}${areas.map(pin).join('')}</div></div></div>
       <div class="g-map-head g-city-head" data-ghost="${esc(when)}"><p class="g-kicker">Iwatodai · ${esc(when)}</p><h1>${night ? 'Out tonight' : 'Go out'}</h1>
