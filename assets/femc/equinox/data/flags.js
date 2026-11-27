@@ -248,7 +248,23 @@ window.FEMC_GAME_FLAGS = {
     'eqx-bt-a5-root-stamped', 'eqx-bt-a5-tea-poured', 'eqx-bt-a5-flowers-tied', 'eqx-bt-a5-strand-touched',
     'eqx-bt-a5-dog-sat', 'eqx-bt-a5-guard-held', 'eqx-bt-a5-snow-collar', 'eqx-bt-a5-snow-back', 'eqx-bt-a5-hyein-tasted',
     'eqx-bt-a5-hyein-left', 'eqx-bt-a5-phones-left', 'eqx-bt-a5-door-tea', 'eqx-bt-a5-door-walk', 'eqx-bt-a5-door-hold',
-    'eqx-bt-a5-lit-said', 'eqx-bt-a5-lit-quiet'],
+    'eqx-bt-a5-lit-said', 'eqx-bt-a5-lit-quiet',
+    // Between the beats 6 (data/story-between-6.js; nothing outside it reads them).
+    'eqx-bt-b6-notebook-kept', 'eqx-bt-b6-notebook-refused', 'eqx-bt-b6-third-plea', 'eqx-bt-b6-wrote-it', 'eqx-bt-b6-water',
+    'eqx-bt-b6-asked-dream', 'eqx-bt-b6-notebook-left', 'eqx-bt-b6-notebook-kept-on', 'eqx-bt-b6-stood-between',
+    'eqx-bt-b6-walked-out', 'eqx-bt-b6-bowed-back', 'eqx-bt-b6-wrote-given', 'eqx-bt-b6-wrote-yes', 'eqx-bt-b6-wrote-lonely',
+    'eqx-bt-b6-left-blank', 'eqx-bt-b6-board-kept', 'eqx-bt-b6-page-binned', 'eqx-bt-b6-page-kept', 'eqx-bt-b6-coat-held',
+    'eqx-bt-b6-folded-miseon', 'eqx-bt-b6-folded-own', 'eqx-bt-b6-tteok-frozen', 'eqx-bt-b6-tteok-binned', 'eqx-bt-b6-tteok-left',
+    // Between the beats 4 (data/story-between-4.js; nothing reads them).
+    'eqx-bt-b4-window-latch', 'eqx-bt-b4-window-ken', 'eqx-bt-b4-steps-umbrella', 'eqx-bt-b4-steps-sat', 'eqx-bt-b4-board-middle',
+    'eqx-bt-b4-board-off', 'eqx-bt-b4-board-line', 'eqx-bt-b4-coat-blanket', 'eqx-bt-b4-coat-kiss', 'eqx-bt-b4-rail-touched',
+    'eqx-bt-b4-roof-waved', 'eqx-bt-b4-roof-turned', 'eqx-bt-b4-message-said', 'eqx-bt-b4-message-quiet', 'eqx-bt-b4-lit-told',
+    'eqx-bt-b4-lit-kept',
+    // Between the beats 5 (data/story-between-5.js; nothing reads them).
+    'eqx-bt-b5-walked', 'eqx-bt-b5-gate-left', 'eqx-bt-b5-steps', 'eqx-bt-b5-path', 'eqx-bt-b5-hill', 'eqx-bt-b5-folded',
+    'eqx-bt-b5-scrap', 'eqx-bt-b5-scrap-left', 'eqx-bt-b5-timed', 'eqx-bt-b5-leaned', 'eqx-bt-b5-laid', 'eqx-bt-b5-well',
+    'eqx-bt-b5-never-knock', 'eqx-bt-b5-password', 'eqx-bt-b5-gate-side', 'eqx-bt-b5-coffee', 'eqx-bt-b5-warned', 'eqx-bt-b5-book',
+    'eqx-bt-b5-photo-seen', 'eqx-bt-b5-photo-ours'],
   // The ending's name (Act V: data/endings.js; the flag the 3/5 finale or 12/24 set).
   endingName: f => f['eqx-end-bad'] ? 'it’s only me' : f['eqx-end-equinox'] ? 'sun and moon' : f['eqx-end-R'] ? 'the long way round'
     : f['eqx-end-S'] ? 'before the tide' : f['eqx-end-H'] ? 'a life nobody arranged' : 'here, again'

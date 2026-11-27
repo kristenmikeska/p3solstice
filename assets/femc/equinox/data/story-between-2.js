@@ -260,7 +260,7 @@
     { n: "He turned the page. More of his writing. Then less. The loops getting looser, the lines sloping further uphill, the words larger and further apart, like a man writing in the dark, or very tired, or not quite looking at the page. *She says the tree is the important part. She says it's a long part. She says*" },
     { n: "And the next line wasn't his." },
     { n: "Solar saw it before he did. Or he'd seen it and hadn't let himself. It sat at the bottom of the page in a different hand altogether: heavy, pressed so hard into the cheap paper that the pen had nearly gone through, every stroke dented, the long hooked line at the end that went back on itself like something that had started to leave and changed its mind. The hand on the lease. The hand on her enrollment form. The hand on the back of every Tanabata strip." },
-    { n: "*Next Tuesday, stay the night. It's too long a part for one sitting.*" },
+    { n: "*Soon, stay the night. It's too long a part for one sitting. She'll tell me which night.*" },
     { s: 'edogawa', f: 'neutral', t: "Ah. Yes. She wrote that. She took my pen and wrote it in, at the end, so I'd remember. Wasn't that kind. I'd fallen asleep, I think, a little, in my chair. I'm an old man. I woke up and it was dark and the tea was cold and she'd written that and put a blanket over my knees." },
     { s: 'edogawa', f: 'neutral', t: "I can't remember the end. Isn't that strange? I remember the tree and the hollow and the mother. I don't remember what happens to the children. I've been sitting here since this morning trying to remember what happens to the children." },
     { n: "He laughed. It wasn't the *ehehe*. It was smaller than that and it had no bottom to it." },
@@ -271,7 +271,7 @@
         { s: 'edogawa', f: 'neutral', t: "...A student who wants to read the primary source again. Do you know how long I've waited for one of those." },
         { n: "He tore it out. Carefully, along the stitching, the whole page, his loopy uphill lines and the heavy line at the bottom, and folded it in four and gave it to her. She put it in her blazer pocket. It was warm from the desk lamp. Through the fabric she could feel the dents of the last line against her ribs, like something written in braille." }
       ] },
-      { t: "Please don't go next Tuesday. Please. Don't go at all.", flag: 'eqx-bt-edogawa-plea', then: [
+      { t: "Please don't stay the night there. Please. Don't go at all.", flag: 'eqx-bt-edogawa-plea', then: [
         { s: 'edogawa', f: 'neutral', t: "...You said that last week. Or something like it. Your face did." },
         { n: "He took his glasses down off his forehead and put them on and looked at her through them, properly, the way he looked at a skull when he wanted to know how old it was." },
         { s: 'edogawa', f: 'neutral', t: "I've spent my whole life on the outside of stories, Solar-kun. Writing them down. Collecting them. Putting them in jars. She's offered me the inside of one. Do you know what that's worth to a man like me?" },
