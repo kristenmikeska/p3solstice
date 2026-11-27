@@ -1041,9 +1041,9 @@
     3: { 'wl-light': { at: 'side', cells: [0, 1], face: 1, h: 0.95 }, 'wl-seats': { at: 'behind', cells: [2, 3], h: 0.9 },
       'wl-encore': { at: 'far', cells: [4], h: 0.5 }, 'wl-snow': { at: 'side', cells: [5], h: 1.0 } },
     // the Second Hill (Kat's eq-well-4-events, Nov 27): the bucket knocks (cells 0 / 1 every 1.5 s), the wall of water loses its
-    // shape once the room is played (wall: one piece standing behind the door, its cell by n.used)
+    // shape once the room is played (side, two cells, no face: its cell by n.used)
     4: { 'wl-bucket': { at: 'side', cells: [0, 1], loop: 1.5, h: 0.34 }, 'wl-boat': { at: 'side', cells: [2], h: 0.62 },
-      'wl-salt': { at: 'front', cells: [3], h: 0.2 }, 'wl-tide': { at: 'wall', cells: [4, 5], h: 1.45 } }
+      'wl-salt': { at: 'front', cells: [3], h: 0.2 }, 'wl-tide': { at: 'side', cells: [4, 5], h: 1.35 } }
   };
   function evOf(n) {
     const A = EV_ART[S.bn], L = LAY()[S.bn];
@@ -1107,7 +1107,8 @@
       h = Math.min(h, wh[1] * w / wh[0]);
       const px = right ? x + dw / 2 + SH * 0.1 + w / 2 : x - dw / 2 - SH * 0.1 - w / 2;
       if (e.face) i = S.P.x < px ? e.cells[0] : e.cells[1];
-      else if (e.loop && !RM()) i = e.cells[Math.floor(S.t / e.loop) % e.cells.length];
+      else if (e.loop) i = RM() ? e.cells[0] : e.cells[Math.floor(S.t / e.loop) % e.cells.length];
+      else if (e.cells.length > 1) i = evCell(e, n);
       evDraw(i, px, GY, h, a);
     }
   }
