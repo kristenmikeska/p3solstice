@@ -229,7 +229,16 @@ window.FEMC_GAME_FLAGS = {
     'eqx-looked-kitchen', 'eqx-culture-stage', 'eqx-hc-what-us', 'eqx-hc-what-lean', 'eqx-hc-what-receipts',
     // Act V.
     'eqx-wake-sat', 'eqx-wake-said', 'eqx-wake-tea', 'eqx-ny-told-tiger', 'eqx-ny-skipped-tiger', 'eqx-eliz-not-there', 'eqx-eliz-promised',
-    'eqx-eliz-given', 'eqx-hanne-listened', 'eqx-hanne-invited', 'eqx-grad-lee', 'eqx-grad-kim', 'eqx-grad-all', 'eqx-grad-blank'],
+    'eqx-eliz-given', 'eqx-hanne-listened', 'eqx-hanne-invited', 'eqx-grad-lee', 'eqx-grad-kim', 'eqx-grad-all', 'eqx-grad-blank',
+    // Between the beats 1 (data/story-between-1.js; nothing reads them).
+    'eqx-bt-step-binned', 'eqx-bt-step-kept', 'eqx-bt-tin-took', 'eqx-bt-tin-shared', 'eqx-bt-size-hanni', 'eqx-bt-listened',
+    'eqx-bt-duet-haechan', 'eqx-bt-duet-girls', 'eqx-bt-hair-kept', 'eqx-bt-lamps-told', 'eqx-bt-bowl-taken', 'eqx-bt-moon-solji',
+    'eqx-bt-moon-miseon', 'eqx-bt-moon-kim', 'eqx-bt-moon-all', 'eqx-bt-roof-stayed',
+    // Between the beats 2 (data/story-between-2.js; nothing reads them).
+    'eqx-bt-seventy-two', 'eqx-bt-cup-taken', 'eqx-bt-cup-left', 'eqx-bt-bridge-held', 'eqx-bt-bridge-lamp', 'eqx-bt-tired-tape',
+    'eqx-bt-umbrella-told', 'eqx-bt-umbrella-kept', 'eqx-bt-edogawa-page', 'eqx-bt-edogawa-plea', 'eqx-bt-edogawa-cake',
+    'eqx-bt-stretcher-names', 'eqx-bt-hyein-canvas', 'eqx-bt-hyein-dont-go', 'eqx-bt-hyein-hate', 'eqx-bt-ladder-solar',
+    'eqx-bt-ladder-hc', 'eqx-bt-ladder-none', 'eqx-bt-roof-kiss', 'eqx-bt-chapel', 'eqx-bt-mothers-read'],
   // The ending's name (Act V: data/endings.js; the flag the 3/5 finale or 12/24 set).
   endingName: f => f['eqx-end-bad'] ? 'it’s only me' : f['eqx-end-equinox'] ? 'sun and moon' : f['eqx-end-R'] ? 'the long way round'
     : f['eqx-end-S'] ? 'before the tide' : f['eqx-end-H'] ? 'a life nobody arranged' : 'here, again'
