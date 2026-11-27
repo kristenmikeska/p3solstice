@@ -2632,6 +2632,16 @@ window.FemcGame = (() => {
   }
   // Give a gift: out of the bag, the reaction (its own, else the tier's next generic one), the ♪ (the scene adds them to its
   // own, so finishLink's meter, overflow and MAX rules apply), the contact card, a special once. → { tier, notes, lines, special }.
+  /* Birthdays (Kat, Nov 27 2026: "we can make them matter"): whose birthday is today for this link. W.FEMC_GAME_BIRTHDAYS
+     (or Equinox's EQX_BIRTHDAYS: person id → 'M/D') covers group links' members; else a contact card's plain 'M/D'. */
+  function birthdayToday(l, d = S.day) {
+    const md = mdOf(d), B = W.FEMC_GAME_BIRTHDAYS || W.EQX_BIRTHDAYS || {};
+    const ids = [l.id, ...Object.keys(l.cast || {})];
+    const hit = ids.find(id => B[id] === md);
+    if (hit) return CAST[hit] || l.short;
+    const c = (W.FEMC_GAME_CONTACTS || {})[l.id], b = c && (typeof c.birthday === 'string' ? c.birthday : null);
+    return b === md ? l.short : null;
+  }
   function giveGift(linkId, id) {
     const l = LINKS[linkId], item = giftItem(id), L = life();
     if (!l || !item || !(L.bag[id] > 0) || S.epi) return null;
@@ -2650,9 +2660,12 @@ window.FemcGame = (() => {
       lines = lines.concat(extra);
     }
     noteGift({ link: linkId, item: id, tier });
-    const notes = giftPoints(l, tier);
+    // on their birthday a gift counts double, and they notice she remembered
+    const bday = birthdayToday(l);
+    if (bday) lines = lines.concat([{ n: tier === 'no' ? `It was ${bday}'s birthday. Solar had remembered, at least, and ${bday} noticed that.` : `It was ${bday}'s birthday, and Solar had remembered. That seemed to matter more than the gift.` }]);
+    const notes = giftPoints(l, tier) * (bday ? 2 : 1);
     save();
-    return { tier, notes, lines, special: sp };
+    return { tier, notes, lines, special: sp, birthday: !!bday };
   }
   const keepsakes = () => (S.epi ? [] : life().keeps.slice());
 
