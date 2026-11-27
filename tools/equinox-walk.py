@@ -65,7 +65,7 @@ AIR = {'jump': [2, 3, 4], 'run': [2, 5], 'drop': [1, 2]}                        
 HIPS = {'stairs', 'climb'}                                                         # aligned on the hips, not the feet
 SCALE_FIX = {('solar', 'scared'): 1.0}      # (id, kind): scale vs the walk, by hand, where the measured one looks wrong on the contact sheet
 AS_DRAWN = {'dread'}   # the follower's legs fade into smoke: no feet to find, so its cells keep their drawn heights
-S_FIX = {'jungwon': 1.03, 'dread': 1.5}   # s not measurable: Jungwon's frames are separate big pictures; the follower's spec
+S_FIX = {'jungwon': 1.03, 'dread': 1.5, 'koromaru': 0.37}   # Koromaru: about 14% of the stage to Solar's 38% (art wiring 38). s not measurable: Jungwon's frames are separate big pictures; the follower's spec
 # the follower's one-shot sheets (Nov 26): wisps that are nearly empty (appear / vanish), an arm that reaches (would drag the
 # torso centre), a pillar that must stay put (peek): every cell is kept where it sits in its grid cell of the sheet, the
 # ground line from the full-figure cells. Drawn at the walk sheet's own scale (same 1254 px sheets).
@@ -145,11 +145,14 @@ def frames_of(path_or_list, thr):
 
 def sources():
     """{id: {kind: Path or [Path, ...]}} from the loose files at the top of Equinox/"""
-    got, lists = {}, {}
+    got, lists, over = {}, {}, {}
     for p in sorted(SRC.glob('eq-*.png')):
         m = re.match(r'eq-(\w+)-([a-z]+)-(\d+)$', p.stem)
         if m and m.group(1) in SHEETS:
             lists.setdefault((m.group(2), SHEETS[m.group(1)]), []).append((int(m.group(3)), p)); continue
+        # Kat's redo saved beside the original as eq-<sheet>-<id>-edit.png or -v2.png wins over it (Nov 27: Solar's edits)
+        m = re.match(r'eq-(\w+)-([a-z]+)-(edit|v2)$', p.stem)
+        if m and m.group(1) in SHEETS: over[(m.group(2), SHEETS[m.group(1)])] = p; continue
         m = re.match(r'eq-(\w+)-([a-z]+)$', p.stem)
         if not m: continue
         a, b = m.groups()
@@ -166,6 +169,7 @@ def sources():
         fs = [(int(n.group(1)), p) for p in d.glob('*.png') if (n := re.match(r'(\d+)', p.name))]
         if fs: lists[(who, SHEETS[sheet])] = fs
     for (who, kind), fs in lists.items(): got.setdefault(who, {})[kind] = [p for _, p in sorted(fs)]
+    for (who, kind), p in over.items(): got.setdefault(who, {})[kind] = p
     return got
 
 

@@ -58236,6 +58236,306 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/art/well-layers/eq-well-5-floor.webp",
    "placement": "Equinox art 38 (block 5: floor)"
+  },
+  {
+   "batch": 194,
+   "source": "Equinox/eq-act-aigis.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "b32e0e6d94007e3cbe51158255b6ceed04ed9218201752b6dd684a51240b3fad",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/aigis-act-0..5.webp",
+   "placement": "Equinox art 38 (aigis: act)"
+  },
+  {
+   "batch": 194,
+   "source": "Equinox/eq-act-haechan-edit.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "1c998ba66b252d72b6a49152f079b522e1af8b6256321309fcc97312cf9194ea",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/haechan-act-0..5.webp",
+   "placement": "Equinox art 38 (haechan: act) — Kat's edit"
+  },
+  {
+   "batch": 194,
+   "source": "Equinox/eq-act-junpei.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "e136492088dcb4f9376ff309f3cc8eff25a132a5cd93418daea5aeab79f5b8be",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/junpei-act-0..5.webp",
+   "placement": "Equinox art 38 (junpei: act)"
+  },
+  {
+   "batch": 194,
+   "source": "Equinox/eq-act-solar-edit.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "e1baf8392e4722b80c4e3c8c0be92fd0dfd09be7173316733e109a805f81971a",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/solar-act-0..5.webp",
+   "placement": "Equinox art 38 (solar: act) — Kat's edit"
+  },
+  {
+   "batch": 194,
+   "source": "Equinox/eq-drop-aigis.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "3ddc5040e1087b5ba910bba0e8e461a0fbcb066c216470d467b88b046b327480",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/aigis-drop-0..5.webp",
+   "placement": "Equinox art 38 (aigis: drop)"
+  },
+  {
+   "batch": 194,
+   "source": "Equinox/eq-drop-junpei.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "f9a40b15a766c94a87da59cf9c65226ae63789186c2d461d9e370b7188854db8",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/junpei-drop-0..5.webp",
+   "placement": "Equinox art 38 (junpei: drop)"
+  },
+  {
+   "batch": 194,
+   "source": "Equinox/eq-drop-solar-edit.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "e54555303ac72faa2cabcf3461f03e0674ae60b8577843676cf030edd43908a7",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/solar-drop-0..5.webp",
+   "placement": "Equinox art 38 (solar: drop) — Kat's edit"
+  },
+  {
+   "batch": 194,
+   "source": "Equinox/eq-hurt-aigis.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "f45fce461cbda7bf788335ff7d02f3e79ca04bb40aaf8bf1bdcbbe9c2830ef91",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/aigis-hurt-0..5.webp",
+   "placement": "Equinox art 38 (aigis: hurt)"
+  },
+  {
+   "batch": 194,
+   "source": "Equinox/eq-hurt-junpei.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "2d6cfe72045441a1d7d7b0643df9907c8409855cc379987de9faaf2cc6234fb1",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/junpei-hurt-0..5.webp",
+   "placement": "Equinox art 38 (junpei: hurt)"
+  },
+  {
+   "batch": 194,
+   "source": "Equinox/eq-hurt-solar-edit.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "ea668259ef818cfe8a78f2b48ed19a01e3141374ef8c6d27bb94f635bffcab4a",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/solar-hurt-0..5.webp",
+   "placement": "Equinox art 38 (solar: hurt) — Kat's edit"
+  },
+  {
+   "batch": 194,
+   "source": "Equinox/eq-idle-solar-edit.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "8e248852275bf01d5652bb96a3b05eaf81985cf0b753557431570f5f2c14e578",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/solar-idle-0..5.webp",
+   "placement": "Equinox art 38 (solar: idle) — Kat's edit"
+  },
+  {
+   "batch": 194,
+   "source": "Equinox/eq-jump-solar-edit.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "09a9549734cd63baa1bf0b443db472f4287a49ec3c7a965871f8a92f844a9730",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/solar-jump-0..5.webp",
+   "placement": "Equinox art 38 (solar: jump) — Kat's edit"
+  },
+  {
+   "batch": 194,
+   "source": "Equinox/eq-run-solar-edit.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "82dcd6780d2f8db09ef919b8ca5580975fa363a941aa977c858aa43cb1b0a775",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/solar-run-0..5.webp",
+   "placement": "Equinox art 38 (solar: run) — Kat's edit"
+  },
+  {
+   "batch": 194,
+   "source": "Equinox/eq-scared-aigis.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "68da4283fb77d79b9e1d575579f4a4b9041e8759bb1378b9038d94b2d9ce16b8",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/aigis-scared-0..5.webp",
+   "placement": "Equinox art 38 (aigis: scared)"
+  },
+  {
+   "batch": 194,
+   "source": "Equinox/eq-scared-junpei.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "eef735ea51dd37f39ce11e7f24e08020a4cb6670ebb2f37a927dbd3831c7b2cd",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/junpei-scared-0..5.webp",
+   "placement": "Equinox art 38 (junpei: scared)"
+  },
+  {
+   "batch": 194,
+   "source": "Equinox/eq-scared-solar-edit.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "6038ef67b9c41ad9afe59c1627b3fdfe1895948cd5a83b61107c0b0f3cbd93bc",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/solar-scared-0..5.webp",
+   "placement": "Equinox art 38 (solar: scared) — Kat's edit"
+  },
+  {
+   "batch": 194,
+   "source": "Equinox/eq-signal-solar-edit.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "b6522995848831f33592a09419cc1b50b20830a09834d53ce724669734ab0884",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/solar-signal-0..5.webp",
+   "placement": "Equinox art 38 (solar: signal) — Kat's edit"
+  },
+  {
+   "batch": 194,
+   "source": "Equinox/eq-sneak-aigis.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "567cd216db2195d1c1d1b908de40a81a4515d7699eba13e7e5998959648613d5",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/aigis-sneak-0..5.webp",
+   "placement": "Equinox art 38 (aigis: sneak)"
+  },
+  {
+   "batch": 194,
+   "source": "Equinox/eq-sneak-junpei.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "1c42611d3253e5e5e65a26b6f5ab28cc0b0c307ac69346df1bdc7df1109b05b3",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/junpei-sneak-0..5.webp",
+   "placement": "Equinox art 38 (junpei: sneak)"
+  },
+  {
+   "batch": 194,
+   "source": "Equinox/eq-sneak-solar-edit.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "d8b5b7fae88020a602f1aa4dee38143794fde421bf2e3bb1043bb40e942403d8",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/solar-sneak-0..5.webp",
+   "placement": "Equinox art 38 (solar: sneak) — Kat's edit"
+  },
+  {
+   "batch": 194,
+   "source": "Equinox/eq-stairs-aigis.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "89ebf8cf3248b32e432945a96cc301d868bcf0bf9a1a25b3469ea5a39ad4299d",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/aigis-stairs-0..5.webp",
+   "placement": "Equinox art 38 (aigis: stairs)"
+  },
+  {
+   "batch": 194,
+   "source": "Equinox/eq-stairs-junpei.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "1ad0472c5aab3e892f2b0deda7005c8262405d3ac01f3f84d048a4e0ede9aac9",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/junpei-stairs-0..5.webp",
+   "placement": "Equinox art 38 (junpei: stairs)"
+  },
+  {
+   "batch": 194,
+   "source": "Equinox/eq-stairs-solar-edit.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "e31448ff2fd2d0e3d8464f5567357ac0fdb8598482bd9f1aef43d63a89522c03",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/solar-stairs-0..5.webp",
+   "placement": "Equinox art 38 (solar: stairs) — Kat's edit"
+  },
+  {
+   "batch": 194,
+   "source": "Equinox/eq-walk-koromaru.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "3f5c7e96e2080f63724596befab5a31d2df745af6ca1c4e7c9073588bc732e33",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/koromaru-walk-0..5.webp",
+   "placement": "Equinox art 38 (koromaru: walk)"
+  },
+  {
+   "batch": 194,
+   "source": "Equinox/eq-walk-solar-edit.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "97be7e3db243d17006f748e6f0bab21da077cab749efb73de974f72f0d16daad",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/solar-walk-0..5.webp",
+   "placement": "Equinox art 38 (solar: walk) — Kat's edit"
   }
  ],
  "batch1Validation": {

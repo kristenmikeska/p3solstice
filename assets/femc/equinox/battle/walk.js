@@ -365,7 +365,8 @@
     return Math.abs(dx) < 6;
   }
   function startGrab(force) {
-    const P = S.P, T = S.thing, full = S.F.filter(m => FULL(m.id)), tail = S.F[S.F.length - 1];
+    // never Koromaru: he's never hurt or endangered (Kat's rule); the last one in line who isn't him
+    const P = S.P, T = S.thing, full = S.F.filter(m => FULL(m.id)), tail = S.F.filter(m => m.id !== 'koromaru').pop();
     if (!tail) return false;
     let kind = force || (full.length && Math.random() < 0.55 ? 'solar' : 'member');
     if (kind === 'solar' && !full.length) kind = 'member';
@@ -564,7 +565,7 @@
   const mateOf = () => S.F.find(m => has(m.id, 'act') && romance(m.id) && (WL_()[m.id] || {}).hand) || null;
   const calmNow = () => S.phase === 'walk' && !S.arrive && !S.grab && !S.mom && !api.busy();
   function startTrip() {
-    const vs = S.F.filter(m => has(m.id, 'hurt') && !m.gc && m.st === 'walk');
+    const vs = S.F.filter(m => m.id !== 'koromaru' && has(m.id, 'hurt') && !m.gc && m.st === 'walk');
     if (!vs.length) return false;
     const v = vs[Math.floor(Math.random() * vs.length)];
     const hs = S.F.filter(m => m !== v && has(m.id, 'act') && !m.gc).sort((a, b) => Math.abs(a.x - v.x) - Math.abs(b.x - v.x));
