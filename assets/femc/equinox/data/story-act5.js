@@ -623,6 +623,10 @@
     { n: "Then he took the mask off. His face was red from the elastic. He was very nearly smiling." },
     { s: 'taesang-strangers', f: 'neutral', t: "...Good. Now eat your age." },
     { n: "They sat on the floor in the beans, all of them, counting out their age in soybeans from the floor, which was disgusting, and eating them, and Solar counted out nineteen and then stopped, and looked at them in her hand, and thought about which age she was, in which world, and how many of her there were, and ate a twentieth one for luck." },
+    // Nov 27 2026 (Haechan presence pass): he counts twice too.
+    { n: "Beside her Haechan had counted his out twice, two little piles side by side on the floorboards, and was looking at them with his head on one side." },
+    { s: 'haechan', f: 'smirk', t: "One for each of me. I'm eating this one. That one's for the dog. He can have the one that does the dishes." },
+    { n: "Koromaru ate it in one go, the whole pile, and looked at him for more, and Haechan said *see, he gets it*, and put his shoulder against Solar's on the floor and left it there." },
     ...chairs({}),
     { n: "Junpei sat on the floor with the beans and counted out his eighteen and ate them one at a time, slowly, with a face like he was making a wish on each." },
     { n: "Later, after the floor had been swept and the mothers had gone up, Solar found the paper-plate mask on the shoe shelf in the front hall, face up. Somebody had put it there on purpose. Facing the door. Where you'd see it, if you were coming in." },
