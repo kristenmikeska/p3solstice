@@ -120,7 +120,9 @@
       P: mk('solar'), F: party.map((id, i) => Object.assign(mk(id), { i, look: 0, lookT: 2 + i * 1.7 })), crumbs: [], cBase: 0,
       doors: {}, parts: [], cues: [], motes: [], thing: { a: 0, x: -9999, ph: 0, gone: 0 }, phase: 'walk', enter: null,
       aim: 0, sneak: false, auto: null, stage: 0, lastTurn: -9, said: {}, knockT: 2, ambT: 3, title: arrive || map.steps === 0 ? 1 : 0, arrive: null,
-      grab: null, grabN: 0, grabCD: rnd(8, 18), peek: null, peekCD: rnd(12, 30), bubs: [] };
+      grab: null, grabN: 0, grabCD: rnd(8, 18), peek: null, peekCD: rnd(12, 30), bubs: [],
+      mom: null, later: [], tripT: rnd(40, 90), tripDone: false, shhCD: 6, stCD: 6, handDone: false, stillT: 0, afterT: null, mate: null };
+    S.mate = mateOf();
     const P = S.P;
     P.x = lay.spots[map.pos] != null ? lay.spots[map.pos] : lay.LADX; P.y = GY; P.f = 1;
     seedCrumbs(P.x - (S.party.length + 2) * GAP * STEP, P.x);
@@ -265,7 +267,7 @@
     Object.keys(S.doors).forEach(id => { const nn = MAPget(id); if (nn && isOpenNow(nn) && S.doors[id].f < 3) S.doors[id].f = 3; if (nn && (nn.opened || nn.used)) S.doors[id].chest = 2; });
     const hp = hpSum();
     if (was.hp && hp < was.hp * 0.7 && has('solar', 'hurt')) play(P, 'hurt', [3, 4, 5], 1.1);
-    else if (n && (n.type === 'shadow' || n.type === 'guardian' || n.type === 'rare') && n.cleared && !(was.was && was.was.cleared)) play(P, 'act', [4], 0.8, () => play(P, 'act', [5], 0.6));
+    else if (n && (n.type === 'shadow' || n.type === 'guardian' || n.type === 'rare') && n.cleared && !(was.was && was.was.cleared)) { play(P, 'act', [4], 0.8, () => play(P, 'act', [5], 0.6)); if (Math.random() < (S.mate ? 0.8 : 0.45)) S.afterT = 1.6; }
     else if (n && (n.type === 'rest' || n.type === 'shrine')) play(P, 'act', [3], 0.9);
     else play(P, 'signal', [4], 0.7);
   }
@@ -534,6 +536,118 @@
     });
   }
 
+  /* ── Small moments (Nov 27 2026; Kat: "lots of moments where there are interactions or events that use the various
+     animations"; lines: grab-lines.js EQX_WALK_LINES). Moments only: no rule, step or room changes. Off while a grab, a door
+     or an arrival is going on.
+       trip    while walking, once a floor (40-90 s in): a walker with a hurt sheet goes down (hurt 1-3), the nearest other
+               walker with an act sheet comes back and reaches a hand down (act 0), they get up (hurt 4-5); both say a line.
+       shh     when the "breathing" behind a Shadow's door is close (Uneasy+): Solar signals for quiet (signal 3), everyone
+               freezes a moment (scared 0), the nearest one whispers.
+       startle a drip landing right by a walker (Uneasy+): they jump (idle 3) and laugh it off.
+       huddle  at Lying and worse, standing still: everyone closes up behind her.
+       shoulder the romance partner in the party (save's route) walks at her shoulder from Lying on; standing still a moment
+               there, they reach for her hand (act 0, she looks back, idle 2) and say it; once a floor.
+       after   after a won fight, sometimes (always-ish with the partner): one of them nods (act 5) or breathes out (act 3)
+               and says a line; Solar answers if the line has a reply.
+     Hooks: window.__eqxMoment('trip' | 'shh' | 'startle' | 'hand' | 'after'). */
+  const WL_ = () => W.EQX_WALK_LINES || {};
+  function walkLine(id, key, rom) {
+    const set = (WL_()[id] || {})[key];
+    const list = Array.isArray(set) ? set : set ? ((rom && set.romance) || set.friend || []) : [];
+    if (!list.length) return null;
+    const k = 'w' + id + key + (rom ? 'r' : 'f');
+    glUsed[k] = ((glUsed[k] != null ? glUsed[k] : Math.floor(Math.random() * list.length)) + 1) % list.length;
+    return list[glUsed[k]];
+  }
+  // delayed lines run on the walk's own clock (paused with it), not on wall time
+  function later(sec, fn) { S.later.push({ t: sec, fn }); }
+  const mateOf = () => S.F.find(m => has(m.id, 'act') && romance(m.id) && (WL_()[m.id] || {}).hand) || null;
+  const calmNow = () => S.phase === 'walk' && !S.arrive && !S.grab && !S.mom && !api.busy();
+  function startTrip() {
+    const vs = S.F.filter(m => has(m.id, 'hurt') && !m.gc && m.st === 'walk');
+    if (!vs.length) return false;
+    const v = vs[Math.floor(Math.random() * vs.length)];
+    const hs = S.F.filter(m => m !== v && has(m.id, 'act') && !m.gc).sort((a, b) => Math.abs(a.x - v.x) - Math.abs(b.x - v.x));
+    const h = hs[0] || null;
+    v.gc = true; v.moving = false; if (h) h.gc = true;
+    play(v, 'hurt', [1, 2, 3], 0.55, () => play(v, 'hurt', [3], 99)); dust(v.x, GY, 6); cue('—!', v.x, GY - SH * 1.1, 'close');
+    S.mom = { k: 'trip', t: 0, v, h };
+    return true;
+  }
+  function upTrip(dt) {
+    const g = S.mom, v = g.v, h = g.h; g.t += dt;
+    if (h && !g.there) {
+      const tx = v.x + (h.x > v.x ? 1 : -1) * SH * 0.32, dx = tx - h.x, s = Math.sign(dx) * Math.min(Math.abs(dx), WALK_V * 1.3 * dt);
+      h.x += s; h.f = Math.sign(dx) || h.f; h.moving = Math.abs(s) > 0.01; h.y = groundAt(h.x);
+      if (h.moving) step(h, Math.abs(s), STRIDE, 'walk');
+      if (Math.abs(dx) < 4 || g.t > 2.5) { g.there = true; g.t = 0; h.moving = false; h.f = toward(h.x, v.x); play(h, 'act', [0], 99); bubble(h, walkLine(h.id, 'help')); }
+      return;
+    }
+    if (!h && !g.there) { g.there = true; g.t = 0; }
+    if (g.t > 0.8 && !g.up) { g.up = true; play(v, 'hurt', [4, 5], 0.7); later(RM() ? 0.1 : 0.5, () => { if (S.mom === g) bubble(v, walkLine(v.id, 'trip')); }); }
+    if (g.t > 2.2) { if (h) { h.one = null; rejoin(h); } v.one = null; rejoin(v); S.mom = null; }
+  }
+  function shh(x) {
+    const P = S.P; if (!calmNow() || S.shhCD > 0 || S.stage < 1) return false;
+    S.shhCD = rnd(28, 45);
+    if (has('solar', 'signal') && P.st === 'walk' && !P.one) play(P, 'signal', [3], 0.9);
+    S.F.forEach((m, i) => { m.hold = 1.3 + i * 0.15; play(m, 'scared', [0], 1.1 + i * 0.1); });
+    const near = S.F.slice().sort((a, b) => Math.abs(a.x - P.x) - Math.abs(b.x - P.x))[0];
+    if (near) later(RM() ? 0.1 : 0.7, () => { if (!S.grab) bubble(near, walkLine(near.id, 'shh')); });
+    return true;
+  }
+  function startle(x) {
+    if (!calmNow() || S.stCD > 0 || S.stage < 1) return false;
+    const m = S.F.find(e => Math.abs(e.x - x) < SH * 1.1 && !e.one && !e.gc); if (!m) return false;
+    S.stCD = rnd(35, 60);
+    play(m, 'idle', [3], 0.5, () => { if (S && !S.grab) bubble(m, walkLine(m.id, 'laugh')); });
+    return true;
+  }
+  function handMoment(force) {
+    const P = S.P, mate = S.mate; if (!mate || (S.handDone && !force)) return false;
+    S.handDone = true;
+    mate.f = toward(mate.x, P.x); play(mate, 'act', [0], 2.2);
+    play(P, 'idle', [2], 1.6);
+    const line = walkLine(mate.id, 'hand', true); if (!line) return true;
+    bubble(mate, line[0]);
+    if (line[1]) later(RM() ? 0.3 : 2.0, () => { if (!S.grab) bubble(P, line[1]); });
+    return true;
+  }
+  function afterFight() {
+    const mate = S.mate, pool = S.F.filter(m => (WL_()[m.id] || {}).after);
+    const who = mate && Math.random() < 0.85 ? mate : pool[Math.floor(Math.random() * pool.length)];
+    if (!who) return false;
+    const rom = who === mate, line = walkLine(who.id, 'after', rom); if (!line) return false;
+    play(who, 'act', [rom ? 3 : 5], 1.2); who.f = toward(who.x, S.P.x);
+    bubble(who, line[0]);
+    if (line[1]) later(RM() ? 0.3 : 1.9, () => { if (!S.grab) bubble(S.P, line[1]); });
+    return true;
+  }
+  function upMoments(dt) {
+    const P = S.P;
+    S.later = S.later.filter(l => { l.t -= dt; if (l.t > 0) return true; if (S) l.fn(); return false; });
+    if (S.shhCD > 0) S.shhCD -= dt; if (S.stCD > 0) S.stCD -= dt;
+    if (S.mom) { if (S.grab || S.phase !== 'walk') { const g = S.mom; [g.v, g.h].forEach(m => { if (m) { m.one = null; rejoin(m); } }); S.mom = null; } else upTrip(dt); return; }
+    if (S.afterT != null) { S.afterT -= dt; if (S.afterT <= 0) { S.afterT = null; if (calmNow()) afterFight(); } }
+    if (!calmNow()) return;
+    // trip: once a floor, while she's walking
+    if (!S.tripDone && P.moving && S.F.length >= 1) { S.tripT -= dt; if (S.tripT <= 0) { S.tripDone = true; if (Math.random() < 0.65) startTrip(); } }
+    // the partner's hand: Lying or worse, standing still a moment, close by
+    if (S.mate && S.stage >= 3 && !S.handDone && !P.moving) {
+      S.stillT = (S.stillT || 0) + dt;
+      if (S.stillT > 1.3 && Math.abs(S.mate.x - P.x) < SH * 0.9) handMoment();
+    } else if (P.moving) S.stillT = 0;
+  }
+  W.__eqxMoment = k => {
+    if (!S) return false;
+    if (k === 'trip') { S.tripDone = true; return startTrip(); }
+    if (k === 'shh') { S.shhCD = 0; return shh(S.P.x); }
+    if (k === 'startle') { S.stCD = 0; const m = S.F[0]; return !!m && startle(m.x); }
+    if (k === 'hand') { S.mate = S.mate || S.F.find(m => has(m.id, 'act') && (WL_()[m.id] || {}).hand) || null; return handMoment(true); }
+    if (k === 'after') return afterFight();
+    return false;
+  };
+
   /* ── Update ── */
   function viewW() { return dom ? dom.cv.clientWidth / Math.max(1, dom.cv.clientHeight) * VH : VH * 16 / 9; }
   function update(dt) {
@@ -547,6 +661,7 @@
     upDread(dt);
     upGrab(dt);
     upPeek(dt);
+    upMoments(dt);
     upDoors(dt);
     upSmall(dt);
     // camera: ahead of Solar the way she faces
@@ -662,7 +777,9 @@
         return;
       }
       if (m.cn < S.cBase) m.cn = S.cBase;
-      let tgt = lastN - (i + 1) * GAP;
+      // huddle at Lying+ when she stops; the romance partner walks at her shoulder from Lying on (Small moments)
+      const slot = m === S.mate && S.stage >= 3 ? 0.5 : (i + 1) * (S.stage >= 3 && !P.moving ? 0.62 : 1);
+      let tgt = lastN - slot * GAP;
       const cur = crumbAt(m.cn);
       if (P.st === 'walk') while (tgt < lastN && crumbAt(tgt).st === 'air') tgt++;
       if (cur.st === 'air') tgt = Math.max(tgt, Math.min(lastN, m.cn + 44 * dt * (RUN_V / 230)));
@@ -771,6 +888,7 @@
     if (st >= 1) pool.push(['step.', (S.F.length ? S.F[S.F.length - 1].x : P.x) - P.f * SH * 0.8]);
     if (!pool.length) return;
     const p = pool[Math.floor(Math.random() * pool.length)];
+    if (p[0] === 'breathing' && Math.abs(p[1] - P.x) < SH * 3.5 && Math.random() < 0.6) shh(p[1]);
     cue(p[0], p[1], GY - SH * (0.7 + Math.random() * 0.5), Math.abs(p[1] - P.x) < SH * 2 ? 'close' : 'far');
   }
   function upDoors(dt) {
@@ -785,7 +903,7 @@
     S.cues = S.cues.filter(c => { c.t += dt; c.y -= dt * 14; return c.t < c.life; });
     S.lay.drips.forEach(d => {
       if (d.y === null) { d.next -= dt; if (d.next <= 0) { d.y = SH * 0.55; d.v = 0; } }
-      else { d.v += 1800 * dt; d.y += d.v * dt; if (d.y >= GY - 2) { d.y = null; d.next = rnd(2.4, 5.5); splash(d.x, GY); if (Math.abs(d.x - S.P.x) < SH * 5) cue('drip.', d.x, GY - SH * 0.15, Math.abs(d.x - S.P.x) < SH * 2 ? 'close' : 'far'); } }
+      else { d.v += 1800 * dt; d.y += d.v * dt; if (d.y >= GY - 2) { d.y = null; d.next = rnd(2.4, 5.5); splash(d.x, GY); if (Math.random() < 0.5) startle(d.x); if (Math.abs(d.x - S.P.x) < SH * 5) cue('drip.', d.x, GY - SH * 0.15, Math.abs(d.x - S.P.x) < SH * 2 ? 'close' : 'far'); } }
     });
     if (!PERF() && !S.motes.length) for (let k = 0; k < 70; k++) S.motes.push({ x: rnd(0, 1), y: rnd(0, 1), vx: rnd(-8, 8), vy: rnd(-6, 8), r: rnd(1.4, 3) });
     S.motes.forEach(m => { m.x = (m.x + m.vx * dt / 2000 + 1) % 1; m.y = (m.y + m.vy * dt / 900 + 1) % 1; });
@@ -1271,7 +1389,7 @@
   // tests
   W.__eqxWalkState = () => S && { x: Math.round(S.P.x), st: S.P.st, phase: S.phase, pos: S.map.pos, stage: S.stage, dread: Math.round(dreadNow()), party: S.F.map(m => [m.id, Math.round(m.x), m.st]),
     near: (nearRoom() || {}).id || null, live: api.opts.map(o => o.id), spots: S.lay.spots, frame: (frameOf(S.P) || {}).kind, thing: +S.thing.a.toFixed(2), tx: Math.round(S.thing.x), cam: Math.round(S.cam.x), arrive: !!S.arrive,
-    grab: S.grab && { kind: S.grab.kind, st: S.grab.st, who: (S.grab.res || S.grab.vic).id, rom: S.grab.rom, saver: S.grab.saver && S.grab.saver.id }, grabN: S.grabN, peek: S.peek && S.peek.st, bubs: S.bubs.map(b => [b.e.id, b.txt]) };
+    grab: S.grab && { kind: S.grab.kind, st: S.grab.st, who: (S.grab.res || S.grab.vic).id, rom: S.grab.rom, saver: S.grab.saver && S.grab.saver.id }, grabN: S.grabN, peek: S.peek && S.peek.st, mom: S.mom && S.mom.k, mate: S.mate && S.mate.id, bubs: S.bubs.map(b => [b.e.id, b.txt]) };
   W.__eqxWalkStep = n => { if (!S || !dom) return; size(); for (let i = 0; i < (n || 1); i++) update(1 / 60); render(); return W.__eqxWalkState(); };
   W.__eqxGrab = kind => !!(S && !S.grab && S.F.length && startGrab(kind));
   W.__eqxPeek = () => !!(S && !S.peek && startPeek());

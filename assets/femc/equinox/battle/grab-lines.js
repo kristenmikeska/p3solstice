@@ -151,3 +151,67 @@ window.EQX_GRAB_LINES = {
     thanks: { friend: [['…Okay. Okay. I’m fine. Don’t let go for a second.', null]] }
   }
 };
+
+/* The Well's small moments (Nov 27 2026; Kat: "lots of moments where there are interactions or events that use the various
+   animations"). Read by walk.js ("Small moments"). Per walker id, every key optional:
+     trip    [text]               they've just tripped on the rubble (said getting up)
+     help    [text]               they're helping whoever tripped up
+     laugh   [text]               a drip / a sound made them jump, and they laugh it off
+     shh     [text]               whispered when Solar signals for quiet (the one nearest her)
+     hand    [[text, reply|null]] romance only: at the worst of the dread, walking at her shoulder, reaching for her hand
+     after   { romance, friend }  after a fight: [line, Solar's reply or null] (romance: said to her)
+   Same rules as above: places not story titles; romance from the save's route (practice mode: friend). */
+window.EQX_WALK_LINES = {
+  haechan: {
+    trip: ['I meant to do that.', 'Nobody saw that. Sol didn’t see that.'], help: ['Up. Look where you’re going.', 'Gotcha. Floor’s lying again.'],
+    laugh: ['…Water. It’s water. Cool. Great.', 'I’m not jumpy. That was a stretch.'], shh: ['…Yeah. I hear it.'],
+    hand: [['Give me your hand. Not because I’m scared. Shut up.', null], ['Here. …There. That’s better. For me, I mean.', null]],
+    after: { romance: [['You okay? Show me. …Okay.', 'I’m fine.'], ['Stop doing the brave face. I can see it from here.', null]], friend: [['Not bad. Not good either. Not bad.', null]] }
+  },
+  jungwon: {
+    trip: ['…That step wasn’t there a second ago.', 'I’m fine. Please don’t look at me.'], help: ['Take my arm. Carefully.', 'Here. The floor’s uneven, sunbae.'],
+    laugh: ['…Water. I knew that. I’d like that noted.'], shh: ['…Understood.'],
+    hand: [['May I? …Thank you. I’ll let go when we’re out.', 'Don’t.'], ['Your hand’s cold. I’ll keep it for a while.', null]],
+    after: { romance: [['Are you hurt anywhere? Tell me the truth, sunbae.', 'Nowhere that matters.']], friend: [['That went well. Better than the last one.', null]] }
+  },
+  akihiko: {
+    trip: ['Ha. Bad footing. Keep moving.'], help: ['Up you get. Good.', 'Hand. There.'],
+    laugh: ['…Water. Right. Still a good reaction time.'], shh: ['…Got it.'],
+    hand: [['Stay right here. I want to know where you are.', null], ['Hand. I’m not asking. …Okay, I’m asking.', null]],
+    after: { romance: [['You fought well. You also scared me. Both.', null]], friend: [['Good fight. Again tomorrow.', null], ['Your guard dropped twice. Watch that.', null]] }
+  },
+  jihoon: {
+    trip: ['…Ow. Don’t.', 'Floor’s rude.'], help: ['Up. You good?'], laugh: ['…Ha. Just water. Obviously.'], shh: ['…Okay.'],
+    hand: [['C’mere. Closer. I don’t like how quiet it is.', null]],
+    after: { romance: [['You okay? Say it out loud.', 'I’m okay.']], friend: [['…That was a lot. You good?', null]] }
+  },
+  minji: {
+    trip: ['Ow. That’s going in the outtakes.'], help: ['Here. I’ve got you.'], laugh: ['…Water. My heart’s doing a whole thing.'], shh: ['…Mm.'],
+    hand: [['Can I hold on? Just till the next door.', 'Hold on as long as you want.']],
+    after: { romance: [['I wasn’t filming. I was watching you. Different.', null]], friend: [['Okay. Okay. We’re okay.', null]] }
+  },
+  shinjiro: {
+    trip: ['Tch.'], help: ['Up.', 'Watch your feet.'], laugh: ['…Water. Tch.'], shh: ['…Yeah.'],
+    hand: [['…Here. Don’t make it a thing.', null]],
+    after: { romance: [['…You alright? Good. Eat something when we’re out.', null]], friend: [['Done. Let’s go.', null]] }
+  },
+  hanni: {
+    trip: ['I’m okay! I’m okay. The floor started it.'], help: ['Up up. You okay?'], laugh: ['Oh my god. It’s WATER. I’m going to scream.'], shh: ['…Okay. Okay.'],
+    after: { friend: [['We’re so good at this. We’re terrified, but we’re so good at this.', null]] }
+  },
+  hyein: {
+    trip: ['Don’t laugh. Don’t you dare laugh.'], help: ['Grab on. Got you.'], laugh: ['…I knew it was water. I knew.'], shh: ['…Sorry. Shh.'],
+    after: { friend: [['Did you see me? Tell me you saw me.', 'I saw you.']] }
+  },
+  yunjin: {
+    trip: ['…I’m fine. Keep going.'], help: ['Here. Up.'], laugh: ['…It’s the drips. It’s always the drips.'], shh: ['…'],
+    after: { friend: [['Still here. All of us. Good.', null]] }
+  },
+  mitsuru: {
+    trip: ['…That was undignified. Move on.'], help: ['Take my hand. Carefully.'], laugh: ['…Condensation. Of course.'], shh: ['…Quietly, everyone.'],
+    after: { friend: [['Well done. Let’s not linger.', null]] }
+  },
+  aigis: { help: ['Please hold on to me.'], laugh: ['That was water. I have logged it.'], shh: ['…Silent mode.'], after: { friend: [['All units accounted for.', null]] } },
+  junpei: { help: ['Whoa, easy, I got you.'], laugh: ['HAH. Water. Totally knew that.'], shh: ['…Shutting up. Shutting up.'], after: { friend: [['Did you see that? Tell me you saw that.', null]] } },
+  yukari: { help: ['Hey. Up. You okay?'], laugh: ['…Ugh. Water. Of course.'], shh: ['…Okay.'], after: { friend: [['Okay. That one was close.', null]] } }
+};
