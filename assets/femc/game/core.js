@@ -2092,7 +2092,9 @@ window.FemcGame = (() => {
   function classQuestion() {
     const m = dayInfo().date.getMonth() + 1;
     const pool = D.q.classes.filter(q => (q.months || []).includes(m) && !S.classSeen.includes(q.id));
-    const all = pool.length ? pool : D.q.classes.filter(q => !S.classSeen.includes(q.id));
+    // A teacher with goneAfter (an event id) never asks again once that event has played (Equinox, Nov 27 2026).
+    const here = q => { const g = (D.q.teachers || {})[q.teacher]?.goneAfter; return !g || !(S.events || []).includes(g); };
+    const all = (pool.length ? pool : D.q.classes.filter(q => !S.classSeen.includes(q.id))).filter(here);
     return all.length ? all[Math.floor(seeded(S.day * 3 + SLOT_ORDER.indexOf(S.slot)) * all.length)] : null;
   }
   function answerClass(q, i) {
