@@ -333,7 +333,7 @@
   ] },
 
   // ───────────────────────────── 12/21, evening: home ─────────────────────────────
-  { id: 'epi-r-homecoming', date: '12/21', slot: 'evening', consumes: true, title: 'eleven seconds', place: 'Manhattan · The Building · Lobby', time: 'Daytime', scene: [
+  { id: 'epi-r-homecoming', date: '12/21', slot: 'evening', consumes: true, title: 'eleven seconds', place: 'Manhattan · The Building · Lobby', time: 'Late Afternoon', scene: [
     { music: 'epi-r-home' },
     { n: "Solar Lee came home the way she always came home, which was through a lobby." },
     { n: "Marble, cream and gray, polished so you could see the ceiling in it. A Christmas arrangement on the round table in the middle the size of a small car, white amaryllis and birch branches and something silver, smelling faintly of cold and money. Two men behind the long desk in dark suits. Heat that hit you in the face like a door. The particular hush of a building where everybody was paid to be quiet, and was." },
