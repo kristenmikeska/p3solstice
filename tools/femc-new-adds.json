@@ -57984,6 +57984,42 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/art/well-layers/eq-well-4-prop-0..5.webp",
    "placement": "Equinox art 38 block 4 props (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 192,
+   "source": "Equinox/eq-hanni-portrait-remake.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "317c92304cadc003b50899c0c15ca691f2ece6a5ec75fb56f12860304a123f7c",
+   "status": "integrated",
+   "destination": "assets/femc/portraits/hanni-equinox/{neutral,happy,sad,serious,surprised,flustered}.webp",
+   "placement": "Hanni's Equinox faces remade (tools/femc-equinox-faces.py, same canvas)"
+  },
+  {
+   "batch": 192,
+   "source": "Equinox/eq-hyein-portrait-remake.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "891bc3917c9c6bae9dfbc13d7fca072442189c4e193f7173ddd7a80326dd9ec4",
+   "status": "integrated",
+   "destination": "assets/femc/portraits/hyein-equinox/{neutral,happy,sad,serious,surprised,flustered}.webp",
+   "placement": "Hyein's Equinox faces remade (tools/femc-equinox-faces.py, same canvas)"
+  },
+  {
+   "batch": 192,
+   "source": "Equinox/eq-yunjin-portrait-remake.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "be72c2d2c6d10f897434c9a4d848415a7a445e8f24af60a2b362d1d0aed19bd7",
+   "status": "integrated",
+   "destination": "assets/femc/portraits/yunjin-equinox/{neutral,happy,sad,serious,surprised,flustered}.webp",
+   "placement": "Yunjin's Equinox faces remade (tools/femc-equinox-faces.py, same canvas)"
   }
  ],
  "batch1Validation": {
