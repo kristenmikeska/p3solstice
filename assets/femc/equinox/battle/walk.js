@@ -24,7 +24,7 @@
    Who walks: Solar and the party in battle order (up to three) that have a walk sheet; a fighter with no walk art (Ken,
    Koromaru) stays off-screen. The follower: its walk (creep), fading with the meter; with its `appear` / `vanish` sheets
    (art batch 189) it gathers when it shows and comes apart when Solar faces it (fades instead under reduced motion);
-   `close`, `reach` and `peek` are cut but unused (no caught beat; no pillar spots on the mid layer yet). A kind someone lacks falls back (run / sneak / scared / stairs → walk, jump → walk with
+   `close`, `reach` and `peek` play in the grabs and peeks ("The follower's grabs and peeks", Nov 27). A kind someone lacks falls back (run / sneak / scared / stairs → walk, jump → walk with
    the arc, act / hurt / light / signal → idle → walk frame 0). Solar's signal 5 (hiding) is not used (not approved).
    Keys: ← → / A D walk, Shift / R run (hold), Space / L jump (hold = higher), ↑ / W / Enter / E enter a door, rest at a lamp,
    take the way down (↑ with nothing there jumps), ↓ crouch / at the way down: go down, ↓ + ← → back away (scared), C / [
@@ -119,13 +119,16 @@
     S = { map, floor, bn, lay, party, landing, t: 0, cam: { x: 0 }, shake: { t: 0, m: 0, T: 1, x: 0, y: 0 },
       P: mk('solar'), F: party.map((id, i) => Object.assign(mk(id), { i, look: 0, lookT: 2 + i * 1.7 })), crumbs: [], cBase: 0,
       doors: {}, parts: [], cues: [], motes: [], thing: { a: 0, x: -9999, ph: 0, gone: 0 }, phase: 'walk', enter: null,
-      aim: 0, sneak: false, auto: null, stage: 0, lastTurn: -9, said: {}, knockT: 2, ambT: 3, title: arrive || map.steps === 0 ? 1 : 0, arrive: null };
+      aim: 0, sneak: false, auto: null, stage: 0, lastTurn: -9, said: {}, knockT: 2, ambT: 3, title: arrive || map.steps === 0 ? 1 : 0, arrive: null,
+      grab: null, grabN: 0, grabCD: rnd(8, 18), peek: null, peekCD: rnd(12, 30), bubs: [] };
     const P = S.P;
     P.x = lay.spots[map.pos] != null ? lay.spots[map.pos] : lay.LADX; P.y = GY; P.f = 1;
     seedCrumbs(P.x - (S.party.length + 2) * GAP * STEP, P.x);
     S.F.forEach((m, i) => { m.cn = S.crumbs.length - 1 - (i + 1) * GAP; const c = S.crumbs[m.cn]; m.x = c.x; m.y = c.y; });
     S.cam.x = P.x - viewW() * 0.38;
     map.nodes.forEach(n => { S.doors[n.id] = { f: isOpenNow(n) ? 3 : 0, t: 0, chest: 0 }; });
+    // the follower's grab / peek frames, so the first grab doesn't blink in empty
+    ['close', 'reach', 'vanish', 'peek'].forEach(k => { const sh = sheet('dread', k); if (sh) for (let i = 0; i < sh.n; i++) img(frameSrc('dread', k, i)); });
     if (arrive) startArrival();
     else if (map.steps === 0) arrivedLine();
   }
@@ -174,6 +177,7 @@
     s: 'scan', S: 'scan', y: 'scan', Y: 'scan', i: 'items', I: 'items', Escape: 'items', Backspace: 'items', x: 'items', X: 'items' };
   function keyDown(e) {
     const k = KEYS[e.key]; if (!k) return false;
+    if (S && S.grab && S.phase === 'grab') { if ((k === 'left' || k === 'right' || k === 'jump') && !e.repeat) struggle(); return true; }
     if (!S || frozen()) return true;
     if (k === 'left' || k === 'right' || k === 'run' || k === 'down') { keys[k] = true; if (k !== 'run' && k !== 'down') S.auto = null; if (k === 'down' && !e.repeat) press('down'); return true; }
     if (k === 'light') { keys.light = true; if (!e.repeat) aimLight(); return true; }
@@ -193,7 +197,7 @@
   W.addEventListener('blur', clearKeys);
   const frozen = () => !api || api.busy() || S.phase !== 'walk' || S.arrive;
   function press(k) {
-    if (!S || frozen()) return;
+    if (!S || frozen() || S.grab) return;
     const n = nearRoom();
     if (k === 'act' || k === 'up') { if (n) return use(n); if (k === 'up') return tryJump(); return; }
     if (k === 'down') { if (n && propOf(n) === 'stairs') return use(n); return; }
@@ -314,6 +318,222 @@
     if (all && S.F.every(m => !m.arr) && !S.auto && A.t > 1) { S.arrive = null; arrivedLine(); play(P, 'signal', [4], 0.7); }
   }
 
+  /* ── The follower's grabs and peeks (Nov 27 2026; Kat: "she could get captured/grabbed and one of the characters can save
+     her. Could make for some really good romance moments"; lines in grab-lines.js, EQX_GRAB_LINES). Nothing here changes a
+     rule, a step or a room: they're moments on the floor.
+     Grab: at Wrong or worse (stage 2+), once a floor (twice while the Mother is on it), some 8-18 s of walking after the floor
+     turns Wrong, 75% each time. Two kinds:
+       'solar'  it comes out of the dark AHEAD of her (the one time it's in front), `close`, then `reach`, and holds her
+                (hurt 0-1), pulling her in; ← → / jump struggle (slows the pull). Her rescuer (a walker with run + act + hurt
+                sheets: the romance partner in the party first, then Haechan, then anyone) shouts, runs between her and it,
+                shoves it (act 1) and it comes apart (`vanish`); she goes down (hurt 2-3), they reach a hand down (act 0), she
+                gets up (hurt 4-5, act 5), their line (romance / friend), her reply if it has one, their relief (act 3).
+       'member' it takes the last one in line from behind; Solar can still walk: run back to them (within ~9 s) and she shoves
+                it off and gives them a hand (their thanks line). Too slow: they tear free on their own.
+     Peek (`peek` sheet: its own pillar): at Uneasy+ every 22-45 s while the follower isn't showing, a pillar gathers at the
+     back edge of the screen and it looks round it; it ducks back if Solar turns to it, or after a few seconds.
+     romance = the game save's link route (practice mode: always friend). Hooks: window.__eqxGrab(kind) starts one now,
+     __eqxPeek() a peek; state() lists grab / peek. */
+  const FULL = id => has(id, 'run') && has(id, 'act') && has(id, 'hurt');
+  const NAMES = { solar: 'Solar', aigis: 'Aigis', akihiko: 'Akihiko', haechan: 'Haechan', hanni: 'Hanni', hyein: 'Hyein', jihoon: 'Jihoon',
+    jungwon: 'Jungwon', junpei: 'Junpei', minji: 'Minji', mitsuru: 'Mitsuru', shinjiro: 'Shinjiro', yukari: 'Yukari', yunjin: 'Yunjin' };
+  function gameS() { try { const G = W.parent !== W ? W.parent.FemcGame : W.FemcGame; return (G && G.S) || null; } catch (e) { return null; } }
+  const romance = id => { const s = gameS(), p = s && s.links && s.links[id]; return !!(p && p.route === 'romance' && !p.reversed); };
+  const glUsed = {};
+  function pickLine(id, key, rom) {
+    const set = ((W.EQX_GRAB_LINES || {})[id] || {})[key];
+    const list = Array.isArray(set) ? set : set ? ((rom && set.romance) || set.friend || []) : [];
+    if (!list.length) return null;
+    const k = id + key + (rom ? 'r' : 'f');
+    glUsed[k] = ((glUsed[k] != null ? glUsed[k] : Math.floor(Math.random() * list.length)) + 1) % list.length;
+    return list[glUsed[k]];
+  }
+  function bubble(e, txt) { if (!txt) return; S.bubs = S.bubs.filter(b => b.e !== e); S.bubs.push({ e, txt, t: 0, life: clamp(1.8 + txt.length * 0.055, 2.2, 5.5) }); }
+  const toward = (a, b) => Math.sign(b - a) || 1;
+  function rejoin(m) {
+    m.gc = false; m.one = null; m.run = false;
+    let k = S.crumbs.length - 1, best = k, bd = 1e9;
+    for (; k >= 0; k--) { const d = Math.abs(S.crumbs[k].x - m.x); if (d < bd) { bd = d; best = k; } if (d < STEP * 2) { best = k; break; } }
+    m.cn = S.cBase + best; m.hurry = 1.2;
+  }
+  function runTo(m, x, dt, v) {
+    const dx = x - m.x, s = Math.sign(dx) * Math.min(Math.abs(dx), (v || RUN_V * 1.05) * dt);
+    m.x += s; m.f = Math.sign(dx) || m.f; m.moving = Math.abs(s) > 0.01; m.run = true; m.st = 'walk'; m.y = groundAt(m.x);
+    if (m.moving) step(m, Math.abs(s), RUN_STRIDE, 'run');
+    return Math.abs(dx) < 6;
+  }
+  function startGrab(force) {
+    const P = S.P, T = S.thing, full = S.F.filter(m => FULL(m.id)), tail = S.F[S.F.length - 1];
+    if (!tail) return false;
+    let kind = force || (full.length && Math.random() < 0.55 ? 'solar' : 'member');
+    if (kind === 'solar' && !full.length) kind = 'member';
+    S.peek = null; S.auto = null; S.bubs = [];
+    T.one = null; T.k = 'close'; T.fr = 0; T.a = 0.95; T.gone = 0;
+    if (kind === 'solar') {
+      const res = full.find(m => romance(m.id)) || full.find(m => m.id === 'haechan') || full[Math.floor(Math.random() * full.length)];
+      S.grab = { kind, t: 0, st: 'show', res, rom: romance(res.id), pull: 0 };
+      S.phase = 'grab'; clearKeys();
+      T.x = P.x + P.f * SH * 1.05; T.face = -P.f;
+      play(P, 'idle', [3], 0.45);
+    } else {
+      const back = toward(P.x, tail.x);
+      S.grab = { kind, t: 0, st: 'show', vic: tail, rom: romance(tail.id) };
+      tail.gc = true; tail.moving = false;
+      T.x = tail.x + back * SH * 0.95; T.face = -back;
+      play(tail, 'idle', [3], 0.45); play(P, 'idle', [3], 0.45);
+    }
+    S.F.forEach(m => { if (!m.gc && m !== (S.grab.res)) play(m, 'scared', [0], 0.9); });
+    shake(8, 0.35); api.sfx('ko');
+    cue('there.', T.x, GY - SH * 1.55, 'close');
+    return true;
+  }
+  function upGrab(dt) {
+    S.bubs = S.bubs.filter(b => (b.t += dt) < b.life);
+    const P = S.P, T = S.thing, g = S.grab;
+    if (!g) {
+      if (S.phase === 'walk' && !S.arrive && !S.auto && S.stage >= 2 && S.F.length && P.st === 'walk' && !S.peek
+        && S.grabN < (S.map.reaper ? 2 : 1) && !api.busy()) {
+        S.grabCD -= dt;
+        if (S.grabCD <= 0) { S.grabCD = rnd(8, 18); if (Math.random() < 0.75) startGrab(); }
+      }
+      return;
+    }
+    g.t += dt;
+    if (T.one) { T.one.t += dt; const sh = sheet('dread', T.one.k); if (!sh || T.one.t >= sh.n / place('dread', T.one.k).fps) { T.one = null; T.a = 0; } }
+    else if (g.gone) T.a = Math.max(0, T.a - dt * 2.5);
+    const vic = g.kind === 'solar' ? P : g.vic;
+    const next = st => { g.st = st; g.t = 0; };
+    const gone = () => { T.k = null; g.gone = true; if (dreadOne('vanish')) T.one = { k: 'vanish', t: 0 }; shake(6, 0.3); api.sfx('shatter'); };
+    if (g.st === 'show') { if (g.t >= 0.45) { T.k = has('dread', 'reach') ? 'reach' : 'close'; next('reach'); play(vic, 'scared', [0], 9); } return; }
+    if (g.st === 'reach') {
+      T.fr = Math.min(4, Math.floor(g.t * 7));
+      if (g.t >= 0.62) {
+        play(vic, 'hurt', [0, 1], 0.35, () => play(vic, 'hurt', [1], 99));
+        vic.f = g.kind === 'solar' ? toward(vic.x, T.x) : toward(vic.x, P.x);
+        shake(5, 0.25); api.sfx('down');
+        if (g.kind === 'solar') { g.res.gc = true; play(g.res, 'scared', [0], 0.3); bubble(g.res, pickLine(g.res.id, 'shout')); flash('Pull free! ← →'); }
+        else { bubble(vic, pickLine(vic.id, 'cry') || 'Sol—!'); flash(`Go back for ${NAMES[vic.id] || 'them'}!`); }
+        next('held');
+      }
+      return;
+    }
+    if (g.st === 'held') {
+      const dir = toward(vic.x, T.x), gap = Math.abs(T.x - vic.x);
+      if (gap > SH * 0.62) vic.x += dir * SH * (g.kind === 'solar' ? 0.32 : 0.24) * dt;
+      vic.y = groundAt(vic.x);
+      if (g.kind === 'solar') {
+        if (g.t > 0.3) {
+          const rx = P.x + dir * SH * 0.34;
+          if (runTo(g.res, rx, dt)) { g.res.run = false; g.res.moving = false; g.res.f = toward(g.res.x, T.x); play(g.res, 'act', [1], 0.7); g.saver = g.res; next('shove'); }
+        }
+      } else {
+        // Solar walks freely; reaching them in time she pulls them off it
+        if (Math.abs(P.x - vic.x) < SH * 0.55 && P.st === 'walk') {
+          S.phase = 'grab'; clearKeys(); S.auto = null;
+          P.f = toward(P.x, T.x); play(P, 'act', [1], 0.7); g.saver = P; next('shove');
+        } else if (g.t > 9) { g.saver = null; next('shove'); }
+        else if (g.t > 3.5 && !g.hinted) { g.hinted = true; flash(`${NAMES[vic.id] || 'They'} — go back!`); }
+      }
+      return;
+    }
+    if (g.st === 'shove') {
+      if (!g.gone && g.t >= (g.saver ? 0.18 : 0.1)) {
+        gone();
+        play(vic, 'hurt', [2, 3], 0.5, () => play(vic, 'hurt', [3], 99));
+        if (!g.saver) bubble(vic, '…I’m okay. I’m okay.');
+      }
+      if (g.t >= 1.05) {
+        if (g.saver) { g.saver.f = toward(g.saver.x, vic.x); play(g.saver, 'act', [0], 99); }
+        const line = g.saver ? pickLine(g.kind === 'solar' ? g.saver.id : vic.id, g.kind === 'solar' ? 'rescue' : 'thanks', g.rom) : null;
+        g.line = line;
+        if (line && g.kind === 'solar') bubble(g.saver, line[0]);
+        next('hand');
+      }
+      return;
+    }
+    if (g.st === 'hand') {
+      if (g.t >= 0.9 && !g.up) {
+        g.up = true;
+        vic.f = g.saver ? toward(vic.x, g.saver.x) : vic.f;
+        play(vic, 'hurt', [4, 5], 0.8, () => play(vic, 'act', [vic === P ? 5 : 3], 1.4));
+        if (g.line && g.kind === 'member') bubble(vic, g.line[0]);
+      }
+      const reply = g.line && g.line[1], said = g.kind === 'solar' ? 1.9 : 2.6;
+      if (g.t >= said && reply && !g.replied) { g.replied = true; bubble(g.kind === 'solar' ? P : g.saver, reply); if (g.saver && g.saver !== P) play(g.saver, 'act', [3], 1.4); }
+      if (g.t >= said && !reply && g.saver && g.saver !== P && !g.relief) { g.relief = true; play(g.saver, 'act', [3], 1.4); }
+      if (g.t >= said + (reply ? 2.2 : 1.4)) endGrab();
+    }
+  }
+  function endGrab() {
+    const g = S.grab, T = S.thing; if (!g) return;
+    T.k = null; T.one = null; T.a = 0; T.gone = 8; T.face = 0;
+    if (g.res) rejoin(g.res);
+    if (g.vic) rejoin(g.vic);
+    S.P.one = null; S.phase = 'walk'; S.grab = null; S.grabN++;
+    S.F.forEach(m => { m.hurry = 1.2; });
+  }
+  function struggle() {
+    const g = S.grab; if (!g || g.kind !== 'solar' || g.st !== 'held') return;
+    const P = S.P; P.x -= toward(P.x, S.thing.x) * SH * 0.05; shake(2, 0.1);
+  }
+  function upPeek(dt) {
+    const P = S.P, T = S.thing;
+    if (!S.peek) {
+      if (!has('dread', 'peek') || S.grab || S.phase !== 'walk' || S.arrive || S.stage < 1 || T.a > 0.05) return;
+      S.peekCD -= dt; if (S.peekCD > 0) return;
+      S.peekCD = rnd(22, 45);
+      startPeek();
+      return;
+    }
+    const K = S.peek; K.t += dt; T.gone = Math.max(T.gone, 0.6);
+    if (S.grab || S.phase !== 'walk') { S.peek = null; return; }
+    const faced = toward(P.x, K.x) === P.f;
+    if (K.st === 'in') { K.a = Math.min(1, K.a + dt * 0.8); K.fr = 0; if (K.a >= 1) { K.st = 'peek'; K.t = 0; } }
+    else if (K.st === 'peek') {
+      K.fr = Math.min(4, Math.floor(K.t * (RM() ? 9 : 2.2)));
+      if (faced && K.fr >= 2) { K.st = 'duck'; K.t = 0; cue('—', K.x, GY - SH * 1.3, 'far'); }
+      else if (K.t > 4.5) { K.st = 'duck'; K.t = 0; }
+    } else { K.fr = K.t < 0.3 ? 5 : 0; if (K.t > 0.6) K.a = Math.max(0, K.a - dt * 1.1); if (K.a <= 0) S.peek = null; }
+  }
+  function startPeek() {
+    const P = S.P, vw = viewW(), back = -P.f;
+    const x = back < 0 ? S.cam.x + vw * rnd(0.05, 0.14) : S.cam.x + vw * rnd(0.86, 0.95);
+    if (Math.abs(x - P.x) < SH * 1.2) return false;
+    S.peek = { x, t: 0, a: 0, st: 'in', fr: 0, face: toward(x, P.x) };
+    const tail = S.F[S.F.length - 1]; if (tail) { tail.look = 1; tail.lookT = 3; }
+    return true;
+  }
+  function drawPeek() {
+    const K = S.peek; if (!K || K.a < 0.02 || !has('dread', 'peek')) return;
+    const sh = sheet('dread', 'peek'), idx = IDX().dread, pl = place('dread', 'peek'), k = SH * (idx.s || 1.5) * pl.s / sh.fig;
+    const im = img(frameSrc('dread', 'peek', K.fr)), use = ok(im) ? im : K.lastIm; if (!use || !ok(use)) return; K.lastIm = use;
+    cx.save(); tr(cx, 1); cx.globalAlpha = K.a * 0.9;
+    if (!PERF()) { cx.shadowColor = 'rgba(200,18,40,.45)'; cx.shadowBlur = 5 * SC; }
+    cx.translate(K.x, GY); if ((K.face < 0) !== !!pl.m) cx.scale(-1, 1);
+    cx.drawImage(use, -sh.ax * k, -sh.gy * k, sh.w * k, sh.h * k);
+    cx.restore();
+  }
+  function wrapText(t, n) { const out = []; let line = ''; t.split(' ').forEach(w => { if ((line + ' ' + w).trim().length > n && line) { out.push(line); line = w; } else line = (line + ' ' + w).trim(); }); if (line) out.push(line); return out; }
+  function drawBubbles() {
+    if (!S.bubs.length) return;
+    tr(cx, 1);
+    S.bubs.forEach(b => {
+      const e = b.e, a = b.t < 0.18 ? b.t / 0.18 : b.t > b.life - 0.5 ? Math.max(0, (b.life - b.t) / 0.5) : 1;
+      const hgt = SH * ((IDX()[e.id] || {}).s || 1), lines = wrapText(b.txt, 30), lh = 21;
+      cx.font = 'italic 600 17px "Avenir Next Condensed", "Arial Narrow", sans-serif';
+      const w = Math.max(90, ...lines.map(l => cx.measureText(l).width)) + 28, h = lines.length * lh + 30, vw = viewW();
+      const x = clamp(e.x, S.cam.x + w / 2 + 8, S.cam.x + vw - w / 2 - 8), y = Math.max(10, e.y - hgt * 1.04 - h);
+      cx.save(); cx.globalAlpha = a;
+      cx.beginPath(); cx.moveTo(x - w / 2 + 8, y); cx.lineTo(x + w / 2, y); cx.lineTo(x + w / 2 - 8, y + h); cx.lineTo(x - w / 2, y + h); cx.closePath();
+      cx.fillStyle = 'rgba(10,3,4,.88)'; cx.fill(); cx.strokeStyle = 'rgba(215,16,44,.85)'; cx.lineWidth = 1.5; cx.stroke();
+      cx.fillStyle = '#d7102c'; cx.font = 'italic 800 12px "Avenir Next Condensed", "Arial Narrow", sans-serif'; cx.textAlign = 'left';
+      cx.fillText((NAMES[e.id] || e.id).toUpperCase(), x - w / 2 + 14, y + 15);
+      cx.fillStyle = '#f6efe9'; cx.font = 'italic 600 17px "Avenir Next Condensed", "Arial Narrow", sans-serif';
+      lines.forEach((l, i) => cx.fillText(l, x - w / 2 + 14, y + 34 + i * lh));
+      cx.restore();
+    });
+  }
+
   /* ── Update ── */
   function viewW() { return dom ? dom.cv.clientWidth / Math.max(1, dom.cv.clientHeight) * VH : VH * 16 / 9; }
   function update(dt) {
@@ -325,10 +545,13 @@
     upFollowers(dt);
     upOne(P, dt); S.F.forEach(m => upOne(m, dt));
     upDread(dt);
+    upGrab(dt);
+    upPeek(dt);
     upDoors(dt);
     upSmall(dt);
     // camera: ahead of Solar the way she faces
-    const vw = viewW(), want = P.x - vw * (P.f > 0 ? 0.42 : 0.58);
+    const vw = viewW(), gb = S.grab && S.grab.kind === 'member' && !S.grab.gone ? (P.x + S.thing.x) / 2 - vw / 2 : null;   // a grab behind: show both
+    const want = gb != null ? gb : P.x - vw * (P.f > 0 ? 0.42 : 0.58);
     S.cam.x += (clamp(want, -SH * 0.6, Math.max(-SH * 0.6, S.lay.end - vw)) - S.cam.x) * Math.min(1, dt * (RM() ? 10 : 3.2));
     if (S.shake.t > 0) { S.shake.t -= dt; const k = S.shake.m * Math.max(0, S.shake.t / S.shake.T); S.shake.x = rnd(-k, k); S.shake.y = rnd(-k, k); } else S.shake.x = S.shake.y = 0;
     paintHud();
@@ -422,7 +645,7 @@
   function upFollowers(dt) {
     const lastN = S.cBase + S.crumbs.length - 1, P = S.P;
     S.F.forEach((m, i) => {
-      if (m.arr) return;
+      if (m.arr || m.gc) return;
       m.px = m.x;
       if (m.fade) { if (m.delay > 0) { m.delay -= dt; } else { m.a = clamp(m.a + m.fade * dt * 2.4, 0, 1); if (m.a >= 1 || m.a <= 0) m.fade = 0; } }
       if (m.toDoor) { // following Solar through a door
@@ -502,6 +725,7 @@
       }
       S.stage = st;
     }
+    if (S.grab) return;   // a grab moves the follower itself (upGrab)
     // the follower: behind the tail, faint, closer as dread rises; it's never there when Solar turns to face it
     const T = S.thing, want = [0, 0.16, 0.36, 0.6, 0.82][st], dist = [9, 560, 430, 320, 230][st];
     const tail = S.F.length ? S.F[S.F.length - 1] : P;
@@ -677,11 +901,13 @@
     const sp = sprite(cx, P, P.x, P.y + (P.st === 'down' ? P.sink * SH * 0.9 : 0), P.f, P.a * (P.st === 'down' ? 1 - Math.max(0, P.sink - 0.6) / 0.4 : 1), P.st === 'down' ? GY + 2 : null);
     drawMask(sp);
     drawGlows(sp);
+    drawPeek();
     drawThing();
     drawParts();
     // near ×1.3, over everything
     if (L.near) { const nh = VH, nw = L.near.w * nh / L.near.h; tiled(cx, layer(S.bn, 'near'), nw, nh, 1.3, 0); }
     drawCues();
+    drawBubbles();
     cx.setTransform(1, 0, 0, 1, 0, 0);
   }
   /* ── Event pieces (art batch 191, Nov 26 2026; EQUINOX-ART-WIRING 38 `-ev-0..5`) ──
@@ -873,14 +1099,14 @@
   }
   function drawThing() {
     const T = S.thing; if (T.a < 0.02 || !has('dread', 'walk')) return;
-    const o = T.one && has('dread', T.one.k) ? T.one : null, kind = o ? o.k : 'walk';
+    const o = T.one && has('dread', T.one.k) ? T.one : null, kind = o ? o.k : T.k && has('dread', T.k) ? T.k : 'walk';
     const sh = sheet('dread', kind), idx = IDX().dread, pl = place('dread', kind), k = SH * (idx.s || 1.5) * pl.s / sh.fig;
-    const fr = o ? Math.min(sh.n - 1, Math.floor(o.t * pl.fps)) : Math.floor(T.ph) % sh.n;
+    const fr = o ? Math.min(sh.n - 1, Math.floor(o.t * pl.fps)) : kind !== 'walk' ? Math.min(sh.n - 1, T.fr || 0) : Math.floor(T.ph) % sh.n;
     const im = img(frameSrc('dread', kind, fr)); const use = ok(im) ? im : T.lastIm;
     if (!use || !ok(use)) return; T.lastIm = use;
-    const toward = Math.sign(S.P.x - T.x) || 1;
-    cx.save(); tr(cx, 1); cx.globalAlpha = T.a * 0.85;
-    if (!PERF()) { cx.shadowColor = 'rgba(200,18,40,.6)'; cx.shadowBlur = 7 * SC; } // a faint red edge, so the black shape reads in the dark
+    const toward = T.face || Math.sign(S.P.x - T.x) || 1;
+    cx.save(); tr(cx, 1); cx.globalAlpha = T.a * (S.grab ? 1 : 0.85);
+    if (!PERF() || S.grab) { cx.shadowColor = S.grab ? 'rgba(235,24,50,.9)' : 'rgba(200,18,40,.6)'; cx.shadowBlur = (S.grab ? 16 : 7) * SC; } // a faint red edge, so the black shape reads in the dark (stronger while it holds someone)
     cx.translate(T.x, GY); if ((toward < 0) !== !!pl.m) cx.scale(-1, 1);
     cx.drawImage(use, -sh.ax * k, -sh.gy * k, sh.w * k, sh.h * k);
     cx.restore();
@@ -1025,7 +1251,7 @@
     });
     // tap the floor: walk there; tap a lit door: walk there and go in
     cv.addEventListener('click', e => {
-      if (frozen()) return;
+      if (frozen() || S.grab) return;
       const r = cv.getBoundingClientRect(), wx = S.cam.x + (e.clientX - r.left) / r.width * viewW();
       let hit = null;
       S.map.nodes.forEach(n => { const x = S.lay.spots[n.id]; if (x != null && visible(n) && Math.abs(x - wx) < SH * 0.4) hit = n; });
@@ -1044,7 +1270,10 @@
   W.FemcWalk = { on, render: renderWalk, ready, blockOf };
   // tests
   W.__eqxWalkState = () => S && { x: Math.round(S.P.x), st: S.P.st, phase: S.phase, pos: S.map.pos, stage: S.stage, dread: Math.round(dreadNow()), party: S.F.map(m => [m.id, Math.round(m.x), m.st]),
-    near: (nearRoom() || {}).id || null, live: api.opts.map(o => o.id), spots: S.lay.spots, frame: (frameOf(S.P) || {}).kind, thing: +S.thing.a.toFixed(2), tx: Math.round(S.thing.x), cam: Math.round(S.cam.x), arrive: !!S.arrive };
+    near: (nearRoom() || {}).id || null, live: api.opts.map(o => o.id), spots: S.lay.spots, frame: (frameOf(S.P) || {}).kind, thing: +S.thing.a.toFixed(2), tx: Math.round(S.thing.x), cam: Math.round(S.cam.x), arrive: !!S.arrive,
+    grab: S.grab && { kind: S.grab.kind, st: S.grab.st, who: (S.grab.res || S.grab.vic).id, rom: S.grab.rom, saver: S.grab.saver && S.grab.saver.id }, grabN: S.grabN, peek: S.peek && S.peek.st, bubs: S.bubs.map(b => [b.e.id, b.txt]) };
   W.__eqxWalkStep = n => { if (!S || !dom) return; size(); for (let i = 0; i < (n || 1); i++) update(1 / 60); render(); return W.__eqxWalkState(); };
+  W.__eqxGrab = kind => !!(S && !S.grab && S.F.length && startGrab(kind));
+  W.__eqxPeek = () => !!(S && !S.peek && startPeek());
   W.__eqxWalkKey = (k, on) => { if (on) keyDown({ key: k, repeat: false }); else keyUp({ key: k }); };
 })();
