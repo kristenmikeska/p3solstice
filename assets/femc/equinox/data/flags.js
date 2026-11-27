@@ -267,7 +267,14 @@ window.FEMC_GAME_FLAGS = {
     'eqx-bt-b5-photo-seen', 'eqx-bt-b5-photo-ours',
     // Haechan at school (data/haechan-school.js; nothing reads them).
     'eqx-hs-pin-straight', 'eqx-hs-pin-crooked', 'eqx-hs-roof-stayed', 'eqx-hs-note-kept', 'eqx-hs-note-binned',
-    'eqx-hs-umbrella-held', 'eqx-hs-box-traded', 'eqx-hs-survey-here', 'eqx-hs-survey-blank', 'eqx-hs-last-roof-held'],
+    'eqx-hs-umbrella-held', 'eqx-hs-box-traded', 'eqx-hs-survey-here', 'eqx-hs-survey-blank', 'eqx-hs-last-roof-held',
+    // Solar's birthday (data/birthday.js; nothing outside it reads them).
+    'eqx-bday-played-along', 'eqx-bday-said-it', 'eqx-bday-two-bowls', 'eqx-bday-lunch-stood', 'eqx-bday-lunch-hid', 'eqx-bday-hc-first',
+    'eqx-bday-party', 'eqx-bday-wish-room', 'eqx-bday-wish-home', 'eqx-bday-wish-mine', 'eqx-bday-wish-none', 'eqx-bday-oka-ate',
+    'eqx-bday-oka-fridge', 'eqx-bday-oka-shinji', 'eqx-bday-gift-akihiko', 'eqx-bday-gift-fuuka', 'eqx-bday-gift-jaehyun',
+    'eqx-bday-gift-yunjin', 'eqx-bday-gift-seoul', 'eqx-bday-gift-sisters', 'eqx-bday-gift-minji', 'eqx-bday-gift-ken',
+    'eqx-bday-gift-mitsuru', 'eqx-bday-gift-junpei', 'eqx-bday-hc-receipt', 'eqx-bday-hc-woke', 'eqx-bday-jw-hour',
+    'eqx-bday-aki-uncounted', 'eqx-bday-jihoon-step', 'eqx-bday-minji-capped', 'eqx-bday-shinji-cake'],
   // The ending's name (Act V: data/endings.js; the flag the 3/5 finale or 12/24 set).
   endingName: f => f['eqx-end-bad'] ? 'it’s only me' : f['eqx-end-equinox'] ? 'sun and moon' : f['eqx-end-R'] ? 'the long way round'
     : f['eqx-end-S'] ? 'before the tide' : f['eqx-end-H'] ? 'a life nobody arranged' : 'here, again'

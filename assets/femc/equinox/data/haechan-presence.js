@@ -114,8 +114,8 @@
       [R("they're mine", 3, ["then you've been stealing your own umbrellas from me. very complicated crime"]), R('buy an umbrella', 2, ["and break the system? never"])]),
     text('eqhp-0614', '6/14', ["half our class is saying there's a lady on the bridge with a violin at midnight. junpei's telling it at lunch every day now", "hyein says viola. i say i'm not going to look"],
       [R("don't look", 3, ["wasn't going to. that's two of us not looking. that's a team"]), R("it's a viola", 2, ["i know. i'm an audio guy. it's worse, isn't it. it's always worse"])], { events: ['eqx-violinist'] }),
-    text('eqhp-0623', '6/23', ['you okay', "no reason. it's thursday. thursdays get a check"],
-      [R('okay on thursday', 3, ['good. see you friday. friday gets one too']), R("is there a schedule", 2, ['there is now'])]),
+    text('eqhp-0623', '6/23', ['you okay', "no reason. it's wednesday. wednesdays get a check"],
+      [R('okay on wednesday', 3, ['good. tomorrow gets one too. tomorrow gets a big one']), R("is there a schedule", 2, ['there is now'])]),
 
     // ── July: the second wave, the summer coming ──
     text('eqhp-0703', '7/3', ["the girls are in the lounge doing harmonies at 1am", "i'm not complaining. i'm recording. don't tell them. or do. i'd credit them"],
