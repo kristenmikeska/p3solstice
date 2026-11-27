@@ -57993,9 +57993,9 @@
     1024
    ],
    "sha256": "317c92304cadc003b50899c0c15ca691f2ece6a5ec75fb56f12860304a123f7c",
-   "status": "integrated",
+   "status": "held",
    "destination": "assets/femc/portraits/hanni-equinox/{neutral,happy,sad,serious,surprised,flustered}.webp",
-   "placement": "Hanni's Equinox faces remade (tools/femc-equinox-faces.py, same canvas)"
+   "placement": "Hanni's Equinox faces remade (tools/femc-equinox-faces.py, same canvas) (taken back out Nov 27: Kat re-editing)"
   },
   {
    "batch": 192,
@@ -58005,9 +58005,9 @@
     1024
    ],
    "sha256": "891bc3917c9c6bae9dfbc13d7fca072442189c4e193f7173ddd7a80326dd9ec4",
-   "status": "integrated",
+   "status": "held",
    "destination": "assets/femc/portraits/hyein-equinox/{neutral,happy,sad,serious,surprised,flustered}.webp",
-   "placement": "Hyein's Equinox faces remade (tools/femc-equinox-faces.py, same canvas)"
+   "placement": "Hyein's Equinox faces remade (tools/femc-equinox-faces.py, same canvas) (taken back out Nov 27: Kat re-editing)"
   },
   {
    "batch": 192,
