@@ -91,7 +91,7 @@
   font: italic 900 13px/20px var(--cond); text-align: center; box-shadow: 2px 2px 0 var(--pink); pointer-events: none; }
 .g-pin-lb { left: 17px; top: -14px; display: grid; justify-items: start; gap: 5px; animation: g-pin-lb .4s var(--ease) calc(var(--k, 0) * 45ms + 80ms) both; }
 .g-pin.lft .g-pin-lb, .g-pin-off.lft .g-pin-lb { left: auto; right: 17px; justify-items: end; }
-.g-pin-lb b { display: block; padding: 5px 15px 5px 11px; background: rgba(16, 5, 12, .93); color: var(--pink-3); white-space: nowrap; font: italic 900 clamp(15px, 1.25vw, 18px)/1 var(--cond);
+.g-pin-lb b { display: block; padding: 5px 15px 5px 15px; /* Nov 27 (Kat): the slant clipped a leading T */ background: rgba(16, 5, 12, .93); color: var(--pink-3); white-space: nowrap; font: italic 900 clamp(15px, 1.25vw, 18px)/1 var(--cond);
   letter-spacing: .015em; text-transform: uppercase; clip-path: polygon(7% 0, 100% 0, 93% 100%, 0 100%); box-shadow: inset 3px 0 0 var(--pink);
   transform-origin: 0 50%; transition: transform .18s var(--ease), background .12s, color .12s; }
 .g-pin.lft .g-pin-lb b { transform-origin: 100% 50%; }
@@ -135,6 +135,7 @@
 @keyframes g-pin-you { from { opacity: 0; scale: .6; } }
 /* Nov 27: the face covers her pin, so that pin's label steps out past it. */
 .g-pin.here .g-pin-lb, .g-pin-off.home .g-pin-lb { left: 30px; }
+.g-pin.lft .g-pin-lb b { padding: 5px 15px 5px 15px; }
 .g-pin.here.lft .g-pin-lb, .g-pin-off.home.lft .g-pin-lb { left: auto; right: 30px; }
 .g-pin-off.home { opacity: 1; }
 .g-pin-off.home .g-pin-pt { background: var(--paper); border: 2px solid var(--pink); box-shadow: 3px 3px 0 rgba(12, 3, 9, .8); }
