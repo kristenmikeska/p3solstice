@@ -1251,7 +1251,7 @@
       { s: 'haechan', f: 'smirk', t: "Look at this. A whole crowd. Two people. The biggest gig you've had all month, hyung." },
       { s: 'mark', f: 'neutral', t: "Hyuck." },
       { s: 'haechan', f: 'neutral', t: "Mm." },
-      { n: "He sat down on the floor, on the tiles, with his back against the side of the piano, the way he sat on every floor in every building as if chairs were for other people, and got the guitar round, and tuned it without looking. Three Runners kids at a train station in a town that didn't exist, the way they'd sat on a couch at the Sigma house a thousand times, Haechan on the floor and Mark at the keys and Solar somewhere in between with her feet tucked under her." },
+      { n: "He sat down on the floor, on the tiles, with his back against the side of the piano, the way he sat on every floor in every building as if chairs were for other people, and got the guitar round, and tuned it without looking. Three Syracuse kids at a train station in a town that didn't exist, the way they'd sat on a couch at the Sigma house a thousand times, Haechan on the floor and Mark at the keys and Solar somewhere in between with her feet tucked under her." },
       { ifFlag: 'eqx-reached-mark', then: [
         { s: 'haechan', f: 'neutral', t: "Hands." },
         { n: "Mark held them out, palms up, over the keys. Haechan reached up from the floor and took the left one, and pressed the ring finger, hard, at the tip, on the scar." },
