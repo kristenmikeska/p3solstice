@@ -994,3 +994,29 @@
     }
   });
 })();
+
+/* Solar's own replies to the people she'd answer differently (Nov 27 2026; core.js SOLAR_REPLY is everyone else's pool).
+   invite.yes / invite.sorry, dayInvite.yes / dayInvite.sorry ({when} = tonight / after school / later). */
+(function () {
+  const X = window.FEMC_GAME_LINK_EXTRAS || {};
+  const own = {
+    haechan: { yes: ['coming. don’t be weird about it', 'omw. save me a spot', 'ok. but you’re buying', 'already putting my shoes on'],
+      sorry: ['can’t. don’t sulk', 'not right now. later?? i mean it', 'i can’t, i’m sorry. text me something stupid'],
+      dayYes: ['{when}. it’s a date. (it’s not a date.)', 'yes. {when}. don’t be late for once', '{when}. obviously'], daySorry: ['i can’t today. i’m sorry. tomorrow?', 'not today. don’t make that face'] },
+    jungwon: { yes: ['coming. you can stop counting', 'on my way. two minutes', 'yes. stay there'], sorry: ['i can’t right now. i’m sorry, won', 'not now. later, i promise'],
+      dayYes: ['{when}. i’ll find you', 'yes. {when}. bring the good pen'], daySorry: ['i can’t today. i’m sorry. another day?'] },
+    akihiko: { yes: ['coming. no laps.', 'on my way. you’re timing it, aren’t you', 'yes. don’t start without me'], sorry: ['can’t right now. go easy without me', 'not now. tomorrow? i mean it'],
+      dayYes: ['{when}. you’re buying', 'yes. {when}. and you’re eating something'], daySorry: ['i can’t today. don’t overdo it'] },
+    jihoon: { yes: ['coming. don’t touch my high score', 'omw. order for me', 'ok ok. where'], sorry: ['can’t. next time i win', 'not right now. later?'],
+      dayYes: ['{when}. you’re on', 'yes. {when}. loser pays'], daySorry: ['i can’t today. don’t replace me'] },
+    minji: { yes: ['coming. is the light good?', 'on my way. don’t film me running', 'yes. where are you standing'], sorry: ['can’t right now. keep the shot for me?', 'not now. later, ok?'],
+      dayYes: ['{when}. bring the camera', 'yes. {when}. i’ll hold the reflector'], daySorry: ['i can’t today. i’m sorry. tomorrow?'] },
+    shinjiro: { yes: ['coming. leave the pot on', 'omw. don’t say anything', 'yeah. i’m hungry anyway'], sorry: ['can’t right now. save me some', 'not now. later'],
+      dayYes: ['{when}. i’ll do the dishes', 'yes. {when}'], daySorry: ['i can’t today. eat something anyway'] }
+  };
+  Object.entries(own).forEach(([id, o]) => {
+    const x = (X[id] ||= {});
+    if (x.invite) Object.assign(x.invite, { yes: o.yes, sorry: o.sorry });
+    if (x.dayInvite) Object.assign(x.dayInvite, { yes: o.dayYes, sorry: o.daySorry });
+  });
+})();

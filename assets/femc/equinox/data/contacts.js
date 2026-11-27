@@ -552,3 +552,30 @@
   };
 
 })();
+
+/* Birthdays (Kat, Nov 27 2026: her list, then "use their real birthday unless there is just too much overlap"). Kat's own picks
+   first; the rest are the face claims' real birthdays, moved only where a date was taken (Hyunsuk 4/21 is Hyein's → 4/23);
+   the S.E.E.S. and parents' dates are Claude's picks, kept clear of each other, Solar's 6/24 and the full moons. Group cards
+   list both. Mrs. Oka won't say. */
+(function () {
+  const C = window.FEMC_GAME_CONTACTS || (window.FEMC_GAME_CONTACTS = {});
+  const B = {
+    haechan: '6/6', jungwon: '2/9', yunjin: '10/8', hanni: '10/6', hyein: '4/21', shinjiro: '8/11', jaehyun: '2/21', mark: '8/2',
+    danielle: '4/11', jihoon: '3/14', cherry: '5/24', minji: '5/7', chaewon: '8/1', sakura: '3/19', kazuha: '8/9', eunchae: '11/10',
+    mitsuru: '1/26', akihiko: '9/22', yukari: '7/14', junpei: '6/15', aigis: '4/30',
+    'jaemin-sunoo': 'Jaemin 8/13 · Sunoo 6/3', 'fuuka-chenle': 'Fuuka 11/3 · Chenle 11/20', trio: 'Jay 5/10 · Sunghoon 12/8 · Niki 12/9',
+    hateclub: 'Junkyu 9/9 · Jaehyuk 7/23 · Asahi 8/29 · Hyunsuk 4/23', 'rio-saori': 'Rio 5/19 · Saori 2/15', 'ken-koromaru': 'Ken 9/16 · Koromaru 3/10',
+    'parents-runners': 'Jaesang 10/9 · Solji 5/15', 'parents-strangers': 'Taejoon 1/8 · Miseon 9/27', 'parents-hoax': 'Jaeseok 11/27 · Soyeon 7/2',
+    mrsoka: 'She won’t say. “Old enough, child.”'
+  };
+  Object.entries(B).forEach(([id, d]) => {
+    const c = (C[id] ||= {});
+    // a birthday a link already reveals at a rank keeps that gate (Jaesang's at rank 5)
+    c.birthday = c.birthday && typeof c.birthday === 'object' ? { ...c.birthday, t: d } : d;
+  });
+  window.EQX_BIRTHDAYS = { solar: '6/24', haechan: '6/6', jungwon: '2/9', yunjin: '10/8', hanni: '10/6', hyein: '4/21', shinjiro: '8/11', jaehyun: '2/21',
+    mark: '8/2', danielle: '4/11', jaemin: '8/13', chenle: '11/20', jihoon: '3/14', cherry: '5/24', sunoo: '6/3', jay: '5/10', sunghoon: '12/8', niki: '12/9',
+    junkyu: '9/9', jaehyuk: '7/23', asahi: '8/29', hyunsuk: '4/23', chaewon: '8/1', sakura: '3/19', kazuha: '8/9', eunchae: '11/10', minji: '5/7',
+    rio: '5/19', saori: '2/15', mitsuru: '1/26', akihiko: '9/22', yukari: '7/14', junpei: '6/15', fuuka: '11/3', aigis: '4/30', ken: '9/16', koromaru: '3/10',
+    jaesang: '10/9', solji: '5/15', taejoon: '1/8', miseon: '9/27', jaeseok: '11/27', soyeon: '7/2' };
+})();

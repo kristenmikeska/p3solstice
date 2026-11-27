@@ -2439,12 +2439,22 @@ window.FemcGame = (() => {
     S.phone.unread[l.id] = (S.phone.unread[l.id] || 0) + 1;
     toast('text', `${l.short}: ${ask}`, { thread: l.id, invite: true, from: l.id, msg: ask, count: 1 });
   }
+  /* Solar's side of an invite (Kat, Nov 27 2026: "if everyone just says 'free right now' it will feel really repetitive"):
+     a pool instead of one fixed line, so her replies vary too. A link may give its own with invite.yes / invite.sorry or
+     dayInvite.yes / dayInvite.sorry (arrays; {when} becomes tonight / after school / later). */
+  const SOLAR_REPLY = {
+    yes: ['sure. where?', 'omw', 'coming. where are you', 'yes. give me ten minutes', 'ok ok. send me the place', 'on my way', 'say less. where', 'yeah. wait for me'],
+    no: ['can’t right now, sorry', 'not right now. next time?', 'i can’t, i’m stuck. sorry', 'raincheck?', 'ugh i wish. can’t', 'can’t right now. tomorrow?'],
+    dayYes: ['yes. {when}. i’ll be there', '{when}? deal', 'ok. {when}. don’t start without me', 'yes!! {when}', '{when} works. see you', 'i’m in. {when}'],
+    dayNo: ['can’t today. i’m sorry', 'not today, i’m sorry', 'i can’t today. rain check?', 'today’s bad. another day?', 'i can’t. next time, promise']
+  };
+  const solarReply = (own, pool, when) => { const list = own && own.length ? own : pool; return list[Math.floor(Math.random() * list.length)].replace(/\{when\}/g, when || 'later'); };
   function answerInvite(yes) {
     const inv = S.phone.invite;
     if (!inv) return null;
     const l = LINKS[inv.link];
     const pool = yes ? l.invite.ok : l.invite.no;
-    appendPhone(l.id, [{ from: 'solar', t: yes ? 'sure. where?' : 'can’t right now, sorry' }, { from: l.id, t: pool[Math.floor(Math.random() * pool.length)] }]);
+    appendPhone(l.id, [{ from: 'solar', t: yes ? solarReply(l.invite.yes, SOLAR_REPLY.yes) : solarReply(l.invite.sorry, SOLAR_REPLY.no) }, { from: l.id, t: pool[Math.floor(Math.random() * pool.length)] }]);
     S.phone.invite = null;
     save();
     return yes ? l : null;
@@ -2778,7 +2788,7 @@ window.FemcGame = (() => {
     const v = dayInvitePending(); if (!v) return null;
     const L = life(), l = LINKS[v.link], when = v.slot === 'evening' ? 'tonight' : dayInfo().type === 'school' ? 'after school' : 'later';
     v.ans = yes ? 'yes' : 'no'; L.ignored = 0;
-    appendPhone(l.id, [{ from: 'solar', t: yes ? `yes. ${when}. i'll be there` : 'can’t today. i’m sorry' }, { from: l.id, t: lifePick(yes ? l.dayInvite.ok : l.dayInvite.no, S.day * 13 + 5) || (yes ? 'ok. see you' : 'ok. next time') }]);
+    appendPhone(l.id, [{ from: 'solar', t: yes ? solarReply(l.dayInvite.yes, SOLAR_REPLY.dayYes, when) : solarReply(l.dayInvite.sorry, SOLAR_REPLY.dayNo) }, { from: l.id, t: lifePick(yes ? l.dayInvite.ok : l.dayInvite.no, S.day * 13 + 5) || (yes ? 'ok. see you' : 'ok. next time') }]);
     if (yes) L.booked = { d: S.day, slot: v.slot, link: l.id };
     save();
     return yes ? { link: l, slot: v.slot } : null;
