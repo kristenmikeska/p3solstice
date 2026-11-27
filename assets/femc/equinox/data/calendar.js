@@ -102,7 +102,7 @@ window.FEMC_GAME_CALENDAR = {
     '9/25': 'clear', '9/27': 'rain', '10/2': 'clear', '10/22': 'clear', '10/23': 'clear', '10/26': 'cloudy', '10/30': 'clear',
     '11/6': 'clear', '11/22': 'clear', '11/23': 'clear', '12/4': 'cloudy', '12/9': 'clear', '12/18': 'cloudy', '12/19': 'snow', '12/21': 'clear',
     // Act V (story-act5.js).
-    '12/22': 'cloudy', '12/23': 'cloudy', '12/24': 'snow', '1/1': 'clear', '1/20': 'clear', '1/21': 'cloudy', '2/3': 'cloudy', '12/16': 'clear', '12/28': 'clear', /* story-between-6.js: a clear finals afternoon; the coats beaten in the sun */ '2/10': 'snow', '2/11': 'clear', /* story-between-3.js: snow overnight, the snowman the morning after */ '2/14': 'clear',
+    '12/22': 'cloudy', '12/23': 'cloudy', '12/24': 'snow', '1/1': 'clear', '1/20': 'clear', '1/21': 'cloudy', '2/3': 'cloudy', '12/7': 'clear', '12/8': 'clear', '12/11': 'cloudy', '12/30': 'clear', '1/3': 'cloudy', '1/24': 'clear', '1/30': 'clear', '2/20': 'snow', /* continuity read */ '12/16': 'clear', '12/28': 'clear', /* story-between-6.js: a clear finals afternoon; the coats beaten in the sun */ '2/10': 'snow', '2/11': 'clear', /* story-between-3.js: snow overnight, the snowman the morning after */ '2/14': 'clear',
     '2/18': 'clear', '3/1': 'cloudy', '3/3': 'clear', '3/4': 'clear', '3/5': 'clear', '3/6': 'clear' },
   weatherLevels: {},
   // Chance of each weather by month (the rest is clear), as Solstice's.

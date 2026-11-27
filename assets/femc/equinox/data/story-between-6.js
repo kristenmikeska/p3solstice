@@ -114,7 +114,7 @@
       { t: "Sensei. Please. Don't go back to that house.", flag: 'eqx-bt-b6-third-plea', then: [
         { ifFlag: 'eqx-edogawa-warned', then: [
           { ifFlag: 'eqx-bt-edogawa-plea', then: [
-            { s: 'edogawa', f: 'neutral', t: "...That's three times now. In the nurse's office. In my office. Now in a corridor. You'll have it written on my stone, I think. *He was told.*" }
+            { s: 'edogawa', f: 'neutral', t: "...That's three times now. Twice in my office. Now in a corridor. You'll have it written on my stone, I think. *He was told.*" }
           ], else: [
             { s: 'edogawa', f: 'neutral', t: "...You said that in November. In the very same voice. I remember the voice." }
           ] }
@@ -142,7 +142,7 @@
     { n: "The lounge was blue. Just the TV, on low, on the channel that showed a fireplace all night with no sound. The heater ticking. Hanni was in the kitchen doorway with the rota on her clipboard against her chest and a cup of barley tea gone cold in her other hand, standing very still, the way you stand in a room where a baby has finally gone to sleep." },
     { n: "She looked at Solar and put a finger to her lips. Then she pointed with the cup." },
     { n: "Mrs. Kim was asleep." },
-    { n: "In the armchair, where she'd sat every night since the first of December, upright, with the blanket over her knees. Mr. Kim on the floor at her feet on two cushions and a sleeping bag with his glasses folded on the rug beside his head and his cheek against her stockinged foot. That was all the same. What wasn't the same was her eyes. They were shut. Every night for eight nights she'd sat in that chair with her eyes open in the blue light, until four, until five, and told whoever was on the rota *I'm not tired, go to bed*. Her eyes were shut and her head had gone back against the wing of the chair and her mouth was a little open." },
+    { n: "In the armchair, where she'd sat every night since the first of December, upright, with the blanket over her knees. Mr. Kim on the floor at her feet on two cushions and a sleeping bag with his glasses folded on the rug beside his head and his cheek against her stockinged foot. That was all the same. What wasn't the same was her eyes. They were shut. Every night for seven nights she'd sat in that chair with her eyes open in the blue light, until four, until five, and told whoever was on the rota *I'm not tired, go to bed*. Her eyes were shut and her head had gone back against the wing of the chair and her mouth was a little open." },
     { s: 'hanni', f: 'neutral', t: "...Eleven o'clock. On the dot. Like somebody turned her off at the wall. I didn't want to move in case it woke her." },
     { s: 'solar', f: 'neutral', t: "She's never once." },
     { s: 'hanni', f: 'neutral', t: "I know. I wrote it down. *23:00, asleep.* It looks so stupid on the sheet. Like I'm proud of it." },
@@ -170,7 +170,7 @@
     { s: 'kim-mom', f: 'neutral', t: "...I'm not tired." },
     { n: "In her own voice. Her own careful Korean. She looked down at her husband on the floor, and at the three of them on the couch, and frowned, as if they were all up to something." },
     { s: 'kim-mom', f: 'neutral', t: "What? What is it? Why is everybody looking. I'm not tired. Go to bed. All of you. It's late." },
-    { s: 'kim-mom', f: 'neutral', t: "...My mouth's dry. Isn't that strange. Like I've been talking for hours." },
+    { s: 'kim-mom', f: 'neutral', t: "...My mouth's dry again. Every night, it's dry. Like I've been talking for hours." },
     { choose: [
       { t: "(Take Hanni's rota. Write down what she said, word for word.)", flag: 'eqx-bt-b6-wrote-it', then: [
         { n: "Hanni gave her the clipboard without a word. Solar turned the rota over and wrote on the back of it, under the lamp, in Japanese, in pencil, as near as she could get it: *so late. the last train gone. I'll make up a room. the little one at the top. a futon aired. how kind.* Under it, the time. *23:41.*" },
@@ -211,12 +211,12 @@
     cast: { solar: 'Solar', mitsuru: 'Mitsuru', junpei: 'Junpei', yukari: 'Yukari', fuuka: 'Fuuka', rio: 'Rio', saori: 'Saori', kazuha: 'Kazuha', chaewon: 'Chaewon', yunjin: 'Yunjin', haechan: 'Haechan', mrsoka: 'Mrs. Oka' },
     scene: [
     { bg: 'eqx-funeral-hall', music: 'tender' },
-    { n: "The school held the wake on Saturday, the day it had closed itself, in the small hall near the station with the paper lanterns at the door and the smell of incense and floor polish that came out to meet you on the steps. The principal had arranged it. Somebody from the Group had arranged the principal." },
+    { n: "The school held the wake on Saturday, the day it had closed itself, in the small hall near the station with the paper lanterns at the door and the smell of incense and wet wool that came out to meet you on the steps. The principal had arranged it. Somebody from the Group had arranged the principal." },
     { n: "The coffin was closed. The doctor from the Group had said heart, and the man from the Group's undertaker had said closed, and nobody from the school had asked to see; and so it sat at the front of the hall under its white cloth, plain pale wood, among the white chrysanthemums, and in front of it on a stand was his photograph." },
     { n: "It was his staff photo. The one from the ID card, blown up too far, so that the grain showed. Mr. Edogawa squinting into a flash in his lab coat, his glasses crooked, his mouth caught halfway into the *ehehe*; and in the very corner of the frame, cut in half by the edge, the top of a human skull, because, the secretary told anyone who'd listen, he'd refused to have it taken without one. *A man should be photographed with his colleagues.* She told it four times. She laughed every time and then didn't." },
     { n: "There weren't many people. That was the thing Solar would keep. A row of teachers in black, the principal at the end of it with his hands folded over his stomach. A cousin from Chiba, eighty if he was a day, in a hired suit too big in the shoulders, who'd met him, he told Mitsuru, twice, at other people's funerals, and who bowed to every single person who came in as though each of them had saved his life. A few first-years who'd liked him because he was strange and had come because nobody else would. And 3-F, most of it, in uniform, because they hadn't known what else to wear." },
     { n: "Rio and Saori, in the second row, holding hands on the bench between them in front of everybody. Fuuka and Yukari. Junpei, with his cap off, turning it round and round in his hands by the brim. Mitsuru by the door in her black coat, not sitting, taking each face as it came in the way she took the lounge on the first night of April." },
-    { n: "Haechan had come. Nobody had asked him to and he wasn't in 3-F and he'd never once been taught by the man. He'd put on the black suit he'd worn to the bridge in September, the only one he had, and come and stood at Solar's elbow by the wall at the back, and stayed there, close enough that she could feel the warmth of his arm through two coats." },
+    { n: "Haechan had come. Nobody had asked him to and he wasn't in 3-F and he'd never once been taught by the man. He'd put on a black suit, the only one he had, a size too big in the shoulders, and come and stood at Solar's elbow by the wall at the back, and stayed there, close enough that she could feel the warmth of his arm through two coats." },
     { n: "Then, at seven, the door opened on the cold, and Chaewon came in. And Yunjin. And between them, in a black coat that wasn't hers, small, her hair tied back so tight it pulled her eyes, Kazuha." },
     { s: 'chaewon', f: 'neutral', t: "...She wanted to come. I said no. She came anyway. I came so she wouldn't come by herself." },
     { s: 'yunjin', f: 'neutral', t: "And I came because I come." },
@@ -343,10 +343,10 @@
     { n: "*15. Because it can't take. It can only be given. (Full marks to anyone who listened.)*" },
     { n: "Junpei read it upside down. He read it twice. Then he got down off the desk and went and stood at the window with his back to them, with his hands in his pockets, and didn't turn round for a while." },
     { s: 'junpei', f: 'sad', t: "...Full marks to anyone who listened. He gave out full marks. For a question that doesn't count. That's so— that's so him. That's the most him thing I ever—" },
-    { n: "He didn't finish. Yukari got up and went and stood beside him at the window, not touching, shoulder to shoulder, the way the mothers stood everywhere now." },
+    { n: "He didn't finish. Yukari got up and went and stood beside him at the window, not touching, close enough that he'd know she was there." },
     { s: 'fuuka', f: 'neutral', t: "...Sensei. The board. Will they clean the board, over the break?" },
     { n: "The substitute looked past them at the blackboard. At the soft grey hills, and the tree at the end of them, and the badly rubbed-out place in the tree where something had been drawn hanging, and the word PULSE in large uphill capitals, underlined twice, that nobody had touched since Tuesday last week." },
-    { n: "She looked at it the way Solar would see her look at his things in his room a month later. As if it were asleep." },
+    { n: "She looked at it the way Solar would see her look at his things in his room in January. As if it were asleep." },
     { choose: [
       { t: "Please don't let them. Leave it.", flag: 'eqx-bt-b6-board-kept', then: [
         { n: "The substitute nodded. Once. Then she took a piece of chalk from the tray, and in the bottom corner of the board, very small, in neat round characters nothing like his, she wrote *please do not erase*, and put the chalk back exactly where it had been." }
@@ -377,7 +377,7 @@
     { n: "Miseon took the kitchen. All of it. Every shelf, every jar, the inside of the rice cooker, the back of the fridge; alone, by choice, with the door shut and the radio on low, and when Hyein put her head round the door at eleven to ask if she wanted help Miseon said *no, thank you* so gently, and with such finality, that Hyein backed out and closed the door again as if she'd walked in on someone praying." },
     { n: "Mrs. Kim sat in her armchair in the middle of the lounge like a general on a hill and directed. She had opinions about everything. She had opinions about the way Junpei held a duster. She had an opinion about Akihiko's method with the vacuum, which was to run it at the floor like an opponent, and she expressed it, and he listened to it, red, at attention, and then did it her way." },
     { ifFlag: 'dead.shinjiro', then: [
-      { n: "Nobody had put Shinjiro's room on the rota. Hanni had left a blank line where it would have gone. At two Ken went up with a duster on his own, against the rota, and was gone half an hour, and came down without saying anything, and the door at the end of the second floor was shut again, the way it always was now; and under it, for the first time since October, no dust." }
+      { n: "Nobody had put Shinjiro's room on the rota. Hanni had left a blank line where it would have gone. At two Ken went up with a duster on his own, against the rota, and was gone half an hour, and came down without saying anything, and Shinjiro's door on the second floor was shut again, the way it always was now; and the grey line of dust that had lain along the bottom of it since October was gone." }
     ], else: [
       { n: "Shinjiro wouldn't let anyone else touch the stove. He did it himself on his knees with a scraper and a face like a man defusing something, and when Miseon came out of the kitchen at noon to let him in he stood up and bowed to her, a short real bow, one cook to another, and she bowed back, and that was the whole of the conversation, and it was enough." }
     ] },
@@ -432,7 +432,7 @@
       { n: "The notebook was in her desk drawer, where she'd put it after the wake. She took it out and held it by the spine and shook it over the bin, gently, the pages fanning. Nothing came out of it. Not a grain. He'd never taken it back into the house. One copy of a thing in the world. She put it back in the drawer, and shut the drawer, and put her hand flat on top of it for a second." }
     ] },
     { n: "Haechan was doing the window. He'd taken a sheet of newspaper from Solji's pile without asking and was scrubbing the glass in small circles until it squeaked, with his tongue between his teeth." },
-    { s: 'haechan', f: 'neutral', t: "...Your mom did this. The other one. The Incheon one. Newspaper and vinegar, every window in the house, the last week of the year, and she made me do the high ones because I was tall enough and Jaehyun wasn't there to argue with." },
+    { s: 'haechan', f: 'neutral', t: "...Your mom did this. The other one. The Incheon one. Newspaper and vinegar, every window in the house, the last week of the year, and she made me do the high ones because I was tall enough and nobody else in that house would get up on a chair." },
     { s: 'haechan', f: 'neutral', t: "And at the frat, nobody cleaned anything ever. Once, in April, because somebody's mom was coming. We hid everything in one room and locked it." },
     { n: "He said it to the glass. Low. Only for her. Then he stopped scrubbing and stood there with the wet newspaper in his hand." },
     { s: 'haechan', f: 'neutral', t: "I keep checking my pockets. Did you know that? Since the tin. I keep putting my hands in my pockets like there's something in there I forgot to give back." },
@@ -467,7 +467,7 @@
     cast: { solar: 'Solar', 'miyeon-strangers': 'Miseon', 'solji-runners': 'Solji', 'kim-mom': 'Mrs. Kim', 'kim-dad': 'Mr. Kim', 'taesang-strangers': 'Taejoon', haechan: 'Haechan', hyein: 'Hyein', shinjiro: 'Shinjiro' },
     scene: [
     { bg: 'iwatodaidorm-kitchen', music: 'tender' },
-    { n: "Mr. Kim came back from Tatsumi at eleven on the thirtieth with a carrier bag from the Korean grocer under the monorail and the face of a man who has done something he is fairly sure is a good idea." },
+    { n: "Mr. Kim came back from Tatsumi at eleven on the thirtieth, in the middle of the five people Mitsuru's rule had sent with him, with a carrier bag from the Korean grocer under the monorail and the face of a man who has done something he is fairly sure is a good idea." },
     { n: "He put the bag on the kitchen table in front of the three mothers, who were having tea, and took out of it, one at a time, with ceremony: a box of dried anchovies. A bundle of green onions. A packet of laver. A tray of beef. And last, laid down in the middle of the table like a winning card, a sealed plastic bag of sliced rice cake. Factory-made. White ovals cut on the diagonal, like coins, in a vacuum pack with a price sticker and a list of ingredients and a date." },
     { s: 'kim-dad', f: 'happy', t: "Tteokguk. For the first. You can't— you're not a year older until you've had the soup. That's the rule. I asked the man in the shop. He said it's the rule in Japan too, for the Koreans. It's a rule everywhere." },
     { n: "Nobody said anything." },
@@ -477,10 +477,10 @@
     { n: "He stopped. He looked at the bag on the table, the white coins pressed flat behind the plastic." },
     { s: 'kim-dad', f: 'sad', t: "...I didn't think. I'm sorry. I didn't think." },
     { s: 'kim-mom', f: 'neutral', t: "It's from a factory. He's right. It's clean." },
-    { n: "Mrs. Kim said it to the bag, not to him. She said it firmly, the way she said everything, the way she'd said *who puts sugar in soup* with her husband standing in the hall holding an empty pot. She put her hand flat on the plastic. Then she took it away, and looked at her palm, and wiped it on her cardigan, once, without seeming to know she was doing it." },
+    { n: "Mrs. Kim said it to the bag, not to him. She said it firmly, the way she said everything, the way she'd said *who puts sugar in soup* on the night Taejoon poured Mrs. Oka's pot into the bins. She put her hand flat on the plastic. Then she took it away, and looked at her palm, and wiped it on her cardigan, once, without seeming to know she was doing it." },
     { n: "Solji had her cup halfway to her mouth. She put it down." },
     { n: "Miseon got up." },
-    { n: "She did it the way she did everything, quietly, without a sound from the chair. She went to the cupboard under the counter, the one Shinjiro kept his things in, and took out the big steel bowl, and put it on the table next to the bag of rice cake. Then she went to her own shopping bag on the hook by the door, the one she'd brought back from the supermarket by the station that morning, alone, before anyone was up, which Taejoon had not been happy about and had said so with his eyebrows; and took out of it a paper sack of flour." },
+    { n: "She did it the way she did everything, quietly, without a sound from the chair. She went to the cupboard under the counter, the one Shinjiro kept his things in, and took out the big steel bowl, and put it on the table next to the bag of rice cake. Then she went to her own shopping bag on the hook by the door, the one she'd brought back from the supermarket by the station that morning, before most of the house was up, with five sleepy people round her because that was Mitsuru's rule now and carrying it home herself because she'd let nobody else hold it, which Taejoon had not been happy about and had said so with his eyebrows; and took out of it a paper sack of flour." },
     { n: "Plain flour. Supermarket flour. A red and white paper sack with a cartoon wheat sheaf on it and a price sticker, one kilo, the corner already folded down where she'd opened it to check." },
     { n: "The kitchen got quieter than quiet." },
     { n: "Miseon tore the top off the sack. She tipped it. The flour came out into the steel bowl in a soft white heap, a little cloud rising off it in the window light, and settled; and she looked at it for a moment with her hands at her sides. Then she pushed up the sleeves of her cardigan, both of them, to the elbow, and put her bare hands into it." },
@@ -504,11 +504,11 @@
     { n: "By one the table was a factory." },
     { n: "Mrs. Kim rolled. She rolled the wrappers out round and thin, one after another, so fast and so even that Mr. Kim stood behind her chair with his hands behind his back and watched her do it as though it were a sport. Miseon cut them with the rim of a teacup. Solji did the filling, at the counter, standing, because she couldn't sit forward over a bowl: beef and tofu and green onion and glass noodles in the big bowl, mixed with her hands, which she said was the first time she'd ever mixed anything with her hands in her life and she didn't know why everybody had been keeping it from her." },
     { n: "And everybody folded. Solar and Hyein and Haechan and Mr. Kim, round the table, with the wrappers in their palms and a dish of water to wet the edges, and Taejoon at the end, who'd come in from the hall at some point and sat down and started folding without anyone seeing him start." },
-    { n: "Hyein's were beautiful. Of course they were. Pleated like the hem of a skirt, eleven pleats each, exactly the same; she lined them up on the tray in rows like a collection. Solar's were not beautiful. Solar's leaked. Mr. Kim's were enormous and he was very proud of them. Taejoon's were small and tight and plain and he made forty of them in the time it took everybody else to make ten, and didn't look at any of them, the way he didn't look at the nets on the boats when he mended them." },
+    { n: "Hyein's were beautiful. Of course they were. Pleated like the hem of a skirt, eleven pleats each, exactly the same; she lined them up on the tray in rows like a collection. Solar's were not beautiful. Solar's leaked. Mr. Kim's were enormous and he was very proud of them. Taejoon's were small and tight and plain and he made forty of them in the time it took everybody else to make ten, and didn't look at any of them, the way a man doesn't look at a thing his hands have done ten thousand times." },
     { n: "Haechan's were Miseon's." },
     { n: "Solar saw it first. Then Miseon. He was folding them the way she did: a half-moon pinched shut, then the two horns of it brought round and pressed together at the back, so that it sat up on the tray fat and round-bellied like a little hat. Not the way the Korean grocer sold them. Not Hyein's pleats. Miseon's, exactly, the press of the thumb at the back, the twist. He did it without looking, talking the whole time to Mr. Kim about whether you could put cheese in one, his hands just doing it." },
     { n: "Solji, at the counter with her hands in the filling, saw it too." },
-    { s: 'solji-runners', f: 'neutral', t: "...Haechan. Where did you learn that? That's not how you did them in— that's not how you did them before." },
+    { s: 'solji-runners', f: 'neutral', t: "...Haechan. Where did you learn that? You did them like that in— you did them like that before. Where did you learn it?" },
     { n: "She'd nearly said where. A kitchen in Manhattan, a New Year's Eve, a tray of dumplings on the counter and a boy folding them faster than anyone. Solar could see her nearly say it and not." },
     { s: 'haechan', f: 'smirk', t: "YouTube." },
     { s: 'solji-runners', f: 'neutral', t: "Mm. YouTube." },
