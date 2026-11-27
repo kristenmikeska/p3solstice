@@ -264,7 +264,10 @@ window.FEMC_GAME_FLAGS = {
     'eqx-bt-b5-walked', 'eqx-bt-b5-gate-left', 'eqx-bt-b5-steps', 'eqx-bt-b5-path', 'eqx-bt-b5-hill', 'eqx-bt-b5-folded',
     'eqx-bt-b5-scrap', 'eqx-bt-b5-scrap-left', 'eqx-bt-b5-timed', 'eqx-bt-b5-leaned', 'eqx-bt-b5-laid', 'eqx-bt-b5-well',
     'eqx-bt-b5-never-knock', 'eqx-bt-b5-password', 'eqx-bt-b5-gate-side', 'eqx-bt-b5-coffee', 'eqx-bt-b5-warned', 'eqx-bt-b5-book',
-    'eqx-bt-b5-photo-seen', 'eqx-bt-b5-photo-ours'],
+    'eqx-bt-b5-photo-seen', 'eqx-bt-b5-photo-ours',
+    // Haechan at school (data/haechan-school.js; nothing reads them).
+    'eqx-hs-pin-straight', 'eqx-hs-pin-crooked', 'eqx-hs-roof-stayed', 'eqx-hs-note-kept', 'eqx-hs-note-binned',
+    'eqx-hs-umbrella-held', 'eqx-hs-box-traded', 'eqx-hs-survey-here', 'eqx-hs-survey-blank', 'eqx-hs-last-roof-held'],
   // The ending's name (Act V: data/endings.js; the flag the 3/5 finale or 12/24 set).
   endingName: f => f['eqx-end-bad'] ? 'it’s only me' : f['eqx-end-equinox'] ? 'sun and moon' : f['eqx-end-R'] ? 'the long way round'
     : f['eqx-end-S'] ? 'before the tide' : f['eqx-end-H'] ? 'a life nobody arranged' : 'here, again'

@@ -64,7 +64,7 @@
       none: { msgs: ['you awake', "not a big question. you were gone and now you're three doors down. i'm checking the door count"],
         reply: [R("i'm here. three doors", 3, ['three doors. good. same count as yesterday']), R('go to sleep', 2, ['after you'])] }
     }),
-    text('eqhp-0416', '4/16', ["did you eat today. actual food", "konbini rice ball counts. barely"],
+    text('eqhp-0416', '4/16', ["you gave junpei half your lunch today. i saw. i sit behind you", "did you eat after. actual food. konbini rice ball counts. barely"],
       [R('i ate. two rice balls', 3, ["two. look at you. thriving"]), R('did YOU eat', 2, ["...counting that as a question i'm not answering"])]),
     text('eqhp-0420', '4/20', ["you went quiet at dinner", "not saying anything about it. just saying i noticed. you can do quiet. i'll sit next to it"],
       [R('it was a lot of people', 3, ['yeah. it is. bigger house than any of mine']), R('(Send a single dot.)', 2, ['. received', 'good dot'])]),
@@ -112,7 +112,7 @@
     // ── June: the rainy season ──
     text('eqhp-0610', '6/10', ["rain. fourth day", "the umbrella stand is a crime scene. three of them are mine. i don't own an umbrella"],
       [R("they're mine", 3, ["then you've been stealing your own umbrellas from me. very complicated crime"]), R('buy an umbrella', 2, ["and break the system? never"])]),
-    text('eqhp-0614', '6/14', ["somebody in my class is saying there's a lady on the bridge with a violin at midnight", "hyein says viola. i say i'm not going to look"],
+    text('eqhp-0614', '6/14', ["half our class is saying there's a lady on the bridge with a violin at midnight. junpei's telling it at lunch every day now", "hyein says viola. i say i'm not going to look"],
       [R("don't look", 3, ["wasn't going to. that's two of us not looking. that's a team"]), R("it's a viola", 2, ["i know. i'm an audio guy. it's worse, isn't it. it's always worse"])], { events: ['eqx-violinist'] }),
     text('eqhp-0623', '6/23', ['you okay', "no reason. it's thursday. thursdays get a check"],
       [R('okay on thursday', 3, ['good. see you friday. friday gets one too']), R("is there a schedule", 2, ['there is now'])]),
@@ -483,7 +483,7 @@
     ] }
   ];
   hc.lateNights = [...(hc.lateNights || []),
-    { id: 'eqhp-up-roof', after: '5/6', until: '6/24', kind: 'dorm', place: 'Iwatodai Dorm · Roof', time: 'Late Night', music: 'night', bg: 'iwatodaidorm-roof-night',
+    { id: 'eqhp-up-roof', after: '5/6', until: '6/23', kind: 'dorm', place: 'Iwatodai Dorm · Roof', time: 'Late Night', music: 'night', bg: 'iwatodaidorm-roof-night',
       scene: door("The door to the roof stairs was propped open with a shoe. One shoe. His. She'd know it anywhere: it had been propped against doors in three cities.",
         [
           { n: "He was lying on his back on the gravel with his hands behind his head and the town spread out red-dark below, waiting for the hour. He didn't sit up. He lifted one hand off the gravel and patted the space beside him twice." },

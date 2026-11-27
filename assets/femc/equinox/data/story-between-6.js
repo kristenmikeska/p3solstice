@@ -53,10 +53,11 @@
 
   // ── 12/7 · the pulse ────────────────────────────────────────────────────────────────────────────────────────────────
   { id: 'eqx-bt6-pulse', date: '12/7', slot: 'lunch', consumes: true, title: 'the furthest place', place: 'Gekkoukan High · Classroom 3-F', time: 'Lunchtime',
-    cast: { solar: 'Solar', edogawa: 'Mr. Edogawa', junpei: 'Junpei', yukari: 'Yukari', fuuka: 'Fuuka', aigis: 'Aigis' },
+    cast: { solar: 'Solar', edogawa: 'Mr. Edogawa', junpei: 'Junpei', yukari: 'Yukari', fuuka: 'Fuuka', aigis: 'Aigis', haechan: 'Haechan' },
     scene: [
     { bg: 'gekkoukan-classroom-day', music: 'school' },
     { n: "Fourth period on Tuesdays was Health, which in 3-F had stopped meaning health sometime in September, around the time the row of chalk hills went up on the blackboard and never came down." },
+    { n: "Behind her, Haechan had his chin on his fist and his eyes on the hills, the way he'd had them since September, awake for once." },
     { n: "Nobody had rubbed them out. The cleaning rota had gone round the class three times since and every pair of students on it had wiped the board from the left and stopped where the first hill started, as if there were a line drawn there, and wiped round the tree at the end, carefully, the way you'd dust round something on a grave. The hills had gone soft and grey at the edges from three months of other lessons' sleeves. You could still count them." },
     { n: "Mr. Edogawa came in four minutes late, which was early for him, in his lab coat over the brown cardigan, carrying a stopwatch on a string and a plastic model of a human heart, the kind that came apart into chambers, with one of the chambers missing. He put the heart down on the desk. He looked at the hills for a long moment, the way he always did, as if he were checking they were all still there. Then he wrote PULSE beside them in large uphill capitals and underlined it twice." },
     { s: 'edogawa', f: 'neutral', t: "Today, something practical. The principal has asked me, very kindly, at some length, to teach something that is actually on the syllabus before the examinations. Ehehe. So. The pulse." },
@@ -216,7 +217,7 @@
     { n: "It was his staff photo. The one from the ID card, blown up too far, so that the grain showed. Mr. Edogawa squinting into a flash in his lab coat, his glasses crooked, his mouth caught halfway into the *ehehe*; and in the very corner of the frame, cut in half by the edge, the top of a human skull, because, the secretary told anyone who'd listen, he'd refused to have it taken without one. *A man should be photographed with his colleagues.* She told it four times. She laughed every time and then didn't." },
     { n: "There weren't many people. That was the thing Solar would keep. A row of teachers in black, the principal at the end of it with his hands folded over his stomach. A cousin from Chiba, eighty if he was a day, in a hired suit too big in the shoulders, who'd met him, he told Mitsuru, twice, at other people's funerals, and who bowed to every single person who came in as though each of them had saved his life. A few first-years who'd liked him because he was strange and had come because nobody else would. And 3-F, most of it, in uniform, because they hadn't known what else to wear." },
     { n: "Rio and Saori, in the second row, holding hands on the bench between them in front of everybody. Fuuka and Yukari. Junpei, with his cap off, turning it round and round in his hands by the brim. Mitsuru by the door in her black coat, not sitting, taking each face as it came in the way she took the lounge on the first night of April." },
-    { n: "Haechan had come. Nobody had asked him to and he wasn't in 3-F and he'd never once been taught by the man. He'd put on a black suit, the only one he had, a size too big in the shoulders, and come and stood at Solar's elbow by the wall at the back, and stayed there, close enough that she could feel the warmth of his arm through two coats." },
+    { n: "Haechan had come. Nobody had asked him to. He'd sat behind Solar by the window in every one of the man's lessons since April, and slept through half of them, and heard every word. He'd put on a black suit, the only one he had, a size too big in the shoulders, and come and stood at Solar's elbow by the wall at the back, and stayed there, close enough that she could feel the warmth of his arm through two coats." },
     { n: "Then, at seven, the door opened on the cold, and Chaewon came in. And Yunjin. And between them, in a black coat that wasn't hers, small, her hair tied back so tight it pulled her eyes, Kazuha." },
     { s: 'chaewon', f: 'neutral', t: "...She wanted to come. I said no. She came anyway. I came so she wouldn't come by herself." },
     { s: 'yunjin', f: 'neutral', t: "And I came because I come." },
@@ -355,7 +356,7 @@
         { n: "Nobody said anything. The substitute stood with the folder against her chest and looked at it with them for a minute in the red light. Then she went out, and closed the door very gently, and Solar heard her stop in the corridor outside, and stand there, and then go on." }
       ] }
     ] },
-    { n: "They went home together, the four of them, the long way. At the gate Fuuka stopped and took her notebook out and, standing in the cold with her bag between her feet, copied the hills from memory. All of them. And the tree at the end, and the word beside it, and nothing hanging in it at all." }
+    { n: "They went home together, the four of them, the long way, Haechan a step behind Solar on her left, saying nothing, which made five. At the gate Fuuka stopped and took her notebook out and, standing in the cold with her bag between her feet, copied the hills from memory. All of them. And the tree at the end, and the word beside it, and nothing hanging in it at all." }
   ] },
 
   // ── 12/28 · the pockets ─────────────────────────────────────────────────────────────────────────────────────────────
