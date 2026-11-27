@@ -620,6 +620,7 @@
       ] },
       { t: "If I ever knock, open it. Even if you're tired. I'll be worth it.", then: [
         { n: "She said it lightly, a joke, the brightest thing she could find, and it came out wrong, too big, and all three of them looked at her." },
+        { ifFlag: 'eqx-bt-b5-never-knock', then: [{ n: "Two weeks ago she'd told her mothers the opposite, in the dorm lounge, in front of everybody: *if you hear me at a door in the red, it isn't me.* Mrs. Kim's eyes said she remembered. Nobody said so." }] },
         { n: "Then Solji laughed, wet-eyed, and said *you were always worth it, honey, that's the problem, you were always worth it and I was always tired*, and Mrs. Kim said *I'll open it, I'll open every door, don't be stupid*, and Miseon said nothing, and later, at the escalator, took her sleeve, and said in Korean, *I'll open it. Next time. I promise.*" },
         { n: "Solar didn't know why the promise made her so cold. It was the warmest thing anyone had said to her all week." }
       ] }
@@ -666,7 +667,7 @@
     { n: "She laughed. She couldn't help it. She laughed on her back on the roof with her hand over her face, and he laughed too, and the sheets moved, and for a minute that was all, the two of them laughing at the moon about three women who had, separately and without discussing it, decided to keep him informed." },
     { n: "Then he stopped laughing, and she heard him stop, and took her hand off her face." },
     { s: 'haechan', f: 'neutral', t: "...Your appa does a walk-through. Did you know that? The one from the house by the sea. Every night at ten, all the way through the boarding house, every floor, every door. Then he does this dorm too. He walks up the hill. He doesn't come in. He walks round the outside and looks at every window and goes home." },
-    { s: 'solar', f: 'neutral', t: "...I didn't know." },
+    { s: 'solar', f: 'neutral', t: "...I knew about the locks. I didn't know about the windows." },
     { s: 'haechan', f: 'neutral', t: "He did it at the house. Over there. I used to see him from my room. I'd be up, I was always up, and I'd hear him on the stairs, every night, and I'd think, that's a man checking his walls. He was checking for me too. He'd never have said. He'd stop at my door. One second. Then go on." },
     { s: 'haechan', f: 'sad', t: "He calls me son here. He didn't over there. He thought it, I think. Here he just says it. Like there's nobody to hear." },
     { n: "She turned her head on the concrete. He was looking up, not at her, his face silver and yellow in the moon, and his jaw was tight, and she knew that face; she'd seen it on a back step in Incheon at four in the morning and on a fire escape in Syracuse in the snow, two different boys with the same face, the face of somebody being given something he wanted so badly he didn't trust his hands with it." },

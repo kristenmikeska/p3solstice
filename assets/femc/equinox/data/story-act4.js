@@ -302,7 +302,7 @@
     { n: "He didn't say anything for a long time. Then he put his forehead against her temple, hard, and kept it there." },
     { s: 'haechan', f: 'sad', t: "Okay. Okay. We don't tell him. Not yet. Not like this. Not when there's nothing he can do with it but sit on a stair." },
     { s: 'haechan', f: 'sad', t: "We find her first. Then we tell him. We find her and then we tell him and then he never has to know about tonight. That's the only order I can stand." },
-    { n: "The hour came at midnight. The lamp in the hall went red. In the room at the end of the landing, behind his door, Taejoon's coffin stood upright facing the window, and the window faced the garden, and the garden faced the well." }
+    { n: "The hour came at midnight. The lamp in the hall went red. In the room at the end of the landing, behind his door, Taejoon sat on the edge of his bed in the red, awake like all of them, facing the window, and the window faced the garden, and the garden faced the well." }
   ] },
 
   { id: 'eqx-lease', date: '10/9', slot: 'after', consumes: true, title: 'the same hand', place: 'Iwatodai Dorm · Command Room', time: 'Daytime',
@@ -652,7 +652,7 @@
     { place: 'Gekkoukan High · Gym', time: 'Culture Festival', bg: 'eqx-gym-festival', music: 'joy' },
     // BG: gekkoukan-gym-festival — a school gym dressed for a culture festival afternoon, folding chairs in rows, a low stage at the far end with paper decorations and a hand-painted banner, the lights dimmed for a performance.
     { n: "The girls had a slot at three." },
-    { n: "Jungwon had got it for them. He wasn't on Gekkoukan's council; Gekkoukan's council was a nervous second-year who was afraid of him. He'd gone to the festival committee with a one-page proposal and a timetable and asked, very formally, for fifteen minutes on the gym stage for *an international exchange dance unit*, and the committee had said yes before he'd finished bowing." },
+    { n: "Jungwon had got it for them. He wasn't Gekkoukan's council president; Gekkoukan's president was a nervous second-year who was afraid of him. He'd gone to the festival committee with a one-page proposal and a timetable and asked, very formally, for fifteen minutes on the gym stage for *an international exchange dance unit*, and the committee had said yes before he'd finished bowing." },
     { n: "Five of them. Chaewon, Sakura, Kazuha, Eunchae. And Yunjin, at the end of the line, in black, with her hair up, and the space on her left." },
     { n: "Solar sat in the third row between Hanni and Mr. Kim. Mr. Kim had brought his camera, a real one, a heavy black one he'd bought at a pawn shop by the station on Wednesday with Jaesang's money because he'd said that somebody in this family has to film things that aren't terrible for once. The other two fathers were at the end of the row. Taejoon with his arms folded. Jaesang with a program open on his knee, reading it as carefully as a contract." },
     { cg: 'eqx-five-girls' },
