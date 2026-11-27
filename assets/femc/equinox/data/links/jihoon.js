@@ -694,7 +694,7 @@
           { n: "She stepped in front of him. She didn't decide to. Her body did it before she'd finished understanding what the paper was, one step to the side, so that she was between the white glove and Jihoon's chest, and she felt Jihoon's hand close on the back of her shirt, a fistful of it, hard, and hold on." }
         ] },
         { t: "He isn't looking. Not any more.", notes: 3, then: [
-          { n: "She said it in Korean. Her own voice surprised her: steady, cold, her HOAX mother's voice at a door to a man selling something. The man in the gloves turned his head toward her, unhurried, and she still couldn't see his face, and she felt him smile anyway, the way you feel the sun come out on the back of your neck." }
+          { n: "She said it in Korean. Her own voice surprised her: steady, cold, her Seoul mother's voice at a door to a man selling something. The man in the gloves turned his head toward her, unhurried, and she still couldn't see his face, and she felt him smile anyway, the way you feel the sun come out on the back of your neck." }
         ] },
         { t: "(Take Jihoon's wrist. Hold on.)", notes: 2, then: [
           { n: "She took Jihoon's wrist. Inside up. Her fingers over the place where the number was, or wasn't. His pulse was going like something trying to get out of a box. She held on, and he didn't pull away, and he didn't look at her; he was looking at the paper." }

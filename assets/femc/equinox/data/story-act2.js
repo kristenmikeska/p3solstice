@@ -801,7 +801,7 @@
     { s: 'jungwon', f: 'neutral', t: "Be nice." },
     { s: 'jay', f: 'happy', t: "I'm being nice. That was nice. That was me being nice. Ask him." },
     { s: 'niki', f: 'neutral', t: "That was him being nice." },
-    { n: "They were looking at her the way the HOAX boys had always looked at her: a little wary, a lot amused, as if she were a weather system Jungwon had walked into on purpose. And then, underneath, the other way. The way people from a house on a hill looked at you when you'd sat at the same long table at four in the morning. She saw it in Sunghoon first. He'd looked at her, and then quickly at Jungwon, and then back at her, and his face had done a thing it would only do for someone who'd been in both." },
+    { n: "They were looking at her the way the Hanlim boys had always looked at her: a little wary, a lot amused, as if she were a weather system Jungwon had walked into on purpose. And then, underneath, the other way. The way people from a house on a hill looked at you when you'd sat at the same long table at four in the morning. She saw it in Sunghoon first. He'd looked at her, and then quickly at Jungwon, and then back at her, and his face had done a thing it would only do for someone who'd been in both." },
     { s: 'sunghoon', f: 'neutral', t: "...You were at the house. At the— the big house. In the winter. Weren't you." },
     { s: 'jungwon', f: 'neutral', t: "Sunghoon." },
     { s: 'sunghoon', f: 'neutral', t: "No, I know. I know. I'm just— she was. I remember her on the stairs." },
@@ -1046,7 +1046,7 @@
       ] }
     ] },
     { place: 'Gekkoukan High · Courtyard', time: 'The Dark Hour', bg: 'eqx-courtyard-well-night', soft: true },
-    { n: "They came up into the red one after another, white with flour to the knees, and the HOAX boys round the well came forward all at once, and then stopped, all at once, not sure what they were allowed to do." },
+    { n: "They came up into the red one after another, white with flour to the knees, and the Hanlim boys round the well came forward all at once, and then stopped, all at once, not sure what they were allowed to do." },
     { n: "Sunoo was first. He looked at Jihoon, chewing, and laughed, wet and relieved, and Jihoon put an arm round his neck and hauled him in and held on a second too long. Jay took Jungwon's face in both hands, briefly, and looked at it, and let go, and slapped his cheek, lightly, twice. Junkyu stood in front of Solar with his mouth open and then shut it and handed her his water bottle, and she drank it all." },
     { n: "Akihiko's stopwatch, when the lights came on, said seventy-three minutes and ten seconds." },
     { n: "Nine over. On a full moon. Up on the fourth floor, Fuuka took her headset off and put her face in her hands, and Chenle, beside her, without looking at her, pushed her tea back across the desk to her." }

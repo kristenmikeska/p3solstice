@@ -1117,7 +1117,7 @@ window.FEMC_GAME_DAILY_LIFE = [
           { n: "Junpei wrote it on the whiteboard, under the others, and underlined it three times. Nobody erased it. It was still there in January." }
         ] },
         { t: "(Bring out the snacks.)", stat: { charm: 1 }, then: [
-          { n: "She brought out the snacks. The meeting immediately disintegrated into a fight about whether the chips were a Hoax flavor or a Runners flavor, which was a fight only people from somewhere else could have, and the boy who belonged to two of the somewheres sat on the end of the sofa eating the chips in question and refusing, flatly, to say." }
+          { n: "She brought out the snacks. The meeting immediately disintegrated into a fight about whether the chips were a Seoul flavor or a Syracuse flavor, which was a fight only people from somewhere else could have, and the boy who belonged to two of the somewheres sat on the end of the sofa eating the chips in question and refusing, flatly, to say." }
         ] }
       ] }
     ] },

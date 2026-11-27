@@ -268,7 +268,7 @@
     { s: 'taesang-strangers', f: 'neutral', t: "Did you eat." },
     { s: 'solar', f: 'neutral', t: "I ate." },
     { n: "He nodded. That was the whole conversation for another ten minutes." },
-    { n: "Then Haechan said something to him in Korean. Low, the strangers Korean, the one with the harbor in it, the one he never used in front of anybody but her and this man. Solar didn't hear what. Taejoon's hand came down off his knee and settled on the top of Haechan's head, heavy, the way it settled on hers at the bottom of the stairs when she came home late, and stayed there." },
+    { n: "Then Haechan said something to him in Korean. Low, the Incheon Korean, the one with the harbor in it, the one he never used in front of anybody but her and this man. Solar didn't hear what. Taejoon's hand came down off his knee and settled on the top of Haechan's head, heavy, the way it settled on hers at the bottom of the stairs when she came home late, and stayed there." },
     { s: 'taesang-strangers', f: 'neutral', t: "...She used to sit here. Not here. You know. The other house. On the landing. When I sat at the bottom. She'd sit at the top and I'd sit at the bottom and we'd wait for you to come home and neither of us would say we were waiting." },
     { s: 'taesang-strangers', f: 'neutral', t: "Thirty years. She sat at the top of every staircase I ever sat at the bottom of." },
     { n: "He didn't look up at the landing. At Solar, sitting where Miseon sat. He looked at the wall." },

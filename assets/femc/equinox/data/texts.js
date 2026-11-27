@@ -634,7 +634,7 @@
         { t: 'save me some', link: 'parents-strangers', notes: 2, then: [{ from: 'miyeon-strangers', t: 'It is all yours. That is why nobody touches it.' }] }
       ] },
       { id: 'eq-0908-shinjiro', thread: 'shinjiro', date: '9/8', events: ['eqx-table-op'], msgs: [
-        { from: 'shinjiro', t: 'your strangers mom came into the dorm kitchen and looked at my rice for a full minute' },
+        { from: 'shinjiro', t: 'your Incheon mom came into the dorm kitchen and looked at my rice for a full minute' },
         { from: 'shinjiro', t: 'then she fixed it. then she nodded at me. i think i passed something' }
       ], reply: [
         { t: 'you passed everything', link: 'shinjiro', notes: 2, then: [{ from: 'shinjiro', t: "she took the lid off my pot without asking. nobody does that. i let her" }] },

@@ -47,7 +47,7 @@
   const runners = [
     ...lastHour,
     ...roll("She went last. She stood at the edge of the field before her door and said their names, all of them, out loud, the way Mitsuru had in December, because somebody had to before she left."),
-    { n: "Then the others went. The strangers people through a door that smelled of salt, Yunjin first, then Haechan's other half of himself, and the trio, and the Lees, Taejoon with one hand on Miseon's back below the seam, very lightly, the way she let him now. The HOAX people through a door with gym lights under it; Jungwon held it, and then Jihoon held it for him, which made Jungwon laugh. The Kims last of theirs, Mrs. Kim turning on the threshold to look at her with both hands over her mouth." },
+    { n: "Then the others went. The Incheon people through a door that smelled of salt, Yunjin first, then Haechan's other half of himself, and the trio, and the Lees, Taejoon with one hand on Miseon's back below the seam, very lightly, the way she let him now. The Seoul people through a door with gym lights under it; Jungwon held it, and then Jihoon held it for him, which made Jungwon laugh. The Kims last of theirs, Mrs. Kim turning on the threshold to look at her with both hands over her mouth." },
     { ifFlag: 'eqx-yunjin-staying', then: [
       { n: "Not Yunjin. Yunjin stood back from the salt door and let it close, and went up the rope with S.E.E.S. instead, to the dorm, to the room at the end of the hall that somebody had to keep made up. She'd said yes in the summer to *stay where nobody dies*. She'd meant it. She held Solar's face in both hands at the foot of the rope and didn't say goodbye, and Solar didn't either, and it was the saddest thing that happened that night." }
     ] },
@@ -86,7 +86,7 @@
   const strangers = [
     ...lastHour,
     ...roll("Before the door, she said their names. All of them. Yunjin said them with her, under her breath, a half-beat behind, in her gravel voice."),
-    { n: "Then the others went. The Runners people through a door with a radiator banging behind it, Hanni and Hyein holding hands, Jaehyun with his parents, Solji's hand in Jaesang's and both of them turning back on the step, together, and not saying anything, and going. The HOAX people through a door with gym lights under it. S.E.E.S. back up the rope. Akihiko looked back once from halfway up, and lifted one hand off the rope, open." },
+    { n: "Then the others went. The Syracuse people through a door with a radiator banging behind it, Hanni and Hyein holding hands, Jaehyun with his parents, Solji's hand in Jaesang's and both of them turning back on the step, together, and not saying anything, and going. The Seoul people through a door with gym lights under it. S.E.E.S. back up the rope. Akihiko looked back once from halfway up, and lifted one hand off the rope, open." },
     ...hanneHome,
     ...elizabethRoom,
     { n: "And the salt door, last. The whole house of them went through together. Taejoon first, the way he went first through every door, and then Miseon, and then Yunjin, and the trio, and Jungwon, and Haechan; and her." },
@@ -118,7 +118,7 @@
   const hoax = [
     ...lastHour,
     ...roll("She said their names before she went. Jungwon held her hand while she did, and when her voice went, he said the next one for her, and then gave it back."),
-    { n: "Then the others went. The Runners people through the radiator door. The strangers people through the salt door, Yunjin last, turning on the threshold with her hand held out flat to the space on her left." },
+    { n: "Then the others went. The Syracuse people through the radiator door. The Incheon people through the salt door, Yunjin last, turning on the threshold with her hand held out flat to the space on her left." },
     { n: "Haechan stood at the salt door with his hands in his pockets. He'd said, in the spring, that he wouldn't come looking. That had been the deal. He'd broken it once, coming down a rope in April. He looked at her now across the line of doors, and she saw him decide to keep it again; and this time she knew, absolutely, that he could have broken it, that he could come through any door he liked, now, two lives and all, and wasn't going to. Not because he couldn't. Because it was hers." },
     { s: 'haechan', f: 'neutral', t: "...Go on. Go be vice president of something." },
     { n: "He went through. He didn't look back. He'd never once looked back; it was the most him thing in any world." },
