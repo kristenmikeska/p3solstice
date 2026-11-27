@@ -684,6 +684,83 @@
     drawCues();
     cx.setTransform(1, 0, 0, 1, 0, 0);
   }
+  /* ── Event pieces (art batch 191, Nov 26 2026; EQUINOX-ART-WIRING 38 `-ev-0..5`) ──
+     A known event room on a block with `ev` art is given one of that block's Well events the first time it's drawn
+     (n.evPre, never one this run has seen: api.ttSeen(); tartarus.js event() then plays exactly that one), and the event's set
+     piece is drawn with its door. at: 'front' lies flat in the floor beside the door; 'door' is the door itself while shut;
+     'ceil' hangs from the top (flip: drawn upside down); 'side' stands beside the door on the roomier side (face: cell 0 looks
+     left, cell 1 right, it turns to Solar); 'behind' / 'far' stand behind the door (far: dim, the crowd). Two cells and no
+     face: the first before the room is played, the second after. h = height in Solar-heights. */
+  const EV_ART = {
+    2: { 'wl-knock': { at: 'front', cells: [0, 1], h: 0.2 }, 'wl-sign': { at: 'door', cells: [2] },
+      'wl-ceiling': { at: 'ceil', cells: [3, 4], flip: 1, h: 1.0 }, 'wl-milk': { at: 'ceil', cells: [5], h: 0.42 } },
+    3: { 'wl-light': { at: 'side', cells: [0, 1], face: 1, h: 0.95 }, 'wl-seats': { at: 'behind', cells: [2, 3], h: 0.9 },
+      'wl-encore': { at: 'far', cells: [4], h: 0.5 }, 'wl-snow': { at: 'side', cells: [5], h: 1.0 } }
+  };
+  function evOf(n) {
+    const A = EV_ART[S.bn], L = LAY()[S.bn];
+    if (!A || !L.ev || !n.known || api.look(n) !== 'event') return null;
+    if (n.evPre === undefined) {
+      const seen = (api.ttSeen && api.ttSeen()) || [], taken = S.map.nodes.map(m => m.evPre).filter(Boolean);
+      const free = Object.keys(A).filter(id => !seen.includes(id) && !taken.includes(id));
+      n.evPre = free.length ? free[strHash(String(n.id) + S.floor.id) % free.length] : null;
+    }
+    return n.evPre && A[n.evPre] ? A[n.evPre] : null;
+  }
+  // room beside a door: the distance to the nearest neighbour's spot on each side (the ladder / the floor's end at the edges)
+  function evRoom(n, x) {
+    let l = x - S.lay.LADX, r = S.lay.end - x;
+    S.map.nodes.forEach(m => { const mx = S.lay.spots[m.id]; if (m === n || mx == null) return; if (mx < x) l = Math.min(l, x - mx); else r = Math.min(r, mx - x); });
+    return { l, r };
+  }
+  function evDraw(i, x, bottom, h, a, flip) {
+    const wh = LAY()[S.bn].ev.wh[i], im = img(layer(S.bn, 'ev', i)); if (!ok(im)) return 0;
+    const s = h / wh[1], w = wh[0] * s;
+    cx.globalAlpha = a;
+    if (flip) { cx.save(); cx.translate(x, bottom - h); cx.scale(1, -1); cx.drawImage(im, -w / 2, -h, w, h); cx.restore(); }
+    else cx.drawImage(im, x - w / 2, bottom - h, w, h);
+    cx.globalAlpha = 1;
+    return w;
+  }
+  const evCell = (e, n) => e.cells[e.cells.length > 1 && n.used ? 1 : 0];
+  // behind the door (drawn before it)
+  function evBack(n, x, a) {
+    const e = evOf(n); if (!e) return;
+    if (e.at === 'far') evDraw(e.cells[0], x, GY - SH * 0.08, SH * e.h, a * 0.6);
+    else if (e.at === 'behind') {
+      const L = LAY()[S.bn], dw = L.prop.w * SH * 1.15 / L.prop.h * 0.85, h = SH * e.h;
+      const w0 = L.ev.wh[e.cells[0]][0] * h / L.ev.wh[e.cells[0]][1], w1 = L.ev.wh[e.cells[1]][0] * h / L.ev.wh[e.cells[1]][1];
+      evDraw(e.cells[0], x - dw * 0.42 - w0 * 0.3, GY, h, a * 0.95);
+      evDraw(e.cells[1], x + dw * 0.42 + w1 * 0.3, GY, h, a * 0.95);
+    }
+  }
+  // the door itself (true: drawn here, skip the plain door)
+  function evDoor(n, x, a, d) {
+    const e = evOf(n); if (!e || e.at !== 'door' || d.f !== 0) return false;
+    return evDraw(e.cells[0], x, GY, SH * 1.15 * 0.95, a) > 0;
+  }
+  // over / beside the door (drawn after it)
+  function evFront(n, x, a) {
+    const e = evOf(n); if (!e) return;
+    const L = LAY()[S.bn], dw = L.prop.w * SH * 1.15 / L.prop.h * 0.85;
+    if (e.at === 'front') {             // flat in the floor beside the door, on the roomier side (a cellar hatch)
+      const i = evCell(e, n), wh = L.ev.wh[i], room = evRoom(n, x), right = room.r >= room.l;
+      const w = Math.min(dw * 1.15, (right ? room.r : room.l) - dw - SH * 0.2); if (w <= SH * 0.3) return;
+      const h = wh[1] * w / wh[0], px = right ? x + dw / 2 + SH * 0.12 + w / 2 : x - dw / 2 - SH * 0.12 - w / 2;
+      evDraw(i, px, GY + h * 0.3, h, a);
+    } else if (e.at === 'ceil') {
+      const i = evCell(e, n); evDraw(i, x, -SH * 0.04 + SH * e.h, SH * e.h, a, e.flip);
+    } else if (e.at === 'side') {
+      const room = evRoom(n, x), right = room.r >= room.l, gap = (right ? room.r : room.l) - dw / 2 - SH * 0.12;
+      let i = e.cells[0], h = SH * e.h;
+      const wh = L.ev.wh[i], w = Math.min(wh[0] * h / wh[1], Math.max(0, gap - dw * 0.5 - SH * 0.08));
+      if (w <= SH * 0.15) return;                       // no room beside this door: the piece stays off
+      h = Math.min(h, wh[1] * w / wh[0]);
+      const px = right ? x + dw / 2 + SH * 0.1 + w / 2 : x - dw / 2 - SH * 0.1 - w / 2;
+      if (e.face) i = S.P.x < px ? e.cells[0] : e.cells[1];
+      evDraw(i, px, GY, h, a);
+    }
+  }
   function drawProps() {
     const L = LAY()[S.bn], ps = SH * 1.15 / L.prop.h, P = S.P;
     // the arrival: a ladder down from above (main floors) or a ledge end (landings), the block's dressing beside it
@@ -712,7 +789,9 @@
       const kind = propOf(n), d = S.doors[n.id], a = n.seen ? 1 : 0.55;
       if (kind === 'door') {
         const f = d.f;
-        prop(cx, f === 0 ? layer(S.bn, 'prop', 0) : layer(S.bn, 'open', f - 1), x, ps, L.prop.w, L.prop.h, a);
+        evBack(n, x, a);
+        if (!evDoor(n, x, a, d)) prop(cx, f === 0 ? layer(S.bn, 'prop', 0) : layer(S.bn, 'open', f - 1), x, ps, L.prop.w, L.prop.h, a);
+        evFront(n, x, a);
       } else if (kind === 'stairs') prop(cx, layer(S.bn, 'prop', 1), x, ps * 1.05, L.prop.w, L.prop.h, a);
       else if (kind === 'lamp') prop(cx, layer(S.bn, 'prop', 2), x, ps, L.prop.w, L.prop.h, a);
       else if (kind === 'chest') {

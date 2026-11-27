@@ -1602,7 +1602,7 @@
           const ln = mapLine || ['…', 'neutral'], spk = ln[2] && member(ln[2]) ? member(ln[2]) : null, nv = navById(ln[3]) || navHere();
           WK.render({ floor, map, opts, go, act, show, esc, sfx, mark, member, fimg, wireTools, D, MAP, TT, phone, sleep,
             tools: tools(), busy: () => busy || done, setCtl: c => { ctl = c; }, isCtl: c => ctl === c, roomInfo, look: n => (TT ? TT.look(n) : n.type),
-            units: fieldUnits(), goal: TT ? TT.goal(map) : null, scans: map.scans, juno: hasJuno(), items: Object.values(save.items).reduce((a, b) => a + b, 0),
+            units: fieldUnits(), ttSeen: () => (run && run.ttSeen) || [], goal: TT ? TT.goal(map) : null, scans: map.scans, juno: hasJuno(), items: Object.values(save.items).reduce((a, b) => a + b, 0),
             danger: map.reaperGone || calmW ? 0 : Math.min(1, map.steps / Rw), calm: calmW, stepsMax: Rw, reaperName: DUN.reaper, reaperOn: !!diff().reaper, roads: tpw.backRoads ? !map.roadsUsed : null, ticket: tpw.throughTicket && map.pos !== map.stairs ? !run.ticketUsed : null,
             navHtml: `<div class="pic fcb">${spk ? fimg(spk.id, ln[1]) : fimg(nv.id, navFace(ln[1], nv))}</div><p><b>${esc(spk ? spk.name : nv.name)}</b><span class="tx">${esc(ln[0])}</span></p>`,
             navColor: spk ? spk.color || '' : '', line: l => { mapLine = l; }, newLine: mapLine && mapLine !== mapTyped ? (mapTyped = mapLine, true) : false, typeInto });

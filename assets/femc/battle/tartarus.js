@@ -543,6 +543,9 @@ window.FemcTartarus = (() => {
     async event(c, floor, n) {
       if (n.used) return null;
       n.used = true;
+      // Equinox's walk drew this room's set piece by its door (equinox/battle/walk.js evOf, n.evPre): play that event
+      const pre = n.evPre && !window.__ttEvent && EVENTS.find(e => e.id === n.evPre && !(c.run.ttSeen || []).includes(e.id));
+      if (pre) { (c.run.ttSeen || (c.run.ttSeen = [])).push(pre.id); return runEvent(c, floor, pre); }
       const left = fragsLeft(c);
       if (fragsOpen(c) && left.length && c.rand() < D.events.memoryChance && !window.__ttEvent) { await c.memoryFound(pick(c.rand, left)); return null; }
       const seen = c.run.ttSeen || (c.run.ttSeen = []);

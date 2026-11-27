@@ -680,7 +680,7 @@
     { n: "Below them on the courtyard the festival banner had come off the well's lid again and was lying on the paving, and nobody had put it back, and the plank lid had moved: Solar could see it from the roof. A few centimeters. The way it had moved for Jungwon in April. From below." },
     { s: 'hanni', f: 'neutral', t: "...Don't tell Hyein. She's got enough. She's got her mom's voice in her phone, she doesn't need me waking up in a different school." },
     { n: "Solar put her head on Hanni's shoulder. Hanni let her, and drank her soup, and the PA read out the last raffle number, and nobody had it." },
-    { place: 'Gekkoukan High · Gym', time: 'Evening', bg: 'gekkoukan-gym', music: 'romance', soft: true },
+    { place: 'Gekkoukan High · Gym', time: 'Evening', bg: 'eqx-gym-festival', music: 'romance', soft: true },
     dating('haechan', [
       { n: "Haechan was in the dark gym afterward, alone, on the edge of the stage with his legs hanging over, plugging his phone into the old speakers. When she came in he didn't say anything. He put on a song. Not one of theirs. One of his, from home, from a session in Brooklyn in a life that hadn't happened to her yet, with a gap in bar four shaped like a voice." },
       { s: 'haechan', f: 'neutral', t: "...Your foot went. On the bridge part. I saw it from the back." },
@@ -1290,7 +1290,7 @@
     { n: "At twenty to six, on the Thursday, in the frost. She went out onto the veranda in her socks and her coat over her pajamas to take in the saucer, the way she did every morning, to see if the rice had been accepted; and the saucer was there at the edge of the boards, upside down in its ring of white; and she bent down to pick it up, and something touched the top of her head." },
     { n: "Lightly. The way a branch touches your head when you walk under a tree in the dark. Something cold. Something that swung away when it touched her, and came back, and touched her again." },
     { n: "She looked up." },
-    { place: 'The Oka Boarding House · Garden', time: 'Dawn', bg: 'eqx-courtyard-well-day', music: 'eerie' },
+    { place: 'The Oka Boarding House · Garden', time: 'Dawn', bg: 'eqx-oka-garden-dawn', music: 'eerie' },
     { n: "Solar got there at six-twenty. Chaewon had phoned the dorm. Not Mitsuru, not Hanni. Solar. Her voice on the phone perfectly calm and perfectly flat, the voice she used to count at the door of a club, *Solar, can you come. Can you come to the garden. Come by yourself first. Please.*" },
     { n: "She came with Yunjin, because Yunjin was on the rota with her and wouldn't be left, and they ran the river street in the dark with the frost cracking under their shoes and the persimmon tree over the wall coming up gray out of the gray dawn as they ran toward it, bare now, every leaf gone, a few last fruit on it shriveled to the size of fists, black." },
     { n: "And hanging from the lowest bough, upside down, by his ankles, Mr. Edogawa." },

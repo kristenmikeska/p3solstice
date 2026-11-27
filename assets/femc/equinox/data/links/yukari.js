@@ -680,7 +680,7 @@
         { s: 'yukari', f: 'sad', t: "So now I watch everybody instead. It's like trying to hold water. You can't. I do it anyway." }
       ] } ] },
 
-      { place: 'Gekkoukan High · Archery Range', time: 'Evening', bg: 'gekkoukan-archery-range', soft: true },
+      { place: 'Gekkoukan High · Archery Range', time: 'Evening', bg: 'eqx-archery-range-autumn', soft: true },
       { n: "When the others had gone, Yukari went back to the line on her own and sat down on the edge of the platform, the way she had in the rain in June, with her feet hanging over the grass, and Solar sat beside her. The sun was right down on the fence now, a red line through the trees. Every target's shadow reached all the way to their shoes." },
       { ifFlag: 'eqx-yukari-mom-home', then: [
         { s: 'yukari', f: 'neutral', t: "She's home. My mom. She went on the sixteenth. I watched the train go round the bend." },

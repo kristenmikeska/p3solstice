@@ -535,7 +535,7 @@
           { s: 'miyeon-strangers', f: 'neutral', t: "No. You're not." },
           { n: "Then her mother put her hair up. She'd had it up already, in its knot, low at the nape, the way she wore it every day; she took the long pin out of it, and Solar had a second, one second, of seeing it come down her mother's back, long and black, a thing she couldn't remember ever having seen; and then her mother caught it in one hand and twisted it and lifted it and pinned it higher, on top of her head, out of the water's way, every pin going in at the same angle, seven, and the long one through the middle, and it was up again, and it had only been down for the length of a breath." },
           { n: "Solar realized she'd been holding hers." },
-          { place: 'Iwatodai Strip · Bathhouse · Women\'s Side', time: 'Evening', bg: 'bathhouse-night', soft: true },
+          { place: 'Iwatodai Strip · Bathhouse · Women\'s Side', time: 'Evening', bg: 'eqx-sento-women', soft: true },
           { n: "They washed first, on the low stools, at the taps, side by side, the way you were supposed to. Then her mother turned her stool round to face Solar's back, and put the green mitt on her right hand, over the ring, and said one word, the word every Korean daughter has heard on a stool in a bathhouse with her knees up and her arms round them." },
           { s: 'miyeon-strangers', f: 'neutral', t: "Turn." },
           { n: "Solar turned." },
