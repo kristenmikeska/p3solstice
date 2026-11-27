@@ -74,12 +74,17 @@
    keypad running off the bottom of the window like a phone held up. Fits the window's height and width. The capsule
    machine's phone cases (gacha.js [data-case]) only change the frame colour in Solstice; Equinox always shows this phone.
    The closed phone marks the HUD's Phone button and new-message banners. */
-.g-phone-ov { --scr-h: min(600px, calc(100dvh - 72px), calc((100vw - 28px) / .6897)); --art-h: calc(var(--scr-h) / .3294); --art-w: calc(var(--art-h) * 963 / 1536); overflow: hidden; }
+/* Nov 26 2026 (Kat): the whole top of the phone shows: the screen is centred, and the art reaches .2866 of a screen above it, so
+   (100dvh - screen) / 2 - .2866 screen >= 8px gives screen <= (100dvh - 16px) / 1.5732 */
+.g-phone-ov { --scr-h: min(600px, calc((100dvh - 16px) / 1.5732), calc((100vw - 28px) / .6897)); --art-h: calc(var(--scr-h) / .3294); --art-w: calc(var(--art-h) * 963 / 1536); overflow: hidden; }
 .g-phone-ov::before { content: ''; position: absolute; z-index: 0; pointer-events: none; width: var(--art-w); height: var(--art-h);
   left: calc(50% - var(--art-w) * (.3188 + .3624 / 2)); top: calc(50% - var(--art-h) * (.0944 + .3294 / 2));
   background: url("art/phone-open.webp?v=1") center / 100% 100% no-repeat; filter: drop-shadow(0 22px 40px rgba(0, 0, 0, .6)); }
 .g-phone-ov .g-panel, .g-phone-ov[data-case] .g-panel { position: relative; z-index: 1; width: calc(var(--scr-h) * .6897); height: var(--scr-h);
   border: 0; border-radius: 5px; box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .55); }
+/* the smaller screen (Nov 26) is ~290 px wide on short windows: the four app tabs keep their whole names */
+.g-phone-ov .g-ph-tabs { padding-left: 6px; padding-right: 6px; gap: 3px; }
+.g-phone-ov .g-ph-tabs button { padding-left: 1px; padding-right: 1px; font-size: 11.5px; letter-spacing: 0; white-space: nowrap; }
 .g-hud .g-menu [data-ui="phone"]::before { content: ''; display: inline-block; width: 17px; height: 17px; margin: -4px 6px -3px -3px; vertical-align: middle;
   background: url("art/phone-closed.webp?v=1") center / contain no-repeat; filter: drop-shadow(1px 1px 0 rgba(0, 0, 0, .5)); }
 .g-banner:not(.g-news) { position: relative; }

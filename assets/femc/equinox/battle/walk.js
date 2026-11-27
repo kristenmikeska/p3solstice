@@ -958,7 +958,7 @@
     };
     a.setCtl(dom.ctl);
     if (a.newLine) { const tx = el.querySelector('.wk-nav .tx'); if (tx && a.typeInto) a.typeInto(tx, tx.textContent); }
-    if (newFloor && S.title) showTitle();
+    if (newFloor && S.title && (LAY()[S.bn] || {}).title) showTitle();   // a block without its title art yet (block 4, Nov 26) skips the card
     if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
   }
 

@@ -57408,6 +57408,582 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/art/walk/shinjiro-act-0..5.webp",
    "placement": "Equinox art 38N11 (shinjiro: act) (EQUINOX-TECH.md \"Art batch 190\"; tools/equinox-walk.py; manifest batch 190, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-act-hanni.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "ab5f5b81b8e9152ca745117b9d91e48347a2dbcf5700a663d9da27a29f6247e5",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/hanni-act-0..5.webp",
+   "placement": "Equinox art 38 (hanni: act) (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-act-hyein.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "f273d041426243f39a9a9ff76b1573b795b974d8a1a49e02c24c43f344a4bfd5",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/hyein-act-0..5.webp",
+   "placement": "Equinox art 38 (hyein: act) (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-act-yunjin.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "c2f9ca3e1b78e427c6b0f1bf47de3493802714325acf83ba7b8fe8a1142b441e",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/yunjin-act-0..5.webp",
+   "placement": "Equinox art 38 (yunjin: act) (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-drop-hanni.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "0f6df99c2cc543ed7fb1eba3c5c9f7c39394219711bd79acc625436a2f96ef5b",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/hanni-drop-0..5.webp",
+   "placement": "Equinox art 38 (hanni: drop) (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-drop-hyein.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "813e926c0e16e981c5a411d006bbcaecdd454d603988f98f23240721d3a26061",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/hyein-drop-0..5.webp",
+   "placement": "Equinox art 38 (hyein: drop) (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-drop-yunjin.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "b1fe4469ddc4f2c58fc7a172b02e5965a8118a917870097a46eb8020f3453f6f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/yunjin-drop-0..5.webp",
+   "placement": "Equinox art 38 (yunjin: drop) (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-hurt-hanni.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "35dcb3dbb1d803d8688e0c2a6c8aaedadce6b69433e809eca441b9f79fba3123",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/hanni-hurt-0..5.webp",
+   "placement": "Equinox art 38 (hanni: hurt) (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-hurt-hyein.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "3f3840fa511b69166ea4ca7716df9fd24e779b3b01aacfa245d7a58b70d00ab1",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/hyein-hurt-0..5.webp",
+   "placement": "Equinox art 38 (hyein: hurt) (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-hurt-yunjin.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "4c0e8edede2489f52b649acbd34b160e2e86de91f38d9e34c5be3b0f90b22dae",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/yunjin-hurt-0..5.webp",
+   "placement": "Equinox art 38 (yunjin: hurt) (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-jungwon-portrait-edit-v2.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "ce1d90a328b2d0767b6a975ac5c08264007ae2f38c1cd7e0edfbb385bc72626a",
+   "status": "integrated",
+   "destination": "assets/femc/portraits/jungwon-equinox/*.webp",
+   "placement": "Jungwon's Equinox faces remade (Kat: use v2) (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-jungwon-portrait-edit.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "f9772dbe7a5a0746d45a205044d347c8bdcc9e7e885e56f9495e3bc71635b8dd",
+   "status": "superseded",
+   "destination": "(superseded by eq-jungwon-portrait-edit-v2.png)",
+   "placement": "Jungwon's Equinox faces, first edit (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-ladder-hyein.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "7bd522ad59d733dcbbb50fffa67306f8a0efe1e001e1a2241d052d5354a614b2",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/hyein-climb-0..5.webp",
+   "placement": "Equinox art 38 (hyein: ladder) (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-ladder-yunjin.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "9c22cf83ad2b76476476c4a709dcec6579a54a54888c39663a532a874efce2a9",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/yunjin-climb-0..5.webp",
+   "placement": "Equinox art 38 (yunjin: ladder) (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-run-hyein.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "d25ee18641aab4bdaa17a43cea0f25f2e53603b91a4698be942b9ed3db99d713",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/hyein-run-0..5.webp",
+   "placement": "Equinox art 38 (hyein: run) (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-scared-hanni.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "83fde54a00d9b5b99c7529d6dbaa32f602f81db70f35b929e04f3dca981f8cba",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/hanni-scared-0..5.webp",
+   "placement": "Equinox art 38 (hanni: scared) (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-scared-hyein.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "0f2d048bf1a6260d68d9d4403fbecabd7dbbfdd1cb93290886ae261260bdf31f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/hyein-scared-0..5.webp",
+   "placement": "Equinox art 38 (hyein: scared) (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-scared-yunjin.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "67ada66660d4744ce0ba765790effc9425791db4c53bf475a3dcdc3cc342b32f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/yunjin-scared-0..5.webp",
+   "placement": "Equinox art 38 (yunjin: scared) (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-sneak-hanni.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "56f3412db5b0e04b3eebc509574401d9d950ff6cc9d09807a02580789286c738",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/hanni-sneak-0..5.webp",
+   "placement": "Equinox art 38 (hanni: sneak) (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-sneak-hyein.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "2b4dbc69cbe92f1fcd7a486576182a9a088ea0f7474c9f40c7750ab77668e0a4",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/hyein-sneak-0..5.webp",
+   "placement": "Equinox art 38 (hyein: sneak) (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-sneak-yunjin.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "eef3e2bae1717fa0174cf7efb2a18f9adfeb540523a23f23aa0a33b893f63ff6",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/yunjin-sneak-0..5.webp",
+   "placement": "Equinox art 38 (yunjin: sneak) (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-solar-revised-portrait.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "0e1039e4a66044467e17a26c89b7b07f9ad25ad5503f975e50e514ca0ffcf972",
+   "status": "integrated",
+   "destination": "assets/femc/portraits/solar-equinox/*.webp",
+   "placement": "Solar's Equinox faces remade (revised sheet) (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-stairs-hanni.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "f93b0f9f0440fc4f501b4927cd4203f4b4d01d96e0e6396cb0931740bfb75774",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/hanni-stairs-0..5.webp",
+   "placement": "Equinox art 38 (hanni: stairs) (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-stairs-hyein.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "2cbdf5419e7fa42ca7cea72b91b30e01206d1434ddaab69065ff663a8f945251",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/hyein-stairs-0..5.webp",
+   "placement": "Equinox art 38 (hyein: stairs) (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-stairs-yunjin.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "646b9d9e43d69a80018943d6e2d4f88febeb85951d00a526f79b9e37fce43861",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/yunjin-stairs-0..5.webp",
+   "placement": "Equinox art 38 (yunjin: stairs) (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-well-2-build.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "8c3192afde6057ecd83f12d9f740a6efd52f462bf8d4ae4941c4c0f347fbbb1f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-2-build-0..5.webp",
+   "placement": "Equinox art 38 block 2 build (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-well-2-events.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "db9d251afaacad470160682cbdeef7dd1a7236b144e1622385a39e329bc02d7e",
+   "status": "prepared",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-2-ev-0..5.webp",
+   "placement": "Equinox art 38 block 2 events (cut; the walk does not draw event pieces yet) (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-well-2-floor.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "1eaaeee703b3fc957f1cfea0a0ea154ede6a022dee57c4f172190e289e2615e2",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-2-floor.webp",
+   "placement": "Equinox art 38 block 2 floor (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-well-2-mid-v2.png",
+   "size": [
+    1916,
+    821
+   ],
+   "sha256": "c7ab5f40d4f3856dc84653d639383a8529c2a65fcee4ee8dcd5da463fd83186d",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-2-mid.webp",
+   "placement": "Equinox art 38 block 2 mid (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-well-2-mid.png",
+   "size": [
+    1916,
+    821
+   ],
+   "sha256": "61fac4e0ab4917020e0a35d09980e1224dc2c3a162c5e2ece2fdd3c3c60e16ed",
+   "status": "superseded",
+   "destination": "(superseded by eq-well-2-mid-v2.png)",
+   "placement": "Equinox art 38 block 2 mid (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-well-2-near.png",
+   "size": [
+    1915,
+    821
+   ],
+   "sha256": "f16cd04a16642773eca6f740672e26d9d9a47e5de038f108a559a89638747faa",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-2-near.webp",
+   "placement": "Equinox art 38 block 2 near (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-well-2-open.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "1a7c4e821c62ad725c9f9dccd057c6a63a08ade052b1d86347fd760cc0f17fd1",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-2-open-0..5.webp",
+   "placement": "Equinox art 38 block 2 open (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-well-2-props.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "6ac917a715d29664cebc91773d2feddeb3b2f562cfeca319bd150d3a71afe8cc",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-2-prop-0..5.webp",
+   "placement": "Equinox art 38 block 2 props (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-well-2-title.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "87e374b075c10b15f24cbfa82a16e1e3f7d36f20cc7ce60862502dde414c3ff9",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-2-title.webp",
+   "placement": "Equinox art 38 block 2 title (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-well-3-build.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "38f0b8c4a6067aa7988b2dab5859496f2b46afe0a6d34240404e89cb076fba2a",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-3-build-0..5.webp",
+   "placement": "Equinox art 38 block 3 build (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-well-3-events.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "3fb2abbfebe21606fccb6bd37cf4440950ca57b6f64dba101ea6bd4e3fd8816d",
+   "status": "prepared",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-3-ev-0..5.webp",
+   "placement": "Equinox art 38 block 3 events (cut; the walk does not draw event pieces yet) (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-well-3-far.png",
+   "size": [
+    1914,
+    822
+   ],
+   "sha256": "15239b414072aa6a7d5dd35a175ca5ccf0a4bd3edc88ce19aad560a5c902a725",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-3-far.webp",
+   "placement": "Equinox art 38 block 3 far (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-well-3-floor.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "2d2adf385595ac3521d04baf076960ed435602d7926bf21fbea481fec481b3ac",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-3-floor.webp",
+   "placement": "Equinox art 38 block 3 floor (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-well-3-mid.png",
+   "size": [
+    1914,
+    822
+   ],
+   "sha256": "a3f27914d14964ac95128578f4d09b4a5e2551a4ea966963a149ba581c2ad79f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-3-mid.webp",
+   "placement": "Equinox art 38 block 3 mid (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-well-3-near.png",
+   "size": [
+    1914,
+    822
+   ],
+   "sha256": "aab6118ec216585e6f6df434a0bda8c5f8a1f3ece8d46628fc560ac3b132cbcb",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-3-near.webp",
+   "placement": "Equinox art 38 block 3 near (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-well-3-open.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "247be382f37b9a43cb42c853079fcdeca8e2300d8a415634a3818c174f26c007",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-3-open-0..5.webp",
+   "placement": "Equinox art 38 block 3 open (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-well-3-props.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "45eb681b05afbd1784436e1d5a89a6dbcd66ce07aff5fe724ef0ed7b6929384b",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-3-prop-0..5.webp",
+   "placement": "Equinox art 38 block 3 props (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-well-3-title.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "88fd5962894a5dbf48aec07b67ddede29b4d0f775d4b6c13a4b48747d7e5403e",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-3-title.webp",
+   "placement": "Equinox art 38 block 3 title (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-well-4-build.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "49be7683a152849cefd208b5987063f16f7faca4940366f06c44b58c3b375aca",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-4-build-0..5.webp",
+   "placement": "Equinox art 38 block 4 build (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-well-4-far.png",
+   "size": [
+    1913,
+    822
+   ],
+   "sha256": "7a50c06f889b71a222f9dfd92ada76ae5df57a5549d3acb14e6601fad7cf9810",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-4-far.webp",
+   "placement": "Equinox art 38 block 4 far (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-well-4-floor.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "def915e08a358555303b59de6fc63cd1d12d7f66070ed83b7aa2b8bca8e1db1c",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-4-floor.webp",
+   "placement": "Equinox art 38 block 4 floor (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-well-4-mid.png",
+   "size": [
+    1913,
+    822
+   ],
+   "sha256": "ad473b535614ce3df2b5804dedbe09203e34772d0f76935b7fd761b5138f29d4",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-4-mid.webp",
+   "placement": "Equinox art 38 block 4 mid (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-well-4-open.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "bc8b0c458d81976f8b5946fd56ade5055f735c4a50bbb7f459c37ad24958498b",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-4-open-0..5.webp",
+   "placement": "Equinox art 38 block 4 open (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
+  },
+  {
+   "batch": 191,
+   "source": "../Equinox/eq-well-4-props.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "9bc03299edec1d9088300003fdde05d9fcd00c72e33f0527791814bc0cfc888a",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-4-prop-0..5.webp",
+   "placement": "Equinox art 38 block 4 props (EQUINOX-TECH.md \"Art batch 191\"; manifest batch 191, Nov 26 2026)"
   }
  ],
  "batch1Validation": {

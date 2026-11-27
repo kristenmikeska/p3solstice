@@ -312,6 +312,8 @@ def cells_trimmed(path):
     return out
 
 
+OPEN_FIX = {3: 1.21}   # per block: scale the open sheet's cells to the props sheet's size (checked by the door overlay)
+
 def cut_layers(blocks, pv):
     LAY.mkdir(parents=True, exist_ok=True); idx = {}
     idx_path = LAY / 'index.js'
@@ -319,7 +321,8 @@ def cut_layers(blocks, pv):
     found = sorted({int(m.group(1)) for p in SRC.glob('eq-well-*-*.png') if (m := re.match(r'eq-well-(\d+)-', p.name))})
     for n in found:
         if blocks and n not in blocks: continue
-        P = lambda part: SRC / f'eq-well-{n}-{part}.png'
+        # Kat's newer redo of a layer is saved beside the old one as eq-well-<n>-<part>-v2.png: the v2 wins (Nov 26)
+        P = lambda part: next((q for q in (SRC / f'eq-well-{n}-{part}-v2.png', SRC / f'eq-well-{n}-{part}.png') if q.exists()), SRC / f'eq-well-{n}-{part}.png')
         e = idx.get(str(n), {}); pre = f'eq-well-{n}'
         if P('far').exists():
             im = Image.open(P('far')).convert('RGB')
@@ -328,6 +331,13 @@ def cut_layers(blocks, pv):
             a = np.asarray(im).astype(float).mean(2).mean(0); L, R = 0, len(a)
             while L < 8 and a[L] < a[8:24].mean() / 3: L += 1
             while len(a) - R < 8 and a[R - 1] < a[-24:-8].mean() / 3: R -= 1
+            # a black matte with a fade (block 4, Nov 26: ~70 px of black then ~70 px of fade each side, a dark stripe where it
+            # tiles): when the very edge is black, trim through the fade to where the columns reach 60% of the middle's brightness
+            mid = a[len(a) // 4: 3 * len(a) // 4].mean()
+            if a[0] < 1:
+                while L < len(a) * .15 and a[L] < mid * .6: L += 1
+            if a[-1] < 1:
+                while len(a) - R < len(a) * .15 and a[R - 1] < mid * .6: R -= 1
             if (L, R) != (0, len(a)): im = im.crop((L, 0, R, im.height)); print(f'block {n} far: edge columns dropped {L} left, {len(a) - R} right')
             save(im, LAY / f'{pre}-far.webp', 86)
             e['far'] = {'w': im.width, 'h': im.height, 'v': sha([P('far')])}
@@ -342,6 +352,11 @@ def cut_layers(blocks, pv):
             e['floor'] = {'w': cr.width, 'h': cr.height, 'top': 0, 'v': sha([P('floor')])}
         if P('props').exists() or P('open').exists():
             sets = {k: cells_trimmed(P(k)) for k in ('props', 'open') if P(k).exists()}
+            # Kat's open sheet drawn at another size than her props sheet (block 3, Nov 26: the open door and chest came out ~0.82x
+            # the shut ones, so the door shrank as it opened): scale the open cells to match (door height prop-0 vs open-0)
+            if n in OPEN_FIX and 'open' in sets:
+                f = OPEN_FIX[n]; sets['open'] = [c.resize((round(c.width * f), round(c.height * f)), Image.LANCZOS) for c in sets['open']]
+                print(f'block {n} open: scaled x{f}')
             W = max(c.width for cs in sets.values() for c in cs); H = max(c.height for cs in sets.values() for c in cs)
             for k, cs in sets.items():
                 nm = 'prop' if k == 'props' else 'open'
