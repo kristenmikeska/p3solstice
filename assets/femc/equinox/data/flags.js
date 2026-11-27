@@ -238,7 +238,17 @@ window.FEMC_GAME_FLAGS = {
     'eqx-bt-seventy-two', 'eqx-bt-cup-taken', 'eqx-bt-cup-left', 'eqx-bt-bridge-held', 'eqx-bt-bridge-lamp', 'eqx-bt-tired-tape',
     'eqx-bt-umbrella-told', 'eqx-bt-umbrella-kept', 'eqx-bt-edogawa-page', 'eqx-bt-edogawa-plea', 'eqx-bt-edogawa-cake',
     'eqx-bt-stretcher-names', 'eqx-bt-hyein-canvas', 'eqx-bt-hyein-dont-go', 'eqx-bt-hyein-hate', 'eqx-bt-ladder-solar',
-    'eqx-bt-ladder-hc', 'eqx-bt-ladder-none', 'eqx-bt-roof-kiss', 'eqx-bt-chapel', 'eqx-bt-mothers-read'],
+    'eqx-bt-ladder-hc', 'eqx-bt-ladder-none', 'eqx-bt-roof-kiss', 'eqx-bt-chapel', 'eqx-bt-mothers-read',
+    // Between the beats 3 (data/story-between-3.js; nothing outside it reads them).
+    'eqx-bt-a5-apron-moved', 'eqx-bt-a5-apron-left', 'eqx-bt-a5-last-nail', 'eqx-bt-a5-two-keys', 'eqx-bt-a5-gate-shut',
+    'eqx-bt-a5-gate-open', 'eqx-bt-a5-gate-stood', 'eqx-bt-a5-gate-asked', 'eqx-bt-a5-gate-left', 'eqx-bt-a5-tree-book',
+    'eqx-bt-a5-tree-book-paid', 'eqx-bt-a5-second-cup', 'eqx-bt-a5-supper-quiet', 'eqx-bt-a5-supper-told',
+    'eqx-bt-a5-supper-sat', 'eqx-bt-a5-smile-chaewon', 'eqx-bt-a5-smile-sakura', 'eqx-bt-a5-smile-mark',
+    'eqx-bt-a5-smile-hyein', 'eqx-bt-a5-smile-hanni', 'eqx-bt-a5-smile-jihoon', 'eqx-bt-a5-book-back', 'eqx-bt-a5-book-kept',
+    'eqx-bt-a5-root-stamped', 'eqx-bt-a5-tea-poured', 'eqx-bt-a5-flowers-tied', 'eqx-bt-a5-strand-touched',
+    'eqx-bt-a5-dog-sat', 'eqx-bt-a5-guard-held', 'eqx-bt-a5-snow-collar', 'eqx-bt-a5-snow-back', 'eqx-bt-a5-hyein-tasted',
+    'eqx-bt-a5-hyein-left', 'eqx-bt-a5-phones-left', 'eqx-bt-a5-door-tea', 'eqx-bt-a5-door-walk', 'eqx-bt-a5-door-hold',
+    'eqx-bt-a5-lit-said', 'eqx-bt-a5-lit-quiet'],
   // The ending's name (Act V: data/endings.js; the flag the 3/5 finale or 12/24 set).
   endingName: f => f['eqx-end-bad'] ? 'it’s only me' : f['eqx-end-equinox'] ? 'sun and moon' : f['eqx-end-R'] ? 'the long way round'
     : f['eqx-end-S'] ? 'before the tide' : f['eqx-end-H'] ? 'a life nobody arranged' : 'here, again'
