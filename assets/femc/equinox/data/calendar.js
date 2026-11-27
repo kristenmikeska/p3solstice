@@ -93,7 +93,7 @@ window.FEMC_GAME_CALENDAR = {
   // Fixed weather: only the first days for now (the story batches add the days their scenes describe).
   weather: { '4/6': 'clear', '4/7': 'clear', '4/8': 'clear',
     // Act II (story-act2.js): the days its scenes describe.
-    '6/9': 'rain', '6/14': 'rain', '6/20': 'rain', '6/28': 'rain', '7/2': 'rain', '7/3': 'cloudy', '7/21': 'clear', '7/24': 'clear', '7/25': 'clear', /* story-between-4.js */ '6/19': 'rain', '6/26': 'clear', '7/7': 'cloudy', '7/18': 'clear', '7/26': 'clear', '7/27': 'clear',
+    '5/3': 'rain', '5/5': 'clear', '5/11': 'clear', '5/16': 'clear', '5/20': 'clear', '5/23': 'clear', /* May (continuity read) */ '6/9': 'rain', '6/14': 'rain', '6/20': 'rain', '6/28': 'rain', '7/2': 'rain', '7/3': 'cloudy', '7/21': 'clear', '7/24': 'clear', '7/25': 'clear', /* story-between-4.js */ '6/19': 'rain', '6/26': 'clear', '7/7': 'cloudy', '7/18': 'clear', '7/26': 'clear', '7/27': 'clear',
     // Act III (story-act3.js).
     '8/4': 'clear', '8/5': 'clear', '8/17': 'clear', '8/21': 'clear', '9/5': 'clear', '9/8': 'clear', '9/10': 'clear', /* story-between-5.js */ '7/28': 'clear', '7/31': 'cloudy', '8/6': 'clear', '8/9': 'clear', '8/10': 'clear', '8/11': 'clear', '8/12': 'clear', '8/14': 'clear',
     '8/16': 'clear', '8/25': 'clear', '8/26': 'clear', '8/28': 'clear', '9/1': 'clear', '9/11': 'clear', '9/20': 'clear', '9/22': 'clear',

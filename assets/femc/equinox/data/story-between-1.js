@@ -10,11 +10,21 @@
    Flags set (all listed in flags.js `cosmetic`; nothing reads them): eqx-bt-step-binned, eqx-bt-step-kept, eqx-bt-tin-took,
      eqx-bt-tin-shared, eqx-bt-size-hanni, eqx-bt-listened, eqx-bt-duet-haechan, eqx-bt-duet-girls, eqx-bt-hair-kept,
      eqx-bt-lamps-told, eqx-bt-bowl-taken, eqx-bt-moon-solji, eqx-bt-moon-miseon, eqx-bt-moon-kim, eqx-bt-moon-all, eqx-bt-roof-stayed.
-   Flags read: none (romance lines use { ifRomance: 'haechan' }).
-   Hour figures follow the acts: 60:33 (4/29) creeping to 61:04 (5/27); 66:31 (9/10) to 67:12 (9/22).
+   Flags read: the romance route or the act's kiss flags (`dating()`, as story-act3.js) for Jungwon (5/13) and Haechan (5/20, 9/19).
+   Hour figures follow the acts: 60:33 (4/29) creeping to 61:04 (5/27), a little over a second a night (60:46 5/11, 60:48 5/13, 60:53 5/18, 60:56 5/20); 66:31 (9/10) to 67:12 (9/22).
    Speakers: the parents by their couple-link member ids (as story-act3.js); the three Kirijo men, the bathhouse attendant and the
    new night manager speak in narration only.
    Art: stand-in backgrounds only; `// BG:` / `// CG:` comments mark what's wanted. */
+{
+  // Nov 27 (continuity pass): romance lines play on the romance route OR once she has kissed him this year (the same
+  // kiss flags story-act3.js reads), since the links' route choices come months after these dates.
+  const KISS = {
+    haechan: ['eqx-hc-roof-kiss', 'eqx-hc-stayed-night'],
+    jungwon: ['eqx-jw-council-kiss', 'eqx-jw-summer-kiss', 'eqx-jw-room-four', 'eqx-jw-both-names', 'eqx-jw-last-train', 'eqx-jw-chosen'],
+    jihoon: ['eqx-jihoon-roof', 'eqx-jihoon-booth-kiss', 'eqx-jihoon-canal-kiss', 'eqx-jihoon-dark-kiss', 'eqx-jihoon-room'],
+    akihiko: ['eqx-aki-lamp-kiss', 'eqx-aki-gate-kiss', 'eqx-aki-shallows-kiss', 'eqx-aki-room-kiss', 'eqx-aki-woke']
+  };
+  const dating = (id, then, els) => ({ ifRomance: id, then, else: [{ ifCount: { of: KISS[id], min: 1 }, then, else: els || [] }] });
 (window.FEMC_GAME_EVENTS ||= []).push(
 
   /* ── 5/11 Tue · evening · two on the step ── */
@@ -45,10 +55,10 @@
     { n: "The knock came at nine twenty-two." },
     { n: "Two. Polite. Not loud. The front door, at the end of the hall, the way you'd knock on the door of a house where you knew someone was sleeping." },
     { n: "It wasn't the red hour. That was the first thing Solar's body knew, before her head did; the kitchen clock was ticking, the fridge was humming, the hood light was yellow and ordinary, and outside the window the street lamp at the bottom of the hill was lit and a moth was going round it. Nine twenty-two on a Tuesday, two hours and thirty-eight minutes before anything was allowed to be wrong." },
-    { n: "Down the hall, on the futon he'd dragged out beside the front door in April and refused to take back upstairs, Ken sat up. Koromaru was already standing. He didn't bark. He hadn't barked at a door since the night of the knocks. He stood with his nose two inches from the wood and his whole body gone low and long and still, and a sound came out of him that wasn't a growl so much as the idea of one, very far down." },
+    { n: "Down the hall, on the bottom stair, where he'd been doing his fractions because the stairs were nearer the dog, Ken looked up. Koromaru was already standing. He didn't bark. He hadn't barked at a door since the night of the knocks. He stood with his nose two inches from the wood and his whole body gone low and long and still, and a sound came out of him that wasn't a growl so much as the idea of one, very far down." },
     { s: 'ken', f: 'surprised', t: "...Somebody's at the door." },
     { s: 'akihiko', f: 'serious', t: "Don't." },
-    { n: "Ken hadn't moved. He'd been about to. His hand was halfway to the latch, the way any boy's hand goes to a door when somebody knocks on it at nine o'clock, because nine o'clock is the time for delivery men and neighbours and people who've forgotten their key. He looked at it, his own hand, out there in the air, and took it back and put it in his lap." },
+    { n: "Ken hadn't moved. He'd been about to. He was up off the stair already, one sock on the step and one on the floor, and his hand was halfway to the latch, the way any boy's hand goes to a door when somebody knocks on it at nine o'clock, because nine o'clock is the time for delivery men and neighbours and people who've forgotten their key. He looked at it, his own hand, out there in the air, and took it back and put it in his lap." },
     { n: "Akihiko went down the hall in four strides and stood in front of the door, between it and the boy, with his back to it. Haechan had turned off the stove. Solar hadn't heard him do it. She'd heard the knock and then she'd been in the hall and the pan was quiet behind her and Haechan was at her shoulder, close, not touching, the way he stood when he didn't want her to know he was standing guard." },
     { n: "Junpei, still in the kitchen doorway with his workbook against his chest, said what everyone was thinking, at a reasonable volume, which for Junpei was a kind of heroism." },
     { s: 'junpei', f: 'neutral', t: "...It's nine-twenty. It's not even— that's not allowed. That's not in the rules. Somebody tell me it's the pizza guy." },
@@ -66,7 +76,7 @@
     { n: "Koromaru wouldn't cross the threshold. He stood just inside with his forelegs braced and looked at the rice cakes, and then up at Solar, and then at the rice cakes, and his ears went flat." },
     { s: 'ken', f: 'neutral', t: "...Is it a present?" },
     { s: 'haechan', f: 'neutral', t: "It's two." },
-    { n: "He said it flatly, to the step, and nobody asked what he meant, because they all knew. Two. A napkin with two on it, warm, in a pocket, in April. A table laid for two. Two knocks. There was a whole grammar of two in this town that none of them had agreed to learn." },
+    { n: "He said it flatly, to the step, and nobody asked what he meant, because they all knew. Two knocks, every night in the red. Two rice cakes on a napkin. And one more that only Solar had, that she'd never told anyone: a low table by a window at the house by the river, in April, laid for two. There was a whole grammar of two in this town that none of them had agreed to learn." },
     { s: 'akihiko', f: 'serious', t: "Nobody eats those." },
     { s: 'junpei', f: 'surprised', t: "Nobody was *going* to, senpai, Jesus." },
     { s: 'hanni', f: 'serious', t: "Somebody walked up our steps at nine o'clock and nobody heard them come or go. Ken was *right there*." },
@@ -77,15 +87,15 @@
         { n: "She picked it up by two corners, the way you'd lift something a cat had brought in, and carried it round the side of the dorm to the bins with the rice cakes rocking in the fold, and dropped it in and shut the lid, and stood with her hand flat on the lid for a second." },
         { n: "When she came back round Haechan was on the step with his arms folded, watching the street, and he didn't say anything, but he moved over so she could sit in the place where the napkin had been, and she did, and the stone there was warm." }
       ] },
-      { t: "Akihiko-senpai. Bag it, like the door handle.", flag: 'eqx-bt-step-kept', then: [
-        { n: "He nodded once, the way he nodded at a coach, and went in and came back with a freezer bag from the kitchen drawer and the roll of tape he'd kept in his jacket pocket since the twenty-ninth, and lifted the napkin into the bag with two pens like chopsticks, and sealed it, and wrote on the tape in his square capitals and pressed it down with his thumb." },
+      { t: "Akihiko-senpai. Bag it.", flag: 'eqx-bt-step-kept', then: [
+        { n: "He nodded once, the way he nodded at a coach, and went in and came back with a freezer bag from the kitchen drawer and the roll of white tape that lived in his jacket pocket now, and lifted the napkin into the bag with two pens like chopsticks, and sealed it, and wrote on the tape in his square capitals and pressed it down with his thumb." },
         { n: "*5/11. 21:22. Front step. Two. Don't eat. —A.S.*" },
         { s: 'akihiko', f: 'neutral', t: "I'll give it to Mitsuru. She'll want it on a list." },
         { s: 'solar', f: 'neutral', t: "She'll want a list of the lists." },
         { s: 'akihiko', f: 'happy', t: "She's already got one." }
       ] },
       { t: "(Leave it where it is and shut the door.)", then: [
-        { n: "She stood up and stepped back and Akihiko shut the door, and locked it, and put the chain on, though the chain had never once in the history of the dorm been put on before midnight." },
+        { n: "She stood up and stepped back and Akihiko shut the door, and locked it, and put the chain on, though the chain had never once in the history of the dorm been put on before eleven." },
         { n: "In the morning, when Akihiko went out at five to run, the napkin was still there, folded square on the top step, and there was nothing on it at all. Not a crumb. Just the flour, in its faint pale ring, and in the middle of the ring, where the rice cakes had sat, two small round marks, clean, as if something had lifted them away very carefully, one and then the other." }
       ] }
     ] },
@@ -96,7 +106,7 @@
     { s: 'solar', f: 'sad', t: "So did I, Ken. At your age I'd have opened it and said thank you." },
     { n: "She didn't say *she*. Neither of them had said who. Ken looked at his bowl for a long time, and then said, very quietly, that he'd put it in his notebook under *filed it wrong*, and that he'd ask Mitsuru-san tomorrow if the rules could be for all day now, and Haechan, at the stove with his back to them, scraping the pan, laughed once without anything funny in it." },
     { s: 'haechan', f: 'neutral', t: "All day. Yeah. Put me down for all day." },
-    { n: "Akihiko texted the hour at one. *60:45.* And then, a minute later, which he never did: *ken's asleep. dog isn't.*" }
+    { n: "Akihiko texted the hour at one. *60:46.* And then, a minute later, which he never did: *ken's asleep. dog isn't.*" }
   ] },
 
   /* ── 5/13 Thu · evening · the new boy ── */
@@ -163,17 +173,17 @@
     { s: 'jungwon', f: 'neutral', t: "To where. Somewhere nobody checks his door." },
     { n: "He said it in Korean. Not the formal Korean of the message to his mother, the one that had come back *Read*. The other one. The one from a hallway outside a council room in Seoul, late, after everyone else had gone home and it was just the two of them and a vending machine, and he could say what he actually thought because nobody was writing it down." },
     { s: 'jungwon', f: 'sad', t: "At home I'd have filed a report. I'd have gone to the board. There'd be a procedure. I'd know what the procedure was because I'd have written it." },
-    { s: 'jungwon', f: 'neutral', t: "Here I put a chain on a door at eleven o'clock and I go upstairs and I lie awake until I hear it come off. That's my procedure. That's all I've got." },
-    { s: 'solar', f: 'sad', t: "...You heard it come off. The night Tanabe-san—" },
-    { s: 'jungwon', f: 'neutral', t: "I heard it come off at one. Like always. I thought, that's him, getting comfortable. I went to sleep." },
+    { s: 'jungwon', f: 'neutral', t: "Here I put a chain on a door at eleven o'clock and I go upstairs and I lie awake until I hear it come off. Then I come down and put it back. That's my procedure. That's all I've got." },
+    { s: 'solar', f: 'sad', t: "...The night Tanabe-san—" },
+    { s: 'jungwon', f: 'neutral', t: "I was in the lobby. All night. Twenty feet from his door, counting heads every half hour, and I didn't count his, because his door was shut and his chain was on and I'd checked. Everything in the building was knocking. I didn't hear his chain come off. I didn't hear anything." },
     { n: "He took his hand off the chain. He looked at his own fingers, the way Ken had looked at his on Tuesday night, out in the air, as if they'd been doing something without asking." },
-    { s: 'jungwon', f: 'neutral', t: "I'm not going to sleep after one anymore. That's all. That's the new procedure." },
+    { s: 'jungwon', f: 'neutral', t: "So now I listen for every chain in the building. That's all. That's the new procedure." },
     { n: "She didn't tell him he couldn't do that every night. He knew. She didn't tell him it wasn't his fault, either, because he'd have heard it as the kind of thing you say, and he'd have been right. She stood next to him in the dim lobby with her shoulder an inch from his and looked at the chain in its track, and after a while his hand came down from the door and found the edge of her sleeve, and held it, between finger and thumb, the way you'd hold the corner of a page to keep your place." },
-    { ifRomance: 'jungwon', then: [
+    dating('jungwon', [
       { n: "Then not her sleeve. Her hand. His was cold from the brass, and he didn't let go of it the whole way back down the corridor to the kitchen, and only let go at the doily, at the glass, where the others could see, and the space where his fingers had been stayed cold for a long time." }
-    ] },
+    ]),
     { n: "Through the night office's half-open door, the small TV threw blue light on the new man's face. He was watching the game with the tin open on his knee, and as they passed, without looking away from the screen, smiling at something, he put one rice cake into his mouth whole, and chewed, slowly, and closed his eyes." },
-    { n: "Akihiko's text came at one. *60:47.* Jungwon's came at one-oh-four, to her alone, one word, in Korean. *Off.*" }
+    { n: "Akihiko's text came at one. *60:48.* Jungwon's came at one-oh-four, to her alone, one word, in Korean. *Off.*" }
   ] },
 
   /* ── 5/16 Sun · daytime · the bathhouse ── */
@@ -293,8 +303,8 @@
         { n: "Yukari had gone very white in the red. She didn't say anything. She took her hand off the desk and put it in her lap, and then took it out of her lap and put it back, flat on the wood, next to Solar's, so their little fingers touched." }
       ] }
     ] },
-    { n: "Nobody did any more studying. They sat out the hour with their hands on the desk, and when the lamp came back on with a tick and the fridge downstairs shuddered into life and the whole house turned over in its sleep at once, a creak of beds through the walls, Fuuka looked at her watch and wrote on the back of Yukari's maths, in her small neat hand, *60:52*, and drew a box round it." },
-    { n: "There was a soft knock at the study-room door. Three, light, quick. Solar's whole body went tight before her head caught up: three, not two. *The normal me.*" },
+    { n: "Nobody did any more studying. They sat out the hour with their hands on the desk, and when the lamp came back on with a tick and the fridge downstairs shuddered into life and the whole house turned over in its sleep at once, a creak of beds through the walls, Fuuka looked at her watch and wrote on the back of Yukari's maths, in her small neat hand, *60:53*, and drew a box round it." },
+    { n: "There was a soft knock at the study-room door. Not two. A quick bored drum of fingertips, four, five, six, the way you knock when you've been standing outside a door long enough to get tired of it. Solar's whole body went tight before her head caught up, and then let go. Nothing that wanted anything knocked like that." },
     { s: 'haechan', f: 'neutral', t: "...You three are supposed to be asleep. You've got maths in eight hours. I can hear you not being asleep from the stairs." },
     { s: 'yukari', f: 'neutral', t: "You're not asleep either." },
     { s: 'haechan', f: 'neutral', t: "I'm not taking maths. I'm taking a girl to bed. Not like that. Like a dad. Come on." },
@@ -314,8 +324,8 @@
     { n: "Twelve of them, in the end, in a room meant for ten, with the guesthouse lot coming over from the station in a pack and Yunjin at the back in somebody's cap because she said she didn't do karaoke and had then come anyway. The room had a sticky table and a disco ball that turned too slowly and two microphones wrapped in plastic, and a screen on the wall that played videos of couples walking on beaches while the lyrics went past, and it was the best room Solar had been in all year." },
     { n: "Junpei sang first, because there was no universe in which Junpei didn't sing first, a nineties anime theme with his eyes shut and both fists on the microphone and every note somewhere it had never been meant to go. Cherry sang second, unexpectedly, a power ballad, and was unexpectedly good, low and rough, and finished to a silence so stunned that she turned red to the ears and said *what* in a voice that dared anyone to say something." },
     { s: 'jihoon', f: 'surprised', t: "...Babe. What was that." },
-    { s: 'cherry', f: 'flustered', t: "Choir. Seventh grade. Shut up. I'm a bouncer." },
-    { s: 'jihoon', f: 'happy', t: "You're a *bouncer with range*." },
+    { s: 'cherry', f: 'flustered', t: "Choir. Seventh grade. Shut up." },
+    { s: 'jihoon', f: 'happy', t: "You had *range* in seventh grade and you never told me?" },
     { n: "Jungwon sang a Korean ballad, perfectly, standing up, as if someone were marking it. Jaehyun refused for an hour and then did one song in English in a flat deep monotone with no expression at all and brought the house down, because it was a love song, and he did the whole thing looking at a spot on the wall above Minji's head, and Minji filmed it on her phone, the first thing she'd filmed in weeks, laughing so hard the picture shook." },
     { s: 'minji', f: 'happy', t: "I'm keeping this. I'm keeping this forever. I'm putting this in my will." },
     { s: 'jaehyun', f: 'neutral', t: "Delete it." },
@@ -327,11 +337,11 @@
       { t: "(Take the other microphone. Sing with him.)", flag: 'eqx-bt-duet-haechan', then: [
         { n: "She took it. He'd picked something stupid, on purpose, an old duet nobody under forty knew, so it would be funny and not anything else, and for the first verse it was funny, the two of them hamming it up, him doing the man's part an octave too low, her doing the woman's with her hand on her heart, the whole room screaming." },
         { n: "Then the second verse, and he stopped hamming. She didn't notice him stop until she'd stopped too. His voice came down into its own place, the real one, the one she knew from a studio and a rooftop and the inside of a car, and she heard herself follow it there, and the room went quiet around them the way rooms do when they realize they're watching something they shouldn't, and the disco ball went round, and round, and on the screen a couple walked on a beach in slow motion, and he was looking at her over his microphone and not at the lyrics." },
-        { ifRomance: 'haechan', then: [
+        dating('haechan', [
           { n: "At the last line he reached across the space between them without looking away from her and hooked one finger through hers, on the hand that held the microphone, and held it, and that was the version of the song that was on Minji's phone when she showed them the next morning, and Solar watched it four times and then made her delete it and then asked her, later, alone, if it was really gone." }
-        ], else: [
+        ], [
           { n: "At the last line he looked away first, at the screen, at the beach, and said *nailed it* into the microphone in his own voice, and the room screamed again, and it was funny again, almost entirely." }
-        ] }
+        ])
       ] },
       { t: "(Pass the book to Hanni and Hyein. Sing with the girls.)", flag: 'eqx-bt-duet-girls', then: [
         { n: "She passed it down the sofa to Hanni with a look, and Hanni understood instantly, and the three of them did the song they'd done at a party in the snow with their arms round each other's necks, the one they always did, Hyein in the middle, Hanni too loud, Solar on the harmony nobody had asked for." },
@@ -363,7 +373,7 @@
     { s: 'jaehyun', f: 'neutral', t: "I always look." },
     { n: "They went out the fire door into the alley behind the mall in a line, twelve of them, in the warm May night with the smell of frying and drains, and nobody said why, and nobody looked back at the glass of the lobby on the other side of the building, and at the end of the alley Junpei started singing his anime theme again, at full volume, flat, off-key, all the way up the street to the station, until the rest of them joined in just so he'd stop, and he didn't stop, and they didn't either." },
     { n: "Minji, at the back of the line, had her phone up. She was filming the twelve of them singing in the street. She didn't turn it toward the mall once." },
-    { n: "Akihiko, who hadn't come because somebody had to keep the dorm, texted at one. *60:54. You're all home? Count yourselves.* And then, because Hanni had told him: *you deleted it. good.*" }
+    { n: "Akihiko, who hadn't come because somebody had to keep the dorm, texted at one. *60:56. You're all home? Count yourselves.* And then, because Hanni had told him: *you deleted it. good.*" }
   ] },
 
   /* ── 5/23 Sun · daytime · the depth of the well ── */
@@ -374,7 +384,7 @@
     { n: "Mitsuru drove over from the university on Sunday with a coil of surveyor's line in the boot of the car and a twenty-litre bucket of sand, and a permission slip from the principal for the use of the school courtyard on a weekend for *an inspection of historical masonry*, which she'd written herself and which he'd signed without reading because it was on Kirijo paper." },
     { n: "It was hot. The first properly hot day of the year, the courtyard paving white in the sun and the cicadas not yet started, so the heat had a silence in it, and the well sat in the middle of the empty school like something somebody had put down and forgotten. Moss on the ring. The old plank lid with its gap, the gap Rio's tennis ball had gone through in April and come back out of dry. In daylight it looked like what Mitsuru's slip said it was: historical masonry. A low ring of old stone that nobody could remember being there." },
     { n: "Nobody could. That was what Mitsuru had found out. She'd asked the school's oldest caretaker, and the groundsman before him, and the 1971 plans in the city archive, and a man at the Group who'd poured the foundations of the building behind it. *There's never been a well in that courtyard,* every one of them had said, standing over it, looking at it, *there's never been a well there in my lifetime*, and had seemed to see nothing strange about saying it with their shoes on its moss." },
-    { s: 'mitsuru', f: 'neutral', t: "Fuuka says the full moon is Friday and something opened further down this month. I'd like to know how far down it is before I send anyone into it." },
+    { s: 'mitsuru', f: 'neutral', t: "Fuuka says the full moon is Friday and the breathing at the bottom is closer than it was in April. I'd like to know how far down it is before I send anyone into it." },
     { s: 'akihiko', f: 'neutral', t: "We've been down it." },
     { s: 'mitsuru', f: 'serious', t: "You've been down it at night, in the red, holding a rope that isn't attached to anything, with Fuuka in your ear. I'd like one number that comes from a tape measure." },
     { n: "Akihiko didn't argue. He took the coil from her and started paying it out through his hands, a weighted plumb line on the end of it, a lead bob the size of a plum, and lowered it through the gap in the lid while Mitsuru held a clipboard and Aigis stood at the rim with her head slightly tilted, listening to something none of the rest of them could hear. Haechan sat on the edge of the courtyard planter in the shade with his elbows on his knees, watching the line go down." },
@@ -388,33 +398,31 @@
     { s: 'mitsuru', f: 'neutral', t: "Bring it up." },
     { n: "He brought it up. It took a long time; Haechan came over without being asked and took the coil end from him and wound as Akihiko pulled, the two of them in the sun in silence with the line coming up wet over the stone. It was wet. That was the first thing. It had gone down dry and it came up wet, dripping, and cold, colder than anything in the hot courtyard had a right to be, and the cold came up the line into their hands." },
     { n: "And the last thirty metres were white." },
-    { n: "Frost. Real frost, the soft crystal fur of it, furring the line from the bob up, and when the lead plum came up through the gap in the lid into the hot May sun it was white all over, and smoking, and it smelled, Solar would have sworn on any of her names, of snow. Of a particular snow. Of a night walk home across a quad in the cold with the windows lit up on the hill." },
+    { n: "Frost. Real frost, the soft crystal fur of it, furring the line from the bob up, and when the lead plum came up through the gap in the lid into the hot May sun it was white all over, and smoking, and it smelled of nothing at all, which was worse; frost in May ought to smell of something. Solar's hands knew the cold of it before she did. A cold she'd walked home through, once, late, somewhere, with her breath going up in front of her, though she couldn't have said yet where." },
     // CG: eqx-plumb-frost — a lead plumb bob on a surveyor's line coming up through the gap in an old well's wooden lid into bright summer sun, the last stretch of line and the bob furred white with frost and smoking, two pairs of hands winding the line.
     { n: "Haechan let go of the line. He did it quite slowly, finger by finger, and wiped his hand on his jeans, and stepped back from the rim." },
-    { s: 'haechan', f: 'serious', t: "...That's Syracuse." },
-    { n: "He said it to her, low, in English, so only she would hear. Not the name of a place; the name of a cold. She'd known it before he said it. She'd known it in her hands." },
+    { s: 'haechan', f: 'serious', t: "...That's not well cold." },
+    { n: "He said it to her, low, in English, so only she would hear. Not a guess; a thing his hands had told him. She'd known it before he said it. She'd known it in hers." },
     { s: 'solar', f: 'neutral', t: "I know." },
     { s: 'haechan', f: 'serious', t: "I know you know. I'm saying it so it's not just you." },
     { n: "Mitsuru had come round the rim. She looked at the frosted bob in the sun for a long time with her clipboard against her chest, and then, without a word, took off her driving glove and touched it with one bare fingertip, the way you'd test an iron, and took her finger away, and looked at it, and put the glove back on." },
     { s: 'mitsuru', f: 'neutral', t: "Fuuka." },
-    { s: 'fuuka', f: 'sad', t: "...It's the same door. The one that opened this month. The cold's coming from there. The line got close to it. Not into it. Close." },
-    { s: 'mitsuru', f: 'neutral', t: "And on Friday it'll be open." },
+    { s: 'fuuka', f: 'sad', t: "...Something's further down than it was. Something new. I can't hear what it is yet. The line got close to it. Not into it. Close." },
+    { s: 'mitsuru', f: 'neutral', t: "And on Friday?" },
     { s: 'fuuka', f: 'neutral', t: "On Friday everything's open. That's what full moons are, now." },
     { n: "Mitsuru wrote it down. Solar watched her write the number. *> 200 m.* Underneath, after a pause, *frost (last 30 m).* And then she stopped, and her pen hovered, and she didn't write the other thing, the thing Solar could see in her face she'd thought and decided was not a number." },
-    { s: 'mitsuru', f: 'neutral', t: "Four on Friday. Solar. Haechan, because I can't stop him and I'm not going to waste the breath. Someone who's seen it, the cold, the place this cold is from. And a fourth." },
+    { s: 'mitsuru', f: 'neutral', t: "Four on Friday. Solar. Haechan, because I can't stop him and I'm not going to waste the breath. And two more, and I'd like one of them to be someone who knows whatever's down there, and I won't know who that is until Fuuka can tell me what it is." },
     { s: 'akihiko', f: 'neutral', t: "Me. I want to meet whatever's making my tape longer." },
-    { s: 'mitsuru', f: 'neutral', t: "...Fine. That leaves the third." },
-    { n: "She looked at Solar, and Solar knew who she meant, and knew Mitsuru knew it was hers to ask and not Mitsuru's." },
+    { s: 'mitsuru', f: 'neutral', t: "...Fine. That leaves one." },
+    { n: "She looked at Solar as if Solar might already know who, and Solar didn't, and found that she was glad not to." },
     { choose: [
-      { t: "Minji. She'll want to see it. Let me ask her.", then: [
-        { s: 'mitsuru', f: 'neutral', t: "Ask her. Don't tell her. If she says no, I'd like it to have been a no." },
-        { n: "Solar didn't ask her, in the end. She texted Minji that afternoon from the courtyard bench a photo of the frosted bob in the sun, nothing else, no words, and sat watching the frost go to water in the heat, and at six o'clock Minji texted back one word, *where*, and then, a minute later, *don't answer. i know where*. On Friday morning she came over for breakfast, and when Fuuka said *snow* she was already looking at Solar across the table, and she went very quiet, and then she went back to the guesthouse, to the drawer." }
-      ] },
-      { t: "You already know who. I'm not going to be the one who asks her.", then: [
-        { n: "Mitsuru looked at her for a second longer than she usually looked at anyone. Then she nodded, once, and wrote something in the margin of the clipboard that Solar couldn't read, and capped her pen." },
-        { s: 'mitsuru', f: 'neutral', t: "Then nobody asks her. Fuuka will say what she hears at breakfast on Friday, and whoever hears it can decide what they do with it." },
-        { s: 'fuuka', f: 'neutral', t: "I'll say *snow*. I'll just say it. That's all I'll do." },
+      { t: "Whoever it is, let them choose. Don't send them.", then: [
+        { s: 'mitsuru', f: 'neutral', t: "I wasn't going to send anyone. Fuuka will say what she hears at breakfast on Friday, and whoever hears it can decide what they do with it." },
+        { s: 'fuuka', f: 'neutral', t: "I'll just say it. Whatever it is. That's all I'll do." },
         { s: 'mitsuru', f: 'neutral', t: "That's all anyone should do." }
+      ] },
+      { t: "(Look at the frost going to water.)", then: [
+        { n: "She looked at the bob in the sand instead. The frost was going to water in the heat, bead by bead, and she watched it go and didn't answer, and Mitsuru, who knew a no-answer when she was handed one, wrote something small in the margin of the clipboard that Solar couldn't read, and capped her pen." }
       ] }
     ] },
     { n: "Akihiko coiled the line in the sun. He did it neatly, elbow to hand, the way he'd been taught to coil a rope in a gym a long time ago, and the wet end soaked his sleeve to the shoulder, and he didn't seem to notice. The frost was gone off the bob. It sat in the bucket of sand, dull and grey and dripping." },
@@ -684,13 +692,13 @@
     { s: 'solar', f: 'neutral', t: "You're always standing next to me." },
     { s: 'haechan', f: 'serious', t: "I know. I'm saying it louder. Something's coming on Thursday. Fuuka keeps looking at the sea. Akihiko's counting lamps. You've got a bow hair in your pocket, or you had one, or you didn't and you thought about it." },
     { s: 'haechan', f: 'neutral', t: "I'm not asking you anything. I don't do that. I'm just telling you where I'll be." },
-    { ifRomance: 'haechan', then: [
+    dating('haechan', [
       { n: "He rolled onto his side then, on the concrete, toward her, and propped his head on his hand, and looked at her for long enough that she felt it in the back of her neck, and then he leaned down and kissed her, slow, as if they had all night, as if there weren't a clock downstairs ticking toward midnight, and his hand was in her hair and the sheet on the line went over them both, white, and back." },
       { n: "When he pulled back his forehead stayed against hers." },
       { s: 'haechan', f: 'neutral', t: "...That's also where I'll be. For the record." }
-    ], else: [
+    ], [
       { n: "He rolled his head on the concrete and looked at her, finally, for long enough that she felt it in the back of her neck, and whatever he'd been going to say, he didn't; he only reached over and tucked a bit of her hair back that the wind had put across her face, carefully, with one finger, as if it were the most important job anyone had ever given him, and lay back down." }
-    ] },
+    ]),
     { n: "The clock went down toward twelve. Neither of them moved to go in." },
     { choose: [
       { t: "(Stay up here with him through the red.)", flag: 'eqx-bt-roof-stayed', then: [
@@ -712,3 +720,4 @@
   ] }
 
 );
+}
