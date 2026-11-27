@@ -2580,7 +2580,7 @@ window.FemcGame = (() => {
     const field = v => (!v ? null : typeof v === 'string' ? v : r >= (v.rank || 1) ? v.t : null);
     const learned = Object.entries(c.learned || {}).map(([k, v]) => ({ rank: +k, t: typeof v === 'string' ? v : (rom && v.romance) || v.t })).sort((a, b) => a.rank - b.rank);
     const g = life().gifts[l.id] || {};
-    return { link: l, rank: r, max: maxOf(l), romance: rom, birthday: field(c.birthday), food: field(c.food), hobbies: field(c.hobbies), where: homeOf(l).hint || linkPlace(l),
+    return { link: l, rank: r, max: maxOf(l), romance: rom, birthday: field(c.birthday), food: field(c.food), hobbies: field(c.hobbies), days: field(c.days), where: homeOf(l).hint || linkPlace(l),
       gone: goneLink(l), hint: rankHint(l), known: learned.filter(x => r >= x.rank), locked: learned.filter(x => r < x.rank).length,
       gifts: Object.fromEntries(GIFT_TIERS.map(k => [k, (g[k] || []).map(id => giftItem(id)?.name || id)])) };
   }

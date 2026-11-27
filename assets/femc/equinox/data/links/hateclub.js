@@ -578,7 +578,7 @@
       { s: 'asahi', f: 'neutral', t: "...I'm going that way. For a minute. You can come. Two's legal." },
       { n: "She went. He walked fast, for Asahi, which was still slow, down the hill and left at the fork, and the river street opened out ahead of them under its dripping trees, dark, every gate shut, the water loud beside it, and at the end of it, lit, the boarding house." },
       { n: "He didn't go to the gate. He stopped across the street from it, under a tree, and looked up. At the upstairs window. The big room, where the girls slept. The light was on behind the paper screen." },
-      { s: 'asahi', f: 'neutral', t: "She danced yesterday. At your school. The festival. I went. I stood at the back of the gym, by the door, behind everybody's dad. She didn't see me. She was in the second row, on the left. She was really good. She was the best one. Don't tell Sakura I said that." },
+      { s: 'asahi', f: 'neutral', t: "She danced yesterday. At school. The festival. I went. I stood at the back of the gym, by the door, behind everybody's dad. She didn't see me. She was in the second row, on the left. She was really good. She was the best one. Don't tell Sakura I said that." },
       { s: 'asahi', f: 'neutral', t: "She lives here. In this house. With the grandma who knows our names." },
       { n: "The gate opened." },
       { n: "Mrs. Oka came out with a basket on her arm. A shawl over her shoulders against the cold, her white gloves, her small kind face lit from behind by the hall lamp. In the basket, rice cakes, wrapped in crane paper, dozens of them, heaped. She saw them across the street and smiled as if she'd been waiting all evening for exactly them." },

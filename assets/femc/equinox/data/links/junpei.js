@@ -176,7 +176,7 @@
         ] }
       ] },
       { n: "On his knee was not the blue notebook. It was the other one, the one that lived in the kitchen drawer under the takeout menus, its cover gone soft and furry at the corners, and on the front in marker, with a lot of underlining, *WHO GETS CAUGHT FIRST: SEASON TWO.*" },
-      { s: 'junpei', f: 'happy', t: "So. Business. The book's back open. I'm taking bets. I'm extending a line of credit, because nobody here has any yen, because nobody here has a job, because half of you are technically fictional." },
+      { s: 'junpei', f: 'happy', t: "So. Business. The book's back open. I'm taking bets. I'm extending a line of credit, because nobody here has any yen, because nobody here gets paid till the Group says so, because half of you showed up with nothing but the clothes you woke up in." },
       { s: 'junpei', f: 'neutral', t: "Current odds. Hanni, caught sleeping in the hallway by somebody who isn't us. Two to one. Haechan and you, caught on the roof by Mitsuru-senpai. Evens. Jihoon and Jungwon both caught standing outside the guesthouse at the same time pretending they're just getting air. That one's eight to one, but only because it's already happened twice and I'm being nice." },
       { choose: [
         { t: "Put me down for Hanni. She'll get caught by Aigis.", notes: 2, then: [

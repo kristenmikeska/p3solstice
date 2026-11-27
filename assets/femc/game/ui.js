@@ -2022,7 +2022,7 @@
       title.textContent = l.short; title.dataset.card = '1'; back.hidden = false; reply.replaceChildren(); compose.hidden = true; bar.innerHTML = ''; bar.hidden = true;
       const pic = G.portrait(id, 'happy') || G.portrait(id, 'neutral');
       const gift = (k, label) => `<li><b>${label}</b><span>${c.gifts[k].length ? c.gifts[k].map(esc).join(', ') : '?'}</span></li>`;
-      const facts = [c.birthday ? ['Birthday', c.birthday] : null, ['Find them', c.gone ? 'Not around anymore.' : c.where], c.food ? ['Food', c.food] : null, c.hobbies ? ['Likes doing', c.hobbies] : null].filter(Boolean);
+      const facts = [c.birthday ? ['Birthday', c.birthday] : null, c.days ? ['Their days', c.days] : null, ['Find them', c.gone ? 'Not around anymore.' : c.where], c.food ? ['Food', c.food] : null, c.hobbies ? ['Likes doing', c.hobbies] : null].filter(Boolean);
       body.innerHTML = `<article class="g-ph-card"><header>${pic ? `<img src="${pic}" alt="">` : `<i>${esc(l.short[0])}</i>`}<div><p class="an">${esc(l.numeral ? `${l.numeral} · ` : '')}${esc(l.arcana)}</p><h3>${esc(l.name)}</h3>
           <p class="rk">${G.isMaxed(l) ? 'MAX' : `Rank ${c.rank} of ${c.max}`}${c.romance ? ' · <span class="g-ph-heart">♥</span> Romance' : ''}</p>${c.hint && c.hint.label && c.hint.key !== 'max' ? `<p class="g-ph-hint k-${c.hint.key}">${esc(c.hint.label)}</p>` : ''}</div></header>
         ${c.hint && c.hint.note ? `<p class="g-ph-note">${esc(c.hint.note)}</p>` : ''}
