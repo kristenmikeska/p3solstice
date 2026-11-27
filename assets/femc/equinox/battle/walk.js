@@ -923,7 +923,7 @@
       <div class="wk-top bt-tools">${a.tools}</div>
       <div class="wk-hint" aria-live="polite"></div>
       <div class="wk-flash"></div>
-      <div class="wk-title" hidden><img alt="" src="${layer(S.bn, 'title')}"><p><b>${a.esc(f.label)}</b><span>${a.esc(f.block)}</span></p></div>
+      <div class="wk-title" hidden>${(LAY()[S.bn] || {}).title ? `<img alt="" src="${layer(S.bn, 'title')}">` : ''}<p><b>${a.esc(f.label)}</b><span>${a.esc(f.block)}</span></p></div>
       </div>
       <div class="wk-low">
       <div class="wk-pad" aria-label="Controls">
