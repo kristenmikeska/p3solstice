@@ -59,6 +59,13 @@
       { n: "Solar knew the dress. She'd last seen it on the other side of an ocean, across a room full of people counting down, with Hyein inside it, laughing at something, her hair up, and then she'd seen it a minute after midnight from much closer, because Hyein's hand had been on her wrist, and then Hyein's other hand, and then both of them, and Hyein's voice, saying one word, over and over, very loud, the way she said everything." },
       { n: "*No.*" },
       { s: 'hyein', f: 'neutral', t: "This is what I came in. You know. On the steps. With the snow." },
+      // Nov 27 2026 (Kat): the imported ending keeps surfacing (import-echoes.js)
+      { ifFlag: 'eqx-from-runners-cover', then: [
+        { s: 'hyein', f: 'serious', t: "I had your hand. In it. Hanni had the other one. We had you first, before anybody. I want that in the dress too, somehow." }
+      ] },
+      { ifFlag: 'eqx-from-runners-minji', then: [
+        { s: 'hyein', f: 'neutral', t: "Minji filmed all of it. I asked her not to show me. She hasn't. She's good like that, in a scary way." }
+      ] },
       { s: 'hyein', f: 'neutral', t: "I haven't washed it. Hanni thinks that's gross. It's not gross, it's dry-clean only, and they don't have my dry cleaner here, and also I don't want to." },
       { s: 'hyein', f: 'sad', t: "It still smells like the party. Cold, and champagne, and that perfume you had on, the one I keep telling you is too old for you. Smell it. No. Don't. Okay, you can." },
       { choose: [

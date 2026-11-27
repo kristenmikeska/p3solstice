@@ -248,6 +248,16 @@
       { s: 'jungwon', f: 'neutral', t: "I've written the flat by Hanlim four times. My mother's plants on the balcony. I've written the house in Incheon four times. The gate, the camellias. Every time I write one I rub it out, because the other one's true too." },
       { s: 'jungwon', f: 'serious', t: "And here's the thing I haven't said to anyone. Here, nobody asks me which. Nobody at breakfast wants the strangers one or the Hanlim one. Nobody needs me to be the right one for the room. I can just be one boy at a table, eating an egg." },
       { s: 'jungwon', f: 'sad', t: "...I caught myself liking it. On Tuesday. I was walking back from the station and I thought, I could just be this. And I stopped in the street like someone had called my name." },
+      // Nov 27 2026 (Kat): the imported ending keeps surfacing (import-echoes.js)
+      { ifFlag: 'eqx-from-strangers-jungwon', then: [
+        { s: 'jungwon', f: 'neutral', t: "In Incheon I wrote you one character. Near. I keep thinking it would fit on this line better than either address." }
+      ] },
+      { ifFlag: 'eqx-from-hoax-jungwon', then: [
+        { s: 'jungwon', f: 'neutral', t: "The last time I said your name, it was through the wall between two worlds. An address is easier. Not by much." }
+      ] },
+      { ifFlag: 'eqx-from-strangers-haechan', then: [
+        { n: "His right hand, on the pen, stopped every few strokes and opened and closed, slowly, the way a hand does when it aches. He didn't mention it. She didn't either." }
+      ] },
       { choose: [
         { t: "Write both. Make them fit on one line.", notes: 3, flag: 'eqx-jw-form-both', then: [
           { s: 'jungwon', f: 'surprised', t: "...Both." },

@@ -15,7 +15,9 @@
    The eqx-from-* flags (read by the opening's { ifFlag } lines, data/prologue.js): eqx-from-none on a fresh start, or for the
    most recently finished Solstice epilogue in the import: eqx-from-<world> and eqx-from-<world>-<route> (runners: haechan /
    minji / cover; strangers: haechan / jungwon / family; hoax: jungwon / jihoon / council; stay: akihiko / shinjiro / sees;
-   true: coda). Nothing past the opening reads them. */
+   true: coda). Most are read in the opening; since Nov 27 2026 (Kat: the imported ending should keep surfacing all year)
+   data/import-echoes.js reads them all year (texts and memories), and haechan-presence.js, a few link ranks (aigis, yukari,
+   shinjiro, minji, hyein, jungwon, jihoon, parents-strangers) and story-act3 have their own lines. A fresh start reads none. */
 window.FEMC_GAME_CONFIG = {
   id: 'equinox',
   key: 'kg-femc-equinox',

@@ -146,6 +146,13 @@
       { s: 'solar', f: 'neutral', t: "Counting what?" },
       { s: 'jihoon', f: 'neutral', t: "Days since the last one. You know what. Don't make me say it in an arcade. It's a family establishment." },
       { n: "She knew what. At home, the other home, the one with Hanlim and the forum and the hearing, he'd gone back to old habits after the note and the recording, the way water goes back down the hill it came up. Everyone knew. Nobody said. She'd said, once, and he'd laughed at her in a way she still thought about." },
+      // Nov 27 2026 (Kat): the imported ending keeps surfacing (import-echoes.js)
+      { ifFlag: 'eqx-from-hoax-jihoon', then: [
+        { n: "And she knew the part nobody at the guesthouse knew. That over there, in the winter, there'd been a secret with both their names on it, and at the very end he'd had one side of her while Jungwon had the other, and neither of them had let go first." }
+      ] },
+      { ifFlag: 'eqx-from-hoax-council', then: [
+        { s: 'jihoon', f: 'neutral', t: "Also nobody here makes me stand in a gym at midnight. With the lights on. I'm counting that as a plus. Don't take it away from me." }
+      ] },
       { s: 'jihoon', f: 'neutral', t: "Not on purpose. I'm not being brave or whatever. There's just nothing here. No guy. Nobody who knows a guy. Nobody who's heard of anybody who knows a guy. I looked. Don't make that face. I looked the way you look for a vending machine in a new building." },
       { s: 'jihoon', f: 'neutral', t: "And nobody's watching. That's the other thing. No forum. No anonymous account with my name spelled wrong. Nobody at the guesthouse knows about the note. Cherry knows and she won't. Your boyfriend knows and he's too polite to." },
       { s: 'jihoon', f: 'happy', t: "It's great. It's like being dead, but there's ramen." },
