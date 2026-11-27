@@ -1039,7 +1039,11 @@
     2: { 'wl-knock': { at: 'front', cells: [0, 1], h: 0.2 }, 'wl-sign': { at: 'door', cells: [2] },
       'wl-ceiling': { at: 'ceil', cells: [3, 4], flip: 1, h: 1.0 }, 'wl-milk': { at: 'ceil', cells: [5], h: 0.42 } },
     3: { 'wl-light': { at: 'side', cells: [0, 1], face: 1, h: 0.95 }, 'wl-seats': { at: 'behind', cells: [2, 3], h: 0.9 },
-      'wl-encore': { at: 'far', cells: [4], h: 0.5 }, 'wl-snow': { at: 'side', cells: [5], h: 1.0 } }
+      'wl-encore': { at: 'far', cells: [4], h: 0.5 }, 'wl-snow': { at: 'side', cells: [5], h: 1.0 } },
+    // the Second Hill (Kat's eq-well-4-events, Nov 27): the bucket knocks (cells 0 / 1 every 1.5 s), the wall of water loses its
+    // shape once the room is played (wall: one piece standing behind the door, its cell by n.used)
+    4: { 'wl-bucket': { at: 'side', cells: [0, 1], loop: 1.5, h: 0.34 }, 'wl-boat': { at: 'side', cells: [2], h: 0.62 },
+      'wl-salt': { at: 'front', cells: [3], h: 0.2 }, 'wl-tide': { at: 'wall', cells: [4, 5], h: 1.45 } }
   };
   function evOf(n) {
     const A = EV_ART[S.bn], L = LAY()[S.bn];
@@ -1071,6 +1075,7 @@
   function evBack(n, x, a) {
     const e = evOf(n); if (!e) return;
     if (e.at === 'far') evDraw(e.cells[0], x, GY - SH * 0.08, SH * e.h, a * 0.6);
+    else if (e.at === 'wall') evDraw(evCell(e, n), x, GY, SH * e.h, a * 0.9);
     else if (e.at === 'behind') {
       const L = LAY()[S.bn], dw = L.prop.w * SH * 1.15 / L.prop.h * 0.85, h = SH * e.h;
       const w0 = L.ev.wh[e.cells[0]][0] * h / L.ev.wh[e.cells[0]][1], w1 = L.ev.wh[e.cells[1]][0] * h / L.ev.wh[e.cells[1]][1];
@@ -1102,6 +1107,7 @@
       h = Math.min(h, wh[1] * w / wh[0]);
       const px = right ? x + dw / 2 + SH * 0.1 + w / 2 : x - dw / 2 - SH * 0.1 - w / 2;
       if (e.face) i = S.P.x < px ? e.cells[0] : e.cells[1];
+      else if (e.loop && !RM()) i = e.cells[Math.floor(S.t / e.loop) % e.cells.length];
       evDraw(i, px, GY, h, a);
     }
   }

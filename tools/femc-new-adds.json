@@ -58044,6 +58044,198 @@
    "status": "integrated",
    "destination": "assets/femc/portraits/hyein-equinox/{neutral,happy,sad,serious,surprised,flustered}.webp",
    "placement": "Hyein's Equinox faces remade, v2 (tools/femc-equinox-faces.py, same canvas)"
+  },
+  {
+   "batch": 193,
+   "source": "Equinox/eq-act-solar.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "3c39c14115d13e5416daa4264fde44f1d217c93ecc102b4c45ec88f0a4d2f92b",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/solar-act-0..5.webp",
+   "placement": "Equinox art 38 (solar: act) — Kat's edit, cell 6"
+  },
+  {
+   "batch": 193,
+   "source": "Equinox/eq-run-yukari.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "104f96712a66c4e520f98ea8cf5103fd1a1067ba988eb40ee6f12ec68888422c",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/yukari-run-0..5.webp",
+   "placement": "Equinox art 38 (yukari: run)"
+  },
+  {
+   "batch": 193,
+   "source": "Equinox/eq-ladder-yukari.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "9c64763b3db1041d0197f2626e3ff7d851f6e1839705a39e4e7049efbe9ee746",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/yukari-climb-0..5.webp",
+   "placement": "Equinox art 38 (yukari: ladder)"
+  },
+  {
+   "batch": 193,
+   "source": "Equinox/eq-stairs-yukari.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "e45b6a5c5442f28f0f4aa5a2a94c72833bd38b3f0d70c26f06a33adb273bd1ab",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/yukari-stairs-0..5.webp",
+   "placement": "Equinox art 38 (yukari: stairs)"
+  },
+  {
+   "batch": 193,
+   "source": "Equinox/eq-drop-yukari.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "baca6547ee75562ff67114f3739fd69ac3f435d56ae83c64290ed77593110426",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/yukari-drop-0..5.webp",
+   "placement": "Equinox art 38 (yukari: drop)"
+  },
+  {
+   "batch": 193,
+   "source": "Equinox/eq-sneak-yukari.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "9e4b0d0686c6a9023226e412a4039b7c97bea98a855ad0fe48e0ee61b7a73a2b",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/yukari-sneak-0..5.webp",
+   "placement": "Equinox art 38 (yukari: sneak)"
+  },
+  {
+   "batch": 193,
+   "source": "Equinox/eq-hurt-yukari.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "edfb2b1c38a9a69f76a0bf8536be2d2d8bce3bfa06c3f6c110d9c2b34dbaf50d",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/yukari-hurt-0..5.webp",
+   "placement": "Equinox art 38 (yukari: hurt)"
+  },
+  {
+   "batch": 193,
+   "source": "Equinox/eq-scared-yukari.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "de8d958515a7ddd8cf4f7fb970f52d5f7b745d3299a4a659a28f0c4e5c32dd0f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/yukari-scared-0..5.webp",
+   "placement": "Equinox art 38 (yukari: scared)"
+  },
+  {
+   "batch": 193,
+   "source": "Equinox/eq-act-yukari.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "f1f497ba5bc043eeeb82192c1395a4195126c7155894e72a0c274ad76b85a6ed",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/yukari-act-0..5.webp",
+   "placement": "Equinox art 38 (yukari: act)"
+  },
+  {
+   "batch": 193,
+   "source": "Equinox/eq-jump-junpei.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "8eb076f514fbc0d9da258d3a39006a8ecd820515d10e46e9d490884424f4246c",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/junpei-jump-0..5.webp",
+   "placement": "Equinox art 38 (junpei: jump)"
+  },
+  {
+   "batch": 193,
+   "source": "Equinox/eq-run-junpei.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "f0f23437c34f69f3f8aeb7d9677687a423cf0ab0fd1abea79ecd90bb9b5e3948",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/junpei-run-0..5.webp",
+   "placement": "Equinox art 38 (junpei: run)"
+  },
+  {
+   "batch": 193,
+   "source": "Equinox/eq-well-4-near.png",
+   "size": [
+    1913,
+    822
+   ],
+   "sha256": "ddd227c05d20db5910295334869d940050dc6b161808c0d1425e0afd62e22cd9",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-4-near.webp",
+   "placement": "Equinox art 38 (block 4: near)"
+  },
+  {
+   "batch": 193,
+   "source": "Equinox/eq-well-4-title.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "69a9494813f6b2bb74fe548a026069e4036dd5e5047d041c08e415ccd2f25c34",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-4-title.webp",
+   "placement": "Equinox art 38 (block 4: title)"
+  },
+  {
+   "batch": 193,
+   "source": "Equinox/eq-well-4-events.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "17b834b7156f03af20f475ec5edec6b008eea5418a9c6d15542709e8021c8ac7",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-4-ev-0..5.webp",
+   "placement": "Equinox art 38 (block 4: events)"
+  },
+  {
+   "batch": 193,
+   "source": "Equinox/eq-well-5-far.png",
+   "size": [
+    1914,
+    822
+   ],
+   "sha256": "767ec8f8b007d3dba076c79180669c5e6bfec445220907ceeb6128e4d53e9d2a",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-5-far.webp",
+   "placement": "Equinox art 38 (block 5: far)"
+  },
+  {
+   "batch": 193,
+   "source": "Equinox/eq-well-5-floor.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "9d1019c980b6e3902a4a29b76b52a50179d5bd7425a1b7a1d5f0cb5220ff536c",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-5-floor.webp",
+   "placement": "Equinox art 38 (block 5: floor)"
   }
  ],
  "batch1Validation": {
