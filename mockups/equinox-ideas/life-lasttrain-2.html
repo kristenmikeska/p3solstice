@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Last Train, Take Two</title>
+<!-- DESIGN MOCKUP ONLY (Nov 28 2026). Card 36 (life sim): Kat's revision of card 24, The last train. Three parts:
+     (1) the ride as an ANIMATED scene, three camera styles: A side-on cutaway (the carriage crossing the night town),
+     B inside looking out (the car, the window, the two of them), C the reflection (only the dark glass and the two of them in it).
+     The carriage sways, window lights stream past and sweep across their faces, station signs slide by, heads nod off, someone
+     leans, a tunnel, a curve, rain or snow on the glass. (2) RARITY: toggle the rules and see a sample month (June 2010) of late
+     outings and which nights the ride would fire. (3) THE SCENES: 10+ per main link, more for romances, each shown only as a mood
+     label and the conditions that unlock it (rank, month, weather, a choice, an imported world). Click one to ride it.
+     Labels and lines are mood samples written for this page, not story. Art used as itself: the train car backdrop and the
+     Equinox scene portraits. ART TO MAKE is labelled on the page. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.frame { background: #050102; }
+/* ── the world outside (full frame in A and C, the window in B) ── */
+.world { position: absolute; z-index: 0; inset: 0; overflow: hidden; background: linear-gradient(#0b0203, #1a0507 62%, #2a0709); }
+.sB .world { z-index: 2; left: 9cqw; right: 9cqw; top: 13cqh; height: 36cqh; inset-inline: 9cqw; bottom: auto; border: 1cqh solid #1a0606; border-radius: 2cqh; box-shadow: inset 0 0 4cqh #000; }
+.sC .world { background: linear-gradient(#070102, #140406 70%, #1e0507); }
+.lay { position: absolute; left: 0; bottom: 0; height: 100%; display: flex; align-items: flex-end; will-change: transform; }
+.lay.far { opacity: .75; height: 80%; } .lay.mid { height: 70%; }
+.sA .lay.far { bottom: 34cqh; height: 46cqh; } .sA .lay.mid { bottom: 30cqh; height: 38cqh; }
+.bld { position: relative; flex: none; background: #0a0203; margin-right: .4cqw; }
+.lay.far .bld { background: #170406; }
+.bld i { position: absolute; width: .7cqw; height: 1.1cqh; background: #ffb38a; opacity: .8; }
+.bld i.r { background: var(--red2); }
+.streaks { position: absolute; left: 0; top: 0; height: 100%; width: 400cqw; will-change: transform; }
+.streaks i { position: absolute; height: .5cqh; border-radius: 1cqh; background: #ffcaa8; filter: blur(.25cqh); opacity: .7; }
+.streaks i.r { background: var(--red2); } .streaks i.d { background: #ff8c5a; }
+.frame.tun .streaks i { background: #ff7a4a; height: .9cqh; opacity: .95; }
+.lay.near { height: 100%; }
+.pole { flex: none; width: .5cqw; height: 100%; margin-right: 22cqw; background: linear-gradient(#000, #1a0507); }
+.sA .lay.near { display: none; }
+.ties { position: absolute; left: 0; bottom: 14cqh; height: 2.4cqh; width: 400cqw; display: none; will-change: transform;
+  background: repeating-linear-gradient(90deg, #2a0709 0 1.2cqw, transparent 1.2cqw 4cqw); border-top: .5cqh solid #4a0a12; }
+.sA .ties { display: block; }
+.ground { position: absolute; left: 0; right: 0; bottom: 0; height: 14cqh; background: linear-gradient(#120305, #050102); display: none; }
+.sA .ground { display: block; }
+.tunnel { position: absolute; inset: 0; z-index: 3; background: #030001; opacity: 0; transition: opacity .5s; pointer-events: none; }
+.frame.tun .tunnel { opacity: .92; }
+.frame.tun .streaks { z-index: 4; }
+/* the platform sign that slides by */
+.plat { position: absolute; z-index: 5; left: 0; top: 16%; will-change: transform; opacity: 0; transition: opacity .25s; }
+.plat.on { opacity: 1; }
+.sA .plat { top: 5cqh; } .sC .plat { top: 18cqh; }
+.plat .board { display: block; padding: 1.2cqh 3cqw 1cqh; background: var(--bone); color: var(--ink); font: italic 900 5cqh/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap;
+  box-shadow: 0 0 4cqh rgba(255, 90, 95, .35); }
+.plat .board small { display: block; margin-top: .5cqh; font: 600 1.6cqh/1 var(--body); letter-spacing: .24em; color: var(--crim); }
+.plat::before, .plat::after { content: ""; position: absolute; top: 100%; width: .5cqw; height: 40cqh; background: #1a0507; }
+.plat::before { left: 12%; } .plat::after { right: 12%; }
+.sB .plat .board { font-size: 4cqh; }
+/* weather on the glass */
+.wx { position: absolute; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; }
+.wx i { position: absolute; top: -10%; display: block; }
+.frame.rain .wx i { width: .18cqw; height: 6cqh; background: linear-gradient(transparent, rgba(246, 239, 233, .5)); transform: rotate(14deg); animation: fall .7s linear infinite; }
+.frame.rain.sB .wx i, .frame.rain.sC .wx i { width: .5cqw; height: 1.2cqh; border-radius: 50%; background: radial-gradient(circle at 40% 35%, rgba(255, 220, 210, .55), rgba(246, 239, 233, .08) 70%);
+  transform: none; animation: slide 3.4s linear infinite; }
+.frame.snow .wx i { width: .7cqh; height: .7cqh; border-radius: 50%; background: var(--bone); opacity: .8; animation: drift 5s linear infinite; }
+@keyframes fall { to { transform: translate(-14cqw, 120cqh) rotate(14deg); } }
+@keyframes slide { 0% { transform: translate(0, 0); opacity: 0; } 10% { opacity: 1; } 60% { transform: translate(-6cqw, 30cqh); } 100% { transform: translate(-30cqw, 70cqh); opacity: 0; } }
+@keyframes drift { to { transform: translate(-40cqw, 115cqh); } }
+.frame:not(.rain):not(.snow) .wx { display: none; }
+
+/* ── B: the car around the window ── */
+.car { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; filter: sepia(.7) hue-rotate(-35deg) saturate(1.7) brightness(.42); display: none; }
+.sB .car { display: block; }
+.frame.moving.sB .car, .frame.moving.sB .world { animation: rock 3.3s ease-in-out infinite; }
+.frame.curve.sB .car, .frame.curve.sB .world { animation: curve 1.8s ease-in-out; }
+.seat { position: absolute; z-index: 5; left: 0; right: 0; bottom: 0; height: 58cqh; display: none; }
+.sB .seat { display: block; }
+
+/* ── A: the carriage side-on ── */
+.carriage { position: absolute; z-index: 3; left: 6cqw; right: 6cqw; top: 26cqh; height: 48cqh; display: none; transform-origin: 50% 100%; }
+.sA .carriage { display: block; }
+.frame.moving.sA .carriage { animation: bob 1.7s ease-in-out infinite; }
+.frame.curve.sA .carriage { animation: curveA 1.8s ease-in-out; }
+.carriage .body { position: absolute; inset: 0 0 6cqh; background: linear-gradient(#2a0709, #1a0406 55%, #120305); border-radius: 3cqh 3cqh 1cqh 1cqh; border-top: .6cqh solid #4a0a12;
+  box-shadow: inset 0 -1cqh 0 #0a0203; }
+.carriage .stripe { position: absolute; left: 0; right: 0; bottom: 11cqh; height: 1.6cqh; background: var(--crim); }
+.carriage .stripe::after { content: ""; position: absolute; left: 0; right: 0; top: 2.2cqh; height: .5cqh; background: var(--bone); opacity: .7; }
+.carriage .dw { position: absolute; top: 7cqh; height: 27cqh; width: 6cqw; background: #2a0b0a; border: .5cqh solid #0a0203; border-radius: .8cqh; overflow: hidden; }
+.carriage .dw::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: .4cqh; background: #0a0203; }
+.carriage .dw.l { left: 4cqw; } .carriage .dw.r { right: 4cqw; }
+.carriage .sw { position: absolute; top: 9cqh; height: 15cqh; width: 9cqw; background: linear-gradient(#4a1a12, #2a0b0a); border: .5cqh solid #0a0203; border-radius: 1cqh; }
+.carriage .sw.l { left: 12cqw; } .carriage .sw.r { right: 12cqw; }
+.carriage .sw::before { content: ""; position: absolute; left: 30%; bottom: 0; width: 22%; height: 55%; background: #0a0203; border-radius: 50% 50% 0 0; opacity: .6; }
+.cw { position: absolute; left: 23cqw; width: 42cqw; top: 6cqh; height: 26cqh; overflow: hidden; background: radial-gradient(ellipse at 50% 0, #5a2016, #2a0b0a 70%); border: .6cqh solid #0a0203; border-radius: 1.2cqh;
+  box-shadow: 0 0 5cqh rgba(255, 140, 100, .18); }
+.cw::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, rgba(255, 255, 255, .06), transparent 40%); pointer-events: none; z-index: 4; }
+.carriage .bogie { position: absolute; bottom: 0; width: 14cqw; height: 7cqh; background: #0a0203; border-radius: 1cqh; }
+.carriage .bogie.l { left: 7cqw; } .carriage .bogie.r { right: 7cqw; }
+.carriage .bogie i { position: absolute; bottom: -1.2cqh; width: 5.6cqh; height: 5.6cqh; border-radius: 50%; border: .6cqh solid #3a0a0f; background: #120305; }
+.carriage .bogie i:first-child { left: 1.4cqw; } .carriage .bogie i:last-child { right: 1.4cqw; }
+.frame.moving .carriage .bogie i { animation: spin .5s linear infinite; }
+.carriage .bogie i::after { content: ""; position: absolute; left: 45%; top: 0; width: 10%; height: 100%; background: #3a0a0f; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.glow { position: absolute; left: 20cqw; width: 48cqw; top: 76cqh; height: 6cqh; background: radial-gradient(ellipse, rgba(255, 120, 90, .2), transparent 70%); z-index: 2; display: none; }
+.sA .glow { display: block; }
+
+/* ── C: the reflection in the glass ── */
+.glass { position: absolute; z-index: 4; inset: 0; display: none; pointer-events: none; mix-blend-mode: screen; opacity: .34; transform: scaleX(-1); transition: opacity 1.2s; }
+.sC .glass { display: block; }
+.frame.tun.sC .glass { opacity: .72; }
+.glass .ghostcar { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) sepia(1) hue-rotate(-40deg) saturate(2) brightness(.5); opacity: .5; }
+.glass .gp { position: absolute; left: 0; right: 0; bottom: 0; height: 74cqh; }
+.frame.moving.sC .glass .gp { animation: rock 3.3s ease-in-out infinite; }
+.frame.curve.sC .glass .gp { animation: curve 1.8s ease-in-out; }
+.sC .glass .fig img { filter: grayscale(.6) sepia(.6) hue-rotate(-30deg) brightness(1.25) contrast(1.1); }
+.frame.sC .frame-edge { display: block; }
+.frame-edge { display: none; position: absolute; inset: 0; z-index: 7; pointer-events: none; border: 2.2cqh solid #0a0203; border-radius: 3cqh; box-shadow: inset 0 0 6cqh #000; }
+
+/* ── the two of them ── */
+.pair { position: absolute; inset: 0; }
+.frame.moving.sA .pair { animation: rock 1.7s ease-in-out infinite; }
+.fig { position: absolute; bottom: 0; height: 100%; aspect-ratio: 899 / 992; transform-origin: 50% 100%; transition: transform 1.6s var(--swing); }
+.fig .hd { position: absolute; inset: 0; transform-origin: 50% 82%; transition: transform 2s var(--swing); }
+.fig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.fig.com { --dir: 1; } .fig.sol { --dir: -1; }
+.fig.com img { scale: -1 1; }
+.fig.nod .hd { animation: nod 3.4s ease-in infinite; }
+.fig.nod.sol .hd { animation-delay: .9s; }
+.fig.out .hd { animation: none; transform: rotate(calc(var(--dir) * 10deg)) translateY(2cqh); }
+.lh .fig.sol { transform: translateX(-4.5cqw) rotate(-8deg); }
+.lm .fig.com { transform: translateX(4.5cqw) rotate(8deg); }
+@keyframes nod { 0%, 30% { transform: none; } 62% { transform: rotate(calc(var(--dir) * 8deg)) translateY(1.6cqh); } 68% { transform: rotate(calc(var(--dir) * -1.5deg)) translateY(-.4cqh); } 78%, 100% { transform: none; } }
+@keyframes rock { 25% { transform: translate(-.4cqw, .25cqh) rotate(-.35deg); } 50% { transform: translate(0, .5cqh); } 75% { transform: translate(.4cqw, .2cqh) rotate(.35deg); } }
+@keyframes bob { 30% { transform: translateY(.5cqh) rotate(-.25deg); } 60% { transform: translateY(-.2cqh) rotate(.2deg); } }
+@keyframes curve { 35% { transform: translateX(-1.6cqw) rotate(-1.6deg); } 70% { transform: translateX(1cqw) rotate(.9deg); } }
+@keyframes curveA { 40% { transform: rotate(-1.4deg) translateY(-.4cqh); } 75% { transform: rotate(.6deg); } }
+/* positions per style */
+.sB .fig.com { left: 19cqw; } .sB .fig.sol { left: 44cqw; }
+.sA .pair .fig { height: 125%; bottom: -40%; } .sA .fig.com { left: 7cqw; } .sA .fig.sol { left: 19cqw; }
+.sA .lh .fig.sol { transform: translateX(-3cqw) rotate(-9deg); } .sA .lm .fig.com { transform: translateX(3cqw) rotate(9deg); }
+.sC .fig.com { left: 17cqw; } .sC .fig.sol { left: 43cqw; }
+/* light from passing lamps sweeping across them */
+.lights { position: absolute; inset: -5% -20%; z-index: 3; pointer-events: none; mix-blend-mode: screen; opacity: 0;
+  background: linear-gradient(100deg, transparent 42%, rgba(255, 150, 120, .28) 49%, rgba(255, 210, 190, .34) 50%, transparent 58%) 0 0 / 300% 100% no-repeat; }
+.frame.moving .lights { opacity: 1; animation: lamps 2.3s linear infinite; }
+.frame.tun .lights { animation-duration: .9s; background-image: linear-gradient(100deg, transparent 44%, rgba(255, 90, 60, .34) 50%, transparent 56%); }
+@keyframes lamps { from { background-position: 120% 0; } to { background-position: -20% 0; } }
+
+/* ── HUD, title card, caption ── */
+.hud { position: absolute; z-index: 18; left: 2.6cqw; top: 2.4cqh; display: flex; align-items: flex-start; gap: 2.4cqw; }
+.clk b { display: block; font: italic 900 6.4cqh/.9 var(--loud); text-shadow: .5cqh .5cqh 0 var(--crim); }
+.clk span { font: 600 1.5cqh/1 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--ash); }
+.line { display: flex; align-items: center; width: 34cqw; margin-top: 2cqh; }
+.line .st { position: relative; flex: none; width: 1.5cqh; height: 1.5cqh; border-radius: 50%; border: .3cqh solid var(--ash); background: var(--ink); }
+.line .st.done { background: var(--clot); border-color: var(--clot); } .line .st.on { background: var(--red); border-color: var(--red2); box-shadow: 0 0 1.4cqh var(--red); }
+.line .st.home { border-color: var(--bone); }
+.line .st span { position: absolute; left: 50%; top: 2.1cqh; transform: translateX(-50%); font: italic 800 1.3cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; color: var(--ash); white-space: nowrap; }
+.line .st.on span { color: var(--bone); }
+.line .rail { flex: 1; height: .3cqh; background: var(--clot); }
+.card { position: absolute; z-index: 22; right: 2.6cqw; top: 3cqh; width: 36cqw; padding: 2cqh 2cqw 1.8cqh; background: rgba(10, 3, 4, .92); border-top: .5cqh solid var(--red);
+  clip-path: polygon(0 0, 100% 3%, 98% 100%, 1.5% 96%); opacity: 0; transform: translateY(-2cqh); transition: opacity .35s, transform .5s var(--spring); }
+.card.on { opacity: 1; transform: none; }
+.card .k { font: italic 800 1.7cqh/1 var(--loud); letter-spacing: .34em; text-transform: uppercase; color: var(--red2); }
+.card h3 { position: relative; margin: .8cqh 0 1.2cqh; font: italic 900 5.6cqh/.95 var(--loud); text-transform: uppercase; }
+.card h3 i { font-style: normal; display: inline-block; filter: blur(1cqh); opacity: 0; transition: filter .8s, opacity .8s; }
+.card.on h3 i { filter: none; opacity: 1; }
+.card h3::after { content: ""; position: absolute; left: -1cqw; right: 25%; bottom: .4cqh; height: 1.4cqh; z-index: -1; background: var(--crim); clip-path: polygon(0 40%, 100% 0, 97% 70%, 3% 100%); }
+.chips { display: flex; flex-wrap: wrap; gap: .5cqw; }
+.chip { padding: .5cqh .7cqw .4cqh; border: .15cqh solid var(--clot); font: 600 1.5cqh/1 var(--body); letter-spacing: .06em; color: #e4d6d0; background: var(--deep); }
+.chip.c-r { border-color: var(--crim); color: var(--red2); }
+.cap { position: absolute; z-index: 20; left: 2.6cqw; right: 2.6cqw; bottom: 2.4cqh; padding: 1.4cqh 1.8cqw; background: rgba(10, 3, 4, .88); border-left: .5cqw solid var(--red);
+  font: italic 500 2.6cqh/1.4 var(--body); color: #f0e4de; min-height: 6.6cqh; opacity: 0; transition: opacity .4s; }
+.cap.on { opacity: 1; }
+.cap b { font: italic 900 2.1cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; color: var(--red2); margin-right: .6cqw; }
+.hint { position: absolute; z-index: 25; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 1.6cqh 2.4cqw; border: .2cqh dashed var(--crim); background: rgba(10, 3, 4, .75);
+  font: italic 900 3.4cqh/1 var(--loud); letter-spacing: .22em; text-transform: uppercase; text-align: center; }
+.hint small { display: block; margin-top: 1cqh; font: 600 1.7cqh/1 var(--body); letter-spacing: .12em; color: var(--ash); }
+.frame.playing .hint { display: none; }
+.tag { position: absolute; z-index: 26; right: 2.6cqw; bottom: 13cqh; padding: .6cqh 1cqw; border: .15cqh dashed var(--red2); background: rgba(10, 3, 4, .7);
+  font: 600 1.4cqh/1.25 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--red2); max-width: 30cqw; text-align: right; }
+.end { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; text-align: center; background: rgba(5, 1, 2, .9); opacity: 0; pointer-events: none; transition: opacity .8s; }
+.end.on { opacity: 1; pointer-events: auto; }
+.end b { display: block; font: italic 900 8cqh/1 var(--loud); color: var(--red); text-transform: uppercase; }
+.end p { margin: 1.4cqh auto 0; max-width: 60cqw; font: italic 500 2.5cqh/1.5 var(--body); }
+.end .tk { display: inline-block; margin-top: 2cqh; padding: 1cqh 1.6cqw; background: var(--bone); color: var(--ink); font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; transform: rotate(-2deg); }
+.end button { display: block; margin: 2.4cqh auto 0; padding: 1cqh 2cqw; border: .2cqh solid var(--red); font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; }
+.end button:hover, .end button:focus-visible { background: var(--red); color: var(--ink); }
+
+@media (max-width: 720px) {
+  .sB .world { inset-inline: 4cqw; top: 15cqh; height: 26cqh; }
+  .seat { height: 40cqh; bottom: 14cqh; } .sB .fig.com { left: -2cqw; } .sB .fig.sol { left: 38cqw; }
+  .carriage { left: 1cqw; right: 1cqw; top: 30cqh; height: 34cqh; } .cw { left: 16cqw; width: 66cqw; height: 20cqh; }
+  .carriage .sw, .carriage .dw.r { display: none; } .carriage .dw.l { width: 9cqw; height: 22cqh; left: 3cqw; } .carriage .stripe { bottom: 9cqh; }
+  .sA .fig.com { left: 4cqw; } .sA .fig.sol { left: 26cqw; } .sA .lay.far { bottom: 46cqh; } .sA .lay.mid { bottom: 42cqh; } .ties { bottom: 30cqh; } .ground { height: 30cqh; } .glow { top: 64cqh; }
+  .glass .gp { height: 50cqh; bottom: 14cqh; } .sC .fig.com { left: -4cqw; } .sC .fig.sol { left: 38cqw; }
+  .hud { flex-direction: column; gap: .6cqh; } .clk b { font-size: 4.4cqh; } .line { width: 60cqw; margin-top: .4cqh; } .line .st span { font-size: 1cqh; letter-spacing: 0; }
+  .card { left: 3cqw; right: 3cqw; width: auto; top: 14cqh; } .card h3 { font-size: 4cqh; } .chip { font-size: 1.2cqh; }
+  .cap { font-size: 1.9cqh; } .tag { display: none; } .end p { max-width: 86cqw; font-size: 2cqh; }
+  .plat .board { font-size: 3cqh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .frame.moving .pair, .frame.moving .carriage, .frame.moving .car, .frame.moving .world, .frame.moving .glass .gp, .fig.nod .hd, .frame .wx i, .frame.moving .lights { animation: none !important; }
+  .frame.moving .lights { opacity: 0; }
+}
+
+/* ── the panels below ── */
+.panels { max-width: 1240px; margin: 0 auto; padding: 26px 16px 0; display: grid; grid-template-columns: 1fr 1.15fr; gap: 26px; }
+@media (max-width: 980px) { .panels { grid-template-columns: 1fr; } }
+.panel { background: var(--deep); border-top: 4px solid var(--red); padding: 16px 16px 18px; min-width: 0; }
+.panel h2 { margin: 0 0 4px; font: italic 900 26px/1 var(--loud); letter-spacing: .04em; text-transform: uppercase; color: var(--red2); }
+.panel > p { margin: 0 0 12px; font-size: 15px; line-height: 1.45; color: #d9c9c3; }
+.rules { display: grid; gap: 6px; margin-bottom: 12px; }
+.rule { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; padding: 8px 10px; border: 1px solid var(--clot); background: var(--ink); cursor: pointer; font-size: 14px; line-height: 1.35; color: #e4d6d0; }
+.rule input { appearance: none; width: 18px; height: 18px; margin: 1px 0 0; border: 2px solid var(--crim); background: var(--ink); cursor: pointer; clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); }
+.rule input:checked { background: var(--red); border-color: var(--red); }
+.rule strong { color: var(--bone); font: italic 800 16px/1.1 var(--loud); letter-spacing: .06em; text-transform: uppercase; }
+.rule:has(input:checked) { border-color: var(--crim); }
+.panel .ctrl { margin: 0 0 12px; }
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.cal .dw { font: italic 800 12px/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; color: var(--ash); text-align: center; padding: 4px 0; }
+.day { position: relative; min-height: 58px; padding: 4px 5px; background: var(--ink); border: 1px solid #1e0709; font-size: 11px; color: var(--ash); overflow: hidden; }
+.day .n { font: italic 900 15px/1 var(--loud); color: #c7b2ab; }
+.day .o { display: block; margin-top: 4px; font: 600 10.5px/1.1 var(--body); color: #e4d6d0; letter-spacing: .02em; }
+.day .o.late::after { content: " · late"; color: var(--red2); }
+.day .wxi { position: absolute; right: 4px; top: 4px; width: 7px; height: 10px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: #b8a6a0; opacity: .7; }
+.day .moon { position: absolute; right: 4px; top: 4px; width: 11px; height: 11px; border-radius: 50%; background: var(--bone); box-shadow: 0 0 6px var(--red2); }
+.day.out { background: #160507; }
+.day.fire { background: var(--crim); border-color: var(--red2); cursor: pointer; }
+.day.fire .n, .day.fire .o { color: var(--bone); } .day.fire .o.late::after { color: var(--bone); }
+.day.fire::before { content: "LAST TRAIN"; position: absolute; left: 0; right: 0; bottom: 0; padding: 2px 0; background: var(--bone); color: var(--ink); font: italic 900 9.5px/1 var(--loud); letter-spacing: .14em; text-align: center; }
+.day.fire:hover, .day.fire:focus-visible { background: var(--red); }
+.day.blank { background: none; border-color: transparent; }
+.sum { margin-top: 12px; padding: 10px 12px; border: 1px dashed var(--crim); font-size: 15px; line-height: 1.45; color: var(--bone); }
+.sum b { font: italic 900 22px/1 var(--loud); color: var(--red2); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: 12px; color: var(--ash); }
+.legend i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; vertical-align: -1px; }
+.whoRow { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.whoRow button { display: flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border: 1px solid var(--clot); background: var(--ink); font: italic 800 14px/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; }
+.whoRow button img { width: 28px; height: 28px; object-fit: cover; object-position: 50% 10%; border-radius: 50%; background: var(--blood); }
+.whoRow button[aria-pressed="true"] { background: var(--red); color: var(--ink); border-color: var(--red); }
+.whoRow button small { font: 600 11px/1 var(--body); letter-spacing: 0; opacity: .8; text-transform: none; }
+.slist { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px; }
+.sc { position: relative; display: block; width: 100%; padding: 9px 10px 9px 38px; background: var(--ink); border: 1px solid #2a0a0d; text-align: left; }
+.sc:hover, .sc:focus-visible { border-color: var(--red); background: #1a0507; }
+.sc.now { border-color: var(--red2); box-shadow: inset 3px 0 0 var(--red2); }
+.sc .no { position: absolute; left: 9px; top: 9px; font: italic 900 18px/1 var(--loud); color: var(--crim); }
+.sc b { display: block; font: italic 800 16px/1.1 var(--loud); letter-spacing: .04em; text-transform: uppercase; color: var(--bone); }
+.sc b .hrt { color: var(--red2); margin-left: 4px; }
+.sc .cs { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.sc .cs span { padding: 2px 5px; font: 600 11px/1.2 var(--body); border: 1px solid var(--clot); color: #cdbab3; }
+.sc .cs span.k-imp { border-color: var(--bone); color: var(--bone); }
+.sc .cs span.k-ch { border-color: var(--crim); color: var(--red2); }
+.sc .cs span.k-wx { border-style: dashed; }
+.scount { margin: 10px 0 0; font-size: 13px; color: var(--ash); }
+@media (max-width: 520px) { .day { min-height: 50px; padding: 3px; } .day .o { font-size: 9px; } .day.fire::before { font-size: 8px; letter-spacing: .04em; } .cal .dw { font-size: 10px; letter-spacing: .04em; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="./">‹ All ideas</a>
+  <span class="kick">Equinox · idea 36 · life sim · take two</span>
+  <h1>The last train, <span>take two</span></h1>
+  <p>The ride home as a rare little film. It only rolls on certain nights, so it stays special. Every main link has ten or more versions of it, and romances have more, unlocked by rank, the month, the weather, choices Solar made and the world she came from. The carriage sways, the lights stream past, and somebody falls asleep.</p>
+</header>
+<main class="wrap">
+  <div class="frame sA" id="F" tabindex="0" aria-label="The ride. Click or press Enter to ride.">
+    <div class="world" id="world">
+      <div class="lay far" id="far"></div><div class="lay mid" id="mid"></div>
+      <i class="ground"></i><div class="ties" id="ties"></div>
+      <div class="streaks" id="streaks"></div>
+      <div class="lay near" id="near"></div>
+      <i class="tunnel"></i>
+      <div class="plat" id="plat"><span class="board" id="board">Port Island<small>doors open</small></span></div>
+      <div class="wx" id="wx"></div>
+    </div>
+    <img class="car" src="../../assets/femc/bg/train-car-inside.webp" alt="">
+    <i class="glow"></i>
+    <div class="carriage" id="carriage">
+      <div class="body"></div><i class="stripe"></i>
+      <i class="dw l"></i><i class="dw r"></i><i class="sw l"></i><i class="sw r"></i>
+      <div class="cw" id="cw"></div>
+      <div class="bogie l"><i></i><i></i></div><div class="bogie r"><i></i><i></i></div>
+    </div>
+    <div class="glass" id="glass"><img class="ghostcar" src="../../assets/femc/bg/train-car-inside.webp" alt=""><div class="gp" id="gp"></div></div>
+    <i class="frame-edge"></i>
+    <div class="seat" id="seat"></div>
+    <div class="pair" id="pair">
+      <div class="fig com" id="fc"><div class="hd"><img id="com" src="" alt=""></div></div>
+      <div class="fig sol" id="fs"><div class="hd"><img id="sol" src="../../assets/femc/portraits/solar-equinox/neutral.webp" alt="Solar"></div></div>
+      <i class="lights"></i>
+    </div>
+    <div class="hud"><div class="clk"><b id="time">23:12</b><span id="sub">Monorail · last train</span></div><div class="line" id="line"></div></div>
+    <div class="card" id="card"><span class="k" id="ck"></span><h3 id="cn"></h3><div class="chips" id="cc"></div></div>
+    <div class="cap" id="cap" aria-live="polite"></div>
+    <div class="hint">The last train home<small>Click · Enter to ride</small></div>
+    <span class="tag" id="tag"></span>
+    <div class="end" id="end"></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cv"><span class="lbl">Camera</span>
+    <button type="button" data-v="A" aria-pressed="true">A · Cutaway</button><button type="button" data-v="B" aria-pressed="false">B · Inside, looking out</button><button type="button" data-v="C" aria-pressed="false">C · The reflection</button></div>
+  <div class="ctrl" id="cw2"><span class="lbl">Weather</span>
+    <button type="button" data-w="" aria-pressed="true">Clear</button><button type="button" data-w="rain" aria-pressed="false">Rain</button><button type="button" data-w="snow" aria-pressed="false">Snow</button>
+    <span class="lbl" style="margin-left:14px">Ride</span><button type="button" id="go">▶ Play the ride</button></div>
+</main>
+
+<section class="panels">
+  <div class="panel">
+    <h2>How rare</h2>
+    <p>A late evening on Port Island is the only way in. Then these rules decide if the ride plays as a scene, or it's the usual cut home. Toggle them and watch June 2010 (rainy season) change. Red nights are rides: click one to play it.</p>
+    <div class="ctrl" id="presets"><span class="lbl">Preset</span><button type="button" data-p="every" aria-pressed="false">Every late outing</button><button type="button" data-p="rare" aria-pressed="true">Rare</button><button type="button" data-p="very" aria-pressed="false">Very rare</button><button type="button" id="reroll">↻ Another June</button></div>
+    <div class="rules" id="rules">
+      <label class="rule"><input type="checkbox" data-r="late"><span><strong>Missed the early train</strong><br>Only if she chose "one more hour" and stayed out past 22:30.</span></label>
+      <label class="rule"><input type="checkbox" data-r="nights"><span><strong>Certain nights</strong><br>Only on a Friday or Saturday, a rainy or snowy night, or the night before a full moon.</span></label>
+      <label class="rule"><input type="checkbox" data-r="once"><span><strong>Once per person per month</strong><br>Each link can have one ride a month at most.</span></label>
+      <label class="rule"><input type="checkbox" data-r="rest"><span><strong>A week's rest</strong><br>After a ride, seven days before another can play, with anyone.</span></label>
+      <label class="rule"><input type="checkbox" data-r="roll"><span><strong>A chance, 1 in 3</strong><br>Even when everything fits, it only sometimes happens.</span></label>
+    </div>
+    <div class="cal" id="cal"></div>
+    <div class="legend"><span><i style="background:#160507;border:1px solid #2a0a0d"></i>late outing, no ride</span><span><i style="background:var(--crim)"></i>the ride plays</span><span><i style="background:#b8a6a0;border-radius:50%"></i>rain</span><span><i style="background:var(--bone);border-radius:50%"></i>full moon</span></div>
+    <div class="sum" id="sum"></div>
+  </div>
+  <div class="panel">
+    <h2>The scenes</h2>
+    <p>Every version is a short ride of its own: who dozes, who leans, what's on the glass, what they talk about. Only the label and what unlocks it are shown here, never what happens. The ♥ ones are for romance only. Click any to ride it.</p>
+    <div class="whoRow" id="whoRow"></div>
+    <div class="slist" id="slist"></div>
+    <p class="scount" id="scount"></p>
+  </div>
+</section>
+
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>Kat's notes on the first last-train page: rare, not every time; at least ten scenes for the main characters and more for romances, changing with the story's month and Solar's choices; and animated. So the ride is now a two-to-three-minute short with no buttons in the middle: it plays, and you watch the two of them get sleepy.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>Cutaway:</strong> the camera outside, side-on, the lit carriage crossing the dark town. The car bobs on the rails, the wheels turn, the sign of a station they don't stop at slides past above, and through the one big window you see two heads getting closer.</li>
+      <li><b class="opt">B</b><strong>Inside, looking out:</strong> the car, the long black window with the town streaming by, lamp light sweeping across their faces. Heads nod, someone leans, a curve rocks everyone. Rain beads and runs sideways on the glass.</li>
+      <li><b class="opt">C</b><strong>The reflection:</strong> only the window. The town goes by and the two of them float on the glass, faint. In a tunnel the town vanishes and the reflection gets sharp and close, then the lights come back and it thins out again.</li>
+    </ul>
+    <p class="art">The stops between Port Island and Iwatodai are stand-ins. Every scene label and line on this page is a mood sample, not story; the real scenes would be written with each link's ranks and Kat's choices.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none to try it (the game's train car, scene faces and a drawn town and carriage). To finish it, about 40 pictures (most are the seated poses):</p>
+    <ul>
+      <li><b class="opt">1</b>The night town as three long transparent strips (far skyline, mid blocks with lit windows, near poles and wires), plus a tunnel-wall strip with lamps.</li>
+      <li><b class="opt">2</b>For A: the monorail carriage side-on at night, lit from inside, windows transparent so the people show through (one picture), and a wheel-bogie piece.</li>
+      <li><b class="opt">3</b>Seated poses, waist up, transparent, facing each other: Solar awake, dozing, asleep on a shoulder; each main link awake, dozing, leaning (about 3 each for 8 people: Haechan first).</li>
+      <li><b class="opt">4</b>A head-on-shoulder CG per romance on the seat at night (six; Haechan first), for the ♥ scenes' last shot.</li>
+      <li><b class="opt">5</b>The station signs as plates (or drawn, as here), and a paper ride ticket for the album.</li>
+    </ul>
+    <p><strong>Code: medium to large.</strong> The animated ride player (layers, sway, nods, leans, tunnel, weather; most of it is on this page already), the rarity rules in Equinox's day-end step, and the scenes as data: each one a label, its unlock conditions and a few lines. Writing about 100 short scenes is the big part.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>
+      1. Camera: A, B or C, or a mix (A to start, B in the middle, C in tunnels)?<br>
+      2. Rarity: Rare (2 or 3 a month) or Very rare (about one a month)?<br>
+      3. Does Solar get one small choice during the ride (lean / stay awake), or is it pure watching?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var P = '../../assets/femc/', F = document.getElementById('F'), RM = matchMedia('(prefers-reduced-motion: reduce)');
+  var $ = function (id) { return document.getElementById(id); };
+  var face = function (id, e) { return P + 'portraits/' + id + '-equinox/' + (e || 'neutral') + '.webp'; };
+
+  // ── people and their scenes (labels + unlock conditions only; mood samples, not story) ──
+  // fx: r rain, n snow, H she sleeps, M they sleep, B both sleep, h she leans, m they lean
+  var WHO = {
+    haechan: { n: 'Haechan', p: 'he', rom: 1, line: 'You\'re falling asleep. Don\'t argue, I can see it in the window.', S: [
+      ['First ride home', 'Rank 1+', ''], ['One earbud each', 'Rank 2+', 'm'], ['Rain on the glass', 'Raining|Rank 3+', 'r'],
+      ['He counts the stops', 'Rank 3+|She\'s Tired', 'H'], ['Asleep first', 'After a Well night|Rank 4+', 'M'],
+      ['Who looks away first', 'Rank 5+', ''], ['Flashcards', 'Exam week (July or January)', 'H'], ['Coats in the cold', 'November to February|Rank 6+', 'h'],
+      ['Past her stop', 'Sleepy all evening|Rank 4+', 'Bh'], ['Syracuse, out loud', 'Imported: came from Syracuse|Rank 5+', 'm'],
+      ['Incheon, out loud', 'Imported: came from Incheon|Rank 5+', 'h'], ['Snow on the bridge', 'Snowing|Rank 7+', 'n'],
+      ['The quiet ride', 'Choice: you turned down his invite that week', ''], ['♥Hands under the coat', 'Lover|Rank 8+', 'hn'],
+      ['♥Her head, his shoulder', 'Lover|Sleepy all evening', 'Hh'], ['♥The last train of the year', 'Lover|December 31', 'Bh'] ] },
+    akihiko: { n: 'Akihiko', p: 'he', rom: 1, line: 'I could run this faster. ...I\'m not going to. Sit down.', S: [
+      ['First ride home', 'Rank 1+', ''], ['He won\'t sit down', 'Rank 2+', ''], ['Half a protein bar', 'Rank 3+', ''],
+      ['Asleep after training', 'After a Well night|Rank 4+', 'M'], ['Rain on the glass', 'Raining|Rank 3+', 'r'],
+      ['Stops as intervals', 'Rank 5+|Choice: you trained with him that week', ''], ['Exam week', 'Exam week (July or January)', 'H'],
+      ['His scarf', 'November to February|Rank 6+', 'hn'], ['Past her stop', 'Sleepy all evening|Rank 4+', 'B'],
+      ['Old habits', 'Imported: a romance with him finished in Solstice', 'm'], ['♥Hand on the rail', 'Lover|Rank 7+', 'h'],
+      ['♥Asleep on him', 'Lover|Sleepy all evening', 'Hh'], ['♥Snow at Iwatodai', 'Lover|Snowing', 'nh'], ['♥The last train of the year', 'Lover|December 31', 'Bh'] ] },
+    jungwon: { n: 'Jungwon', p: 'he', rom: 1, line: 'We\'ll make it before curfew. I checked the timetable twice.', S: [
+      ['First ride home', 'Rank 1+', ''], ['The timetable, twice', 'Rank 2+', ''], ['He studies, she sleeps', 'Rank 3+|She\'s Tired', 'H'],
+      ['Rain on the glass', 'Raining|Rank 3+', 'r'], ['Asleep first', 'After a Well night|Rank 4+', 'M'],
+      ['Incheon, out loud', 'Imported: came from Incheon|Rank 5+', 'm'], ['Seoul, out loud', 'Imported: came from Seoul|Rank 5+', ''],
+      ['Exam week', 'Exam week (July or January)', 'B'], ['Coats in the cold', 'November to February|Rank 6+', 'h'],
+      ['Past her stop', 'Sleepy all evening|Rank 4+', 'Hh'], ['The careful ride', 'Choice: you told him the truth when he asked', ''],
+      ['♥Phone light off', 'Lover|Rank 8+', 'Hh'], ['♥Snow on the bridge', 'Lover|Snowing', 'n'], ['♥The last train of the year', 'Lover|December 31', 'Bh'] ] },
+    jihoon: { n: 'Jihoon', p: 'he', rom: 1, line: 'I have four reports to read. I\'m reading none of them. Talk to me.', S: [
+      ['First ride home', 'Rank 1+', ''], ['Council papers', 'Rank 2+', ''], ['Rain on the glass', 'Raining|Rank 3+', 'r'],
+      ['Asleep on the papers', 'After a Well night|Rank 4+', 'M'], ['Seoul, out loud', 'Imported: came from Seoul|Rank 5+', 'm'],
+      ['Exam week', 'Exam week (July or January)', 'H'], ['Coats in the cold', 'November to February|Rank 6+', 'h'],
+      ['Past her stop', 'Sleepy all evening|Rank 4+', 'B'], ['The quiet ride', 'Choice: you skipped his event that week', ''],
+      ['♥His blazer', 'Lover|Raining', 'rh'], ['♥Asleep on him', 'Lover|Sleepy all evening', 'Hh'], ['♥The last train of the year', 'Lover|December 31', 'Bh'] ] },
+    minji: { n: 'Minji', p: 'she', rom: 1, line: 'I took like forty photos tonight. You\'re blinking in all of them.', S: [
+      ['First ride home', 'Rank 1+', ''], ['Forty photos', 'Rank 2+', ''], ['Rain on the glass', 'Raining|Rank 3+', 'r'],
+      ['Two books on a shelf', 'Rank 4+|She\'s Tired', 'Bhm'], ['Syracuse, out loud', 'Imported: came from Syracuse|Rank 5+', 'm'],
+      ['Exam week', 'Exam week (July or January)', 'M'], ['Matching scarves', 'November to February|Rank 6+', 'n'],
+      ['Past her stop', 'Sleepy all evening|Rank 4+', 'B'], ['The quiet ride', 'Choice: you left her text on read that week', ''],
+      ['♥Hands, for safety', 'Lover|Rank 7+', 'h'], ['♥Asleep on her', 'Lover|Sleepy all evening', 'Hh'], ['♥The last train of the year', 'Lover|December 31', 'Bh'] ] },
+    shinjiro: { n: 'Shinjiro', p: 'he', rom: 1, line: 'Don\'t get used to this. ...Sit closer, there\'s a draft.', S: [
+      ['First ride home', 'Rank 1+', ''], ['The takeout bag', 'Rank 2+', ''], ['Rain on the glass', 'Raining|Rank 3+', 'r'],
+      ['He pretends to sleep', 'Rank 4+', 'M'], ['Asleep for real', 'After a Well night|Rank 5+', 'M'],
+      ['His coat', 'November to February|Rank 6+', 'hn'], ['Exam week', 'Exam week (July or January)', 'H'],
+      ['Past her stop', 'Sleepy all evening|Rank 4+', 'Hh'], ['Old habits', 'Imported: a romance with him finished in Solstice', 'm'],
+      ['♥The draft', 'Lover|Rank 7+', 'h'], ['♥Asleep on him', 'Lover|Sleepy all evening', 'Hh'], ['♥The last train of the year', 'Lover|December 31', 'Bh'] ] },
+    yukari: { n: 'Yukari', p: 'she', rom: 0, line: 'My feet are dead. Like, deceased. Hold a funeral.', S: [
+      ['First ride home', 'Rank 1+', ''], ['Dead feet', 'Rank 2+', ''], ['Rain on the glass', 'Raining|Rank 3+', 'r'],
+      ['Same time next week', 'Rank 4+', 'h'], ['Asleep first', 'After a Well night|Rank 4+', 'M'], ['Exam week', 'Exam week (July or January)', 'B'],
+      ['Shared scarf', 'November to February|Rank 6+', 'n'], ['Past her stop', 'Sleepy all evening|Rank 5+', 'Bh'],
+      ['The straight answer', 'Choice: you told her the truth in May', ''], ['The last train of the year', 'Rank 8+|December 31', 'Bhm'] ] },
+    junpei: { n: 'Junpei', p: 'he', rom: 0, line: 'Okay but rate tonight. Out of ten. Be honest. Say nine.', S: [
+      ['First ride home', 'Rank 1+', ''], ['Rate tonight', 'Rank 2+', ''], ['Rain on the glass', 'Raining|Rank 3+', 'r'],
+      ['His cap as a blanket', 'Rank 4+|She\'s Tired', 'H'], ['Asleep first, snoring', 'After a Well night|Rank 4+', 'M'],
+      ['Exam week panic', 'Exam week (July or January)', ''], ['Snow day plans', 'Snowing|Rank 6+', 'n'],
+      ['Past her stop', 'Sleepy all evening|Rank 5+', 'B'], ['Best-friend ride', 'Choice: you picked him over the arcade crowd', 'm'],
+      ['The last train of the year', 'Rank 8+|December 31', 'Bh'] ] }
+  };
+  var ORDER = ['haechan', 'akihiko', 'jungwon', 'jihoon', 'minji', 'shinjiro', 'yukari', 'junpei'];
+
+  // ── the drawn town ──
+  function town(el, n, hmin, hmax, wmin, wmax, lit) {
+    var h = '';
+    for (var k = 0; k < n; k++) {
+      var bh = hmin + Math.random() * (hmax - hmin), bw = wmin + Math.random() * (wmax - wmin), win = '';
+      for (var y = 8; y < bh - 6; y += 9) for (var x = 10; x < 90; x += 22) if (Math.random() < lit) win += '<i class="' + (Math.random() < .12 ? 'r' : '') + '" style="left:' + x + '%;top:' + (y / bh * 100).toFixed(1) + '%"></i>';
+      h += '<span class="bld" style="height:' + bh.toFixed(0) + '%;width:' + bw.toFixed(1) + 'cqw">' + win + '</span>';
+    }
+    el.innerHTML = h + h;
+  }
+  town($('far'), 24, 40, 95, 3, 7, .18); town($('mid'), 16, 25, 70, 5, 10, .3);
+  $('near').innerHTML = new Array(9).join('<span class="pole"></span>') + new Array(9).join('<span class="pole"></span>');
+  (function () { var h = ''; for (var k = 0; k < 2; k++) for (var i = 0; i < 26; i++) { var x = k * 200 + Math.random() * 196, y = 8 + Math.random() * 84, w = 2 + Math.random() * 9, c = Math.random();
+    h += '<i class="' + (c < .2 ? 'r' : c < .45 ? 'd' : '') + '" style="left:' + x.toFixed(1) + 'cqw;top:' + y.toFixed(1) + '%;width:' + w.toFixed(1) + 'cqw"></i>'; } $('streaks').innerHTML = h; })();
+  (function () { var h = ''; for (var i = 0; i < 46; i++) h += '<i style="left:' + (Math.random() * 130).toFixed(1) + '%;animation-delay:-' + (Math.random() * 5).toFixed(2) + 's;animation-duration:' + (.6 + Math.random() * 3).toFixed(2) + 's"></i>'; $('wx').innerHTML = h; })();
+
+  // ── the motion engine: layers move at a shared speed, so the train can slow into a station ──
+  var LAYERS = [['far', .06], ['mid', .2], ['streaks', .9], ['ties', 1.4], ['near', 1.4]].map(function (a) { return { el: $(a[0]), f: a[1], o: 0 }; });
+  var spd = 0, tgt = 0, plat = { mode: 'hide', x: 0 }, lastT = 0;
+  function W() { return F.clientWidth; }
+  function loop(t) {
+    var dt = Math.min(.05, (t - (lastT || t)) / 1000); lastT = t;
+    if (plat.mode !== 'arrive') spd += (tgt - spd) * Math.min(1, dt * .9);
+    var w = W(), still = RM.matches;
+    LAYERS.forEach(function (L) {
+      var len = L.el.scrollWidth / 2 || w; if (still) return;
+      L.o = (L.o + spd * L.f * w * dt) % len; L.el.style.transform = 'translateX(' + (-L.o).toFixed(1) + 'px)';
+    });
+    var pe = $('plat'), pw = pe.offsetWidth, vw = $('world').clientWidth, mid = (vw - pw) / 2;
+    if (plat.mode === 'slide') { plat.x -= spd * 1.4 * w * dt; if (plat.x < -pw - 20) { plat.mode = 'hide'; pe.classList.remove('on'); } }
+    if (plat.mode === 'arrive') {
+      var k = Math.min(1, (t - plat.t0) / plat.ms), e = 1 - Math.pow(1 - k, 2);
+      plat.x = vw + (mid - vw) * e; spd = plat.s0 * (1 - k);
+      if (k >= 1) { plat.mode = 'stop'; spd = tgt = 0; }
+    }
+    if (still && plat.mode !== 'hide') plat.x = mid;
+    pe.style.transform = 'translateX(' + plat.x.toFixed(1) + 'px)';
+    F.classList.toggle('moving', spd > .08);
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  function sign(name, sub, mode) {
+    var pe = $('plat'), vw = $('world').clientWidth;
+    $('board').innerHTML = name + '<small>' + sub + '</small>';
+    pe.classList.add('on');
+    if (mode === 'stop') { plat.mode = 'stop'; plat.x = (vw - pe.offsetWidth) / 2; }
+    else if (mode === 'pass') { plat.mode = 'slide'; plat.x = vw + 10; if (RM.matches) T(function () { pe.classList.remove('on'); plat.mode = 'hide'; }, 1600); }
+    else if (mode === 'arrive') { plat.mode = 'arrive'; plat.t0 = performance.now(); plat.ms = 3600; plat.s0 = Math.max(spd, .4); plat.x = vw; }
+  }
+
+  // ── the ride timeline ──
+  var V = 'A', WX = '', who = 'haechan', si = 0, gen = 0;
+  var STOPS = ['Port Island', 'Harbor Front', 'Paulownia', 'Iwatodai'];
+  function T(fn, ms) { var g = gen; setTimeout(function () { if (g === gen) fn(); }, ms); }
+  function cap(t, who2) { var c = $('cap'); c.innerHTML = (who2 ? '<b>' + who2 + '</b>' : '') + t; c.classList.add('on'); }
+  function lineAt(i) { $('line').innerHTML = STOPS.map(function (s, k) { return (k ? '<i class="rail"></i>' : '') + '<i class="st' + (k === 3 ? ' home' : '') + (k < i ? ' done' : k === i ? ' on' : '') + '"><span>' + s + '</span></i>'; }).join(''); }
+  function clock(m) { var h = 23, mm = 12 + m; $('time').textContent = h + ':' + (mm < 10 ? '0' : '') + mm; }
+  function fx() { return WHO[who].S[si][2]; }
+  function placePair() {
+    var pr = $('pair');
+    (V === 'A' ? $('cw') : V === 'B' ? $('seat') : $('gp')).appendChild(pr);
+    F.className = 'frame s' + V + (WX ? ' ' + WX : '');
+    $('tag').textContent = V === 'A' ? 'Art to make: the carriage side-on, lit from inside (drawn here); seated poses' : V === 'B' ? 'Art to make: night-town window strips (drawn here); seated doze and lean poses' : 'Art to make: seated poses for the reflection; a tunnel-wall strip';
+  }
+  function setPeople() {
+    var w = WHO[who];
+    $('com').src = face(who, 'neutral'); $('com').alt = w.n; $('sol').src = face('solar', 'neutral');
+    $('sub').textContent = 'Monorail · last train · with ' + w.n;
+  }
+  function reset() {
+    gen++; spd = tgt = 0;
+    placePair(); setPeople();
+    ['fc', 'fs'].forEach(function (id) { $(id).classList.remove('nod', 'out'); });
+    $('pair').classList.remove('lh', 'lm'); $('card').classList.remove('on'); $('cap').classList.remove('on'); $('end').classList.remove('on');
+    clock(0); lineAt(0); sign('Port Island', 'doors open', 'stop');
+    renderList();
+  }
+  function curve() { F.classList.remove('curve'); void F.offsetWidth; F.classList.add('curve'); T(function () { F.classList.remove('curve'); }, 1900); }
+  function play() {
+    reset(); var g = WHO[who], s = g.S[si], f = s[2], N = g.n, pr = g.p === 'she' ? 'her' : 'his';
+    var w = /r/.test(f) ? 'rain' : /n/.test(f) ? 'snow' : WX;
+    if (w !== WX) { WX = w; syncWx(); placePair(); }
+    F.classList.add('playing');
+    var title = s[0].replace('♥', '');
+    $('ck').textContent = 'Rare ride · ' + N + ' · ' + (si + 1) + ' of ' + g.S.length + (s[0][0] === '♥' ? ' · ♥' : '');
+    $('cn').innerHTML = title.split('').map(function (c, i) { return '<i style="transition-delay:' + (i * 40) + 'ms">' + (c === ' ' ? '&nbsp;' : c) + '</i>'; }).join('');
+    $('cc').innerHTML = s[1].split('|').map(function (c) { return '<span class="chip' + (/Imported|Choice|Lover/.test(c) ? ' c-r' : '') + '">' + c + '</span>'; }).join('');
+    T(function () { $('card').classList.add('on'); }, 200);
+    T(function () { $('card').classList.remove('on'); }, 4200);
+    var sleeper = /B/.test(f) ? 'both' : /H/.test(f) ? 'her' : /M/.test(f) ? 'them' : '';
+    T(function () { cap(WX === 'rain' ? 'Rain ticks on the roof as the doors close.' : WX === 'snow' ? 'Snow on the platform. The doors close on the cold.' : 'The doors close. The car is warm and nearly empty.'); }, 1200);
+    T(function () { tgt = 1; plat.mode = 'slide'; lineAt(0); }, 2200);
+    T(function () { $('com').src = face(who, 'happy'); cap(g.line, N); }, 4600);
+    T(function () { $('com').src = face(who, 'neutral'); clock(7); lineAt(1); sign('Harbor Front', 'no stop at this hour', 'pass'); cap('Harbor Front goes by without stopping. The sign slides past, white, then gone.'); }, 7800);
+    T(function () {
+      if (sleeper === 'her' || sleeper === 'both') $('fs').classList.add('nod');
+      if (sleeper === 'them' || sleeper === 'both') $('fc').classList.add('nod');
+      cap(sleeper === 'her' ? 'Solar\'s head dips. Comes back up. Dips.' : sleeper === 'them' ? N + '\'s head dips. ' + (g.p === 'she' ? 'She' : 'He') + ' jerks up and pretends it didn\'t happen.' : sleeper === 'both' ? 'Both of them are losing to the rocking.' : 'They watch the town in the glass and don\'t need to talk.');
+    }, 10500);
+    T(function () { curve(); cap('The long curve. The whole car leans, and they lean with it.'); }, 13500);
+    T(function () {
+      var pr2 = $('pair');
+      if (/h/.test(f)) { pr2.classList.add('lh'); $('com').src = face(who, 'flustered'); }
+      if (/m/.test(f)) { pr2.classList.add('lm'); }
+      cap(/h/.test(f) && /m/.test(f) ? 'They end up leaning on each other, like two books on a shelf.' : /h/.test(f) ? 'She gives up and leans on ' + N + '. ' + (g.p === 'she' ? 'She' : 'He') + ' holds very still.' : /m/.test(f) ? N + ' leans in until ' + pr + ' shoulder is against hers.' : 'Neither of them moves closer. Neither moves away.');
+    }, 15500);
+    T(function () { F.classList.add('tun'); clock(15); cap(V === 'C' ? 'The tunnel. The town is gone and the glass is only the two of them.' : 'The tunnel. Orange lamps, very fast. The window goes black.'); }, 19000);
+    T(function () {
+      F.classList.remove('tun');
+      if (sleeper === 'her' || sleeper === 'both') $('fs').classList.replace('nod', 'out');
+      if (sleeper === 'them' || sleeper === 'both') $('fc').classList.replace('nod', 'out');
+      if (sleeper) cap(sleeper === 'her' ? 'She\'s asleep.' : sleeper === 'them' ? N + ' is asleep.' : 'They\'re both asleep.');
+    }, 23500);
+    T(function () { clock(21); lineAt(2); sign('Paulownia', 'nobody gets on', 'pass'); }, 26000);
+    T(function () { clock(27); lineAt(3); sign('Iwatodai', 'her stop', 'arrive'); cap('Iwatodai, slowing. The platform lights come in one by one.'); }, 29000);
+    T(function () {
+      clock(29); var e = $('end');
+      var endl = sleeper === 'her' ? N + ' wakes her one stop early. On purpose, ' + (g.p === 'she' ? 'she' : 'he') + ' says.' : sleeper === 'them' ? 'She has to wake ' + N + ' up. It takes three tries.' : sleeper === 'both' ? 'They nearly miss it. The doors are already chiming.' : 'Down the stairs together, into the cold.';
+      e.innerHTML = '<div><b>Iwatodai</b><p>' + endl + '</p><span class="tk">Ride ticket · ' + title + ' · to the album</span><button type="button" id="re">Ride again</button></div>';
+      e.classList.add('on'); $('re').onclick = function (ev) { ev.stopPropagation(); play(); };
+      F.classList.remove('playing');
+    }, 33500);
+  }
+  F.addEventListener('click', function (e) { if (e.target.closest('.end')) return; if (!F.classList.contains('playing')) play(); });
+  F.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
+  $('go').onclick = function () { play(); };
+  function syncWx() { document.querySelectorAll('[data-w]').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.w === WX); }); }
+  document.querySelectorAll('[data-v]').forEach(function (b) { b.onclick = function () { V = b.dataset.v; document.querySelectorAll('[data-v]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); reset(); }; });
+  document.querySelectorAll('[data-w]').forEach(function (b) { b.onclick = function () { WX = b.dataset.w; syncWx(); reset(); }; });
+
+  // ── the scene list ──
+  ORDER.forEach(function (id) {
+    var b = document.createElement('button'); b.type = 'button'; b.dataset.p = id; b.setAttribute('aria-pressed', id === who);
+    var rc = WHO[id].S.filter(function (s) { return s[0][0] === '♥'; }).length;
+    b.innerHTML = '<img src="' + face(id, 'neutral') + '" alt="">' + WHO[id].n + ' <small>' + WHO[id].S.length + (rc ? ' · ' + rc + '♥' : '') + '</small>';
+    b.onclick = function () { who = id; si = 0; document.querySelectorAll('#whoRow button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); reset(); };
+    $('whoRow').appendChild(b);
+  });
+  function kind(c) { return /Imported/.test(c) ? 'k-imp' : /Choice|Lover/.test(c) ? 'k-ch' : /Rain|Snow/.test(c) ? 'k-wx' : ''; }
+  function renderList() {
+    var g = WHO[who];
+    $('slist').innerHTML = g.S.map(function (s, i) {
+      var r = s[0][0] === '♥';
+      return '<button type="button" class="sc' + (i === si ? ' now' : '') + '" data-i="' + i + '"><span class="no">' + (i + 1) + '</span><b>' + s[0].replace('♥', '') + (r ? '<span class="hrt">♥</span>' : '') + '</b><span class="cs">' +
+        s[1].split('|').map(function (c) { return '<span class="' + kind(c) + '">' + c + '</span>'; }).join('') + '</span></button>';
+    }).join('');
+    var rc = g.S.filter(function (s) { return s[0][0] === '♥'; }).length;
+    $('scount').textContent = g.n + ': ' + g.S.length + ' rides' + (rc ? ', ' + rc + ' of them for romance only' : ' (friendship)') + '. All eight people here: ' + ORDER.reduce(function (a, id) { return a + WHO[id].S.length; }, 0) + ' rides.';
+  }
+  $('slist').addEventListener('click', function (e) { var b = e.target.closest('.sc'); if (!b) return; si = +b.dataset.i; play(); $('F').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'center' }); });
+
+  // ── rarity: a sample June 2010 ──
+  var seed = 7, R = { late: 1, nights: 1, once: 1, rest: 1, roll: 0 };
+  var PRE = { every: {}, rare: { late: 1, nights: 1, once: 1, rest: 1 }, very: { late: 1, nights: 1, once: 1, rest: 1, roll: 1 } };
+  function rng(s) { return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+  function month() {
+    var r = rng(seed * 7919 + 13), days = [];
+    for (var d = 1; d <= 30; d++) {
+      var wd = (d + 1) % 7, wknd = wd === 5 || wd === 6, rain = r() < .5, out = r() < (wknd ? .6 : .3), p = ORDER[Math.floor(r() * ORDER.length)], late = r() < .55, roll = r();
+      days.push({ d: d, wd: wd, wknd: wknd, rain: rain, moonEve: d === 25, moon: d === 26, out: out && d !== 26, p: p, late: late, roll: roll });
+    }
+    return days;
+  }
+  function evalMonth(days) {
+    var seen = {}, lastFire = -99, n = 0, outs = 0;
+    days.forEach(function (x) {
+      x.fire = false; if (!x.out) return; outs++;
+      if (R.late && !x.late) return;
+      if (R.nights && !(x.wknd || x.rain || x.moonEve)) return;
+      if (R.once && seen[x.p]) return;
+      if (R.rest && x.d - lastFire < 7) return;
+      if (R.roll && x.roll > .34) return;
+      x.fire = true; seen[x.p] = 1; lastFire = x.d; n++;
+    });
+    return { n: n, outs: outs };
+  }
+  var DAYS;
+  function renderCal() {
+    DAYS = month(); var res = evalMonth(DAYS);
+    var h = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(function (x) { return '<span class="dw">' + x + '</span>'; }).join('');
+    for (var b = 0; b < 2; b++) h += '<span class="day blank"></span>';
+    DAYS.forEach(function (x) {
+      h += '<span class="day' + (x.out ? ' out' : '') + (x.fire ? ' fire' : '') + '"' + (x.fire ? ' tabindex="0" role="button" data-d="' + x.d + '" aria-label="June ' + x.d + ': ride with ' + WHO[x.p].n + '"' : '') + '><span class="n">' + x.d + '</span>' +
+        (x.moon ? '<i class="moon" title="full moon"></i>' : x.rain ? '<i class="wxi" title="rain"></i>' : '') +
+        (x.out ? '<span class="o' + (x.late ? ' late' : '') + '">' + WHO[x.p].n + '</span>' : '') + '</span>';
+    });
+    $('cal').innerHTML = h;
+    var yr = Math.round(res.n * 10.5);
+    $('sum').innerHTML = '<b>' + res.n + '</b> ride' + (res.n === 1 ? '' : 's') + ' this June, out of ' + res.outs + ' late outings. Over the year that\'s about <b>' + yr + '</b>' +
+      (yr > 60 ? ': too many, it would get old.' : yr > 30 ? ': often enough to look forward to.' : yr > 12 ? ': rare enough to feel like a treat.' : ': very rare. Seeing all 100 scenes would take several playthroughs.');
+  }
+  function syncRules() { document.querySelectorAll('[data-r]').forEach(function (i) { i.checked = !!R[i.dataset.r]; }); }
+  document.querySelectorAll('[data-r]').forEach(function (i) { i.onchange = function () { R[i.dataset.r] = i.checked ? 1 : 0; document.querySelectorAll('[data-p]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); renderCal(); }; });
+  document.querySelectorAll('#presets [data-p]').forEach(function (b) { b.onclick = function () { R = Object.assign({ late: 0, nights: 0, once: 0, rest: 0, roll: 0 }, PRE[b.dataset.p]); syncRules();
+    document.querySelectorAll('#presets [data-p]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); renderCal(); }; });
+  $('reroll').onclick = function () { seed++; renderCal(); };
+  function fromDay(el) {
+    var x = DAYS[+el.dataset.d - 1]; who = x.p;
+    document.querySelectorAll('#whoRow button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.p === who); });
+    var S = WHO[who].S, pick = 0;
+    if (x.rain) S.forEach(function (s, i) { if (/Raining/.test(s[1]) && s[0][0] !== '♥') pick = i; });
+    else pick = Math.min(S.length - 1, 1 + (x.d % 4));
+    si = pick; WX = x.rain ? 'rain' : ''; syncWx(); play();
+    F.scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'center' });
+  }
+  $('cal').addEventListener('click', function (e) { var d = e.target.closest('.day.fire'); if (d) fromDay(d); });
+  $('cal').addEventListener('keydown', function (e) { var d = e.target.closest('.day.fire'); if (d && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); fromDay(d); } });
+  syncRules(); renderCal(); reset();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Headcount</title>
+<!-- DESIGN MOCKUP ONLY (Nov 28 2026). At the bottom of a Well floor, before the stairs, the party counts off by name. A few seconds,
+     three ways: A one voice too many (a fifth name card in the dark), B one too few (a member's "Four" comes from behind the party
+     while he stands in line), C the echo (every number answered twice, and the last echo is Solar's own). Then Count again / Take
+     the stairs. Spoiler-free: no lore, only presence and name cards.
+     Art used as itself: the side-on walk sprites (equinox/art/walk, idle / scared / walk), Equinox faces, the Well's steps backdrop.
+     ART TO MAKE (optional): a count-off sheet per fighter (hand up, a nod), a whole-body turn-around sheet. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.room { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eqx-well-steps.webp) center 55% / cover; filter: brightness(.5) saturate(.8); }
+.spr { position: absolute; z-index: 3; max-width: none; pointer-events: none; transition: filter .4s; }
+.spr.dim { filter: brightness(.55); }
+/* the lantern's pool, and the dark round it (one hole that can travel) */
+.dark { position: absolute; inset: 0; z-index: 5; pointer-events: none;
+  background: radial-gradient(ellipse var(--lr, 30cqw) calc(var(--lr, 30cqw) * 1.15) at var(--lx, 55%) var(--ly, 62%), rgba(10, 3, 4, 0) 0 35%, rgba(10, 3, 4, .78) 72%, rgba(5, 1, 2, .985) 100%); }
+.glow { position: absolute; inset: 0; z-index: 6; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(ellipse 22cqw 26cqh at var(--lx, 55%) 70%, rgba(255, 90, 95, .13), transparent 70%); }
+
+/* name cards over heads */
+.nc { position: absolute; z-index: 12; display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: .8cqw; align-items: center;
+  padding: .8cqh 1.2cqw .8cqh .7cqw; background: rgba(10, 3, 4, .92); border-top: .4cqh solid var(--red); transform: translate(-50%, 1.6cqh) rotate(-2deg); opacity: 0;
+  clip-path: polygon(0 0, 100% 4%, 97% 100%, 2% 96%); transition: opacity .25s, transform .4s var(--spring); white-space: nowrap; }
+.nc.on { opacity: 1; transform: translate(-50%, 0) rotate(-2deg); }
+.nc .ph { grid-row: 1 / 3; position: relative; width: 6.4cqh; height: 6.4cqh; overflow: hidden; background: var(--deep); clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); }
+.nc .ph img { position: absolute; left: 50%; top: -4%; width: 175%; max-width: none; transform: translateX(-50%); }
+.nc .no { font: italic 900 4.4cqh/.9 var(--loud); color: var(--red); }
+.nc .nm { font: italic 800 2.2cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; color: var(--bone); }
+.nc.ghost { background: rgba(5, 1, 2, .8); border-top-color: var(--crim); filter: blur(.08cqh); }
+.nc.ghost .ph { background: repeating-linear-gradient(0deg, #1a0508 0 .3cqh, #3a0a10 .3cqh .5cqh, #0a0304 .5cqh .9cqh); animation: static .25s steps(3) infinite; }
+.nc.ghost .ph img { opacity: .25; filter: grayscale(1) contrast(2) brightness(.6); }
+.nc.ghost .no { color: var(--crim); } .nc.ghost .nm { color: var(--ash); letter-spacing: .3em; }
+.nc.wait .no { color: var(--ash); } .nc.wait .ph img { filter: brightness(.35); }
+.nc.out { opacity: 0 !important; transition: opacity 1.2s; }
+@keyframes static { 50% { background-position: 0 .4cqh; } }
+
+/* subtitles + navigator (the First sighting cut-in) */
+.sub { position: absolute; z-index: 20; left: 50%; bottom: 3.4cqh; transform: translateX(-50%); max-width: 70cqw; padding: 1cqh 1.8cqw; background: rgba(10, 3, 4, .82);
+  font: 500 2.8cqh/1.3 var(--body); text-align: center; opacity: 0; transition: opacity .2s; }
+.sub.on { opacity: 1; }
+.sub b { font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .18em; text-transform: uppercase; color: var(--red2); margin-right: .8cqw; }
+.sub i { color: var(--ash); }
+.nav { position: absolute; z-index: 20; left: 2.4cqw; top: 3cqh; display: flex; align-items: center; gap: 1.2cqw; max-width: 58cqw; opacity: 0; transform: translateX(-3cqw); transition: opacity .2s, transform .3s var(--spring); }
+.nav.on { opacity: 1; transform: none; }
+.nav .f { position: relative; width: 10cqh; height: 10cqh; flex: none; overflow: hidden; background: var(--deep); border: .3cqh solid var(--crim); clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); }
+.nav .f img { position: absolute; left: 50%; top: -6%; width: 180%; max-width: none; transform: translateX(-50%); filter: saturate(.7); }
+.nav .f::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(10, 3, 4, .45) 0 .3cqh, transparent .3cqh .7cqh); }
+.nav .t { padding: 1.1cqh 1.5cqw; background: rgba(18, 4, 6, .9); border-left: .4cqw solid var(--red); font: 500 2.7cqh/1.3 var(--body); }
+.nav .t b { display: block; font: italic 900 1.9cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--red2); margin-bottom: .6cqh; }
+
+/* the choice */
+.ch { position: absolute; z-index: 22; right: 3cqw; top: 50%; display: flex; flex-direction: column; gap: 1.2cqh; opacity: 0; transform: translate(3cqw, -50%); pointer-events: none; transition: opacity .25s, transform .4s var(--spring); }
+.ch.on { opacity: 1; transform: translate(0, -50%); pointer-events: auto; }
+.ch button { padding: 1.3cqh 2cqw 1.1cqh; font: italic 900 3cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; background: var(--deep); border: .2cqh solid var(--clot);
+  clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
+.ch button:hover, .ch button:focus-visible { background: var(--red); color: var(--ink); border-color: var(--red); }
+.res { position: absolute; z-index: 22; left: 50%; top: 42%; transform: translate(-50%, -50%); font: italic 900 4.4cqh/1.1 var(--loud); letter-spacing: .08em; text-transform: uppercase; text-align: center;
+  color: var(--bone); text-shadow: .2cqh .2cqh 0 var(--clot); opacity: 0; transition: opacity .6s; pointer-events: none; max-width: 70cqw; }
+.res.on { opacity: 1; }
+
+.hint { position: absolute; z-index: 25; left: 50%; top: 46%; transform: translate(-50%, -50%); padding: 1.6cqh 2.4cqw; border: .2cqh dashed var(--crim); background: rgba(10, 3, 4, .7);
+  font: italic 900 3.4cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--bone); text-align: center; }
+.hint small { display: block; margin-top: 1cqh; font: 600 1.7cqh/1 var(--body); letter-spacing: .12em; color: var(--ash); }
+.frame.playing .hint { display: none; }
+.tag { position: absolute; z-index: 26; right: 2.4cqw; bottom: 2.4cqh; padding: .6cqh 1cqw; border: .15cqh dashed var(--red2); background: rgba(10, 3, 4, .7);
+  font: 600 1.5cqh/1.25 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--red2); max-width: 30cqw; }
+.floor { position: absolute; z-index: 26; right: 2.4cqw; top: 3cqh; font: italic 800 1.9cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--ash); }
+.frame.shake { animation: shake .35s steps(2); }
+@keyframes shake { 25% { transform: translate(-.5cqw, .3cqh); } 50% { transform: translate(.4cqw, -.4cqh); } 75% { transform: translate(-.2cqw, .2cqh); } }
+@media (max-width: 720px) {
+  .nc { padding: .6cqh .9cqw .6cqh .5cqw; } .nc .ph { width: 4.6cqh; height: 4.6cqh; } .nc .no { font-size: 3.2cqh; } .nc .nm { font-size: 1.6cqh; letter-spacing: .08em; }
+  .sub { max-width: 92cqw; font-size: 2.2cqh; } .nav { max-width: 92cqw; } .nav .t { font-size: 2.1cqh; } .nav .f { width: 7cqh; height: 7cqh; }
+  .ch { top: auto; bottom: 12cqh; right: 50%; transform: translate(50%, 2cqh); flex-direction: row; } .ch.on { transform: translate(50%, 0); }
+  .ch button { font-size: 2.4cqh; } .tag { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .frame.shake { animation: none; } .nc.ghost .ph { animation: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="./">‹ All ideas</a>
+  <span class="kick">Equinox · idea 38 · the Well</span>
+  <h1>The <span>headcount</span></h1>
+  <p>Before the stairs, the party counts off by name, like they always do. Every name gets a card over its head. Tonight the count doesn't come out right.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" tabindex="0" aria-label="The headcount. Click or press Enter to play.">
+    <i class="room"></i>
+    <div id="lay"></div>
+    <i class="dark"></i><i class="glow"></i>
+    <div id="cards"></div>
+    <div class="nav" id="nav"><span class="f"><img id="navf" src="" alt=""></span><span class="t"><b></b><span></span></span></div>
+    <div class="sub" id="sub" aria-live="polite"></div>
+    <div class="ch" id="ch"><button type="button" data-c="again">Count again</button><button type="button" data-c="stairs">Take the stairs</button></div>
+    <div class="res" id="res"></div>
+    <div class="hint">Count off before the stairs<small>Click · Enter</small></div>
+    <span class="floor" id="fl">B9F · at the way down</span>
+    <div class="tag">Art used as itself: the walk sprites and faces. Optional art to make: a count-off sheet per fighter</div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cv"><span class="lbl">Count</span>
+    <button type="button" data-v="A" aria-pressed="true">A · One too many</button><button type="button" data-v="B" aria-pressed="false">B · One too few</button><button type="button" data-v="C" aria-pressed="false">C · The echo</button></div>
+  <div class="ctrl" id="cp"><span class="lbl">Party</span>
+    <button type="button" data-p="0" aria-pressed="true">Haechan · Jungwon · Akihiko</button><button type="button" data-p="1" aria-pressed="false">Haechan · Minji · Koromaru</button>
+    <button type="button" data-n="fuuka" aria-pressed="true">Navigator: Fuuka</button><button type="button" data-n="chenle" aria-pressed="false">Chenle</button>
+    <button type="button" id="replay">↻ Replay</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>A three-to-six-second beat at the way down, played rarely (about one floor in ten, never twice in a night, never on a guardian floor). Normally the count-off is a tiny ritual that plays in a second or not at all; it only matters because, now and then, it goes wrong. Nothing attacks. It just doesn't add up.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>One too many.</strong> Four names, four cards. Then a fifth card in the dark behind them: "Five." No face, no name. The light swings back and finds the floor. The navigator only ever reads four.</li>
+      <li><b class="opt">B</b><strong>One too few.</strong> The count stops at three. The fourth stands right there in line, his card blank. Then "Four." comes from the dark, in his voice, with his face on the card. He says he said it.</li>
+      <li><b class="opt">C</b><strong>The echo.</strong> Every number is answered twice: the second card a beat late, darker, further back. When the count is over, one more echo: "One." It's Solar's.</li>
+    </ul>
+    <p><strong>Count again</strong> plays it once more, worse (the extra voice is closer, or the echo comes first). <strong>Take the stairs</strong> walks the party off; one card stays behind in the dark and changes its number to 1. Koromaru counts with a bark and is never the one who goes missing.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none needed (walk idle / scared / walk sheets and the Equinox faces work as is). Optional, about 16 sheets: a count-off sheet per fighter (transparent, 3 × 2, side-on facing right: a hand up, a nod, a glance down the line, then a whole-body turn to face the dark; head and body always facing the same way). Optional: one static "no signal" face tile for the blank card.</p>
+    <p><strong>Code: small.</strong> A short overlay that plays at the stairs panel before "Go on down" (an Equinox hook, default-off), reading the current party; a rarity roll in the save (seen count, last floor); lines as data per member and navigator.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. A, B or C, or all three rotating (a different one each time it rolls)?<br>2. How rare: about one floor in ten, or once a block?<br>3. Does the navigator speak in it, or stay silent until the party is on the stairs?</div>
+  </div>
+</section>
+<script src="../../assets/femc/equinox/art/walk/index.js?v=8"></script>
+<script src="../../assets/femc/equinox/data/walk-place.js?v=1"></script>
+<script>
+(function () {
+  var F = document.getElementById('F'), LAY = document.getElementById('lay'), CARDS = document.getElementById('cards');
+  var A = '../../assets/femc/', P = A + 'portraits/', WI = window.EQX_WALK_INDEX || {}, WP = window.EQX_WALK_PLACE || {};
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)'), GROUND = .86;
+
+  /* ── side-on sprites (sizes from walk/index.js + walk-place.js, as the real walk draws them) ── */
+  var SP = [];
+  function kindOf(id, k) { var c = WI[id] || {}; return c[k] ? k : (c.idle && k !== 'walk' ? 'idle' : 'walk'); }
+  function Spr(id, kind, x, face) { var im = new Image(); im.className = 'spr'; im.alt = ''; LAY.appendChild(im); var o = { el: im, id: id, x: x, face: face || 1, f: 0, t: 0 }; SP.push(o); setK(o, kind); return o; }
+  function setK(o, k, fps, once) { k = kindOf(o.id, k); if (o.kind !== k) { o.kind = k; o.f = 0; } o.fps = fps || (k === 'walk' ? 9 : k === 'idle' ? 3 : 8); o.once = !!once; draw(o); }
+  function sh(o) { return WI[o.id][o.kind]; }
+  function draw(o) {
+    var s = sh(o), c = WI[o.id], p = WP[o.id] || {}, ps = (p['*'] || {}).s || 1, pk = (p[o.kind] || {}).s || 1;
+    var W = F.clientWidth, H = F.clientHeight, tall = H * (W < H ? .26 : .36);
+    var sc = tall * c.s * ps * pk / s.fig, ax = o.face > 0 ? s.ax : s.w - s.ax;
+    o.el.src = A + 'equinox/art/walk/' + o.id + '-' + o.kind + '-' + o.f + '.webp?v=' + s.v;
+    o.el.style.width = s.w * sc + 'px'; o.el.style.height = s.h * sc + 'px';
+    o.el.style.left = (o.x * W - ax * sc) + 'px'; o.el.style.top = (H * GROUND - s.gy * sc) + 'px';
+    o.el.style.transform = o.face > 0 ? '' : 'scaleX(-1)';
+    o.head = H * GROUND - c.s * ps * tall;  // y of the top of the head, px
+  }
+  function preload(id) { Object.keys(WI[id] || {}).forEach(function (k) { var s = WI[id][k]; if (s && s.n) for (var i = 0; i < s.n; i++) (new Image()).src = A + 'equinox/art/walk/' + id + '-' + k + '-' + i + '.webp?v=' + s.v; }); }
+  (function loop(t) {
+    SP.forEach(function (o) {
+      if (RM.matches && !o.once) return;
+      if (t - o.t < 1000 / o.fps) return; o.t = t;
+      var n = o.kind === 'idle' ? 3 : sh(o).n; if (o.once && o.f >= n - 1) return; o.f = (o.f + 1) % n; draw(o);
+    });
+    requestAnimationFrame(loop);
+  })(0);
+  if (window.ResizeObserver) new ResizeObserver(function () { SP.forEach(draw); place(); }).observe(F);
+
+  /* ── data ── */
+  var PARTIES = [
+    { ids: ['solar', 'haechan', 'jungwon', 'akihiko'], gone: 3 },
+    { ids: ['solar', 'haechan', 'minji', 'koromaru'], gone: 2 }];
+  var NAME = { solar: 'Solar', haechan: 'Haechan', jungwon: 'Jungwon', akihiko: 'Akihiko', minji: 'Minji', koromaru: 'Koromaru' };
+  var WORD = ['One.', 'Two.', 'Three.', 'Four.'];
+  var NAV = { fuuka: 'Fuuka', chenle: 'Chenle' };
+  var LINES = {
+    A: { fuuka: ['I’m reading four of you.', '…Only four. I’ve only ever read four.'], chenle: ['Four. I’ve got four dots.', 'Who said five. Seriously, who said five.'] },
+    B: { fuuka: ['Someone didn’t answer.', 'That came from behind you. All of it.'], chenle: ['Count’s stuck on three, guys.', 'Okay, that voice was NOT next to you.'] },
+    C: { fuuka: ['There’s an echo on this floor.', 'There shouldn’t be. The walls down there are soft.'], chenle: ['Why is it doing that.', 'Solar. Did you say one twice?'] } };
+  var XS = { wide: [.68, .56, .45, .34], tall: [.8, .62, .45, .28] };
+
+  var v = 'A', pi = 0, nav = 'fuuka', again = 0, T = [], party = [], cards = [], busy = false, gen = 0;
+  function later(ms, fn) { var g = gen; T.push(setTimeout(function () { if (g === gen) fn(); }, RM.matches ? Math.min(ms, 400) : ms)); }
+  function L(x, r) { F.style.setProperty('--lx', x * 100 + '%'); F.style.setProperty('--lr', r + 'cqw'); }
+  function sub(who, txt) { var s = document.getElementById('sub'); if (!txt) { s.classList.remove('on'); return; } s.innerHTML = (who ? '<b>' + who + '</b>' : '<b>—</b>') + txt; s.classList.add('on'); }
+  function say(i) {
+    var n = document.getElementById('nav'); if (i == null) { n.classList.remove('on'); return; }
+    var t = LINES[v][nav][i]; document.getElementById('navf').src = P + nav + '-equinox/' + (i ? 'surprised' : 'serious') + '.webp';
+    n.querySelector('b').textContent = NAV[nav]; n.querySelector('.t span').textContent = t; n.classList.add('on');
+  }
+  function xs() { return F.clientWidth < F.clientHeight ? XS.tall : XS.wide; }
+
+  /* a name card: num, id (face) or null, at x (0-1), y px (null = over member i's head) */
+  function card(o) {
+    var d = document.createElement('div'); d.className = 'nc' + (o.ghost ? ' ghost' : '') + (o.wait ? ' wait' : '');
+    d.innerHTML = '<span class="ph">' + (o.id ? '<img src="' + P + o.id + '-equinox/' + (o.face || 'neutral') + '.webp" alt="">' : '') + '</span><b class="no">' + o.no + '</b><span class="nm">' + (o.name || '— —') + '</span>';
+    CARDS.appendChild(d); o.el = d; cards.push(o); place(); requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add('on'); }); });
+    return o;
+  }
+  function place() {
+    var W = F.clientWidth, H = F.clientHeight;
+    cards.forEach(function (o) {
+      var top = o.m != null && party[o.m] ? party[o.m].head - H * .13 : H * (o.y || .3);
+      o.el.style.left = (o.m != null && party[o.m] ? party[o.m].x : o.x) * W + 'px'; o.el.style.top = top + 'px';
+    });
+  }
+  function reset() {
+    T.forEach(clearTimeout); T = []; gen++; busy = false;
+    LAY.innerHTML = ''; CARDS.innerHTML = ''; SP = []; cards = []; party = [];
+    var P0 = PARTIES[pi], X = xs();
+    P0.ids.forEach(function (id, i) { preload(id); party.push(Spr(id, 'idle', X[i], 1)); });
+    F.className = 'frame'; L(.52, 30); sub(); say(); document.getElementById('ch').classList.remove('on'); document.getElementById('res').classList.remove('on');
+  }
+  function word(i) { return party[i].id === 'koromaru' ? '<i>(one sharp bark)</i>' : WORD[i]; }
+  function look(face) { party.forEach(function (o) { o.face = face; draw(o); }); }
+  // the lantern stays with the party: a swing toward the dark widens the pool to take in both
+  function toward(x) { swing((x + .52) / 2, 30 + Math.abs(.52 - x) * 60, 900); }
+  function swing(x, r, ms) {
+    var g = gen, t0 = performance.now(), x0 = parseFloat(F.style.getPropertyValue('--lx')) / 100 || .52, r0 = parseFloat(F.style.getPropertyValue('--lr')) || 30;
+    if (RM.matches) { L(x, r); return; }
+    (function step(t) { if (g !== gen) return; var k = Math.min(1, (t - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; L(x0 + (x - x0) * e, r0 + (r - r0) * e); if (k < 1) requestAnimationFrame(step); })(t0);
+  }
+
+  function play() {
+    if (busy) return; reset(); busy = true; F.classList.add('playing');
+    var P0 = PARTIES[pi], lead = party[1].id === 'koromaru' ? 0 : 1, t = 0, gap = 950;
+    later(t, function () { sub(NAME[party[lead].id], 'Headcount. Then stairs.'); }); t += 1300;
+    var stop = v === 'B' ? P0.gone : 4;
+    for (var i = 0; i < stop; i++) (function (i, at) {
+      if (v === 'C' && again) later(at - 300, function () { echo(i); });
+      later(at, function () { card({ no: i + 1, id: party[i].id, name: NAME[party[i].id], m: i }); sub(NAME[party[i].id], word(i)); });
+      if (v === 'C' && !again) later(at + 480, function () { echo(i); });
+    })(i, t + i * gap);
+    t += stop * gap + 300;
+    if (v === 'A') {
+      later(t, function () { sub(); say(0); });
+      later(t + 900, function () { card({ no: 5, ghost: 1, x: again ? party[3].x - .09 : .1, y: again ? null : .44 }); sub('', 'Five.'); F.classList.add('shake'); if (again) cards[cards.length - 1].y = (party[3].head / F.clientHeight) - .05; place(); });
+      later(t + 2100, function () { look(-1); setK(party[0], 'scared', 7, true); if (party[3].id === 'koromaru') sub('Koromaru', '<i>(a low growl at the dark)</i>'); else sub(); toward(again ? party[3].x - .09 : .12); });
+      later(t + 3100, function () { cards[cards.length - 1].el.classList.add('out'); say(1); });
+      later(t + 4300, end);
+    } else if (v === 'B') {
+      var g = P0.gone, gid = party[g].id;
+      later(t, function () { card({ no: g + 1, id: gid, name: NAME[gid], m: g, wait: 1, face: 'neutral' }); sub('', '<i>…</i>'); say(0); });
+      later(t + 1500, function () { toward(party[g].x); sub(NAME[party[lead === g ? 0 : lead].id], NAME[gid] + '?'); });
+      later(t + 2700, function () { var X = again ? party[g].x - .1 : .07; card({ no: g + 1, id: gid, name: NAME[gid], x: X, y: again ? null : .46 }); if (again) cards[cards.length - 1].y = party[g].head / F.clientHeight - .02; place(); sub(NAME[gid], WORD[g]); F.classList.add('shake'); });
+      later(t + 3600, function () { look(-1); setK(party[0], 'scared', 7, true); toward(again ? party[g].x - .1 : .1); });
+      later(t + 4500, function () { cards[cards.length - 1].el.classList.add('out'); swing(.52, 30, 900); look(1); cards[cards.length - 2].el.classList.remove('wait'); cards[cards.length - 2].el.querySelector('.no').textContent = g + 1; });
+      later(t + 5300, function () { sub(NAME[gid], 'What? I said ' + WORD[g].replace('.', '').toLowerCase() + '.'); say(1); });
+      for (var j = g + 1; j < party.length; j++) (function (j, at) { later(at, function () { card({ no: j + 1, id: party[j].id, name: NAME[party[j].id], m: j }); sub(NAME[party[j].id], word(j)); }); })(j, t + 6500 + (j - g - 1) * 900);
+      later(t + 6600 + (party.length - g - 1) * 900, end);
+    } else {
+      later(t + 700, function () { sub(); say(0); });
+      later(t + 1900, function () { card({ no: 1, ghost: 1, id: 'solar', name: 'Solar', x: again ? party[0].x - .07 : .16, y: .52, face: 'neutral' }); if (again) cards[cards.length - 1].y = party[0].head / F.clientHeight - .03; place(); sub('Solar', 'One.'); F.classList.add('shake'); });
+      later(t + 3000, function () { look(-1); setK(party[0], 'scared', 7, true); toward(.14); sub(); });
+      later(t + 3900, function () { cards.forEach(function (c) { if (c.ghost) c.el.classList.add('out'); }); say(1); });
+      later(t + 5100, end);
+    }
+  }
+  function echo(i) {
+    var X = .05 + (i % 2) * .09, Y = .2 + i * .1;
+    card({ no: i + 1, ghost: 1, id: party[i].id, name: NAME[party[i].id], x: X, y: Y });
+  }
+  function end() { busy = false; document.getElementById('ch').classList.add('on'); }
+  F.addEventListener('click', function (e) {
+    var c = e.target.closest('[data-c]');
+    if (c) {
+      document.getElementById('ch').classList.remove('on');
+      if (c.dataset.c === 'again') { again = 1; play(); return; }
+      gen++; T = []; var g = gen; say(); sub();
+      var lone = cards.filter(function (k) { return k.ghost || k.x != null; }).pop() || card({ no: 5, ghost: 1, x: .1, y: .44 });
+      lone.el.classList.remove('out'); lone.el.classList.add('on');
+      party.forEach(function (o) { o.face = 1; setK(o, 'walk'); });
+      cards.forEach(function (k) { if (k !== lone) k.el.classList.add('out'); });
+      swing(1.1, 30, 2600);
+      var t0 = performance.now(), x0 = party.map(function (o) { return o.x; });
+      (function step(t) {
+        if (g !== gen) return; var k = Math.min(1, (t - t0) / (RM.matches ? 1 : 2600));
+        party.forEach(function (o, i) { o.x = x0[i] + k * .7; draw(o); }); if (k < 1) requestAnimationFrame(step);
+        else setTimeout(function () { if (g !== gen) return; lone.el.querySelector('.no').textContent = '1'; var r = document.getElementById('res'); r.textContent = 'B10F'; r.classList.add('on'); }, 700);
+      })(t0);
+      return;
+    }
+    if (!busy && !F.classList.contains('playing')) { again = 0; play(); }
+  });
+  F.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('button')) { e.preventDefault(); again = 0; busy = false; play(); } });
+  document.getElementById('replay').addEventListener('click', function () { again = 0; busy = false; play(); });
+  function group(el, attr, fn) {
+    el.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-' + attr + ']'); if (!t) return;
+      el.querySelectorAll('[data-' + attr + ']').forEach(function (x) { x.setAttribute('aria-pressed', x === t); });
+      fn(t.dataset[attr]); again = 0; reset();
+    });
+  }
+  group(document.getElementById('cv'), 'v', function (x) { v = x; });
+  group(document.getElementById('cp'), 'p', function (x) { pi = +x; });
+  group(document.getElementById('cp'), 'n', function (x) { nav = x; });
+  reset();
+})();
+</script>
+</body>
+</html>

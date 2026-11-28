@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>It Stops When You Stop</title>
+<!-- DESIGN MOCKUP ONLY (Nov 28 2026). Side-on, in a Well corridor: hold to walk, let go to stop. Footsteps behind the party match
+     theirs, step for step; when they stop, it takes one more. With no audio, the steps are shown: a step strip (party / behind),
+     dust at the feet, wet prints on the floor at the edge of the light. Three ways: A one more step, B closer every time (the fourth
+     stop it's right there, and the party won't stop again), C from ahead (the prints are in front of them, coming the other way).
+     Spoiler-free: the presence is the Well's follower (existing walk art), no lore. Koromaru notices; he's never menaced.
+     Art used as itself: the side-on walk sprites, the follower's frames, a Well backdrop. ART TO MAKE: a footprint decal sheet;
+     optional: a whole-body turn-around sheet per fighter, Koromaru's sit-and-stare. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.frame { touch-action: none; user-select: none; -webkit-user-select: none; }
+.wall { position: absolute; inset: 0 0 14% 0; background: url(../../assets/femc/bg/eqx-well-lockers.webp) 0 50% / auto 100% repeat-x; filter: brightness(.38) saturate(.8) blur(.15cqh); }
+.floorp { position: absolute; left: 0; right: 0; top: 84%; bottom: 0; background:
+  repeating-linear-gradient(90deg, rgba(10, 3, 4, .55) 0 .25cqw, transparent .25cqw 9cqw), linear-gradient(#2a0509, #0a0304 90%); background-position: 0 0; }
+.spr { position: absolute; z-index: 4; max-width: none; pointer-events: none; }
+.dark { position: absolute; inset: 0; z-index: 6; pointer-events: none; transition: --lx 1s;
+  background: radial-gradient(ellipse 36cqw 46cqh at var(--lx, 56%) 64%, rgba(10, 3, 4, 0) 0 40%, rgba(10, 3, 4, .8) 78%, rgba(5, 1, 2, .985) 100%); }
+.glow { position: absolute; inset: 0; z-index: 7; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(ellipse 18cqw 22cqh at var(--lx, 56%) 78%, rgba(255, 90, 95, .12), transparent 70%); }
+/* prints: wet, flat on the floor; dust at the party's feet */
+#prints { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
+.fp { position: absolute; width: 2.4cqw; height: 1.1cqh; border-radius: 50%; background: radial-gradient(ellipse at 40% 40%, rgba(255, 90, 95, .5), rgba(143, 11, 31, .65) 45%, rgba(42, 5, 9, .2) 80%, transparent);
+  transform: translate(-50%, -50%) scaleX(var(--d, 1)); opacity: 0; animation: print 6s ease-out forwards; }
+.fp::after { content: ""; position: absolute; right: -.5cqw; top: 10%; width: .8cqw; height: .7cqh; border-radius: 50%; background: rgba(143, 11, 31, .6); }
+.fp.ahead::after { right: auto; left: -.5cqw; }
+.fp.keep { animation: printk 1.2s ease-out forwards; }
+@keyframes print { 0% { opacity: 0; } 8% { opacity: .9; } 70% { opacity: .55; } 100% { opacity: 0; } }
+@keyframes printk { 0% { opacity: 0; } 15% { opacity: .95; } 100% { opacity: .55; } }
+.dust { position: absolute; z-index: 5; width: 3cqw; height: 1.4cqh; border-radius: 50%; background: radial-gradient(rgba(154, 127, 124, .35), transparent 70%); transform: translate(-50%, -50%); animation: dust .7s ease-out forwards; pointer-events: none; }
+@keyframes dust { to { opacity: 0; transform: translate(-50%, -90%) scale(1.8); } }
+.thing { position: absolute; z-index: 5; height: 52cqh; width: auto; max-width: none; transform: translate(-50%, -100%); top: 84%; opacity: 0; transition: opacity .15s; pointer-events: none; }
+.thing.on { opacity: .9; }
+
+/* the step strip */
+.steps { position: absolute; z-index: 20; left: 2.4cqw; top: 3cqh; width: 30cqw; padding: 1cqh 1cqw; background: rgba(10, 3, 4, .78); border-left: .4cqw solid var(--crim); }
+.steps .k { font: italic 800 1.6cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--ash); }
+.row { display: flex; align-items: center; gap: .8cqw; margin-top: .9cqh; }
+.row b { width: 6cqw; font: italic 900 1.8cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; color: var(--bone); }
+.row .tk { position: relative; flex: 1; height: 2.4cqh; overflow: hidden; border-bottom: .15cqh solid var(--clot); }
+.row .tk i { position: absolute; right: 0; bottom: 0; width: .45cqw; height: 100%; background: var(--bone); transform: skewX(-14deg); animation: slide 4.5s linear forwards; }
+.row .tk i.x { background: var(--red); box-shadow: 0 0 1cqh var(--red); height: 130%; }
+@keyframes slide { to { transform: translateX(-30cqw) skewX(-14deg); } }
+.row.them b { color: var(--red2); }
+.cc { position: absolute; z-index: 20; left: 50%; top: 18cqh; transform: translateX(-50%); font: italic 600 2.4cqh/1.2 var(--body); letter-spacing: .06em; color: var(--ash); opacity: 0; transition: opacity .2s; white-space: nowrap; }
+.cc.on { opacity: 1; }
+.sub { position: absolute; z-index: 20; left: 50%; bottom: 3.4cqh; transform: translateX(-50%); max-width: 70cqw; padding: 1cqh 1.8cqw; background: rgba(10, 3, 4, .82);
+  font: 500 2.8cqh/1.3 var(--body); text-align: center; opacity: 0; transition: opacity .2s; }
+.sub.on { opacity: 1; }
+.sub b { font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .18em; text-transform: uppercase; color: var(--red2); margin-right: .8cqw; }
+.hint { position: absolute; z-index: 25; left: 50%; top: 40%; transform: translate(-50%, -50%); padding: 1.6cqh 2.4cqw; border: .2cqh dashed var(--crim); background: rgba(10, 3, 4, .7);
+  font: italic 900 3.4cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--bone); text-align: center; pointer-events: none; transition: opacity .3s; }
+.hint small { display: block; margin-top: 1cqh; font: 600 1.7cqh/1.3 var(--body); letter-spacing: .12em; color: var(--ash); }
+.frame.started .hint { opacity: 0; }
+.end { position: absolute; z-index: 22; left: 50%; top: 42%; transform: translate(-50%, -50%); font: italic 900 4.6cqh/1.1 var(--loud); letter-spacing: .08em; text-transform: uppercase; text-align: center;
+  color: var(--bone); text-shadow: .2cqh .2cqh 0 var(--clot); opacity: 0; transition: opacity .6s; pointer-events: none; }
+.end.on { opacity: 1; }
+.end small { display: block; margin-top: 1cqh; font: 600 1.8cqh/1.3 var(--body); letter-spacing: .1em; color: var(--ash); text-transform: none; }
+@property --lx { syntax: '<percentage>'; inherits: true; initial-value: 56%; }
+.frame.shake { animation: shake .35s steps(2); }
+@keyframes shake { 25% { transform: translate(-.5cqw, .3cqh); } 50% { transform: translate(.4cqw, -.4cqh); } 75% { transform: translate(-.2cqw, .2cqh); } }
+.tag { position: absolute; z-index: 26; right: 2.4cqw; top: 3cqh; padding: .6cqh 1cqw; border: .15cqh dashed var(--red2); background: rgba(10, 3, 4, .7);
+  font: 600 1.5cqh/1.25 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--red2); max-width: 26cqw; }
+.hold { touch-action: none; }
+.hold.down { background: var(--red) !important; color: var(--ink) !important; }
+@media (max-width: 720px) {
+  .steps { width: 52cqw; } .row b { width: 12cqw; font-size: 1.5cqh; } .fp { width: 4cqw; }
+  .sub { max-width: 92cqw; font-size: 2.2cqh; } .cc { top: 14cqh; font-size: 2cqh; } .tag { display: none; }
+  .thing { height: 36cqh; }
+}
+@media (prefers-reduced-motion: reduce) { .row .tk i { animation: none; } .dust { display: none; } .frame.shake { animation: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="./">‹ All ideas</a>
+  <span class="kick">Equinox · idea 40 · the Well</span>
+  <h1>It stops when <span>you stop</span></h1>
+  <p>Walking a corridor, the party's footsteps have company: something behind them keeps their pace exactly. Stop, and it takes one more step.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" tabindex="0" aria-label="Hold Space, the right arrow, or press and hold on the picture to walk; let go to stop.">
+    <i class="wall" id="wall"></i><i class="floorp" id="floor"></i>
+    <img class="thing" id="thing" src="" alt="">
+    <div id="lay"></div>
+    <div id="dustL"></div>
+    <i class="dark"></i><i class="glow"></i>
+    <div id="prints"></div>
+    <div class="steps" aria-hidden="true"><span class="k">Steps</span>
+      <div class="row"><b>Party</b><span class="tk" id="tkP"></span></div>
+      <div class="row them"><b id="tkL">Behind</b><span class="tk" id="tkT"></span></div></div>
+    <div class="cc" id="cc" aria-live="polite"></div>
+    <div class="sub" id="sub" aria-live="polite"></div>
+    <div class="end" id="end"></div>
+    <div class="hint">Walk the corridor<small>Hold Space / → · or press and hold here · let go to stop</small></div>
+    <div class="tag">Art used as itself: walk sprites, the follower. Art to make: footprint decals (drawn here)</div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl"><button type="button" class="hold" id="hold">Hold to walk</button><button type="button" id="back">Look back</button><button type="button" id="replay">↻ Replay</button></div>
+  <div class="ctrl" id="cv"><span class="lbl">Steps</span>
+    <button type="button" data-v="A" aria-pressed="true">A · One more step</button><button type="button" data-v="B" aria-pressed="false">B · Closer every time</button><button type="button" data-v="C" aria-pressed="false">C · From ahead</button></div>
+  <div class="ctrl" id="cp"><span class="lbl">Party</span>
+    <button type="button" data-p="0" aria-pressed="true">Haechan · Jungwon</button><button type="button" data-p="1" aria-pressed="false">Haechan · Jungwon · Koromaru</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>A corridor beat on the side-on walk: for one stretch of a floor (rare, a few times a year), the party's steps are doubled. The game has no sound to carry it, so the steps are shown: a small step strip in the corner, dust at the party's feet, wet prints on the floor at the edge of the light. It always lines up with the party. Until they stop.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>One more step.</strong> Every time you let go, the strip behind them ticks once more and a print appears in the dark. Someone turns round to look. Nothing's there but the print.</li>
+      <li><b class="opt">B</b><strong>Closer every time.</strong> Each stop, the extra print lands nearer. The fourth time it's right behind the last of them, and for half a second something is at the edge of the light. After that the party won't stop again: they walk the rest by themselves.</li>
+      <li><b class="opt">C</b><strong>From ahead.</strong> The extra step comes from in front, past the phone light, and the prints face the other way. Each stop they're nearer. On the third, Solar lifts her phone: just prints, coming towards them.</li>
+    </ul>
+    <p><strong>Look back</strong> swings the light behind the party: only prints. With Koromaru in the party he hears it first: he turns and growls at the dark, and nothing ever comes near him.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> 1 picture to make: a footprint decal sheet (transparent, 3 × 2: wet prints seen from the side, flat on the floor, in the Well's dark red, one set not quite a shoe). Optional: a whole-body turn-around sheet per fighter (they turn fully to face the dark, head and body together), and Koromaru sitting and staring (side-on). Everything else uses the walk art as it is.</p>
+    <p><strong>Code: small to medium.</strong> The walk already has the follower at the edge of the screen and hold-to-walk; this is a "doubled steps" stretch on a floor: a step hook in walk.js (the party's step timing it already animates), the strip, the prints, and a stop counter. Default-off.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. A, B or C, or one per block?<br>2. Should the step strip be on screen, or only the prints (quieter, harder to notice)?<br>3. In B, should "won't stop again" really take the controls away until the stairs, or just make stopping slow?</div>
+  </div>
+</section>
+<script src="../../assets/femc/equinox/art/walk/index.js?v=8"></script>
+<script src="../../assets/femc/equinox/data/walk-place.js?v=1"></script>
+<script>
+(function () {
+  var F = document.getElementById('F'), LAY = document.getElementById('lay'), PR = document.getElementById('prints');
+  var A = '../../assets/femc/', WI = window.EQX_WALK_INDEX || {}, WP = window.EQX_WALK_PLACE || {};
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)'), GROUND = .84;
+
+  /* ── side-on sprites (sizes from walk/index.js + walk-place.js, as the real walk draws them) ── */
+  var SP = [];
+  function kindOf(id, k) { var c = WI[id] || {}; return c[k] ? k : (c.idle && k !== 'walk' ? 'idle' : 'walk'); }
+  function Spr(id, kind, x, face) { var im = new Image(); im.className = 'spr'; im.alt = ''; LAY.appendChild(im); var o = { el: im, id: id, x: x, face: face || 1, f: 0, t: 0 }; SP.push(o); setK(o, kind); return o; }
+  function setK(o, k, fps, once) { k = kindOf(o.id, k); if (o.kind !== k) { o.kind = k; o.f = 0; } o.fps = fps || (k === 'walk' ? 9 : k === 'idle' ? 3 : 8); o.once = !!once; draw(o); }
+  function sh(o) { return WI[o.id][o.kind]; }
+  function draw(o) {
+    var s = sh(o), c = WI[o.id], p = WP[o.id] || {}, ps = (p['*'] || {}).s || 1, pk = (p[o.kind] || {}).s || 1;
+    var W = F.clientWidth, H = F.clientHeight, tall = H * (W < H ? .26 : .36);
+    var sc = tall * c.s * ps * pk / s.fig, ax = o.face > 0 ? s.ax : s.w - s.ax;
+    o.el.src = A + 'equinox/art/walk/' + o.id + '-' + o.kind + '-' + o.f + '.webp?v=' + s.v;
+    o.el.style.width = s.w * sc + 'px'; o.el.style.height = s.h * sc + 'px';
+    o.el.style.left = (o.x * W - ax * sc) + 'px'; o.el.style.top = (H * GROUND - s.gy * sc) + 'px';
+    o.el.style.transform = o.face > 0 ? '' : 'scaleX(-1)';
+  }
+  function preload(id) { Object.keys(WI[id] || {}).forEach(function (k) { var s = WI[id][k]; if (s && s.n) for (var i = 0; i < s.n; i++) (new Image()).src = A + 'equinox/art/walk/' + id + '-' + k + '-' + i + '.webp?v=' + s.v; }); }
+  if (window.ResizeObserver) new ResizeObserver(function () { SP.forEach(draw); }).observe(F);
+
+  var PARTIES = [['solar', 'haechan', 'jungwon'], ['solar', 'haechan', 'jungwon', 'koromaru']];
+  var XW = [.64, .52, .41, .31], XT = [.72, .55, .4, .25];
+  var NAME = { solar: 'Solar', haechan: 'Haechan', jungwon: 'Jungwon' };
+  var LINES = {
+    A: [['jungwon', 'Did you hear that?'], ['haechan', 'It stops when we stop.'], ['haechan', 'Then don’t stop.']],
+    B: [['jungwon', 'Did you hear that?'], ['haechan', 'That one was closer.'], ['jungwon', 'Solar. Keep the light forward.'], ['solar', 'Don’t stop again.']],
+    C: [['jungwon', 'That wasn’t behind us.'], ['haechan', 'It’s in front. Walk slower.'], ['jungwon', 'It’s been in front the whole time.']] };
+  var v = 'A', pi = 0, gen = 0, T = [], party = [], cam = 0, walking = false, want = false, stops = 0, lock = false, auto = false, nextStep = 0, done = false, lastT = 0;
+  var thing = document.getElementById('thing');
+
+  function later(ms, fn) { var g = gen; T.push(setTimeout(function () { if (g === gen) fn(); }, RM.matches ? Math.min(ms, 400) : ms)); }
+  function xs() { return F.clientWidth < F.clientHeight ? XT : XW; }
+  function sub(who, t) { var s = document.getElementById('sub'); if (!t) { s.classList.remove('on'); return; } s.innerHTML = '<b>' + NAME[who] + '</b>' + t; s.classList.add('on'); }
+  function cc(t) { var c = document.getElementById('cc'); if (!t) { c.classList.remove('on'); return; } c.textContent = t; c.classList.add('on'); }
+  function tick(id, x) { var r = document.getElementById(id), i = document.createElement('i'); if (x) i.className = 'x'; r.appendChild(i); if (r.children.length > 18) r.removeChild(r.firstChild); }
+  function print(sx, keep, ahead) {
+    var W = F.clientWidth, d = document.createElement('i'); d.className = 'fp' + (keep ? ' keep' : '') + (ahead ? ' ahead' : '');
+    d.dataset.w = cam + sx; d.style.top = (GROUND * 100 + 2 + Math.random() * 3) + '%'; PR.appendChild(d);
+    var d2 = d.cloneNode(); d2.dataset.w = cam + sx + (ahead ? .025 : -.025); d2.style.top = (GROUND * 100 + 5 + Math.random() * 2) + '%'; PR.appendChild(d2);
+    placePrints(); if (PR.children.length > 40) PR.removeChild(PR.firstChild);
+  }
+  function placePrints() { var W = F.clientWidth; for (var i = 0; i < PR.children.length; i++) { var p = PR.children[i]; p.style.left = (p.dataset.w - cam) * W + 'px'; } }
+  function dust(x) { if (RM.matches) return; var d = document.createElement('i'); d.className = 'dust'; d.style.left = x * 100 + '%'; d.style.top = (GROUND * 100 + 1) + '%'; document.getElementById('dustL').appendChild(d); setTimeout(function () { d.remove(); }, 800); }
+  function light(x) { F.style.setProperty('--lx', x * 100 + '%'); }
+
+  function reset() {
+    T.forEach(clearTimeout); T = []; gen++; LAY.innerHTML = ''; PR.innerHTML = ''; SP = []; party = [];
+    ['tkP', 'tkT'].forEach(function (id) { document.getElementById(id).innerHTML = ''; });
+    document.getElementById('tkL').textContent = v === 'C' ? 'Ahead' : 'Behind';
+    cam = 0; walking = false; want = false; stops = 0; lock = false; auto = false; done = false;
+    var X = xs(); PARTIES[pi].forEach(function (id, i) { preload(id); party.push(Spr(id, 'idle', X[i], 1)); });
+    thing.src = A + 'equinox/art/walk/dread-appear-5.webp?v=' + ((WI.dread || {}).appear || {}).v; thing.classList.remove('on');
+    F.className = 'frame'; light(.56); sub(); cc(); document.getElementById('end').classList.remove('on'); paintCam();
+  }
+  function paintCam() {
+    var W = F.clientWidth;
+    document.getElementById('wall').style.backgroundPositionX = (-cam * W * .45) + 'px';
+    document.getElementById('floor').style.backgroundPositionX = (-cam * W) + 'px';
+    placePrints();
+  }
+  function go(on) {
+    if (done) return;
+    if (lock && !on) return;                    // B, after the fourth stop: they won't stop again
+    want = on; F.classList.add('started'); document.getElementById('hold').classList.toggle('down', on);
+  }
+  (function loop(t) {
+    var dt = Math.min(.05, (t - (lastT || t)) / 1000); lastT = t;
+    var g = gen;
+    if (want && !walking) { walking = true; party.forEach(function (o) { o.face = 1; setK(o, 'walk'); }); light(.56); cc(); nextStep = t + 200; }
+    if (!want && walking) { walking = false; party.forEach(function (o) { setK(o, 'idle'); }); stopped(); }
+    if (walking) {
+      cam += dt * (RM.matches ? .06 : .11); paintCam();
+      if (t >= nextStep) { nextStep = t + 380; tick('tkP'); tick('tkT'); party.forEach(function (o, i) { if ((i + Math.floor(t / 380)) % 2 === 0) dust(o.x - .01); }); }
+    }
+    SP.forEach(function (o) {
+      if (RM.matches && !o.once) return; if (t - o.t < 1000 / o.fps) return; o.t = t;
+      var n = o.kind === 'idle' ? 3 : sh(o).n; if (o.once && o.f >= n - 1) return; o.f = (o.f + 1) % n; draw(o);
+    });
+    requestAnimationFrame(loop);
+  })(0);
+
+  function stopped() {
+    if (done) return;
+    var g = gen, X = xs(), lastX = party[party.length - 1].x, n = stops++, L = LINES[v];
+    later(650, function () {
+      tick('tkT', true);
+      if (v === 'C') { var ax = [.97, .9, .83][Math.min(n, 2)]; print(ax, n >= 2, true); cc('[ a step, somewhere ahead ]'); }
+      else {
+        var bx = v === 'A' ? .1 : [.14, .2, .25, lastX - .06][Math.min(n, 3)];
+        print(bx, v === 'B' && n >= 3); cc('[ one more step, behind them ]');
+      }
+      if (party[3]) { later(250, function () { party[3].face = v === 'C' ? 1 : -1; draw(party[3]); cc('[ Koromaru growls at the dark ' + (v === 'C' ? 'ahead' : 'behind them') + ' ]'); }); }
+    });
+    later(1000, function () { var o = v === 'C' ? null : party[1]; if (o) { o.face = -1; draw(o); } });
+    later(1500, function () { var l = L[Math.min(n, L.length - 1)]; if (n < L.length) sub(l[0], l[1]); });
+    later(3600, function () { sub(); });
+    if (v === 'B' && n === 3) {
+      later(1100, function () { thing.style.left = (lastX - .12) * 100 + '%'; thing.classList.add('on'); F.classList.add('shake'); setTimeout(function () { F.classList.remove('shake'); }, 400); });
+      later(1600, function () { thing.classList.remove('on'); });
+      later(2600, function () { lock = true; auto = true; want = true; party.forEach(function (o) { o.face = 1; }); sub('solar', 'Don’t stop again.'); });
+      later(9000, function () { done = true; want = false; var e = document.getElementById('end'); e.innerHTML = 'The stairs<small>They didn’t stop again. The strip kept ticking the whole way.</small>'; e.classList.add('on'); });
+    }
+    if (v === 'C' && n === 2) {
+      later(1900, function () { setK(party[0], 'light', 8, true); light(.84); });
+      later(4200, function () { done = true; var e = document.getElementById('end'); e.innerHTML = 'Just prints<small>Coming this way. None going back.</small>'; e.classList.add('on'); });
+    }
+    if (v === 'A' && n === 2) later(4200, function () { cc('[ the steps keep pace from here on ]'); });
+  }
+  function lookBack() {
+    if (walking || done) return; var g = gen;
+    party[0].face = -1; draw(party[0]); light(.18); cc('[ only prints ]');
+    later(1600, function () { party[0].face = 1; draw(party[0]); light(.56); cc(); });
+  }
+  // input: hold Space / → / D, the button, or press and hold on the picture
+  var keys = { ' ': 1, ArrowRight: 1, d: 1, D: 1 };
+  F.addEventListener('keydown', function (e) { if (keys[e.key]) { e.preventDefault(); if (!e.repeat) go(true); } if (e.key === 'b' || e.key === 'ArrowLeft') lookBack(); });
+  F.addEventListener('keyup', function (e) { if (keys[e.key]) go(false); });
+  F.addEventListener('pointerdown', function (e) { F.focus(); F.setPointerCapture && F.setPointerCapture(e.pointerId); go(true); });
+  F.addEventListener('pointerup', function () { go(false); }); F.addEventListener('pointercancel', function () { go(false); });
+  var hb = document.getElementById('hold');
+  hb.addEventListener('pointerdown', function (e) { e.preventDefault(); hb.setPointerCapture && hb.setPointerCapture(e.pointerId); go(true); });
+  hb.addEventListener('pointerup', function () { go(false); }); hb.addEventListener('pointercancel', function () { go(false); });
+  hb.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); go(true); } });
+  hb.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') go(false); });
+  window.addEventListener('blur', function () { go(false); });
+  document.getElementById('back').addEventListener('click', lookBack);
+  document.getElementById('replay').addEventListener('click', reset);
+  function group(el, attr, fn) {
+    el.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-' + attr + ']'); if (!t) return;
+      el.querySelectorAll('[data-' + attr + ']').forEach(function (x) { x.setAttribute('aria-pressed', x === t); });
+      fn(t.dataset[attr]); reset();
+    });
+  }
+  group(document.getElementById('cv'), 'v', function (x) { v = x; });
+  group(document.getElementById('cp'), 'p', function (x) { pi = +x; });
+  reset();
+})();
+</script>
+</body>
+</html>

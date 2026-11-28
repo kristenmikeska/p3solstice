@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Her Other Answers</title>
+<!-- DESIGN MOCKUP ONLY (Nov 28 2026). Card 37 (bonds): Kat's note on Both lives, made concrete. Solar's choice list in an
+     everyday moment changes with what the player did: the world she came from (the imported Solstice ending, shown only as a
+     place: Syracuse / Incheon / Seoul, or a fresh start), a few earlier choices (generic, invented for this page), the link's
+     rank and her Courage. Each answer carries a small tag saying why it's there. Three sample moments (A how'd you sleep,
+     B which home, C that song). Second panel: how often this would happen across the year (a strip of months with dots).
+     Every line is a mood sample written for this page, not story. Art used as itself: Equinox scene portraits and existing
+     backgrounds. No new art needed. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+@media (max-width: 1080px) { .split { grid-template-columns: 1fr; } }
+.frame .bgi { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; filter: sepia(.55) hue-rotate(-35deg) saturate(1.6) brightness(.42); transition: filter .7s; }
+.frame.slip .bgi { filter: sepia(.9) hue-rotate(-50deg) saturate(2.6) brightness(.3) blur(2px); }
+.who { position: absolute; z-index: 3; left: 2cqw; bottom: 30cqh; height: 70cqh; aspect-ratio: 899 / 992; transition: transform .6s var(--swing); }
+.who img, .me img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.frame.talk .who { transform: translateY(-.6cqh); }
+.me { position: absolute; z-index: 2; right: 3cqw; bottom: 30cqh; height: 52cqh; aspect-ratio: 899 / 992; opacity: .92; }
+.me img { scale: -1 1; }
+.name { position: absolute; z-index: 5; left: 3cqw; top: 3cqh; font: italic 900 5.4cqh/.9 var(--loud); text-transform: uppercase; text-shadow: .4cqh .4cqh 0 var(--crim); }
+.name small { display: block; margin-top: .8cqh; font: 600 1.6cqh/1 var(--body); letter-spacing: .22em; color: var(--ash); text-shadow: none; }
+.lifetag { position: absolute; z-index: 6; right: 4cqw; top: 6cqh; padding: 1cqh 1.6cqw .8cqh; background: var(--bone); color: var(--ink); font: italic 900 3.4cqh/1 var(--loud); letter-spacing: .16em; text-transform: uppercase;
+  transform: rotate(4deg) scale(0); transition: transform .35s var(--tick); clip-path: polygon(0 6%, 100% 0, 97% 100%, 2% 94%); }
+.frame.slip .lifetag { transform: rotate(4deg) scale(1); }
+.box { position: absolute; z-index: 8; left: 2.4cqw; right: 2.4cqw; bottom: 2.4cqh; padding: 1.6cqh 1.8cqw 1.8cqh; background: rgba(10, 3, 4, .94); border-left: .6cqw solid var(--red); clip-path: polygon(0 3%, 100% 0, 99.5% 100%, 0 97%); }
+.box .sp { font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; color: var(--red2); }
+.box p { margin: .6cqh 0 0; font: italic 500 2.6cqh/1.4 var(--body); }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: .8cqh 1cqw; margin-top: 1.4cqh; }
+.ans { position: relative; display: block; padding: 1cqh 1.2cqw .9cqh 1.4cqw; background: #1e0d0a; clip-path: polygon(0 0, 100% 0, 97.5% 100%, 0 100%); opacity: 0; transform: translateX(-2cqw);
+  animation: in .35s var(--spring) forwards; animation-delay: calc(var(--i) * 55ms); }
+@keyframes in { to { opacity: 1; transform: none; } }
+.ans b { display: block; font: italic 800 2.2cqh/1.2 var(--loud); letter-spacing: .02em; }
+.ans .why { display: inline-block; margin-top: .5cqh; padding: .3cqh .6cqw; font: 600 1.35cqh/1.2 var(--body); letter-spacing: .04em; color: var(--ash); border: .12cqh solid var(--clot); }
+.ans.k-imp .why { color: var(--bone); border-color: var(--bone); }
+.ans.k-ch .why { color: var(--red2); border-color: var(--crim); }
+.ans.k-rank .why, .ans.k-stat .why { color: #e8b9ae; border-style: dashed; border-color: #8a5a52; }
+.ans:hover, .ans:focus-visible { background: var(--bone); color: var(--ink); }
+.ans:hover .why, .ans:focus-visible .why { color: var(--ink); border-color: var(--ink); }
+.ans.fresh::after { content: "NEW"; position: absolute; right: 1.6cqw; top: .9cqh; font: italic 900 1.5cqh/1 var(--loud); letter-spacing: .2em; color: var(--red2); animation: blink 1s steps(2) 3; }
+@keyframes blink { 50% { opacity: 0; } }
+.reply .again { margin-top: 1.4cqh; padding: 1cqh 1.6cqw .8cqh; background: var(--crim); font: italic 900 2cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%); }
+.reply .again:hover, .reply .again:focus-visible { background: var(--bone); color: var(--ink); }
+.reply .mem { display: block; margin-top: 1cqh; font: italic 600 1.7cqh/1.3 var(--body); color: var(--ash); }
+.count { position: absolute; z-index: 6; left: 3cqw; top: 14cqh; font: italic 800 1.8cqh/1.2 var(--loud); letter-spacing: .18em; text-transform: uppercase; color: var(--ash); }
+.count b { color: var(--red2); font-size: 3cqh; }
+@media (max-width: 720px) {
+  .who { height: 50cqh; bottom: 30cqh; left: -2cqw; } .me { height: 38cqh; bottom: 30cqh; right: -2cqw; }
+  .name { font-size: 3.6cqh; } .count { top: 12.5cqh; } .lifetag { font-size: 2.2cqh; top: 3cqh; }
+  .opts { grid-template-columns: 1fr; gap: .6cqh; } .ans b { font-size: 1.7cqh; } .ans .why { font-size: 1.1cqh; }
+  .box p { font-size: 1.9cqh; } .box .sp { font-size: 1.6cqh; } .ans.fresh::after { font-size: 1.1cqh; }
+}
+@media (prefers-reduced-motion: reduce) { .ans { opacity: 1; transform: none; animation: none; } .ans.fresh::after { animation: none; } }
+
+/* the side panel */
+.side { background: var(--deep); border-top: 4px solid var(--red); padding: 14px 14px 16px; }
+.side h3 { margin: 0 0 6px; font: italic 900 19px/1 var(--loud); letter-spacing: .06em; text-transform: uppercase; color: var(--red2); }
+.side .grp { margin-bottom: 14px; }
+.side .grp > span { display: block; margin-bottom: 6px; font: 600 11px/1.2 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--ash); }
+.seg { display: flex; flex-wrap: wrap; gap: 4px; }
+.seg button { padding: 6px 9px 5px; border: 1px solid var(--clot); background: var(--ink); font: italic 800 13px/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; }
+.seg button[aria-pressed="true"] { background: var(--red); color: var(--ink); border-color: var(--red); }
+.seg button:hover { border-color: var(--red); }
+.q { margin: 0 0 4px; font-size: 13px; line-height: 1.3; color: #e4d6d0; }
+.rank { display: flex; align-items: center; gap: 10px; }
+.rank input { flex: 1; accent-color: var(--red); }
+.rank b { font: italic 900 22px/1 var(--loud); color: var(--bone); min-width: 2.2em; text-align: right; }
+.hidden h4 { margin: 4px 0 6px; font: italic 800 14px/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; color: var(--ash); }
+.hidden ul { margin: 0; padding: 0; list-style: none; }
+.hidden li { margin: 0 0 5px; padding: 6px 8px; border: 1px dashed #3a1217; font-size: 13px; line-height: 1.3; color: #9d8a85; }
+.hidden li i { display: block; font-style: normal; font-size: 11px; letter-spacing: .04em; color: #7a6662; margin-top: 2px; }
+
+/* the year strip */
+.year { max-width: 1240px; margin: 0 auto; padding: 26px 16px 0; }
+.ypanel { background: var(--deep); border-top: 4px solid var(--red); padding: 16px; }
+.ypanel h2 { margin: 0 0 4px; font: italic 900 26px/1 var(--loud); letter-spacing: .04em; text-transform: uppercase; color: var(--red2); }
+.ypanel > p { margin: 0 0 12px; font-size: 15px; line-height: 1.45; color: #d9c9c3; max-width: 80ch; }
+.months { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; }
+.mo { background: var(--ink); border: 1px solid #1e0709; padding: 8px 4px 10px; min-height: 150px; display: flex; flex-direction: column; align-items: center; }
+.mo b { font: italic 900 15px/1 var(--loud); letter-spacing: .06em; text-transform: uppercase; color: #c7b2ab; margin-bottom: 8px; }
+.mo .dots { display: flex; flex-direction: column-reverse; gap: 5px; align-items: center; flex: 1; justify-content: flex-start; }
+.dot { width: 14px; height: 14px; border-radius: 50%; padding: 0; position: relative; cursor: pointer; transition: transform .15s; }
+.dot:hover, .dot:focus-visible, .dot.on { transform: scale(1.35); }
+.dot.k-imp { background: var(--bone); } .dot.k-ch { background: var(--red); } .dot.k-rank { background: transparent; border: 2px solid #e8b9ae; } .dot.k-stat { background: transparent; border: 2px dashed #e8b9ae; }
+.dot.off { opacity: .18; }
+.dot.here { box-shadow: 0 0 0 3px var(--ink), 0 0 0 5px var(--red2); }
+.mo .n { margin-top: 8px; font: italic 800 13px/1 var(--loud); color: var(--ash); }
+.ytip { min-height: 46px; margin-top: 10px; padding: 10px 12px; border: 1px dashed var(--crim); font-size: 15px; line-height: 1.4; color: var(--bone); }
+.ylegend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: 13px; color: var(--ash); }
+.ylegend label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.ylegend .dot { display: inline-block; width: 11px; height: 11px; cursor: inherit; }
+.ysum { margin-top: 10px; font-size: 15px; color: #e4d6d0; } .ysum b { font: italic 900 22px/1 var(--loud); color: var(--red2); }
+@media (max-width: 720px) {
+  .months { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .mo { min-height: 120px; } .dot { width: 12px; height: 12px; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="./">‹ All ideas</a>
+  <span class="kick">Equinox · idea 37 · bonds · her answers</span>
+  <h1>Her other <span>answers</span></h1>
+  <p>Someone asks Solar an ordinary question, and what she can say back depends on who she's been: the world she came from, what she told people earlier in the year, how close they are, how brave she's got. Every answer wears a small tag that says why it's there.</p>
+</header>
+<main class="wrap">
+  <div class="split">
+    <div>
+      <div class="frame" id="F">
+        <img class="bgi" id="bgi" src="" alt="">
+        <div class="me"><img id="me" src="../../assets/femc/portraits/solar-equinox/neutral.webp" alt="Solar"></div>
+        <div class="who"><img id="who" src="" alt=""></div>
+        <span class="name" id="name"></span>
+        <span class="count" id="count"></span>
+        <span class="lifetag" id="lifetag"></span>
+        <div class="box" id="box"></div>
+        <i class="vig"></i><i class="grain"></i>
+      </div>
+      <div class="ctrl" id="cv"><span class="lbl">Moment</span>
+        <button type="button" data-v="A" aria-pressed="true">A · How'd you sleep?</button><button type="button" data-v="B" aria-pressed="false">B · Which home?</button><button type="button" data-v="C" aria-pressed="false">C · That song</button></div>
+    </div>
+    <aside class="side" aria-label="What the player did">
+      <h3>What she's done</h3>
+      <div class="grp"><span>Imported from Solstice: she came from</span>
+        <div class="seg" id="imp"><button type="button" data-imp="" aria-pressed="true">Fresh start</button><button type="button" data-imp="syracuse" aria-pressed="false">Syracuse</button><button type="button" data-imp="incheon" aria-pressed="false">Incheon</button><button type="button" data-imp="seoul" aria-pressed="false">Seoul</button></div></div>
+      <div class="grp"><span>Earlier this year</span>
+        <p class="q">May: Yukari asked if she was okay.</p>
+        <div class="seg" data-c="may"><button type="button" data-o="truth" aria-pressed="true">Told her the truth</button><button type="button" data-o="fine" aria-pressed="false">"I'm fine"</button></div>
+        <p class="q" style="margin-top:8px">Summer: the café offered a night shift.</p>
+        <div class="seg" data-c="job"><button type="button" data-o="took" aria-pressed="false">Took it</button><button type="button" data-o="free" aria-pressed="true">Kept nights free</button></div>
+        <p class="q" style="margin-top:8px">A text after midnight from the person asking.</p>
+        <div class="seg" data-c="text"><button type="button" data-o="ans" aria-pressed="true">Answered</button><button type="button" data-o="read" aria-pressed="false">Left it on read</button></div></div>
+      <div class="grp"><span id="rankLbl">Rank</span><div class="rank"><input type="range" min="1" max="10" value="4" id="rank" aria-label="Link rank"><b id="rankV">4</b></div></div>
+      <div class="grp"><span>Courage</span>
+        <div class="seg" id="cour"><button type="button" data-k="1" aria-pressed="false">Ordinary</button><button type="button" data-k="2" aria-pressed="true">Tough</button><button type="button" data-k="3" aria-pressed="false">Badass</button></div></div>
+      <div class="hidden" id="hidden"></div>
+    </aside>
+  </div>
+</main>
+
+<section class="year">
+  <div class="ypanel">
+    <h2>How often, across the year</h2>
+    <p>Moments like this one, where Solar's answers change with what came before. Not every conversation: a few a month, scattered through hangouts, mornings, texts and nights in the Well. Tap a dot for what kind of moment it is (never what's said). The ringed dot is the moment above.</p>
+    <div class="months" id="months"></div>
+    <div class="ylegend" id="ylegend"></div>
+    <div class="ytip" id="ytip" aria-live="polite">Tap a dot.</div>
+    <div class="ysum" id="ysum"></div>
+  </div>
+</section>
+
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>Kat's note on Both lives: Solar should have different dialogue options through the year depending on choices she's made and the world or ending she imported. This is how that could look in an ordinary conversation, not just in the big scenes. The question is the same for everyone; the list under it isn't.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>How'd you sleep?</strong> Yukari, at breakfast. A morning question with a lot of possible true answers.</li>
+      <li><b class="opt">B</b><strong>Which home?</strong> Akihiko, on the dorm roof. She says "home" and he asks which one.</li>
+      <li><b class="opt">C</b><strong>That song.</strong> Haechan, on the station steps. She hums something and he asks where it's from.</li>
+    </ul>
+    <p><strong>The tags:</strong> white = the world she came from; red = a choice she made; dashed = rank or a social stat; plain = always there. A fresh start still gets a full list (four or five answers), so nobody feels short-changed. Picking a world answer stamps that place on the screen for a beat, like Both lives.</p>
+    <p class="art">The worlds are named only as places. The earlier choices on the side are generic stand-ins invented for this page; the real ones would come from the year's own choices.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none. It uses the Equinox scene faces and backgrounds already in the game. Optional, 3 pictures: a small stamp for each world (Syracuse / Incheon / Seoul) to replace the drawn paper tag.</p>
+    <p><strong>Code: small to medium.</strong> The engine already gates choice options on flags and ranks; this adds an "imported" check (the world from the Solstice import, already read for the opening), a "why" tag drawn under each gated option, and a setting to hide the tags for players who'd rather not see the seams. Writing is the big part: about 3-5 extra answers in 30-40 moments.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>
+      1. Show the "because…" tags always, only the first time, or never (a setting)?<br>
+      2. Should a locked answer show greyed out (so you know it exists), or stay invisible?<br>
+      3. World answers: only the world she came from, or every world she's lived (if the import knows more than one)?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var P = '../../assets/femc/', $ = function (id) { return document.getElementById(id); }, F = $('F');
+  var face = function (id, e) { return P + 'portraits/' + id + '-equinox/' + (e || 'neutral') + '.webp'; };
+  var PLACE = { syracuse: 'Syracuse', incheon: 'Incheon', seoul: 'Seoul' };
+  var st = { imp: '', may: 'truth', job: 'free', text: 'ans', rank: 4, cour: 2 };
+  // an answer: [text, rule, reply, face]; rule: '' always, 'imp:<world>', 'may:<opt>', 'job:<opt>', 'text:<opt>', 'rank:<n>', 'cour:<n>'
+  var SCENES = {
+    A: { who: 'yukari', n: 'Yukari', where: 'Dorm dining room · a school morning', bg: 'bg/iwatodaidorm-diningroom.webp', month: 2,
+      line: 'You look like you didn\'t sleep. Again. How\'d you sleep?', A: [
+      ['Fine. Really.', '', 'Liar. But okay, eat something.', 'neutral'],
+      ['Weird dreams. Don\'t ask.', '', 'I\'m asking anyway. Later. With coffee.', 'serious'],
+      ['(Steal her toast instead of answering.)', 'rank:3', 'Hey! ...Fine. Take it. You clearly need it more.', 'happy'],
+      ['Bad dream. Snow, mostly.', 'imp:syracuse', 'Snow? It barely snows here. ...You\'re shivering, though.', 'serious'],
+      ['I dreamed about the sea again. The tide coming in.', 'imp:incheon', 'The sea again. You always look sad when you say that.', 'sad'],
+      ['Up studying. Old habit from my last school.', 'imp:seoul', 'Your last school sounds exhausting. Sit, I\'ll make you toast.', 'happy'],
+      ['Not great. It\'s the thing I told you about in May.', 'may:truth', 'Still? Okay. Tonight you\'re sleeping on my floor. No arguing.', 'serious'],
+      ['(Laugh it off.) I\'m fine. Like I said in May.', 'may:fine', 'You keep saying that. I keep not believing you.', 'sad'],
+      ['The café shift ran late. I smell like espresso.', 'job:took', 'You do. It\'s kind of nice, honestly. Kind of tragic.', 'happy'],
+      ['I\'ll tell you over lunch. All of it.', 'rank:6', 'Lunch. I\'m holding you to that.', 'happy'],
+      ['(Rest your head on her shoulder instead of answering.)', 'rank:9', 'Oh. Okay. ...Okay, we can stay like this a minute.', 'flustered'],
+      ['Slept great. Bring on the day.', 'cour:3', 'Who ARE you. I want whatever you\'re having.', 'surprised'] ] },
+    B: { who: 'akihiko', n: 'Akihiko', where: 'Dorm roof · evening', bg: 'bg/eqx-iwatodaidorm-roof-evening.webp', month: 3,
+      line: 'You said "home" just now. Which one did you mean?', A: [
+      ['Here. The dorm.', '', 'Good answer. I\'ll pretend I believe it.', 'neutral'],
+      ['Here, mostly. Ask me again tomorrow.', 'rank:3', 'I will. Same time, same roof.', 'happy'],
+      ['A town where it snows from November on.', 'imp:syracuse', 'Sounds like good training weather. Tell me about it sometime.', 'earnest'],
+      ['A house near the harbor. You can hear the boats.', 'imp:incheon', 'Boats. Huh. I\'d have guessed somewhere louder for you.', 'serious'],
+      ['An apartment by my old school. My mom\'s kitchen.', 'imp:seoul', 'Your mom\'s kitchen. Yeah. That\'s the kind that counts.', 'sad'],
+      ['I don\'t know anymore.', '', 'That\'s honest. That\'s... more than most people manage.', 'sad'],
+      ['(Tell him the truth, the way you told Yukari.)', 'may:truth', 'Thank you for telling me. I mean it. I won\'t make it weird.', 'earnest'],
+      ['Wherever I\'m not on shift.', 'job:took', 'Ha. Fair. You do look like you live at that café.', 'happy'],
+      ['Wherever you all are.', 'rank:6', '...Don\'t say things like that without warning.', 'blushing'],
+      ['Somewhere I can\'t get back to. Next question.', 'cour:3', 'Okay. Next question: race you to the stairs.', 'competitive'] ] },
+    C: { who: 'haechan', n: 'Haechan', where: 'Station steps · night', bg: 'bg/eqx-station-steps-night.webp', month: 5,
+      line: 'You were humming again. That song. Where\'s it from?', A: [
+      ['Just something stuck in my head.', '', 'It\'s stuck in mine now too. Thanks a lot.', 'smirk'],
+      ['No idea. It was just there when I woke up.', '', 'Songs don\'t just show up. ...Okay, sometimes they do.', 'serious'],
+      ['You played it. In Syracuse. You don\'t remember?', 'imp:syracuse', 'I remember. I wanted to see if you did.', 'smirk'],
+      ['You hummed it first. In Incheon, in the car.', 'imp:incheon', '...Yeah. I did, didn\'t I.', 'sad'],
+      ['A song everyone in Seoul had on repeat.', 'imp:seoul', 'Seoul. I\'ve never been with you. Teach it to me.', 'slight-surprise'],
+      ['(Hum it back at him, louder.)', 'rank:3', 'Okay, okay, you\'ve got pitch. Show-off.', 'happy'],
+      ['It was playing the night you texted me after midnight.', 'text:ans', 'So that\'s our song now. Cool. I\'m very calm about this.', 'flustered'],
+      ['(Stop humming. Change the subject.)', 'text:read', '...Okay. Noted.', 'serious'],
+      ['The café plays it on every close.', 'job:took', 'So I have the café to thank. I\'m tipping better.', 'happy'],
+      ['You know where it\'s from.', 'rank:9', 'Yeah. I just like hearing you say it.', 'blushing'],
+      ['Sing it with me or don\'t.', 'cour:3', 'You\'re on. Don\'t blame me when the station manager comes out.', 'smirk'] ] }
+  };
+  var V = 'A', prevShown = null;
+  function why(rule, n) {
+    if (!rule) return ['', 'always there'];
+    var k = rule.split(':'), a = k[0], b = k[1];
+    if (a === 'imp') return ['k-imp', 'because you came from ' + PLACE[b]];
+    if (a === 'may') return ['k-ch', b === 'truth' ? 'because you told Yukari the truth in May' : 'because you told Yukari "I\'m fine" in May'];
+    if (a === 'job') return ['k-ch', 'because you took the café night shift'];
+    if (a === 'text') return ['k-ch', b === 'ans' ? 'because you answered his text after midnight' : 'because you left his text on read'];
+    if (a === 'rank') return ['k-rank', 'because you\'re Rank ' + b + '+ with ' + n];
+    if (a === 'cour') return ['k-stat', 'because your Courage is Badass'];
+  }
+  function needs(rule, n) {
+    var k = rule.split(':'), a = k[0], b = k[1];
+    if (a === 'imp') return 'a save imported from ' + PLACE[b];
+    if (a === 'may') return b === 'truth' ? 'telling Yukari the truth in May' : 'telling Yukari "I\'m fine" in May';
+    if (a === 'job') return 'taking the café night shift';
+    if (a === 'text') return b === 'ans' ? 'answering the text after midnight' : 'leaving the text on read';
+    if (a === 'rank') return 'Rank ' + b + '+ with ' + n;
+    if (a === 'cour') return 'Courage at Badass';
+  }
+  function ok(rule) {
+    if (!rule) return true;
+    var k = rule.split(':'), a = k[0], b = k[1];
+    if (a === 'imp') return st.imp === b;
+    if (a === 'rank') return st.rank >= +b;
+    if (a === 'cour') return st.cour >= +b;
+    return st[a] === b;
+  }
+  function paint() {
+    var S = SCENES[V];
+    $('bgi').src = P + S.bg; $('who').src = face(S.who, 'neutral'); $('who').alt = S.n; $('me').src = face('solar', 'neutral');
+    $('name').innerHTML = S.n + '<small>' + S.where + '</small>';
+    $('rankLbl').textContent = 'Rank with ' + S.n;
+    F.classList.remove('slip');
+    var shown = [], hid = [];
+    S.A.forEach(function (a, i) { (ok(a[1]) ? shown : hid).push(i); });
+    $('count').innerHTML = '<b>' + shown.length + '</b> answers · ' + hid.length + ' hidden';
+    var box = $('box');
+    box.innerHTML = '<span class="sp">' + S.n + '</span><p>' + S.line + '</p><div class="opts">' + shown.map(function (i, j) {
+      var a = S.A[i], w = why(a[1], S.n), fresh = prevShown && prevShown.v === V && prevShown.ids.indexOf(i) < 0;
+      return '<button type="button" class="ans ' + w[0] + (fresh ? ' fresh' : '') + '" data-i="' + i + '" style="--i:' + j + '"><b>' + a[0] + '</b><span class="why">' + w[1] + '</span></button>';
+    }).join('') + '</div>';
+    prevShown = { v: V, ids: shown };
+    $('hidden').innerHTML = '<h4>Hidden right now (' + hid.length + ')</h4><ul>' + hid.map(function (i) { return '<li>' + S.A[i][0] + '<i>needs ' + needs(S.A[i][1], S.n) + '</i></li>'; }).join('') + '</ul>';
+    paintYear();
+  }
+  $('box').addEventListener('click', function (e) {
+    var b = e.target.closest('.ans'), S = SCENES[V];
+    if (b) {
+      var a = S.A[+b.dataset.i];
+      $('who').src = face(S.who, a[3]); F.classList.add('talk');
+      if (/^imp:/.test(a[1])) { $('lifetag').textContent = PLACE[a[1].slice(4)]; F.classList.add('slip'); setTimeout(function () { F.classList.remove('slip'); }, 2600); }
+      $('box').innerHTML = '<div class="reply"><span class="sp">Solar</span><p>' + a[0] + '</p><span class="sp" style="display:block;margin-top:1.4cqh">' + S.n + '</span><p>' + a[2] + '</p>' +
+        '<span class="mem">' + S.n + ' will remember this answer.</span><button type="button" class="again">Ask again</button></div>';
+      return;
+    }
+    if (e.target.closest('.again')) { F.classList.remove('talk'); prevShown = null; paint(); }
+  });
+  function seg(el, attr, fn) {
+    el.addEventListener('click', function (e) {
+      var t = e.target.closest('button'); if (!t) return;
+      el.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === t); });
+      fn(t.dataset[attr]); paint();
+    });
+  }
+  seg($('imp'), 'imp', function (x) { st.imp = x; });
+  document.querySelectorAll('.seg[data-c]').forEach(function (el) { seg(el, 'o', function (x) { st[el.dataset.c] = x; }); });
+  seg($('cour'), 'k', function (x) { st.cour = +x; });
+  $('rank').addEventListener('input', function () { st.rank = +this.value; $('rankV').textContent = st.rank; paint(); });
+  seg($('cv'), 'v', function (x) { V = x; prevShown = null; });
+
+  // ── the year: moments where her answers change (kinds only, never content) ──
+  var MON = ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'];
+  var KIND = { imp: 'the world she came from', ch: 'a choice she made earlier', rank: 'how close they are', stat: 'her Courage, Charm or Kindness' };
+  var WHAT = ['a morning question', 'a hangout', 'a text reply', 'a lunch on the roof', 'a night in the Well', 'a walk home', 'a call', 'an exam-week study night', 'a festival', 'a late night in the lounge', 'a train ride', 'a holiday visit'];
+  var seed = 11; function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+  var YEAR = MON.map(function (m, mi) {
+    var n = 2 + Math.floor(rnd() * 3) + (mi === 0 || mi === 11 ? 1 : 0), list = [];
+    for (var k = 0; k < n; k++) {
+      var r = rnd(), kind = (mi === 0 || mi === 11) && k === 0 ? 'imp' : r < .3 ? 'imp' : r < .62 ? 'ch' : r < .86 ? 'rank' : 'stat';
+      list.push({ kind: kind, what: WHAT[Math.floor(rnd() * WHAT.length)] });
+    }
+    return list;
+  });
+  var show = { imp: 1, ch: 1, rank: 1, stat: 1 };
+  $('ylegend').innerHTML = Object.keys(KIND).map(function (k) { return '<label><input type="checkbox" data-k="' + k + '" checked> <i class="dot k-' + k + '"></i> changes with ' + KIND[k] + '</label>'; }).join('');
+  $('ylegend').addEventListener('change', function (e) { var k = e.target.dataset.k; if (k) { show[k] = e.target.checked ? 1 : 0; paintYear(); } });
+  function paintYear() {
+    var here = SCENES[V].month, tot = 0, live = 0;
+    $('months').innerHTML = YEAR.map(function (list, mi) {
+      var d = list.map(function (x, k) {
+        var off = !show[x.kind] || (x.kind === 'imp' && !st.imp);
+        tot++; if (!off) live++;
+        var isHere = mi === here && k === 0;
+        return '<button type="button" class="dot k-' + x.kind + (off ? ' off' : '') + (isHere ? ' here' : '') + '" data-m="' + mi + '" data-k="' + k + '" aria-label="' + MON[mi] + ': ' + x.what + '"></button>';
+      }).join('');
+      return '<div class="mo"><b>' + MON[mi] + '</b><span class="dots">' + d + '</span><span class="n">' + list.length + '</span></div>';
+    }).join('');
+    var imps = 0; YEAR.forEach(function (l) { l.forEach(function (x) { if (x.kind === 'imp') imps++; }); });
+    $('ysum').innerHTML = '<b>' + tot + '</b> moments in the year, 2 to 5 a month. ' + (st.imp ? 'Coming from ' + PLACE[st.imp] + ', all of them can change for her.' : 'On a fresh start, the <b>' + imps + '</b> world moments (faded) play with the everyday answers only; the rest still change with her choices, ranks and stats.');
+  }
+  $('months').addEventListener('click', function (e) {
+    var d = e.target.closest('.dot'); if (!d) return;
+    document.querySelectorAll('#months .dot.on').forEach(function (x) { x.classList.remove('on'); });
+    d.classList.add('on');
+    var x = YEAR[+d.dataset.m][+d.dataset.k];
+    $('ytip').innerHTML = '<strong>' + MON[+d.dataset.m] + ' · ' + x.what + '.</strong> Her answers change with ' + KIND[x.kind] + '.' + (d.classList.contains('here') ? ' (This is the moment above.)' : '') + (x.kind === 'imp' && !st.imp ? ' Fresh start: plays with the everyday answers.' : '');
+  });
+  paint();
+})();
+</script>
+</body>
+</html>

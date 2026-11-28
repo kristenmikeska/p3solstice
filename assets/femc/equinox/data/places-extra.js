@@ -95,4 +95,27 @@
     return has(W.none) ? 'none' : has(W.outdoor) ? 'outdoor' : has(W.sealed) ? 'sealed' : null;
   };
   OWN40.forEach(k => { const w = kindOf(k); if (w && !kindOf('eqx-' + k)) add(w, 'eqx-' + k + '$'); });
+  /* Art batch 201 (Nov 28, 40.32-40.59): 28 more, the same way. Many are themselves season / weather variants (the shrine in
+     summer and snow, the lounge's spring / summer / autumn nights, the dorm front in winter, the Strip in the rain), so every
+     variant picture in Equinox's season / today tables now goes through config.js bgs (this page only; any later eqx- picture
+     of a variant is picked up the same way). The lounge's autumn: Solstice shows the plain night picture in Oct-Nov (its
+     autumn file was a mix-up); Equinox has a real autumn lounge, so it takes that. The bridge in the Dark Hour is 'eqx-darkhour-'
+     (no weather) and painted red. */
+  const OWN201 = ['akihiko-bedroom', 'clothing-store', 'clubescapade-outside', 'darkhour-moonlight-bridge', 'gekkoukan-archery-range',
+    'harbor', 'hospital-room', 'iwatodai-bathhouse', 'iwatodai-riverside-night', 'iwatodai-strip-rain', 'iwatodaidorm-diningroom',
+    'iwatodaidorm-diningroom-night', 'iwatodaidorm-front-winter', 'iwatodaidorm-kitchen', 'iwatodaidorm-livingroom',
+    'iwatodaidorm-livingroom-night-autumn', 'iwatodaidorm-livingroom-night-spring', 'iwatodaidorm-livingroom-night-summer',
+    'kirijo-guesthouse-day', 'kirijo-guesthouse-roof-night', 'naganaki-shrine-summer', 'naganaki-shrine-winter', 'outside-night',
+    'paulownia-photo-booth', 'port-island-seaside-park-sunset', 'station-concourse-busy', 'station-platform-night', 'wilduckburger'];
+  OWN201.forEach(k => {
+    if (SEA[k] && !SEA['eqx-' + k]) SEA['eqx-' + k] = SEA[k].slice();
+    if (TOD[k] && !TOD['eqx-' + k]) TOD['eqx-' + k] = TOD[k].slice();
+  });
+  const BGS = (window.FEMC_GAME_CONFIG || {}).bgs || {};
+  const own = img => BGS[img] || img;
+  Object.keys(SEA).forEach(k => { SEA[k] = SEA[k].map(([m, img]) => [m, own(img)]); });
+  Object.keys(TOD).forEach(k => { TOD[k] = TOD[k].map(e => (BGS[e.img] ? Object.assign({}, e, { img: BGS[e.img] }) : e)); });
+  const LNG = SEA['eqx-iwatodaidorm-livingroom-night'];
+  if (LNG) SEA['eqx-iwatodaidorm-livingroom-night'] = LNG.map(([m, img]) => [m, m === 10 && img === 'eqx-iwatodaidorm-livingroom-night' ? 'eqx-iwatodaidorm-livingroom-night-autumn' : img]);
+  OWN201.forEach(k => { const w = kindOf(k); if (w && !kindOf('eqx-' + k)) add(w, 'eqx-' + k + '$'); });
 })();

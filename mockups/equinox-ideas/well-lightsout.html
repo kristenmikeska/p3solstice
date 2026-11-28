@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lights Out</title>
+<!-- DESIGN MOCKUP ONLY (Nov 28 2026). The party's lantern gutters and dies. Only Solar's phone light is left: the player sweeps it
+     (mouse, finger or arrow keys) to find the way down, and finds something that wasn't there. Three ways: A the second pass (a
+     spot already swept is no longer empty), B the battery (the light shrinks; when it dies the lantern relights by itself, with
+     something beside it), C someone else's light (a second light in the room, held by no one, that shows you the stairs).
+     Spoiler-free: the presence is the Well's follower (existing walk art), no lore.
+     Art used as itself: an Equinox Well backdrop, the follower's walk frames, Equinox faces. ART TO MAKE: a "way down" prop per block
+     (8, transparent); optional: the follower lit from a phone, close. The way down here is a drawn stand-in. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.frame { cursor: none; touch-action: none; }
+.frame:not(.playing), .frame.over { cursor: pointer; }
+.room { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eqx-well-office-floor.webp) center 50% / cover; filter: brightness(.9) saturate(.9); }
+/* the way down (drawn stand-in): a dark hole with steps and a small plate */
+.way { position: absolute; z-index: 2; width: 14cqw; height: 12cqh; transform: translate(-50%, -50%); }
+.way i { position: absolute; inset: 0; background: linear-gradient(#000 0, #000 100%); clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%);
+  background: repeating-linear-gradient(180deg, #050102 0 1.4cqh, #2a0509 1.4cqh 1.7cqh), #000; box-shadow: inset 0 0 2cqh #000; }
+.way b { position: absolute; left: 50%; top: -3.6cqh; transform: translateX(-50%); padding: .4cqh .8cqw; background: var(--clot); font: italic 900 1.8cqh/1 var(--loud); letter-spacing: .2em; color: var(--bone); white-space: nowrap; }
+.way.found b { background: var(--red); color: var(--ink); }
+.thing { position: absolute; z-index: 3; width: auto; max-width: none; transform: translate(-50%, -100%); opacity: 0; pointer-events: none; filter: drop-shadow(0 0 2cqh rgba(215, 16, 44, .3)); }
+.thing.on { opacity: 1; }
+.lamp { position: absolute; z-index: 2; left: 50%; top: 66%; width: 2.6cqw; height: 5cqh; transform: translate(-50%, -100%); border: .3cqh solid #3a0a10; border-radius: 30% 30% 12% 12%;
+  background: radial-gradient(circle at 50% 60%, rgba(255, 190, 160, var(--fl, .9)), rgba(215, 16, 44, calc(var(--fl, .9) * .7)) 45%, rgba(42, 5, 9, .9) 75%); }
+.lamp::before { content: ""; position: absolute; left: 30%; right: 30%; top: -1.6cqh; height: 1.4cqh; border: .3cqh solid #3a0a10; border-bottom: 0; border-radius: 50% 50% 0 0; }
+canvas.dk { position: absolute; inset: 0; z-index: 8; width: 100%; height: 100%; pointer-events: none; }
+.bat { position: absolute; z-index: 20; right: 2.4cqw; top: 3cqh; display: flex; align-items: center; gap: .6cqw; font: italic 800 2.2cqh/1 var(--loud); letter-spacing: .14em; color: var(--bone); opacity: 0; transition: opacity .3s; }
+.bat.on { opacity: 1; }
+.bat i { position: relative; width: 5cqw; height: 2.4cqh; border: .25cqh solid var(--bone); }
+.bat i::before { content: ""; position: absolute; left: .3cqh; top: .3cqh; bottom: .3cqh; width: calc((100% - .6cqh) * var(--b, 1)); background: var(--bone); }
+.bat.low i::before { background: var(--red); } .bat.low { color: var(--red2); }
+
+/* party faces, bottom left, with what they say */
+.party { position: absolute; z-index: 20; left: 2.4cqw; bottom: 3cqh; display: flex; gap: .6cqw; align-items: flex-end; }
+.pf { position: relative; width: 8cqh; height: 8cqh; overflow: hidden; background: var(--deep); border-bottom: .4cqh solid var(--crim); clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); opacity: .55; transition: opacity .2s; }
+.pf img { position: absolute; left: 50%; top: -6%; width: 180%; max-width: none; transform: translateX(-50%); filter: brightness(.6) saturate(.6); }
+.pf.talk { opacity: 1; border-bottom-color: var(--red); } .pf.talk img { filter: none; }
+.line { position: absolute; z-index: 20; left: 2.4cqw; bottom: 13cqh; max-width: 52cqw; padding: 1cqh 1.6cqw; background: rgba(10, 3, 4, .88); border-left: .4cqw solid var(--red);
+  font: 500 2.7cqh/1.3 var(--body); opacity: 0; transform: translateY(1cqh); transition: opacity .2s, transform .3s var(--spring); }
+.line.on { opacity: 1; transform: none; }
+.line b { display: block; font: italic 900 1.9cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--red2); margin-bottom: .5cqh; }
+.card { position: absolute; z-index: 22; right: 3cqw; bottom: 5cqh; width: 36cqw; padding: 2.2cqh 2.2cqw; background: rgba(10, 3, 4, .93); border-top: .5cqh solid var(--red);
+  clip-path: polygon(0 0, 100% 2%, 98% 100%, 1.5% 97%); opacity: 0; transform: translateY(3cqh); transition: opacity .3s, transform .45s var(--spring); pointer-events: none; }
+.card.on { opacity: 1; transform: none; pointer-events: auto; }
+.card .k { font: italic 800 1.9cqh/1 var(--loud); letter-spacing: .4em; text-transform: uppercase; color: var(--red2); }
+.card h3 { margin: .8cqh 0 1cqh; font: italic 900 6.4cqh/.9 var(--loud); text-transform: uppercase; }
+.card p { margin: 0 0 1.6cqh; font: 500 2.4cqh/1.4 var(--body); color: #e4d6d0; }
+.card .ch { display: flex; gap: 1cqw; flex-wrap: wrap; }
+.card .ch button { padding: 1.1cqh 1.5cqw 1cqh; font: italic 900 2.5cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; background: var(--deep); border: .2cqh solid var(--clot);
+  clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
+.card .ch button:hover, .card .ch button:focus-visible { background: var(--red); color: var(--ink); border-color: var(--red); }
+.card .res { margin-top: 1.2cqh; font: italic 600 2.2cqh/1.35 var(--body); color: var(--red2); min-height: 3cqh; }
+.hint { position: absolute; z-index: 25; left: 50%; top: 46%; transform: translate(-50%, -50%); padding: 1.6cqh 2.4cqw; border: .2cqh dashed var(--crim); background: rgba(10, 3, 4, .7);
+  font: italic 900 3.4cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--bone); text-align: center; pointer-events: none; }
+.hint small { display: block; margin-top: 1cqh; font: 600 1.7cqh/1.3 var(--body); letter-spacing: .12em; color: var(--ash); }
+.frame.playing .hint { display: none; }
+.how { position: absolute; z-index: 21; left: 50%; top: 4cqh; transform: translateX(-50%); font: 600 1.7cqh/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--ash); opacity: 0; transition: opacity .4s; }
+.how.on { opacity: 1; }
+.tag { position: absolute; z-index: 26; right: 2.4cqw; top: 8cqh; padding: .6cqh 1cqw; border: .15cqh dashed var(--red2); background: rgba(10, 3, 4, .7);
+  font: 600 1.5cqh/1.25 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--red2); max-width: 26cqw; }
+.frame.shake { animation: shake .35s steps(2); }
+@keyframes shake { 25% { transform: translate(-.5cqw, .3cqh); } 50% { transform: translate(.4cqw, -.4cqh); } 75% { transform: translate(-.2cqw, .2cqh); } }
+@media (max-width: 720px) {
+  .way { width: 22cqw; height: 9cqh; } .lamp { width: 4.6cqw; height: 4cqh; }
+  .pf { width: 6cqh; height: 6cqh; } .line { max-width: 92cqw; font-size: 2.1cqh; bottom: 10cqh; }
+  .card { left: 3cqw; right: 3cqw; width: auto; bottom: 3cqh; } .card h3 { font-size: 5cqh; } .card p { font-size: 2cqh; }
+  .tag { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .frame.shake { animation: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="./">‹ All ideas</a>
+  <span class="kick">Equinox · idea 39 · the Well</span>
+  <h1>Lights <span>out</span></h1>
+  <p>The lantern goes out mid-floor. All that's left is Solar's phone. You sweep it yourself to find the way down, and the room you're sweeping isn't quite the room the lantern showed you.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" tabindex="0" aria-label="Lights out. Click or press Enter to start; then move the light with the mouse, a finger or the arrow keys.">
+    <i class="room"></i>
+    <div class="way" id="way"><i></i><b>▼ Way down</b></div>
+    <span class="lamp" id="lamp"></span>
+    <img class="thing" id="thing" src="" alt="">
+    <canvas class="dk" id="dk"></canvas>
+    <div class="bat" id="bat"><i></i><span id="batn">100%</span></div>
+    <div class="party" id="party"></div>
+    <div class="line" id="line"><b></b><span></span></div>
+    <span class="how" id="how">Move the light · mouse · finger · arrow keys</span>
+    <div class="card" id="card">
+      <span class="k" id="ck">Seen in the dark</span>
+      <h3 id="cn">The way down</h3>
+      <p id="cd"></p>
+      <div class="ch"><button type="button" data-c="down">Go down</button><button type="button" data-c="look">Look once more</button></div>
+      <div class="res" id="res" aria-live="polite"></div>
+    </div>
+    <div class="hint">The lantern's running low<small>Click · Enter</small></div>
+    <div class="tag">Art used as itself: backdrop, the follower's frames. Art to make: the way down per block (drawn stand-in here)</div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cv"><span class="lbl">Dark</span>
+    <button type="button" data-v="A" aria-pressed="true">A · The second pass</button><button type="button" data-v="B" aria-pressed="false">B · Battery</button><button type="button" data-v="C" aria-pressed="false">C · Someone else's light</button></div>
+  <div class="ctrl" id="cp"><span class="lbl">With her</span>
+    <button type="button" data-p="0" aria-pressed="true">Haechan · Jungwon · Yukari</button><button type="button" data-p="1" aria-pressed="false">Akihiko · Minji · Koromaru</button>
+    <button type="button" id="replay">↻ Replay</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>A rare floor event (a lantern that dies is a roll on any floor below the first block, about once a block). For thirty seconds or so the Well stops being a map: the screen is the room, black, and the phone light is your hand. Finding the way down ends it. The room is the floor's own backdrop, so every block's version looks different.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>The second pass.</strong> Sweep freely. A corner you already lit, empty, isn't empty when the light comes back to it. The light stops on it for a moment. A flicker, and it's gone. Then the stairs.</li>
+      <li><b class="opt">B</b><strong>Battery.</strong> The phone is on a few percent and the circle shrinks as you look. When it dies, there's a second of black, and then the lantern lights itself again. Something is standing by it. Then it's just the lantern.</li>
+      <li><b class="opt">C</b><strong>Someone else's light.</strong> A second light starts moving in the room, sweeping like yours. It finds you and holds on you. Then it goes and sits on the way down, and goes out. Nobody in the party is holding it.</li>
+    </ul>
+    <p>None of it is a fight or a trap: it changes nothing but the mood (a pinch of dread on the walk's meter at most). Koromaru stays close at Solar's feet, a calm face in the party row.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> 8 pictures to make, one "way down" prop per block (a hole, a stairwell, a ladder, a drain… in that block's style, transparent, seen front-on so it sits in the backdrop). Optional: the follower lit from a phone at close range (transparent), for A's stop and B's lantern; a "lantern out" dim version of each Well backdrop.</p>
+    <p><strong>Code: medium.</strong> The darkness and phone light are already drawn in code on the walk (walk.js), so this is a front-on version of the same light on a canvas, pointer / touch / key input, and a short script per variant. An Equinox floor-event hook (default-off), and per-block positions for the way down.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. A, B or C, or a different one each time it happens?<br>2. Should the battery be real (the phone charge carries over between floors, like the lantern oil idea), or only a mood in this scene?<br>3. Hand-placed way-down spots per backdrop, or random each time?</div>
+  </div>
+</section>
+<script src="../../assets/femc/equinox/art/walk/index.js?v=8"></script>
+<script>
+(function () {
+  var F = document.getElementById('F'), CV = document.getElementById('dk'), X = CV.getContext('2d');
+  var A = '../../assets/femc/', P = A + 'portraits/', WI = window.EQX_WALK_INDEX || {};
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var PARTIES = [['haechan', 'jungwon', 'yukari'], ['akihiko', 'minji', 'koromaru']];
+  var NAME = { haechan: 'Haechan', jungwon: 'Jungwon', yukari: 'Yukari', akihiko: 'Akihiko', minji: 'Minji', koromaru: 'Koromaru' };
+  var LINES = {
+    out: ['Solar. Phone.', 'Light. Your phone, quick.'],
+    A: ['Was that there before? You lit that corner.', 'Don’t look at it. Find the stairs.'],
+    B: ['Who lit the lantern?', 'Nobody touched it. I was holding it.'],
+    C: ['Whose light is that?', 'Everyone has their phone in their pocket. I checked.'],
+    way: 'There. The way down.' };
+  var WAYS = [[.18, .74], [.84, .7], [.62, .56]];
+  var v = 'A', pi = 0, gen = 0, T = [], st = null;
+  var way = document.getElementById('way'), thing = document.getElementById('thing'), lamp = document.getElementById('lamp');
+
+  function later(ms, fn) { var g = gen; T.push(setTimeout(function () { if (g === gen) fn(); }, RM.matches ? Math.min(ms, 300) : ms)); }
+  function speak(i, txt) {
+    var ids = PARTIES[pi], who = ids[i] === 'koromaru' ? ids[0] : ids[i], l = document.getElementById('line');
+    document.querySelectorAll('.pf').forEach(function (p) { p.classList.toggle('talk', p.dataset.id === who); });
+    if (!txt) { l.classList.remove('on'); return; }
+    l.querySelector('b').textContent = NAME[who]; l.querySelector('span').textContent = txt; l.classList.add('on');
+  }
+  function size() { var r = F.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1); CV.width = r.width * d; CV.height = r.height * d; }
+  if (window.ResizeObserver) new ResizeObserver(size).observe(F);
+
+  /* the dark: black, with the lantern's pool and up to two phone lights cut out of it */
+  function paint() {
+    if (!st) return;
+    var w = CV.width, h = CV.height, u = w / 100;
+    X.globalCompositeOperation = 'source-over'; X.clearRect(0, 0, w, h); X.fillStyle = 'rgba(4,1,2,.985)'; X.fillRect(0, 0, w, h);
+    X.globalCompositeOperation = 'destination-out';
+    function hole(x, y, r, a) {
+      if (r <= 0) return; var g = X.createRadialGradient(x * w, y * h, 0, x * w, y * h, r * u);
+      g.addColorStop(0, 'rgba(0,0,0,' + a + ')'); g.addColorStop(.55, 'rgba(0,0,0,' + a * .8 + ')'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      X.fillStyle = g; X.beginPath(); X.arc(x * w, y * h, r * u, 0, 7); X.fill();
+    }
+    hole(.5, .62, st.lamp, 1);
+    if (st.on) hole(st.x, st.y, st.r * (st.flick ? .25 : 1), 1);
+    if (st.other) hole(st.ox, st.oy, st.or, .9);
+    X.globalCompositeOperation = 'source-over';
+    function tint(x, y, r) { var g = X.createRadialGradient(x * w, y * h, 0, x * w, y * h, r * u); g.addColorStop(0, 'rgba(255,90,95,.12)'); g.addColorStop(1, 'rgba(255,90,95,0)'); X.fillStyle = g; X.fillRect(0, 0, w, h); }
+    if (st.on && !st.flick) tint(st.x, st.y, st.r);
+    if (st.other) tint(st.ox, st.oy, st.or);
+  }
+  function lit(x, y, r) { return st.on && !st.flick && Math.hypot((st.x - x) * F.clientWidth, (st.y - y) * F.clientHeight) < (r || st.r * .55) * F.clientWidth / 100; }
+
+  function reset() {
+    T.forEach(clearTimeout); T = []; gen++; st = null; F.className = 'frame';
+    var pw = WAYS[Math.floor(Math.random() * WAYS.length)];
+    way.style.left = pw[0] * 100 + '%'; way.style.top = pw[1] * 100 + '%'; way.classList.remove('found'); way.dataset.x = pw[0]; way.dataset.y = pw[1];
+    thing.classList.remove('on'); thing.src = A + 'equinox/art/walk/dread-appear-5.webp?v=' + ((WI.dread || {}).appear || {}).v; thing.style.height = '46cqh';
+    lamp.style.setProperty('--fl', .9);
+    document.getElementById('party').innerHTML = PARTIES[pi].map(function (id) { return '<span class="pf" data-id="' + id + '"><img src="' + P + id + '-equinox/' + (id === 'koromaru' ? 'neutral' : 'serious') + '.webp" alt="' + NAME[id] + '"></span>'; }).join('');
+    ['line', 'card', 'bat', 'how'].forEach(function (id) { document.getElementById(id).classList.remove('on'); });
+    document.getElementById('res').textContent = ''; size();
+    st = { lamp: 75, on: false, x: .5, y: .55, tx: .5, ty: .55, r: 14, bat: 1, other: false, ox: 0, oy: 0, or: 9, seen: [], swept: 0, phase: 'lamp', t0: 0 };
+    paint();
+  }
+  function start() {
+    reset(); F.classList.add('playing'); var g = gen;
+    // the lantern gutters: a few stutters, then out
+    var flick = [[300, 40], [420, 75], [900, 20], [1000, 60], [1500, 8], [1600, 45], [2100, 0]];
+    flick.forEach(function (f) { later(f[0], function () { st.lamp = f[1]; lamp.style.setProperty('--fl', f[1] / 80); paint(); }); });
+    later(2300, function () { speak(0, LINES.out[pi]); });
+    later(3300, function () { st.on = true; st.phase = 'sweep'; st.t0 = performance.now(); document.getElementById('how').classList.add('on'); if (v === 'B') { st.bat = .34; document.getElementById('bat').classList.add('on'); } paint(); });
+    later(5600, function () { speak(0); document.getElementById('how').classList.remove('on'); });
+    if (v === 'C') later(6500, function () { st.other = true; st.ox = .9; st.oy = .3; st.op = 'wander'; st.oT = performance.now(); });
+    requestAnimationFrame(function step(t) { if (g !== gen) return; frame(t); requestAnimationFrame(step); });
+  }
+  var lastT = 0;
+  function frame(t) {
+    var dt = Math.min(.05, (t - (lastT || t)) / 1000); lastT = t;
+    if (!st.on) return;
+    var k = RM.matches ? 1 : 1 - Math.pow(.0005, dt);           // the light eases after the hand
+    var px = st.x, py = st.y; st.x += (st.tx - st.x) * k; st.y += (st.ty - st.y) * k;
+    var moved = Math.hypot(st.x - px, st.y - py);
+    if (st.phase === 'sweep') {
+      st.swept += moved;
+      if (Math.random() < .2) st.seen.push([st.x, st.y, t]);
+      if (v === 'A') stepA(t); else if (v === 'B') stepB(dt); else stepC(t, dt);
+      if (st.phase === 'sweep' && v === 'A' && st.met && t > st.calm && lit(+way.dataset.x, +way.dataset.y)) found();
+      // found the stairs before it? then it's standing beside them
+      if (st.phase === 'sweep' && v === 'A' && !st.met && st.swept > .4 && lit(+way.dataset.x, +way.dataset.y)) { st.met = true; placeThing(+way.dataset.x + (+way.dataset.x > .5 ? -.1 : .1), +way.dataset.y + .1); caught(LINES.A); }
+    }
+    paint();
+  }
+  function placeThing(x, y) { thing.style.left = x * 100 + '%'; thing.style.top = y * 100 + '%'; thing.dataset.x = x; thing.dataset.y = y; thing.classList.add('on'); st.thing = true; }
+  // A: once you've swept enough, it stands in a place you've already lit (not where the light is now)
+  function stepA(t) {
+    if (!st.thing && !st.met && st.swept > .9) {
+      var cand = st.seen.filter(function (s) { return t - s[2] > 1200 && Math.hypot(s[0] - st.x, s[1] - st.y) > .3 && s[1] > .5 && s[1] < .85 && Math.hypot(s[0] - way.dataset.x, s[1] - way.dataset.y) > .15; });
+      if (cand.length) { var c = cand[Math.floor(Math.random() * cand.length)]; placeThing(c[0], c[1] + .08); }
+    }
+    if (st.thing && !st.met && lit(+thing.dataset.x, +thing.dataset.y - .2, 9)) { st.met = true; caught(LINES.A); }
+  }
+  function caught(lines) {
+    st.calm = performance.now() + (RM.matches ? 1200 : 5400);   // let the party's two lines play before the stairs count
+    st.phase = 'held'; st.tx = st.x; st.ty = st.y; F.classList.add('shake');
+    later(RM.matches ? 300 : 650, function () { st.flick = true; });
+    later(RM.matches ? 400 : 850, function () { thing.classList.remove('on'); st.thing = false; });
+    later(RM.matches ? 500 : 1000, function () { st.flick = false; F.classList.remove('shake'); st.phase = 'sweep'; speak(1, lines[0]); });
+    later(3000, function () { speak(2, lines[1]); });
+    later(5200, function () { speak(0); });
+  }
+  // B: the phone drains while you look; at zero, black, then the lantern lights itself with something beside it
+  function stepB(dt) {
+    st.bat = Math.max(0, st.bat - dt * .022); st.r = 5 + 8 * Math.min(1, st.bat / .3);
+    var b = document.getElementById('bat'); b.style.setProperty('--b', st.bat); document.getElementById('batn').textContent = Math.ceil(st.bat * 100) + '%'; b.classList.toggle('low', st.bat < .12);
+    st.flick = st.bat < .1 && Math.random() < .12;
+    if (st.bat <= 0) {
+      st.phase = 'held'; st.on = false; document.getElementById('bat').classList.remove('on');
+      later(1500, function () { st.lamp = 32; lamp.style.setProperty('--fl', .9); thing.src = A + 'equinox/art/walk/dread-appear-5.webp?v=' + ((WI.dread || {}).appear || {}).v; thing.style.height = '58cqh'; placeThing(.57, .7); F.classList.add('shake'); });
+      later(2400, function () { thing.classList.remove('on'); F.classList.remove('shake'); speak(0, LINES.B[0]); });
+      later(3300, function () { st.lamp = 75; });
+      later(4600, function () { speak(1, LINES.B[1]); way.classList.add('found'); });
+      later(6200, function () { speak(0); found(); });
+    }
+  }
+  // C: another light, held by nobody: it wanders, finds yours, holds on it, then goes to the way down and goes out
+  function stepC(t, dt) {
+    if (!st.other) return; var e = (t - st.oT) / 1000, tx, ty;
+    if (st.op === 'wander') { tx = .5 + .38 * Math.sin(e * .7); ty = .5 + .2 * Math.sin(e * 1.3); if (e > 5) { st.op = 'find'; st.oT = t; } }
+    else if (st.op === 'find') { tx = st.x; ty = st.y; if (e > 1.2 && e < 1.3 && !st.said) { st.said = 1; speak(0, LINES.C[0]); F.classList.add('shake'); } if (e > 3.4) { st.op = 'go'; st.oT = t; F.classList.remove('shake'); } }
+    else if (st.op === 'go') { tx = +way.dataset.x; ty = +way.dataset.y; if (e > 2.6) { st.op = 'gone'; st.oT = t; way.classList.add('found'); speak(1, LINES.C[1]); } }
+    else { st.or = Math.max(0, st.or - dt * 6); if (st.or <= 0) { st.other = false; if (st.phase === 'sweep') later(1200, function () { speak(0); found(); }); } return; }
+    var k = RM.matches ? 1 : 1 - Math.pow(.15, dt); st.ox += (tx - st.ox) * k; st.oy += (ty - st.oy) * k;
+  }
+  function found() {
+    if (st.phase === 'done') return; st.phase = 'done'; way.classList.add('found');
+    st.tx = +way.dataset.x; st.ty = +way.dataset.y - .05; st.r = Math.max(st.r, 13); st.on = true;
+    speak(v === 'A' ? 1 : 2, LINES.way);
+    document.getElementById('ck').textContent = v === 'C' ? 'Shown to you' : 'Found in the dark';
+    document.getElementById('cn').textContent = 'The way down';
+    document.getElementById('cd').textContent = v === 'A' ? 'Nobody says anything about the corner.' : v === 'B' ? 'The lantern burns steady now, as if nothing happened.' : 'The other light doesn’t come back.';
+    later(900, function () { document.getElementById('card').classList.add('on'); F.classList.add('over'); });
+  }
+  // input: pointer anywhere on the frame, touch drag, arrow keys
+  function aim(e) { if (!st || !st.on || st.phase === 'done' || st.phase === 'held') return; var r = F.getBoundingClientRect(); st.tx = (e.clientX - r.left) / r.width; st.ty = (e.clientY - r.top) / r.height; }
+  F.addEventListener('pointermove', aim); F.addEventListener('pointerdown', aim);
+  F.addEventListener('keydown', function (e) {
+    var d = { ArrowLeft: [-.05, 0], ArrowRight: [.05, 0], ArrowUp: [0, -.06], ArrowDown: [0, .06], a: [-.05, 0], d: [.05, 0], w: [0, -.06], s: [0, .06] }[e.key];
+    if (d && st && st.on && st.phase === 'sweep') { e.preventDefault(); st.tx = Math.max(0, Math.min(1, st.tx + d[0])); st.ty = Math.max(0, Math.min(1, st.ty + d[1])); return; }
+    if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('button') && (!F.classList.contains('playing') || F.classList.contains('over'))) { e.preventDefault(); start(); }
+  });
+  F.addEventListener('click', function (e) {
+    var c = e.target.closest('[data-c]');
+    if (c) {
+      var r = document.getElementById('res');
+      if (c.dataset.c === 'down') { r.textContent = 'Everyone goes down. Nobody mentions it on the stairs.'; st.on = false; st.lamp = 0; }
+      else { r.textContent = 'The light goes back over the room. Every corner is just a corner.'; st.r = 18; st.tx = .3; st.ty = .65; later(700, function () { st.tx = .75; }); later(1500, function () { st.tx = +way.dataset.x; st.ty = +way.dataset.y; }); }
+      return;
+    }
+    if (!F.classList.contains('playing')) start();
+  });
+  document.getElementById('replay').addEventListener('click', start);
+  function group(el, attr, fn) {
+    el.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-' + attr + ']'); if (!t) return;
+      el.querySelectorAll('[data-' + attr + ']').forEach(function (x) { x.setAttribute('aria-pressed', x === t); });
+      fn(t.dataset[attr]); reset();
+    });
+  }
+  group(document.getElementById('cv'), 'v', function (x) { v = x; });
+  group(document.getElementById('cp'), 'p', function (x) { pi = +x; });
+  window.__lightsOut = function () { return st; };   // for checking only
+  reset();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Photo</title>
+<!-- DESIGN MOCKUP ONLY (Nov 28 2026). At a quiet spot in the Well, Solar takes a picture of the party for the album: viewfinder,
+     a three-count, the flash. The review screen shows someone who isn't in the room. Three ways: A behind them (far back, by the
+     bus; look up and nobody's there), B one more in the line (a dark copy standing at the end, posed like them), C the next one
+     (take another to check: each photo it's closer, until the party says stop). Then Zoom / Keep / Delete / Look up.
+     Spoiler-free: the presence is the follower or a Worn (existing art), no lore. Pairs with the album and "photos that develop wrong".
+     Art used as itself: the Equinox battle poses (front-on), the follower's frames, the Worn Mask, the Well's rest stop backdrop.
+     ART TO MAKE (optional): a photo-pose sheet per fighter (posing for a picture), a flash-lit version of the backdrop. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.scene { position: absolute; inset: 0; overflow: hidden; }
+.scene .room { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eqx-well-rest-stop.webp) center 55% / cover; filter: brightness(.6) saturate(.85); }
+.scene .pp { position: absolute; z-index: 3; bottom: 3cqh; width: auto; max-width: none; transform: translateX(-50%); transform-origin: 50% 100%; transition: transform .3s var(--spring); }
+.scene .pp.bob { transform: translateX(-50%) translateY(-1.2cqh) scale(1.02); }
+.scene .fig { position: absolute; z-index: 2; width: auto; max-width: none; transform: translateX(-50%); }
+.scene .fig.front { z-index: 4; }
+.scene .fig.sil { filter: brightness(0) drop-shadow(0 0 1.5cqh rgba(143, 11, 31, .6)) blur(.12cqh); opacity: .92; }
+.scene .fig.far { filter: brightness(.75) blur(.1cqh); }
+.lamp { position: absolute; inset: 0; z-index: 5; pointer-events: none; background: radial-gradient(ellipse 50cqw 60cqh at 50% 70%, transparent 30%, rgba(10, 3, 4, .55) 75%, rgba(5, 1, 2, .9)); }
+
+/* the camera */
+.vf { position: absolute; inset: 0; z-index: 20; pointer-events: none; }
+.vf .c { position: absolute; width: 5cqw; height: 5cqw; border: .35cqh solid rgba(246, 239, 233, .85); }
+.vf .c:nth-child(1) { left: 4cqw; top: 6cqh; border-right: 0; border-bottom: 0; } .vf .c:nth-child(2) { right: 4cqw; top: 6cqh; border-left: 0; border-bottom: 0; }
+.vf .c:nth-child(3) { left: 4cqw; bottom: 6cqh; border-right: 0; border-top: 0; } .vf .c:nth-child(4) { right: 4cqw; bottom: 6cqh; border-left: 0; border-top: 0; }
+.vf .g { position: absolute; inset: 0; background: linear-gradient(90deg, transparent calc(33.3% - .1cqw), rgba(246, 239, 233, .2) 0 calc(33.3% + .1cqw), transparent 0 calc(66.6% - .1cqw), rgba(246, 239, 233, .2) 0 calc(66.6% + .1cqw), transparent 0),
+  linear-gradient(transparent calc(33.3% - .1cqh), rgba(246, 239, 233, .2) 0 calc(33.3% + .1cqh), transparent 0 calc(66.6% - .1cqh), rgba(246, 239, 233, .2) 0 calc(66.6% + .1cqh), transparent 0); }
+.vf .bar { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: center; gap: 3cqw; padding: 1.4cqh 0; background: linear-gradient(rgba(10, 3, 4, .7), transparent);
+  font: italic 800 1.9cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--bone); }
+.vf .bar span:first-child { color: var(--red2); }
+.shut { position: absolute; z-index: 21; left: 50%; bottom: 3cqh; width: 9cqh; height: 9cqh; transform: translateX(-50%); border-radius: 50%; border: .5cqh solid var(--bone); background: rgba(246, 239, 233, .15); }
+.shut::after { content: ""; position: absolute; inset: .8cqh; border-radius: 50%; background: var(--bone); transition: transform .1s; }
+.shut:hover::after, .shut:focus-visible::after { background: var(--red2); } .shut:active::after { transform: scale(.85); }
+.shut[disabled] { opacity: .3; cursor: not-allowed; }
+.thumb { position: absolute; z-index: 21; left: 5cqw; bottom: 3.5cqh; width: 8cqh; height: 8cqh; overflow: hidden; border: .3cqh solid var(--bone); background: var(--deep); container-type: size; }
+.thumb b { position: absolute; right: .3cqh; bottom: .2cqh; z-index: 3; font: italic 900 2cqh/1 var(--loud); color: var(--bone); text-shadow: 0 0 .5cqh #000; }
+.thumb:empty { display: none; }
+.cd { position: absolute; z-index: 22; left: 50%; top: 42%; transform: translate(-50%, -50%) scale(1); font: italic 900 22cqh/1 var(--loud); color: var(--bone); opacity: 0; text-shadow: .6cqh .6cqh 0 var(--clot); pointer-events: none; }
+.cd.on { animation: cd .8s ease-out; }
+@keyframes cd { 0% { opacity: 0; transform: translate(-50%, -50%) scale(1.6); } 20% { opacity: .95; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; } }
+.flash { position: absolute; inset: 0; z-index: 30; pointer-events: none; background: var(--bone); opacity: 0; }
+.flash.go { animation: flash .6s ease-out; }
+@keyframes flash { 0% { opacity: 1; } 100% { opacity: 0; } }
+
+/* the review: the photo, bigger, and what to do with it */
+.rev { position: absolute; inset: 0; z-index: 24; display: flex; align-items: center; justify-content: center; gap: 2.4cqw; background: rgba(5, 1, 2, .9); opacity: 0; pointer-events: none; transition: opacity .3s; }
+.rev.on { opacity: 1; pointer-events: auto; }
+.photo { position: relative; width: 62cqw; aspect-ratio: 16 / 9; overflow: hidden; container-type: size; background: #000; border: 1.4cqh solid var(--bone); border-bottom-width: 4cqh;
+  box-shadow: 0 2cqh 5cqh rgba(0, 0, 0, .7); transform: rotate(-1.5deg) translateY(6cqh); transition: transform .5s var(--spring); }
+.rev.on .photo { transform: rotate(-1.5deg); }
+.photo .in { position: absolute; inset: 0; transition: transform 1.1s var(--swing); }
+.photo.zoom .in { transform: scale(2.6); }
+.photo .scene { filter: contrast(1.25) brightness(1.2) saturate(.85); }
+.photo .scene .room { filter: brightness(.75) saturate(.8); }
+.photo .scene .fig:not(.sil) { filter: brightness(1.5) contrast(1.1) drop-shadow(0 0 1.4cqh rgba(255, 90, 95, .5)); }
+.photo .scene .fig.far { filter: brightness(1.4) blur(.1cqh) drop-shadow(0 0 1cqh rgba(255, 90, 95, .45)); }
+.photo .lamp { background: radial-gradient(ellipse 46cqw 56cqh at 50% 62%, rgba(255, 240, 230, .12), transparent 45%, rgba(10, 3, 4, .55) 78%, rgba(5, 1, 2, .9)); }
+.photo .stamp { position: absolute; z-index: 9; right: 2cqw; bottom: 2cqh; font: 700 4.6cqh/1 "Courier New", monospace; letter-spacing: .1em; color: #ff6a3a; text-shadow: 0 0 .8cqh rgba(255, 90, 40, .7); }
+.photo.zoom::after { content: ""; position: absolute; inset: 0; z-index: 8; background: var(--grain); opacity: .25; mix-blend-mode: overlay; }
+.side { display: flex; flex-direction: column; gap: 1.2cqh; width: 22cqw; }
+.side .k { font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .36em; text-transform: uppercase; color: var(--red2); }
+.side h3 { margin: 0 0 1cqh; font: italic 900 5.4cqh/.9 var(--loud); text-transform: uppercase; }
+.side button { padding: 1.2cqh 1.6cqw 1cqh; font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; background: var(--deep); border: .2cqh solid var(--clot);
+  clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
+.side button:hover, .side button:focus-visible, .side button[aria-pressed="true"] { background: var(--red); color: var(--ink); border-color: var(--red); }
+.side .res { min-height: 6cqh; font: italic 600 2.2cqh/1.35 var(--body); color: var(--red2); }
+.sub { position: absolute; z-index: 26; left: 50%; bottom: 14cqh; transform: translateX(-50%); max-width: 70cqw; padding: 1cqh 1.8cqw; background: rgba(10, 3, 4, .88);
+  font: 500 2.8cqh/1.3 var(--body); text-align: center; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.sub.on { opacity: 1; }
+.sub b { font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .18em; text-transform: uppercase; color: var(--red2); margin-right: .8cqw; }
+.rev.on ~ .sub { bottom: 3cqh; }
+.hint { position: absolute; z-index: 25; left: 50%; top: 40%; transform: translate(-50%, -50%); padding: 1.6cqh 2.4cqw; border: .2cqh dashed var(--crim); background: rgba(10, 3, 4, .7);
+  font: italic 900 3.4cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--bone); text-align: center; pointer-events: none; }
+.hint small { display: block; margin-top: 1cqh; font: 600 1.7cqh/1.3 var(--body); letter-spacing: .12em; color: var(--ash); }
+.frame.shot .hint { display: none; }
+.tag { position: absolute; z-index: 23; right: 5cqw; bottom: 4cqh; padding: .6cqh 1cqw; border: .15cqh dashed var(--red2); background: rgba(10, 3, 4, .7);
+  font: 600 1.5cqh/1.25 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--red2); max-width: 26cqw; }
+@media (max-width: 720px) {
+  .rev { flex-direction: column; gap: 2cqh; } .photo { width: 90cqw; border-width: 1cqh; border-bottom-width: 3cqh; }
+  .side { width: 90cqw; flex-direction: row; flex-wrap: wrap; gap: 1cqh; } .side .k, .side h3, .side .res { width: 100%; } .side h3 { font-size: 4cqh; }
+  .side button { font-size: 2.1cqh; } .sub { max-width: 92cqw; font-size: 2.2cqh; } .tag { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .photo .in { transition: none; } .flash.go { animation: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="./">‹ All ideas</a>
+  <span class="kick">Equinox · idea 41 · the Well</span>
+  <h1>The <span>photo</span></h1>
+  <p>At a quiet spot on the way down, Solar gets everyone to stand still for a picture for the album. Three, two, one, flash. The photo comes out fine. Mostly.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" tabindex="0" aria-label="Solar's camera. Press the shutter, Space or Enter to take the picture.">
+    <div class="scene" id="scene"><i class="room"></i></div>
+    <i class="lamp"></i>
+    <div class="vf"><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="g"></i>
+      <div class="bar"><span>● Photo</span><span>⚡ Auto</span><span id="flr">B6F · rest stop</span></div></div>
+    <button type="button" class="shut" id="shut" aria-label="Take the picture"></button>
+    <button type="button" class="thumb" id="thumb" aria-label="Open the last photo"></button>
+    <div class="cd" id="cd"></div>
+    <div class="hint">Everyone, stand still<small>Shutter · Space · Enter</small></div>
+    <div class="tag">Art used as itself: battle poses, the follower / the Worn Mask. Optional art to make: a photo-pose sheet per fighter</div>
+    <div class="rev" id="rev">
+      <div class="photo" id="photo"><div class="in" id="pin"></div></div>
+      <div class="side">
+        <span class="k" id="pk">Photo 1</span><h3>For the album</h3>
+        <button type="button" data-r="zoom" aria-pressed="false">Zoom in</button>
+        <button type="button" data-r="up">Look up</button>
+        <button type="button" data-r="keep">Keep</button>
+        <button type="button" data-r="del">Delete</button>
+        <div class="res" id="res" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="sub" id="sub" aria-live="polite"></div>
+    <i class="flash" id="fl"></i>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cv"><span class="lbl">In the photo</span>
+    <button type="button" data-v="A" aria-pressed="true">A · Behind them</button><button type="button" data-v="B" aria-pressed="false">B · One more in the line</button><button type="button" data-v="C" aria-pressed="false">C · The next one</button></div>
+  <div class="ctrl" id="cp"><span class="lbl">Who</span>
+    <button type="button" data-p="0" aria-pressed="true">Haechan · Jungwon · Akihiko</button><button type="button" data-p="1" aria-pressed="false">Koromaru · Haechan · Minji</button>
+    <button type="button" data-w="dread" aria-pressed="true">It: the follower</button><button type="button" data-w="mask" aria-pressed="false">It: a Worn</button>
+    <button type="button" id="replay">↻ Start over</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>An optional "Take a photo" at rest spots in the Well (lamps, safe rooms), once a night. Usually it's just a nice picture of the party for the album, which is its own reward. Rarely (a roll, never the first time), the photo has someone else in it. The live view never does.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>Behind them.</strong> Far back, by the bus, a figure standing still. Zoom in and the grain gets worse the closer you look. Look up from the phone: nobody.</li>
+      <li><b class="opt">B</b><strong>One more in the line.</strong> At the end of the row, a dark copy of whoever's next to it, holding the same pose. In the room there are only three.</li>
+      <li><b class="opt">C</b><strong>The next one.</strong> Take another to check. It's closer. Take another. It's right behind them, at someone's shoulder. The party tells Solar to stop, and the shutter won't press again.</li>
+    </ul>
+    <p><strong>Keep</strong> puts it in the album (where it can be one of the photos that develop wrong). <strong>Delete</strong> deletes it, and the gallery still says one photo. Koromaru sits for the picture like a good boy; nothing in the photo is ever near him.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none needed (the battle poses, the follower and the Worn work as they are). Optional, about 16 sheets: a photo-pose picture set per fighter (front-on, transparent: a peace sign, arms crossed, an arm round someone, looking away from the camera; Koromaru sitting), so the party looks like it's posing rather than fighting. Optional: a flash-lit version of each rest-spot backdrop (blown-out centre, hard shadows).</p>
+    <p><strong>Code: small to medium.</strong> A camera overlay over the room panel, the photo stored in the album as layers (backdrop, who, poses, and the extra if it rolled), like the photo booth's strips. A rarity roll and a "seen" flag in the save. Default-off.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. A, B or C, or a different one each time?<br>2. Should Delete really delete (and the gallery count lie), or should the photo come back the next morning?<br>3. Is the follower in the photo, or a Worn from that floor (so it changes by block)?</div>
+  </div>
+</section>
+<script src="../../assets/femc/equinox/art/walk/index.js?v=8"></script>
+<script>
+(function () {
+  var F = document.getElementById('F'), SC = document.getElementById('scene'), A = '../../assets/femc/';
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)'), WI = window.EQX_WALK_INDEX || {};
+  // front-on poses: file, height (cqh of the frame), x
+  var POSE = { haechan: ['poses/haechan-pose-5', 52], jungwon: ['poses/jungwon-pose-5', 64], akihiko: ['poses/akihiko-pose-5', 56], minji: ['poses/minji-pose-5', 54], koromaru: ['poses/koromaru-pose2-0', 28] };
+  var PARTIES = [['haechan', 'jungwon', 'akihiko'], ['koromaru', 'haechan', 'minji']];
+  var NAME = { haechan: 'Haechan', jungwon: 'Jungwon', akihiko: 'Akihiko', minji: 'Minji', koromaru: 'Koromaru', solar: 'Solar' };
+  var XS = [.36, .52, .67];
+  var v = 'A', pi = 0, who = 'dread', n = 0, gen = 0, T = [], busy = false, shots = [], stopped = false, cur = null;
+
+  function later(ms, fn) { var g = gen; T.push(setTimeout(function () { if (g === gen) fn(); }, RM.matches ? Math.min(ms, 300) : ms)); }
+  function sub(w, t) { var s = document.getElementById('sub'); if (!t) { s.classList.remove('on'); return; } s.innerHTML = '<b>' + NAME[w] + '</b>' + t; s.classList.add('on'); }
+  function third() { return PARTIES[pi][2]; }
+  function speaker(i) { var l = PARTIES[pi].filter(function (id) { return id !== 'koromaru'; }); return l[i % l.length]; }
+  function itSrc() { return who === 'dread' ? A + 'equinox/art/walk/dread-appear-5.webp?v=' + ((WI.dread || {}).appear || {}).v : A + 'battle/art/shadows/eqx-worn-mask.webp'; }
+
+  function reset() {
+    T.forEach(clearTimeout); T = []; gen++; busy = false; n = 0; shots = []; stopped = false; cur = null;
+    SC.innerHTML = '<i class="room"></i>';
+    PARTIES[pi].forEach(function (id, i) {
+      var im = new Image(); im.className = 'pp'; im.alt = NAME[id]; im.src = A + 'equinox/art/' + POSE[id][0] + '.webp';
+      im.style.height = POSE[id][1] + 'cqh'; im.style.left = XS[i] * 100 + '%'; if (id === 'koromaru') im.style.bottom = '4cqh'; SC.appendChild(im);
+    });
+    F.className = 'frame'; document.getElementById('rev').classList.remove('on'); document.getElementById('thumb').innerHTML = '';
+    document.getElementById('shut').disabled = false; sub();
+  }
+  // where "it" stands in photo number k (0-based)
+  function itFor(k) {
+    var P = PARTIES[pi], hx = XS[P.indexOf('haechan')], far = { cls: 'fig far', src: itSrc(), h: who === 'dread' ? 24 : 16, x: .84, b: 33 };
+    if (v === 'A') return far;
+    if (v === 'B') { var last = P[2]; return { cls: 'fig sil front', src: A + 'equinox/art/' + POSE[last][0] + '.webp', h: POSE[last][1], x: .83, b: 3, flip: 1 }; }
+    return [far, { cls: 'fig', src: itSrc(), h: who === 'dread' ? 40 : 28, x: .6, b: 14 }, { cls: 'fig', src: itSrc(), h: who === 'dread' ? 66 : 40, x: hx + .05, b: who === 'dread' ? 6 : 30 }][Math.min(k, 2)];
+  }
+  function shoot() {
+    if (busy || stopped) return; busy = true; F.classList.add('shot'); document.getElementById('rev').classList.remove('on'); sub();
+    var pp = SC.querySelectorAll('.pp'), cd = document.getElementById('cd');
+    if (n === 0) later(0, function () { sub(speaker(0), 'Wait, wait. Okay. Go.'); });
+    [3, 2, 1].forEach(function (k, i) { later(600 + i * 800, function () { cd.textContent = k; cd.classList.remove('on'); void cd.offsetWidth; cd.classList.add('on'); setTimeout(function () { cd.classList.remove('on'); }, 800); if (k === 1) pp.forEach(function (p) { p.classList.add('bob'); }); }); });
+    later(3000, function () {
+      sub(); var f = document.getElementById('fl'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); setTimeout(function () { f.classList.remove('go'); }, 650);
+      var shot = SC.cloneNode(true); shot.removeAttribute('id'); shot.querySelectorAll('.bob').forEach(function (p) { p.classList.remove('bob'); });
+      var it = itFor(n), im = new Image(); im.className = it.cls; im.src = it.src; im.alt = '';
+      im.style.height = it.h + 'cqh'; im.style.left = it.x * 100 + '%'; im.style.bottom = it.b + 'cqh'; if (it.flip) im.style.transform = 'translateX(-50%) scaleX(-1)';
+      shot.appendChild(im); var lamp = document.createElement('i'); lamp.className = 'lamp'; shot.appendChild(lamp);
+      var st = document.createElement('span'); st.className = 'stamp'; st.textContent = "'27 B6F --:--"; shot.appendChild(st);
+      shots.push({ el: shot, x: it.x, y: 1 - (it.b + it.h * .8) / 100 }); n++;
+      pp.forEach(function (p) { p.classList.remove('bob'); });
+      var th = document.getElementById('thumb'); th.innerHTML = ''; th.appendChild(shot.cloneNode(true)); var b = document.createElement('b'); b.textContent = shots.length; th.appendChild(b);
+    });
+    later(3700, function () { review(shots.length - 1); busy = false; });
+  }
+  function review(i) {
+    var s = shots[i]; if (!s) return; cur = s;
+    var pin = document.getElementById('pin'), ph = document.getElementById('photo');
+    pin.innerHTML = ''; pin.appendChild(s.el.cloneNode(true)); ph.classList.remove('zoom'); pin.style.transformOrigin = s.x * 100 + '% ' + s.y * 100 + '%';
+    document.querySelector('[data-r="zoom"]').setAttribute('aria-pressed', 'false');
+    document.getElementById('pk').textContent = 'Photo ' + (i + 1) + (shots.length > 1 ? ' of ' + shots.length : '');
+    document.getElementById('res').textContent = ''; document.getElementById('rev').classList.add('on');
+    later(700, function () {
+      if (v === 'C' && i === 1) sub(speaker(1), 'Take another one. Just to check.');
+      else if (v === 'C' && i === 2) { sub(speaker(0), 'Stop. Stop taking pictures.'); stopped = true; document.getElementById('shut').disabled = true; }
+      else sub(speaker(0), 'Let me see.');
+    });
+  }
+  document.getElementById('rev').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-r]'); if (!b) return; var r = document.getElementById('res'), ph = document.getElementById('photo');
+    if (b.dataset.r === 'zoom') {
+      var on = !ph.classList.contains('zoom'); ph.classList.toggle('zoom', on); b.setAttribute('aria-pressed', on);
+      if (on) later(900, function () { sub(v === 'B' ? speaker(0) : speaker(1), v === 'B' ? 'Who’s that next to ' + NAME[PARTIES[pi][2]] + '?' : '…That isn’t one of us.'); });
+    } else if (b.dataset.r === 'up') {
+      document.getElementById('rev').classList.remove('on'); sub(); later(800, function () { sub(speaker(0), v === 'B' ? 'There’s three of us. Count. Three.' : 'There’s nobody there. Solar. There’s nobody there.'); });
+    } else if (b.dataset.r === 'keep') {
+      r.textContent = 'Saved to the album. It’ll keep developing.';
+    } else if (b.dataset.r === 'del') {
+      r.textContent = 'Deleted.'; later(1400, function () { r.textContent = 'Gallery: ' + shots.length + (shots.length > 1 ? ' photos.' : ' photo.') + ' It’s still the first one.'; });
+    }
+  });
+  document.getElementById('shut').addEventListener('click', shoot);
+  document.getElementById('thumb').addEventListener('click', function () { if (shots.length) review(shots.length - 1); });
+  F.addEventListener('keydown', function (e) {
+    if ((e.key === ' ' || e.key === 'Enter') && !e.target.closest('button')) { e.preventDefault(); if (document.getElementById('rev').classList.contains('on')) { document.getElementById('rev').classList.remove('on'); sub(); } else shoot(); }
+    if (e.key === 'Escape') { document.getElementById('rev').classList.remove('on'); sub(); }
+  });
+  document.getElementById('replay').addEventListener('click', reset);
+  function group(el, attr, fn) {
+    el.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-' + attr + ']'); if (!t) return;
+      el.querySelectorAll('[data-' + attr + ']').forEach(function (x) { x.setAttribute('aria-pressed', x === t); });
+      fn(t.dataset[attr]); reset();
+    });
+  }
+  group(document.getElementById('cv'), 'v', function (x) { v = x; });
+  group(document.getElementById('cp'), 'p', function (x) { pi = +x; });
+  group(document.getElementById('cp'), 'w', function (x) { who = x; });
+  reset();
+})();
+</script>
+</body>
+</html>
