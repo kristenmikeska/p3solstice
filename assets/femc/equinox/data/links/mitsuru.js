@@ -691,6 +691,9 @@
       // BG: portisland-cafe-terrace-evening (as rank 1) — the same terrace on the first cold evening of autumn, the tables empty, dry leaves under them, the one patio heater lit orange again.
       { n: "The heater was on." },
       { n: "That was the first thing Solar saw, coming up the station steps on Tuesday at six forty-four, before she'd let herself look for anything else. The first cold evening of the autumn, a thin wind off the bay with an edge on it, the trees round the station dropping their leaves all at once as if they'd had enough, and the tall steel column on the terrace glowing orange again over one table. Somebody had switched it on. Somebody had come out and reached up behind it and flicked the switch, on a Tuesday, at the usual time, for the usual table, five days after the bridge, without knowing whether anyone would come and sit under it." },
+      { ifFlag: 'eqx-bday-gift-mitsuru', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "Coming up the steps her hand had gone into her blazer pocket on its own and closed round the pen, the slim black one with her name along the barrel, the way it did now when she was nervous. She'd signed everything with it since June, the library card, the class register, the dorm laundry book, in a hand Mitsuru knew, and twice she'd caught Mitsuru reading her signature on the fridge list a second longer than there was any reason to." }
+      ] },
       { n: "Mitsuru was there." },
       { n: "She was sitting very straight in her gray suit with nothing on the table at all. No folders. No notebook. A cup of black coffee the waiter had brought without being asked, untouched, and her two hands flat on the metal on either side of it, the way she'd had them on either side of the handkerchief in July. She'd lost weight in five days. It was in her wrists. It was in the way her collar sat." },
       { n: "She didn't look up when Solar sat. The waiter came with the second cup and set it down and stood there a moment longer than he needed to, and then, very quietly, said something Solar didn't catch, and Mitsuru said *thank you* to him in the voice that made waiters stand up straighter, and he went back in with his head down." },
@@ -1297,6 +1300,12 @@
       { bg: 'eqx-cafe-terrace-evening' },
       { n: "The heater was off. That was the first thing. The first evening since October that the terrace's one patio heater had stood cold over its table, a tall dead lamp, because the air coming up from the bay at six had something soft in it, wet earth and salt and the faint green smell of the plane trees round the station thinking about it." },
       { n: "Mitsuru was at the table under it anyway, from habit. No gloves. Her hands bare on the metal, the knuckles still a little rough but not red any more, and between them, flat, squared to the table's edge, a form." },
+      { ifFlag: 'eqx-bd-mitsuru-folder', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "Since her birthday Solar had done the Thursday forms with her, side by side at the long table on the fourth floor, the slow half, the names copied a stroke at a time from the list clipped to the front. Neither of them had ever mentioned it. That was how Mitsuru said thank you for things she'd already said thank you for once." }
+      ] },
+      { ifFlag: 'eqx-bd-mitsuru-roof', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "Since her birthday, since the roof and the six of them at the rail in their coats without a word, Mitsuru had stopped working past eight. Not every night. Most. At eight she'd close whatever was in front of her and look up, as if waiting to see who'd come and stand at a rail with her, and somebody always did." }
+      ] },
       { ifFlag: 'dead.junpei', then: [
         { n: "She looked tired. Not the old tiredness, the four-in-the-morning kind. Something underneath it, newer, that hadn't been there in January. She'd been on the rope on the eighteenth, two people above Akihiko. She'd heard all of it on the comms. She'd been the one, at dawn, in the courtyard, who'd said his name first, *Iori*, out loud, to the frozen paving, before anyone else could, because she'd decided at the funeral hall in December that she would always be the one who said them." },
         { s: 'mitsuru', f: 'sad', t: "Six forty. Sit down. I'm sorry. I'm going to be poor company for the first few minutes. I've just come from the stone." },

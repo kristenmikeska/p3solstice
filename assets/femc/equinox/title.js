@@ -213,7 +213,7 @@
     if (!s) return closePanel();
     var body = s.import ? stats(s.import) + '<p><small>Imported ' + esc(when(s.at)) + '.</small></p>' : '<p>A fresh start: nothing carried over.</p>';
     openPanel('<span class="kick">Your Equinox save</span><h2>Ready</h2>' + body +
-      '<p>The year begins on Tuesday, April 6, 2010, at midnight. The opening is ready to play; the rest of the year is still being built.</p>' +
+      '<p>The year begins on Tuesday, April 6, 2010, at midnight.</p>' +
       (hasSave() ? '<p><small>This starts over: it replaces your Equinox autosave. Your save slots stay.</small></p>' : '') +
       '<div class="eq-acts"><button type="button" class="eq-btn main" data-act="begin">Begin</button>' + (s.import ? '' : '<button type="button" class="eq-btn" data-act="import-list">Import instead</button>') + '<button type="button" class="eq-btn" data-act="close">Back</button></div>');
   }

@@ -700,6 +700,9 @@
       // BG: naganaki-shrine-steps-autumn — the long stone stairs up to Naganaki Shrine in October, red and yellow leaves drifted in the cupped middles of the treads, the trees half bare overhead, a cold white sky, the red torii small at the top.
       { n: "The leaves had come down. A week of wind off the sea had stripped the maples over the shrine steps by half, and what was left was red, and what had fallen lay in the cupped middles of the treads all the way up, red and yellow and brown, so that the staircase looked like something you weren't supposed to walk on, a long rug laid down for somebody important who hadn't arrived. The air smelled of wet leaves and cold stone and, faintly, from somewhere down the hill, woodsmoke." },
       { n: "Jaehyun was at the bottom, stretching. He'd been stretching, she thought, for a long time. He had one foot up on the second step and his forehead nearly on his knee, in his running jacket zipped to the chin, and he didn't look up when she came, and when he changed legs he did it slowly, like a man putting off a phone call." },
+      { ifFlag: 'eqx-bday-gift-jaehyun', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "The card from her birthday stood on Solar's desk at the dorm, against the lamp, where she saw it every night: *Mom*, *Dad*, *Jae*, three hands, all of them his. Their parents were here now, really here, since August, and could have signed one themselves. She'd never asked them to. It didn't need it." }
+      ] },
       { s: 'jaehyun', f: 'neutral', t: "I haven't run since the bridge." },
       { n: "He said it to his knee. She'd known. Everybody knew where Jaehyun had been since the twenty-third: kneeling at a low table at the boarding house taking the bones out of fish for a man who wouldn't eat; walking that man to a gate and back; sleeping, when he slept, on the floor of a borrowed room beside a futon, so that if his father woke at seven fifteen and sat up to call a number that never connected, there'd be someone in the room when it didn't." },
       { ifEvent: 'eqx-empty-chair', then: [
@@ -1341,6 +1344,32 @@
         { t: "How many today?", notes: 1, then: [
           { s: 'jaehyun', f: 'neutral', t: "No idea." },
           { n: "He said it so happily that she didn't ask again." }
+        ] }
+      ] }
+    ] },
+    // Nov 28 2026 (sweep 2): a second afterMax (MAX 2/8 → the end had one entry); reads his birthday (birthdays.js 2/21).
+    { place: 'Naganaki Shrine · The Steps', time: 'After School', scene: [
+      { bg: 'naganaki-shrine-winter' },
+      { n: "The chalk numbers on the steps had been gone over. Every tenth tread, all the way up, *10*, *20*, *30*, fresh and white on the frosted stone, in a hand Solar knew, small and square and careful, the same hand as a konbini card with three names at the bottom." },
+      { n: "Jaehyun was on the bottom step with the chalk in his fingers and white dust on both knees of his track pants, not running, looking up at his own column of numbers the way you'd check a sum you were already sure of." },
+      { s: 'jaehyun', f: 'neutral', t: "The rain took half of them on Thursday. I didn't want to run it without them. I know how many there are. I've known since April. It's not about knowing." },
+      { ifAfter: '2/22', then: [
+        { ifFlag: 'eqx-bd-jaehyun-ran', then: [
+          { n: "He'd done the fortieth twice as thick as the rest. Solar could see it from the bottom. Forty, where her lungs had given out on his birthday and she'd stood with her hands on her knees while he went on past her up into the trees without slowing." },
+          { s: 'jaehyun', f: 'happy', t: "That one's yours. I made it bigger so you'd know where you got to. Next time you go past it. That's the whole rule." }
+        ] },
+        { ifFlag: 'eqx-bd-jaehyun-counted', then: [
+          { n: "The hundred and tenth was done twice as thick as the rest, and the last two treads had no numbers at all, only two small chalk ticks side by side, and Solar knew why. Her voice had cracked on the hundred and ten on his birthday, and Haechan had said the last two with her, and Jaehyun had heard both of them from the top." },
+          { s: 'jaehyun', f: 'neutral', t: "I didn't number those. They aren't mine. They're yours and his." }
+        ] }
+      ] },
+      { choose: [
+        { t: "(Hold the chalk box. Go up with him.)", notes: 3, then: [
+          { n: "They went up together, a tread at a time, him doing the tens and her doing nothing except hold the box, which he said was a job, and by the sixtieth the light had gone thin and gold through the bare trees and her fingers had stopped working, and at the top he didn't say well done. He said the number, out loud, to the town, and it sounded like the same thing." }
+        ] },
+        { t: "You could run it without them.", notes: 2, then: [
+          { s: 'jaehyun', f: 'neutral', t: "I could. I'd rather know someone came by." },
+          { n: "He looked at the bottom step, at the place the paper cup went at four o'clock. It wasn't four yet. He went back to the chalk." }
         ] }
       ] }
     ] }

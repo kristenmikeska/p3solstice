@@ -571,6 +571,9 @@
       { bg: 'kirijo-guesthouse-day' },
       { n: "The guesthouse in August was a house of open doors. Eleven rooms on two floors, and in the heat everyone had given up on privacy and propped their doors with whatever was nearest, a shoe, a bag of rice, a dictionary, so that walking down the upstairs hall was like walking through a row of other people's afternoons: Jihoon's music, low, through a door left a hand's width open; Jaemin asleep face down on his bed with a fan on him; the trio's room, two doors down, empty, three pairs of sandals gone from the mat." },
       { n: "Room 4's door was shut. Of course it was. A paper sign hung on the handle on a loop of string, in Japanese and Korean, in the small upright hand: *Studying. Knock. (Not twice.)*" },
+      { ifFlag: 'eqx-bday-gift-seoul', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "The council's card from her birthday was on her desk at the dorm in its guesthouse envelope, the red stamp slightly crooked. *The council notes, for the record, that today was a day.* She'd read it more often than anything she'd been assigned for class." }
+      ] },
       { n: "She knocked three times." },
       { s: 'jungwon', f: 'happy', t: "...Three. Good. Come in. Mind the floor." },
       { n: "The floor was paper. Not all of it. Two long strips of it, laid out side by side from the window to the door like two runners in a hall, sheets of the cheap squared exam paper you could buy at any konbini taped end to end, and both strips were covered in writing. Lists. Numbered. One strip in the round hand. One in the sharp one." },
@@ -1463,6 +1466,12 @@
       { n: "On the eighteenth, on the rope, with the Well coming down around them in pieces, she'd been above him. She'd looked down once, which she'd been told not to, and seen him below her on the gold, climbing steadily, the way he did everything, one hand and then the other, with the falling floors going past him into the dark; and one of them had been a door. A guesthouse door, with a number on it, *4*, going past him end over end, knocking. Twice. Not twice. He hadn't looked at it. He'd kept climbing." },
       { ifFlag: 'dead.junpei', then: [
         { n: "He'd worn the black tie again since the nineteenth. A second one, from the guesthouse. Nobody at Gekkoukan said anything. Nobody at Gekkoukan said anything about the empty desk in the third-years' room with the cap on it, either, and the flowers, and Yukari in the next seat, who'd asked to be." }
+      ] },
+      { ifFlag: 'eqx-bd-jungwon-off', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "The computer in the corner was off at the wall. It had been, most afternoons, since his birthday; he'd started switching it off himself at five with the same small dying whine, minutes saved or not, and leaving the rest for the morning, which a year ago he'd have called negligence." }
+      ] },
+      { ifFlag: 'eqx-bd-jungwon-can', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "On the windowsill stood an empty can, Jihoon's brand, rinsed and dried, on its own faint ring. It had been there since the ninth. The cleaner had moved it twice to wipe the sill and put it back exactly where it was both times, because it was the council room, and things in it were usually where they were for a reason." }
       ] },
       { n: "He had the black diary open on the long table at April. At the page." },
       { ifFlag: 'eqx-jw-page-torn', then: [

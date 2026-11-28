@@ -1523,7 +1523,7 @@
       T('jay', 'neutral', "He's coming. He said he's coming. He's always ten minutes late. Ten minutes is normal."),
       T('sunghoon', 'neutral', "It's been twelve."),
       C(O("(Sit on the empty stool until he comes. Keep it warm.)", 3, [
-          N("She sat on it. It helped, somehow, the stool not being empty, and they talked about school and nothing and Jay's knife skills, and at fourteen minutes the door banged open and Niki came in with his scarf half off and his hair everywhere and three cans of soda in his arms, out of breath, saying *sorry, sorry, the machine was being weird*, and both of them breathed out at once."),
+          N("She sat on it. It helped, somehow, the stool not being empty, and they talked about school and nothing and Jay's knife skills, and at fourteen minutes the door banged open and Niki came in with his collar half up and his hair everywhere and three cans of soda in his arms, out of breath, saying *sorry, sorry, the machine was being weird*, and both of them breathed out at once."),
           T('jay', 'neutral', "...Okay. Okay. Good. Move, Solar. That's his stool. You're next to me. You're always next to me.")
         ]),
         O("Text him.", 2, [
@@ -1717,7 +1717,7 @@
         N("Solji was doing her loop round the fountain, slow, arm in arm with Jaesang, and she stopped when she saw Solar, and Jaesang stopped a beat later, the way he always did, half a step behind her decisions, and she unhooked her arm and held it out for Solar to take instead."),
         T('solji-runners', 'happy', "Walk with us. Two laps. Your father's counting. He pretends he isn't. He's been counting since 1989.")
       ], [
-        N("Jaesang was doing the loop round the fountain on his own, at her pace, not his, with his hands in his coat pockets, and he slowed even further when he saw Solar, and took one hand out of his pocket, and then didn't know what to do with it, and put it back."),
+        N("Jaesang was doing the loop round the fountain on his own, at her pace, not his, with his hands in his pockets, and he slowed even further when he saw Solar, and took one hand out of his pocket, and then didn't know what to do with it, and put it back."),
         T('jaesang-runners', 'neutral', "Walk with me. Two laps. I've been doing them. It seems to help. I don't know what it helps.")
       ]),
       C(O("(Take the arm. Walk the laps.)", 3, [
@@ -1785,7 +1785,7 @@
           T('kim-dad', 'neutral', "Walk me to the next one. It's by the steps. It's about a fox. I've been saving it.")
         ])) ],
     [ MOM([
-        N("Mrs. Kim was sitting on the bench by the shrine's water basin with her bag in her lap and her coat buttoned to the top, watching the gravel paths with the alert stillness of a woman who had raised a child in a city full of traffic, and she patted the bench beside her without looking round."),
+        N("Mrs. Kim was sitting on the bench by the shrine's water basin with her bag in her lap and every button she had done up to the top, watching the gravel paths with the alert stillness of a woman who had raised a child in a city full of traffic, and she patted the bench beside her without looking round."),
         T('kim-mom', 'neutral', "Sit. You've got that face. The one you had when you were eleven and you'd lost a library book. What did you lose."),
         C(O("Nothing. I just wanted to sit with you, Mom.", 3, [
             N("Mrs. Kim looked at her sideways for a long time, the look that had seen through every lie Solar had ever told, all of them, since she could talk. Then she put an arm round her shoulders, briskly, the way you'd put a coat on a child, and pulled her in, and kept her there."),

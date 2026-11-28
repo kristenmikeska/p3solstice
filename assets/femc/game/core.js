@@ -1649,6 +1649,8 @@ window.FemcGame = (() => {
      Entries are strings or { t, months, weather }. ── */
   const varyFits = (x, m, w) => typeof x === 'string' || ((!x.months || x.months.includes(m)) && (!x.weather || wxIn(x.weather, w)));
   function varyAll(path, base = []) {
+    // a game's variants can drop the built-in line of a spot (Equinox, Nov 28: Solstice's "tower" line): D.variants._replace
+    if (D.variants && Array.isArray(D.variants._replace) && D.variants._replace.includes(path)) base = [];
     let v = D.variants; path.split('.').forEach(k => { v = v && v[k]; });
     return [...[].concat(base || []), ...(Array.isArray(v) ? v : [])].filter(Boolean);
   }

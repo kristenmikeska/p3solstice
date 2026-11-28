@@ -261,6 +261,8 @@
   (TTW && TTW.EVENTS || []).forEach(e => {
     if (e.id === 'lift') e.body = e.body.replace('Tartarus doesn’t have elevators.', 'The Well doesn’t have elevators.');
     if (e.id === 'charm') e.body = e.body.replace('on the way up', 'on the way down');
+    // Nov 28 2026 (sweep 2): its "Junpei, if he were here" line can play after the year has lost him; the Well's own aftertaste.
+    if (e.id === 'lift') e.choices.forEach(x => { if (x.v === 'no') x.run = () => 'Everyone takes the stairs. Behind you the button stays lit for a long time, the way a porch light does for somebody who’s late.'; });
   });
 
   /* ══════════ The Well's own rooms (Nov 23 2026; EQUINOX-TECH.md "The Well is its own place") ══════════
@@ -494,7 +496,7 @@
 
     /* ── Home bleeds (from October; the First, Second and Third Hills): a door onto a place from home, empty of people ── */
     { id: 'wl-bleed', weight: 0.6, when: (c, f) => [2, 3, 4].includes(f.bi) && since(c, '10/1') && !c.run.wlBleed, title: 'A DOOR FROM HOME',
-      body: (c, f) => `A door stands on its own in the middle of ${f.block}, with no wall round it: ${BLEED_DOOR[f.bi]} Light comes from under it. It isn’t the Well’s light.`,
+      body: (c, f) => `A door stands on its own in the middle of ${String(f.block).replace(/^The /, 'the ')}, with no wall round it: ${BLEED_DOOR[f.bi]} Light comes from under it. It isn’t the Well’s light.`,
       choices: [
         { v: 'in', label: 'Go through', small: 'A few rooms · the block’s strongest Shadows', run: (c, f) => bleed(c, f) },
         { v: 'no', label: 'Leave it shut', run: () => 'Nobody touches it. When Solar looks back from the next room, it’s gone, and there’s only wall.' }] }
@@ -1014,6 +1016,117 @@
       choices: [
         { v: 'fine', label: '“It’s not weird.”', run: c => { ward(c); heal(c, 0, 0.1, 'hyein'); return 'Hyein lets her breath out and stays close for the next few rooms. Hyein gets 10% SP back, and the next fight starts with Defense up.'; } },
         { v: 'button', label: 'Button it back up', run: c => { th(c, 10); return 'Solar does the button up again. From inside the coat, very faintly, someone sighs. Everyone’s Theurgy gauge rises.'; } }] });
+
+  /* ══════════ Sweep 2 (Nov 28 2026): the Well's talk, so a long block doesn't repeat itself ══════════
+     - Floor chatter (TT.BLOCK_LINES): four more per block. Fuuka speaks them down to the Second Hill (B95); from the Third Hill
+       (B96, open from 7/27) Chenle always has the floor (well.js navOn), so those are in his voice.
+     - Banter (TT.BANTER): one Tartarus line that only fit a tower swapped, and more lines for everyone in the Well's mood.
+     - Pairs and the lost (D.dungeon.chatter, read by tartarus.js chatter()'s default-off hook): a line between two people who are
+       both in tonight's party, and, once the year has lost someone (the game save's dead.<id> flags, read from the parent page
+       like duo.js; none in practice), now and then the one who misses them most says so. Each line at most once a night, a lost
+       one at most once a night in all. Nothing here sets a flag or changes a step. [INVENTED — confirm] the lines.
+     - Fuuka's event-room lines and the rest places: a few more.
+     - Help (H): four Well topics in Fuuka's notes (the walk's keys, Dread, the scan, the eyes in the dark). */
+  if (TT.BLOCK_LINES) {
+    const more = {
+      mouth: ['Your footsteps are coming back to me a little late. It’s the echo. Probably.', 'The rope’s swinging a little, and nobody’s touching it. I’m only telling you. I’m not worried.',
+        'Everyone’s readings are fine. Solar, yours keeps going quiet and coming back. Say something?', 'It smells like rain on my end. I’m sitting in the courtyard. It isn’t raining.'],
+      doorstep: ['I can see Iwatodai on my map, upside down, every street. The dorm is there. Its lights are on.', 'There’s a door near you that’s warmer than the others. Please don’t open the warm one.',
+        'Someone’s walking the streets on the ceiling, the same way you are. They stopped when you did.', 'Every doorbell on the block keeps ringing on my channel. Nobody’s pressing them.'],
+      firsthill: ['The snow isn’t falling on you, it’s falling up off you. Is anyone cold? Tell me if you’re cold.', 'There’s a stage on my map with nobody on it, and a spotlight that keeps finding you.',
+        'I can hear a crowd going quiet, the way it does before a show. I don’t want to know what the show is.', 'Your breath’s showing up on my readings. Everyone’s. Good. Keep breathing.'],
+      secondhill: ['The tide’s out, all the way, as far as I can scan. It’s going to come back. Not tonight, I think.', 'The mud’s soft on your left. Something’s lying in it, very flat. Stay on the right.',
+        'There’s a boat on my map that isn’t on the water. It moves when I stop looking at it.', 'I can hear gulls. Down there, at night. Please don’t look up.'],
+      thirdhill: ['A school bell just went on my channel. Second period. It’s two in the morning, so. Ignore it.', 'Lockers both sides. Some have names on. Don’t read them out loud, it’s weird when you read them out loud.',
+        'The PA keeps clearing its throat like it’s about to call someone to the office. Walk faster.', 'Every classroom’s got the lights on and nobody in it. I checked them all. Twice.'],
+      roadhome: ['The road goes uphill on my map and downhill on yours. I’m trusting yours.', 'Rice cakes on the road. Don’t eat road rice cakes. That’s a rule now.',
+        'There’s a porch light on, way off. It’s been way off for an hour. It doesn’t get closer.', 'Footprints on the road going home. None coming back. Yours will. I’m counting.'],
+      tree: ['Roots through the ceiling. They’re warm on my scan. Like hands.', 'There’s fruit all over my map. All of it’s facing you.',
+        'The tree’s breathing. Slower than you. Don’t slow down to match it.', 'Something’s knocking on the bark from inside. Twice. I’m not saying anything. I’m just saying.'],
+      field: ['The stalks are taller than you. That’s normal for sorghum. Leaning toward you isn’t.', 'Red moon on the floor again, under you. Don’t stand on it long.',
+        'Somebody’s breathing in the rows. Slow, like sleeping. I’m not checking the scan for who.', 'My headset’s full of wind. There’s no wind down there. Just you, walking.']
+    };
+    Object.keys(more).forEach(k => { if (TT.BLOCK_LINES[k]) TT.BLOCK_LINES[k].push(...more[k]); });
+  }
+  if (TT.BANTER) {
+    const sw2 = (id, a, b) => { const L = TT.BANTER[id]; if (L) L.forEach((t, i) => { if (t === a) L[i] = b; }); };
+    sw2('akihiko', 'This floor has a decent incline. Good for sprints.', 'Every floor slopes down a little. My legs noticed before I did.');
+    const add = {
+      akihiko: ['If something grabs you, go for the joints. Everything down here has joints. Mostly.', 'Keep your breathing even. It listens for the fast ones.'],
+      yukari: ['If one more thing down here hums, I’m screaming. Just so everyone’s ready.', 'Stay where I can see you. I mean it, Solar. No wandering off to look at stuff.'],
+      junpei: ['Okay, nobody say “what was that.” Every time somebody says it, there’s a that.', 'Real talk, I miss when the scariest thing was a floor with a lotta stairs.'],
+      mitsuru: ['Report anything that moves while you aren’t looking at it. Yes, I’m serious.', 'Fuuka breaks up below the stairs. Stay within earshot of one another.'],
+      aigis: ['The temperature drops when we pass a door and rises again behind us. Something is following the warmth.', 'I am keeping count of all of you. It is a very short count. I prefer it short.'],
+      koromaru: ['*growls low at a door, then presses against Solar’s leg*', '*looks back down the corridor, ears up, for a long time*'],
+      ken: ['If I say run, it isn’t a joke. I don’t joke about that anymore.', 'I counted the stairs on the way down. I’m going to count them on the way up, too.'],
+      shinjiro: ['Smells like somebody’s kitchen. Nobody’s kitchen smells like that.', 'Eyes front. Whatever’s behind us can stay there.'],
+      haechan: ['Princess, if anything down here asks you for something, the answer’s no. Practice it.', 'Say something, Sol. Anything. I just want to hear it be you.'],
+      jungwon: ['Sunbae, your laces. …No, sorry, they’re fine. I just wanted you to stop for a second.', 'There are more doors than there were a minute ago. I’m sure of it.'],
+      jihoon: ['For the record, the almighty Hoon did not flinch just now. That was a tactical repositioning.', 'Sol, walk on my left. It’s my good side. For fighting. Obviously.'],
+      minji: ['The camera keeps focusing on something behind us. I’m not turning round. You turn round.', 'This is the worst lighting I’ve ever worked in. Somebody remind me why I’m filming.'],
+      hanni: ['Sol, you’ve got dust on your cheek. Hold still. …There. Better.'],
+      yunjin: ['I’m writing a song about this place. It’s going to be extremely sad and nobody’s allowed to hear it.'],
+      hyein: ['If I go quiet, poke me. I go quiet when I’m scared. Sorry.']
+    };
+    Object.keys(add).forEach(k => { if (TT.BANTER[k]) TT.BANTER[k].push(...add[k]); });
+  }
+  // [who, with (all must be in tonight's party), line, face key]
+  const PAIRS = [
+    ['haechan', ['jungwon'], 'Yang. Walk on her other side. …I didn’t say it was a favour.', 'idle'],
+    ['jungwon', ['haechan'], 'Hyung, you’re doing the knocking thing again.', 'idle'],
+    ['junpei', ['akihiko'], 'Senpai, you jog on the spot every time we stop. You know that, right?', 'win'],
+    ['akihiko', ['shinjiro'], 'Shinji, you’re walking slower than you used to. …I’m not complaining.', 'idle'],
+    ['shinjiro', ['ken'], 'Ken. Stay where I can see you. …That’s all.', 'idle'],
+    ['yukari', ['mitsuru'], 'Mitsuru-senpai, you can lean on the wall. Nobody’s watching. Okay, I’m watching.', 'idle'],
+    ['mitsuru', ['akihiko'], 'Akihiko, you’re ahead of the formation again. That isn’t a compliment.', 'idle'],
+    ['minji', ['jihoon'], 'Hoon, stop posing. The camera’s off. …Okay, now it’s on.', 'win'],
+    ['jihoon', ['haechan'], 'Haechan. Rock paper scissors for who opens the next door. No? Coward.', 'win'],
+    ['hanni', ['hyein'], 'Hyein-ah, hold my sleeve, not my hair. …Thank you.', 'idle'],
+    ['yunjin', ['hanni'], 'Hanni, keep humming. Whatever that was. It’s helping.', 'idle'],
+    ['aigis', ['koromaru'], 'Koromaru’s ears went back. On this floor I am trusting his ears over my sensors.', 'idle'],
+    ['ken', ['koromaru'], 'Koro, heel. …Good. Stay right there, okay?', 'idle'],
+    ['hyein', ['haechan'], 'Haechan-oppa, you walk really loud. …No, keep doing it. It’s nice knowing where you are.', 'idle']
+  ].map(([who, wth, t, k], i) => ({ id: 'p' + i, who, with: wth, t, k }));
+  // [who, the one they lost (dead.<id>), line, face key]: only once that flag is set in the game save.
+  const LOST = [
+    ['akihiko', 'shinjiro', 'Shinji would’ve found the kitchen on this floor by now. …Keep moving.', 'hurt'],
+    ['ken', 'shinjiro', 'Shinjiro-san always walked at the back. Somebody should. …I’ll do it.', 'hurt'],
+    ['koromaru', 'shinjiro', '*stops at a door that smells of cooking, and waits a long time before he follows*', 'idle'],
+    ['mitsuru', 'aigis', 'Aigis would have counted the doors for us by now. …Fourteen. I counted.', 'hurt'],
+    ['yukari', 'aigis', 'She always walked on Solar’s left. …I’ve got the left.', 'hurt'],
+    ['hyein', 'aigis', 'I don’t like the water floors. …Sorry. I know. I just don’t.', 'hurt'],
+    ['akihiko', 'junpei', 'He’d have made some stupid joke about this floor. I keep waiting for it.', 'hurt'],
+    ['yukari', 'junpei', 'I keep turning round to tell Stupei to be quiet. …Nobody’s talking.', 'hurt']
+  ].map(([who, dead, t, k], i) => ({ id: 'l' + i, who, dead, t, k }));
+  const gameFlags = () => { try { const G = W.parent !== W ? W.parent.FemcGame : W.FemcGame; return (G && G.S && G.S.flags) || {}; } catch (e) { return {}; } };
+  const faceOf = (c, who, k) => { const m = c.member(who); return (m && m.faces && (m.faces[k] || m.faces.idle)) || 'neutral'; };
+  D.dungeon.chatter = (c, f, t) => {
+    const r = c.run; if (!r) return null;
+    const said = r.wlChat || (r.wlChat = []), fl = gameFlags();
+    const lost = r.wlLost ? [] : LOST.filter(l => t.includes(l.who) && !t.includes(l.dead) && fl['dead.' + l.dead] && !said.includes(l.id));
+    let L = null;
+    if (lost.length && c.rand() < 0.3) { L = one(c, lost); r.wlLost = true; }
+    else { const pairs = PAIRS.filter(p => t.includes(p.who) && p.with.every(w => t.includes(w)) && !said.includes(p.id)); if (pairs.length && c.rand() < 0.2) L = one(c, pairs); }
+    if (!L) return null;
+    said.push(L.id); c.mark('banter-' + (L.dead ? 'lost' : 'pair'));
+    return [L.t, faceOf(c, L.who, L.k), L.who];
+  };
+  D.events.lines.push(...[
+    ['The comms are clear. Too clear. I can hear you blink.', 'neutral'], ['Haenim’s reading is very bright tonight. Brighter than the rope.', 'happy'],
+    ['Something passed under my map just now. Under it. I didn’t know there was an under.', 'surprised'], ['Everyone say your name for me? …Okay. That was everyone. Good.', 'happy'],
+    ['I keep smelling soup. Somebody down there is cooking, and it isn’t any of you.', 'surprised'], ['The Well’s quieter when you talk to each other. Please keep talking to each other.', 'neutral']
+  ].map(l => [l[0], l[1], null, 'fuuka']));
+  if (TT.REST_PLACES) TT.REST_PLACES.push(
+    'A child’s chair, the small wooden kind from a classroom, set facing the wall. Turned round, it’s only a chair. Sitting on it, everyone’s knees come up to their chins.',
+    'A dry patch of floor under a skylight that looks up into the Well, so far up the rope is one red thread. For a minute, nothing on this floor is looking at you.',
+    'Somebody’s coat folded into a pillow, the lining still warm. Nobody asks whose. Everyone takes a turn.',
+    'A niche where the drip doesn’t reach, lined with dry leaves, like a fox’s den. It smells of autumn instead of the Well.');
+  // Fuuka's notes (battle.js openHelp, H / ?): the Well's own topics, in front of the shared ones.
+  if (Array.isArray(D.glossary)) D.glossary.unshift(
+    { id: 'eqx-walk', name: 'Walking the Well', text: 'Left and right (A / D) walk; hold Shift to run; Space jumps (hold it to go higher). Up or Enter goes in at a door with light under it, rests at a lamp, opens a chest, or takes the way down; Down at the way down goes down too. C sneaks (slower, quieter), F aims your phone light up, level or down, Q calls the others to hurry up, S scans, M shows or hides the floor strip at the top, I or Esc opens the menu. Doors without light under them won’t open from where you are: get through the rooms in front of them first. On a phone, use the pad under the picture, or tap a lit door to walk there and go in.' },
+    { id: 'eqx-dread', name: 'Dread', text: 'The meter top left is how long you’ve been on this floor: Quiet, Uneasy, Wrong, Lying. The longer you take, the closer the Mother comes, and the more the dark does: something follows at the edge of the screen, and from Wrong on it may step out and take hold of someone (struggle, or run back for them). When the meter fills she’s on the floor; head for the way down. On Story difficulty the meter stops at Wrong, the Mother stays away and the Worn never charge.' },
+    { id: 'eqx-scan', name: 'Scan in the Well', text: 'Fuuka’s scan (S, or the Scan button) shows every room within a few doors of you: what’s behind each door, hidden rooms in the walls, traps. Afterwards a line under the floor strip sums up what it found and which way the stairs are, and the strip marks each room: ! a Shadow, ◆ a chest, ✦ a lamp, ✣ a puzzle, ※ a trap, ▼ the way down, ? not known yet. Once Fuuka’s Persona has grown into Juno, the scan covers the whole floor. One scan a floor.' },
+    { id: 'eqx-eyes', name: 'Eyes in the dark', text: 'A Shadow’s room has its Worn pacing outside. In the dark you only see its eyes; in your light you see all of it. If it notices you (a “!”), it charges, and if it reaches you the fight in its room begins. Sneaking (C) lets you get closer before it notices, and your light makes you easier to see. Walk away and it loses interest. It can only drag you into a room you could have walked into anyway.' });
 
   /* Event choices follow the game's rule (Kat): plain text = Solar speaks, (parentheses) = she acts, no wrapping quotes. Tartarus's
      buttons were imperatives and quoted speech; in the Well a quoted line loses its quotes and an action goes in brackets (a price

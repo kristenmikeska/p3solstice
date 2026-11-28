@@ -695,6 +695,12 @@
         { bg: 'iwatodai-strip-rain' },
         { n: "It had rained since lunch. Not hard, not a storm, the long gray patient rain of October that didn't fall so much as hang in the air and wait for you to walk into it, and the Strip under it was all reflections, the pachinko lights lying in the puddles in long red smears and the takoyaki stand shut with a tarp over it and a cat under the tarp." },
         { n: "The bench outside the bathhouse was empty and soaked. Nobody had sat on it all day. Somebody had put a folded newspaper down on the left end of it, the end by the tree, and the rain had turned the newspaper to gray pulp, and nobody had taken it away." },
+        { ifFlag: 'eqx-bd-miseon-leaned', then: [ // Nov 28 2026 (sweep 2): remembered
+          { n: "Since the river steps on her mother's birthday, Solar had started sitting on her father's left without deciding to, close enough to lean, and he'd started leaving the room for it before she got there, an inch, without looking." }
+        ] },
+        { ifFlag: 'eqx-bd-miseon-garlic', then: [ // Nov 28 2026 (sweep 2): remembered
+          { n: "There was a bulb of garlic in the pocket of her father's coat. Solar had felt it through the wool on the river steps a week after her mother's birthday and asked, and he'd said *hers*, and nothing else, and as far as she knew it was still there." }
+        ] },
         three([
           { n: "She knew who'd put it there. He'd put it there every Tuesday and Friday since the bridge, Haechan said. Before he went in. On her end. So it would be dry." }
         ], [
@@ -1480,6 +1486,12 @@
         { bg: 'iwatodai-bathhouse' },
         { n: "January on the Strip was the color of a knife. The New Year pine had come down off the doors, and what was left was the plain cold under a sky so clear it looked thin, and the bathhouse chimney's steam went straight up in a white rope and was taken apart at the top by a wind nobody at street level could feel." },
         { n: "Her mother was on the bench with a notebook on her knees." },
+        { ifFlag: 'eqx-bd-taejoon-stirred', then: [ // Nov 28 2026 (sweep 2): remembered
+          { n: "She moved along the bench when Solar came, the inch she never used to move, so their shoulders would touch. She'd done it since the kitchen on the eighth, since the soup and the spoon going round under both their hands. She didn't seem to know she did it. Solar wasn't going to tell her." }
+        ] },
+        { ifFlag: 'eqx-bd-taejoon-carried', then: [ // Nov 28 2026 (sweep 2): remembered
+          { n: "Her left side was still held a little stiff, the way it had been on the eighth, carrying his soup across the kitchen in both hands and letting nobody else. She'd done it. Every step. Solar had walked beside her with her hands out the whole way, and her mother had told her afterward, not looking at her, that she'd known they were there." }
+        ] },
         { n: "A plain school notebook, the cheap kind from the school store, a blue cardboard cover with a white label on it where you'd write your name and class, and nothing written there. Her bare hands were folded on top of it. Mitsuru's gloves were in her coat pocket; Solar could see the fingers of one of them sticking out over the edge, empty, like something waving." },
         { n: "Solar sat down beside her, in her eyeline, slowly. Her mother looked her over, shoes, hem, hands, face, the way she always did, and stopped on her face this time, and stayed there longer than usual." },
         { s: 'miyeon-strangers', f: 'neutral', t: "You haven't slept." },

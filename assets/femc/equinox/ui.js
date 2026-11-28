@@ -26,6 +26,25 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const retrigger = (el, cls) => { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
 
+  /* ── Equinox's own first-time tips (Nov 28 2026, sweep 2), through tips.js's FEMC_GAME_TIPS hook: the Solstice tips that
+     named Tartarus say the Well, and the systems Equinox added get one tip each the first time they come up. Never a tip for
+     the wrong days or the 0:00 call (Kat: no hint). Same rules as every tip: once, never over a scene, Settings → Tips. ── */
+  window.FEMC_GAME_TIPS = {
+    edit: {
+      tartarus: ['The Well', 'Choose who goes down with you. Access points save your progress, and you can come up to rest whenever you need.'],
+      cards: [null, 'Every fighter has six card slots. Cards come from the Well and Shuffle Time; Tarot Dust levels them up.'],
+      mayoido: [null, 'The dealer trades Moonlit Feathers, Arcana Fragments and odd curios from the Well for Velvet Plumes, a few a week.']
+    },
+    add: [
+      ['eqx-photos', 'Photos', 'Time spent with someone leaves a picture here by itself: where you were, who was with you, and the date.', '.g-phone-ov .eqx-tab[data-eqx-app=photos].on'],
+      ['eqx-voice', 'Voicemail', 'Calls Solar missed leave a message here. Tap one to hear it. Keep up to ten with the star.', '.g-phone-ov .eqx-tab[data-eqx-app=voice].on'],
+      ['eqx-calls', 'Calls', 'Every call in and out, newest first. Calls you make from a contact card show up here too.', '.g-phone-ov .eqx-tab[data-eqx-app=calls].on'],
+      ['eqx-thread', 'The Thread', 'Every bond Solar holds, braided into one rope. A bond becomes a strand at rank 7. Lost bonds stay in it.', '.g-fm-ov .eqx-thread'],
+      ['eqx-calendar', 'The calendar', 'The arrows step through the year. A star marks a birthday of someone Solar knows, and Coming up lists the next two weeks.', '.g-fm-ov .g-cal .eqx-cal-nav'],
+      ['eqx-ledger', 'The sign-out book', 'Each line is a save. Pick one to see the day it was signed, then Save or Load on the right page. Overwritten lines stay crossed out.', '.g-saves-ov.eqx-ledger:not(.out)']
+    ]
+  };
+
   /* ── Motion flags, re-read whenever something is drawn (the settings can change mid-game) ── */
   // Grain baked once into a small PNG (Nov 21, Kat noticed lag when choices came up): the SVG feTurbulence noise was
   // re-rasterised on every repaint under a full-screen overlay blend. A plain PNG tile is drawn once and only moved.
@@ -169,6 +188,7 @@
       homeSel(h, true);
       new MutationObserver(() => homeSel(h)).observe(h.querySelector('.g-fmh-list') || h, { subtree: true, attributes: true, attributeFilter: ['class'] });
     }
+    decorateCal(ov);
     const slh = ov.querySelector('.g-sl-head');
     if (slh && !slh.querySelector('.eqx-dial')) slh.prepend(dial(`chip sl${slot === 'late' ? ' stopped' : ''}`, handFor(slot)));
     const head = ov.querySelector('.g-fm-head .g-pg-title');
@@ -202,6 +222,84 @@
     const go = () => { q = false; if (ov.isConnected) decorateMenu(ov); };
     go();
     new MutationObserver(() => { if (!q) { q = true; setTimeout(go, 30); } }).observe(ov, { childList: true, subtree: true });
+  }
+
+  /* ── The Calendar page: any month of the year, birthdays, what's coming (Nov 28 2026, sweep 2) ──
+     menu.js calendarTab draws only this month, with full moons, exams and holidays. Here (Equinox only, the same .g-cal
+     markup and classes): ‹ › step through the year's months (4/6 → 3/6; the page opens on this month as before), each met
+     person's birthday is marked (contacts.js cards, so a birthday a rank reveals stays hidden until that rank; Solar's own
+     6/24 always; never someone lost: dead.<id>), and "Coming up" lists the next 14 days' full moons, exams, holidays and
+     birthdays. Reads the save only. */
+  let calOff = 0;
+  function bdays() {
+    const out = {}, add = (md, who) => { (out[md] ||= []).push(who); };
+    add('6/24', 'Solar');
+    const C = window.FEMC_GAME_CONTACTS || {};
+    let g; try { g = G(); } catch (e) { return out; }
+    Object.entries(C).forEach(([id, c]) => {
+      if (!c || !c.birthday || !g.LINKS?.[id]) return;
+      try { if (!g.isMet(id) || g.flag(`dead.${id}`)) return; } catch (e) { return; }
+      let t = c.birthday;
+      if (typeof t === 'object') { if ((g.progress(id)?.rank || 0) < (t.rank || 0)) return; t = t.t; }
+      t = String(t || '');
+      const one = /^(\d{1,2}\/\d{1,2})$/.exec(t.trim());
+      if (one) { add(one[1], g.LINKS[id].short || g.LINKS[id].name); return; }
+      for (const m of t.matchAll(/([A-Z][\w.'’-]*)\s*:?\s*(\d{1,2}\/\d{1,2})/g)) add(m[2], m[1]);
+    });
+    return out;
+  }
+  function calHtml(off) {
+    const g = G(), s = g.S, today = g.dayInfo(), base = today.date;
+    const ref = new Date(base.getFullYear(), base.getMonth() + off, 1), y = ref.getFullYear(), mo = ref.getMonth();
+    const first = new Date(y, mo, 1), days = new Date(y, mo + 1, 0).getDate(), B = bdays();
+    const start = g.dateOf(0), endD = g.dateOf(g.END());
+    const minOff = (start.getFullYear() - base.getFullYear()) * 12 + start.getMonth() - base.getMonth();
+    const maxOff = (endD.getFullYear() - base.getFullYear()) * 12 + endD.getMonth() - base.getMonth();
+    const cells = [];
+    for (let k = 0; k < first.getDay(); k++) cells.push('<i></i>');
+    for (let d = 1; d <= days; d++) {
+      const dd = Math.round((new Date(y, mo, d) - start) / 86400000);
+      if (dd < 0 || dd > g.END()) { cells.push(`<i class="off"><b>${d}</b></i>`); continue; }
+      const info = g.dayInfo(dd), marks = [], bd = B[`${mo + 1}/${d}`];
+      if (info.moon.full) marks.push('<em class="moon" title="Full moon">●</em>');
+      if (info.exam) marks.push('<em class="exam">Exam</em>');
+      if (info.holiday) marks.push(`<em class="hol">${esc(info.holiday)}</em>`);
+      else if (info.label && !info.exam) marks.push(`<em>${esc(info.label)}</em>`);
+      if (bd) marks.push(`<em class="eqx-bd" title="${esc(bd.join(', '))}’s birthday">✦ ${esc(bd.join(', '))}</em>`);
+      cells.push(`<i class="${dd === s.day ? 'today' : dd < s.day ? 'past' : ''}${info.type === 'off' ? ' off' : ''}"${bd ? ` aria-label="${d}: ${esc(bd.join(', '))}’s birthday"` : ''}><b>${d}</b>${marks.join('')}</i>`);
+    }
+    // Coming up: the next 14 days from today.
+    const soon = [];
+    for (let dd = s.day; dd <= Math.min(g.END(), s.day + 14); dd++) {
+      const info = g.dayInfo(dd), when = dd === s.day ? 'Today' : dd === s.day + 1 ? 'Tomorrow' : `${info.day} ${info.md}`, what = [];
+      if (info.moon.full) what.push('Full moon');
+      if (info.exam) what.push('Exams');
+      if (info.holiday) what.push(info.holiday);
+      const bd = B[info.md]; if (bd) what.push(`${bd.join(', ')}’s birthday`);
+      if (what.length) soon.push(`<li><b>${esc(when)}</b> ${esc(what.join(' · '))}</li>`);
+    }
+    const nav = `<span class="eqx-cal-nav"><button type="button" data-eqx-cal="-1" aria-label="Previous month"${off <= minOff ? ' disabled' : ''}>‹</button>${off ? '<button type="button" data-eqx-cal="0">This month</button>' : ''}<button type="button" data-eqx-cal="1" aria-label="Next month"${off >= maxOff ? ' disabled' : ''}>›</button></span>`;
+    const moonNote = off ? '' : today.moon.full ? ' Tonight is a full moon.' : today.moon.days != null ? ` Full moon in ${today.moon.days} day${today.moon.days === 1 ? '' : 's'}.` : '';
+    return `<p class="g-kicker">${esc(first.toLocaleString('en', { month: 'long' }))} ${y}${nav}</p>
+      <div class="g-cal-grid"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>${cells.join('')}</div>
+      <p class="g-note small">● full moon · ✦ birthday · days off are dimmed.${moonNote}</p>
+      <div class="eqx-cal-soon"><p class="g-kicker">Coming up</p>${soon.length ? `<ul>${soon.join('')}</ul>` : '<p class="g-note small">Nothing marked for the next two weeks.</p>'}</div>`;
+  }
+  function decorateCal(ov) {
+    const cal = ov.querySelector('.g-cal');
+    if (!cal || cal.dataset.eqx) return;
+    cal.dataset.eqx = '1';
+    if (!cal.isConnected) return;
+    calOff = 0; // a freshly drawn page opens on this month
+    try { cal.innerHTML = calHtml(calOff); } catch (e) { return; }
+    cal.addEventListener('click', e => {
+      const b = e.target.closest('[data-eqx-cal]'); if (!b || b.disabled) return;
+      e.stopPropagation();
+      calOff = b.dataset.eqxCal === '0' ? 0 : calOff + +b.dataset.eqxCal;
+      try { G().sfx('femc-click'); } catch (er) {}
+      try { cal.innerHTML = calHtml(calOff); } catch (er) {}
+      (cal.querySelector(`[data-eqx-cal="${b.dataset.eqxCal}"]:not([disabled])`) || cal.querySelector('[data-eqx-cal]:not([disabled])'))?.focus({ preventScroll: true });
+    });
   }
 
   /* ── C · dialogue ── */

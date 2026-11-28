@@ -229,6 +229,9 @@
       { bg: 'gamepanic-inside' },
       { n: "School had started again on Wednesday, and the heat hadn't noticed. It sat over Port Island like a lid on a pot, and Paulownia Mall's air conditioning had given up trying to fight it and simply roared, so that walking in from the street was like walking into a fridge with the door held open, and Game Panic, in the middle of it, was the one warm place, hot plastic and fried batter and a hundred machines breathing out their little fans. Solar came in in her uniform with her blazer over her arm and the back of her shirt stuck to her." },
       { n: "They had the back half. Of course they did. Hyunsuk was at the fighting cabinet, Jaehyuk was at the shooting game with his one gun, Asahi was in front of the crane with his hands in his pockets, and Junkyu was sitting on the bench between them all eating a slice of toast." },
+      { ifFlag: 'eqx-bd-jaehyuk-sang', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "Junkyu saw her and sang at her, through a mouthful of toast, the last line of the birthday song in Japanese, the line she'd taught him on the guesthouse roof in July, still wrong in the same two places. He did it every time he saw her now. It had become how he said hello." }
+      ] },
       { n: "It had jam on it. Strawberry. A thin, careful layer, spread right to the corners." },
       { s: 'junkyu', f: 'happy', t: "Don't. Don't say anything. I know. I know. It's jam. I'm working up to it." },
       { s: 'jaehyuk', f: 'neutral', t: "It's the first condiment since July. We had a short meeting about it. There were minutes. Hyunsuk wanted a parade; the motion failed." },
@@ -367,6 +370,9 @@
       { n: "October came in on a typhoon and didn't leave. It rained for three days without stopping, a gray heavy rain that came off the bay sideways and found its way down the back of every collar, and when it stopped, it only stopped long enough to gather itself. Paulownia Mall was half empty at seven in the evening. Since the bridge a lot of people in the town had found reasons to be home before dark, and nobody said the reason out loud, and the shops on the top floor had started closing at eight." },
       { n: "Game Panic was quiet. Not empty; quiet, which was worse. The machines still sang to themselves in their little loops, the dance machine still flashed its arrows at nobody, but there were no twelve-year-olds, and nobody was losing at anything loudly." },
       { n: "The crane machine by the back wall was dark. Somebody had unplugged it and taped a piece of paper to the glass in the shop's careful handwriting: OUT OF ORDER. SORRY. Under it, in a different pen, smaller, someone had added a line in Japanese that Asahi had read out to them on the first night it went up, and then wouldn't read again." },
+      { ifFlag: 'eqx-bd-asahi-dog', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "Asahi had the white dog with him. He'd had it with him since August, the plush that had come up clean out of that same machine for one coin, under his arm or zipped into the front of his jacket with its head out, and tonight it sat on the bench in a space of its own, facing the dark glass, as if it had come to pay its respects." }
+      ] },
       { n: "*It keeps doing it anyway.*" },
       { n: "The four of them were on the bench in a row, not playing. Junkyu had a paper bag from Cherry's bakery on his knee. Hyunsuk had his feet up on the fighting cabinet's stool. Jaehyuk had a book he wasn't reading. Asahi was at the end, nearest the crane, with his hands in his pockets, watching it, the way you'd sit by the bed of somebody sleeping." },
       { s: 'junkyu', f: 'neutral', t: "We're not losing at anything tonight. We're just sitting. It's a new game." },
@@ -500,6 +506,9 @@
       { n: "Paulownia Mall had done Halloween the way a Japanese mall does a foreign holiday, sincerely and slightly wrong: paper bats strung across the atrium on fishing line, turning slowly in the air from the vents, a pyramid of plastic pumpkins by the fountain with a sign that said HAPPY HALLOWEEN!! TRICK OR TREAT!! and under it, smaller, in Japanese, a reminder that the mall closed at nine. Little kids went past in witch hats holding their parents' hands. The rain outside had stopped at four and left the whole island smelling of wet concrete and fallen leaves." },
       { n: "In Game Panic somebody had put a plastic pumpkin on top of the change machine and a cobweb of white stuffing over the fighting cabinet. The crane machine was still dark, still unplugged, its OUT OF ORDER sign gone soft at the corners. Somebody had hung a paper bat from its claw. Nobody had laughed at it. Nobody had taken it down either." },
       { n: "The four of them were on the bench with a carrier bag from the hundred-yen shop between their feet, going through it like surgeons." },
+      { ifFlag: 'eqx-bd-junkyu-ticked', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "The list from his birthday was folded in Junkyu's back pocket; Solar could see the staple. He'd ticked eleven things off it since September, out loud, every time, to whoever was there, and page three's *Hagakure* had been gone over in pen so often it had worn through to page four." }
+      ] },
       { ifFlag: 'dead.shinjiro', then: [
         { n: "It was the first time she'd seen them loud since the funeral. They'd stood at the back of it in a row, in four borrowed ties Jaehyuk had knotted for all of them in the guesthouse hall, and afterwards Hyunsuk hadn't made a single joke about anything for a week, and Jaehyuk had said at breakfast, on the Thursday, that it was frightening, and that someone had to do something. The bag was the something." }
       ], else: [

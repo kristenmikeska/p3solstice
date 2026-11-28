@@ -238,13 +238,13 @@
         { from: 'hyein', t: "nobody's ever said that. everybody says don't go. i keep thinking about it" }
       ], reply: [
         { t: 'i meant it', link: 'hyein', notes: 3, then: [{ from: 'hyein', t: 'i know. that is SO annoying' }] },
-        { t: "i'd hate it. i'd still walk you", link: 'hyein', notes: 3, then: [{ from: 'hyein', t: 'ok stop i am in class' }] }
+        { t: "i'd hate it. i'd still walk you", link: 'hyein', notes: 3, then: [{ from: 'hyein', t: 'ok stop i am in the konbini line' }] }
       ] },
       { id: 'eq-0509-hyein', thread: 'hyein', date: '5/9', noFlag: 'eqx-choose-hyein', events: ['eqx-read'], msgs: [
         { from: 'hyein', t: 'thank you for last night' },
         { from: 'hyein', t: "hanni says it was her hand. it was both. i'm not telling her that" }
       ], reply: [
-        { t: "it'll always be both", link: 'hyein', notes: 3, then: [{ from: 'hyein', t: "ok don't make me cry in chemistry" }] },
+        { t: "it'll always be both", link: 'hyein', notes: 3, then: [{ from: 'hyein', t: "ok don't make me cry over the rice cooker" }] },
         { t: "i'm telling her", link: 'hyein', notes: 2, then: [{ from: 'hyein', t: 'traitor. i love u' }] }
       ] },
       { id: 'eq-0510-home-h', thread: 'home-h', date: '5/10', slot: 'evening', events: ['eqx-read'], msgs: [RD('home-h', 'Read · 6:07 PM')], reply: [
@@ -1116,6 +1116,49 @@
       ], reply: [
         { t: 'it was perfect', link: 'fuuka-chenle', notes: 3, then: [{ from: 'fuuka', t: 'It was shaking. But thank you.' }] },
         { t: 'we graduated, fuuka', link: 'fuuka-chenle', notes: 3, then: [{ from: 'fuuka', t: 'We did. All of us that are here.' }] }
+      ] },
+      // ── Sweep 2 (Nov 28): the calendar's own days (the uniform changes, the last night of the summer homework, the first
+      // snow, the entrance tests). Dated, so the dated-text order above isn't disturbed; each one is its date's only text in
+      // that slot.
+      { id: 'eq-0601-sisters', thread: 'sisters', date: '6/1', slot: 'early', msgs: [
+        { from: 'hanni', t: 'SUMMER UNIFORM DAY' },
+        { from: 'hyein', t: 'i have been up since 5 ironing collars. do not speak to me' },
+        { from: 'hanni', t: 'she did mine too. the crease could cut bread' }
+      ], reply: [
+        { t: 'iron mine?', link: 'hyein', notes: 1, then: [{ from: 'hyein', t: "already did. it's on your door handle" }] },
+        { t: '(Send a picture of your bare elbows.)', link: 'hanni', notes: 1, then: [{ from: 'hanni', t: 'ELBOWS' }, { from: 'hyein', t: 'put those away' }] }
+      ] },
+      { id: 'eq-0831-dorm', thread: 'dorm', date: '8/31', slot: 'evening', msgs: [
+        { from: 'junpei', t: 'status report. summer homework' },
+        { from: 'junpei', t: 'i have written my name on the front' },
+        { from: 'yukari', t: "it's due TOMORROW" },
+        { from: 'junpei', t: 'and tomorrow my name will be there. ready' }
+      ], reply: [
+        { t: 'dining room. bring the workbook', then: [{ from: 'junpei', t: 'sol is my hero. sol has answers' }, { from: 'fuuka', t: 'She has HER answers. Bring a pen, Junpei.' }] },
+        close
+      ] },
+      { id: 'eq-0930-hyein', thread: 'hyein', date: '9/30', slot: 'evening', msgs: [
+        { from: 'hyein', t: 'leave your blazer on the laundry room door tonight' },
+        { from: 'hyein', t: "winter uniform tomorrow. they've been in a cupboard since june. they smell like a cupboard" }
+      ], reply: [
+        { t: "you don't have to do everyone's", link: 'hyein', notes: 2, then: [{ from: 'hyein', t: 'i know. i want my hands busy. leave it on the door' }] },
+        { t: 'hanging it now', link: 'hyein', notes: 2, then: [{ from: 'hyein', t: "good. go to sleep. i'll be up" }] }
+      ] },
+      { id: 'eq-1219-dorm', thread: 'dorm', date: '12/19', slot: 'early', msgs: [
+        { from: 'junpei', t: "IT'S SNOWING" },
+        { from: 'ken', t: "Koromaru has been out in the yard for ten minutes. He won't come in." },
+        { from: 'haechan', t: "it's six in the morning junpei" },
+        { from: 'junpei', t: "IT'S SNOWING AT SIX IN THE MORNING" }
+      ], reply: [
+        { t: 'coming down', then: [{ from: 'junpei', t: "bring gloves. bring everyone's gloves" }] },
+        close
+      ] },
+      { id: 'eq-0115-jaehyun', thread: 'jaehyun', date: '1/15', slot: 'early', events: ['eqx-sd-cram'], msgs: [
+        { from: 'jaehyun', t: "Six of us walked Hirano to the test centre. Mitsuru's rule. He thinks we're insane." },
+        { from: 'jaehyun', t: 'He said B at the gate. To himself. For luck.' }
+      ], reply: [
+        { t: 'tell him good luck from me', link: 'jaehyun', notes: 2, then: [{ from: 'jaehyun', t: 'I did. He asked who you were. I said a friend who knows when to say B.' }] },
+        { t: "you're a good tutor", link: 'jaehyun', notes: 2, then: [{ from: 'jaehyun', t: "I'm a nervous tutor. We're standing out here till noon. All six of us." }] }
       ] }
     ],
 
@@ -1238,7 +1281,8 @@
       { id: 'eqa-mark', from: '9/1', to: '11/20', thread: 'mark', noFlag: 'dead.mark', msgs: [
         { from: 'mark', t: 'haechan and i played the station piano. four hands' }, { from: 'mark', t: "nobody clapped. it was perfect" }
       ], reply: [{ t: 'next time i want to hear', link: 'mark', notes: 2, then: [{ from: 'mark', t: "thursday. we'll save you the bench" }] }, { t: 'i love that', link: 'mark', notes: 2, then: [{ from: 'mark', t: 'me too. weirdly' }] }] },
-      { id: 'eqa-dorm-winter', from: '1/12', to: '2/8', thread: 'dorm', noFlag: ['dead.junpei'], msgs: [
+      // Sweep 2 (Nov 28): was a 1/12-2/8 window that could say "it snowed" on any dry day; calendar.js now fixes 1/11 as snow.
+      { id: 'eqa-dorm-winter', from: '1/11', to: '1/12', thread: 'dorm', noFlag: ['dead.junpei'], msgs: [
         { from: 'junpei', t: 'it snowed. who wants to build a snow koromaru' }, { from: 'ken', t: 'Koromaru is already outside eating it.' }, { from: 'junpei', t: 'he is building HIMSELF' }
       ], reply: [{ t: 'coming', then: [{ from: 'akihiko', t: "I'll make the base. Properly." }, { from: 'haechan', t: "it's a snow dog not a gym" }] }, { t: '(Leave it on read.)', silent: true }] }
     ]

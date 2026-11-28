@@ -819,6 +819,9 @@
       { n: "Her mother went out after dark." },
       { n: "It took them forty minutes to walk what took fifteen. Down the hill from the dorm with Solar on her left and her hand through Solar's arm, holding on, not the way she'd ever held on to anything, lightly, as a formality, but with all four fingers and the thumb, white at the knuckle through the coat. Past the post office, where she stopped, and stood, and looked at the dark street ahead for a long time, and then went on. Along the river street on the side away from the water. Up the shrine steps one at a time, with her free hand on the rail and her back, whenever they stopped, to the rail, to a pillar, to a tree, to anything." },
       { n: "And ten steps behind them, all the way, in his fleece with the collar up, her father, with a new little camcorder from the electronics floor at the mall held against his chest. Not filming. Walking where Kubo used to walk." },
+      { ifFlag: 'eqx-bd-kim-sang', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "He was humming. Under his breath, ten steps back, flat and cracked, the birthday song from the ward, the one the three of them had sung over the hospital-shop cake with the old woman in the next bed clapping her thin hands. He'd hummed it since. On Solar's arm her mother heard it, and her fingers tightened, and she didn't tell him to stop." }
+      ] },
       { s: 'kim-mom', f: 'neutral', t: "He's being a bodyguard. Don't look at him. If you look at him he'll wave." },
       { n: "Solar looked. He waved." },
       { s: 'kim-mom', f: 'neutral', t: "Mm." },

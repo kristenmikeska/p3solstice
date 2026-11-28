@@ -515,6 +515,9 @@
       { bg: 'port-island-pier' },
       { n: "The heat had broken for one day. Nobody trusted it. A wind had come in off the bay in the night and blown the haze out to sea, and the morning was blue and hard and clean, the kind of late-August day that already smells faintly of the autumn behind it, and the water in the harbor was so clear you could see the green weed swaying on the pier's legs a meter down, and the small silver fish turning in it all at once, like a hand." },
       { n: "Yunjin wasn't on the seawall. Her text had said *pier. the end.* and nothing else, and Solar walked the length of it in the wind, past the bollards and the iron rings and the places where the old men's folding stools had worn pale squares into the boards, all the way out, to where there was nothing left but the rail and the sea." },
+      { ifFlag: 'eqx-bday-gift-yunjin', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "Track seven had come on that morning in the dorm's old CD player while she was getting dressed, *WIFEY · 19 · ROOM SIX*, the ninety-eight, and she'd sat on the end of her bed with one sock on and listened to the whole thing, which she was not going to tell Yunjin under any circumstances." }
+      ] },
       { n: "She was sitting on the boards at the very end with her back against the last bollard and her knees up. Two cans. And beside her, on the bollard's flat iron top, a small white saucer, upside down." },
       { s: 'yunjin', f: 'neutral', t: "Don't touch that. I haven't. I've been sitting next to it for an hour not touching it. It's been very relaxing." },
       { choose: [
@@ -756,6 +759,12 @@
       { bg: 'eqx-harbor-november' },
       { n: "The wind had come round in the night and was blowing from the north now, and the harbor was all edges. Whitecaps on the incoming tide, short and hard and slapping at the foot of the seawall; the gulls hanging on the wind over the moorings without moving their wings, as if somebody had pinned them there; the cranes on the far side so sharp against the hard blue sky that you could have counted the cables. Everything smelled of salt and cold iron. It was the first afternoon of the year that felt like winter, and the whole town had noticed, and put its coat on." },
       { n: "Yunjin was on the seawall. Same place. Two cans. But she was sitting the wrong way round, with her back to the water and her legs hanging down over the walkway side, facing the town, and she wasn't wearing the puffer. The puffer was on the dorm's laundry rack. It had been since the garden; the salt had got into it and it wouldn't go soft. She had Haechan's old jacket on instead, the brown one with the corduroy collar he'd given up on in March, zipped to the chin, the sleeves pulled down over her hands." },
+      { ifFlag: 'eqx-bd-yunjin-word', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "She'd said it to the mud on her birthday, and then to Solar's face, and since then it had stopped being a joke she was embarrassed by and gone back to being a word she just used, *wifey*, at breakfast, on the stairs, across the lounge, loudly, the way she had in a karaoke room in Incheon a long time ago." }
+      ] },
+      { ifFlag: 'eqx-bd-yunjin-mud', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "Her school shoes were on the walkway under her dangling feet, side by side. They'd never come properly clean after her birthday, after the mud, and she wouldn't let Hanni throw them out. She said the gray line round the ankles was how far it was this year, and she wanted to be able to see it." }
+      ] },
       { s: 'yunjin', f: 'happy', t: "Sol! Sit. Sit, sit. This way. I'm facing the town now. I've decided. I've looked at that water enough for a whole life." },
       { choose: [
         { t: "(Sit down beside her. Facing the town.)", notes: 3, then: [

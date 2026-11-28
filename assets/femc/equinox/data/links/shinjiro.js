@@ -1003,6 +1003,9 @@
       ] },
       { n: "He was at the table, in his chair by the door, with his long legs out under it and his back against the wall, and he was throwing a ball at the fridge." },
       { n: "A rubber ball, the cheap kind from a hundred-yen shop, bright pink, the size of a plum. He threw it with his left hand, underarm, not hard, so it hit the fridge door just below the magnets and bounced back to him in a short low arc across the kitchen, and as it came back he put up his right hand for it, open, and the ball went into his palm and straight back out of it as if his palm were a wall, and hit the floor, and rolled under the table, and he bent down for it with the patience of a man who'd been doing this for an hour." },
+      { ifFlag: 'eqx-bd-shinji-taste', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "On the stove behind him a pot sat on the lowest flame with a spoon laid across the rim, and Solar knew, the way she knew where everything lived in this kitchen now, that he'd already tasted it. He did, since August. First, before anyone, standing there with the spoon in his mouth a second longer than he needed to. He'd never said so. She'd caught him twice." }
+      ] },
       { s: 'shinjiro', f: 'neutral', t: "...Homework. Don't." },
       { s: 'shinjiro', f: 'neutral', t: "Last appointment Friday. She signed me off. Monthly now. Said the hand's done all the getting better it's going to do on its own and the rest is up to me. Gave me this. Said catch it ten times running with the right before winter and she'd buy me lunch." },
       { s: 'shinjiro', f: 'neutral', t: "Haven't caught it once." },

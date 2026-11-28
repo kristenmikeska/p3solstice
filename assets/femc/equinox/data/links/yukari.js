@@ -517,11 +517,29 @@
     ] },
     { after: '8/12', title: '5: welcoming fire', place: 'Port Island · Seaside Park', time: 'Daytime', music: 'tender', scene: [
       { bg: 'port-island-seaside-park' },
-      { n: "Obon came in on a heat so heavy you could lean on it. The thirteenth of August, a Friday, the whole of Port Island white and still at one in the afternoon, the sea flat as a plate, the gulls not bothering, and on the seawall at Seaside Park, where Yukari had spent most of the summer holidays with a melon soda and her headphones and a library book she never turned the page of, Yukari sitting in a dark plain summer dress Solar had never seen her wear, with her knees together and a paper shopping bag beside her." },
+      // Nov 28 2026 (sweep 2): the rank opens on or after 8/13 (summer days Mon / Wed / Fri), but customs.js has Obon hosts on 8/13,
+      // so it can first play on 8/16 or later: the 13th keeps the welcoming fire; later, she's missed it and goes late.
+      { ifBefore: '8/14', then: [
+        { n: "Obon came in on a heat so heavy you could lean on it. The thirteenth of August, a Friday, the whole of Port Island white and still at one in the afternoon, the sea flat as a plate, the gulls not bothering, and on the seawall at Seaside Park, where Yukari had spent most of the summer holidays with a melon soda and her headphones and a library book she never turned the page of, Yukari sitting in a dark plain summer dress Solar had never seen her wear, with her knees together and a paper shopping bag beside her." }
+      ], else: [
+        { n: "The welcoming fires had gone up on the thirteenth all over the hill, little piles of hemp stalks burning on doorsteps all the way down the river road, and Yukari hadn't lit hers. Solar had seen the paper shopping bag the next morning on the chair beside her at breakfast, still folded shut, and every morning since, and Yukari not mentioning it, the way she didn't mention things, loudly. And now here she was on the seawall at Seaside Park at one in the afternoon, the whole of Port Island white and still in the heat, the sea flat as a plate, the gulls not bothering, in the spot where she'd spent most of the summer holidays with a melon soda and her headphones and a library book she never turned the page of, sitting in a dark plain summer dress Solar had never seen her wear, with her knees together and the bag beside her." }
+      ] },
       { n: "She'd texted at eight that morning. *are you busy at 1. you can say yes. you can say no. seawall.* And then, a minute later: *wear something dark if you have it. not black. dark.*" },
+      { ifFlag: 'eqx-bd-yukari-kept', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "She'd answered it in the end, the text from her birthday. A day late, the way she'd said, *probably*. She'd never told Solar what she wrote back, only that she had, and that her mother had replied in four minutes, which was the fastest her mother had ever replied to anything." }
+      ] },
+      { ifFlag: 'eqx-bd-yukari-typed', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "Solar never had found out what the two words were, the ones Yukari sent from the bench at the range on her birthday. She'd decided she didn't need to. Whatever they'd been, there had been a reply, and then another, and Yukari's phone had stopped living face down on tables." }
+      ] },
       { n: "In the bag there was a bundle of pale dry hemp stalks tied with string, a box of incense, a small cloth, a bottle of water, a packet of the cheap round rice crackers they sold in every konbini, and a white paper lantern folded flat." },
-      { s: 'yukari', f: 'neutral', t: "It's Obon. You know Obon? You light a little fire on the first night so the dead can find the way home. And then on the last night you light another one so they can find the way back." },
-      { s: 'yukari', f: 'neutral', t: "My dad's at a temple on the hill behind the station. Iwatodai side. I go every year. On my own. I'm going today and I'd like you to come, and my mom's going to be there, and I need you to stand somewhere I can see you while she's there, and I need you to know that's a lot to ask and you can say no." },
+      { ifBefore: '8/14', then: [
+        { s: 'yukari', f: 'neutral', t: "It's Obon. You know Obon? You light a little fire on the first night so the dead can find the way home. And then on the last night you light another one so they can find the way back." },
+        { s: 'yukari', f: 'neutral', t: "My dad's at a temple on the hill behind the station. Iwatodai side. I go every year. On my own. I'm going today and I'd like you to come, and my mom's going to be there, and I need you to stand somewhere I can see you while she's there, and I need you to know that's a lot to ask and you can say no." }
+      ], else: [
+        { s: 'yukari', f: 'neutral', t: "It's late. I know it's late. You know Obon? You light a little fire on the first night so the dead can find the way home, and another one on the last night so they can find the way back. I didn't do the first one. I sat in my room on the thirteenth with this bag on my knees and didn't go." },
+        { s: 'yukari', f: 'sad', t: "My mom did. She came up and lit it on her own, at the stone, and then she didn't go home, because I hadn't come. She's in a hotel by the station. She says she's staying till I've been." },
+        { s: 'yukari', f: 'neutral', t: "My dad's at a temple on the hill behind the station. Iwatodai side. I'm going today, late, and I'd like you to come, and my mom's going to be there, and I need you to stand somewhere I can see you while she's there, and I need you to know that's a lot to ask and you can say no." }
+      ] },
       { choose: [
         { t: "I'll come.", notes: 3, then: [
           { n: "Yukari let out a breath and looked at the sea, and nodded, twice, short and sharp, like somebody ticking a box." },
@@ -606,13 +624,21 @@
           { n: "Yukari stood at the wall a while longer. Then she went back. Solar stayed by the tap, where Yukari could see her, and watched her crouch down beside her mother at the grave and start to talk, haltingly, the way you'd walk across ice, and didn't hear the words, and didn't need to. She saw her mother's fan stop. She saw Yukari's hand go out, after a long time, and rest on her mother's knee." }
         ] }
       ] },
-      { n: "Her mother said she'd go home on the sixteenth. When the lanterns went. She'd stay at a business hotel by the station till then, a horrible one, she said, laughing, with paper walls, and she'd telephone the nice lady and tell her thank you but no. She said it to Yukari. She said it again to Solar, at the top of the steps, as if Solar were someone who'd need to be told, and held Solar's hand in both of hers for a moment, damp and warm and smelling of incense." },
+      { ifBefore: '8/14', then: [
+        { n: "Her mother said she'd go home on the sixteenth. When the lanterns went. She'd stay at a business hotel by the station till then, a horrible one, she said, laughing, with paper walls, and she'd telephone the nice lady and tell her thank you but no. She said it to Yukari. She said it again to Solar, at the top of the steps, as if Solar were someone who'd need to be told, and held Solar's hand in both of hers for a moment, damp and warm and smelling of incense." }
+      ], else: [
+        { n: "Her mother said she'd go home on Saturday. She'd stayed for this, and now she'd been, and she could go. She'd stay at the business hotel by the station till then, a horrible one, she said, laughing, with paper walls, and she'd telephone the nice lady and tell her thank you but no. She said it to Yukari. She said it again to Solar, at the top of the steps, as if Solar were someone who'd need to be told, and held Solar's hand in both of hers for a moment, damp and warm and smelling of incense." }
+      ] },
       { n: "*I had the strangest dream about her,* she said. *Yukari. When she was little. I dreamed I was at her door and I knocked, the way you do, twice, and said, it's only me, Yuka-chan, and she let me in.*" },
       { n: "*I never knock twice,* she said, and laughed. *I always just bang. Isn't that funny, what you do in dreams?*" },
       { n: "Then she went down the steps with her sunglasses on and her fan going, quick and light, and at the bottom she turned round and waved, a big wave, both arms, like somebody on a platform, and Yukari, at the top, after a long second, lifted one hand." },
 
       { place: 'Iwatodai · Temple Steps', time: 'Evening', bg: 'naganaki-shrine-summer', soft: true },
-      { n: "They sat on the temple steps until the light went orange and the families went home one by one with their empty buckets and the cicadas changed over to the evening ones, the high slow ones that sounded like somebody winding a clock. Yukari had the folded paper lantern in her lap. She hadn't unfolded it. It was for the last night, she said. For the sixteenth. For sending him back." },
+      { ifBefore: '8/14', then: [
+        { n: "They sat on the temple steps until the light went orange and the families went home one by one with their empty buckets and the cicadas changed over to the evening ones, the high slow ones that sounded like somebody winding a clock. Yukari had the folded paper lantern in her lap. She hadn't unfolded it. It was for the last night, she said. For the sixteenth. For sending him back." }
+      ], else: [
+        { n: "They sat on the temple steps until the light went orange and the families went home one by one with their empty buckets and the cicadas changed over to the evening ones, the high slow ones that sounded like somebody winding a clock. Yukari had the folded paper lantern in her lap. She hadn't unfolded it. It was meant for the last night, she said, for sending him back, and she wasn't ready to do that yet, so she'd float it off the seawall on Saturday after the train, late, and he'd just have to wait. He was used to waiting for her." }
+      ] },
       { s: 'yukari', f: 'neutral', t: "I've never told her to go anywhere. You know that? Not once. I've only ever left. I left the house, I left the school she picked, I left her number off everything. I've never once stood there and said go, I want you to go, because I want you." },
       { s: 'yukari', f: 'sad', t: "It felt horrible. It felt like the worst thing I've ever said to her. It felt like the first time I ever said something to her that was true." },
       { choose: [
@@ -627,13 +653,20 @@
         ] }
       ] },
       { s: 'yukari', f: 'serious', t: "She called my mom, Solar. That woman. In June. She found my mom's number and she called her and she asked her to stay. My mom. Who's never been asked to stay anywhere in her life." },
-      { s: 'yukari', f: 'serious', t: "I don't know what that is. I don't know what you'd call that. But I'm going to the station on the sixteenth and I'm going to watch her get on the train, and I'm going to stand on the platform until it's gone round the bend, and I'm going to *see* it go." },
+      { ifBefore: '8/14', then: [
+        { s: 'yukari', f: 'serious', t: "I don't know what that is. I don't know what you'd call that. But I'm going to the station on the sixteenth and I'm going to watch her get on the train, and I'm going to stand on the platform until it's gone round the bend, and I'm going to *see* it go." }
+      ], else: [
+        { s: 'yukari', f: 'serious', t: "I don't know what that is. I don't know what you'd call that. But I'm going to the station on Saturday and I'm going to watch her get on the train, and I'm going to stand on the platform until it's gone round the bend, and I'm going to *see* it go." }
+      ] },
       { n: "She stood up, and brushed down her dress, twice, and held out her hand to pull Solar up, and Solar took it, and Yukari didn't let go of it at the bottom of the steps, or at the station, or on the hill, and at the corner by the post office she didn't look down the river road at all. She looked straight up the hill, at the dorm, at the lit windows, and counted them under her breath, and Solar heard her lose count, and start again." }
     ] },
     { after: '10/4', title: '6: it’s only me', place: 'Gekkoukan High · Archery Range', time: 'After School', music: 'badfeeling', scene: [
       { bg: 'eqx-archery-range-autumn' },
       // BG: gekkoukan-archery-range-autumn — the school archery range on a clear cold October afternoon, the cherry trees by the fence turned rust and yellow, dry leaves blown across the gravel and the grass, long low sun across the targets, a few students on the bench behind the line.
       { n: "October came in clear and cold, all at once, the way it does after a bad summer, as if the year had decided to stop pretending. The cherry trees along the range fence had gone rust and yellow in a week and were dropping their leaves onto the gravel in dry handfuls that skittered when the wind moved, and the light came in long and low across the grass by four, so that every target threw a shadow twice its own length toward the shooting line, and every archer on the line stood in a stripe of gold with a stripe of shade behind her." },
+      { ifFlag: 'eqx-bday-gift-junpei', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "The green charm with the stitched frog hung off Solar's school bag next to last year's red one. *Kaeru*. Coming back. Yukari's eyes went to it whenever Solar came through the gate, quick, as if checking it was still there, and then away, as if they hadn't." }
+      ] },
       { n: "The club was back to full practice. Twelve girls on the line in their whites, the captain walking behind them with her whistle, the thud and crack of arrows going in, and on the bench behind the line a few of the first-years' friends and a boy from the kendo club with his homework on his knee." },
       { n: "Yukari was at the end of the line. She drew, and held, and loosed, and the arrow went into the gold, and she turned her head." },
       { n: "Not the few degrees, toward the second row, left side, end seat. All the way round. A slow sweep, left to right, along the whole bench behind the line, every face on it, the first-years and the kendo boy and the captain with her clipboard and the gate and the path beyond the gate, the way a lighthouse goes round, and then back to the target. Then she nocked the next arrow. Drew. Loosed. Gold. And turned. All the way round. Every face." },

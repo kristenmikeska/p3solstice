@@ -322,6 +322,12 @@
       { bg: 'port-island-seaside-park' },
       { n: "It had stopped raining for the first time in four days, and the whole park had come out to look at the sky as if it were a new building. Old men on benches with newspapers they weren't reading. A boy in a school uniform trying to get a kite up in no wind. Two women with a pram walking very slowly round the fountain, which had been off all week and had been switched back on for the occasion and was coughing." },
       { n: "Minji was on the grass by the sea wall with her silver camera on a little tripod no taller than a shoe, pointed at nothing, at the edge of the wall and the water and a bit of sky. She was lying on her stomach beside it with her chin on her fists, not looking through it. Just lying beside it, the way you'd lie beside a dog that was asleep." },
+      { ifFlag: 'eqx-bd-minji-burned', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "Round one leg of the little tripod there was a strip of masking tape with *5/7* written on it in pen, and next to the date, very small, a drawn flame. That was all. Solar looked at it, and Minji, without looking up, moved her hand and laid it over the tape, which was how Solar knew she'd been seen looking." }
+      ] },
+      { ifFlag: 'eqx-bd-minji-filmed', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "The card in that camera still had the eleven seconds from the roof on it, and the one second inside them where Minji had looked at the lens like it was somebody she trusted. She didn't delete things. Solar was fairly sure she watched it sometimes, late, with the sound off, the way you'd reread a letter you weren't certain was meant for you." }
+      ] },
       { s: 'minji', f: 'happy', t: "Hi. Don't step in front of it. It's doing something important." },
       { s: 'solar', f: 'neutral', t: "It's filming a wall." },
       { s: 'minji', f: 'neutral', t: "It's filming the wall *drying*. There's a line. Where it's wet and where it's not. It moves about a centimeter every ten minutes. I'm going to speed it up and it's going to look like the tide going out on a stone." },
@@ -562,6 +568,9 @@
       { bg: 'port-island-seaside-park' },
       { n: "Summer had flattened Seaside Park. The grass had gone the color of straw, and the sea was so flat and so bright it looked solid, like you could walk out on it, and the only shade was under the three pines by the sea wall, where every old man on Port Island seemed to have brought his own folding stool." },
       { n: "Minji was under the furthest pine, cross-legged in the needles, filming nothing. The sea. The glare off it. Her hair was up off her neck in a knot with two pencils through it this time, and she had a towel round her shoulders against the sun, and she looked smaller than she had in June, and older, the way everybody had since the twenty-seventh." },
+      { ifFlag: 'eqx-bday-gift-minji', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "The print was in the corner of Solar's mirror at the dorm, tucked into the frame: the dorm steps in April, her face turned up to something out of shot. The only one Minji had ever printed. Solar looked at it every morning, and every morning it was a slightly different girl looking back at it, which was probably the point of paper." }
+      ] },
       { ifEvent: 'eqx-last-grain', then: [
         { n: "She'd told Solar about it, the morning after, in one sentence, on the phone: that Jaehyun had stood in the guesthouse doorway with his arms out across the frame and said *no, Minji*, and she'd stopped, and it was the first thing she'd ever not filmed because somebody asked. She hadn't said anything about it since. She'd been filming the sea ever since." }
       ] },

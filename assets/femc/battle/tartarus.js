@@ -1005,6 +1005,9 @@ window.FemcTartarus = (() => {
   function faceFor(c, who, k = 'idle') { const m = c.member(who); return (m && m.faces && (m.faces[k] || m.faces.idle)) || 'neutral'; }
   function chatter(c, floor) {
     const mates = team(c).filter(id => id !== 'solar' && BANTER[id]);
+    // Nov 28 2026 (Equinox): a dungeon may add its own chatter first (pairs, the dead remembered); null = the usual. Unset in Solstice.
+    const XC = D && D.dungeon && D.dungeon.chatter, xl = XC ? XC(c, floor, team(c)) : null;
+    if (xl) { c.line(xl); c.mark('banter'); if (xl[2]) c.mark('banter-' + xl[2]); return true; }
     if (mates.length && c.rand() < 0.6) { const who = pick(c.rand, mates); c.line([pick(c.rand, BANTER[who]), faceFor(c, who, c.rand() < 0.5 ? 'idle' : 'win'), who]); c.mark('banter'); c.mark('banter-' + who); return true; }
     const L = BLOCK_LINES[floor.blockId];
     if (L) { c.line([pick(c.rand, L), 'neutral']); c.mark('chatter'); return true; }

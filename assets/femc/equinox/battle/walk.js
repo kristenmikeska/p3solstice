@@ -176,7 +176,8 @@
   const KEYS = { ArrowLeft: 'left', a: 'left', A: 'left', ArrowRight: 'right', d: 'right', D: 'right', ArrowUp: 'up', w: 'up', W: 'up',
     ArrowDown: 'down', ' ': 'jump', l: 'jump', L: 'jump', Enter: 'act', e: 'act', E: 'act', z: 'act', Z: 'act', Shift: 'run', r: 'run', R: 'run',
     c: 'sneak', C: 'sneak', '[': 'sneak', f: 'light', F: 'light', ']': 'light', q: 'come', Q: 'come', Tab: 'come',
-    s: 'scan', S: 'scan', y: 'scan', Y: 'scan', i: 'items', I: 'items', Escape: 'items', Backspace: 'items', x: 'items', X: 'items' };
+    s: 'scan', S: 'scan', y: 'scan', Y: 'scan', i: 'items', I: 'items', Escape: 'items', Backspace: 'items', x: 'items', X: 'items',
+    m: 'strip', M: 'strip' };   // M: the floor strip (walk-strip.js, Nov 28)
   function keyDown(e) {
     const k = KEYS[e.key]; if (!k) return false;
     if (S && S.grab && S.phase === 'grab') { if ((k === 'left' || k === 'right' || k === 'jump') && !e.repeat) struggle(); return true; }
@@ -207,6 +208,7 @@
     if (k === 'come') return comeOn();
     if (k === 'scan') { clearKeys(); return api.act('scan'); }
     if (k === 'items') { clearKeys(); return api.act('items'); }
+    if (k === 'strip') { if (W.FemcWalkStrip) { api.sfx('move'); W.FemcWalkStrip.toggle(); } return; }
   }
   function aimLight() { S.aim = S.aim === 0 ? 1 : S.aim === 1 ? -1 : 0; flash(S.aim > 0 ? 'Light up' : S.aim < 0 ? 'Light down' : 'Light level'); }
   function comeOn() { const P = S.P; if (P.st !== 'walk' || P.moving) return; play(P, 'signal', [4], 0.7); S.F.forEach(m => { m.hurry = 1.2; }); }
@@ -997,7 +999,7 @@
   }
   const wornH = w => SH * ((IDX()[w.id] || {}).s || 1);
   function upWander(dt) {
-    const P = S.P, calm = !!(api.calm || CALM());
+    const P = S.P, calm = !!api.calm;   // Story's calm floors only (Reduce flashes is a look setting, not a rule)
     S.map.nodes.forEach(n => {
       const x0 = S.lay.spots[n.id], want = x0 != null && visible(n) && n.known && n.type === 'shadow' && !n.cleared;
       let w = S.wn[n.id];
@@ -1058,7 +1060,7 @@
   }
   function upStalker(dt) {
     const R = S.map.reaper, k0 = S.stk;
-    if (!R || !has('wander-stalker', 'wander') || CALM()) { if (k0) k0.a = Math.max(0, k0.a - dt * 2); return; }
+    if (!R || !has('wander-stalker', 'wander')) { if (k0) k0.a = Math.max(0, k0.a - dt * 2); return; }
     const rx = S.lay.spots[R.node]; if (rx == null) return;
     if (!k0) S.stk = { x: rx + SH * 2.5 * (rx >= S.P.x ? 1 : -1), a: 0, ph: 0, f: -1, knock: 0 };
     const k = S.stk, dx = rx - k.x;
@@ -1526,7 +1528,7 @@
             ${a.ticket != null ? `<button type="button" class="bt-btn" data-wk="ticket"${a.ticket ? '' : ' disabled'}><span>Through Ticket</span><small>${a.ticket ? 'Straight to the stairs' : 'Used tonight'}</small></button>` : ''}
           </div>
           <div class="wk-party">${party}</div>
-          <p class="wk-keys">← → walk · Shift run · Space jump · ↑ / Enter go in · ↓ crouch · C sneak · F light · S scan · I menu</p></div>
+          <p class="wk-keys">← → walk · Shift run · Space jump · ↑ / Enter go in · ↓ crouch · C sneak · F light · Q come on · S scan · M floor map · I menu · H help</p></div>
       </div>`;
   }
   let hudSig = '';
@@ -1638,7 +1640,8 @@
     if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
   }
 
-  W.FemcWalk = { on, render: renderWalk, ready, blockOf };
+  // peek (Nov 28): read-only state for walk-strip.js (the floor strip and the scan summary); null when no floor is drawn.
+  W.FemcWalk = { on, render: renderWalk, ready, blockOf, peek: () => (S && dom && dom.cv.isConnected ? { S, api, root: dom.root, viewW: viewW(), visible, live } : null) };
   // tests
   W.__eqxWalkState = () => S && { x: Math.round(S.P.x), st: S.P.st, phase: S.phase, pos: S.map.pos, stage: S.stage, dread: Math.round(dreadNow()), party: S.F.map(m => [m.id, Math.round(m.x), m.st]),
     near: (nearRoom() || {}).id || null, live: api.opts.map(o => o.id), spots: S.lay.spots, frame: (frameOf(S.P) || {}).kind, thing: +S.thing.a.toFixed(2), tx: Math.round(S.thing.x), cam: Math.round(S.cam.x), arrive: !!S.arrive,

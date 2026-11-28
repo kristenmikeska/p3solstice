@@ -520,6 +520,18 @@
       { n: "For the first time since April the dryer wasn't running. It was too hot. Summer had come down on Iwatodai at the end of July like a lid on a pot, wet and white and windless, so that the dorm held the day's heat all night in its walls and gave it back slowly, room by room, and the laundry room, which had been the only warm place in the building all spring, was now simply the worst one, close and still and smelling of hot metal and fabric softener and the drain." },
       { n: "Hanni's rota had changed. It had two names in every box now, since the night Mitsuru wrote the red word on the whiteboard, and tonight's box said *S + H* in the same small fast handwriting, and under it, in pencil, smaller still, *(this H)*, with an arrow pointing to the little drawing of a dryer, which had been on the rota so long now nobody remembered who'd drawn it first." },
       { n: "He was on the floor. Flat on his back on the concrete between the machines, because the concrete was the only cool thing in the room, in a sleeveless shirt and basketball shorts, with a can of cold barley tea balanced on his forehead and his eyes shut. The little silver recorder sat on the lid of the cold dryer with its red light on. He'd taped the red every night since. He hadn't played anybody a tape since Monday." },
+      { ifFlag: 'eqx-bd-hc-cooked', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "On the shelf over the machines, between the detergent and the box of odd socks, there was a packet of dried seaweed with its top folded down twice and clipped shut with one of Hanni's clothes pegs. It had been there since June. Junpei had gone near it once and been told, from the floor, in a voice with no joke anywhere in it, that it was for next year, said the way you'd say it if there was definitely going to be one." }
+      ] },
+      { ifFlag: 'eqx-bd-hc-taught', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "He'd made the soup again since June. Twice, on his own, at the dorm stove at one in the morning when nobody could watch him do it, the seaweed cut short, the garlic crushed under the heel of the knife so hard the board jumped. Shinjiro had found the pot in the morning and tasted it cold off the ladle and said nothing at all, which was the best review that kitchen gave." }
+      ] },
+      { ifFlag: 'eqx-bd-hc-receipt', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "The wall of receipts over his desk had a gap in it. Solar had noticed weeks ago: the sixth of June's place, the pin still in the cork and nothing on it. That one didn't live on the wall. It lived in his wallet, folded along its own creases, behind his student card, and she'd seen him take it out once in the queue at the konbini, look at it, and put it back." }
+      ] },
+      { ifFlag: 'eqx-bd-hc-sang', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "He was humming. Flat on the concrete with his eyes shut, under his breath, the birthday song, in a key that didn't exist, hers, on purpose; he'd caught it off her in June like a cold and couldn't shake it. He stopped the second he heard the door. He didn't open his eyes. The corner of his mouth went anyway." }
+      ] },
       { choose: [
         { t: "(Lie down on the floor next to him.)", notes: 3, then: [
           { n: "She lay down beside him on the concrete. It was cool for exactly one second and then it was the temperature of her, and she lay there anyway with her shoulder against his, looking up at the bare bulb and the moth going round it, and he didn't open his eyes, and the corner of his mouth went." },
@@ -690,6 +702,12 @@
     { after: '8/29', title: '5: take one', place: 'Iwatodai Dorm · Front Gate', time: 'Night', music: 'night', scene: [
       { bg: 'iwatodaidorm-front-night' },
       { n: "The text came at ten to ten. *front gate. bring nothing. you'll see.* Then, a minute later, as if he'd heard how it sounded, *it's not a thing. it's a person. a nice person. relax.*" },
+      { ifFlag: 'eqx-bd-hc-late-said', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "No exclamation marks. Since June he'd stopped using them with her at all, as if she'd taught him on his birthday which ones were the good ones, and every text since had come plain." }
+      ] },
+      { ifFlag: 'eqx-bd-hc-late-clock', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "She looked at the clock over her door on the way out. She did it most nights now, at the end of a day, since the laundry room on the sixth of June: the second hand going round, as if a day could be kept a minute longer by somebody paying attention to it." }
+      ] },
       { n: "The night had cooled by a degree or two since the worst of August, enough that the cicadas had given up and something smaller had started in the hedge, a dry tick like a clock in another room. The dorm's front light was on. The gate lamp was on. And under the gate lamp, on the pavement side, not coming in, stood two men with cans in their hands." },
       { ifEvent: 'eqx-equinox', then: [
         { n: "Haechan, in his hoodie, with the hood down. And Taejoon, in a dark cardigan buttoned wrong by one button, with his back very straight and nothing in his hands but the can Haechan had given him, which he was holding, not drinking, both hands round it, the way Solar held hers. He'd been walking at night since the bridge. Everybody knew. Nobody said. He'd stop at the dorm gate on the way back, at the end of a loop of the town that he never explained, and stand there for a while, not coming in, until somebody came out." },

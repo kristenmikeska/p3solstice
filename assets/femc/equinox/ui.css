@@ -316,3 +316,23 @@
 /* Nov 26 2026 (Kat's 125% screenshot): the field HUD's ghost word (Day Off, Weekday…) ran behind the weather, the moon and the
    dial, so with the dial up it's gone; the dial is the date box's big shape here. */
 .g-hud-day.eqx-has-dial > .g-hud-ghost { display: none; }
+
+/* ════ The Calendar page (equinox/ui.js decorateCal, Nov 28 2026): month steps, birthdays, Coming up ════ */
+.g-cal > .g-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.eqx-cal-nav { display: inline-flex; gap: 6px; margin-left: auto; }
+.eqx-cal-nav button { min-width: 38px; min-height: 34px; padding: 2px 12px; border: 0; color: var(--eq-bone); background: var(--eq-clot);
+  font: italic 900 16px/1 var(--cond, sans-serif); letter-spacing: .06em; cursor: pointer; clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%); }
+.eqx-cal-nav button:hover, .eqx-cal-nav button:focus-visible { background: var(--eq-crim); outline: none; box-shadow: inset 0 0 0 2px var(--eq-bone); }
+.eqx-cal-nav button[disabled] { opacity: .35; cursor: default; background: var(--eq-blood); }
+.g-cal-grid i em.eqx-bd { color: var(--eq-red2); }
+.g-cal-grid i.today em.eqx-bd { color: var(--eq-crim); }
+.eqx-cal-soon { margin-top: 12px; }
+.eqx-cal-soon > .g-kicker { margin: 0 0 6px; font-size: clamp(15px, 1.4vw, 19px) !important; }
+.eqx-cal-soon ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 4px 14px; margin: 0; padding: 0; list-style: none; }
+.eqx-cal-soon li { padding: 4px 10px; border-left: 3px solid var(--eq-crim); background: rgba(10, 3, 4, .72); font: 600 13px/1.35 var(--cond, sans-serif); color: var(--eq-bone); }
+.eqx-cal-soon li b { margin-right: 6px; color: var(--eq-red2); font-style: italic; }
+@media (max-width: 700px) {
+  /* game.css hides every mark but the moon at phone width; a birthday keeps a small star (its name is under Coming up) */
+  .g-cal-grid i em.eqx-bd { display: block !important; font-size: 0 !important; }
+  .g-cal-grid i em.eqx-bd::before { content: '✦'; font-size: 11px; }
+}

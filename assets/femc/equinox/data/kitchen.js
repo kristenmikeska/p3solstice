@@ -401,12 +401,12 @@
     { id: 'eqx-up-jungwon-doors', after: '5/1', until: '12/20', rank: 3, kind: 'visit', place: 'Iwatodai Dorm · Kitchen', time: 'Late Night', music: 'night', bg: K, scene: door(
       "A knock on the back door at twenty to midnight. Two knocks. Not a wrong-voice knock: knuckles, polite, the way a council president knocks.",
       [
-        { n: "Jungwon on the back step in his coat, a torch in one hand. He'd walked over from the guesthouse to check the dorm's doors. He did it some nights, he said, the four doors where the knocks had been in April, front, back, side, the roof." },
+        { n: "Jungwon on the back step with his uniform done up to the collar whatever the month, a torch in one hand. He'd walked over from the guesthouse to check the dorm's doors. He did it some nights, he said, the four doors where the knocks had been in April, front, back, side, the roof." },
         { s: 'jungwon', f: 'serious', t: "All shut. All four. I'd rather know than wonder. Wondering costs more." },
         { s: 'jungwon', f: 'neutral', t: "I'll go back before it stops. I've timed it. Eleven minutes, the way I walk." },
         { choose: [
           { t: "Come in. Have tea. Walk back after.", notes: 1, then: [
-            { n: "He looked at his watch. Then he came in and sat at the kitchen table in his coat with a cup in front of him, and at midnight his watch kept running in the red while every clock in the house stopped, and he sat across from her listening to it tick, the only clock in the city still going, and didn't seem to mind at all." }
+            { n: "He looked at his watch. Then he came in and sat at the kitchen table with a cup in front of him, and at midnight his watch kept running in the red while every clock in the house stopped, and he sat across from her listening to it tick, the only clock in the city still going, and didn't seem to mind at all." }
           ] },
           { t: "(Walk the four doors with him once more.)", then: [
             { n: "Front, back, side, the roof. All shut. At the last one he tried the handle twice, the way she'd seen him check the same thing twice in another life, and then he turned round and looked at her and said, *all present,* very softly, like a roll call." }

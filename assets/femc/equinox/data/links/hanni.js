@@ -779,6 +779,12 @@
       { n: "November came into the mall on a Monday with the heating, all at once, so the glass roof sweated and the escalators smelled of warm dust, and somebody had already put up the first of the Christmas lights along the second floor, early, on a timer, so they came on at four in the gray afternoon and nobody was looking." },
       { n: "The window table. Two drinks. A hot one with the skin on it for Hanni and a hot one for Solar, because it was cold out and Hanni had learned that in September and never once forgotten since; and between them, flat, squared to the edge of the wood, a stamp card. Not the first one. The first one was in her phone case behind the photo strip. This was the second, and it had eight cups on it, and Hanni was looking at it with the face of a woman reading the last page of a long book." },
       { s: 'hanni', f: 'happy', t: "Eight. Second card. I'm a *regular*, Sol. He doesn't even ask any more. He sees me through the window and he starts the milk." },
+      { ifFlag: 'eqx-bd-hanni-counted', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "In the corner of the card, outside the circles, there was a tiny *1* in pencil, in Hanni's writing. Solar had seen it on the first card too. Since her birthday Hanni had been putting it on everything that was hers, the rota, the fridge list, the inside of her shoe, very small, where only she'd see it. She'd let herself be counted once and seemed to have decided to keep the receipt." }
+      ] },
+      { ifFlag: 'eqx-bday-gift-sisters', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "Solar's own card was in her wallet, the yellow one from her birthday with the little red suns. Four stamped now. Hanni carried the stamp in her pencil case, everywhere, and did one whenever she felt like it, which was not, she insisted, the rule, and was absolutely the rule." }
+      ] },
       { s: 'hanni', f: 'neutral', t: "...Sit. Drink it while it's got skin. The skin's the best part. I've decided that. I've decided a lot of things about hot chocolate this autumn." },
       { n: "She looked tired. Not the April tired, thin and blue under the eyes and her hand going to a bruise. This was different. This was somebody who slept and woke up wrong, who came up out of a dream every morning into the wrong room and had to look round to find out where she was." },
       { ifFlag: 'dead.shinjiro', then: [
@@ -1232,6 +1238,24 @@
         { s: 'hanni', f: 'sad', t: "I've got it in my pocket. I take it out at night. I'm keeping it forever." }
       ], else: [
         { s: 'hanni', f: 'happy', t: "...Junpei put his under my door yesterday. It said *JUNPEI. WHENEVER. Is it whenever yet? (No.)* I'm keeping it forever. I'm going to frame it." }
+      ] }
+    ] },
+    // Nov 28 2026 (sweep 2): a second afterMax (MAX 1/31 → the end had one entry). [INVENTED — confirm] Hanni behind the counter on slow Tuesdays.
+    { place: 'Paulownia Mall · Chagall Café', time: 'After School', scene: [
+      { bg: 'chagall-cafe-inside' },
+      { n: "Hanni was behind the counter. In an apron. Chagall's apron, the green one with the little painted cup on the pocket, tied twice round her waist because it had been made for the owner, and she was steaming milk with the face of a woman defusing something, and the owner was sitting at the window table, in Hanni's seat, reading the paper." },
+      { s: 'hanni', f: 'happy', t: "Don't laugh. Don't. Sit down, you're a customer. Slow Tuesdays he lets me. He says I've watched him do it four hundred times and I might as well be useful. I'm not paid. I think technically I'm paying *him*." },
+      { s: 'hanni', f: 'neutral', t: "What are you having? Don't say *whatever's easy*. Nothing's easy. I'll make you whatever's hard." },
+      { choose: [
+        { t: "(Let her make it however she wants.)", notes: 3, then: [
+          { n: "She made it however she wanted, which turned out to be with a great deal of foam and a heart drawn on top with a toothpick that came out the shape of a kidney, and she put it down in front of Solar with both hands and stood there in the apron and watched her drink it, and didn't go back behind the counter until Solar had said it was good, twice, and meant it the second time." },
+          { s: 'hanni', f: 'happy', t: "It's a heart. It's an anatomical heart. That's harder. That's more advanced." }
+        ] },
+        { t: "Make one for you. Then sit down and let him bring it.", notes: 3, then: [
+          { n: "Hanni looked at her. Then at the owner, who had lowered his paper an inch. Then she made two, and put them on the counter, and took the apron off and folded it, and came round and sat across from Solar at the window, in the other seat, and the owner got up without a word and carried the cups over and set them down in front of them both, the way he'd done for her every afternoon since September." },
+          { s: 'hanni', f: 'sad', t: "...Oh. Okay. That's the bit I like. Being brought it. I forgot I liked it. I've been doing the bringing since April." },
+          { n: "She drank it with both hands round the cup, and didn't get up for anything for an hour, not the door, not the bell, not the man at the counter who wanted change, and the owner handled all of it, and every so often looked over at her like a man checking a plant he'd been told not to overwater." }
+        ] }
       ] }
     ] }
   ]

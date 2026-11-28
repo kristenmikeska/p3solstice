@@ -392,6 +392,9 @@
       { bg: 'iwatodaidorm-livingroom-night-rain' },
       { n: "The Giants were rained out. The TV said so with a long shot of a tarp over an infield, black and shining, men in raincoats standing around the edges of it with their hands in their pockets like mourners, and the announcers filling the time with the voices of men who'd been told to keep talking until somebody stopped them. Outside it was raining on Iwatodai the same way, hard, straight down, the kind of July rain that hit the street so hard it bounced, and the gutters along the dorm's front step were running like little rivers, and the whole lounge smelled of wet umbrellas and the consommé chips open on the coffee table." },
       { n: "Junpei had a deck of cards. He'd cleared the coffee table for it, magazines on the floor, remote on the arm of the couch, and he was dealing, with a flourish he'd clearly practiced in a mirror, to Ken, who was sitting cross-legged on the rug with tremendous seriousness, and to Koromaru, who was lying beside Ken with his chin on the rug and was getting dealt in out of courtesy." },
+      { ifFlag: 'eqx-bd-junpei-bet', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "His shirt pocket was buttoned. It always was now. Solar knew what was in it, one coin, hers, off the counter at Hagakure on his birthday, and she'd watched him at the vending machine last week go through every other pocket he owned for change and come up ten yen short and leave that one buttoned." }
+      ] },
       { s: 'junpei', f: 'happy', t: "Sol! Pull up a rug. Blackjack. Iori rules. Chips are chips. Like, the actual chips. One chip, one bet. You eat what you win." },
       { s: 'junpei', f: 'neutral', t: "Ken's up four. Koromaru's down six, but he's got heart." },
       { n: "She sat down on the rug. He dealt her in. He dealt Ken, and Koromaru, and her, and then turned up his own card and played the house, hit on sixteen, stood on seventeen, paid out in consommé chips from the bag with the flat professional calm of a man at a real table in a real city, and she watched him do it for three hands before she noticed he never once played a hand of his own." },
@@ -520,6 +523,9 @@
       { bg: 'iwatodaidorm-livingroom-night-summer' },
       { n: "It was still light at seven. That was August: the light hung on and on over the river in long sticky bands of orange, as if it didn't know how to leave either, and the heat lay in the dorm like a dog that wouldn't get off the couch, and nobody had been able to eat much since the wake. Shinjiro had made cold noodles three nights running. Ken had eaten them. Nobody else had managed more than half." },
       { n: "Junpei was in the lounge doorway with his jacket on. A thin summer jacket, in this heat, as if it were armor, and under his arm a brown leather glove gone soft and dark at the pocket, and she knew it before he said anything. She'd seen him stand in a doorway exactly like this before, in October, in another year, with that glove." },
+      { ifFlag: 'eqx-bday-gift-junpei', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "The laminated pass was in her wallet behind her student card, *ONE (1) FREE PASS · THE BOOK · VALID FOR ANY ONE BET*, still unused. About once a week Junpei asked, very casually, whether she'd used it yet, and she'd started to suspect he was keeping his own list of the bets he hoped she'd cancel." }
+      ] },
       { s: 'junpei', f: 'neutral', t: "Hey. You busy? You're not busy. You're on the couch. You're, like, the opposite of busy." },
       { s: 'junpei', f: 'neutral', t: "...You wanna be bench guy? Again? It's fine if you don't. It's fine. It's just. Nobody alone after dark. Mitsuru-senpai's rule. Two's legal." },
       { ifFlag: 'eqx-junpei-dad', then: [

@@ -337,6 +337,9 @@
         { n: "And since the Fathers' Hill the household knew more than that, and the mall still didn't, and its sale banners went on fluttering over the escalators, and the girl with the tissues went on bowing." }
       ] },
       { n: "The biggest booth had its door shut and its light low. Through the little window she could see the screen showing its rain, the lonely platform from July, the actor in his coat, all of it on mute. The table was covered. Enough for ten people. None of it touched." },
+      { ifFlag: 'eqx-bd-jaemin-bought', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "Among the plates, by Jaemin's elbow, squared to the edge of the table, lay a ten-yen coin. Solar knew which one. He'd never spent it. He'd told Sunoo in August that it was the only thing he'd ever sold that came back." }
+      ] },
       { n: "Jaemin was in the corner of the couch with his feet up and his phone face down on his chest, not looking at it. Sunoo was at the table with his sleeves rolled up and a row of plastic lunch boxes open in front of him, five of them, filling them from the plates, carefully, with chopsticks, the way you'd lay out a hand of cards. A piece of chicken. A spoon of rice. Three slices of pickled radish, arranged in a fan." },
       { s: 'sunoo', f: 'neutral', t: "Solar. Hi. Sit. Sorry, I'm using the food. Jaemin ordered it anyway, so I'm using it." },
       { s: 'jaemin', f: 'neutral', t: "I ordered for eleven. Habit. My body orders. I've stopped fighting it." },

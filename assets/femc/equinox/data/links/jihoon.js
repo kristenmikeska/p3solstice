@@ -644,6 +644,9 @@
     { after: '8/18', title: '5: a guy', place: 'Paulownia Mall · Game Panic', time: 'After School', music: 'city', scene: [
       { bg: 'gamepanic-inside' },
       { n: "August had got into Game Panic and couldn't get out. The air conditioning was on full and losing; it dripped from a vent over the dance machine into a bucket somebody had put there in July, *plink*, *plink*, under the screaming of the cabinets, and the carpet was warm as a dog's belly, and every middle-schooler on Port Island seemed to have come in out of the heat at once and stayed." },
+      { ifFlag: 'eqx-bday-gift-seoul', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "The photo strip from her birthday was in her phone case, behind the phone: cross-eyed, chinless, a furious fish, and the fourth one that wasn't a face at all. She'd shown the first three to everybody. She hadn't shown anybody the fourth." }
+      ] },
       { n: "She heard Jihoon before she saw him. Everybody did. He was in the back half of the arcade, where the Hate Club had taken over four machines and a bench, and he was standing on the bench, on it, both feet, narrating Junkyu's losing streak at the racing game in the voice of a sports commentator having a breakdown." },
       { s: 'jihoon', f: 'happy', t: "—and he's coming into the final corner, ladies and gentlemen, he's in ninth place out of eight, I don't know how that's mathematically possible, nobody knows, scientists are baffled—" },
       { s: 'junkyu', f: 'neutral', t: "There are nine cars. You can't count. There are nine cars." },

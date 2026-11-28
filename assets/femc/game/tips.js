@@ -38,6 +38,19 @@ window.FemcTips = (() => {
     ['theurgy', 'Theurgy', 'Fighting fills each member’s Theurgy gauge. When it’s full, their big move sits at the top of their menu and costs no SP.', '.g-results-ov:not(.out)']
   ];
   const BY = Object.fromEntries(TIPS.map(t => [t[0], t]));
+  // Another game's own tips (Nov 28 2026, Equinox): window.FEMC_GAME_TIPS = { edit: { <id>: [title, text] | null (drop it) },
+  // add: [[id, title, text, selector], …] }, read once the first time tips are checked (so a script loaded after this one can
+  // set it). Unset (Solstice): TIPS is exactly the list above.
+  let extraDone = false;
+  function extra() {
+    if (extraDone) return; extraDone = true;
+    const X = window.FEMC_GAME_TIPS; if (!X || typeof X !== 'object') return;
+    Object.entries(X.edit || {}).forEach(([id, v]) => {
+      const i = TIPS.findIndex(t => t[0] === id); if (i < 0) return;
+      if (v === null) { TIPS.splice(i, 1); delete BY[id]; } else if (Array.isArray(v)) { TIPS[i] = [id, v[0] ?? TIPS[i][1], v[1] ?? TIPS[i][2], v[2] ?? TIPS[i][3]]; BY[id] = TIPS[i]; }
+    });
+    (X.add || []).forEach(t => { if (Array.isArray(t) && t.length >= 4 && !BY[t[0]]) { TIPS.push(t); BY[t[0]] = t; } });
+  }
   const S = () => G.S;
   // The save's record. A new game writes it while still in the prologue (on, unless New Game+); a save without one reads as
   // off and only gets one when a tip shows or the setting changes, so older saves (and test snapshots) stay as they were.
@@ -73,7 +86,7 @@ window.FemcTips = (() => {
   // A controller can't reach the card under a menu (it never takes focus): its Create / Share button (pad.js sends 'h') is Got it.
   document.addEventListener('keydown', e => { if (e.fromPad && e.key === 'h' && card) { e.preventDefault(); e.stopPropagation(); card.querySelector('[data-tip-ok]')?.click(); } }, true);
   function check() {
-    timer = 0;
+    timer = 0; extra();
     if (card) { // its screen went away (or a scene came up over it): it goes too
       if (busy() || !document.querySelector(BY[card.dataset.tip][3])) hide();
       return;
@@ -95,6 +108,7 @@ window.FemcTips = (() => {
     return b.tipsSeen.filter(k => D.tips[k]).map(k => { const [topic, text] = D.tips[k], g = gl.find(x => x.id === topic); return [k, g ? g.name : topic, text]; });
   }
   function pageHtml() {
+    extra();
     const mine = TIPS.filter(t => seen(t[0])), bt = battleTips();
     const row = t => `<li><b>${esc(t[1])}</b><p>${esc(t[2])}</p></li>`;
     return `<div class="g-tips-page"><div class="g-tips-top"><p class="g-note">${on() ? 'Tips are on: a new one shows the first time something comes up.' : 'Tips are off.'} ${mine.length} of ${TIPS.length} seen.</p>

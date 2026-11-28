@@ -425,7 +425,15 @@
   }
   function ring() {
     const ui = UI(), s = S(), p = state(); if (!ui || !ui.overlay || !s || !p) return false;
-    p.ring.last = s.day; p.ring.n = (p.ring.n || 0) + 1; save();
+    // The call goes into Calls the moment it rings (Nov 28, Kat: an answered 0:00 call wasn't listed): the record used to be
+    // written only by the overlay's close, which never runs when something else clears the overlays (a fight's loading
+    // screen, a reload mid-call). Answering marks it answered at once; letting it ring leaves the nameless voicemail on close.
+    const d0 = s.day;
+    p.ring.last = d0; p.ring.n = (p.ring.n || 0) + 1;
+    if (!p.calls.some(c => c.kind === 'ghost' && c.d === d0)) p.calls.push({ d: d0, slot: 'late', at: '0:00', kind: 'ghost', ans: false });
+    if (p.calls.length > 80) p.calls.splice(0, p.calls.length - 80);
+    save();
+    const rec = () => (state()?.calls || []).find(c => c.kind === 'ghost' && c.d === d0);
     let answered = false, over = false, tone = null, auto = null;
     const o = ui.overlay(`<div class="eqx-call" role="group" aria-label="Incoming call"><p class="eqx-call-top">Incoming · 0:00</p>
       <div class="eqx-call-av" aria-hidden="true"><i>?</i></div><b class="eqx-call-who">— — —</b><small class="eqx-call-sub">No caller ID</small>
@@ -433,12 +441,12 @@
       <div class="eqx-call-btns"><button type="button" class="eqx-ans" data-ans>Answer</button><button type="button" data-close>Let it ring</button></div></div>`, 'g-phone-ov eqx-ring-ov', () => {
       clearInterval(tone); clearTimeout(auto); over = true;
       const q = state(); if (!q) return;
-      const d = s.day;
-      if (answered) q.calls.push({ d, slot: 'late', at: '0:00', kind: 'ghost', ans: true });
-      else {
-        q.calls.push({ d, slot: 'late', at: '0:00', kind: 'ghost', ans: false });
+      const d = d0, r = rec();
+      if (r) r.ans = !!answered;
+      else q.calls.push({ d, slot: 'late', at: '0:00', kind: 'ghost', ans: !!answered });
+      if (!answered) {
         const n = (VM.ghost || []).length;
-        if (n) { q.ghosts.push({ id: `gh-${d}`, d, v: (q.ring.g || 0) % n }); q.ring.g = (q.ring.g || 0) + 1; }
+        if (n && !q.ghosts.some(g => g.id === `gh-${d}`)) { q.ghosts.push({ id: `gh-${d}`, d, v: (q.ring.g || 0) % n }); q.ring.g = (q.ring.g || 0) + 1; }
       }
       if (q.calls.length > 80) q.calls.splice(0, q.calls.length - 80);
       save(); hudDot();
@@ -455,7 +463,9 @@
       el.querySelector('.eqx-call-btns').hidden = true;
       el.querySelector('.eqx-call-top').textContent = 'Connected · —:—';
       const list = VM.answer || [], q = state(), text = list.length ? list[(q.ring.a || 0) % list.length] : '';
-      q.ring.a = (q.ring.a || 0) + 1; save();
+      q.ring.a = (q.ring.a || 0) + 1;
+      const r = rec(); if (r) r.ans = true;
+      save();
       const tr = el.querySelector('.eqx-call-tr'); tr.hidden = false;
       const end = () => {
         if (over) return;

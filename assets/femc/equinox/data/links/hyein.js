@@ -435,6 +435,9 @@
       { bg: 'paulownia-mall' },
       { n: "The mannequin was in a yukata. Navy, with white morning glories climbing up from the hem, a yellow obi tied in a bow so big and so stiff it looked like it could take off, and somebody had put a paper fan in its blank hand and tilted its blank head as if it were listening to something nice a long way off. The whole second floor had gone like that overnight. Summer festival season. Goldfish on the posters, lanterns in the shop windows, a display of geta by the escalator lined up in pairs like a school photo." },
       { n: "Hyein was in front of it with her arms folded and her weight on one hip, and she wasn't talking. She was looking at the obi the way a mechanic looks at an engine." },
+      { ifFlag: 'eqx-bd-hyein-meter', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "The blue from April was in her school bag. Solar could see the corner of the brown paper sticking out past the zip, gone soft and furred from three months of being carried everywhere, still folded the way the woman at the counter had folded it. Hyein hadn't cut it. She said the first cut was the one you couldn't take back, and she didn't know yet what it was for, and she wasn't going to waste it on something she only liked." }
+      ] },
       { s: 'hyein', f: 'serious', t: "It's tied wrong. Sol. The bow. They've tied it like a present. It's not a present, it's a *knot*, it has a whole history, I watched a video about it at three in the morning." },
       { s: 'hyein', f: 'happy', t: "I love her, though. I want to be her. I want to be standing in a window being listened to by something nice a long way off." },
       { choose: [
@@ -650,6 +653,9 @@
       { bg: 'paulownia-mall' },
       { n: "The mannequin was gone from the window. The window was empty. Just the white board floor and the gray back wall and the little spotlights on their track pointing at nothing, and a sign taped to the glass in neat marker, *NEW DISPLAY COMING*, and on the other side of the glass, inside, on her knees on the white floor with a mouthful of pins and a staple gun, Hyein." },
       { n: "She saw Solar in the glass and waved the staple gun." },
+      { ifFlag: 'eqx-bday-gift-sisters', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "The yellow sundress had been out of Solar's wardrobe every warm weekend since June, and Hyein checked it each time like a doctor, the hem first, then the buttons. She'd asked that morning at breakfast, very casually, whether the buttons were holding, which was how Hyein asked whether you were all right." }
+      ] },
       { s: 'hyein', f: 'happy', t: "*SOL.* Come in! Round the side! I'm allowed! I'm *allowed*, they *let* me!" },
       { n: "The shop's manager, a thin woman in a black smock, had given her the window for September after Hyein had come in every day for three weeks and stood in front of it saying things about the obi in two languages until the woman had said, in English, very tiredly, *you do it, then*. Hyein had taken it as a contract. She'd been in the window since ten." },
       { ifEvent: 'eqx-equinox', then: [
@@ -1232,6 +1238,27 @@
         ] }
       ] },
       { n: "They walked the length of the second floor past every window, the way they did, and Hyein judged every mannequin out loud, the way she used to, mercilessly, in a voice that was coming back a little more every week; and at her own window, the old one, with the paper cherry tree, she stopped and looked at it for a long moment and said, quite kindly, *it's not that bad*, and went on." }
+    ] },
+    // Nov 28 2026 (sweep 2): a second afterMax (MAX 2/5 → the end had one entry); reads her birthday meter (birthdays.js 4/21).
+    // [INVENTED — confirm] the spring window; the two scarves from the meter.
+    { place: 'Paulownia Mall · Shop Windows', time: 'After School', scene: [
+      { bg: 'paulownia-mall' },
+      { n: "The window was hers again. The shop had given her the big one at the end for spring, the corner one that got the light off the atrium, and she was inside it on her knees with pins in her mouth, dressing a mannequin in a coat the color of the first green on a tree, and when she saw Solar in the glass she took the pins out one at a time, in order, and put them back in the cushion on her wrist before she waved, because you didn't wave with pins." },
+      { s: 'hyein', f: 'happy', t: "Round the side! I'm allowed! I'm *still* allowed! Get in here and stand still, I need a body that isn't plastic." },
+      { n: "Solar stood in the window. People on the second floor walked past and looked at her, and at Hyein on her knees at her hem, and one little girl pressed her hands flat on the glass, and Hyein waved at the little girl without looking up and said *she gets it* through the pins." },
+      { ifFlag: 'eqx-bd-hyein-meter', then: [
+        { n: "Round the mannequin's neck was a scarf. Blue. The blue. Solar knew it before she'd worked out how she knew it: the meter from April, out of its brown paper at last, cut down the middle and hemmed by hand, and there was a second one, the same, folded on the window floor by Hyein's knee." },
+        { s: 'hyein', f: 'neutral', t: "I found out what it was for. It was for two. That one's hers till the window comes down. That one's yours. Don't say anything. Look at the hem. The hem's the point." }
+      ] },
+      { choose: [
+        { t: "(Stand very still. Let her finish.)", notes: 3, then: [
+          { n: "She stood very still for twenty minutes while Hyein pinned and unpinned and muttered and sat back on her heels and leaned in again, and the light off the atrium moved across the floor of the window, and at the end Hyein said *okay*, and Solar stepped out of the glass, and the mannequin looked like it had been standing there all along waiting for someone nice a long way off." }
+        ] },
+        { t: "Who's the coat for?", notes: 2, then: [
+          { s: 'hyein', f: 'neutral', t: "Someone who's going somewhere. Look at her. She's got a train. She's not sad about it. She's just got a train." },
+          { s: 'hyein', f: 'sad', t: "...I made her not sad on purpose. It was really hard. Everything I make wants to be a little bit sad." }
+        ] }
+      ] }
     ] }
   ]
 });

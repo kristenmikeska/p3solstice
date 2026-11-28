@@ -427,6 +427,9 @@
     { after: '7/3', title: '4: sponge', place: 'Iwatodai Strip · Wild-Duck Burger', time: 'After School', music: 'city', scene: [
       { bg: 'wilduckburger' },
       { n: "There was a cake box on the table in the corner booth. White cardboard, a little crushed at one corner, tied with the bakery's red-and-white string, and Cherry was sitting behind it on the right-hand side of the crack with her arms folded, looking at it the way you'd look at a dog that had been sick on the rug: with love, and with no idea what to do next." },
+      { ifFlag: 'eqx-bd-cherry-first', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "Taped to the wall over the booth, under the laminated menu, was a paper napkin with *1st* on it in ballpoint, circled three times. It had been there since the twenty-fourth of May. Nobody at Wild-Duck had taken it down, because Cherry had told the manager it was a medal, and the manager had looked at her face and believed her." }
+      ] },
       { s: 'cherry', f: 'neutral', t: "Sit. Don't open it. Okay, open it. I need a witness. I need someone to tell me I'm not crazy." },
       { n: "Solar opened it. Inside, on a paper doily, sat a round of sponge cake the size of a dinner plate and the height of a coaster. It was golden on top and perfectly even and as flat as a floor tile. She pressed it with one finger. It didn't give. It sat there in its box like something from a museum of failure." },
       { s: 'cherry', f: 'serious', t: "Number four. Number four, Sol. I've made four. They all come out like that. Mr. Bakery looks at them and says nothing. He doesn't need to. The cake says it for him." },
@@ -532,6 +535,9 @@
     { after: '8/20', title: '5: headcount', place: 'Iwatodai Strip · Wild-Duck Burger', time: 'After School', music: 'city', scene: [
       { bg: 'wilduckburger' },
       { n: "Wild-Duck in August was a hot box with a fryer in it. The air conditioning had given up in the first week of the month and been replaced by a standing fan that swung its head back and forth across the room like a slow, disappointed parent, and the soft-serve machine was still broken, and somebody had added a third duck to the sign, this one wearing sunglasses, with a speech bubble that said *still?*" },
+      { ifFlag: 'eqx-bday-gift-seoul', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "She'd done the left wing that morning in the bathroom mirror with the liner from her birthday, lower, the way the note said, *it's always been lower*, and got it right for the first time in two lives, and nobody had noticed yet, which was fine. Cherry would." }
+      ] },
       { n: "Cherry was in the corner booth with a clipboard." },
       { n: "An actual clipboard. From the konbini, pink, with a pen on a string. She was writing on it with her tongue between her teeth and a cold burger untouched at her elbow and she didn't look up when Solar sat down; she held up one finger, like a doctor finishing a note, and then turned the clipboard round." },
       { s: 'cherry', f: 'neutral', t: "Guest list. Tonight. The guesthouse roof. The boys are throwing a party for day a hundred and thirty-something, which is not a number, which is a stupid number to throw a party for, but they're throwing it, because they're idiots, because they love him." },
@@ -1174,6 +1180,24 @@
         ] }
       ] },
       { n: "They did nothing until four. The fries ran out. Cherry ordered more and didn't eat them. At four exactly she looked at the clock above the counter, and Solar watched her not get up, and not get up, and not get up; and then she put her feet back on the opposite seat, crossed at the ankle, and folded her arms, and stayed." }
+    ] },
+    // Nov 28 2026 (sweep 2): a second afterMax (MAX 1/25 → the end had one entry). [INVENTED — confirm] "be second at something".
+    { place: 'Iwatodai Strip · Wild-Duck Burger', time: 'After School', scene: [
+      { bg: 'wilduckburger' },
+      { n: "Cherry was in the queue. Not the booth; the queue, at the counter, third from the front, with her arms folded and her jaw set and a crumpled bit of Hyein's schedule in one fist, and she looked round when the door went and saw Solar and closed her eyes like someone on a ride she hadn't wanted to get on." },
+      { s: 'cherry', f: 'serious', t: "Don't. It says *3 p.m.: be second at something*. It's three. I'm third. Third's more than second. Third's extra credit." },
+      { s: 'cherry', f: 'neutral', t: "...Get in front of me. Go on. It doesn't count if I pick who. Hyein said. You have to just happen to me." },
+      { choose: [
+        { t: "(Get in the queue in front of her. Order slowly.)", notes: 3, then: [
+          { n: "Solar got in front of her. She ordered slowly, a burger and fries and then, after real thought, a change to the fries, and then a drink, and then a change to the drink, and behind her she could hear Cherry breathing through her nose like a kettle, and when Solar finally stepped aside Cherry stepped up to the counter and ordered in one breath, without looking at the menu, the way she'd ordered every day of her life." },
+          { s: 'cherry', f: 'happy', t: "I *hated* that. That was the worst minute of my whole year, and I have had a *year*. Do it again tomorrow." }
+        ] },
+        { t: "(Wave the man behind you ahead of both of you.)", notes: 2, then: [
+          { n: "The man behind them was a salaryman with his tie loose who'd only wanted a coffee, and when Solar waved him past he looked at both of them, and at Cherry's face, and went past very carefully, the way you'd step round a dog you weren't sure of." },
+          { s: 'cherry', f: 'neutral', t: "...Fourth. I'm fourth. You made me fourth." },
+          { n: "Then she started laughing, in the queue, helplessly, bent over with her hands on her knees, and by the time she got to the counter she couldn't order at all and Solar had to do it for her, and she let her, which was the strangest thing of all." }
+        ] }
+      ] }
     ] }
   ]
 });

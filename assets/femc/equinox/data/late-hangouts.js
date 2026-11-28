@@ -640,4 +640,102 @@
           ]))
       ]) ]
   ]);
+  /* ── Nov 28 2026 (sweep 2): a third `hangouts` scene for the four romances who have only living.js's two (Akihiko, Jungwon,
+     Jihoon, Minji) and for Mitsuru and Hanni, the year-long links a player sees most between ranks. Same rules as living.js's:
+     any date the link can be met (nothing seasonal), nobody who can die named, Haechan named freely, a small ifRoute romance
+     line (cut away), every choice in Kat's format. [INVENTED — confirm]: the pad work on the pier; the lost-property box and
+     the single navy glove; the kid at the fighting cabinet; Minji's no-lens minute; Mitsuru's first new order in three years;
+     Hanni's quiz of Solar's likes. ── */
+  add('akihiko', 'hangouts', [
+    [ N("He had pads. Two of them, old red focus mitts gone soft and dark at the palms, on his hands already when she came down the pier, and he held them up at her like a man holding up two plates he wanted her to break."),
+      T('akihiko', 'happy', "Good. You're here. Hit these. Not hard. Properly. There's a difference and you're going to learn it before the light goes."),
+      N("He set her feet with the side of his shoe, one and then the other, and squared her shoulders with two fingers, and told her where to put her thumb, twice, because she put it wrong the first time, and then stood back and lifted the left pad to the height of her chin and waited, the way he waited for everything, with his whole body."),
+      C(O("(Hit it. Properly.)", 3, [
+          N("She hit it. It made a flat, dead sound that wasn't the sound he made when he did it, and he said *again*, and she did it again, and on the eleventh one, without thinking, she turned her hip into it and the pad cracked like a door slamming and his hand went back an inch."),
+          T('akihiko', 'surprised', "...There. That. Did you feel where that came from? It's not your arm. It's never your arm."),
+          R([ N("He came round behind her to show her again, his hands over her wrists, his chest against her back, turning her hip with his, slowly, and the lesson went on for some time after it had obviously stopped being one, and neither of them mentioned it, and the gulls on the rail watched the whole thing and said nothing either.") ],
+            [ T('akihiko', 'happy', "Again tomorrow. Same time. Bring water. I'll bring the pads.") ])
+        ]),
+        O("What if I just hit you instead?", 2, [
+          T('akihiko', 'neutral', "You'd miss. And then I'd have to tell Mitsuru you broke your hand on the pier, and she'd put it on a form."),
+          N("She threw one at his shoulder anyway, half speed, and he caught it in the pad without looking, and laughed, and held the pad up again where it belonged.")
+        ])) ]
+  ]);
+
+  add('jungwon', 'hangouts', [
+    [ N("The lost-property box was on the long table with its lid off, and Jungwon was taking things out of it one at a time and writing each of them down in a ledger before he set it on the table in a row: a recorder, a single indoor shoe, a pencil case shaped like a fish, three umbrellas, a library book eleven months overdue."),
+      T('jungwon', 'neutral', "It's the council's job. Nobody's done it since September. Last September. There's a pear in the bottom. I'm not writing the pear down. The pear's beyond the council's jurisdiction."),
+      N("He held up the next thing. A glove. Navy wool, a girl's, the left one, darned at the thumb in thread that didn't quite match, and he looked at the glove and then at her and then back at the glove, and his face did nothing at all."),
+      T('jungwon', 'neutral', "I've seen this before. I don't know where. That's not a sentence I'm used to saying."),
+      C(O("(Help him finish the list. Every item.)", 3, [
+          N("They did the whole box. She read out each thing and he wrote it, in the small upright hand, item and date and condition, and when they got to the bottom he wrote *one pear (disposed of)* after all, because it turned out he couldn't leave it off, and she laughed at him until he put the pen down and laughed too, quietly, into his sleeve."),
+          R([ N("At the end he put the glove on the table between them and didn't write it down. He just left it there, by her hand, and when she picked it up he watched her do it the way you'd watch someone open a letter you'd written, and said, very evenly, that if it was nobody's, it could be hers.") ],
+            [ T('jungwon', 'neutral', "Thank you. It goes faster with a second reader. That's in the procedure. I've just added it.") ])
+        ]),
+        O("Maybe it's mine. From some other winter.", 2, [
+          T('jungwon', 'neutral', "...Maybe."),
+          N("He didn't laugh. He put the glove to one side, by itself, not in the row with the others, and wrote nothing next to it in the ledger, and went on to the next thing.")
+        ])) ]
+  ]);
+
+  add('jihoon', 'hangouts', [
+    [ N("There was a kid on the fighting cabinet. Ten, maybe, in a school cap turned backward, standing on the footrest to reach the stick, and Jihoon was behind him with his hands in his hoodie pocket, not helping, very loudly not helping, and talking him through every move like a coach on the side of a pitch."),
+      T('jihoon', 'neutral', "Down, down-forward, forward, punch. No. Punch. The *punch*. That's a kick. That's a kick, Daichi, I can see your hand, I'm not blind."),
+      T('jihoon', 'happy', "Oh, hey. This is Daichi. Daichi's going to beat the guy who's been on this machine since four. I'm not involved. I'm just standing here."),
+      C(O("(Stand on the kid's other side. Coach too.)", 3, [
+          N("She took the other side. She knew nothing about fighting games and said so, and coached anyway, mostly by shouting *now* at random, and on the third round Daichi did the thing, the actual thing, the move Jihoon had been shouting about for ten minutes, and the guy on the other side swore and stood up, and Daichi turned round on the footrest with his whole face open, and Jihoon high-fived him so hard the cap came off."),
+          T('jihoon', 'happy', "That's MY guy. Did you see that? I'm a genius. I'm a born teacher. I was wasted on the arcade."),
+          R([ N("After Daichi had gone home he stayed close to her at the cabinet, closer than the machine needed, his arm along the back of it behind her, and told her she was the worst coach he'd ever seen in a voice that didn't mean it, and kept saying it until she shut him up.") ],
+            [ N("He bought Daichi a can from the machine on the way out, and one for her, and none for himself, and only noticed at the door.") ])
+        ]),
+        O("You're good with kids. Admit it.", 2, [
+          T('jihoon', 'flustered', "I'm good with *Daichi*. Daichi's an exception. Daichi has talent."),
+          N("Daichi, on the footrest, without turning round, said that Jihoon came every day at four to see if he was there. Jihoon said that was a lie. It was not a lie.")
+        ])) ]
+  ]);
+
+  add('minji', 'hangouts', [
+    [ N("She had the lens cap on. Solar saw it from the path and slowed down, because she'd never once seen Minji at Seaside Park with the cap on, and Minji was sitting on the sea wall with the silver camera in her lap and both hands over it, looking at the water with nothing between her and it."),
+      T('minji', 'neutral', "One minute a day. With my eyes. No lens. Hyein says I've filmed this sea a hundred times and I've never once seen it. She's wrong. She's a bit right."),
+      T('minji', 'neutral', "Sit. You have to do it too. You're not allowed to look at me. You have to look at it."),
+      C(O("(Sit. Look at the sea. Only the sea.)", 3, [
+          N("She looked at the sea. It was harder than it should have been. It moved, and the light moved on it, and a gull came down and went up again, and her eyes kept wanting to go somewhere smaller, a boat, a buoy, Minji's hands, and she kept bringing them back, and the minute was very long and then it was over."),
+          T('minji', 'happy', "...Okay. That was a good one. I'm not going to remember it exactly. That's the bit I'm practising."),
+          R([ N("Then she took the cap off the lens, and turned the camera round, and didn't point it at the sea at all, and Solar said she wasn't allowed, that was the rule, and Minji said rules were for the sea, and kept filming, and leaned in over the camera until it was the only thing between them and then wasn't.") ],
+            [ N("Then she took the cap off and filmed the same sea for one second, exactly one, and put the cap back on, and said that was so she'd know which day it was.") ])
+        ]),
+        O("(Look at her instead.)", 2, [
+          T('minji', 'flustered', "That's cheating. I said. Look at it, not me."),
+          N("She didn't take the cap off. But she didn't look away from the water either, and the corner of her mouth stayed where it had gone for the rest of the minute.")
+        ])) ]
+  ]);
+
+  add('mitsuru', 'hangouts', [
+    [ N("The waiter on the café terrace had brought Mitsuru's usual before she'd sat down, the way he had every evening for three years, and she was looking at it as if it had said something rude."),
+      T('mitsuru', 'neutral', "I have ordered the same thing at this table since I was sixteen. I realised it today in a meeting. I'd like to order something else, and I find I don't know how."),
+      T('mitsuru', 'neutral', "You're going to tell me what to have. Don't make it a joke. I'll know."),
+      C(O("(Read her the whole menu. Let her choose.)", 3, [
+          N("She read it all, top to bottom, the drinks and the cakes and the one sandwich nobody ordered, and Mitsuru listened with her chin on her hand as if it were a briefing, and stopped her twice to ask what things were, and in the end chose a hot chocolate with cream, which she said was a child's drink, and which she ordered anyway, from the waiter, out loud, with her face perfectly composed."),
+          N("When it came she drank it slowly with both hands round the cup, and there was a small line of cream on her lip she didn't know about, and Solar didn't tell her for a full minute, which was the best minute of the week."),
+          T('mitsuru', 'happy', "...This is excellent. This is unacceptable. I'm going to have to have it again.")
+        ]),
+        O("Have mine. I'll have yours.", 2, [
+          N("They swapped. Solar's was too sweet for Mitsuru and Mitsuru's was too bitter for Solar, and they both drank them anyway, to the bottom, out of principle, and Mitsuru said it was the worst decision she'd made all year, and then, after a moment, that it hadn't been a very good year for decisions, and that this was one of the better ones.")
+        ])) ]
+  ]);
+
+  add('hanni', 'hangouts', [
+    [ N("Hanni had the planner open to a fresh page and the pink pen uncapped, and at the top of the page she'd written *SOL* and underlined it twice, and under it there was nothing yet."),
+      T('hanni', 'neutral', "Quiz. I know everybody's order. I know everybody's shoe size, don't ask why. I realised on the stairs this morning I don't know your favourite anything. Not *here*. I knew it there. I want to know it here."),
+      T('hanni', 'happy', "Favourite food. Go. Don't think. If you think I'll know."),
+      C(O("(Answer every question. Honestly. Fast.)", 3, [
+          N("She answered. Favourite food, colour, time of day, the song she'd never admit to, the smell she liked best, which was rain on hot pavement, which made Hanni stop writing and look up. Hanni wrote it all in a fast round hand, and at the bottom, without asking, she wrote *Haechan* next to *favourite person to annoy*, and Solar didn't correct her, and Hanni drew a little star next to it and didn't say anything, which was worse."),
+          T('hanni', 'happy', "Okay. You're on file. Now you have to do me. Fair's fair. I'll make it easy, the answer to everything's *cheesecake*.")
+        ]),
+        O("Do you even have a page for yourself in there?", 2, [
+          T('hanni', 'surprised', "...What? No. Why would I. I know me."),
+          N("She looked at the planner. She flipped through it, all of it, page after page of other people's orders and other people's nights, and Solar watched her get to the end and not find herself anywhere in it, and close it, and sit there with her hand flat on the cover."),
+          T('hanni', 'neutral', "Okay. Point taken. Rude. Thank you. I'll start one tomorrow. Remind me. You'll be on the first line, though. I'm not changing that.")
+        ])) ]
+  ]);
 })();

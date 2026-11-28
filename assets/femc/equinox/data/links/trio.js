@@ -808,6 +808,9 @@
       { n: "It sleeted on the second Monday of December. Not snow, not rain, the thing in between that couldn't decide, and it came down on the Strip slantwise out of a sky the color of a pot left to soak, and melted the second it touched anything, so that the whole street at six o'clock was wet and shining and cold in a way that got into the joints of your fingers and sat there." },
       { n: "Everybody on the Strip was talking about the same thing, quietly, in doorways, the way people talk about a fire two streets over. A teacher from the high school. Found on Thursday morning in the old lady's garden down by the river, in her persimmon tree. A heart, they said. At his age. And in a tree, they said, and then stopped saying it, and looked at the sleet." },
       { n: "Solar walked past all of it with her hood up and her eyes on the pavement, and didn't stop, and pushed Hagakure's door open into the steam." },
+      { ifFlag: 'eqx-bd-sunghoon-ice', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "Sunghoon had sent her the video four times since the rink, the one from Jay's phone, her feet going in opposite directions and him towing her backward round the ice, with a new caption every time. The latest said *SUNGHOON IS STILL EXCELLENT AT HOLDING PEOPLE UP*. She hadn't answered any of them. She'd watched all of them." }
+      ] },
       { n: "The three of them were at the end stools. Coats off this time. Jay had his sleeves pushed up to the elbow, and there was a burn on his left forearm, small, shiny, new, the size of a coin, and he kept turning his arm so nobody would look at it, which made everybody look at it." },
       { s: 'niki', f: 'neutral', t: "Noona. Sit. Sit, sit. You have to see this. He's going to do the jar. He said tonight. He's never said tonight before, he's always said *later*, he's said *later* since October." },
       { s: 'sunghoon', f: 'neutral', t: "Sunghoon has been here since four. Sunghoon was not leaving without seeing the jar." },
@@ -917,6 +920,12 @@
       { bg: 'iwatodai-strip-night' },
       { n: "The Strip came back after New Year slowly, shutter by shutter, like somebody getting up after being ill, which in a way it was. For three days before Christmas the whole of Iwatodai had been sick. Not only the dorm. The Strip, the station, the whole hill, everyone who'd ever taken a rice cake from a gloved hand for the walk home, which was everyone. The pharmacy ran out of everything. Nobody said why. The house by the river stood empty with its gate off the catch, and people crossed the road to pass it now, and didn't know they were doing it." },
       { n: "Hagakure had opened again on the fourth. By the second Wednesday in January it was full by seven, steam on the window so thick the street outside was only lights." },
+      { ifFlag: 'eqx-bd-niki-ate', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "Niki was at the counter already with a bowl in front of him and his head down, eating, and the old cook was watching him do it over his folded arms. He came most nights now. Since his birthday the old man had stopped asking what he wanted and just put it down." }
+      ] },
+      { ifFlag: 'eqx-bd-niki-sang', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "The candle from Niki's birthday was still on the shelf over the register, between the lucky cat and the box of matches, burned down to a white puddle on a saucer. The old cook had kept it. He'd told Jay he didn't know what it was for, only that you didn't throw out a thing four people had sung over." }
+      ] },
       { place: 'Iwatodai Strip · Hagakure Ramen', time: 'Evening', bg: 'hagakure-ramen', soft: true },
       { ifFlag: 'eqx-trio-wednesdays', then: [
         { n: "The old cook was at the pot. In his apron, sleeves rolled, the white towel round his neck, shouting orders at Jay in Osaka Japanese and being shouted back at in worse Osaka Japanese, the two of them working the counter shoulder to shoulder like a man and his son who'd been doing it for years." },

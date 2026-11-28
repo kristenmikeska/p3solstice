@@ -499,6 +499,9 @@
     { after: '8/17', title: '5: after obon', place: 'Naganaki Shrine · Playground', time: 'Daytime', music: 'tender', scene: [
       { bg: 'naganaki-shrine-summer' },
       { n: "Ken was waiting at the bottom of the shrine steps at nine in the morning with a beach towel round his neck and a plastic bucket in one hand and Koromaru's lead in the other, and the look of a boy who'd been waiting since seven and had decided to pretend he'd just arrived." },
+      { ifFlag: 'eqx-bday-gift-ken', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "Ken's card was taped inside Solar's wardrobe door, the Featherman in his party hat, the blue paw print. *I put it on my calendar for next year. You're in June.* She'd thought about that line more than he could possibly have meant her to." }
+      ] },
       { s: 'ken', f: 'neutral', t: "Solar-san. Good morning. You said the beach. On Tuesday. Twos." },
       { s: 'ken', f: 'neutral', t: "We were going to go on the twenty-eighth of July. Then we didn't, because of the whiteboard. Then we didn't because of Suemitsu-san. I've had this bucket on my desk for three weeks. It's become symbolic." },
       { n: "Koromaru, at the end of the lead, was already facing the station. He had been, Ken said, since half past seven. He knew the word. Nobody had said it in front of him for three weeks, and he'd known anyway, the way he knew things." },
@@ -633,6 +636,9 @@
       // BG: naganaki-shrine-playground-autumn — the small playground below Naganaki Shrine on a clear cold October morning, the ginkgo over the bench gone bright yellow and dropping its fan-shaped leaves in a gold carpet over the sand and the bench.
       { n: "The ginkgo had turned. It did it every year in a week, all at once, and this year it had done it in the week after the bridge, as if it hadn't noticed anything, so that on the first Sunday in October the little playground below the shrine was gold. Gold overhead, gold on the bench, gold on the sand in a thick soft carpet of small fan-shaped leaves that smelled, when you walked through them, faintly and unmistakably of something rotten and sweet, the way ginkgo always did." },
       { n: "Ken was sitting on the bench in his school blazer on a Sunday, with a white shirt with a collar under it, and his hair combed flat with water, and a bunch of white chrysanthemums from the florist by the station on his knees in their cellophane, and Koromaru lying on his feet." },
+      { ifFlag: 'eqx-bd-ken-shared', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "Koromaru lifted his head off Ken's shoes when he saw her and, without being told, came and sat in front of her and put his nose up to her hand, and Ken said, a little apologetically, that he'd done that to her since the second biscuit in September, and that Koromaru didn't forget who'd held things." }
+      ] },
       { n: "He didn't throw the ball. There wasn't a ball. He looked at Solar coming down the path the way he'd looked at her in April with the index card in his pocket, before he'd decided whether to give it to her." },
       { s: 'ken', f: 'neutral', t: "Solar-san. Thank you for coming on a Sunday. I'd like to go somewhere. It's not far. I'd like to go today, and I'd like you to come, and Koromaru." },
       { s: 'ken', f: 'neutral', t: "Tomorrow's the fourth. Of October. It's three years tomorrow. My mom." },

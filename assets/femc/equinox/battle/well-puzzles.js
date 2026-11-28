@@ -13,6 +13,9 @@
      chalk     THE CHALK RHYME: five doors, a rhyme chalked on the floor (light under a door, what's behind it, a wet or dry
                handle, who it stands beside). Open the one it means. Two wrong doors and they all lock. The generator keeps
                adding true lines until exactly one door fits.
+     shoes     THE SHOE RACK (Nov 28 2026, sweep 2): a rack by a door, every cubby curtained, the shoes mixed up; open two at a time
+               and put the pairs back together before whoever lives here comes home (a memory game: 3 pairs on the first
+               blocks, 4 from the Second Hill, 5 from the Tree; pairs + 2 wrong pairs allowed). Its CSS is injected here.
    Each: gen(seed, bi, names) → { kind, solution, … }, solve(p) (tests), play(c, floor, n, h) → Promise<bool>. Drawn in CSS / text
    only (equinox/battle-ui.css "The Well's puzzles"), keys / pad through battle.js's 'buttons' ctl (←→ / ↑↓ choose, Enter picks,
    Esc gives up; 1-3 knock), touch / click on every piece. Reduced motion: no shudder, no ripple; Reduce flashes (.bt-calm): no
@@ -91,6 +94,32 @@
     },
     solve: p => fits(p, p.clues) };
 
+  /* ── THE SHOE RACK (Nov 28 2026) ── */
+  const SHOES = [['a red school shoe', '#b3122a'], ['a small white sneaker', '#e9e2dc'], ['a black loafer, polished', '#2a2224'], ['a grey rain boot', '#7d7779'],
+    ['a pink house slipper', '#e89aa8'], ['a brown work boot', '#7a4a2a'], ['a cloth baby shoe', '#d9c9a8'], ['a straw sandal', '#c9a85a'], ['a canvas shoe, still wet', '#5a6a72'], ['a dance shoe with a strap', '#8f0b1f']];
+  const shoes = { title: 'THE SHOE RACK', name: 'shoe rack', small: 'Put the pairs back',
+    intro: 'A shoe rack by a door, the kind every house keeps at the step, each cubby with a little curtain over it. Behind the curtains the shoes are all mixed up. Somebody is coming home soon, and they will want them in pairs.',
+    how: 'Open two cubbies at a time. A matching pair stays together; a wrong pair goes back behind its curtains. Get too many wrong and the door opens before you’re done.',
+    gen(seed, bi = 0) {
+      const R = rng(seed), pairs = 3 + Math.min(2, Math.floor(bi / 3)), kinds = shuffle(R, SHOES.map((x, i) => i)).slice(0, pairs);
+      const cells = shuffle(R, kinds.concat(kinds));
+      const solution = []; kinds.forEach(k => { cells.forEach((v, i) => { if (v === k) solution.push(i); }); });
+      return { kind: 'shoes', cells, pairs, solution, tries: pairs + 2 };
+    },
+    solve: p => p.solution.slice() };
+  const SHOE_CSS = `.eqp-rack{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:8px;max-width:640px;margin:0 auto}
+.eqp-cub{position:relative;min-height:74px;padding:8px 6px;overflow:hidden;background:#140406;border:2px solid #4a0a10;color:#f6efe9;font:700 13px/1.2 "Avenir Next Condensed","Arial Narrow",sans-serif;cursor:pointer;text-align:center}
+.eqp-cub .cur{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#3a0a10 0 7px,#26060a 7px 14px);transform-origin:50% 0;transition:transform .28s ease}
+.eqp-cub.open .cur,.eqp-cub.pair .cur{transform:scaleY(.1)}
+.eqp-cub i{position:relative;display:block;width:34px;height:14px;margin:6px auto 6px;border-radius:12px 16px 4px 4px;background:var(--sc,#888);box-shadow:0 2px 0 #000;opacity:0}
+.eqp-cub b{position:relative;display:block;opacity:0}
+.eqp-cub.open i,.eqp-cub.open b,.eqp-cub.pair i,.eqp-cub.pair b{opacity:1}
+.eqp-cub.pair{border-color:#8f0b1f;opacity:.62;cursor:default}
+.eqp-cub.sel{outline:2px solid #ff5a5f;outline-offset:2px}
+.eqp-still .eqp-cub .cur{transition:none}
+@media (max-width:520px){.eqp-cub{min-height:62px;font-size:11px}.eqp-rack{gap:5px}}`;
+  const shoeStyle = () => { if (!document.getElementById('eqp-shoe-css')) { const st = document.createElement('style'); st.id = 'eqp-shoe-css'; st.textContent = SHOE_CSS; document.head.appendChild(st); } };
+
   /* ── One player for all three (tartarus.js's playPuzzle shape: a panel over the room, a budget, a Give up button) ── */
   const RM = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
   function play(c, floor, n, h) {
@@ -102,6 +131,7 @@
       let sel = 0, busy = false, fin = false, mistakes = 0, pos = 0;
       const board = () => {
         if (p.kind === 'knock') return `<div class="eqp-door"><span class="eqp-wood" aria-hidden="true"></span>${SPOTS.map((s, i) => `<button type="button" class="eqp-spot" data-i="${i}" aria-label="Knock ${s} on the door (${i + 1})"><i></i><b>KNOCK</b></button>`).join('')}</div>`;
+        if (p.kind === 'shoes') { shoeStyle(); return `<div class="eqp-rack" style="--cols:${p.pairs}">${p.cells.map((k, i) => `<button type="button" class="eqp-cub" data-i="${i}" aria-label="Cubby ${i + 1}"><span class="cur"></span><i></i><b></b></button>`).join('')}</div>`; }
         if (p.kind === 'rollcall') return `<div class="eqp-reg"><p class="eqp-reg-h">REGISTER · ${esc(h.kick(floor).split(' · ')[0])}</p><p class="eqp-call" aria-live="polite">&nbsp;</p></div>
           <div class="eqp-answers">${names.map((nm, i) => `<button type="button" class="eqp-ans" data-i="${i}"><span>${esc(nm)}</span><small>${i === 0 ? 'Here.' : 'Answer for them'}</small></button>`).join('')}<button type="button" class="eqp-ans quiet" data-i="-1"><span>(Keep quiet)</span><small>A rubbed-out name</small></button></div>`;
         return `<div class="eqp-rhyme">${p.lines.map(l => `<p>${esc(l)}</p>`).join('')}</div><div class="eqp-doors">${p.doors.map((d, i) => `<button type="button" class="eqp-dr${d.light ? ' lit' : ''}${d.handle ? ' wet' : ''} s${d.sound}" data-i="${i}" aria-label="Door ${i + 1}: ${d.light ? 'light under it' : 'dark under it'}, ${SOUND[d.sound]}, ${HANDLE[d.handle]} handle"><i class="knob"></i><em>${d.sound === 1 ? 'knock knock' : d.sound === 2 ? 'hhh… hhh…' : '&nbsp;'}</em><span class="sill"></span></button>`).join('')}</div>`;
@@ -112,14 +142,15 @@
           <p class="tt-pz-status" aria-live="polite"></p>
           <div class="row"><button type="button" class="bt-btn" data-pz="quit"><span>Give up</span></button></div></div>`, `bt-room tt-pz tt-pz-${p.kind}${RM() ? ' eqp-still' : ''}`);
       const status = el.querySelector('.tt-pz-status'), setS = t => { status.textContent = t; };
-      const sel$ = p.kind === 'knock' ? '.eqp-spot' : p.kind === 'rollcall' ? '.eqp-ans' : '.eqp-dr';
+      const sel$ = p.kind === 'knock' ? '.eqp-spot' : p.kind === 'rollcall' ? '.eqp-ans' : p.kind === 'shoes' ? '.eqp-cub' : '.eqp-dr';
+      let first = null, paired = 0;
       const items = () => [...el.querySelectorAll(sel$)];
       const paint = () => items().forEach((b, i) => b.classList.toggle('sel', i === sel));
       const left = () => `Wrong tries left: ${p.tries - mistakes}`;
       const end = ok => {
         if (fin) return; fin = true; state.done = true; state.ok = ok; state.phase = 'done'; c.mark(ok ? 'puzzle-solved' : 'puzzle-failed'); c.sfx(ok ? 'unlock' : 'back');
-        setS(ok ? ({ knock: 'Quiet. Then, very close to the wood, someone laughs, pleased.', rollcall: 'The book shuts. All present.', chalk: 'Behind it, a little light, and a chest nobody locked.' })[p.kind]
-          : ({ knock: 'The knocking stops. Something on the other side leans its weight on the door.', rollcall: 'The book shuts. Somebody else answered for you.', chalk: 'Every door locks at once, from the inside.' })[p.kind]);
+        setS(ok ? ({ knock: 'Quiet. Then, very close to the wood, someone laughs, pleased.', rollcall: 'The book shuts. All present.', chalk: 'Behind it, a little light, and a chest nobody locked.', shoes: 'Every pair back in its cubby, toes to the wall. The door stays shut. Behind the rack, something has been left out for whoever tidied up.' })[p.kind]
+          : ({ knock: 'The knocking stops. Something on the other side leans its weight on the door.', rollcall: 'The book shuts. Somebody else answered for you.', chalk: 'Every door locks at once, from the inside.', shoes: 'The door opens. Nobody comes in. When you look down, every shoe is out on the step in a row, facing in.' })[p.kind]);
         c.setCtl(null); setTimeout(() => resolve(ok), Math.round(1100 / Math.max(1, c.speed())));
       };
       const watch = on => { busy = on; el.classList.toggle('watch', on); state.phase = on ? 'watch' : 'input'; if (!on) { pos = 0; c.mark('puzzle-ready'); } };
@@ -162,6 +193,22 @@
           }
           return miss(i < 0 ? 'Nobody answers. It reads the name again, and waits, and starts over.' : want < 0 ? 'Somebody at the back of the room answers with you, in nearly your voice.' : 'That isn’t who it called. It starts over.');
         }
+        if (p.kind === 'shoes') {
+          const b = el.querySelector(`.eqp-cub[data-i="${i}"]`);
+          if (!b || b.classList.contains('open') || b.classList.contains('pair')) return null;
+          const [nm, col] = SHOES[p.cells[i]];
+          b.style.setProperty('--sc', col); b.querySelector('b').textContent = nm; b.classList.add('open'); b.setAttribute('aria-label', `Cubby ${i + 1}: ${nm}`); c.sfx('move');
+          if (first === null) { first = i; setS(`${nm[0].toUpperCase()}${nm.slice(1)}. Now its other half. ${left()}`); return null; }
+          const a = el.querySelector(`.eqp-cub[data-i="${first}"]`), j = first; first = null;
+          if (p.cells[j] === p.cells[i]) {
+            a.classList.replace('open', 'pair'); b.classList.replace('open', 'pair'); paired++; state.pos = paired; c.sfx('ok');
+            if (paired >= p.pairs) return end(true);
+            setS(`A pair, back together. ${paired} of ${p.pairs}. ${left()}`); return null;
+          }
+          busy = true; setS('Not a pair.');
+          setTimeout(() => { if (fin) return; a.classList.remove('open'); b.classList.remove('open'); busy = false; miss('Not a pair. Behind the door, someone wipes their feet on the mat.'); }, Math.round(900 / Math.max(1, c.speed())));
+          return null;
+        }
         if (p.kind === 'chalk') {
           const b = el.querySelector(`.eqp-dr[data-i="${i}"]`);
           if (b.classList.contains('x')) return null;
@@ -173,8 +220,8 @@
       }
       items().forEach((b, k) => b.addEventListener('click', () => { sel = k; paint(); press(+b.dataset.i); }));
       el.querySelector('[data-pz=quit]').addEventListener('click', () => { c.mark('puzzle-quit'); end(false); });
-      c.setCtl({ kind: 'buttons', puzzle: p.kind,
-        move(d) { const n2 = items().length; sel = (sel + (d > 0 ? 1 : -1) + n2) % n2; c.sfx('move'); paint(); },
+      c.setCtl({ kind: 'buttons', puzzle: p.kind, grid: p.kind === 'shoes' ? p.pairs : 1,
+        move(d) { const n2 = items().length, k = p.kind === 'shoes' ? d : (d > 0 ? 1 : -1); sel = ((sel + k) % n2 + n2) % n2; c.sfx('move'); paint(); },
         pick() { const b = items()[sel]; if (b) press(+b.dataset.i); },
         back() { c.mark('puzzle-quit'); end(false); },
         key(e) { if (p.kind !== 'knock' || !['1', '2', '3'].includes(e.key)) return false; sel = +e.key - 1; paint(); press(sel); return true; } });
@@ -183,7 +230,7 @@
       if (p.kind === 'knock') knocks(); else if (p.kind === 'rollcall') reads(); else { watch(false); setS(left()); }
     });
   }
-  const PUZ = { knock, rollcall, chalk };
+  const PUZ = { knock, rollcall, chalk, shoes };
   Object.keys(PUZ).forEach(k => { PUZ[k].play = play; });
   D.dungeon.puzzles = PUZ;
 })();

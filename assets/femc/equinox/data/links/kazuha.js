@@ -309,6 +309,9 @@
       { bg: 'naganaki-shrine-autumn' },
       { n: "The heat broke in the second week of September the way a fever breaks, all at once, in the night, so that you woke up cold under a sheet you'd kicked off and lay there not understanding what had changed. By the next afternoon the light at Naganaki had gone thin and gold and sideways, and the cicadas were down to a few stubborn ones going on alone in the high branches like men who hadn't heard the party was over, and the camphor leaves had started, here and there, to come down onto the stones." },
       { n: "Kazuha was at the far end of the row, past the lantern, where the shrine ground ran out into a slope of long grass and an old bamboo fence nobody had mended since before any of them were born. She had a pair of kitchen scissors and an armful of pampas grass, the tall silver plumes leaning over her shoulder like something she'd caught, and she was cutting more, one stalk at a time, choosing, the way you'd choose flowers for someone who'd notice." },
+      { ifFlag: 'eqx-bd-kazuha-barre', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "Her shoes were off. They always were, here, since August, set side by side on the flat stone by the lantern with the toes pointing at the water, and whenever Solar came Kazuha's eyes went to her feet first, as if checking she remembered where they went. She did. First position. Kazuha had made her promise." }
+      ] },
       { s: 'kazuha', f: 'happy', t: "Solar-senpai. Good. Hold these. Don't squash them. They're very proud." },
       { n: "She loaded the plumes into Solar's arms. They were lighter than they looked and softer, and they shed a fine silver fluff onto her sleeves that stuck there and wouldn't brush off." },
       { ifEvent: 'eqx-equinox', then: [

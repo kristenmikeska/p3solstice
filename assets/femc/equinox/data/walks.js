@@ -147,7 +147,7 @@
     { s: 'yunjin', f: 'serious', t: "...Don't walk the river alone. Okay? Promise me. Not this year." },
     { choose: [
       { t: "I promise. Walk me every time.", then: [
-        { s: 'yunjin', f: 'happy', t: "Every time. I'll bring a coat for you. You never bring a coat." },
+        { s: 'yunjin', f: 'happy', t: "Every time. I'll bring a jacket for you. You never bring a jacket." },
         { bond: { yunjin: 1 } }
       ] },
       { t: "(Sing the line she taught you, so the far bank can hear it.)", then: [
@@ -225,7 +225,7 @@
   ] });
 
   walk('eqx-walk-mark', 'mark', { slot: 'late', time: 'Night', place: 'Port Island Station', bg: 'portisland-station-night', noFlags: ['dead.mark'], scene: [
-    { n: "Mark walked her from the concourse to the monorail and then, when she said she'd be fine from there, got on the monorail anyway and rode it to her stop and walked her up the hill, with his hands in his coat pockets, saying it was on his way. It wasn't on his way. Nothing was on his way. The guesthouse was the other direction." },
+    { n: "Mark walked her from the concourse to the monorail and then, when she said she'd be fine from there, got on the monorail anyway and rode it to her stop and walked her up the hill, with his hands in his pockets, saying it was on his way. It wasn't on his way. Nothing was on his way. The guesthouse was the other direction." },
     { s: 'mark', f: 'neutral', t: "I just like to know people got in. It's a thing. I'm a get-in guy." },
     { n: "He carried a folding umbrella everywhere, even on clear nights, and at the corner where the street turned dark he opened it, though it wasn't raining, and held it over both of them for half a block, and then folded it away again, as if something had passed overhead." },
     { s: 'mark', f: 'serious', t: "...Don't ask. I don't know. I just felt like it should be up." },

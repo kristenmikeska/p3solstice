@@ -368,6 +368,12 @@
       { n: "The piano lid was down." },
       { n: "Solar saw it from the far end of the concourse and stopped walking, and somebody behind her with a suitcase said *sumimasen* and went round her, and she stood where she'd stopped with the commuters parting either side of her like water round a post and looked at it: the chipped upright with the fat painted gulls, at the far end of the hall in the last thin light of a September evening, with its lid shut over the keys and nobody on the bench." },
       { n: "It was Wednesday. He'd never once not been there on a Wednesday." },
+      { ifFlag: 'eqx-bd-mark-fifth', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "She thought of the fifth note. Her finger on it, in August, and the sound of it going out over the concourse into the trains, and his face after. He'd played the four every Wednesday since and stopped where he always stopped and looked at her, and left the fifth for her, and she'd pressed it every time." }
+      ] },
+      { ifFlag: 'eqx-bd-mark-unheard', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "She thought of the thing with no tune, the one he'd played on his birthday for a woman with shopping bags and nobody else, and how he'd said it wasn't done. She'd asked on three Wednesdays since whether it was done yet. *Getting there*, he'd said, every time, and played something else." }
+      ] },
       { n: "The light was different now. Autumn had come in the week since the bridge without anyone letting it, the way it does in port towns, all at once, on a wind. The sun went down earlier and came in lower and colder through the big windows, the bars of it lying long and pale across the tiles, and people walked through them in jackets. Nobody was too hot any more. Nobody in the whole station was wearing anything that looked strange." },
       { n: "On the piano's music stand, folded in half and propped there, somebody had left a paper napkin from the bakery stand. On it, in blue biro, in handwriting she knew from a hundred notes passed under a hundred tables in another life:" },
       { n: "*guesthouse. lobby. it's in tune there. sorry. — M*" },

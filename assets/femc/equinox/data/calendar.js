@@ -53,7 +53,12 @@ window.FEMC_GAME_CALENDAR = {
     // The old customs (data/customs.js, side life Nov 22): folk rites on the phone's calendar. A day that's already a holiday or
     // has a label above keeps it (12/31 New Year's Eve).
     '5/10': 'Kōshin Night', '6/16': 'Dano', '6/30': 'Nagoshi no Harae', '8/13': 'Obon · Welcome Fire', '9/9': 'Chrysanthemum Day',
-    '10/20': 'The Thirteenth Night', '11/9': 'Boar Day', '1/7': 'Nanakusa', '2/8': 'First Horse Day', '2/17': 'Daeboreum'
+    '10/20': 'The Thirteenth Night', '11/9': 'Boar Day', '1/7': 'Nanakusa', '2/8': 'First Horse Day', '2/17': 'Daeboreum',
+    // Sweep 2 (Nov 28, life sim): the school's uniform changes (summer 6/1-9/30, as core.js SEASON_FACES), and the days the
+    // story and the side life already keep (Tanabata 7/7, the shrine festival 8/14, Chuseok 9/22, Hinamatsuri 3/3, the
+    // national entrance tests 1/15 that school-days.js eqx-sd-cram names). Display only (ui.js reads only 'Culture Festival').
+    '6/1': 'Uniform Change', '10/1': 'Uniform Change', '7/7': 'Tanabata', '8/14': 'Summer Festival', '9/22': 'Chuseok',
+    '1/15': 'Entrance Tests', '3/3': 'Hinamatsuri'
   },
   trips: [],
   // Mon-Thu of the same term weeks as Solstice's (one day earlier in 2010); results the following Monday or Saturday.
@@ -105,6 +110,9 @@ window.FEMC_GAME_CALENDAR = {
     '11/6': 'clear', '11/22': 'clear', '11/23': 'clear', '12/4': 'cloudy', '12/9': 'clear', '12/18': 'cloudy', '12/19': 'snow', '12/21': 'clear',
     // Act V (story-act5.js).
     '12/22': 'cloudy', '12/23': 'cloudy', '12/24': 'snow', '1/1': 'clear', '1/20': 'clear', '1/21': 'cloudy', '2/3': 'cloudy', '12/7': 'clear', '12/8': 'clear', '12/11': 'cloudy', '12/30': 'clear', '1/3': 'cloudy', '1/24': 'clear', '1/30': 'clear', '2/20': 'snow', /* continuity read */ '8/20': 'clear', '9/13': 'clear', '9/15': 'clear', '9/19': 'clear', '10/12': 'clear', '10/14': 'clear', '10/16': 'clear', '11/17': 'clear', '11/21': 'clear', /* Aug-Nov (continuity read) */ '12/16': 'clear', '12/28': 'clear', /* story-between-6.js: a clear finals afternoon; the coats beaten in the sun */ '2/10': 'snow', '2/11': 'clear', /* story-between-3.js: snow overnight, the snowman the morning after */ '2/14': 'clear',
+    /* sweep 2 (Nov 28): days the scenes describe (eqx-rm-wraps 6/25 still raining; eqx-bt3-third 1/8 wet umbrellas; 1/11 the
+       first heavy snow, texts.js eqa-dorm-winter and eq-0111-home-h; eqx-hs-rehearsal 2/9 clear and bitter) */
+    '6/25': 'rain', '1/8': 'rain', '1/11': 'snow', '2/9': 'clear',
     '2/18': 'clear', '3/1': 'cloudy', '3/3': 'clear', '3/4': 'clear', '3/5': 'clear', '3/6': 'clear' },
   weatherLevels: {},
   // Chance of each weather by month (the rest is clear), as Solstice's.

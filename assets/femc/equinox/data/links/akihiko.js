@@ -912,6 +912,9 @@
     { after: '10/28', title: '7: seconds out', place: 'Port Island · Pier', time: 'After School', music: 'tender', scene: [
       { bg: 'port-island-pier' },
       { n: "The wind had turned at the end of October. It came off the bay out of the north now, with nothing in it but cold and salt, and it ran along the pier ahead of her flattening the water between the pilings into small hard ridges, and the gulls had come back to the rail, all of them facing the same way, into it, like a row of old men at a bus stop who'd agreed not to talk to each other." },
+      { ifFlag: 'eqx-bd-aki-lap', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "The last bollard was where it always was. She looked at it anyway, the way she'd looked at it every afternoon since his birthday, the one she'd got to first on the second lap, the one he still swore he hadn't let her have." }
+      ] },
       { ifFlag: 'dead.shinjiro', then: [
         { n: "He wasn't running. She'd known he wouldn't be, the way you know a room is empty before you open the door. He was sitting on the iron bollard by the gate, the one she'd sat on in April, in a black training jacket zipped to the throat, with the yellow stopwatch in his lap and both hands lying open on his knees, palms up, the way he'd held them all through the sutra on Tuesday." },
         { n: "There was no tape on the right one. She'd never seen it bare this year. The skin across the palm had gone pale and soft, and there were three faint white creases round it where the tape had been, like the mark a watch leaves when you finally take it off." },

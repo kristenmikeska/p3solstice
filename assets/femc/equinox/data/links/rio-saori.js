@@ -391,6 +391,9 @@
       { bg: 'gekkoukan-tennis-courts' },
       { n: "The courts were dry for the first time in a month. The rainy season was going out the way it had come in, all at once, and the afternoon was white and close and smelled of hot asphalt and cut grass, and the cicadas had started in the trees behind the gym, one and then all of them, a sound like a pan of oil coming up to heat. Rio was on court one, alone, serving out of the cart into the empty box, toward the gym end. Not the back fence end. She hadn't served to the back fence end since April." },
       { n: "Saori was on the bench in the shade with a stack of exam notes on her knees, not reading them. The gray notebook was on top of the stack, shut, with her hand flat on it." },
+      { ifFlag: 'eqx-bd-rio-serve', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "On the far court Rio was serving into nobody, ball after ball, the real ones, the kind that came off the strings with a slap, and after every third one she looked over at the bench to make sure Solar had seen. Since May she'd told the whole club, and two of the cafeteria ladies, that Solar was the only person at Gekkoukan who'd ever got a racket on one. She told it like it was her own record. In a way it was." }
+      ] },
       { s: 'rio', f: 'neutral', t: "Senpai." },
       { s: 'saori', f: 'happy', t: "Thirty-one. Since the sixth. She's gone backward. I think it's the exams." },
       { s: 'rio', f: 'flustered', t: "It's not the exams. It's the heat. My brain's a fried egg. I can't be held responsible for a fried egg." },
@@ -1077,6 +1080,12 @@
         { s: 'rio', f: 'happy', t: "Senpai! Hi! It's dry! Look at it! It's a real court! I've been waiting since November for a real court!" }
       ] },
       { n: "Saori was on the bench with a camera in her lap. Not a phone. An old film camera with a leather case and a silver dial on the top, the kind with a little lever on the front you could set to take the picture by itself." },
+      { ifFlag: 'eqx-bd-saori-read', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "The cloth-bound book was on the bench under the camera's case, still out in Saori's name, renewed at the desk by Rio in her terrible handwriting. Saori had read it to the end on her own. She'd said, a week ago, not looking at either of them, that she still heard the first page in a whisper, because of the librarian, and that she didn't mind." }
+      ] },
+      { ifFlag: 'eqx-bd-saori-three', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "The cloth-bound book was on the bench under the camera's case, and Solar didn't need to open the back to know what the card said: one line in pencil, *Rio, Saori, Solar*, no gaps, gone over twice in Saori's careful hand so it would last longer than pencil was supposed to." }
+      ] },
       { s: 'saori', f: 'neutral', t: "It's my grandfather's. He took the 1958 survey. Not the whole survey, sorry. Some of the streets. This camera. I asked if I could borrow it and he cried a bit. He's very old. He cries at most things now. He says it saves time." },
       { s: 'saori', f: 'neutral', t: "*Graduation photo by the gate.* It's the last line. Except the one under it." },
       { s: 'saori', f: 'serious', t: "I'd like to take it today. Not on the fourth. A week early. I'm sorry. I know it's meant to be on the day." },

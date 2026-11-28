@@ -610,6 +610,9 @@
       ] },
       { place: 'Paulownia Mall · Fountain', time: 'Evening', bg: 'paulownia-mall-night', music: 'tender' },
       { n: "Paulownia Mall had done Halloween the way this town did every foreign holiday, wholeheartedly and a little wrong. Orange paper bats strung between the lamps. A cardboard witch on a broom over the escalators, tilting in the draft from the doors. Pumpkins in every shop window that were really kabocha, squat and green, painted orange on the side that faced the glass. And a stamp rally for the children, so that the concourse at six was full of small witches and small ghosts and one very serious small Pikachu, going from counter to counter with a card to be stamped and a paper bag held open in both hands." },
+      { ifFlag: 'eqx-bd-jaesang-key', then: [ // Nov 28 2026 (sweep 2): remembered
+        { n: "Her father was on the rim of the fountain where he'd sat on his birthday, the notebook on his knee, and when she sat down beside him he hummed two notes of it at her, the birthday song, in the wrong key, very badly, on purpose, the way her mother did it at breakfast in another life. Then he stopped, and looked at the water, as if he hadn't." }
+      ] },
       { ifEvent: 'eqx-1122', then: [
         { ifBefore: '12/1', then: [
           { n: "Her mother was back. In the Kirijo ward in Tatsumi, on her front, in a row of three beds, with the seams down her back that the doctors said would ache in the cold. She didn't remember October. Nobody had told her it had been Halloween, and nobody was going to." }
