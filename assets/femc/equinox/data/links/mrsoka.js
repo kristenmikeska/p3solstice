@@ -93,7 +93,7 @@
           { n: "She said it fondly, pulling a long pale root out of the soft earth and shaking it off, and laid the root in her basket as carefully as if it were something she meant to cook." }
         ] },
         { t: "(Put a hand on the cap.)", notes: 1, then: [
-          { n: "She put her palm flat on the stone, on the part with moss on it, because she wanted to know. It was cold. Not the cool of stone in shade. Cold all the way through, the cold of a cellar step, and it was the only cold thing in a garden that had been in the sun all afternoon. She took her hand back and put it in her blazer pocket and kept it there." },
+          { n: "She put her palm flat on the stone, on the part with moss on it, because she wanted to know. It was cold. Not the cool of stone in shade. Cold all the way through, the cold of a cellar step, and it was the only cold thing in a garden that had been in the sun all afternoon. She took her hand back and put it in her pocket and kept it there." },
           { s: 'mrsoka', f: 'neutral', t: "Mind your fingers on that. It's very heavy. It took four men to set it, and they all complained." }
         ] },
         { t: "(Help her with the weeds instead.)", notes: 3, then: [
@@ -133,9 +133,9 @@
         ] }
       ] },
       { n: "They sat at the end of the counter on two high stools, with the garden in the window and the steam going up off the cups, and Mrs. Oka asked about school and really listened, with her chin on her gloved hand, the way nobody over twenty in Iwatodai had listened to Solar in a year. She asked the second question, the one people forget to ask." },
-      { n: "Then she reached across and took hold of Solar's lapel, and Solar went very still." },
+      { n: "Then she reached across and took hold of Solar's collar, and Solar went very still." },
       { s: 'mrsoka', f: 'neutral', t: "Look at that. Hanging by a thread. You'll lose that by Thursday, and then where will you be? Hold still. No, keep it on, it's quicker. I've got a needle in my apron. I've always got a needle in my apron." },
-      // CG: eqx-oka-button — a middle-aged woman in an apron and thin white cotton gloves sewing a loose button back onto the blazer of a girl in a school uniform, close, the girl sitting very still on a kitchen stool, a window full of persimmon leaves behind them.
+      // CG: eqx-oka-button — a middle-aged woman in an apron and thin white cotton gloves sewing a loose button back onto the school uniform of a girl, close, the girl sitting very still on a kitchen stool, a window full of persimmon leaves behind them.
       { cg: 'eqx-oka-button' },
       { n: "She stood close to sew it. Close enough that Solar could smell her: sugar, and steamed rice, and under that something older and drier, like the inside of a coat that's been in a cupboard all winter. She worked quickly and well. She held the cloth with two fingers of her left hand and the needle with her right, and the thread went in and out, in and out, and her gloved knuckles brushed Solar's collarbone through the shirt every time the needle came up." },
       { n: "The fingertips of the gloves had been darned. All of them. Over and over, in white thread on white cotton, small careful patches on patches, as if she wore through them every week." },
@@ -157,7 +157,7 @@
           { n: "She said it lightly, threading the needle through one last time, and Solar didn't know what to say to it, so she didn't say anything, and Mrs. Oka didn't seem to need her to." }
         ] }
       ] },
-      { n: "She knotted the thread and bent her head and bit it off. Clean, with one snap, close to the cloth. Then she smoothed the lapel flat with the side of her hand, twice, and stepped back, and looked at the button with real satisfaction, and then at Solar, the same way." },
+      { n: "She knotted the thread and bent her head and bit it off. Clean, with one snap, close to the cloth. Then she smoothed the cloth flat with the side of her hand, twice, and stepped back, and looked at the button with real satisfaction, and then at Solar, the same way." },
       { s: 'mrsoka', f: 'neutral', t: "There. Now you look looked after." },
       { s: 'mrsoka', f: 'neutral', t: "And your mother, child? Does she know where you are?" },
       { n: "It came so easily after the button that it went in under everything before Solar could put anything in its way. Her mother. Which one. All three of them were somewhere very far from a kitchen in Iwatodai, and none of them knew where she was, and she'd known that every morning since she woke up and had not, once, let herself say it in a sentence." },
@@ -316,7 +316,7 @@
         { choose: [
           { t: "I don't know if anyone did.", notes: 2, then: [
             { s: 'mrsoka', f: 'neutral', t: "No. Well. It's the thought, they say." },
-            { n: "She smoothed the glove flat on her knee, twice, with the side of her hand, the way she'd smoothed the lapel." }
+            { n: "She smoothed the glove flat on her knee, twice, with the side of her hand, the way she'd smoothed the collar." }
           ] },
           { t: "You knew him?", notes: 2, then: [
             { s: 'mrsoka', f: 'neutral', t: "I know everybody on this side of the river, child. Everybody comes past my gate, sooner or later. He had his ring on the wrong hand. His wife's, he said. I always notice hands." }
@@ -350,7 +350,7 @@
         ] },
         { t: "I couldn't. It's yours.", notes: 1, then: [
           { s: 'mrsoka', f: 'neutral', t: "Everything in this house is mine. I can give away what I like. That's the one good thing about having nobody." },
-          { n: "She put it in Solar's blazer pocket herself, the way you'd put a sweet in a child's pocket at a door, and patted the pocket flat, twice." }
+          { n: "She put it in Solar's pocket herself, the way you'd put a sweet in a child's pocket at a door, and patted the pocket flat, twice." }
         ] }
       ] },
 
@@ -374,8 +374,8 @@
         ] }
       ] },
       { n: "The river came back two steps outside the gate, all at once, the hush and the cold and a dog barking somewhere upstream, frantic, on and on, as if it had been barking for an hour and nobody had listened." },
-      { n: "It was dark. Her phone said half past seven. She'd gone in at four. She stood on the river road and put her hand in her blazer pocket, round the smooth wooden egg, and held it, and it was warm, warmer than her hand, as if it had been held a long time by someone else, and she walked back to the dorm the long way, the bright way, past the shops, and didn't look at the river." },
-      { n: "On the dorm's front step, Koromaru was waiting for her. Not lying across the mat. Standing, in the middle of the step, legs set, his eyes on her blazer pocket. He didn't growl. He just stood there, and didn't let her past, until she took the darning egg out and put it down on the wall by the gate, and stepped away from it, and then he came and pushed his whole head into her stomach, hard, and stayed there." }
+      { n: "It was dark. Her phone said half past seven. She'd gone in at four. She stood on the river road and put her hand in her pocket, round the smooth wooden egg, and held it, and it was warm, warmer than her hand, as if it had been held a long time by someone else, and she walked back to the dorm the long way, the bright way, past the shops, and didn't look at the river." },
+      { n: "On the dorm's front step, Koromaru was waiting for her. Not lying across the mat. Standing, in the middle of the step, legs set, his eyes on her pocket. He didn't growl. He just stood there, and didn't let her past, until she took the darning egg out and put it down on the wall by the gate, and stepped away from it, and then he came and pushed his whole head into her stomach, hard, and stayed there." }
     ] },
     { after: '6/1', title: '3: let it rest', place: 'Iwatodai · The Oka Boarding House', time: 'After School', music: 'tender', scene: [
       { bg: 'eqx-oka-garden-rain' },
@@ -464,7 +464,7 @@
         ] },
         { t: "Can I take it home? For later.", notes: 2, then: [
           { s: 'mrsoka', f: 'neutral', t: "Of course you can. Things are better the second day, some things. Here." },
-          { n: "She wrapped it in a square of white paper and twisted the ends, like a sweet, and put it in Solar's blazer pocket herself, and patted the pocket flat, twice." }
+          { n: "She wrapped it in a square of white paper and twisted the ends, like a sweet, and put it in Solar's pocket herself, and patted the pocket flat, twice." }
         ] },
         { t: "You have it. You've been on your feet all afternoon.", notes: 2, then: [
           { s: 'mrsoka', f: 'neutral', t: "Me? Oh, I never eat my own. Never have. You lose the taste for it, making it. I just like to see it go." },
@@ -520,7 +520,7 @@
           { n: "Mrs. Oka went still. The way she'd gone still at the gate in April, at the end of the table, like a cat at a window when something moves outside it, perfectly still and perfectly attentive, and for one second Solar couldn't hear the rain at all." },
           { s: 'mrsoka', f: 'neutral', t: "Yours to decide." },
           { s: 'mrsoka', f: 'happy', t: "Well. Then you'll decide. And the room will be here, whenever you do. Rooms are patient. They're the most patient things in a house." },
-          { n: "She went down the stairs ahead of Solar, humming, and at the bottom she handed Solar her bag, and her blazer, and didn't offer an umbrella, and Solar walked home in the rain with her hair plastered to her face and was glad of it, of the cold, of every drop. At the corner she looked back. There was a light on upstairs in the boarding house. The end room. She hadn't seen anybody go up." }
+          { n: "She went down the stairs ahead of Solar, humming, and at the bottom she handed Solar her bag, and didn't offer an umbrella, and Solar walked home in the rain with her hair plastered to her face and was glad of it, of the cold, of every drop. At the corner she looked back. There was a light on upstairs in the boarding house. The end room. She hadn't seen anybody go up." }
         ] }
       ] },
       { ifCount: { of: ['eqx-oka-night-stayed'], max: 0 }, then: [

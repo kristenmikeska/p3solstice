@@ -311,8 +311,8 @@
         { t: "(Sit down quietly. Let her sleep.)", notes: 3, flag: 'eqx-hanni-slept', then: [
           { n: "She sat down without pulling the chair, lifting it instead, and put her bag on the floor, and didn't touch the coffee, and let her sleep. The rain ran down the window beside them. The baseball went on in silence. Hanni breathed slow and deep with her mouth a little open, the way she used to sleep on the couch at home with one leg hanging off the cushions and the television still talking to her, the last way Solar could remember her sleeping like she meant it." }
         ] },
-        { t: "(Take off your blazer. Put it round her shoulders.)", notes: 3, flag: 'eqx-hanni-slept', then: [
-          { n: "She took off her blazer and put it round Hanni's shoulders, carefully, the way you'd put a coat on a sleeping child on a train. Hanni didn't wake. She made a small sound and pulled the blazer closer with the hand that wasn't on the cup, and turned her face further into her own arm, and went on sleeping." }
+        { t: "(Take off your cardigan. Put it round her shoulders.)", notes: 3, flag: 'eqx-hanni-slept', then: [
+          { n: "She took off her cardigan and put it round Hanni's shoulders, carefully, the way you'd put a coat on a sleeping child on a train. Hanni didn't wake. She made a small sound and pulled the cardigan closer with the hand that wasn't on the cup, and turned her face further into her own arm, and went on sleeping." }
         ] },
         { t: "(Touch her shoulder.)", notes: 1, then: [
           { n: "She touched her shoulder, lightly. Hanni came up out of it all at once, the way she came up every time now, eyes open before she was awake, already half out of the chair, her hand going to the place on her wrist where the bruise had been, saying *what, what is it, is it Hyein*, and then seeing where she was, and the café, and Solar, and sitting back down very slowly with her hand on her chest." },

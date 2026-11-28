@@ -299,7 +299,7 @@
 
       { place: 'Tatsumi Memorial Hospital · Roof', time: 'After School', bg: 'hospital-rooftop', soft: true },
       { n: "He took her up to the roof after. He wasn't supposed to. He walked the corridor to the fire stairs with his good hand on the rail and his bad one in his pocket, slow, not leaning on her, and she didn't offer, and he was glad she didn't, she could tell. The door at the top had a padlock on it and a sign about authorized personnel. The padlock was open. He said it had been open since the sixth. He said nobody had noticed. He said he'd been up here every afternoon since he could do the stairs." },
-      { n: "It was windy on the roof. The bay laid out below them, gray-blue and wrinkled, and the monorail going over it, and far off, on its island, the school. The wind got into her blazer and his hospital shirt and flattened his hair back off his face, which he hated; she watched him push it out of his eyes with the bad hand and not quite manage." },
+      { n: "It was windy on the roof. The bay laid out below them, gray-blue and wrinkled, and the monorail going over it, and far off, on its island, the school. The wind got into her uniform and his hospital shirt and flattened his hair back off his face, which he hated; she watched him push it out of his eyes with the bad hand and not quite manage." },
       { s: 'shinjiro', f: 'neutral', t: "Woke up there. Over by the vents. Six floors. Didn't climb. Didn't walk. Just there, on my back, in the red, with my hand shut, and it was hot, like a stove. Like I'd been holding something that burned." },
       { s: 'shinjiro', f: 'neutral', t: "Told her I'd come get her. That's the last thing I said, before. At home. In the other place." },
       { s: 'shinjiro', f: 'sad', t: "...And then you came up out of a hole on the other side of the bay and two other guys had you by the wrists. I was up here. Couldn't even get down the stairs." },
@@ -395,7 +395,7 @@
           { n: "He said it before he could stop himself, and heard it, and looked at the rain with the expression of a man who'd just let something out of a box he'd sat on for two months." }
         ] },
         { t: "(Walk a little closer on his right side.)", notes: 3, then: [
-          { n: "She walked a little closer. Their shoulders stayed touching now, all the way down, through his coat and her blazer, and he didn't say anything about it, and at the bottom of the hill, at the crossing, when the light was red, he leaned on her, just slightly, just for the length of the light, and then stood up straight again as it went green, as if it hadn't happened." }
+          { n: "She walked a little closer. Their shoulders stayed touching now, all the way down, through his coat and her sleeve, and he didn't say anything about it, and at the bottom of the hill, at the crossing, when the light was red, he leaned on her, just slightly, just for the length of the light, and then stood up straight again as it went green, as if it hadn't happened." }
         ] }
       ] },
       { ifFlag: 'eqx-shinji-egg', then: [
@@ -634,7 +634,7 @@
       ] },
       { choose: [
         { t: "(Kiss him. Properly this time.)", notes: 3, flag: 'eqx-shinji-awning-kiss', then: [
-          { n: "She went up on her toes and kissed him, and it wasn't the corner of his mouth this time, and it wasn't quick. He went absolutely still. Then the rice sack slid off his shoulder and landed on the bags with a thump that must have flattened the bread, and he didn't look down at it, and his left hand came up and held the back of her head, carefully, the way he'd hold an egg, and his right came up too, slower, and found her waist through her wet blazer, and held on there with all four fingers and the thumb, and didn't shake." },
+          { n: "She went up on her toes and kissed him, and it wasn't the corner of his mouth this time, and it wasn't quick. He went absolutely still. Then the rice sack slid off his shoulder and landed on the bags with a thump that must have flattened the bread, and he didn't look down at it, and his left hand came up and held the back of her head, carefully, the way he'd hold an egg, and his right came up too, slower, and found her waist through her wet uniform, and held on there with all four fingers and the thumb, and didn't shake." },
           { n: "It went on for a while. The rain didn't care. When he pulled back his forehead stayed against hers, and he breathed out, long, as if he'd been underwater, and his hair was dripping onto her face." },
           { s: 'shinjiro', f: 'flustered', t: "...Flattened the bread." },
           { s: 'solar', f: 'happy', t: "I'll buy more bread." },

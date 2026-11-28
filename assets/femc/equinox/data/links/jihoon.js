@@ -502,7 +502,7 @@
           { s: 'jihoon', f: 'neutral', t: "...Yeah. This is good too. This is maybe better. Don't tell anyone I said that, I have a reputation." }
         ] }
       ] },
-      { n: "He walked her to the monorail. At the gates he took the yellow tin out of the paper bag and put it in her blazer pocket, the whole thing, and kept only the bag, folded small, and put that in his inside pocket, behind the half of the photo strip and the rice ball, where he kept the things he couldn't throw away." },
+      { n: "He walked her to the monorail. At the gates he took the yellow tin out of the paper bag and put it in her pocket, the whole thing, and kept only the bag, folded small, and put that in his inside pocket, behind the half of the photo strip and the rice ball, where he kept the things he couldn't throw away." },
       { s: 'jihoon', f: 'neutral', t: "For your throat. It's the damp. Everybody's getting it." },
       { n: "At the corner he looked back, the way he always did, every time, in every world, to check she was still where he'd left her. She was. She stayed till he'd gone, and then a while after, with a tin of cough drops in her pocket like a thing she'd won." }
     ] },

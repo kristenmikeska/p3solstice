@@ -296,16 +296,16 @@
       { s: 'jungwon', f: 'flustered', t: "It's a council room." },
       { s: 'solar', f: 'happy', t: "It's not your council. You said so yourself." },
       { choose: [
-        { t: "(Sit him down at the table. Put your blazer under his head.)", notes: 3, then: [
-          { n: "She took him by the sleeve back to the table and sat him down in front of the closed diary and folded her blazer into a square and put it on the wood, and after one long look at her he put his head down on it, his cheek on her blazer and his face toward her, and his hand found hers on the table by itself, palm to palm, and held on." },
+        { t: "(Sit him down at the table. Put your cardigan under his head.)", notes: 3, then: [
+          { n: "She took him by the sleeve back to the table and sat him down in front of the closed diary and folded her cardigan into a square and put it on the wood, and after one long look at her he put his head down on it, his cheek on her cardigan and his face toward her, and his hand found hers on the table by itself, palm to palm, and held on." },
           { n: "He was asleep in four minutes. She knew because his hand stopped holding on and just lay in hers, warm and heavy, the fingers loose. She didn't move. She sat in somebody else's council room with the light going long across the table and watched him sleep with his mouth a little open and the gray under his eyes, and didn't think about a lobby, or a chair facing a window, or what it was to sit very upright at a little table and not be there." }
         ] },
         { t: "(Kiss him first. Then make him put his head down.)", notes: 3, flag: 'eqx-jw-council-kiss', then: [
           { n: "She took his face in her hands and kissed him, in the middle of somebody else's council room, slowly, the way you'd tell someone *I'm here* in a language that didn't need a grammar for it. He made a sound in his throat, and kissed her back the way he did, careful first and then not careful at all, his hand coming up to her wrist and closing, as if to make sure she was the one he remembered, and she was." },
-          { n: "When it was over he stood with his forehead against hers and his eyes shut. She felt him sway. She steered him down into the chair by the shoulders and put her blazer under his head, and he went down onto it like someone stepping off a ledge they'd been standing on for two days, and was asleep before she'd sat down beside him, her hand still in his." }
+          { n: "When it was over he stood with his forehead against hers and his eyes shut. She felt him sway. She steered him down into the chair by the shoulders and put her cardigan under his head, and he went down onto it like someone stepping off a ledge they'd been standing on for two days, and was asleep before she'd sat down beside him, her hand still in his." }
         ] }
       ] },
-      { n: "The chime woke him at five, the long soft four-note chime that told the last club to go home. He sat up all at once with the print of her blazer's buttonhole on his cheek, and looked at her, and at their hands, and at the window, and said, in Korean, the old careful form, the one he used with her in the other house when somebody else might be listening, that he was sorry to have troubled her." },
+      { n: "The chime woke him at five, the long soft four-note chime that told the last club to go home. He sat up all at once with the print of her cardigan's buttonhole on his cheek, and looked at her, and at their hands, and at the window, and said, in Korean, the old careful form, the one he used with her in the other house when somebody else might be listening, that he was sorry to have troubled her." },
       { n: "Then, in Japanese, with his ears red," },
       { s: 'jungwon', f: 'flustered', t: "...That was forty minutes. I'll put it in the minutes." },
       { s: 'solar', f: 'happy', t: "Which minutes?" },
@@ -403,7 +403,7 @@
         { t: "(Nod.)", notes: 3, flag: 'eqx-jw-locked-door', then: [
           { n: "He turned the catch. It went with a small click that sounded much louder than it was, and he came back across the room to her, and didn't sit down, and she stood up to meet him, and they met somewhere near the end of the long table, where the damp had got into the wood and it smelled like a forest." },
           { n: "He kissed her the way he did everything, carefully, properly, as if there were minutes being taken, and then not carefully at all, and her back met the edge of the table and his hands went to her waist and lifted her onto it, easily, as if she weighed nothing, and the binders slid, and one went off the far end onto the floor with a slap like applause, and neither of them looked." },
-          { n: "His tie came loose in her hands. Her blazer was somewhere. He said her name against her throat in Korean and then in Japanese and then in nothing, just breath, and her hands were in his hair and his were warm and spread at the small of her back under her shirt, and the rain came down the windows so heavily that the whole room was underwater, and nobody in the world could see in." },
+          { n: "His tie came loose in her hands. Her ribbon was somewhere. He said her name against her throat in Korean and then in Japanese and then in nothing, just breath, and her hands were in his hair and his were warm and spread at the small of her back under her shirt, and the rain came down the windows so heavily that the whole room was underwater, and nobody in the world could see in." },
           { n: "Someone tried the door." },
           { n: "The handle went down, and caught on the lock, and went back up. A pause. Then a small polite knock, and a voice, young, nervous, unmistakable: the new president, the second-year, who was terrified of Jungwon and had been since April." },
           { s: 'jungwon', f: 'flustered', t: "...One moment, please." },

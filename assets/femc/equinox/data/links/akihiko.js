@@ -328,7 +328,7 @@
           { s: 'akihiko', f: 'happy', t: "Five. Don't stretch without me." }
         ] }
       ] },
-      { n: "He walked her to the station. At the gates he took the stopwatch out of his pocket, the yellow one, and pressed it once, to zero, and put it in her blazer pocket without asking, and walked away before she could give it back." },
+      { n: "He walked her to the station. At the gates he took the stopwatch out of his pocket, the yellow one, and pressed it once, to zero, and put it in her pocket without asking, and walked away before she could give it back." },
       { n: "On the train she put her hand in her pocket and found it there, and found that he'd stuck a strip of white tape across the back of it, and written on the tape in his square capitals, very small, not a time. A date. Tomorrow's." }
     ] },
     { after: '6/2', title: '3: the letter', place: 'Port Island · Pier', time: 'After School', music: 'tender', scene: [
@@ -511,7 +511,7 @@
       { s: 'akihiko', f: 'flustered', t: "...That's what resting looks like when I do it, apparently." },
       { choose: [
         { t: "(Pick up the stopwatch and put it in your own pocket.)", notes: 3, then: [
-          { n: "She put it in her blazer pocket. He watched it go the way you'd watch somebody pocket your keys, half outraged and half relieved, and opened his mouth, and shut it again." },
+          { n: "She put it in her pocket. He watched it go the way you'd watch somebody pocket your keys, half outraged and half relieved, and opened his mouth, and shut it again." },
           { s: 'akihiko', f: 'neutral', t: "...Fine. Fine. Where are we going?" }
         ] },
         { t: "Rest with me, then. I'll show you how.", notes: 3, then: [
@@ -781,7 +781,7 @@
     ] },
     { after: '9/29', title: '6: the warm door', place: 'Port Island · Pier', time: 'After School', music: 'tender', scene: [
       { bg: 'port-island-pier' },
-      { n: "The first cold rain came at the end of September, the week after the bridge, and it didn't hang about the way June's had. It came in off the bay sideways, thin and hard, and it went through a blazer in a minute, and the pier was gray and slick and empty and the gulls had gone somewhere else entirely." },
+      { n: "The first cold rain came at the end of September, the week after the bridge, and it didn't hang about the way June's had. It came in off the bay sideways, thin and hard, and it went through whatever you had on in a minute, and the pier was gray and slick and empty and the gulls had gone somewhere else entirely." },
       { ifBefore: '10/23', then: [
         { n: "Her father was at the gate when she got there. He was leaving. He was in a dark rain jacket zipped to the chin and wet through anyway, and his face had the gray, scoured look it had had every day since the bridge, as if somebody had taken the color out of it with a cloth; and his right hand was taped. Badly. Three crooked turns of white athletic tape round the palm, the way Akihiko did his." },
         { n: "He stopped when he saw her. He looked at her for a moment as if he were checking her against something, the way he'd checked a contract once against a copy he had in his head." },
@@ -812,8 +812,8 @@
       { s: 'akihiko', f: 'neutral', t: "I'm not going to ask you where she is. The woman with the viola. Or who. I said that by the fountain and I meant it." },
       { s: 'akihiko', f: 'sad', t: "I'm just— the word. On the tape. I'd been carrying it since June. I gave it to you and I thought I'd feel lighter. I don't. I feel like I handed you a hot pan." },
       { choose: [
-        { t: "(Take the folded strip out of your blazer pocket. Show him you still have it.)", notes: 3, then: [
-          { n: "She took it out of her blazer, the inside pocket over her heart where she'd put it by the fountain, still folded along its old creases. She didn't open it. She just held it up so he could see it was there, and dry, and kept, and put it back." },
+        { t: "(Take the folded strip out of your pocket. Show him you still have it.)", notes: 3, then: [
+          { n: "She took it out of her pocket, the one over her heart where she'd put it by the fountain, still folded along its old creases. She didn't open it. She just held it up so he could see it was there, and dry, and kept, and put it back." },
           { s: 'akihiko', f: 'neutral', t: "...Okay. Okay. That's— you kept it dry. Good. That's good." }
         ] },
         { t: "It's not too hot for me.", notes: 3, then: [
@@ -898,7 +898,7 @@
         { ifFlag: 'dead.shinjiro', then: [
           { n: "Not closed. Resting. It didn't close anymore. It hadn't since the steps. She left it there anyway, lying on her sleeve, and sat very still so it wouldn't slide off, so that when he woke he'd see it there and think, for one second, that it had held on." }
         ], else: [
-          { n: "Closed all the way, in his sleep, a fistful of her blazer. She could have opened it. She knew how. She sat in the mist and looked at it and didn't, and let it hold on, just this once, until he woke." }
+          { n: "Closed all the way, in his sleep, a fistful of her uniform. She could have opened it. She knew how. She sat in the mist and looked at it and didn't, and let it hold on, just this once, until he woke." }
         ] },
         { flag: 'eqx-aki-roof-dawn' }
       ]),

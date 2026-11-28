@@ -484,7 +484,7 @@
         { n: "Solar at breakfast with a spoon in her mouth. Solar on the monorail, asleep against the window. Solar turning round at the gate. Solar laughing at something off-screen, Junpei probably. Solar's hands round a can. Sixteen seconds, and Minji played them through once, and it went by so fast it was almost a single movement, a girl turning her head across sixteen days." },
         { s: 'minji', f: 'happy', t: "The pilot's still the longest. Forty seconds. I'm not cutting it. Directors' privilege." },
         { s: 'minji', f: 'neutral', t: "...Except. Look at day nine. I want you to look at day nine and tell me I'm crazy." },
-        { n: "Day nine was the station. Solar on the platform at a quarter past eight in her blazer with the morning crowd round her. Everything in the frame was sharp: the yellow line, the lettering on the pillars, the pores on the cheek of the salaryman beside her. Solar wasn't. Solar was soft. Not blurred, not moving; soft, the way a lens is soft when it's looking for something and can't decide where it is." },
+        { n: "Day nine was the station. Solar on the platform at a quarter past eight in her uniform with the morning crowd round her. Everything in the frame was sharp: the yellow line, the lettering on the pillars, the pores on the cheek of the salaryman beside her. Solar wasn't. Solar was soft. Not blurred, not moving; soft, the way a lens is soft when it's looking for something and can't decide where it is." },
         { s: 'minji', f: 'serious', t: "The autofocus hunted. On you. For the whole second. It locked on the man beside you and the sign and the pillar and it couldn't find you. It went in and out, in and out, like it was looking for something it knew was there." },
         { s: 'minji', f: 'neutral', t: "It's never done that. Not once. Not in two years of you. The camera *loves* you, Sol. It's the one thing it's always known how to do." }
       ], else: [
@@ -696,7 +696,7 @@
     ] },
     { after: '9/28', title: '6: the night I didn’t', place: 'Port Island · Seaside Park', time: 'After School', music: 'tender', scene: [
       { bg: 'port-island-seaside-park' },
-      { n: "The wind had turned. It came off the sea now instead of over the island, cold, the first cold of the year, and it went through your blazer like it wasn't there, and the bay was gray and ridged and choppy, every wave with a little white cap on it like a row of lit matches going out." },
+      { n: "The wind had turned. It came off the sea now instead of over the island, cold, the first cold of the year, and it went through your uniform like it wasn't there, and the bay was gray and ridged and choppy, every wave with a little white cap on it like a row of lit matches going out." },
       { n: "Minji wasn't filming." },
       { n: "She was on the low wall at the edge of the boardwalk where they'd sat in April, with her bag on her knees and both arms round the bag, and the camera was in it. Solar could see the shape of it through the canvas. The lens cap on. The strap wound tight round the body the way you'd wind a lead round a dog's collar to keep it from running." },
       { n: "She'd been like that since the bridge. Everybody had noticed. Nobody had said. Minji without a camera was like Junpei without a joke; it was so wrong that it went round the dorm and the guesthouse in a whisper and came back to Solar from four directions, *have you seen Minji*, *Minji's not filming*, *is Minji okay*, and Solar had said *I'll go* to all four." },

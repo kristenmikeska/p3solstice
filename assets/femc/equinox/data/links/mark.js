@@ -390,7 +390,7 @@
           ], contact: 'mark' }
         ] },
         { t: "(Fold the napkin into your pocket and go.)", notes: 3, then: [
-          { n: "She folded the napkin twice and put it in her blazer pocket, against the phone, and went for the bridge train. She didn't go alone. She caught Akihiko coming off the island from the boxing club with his bag on his shoulder and told him where she was going, and he changed direction without a word, the way he did everything now, and walked half a step behind her all the way, on the water side." }
+          { n: "She folded the napkin twice and put it in her pocket, against the phone, and went for the bridge train. She didn't go alone. She caught Akihiko coming off the island from the boxing club with his bag on his shoulder and told him where she was going, and he changed direction without a word, the way he did everything now, and walked half a step behind her all the way, on the water side." }
         ] }
       ] },
 
@@ -411,7 +411,7 @@
           { n: "He looked down at himself as if he hadn't noticed, which he had; he'd noticed before anyone, she could see it in how fast he looked away." }
         ] },
         { t: "(Sit down next to him on the bench.)", notes: 3, then: [
-          { n: "She sat down next to him. The bench was narrower than the station one, and their shoulders touched, and she felt it through her blazer: dry. Warm, even. The wool just wool. He felt her feel it." }
+          { n: "She sat down next to him. The bench was narrower than the station one, and their shoulders touched, and she felt it, even through her uniform: dry. Warm, even. The wool just wool. He felt her feel it." }
         ] },
         { t: "Are you okay?", notes: 2, then: [
           { s: 'mark', f: 'neutral', t: "Yeah. Totally. No. Yeah. Mostly. Ask me a different one." }

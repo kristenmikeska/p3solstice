@@ -134,7 +134,7 @@
     { place: 'Iwatodai Station · Steps', time: 'After School', bg: 'iwatodai-station', music: 'rain' },
     { n: "It rained on Monday. The first real rain of autumn, cold, coming in sideways off the bay in long gray sheets that made the station steps shine and the umbrellas go up all down the street at once like a field of something flowering." },
     { n: "Solar walked past her twice." },
-    { n: "That was the thing she'd think about afterward, sitting in the café with her coat still dripping. Twice. Up the steps from the platform, and down again because she'd left her umbrella on the train and the train had already gone, and past her, both times, a woman sitting against the wall under the overhang at the side of the steps where the rain didn't reach, in a blue coat buttoned to the throat, with a black case standing beside her, and her head down, as if she were asleep." },
+    { n: "That was the thing she'd think about afterward, sitting in the café with her hair still dripping. Twice. Up the steps from the platform, and down again because she'd left her umbrella on the train and the train had already gone, and past her, both times, a woman sitting against the wall under the overhang at the side of the steps where the rain didn't reach, in a blue coat buttoned to the throat, with a black case standing beside her, and her head down, as if she were asleep." },
     { n: "It was the third time, at the bottom, turning back up into the rain with no umbrella, that Solar's body stopped before she'd told it to." },
     { n: "In Solstice she'd walked past her twice on these steps. In March. In another year. And never stopped." },
     { s: 'solar', f: 'surprised', t: "...Hanne." },
@@ -142,11 +142,11 @@
     { n: "Her face was very white. She was younger than Solar had remembered, or older; it was the kind of face that had stopped telling anyone which. Her eyes were red at the rims. Her hair was coming out of its pins. And her right hand, in her lap, on the blue wool of her coat, was in a splint: two flat metal strips taped along the back of it from the wrist to the knuckles, and the fingers in it swollen and dark, and bound together, and turned very slightly the wrong way, the way the fingers of a glove go when you've put it down on a table without thinking about how it lands." },
     { n: "*You said my name*, Hanne said. Her voice was hoarse. *You always say my name. You're the only one.*" },
     { place: 'Paulownia Mall · Chagall Café', time: 'After School', bg: 'chagall-cafe-inside', music: 'eerie' },
-    { n: "The owner at Chagall didn't remember Solar. He never did, this year. But he looked at the two of them in the door, soaked, the girl in the school blazer and the woman in the blue coat with her hand held against her chest like something she'd been given to carry, and he put down the cup he was drying and said *sit, sit*, and turned the sign on the door to CLOSED, and put the kettle on, and went into the back to find them towels, and didn't come out again for a long time." },
+    { n: "The owner at Chagall didn't remember Solar. He never did, this year. But he looked at the two of them in the door, soaked, the girl in the soaked school blouse and the woman in the blue coat with her hand held against her chest like something she'd been given to carry, and he put down the cup he was drying and said *sit, sit*, and turned the sign on the door to CLOSED, and put the kettle on, and went into the back to find them towels, and didn't come out again for a long time." },
     { n: "The kettle was on the ring behind the counter. It began, after a while, to hum." },
     { n: "Hanne sat in the corner booth with the case on the seat beside her, against the wall, between her and the window, the way you'd seat a child. She didn't take her coat off. She held the splinted hand in her lap with the other, her left hand, the long thin fingers wrapped round the metal very lightly, and she looked at the table." },
     { n: "*I did it*, she said." },
-    { n: "Solar didn't say anything. Her coat was dripping on the floor. She sat across from her and waited the way she'd learned to wait for Hanni, for Yunjin, for Haechan on the stairs: the waiting that's a hand held out flat with nothing in it." },
+    { n: "Solar didn't say anything. Her skirt was dripping on the floor. She sat across from her and waited the way she'd learned to wait for Hanni, for Yunjin, for Haechan on the stairs: the waiting that's a hand held out flat with nothing in it." },
     { n: "*All of it. The bridge. The red. You. I pulled you first. I'm sorry. I pulled you first because you were the only person who ever said my name, and I thought, if I could just have one person who'd stop for me, just one, I'd build the rest from there. I'd build a whole house from there. A long table. Everyone at it. Nobody on the platform. Nobody going home to a flat with nothing in it.*" },
     { n: "*I play, and it gets wider. It gets wider every time I play. I thought I was making room.*" },
     { n: "She looked up. Her eyes were very clear." },
@@ -169,7 +169,7 @@
     { n: "*You do*, Hanne said. *You do. You're the one who needs it most. Oh*—" },
     { n: "She tried once more. Solar would think, later, that she'd known exactly what would happen and had tried anyway, the way you'd put your hand on a stove to prove to somebody else that it was hot. She drew a breath and her lips made the shape of the first sound, the same round sound, and held it—" },
     { n: "—and the middle finger went, and that one was loud, louder than the others, a crack like a branch in frost, and Hanne's whole left arm jerked off the table with it, and her forehead came down on Solar's shoulder, and she stayed there, shaking, with her breath going in and out of her in long ragged pulls, and Solar held her right hand in its splint in both of hers and held on." },
-    // CG: eqx-pencil — a rainy café window at dusk, two women in a corner booth seen from across the empty room, one in a school blazer holding the splinted hand of the other in a blue coat buttoned to the throat, a black instrument case in the corner of the seat.
+    // CG: eqx-pencil — a rainy café window at dusk, two women in a corner booth seen from across the empty room, one in a soaked summer school uniform holding the splinted hand of the other in a blue coat buttoned to the throat, a black instrument case in the corner of the seat.
     { cg: 'eqx-pencil' },
     { n: "When the kettle stopped humming, it stopped all at once. The room was very quiet. The rain went on." },
     { n: "Hanne lifted her head after a long time. Her face was gray and wet. She looked at her left hand on the table, at the three fingers bent back, the thumb and the first finger still straight. Then at her right in Solar's hands, splinted, the thumb and the first finger free of the metal." },
@@ -201,7 +201,7 @@
     { n: "*HELP*" },
     { s: 'akihiko', f: 'sad', t: "That's what it sounded like. The whole time she played. It didn't sound like a song. It sounded like somebody asking for that." },
     { flag: 'eqx-aki-word' },
-    { n: "Solar folded the tape back up along its old creases, carefully, and put it in her blazer pocket over her heart, and Akihiko watched her do it and didn't say anything, and they stood by the fountain in the rain with the water going up and coming down and the mall shutting around them, light by light." }
+    { n: "Solar folded the tape back up along its old creases, carefully, and put it in her shirt pocket over her heart, and Akihiko watched her do it and didn't say anything, and they stood by the fountain in the rain with the water going up and coming down and the mall shutting around them, light by light." }
   ] },
 
   { id: 'eqx-timetables', date: '10/2', slot: 'after', consumes: true, title: 'every station on the line', place: 'The Oka Boarding House · Front Room', time: 'Daytime',

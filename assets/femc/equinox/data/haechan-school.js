@@ -297,12 +297,12 @@
     { s: 'haechan', f: 'neutral', t: "In my defence it was raining. You can't take the roof when it's raining. I had to tell her the corner was cancelled. Very important logistics." },
     { s: 'junpei', f: 'surprised', t: "The *corner*? There's a *corner*?" },
     { s: 'haechan', f: 'neutral', t: "There's no corner. I don't know what you're talking about. Eat your rice." },
-    { n: "He held out one of the melon breads to her across the desk, over Junpei's head, without getting down off the sill. The note was back in her blazer pocket. She could feel the folded corner of it through the lining, sharp, a small hard thing against her ribs." },
+    { n: "He held out one of the melon breads to her across the desk, over Junpei's head, without getting down off the sill. The note was back in her shirt pocket. She could feel the folded corner of it through the cotton, sharp, a small hard thing against her ribs." },
     { choose: [
       { t: "(Keep the note. Put it somewhere safe.)", flag: 'eqx-hs-note-kept', then: [
         { n: "Later, at home, she put it in the back of her enrollment folder, behind the form with the heavy hand on it, and looked at the two sheets together for a while, the one that had made her a place, and the one that said *I have two*, and only one of them was in a handwriting she trusted." }
       ] },
-      { t: "(Fold it smaller and drop it in his blazer pocket.)", flag: 'eqx-hs-note-binned', then: [
+      { t: "(Fold it smaller and drop it in his shirt pocket.)", flag: 'eqx-hs-note-binned', then: [
         { n: "She took it out and folded it again, once, smaller, and reached up and dropped it into his breast pocket, in with the receipt. He felt it go in. He put his hand flat over the pocket, for a second, like a man checking his wallet, and his face did nothing, very carefully." }
       ] },
       { t: "Nine or eleven?", then: [
@@ -328,7 +328,7 @@
     { n: "He put it up in the doorway, and it was too small for two, the way every umbrella is, and they went down the steps under it with her shoulder against his arm and the rain drumming on the black cloth an inch over their heads, loud, close, private, like being in a tent." },
     { n: "The quickest way to the gate was across the courtyard." },
     { place: 'Gekkoukan High · Courtyard', time: 'After School', bg: 'eqx-courtyard-well-evening', soft: true },
-    // CG: eqx-hs-one-umbrella (44E): Haechan and Solar under one small black umbrella in the empty rainy courtyard, the lidded stone well beside them, his fist in the back of her blazer.
+    // CG: eqx-hs-one-umbrella (44E): Haechan and Solar under one small black umbrella in the empty rainy courtyard, the lidded stone well beside them, his fist in the back of her shirt.
     { n: "The courtyard was empty in the rain. The bench and the vending machine were gone from where they'd always been; the ring of stone sat in the middle of the paving with its folding sign, and somebody had put a plank lid over it since May, and the rope coiled on its lip was dark with wet." },
     { n: "The rain fell on everything. It fell on the paving and ran in the joins. It fell on the plank lid and drummed there. It fell on the sign and ran off it in a sheet." },
     { n: "It didn't fall on the gap. There was a gap at the edge of the lid, a hand's width, where the planks didn't meet the stone, and the rain was coming down into it as hard as it came down everywhere, she could see it go in, and there was no sound at all from inside. Not a drip. Not the hollow ringing of water hitting water at the bottom of a shaft. Just the rain going in, and in, and nothing coming back." },
@@ -336,12 +336,12 @@
     { s: 'haechan', f: 'serious', t: "...It's not filling up." },
     { s: 'solar', f: 'neutral', t: "No." },
     { s: 'haechan', f: 'serious', t: "Nine days. The whole town's flooding. The drains on the strip are coming up. And that's not filling up." },
-    { n: "He was holding the umbrella in his left hand. With his right, she realized, he'd taken hold of the back of her blazer, a fistful of it, between her shoulder blades, the way you'd hold a child back from a road. She didn't think he knew he'd done it." },
+    { n: "He was holding the umbrella in his left hand. With his right, she realized, he'd taken hold of the back of her shirt, a fistful of it, between her shoulder blades, the way you'd hold a child back from a road. She didn't think he knew he'd done it." },
     { choose: [
       { t: "(Take the umbrella and walk him past it.)", flag: 'eqx-hs-umbrella-held', then: [
-        { n: "She took the umbrella out of his hand, and held it over both of them, straight, and walked, and after a step he let go of her blazer and came, and they went round the well the long way, along the wall, the way the first-years did, not looking at it, and out through the side gate onto the road." }
+        { n: "She took the umbrella out of his hand, and held it over both of them, straight, and walked, and after a step he let go of her shirt and came, and they went round the well the long way, along the wall, the way the first-years did, not looking at it, and out through the side gate onto the road." }
       ] },
-      { t: "Hyuck. You're holding my blazer.", then: [
+      { t: "Hyuck. You're holding my shirt.", then: [
         { n: "He looked down at his own hand, and let go, and flexed his fingers, and put the hand in his pocket as if it were somebody else's." },
         { s: 'haechan', f: 'neutral', t: "...Habit. Sorry. It's a bad habit from a wet country." }
       ] },
@@ -364,8 +364,8 @@
     cast: { solar: 'Solar', haechan: 'Haechan', yunjin: 'Yunjin', hyein: 'Hyein', fuuka: 'Fuuka', junpei: 'Junpei' },
     scene: [
     { bg: 'gekkoukan-classroom-day', music: SCHOOL },
-    { n: "Finals were on Monday and it was thirty-one degrees in 3-F, and the school had switched to summer uniform a week ago, and Haechan had taken it personally." },
-    { n: "Without the blazer there was nothing to hide in. Just the short-sleeved white shirt, which every boy in the school wore and which on every boy in the school looked like a short-sleeved white shirt, and on him, with his forearms and the plasters on his palms long gone and the little gold pin moved onto the shirt pocket, looked like a substitute teacher who'd lost a bet. He'd spent a week walking down corridors with first-years bowing to him. A girl from 2-C had asked him which subject he taught. He'd said *P.E.*, flatly, and she'd believed him, and he'd let her." },
+    { n: "Finals were on Monday and it was thirty-one degrees in 3-F, and the school had been in summer uniform since the first of June, and Haechan was still taking it personally." },
+    { n: "Without the blazer there was nothing to hide in. Just the short-sleeved white shirt, which every boy in the school wore and which on every boy in the school looked like a short-sleeved white shirt, and on him, with his forearms and the plasters on his palms long gone and the little gold pin moved onto the shirt pocket, looked like a substitute teacher who'd lost a bet. He'd spent a month walking down corridors with first-years bowing to him. A girl from 2-C had asked him which subject he taught. He'd said *P.E.*, flatly, and she'd believed him, and he'd let her." },
     { n: "Today he was sitting at Fuuka's desk with the history book open and three colors of sticky notes, and Fuuka was quizzing him on dates in her soft clear voice, and he was answering, mostly right, in the dull mutter of a man doing penance." },
     { s: 'fuuka', f: 'happy', t: "The Meiji Restoration." },
     { s: 'haechan', f: 'neutral', t: "Eighteen sixty-eight. Everything changed. Nobody asked the guy who was used to how it was before. Classic." },
@@ -470,7 +470,7 @@
         { n: "When they'd eaten she shook out the two cloths and folded them, the blue and the green, into small neat squares, and he watched her do it the way she'd been taught to do it in a house on a hill over the harbor, and didn't say he'd seen that fold before. He took the blue back off her." }
       ] }
     ] },
-    { n: "When they stood up he folded the blue cloth into a small square and put it in his inside pocket, with the receipt, and patted it once through the blazer, the way you check for keys." },
+    { n: "When they stood up he folded the blue cloth into a small square and put it in his shirt pocket, with the receipt, and patted it once through the cotton, the way you check for keys." },
     { n: "Down in the courtyard the plank lid was warm in the sun, and the third years who'd come back from the summer didn't walk round the well anymore. They didn't seem to see it at all. Haechan finished the last sweet and screwed up the wax paper and looked at the gate. It was three weeks to the equinox. Neither of them had said so." }
   ] },
 
@@ -528,7 +528,7 @@
         { s: 'haechan', f: 'neutral', t: "I'd pick it again. I hate that I'd pick it again. Both are true. Walk." }
       ] },
       { t: "(Take the blue cloth out of his pocket. Hold it.)", then: [
-        { n: "She knew where it was. She put her hand in his blazer pocket, the inside one, and found it, folded square, behind the receipt, and took it out and held it in both hands in the street. He didn't stop her. He looked at it in her hands for a long time, and the traffic went past, and a train went over the bridge." },
+        { n: "She knew where it was. She put two fingers in his shirt pocket, over his heart, and found it, folded square, behind the receipt, and took it out and held it in both hands in the street. He didn't stop her. He looked at it in her hands for a long time, and the traffic went past, and a train went over the bridge." },
         { n: "Then he took it back, and folded it smaller, and put it away, and his hand was shaking, a little, and he put that in his pocket too." }
       ] },
       { t: "(Walk him to the boarding house first.)", then: [
@@ -721,7 +721,7 @@
     { n: "Junpei stared at him, then at Solar, then at the sky, and said something about the two of them being impossible, and went off down the hill toward the station with his hands in his pockets, singing a Christmas song badly on purpose to make a point." },
     // Nov 27 2026 (sweep): remembered
     { ifFlag: 'eqx-hs-umbrella-held', then: [
-      { n: "Crossing the courtyard on the way out he'd walked on her left, the side by the well, without seeming to decide to, the way she'd walked him round it under one umbrella in June with his fist in the back of her blazer. Neither of them had mentioned June since. He'd gone the long way round by the wall every day after, and so had she, which was its own conversation." }
+      { n: "Crossing the courtyard on the way out he'd walked on her left, the side by the well, without seeming to decide to, the way she'd walked him round it under one umbrella in June with his fist in the back of her shirt. Neither of them had mentioned June since. He'd gone the long way round by the wall every day after, and so had she, which was its own conversation." }
     ] },
     { n: "They walked. The light went early now; by four the streetlamps on the hill were on and the sky over the bay was the deep clear blue that comes before snow. At the corner by the konbini he stopped and took the scarf off and put it round her neck, the long end over her shoulder, without asking, and tucked it, and stepped back." },
     // CG: eqx-hs-scarf (44AP): at the konbini corner on the school hill at dusk in December, Haechan putting the dorm's gray scarf round Solar's neck, the lit konbini window beside them.

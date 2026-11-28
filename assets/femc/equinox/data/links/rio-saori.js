@@ -269,7 +269,7 @@
       { n: "On the copy, the blur had cleared. Not much. Not into a face. But the smear had resolved, the way a smear does when you darken it, into a direction. It wasn't a face turning away. It was a face that had turned toward the camera, fast, all at once. On the copy you could see where the eyes would be. It was looking straight out of the picture, at whoever had been holding it." },
       { choose: [
         { t: "(Take the copy. Fold it. Put it in your pocket.)", notes: 3, then: [
-          { n: "She took it from Rio and folded it, twice, small, face in, and put it in the pocket of her blazer, and buttoned the pocket. Both of them watched her do it. Neither of them asked her why she'd want it. Saori wrote something in the notebook. Solar saw *copy (1), Solar, pocket*, and the time." }
+          { n: "She took it from Rio and folded it, twice, small, face in, and put it in her pocket, and pressed the pocket flat with her palm. Both of them watched her do it. Neither of them asked her why she'd want it. Saori wrote something in the notebook. Solar saw *copy (1), Solar, pocket*, and the time." }
         ] },
         { t: "Put the photo back. Tonight. Now.", notes: 2, then: [
           { s: 'saori', f: 'neutral', t: "Yes. Yes. You're right. I'm sorry. Now." },

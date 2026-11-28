@@ -402,7 +402,7 @@
     hobbies: 'Sewing and darning, always in white cotton gloves. The garden and its persimmon tree.',
     days: 'Runs the boarding house on the river side. The garden, the kitchen, the kettle always on.',
     learned: {
-      2: 'Sewed a loose button back on my blazer. Rough hands, she says; her mother had them too.',
+      2: 'Sewed a loose button back on my uniform. Rough hands, she says; her mother had them too.',
       4: 'Salts plums under river stones every July. The red shiso stains her gloves.',
       6: 'Hangs persimmons under the eaves to dry. The sugar comes out white, like flour.',
       8: 'New paper on every screen before the cold. The house sees the winter through new eyes.',

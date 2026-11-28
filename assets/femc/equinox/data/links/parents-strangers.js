@@ -655,7 +655,7 @@
           ] },
           { n: "When she gave him back the basket he gave her back the second mitt, the one with her mother's character on the band, still in its cellophane." },
           { s: 'taesang-strangers', f: 'neutral', t: "Keep it. For when she's back. She'll want to do it herself. She'll say you've let yourself go." },
-          { n: "She put it in her blazer pocket. It stayed there, every day, through October." }
+          { n: "She put it in her pocket. It stayed there, every day, through October, from one uniform into the next." }
         ], [
           // ── C: Miseon back, the seam ──
           { n: "Her mother wanted to go to the baths." },
