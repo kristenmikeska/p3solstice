@@ -312,7 +312,7 @@
       { s: 'aigis', f: 'neutral', t: "Good evening, Solar. Sunset is at eighteen fifty-seven. There will be one today. I checked." },
       { s: 'aigis', f: 'neutral', t: "I have brought the file. I would like to report that it is the same, and that the same is not good news." },
       { n: "She opened it to the first page. The twelfth of April, midnight, the third house: *Large. Warm-blooded. Standing still at a door, knocking. Resting heart rate, forty.* The line under it was still empty. She'd ruled it, very faintly, in pencil, so that whatever went there would go in straight." },
-      { ifEvent: 'eqx-aigis-exception', then: [
+      { ifFlag: 'eqx-aigis-exception', then: [
         { s: 'aigis', f: 'neutral', t: "Mitsuru-san gave me my exception. Outside the funeral hall. Any reading of anyone, anywhere. I said I would be careful." },
         { s: 'aigis', f: 'sad', t: "I have been to the boarding house four times since, with my exception in my pocket. It is always full. The girls, the old men from the pier, the long table, the kettle. Forty hearts and a kettle. I stand in the door and I cannot find hers among them. It is like listening for one violin in an orchestra that is all violins." }
       ], else: [ { ifEvent: 'eqx-last-grain', then: [
@@ -929,7 +929,7 @@
       { ifRank: { hyein: 3 }, then: [
         { n: "The ribbon was in her hair. Hyein's, the white one, pressed. Solar looked at the bow, and Aigis saw her look, and put her left hand up to it without thinking, the gesture she'd taken from Hyein in May, and the page turned in her wrist as her fingers closed on it, quietly, once." }
       ] },
-      { ifEvent: 'eqx-fathers-moved', then: [
+      { ifFlag: 'eqx-fathers-moved', then: [
         { s: 'aigis', f: 'neutral', t: "The fathers are on the third floor now. I can count them. I am very glad that I can count them. Mr. Kim's heart is the slowest of the three and he is the one who does not sleep. I have not told anyone that. I have decided some numbers belong to the person." }
       ] },
       { ifEvent: 'eqx-1122', then: [

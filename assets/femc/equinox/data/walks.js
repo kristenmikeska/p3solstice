@@ -108,7 +108,7 @@
 
   walk('eqx-walk-hanni', 'hanni', { place: 'Iwatodai · The Dorm Street', bg: STREET, scene: [
     { n: "Hanni didn't walk Solar home so much as escort her, three paces at a time, scanning the street ahead like a crossing guard, the café's takeaway cup in one hand and the other hand ready for anything." },
-    { s: 'hanni', f: 'serious', t: "I walk everyone home. Hyein, Yunjin, you, sometimes Junpei if he's being sad. I like to see the door close. Then I know." },
+    { ifFlag: 'dead.junpei', then: [{ s: 'hanni', f: 'serious', t: "I walk everyone home. Hyein, Yunjin, you. I like to see the door close. Then I know." }], else: [{ s: 'hanni', f: 'serious', t: "I walk everyone home. Hyein, Yunjin, you, sometimes Junpei if he's being sad. I like to see the door close. Then I know." }] },
     { n: "Halfway up the street a dog barked behind a wall, and Hanni put herself between Solar and the wall without even looking at it, and then looked embarrassed that she'd done it, and then didn't move back." },
     { choose: [
       { t: "Who walks you home, Hanni?", then: [
@@ -207,7 +207,7 @@
   ] });
 
   // Evening links: the walk plays in the late slot after an evening together, in place of the bedtime line.
-  walk('eqx-walk-mitsuru', 'mitsuru', { slot: 'late', time: 'Night', place: 'Iwatodai · The Dorm Street', bg: 'eqx-dorm-street-night', noFlags: ['dead.mitsuru'], scene: [
+  walk('eqx-walk-mitsuru', 'mitsuru', { slot: 'late', time: 'Night', place: 'Iwatodai · The Dorm Street', bg: 'eqx-dorm-street-night', scene: [
     { n: "The Group's car was waiting at the kerb outside the café, engine running, a driver in the front seat. Mitsuru looked at it, and then sent it away with two fingers, and walked." },
     { s: 'mitsuru', f: 'neutral', t: "I'm driven everywhere. All day. From one room to the next. I'd forgotten that this street goes uphill." },
     { s: 'mitsuru', f: 'serious', t: "Last year I'd never have walked it at this hour. I had a policy. I've revised a great many policies." },

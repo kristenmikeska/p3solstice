@@ -95,3 +95,12 @@ window.FEMC_GAME_STATS = {
   ],
   partySize: 4
 };
+// Another game's dungeon (Persona 3: Equinox: config.js dungeon.from = 'the Well'; Nov 27 2026): its name in the condition and
+// stat texts above. With no config (Solstice) nothing changes.
+(() => {
+  const dg = ((window.FEMC_GAME_CONFIG || {}).dungeon || {}).from, S = window.FEMC_GAME_STATS;
+  if (!dg || !S) return;
+  S.conditions.tired.desc = `Last night in ${dg} caught up with her. Rest tonight, or tomorrow will be worse.`;
+  S.conditions.sick.desc = `Run down. No going down ${dg} until she gets some rest.`;
+  S.stats.kindness.battle = `The party heals 10% HP after every won fight in ${dg}`;
+})();

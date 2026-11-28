@@ -921,7 +921,7 @@
         ] }
       ] },
       { n: "On the wall by the till the five sheets were six now. Solar saw the new one before Cherry pointed at it." },
-      { ifEvent: 'eqx-girls-left', then: [
+      { ifFlag: 'eqx-girls-left', then: [
         { n: "Five new rows at the bottom. *Chaewon. Sakura. Kazuha. Eunchae. Yunjin (sometimes).* Ticked every day since the ninth." },
         { s: 'cherry', f: 'neutral', t: "The girls are at the guesthouse now. Since the teacher. Since the tree. Five more on the door. I count them twice a night. Kazuha counts with me, she doesn't sleep either. She counts in Japanese. We meet in the middle." },
         { s: 'cherry', f: 'sad', t: "I sold him a melon bread once. The teacher. He paid in ten-yen coins and said it was for luck. I didn't know his name till the assembly." }

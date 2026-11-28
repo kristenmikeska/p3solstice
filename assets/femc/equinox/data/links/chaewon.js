@@ -366,7 +366,7 @@
         { s: 'chaewon', f: 'neutral', t: "And the kitchen. At the house. I haven't told anyone, not even the girls." },
         { s: 'chaewon', f: 'neutral', t: "We sleep upstairs, right over it. And at night, after the red, you can hear her down there. Walking. Back and forth, back and forth, the way she does, the counter to the sink. And I lie on the futon and count the steps. You can count steps through a floor. You can tell how many people." },
         { s: 'chaewon', f: 'serious', t: "Some nights there are four. Four people walking in that kitchen. Four of them, going back and forth. And in the morning I go down and there's only ever her." },
-        { ifEvent: 'eqx-fathers-moved', then: [
+        { ifFlag: 'eqx-fathers-moved', then: [
           { s: 'chaewon', f: 'neutral', t: "It's just us and her now, since the fathers went. The house is so quiet you can hear the persimmons fall. You can hear everything." }
         ], else: [
           { s: 'chaewon', f: 'neutral', t: "The fathers sleep through it. Their rooms are at the front. Mr. Kim snores. I count his snores too, sometimes, just to have a number that's only one man." }

@@ -259,7 +259,7 @@
     scene: [
     { bg: 'gekkoukan-study-group', music: 'night' },
     // BG: eqx-dorm-study-room-night — the dorm's small second-floor study room late at night, a desk lamp over open textbooks and three mugs, a window onto the dark street, a wall clock.
-    { n: "The second day of midterms was English and maths, and the dorm's study room at a quarter to twelve the night before was three third-years who should have been in bed and weren't, because the alternative was lying in the dark waiting for the clock." },
+    { n: "The third day of midterms was English and maths, and the dorm's study room at a quarter to twelve the night before was three third-years who should have been in bed and weren't, because the alternative was lying in the dark waiting for the clock." },
     { n: "Yukari had her maths spread over half the desk in a fan, colour-coded, with sticky notes on the sticky notes. Fuuka had nothing out at all; she'd finished at nine and was only here, she said, to be useful, which meant she was making tea every forty minutes and then forgetting to drink it, so there was a little row of three cold mugs at her elbow going cloudy. Solar had English, which she could have taken in her sleep in any of her lives, and was pretending to read it so she'd have somewhere to put her eyes." },
     { s: 'yukari', f: 'neutral', t: "You're not reading that." },
     { s: 'solar', f: 'neutral', t: "I'm reading it." },
@@ -661,7 +661,7 @@
     { s: 'haechan', f: 'neutral', t: "Your mom texted me." },
     { s: 'solar', f: 'surprised', t: "...Which one." },
     { s: 'haechan', f: 'happy', t: "Ha. That's never gonna stop being funny." },
-    { s: 'haechan', f: 'neutral', t: "The New York one. She sent me a photo of you in a blue dress in a shop. No caption. Just the photo. I think she wanted me to know what you were wearing on Thursday so I'd— I don't know. Dress to match. Be good. Stand up straight." },
+    { s: 'haechan', f: 'neutral', t: "The New York one. She sent me a photo of you in a blue dress in a shop. No caption. Just the photo. I think she wanted me to know what she'd put you in on Thursday, if it was up to her. Which it isn't. So I'd— I don't know. Dress to match. Be good. Stand up straight." },
     { s: 'solar', f: 'flustered', t: "I'm not even wearing the blue one." },
     { s: 'haechan', f: 'neutral', t: "I know. Your other mom sent me a photo of you in a yukata with rabbits on it. Also no caption. And Mrs. Kim sent me a photo of a weather forecast." },
     { n: "She laughed. She couldn't help it. She laughed on her back on the roof with her hand over her face, and he laughed too, and the sheets moved, and for a minute that was all, the two of them laughing at the moon about three women who had, separately and without discussing it, decided to keep him informed." },

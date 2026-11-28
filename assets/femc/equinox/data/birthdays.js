@@ -710,7 +710,7 @@
       { n: "Nobody had a lighter. They looked at the gas ring and at each other. Then Jihoon put his hand in the front pocket of his hoodie and took out a lighter, a cheap clear plastic one, half full, and everybody went quiet for one second, the specific quiet of four people who knew exactly what he used to carry it for." },
       { n: "He lit the candle. His hand was steady. He put the lighter back in the pocket and left his hand there, flat, and Cherry, asleep on the lounge couch through the doorway with her shoes on, didn't wake up." },
       { s: 'jihoon', f: 'neutral', t: "Sing, then. Quick. Before twelve. The lights do a thing at twelve." },
-      { n: "They sang. Badly, in Korean, the four of them and Jihoon and Solar, crowded round a roll cake in a borrowed kitchen in a town they'd been in for twenty-two hours, and Jaehyuk stood over it with his arms crossed and his face going redder and redder, trying not to smile and failing on every line." },
+      { n: "They sang. Badly, in Korean, the four of them and Jihoon and Solar, crowded round a roll cake in a borrowed kitchen in a town they'd been in for not quite twenty-four hours, and Jaehyuk stood over it with his arms crossed and his face going redder and redder, trying not to smile and failing on every line." },
       { choose: [
         { t: "(Sing the last line in Japanese, for luck.)", notes: 2, flag: 'eqx-bd-jaehyuk-sang', then: [
           { n: "She sang the last line in Japanese, alone, and Junkyu stared at her, and then demanded she teach it to him, right now, and got it wrong three times, and the candle had burned halfway down before anyone remembered it." }

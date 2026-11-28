@@ -62,7 +62,7 @@
      street with a cat on the offering box; Jungwon's festival safety walk and the empty circle on his courtyard map;
      teachers asking a pinless Sunghoon who he is, Mitsuru's box of spare pins, "It's a very good letter"; Hanni's notebook of
      everyone who brought Hyein something; Chaewon's holiday rule (text awake and asleep) and her count of six on the empty
-     roof; Kazuha's rice cake left for "the friend", cold; Ishida (3-A, baseball, Osaka) and Jaehyun's stopwatch answer; the
+     roof; Kazuha's rice cake left for "the friend", cold; Hirano (3-A, baseball, Osaka) and Jaehyun's stopwatch answer; the
      Club's oni masks (Hyunsuk's yellow CLUB mask), the gated white cat-eared mask (dead.cherry) and Cherry's gloves
      (eqx-kept-cherry); Hyein back in school the second week of February (eqx-kept-hyein), long sleeves.
    Fences kept: no title of any book in dialogue or narration (Syracuse, Seoul, Hanlim, Incheon, Songdo only); no earthquake;
@@ -85,7 +85,7 @@
     { n: "The council room was on the third floor at the end of the corridor, past the trophy case nobody dusted, and its door was open a hand's width, and through the gap came the sound of a meeting that had been going on for forty minutes longer than anyone in it wanted." },
     { n: "She knocked on the frame. Nobody heard. She looked in." },
     { n: "Eight students round the long table, sleeves pushed up, the window behind them gone gold. The president at the head of it, a third-year girl with a ponytail and the expression of someone who'd been told the budget was a privilege. A second-year treasurer with a calculator he kept hitting like it owed him money. And halfway down the long side, very upright, with his blazer buttoned and a small gold pin on the left lapel, a ring binder open in front of him that was not the school's, because the school's were blue and his was black and had tabs, Yang Jungwon." },
-    { n: "He'd been on the Gekkoukan student council for six days. Mitsuru had done it. Mitsuru had walked into the faculty office on the Monday with the folder with the tab that said *Exchange students*, and come out with a seat for him, and the president had been told he was *an experienced council member from a partner school* and had decided, visibly, to be grateful rather than suspicious, which was the same decision the whole school had made about all of them." },
+    { n: "He'd been on the Gekkoukan student council for six days. Mitsuru had done it. Mitsuru had walked into the faculty office on the Monday before they started, with the folder with the tab that said *Exchange students*, and come out with a seat for him, and the president had been told he was *an experienced council member from a partner school* and had decided, visibly, to be grateful rather than suspicious, which was the same decision the whole school had made about all of them." },
     { n: "In Seoul he'd sat at a table like this one for two years, at Hanlim, with a gavel he never used and a ballot box everybody remembered. Solar could tell by the way he sat. He sat like the table was his and he was being very polite about it." },
     { s: 'jungwon', f: 'neutral', t: "Sorry. Item six. The courtyard. The sign's been there since the eighth. Nobody's put in a request for it, so nobody knows whose budget it's on. Facilities says it's ours. We say it's facilities'." },
     { n: "The treasurer stopped hitting the calculator. The president looked at the agenda, and then out of the window, which faced the other way, at the hill, and then back at the agenda." },
@@ -249,7 +249,7 @@
     scene: [
     { bg: 'school-hallway', music: 'rain' },
     // BG: gekkoukan-girls-bathroom (as 4/22), the rainy-season version: the frosted window streaming, the long mirror misted at the edges.
-    { n: "It had been raining for a week, the warm wet rain of June that never quite stopped and never quite started either, and the whole school smelled of damp blazers and the floor polish the caretaker put down twice as often in the rain season, and in the girls' bathroom on the second floor the long mirror had fogged at its edges, so that everyone in it looked as though they were standing in a frame." },
+    { n: "It had been raining since Monday, the warm wet rain of June that never quite stopped and never quite started either, and the whole school smelled of damp blazers and the floor polish the caretaker put down twice as often in the rain season, and in the girls' bathroom on the second floor the long mirror had fogged at its edges, so that everyone in it looked as though they were standing in a frame." },
     { n: "Cherry was not in 3-F. She was two doors down with Jihoon and a class full of third-years who had learned, in eight weeks, that the Korean girl with the cardigan sleeves pulled over her hands did not do small talk and did do eyeliner, and that the second was worth the first." },
     { n: "There was a queue. Not officially. But there were four girls Solar didn't know standing along the wall by the dryer at lunchtime with their bentos untouched in their hands, and Cherry at the sink with a fifth one tipped back against the counter, a girl from 3-B with her eyes shut and her mouth open slightly in concentration, while Cherry drew a line along her lid with a hand so steady it looked painted on." },
     { s: 'cherry', f: 'neutral', t: "Don't open them. Don't. I can feel you thinking about it. Think about something else. Think about lunch." },
@@ -776,7 +776,7 @@
     { s: 'sunghoon', f: 'neutral', t: "Good morning." },
     { n: "The teacher put out a hand, not touching, just in front of him, the way you'd stop a car." },
     { n: "*Which class are you?* he asked. In ordinary, brisk, faintly suspicious Japanese, the Japanese of a man who has been on gate duty for twenty years and knows a stranger when he sees one. *I don't know your face. Where's your homeroom? Who's your teacher?*" },
-    { n: "Sunghoon opened his mouth. Nothing came out. He'd been at the school since July. He'd been through this gate thirty mornings. This man had said *good morning* to him on every one of them." },
+    { n: "Sunghoon opened his mouth. Nothing came out. He'd been at the school since July. He'd been through this gate sixty mornings. This man had said *good morning* to him on every one of them." },
     { s: 'jay', f: 'neutral', t: "He's with me. He's— exchange. Kirijo. He forgot his—" },
     { n: "Jay touched his own lapel, where his own pin was. The teacher looked at it. His face did the thing Solar had seen every teacher's face in this building do since April, at a pin, a soft brief vagueness, a cloud going over. Then he looked back at Sunghoon's empty lapel, and the cloud went, and the question came back." },
     { n: "*And you? Which class?*" },
@@ -905,7 +905,7 @@
     { s: 'chaewon', f: 'neutral', t: "One, two, three, four, five. Six. Sit. On the end. You'll get the sun." },
     { n: "It was the last week of term. The finals were back. The whole school had the slack, dazed feeling of the days before a holiday, and Fuuka had said at breakfast, in her soft careful voice, looking at her rice, that on Tuesday night the moon would go into the earth's shadow at the very moment of the solstice, and turn red, and that it hadn't happened like that in hundreds of years. Nobody had said anything after that. Akihiko had passed the soy sauce." },
     { n: "Up here nobody mentioned Tuesday." },
-    { n: "They opened their lunch boxes. Mrs. Oka's lunches were beautiful. They always were. Rice with a pickled plum in the middle, like a lunch in a picture book. Rolled omelette. A little fish. Spinach with sesame. And at the top, in each, the small paper parcel folded like a gift, and inside it, Solar knew without looking, a rice cake. Round. White. Soft. Dusted with flour." },
+    { n: "They opened their lunch boxes. Mrs. Oka's lunches had kept coming. Every morning since the girls moved out there'd been a cloth bundle on the guesthouse step at six, five boxes knotted together, one more than there were girls at the guesthouse, and nobody ever saw who left it, and every morning they took it in, because the other choice was leaving it on the step. They were beautiful. They always were. Rice with a pickled plum in the middle, like a lunch in a picture book. Rolled omelette. A little fish. Spinach with sesame. And at the top, in each, the small paper parcel folded like a gift, and inside it, Solar knew without looking, a rice cake. Round. White. Soft. Dusted with flour." },
     { n: "Sakura ate hers first, the way she always did, in two bites, talking. Eunchae ate half and saved half for later and put it back in its paper, which she always did too. Chaewon ate hers looking at the others, counting them as she chewed." },
     { n: "Kazuha unwrapped hers, and looked at it on its paper in her lap for a while, and then got up, and walked to the fence, and set it down on the narrow concrete ledge at the bottom of the chain-link, by itself, facing out over the bay, and came back, and sat down." },
     { s: 'kazuha', f: 'neutral', t: "For the friend. The one who follows. In Japan we leave a little rice. My grandmother always did." },
@@ -954,8 +954,8 @@
     { s: 'jaehyun', f: 'neutral', t: "Number nine. Listen again. The man says he'll *come by after work*. Not *come back*. *Come by.* It's a trap. They want you to pick C." },
     { n: "He said it in English. Then in slow careful Japanese. The boy with the shaved head listened to the recording again with his eyes shut and his whole face screwed up, and then opened his eyes and circled B, and Jaehyun said *yes*, and the boy looked at him like he'd been handed a winning lottery ticket." },
     { n: "She stood in the door. Jaehyun saw her. He held up a finger, *one minute*, without taking his eyes off the paper." },
-    { n: "He'd been tutoring the boy since Thursday, it turned out. Since the boy, whose name was Ishida and who had a place at a university in Osaka riding on his English score, had come up to him in the shoe lockers and asked, in very bad English, very red in the face, whether it was true that he was from America. Jaehyun had said *yes*, which was true in one way and not in any of the others, and had been sitting beside him every lunch since, with one earbud each, doing the listening section." },
-    { n: "Ishida went to wash his face before fifth period. Jaehyun leaned back in the borrowed chair and stretched, and his back cracked, and he looked older than he was, the way he'd looked older than he was in the hospital corridor in November, sitting by his father on a bench for nine days." },
+    { n: "He'd been tutoring the boy since Thursday, it turned out. Since the boy, whose name was Hirano and who had a place at a university in Osaka riding on his English score, had come up to him in the shoe lockers and asked, in very bad English, very red in the face, whether it was true that he was from America. Jaehyun had said *yes*, which was true in one way and not in any of the others, and had been sitting beside him every lunch since, with one earbud each, doing the listening section." },
+    { n: "Hirano went to wash his face before fifth period. Jaehyun leaned back in the borrowed chair and stretched, and his back cracked, and he looked older than he was, the way he'd looked older than he was in the hospital corridor in November, sitting by his father on a bench for nine days." },
     { s: 'jaehyun', f: 'neutral', t: "He's going to pass. He's going to get a sixty. Maybe a sixty-five. Last week he was getting forties." },
     { s: 'solar', f: 'neutral', t: "You like it." },
     { s: 'jaehyun', f: 'neutral', t: "...I like that it's got a number. Saturday he'll get a number, and in March he'll go to Osaka, and it'll be because of the number. Something's going to happen to somebody in this building on a date. A good thing. That I helped with." },
@@ -965,15 +965,15 @@
     { n: "He said the last part in their father's voice. Not mocking. Just to hear it again." },
     { choose: [
       { t: "What would you have put?", flag: 'eqx-sd-cram-asked', then: [
-        { n: "He thought about it for a long time. Ishida's earbud was still in his hand, the wire trailing, tinny, the recording still going, a man on a train platform telling a woman he'd come by after work." },
+        { n: "He thought about it for a long time. Hirano's earbud was still in his hand, the wire trailing, tinny, the recording still going, a man on a train platform telling a woman he'd come by after work." },
         { s: 'jaehyun', f: 'neutral', t: "...Something with a track in it. Something where nobody looks at a balance sheet, they look at a stopwatch." },
         { s: 'jaehyun', f: 'serious', t: "Don't tell him. I want to tell him myself. I want to see his face do the thing it did last night again." }
       ] },
       { t: "(Put the earbud in. Do number ten with him.)", then: [
         { n: "She took the earbud and put it in. He rewound the tape. They listened to number ten together, a woman asking for directions to a station, and he circled the answer with his pencil without looking, and she circled the same one on the edge of the desk with her finger, and he laughed, the short real one, which she hadn't heard from him since the autumn." }
       ] },
-      { t: "Ishida's lucky.", then: [
-        { s: 'jaehyun', f: 'neutral', t: "Ishida's *good*. He just didn't know it. Somebody needed to sit next to him and say *B* at the right time." },
+      { t: "Hirano's lucky.", then: [
+        { s: 'jaehyun', f: 'neutral', t: "Hirano's *good*. He just didn't know it. Somebody needed to sit next to him and say *B* at the right time." },
         { s: 'jaehyun', f: 'neutral', t: "...That's most people, I think. That's what I've worked out this year." }
       ] }
     ] },
@@ -994,11 +994,11 @@
     { s: 'junkyu', f: 'happy', t: "Setsubun's tomorrow! The demon festival! You throw beans at the demon and you yell *demons out, luck in*, and then the demon runs away! It's so good. Japan is so good. Why don't we have this?" },
     { s: 'asahi', f: 'neutral', t: "We do have this. It's just different. You've had this explained to you four times." },
     { s: 'junkyu', f: 'neutral', t: "Not with *masks*." },
-    { n: "Junpei had had the idea first, at the dorm, a week ago: a tiger mask, for the beans. It was in poor taste, Yukari had told him, and he'd said that was the point, you laughed at the thing so it couldn't get you, and everybody had laughed anyway, too loudly, the way you laugh in a waiting room. The Club had heard about it from Jihoon and decided to do their own, properly, at school, with glue." },
+    { n: "Junpei had been talking about it at the dorm all week: a tiger mask, for the beans. It was in poor taste, Yukari had told him, and he'd said that was the point, you laughed at the thing so it couldn't get you, and nobody had laughed, and nobody had believed he'd actually make one. The Club had heard about it from Jihoon and decided to do their own, properly, at school, with glue." },
     { n: "Junkyu's mask was enormous and red and had three horns. Jaehyuk's was black and had no face, just a mouth. Asahi was painting his very slowly and seriously, a traditional one, blue, from a picture on his phone, with the scowl exactly right. Hyunsuk hadn't started. He had the cardboard on his knee and the scissors in his hand and he was looking at the field." },
     { s: 'solar', f: 'neutral', t: "You haven't cut yours." },
     { s: 'hyunsuk', f: 'neutral', t: "I'm deciding what it is. You've got to know what you're throwing beans at. Otherwise it's just a guy in a mask." },
-    { n: "Three weeks since the field. Their hands were taped across the palms too, all four of them, like everyone's; Solar could see the white edges of it at Junkyu's wrists, under the paint. None of them had been in the rows. Nobody could say why, exactly, and nobody tried; they'd only been the ones pulling, all night, other people out, and Asahi hadn't spoken for a day afterwards, and Junkyu had cried in the guesthouse kitchen in front of everyone and then made toast for twenty people." },
+    { n: "Two weeks since the field. Their hands were taped across the palms too, all four of them, like everyone's; Solar could see the white edges of it at Junkyu's wrists, under the paint. None of them had been in the rows. Nobody could say why, exactly, and nobody tried; they'd only been the ones pulling, all night, other people out, and Asahi hadn't spoken for a day afterwards, and Junkyu had cried in the guesthouse kitchen in front of everyone and then made toast for twenty people." },
     { ifFlag: 'dead.cherry', then: [
       { n: "There was a fifth mask. Junkyu had made it first, before his own. It was small and neat and white, with a cat's ears, and he'd drawn a single line along each eye, swept up at the end, very carefully, with the black, like liner. It was propped against the rail on the landing, facing out, and nobody had said anything about it, and nobody was going to throw any beans at it." },
       { n: "Jihoon hadn't been to the library since the twentieth. The corner table was empty. The librarian had left the chairs turned." }
@@ -1071,7 +1071,7 @@
     ] },
     { n: "Hanni, writing. Always writing. A notebook with a name on every page." },
     { s: 'minji', f: 'neutral', t: "I watched it. The hall. From April." },
-    { n: "She said it from the chair, with the camera still up, in the middle of 3-F eating its lunch, very quietly, in Korean, so that only the exchange students and S.E.E.S. would understand." },
+    { n: "She said it from the chair, with the camera still up, in the middle of 3-F eating its lunch, very quietly, in Korean, so that only the exchange students would understand." },
     { s: 'minji', f: 'neutral', t: "Twenty-two minutes. Last night. All of it. And then the May one, straight after. Thirty-one minutes. Fuuka's sausages. The clock. Toast." },
     { ifFlag: 'eqx-sd-reel-filmed', then: [
       { s: 'minji', f: 'happy', t: "*Toast. Akihiko burned it.* I watched that one fifty times, like I said. I'm not joking. I counted." }

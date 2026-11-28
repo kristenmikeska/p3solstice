@@ -58536,6 +58536,54 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/art/walk/solar-walk-0..5.webp",
    "placement": "Equinox art 38 (solar: walk) — Kat's edit"
+  },
+  {
+   "batch": 195,
+   "source": "Equinox/eq-jump-aigis.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "c101f71c195365e9158f8227c80c8cf4c38106c9a1328dbe7af3c44b4349a364",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/aigis-jump-0..5.webp",
+   "placement": "Equinox art 38 (aigis: jump)"
+  },
+  {
+   "batch": 195,
+   "source": "Equinox/eq-run-aigis.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "5c0c731496aae954dcb633ced5a15e00cbe75bf79b6f5244dbd7fa40762896cb",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/aigis-run-0..5.webp",
+   "placement": "Equinox art 38 (aigis: run)"
+  },
+  {
+   "batch": 195,
+   "source": "Equinox/eq-ladder-aigis.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "e15601372892ce3b9ccf2cf5c07268a91801c74cc2c1a6a978d98e5672382065",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/aigis-climb-0..5.webp",
+   "placement": "Equinox art 38 (aigis: ladder)"
+  },
+  {
+   "batch": 195,
+   "source": "Equinox/eq-ladder-junpei.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "0b78488c7e92cc06e2a40e5ecc596c26e7aa5b2cd6c6235b59a263b69a154b7a",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/junpei-climb-0..5.webp",
+   "placement": "Equinox art 38 (junpei: ladder)"
   }
  ],
  "batch1Validation": {

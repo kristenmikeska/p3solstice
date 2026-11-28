@@ -322,9 +322,9 @@
     ] },
     { n: "Pencils down. The room let out the breath it had been holding for four days, and stood up into the end of term, chairs and bags and somebody shouting about karaoke. The substitute collected the papers row by row with her eyes on the floor." },
     { place: 'Gekkoukan High · Classroom 3-F', time: 'After School', bg: 'gekkoukan-classroom-evening', music: 'tender', soft: true },
-    { n: "By half past three it was only them. The four desks pushed together by the window, the way they'd been pushed since April. Junpei sitting on his, not at it, with his feet on the chair. The early red of a December afternoon coming in low across the room and lying on the floor in long bars." },
+    { n: "By half past three it was only them. The desks pushed together by the window, the way they'd been pushed since April. Junpei sitting on his, not at it, with his feet on the chair. The early red of a December afternoon coming in low across the room and lying on the floor in long bars." },
     { ifFlag: 'dead.aigis', then: [
-      { n: "Three of them, and the fourth desk pushed in with the others anyway, its chair tucked under, nothing on it. Nobody had moved it. Nobody was going to." }
+      { n: "Four of them. Nobody had pulled over the desk from by the door, the one with the milk bottle on it, its chair tucked under. Nobody was going to. That was where she'd have stood anyway." }
     ] },
     { s: 'junpei', f: 'neutral', t: "...So what'd everybody put. For fifteen. I'll go first. I'm brave. I put *manners*." },
     { s: 'yukari', f: 'neutral', t: "Junpei." },
@@ -356,7 +356,7 @@
         { n: "Nobody said anything. The substitute stood with the folder against her chest and looked at it with them for a minute in the red light. Then she went out, and closed the door very gently, and Solar heard her stop in the corridor outside, and stand there, and then go on." }
       ] }
     ] },
-    { n: "They went home together, the four of them, the long way, Haechan a step behind Solar on her left, saying nothing, which made five. At the gate Fuuka stopped and took her notebook out and, standing in the cold with her bag between her feet, copied the hills from memory. All of them. And the tree at the end, and the word beside it, and nothing hanging in it at all." }
+    { ifFlag: 'dead.aigis', then: [{ n: "They went home together, the four of them, the long way, Haechan a step behind Solar on her left, saying nothing, which made five. At the gate Fuuka stopped and took her notebook out and, standing in the cold with her bag between her feet, copied the hills from memory. All of them. And the tree at the end, and the word beside it, and nothing hanging in it at all." }], else: [{ n: "They went home together, the five of them, the long way, Haechan a step behind Solar on her left, saying nothing, which made six. At the gate Fuuka stopped and took her notebook out and, standing in the cold with her bag between her feet, copied the hills from memory. All of them. And the tree at the end, and the word beside it, and nothing hanging in it at all." }] }
   ] },
 
   // ── 12/28 · the pockets ─────────────────────────────────────────────────────────────────────────────────────────────

@@ -1020,3 +1020,1138 @@
     if (x.dayInvite) Object.assign(x.dayInvite, { yes: o.dayYes, sorry: o.daySorry });
   });
 })();
+
+/* ── Time together between ranks (Nov 27 2026 sweep, life sim) ──
+   Every Equinox link but Haechan (haechan-presence.js gives him his own) had no `hangouts`, so whenever a rank scene left the
+   meter short, time with them played the engine's one generic line ("They talked about nothing in particular"). These are
+   their own: two each, at their map spot, in their home slot. They're written to hold on any date the link can be met, so
+   nothing seasonal unless an { ifAfter } / { ifBefore } guards it; nobody who can die is named in somebody else's hangout;
+   the parents' lines for the mothers sit behind MOM() (shown before the equinox, and again once they're back on 11/22).
+   Merged through FEMC_GAME_LINK_EXTRAS (core.js indexLinks concatenates arrays onto the link's own).
+   Also here: afterMax for Haechan, Akihiko and Jungwon (they had none, so between rank 10 and the next rank's February date,
+   and after rank 15, core.js linkStatus hid them as 'max': the main romance vanished from the map for up to two weeks in late
+   January). Flags: none set; reads eqx-equinox / eqx-1122 (events) only.
+   [INVENTED — confirm]: everything in these scenes that isn't already in the link files (Junpei's couch rules, Aigis's
+   tomato log, the Hagakure cook's spare stool, Jaehyun's step counts, Danielle's coffee tab card, Chaewon's spare counter,
+   Mrs. Oka's button tin, etc.). */
+(() => {
+  const X = (window.FEMC_GAME_LINK_EXTRAS ||= {});
+  const add = (id, key, list) => { const x = (X[id] ||= {}); x[key] = [...(x[key] || []), ...list]; };
+  const N = n => ({ n });
+  const T = (s, f, t) => (f ? { s, f, t } : { s, t });
+  const C = (...opts) => ({ choose: opts });
+  const O = (t, notes, then) => ({ t, notes, then: then || [] });
+  // The mothers are taken on 9/23 (eqx-equinox) and come back on 11/22 (eqx-1122): their lines only while they're here.
+  const MOM = (lines, gone) => ({ ifEvent: 'eqx-equinox', then: [{ ifEvent: 'eqx-1122', then: lines, else: gone || [] }], else: lines });
+
+  /* ── S.E.E.S. ── */
+  add('akihiko', 'hangouts', [
+    [ N("Akihiko was stretching against the rail at the end of the pier with his stopwatch hanging off his wrist by its cord, and it was beeping, every few seconds, a thin electronic complaint nobody had asked for, and he was ignoring it with the whole of his face."),
+      T('akihiko', 'neutral', "It does that. It's been doing that since Thursday. I've pressed every button. I think it's beeping at me personally."),
+      N("The bay behind him was flat and gray and very wide, and the gulls stood on the bollards facing the wind, and Solar caught herself counting the boards between her shoes and the edge, the way everybody in the dorm counted things now."),
+      C(O("(Take the watch and fix it.)", 3, [
+          N("It took her about four seconds. There was a little button on the side he had clearly never noticed, and when she pressed it the beeping stopped and the pier went very quiet, only the water slapping the posts underneath."),
+          T('akihiko', 'surprised', "...What did you do."),
+          T('akihiko', 'happy', "Don't tell me. I don't want to know. Time me. One length. You're the watch now."),
+          { ifRoute: 'romance', then: [N("When he came back he didn't take the watch. He took her wrist, the one with the watch on it, and turned it over to read the time, and then forgot to let go.")] }
+        ]),
+        O("Maybe it's telling you to stop.", 2, [
+          T('akihiko', 'neutral', "Everything's telling me to stop. The doctor. Mitsuru. My knees, a little. It's a very popular opinion this year."),
+          T('akihiko', 'happy', "I'll stop when it's right. One more. Count me in.")
+        ])) ],
+    [ N("He wasn't running. He was sitting on the end of the pier with his legs over the edge and two bottles of water beside him, one already open, one for her, as though he'd been sure enough that she'd come that he'd bought it before he knew."),
+      T('akihiko', 'neutral', "Sit. I'm doing nothing. I'm told it's good for me. I'm very bad at it, so I need a witness."),
+      N("They sat. The sun went down behind the city and turned the windows on the far shore into a row of little fires, and for a while nobody said anything, and it was, she noticed, the longest he'd stayed still in front of her all year."),
+      C(O("(Do nothing with him. Properly.)", 3, [
+          N("She lay back on the warm boards. After a minute he did too, stiffly, like a man lowering himself into cold water, and they looked at the sky until it went from gold to the dark blue that came before the stars, and his breathing slowed, and slowed, and evened out."),
+          T('akihiko', 'neutral', "...Huh. That's what that's like.")
+        ]),
+        O("You're tapping your foot.", 2, [
+          T('akihiko', 'surprised', "I'm not."),
+          N("He was. He looked down at it as if it belonged to somebody else, and stopped it with his hand, and laughed, short, at himself."),
+          T('akihiko', 'happy', "Okay. Ten more minutes. Then I'm running home and you're not stopping me.")
+        ])) ]
+  ]);
+
+  add('shinjiro', 'hangouts', [
+    [ { ifBefore: '5/29', then: [
+        N("The ward smelled of disinfectant and somebody's oranges, and Shinjiro was sitting up in the bed by the window with a tray across his knees and a plastic spoon in his right hand, eating rice one grain at a time, on purpose, because the therapist had said it was good for his grip and he'd decided to hate her about it slowly."),
+        T('shinjiro', 'neutral', "Don't watch. It's not a show."),
+        T('shinjiro', 'neutral', "...Fine. Watch. Tell me if it's getting faster. Nobody else in here tells me anything.")
+      ], else: [
+        N("The kitchen was hot and the window was fogged and something was going in the big pot that made the whole first floor smell like garlic and patience, and Shinjiro was at the stove with his sleeves pushed up, stirring with his right hand, and not with his left, which she noticed, and didn't say."),
+        T('shinjiro', 'neutral', "You're here. Good. Cut the scallions. Thin. Thinner than that. Okay, that."),
+        T('shinjiro', 'neutral', "Nobody in this house eats when they should. I'm not saying I'm fixing it. I'm saying there's a pot.")
+      ] },
+      C(O("(Stay and keep him company. Don't help unless he asks.)", 3, [
+          N("She sat in the chair by the door with her knees up and didn't help, and after a while he stopped glancing at her to check whether she was about to, and talked instead, a little, about nothing, in that low voice that sounded like it was always coming from the next room."),
+          T('shinjiro', 'neutral', "...You're all right to have around. Don't let it go to your head."),
+          { ifRoute: 'romance', then: [N("When she got up to go he caught the end of her sleeve between two fingers, very briefly, the way you'd check a thread was still attached, and let it go.")] }
+        ]),
+        O("You're doing better.", 2, [
+          T('shinjiro', 'neutral', "Tch. Says who."),
+          T('solar', null, "Says the spoon."),
+          N("He looked at it. Then at her. The corner of his mouth went somewhere it didn't usually go."),
+          T('shinjiro', 'neutral', "...Spoon talks too much.")
+        ])) ],
+    [ N("He was in the chair by the door with his coat on and his collar up, even indoors, even in the warm, and his eyes shut, and she thought he was asleep until he said her name without opening them."),
+      T('shinjiro', 'neutral', "I can hear you thinking. Sit down or go."),
+      N("She sat. Somewhere upstairs somebody was arguing with the television and Koromaru's claws went past on the landing, tick tick tick, and the house sounded the way a house was supposed to sound, which in this town was its own small miracle."),
+      C(O("(Sit with him and say nothing at all.)", 3, [
+          N("They said nothing for a long time. It was, she thought, his favorite kind of conversation, and he was good at it, better than anyone, and when he finally opened his eyes he looked at her the way he'd look at a pot that had come out right."),
+          T('shinjiro', 'neutral', "...Yeah. That.")
+        ]),
+        O("Can't sleep?", 2, [
+          T('shinjiro', 'neutral', "I sleep fine. It's the waking up. This place is louder than the hospital. Better, but louder."),
+          T('shinjiro', 'neutral', "Go eat something. There's a plate in the fridge with your name on it. Literally. Aki wrote it. Badly.")
+        ])) ]
+  ]);
+
+  add('mitsuru', 'hangouts', [
+    [ N("Mitsuru had a folder open on the café table and a pen uncapped and a cup of coffee going cold at exactly the rate she'd planned for, and she closed the folder when Solar sat down, not quickly, the way you close a door on a room you'd rather not have a guest see untidy."),
+      T('mitsuru', 'neutral', "Group business. Very dull. Tell me something that isn't."),
+      N("Down on the concourse the evening crowd went past under the terrace, commuters and students and a man with a cello case, and Mitsuru watched them all the way to the gates, every one, as if she were keeping a register in her head that no one had asked her to keep."),
+      C(O("(Tell her something small and stupid that happened today.)", 3, [
+          N("She told her about the vending machine at school that gave out two cans if you kicked it in the right place, and the whole dorm's theory about it, and Mitsuru listened with total gravity, and asked which place, and wrote it down in the margin of a Kirijo report in very small handwriting."),
+          T('mitsuru', 'happy', "For the maintenance budget. Obviously.")
+        ]),
+        O("You don't have to close it for me.", 2, [
+          T('mitsuru', 'serious', "I know. I close it for me. One hour a week I'd like to be somebody who isn't reading that."),
+          T('mitsuru', 'neutral', "Drink your coffee. I ordered it before you arrived. I'm told that's presumptuous. It's also correct.")
+        ])) ],
+    [ N("She was looking at her watch. Not checking the time: looking at it, the face of it, the second hand going round, with a small line between her eyebrows that Solar had learned meant Mitsuru was having a feeling and filing it."),
+      T('mitsuru', 'neutral', "It loses four seconds a day. I had it serviced. It still loses four seconds a day. The man says there's nothing wrong with it."),
+      T('mitsuru', 'neutral', "I don't like things I can't account for. You'll have noticed."),
+      C(O("(Set yours four seconds slow, to match.)", 3, [
+          N("She did it right there at the table, fiddling with the crown of her own cheap watch, and held it up beside Mitsuru's, and they ticked together, exactly, wrong together, and Mitsuru looked at the two of them for a long moment without saying anything at all."),
+          T('mitsuru', 'happy', "...That's not a solution. That's sabotage."),
+          T('mitsuru', 'happy', "Leave it.")
+        ]),
+        O("Some things just run a little behind.", 2, [
+          T('mitsuru', 'serious', "Not this year. This year I'd like everything exactly on time."),
+          N("She said it lightly, and drank her coffee, and the line between her eyebrows didn't go anywhere.")
+        ])) ]
+  ]);
+
+  add('yukari', 'hangouts', [
+    [ N("The range smelled of cut grass and wax and the dry wood of the bows on the rack, and Yukari was shooting alone, the last of her club gone home, every arrow going into the target with a sound like somebody closing a book, and she didn't turn round when Solar came in, she just said, \"Sit,\" and drew again."),
+      T('yukari', 'neutral', "Three more. Then I'm done. Then you can tell me whatever face that is."),
+      C(O("(Sit on the step and watch her shoot.)", 3, [
+          N("She watched. Yukari was good, she'd always been good, but this year there was something else in it, a stillness at full draw that went on a fraction too long, as though she were waiting for something to step in front of the target, and then the arrow went, clean, dead center."),
+          T('yukari', 'happy', "...Okay. That one was for you. Don't let it go to your head.")
+        ]),
+        O("Can I try?", 2, [
+          T('yukari', 'surprised', "You? Last time you tried you hit the netting. The netting's still got a dent in it."),
+          N("She handed over the bow anyway and stood behind her and fixed her elbow, and her feet, and her shoulders, and her elbow again, and the arrow went into the netting, and Yukari laughed so hard she had to sit down."),
+          T('yukari', 'happy', "There it is. Welcome back. It missed you.")
+        ])) ],
+    [ N("Yukari was sitting on the edge of the range's veranda with her phone in her hand and her thumb hovering, and she put it face down on the boards the moment she saw Solar, too fast, and then looked annoyed at herself for doing it too fast."),
+      T('yukari', 'neutral', "It's nothing. It's my mom. She texted. I'm deciding whether to be a person about it."),
+      T('yukari', 'neutral', "She's fine. She's always fine. That's the thing about her. She's fine in a way that makes you want to throw your phone in a lake."),
+      C(O("(Sit beside her. Let her decide.)", 3, [
+          N("She sat. Yukari turned the phone over, and read the text again, and typed something, and deleted it, and typed something shorter, and sent it before she could stop herself, and then put her head on Solar's shoulder for exactly one second, hard, like a headbutt, and sat up."),
+          T('yukari', 'neutral', "...I said thanks. That's all. That's a lot, for me.")
+        ]),
+        O("You don't have to answer tonight.", 2, [
+          T('yukari', 'sad', "I know. That's the problem. I never have to. And then a year goes by."),
+          T('yukari', 'neutral', "Okay. Tomorrow. Remind me. Don't actually remind me.")
+        ])) ]
+  ]);
+
+  add('aigis', 'hangouts', [
+    [ N("Aigis was crouched by Fuuka's planters at the edge of the roof with a notebook open on her knee, looking at the plants with the same unblinking attention she gave the street at night, and writing something down after every leaf."),
+      T('aigis', 'neutral', "Solar-san. I am logging the planters. Fuuka-san did not ask me to. I decided it was a thing that should be watched."),
+      T('aigis', 'neutral', "Nothing on this roof has changed in four days. That is good. I like a thing that does what it did yesterday."),
+      C(O("(Crouch down and help her log them.)", 3, [
+          N("They logged them together. Aigis read out heights to the millimeter and Solar wrote them in, and when she got bored she started adding little notes, *looks happy*, *needs a friend*, and Aigis read them over her shoulder and said nothing, and then, on the next line, in her own perfect upright hand, wrote *is being watched over*."),
+          T('aigis', 'neutral', "That is also data.")
+        ]),
+        O("What happens if one changes?", 2, [
+          T('aigis', 'serious', "Then I will write that down too. And I will tell you. That is our arrangement."),
+          N("She closed the notebook. The wind came across the roof and the laundry lines swung, and Aigis put her hand flat on the notebook's cover as though it might blow away, and kept it there.")
+        ])) ],
+    [ N("She was standing at the rail with her hands folded in front of her, looking out over Iwatodai the way she always did, as if the town were a sentence she was reading very carefully for mistakes, and when Solar came to stand next to her she said, without looking round, \"Two hundred and six windows lit.\""),
+      T('aigis', 'neutral', "I count them. Every evening. It is not a census. It is a habit. Hanni-san says everyone needs a habit that does not help anyone."),
+      C(O("Count them with me.", 3, [
+          N("They counted. Aigis was faster, obviously, but she slowed for Solar without being asked, and waited at each block for her to catch up, and when they got to the end Solar was eleven short and Aigis said that was within tolerance, and then, after a moment, that she was glad not to be counting alone."),
+          T('aigis', 'neutral', "Two hundred and six. And one on the roof. That is me. And one beside it.")
+        ]),
+        O("(Just stand there with her.)", 2, [
+          N("She stood. The windows went on and off below them, one by one, like a slow switchboard, and Aigis didn't count them out loud anymore, but Solar could see her lips move, very slightly, every time one changed."),
+          T('aigis', 'neutral', "Thank you. It is easier with company. I do not know why. I am logging that as well.")
+        ])) ]
+  ]);
+
+  add('junpei', 'hangouts', [
+    [ N("Junpei had the couch, all of it, his feet on one arm and his head on the other and a bag of consommé chips on his chest rising and falling with his breathing, and the baseball was on with the sound down, and he was narrating it himself, badly, in a commentator's voice that kept cracking."),
+      T('junpei', 'happy', "And Iori steps up. The crowd goes wild. The crowd is one girl in the doorway. The crowd is judging him. Sit down, crowd, you're blocking the strike zone."),
+      C(O("(Lift his feet, sit down, put them back on your lap.)", 3, [
+          N("She lifted his feet and sat and put them back on her lap, and he let her, and went on commentating, and around the seventh inning he stopped doing the voice and just talked, about the game, about his dad's team, about how the bullpen was a disaster and how he'd loved this exact disaster since he was six."),
+          T('junpei', 'neutral', "...This is nice. Don't make it a thing. It's a nice thing. It's not a thing.")
+        ]),
+        O("Who's winning?", 2, [
+          T('junpei', 'surprised', "Winning? Sol. Sol. Nobody's winning. It's the Tigers. Nobody's been winning since 1985. That's not the point of baseball."),
+          T('junpei', 'happy', "The point is you show up anyway. Every night. That's the whole sport. Here. Have a chip. Have two. I'm generous in defeat.")
+        ])) ],
+    [ N("The notebook was open on his knee, the spiral one, and he had a pen in his teeth and was drawing a grid, lines and lines of it, very straight for Junpei, with initials down the side, and he slapped it shut when she came in, and then opened it again, because it was her, and shrugged."),
+      T('junpei', 'neutral', "Who's in, who's out. Every night. It's dumb. It's just, if I write it down I sleep better. Don't tell Yuka-tan. She'll be nice about it. I can't handle nice."),
+      C(O("(Sit next to him and check the grid for tonight.)", 3, [
+          N("They went down it together, name by name, room by room, everybody in, everybody home, and he ticked each box with a little flourish, and at the bottom, in the last row, she saw her own initial and a tick that had already been made, darker than the others, gone over twice."),
+          T('junpei', 'neutral', "...Did yours first. Obviously. You're the one who goes missing. No offense.")
+        ]),
+        O("It's not dumb.", 2, [
+          T('junpei', 'neutral', "It's a little dumb. It's dumb and it works. That's my whole brand, Sol. That's the Iori method."),
+          N("He clicked the pen. Clicked it again. Looked at the grid for a long second and then at the front door, as though it might have something to say about it.")
+        ])) ]
+  ]);
+
+  add('ken-koromaru', 'hangouts', [
+    [ N("Koromaru saw her first, the way he always did, and came across the playground at a dead run with the ball in his mouth and his whole back half going, and dropped it at her feet and sat, very correctly, and looked up at her with an expression of complete and unshakable faith."),
+      T('ken', 'neutral', "He's been waiting. He doesn't wait for me like that. I'm trying not to be hurt. I'm a little hurt."),
+      C(O("(Throw the ball. As far as you can.)", 3, [
+          N("She threw it. It went, by her standards, a very long way, over the swings and into the long grass by the shrine wall, and Koromaru went after it like he'd been fired out of something, and Ken watched him go with his hands in his pockets and smiled the smile he didn't do in front of adults."),
+          T('ken', 'happy', "That was a good one. That was better than Akihiko-san. Don't tell him I said that.")
+        ]),
+        O("(Give the ball to Ken instead.)", 2, [
+          N("She held it out to Ken. He looked at it, and then at her, and then took it and threw it, a tidy, sensible throw, and Koromaru went after it anyway as though it were the best throw ever made."),
+          T('ken', 'neutral', "...Thank you. He likes it more when it's you. But I like throwing it. I didn't know that till now.")
+        ])) ],
+    [ N("Ken was on the bench doing homework with the textbook balanced on his knees and Koromaru lying across his feet like a warm rug, and he looked up with the particular relief of somebody who has been stuck on question seven for twenty minutes and is too proud to say so."),
+      T('ken', 'neutral', "Solar-san. Hypothetically. If a train leaves Iwatodai at four and another leaves Port Island at a quarter past. Hypothetically."),
+      C(O("(Sit down and work it out with him.)", 3, [
+          N("They worked it out. It took longer than it should have, because Solar got it wrong first and had to admit it, and Ken was very gracious about it in a way that made it worse, and Koromaru put his chin on the textbook halfway through and refused to move it."),
+          T('ken', 'happy', "Four thirty-eight. We got it. You can tell Akihiko-san you helped. He says you're bad at maths. I'll say you're medium.")
+        ]),
+        O("Have you asked anyone at the dorm?", 2, [
+          T('ken', 'serious', "Everyone's busy. Everyone's always busy now. It's okay. I'm good at doing things myself."),
+          N("He said it the way he said everything, very sensibly, and Koromaru lifted his head off Ken's feet and looked at Solar, and she could have sworn the dog looked worried."),
+          T('ken', 'neutral', "...But if you're not busy. I wouldn't mind.")
+        ])) ]
+  ]);
+
+  add('fuuka-chenle', 'hangouts', [
+    [ N("The command room was dark except for the screens, and the two of them were sitting side by side in the glow, Fuuka with her headphones round her neck and Chenle with one ear in and one ear out, and they were eating the same bag of rice crackers without looking at it, reaching in at the same time and not colliding, which was, Solar thought, its own kind of radar."),
+      T('chenle', 'neutral', "Don't talk. We're listening. Okay. You can talk. We're always listening, it's fine. Fuuka, say the thing."),
+      T('fuuka', 'neutral', "...The house sounds nice tonight. Everybody's in their rooms. That's all. That's the thing."),
+      C(O("(Sit on the floor between their chairs and listen too.)", 3, [
+          N("She sat on the carpet with her back against the desk and shut her eyes and listened to the dorm the way they did, the pipes, a door, somebody laughing two floors down, the tick of the old radiator, and Chenle narrated it under his breath like a nature program, and Fuuka laughed, quietly, every time he got one wrong."),
+          T('fuuka', 'happy', "That was Yukari-chan's door, not Akihiko-senpai's. Chenle. Honestly.")
+        ]),
+        O("What does it sound like when it's not nice?", 2, [
+          N("They looked at each other. Neither of them answered for a second, and in that second the radiator ticked, and something on the street went past that might have been a car."),
+          T('chenle', 'serious', "Quieter. It goes quieter. That's how you know."),
+          T('fuuka', 'neutral', "But not tonight. Tonight it's loud. Have a cracker.")
+        ])) ],
+    [ N("Chenle had his feet up on the desk and a dorm map spread across his knees, the one Fuuka kept in pencil, and he was adding to it, small careful arrows, and Fuuka was leaning over his shoulder correcting the arrows with an eraser almost as fast as he made them."),
+      T('fuuka', 'neutral', "He keeps drawing the stairs on the wrong side. Every time."),
+      T('chenle', 'neutral', "They're on the wrong side in my head. In my head this is a different building. A bigger one. With worse carpet."),
+      C(O("(Take the pencil and draw the stairs where they are.)", 3, [
+          N("She drew them where they were, and then, because it felt right, drew three little figures on the landing, one with headphones, one with an ear out, one in between, and Fuuka went pink and Chenle took a picture of the map with his phone before anybody could rub it out."),
+          T('chenle', 'happy', "That's the official version now. That's in the archive. Nobody touch it.")
+        ]),
+        O("Maybe it's both buildings.", 2, [
+          T('chenle', 'neutral', "...Yeah. Maybe. That's worse, though. Then which stairs do I run down."),
+          T('fuuka', 'serious', "Whichever ones I tell you. That's what I'm for.")
+        ])) ]
+  ]);
+
+  add('rio-saori', 'hangouts', [
+    [ N("Rio was serving at nothing, ball after ball into the empty far court, the hard flat sound of it going off the fence like a door slamming over and over, and Saori was on the bench under the eaves with her gray notebook open, writing something down after every serve without looking up."),
+      T('rio', 'neutral', "She's counting my faults. She says she's not. She's counting my faults."),
+      T('saori', 'neutral', "I'm counting the good ones. There are fewer. It's quicker."),
+      C(O("(Pick up a racket and return one.)", 3, [
+          N("She didn't return it. She got a racket on it, which was something, and it went straight up into the air and came down on the bench next to Saori, who didn't flinch, just turned the page and wrote something, and Rio laughed so hard she had to put her hands on her knees."),
+          T('rio', 'happy', "Okay. Okay, that's going in the notebook. Write that down, Saori. Write *senpai has one serve and it's for birds*.")
+        ]),
+        O("(Sit with Saori and watch.)", 2, [
+          N("She sat on the bench. Saori tilted the notebook very slightly toward her, an invitation, and Solar saw that it wasn't faults at all, it was dates and times and the weather, every day since April, in tiny neat columns, and at the bottom of each day the same word: *here*."),
+          T('saori', 'neutral', "In case. You know. In case anybody forgets again.")
+        ])) ],
+    [ N("They were sharing a can of something warm from the machine by the gym, passing it back and forth on the bench, and stopped talking the second Solar came round the corner, the way two people stop when they've been talking about you."),
+      T('rio', 'neutral', "We weren't talking about you."),
+      T('saori', 'neutral', "We were. A little. Good things. Mostly."),
+      C(O("Mostly?", 3, [
+          T('rio', 'neutral', "She said you look tired. I said you always look tired. She said not like this."),
+          N("Saori held out the can without a word. Solar drank from it. It was corn soup, which she hadn't expected, and it was too sweet, and it was the warmest thing she'd had all day."),
+          T('saori', 'neutral', "We could walk you home. We were going that way anyway. We weren't. We are now.")
+        ]),
+        O("(Sit down between them and steal the can.)", 2, [
+          N("She sat between them and took the can and drank most of it, and Rio objected loudly on principle and Saori didn't object at all, and for a while the three of them sat looking at the empty courts in the late light, three girls on a bench, which was the most ordinary thing in the world."),
+          T('rio', 'happy', "You owe me a can. I'm writing it down. Saori, write it down.")
+        ])) ]
+  ]);
+
+  /* ── The Syracuse crowd ── */
+  add('minji', 'hangouts', [
+    [ N("Minji was lying on her stomach on the grass at Seaside Park with the camera propped on her bag and her eye to the viewfinder, absolutely still, the way she went still when the light was doing something she didn't want to miss, and she lifted one hand off the grass without looking and patted the space beside her."),
+      T('minji', 'neutral', "Don't talk. Don't move. Okay. Move a little. Get down here. Look."),
+      N("Solar got down. Through the little screen the sea was the same sea, gray and gold, and a man was walking a very small dog along the wall, and the dog had stopped to look back at something, and the shot held on it, the dog looking back, the man not."),
+      C(O("(Look at what the dog is looking at.)", 3, [
+          N("She turned her head. There was nothing there. Just the path, and the lamps not on yet, and the long grass moving. Minji didn't look up from the camera, but her hand found Solar's sleeve on the grass and held on to it, lightly, and didn't let go until the man and the dog were gone."),
+          T('minji', 'neutral', "...Yeah. I know. I've got it on tape. I've got everything on tape. That's the point."),
+          { ifRoute: 'romance', then: [N("She let go of the sleeve eventually. She took Solar's hand instead, as if that were simply the next thing, and kept filming one-handed.")] }
+        ]),
+        O("It's a good shot.", 2, [
+          T('minji', 'happy', "It's a great shot. It's a great shot because you're not in it. Don't take that the wrong way."),
+          T('minji', 'happy', "Okay, take it a little the wrong way. Now turn round. You're in the next one.")
+        ])) ],
+    [ N("She was sitting on the sea wall with the camera in her lap, not filming, scrolling back through what she'd shot that week on the little screen, frame by frame, with her thumb, and she turned it so Solar could see when she sat down: the dorm lounge, Hanni asleep, Hyein mid-sentence, a hand that was Solar's, holding a cup."),
+      T('minji', 'neutral', "I go through it every night. In case something's in it that wasn't in the room. So far it's just you all being idiots. Which is good. That's the good result."),
+      C(O("(Lean on her shoulder and watch the whole week.)", 3, [
+          N("They watched the whole week, start to finish, on a screen the size of a playing card, and Minji did the voices for the silent parts, and at the end she stopped on a frame of Solar laughing at something off camera and didn't skip past it."),
+          T('minji', 'neutral', "That one's mine. I'm keeping that one."),
+          { ifRoute: 'romance', then: [N("She said it to the screen, not to Solar, which was how Solar knew she meant it.")] }
+        ]),
+        O("What if something is in it?", 2, [
+          T('minji', 'serious', "Then I'll have it. Then it can't be a thing that didn't happen. Then I'll show it to you, and you'll tell me I'm not crazy."),
+          T('minji', 'neutral', "You'd tell me. Right? Even if I was a little crazy.")
+        ])) ]
+  ]);
+
+  add('hanni', 'hangouts', [
+    [ N("Hanni had the window table at Chagall and two drinks already on it, one hers, one Solar's, the straws already in, and she was writing in a little planner with a pink pen, crossing things off very hard, the way you cross things off when the list has been getting longer than you like."),
+      T('hanni', 'neutral', "Sit. Drink. That one's yours. I know your order. I know everybody's order. It's a curse."),
+      T('hanni', 'neutral', "I'm doing the week. Who's on what night. Who needs reminding. Who needs reminding twice. You're a twice. Sorry."),
+      C(O("(Take the pink pen and cross off one thing for her.)", 3, [
+          N("She took the pen and found the item at the bottom, *buy Hyein the shampoo she likes*, and crossed it off, and then wrote *Solar will do it* next to it, and Hanni stared at it and then at her and her shoulders came down about two centimeters, which on Hanni was a whole holiday."),
+          T('hanni', 'happy', "...Okay. Okay. You're a once. You're promoted.")
+        ]),
+        O("Who reminds you?", 2, [
+          T('hanni', 'surprised', "Me? Nobody. I don't need it. I'm the one who does the reminding. That's the system."),
+          N("She stirred her drink with the straw. Went round once, twice."),
+          T('hanni', 'neutral', "...You could. Sometimes. Just like, drink water, Hanni. That sort of thing. I wouldn't hate it.")
+        ])) ],
+    [ N("For once Hanni wasn't working on anything. She was just sitting with her chin in her hand watching the mall go past the window, and when Solar sat down she didn't straighten up or start a sentence, she just slid the second drink across with one finger."),
+      T('hanni', 'neutral', "I'm taking a break. I'm allowed one. I read it somewhere. Don't look at me like that, I'm allowed."),
+      C(O("(Take a break with her. Don't say anything useful.)", 3, [
+          N("They took a break. They rated the people going past on the escalator, out of ten, for no reason, and Hanni gave everybody a seven and then felt bad and gave them all eights, and a boy in a giant coat got a ten from both of them and never knew, and she laughed, really laughed, with her head back."),
+          T('hanni', 'happy', "See? This is what breaks are for. I've been doing them wrong for years.")
+        ]),
+        O("Is Hyein okay?", 2, [
+          T('hanni', 'neutral', "She's fine. She's at the windows. She's being rude to a mannequin. She's fine."),
+          N("She said it twice, the second time to herself, and then took her phone out and checked it anyway, and put it away."),
+          T('hanni', 'neutral', "Okay. My break's over. That was a very short break. Ask me something not about her.")
+        ])) ]
+  ]);
+
+  add('hyein', 'hangouts', [
+    [ N("Hyein was standing in front of a boutique window with her arms folded, glaring at a mannequin in a cream trench coat with the expression of a judge who has already decided on the sentence, and she started talking the moment Solar was close enough to hear, as if they'd been in the middle of something."),
+      T('hyein', 'neutral', "Look at the belt. Look at it. Who did that. Who tied that belt and went home and slept at night."),
+      C(O("(Agree with her, loudly, in front of the shop girl.)", 3, [
+          N("She agreed, loudly. They took the belt apart together from the outside of the glass, the buckle, the length, the crime of the knot, until the girl inside the shop came to the window and looked at them, and then, very slowly, untied the belt and did it again, properly, and Hyein put both hands over her mouth."),
+          T('hyein', 'happy', "She heard us. She heard us! That's the best thing that's happened to me all week.")
+        ]),
+        O("It's fine. It's a belt.", 2, [
+          T('hyein', 'surprised', "It's fine. It's *fine*. Solar. I'm going to pretend you didn't say that, for both our sakes."),
+          T('hyein', 'happy', "Come on. Next window. I'm going to teach you. You're going to leave this mall a different person.")
+        ])) ],
+    [ N("She had a shopping bag at her feet and a sweater held up against herself in the reflection of a shop window, a big soft one the color of oatmeal, turning one way and then the other, and she didn't look happy, she looked like she was trying to see somebody through the glass who wasn't there yet."),
+      T('hyein', 'neutral', "Is it me? Tell me if it's me. I can't tell anymore. I've got too many closets in my head."),
+      C(O("It's you. This one.", 3, [
+          N("Hyein looked at her in the glass, not at herself, at Solar, for a long second, checking for the lie. There wasn't one. She lowered the sweater and folded it over her arm, very carefully, the way you'd carry something asleep."),
+          T('hyein', 'neutral', "...Okay. Okay. I'm buying it. If I hate it, it's your fault. If I love it, it was my idea.")
+        ]),
+        O("Which one would you pick at home?", 2, [
+          T('hyein', 'sad', "At home I'd pick black. I always picked black. Black doesn't ask questions."),
+          T('hyein', 'neutral', "...I'm getting the oatmeal. Don't say anything. If you say anything I'll get the black.")
+        ])) ]
+  ]);
+
+  add('jaehyun', 'hangouts', [
+    [ N("Jaehyun was at the top of the shrine steps, bent double with his hands on his knees and his breath going out of him in long steady clouds, and he held up a finger without lifting his head, *one minute*, the way he'd held it up at a hundred people in another life who wanted something from him before he was ready."),
+      T('jaehyun', 'neutral', "Forty-one. That's forty-one times up. Don't tell me it's a lot. I know it's a lot. I'm going for fifty."),
+      C(O("(Run the last nine with him.)", 3, [
+          N("She ran them with him. By the fourth she hated him. By the seventh she hated the shrine, and the town, and the concept of stairs. On the ninth he slowed down, not much, just enough, so they came over the top together, and he dropped onto the top step beside her and laughed at the sky."),
+          T('jaehyun', 'happy', "Fifty. That's a loan, by the way. With interest. You owe me fifty more.")
+        ]),
+        O("What are you running from?", 2, [
+          T('jaehyun', 'neutral', "Nothing. Everything. Pick one. It's a hundred and twelve steps either way."),
+          N("He straightened up and looked down the steps at the town, the lamps coming on one by one along the road, and for a moment his face did the thing it never did in front of anyone, it stopped performing, and then it started again."),
+          T('jaehyun', 'happy', "Come on. Walk down with me. Slowly. I've earned slowly.")
+        ])) ],
+    [ N("He wasn't running. He was sitting halfway down the steps with his knee up and an ice pack from the konbini held against it, and he made a face at Solar that said *don't*, before she'd said anything."),
+      T('jaehyun', 'neutral', "It's fine. It's healing. I'm very good at healing. I just have to do it sitting still, which I'm bad at."),
+      C(O("(Sit one step above him and hold the ice pack so he doesn't have to.)", 3, [
+          N("She held it. He let her, after a second, and leaned his shoulder against her shin, and they sat on the cold stone while the crows argued in the cedars, and he talked about nothing, about a coach he'd had, about how in one life his knee hurt and in the other it didn't and he could never remember which one he was in until he stood up."),
+          T('jaehyun', 'neutral', "...This one hurts. Okay. Good to know. Thanks.")
+        ]),
+        O("You should get it looked at.", 2, [
+          T('jaehyun', 'neutral', "I've had it looked at. In another country. By a very expensive man. He said rest."),
+          T('jaehyun', 'happy', "I'm resting. Look at me. I'm a statue. Bring me offerings.")
+        ])) ]
+  ]);
+
+  add('mark', 'hangouts', [
+    [ N("Mark was at the seagull piano with his coat still on, playing something with his right hand only, the left one in his pocket, slow and simple, the kind of tune you'd play for a child, and two schoolgirls on their way to the gates had stopped to listen and were pretending not to."),
+      T('mark', 'neutral', "Hey. Sol. Hey. Don't stop walking on my account. Okay, stop. Sit. There's room."),
+      C(O("(Sit on the bench and play the bottom half.)", 3, [
+          N("She sat on the end of the bench and found the bass under his tune with one finger, badly, then less badly, three notes going round, and he looked sideways at her and grinned the easy grin and slowed down so she could keep up, and the schoolgirls clapped, very quietly, and ran for their train."),
+          T('mark', 'happy', "See? Duet. We're a band now. We need a name. Don't say anything with *Lee* in it, there's way too many of us.")
+        ]),
+        O("Why only the right hand?", 2, [
+          T('mark', 'neutral', "Oh. That? Nothing. That's just a thing I do. Left's lazy. Somebody told me that once. He was right."),
+          N("He kept the hand in his pocket. He kept playing. The tune went round again and didn't quite come home, the way none of his tunes did."),
+          T('mark', 'happy', "It's fine. It's a right-handed song. They exist. I'm pretty sure.")
+        ])) ],
+    [ N("He was sitting on the piano bench with the lid down, not playing, with a can of hot coffee in both hands and his breath steaming, and he looked up when she came across the concourse with the smile that had worked on a whole campus, and then, when she got close, a different one, smaller, that hadn't worked on anyone because he hadn't let anyone see it."),
+      T('mark', 'neutral', "Just warming up. The keys are cold. You can't play on cold keys. That's a real thing, I didn't make that up."),
+      C(O("(Sit beside him and share the coffee.)", 3, [
+          N("He held out the can without a word and she drank from it and handed it back, and they did that, back and forth, until it was empty, watching the departure board flip over above the gates, cities going by in white letters, and he read them out under his breath like a list of people he owed calls to."),
+          T('mark', 'neutral', "...Okay. Keys are warm. You want a song? You get one song. Pick a good one.")
+        ]),
+        O("Is your coat still wet?", 2, [
+          T('mark', 'neutral', "It's always a little wet. It's a coat thing. Don't worry about the coat."),
+          T('mark', 'happy', "Worry about me instead. I'm very low maintenance. I just need, like, constant attention.")
+        ])) ]
+  ]);
+
+  add('danielle', 'hangouts', [
+    [ N("Danielle had the best seat on the overpass, the one at the rail above the ticket gates, and she had her elbows on the glass and her chin on her hands and her disposable camera on a string round her wrist, and she didn't look round, she just moved her bag off the next stretch of rail so Solar could lean there too."),
+      T('danielle', 'neutral', "Red scarf. She's been back and forth four times. She keeps getting to the gate and turning round. I think she's going to go this time. I've got a hundred yen on it."),
+      C(O("(Bet against her. Out loud.)", 3, [
+          N("She bet against her. They watched. The woman in the red scarf got to the gate, and stopped, and stood there for a long time with her ticket in her hand, and then she put it through, and went, and didn't look back, and Danielle let out a breath like she'd been holding it since July."),
+          T('danielle', 'happy', "Ha. Pay up. No, keep it. I like knowing somebody got where they were going.")
+        ]),
+        O("Do you ever just watch nobody?", 2, [
+          T('danielle', 'neutral', "No. There's always somebody. That's the thing about a station. Somebody's always leaving."),
+          N("She wound the camera on with her thumb without lifting it. Click, click, click, the little wheel."),
+          T('danielle', 'neutral', "...Except you. You keep coming back up the stairs. You're bad for my numbers.")
+        ])) ],
+    [ N("She was sitting on the floor of the overpass with her back to the glass and her legs straight out in front of her and a stack of photo envelopes in her lap, going through prints one at a time and sorting them into two piles that didn't seem to have any rule to them at all."),
+      T('danielle', 'neutral', "Came back from the place by the station. One hour. Everything comes out a little yellow. I love it. It makes everyone look like they're already in the past."),
+      C(O("(Sit down and help her sort.)", 3, [
+          N("She sat down and Danielle handed her half the stack without explaining the piles, and Solar sorted them by feel, and got most of them right, apparently, because Danielle only moved two, and one of those was a photo of Solar herself on the overpass, from behind, looking at the gates."),
+          T('danielle', 'neutral', "That one's in the keep pile. Don't ask what the other pile is. Okay, I'll tell you. It's *maybe later*. Everything's maybe later. That's the good pile.")
+        ]),
+        O("What are the two piles?", 2, [
+          T('danielle', 'neutral', "People who stayed. People who went. Mostly. Some of them I don't know yet."),
+          T('danielle', 'happy', "You're in both. You're very confusing to file. It's one of your best qualities.")
+        ])) ]
+  ]);
+
+  add('jaemin-sunoo', 'hangouts', [
+    [ N("The biggest booth at Mandragora had a tambourine on every surface and the lights set to a purple that Jaemin insisted was *atmospheric*, and the two of them were halfway through a ballad neither of them knew the words to, reading off the screen a beat late, with total conviction."),
+      T('jaemin', 'happy', "You're just in time. We need a third. The third is the harmony. Don't say you can't harmonize. Everybody can harmonize if they believe in themselves."),
+      T('sunoo', 'happy', "He can't harmonize. Don't listen to him. Sit by me. I'm the one who's actually on key."),
+      C(O("(Grab the third mic and take the high part.)", 3, [
+          N("She took the high part. It was not a high part any of them could reach. They reached for it anyway, all three, and missed it together, spectacularly, and Sunoo laughed so hard he dropped his mic and Jaemin kept singing through it, eyes closed, a man committed."),
+          T('jaemin', 'happy', "That was perfect. That was a ninety-four. The machine's going to say sixty. The machine has no soul.")
+        ]),
+        O("(Take the tambourine and stay out of it.)", 2, [
+          N("She took the tambourine. It was, it turned out, the most important instrument in the room. Jaemin kept pointing at her during the chorus like she was the band, and Sunoo did a little dance on the seat, and the score came up at fifty-eight and nobody cared."),
+          T('sunoo', 'happy', "Best tambourine of the year. I'm putting it in the chart.")
+        ])) ],
+    [ N("They weren't singing. The screen was on the song list, cycling, and the two of them were lying on the long seats with their heads near each other and their feet at opposite ends, like a pair of parentheses, arguing gently about something with the lights off."),
+      T('sunoo', 'neutral', "We're deciding the song. For the next time. It has to be the right one. It's taking a while."),
+      T('jaemin', 'neutral', "It's been taking a while since August. We have very high standards. Sit. Help. Or lie down. Lying down helps."),
+      C(O("(Lie down on the floor between the seats and help decide.)", 3, [
+          N("She lay on the floor between the seats with the carpet smelling of old soda and listened to them argue, and suggested songs, and had every one of them rejected with great affection, and at some point the argument stopped being about songs and became about the town where they'd met, both versions of it, and the cafés in each, and she just listened."),
+          T('jaemin', 'neutral', "...We'll pick it tomorrow. We always say that. Tomorrow."),
+          T('sunoo', 'neutral', "Tomorrow's good. Tomorrow's still here.")
+        ]),
+        O("Just pick one. Any one.", 2, [
+          T('jaemin', 'surprised', "*Any one.* Sunoo. Did you hear what she said."),
+          T('sunoo', 'happy', "I heard her. She's right. She's always right. It's annoying. Okay. Next one on the list. Whatever comes up. Go.")
+        ])) ]
+  ]);
+
+  /* ── Incheon ── */
+  add('yunjin', 'hangouts', [
+    [ N("Yunjin was on the sea wall with two cans of vending-machine coffee, one open, one on the concrete beside her for whoever came, and the gulls had formed a semicircle around her at a respectful distance, the way they did, like an audience waiting for a set that was running late."),
+      T('yunjin', 'neutral', "You're late. They were getting restless. I told them you were coming. They don't believe anything I say."),
+      C(O("(Sit down, open the second can, toast the gulls.)", 3, [
+          N("She sat and opened the can and held it up to the gulls, solemnly, and Yunjin did the same, and the gulls looked at the two of them with flat yellow eyes and one of them, the fat one, bowed its head, or seemed to, and Yunjin grabbed Solar's arm."),
+          T('yunjin', 'happy', "Did you see that? He bowed. We have a relationship now. I'm writing a song about him.")
+        ]),
+        O("Have you been here all afternoon?", 2, [
+          T('yunjin', 'neutral', "Since the bell. It's the only place in this town where the sound is right. The water does something to the noise. Makes it go somewhere."),
+          T('yunjin', 'neutral', "Sit down. Drink your sad coffee. It's getting sadder by the minute.")
+        ])) ],
+    [ N("She had a notebook on her knee and a pen in her mouth and was humming something with her eyes half shut, the same four bars, over and over, changing one note each time and then changing it back, and she didn't stop when Solar sat down, she just turned the notebook so she could see the words, all crossed out but one line."),
+      T('yunjin', 'neutral', "Don't read it. Read it. Tell me if it's stupid. It's stupid. Tell me anyway."),
+      C(O("(Hum the four bars back to her.)", 3, [
+          N("She hummed them back. Not well. But she got the note Yunjin kept changing, the fourth one, and she put it where it had been the first time, and Yunjin stopped, and took the pen out of her mouth, and looked at her."),
+          T('yunjin', 'surprised', "...That's it. That's the one. I had it in April. I had it the whole time. Why do I always need somebody else to hand me my own note."),
+          T('yunjin', 'happy', "Don't answer that. I know why. Sit still, I'm writing.")
+        ]),
+        O("It's not stupid.", 2, [
+          T('yunjin', 'neutral', "It is a little stupid. Good songs are a little stupid. That's how you know they're true."),
+          N("She went back to humming. After a while Solar realized the words she was trying out under her breath had her name in them, and decided not to say anything about it, and Yunjin decided not to notice that she'd noticed.")
+        ])) ]
+  ]);
+
+  add('jungwon', 'hangouts', [
+    [ N("The student council room was empty except for Jungwon, who was sitting at the end of the long table writing in a ledger in very small, very straight handwriting, and he finished his sentence before he looked up, which was the most Jungwon thing about him, and then smiled the small smile that he only did with his eyes."),
+      T('jungwon', 'neutral', "The meeting ended an hour ago. I'm writing up the minutes. Nobody reads the minutes. I write them anyway. Somebody has to keep the record."),
+      C(O("(Pull up a chair and read the minutes. Every word.)", 3, [
+          N("She read every word. They were very good minutes. Exact and dry and, in one place, where the vice president had spent ten minutes arguing about the vending machine, unexpectedly funny, *(discussion continued at length; the chair noted the time)*, and she laughed out loud, and he went pink at the ears and pretended to be busy with his pen."),
+          T('jungwon', 'neutral', "...You're the first person who's ever read that far. I'm going to have to write better jokes now."),
+          { ifRoute: 'romance', then: [N("Under the table his knee came to rest against hers. He didn't look up from the ledger. Neither did she.")] }
+        ]),
+        O("You don't have to stay late.", 2, [
+          T('jungwon', 'neutral', "I know. I like it. It's quiet. And if I'm here, I know where I am."),
+          N("He said it to the ledger. Then he closed it, and capped the pen, and looked at her properly."),
+          T('jungwon', 'neutral', "Walk back with me? I'll stop talking about minutes. Probably.")
+        ])) ],
+    [ N("Jungwon was at the window with a can of barley tea, watching the field where the sports clubs were packing up, and he had his tie loosened, which she'd never once seen, not in either life, and he heard her come in and didn't turn round."),
+      T('jungwon', 'neutral', "Don't tell anyone about the tie. I've had a long day. I'm allowed to be a person between four and five."),
+      C(O("(Loosen yours too and stand beside him.)", 3, [
+          N("She pulled her ribbon loose and stood beside him at the window, and he glanced at it and laughed, really laughed, quietly, through his nose, and they watched the baseball club drag the net back across the dirt, and for a few minutes nobody needed anything from either of them."),
+          T('jungwon', 'neutral', "...This is the best part of the day. I didn't know that until you were in it."),
+          { ifRoute: 'romance', then: [N("He reached over without looking and straightened the ribbon she'd just undone, very carefully, and then undid it again, and left his hand there.")] }
+        ]),
+        O("Long day?", 2, [
+          T('jungwon', 'neutral', "Every day's long. That's not a complaint. I'd just like one that was the right length."),
+          T('jungwon', 'neutral', "Sit with me five minutes. Then I'll be the president again. Acting. Whatever I am here.")
+        ])) ]
+  ]);
+
+  add('trio', 'hangouts', [
+    [ N("The long counter at Hagakure had three bowls on it and one argument going over them, about whether you were supposed to eat the egg first or save it, and the old cook behind the counter was ignoring all three of them with the serenity of a man who had heard every argument about eggs there was."),
+      T('jay', 'neutral', "Solar. Settle this. Egg first or egg last. There's a right answer. Sunghoon's wrong."),
+      T('sunghoon', 'neutral', "I'm not wrong. I'm just not loud. It's different."),
+      T('niki', 'happy', "I already ate mine. While they were arguing. Both of theirs too, almost. Sit here, noona."),
+      C(O("Egg in the middle. Obviously.", 3, [
+          N("There was a long silence. Jay put his chopsticks down. Sunghoon put his down too, slowly, as if in mourning. Niki said *ohhh* very quietly, and the old cook, without looking up from the pot, nodded once, and that settled it forever."),
+          T('jay', 'happy', "...The cook agrees. The cook has spoken. I hate this. Sit down, I'm buying.")
+        ]),
+        O("(Steal Jay's egg while he's arguing.)", 2, [
+          N("She stole it. Jay noticed half a second too late and made a noise like a kettle, and Niki laughed so hard he had to hold on to the counter, and Sunghoon very calmly slid his own egg into Jay's bowl, as if he'd been waiting all evening for the chance."),
+          T('sunghoon', 'neutral', "There. Now it's even. Now nobody's wrong.")
+        ])) ],
+    [ N("Only two of them were at the counter, Jay and Sunghoon, and there was a third bowl in front of the empty stool between them with a plate over it to keep it warm, and both of them kept glancing at the door every time it opened."),
+      T('jay', 'neutral', "He's coming. He said he's coming. He's always ten minutes late. Ten minutes is normal."),
+      T('sunghoon', 'neutral', "It's been twelve."),
+      C(O("(Sit on the empty stool until he comes. Keep it warm.)", 3, [
+          N("She sat on it. It helped, somehow, the stool not being empty, and they talked about school and nothing and Jay's knife skills, and at fourteen minutes the door banged open and Niki came in with his scarf half off and his hair everywhere and three cans of soda in his arms, out of breath, saying *sorry, sorry, the machine was being weird*, and both of them breathed out at once."),
+          T('jay', 'neutral', "...Okay. Okay. Good. Move, Solar. That's his stool. You're next to me. You're always next to me.")
+        ]),
+        O("Text him.", 2, [
+          N("Jay already had his phone out. He'd had it out the whole time, under the counter. He texted. It buzzed back almost at once and he read it and laughed, short and too loud, the laugh of somebody who'd been more scared than he'd let on."),
+          T('jay', 'neutral', "Vending machine. He's at a vending machine. He's buying us sodas. Idiot. Sit down, Solar. Eat his noodles, he doesn't deserve them.")
+        ])) ]
+  ]);
+
+  /* ── Seoul and Hanlim ── */
+  add('jihoon', 'hangouts', [
+    [ N("Jihoon was at the crane machine at Game Panic with his forehead against the glass and his hand on the joystick and a look of profound spiritual defeat on his face, and the stuffed animal at the bottom of the machine, a frog in a crown, sat exactly where it had sat for the last forty minutes, unmoved, smug."),
+      T('jihoon', 'neutral', "Don't say anything. I'm in a relationship with this frog. It's complicated. It's been complicated since Tuesday."),
+      C(O("(Take the joystick. You've always had the luck.)", 3, [
+          N("She took it. She'd always had the luck, he'd been saying so since they were four, and she put the claw down in a place that made no sense at all, and it closed on the frog's crown, and lifted it, and the frog went up, and up, and dropped down the chute, and Jihoon made a sound that wasn't a word in any language."),
+          T('jihoon', 'surprised', "No. No. NO. That's my frog. You stole my frog. You stole my frog with your stupid luck."),
+          T('jihoon', 'happy', "...Give it here. I'm keeping it. It's ours. It's a custody situation."),
+          { ifRoute: 'romance', then: [N("He held the frog against his chest with one arm and, with the other hand, without any fanfare at all, laced his fingers into hers, as if that were also simply a custody situation.")] }
+        ]),
+        O("Maybe the frog doesn't want to leave.", 2, [
+          T('jihoon', 'neutral', "...Don't say that. That's a really sad way to look at a crane game."),
+          T('jihoon', 'happy', "One more. One more. Stand behind me. Breathe on the glass. Give me your luck through the air.")
+        ])) ],
+    [ N("He was sitting on the floor of the arcade with his back against the side of the rhythm game, eating a convenience-store sandwich, still in his uniform, tie askew, and he lifted the sandwich at her in greeting like a man raising a glass."),
+      T('jihoon', 'neutral', "Dinner. Gourmet. Sit. There's half. There's always half for you. I buy them in pairs out of habit, it's embarrassing."),
+      C(O("(Sit on the floor next to him and eat the other half.)", 3, [
+          N("She sat on the sticky arcade floor and ate the other half, and they talked about Seoul, the real one and the other one, about a place near the school that sold fish cakes on sticks and whether it was still there in either, and he did the voice of the ajumma who'd run it, perfectly, and she laughed with her mouth full."),
+          T('jihoon', 'neutral', "...I miss it. Both of them. Is that weird? Missing a place twice?"),
+          { ifRoute: 'romance', then: [N("He bumped his shoulder against hers and left it there, which in Jihoon's language was a full paragraph.")] }
+        ]),
+        O("You should eat real food.", 2, [
+          T('jihoon', 'neutral', "This is real food. It has a label. Labels are a sign of reality."),
+          T('jihoon', 'happy', "Fine. Fine. Tomorrow you can feed me real food. It's a date. It's not a date. It's a food appointment.")
+        ])) ]
+  ]);
+
+  add('cherry', 'hangouts', [
+    [ N("Cherry had the corner booth at Wild-Duck Burger and a tray of fries in front of her that were not hers, the boy who'd ordered them having gone to the counter for ketchup and not, from the look on Cherry's face, coming back to the same fries he'd left."),
+      T('cherry', 'neutral', "Don't look at me like that. He left them. That's an abandonment. Sit. Help me. I can't eat all his fries alone, I'm not a monster."),
+      C(O("(Sit and help her finish them before he gets back.)", 3, [
+          N("They finished them. The boy came back with four packets of ketchup and stood at the end of the booth looking at the empty tray, and Cherry looked up at him with an expression of total innocence and said, in perfect polite Japanese, *they were like that when we got here*, and he believed her, and went away to buy more."),
+          T('cherry', 'happy', "See? You're a natural. You're a bad influence. I love that for us.")
+        ]),
+        O("You could just buy your own.", 2, [
+          T('cherry', 'neutral', "I could. Mine don't taste like this. Other people's fries taste like getting away with something."),
+          T('cherry', 'neutral', "...Sit down. Your eyeliner's uneven again. I've got a pen. Hold still.")
+        ])) ],
+    [ N("Cherry was doing her makeup in the dark window beside the booth, using it as a mirror, and she had her compact open and her lip liner in her teeth and was frowning at her reflection with the concentration of somebody defusing a bomb."),
+      T('cherry', 'neutral', "Don't sit on that side. You're in my light. Sit on this side. Okay. Now you're in my mirror. Stay there. You're useful."),
+      C(O("(Hold the compact still for her.)", 3, [
+          N("She held it. Cherry did her lips in two strokes and checked them and then, because Solar was right there, did Solar's too, without asking, firmly, with her thumb on Solar's chin to keep her still, and then turned her face toward the window so she could see."),
+          T('cherry', 'happy', "There. Now you look like you know something. Everyone's going to wonder what. Don't tell them.")
+        ]),
+        O("Big night?", 2, [
+          T('cherry', 'neutral', "No. Nothing. I'm going home. I just like to look like I'm going somewhere. It confuses people. It's healthy."),
+          N("She snapped the compact shut and looked at her own face in the dark window for a second longer than she needed to, as though checking all of it was still there.")
+        ])) ]
+  ]);
+
+  add('hateclub', 'hangouts', [
+    [ N("The four of them were at four different machines at once, losing at all of them, and Junkyu was narrating his own defeat in the hushed voice of a wildlife documentary, and Jaehyuk saw Solar first and lifted one hand off his controls to wave, politely, and immediately died."),
+      T('jaehyuk', 'happy', "Hello, Solar. It's good to see you. I've lost. That's fine. I'd rather say hello."),
+      T('junkyu', 'neutral', "And the young male, distracted, falls. The herd does not mourn him. The herd is also losing."),
+      C(O("(Take Jaehyuk's machine and avenge him.)", 3, [
+          N("She took the machine. She lasted forty seconds longer than he had, which, judging by the noise the other three made, was a historic achievement, and Hyunsuk abandoned his own game to stand behind her and coach her in a whisper that got louder and louder until he was shouting, and Asahi, without a word, came and stood on her other side, which was its own kind of cheer."),
+          T('hyunsuk', 'happy', "Forty seconds! Forty! That's a club record! That's going in the book!")
+        ]),
+        O("(Feed the change machine and keep them in coins.)", 2, [
+          N("She got two thousand yen of change and went round the machines feeding coins into all four of them, one at a time, like somebody looking after parking meters, and they lost and lost and lost, happily, loudly, and Junkyu said thank you every single time, and kept count."),
+          T('junkyu', 'neutral', "That's nineteen. Nineteen thank yous. I'm going to say all of them before we're old.")
+        ])) ],
+    [ N("They'd taken over the bench by the photo booth and were sharing a single enormous bag of popcorn from the stall downstairs, passing it down the line, and there was a space at the end that nobody was sitting in, the exact size of one more person."),
+      T('hyunsuk', 'neutral', "That's your seat. We keep it. Don't make it weird. We just keep it."),
+      C(O("(Sit in it.)", 3, [
+          N("She sat. Asahi handed her the bag without looking at her, and she took a handful and handed it back, and it went down the line and came back again, and they talked about school and a teacher Junkyu was convinced was a vampire, and about nothing, and the photo booth's curtain moved a little in the draft from the doors, and nobody looked at it, on purpose."),
+          T('jaehyuk', 'neutral', "...This is what we wanted. Just this. In case you were wondering.")
+        ]),
+        O("What if I don't come?", 2, [
+          T('junkyu', 'neutral', "Then it's empty. That's fine. Empty's fine. Empty means you're somewhere else being fine."),
+          T('hyunsuk', 'neutral', "But you came. So. Popcorn. Shut up and have some popcorn.")
+        ])) ]
+  ]);
+
+  /* ── LE SSERAFIM ── */
+  add('chaewon', 'hangouts', [
+    [ N("Chaewon was at the rope outside Club Escapade with the chrome counter in her fist and the TEMP lanyard round her neck, and she clicked Solar in as she came up, *click*, without even looking at her face, and then looked, and smiled, and clicked the counter back one, carefully."),
+      T('chaewon', 'neutral', "You don't count. Not because you don't matter. Because you're with me. Different column."),
+      C(O("(Stand beside her and count the next ten in your head.)", 3, [
+          N("They counted the next ten, Chaewon with the counter and Solar in her head, and at the end Chaewon looked at her and said a number and Solar said the same number, and Chaewon nodded, very satisfied, as if they'd passed an exam together."),
+          T('chaewon', 'happy', "Good. That's two of us who know. Two's better than one. I like two. Five's better.")
+        ]),
+        O("Does the doorman mind?", 2, [
+          N("The doorman, hearing himself mentioned, lifted his rice ball in a small defeated salute without turning round."),
+          T('chaewon', 'neutral', "He gave up in June. He says I'm better than the turnstile. I am better than the turnstile."),
+          T('chaewon', 'happy', "Stand here. Out of the wind. Tell me when you want to go home and I'll walk you to the corner. It's a rule.")
+        ])) ],
+    [ N("It was early, the club not open yet, the street outside still lit gray, and Chaewon was sitting on the step by the rope with the counter on her knee, clicking it back to zero and up to five and back to zero, over and over, the little wheel spinning."),
+      T('chaewon', 'neutral', "I'm practicing. It's a dumb thing. Five's the number I like. I count to it so my hand remembers what it feels like."),
+      C(O("(Sit down and hold out your hand for a turn.)", 3, [
+          N("She held out her hand. Chaewon looked at it, then put the counter in it, and Solar clicked it up to five, slowly, *one, two, three, four, five*, and Chaewon said the names under her breath as she went, quietly, the way you'd say grace, and the last one was her own."),
+          T('chaewon', 'neutral', "...Okay. Five. Give it back. That was good. You've got a good click.")
+        ]),
+        O("What happens at six?", 2, [
+          T('chaewon', 'serious', "Nothing happens at six. I don't count to six."),
+          N("She clicked it back to zero. The street was getting darker. A light came on over the club door, purple, and buzzed."),
+          T('chaewon', 'neutral', "...Six is you. I told you. Different column. Don't make me say nice things, it's not even eight.")
+        ])) ]
+  ]);
+
+  add('sakura', 'hangouts', [
+    [ N("Sakura was leaning on a fighting-game cabinet with her arms folded, commentating a match between two salarymen who had clearly not asked to be commentated, in a low even voice that cut through the arcade noise like a knife through bread."),
+      T('sakura', 'neutral', "And the gentleman on the left has thrown the same punch nine times. Nine. That's not a strategy, that's a relationship. Oh. Oh, and there's our guest. Ladies and gentlemen."),
+      C(O("(Take the mic. Do color commentary.)", 3, [
+          N("There was no mic. Sakura handed her an invisible one anyway, and Solar took it and said the first stupid thing that came into her head about the man on the right's footwork, and Sakura snorted, a real one, undignified, and the man on the right lost, and turned round, and looked at both of them with enormous betrayal."),
+          T('sakura', 'happy', "We're a booth now. You and me. Two-person booth. I've always wanted a co-caster who wasn't scared of me.")
+        ]),
+        O("Don't you ever play?", 2, [
+          T('sakura', 'neutral', "Sometimes. Not here. Here I watch. Somebody has to say what happened. Otherwise it just happened and nobody knows."),
+          T('sakura', 'neutral', "...Okay. One round. You and me. Don't let me win. I'll know.")
+        ])) ],
+    [ N("For once she wasn't talking. She was sitting on the little stool in front of the old rhythm cabinet at the back with her headphones on and her eyes shut, and the screen was on the attract loop, not a game, and she wasn't playing, she was just listening to something on her own phone with the arcade going on around her like weather."),
+      T('sakura', 'neutral', "Hi. Sit. Don't talk. I'm listening to an old broadcast. Mine. I talk too fast on it. I'm listening anyway."),
+      C(O("(Take one earbud and listen with her.)", 3, [
+          N("She took one earbud. Sakura's voice came through it, younger, faster, a crowd roaring underneath, calling a play Solar remembered being in, and Sakura beside her mouthed along with her old self, every word, and stopped where the broadcast stopped, mid-sentence, and took the earbud back."),
+          T('sakura', 'neutral', "...That's where it cuts out. I don't know the end. Someday I'll know the end. Not today.")
+        ]),
+        O("Why listen if you talk too fast?", 2, [
+          T('sakura', 'neutral', "Because it's the only recording of that night. Things you've got on tape don't wander off. I like having one thing that can't."),
+          T('sakura', 'happy', "Okay. I'm done being deep. Ladies and gentlemen. Let's lose some money on the crane.")
+        ])) ]
+  ]);
+
+  add('kazuha', 'hangouts', [
+    [ N("Kazuha was on the third flat stone with one leg extended along the stone and her body folded over it, perfectly flat, her cheek on her knee, and the gray cat was on the fourth stone in its loaf shape, and the two of them looked at Solar at exactly the same time, with exactly the same unhurried patience."),
+      T('kazuha', 'neutral', "Solar-ssi. The cat says you're late. I said you're not late, you're just on your own time. He accepted it."),
+      C(O("(Sit on the second stone and try the stretch.)", 3, [
+          N("She tried the stretch. Her body made it about a third of the way and filed a formal complaint, and Kazuha watched without laughing, which was worse, and then came over and put one cool hand flat between her shoulder blades and pressed, very gently, and Solar went another centimeter and said something in three languages."),
+          T('kazuha', 'happy', "Good. That's one more than yesterday. Bodies like being asked nicely. Same as cats.")
+        ]),
+        O("(Pet the cat. Ask permission first.)", 2, [
+          N("She held her hand out to the cat, low, and waited. The cat considered it for a long time, the way it considered everything, and then pushed its head into her fingers, once, hard, and went back to being a loaf."),
+          T('kazuha', 'surprised', "Oh. He's never done that for me. I'm going to be jealous for about a week. Then it'll pass.")
+        ])) ],
+    [ N("She was standing in the middle of the shrine grounds in first position, heels together, toes out, arms in a low curve in front of her like she was holding a very large invisible bowl, not moving, and she didn't move when Solar came up the path, only her eyes, which smiled."),
+      T('kazuha', 'neutral', "I'm standing. Just standing. It's harder than it sounds. Try it. Heels together. Like you're about to bow to someone you respect."),
+      C(O("(Stand next to her in first position until she moves.)", 3, [
+          N("She stood. Five minutes. Ten. The crows came down out of the cedars and walked about on the gravel, and a woman came to ring the bell and looked at them and decided not to ask, and Solar's legs started shaking, and Kazuha's didn't, and when Kazuha finally moved it was only to turn her head and say, quietly, *thank you*, as if Solar had done something kind."),
+          T('kazuha', 'neutral', "It's nice not to stand alone. My feet like company. They forget where they are otherwise.")
+        ]),
+        O("What are you standing for?", 2, [
+          T('kazuha', 'neutral', "So my body remembers it's mine. In one of me I stand like this every day. In one of me I don't. If I stand like this here, I'm both, and I know it."),
+          T('kazuha', 'happy', "That's very deep for a Tuesday. Let's get a drink from the machine. I've been standing for an hour. I'm thirsty in both lives.")
+        ])) ]
+  ]);
+
+  add('eunchae', 'hangouts', [
+    [ N("Eunchae was lying on her back in the middle of the concourse at Port Island Station with her phone held up over her face in both hands, photographing the glass roof, and people were stepping over her, and she was saying sorry to every single one of them, cheerfully, without lowering the phone."),
+      T('eunchae', 'happy', "Sorry! Sorry. Oh, Solar! Hi! Lie down. The light's doing a thing on the glass. You have to be down here to see it."),
+      C(O("(Lie down next to her.)", 3, [
+          N("She lay down on the cool tiles. Through the glass the clouds were moving fast, and the light came and went across the whole station in long soft sweeps, like breathing, and Eunchae took a picture of it, and then turned the phone and took one of the two of them, flat on the floor, squinting, and showed her."),
+          T('eunchae', 'happy', "That one's going on my wall. If I had a wall. I'll get a wall. For that one.")
+        ]),
+        O("(Stand guard so nobody steps on her.)", 2, [
+          N("She stood over her like a bodyguard, and redirected the foot traffic with polite hands, and Eunchae laughed so hard the phone wobbled, and took about forty pictures of Solar from below, looking stern, against the sky."),
+          T('eunchae', 'happy', "You look like a statue. Like a war memorial. *To Solar, who stood here.* It's very moving.")
+        ])) ],
+    [ N("She was sitting on the steps up to the monorail with her knees together and her phone in her lap, deleting photos, one at a time, very slowly, looking at each one for a long moment before she let it go, and she shifted over to make room without being asked."),
+      T('eunchae', 'neutral', "My phone's full. I have to choose. I hate choosing. Everything looks like it might be the last one of something."),
+      C(O("(Help her choose. Keep the funny ones.)", 3, [
+          N("They went through them together. Solar voted to keep every photo of a pigeon and every blurry one where somebody was laughing, and Eunchae agreed with all of it, and deleted almost nothing, and in the end they freed up space for about six more pictures, and Eunchae said that was fine, six was plenty, she'd be careful."),
+          T('eunchae', 'neutral', "...Thank you. You're a good keeper. Yunjin just says delete everything and start over. I can't. I'm not built like that.")
+        ]),
+        O("You don't have to keep everything.", 2, [
+          T('eunchae', 'neutral', "I know. I keep them anyway. If I keep them, they don't wander off. Somebody told me that about tapes once. It's the same thing."),
+          N("She deleted one. A blurry photo of a train door closing. She looked at the empty space where it had been for a second, and then put the phone away.")
+        ])) ]
+  ]);
+
+  /* ── The parents ── */
+  add('parents-runners', 'hangouts', [
+    [ MOM([
+        N("Solji was doing her loop round the fountain, slow, arm in arm with Jaesang, and she stopped when she saw Solar, and Jaesang stopped a beat later, the way he always did, half a step behind her decisions, and she unhooked her arm and held it out for Solar to take instead."),
+        T('solji-runners', 'happy', "Walk with us. Two laps. Your father's counting. He pretends he isn't. He's been counting since 1989.")
+      ], [
+        N("Jaesang was doing the loop round the fountain on his own, at her pace, not his, with his hands in his coat pockets, and he slowed even further when he saw Solar, and took one hand out of his pocket, and then didn't know what to do with it, and put it back."),
+        T('jaesang-runners', 'neutral', "Walk with me. Two laps. I've been doing them. It seems to help. I don't know what it helps.")
+      ]),
+      C(O("(Take the arm. Walk the laps.)", 3, [
+          N("She walked the laps. Two, then three, the fountain going round on their left, the shop windows on their right, the same shoe shop, the same flowers, and nobody said anything important, and that was, she realized somewhere around the second lap, exactly what she'd wanted from a parent for most of her life."),
+          T('jaesang-runners', 'neutral', "...Three. That's three. That's one more than planned. I'll allow it.")
+        ]),
+        O("How are you sleeping?", 2, [
+          T('jaesang-runners', 'neutral', "Badly. Thank you for asking. Nobody asks me. I'm the one who asks."),
+          T('jaesang-runners', 'neutral', "Walk with me anyway. It's better than sleeping. Most things are, this year.")
+        ])) ],
+    [ N("Jaesang was sitting on the rim of the fountain with a notebook open on his knee, graph paper, a pen in his hand, and nothing written on the page at all, and he closed it when she sat down next to him, with the slightly guilty look of a man caught not working."),
+      T('jaesang-runners', 'neutral', "The plan. I'm supposed to be writing the plan. I've written it nine times. It keeps coming out the same."),
+      MOM([T('solji-runners', 'neutral', "He's been sitting there twenty minutes. I've been round eleven times. Tell him to come walk.")]),
+      C(O("(Take the pen and draw something stupid in the corner.)", 3, [
+          N("She took the pen and drew, in the bottom corner of the graph paper, a very small, very bad drawing of the three of them, stick figures, one with glasses, one with long hair, one in a Gekkoukan blazer that was mostly a triangle, and Jaesang looked at it for a long time."),
+          T('jaesang-runners', 'neutral', "...That's the best item on the page. I'm keeping it. It's item one now. Everything else moves down.")
+        ]),
+        O("What does it say?", 2, [
+          T('jaesang-runners', 'neutral', "It says *be here*. That's all. Every time I try to write something cleverer it comes back to that. Be here."),
+          T('jaesang-runners', 'neutral', "I'm not very good at it. I'm practicing. Sit with me. Be here. That's practice.")
+        ])) ]
+  ]);
+
+  add('parents-strangers', 'hangouts', [
+    [ N("Taejoon was standing in front of the konbini by the bathhouse with a carton in his big square hand, reading the label with his glasses pushed up on his forehead, which meant he couldn't read it, which he knew, and was doing anyway, with tremendous dignity."),
+      T('taesang-strangers', 'neutral', "Solar-ya. What is this. It's milk. It's coffee. It's both. Why is it both. Who decided."),
+      MOM([T('miyeon-strangers', 'neutral', "He's been holding it for five minutes. He's going to buy it. He's going to love it. He's going to say it's terrible and buy six.")]),
+      C(O("Try it. You'll like it, Appa.", 3, [
+          N("He bought it. He drank it right there on the step, in two long swallows, and lowered it, and looked at the empty carton, and said it was too sweet, and went back in, and came out with two more, one of which he handed to her without a word."),
+          T('taesang-strangers', 'neutral', "...It's terrible. Drink yours. Don't tell anyone.")
+        ]),
+        O("(Read the label for him.)", 2, [
+          N("She read it out, in Korean, every word, including the bits about calcium and the little cartoon cow's speech bubble, and he listened as if it were the evening news, nodding, and at the end bought it, solemnly, on her recommendation."),
+          T('taesang-strangers', 'neutral', "Good. Now we know what it is. I don't like not knowing what things are.")
+        ])) ],
+    [ MOM([
+        N("Miseon was sitting on the bench outside the bathhouse with her hair still damp and a towel round her neck, eating a popsicle with the focused, unsmiling enjoyment of someone who had decided a long time ago to like small things properly, and she held out a second one to Solar, already unwrapped, as if she'd known."),
+        T('miyeon-strangers', 'neutral', "Sit. Eat. It's melting. Your father's still in there. He takes forty minutes. He thinks it's a competition with the old men.")
+      ], [
+        N("Taejoon was sitting alone on the bench outside the bathhouse with his hair still damp and two popsicles in his hand, one of them melting down his wrist, and he held it out to Solar as she came up, as if it had always been meant for someone and he'd just found out who."),
+        T('taesang-strangers', 'neutral', "Sit. Eat. I bought two. Habit. Don't say anything.")
+      ]),
+      C(O("(Sit and eat it. Don't say anything.)", 3, [
+          N("She sat and ate it and didn't say anything. Steam came out of the bathhouse vents in long white ribbons and the Strip went on around them, bikes, a dog, a boy with a guitar case, and the popsicle was some kind of melon and very cold and she finished it too fast and got a headache, and that was funny, apparently, to the person beside her."),
+          T('solar', null, "...Ow."),
+          { ifEvent: 'eqx-equinox', then: [{ ifEvent: 'eqx-1122', then: [T('miyeon-strangers', 'neutral', "Every time. Since you were five. You never learn.")], else: [T('taesang-strangers', 'neutral', "...Your mother would say every time. Since you were five.")] }], else: [T('miyeon-strangers', 'neutral', "Every time. Since you were five. You never learn.")] }
+        ]),
+        O("Do you like it here?", 2, [
+          N("A long pause. A long, considered lick of the popsicle."),
+          T('taesang-strangers', 'neutral', "I like the bath. I like the milk. I don't like the hour. Nobody likes the hour."),
+          T('taesang-strangers', 'neutral', "I like that you're here. That's the answer. The rest is weather.")
+        ])) ]
+  ]);
+
+  add('parents-hoax', 'hangouts', [
+    [ N("Mr. Kim was standing in front of a wooden sign at Naganaki Shrine with a small notebook, copying it down character by character with enormous care, the way he did every sign, every evening, and he didn't stop when she came up beside him, he just tilted the notebook so she could see the latest page."),
+      T('kim-dad', 'neutral', "This one's about the founding. Seven hundred years. I've copied it twice. I keep thinking I got a stroke wrong. I never do. I like checking."),
+      MOM([T('kim-mom', 'neutral', "He's going to copy every sign in this town before we leave. I've stopped arguing. Solar. Tell him it's dark and his eyes are bad.")]),
+      C(O("(Hold your phone up so he has light.)", 3, [
+          N("She held up her phone and its little light, and he copied the rest of the sign by it, slowly, and at the end he read the whole thing back to her, the founding, the river, the priest who'd planted the camphor tree, and she realized she'd never once in either life heard her father read anything aloud just because he liked it."),
+          T('kim-dad', 'neutral', "...Thank you. That's three hundred and something signs. I'll show you the book someday. It's very boring. It's the best thing I own.")
+        ]),
+        O("Why every sign?", 2, [
+          T('kim-dad', 'neutral', "So I know where I am. Exactly. If I write it down, I know. Your mother has her lists. I have my signs."),
+          T('kim-dad', 'neutral', "Walk me to the next one. It's by the steps. It's about a fox. I've been saving it.")
+        ])) ],
+    [ MOM([
+        N("Mrs. Kim was sitting on the bench by the shrine's water basin with her bag in her lap and her coat buttoned to the top, watching the gravel paths with the alert stillness of a woman who had raised a child in a city full of traffic, and she patted the bench beside her without looking round."),
+        T('kim-mom', 'neutral', "Sit. You've got that face. The one you had when you were eleven and you'd lost a library book. What did you lose."),
+        C(O("Nothing. I just wanted to sit with you, Mom.", 3, [
+            N("Mrs. Kim looked at her sideways for a long time, the look that had seen through every lie Solar had ever told, all of them, since she could talk. Then she put an arm round her shoulders, briskly, the way you'd put a coat on a child, and pulled her in, and kept her there."),
+            T('kim-mom', 'neutral', "...That's allowed. That's always been allowed. Sit up straight.")
+          ]),
+          O("A lot of things. It's been a year.", 2, [
+            T('kim-mom', 'serious', "Then we'll make a list. That's what we do. We write it down and we go through it."),
+            T('kim-mom', 'neutral', "Not tonight. Tonight you sit here and you don't lose anything else. That's an order. I'm still your mother in this one.")
+          ]))
+      ], [
+        N("Mr. Kim was sitting alone on the bench by the shrine's water basin with his notebook shut on his knee and his pen clipped to it, not copying anything, not reading anything, which she'd never seen, and he looked up when she came along the path with a face that tried to be his ordinary face and nearly managed."),
+        T('kim-dad', 'neutral', "Sit. I'm not doing signs tonight. I've done them all. I've done all of them twice."),
+        C(O("(Sit with him, close, the way she would.)", 3, [
+            N("She sat close, the way her mother would have, with her shoulder against his, and he didn't say anything, and after a while he opened the notebook to the very back page, where in her mother's handwriting there was a list, *milk, stamps, call Solar*, and he looked at it, and closed it again."),
+            T('kim-dad', 'neutral', "...She'll want to know what the signs said. I've got them all. When she's back. She hates missing a sign.")
+          ]),
+          O("She'll come back, Dad.", 2, [
+            T('kim-dad', 'neutral', "I know. I'm keeping the engine running. In case. That's allowed."),
+            T('kim-dad', 'neutral', "Walk me home. The long way. I'll show you the fox sign. I've been saving it for her. I'll show you instead. Don't tell her.")
+          ]))
+      ]) ]
+  ]);
+
+  /* ── New in town ── */
+  add('mrsoka', 'hangouts', [
+    [ N("The kitchen at the boarding house was warm and smelled of steamed rice and something sweet underneath it, and Mrs. Oka was at the long table in her white cotton gloves, sorting buttons from a biscuit tin into little piles by color, and she looked up and smiled the smile that was always already there when you came in, as if she'd put it on a moment before the door opened."),
+      T('mrsoka', 'neutral', "There you are. Sit, sit. The kettle's just gone. It's always just gone when someone comes. Funny, that."),
+      T('mrsoka', 'neutral', "Buttons. Everyone loses buttons. I keep them. You never know whose coat is going to need one."),
+      C(O("(Sit and help her sort them.)", 3, [
+          N("She sat and sorted. Brown, black, white, the odd brass one from a uniform, a tiny pearl one from a child's cardigan. Mrs. Oka hummed while they worked, a little tune that went round and round and never came home, and she knew, without asking, which buttons were from which of the girls upstairs, and set those aside in their own small piles."),
+          T('mrsoka', 'neutral', "There. Now everybody's got a spare. Nobody'll ever be missing anything. That's a nice feeling, isn't it."),
+          N("It was a nice feeling. Solar couldn't have said why the back of her neck had gone cold.")
+        ]),
+        O("Whose are these?", 2, [
+          T('mrsoka', 'neutral', "Oh, everyone's. Everyone who's ever stayed. A house remembers. I just help it."),
+          N("She held up a small plain black button between two gloved fingers, turned it to the light, and put it in the pile nearest Solar, by itself."),
+          T('mrsoka', 'neutral', "That one's yours. You won't remember losing it. Keep it in your pocket, there's a good girl.")
+        ])) ],
+    [ N("Mrs. Oka was kneeling in the little garden by the kitchen door in her apron and gloves, pressing something into the soil with her thumbs, and she didn't get up when Solar came to the gate, she just turned her head and smiled, and waited, and Solar understood after a moment that she was waiting to be asked in, even into her own garden."),
+      T('mrsoka', 'neutral', "Come through, dear. I don't like to presume. Old habit. My mother was very particular about doors."),
+      C(O("(Come through and kneel beside her.)", 3, [
+          N("She knelt beside her on the damp path. Mrs. Oka showed her how to press the seeds in, two to a hole, one for the ground and one for luck, and the earth was cold and smelled of iron, and when they'd done the row the old woman sat back on her heels and looked at it with deep satisfaction, and then at Solar's hands, black to the knuckle."),
+          T('mrsoka', 'neutral', "Mending hands. I said so the first day. Everything you touch wants to grow. Come in and wash. I'll make tea. I remember how you take it.")
+        ]),
+        O("What are you planting?", 2, [
+          T('mrsoka', 'neutral', "Oh, this and that. Whatever comes up. You plant things and you see who they turn out to be."),
+          T('mrsoka', 'neutral', "Come inside, dear. It's getting dark. Nobody should be out at the gate after dark. You never know who's on the other side of it.")
+        ])) ]
+  ]);
+
+  /* ── afterMax: Haechan, Akihiko, Jungwon (rank 10 onward, while the next rank waits for its date, and at rank 15) ── */
+  add('haechan', 'afterMax', [
+    { place: 'Iwatodai Dorm · Laundry Room', time: 'Late Night', music: 'night', scene: [
+      N("The laundry room was warm from somebody's late load, the one dryer still turning with a soft rubber thump on every revolution, and Haechan was on top of the other one with his back against the wall and his eyes shut, and he didn't open them when she came in, he just moved over, the width of exactly one person."),
+      T('haechan', 'neutral', "Don't say anything. I'm listening to the dryer. It's doing a thing. Four four, a little behind. Like it's tired."),
+      N("She climbed up beside him. The metal was warm through her pajamas. He put his arm out along the wall behind her, not round her, just there, the way you'd leave a door open, and the dryer thumped, and the pipes ticked, and the house above them slept."),
+      C(O("(Lean into the arm.)", 3, [
+          N("She leaned. The arm came down round her, easy, like it had been waiting all winter for permission it didn't need, and he hummed something under his breath that went with the dryer, a little behind the beat, tired, perfect."),
+          T('haechan', 'neutral', "...There. Now it's in time.")
+        ]),
+        O("What happens when the load finishes?", 2, [
+          T('haechan', 'neutral', "Then it stops. And it's quiet. And we sit here anyway. That's the plan. That's the whole plan."),
+          T('haechan', 'neutral', "I'm very good at plans now. I've been practicing. They're all this one.")
+        ])) ] },
+    { place: 'Iwatodai Dorm · Laundry Room', time: 'Late Night', music: 'tender', scene: [
+      N("He had the guitar on his knee and a pencil behind his ear and a sheet of music paper on the dryer lid with almost nothing on it, three bars, crossed out, written again, and he was playing them very softly, over and over, changing nothing, the way you'd say a name to yourself to get used to the sound of it."),
+      T('haechan', 'neutral', "It's yours. Don't get excited. It's not done. It's three bars. Three bars is a start. Three bars is more than most people get."),
+      C(O("(Sit on the floor with your back to the dryer and listen.)", 3, [
+          N("She sat on the cold floor with the warm metal at her back and listened to the three bars go round, and round, and on the twentieth time through he added a fourth, without stopping, like he'd only just found it lying on the floor, and she didn't say anything, and he didn't either, and he wrote it down."),
+          T('haechan', 'happy', "Four. Okay. That's your fault. You sat in the right place.")
+        ]),
+        O("Play it for me when it's done.", 2, [
+          T('haechan', 'neutral', "When it's done. Yeah. Somewhere with a lot of people and bad lighting. You'll pretend you don't know it's about you."),
+          T('haechan', 'neutral', "You'll be terrible at pretending. I'm counting on it.")
+        ])) ] }
+  ]);
+
+  add('akihiko', 'afterMax', [
+    { place: 'Port Island · Pier', time: 'After School', music: 'tender', scene: [
+      N("The pier was white with frost at the edges and empty, the old fishermen gone home for the winter, all but the green umbrella at the far end, furled now, lashed to its bollard like a flag nobody had taken down, and Akihiko was walking, not running, with his hands in his coat pockets and his breath going up in clouds."),
+      T('akihiko', 'neutral', "I'm not training. I'm walking. Somebody told me once, if you walk somewhere you actually see it. I'm testing the theory."),
+      C(O("(Walk to the end with him. Slowly.)", 3, [
+          N("They walked to the end. It took a very long time, by his standards, and he kept nearly speeding up and catching himself, and at the end he stood at the rail and looked at the sea, really looked at it, gray and wide and going nowhere, and then at her."),
+          T('akihiko', 'neutral', "...It's bigger when you walk. Huh. Don't tell anyone they were right."),
+          { ifRoute: 'romance', then: [N("He took his hand out of his pocket and found hers, cold, and put them both back in his pocket together, as if that had been the plan all along.")] }
+        ]),
+        O("Race you back?", 2, [
+          T('akihiko', 'happy', "...You just undid a whole theory. You know that?"),
+          N("He was already grinning. He was already turning. He gave her a five-meter head start out of something like chivalry and caught her at the gate anyway.")
+        ])) ] },
+    { place: 'Port Island · Pier', time: 'After School', music: 'day', scene: [
+      N("He was sitting on the bench by the pier gate retaping his hands, very carefully, the white tape going round the knuckles and between the fingers in the same pattern he'd done ten thousand times, and he held one end out to her without looking up, the way he'd hand a teammate a towel."),
+      T('akihiko', 'neutral', "Hold that. Tight. Tighter. Good. You know how to do this now. When did that happen."),
+      C(O("(Tape his other hand yourself.)", 3, [
+          N("She taped his other hand. He let her, and watched, and corrected her only once, at the wrist, with his own thumb over hers, and when she was done he made a fist and opened it and made a fist again and looked at it as if it were a gift."),
+          T('akihiko', 'happy', "...Better than mine. I'm not saying that again. Ever. Heard it once, that's your lot.")
+        ]),
+        O("Where are you going after this?", 2, [
+          T('akihiko', 'neutral', "Nowhere. Here. I've been everywhere. I like here."),
+          T('akihiko', 'neutral', "Stay till the light goes. You're good for my numbers.")
+        ])) ] }
+  ]);
+
+  add('jungwon', 'afterMax', [
+    { place: 'Gekkoukan High · Student Council Room', time: 'After School', music: 'tender', scene: [
+      N("The council room had the radiator on full and the windows fogged and the long table cleared for once, nothing on it but Jungwon's ledger, shut, and two cans of barley tea from the machine, one each side, like a meeting with exactly two members."),
+      T('jungwon', 'neutral', "I called a session. You're the quorum. Agenda item one: sit down. There isn't an item two. I couldn't think of one."),
+      C(O("(Sit down and second the motion.)", 3, [
+          N("She sat and seconded it, formally, and he wrote it down, formally, *motion carried*, in his small straight hand, and then closed the ledger and pushed it to the far end of the table where neither of them could reach it, and they drank their tea and talked about nothing until the radiator clanked and the window went dark."),
+          T('jungwon', 'neutral', "...Meeting adjourned. Same time tomorrow. That's not on the record. That's just a request."),
+          { ifRoute: 'romance', then: [N("At the door he stopped and straightened the collar of her blazer, which didn't need it, and left his hands there a moment, and let go.")] }
+        ]),
+        O("Any other business?", 2, [
+          T('jungwon', 'neutral', "...No. There's never any other business when you ask. Funny how that works."),
+          T('jungwon', 'neutral', "Stay anyway. I'll find some.")
+        ])) ] },
+    { place: 'Gekkoukan High · Student Council Room', time: 'After School', music: 'day', scene: [
+      N("He was at the window, writing something on the fogged glass with one finger, and rubbing it out with his sleeve before she could read it, and writing it again, and he turned round with his sleeve wet and his ears red and no explanation at all."),
+      T('jungwon', 'neutral', "Nothing. I was practicing my handwriting. On the window. Like a normal person."),
+      C(O("(Write something back on the next pane.)", 3, [
+          N("She breathed on the next pane and wrote, with one finger, *you're the worst liar in two worlds*, and he read it and laughed, the real laugh, through his nose, and breathed on his own pane again, and this time didn't rub it out."),
+          T('jungwon', 'neutral', "...Read it on the way out. Not now. On the way out."),
+          N("She read it on the way out. It was her name. Only that, in his small straight hand, beginning to run at the edges as the glass warmed.")
+        ]),
+        O("What were you writing?", 2, [
+          T('jungwon', 'neutral', "Minutes. Of nothing. Of today. I like keeping a record of days that were all right."),
+          T('jungwon', 'neutral', "This one's going down as all right. You can sign it if you like.")
+        ])) ] }
+  ]);
+})();
+
+/* ── Gifts for Equinox's own links (Nov 27 2026 sweep) ──
+   core.js canGift needs FEMC_GAME_GIFTS.links[<link id>]; Solstice's gifts-links-*.js only know Solstice's solo ids, so the
+   fourteen Equinox links with new ids never got "Give a gift?". Duo and group links take their members' Solstice reactions,
+   merged (a gift is loved if any member loves it, else liked if any likes it, else disliked if any dislikes it; each member's
+   own line plays for a gift only when their tier matches the merged one; the tier pools are pooled). Ken's "fifth grade"
+   becomes sixth (Equinox: Ken is in sixth grade). The LE SSERAFIM four, the three parent couples and Mrs. Oka are new, below.
+   The parents' mothers speak through MOM() (only while they're here: before 9/23 and after 11/22).
+   [INVENTED — confirm]: every preference and reaction below. */
+(() => {
+  const G = window.FEMC_GAME_GIFTS;
+  if (!G || !G.links) return;
+  const L = G.links;
+  const fix = v => JSON.parse(JSON.stringify(v).replace(/fifth grade/g, 'sixth grade'));
+  const tierOf = (p, g) => (p.loved || []).includes(g) ? 'loved' : (p.liked || []).includes(g) ? 'liked' : (p.no || []).includes(g) ? 'no' : 'meh';
+  function merge(ids) {
+    const ps = ids.map(id => L[id]).filter(Boolean);
+    const all = [...new Set(ps.flatMap(p => [...(p.loved || []), ...(p.liked || []), ...(p.no || [])]))];
+    const out = { loved: [], liked: [], no: [], say: { loved: [], liked: [], meh: [], no: [] }, special: {} };
+    all.forEach(g => {
+      const ts = ps.map(p => tierOf(p, g));
+      const t = ts.includes('loved') ? 'loved' : ts.includes('liked') ? 'liked' : ts.includes('no') ? 'no' : 'meh';
+      if (t !== 'meh') out[t].push(g);
+      const lines = ps.flatMap((p, i) => (ts[i] === t && p.say && p.say[g]) ? p.say[g] : []);
+      if (lines.length) out.say[g] = lines;
+      ps.forEach((p, i) => { if (ts[i] === t && p.special && p.special[g] && !out.special[g]) out.special[g] = p.special[g]; });
+    });
+    ['loved', 'liked', 'meh', 'no'].forEach(k => ps.forEach(p => out.say[k].push(...((p.say || {})[k] || []))));
+    return fix(out);
+  }
+  const groups = { 'ken-koromaru': ['ken', 'koromaru'], 'fuuka-chenle': ['fuuka', 'chenle'], 'rio-saori': ['rio', 'saori'],
+    'jaemin-sunoo': ['jaemin', 'sunoo'], trio: ['jay', 'niki', 'sunghoon'], hateclub: ['junkyu'] };
+  Object.entries(groups).forEach(([id, ms]) => { if (!L[id]) L[id] = merge(ms); });
+  // A Solstice-only line in Ken's reactions: Equinox's Ken is a year older everywhere they're shared.
+  const T = (s, f, t) => ({ s, f, t });
+  const N = n => ({ n });
+  const MOM = (lines, gone) => ({ ifEvent: 'eqx-equinox', then: [{ ifEvent: 'eqx-1122', then: lines, else: gone || [] }], else: lines });
+
+  L.chaewon ||= {
+    loved: ['pocketwatch', 'notebook', 'daifuku'],
+    liked: ['handcream', 'earcuff', 'coffeebeans', 'shortbread', 'ribbon'],
+    no: ['huntgame', 'featherman', 'dogjerky'],
+    say: {
+      pocketwatch: [ N("Chaewon opened the lid and held it to her ear before she looked at the face, the way you'd check a sleeping baby was breathing."),
+        T('chaewon', 'surprised', "It loses time. A minute a day, it says. That's fine. I'll know exactly how much it's lost. That's better than a watch that lies."),
+        T('chaewon', 'happy', "I'm going to wind it every night at the same time. That's a rule now. You made a rule. Thank you.") ],
+      notebook: [ T('chaewon', 'happy', "A register. A real one. With a ribbon."),
+        N("She was already writing in it, on the first page, in tidy capitals: five names, one under the other, and a line under them, and under the line, smaller, Solar's."),
+        T('chaewon', 'neutral', "Different column. I told you. Don't argue with the book.") ],
+      daifuku: [ T('chaewon', 'neutral', "Six. There are six in the box."),
+        T('chaewon', 'happy', "Five and one. That's exactly right. You counted. You actually counted. Nobody counts for me."),
+        N("She closed the lid very carefully, as if the number might fall out.") ],
+      liked: [ [T('chaewon', 'happy', "For me? Okay. Thank you. I'm writing down that you did this. I write everything down."), T('chaewon', 'neutral', "That's a compliment. I promise.")],
+        [T('chaewon', 'neutral', "{gift}. That's nice. That's really nice, Solar."), N("She held it with both hands, properly, the way she'd been taught in one life or another.")] ],
+      meh: [ [T('chaewon', 'neutral', "Oh. Thank you. That's kind.")],
+        [T('chaewon', 'neutral', "Thanks. I'll find somewhere for it. Somewhere I can see it.")] ],
+      no: [ [T('chaewon', 'neutral', "...Thank you. I don't know what to do with it. I'll give it to someone who does. Is that a rule? I'm making it one.")] ]
+    }
+  };
+  L.sakura ||= {
+    loved: ['headphones', 'huntgame', 'tokencup'],
+    liked: ['camera', 'mixcd', 'chocosticks', 'grapesoda', 'picktin'],
+    no: ['castiron', 'sewingtin', 'poetry'],
+    say: {
+      headphones: [ T('sakura', 'surprised', "Closed-back. Oh. Oh no. These are the honest ones."),
+        N("She put them on right there and stood very still with her eyes shut, listening to the arcade through them, and her whole face went soft in a way it never did when she was talking."),
+        T('sakura', 'happy', "I can hear every mistake in this room. It's beautiful. Ladies and gentlemen, she's done it again.") ],
+      huntgame: [ T('sakura', 'happy', "Four players. Four. I already know who. I already know who's going to die first, and it's going to be you, and I'm going to call it live."),
+        T('sakura', 'neutral', "...Thank you. Really. Clear your weekend.") ],
+      tokencup: [ N("She shook it once, next to her ear, the way a bartender checks a bottle."),
+        T('sakura', 'happy', "Two hundred. That's one very good afternoon or two very bad ones. Let's find out which. You're first. I'm commentating.") ],
+      liked: [ [T('sakura', 'happy', "And she comes in with {gift}. Nobody saw it coming. The crowd is me. The crowd approves.")],
+        [T('sakura', 'neutral', "For me? Okay. That's going in the highlights. Thank you.")] ],
+      meh: [ [T('sakura', 'neutral', "Oh. Thanks. That's a choice. I respect a choice.")],
+        [T('sakura', 'neutral', "Thank you. I'll put it somewhere and remember who it's from. That's the important part.")] ],
+      no: [ [T('sakura', 'neutral', "...Okay. On the record, I love you. Off the record, what is this."), T('sakura', 'happy', "Kidding. Mostly. Thank you.")] ]
+    }
+  };
+  L.kazuha ||= {
+    loved: ['poetry', 'bathsalts', 'sprayroses'],
+    liked: ['darjeeling', 'succulent', 'handcream', 'ribbon', 'musclerub'],
+    no: ['tokencup', 'consomme', 'huntgame'],
+    say: {
+      poetry: [ N("Kazuha opened it at the page with the pencilled star and read the poem there without moving her lips, twice, and then closed the book on her finger to keep the place."),
+        T('kazuha', 'neutral', "Somebody loved this one before me. You can tell from the star. I'll love it too. Then it's two of us. Thank you, Solar-ssi.") ],
+      bathsalts: [ T('kazuha', 'happy', "Yuzu. For my feet. They've been confused all week. This will tell them where they are."),
+        T('kazuha', 'neutral', "You noticed. Nobody notices feet. Thank you.") ],
+      sprayroses: [ T('kazuha', 'surprised', "Oh. For me? After nothing? I haven't even danced."),
+        N("She held them close to her face and breathed in, slowly, with her eyes closed, a long deliberate breath like the start of an exercise."),
+        T('kazuha', 'happy', "I'll put them by the window. Where the light comes in first. They'll like that.") ],
+      liked: [ [T('kazuha', 'happy', "{gift}. That's very kind. My body says thank you too. It's polite.")],
+        [N("Kazuha bowed over it, a small exact bow, the kind she gave to her shoes."), T('kazuha', 'neutral', "Thank you, Solar-ssi.")] ],
+      meh: [ [T('kazuha', 'neutral', "Thank you. I'll find a place for it.")],
+        [T('kazuha', 'neutral', "Oh. That's nice. Thank you very much.")] ],
+      no: [ [T('kazuha', 'neutral', "...Thank you. It's not quite me. I'll give it to Yunjin. She likes things that make noise.")] ]
+    }
+  };
+  L.eunchae ||= {
+    loved: ['camera', 'shibaplush', 'pudding'],
+    liked: ['snowglobe', 'gelpens', 'grapesoda', 'foxstrap', 'daifuku'],
+    no: ['castiron', 'gostones', 'fountainpen'],
+    say: {
+      camera: [ T('eunchae', 'surprised', "A real one! With film! You don't know what you got until you get it back!"),
+        N("She wound it on at once and took a picture of Solar's face from about ten centimeters away, flash and all, and laughed at the noise it made."),
+        T('eunchae', 'happy', "Twenty-six left. I'm going to be so careful. I'm going to save them for the good ones.") ],
+      shibaplush: [ T('eunchae', 'happy', "Its face! Look at its face! It knows what I did!"),
+        N("She hugged it to her chest with both arms and rested her chin on its head and looked at Solar over it, very pleased."),
+        T('eunchae', 'happy', "I'm naming him after you. No. After you, but secretly.") ],
+      pudding: [ T('eunchae', 'happy', "The limited one! It's only on the shelf this month! I've walked past it every day!"),
+        T('eunchae', 'neutral', "I'm going to eat it right now. In front of you. With the tiny spoon. Watch me.") ],
+      liked: [ [T('eunchae', 'happy', "For me? Oh! Thank you! Sorry! Thank you!"), N("She took a picture of {gift} in her hands before she did anything else with it.")],
+        [T('eunchae', 'happy', "You remembered I like things like this. Nobody remembers. Thank you, Solar.")] ],
+      meh: [ [T('eunchae', 'neutral', "Oh, thank you! I'll keep it safe.")],
+        [T('eunchae', 'neutral', "Thank you. That's really nice. Sorry, I don't know what to say. Thank you.")] ],
+      no: [ [T('eunchae', 'neutral', "Oh. Um. Thank you. I think this is a grown-up present. I'll give it to Yunjin-unnie. She'll know what it's for.")] ]
+    }
+  };
+
+  L['parents-runners'] ||= {
+    loved: ['fountainpen', 'notebook', 'sprayroses'],
+    liked: ['coffeebeans', 'shortbread', 'handcream', 'snowglobe', 'pocketwatch'],
+    no: ['huntgame', 'tokencup', 'grapesoda'],
+    say: {
+      fountainpen: [ T('jaesang-runners', 'surprised', "A fountain pen. Repaired. Somebody looked after this for years."),
+        N("He uncapped it and wrote a single line on the back of his hand, testing the nib, and looked at it: her name, in his tidy engineer's capitals."),
+        T('jaesang-runners', 'neutral', "...I'll write the plan with it. It'll be a better plan. Thank you, Solar.") ],
+      notebook: [ T('jaesang-runners', 'neutral', "Not graph paper."),
+        N("He opened it to the blank first page and looked at it for a long time, as if it were a window."),
+        T('jaesang-runners', 'happy', "I don't know what you write in a notebook with no lines. I'll find out. That's the point, isn't it.") ],
+      sprayroses: [ MOM([T('solji-runners', 'happy', "Oh, sweetheart. Oh, these smell like your halmeoni's garden. Exactly. How did you know."), N("Solji held them against her yellow coat and didn't let Jaesang carry them, not even for a minute.")],
+          [T('jaesang-runners', 'neutral', "...Her favourite. You knew that. Of course you knew that."), N("He held them very carefully, the way you'd hold something for someone who'd stepped out of the room for a moment, and didn't put them down.")]) ],
+      liked: [ [T('jaesang-runners', 'neutral', "For us? Thank you. That's very thoughtful."), MOM([T('solji-runners', 'happy', "He means he loves it. He says thoughtful when he means love.")])],
+        [T('jaesang-runners', 'happy', "{gift}. Good. That's good. I'll put it on the list of good things. It's a short list this year. It just got longer.")] ],
+      meh: [ [T('jaesang-runners', 'neutral', "Thank you, Solar. That's kind of you.")],
+        [MOM([T('solji-runners', 'neutral', "Thank you, sweetheart. We'll find a place for it.")], [T('jaesang-runners', 'neutral', "Thank you. I'll find a place for it. Somewhere she'll see it.")])] ],
+      no: [ [T('jaesang-runners', 'neutral', "...I don't think I know what this is for. I'll learn. Or I'll give it to someone younger. Thank you anyway.")] ]
+    }
+  };
+  L['parents-strangers'] ||= {
+    loved: ['gostones', 'castiron', 'daifuku'],
+    liked: ['darjeeling', 'coffeebeans', 'bathsalts', 'handcream', 'sunflowers'],
+    no: ['liptint', 'romancemanga', 'huntgame'],
+    say: {
+      gostones: [ N("Taejoon lifted the lid of one bowl and put his fingers in among the white stones and let them run through, clicking, like rain on a roof."),
+        T('taesang-strangers', 'neutral', "Clamshell. Real. My father had a set like this. He never let me touch it."),
+        T('taesang-strangers', 'neutral', "...Sit down. You're playing. Black goes first. You're black. Don't argue.") ],
+      castiron: [ MOM([T('miyeon-strangers', 'neutral', "Forty years of somebody's breakfasts. Good. I don't trust a new pan. A new pan hasn't learned anything."), T('miyeon-strangers', 'neutral', "Your father's going to try and cook in it. Don't let him.")],
+          [T('taesang-strangers', 'neutral', "...She'd like this. She doesn't trust a new pan."), T('taesang-strangers', 'neutral', "I'll season it. I'll learn how. It'll be ready when she's back.")]) ],
+      daifuku: [ T('taesang-strangers', 'neutral', "A whole strawberry. In each one. That's excessive."),
+        N("He ate one in two bites and reached for a second and stopped himself and closed the box and then opened it again."),
+        T('taesang-strangers', 'neutral', "They don't keep. That's what it says. So we have to eat them. That's just the rules.") ],
+      liked: [ [T('taesang-strangers', 'neutral', "Hm. {gift}. Good."), N("From him, that was a speech.")],
+        [MOM([T('miyeon-strangers', 'neutral', "You spent money on us. You shouldn't. Thank you.")], [T('taesang-strangers', 'neutral', "You shouldn't spend money on us. ...Thank you.")])] ],
+      meh: [ [T('taesang-strangers', 'neutral', "Thank you.")],
+        [MOM([T('miyeon-strangers', 'neutral', "Thank you, Solar-ya. Put it by the door, we'll take it home.")], [T('taesang-strangers', 'neutral', "Thank you. Put it by the door.")])] ],
+      no: [ [T('taesang-strangers', 'neutral', "...What is it."), T('taesang-strangers', 'neutral', "Don't explain. It's fine. Thank you. I'll give it to the boy.")] ]
+    }
+  };
+  L['parents-hoax'] ||= {
+    loved: ['notebook', 'pencil', 'shortbread'],
+    liked: ['coffeebeans', 'darjeeling', 'handcream', 'omamori', 'snowglobe'],
+    no: ['huntgame', 'tokencup', 'liptint'],
+    say: {
+      notebook: [ T('kim-dad', 'surprised', "Leather. For the signs. Oh, this is much better than mine. Mine's from a bank."),
+        N("He opened it and wrote, on the first page, very carefully, *Naganaki Shrine, the founding*, and then stopped and looked at it with enormous satisfaction."),
+        T('kim-dad', 'happy', "I'm starting again. Properly. Thank you, sweetheart.") ],
+      pencil: [ T('kim-dad', 'happy', "Metal. Knurled. You can feel every letter with this. You can feel the sign go in."),
+        MOM([T('kim-mom', 'neutral', "He's going to lose it in a week. Get him a string for it. I'm serious.")]) ],
+      shortbread: [ MOM([T('kim-mom', 'happy', "The tin. You know I keep the tins. Thirty years of tins, in Seoul, in the hall cupboard, your father's always complaining."), T('kim-mom', 'neutral', "Thank you, Solar. I'll eat one. The rest are for the tin.")],
+          [T('kim-dad', 'neutral', "...She keeps the tins. Did you know? Thirty years of tins in the hall cupboard."), T('kim-dad', 'neutral', "I'll keep this one for her. We'll eat them together.")]) ],
+      liked: [ [T('kim-dad', 'happy', "For us? You didn't have to. Thank you, sweetheart."), MOM([T('kim-mom', 'neutral', "She did have to. She's a good girl. Say thank you properly.")])],
+        [T('kim-dad', 'neutral', "{gift}. Look at that. I'm writing down that you gave us this. Today's date. There.")] ],
+      meh: [ [T('kim-dad', 'neutral', "Thank you. That's very kind.")],
+        [MOM([T('kim-mom', 'neutral', "Thank you. Don't spend your money on us. Spend it on lunch.")], [T('kim-dad', 'neutral', "Thank you. Don't spend your money on us. Your mother would say spend it on lunch.")])] ],
+      no: [ [MOM([T('kim-mom', 'neutral', "...Solar. What is this. No. Don't tell me. I'll pretend I know.")], [T('kim-dad', 'neutral', "...I don't know what this is. I'll ask your mother when she's back. She'll know.")])] ]
+    }
+  };
+
+  L.mrsoka ||= {
+    loved: ['sewingtin', 'darjeeling', 'castiron'],
+    liked: ['sprayroses', 'shortbread', 'succulent', 'daifuku', 'pocketwatch'],
+    no: ['omamori', 'dogjerky', 'camera'],
+    say: {
+      sewingtin: [ T('mrsoka', 'happy', "Oh, my dear. Oh, look at the thimbles. Brass. Somebody's mother had these."),
+        N("She lifted out a wooden spool of red silk with two gloved fingers and held it up to the light, and turned it, and the thread caught and shone."),
+        T('mrsoka', 'neutral', "There's nothing in this world that can't be mended, if you've the thread for it. I'll find a use for every inch. I always do.") ],
+      darjeeling: [ T('mrsoka', 'happy', "First flush. Gone by June, they say. Isn't that sad. Isn't that lovely."),
+        T('mrsoka', 'neutral', "I'll make a pot for the house. Everyone gets a cup. Everyone who comes. You'll have the first, of course. I remember how you take it.") ],
+      castiron: [ N("She took the pan in both gloved hands and weighed it, and something in her face went very still and very pleased, the look of a woman meeting an old friend."),
+        T('mrsoka', 'neutral', "Forty years of somebody's breakfasts. It remembers them all, you know. Iron remembers. That's why it's good."),
+        T('mrsoka', 'happy', "I'll make you something in it. Something you'll want to come back for.") ],
+      omamori: [ N("Mrs. Oka didn't take it. She looked at the little red bag in Solar's palm for a long moment with her smile exactly where it had been, and then she put her gloved hands together in her apron, and kept them there."),
+        T('mrsoka', 'neutral', "That's very sweet, dear. You keep it. A girl your age should carry one. I've never had much luck with charms."),
+        N("She went to see to the kettle. It hadn't been on.") ],
+      dogjerky: [ T('mrsoka', 'neutral', "Oh. For the dogs? That's kind. Dogs never like me, dear. Never have. I'll give it to the boy with the white one. He'll know what to do.") ],
+      camera: [ T('mrsoka', 'neutral', "A camera. Oh, I don't photograph well. Never have. Always come out a little wrong."),
+        T('mrsoka', 'happy', "You take it, dear. Take pictures of your friends. That's what they're for. Not of old ladies in kitchens.") ],
+      liked: [ [T('mrsoka', 'happy', "For me? You shouldn't have. You should, of course. Thank you, dear. Sit, sit, I'll put the kettle on.")],
+        [T('mrsoka', 'neutral', "{gift}. How thoughtful. I'll put it where everyone can see it. A house likes to be given things. It remembers who.")] ],
+      meh: [ [T('mrsoka', 'neutral', "Thank you, dear. That's very kind.")],
+        [T('mrsoka', 'neutral', "Isn't that nice. Thank you. I'll find a home for it. I always find homes for things.")] ],
+      no: [ [T('mrsoka', 'neutral', "...Thank you, dear. I'll put it by the door. Someone will want it. Someone always does.")] ]
+    }
+  };
+})();
+
+/* ── First texts after rank 1 (Nov 27 2026 sweep) ──
+   The quietest threads (LE SSERAFIM's four had none at all; Aigis, Danielle, Mark, the duos and groups one or two all year)
+   get a text a day after their first rank, reacting to the scene, never to a choice in it (core.js afterRank). Solar texts
+   in lowercase. [INVENTED — confirm]: the texts' contents. */
+(() => {
+  const X = (window.FEMC_GAME_LINK_EXTRAS ||= {});
+  const ar = (id, n, t) => { const x = (X[id] ||= {}); x.afterRank = { ...(x.afterRank || {}), [n]: t }; };
+  const M = (from, t) => ({ from, t });
+  const R = (link, t, notes, then) => ({ t, link, notes, then });
+  ar('chaewon', 1, { slot: 'late', msgs: [M('chaewon', 'Home?'), M('chaewon', "Say yes. I'm not sleeping till I've counted you.")],
+    reply: [R('chaewon', 'yes. door locked. counted', 3, [M('chaewon', 'Good. Five and one.'), M('chaewon', 'Goodnight, Solar.')]),
+      R('chaewon', 'almost. two minutes', 2, [M('chaewon', "I'll wait two minutes."), M('chaewon', "I'm actually waiting. I'm looking at the clock.")])] });
+  ar('sakura', 1, { slot: 'evening', msgs: [M('sakura', 'post-match report: the kid with the jump won four more rounds after you left'), M('sakura', 'he credits you. I credit the jump')],
+    reply: [R('sakura', 'tell him i said good jump', 3, [M('sakura', 'already did. he bowed. ladies and gentlemen')]),
+      R('sakura', 'did you commentate all four', 2, [M('sakura', 'obviously. somebody has to say what happened')])] });
+  ar('kazuha', 1, { slot: 'evening', msgs: [M('kazuha', 'The cat sat on the stone next to mine today. The one you had.'), M('kazuha', 'I think he was keeping it warm for you. Or he was just sitting. With cats you never know.')],
+    reply: [R('kazuha', 'tell him thank you', 3, [M('kazuha', 'I did. He blinked. That means you are welcome.')]),
+      R('kazuha', 'tell him i’m coming back', 2, [M('kazuha', 'He knows. He decided already. I don’t make the rules. He does.')])] });
+  ar('eunchae', 1, { slot: 'evening', msgs: [M('eunchae', 'look!!'), M('eunchae', '[photo: the departure board at Port Island Station, from underneath, and the edge of somebody’s sleeve]'), M('eunchae', 'that’s your sleeve!! you’re in it. you’re in my collection now. sorry')],
+    reply: [R('eunchae', 'send me that', 3, [M('eunchae', 'already did!! twice!! in case')]),
+      R('eunchae', 'just my sleeve?', 2, [M('eunchae', 'next time all of you!! i’m saving a frame')])] });
+  ar('aigis', 1, { slot: 'late', flag: 'eqx-aigis-log', msgs: [M('aigis', 'The file is open. Nothing new tonight.'), M('aigis', 'I am telling you anyway, as agreed. Nothing new is also a reading.')],
+    reply: [R('aigis', 'thank you. keep telling me', 3, [M('aigis', 'I will. Every night. Goodnight, Solar-san.')]),
+      R('aigis', 'go rest, aigis', 2, [M('aigis', 'I do not rest. I am on the roof. It is a very restful roof.')])] });
+  ar('danielle', 1, { slot: 'evening', msgs: [M('danielle', 'you left at 5:52. through the gate. no looking back'), M('danielle', "that's a compliment. most people look back")],
+    reply: [R('danielle', 'i was coming back tomorrow', 3, [M('danielle', "I know. I'm counting on it. I'm saving your seat")]),
+      R('danielle', 'you watched me leave??', 2, [M('danielle', "I watch everyone leave. You're my favorite one to watch come back")])] });
+  ar('mark', 1, { slot: 'late', msgs: [M('mark', 'hey sol'), M('mark', 'hung the coat on the radiator. still wet. it’s fine. it’s a coat thing')],
+    reply: [R('mark', 'its a little weird mark', 3, [M('mark', 'it’s a lot weird'), M('mark', 'thanks for not saying that at the piano tho')]),
+      R('mark', 'buy a new coat', 2, [M('mark', 'can’t. it’s my coat. you get it')])] });
+  ar('jaemin-sunoo', 1, { slot: 'late', msgs: [M('jaemin', 'final score: 61. the machine has no soul'), M('sunoo', 'he means thank you for coming. he’s very proud of the 61')],
+    reply: [R('jaemin-sunoo', 'it was at least a 90', 3, [M('jaemin', 'SEE. she gets it'), M('sunoo', 'we’re framing it')]),
+      R('jaemin-sunoo', 'same booth next week?', 2, [M('jaemin', 'it’s our booth. it’s always our booth')])] });
+  ar('trio', 1, { slot: 'late', flag: 'eqx-trio-phone', msgs: [M('jay', 'niki made it home. sunghoon made it home. i made it home'), M('niki', 'phone is at 100% noona. like you said')],
+    reply: [R('trio', 'good. keep it there', 3, [M('niki', 'yes ma’am'), M('sunghoon', 'he’s going to say yes ma’am to everything now. thanks')]),
+      R('trio', 'who finished the third bowl', 2, [M('jay', 'niki'), M('sunghoon', 'niki'), M('niki', 'it was getting cold. it was a rescue')])] });
+  ar('hateclub', 1, { slot: 'evening', msgs: [M('junkyu', 'thank you for coming to the club meeting'), M('hyunsuk', 'it wasn’t a meeting. we lost at everything'), M('junkyu', 'that’s what the meetings are')],
+    reply: [R('hateclub', 'best meeting ive been to', 3, [M('jaehyuk', 'That’s very kind. Junkyu’s writing it down.'), M('junkyu', 'that’s one')]),
+      R('hateclub', 'same time next week?', 2, [M('hyunsuk', 'every week. that’s the club')])] });
+  ar('fuuka-chenle', 1, { slot: 'late', msgs: [M('chenle', 'callout test. reply with one word'), M('fuuka', 'It’s for science. Sorry.')],
+    reply: [R('fuuka-chenle', 'here', 3, [M('chenle', 'PERFECT. that’s the one'), M('fuuka', 'Thank you. Goodnight, Solar-chan.')]),
+      R('fuuka-chenle', 'its 1am chenle', 2, [M('chenle', 'that’s four words. fail'), M('fuuka', 'He’s writing it down. Go to sleep.')])] });
+})();

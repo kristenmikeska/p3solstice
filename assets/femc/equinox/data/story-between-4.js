@@ -483,7 +483,7 @@
   ] },
 
   { id: 'eqx-bt4-lit', date: '7/25', slot: 'late', consumes: true, title: 'a light on the second floor', place: 'Gekkoukan High · Gate', time: 'Late Night',
-    cast: { solar: 'Solar', jungwon: 'Jungwon', jihoon: 'Jihoon', fuuka: 'Fuuka' },
+    cast: { solar: 'Solar', jungwon: 'Jungwon', jihoon: 'Jihoon', fuuka: 'Fuuka', mitsuru: 'Mitsuru' },
     scene: [
     { bg: 'kirijo-guesthouse-night', music: 'night' },
     { n: "Jungwon texted at eleven twenty. *Are you up.* No question mark; he never used them after ten at night, he said they looked anxious. Then, a minute later: *I'm going to look at the well. I know. I'm not going to go near it. I just want to look at it before tomorrow.*" },
@@ -541,7 +541,7 @@
       { n: "Behind them Jihoon looked away, at the dead streetlamps, at the moon, and put his hands in the pocket of his hoodie, and walked." }
     ]),
     dating('jihoon', [
-      { n: "Behind her, very lightly, so lightly she could have pretended it was the warm air moving, Jihoon put two fingers on the back of her neck, just above the collar of the hoodie, and left them there, the whole way down the hill. Jungwon, at her side, didn't look round. She knew he knew. She knew he'd decided to let it be the air." }
+      { n: "Behind her, the way he had on the flooded street at the bottom of the Well in June, only lower now, Jihoon put two fingers on the back of her neck, just above the collar of the hoodie, and left them there, the whole way down the hill. Jungwon, at her side, didn't look round. She knew he knew. She knew he'd decided to let it be the air." }
     ]),
     { place: 'Iwatodai Dorm · Lounge', time: 'Late Night', bg: 'iwatodaidorm-livingroom-night-summer', music: 'night', soft: true },
     { n: "Her phone buzzed at five past one, when the lights came back. Akihiko, from the kitchen downstairs, where he'd been sitting up with the stopwatch. One line." },

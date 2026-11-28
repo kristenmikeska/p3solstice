@@ -340,7 +340,7 @@
     { bg: 'iwatodaidorm-livingroom-night-summer', music: 'badfeeling' },
     { n: "The moon came up red." },
     { n: "Not in the red hour. At eight in the evening, over the bay, an ordinary Saturday in June with the rain cleared off for once and the whole sky washed and soft, and the full moon came up out of the sea the color of a bitten lip, and a bite was out of the bottom of it. Fuuka had the newspaper. A partial eclipse, it said. Visible across Japan, weather permitting. Nothing to be concerned about." },
-    { n: "Everybody on the dorm roof was concerned about it. They stood along the rail in a row, nineteen people and a dog, and watched the shadow of the earth eat into the bottom of the moon, slowly, the way the tide comes in over the flats, and Yunjin, at the end of the row, had the tide table from the ferry office in her hands and wasn't looking at it." },
+    { n: "Everybody on the dorm roof was concerned about it. They stood along the rail in a row, eighteen people and a dog, and watched the shadow of the earth eat into the bottom of the moon, slowly, the way the tide comes in over the flats, and Yunjin, at the end of the row, had the tide table from the ferry office in her hands and wasn't looking at it." },
     { s: 'yunjin', f: 'neutral', t: "Low tide's at twelve-oh-six. Here. I checked twice." },
     { s: 'yunjin', f: 'serious', t: "Fuuka says the well smells like the sea. Since Wednesday. Mud and salt and diesel. So if it's what I think it is. If it's home." },
     { n: "She didn't finish. She folded the tide table in half, and in half again, and held it out to Solar, small and square, without looking at her." },

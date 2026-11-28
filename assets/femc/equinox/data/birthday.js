@@ -143,7 +143,7 @@
     { s: 'haechan', f: 'neutral', t: "I wasn't here last year. For the leaning cake. Junpei's told me about it four times like he's trying to give me the memory by hand. It doesn't work. So that one's on the receipt. Owed. Paid." },
     { s: 'haechan', f: 'neutral', t: "Don't make a face. It's a receipt. Receipts are the least romantic thing in the world. That's why I use them." },
     { ...byImport({
-      rh: [{ s: 'haechan', f: 'serious', t: "The last thing I had of you over there was Fifth Avenue going see-through in my hands. So. A piece of paper you can actually hold. I'm a simple man." }],
+      rh: [{ s: 'haechan', f: 'serious', t: "You already got the Fifth Avenue speech on the roof. I'm not doing it twice. So. A piece of paper you can actually hold. I'm a simple man." }],
       sh: [{ s: 'haechan', f: 'serious', t: "Over there I'd have said it through your door. Lights off, your father's rule, me in the hall. Here I get the floor. I'll take the floor." }],
       r: [], s: [], h: [], stay: [], true: [], none: []
     })[0] },

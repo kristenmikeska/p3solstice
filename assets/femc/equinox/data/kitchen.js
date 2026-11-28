@@ -317,7 +317,7 @@
   ]);
 
   add('mitsuru', [
-    base('eqx-up-mitsuru-letters', '9/25', '11/15', { bg: DR, place: 'Iwatodai Dorm · Dining Room', events: ['eqx-equinox'], noFlags: ['dead.mitsuru'], scene: door(
+    base('eqx-up-mitsuru-letters', '9/25', '11/15', { bg: DR, place: 'Iwatodai Dorm · Dining Room', events: ['eqx-equinox'], scene: door(
       "The dining room light. The fountain pen. A sound Solar remembered from last year, from another long night at this table: Mitsuru writing something by hand that a secretary could have typed.",
       [
         { n: "Three sheets of heavy cream paper, the Kirijo crest pressed at the top. Three envelopes. Three addresses in Mitsuru's upright hand. She'd written the first line on each and then stopped." },
@@ -360,7 +360,7 @@
   ]);
 
   add('fuuka-chenle', [
-    base('eqx-up-navigators', '7/20', '9/22', { when: 'tartarus', noFlags: ['dead.fuuka-chenle'], scene: door(
+    base('eqx-up-navigators', '7/20', '9/22', { when: 'tartarus', scene: door(
       "Two laptop fans going in the kitchen at once, after a night in the Well, and two voices disagreeing very politely.",
       [
         { n: "Fuuka and Chenle had the kitchen table covered in printouts of tonight's floors: Fuuka's careful circles, Chenle's arrows, none of them agreeing about where the stairs had been. Chenle was supposed to have gone back to the guesthouse an hour ago." },
@@ -376,7 +376,7 @@
           ] }
         ] }
       ]) }),
-    base('eqx-up-fuuka-radio', '2/19', '3/2', { rank: 5, noFlags: ['dead.fuuka-chenle'], scene: door(
+    base('eqx-up-fuuka-radio', '2/19', '3/2', { rank: 5, scene: door(
       "A radio in the kitchen, turned down to almost nothing, between stations.",
       [
         { n: "Fuuka was sitting alone at the kitchen table with a little transistor radio in front of her, turning the dial a hair at a time through the static, listening with her eyes shut, the way she listened in the Well." },

@@ -875,4 +875,143 @@
     { id: 'wl-returned', weight: 2, when: (c, f) => f.bi >= 1 && !c.run.eqrDone && returners(c, f).length > 0 && tonight(c), title: 'THE WATER AGAIN',
       body: (c, f) => { const id = c.run.eqrPick = one(c, returners(c, f)); return `The water again, deeper down, and blacker. Only one reflection in it this time, and it isn’t standing under anyone. It’s ${nameOf(c, id)}’s. It’s been waiting.`; },
       choices: [{ v: 'look', label: 'Look down', run: (c, f) => returned(c, f) }] });
+  /* ══════════ The sweep (Nov 27 2026; EQUINOX-TECH.md "Battle side 1" Not yet list): the last Tartarus words, the Mouth's own
+     rooms, the new fighters' chatter, Fuuka in the Well's mood, and the Well's rest rule ══════════
+     tartarus.js / battle.js read these through D.dungeon (unset = Tartarus's text, so Solstice never changes):
+       hiddenLabel   a hidden floor's label: B12½F (the floor between B12F and B13F) instead of Tartarus's 12F·B.
+       words         tartarus.js's own panels: a cracked wall, the hidden stairwell, a hidden floor's stairs.
+       terminal      battle.js's access point line ("A green terminal hums quietly.").
+       onRest        tartarus.js rest corners: sitting still is loud in the Well, so the Mother comes 2 steps sooner (only while
+                     she hasn't come yet and the difficulty has her at all, c.calm()); returns the sentence that says so. */
+  Object.assign(D.dungeon, {
+    hiddenLabel: base => `B${base.gameFloor}½F`,
+    words: {
+      crack: 'The wet brick has given way here. Warm air breathes out of the gap, in, and out, slowly.',
+      secretStairs: 'Narrow steps cut into the wall of the shaft, going down between the floors. They aren’t on any of Fuuka’s maps. Somebody has worn them smooth.',
+      secretSmall: 'A hidden floor, then the next floor down',
+      hiddenStairs: 'The narrow steps go on down through the rock and come out on',
+      hiddenGo: 'Go down'
+    },
+    terminal: 'A terminal glows red in the dark, ticking like a clock in another room.',
+    onRest: c => {
+      const map = c.run.map;
+      if (!map || map.reaper || map.reaperGone || (c.calm && c.calm())) return '';
+      steps(c, 2);
+      return 'Sitting still is loud down here, though. Somewhere on the floor a door opens: the Mother comes 2 steps sooner.';
+    }
+  });
+  if (TT.REST_PLACES) TT.REST_PLACES.splice(0, TT.REST_PLACES.length,
+    'Somebody set a lamp on an upturned bucket here and left it burning. The flame doesn’t move, even when you breathe on it.',
+    'A dry ledge out of the drip, with a folded blanket on it that nobody brought down, still warm in the middle.',
+    'The walls come in close here, close enough to touch on both sides, and for once that feels like being held instead of trapped.',
+    'An alcove with a cushion in it, the kind of den a child makes to hide in. The cushion has a dent in it the size of a child.');
+  // The three who joined in the autumn had no rest or map lines (tartarus.js REST / BANTER): theirs, in the Well's voice.
+  if (TT.REST) Object.assign(TT.REST, {
+    hanni: ['Sit. Eat something. I’m not asking.', 'Five minutes. I’ll wake you, I promise. I always do.'],
+    yunjin: ['Water, then breathe from your stomach. Trust me, Sunbae.', 'Nobody talk for a minute. Just let it be quiet.'],
+    hyein: ['Sol, sit with me? Just for a second.', 'I’m fine. I’m fine. …Can I lean on you?']
+  });
+  if (TT.BANTER) Object.assign(TT.BANTER, {
+    hanni: ['Everyone stay where I can count you. One, two, three, four. Okay.', 'I packed snacks. Of course I packed snacks.', 'If something grabs you, scream. Don’t be polite about it.'],
+    yunjin: ['The acoustics down here are amazing. I hate it.', 'Sunbae, walk in front of me. No, wait, behind. No, next to me.', 'I can hear my own heartbeat. That’s fine. That’s normal.'],
+    hyein: ['Sol, is it always this cold, or is it just me?', 'I keep hearing my name. Is anyone saying my name?', 'I’m not scared. I’m just holding your sleeve for fun.']
+  });
+  // Fuuka's Solstice lines that sounded like Tartarus (bright, sure of herself) for rooms the Well uses; Chenle has his own already.
+  Object.assign(D.nav, {
+    floor: [['Shadows ahead. I’ll scan them as you go.', 'More of them. They’re standing very still. Be careful.'], 'neutral'],
+    mapScan: ['Scanning… I’ve marked what I can see. There’s more I can’t.', 'neutral'],
+    empty: [['Nothing here. I think.', 'It’s empty. It feels like someone just left it.'], 'neutral'],
+    chest: [['A chest. It’s… just a chest. Go ahead.', 'Something in there. It isn’t moving. Good.'], 'happy'],
+    rest: ['It’s quiet there. Too quiet, maybe… No. Rest. I’ll listen for all of you.', 'neutral'],
+    access: ['An access point. I’ve saved where you are. If you want to come up, I can pull you up from here.', 'happy'],
+    clock: ['The clock struck… everyone’s healed. It struck thirteen, though. I counted.', 'surprised'],
+    secretFloor: ['This floor isn’t on any of my maps. Not one of them. Stay where I can hear you.', 'surprised'],
+    hiddenRoom: ['A room nobody was meant to find… or one somebody hid. Be gentle in there.', 'surprised'],
+    crackFound: [['That wall… there’s space behind it. Something’s breathing in there. It’s probably the draft.', 'There’s a hollow behind that wall. It’s warm. Do you want to look?'], 'surprised'],
+    puzzle: ['There’s a mechanism in here. It’s waiting for someone. I think it’s been waiting a long time.', 'neutral'],
+    puzzleFail: ['It locked itself… it sounded pleased about it. Let’s keep moving.', 'sad'],
+    altar: ['A little shrine… it’s asking for an offering. Only give it money. Please, only money.', 'neutral'],
+    trapHit: ['Are you okay? I should have heard that… it was so quiet.', 'sad'],
+    tired: ['{name} sounds so tired… A Clock would help, or come back up for the night.', 'sad'],
+    escape: ['You got away. It isn’t following. …It isn’t following, right?', 'neutral'],
+    win: [['It’s over. Is everyone still there? Say your names.', 'All clear. I can read every one of you. Good.'], 'happy']
+  });
+  Object.assign(D.navigator2.lines, {
+    secretFloor: ['Not on the map. Not on any map. I’m drawing it as you go, so walk slow.', 'serious'],
+    clock: ['Clock chimed. Everyone’s full. Don’t ask me why it chimed thirteen.', 'surprised'],
+    puzzleWin: ['Solved. Easy. …That was easy, right?', 'happy'],
+    puzzleFail: ['It locked. It locked itself on purpose. Leave it.', 'sad'],
+    altar: ['Shrine. It wants yen. Only yen. Don’t give it anything else.', 'neutral']
+  });
+  // Tired, the access points and bond perks in the glossary and the link perks (build.js, loaded before this file) said Tartarus.
+  const unT = t => (typeof t !== 'string' ? t : t.replace(/after a Tartarus night/g, 'after a night in the Well').replace(/next Tartarus night/g, 'next night in the Well')
+    .replace(/Going to Tartarus/g, 'Going down the Well').replace(/Tartarus Key/g, 'Well Key').replace(/leaving Tartarus/g, 'going back up').replace(/leave Tartarus/g, 'go back up')
+    .replace(/Tartarus perks/g, 'Well perks').replace(/^Tartarus\b/, 'The Well').replace(/\bTartarus\b/g, 'the Well'));
+  (D.glossary || []).forEach(g => { if (['fatigue', 'access', 'bonds'].includes(g.id)) g.text = unT(g.text).replace(/^Green terminals/, 'Red terminals'); });
+  const BLD = W.FemcBuild;
+  if (BLD) {
+    if (BLD.TYPE_NAME) BLD.TYPE_NAME.tartarus = 'Well';
+    (BLD.PERKS || []).forEach(p => { p.desc = unT(p.desc); });
+  }
+
+  // Fuuka humming over the comms is cosy in Tartarus. In the Well somebody hums, and it isn't her.
+  TT.EVENTS.forEach(e => {
+    if (e.id !== 'hum') return;
+    e.body = 'Someone has been humming over the comms for a whole floor, very softly, a lullaby. It isn’t a song any of you know. It isn’t Fuuka.';
+    e.choices = [
+      { v: 'tell', label: 'Tell her', run: c => { heal(c, 0, 0.1); return '“Humming? I haven’t said anything since the stairs.” Fuuka’s voice goes very small, and then she starts talking and doesn’t stop until the next room, about nothing, on purpose. It helps: 10% SP back.'; } },
+      { v: 'let', label: 'Let it hum', run: c => { ward(c); return 'Nobody says anything. The lullaby goes round and round, patient, a little closer each time it comes back to the start. The next fight starts with Defense up.'; } }];
+  });
+
+  /* The Mouth (block 0, B1F to B5F) had none of the Well's rooms (they start on the Doorstep): four of its own and one of Haechan's,
+     quieter than the deep ones but already wrong. */
+  TT.EVENTS.push(
+    { id: 'wl-wishes', when: inBlock(0), title: 'WISHES', body: 'The floor is paved with coins, the way the bottom of a wishing well is, thousands of them, black with age and some of them still bright. Each one, when a shoe touches it, says a few words in a small voice and stops. Most of them are wishing for somebody to come home.',
+      choices: [
+        { v: 'take', label: 'Pick up a handful', run: (c, f) => { const y = cash(c, f, 70); steps(c, 2); return `They’re only coins once they’re in her pocket. They’re quiet there. Somewhere on the floor something heard the clink: ${y}, and the Mother comes 2 steps sooner.`; } },
+        { v: 'leave', label: 'Step only where there aren’t any', run: c => { ward(c); return 'It takes a long time. Nobody steps on any more of them than they have to. The next fight starts with Defense up.'; } }] },
+    { id: 'wl-marks', when: inBlock(0), title: 'HEIGHT MARKS', body: 'Pencil lines on the stone, one above another, the way a parent marks a child’s height on a door frame, each one dated. They go up past where anyone could reach. The newest, low down, is at exactly Solar’s height. It has tonight’s date on it.',
+      choices: [
+        { v: 'rub', label: 'Rub it out', run: c => { edge(c); return 'It comes off on her thumb, grey and soft. The stone underneath is warm. The next fight starts with Attack up.'; } },
+        { v: 'leave', label: 'Leave it', run: c => { heal(c, 0, 0.1); return 'It’s only a line. Everyone gets 10% SP back, and nobody looks at that wall again.'; } }] },
+    { id: 'wl-echo', when: inBlock(0), title: 'THE ECHO', body: 'Solar says something into the dark, just to hear how far it goes. The echo comes back too early, before she has finished, in a voice that is nearly hers, and it ends the sentence differently.',
+      choices: [
+        { v: 'again', label: 'Call again', run: c => { look(c, 2); steps(c, 2); return 'This time it answers before she opens her mouth. In the quiet after, Fuuka’s reading sharpens: the rooms nearby show on the map, and the Mother comes 2 steps sooner.'; } },
+        { v: 'quiet', label: 'Keep quiet', run: c => { steps(c, -2); return 'Nobody says anything for a whole room. The echo goes on by itself for a while, more and more softly, and then gives up. The Mother is 2 steps further off.'; } }] },
+    { id: 'wl-lunch', when: inBlock(0), title: 'A LUNCHBOX', body: 'A child’s lunchbox on a ledge, the clasp shut, the name label on the lid picked off. It’s heavier than it should be. Something inside shifts when Solar lifts it, and then shifts back.',
+      choices: [
+        { v: 'open', label: 'Open it', run: (c, f) => `Rice, still warm, packed neatly round a ${item(c, f)}. Nobody eats the rice.` },
+        { v: 'back', label: 'Put it back where it was', run: c => { ward(c); return 'She sets it down exactly where it was, clasp facing the same way. From inside, very faintly, a spoon taps the lid twice. The next fight starts with Defense up.'; } }] },
+    { id: 'wl-hc-knock', who: 'haechan', when: inBlock(0, 1), title: 'HIS KNUCKLES', body: 'Haechan has been knocking on the walls as he walks, idly, the way he drums on his desk in class. Two knocks, every few steps. Then he hears himself, and stops, and puts his hand in his pocket.', say: ['I’m not doing that anymore. Don’t look at me like that, Princess. I know.', 'hurt'],
+      choices: [
+        { v: 'three', label: '“Three, then.”', run: c => { ward(c); return '“Three,” he agrees, and does it on every wall from there to the stairs, very deliberately, three every time. It’s stupid. It helps. The next fight starts with Defense up.'; } },
+        { v: 'hand', label: 'Take his hand out of his pocket', run: c => { heal(c, 0, 0.15, 'solar'); return 'She doesn’t say anything about it, and neither does he. His hand is cold and it doesn’t stay cold. Solar gets 15% SP back.'; } }] },
+    /* The autumn's three (they join in November, so the Road Home down): one moment each, nothing that touches the story. */
+    { id: 'wl-han-pear', who: 'hanni', when: (c, f) => f.bi >= 5, title: 'A SPARE SLICE', body: 'Hanni hands round slices of pear from a container in her coat, one each, the way she does in the kitchen at midnight. There is one slice left over. She counts the party, and doesn’t put the lid back on.', say: ['That one’s for whoever’s been walking behind us. …What? It’s polite.', 'idle'],
+      choices: [
+        { v: 'eat', label: 'Eat yours', run: c => { heal(c, 0.1, 0); return 'It’s cold and sweet and completely normal. Everyone gets 10% HP back. When they look round, the spare slice on the lid is gone.'; } },
+        { v: 'no', label: '“Hanni. Put it away.”', run: c => { steps(c, -2); return 'She puts it away. Nobody turns round. The Mother is 2 steps further off.'; } }] },
+    { id: 'wl-yun-note', who: 'yunjin', when: (c, f) => f.bi >= 5, title: 'ONE NOTE HIGHER', body: 'Yunjin is humming a warm-up scale under her breath to keep her nerve. Somewhere ahead in the dark, a voice picks the scale up where she stops, one note higher, and holds it.', say: ['…Okay. Somebody down here has perfect pitch. I hate that.', 'hurt'],
+      choices: [
+        { v: 'over', label: '“Sing over it.”', run: c => { edge(c); return 'She does, loud, a whole chorus of something, and the other voice gives up halfway through. The next fight starts with Attack up.'; } },
+        { v: 'let', label: '“Stop. Let it have the last note.”', run: c => { steps(c, -3); return 'She stops. The note goes on for a long time on its own, and then it’s quiet, and the floor feels emptier than before. The Mother is 3 steps further off.'; } }] },
+    { id: 'wl-hy-coat', who: 'hyein', when: (c, f) => f.bi >= 5, title: 'A COAT ON A HOOK', body: 'A child’s winter coat on a hook in the wall, buttoned up to the chin as if someone were still in it. Hyein undoes the top button without thinking, the way you would for a little kid who couldn’t breathe.', say: ['Sorry. It looked too tight. …Is that weird? That’s weird.', 'hurt'],
+      choices: [
+        { v: 'fine', label: '“It’s not weird.”', run: c => { ward(c); heal(c, 0, 0.1, 'hyein'); return 'Hyein lets her breath out and stays close for the next few rooms. Hyein gets 10% SP back, and the next fight starts with Defense up.'; } },
+        { v: 'button', label: 'Button it back up', run: c => { th(c, 10); return 'Solar does the button up again. From inside the coat, very faintly, someone sighs. Everyone’s Theurgy gauge rises.'; } }] });
+
+  /* Event choices follow the game's rule (Kat): plain text = Solar speaks, (parentheses) = she acts, no wrapping quotes. Tartarus's
+     buttons were imperatives and quoted speech; in the Well a quoted line loses its quotes and an action goes in brackets (a price
+     stays outside). The few unquoted ones that are things Solar says are listed. Runs last, once, on every event in the Well. */
+  const SAID = ['Neither', 'Don’t', 'Don’t ask', 'Exit, stage left', 'Leave. Fast.', 'The warm one', 'The cold one'];
+  TT.EVENTS.forEach(e => (Array.isArray(e.choices) ? e.choices : []).forEach(x => {
+    const l = x.label;
+    if (typeof l !== 'string' || x.eqxLabel) return;
+    x.eqxLabel = true;
+    const q = l.match(/^“(.*)”$/);
+    if (q) { x.label = q[1]; return; }
+    if (/^\(/.test(l) || SAID.includes(l)) return;
+    const [act, ...rest] = l.split(' · ');
+    x.label = `(${act})${rest.length ? ` · ${rest.join(' · ')}` : ''}`;
+  }));
 })();

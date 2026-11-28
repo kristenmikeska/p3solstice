@@ -515,7 +515,7 @@
     { s: 'hanni', f: 'neutral', t: "I know you know. I'm writing it down so somebody else knows." },
     { n: "She wrote it down. Then she looked at the two of them, at Solar, at him at Solar's left, and her mouth went thin, and she touched Solar's arm, once, and went ahead down the hill toward the station alone with her clipboard." },
     { n: "At the corner by the konbini he stopped. The man behind the counter didn't lift his hand today. He looked at Haechan through the glass, and then down, the way people did in Iwatodai now, a week after three pairs of shoes had been found on Moonlight Bridge in a neat row facing home and the Group had said it was a matter under investigation." },
-    { s: 'haechan', f: 'serious', t: "She made us lunch. Three weeks ago. Two cloths." },
+    { s: 'haechan', f: 'serious', t: "She made us lunch. Four weeks ago. Two cloths." },
     { s: 'haechan', f: 'serious', t: "I keep thinking I should've walked them home. I wasn't asked. Nobody asked me. I just should have." },
     { choose: [
       { t: "You were with me. You were where you said you'd be.", then: [
@@ -647,7 +647,7 @@
     datingHc([
       { n: "He didn't wash it off. Later, on the roof stairs, out of sight of the corridor, he held his hand up next to her face like he was checking a colour match, the sun beside her cheek, and said *close enough*, and kissed her, slowly, a man not entirely awake yet, with the cold coming in under the propped door and the school going on two floors below them as if nothing at all was happening in it." }
     ], [
-      { n: "He didn't wash it off. It was still there at dinner, faded to a ghost on his knuckles, and Taejoon looked at it across the boarding house table and said nothing, and that night, Hanni said, he'd put a plaster over it, very carefully, as if it were a cut." }
+      { n: "He didn't wash it off. It was still there at dinner, faded to a ghost on his knuckles, and Taejoon looked at it across the dorm table and said nothing, and that night, Hanni said, he'd put a plaster over it, very carefully, as if it were a cut." }
     ])
   ] },
 

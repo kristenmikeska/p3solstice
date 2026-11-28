@@ -1847,6 +1847,7 @@
       fight: o => fight(floor, o),
       line: l => { mapLine = l; },
       sleep, speed, setCtl: c => { ctl = c; },
+      calm: () => !diff().reaper, // Story difficulty: no Reaper (well.js reads it before promising the Mother anything)
       solarAg: () => memberStats(D.party[0], save.lvl, treeFx()).ag,
       plumes: n => { if (HS) HS.plumes = (HS.plumes || 0) + n; },
       golden: () => { if (tallyOn()) HS.tally.rares = (HS.tally.rares || 0) + 1; } // a golden Shadow caught (the night's tally)
@@ -1943,9 +1944,9 @@
         const mood = run.mood && run.mood.fi === run.fi + 1 ? MOODS.find(m => m[0] === run.mood.stat) : null;
         const extraBtn = tpa.moodPick ? [{ v: 'mood', label: 'Pick a mood', small: mood ? `Next floor: ${mood[1]}` : 'Yunjin · sad, angry or shoes' }] : [];
         const v = await roomPanel({ bg: AP, cls: 'access', kicker: `${floor.label} · ${floor.block}`, title: 'ACCESS POINT', name: 'access',
-          body: `<p>${better ? `Progress saved. Next time you can start from <b>${esc(floor.label)}</b>.` : 'A green terminal hums quietly.'}</p>${notes.map(t => `<p class="bt-perknote">${esc(t)}</p>`).join('')}`,
-          buttons: BR ? [{ v: 'stay', label: KEEP, pink: true }, { v: 'menu', label: 'Menu', small: 'Party · Equipment · Items' }, { v: 'tree', label: 'Skills', small: `Haenim · ${save.pts} SP` }].concat(extraBtn, [{ v: 'leave', label: 'Leave Tartarus' }])
-            : [{ v: 'stay', label: KEEP, pink: true }, { v: 'equip', label: 'Equip' }, { v: 'party', label: 'Party' }, { v: 'tree', label: 'Haenim’s Tree', small: `${save.pts} SP` }].concat(extraBtn, [{ v: 'leave', label: 'Leave Tartarus' }]),
+          body: `<p>${better ? `Progress saved. Next time you can start from <b>${esc(floor.label)}</b>.` : (DUN.terminal || 'A green terminal hums quietly.')}</p>${notes.map(t => `<p class="bt-perknote">${esc(t)}</p>`).join('')}`,
+          buttons: BR ? [{ v: 'stay', label: KEEP, pink: true }, { v: 'menu', label: 'Menu', small: 'Party · Equipment · Items' }, { v: 'tree', label: 'Skills', small: `Haenim · ${save.pts} SP` }].concat(extraBtn, [{ v: 'leave', label: `Leave ${DN}` }])
+            : [{ v: 'stay', label: KEEP, pink: true }, { v: 'equip', label: 'Equip' }, { v: 'party', label: 'Party' }, { v: 'tree', label: 'Haenim’s Tree', small: `${save.pts} SP` }].concat(extraBtn, [{ v: 'leave', label: `Leave ${DN}` }]),
           fuuka: navLine('access') });
         if (v === 'mood') {
           // Yunjin's Sad, Angry or Shoes: a mood for the next floor's fights.
@@ -1968,16 +1969,16 @@
         const op = D.ops.find(o => o.id === floor.op), done = opCleared(op.id), open = done && floor.bi < hoBlockCap();
         const v = await roomPanel({ bg: op.arena, cls: 'barrier', kicker: `${DUN.top} of ${floor.block}`, title: open ? 'THE BARRIER IS OPEN' : 'THE BARRIER', name: 'barrier',
           body: `<p>${open ? `The way ${DUN.up} is open.` : done ? `The way ${DUN.up} is sealed. ${DUN.name} hasn’t opened any ${DUN.higher} yet.` : `The way ${DUN.up} is sealed. Something waits on the other side for the full moon.`}</p>`,
-          buttons: open ? [{ v: 'up', label: `Go ${DUN.up}`, pink: true }, { v: 'no', label: 'Not yet' }] : [{ v: 'leave', label: `Leave ${DUN.name}` }, { v: 'no', label: 'Back to the map', pink: true }],
+          buttons: open ? [{ v: 'up', label: `Go ${DUN.up}`, pink: true }, { v: 'no', label: 'Not yet' }] : [{ v: 'leave', label: `Leave ${DN}` }, { v: 'no', label: 'Back to the map', pink: true }],
           fuuka: navLine(open ? 'barrierOpen' : 'barrier') });
         if (v === 'leave') { mark('leave'); return 'leave'; }
         return v === 'up' ? 'up' : null;
       }
       if (floor.top) {
         const op = D.ops.find(o => o.id === floor.op), done = opCleared(op.id);
-        const v = await roomPanel({ bg: op.arena, cls: 'barrier', kicker: `Top of ${floor.block}`, title: done ? 'THE BARRIER IS OPEN' : 'THE BARRIER', name: 'barrier',
-          body: `<p>${done ? `You already beat <b>${esc(op.name)}</b>. The way up is open.` : `The way up is sealed. <b>${esc(op.name)}</b> waits on the other side of the full moon.`}</p><p class="bt-brief"><b>${esc(op.arcana)}</b>${esc(op.brief)}<small>Recommended level ${op.lvl} · the clock heals you first</small></p>`,
-          buttons: done ? [{ v: 'up', label: 'Go up', pink: true }, { v: 'again', label: 'Fight it again' }, { v: 'no', label: 'Not yet' }] : [{ v: 'up', label: 'Face the full moon', pink: true }, { v: 'no', label: 'Not yet' }],
+        const v = await roomPanel({ bg: op.arena, cls: 'barrier', kicker: `${DUN.top} of ${floor.block}`, title: done ? 'THE BARRIER IS OPEN' : 'THE BARRIER', name: 'barrier',
+          body: `<p>${done ? `You already beat <b>${esc(op.name)}</b>. The way ${DUN.up} is open.` : `The way ${DUN.up} is sealed. <b>${esc(op.name)}</b> waits on the other side of the full moon.`}</p><p class="bt-brief"><b>${esc(op.arcana)}</b>${esc(op.brief)}<small>Recommended level ${op.lvl} · the clock heals you first</small></p>`,
+          buttons: done ? [{ v: 'up', label: `Go ${DUN.up}`, pink: true }, { v: 'again', label: 'Fight it again' }, { v: 'no', label: 'Not yet' }] : [{ v: 'up', label: 'Face the full moon', pink: true }, { v: 'no', label: 'Not yet' }],
           fuuka: navLine(done ? 'barrierOpen' : 'barrier') });
         if (v === 'again') { run.refight = true; return 'up'; }
         return v === 'up' ? 'up' : null;
@@ -5386,7 +5387,7 @@
         <h1>${esc(DUN.caps)}<small>${esc(R.title && R.title !== 'Tartarus' && R.title !== DUN.name ? R.title : DUN.tonight)}</small></h1>
         <div class="bt-hub-menu">
           ${cont ? `<button type="button" class="bt-btn pink" data-go="cont"><span>Continue from ${esc(cont.label)}</span><small>Access point · ${esc(cont.block)}</small></button>` : ''}
-          <button type="button" class="bt-btn${cont ? '' : ' pink'}" data-go="run"><span>${start.fi === 0 && start.bi === 0 ? `Enter ${DUN.name}` : `Enter at ${esc(start.label)}`}</span><small>${esc(start.block)} · open up to ${esc(top.label)}</small></button>
+          <button type="button" class="bt-btn${cont ? '' : ' pink'}" data-go="run"><span>${start.fi === 0 && start.bi === 0 ? `Enter ${DN}` : `Enter at ${esc(start.label)}`}</span><small>${esc(start.block)} · open up to ${esc(top.label)}</small></button>
           ${warpBtn(start.id)}
           <button type="button" class="bt-btn bt-menu-btn" data-go="menu"><span>Menu</span><small>${mates ? `Party ${save.party.length + 1}/4 · ` : ''}Personas · Equipment · Items</small></button>
           <button type="button" class="bt-btn" data-go="tree"><span>Skills</span><small>Haenim · ${save.pts} SP</small></button>
@@ -5536,7 +5537,7 @@
     const b = D.blocks[hoBlockCap()], notes = String(R.notes || '');
     const wantsInterrupt = /interrupt/i.test(notes) && R.segment !== 2;
     const turn = notes.match(/turn (\d+)/i);
-    return [{ group: (b.strong[0] || b.pool[0]).slice(), bg: b.bg, label: R.title || 'Tartarus', block: b.name, boss: false, music: 'danger', title: R.title || b.name,
+    return [{ group: (b.strong[0] || b.pool[0]).slice(), bg: b.bg, label: R.title || DUN.name, block: b.name, boss: false, music: 'danger', title: R.title || b.name,
       rules: wantsInterrupt ? SEG1(turn ? +turn[1] + 1 : 4, /half/i.test(notes) ? 0.5 : 0) : { noEscape: true } }];
   }
   /* ── The epilogue's half-present fights (FEMC-EPILOGUE-PLAN.md 2.4; batch 6, 2026-10-28). request.script 'epi-<world>-<n>',

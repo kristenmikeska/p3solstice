@@ -36,6 +36,8 @@ window.FemcTartarus = (() => {
   // Inside Equinox the dungeon is the Well and its key the Well Key (well.js, loaded after this file: read when used).
   const dunName = () => (D && D.dungeon && D.dungeon.name) || 'Tartarus';
   const keyName = () => (D && D.items && D.items.tartarus_key && D.items.tartarus_key.name) || 'Tartarus Key';
+  // Another dungeon's words for tartarus.js's own panels (well.js D.dungeon.words; Nov 27): unset = Tartarus's text, below.
+  const dw = (k, def) => (D && D.dungeon && D.dungeon.words && D.dungeon.words[k] != null ? D.dungeon.words[k] : def);
   if (!D) return null;
   const P = D.progression;
   const pick = (R, a) => a[Math.floor(R() * a.length)];
@@ -233,7 +235,7 @@ window.FemcTartarus = (() => {
   }
   /* A hidden floor (behind a cracked wall's stairwell): smaller, richer, no access point; its stairs come out on the next floor. */
   function hiddenFloor(base) {
-    return Object.assign({}, base, { id: base.id + '-h', label: `${base.gameFloor}F·B`, hiddenFloor: true, top: false, op: null, last: false, access: 0, layers: 4, guardian: null, superboss: null, landing: false, gate: false,
+    return Object.assign({}, base, { id: base.id + '-h', label: D.dungeon && D.dungeon.hiddenLabel ? D.dungeon.hiddenLabel(base) : `${base.gameFloor}F·B`, hiddenFloor: true, top: false, op: null, last: false, access: 0, layers: 4, guardian: null, superboss: null, landing: false, gate: false,
       nav: 'secretFloor', rooms: { chest: 2.6, vault: 4, rare: 3, puzzle: 2, rest: 1.5, event: 1.6, altar: 1.5, shadow: 0.55, trap: 0.6, empty: 0.3 } });
   }
   /* Each new room's contents, once the map exists. */
@@ -470,9 +472,10 @@ window.FemcTartarus = (() => {
     async rest(c, floor, n) {
       if (n.used) return null;
       n.used = true; heal(c, 0.35, 0.35); c.sfx('heal'); c.mark('rest');
+      const after = D.dungeon && D.dungeon.onRest ? D.dungeon.onRest(c, floor) || '' : ''; // well.js: a sentence the Well adds
       const mates = team(c).filter(id => id !== 'solar' && REST[id]), who = mates.length ? pick(c.rand, mates) : null;
       await panel(c, floor, { cls: 'clock tt-rest', title: 'A QUIET CORNER', name: 'rest',
-        body: `<p>${esc(pick(c.rand, REST_PLACES))} Everyone recovers 35% of their HP and SP.</p>${who ? sayHtml(c, who, pick(c.rand, REST[who]), 'win') : ''}`, fuuka: who ? null : c.navLine('rest') });
+        body: `<p>${esc(pick(c.rand, REST_PLACES))} Everyone recovers 35% of their HP and SP.${after ? ` ${esc(after)}` : ''}</p>${who ? sayHtml(c, who, pick(c.rand, REST[who]), 'win') : ''}`, fuuka: who ? null : c.navLine('rest') });
       return null;
     },
     async rare(c, floor, n) {
@@ -518,7 +521,7 @@ window.FemcTartarus = (() => {
       if (n.used) return null;
       const monad = n.secret === 'monad';
       const v = await panel(c, floor, { cls: 'event tt-crack', title: monad ? 'THE WALL AT THE TOP' : 'A CRACKED WALL', name: 'crack',
-        body: monad ? '<p>The plaster at the very top of the tower is cracked through, and on the other side there’s a draft, and stairs, and blue light going up.</p>' : '<p>The plaster has given way here. Cold air moves through the gap.</p>',
+        body: monad ? '<p>The plaster at the very top of the tower is cracked through, and on the other side there’s a draft, and stairs, and blue light going up.</p>' : `<p>${esc(dw('crack', 'The plaster has given way here. Cold air moves through the gap.'))}</p>`,
         buttons: [{ v: 'break', label: monad ? 'Climb through' : 'Break through', pink: true }, { v: 'no', label: monad ? 'Not tonight' : 'Leave it' }], fuuka: c.navLine(monad ? 'monadDoor' : 'crackFound') });
       if (v !== 'break') return null;
       const rec = `${floor.id}:${n.secret}`;
@@ -527,8 +530,8 @@ window.FemcTartarus = (() => {
       if (monad) { c.save.tt.monad = true; c.persist(); c.mark('monad-found'); return 'monad'; }
       if (n.secret === 'floor') {
         const w = await panel(c, floor, { cls: 'stairs tt-crack', title: 'A STAIRWELL', name: 'secret-stairs',
-          body: '<p>Narrow stairs that aren’t on any of Fuuka’s maps, winding up between the floors. They come out somewhere above.</p>',
-          buttons: [{ v: 'go', label: 'Take them', pink: true, small: 'A hidden floor, then the next floor up' }, { v: 'no', label: 'Not now' }], fuuka: c.navLine('secretFloor') });
+          body: `<p>${esc(dw('secretStairs', 'Narrow stairs that aren’t on any of Fuuka’s maps, winding up between the floors. They come out somewhere above.'))}</p>`,
+          buttons: [{ v: 'go', label: 'Take them', pink: true, small: dw('secretSmall', 'A hidden floor, then the next floor up') }, { v: 'no', label: 'Not now' }], fuuka: c.navLine('secretFloor') });
         if (w !== 'go') return null;
         n.used = true; c.mark('secret-floor');
         return 'secret';
@@ -564,8 +567,8 @@ window.FemcTartarus = (() => {
     async stairs(c, floor, n) {
       const next = c.D.floors[c.run.fi + 1];
       if (floor.hiddenFloor) {
-        const v = await panel(c, floor, { cls: 'stairs', title: 'STAIRS', name: 'stairs', body: `<p>The narrow stairs climb back into the tower and come out on <b>${esc(next ? next.label : '')}</b>.</p>`,
-          buttons: [{ v: 'up', label: 'Go up', pink: true }, { v: 'no', label: 'Not yet' }], fuuka: c.navLine('stairs') });
+        const v = await panel(c, floor, { cls: 'stairs', title: 'STAIRS', name: 'stairs', body: `<p>${esc(dw('hiddenStairs', 'The narrow stairs climb back into the tower and come out on'))} <b>${esc(next ? next.label : '')}</b>.</p>`,
+          buttons: [{ v: 'up', label: dw('hiddenGo', 'Go up'), pink: true }, { v: 'no', label: 'Not yet' }], fuuka: c.navLine('stairs') });
         return v === 'up' ? 'up' : null;
       }
       // A block's top leads on only into the New Game+ climb (Monad's last door → Raqia, each summit → the next block).
@@ -576,7 +579,7 @@ window.FemcTartarus = (() => {
           body: zen ? '<p>There are no more stairs. Above the last floor there’s only sky, and the sun in it, very close.</p>'
             : wait ? '<p>The door at the top is warm now, and it gives a little under your hand. Not tonight.</p>'
             : floor.top ? '<p>The stairs end at a door with no handle. Whatever is past it isn’t for tonight.</p>' : `<p>The way up is sealed. ${esc(floor.block)} hasn’t opened any higher yet.</p>`,
-          buttons: [{ v: 'no', label: 'Back to the map', pink: true }, { v: 'leave', label: `Leave ${dunName()}` }], fuuka: c.navLine(zen ? 'zenithTop' : wait ? 'climbWait' : 'sealed') });
+          buttons: [{ v: 'no', label: 'Back to the map', pink: true }, { v: 'leave', label: `Leave ${dunName().replace(/^The /, 'the ')}` }], fuuka: c.navLine(zen ? 'zenithTop' : wait ? 'climbWait' : 'sealed') });
         if (v === 'leave') { c.mark('leave'); return 'leave'; }
         return null;
       }
@@ -1048,6 +1051,6 @@ window.FemcTartarus = (() => {
   }
 
   return { ROOMS, look, SIDE, sideDone, plan, dress, hiddenFloor, rooms, ownsStairs, monadOpen, floorOpen, gates, skipTo, arrive, afterMove, afterScan, chatter, info, goal,
-    loot, grant, lootHtml, battleMods, expBoost, TRAPS, OFFERS, EVENTS, fits, love, BANTER, BLOCK_LINES, REST, puzzles: PUZZLES, slideSolve, rng,
+    loot, grant, lootHtml, battleMods, expBoost, TRAPS, OFFERS, EVENTS, REST_PLACES, fits, love, BANTER, BLOCK_LINES, REST, puzzles: PUZZLES, slideSolve, rng,
     get state() { return state; } };
 })();
