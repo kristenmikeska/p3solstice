@@ -121,7 +121,7 @@
       doors: {}, parts: [], cues: [], motes: [], thing: { a: 0, x: -9999, ph: 0, gone: 0 }, phase: 'walk', enter: null,
       aim: 0, sneak: false, auto: null, stage: 0, lastTurn: -9, said: {}, knockT: 2, ambT: 3, title: arrive || map.steps === 0 ? 1 : 0, arrive: null,
       grab: null, grabN: 0, grabCD: rnd(8, 18), peek: null, peekCD: rnd(12, 30), bubs: [],
-      mom: null, fx: [], wn: {}, stk: null, later: [], tripT: rnd(40, 90), tripDone: false, shhCD: 6, stCD: 6, handDone: false, stillT: 0, afterT: null, mate: null };
+      mom: null, fx: [], wn: {}, stk: null, drift: [], glitch: null, glitchT: rnd(3, 6), later: [], tripT: rnd(40, 90), tripDone: false, shhCD: 6, stCD: 6, handDone: false, stillT: 0, afterT: null, mate: null };
     S.mate = mateOf();
     const P = S.P;
     P.x = lay.spots[map.pos] != null ? lay.spots[map.pos] : lay.LADX; P.y = GY; P.f = 1;
@@ -238,7 +238,7 @@
       await wait(380);
     } else if (kind === 'chest') {
       play(P, 'act', [2], 0.6);
-      if (n.type === 'chest' && !(n.opened || n.used)) { d.chest = 1; d.t = 0; api.sfx('move'); }
+      if (n.type === 'chest' && !(n.opened || n.used)) { d.chest = 1; d.t = 0; api.sfx('move'); fxPush('chest', [0, 1, 2], x, GY - SH * 0.42, SH * 0.75, 'c', 0.8); }
       await wait(560); api.sfx('ok');
     } else if (kind === 'lamp') {
       play(P, has('solar', 'light') ? 'light' : 'idle', has('solar', 'light') ? [3] : [4], 0.9);
@@ -666,7 +666,7 @@
     upMoments(dt);
     upDoors(dt);
     upSmall(dt);
-    upWander(dt); upStalker(dt); upFx(dt);
+    upWander(dt); upStalker(dt); upFx(dt); upDrift(dt);
     // camera: ahead of Solar the way she faces
     const vw = viewW(), gb = S.grab && S.grab.kind === 'member' && !S.grab.gone ? (P.x + S.thing.x) / 2 - vw / 2 : null;   // a grab behind: show both
     const want = gb != null ? gb : P.x - vw * (P.f > 0 ? 0.42 : 0.58);
@@ -1001,7 +1001,7 @@
     S.map.nodes.forEach(n => {
       const x0 = S.lay.spots[n.id], want = x0 != null && visible(n) && n.known && n.type === 'shadow' && !n.cleared;
       let w = S.wn[n.id];
-      if (!want) { if (w) w.gone = true; return; }
+      if (!want) { if (w && !w.gone) { w.gone = true; if (n.cleared) fxPush('shadowgone', [0, 1, 2, 3, 4, 5], w.x, GY - wornH(w) * 0.5, wornH(w) * 1.3, 'c', 0.9); } return; }
       if (!w) {
         const id = wornFor(n); if (!id) return;
         const h0 = hsh(strHash(String(n.id) + S.floor.id));
@@ -1073,12 +1073,14 @@
     tr(cx, 1);
     drawSheet('wander-stalker', 'wander', fr, k.x, SH * ((IDX()['wander-stalker'] || {}).s || 1) * 1.2, k.f, k.a * (0.55 + 0.45 * lightAt(k.x)), 'rgba(220,16,40,.7)');
   }
+  // a screen piece's file (38UI, cut into walk/fx/ as ui-<name>), or null while it isn't made
+  function uiSrc(nm, i) { const f = FXI()[nm]; return f && i < f.n ? `${WALK}fx/${nm}-${i}.webp?v=${f.v}` : null; }
   function fxImg(nm, i) { const f = FXI()[nm]; return f && i < f.n ? img(`${WALK}fx/${nm}-${i}.webp?v=${f.v}`) : null; }
   // cell i of an effect sheet; h = the grid cell's height in world units; anchor 'c' = cell centre on (x, y), 'b' = its bottom
   function fxDraw(nm, i, x, y, h, anchor, a, flip) {
     const f = FXI()[nm]; if (!f || !f.c[i] || a < 0.01) return !!(f && f.c[i]);
     const im = fxImg(nm, i); if (!ok(im)) return false;
-    const [w, hh, ox, oy, cw, ch] = f.c[i], s = h / ch, x0 = x - cw * s / 2, y0 = anchor === 'b' ? y - ch * s : y - ch * s / 2;
+    const [w, hh, ox, oy, cw, ch] = f.c[i], s = h / ch, x0 = x - cw * s / 2, y0 = anchor === 'b' ? y - ch * s : anchor === 'g' ? y - (oy + hh) * s : y - ch * s / 2;   // 'g': what's drawn ends on y
     cx.save(); cx.globalAlpha = a;
     if (flip) { cx.translate(x, 0); cx.scale(-1, 1); cx.translate(-x, 0); }
     cx.drawImage(im, x0 + ox * s, y0 + oy * s, w * s, hh * s);
@@ -1099,6 +1101,64 @@
       const i = Math.min(e.frames.length - 1, Math.floor(e.t / e.dur * e.frames.length)), fade = 1 - Math.max(0, e.t / e.dur - 0.7) / 0.3;
       fxDraw(e.nm, e.frames[i], e.x, e.y, e.h, e.anchor, 0.9 * fade, e.flip);
     });
+  }
+
+  /* ── The air of the floor (art batch 199, Nov 28 2026; EQUINOX-ART-WIRING 38FX6-16) ──
+     Fog (fog-low ×0.9, fog-high ×0.5, thicker with the dread stage), red specks (the Dark Hour: always, more as dread rises),
+     each block's own drift (blocks: 0 the Doorstep, 1 the First Hill (falls UP), 2 the Second Hill's bubbles, 3 the Third
+     Hill, 4 the Tree, 5 the Field; the Mouth and the Road Home have motes only), the dark closing in at the screen's edges
+     (edges, opacity (dread − 50) / 50), and from Wrong on a glitch panel now and then (glitch; not with Reduce flashes or
+     reduced motion). Lamps burn (flame), light spills under the doors you can take (doorlight), a chest gives a puff (chest),
+     a Shadow whose room is cleared comes apart (shadowgone). */
+  const DRIFT = { 2: 0, 3: 1, 4: 2, 5: 3, 7: 4, 8: 5 };
+  function upDrift(dt) {
+    const vw = viewW(), st = S.stage, want = PERF() ? 6 : 10 + st * 6, c = DRIFT[S.bn];
+    S.drift = S.drift.filter(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.vr * dt; p.l -= dt; return p.l > 0 && p.y > -40 && p.y < VH + 40; });
+    let reds = 0, own = 0; S.drift.forEach(p => { if (p.nm === 'red') reds++; else own++; });
+    if (FXI().red && reds < want && Math.random() < dt * 6) {
+      S.drift.push({ nm: 'red', k: Math.floor(Math.random() * 6), x: S.cam.x + rnd(-0.1, 1.1) * vw, y: rnd(VH * 0.2, VH), vx: rnd(-12, 12), vy: rnd(-26, -8), r: rnd(0, 6), vr: rnd(-1, 1), h: rnd(0.04, 0.09) * SH, l: rnd(5, 9), m: 0 });
+    }
+    if (c != null && FXI().blocks && own < (PERF() ? 5 : 12) && Math.random() < dt * 3) {
+      const up = c === 1 || c === 2;
+      S.drift.push({ nm: 'blocks', k: c, x: S.cam.x + rnd(-0.1, 1.1) * vw, y: up ? VH + 20 : -20, vx: rnd(-14, 14), vy: (up ? -1 : 1) * rnd(18, 40), r: rnd(0, 6), vr: c === 2 ? 0 : rnd(-1.2, 1.2), h: rnd(0.06, 0.11) * SH, l: 30, m: 0 });
+    }
+    if (S.glitch) { S.glitch.t -= dt; if (S.glitch.t <= 0) S.glitch = null; }
+    if (st >= 2 && !RM() && !CALM() && FXI().glitch && (S.glitchT -= dt) <= 0) {
+      S.glitchT = st >= 3 ? rnd(1.5, 4) : rnd(4, 9);
+      S.glitch = { k: Math.floor(Math.random() * 6), x: rnd(0.15, 0.85), y: rnd(0.15, 0.75), t: rnd(0.08, 0.2) };
+    }
+  }
+  function drawDrift() {
+    tr(cx, 1);
+    S.drift.forEach(p => {
+      p.m = Math.min(1, p.m + 0.05);
+      const a = p.m * Math.min(1, p.l) * (p.nm === 'red' ? 0.55 + S.stage * 0.1 : 0.75);
+      cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r);
+      fxDraw(p.nm, p.k, 0, 0, p.h * (p.nm === 'red' ? 5 : 3), 'c', a);
+      cx.restore();
+    });
+  }
+  function drawFog() {
+    const st = S.stage;
+    [['fog-high', 0.5, 0.12 + st * 0.06, 9], ['fog-low', 0.9, 0.2 + st * 0.08, -14]].forEach(([nm, kf, a, sp]) => {
+      const f = FXI()[nm]; if (!f) return; const im = fxImg(nm, 0); if (!ok(im)) return;
+      const c = f.c[0], h = VH, w = c[0] * h / c[1], vw = viewW(), x0 = S.cam.x * kf - (RM() ? 0 : S.t * sp);
+      cx.save(); cx.setTransform(SC, 0, 0, SC, S.shake.x * SC, S.shake.y * SC); cx.globalAlpha = Math.min(0.6, a);
+      const off = ((x0 % w) + w) % w;
+      for (let x = -off; x < vw + 2; x += w) cx.drawImage(im, x, 0, w + 1, h);
+      cx.restore();
+    });
+  }
+  function drawScreenFx() {
+    const d = dreadNow(), vw = viewW();
+    cx.save(); cx.setTransform(SC, 0, 0, SC, 0, 0);
+    if (d > 50 && FXI().edges) { const im = fxImg('edges', 0); if (ok(im)) { cx.globalAlpha = Math.min(1, (d - 50) / 50); cx.drawImage(im, 0, 0, vw, VH); } }
+    const g = S.glitch;
+    if (g) {
+      const f = FXI().glitch, c = f && f.c[g.k], im = fxImg('glitch', g.k);
+      if (c && ok(im)) { const h = VH * 0.22, w = c[0] * h / c[1]; cx.globalAlpha = 0.85; cx.globalCompositeOperation = g.k < 3 ? 'screen' : 'source-over'; cx.drawImage(im, g.x * vw - w / 2, g.y * VH - h / 2, w, h); }
+    }
+    cx.restore();
   }
 
   /* ── Drawing ── */
@@ -1170,8 +1230,11 @@
     drawThing();
     drawParts();
     drawFx();
+    drawDrift();
+    drawFog();
     // near ×1.3, over everything
     if (L.near) { const nh = VH, nw = L.near.w * nh / L.near.h; tiled(cx, layer(S.bn, 'near'), nw, nh, 1.3, 0); }
+    drawScreenFx();
     drawCues();
     drawBubbles();
     cx.setTransform(1, 0, 0, 1, 0, 0);
@@ -1369,11 +1432,13 @@
       if (kind === 'lamp') {
         const fl = RM() ? 1 : 0.85 + Math.sin(S.t * 9 + i) * 0.08 + Math.sin(S.t * 23 + i * 3) * 0.05, lx = x + (0.42 - 0.5) * L.prop.w * ps, ly = GY - (1 - 0.33) * L.prop.h * ps;
         glow(lx, ly, SH * 0.9, `rgba(143,11,31,${(n.used ? 0.12 : 0.3) * fl})`); glow(lx, ly, SH * 0.1, `rgba(255,110,90,${(n.used ? 0.3 : 0.8) * fl})`);
+        fxDraw('flame', RM() ? 0 : Math.floor(S.t * 8 + i * 2) % 6, lx, ly + SH * 0.02, SH * (n.used ? 0.13 : 0.18), 'c', n.used ? 0.55 : 0.95);
       }
       // a strip of red light under every door you can go through from here; the Mother's door pulses
       if (live(n) && kind !== 'lamp') {
         const a = RM() ? 0.55 : 0.4 + 0.25 * Math.sin(S.t * 1.4 + i * 2), w = kind === 'door' ? SH * 0.42 : SH * 0.6;
-        cx.fillStyle = `rgba(215,16,44,${a})`; cx.fillRect(x - w / 2, GY - 4, w, 3.5);
+        const dd = S.doors[n.id], dc = kind !== 'door' ? 0 : dd.f === 0 ? 0 : dd.opening ? Math.min(3, dd.f) : 4 + Math.floor(S.t / 0.5) % 2;
+        if (!fxDraw('doorlight', dc, x, GY, SH * (dc >= 4 ? 0.9 : 0.55), 'g', Math.min(1, a * 1.6))) { cx.fillStyle = `rgba(215,16,44,${a})`; cx.fillRect(x - w / 2, GY - 4, w, 3.5); }
         glow(x, GY - 2, SH * 0.3, `rgba(143,11,31,${a * 0.4})`);
       }
       if (S.map.reaper && S.map.reaper.node === n.id && !CALM()) glow(x, GY - SH * 0.5, SH * 1.1, `rgba(200,10,30,${0.18 + (RM() ? 0 : 0.12 * Math.sin(S.t * 3))})`);
@@ -1439,10 +1504,11 @@
     const gl = a.goal;
     return `<div class="wk-stage"><canvas class="wk-cv" aria-hidden="true"></canvas>
       <div class="wk-hud"><div class="wk-fl"><b>${a.esc(f.label)}</b><span>${a.esc(f.block)}</span></div>
-        <div class="wk-meter"><div class="l"><span>Dread</span><b class="wk-dv">0</b></div><div class="bar"><i class="wk-db"></i><span class="ticks"></span></div><div class="wk-stg"></div></div>
+        <div class="wk-meter"><div class="l"><span>Dread</span><b class="wk-dv">0</b></div>${uiSrc('ui-dread', 0) ? `<div class="bar art"><i class="wk-db"></i><img alt="" src="${uiSrc('ui-dread', 0)}"></div>` : '<div class="bar"><i class="wk-db"></i><span class="ticks"></span></div>'}<div class="wk-stgw">${uiSrc('ui-dread-marks', 0) ? '<img class="wk-mk" alt="" hidden>' : ''}<div class="wk-stg"></div></div></div>
         ${gl ? `<div class="wk-goal"><span class="${gl.stairs ? 'ok' : ''}">Find the way down</span><span>Side rooms ${gl.done} / ${gl.side}</span></div>` : ''}</div>
       <div class="wk-top bt-tools">${a.tools}</div>
-      <div class="wk-hint" aria-live="polite"></div>
+      ${uiSrc('ui-phone', 0) ? `<div class="wk-phone" aria-hidden="true"><img alt="" src="${uiSrc('ui-phone', 0)}"><b>0%</b></div>` : ''}
+      <div class="wk-hint${uiSrc('ui-tags', 0) ? ' art' : ''}" aria-live="polite"></div>
       <div class="wk-flash"></div>
       <div class="wk-title" hidden>${(LAY()[S.bn] || {}).title ? `<img alt="" src="${layer(S.bn, 'title')}">` : ''}<p><b>${a.esc(f.label)}</b><span>${a.esc(f.block)}</span></p></div>
       </div>
@@ -1471,9 +1537,11 @@
     if (sig !== hudSig) {
       hudSig = sig;
       dom.querySelector('.wk-dv').textContent = S.map.reaper ? '!!' : String(d);
-      dom.querySelector('.wk-db').style.width = d + '%';
+      const db = dom.querySelector('.wk-db'); db.style.width = (db.parentNode.classList.contains('art') ? d * 0.819 : d) + '%';   // the art frame's hole is 81.9% of its width
       dom.querySelector('.wk-stg').textContent = S.map.reaper ? (api.reaperOn ? `${api.reaperName} is here` : `${api.reaperName} isn’t chasing`) : api.calm ? 'Story · calm' : STAGES[st];
       dom.root.dataset.stage = String(st);
+      const mk = dom.querySelector('.wk-mk'), mi = S.map.reaper ? 4 : st;
+      if (mk) { const src = uiSrc('ui-dread-marks', mi); if (src) { mk.src = src; mk.hidden = false; } else mk.hidden = true; }
     }
     // the hint over Solar
     const n = !frozen() ? nearRoom() : null, hint = dom.querySelector('.wk-hint');
@@ -1482,7 +1550,15 @@
       dom.hintKey = key;
       if (n && n.type !== 'start' || n && live(n)) {
         const k = propOf(n), lv = live(n);
-        hint.textContent = !lv ? (n.id === S.map.pos ? 'Came from here' : 'Shut from this side') : k === 'stairs' ? '↓ Go down' : k === 'lamp' ? '↑ Rest here' : k === 'chest' ? '↑ Open' : k === 'start' ? '↑ Back to the ladder' : '↑ Go in';
+        const txt = !lv ? (n.id === S.map.pos ? 'Came from here' : 'Shut from this side') : k === 'stairs' ? '↓ Go down' : k === 'lamp' ? '↑ Rest here' : k === 'chest' ? '↑ Open' : k === 'start' ? '↑ Back to the ladder' : '↑ Go in';
+        // art tags (38UI4 / UI5): bone = normal, red = a Shadow's room, black = shut or the light lying; the icon by what's here
+        const tag = !lv || S.stage >= 3 ? 4 : n.known && n.type === 'shadow' && !n.cleared ? 2 : 0;
+        const ic = k === 'stairs' ? 2 : k === 'lamp' ? 3 : k === 'chest' ? 4 : k === 'start' ? 1 : n.id === S.map.pos ? 5 : 0;
+        if (hint.classList.contains('art') && uiSrc('ui-tags', tag)) {
+          hint.innerHTML = `${uiSrc('ui-actions', ic) ? `<img class="ic" alt="" src="${uiSrc('ui-actions', ic)}">` : ''}<span></span>`;
+          hint.style.backgroundImage = `url("${uiSrc('ui-tags', tag)}")`; hint.dataset.tag = String(tag);
+          hint.querySelector('span').textContent = txt.replace(/^[↑↓] /, '');
+        } else hint.textContent = txt;
         hint.classList.toggle('dim', !lv); hint.classList.add('on');
         const info = dom.querySelector('.wk-info'); if (info) info.innerHTML = api.roomInfo(n) || '';
       } else { hint.classList.remove('on'); }

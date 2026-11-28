@@ -7,7 +7,7 @@ Kat's sources are ONLY read (never moved, renamed or rewritten): the loose eq-*.
   python3 tools/equinox-walk.py walk [ID ...]   sprites only (all ids, or these: solar haechan dread ...); rewrites walk/index.js
                                                 (ids not named keep their old index entry)
   python3 tools/equinox-walk.py layers [N ...]  block layers only (all blocks found, or these block numbers)
-  python3 tools/equinox-walk.py fx [NAME ...]    effects (eq-fx-*.png) and the dark (eq-dark-*.png) -> walk/fx/ (Nov 28)
+  python3 tools/equinox-walk.py fx [NAME ...]    effects (eq-fx-*), the dark (eq-dark-*) and screen pieces (eq-ui-* as ui-<name>) -> walk/fx/ (Nov 28)
   add  --preview DIR                            also write contact sheets (frames over a red ground line) into DIR
 
 SPRITES -> assets/femc/equinox/art/walk/<id>-<kind>-<n>.webp (WebP q90, alpha) + walk/index.js (window.EQX_WALK_INDEX)
@@ -399,20 +399,25 @@ def cut_layers(blocks, pv):
 
 # ── Effects and the dark (art batch 198, Nov 28; EQUINOX-ART-WIRING 38 "Effects" / 38Z Z10-Z11) ───────────────────────
 FXD = OUT / 'fx'
+SINGLE = {'fog-low', 'fog-high', 'edges', 'ui-dread', 'ui-phone', 'ui-ambush', 'ui-caught', 'ui-caughtup'}   # whole pictures, kept as drawn (fog: no trim, it tiles)
 def cut_fx(names, pv):
     """eq-fx-<name>.png and eq-dark-<name>.png (3 x 2) -> walk/fx/<name>-0..5.webp (dark ones as dark-<name>), each cell trimmed
     to itself; fx/index.js (window.EQX_WALK_FX) keeps per cell [w, h, ox, oy] = the trim box inside its grid cell and per sheet
     cw / ch = the median grid cell, so the walker can anchor a cell on its centre or its bottom as the sheet was drawn"""
     FXD.mkdir(parents=True, exist_ok=True); idx_path = FXD / 'index.js'
     idx = read_js(idx_path, 'EQX_WALK_FX') if idx_path.exists() else {}
-    for p in sorted(list(SRC.glob('eq-fx-*.png')) + list(SRC.glob('eq-dark-*.png'))):
-        m = re.match(r'eq-(fx|dark)-([a-z]+)$', p.stem)
+    for p in sorted(list(SRC.glob('eq-fx-*.png')) + list(SRC.glob('eq-dark-*.png')) + list(SRC.glob('eq-ui-*.png'))):
+        m = re.match(r'eq-(fx|dark|ui)-([a-z-]+)$', p.stem)
         if not m: continue
-        name = m.group(2) if m.group(1) == 'fx' else 'dark-' + m.group(2)
+        name = m.group(2) if m.group(1) == 'fx' else m.group(1) + '-' + m.group(2)
         if names and name not in names: continue
-        cells = grid(Image.open(p).convert('RGBA')); boxes = []
+        im = Image.open(p).convert('RGBA')
+        # one picture, not a 3 x 2 sheet (Nov 28): the fog strips, the dark edges, the meter frame, the phone, the banners
+        cells = [(im, (0, 0), 0)] if name in SINGLE else grid(im); boxes = []
+        for stale in FXD.glob(f'{name}-*.webp'):
+            if stale.stem.rsplit('-', 1)[1].isdigit() and int(stale.stem.rsplit('-', 1)[1]) >= len(cells): stale.unlink()
         for i, (c, o, r) in enumerate(cells):
-            b = trim_box(c) or (0, 0, 1, 1); save(c.crop(b), FXD / f'{name}-{i}.webp')
+            b = (0, 0, c.width, c.height) if name.startswith('fog') else (trim_box(c) or (0, 0, 1, 1)); save(c.crop(b), FXD / f'{name}-{i}.webp')
             boxes.append([b[2] - b[0], b[3] - b[1], b[0], b[1], c.width, c.height])
         idx[name] = {'n': len(cells), 'c': boxes, 'v': sha([p])}
         print('fx', name, len(cells))

@@ -98,3 +98,28 @@ html.bt-calm .bt-walk .wk-stage::after, html.bt-perf .bt-walk .wk-stage::after {
 @media (pointer: coarse), (max-width: 760px), (max-aspect-ratio: 11/10) {
   .bt-walk .wk-pad { position: static; order: -1; align-self: center; grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(2, 48px); }
 }
+
+/* the screen pieces (art batch 199, Nov 28 2026; EQUINOX-ART-WIRING 38UI1-5): the meter's frame (the fill sits in the frame's
+   hole: 14.6% to 96.5% across, 33% to 75% down, measured on ui-dread), the stage marks, the phone in the corner (its battery
+   reads 0% while the light lies), the hint tags with their icons */
+.bt-walk .wk-meter .bar.art { height: auto; aspect-ratio: 2102 / 308; background: none; clip-path: none; margin-top: 4px; }
+.bt-walk .wk-meter .bar.art img { position: relative; display: block; width: 100%; height: 100%; }
+.bt-walk .wk-meter .bar.art i { left: 14.6%; top: 33%; bottom: auto; height: 42%; max-width: 81.9%; clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
+.bt-walk .wk-meter .bar.art i { width: 0; }
+.bt-walk .wk-stgw { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+.bt-walk .wk-stgw .wk-stg { margin-top: 0; }
+.bt-walk .wk-mk { width: 26px; height: auto; flex: none; filter: drop-shadow(0 0 4px #000); }
+.bt-walk .wk-phone { position: absolute; right: 18px; top: 64px; z-index: 3; width: 46px; pointer-events: none; transform: rotate(6deg); filter: drop-shadow(0 4px 8px rgba(0,0,0,.7)); }
+.bt-walk .wk-phone img { display: block; width: 100%; height: auto; }
+.bt-walk .wk-phone b { position: absolute; right: 18%; top: 4.2%; font: 800 7px/1 var(--cond); color: var(--wr2); background: #0b0204; padding: 0 1px; opacity: 0; }
+.bt-walk[data-stage="3"] .wk-phone b, .bt-walk[data-stage="4"] .wk-phone b { animation: wk-batt 1.3s steps(1) infinite; }
+@keyframes wk-batt { 0%, 60% { opacity: 1; } 61%, 100% { opacity: 0; } }
+.bt-walk .wk-hint.art { display: flex; align-items: center; gap: 6px; clip-path: none; background: center / 100% 100% no-repeat; padding: 9px 20px 8px 12px; }
+.bt-walk .wk-hint.art.dim { background-color: transparent; }
+.bt-walk .wk-hint.art .ic { width: 28px; height: 28px; margin-left: -2px; flex: none; }
+.bt-walk .wk-hint.art[data-tag="2"], .bt-walk .wk-hint.art[data-tag="4"] { color: var(--wbone); }
+@media (pointer: coarse), (max-width: 760px), (max-aspect-ratio: 11/10) {
+  .bt-walk .wk-phone { width: 34px; top: 52px; right: 10px; }
+  .bt-walk .wk-mk { width: 20px; }
+  .bt-walk .wk-hint.art .ic { width: 22px; height: 22px; }
+}
