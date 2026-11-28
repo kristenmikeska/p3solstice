@@ -63,7 +63,25 @@ window.FEMC_GAME_CONFIG = {
   bgs: { 'velvetroom-1': 'eqx-velvetroom', 'darkhour-gekkoukan-gate': 'eqx-darkhour-gekkoukan-gate',
     // Kat's Equinox remakes (Nov 21): Hagakure, Solar's room by day and night
     'hagakure-ramen': 'eqx-hagakure-ramen', 'hagakureramen': 'eqx-hagakure-ramen',
-    'solar-dormroom-day': 'eqx-solar-dormroom-day', 'solar-dormroom-night': 'eqx-solar-dormroom-night' },
+    'solar-dormroom-day': 'eqx-solar-dormroom-day', 'solar-dormroom-night': 'eqx-solar-dormroom-night',
+    // art batch 200 (Nov 28, EQUINOX-ART-WIRING 40): Kat's Equinox versions of the borrowed Solstice places (season / weather
+    // variants carried over in places-extra.js)
+    'bathhouse-night': 'eqx-bathhouse-night', 'chagall-cafe-inside': 'eqx-chagall-cafe-inside', 'clubescapade': 'eqx-clubescapade',
+    'gamepanic-inside': 'eqx-gamepanic-inside', 'gekkoukan-student-council': 'eqx-gekkoukan-student-council',
+    'gekkoukan-tennis-courts': 'eqx-gekkoukan-tennis-courts', 'iwatodai-station-overpass': 'eqx-iwatodai-station-overpass',
+    'iwatodai-station': 'eqx-iwatodai-station', 'iwatodai-strip-night': 'eqx-iwatodai-strip-night',
+    'iwatodaidorm-commandroom': 'eqx-iwatodaidorm-commandroom', 'iwatodaidorm-front-night': 'eqx-iwatodaidorm-front-night',
+    'iwatodaidorm-hallway': 'eqx-iwatodaidorm-hallway', 'iwatodaidorm-kitchen-night': 'eqx-iwatodaidorm-kitchen-night',
+    'iwatodaidorm-laundryroom-night': 'eqx-iwatodaidorm-laundryroom-night',
+    'iwatodaidorm-livingroom-night-winter': 'eqx-iwatodaidorm-livingroom-night-winter',
+    'iwatodaidorm-livingroom-night': 'eqx-iwatodaidorm-livingroom-night', 'iwatodaidorm-roof-evening': 'eqx-iwatodaidorm-roof-evening',
+    'iwatodaidorm-roof-night': 'eqx-iwatodaidorm-roof-night', 'iwatodaidorm-stairs-night': 'eqx-iwatodaidorm-stairs-night',
+    'iwotodaidorm-outside': 'eqx-iwotodaidorm-outside', 'kirijo-guesthouse-lobby': 'eqx-kirijo-guesthouse-lobby',
+    'kirijo-guesthouse-night': 'eqx-kirijo-guesthouse-night', 'naganaki-shrine-night': 'eqx-naganaki-shrine-night',
+    'outside-shrine-day': 'eqx-outside-shrine-day', 'paulownia-karaoke': 'eqx-paulownia-karaoke',
+    'paulownia-mall-night': 'eqx-paulownia-mall-night', 'paulownia-mall': 'eqx-paulownia-mall', 'port-island-pier': 'eqx-port-island-pier',
+    'port-island-seaside-park': 'eqx-port-island-seaside-park', 'portisland-station-night': 'eqx-portisland-station-night',
+    'station-concourse-evening': 'eqx-station-concourse-evening' },
   // The evening screen's poses (ui.js homeFig): Kat's Equinox set, cut by tools/femc-hd-poses.py rules (Nov 17). No evoker yet.
   homePoses: { dir: 'assets/femc/equinox/art/solar/', v: 'd1ced3bd', poses: ['thinking', 'wave', 'peace', 'study', 'cheer', 'hair', 'ramen', 'heart',
     'arms-crossed', 'watering', 'tease', 'shy', 'phone', 'jump', 'stretch', 'lookback', 'sewing'] },

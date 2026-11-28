@@ -103,9 +103,14 @@
           { s: 'mrsoka', f: 'neutral', t: "Hands remember. Hands remember everything. It's the rest of us that forgets." }
         ] }
       ] },
-      { n: "The persimmon tree hung over both of them, new leaves moving a little in a wind she couldn't feel down here. There were no birds in it. She looked for them, after a while, because a tree like that in April should have been full of sparrows arguing, and there weren't any, not one, not in the tree or on the wall or on the roof of the house. Only the leaves, moving, and the woman beside her humming her nothing-tune under her breath." },
+      // Nov 28 2026 (n28): rank 1 opens 4/13 but can first play in May; "in April" only while it is.
+      { ifBefore: '5/1', then: [
+        { n: "The persimmon tree hung over both of them, new leaves moving a little in a wind she couldn't feel down here. There were no birds in it. She looked for them, after a while, because a tree like that in April should have been full of sparrows arguing, and there weren't any, not one, not in the tree or on the wall or on the roof of the house. Only the leaves, moving, and the woman beside her humming her nothing-tune under her breath." }
+      ], else: [
+        { n: "The persimmon tree hung over both of them, new leaves moving a little in a wind she couldn't feel down here. There were no birds in it. She looked for them, after a while, because a tree like that in spring should have been full of sparrows arguing, and there weren't any, not one, not in the tree or on the wall or on the roof of the house. Only the leaves, moving, and the woman beside her humming her nothing-tune under her breath." }
+      ] },
       { s: 'mrsoka', f: 'neutral', t: "It's a good tree. It fruits like you wouldn't believe. Too much for one old woman, every autumn, and the birds won't touch them. They go soft on the branch and drop." },
-      { s: 'mrsoka', f: 'neutral', t: "Come inside, now. You've been at school all day and you've had nothing, I can see it on you. I'll put the kettle on." },
+      { s: 'mrsoka', f: 'neutral', t: "Come inside, now. You've been on your feet all day and you've had nothing, I can see it on you. I'll put the kettle on." },
 
       { place: 'The Oka Boarding House · Kitchen', time: 'After School', bg: 'eqx-oka-kitchen', soft: true },
       // BG: oka-boarding-house-kitchen — a warm old-fashioned Japanese farmhouse kitchen with a long wooden counter, steam from a pot, a tin of rice cakes on the counter, a window onto a garden with a persimmon tree.

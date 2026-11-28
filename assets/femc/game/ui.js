@@ -928,8 +928,13 @@
     // The world reacts (core.js crushLine): some days, what she overhears is about her and him.
     const cl = G.crushLine(`chatter.${kind}`);
     if (cl) return cl.trim().replace(/^["“]+|["”]+$/g, '');
-    const m = G.dayInfo().date.getMonth() + 1;
-    const pool = (G.D.q.ambient?.[kind] || []).filter(a => !a.months || a.months.includes(m));
+    const m = G.dayInfo().date.getMonth() + 1, d = S().day;
+    // Equinox (n28, Nov 28 2026): a line may also carry from / to ('M/D'), flag / noFlag (id or ids) and events (ids played).
+    // Solstice's lines carry only months, so for Solstice this filter is unchanged.
+    const ids = x => [].concat(x || []);
+    const pool = (G.D.q.ambient?.[kind] || []).filter(a => (!a.months || a.months.includes(m))
+      && (!a.from || d >= G.dayOf(a.from)) && (!a.to || d <= G.dayOf(a.to))
+      && ids(a.flag).every(G.flag) && !ids(a.noFlag).some(G.flag) && ids(a.events).every(id => S().events.includes(id)));
     // The screen adds its own quotation marks, so strip any the line already carries.
     return pool.length ? pick(pool, S().day + kind.length).t.trim().replace(/^["“]+|["”]+$/g, '') : '';
   }

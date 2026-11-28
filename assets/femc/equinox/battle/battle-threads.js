@@ -24,7 +24,7 @@
      event's tip / nav fields (default-off: no Solstice event carries them).
    - Drawn: red threads arcing from Solar's card to each card above the party row (SVG, pointer-events none, aria-hidden),
      thicker by rank, a glow from rank 8, dashed with loose fibres once frayed, slack while either end is down; the one that
-     just did something pulses. bt-perf / reduced motion: no pulse; bt-calm: no glow. Rank labels hidden on phones. */
+     just did something pulses. bt-perf / reduced motion: no pulse; bt-calm: no glow. Rank labels hidden on phones; there the threads tie on just above the cards (Nov 28). */
 (function () {
   'use strict';
   const W = window;
@@ -160,7 +160,10 @@
     const L = B.leader(), lc = L && row.querySelector(`.bt-card[data-id="${L.id}"]`);
     if (!lc) { if (svg) svg.remove(); return; }
     if (!svg) { row.insertAdjacentHTML('afterbegin', '<svg class="eqx-bthreads" aria-hidden="true" focusable="false"></svg>'); svg = row.firstElementChild; }
-    const pr = row.getBoundingClientRect(), at = c => { const r = c.getBoundingClientRect(); return [r.left - pr.left + r.width / 2, r.top - pr.top + 2]; };
+    // Phones (battle.css's phone layout puts the name tag at the very top of each card): the threads tie on just above the
+    // cards instead, so they never cross a name.
+    const phone = W.matchMedia && W.matchMedia('(max-width: 760px), (max-width: 1100px) and (max-aspect-ratio: 4/5)').matches;
+    const pr = row.getBoundingClientRect(), at = c => { const r = c.getBoundingClientRect(); return [r.left - pr.left + r.width / 2, r.top - pr.top + (phone ? -5 : 2)]; };
     const [x1, y1] = at(lc), now = Date.now(), fr = night();
     let h = '', live = false;
     Object.values(cur.T).forEach(t => {

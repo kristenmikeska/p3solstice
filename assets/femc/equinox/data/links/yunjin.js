@@ -41,8 +41,8 @@
   ranks: [
     { after: '4/13', title: '1: till it turns', place: 'Port Island · Harbor', time: 'After School', music: 'tender', scene: [
       // Nov 25 2026 (Kat: bugs in rank 1): was Solstice's 'harbor' (old sailing ships); the low-tide harbor is the closest
-      // Equinox picture until a daytime one exists.
-      { bg: 'eqx-harbor-low-tide-evening' },
+      // Equinox picture until a daytime one exists. Art batch 200 (Nov 28): Kat's daytime one (39A).
+      { bg: 'eqx-harbor-low-tide-day' },
       { n: "The tide was going out at Port Island, the way it had gone out every afternoon of last autumn: the water pulling back off the mud in long slow sheets, the boats settling one by one onto their keels with small wooden complaints, everything smelling of salt and diesel and the green underside of things. The gulls were working the edge of it. The light was low and gold and came in sideways off the bay, so that the wet mud shone like a road somebody had just finished paving." },
       { n: "Yunjin was on the seawall. Same place. Same yellow puffer, unzipped over a hoodie, legs hanging down toward the mud, two cans of the vending-machine coffee beside her, the sweet canned kind she called coffee for taxi drivers. She was singing under her breath, something in English, wrecked and low. She didn't stop when Solar came down the steps. She held one can out behind her, without looking, the way you'd hold out a hand to somebody you knew would take it." },
       { s: 'yunjin', f: 'neutral', t: "You're late. The tide's been waiting. It's very rude to make a tide wait, Sol." },

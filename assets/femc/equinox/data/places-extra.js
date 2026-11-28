@@ -66,4 +66,33 @@
   // the Red Hour and the Velvet Room have no town weather
   add('none', 'eqx-oka-dining-room-redhour', 'eqx-oka-hall-redhour', 'eqx-oka-garden-red$', 'eqx-paulownia-atrium-redhour',
     'eqx-port-island-harbor-red-hour', 'eqx-club-red', 'eqx-darkhour-', 'eqx-velvetroom');
+  /* Art batch 200 (Nov 28, EQUINOX-ART-WIRING 39 / 40). 39: the gym door under the monorail is outdoors (the harbor by day is
+     'eqx-harbor-'; the company car is a room with windows). The third face sits right of centre on narrow screens. */
+  add('outdoor', 'eqx-gym-door-night');
+  P.cgFocus['eqx-jihoon-third-face'] = '58% 50%';
+  /* 40: Equinox's own pictures of Solstice places (config.js bgs). core.js maps the slug before it reads places.js seasons /
+     today, so the variants are carried over under the eqx- names here (Solstice's tables untouched), each picture keeps its
+     Solstice place's weather (exact names), and where Equinox has its own variant it takes that one. The shrine's plain
+     day art never shows in Solstice (every month has a season picture); Equinox's red-maple shrine is its autumn. */
+  const OWN40 = ['bathhouse-night', 'chagall-cafe-inside', 'clubescapade', 'gamepanic-inside', 'gekkoukan-student-council',
+    'gekkoukan-tennis-courts', 'iwatodai-station-overpass', 'iwatodai-station', 'iwatodai-strip-night', 'iwatodaidorm-commandroom',
+    'iwatodaidorm-front-night', 'iwatodaidorm-hallway', 'iwatodaidorm-kitchen-night', 'iwatodaidorm-laundryroom-night',
+    'iwatodaidorm-livingroom-night-winter', 'iwatodaidorm-livingroom-night', 'iwatodaidorm-roof-evening', 'iwatodaidorm-roof-night',
+    'iwatodaidorm-stairs-night', 'iwotodaidorm-outside', 'kirijo-guesthouse-lobby', 'kirijo-guesthouse-night', 'naganaki-shrine-night',
+    'outside-shrine-day', 'paulownia-karaoke', 'paulownia-mall-night', 'paulownia-mall', 'port-island-pier', 'port-island-seaside-park',
+    'portisland-station-night', 'station-concourse-evening'];
+  const eq40 = img => (OWN40.includes(img) ? 'eqx-' + img : img);
+  const SEA = P.seasons || (P.seasons = {}), TOD = P.today || (P.today = {});
+  ['outside-shrine-day', 'iwotodaidorm-outside', 'iwatodaidorm-livingroom-night'].forEach(k => {
+    if (SEA[k] && !SEA['eqx-' + k]) SEA['eqx-' + k] = SEA[k].map(([m, img]) => [m, eq40(img)]);
+  });
+  if (SEA['eqx-outside-shrine-day']) SEA['eqx-outside-shrine-day'] = SEA['eqx-outside-shrine-day'].map(([m, img]) => [m, img === 'naganaki-shrine-autumn' ? 'eqx-outside-shrine-day' : img]);
+  ['iwatodai-strip-night', 'iwatodaidorm-livingroom-night', 'iwatodaidorm-roof-night', 'port-island-seaside-park'].forEach(k => {
+    if (TOD[k] && !TOD['eqx-' + k]) TOD['eqx-' + k] = TOD[k];
+  });
+  const kindOf = slug => {
+    const has = l => (l || []).some(p => (p.endsWith('$') ? slug === p.slice(0, -1) : slug === p || slug.startsWith(p)));
+    return has(W.none) ? 'none' : has(W.outdoor) ? 'outdoor' : has(W.sealed) ? 'sealed' : null;
+  };
+  OWN40.forEach(k => { const w = kindOf(k); if (w && !kindOf('eqx-' + k)) add(w, 'eqx-' + k + '$'); });
 })();

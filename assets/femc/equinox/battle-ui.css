@@ -162,3 +162,5 @@
 .eqp-rhyme { max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; }
 .tt-pz-board.eqp { overflow: hidden; grid-template-columns: minmax(0, 1fr); justify-items: stretch; }
 .tt-pz-board.eqp > * { justify-self: center; max-width: 100%; }
+/* Nov 28: on phones the card name sits on the portrait's HP/SP ring, which covered its first letters ("OLAR"); names go on top. */
+@media (max-width: 760px), (max-width: 1100px) and (max-aspect-ratio: 4/5) { .bt-party .bt-card > .nm { z-index: 4; } }

@@ -608,7 +608,7 @@
       { n: "She didn't finish it. She stood with her hands on the wall and looked down at the river street, at the persimmon tree you could just see from up here, a dark green smudge over a dark roof, and her knuckles went white on the stone." },
       { s: 'yukari', f: 'neutral', t: "Tell me what to say to her. I mean it. I can't— if I say it, it'll come out wrong, it'll come out like I don't want her, it always comes out like I don't want her. Tell me what to say." },
       { choose: [
-        { t: "Tell her to go home. Today, or when Obon's over. Not because you don't want her. Because you do.", notes: 3, flag: 'eqx-yukari-mom-home', then: [
+        { t: "Tell her to go home. Not because you don't want her. Because you do.", notes: 3, flag: 'eqx-yukari-mom-home', then: [
           { n: "Yukari looked at her. Then she shut her eyes, and nodded, and turned round, and walked back along the terrace to her mother with her back very straight, like someone walking up to the line." },
           { n: "Solar didn't hear all of it. She heard enough. She heard Yukari crouch down by the grave and say *Mom* in a voice she'd never heard her use, low, not flat at all. She heard *I want you to go home*. She heard her mother's fan stop. She heard *not because— it's not you, it's here, this town's not, it's not a good summer here, and I want you somewhere I know is safe, and I can't explain, and I need you to just do it*." },
           { n: "And she heard her mother say, after a long time, very small, *you want me safe?* as if it were a word in a language she'd been told about and never heard spoken." }

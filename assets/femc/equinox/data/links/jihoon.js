@@ -86,7 +86,7 @@
    Flags set (nothing outside this file reads them): eqx-jihoon-window, eqx-jihoon-lights-off, eqx-jihoon-turned,
    eqx-jihoon-nana-kept, eqx-jihoon-series-done (read by afterMax flags / noFlags).
    CG comments: eqx-jihoon-third-face, eqx-jihoon-red-light, eqx-jihoon-the-phone, eqx-jihoon-turned-shelf,
-   eqx-jihoon-last-strip. BG comment: eqx-kirijo-car-night (stand-in eqx-kirijo-lot-evening).
+   eqx-jihoon-last-strip. BG comment: eqx-kirijo-car-night (in since art batch 200, Nov 28).
    [INVENTED] the third face heart; Cherry's December order; the KISS THE COOK apron; Mrs. Kim's Friday ward checks; the Kirijo
    car and its conditions; Jihoon parking at the end of Solar's street at home and Mrs. Kim's porch light "for the street"; the
    red-light glove man; the hall phone call; the japchae lesson; Solar breaking his mother's vase at nine; Junpei's lent tie;
@@ -1580,7 +1580,7 @@
       { s: 'solar', f: 'neutral', t: "Mom, I can—" },
       { s: 'kim-mom', f: 'neutral', t: "You'll look at me. In there they look at me. I can stand it from them. I won't have it from you." },
       { n: "She went in through the sliding doors. They watched her cross the lobby, small and straight-backed, past the vending machines and the potted fern, and the nurse at the desk stood up when she saw her, the way you'd stand for a teacher, and then the inner door shut behind her." },
-      { place: 'Tatsumi · Kirijo Ward Car Park', time: 'Evening', bg: 'eqx-kirijo-lot-evening', music: 'night', soft: true },
+      { place: 'Tatsumi · Kirijo Ward Car Park', time: 'Evening', bg: 'eqx-kirijo-car-night', music: 'night', soft: true },
       // BG: eqx-kirijo-car-night — inside a plain gray company sedan at night, seen from the back seat: two front seats, a fogged windscreen at the edges, a clipboard on the dashboard, an orange car-park lamp outside and a hospital's lit sliding doors beyond.
       { n: "They sat in the car in the ward's car park with the engine running for the heater. The lot lamps had come on, orange, one of them flickering. The windscreen fogged at the edges. Jihoon had both hands on the wheel at ten and two, still, as if they might pull off at any moment, and his eyes on the sliding doors." },
       { s: 'jihoon', f: 'neutral', t: "At home I sit in my car a lot. Did you know that? I don't think you knew that." },

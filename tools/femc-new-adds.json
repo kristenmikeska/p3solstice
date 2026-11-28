@@ -59364,6 +59364,534 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/art/walk/fx/ui-tags-*.webp",
    "placement": "Equinox art 38 (screen pieces: ui-tags)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eq-well-8-open.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "8fae4e153840f9bad9c65e52becfb0336d8ca6e0ebdb749f413bbcd04732e5c5",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-8-open*.webp",
+   "placement": "Equinox art 38Y4 (block 8: open)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eq-well-8-build.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "fc3843a33ddc2b1bc7721ec0b508757fff1f7b8d5c191f834269b80ba4a83d7d",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-8-build*.webp",
+   "placement": "Equinox art 38Y5 (block 8: build)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eq-well-8-events.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "140a6e338741b458b8aaa00a1ce77e3b045b9e8302ecae166c13a315e3510364",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-8-ev*.webp",
+   "placement": "Equinox art 38Y9 (block 8: events)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eq-wander-pilgrim.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "c685caf7dbf481553df0ce0382dcb9c418bdedffbeb79e4be795d7ee3c996f47",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/wander-pilgrim-wander-*.webp",
+   "placement": "Equinox art 38Z6 (wander-pilgrim: Shadows on the floors)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eq-ui-caught.png",
+   "size": [
+    2172,
+    724
+   ],
+   "sha256": "95ceefd265cf74243e2fa1c7b796012a839ed51e2735ae89012320b1620951bd",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/fx/ui-caught-*.webp",
+   "placement": "Equinox art 38UI7 (screen pieces: ui-caught)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eq-ui-caughtup.png",
+   "size": [
+    2172,
+    724
+   ],
+   "sha256": "42421b26349b7533eb90eb45555ec7ac2a9a83654c3e4e34e136374ec3ce1ac8",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/fx/ui-caughtup-*.webp",
+   "placement": "Equinox art 38UI8 (screen pieces: ui-caughtup)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eq-ui-alert.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "d481221655aa8bca02936c838f43a5dfa047df9c9fb6d71123cad0d7e05b0abd",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/fx/ui-alert-*.webp",
+   "placement": "Equinox art 38UI9 (screen pieces: ui-alert)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eqx-harbor-low-tide-day.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "92a39e3ab9a7f3fd4767da6852ad264d943d945f87fb348db9015d57ca737464",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-harbor-low-tide-day.webp",
+   "placement": "Equinox art 39A, Yunjin rank 1 (links/yunjin.js) (manifest batch 200, Nov 28 2026)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eqx-gym-door-night.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "02951456aed605a5defa11c5b756e618a6b0b6bf43476bfbf7316bf1583c656a",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-gym-door-night.webp",
+   "placement": "Equinox art 39B, Shinjiro rank 11 (links/shinjiro.js) (manifest batch 200, Nov 28 2026)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eqx-kirijo-car-night.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "6f1a9296b23c31544a8fe971d934b0a4e444ab6b0e3189e4c0a7772eb40081c9",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-kirijo-car-night.webp",
+   "placement": "Equinox art 39H, Jihoon rank 12 (links/jihoon.js) (manifest batch 200, Nov 28 2026)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eqx-toward-the-light.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "8741a688f6f28da6c961cb6333fac2be0945b3cf9ef5006dab67026230c7e31e",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-toward-the-light.webp",
+   "placement": "Equinox art 39C, Shinjiro rank 11 CG (manifest batch 200, Nov 28 2026)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eqx-the-slow-one.png",
+   "size": [
+    1672,
+    940
+   ],
+   "sha256": "b36f6b7b73175822be6a69cdce8b62c246fe36d3ab6f1eef06bcb4013bdb39ef",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-the-slow-one.webp",
+   "placement": "Equinox art 39D, Shinjiro rank 13 CG (manifest batch 200, Nov 28 2026)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eqx-jihoon-third-face.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "e3be884ad97ac8e1c8cdb80abd39f05c2de0b64cfbd180147fe47887d639fe28",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-jihoon-third-face.webp",
+   "placement": "Equinox art 39G, Jihoon rank 11 CG (manifest batch 200, Nov 28 2026)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eqx-bathhouse-night.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "bfbcaf7d54ee7e419129557540423037f1a2580a29879571f6d68ece191e09fa",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-bathhouse-night.webp",
+   "placement": "Equinox art 40, Equinox's own bathhouse-night (config.js bgs) (manifest batch 200, Nov 28 2026)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eqx-chagall-cafe-inside.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "8753c7a4ae2c91a49b79ed331ca53992b506f1e8fa76a62014c95319e85a4aa9",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-chagall-cafe-inside.webp",
+   "placement": "Equinox art 40, Equinox's own chagall-cafe-inside (config.js bgs) (manifest batch 200, Nov 28 2026)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eqx-clubescapade.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "a33e39d4b913c642b9a073c905679e2c350fb792a475755528ea2a5285146128",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-clubescapade.webp",
+   "placement": "Equinox art 40, Equinox's own clubescapade (config.js bgs) (manifest batch 200, Nov 28 2026)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eqx-gamepanic-inside.png",
+   "size": [
+    1679,
+    937
+   ],
+   "sha256": "df4eda01930ab359cb4341e7d911d279a739be19dbbad70e61cdb4a20be607c6",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-gamepanic-inside.webp",
+   "placement": "Equinox art 40, Equinox's own gamepanic-inside (config.js bgs) (manifest batch 200, Nov 28 2026)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eqx-gekkoukan-student-council.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "d91c0e1fba6db28386a6e95c544a11606a6feae970385f60c3b2c60790b73d33",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-gekkoukan-student-council.webp",
+   "placement": "Equinox art 40, Equinox's own gekkoukan-student-council (config.js bgs) (manifest batch 200, Nov 28 2026)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eqx-gekkoukan-tennis-courts.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "6955e3e5c4a2df7fd1b330a8da008a7916caac8480b051e815da5c3d2383336e",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-gekkoukan-tennis-courts.webp",
+   "placement": "Equinox art 40, Equinox's own gekkoukan-tennis-courts (config.js bgs) (manifest batch 200, Nov 28 2026)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eqx-iwatodai-station-overpass.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "72219e8bc296abc335be231e54bde62c7597ec4c82ddfa992ba6f86c04561caf",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-iwatodai-station-overpass.webp",
+   "placement": "Equinox art 40, Equinox's own iwatodai-station-overpass (config.js bgs) (manifest batch 200, Nov 28 2026)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eqx-iwatodai-station.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "089d640f9a358708a2c0310430b5c4bb606ad4aa4e846d8891b5c619ee34bddb",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-iwatodai-station.webp",
+   "placement": "Equinox art 40, Equinox's own iwatodai-station (config.js bgs) (manifest batch 200, Nov 28 2026)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eqx-iwatodai-strip-night.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "bc9a1a9725deb85d7ee25da7b67baa45abf722235d9efcd367431db9a039032e",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-iwatodai-strip-night.webp",
+   "placement": "Equinox art 40, Equinox's own iwatodai-strip-night (config.js bgs) (manifest batch 200, Nov 28 2026)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eqx-iwatodaidorm-commandroom.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "95e826f81f8e575d45504d9a2dfc7f765c8a83130a4579f4918c5f229d1ea2c8",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-iwatodaidorm-commandroom.webp",
+   "placement": "Equinox art 40, Equinox's own iwatodaidorm-commandroom (config.js bgs) (manifest batch 200, Nov 28 2026)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eqx-iwatodaidorm-front-night.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "799c6aaa34f1d422f84de6254b5e44ef09b0fd4ed8882b8f9ca2529b13dc097c",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-iwatodaidorm-front-night.webp",
+   "placement": "Equinox art 40, Equinox's own iwatodaidorm-front-night (config.js bgs) (manifest batch 200, Nov 28 2026)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eqx-iwatodaidorm-hallway.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "c46bb4c4c99043e600a3e3b266e0a8c5f3651ef8271e980d10fad2f119d33378",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-iwatodaidorm-hallway.webp",
+   "placement": "Equinox art 40, Equinox's own iwatodaidorm-hallway (config.js bgs) (manifest batch 200, Nov 28 2026)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eqx-iwatodaidorm-kitchen-night.png",
+   "size": [
+    1679,
+    937
+   ],
+   "sha256": "af209e196a5fdc3b6c4e6ed9e156627951881f869141344c95e8e1a2c6a2794a",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-iwatodaidorm-kitchen-night.webp",
+   "placement": "Equinox art 40, Equinox's own iwatodaidorm-kitchen-night (config.js bgs) (manifest batch 200, Nov 28 2026)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eqx-iwatodaidorm-laundryroom-night.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "7868dc6b357cb8c065527387d999fb3a1eb0c768654d6590d11044bb2152b526",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-iwatodaidorm-laundryroom-night.webp",
+   "placement": "Equinox art 40, Equinox's own iwatodaidorm-laundryroom-night (config.js bgs) (manifest batch 200, Nov 28 2026)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eqx-iwatodaidorm-livingroom-night-winter.png",
+   "size": [
+    1679,
+    937
+   ],
+   "sha256": "1c4086215e7884c1384117cd8024eea9025e1a3cc7b1bd0fa7449c85abd3b080",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-iwatodaidorm-livingroom-night-winter.webp",
+   "placement": "Equinox art 40, Equinox's own iwatodaidorm-livingroom-night-winter (config.js bgs) (manifest batch 200, Nov 28 2026)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eqx-iwatodaidorm-livingroom-night.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "e77a688ef5e44ff3f2ecf8b61ef2d6270842c0ea893527636c4d65a8c7215c07",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-iwatodaidorm-livingroom-night.webp",
+   "placement": "Equinox art 40, Equinox's own iwatodaidorm-livingroom-night (config.js bgs) (manifest batch 200, Nov 28 2026)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eqx-iwatodaidorm-roof-evening.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "f7daa70ae5503f1aee960654c62650a4f6567e26a21af8604862e09fe1d2ec88",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-iwatodaidorm-roof-evening.webp",
+   "placement": "Equinox art 40, Equinox's own iwatodaidorm-roof-evening (config.js bgs) (manifest batch 200, Nov 28 2026)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eqx-iwatodaidorm-roof-night.png",
+   "size": [
+    1679,
+    937
+   ],
+   "sha256": "a8cb1f62967227bf79881b71d4f32cb04ab68536cfd4c93ae98a1b1babf6f417",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-iwatodaidorm-roof-night.webp",
+   "placement": "Equinox art 40, Equinox's own iwatodaidorm-roof-night (config.js bgs) (manifest batch 200, Nov 28 2026)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eqx-iwatodaidorm-stairs-night.png",
+   "size": [
+    1679,
+    937
+   ],
+   "sha256": "dbb2688e3ace44535888ded777ed543cc7b6eef7a1c0fc102e335c1036b942d2",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-iwatodaidorm-stairs-night.webp",
+   "placement": "Equinox art 40, Equinox's own iwatodaidorm-stairs-night (config.js bgs) (manifest batch 200, Nov 28 2026)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eqx-iwotodaidorm-outside.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "290a2c8c16f13b312acf2c740bda629cebcd79d49067954ffb5675d42b2cb8a1",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-iwotodaidorm-outside.webp",
+   "placement": "Equinox art 40, Equinox's own iwotodaidorm-outside (config.js bgs) (manifest batch 200, Nov 28 2026)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eqx-kirijo-guesthouse-lobby.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "7ed89646ece1da2e4d11b4fff06d55d26407bf498fe9d2e595c5573100602133",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-kirijo-guesthouse-lobby.webp",
+   "placement": "Equinox art 40, Equinox's own kirijo-guesthouse-lobby (config.js bgs) (manifest batch 200, Nov 28 2026)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eqx-kirijo-guesthouse-night.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "d5a2086af6c0b1fc0c133a3240c4f941a7d8e68a13f135f52a542a0e413c840c",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-kirijo-guesthouse-night.webp",
+   "placement": "Equinox art 40, Equinox's own kirijo-guesthouse-night (config.js bgs) (manifest batch 200, Nov 28 2026)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eqx-naganaki-shrine-night.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "2458925a4695b0e248adca84196e48fed08222e6ed885f2fe30396e29f3f0bbf",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-naganaki-shrine-night.webp",
+   "placement": "Equinox art 40, Equinox's own naganaki-shrine-night (config.js bgs) (manifest batch 200, Nov 28 2026)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eqx-outside-shrine-day.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "2a38271ab6860dbf9fcccfd109e7e0e35d44dc56e685a766adf5d4db5a7221f6",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-outside-shrine-day.webp",
+   "placement": "Equinox art 40, Equinox's own outside-shrine-day (config.js bgs) (manifest batch 200, Nov 28 2026)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eqx-paulownia-karaoke.png",
+   "size": [
+    1678,
+    937
+   ],
+   "sha256": "1feeda3138dc4a0a819088dd2b4b27a940500eba74de41cfdbb1e2bd8b7c7973",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-paulownia-karaoke.webp",
+   "placement": "Equinox art 40, Equinox's own paulownia-karaoke (config.js bgs) (manifest batch 200, Nov 28 2026)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eqx-paulownia-mall-night.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "9696c8cf97fb58cc6eb370a8524171d0a42da549b398eb27a589b3e55443fbdb",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-paulownia-mall-night.webp",
+   "placement": "Equinox art 40, Equinox's own paulownia-mall-night (config.js bgs) (manifest batch 200, Nov 28 2026)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eqx-paulownia-mall.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "5de492e9ebe4a70677d4f9f32deb468fd97853b77dc0bf5fdcf448abd9fe4045",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-paulownia-mall.webp",
+   "placement": "Equinox art 40, Equinox's own paulownia-mall (config.js bgs) (manifest batch 200, Nov 28 2026)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eqx-port-island-pier.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "976d651c43a8ed68b0ce6fd56b5ebc8fd3642af960f3f31bdeb13f33dfcf4fa5",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-port-island-pier.webp",
+   "placement": "Equinox art 40, Equinox's own port-island-pier (config.js bgs) (manifest batch 200, Nov 28 2026)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eqx-port-island-seaside-park.png",
+   "size": [
+    1679,
+    937
+   ],
+   "sha256": "2981a03314aa0e7437ea2c7835d83c4b2aadcadf394ef2f21fc39f2816a4945e",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-port-island-seaside-park.webp",
+   "placement": "Equinox art 40, Equinox's own port-island-seaside-park (config.js bgs) (manifest batch 200, Nov 28 2026)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eqx-portisland-station-night.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "60c6c015dab1b51dfff76d71912fe69457aafe08bf1f68f96dd6d8d9e0934673",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-portisland-station-night.webp",
+   "placement": "Equinox art 40, Equinox's own portisland-station-night (config.js bgs) (manifest batch 200, Nov 28 2026)"
+  },
+  {
+   "batch": 200,
+   "source": "Equinox/eqx-station-concourse-evening.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "4e79c8a41a02a5f546e968ae40817b55996ce384f37fcdd49bfa1136d55cc585",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-station-concourse-evening.webp",
+   "placement": "Equinox art 40, Equinox's own station-concourse-evening (config.js bgs) (manifest batch 200, Nov 28 2026)"
   }
  ],
  "batch1Validation": {

@@ -213,6 +213,12 @@
   function aimLight() { S.aim = S.aim === 0 ? 1 : S.aim === 1 ? -1 : 0; flash(S.aim > 0 ? 'Light up' : S.aim < 0 ? 'Light down' : 'Light level'); }
   function comeOn() { const P = S.P; if (P.st !== 'walk' || P.moving) return; play(P, 'signal', [4], 0.7); S.F.forEach(m => { m.hurry = 1.2; }); }
   function flash(t) { if (!dom) return; const el = dom.querySelector('.wk-flash'); if (!el) return; el.textContent = t; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); }
+  // a banner slammed over the walk (art batch 200, 38UI7-8: ui-caught when a Shadow gets her from behind, ui-caughtup when the
+  // follower catches the party); only once its picture is cut (walk/fx/), else nothing. walk.css .wk-ban (calm / reduced: a fade)
+  function banner(nm) {
+    const src = uiSrc(nm, 0), el = dom && dom.querySelector('.wk-ban'); if (!src || !el) return;
+    el.src = src; el.dataset.ban = nm; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+  }
 
   /* one-shot animations: kind + frames, seconds total (or per frame with fps) */
   function play(e, kind, frames, dur, then) { e.one = { kind, frames, dur, t: 0, then }; }
@@ -389,7 +395,7 @@
       play(tail, 'idle', [3], 0.45); play(P, 'idle', [3], 0.45);
     }
     S.F.forEach(m => { if (!m.gc && m !== (S.grab.res)) play(m, 'scared', [0], 0.9); });
-    shake(8, 0.35); api.sfx('ko');
+    shake(8, 0.35); api.sfx('ko'); banner('ui-caughtup');
     cue('there.', T.x, GY - SH * 1.55, 'close');
     return true;
   }
@@ -921,7 +927,8 @@
   function dust(x, y, n) { if (PERF()) n = Math.ceil(n / 2); for (let i = 0; i < n; i++) S.parts.push({ x: x + rnd(-30, 30), y: y - rnd(0, 10), vx: rnd(-140, 140), vy: rnd(-150, -20), l: 0.8, m: 0.8, r: rnd(2.5, 5), c: '154,127,124' }); }
   function splash(x, y) { if (fxPush('drip', [3, 4, 5], x, y, SH * 0.34, 'b', 0.5)) return; for (let i = 0; i < 5; i++) S.parts.push({ x, y: y - 2, vx: rnd(-80, 80), vy: rnd(-180, -60), l: 0.45, m: 0.45, r: 3, c: '143,11,31' }); }
   function shake(m, t) { if (RM() || CALM()) return; S.shake.m = Math.max(S.shake.m, m); S.shake.t = Math.max(S.shake.t, t); S.shake.T = S.shake.t; }
-  function cue(txt, x, y, cls) { if (S.cues.length > 14) S.cues.shift(); S.cues.push({ txt, x, y, cls, t: 0, life: cls === 'step' ? 1.1 : 3 }); }
+  // mk: a ui-alert mark (art batch 200) drawn instead of the text once its picture is in
+  function cue(txt, x, y, cls, mk) { if (S.cues.length > 14) S.cues.shift(); S.cues.push({ txt, x, y, cls, mk, t: 0, life: cls === 'step' ? 1.1 : mk != null && FXI()['ui-alert'] ? 1.4 : 3 }); }
   function say(t, face) { api.line([t, face || 'neutral']); const tx = dom && dom.querySelector('.wk-nav .tx'); if (tx) { if (api.typeInto) api.typeInto(tx, t); else tx.textContent = t; } }
 
   /* ── Which frame someone shows ── */
@@ -973,7 +980,9 @@
      Close enough (closer while sneaking) it notices ("!", frame 3) and charges (4-5); if it reaches her she is taken into that
      same room (use(n): the room's own fight, so nothing changes), and only when the map could pick that room from here
      (live); from the wrong side it only watches. Never in its first 5 s on screen. Far enough away it loses her ("?") and goes back to its door. Calm floors
-     (Story difficulty): it never charges. A block whose Worn has no wander sheet yet (the Road Home's Pilgrim) shows none.
+     (Story difficulty): it never charges. A block whose Worn has no wander sheet shows none (every block has one since art batch 200).
+     Art batch 200: the marks over it are ui-alert (0 notice, 1 charging, 2 lost you, 4 struck; text while missing); when it
+     reaches Solar from behind (she faces away) the CAUGHT FROM BEHIND banner (ui-caught) slams in before its room.
      The Mother on the floor (map.reaper) is the stalker (eq-wander-stalker): it walks to her room and knocks there (4-5).
      Effects (walk/fx/, fx/index.js): motes, the drip's fall and splash, landing dust, step scuffs, the phone's glint. Each
      falls back to the old drawn shape while its picture is missing. */
@@ -1022,13 +1031,17 @@
         const out = w.x - w.x0;
         if (Math.abs(out) > SH * 0.9 && Math.sign(out) === w.f) w.f = -w.f;
         w.x += w.f * SH * 0.13 * dt; w.ph = (w.ph + dt * 5) % 3;
-        if (!calm && free && w.cd <= 0 && d < reach) { w.st = 'notice'; w.t = 0; w.f = Math.sign(dx) || 1; cue('!', w.x, GY - hgt * 1.05, 'close'); }
+        if (!calm && free && w.cd <= 0 && d < reach) { w.st = 'notice'; w.t = 0; w.f = Math.sign(dx) || 1; cue('!', w.x, GY - hgt * 1.05, 'close', 0); }
       } else if (w.st === 'notice') {
-        if (w.t > 0.35) { w.st = 'chase'; w.t = 0; }
+        if (w.t > 0.35) { w.st = 'chase'; w.t = 0; if (FXI()['ui-alert']) { S.cues = S.cues.filter(c => !(c.mk === 0 && Math.abs(c.x - w.x) < SH)); cue('!', w.x, GY - hgt * 1.05, 'close', 1); } }
       } else if (w.st === 'chase') {
         w.f = Math.sign(dx) || w.f; w.x += w.f * SH * 0.45 * dt; w.ph = (w.ph + dt * 6) % 2;
-        if (d < SH * 0.3 && free) { w.st = 'caught'; shake(6, 0.3); api.sfx('ko'); cue('—!', P.x, GY - SH * 1.1, 'close'); use(n); }
-        else if (d > SH * 3.2 || !live(n) || calm) { w.st = 'wander'; w.cd = 3; cue('?', w.x, GY - hgt * 1.05, 'far'); }
+        if (d < SH * 0.3 && free) {
+          w.st = 'caught'; shake(6, 0.3); api.sfx('ko'); cue('—!', P.x, GY - SH * 1.1, 'close', 4);
+          if (Math.sign(w.x - P.x) === -P.f) banner('ui-caught');   // it came at her back
+          use(n);
+        }
+        else if (d > SH * 3.2 || !live(n) || calm) { w.st = 'wander'; w.cd = 3; cue('?', w.x, GY - hgt * 1.05, 'far', 2); }
       }
     });
   }
@@ -1268,14 +1281,26 @@
     // the Tree (Kat's eq-well-7-events, Nov 28): the swing hangs from a root beside the door (ceil + side) and sways 0-1-2-1;
     // the still pool lies flat in the floor; the dripping root hangs over the door
     7: { 'wl-swing': { at: 'ceil', side: 1, cells: [0, 1, 2, 1], loop: 0.4, h: 1.75 }, 'wl-still': { at: 'front', cells: [3] },
-      'wl-windfall': { at: 'side', cells: [4], h: 0.42 }, 'wl-drip': { at: 'ceil', cells: [5], h: 0.85 } }
+      'wl-windfall': { at: 'side', cells: [4], h: 0.42 }, 'wl-drip': { at: 'ceil', cells: [5], h: 0.85 } },
+    // the Sorghum Field (Kat's eq-well-8-events, Nov 28, art batch 200): the man asleep in the row breathes (0-1), his coat
+    // buttoned after "Button his coat" (alt 2: well.js sets n.evAlt); only until 1/20 (`until`: well.js wl-row's own date
+    // rule, else the walk would promise a man the date has taken away); the sign beside the door; the moon under the soil
+    // set into the floor (front, sink: its soil top on the ground line). Cell 5, the ribboned marker post, marks the rooms
+    // on the way to the stairs once the map knows it (ROUTE_POST)
+    8: { 'wl-row': { at: 'side', cells: [0, 1], loop: 1.6, alt: 2, until: '1/20', h: 1.1 }, 'wl-keepoff': { at: 'side', cells: [3], h: 0.62 },
+      'wl-moon': { at: 'front', cells: [4], sink: 0.68 } }
   };
+  const ROUTE_POST = { 8: 5 };
+  // the night's date (M/D) from the game's handoff, or null (practice); the year runs April → March, as well.js
+  const mdOrd = md => { const [m, d] = String(md).split('/').map(Number); return (m >= 4 ? m - 4 : m + 8) * 100 + d; };
+  function nightMd() { try { const B = W.parent !== W ? W.parent.FemcBridge : null, h = B && B.handoff(); return (h && h.date && h.date.md) || null; } catch (e) { return null; } }
+  const past = md => { const t = nightMd(); return !!t && mdOrd(t) >= mdOrd(md); };
   function evOf(n) {
     const A = EV_ART[S.bn], L = LAY()[S.bn];
     if (!A || !L.ev || !n.known || api.look(n) !== 'event') return null;
     if (n.evPre === undefined) {
       const seen = (api.ttSeen && api.ttSeen()) || [], taken = S.map.nodes.map(m => m.evPre).filter(Boolean);
-      const free = Object.keys(A).filter(id => !seen.includes(id) && !taken.includes(id));
+      const free = Object.keys(A).filter(id => !seen.includes(id) && !taken.includes(id) && !(A[id].until && past(A[id].until)));
       n.evPre = free.length ? free[strHash(String(n.id) + S.floor.id) % free.length] : null;
     }
     return n.evPre && A[n.evPre] ? A[n.evPre] : null;
@@ -1321,7 +1346,7 @@
       const i = evCell(e, n), wh = L.ev.wh[i], room = evRoom(n, x), right = room.r >= room.l;
       const w = Math.min(dw * 1.15, (right ? room.r : room.l) - dw - SH * 0.2); if (w <= SH * 0.3) return;
       const h = wh[1] * w / wh[0], px = right ? x + dw / 2 + SH * 0.12 + w / 2 : x - dw / 2 - SH * 0.12 - w / 2;
-      evDraw(i, px, GY + h * 0.3, h, a);
+      evDraw(i, px, GY + h * (e.sink != null ? e.sink : 0.3), h, a);
     } else if (e.at === 'ceil') {         // from the top; side: beside the door on the roomier side instead of over it
       const i = e.loop ? e.cells[RM() ? 0 : Math.floor(S.t / e.loop) % e.cells.length] : evCell(e, n);
       let px = x;
@@ -1339,10 +1364,20 @@
       h = Math.min(h, wh[1] * w / wh[0]);
       const px = right ? x + dw / 2 + SH * 0.1 + w / 2 : x - dw / 2 - SH * 0.1 - w / 2;
       if (e.face) i = S.P.x < px ? e.cells[0] : e.cells[1];
+      else if (e.alt != null && n.evAlt) i = e.alt;
       else if (e.loop) i = RM() ? e.cells[0] : e.cells[Math.floor(S.t / e.loop) % e.cells.length];
       else if (e.cells.length > 1) i = evCell(e, n);
       evDraw(i, px, GY, h, a);
     }
+  }
+  // a marker post beside a room on the marked way to the stairs (the map's route ring), on the side away from its set piece
+  function routePost(n, x, a, kind) {
+    const L = LAY()[S.bn], i = ROUTE_POST[S.bn], wh = L.ev.wh[i]; if (!wh) return;
+    const dw = kind === 'door' ? L.prop.w * SH * 1.15 / L.prop.h * 0.85 : SH * 0.9, h = SH * 0.62, w = wh[0] * h / wh[1];
+    const room = evRoom(n, x), e = evOf(n), roomy = room.r >= room.l;
+    const right = e && (e.at === 'side' || e.at === 'front') ? !roomy : roomy;
+    if ((right ? room.r : room.l) - dw / 2 < w + SH * 0.9) return;   // too tight: leave it out
+    evDraw(i, right ? x + dw / 2 + SH * 0.12 + w / 2 : x - dw / 2 - SH * 0.12 - w / 2, GY, h, a);
   }
   function drawProps() {
     const L = LAY()[S.bn], ps = SH * 1.15 / L.prop.h, P = S.P;
@@ -1383,6 +1418,7 @@
         const src = opened ? layer(S.bn, 'prop', 4) : d.chest >= 1 ? layer(S.bn, 'open', 3) : layer(S.bn, 'prop', 3);
         prop(cx, src, x, ps * 0.9, L.prop.w, L.prop.h, a);
       }
+      if (n.route && !n.visited && ROUTE_POST[S.bn] != null && L.ev && kind !== 'stairs') routePost(n, x, a, kind);
     });
   }
   function drawMask(sp) {
@@ -1484,6 +1520,10 @@
       const a = c.t < 0.3 ? c.t / 0.3 : c.t > c.life - 0.8 ? (c.life - c.t) / 0.8 : 1;
       const sz = c.cls === 'close' ? 26 : c.cls === 'step' ? 15 : 19;
       cx.font = `italic 700 ${sz}px "Avenir Next Condensed", "Arial Narrow", sans-serif`;
+      if (c.mk != null && FXI()['ui-alert']) {   // the mark pops in (scale 1.3 → 1 over 0.15 s), rising with the cue
+        const pop = RM() ? 1 : 1 + 0.3 * Math.max(0, 1 - c.t / 0.15);
+        if (fxDraw('ui-alert', c.mk, c.x, c.y - SH * 0.05, SH * (c.mk === 4 ? 0.5 : 0.34) * pop, 'c', a)) return;
+      }
       cx.fillStyle = c.cls === 'close' && /knock/.test(c.txt) ? `rgba(255,90,95,${a})` : c.cls === 'step' ? `rgba(154,127,124,${a * 0.8})` : `rgba(240,226,220,${a * (c.cls === 'far' ? 0.6 : 0.9)})`;
       cx.shadowColor = '#000'; cx.shadowBlur = 8; cx.fillText(c.txt, c.x, c.y); cx.shadowBlur = 0;
     });
@@ -1511,7 +1551,7 @@
       <div class="wk-top bt-tools">${a.tools}</div>
       ${uiSrc('ui-phone', 0) ? `<div class="wk-phone" aria-hidden="true"><img alt="" src="${uiSrc('ui-phone', 0)}"><b>0%</b></div>` : ''}
       <div class="wk-hint${uiSrc('ui-tags', 0) ? ' art' : ''}" aria-live="polite"></div>
-      <div class="wk-flash"></div>
+      <div class="wk-flash"></div><img class="wk-ban" alt="" aria-hidden="true">
       <div class="wk-title" hidden>${(LAY()[S.bn] || {}).title ? `<img alt="" src="${layer(S.bn, 'title')}">` : ''}<p><b>${a.esc(f.label)}</b><span>${a.esc(f.block)}</span></p></div>
       </div>
       <div class="wk-low">

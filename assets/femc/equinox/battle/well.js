@@ -438,7 +438,7 @@
     { id: 'wl-row', when: (c, f) => f.bi === 7 && !since(c, '1/20'), title: 'SOMEONE IN THE ROW', body: 'A man is asleep on his feet in the row, the stalks grown up through his coat and out of his collar. His chest goes up and down, very slowly, in time with the field. You don’t know him. Somebody does.',
       choices: [
         { v: 'quiet', label: 'Don’t wake him', run: c => { steps(c, -3); return 'You go round him by the next row. The Mother is 3 steps further off.'; } },
-        { v: 'coat', label: 'Button his coat', run: c => { ward(c, 2); return 'Solar does up the top button, round the stalks. It’s a stupid thing to do. It feels like the only right thing on this floor. The next two fights start with Defense up.'; } }] },
+        { v: 'coat', label: 'Button his coat', run: c => { ward(c, 2); const m = c.run.map, n = m && c.MAP.get(m, m.pos); if (n) n.evAlt = 1; return 'Solar does up the top button, round the stalks. It’s a stupid thing to do. It feels like the only right thing on this floor. The next two fights start with Defense up.'; } }] },
     { id: 'wl-gap', when: (c, f) => f.bi === 7 && since(c, '1/20'), title: 'A GAP IN THE ROW', body: 'A gap in the stalks the exact shape of a person, and the soil at the bottom of it turned over. Someone has stood a jar of flowers there, and a pair of shoes, and a paper cup of tea gone cold.',
       choices: [
         { v: 'leave', label: 'Leave something too', small: '¥100', off: c => c.save.yen < 100, run: c => { c.save.yen -= 100; c.persist(); ward(c, 2); return 'Solar leaves a coin by the cup. Nobody says anything until the next floor. The next two fights start with Defense up.'; } },

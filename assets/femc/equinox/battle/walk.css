@@ -36,6 +36,18 @@ html.bt-calm .bt-walk .wk-stage::after, html.bt-perf .bt-walk .wk-stage::after {
 .bt-walk .wk-flash { position: absolute; left: 50%; top: 12%; z-index: 3; transform: translateX(-50%); pointer-events: none; font: italic 900 20px/1 var(--cond); letter-spacing: .2em; text-transform: uppercase; color: var(--wr2); opacity: 0; text-shadow: 0 0 8px #000; }
 .bt-walk .wk-flash.on { animation: wk-flash 1.1s ease-out both; }
 @keyframes wk-flash { 15% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }
+/* art batch 200: the CAUGHT FROM BEHIND / IT CAUGHT UP banners (walk.js banner()): slam in, hold ~1.3 s, out; IT CAUGHT UP
+   creeps in instead (quiet, not loud). Reduce flashes / reduced motion: a fade only */
+.bt-walk .wk-ban { position: absolute; left: 50%; top: 30%; z-index: 5; width: min(760px, 80vw); height: auto; transform: translate(-50%, -50%); pointer-events: none; opacity: 0; }
+.bt-walk .wk-ban:not(.on) { visibility: hidden; }
+.bt-walk .wk-ban.on { animation: wk-ban 1.9s cubic-bezier(.2, .9, .2, 1) both; }
+.bt-walk .wk-ban.on[data-ban="ui-caughtup"] { animation: wk-ban-q 2.4s ease-out both; }
+@keyframes wk-ban { 0% { opacity: 0; transform: translate(-50%, -50%) scale(1.6) rotate(-4deg); } 14% { opacity: 1; transform: translate(-50%, -50%) scale(.96) rotate(0); }
+  20% { transform: translate(-50%, -50%) scale(1); } 80% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.04); } }
+@keyframes wk-ban-q { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.92); } 30% { opacity: 1; } 78% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.01); } }
+@keyframes wk-ban-fade { 0%, 100% { opacity: 0; } 15%, 80% { opacity: 1; } }
+.bt-calm .bt-walk .wk-ban.on { animation: wk-ban-fade 1.9s linear both; }
+@media (prefers-reduced-motion: reduce) { .bt-walk .wk-ban.on, .bt-walk .wk-ban.on[data-ban] { animation: wk-ban-fade 1.9s linear both; } }
 
 /* the title card on arrival: slam in, hold, out */
 .bt-walk .wk-title { position: absolute; left: 50%; top: 42%; z-index: 6; width: min(820px, 76vw); transform: translate(-50%, -50%); pointer-events: none; animation: wk-title 2.5s cubic-bezier(.2, .9, .2, 1) both; }

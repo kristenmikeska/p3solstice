@@ -1,7 +1,7 @@
 /* Persona 3: Equinox · class questions and exams (Nov 27 2026; Kat: "can you change the questions that the teacher asks and
    make them different from the ones in Solstice?").
-   Loads right after assets/femc/game/data/questions.js (Solstice's) and replaces only `teachers`, `classes` and `exams` on
-   window.FEMC_GAME_QUESTIONS; `rivals` and `ambient` stay Solstice's. Same format as that file (see its header): correct =
+   Loads right after assets/femc/game/data/questions.js (Solstice's) and replaces only `teachers`, `classes`, `exams` and (n28,
+   Nov 28) `ambient` on window.FEMC_GAME_QUESTIONS; `rivals` stays Solstice's. Same format as that file (see its header): correct =
    index into a; months = calendar month numbers; right / wrong = the teacher's line. Every question is new (none repeats or
    rewords a Solstice one) and pitched a notch harder: Solar is a third-year now. Ids start with `e` so they never collide
    with Solstice's (S.classSeen keeps ids).
@@ -243,5 +243,85 @@ Object.assign(window.FEMC_GAME_QUESTIONS, {
       { id: 'ef3-14', subject: 'Science', q: 'Polaris barely moves in the night sky because it lies close to...', a: ['The ecliptic', 'The center of the Milky Way', 'The north celestial pole', 'The celestial equator'], correct: 2 },
       { id: 'ef3-15', subject: 'Health', q: 'Which chamber of the heart pumps blood out to the whole body?', a: ['The right atrium', 'The right ventricle', 'The left atrium', 'The left ventricle'], correct: 3 }
     ] }
+  },
+
+  /* Overheard chatter (n28, Nov 28 2026): Equinox's own `ambient`, replacing Solstice's (Apathy Syndrome, Featherman, the
+     revenge website and the rest belonged to last year). ui.js ambient(): morning = the monorail on a school morning, lunch =
+     the hallway; Gekkoukan students nobody names. A line shows only in its `months`, and (Equinox's keys, ui.js n28) between
+     `from` and `to` ('M/D'), with every `flag` set, no `noFlag` set and every story event in `events` played. Rules kept:
+     the exchange students exist from 4/15 (their first day); the 3-B girls from 6/28 and never once one of them is gone;
+     the deaths the school knows about only after they happen, the way the town tells them (a heart, a stroke, nobody knows);
+     the summer uniform 6/1-9/30; nobody named who can die. Places only, never story titles. */
+  ambient: {
+    morning: [
+      { months: [4], to: '4/14', t: '“Third year. Third year. Say it enough times and maybe it starts feeling like a real thing.”' },
+      { months: [4], to: '4/20', t: '“The blossoms by the gate are already coming down. It’s hanami this weekend or never.”' },
+      { months: [4], to: '4/14', t: '“Did you hear? There’s a whole group of exchange students starting any day now. The Kirijo Group’s paying for all of it.”' },
+      { months: [4], from: '4/15', t: '“There’s an exchange student in 3-F who is definitely not eighteen. He sleeps through Classics and Mr. Ekoda lets him.”' },
+      { months: [4, 5], from: '4/15', t: '“They all have the same little pin. On the collar. Kirijo. My mom says that’s what money looks like when it’s being polite.”' },
+      { months: [4], from: '4/19', t: '“Golden Week’s nearly here. I’m going to sleep through all of it. Every day. On purpose.”' },
+      { months: [4, 5], from: '4/30', to: '5/14', t: '“The night man at the Kirijo guesthouse died. Heart attack, they said. He used to wave at the monorail. Nobody waves now.”' },
+      { months: [5], from: '5/6', to: '5/16', t: '“Midterms the week after next. I haven’t opened a single book. I opened the box the books came in.”' },
+      { months: [5], from: '5/21', to: '5/22', t: '“Results go up Monday. If I’m not on the board, I’m transferring. Kirijo can take me somewhere.”' },
+      { months: [5], t: '“Does anybody else’s door knock at night? Just once? My brother says it’s the pipes. We don’t have pipes in that wall.”' },
+      { months: [5, 6], t: '“It’s so warm already. I’m counting the days to the uniform change.”' },
+      { months: [6], from: '6/1', to: '6/10', t: '“Short sleeves. Finally. I feel like a different person. A cooler, sweatier person.”' },
+      { months: [6], from: '6/4', t: '“Have you heard the one about the bridge? A woman in a coat, at midnight, playing a violin. My cousin’s friend saw her.”' },
+      { months: [6, 7], from: '6/13', to: '7/16', t: '“Rainy season. My shoes have been wet since Tuesday. I don’t know which Tuesday.”' },
+      { months: [6, 7], from: '6/28', t: '“Did you see the new girls in 3-B? They practice in the gym after school. Everybody pretends they’re just walking past.”', noFlag: ['dead.chaewon', 'dead.sakura', 'dead.kazuha'] },
+      { months: [7], from: '7/1', t: '“Somebody plays the piano at the station at night. Really well. Then stops in the middle, like they forgot where they were.”' },
+      { months: [7], from: '7/8', to: '7/17', t: '“Did you see the Tanabata strips at Naganaki? Somebody wrote on the back of every one. Every single one. Overnight.”' },
+      { months: [7], to: '7/11', t: '“Finals, and then summer. Finals, and then summer. Finals, and then...”' },
+      { months: [7], from: '7/12', to: '7/15', t: '“I slept two hours. I dreamed about the periodic table. It was chasing me.”' },
+      { months: [7], from: '7/16', t: '“Summer break is so close I can taste it. Watermelon. Fireworks. Zero homework, if I lie to myself.”' },
+      { months: [9], to: '9/10', t: '“Back already? I swear the summer was four days long.”' },
+      { months: [9], to: '9/18', t: '“Nobody’s moved Suemitsu’s desk. Nobody wants to be the one.”' },
+      { months: [9], to: '9/22', t: '“My grandma’s making tsukimi dango for the harvest moon. She says this year’s is a special one. She won’t say why.”' },
+      { months: [9], from: '9/25', t: '“There were police on Moonlight Bridge all morning Friday. My dad drove the long way. Nobody will say what happened.”' },
+      { months: [9, 10], to: '10/10', t: '“Typhoon season. If one hits on a school day, maybe they’ll cancel. Please. Just one.”' },
+      { months: [10], from: '10/1', to: '10/9', t: '“Blazers again. Mine smells like the closet. Like last year. I hate that it smells like last year.”' },
+      { months: [10], from: '10/4', to: '10/17', t: '“Midterms again. Who keeps scheduling these? Is it the same person? I want to talk to them.”' },
+      { months: [10], from: '10/22', to: '10/28', t: '“The festival’s next week and our class still can’t decide between a café and a haunted house. Haunted house. Obviously.”' },
+      { months: [10, 11], from: '10/25', t: '“Has anyone else noticed the river road smells like rice? Like somebody’s cooking all the time, all night.”' },
+      { months: [11], t: '“It’s getting cold. Time to dig out the scarf. And the other scarf.”' },
+      { months: [11], from: '11/11', to: '12/8', t: '“Mr. Edogawa drew hills on the board again. Just hills. Then he stood there looking at them till the bell went.”' },
+      { months: [12], from: '12/13', t: '“They said it was his heart. Mr. Edogawa. The nurse’s office still smells of his incense, even with the window open.”' },
+      { months: [12], from: '12/13', to: '12/16', t: '“Finals in December should be illegal. I’m writing a letter. I’ll write it after the exam.”' },
+      { months: [12], to: '12/12', t: '“Any plans for Christmas Eve? ...Yeah. Me neither.”' },
+      { months: [12], to: '12/21', t: '“Somebody keeps leaving rice cakes on the shrine steps. Every morning. Still warm. Nobody ever sees who.”' },
+      { months: [1], to: '1/14', t: '“Happy New Year. Did you go to Naganaki? I drew ‘great blessing.’ I don’t trust it.”' },
+      { months: [1], to: '1/14', t: '“The entrance tests are this month. The whole third-year floor has gone dead quiet. We’re the third-year floor. That’s us.”' },
+      { months: [1], from: '1/22', t: '“Bookworms has had its shutter down all week. The old man who ran it went out early one morning, they said, and just didn’t come back.”' },
+      { months: [1, 2], t: '“It’s so cold my breath freezes. Who decided school should exist in winter?”' },
+      { months: [2], to: '2/3', t: '“Setsubun. My little brother’s going to throw beans at my dad in a mask. My dad bought the mask himself.”' },
+      { months: [2], from: '2/7', to: '2/12', t: '“Valentine’s is Monday. If I make chocolate for him and he doesn’t notice, I’m eating it on the roof. All of it.”' },
+      { months: [2], from: '2/19', t: '“Two more weeks and they graduate. Then we’re the third-years. Look at them. They look so tired.”' },
+      { months: [3], t: '“Graduation practice again. We’ve stood up and sat down so many times I think I’m going to do it in my sleep.”' }
+    ],
+    lunch: [
+      { months: [4, 5], t: '“The yakisoba bread sells out in thirty seconds. Third year and I’ve still never had one. Not once.”' },
+      { months: [4, 5], t: '“Let’s eat on the roof. It’s actually nice out. And we only get one more spring of this.”' },
+      { months: [5], t: '“One of the exchange girls in 3-F asked me which vending machine still had the hot corn soup. In May. She was so sad about it.”' },
+      { months: [5], t: '“Did you do the reading for Mr. Ekoda? He calls on whoever looks sleepiest. So, you.”' },
+      { months: [5, 6], t: '“The exchange kids eat together. All of them, the whole table by the window. It’s like they’re saving a seat for someone.”' },
+      { months: [6, 7], t: '“Mr. Ono wore the helmet again. He’s getting worse. He’s getting so much better.”' },
+      { months: [6, 7], t: '“It’s so humid even my rice ball is sweating.”' },
+      { months: [6, 7], from: '6/13', to: '7/16', t: '“Indoors again. The whole school eating in the hallway like penguins.”' },
+      { months: [7], to: '7/20', t: '“Hagakure after school? The special. I’ve been thinking about it since second period.”' },
+      { months: [9], t: '“Bento trade. My tamagoyaki for your karaage. Final offer. Final final.”' },
+      { months: [9], t: '“There are new exchange kids. Four boys. They do everything in a line of four. Even the vending machine.”' },
+      { months: [9, 10], t: '“My mom keeps telling me not to walk home along the river after dark. She won’t say why. She just keeps telling me.”' },
+      { months: [10], to: '10/28', t: '“Our class is doing a café for the festival. Do not ask me about the uniforms. I’m not allowed to talk about the uniforms.”' },
+      { months: [10, 11], t: '“Has anyone seen my umbrella? I left it in the stand and now it’s just gone. Again.”' },
+      { months: [11], t: '“Hot canned coffee from the machine is my entire personality now.”' },
+      { months: [11, 12], t: '“Paulownia Mall this weekend? I need gloves. Real ones. Not the ones my aunt knitted with one thumb.”' },
+      { months: [12], to: '12/21', t: '“The shops by the station are already taking Christmas cake orders. It’s a sign. From God. To order cake.”' },
+      { months: [12], from: '12/13', t: '“The substitute keeps the nurse’s window open a crack. All day. Even when it snows. She says it’s for the air.”' },
+      { months: [1], t: '“My mom made way too much ozoni. I’ve been eating mochi for a week. I can’t look at a rice cake.”' },
+      { months: [1], t: '“Who’s still got New Year’s money? Karaoke’s on whoever does.”' },
+      { months: [1, 2], t: '“The cafeteria’s so quiet in winter you can hear the radiator thinking.”' },
+      { months: [2], from: '2/15', t: '“Did you get any? Chocolate? ...Me neither. I got a really nice eraser, though.”' },
+      { months: [2, 3], t: '“What are you doing after graduation? Don’t say you don’t know. Everybody says they don’t know.”' }
+    ]
   }
 });

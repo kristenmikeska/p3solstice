@@ -33,6 +33,7 @@ window.EQX_WALK_INDEX = {
   "wander-harvester": {"s": 1.4, "wander": {"n": 6, "w": 514, "h": 557, "gy": 493, "ax": 212, "fig": 483, "v": "b9db89b4"}},
   "wander-mask": {"s": 0.846, "wander": {"n": 6, "w": 496, "h": 469, "gy": 426, "ax": 268, "fig": 417, "v": "a44ce62e"}},
   "wander-net": {"s": 0.961, "wander": {"n": 6, "w": 506, "h": 488, "gy": 482, "ax": 238, "fig": 474, "v": "37b71316"}},
+  "wander-pilgrim": {"s": 0.862, "wander": {"n": 6, "w": 447, "h": 443, "gy": 434, "ax": 215, "fig": 425, "v": "c685caf7"}},
   "wander-stalker": {"s": 0.974, "wander": {"n": 6, "w": 376, "h": 495, "gy": 489, "ax": 182, "fig": 480, "v": "4bb585e2"}},
   "wander-uniform": {"s": 0.998, "wander": {"n": 6, "w": 324, "h": 508, "gy": 502, "ax": 173, "fig": 492, "v": "ce6983f9"}},
   "wander-windfall": {"s": 0.55, "wander": {"n": 6, "w": 427, "h": 413, "gy": 383, "ax": 257, "fig": 375, "v": "175b7af8"}},
