@@ -7,6 +7,7 @@ Kat's sources are ONLY read (never moved, renamed or rewritten): the loose eq-*.
   python3 tools/equinox-walk.py walk [ID ...]   sprites only (all ids, or these: solar haechan dread ...); rewrites walk/index.js
                                                 (ids not named keep their old index entry)
   python3 tools/equinox-walk.py layers [N ...]  block layers only (all blocks found, or these block numbers)
+  python3 tools/equinox-walk.py fx [NAME ...]    effects (eq-fx-*.png) and the dark (eq-dark-*.png) -> walk/fx/ (Nov 28)
   add  --preview DIR                            also write contact sheets (frames over a red ground line) into DIR
 
 SPRITES -> assets/femc/equinox/art/walk/<id>-<kind>-<n>.webp (WebP q90, alpha) + walk/index.js (window.EQX_WALK_INDEX)
@@ -65,7 +66,7 @@ AIR = {'jump': [2, 3, 4], 'run': [2, 5], 'drop': [1, 2]}                        
 HIPS = {'stairs', 'climb'}                                                         # aligned on the hips, not the feet
 SCALE_FIX = {('solar', 'scared'): 1.0}      # (id, kind): scale vs the walk, by hand, where the measured one looks wrong on the contact sheet
 AS_DRAWN = {'dread'}   # the follower's legs fade into smoke: no feet to find, so its cells keep their drawn heights
-S_FIX = {'jungwon': 1.03, 'dread': 1.5, 'koromaru': 0.37}   # Koromaru: about 14% of the stage to Solar's 38% (art wiring 38). s not measurable: Jungwon's frames are separate big pictures; the follower's spec
+S_FIX = {'jungwon': 1.03, 'dread': 1.5, 'koromaru': 0.37, 'wander-harvester': 1.4, 'wander-windfall': 0.55}   # Koromaru: about 14% of the stage to Solar's 38% (art wiring 38). s not measurable: Jungwon's frames are separate big pictures; the follower's spec
 # the follower's one-shot sheets (Nov 26): wisps that are nearly empty (appear / vanish), an arm that reaches (would drag the
 # torso centre), a pillar that must stay put (peek): every cell is kept where it sits in its grid cell of the sheet, the
 # ground line from the full-figure cells. Drawn at the walk sheet's own scale (same 1254 px sheets).
@@ -316,7 +317,7 @@ def cells_trimmed(path):
     return out
 
 
-OPEN_FIX = {3: 1.21, 5: {0: 1.36, 1: 1.36, 2: 1.36}}   # a number = every open cell; a dict = cell -> scale (block 5: only the doors came out small, Nov 27); per block: scale the open sheet's cells to the props sheet's size (checked by the door overlay)
+OPEN_FIX = {3: 1.21, 5: {0: 1.36, 1: 1.36, 2: 1.36}, 7: {0: 1.12, 1: 1.12, 2: 1.12}}   # a number = every open cell; a dict = cell -> scale (block 5: only the doors came out small, Nov 27); per block: scale the open sheet's cells to the props sheet's size (checked by the door overlay)
 
 def cut_layers(blocks, pv):
     LAY.mkdir(parents=True, exist_ok=True); idx = {}
@@ -396,12 +397,38 @@ def cut_layers(blocks, pv):
     idx_path.write_text(js + 'window.EQX_WELL_LAYERS = ' + json.dumps(idx, indent=1, sort_keys=True) + ';\n')
 
 
+# ── Effects and the dark (art batch 198, Nov 28; EQUINOX-ART-WIRING 38 "Effects" / 38Z Z10-Z11) ───────────────────────
+FXD = OUT / 'fx'
+def cut_fx(names, pv):
+    """eq-fx-<name>.png and eq-dark-<name>.png (3 x 2) -> walk/fx/<name>-0..5.webp (dark ones as dark-<name>), each cell trimmed
+    to itself; fx/index.js (window.EQX_WALK_FX) keeps per cell [w, h, ox, oy] = the trim box inside its grid cell and per sheet
+    cw / ch = the median grid cell, so the walker can anchor a cell on its centre or its bottom as the sheet was drawn"""
+    FXD.mkdir(parents=True, exist_ok=True); idx_path = FXD / 'index.js'
+    idx = read_js(idx_path, 'EQX_WALK_FX') if idx_path.exists() else {}
+    for p in sorted(list(SRC.glob('eq-fx-*.png')) + list(SRC.glob('eq-dark-*.png'))):
+        m = re.match(r'eq-(fx|dark)-([a-z]+)$', p.stem)
+        if not m: continue
+        name = m.group(2) if m.group(1) == 'fx' else 'dark-' + m.group(2)
+        if names and name not in names: continue
+        cells = grid(Image.open(p).convert('RGBA')); boxes = []
+        for i, (c, o, r) in enumerate(cells):
+            b = trim_box(c) or (0, 0, 1, 1); save(c.crop(b), FXD / f'{name}-{i}.webp')
+            boxes.append([b[2] - b[0], b[3] - b[1], b[0], b[1], c.width, c.height])
+        idx[name] = {'n': len(cells), 'c': boxes, 'v': sha([p])}
+        print('fx', name, len(cells))
+    js = ('/* Persona 3: Equinox · the side-on Well\'s effects and the dark (written by tools/equinox-walk.py fx, never by hand).\n'
+          '   Files: assets/femc/equinox/art/walk/fx/<name>-<i>.webp, each cell trimmed. window.EQX_WALK_FX = { "<name>": { n, v,\n'
+          '   c: [[w, h, ox, oy, cw, ch], ...] } }: the trimmed picture w x h sat at ox, oy inside its grid cell cw x ch. */\n')
+    idx_path.write_text(js + 'window.EQX_WALK_FX = ' + json.dumps(idx, indent=1, sort_keys=True) + ';\n')
+
+
 def main():
     a = sys.argv[1:]; pv = None
     if '--preview' in a: i = a.index('--preview'); pv = a[i + 1]; del a[i:i + 2]; Path(pv).mkdir(parents=True, exist_ok=True)
-    what = a[0] if a and a[0] in ('walk', 'layers') else None; rest = a[1:] if what else a
+    what = a[0] if a and a[0] in ('walk', 'layers', 'fx') else None; rest = a[1:] if what else a
     if what in (None, 'walk'): cut_walk(set(rest) if what else set(), pv)
     if what in (None, 'layers'): cut_layers({int(x) for x in rest} if what else set(), pv)
+    if what in (None, 'fx'): cut_fx(set(rest) if what else set(), pv)
 
 
 if __name__ == '__main__':

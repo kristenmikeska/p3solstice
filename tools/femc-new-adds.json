@@ -58800,6 +58800,366 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/art/well-layers/eq-well-7-props*.webp",
    "placement": "Equinox art 38 (block 7: props)"
+  },
+  {
+   "batch": 198,
+   "source": "Equinox/eq-dark-eyes.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "57e270ecfb917e7c01ef3a46f7cf95bf18b2c7aa726856467e0fb96836a71806",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/fx/dark-eyes-*.webp",
+   "placement": "Equinox art 38 (the dark: dark-eyes)"
+  },
+  {
+   "batch": 198,
+   "source": "Equinox/eq-dark-shape.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "2640ce96c4cc52996817f5ceafb678c9951cbf91874278416f96675982a12724",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/fx/dark-shape-*.webp",
+   "placement": "Equinox art 38 (the dark: dark-shape)"
+  },
+  {
+   "batch": 198,
+   "source": "Equinox/eq-fx-drip.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "4acca5ff283c60f6127a3abfbd08d533bf7323cc09c0cfc9f9cc75398c3b51b6",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/fx/drip-*.webp",
+   "placement": "Equinox art 38 (effects: drip)"
+  },
+  {
+   "batch": 198,
+   "source": "Equinox/eq-fx-land.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "eaac954e0b70cf8ca10d2f5511b61a7bb34c76dbc5c4d7f770e2caabc38d2a4f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/fx/land-*.webp",
+   "placement": "Equinox art 38 (effects: land)"
+  },
+  {
+   "batch": 198,
+   "source": "Equinox/eq-fx-light.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "564dfd19cd94636c8fc0d884688dec64fe23ee5d4a6310232f0959edcd186dcf",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/fx/light-*.webp",
+   "placement": "Equinox art 38 (effects: light)"
+  },
+  {
+   "batch": 198,
+   "source": "Equinox/eq-fx-motes.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "d34a7368febb58c1a40d32add1a33946fab3025ce72ab9675b7af841cc613410",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/fx/motes-*.webp",
+   "placement": "Equinox art 38 (effects: motes)"
+  },
+  {
+   "batch": 198,
+   "source": "Equinox/eq-fx-steps.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "72d99bd3bb8eb62290e46a724e6e939d9c2d0cd1518dd819872d6a834f588709",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/fx/steps-*.webp",
+   "placement": "Equinox art 38 (effects: steps)"
+  },
+  {
+   "batch": 198,
+   "source": "Equinox/eq-wander-audience.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "f93f9156499259fd3781573391dd014c281a65ee3cb6be85c01cae93fc18fa62",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/wander-audience-wander-*.webp",
+   "placement": "Equinox art 38Z (wander-audience: Shadows on the floors)"
+  },
+  {
+   "batch": 198,
+   "source": "Equinox/eq-wander-glove.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "ccd9654e63ede9163d2b338ef09899167bba792ae871e15169ce621fcbb2b914",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/wander-glove-wander-*.webp",
+   "placement": "Equinox art 38Z (wander-glove: Shadows on the floors)"
+  },
+  {
+   "batch": 198,
+   "source": "Equinox/eq-wander-harvester.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "b9db89b436693d96b73b62152dc89dabb8dba788e24bc747e8e9318d53a750f6",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/wander-harvester-wander-*.webp",
+   "placement": "Equinox art 38Z (wander-harvester: Shadows on the floors)"
+  },
+  {
+   "batch": 198,
+   "source": "Equinox/eq-wander-mask.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "a44ce62e2818c67a4b97df55a25f969cdc7d3c8c8c6326985658d64a9859f070",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/wander-mask-wander-*.webp",
+   "placement": "Equinox art 38Z (wander-mask: Shadows on the floors)"
+  },
+  {
+   "batch": 198,
+   "source": "Equinox/eq-wander-net.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "37b713163646b3cf1c612b4b934ac5d3adf56d6345938d2e789c3dae27e60d58",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/wander-net-wander-*.webp",
+   "placement": "Equinox art 38Z (wander-net: Shadows on the floors)"
+  },
+  {
+   "batch": 198,
+   "source": "Equinox/eq-wander-stalker.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "4bb585e2dd719dd0450638c5174eb11824ed04fa298afcc2faebae2382b50392",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/wander-stalker-wander-*.webp",
+   "placement": "Equinox art 38Z (wander-stalker: Shadows on the floors)"
+  },
+  {
+   "batch": 198,
+   "source": "Equinox/eq-wander-uniform.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "ce6983f93350ceea7823630512723f44e15fe7f1bc1de3b946e779825fc9f379",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/wander-uniform-wander-*.webp",
+   "placement": "Equinox art 38Z (wander-uniform: Shadows on the floors)"
+  },
+  {
+   "batch": 198,
+   "source": "Equinox/eq-wander-windfall.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "175b7af8ff856b95ec0ee239646587167a78a5cecafb1f510ffa605de560c970",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/wander-windfall-wander-*.webp",
+   "placement": "Equinox art 38Z (wander-windfall: Shadows on the floors)"
+  },
+  {
+   "batch": 198,
+   "source": "Equinox/eq-well-6-build.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "192189b01fcb7a6d7dcd4a51e4e56550d35e946970fa6ba162305ff96843b25a",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-6-build*.webp",
+   "placement": "Equinox art 38 (block 6: build)"
+  },
+  {
+   "batch": 198,
+   "source": "Equinox/eq-well-6-events.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "badd7cc99fb7f05cfa41cb1a79d5ea11e5eb19c9d8e4f4b7beb2df327d00ca3b",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-6-ev*.webp",
+   "placement": "Equinox art 38 (block 6: events)"
+  },
+  {
+   "batch": 198,
+   "source": "Equinox/eq-well-6-open.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "bec7d873a0a2c8d7ebf3065303d63b6a2c2e9396921282e999dd55d055d6c4ef",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-6-open*.webp",
+   "placement": "Equinox art 38 (block 6: open)"
+  },
+  {
+   "batch": 198,
+   "source": "Equinox/eq-well-7-build.png",
+   "size": [
+    1774,
+    887
+   ],
+   "sha256": "b76b5095bd3f558c4ec2fe3587b51958e2a88ba32aed60f65cefed03ffd102f3",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-7-build*.webp",
+   "placement": "Equinox art 38 (block 7: build)"
+  },
+  {
+   "batch": 198,
+   "source": "Equinox/eq-well-7-events.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "a343255f07d38b06ce454970576daa28b61282d0712930916224c459c3b77a7f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-7-ev*.webp",
+   "placement": "Equinox art 38 (block 7: events)"
+  },
+  {
+   "batch": 198,
+   "source": "Equinox/eq-well-7-mid.png",
+   "size": [
+    1914,
+    822
+   ],
+   "sha256": "c9dec66a1a6bd8d14aa060370f9a6704d2a3fe970a12c900e82e3c0de48cdaeb",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-7-mid*.webp",
+   "placement": "Equinox art 38 (block 7: mid)"
+  },
+  {
+   "batch": 198,
+   "source": "Equinox/eq-well-7-near.png",
+   "size": [
+    1916,
+    821
+   ],
+   "sha256": "70829079199012936e6f79e4a08ae9e4cc90fd1993f26e440f6037e54fbbf5f6",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-7-near*.webp",
+   "placement": "Equinox art 38 (block 7: near)"
+  },
+  {
+   "batch": 198,
+   "source": "Equinox/eq-well-7-open.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "75ac9f450ad98c08a5bf164e0042a88ad881b3e581bbe3b11f5138d4eed15d4b",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-7-open*.webp",
+   "placement": "Equinox art 38 (block 7: open)"
+  },
+  {
+   "batch": 198,
+   "source": "Equinox/eq-well-7-title.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "eb7aa8e69cfbec0c676c2c4b928a5d1d342a7defce4195ab00ae51adf5b06c3e",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-7-title*.webp",
+   "placement": "Equinox art 38 (block 7: title)"
+  },
+  {
+   "batch": 198,
+   "source": "Equinox/eq-well-8-far.png",
+   "size": [
+    1913,
+    822
+   ],
+   "sha256": "bcd2eb2bc15d3f81c769189b7ce6d7cf608da513a6cd5b950cdc4deafccb1e45",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-8-far*.webp",
+   "placement": "Equinox art 38 (block 8: far)"
+  },
+  {
+   "batch": 198,
+   "source": "Equinox/eq-well-8-floor.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "6367d612f7e8266d4ff82bb2bc6e49dd429714b7c1df0cd779c8a5ec223b4770",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-8-floor*.webp",
+   "placement": "Equinox art 38 (block 8: floor)"
+  },
+  {
+   "batch": 198,
+   "source": "Equinox/eq-well-8-mid.png",
+   "size": [
+    1913,
+    822
+   ],
+   "sha256": "9841f914a709fe1fb211b688a17e2143c37fd753c10c9d8997dd6980d3bad38b",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-8-mid*.webp",
+   "placement": "Equinox art 38 (block 8: mid)"
+  },
+  {
+   "batch": 198,
+   "source": "Equinox/eq-well-8-near.png",
+   "size": [
+    1913,
+    822
+   ],
+   "sha256": "098e8b01f8db6157178272fc1f97236b95775bdc44e43deea3b2322113dedc0c",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-8-near*.webp",
+   "placement": "Equinox art 38 (block 8: near)"
+  },
+  {
+   "batch": 198,
+   "source": "Equinox/eq-well-8-props.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "58ddfb9fd3c031b2c8ac9e083a2d19bb8ccab47e3761c36e019cd37267fec4a5",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-8-prop*.webp",
+   "placement": "Equinox art 38 (block 8: props)"
+  },
+  {
+   "batch": 198,
+   "source": "Equinox/eq-well-8-title.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "13ce9f47946e933381796d1f30e67f37be4a9cd7e3537388bdb76ba1d5b0af58",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-8-title*.webp",
+   "placement": "Equinox art 38 (block 8: title)"
   }
  ],
  "batch1Validation": {

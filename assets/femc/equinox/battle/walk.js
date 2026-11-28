@@ -20,7 +20,7 @@
    of the map (api: floor, map, opts, go, act, show, sfx, units, danger, navHtml, setCtl, busy …). Back Roads (a perk) shows the
    map for that one pick. pad.js hook: a ctl with `prompts` gives the pad bar its own list.
    When: a Well floor (floor.blockId, not a hidden floor) whose block has its layers in EQX_WELL_LAYERS (far, floor, prop, open)
-   and Solar's walk in EQX_WALK_INDEX. Today: block 1 (the Mouth). Every other block keeps the map (no stand-in art).
+   and Solar's walk in EQX_WALK_INDEX. Today (Nov 28): blocks 1-7. The Field (block 8) keeps the map until its open sheet is in.
    Who walks: Solar and the party in battle order (up to three) that have a walk sheet; a fighter with no walk art (Ken,
    Koromaru) stays off-screen. The follower: its walk (creep), fading with the meter; with its `appear` / `vanish` sheets
    (art batch 189) it gathers when it shows and comes apart when Solar faces it (fades instead under reduced motion);
@@ -121,7 +121,7 @@
       doors: {}, parts: [], cues: [], motes: [], thing: { a: 0, x: -9999, ph: 0, gone: 0 }, phase: 'walk', enter: null,
       aim: 0, sneak: false, auto: null, stage: 0, lastTurn: -9, said: {}, knockT: 2, ambT: 3, title: arrive || map.steps === 0 ? 1 : 0, arrive: null,
       grab: null, grabN: 0, grabCD: rnd(8, 18), peek: null, peekCD: rnd(12, 30), bubs: [],
-      mom: null, later: [], tripT: rnd(40, 90), tripDone: false, shhCD: 6, stCD: 6, handDone: false, stillT: 0, afterT: null, mate: null };
+      mom: null, fx: [], wn: {}, stk: null, later: [], tripT: rnd(40, 90), tripDone: false, shhCD: 6, stCD: 6, handDone: false, stillT: 0, afterT: null, mate: null };
     S.mate = mateOf();
     const P = S.P;
     P.x = lay.spots[map.pos] != null ? lay.spots[map.pos] : lay.LADX; P.y = GY; P.f = 1;
@@ -260,6 +260,7 @@
     const P = S.P, map = S.map, n = MAPget(map.pos), x = S.lay.spots[map.pos] != null ? S.lay.spots[map.pos] : P.x;
     const was = S.enter || {};
     S.phase = 'walk'; S.enter = null;
+    Object.values(S.wn).forEach(w => { if (w.st !== 'wander') w.st = 'wander'; w.cd = Math.max(w.cd, 4); });   // the floor's Shadows give her a moment
     P.x = x; P.y = GY; P.st = 'walk'; P.a = 0; P.fade = 1; P.sink = 0; P.vx = P.vy = 0; P.jf = -1; P.one = null;
     // everyone comes out of the same door: the trail starts there, so they spread out behind her as she walks off
     S.crumbs = []; S.cBase = 0; for (let k = 0; k <= (S.party.length + 1) * GAP; k++) S.crumbs.push({ x, y: GY, st: 'walk' });
@@ -289,13 +290,13 @@
     const P = S.P, A = S.arrive; A.t += dt;
     if (P.st === 'climb') {
       P.y += SH * 1.35 * dt; P.ph += dt * place('solar', 'climb').fps;
-      if (P.y >= GY) { P.y = GY; P.st = 'walk'; dust(P.x, GY, 6); play(P, has('solar', 'light') ? 'light' : 'idle', has('solar', 'light') ? [5] : [2], 1.1, () => { S.auto = { x: S.lay.LADX + SH * 1.7, res: null }; }); }
+      if (P.y >= GY) { P.y = GY; P.st = 'walk'; dust(P.x, GY, 6); fxPush('land', [0, 1, 2], P.x, GY, SH * 0.5, 'b', 0.4); play(P, has('solar', 'light') ? 'light' : 'idle', has('solar', 'light') ? [5] : [2], 1.1, () => { S.auto = { x: S.lay.LADX + SH * 1.7, res: null }; }); }
     } else if (P.st === 'ledge') {
       P.t0 += dt;
       if (P.t0 > 0.5) { P.st = 'drop'; P.vx = SH * 0.9; P.vy = -SH * 1.2; P.df = 0; }
     } else if (P.st === 'drop') {
       P.vy += G * dt; P.x += P.vx * dt; P.y += P.vy * dt;
-      if (P.y >= GY) { P.y = GY; P.st = 'walk'; P.vx = 0; dust(P.x, GY, 12); shake(9, 0.35); play(P, 'drop', [3, 4, 5], 0.7, () => { S.auto = { x: S.lay.LADX + SH * 1.6, res: null }; }); }
+      if (P.y >= GY) { P.y = GY; P.st = 'walk'; P.vx = 0; dust(P.x, GY, 12); fxPush('land', [0, 1, 2], P.x, GY, SH * 0.7, 'b', 0.45); shake(9, 0.35); play(P, 'drop', [3, 4, 5], 0.7, () => { S.auto = { x: S.lay.LADX + SH * 1.6, res: null }; }); }
     }
     // the party follows, one at a time
     let all = P.st === 'walk' && !P.one;
@@ -665,6 +666,7 @@
     upMoments(dt);
     upDoors(dt);
     upSmall(dt);
+    upWander(dt); upStalker(dt); upFx(dt);
     // camera: ahead of Solar the way she faces
     const vw = viewW(), gb = S.grab && S.grab.kind === 'member' && !S.grab.gone ? (P.x + S.thing.x) / 2 - vw / 2 : null;   // a grab behind: show both
     const want = gb != null ? gb : P.x - vw * (P.f > 0 ? 0.42 : 0.58);
@@ -716,7 +718,7 @@
       if (groundAt(ax) < Math.min(P.y, ay) - 1) { ax = P.x; P.vx = 0; }
       P.x = ax;
       const g = groundAt(P.x);
-      if (P.vy >= 0 && ay >= g) { P.y = g; P.st = 'walk'; P.landT = 0.15; P.vy = 0; dust(P.x, g, 7); const lc = S.crumbs[S.crumbs.length - 1]; if (lc && lc.st === 'air') S.crumbs.push({ x: P.x, y: g, st: 'air', jf: 5, j1: 1 }); P.jumped = false; return; }
+      if (P.vy >= 0 && ay >= g) { P.y = g; P.st = 'walk'; P.landT = 0.15; P.vy = 0; dust(P.x, g, 7); fxPush('land', [0, 1, 2], P.x, g, SH * 0.45, 'b', 0.36); const lc = S.crumbs[S.crumbs.length - 1]; if (lc && lc.st === 'air') S.crumbs.push({ x: P.x, y: g, st: 'air', jf: 5, j1: 1 }); P.jumped = false; return; }
       P.y = ay;
       P.jf = P.jumped && P.jt < 0.07 ? 1 : P.vy < -300 ? 2 : P.vy < 300 ? 3 : 4;
     }
@@ -730,7 +732,11 @@
     const n = (sheet(e.id, kind) || sheet(e.id, 'walk')).n;
     const before = Math.floor(e.ph / (n / 2));
     e.ph += d / stride * n;
-    if (e === S.P && Math.floor(e.ph / (n / 2)) !== before && !S.sneak) cue(e.run ? 'step' : 'step.', e.x - e.f * 8, e.y - 6, 'step');
+    if (e === S.P && Math.floor(e.ph / (n / 2)) !== before && !S.sneak) {
+      cue(e.run ? 'step' : 'step.', e.x - e.f * 8, e.y - 6, 'step');
+      // a scuff at the heel: running anywhere, every step on the wet blocks (the Doorstep, the Second Hill, the Tree)
+      const wet = WET[S.bn]; if (e.run || wet) fxPush('steps', wet ? [3, 4, 5] : [0, 1, 2], e.x - e.f * SH * 0.12, e.y, SH * (e.run ? 0.3 : 0.22), 'b', 0.42, e.f < 0);
+    }
   }
   function tryJump() {
     const P = S.P;
@@ -871,6 +877,7 @@
     if (S.map.reaper && S.knockT <= 0) {
       S.knockT = rnd(3, 4.5);
       const rx = S.lay.spots[S.map.reaper.node];
+      if (S.stk) S.stk.knock = 0.9;
       if (rx != null) cue('knock. knock.', rx, GY - SH * 1.2, Math.abs(rx - P.x) < SH * 4 ? 'close' : 'far');
     }
     S.ambT -= dt;
@@ -910,7 +917,7 @@
     S.motes.forEach(m => { m.x = (m.x + m.vx * dt / 2000 + 1) % 1; m.y = (m.y + m.vy * dt / 900 + 1) % 1; });
   }
   function dust(x, y, n) { if (PERF()) n = Math.ceil(n / 2); for (let i = 0; i < n; i++) S.parts.push({ x: x + rnd(-30, 30), y: y - rnd(0, 10), vx: rnd(-140, 140), vy: rnd(-150, -20), l: 0.8, m: 0.8, r: rnd(2.5, 5), c: '154,127,124' }); }
-  function splash(x, y) { for (let i = 0; i < 5; i++) S.parts.push({ x, y: y - 2, vx: rnd(-80, 80), vy: rnd(-180, -60), l: 0.45, m: 0.45, r: 3, c: '143,11,31' }); }
+  function splash(x, y) { if (fxPush('drip', [3, 4, 5], x, y, SH * 0.34, 'b', 0.5)) return; for (let i = 0; i < 5; i++) S.parts.push({ x, y: y - 2, vx: rnd(-80, 80), vy: rnd(-180, -60), l: 0.45, m: 0.45, r: 3, c: '143,11,31' }); }
   function shake(m, t) { if (RM() || CALM()) return; S.shake.m = Math.max(S.shake.m, m); S.shake.t = Math.max(S.shake.t, t); S.shake.T = S.shake.t; }
   function cue(txt, x, y, cls) { if (S.cues.length > 14) S.cues.shift(); S.cues.push({ txt, x, y, cls, t: 0, life: cls === 'step' ? 1.1 : 3 }); }
   function say(t, face) { api.line([t, face || 'neutral']); const tx = dom && dom.querySelector('.wk-nav .tx'); if (tx) { if (api.typeInto) api.typeInto(tx, t); else tx.textContent = t; } }
@@ -956,6 +963,142 @@
     const sh = sheet(id, kind);
     if (!sh) return null;
     return { kind, fr: ((fr % sh.n) + sh.n) % sh.n, sh };
+  }
+
+  /* ── Shadows on the floor, the stalker, effects (art batch 198, Nov 28 2026; EQUINOX-ART-WIRING 38Z, 38 "Effects") ──
+     Every known Shadow room not yet cleared has its block's Worn (well.js pools them by block) pacing beside its door. In the
+     dark only its eyes show (eq-dark-eyes), half-lit a shape (eq-dark-shape), in Solar's light or a lamp's the Worn itself.
+     Close enough (closer while sneaking) it notices ("!", frame 3) and charges (4-5); if it reaches her she is taken into that
+     same room (use(n): the room's own fight, so nothing changes), and only when the map could pick that room from here
+     (live); from the wrong side it only watches. Never in its first 5 s on screen. Far enough away it loses her ("?") and goes back to its door. Calm floors
+     (Story difficulty): it never charges. A block whose Worn has no wander sheet yet (the Road Home's Pilgrim) shows none.
+     The Mother on the floor (map.reaper) is the stalker (eq-wander-stalker): it walks to her room and knocks there (4-5).
+     Effects (walk/fx/, fx/index.js): motes, the drip's fall and splash, landing dust, step scuffs, the phone's glint. Each
+     falls back to the old drawn shape while its picture is missing. */
+  const FXI = () => W.EQX_WALK_FX || {};
+  const WORN_BY_BLOCK = { 1: ['mask', 'glove'], 2: ['glove', 'mask'], 3: ['audience'], 4: ['net'], 5: ['uniform'], 6: ['pilgrim'], 7: ['windfall'], 8: ['harvester'] };
+  const WET = { 2: 1, 4: 1, 7: 1 };
+  const smooth = (a, b, v) => { const k = clamp((v - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); };
+  function wornFor(n) {
+    const ks = (WORN_BY_BLOCK[S.bn] || []).filter(k => has('wander-' + k, 'wander'));
+    return ks.length ? 'wander-' + ks[strHash(String(n.id) + S.floor.id) % ks.length] : null;
+  }
+  // how lit a spot on the floor is, 0..1: Solar's phone (ahead of her), the little light round her, the lamps
+  function lightAt(x) {
+    const P = S.P, hx = P.x + P.f * SH * 0.2, dx = x - hx, R = SH * (keys.light && !P.moving ? 3 : 2.6) * Math.max(0.2, P.a);
+    let l = 0;
+    if (Math.sign(dx) === P.f || Math.abs(dx) < SH * 0.3) l = Math.max(l, 1 - Math.abs(dx) / R);
+    l = Math.max(l, 0.75 * (1 - Math.abs(x - P.x) / (SH * 0.95)));
+    S.map.nodes.forEach(n => {
+      if (!visible(n) || propOf(n) !== 'lamp') return; const lx = S.lay.spots[n.id]; if (lx == null) return;
+      l = Math.max(l, (n.used ? 0.5 : 0.8) * (1 - Math.abs(x - lx) / (SH * (n.used ? 1.1 : 1.7))));
+    });
+    return clamp(l * flicker(), 0, 1);
+  }
+  const wornH = w => SH * ((IDX()[w.id] || {}).s || 1);
+  function upWander(dt) {
+    const P = S.P, calm = !!(api.calm || CALM());
+    S.map.nodes.forEach(n => {
+      const x0 = S.lay.spots[n.id], want = x0 != null && visible(n) && n.known && n.type === 'shadow' && !n.cleared;
+      let w = S.wn[n.id];
+      if (!want) { if (w) w.gone = true; return; }
+      if (!w) {
+        const id = wornFor(n); if (!id) return;
+        const h0 = hsh(strHash(String(n.id) + S.floor.id));
+        w = S.wn[n.id] = { id, n, x0, x: x0 + (h0 - 0.5) * SH * 1.4, f: h0 < 0.5 ? 1 : -1, st: 'wander', t: 0, ph: h0 * 3, a: 0, l: 0, cd: 5 };   // cd: a few seconds' grace on arriving / coming out of a room
+        for (let i = 0; i < sheet(id, 'wander').n; i++) img(frameSrc(id, 'wander', i));
+      }
+    });
+    Object.keys(S.wn).forEach(id => {
+      const w = S.wn[id];
+      if (w.gone) { w.a -= dt * 2.5; if (w.a <= 0) delete S.wn[id]; return; }
+      w.a = Math.min(1, w.a + dt * 1.2); w.t += dt; w.cd -= dt; w.l = lightAt(w.x);
+      const n = w.n, dx = P.x - w.x, d = Math.abs(dx), hgt = wornH(w);
+      const reach = SH * (S.sneak ? 0.8 : 1.5) * (w.l > 0.3 ? 1.25 : 1);
+      const free = !frozen() && !S.grab && P.st === 'walk' && live(n);
+      if (w.st === 'wander') {
+        const out = w.x - w.x0;
+        if (Math.abs(out) > SH * 0.9 && Math.sign(out) === w.f) w.f = -w.f;
+        w.x += w.f * SH * 0.13 * dt; w.ph = (w.ph + dt * 5) % 3;
+        if (!calm && free && w.cd <= 0 && d < reach) { w.st = 'notice'; w.t = 0; w.f = Math.sign(dx) || 1; cue('!', w.x, GY - hgt * 1.05, 'close'); }
+      } else if (w.st === 'notice') {
+        if (w.t > 0.35) { w.st = 'chase'; w.t = 0; }
+      } else if (w.st === 'chase') {
+        w.f = Math.sign(dx) || w.f; w.x += w.f * SH * 0.45 * dt; w.ph = (w.ph + dt * 6) % 2;
+        if (d < SH * 0.3 && free) { w.st = 'caught'; shake(6, 0.3); api.sfx('ko'); cue('—!', P.x, GY - SH * 1.1, 'close'); use(n); }
+        else if (d > SH * 3.2 || !live(n) || calm) { w.st = 'wander'; w.cd = 3; cue('?', w.x, GY - hgt * 1.05, 'far'); }
+      }
+    });
+  }
+  function drawSheet(id, kind, fr, x, h, f, a, edge) {
+    const sh = sheet(id, kind); if (!sh || a < 0.01) return;
+    const im = img(frameSrc(id, kind, fr)); if (!ok(im)) return;
+    const k = h / sh.fig;
+    cx.save(); cx.globalAlpha = a;
+    if (edge && !PERF()) { cx.shadowColor = edge; cx.shadowBlur = 6 * SC; }
+    cx.translate(x, GY); if (f < 0) cx.scale(-1, 1);
+    cx.drawImage(im, -sh.ax * k, -sh.gy * k, sh.w * k, sh.h * k);
+    cx.restore();
+  }
+  // before the dark: the Worn (lit) and its shape (half-lit); after the dark (`after`): its eyes (unlit)
+  function drawWander(after) {
+    tr(cx, 1);
+    Object.values(S.wn).forEach(w => {
+      if (w.a < 0.02) return;
+      const hgt = wornH(w), lit = smooth(0.35, 0.65, w.l), half = smooth(0.06, 0.3, w.l) * (1 - lit), dark = 1 - smooth(0.15, 0.45, w.l);
+      const fr = w.st === 'notice' ? 3 : w.st === 'chase' || w.st === 'caught' ? 4 + Math.floor(w.ph) % 2 : Math.floor(w.ph) % 3;
+      if (!after) {
+        drawSheet(w.id, 'wander', fr, w.x, hgt, w.f, w.a * lit, 'rgba(200,18,40,.5)');
+        if (half > 0.01) fxDraw('dark-shape', Math.floor(S.t * 2 + w.x0) % 6, w.x, GY, hgt * 1.15, 'b', w.a * half * 0.9, w.f < 0);
+      } else if (dark > 0.01) {
+        const cyc = (S.t + w.x0 * 0.01) % 4.2, e = w.st === 'notice' ? 3 : w.st === 'chase' || w.st === 'caught' ? 4 : cyc < 0.1 ? 1 : cyc < 0.2 ? 2 : 0;
+        fxDraw('dark-eyes', e, w.x + w.f * hgt * 0.08, GY - hgt * 0.72, SH * 0.5, 'c', w.a * dark * 0.95, w.f < 0);
+      }
+    });
+  }
+  function upStalker(dt) {
+    const R = S.map.reaper, k0 = S.stk;
+    if (!R || !has('wander-stalker', 'wander') || CALM()) { if (k0) k0.a = Math.max(0, k0.a - dt * 2); return; }
+    const rx = S.lay.spots[R.node]; if (rx == null) return;
+    if (!k0) S.stk = { x: rx + SH * 2.5 * (rx >= S.P.x ? 1 : -1), a: 0, ph: 0, f: -1, knock: 0 };
+    const k = S.stk, dx = rx - k.x;
+    k.a = Math.min(1, k.a + dt * 0.8);
+    if (Math.abs(dx) > 2) { k.f = Math.sign(dx); k.x += clamp(dx, -SH * 0.35 * dt, SH * 0.35 * dt); k.ph = (k.ph + dt * 4) % 4; k.moving = true; }
+    else { k.moving = false; k.f = Math.sign(S.P.x - k.x) || k.f; }
+    if (k.knock > 0) k.knock -= dt;
+  }
+  function drawStalker() {
+    const k = S.stk; if (!k || k.a < 0.02) return;
+    const fr = k.knock > 0 && !k.moving ? 4 + Math.floor(k.knock / 0.22) % 2 : k.moving ? Math.floor(k.ph) : 0;
+    tr(cx, 1);
+    drawSheet('wander-stalker', 'wander', fr, k.x, SH * ((IDX()['wander-stalker'] || {}).s || 1) * 1.2, k.f, k.a * (0.55 + 0.45 * lightAt(k.x)), 'rgba(220,16,40,.7)');
+  }
+  function fxImg(nm, i) { const f = FXI()[nm]; return f && i < f.n ? img(`${WALK}fx/${nm}-${i}.webp?v=${f.v}`) : null; }
+  // cell i of an effect sheet; h = the grid cell's height in world units; anchor 'c' = cell centre on (x, y), 'b' = its bottom
+  function fxDraw(nm, i, x, y, h, anchor, a, flip) {
+    const f = FXI()[nm]; if (!f || !f.c[i] || a < 0.01) return !!(f && f.c[i]);
+    const im = fxImg(nm, i); if (!ok(im)) return false;
+    const [w, hh, ox, oy, cw, ch] = f.c[i], s = h / ch, x0 = x - cw * s / 2, y0 = anchor === 'b' ? y - ch * s : y - ch * s / 2;
+    cx.save(); cx.globalAlpha = a;
+    if (flip) { cx.translate(x, 0); cx.scale(-1, 1); cx.translate(-x, 0); }
+    cx.drawImage(im, x0 + ox * s, y0 + oy * s, w * s, hh * s);
+    cx.restore();
+    return true;
+  }
+  function fxPush(nm, frames, x, y, h, anchor, dur, flip) {
+    const f = FXI()[nm]; if (!f || (PERF() && S.fx.length > 6)) return false;
+    if (S.fx.length > 24) S.fx.shift();
+    frames.forEach(i => fxImg(nm, i));
+    S.fx.push({ nm, frames, x, y, h, anchor, dur, t: 0, flip });
+    return true;
+  }
+  function upFx(dt) { S.fx = S.fx.filter(e => (e.t += dt) < e.dur); }
+  function drawFx() {
+    tr(cx, 1);
+    S.fx.forEach(e => {
+      const i = Math.min(e.frames.length - 1, Math.floor(e.t / e.dur * e.frames.length)), fade = 1 - Math.max(0, e.t / e.dur - 0.7) / 0.3;
+      fxDraw(e.nm, e.frames[i], e.x, e.y, e.h, e.anchor, 0.9 * fade, e.flip);
+    });
   }
 
   /* ── Drawing ── */
@@ -1009,6 +1152,8 @@
     tiled(cx, layer(S.bn, 'floor'), flw, flh, 1, GY - (L.floor.top || 0) * flh / L.floor.h);
     tr(cx, 1);
     drawProps();
+    drawStalker();
+    drawWander(false);
     // people: last in line first, Solar on top
     const lit = [];
     for (let i = S.F.length - 1; i >= 0; i--) {
@@ -1019,10 +1164,12 @@
     }
     const sp = sprite(cx, P, P.x, P.y + (P.st === 'down' ? P.sink * SH * 0.9 : 0), P.f, P.a * (P.st === 'down' ? 1 - Math.max(0, P.sink - 0.6) / 0.4 : 1), P.st === 'down' ? GY + 2 : null);
     drawMask(sp);
+    drawWander(true);
     drawGlows(sp);
     drawPeek();
     drawThing();
     drawParts();
+    drawFx();
     // near ×1.3, over everything
     if (L.near) { const nh = VH, nw = L.near.w * nh / L.near.h; tiled(cx, layer(S.bn, 'near'), nw, nh, 1.3, 0); }
     drawCues();
@@ -1048,7 +1195,15 @@
     // the Third Hill (Kat's eq-well-5-events, Nov 27): the lockers leak flour; once opened, only the padlocked one is left;
     // the speaker hangs from the top; cell 6 is the television (wl-tv, written for it)
     5: { 'wl-lockers': { at: 'side', cells: [0, 1], h: 1.15 }, 'wl-phones': { at: 'behind', cells: [2], h: 0.55 },
-      'wl-pa': { at: 'ceil', cells: [3], h: 0.32 }, 'wl-ballot': { at: 'side', cells: [4], h: 0.78 }, 'wl-tv': { at: 'side', cells: [5], h: 0.95 } }
+      'wl-pa': { at: 'ceil', cells: [3], h: 0.32 }, 'wl-ballot': { at: 'side', cells: [4], h: 0.78 }, 'wl-tv': { at: 'side', cells: [5], h: 0.95 } },
+    // the Road Home (Kat's eq-well-6-events, Nov 28): the house's lamp goes out once the room is played; cell 5 (a signpost)
+    // is dressing, not drawn
+    6: { 'wl-stone': { at: 'side', cells: [0], h: 0.62 }, 'wl-lamp': { at: 'side', cells: [1, 2], h: 1.15 },
+      'wl-shoes': { at: 'side', cells: [3], h: 0.72 }, 'wl-basket': { at: 'side', cells: [4], h: 0.45 } },
+    // the Tree (Kat's eq-well-7-events, Nov 28): the swing hangs from a root beside the door (ceil + side) and sways 0-1-2-1;
+    // the still pool lies flat in the floor; the dripping root hangs over the door
+    7: { 'wl-swing': { at: 'ceil', side: 1, cells: [0, 1, 2, 1], loop: 0.4, h: 1.75 }, 'wl-still': { at: 'front', cells: [3] },
+      'wl-windfall': { at: 'side', cells: [4], h: 0.42 }, 'wl-drip': { at: 'ceil', cells: [5], h: 0.85 } }
   };
   function evOf(n) {
     const A = EV_ART[S.bn], L = LAY()[S.bn];
@@ -1102,8 +1257,15 @@
       const w = Math.min(dw * 1.15, (right ? room.r : room.l) - dw - SH * 0.2); if (w <= SH * 0.3) return;
       const h = wh[1] * w / wh[0], px = right ? x + dw / 2 + SH * 0.12 + w / 2 : x - dw / 2 - SH * 0.12 - w / 2;
       evDraw(i, px, GY + h * 0.3, h, a);
-    } else if (e.at === 'ceil') {
-      const i = evCell(e, n); evDraw(i, x, -SH * 0.04 + SH * e.h, SH * e.h, a, e.flip);
+    } else if (e.at === 'ceil') {         // from the top; side: beside the door on the roomier side instead of over it
+      const i = e.loop ? e.cells[RM() ? 0 : Math.floor(S.t / e.loop) % e.cells.length] : evCell(e, n);
+      let px = x;
+      if (e.side) {
+        const room = evRoom(n, x), right = room.r >= room.l, wh = L.ev.wh[i], w = wh[0] * SH * e.h / wh[1];
+        if ((right ? room.r : room.l) - dw < w + SH * 0.3) return;
+        px = right ? x + dw / 2 + SH * 0.15 + w / 2 : x - dw / 2 - SH * 0.15 - w / 2;
+      }
+      evDraw(i, px, -SH * 0.04 + SH * e.h, SH * e.h, a, e.flip);
     } else if (e.at === 'side') {
       const room = evRoom(n, x), right = room.r >= room.l, gap = (right ? room.r : room.l) - dw / 2 - SH * 0.12;
       let i = e.cells[0], h = SH * e.h;
@@ -1136,6 +1298,7 @@
       S.lay.drips.forEach(d => {
         const b = L.build.wh[4], s = SH * 0.62 / b[1]; const im = img(layer(S.bn, 'build', 4));
         if (ok(im)) cx.drawImage(im, d.x - b[0] * s / 2, -SH * 0.08, b[0] * s, b[1] * s);
+        if (d.y !== null && fxDraw('drip', 2, d.x, d.y, SH * 0.3, 'c', 0.95)) return;
         if (d.y !== null) { cx.fillStyle = 'rgba(106,16,25,.9)'; cx.beginPath(); cx.ellipse(d.x, d.y, 3.5, 8, 0, 0, 7); cx.fill(); }
       });
     }
@@ -1215,14 +1378,16 @@
       }
       if (S.map.reaper && S.map.reaper.node === n.id && !CALM()) glow(x, GY - SH * 0.5, SH * 1.1, `rgba(200,10,30,${0.18 + (RM() ? 0 : 0.12 * Math.sin(S.t * 3))})`);
     });
-    if (sp && P.a > 0.05) glow(sp.hx, sp.hy, SH * 0.3, `rgba(246,239,233,${0.08 * P.a})`);
+    if (sp && P.a > 0.05) { glow(sp.hx, sp.hy, SH * 0.3, `rgba(246,239,233,${0.08 * P.a})`); fxDraw('light', S.stage >= 3 && flicker() < 0.8 ? 3 : 0, sp.hx, sp.hy, SH * (0.2 + (RM() ? 0 : 0.03 * Math.sin(S.t * 5))), 'c', 0.55 * P.a); }
     if (!PERF()) {
       const vw = viewW();
       S.motes.forEach(m => {
         const x = S.cam.x + m.x * vw, y = m.y * VH;
         const dx = x - (sp ? sp.hx : P.x), dy = y - (sp ? sp.hy : P.y - SH * 0.6), d = Math.hypot(dx, dy);
         if (d > SH * 2.4 || Math.sign(dx) !== P.f) return;
-        cx.fillStyle = `rgba(246,239,233,${(0.5 * (1 - d / (SH * 2.4))).toFixed(3)})`; cx.fillRect(x, y, m.r, m.r);
+        const ma = 0.5 * (1 - d / (SH * 2.4));
+        if (m.k == null) m.k = Math.random() < 0.85 ? Math.floor(Math.random() * 3) : 3 + Math.floor(Math.random() * 3);
+        if (!fxDraw('motes', m.k, x, y, m.r * (m.k < 3 ? 9 : 14), 'c', Math.min(1, ma * 1.6))) { cx.fillStyle = `rgba(246,239,233,${ma.toFixed(3)})`; cx.fillRect(x, y, m.r, m.r); }
       });
     }
     cx.globalCompositeOperation = 'source-over';
@@ -1401,7 +1566,8 @@
   // tests
   W.__eqxWalkState = () => S && { x: Math.round(S.P.x), st: S.P.st, phase: S.phase, pos: S.map.pos, stage: S.stage, dread: Math.round(dreadNow()), party: S.F.map(m => [m.id, Math.round(m.x), m.st]),
     near: (nearRoom() || {}).id || null, live: api.opts.map(o => o.id), spots: S.lay.spots, frame: (frameOf(S.P) || {}).kind, thing: +S.thing.a.toFixed(2), tx: Math.round(S.thing.x), cam: Math.round(S.cam.x), arrive: !!S.arrive,
-    grab: S.grab && { kind: S.grab.kind, st: S.grab.st, who: (S.grab.res || S.grab.vic).id, rom: S.grab.rom, saver: S.grab.saver && S.grab.saver.id }, grabN: S.grabN, peek: S.peek && S.peek.st, mom: S.mom && S.mom.k, mate: S.mate && S.mate.id, bubs: S.bubs.map(b => [b.e.id, b.txt]) };
+    grab: S.grab && { kind: S.grab.kind, st: S.grab.st, who: (S.grab.res || S.grab.vic).id, rom: S.grab.rom, saver: S.grab.saver && S.grab.saver.id }, grabN: S.grabN, peek: S.peek && S.peek.st, mom: S.mom && S.mom.k, mate: S.mate && S.mate.id, bubs: S.bubs.map(b => [b.e.id, b.txt]),
+    worn: Object.values(S.wn || {}).map(w => [w.n.id, w.id, w.st, +w.l.toFixed(2), Math.round(w.x)]), stalker: S.stk && [Math.round(S.stk.x), +S.stk.a.toFixed(2)], fx: S.fx.length };
   W.__eqxWalkStep = n => { if (!S || !dom) return; size(); for (let i = 0; i < (n || 1); i++) update(1 / 60); render(); return W.__eqxWalkState(); };
   W.__eqxGrab = kind => !!(S && !S.grab && S.F.length && startGrab(kind));
   W.__eqxPeek = () => !!(S && !S.peek && startPeek());
