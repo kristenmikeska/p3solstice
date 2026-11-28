@@ -100,7 +100,15 @@ window.FEMC_GAME_CONFIG = {
     'outside-night': 'eqx-outside-night', 'paulownia-photo-booth': 'eqx-paulownia-photo-booth',
     'port-island-seaside-park-sunset': 'eqx-port-island-seaside-park-sunset',
     'station-concourse-busy': 'eqx-station-concourse-busy', 'station-platform-night': 'eqx-station-platform-night',
-    'wilduckburger': 'eqx-wilduckburger' },
+    'wilduckburger': 'eqx-wilduckburger',
+    // art batch 202 (Nov 28, EQUINOX-ART-WIRING 40): the rest of Part 2 (40.60-40.71); variants in places-extra.js, the lounge
+    // in the Dark Hour is painted red already (game.css leaves eqx- art alone)
+    'darkhour-dorm-lounge': 'eqx-darkhour-dorm-lounge', 'hagakure-kitchen': 'eqx-hagakure-kitchen',
+    'iwatodaidorm-roof-night-snow': 'eqx-iwatodaidorm-roof-night-snow', 'iwatodaidorm-roof-planters': 'eqx-iwatodaidorm-roof-planters',
+    'naganaki-amulet-stall': 'eqx-naganaki-amulet-stall', 'naganaki-shrine-autumn': 'eqx-naganaki-shrine-autumn',
+    'outside-daytime-neighborhood': 'eqx-outside-daytime-neighborhood', 'paulownia-atrium-christmas': 'eqx-paulownia-atrium-christmas',
+    'paulownia-atrium-evening': 'eqx-paulownia-atrium-evening', 'paulownia-canal': 'eqx-paulownia-canal',
+    'port-island-pier-night': 'eqx-port-island-pier-night', 'school-library': 'eqx-school-library' },
   // The evening screen's poses (ui.js homeFig): Kat's Equinox set, cut by tools/femc-hd-poses.py rules (Nov 17). No evoker yet.
   homePoses: { dir: 'assets/femc/equinox/art/solar/', v: 'd1ced3bd', poses: ['thinking', 'wave', 'peace', 'study', 'cheer', 'hair', 'ramen', 'heart',
     'arms-crossed', 'watering', 'tease', 'shy', 'phone', 'jump', 'stretch', 'lookback', 'sewing'] },

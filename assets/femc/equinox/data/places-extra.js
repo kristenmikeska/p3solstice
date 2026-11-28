@@ -111,6 +111,18 @@
     if (SEA[k] && !SEA['eqx-' + k]) SEA['eqx-' + k] = SEA[k].slice();
     if (TOD[k] && !TOD['eqx-' + k]) TOD['eqx-' + k] = TOD[k].slice();
   });
+  /* Art batch 202 (Nov 28, 40.60-40.71): the rest of Part 2, the same way (copied before the mapping below, so the mall
+     atrium's December tree at evening is Equinox's eqx-paulownia-atrium-christmas, and the roof's snow nights are
+     eqx-iwatodaidorm-roof-night-snow). The shrine's season table keeps batch 200's red-maple autumn; the shrine-in-autumn
+     scenes that name naganaki-shrine-autumn show Equinox's own picture through config.js bgs. The lounge in the Dark Hour is
+     'eqx-darkhour-' (no weather) and painted red. */
+  const OWN202 = ['darkhour-dorm-lounge', 'hagakure-kitchen', 'iwatodaidorm-roof-night-snow', 'iwatodaidorm-roof-planters',
+    'naganaki-amulet-stall', 'naganaki-shrine-autumn', 'outside-daytime-neighborhood', 'paulownia-atrium-christmas',
+    'paulownia-atrium-evening', 'paulownia-canal', 'port-island-pier-night', 'school-library'];
+  OWN202.forEach(k => {
+    if (SEA[k] && !SEA['eqx-' + k]) SEA['eqx-' + k] = SEA[k].slice();
+    if (TOD[k] && !TOD['eqx-' + k]) TOD['eqx-' + k] = TOD[k].slice();
+  });
   const BGS = (window.FEMC_GAME_CONFIG || {}).bgs || {};
   const own = img => BGS[img] || img;
   Object.keys(SEA).forEach(k => { SEA[k] = SEA[k].map(([m, img]) => [m, own(img)]); });
@@ -118,4 +130,7 @@
   const LNG = SEA['eqx-iwatodaidorm-livingroom-night'];
   if (LNG) SEA['eqx-iwatodaidorm-livingroom-night'] = LNG.map(([m, img]) => [m, m === 10 && img === 'eqx-iwatodaidorm-livingroom-night' ? 'eqx-iwatodaidorm-livingroom-night-autumn' : img]);
   OWN201.forEach(k => { const w = kindOf(k); if (w && !kindOf('eqx-' + k)) add(w, 'eqx-' + k + '$'); });
+  OWN202.forEach(k => { const w = kindOf(k); if (w && !kindOf('eqx-' + k)) add(w, 'eqx-' + k + '$'); });
+  // section 42 (Solar's birthday, birthday.js): the back step in the rain is outdoors; the dressed lounge is a room with windows
+  add('outdoor', 'eqx-dorm-back-step-rain');
 })();

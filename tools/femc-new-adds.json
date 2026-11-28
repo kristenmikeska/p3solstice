@@ -60228,6 +60228,174 @@
    "status": "integrated",
    "destination": "assets/femc/bg/eqx-wilduckburger.webp",
    "placement": "Equinox art 40, Equinox's own wilduckburger (config.js bgs) (manifest batch 201, Nov 28 2026)"
+  },
+  {
+   "batch": 202,
+   "source": "Equinox/eqx-darkhour-dorm-lounge.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "3094c5317fae3e29a1b6991bd8f89696320d9b11a1069a590e3c0dd0b063cb92",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-darkhour-dorm-lounge.webp",
+   "placement": "Equinox art 40, Equinox's own darkhour-dorm-lounge (config.js bgs) (manifest batch 202, Nov 28 2026)"
+  },
+  {
+   "batch": 202,
+   "source": "Equinox/eqx-hagakure-kitchen.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "f1c4488ea64874d1dfa4fa8cfb3207f036996525e2f4d49e0a89f0f56b936b63",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-hagakure-kitchen.webp",
+   "placement": "Equinox art 40, Equinox's own hagakure-kitchen (config.js bgs) (manifest batch 202, Nov 28 2026)"
+  },
+  {
+   "batch": 202,
+   "source": "Equinox/eqx-iwatodaidorm-roof-night-snow.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "0baafa0ceb963bd936846b4d775b3df39ed53f5f4a9df136d94072348329ecac",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-iwatodaidorm-roof-night-snow.webp",
+   "placement": "Equinox art 40, Equinox's own iwatodaidorm-roof-night-snow (config.js bgs) (manifest batch 202, Nov 28 2026)"
+  },
+  {
+   "batch": 202,
+   "source": "Equinox/eqx-iwatodaidorm-roof-planters.png",
+   "size": [
+    1679,
+    937
+   ],
+   "sha256": "239c55fc89a4afd913747d4bd79843d054c215cb31da8b5cb3b915197a7d7b05",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-iwatodaidorm-roof-planters.webp",
+   "placement": "Equinox art 40, Equinox's own iwatodaidorm-roof-planters (config.js bgs) (manifest batch 202, Nov 28 2026)"
+  },
+  {
+   "batch": 202,
+   "source": "Equinox/eqx-naganaki-amulet-stall.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "30aa133cc6b265dad91b2f54cb4f03d32db85f8bec07822978e39f27e49aced0",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-naganaki-amulet-stall.webp",
+   "placement": "Equinox art 40, Equinox's own naganaki-amulet-stall (config.js bgs) (manifest batch 202, Nov 28 2026)"
+  },
+  {
+   "batch": 202,
+   "source": "Equinox/eqx-naganaki-shrine-autumn.png",
+   "size": [
+    1679,
+    937
+   ],
+   "sha256": "25554213d1dc38a3fd1755322e745f2eed4c27a22f6c049e786cafa9c3165ee1",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-naganaki-shrine-autumn.webp",
+   "placement": "Equinox art 40, Equinox's own naganaki-shrine-autumn (config.js bgs) (manifest batch 202, Nov 28 2026)"
+  },
+  {
+   "batch": 202,
+   "source": "Equinox/eqx-outside-daytime-neighborhood.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "162c2029dc42cae0e49beb5ff7bc6d4d1ade3778c16548197a7abf1a7d5a4032",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-outside-daytime-neighborhood.webp",
+   "placement": "Equinox art 40, Equinox's own outside-daytime-neighborhood (config.js bgs) (manifest batch 202, Nov 28 2026)"
+  },
+  {
+   "batch": 202,
+   "source": "Equinox/eqx-paulownia-atrium-christmas.png",
+   "size": [
+    1679,
+    937
+   ],
+   "sha256": "c3426d7deb461a0e48a78d004dfa6b010641d4c12b444420c30eafb3fadb656e",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-paulownia-atrium-christmas.webp",
+   "placement": "Equinox art 40, Equinox's own paulownia-atrium-christmas (config.js bgs) (manifest batch 202, Nov 28 2026)"
+  },
+  {
+   "batch": 202,
+   "source": "Equinox/eqx-paulownia-atrium-evening.png",
+   "size": [
+    1678,
+    937
+   ],
+   "sha256": "8de7d833413ae34fea4f73c567af8880b606d689dc399addca26159226308a15",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-paulownia-atrium-evening.webp",
+   "placement": "Equinox art 40, Equinox's own paulownia-atrium-evening (config.js bgs) (manifest batch 202, Nov 28 2026)"
+  },
+  {
+   "batch": 202,
+   "source": "Equinox/eqx-paulownia-canal.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "2a23364942e565673f39fe2d39d229f8e216e48010c1285592bd7cf74f2a183a",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-paulownia-canal.webp",
+   "placement": "Equinox art 40, Equinox's own paulownia-canal (config.js bgs) (manifest batch 202, Nov 28 2026)"
+  },
+  {
+   "batch": 202,
+   "source": "Equinox/eqx-port-island-pier-night.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "4eb63b0143c138f88095f1ec136f4808cb66201556396cb15d0e4836a28bb88b",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-port-island-pier-night.webp",
+   "placement": "Equinox art 40, Equinox's own port-island-pier-night (config.js bgs) (manifest batch 202, Nov 28 2026)"
+  },
+  {
+   "batch": 202,
+   "source": "Equinox/eqx-school-library.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "4a033d03a7cfddd7957dfd7fcd61d80277eb5a1e4977e084b78d2d0679d49dfa",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-school-library.webp",
+   "placement": "Equinox art 40, Equinox's own school-library (config.js bgs) (manifest batch 202, Nov 28 2026)"
+  },
+  {
+   "batch": 202,
+   "source": "Equinox/eqx-dorm-livingroom-birthday.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "c6b4b6913917fde354611c21ec2dfaf17ede074dffc59a086cde4afc1273e409",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-dorm-livingroom-birthday.webp",
+   "placement": "Equinox art 42A, Solar's birthday lounge (birthday.js bg, was stand-in iwatodaidorm-livingroom-birthday) (manifest batch 202, Nov 28 2026)"
+  },
+  {
+   "batch": 202,
+   "source": "Equinox/eqx-dorm-back-step-rain.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "79b9414dd0defb6b2c7c445dd944c499be72b2b7ad6b9e06c9657012359713e5",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-dorm-back-step-rain.webp",
+   "placement": "Equinox art 42B, the dorm's back step in the rain (birthday.js bg, was stand-in iwatodaidorm-front-night) (manifest batch 202, Nov 28 2026)"
   }
  ],
  "batch1Validation": {

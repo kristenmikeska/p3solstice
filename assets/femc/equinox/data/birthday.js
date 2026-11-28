@@ -52,8 +52,8 @@
    Jihoon's photo strip, Cherry's eyeliner, Akihiko's red hand wraps, Shinjiro's small square cake in person, Haechan's
    handwritten receipt for two birthdays); the late scenes' places (Haechan's room / the laundry room; Jungwon kept at the dorm
    for the hour; Akihiko and Minji on the roof; Jihoon on the back step; Shinjiro in the kitchen).
-   Art: stand-ins only. Wanted (comments at the lines): // BG: eqx-dorm-livingroom-birthday (stand-in iwatodaidorm-livingroom-
-   birthday), // BG: eqx-dorm-back-step-rain (stand-in iwatodaidorm-front-night); // CG: eqx-bday-surprise, eqx-bday-oka-box,
+   Art: the two backgrounds are in (art batch 202, Nov 28: eqx-dorm-livingroom-birthday, eqx-dorm-back-step-rain; were stand-ins
+   iwatodaidorm-livingroom-birthday / iwatodaidorm-front-night); still wanted (comments at the lines): // CG: eqx-bday-surprise, eqx-bday-oka-box,
    eqx-bday-haechan, eqx-bday-haechan-friend, eqx-bday-jungwon, eqx-bday-akihiko, eqx-bday-jihoon, eqx-bday-minji, eqx-bday-shinjiro. */
 {
   // Who she's closest to in romance terms (story-act3.js's lists and helper): the romance route, or a kiss flag this year.
@@ -258,7 +258,7 @@
   ];
 
   const LATE_JIHOON = [
-    { place: 'Iwatodai Dorm · Back Step', time: 'Late Night', bg: 'iwatodaidorm-front-night', music: 'night', soft: true },
+    { place: 'Iwatodai Dorm · Back Step', time: 'Late Night', bg: 'eqx-dorm-back-step-rain', music: 'night', soft: true },
     // BG: eqx-dorm-back-step-rain — the back door of an old dormitory at night in the rain, a narrow concrete step under a small tin overhang, a bike rack, a wet wall with a single bare bulb over the door.
     { n: "Her phone went at eleven thirty-eight, twelve minutes after the guesthouse lot had gone off down the hill in a clump of umbrellas with Jihoon at the back of it, doing an impression of Mitsuru's speech that Mitsuru had pretended not to hear." },
     { phone: [{ from: 'jihoon', t: 'back door' }, { from: 'jihoon', t: 'not the front. the front has a dog with opinions' }, { from: 'jihoon', t: "i've got cake. i stole it. it's evidence" }], contact: 'jihoon' },
@@ -503,8 +503,8 @@
     { n: "She remembered last year so clearly it was like standing in two rooms. A cake that leaned. *...It's my birthday?* The lounge going quiet. The only other line on the form." },
     { n: "This year she knew. This year she had nineteen of them, three times over, and she stood in the dark with her hand by the switch and gave them one more second of not knowing she knew, because they'd worked so hard on it, and because it was the last second of anything that would be this simple all year, and she could feel that too, somewhere under her ribs, the way you feel weather coming." },
     { n: "Then somebody hissed *NOW*, and somebody else said *I KNOW*, in a voice that turned out to be Mitsuru's, and the lights came on." },
-    { bg: 'iwatodaidorm-livingroom-birthday', music: 'joy' },
-    // BG: eqx-dorm-livingroom-birthday — the Iwatodai Dorm lounge decorated for a birthday at night in the rain: paper streamers, a hand-painted banner, balloons in four colors, a long table of food, far too many people's shoes by the door, a dog in a party hat. (Stand-in: Solstice's iwatodaidorm-livingroom-birthday.)
+    { bg: 'eqx-dorm-livingroom-birthday', music: 'joy' },
+    // BG: eqx-dorm-livingroom-birthday — the Iwatodai Dorm lounge decorated for a birthday at night in the rain: paper streamers, a hand-painted banner, balloons in four colors, a long table of food, far too many people's shoes by the door, a dog in a party hat. (In: art batch 202.)
     // CG: eqx-bday-surprise — a crowded dorm lounge the instant the lights come on, a girl in a wet school uniform in the doorway, twenty people shouting at once, streamers in the air, one party popper going off early onto a girl in pink, a silver-haired young man holding out a cake with nineteen lit candles, a white dog in a paw-print party hat.
     { s: 'junpei', f: 'happy', t: "HAPPY BIRTHDAY!" },
     { n: "All of them. Everyone. Junpei with a party popper he'd set off half a second early, so that the streamers landed on Yukari, again, in exactly the same place, and Yukari standing there with pink paper in her hair saying *every year, every single year* in a voice that was trying very hard to be furious and failing. Hanni on the arm of the sofa with a clipboard, actually conducting. Hyein next to her clapping over her head. Minji on the stairs with the silver camera up and the little red light on, shooting all of it through the banister." },
@@ -551,7 +551,7 @@
     { n: "Nineteen threads of smoke went up off the cake into the warm room. And then, all together, as if a draught had caught them, they leaned. All nineteen, the same way, across the lounge, past the sofa, low over the heads of the people on the floor, toward the hall and the front door, where Koromaru had stopped wagging." },
     { n: "Every window was shut. Hanni had checked them at six fifty-five. She'd checked them again at six fifty-eight. Solar watched Hanni see the smoke, and watched her eyes go to the windows, one, two, three, and come back, and watched her decide, with her whole face, not to say anything, because it was a birthday." },
     { n: "Shinjiro, in the kitchen doorway, had seen it too. He didn't say anything either. He went and stood in the hall for a minute with his back to the room, between the smoke and the door, until it thinned and went, and then came back and took the cake off Akihiko and cut it, left-handed, into twenty pieces exactly the same size." },
-    { place: 'Iwatodai Dorm · Lounge', time: 'Evening', bg: 'iwatodaidorm-livingroom-birthday', soft: true },
+    { place: 'Iwatodai Dorm · Lounge', time: 'Evening', bg: 'eqx-dorm-livingroom-birthday', soft: true },
     { n: "The cake was very good. It was better than very good, and Fuuka watched everyone eat it with her hands clasped under her chin like a woman watching a rocket launch, and Shinjiro ate none of it and pretended not to watch either." },
     { n: "Rio and Saori came for an hour, wet from the walk, with a book wrapped in newspaper and a tin of the good biscuits from the tennis club, and Saori sat on the stairs next to Minji and was filmed eating a biscuit and didn't seem to mind. Somebody put music on. Somebody else turned it up. Haechan turned it back down to exactly where he'd had it, without looking up from what he was doing, which was arguing with Jihoon about whether a party horn counted as an instrument." },
     { n: "It was Ken who asked. He'd been sitting cross-legged on the floor by the coffee table with his plate on his knee, looking round at all of them, the lounge too full to see the carpet, and he said it the way he said things, straight, as if it were a question for a teacher." },
@@ -616,7 +616,7 @@
       ] }
     ] },
     { n: "It passed. Things passed, at parties; that was what parties were for. Haechan turned the music up a notch, exactly one, and Hanni clapped her hands and said *PRESENTS, everybody, in rota order, I have a rota*, and the lounge filled back up with noise like a glass filling, and the door shut on the rain, and Koromaru lay down across it." },
-    { place: 'Iwatodai Dorm · Lounge', time: 'Evening', bg: 'iwatodaidorm-livingroom-birthday', soft: true },
+    { place: 'Iwatodai Dorm · Lounge', time: 'Evening', bg: 'eqx-dorm-livingroom-birthday', soft: true },
     { n: "Hanni's rota collapsed in about four minutes. After that it was just the lounge, and Solar going round it the way you go round a room where every person in it is someone, with her plate in her hand and her face doing whatever it liked." },
     { mingle: { pick: 5, min: 3 }, choose: [
 
