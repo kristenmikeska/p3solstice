@@ -1,0 +1,114 @@
+/* Persona 3: Equinox · the flip phone's Photos, Voicemail and Calls, the Dark Hour screen and the 0:00 call (Nov 28 2026;
+   equinox/phone.js documents the behaviour). Equinox page only, loaded after equinox/game.css. Blood red, oxblood, near-black,
+   bone; no gold. Motion only outside html.eqx-still; no flicker under html.eqx-calm. */
+
+/* ── The second row of the tab strip: Photos · Voicemail · Calls ── */
+.g-phone-ov .g-ph-tabs.eqx-tabs { grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: 4px; }
+.g-phone-ov .g-ph-tabs.eqx-tabs > [data-tab] { grid-column: span 3; }
+.g-phone-ov .g-ph-tabs.eqx-tabs > .eqx-tab { grid-column: span 4; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding-top: 5px; padding-bottom: 5px; border-style: dashed; font-size: 11px; }
+.g-phone-ov .g-ph-tabs .eqx-tab svg { flex: none; width: 13px; height: 13px; }
+.g-phone-ov .g-ph-tabs .eqx-tab span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.g-phone-ov .g-ph-tabs .eqx-tab.on { border-style: solid; }
+.g-phone-ov .g-ph-tabs .eqx-tab em { position: absolute; top: -6px; right: -3px; min-width: 15px; height: 15px; padding: 0 4px; border-radius: 8px;
+  background: #d7102c; color: #fff; font: 800 9.5px/15px -apple-system, sans-serif; font-style: normal; }
+
+/* While an app is up, the engine's own tab content (and its bar, compose and reply rows) wait underneath. */
+.g-phone-ov.eqx-app-on .g-ph-body > :not(.g-ph-tabs):not(.eqx-pa),
+.g-phone-ov.eqx-app-on .g-ph-bar, .g-phone-ov.eqx-app-on .g-ph-compose, .g-phone-ov.eqx-app-on .g-ph-reply { display: none !important; }
+.eqx-pa { display: flex; flex-direction: column; gap: 8px; }
+.eqx-pa-empty { text-align: center; padding: 18px 8px; }
+.eqx-pa-clock { margin: 0; text-align: center; color: #d7102c; font: italic 900 30px/1 var(--cond, "Arial Narrow", sans-serif); letter-spacing: .04em; }
+
+/* Photos */
+.eqx-pa-month h3 { display: flex; align-items: baseline; gap: 8px; margin: 6px 2px 6px; padding-bottom: 4px; border-bottom: 2px solid #0a0304; color: #0a0304;
+  font: italic 900 15px/1.1 var(--cond, sans-serif); letter-spacing: .04em; text-transform: uppercase; }
+.eqx-pa-month h3 small { color: #d7102c; font: 700 11.5px/1 -apple-system, sans-serif; letter-spacing: 0; }
+.eqx-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.eqx-th { position: relative; aspect-ratio: 1; overflow: hidden; padding: 0; border: 1.5px solid #0a0304; border-radius: 3px; background: #1a0507; }
+.eqx-th img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: sepia(.35) hue-rotate(-28deg) saturate(1.25); }
+.eqx-th img.who { position: absolute; right: 3px; bottom: 3px; width: 34%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: 50% 8%;
+  border: 1.5px solid #f6efe9; background: #3a0710; }
+.eqx-th span { position: absolute; left: 4px; bottom: 3px; color: #f6efe9; font: italic 900 11px/1 var(--cond, sans-serif); text-shadow: 0 0 3px #000, 0 0 2px #000; }
+.eqx-th:is(:hover, :focus-visible) { outline: 2px solid #d7102c; outline-offset: 1px; }
+.eqx-photo { margin: 4px 0 0; }
+.eqx-ph-frame { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border: 6px solid #f6efe9; border-bottom-width: 26px; background: #0a0304;
+  box-shadow: 0 0 0 1.5px #0a0304, 0 8px 16px rgba(10, 3, 4, .35); transform: rotate(-1.2deg); }
+.eqx-ph-frame img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: sepia(.3) hue-rotate(-28deg) saturate(1.2) brightness(.95); }
+.eqx-ph-faces { position: absolute; left: 0; right: 0; bottom: 0; height: 78%; display: flex; justify-content: center; align-items: flex-end; }
+.eqx-ph-faces img { height: 100%; width: auto; max-width: 60%; object-fit: contain; object-position: 50% 100%; margin: 0 -7%; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .4)); }
+.eqx-ph-faces.n3 img, .eqx-ph-faces.n4 img { height: 82%; margin: 0 -10%; }
+.eqx-ph-frame figcaption { position: absolute; left: -6px; right: -6px; bottom: -26px; height: 26px; padding: 0 8px; color: #0a0304;
+  font: italic 800 12px/26px var(--cond, sans-serif); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.eqx-pa-meta { margin: 4px 2px; color: #0a0304; font-size: 13px; text-align: center; }
+.eqx-pa-meta small { color: #755d5f; }
+/* In the Dark Hour: black, and the date gone (ART: a Dark Hour variant, when one exists, shows as drawn). Filters inside
+   .eqx-ph-dh are written for the inverted screen (see below): invert + hue-rotate first undoes the screen's own. */
+.g-phone-ov.eqx-ph-dh .eqx-th.dh img.bg:not(.dhart), .g-phone-ov.eqx-ph-dh .eqx-photo.dh img.bg:not(.dhart) { filter: grayscale(1) brightness(.06) invert(1) hue-rotate(180deg); }
+
+/* Voicemail */
+.eqx-vm-row em.eqx-star { background: none; color: #d7102c; font-size: 15px; padding: 0 4px; }
+.eqx-vm-row.ghost b { letter-spacing: .3em; color: #d7102c; }
+.eqx-vm-row.ghost i, .eqx-call-row.ghost i { background: #0a0304; color: #d7102c; }
+.eqx-vm header { display: flex; align-items: center; gap: 10px; }
+.eqx-vm-av { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 50%; overflow: hidden; background: #d7102c; color: #fff;
+  font: italic 900 22px/1 var(--cond, sans-serif); font-style: normal; }
+.eqx-vm-av img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; transform: scale(1.6); transform-origin: 50% 12%; background: #3a0710; }
+.eqx-vm header b { display: block; font-size: 16px; }
+.eqx-vm header small { color: #755d5f; font-size: 12px; }
+.eqx-wave { display: flex; align-items: center; gap: 2px; height: 40px; margin: 12px 0 6px; }
+.eqx-wave i { flex: 1; border-radius: 1px; background: #e3cfd1; }
+.eqx-wave i.on { background: #d7102c; }
+.eqx-vm-tx { min-height: 5.5em; margin: 6px 0; padding: 10px 12px; border-left: 4px solid #d7102c; background: #f7f2f2; color: #0a0304;
+  font: italic 500 14px/1.5 -apple-system, "Helvetica Neue", sans-serif; cursor: default; }
+.eqx-vm.ghost .eqx-vm-tx { background: #0a0304; color: #ff5a5f; border-color: #8f0b1f; }
+.eqx-vm.ghost header b { letter-spacing: .3em; color: #d7102c; }
+.eqx-vm.ghost .eqx-vm-av { background: #0a0304; color: #d7102c; }
+.eqx-cur { display: inline-block; width: .5em; height: 1em; margin-left: 1px; background: currentColor; vertical-align: -.12em; animation: eqx-blink .8s steps(1) infinite; }
+@keyframes eqx-blink { 50% { opacity: 0; } }
+.eqx-keep.on { background: #0a0304; color: #fff; }
+.eqx-vm-note { margin: 4px 2px; color: #755d5f; font-size: 12px; text-align: center; }
+
+/* Calls */
+.eqx-call-row { cursor: default; }
+.eqx-call-row em.eqx-call-when { background: none; color: #755d5f; padding: 0; font-weight: 600; white-space: nowrap; }
+.eqx-call-row.missed b { color: #d7102c; }
+.eqx-call-row.ghost b { letter-spacing: .08em; }
+
+/* ── The Dark Hour: the whole screen goes red. The light phone is inverted (white → near-black, the ink → bone) and a red
+   multiply over it turns the bone red; pictures are inverted back so faces stay faces, only stained. ── */
+.g-phone-ov.eqx-ph-dh .g-phone { filter: invert(1) hue-rotate(180deg); }
+.g-phone-ov.eqx-ph-dh .g-phone img { filter: invert(1) hue-rotate(180deg); }
+.eqx-ph-red { position: absolute; inset: 0; z-index: 4; pointer-events: none; border-radius: inherit; background: #ff3343; mix-blend-mode: multiply; }
+.eqx-ph-red::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .22) 0 1px, transparent 1px 3px); }
+html:not(.eqx-still):not(.eqx-calm) .eqx-ph-red::after { animation: eqx-ph-dhflick 3.2s steps(1) infinite; }
+@keyframes eqx-ph-dhflick { 0%, 90%, 95% { opacity: 1; } 92% { opacity: .2; } }
+.g-phone-ov.eqx-ph-dh .eqx-pa-clock { color: #f6efe9; }
+
+/* ── The 0:00 call (its own overlay with the flip phone behind it: .g-phone-ov in equinox/game.css) ── */
+.eqx-ring-ov .g-panel { display: grid; place-items: center; padding: 14px; overflow: hidden; background: #160203; color: #f6efe9;
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .55), inset 0 0 60px rgba(143, 11, 31, .5); }
+.eqx-ring-ov .g-panel::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(215, 16, 44, .08) 0 1px, transparent 1px 3px); }
+html:not(.eqx-still):not(.eqx-calm) .eqx-ring-ov .g-panel::after { animation: eqx-ph-dhflick 2.3s steps(1) infinite; }
+.eqx-call { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; text-align: center; }
+.eqx-call-top { margin: 0; color: #ff5a5f; font: 700 12px/1 -apple-system, sans-serif; letter-spacing: .22em; text-transform: uppercase; }
+.eqx-call-av { position: relative; display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; overflow: hidden; border: 3px solid #d7102c; background: #0a0304; }
+.eqx-call-av i { color: #8f0b1f; font: italic 900 46px/1 var(--cond, sans-serif); font-style: normal; }
+.eqx-call-av::after { content: ''; position: absolute; inset: 0; background: var(--eq-grain, none); opacity: .55; mix-blend-mode: screen; }
+html:not(.eqx-still) .eqx-ring-ov.ringing .eqx-call-av { animation: eqx-pulse 1.2s ease-in-out infinite; }
+@keyframes eqx-pulse { 50% { box-shadow: 0 0 0 10px rgba(215, 16, 44, 0); border-color: #ff5a5f; } 0%, 100% { box-shadow: 0 0 0 0 rgba(215, 16, 44, .45); } }
+.eqx-call-who { font: italic 900 28px/1 var(--cond, sans-serif); letter-spacing: .3em; color: #d7102c; }
+.eqx-call-sub { color: #9a7f7c; font: 600 12px/1 -apple-system, sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+.eqx-call-tr { margin: 4px 0 0; padding: 10px 12px; border-left: 4px solid #8f0b1f; background: rgba(10, 3, 4, .9); color: #ff5a5f; text-align: left;
+  font: italic 500 14px/1.5 -apple-system, "Helvetica Neue", sans-serif; }
+.eqx-call-btns { display: flex; gap: 10px; margin-top: 8px; }
+.eqx-call-btns[hidden] { display: none; }
+.eqx-call-btns button { padding: 10px 16px; border: 0; border-radius: 3px; background: #8f0b1f; color: #f6efe9; font: italic 900 14px/1 var(--cond, sans-serif); letter-spacing: .1em; text-transform: uppercase; }
+.eqx-call-btns button.eqx-ans { background: #f6efe9; color: #0a0304; }
+.eqx-call-btns button:focus-visible { outline: 2px solid #ff5a5f; outline-offset: 2px; }
+html:not(.eqx-still) .eqx-ring-ov.buzz .g-panel, html:not(.eqx-still) .eqx-ring-ov.buzz::before { animation: eqx-buzz .12s linear infinite; }
+@keyframes eqx-buzz { 25% { transform: translateX(2px) rotate(.3deg); } 75% { transform: translateX(-2px) rotate(-.3deg); } }
+
+/* The HUD's Phone button: a red dot for a voicemail not heard yet */
+.g-hud .g-menu [data-ui="phone"] .eqx-vm-dot { display: inline-block; width: 7px; height: 7px; margin-left: 5px; border-radius: 50%; background: #d7102c;
+  box-shadow: 0 0 0 1.5px #f6efe9; vertical-align: 2px; }
