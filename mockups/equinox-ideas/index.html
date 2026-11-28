@@ -66,6 +66,23 @@
 .t13 .p.a { left: 30%; } .t13 .p.b { left: 44%; height: 78px; border-color: var(--red2); } .t13 .p.c { left: 58%; height: 68px; border-color: var(--ash); }
 .more { max-width: 1240px; margin: 0 auto; padding: 0 16px 60px; color: var(--ash); font-size: 15px; }
 .more code { color: var(--bone); }
+/* Nov 27 2026 (night): cards 14-22 */
+.tn img.bg { width: 100%; height: 100%; object-fit: cover; }
+.t14 img.bg { filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(2.4) brightness(.45); }
+.t14 .face { position: absolute; z-index: 1; right: 12%; top: 22%; width: 92px; height: 92px; border-radius: 50%; border: 3px solid var(--red); background: url(../../assets/femc/portraits/haechan-equinox/neutral.webp) 50% 22% / 175% no-repeat var(--ink); }
+.t15 img.bg { filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(2.4) brightness(.4); }
+.t15 .faces { position: absolute; z-index: 1; left: 14px; right: 14px; bottom: 34px; display: flex; gap: 8px; justify-content: flex-end; }
+.t15 .faces i { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--red2); background: 50% 22% / 175% no-repeat var(--ink); }
+.t16 img.bg { object-position: 60% 30%; filter: brightness(.7); }
+.t17 { background: var(--ink) !important; } .t17 .sl { position: absolute; inset: -20% 30%; background: var(--blood); transform: rotate(20deg); }
+.t17 img.a { height: 78%; left: 8%; top: 10%; transform: rotate(-7deg); z-index: 1; } .t17 img.b { height: 100%; right: 4%; bottom: 0; z-index: 1; }
+.t18 { background: radial-gradient(ellipse at 50% 40%, var(--clot), var(--ink) 70%) !important; } .t18 img { height: 200%; top: -10%; left: 50%; transform: translateX(-50%) rotate(-3deg); }
+.t19 img.bg { filter: sepia(.6) hue-rotate(-35deg) saturate(1.8) brightness(.55); } .t19 .door { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 3px; background: var(--red); box-shadow: 0 0 20px var(--red); }
+.t20 { background: radial-gradient(ellipse at 50% 60%, var(--clot), var(--ink) 70%) !important; } .t20 img { height: 120%; left: 50%; top: -6%; transform: translateX(-50%); filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(4) brightness(.6) contrast(1.3); }
+.t20 .moon { position: absolute; z-index: 1; right: 18px; top: 16px; width: 34px; height: 34px; border-radius: 50%; background: var(--red); box-shadow: 0 0 18px var(--red); }
+.t21 img.bg { filter: brightness(.32); } .t21::before { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse at 50% 100%, rgba(215, 16, 44, .45), transparent 60%); }
+.t21 img.p { height: 92%; bottom: 0; z-index: 2; } .t21 img.p.a { left: 18%; } .t21 img.p.b { left: 50%; }
+.t22 .marks { position: absolute; z-index: 1; left: 14px; bottom: 34px; display: flex; gap: 4px; } .t22 .marks i { width: 7px; height: 18px; background: var(--red); transform: skewX(-18deg); }
 </style>
 </head>
 <body>
@@ -128,6 +145,43 @@
   <a class="card" href="walk-sizes.html">
     <div class="pic t13"><span class="no">13</span><img class="bg" src="../../assets/femc/bg/eq-well-2.webp" alt=""><i class="hl"></i><i class="gl"></i><span class="p a"></span><span class="p b"></span><span class="p c"></span></div>
     <div class="txt"><h2>Walk <span>sizes</span></h2><p>A tool for the Well's side-on walk art: everyone in a row on one ground line beside Solar, every sheet playable frame by frame, with size, height, mirror and speed to fix. Stand-in figures until the sheets are cut.</p><span class="q">Kat: when the walk sheets come · Copy for Claude</span></div>
+  </a>
+
+  <a class="card" href="life-3f.html">
+    <div class="pic tn t14"><span class="no">14</span><img class="bg" src="../../assets/femc/bg/gekkoukan-classroom-day.webp" alt=""><i class="face"></i></div>
+    <div class="txt"><h2>Class <span>3-F</span></h2><p>A Gekkoukan school day as a screen: 3-F's seating chart, what everyone's doing each period, notes passed desk to desk (a strict teacher can catch them), and lunch where the desks slide together and Solar picks who to sit with.</p><span class="q">Kat: every day or some · look A or B</span></div>
+  </a>
+  <a class="card" href="life-where.html">
+    <div class="pic tn t15"><span class="no">15</span><img class="bg" src="../../assets/femc/bg/kirijo-guesthouse-night.webp" alt=""><span class="faces"><i style="background-image:url(../../assets/femc/portraits/haechan-equinox/neutral.webp)"></i><i style="background-image:url(../../assets/femc/portraits/minji-equinox/neutral.webp)"></i><i style="background-image:url(../../assets/femc/portraits/jungwon-equinox/neutral.webp)"></i><i style="background-image:url(../../assets/femc/portraits/yunjin-equinox/neutral.webp)"></i></span></div>
+    <div class="txt"><h2>Where is <span>everyone</span></h2><p>A living town map at a given hour: every face sits where that person really is, doing their own thing, and walks when you move the clock. In the Dark Hour the map turns red and empties.</p><span class="q">Kat: from the phone, or instead of Go Out</span></div>
+  </a>
+  <a class="card" href="life-room.html">
+    <div class="pic tn t16"><span class="no">16</span><img class="bg" src="../../assets/femc/bg/eqx-solar-dormroom-night.webp" alt=""></div>
+    <div class="txt"><h2>Solar's <span>room</span></h2><p>Her room keeps the year: keepsakes from friends gather on a shelf, a photo goes on the wall after each big day out, the window shows the season. By March it looks lived in. Day, night and Dark Hour versions.</p><span class="q">Kat: shelf A or B · art to make</span></div>
+  </a>
+  <a class="card" href="bond-rankup.html">
+    <div class="pic tn t17"><span class="no">17</span><i class="sl"></i><img class="a" src="../../assets/femc/tarot/universe.webp" alt=""><img class="b" src="../../assets/femc/portraits/haechan-equinox/neutral.webp" alt=""></div>
+    <div class="txt"><h2>Rank <span>up</span></h2><p>Equinox's rank-up three ways: their card cracks a little more each rank, a red thread between them and Solar pulls tight and knots, or their face flickers between both lives. February's ranks get their own pips.</p><span class="q">Kat: A, B or C</span></div>
+  </a>
+  <a class="card" href="bond-phone.html">
+    <div class="pic tn t18"><span class="no">18</span><img src="../../assets/femc/equinox/art/phone-open.webp" alt=""></div>
+    <div class="txt"><h2>After <span>midnight</span></h2><p>The flip phone gets its own apps: Photos (the year by month), a Voicemail box of saved messages, Calls. In the Dark Hour the screen goes red, the clock reads —:—, and at 0:00 the phone rings.</p><span class="q">Kat: does the 0:00 call lead anywhere</span></div>
+  </a>
+  <a class="card" href="bond-latenight.html">
+    <div class="pic tn t19"><span class="no">19</span><img class="bg" src="../../assets/femc/bg/iwatodaidorm-laundryroom-night.webp" alt=""><i class="door"></i></div>
+    <div class="txt"><h2>One <span>a.m.</span></h2><p>Late night as a place: who's awake at 1 a.m., as a cut-away of every room or a hallway with light under the doors. Knock, find people in the laundry room, the kitchen or on the roof; 3:00 means bed.</p><span class="q">Kat: cut-away or hallway</span></div>
+  </a>
+  <a class="card" href="battle-fullmoon.html">
+    <div class="pic tn t20"><span class="no">20</span><img src="../../assets/femc/battle/art/shadows/hanged-man-shadow.webp" alt=""><i class="moon"></i></div>
+    <div class="txt"><h2>Full moon <span>cards</span></h2><p>Before each full-moon fight: the moon fills red, the navigator cuts in with one line, a painted splash of the boss rises and its name lands: slammed, bled in like ink, or gathered out of whispers.</p><span class="q">Kat: slam, bleed or whisper</span></div>
+  </a>
+  <a class="card" href="well-saferoom.html">
+    <div class="pic tn t21"><span class="no">21</span><img class="bg" src="../../assets/femc/bg/eq-well-2.webp" alt=""><img class="p a" src="../../assets/femc/portraits/solar-equinox/happy.webp" alt=""><img class="p b" src="../../assets/femc/portraits/haechan-equinox/smirk.webp" alt=""></div>
+    <div class="txt"><h2>The safe <span>room</span></h2><p>A quiet room in the Well where the party sits round the lantern; you choose who sits next to whom. Neighbours talk, and Solar's talks change with link rank. Each talk steadies the lantern.</p><span class="q">Kat: around the lantern, or backs to the wall</span></div>
+  </a>
+  <a class="card" href="well-town.html">
+    <div class="pic tn t22"><span class="no">22</span><img class="bg" src="../../assets/femc/bg/eqx-darkhour-gekkoukan-gate.webp" alt=""><span class="marks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+    <div class="txt"><h2>The frozen <span>town</span></h2><p>On the way to the Well, Solar walks the town while the Dark Hour holds it still: coffins, red light, puddles that don't dry. She can stop and look; every look spends one of the hour's twelve marks.</p><span class="q">Kat: still, or something moves</span></div>
   </a>
 </nav>
 <p class="more">More ideas, one or two lines each, are in <code>mockups/equinox-ideas/IDEAS.md</code>.</p>

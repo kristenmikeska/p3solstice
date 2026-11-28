@@ -1594,6 +1594,7 @@
       { s: 'haechan', f: 'neutral', t: "So I was sitting here thinking. The fourth bar. I've got it open in the machine upstairs. A rest, like you said. Or a hole, like it said. Depends who's looking at it." },
       { n: "He didn't ask her. She watched him not ask her. It went through his whole body, not asking: the jaw, the shoulders, the wrapped hands on his knees going very slightly tight and then, on purpose, loose." },
       { n: "She went upstairs and got the keyboard. The little one with the broken middle C that lived under his bed, and the laptop, and the microphone with the sock on it, and came back down and set them up on the cold dryer while he watched her with his face doing nothing, very loudly." },
+      // CG: eqx-hc-rows (44AR): the laundry room near two in the morning, Haechan sitting on the dryer with both hands wrapped in white gauze and headphones round his neck, the little keyboard and sock-headed mic set up beside him, Solar beside the dryer. (The other branch sets it up too, line ~1608: same picture.)
       { choose: [
         { t: "(Sing into the fourth bar. Whatever comes. Don't ask him what he wants.)", notes: 3, flag: 'eqx-hc-her-bar', then: [
           { n: "She pressed the key with her elbow because his hands couldn't, and the song came round in the headphones, the hum and the kick and the turn, and his voice under it, and at the fourth bar she sang." },
@@ -1694,6 +1695,7 @@
         { t: "(Take the other microphone. Pick the worst duet in the book.)", notes: 3, then: [
           { n: "She found the worst duet in the book. A nineties ballad from a drama nobody had watched, with a key change that went up like a staircase in a nightmare. He looked at the screen and then at her with real fear." },
           { n: "They sang it. All of it. He took the man's part and then, at the key change, without discussing it, the woman's, an octave up, cracking, and she took the man's an octave down, and by the last chorus they were both bent double on the purple bench and the scoring screen gave them a forty-one and a little animation of a crying fish." }
+          // CG: eqx-hc-karaoke (44AU): a tiny karaoke booth, Haechan and Solar bent double laughing on the bench with a microphone each, the screen's beach glowing behind them.
         ] },
         { t: "Sing one of yours. Just once. Just for me.", notes: 2, then: [
           { s: 'haechan', f: 'neutral', t: "...That's asking." },
@@ -1772,6 +1774,7 @@
       { choose: [
         { t: "(Put your palm flat against his.)", notes: 3, then: [
           { n: "She put her hand up against his. Palm to palm, flat, in the cold. His line against the middle of her hand, where she could feel it, a thread of raised skin no wider than a hair. They stood like that a long time. Neither of them closed their fingers. That was the point, she thought. That was the whole point." }
+          // CG: eqx-hc-palm (44AV): the dorm roof on a February night, Haechan and Solar standing at the parapet palm to palm, flat, his hood up, the stairwell door's lamp on them.
         ] },
         { t: "I'll know what it means.", notes: 3, then: [
           { s: 'haechan', f: 'neutral', t: "Yeah. I know you will. That's why I'm only telling you." }

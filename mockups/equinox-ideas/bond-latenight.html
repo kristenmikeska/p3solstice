@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One A.M.</title>
+<!-- DESIGN MOCKUP ONLY (Nov 27 2026). Card 19 (bonds): a "late night" hub. At 1 a.m. the dorm or the guesthouse is shown as a
+     cut-away (A) or as a hallway of doors with light under some of them (B): who's awake right now. Knock on a door, go down to
+     the laundry room or the kitchen, or up to the roof. Each visit costs half an hour; at 3:00 Solar has to sleep. Rain changes
+     who's up and locks the roof. Who lives in which room is a stand-in (housing isn't set yet); lines are mood samples, not story. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.frame { background: #050102; }
+.frame .out { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(2.4) brightness(.32); }
+.rain { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; background: repeating-linear-gradient(104deg, transparent 0 14px, rgba(246, 239, 233, .09) 14px 15px); background-size: 200% 200%; transition: opacity .4s; }
+.frame.wet .rain { opacity: 1; animation: rain .5s linear infinite; }
+@keyframes rain { to { background-position: -30px 120px; } }
+
+/* clock */
+.clk { position: absolute; z-index: 6; right: 3cqw; top: 3cqh; text-align: right; }
+.clk b { display: block; font: italic 900 9cqh/.9 var(--loud); letter-spacing: -.01em; text-shadow: .5cqh .5cqh 0 var(--crim); }
+.clk span { font: 600 1.7cqh/1 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--ash); }
+.clk .tired { display: flex; justify-content: flex-end; gap: .4cqw; margin-top: .8cqh; } .clk .tired i { width: 1.6cqw; height: 1cqh; background: var(--red); transform: skewX(-20deg); } .clk .tired i.off { background: var(--blood); }
+
+/* A: the cut-away */
+.cut { position: absolute; z-index: 3; left: 4cqw; top: 6cqh; bottom: 5cqh; width: 58cqw; display: grid; grid-template-rows: .6fr 1fr 1fr 1fr; gap: .8cqh; }
+.frame.vB .cut { display: none; }
+.cut::before { content: ""; position: absolute; left: -1cqw; right: -1cqw; top: 12%; bottom: -1cqh; border: .5cqh solid #1c0507; border-top-width: 1.2cqh; background: #0a0203; z-index: -1; }
+.roofrow { display: grid; grid-template-columns: 1fr; padding: 0 22%; }
+.floor { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8cqh; }
+.rm { position: relative; overflow: hidden; background: #0b0304; border: 1px solid #2a0509; text-align: left; transition: background .3s; }
+.rm .bgi { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .4s; filter: sepia(.6) hue-rotate(-35deg) saturate(1.8) brightness(.55); }
+.rm.lit .bgi { opacity: 1; }
+.rm.lit { box-shadow: inset 0 0 3cqh rgba(215, 16, 44, .45); border-color: var(--crim); }
+.rm .who { position: absolute; right: -4%; bottom: 0; height: 92%; opacity: 0; transition: opacity .4s; }
+.rm.lit .who { opacity: 1; }
+.rm .lab { position: absolute; left: 0; top: 0; padding: .5cqh .7cqw .4cqh; background: rgba(10, 3, 4, .85); font: italic 800 1.7cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; }
+.rm .zz { position: absolute; left: .7cqw; bottom: .6cqh; font: italic 700 1.6cqh/1 var(--loud); letter-spacing: .2em; color: var(--ash); }
+.rm.lit .zz { color: var(--red2); }
+.rm.me .lab { background: var(--red); color: var(--ink); }
+.rm.sel { outline: .4cqh solid var(--bone); outline-offset: -.4cqh; z-index: 2; }
+.rm.shut { opacity: .45; }
+.rm:hover .lab { background: var(--bone); color: var(--ink); }
+
+/* B: the hallway, one floor at a time */
+.hall { position: absolute; z-index: 3; left: 4cqw; top: 8cqh; bottom: 6cqh; width: 58cqw; display: none; flex-direction: column; }
+.frame.vB .hall { display: flex; }
+.hall .fl { font: italic 900 3cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--red2); }
+.hall .fl small { font: 600 1.6cqh/1 var(--body); letter-spacing: .2em; color: var(--ash); margin-left: 1cqw; }
+.corr { position: relative; flex: 1; margin-top: 2cqh; display: flex; align-items: flex-end; justify-content: space-around; padding: 0 2cqw 7cqh;
+  background: linear-gradient(#0d0304, #160406 70%, #2a0709 70.2%, #120304); border: 1px solid var(--blood); perspective: 600px; }
+.door { position: relative; width: 22%; height: 72%; background: linear-gradient(90deg, #1e0608, #2c090c 50%, #1a0507); border: .4cqh solid #3a0a0f; border-bottom: 0; }
+.door::before { content: ""; position: absolute; right: 12%; top: 52%; width: 1.2cqh; height: 1.2cqh; border-radius: 50%; background: var(--ash); }
+.door .plate { position: absolute; left: 50%; top: 14%; transform: translateX(-50%); padding: .5cqh .8cqw; background: var(--bone); color: var(--ink); font: italic 900 1.8cqh/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.door .gap { position: absolute; left: -.4cqh; right: -.4cqh; bottom: -1.4cqh; height: 1.4cqh; background: #000; }
+.door.lit .gap { background: linear-gradient(var(--red2), var(--red)); box-shadow: 0 1.2cqh 3cqh 1cqh rgba(215, 16, 44, .55); animation: under 4s ease-in-out infinite; }
+@keyframes under { 50% { opacity: .75; } 52% { opacity: .4; } 54% { opacity: .8; } }
+.door.sel { border-color: var(--bone); }
+.door.me .plate { background: var(--red); }
+.door.shut { opacity: .5; }
+.hall .nav { display: flex; gap: 1cqw; margin-top: 1.4cqh; } .hall .nav button { padding: .8cqh 1.2cqw; font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; border: 1px solid var(--clot); background: var(--deep); }
+
+/* the panel */
+.pan { position: absolute; z-index: 5; right: 3cqw; top: 20cqh; bottom: 5cqh; width: 31cqw; display: flex; flex-direction: column; background: rgba(10, 3, 4, .94); border-left: .6cqw solid var(--red); padding: 2.4cqh 1.8cqw; clip-path: polygon(0 0, 100% 2%, 100% 100%, 0 98%); }
+.pan .k { font: italic 800 1.9cqh/1 var(--loud); letter-spacing: .34em; text-transform: uppercase; color: var(--red2); }
+.pan h3 { margin: .6cqh 0 0; font: italic 900 5cqh/.95 var(--loud); text-transform: uppercase; }
+.pan .pic { position: relative; height: 26cqh; margin-top: 1.6cqh; overflow: hidden; background: #000; }
+.pan .pic img.b { width: 100%; height: 100%; object-fit: cover; filter: sepia(.6) hue-rotate(-35deg) saturate(1.6) brightness(.6); }
+.pan .pic img.f { position: absolute; right: 4%; bottom: 0; height: 100%; }
+.pan p { margin: 1.6cqh 0 0; font: italic 500 2.4cqh/1.42 var(--body); color: #eadcd6; }
+.pan p.say::before { content: attr(data-n) "  "; font: italic 900 2cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; color: var(--red2); }
+.pan .acts { margin-top: auto; display: flex; flex-wrap: wrap; gap: .8cqw; padding-top: 1.6cqh; }
+.pan .acts button { padding: 1cqh 1.4cqw .8cqh; font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; background: var(--crim); clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%); }
+.pan .acts button:hover, .pan .acts button:focus-visible { background: var(--red); color: var(--ink); }
+.pan .acts button.alt { background: #1e0d0a; }
+.toast { position: absolute; z-index: 8; left: 50%; top: 44%; transform: translate(-50%, -50%) rotate(-3deg); padding: 1.4cqh 2.4cqw; background: var(--bone); color: var(--ink); font: italic 900 3.4cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; opacity: 0; pointer-events: none; }
+.toast.on { animation: toast 1.4s var(--tick) both; }
+@keyframes toast { 15%, 75% { opacity: 1; transform: translate(-50%, -50%) rotate(-3deg) scale(1); } 0% { opacity: 0; transform: translate(-50%, -50%) scale(1.5); } 100% { opacity: 0; } }
+.lights { position: absolute; inset: 0; z-index: 9; display: none; place-items: center; text-align: center; background: rgba(5, 1, 2, .96); }
+.frame.out3 .lights { display: grid; }
+.lights b { display: block; font: italic 900 10cqh/1 var(--loud); color: var(--red); }
+.lights p { font: italic 500 2.6cqh/1.5 var(--body); color: var(--bone); margin: 1cqh 0 2cqh; }
+.lights button { padding: 1cqh 2cqw; background: var(--bone); color: var(--ink); font: italic 900 2.4cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; }
+
+@media (max-width: 720px) {
+  .cut, .hall { left: 3cqw; right: 3cqw; width: auto; top: 12cqh; bottom: 46cqh; }
+  .pan { left: 3cqw; right: 3cqw; width: auto; top: 56cqh; bottom: 2cqh; padding: 1.4cqh 3cqw; }
+  .pan h3 { font-size: 3cqh; } .pan .pic { display: none; } .pan p { font-size: 1.9cqh; } .pan .acts button { font-size: 1.7cqh; }
+  .clk b { font-size: 5.6cqh; } .clk { top: 1.5cqh; }
+  .rm .lab { font-size: 1.2cqh; } .rm .zz { font-size: 1.1cqh; } .door .plate { font-size: 1.2cqh; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="./">‹ All ideas</a>
+  <span class="kick">Equinox · idea 19 · bonds</span>
+  <h1>One <span>a.m.</span></h1>
+  <p>Late Night as a place, not a menu: who's awake right now, in the dorm or the guesthouse. Knock on a door, go down to the laundry room, up to the roof. Each visit costs half an hour; at 3:00 she has to sleep. Arrows move, Enter knocks, Esc steps back.</p>
+</header>
+<main class="wrap">
+  <div class="frame vA" id="F">
+    <img class="out" id="out" src="../../assets/femc/bg/iwatodaidorm-front-night.webp" alt="">
+    <i class="rain"></i>
+    <div class="cut" id="cut"></div>
+    <div class="hall" id="hall"></div>
+    <div class="clk"><b id="time">1:00</b><span id="where">Iwatodai Dorm</span><div class="tired" id="tired"></div></div>
+    <div class="pan" id="pan"></div>
+    <div class="toast" id="toast"></div>
+    <div class="lights"><div><b>3:00</b><p>Solar goes back to her room. Tomorrow she's tired:<br>one less thing she can do after school.</p><button type="button" id="again">Another night</button></div></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl">
+    <span class="lbl">View</span>
+    <button type="button" data-v="A" aria-pressed="true">A · Cut-away</button>
+    <button type="button" data-v="B" aria-pressed="false">B · Light under the door</button>
+  </div>
+  <div class="ctrl">
+    <span class="lbl">Where</span>
+    <button type="button" data-b="dorm" aria-pressed="true">The dorm</button>
+    <button type="button" data-b="guest" aria-pressed="false">The guesthouse</button>
+    <button type="button" id="wet" aria-pressed="false">Rain</button>
+    <button type="button" id="reroll">Another night</button>
+  </div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>Solstice's Late Night is a list of who's free. Here it's the building itself at 1 a.m.: lit rooms are people still up, dark ones are asleep. Solar walks it. Knock on a lit door and they let her in for a short moment (a line or two, a small bond bump); knock on a dark one and get a snore, or a knock back. Shared rooms (laundry, kitchen, lounge, the roof) have whoever wandered in.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>Cut-away:</strong> the whole building like a doll's house, every room at once. Quick to read.</li>
+      <li><b class="opt">B</b><strong>Light under the door:</strong> one hallway at a time, doors in a row, a red line of light under the ones awake. Slower and spookier, more Equinox.</li>
+    </ul>
+    <p>Each visit is half an hour (1:00 → 3:00, so three or four visits a night). Staying up past 2:00 costs tiredness the next day. Rain changes who's up and chains the roof door. "Another night" shows how it shuffles.</p>
+    <p class="art">Who lives in which room is a stand-in (Equinox's housing isn't set yet). Lines are mood samples written for this page, not story.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> 2 to try it (most rooms are backgrounds already in the game), 4 to finish:</p>
+    <ul>
+      <li><b class="opt">1</b>The dorm cut-away: Iwatodai Dorm sliced open at night, three floors and the roof, empty rooms, blood-red light (rooms get filled in by code).</li>
+      <li><b class="opt">2</b>The guesthouse cut-away, the same way.</li>
+      <li><b class="opt">3</b>A night hallway with closed doors (side-on, empty, a strip of light under one door), for view B.</li>
+      <li><b class="opt">4</b>Guesthouse laundry and kitchen at night (the dorm's exist).</li>
+    </ul>
+    <p><strong>Code:</strong> medium. A new Late Night screen in Equinox's files reading who's free in the late slot (the data exists), a small scene per visit, the half-hour clock and next-day tiredness.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>
+      1. A (cut-away) or B (the hallway)?<br>
+      2. Should romances ever let Solar stay the night from here (cut away before anything), or keep visits short?<br>
+      3. Tiredness after 2:00: a real cost, or just flavour?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var P = '../../assets/femc/', F = document.getElementById('F'), RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var face = function (id, e) { return P + 'portraits/' + id + '-equinox/' + (e || 'happy') + '.webp'; };
+  // who: id, n name, up chance (dry, wet), line when awake, after (sit with them)
+  var PEOPLE = {
+    yukari: { n: 'Yukari', up: [.6, .5], say: 'Face mask. Don’t laugh. Okay, laugh, then get in here.', sit: 'You end up doing her nails while she talks about nothing at all.' },
+    fuuka: { n: 'Fuuka', up: [.5, .7], say: 'I can’t sleep either. Want to listen to the static with me? That sounded weirder than I meant.', sit: 'The radio hisses between stations. Neither of you turns it off.' },
+    junpei: { n: 'Junpei', up: [.8, .8], say: 'Dude. Shh. Level forty. Grab the other controller.', sit: 'You lose four times. He’s so happy about it.' },
+    shinjiro: { n: 'Shinjiro', up: [.4, .6], say: '…Hungry? Sit. Don’t touch anything.', sit: 'Something simmers. He doesn’t say much. He doesn’t have to.' },
+    aigis: { n: 'Aigis', up: [1, 1], say: 'I do not sleep. I keep watch. You may keep watch with me.', sit: 'She reports the number of passing cars. It is oddly soothing.' },
+    haechan: { n: 'Haechan', up: [.7, .8], say: 'Took you long enough. Door’s open. It was always open.', sit: 'He plays you half a song he hasn’t finished. You make him play it again.' },
+    jungwon: { n: 'Jungwon', up: [.6, .6], say: 'I’m studying. You can be quiet here. Or not. I don’t mind.', sit: 'He hands you a highlighter like it’s a serious job. It is now.' },
+    jihoon: { n: 'Jihoon', up: [.5, .3], say: 'Knock louder next time. I like the drama.', sit: 'He tells you three rumours about the guesthouse. At least one is true.' },
+    minji: { n: 'Minji', up: [.5, .6], say: 'Are you sneaking? Come in, close it, close it!', sit: 'You share one blanket and a bag of chips and she falls asleep mid-sentence.' },
+    hanni: { n: 'Hanni', up: [.7, .5], say: 'Shh, Hyein’s asleep. Kidding. She’s on the phone. Come in.', sit: 'A video call with three people you don’t know. You’re all friends by the end.' },
+    hyein: { n: 'Hyein', up: [.6, .7], say: 'Oh good, a witness. Tell me this outfit works.', sit: 'Seven outfits later, the first one wins.' }
+  };
+  var B = {
+    dorm: { n: 'Iwatodai Dorm', out: 'iwatodaidorm-front-night', room: 'eqx-solar-dormroom-night',
+      roof: { n: 'Roof', bg: 'iwatodaidorm-roof-night', wetbg: 'iwatodaidorm-roof-night-snow' },
+      floors: [['me', 'yukari', 'fuuka'], ['junpei', 'shinjiro', 'aigis'],
+        [{ n: 'Lounge', bg: 'iwatodaidorm-livingroom-night' }, { n: 'Kitchen', bg: 'iwatodaidorm-kitchen-night' }, { n: 'Laundry', bg: 'iwatodaidorm-laundryroom-night' }]] },
+    guest: { n: 'Kirijo Guesthouse', out: 'kirijo-guesthouse-night', room: 'eqx-guesthouse-room-night',
+      roof: { n: 'Roof', bg: 'kirijo-guesthouse-roof-night', wetbg: 'kirijo-guesthouse-roof-night' },
+      floors: [['haechan', 'jungwon', 'jihoon'], ['minji', 'hanni', 'hyein'],
+        [{ n: 'Common room', bg: 'eqx-guesthouse-room-winter' }, { n: 'Kitchen', bg: 'iwatodaidorm-kitchen-night', todo: true }, { n: 'Laundry', bg: 'eqx-laundry-booth' }]] }
+  };
+  var SHARED = {
+    Lounge: 'The TV is on with the sound off. Someone left half a cup of tea.', Kitchen: 'The fridge hums. A note on it says DON’T in three handwritings.',
+    Laundry: 'A dryer is still turning. Someone’s hoodie is in it, warm.', 'Common room': 'The heater ticks. A board game is set up mid-turn, abandoned.',
+    Roof: 'The city’s quiet. The wind smells like the sea.'
+  };
+  var b = 'dorm', wet = false, seed = 3, mins = 0, tired = 0, sel = [1, 0], flr = 1, visited = {};
+  function rnd(s) { var x = Math.sin(s * 9301 + seed * 49297) * 233280; return x - Math.floor(x); }
+  function awake(id, i) { return id !== 'me' && rnd(i + id.length * 7) < PEOPLE[id].up[wet ? 1 : 0]; }
+  function cells() { // rows top to bottom: roof, floor 3, 2, 1
+    var bd = B[b], rows = [[{ k: 'roof', shared: bd.roof }]], up = [], byId = {};
+    bd.floors.forEach(function (row, fi) { rows.push(row.map(function (c, ci) { var k = fi * 3 + ci;
+      if (typeof c !== 'string') return { k: 's' + k, shared: c };
+      var cell = { k: c, person: c, lit: c === 'me' ? true : awake(c, k) }; if (cell.lit && c !== 'me') { up.push(c); byId[c] = cell; } return cell; })); });
+    // shared rooms (and the roof unless it rains) take someone who's awake out of their room; each person in one place only
+    var shared = [rows[0][0]].concat(rows[3]);
+    shared.forEach(function (s, i) { if (s.k === 'roof' && wet) return; if (!up.length || rnd(i * 3 + 1) > .5) return;
+      var j = Math.floor(rnd(i * 13 + 5) * up.length), who = up.splice(j, 1)[0]; s.vis = who; byId[who].out = s.shared.n; });
+    return rows;
+  }
+  function cellAt(r, c) { var rows = cells(); r = Math.max(0, Math.min(rows.length - 1, r)); return rows[r][Math.min(c, rows[r].length - 1)]; }
+  function clock() { var h = 1 + Math.floor(mins / 60), m = mins % 60; return h + ':' + (m ? '30' : '00'); }
+  function paint() {
+    var bd = B[b], rows = cells();
+    document.getElementById('out').src = P + 'bg/' + bd.out + '.webp';
+    document.getElementById('time').textContent = clock();
+    document.getElementById('where').textContent = bd.n + (wet ? ' · rain' : '');
+    var t = ''; for (var i = 0; i < 3; i++) t += '<i class="' + (i < tired ? '' : 'off') + '"></i>'; document.getElementById('tired').innerHTML = t;
+    // A
+    document.getElementById('cut').innerHTML = rows.map(function (row, ri) {
+      return '<div class="' + (ri ? 'floor' : 'roofrow') + '">' + row.map(function (c, ci) { return room(c, ri, ci); }).join('') + '</div>'; }).join('');
+    // B: one floor
+    var row = rows[flr], lbl = flr === 0 ? 'Roof stairs' : (4 - flr) + 'F';
+    document.getElementById('hall').innerHTML = '<div class="fl">' + lbl + '<small>' + bd.n + '</small></div><div class="corr">' + row.map(function (c, ci) {
+      var info = desc(c), lit = c.person ? c.lit : !!c.vis && !(c.k === 'roof' && wet);
+      return '<button type="button" class="door' + (lit ? ' lit' : '') + (c.k === 'me' ? ' me' : '') + (sel[0] === flr && sel[1] === ci ? ' sel' : '') + (c.k === 'roof' && wet ? ' shut' : '') + '" data-r="' + flr + '" data-c="' + ci + '"><span class="plate">' + info.n + '</span><i class="gap"></i></button>'; }).join('') +
+      '</div><div class="nav"><button type="button" id="upF">▲ Upstairs</button><button type="button" id="dnF">▼ Downstairs</button></div>';
+    document.getElementById('upF').onclick = function () { if (flr > 0) { flr--; sel = [flr, 0]; paint(); } };
+    document.getElementById('dnF').onclick = function () { if (flr < 3) { flr++; sel = [flr, 0]; paint(); } };
+    panel();
+  }
+  function desc(c) { if (c.person) return { n: c.k === 'me' ? 'Solar' : PEOPLE[c.person].n }; return { n: c.shared.n }; }
+  function room(c, ri, ci) {
+    var bd = B[b], isSel = sel[0] === ri && sel[1] === ci, lit, img = '', who = '', zz = '';
+    if (c.person) {
+      lit = c.lit; img = P + 'bg/' + bd.room + '.webp';
+      if (c.out) zz = 'lamp on · out';
+      else if (c.k !== 'me') { who = '<img class="who" src="' + face(c.person, 'neutral') + '" alt="">'; zz = lit ? 'up' : 'z z z'; } else zz = 'you';
+    } else {
+      var shut = c.k === 'roof' && wet; lit = !shut; img = P + 'bg/' + (shut ? c.shared.wetbg : c.shared.bg) + '.webp';
+      if (c.vis && !shut) who = '<img class="who" src="' + face(c.vis, 'neutral') + '" alt="">';
+      zz = shut ? 'locked' : c.vis ? PEOPLE[c.vis].n + ' is here' : 'empty';
+    }
+    return '<button type="button" class="rm' + (lit ? ' lit' : '') + (c.k === 'me' ? ' me' : '') + (isSel ? ' sel' : '') + (c.k === 'roof' && wet ? ' shut' : '') + '" data-r="' + ri + '" data-c="' + ci + '"><img class="bgi" src="' + img + '" alt="">' + who +
+      '<span class="lab">' + desc(c).n + '</span><span class="zz">' + zz + '</span></button>';
+  }
+  function panel(note) {
+    var c = cellAt(sel[0], sel[1]), el = document.getElementById('pan'), bd = B[b], s;
+    if (c.k === 'me') {
+      s = '<span class="k">Your room</span><h3>Solar</h3><div class="pic"><img class="b" src="' + P + 'bg/' + bd.room + '.webp" alt=""><img class="f" src="' + P + 'portraits/solar-equinox/neutral.webp" alt=""></div><p>' + (note || 'Still awake. The building creaks. Somebody’s light is on down the hall.') + '</p><div class="acts"><button type="button" data-a="sleep" class="alt">Go to sleep</button></div>';
+    } else if (c.person) {
+      var p = PEOPLE[c.person];
+      if (c.out) s = '<span class="k">Light under the door</span><h3>' + p.n + '</h3><p>' + (note || 'The lamp’s on, but nobody answers. The door gives a little: empty. ' + p.n + ' must be in the ' + c.out.toLowerCase() + '.') + '</p><div class="acts"><button type="button" data-a="bye" class="alt">Back</button></div>';
+      else if (c.lit) s = '<span class="k">' + (visited[c.k] ? 'You were just here' : 'Light under the door') + '</span><h3>' + p.n + '</h3><div class="pic"><img class="b" src="' + P + 'bg/' + bd.room + '.webp" alt=""><img class="f" src="' + face(c.person, visited[c.k] ? 'happy' : 'neutral') + '" alt=""></div>' +
+        '<p class="say" data-n="' + p.n + '">' + (note || p.say) + '</p><div class="acts">' + (visited[c.k] ? '' : '<button type="button" data-a="sit">Sit a while · 30 min</button>') + '<button type="button" data-a="bye" class="alt">Goodnight</button></div>';
+      else s = '<span class="k">Dark under the door</span><h3>' + p.n + '</h3><p>' + (note || 'Asleep. Knock anyway?') + '</p><div class="acts"><button type="button" data-a="knock">Knock softly</button><button type="button" data-a="bye" class="alt">Let them sleep</button></div>';
+    } else {
+      var shut = c.k === 'roof' && wet, sh = c.shared, vis = shut ? null : c.vis;
+      s = '<span class="k">' + (shut ? 'Chained in the rain' : 'Down the hall') + '</span><h3>' + sh.n + '</h3><div class="pic"><img class="b" src="' + P + 'bg/' + (shut ? sh.wetbg : sh.bg) + '.webp" alt="">' + (vis ? '<img class="f" src="' + face(vis, 'happy') + '" alt="">' : '') + '</div>' +
+        '<p>' + (note || (shut ? 'The roof door’s chained when it rains. Water runs under it.' : SHARED[sh.n] + (vis ? ' ' + PEOPLE[vis].n + ' looks up.' : ''))) + (sh.todo ? ' <em>(guesthouse kitchen: art to make; the dorm’s stands in)</em>' : '') + '</p>' +
+        '<div class="acts">' + (shut ? '' : '<button type="button" data-a="sit">' + (vis ? 'Stay with ' + PEOPLE[vis].n : 'Stay a while') + ' · 30 min</button>') + '<button type="button" data-a="bye" class="alt">Back</button></div>';
+    }
+    el.innerHTML = s;
+  }
+  function toast(t) { var el = document.getElementById('toast'); el.textContent = t; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); }
+  function spend() { mins += 30; if (mins >= 60) tired = Math.min(3, Math.floor((mins - 30) / 30)); if (mins >= 120) { document.getElementById('time').textContent = '3:00'; setTimeout(function () { F.classList.add('out3'); }, RM ? 0 : 700); } }
+  document.getElementById('pan').addEventListener('click', function (e) {
+    var a = e.target.closest('[data-a]'); if (!a) return; var c = cellAt(sel[0], sel[1]);
+    if (a.dataset.a === 'sit') { visited[c.k] = true; var who = c.person || c.vis; spend(); paint();
+      panel(c.person ? PEOPLE[c.person].sit : who ? 'You and ' + PEOPLE[who].n + ' talk until the dryer buzzes, then a little longer.' : 'Nobody comes. It’s nice anyway.'); if (who) toast(PEOPLE[who].n + ' ♪'); }
+    else if (a.dataset.a === 'knock') { var back = rnd(c.k.length + mins) < .4; panel(back ? 'A pause. Then two knocks back from inside, soft: goodnight.' : 'A snore. Fair enough.'); if (back) toast('knock knock'); }
+    else if (a.dataset.a === 'sleep') { F.classList.add('out3'); }
+    else { sel = [1, 0]; flr = 1; paint(); }
+  });
+  function pick(e) { var t = e.target.closest('[data-r]'); if (!t) return; sel = [+t.dataset.r, +t.dataset.c]; flr = sel[0]; paint(); }
+  document.getElementById('cut').addEventListener('click', pick);
+  document.getElementById('hall').addEventListener('click', pick);
+  document.addEventListener('keydown', function (e) {
+    if (F.classList.contains('out3')) return;
+    var r = sel[0], c = sel[1];
+    if (e.key === 'ArrowUp') { r = Math.max(0, r - 1); } else if (e.key === 'ArrowDown') { r = Math.min(3, r + 1); }
+    else if (e.key === 'ArrowLeft') { c = Math.max(0, c - 1); } else if (e.key === 'ArrowRight') { c = c + 1; }
+    else if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') { var first = document.querySelector('#pan [data-a]'); if (first) first.click(); e.preventDefault(); return; }
+    else if (e.key === 'Escape') { sel = [1, 0]; flr = 1; paint(); return; } else return;
+    e.preventDefault(); var rows = cells(); c = Math.min(c, rows[r].length - 1); if (r === 0) c = 0; sel = [r, c]; flr = r; paint();
+  });
+  function night() { seed++; mins = 0; tired = 0; visited = {}; F.classList.remove('out3'); sel = [1, 0]; flr = 1; paint(); }
+  document.getElementById('again').addEventListener('click', night);
+  document.getElementById('reroll').addEventListener('click', night);
+  document.getElementById('wet').addEventListener('click', function () { wet = !wet; this.setAttribute('aria-pressed', wet); F.classList.toggle('wet', wet); paint(); });
+  document.querySelectorAll('[data-v]').forEach(function (x) { x.addEventListener('click', function () {
+    document.querySelectorAll('[data-v]').forEach(function (y) { y.setAttribute('aria-pressed', y === x); }); F.classList.remove('vA', 'vB'); F.classList.add('v' + x.dataset.v); paint(); }); });
+  document.querySelectorAll('[data-b]').forEach(function (x) { x.addEventListener('click', function () {
+    document.querySelectorAll('[data-b]').forEach(function (y) { y.setAttribute('aria-pressed', y === x); }); b = x.dataset.b; visited = {}; sel = [1, 0]; flr = 1; paint(); }); });
+  paint();
+})();
+</script>
+</body>
+</html>

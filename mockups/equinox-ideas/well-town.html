@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Frozen Town</title>
+<!-- DESIGN MOCKUP ONLY (Nov 27 2026). A Dark Hour town walk: on the way to the Well, Solar crosses town while it's stopped (coffins,
+     red light, blood that doesn't dry) and can Look at things. Each look spends one of the hour's twelve marks; when they're gone the
+     hour ends and the colour comes back. A: still (nothing moves). B: something moves (looks change on a second visit, a shape at the
+     edge that's gone when you look at it). C: with company (Haechan walks with her and answers each look).
+     Spoiler-free: mood only. Art used as itself: Equinox's red Paulownia atrium and Gekkoukan gate; Solstice's Dark Hour street and
+     station drained to red with game.css's own filter (--eqx-dh-filter); Equinox Haechan's faces. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.sc { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; }
+.sc .bg { position: absolute; inset: -2%; background-size: cover; background-position: center; transition: filter 2.4s, opacity .5s; animation: drift 24s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translate(-1.2%, -.6%) scale(1.02); } }
+.sc .bg.drain { filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(4) brightness(.44) contrast(1.28); }
+.sc .bg.own { filter: brightness(.8) contrast(1.05); }
+.frame.over .sc .bg { filter: brightness(.55) saturate(.4) contrast(1); }
+.sc .redwash { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, transparent 30%, rgba(42, 5, 9, .7)); mix-blend-mode: multiply; transition: opacity 2.4s; }
+.frame.over .redwash { opacity: 0; }
+.wipe { position: absolute; inset: 0; z-index: 30; background: var(--red); transform: translateX(-101%); pointer-events: none; }
+.wipe.go { animation: wipe .7s var(--swing); }
+@keyframes wipe { 0% { transform: translateX(-101%) skewX(-12deg); } 45%, 55% { transform: translateX(0) skewX(-12deg); } 100% { transform: translateX(101%) skewX(-12deg); } }
+
+/* hotspots */
+.hs { position: absolute; z-index: 8; width: 4.6cqh; height: 4.6cqh; margin: -2.3cqh 0 0 -2.3cqh; border-radius: 50%; border: .3cqh solid var(--bone); background: rgba(215, 16, 44, .35);
+  box-shadow: 0 0 0 .5cqh rgba(10, 3, 4, .5); transition: transform .2s var(--tick), opacity .4s; }
+.hs::after { content: ""; position: absolute; inset: -1.2cqh; border-radius: 50%; border: .2cqh solid var(--red2); animation: ping 2.2s ease-out infinite; }
+@keyframes ping { from { transform: scale(.5); opacity: 1; } to { transform: scale(1.4); opacity: 0; } }
+.hs:hover, .hs:focus-visible { transform: scale(1.2); }
+.hs .lab { position: absolute; left: 50%; bottom: 120%; transform: translateX(-50%) skewX(-8deg); padding: .5cqh .9cqw; background: var(--bone); color: var(--deep); white-space: nowrap;
+  font: italic 900 1.9cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; opacity: 0; transition: opacity .15s; pointer-events: none; }
+.hs:hover .lab, .hs:focus-visible .lab { opacity: 1; }
+.hs.seen { background: transparent; border-color: var(--ash); border-style: dashed; }
+.hs.seen::after { display: none; }
+.hs.new { border-color: var(--red2); }
+.frame.over .hs { opacity: 0; pointer-events: none; }
+/* B: the shape at the edge */
+.shape { position: absolute; z-index: 7; width: 3.4cqh; height: 12cqh; opacity: 0; pointer-events: none; transition: opacity 1.6s; }
+.shape svg { width: 100%; height: 100%; }
+.frame.vB .shape.on { opacity: .55; }
+.frame.vB .shape.on.gone { opacity: 0; transition: opacity .12s; }
+
+/* the hour */
+.hour { position: absolute; z-index: 12; right: 2.4cqw; top: 2.4cqh; text-align: right; }
+.hour .k { font: italic 800 2cqh/1 var(--loud); letter-spacing: .32em; text-transform: uppercase; color: var(--red2); }
+.hour .clk { margin-top: .6cqh; font: italic 900 5cqh/1 var(--loud); color: var(--bone); text-shadow: .05em .05em 0 var(--crim); letter-spacing: .04em; }
+.hour .marks { display: flex; gap: .45cqw; justify-content: flex-end; margin-top: .8cqh; }
+.hour .marks i { width: .9cqw; height: 2.4cqh; background: var(--red); transform: skewX(-14deg); transition: background .3s, opacity .3s; }
+.hour .marks i.used { background: var(--clot); opacity: .6; }
+.place { position: absolute; z-index: 12; left: 2.4cqw; top: 2.4cqh; }
+.place .k { font: italic 800 2cqh/1 var(--loud); letter-spacing: .32em; text-transform: uppercase; color: var(--red2); }
+.place h2 { margin: .6cqh 0 0; font: italic 900 6.4cqh/.9 var(--loud); text-transform: uppercase; text-shadow: .05em .05em 0 var(--crim); }
+.place h2.go { animation: stamp .3s steps(5) both; }
+@keyframes stamp { 0% { transform: scale(1.3) skewX(-10deg); filter: blur(3px); opacity: 0; } 100% { transform: none; } }
+
+/* stops */
+.stops { position: absolute; z-index: 12; left: 2.4cqw; bottom: 3cqh; display: flex; gap: .6cqw; }
+.stops button { padding: 1cqh 1.4cqw .8cqh; background: rgba(10, 3, 4, .8); border: .2cqh solid var(--clot); font: italic 800 2.1cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; color: var(--ash);
+  clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
+.stops button[aria-current="true"] { background: var(--bone); color: var(--deep); border-color: var(--bone); }
+.stops button .n { color: var(--red); margin-left: .5em; }
+
+/* the look box */
+.box { position: absolute; z-index: 20; right: 2.4cqw; bottom: 3cqh; width: 46cqw; padding: 1.8cqh 2cqw 2cqh 2.4cqw; background: rgba(18, 4, 6, .94); border-left: .45cqw solid var(--red);
+  clip-path: polygon(0 0, 100% 0, 98% 100%, 0 100%); opacity: 0; transform: translateY(1.5cqh); transition: opacity .25s, transform .25s var(--spring); pointer-events: none; }
+.box.on { opacity: 1; transform: none; pointer-events: auto; }
+.box .k { font: italic 900 2.1cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--red2); }
+.box .t { margin-top: 1cqh; font: italic 500 2.7cqh/1.38 var(--body); color: var(--bone); }
+.box .co { display: none; margin-top: 1.4cqh; padding-top: 1.2cqh; border-top: .15cqh solid var(--clot); align-items: center; gap: 1.2cqw; }
+.frame.vC .box .co.has { display: flex; }
+.box .co .f { flex: none; position: relative; width: 7cqh; height: 7cqh; overflow: hidden; clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); background: var(--clot); }
+.box .co .f img { position: absolute; left: 50%; top: -4%; width: 170%; max-width: none; transform: translateX(-50%); }
+.box .co p { margin: 0; font: 500 2.5cqh/1.35 var(--body); color: #e8d9d3; }
+.box .co p b { display: block; font: italic 900 1.8cqh/1 var(--loud); letter-spacing: .16em; text-transform: uppercase; color: var(--ash); margin-bottom: .5cqh; }
+.endcard { position: absolute; z-index: 25; left: 0; right: 0; top: 40%; text-align: center; opacity: 0; pointer-events: none; transition: opacity 1.6s 1s; }
+.endcard b { display: block; font: italic 900 7cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--bone); text-shadow: .05em .05em 0 var(--crim); }
+.endcard span { display: block; margin-top: 1.4cqh; font: italic 500 2.6cqh/1.4 var(--body); color: #e4d6d0; }
+.frame.over .endcard { opacity: 1; }
+.tag { position: absolute; z-index: 16; right: 2.4cqw; top: 15cqh; padding: .5cqh .9cqw; border: .15cqh dashed var(--red2); font: 600 1.45cqh/1.25 var(--body); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--red2); background: rgba(10, 3, 4, .7); max-width: 26cqw; text-align: right; display: none; }
+.tag.on { display: block; }
+
+@media (max-width: 720px) {
+  .sc { height: 56.25cqw; }
+  .sc .bg { animation: none; }
+  .place { top: calc(56.25cqw + 2cqh); } .place h2 { font-size: 4.4cqh; }
+  .hour { top: calc(56.25cqw + 2cqh); } .hour .clk { font-size: 3.6cqh; } .hour .marks i { width: 1.6cqw; height: 1.8cqh; }
+  .stops { top: calc(56.25cqw + 13cqh); bottom: auto; flex-wrap: wrap; right: 2.4cqw; gap: 1.4cqw; } .stops button { font-size: 1.6cqh; padding: .9cqh 2cqw .7cqh; }
+  .box { left: 2.4cqw; right: 2.4cqw; width: auto; bottom: 2cqh; } .box .t { font-size: 2.1cqh; } .box .co p { font-size: 1.9cqh; }
+  .hs { width: 3.6cqh; height: 3.6cqh; margin: -1.8cqh 0 0 -1.8cqh; } .hs .lab { display: none; }
+  .endcard { top: 70%; } .endcard b { font-size: 4.4cqh; }
+  .tag { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) { .hs::after { animation: none; } .wipe.go { animation: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="./">‹ All ideas</a>
+  <span class="kick">Equinox · idea 22 · horror</span>
+  <h1>The frozen <span>town</span></h1>
+  <p>On the way to the Well, the town is stopped: coffins where people stood, red light, puddles that don't dry. Solar can stop and look. Every look costs a little of the hour.</p>
+</header>
+<main class="wrap">
+  <div class="frame vA" id="F">
+    <div class="sc" id="sc"><div class="bg" id="bg"></div><i class="redwash"></i><div id="hss"></div>
+      <div class="shape" id="shape"><svg viewBox="0 0 20 70" aria-hidden="true"><path d="M10 2 c4 0 6 4 6 8 c0 4 -2 6 -3 7 c5 2 7 8 7 16 l-1 37 h-18 l-1 -37 c0 -8 2 -14 7 -16 c-1 -1 -3 -3 -3 -7 c0 -4 2 -8 6 -8z" fill="#050102"/></svg></div>
+    </div>
+    <div class="place"><span class="k" id="pk"></span><h2 id="ph"></h2></div>
+    <div class="hour"><span class="k">The Dark Hour</span><div class="clk" id="clk">0:00</div><div class="marks" id="marks"></div></div>
+    <div class="tag" id="tag"></div>
+    <div class="stops" id="stops"></div>
+    <div class="box" id="box" aria-live="polite"><span class="k" id="bk"></span><div class="t" id="bt"></div>
+      <div class="co" id="co"><div class="f"><img id="cf" src="" alt=""></div><p><b>Haechan</b><span id="ct"></span></p></div></div>
+    <div class="endcard"><b>The hour ends</b><span>Somewhere a vending machine hums back on.</span></div>
+    <div class="wipe" id="wipe"></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cv"><span class="lbl">Mood</span>
+    <button type="button" data-v="A" aria-pressed="true">A · Still</button><button type="button" data-v="B" aria-pressed="false">B · Something moves</button><button type="button" data-v="C" aria-pressed="false">C · With company</button>
+    <button type="button" id="again">↻ Start the hour again</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>Solstice skips from the dorm straight into Tartarus. Equinox could walk there: a short stretch of town in the Dark Hour, three or four stops on the way to the Well, each with a few things to Look at. Nothing to fight, nothing to find. It's the year's mood in a minute.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>Still.</strong> Everything is stopped and stays stopped. Lonely more than scary.</li>
+      <li><b class="opt">B</b><strong>Something moves.</strong> Come back to a stop and a look reads differently; a shape stands at the edge of a scene and is gone the moment you look at it. Marks you already read light up again, and say something else.</li>
+      <li><b class="opt">C</b><strong>With company.</strong> Haechan (or whoever walks with her that night) answers each look in one line. Warmer; the town is still wrong.</li>
+    </ul>
+    <p>Twelve looks to an hour; then the colour comes back and the walk ends at the Well. ← → or the tabs move between stops. Optional on any night (a "Walk there" button beside "Go now").</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> Equinox's own red Dark Hour for the stops that only have Solstice's green version (Iwatodai street, the station, the dorm street, the strip mall: 4 backdrops, coffins in place, puddles); a coffin overlay set (3 transparent coffins, standing / leaning / fallen) to put where people would be; the shape at the edge (one transparent silhouette, optional: the drawn one works).</p>
+    <p><strong>Code: small.</strong> A page between the dorm and the Well: stops and their looks as data, the hour counter, the B / C variations. Reads the night's party for C. No engine change.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Still, Something moves, or Still early in the year and Something moves later?<br>2. Company: always Haechan, the night's party leader, or whoever Solar picks at the door?<br>3. Every Dark Hour night, or only the first walk of each month?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var BG = '../../assets/femc/bg/', F = document.getElementById('F');
+  var HFACE = '../../assets/femc/portraits/haechan-equinox/';
+  var STOPS = [
+    { name: 'Iwatodai', k: 'Stop 1 · the street', img: 'darkhour-iwatodai-street', drain: true, shape: [44, 58], tag: 'Stand-in: Solstice’s street drained red · Equinox red version = art to make',
+      looks: [
+        { x: 9, y: 72, lab: 'Coffin', t: 'A coffin leans against the shutter, where someone was waiting for the bus.', b: 'It was leaning against the shutter. Now it’s standing straight.', h: 'Don’t touch it. I don’t know why. Just don’t.' },
+        { x: 20, y: 60, lab: 'Vending machine', t: 'The machine’s lights are on, but they don’t hum. A can sits halfway out of the slot, stopped.', h: 'Free drink. If you can pull it out.', hx: 'smirk' },
+        { x: 62, y: 17, lab: 'The moon', t: 'Bigger than it should be. Red all the way through, like something seen through a closed eyelid.', h: 'Don’t stare at it. It feels like it stares back.', hx: 'serious' },
+        { x: 76, y: 88, lab: 'Puddle', t: 'It looks like blood. It always looks like blood. Her reflection in it is a beat late.', b: 'Her reflection is there before she leans over.', h: 'You’re late in it. Did you see? You’re late.', hx: 'surprised' },
+        { x: 55, y: 70, lab: 'Crosswalk', t: 'The light is stopped on red. She waits for it out of habit, then laughs at herself.' }
+      ] },
+    { name: 'Paulownia Mall', k: 'Stop 2 · the atrium', img: 'eqx-paulownia-atrium-redhour', own: true, shape: [12, 50], tag: 'Equinox art as itself (red atrium)',
+      looks: [
+        { x: 57, y: 62, lab: 'Fountain', t: 'The water is stopped mid-air, a hundred red threads. One drop hangs right at eye level.', b: 'The drop at eye level has moved. It’s closer.', h: 'If you flick it, does it fall? …Don’t flick it.' },
+        { x: 72, y: 9, lab: 'Skylight', t: 'The moon fills the glass dome like a stain soaking through paper.' },
+        { x: 90, y: 62, lab: 'Bench', t: 'A coffin sits on the bench with a shopping bag at its foot. The receipt is still curling out of it.', h: 'Someone bought shoes. Normal shoes. That’s the worst part.', hx: 'sad' },
+        { x: 18, y: 46, lab: 'Shop window', t: 'Every shutter is half down. Behind one, a TV is stopped on a weather map, all of it red.' }
+      ] },
+    { name: 'The station', k: 'Stop 3 · the platform', img: 'darkhour-station-platform', drain: true, shape: [27, 46], tag: 'Stand-in: Solstice’s platform drained red · Equinox red version = art to make',
+      looks: [
+        { x: 34, y: 17, lab: 'The moon', t: 'Lower here. It sits on the wires like it got caught.' },
+        { x: 27, y: 48, lab: 'Tunnel', t: 'The tunnel breathes out cold air even though nothing moves in the Dark Hour. Nothing should.', b: 'The cold air stops. Like someone in the tunnel is holding their breath too.', h: 'We’re not going in there. Say we’re not going in there.', hx: 'serious' },
+        { x: 60, y: 68, lab: 'Bench', t: 'An umbrella hangs off the bench, open, upside down, half full of rain that never finished falling.' },
+        { x: 86, y: 55, lab: 'Ticket machine', t: 'The screen says the next train is in 0 minutes. It has said that for a long time.', h: 'That’s the most honest thing in this town.', hx: 'smirk' }
+      ] },
+    { name: 'Gekkoukan', k: 'Stop 4 · the gate', img: 'eqx-darkhour-gekkoukan-gate', own: true, shape: [88, 56], tag: 'Equinox art as itself (red gate)',
+      looks: [
+        { x: 50, y: 9, lab: 'The moon', t: 'Right over the school, as if the building was put there to hold it up.' },
+        { x: 50, y: 56, lab: 'The doors', t: 'The doors are shut. Every night she half expects them to be open.', b: 'One door is open a finger’s width. It wasn’t, a minute ago.', h: 'Same school. Different year. Feels like it noticed.', hx: 'serious' },
+        { x: 6, y: 78, lab: 'Pillars', t: 'They look like headstones from here. She knows they’re just pillars. She checks anyway.' },
+        { x: 40, y: 88, lab: 'Puddle', t: 'The puddle by the gate holds the moon perfectly still. When she steps over it, the moon in it doesn’t move.', h: 'Step over it. Not in it. Humor me.' }
+      ] }
+  ];
+  var HOUR = 12, v = 'A', stop = 0, used = 0, seen = {}, visits = {}, shapeT = null;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function lk(s, i) { return s + ':' + i; }
+  function paintHour() {
+    var m = '';
+    for (var i = 0; i < HOUR; i++) m += '<i class="' + (i < used ? 'used' : '') + '"></i>';
+    document.getElementById('marks').innerHTML = m;
+    var mins = Math.round(used / HOUR * 59);
+    document.getElementById('clk').textContent = '0:' + (mins < 10 ? '0' : '') + mins;
+    F.classList.toggle('over', used >= HOUR);
+  }
+  function paintStops() {
+    var h = '';
+    STOPS.forEach(function (s, i) {
+      var left = s.looks.filter(function (l, j) { return !seen[lk(i, j)]; }).length;
+      h += '<button type="button" data-s="' + i + '" aria-current="' + (i === stop) + '">' + s.name + '<span class="n">' + left + '</span></button>';
+    });
+    document.getElementById('stops').innerHTML = h;
+  }
+  function paintStop(fresh) {
+    var s = STOPS[stop], bg = document.getElementById('bg');
+    bg.className = 'bg ' + (s.drain ? 'drain' : 'own');
+    bg.style.backgroundImage = 'url(' + BG + s.img + '.webp)';
+    document.getElementById('pk').textContent = s.k;
+    var ph = document.getElementById('ph'); ph.textContent = s.name; ph.classList.remove('go'); void ph.offsetWidth; ph.classList.add('go');
+    var tag = document.getElementById('tag'); tag.textContent = s.tag; tag.classList.add('on');
+    var again = (visits[stop] || 0) > 1 && v === 'B', h = '';
+    s.looks.forEach(function (l, j) {
+      var isNew = again && l.b && seen[lk(stop, j)] && !seen[lk(stop, j) + 'b'];
+      h += '<button type="button" class="hs' + (seen[lk(stop, j)] && !isNew ? ' seen' : '') + (isNew ? ' new' : '') + '" data-j="' + j + '" style="left:' + l.x + '%;top:' + l.y + '%" aria-label="Look: ' + l.lab + '"><span class="lab">' + (isNew ? l.lab + ' (again)' : l.lab) + '</span></button>';
+    });
+    document.getElementById('hss').innerHTML = h;
+    var sh = document.getElementById('shape');
+    sh.style.left = s.shape[0] + '%'; sh.style.top = s.shape[1] + '%'; sh.className = 'shape';
+    clearTimeout(shapeT);
+    if (v === 'B' && used >= 3 && used < HOUR) shapeT = setTimeout(function () { sh.classList.add('on'); }, reduce ? 0 : 2600);
+    if (fresh) document.getElementById('box').classList.remove('on');
+    paintStops();
+  }
+  function go(i) {
+    if (i === stop || i < 0 || i >= STOPS.length) return;
+    stop = i; visits[stop] = (visits[stop] || 0) + 1;
+    var w = document.getElementById('wipe');
+    if (!reduce) { w.classList.remove('go'); void w.offsetWidth; w.classList.add('go'); setTimeout(function () { paintStop(true); }, 320); }
+    else paintStop(true);
+  }
+  function look(j) {
+    if (used >= HOUR) return;
+    var s = STOPS[stop], l = s.looks[j], id = lk(stop, j);
+    var second = v === 'B' && l.b && seen[id] && (visits[stop] || 0) > 1;
+    if (seen[id] && !second) { show(l, l.t, true); return; }
+    if (second) seen[id + 'b'] = 1;
+    seen[id] = 1; used++;
+    show(l, second ? l.b : l.t, false);
+    var sh = document.getElementById('shape');
+    if (sh.classList.contains('on')) { sh.classList.add('gone'); }
+    paintHour(); paintStop(false);
+  }
+  function show(l, text, re) {
+    document.getElementById('bk').textContent = (re ? 'Again · ' : 'Look · ') + l.lab;
+    document.getElementById('bt').textContent = text;
+    var co = document.getElementById('co');
+    var hl = l.h || 'He doesn’t say anything. He walks a little closer.';
+    document.getElementById('ct').textContent = hl;
+    document.getElementById('cf').src = HFACE + (l.hx || 'neutral') + '.webp';
+    co.classList.add('has');
+    document.getElementById('box').classList.add('on');
+  }
+  document.getElementById('hss').addEventListener('click', function (e) { var b = e.target.closest('.hs'); if (b) look(+b.dataset.j); });
+  document.getElementById('stops').addEventListener('click', function (e) { var b = e.target.closest('[data-s]'); if (b) go(+b.dataset.s); });
+  document.addEventListener('keydown', function (e) {
+    if (e.target.closest && e.target.closest('input, textarea')) return;
+    if (e.key === 'ArrowRight') go(stop + 1); else if (e.key === 'ArrowLeft') go(stop - 1);
+  });
+  document.getElementById('cv').addEventListener('click', function (e) {
+    if (e.target.id === 'again') { used = 0; seen = {}; visits = {}; visits[stop] = 1; paintHour(); paintStop(true); return; }
+    var t = e.target.closest('[data-v]'); if (!t) return;
+    this.querySelectorAll('[data-v]').forEach(function (x) { x.setAttribute('aria-pressed', x === t); });
+    F.classList.remove('v' + v); v = t.dataset.v; F.classList.add('v' + v); paintStop(false);
+  });
+  visits[0] = 1; paintHour(); paintStop(true);
+})();
+</script>
+</body>
+</html>

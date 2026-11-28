@@ -24,6 +24,7 @@
   const L = id => (window.FEMC_GAME_LINKS || []).filter(l => l.id === id && l.status !== 'stub').pop();
   const add = (id, list) => { const l = L(id); if (!l) return; l.lateNights = [...(l.lateNights || []), ...list]; };
   const K = 'iwatodaidorm-kitchen-night', DR = 'iwatodaidorm-diningroom-night';
+  // BG: eqx-dorm-kitchen-redhour (EQUINOX-ART-TODO 44C): the late-night kitchen visits' K, for the scenes set in the Red Hour; until then K stands in.
   // A door: the light under it, then go in (the scene) or go back to bed.
   const door = (opener, body, bed) => [
     { n: opener },

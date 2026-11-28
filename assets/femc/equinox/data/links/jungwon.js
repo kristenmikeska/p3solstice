@@ -579,6 +579,7 @@
       { choose: [
         { t: "(Step carefully over both. Sit down between them with him.)", notes: 3, then: [
           { n: "She stepped over the left one, and then the right one, very carefully, the way you'd step over a sleeping dog, and sat down between them, facing him, knee to knee, and he took the pen out of his teeth and looked at her as if she'd done something brave." }
+          // CG: eqx-jw-two-strips (44I): Room 4 in August, two long taped strips of squared paper covered in writing down the floor, Jungwon cross-legged between them, Solar sitting knee to knee with him.
         ] },
         { t: "What is all this?", notes: 2, then: [
           { s: 'jungwon', f: 'neutral', t: "Inventory." },
@@ -1310,6 +1311,7 @@
       { s: 'jungwon', f: 'neutral', t: "I asked the guesthouse if I could have it. The ledger. Since 1974. Every umbrella anyone ever left in that lobby and never came back for." },
       { s: 'jungwon', f: 'sad', t: "I'm going to put him in it. Ueda-san. It's not the right book. There isn't a right book. But it's a book where somebody writes down the things that got left behind and keeps them, in case. That's the closest I can find." },
       { n: "He opened it at the last page with writing on. October 2009: *one glove, wool, gray, left hand*. He uncapped his pen. And under it, in the smaller hand, slowly, he wrote the date, and then a name, both names, the family name and the given one that he'd had to go to the security office to find out, and then, in the column headed *Description*:" },
+      // CG: eqx-jw-ledger (44AS): the council room in January, Jungwon at the long table writing in an old cloth-bound ledger, a brass room key with a paper tag beside it, Solar standing at his shoulder.
       { n: "*Gate. Sat on a stool. Drank the tea.*" },
       { n: "And in the column headed *Claimed by*, after a long time, nothing. He left it blank. He capped the pen." },
       { ifFlag: 'eqx-jw-key-his', then: [
@@ -1563,6 +1565,7 @@
       { choose: [
         { t: "(Leave it. A hand's width. Let him have the distance he chose.)", notes: 3, then: [
           { n: "She left it. She put her own hand on the parapet, a hand's width from his, and they stood like that with the town below them, near, the most exact distance in the world, and she understood for the first time that it wasn't a wall. It was a place. He'd been standing in it for her for two lives and calling it nothing." }
+          // CG: eqx-jw-near (44AW): the guesthouse roof on a late-February evening, Jungwon and Solar at the low parapet, their hands on the concrete a hand's width apart, two cans of coffee, the town lights below.
         ] },
         { t: "(Close it.)", notes: 3, then: [
           { n: "She closed it. She put her hand on his, on the cold concrete, and he looked down at it, and then up at her, and his face went the third way, the one she'd only ever seen on this roof." },

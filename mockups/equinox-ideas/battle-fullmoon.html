@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Full Moon Cards</title>
+<!-- DESIGN MOCKUP ONLY (Nov 27 2026). Boss intro cards for the Well's full-moon operations: the moon fills red, the navigator
+     cuts in with one line, a painted splash of the boss rises, and its name slams (A), bleeds in (B) or gathers out of whispers (C).
+     Spoiler-free: no Equinox boss names or art are used. The bosses here are STAND-INS (Solstice full-moon Shadows, art already in
+     the game, drained to red); the real cards would each get a painted splash (art to make). Navigator portraits: Equinox Fuuka /
+     Chenle. No audio. Enter / Space / click skips to the end or replays. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.frame { cursor: pointer; background: radial-gradient(ellipse at 70% 40%, var(--blood), var(--ink) 70%); }
+.frame.shake { animation: shake .42s steps(6) 1; }
+@keyframes shake { 20% { transform: translate(-1.2%, .6%); } 40% { transform: translate(1%, -.8%); } 60% { transform: translate(-.6%, .4%); } 80% { transform: translate(.4%, -.2%); } }
+.flash { position: absolute; inset: 0; z-index: 30; background: var(--red2); opacity: 0; pointer-events: none; mix-blend-mode: screen; }
+.frame.shake .flash { animation: flash .35s ease-out 1; }
+@keyframes flash { 0% { opacity: .7; } 100% { opacity: 0; } }
+
+/* 1. the moon fills red */
+.moon { position: absolute; z-index: 3; left: 50%; top: 44%; width: 46cqh; height: 46cqh; margin: -23cqh 0 0 -23cqh; border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #3a0a10, #12040680 70%); box-shadow: inset 0 0 0 .3cqh rgba(246, 239, 233, .25);
+  transition: all .9s var(--swing); overflow: hidden; }
+.moon::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 40% 38%, var(--red2), var(--red) 45%, var(--crim) 80%);
+  clip-path: inset(100% 0 0 0); transition: clip-path 1.1s var(--swing); }
+.moon::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--grain); opacity: .35; mix-blend-mode: multiply; }
+.s1 .moon::before, .s2 .moon::before, .s3 .moon::before, .s4 .moon::before, .s5 .moon::before { clip-path: inset(0 0 0 0); }
+.s1 .moon { box-shadow: 0 0 10cqh 2cqh rgba(215, 16, 44, .55); }
+.s2 .moon, .s3 .moon, .s4 .moon, .s5 .moon { left: 7cqw; top: 9cqh; width: 9cqh; height: 9cqh; margin: 0; box-shadow: 0 0 4cqh rgba(215, 16, 44, .6); }
+.optitle { position: absolute; z-index: 4; left: 0; right: 0; top: 74%; text-align: center; font: italic 900 6cqh/1 var(--loud); letter-spacing: .5em; text-transform: uppercase;
+  color: var(--bone); opacity: 0; transition: opacity .3s; text-shadow: .06em .06em 0 var(--crim); }
+.s1 .optitle { opacity: 1; animation: stamp .3s steps(5) both; }
+.opcorner { position: absolute; z-index: 4; left: calc(7cqw + 11cqh); top: 10.5cqh; font: italic 800 2.2cqh/1.25 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--red2);
+  opacity: 0; transition: opacity .4s .5s; }
+.opcorner b { display: block; color: var(--bone); font-size: 3cqh; letter-spacing: .12em; }
+.s2 .opcorner, .s3 .opcorner, .s4 .opcorner, .s5 .opcorner { opacity: 1; }
+@keyframes stamp { 0% { transform: scale(1.35) skewX(-10deg); filter: blur(3px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+
+/* 2. the navigator cuts in */
+.nav { position: absolute; z-index: 8; left: 0; top: 24cqh; width: 54cqw; height: 17cqh; display: flex; align-items: center; gap: 1.6cqw; padding-left: 4cqw;
+  transform: translateX(-105%); transition: transform .45s var(--spring); }
+.nav::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--bone) 0 .8cqw, var(--blood) .8cqw 88%, transparent);
+  clip-path: polygon(0 0, 100% 8%, 94% 100%, 0 92%); }
+.nav .face { flex: none; position: relative; width: 14cqh; height: 14cqh; overflow: hidden; clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%); background: var(--clot); }
+.nav .face img { position: absolute; left: 50%; top: -6%; width: 190%; max-width: none; transform: translateX(-50%); filter: contrast(1.1) saturate(.8); }
+.nav .face::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(transparent 0 .5cqh, rgba(10, 3, 4, .35) .5cqh .7cqh); animation: scan .2s steps(2) infinite; }
+@keyframes scan { 50% { transform: translateY(.35cqh); } }
+.nav .who { font: italic 800 2cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--red2); }
+.nav .line { margin-top: .8cqh; max-width: 32cqw; font: italic 600 2.9cqh/1.25 var(--body); color: var(--bone); min-height: 2.6em; }
+.s2 .nav, .s3 .nav, .s4 .nav, .s5 .nav { transform: none; }
+.frame.vC.s3 .nav, .frame.vC.s4 .nav { transform: translateX(-105%); }
+
+/* 3. the painted splash */
+.splash { position: absolute; z-index: 5; right: -2cqw; bottom: 0; width: 62cqw; height: 100cqh; opacity: 0; transform: translateY(6cqh) scale(1.06);
+  transition: opacity 1s, transform 1.4s var(--swing); }
+.splash img { position: absolute; right: 0; bottom: 0; width: 100%; height: 100%; object-fit: contain; object-position: 80% 100%;
+  filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(4) brightness(.62) contrast(1.35) drop-shadow(0 0 4cqh rgba(215, 16, 44, .55));
+  -webkit-mask: radial-gradient(ellipse 60% 70% at 62% 58%, #000 55%, transparent 100%); mask: radial-gradient(ellipse 60% 70% at 62% 58%, #000 55%, transparent 100%); }
+.splash .stroke { position: absolute; inset: 8cqh 0 0 8cqw; background: linear-gradient(115deg, transparent 30%, rgba(143, 11, 31, .55) 31% 52%, transparent 53%); mix-blend-mode: multiply; }
+.s3 .splash, .s4 .splash, .s5 .splash { opacity: 1; transform: none; }
+.tag { position: absolute; z-index: 20; right: 2cqw; top: 2cqh; padding: .6cqh 1cqw; border: .15cqh dashed var(--red2); font: 600 1.7cqh/1.2 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--red2);
+  background: rgba(10, 3, 4, .7); }
+
+/* 4. the name */
+.nm { position: absolute; z-index: 10; left: 4cqw; bottom: 15cqh; max-width: 70cqw; }
+.nm .arc { display: block; font: italic 800 2.6cqh/1 var(--loud); letter-spacing: .5em; text-transform: uppercase; color: var(--red2); opacity: 0; transition: opacity .3s .3s; }
+.nm h2 { margin: 1cqh 0 0; font: italic 900 17cqh/.84 var(--loud); text-transform: uppercase; letter-spacing: -.01em; color: var(--bone); white-space: nowrap; }
+.nm h2 i { display: inline-block; font-style: inherit; opacity: 0; }
+.nm .epi { display: block; margin-top: 1.4cqh; font: italic 500 2.6cqh/1.3 var(--body); color: var(--ash); opacity: 0; transition: opacity .6s .6s; }
+.s4 .nm .arc, .s5 .nm .arc, .s4 .nm .epi, .s5 .nm .epi { opacity: 1; }
+/* A, slam: one hit, the name thrown at the glass */
+.vA.s4 .nm h2 i, .vA.s5 .nm h2 i { opacity: 1; animation: slam .34s steps(4) both; text-shadow: .045em .045em 0 var(--crim), -.02em 0 0 var(--red2); }
+@keyframes slam { 0% { opacity: 0; transform: scale(2.6) skewX(-14deg); filter: blur(4px); } 70% { transform: scale(.94); } 100% { opacity: 1; transform: none; } }
+.crack { position: absolute; z-index: 11; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
+.vA.s4 .crack, .vA.s5 .crack { opacity: .85; }
+.crack path { fill: none; stroke: var(--bone); stroke-width: .18; stroke-linecap: round; }
+/* B, bleed: letters soak through one at a time, then run */
+.vB.s4 .nm h2 i, .vB.s5 .nm h2 i { animation: bleed 1.4s ease-out both; animation-delay: calc(var(--k) * 90ms); position: relative; }
+@keyframes bleed { 0% { opacity: 0; filter: blur(1.4cqh); color: var(--crim); } 60% { opacity: 1; filter: blur(.3cqh); color: var(--red); } 100% { opacity: 1; filter: none; color: var(--bone); } }
+.vB .nm h2 i::after { content: ""; position: absolute; left: var(--x, 40%); top: 84%; width: .12em; height: 0; background: linear-gradient(var(--red), var(--crim)); border-radius: 0 0 50% 50%; }
+.vB.s4 .nm h2 i::after, .vB.s5 .nm h2 i::after { animation: drip 2.6s ease-in both; animation-delay: calc(var(--k) * 90ms + 1s); }
+@keyframes drip { to { height: var(--d, 30%); } }
+/* C, whisper: letters come from everywhere and gather; the navigator only catches it after */
+.vC.s4 .nm h2 i, .vC.s5 .nm h2 i { animation: gather 1.8s var(--swing) both; animation-delay: calc(var(--k) * 40ms); }
+@keyframes gather { 0% { opacity: 0; transform: translate(var(--gx), var(--gy)) rotate(var(--gr)) scale(.4); } 30% { opacity: .5; } 100% { opacity: 1; transform: none; } }
+.whis { position: absolute; z-index: 9; inset: 0; pointer-events: none; opacity: 0; }
+.vC.s3 .whis, .vC.s4 .whis { opacity: 1; }
+.whis span { position: absolute; font: italic 600 2.2cqh/1 var(--body); color: var(--ash); opacity: 0; animation: wh 2.4s ease-in-out both; }
+@keyframes wh { 30%, 60% { opacity: .75; } 100% { opacity: 0; transform: translateX(-2cqw); } }
+
+/* 5. fight */
+.go { position: absolute; z-index: 12; right: 4cqw; bottom: 5cqh; padding: 1.4cqh 3cqw 1.2cqh 2cqw; background: var(--red); color: var(--ink); font: italic 900 3.6cqh/1 var(--loud); letter-spacing: .08em;
+  text-transform: uppercase; clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%); opacity: 0; transform: translateX(4cqw); transition: all .3s var(--spring); }
+.s5 .go { opacity: 1; transform: none; }
+.s5 .go { animation: pulse 1.6s ease-in-out .4s infinite; }
+@keyframes pulse { 50% { filter: brightness(1.25); } }
+.hint { position: absolute; z-index: 12; left: 4cqw; bottom: 4cqh; font: 600 1.7cqh/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--ash); }
+
+@media (max-width: 720px) {
+  .moon { top: 38%; width: 40cqw; height: 40cqw; margin: -20cqw 0 0 -20cqw; }
+  .s2 .moon, .s3 .moon, .s4 .moon, .s5 .moon { left: 5cqw; top: 4cqh; width: 7cqh; height: 7cqh; }
+  .opcorner { left: calc(5cqw + 9cqh); top: 4.6cqh; font-size: 1.6cqh; } .opcorner b { font-size: 2.2cqh; }
+  .optitle { top: 62%; font-size: 3.6cqh; letter-spacing: .3em; }
+  .nav { top: 14cqh; width: 96cqw; height: 13cqh; } .nav .face { width: 10cqh; height: 10cqh; } .nav .line { max-width: 66cqw; font-size: 2.1cqh; } .nav .who { font-size: 1.5cqh; }
+  .splash { width: 110cqw; height: 72cqh; right: -8cqw; }
+  .nm { bottom: 14cqh; max-width: 92cqw; } .nm h2 { font-size: 13cqw; white-space: normal; } .nm .arc { font-size: 1.8cqh; } .nm .epi { font-size: 1.9cqh; }
+  .go { font-size: 2.6cqh; bottom: 3cqh; } .hint { display: none; } .tag { font-size: 1.3cqh; }
+}
+@media (prefers-reduced-motion: reduce) { .whis { display: none; } .frame.shake { animation: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="./">‹ All ideas</a>
+  <span class="kick">Equinox · idea 20 · battle</span>
+  <h1>Full moon <span>cards</span></h1>
+  <p>Before each full-moon fight, a card: the moon fills red, the navigator cuts in with one line, a painted splash of the boss rises out of the dark, and its name lands.</p>
+</header>
+<main class="wrap">
+  <div class="frame vA" id="F" tabindex="0" role="button" aria-label="Replay the intro card">
+    <div class="moon"></div>
+    <div class="optitle">The moon is full</div>
+    <div class="opcorner">Operation<b>Full moon</b></div>
+    <div class="splash"><img id="simg" src="" alt=""><i class="stroke"></i></div>
+    <div class="whis" id="whis"></div>
+    <div class="nav"><div class="face"><img id="nimg" src="" alt=""></div><div><div class="who" id="nwho"></div><div class="line" id="nline"></div></div></div>
+    <svg class="crack" viewBox="0 0 100 56.25" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M31 40 l-4 -6 l-3 -2 l-5 -7 M31 40 l6 -3 l4 -8 l7 -5 M31 40 l-2 7 l-6 4 l-3 6 M31 40 l8 4 l5 9 M27 34 l-5 2 M37 37 l3 4"/>
+    </svg>
+    <div class="nm"><span class="arc" id="narc"></span><h2 id="nname"></h2><span class="epi" id="nepi"></span></div>
+    <button type="button" class="go" id="go" tabindex="-1">Fight</button>
+    <div class="hint">Click · Enter: skip / replay</div>
+    <div class="tag">Stand-in boss (Solstice art) · painted splash = art to make</div>
+    <i class="flash"></i><i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cv"><span class="lbl">The name</span>
+    <button type="button" data-v="A" aria-pressed="true">A · Slam</button><button type="button" data-v="B" aria-pressed="false">B · Bleed</button><button type="button" data-v="C" aria-pressed="false">C · Whisper</button></div>
+  <div class="ctrl" id="cn"><span class="lbl">Navigator</span>
+    <button type="button" data-n="fuuka" aria-pressed="true">Fuuka</button><button type="button" data-n="chenle" aria-pressed="false">Chenle</button></div>
+  <div class="ctrl" id="cb"><span class="lbl">Stand-in</span>
+    <button type="button" data-b="0" aria-pressed="true">One</button><button type="button" data-b="1" aria-pressed="false">Two</button><button type="button" data-b="2" aria-pressed="false">Three</button>
+    <button type="button" id="replay">↻ Replay</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>Solstice's full moons start with a fade and a line. Equinox's would start with a card, like a title for the fight: about six seconds, skippable, played once per operation (and again in the Theater).</p>
+    <ul>
+      <li><b class="opt">A</b><strong>Slam.</strong> The name is thrown at the screen: shake, a red flash, the glass cracks around the first letter.</li>
+      <li><b class="opt">B</b><strong>Bleed.</strong> No hit. The letters soak through one by one like ink on wet paper, then run. Slower, quieter, worse.</li>
+      <li><b class="opt">C</b><strong>Whisper.</strong> The order flips: half-heard words drift past, the letters gather out of them, and the navigator only cuts in once it's already there.</li>
+    </ul>
+    <p>The line under the name is one sentence of mood (never what it is or why). The navigator's line would change if the fight is retried after a loss.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> one painted splash per full-moon boss (transparent, the boss from below, lit red from one side, a brush-stroke edge that fades into black; matches its battle art). Optional: a red full-moon disc painting to replace the drawn one (1).</p>
+    <p><strong>Code: small.</strong> A card layer that plays before the existing operation fight (battle.js already knows each op); text from Equinox's own data. No engine change beyond a "before fight" call.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Slam, Bleed or Whisper (or Slam for some bosses, Bleed for the worst ones)?<br>2. Fuuka on every card, Chenle on the deep ones, or whoever is navigating that night?<br>3. Card only for full moons, or also for block guardians (a smaller, faster version)?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var P = '../../assets/femc/', F = document.getElementById('F');
+  var BOSS = [
+    { img: 'emperor-shadow', name: 'Stand-in', arc: 'IV · The Emperor (stand-in)', epi: 'It was sitting down here long before anyone looked.' },
+    { img: 'hanged-man-shadow', name: 'Stand-in', arc: 'XII · The Hanged Man (stand-in)', epi: 'Everything it holds, it holds upside down.' },
+    { img: 'empress-shadow', name: 'Stand-in', arc: 'III · The Empress (stand-in)', epi: 'It has set a table. There are enough chairs for all of you.' }
+  ];
+  var NAMES = ['The Seat', 'The Knot', 'The Hostess'];
+  var NAV = {
+    fuuka: { who: 'Fuuka · navigating', face: 'fuuka-equinox/serious', lines: ['It was already here. It was waiting under us the whole time.', 'One signal. Very big. It isn’t moving. It’s waiting for you.', 'I can’t find its edges. Please, everyone… stay close.'], late: 'Oh… it’s already here.' },
+    chenle: { who: 'Chenle · navigating', face: 'chenle-equinox/serious', lines: ['Okay. That one is NOT on any floor I mapped.', 'Weakness? Give me a turn. Maybe two. Don’t die in the first one.', 'I’m reading it. It’s… reading me back? No. Fight. Go.'], late: 'Wait. When did that get there?' }
+  };
+  var WH = ['down here', 'you came', 'sit', 'it’s late', 'stay', 'who let you', 'quiet now', 'all of you'];
+  var v = 'A', nv = 'fuuka', b = 0, timers = [], step = 0;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function setS(n) { step = n; F.className = F.className.replace(/\bs\d\b/g, '').replace(/\s+/g, ' ').trim() + ' s' + n; }
+  function fill() {
+    var B = BOSS[b], N = NAV[nv];
+    document.getElementById('simg').src = P + 'battle/art/shadows/' + B.img + '.webp';
+    document.getElementById('nimg').src = P + 'portraits/' + N.face + '.webp';
+    document.getElementById('nwho').textContent = N.who;
+    document.getElementById('nline').textContent = v === 'C' ? N.late : N.lines[b];
+    document.getElementById('narc').textContent = B.arc;
+    document.getElementById('nepi').textContent = B.epi;
+    var nm = NAMES[b], h = '';
+    for (var i = 0; i < nm.length; i++) {
+      var c = nm[i] === ' ' ? '&nbsp;' : nm[i];
+      h += '<i style="--k:' + i + ';--x:' + (25 + (i * 37) % 50) + '%;--d:' + (18 + (i * 53) % 60) + '%;--gx:' + ((i * 71) % 90 - 45) + 'cqw;--gy:' + ((i * 43) % 70 - 50) + 'cqh;--gr:' + ((i * 97) % 120 - 60) + 'deg">' + c + '</i>';
+    }
+    document.getElementById('nname').innerHTML = h;
+    var w = '';
+    WH.forEach(function (t, i) { w += '<span style="left:' + (8 + (i * 29) % 70) + '%;top:' + (12 + (i * 41) % 70) + '%;animation-delay:' + (i * 0.22) + 's">' + t + '</span>'; });
+    document.getElementById('whis').innerHTML = w;
+  }
+  function clear() { timers.forEach(clearTimeout); timers = []; F.classList.remove('shake'); }
+  function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
+  function play() {
+    clear(); fill(); setS(0);
+    if (reduce) { setS(5); return; }
+    void F.offsetWidth;
+    at(150, function () { setS(1); });
+    if (v === 'C') {
+      at(1900, function () { setS(3); });
+      at(3700, function () { setS(4); });
+      at(5600, function () { setS(5); });
+    } else {
+      at(1900, function () { setS(2); });
+      at(3500, function () { setS(3); });
+      at(4900, function () { setS(4); if (v === 'A') { F.classList.add('shake'); } });
+      at(6300, function () { setS(5); });
+    }
+  }
+  // C skips step 2: the navigator stays out until s5, then slides in late with her "late" line
+  function skip() { clear(); fill(); setS(5); }
+  F.addEventListener('click', function () { step === 5 ? play() : skip(); });
+  F.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); step === 5 ? play() : skip(); } });
+  function group(id, attr, fn) {
+    var g = document.getElementById(id);
+    g.addEventListener('click', function (e) {
+      var t = e.target.closest('button[' + attr + ']'); if (!t) return;
+      g.querySelectorAll('button[' + attr + ']').forEach(function (x) { x.setAttribute('aria-pressed', x === t); });
+      fn(t.getAttribute(attr)); play();
+    });
+  }
+  group('cv', 'data-v', function (x) { F.classList.remove('v' + v); v = x; F.classList.add('v' + v); });
+  group('cn', 'data-n', function (x) { nv = x; });
+  group('cb', 'data-b', function (x) { b = +x; });
+  document.getElementById('replay').addEventListener('click', play);
+  play();
+})();
+</script>
+</body>
+</html>

@@ -328,6 +328,7 @@
     { n: "He put it up in the doorway, and it was too small for two, the way every umbrella is, and they went down the steps under it with her shoulder against his arm and the rain drumming on the black cloth an inch over their heads, loud, close, private, like being in a tent." },
     { n: "The quickest way to the gate was across the courtyard." },
     { place: 'Gekkoukan High · Courtyard', time: 'After School', bg: 'eqx-courtyard-well-evening', soft: true },
+    // CG: eqx-hs-one-umbrella (44E): Haechan and Solar under one small black umbrella in the empty rainy courtyard, the lidded stone well beside them, his fist in the back of her blazer.
     { n: "The courtyard was empty in the rain. The bench and the vending machine were gone from where they'd always been; the ring of stone sat in the middle of the paving with its folding sign, and somebody had put a plank lid over it since May, and the rope coiled on its lip was dark with wet." },
     { n: "The rain fell on everything. It fell on the paving and ran in the joins. It fell on the plank lid and drummed there. It fell on the sign and ran off it in a sheet." },
     { n: "It didn't fall on the gap. There was a gap at the edge of the lid, a hand's width, where the planks didn't meet the stone, and the rain was coming down into it as hard as it came down everywhere, she could see it go in, and there was no sound at all from inside. Not a drip. Not the hollow ringing of water hitting water at the bottom of a shaft. Just the rain going in, and in, and nothing coming back." },
@@ -723,6 +724,7 @@
       { n: "Crossing the courtyard on the way out he'd walked on her left, the side by the well, without seeming to decide to, the way she'd walked him round it under one umbrella in June with his fist in the back of her blazer. Neither of them had mentioned June since. He'd gone the long way round by the wall every day after, and so had she, which was its own conversation." }
     ] },
     { n: "They walked. The light went early now; by four the streetlamps on the hill were on and the sky over the bay was the deep clear blue that comes before snow. At the corner by the konbini he stopped and took the scarf off and put it round her neck, the long end over her shoulder, without asking, and tucked it, and stepped back." },
+    // CG: eqx-hs-scarf (44AP): at the konbini corner on the school hill at dusk in December, Haechan putting the dorm's gray scarf round Solar's neck, the lit konbini window beside them.
     { s: 'haechan', f: 'neutral', t: "You were cold in the last exam. You did the thing with your sleeves." },
     { choose: [
       { t: "You can ask me, you know. About the twenty-fourth.", then: [
@@ -904,6 +906,7 @@
       { s: 'haechan', f: 'neutral', t: "Our homeroom teacher told Mitsuru you handed the survey in blank. He said it was the most honest one in the year. She told me. I'm not supposed to know that." }
     ] },
     { n: "He had a can of corn soup. The last one. The machine on the landing was being taken out over the break; there was a sign on it. He held it out without looking. She took it." },
+    // CG: eqx-hs-last-corner (44AX): the warm corner behind the rooftop water tank in early March, Haechan holding out a can of soup without looking, Solar taking it, the front gate and hill below.
     { choose: [
       { t: "(Hold it till it's warm. Don't give it back.)", flag: 'eqx-hs-last-roof-held', then: [
         { n: "She held it until it was just warm, and then she didn't give it back. She held it, in both hands, against her chest. He waited for it, the way he'd waited a hundred and forty times, and it didn't come, and he looked at her, and at the can, and something in his face came apart a little and was put back together by hand." },

@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Where Is Everyone</title>
+<!-- DESIGN MOCKUP ONLY (Nov 27 2026). Card 15, life sim: a living town map at a given hour. Every face sits where that person
+     is right now, doing their own thing (EQUINOX-PLAN.md "Everyone's days": school by day, their map spots after class, home at
+     night). Scrub the hour and they walk; click a face for what they're up to; B traces one person's whole day. In the Dark Hour
+     the map turns red and loses everyone but Solar. Spots and activities are placeholders written for the demo (daily texture,
+     no story); homes for people the plan doesn't house are guesses, marked. Thumbnails are backgrounds already in the game. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.frame { background: radial-gradient(ellipse at 40% 40%, #1d0709, var(--ink) 70%); }
+.map { position: absolute; left: 1.6cqw; top: 3cqh; width: 66cqw; bottom: 3cqh; z-index: 2; }
+.geo { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.zone { position: absolute; width: 17cqw; transform: translate(-50%, -14%); background: rgba(18, 4, 6, .9); border: .2cqh solid var(--clot); cursor: pointer; z-index: 2;
+  transition: border-color .2s, transform .25s var(--tick); }
+.zone:hover, .zone.sel { border-color: var(--red); z-index: 3; }
+.zone .th { height: 6.4cqh; background: center / cover no-repeat; filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(2.4) brightness(.5) contrast(1.1); }
+.zone h4 { margin: 0; padding: .5cqh .6cqw .3cqh; font: italic 900 1.9cqh/1 var(--loud); letter-spacing: .06em; text-transform: uppercase; color: var(--bone); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.zone h4 small { font: 600 1.25cqh/1 var(--body); letter-spacing: .12em; color: var(--ash); margin-left: .3cqw; }
+.zone .pins { display: flex; flex-wrap: wrap; gap: .4cqh; padding: .2cqh .5cqw .7cqh; min-height: 1cqh; }
+.zone.empty { opacity: .55; }
+.zone.else { width: 20cqw; transform: none; border-style: dashed; }
+.zone.else .th { display: none; }
+.pin { width: 4.4cqh; height: 4.4cqh; border-radius: 50%; background: var(--blood) center 22% / 175% no-repeat; border: .22cqh solid var(--crim); position: relative; flex: none; }
+.pin:hover, .pin.sel { border-color: var(--bone); z-index: 5; transform: scale(1.25); }
+.pin.me { border-color: var(--red2); box-shadow: 0 0 0 .25cqh var(--red); }
+.pin.hot { border-color: var(--red); }
+.pin.dim { opacity: .25; }
+.well { position: absolute; z-index: 1; width: 3cqh; height: 3cqh; border-radius: 50%; border: .3cqh solid var(--crim); background: #000; transform: translate(-50%, -50%); opacity: 0; transition: opacity .6s; }
+.trail { position: absolute; inset: 0; z-index: 4; pointer-events: none; overflow: visible; }
+.trail polyline { fill: none; stroke: var(--red2); stroke-width: 2.4; stroke-dasharray: 7 6; animation: march 1s linear infinite; }
+.trail circle { fill: var(--red); stroke: var(--bone); stroke-width: 1.5; }
+.trail text { fill: var(--bone); font: italic 800 13px/1 "Barlow Condensed", sans-serif; letter-spacing: .08em; paint-order: stroke; stroke: var(--ink); stroke-width: 4px; }
+@keyframes march { to { stroke-dashoffset: -26; } }
+/* Dark Hour */
+.frame.dh { background: radial-gradient(ellipse at 40% 40%, #4a0a12, #120406 75%); }
+.frame.dh .zone { background: rgba(42, 5, 9, .8); border-color: var(--crim); }
+.frame.dh .zone .th { filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(5) brightness(.35) contrast(1.4); }
+.frame.dh .zone h4 { color: var(--red2); }
+.frame.dh .well { opacity: 1; animation: well 2.4s ease-in-out infinite; }
+@keyframes well { 50% { box-shadow: 0 0 4cqh 1.4cqh rgba(215, 16, 44, .55); } }
+.frame.dh .geo .water { fill: #3a0710; } .frame.dh .geo .land { fill: #1f0508; }
+/* side */
+.side { position: absolute; right: 2cqw; top: 3cqh; bottom: 3cqh; width: 28.5cqw; z-index: 3; display: flex; flex-direction: column; gap: 1.4cqh; }
+.clock { display: flex; align-items: flex-end; gap: 1cqw; }
+.clock b { font: italic 900 9cqh/.85 var(--loud); color: var(--bone); letter-spacing: -.02em; }
+.frame.dh .clock b { color: var(--red); }
+.clock span { font: italic 800 2.2cqh/1.15 var(--loud); letter-spacing: .12em; text-transform: uppercase; color: var(--red2); padding-bottom: .4cqh; }
+.clock span small { display: block; font: 600 1.5cqh/1.3 var(--body); color: var(--ash); letter-spacing: .14em; }
+.hours { display: grid; grid-template-columns: repeat(6, 1fr); gap: .3cqw; }
+.hours button { padding: .9cqh 0 .7cqh; text-align: center; background: var(--deep); border: .2cqh solid var(--blood); font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .04em; }
+.hours button small { display: block; margin-top: .3cqh; font: 600 1.1cqh/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--ash); }
+.hours button:hover { border-color: var(--red); }
+.hours button[aria-pressed="true"] { background: var(--red); color: var(--ink); border-color: var(--red); }
+.hours button[aria-pressed="true"] small { color: var(--deep); }
+.days { display: flex; gap: .4cqw; }
+.days button { flex: 1; padding: .8cqh 0 .6cqh; background: var(--deep); border: .2cqh solid var(--blood); font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; }
+.days button[aria-pressed="true"] { background: var(--bone); color: var(--deep); }
+.card { flex: 1; min-height: 0; background: rgba(18, 4, 6, .9); border-left: .5cqh solid var(--crim); padding: 1.6cqh 1.2cqw; overflow: hidden; }
+.card .hd { display: flex; gap: 1cqw; align-items: center; margin-bottom: 1.2cqh; }
+.card .hd i { width: 9cqh; height: 9cqh; flex: none; border-radius: 50%; border: .3cqh solid var(--red); background: var(--blood) center 22% / 175% no-repeat; }
+.card .hd b { display: block; font: italic 900 3.6cqh/1 var(--loud); text-transform: uppercase; }
+.card .hd small { font: 600 1.5cqh/1.3 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--ash); }
+.card p { margin: 0 0 1cqh; font: 500 2cqh/1.4 var(--body); color: #e4d6d0; }
+.card p em { color: var(--red2); font-style: normal; font-weight: 600; }
+.card .row { display: flex; gap: .8cqw; align-items: baseline; padding: .55cqh 0; border-bottom: .12cqh solid var(--blood); font: 500 1.75cqh/1.25 var(--body); color: #e4d6d0; }
+.card .row b { flex: none; width: 5.2cqw; font: italic 800 1.7cqh/1 var(--loud); letter-spacing: .06em; color: var(--red2); }
+.card .row.now { background: rgba(215, 16, 44, .14); }
+.card .go { margin-top: 1.2cqh; padding: 1cqh 1.2cqw .8cqh; background: var(--crim); font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; clip-path: polygon(0 0, 100% 0, 95% 100%, 0 100%); }
+.card .go:hover { background: var(--red); }
+.card .guess { font-size: 1.5cqh; color: var(--ash); }
+.card .mini { display: inline-block; width: 4cqh; height: 4cqh; border-radius: 50%; margin: 0 .3cqw .4cqh 0; border: .2cqh solid var(--crim); background: var(--blood) center 22% / 175% no-repeat; vertical-align: middle; }
+@media (max-width: 720px) {
+  .map { left: 2cqw; right: 2cqw; width: auto; top: 1.6cqh; bottom: auto; height: 55cqh; display: grid; grid-template-columns: repeat(3, 1fr); gap: .8cqh 1.2cqw; align-content: start; }
+  .geo, .trail, .well { display: none; }
+  .zone, .zone.else { position: static; width: auto; transform: none; }
+  .zone .th { height: 2.6cqh; } .zone h4 { font-size: 1.3cqh; } .zone h4 small { display: none; }
+  .pin { width: 2.7cqh; height: 2.7cqh; } .zone .pins { gap: .3cqh; padding: .2cqh .4cqw .5cqh; }
+  .side { left: 2cqw; right: 2cqw; width: auto; top: 58cqh; bottom: 1.6cqh; gap: .8cqh; }
+  .clock b { font-size: 5cqh; } .clock span { font-size: 1.5cqh; } .clock span small { font-size: 1.1cqh; }
+  .hours button { font-size: 1.4cqh; } .hours button small { font-size: .9cqh; }
+  .days button { font-size: 1.3cqh; }
+  .card { padding: 1cqh 3cqw; } .card .hd i { width: 6cqh; height: 6cqh; } .card .hd b { font-size: 2.4cqh; } .card p { font-size: 1.45cqh; } .card .row { font-size: 1.3cqh; } .card .row b { width: 12cqw; font-size: 1.3cqh; }
+  .card .go { font-size: 1.5cqh; }
+}
+.take { max-width: 1240px; margin: 0 auto; padding: 0 16px 70px; }
+.take > div { border: 1px solid var(--crim); background: var(--deep); padding: 20px 22px; display: grid; grid-template-columns: 1.3fr .6fr 1fr; gap: 18px 30px; }
+@media (max-width: 860px) { .take > div { grid-template-columns: 1fr; } }
+.take h2 { grid-column: 1 / -1; margin: 0; font: italic 900 26px/1 var(--loud); letter-spacing: .04em; text-transform: uppercase; color: var(--red2); }
+.take h3 { margin: 0 0 8px; font: italic 800 15px/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--ash); }
+.take ul, .take ol { margin: 0; padding-left: 18px; } .take li { font-size: 15px; line-height: 1.45; color: #e4d6d0; margin-bottom: 6px; } .take li b { color: var(--bone); }
+.take .size { font: italic 900 34px/1 var(--loud); color: var(--red); text-transform: uppercase; } .take p { margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: #e4d6d0; }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="./">‹ All ideas</a>
+  <span class="kick">Equinox · life sim · card 15</span>
+  <h1>Where is <span>everyone</span></h1>
+  <p>The town at a given hour, with every face where that person actually is. Scrub the clock and watch them go about their own lives.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F">
+    <div class="map" id="map">
+      <svg class="geo" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <rect class="land" width="100" height="100" fill="#160507"/>
+        <path class="water" d="M0 44 C 22 40, 40 50, 58 44 S 86 38, 100 46 L100 54 C 84 48, 66 56, 56 54 S 22 50, 0 54 Z" fill="#2a0a0e"/>
+        <path class="water" d="M0 92 C 30 88, 60 96, 100 90 L100 100 L0 100 Z" fill="#2a0a0e"/>
+        <path d="M6 26 L 34 28 L 52 62 L 74 70" stroke="#4a0a12" stroke-width=".7" fill="none" stroke-dasharray="2 1.2"/>
+        <path d="M60 30 L 62 62" stroke="#4a0a12" stroke-width="1.4" fill="none"/>
+      </svg>
+      <i class="well" style="left:91%;top:63%"></i>
+      <svg class="trail" id="trail"></svg>
+    </div>
+    <div class="side">
+      <div class="clock"><b id="hh"></b><span id="hl"></span></div>
+      <div class="hours" id="hours"></div>
+      <div class="days"><button type="button" data-d="wk" aria-pressed="true">Thursday</button><button type="button" data-d="sun" aria-pressed="false">Sunday</button></div>
+      <div class="card" id="card"></div>
+    </div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl">
+    <span class="lbl">View</span>
+    <button type="button" data-v="a" aria-pressed="true">A · Everyone now</button>
+    <button type="button" data-v="b" aria-pressed="false">B · Follow one</button>
+    <span class="lbl" style="margin-left:12px">Keys</span><span class="lbl" style="color:var(--bone)">← → hour · click a face or a place</span>
+  </div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>A town map you open from the phone or the Go Out screen. Instead of pins for places, it shows people: each face sits where they are at this hour, with a line for what they're doing. By day the students are at Gekkoukan; after class they scatter to their spots (rehearsal on the fourth floor, the council room, the boxing gym, Hagakure's kitchen, the mall); at night they go home. Move the clock and they walk there.</p>
+    <h2>How it would play</h2>
+    <p>Clicking a place lists who's there and offers <strong>Go</strong> (today's Go Out, but you can see who you'll run into first). Clicking a face shows their day. It reads the same data Who's free already uses (each link's spot, slot and breaks), so it's mostly a new way to draw it, plus a line per person per slot. In the Dark Hour the map turns red and empties: only Solar's face is left, and the Well at the school is the one thing that glows.</p>
+  </div>
+  <div>
+    <h2>The two views</h2>
+    <ul>
+      <li><b class="opt">A</b><strong>Everyone now.</strong> The whole cast at this hour. Faces you've never met could show as silhouettes.</li>
+      <li><b class="opt">B</b><strong>Follow one.</strong> Pick a face and their whole day is drawn across town as a dotted trail with the times. Good for "where do I catch Mark after class".</li>
+    </ul>
+    <p class="art">Homes: the plan puts some arrivals at the Kirijo guesthouse; anyone it doesn't house is a guess here (marked on their card).</p>
+  </div>
+</section>
+<section class="take"><div>
+  <h2>What it would take</h2>
+  <div>
+    <h3>Art</h3>
+    <ul>
+      <li><b>None to build it:</b> faces and place thumbnails are already in the game; the town is drawn.</li>
+      <li><b>Town map, painted</b>: a top-down map of Iwatodai and Port Island in Equinox's red-and-black style (river, bridge, island, the school). 1 picture.</li>
+      <li><b>Dark Hour town map</b>: the same map, blood-red sky glow, empty streets. 1 picture.</li>
+      <li><b>Optional chibi map figures</b> per character (tiny full-body, transparent) in place of round faces. About 30.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Code</h3>
+    <span class="size">Medium</span>
+    <p>Reads core.js's spot / slot / break data (whoFree already does); adds one activity line per link per slot in Equinox's data, and the map screen.</p>
+  </div>
+  <div>
+    <h3>Questions for Kat</h3>
+    <ol>
+      <li>Open it from the phone (a new app beside Who's free) or replace the Go Out screen with it?</li>
+      <li>Show people you haven't met yet as silhouettes, or leave them off the map?</li>
+      <li>Dark Hour: empty map with only Solar, or a few faces that shouldn't be there?</li>
+    </ol>
+  </div>
+</div></section>
+<script>
+(function () {
+  var BG = '../../assets/femc/bg/', P = '../../assets/femc/portraits/';
+  function face(id) { return id === 'mrsoka' || id === 'chaewon' ? P + id + '/neutral.webp' : P + id + '-equinox/neutral.webp'; }
+  var Z = {
+    dorm:   { n: 'Iwatodai Dorm', s: 'S.E.E.S.', x: 12, y: 3, bg: 'iwotodaidorm-outside.webp' },
+    iwa:    { n: 'Iwatodai Strip', s: 'station', x: 26, y: 26, bg: 'iwatodai-strip-night.webp' },
+    shrine: { n: 'Naganaki Shrine', s: '', x: 37, y: 3, bg: 'naganaki-shrine-autumn.webp' },
+    oka:    { n: 'Oka House', s: 'by the river', x: 62, y: 3, bg: 'eqx-oka-gate.webp' },
+    guest:  { n: 'Kirijo Guesthouse', s: '', x: 87, y: 3, bg: 'kirijo-guesthouse-day.webp' },
+    paul:   { n: 'Paulownia Mall', s: '', x: 15, y: 58, bg: 'paulownia-mall.webp' },
+    pis:    { n: 'Port Island Stn', s: 'back streets', x: 42, y: 66, bg: 'portisland.webp' },
+    gekk:   { n: 'Gekkoukan High', s: '', x: 72, y: 56, bg: 'gekkoukanhigh-autumn.webp' },
+    harbor: { n: 'The Harbor', s: '', x: 62, y: 27, bg: 'eqx-harbor-november.webp' },
+    away:   { n: 'Off the map', s: 'university · other school', x: 0, y: 86, bg: '', else: true }
+  };
+  var HOURS = [ { k: 'm', t: '7:40', l: 'Morning' }, { k: 'l', t: '12:20', l: 'Lunch' }, { k: 'a', t: '16:00', l: 'After school' }, { k: 'e', t: '19:30', l: 'Evening' }, { k: 'n', t: '23:10', l: 'Late' }, { k: 'd', t: '—:—', l: 'Dark Hour' } ];
+  var SUN = { m: 'Sunday morning', l: 'Sunday noon', a: 'Sunday afternoon', e: 'Sunday evening', n: 'Sunday, late', d: 'Dark Hour' };
+  /* weekday: m l a e n ; sunday: day (m/l/a), e, n. [zone, line] ; guess = home not in the plan */
+  var S = 'gekk', HR = [S, 'Homeroom, 3-F'];
+  var PPL = [
+    { id: 'solar', n: 'Solar', me: 1, wk: { m: HR, l: [S, '3-F, wherever you sit today'], a: [S, 'The gate, deciding'], e: ['dorm', 'The lounge'], n: ['dorm', 'Her room'] }, sun: { d: ['dorm', 'Sleeping in'], e: ['dorm', 'The lounge'], n: ['dorm', 'Her room'] } },
+    { id: 'haechan', n: 'Haechan', wk: { m: HR, l: [S, '3-F window seat, two milk teas'], a: [S, 'The gate. Waiting, not saying so'], e: ['iwa', 'The record shop, headphones on'], n: ['guest', 'Guesthouse roof'] }, sun: { d: ['pis', 'Wandering the back streets'], e: ['paul', 'The arcade'], n: ['guest', 'Guesthouse roof'] }, guess: 1 },
+    { id: 'jungwon', n: 'Jungwon', wk: { m: [S, 'Council room before class'], l: [S, 'Eating over the minutes'], a: [S, 'Student council'], e: ['guest', 'Kitchen table, homework'], n: ['guest', 'Asleep, alarm set for six'] }, sun: { d: ['paul', 'The bookshop, an hour'], e: ['guest', 'Ironing Monday’s shirt'], n: ['guest', 'Asleep by eleven'] } },
+    { id: 'jihoon', n: 'Jihoon', wk: { m: [S, 'Two doors down, feet on a desk'], l: [S, 'Leaning in 3-F’s doorway'], a: ['pis', 'The back streets'], e: ['paul', 'The arcade'], n: ['guest', 'Not asleep'] }, sun: { d: ['harbor', 'The pier'], e: ['pis', 'The back streets'], n: ['guest', 'Not asleep'] } },
+    { id: 'minji', n: 'Minji', wk: { m: HR, l: [S, 'Filming b-roll of 3-F'], a: [S, 'The roof, filming the sky'], e: ['paul', 'The photo booth'], n: ['guest', 'Editing'] }, sun: { d: ['shrine', 'Filming the steps'], e: ['paul', 'Crepes'], n: ['guest', 'Editing'] }, guess: 1 },
+    { id: 'hanni', n: 'Hanni', wk: { m: HR, l: [S, 'Ranking the third years'], a: ['paul', 'The mall, no plan'], e: ['iwa', 'Crepes on the strip'], n: ['guest', 'Facetiming home'] }, sun: { d: ['paul', 'Fitting rooms'], e: ['iwa', 'The strip'], n: ['guest', 'Facetiming home'] }, guess: 1 },
+    { id: 'hyein', n: 'Hyein', wk: { m: HR, l: [S, 'Girls’ bathroom, hemming a skirt'], a: ['paul', 'The mall, with Hanni'], e: ['iwa', 'Crepes on the strip'], n: ['guest', 'Face mask, phone'] }, sun: { d: ['paul', 'The boutique'], e: ['iwa', 'The strip'], n: ['guest', 'Face mask, phone'] }, guess: 1 },
+    { id: 'yukari', n: 'Yukari', wk: { m: HR, l: [S, 'Roof, with the girls'], a: [S, 'Archery range'], e: ['dorm', 'The lounge, a magazine'], n: ['dorm', 'Her room'] }, sun: { d: ['paul', 'Shopping'], e: ['dorm', 'The lounge'], n: ['dorm', 'Her room'] } },
+    { id: 'junpei', n: 'Junpei', wk: { m: [S, 'Late. Running'], l: [S, 'Trading bread for homework'], a: ['pis', 'Batting cages'], e: ['dorm', 'Games, too loud'], n: ['dorm', 'Asleep on the couch'] }, sun: { d: ['pis', 'Batting cages'], e: ['iwa', 'Hagakure'], n: ['dorm', 'Asleep on the couch'] } },
+    { id: 'fuuka', n: 'Fuuka', wk: { m: HR, l: [S, 'Too much rice again'], a: [S, 'Computer room'], e: ['dorm', 'The kitchen'], n: ['dorm', 'Fixing someone’s laptop'] }, sun: { d: ['dorm', 'Cooking for everyone'], e: ['dorm', 'The kitchen'], n: ['dorm', 'Her room'] } },
+    { id: 'aigis', n: 'Aigis', wk: { m: [S, 'Early. First in'], l: [S, 'Watching everyone eat'], a: ['iwa', 'Walking the dorm route, twice'], e: ['dorm', 'The roof'], n: ['dorm', 'Standing by the stairs'] }, sun: { d: ['shrine', 'The playground'], e: ['dorm', 'The roof'], n: ['dorm', 'Standing by the stairs'] } },
+    { id: 'mitsuru', n: 'Mitsuru', wk: { m: ['away', 'University'], l: ['away', 'University'], a: ['guest', 'The office, the programme roster'], e: ['guest', 'Calls to the Group'], n: ['guest', 'Still at the desk'] }, sun: { d: ['guest', 'Reports'], e: ['harbor', 'A drive along the water'], n: ['guest', 'Still at the desk'] }, guess: 1 },
+    { id: 'akihiko', n: 'Akihiko', wk: { m: ['away', 'University (a 6 a.m. run first)'], l: ['away', 'University'], a: ['iwa', 'Boxing gym by the station'], e: ['iwa', 'Hagakure, second bowl'], n: ['oka', 'Running the river path'] }, sun: { d: ['iwa', 'Boxing gym'], e: ['iwa', 'Hagakure'], n: ['oka', 'The river path'] } },
+    { id: 'shinjiro', n: 'Shinjiro', wk: { m: ['iwa', 'Prep at the kitchen'], l: ['iwa', 'Lunch rush'], a: ['iwa', 'His shift'], e: ['iwa', 'Closing up'], n: ['shrine', 'The bench by the playground'] }, sun: { d: ['iwa', 'Market run'], e: ['dorm', 'Cooking, won’t say for who'], n: ['shrine', 'The bench'] } },
+    { id: 'ken', n: 'Ken', wk: { m: ['away', 'His own school'], l: ['away', 'His own school'], a: ['shrine', 'Walking Koromaru'], e: ['dorm', 'Homework at the table'], n: ['dorm', 'Asleep'] }, sun: { d: ['shrine', 'Koromaru, the long loop'], e: ['dorm', 'Featherman'], n: ['dorm', 'Asleep'] } },
+    { id: 'koromaru', n: 'Koromaru', wk: { m: ['shrine', 'Guarding the steps'], l: ['shrine', 'A nap in the sun'], a: ['shrine', 'Waiting for Ken'], e: ['dorm', 'Under the table'], n: ['dorm', 'By the door'] }, sun: { d: ['shrine', 'The long loop'], e: ['dorm', 'Under the table'], n: ['dorm', 'By the door'] } },
+    { id: 'mark', n: 'Mark', wk: { m: [S, 'Homeroom, another class'], l: [S, 'Music room, eating alone'], a: [S, 'Music room, requests'], e: ['iwa', 'Station steps, guitar'], n: ['guest', 'Writing'] }, sun: { d: ['iwa', 'Station steps'], e: ['harbor', 'Watching the boats'], n: ['guest', 'Writing'] }, guess: 1 },
+    { id: 'jaehyun', n: 'Jaehyun', wk: { m: [S, '3-A homeroom'], l: [S, 'Courtyard bench'], a: ['paul', 'The café, studying'], e: ['harbor', 'A run along the water'], n: ['guest', 'Lights out early'] }, sun: { d: ['harbor', 'The long run'], e: ['paul', 'The café'], n: ['guest', 'Lights out early'] }, guess: 1 },
+    { id: 'danielle', n: 'Danielle', wk: { m: [S, 'Homeroom, already talking'], l: [S, 'Stairwell, the rumour column'], a: ['paul', 'The flower shop'], e: ['iwa', 'Bookworms'], n: ['guest', 'Journaling'] }, sun: { d: ['paul', 'The flower shop'], e: ['shrine', 'Writing a wish'], n: ['guest', 'Journaling'] }, guess: 1 },
+    { id: 'chaewon', n: 'Chaewon', wk: { m: [S, '3-B homeroom'], l: [S, 'Fourth floor, stretching'], a: [S, 'Rehearsal, fourth floor'], e: [S, 'Rehearsal, still'], n: ['guest', 'Ice on her knee'] }, sun: { d: [S, 'Weekend rehearsal'], e: ['paul', 'Karaoke'], n: ['guest', 'Ice on her knee'] }, guess: 1 },
+    { id: 'yunjin', n: 'Yunjin', wk: { m: [S, '3-B homeroom'], l: [S, 'Fourth floor, singing'], a: [S, 'Rehearsal, fourth floor'], e: [S, 'Rehearsal, still'], n: ['guest', 'Writing lyrics'] }, sun: { d: [S, 'Weekend rehearsal'], e: ['paul', 'Karaoke'], n: ['guest', 'Writing lyrics'] }, guess: 1 },
+    { id: 'cherry', n: 'Cherry', wk: { m: [S, 'Homeroom, late on purpose'], l: [S, 'Eyeliner queue'], a: ['pis', 'The back streets'], e: ['paul', 'Karaoke'], n: ['guest', 'On the phone'] }, sun: { d: ['paul', 'The boutique'], e: ['paul', 'Karaoke'], n: ['guest', 'On the phone'] }, guess: 1 },
+    { id: 'sunoo', n: 'Sunoo', wk: { m: [S, 'Homeroom'], l: [S, 'Selling everyone snacks'], a: ['iwa', 'The bakery'], e: ['oka', 'Tea with Mrs. Oka'], n: ['guest', 'Skincare'] }, sun: { d: ['iwa', 'The bakery'], e: ['oka', 'Tea with Mrs. Oka'], n: ['guest', 'Skincare'] }, guess: 1 },
+    { id: 'mrsoka', n: 'Mrs. Oka', wk: { m: ['oka', 'Sweeping the step'], l: ['oka', 'The garden'], a: ['oka', 'The kettle on'], e: ['oka', 'Supper for whoever turns up'], n: ['oka', 'Lights off at ten, always'] }, sun: { d: ['shrine', 'An offering, then home'], e: ['oka', 'Supper'], n: ['oka', 'Lights off at ten'] } }
+  ];
+  var F = document.getElementById('F'), map = document.getElementById('map'), card = document.getElementById('card'), trail = document.getElementById('trail');
+  var hour = 2, day = 'wk', view = 'a', selP = null, selZ = null;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var zoneEls = {}, pinEls = {};
+  Object.keys(Z).forEach(function (k) {
+    var z = Z[k], el = document.createElement('div'); el.className = 'zone' + (z.else ? ' else' : ''); el.dataset.z = k;
+    el.style.left = z.x + '%'; el.style.top = z.y + '%';
+    el.innerHTML = '<div class="th" style="background-image:url(\'' + BG + z.bg + '\')"></div><h4>' + z.n + (z.s ? '<small>' + z.s + '</small>' : '') + '</h4><div class="pins"></div>';
+    map.appendChild(el); zoneEls[k] = el;
+  });
+  PPL.forEach(function (p) { var b = document.createElement('button'); b.type = 'button'; b.className = 'pin' + (p.me ? ' me' : ''); b.dataset.p = p.id; b.title = p.n; b.setAttribute('aria-label', p.n); b.style.backgroundImage = 'url(' + face(p.id) + ')'; pinEls[p.id] = b; });
+  document.getElementById('hours').innerHTML = HOURS.map(function (h, i) { return '<button type="button" data-h="' + i + '">' + h.t + '<small>' + h.l + '</small></button>'; }).join('');
+
+  function spot(p, k) { if (k === 'd') return null; if (day === 'wk') return p.wk[k]; return p.sun[k === 'e' ? 'e' : k === 'n' ? 'n' : 'd']; }
+  function render() {
+    var k = HOURS[hour].k, dh = k === 'd';
+    F.classList.toggle('dh', dh);
+    document.getElementById('hh').textContent = HOURS[hour].t;
+    document.getElementById('hl').innerHTML = (day === 'wk' ? HOURS[hour].l : SUN[k]) + '<small>' + (day === 'wk' ? 'Thu 10/14' : 'Sun 10/17') + ' · Equinox</small>';
+    document.querySelectorAll('[data-h]').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.h === hour ? 'true' : 'false'); });
+    var first = {};
+    if (!reduce.matches) PPL.forEach(function (p) { var e = pinEls[p.id]; if (e.isConnected) first[p.id] = e.getBoundingClientRect(); });
+    PPL.forEach(function (p) {
+      var s = spot(p, k), e = pinEls[p.id];
+      if (dh) { if (p.me) zoneEls.dorm.querySelector('.pins').appendChild(e); else e.remove(); return; }
+      zoneEls[s[0]].querySelector('.pins').appendChild(e);
+      e.classList.toggle('dim', view === 'b' && selP && selP !== p.id);
+      e.classList.toggle('sel', selP === p.id);
+    });
+    Object.keys(zoneEls).forEach(function (z) { zoneEls[z].classList.toggle('empty', !zoneEls[z].querySelector('.pin')); zoneEls[z].classList.toggle('sel', selZ === z); });
+    if (!reduce.matches) PPL.forEach(function (p) {
+      var e = pinEls[p.id], a = first[p.id]; if (!a || !e.isConnected) return; var b = e.getBoundingClientRect();
+      var dx = a.left - b.left, dy = a.top - b.top; if (!dx && !dy) return;
+      e.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: 650 + Math.random() * 300, easing: 'cubic-bezier(.6,0,.2,1)' });
+    });
+    drawTrail(); paintCard();
+  }
+  function drawTrail() {
+    trail.innerHTML = '';
+    if (view !== 'b' || !selP || HOURS[hour].k === 'd' || getComputedStyle(trail).display === 'none') return;
+    var p = PPL.filter(function (q) { return q.id === selP; })[0], m = map.getBoundingClientRect(), pts = [], labels = '';
+    var ks = day === 'wk' ? ['m', 'l', 'a', 'e', 'n'] : ['m', 'e', 'n'];
+    trail.setAttribute('viewBox', '0 0 ' + m.width + ' ' + m.height);
+    ks.forEach(function (k, i) {
+      var s = spot(p, k), r = zoneEls[s[0]].getBoundingClientRect(), x = r.left - m.left + r.width / 2 + (i % 2 ? 10 : -10), y = r.top - m.top + 14 + i * 6;
+      pts.push(x + ',' + y);
+      var t = HOURS.filter(function (h) { return h.k === k; })[0];
+      labels += '<circle cx="' + x + '" cy="' + y + '" r="5"/><text x="' + (x + 8) + '" y="' + (y - 6) + '">' + (day === 'wk' ? t.t : SUN[k].replace('Sunday ', '')) + '</text>';
+    });
+    trail.innerHTML = '<polyline points="' + pts.join(' ') + '"/>' + labels;
+  }
+  function paintCard() {
+    var k = HOURS[hour].k;
+    if (k === 'd') { card.innerHTML = '<div class="hd"><i style="background-image:url(' + face('solar') + ')"></i><div><b>—:—</b><small>The Dark Hour</small></div></div><p>The map doesn’t know where anyone is. Every face is gone but yours.</p><p>Only the Well at Gekkoukan shows, a black ring in the courtyard, and it’s <em>breathing</em>.</p>'; return; }
+    if (selP) {
+      var p = PPL.filter(function (q) { return q.id === selP; })[0], s = spot(p, k);
+      var ks = day === 'wk' ? ['m', 'l', 'a', 'e', 'n'] : ['m', 'e', 'n'];
+      card.innerHTML = '<div class="hd"><i style="background-image:url(' + face(p.id) + ')"></i><div><b>' + p.n + '</b><small>' + Z[s[0]].n + '</small></div></div><p><em>Now:</em> ' + s[1] + '.</p>' +
+        ks.map(function (kk) { var q = spot(p, kk), t = HOURS.filter(function (h) { return h.k === kk; })[0]; var now = kk === k || (day === 'sun' && kk === 'm' && (k === 'l' || k === 'a')); return '<div class="row' + (now ? ' now' : '') + '"><b>' + (day === 'wk' ? t.t : SUN[kk].replace('Sunday ', '')) + '</b><span>' + Z[q[0]].n + ' · ' + q[1] + '</span></div>'; }).join('') +
+        (p.guess ? '<p class="guess" style="margin-top:1cqh">Home is a guess for the demo.</p>' : '') +
+        (p.me ? '' : '<button type="button" class="go" data-go="' + s[0] + '">Go to ' + Z[s[0]].n + '</button>');
+      return;
+    }
+    if (selZ) {
+      var here = PPL.filter(function (q) { var s = spot(q, k); return s && s[0] === selZ; });
+      card.innerHTML = '<div class="hd"><i style="background-image:url(\'' + BG + (Z[selZ].bg || 'city.webp') + '\');background-size:cover;background-position:center;filter:grayscale(1) sepia(1) hue-rotate(-50deg) saturate(2.4) brightness(.6)"></i><div><b>' + Z[selZ].n + '</b><small>' + here.length + ' here now</small></div></div>' +
+        (here.length ? here.slice(0, 8).map(function (q) { return '<div class="row"><b><i class="mini" style="background-image:url(' + face(q.id) + ')"></i></b><span>' + q.n + ' · ' + spot(q, k)[1] + '</span></div>'; }).join('') + (here.length > 8 ? '<p class="guess">+' + (here.length - 8) + ' more</p>' : '') : '<p>Nobody right now.</p>') +
+        (selZ !== 'away' ? '<button type="button" class="go" data-go="' + selZ + '">Go here</button>' : '');
+      return;
+    }
+    card.innerHTML = '<p><em>' + (view === 'a' ? 'Everyone, right now.' : 'Follow one.') + '</em></p><p>' + (view === 'a' ? 'Click a face to see what they’re doing, or a place to see who’s there.' : 'Click a face to trace their whole day across town.') + '</p><p>Move the clock with the buttons or ← →. Try the <em>Dark Hour</em>.</p>';
+  }
+  map.addEventListener('click', function (e) {
+    var go = e.target.closest('[data-go]'); if (go) return;
+    var pin = e.target.closest('.pin'); if (pin) { selP = selP === pin.dataset.p ? null : pin.dataset.p; selZ = null; render(); return; }
+    var z = e.target.closest('.zone'); if (z) { selZ = z.dataset.z; selP = null; render(); }
+  });
+  card.addEventListener('click', function (e) { var g = e.target.closest('[data-go]'); if (!g) return; g.textContent = 'Heading to ' + Z[g.dataset.go].n + '…'; g.disabled = true; });
+  document.getElementById('hours').addEventListener('click', function (e) { var b = e.target.closest('[data-h]'); if (b) { hour = +b.dataset.h; render(); } });
+  document.querySelectorAll('[data-d]').forEach(function (b) { b.addEventListener('click', function () { day = b.dataset.d; document.querySelectorAll('[data-d]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); render(); }); });
+  document.querySelectorAll('[data-v]').forEach(function (b) { b.addEventListener('click', function () {
+    view = b.dataset.v; document.querySelectorAll('[data-v]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    if (view === 'b' && !selP) selP = 'haechan'; selZ = null; render();
+  }); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { hour = Math.min(HOURS.length - 1, hour + 1); render(); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft') { hour = Math.max(0, hour - 1); render(); e.preventDefault(); }
+    else if (e.key === 'Escape') { selP = null; selZ = null; render(); }
+  });
+  window.addEventListener('resize', drawTrail);
+  render();
+})();
+</script>
+</body>
+</html>

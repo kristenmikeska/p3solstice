@@ -663,6 +663,7 @@
         ] }
       ] },
       { n: "He sat down next to her on the hot boards, on the very edge of her cardigan, and unzipped the side pocket of his bag, and took out the envelope." },
+      // CG: eqx-aki-envelope (44H): the end of the pier on a white-hot late-August day, Akihiko and Solar sitting on the boards, him holding a sealed stamped envelope, the upturned white saucer on the last bollard behind.
       { ifAfter: '9/1', then: [
         { n: "It was past the end of August. He'd known that; he'd known it the way he knew everything with a number in it. The program had phoned him on the thirty-first, at the dorm, on the landline, and he'd stood in the hall in his socks and given them his answer in his best formal Japanese and then in worse English, and they'd thanked him and asked him please to send it in writing as well, for the file. So he still had it. So it still had to go in a box." }
       ] },
@@ -1391,6 +1392,7 @@
         { t: "(Go round the back of the bag and hold it for him.)", notes: 3, then: [
           { n: "She went round the back of the heavy bag and put her arms round it and her shoulder into it, the way she'd seen Shinjiro do for him a year ago from the bench, and set her feet, and looked at him over the top of it." },
           { n: "He looked at her for a long moment. Then he stepped back. And threw one. Just one. Loose, loose, and then shut, right at the end, and through: a flat hard pop that went into the bag and through it and into her shoulder and round the empty gym and back off the mirror. And his hand came back open." },
+          // CG: eqx-aki-one-punch (44AT): the old boxing gym under one long tube light in January, Solar bracing the heavy bag from behind, Akihiko throwing a single punch, the key on a bootlace round his neck.
           { n: "He didn't throw another. He stood there looking at his open hand as if it had told him something." }
         ] }
       ] },

@@ -41,6 +41,7 @@
   add('hanni', '5/10', {
     ask: 'tonight is koshin. i looked it up. we are staying UP. lounge. bring a sweater', yes: 'staying up. sweater. ok', ok: 'nobody sleeps. that is the rule', sorry: 'cant tonight. stay up for me?', no: 'ok. i will stay up for you then',
     slot: 'evening', title: 'nobody sleeps', place: 'Iwatodai Dorm · Lounge', time: 'Evening', music: 'night', bg: 'iwatodaidorm-livingroom-night-spring',
+    // CG: eqx-custom-koshin (44D): Hanni and Solar at the lounge's low table at 23:59, cards and a thermos, Hyein asleep on the far couch, the wall clock stopped.
     scene: [
       { n: "Hanni had printed it out at the convenience store and taped it to the whiteboard under the midnight rota, a page of small Japanese text with a woodblock picture in the corner: three little worms with human faces climbing out of a sleeping man's mouth, single file, like they had somewhere to be." },
       { s: 'hanni', f: 'serious', t: "So. Every sixty days. You have three worms in you. When you fall asleep on this night they get out and go up to heaven and tell on you. Everything you did. And then heaven takes days off your life." },
@@ -144,6 +145,7 @@
   add('ken-koromaru', '8/13', {
     ask: 'Obon starts today. I’m lighting the welcome fire at the dorm gate tonight so they can find the way. Would you come? Koromaru will be there. (He’s sitting on my foot.)', yes: 'I’ll be there.', ok: 'Thank you. After dinner, at the gate.', sorry: 'I can’t tonight, Ken. I’m sorry.', no: 'That’s alright. I’ll make it big enough to see from anywhere.',
     slot: 'evening', title: 'the way home', place: 'Iwatodai Dorm · Front Gate', time: 'Evening', music: 'tender', bg: 'iwatodaidorm-front-night',
+    // CG: eqx-custom-mukaebi (44G): Ken crouched over the little hemp-stalk fire in a clay dish at the dorm gate post, Koromaru leaning on him, the cucumber horse and aubergine cow on the step, Solar crouched opposite.
     scene: [
       { n: "Ken had laid it all out on a sheet of newspaper on the step: a little earthenware dish, a bundle of pale hemp stalks from the market, matches, and two vegetables with four disposable chopsticks stuck in each for legs. A cucumber and an aubergine. A horse and a cow." },
       { s: 'ken', f: 'serious', t: "The horse is so they come home fast. The cow is so they go back slowly. My mother told me that. I was six. I thought it was the stupidest thing I'd ever heard." },
@@ -259,6 +261,7 @@
   add('junpei', '11/9', {
     ask: 'SOL. boar day. you know what that means. KOTATSU SEASON. mitsuru said the dorm has one in a cupboard and nobody has ever used it which is a CRIME. lounge tonight', yes: 'im there', ok: 'yesss bring mikan', sorry: 'cant tonight dude', no: 'ok but the kotatsu waits for no one',
     slot: 'evening', title: 'kotatsu season', place: 'Iwatodai Dorm · Lounge', time: 'Evening', music: 'joy', bg: 'iwatodaidorm-livingroom-night-autumn',
+    // BG: eqx-dorm-kotatsu (44T): the lounge with the kotatsu out on the rug, quilt, a bowl of mikan, night (stand-in iwatodaidorm-livingroom-night-autumn).
     scene: [
       { n: "It had taken Junpei and two chairs and a broom handle to get the kotatsu down from the top of the storeroom cupboard, and it had come with a quilt in a dry-cleaning bag from some year nobody could name, and a note in Mitsuru's handwriting taped to the leg that said FOR EMERGENCIES ONLY." },
       { s: 'junpei', f: 'happy', t: "This is an emergency. It's November. That's the emergency." },
@@ -283,6 +286,7 @@
   add('haechan', '12/31', {
     ask: 'toshikoshi soba at 11. long noodles = long life, you cut your bad luck off with the noodle. then the temple bells from the roof. last night of the year. with me?', yes: 'with you', ok: 'good. ill boil the water', sorry: 'cant tonight', no: 'ok. ill eat yours. for your long life',
     slot: 'evening', title: 'one hundred and eight', place: 'Iwatodai Dorm · Roof', time: 'Late Night', music: 'night', bg: 'iwatodaidorm-roof-night',
+    // CG: eqx-custom-bell (44AQ): Haechan and Solar on the dorm roof in the red with two bowls of soba, the city below gone still, the temple roof far off.
     scene: [
       { n: "He'd made the soba himself in the dorm kitchen, badly, two bowls of buckwheat noodles in broth with a slice of fishcake each and too much spring onion, and carried them up the four flights with a towel over each so they'd stay warm. They hadn't. They ate them anyway, on the roof, with their knees touching, while the city across the bay waited for the year to end." },
       { s: 'haechan', f: 'neutral', t: "You bite through. You don't slurp it all in one, you bite it off. That's the year. Cut. Done. Gone." },

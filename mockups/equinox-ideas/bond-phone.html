@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>After Midnight Phone</title>
+<!-- DESIGN MOCKUP ONLY (Nov 27 2026). Card 18 (bonds / the phone): the flip phone's own apps. Photos (the year's pictures by
+     month, with who was there), Voicemail (saved messages people left, kept like keepsakes, read as transcripts: no audio) and
+     Calls. Flip to the Dark Hour and the screen goes red, the clock reads —:—, one new voicemail has no name, and at 0:00 the
+     phone rings. Messages written for this page are mood samples, not story. Uses Kat's phone-open.webp. Not wired to the game. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.frame { background: radial-gradient(ellipse at 28% 40%, #2a0709, var(--deep) 55%, #050102); }
+.frame .room { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .18; filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(2.5) brightness(.45); transition: opacity .6s; }
+.frame.dh .room { opacity: .32; filter: grayscale(1) sepia(1) hue-rotate(-60deg) saturate(6) brightness(.35) contrast(1.4); }
+
+/* the phone: Kat's open flip phone, drawn big so the screen is readable; the keypad runs off the bottom */
+.phone { position: absolute; z-index: 3; left: 8cqw; top: -5cqh; height: 150cqh; aspect-ratio: 963 / 1536; filter: drop-shadow(0 3cqh 4cqh rgba(0,0,0,.85)); transform: rotate(-3deg); transform-origin: 50% 30%; }
+.phone > img { width: 100%; height: 100%; }
+.frame.ring .phone { animation: buzz .12s linear infinite; }
+@keyframes buzz { 25% { transform: rotate(-2.2deg) translateX(.4cqw); } 75% { transform: rotate(-3.8deg) translateX(-.4cqw); } }
+.scr { position: absolute; left: 31.9%; top: 9.3%; width: 36.6%; height: 33.1%; overflow: hidden; background: #0c0304; color: var(--bone); border-radius: .4cqh; font-family: var(--body); }
+.frame.dh .scr { background: #160203; }
+.scr::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, transparent 1px 3px); }
+.frame.dh .scr::after { background: repeating-linear-gradient(0deg, rgba(215,16,44,.08) 0 1px, transparent 1px 3px); animation: flick 3s steps(1) infinite; }
+@keyframes flick { 0%, 91%, 95% { opacity: 1; } 93% { opacity: .3; } }
+.bar { display: flex; justify-content: space-between; align-items: center; padding: .9cqh 1cqh; font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .1em; background: var(--blood); }
+.frame.dh .bar { background: var(--crim); }
+.bar .bat { display: inline-flex; gap: .3cqh; } .bar .bat i { width: .7cqh; height: 1.3cqh; background: var(--bone); } .bar .bat i.off { opacity: .2; }
+.view { position: absolute; left: 0; right: 0; top: 3.6cqh; bottom: 3.4cqh; overflow: hidden; }
+.soft { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; padding: .8cqh 1cqh; font: italic 800 1.6cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; color: var(--ash); border-top: 1px solid var(--blood); }
+.soft button:hover { color: var(--bone); }
+/* home */
+.clock { text-align: center; padding: 2.2cqh 0 1cqh; font: italic 900 7cqh/1 var(--loud); letter-spacing: .02em; }
+.clock small { display: block; font: 600 1.5cqh/1.4 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--ash); }
+.frame.dh .clock { color: var(--red2); }
+.apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1cqh; padding: 1cqh 1.4cqh; }
+.apps button { position: relative; display: grid; place-items: center; gap: .6cqh; padding: 1.2cqh 0 .9cqh; font: italic 800 1.5cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; background: var(--deep); border: 1px solid var(--clot); }
+.apps button svg { width: 3.6cqh; height: 3.6cqh; }
+.apps button.sel { background: var(--red); color: var(--ink); border-color: var(--red2); }
+.apps .dot { position: absolute; right: .6cqh; top: .5cqh; min-width: 1.8cqh; height: 1.8cqh; border-radius: 1cqh; background: var(--red2); color: var(--ink); font: 900 1.2cqh/1.8cqh var(--body); }
+/* lists */
+.ttl { padding: .8cqh 1.2cqh .4cqh; font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; color: var(--red2); }
+.lst { list-style: none; margin: 0; padding: 0; }
+.lst li { display: flex; align-items: center; gap: .9cqh; padding: .75cqh 1.2cqh; font: 600 1.6cqh/1.2 var(--body); border-bottom: 1px solid rgba(74, 10, 18, .6); cursor: pointer; }
+.lst li.sel { background: var(--red); color: var(--ink); }
+.lst li .av { flex: none; width: 3.2cqh; height: 3.2cqh; border-radius: 50%; overflow: hidden; background: var(--blood); border: 1px solid var(--crim); }
+.lst li .av img { width: 180%; max-width: none; margin: -10% 0 0 -40%; }
+.lst li .av.none { display: grid; place-items: center; font: 900 1.6cqh/1 var(--loud); color: var(--red2); }
+.lst li .tx { flex: 1; min-width: 0; } .lst li .tx b { display: block; font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .04em; }
+.lst li .tx span { color: var(--ash); font-size: 1.3cqh; } .lst li.sel .tx span { color: var(--blood); }
+.lst li .st { font-size: 1.8cqh; color: var(--red2); } .lst li.sel .st { color: var(--ink); }
+.lst li.ghost .tx b { color: var(--red2); letter-spacing: .3em; } .lst li.ghost { animation: flick 2.3s steps(1) infinite; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5cqh; padding: .5cqh 1cqh; }
+.grid button { position: relative; aspect-ratio: 1; overflow: hidden; border: 1px solid var(--clot); }
+.grid button img { width: 100%; height: 100%; object-fit: cover; filter: sepia(.4) hue-rotate(-30deg) saturate(1.3); }
+.frame.dh .grid button img { filter: grayscale(1) brightness(.25); }
+.frame.dh .grid button.odd img { filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(5) brightness(.6); }
+.grid button span { position: absolute; left: .3cqh; bottom: .2cqh; font: italic 900 1.2cqh/1 var(--loud); color: var(--bone); text-shadow: 0 0 3px #000; }
+.grid button.sel { outline: .35cqh solid var(--red2); outline-offset: -.35cqh; }
+/* incoming call */
+.call { position: absolute; inset: 0; z-index: 5; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 1.2cqh; background: #1c0204; text-align: center; }
+.frame.ring .call, .frame.oncall .call { display: flex; }
+.call .av { width: 10cqh; height: 10cqh; border-radius: 50%; overflow: hidden; border: .3cqh solid var(--red); position: relative; }
+.call .av img { width: 180%; max-width: none; margin: -10% 0 0 -40%; filter: grayscale(1) contrast(1.4) brightness(.7); }
+.call .av::after { content: ""; position: absolute; inset: 0; background: var(--grain); opacity: .6; mix-blend-mode: screen; animation: grain .3s steps(3) infinite; }
+.call b { font: italic 900 3cqh/1 var(--loud); text-transform: uppercase; letter-spacing: .08em; }
+.call small { font: 600 1.5cqh/1 var(--body); letter-spacing: .2em; color: var(--red2); text-transform: uppercase; }
+.call .btns { display: flex; gap: 1cqh; } .call .btns button { padding: .9cqh 1.4cqh; font: italic 900 1.7cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; background: var(--crim); }
+.call .btns button:first-child { background: var(--bone); color: var(--ink); }
+.frame.oncall .call .btns { display: none; }
+
+/* the big side panel: what the small screen is showing, readable */
+.side { position: absolute; z-index: 4; left: 50cqw; right: 4cqw; top: 8cqh; bottom: 8cqh; display: flex; flex-direction: column; }
+.side .k { font: italic 800 2.2cqh/1 var(--loud); letter-spacing: .36em; text-transform: uppercase; color: var(--red2); }
+.side h3 { margin: .8cqh 0 0; font: italic 900 6cqh/.95 var(--loud); text-transform: uppercase; }
+.side .ph { position: relative; margin-top: 2cqh; flex: 1; min-height: 0; border: .6cqh solid var(--bone); transform: rotate(1.4deg); background: #000; overflow: hidden; box-shadow: 0 2cqh 3cqh rgba(0,0,0,.6); }
+.side .ph img.bg { width: 100%; height: 100%; object-fit: cover; filter: sepia(.35) hue-rotate(-30deg) saturate(1.3) brightness(.9); }
+.side .ph .faces { position: absolute; left: 0; right: 0; bottom: 0; height: 70%; display: flex; justify-content: center; align-items: flex-end; }
+.side .ph .faces img { height: 100%; width: auto; margin: 0 -4%; }
+.side .ph .cap { position: absolute; left: 0; bottom: 0; padding: .8cqh 1.2cqw; background: var(--deep); font: italic 800 2cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; }
+.side .ph.odd img.bg { filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(5) brightness(.55) contrast(1.3); }
+.side .ph .fig { position: absolute; left: 62%; bottom: 8%; width: 7%; height: 46%; background: #050102; border-radius: 45% 45% 10% 10% / 18% 18% 4% 4%; box-shadow: 0 0 2cqh 1cqh rgba(5, 1, 2, .8); }
+.side .ph .fig::before { content: ""; position: absolute; left: 12%; top: -24%; width: 76%; aspect-ratio: 1; border-radius: 50%; background: inherit; }
+.side .ph .todo { position: absolute; right: .8cqw; top: .8cqh; padding: .5cqh .8cqw; background: var(--bone); color: var(--ink); font: italic 900 1.5cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; }
+.side .tr { margin-top: 2cqh; padding: 2cqh 2cqw; background: rgba(10, 3, 4, .9); border-left: .6cqw solid var(--red); font: italic 500 2.8cqh/1.45 var(--body); min-height: 20cqh; }
+.side .tr .meta { display: block; margin-bottom: 1cqh; font: 600 1.6cqh/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--ash); }
+.side .tr.ghost { color: var(--red2); }
+.wave { display: flex; align-items: center; gap: .3cqw; height: 5cqh; margin-top: 1.4cqh; }
+.wave i { flex: 1; background: var(--crim); border-radius: 1px; transition: background .1s; }
+.wave i.on { background: var(--red2); }
+.cur { display: inline-block; width: .5em; height: 1em; background: currentColor; vertical-align: -.1em; animation: blink .8s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.side .hint { margin-top: 1.4cqh; font: 600 1.6cqh/1.4 var(--body); color: var(--ash); letter-spacing: .06em; }
+
+@media (max-width: 720px) {
+  .phone { left: calc(50cqw - 30cqh); top: -3cqh; height: 96cqh; }
+  .side { left: 3cqw; right: 3cqw; top: 57cqh; bottom: 2cqh; padding: 1.4cqh 3cqw; background: rgba(10, 3, 4, .95); border-left: .6cqh solid var(--red); }
+  .side h3 { font-size: 3cqh; margin-top: .4cqh; } .side h3 br { display: none; } .side .k { font-size: 1.3cqh; letter-spacing: .2em; }
+  .side .tr { margin-top: 1cqh; min-height: 0; font-size: 1.9cqh; padding: 0; background: none; border: 0; }
+  .side .ph { margin-top: 1cqh; border-width: .4cqh; } .side .hint { display: none; } .wave { height: 2.6cqh; margin-top: .8cqh; }
+  .scr { font-size: 80%; }
+  .clock { font-size: 4.6cqh; } .lst li { font-size: 1.2cqh; padding: .5cqh .8cqh; } .lst li .tx b { font-size: 1.3cqh; } .lst li .av { width: 2.4cqh; height: 2.4cqh; }
+  .apps button { font-size: 1.1cqh; } .apps button svg { width: 2.4cqh; height: 2.4cqh; }
+  .bar, .soft { font-size: 1.2cqh; } .ttl { font-size: 1.5cqh; } .view { top: 2.8cqh; bottom: 2.6cqh; }
+  .call b { font-size: 2cqh; } .call .av { width: 6cqh; height: 6cqh; } .call .btns button { font-size: 1.2cqh; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="./">‹ All ideas</a>
+  <span class="kick">Equinox · idea 18 · the phone</span>
+  <h1>After <span>midnight</span></h1>
+  <p>The flip phone's own apps: the year in Photos, a Voicemail box of saved messages, and Calls. Flip to the Dark Hour and the phone changes. Arrow keys move, Enter opens, Esc goes back, D flips the hour.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F">
+    <img class="room" src="../../assets/femc/bg/eqx-solar-dormroom-night.webp" alt="">
+    <div class="phone"><img src="../../assets/femc/equinox/art/phone-open.webp" alt="Solar's red flip phone">
+      <div class="scr" id="scr">
+        <div class="bar"><span id="bt">23:58</span><span class="bat" id="bat"><i></i><i></i><i></i><i></i></span></div>
+        <div class="view" id="view"></div>
+        <div class="soft"><button type="button" id="sBack">Back</button><button type="button" id="sOk">Open</button></div>
+        <div class="call" id="call"><small id="cTop">Incoming · —:—</small><div class="av"><img id="cImg" src="" alt=""></div><b id="cName"></b>
+          <div class="btns"><button type="button" id="ans">Answer</button><button type="button" id="dec">Let it ring</button></div></div>
+      </div>
+    </div>
+    <div class="side" id="side"></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl">
+    <span class="lbl">Hour</span>
+    <button type="button" id="hDay" aria-pressed="true">Late night · 23:58</button>
+    <button type="button" id="hDark" aria-pressed="false">The Dark Hour · —:—</button>
+  </div>
+  <div class="ctrl">
+    <span class="lbl">Open</span>
+    <button type="button" data-go="photos">Photos</button>
+    <button type="button" data-go="voice">Voicemail</button>
+    <button type="button" data-go="calls">Calls</button>
+  </div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>Equinox's phone gets three small apps of its own beside Messages and Who's free. They're keepsakes more than tools: the year builds up in them.</p>
+    <ul>
+      <li><b class="opt">1</b><strong>Photos.</strong> One picture per hangout or outing, filed by month with who was there (the place's background plus their faces, or a CG once it exists). Scroll back through the year.</li>
+      <li><b class="opt">2</b><strong>Voicemail.</strong> When Solar misses a call, some people leave a message. She can star one to keep it (a box of ten). Read as a transcript that types out over a drawn waveform: no audio needed, though recorded lines could come later.</li>
+      <li><b class="opt">3</b><strong>Calls.</strong> The log of who called and when. Missed calls are where voicemails come from.</li>
+      <li><b class="opt">DH</b><strong>In the Dark Hour</strong> the screen goes red and flickers, the clock reads —:—, the battery loses a notch, most photos go black, one new voicemail has no name, and at 0:00 the phone rings. What answering does is left open here on purpose (Kat's call).</li>
+    </ul>
+    <p class="art">The messages on this page are mood samples written for it, not story.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none to build (Kat's flip phone, backgrounds and faces are in the game). Optional, 3+ pictures:</p>
+    <ul>
+      <li><b class="opt">1</b>Phone app icons: Photos, Voicemail, Calls, in the phone's silver-on-oxblood style (transparent, one sheet of 3).</li>
+      <li><b class="opt">2</b>Dark Hour versions of a few photos: the same place, empty, with something standing where no one stood (the dark figure here is a drawn stand-in, art to make).</li>
+      <li><b class="opt">3</b>An incoming-call screen picture for the 0:00 call: static over a caller photo (or keep it drawn).</li>
+    </ul>
+    <p><strong>Code:</strong> medium. New tabs in the phone (ui.js openPhone already has tabs), a photo log written when a hangout ends, voicemails as data per link (a few lines each), the 0:00 call as a Dark Hour event.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>
+      1. Should answering the 0:00 call ever do anything (a scene, a Well hint), or stay just creepy?<br>
+      2. Voicemails from links only, or from parents and people at home too?<br>
+      3. Photos: one per hangout automatically, or only when Solar chooses "Take a picture"?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var P = '../../assets/femc/', F = document.getElementById('F'), RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var face = function (id, e) { return P + 'portraits/' + id + '-equinox/' + (e || 'happy') + '.webp'; };
+  var PHOTOS = [
+    { m: 'Apr', bg: 'eqx-shrine-plum', w: ['yukari', 'fuuka'], cap: 'April · plum blossoms' },
+    { m: 'May', bg: 'eqx-cafe-terrace-evening', w: ['minji', 'hanni'], cap: 'May · the terrace' },
+    { m: 'Jun', bg: 'eqx-tennis-courts-rain', w: ['junpei'], cap: 'June · rained out' },
+    { m: 'Jul', bg: 'eqx-guesthouse-roof-summer', w: ['haechan'], cap: 'July · the roof' },
+    { m: 'Aug', bg: 'eqx-seaside-beach-august', w: ['yukari', 'junpei', 'fuuka'], cap: 'August · the beach' },
+    { m: 'Aug', bg: 'eqx-riverside-obon', w: ['jungwon'], cap: 'August · lanterns' },
+    { m: 'Sep', bg: 'eqx-tsukimi', w: ['akihiko', 'shinjiro'], cap: 'September · moon viewing' },
+    { m: 'Oct', bg: 'eqx-cafe-terrace-autumn', w: ['hyein', 'hanni'], cap: 'October · cocoa' },
+    { m: '—', bg: 'iwatodaidorm-hallway', w: [], cap: '—:— · (no one took this)', odd: true }
+  ];
+  var VOICE = [
+    { who: 'yukari', n: 'Yukari', d: '5/2 · 0:24', len: 14, star: true, t: 'Hey, it’s me. Junpei says you left your umbrella at the station. I have it. You owe me a crepe. A big one.' },
+    { who: 'haechan', n: 'Haechan', d: '6/14 · 0:41', len: 11, star: true, t: 'Pick up. … Okay, you’re asleep. Good. Sleep. Call me when you wake up. I don’t care what time.' },
+    { who: 'junpei', n: 'Junpei', d: '7/9 · 23:10', len: 8, t: 'Yo! Emergency. Not a real one. Do we have ramen? Asking for me.' },
+    { who: 'jungwon', n: 'Jungwon', d: '9/3 · 23:52', len: 12, star: true, t: 'It’s Jungwon. I’m outside. Don’t come down if you’re tired. … I’ll wait anyway.' },
+    { who: 'fuuka', n: 'Fuuka', d: '10/1 · 22:30', len: 9, t: 'Sorry, wrong button! … Well, since I called. Goodnight, Solar.' },
+    { who: null, n: '— — —', d: '—:— · 0:12', len: 12, ghost: true, t: '(Rain against a window. Someone breathing, slow. A drip. Then counting, very quietly, under the breath. It stops at thirty-four.)' }
+  ];
+  var CALLS = [
+    { who: 'haechan', n: 'Haechan', d: 'Today · 23:41', k: 'Missed' }, { who: 'minji', n: 'Minji', d: 'Today · 21:05', k: 'Talked 18 min' },
+    { who: 'yukari', n: 'Yukari', d: 'Yesterday · 22:12', k: 'Talked 6 min' }, { who: 'akihiko', n: 'Akihiko', d: 'Mon · 6:02', k: 'Missed' },
+    { who: 'jungwon', n: 'Jungwon', d: 'Sun · 23:52', k: 'Talked 41 min' }
+  ];
+  var dh = false, app = 'home', sel = 0, timer, typing, rang = false, answered = false;
+  var ICON = {
+    photos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14"/><circle cx="9" cy="10" r="2"/><path d="M3 17l6-5 4 3 3-2 5 4"/></svg>',
+    voice: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6.5" cy="13" r="3.5"/><circle cx="17.5" cy="13" r="3.5"/><path d="M6.5 16.5h11"/></svg>',
+    calls: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>'
+  };
+  var APPS = ['photos', 'voice', 'calls'];
+  function voiceList() { return VOICE.filter(function (v) { return !v.ghost || dh; }); }
+  function callList() { var c = CALLS.slice(); if (rang) c.unshift({ who: 'haechan', n: answered ? 'Haechan?' : 'Haechan?', d: '—:—', k: answered ? 'Talked —:—' : 'Missed', ghost: true }); return c; }
+  function av(who) { return who ? '<span class="av"><img src="' + face(who, 'neutral') + '" alt=""></span>' : '<span class="av none">?</span>'; }
+  function len() { return app === 'photos' ? PHOTOS.length : app === 'voice' ? voiceList().length : app === 'calls' ? callList().length : 3; }
+  function paint() {
+    var v = document.getElementById('view'), s = '';
+    document.getElementById('bt').textContent = dh ? '—:—' : '23:58';
+    document.getElementById('bat').innerHTML = '<i></i><i></i><i' + (dh ? ' class="off"' : '') + '></i><i' + (dh ? ' class="off"' : '') + '></i>';
+    if (app === 'home') {
+      s = '<div class="clock">' + (dh ? '—:—' : '23:58') + '<small>' + (dh ? 'the clock isn’t counting' : 'Thu 10/14 · rain') + '</small></div><div class="apps">' +
+        APPS.map(function (a, i) { var n = a === 'voice' ? (dh ? 1 : 0) : a === 'calls' && (dh || rang) ? 1 : 0;
+          return '<button type="button" data-app="' + a + '" class="' + (i === sel ? 'sel' : '') + '">' + ICON[a] + (a === 'voice' ? 'Voicemail' : a.charAt(0).toUpperCase() + a.slice(1)) + (n ? '<span class="dot">' + n + '</span>' : '') + '</button>'; }).join('') + '</div>';
+    } else if (app === 'photos') {
+      s = '<div class="ttl">Photos · this year</div><div class="grid">' + PHOTOS.map(function (p, i) {
+        return '<button type="button" data-i="' + i + '" class="' + (i === sel ? 'sel ' : '') + (p.odd ? 'odd' : '') + '"' + (p.odd && !dh ? ' hidden' : '') + '><img src="' + P + 'bg/' + p.bg + '.webp" alt=""><span>' + p.m + '</span></button>'; }).join('') + '</div>';
+    } else if (app === 'voice') {
+      s = '<div class="ttl">Voicemail · saved</div><ul class="lst">' + voiceList().map(function (m, i) {
+        return '<li data-i="' + i + '" class="' + (i === sel ? 'sel ' : '') + (m.ghost ? 'ghost' : '') + '">' + av(m.who) + '<span class="tx"><b>' + m.n + '</b><span>' + m.d + '</span></span><span class="st">' + (m.star ? '★' : m.ghost ? '' : '☆') + '</span></li>'; }).join('') + '</ul>';
+    } else {
+      s = '<div class="ttl">Calls</div><ul class="lst">' + callList().map(function (c, i) {
+        return '<li data-i="' + i + '" class="' + (i === sel ? 'sel ' : '') + (c.ghost ? 'ghost' : '') + '">' + av(c.who) + '<span class="tx"><b>' + c.n + '</b><span>' + c.k + ' · ' + c.d + '</span></span></li>'; }).join('') + '</ul>';
+    }
+    v.innerHTML = s;
+    document.getElementById('sBack').style.visibility = app === 'home' ? 'hidden' : '';
+    side();
+  }
+  function side() {
+    var el = document.getElementById('side'); clearInterval(typing);
+    if (app === 'home') {
+      el.innerHTML = '<span class="k">' + (dh ? 'The Dark Hour' : 'Late night · the dorm') + '</span><h3>' + (dh ? 'The phone<br>is still on' : 'Solar’s<br>phone') + '</h3>' +
+        '<div class="tr' + (dh ? ' ghost' : '') + '">' + (dh ? 'Everything electric should be dead. The phone isn’t. The battery drops a notch, the screen flickers, and the clock has stopped counting. Wait a moment.' : 'Photos, Voicemail, Calls. Pick one on the phone (arrows and Enter, or tap).') + '</div><p class="hint">Keys: ← → ↑ ↓ move · Enter open · Esc back · D flip the hour</p>';
+      return;
+    }
+    if (app === 'photos') {
+      var p = PHOTOS[sel] || PHOTOS[0], dark = dh && !p.odd;
+      el.innerHTML = '<span class="k">Photos · ' + (p.odd ? '—:—' : p.m) + '</span><h3>' + (dark ? 'Too dark<br>to see' : p.cap.split(' · ')[1] || p.cap) + '</h3>' +
+        '<div class="ph' + (p.odd ? ' odd' : '') + '"><img class="bg" src="' + P + 'bg/' + p.bg + '.webp" alt=""' + (dark ? ' style="filter:brightness(.06)"' : '') + '>' +
+        (dark ? '' : '<div class="faces">' + p.w.map(function (w) { return '<img src="' + face(w) + '" alt="">'; }).join('') + '</div>') +
+        (p.odd ? '<i class="fig"></i><span class="todo">art to make</span>' : '') + '<span class="cap">' + (dark ? '— — —' : p.cap) + '</span></div>';
+      return;
+    }
+    if (app === 'calls') {
+      var c = callList()[sel] || callList()[0];
+      el.innerHTML = '<span class="k">Calls</span><h3>' + c.n + '</h3><div class="tr' + (c.ghost ? ' ghost' : '') + '"><span class="meta">' + c.k + ' · ' + c.d + '</span>' +
+        (c.ghost ? 'The log says this call came from his number, at a time the clock never showed.' : c.k === 'Missed' ? 'A missed call. Sometimes they leave a voicemail; sometimes they just text “nvm”.' : 'Call back (in the game: a short call scene, once a day).') + '</div>';
+      return;
+    }
+    var m = voiceList()[sel] || voiceList()[0], bars = '';
+    for (var i = 0; i < 40; i++) bars += '<i style="height:' + Math.round(20 + 80 * Math.abs(Math.sin(i * 1.7 + m.len)) * (m.ghost ? .35 : 1)) + '%"></i>';
+    el.innerHTML = '<span class="k">Voicemail · ' + m.d + '</span><h3>' + m.n + '</h3><div class="wave" id="wave">' + bars + '</div><div class="tr' + (m.ghost ? ' ghost' : '') + '" id="tx"></div>' +
+      '<p class="hint">' + (m.ghost ? 'This one can’t be starred or deleted.' : m.star ? '★ Kept. Solar can keep ten.' : '☆ Enter again to keep it.') + '</p>';
+    var tx = document.getElementById('tx'), w = document.querySelectorAll('#wave i'), k = 0;
+    if (RM) { tx.textContent = m.t; return; }
+    typing = setInterval(function () { k += 2; tx.innerHTML = m.t.slice(0, k) + '<span class="cur"></span>';
+      var on = Math.floor(k / m.t.length * w.length); w.forEach(function (b, j) { b.classList.toggle('on', j < on); });
+      if (k >= m.t.length) { clearInterval(typing); tx.textContent = m.t; } }, 28);
+  }
+  function open() {
+    if (app === 'home') { app = APPS[sel]; sel = app === 'photos' && dh ? PHOTOS.length - 1 : 0; }
+    else if (app === 'voice') { var m = voiceList()[sel]; if (m && !m.ghost && document.getElementById('tx') && document.getElementById('tx').textContent === m.t) m.star = !m.star; }
+    paint();
+  }
+  function back() { if (app !== 'home') { sel = APPS.indexOf(app); app = 'home'; paint(); } }
+  function move(d) { var n = len(), cols = app === 'photos' || app === 'home' ? 3 : 1, step = d === 'l' ? -1 : d === 'r' ? 1 : d === 'u' ? -cols : cols;
+    if (cols === 1 && (d === 'l' || d === 'r')) return;
+    var t = sel + step; if (app === 'photos' && !dh && t === PHOTOS.length - 1) return; if (t >= 0 && t < n) { sel = t; paint(); } }
+  function setDark(on) {
+    dh = on; F.classList.toggle('dh', dh); clearTimeout(timer); F.classList.remove('ring', 'oncall');
+    document.getElementById('hDay').setAttribute('aria-pressed', !dh); document.getElementById('hDark').setAttribute('aria-pressed', dh);
+    if (app === 'photos' && sel === PHOTOS.length - 1 && !dh) sel = 0;
+    if (dh && !rang) timer = setTimeout(ring, RM ? 600 : 2200);
+    sel = Math.min(sel, len() - 1); paint();
+  }
+  function ring() {
+    document.getElementById('cName').textContent = 'Haechan';
+    document.getElementById('cImg').src = face('haechan', 'neutral');
+    document.getElementById('cTop').textContent = 'Incoming · —:—';
+    F.classList.add('ring'); rang = true;
+  }
+  document.getElementById('ans').addEventListener('click', function () {
+    F.classList.remove('ring'); F.classList.add('oncall'); answered = true;
+    document.getElementById('cTop').textContent = 'Connected · —:—';
+    var el = document.getElementById('side'); clearInterval(typing);
+    el.innerHTML = '<span class="k">Calls · —:—</span><h3>On the line</h3><div class="tr ghost">(Nothing. Not static: a room, very quiet. Then Solar’s own voice, a second late: “Hello?”)</div><p class="hint">Hangs up by itself. Esc to close.</p>';
+    setTimeout(function () { F.classList.remove('oncall'); paint(); }, RM ? 2500 : 5200);
+  });
+  document.getElementById('dec').addEventListener('click', function () { F.classList.remove('ring'); app = 'calls'; sel = 0; paint(); });
+  document.getElementById('view').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-app],[data-i]'); if (!b) return;
+    var i = b.dataset.app ? APPS.indexOf(b.dataset.app) : +b.dataset.i;
+    if (i === sel || b.dataset.app) { sel = i; open(); } else { sel = i; paint(); } });
+  document.getElementById('sOk').addEventListener('click', open);
+  document.getElementById('sBack').addEventListener('click', back);
+  document.getElementById('hDay').addEventListener('click', function () { setDark(false); });
+  document.getElementById('hDark').addEventListener('click', function () { setDark(true); });
+  document.querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () { app = b.dataset.go; sel = app === 'photos' && dh ? PHOTOS.length - 1 : 0; paint(); }); });
+  document.addEventListener('keydown', function (e) {
+    var k = e.key, map = { ArrowLeft: 'l', ArrowRight: 'r', ArrowUp: 'u', ArrowDown: 'd' };
+    if (map[k]) { move(map[k]); e.preventDefault(); }
+    else if (k === 'Enter' && e.target.tagName !== 'BUTTON') { if (F.classList.contains('ring')) document.getElementById('ans').click(); else open(); e.preventDefault(); }
+    else if (k === 'Escape' || k === 'Backspace') { if (F.classList.contains('ring')) document.getElementById('dec').click(); else if (F.classList.contains('oncall')) { F.classList.remove('oncall'); paint(); } else back(); e.preventDefault(); }
+    else if (k === 'd' || k === 'D') setDark(!dh);
+  });
+  paint();
+})();
+</script>
+</body>
+</html>

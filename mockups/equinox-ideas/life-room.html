@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Solar's Room</title>
+<!-- DESIGN MOCKUP ONLY (Nov 27 2026). Card 16, life sim: Solar's room changes over the year. Things people give her collect on
+     a shelf, photos of the year go up on the wall, the window shows the season, the desk calendar turns; Day / Night / Dark Hour.
+     Click a spot in the room for its close-up. A: keepsakes place themselves; B: Solar arranges the shelf. The room is Kat's
+     eqx-solar-dormroom-day / -night; the shelf, keepsakes, photos and weather are drawn on top (stand-ins for art to make).
+     Who gives what is a placeholder (small, story-free); photos are existing backgrounds of places, never story CGs. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.scene { position: absolute; inset: 0; z-index: 1; }
+.scene > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: filter .6s, opacity .5s; }
+.scene > img.nt { opacity: 0; }
+.frame.night .scene > img.nt { opacity: 1; }
+.frame.dh .scene > img { filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(4.5) brightness(.42) contrast(1.35); }
+.frame.dh .scene > img.nt { opacity: 1; }
+/* hotspots */
+.hot { position: absolute; z-index: 5; border: .25cqh dashed transparent; border-radius: .6cqw; transition: border-color .2s, background .2s; }
+.hot:hover, .hot:focus-visible, .hot.on { border-color: var(--red2); background: rgba(215, 16, 44, .1); }
+.hot span { position: absolute; left: 50%; top: 100%; transform: translate(-50%, .6cqh); white-space: nowrap; padding: .4cqh .7cqw .3cqh; background: var(--bone); color: var(--deep);
+  font: italic 900 1.7cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; opacity: 0; transition: opacity .2s; pointer-events: none; clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%); }
+.hot:hover span, .hot:focus-visible span, .hot.on span { opacity: 1; }
+.frame.hints .hot { border-color: rgba(255, 90, 95, .45); } .frame.hints .hot span { opacity: .85; }
+/* the window */
+.win { position: absolute; left: 55.4%; top: 4.8%; width: 17.6%; height: 32%; z-index: 2; overflow: hidden; pointer-events: none; }
+.win .tint { position: absolute; inset: 0; mix-blend-mode: color; transition: background .6s; }
+.win .moon { position: absolute; right: 16%; top: 14%; width: 4.4cqh; height: 4.4cqh; border-radius: 50%; background: var(--red); box-shadow: 0 0 3cqh 1cqh rgba(215, 16, 44, .6); opacity: 0; transition: opacity .6s; }
+.frame.dh .win .moon { opacity: 1; }
+.win i { position: absolute; top: -10%; display: block; }
+.win i.rain { width: .14cqw; height: 3cqh; background: rgba(246, 239, 233, .5); animation: fall .6s linear infinite; }
+.win i.snow { width: .6cqh; height: .6cqh; border-radius: 50%; background: var(--bone); animation: fall 5s linear infinite; }
+.win i.petal { width: .9cqh; height: .6cqh; border-radius: 60% 0; background: #e98a96; animation: drift 6s linear infinite; }
+.win i.leaf { width: 1cqh; height: .7cqh; border-radius: 0 70%; background: var(--crim); animation: drift 5s linear infinite; }
+.frame.dh .win i { animation-play-state: paused; }
+@keyframes fall { to { transform: translateY(40cqh); } }
+@keyframes drift { 25% { transform: translate(1.4cqw, 9cqh) rotate(120deg); } 50% { transform: translate(-.6cqw, 19cqh) rotate(220deg); } 100% { transform: translate(1cqw, 40cqh) rotate(400deg); } }
+/* the shelf on the wall right of the window */
+.shelf { position: absolute; left: 76.8%; width: 12.6%; z-index: 3; height: 5.6%; pointer-events: none; }
+.shelf::after { content: ""; position: absolute; left: -2%; right: -2%; bottom: 0; height: .9cqh; background: linear-gradient(#5a2a1c, #2a0f0c); box-shadow: 0 .8cqh 1cqh rgba(0, 0, 0, .55); }
+.shelf.s1 { top: 14.5%; } .shelf.s2 { top: 27.5%; }
+.shelf .row { position: absolute; left: 0; right: 0; bottom: .9cqh; display: flex; justify-content: space-around; align-items: flex-end; }
+.ks { width: 1.95cqw; height: 4cqh; display: flex; align-items: flex-end; justify-content: center; }
+.ks svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 .3cqh .3cqh rgba(0, 0, 0, .7)); }
+.ks.new svg { animation: pop .6s var(--tick) both; }
+@keyframes pop { from { transform: translateY(-3cqh) scale(.4); opacity: 0; } }
+.frame.dh .shelf .ks svg { filter: drop-shadow(-1.2cqw .4cqh .2cqh rgba(0, 0, 0, .85)); }
+/* photos on the wall between the desk and the curtain */
+.photos { position: absolute; left: 38.6%; top: 5%; width: 8.4%; height: 26%; z-index: 3; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 15.5%; gap: 1.6% 8%; pointer-events: none; }
+.ph { background: #f3ece4; padding: 6% 6% 18%; box-shadow: 0 .3cqh .6cqh rgba(0, 0, 0, .6); }
+.ph:nth-child(odd) { rotate: -5deg; } .ph:nth-child(3n) { rotate: 4deg; }
+.ph b { display: block; width: 100%; height: 100%; background: center / cover no-repeat; filter: sepia(.5) saturate(1.2) brightness(.85); }
+.ph.new { animation: pin .5s var(--tick) both; }
+@keyframes pin { from { transform: scale(1.8); opacity: 0; } }
+.frame.dh .ph { background: #2a1210; } .frame.dh .ph b { opacity: 0; }
+/* the desk calendar */
+.cal { position: absolute; left: 25.6%; top: 33.2%; width: 3.4%; height: 7%; z-index: 3; background: #f3ece4; transform: skewY(-6deg); box-shadow: 0 .3cqh .5cqh rgba(0, 0, 0, .6); text-align: center; pointer-events: none; }
+.cal::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 26%; background: var(--crim); }
+.cal b { position: relative; display: block; padding-top: 30%; font: italic 900 2cqh/1 var(--loud); color: var(--crim); }
+.cal small { display: block; font: 700 1cqh/1 var(--body); letter-spacing: .1em; color: #2a0f0c; }
+/* close-up panel */
+.close { position: absolute; z-index: 20; top: 5cqh; bottom: 13cqh; width: 33cqw; background: rgba(18, 4, 6, .94); border: .2cqh solid var(--crim); padding: 2cqh 1.6cqw; overflow: auto;
+  transform: translateX(-110%); transition: transform .4s var(--swing); left: 1.6cqw; }
+.close.r { left: auto; right: 1.6cqw; transform: translateX(110%); }
+.close.on { transform: none; }
+.close h3 { margin: 0; font: italic 900 4.4cqh/1 var(--loud); text-transform: uppercase; } .close h3 span { color: var(--red); }
+.close .k { margin: .6cqh 0 1.6cqh; font: 600 1.5cqh/1.3 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--ash); }
+.close p { margin: 0 0 1.2cqh; font: 500 2cqh/1.45 var(--body); color: #e4d6d0; }
+.close p em { color: var(--red2); font-style: normal; font-weight: 600; }
+.close .x { position: absolute; right: 1cqw; top: 1.2cqh; font: italic 900 2.4cqh/1 var(--loud); color: var(--ash); } .close .x:hover { color: var(--bone); }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1cqh .8cqw; }
+.slot { position: relative; aspect-ratio: 1; background: var(--deep); border: .2cqh solid var(--blood); display: flex; align-items: center; justify-content: center; padding: 14%; }
+.slot svg { width: 100%; height: 100%; overflow: visible; }
+.slot.empty { border-style: dashed; opacity: .55; }
+.slot.empty::after { content: attr(data-m); position: absolute; bottom: .5cqh; font: italic 800 1.3cqh/1 var(--loud); letter-spacing: .12em; color: var(--ash); }
+.slot:hover, .slot.sel { border-color: var(--red2); }
+.slot.sel { background: rgba(215, 16, 44, .18); }
+.slot.arr { cursor: pointer; }
+.tagline { margin-top: 1.4cqh; min-height: 7cqh; padding: 1cqh 1cqw; background: var(--bone); color: var(--deep); font: italic 600 1.9cqh/1.35 var(--body); transform: rotate(-.6deg); }
+.tagline b { color: var(--crim); }
+.pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4cqh 1cqw; }
+.pgrid figure { margin: 0; background: #f3ece4; padding: 5% 5% 0; box-shadow: 0 .4cqh .8cqh rgba(0, 0, 0, .5); }
+.pgrid figure:nth-child(odd) { rotate: -2deg; } .pgrid figure:nth-child(3n) { rotate: 2.5deg; }
+.pgrid figure b { display: block; aspect-ratio: 1; background: center / cover no-repeat; filter: sepia(.45) saturate(1.2) brightness(.9); }
+.pgrid figcaption { padding: .6cqh 0 .8cqh; font: italic 700 1.4cqh/1.1 var(--loud); color: #2a0f0c; text-align: center; }
+.frame.dh .pgrid figure b { background-image: none !important; background: #2a1210; }
+.frame.dh .pgrid figcaption { color: var(--crim); }
+.bigcal { display: inline-block; width: 16cqh; text-align: center; background: #f3ece4; color: #2a0f0c; box-shadow: 0 .6cqh 1.2cqh rgba(0, 0, 0, .5); margin: 0 0 1.6cqh; }
+.bigcal::before { content: ""; display: block; height: 3cqh; background: var(--crim); }
+.bigcal b { display: block; font: italic 900 6cqh/1.1 var(--loud); color: var(--crim); }
+.bigcal small { display: block; padding-bottom: 1cqh; font: 700 1.5cqh/1 var(--body); letter-spacing: .2em; text-transform: uppercase; }
+/* months */
+.months { position: absolute; left: 1.6cqw; right: 1.6cqw; bottom: 2.4cqh; z-index: 15; display: flex; gap: .3cqw; }
+.months button { flex: 1; padding: 1cqh 0 .8cqh; background: rgba(18, 4, 6, .9); border: .2cqh solid var(--blood); text-align: center; font: italic 800 2cqh/1 var(--loud); letter-spacing: .06em; text-transform: uppercase; }
+.months button small { display: block; margin-top: .3cqh; font: 600 1.1cqh/1 var(--body); letter-spacing: .08em; color: var(--ash); }
+.months button:hover { border-color: var(--red); }
+.months button[aria-pressed="true"] { background: var(--red); color: var(--ink); border-color: var(--red); } .months button[aria-pressed="true"] small { color: var(--deep); }
+.label { position: absolute; z-index: 15; left: 1.6cqw; bottom: 9.6cqh; padding: .8cqh 1.2cqw .6cqh; background: rgba(10, 3, 4, .85); border-left: .5cqh solid var(--red); font: italic 800 2.1cqh/1.2 var(--loud); letter-spacing: .08em; text-transform: uppercase; max-width: 60cqw; }
+.label small { font: 500 1.6cqh/1.3 var(--body); letter-spacing: .02em; text-transform: none; color: #e4d6d0; display: block; }
+.frame.pan .label { opacity: 0; } .label { transition: opacity .3s; }
+.stand { position: absolute; z-index: 15; right: 1.6cqw; top: 1.6cqh; padding: .5cqh .8cqw .4cqh; border: .2cqh dashed var(--red2); font: italic 800 1.4cqh/1 var(--loud); letter-spacing: .16em; text-transform: uppercase; color: var(--red2); background: rgba(10, 3, 4, .7); }
+@media (max-width: 720px) {
+  .scene { inset: 0 0 auto 0; height: auto; aspect-ratio: 16 / 9; }
+  .close, .close.r { left: 2cqw; right: 2cqw; width: auto; top: auto; bottom: 10cqh; height: 52cqh; transform: translateY(115%); }
+  .close.on { transform: none; }
+  .close h3 { font-size: 2.6cqh; } .close p { font-size: 1.5cqh; } .close .k { font-size: 1.1cqh; }
+  .grid, .pgrid { grid-template-columns: repeat(4, 1fr); }
+  .tagline { font-size: 1.4cqh; } .pgrid figcaption { font-size: 1cqh; }
+  .months { flex-wrap: wrap; bottom: 1.4cqh; } .months button { flex: 0 0 calc(16.66% - .3cqw); font-size: 1.4cqh; } .months button small { display: none; }
+  .label { top: 43cqh; bottom: auto; left: 2cqw; right: 2cqw; max-width: none; font-size: 1.6cqh; } .label small { font-size: 1.3cqh; }
+  .ks { width: 1.95cqw; height: 1.8cqh; } .cal b { font-size: 1cqh; } .cal small { display: none; }
+  .hot span { font-size: 1.1cqh; }
+  .stand { font-size: 1cqh; }
+  .ph { padding: 4%; }
+}
+.take { max-width: 1240px; margin: 0 auto; padding: 0 16px 70px; }
+.take > div { border: 1px solid var(--crim); background: var(--deep); padding: 20px 22px; display: grid; grid-template-columns: 1.3fr .6fr 1fr; gap: 18px 30px; }
+@media (max-width: 860px) { .take > div { grid-template-columns: 1fr; } }
+.take h2 { grid-column: 1 / -1; margin: 0; font: italic 900 26px/1 var(--loud); letter-spacing: .04em; text-transform: uppercase; color: var(--red2); }
+.take h3 { margin: 0 0 8px; font: italic 800 15px/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--ash); }
+.take ul, .take ol { margin: 0; padding-left: 18px; } .take li { font-size: 15px; line-height: 1.45; color: #e4d6d0; margin-bottom: 6px; } .take li b { color: var(--bone); }
+.take .size { font: italic 900 34px/1 var(--loud); color: var(--red); text-transform: uppercase; } .take p { margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: #e4d6d0; }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="./">‹ All ideas</a>
+  <span class="kick">Equinox · life sim · card 16</span>
+  <h1>Solar's <span>room</span></h1>
+  <p>The room fills up as the year does: things people give her on the shelf, photos on the wall, the season in the window. By March it looks lived in.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F">
+    <div class="scene" id="scene">
+      <img src="../../assets/femc/bg/eqx-solar-dormroom-day.webp" alt="Solar's room">
+      <img class="nt" src="../../assets/femc/bg/eqx-solar-dormroom-night.webp" alt="">
+      <div class="win" id="win"><div class="tint" id="tint"></div><div class="moon"></div></div>
+      <div class="shelf s1"><div class="row" id="row1"></div></div>
+      <div class="shelf s2"><div class="row" id="row2"></div></div>
+      <div class="photos" id="photos"></div>
+      <div class="cal" id="cal"></div>
+      <button type="button" class="hot" data-h="shelf" style="left:75.5%;top:6%;width:15.5%;height:28%"><span>The shelf</span></button>
+      <button type="button" class="hot" data-h="wall" style="left:37.8%;top:3.5%;width:10%;height:29%"><span>Photos</span></button>
+      <button type="button" class="hot" data-h="window" style="left:55%;top:4%;width:18.6%;height:34%"><span>The window</span></button>
+      <button type="button" class="hot" data-h="desk" style="left:23%;top:28%;width:23%;height:24%"><span>The desk</span></button>
+      <button type="button" class="hot" data-h="bed" style="left:66%;top:44%;width:24%;height:22%"><span>The bed</span></button>
+    </div>
+    <span class="stand">Shelf · keepsakes · photos: drawn stand-ins</span>
+    <aside class="close" id="close" aria-live="polite"></aside>
+    <div class="label" id="label"></div>
+    <div class="months" id="months"></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl">
+    <span class="lbl">Time</span>
+    <button type="button" data-t="day" aria-pressed="true">Day</button>
+    <button type="button" data-t="night" aria-pressed="false">Night</button>
+    <button type="button" data-t="dh" aria-pressed="false">Dark Hour</button>
+    <span class="lbl" style="margin-left:12px">Shelf</span>
+    <button type="button" data-v="a" aria-pressed="true">A · Places itself</button>
+    <button type="button" data-v="b" aria-pressed="false">B · She arranges it</button>
+    <button type="button" id="hints" aria-pressed="false">Show spots</button>
+  </div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>The dorm-room screen Solar wakes up and goes to bed in, made to keep the year. A keepsake from a friend lands on the shelf the day she gets it; a photo goes up on the wall after each big day out (festival, beach, snow); the window shows the season and the weather the calendar already rolls; the desk calendar turns. Click a spot for its close-up: the shelf says who gave what and when, the wall shows every photo large.</p>
+    <h2>How it would play</h2>
+    <p>Keepsakes come from things that already happen: a link reaching a rank, a birthday, a holiday invite. Photos come from places visited on dates the calendar marks. Nothing here changes the story; it's the room remembering. In the <strong>Dark Hour</strong> the room goes red, the photos are blank on the wall, the shadows on the shelf fall the wrong way and the moon in the window is red.</p>
+    <p class="art">Who gives what below is a placeholder to show the idea; Kat would pick each keepsake.</p>
+  </div>
+  <div>
+    <h2>The two shelves</h2>
+    <ul>
+      <li><b class="opt">A</b><strong>Places itself.</strong> Each keepsake takes the next spot in the order she got it. No fuss; the shelf reads like a timeline.</li>
+      <li><b class="opt">B</b><strong>She arranges it.</strong> Open the shelf, pick a keepsake, pick a spot: Solar decides who sits next to whom. Small, and a little telling.</li>
+    </ul>
+  </div>
+</section>
+<section class="take"><div>
+  <h2>What it would take</h2>
+  <div>
+    <h3>Art</h3>
+    <ul>
+      <li><b>Room plates without boxes</b>: Solar's room day / night once she's unpacked (May on), same framing as Kat's two. 2 pictures.</li>
+      <li><b>Dark Hour room</b>: the same room in the blood-red hour, red moon in the window. 1 picture.</li>
+      <li><b>Empty wall shelf</b> painted into the room (two planks right of the window) so keepsakes can stand on it. Part of the plates above.</li>
+      <li><b>Keepsake icons</b>: one small transparent object per gift, painted (charm, crane, film roll, hoodie, guitar pick…). About 20-30.</li>
+      <li><b>Season windows</b>: the window view in spring petals, rain, summer haze, autumn, snow (transparent, sized to the window). 5 pictures.</li>
+      <li><b>Optional photo prints</b>: the wall photos as candid snapshots with the cast in them, instead of the empty place backgrounds. One per photo day, about 12.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Code</h3>
+    <span class="size">Small-medium</span>
+    <p>A room screen layered on the dorm's evening screen; keepsakes and photos are flags set by existing rank / holiday / outing events, read in order.</p>
+  </div>
+  <div>
+    <h3>Questions for Kat</h3>
+    <ol>
+      <li>Shelf A (places itself) or B (she arranges it)?</li>
+      <li>Wall photos: empty places, or candid photos with people in them (more art)?</li>
+      <li>Should the room carry over from Solstice (a few old keepsakes already on the shelf on day one) or start bare?</li>
+    </ol>
+  </div>
+</div></section>
+<script>
+(function () {
+  var BG = '../../assets/femc/bg/';
+  var MON = ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'];
+  var SEASON = [
+    ['petal', 'rgba(255,140,160,.25)', 'Cherry blossom', 'Moving-in boxes still taped by the bed.'],
+    ['', 'rgba(255,200,180,.12)', 'Clear', 'Unpacked. The room starts to look like hers.'],
+    ['rain', 'rgba(120,40,50,.35)', 'Rainy season', 'It’s rained eleven days running.'],
+    ['rain', 'rgba(140,40,40,.2)', 'End of the rains', 'Exams, then summer.'],
+    ['', 'rgba(255,120,60,.3)', 'Summer heat', 'The window stays open all night.'],
+    ['', 'rgba(200,80,80,.15)', 'Harvest moon', 'Cooler nights.'],
+    ['leaf', 'rgba(180,40,30,.3)', 'Autumn leaves', 'The persimmon at the Oka house is turning.'],
+    ['leaf', 'rgba(110,30,30,.35)', 'Late autumn', 'Dark by five.'],
+    ['snow', 'rgba(200,190,200,.25)', 'First snow', 'Frost on the glass in the mornings.'],
+    ['snow', 'rgba(180,180,200,.3)', 'Deep winter', 'New Year cards on the desk.'],
+    ['snow', 'rgba(160,150,170,.3)', 'Late snow', 'The last cold month.'],
+    ['petal', 'rgba(230,120,150,.25)', 'Plum blossom', 'The last month of the year. The shelf is full.']
+  ];
+  var PHOTOS = [
+    [0, 'gekkoukanhigh.webp', 'First day back'], [1, 'iwatodaidorm-roof-evening.webp', 'The dorm roof'], [2, 'iwatodai-strip-rain.webp', 'Rainy strip'],
+    [3, 'eqx-seaside-beach-august.webp', 'The beach'], [4, 'eqx-riverside-obon.webp', 'Obon lanterns'], [5, 'eqx-tsukimi.webp', 'Moon viewing'],
+    [6, 'gekkoukan-culture-festival.webp', 'Culture festival'], [7, 'eqx-harbor-november.webp', 'The harbor'], [8, 'paulownia-atrium-christmas.webp', 'Christmas lights'],
+    [9, 'naganaki-shrine-newyear.webp', 'New Year'], [10, 'eqx-shrine-steps-snow.webp', 'Snow on the steps'], [11, 'eqx-shrine-plum.webp', 'Plum blossoms']
+  ];
+  /* keepsakes: m = month index, from, what, line. Icons are drawn stand-ins. */
+  var R = '#d7102c', B = '#f6efe9', K = '#2a0509';
+  var IC = {
+    mascot: '<ellipse cx="12" cy="15" rx="7" ry="7" fill="' + B + '"/><circle cx="12" cy="7" r="5" fill="' + B + '"/><circle cx="10" cy="7" r=".9" fill="' + K + '"/><circle cx="14" cy="7" r=".9" fill="' + K + '"/><path d="M7 4 L8 1 L10 3 M17 4 L16 1 L14 3" stroke="' + B + '" stroke-width="1.4" fill="none"/>',
+    ball: '<circle cx="12" cy="16" r="6" fill="#c8b8a0"/><path d="M7 13 C10 15, 14 15, 17 13 M7 19 C10 17,14 17,17 19" stroke="' + B + '" stroke-width="1" fill="none"/>',
+    clip: '<rect x="4" y="15" width="16" height="5" rx="2" fill="' + R + '"/><circle cx="18" cy="17.5" r="2.4" fill="' + B + '"/>',
+    baseball: '<circle cx="12" cy="15" r="7" fill="' + B + '"/><path d="M7 10 C10 13,10 17,7 20 M17 10 C14 13,14 17,17 20" stroke="' + R + '" stroke-width="1" fill="none" stroke-dasharray="1 .8"/>',
+    film: '<rect x="7" y="8" width="10" height="13" rx="1.5" fill="#1e0d0a" stroke="' + B + '"/><rect x="9" y="5" width="6" height="3" fill="' + B + '"/><rect x="7" y="12" width="10" height="4" fill="' + R + '"/>',
+    charm: '<path d="M12 2 L12 7" stroke="' + R + '" stroke-width="1.2"/><rect x="7" y="7" width="10" height="14" rx="2" fill="' + R + '"/><rect x="9" y="10" width="6" height="8" fill="' + B + '"/>',
+    crane: '<path d="M2 18 L11 12 L13 4 L15 12 L22 18 L12 15 Z" fill="' + B + '"/><path d="M13 4 L11 2" stroke="' + B + '" stroke-width="1.2"/>',
+    polish: '<rect x="8" y="12" width="8" height="9" rx="2" fill="' + R + '"/><rect x="10" y="5" width="4" height="7" fill="#1e0d0a" stroke="' + B + '" stroke-width=".6"/>',
+    shaker: '<path d="M7 7 L17 7 L16 21 L8 21 Z" fill="#3a1418" stroke="' + B + '"/><rect x="6.5" y="4" width="11" height="3" fill="' + R + '"/>',
+    stick: '<rect x="10.5" y="11" width="3" height="10" fill="#1e0d0a" stroke="' + B + '" stroke-width=".6"/><circle cx="12" cy="7" r="5" fill="' + R + '"/><circle cx="12" cy="7" r="2.6" fill="' + B + '"/>',
+    pen: '<rect x="3" y="17" width="18" height="2.4" rx="1" fill="#1e0d0a" stroke="' + B + '" stroke-width=".6"/><path d="M21 17 L23 18.2 L21 19.4 Z" fill="' + B + '"/><rect x="6" y="16.4" width="3" height="3.6" fill="' + R + '"/>',
+    persimmon: '<circle cx="12" cy="15" r="6.5" fill="#c43a1a"/><path d="M9 9 L12 10.5 L15 9 L13.5 11 L12 10.5 L10.5 11 Z" fill="#3a1408"/>',
+    pick: '<path d="M6 10 C6 6, 18 6, 18 10 C18 14, 14 19, 12 21 C10 19, 6 14, 6 10 Z" fill="' + R + '" stroke="' + B + '" stroke-width=".8"/>',
+    beanie: '<path d="M5 19 C5 9, 19 9, 19 19 Z" fill="#5a1a1e"/><rect x="4" y="17" width="16" height="4" fill="#3a0e12" stroke="' + B + '" stroke-width=".5"/><circle cx="12" cy="8" r="2" fill="' + B + '"/>',
+    hoodie: '<path d="M3 21 L5 12 L9 10 C10 12, 14 12, 15 10 L19 12 L21 21 Z" fill="#1e0d0a" stroke="' + B + '" stroke-width=".8"/><path d="M11 13 L11 17 M13 13 L13 17" stroke="' + B + '" stroke-width=".6"/>',
+    tea: '<rect x="7" y="9" width="10" height="12" rx="1" fill="' + R + '" stroke="' + B + '" stroke-width=".6"/><rect x="6.5" y="7" width="11" height="2.4" fill="' + B + '"/><circle cx="12" cy="15" r="2" fill="' + B + '"/>',
+    sticker: '<path d="M12 5 L14.4 10.4 L20 11 L15.8 14.6 L17 20 L12 17.2 L7 20 L8.2 14.6 L4 11 L9.6 10.4 Z" fill="' + R + '" stroke="' + B + '" stroke-width="1"/>',
+    matches: '<rect x="6" y="11" width="12" height="10" fill="#1e0d0a" stroke="' + B + '" stroke-width=".7"/><rect x="6" y="11" width="12" height="3" fill="' + R + '"/><path d="M9 21 L9 7 M12 21 L12 6" stroke="' + B + '" stroke-width=".9"/><circle cx="9" cy="7" r="1" fill="' + R + '"/><circle cx="12" cy="6" r="1" fill="' + R + '"/>'
+  };
+  var GIFTS = [
+    { id: 'g1', m: 0, from: 'Fuuka', ic: 'mascot', w: 'A felt mascot', l: 'She sewed it on the train. One eye is higher than the other on purpose.' },
+    { id: 'g2', m: 0, from: 'Koromaru', ic: 'ball', w: 'A tennis ball', l: 'Left outside her door. Slightly chewed. A gift.' },
+    { id: 'g3', m: 1, from: 'Hanni', ic: 'clip', w: 'A red hair clip', l: '“It’s your colour. Don’t argue.”' },
+    { id: 'g4', m: 1, from: 'Junpei', ic: 'baseball', w: 'A signed baseball', l: 'Signed by Junpei. “It’ll be worth something.”' },
+    { id: 'g5', m: 2, from: 'Minji', ic: 'film', w: 'A roll of film', l: 'One roll, unopened. Written on the lid: for later.' },
+    { id: 'g6', m: 2, from: 'Yukari', ic: 'charm', w: 'A shrine charm', l: 'For good aim. Yukari bought two and kept the other.' },
+    { id: 'g7', m: 3, from: 'Aigis', ic: 'crane', w: 'A paper crane', l: 'Folded to tolerances. She says the next one will be better.' },
+    { id: 'g8', m: 3, from: 'Hyein', ic: 'polish', w: 'Red nail polish', l: 'The exact red. Hyein checked it against her hand in the shop.' },
+    { id: 'g9', m: 4, from: 'Akihiko', ic: 'shaker', w: 'A protein shaker', l: 'Unused. He meant well.' },
+    { id: 'g10', m: 4, from: 'LE SSERAFIM', ic: 'stick', w: 'A lightstick', l: 'From rehearsal, signed on the handle by all five.' },
+    { id: 'g11', m: 5, from: 'Jungwon', ic: 'pen', w: 'A fountain pen', l: 'The council’s good pen. He says it was a spare. It wasn’t.' },
+    { id: 'g12', m: 6, from: 'Mrs. Oka', ic: 'persimmon', w: 'A dried persimmon', l: 'From the tree in her garden. “For the winter.”' },
+    { id: 'g13', m: 6, from: 'Mark', ic: 'pick', w: 'A guitar pick', l: 'Worn smooth on one side.' },
+    { id: 'g14', m: 7, from: 'Shinjiro', ic: 'beanie', w: 'A knit beanie', l: 'He says he bought it. There’s a dropped stitch by the brim.' },
+    { id: 'g15', m: 8, from: 'Haechan', ic: 'hoodie', w: 'His hoodie', l: 'Borrowed. Never going back.' },
+    { id: 'g16', m: 8, from: 'Mitsuru', ic: 'tea', w: 'A tin of tea', l: 'Imported. A card in her handwriting: “Sleep.”' },
+    { id: 'g17', m: 9, from: 'Ken', ic: 'sticker', w: 'A Featherman sticker', l: 'The rare one. He had two.' },
+    { id: 'g18', m: 10, from: 'Jihoon', ic: 'matches', w: 'A matchbook', l: 'From somewhere he won’t name. Two matches gone.' }
+  ];
+  var F = document.getElementById('F'), close = document.getElementById('close');
+  var month = 0, time = 'day', view = 'a', open = null, order = GIFTS.map(function (g) { return g.id; }).concat([null, null, null, null]).slice(0, 18), pickIdx = -1, seen = {};
+  var gift = function (id) { return GIFTS.filter(function (g) { return g.id === id; })[0]; };
+  var svg = function (ic) { return '<svg viewBox="0 0 24 22" aria-hidden="true">' + IC[ic] + '</svg>'; };
+  var have = function (g) { return g && g.m <= month; };
+  document.getElementById('months').innerHTML = MON.map(function (m, i) { return '<button type="button" data-m="' + i + '">' + m + '<small>' + SEASON[i][2] + '</small></button>'; }).join('');
+
+  function paintWindow() {
+    var w = document.getElementById('win'), s = SEASON[month];
+    w.querySelectorAll('i').forEach(function (e) { e.remove(); });
+    document.getElementById('tint').style.background = time === 'dh' ? 'rgba(215,16,44,.6)' : s[1];
+    if (!s[0] || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var n = s[0] === 'rain' ? 26 : s[0] === 'snow' ? 30 : 12;
+    for (var i = 0; i < n; i++) { var e = document.createElement('i'); e.className = s[0]; e.style.left = (Math.random() * 100) + '%'; e.style.animationDelay = (-Math.random() * 6) + 's'; e.style.animationDuration = (s[0] === 'rain' ? .5 + Math.random() * .3 : 4 + Math.random() * 4) + 's'; w.appendChild(e); }
+  }
+  function paintRoom() {
+    var cells = order.map(function (id) { var g = id && gift(id); if (!have(g)) return '<span class="ks"></span>'; var nw = !seen[id]; seen[id] = 1; return '<span class="ks' + (nw ? ' new' : '') + '" title="' + g.w + ' · ' + g.from + '">' + svg(g.ic) + '</span>'; });
+    document.getElementById('row1').innerHTML = cells.slice(0, 9).join('');
+    document.getElementById('row2').innerHTML = cells.slice(9, 18).join('');
+    var ph = document.getElementById('photos'), cur = ph.children.length, want = PHOTOS.filter(function (p) { return p[0] <= month; });
+    ph.innerHTML = want.map(function (p, i) { return '<div class="ph' + (i >= cur ? ' new' : '') + '"><b style="background-image:url(\'' + BG + p[1] + '\')"></b></div>'; }).join('');
+    document.getElementById('cal').innerHTML = '<b>' + MON[month] + '</b><small>' + 'Equinox' + '</small>';
+    var s = SEASON[month];
+    document.getElementById('label').innerHTML = MON[month] + ' · ' + (time === 'dh' ? 'The Dark Hour' : s[2]) + '<small>' + (time === 'dh' ? 'Every photo on the wall has gone blank. The shadows on the shelf lean toward the door.' : s[3] + ' ' + GIFTS.filter(have).length + ' keepsakes, ' + want.length + ' photos.') + '</small>';
+    document.querySelectorAll('[data-m]').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.m === month ? 'true' : 'false'); });
+    paintWindow(); if (open) paintClose();
+  }
+  function paintClose() {
+    var h = '<button type="button" class="x" data-x aria-label="Close">✕</button>', s = SEASON[month];
+    if (open === 'shelf') {
+      h += '<h3>The <span>shelf</span></h3><div class="k">' + GIFTS.filter(have).length + ' of ' + GIFTS.length + ' keepsakes · ' + (view === 'b' ? 'pick one, then a spot' : 'in the order she got them') + '</div><div class="grid">' +
+        order.map(function (id, i) { var g = id && gift(id); return have(g) ? '<button type="button" class="slot' + (view === 'b' ? ' arr' : '') + (i === pickIdx ? ' sel' : '') + '" data-s="' + i + '" aria-label="' + g.w + '">' + svg(g.ic) + '</button>'
+          : '<button type="button" class="slot empty' + (view === 'b' ? ' arr' : '') + '" data-s="' + i + '" data-m="' + (g ? MON[g.m] : '') + '" aria-label="Empty spot"></button>'; }).join('') +
+        '</div><div class="tagline" id="tl">' + (time === 'dh' ? 'In the Dark Hour every keepsake’s shadow leans the same way, toward the door.' : 'Click a keepsake to see who gave it.') + '</div>';
+    } else if (open === 'wall') {
+      var want = PHOTOS.filter(function (p) { return p[0] <= month; });
+      h += '<h3>The <span>wall</span></h3><div class="k">' + want.length + ' photos · one per big day out</div><div class="pgrid">' + want.map(function (p) { return '<figure><b style="background-image:url(\'' + BG + p[1] + '\')"></b><figcaption>' + p[2] + ' · ' + MON[p[0]] + '</figcaption></figure>'; }).join('') + '</div>' +
+        (time === 'dh' ? '<p style="margin-top:1.6cqh"><em>Blank.</em> All of them, until the hour ends.</p>' : '');
+    } else if (open === 'window') {
+      h += '<h3>The <span>window</span></h3><div class="k">' + MON[month] + ' · ' + s[2] + '</div><p>' + (time === 'dh' ? 'A red moon, too big, and no lights on in any building. The rain, if it was raining, has stopped in the air.' : s[3]) + '</p><p>The weather here is the calendar’s own (the five-day forecast), so a rainy day in the game is a rainy window.</p>';
+    } else if (open === 'desk') {
+      h += '<h3>The <span>desk</span></h3><div class="k">The calendar turns with the month</div><div class="bigcal"><b>' + MON[month] + '</b><small>' + 'Equinox' + '</small></div><p>' + ['A class timetable taped to the lamp.', 'Exam dates circled in red.', 'A study plan she’s ignoring.', 'Exam results, folded small.', 'Summer homework, untouched.', 'A festival flyer.', 'Culture-festival shift list.', 'A stack of borrowed notes.', 'Christmas cards.', 'New Year cards from everyone.', 'Exam timetable again.', 'A graduation programme, still flat.'][month] + '</p>';
+    } else if (open === 'bed') {
+      h += '<h3>The <span>bed</span></h3><div class="k">' + (time === 'day' ? 'Made, mostly' : 'Where the day ends') + '</div><p>Kuromi, My Melody and Cinnamoroll, in a row.' + (time === 'dh' ? ' <em>All three are facing the wall.</em>' : '') + '</p><p>' + (month >= 8 ? 'His hoodie’s on the end of the bed. It lives there now.' : 'Room for one more plush on the end.') + '</p>';
+    }
+    close.innerHTML = h;
+  }
+  function openSpot(k) {
+    open = open === k ? null : k; pickIdx = -1;
+    close.className = 'close' + (k === 'desk' || k === 'wall' ? ' r' : '');
+    document.querySelectorAll('.hot').forEach(function (b) { b.classList.toggle('on', b.dataset.h === open); });
+    F.classList.toggle('pan', !!open);
+    if (open) { paintClose(); requestAnimationFrame(function () { close.classList.add('on'); }); }
+  }
+  document.querySelectorAll('.hot').forEach(function (b) { b.addEventListener('click', function () { openSpot(b.dataset.h); }); });
+  close.addEventListener('click', function (e) {
+    if (e.target.closest('[data-x]')) { openSpot(open); return; }
+    var s = e.target.closest('[data-s]'); if (!s) return; var i = +s.dataset.s, id = order[i], g = id && gift(id);
+    if (view === 'b') {
+      if (pickIdx < 0) { if (have(g)) pickIdx = i; }
+      else { var t = order[pickIdx]; order[pickIdx] = order[i]; order[i] = t; pickIdx = -1; paintRoom(); return; }
+      paintClose();
+    }
+    if (have(g)) { var tl = document.getElementById('tl'); if (tl) tl.innerHTML = '<b>' + g.w + '</b> · from ' + g.from + ', ' + MON[g.m] + '<br>' + g.l; }
+  });
+  document.getElementById('months').addEventListener('click', function (e) { var b = e.target.closest('[data-m]'); if (b) { month = +b.dataset.m; paintRoom(); } });
+  document.querySelectorAll('[data-t]').forEach(function (b) { b.addEventListener('click', function () {
+    time = b.dataset.t; document.querySelectorAll('[data-t]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    F.classList.toggle('night', time === 'night'); F.classList.toggle('dh', time === 'dh'); paintRoom();
+  }); });
+  document.querySelectorAll('[data-v]').forEach(function (b) { b.addEventListener('click', function () {
+    view = b.dataset.v; document.querySelectorAll('[data-v]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    if (view === 'a') order = GIFTS.map(function (g) { return g.id; });
+    pickIdx = -1; if (view === 'b' && open !== 'shelf') openSpot('shelf'); else paintRoom();
+  }); });
+  document.getElementById('hints').addEventListener('click', function () { var on = F.classList.toggle('hints'); this.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { month = Math.min(11, month + 1); paintRoom(); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft') { month = Math.max(0, month - 1); paintRoom(); e.preventDefault(); }
+    else if (e.key === 'Escape' && open) openSpot(open);
+  });
+  GIFTS.forEach(function (g) { if (g.m <= 0) seen[g.id] = 0; });
+  paintRoom();
+})();
+</script>
+</body>
+</html>
