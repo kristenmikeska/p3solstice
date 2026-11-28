@@ -753,6 +753,10 @@
     ], NORMAL)])])]; })(),
     { n: "Haechan gave her nothing. Not in front of the room. When she looked at him across it he shook his head, very slightly, and touched his hoodie pocket, once, and went back to the music, and she understood: later. Some things weren't for rooms." },
     { n: "They stayed up too late. The rain went on outside. Somebody put on the CD of Yunjin's karaoke scores and track seven came on and Yunjin stood on the sofa and sang it, all of it, to Solar, very badly, and got the whole room to do the chorus, three languages, the tune wandering, Haechan underneath it holding the floor up. Minji filmed it. Shinjiro washed up. Ken fell asleep on the floor with his head on Koromaru. The clock over the lounge door went round toward the hour, and for a long time, a whole hour, nobody looked at it." },
+    // Nov 27 2026 (sweep): remembered
+    { ifFlag: 'eqx-bt-duet-haechan', then: [
+      { n: "On the second chorus he looked across the room at her, once, over everybody's heads, the way he'd looked at her in a karaoke booth in May when the joke duet stopped being a joke, and then back down at the floor he was holding up. Hyein saw. Hyein always saw." }
+    ] },
     { flag: 'eqx-bday-party' }
   ] },
 

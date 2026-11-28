@@ -958,6 +958,16 @@
     if (BLD.TYPE_NAME) BLD.TYPE_NAME.tartarus = 'Well';
     (BLD.PERKS || []).forEach(p => { p.desc = unT(p.desc); });
   }
+  // Nov 27 2026: the gear lists' "where it comes from" named Tartarus's blocks ("Locked chests (Arqa and up)"). A block's chest
+  // tables go by its place in the order (tartarus.js: tier ≤ block index + 2), so each Tartarus block maps to the Well's block
+  // at the same index, "and up" to "and deeper". A new array each time (the build tables' arrays are left alone).
+  const TT_BLOCKS = ['Thebel', 'Arqa', 'Yabbashah', 'Tziah', 'Harabah', 'Adamah', 'Empyrean', 'Monad'];
+  const wellAt = nm => { const i = TT_BLOCKS.indexOf(nm); return i >= 0 && well[i] ? well[i].name.replace(/^The /, 'the ') : null; };
+  const unSrc = s => (typeof s !== 'string' ? s : s.replace(/\((\w+) and up\)/, (m, nm) => (wellAt(nm) ? `(${wellAt(nm)} and deeper)` : m)).replace(/^Tartarus chests/, 'Well chests'));
+  Object.keys(D.gear || {}).forEach(id => { const g = D.gear[id]; if (Array.isArray(g.src) && g.src.some(s => /Tartarus|\b(Thebel|Arqa|Yabbashah|Tziah|Harabah|Adamah|Empyrean|Monad)\b/.test(s))) g.src = g.src.map(unSrc); });
+  // The practice hub and the bottom of the Well (battle.js HW; unset = Tartarus's words).
+  D.dungeon.hubWords = { caps: 'THE WELL', enter: 'Go down the Well', restart: 'Start from the top', cycled: 'Descended', stronger: 'The Well is deeper now (descent',
+    topKick: 'The bottom of the Well · descent', topDone: 'You reached the bottom of the Well and the moon is quiet. It will be deeper next time you go down.' };
 
   // Fuuka humming over the comms is cosy in Tartarus. In the Well somebody hums, and it isn't her.
   TT.EVENTS.forEach(e => {

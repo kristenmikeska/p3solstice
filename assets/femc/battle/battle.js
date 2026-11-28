@@ -39,6 +39,8 @@
   // The dungeon's name inside a sentence ('the Well') and its key's name (well.js renames the Tartarus Key in Equinox, Nov 22).
   const DN = DUN.name.replace(/^The /, 'the '), KEYNAME = (D.items && D.items.tartarus_key && D.items.tartarus_key.name) || 'Tartarus Key';
   const KEEP = DUN.keep || 'Keep climbing';
+  // The practice hub's and the top's words (well.js D.dungeon.hubWords; Nov 27 2026 (Equinox)): unset = Tartarus's text.
+  const HW = (k, def) => (DUN.hubWords && DUN.hubWords[k] != null ? DUN.hubWords[k] : def);
   const TT = window.FemcTartarus || null; // Tartarus's newer rooms, puzzles, events, loot and chatter (tartarus.js)
   const PROTO_KEY = 'kg-femc-battle-proto', UNI_KEY = 'kg-femc-revamp-settings';
   // The old page-jump handoff: the life sim now runs the fight in its own page.
@@ -1015,10 +1017,10 @@
     const opsDone = save.ops.cleared.length, per = perOf('solar');
     const el = show(`<div class="bt-hub-copy">
         <p class="bt-kicker">Practice mode · its own save<span class="bt-diff d-${esc(ST().difficulty)}" title="Difficulty (change it in Settings)">${esc(diff().name)}</span></p>
-        <h1>TARTARUS<small>Full Moon Operation</small></h1>
+        <h1>${esc(HW('caps', 'TARTARUS'))}<small>Full Moon Operation</small></h1>
         <div class="bt-hub-menu">
           ${cont ? `<button type="button" class="bt-btn pink" data-go="cont"><span>Continue from ${esc(cont.label)}</span><small>Access point · ${esc(cont.block)}</small></button>` : ''}
-          <button type="button" class="bt-btn${cont ? '' : ' pink'}" data-go="run"><span>${cont ? 'Start from the bottom' : 'Enter Tartarus'}</span><small>${save.cycle ? `Climbed ×${save.cycle}` : `${D.blocks.filter(b => !b.secret).length} blocks`}</small></button>
+          <button type="button" class="bt-btn${cont ? '' : ' pink'}" data-go="run"><span>${cont ? HW('restart', 'Start from the bottom') : HW('enter', 'Enter Tartarus')}</span><small>${save.cycle ? `${HW('cycled', 'Climbed')} ×${save.cycle}` : `${D.blocks.filter(b => !b.secret).length} blocks`}</small></button>
           ${warpBtn(D.floors[0].id)}
           <button type="button" class="bt-btn" data-go="ops"><span>Full Moon Operations</span><small>${opsDone} / ${D.ops.length}</small></button>
           <button type="button" class="bt-btn" data-go="mall"><span>Paulownia Mall</span><small>${yen(save.yen)}</small></button>
@@ -1029,7 +1031,7 @@
         <p class="bt-hub-hint">↑↓←→ move · Enter choose · Esc settings · H help · mouse, touch and controllers work too</p>
       </div>
       <div class="bt-hub-fig" aria-hidden="true"><i class="band"></i><img src="assets/femc/profile/femc.webp?v=${V()}" alt=""></div>
-      ${hubSolar(`<p class="bt-meta"><span class="bt-yen">${ICON.svg('yen')}${yen(save.yen)}</span> · ${save.runs} run${save.runs === 1 ? '' : 's'} · ${opsDone} full moon${opsDone === 1 ? '' : 's'} cleared${save.cycle ? ` · Tartarus is stronger (climb ${save.cycle + 1})` : ''}</p>`)}
+      ${hubSolar(`<p class="bt-meta"><span class="bt-yen">${ICON.svg('yen')}${yen(save.yen)}</span> · ${save.runs} run${save.runs === 1 ? '' : 's'} · ${opsDone} full moon${opsDone === 1 ? '' : 's'} cleared${save.cycle ? ` · ${HW('stronger', 'Tartarus is stronger (climb')} ${save.cycle + 1})` : ''}</p>`)}
       <div class="bt-top" style="justify-content:flex-end"><a class="bt-tool" href="femc-game.html"><span>‹ Back to the game</span></a><div class="bt-tools" style="margin-left:8px">${tools()}</div></div>`, 'bt-hub');
     wireTools(el);
     el.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => {
@@ -1287,7 +1289,7 @@
     root.classList.remove('bt-in-battle');
     music.play('victory');
     return new Promise(res => {
-      const el = show(`<div><p class="bt-kicker">${kind === 'top' ? `The top of Tartarus · climb ${save.cycle}` : 'Full moon'}</p><h1>OPERATION<br>COMPLETE</h1><p>${kind === 'top' ? 'You reached the top of Tartarus and the moon is quiet. The tower will be harder next time you climb.' : 'The moon is quiet.'}</p>
+      const el = show(`<div><p class="bt-kicker">${kind === 'top' ? `${HW('topKick', 'The top of Tartarus · climb')} ${save.cycle}` : 'Full moon'}</p><h1>OPERATION<br>COMPLETE</h1><p>${kind === 'top' ? HW('topDone', 'You reached the top of Tartarus and the moon is quiet. The tower will be harder next time you climb.') : 'The moon is quiet.'}</p>
         <div class="row"><button type="button" class="bt-btn pink"><span>Return to the entrance</span></button></div></div>`, 'bt-over bt-complete');
       el.querySelector('button').addEventListener('click', () => { sfx('ok'); res(); });
       buttonNav(el);

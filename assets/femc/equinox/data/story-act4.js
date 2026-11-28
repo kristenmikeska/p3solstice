@@ -65,6 +65,10 @@
     { place: 'The Oka Boarding House · The Long Table', time: 'Evening', bg: 'eqx-oka-dining-room', music: 'tender' },
     // BG: oka-dining-room — the front room of an old Japanese house turned into a dining room, its sliding screens taken out, a long low table made of several tables pushed end to end, mismatched bowls, a hanging lamp, three middle-aged men sitting close together at one end.
     { n: "The long table was set for sixteen and there were five of them at it." },
+    // Nov 27 2026 (sweep): remembered
+    { ifFlag: 'eqx-bt-b5-photo-ours', then: [
+      { n: "Minji's print was in Solar's pocket. The good one, in a paper sleeve from the place by the station: three mothers on a wall in white aprons, three fathers behind, three boys at the ends, and her on the step in the middle with her face doing nothing at all. She didn't take it out. The table had enough empty places at it already." }
+    ] },
     { n: "The three fathers sat together at the end nearest the kitchen, the way men sit at a hospital, close, not touching, as if the room were much bigger than it was. Jaesang in the middle, still in the suit from the bridge, the jacket off, his shirt the color of the walk at dawn. Mr. Kim on his left, in his fleece, with the flat black shoes' paper box from the bridge on the floor between his feet, empty, which he'd carried everywhere for two days. Taejoon on the right, in his shirtsleeves, his hands on his knees under the table, looking at the place across from him where nobody sat." },
     { n: "And Jaehyun, kneeling up beside his father, cutting fish." },
     { n: "That was what he was doing when Solar came in. He'd taken the grilled mackerel off his father's plate and he was taking the bones out of it with his chopsticks, one at a time, the long fine ones along the spine, and laying them on the edge of the plate in a row, the way Solji had done for both of them when they were small, at the kitchen island, on Sundays, while their father read the paper behind it and said *you two are spoiled* and didn't look up." },
@@ -1122,6 +1126,10 @@
     { s: 'kim-mom', f: 'neutral', t: "...What took you so long." },
     { s: 'kim-dad', f: 'sad', t: "A hundred and twelve stations, yeobo. A hundred and twelve. I checked twenty-six exits. You weren't under a single clock." },
     { s: 'kim-mom', f: 'sad', t: "Of course I wasn't under a clock. Who meets under a clock. What kind of person meets under a clock." },
+    // Nov 27 2026 (sweep): remembered
+    { ifFlag: 'eqx-bt-stretcher-names', then: [
+      { n: "Her hand had found the rope handle on the way up and closed round it and hadn't let go. Under her fingers, on the strip of white cotton tape where a palm would go, in Hyein's small red stitches: *SOYEON*. Solar looked at it and then made herself stop, because Hyein was standing three steps away with her own hands in fists at her sides, and had seen her look." }
+    ] },
     { ifFlag: 'eqx-bt-umbrella-kept', then: [{ n: "Jungwon, behind him on the line, let go of it with one hand and took something out of his coat pocket and put it down on the canvas by her hand without a word. A navy folding umbrella, in its sleeve, the strap done up. Mrs. Kim looked at it, and at him, and her cracked mouth did something that was nearly the start of telling him off." }] },
     { ifFlag: 'eqx-bt-umbrella-told', then: [{ n: "The navy umbrella from Shiohama was in his coat. It had been in his coat for five weeks. He didn't take it out. He only put his hand flat over the pocket, the way you'd check a ticket, and kept it there." }] },
     { n: "He laughed. He put his face down on her shoulder and laughed into it until it wasn't laughing, and she put one hand up, slowly, shaking, and held the back of his head." },
@@ -1172,6 +1180,13 @@
     { s: 'miyeon-strangers', f: 'neutral', t: "...What story, Sol-ah?" },
     { n: "Solar asked Solji that afternoon. And Mrs. Kim, in the next bed, who said *what story? I never told you any stories, you had picture books, your father read you the picture books.* Solji only looked at her, puzzled, kind, and then at Jaesang, and said *did we have a bedtime story? I always meant to. I always meant to start one.*" },
     { n: "None of them remembered. Not one word. Not the hills, not the rice cakes, not the rope, not the voice at the door. It had been taken out of them, Solar understood, sitting very still between the beds; whole; clean; the way you take a stone out of a fruit. And it was below them now, at the bottom of everything, being told perfectly in all three of their voices to nobody." },
+    // Nov 27 2026 (sweep): remembered
+    { ifFlag: 'eqx-bt-b5-password', then: [
+      { n: "On the fifth day, because she couldn't not, she tried the other thing. She leaned in by Solji's bed when nobody was watching and said it very low, the way you'd test a stair in the dark: *Lambchop.*" },
+      { s: 'solji-runners', f: 'neutral', t: "...One eye. He went to Fifth Avenue in the suitcase. Honey. Are you checking me?" },
+      { n: "Solar didn't answer. She went down the row. *The rabbit on the moon,* to Miseon, who turned her head on the pillow and looked at her for a long time and lifted two fingers off the sheet, pounding rice. *Ketchup,* to Mrs. Kim, who said *on the fried egg, every morning, since you were seven* before she'd finished the word." },
+      { n: "Three passwords. All three still there. The story had been taken out of them and the passwords hadn't, and she sat on the end of Mrs. Kim's bed with that for a long time and couldn't decide if it was a mercy or a warning." }
+    ] },
     { flag: 'eqx-mothers-back' }
   ] },
 
@@ -1403,6 +1418,16 @@
     { n: "Haechan was out there already. In his coat, on the old bench by the planters, with two cans of hot coffee from the machine downstairs, one in each pocket, the way he'd brought them to the strip in April. He took one out and held it out to her without looking round when the door opened." },
     { n: "She sat down beside him. She held the can. It was the system: she held hers till it wasn't hot. He'd invented it in April, at eleven at night on the strip, and they'd kept it all year." },
     { n: "For a long time neither of them said anything. The snow came down. The town below them was lit and quiet, the lights along the river, the station, the bridge. Down the hill, on the river street, a persimmon tree, bare, against a lit window." },
+    // Nov 27 2026 (sweep): remembered
+    { ifFlag: 'eqx-bt-ladder-solar', then: [
+      { n: "A month ago she'd stood under that tree with her two hands on the rails of an old ladder while somebody above her picked the fruit, and in the cold she could still feel the grit of the wood in the creases of her palms. Haechan had never asked what it was like. He'd stood at the gate the whole time, and he didn't look at the tree now." }
+    ] },,
+    { ifFlag: 'eqx-bt-ladder-hc', then: [
+      { n: "A month ago he'd held a ladder under that tree with one hand, his left, the right one shut in his coat pocket, and she'd stood on the pavement and let it be his. His right hand was round the can now. She watched him not look down the hill." }
+    ] },,
+    { ifFlag: 'eqx-bt-ladder-none', then: [
+      { n: "A month ago she'd said *Hyuck, don't, we're going home* at that gate, and his hand had found her sleeve at the wrist, and they'd gone home. She'd never once been sorry. He looked at the tree now the way you look at a door you didn't open." }
+    ] },
     { s: 'haechan', f: 'neutral', t: "...Can I ask you something." },
     { s: 'solar', f: 'happy', t: "You don't ask things. That's your whole thing this year." },
     { s: 'haechan', f: 'neutral', t: "Yeah. I know. I'm aware. This isn't that kind. This isn't the kind where I want something from you. This is the other kind. The kind where I just don't know." },
@@ -1421,6 +1446,11 @@
       { s: 'solar', f: 'happy', t: "It's an answer. You just don't have a word for it." },
       { s: 'haechan', f: 'neutral', t: "...Yeah. No. I don't." },
       { n: "He put his forehead against hers. The snow came down on both of them." },
+      // Nov 27 2026 (sweep): remembered
+      { ifFlag: 'eqx-bt-roof-kiss', then: [
+        { s: 'haechan', f: 'neutral', t: "...I said every world. In November. The night before the Tree. I told you not to forget it." },
+        { s: 'haechan', f: 'neutral', t: "Nothing down there said anything else in my voice. I checked. I'm saying it again anyway, so it's on the record twice." }
+      ] },
       { s: 'haechan', f: 'sad', t: "I want you to stay. I'm saying it out loud. I want it so loud I'm scared you can hear it. I want you here, with me, on this roof, every night, forever, and I'm never going to ask you for it. Not once. Because if I ask you and you say yes, I'll never know if it was you." },
       { s: 'haechan', f: 'neutral', t: "So that's what we are. We're a guy who wants it and doesn't ask. And a girl who decides. Whatever you decide. That's what we are." }
     ], [

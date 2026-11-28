@@ -13,7 +13,7 @@
      - The Shaggy Dog (sapsalgae): Koromaru's rule, never shown hurt; no weakness, nothing in its words about harm.
      - Gift: Gotgam after the first full moon (gift id 'eqx-starter'; an Equinox save that got Solstice's starter before this
        file existed loses that Echo, since es() drops ids it doesn't know, and gets this one).
-     - Milestone: the whole set (id 'eqx:set': 10 plumes + a ★5 card; no look yet). The +1 plume per registered Echo is
+     - Milestone: the whole set (id 'eqx:set': 10 plumes + a ★5 card + the House Gods Title, `eqx-tt-house`, Nov 27). The +1 plume per registered Echo is
        Elizabeth's claim as in Solstice ('echo:<id>').
      - Art: Kat's two transparent sheets cut by `python3 tools/femc-echoes.py equinox cut …` into equinox/art/echoes/<id>.webp,
        listed in equinox/art/echoes/index.js (FEMC_EQX_ECHO_ART, FEMC_EQX_ECHO_ART_V). The card faces are tinted blood red. */
@@ -88,11 +88,24 @@
     'The house stands because he does.', null,
     'a tall lordly man in pale robes and a black gat hat leaning against a great wooden pillar under a tiled roof, holding a paper lantern, rope and paper charms on the pillar');
 
+  /* The set's title (Nov 27 2026; the Solstice sets give ec-tt-mirror and the rest, echoes-ui.js): Equinox's own look, pushed
+     into cosmetics.js's ITEMS like echoes-ui.js does (pool: false, only this milestone gives it). This file loads before
+     cosmetics.js on the game page, so it waits for it; cosmetics.js builds its title colours once, so the rule is written here
+     too. The battle frame has no cosmetics (milestones are paid on the game page). */
+  const TITLE = 'eqx-tt-house';
+  const addTitle = () => {
+    const C = W.FemcCosmetics; if (!C || !Array.isArray(C.ITEMS) || !C.byId) return false;
+    if (!C.byId(TITLE)) C.ITEMS.push({ id: TITLE, kind: 'title', name: 'House Gods Title', r: 'UR', desc: 'Oxblood under the ridge beam, on black. The Equinox Echoes reward.', pool: false, title: ['#c8243a', '#0a0304'] });
+    if (W.document && !W.document.getElementById('eqx-ec-title')) { const st = W.document.createElement('style'); st.id = 'eqx-ec-title'; st.textContent = `:root[data-titletheme="${TITLE}"] .g-title{background:#c8243a}:root[data-titletheme="${TITLE}"] .g-title::before{background:#0a0304}`; (W.document.head || W.document.documentElement).appendChild(st); }
+    return true;
+  };
+  if (!addTitle() && W.document && W.document.addEventListener) W.document.addEventListener('DOMContentLoaded', addTitle, { once: true });
+
   X.swap({
     sets: { equinox: { name: 'Equinox', myth: 'House gods and old tales', color: '#c8243a', blurb: 'The gods of a Korean house and the animals of its old stories: the gate, the kitchen, the storehouse, the moon.' } },
     order: ['equinox'], first: [], echoes: ECHOES, fill: true,
     gifts: [{ id: 'eqx-starter', echo: 'gotgam', why: 'After the first full moon', ok: s => (((s.ops || {}).cleared) || []).length >= 1 }],
-    milestones: api => [{ id: 'eqx:set', kind: 'set', name: 'Equinox · House gods and old tales', ids: api.collectable().map(x => x.id), reward: { plumes: 10, card: 5 } }],
+    milestones: api => [{ id: 'eqx:set', kind: 'set', name: 'Equinox · House gods and old tales', ids: api.collectable().map(x => x.id), reward: { plumes: 10, card: 5, cos: TITLE } }],
     art: { dir: 'assets/femc/equinox/art/echoes/', list: () => W.FEMC_EQX_ECHO_ART, v: () => W.FEMC_EQX_ECHO_ART_V },
     look: { bg: '#170608', band: 'rgba(22,5,7,.84)', lock1: '#1e080b', lock2: '#2a0c10' }
   });

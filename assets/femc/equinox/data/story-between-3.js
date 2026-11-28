@@ -202,6 +202,13 @@
     { n: "School started again on a Saturday, which everyone agreed was a crime, and it started the way it always did, which was the worst part. The same bell. The same smell of floor wax and wet umbrellas and the radiator under the window burning dust off itself for the first time in two weeks. The homeroom teacher with his glasses on a cord came in and opened the register on his arm and read it, surname by surname, and got to her, and said *and, ah,* and looked at the empty box for a second as if it might have filled in over the holidays, and moved on." },
     { n: "Nobody in 3-F talked about December, except once, at the start of homeroom, when somebody said it was sad about Mr. Edogawa and everybody agreed it was, and that was all. Most of 3-F didn't know there was anything else to talk about. A boy at the back had been skiing. Two girls by the door had a new phone strap each, matching. Somebody's grandmother had made too much ozōni and somebody else had eaten it for six days. Solar sat at her desk by the window and listened to the whole room being nineteen, or eighteen, or whatever it was, so carelessly, so loudly, and felt it go over her like warm water she wasn't allowed to get into." },
     { n: "She'd thought she'd hate it. She didn't. That was its own sentence." },
+    // Nov 27 2026 (sweep): remembered
+    { ifFlag: 'eqx-bt-a5-gate-shut', then: [
+      { n: "On the way to the station that morning she'd passed the end of the river street, and the boarding-house gate was standing at its small angle again, off the catch, the way it had been before she'd closed it on the fourth. She hadn't stopped. She'd known it would be." }
+    ] },,
+    { ifFlag: 'eqx-bt-a5-gate-open', then: [
+      { n: "On the way to the station that morning she'd passed the end of the river street, and the boarding-house gate was standing at its small angle, off the catch, exactly where she'd left it on the fourth. It felt like agreeing to something. It had felt like that on the fourth too." }
+    ] },
     { ifFlag: 'dead.aigis', then: [
       { n: "Aigis's desk was by the door, where it had always been. The school hadn't taken it away. The school didn't know there was any reason to. Somebody had used it over the break as a place to stack the class's returned worksheets, and the pile sat there all morning, square, on the empty wood, and at lunch Yukari got up and moved it, sheet by sheet, onto the teacher's desk, without saying anything, and sat back down, and didn't eat." }
     ], else: [

@@ -1534,7 +1534,7 @@
 
   /* ── Seoul and Hanlim ── */
   add('jihoon', 'hangouts', [
-    [ N("Jihoon was at the crane machine at Game Panic with his forehead against the glass and his hand on the joystick and a look of profound spiritual defeat on his face, and the stuffed animal at the bottom of the machine, a frog in a crown, sat exactly where it had sat for the last forty minutes, unmoved, smug."),
+    [ { ifBefore: '12/3', then: [ N("Jihoon was at the crane machine at Game Panic with his forehead against the glass and his hand on the joystick and a look of profound spiritual defeat on his face, and the stuffed animal at the bottom of the machine, a frog in a crown, sat exactly where it had sat for the last forty minutes, unmoved, smug."),
       T('jihoon', 'neutral', "Don't say anything. I'm in a relationship with this frog. It's complicated. It's been complicated since Tuesday."),
       C(O("(Take the joystick. You've always had the luck.)", 3, [
           N("She took it. She'd always had the luck, he'd been saying so since they were four, and she put the claw down in a place that made no sense at all, and it closed on the frog's crown, and lifted it, and the frog went up, and up, and dropped down the chute, and Jihoon made a sound that wasn't a word in any language."),
@@ -1545,7 +1545,17 @@
         O("Maybe the frog doesn't want to leave.", 2, [
           T('jihoon', 'neutral', "...Don't say that. That's a really sad way to look at a crane game."),
           T('jihoon', 'happy', "One more. One more. Stand behind me. Breathe on the glass. Give me your luck through the air.")
-        ])) ],
+        ])) ], else: [
+          // Nov 27 2026 (sweep): after rank 8 the crane is gone (links/jihoon.js)
+          N("Jihoon was standing in front of the empty patch of floor at Game Panic where the crane machine used to be, four pale squares on the carpet where its feet had stood, his hands jammed in his hoodie pocket like he was visiting a grave."),
+          T('jihoon', 'neutral', "Don't. I'm allowed a minute."),
+          C(O("(Stand there with him for a minute.)", 3, [
+              N("She stood beside him. Neither of them said anything. After a while he bumped her shoulder with his, which was as close as he ever came to thank you, and they went and lost at air hockey instead."),
+              { ifRoute: 'romance', then: [N("On the way out he took her hand without looking at her, the way he'd once held on to a frog.")] }
+            ]),
+            O("It was rigged anyway.", 2, [
+              T('jihoon', 'happy', "It was. It was so rigged. ...I liked it rigged.")
+            ])) ] } ],
     [ N("He was sitting on the floor of the arcade with his back against the side of the rhythm game, eating a convenience-store sandwich, still in his uniform, tie askew, and he lifted the sandwich at her in greeting like a man raising a glass."),
       T('jihoon', 'neutral', "Dinner. Gourmet. Sit. There's half. There's always half for you. I buy them in pairs out of habit, it's embarrassing."),
       C(O("(Sit on the floor next to him and eat the other half.)", 3, [

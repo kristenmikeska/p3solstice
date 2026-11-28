@@ -443,6 +443,10 @@
     { bg: 'rooftop-day', music: 'tender' },
     { n: "Taejoon had been at the bottom of the hill at twenty to eight, in his shirtsleeves, with his back very straight, holding two bundles wrapped in cloth and knotted at the top, the way lunches are wrapped in a house where somebody still wraps lunches. He hadn't said anything. He'd held one out to Haechan and one out to Solar, the blue to him, the green to her, and when they'd taken them he'd nodded, once, and turned round, and walked back up the river road toward the boarding house, and that had been the whole conversation." },
     { n: "Now they were in the corner behind the water tank with the bundles on their knees. September had come in hot and white, and the concrete was too warm to sit on and they sat on it anyway." },
+    // Nov 27 2026 (sweep): remembered
+    { ifFlag: 'eqx-fireworks-haechan', then: [
+      { n: "He'd brought two cans of barley tea up as well, cold from the machine on the landing, and put one down by her knee without saying anything, the way he'd put one in her hand on the step in August just before the first rocket went up over the bay. Neither of them said Fifth Avenue. It sat between them anyway, like a third can." }
+    ] },
     { s: 'haechan', f: 'neutral', t: "She got up at five for this. I heard Appa say so on the phone to Mr. Kim. Mr. Kim said Mrs. Kim was jealous. Then Appa hung up on him." },
     { n: "He untied his. She untied hers. The knots were the same knot, tight and neat, a knot from a kitchen in another city. Inside: rice, shaped; the egg rolled thin and cut on the slant; spinach with sesame; three little fish fried crisp; and in the corner of each box, folded into a twist of wax paper, two pieces of something sweet." },
     { n: "They were identical. Every piece. The same number of fish. The egg cut the same width. Somebody had stood at a counter at five in the morning in the Oka boarding house and made two of everything, exactly, so that neither of the two children she'd ended up with in this world could say the other one got more." },
@@ -607,6 +611,10 @@
         { n: "She took one off the counter and passed it back to him over the cash box. He looked at it. He ate it standing, at the board, in five mouthfuls, and gave her the plate back, and said, with his mouth full, *more cabbage*, and went back to cutting." }
       ] }
     ] },
+    // Nov 27 2026 (sweep): remembered
+    { ifFlag: 'eqx-hs-box-traded', then: [
+      { n: "When the rush finally broke, at ten to one, he made two plates off the last of the griddle and put one in front of her on the money box, and before she could pick up her chopsticks he took a strand of noodle off hers and put it on his, and a strand off his and put it on hers, very seriously, without looking at her. Hanni watched him do it and didn't ask. It was the same yakisoba. That had never been the point, in September either." }
+    ] },
     { n: "At one o'clock Mitsuru's man on the gate came in and took the banner off the well. By two it was back." }
   ] },
 
@@ -710,6 +718,10 @@
     { s: 'junpei', f: 'surprised', t: "...It's *Christmas*, man. That's like asking somebody to pass the salt." },
     { s: 'haechan', f: 'neutral', t: "Then I'll go without salt." },
     { n: "Junpei stared at him, then at Solar, then at the sky, and said something about the two of them being impossible, and went off down the hill toward the station with his hands in his pockets, singing a Christmas song badly on purpose to make a point." },
+    // Nov 27 2026 (sweep): remembered
+    { ifFlag: 'eqx-hs-umbrella-held', then: [
+      { n: "Crossing the courtyard on the way out he'd walked on her left, the side by the well, without seeming to decide to, the way she'd walked him round it under one umbrella in June with his fist in the back of her blazer. Neither of them had mentioned June since. He'd gone the long way round by the wall every day after, and so had she, which was its own conversation." }
+    ] },
     { n: "They walked. The light went early now; by four the streetlamps on the hill were on and the sky over the bay was the deep clear blue that comes before snow. At the corner by the konbini he stopped and took the scarf off and put it round her neck, the long end over her shoulder, without asking, and tucked it, and stepped back." },
     { s: 'haechan', f: 'neutral', t: "You were cold in the last exam. You did the thing with your sleeves." },
     { choose: [
@@ -743,6 +755,16 @@
     { s: 'yukari', f: 'neutral', t: "I put university. Which one is between me and my mother." },
     { n: "Fuuka had written hers already, in small square characters: a course, a university, a second choice under it, in pencil, ready to be inked. She'd been writing it since second year. Solar envied her for one bright painful second and then didn't." },
     { n: "Solar's own sheet had her first name at the top and a gap where the rest of it should go, like everything. The three lines under *Plans after graduation* were very white." },
+    // Nov 27 2026 (sweep): remembered
+    { ifFlag: 'eqx-wish-home', then: [
+      { n: "In July she'd written *home* on a blue strip at Naganaki and tied it so high only Akihiko could have read it, and she still didn't know which one she'd meant. The survey didn't have a line for that either." }
+    ] },,
+    { ifFlag: 'eqx-wish-here', then: [
+      { n: "In July she'd written *everyone here* on a blue strip at Naganaki and not known if it meant stay, or go home, or both at once. Six months later, looking at three white lines, she knew exactly as much as she had then." }
+    ] },,
+    { ifFlag: 'eqx-wish-blank', then: [
+      { n: "In July she'd tied a blank strip to the bamboo at Naganaki, and Mitsuru had tied her own blank one beside it, and the two of them had turned together on their strings. This sheet wouldn't let her do that. It wanted an answer by Friday." }
+    ] },
     { n: "Behind her, Haechan had already filled his in. He'd done it in homeroom, in about four seconds, and turned it face down. Junpei, who had no shame, reached over and turned it face up." },
     { n: "On the first line, in his careful slow Japanese, every stroke finished: *3-F.*" },
     { n: "The other two lines were empty." },
@@ -818,6 +840,13 @@
     ] },
     { n: "Then he got to the bottom of the page, the exchange students, added in a different pen in April, and read them. *Pham Hanni.* Up, bow, down. *Lee Hyein.* Up, a little late, bow, down. *Kim Minji.* *Lee Donghyuck.*" },
     { n: "He stood. He did it right, the bow and all, exactly the depth the teacher with the clipboard had shown them, which he'd learned in about one second because he had done this, Solar knew, twice already, in two gyms, in two other lives; and then he stood there half a beat too long, looking at the stage, at the steps up to it, and sat down." },
+    // Nov 27 2026 (sweep): remembered
+    { ifFlag: 'eqx-hs-pin-straight', then: [
+      { n: "The Kirijo pin on his lapel was still straight. It had been straight since the morning in April when she'd put it through his lapel herself at the gate, and he'd never once moved it; in the summer he'd moved it to his shirt at exactly the same angle, by hand. Solar had noticed that in July and never said so." }
+    ] },,
+    { ifFlag: 'eqx-hs-pin-crooked', then: [
+      { n: "The Kirijo pin on his lapel was crooked. It had been crooked since the first morning, a small gold slant on the navy like a signature, and the teacher with the clipboard looked at it, and at the bow, and visibly decided that a man who could bow like that had earned the slant." }
+    ] },
     { place: 'Gekkoukan High · Rooftop', time: 'Lunchtime', bg: 'rooftop-day-winter', music: 'tender', soft: true },
     { n: "He went up to the roof at lunch for the first time in a month. February had come in clear and bitter and the corner behind the tank was full of old snow in the shade, and he sat in it anyway, with his back against the tank, and she sat down next to him, and the cold came up through her skirt and she didn't flinch, out of pride, exactly as she hadn't flinched the first time." },
     { s: 'haechan', f: 'neutral', t: "Third one. I'm going to have three of these. Who has three high school graduations. That's a world record. That's a— I should get a plaque." },
@@ -863,6 +892,17 @@
     { n: "The corner behind the tank. The warm side, though nothing was warm in March. The whole front gate below, the hill, the courtyard's slice with the ring of stone in it and the plank lid and the frost going finally soft at its edges." },
     { s: 'haechan', f: 'neutral', t: "I worked it out. Two hundred and eight lunches. Minus the rainy ones. Minus the ones I slept through. About a hundred and forty in this corner." },
     { s: 'haechan', f: 'neutral', t: "That's more than I ever spent anywhere with you. In any of it. More than the rooftop. More than the stairs. A hundred and forty lunches." },
+    // Nov 27 2026 (sweep): remembered
+    { ifFlag: 'eqx-hs-roof-stayed', then: [
+      { s: 'haechan', f: 'smirk', t: "You asked me. The first week. *Same corner tomorrow?* I said it was a coincidence. It's been a coincidence about a hundred and forty times. I'm calling that a long coincidence." }
+    ] },,
+    { ifFlag: 'eqx-hs-survey-here', then: [
+      { s: 'haechan', f: 'neutral', t: "...You wrote *here*. On the survey. I saw over your shoulder. I wasn't going to say anything." },
+      { s: 'haechan', f: 'neutral', t: "I'm not saying anything. I'm telling you I saw. That's different." }
+    ] },,
+    { ifFlag: 'eqx-hs-survey-blank', then: [
+      { s: 'haechan', f: 'neutral', t: "Our homeroom teacher told Mitsuru you handed the survey in blank. He said it was the most honest one in the year. She told me. I'm not supposed to know that." }
+    ] },
     { n: "He had a can of corn soup. The last one. The machine on the landing was being taken out over the break; there was a sign on it. He held it out without looking. She took it." },
     { choose: [
       { t: "(Hold it till it's warm. Don't give it back.)", flag: 'eqx-hs-last-roof-held', then: [

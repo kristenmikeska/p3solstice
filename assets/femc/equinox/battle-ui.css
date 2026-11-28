@@ -96,3 +96,69 @@
 .bt-mapsvg .node.t-super { --c: #8f0b1f !important; }
 /* Tartarus's room backdrops (treasure, access point…) are green-lit: tinted toward the Well's red where they show in Equinox. */
 [style*="bg/tartarus-"] { filter: hue-rotate(-130deg) saturate(1.3) brightness(.85); }
+
+/* ── The Well's puzzles (equinox/battle/well-puzzles.js; Nov 27 2026): the knocking, the roll call, the chalk rhyme. CSS and text
+   only, in the puzzle panel's frame. .eqp-still / reduced motion: no shudder, no ripple; .bt-calm (Reduce flashes): no glow bursts. ── */
+.tt-pz-board.eqp { border-color: rgba(215, 16, 44, .5); }
+.eqp .sel { outline: 3px solid var(--eq-bone); outline-offset: 4px; }
+.eqp button { font: inherit; color: var(--eq-bone); cursor: pointer; }
+.tt-pz.watch .eqp button { cursor: default; }
+/* The knocking: a tall door, three places to knock */
+.eqp-door { position: relative; display: grid; grid-template-rows: repeat(3, 1fr); gap: 6px; width: min(210px, 56vw); height: min(300px, 42vh); padding: 18px 16px; background: linear-gradient(90deg, #2a1410, #3a1c14 48%, #2a1410); border: 3px solid #0a0304; box-shadow: inset 0 0 0 6px rgba(10, 3, 4, .55), 0 0 30px rgba(10, 3, 4, .9); }
+.eqp-wood { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(90deg, transparent 0 22px, rgba(10, 3, 4, .35) 22px 24px); }
+.eqp-door::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 4px; background: rgba(215, 16, 44, .55); box-shadow: 0 0 12px rgba(215, 16, 44, .7); }
+.eqp-spot { position: relative; display: grid; place-items: center; border: 2px dashed rgba(246, 239, 233, .18); background: transparent; }
+.eqp-spot i { width: 46%; aspect-ratio: 1; border-radius: 50%; border: 2px solid rgba(246, 239, 233, .25); }
+.eqp-spot b { position: absolute; font: italic 900 22px/1 var(--cond, sans-serif); letter-spacing: .12em; color: var(--eq-red2); opacity: 0; transform: skewX(-10deg); }
+.eqp-spot:hover { border-color: rgba(246, 239, 233, .45); }
+.eqp-spot.hit b { opacity: 1; }
+.eqp-spot.hit i { border-color: var(--eq-red); background: rgba(215, 16, 44, .25); }
+:root:not(.bt-calm) .eqp-spot.hit i { box-shadow: 0 0 22px var(--eq-red); }
+:root:not(.bt-perf) .tt-pz:not(.eqp-still) .eqp-spot.hit i { animation: eqp-ripple .45s ease-out; }
+:root:not(.bt-perf) .tt-pz:not(.eqp-still) .eqp-spot.hit { animation: eqp-thud .2s steps(2) 1; }
+@keyframes eqp-ripple { from { transform: scale(.6); } to { transform: scale(1.15); } }
+@keyframes eqp-thud { 50% { transform: translateX(2px); } }
+/* The roll call: the register line, then the answers */
+.eqp-reg { display: grid; gap: 8px; justify-items: center; min-width: min(420px, 80vw); padding: 14px 18px; background: #e9dfd2; color: #2a0509; border: 2px solid #0a0304; transform: rotate(-1deg); box-shadow: 6px 6px 0 rgba(10, 3, 4, .7); }
+.eqp-reg-h { margin: 0; font: 800 12px/1 var(--cond, sans-serif); letter-spacing: .3em; border-bottom: 1px solid #8f0b1f; padding-bottom: 6px; width: 100%; text-align: center; }
+.eqp-call { margin: 0; min-height: 1.4em; font: italic 600 26px/1.3 Georgia, serif; opacity: .35; transition: opacity .15s; }
+.eqp-call.on { opacity: 1; }
+.eqp-call.gone { color: #4a0a12; letter-spacing: -.05em; }
+.eqp-answers { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 620px; }
+.eqp-ans { display: grid; gap: 2px; justify-items: center; min-width: 104px; padding: 10px 12px; border: 2px solid var(--eq-clot); background: linear-gradient(#2a0509, #120406); transform: skewX(-6deg); }
+.eqp-ans span { font: italic 900 18px/1.1 var(--cond, sans-serif); }
+.eqp-ans small { font-size: 11px; color: var(--eq-ash); }
+.eqp-ans.quiet { border-style: dashed; }
+.eqp-ans:hover { filter: brightness(1.25); }
+/* The chalk rhyme: the rhyme on the floor, five doors */
+.eqp-rhyme { display: grid; gap: 4px; max-width: 520px; padding: 10px 16px; background: rgba(10, 3, 4, .55); border-left: 3px solid rgba(246, 239, 233, .5); }
+.eqp-rhyme p { margin: 0; font: italic 600 18px/1.35 Georgia, serif; color: #f6efe9; text-shadow: 0 0 1px #fff; letter-spacing: .02em; }
+.eqp-doors { display: flex; gap: clamp(8px, 2vw, 18px); }
+.eqp-dr { position: relative; width: 64px; height: 118px; padding: 0; border: 3px solid #0a0304; background: linear-gradient(90deg, #2a1410, #3a1c14 50%, #2a1410); display: grid; align-content: end; }
+.eqp-dr .knob { position: absolute; right: 9px; top: 54%; width: 9px; height: 9px; border-radius: 50%; background: #6b5a4a; }
+.eqp-dr.wet .knob { background: radial-gradient(circle at 35% 30%, #d8e4ea, #4d5e6a); }
+.eqp-dr.wet .knob::after { content: ""; position: absolute; left: 3px; top: 9px; width: 3px; height: 9px; border-radius: 0 0 3px 3px; background: rgba(170, 196, 210, .7); }
+.eqp-dr em { position: absolute; left: 0; right: 0; top: 18%; font: italic 700 11px/1.1 var(--cond, sans-serif); color: var(--eq-ash); text-align: center; }
+.eqp-dr .sill { display: block; height: 5px; margin: 0 -3px -3px; background: #0a0304; }
+.eqp-dr.lit .sill { background: #f3d6a4; }
+:root:not(.bt-calm) .eqp-dr.lit .sill { box-shadow: 0 0 12px #f3d6a4; }
+.eqp-dr.x { opacity: .45; cursor: not-allowed; }
+.eqp-dr.x::before { content: "✕"; position: absolute; inset: 0; display: grid; place-items: center; font: 900 40px/1 Georgia, serif; color: rgba(246, 239, 233, .7); }
+.eqp-dr.open { background: #0a0304; box-shadow: inset 0 0 18px #f3d6a4; }
+.eqp-dr:hover:not(.x) { filter: brightness(1.25); }
+:root:not(.bt-perf) .tt-pz.shake:not(.eqp-still) .tt-pz-board { animation: eqp-shake .3s steps(3) 1; }
+:root.bt-calm .tt-pz.shake .tt-pz-board, :root.bt-noshake .tt-pz.shake .tt-pz-board { animation: none; }
+@keyframes eqp-shake { 33% { transform: translateX(-4px); } 66% { transform: translateX(3px); } }
+@media (max-width: 760px), (max-width: 1100px) and (max-aspect-ratio: 4/5) {
+  .eqp-call { font-size: 20px; } .eqp-ans { min-width: 84px; padding: 8px; }
+  .eqp-doors { gap: 6px; } .eqp-dr { width: 52px; height: 100px; } .eqp-rhyme p { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .eqp *, .tt-pz.shake .tt-pz-board { animation: none !important; transition: none !important; } }
+/* The Well's puzzles on phones (Nov 27, pane-checked at 390 px): the board and status line ran ~10 px past the edge */
+.tt-pz-in > .tt-pz-board.eqp, .tt-pz-in:has(> .tt-pz-board.eqp) > .tt-pz-status { max-width: 100%; min-width: 0; box-sizing: border-box; }
+/* the doors always stay in ONE row (the rhyme counts ends and neighbours): they shrink on narrow screens */
+.eqp-doors { flex-wrap: nowrap; justify-content: center; width: 100%; max-width: 100%; }
+.eqp-doors .eqp-dr { flex: 0 1 64px; min-width: 0; height: auto; aspect-ratio: 64 / 118; }
+.eqp-rhyme { max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; }
+.tt-pz-board.eqp { overflow: hidden; grid-template-columns: minmax(0, 1fr); justify-items: stretch; }
+.tt-pz-board.eqp > * { justify-self: center; max-width: 100%; }

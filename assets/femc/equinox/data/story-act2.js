@@ -614,6 +614,13 @@
     { n: "Rain was coming. The air had that metal taste. The bamboo at Naganaki was hung already with a hundred paper strips, pink and yellow and blue, everybody's wish for the year tied on with string, and they turned on their strings in the thick air without any wind, all of them at once, like fish in a tank." },
     { n: "The whole household had come. It was the kind of thing the whole household came to now, without anyone organizing it, a town festival with a sign-up sheet that Hanni hadn't made and somehow everyone was on. But Mark was, in his coat, by the offering box. And Mitsuru, with a paper strip in her hand that she'd been holding blank for twenty minutes." },
     { n: "Ken found Solar by the amulet stall with his strip already written and folded so nobody could read it, and Koromaru on a short lead, close at heel." },
+    // Nov 27 2026 (sweep): remembered
+    { ifFlag: 'eqx-bt-b4-window-latch', then: [
+      { n: "His window had a second latch since June, a hook-and-eye somebody had screwed in above the old one without a word, and Solar had checked it every night on her way to bed for three weeks, and Ken had pretended not to notice her doing it, politely, the way he pretended not to notice most of what adults did for him." }
+    ] },,
+    { ifFlag: 'eqx-bt-b4-window-ken', then: [
+      { n: "He'd slept with his door open since June, a dog's width, so Koromaru could get in. Nobody had told him to. He'd woken that night with his chin on Solar's shoulder and his face to the wall and had never once asked why, and she'd never once offered, and the door had simply stayed open after that." }
+    ] },
     { s: 'ken', f: 'neutral', t: "Do you know about the violin lady?" },
     { n: "Solar's whole body went still." },
     { s: 'ken', f: 'neutral', t: "Everyone in sixth grade knows. Takeda's brother saw her. She's on the bridge at night and she plays and if you look at her face you have to go with her. That's what they say. I don't think that part's true. I think they added that part." },
@@ -945,6 +952,14 @@
     { n: "At twelve the moon was full and swollen and red and the courtyard was crowded." },
     { n: "Not the party. The party was four: Solar, Jungwon, Jihoon, Aigis, standing at the lip of the well with the rope coiled at their feet. The crowd was everybody else who'd come through from Hanlim, standing round the well in the red in a loose ring because none of them would stay in the guesthouse: the trio, arms folded; Sunoo in his cardigan; the Hate Club in a tight knot by the vending machine, unusually quiet. They hadn't been asked to come. Mitsuru had looked at them all on the guesthouse steps at eleven thirty and not told them to go back in." },
     { s: 'mitsuru', f: 'neutral', t: "Fuuka says the well smells of floor polish and toner. Since Thursday. She says it sounds like a school with nobody in it." },
+    // Nov 27 2026 (sweep): remembered
+    { ifFlag: 'eqx-bt-b4-lit-told', then: [
+      { s: 'mitsuru', f: 'neutral', t: "And since last night, a second-floor window with a light in it the school doesn't have. It's on the board. I didn't sleep. I'd still rather not have slept with it than without it." }
+    ] },,
+    { ifFlag: 'eqx-bt-b4-lit-kept', then: [
+      { n: "Solar hadn't told her about the window. Not last night. She told her now, at the lip of the well, in four sentences: the white light on the second floor, the lockers, the bell. Mitsuru listened without turning her head." },
+      { s: 'mitsuru', f: 'neutral', t: "...Next time, wake me. I don't sleep well either way. I'd rather not sleep well knowing." }
+    ] },
     { s: 'jay', f: 'neutral', t: "...That's our school. That's Hanlim. It smells like that in the morning before anyone's in." },
     { s: 'junkyu', f: 'neutral', t: "It smells like that at night too. When you're breaking in to get your phone back." },
     { n: "Nobody laughed. Junkyu hadn't meant them to." },

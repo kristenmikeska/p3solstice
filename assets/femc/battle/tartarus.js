@@ -8,6 +8,7 @@
                  per playthrough (save.tt.guardians).
        vault     a sealed treasure vault: a Tartarus Key opens it, or beat the Shadows guarding it.
        puzzle    one of three quick puzzles (lanterns, a sliding route, a switch order); a chest when solved.
+                 Another dungeon's own (D.dungeon.puzzles: equinox/battle/well-puzzles.js) replace the three when set.
        rest      a quiet corner: 35% HP and SP, once (one per floor at most).
        rare      a golden Shadow: big EXP, yen and loot, but it flees on round 3, and on the map it runs off a few moves
                  after Fuuka spots it.
@@ -37,6 +38,9 @@ window.FemcTartarus = (() => {
   const dunName = () => (D && D.dungeon && D.dungeon.name) || 'Tartarus';
   const keyName = () => (D && D.items && D.items.tartarus_key && D.items.tartarus_key.name) || 'Tartarus Key';
   // Another dungeon's words for tartarus.js's own panels (well.js D.dungeon.words; Nov 27): unset = Tartarus's text, below.
+  // Another dungeon's own puzzles (equinox/battle/well-puzzles.js D.dungeon.puzzles; Nov 27 2026 (Equinox)): unset = Tartarus's three.
+  const XPZ = () => (D && D.dungeon && D.dungeon.puzzles) || null;
+  const PZ = k => (XPZ() && XPZ()[k]) || PUZZLES[k];
   const dw = (k, def) => (D && D.dungeon && D.dungeon.words && D.dungeon.words[k] != null ? D.dungeon.words[k] : def);
   if (!D) return null;
   const P = D.progression;
@@ -247,7 +251,7 @@ window.FemcTartarus = (() => {
       if (n.type === 'guardian') n.group = [n.kind || floor.guardian];
       if (n.type === 'super') { const k = n.kind || floor.superboss; n.kind = k; n.group = [k].concat(D.enemies[k].escort || []); }
       if (n.type === 'vault') n.guard = (floor.strong && floor.strong.length ? pick(R, floor.strong) : pick(R, floor.pool)).slice();
-      if (n.type === 'puzzle') { n.puzzle = window.__ttPuzzle || (floor.blockId === 'arqa' || floor.blockId === 'tziah' ? pick(R, K.concat('lantern')) : pick(R, K)); n.seed = 1 + Math.floor(R() * 1e9); }
+      if (n.type === 'puzzle') { n.puzzle = window.__ttPuzzle || (XPZ() ? pick(R, Object.keys(XPZ())) : floor.blockId === 'arqa' || floor.blockId === 'tziah' ? pick(R, K.concat('lantern')) : pick(R, K)); n.seed = 1 + Math.floor(R() * 1e9); }
       if (n.type === 'rare') n.group = [`${RARE_BY_BLOCK[bi]}@${rareLvl}`];
       if (n.type === 'trap') n.trap = pick(R, Object.keys(TRAPS));
       if (n.type === 'altar') { const ks = Object.keys(OFFERS); const out = []; while (out.length < 3) { const k = pick(R, ks); if (!out.includes(k)) out.push(k); } n.offers = out; }
@@ -458,7 +462,7 @@ window.FemcTartarus = (() => {
     },
     async puzzle(c, floor, n) {
       if (n.used) return null;
-      const Z = PUZZLES[n.puzzle];
+      const Z = PZ(n.puzzle) || PUZZLES.lantern;
       const v = await panel(c, floor, { cls: 'event tt-puzzle', title: Z.title, name: 'puzzle', body: `<p>${esc(Z.intro)}</p><p class="tt-note">${esc(Z.how)}</p>`,
         buttons: [{ v: 'try', label: 'Try it', pink: true, small: Z.small }, { v: 'no', label: 'Leave it', small: 'You can come back' }], fuuka: c.navLine('puzzle') });
       if (v !== 'try') return null;
@@ -894,7 +898,9 @@ window.FemcTartarus = (() => {
   };
   let state = null;
   function playPuzzle(c, floor, n) {
-    const Z = PUZZLES[n.puzzle] || PUZZLES.lantern, p = Z.gen(n.seed || 1, floor.bi || 0);
+    const Z = PZ(n.puzzle) || PUZZLES.lantern;
+    if (Z.play) return Z.play(c, floor, n, { kick, setState: s => { state = s; } }); // the Well's own (well-puzzles.js)
+    const p = Z.gen(n.seed || 1, floor.bi || 0);
     state = { kind: p.kind, solution: p.solution.slice(), puzzle: p, done: false, ok: null };
     return new Promise(resolve => {
       let sel = 0, busy = false, fin = false, mistakes = 0, pos = 0, used = 0, at = p.start ? p.start.slice() : null;
@@ -1035,7 +1041,7 @@ window.FemcTartarus = (() => {
     if (t === 'guardian') { const d = D.enemies[(n.group || [n.kind || ''])[0].split('@')[0]] || {}; return n.cleared ? '<b>Guardian</b><span>Beaten. The way to the stairs is clear.</span>' : `<b>Guardian</b><span>${esc(d.name || 'Guardian')} · it blocks the stairs. Strong; beat it once.</span>`; }
     if (t === 'super') { const d = D.enemies[n.kind || ''] || {}; return n.cleared ? '<b>Sealed door</b><span>Beaten. Its seal is broken.</span>' : `<b>Sealed door</b><span>${esc(d.name || 'Something')} · Lv ${d.lvl || '?'}. Optional and far stronger than this floor.</span>`; }
     if (t === 'vault') return `<b>Vault</b><span>${n.opened ? 'Opened.' : `Sealed. A ${keyName()} opens it, or beat its guards.`}</span>`;
-    if (t === 'puzzle') return `<b>Puzzle</b><span>${n.used ? 'Done here.' : `A ${esc((PUZZLES[n.puzzle] || PUZZLES.lantern).name)}. Solve it for a chest.`}</span>`;
+    if (t === 'puzzle') return `<b>Puzzle</b><span>${n.used ? 'Done here.' : `A ${esc((PZ(n.puzzle) || PUZZLES.lantern).name)}. Solve it for a chest.`}</span>`;
     if (t === 'rest') return `<b>Rest spot</b><span>${n.used ? 'You rested here.' : 'Recover 35% HP and SP. Once.'}</span>`;
     if (t === 'rare') { const d = D.enemies[(n.group || ['golden_hand'])[0].split('@')[0]] || {}; return n.cleared ? '<b>Rare Shadow</b><span>Caught.</span>' : `<b>Rare Shadow</b><span>${esc(d.name || 'A golden Shadow')} · big rewards. It runs${n.flee != null ? ` in ${n.flee} move${n.flee === 1 ? '' : 's'}` : ''}, and on round 3 of a fight.</span>`; }
     if (t === 'trap') return `<b>Trap</b><span>${n.used ? 'Sprung.' : `${esc((TRAPS[n.trap] || TRAPS.spikes).name)}. Step around it (a check) or brace for half.`}</span>`;

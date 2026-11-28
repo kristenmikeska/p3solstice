@@ -308,6 +308,19 @@
     scene: [
     { place: 'Naganaki Shrine', time: 'Daytime', bg: 'naganaki-shrine-newyear', music: 'tender' },
     { n: "They went all together, because Mitsuru wouldn't let anybody go anywhere in less than a group of six now, and so the whole impossible household came up the shrine steps on New Year's morning in a long untidy column, twenty-some people in borrowed coats and three different languages, and the old woman at the amulet stall looked at them coming and put her tea down." },
+    // Nov 27 2026 (sweep): remembered
+    { ifFlag: 'eqx-bt-b6-folded-miseon', then: [
+      { n: "They'd had the half-moons for breakfast first, out of the freezer and steamed, and Solar's had come out of the steamer looking exactly like Miseon's, the thumb-mark and the little horns and all. Miseon had looked at the plate and not said which were whose. Neither had she." }
+    ] },,
+    { ifFlag: 'eqx-bt-b6-folded-own', then: [
+      { n: "They'd had the half-moons for breakfast first, out of the freezer and steamed, and Solar's had come out exactly as terrible as they'd gone in, crumpled, leaning, unmistakable. Mrs. Kim had eaten two of them before anyone else could and said, with her mouth full, that she was the only one allowed to." }
+    ] },,
+    { ifFlag: 'eqx-bt-b6-tteok-frozen', then: [
+      { n: "The sealed packet of rice cake was still in the back of the freezer, flat, where she'd put it on the thirtieth for whoever wanted it on the first. Nobody had wanted it. Mrs. Kim made the soup with rice cake from the market and didn't look at the freezer door once, which meant she'd looked at it all morning." }
+    ] },,
+    { ifFlag: 'eqx-bt-b6-tteok-left', then: [
+      { n: "The sealed packet of rice cake was still on the shelf over the rice cooker, propped against the soy sauce with its price sticker out, where she'd left it for people to decide. Everyone had decided. Mrs. Kim made the soup with rice cake from the market, and the packet watched her do it." }
+    ] },
     { n: "The mothers went slowly. The cold got into the seams. Mrs. Kim had her arm through Miseon's and Miseon had her arm through Solji's and the three of them came up the steps in a row like that, at the pace of the slowest, and nobody behind them overtook." },
     { n: "Solji's coat was buttoned to the throat. Nobody had seen her back since November. Jaesang walked a step behind her the whole way, never touching, his hand out a little at her waist, not quite there, the way you'd walk behind a child on a wall." },
     { n: "They drew fortunes. Junpei drew a great blessing and looked at it for a long time and then folded it very small and put it in his wallet without a word, which was so unlike him that Yukari took his elbow for the rest of the morning." },
@@ -325,6 +338,10 @@
     { s: 'solji-runners', f: 'sad', t: "I can see the book. The picture on the front. I can't see what's inside it." },
     { n: "Miseon said nothing. She looked at her hands. Ken had gone white; he started to say sorry and couldn't get it out." },
     { n: "It had taken it out of them. Solar had known; she'd heard it, below, on the floors of the Tree, the whole tale told perfectly in three voices that weren't theirs. She hadn't known it would look like this. Three women on a bench at New Year who'd each told a story every night of a child's life and now couldn't find the first line." },
+    // Nov 27 2026 (sweep): remembered
+    { ifFlag: 'eqx-tale-tiger', then: [
+      { n: "In May, on a veranda under paper lanterns, she'd said *you skipped the tiger* to an old woman smoothing Ken's hair, and the old woman had said *silly of me, I'm getting old*. She understood now what she'd been listening to that night. Not a story with a gap in it. A story with a bite taken out of it, and here, on the bench, were the three women the bite had been taken from." }
+    ] },
     { choose: [
       { t: "(Tell it to them. All of it. The tiger too.)", flag: 'eqx-ny-told-tiger', then: [
         { n: "So she told it. On the step below them, beside Ken, with her amazake going cold in her hands. She told it the way Solji had, in English with the names left in. Then she told the middle the way Miseon had, low, as if the lights were off. And when she got to the tiger at the door she did the voice, Mrs. Kim's voice, the tiger's voice, so well that Ken flinched." },
@@ -704,7 +721,20 @@
       { n: "Haechan was on the roof at lunch, where he always was, in the corner out of the wind. She gave him one. He looked at it in his palm, lumpy, a little grey where it had bloomed, and then at her." },
       { s: 'haechan', f: 'smirk', t: "Did you make this with your feet." },
       { n: "He ate it in one go anyway, and chewed, and his face did something complicated, and he swallowed and looked out over the railing and said, not looking at her, that in Korea it was the girl who gave chocolate today and the boy who gave it back next month, and he'd be expecting the full thing in March, the whole thing, she'd see; and then stopped, because March meant something now, and both of them heard it." },
-      { s: 'haechan', f: 'sad', t: "...I'll owe you, then. If. Wherever. I'll owe you a box." }
+      { s: 'haechan', f: 'sad', t: "...I'll owe you, then. If. Wherever. I'll owe you a box." },
+      // Nov 27 2026 (sweep): remembered
+      { ifFlag: 'eqx-bt-a5-snow-collar', then: [{ n: "The wind came round the tank and she felt Friday's snow going down her collar all over again, somehow, and shivered, and he watched her do it and grinned out at the bay like a man remembering a very good day." }] },
+      { ifFlag: 'eqx-bt-a5-snow-back', then: [{ s: 'haechan', f: 'smirk', t: "This is revenge. For Friday. You put me flat in Mr. Kim's drift from a foot away and now you're poisoning me. I'm still finding snow in my ears." }] }
+    ], [
+      // Nov 27 2026 (sweep): remembered (the friend version, only once he's asked her what they are)
+      { ifCount: { of: ['eqx-hc-what-us', 'eqx-hc-what-lean', 'eqx-hc-what-receipts'], min: 1 }, then: [
+        { n: "Haechan was on the roof, where he always was, in the corner out of the wind. She gave him one anyway. He looked at it in his palm, lumpy, a little grey where it had bloomed, for a long time." },
+        { ifFlag: 'eqx-hc-what-us', then: [{ s: 'haechan', f: 'neutral', t: "*Us.* This is very us. It's got no shape and it's a weird colour and I'm going to eat it." }] },
+        { ifFlag: 'eqx-hc-what-lean', then: [{ n: "He didn't say anything. He bumped his shoulder against hers and left it there while he ate it, the way she'd leaned on his on the dorm roof in December instead of answering him, and it was an answer again." }] },
+        { ifFlag: 'eqx-hc-what-receipts', then: [{ s: 'haechan', f: 'smirk', t: "Hang on. I need a receipt for this. For the board. February. One chocolate, homemade, terrible." }] },
+        { ifFlag: 'eqx-bt-a5-snow-collar', then: [{ n: "The wind came round the tank and she felt Friday's snow going down her collar all over again, somehow, and shivered, and he watched her do it and grinned out at the bay like a man remembering a very good day." }] },
+        { ifFlag: 'eqx-bt-a5-snow-back', then: [{ s: 'haechan', f: 'smirk', t: "This is revenge. For Friday. You put me flat in Mr. Kim's drift from a foot away and now you're poisoning me. I'm still finding snow in my ears." }] }
+      ] }
     ]),
     dating('akihiko', [
       { n: "Akihiko took his with both hands, the way you'd take a trophy, and then held it and didn't eat it, and when she asked why he said it would be gone if he ate it, which was the most Akihiko thing he'd ever said. He ate it in the end. He said it was the best one he'd ever had. He'd had about four hundred; there was a box under his bed." }
@@ -846,6 +876,16 @@
     { place: 'Iwatodai Dorm · Hallway', time: 'After School', bg: 'iwatodaidorm-hallway', music: 'tender' },
     { n: "Nobody knew how you packed for it. Going home through a door. Elizabeth had said the doors would open after Saturday, if there was an after, and that anything you were holding when you went through would come with you and anything you weren't wouldn't, and that she'd advise holding very little." },
     { n: "People packed anyway. It was something to do with your hands. Bags on beds all down the hall, half full, and the same three things taken out and put back in." },
+    // Nov 27 2026 (sweep): remembered
+    { ifFlag: 'eqx-bt-a5-book-kept', then: [
+      { n: "Solar's own three things kept changing, except one. The green cloth book from the funeral, the soft spine, the leaf inside that said *shh*. *Then you'd better plant something,* his wife had said on the temple hill, like an order, like a curse. *Somewhere it'll be let alone.* She didn't know yet where that was. It went in the bag anyway." }
+    ] },,
+    { ifFlag: 'eqx-bt-a5-book-back', then: [
+      { n: "Solar's own three things kept changing, except one. The green cloth book from the funeral, the one she'd tried to give back and been told to keep. *You keep a gift.* The leaf inside said *shh* every time it went into the bag and every time it came out." }
+    ] },,
+    { ifFlag: 'eqx-bt-b6-page-kept', then: [
+      { n: "Her English textbook wasn't going anywhere. She took it down off the shelf anyway and opened the cover, and Mr. Edogawa's page was still there, flattened, his loopy uphill lines, no powder left in the creases. She shut the book. Then she opened it again and took the page out and put it in the bag, folded in four, against her ribs, where it had always been." }
+    ] },
     { ifChoice: { red: 'R' }, then: [
       { n: "Hanni and Hyein were packing one bag between them because they'd decided it was bad luck to have two. Solar sat on the floor of their room and watched them argue about a cardigan that was technically Hyein's and spiritually Hanni's." },
       { s: 'hanni', f: 'neutral', t: "Syracuse. Snow. The radiator that bangs. Sol, I'm going to kiss that radiator." },
@@ -1045,6 +1085,13 @@
     ...chairs({ shinjiro: "In the back row, Akihiko had put his coat on the seat beside him before anyone came in, and kept it there through the whole ceremony, and nobody asked him to move it.", junpei: "There was a chair in the third-year rows with nobody in it and a bunch of white flowers on the seat and a baseball cap on the flowers. Yukari sat beside it. She'd asked to.", aigis: "There was a chair in their class's row with nobody in it and a single white ribbon tied round the back. Nobody had been told to leave it. Nobody sat in it." }),
     { n: "They called the names. The class went up one by one. Hers came near the end, and it was only her first name, the way it had been on the register all year: *Solar*. A pause where the rest should go. Somebody in the back row breathed in, sharp; she didn't know which mother." },
     { n: "The certificate had a box for the surname. Printed. Empty. The ink was still fresh on everything but that." },
+    // Nov 27 2026 (sweep): remembered
+    { ifFlag: 'eqx-box-empty', then: [
+      { n: "She'd seen a box like that before. In September, in the faculty office, with three names sitting in it in beads and her father holding out the pen, and she'd said *it can stay empty a bit longer*. It had. Six months. The principal's pen was the same cheap black ballpoint, which seemed, for some reason, very funny, and she didn't laugh." }
+    ] },,
+    { ifFlag: 'eqx-hs-note-kept', then: [
+      { n: "Her enrollment folder was in her bag, because Mitsuru had said to bring it. At the back, behind the form with the heavy hand on it, a note folded small, *SOL* on the outside and three alphabets inside. *Bring nothing, I have two.* She could feel the corner of the folder through the bag against her shin, and behind her, in the row, Haechan's knee against the back of her chair." }
+    ] },
     { n: "The principal held out a pen with it. Quietly. As though it were usual. As though she'd been told by someone to do it." },
     { choose: [
       { t: "(Write Lee.)", flag: 'eqx-grad-lee', then: [
@@ -1061,6 +1108,10 @@
       ] }
     ] },
     { n: "Outside, in the yard, in the thin March sun, everyone. Photographs. The persimmon tree by the gate, bare, with the first fat buds on it." },
+    // Nov 27 2026 (sweep): remembered
+    { ifFlag: 'eqx-hs-last-roof-held', then: [
+      { n: "Haechan found her by the gate between photographs and didn't say anything. He looked at her coat pocket, where the shape of a can was: corn soup, empty, rinsed, from a machine that wasn't on the landing anymore, the system broken on purpose. He looked at it the way you'd look at your own name on something." }
+    ] },
     { n: "Solji got Solar alone for one moment by the gate, between photographs, and put both hands on her face, and looked at it; and Solji couldn't be touched on the back anymore, and couldn't sleep without the light on, and couldn't remember a single word of the story she'd told her daughter every night for ten years; and she looked at Solar's face like she was trying to learn it by heart." },
     { s: 'solji-runners', f: 'sad', t: "Whatever happens tomorrow. I'm so proud of you I can't see." },
     { flag: 'eqx-graduated' }

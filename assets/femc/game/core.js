@@ -2204,6 +2204,7 @@ window.FemcGame = (() => {
     if (t.rank && typeof t.rank === 'object' && !Object.entries(t.rank).every(([id, r]) => progress(id).rank >= r)) return false;
     if (t.met && !t.met.every(isMet)) return false;
     if (t.events && !t.events.every(id => S.events.includes(id))) return false;
+    if (t.noEvents && t.noEvents.some(id => S.events.includes(id))) return false; // not once any of these has played (Equinox, Nov 27 2026)
     if (t.route && !Object.entries(t.route).every(([id, r]) => progress(id).route === r)) return false;
     if (t.heading && !headingIs(t.heading)) return false;
     if (t.crush && !crushIs(t.crush)) return false;
