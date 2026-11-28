@@ -1,0 +1,139 @@
+/* Persona 3: Equinox · the descent map (the Well entrance's Teleport screen; equinox/battle/well-map.js documents it). Copied from
+   Kat's mockup mockups/equinox-ideas/well-map.html (sizes in cqw / cqh of the stage). Blood red, oxblood, near-black and bone only.
+   Loaded only inside Equinox (femc-battle.html's Equinox line). Motion off under reduced motion / .bt-perf (.still). */
+.bt-screen.bt-hub.eqx-wm { display: block; padding: 0; gap: 0; background: #000; }
+.bt-screen.bt-hub.eqx-wm::before, .bt-screen.bt-hub.eqx-wm::after { content: none; display: none; }
+.eqx-wm-stage { --ink: var(--eq-ink, #0a0304); --deep: var(--eq-deep, #120406); --blood: var(--eq-blood, #2a0509); --clot: var(--eq-clot, #4a0a12);
+  --crim: var(--eq-crim, #8f0b1f); --red: var(--eq-red, #d7102c); --red2: var(--eq-red2, #ff5a5f); --bone: var(--eq-bone, #f6efe9); --ash: var(--eq-ash, #9a7f7c);
+  --loud: var(--cond, "Avenir Next Condensed"), "Barlow Condensed", "Arial Narrow", sans-serif; --body: "Avenir Next", "Barlow Semi Condensed", "Helvetica Neue", sans-serif;
+  --swing: cubic-bezier(.6, 0, .2, 1);
+  position: absolute; inset: 0; overflow: hidden; container: eqxwm / size; isolation: isolate; color: var(--bone);
+  background: linear-gradient(var(--clot), var(--blood) 18%, var(--deep) 55%, #000); }
+.eqx-wm-shaftbg { position: absolute; inset: 0; z-index: 0; background: url("../../bg/eqx-well-shaft.webp") center / cover no-repeat; opacity: .16; filter: saturate(.5) brightness(.6); mix-blend-mode: luminosity; }
+
+/* the shaft */
+.eqx-wm .shaft { position: absolute; left: 6cqw; top: 0; bottom: 0; width: 50cqw; z-index: 2; }
+.eqx-wm .surface { position: absolute; left: -6cqw; right: -2cqw; top: 0; height: 9cqh; background: linear-gradient(rgba(246, 239, 233, .22), transparent);
+  border-bottom: .3cqh solid var(--red2); box-shadow: 0 0 3cqh var(--red); }
+.eqx-wm .surface span { position: absolute; left: 6cqw; top: 2.4cqh; font: italic 900 2.4cqh/1 var(--loud); letter-spacing: .4em; text-transform: uppercase; color: var(--bone); opacity: .8; white-space: nowrap; }
+.eqx-wm .blocks { position: absolute; left: 0; right: 0; top: 9cqh; bottom: 0; display: flex; flex-direction: column; }
+
+/* a band (battle.css .bt-btn reset first: these are battle.js buttonNav's buttons) */
+.eqx-wm .eqx-wm-blk, .eqx-wm .eqx-wm-blk.bt-btn, .eqx-wm .eqx-wm-blk.bt-btn:is(:hover, :focus-visible, .on) {
+  all: unset; box-sizing: border-box; position: relative; flex: 1 1 0; min-height: 0; display: flex; align-items: center; gap: 1.6cqw; padding: 0 2cqw;
+  border-top: .15cqh solid rgba(215, 16, 44, .35); overflow: hidden; cursor: pointer; transform: none; box-shadow: none; background: none; color: var(--bone);
+  -webkit-tap-highlight-color: transparent; }
+.eqx-wm .eqx-wm-blk.bt-btn > * { transform: none; }
+.eqx-wm .eqx-wm-blk .bg { position: absolute; inset: 0; background-size: cover; background-position: center; filter: brightness(.55) saturate(.85); opacity: .85; transition: filter .3s, opacity .3s; }
+.eqx-wm .eqx-wm-blk::before { content: none; }
+.eqx-wm .eqx-wm-blk::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10, 3, 4, .2), rgba(10, 3, 4, .85) 70%); pointer-events: none; }
+.eqx-wm .eqx-wm-blk > :not(.bg) { position: relative; z-index: 1; }
+.eqx-wm .eqx-wm-blk .gate { flex: none; width: 2.6cqh; height: 2.6cqh; transform: rotate(45deg); border: .3cqh solid var(--red2); background: var(--deep); transition: background .2s, box-shadow .2s; }
+.eqx-wm .nm-wrap { position: relative; min-width: 0; }
+.eqx-wm .eqx-wm-blk .nm { display: block; font: italic 900 clamp(13px, 4cqh, 44px)/1 var(--loud); letter-spacing: .01em; text-transform: uppercase; color: var(--bone);
+  text-shadow: .06em .06em 0 var(--deep); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.eqx-wm .eqx-wm-blk .fl { margin-left: auto; font: 700 clamp(10px, 2.2cqh, 22px)/1 var(--loud); letter-spacing: .14em; color: var(--red2); white-space: nowrap; text-transform: uppercase; }
+/* the block's rest lamp (its own -prop-2), dim until its gate is chosen */
+.eqx-wm .eqx-wm-blk .lamp { position: absolute; z-index: 1; right: 1cqw; bottom: 0; height: 92%; width: auto; max-width: none; opacity: .32; filter: brightness(.7) saturate(.8); pointer-events: none; transition: opacity .3s, filter .3s; }
+.eqx-wm .eqx-wm-blk .lamp ~ .fl { margin-right: 6cqw; }
+.eqx-wm .eqx-wm-blk.sel .bg { filter: brightness(.75) saturate(1); }
+.eqx-wm .eqx-wm-blk.sel .gate { background: var(--red); box-shadow: 0 0 1.4cqh var(--red); }
+.eqx-wm .eqx-wm-blk.sel .nm { color: var(--deep); text-shadow: none; }
+.eqx-wm .eqx-wm-blk.sel .nm-wrap::before { content: ""; position: absolute; inset: -.3em -.6em -.25em -.4em; z-index: -1; background: var(--bone);
+  clip-path: polygon(1.5% 6%, 22% 0, 47% 5%, 74% 0, 100% 3%, 98.5% 94%, 77% 100%, 52% 95%, 26% 100%, 0 97%); }
+.eqx-wm .eqx-wm-blk.sel .lamp { opacity: 1; filter: brightness(1) drop-shadow(0 0 1.2cqh rgba(255, 90, 95, .55)); }
+.eqx-wm .eqx-wm-blk.bt-btn:focus-visible { outline: 2px solid var(--red2); outline-offset: -3px; }
+/* the hub's own start block: named, not a gate here; blocks not reached tonight: dark, no name */
+.eqx-wm .eqx-wm-blk.here { cursor: default; }
+.eqx-wm .eqx-wm-blk.here .bg { filter: brightness(.3) saturate(.5); }
+.eqx-wm .eqx-wm-blk.here .nm { color: var(--ash); }
+.eqx-wm .eqx-wm-blk.here .fl { color: var(--ash); letter-spacing: .1em; }
+.eqx-wm .eqx-wm-blk.unk { cursor: default; background: #050102; }
+.eqx-wm .eqx-wm-blk.unk::after { display: none; }
+.eqx-wm .eqx-wm-blk.unk .gate { opacity: .35; }
+.eqx-wm .eqx-wm-blk.void { flex: 2 1 0; border: 0; cursor: default; background: none; }
+.eqx-wm .eqx-wm-blk.void::after { display: none; }
+
+/* the rope and the lantern (drawn; see well-map.js ART) */
+.eqx-wm .rope { position: absolute; left: calc(6cqw + 50cqw + 2.4cqw); top: 0; width: .3cqw; min-width: 2px; margin-left: -.15cqw; z-index: 5; pointer-events: none;
+  background: linear-gradient(var(--bone), #8a6a5a); height: var(--y, 4cqh); transition: height .9s var(--swing); }
+.eqx-wm .lantern { position: absolute; left: calc(6cqw + 50cqw + 2.4cqw); top: var(--y, 4cqh); z-index: 6; width: 4.6cqh; height: 6cqh; margin: -.4cqh 0 0 -2.3cqh; pointer-events: none;
+  transform-origin: 50% -30cqh; transition: top .9s var(--swing); animation: eqx-wm-swing 3.6s ease-in-out infinite; }
+.eqx-wm .lantern::before { content: ""; position: absolute; inset: 0; border-radius: 30% 30% 22% 22%; border: .35cqh solid #2a1510;
+  background: radial-gradient(circle at 50% 55%, #fff 0 12%, var(--red2) 30%, var(--red) 60%, var(--crim)); box-shadow: 0 0 3cqh 1cqh rgba(255, 90, 95, .6), 0 0 14cqh 4cqh rgba(215, 16, 44, .3); }
+.eqx-wm .lantern::after { content: ""; position: absolute; left: 50%; top: -1.2cqh; width: 2.4cqh; height: 1.6cqh; margin-left: -1.2cqh; border: .35cqh solid #2a1510; border-bottom: 0; border-radius: 50% 50% 0 0; }
+.eqx-wm .lantern.flick::before { animation: eqx-wm-flick .12s steps(2) 3; }
+.eqx-wm .going .lantern::before { animation: eqx-wm-flick .1s steps(2) 4; }
+@keyframes eqx-wm-flick { 50% { opacity: .5; } }
+@keyframes eqx-wm-swing { 0%, 100% { transform: rotate(-1.4deg); } 50% { transform: rotate(1.4deg); } }
+.eqx-wm .glow { position: absolute; left: 6cqw; width: 54cqw; top: var(--y, 4cqh); height: 30cqh; margin-top: -15cqh; z-index: 3; pointer-events: none; transition: top .9s var(--swing);
+  background: radial-gradient(ellipse at 88% 50%, rgba(255, 90, 95, .25), transparent 60%); mix-blend-mode: screen; }
+/* depth ruler and bubbles */
+.eqx-wm .ruler { position: absolute; left: 1.4cqw; top: 9cqh; bottom: 0; width: 3cqw; z-index: 2; pointer-events: none;
+  background: repeating-linear-gradient(transparent 0 2.2cqh, rgba(246, 239, 233, .35) 2.2cqh 2.35cqh); -webkit-mask: linear-gradient(#000, transparent); mask: linear-gradient(#000, transparent); }
+.eqx-wm .bubs { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.eqx-wm .bub { position: absolute; bottom: -2cqh; width: .9cqh; height: .9cqh; border-radius: 50%; border: .15cqh solid rgba(246, 239, 233, .5); animation: eqx-wm-bub 9s linear infinite; }
+@keyframes eqx-wm-bub { to { transform: translate(1cqw, -110cqh); opacity: 0; } }
+/* below the deepest block reached: only darkness (over the ruler and the bubbles too) */
+.eqx-wm .dark { position: absolute; left: 0; width: 100%; top: 100%; bottom: 0; z-index: 4; pointer-events: none; background: #000;
+  -webkit-mask: linear-gradient(transparent, #000 4cqh); mask: linear-gradient(transparent, #000 4cqh); }
+.eqx-wm .vig { position: absolute; inset: 0; z-index: 7; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(10, 3, 4, .78)); }
+
+/* the panel */
+.eqx-wm .panel { position: absolute; right: 3cqw; top: 9cqh; width: 34cqw; z-index: 8; }
+.eqx-wm .panel .k { display: block; font: italic 800 clamp(10px, 2.2cqh, 20px)/1.2 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--red2); }
+.eqx-wm .panel .card { position: relative; margin-top: 1cqh; min-height: 10cqh; display: flex; align-items: center; }
+.eqx-wm .panel .ttl { position: absolute; left: -4cqw; right: -3cqw; top: 50%; width: calc(100% + 7cqw); max-width: none; height: auto; transform: translateY(-50%); z-index: 0; opacity: .9; pointer-events: none; }
+.eqx-wm .panel h2 { position: relative; z-index: 1; margin: 0; font: italic 900 clamp(26px, 8cqh, 84px)/.9 var(--loud); text-transform: uppercase; color: var(--bone); text-shadow: .05em .05em 0 var(--crim); }
+.eqx-wm .panel h2.go { animation: eqx-wm-stamp .3s steps(5) both; }
+@keyframes eqx-wm-stamp { 0% { transform: scale(1.3) skewX(-10deg); filter: blur(3px); opacity: 0; } 100% { transform: none; } }
+.eqx-wm .panel .meta { margin-top: 2cqh; display: grid; grid-template-columns: auto 1fr; gap: 1cqh 2cqw; font: 600 clamp(12px, 2.4cqh, 22px)/1.2 var(--body); color: #e4d6d0; }
+.eqx-wm .panel .meta b { font: italic 800 clamp(11px, 2.2cqh, 20px)/1.2 var(--loud); letter-spacing: .16em; text-transform: uppercase; color: var(--ash); }
+.eqx-wm .panel .meta [hidden] { display: none; }
+.eqx-wm .panel .note { margin: 2cqh 0 0; font: italic 500 clamp(11px, 2.2cqh, 18px)/1.4 var(--body); color: var(--ash); }
+.eqx-wm .at-back .panel .card, .eqx-wm .at-back .panel .meta { opacity: .4; }
+.eqx-wm .eqx-wm-back.bt-btn { margin-top: 3cqh; background: rgba(10, 3, 4, .92); box-shadow: 5px 5px 0 rgba(215, 16, 44, .45); color: var(--bone); }
+.eqx-wm .eqx-wm-back.bt-btn small { color: var(--red2); }
+.eqx-wm .eqx-wm-back.bt-btn:is(:hover, :focus-visible, .on) { background: var(--bone); color: var(--deep); box-shadow: 7px 7px 0 var(--red); }
+.eqx-wm .eqx-wm-back.bt-btn:is(:hover, :focus-visible, .on) small { color: var(--crim); }
+.eqx-wm .keys { position: absolute; right: 3cqw; bottom: 3cqh; z-index: 8; font: 600 clamp(9px, 1.8cqh, 15px)/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--ash); }
+:root.bt-pad .eqx-wm .keys { display: none; }
+
+/* phones and narrow frames: the shaft on top, the panel below */
+@container eqxwm (max-width: 720px) {
+  .eqx-wm .shaft { left: 4cqw; width: 92cqw; bottom: 30cqh; }
+  .eqx-wm .rope, .eqx-wm .lantern { left: calc(4cqw + 82cqw); }
+  .eqx-wm .glow { left: 4cqw; width: 92cqw; }
+  .eqx-wm .eqx-wm-blk .fl { margin-right: 11cqw; }
+  .eqx-wm .eqx-wm-blk .lamp { right: 12cqw; }
+  .eqx-wm .eqx-wm-blk .lamp ~ .fl { margin-right: 11cqw; }
+  .eqx-wm .eqx-wm-blk .nm { font-size: clamp(12px, 2.8cqh, 26px); }
+  .eqx-wm .eqx-wm-blk .fl { font-size: clamp(10px, 1.8cqh, 16px); }
+  .eqx-wm .panel { left: 4cqw; right: 4cqw; width: auto; top: auto; bottom: 2.5cqh; }
+  .eqx-wm .panel .k { letter-spacing: .18em; }
+  .eqx-wm .panel .card { min-height: 0; margin-top: .6cqh; }
+  .eqx-wm .panel .ttl { left: -4cqw; width: calc(100% + 8cqw); }
+  .eqx-wm .panel h2 { font-size: clamp(22px, 5cqh, 44px); }
+  .eqx-wm .panel .meta { margin-top: 1cqh; grid-template-columns: auto 1fr auto 1fr; }
+  .eqx-wm .panel .note, .eqx-wm .keys, .eqx-wm .ruler { display: none; }
+  .eqx-wm .eqx-wm-back.bt-btn { margin-top: 1.4cqh; font-size: 16px; padding: 10px 18px; }
+}
+/* short landscape phones: smaller panel text */
+@container eqxwm (max-height: 460px) {
+  .eqx-wm .panel .note, .eqx-wm .keys { display: none; }
+  .eqx-wm .panel .meta { margin-top: 1cqh; }
+  .eqx-wm .eqx-wm-back.bt-btn { margin-top: 1.4cqh; font-size: 15px; padding: 8px 16px; }
+}
+
+/* reduced motion / Performance: no drop, no swing, no bubbles, no stamp */
+.eqx-wm .still .rope, .eqx-wm .still .lantern, .eqx-wm .still .glow { transition: none; animation: none; }
+.eqx-wm .still .lantern::before, .eqx-wm .still h2.go, .eqx-wm .still .eqx-wm-blk .bg, .eqx-wm .still .lamp { animation: none; transition: none; }
+.eqx-wm .still .bubs { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .eqx-wm .rope, .eqx-wm .lantern, .eqx-wm .glow { transition: none; animation: none; }
+  .eqx-wm .lantern::before, .eqx-wm h2.go { animation: none; }
+  .eqx-wm .bubs { display: none; }
+}
+/* the title card stays inside its row, so it can't cover the Gate line below (pane check, Nov 28) */
+.eqx-wm .panel .card { min-height: 12cqh; overflow: hidden; }
+.eqx-wm .panel .ttl { top: 0; bottom: 0; height: 100%; transform: none; object-fit: cover; object-position: 30% 50%; }

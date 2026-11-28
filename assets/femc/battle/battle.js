@@ -1063,6 +1063,16 @@
     screen = 'warp';
     root.classList.remove('bt-in-battle');
     const list = warpList(skip), topOf = f => { const fl = D.floors.filter(x => x.bi === f.bi), g = fl.filter(x => x.gate && x.gameFloor > f.gameFloor)[0]; return g ? fl[fl.indexOf(g) - 1] : fl[fl.length - 1]; };
+    const pickWarp = id => { if (!id) { sfx('back'); hub(); return; } sfx('ok'); mark('warp'); mark('warp-' + id); startRun(id); };
+    // Equinox's descent map (equinox/battle/well-map.js sets window.FemcWarp = { on(list, D) → bool, render(api) → true }): the
+    // same gates and Back drawn as the Well's shaft, picked through pickWarp. Unset, on() false, render() not true or a throw
+    // (Solstice): the list below.
+    const WM = window.FemcWarp;
+    if (WM) {
+      let ok = false;
+      try { ok = !!WM.on(list, D) && WM.render({ list, skip, topOf, pick: pickWarp, show, esc, sfx, mark, buttonNav, D, DUN, NAVI, guardianBeaten: f => (save.tt.guardians || []).some(id => { const g = D.floors.find(x => x.id === id); return g && g.bi === f.bi; }) }) === true; } catch (e) { ok = false; }
+      if (ok) { mark('warp-screen'); return; }
+    }
     const el = show(`<div class="bt-hub-copy">
         <p class="bt-kicker">${esc(DUN.entrance)} · ${esc(NAVI.name)} can send you ${DUN.up}</p>
         <h1>TELEPORT<small>To the start of a block</small></h1>
@@ -1072,11 +1082,7 @@
         </div>
         <p class="bt-hub-hint">Blocks you’ve reached, from their first floor. Access points still save where you got to.</p>
       </div>`, 'bt-hub bt-warp');
-    el.querySelectorAll('[data-warp]').forEach(b => b.addEventListener('click', () => {
-      const id = b.dataset.warp;
-      if (!id) { sfx('back'); hub(); return; }
-      sfx('ok'); mark('warp'); mark('warp-' + id); startRun(id);
-    }));
+    el.querySelectorAll('[data-warp]').forEach(b => b.addEventListener('click', () => pickWarp(b.dataset.warp)));
     buttonNav(el, { back: () => { sfx('back'); hub(); } });
     mark('warp-screen');
   }

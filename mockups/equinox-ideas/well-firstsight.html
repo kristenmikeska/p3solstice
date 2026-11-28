@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>First Sighting</title>
+<!-- DESIGN MOCKUP ONLY (Nov 28 2026). The first time the party meets a new kind of Shadow in the Well, it isn't just there: it is
+     found. A few seconds before the fight, three ways: A the phone light sweeps past and the second pass finds it, B Solar's camera
+     flash shows it for a frame (then closer), C the navigator's warning comes too late and the light snaps on with it right there.
+     Then its name card bleeds in with one navigator line and a choice (fight / back away). Later meetings: Full / Short / Off.
+     Spoiler-free: uses the Shadows' existing art and their existing Compendium lines only.
+     Art used as itself: Equinox Shadow art (battle/art/shadows/eqx-*), an Equinox Well backdrop, navigator faces. ART TO MAKE (optional):
+     a "lit from below" close-up per Shadow for C. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.room { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eq-well-3.webp) center 40% / cover; filter: brightness(.55) saturate(.8); }
+.sh { position: absolute; z-index: 3; left: 50%; bottom: 8cqh; height: 74cqh; width: auto; max-width: none; transform: translateX(-50%) scale(var(--s, 1)); transform-origin: 50% 100%;
+  opacity: 0; filter: brightness(.9) drop-shadow(0 0 3cqh rgba(215, 16, 44, .35)); transition: opacity .12s, transform .9s var(--swing); }
+.frame.there .sh { opacity: 1; }
+.frame.close .sh { --s: 1.9; bottom: -46cqh; filter: brightness(1.05) contrast(1.15) drop-shadow(0 0 4cqh rgba(215, 16, 44, .5)); }
+.frame.tilt .sh { animation: tilt 2.4s ease-in-out infinite; }
+@keyframes tilt { 40% { rotate: 0deg; } 55% { rotate: -6deg; } 75% { rotate: -6deg; } 90% { rotate: 0deg; } }
+/* the dark, with a hole where the light is */
+.dark { position: absolute; inset: 0; z-index: 5; pointer-events: none;
+  background: radial-gradient(circle at var(--lx, 50%) var(--ly, 60%), rgba(10, 3, 4, 0) 0 var(--lr, 0cqw), rgba(10, 3, 4, .7) calc(var(--lr, 0cqw) + 3cqw), rgba(5, 1, 2, .985) calc(var(--lr, 0cqw) + 10cqw)); }
+.beam { position: absolute; inset: 0; z-index: 6; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(circle at var(--lx, 50%) var(--ly, 60%), rgba(255, 90, 95, .16), transparent calc(var(--lr, 0cqw) + 4cqw)); }
+.flash { position: absolute; inset: 0; z-index: 30; pointer-events: none; background: var(--bone); opacity: 0; }
+.flash.go { animation: flash .5s ease-out; }
+@keyframes flash { 0% { opacity: 1; } 100% { opacity: 0; } }
+/* the after-image of a flash: the Shadow burnt in red on the dark */
+.ghost { position: absolute; z-index: 7; left: 50%; bottom: 8cqh; height: 74cqh; width: auto; max-width: none; transform: translateX(-50%) scale(var(--s, 1)); transform-origin: 50% 100%;
+  pointer-events: none; opacity: 0; filter: brightness(0) invert(1) sepia(1) saturate(8) hue-rotate(-20deg) blur(.3cqh); mix-blend-mode: screen; }
+.ghost.go { animation: ghost 2.2s ease-out; }
+@keyframes ghost { 0% { opacity: .75; } 100% { opacity: 0; } }
+
+/* navigator cut-in */
+.nav { position: absolute; z-index: 20; left: 2.4cqw; top: 3cqh; display: flex; align-items: center; gap: 1.2cqw; max-width: 60cqw; opacity: 0; transform: translateX(-3cqw); transition: opacity .2s, transform .3s var(--spring); }
+.nav.on { opacity: 1; transform: none; }
+.nav .f { position: relative; width: 11cqh; height: 11cqh; flex: none; overflow: hidden; background: var(--deep); border: .3cqh solid var(--crim); clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); }
+.nav .f img { position: absolute; left: 50%; top: -6%; width: 180%; max-width: none; transform: translateX(-50%); filter: saturate(.7); }
+.nav .f::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(10, 3, 4, .45) 0 .3cqh, transparent .3cqh .7cqh); }
+.nav .t { padding: 1.2cqh 1.6cqw; background: rgba(18, 4, 6, .9); border-left: .4cqw solid var(--red); font: 500 2.9cqh/1.3 var(--body); }
+.nav .t b { display: block; font: italic 900 2cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--red2); margin-bottom: .6cqh; }
+
+/* the name card */
+.card { position: absolute; z-index: 22; right: 3cqw; bottom: 6cqh; width: 42cqw; padding: 2.4cqh 2.4cqw 2.2cqh; background: rgba(10, 3, 4, .92); border-top: .5cqh solid var(--red);
+  clip-path: polygon(0 0, 100% 2%, 98% 100%, 1.5% 97%); opacity: 0; transform: translateY(3cqh); transition: opacity .3s, transform .45s var(--spring); }
+.card.on { opacity: 1; transform: none; }
+.card .k { font: italic 800 2cqh/1 var(--loud); letter-spacing: .4em; text-transform: uppercase; color: var(--red2); }
+.card h3 { position: relative; margin: .8cqh 0 1.2cqh; font: italic 900 8cqh/.9 var(--loud); text-transform: uppercase; color: var(--bone); }
+.card h3 i { font-style: normal; display: inline-block; filter: blur(1.2cqh); opacity: 0; transition: filter .9s, opacity .9s; }
+.card.on h3 i { filter: blur(0); opacity: 1; }
+.card h3::after { content: ""; position: absolute; left: -1cqw; right: 20%; bottom: .6cqh; height: 1.6cqh; z-index: -1; background: var(--crim);
+  clip-path: polygon(0 40%, 100% 0, 97% 70%, 3% 100%); }
+.card p { margin: 0 0 1.8cqh; font: 500 2.5cqh/1.4 var(--body); color: #e4d6d0; }
+.card .ch { display: flex; gap: 1cqw; }
+.card .ch button { padding: 1.2cqh 1.6cqw 1cqh; font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; background: var(--deep); border: .2cqh solid var(--clot);
+  clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
+.card .ch button:hover, .card .ch button:focus-visible { background: var(--red); color: var(--ink); border-color: var(--red); }
+.card .res { margin-top: 1.4cqh; font: italic 600 2.2cqh/1.35 var(--body); color: var(--red2); min-height: 3cqh; }
+
+.hint { position: absolute; z-index: 25; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 1.6cqh 2.4cqw; border: .2cqh dashed var(--crim); background: rgba(10, 3, 4, .7);
+  font: italic 900 3.4cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--bone); }
+.hint small { display: block; margin-top: 1cqh; font: 600 1.7cqh/1 var(--body); letter-spacing: .12em; color: var(--ash); text-align: center; }
+.frame.playing .hint, .frame.done .hint { display: none; }
+.tag { position: absolute; z-index: 26; left: 2.4cqw; bottom: 2.4cqh; padding: .6cqh 1cqw; border: .15cqh dashed var(--red2); background: rgba(10, 3, 4, .7);
+  font: 600 1.5cqh/1.25 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--red2); max-width: 34cqw; }
+.seen { position: absolute; z-index: 26; right: 2.4cqw; top: 3cqh; font: italic 800 1.9cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--ash); }
+.frame.shake { animation: shake .35s steps(2); }
+@keyframes shake { 25% { transform: translate(-.5cqw, .3cqh); } 50% { transform: translate(.4cqw, -.4cqh); } 75% { transform: translate(-.2cqw, .2cqh); } }
+
+@media (max-width: 720px) {
+  .sh, .ghost { height: 50cqh; bottom: 38cqh; }
+  .frame.close .sh { --s: 2.1; bottom: 0; }
+  .nav { max-width: 92cqw; } .nav .t { font-size: 2.2cqh; } .nav .f { width: 8cqh; height: 8cqh; }
+  .card { left: 3cqw; right: 3cqw; width: auto; bottom: 3cqh; } .card h3 { font-size: 6cqh; } .card p { font-size: 2cqh; }
+  .tag { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .frame.tilt .sh { animation: none; } .frame.shake { animation: none; } .flash.go { animation: none; opacity: 0; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="./">‹ All ideas</a>
+  <span class="kick">Equinox · idea 30 · the Well</span>
+  <h1>First <span>sighting</span></h1>
+  <p>The first time the party meets a new kind of Shadow, it isn't simply standing in the room. Somebody has to find it: with the phone light, with the camera's flash, or too late. Then its name bleeds in.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" tabindex="0" aria-label="The reveal. Click or press Enter to play.">
+    <i class="room"></i>
+    <img class="sh" id="sh" src="" alt="">
+    <img class="ghost" id="gh" src="" alt="">
+    <i class="dark"></i><i class="beam"></i>
+    <div class="nav" id="nav"><span class="f"><img id="navf" src="" alt=""></span><span class="t" id="navt"><b></b><span></span></span></div>
+    <div class="card" id="card">
+      <span class="k" id="ck">New Shadow · Worn</span>
+      <h3 id="cn"></h3>
+      <p id="cd"></p>
+      <div class="ch"><button type="button" data-c="fight">Fight</button><button type="button" data-c="back">Back away</button></div>
+      <div class="res" id="res" aria-live="polite"></div>
+    </div>
+    <div class="hint">Something is in this room<small>Click · Enter to go in</small></div>
+    <span class="seen" id="seen"></span>
+    <div class="tag">Art used as itself: the Shadows' battle art. Optional art to make for C: a lit-from-below close-up per Shadow</div>
+    <i class="flash" id="fl"></i>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cv"><span class="lbl">Reveal</span>
+    <button type="button" data-v="A" aria-pressed="true">A · The sweep</button><button type="button" data-v="B" aria-pressed="false">B · The flash</button><button type="button" data-v="C" aria-pressed="false">C · Too close</button></div>
+  <div class="ctrl" id="cs"><span class="lbl">Shadow</span></div>
+  <div class="ctrl" id="cm"><span class="lbl">Meeting</span>
+    <button type="button" data-m="0" aria-pressed="true">First time</button><button type="button" data-m="1" aria-pressed="false">Seen before (short)</button>
+    <button type="button" data-n="fuuka" aria-pressed="true">Navigator: Fuuka</button><button type="button" data-n="chenle" aria-pressed="false">Chenle</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>A two-to-five-second beat before a fight, played only the first time the party meets each kind of Shadow (about thirty in the Well, guardians included). It makes the Compendium feel earned: every page there started with a moment like this one. After the reveal the fight opens as usual.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>The sweep.</strong> Solar's phone light crosses the room and finds nothing. On the way back, it's there. The light stops on it.</li>
+      <li><b class="opt">B</b><strong>The flash.</strong> The room is black; Solar takes a photo. For one frame the Shadow is lit, then a red after-image burns on the dark. The second flash: it's closer. The photo could go to the Compendium page.</li>
+      <li><b class="opt">C</b><strong>Too close.</strong> The navigator says it's ahead. A beat later: "No. It's not ahead of you." The light snaps on, and it fills the screen.</li>
+    </ul>
+    <p><strong>Back away</strong> doesn't skip the fight forever: the Shadow saw you, so next time it gets the first move (the walker's ambush rule already does this). <strong>Seen before</strong> plays a half-second glint instead, or nothing (a setting: Full / Short / Off, like Theurgy's).</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none needed (the Shadows' battle art works as is). Optional, about 30 pictures: a close-up of each Shadow, lit from below by a phone, cropped tight for C (transparent). Optional: a camera-flash version of each Well backdrop (blown-out, harsh shadows) for B.</p>
+    <p><strong>Code: small to medium.</strong> A "seen" list in Equinox's save; a reveal overlay that plays before the battle screen opens (an Equinox hook before `fight()`, default-off); one navigator line per Shadow kind as data. The name card reads the existing Compendium text.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. A, B or C, or a mix (C only for guardians)?<br>2. Should B's photo be kept (the Compendium page shows the flash photo), or is it just a moment?<br>3. Does the navigator speak in it, or is it silent until the name lands?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), SH = '../../assets/femc/battle/art/shadows/', P = '../../assets/femc/portraits/';
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // Names and lines from the game's own Compendium (equinox/battle/well.js); navigator lines are new mood lines.
+  var SHADOWS = [
+    { id: 'eqx-worn-mask', n: 'Worn Mask', k: 'Worn', d: 'A mask with nobody behind it, painted with a smile that isn’t its own. It tilts its head before it moves.', tilt: 1,
+      fuuka: 'It’s smiling at you. I don’t think that’s its face.', chenle: 'Okay so the smile is NOT friendly. Noted.' },
+    { id: 'eqx-worn-uniform', n: 'Worn Uniform', k: 'Worn', d: 'A school blazer standing up straight with nobody in it. The name tag has been scratched blank.',
+      fuuka: 'It’s standing like it’s waiting to be called on.', chenle: 'That’s our blazer. Why is that our blazer.' },
+    { id: 'eqx-worn-pilgrim', n: 'Worn Pilgrim', k: 'Worn', d: 'A traveller’s coat walking a road it can’t remember the end of. Its pockets are full of something heavy.',
+      fuuka: 'It’s been walking a long time. It doesn’t want to stop for you.', chenle: 'Its pockets are rattling. Don’t let it get close.' },
+    { id: 'eqx-guard-scarecrow', n: 'The Scarecrow', k: 'Guardian', d: 'It stands over the rows with its arms out. Nothing lands in this field, and nothing leaves it.',
+      fuuka: 'This one is bigger than the rest. Please be careful.', chenle: 'I lost the signal around it. Like it’s eating it.' }
+  ];
+  var NAV = { fuuka: 'Fuuka', chenle: 'Chenle' };
+  var NEAR = { fuuka: 'Something’s ahead of you. About ten metres.', chenle: 'Something ahead. Ten metres-ish. I think.' };
+  var WRONG = { fuuka: '…No. It’s not ahead of you.', chenle: 'Wait. Wait, the number’s going down. It’s—' };
+  var FLASH = { fuuka: 'I can’t read it. Can you see anything?', chenle: 'I’ve got nothing. Take a picture?' };
+  var v = 'A', si = 0, seen = 0, nav = 'fuuka', T = [], busy = false;
+  var sh = document.getElementById('sh'), gh = document.getElementById('gh'), card = document.getElementById('card');
+
+  function L(x, y, r) { F.style.setProperty('--lx', x + '%'); F.style.setProperty('--ly', y + '%'); F.style.setProperty('--lr', r + 'cqw'); }
+  function later(ms, fn) { T.push(setTimeout(fn, RM.matches ? Math.min(ms, 60) : ms)); }
+  function say(txt) {
+    var n = document.getElementById('nav');
+    if (!txt) { n.classList.remove('on'); return; }
+    document.getElementById('navf').src = P + nav + '-equinox/' + (txt === WRONG[nav] ? 'surprised' : 'serious') + '.webp';
+    n.querySelector('b').textContent = NAV[nav]; n.querySelector('.t span').textContent = txt; n.classList.add('on');
+  }
+  function reset() {
+    T.forEach(clearTimeout); T = []; busy = false;
+    var s = SHADOWS[si];
+    sh.src = gh.src = SH + s.id + '.webp'; sh.alt = s.n;
+    F.className = 'frame'; F.style.removeProperty('--s'); sh.style.removeProperty('--s'); gh.style.removeProperty('--s');
+    card.classList.remove('on'); say(''); document.getElementById('res').textContent = '';
+    document.getElementById('ck').textContent = (seen ? 'Seen before · ' : 'New Shadow · ') + s.k;
+    document.getElementById('cn').innerHTML = s.n.split('').map(function (c, i) { return '<i style="transition-delay:' + (i * 45) + 'ms">' + (c === ' ' ? '&nbsp;' : c) + '</i>'; }).join('');
+    document.getElementById('cd').textContent = s.d;
+    document.getElementById('seen').textContent = seen ? 'Meeting 4 · short version' : 'First meeting';
+    L(50, 62, 0);
+  }
+  function named() {
+    var s = SHADOWS[si];
+    F.classList.add('done'); if (s.tilt) F.classList.add('tilt');
+    say(s[nav]); later(500, function () { card.classList.add('on'); busy = false; });
+  }
+  // a smooth light move (JS so the hole in the dark can travel)
+  function sweep(x0, x1, y, r, ms, done) {
+    if (RM.matches) { L(x1, y, r); done && done(); return; }
+    var t0 = performance.now();
+    (function step(t) {
+      var k = Math.min(1, (t - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      L(x0 + (x1 - x0) * e, y + Math.sin(k * Math.PI * 3) * 1.5, r);
+      if (k < 1) T.push(requestAnimationFrame(step)); else done && done();
+    })(t0);
+  }
+  function play() {
+    if (busy) return; reset(); busy = true; F.classList.add('playing');
+    if (seen) { // the short version: a glint, then the card
+      later(150, function () { F.classList.add('there'); L(50, 55, 14); });
+      later(700, named); return;
+    }
+    if (v === 'A') {
+      say(NEAR[nav]);
+      later(600, function () { sweep(8, 92, 60, 9, 1500, function () {
+        later(500, function () { F.classList.add('there'); sweep(92, 50, 58, 9, 1300, function () {
+          L(50, 55, 16); F.classList.add('shake'); named(); }); });
+      }); });
+    } else if (v === 'B') {
+      say(FLASH[nav]); L(50, 60, 0);
+      later(1400, function () { fl(1); F.classList.remove('there'); });
+      later(3000, function () {
+        sh.style.setProperty('--s', 1.35); gh.style.setProperty('--s', 1.35); fl(1);
+      });
+      later(4300, function () { F.classList.add('there'); L(50, 50, 12); named(); });
+    } else {
+      say(NEAR[nav]); L(50, 60, 3);
+      later(1800, function () { say(WRONG[nav]); L(50, 60, 0); });
+      later(3300, function () { F.classList.add('there', 'close', 'shake'); L(50, 45, 26); named(); });
+    }
+  }
+  function fl() {
+    var f = document.getElementById('fl');
+    F.classList.add('there'); L(50, 55, 40);
+    f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
+    gh.classList.remove('go'); void gh.offsetWidth; gh.classList.add('go');
+    T.push(setTimeout(function () { F.classList.remove('there'); L(50, 60, 0); }, RM.matches ? 400 : 140));
+  }
+  F.addEventListener('click', function (e) {
+    var c = e.target.closest('[data-c]');
+    if (c) {
+      document.getElementById('res').textContent = c.dataset.c === 'fight' ? 'The fight opens. Its Compendium page is written.' : 'It watches you go. Next time it moves first.';
+      if (c.dataset.c === 'back') { L(50, 60, 4); card.classList.remove('on'); T.push(setTimeout(function () { card.classList.add('on'); }, 20)); }
+      return;
+    }
+    if (!busy && !F.classList.contains('done')) play(); else if (F.classList.contains('done') && !e.target.closest('.card')) play();
+  });
+  F.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
+  var cs = document.getElementById('cs');
+  SHADOWS.forEach(function (s, i) { var b = document.createElement('button'); b.type = 'button'; b.dataset.s = i; b.textContent = s.n; b.setAttribute('aria-pressed', i === 0); cs.appendChild(b); });
+  function group(el, attr, fn) {
+    el.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-' + attr + ']'); if (!t) return;
+      el.querySelectorAll('[data-' + attr + ']').forEach(function (x) { x.setAttribute('aria-pressed', x === t); });
+      fn(t.dataset[attr]); reset();
+    });
+  }
+  group(document.getElementById('cv'), 'v', function (x) { v = x; });
+  group(cs, 's', function (x) { si = +x; });
+  group(document.getElementById('cm'), 'm', function (x) { seen = +x; });
+  group(document.getElementById('cm'), 'n', function (x) { nav = x; });
+  reset();
+})();
+</script>
+</body>
+</html>

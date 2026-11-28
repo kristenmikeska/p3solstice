@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seen Together</title>
+<!-- DESIGN MOCKUP ONLY (Nov 28 2026). Card 26 (bonds): dates in town, and what happens when Solar sees more than one person.
+     Every place has regulars, so a date can run into one of Solar's other romances. A: the run-in plays on screen (they walk
+     into the scene, Solar picks how to handle it). B: nobody walks in, but a friend sees, and word travels through the group
+     chats overnight; the texts come in the morning. "Out in the open" = Solar has told them she's seeing more than one person:
+     the same moments read as teasing, not hurt. Hearts board: who knows, and how hard it landed (cracks). Who's a regular where,
+     which chat reaches whom and every line here are stand-ins written for this page, not story. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.frame .bgi { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; filter: sepia(.55) hue-rotate(-35deg) saturate(1.7) brightness(.5); transition: filter .5s; }
+.frame.caught .bgi { filter: sepia(.8) hue-rotate(-45deg) saturate(2.6) brightness(.38); }
+.place { position: absolute; z-index: 6; left: 3cqw; top: 3cqh; }
+.place b { display: block; font: italic 900 6cqh/.9 var(--loud); text-transform: uppercase; text-shadow: .4cqh .4cqh 0 var(--crim); }
+.place span { font: 600 1.8cqh/1 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--ash); }
+
+.fig { position: absolute; z-index: 3; bottom: 0; height: 80cqh; transition: transform .6s var(--spring), opacity .5s, filter .5s; }
+.fig.date { left: 6cqw; }
+.fig.other { left: 40cqw; height: 74cqh; transform: translateX(60cqw); opacity: 0; filter: brightness(.9) drop-shadow(0 0 3cqh rgba(215, 16, 44, .6)); }
+.frame.caught .fig.other { transform: none; opacity: 1; }
+.frame.caught .fig.date { filter: brightness(.55); }
+.peek { position: absolute; z-index: 4; right: 30cqw; top: 26cqh; width: 11cqh; height: 11cqh; border-radius: 50%; border: .4cqh solid var(--bone); background: 50% 18% / 170% no-repeat var(--ink); opacity: 0; transform: scale(.4); transition: transform .4s var(--tick), opacity .3s; }
+.peek::after { content: "!"; position: absolute; right: -1.6cqh; top: -1.8cqh; width: 4cqh; height: 4cqh; border-radius: 50%; background: var(--red); color: var(--ink); font: italic 900 3cqh/4cqh var(--loud); text-align: center; }
+.frame.peeked .peek { opacity: 1; transform: none; }
+.rival { position: absolute; z-index: 7; left: 30cqw; top: 14cqh; padding: 1cqh 2cqw .8cqh; background: var(--red); color: var(--ink); font: italic 900 3.6cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; transform: rotate(-6deg) scale(0); transition: transform .35s var(--tick); clip-path: polygon(0 8%, 100% 0, 96% 100%, 3% 92%); }
+.frame.rivals .rival { transform: rotate(-6deg) scale(1); }
+
+/* hearts board */
+.hearts { position: absolute; z-index: 6; right: 2.4cqw; top: 3cqh; width: 23cqw; padding: 1.4cqh 1.2cqw; background: rgba(10, 3, 4, .9); border-top: .6cqh solid var(--red); }
+.hearts h4 { margin: 0 0 1cqh; font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--red2); }
+.hr { display: grid; grid-template-columns: 7cqh 1fr; gap: 1cqw; align-items: center; margin-bottom: .9cqh; }
+.hr .f { position: relative; width: 7cqh; height: 7cqh; border-radius: 50%; border: .35cqh solid var(--clot); background: 50% 18% / 170% no-repeat var(--ink); }
+.hr.knows .f { border-color: var(--red2); }
+.hr.on .f { border-color: var(--bone); box-shadow: 0 0 2cqh rgba(246, 239, 233, .5); }
+.hr .f i { position: absolute; inset: -.4cqh; border-radius: 50%; pointer-events: none; }
+.hr[data-c="1"] .f i { background: linear-gradient(118deg, transparent 47%, var(--red) 47% 53%, transparent 53%); }
+.hr[data-c="2"] .f i { background: linear-gradient(118deg, transparent 47%, var(--red) 47% 53%, transparent 53%), linear-gradient(40deg, transparent 60%, var(--red) 60% 65%, transparent 65%); }
+.hr[data-c="3"] .f i { background: linear-gradient(118deg, transparent 47%, var(--red) 47% 53%, transparent 53%), linear-gradient(40deg, transparent 60%, var(--red) 60% 65%, transparent 65%), linear-gradient(170deg, transparent 30%, var(--red) 30% 34%, transparent 34%); }
+.hr b { display: block; font: italic 900 2.4cqh/1 var(--loud); text-transform: uppercase; }
+.hr span { font: 600 1.5cqh/1.2 var(--body); letter-spacing: .08em; color: var(--ash); }
+.hr.knows span { color: var(--red2); }
+.hr.bump { animation: bump .5s var(--tick); }
+@keyframes bump { 40% { transform: translateX(-1cqw) scale(1.06); } }
+
+/* dialogue */
+.box { position: absolute; z-index: 8; left: 3cqw; right: 28cqw; bottom: 3cqh; min-height: 22cqh; padding: 2cqh 2cqw; background: rgba(10, 3, 4, .94); border-left: .6cqw solid var(--red); clip-path: polygon(0 4%, 100% 0, 99% 100%, 0 96%); }
+.box .who { font: italic 900 2.4cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; color: var(--red2); }
+.box p { margin: 1cqh 0 0; font: italic 500 2.6cqh/1.4 var(--body); }
+.box .acts { display: flex; flex-wrap: wrap; gap: .8cqw; margin-top: 1.6cqh; }
+.box .acts button { padding: 1cqh 1.4cqw .8cqh; font: italic 900 2.1cqh/1 var(--loud); letter-spacing: .06em; background: var(--crim); clip-path: polygon(0 0, 100% 0, 95% 100%, 0 100%); }
+.box .acts button:hover, .box .acts button:focus-visible { background: var(--bone); color: var(--ink); }
+.box .acts button.alt { background: #1e0d0a; }
+
+/* B: the phone */
+.phone { position: absolute; z-index: 9; left: 38cqw; top: 4cqh; bottom: 30cqh; width: 26cqw; display: flex; flex-direction: column; background: #0d0304; border: .5cqh solid #2c090c; border-radius: 2cqh; padding: 1.4cqh 1cqw; transform: translateY(110cqh); transition: transform .5s var(--spring); }
+.frame.phoneup .phone { transform: none; }
+.phone .bar { display: flex; justify-content: space-between; font: italic 800 1.6cqh/1 var(--loud); letter-spacing: .16em; text-transform: uppercase; color: var(--ash); padding-bottom: .8cqh; border-bottom: 1px solid var(--blood); }
+.phone .msgs { flex: 1; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: .8cqh; padding-top: 1cqh; }
+.msg { display: grid; grid-template-columns: 4.4cqh 1fr; gap: .6cqw; align-items: start; animation: msgIn .4s var(--tick) both; }
+.msg i { width: 4.4cqh; height: 4.4cqh; border-radius: 50%; background: 50% 18% / 170% no-repeat var(--ink); border: .25cqh solid var(--clot); }
+.msg div { padding: .8cqh .8cqw; background: #1e0608; font: 500 1.75cqh/1.3 var(--body); }
+.msg div small { display: block; font: italic 800 1.4cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; color: var(--red2); margin-bottom: .3cqh; }
+.msg.sys div { background: none; color: var(--ash); font-style: italic; text-align: center; grid-column: 1 / -1; }
+.msg.sys { grid-template-columns: 1fr; }
+.msg.photo div::after { content: "photo · blurry · art to make"; display: block; margin-top: .6cqh; height: 7cqh; background: repeating-linear-gradient(45deg, #2a0509 0 6px, #1a0406 6px 12px); font: italic 800 1.3cqh/7cqh var(--loud); letter-spacing: .14em; text-align: center; color: var(--ash); text-transform: uppercase; }
+@keyframes msgIn { from { opacity: 0; transform: translateY(1.5cqh); } }
+
+@media (max-width: 720px) {
+  .hearts { left: 3cqw; right: 3cqw; width: auto; top: 11cqh; display: grid; grid-template-columns: repeat(6, 1fr); gap: 1cqw; padding: 1cqh 2cqw; }
+  .hearts h4 { grid-column: 1 / -1; margin: 0; }
+  .hr { grid-template-columns: 1fr; justify-items: center; text-align: center; margin: 0; }
+  .hr .f { width: 5.4cqh; height: 5.4cqh; } .hr b { font-size: 1.4cqh; } .hr span { font-size: 1.05cqh; }
+  .place b { font-size: 4cqh; } .place { top: 2cqh; }
+  .fig { height: 52cqh; } .fig.date { left: -6cqw; } .fig.other { left: 40cqw; height: 48cqh; }
+  .box { right: 3cqw; min-height: 0; padding: 1.4cqh 3cqw; } .box p { font-size: 1.9cqh; } .box .acts button { font-size: 1.6cqh; } .box .who { font-size: 1.7cqh; }
+  .phone { left: 10cqw; right: 10cqw; width: auto; top: 24cqh; bottom: 36cqh; } .msg div { font-size: 1.4cqh; }
+  .peek { right: 10cqw; top: 34cqh; } .rival { left: 26cqw; top: 26cqh; font-size: 2.6cqh; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="./">‹ All ideas</a>
+  <span class="kick">Equinox · idea 26 · bonds</span>
+  <h1>Seen <span>together</span></h1>
+  <p>Dates in town, when Solar is seeing more than one person. Every place has its regulars, so sometimes someone sees. Pick who she's out with and where, then play it through. Watch the hearts on the right: who knows, and how hard it landed.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F">
+    <img class="bgi" id="bgi" src="../../assets/femc/bg/eqx-cafe-terrace-evening.webp" alt="">
+    <img class="fig date" id="fDate" src="" alt="">
+    <img class="fig other" id="fOther" src="" alt="">
+    <i class="peek" id="peek"></i>
+    <span class="rival">The rivalry</span>
+    <div class="place"><b id="pName">Café terrace</b><span id="pWhen">Saturday · Evening</span></div>
+    <div class="hearts" id="hearts"></div>
+    <div class="phone" id="phone"><div class="bar"><span id="chatName">Dorm chat</span><span id="chatTime">21:40</span></div><div class="msgs" id="msgs"></div></div>
+    <div class="box" id="box"></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl"><span class="lbl">What happens</span>
+    <button type="button" data-v="A" aria-pressed="true">A · The run-in</button>
+    <button type="button" data-v="B" aria-pressed="false">B · Word gets around</button>
+    <button type="button" id="open" aria-pressed="false">Out in the open</button>
+  </div>
+  <div class="ctrl" id="withBtns"><span class="lbl">With</span></div>
+  <div class="ctrl" id="whereBtns"><span class="lbl">Where</span></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>Kat's ruling is that there are no rules about dating more than one person. This makes that something the town notices. Each place has regulars, so a date at the café or the arcade can run into someone else Solar is seeing. Nothing ever stops her. It just costs something, or doesn't, depending on how she handles it.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>The run-in:</strong> they walk into the scene. Introduce them, wave and keep going, let go of a hand or hold on tighter. Each choice lands on both of them.</li>
+      <li><b class="opt">B</b><strong>Word gets around:</strong> nobody walks in, but a friend sees. The photo goes to a group chat, someone forwards it, and the texts arrive in the morning. Slower, and more Equinox: you watch it happen and can't stop it.</li>
+    </ul>
+    <p><strong>Out in the open:</strong> if Solar has told them she's seeing more than one person, the same moments come across as teasing and rivalry, not hurt. Cracks on a heart heal with a hangout. Akihiko and Haechan get their rivalry tag when they meet like this. In this mockup Haechan's heart never cracks past one: he goes quiet, but he stays.</p>
+    <p class="art">Who's a regular where, which chat reaches whom and all the lines are stand-ins written for this page, not story.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none to try it (backgrounds and faces exist). 12 to finish:</p>
+    <ul>
+      <li><b class="opt">1</b>Six "caught" CGs, one per romance: them stopping in a doorway or across a street, seen from Solar's side, blood-red evening light (one per romance, any place).</li>
+      <li><b class="opt">2</b>Six blurry candid phone photos, one per date place (Solar and a figure from behind, out of focus, through glass or a crowd), for the group-chat bubble in B.</li>
+    </ul>
+    <p><strong>Code:</strong> medium. A "regulars" list per place and slot (the who's-free data already says where people spend their time), one run-in scene per pair or a shared template, the overnight chain through existing group threads in texts.js, and a hidden crack count per romance that hangouts mend.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>
+      1. A (the run-in on screen), B (word gets around), or both, with B as the common one and A as the rare one?<br>
+      2. Is Haechan the one heart that never cracks, or can he hurt like everyone else?<br>
+      3. "Out in the open": a choice Solar makes once for everyone, or a separate talk with each romance?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var P = '../../assets/femc/', F = document.getElementById('F'), RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function face(id, e) { return P + 'portraits/' + id + '-equinox/' + (e || 'neutral') + '.webp'; }
+  // Romances (Kat's six canon). Lines are mood samples.
+  var R = {
+    haechan: { n: 'Haechan', open: 'You’re late. I already ordered for you. Don’t look at me like that.', moment: 'He steals a bite off your plate and doesn’t even pretend it was an accident.',
+      polite: 'Hey. Nice to meet you. Again. Sort of.', hurt: 'Go on. I’m not going anywhere.', cool: 'Save me a seat next time.', letgo: 'He lets your hand go and doesn’t say anything. That’s worse.',
+      textHurt: 'Saw the photo. You looked happy. I’m still here.', textCool: 'Cute photo. Bring me back something.' },
+    jungwon: { n: 'Jungwon', open: 'I made a list of things to do here. We don’t have to do the list. I just made it.', moment: 'He reads the menu like it’s an exam and then orders what you’re having.',
+      polite: 'Oh. Hi. It’s good to meet you. Properly.', hurt: 'No, it’s fine. I was just leaving. I was always just leaving.', cool: 'Hi. Have fun. Tell me about it later?', letgo: '“…Okay.” He puts his hand in his pocket like he meant to.',
+      textHurt: 'I’m not upset. I just wanted to say I’m not upset.', textCool: 'The photo is blurry. Was it fun?' },
+    jihoon: { n: 'Jihoon', open: 'Sit on this side. The light’s better. For me, looking at you.', moment: 'He tells you a secret about the waiter. It’s probably not true. It’s definitely funny.',
+      polite: 'Charmed. Truly. Don’t mind me.', hurt: 'Don’t mind me. I’m only memorising this.', cool: 'Oh, a double date? I’m in.', letgo: 'He laughs it off. His jaw does something, though.',
+      textHurt: 'Bold of you. I respect it. I hate it, but I respect it.', textCool: 'Next time invite me, coward.' },
+    minji: { n: 'Minji', open: 'Okay, I planned NOTHING, which means we can do EVERYTHING.', moment: 'She takes a photo of you without asking and it’s the best one anyone’s ever taken.',
+      polite: 'Solar! And— oh. Hi. Wow. Hi.', hurt: 'No, yeah, totally, I’ll— yeah. Bye!', cool: 'Hi hi! Okay, I’ll go, I’ll go!', letgo: '“Oh.” Small. Then she’s smiling again, too fast.',
+      textHurt: 'ok. who is that. hi. ok.', textCool: 'THE PHOTO. i’m saving it.' },
+    akihiko: { n: 'Akihiko', face: 'competitive', open: 'I booked the good table. I didn’t know there was a good table. There is now.', moment: 'He walks on the road side of the pavement without thinking about it.',
+      polite: 'Good to meet you. Firm handshake. Good.', hurt: 'Huh. Didn’t know you liked this place.', cool: 'Mind if I sit? Kidding. Mostly.', letgo: 'He nods, like he’s been told the score. He hates losing.',
+      textHurt: 'Busy tomorrow? Gym. Six a.m. Bring them if you want.', textCool: 'Rematch for your time this weekend. Fair’s fair.' },
+    shinjiro: { n: 'Shinjiro', open: '…You hungry? Good. They do it right here.', moment: 'He pushes the last piece to your side of the table and pretends he’s full.',
+      polite: '…Hey.', hurt: '…Tch. Enjoy your food.', cool: '…Get the large. It’s better.', letgo: 'He just looks at his hands for a second. Then the menu.',
+      textHurt: '…Saw. Eat breakfast.', textCool: '…Saw. Looked like a good place.' }
+  };
+  var ORDER = ['haechan', 'jungwon', 'jihoon', 'minji', 'akihiko', 'shinjiro'];
+  var PL = {
+    cafe: { n: 'Café terrace', bg: 'eqx-cafe-terrace-evening', reg: ['jungwon', 'haechan'], w: 'yukari' },
+    mall: { n: 'Paulownia Mall', bg: 'paulownia-mall-night', reg: ['jihoon', 'minji'], w: 'junpei' },
+    ramen: { n: 'Hagakure', bg: 'eqx-hagakure-ramen', reg: ['shinjiro', 'akihiko'], w: 'junpei' },
+    seaside: { n: 'Seaside park', bg: 'port-island-seaside-park-sunset', reg: ['minji', 'haechan'], w: 'hanni' },
+    shrine: { n: 'Naganaki Shrine', bg: 'naganaki-shrine-night', reg: ['jungwon', 'shinjiro'], w: 'fuuka' },
+    arcade: { n: 'Game Panic', bg: 'gamepanic-inside', reg: ['akihiko', 'jihoon'], w: 'hyein' }
+  };
+  var WIT = { yukari: { n: 'Yukari', chat: 'dorm' }, junpei: { n: 'Junpei', chat: 'dorm' }, fuuka: { n: 'Fuuka', chat: 'dorm' }, hanni: { n: 'Hanni', chat: 'girls' }, hyein: { n: 'Hyein', chat: 'girls' } };
+  var CHATS = { dorm: { n: 'Dorm chat', who: ['akihiko', 'shinjiro'] }, girls: { n: 'Girls', who: ['minji'] }, guest: { n: 'Guesthouse', who: ['haechan', 'jungwon', 'jihoon'] } };
+  var v = 'A', open = false, date = 'haechan', place = 'cafe', H = {}, step = 0;
+  function other() { var r = PL[place].reg; return r[0] === date ? r[1] : r[0]; }
+  function crack(id, n) { var h = H[id]; h.knows = true; h.c = Math.min(id === 'haechan' ? 1 : 3, h.c + n); bump(id); }
+  function bump(id) { paintHearts(); var el = document.querySelector('.hr[data-id="' + id + '"]'); if (el && !RM) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); } }
+  function stateWord(id) { var h = H[id]; if (id === date) return 'On a date with you';
+    if (!h.knows) return 'Doesn’t know'; if (!h.c) return open ? 'Knows · teasing' : 'Knows · fine';
+    if (id === 'haechan') return 'Quiet · still here'; return ['', 'Stung', 'Jealous', 'Hurt'][h.c]; }
+  function paintHearts() {
+    document.getElementById('hearts').innerHTML = '<h4>Hearts</h4>' + ORDER.map(function (id) { var h = H[id];
+      return '<div class="hr' + (h.knows ? ' knows' : '') + (id === date ? ' on' : '') + '" data-id="' + id + '" data-c="' + h.c + '"><span class="f" style="background-image:url(' + face(id) + ')"><i></i></span><div><b>' + R[id].n + '</b><span>' + stateWord(id) + '</span></div></div>'; }).join('');
+  }
+  function say(who, text, acts) {
+    var b = document.getElementById('box');
+    b.innerHTML = (who ? '<div class="who">' + who + '</div>' : '') + '<p>' + text + '</p><div class="acts">' + acts.map(function (a, i) { return '<button type="button" data-i="' + i + '"' + (a.alt ? ' class="alt"' : '') + '>' + a.t + '</button>'; }).join('') + '</div>';
+    b.querySelectorAll('[data-i]').forEach(function (x) { x.onclick = function () { acts[+x.dataset.i].go(); }; });
+    var first = b.querySelector('button'); if (first && document.activeElement && document.activeElement.closest && document.activeElement.closest('.box')) first.focus();
+  }
+  function reset() {
+    ORDER.forEach(function (id) { H[id] = H[id] || { c: 0, knows: false }; });
+    F.classList.remove('caught', 'peeked', 'phoneup', 'rivals');
+    var p = PL[place], d = R[date];
+    document.getElementById('bgi').src = P + 'bg/' + p.bg + '.webp';
+    document.getElementById('pName').textContent = p.n;
+    document.getElementById('fDate').src = face(date, 'happy');
+    document.getElementById('fOther').src = face(other(), R[other()].face || 'surprised');
+    document.getElementById('msgs').innerHTML = '';
+    paintHearts();
+    say(d.n, d.open, [{ t: 'Sit down with ' + d.n, go: v === 'A' ? runIn : moment }]);
+  }
+  // A: the run-in
+  function runIn() {
+    var o = other(), ro = R[o], d = R[date];
+    say('', d.moment, [{ t: 'Stay a while', go: function () {
+      F.classList.add('caught');
+      var rv = (o === 'haechan' && date === 'akihiko') || (o === 'akihiko' && date === 'haechan');
+      F.classList.toggle('rivals', rv);
+      say(ro.n, rv ? (o === 'haechan' ? 'Sanada. Of course it’s you.' : 'Haechan. Round two, then.') : (ro.n + ' stops in the doorway. Sees you. Sees who you’re with.'), [
+        { t: 'Introduce them.', go: function () { if (!open) crack(o, 1); else bump(o); H[o].knows = true; after(o, open ? ro.cool : ro.polite); } },
+        { t: '(Wave and keep going.)', go: function () { crack(o, open ? 0 : 1); after(o, open ? ro.cool : ro.hurt); } },
+        { t: '(Let go of ' + d.n + '’s hand.)', go: function () { H[o].knows = true; crack(date, 1); paintHearts(); after(date, d.letgo, true); } },
+        { t: '(Hold on tighter.)', go: function () { crack(o, open ? 0 : 2); after(o, open ? ro.cool : ro.hurt); } }
+      ]);
+    } }]);
+  }
+  function after(id, line, narr) {
+    paintHearts();
+    say(narr ? '' : R[id].n, line, [{ t: 'Finish the date', go: function () { F.classList.remove('caught', 'rivals'); say('', 'The evening ends. Some things go home with you.', [{ t: 'Another date', go: reset }, { t: 'Mend the cracks (a hangout each)', alt: true, go: mend }]); } }]);
+  }
+  function mend() { ORDER.forEach(function (id) { H[id].c = 0; }); paintHearts(); say('', 'A week of hangouts later, the hearts are whole again. They still know.', [{ t: 'Another date', go: reset }]); }
+  // B: word gets around
+  function moment() {
+    var d = R[date], p = PL[place], w = WIT[p.w];
+    say('', d.moment, [{ t: 'Stay a while', go: function () {
+      var pk = document.getElementById('peek'); pk.style.backgroundImage = 'url(' + face(p.w, 'surprised') + ')'; F.classList.add('peeked');
+      say('', 'Across the room, someone you know lifts a phone. You don’t see it.', [{ t: 'Finish the date', go: function () { F.classList.remove('peeked'); grape(); } }]);
+    } }]);
+  }
+  function grape() {
+    var p = PL[place], w = WIT[p.w], chat = CHATS[w.chat], d = R[date], m = document.getElementById('msgs'), heard = [];
+    var steps = [
+      function () { document.getElementById('chatName').textContent = chat.n; document.getElementById('chatTime').textContent = '21:40'; F.classList.add('phoneup');
+        add(p.w, w.n, 'guys. GUYS. look who’s out with ' + d.n, true); return 'Later that night, in the ' + chat.n.toLowerCase() + '.'; },
+      function () { var who = chat.who.filter(function (x) { return x !== date; }); who.forEach(function (x) { H[x].knows = true; heard.push(x); bump(x); });
+        add(null, '', 'Read by ' + (who.length ? who.map(function (x) { return R[x].n; }).join(', ') : 'nobody who matters'));
+        document.getElementById('chatTime').textContent = '22:05'; return who.length ? 'Seen.' : 'Nobody in that chat is seeing her. Yet.'; },
+      function () { document.getElementById('chatTime').textContent = '23:30'; var fw = chat.who.indexOf('jihoon') < 0 && date !== 'jihoon' ? 'jihoon' : (date !== 'minji' ? 'minji' : 'haechan');
+        if (!H[fw].knows) { H[fw].knows = true; heard.push(fw); bump(fw); }
+        var more = CHATS.guest.who.filter(function (x) { return x !== date && !H[x].knows; }); more.forEach(function (x) { H[x].knows = true; heard.push(x); bump(x); });
+        document.getElementById('chatName').textContent = 'Guesthouse';
+        add(null, '', 'A forward. Then another.' + (more.length ? ' Now ' + more.map(function (x) { return R[x].n; }).join(' and ') + ' know too.' : '')); return 'It travels.'; },
+      function () { document.getElementById('chatName').textContent = 'Morning'; document.getElementById('chatTime').textContent = '7:12'; m.innerHTML = '';
+        var seen = {}; heard.filter(function (x) { if (seen[x] || x === date) return false; return (seen[x] = true); }).slice(0, 4).forEach(function (x) {
+          if (!open) crack(x, x === 'haechan' ? 1 : 1); add(x, R[x].n, open ? R[x].textCool : R[x].textHurt); });
+        return 'The morning texts.'; }
+    ];
+    function add(id, n, t, photo) { var el = document.createElement('div'); el.className = 'msg' + (id ? '' : ' sys') + (photo ? ' photo' : '');
+      el.innerHTML = id ? '<i style="background-image:url(' + face(id, 'neutral') + ')"></i><div><small>' + n + '</small>' + t + '</div>' : '<div>' + t + '</div>'; m.appendChild(el); }
+    function next() { var line = steps[step++](); paintHearts();
+      if (step < steps.length) say('', line, [{ t: 'Next', go: next }]);
+      else say('', line + ' Nothing she can do about it now but answer.', [{ t: 'Another date', go: function () { step = 0; reset(); } }, { t: 'Mend the cracks (a hangout each)', alt: true, go: function () { step = 0; F.classList.remove('phoneup'); mend(); } }]); }
+    step = 0; next();
+  }
+  // controls
+  var wb = document.getElementById('withBtns'), pb = document.getElementById('whereBtns');
+  ORDER.forEach(function (id) { var b = document.createElement('button'); b.type = 'button'; b.dataset.w = id; b.textContent = R[id].n; b.setAttribute('aria-pressed', id === date); wb.appendChild(b); });
+  Object.keys(PL).forEach(function (id) { var b = document.createElement('button'); b.type = 'button'; b.dataset.p = id; b.textContent = PL[id].n; b.setAttribute('aria-pressed', id === place); pb.appendChild(b); });
+  function press(sel, el) { document.querySelectorAll(sel).forEach(function (y) { y.setAttribute('aria-pressed', y === el); }); }
+  wb.addEventListener('click', function (e) { var b = e.target.closest('[data-w]'); if (!b) return; date = b.dataset.w; press('[data-w]', b); reset(); });
+  pb.addEventListener('click', function (e) { var b = e.target.closest('[data-p]'); if (!b) return; place = b.dataset.p; press('[data-p]', b); reset(); });
+  document.querySelectorAll('[data-v]').forEach(function (b) { b.onclick = function () { v = b.dataset.v; press('[data-v]', b); reset(); }; });
+  document.getElementById('open').onclick = function () { open = !open; this.setAttribute('aria-pressed', open); reset(); };
+  reset();
+})();
+</script>
+</body>
+</html>
