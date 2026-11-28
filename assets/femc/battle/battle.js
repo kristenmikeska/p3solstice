@@ -2074,6 +2074,13 @@
   /* ════════════════════════════════════════════════════
      BATTLE
      ════════════════════════════════════════════════════ */
+  /* The Clock (Persona 3: Equinox, Nov 28 2026): equinox/battle/clock.js sets D.clock; make(spec, ctx) returns a turn dial for the
+     fights it wants (full moons, guardians, scripted story fights) or null. Unset or null: today's turn order, nothing else changes. */
+  let CLOCK = null;
+  const clockFor = (spec, RL) => {
+    if (!D.clock || typeof D.clock.make !== 'function') return null;
+    try { return D.clock.make(spec, { scripted: !!(HS && HS.scripted), kind: HO ? HO.kind : 'practice', rules: RL, date: HO && HO.date }) || null; } catch (e) { return null; }
+  };
   let B = null, BT = null, navSaid = new Set(), navTimer = null, summoned = new Set(), curPerks = {}, stat0 = { allout: false, ko: false }, perkSeen = new Set();
   const freshAff = new Set(), discovered = new Set(); // affinities just learned (their plate cell flips once); weaknesses announced this session
 
@@ -2125,7 +2132,8 @@
     if (spec.op && perks.missionBriefing) startBuffs.push({ stat: 'atk', turns: perks.missionBriefing.v });
     const foeHpMult = run && run.curse ? 1 + run.curse : 1;
     if (run) run.curse = 0;
-    B = E.create({ party: spec.solo ? partyUnits.slice(0, 1) : partyUnits, enemies: group, mods, known: save.known, rand, items: save.items, heat: spec.heat || 0, ctx: { op: spec.op && spec.op.id, tartarus: !!(run && !spec.op && !RL), moon: !!((HO && HO.date && HO.date.fullMoon) || spec.op) },
+    CLOCK = clockFor(spec, RL);
+    B = E.create({ clock: CLOCK, party: spec.solo ? partyUnits.slice(0, 1) : partyUnits, enemies: group, mods, known: save.known, rand, items: save.items, heat: spec.heat || 0, ctx: { op: spec.op && spec.op.id, tartarus: !!(run && !spec.op && !RL), moon: !!((HO && HO.date && HO.date.fullMoon) || spec.op) },
       diff: RL && RL.edmg ? () => Object.assign({}, diff(), { edmg: diff().edmg * RL.edmg }) : diff, protect: !!(RL && RL.protect),
       perks, names: BLD ? BLD.names() : {}, startBuffs, foeHpMult, bondArts: BDS && HO && !(RL && RL.noPerks) ? BDS.arts(save) : [] });
     if (RL && RL.setup) RL.setup(B);
@@ -2154,6 +2162,7 @@
     if (RL && RL.epi) epiOpen(spec);
     if (fx.openBuff) await play(B.openBuff(fx.openBuff));
     if (B.start) await play(B.start());
+    if (CLOCK && CLOCK.mount) { try { CLOCK.mount(BT.root, B); } catch (e) {} tip('dial'); }
     nav(spec.nav, spec.navVars || {});
     // A boss on the field: someone in the party says so.
     if (spec.boss || spec.reaper) { const who = B.party().filter(p => !p.dead && p !== B.leader()); bark(who.length ? who[Math.floor(Math.random() * who.length)] : B.leader(), 'boss', {}, { force: true }); }
@@ -3646,6 +3655,11 @@
     const U = id => B.U(id);
     switch (e.t) {
       case 'round': paintOrder(); blogAdd(`Round ${e.n}`, 'round'); break;
+      case 'clockFlip': // the Clock's hand passed XII (Equinox; never sent without D.clock)
+        blogAdd(e.day ? 'XII · the field turns to day' : 'XII · the field turns to night', 'round');
+        if (CLOCK && CLOCK.flip) { try { await CLOCK.flip(e); } catch (x) {} }
+        nav(e.day ? 'dialDay' : 'dialNight', {}, { once: true });
+        break;
       case 'use': {
         const u = U(e.src);
         mark('use-' + e.skill);
@@ -3868,7 +3882,12 @@
       case 'critStrip': { const u = U(e.src); const om = u ? oneMoreStrip(u) : null; if (om) { mark('crit-strip'); sfx('onemore'); await bigWord('CRITICAL!', { strip: om, ms: om.includes(' two"') ? ONE_MORE_MS2 : ONE_MORE_MS }); } break; }
       case 'allout': stat0.allout = true; await allOutSequence(e); break;
       case 'perk': await perkCut(e); break;
-      case 'status': { const t = U(e.tgt); if (t) { popup(e.tgt, { label: e.label, lcls: e.cls || 'buff' }); if (t.side === 'party') paintCard(t); } blogAdd(`${t ? t.name : ''}: ${e.label}`, 'buff'); mark('status-' + String(e.label).toLowerCase().replace(/\s+/g, '-')); await sleep(300); break; }
+      case 'status': { const t = U(e.tgt); if (t) { popup(e.tgt, { label: e.label, lcls: e.cls || 'buff' }); if (t.side === 'party') paintCard(t); } blogAdd(`${t ? t.name : ''}: ${e.label}`, 'buff'); mark('status-' + String(e.label).toLowerCase().replace(/\s+/g, '-'));
+        // Default-off hook (Equinox's battle threads, equinox/battle/battle-threads.js): a status may carry a tip id and a navigator
+        // line (once a fight). No Solstice event sets either.
+        if (e.tip) tip(e.tip);
+        if (e.nav) nav(e.nav, e.navVars || {}, { once: true });
+        await sleep(300); break; }
       case 'heard': { const t = U(e.tgt); if (t) paintEnemy(t); mark('heard'); break; }
       case 'shift': {
         const a = U(e.src), b = U(e.tgt);
@@ -4962,7 +4981,7 @@
     if (opsSel == null) opsSel = Math.max(0, firstOpen);
     const render = () => {
       const op = D.ops[opsSel], ok = opUnlocked(opsSel), done = opCleared(op.id);
-      const bosses = op.group.map(k => D.enemies[k]);
+      const bosses = op.group.map(k => D.enemies[String(k).split('@')[0]]).filter(Boolean);   // Equinox ops write 'id@level' (Nov 28 fix: the screen threw)
       const el = show(`<div class="bt-ops-bg" style="background-image:url('${op.arena}')"></div><div class="bt-ops-shade"></div>
         <div class="bt-tree-head"><button type="button" class="bt-tool" data-act="back"><span>‹ Back</span></button><h1>FULL MOON<small>Operations · ${save.ops.cleared.length} / ${D.ops.length}</small></h1><div class="bt-pts"><span><small>Party Lv</small>${avg}</span></div></div>
         <div class="bt-ops">

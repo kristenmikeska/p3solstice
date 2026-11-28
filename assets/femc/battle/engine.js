@@ -664,6 +664,15 @@ window.FemcBattleEngine = (() => {
       crownUsed: new Set() // the party orbits' once-a-battle crowns (Second Wind, Execution, Last Stand, Light of Your Life, Cut. Print.)
     };
     /* Buff levels (data.js buffRules): damage dealt / taken for a stat level from -cap to +cap. */
+    /* The Clock (Persona 3: Equinox's big fights; Nov 28 2026): setup.clock, from equinox/battle/clock.js, is a dial that says who acts
+       next (next), what an action costs (spend), a damage multiplier by side and hour (mult) and the upcoming turns (upcoming).
+       Unset (Solstice, practice, every ordinary fight): turns go by rounds and agility as always, and nothing below changes. */
+    const CLK = setup.clock || null;
+    /* Battle threads (Persona 3: Equinox, Nov 28 2026): D.battleThreads, from equinox/battle/battle-threads.js, ties Solar to each
+       party member by her link rank. attach(S, api) → { start, follow, cover, taken, hold } or null, asked once, the first time a
+       hook below needs it. Unset (Solstice, practice, the balance sim): thr() is null and nothing changes. */
+    let thr0;
+    const thr = () => (thr0 !== undefined ? thr0 : (thr0 = (D.battleThreads && typeof D.battleThreads.attach === 'function' && D.battleThreads.attach(S, { party, alive, leader, helpless, assistHit, R })) || null));
     const BRu = D.buffRules, CAP = BRu.cap;
     const lvl3 = v => Math.min(CAP, Math.abs(v));
     const atkM = v => (v >= 0 ? BRu.atk[lvl3(v)] : BRu.atkDown[lvl3(v)]);
@@ -822,6 +831,7 @@ window.FemcBattleEngine = (() => {
           if (tgt.appointed && crownBy('appointed')) m *= 1.35;
         }
       }
+      if (CLK && CLK.mult) m *= CLK.mult(src, tgt, sk) || 1; // the Clock: day / night strength (after the members' cap)
       return m;
     }
     /* A free follow-up hit from a perk (Jab-Cross, Duo Cohesion, Roundhouse, Prada Swing, Spirit Guardians, a counter-snipe,
@@ -925,6 +935,8 @@ window.FemcBattleEngine = (() => {
       if (src.sapHit && h.amount > 0 && !tgt.dead && !src.sapped && tgt.buffs.def > -CAP && R() < src.sapHit) { src.sapped = true; buff(tgt, 'def', -1, ev, false, 1, src); }
       // Undertow (the strangers branch): ice hits may lower agility, once an action.
       if (src.iceSlow && sk.el === 'ice' && h.amount > 0 && !tgt.dead && !src.slowed && tgt.buffs.agi > -CAP && R() < src.iceSlow) { src.slowed = true; buff(tgt, 'agi', -1, ev, false, 1, src); }
+      // Battle threads (default off): a follow-up along Solar's thread with the striker.
+      if (!S.inFollow && !src.counterHit && sk.target === 'one' && h.amount > 0 && !tgt.dead && thr()) thr().follow(src, tgt);
       src.lastTgt = tgt.id;
       if (!isLead(src)) return;
       // Point of Order: a weakness strikes off the Shadow's buffs. Two Universes: her crits lower defense.
@@ -1274,6 +1286,7 @@ window.FemcBattleEngine = (() => {
       if (src.side === 'enemy' && isLead(tgt) && spread && crown2By('encore')) d *= 0.75; // Grand Slam Encore
       if (src.side === 'enemy' && tgt.dmgTaken) d *= tgt.dmgTaken; // the epilogue's half-present Solar (battle.js EPI: half damage)
       if (src.side === 'enemy' && tgt.taunt > 0 && tgt.tauntDef) d *= 1 - tgt.tauntDef; // Catcher's Gear, Hard Shell, Shell Game
+      if (src.side === 'enemy' && tgt.side === 'party' && thr()) d *= thr().taken(src, tgt); // battle threads: a cover takes half
       if (aff === 'resist') d *= 0.5;
       if (crit) d *= keen ? sk.critX : (src.side === 'party' ? mods.critMult + (src.critAdd || 0) : 1.6);
       if (crit && src.side === 'party' && tgt.ail && tgt.ail.id === 'distress' && perkOn('bestie')) d *= 1 + PK('bestie').dmg;
@@ -1308,6 +1321,9 @@ window.FemcBattleEngine = (() => {
       // Respawn (the Runners branch): once a battle, a blow that would end Solar leaves her at 15% HP.
       const respawn = tgt.hp <= 0 && isLead(tgt) && tgt.respawn && !S.crownUsed.has('respawn');
       if (respawn) { S.crownUsed.add('respawn'); tgt.hp = Math.max(1, Math.round(tgt.maxHp * 0.15)); }
+      // Battle threads (default off): Hold On, after every other save: the thread keeps them at 1 HP and frays for the night.
+      const held = tgt.hp <= 0 && tgt.side === 'party' && !tgt.assistOf && thr() ? thr().hold(tgt) : null;
+      if (held) tgt.hp = 1;
       let downed = false, killed = false;
       const noDown = isLead(tgt) && ((hpPct(tgt) < ((PK('hardWay') || {}).below || 0) && perkOn('hardWay')) || !!crownBy('homePlate')); // Hard Way Home, Home Plate
       if (tgt.hp <= 0) { kill(tgt, ev); killed = true; }
@@ -1320,6 +1336,7 @@ window.FemcBattleEngine = (() => {
       if (home) { ev.push({ t: 'status', tgt: tgt.id, label: 'BRING THEM HOME', cls: 'buff', crown: 'bringHome' }); heal(home, tgt, tgt.maxHp * 0.5, ev); }
       if (arrow) { ev.push({ t: 'status', tgt: tgt.id, label: 'GUARDIAN ARROW', cls: 'buff', crown2: 'guardianArrow' }); heal(arrow, tgt, tgt.maxHp * 0.5, ev); }
       if (respawn) ev.push({ t: 'status', tgt: tgt.id, label: 'RESPAWN', cls: 'buff', late: 'respawn' });
+      if (held) ev.push(held);
       // Justice Served: a party Light kill gives Solar 8 SP back.
       if (killed && src.side === 'party' && sk.el === 'light' && tgt.side === 'enemy' && crown2By('justice')) { const L = leader(); if (L && !L.dead && L.sp < L.maxSp) heal(null, L, 0, ev, 8); }
       if (src.side === 'party' && !isLead(src) && !src.assistOf && amount > 0) kindleFrom(src, tgt, amount, ev);
@@ -1543,6 +1560,7 @@ window.FemcBattleEngine = (() => {
             if (pk.mid === 'aigis' && duetOn('shieldSpear')) { pk.shield = Math.max(pk.shield || 0, Math.round(pk.maxHp * 0.15)); L.shield = Math.max(L.shield || 0, Math.round(L.maxHp * 0.1)); ev.push({ t: 'status', tgt: pk.id, label: 'SHIELD AND SPEAR', cls: 'buff', duet: 'shieldSpear', left: pk.shield }); }
           }
           else if (t0 === L && (pk = perkOn('spotlight')) && others().length && R() < pk.chance) { to = pick(others()); perkEv(ev, 'spotlight', { quiet: true }); }
+          else if (thr() && (pk = thr().cover(t0, src))) { to = pk; S.covered = pk.id; } // battle threads (default off): a cover along a thread
           if (to && to !== t0) { drawn = to; target = to.id; }
         }
       }
@@ -1867,6 +1885,7 @@ window.FemcBattleEngine = (() => {
     /* Upcoming actors for the HUD: the rest of this round, then next round's rough order. */
     function upcoming(n = 8) {
       const rest = S.queue.map(U).filter(u => u && !u.dead);
+      if (CLK && CLK.upcoming) return rest.map(u => u.id).concat(CLK.upcoming(n, alive(S.units), S)).slice(0, n);
       const next = alive(S.units).slice().sort((a, b) => b.ag - a.ag);
       return rest.concat(next).slice(0, n).map(u => u.id);
     }
@@ -1877,10 +1896,15 @@ window.FemcBattleEngine = (() => {
       let u = null;
       while (!u) {
         if (!S.queue.length) {
-          S.round++;
-          if (S.kitsune > 0 && --S.kitsune === 0) { S.kitsuneSide = null; ev.push({ t: 'kitsuneEnd' }); }
-          S.queue = order(); ev.push({ t: 'round', n: S.round });
-          roundPerks(ev);
+          // The Clock picks the one actor whose marker the hand reaches next; a new round starts when someone comes round again.
+          const ck = CLK ? CLK.next(alive(S.units), S, order) : null;
+          if (!ck || ck.round) {
+            S.round++;
+            if (S.kitsune > 0 && --S.kitsune === 0) { S.kitsuneSide = null; ev.push({ t: 'kitsuneEnd' }); }
+            S.queue = ck ? [ck.id] : order(); ev.push({ t: 'round', n: S.round });
+            roundPerks(ev);
+          } else S.queue = [ck.id];
+          if (ck && ck.flip) ev.push({ t: 'clockFlip', day: !!ck.day });
         }
         const c = U(S.queue.shift());
         if (c && !c.dead) u = c;
@@ -2103,6 +2127,7 @@ window.FemcBattleEngine = (() => {
         S.oneMore = false;
         S.shifted = true;
       }
+      if (CLK && CLK.spend) CLK.spend(u, action, S); // the Clock: this action's hours (only actions that went through get here)
       return ev;
     }
     /* A free action: reveals every affinity of one foe (Fuuka's scan). Pinning down a hidden Hermit takes her whole focus:
@@ -2209,6 +2234,7 @@ window.FemcBattleEngine = (() => {
       }
       if ((p = perkOn('kiss'))) { const k = alive(party()).filter(u => u !== L).sort((a, b) => hpPct(a) - hpPct(b))[0]; if (k) { S.kissTo = k.id; perkEv(ev, 'kiss', { tgt: k.id, quiet: true }); } }
       if (perkOn('warpStrike')) S.warp = true;
+      if (thr()) thr().start(ev); // battle threads (default off): the first fight's tip
       return ev;
     }
     function declineAllOut() { S.alloutReady = false; S.oneMore = true; return [{ t: 'onemore', src: S.cur.id }]; }
@@ -2394,6 +2420,7 @@ window.FemcBattleEngine = (() => {
       S.oneMore = false;
       const gimmicky = !!u.gimmick || u.reaper;
       const move = (!gimmicky && ailMove(u)) || (AI[u.ai] || AI.random)(u);
+      if (CLK && CLK.spend) CLK.spend(u, { type: 'enemy', skill: move.skill }, S);
       const sk = skillOf(move.skill);
       if (sk.type === 'special') {
         ev.push({ t: 'use', src: u.id, skill: move.skill, name: sk.name, el: 'none', tgts: [] });

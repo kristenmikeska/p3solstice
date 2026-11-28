@@ -1,0 +1,70 @@
+/* Persona 3: Equinox · The Clock (equinox/battle/clock.js; Nov 28 2026). Only drawn in big fights inside Equinox.
+   Blood red / oxblood / near-black / bone; the face is Kat's clockface.webp, darkened by night. */
+.eqx-clocked { --ck-ink: var(--eq-ink, #0a0304); --ck-deep: var(--eq-deep, #120406); --ck-blood: var(--eq-blood, #2a0509); --ck-crim: var(--eq-crim, #8f0b1f);
+  --ck-red: var(--eq-red, #d7102c); --ck-red2: var(--eq-red2, #ff5a5f); --ck-bone: var(--eq-bone, #f6efe9); --ck-ash: var(--eq-ash, #9a7f7c); --ck-d: clamp(128px, 13vw, 184px); }
+
+/* The dial (top left, under the floor label; never takes the pointer) */
+.eqx-clock { position: absolute; z-index: 29; left: 30px; top: 82px; width: var(--ck-d); pointer-events: none; color: var(--ck-bone); }
+.eqx-clock .dial { position: relative; width: var(--ck-d); height: var(--ck-d); border-radius: 50%; background: center / 100% 100% no-repeat; box-shadow: 0 0 0 2px var(--ck-blood), 0 6px 22px rgba(0, 0, 0, .7);
+  transition: filter .8s; }
+.eqx-clock.night .dial { filter: invert(.9) sepia(1) saturate(2.4) hue-rotate(-28deg) brightness(.42) contrast(1.25); box-shadow: 0 0 0 2px var(--ck-crim), 0 0 26px rgba(215, 16, 44, .45); }
+.eqx-clock svg { position: absolute; inset: -14%; width: 128%; height: 128%; overflow: visible; }
+.eqx-clock .hand { transition: transform 1s cubic-bezier(.3, 1.5, .45, 1); }
+.eqx-clock .hand polygon { fill: var(--ck-red); stroke: var(--ck-ink); stroke-width: 1.5; }
+.eqx-clock .pv { fill: var(--ck-deep); stroke: var(--ck-red); stroke-width: 3; }
+.eqx-clock .arc { fill: none; stroke: var(--ck-red2); stroke-width: 7; stroke-linecap: round; opacity: .55; }
+.eqx-clock .tok circle { stroke-width: 2.6; }
+.eqx-clock .tok.p circle { fill: var(--ck-bone); stroke: var(--ck-ink); }
+.eqx-clock .tok.e circle { fill: var(--ck-crim); stroke: var(--ck-ink); }
+.eqx-clock .tok text, .eqx-clock .ghost text { font: italic 900 10px/1 var(--cond, "Avenir Next Condensed", sans-serif); text-anchor: middle; dominant-baseline: central; }
+.eqx-clock .tok.p text { fill: var(--ck-ink); } .eqx-clock .tok.e text { fill: var(--ck-bone); }
+.eqx-clock .tok.now circle { stroke: var(--ck-red); stroke-width: 4.5; }
+.eqx-clock .ghost circle { fill: rgba(10, 3, 4, .55); stroke: var(--ck-red2); stroke-width: 2.4; stroke-dasharray: 3 2; }
+.eqx-clock .ghost text { fill: var(--ck-red2); }
+.eqx-clock p { margin: 0; text-shadow: 0 0 6px #000, 1px 1px 0 #000; }
+.eqx-clock .ph { margin-top: 14px; font: italic 900 15px/1 var(--cond, "Avenir Next Condensed", sans-serif); letter-spacing: .28em; text-transform: uppercase; color: var(--ck-red2); }
+.eqx-clock .ph b { color: var(--ck-bone); font-weight: 900; }
+.eqx-clock .sd { margin-top: 4px; font: 700 11px/1.2 var(--sans, "Avenir Next", sans-serif); letter-spacing: .1em; text-transform: uppercase; color: var(--ck-ash); }
+.eqx-clock .fc { min-height: 1.3em; margin-top: 4px; font: 700 12px/1.25 var(--sans, "Avenir Next", sans-serif); letter-spacing: .04em; color: var(--ck-bone); }
+.eqx-clock .fc b { color: var(--ck-red2); }
+
+/* Night: a red veil over the field (under the fighters and the HUD) */
+.eqx-clock-veil { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .9s;
+  background: radial-gradient(ellipse 80% 70% at 50% 45%, rgba(42, 5, 9, .1), rgba(42, 5, 9, .55) 70%, rgba(10, 3, 4, .8)), linear-gradient(rgba(143, 11, 31, .16), rgba(143, 11, 31, .16)); }
+.eqx-night > .eqx-clock-veil { opacity: 1; }
+
+/* Hours on the command rows */
+.eqx-clocked .bt-mi { position: relative; }
+.eqx-hr { position: absolute; left: 12px; top: -8px; padding: 2px 5px 1px; background: var(--ck-ink); box-shadow: inset 0 0 0 1px var(--ck-red); color: var(--ck-red2);
+  font: italic 900 10px/1 var(--cond, "Avenir Next Condensed", sans-serif); letter-spacing: .14em; pointer-events: none; }
+.bt-mi.sel .eqx-hr { background: var(--ck-red); color: var(--ck-bone); }
+
+/* XII: the stamp */
+.eqx-clock-stamp { position: absolute; z-index: 38; left: 0; right: 0; top: 36%; text-align: center; pointer-events: none; opacity: 0; text-transform: uppercase;
+  font: italic 900 clamp(44px, 8vw, 104px)/1 var(--cond, "Avenir Next Condensed", sans-serif); color: var(--ck-bone);
+  text-shadow: .05em .05em 0 var(--ck-red), .1em .1em 0 var(--ck-ink); animation: eqx-ck-stamp 1.6s cubic-bezier(.2, 1.3, .4, 1) both; }
+.eqx-clock-stamp small { display: block; margin-top: .3em; font-size: .24em; letter-spacing: .42em; color: var(--ck-red2); text-shadow: 0 0 8px #000; }
+@keyframes eqx-ck-stamp { 0% { opacity: 0; transform: scale(1.35) skewX(-12deg); } 16%, 72% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+:root:not(.bt-calm) .eqx-clock-stamp:not(.quiet)::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--ck-red); opacity: 0; animation: eqx-ck-flash .5s ease-out; }
+@keyframes eqx-ck-flash { 0% { opacity: .22; } 100% { opacity: 0; } }
+.eqx-clock-stamp.quiet { animation: eqx-ck-fade 1.3s ease both; }
+@keyframes eqx-ck-fade { 0%, 100% { opacity: 0; } 20%, 70% { opacity: 1; } }
+
+/* Performance and reduced motion: no swing, no veil fade */
+.bt-perf .eqx-clock .hand, .bt-perf .eqx-clock .dial, .bt-perf .eqx-clock-veil { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .eqx-clock .hand, .eqx-clock .dial, .eqx-clock-veil { transition: none; }
+  .eqx-clock-stamp { animation: eqx-ck-fade 1.3s ease both; }
+}
+
+/* Phones (battle.css's own phone rule): a small dial at the top left, the words cut to the phase */
+@media (max-width: 760px), (max-width: 1100px) and (max-aspect-ratio: 4/5) {
+  .eqx-clocked { --ck-d: 78px; }
+  .eqx-clock { left: 14px; top: 54px; }
+  .eqx-clock .tok text, .eqx-clock .ghost text { font-size: 12px; }
+  .eqx-clock .ph { margin-top: 10px; font-size: 11px; letter-spacing: .18em; }
+  .eqx-clock .sd { display: none; }
+  .eqx-clock .fc { max-width: 46vw; font-size: 10px; }
+  .eqx-hr { top: -6px; left: 8px; font-size: 9px; }
+}
+@media (max-height: 620px) and (min-width: 761px) { .eqx-clocked { --ck-d: 104px; } .eqx-clock { top: 70px; } .eqx-clock .sd { display: none; } }
