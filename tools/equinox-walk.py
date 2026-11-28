@@ -316,7 +316,7 @@ def cells_trimmed(path):
     return out
 
 
-OPEN_FIX = {3: 1.21}   # per block: scale the open sheet's cells to the props sheet's size (checked by the door overlay)
+OPEN_FIX = {3: 1.21, 5: {0: 1.36, 1: 1.36, 2: 1.36}}   # a number = every open cell; a dict = cell -> scale (block 5: only the doors came out small, Nov 27); per block: scale the open sheet's cells to the props sheet's size (checked by the door overlay)
 
 def cut_layers(blocks, pv):
     LAY.mkdir(parents=True, exist_ok=True); idx = {}
@@ -359,7 +359,8 @@ def cut_layers(blocks, pv):
             # Kat's open sheet drawn at another size than her props sheet (block 3, Nov 26: the open door and chest came out ~0.82x
             # the shut ones, so the door shrank as it opened): scale the open cells to match (door height prop-0 vs open-0)
             if n in OPEN_FIX and 'open' in sets:
-                f = OPEN_FIX[n]; sets['open'] = [c.resize((round(c.width * f), round(c.height * f)), Image.LANCZOS) for c in sets['open']]
+                f = OPEN_FIX[n]; fs = f if isinstance(f, dict) else {i: f for i in range(len(sets['open']))}
+                sets['open'] = [c.resize((round(c.width * fs[i]), round(c.height * fs[i])), Image.LANCZOS) if i in fs else c for i, c in enumerate(sets['open'])]
                 print(f'block {n} open: scaled x{f}')
             W = max(c.width for cs in sets.values() for c in cs); H = max(c.height for cs in sets.values() for c in cs)
             for k, cs in sets.items():

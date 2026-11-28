@@ -390,6 +390,11 @@
       choices: [
         { v: 'listen', label: 'Listen to the end', run: c => { look(c, 2); th(c, 10); return 'The last name is just the sound of someone breathing in. Then the chime. Everyone’s ears are sharper for it: the rooms nearby show on the map, and Theurgy rises a little.'; } },
         { v: 'pull', label: 'Pull the speaker wire', run: c => { steps(c, -4); return 'Quiet. Real quiet, the first all night. The Mother is 4 steps further off.'; } }] },
+    // Kat's eq-well-5-events cell 6 (Nov 27): the television on its trolley got its own room
+    { id: 'wl-tv', when: inBlock(4), title: 'THE TELEVISION', body: 'An old television on a school trolley, the kind wheeled in for a film on the last day of term. White static, no sound. When Solar steps closer, the static leans toward her the way a crowd does.',
+      choices: [
+        { v: 'watch', label: 'Watch it', run: c => { th(c, 15); return 'For one second the static is a classroom seen from the back row, and every head in it turns round. Then static again. Theurgy rises.'; } },
+        { v: 'off', label: 'Switch it off', run: c => { steps(c, -2); return 'The picture shrinks to one white dot and stays there, watching, long after it should have gone out. The Mother is 2 steps further off.'; } }] },
 
     /* ── The Road Home: a night road over hills; baskets of rice cakes left on it; shoes on the steps with feet still in them ── */
     { id: 'wl-basket', when: inBlock(5), title: 'A BASKET ON THE ROAD', body: 'A basket in the middle of the road under a clean cloth. Rice cakes, white, still soft. Solar counts twelve. She counts again and there are eleven.',

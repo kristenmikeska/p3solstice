@@ -51,7 +51,11 @@
        gifts: [ids], news: [{ t, id }] (for the game page's toasts), fused, summons }.
    ── Art ──
      art(id): Kat's art/echoes/<id>.webp once tools/femc-echoes.py lists it in art/echoes/index.js (FEMC_ECHO_ART), else the
-     stand-in (`standin`: an existing Shadow's art that fits the myth), else a tarot card of its arcana with its name (cardHtml). */
+     stand-in (`standin`: an existing Shadow's art that fits the myth), else a tarot card of its arcana with its name (cardHtml).
+   ── Persona 3: Equinox (2026-11-27) ──
+     Equinox has its own set of 12 (assets/femc/equinox/battle/echoes.js, loaded after this file on Equinox's pages only). It
+     calls swap() (end of this file), which replaces the sets, Echoes, gifts and milestones in place and points the art at
+     equinox/art/echoes/. Nothing here calls swap(), so without that file every value above is exactly as before. */
 window.FemcEchoes = (() => {
   const D = window.FEMC_BATTLE_DATA;
   if (!D) return null;
@@ -93,11 +97,12 @@ window.FemcEchoes = (() => {
      aff: { el: 'resist' | 'weak' } (layered on Haenim's, see the header). passive: [name, desc, fx]. look: the art prompt's
      description (FEMC-ART-TODO.md). standin: a Shadow's art slug in art/shadows/ (null: the tarot card). ── */
   const ECHOES = [];
-  const e = (id, name, native, set, arcana, lvl, aff, passive, skills, myth, lore, standin, look) => {
+  const make = (id, name, native, set, arcana, lvl, aff, passive, skills, myth, lore, standin, look) => {
     const [s1, s2, s3] = skills;
-    ECHOES.push({ id, name, native, set, arcana, lvl, aff, passive: { name: passive[0], desc: passive[1], fx: passive[2] }, learn: [[lvl, s1], [lvl + 3, s2], [lvl + 6, s3]],
-      myth, lore, standin: standin || null, look });
+    return { id, name, native, set, arcana, lvl, aff, passive: { name: passive[0], desc: passive[1], fx: passive[2] }, learn: [[lvl, s1], [lvl + 3, s2], [lvl + 6, s3]],
+      myth, lore, standin: standin || null, look };
   };
+  const e = (...a) => { ECHOES.push(make(...a)); };
 
   // ── strangers: Korean myth ──
   e('jangseung', 'Jangseung', '장승', 'strangers', 'Hierophant', 4, { strike: 'resist', wind: 'weak' }, ['Village Gate', 'Guarding restores a little more HP.', { guardHeal: 0.03 }],
@@ -742,10 +747,12 @@ window.FemcEchoes = (() => {
   /* ── Art ── */
   const ART_DIR = 'assets/femc/battle/art/echoes/';
   const ART_V = 1;
-  const ready = id => Array.isArray(window.FEMC_ECHO_ART) && window.FEMC_ECHO_ART.includes(id);
+  // Where the art and its index are (swap() points these at another game's; unset = Solstice's art/echoes/index.js).
+  const ART = { dir: ART_DIR, list: () => window.FEMC_ECHO_ART, v: () => window.FEMC_ECHO_ART_V };
+  const ready = id => { const l = ART.list(); return Array.isArray(l) && l.includes(id); };
   function art(id) {
     const x = byId(id); if (!x) return null;
-    if (ready(id)) return `${ART_DIR}${id}.webp?v=${(window.FEMC_ECHO_ART_V || ART_V)}`;
+    if (ready(id)) return `${ART.dir}${id}.webp?v=${(ART.v() || ART_V)}`;
     return x.standin ? `assets/femc/battle/art/shadows/${x.standin}.webp` : null;
   }
   const artKind = id => (ready(id) ? 'own' : byId(id) && byId(id).standin ? 'standin' : 'card');
@@ -763,13 +770,15 @@ window.FemcEchoes = (() => {
     return `<span class="ec-pic ec-card ${cls}" style="--ec:${set.color}">${t ? `<img src="${t}" alt="" loading="lazy" draggable="false">` : `<svg viewBox="0 0 100 150" aria-hidden="true"><rect x="3" y="3" width="94" height="144" rx="6" fill="#120a24" stroke="#ffd36b" stroke-width="3"/><circle cx="50" cy="66" r="30" fill="#ffd36b"/><circle cx="50" cy="66" r="38" fill="none" stroke="#ffd36b" stroke-width="2" stroke-dasharray="4 5"/><path d="M38 64c4-8 20-8 24 0-4 2-8 3-12 3s-8-1-12-3zM44 70v12M50 70v14M56 70v12" stroke="#120a24" stroke-width="3" fill="#120a24"/><text x="50" y="128" fill="#ffd36b" font-family="Georgia,serif" font-size="13" text-anchor="middle">XXI</text></svg>`}<b>${esc(x.name)}</b></span>`;
   }
   let styled = false;
+  // The card face's dark colours (swap() may tint them; Solstice's are these).
+  const LOOK = { bg: '#0e0a1c', band: 'rgba(10,6,22,.82)', lock1: '#140c26', lock2: '#1b1132' };
   function style() {
     if (styled || typeof document === 'undefined') return; styled = true;
     const el = document.createElement('style'); el.id = 'ec-card-style';
-    el.textContent = `.ec-pic{position:relative;display:block;aspect-ratio:2/3;border-radius:8px;overflow:hidden;background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--ec) 34%,transparent),transparent 70%),#0e0a1c;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ec) 70%,transparent)}
+    el.textContent = `.ec-pic{position:relative;display:block;aspect-ratio:2/3;border-radius:8px;overflow:hidden;background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--ec) 34%,transparent),transparent 70%),${LOOK.bg};box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ec) 70%,transparent)}
 .ec-pic img{width:100%;height:100%;object-fit:contain;display:block}.ec-pic.ec-card img{object-fit:cover;filter:saturate(.9)}.ec-pic svg{width:100%;height:100%;display:block}
-.ec-pic.ec-card b{position:absolute;left:0;right:0;bottom:8%;padding:.25em .3em;background:rgba(10,6,22,.82);color:#fff4f9;font:700 .78em/1.15 Georgia,serif;text-align:center;letter-spacing:.02em;border-top:1px solid var(--ec);border-bottom:1px solid var(--ec)}
-.ec-pic.ec-locked{display:grid;place-items:center;background:repeating-linear-gradient(135deg,#140c26 0 8px,#1b1132 8px 16px);color:color-mix(in srgb,var(--ec) 80%,#fff)}
+.ec-pic.ec-card b{position:absolute;left:0;right:0;bottom:8%;padding:.25em .3em;background:${LOOK.band};color:#fff4f9;font:700 .78em/1.15 Georgia,serif;text-align:center;letter-spacing:.02em;border-top:1px solid var(--ec);border-bottom:1px solid var(--ec)}
+.ec-pic.ec-locked{display:grid;place-items:center;background:repeating-linear-gradient(135deg,${LOOK.lock1} 0 8px,${LOOK.lock2} 8px 16px);color:color-mix(in srgb,var(--ec) 80%,#fff)}
 .ec-pic.ec-locked i{font:700 1.6em Georgia,serif;font-style:normal;opacity:.7}.ec-pic.ec-locked b{position:absolute;bottom:10%;left:0;right:0;text-align:center;font-size:.8em;opacity:.8}`;
     document.head.appendChild(el);
   }
@@ -912,12 +921,16 @@ window.FemcEchoes = (() => {
   /* ── Fusion ── */
   /* The arcana-pair chart (simplified P3-style): the same arcana stay themselves; two different arcana give the one their
      numbers point to, never either parent's. Symmetric, so the menu can draw it as a table. */
+  /* swap({ fill: true }) (a set that doesn't cover every arcana): the chart steps on past an arcana with no Echo in it. */
+  let FILL = false;
+  const hasArc = i => collectable().some(x => x.arcana === ARCANA[i].name);
   function chart(a, b) {
     const A = arc(a), B = arc(b); if (!A || !B || A.i > 20 || B.i > 20) return null;
     if (A.i === B.i) return A.name;
     const n = ARCANA.length, lo = Math.min(A.i, B.i), hi = Math.max(A.i, B.i);
     let r = (lo + hi + 1 + ((hi - lo) % 3)) % n;
-    while (r === lo || r === hi) r = (r + 1) % n;
+    for (let k = 0; k < n * 2 && (r === lo || r === hi || (FILL && !hasArc(r))); k++) r = (r + 1) % n;
+    if (FILL && (r === lo || r === hi || !hasArc(r))) return null;
     return ARCANA[r].name;
   }
   /* The Echo two others fuse into (ids; P3's rule on base levels). */
@@ -986,12 +999,13 @@ window.FemcEchoes = (() => {
     delicate: 'ec-tt-mirror', havenbrook: 'ec-tt-lantern', petal: 'ec-tt-briar', stay: 'ec-tt-hearth', every: 'ec-tt-every' };
   /* An arcana counts the ungated sets only (so the year's milestones never wait on an epilogue); 'all' is the year's four
      sets (Samjogo, as before; id kept so old claims hold); 'every' is every Echo of every set, Stay's included. */
-  const MILESTONES = [].concat(
+  const buildMiles = () => [].concat(
     ARCANA.map(a => { const ids = collectable().filter(x => x.arcana === a.name && !SETS[x.set].gate).map(x => x.id); return { id: `arc:${a.name}`, kind: 'arcana', name: `${a.num} · ${a.name}`, ids, reward: { plumes: ids.length >= 3 ? 3 : 2, card: 4 } }; }),
     SET_ORDER.map(k => ({ id: `set:${k}`, kind: 'set', name: `${SETS[k].name} · ${SETS[k].myth}`, ids: collectable().filter(x => x.set === k).map(x => x.id), reward: { plumes: 5, card: 5, cos: COS[k] } })),
     [{ id: 'all', kind: 'all', name: 'The four worlds', ids: collectable().filter(x => FIRST_FOUR.includes(x.set)).map(x => x.id), reward: { plumes: 10, echo: SECRET, cos: COS.all } },
       { id: 'every', kind: 'every', name: 'Every Echo', ids: collectable().map(x => x.id), reward: { plumes: 15, card: 5, cos: COS.every } }]
   ).filter(m => m.ids.length);
+  const MILESTONES = buildMiles();
   function milestones(s) {
     const o = es(s);
     return MILESTONES.map(m => { const have = m.ids.filter(id => o.reg[id]).length; return { m, have, total: m.ids.length, done: have >= m.ids.length, claimed: o.miles.includes(m.id) }; });
@@ -1047,9 +1061,28 @@ window.FemcEchoes = (() => {
     return ['resist', 'weak'].filter(k => by[k].length).map(k => `${AFF_WORD[k]} ${by[k].join(', ')}`).join(' · ');
   }
 
-  return { ECHOES, SETS, SET_ORDER, FIRST_FOUR, setOpen, isOpen, openable, ARCANA, WORLD, CAP, SIG_CAP, STOCK, RANK_EXP, INHERIT_MAX, MILESTONES, GIFTS, SECRET, COS,
+  /* ── Another game's Echoes (Persona 3: Equinox, assets/femc/equinox/battle/echoes.js; EQUINOX-TECH.md "Equinox Echoes") ──
+     swap({ sets, order, first, echoes, gifts, milestones(api) → [...], art: { dir, list(), v() }, look, fill }) replaces, in
+     place, ECHOES, SETS, SET_ORDER, FIRST_FOUR, GIFTS and MILESTONES (the same objects this module returned, so every reader
+     sees the new ones) and points the art at the other game's folder. Only that game's own file calls it; nothing here calls
+     it, so Solstice and practice are exactly as before. Saves: es() drops ids it doesn't know (another game's battle save). */
+  function swap(o) {
+    ECHOES.length = 0; (o.echoes || []).forEach(x => ECHOES.push(x));
+    Object.keys(SETS).forEach(k => delete SETS[k]); Object.assign(SETS, o.sets || {});
+    SET_ORDER.length = 0; (o.order || Object.keys(SETS)).forEach(k => SET_ORDER.push(k));
+    FIRST_FOUR.length = 0; (o.first || []).forEach(k => FIRST_FOUR.push(k));
+    GIFTS.length = 0; (o.gifts || []).forEach(g => GIFTS.push(g));
+    if (o.art) Object.assign(ART, o.art);
+    if (o.look) Object.assign(LOOK, o.look);
+    FILL = !!o.fill;
+    MILESTONES.length = 0; (typeof o.milestones === 'function' ? o.milestones(API) : buildMiles()).filter(m => m.ids.length).forEach(m => MILESTONES.push(m));
+    return API;
+  }
+
+  const API = { ECHOES, SETS, SET_ORDER, FIRST_FOUR, setOpen, isOpen, openable, ARCANA, WORLD, CAP, SIG_CAP, STOCK, RANK_EXP, INHERIT_MAX, MILESTONES, GIFTS, SECRET, COS,
     byId, arc, isSecret, collectable, nativeName, art, artKind, tarotOf, cardHtml, ready, learnedAt, learnSet, skillsOf, reach, audit, need,
     es, normalize, owned, instOf, equipped, equip, unequip, isRegistered, regCount, register, add, remove, layerOf, layerAff, levelUp, gainExp,
     chart, fuseResult, inheritN, preview, fuse, summonCost, summonWhy, summon, milestones, dueMilestones, creditIds, shufflePick, shuffleCard, dropPick,
-    gifts, takeNews, affLine, worldCount };
+    gifts, takeNews, affLine, worldCount, make, sig, swap };
+  return API;
 })();

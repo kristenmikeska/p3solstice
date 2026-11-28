@@ -185,9 +185,9 @@ window.FemcEchoUI = (() => {
       const b = bs(), ms = X.milestones(b);
       const rw = m => [m.reward.plumes ? `${m.reward.plumes} Velvet Plumes` : '', m.reward.card ? `a ★${m.reward.card} Revelation card` : '', m.reward.cos ? (window.FemcCosmetics && window.FemcCosmetics.byId(m.reward.cos) ? window.FemcCosmetics.byId(m.reward.cos).name : 'a look') : '', m.reward.echo ? 'a secret Echo' : ''].filter(Boolean).join(', ');
       const row = s => `<li class="g-ec-mile${s.claimed ? ' done' : ''}" data-mile="${esc(s.m.id)}"><b>${esc(s.m.name)}</b><span class="g-ec-meter"><i style="--w:${Math.round(s.have / s.total * 100)}%"></i></span><small>${s.have} / ${s.total} · ${esc(rw(s.m))}${s.claimed ? ' · ✓' : ''}</small></li>`;
-      return `<p class="g-note">Every new Echo registered is a Velvet Plume from Elizabeth (show her the Compendium). Finishing an arcana or a whole set pays out here by itself.</p>
+      return `<p class="g-note">Every new Echo registered is a Velvet Plume from Elizabeth (show her the Compendium). ${ms.some(s => s.m.kind === 'arcana') ? 'Finishing an arcana or a whole set pays out here by itself.' : 'Finishing the whole set pays out here by itself.'}</p>
         <p class="g-kicker">Sets</p><ul class="g-ec-miles">${ms.filter(s => s.m.kind !== 'arcana').map(row).join('')}</ul>
-        <p class="g-kicker">Arcana</p><ul class="g-ec-miles cols">${ms.filter(s => s.m.kind === 'arcana').map(row).join('')}</ul>`;
+        ${ms.some(s => s.m.kind === 'arcana') ? `<p class="g-kicker">Arcana</p><ul class="g-ec-miles cols">${ms.filter(s => s.m.kind === 'arcana').map(row).join('')}</ul>` : ''}`;
     }
     const paint = () => {
       const b = bs();

@@ -1044,7 +1044,11 @@
     // the Second Hill (Kat's eq-well-4-events, Nov 27): the bucket knocks (cells 0 / 1 every 1.5 s), the wall of water loses its
     // shape once the room is played (side, two cells, no face: its cell by n.used)
     4: { 'wl-bucket': { at: 'side', cells: [0, 1], loop: 1.5, h: 0.34 }, 'wl-boat': { at: 'side', cells: [2], h: 0.62 },
-      'wl-salt': { at: 'front', cells: [3], h: 0.2 }, 'wl-tide': { at: 'side', cells: [4, 5], h: 1.35 } }
+      'wl-salt': { at: 'front', cells: [3], h: 0.2 }, 'wl-tide': { at: 'side', cells: [4, 5], h: 1.35 } },
+    // the Third Hill (Kat's eq-well-5-events, Nov 27): the lockers leak flour; once opened, only the padlocked one is left;
+    // the speaker hangs from the top; cell 6 is the television (wl-tv, written for it)
+    5: { 'wl-lockers': { at: 'side', cells: [0, 1], h: 1.15 }, 'wl-phones': { at: 'behind', cells: [2], h: 0.55 },
+      'wl-pa': { at: 'ceil', cells: [3], h: 0.32 }, 'wl-ballot': { at: 'side', cells: [4], h: 0.78 }, 'wl-tv': { at: 'side', cells: [5], h: 0.95 } }
   };
   function evOf(n) {
     const A = EV_ART[S.bn], L = LAY()[S.bn];
