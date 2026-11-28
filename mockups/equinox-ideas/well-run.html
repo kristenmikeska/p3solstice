@@ -222,7 +222,7 @@
     RUBS.forEach(function (rx, i) {
       if (st.cleared[i] || st.x < rx - 10) return;
       st.cleared[i] = 1;
-      if (!(st.jump > .15 && st.jump < .95)) { st.stumble = .7; st.v = 40; if (!RM.matches) { F.classList.remove('shake'); void F.offsetWidth; F.classList.add('shake'); } }
+      if (!(st.jump > .15 && st.jump < .95)) { st.stumbles = (st.stumbles || 0) + 1; st.stumble = .7; st.v = 40; if (!RM.matches) { F.classList.remove('shake'); void F.offsetWidth; F.classList.add('shake'); } }
     });
     if (!st.fell && st.x >= st.fellAt) {
       st.fell = 1; st.ask = 1; st.askT = 4; st.down = 1; F.classList.add('asking');
@@ -249,7 +249,7 @@
       ? 'Her hand on the rail. The fight opens, and you can\'t run from it.' + (st.choice === 'back' ? ' ' + who + ' is beside you. You went back.' : '')
       : (st.choice === 'back' ? 'All four of you, through the hatch. ' + who + ' doesn\'t let go of your sleeve for a whole floor. (Remembered: you came back.)'
         : 'Through the hatch. ' + who + ' drops in last, limping, and doesn\'t look at you. (Remembered: you kept running. Lower HP next fight.)');
-    document.getElementById('eS').textContent = 'Stumbles cost you ' + Object.keys(st.cleared).length + ' chances · Click · Enter to run again';
+    document.getElementById('eS').textContent = 'Stumbles: ' + (st.stumbles || 0) + ' · Click · Enter to run again';
     e.hidden = false; document.getElementById('go').textContent = 'Again';
   }
   function start() {

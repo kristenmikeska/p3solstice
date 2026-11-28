@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Morning Reading</title>
+<!-- DESIGN MOCKUP ONLY (Nov 28 2026). The morning reading: before school, one card from the deck on Solar's desk, upright or
+     reversed, with a real effect for that one day (a stat, a link, the Well, the shops). A: draw it yourself (five face down).
+     B: the morning broadcast (a fortune corner on the dorm TV: card, weather, lucky place). C: the red week (the days before
+     a full moon every card lands reversed and the picture bleeds; reversed effects bite harder, and pay more).
+     Inspired by the fortune readings and morning TV of Persona 3, 4 and 5. Spoiler-free: effects only. Card faces are the
+     Solstice tarot drained to red as STAND-INS; Equinox's own 22 faces are ART TO MAKE. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.room { position: absolute; inset: 0; background: url(../../assets/femc/bg/eqx-solar-dormroom-day.webp) center / cover; filter: brightness(.4) saturate(.6) sepia(.3) hue-rotate(-20deg); transition: filter .6s; }
+.frame.vC .room { filter: brightness(.22) saturate(.8) sepia(.6) hue-rotate(-35deg); }
+.frame.vB .room { background-image: url(../../assets/femc/bg/eqx-oka-dining-room-morning.webp); }
+.date { position: absolute; z-index: 15; right: 2.4cqw; top: 2.6cqh; text-align: right; }
+.date b { display: block; font: italic 900 8cqh/.9 var(--loud); text-shadow: .05em .05em 0 var(--crim); }
+.date span { font: italic 800 2.2cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--red2); }
+.date .moon { display: inline-block; margin-top: 1cqh; padding: .5cqh 1cqw; background: var(--bone); color: var(--deep); font: italic 900 2cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; transform: skewX(-8deg); }
+.frame.vC .date .moon { background: var(--red); color: var(--ink); }
+.hd { position: absolute; z-index: 15; left: 2.4cqw; top: 2.6cqh; }
+.hd .k { font: italic 800 2cqh/1 var(--loud); letter-spacing: .36em; text-transform: uppercase; color: var(--red2); }
+.hd h2 { margin: .6cqh 0 0; font: italic 900 6cqh/.9 var(--loud); text-transform: uppercase; text-shadow: .05em .05em 0 var(--crim); }
+.hd p { margin: 1cqh 0 0; font: 500 2cqh/1.3 var(--body); color: #d9c9c3; max-width: 34cqw; }
+
+/* the spread */
+.spread { position: absolute; z-index: 8; left: 50%; top: 56%; width: 0; height: 0; }
+.cd { position: absolute; width: 15cqh; height: 25cqh; margin: -12.5cqh 0 0 -7.5cqh; perspective: 80cqh; cursor: pointer; transition: transform .5s var(--swing), opacity .4s; }
+.cd .in { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .7s var(--swing); }
+.cd .b, .cd .f { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 1cqh; overflow: hidden; box-shadow: 0 1.4cqh 3cqh rgba(0, 0, 0, .7); }
+.cd .b { background: repeating-linear-gradient(45deg, var(--clot) 0 1cqh, var(--blood) 1cqh 2cqh); border: .4cqh solid var(--bone); }
+.cd .b::after { content: ""; position: absolute; left: 50%; top: 50%; width: 7cqh; height: 7cqh; margin: -3.5cqh; border: .4cqh solid var(--bone); transform: rotate(45deg); box-shadow: 0 0 0 1.2cqh var(--clot), 0 0 0 1.6cqh var(--red); }
+.cd .f { transform: rotateY(180deg); background: var(--ink) center / cover; filter: grayscale(1) sepia(1) hue-rotate(-38deg) saturate(3.2) brightness(.78) contrast(1.15); }
+.cd.up .in { transform: rotateY(180deg); }
+.cd.rev .in { transform: rotateY(180deg) rotateZ(180deg); }
+.cd:hover:not(.up):not(.rev) { transform: var(--t) translateY(-2cqh) !important; }
+.cd.gone { opacity: 0; pointer-events: none; }
+.frame.vC .cd.rev .f::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 0; background: linear-gradient(var(--red), rgba(143, 11, 31, .85) 80%, transparent);
+  animation: bleed 2.4s .6s var(--swing) forwards; mix-blend-mode: multiply; }
+@keyframes bleed { to { height: 70%; } }
+
+/* B: the TV corner */
+.tv { position: absolute; z-index: 6; left: 50%; top: 52%; width: 62cqw; height: 58cqh; transform: translate(-50%, -50%); display: none; background: #120607; border: .8cqh solid #2a1311; border-radius: 2cqh;
+  box-shadow: 0 3cqh 6cqh rgba(0, 0, 0, .8), inset 0 0 6cqh rgba(0, 0, 0, .9); overflow: hidden; }
+.frame.vB .tv { display: block; }
+.tv .bar { position: absolute; left: 0; right: 0; top: 0; padding: 1.4cqh 2cqw; background: var(--red); color: var(--ink); font: italic 900 3cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase;
+  clip-path: polygon(0 0, 100% 0, 96% 100%, 0 100%); width: 70%; }
+.tv .wx { position: absolute; right: 2cqw; top: 9cqh; width: 26cqw; display: grid; gap: 1cqh; }
+.tv .wx div { display: flex; justify-content: space-between; padding: 1cqh 1cqw; background: rgba(42, 5, 9, .8); font: italic 800 2.4cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; }
+.tv .wx div b { color: var(--red2); }
+.tv .tick { position: absolute; left: 0; right: 0; bottom: 0; padding: 1cqh 0; background: var(--bone); color: var(--deep); white-space: nowrap; overflow: hidden;
+  font: italic 800 2.2cqh/1 var(--loud); letter-spacing: .16em; text-transform: uppercase; }
+.tv .tick span { display: inline-block; padding-left: 100%; animation: tick 22s linear infinite; }
+@keyframes tick { to { transform: translateX(-100%); } }
+.frame.vB .spread { left: 34%; top: 56%; }
+
+/* the result */
+.res { position: absolute; z-index: 16; left: 2.4cqw; bottom: 3cqh; width: 40cqw; padding: 1.8cqh 1.6cqw; background: rgba(18, 4, 6, .94); border-left: .5cqw solid var(--red);
+  transform: translateY(3cqh); opacity: 0; transition: all .4s var(--spring); pointer-events: none; }
+.res.show { transform: none; opacity: 1; pointer-events: auto; }
+.res .nm { font: italic 900 4.6cqh/1 var(--loud); text-transform: uppercase; }
+.res .nm i { font-style: inherit; color: var(--red2); font-size: .6em; letter-spacing: .14em; margin-left: .6em; }
+.res .ef { margin-top: 1.2cqh; font: 500 2.2cqh/1.4 var(--body); color: var(--bone); }
+.res .ln { margin-top: 1cqh; font: italic 500 1.9cqh/1.35 var(--body); color: var(--ash); }
+.chip { position: absolute; z-index: 16; right: 2.4cqw; bottom: 3cqh; padding: 1.2cqh 1.4cqw 1.2cqh 1.2cqw; background: var(--bone); color: var(--deep); display: flex; gap: 1cqw; align-items: center;
+  clip-path: polygon(0 0, 100% 0, 97% 100%, 0 100%); opacity: 0; transform: translateX(3cqw); transition: all .4s .2s var(--spring); max-width: 34cqw; }
+.chip.show { opacity: 1; transform: none; }
+.chip .ico { flex: none; width: 4.6cqh; height: 6.6cqh; background: center / cover; border: .3cqh solid var(--deep); filter: grayscale(1) sepia(1) hue-rotate(-38deg) saturate(3) brightness(.8); }
+.chip .ico.r { transform: rotate(180deg); }
+.chip b { display: block; font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; }
+.chip span { font: 600 1.7cqh/1.25 var(--body); }
+.tag { position: absolute; z-index: 16; right: 2.4cqw; top: 20cqh; max-width: 28cqw; padding: .6cqh 1cqw; border: .15cqh dashed var(--red2); font: 600 1.5cqh/1.25 var(--body);
+  letter-spacing: .08em; text-transform: uppercase; color: var(--red2); background: rgba(10, 3, 4, .7); }
+@media (max-width: 720px) {
+  .hd p { max-width: 60cqw; } .hd h2 { font-size: 4.4cqh; }
+  .cd { width: 11cqh; height: 18cqh; margin: -9cqh 0 0 -5.5cqh; }
+  .spread { top: 46%; } .frame.vB .spread { left: 50%; top: 42%; }
+  .tv { width: 94cqw; height: 40cqh; top: 44%; } .tv .wx { display: none; } .tv .bar { width: 100%; font-size: 2.2cqh; }
+  .res { left: 3cqw; right: 3cqw; width: auto; bottom: 12cqh; } .res .nm { font-size: 3.4cqh; } .res .ef { font-size: 1.9cqh; }
+  .chip { left: 3cqw; right: auto; bottom: 2cqh; max-width: 90cqw; }
+  .tag { top: auto; bottom: 34cqh; right: 3cqw; max-width: 50cqw; }
+  .date b { font-size: 5cqh; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="./">‹ All ideas</a>
+  <span class="kick">Equinox · idea 33 · the Persona feeling</span>
+  <h1>The morning <span>reading</span></h1>
+  <p>One card before school. It's upright or it's reversed, and for that one day it really does something: a stat, a link, the shops, the Well.</p>
+  <p style="font-size:13px;letter-spacing:.06em;color:var(--ash)">Inspired by the fortune readings and morning TV of Persona 3, 4 and 5, made Equinox's own: the deck turns on you in the week before the full moon.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F">
+    <i class="room"></i>
+    <div class="tv"><div class="bar">Good morning · the fortune corner</div>
+      <div class="wx"><div>Today <b id="w1">Rain</b></div><div>Tonight <b id="w2">Fog</b></div><div>Lucky place <b id="w3">—</b></div></div>
+      <div class="tick"><span id="tick">Port Island monorail running normally · Paulownia Mall sale ends Sunday · Heavy fog expected near the harbour after dark · Stay safe out there ·</span></div></div>
+    <div class="hd"><span class="k" id="hk">Solar's room · early</span><h2 id="hh">Draw one</h2><p id="hp">The deck on the desk. Pick a card; it turns itself.</p></div>
+    <div class="date"><b>Thu 9/16</b><span>Early morning</span><br><span class="moon" id="moon">Full moon in 9 days</span></div>
+    <div class="spread" id="sp"></div>
+    <div class="res" id="res" aria-live="polite"><div class="nm" id="rn"></div><div class="ef" id="re"></div><div class="ln" id="rl"></div></div>
+    <div class="chip" id="chip"><i class="ico" id="ci"></i><div><b>Today</b><span id="ct"></span></div></div>
+    <div class="tag">Art to make: Equinox's own 22 card faces and the card back. Stand-ins: Solstice cards drained red</div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cv"><span class="lbl">Version</span>
+    <button type="button" data-v="A" aria-pressed="true">A · Draw it yourself</button><button type="button" data-v="B" aria-pressed="false">B · Morning broadcast</button><button type="button" data-v="C" aria-pressed="false">C · The red week</button>
+    <button type="button" id="again">New morning</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>Every school morning (or only on days off, Kat's call), one card. Upright is a small gift for the day; reversed is a small cost. Either way it shows as a chip under the date for the rest of the day, so it shapes where you go after school.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>Draw it yourself.</strong> Five cards face down on her desk; you pick one. The cards that come up are the arcana of links you've met, so it slowly becomes your own deck.</li>
+      <li><b class="opt">B</b><strong>The morning broadcast.</strong> The dorm TV's fortune corner reads the card for you, with the day's weather, tonight's fog and a lucky place (going there gives that place's bonus a nudge).</li>
+      <li><b class="opt">C</b><strong>The red week.</strong> The seven days before each full moon, every card lands reversed and its picture bleeds. Reversed effects cost more but pay more too (the Well gives extra Plumes when the card says it's hungry).</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> Equinox's own 22 Major Arcana card faces in the red style (the Solstice ones are blue and pink), plus a card back; optional: a bled-through version of each for C (or the bleed stays drawn in code); for B, a news-desk frame for the dorm TV.</p>
+    <p><strong>Code: small to medium.</strong> A morning beat in Equinox's day start; about 44 effects (22 cards × upright / reversed) as data, each reusing what the game already reads: social stat gains, link points, shop prices, Well dread, Plumes, weather lines. A chip on the HUD.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. A, B, or A on days off and B on school days?<br>2. Should C's red week be on (darker, riskier) or a setting?<br>3. Every morning, or only when Solar chooses to draw (a skippable beat)?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), T = '../../assets/femc/tarot/';
+  // [file, name, upright effect, reversed effect, a line]
+  var CARDS = [
+    ['lovers', 'The Lovers', 'The first person you spend time with today: +1 extra link point.', 'Someone you see today is a little distant: no link point from the first hangout, only time together.', 'Two figures, one heart between them.'],
+    ['moon', 'The Moon', 'Tonight in the Well, dread rises half as fast.', 'Tonight in the Well, dread starts at 20 and the lamps burn low.', 'Something moves on the water.'],
+    ['star', 'The Star', 'Clouds clear by evening: outdoor spots open even on a rainy day.', 'Your phone dies by evening: no texts until tomorrow.', 'A light that doesn’t mean to be seen.'],
+    ['chariot', 'The Chariot', 'Courage gains are doubled today.', 'You’re running late: the morning slot is lost.', 'Wheels that don’t stop.'],
+    ['hermit', 'The Hermit', 'Studying tonight counts twice for Knowledge.', 'Nobody answers today: hangouts are closed this evening.', 'A lamp held up in the dark.'],
+    ['fortune', 'Wheel of Fortune', 'Chests in the Well tonight hold one more thing.', 'Shop prices are 15% higher today.', 'Round and round, red side up.'],
+    ['strength', 'Strength', 'The party starts tonight’s Well walk with full SP.', 'Solar starts tonight’s Well walk at 70% HP.', 'A hand on something that could bite.'],
+    ['death', 'Death', 'Something old gives way: selling items pays 20% more today.', 'A small ending: one gift in your bag loses its shine (no effect on links).', 'A door, closing gently.'],
+    ['sun', 'The Sun', 'Charm and Kindness gains +1 today.', 'Too much light: you tire faster, one fewer free slot tonight.', 'Warm on the back of your neck.'],
+    ['tower', 'The Tower', 'Your next fight tonight starts with a free round.', 'One place in town is closed today, no reason given.', 'Lightning, and nobody falls.']
+  ];
+  var LUCKY = ['the station', 'the shrine steps', 'the harbour', 'the café terrace', 'the mall roof', 'the courtyard'];
+  var v = 'A', deal = [], picked = false;
+  var mobile = window.matchMedia('(max-width: 720px)');
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function layout() {
+    var n = deal.length, sp = mobile.matches ? 15 : (v === "B" ? 9 : 13), html = '';
+    deal.forEach(function (c, i) {
+      var x = (i - (n - 1) / 2) * sp, r = (i - (n - 1) / 2) * 4, t = 'translate(' + x + 'cqw,' + Math.abs(i - (n - 1) / 2) * 1.4 + 'cqh) rotate(' + r + 'deg)';
+      html += '<button type="button" class="cd" data-i="' + i + '" style="--t:' + t + ';transform:' + t + '" aria-label="Card ' + (i + 1) + ' face down"><span class="in"><span class="b"></span><span class="f" style="background-image:url(' + T + c[0] + '.webp)"></span></span></button>';
+    });
+    document.getElementById('sp').innerHTML = html;
+  }
+  function reset() {
+    picked = false;
+    document.getElementById('res').classList.remove('show'); document.getElementById('chip').classList.remove('show');
+    deal = shuffle(CARDS).slice(0, v === 'B' ? 1 : 5);
+    F.className = 'frame v' + v;
+    document.getElementById('hk').textContent = v === 'B' ? 'The dining room · early' : 'Solar’s room · early';
+    document.getElementById('hh').textContent = v === 'B' ? 'On the TV' : v === 'C' ? 'The red week' : 'Draw one';
+    document.getElementById('hp').textContent = v === 'B' ? 'The morning programme’s fortune corner. Click the card to hear it.' : v === 'C' ? 'Full moon in three days. Every card comes up the wrong way this week.' : 'The deck on the desk. Pick a card; it turns itself.';
+    document.getElementById('moon').textContent = v === 'C' ? 'Full moon in 3 days' : 'Full moon in 9 days';
+    document.getElementById('w3').textContent = LUCKY[Math.floor(Math.random() * LUCKY.length)];
+    layout();
+  }
+  function pick(i) {
+    if (picked) return; picked = true;
+    var c = deal[i], rev = v === 'C' ? true : Math.random() < .35;
+    document.querySelectorAll('.cd').forEach(function (el, k) {
+      if (k === i) { el.classList.add(rev ? 'rev' : 'up'); el.style.transform = 'translate(0, -2cqh) scale(1.35)'; el.setAttribute('aria-label', c[1] + (rev ? ', reversed' : ', upright')); }
+      else el.classList.add('gone');
+    });
+    var eff = rev ? c[3] : c[2];
+    if (v === 'C') eff += ' Red week: twice as strong, and the Well pays +1 Plume tonight.';
+    setTimeout(function () {
+      document.getElementById('rn').innerHTML = c[1] + '<i>' + (rev ? 'Reversed' : 'Upright') + '</i>';
+      document.getElementById('re').textContent = eff;
+      document.getElementById('rl').textContent = v === 'B' ? '“' + c[4] + ' Today’s lucky place: ' + document.getElementById('w3').textContent + '.”' : c[4];
+      document.getElementById('res').classList.add('show');
+      var ci = document.getElementById('ci'); ci.style.backgroundImage = 'url(' + T + c[0] + '.webp)'; ci.className = 'ico' + (rev ? ' r' : '');
+      document.getElementById('ct').textContent = (rev ? '▼ ' : '▲ ') + eff.split(':')[0].split('.')[0];
+      document.getElementById('chip').classList.add('show');
+    }, 750);
+  }
+  document.getElementById('sp').addEventListener('click', function (e) { var b = e.target.closest('.cd'); if (b) pick(+b.dataset.i); });
+  document.getElementById('cv').addEventListener('click', function (e) {
+    if (e.target.id === 'again') { reset(); return; }
+    var b = e.target.closest('[data-v]'); if (!b) return; v = b.dataset.v;
+    this.querySelectorAll('[data-v]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); reset();
+  });
+  mobile.addEventListener && mobile.addEventListener('change', function () { if (!picked) layout(); });
+  reset();
+})();
+</script>
+</body>
+</html>

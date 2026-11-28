@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dance With Me</title>
+<!-- DESIGN MOCKUP ONLY (Nov 28 2026). Dance with me: a short two-person dance with a link, late at night. Notes leave the moon
+     and fly out to four rings (D F J K or the arrow keys, or tap the rings); every hit draws the two of them a step closer.
+     Fill the closeness bar and "Together" begins: paired notes, both faces lit, the last bars danced as one. A: the roof
+     (just the two of them). B: the festival floor (a crowd around them that thins as they get closer). C: the stopped hour
+     (the red Dark Hour; misses let the stillness creep in from the edges). Inspired by the partner duets of the Persona
+     dancing games. Spoiler-free: mood and link points only. No audio: the beat is shown (the moon pulses); the real thing
+     would use a song Kat charts herself, like the booth. Art used as itself: Equinox portraits and backdrops. Dance poses /
+     a dance CG per partner are ART TO MAKE. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.bg { position: absolute; inset: 0; background: url(../../assets/femc/bg/eqx-guesthouse-roof-summer.webp) center / cover; filter: brightness(.3) saturate(.8) sepia(.4) hue-rotate(-25deg); transition: filter .6s; }
+.frame.vB .bg { background-image: url(../../assets/femc/bg/eqx-gym-festival.webp); filter: brightness(.3) saturate(.7) sepia(.3) hue-rotate(-20deg); }
+.frame.vC .bg { background-image: url(../../assets/femc/bg/eqx-guesthouse-roof-winter.webp); filter: grayscale(1) sepia(1) hue-rotate(-40deg) saturate(3) brightness(.3); }
+.frame.tog .bg { filter: brightness(.45) saturate(1) sepia(.5) hue-rotate(-30deg); }
+.still { position: absolute; inset: 0; z-index: 12; pointer-events: none; opacity: 0; box-shadow: inset 0 0 calc(var(--st, 0) * 30cqh) calc(var(--st, 0) * 12cqh) rgba(143, 11, 31, .95); transition: box-shadow .4s; }
+.frame.vC .still { opacity: 1; }
+.crowd { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 40cqh; display: none; opacity: calc(1 - var(--cl, 0) * .85); transition: opacity .5s; }
+.frame.vB .crowd { display: block; }
+.crowd i { position: absolute; bottom: -4cqh; width: 9cqh; height: 26cqh; border-radius: 4.5cqh 4.5cqh 0 0; background: #0b0304; animation: sway 1.25s ease-in-out infinite alternate; }
+.crowd i::before { content: ""; position: absolute; left: 50%; top: -6cqh; width: 7cqh; height: 7cqh; margin-left: -3.5cqh; border-radius: 50%; background: #0b0304; }
+@keyframes sway { to { transform: translateX(1cqh) rotate(2deg); } }
+
+/* the two */
+.who { position: absolute; z-index: 4; bottom: 0; height: 74cqh; transition: left .5s var(--swing), right .5s var(--swing), filter .4s; filter: brightness(.6) saturate(.8); }
+.who img { height: 100%; width: auto; max-width: none; }
+.who.s { left: calc(-4cqw + var(--cl, 0) * 14cqw); }
+.who.p { right: calc(-4cqw + var(--cl, 0) * 14cqw); }
+.who.p img { transform: scaleX(-1); }
+.frame.tog .who { filter: brightness(1) saturate(1) drop-shadow(0 0 3cqh rgba(255, 90, 95, .5)); }
+.who.hit { animation: bop .22s var(--tick); }
+@keyframes bop { 50% { transform: translateY(-1.2cqh); } }
+
+/* the moon and the rings */
+.moon { position: absolute; z-index: 6; left: 50%; top: 30%; width: 13cqh; height: 13cqh; margin: -6.5cqh; border-radius: 50%;
+  background: radial-gradient(circle at 40% 38%, var(--red2), var(--red) 45%, var(--crim)); box-shadow: 0 0 5cqh rgba(215, 16, 44, .6); transform: scale(var(--pulse, 1)); }
+.ring { position: absolute; z-index: 9; width: 11cqh; height: 11cqh; margin: -5.5cqh; border-radius: 50%; border: .5cqh solid var(--bone); background: rgba(10, 3, 4, .55);
+  font: italic 900 3.2cqh/1 var(--loud); color: var(--bone); display: grid; place-items: center; transition: transform .08s; touch-action: manipulation; }
+.ring.on { transform: scale(1.15); border-color: var(--red2); background: rgba(215, 16, 44, .45); }
+.note { position: absolute; z-index: 8; width: 7cqh; height: 7cqh; margin: -3.5cqh; transform: rotate(45deg) scale(var(--s, .3)); background: var(--bone); border: .4cqh solid var(--red); pointer-events: none; }
+.note.pair { background: var(--red); border-color: var(--bone); box-shadow: 0 0 2cqh var(--red2); }
+.pop { position: absolute; z-index: 11; font: italic 900 3.4cqh/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; pointer-events: none; transform: translate(-50%, -50%); animation: pop .5s ease-out forwards; }
+.pop.m { color: var(--ash); } .pop.g { color: var(--bone); } .pop.p { color: var(--red2); text-shadow: 0 0 1.4cqh var(--red); }
+@keyframes pop { to { transform: translate(-50%, -160%); opacity: 0; } }
+
+/* HUD */
+.hud { position: absolute; z-index: 15; left: 2.4cqw; top: 2.6cqh; }
+.hud .k { font: italic 800 2cqh/1 var(--loud); letter-spacing: .36em; text-transform: uppercase; color: var(--red2); }
+.hud h2 { margin: .6cqh 0 0; font: italic 900 6cqh/.9 var(--loud); text-transform: uppercase; text-shadow: .05em .05em 0 var(--crim); }
+.cbar { position: absolute; z-index: 15; left: 50%; top: 3cqh; width: 34cqw; transform: translateX(-50%); }
+.cbar b { display: flex; justify-content: space-between; font: italic 800 2cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--ash); }
+.cbar .bar { margin-top: .6cqh; height: 1.6cqh; background: var(--blood); clip-path: polygon(0 0, 100% 0, 98% 100%, 0 100%); }
+.cbar .bar i { display: block; height: 100%; width: calc(var(--cl, 0) * 100%); background: linear-gradient(90deg, var(--crim), var(--red2)); transition: width .2s; }
+.cbar .cmb { margin-top: .6cqh; text-align: center; font: italic 900 2.6cqh/1 var(--loud); color: var(--bone); }
+.ptn { position: absolute; z-index: 15; right: 2.4cqw; top: 2.6cqh; display: flex; gap: .6cqh; }
+.ptn button { width: 6.4cqh; height: 6.4cqh; border-radius: 50%; overflow: hidden; border: .25cqh solid var(--clot); }
+.ptn button img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; transform: scale(1.6) translateY(12%); }
+.ptn button[aria-pressed="true"] { border-color: var(--red2); box-shadow: 0 0 0 .3cqh var(--red); }
+.banner { position: absolute; z-index: 14; left: -5%; right: -5%; top: 44%; padding: 2cqh 0; background: var(--bone); color: var(--deep); text-align: center; transform: skewY(-4deg) scaleX(0);
+  font: italic 900 8cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; pointer-events: none; }
+.banner.show { animation: ban 1.6s var(--swing) forwards; }
+@keyframes ban { 15% { transform: skewY(-4deg) scaleX(1); } 80% { transform: skewY(-4deg) scaleX(1); opacity: 1; } 100% { transform: skewY(-4deg) scaleX(1); opacity: 0; } }
+.mid { position: absolute; z-index: 20; left: 50%; top: 52%; transform: translate(-50%, -50%); text-align: center; width: 60cqw; }
+.mid button { padding: 1.6cqh 2.6cqw; background: var(--red); color: var(--ink); font: italic 900 3.4cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%); }
+.mid p { margin: 1.4cqh 0 0; font: 500 2.1cqh/1.4 var(--body); color: #e4d6d0; text-shadow: 0 0 1cqh var(--ink); }
+.mid .big { font: italic 900 7cqh/1 var(--loud); text-transform: uppercase; text-shadow: .05em .05em 0 var(--crim); }
+.tag { position: absolute; z-index: 16; right: 2.4cqw; top: 12cqh; max-width: 24cqw; padding: .6cqh 1cqw; border: .15cqh dashed var(--red2); font: 600 1.5cqh/1.25 var(--body);
+  letter-spacing: .08em; text-transform: uppercase; color: var(--red2); background: rgba(10, 3, 4, .7); text-align: right; }
+@media (max-width: 720px) {
+  .who { height: 46cqh; } .who.s { left: calc(-14cqw + var(--cl, 0) * 10cqw); } .who.p { right: calc(-14cqw + var(--cl, 0) * 10cqw); }
+  .cbar { top: 12cqh; width: 80cqw; } .hud h2 { font-size: 4cqh; }
+  .ptn { top: 2.6cqh; } .ptn button { width: 4.6cqh; height: 4.6cqh; }
+  .ring { width: 8cqh; height: 8cqh; margin: -4cqh; font-size: 2.4cqh; } .note { width: 5cqh; height: 5cqh; margin: -2.5cqh; }
+  .mid { width: 90cqw; } .banner { font-size: 5cqh; }
+  .tag { top: auto; bottom: 1.6cqh; max-width: 60cqw; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="./">‹ All ideas</a>
+  <span class="kick">Equinox · idea 35 · the Persona feeling</span>
+  <h1>Dance <span>with me</span></h1>
+  <p>Late, somewhere quiet, one song. Hit the beats and the two of them drift closer; fill the bar and the last part is danced together.</p>
+  <p style="font-size:13px;letter-spacing:.06em;color:var(--ash)">Inspired by the partner duets of the Persona dancing games, made Equinox's own: a slow night-time dance with one link, not a stage show.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F">
+    <i class="bg"></i>
+    <div class="crowd" id="crowd"></div>
+    <div class="who s" id="ws"><img id="is" src="../../assets/femc/portraits/solar-equinox/neutral.webp" alt="Solar"></div>
+    <div class="who p" id="wp"><img id="ip" src="../../assets/femc/portraits/haechan-equinox/neutral.webp" alt=""></div>
+    <i class="moon" id="moon"></i>
+    <div id="lanes"></div>
+    <i class="still"></i>
+    <div class="hud"><span class="k" id="hk">The roof · 1:10 a.m.</span><h2>Dance with me</h2></div>
+    <div class="cbar"><b>Closeness <span id="cn">0%</span></b><div class="bar"><i></i></div><div class="cmb" id="cmb"></div></div>
+    <div class="ptn" id="ptn"></div>
+    <div class="banner" id="ban">Together</div>
+    <div class="mid" id="mid"><button type="button" id="start">Take her hand</button><p>D F J K or ← ↓ ↑ → (or tap the rings) when a note reaches its ring.</p></div>
+    <div class="tag">Art to make: a dance pose pair and a dance CG per partner. Stand-ins: their faces</div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cv"><span class="lbl">Where</span>
+    <button type="button" data-v="A" aria-pressed="true">A · The roof</button><button type="button" data-v="B" aria-pressed="false">B · Festival floor</button><button type="button" data-v="C" aria-pressed="false">C · The stopped hour</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>An invitation that opens at a link's higher ranks: "Dance with me?" One short song (about a minute), four buttons, notes flying out of the moon. Hits bring them closer (the faces move in, warm up); misses don't punish, they just keep the distance. At full closeness <strong>Together</strong> starts: paired notes for both hands, both faces lit, and the song ends with the dance CG.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>The roof.</strong> Just the two of them, late. The quiet version; a romance's favourite.</li>
+      <li><b class="opt">B</b><strong>The festival floor.</strong> The culture festival's night: a crowd around them that fades out the closer they get, until it feels like nobody else is there.</li>
+      <li><b class="opt">C</b><strong>The stopped hour.</strong> In the red Dark Hour, everything frozen but them. Misses let the stillness creep in from the edges. Eerie and tender at once.</li>
+    </ul>
+    <p>Payoff: link points by closeness (and a line from them that changes with how it went). Never fails a scene; a skip is always there.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> per partner, a dance pose pair (Solar and them, two to three frames: apart, hands, close) and one dance CG for Together; the roof at night in red (the summer roof works dimmed); optional: crowd silhouettes for B. About 3-4 pictures per partner; start with Haechan and one or two more.</p>
+    <p><strong>Code: medium.</strong> A small minigame next to the booth's (same note timing, Kat's own charts via its record mode), a hangout option at high ranks, link points out. No battle change.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. A, B, C, or all three (roof any night, floor at the festival, stopped hour once)?<br>2. Romance partners only, or friends too (a goofier dance)?<br>3. Which songs: slow ones you'd chart, or one shared song for every partner?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), P = '../../assets/femc/portraits/';
+  var PART = [['haechan', 'Haechan'], ['jungwon', 'Jungwon'], ['minji', 'Minji'], ['akihiko', 'Akihiko'], ['hanni', 'Hanni'], ['jihoon', 'Jihoon']];
+  var WARM = { haechan: 'blushing', jungwon: 'happy', minji: 'happy', akihiko: 'happy', hanni: 'happy', jihoon: 'happy' };
+  var END = {
+    haechan: ['You stepped on me twice.', 'You liked it.', 'Shut up. Again.'], jungwon: ['I counted the whole time.', 'I know. Your lips were moving.', '…Again?'],
+    minji: ['Okay, that was so good. Do it again. No, wait, film it.'], akihiko: ['Not bad. Your footwork’s better than your guard.'],
+    hanni: ['I want to do that every night. Is that weird?'], jihoon: ['Don’t tell anyone I can do that.']
+  };
+  var KEYS = { d: 0, f: 1, j: 2, k: 3, arrowleft: 0, arrowdown: 1, arrowup: 2, arrowright: 3 };
+  var RINGS = [[30, 80], [42, 87], [58, 87], [70, 80]], ORG = [50, 30];
+  var mobile = window.matchMedia('(max-width: 720px)');
+  var partner = 'haechan', v = 'A', notes = [], t0 = 0, raf = 0, playing = false, cl = 0, combo = 0, tog = false, still = 0, hits = 0, miss = 0;
+  var BEAT = 625, TRAVEL = 1250, LEN = 44;
+  var lanes = document.getElementById('lanes');
+  function rings() {
+    var h = '';
+    RINGS.forEach(function (r, i) { h += '<button type="button" class="ring" data-r="' + i + '" style="left:' + r[0] + '%;top:' + r[1] + '%" aria-label="Lane ' + (i + 1) + '">' + 'DFJK'[i] + '</button>'; });
+    lanes.innerHTML = h;
+  }
+  function ptn() {
+    var h = '';
+    PART.forEach(function (p) { h += '<button type="button" data-p="' + p[0] + '" aria-pressed="' + (p[0] === partner) + '" aria-label="' + p[1] + '"><img src="' + P + p[0] + '-equinox/neutral.webp" alt=""></button>'; });
+    document.getElementById('ptn').innerHTML = h;
+    document.getElementById('ip').src = P + partner + '-equinox/neutral.webp';
+    document.getElementById('ip').alt = PART.filter(function (p) { return p[0] === partner; })[0][1];
+  }
+  function crowd() {
+    var h = '';
+    for (var i = 0; i < 14; i++) h += '<i style="left:' + (i * 7.4 - 2) + '%;height:' + (22 + (i * 13) % 9) + 'cqh;animation-delay:-' + (i * .17).toFixed(2) + 's"></i>';
+    document.getElementById('crowd').innerHTML = h;
+  }
+  function chart() {
+    var out = [], seed = 7;
+    function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    for (var b = 0; b < LEN; b++) {
+      if (b % 8 === 7) continue;
+      out.push({ t: 1600 + b * BEAT, lane: Math.floor(rnd() * 4) });
+    }
+    return out;
+  }
+  function setCl(x) {
+    cl = Math.max(0, Math.min(1, x)); F.style.setProperty('--cl', cl.toFixed(3));
+    document.getElementById('cn').textContent = Math.round(cl * 100) + '%';
+    if (cl >= .5) document.getElementById('is').src = P + 'solar-equinox/happy.webp';
+    if (cl >= .5) document.getElementById('ip').src = P + partner + '-equinox/' + WARM[partner] + '.webp';
+    if (cl >= 1 && !tog) together();
+  }
+  function together() {
+    tog = true; F.classList.add('tog');
+    var b = document.getElementById('ban'); b.classList.remove('show'); void b.offsetWidth; b.classList.add('show');
+    var now = performance.now() - t0;
+    notes.forEach(function (n) { if (!n.done && n.t > now + 300 && !n.twin) { n.pair = true; } });
+    var extra = [];
+    notes.forEach(function (n) { if (n.pair && !n.done) extra.push({ t: n.t, lane: 3 - n.lane, pair: true, twin: true }); });
+    extra.forEach(function (n) { if (n.lane !== notes.find(function (m) { return m.t === n.t; }).lane) notes.push(n); });
+  }
+  function pop(lane, cls, txt) {
+    var r = RINGS[lane], e = document.createElement('span');
+    e.className = 'pop ' + cls; e.textContent = txt; e.style.left = r[0] + '%'; e.style.top = (r[1] - 9) + '%';
+    lanes.appendChild(e); setTimeout(function () { e.remove(); }, 520);
+  }
+  function judge(lane) {
+    if (!playing) return;
+    var ring = lanes.querySelector('[data-r="' + lane + '"]'); ring.classList.add('on'); setTimeout(function () { ring.classList.remove('on'); }, 90);
+    var now = performance.now() - t0, best = null, bd = 1e9;
+    notes.forEach(function (n) { if (!n.done && n.lane === lane) { var d = Math.abs(n.t - now); if (d < bd) { bd = d; best = n; } } });
+    if (!best || bd > 200) return;
+    best.done = true; if (best.el) best.el.remove();
+    hits++; combo++;
+    var perfect = bd < 90;
+    pop(lane, perfect ? 'p' : 'g', perfect ? (tog ? 'Together' : 'Perfect') : 'Good');
+    setCl(cl + (perfect ? .05 : .03));
+    if (v === 'C') { still = Math.max(0, still - .05); F.style.setProperty('--st', still.toFixed(2)); }
+    ['ws', 'wp'].forEach(function (id) { var w = document.getElementById(id); w.classList.remove('hit'); void w.offsetWidth; w.classList.add('hit'); });
+    document.getElementById('cmb').textContent = combo > 2 ? combo + ' in step' : '';
+  }
+  function missed(n) {
+    n.done = true; if (n.el) n.el.remove(); miss++; combo = 0; pop(n.lane, 'm', 'Miss');
+    document.getElementById('cmb').textContent = '';
+    if (v === 'C') { still = Math.min(1, still + .12); F.style.setProperty('--st', still.toFixed(2)); }
+  }
+  function frame() {
+    var now = performance.now() - t0;
+    var ph = (now % BEAT) / BEAT; document.getElementById('moon').style.setProperty('--pulse', (1 + .14 * Math.max(0, 1 - ph * 4)).toFixed(3));
+    var live = 0;
+    notes.forEach(function (n) {
+      if (n.done) return; live++;
+      var k = 1 - (n.t - now) / TRAVEL;
+      if (k < 0) return;
+      if (!n.el) { n.el = document.createElement('i'); n.el.className = 'note' + (n.pair ? ' pair' : ''); lanes.appendChild(n.el); }
+      if (n.pair) n.el.classList.add('pair');
+      var r = RINGS[n.lane], x = ORG[0] + (r[0] - ORG[0]) * k, y = ORG[1] + (r[1] - ORG[1]) * k;
+      n.el.style.left = x + '%'; n.el.style.top = y + '%'; n.el.style.setProperty('--s', (.3 + .7 * Math.min(1, k)).toFixed(3));
+      if (now - n.t > 200) missed(n);
+    });
+    if (!live) return finish();
+    raf = requestAnimationFrame(frame);
+  }
+  function finish() {
+    playing = false;
+    var pts = cl >= 1 ? 3 : cl >= .6 ? 2 : 1, said = END[partner];
+    var m = document.getElementById('mid');
+    m.innerHTML = '<div class="big">' + (tog ? 'Together' : cl >= .6 ? 'Close' : 'A little apart') + '</div><p>' + hits + ' in step, ' + miss + ' missed · +' + pts + ' link point' + (pts > 1 ? 's' : '') + (tog ? ' · the dance CG plays here' : '') + '</p><p><em>“' + said.join('” “') + '”</em></p><button type="button" id="start">Again</button>';
+    m.hidden = false; document.getElementById('start').onclick = start;
+  }
+  function start() {
+    cancelAnimationFrame(raf);
+    lanes.querySelectorAll('.note, .pop').forEach(function (e) { e.remove(); });
+    notes = chart(); tog = false; hits = 0; miss = 0; combo = 0; still = 0;
+    F.classList.remove('tog'); F.style.setProperty('--st', 0);
+    document.getElementById('is').src = P + 'solar-equinox/neutral.webp'; document.getElementById('ip').src = P + partner + '-equinox/neutral.webp';
+    setCl(0); document.getElementById('cmb').textContent = '';
+    document.getElementById('mid').hidden = true;
+    playing = true; t0 = performance.now(); raf = requestAnimationFrame(frame);
+  }
+  function stop() {
+    cancelAnimationFrame(raf); playing = false; lanes.querySelectorAll('.note, .pop').forEach(function (e) { e.remove(); });
+    var m = document.getElementById('mid');
+    m.innerHTML = '<button type="button" id="start">Take ' + (['minji', 'hanni'].indexOf(partner) >= 0 ? 'her' : 'his') + ' hand</button><p>D F J K or ← ↓ ↑ → (or tap the rings) when a note reaches its ring.</p>';
+    m.hidden = false; document.getElementById('start').onclick = start; setCl(0); F.classList.remove('tog'); F.style.setProperty('--st', 0);
+    document.getElementById('is').src = P + 'solar-equinox/neutral.webp';
+  }
+  document.addEventListener('keydown', function (e) {
+    var k = KEYS[e.key.toLowerCase()]; if (k == null || !playing) return; e.preventDefault(); if (!e.repeat) judge(k);
+  });
+  lanes.addEventListener('pointerdown', function (e) { var r = e.target.closest('.ring'); if (r) { e.preventDefault(); judge(+r.dataset.r); } });
+  document.getElementById('ptn').addEventListener('click', function (e) { var b = e.target.closest('[data-p]'); if (!b) return; partner = b.dataset.p; ptn(); stop(); });
+  document.getElementById('cv').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-v]'); if (!b) return; v = b.dataset.v;
+    this.querySelectorAll('[data-v]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    F.className = 'frame v' + v;
+    document.getElementById('hk').textContent = v === 'B' ? 'The festival · night' : v === 'C' ? 'The roof · the Dark Hour' : 'The roof · 1:10 a.m.';
+    stop();
+  });
+  document.getElementById('start').onclick = start;
+  rings(); ptn(); crowd(); F.className = 'frame vA'; stop();
+})();
+</script>
+</body>
+</html>

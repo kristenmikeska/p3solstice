@@ -19,7 +19,7 @@
 .sh { position: absolute; z-index: 3; left: 50%; bottom: 8cqh; height: 74cqh; width: auto; max-width: none; transform: translateX(-50%) scale(var(--s, 1)); transform-origin: 50% 100%;
   opacity: 0; filter: brightness(.9) drop-shadow(0 0 3cqh rgba(215, 16, 44, .35)); transition: opacity .12s, transform .9s var(--swing); }
 .frame.there .sh { opacity: 1; }
-.frame.close .sh { --s: 1.9; bottom: -46cqh; filter: brightness(1.05) contrast(1.15) drop-shadow(0 0 4cqh rgba(215, 16, 44, .5)); }
+.frame.close .sh { --s: 1.55; bottom: -22cqh; filter: brightness(1.05) contrast(1.15) drop-shadow(0 0 4cqh rgba(215, 16, 44, .5)); }
 .frame.tilt .sh { animation: tilt 2.4s ease-in-out infinite; }
 @keyframes tilt { 40% { rotate: 0deg; } 55% { rotate: -6deg; } 75% { rotate: -6deg; } 90% { rotate: 0deg; } }
 /* the dark, with a hole where the light is */
@@ -153,7 +153,7 @@
   var NEAR = { fuuka: 'Something’s ahead of you. About ten metres.', chenle: 'Something ahead. Ten metres-ish. I think.' };
   var WRONG = { fuuka: '…No. It’s not ahead of you.', chenle: 'Wait. Wait, the number’s going down. It’s—' };
   var FLASH = { fuuka: 'I can’t read it. Can you see anything?', chenle: 'I’ve got nothing. Take a picture?' };
-  var v = 'A', si = 0, seen = 0, nav = 'fuuka', T = [], busy = false;
+  var gen = 0, v = 'A', si = 0, seen = 0, nav = 'fuuka', T = [], busy = false;
   var sh = document.getElementById('sh'), gh = document.getElementById('gh'), card = document.getElementById('card');
 
   function L(x, y, r) { F.style.setProperty('--lx', x + '%'); F.style.setProperty('--ly', y + '%'); F.style.setProperty('--lr', r + 'cqw'); }
@@ -165,7 +165,7 @@
     n.querySelector('b').textContent = NAV[nav]; n.querySelector('.t span').textContent = txt; n.classList.add('on');
   }
   function reset() {
-    T.forEach(clearTimeout); T = []; busy = false;
+    T.forEach(clearTimeout); T = []; busy = false; gen++;
     var s = SHADOWS[si];
     sh.src = gh.src = SH + s.id + '.webp'; sh.alt = s.n;
     F.className = 'frame'; F.style.removeProperty('--s'); sh.style.removeProperty('--s'); gh.style.removeProperty('--s');
@@ -184,11 +184,12 @@
   // a smooth light move (JS so the hole in the dark can travel)
   function sweep(x0, x1, y, r, ms, done) {
     if (RM.matches) { L(x1, y, r); done && done(); return; }
-    var t0 = performance.now();
+    var t0 = performance.now(), g = gen;
     (function step(t) {
+      if (g !== gen) return;
       var k = Math.min(1, (t - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
       L(x0 + (x1 - x0) * e, y + Math.sin(k * Math.PI * 3) * 1.5, r);
-      if (k < 1) T.push(requestAnimationFrame(step)); else done && done();
+      if (k < 1) requestAnimationFrame(step); else done && done();
     })(t0);
   }
   function play() {

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Three Dads</title>
+<!-- DESIGN MOCKUP ONLY (Nov 28 2026). Card 27 (bonds): "three dads at once" (Kat, Nov 15). Solar's three fathers (Jaesang from
+     Syracuse, Taejoon from Incheon, Mr. Kim from Seoul) take whoever she's seeing out for ramen. A: question time (each dad asks,
+     the date answers, Solar can kick him under the table, change the subject or answer for him). B: pour for the table (barley
+     tea, two hands, fill to the line; Taejoon watches the hands). Both end on the verdict: three stamps and a peek at the dads'
+     own group chat. A dad who knew the date in his own world starts a pip higher. Questions, answers and every line are mood
+     samples written for this page, not story. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.frame .bgi { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; filter: sepia(.6) hue-rotate(-35deg) saturate(1.8) brightness(.45); }
+.counter { position: absolute; z-index: 4; left: 0; right: 0; bottom: 30cqh; height: 6cqh; background: linear-gradient(#3a0a0f, #1a0406); border-top: .5cqh solid #5a0f18; }
+.dads { position: absolute; z-index: 5; left: 4cqw; right: 4cqw; top: 6cqh; bottom: 36cqh; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2cqw; }
+.dad { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+.dad img { height: 46cqh; transition: transform .35s var(--tick), filter .3s; filter: brightness(.82); }
+.dad.ask img { transform: translateY(-1.5cqh) scale(1.04); filter: brightness(1.05) drop-shadow(0 0 2.4cqh rgba(215, 16, 44, .7)); }
+.dad .tag { position: absolute; left: 50%; top: 0; transform: translateX(-50%); white-space: nowrap; text-align: center; }
+.dad .tag b { display: block; font: italic 900 3cqh/1 var(--loud); text-transform: uppercase; text-shadow: .3cqh .3cqh 0 var(--crim); }
+.dad .tag span { font: 600 1.5cqh/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--ash); }
+.dad .tag em { display: block; margin-top: .5cqh; font: italic 800 1.4cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; color: var(--red2); }
+.pips { position: absolute; z-index: 5; bottom: -4.4cqh; left: 50%; transform: translateX(-50%); display: flex; gap: .5cqw; }
+.pips i { width: 2.2cqw; height: 1.5cqh; background: var(--blood); transform: skewX(-20deg); transition: background .3s; }
+.pips i.on { background: var(--red2); box-shadow: 0 0 1cqh var(--red); }
+.dad .pop { position: absolute; z-index: 6; top: 30%; left: 50%; font: italic 900 4cqh/1 var(--loud); color: var(--red2); opacity: 0; pointer-events: none; text-shadow: .3cqh .3cqh 0 var(--ink); }
+.dad .pop.go { animation: pop 1s var(--tick) both; }
+@keyframes pop { 20% { opacity: 1; transform: translate(-50%, -2cqh) scale(1.2); } 100% { opacity: 0; transform: translate(-50%, -7cqh); } }
+.mini { position: absolute; z-index: 6; bottom: 36.5cqh; width: 13cqh; height: 13cqh; border-radius: 50%; border: .4cqh solid var(--bone); background: 50% 18% / 170% no-repeat var(--ink); }
+.mini.dt { left: 2cqw; } .mini.me { right: 2cqw; border-color: var(--red); }
+.mini small { position: absolute; left: 50%; bottom: -2.6cqh; transform: translateX(-50%); font: italic 800 1.5cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+
+.box { position: absolute; z-index: 8; left: 3cqw; right: 3cqw; bottom: 3cqh; min-height: 24cqh; padding: 1.8cqh 2cqw; background: rgba(10, 3, 4, .95); border-left: .6cqw solid var(--red); clip-path: polygon(0 4%, 100% 0, 99.5% 100%, 0 96%); }
+.box .who { font: italic 900 2.3cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; color: var(--red2); }
+.box p { margin: .8cqh 0 0; font: italic 500 2.5cqh/1.4 var(--body); }
+.box .acts { display: flex; flex-wrap: wrap; gap: .8cqw; margin-top: 1.4cqh; align-items: center; }
+.box .acts button { padding: 1cqh 1.4cqw .8cqh; font: italic 900 2cqh/1 var(--loud); letter-spacing: .05em; background: var(--crim); clip-path: polygon(0 0, 100% 0, 95% 100%, 0 100%); }
+.box .acts button:hover, .box .acts button:focus-visible { background: var(--bone); color: var(--ink); }
+.box .acts button.step { background: #1e0d0a; border: 1px dashed var(--red2); }
+.box .acts button[disabled] { opacity: .3; pointer-events: none; }
+.box .acts .sep { width: 100%; height: 0; }
+.box .acts .lb { font: 600 1.5cqh/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--ash); }
+
+/* B: the pour */
+.pour { position: absolute; z-index: 9; left: 50%; top: 8cqh; transform: translateX(-50%); display: none; align-items: flex-end; gap: 3cqw; }
+.frame.vB.pouring .pour { display: flex; }
+.glass { position: relative; width: 9cqh; height: 15cqh; border: .4cqh solid rgba(246, 239, 233, .7); border-top: 0; border-radius: 0 0 1.4cqh 1.4cqh; overflow: hidden; background: rgba(10, 3, 4, .6); }
+.glass .tea { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: linear-gradient(#b8752a, #7a3a12); }
+.glass .line { position: absolute; left: -10%; right: -10%; bottom: 80%; border-top: .3cqh dashed var(--red2); }
+.pour .hand { font: italic 800 1.8cqh/1.3 var(--loud); letter-spacing: .12em; text-transform: uppercase; color: var(--ash); max-width: 22cqw; }
+.pour .hand b { color: var(--bone); }
+
+/* verdict */
+.verdict { position: absolute; z-index: 12; inset: 0; display: none; grid-template-columns: 1.2fr 1fr; gap: 3cqw; padding: 6cqh 4cqw; background: rgba(5, 1, 2, .95); }
+.frame.done .verdict { display: grid; }
+.stamps { display: grid; grid-template-rows: repeat(3, 1fr); gap: 2cqh; }
+.st { display: grid; grid-template-columns: 12cqh 1fr auto; gap: 1.4cqw; align-items: center; padding: 1cqh 1.4cqw; background: var(--deep); border-left: .5cqw solid var(--crim); }
+.st i { width: 12cqh; height: 12cqh; border-radius: 50%; background: 50% 18% / 170% no-repeat var(--ink); border: .4cqh solid var(--clot); }
+.st p { margin: 0; font: italic 500 2.1cqh/1.35 var(--body); }
+.st p b { display: block; font: italic 900 2.4cqh/1 var(--loud); text-transform: uppercase; margin-bottom: .5cqh; }
+.st .stamp { padding: 1cqh 1.2cqw; border: .5cqh solid; font: italic 900 3.4cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; transform: rotate(-12deg) scale(2.4); opacity: 0; }
+.frame.done .st .stamp { animation: stamp .4s var(--tick) both; }
+.st:nth-child(2) .stamp { animation-delay: .35s !important; } .st:nth-child(3) .stamp { animation-delay: .7s !important; }
+@keyframes stamp { to { transform: rotate(-12deg) scale(1); opacity: 1; } }
+.stamp.y { color: var(--bone); border-color: var(--bone); } .stamp.m { color: var(--ash); border-color: var(--ash); } .stamp.n { color: var(--red); border-color: var(--red); }
+.chat { display: flex; flex-direction: column; background: #0d0304; border: .5cqh solid #2c090c; border-radius: 2cqh; padding: 1.6cqh 1.2cqw; }
+.chat h4 { margin: 0 0 1cqh; padding-bottom: .8cqh; border-bottom: 1px solid var(--blood); font: italic 800 1.9cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--red2); }
+.chat .m { display: grid; grid-template-columns: 4.6cqh 1fr; gap: .7cqw; margin-bottom: 1cqh; }
+.chat .m i { width: 4.6cqh; height: 4.6cqh; border-radius: 50%; background: 50% 18% / 170% no-repeat var(--ink); }
+.chat .m div { padding: .8cqh .8cqw; background: #1e0608; font: 500 1.8cqh/1.3 var(--body); }
+.chat .m small { display: block; font: italic 800 1.4cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; color: var(--red2); }
+.chat button { margin-top: auto; align-self: flex-start; padding: 1cqh 1.6cqw; background: var(--bone); color: var(--ink); font: italic 900 2.1cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; }
+
+@media (max-width: 720px) {
+  .dads { top: 4cqh; bottom: 44cqh; left: 1cqw; right: 1cqw; } .dad img { height: 26cqh; } .dad .tag b { font-size: 2cqh; } .dad .tag span, .dad .tag em { font-size: 1.1cqh; }
+  .counter { bottom: 40cqh; height: 4cqh; } .mini { bottom: 45cqh; width: 7cqh; height: 7cqh; } .mini small { font-size: 1.1cqh; bottom: -1.8cqh; }
+  .pips { bottom: -3cqh; } .pips i { width: 3.4cqw; height: 1.1cqh; }
+  .box { min-height: 0; padding: 1.4cqh 3cqw; } .box p { font-size: 1.8cqh; } .box .acts button { font-size: 1.5cqh; } .box .who { font-size: 1.7cqh; }
+  .verdict { grid-template-columns: 1fr; padding: 2cqh 3cqw; gap: 1.4cqh; } .st { grid-template-columns: 7cqh 1fr auto; } .st i { width: 7cqh; height: 7cqh; } .st p { font-size: 1.4cqh; } .st p b { font-size: 1.7cqh; } .st .stamp { font-size: 2cqh; }
+  .chat .m div { font-size: 1.4cqh; } .chat button { font-size: 1.6cqh; }
+  .pour { top: 18cqh; } .glass { width: 6cqh; height: 10cqh; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="./">‹ All ideas</a>
+  <span class="kick">Equinox · idea 27 · bonds · the parents</span>
+  <h1>Three <span>dads</span></h1>
+  <p>Solar's three fathers take whoever she's seeing out for ramen. Pick the date, then get through dinner by answering questions (A) or pouring for the table (B). Each dad keeps his own score. It ends with three stamps and a look at the dads' group chat.</p>
+</header>
+<main class="wrap">
+  <div class="frame vA" id="F">
+    <img class="bgi" src="../../assets/femc/bg/eqx-hagakure-ramen.webp" alt="">
+    <div class="dads" id="dads"></div>
+    <i class="counter"></i>
+    <span class="mini dt" id="miniDate"><small id="miniName">Haechan</small></span>
+    <span class="mini me" style="background-image:url(../../assets/femc/portraits/solar-equinox/flustered.webp)"><small>Solar</small></span>
+    <div class="pour" id="pour"></div>
+    <div class="box" id="box"></div>
+    <div class="verdict" id="verdict"></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl"><span class="lbl">Dinner</span>
+    <button type="button" data-v="A" aria-pressed="true">A · Question time</button>
+    <button type="button" data-v="B" aria-pressed="false">B · Pour for the table</button>
+  </div>
+  <div class="ctrl" id="withBtns"><span class="lbl">Bringing</span></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>Kat's line was "three dads at once". The parents' links are written; this would be a set piece that comes back once with each romance Solar takes far enough: the three fathers and the date at one counter. Each dad keeps his own pips. One who knew the date in his own world starts a pip higher, but he's also harder to fool.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>Question time:</strong> each dad asks one question, then all three ask the last one together. The date answers. Solar has three cards to play once each: kick him under the table (he swaps to a safer answer, and Taejoon sees it), change the subject (skips the question, and the dad who asked minds), or answer for him (Mr. Kim loves it, Jaesang doesn't).</li>
+      <li><b class="opt">B</b><strong>Pour for the table:</strong> the date fills each dad's glass. Hold to pour and let go at the line, with two hands. It's barley tea, and Taejoon still watches the hands.</li>
+    </ul>
+    <p>Both end on the <strong>verdict</strong>: a stamp from each dad, and the dads' own group chat (a new thread on the flip phone; Solar isn't in it, she just gets shown it).</p>
+    <p class="art">Questions, answers and lines are mood samples for this page, not story. Who knew whom is a guess from the worlds; correct it freely.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none to try it (all three dads have faces). 7 to finish:</p>
+    <ul>
+      <li><b class="opt">1</b>Six CGs, one per romance: the date squeezed onto a ramen-counter stool between Solar's three fathers, all three turned to look at him (or her), steam, blood-red evening light.</li>
+      <li><b class="opt">2</b>The verdict card: three rubber stamps on bone paper (OK / HMM / NO), transparent, to replace the drawn ones.</li>
+    </ul>
+    <p><strong>Code:</strong> small to medium. One scene per romance built from a shared question pool, three pip counters stored as flags, the pour minigame (small, same kind as the booth's timing), the dads' chat as one more thread in texts.js.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>
+      1. A (question time), B (the pour), or B as a warm-up before A?<br>
+      2. Should the verdict change anything later (a dad's link, a line at graduation), or only be for fun?<br>
+      3. Only the dads, or a second dinner with the mothers too?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var P = '../../assets/femc/', F = document.getElementById('F'), RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function g(x) { return date !== 'minji' ? x : x.replace(/\bhim\b/g, 'her').replace(/\bHe\b/g, 'She').replace(/\bhe\b/g, 'she').replace(/\bHe’s\b/g, 'She’s'); }
+  function pf(dir, e) { return P + 'portraits/' + dir + '/' + (e || 'neutral') + '.webp'; }
+  var DADS = [
+    { id: 'j', n: 'Jaesang', from: 'Syracuse', dir: 'jaesang-equinox', knows: ['haechan', 'minji'] },
+    { id: 't', n: 'Taejoon', from: 'Incheon', dir: 'taejoon-equinox', knows: ['haechan', 'jungwon'] },
+    { id: 'k', n: 'Mr. Kim', from: 'Seoul', dir: 'kimdad-equinox', knows: ['jungwon', 'jihoon'] }
+  ];
+  var DATES = { haechan: 'Haechan', jungwon: 'Jungwon', jihoon: 'Jihoon', minji: 'Minji', akihiko: 'Akihiko', shinjiro: 'Shinjiro' };
+  // Questions: asker index (3 = all), answers with [j, t, k] pip changes; best = index of the safest answer.
+  var QS = [
+    { by: 0, q: 'So. What happens after graduation?', best: 1, a: [
+      { t: 'Honestly? Wherever she is.', d: [-1, 0, 1] }, { t: 'I have a plan. It has steps. I can show you the steps.', d: [1, 1, 0] }, { t: 'I try not to think that far.', d: [0, -1, -1] } ] },
+    { by: 1, q: 'Can you cook?', best: 2, a: [
+      { t: 'Instant ramen counts, right?', d: [0, -1, 1] }, { t: 'No, sir.', d: [1, 0, -1] }, { t: 'Not well. I’m learning. I made her breakfast once and she ate it.', d: [0, 1, 1] } ] },
+    { by: 2, q: 'Doosan or LG?', best: 0, a: [
+      { t: 'Doosan, sir.', d: [0, 0, 2] }, { t: 'LG.', d: [0, 1, -2] }, { t: '…Is that baseball?', d: [1, 0, -1] } ] },
+    { by: 3, q: 'What do you like about her?', best: 1, a: [
+      { t: 'Everything. Is that allowed?', d: [-1, -1, 1] }, { t: 'She doesn’t give up on people. Even when she should.', d: [1, 1, 1] }, { t: 'Her laugh. It’s terrible. I love it.', d: [1, -1, 1] } ] }
+  ];
+  var LINES = {
+    j: { y: 'He listens. That’s rarer than you’d think.', m: 'I’ll reserve judgement. For now.', n: 'Solar. Can I talk to you outside for a minute.' },
+    t: { y: '…Good hands. He can come again.', m: 'Hm.', n: 'He doesn’t sit with his back to the door. Fine. The rest, no.' },
+    k: { y: 'Solar-ya, I like this one! Bring him on Sunday!', m: 'He’s nice! He’s nice. He’s nice?', n: 'Solar-ya. Solar-ya. No.' }
+  };
+  var CHAT = { y: ['Good kid.', 'Approved.', 'I’m buying the next round.'], m: ['We’ll see.', 'Jury’s out.', 'Ask me in a month.'], n: ['No.', 'Absolutely not.', 'Who taught this child to hold chopsticks'] };
+  var v = 'A', date = 'haechan', pip = [0, 0, 0], qi = 0, cards = { kick: true, subj: true, ans: true }, pourI = 0, twoHands = true;
+  function paintDads(ask) {
+    document.getElementById('dads').innerHTML = DADS.map(function (d, i) {
+      var known = d.knows.indexOf(date) >= 0, mood = pip[i] >= 4 ? 'happy' : pip[i] <= 1 ? 'serious' : 'neutral';
+      return '<div class="dad' + (ask === i || ask === 3 ? ' ask' : '') + '" data-i="' + i + '"><span class="tag"><b>' + d.n + '</b><span>' + d.from + '</span>' + (known ? '<em>Knew ' + DATES[date] + ' there</em>' : '') + '</span><img src="' + pf(d.dir, mood) + '" alt="">' +
+        '<span class="pips">' + [0, 1, 2, 3, 4].map(function (k) { return '<i class="' + (k < pip[i] ? 'on' : '') + '"></i>'; }).join('') + '</span><b class="pop"></b></div>'; }).join('');
+  }
+  function pop(i, n) { if (!n) return; var el = document.querySelector('.dad[data-i="' + i + '"] .pop'); if (!el) return; el.textContent = (n > 0 ? '+' : '−') + Math.abs(n); el.classList.remove('go'); void el.offsetWidth; el.classList.add('go'); }
+  function apply(d) { d.forEach(function (n, i) { pip[i] = Math.max(0, Math.min(5, pip[i] + n)); }); paintDads(-1); d.forEach(function (n, i) { pop(i, n); }); }
+  function say(who, text, acts, extra) {
+    var b = document.getElementById('box');
+    b.innerHTML = (who ? '<div class="who">' + who + '</div>' : '') + '<p>' + text + '</p><div class="acts">' + acts.map(function (a, i) { return '<button type="button" data-i="' + i + '"' + (a.cls ? ' class="' + a.cls + '"' : '') + (a.off ? ' disabled' : '') + '>' + a.t + '</button>'; }).join('') + (extra || '') + '</div>';
+    b.querySelectorAll('[data-i]').forEach(function (x) { x.onclick = function () { acts[+x.dataset.i].go(); }; });
+  }
+  function start() {
+    pip = DADS.map(function (d) { return d.knows.indexOf(date) >= 0 ? 3 : 2; }); qi = 0; pourI = 0; cards = { kick: true, subj: true, ans: true };
+    F.classList.remove('done', 'pouring');
+    document.getElementById('miniDate').style.backgroundImage = 'url(' + pf(date + '-equinox', 'flustered') + ')';
+    document.getElementById('miniName').textContent = DATES[date];
+    paintDads(-1);
+    say('', 'Three stools on one side. One on the other. ' + DATES[date] + ' sits down very carefully.', [{ t: v === 'A' ? 'Let them ask' : 'Start pouring', go: v === 'A' ? ask : pourStart }]);
+  }
+  // A
+  function ask() {
+    if (qi >= QS.length) return verdict();
+    var q = QS[qi], who = q.by === 3 ? 'All three' : DADS[q.by].n; paintDads(q.by);
+    var acts = q.a.map(function (a) { return { t: a.t, go: function () { answer(a, ''); } }; });
+    acts.push({ t: g('(Kick him under the table.)'), cls: 'step', off: !cards.kick, go: function () { cards.kick = false; var a = q.a[q.best]; answer({ t: a.t, d: [a.d[0], a.d[1] - 1, a.d[2]] }, g('A thump under the counter. ') + DATES[date] + g(' swallows whatever he was going to say.')+' Taejoon’s eyes go to the floor, then to you. '); } });
+    acts.push({ t: 'Change the subject.', cls: 'step', off: !cards.subj || q.by === 3, go: function () { cards.subj = false; var d = [0, 0, 0]; d[q.by] = -1; apply(d); say('Solar', 'Is it me, or is the broth different tonight?', [{ t: 'Next', go: function () { qi++; ask(); } }]); } });
+    acts.push({ t: g('Answer for him.'), cls: 'step', off: !cards.ans, go: function () { cards.ans = false; apply([-1, 0, 2]); say('Solar', g('He’s great at it. He just gets shy.'), [{ t: 'Next', go: function () { qi++; ask(); } }]); } });
+    say(who, q.q, acts);
+  }
+  function answer(a, pre) { apply(a.d); say(DATES[date], (pre ? '<span style="color:var(--ash)">' + pre + '</span>' : '') + a.t, [{ t: 'Next', go: function () { qi++; ask(); } }]); }
+  // B
+  var fill = 0, raf = 0, held = false, t0 = 0, f0 = 0;
+  function pourStart() { F.classList.add('pouring'); pourI = 0; pourOne(); }
+  function pourOne() {
+    if (pourI >= 3) { F.classList.remove('pouring'); return verdict(); }
+    var d = DADS[pourI]; fill = 0; paintDads(pourI);
+    document.getElementById('pour').innerHTML = '<div class="glass"><i class="tea" id="tea"></i><i class="line"></i></div><div class="hand">Pouring for <b>' + d.n + '</b><br>Hold, let go at the line' + (RM ? '<br>(steps of 10%)' : '') + '</div>';
+    say('', d.n + ' holds out his glass.', [{ t: 'Hold to pour', cls: 'hold', go: function () {} }, { t: twoHands ? 'Two hands ✓' : 'One hand', cls: 'step', go: function () { twoHands = !twoHands; pourOne(); } }]);
+    var hb = document.querySelector('#box .hold');
+    function down(e) { e.preventDefault(); if (held) return; held = true; if (RM) { fill = Math.min(1, fill + .1); paintTea(); held = false; return; } t0 = performance.now(); f0 = fill; loop(); }
+    function up() { if (!held) return; held = false; cancelAnimationFrame(raf); fill = Math.min(1, f0 + (performance.now() - t0) / 1400); paintTea(); done(); }
+    hb.addEventListener('pointerdown', down); hb.addEventListener('pointerup', up); hb.addEventListener('pointerleave', up);
+    hb.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') down(e); });
+    hb.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') up(); });
+    if (RM) say('', d.n + ' holds out his glass.', [{ t: 'Pour a little', go: function () { fill = Math.min(1, fill + .1); paintTea(); } }, { t: 'That’s enough', go: done }, { t: twoHands ? 'Two hands ✓' : 'One hand', cls: 'step', go: function () { twoHands = !twoHands; pourOne(); } }]);
+  }
+  function paintTea() { var t = document.getElementById('tea'); if (t) t.style.height = (fill * 100) + '%'; }
+  function loop() { fill = Math.min(1, f0 + (performance.now() - t0) / 1400); paintTea(); if (fill >= 1) { held = false; done(); return; } raf = requestAnimationFrame(loop); }
+  function done() {
+    var off = Math.abs(fill - .8), d = [0, 0, 0], i = pourI, txt;
+    if (off < .05) { d[i] = 1; txt = 'Right to the line. ' + DADS[i].n + ' nods.'; } else if (fill > .95) { d[i] = -1; txt = 'It spills over the rim. ' + DATES[date] + ' mops it with a sleeve.'; } else if (off < .15) { txt = 'Close enough. Nobody says anything.'; } else { d[i] = -1; txt = 'Half a glass. ' + DADS[i].n + g(' looks at it, then at him.'); }
+    if (!twoHands) { d[1] -= 1; txt += ' One hand. Taejoon notices.'; } else if (i === 1) { d[1] += 1; txt += ' Two hands. Taejoon notices that too.'; }
+    apply(d); pourI++; say('', txt, [{ t: 'Next glass', go: pourOne }]);
+  }
+  function verdict() {
+    paintDads(-1);
+    var mk = function (p) { return p >= 4 ? 'y' : p >= 2 ? 'm' : 'n'; }, W = { y: 'OK', m: 'HMM', n: 'NO' };
+    document.getElementById('verdict').innerHTML = '<div class="stamps">' + DADS.map(function (d, i) { var k = mk(pip[i]);
+      return '<div class="st"><i style="background-image:url(' + pf(d.dir, k === 'y' ? 'happy' : k === 'n' ? 'serious' : 'neutral') + ')"></i><p><b>' + d.n + '</b>' + g(LINES[d.id][k]) + '</p><span class="stamp ' + k + '">' + W[k] + '</span></div>'; }).join('') + '</div>' +
+      '<div class="chat"><h4>Dads · group chat</h4>' + DADS.map(function (d, i) { var k = mk(pip[i]);
+        return '<div class="m"><i style="background-image:url(' + pf(d.dir) + ')"></i><div><small>' + d.n + '</small>' + CHAT[k][i] + '</div></div>'; }).join('') +
+      '<button type="button" id="again">Another dinner</button></div>';
+    F.classList.add('done');
+    document.getElementById('again').onclick = start;
+    say('', 'The bill comes. Three hands reach for it.', []);
+  }
+  var wb = document.getElementById('withBtns');
+  Object.keys(DATES).forEach(function (id) { var b = document.createElement('button'); b.type = 'button'; b.dataset.w = id; b.textContent = DATES[id]; b.setAttribute('aria-pressed', id === date); wb.appendChild(b); });
+  function press(sel, el) { document.querySelectorAll(sel).forEach(function (y) { y.setAttribute('aria-pressed', y === el); }); }
+  wb.addEventListener('click', function (e) { var b = e.target.closest('[data-w]'); if (!b) return; date = b.dataset.w; press('[data-w]', b); start(); });
+  document.querySelectorAll('[data-v]').forEach(function (b) { b.onclick = function () { v = b.dataset.v; press('[data-v]', b); F.classList.remove('vA', 'vB'); F.classList.add('v' + v); start(); }; });
+  start();
+})();
+</script>
+</body>
+</html>

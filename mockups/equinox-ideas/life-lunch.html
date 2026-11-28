@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Two Lunches</title>
+<!-- DESIGN MOCKUP ONLY (Nov 28 2026). Card 25 (life sim): packing a lunch for someone the night before. At night in the dorm
+     kitchen Solar fills a bento from what's in the fridge (each thing costs a little yen), picks who it's for and a note for the
+     lid; at noon the next day they open it on the roof and react, and she learns what they like (it goes on their contact card).
+     A: pack it. B: they bring one back the day after (their own, a little telling). C: draw on the lid in ketchup before it's
+     wrapped. Everyone's tastes here are stand-ins; lines are mood samples written for this page, not story. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.frame { background: #0a0304; }
+.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; filter: sepia(.6) hue-rotate(-35deg) saturate(1.6) brightness(.38); transition: opacity .6s; }
+.bg.day { filter: sepia(.35) hue-rotate(-25deg) saturate(1.2) brightness(.62); opacity: 0; }
+.frame.noon .bg.day { opacity: 1; } .frame.noon .bg.night { opacity: 0; }
+.hd { position: absolute; z-index: 6; left: 3cqw; top: 2.6cqh; }
+.hd .k { font: italic 800 1.9cqh/1 var(--loud); letter-spacing: .34em; text-transform: uppercase; color: var(--red2); }
+.hd b { display: block; margin-top: .4cqh; font: italic 900 6.4cqh/.9 var(--loud); text-transform: uppercase; text-shadow: .5cqh .5cqh 0 var(--crim); }
+.wal { position: absolute; z-index: 6; right: 3cqw; top: 3cqh; text-align: right; }
+.wal b { display: block; font: italic 900 4.4cqh/1 var(--loud); }
+.wal span { font: 600 1.5cqh/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--ash); }
+
+/* the fridge shelf */
+.shelf { position: absolute; z-index: 5; left: 3cqw; top: 15cqh; width: 25cqw; bottom: 4cqh; display: grid; grid-template-columns: 1fr 1fr; gap: .7cqh .6cqw; align-content: start; }
+.shelf .h { grid-column: 1 / -1; font: italic 800 1.7cqh/1 var(--loud); letter-spacing: .26em; text-transform: uppercase; color: var(--ash); margin-top: .6cqh; }
+.food { position: relative; display: flex; align-items: center; gap: .6cqw; padding: .8cqh .6cqw .7cqh; background: rgba(18, 4, 6, .92); border: 1px solid var(--clot); font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .04em; text-transform: uppercase; }
+.food i { flex: none; width: 2.6cqh; height: 2.6cqh; border-radius: 40% 50% 45% 55%; background: var(--c); box-shadow: inset -.4cqh -.4cqh 0 rgba(0, 0, 0, .25); }
+.food small { margin-left: auto; font: 600 1.3cqh/1 var(--body); color: var(--ash); }
+.food:hover, .food:focus-visible { border-color: var(--red2); background: var(--blood); }
+.food.no { opacity: .35; pointer-events: none; }
+
+/* the box */
+.boxw { position: absolute; z-index: 5; left: 31cqw; top: 15cqh; width: 38cqw; height: 52cqh; }
+.bento { position: absolute; inset: 0; display: grid; grid-template-columns: 1.15fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1.2cqh; padding: 2cqh; background: #1c0507; border: 1.2cqh solid #4a0a12; border-radius: 2.4cqh; box-shadow: 0 2cqh 4cqh rgba(0, 0, 0, .6), inset 0 0 0 .4cqh #2a0509; }
+.cell { position: relative; background: #0d0304; border-radius: 1.2cqh; overflow: hidden; display: flex; align-items: flex-end; padding: .8cqh; text-align: left; }
+.cell.base { grid-row: 1 / 3; }
+.cell .lab { position: relative; z-index: 2; font: italic 800 1.6cqh/1.05 var(--loud); letter-spacing: .06em; text-transform: uppercase; color: var(--ash); }
+.cell.full .lab { color: var(--ink); background: rgba(246, 239, 233, .86); padding: .3cqh .5cqw; }
+.cell .blob { position: absolute; inset: 12% 10% 24%; border-radius: 42% 58% 50% 46% / 50% 44% 56% 50%; background: var(--c); opacity: 0; transform: scale(.6); transition: transform .3s var(--tick), opacity .2s; box-shadow: inset -.8cqh -.8cqh 0 rgba(0, 0, 0, .22), inset .5cqh .5cqh 0 rgba(255, 255, 255, .12); }
+.cell.full .blob { opacity: 1; transform: none; }
+.cell.base .blob { inset: 8% 8% 18%; border-radius: 1cqh; background-image: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, .25) 0 6%, transparent 7%), radial-gradient(circle at 70% 60%, rgba(255, 255, 255, .2) 0 5%, transparent 6%); background-color: var(--c); }
+.cell .ume { position: absolute; left: 42%; top: 36%; width: 3cqh; height: 3cqh; border-radius: 50%; background: #8f0b1f; display: none; z-index: 1; }
+.cell.ume .ume { display: block; }
+.cell.next { outline: .3cqh dashed var(--red2); outline-offset: -.5cqh; }
+.cell:hover { outline: .3cqh solid var(--bone); outline-offset: -.5cqh; }
+.lid { position: absolute; inset: -1cqh; z-index: 3; border-radius: 3cqh; background: linear-gradient(135deg, #5a0d16, #3a0a0f); border: 1.2cqh solid #6a1019; display: none; }
+.frame.lidon .lid { display: block; }
+.lid canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+.lid .note { position: absolute; right: 6%; bottom: 8%; padding: 1cqh 1cqw; max-width: 46%; background: var(--bone); color: var(--ink); font: italic 600 1.9cqh/1.25 var(--body); transform: rotate(4deg); box-shadow: .4cqh .4cqh 0 rgba(0, 0, 0, .3); }
+.lid .note:empty { display: none; }
+.lid .cloth { position: absolute; inset: -1.2cqh; border-radius: 3cqh; background: repeating-linear-gradient(45deg, #8f0b1f 0 2cqh, #7a0a1a 2cqh 4cqh); opacity: 0; transition: opacity .5s; pointer-events: none; }
+.frame.wrapped .lid .cloth { opacity: 1; }
+.frame.wrapped .lid .cloth::after { content: ""; position: absolute; left: 50%; top: -3cqh; width: 10cqh; height: 7cqh; transform: translateX(-50%); background: radial-gradient(ellipse at 30% 60%, #8f0b1f 0 40%, transparent 41%), radial-gradient(ellipse at 70% 60%, #8f0b1f 0 40%, transparent 41%); }
+.pad { position: absolute; z-index: 6; left: 31cqw; top: 70cqh; width: 38cqw; display: flex; flex-wrap: wrap; gap: .8cqw; }
+.pad button { padding: 1cqh 1.3cqw .8cqh; font: italic 900 2cqh/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; background: var(--crim); clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%); }
+.pad button:hover, .pad button:focus-visible { background: var(--red); color: var(--ink); }
+.pad button.alt { background: #1e0d0a; }
+.pad button:disabled { opacity: .35; pointer-events: none; }
+.pad .hint { flex-basis: 100%; font: italic 500 2cqh/1.35 var(--body); color: #e4d6d0; }
+
+/* who it's for */
+.for { position: absolute; z-index: 5; right: 3cqw; top: 15cqh; width: 26cqw; bottom: 4cqh; display: flex; flex-direction: column; }
+.for .h { font: italic 800 1.7cqh/1 var(--loud); letter-spacing: .26em; text-transform: uppercase; color: var(--ash); }
+.faces { display: flex; gap: .6cqw; margin-top: .8cqh; }
+.faces button { width: 5cqw; height: 5cqw; border-radius: 50%; border: .3cqh solid var(--clot); background: 50% 18% / 180% no-repeat var(--ink); }
+.faces button[aria-pressed="true"] { border-color: var(--red2); box-shadow: 0 0 0 .3cqh var(--ink), 0 0 0 .6cqh var(--red); }
+.card { position: relative; margin-top: 1.4cqh; flex: 1; padding: 1.6cqh 1.4cqw; background: rgba(10, 3, 4, .93); border-left: .5cqw solid var(--red); overflow: hidden; }
+.card h3 { margin: 0; font: italic 900 4cqh/1 var(--loud); text-transform: uppercase; }
+.card .k2 { font: italic 800 1.5cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--red2); margin-top: 1.4cqh; }
+.card ul { list-style: none; margin: .6cqh 0 0; padding: 0; } .card li { font: 500 1.9cqh/1.4 var(--body); color: #eadcd6; }
+.card li.q { color: var(--ash); }
+.card img { position: absolute; right: -10%; bottom: 0; height: 52%; opacity: .9; }
+.notes2 { display: flex; flex-direction: column; gap: .5cqh; margin-top: .8cqh; position: relative; z-index: 2; max-width: 70%; }
+.notes2 button { text-align: left; padding: .6cqh .8cqw; background: var(--deep); border: 1px solid var(--clot); font: italic 500 1.7cqh/1.2 var(--body); }
+.notes2 button[aria-pressed="true"] { background: var(--bone); color: var(--ink); }
+
+/* noon */
+.noonv { position: absolute; inset: 0; z-index: 8; display: none; }
+.frame.noon .noonv { display: block; }
+.frame.noon .shelf, .frame.noon .for, .frame.noon .pad, .frame.noon .boxw { display: none; }
+.noonv .them { position: absolute; left: 3cqw; bottom: 0; height: 74cqh; }
+.noonv .sol { position: absolute; right: 2cqw; bottom: 0; height: 60cqh; transform: scaleX(-1); opacity: .9; }
+.noonv .open { position: absolute; left: 40cqw; top: 15cqh; width: 26cqw; height: 34cqh; }
+.noonv .open .bento { padding: 1.4cqh; } .noonv .open .cell .lab { font-size: 1.2cqh; }
+.noonv .open .lid2 { position: absolute; left: 70%; top: -18%; width: 80%; height: 80%; border-radius: 2cqh; background: linear-gradient(135deg, #5a0d16, #3a0a0f); border: .8cqh solid #6a1019; transform: rotate(18deg); overflow: hidden; }
+.noonv .open .lid2 img { width: 100%; height: 100%; }
+.say { position: absolute; z-index: 9; left: 22cqw; right: 22cqw; bottom: 3cqh; padding: 1.6cqh 2cqw; background: rgba(10, 3, 4, .94); border-top: .4cqh solid var(--red); }
+.say p { margin: 0; font: italic 500 2.5cqh/1.4 var(--body); color: #f0e4de; }
+.say p .s { font: italic 900 2.1cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; color: var(--red2); margin-right: .6cqw; }
+.say .res { margin-top: 1cqh; font: italic 800 1.8cqh/1.3 var(--loud); letter-spacing: .08em; text-transform: uppercase; color: var(--red2); }
+.say .acts { display: flex; gap: .8cqw; margin-top: 1.2cqh; flex-wrap: wrap; }
+.say .acts button { padding: 1cqh 1.4cqw .8cqh; font: italic 900 2cqh/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; background: var(--crim); clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%); }
+.say .acts button.alt { background: #1e0d0a; }
+.toast { position: absolute; z-index: 12; left: 50%; top: 40%; transform: translate(-50%, -50%) rotate(-3deg); padding: 1.4cqh 2.4cqw; background: var(--bone); color: var(--ink); font: italic 900 3.4cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; opacity: 0; pointer-events: none; }
+.toast.on { animation: toast 1.4s var(--tick) both; }
+@keyframes toast { 15%, 75% { opacity: 1; transform: translate(-50%, -50%) rotate(-3deg); } 0% { opacity: 0; transform: translate(-50%, -50%) scale(1.5); } 100% { opacity: 0; } }
+.tag { position: absolute; z-index: 12; left: 31cqw; top: 9.5cqh; padding: .5cqh .8cqw; border: 1px dashed var(--crim); font: 600 1.3cqh/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--ash); background: rgba(10, 3, 4, .7); }
+
+@media (max-width: 720px) {
+  .hd b { font-size: 4cqh; } .wal b { font-size: 3cqh; }
+  .boxw { left: 4cqw; right: 4cqw; width: auto; top: 10cqh; height: 26cqh; }
+  .pad { left: 4cqw; right: 4cqw; width: auto; top: 38cqh; } .pad button { font-size: 1.6cqh; } .pad .hint { font-size: 1.6cqh; }
+  .shelf { left: 4cqw; width: 50cqw; top: 51cqh; gap: .5cqh .8cqw; } .food { font-size: 1.25cqh; } .food small { display: none; } .shelf .h { font-size: 1.2cqh; }
+  .for { left: 57cqw; right: 3cqw; width: auto; top: 51cqh; } .faces button { width: 7cqw; height: 7cqw; } .faces { flex-wrap: wrap; }
+  .card h3 { font-size: 2.4cqh; } .card li { font-size: 1.4cqh; } .card img { display: none; } .notes2 { max-width: none; } .notes2 button { font-size: 1.3cqh; }
+  .noonv .open { left: 30cqw; width: 50cqw; top: 14cqh; height: 22cqh; } .noonv .them { height: 50cqh; bottom: 24cqh; } .noonv .sol { display: none; }
+  .say { left: 3cqw; right: 3cqw; } .say p { font-size: 2cqh; }
+  .tag { display: none; } .cell .lab { font-size: 1.1cqh; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="./">‹ All ideas</a>
+  <span class="kick">Equinox · idea 25 · life sim</span>
+  <h1>Two <span>lunches</span></h1>
+  <p>Cooking for someone, the night before. Fill a bento from what's in the dorm fridge (each thing costs a little yen), pick who it's for and a note for the lid. At noon they open it on the roof, and Solar finds out what they like.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F">
+    <img class="bg night" src="../../assets/femc/bg/iwatodaidorm-kitchen-night.webp" alt="">
+    <img class="bg day" src="../../assets/femc/bg/rooftop-day.webp" alt="">
+    <div class="hd"><span class="k" id="hk">Late night · the dorm kitchen</span><b id="hb">Pack a lunch</b></div>
+    <div class="wal"><b id="yen">¥3,000</b><span>Wallet</span></div>
+    <div class="shelf" id="shelf"></div>
+    <div class="boxw"><div class="bento" id="bento"></div><div class="lid" id="lid"><canvas id="cv"></canvas><div class="note" id="lidnote"></div><i class="cloth"></i></div></div>
+    <div class="pad" id="pad"></div>
+    <div class="for"><span class="h">Who it's for</span><div class="faces" id="faces"></div><div class="card" id="card"></div></div>
+    <div class="noonv"><img class="them" id="them" alt=""><img class="sol" src="../../assets/femc/portraits/solar-equinox/happy.webp" alt=""><div class="open" id="open"></div><div class="say" id="say"></div></div>
+    <div class="toast" id="toast"></div>
+    <span class="tag">Art to make: the bento, the food and the wrapped box (drawn here)</span>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl">
+    <span class="lbl">Variant</span>
+    <button type="button" data-v="A" aria-pressed="true">A · Pack it</button>
+    <button type="button" data-v="B" aria-pressed="false">B · One comes back</button>
+    <button type="button" data-v="C" aria-pressed="false">C · Draw on the lid</button>
+    <button type="button" id="knows" aria-pressed="false">Solar already knows their tastes</button>
+  </div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>Solstice has Cook as an evening activity. This turns it into something for someone. Late at night in the dorm kitchen, Solar packs a bento: a rice side and four small corners, from whatever's in the fridge. Each thing costs a little yen, so it ties into the money too. She picks who it's for and what the note on the lid says. At noon they open it, on the roof or at their desk, and react.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>Pack it:</strong> things they love get a big reaction, things they hate get a face. Whatever she finds out goes on their contact card ("Likes: karaage"), so the next box is better. A ♪, two for a box they loved. Once a week per person.</li>
+      <li><b class="opt">B</b><strong>One comes back:</strong> A, and the day after, they hand her a box they made. Everyone's says something about them: Junpei's is all fried things and a candy, Aigis's is perfectly measured, Haechan's is a mess except for one perfect thing he's proud of.</li>
+      <li><b class="opt">C</b><strong>Draw on the lid:</strong> before it's wrapped, she draws on the lid in ketchup (drag on the lid). They react to the drawing too, and it's kept as a small picture in the album.</li>
+    </ul>
+    <p class="art">Everyone's tastes, prices and lines here are stand-ins for this page (the real ones would come from each link's gift tastes, which the game already has). Not story.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none to try it (the kitchen and the roof are in the game, the box is drawn), 5 to finish:</p>
+    <ul>
+      <li><b class="opt">1</b>An empty bento box seen from above, lid off, five sections (transparent), plus its lid and a wrapped-in-cloth version.</li>
+      <li><b class="opt">2</b>The food: one sheet of twelve small top-down portions on a transparent background (rice, onigiri, kimbap, kimchi fried rice, tamagoyaki, karaage, octopus sausages, broccoli, tteokbokki, japchae, umeboshi, strawberries).</li>
+      <li><b class="opt">3</b>Their boxes for B: one finished bento per person, top-down (Haechan, Jungwon, Minji, Junpei, Aigis to start).</li>
+      <li><b class="opt">4</b>A CG: someone opening the box on the roof at noon, her note in their hand (one per romance; optional).</li>
+      <li><b class="opt">5</b>Solar in an apron at the counter at night, for the kitchen step (one pose).</li>
+    </ul>
+    <p><strong>Code:</strong> small to medium. A packing screen off the dorm's Cook (a slot), a next-noon reaction scene reading the link's gift tastes, contact-card notes and ♪; B's return box is one picture and a line per link; C's drawing is a small canvas saved with the save.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>
+      1. A only, A + B (they bring one back), or all three?<br>
+      2. Anyone, or only people from rank 3 (or romances)?<br>
+      3. Does it cost her Late Night (cooking instead of a visit) or the evening slot, like Cook does now?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var P = '../../assets/femc/', F = document.getElementById('F'), RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (id) { return document.getElementById(id); };
+  var face = function (id, e) { return P + 'portraits/' + id + '-equinox/' + (e || 'neutral') + '.webp'; };
+  // food: id, n, base (rice side), price, colour
+  var FOOD = [
+    ['rice', 'White rice', 1, 60, '#efe6dc'], ['onigiri', 'Onigiri', 1, 120, '#e8ddd2'], ['kimbap', 'Kimbap', 1, 180, '#3a1a12'], ['kfr', 'Kimchi fried rice', 1, 160, '#c2361f'],
+    ['tama', 'Tamagoyaki', 0, 90, '#f0d9a8'], ['kara', 'Karaage', 0, 200, '#8a4a22'], ['octo', 'Octopus sausages', 0, 110, '#d7102c'], ['broc', 'Broccoli', 0, 50, '#556b3a'],
+    ['ttk', 'Tteokbokki', 0, 150, '#b0141e'], ['jap', 'Japchae', 0, 140, '#6b3a2a'], ['ume', 'Umeboshi', 0, 40, '#8f0b1f'], ['straw', 'Strawberries', 0, 180, '#ff5a5f']
+  ];
+  var FD = {}; FOOD.forEach(function (f) { FD[f[0]] = { id: f[0], n: f[1], base: f[2], p: f[3], c: f[4] }; });
+  var WHO = {
+    haechan: { n: 'Haechan', love: ['kfr', 'ttk', 'kara'], hate: ['broc'], open: 'You made this? For me? …Okay, I\'m eating it slowly, don\'t watch.', good: 'This is unfair. You can\'t just be good at this too.', bad: 'Broccoli. In my box. You know what, I\'ll eat it. For you. Look at me suffering.',
+      back: { cells: ['rice', 'tama', 'kara', 'kara', 'octo'], line: 'Don\'t look at the rest. Look at the egg. The egg is perfect. I made it four times.' }, drawn: 'Is this… me? This is me. I\'m keeping the lid.' },
+    jungwon: { n: 'Jungwon', love: ['tama', 'kimbap', 'broc'], hate: ['ttk'], open: 'You didn\'t have to. …Thank you. Really.', good: 'It\'s very balanced. I mean that as the best thing I can say.', bad: 'This one\'s a little spicy for me. I\'m still finishing it.',
+      back: { cells: ['kimbap', 'tama', 'broc', 'jap', 'straw'], line: 'I cut the kimbap with a ruler. Don\'t tell anyone.' }, drawn: 'You drew on it. I don\'t want to open it now. I\'ll take a photo first.' },
+    minji: { n: 'Minji', love: ['straw', 'onigiri', 'jap'], hate: ['ume'], open: 'SOLAR. Oh my god. Okay, photo first, nobody touch it.', good: 'I\'m telling everyone you love me most. Don\'t correct me.', bad: 'Umeboshi?? My face is going inside out. I love you. Never again.',
+      back: { cells: ['onigiri', 'straw', 'straw', 'tama', 'octo'], line: 'Two corners of strawberries is a balanced meal. Don\'t argue.' }, drawn: 'A drawing!! I\'m crying. Is that a cat? It\'s a cat. It\'s me as a cat.' },
+    junpei: { n: 'Junpei', love: ['kara', 'octo', 'rice'], hate: ['broc', 'ume'], open: 'Dude. DUDE. A bento? For me? Wait, is this a prank?', good: 'Bro. I\'m gonna cry into my karaage. Respectfully.', bad: 'What is the green thing. Why is there a green thing.',
+      back: { cells: ['rice', 'kara', 'kara', 'kara', 'kara'], line: 'Four karaage corners. And a candy under the rice, that\'s the surprise. I ate the surprise. Sorry.' }, drawn: 'Is that me? I look amazing. Wait, is that a hat or a bowl?' },
+    aigis: { n: 'Aigis', love: [], hate: [], open: 'I do not eat. I will keep it at body temperature in my hands for the full lunch period.', good: 'The arrangement is very good. Sixty-two percent red. I find it pleasing.', bad: 'The arrangement is very good.',
+      back: { cells: ['rice', 'broc', 'tama', 'octo', 'straw'], line: 'Each section is exactly 41.2 grams. I measured your preferences from your eating patterns. Please do not be alarmed.' }, drawn: 'A drawing. I have photographed it at three angles. It will not be lost.' }
+  };
+  var NOTES = ['Eat all of it.', 'You looked tired today.', '(a little sun doodle)', '(no note)'];
+  var V = 'A', W = 'haechan', K = false, st;
+  function reset() {
+    st = { cells: [null, null, null, null, null], yen: 3000, note: 0, step: 'pack' };
+    F.className = 'frame'; $('lidnote').textContent = ''; clearCv();
+    $('hk').textContent = 'Late night · the dorm kitchen'; $('hb').textContent = 'Pack a lunch';
+    paint();
+  }
+  function yen(n) { return '¥' + n.toLocaleString('en-US'); }
+  function nextCell() { return st.cells[0] === null ? -1 : st.cells.indexOf(null, 1); }
+  function paint() {
+    $('yen').textContent = yen(st.yen);
+    var nb = st.cells[0] === null;
+    $('shelf').innerHTML = '<span class="h">Rice side</span>' + FOOD.filter(function (f) { return f[2]; }).map(foodBtn).join('') + '<span class="h">Corners</span>' + FOOD.filter(function (f) { return !f[2]; }).map(foodBtn).join('');
+    function foodBtn(f) { var full = f[2] ? !nb : st.cells.indexOf(null, 1) < 0; return '<button type="button" class="food' + (full || st.yen < f[3] || st.step !== 'pack' ? ' no' : '') + '" data-f="' + f[0] + '" style="--c:' + f[4] + '"><i></i>' + f[1] + '<small>' + yen(f[3]) + '</small></button>'; }
+    $('bento').innerHTML = st.cells.map(function (c, k) { var f = c && FD[c]; return '<button type="button" class="cell' + (k === 0 ? ' base' : '') + (f ? ' full' : '') + (c === 'ume' ? ' ume' : '') + (!f && ((k === 0 && nb) || (!nb && k === st.cells.indexOf(null, 1))) ? ' next' : '') + '" data-c="' + k + '" style="--c:' + (f ? f.c : '#000') + '"><i class="blob"></i><i class="ume"></i><span class="lab">' + (f ? f.n : k === 0 ? 'Rice side' : 'Corner') + '</span></button>'; }).join('');
+    $('faces').innerHTML = Object.keys(WHO).map(function (id) { return '<button type="button" data-w="' + id + '" aria-pressed="' + (id === W) + '" aria-label="' + WHO[id].n + '" style="background-image:url(' + face(id, 'neutral') + ')"></button>'; }).join('');
+    var w = WHO[W], likes = w.love.map(function (x) { return FD[x].n; }), hates = w.hate.map(function (x) { return FD[x].n; });
+    var lk = K || st.learned && st.learned[W];
+    $('card').innerHTML = '<h3>' + w.n + '</h3><div class="k2">Things Solar knows</div><ul>' + (W === 'aigis' ? '<li>' + (lk ? 'Doesn\'t eat. Likes how it looks.' : '?') + '</li>' : '<li class="' + (lk ? '' : 'q') + '">Loves: ' + (lk ? likes.join(', ') : '?') + '</li><li class="' + (lk ? '' : 'q') + '">Won\'t touch: ' + (lk ? hates.join(', ') : '?') + '</li>') + '</ul><div class="k2">Note on the lid</div><div class="notes2">' + NOTES.map(function (n, k) { return '<button type="button" data-n="' + k + '" aria-pressed="' + (k === st.note) + '">' + n + '</button>'; }).join('') + '</div><img src="' + face(W, 'happy') + '" alt="">';
+    var full = st.cells.every(Boolean), p = $('pad');
+    if (st.step === 'pack') p.innerHTML = '<span class="hint">' + (full ? 'Full. Put the lid on?' : 'Tap food to fill the next spot. Tap a spot to empty it.') + '</span><button type="button" id="lidb"' + (full ? '' : ' disabled') + '>' + (V === 'C' ? 'Lid on, then draw' : 'Lid on and wrap it') + '</button><button type="button" class="alt" id="clr">Empty it</button>';
+    else if (st.step === 'draw') p.innerHTML = '<span class="hint">Drag on the lid to draw in ketchup.</span><button type="button" id="wrap">Wrap it</button><button type="button" class="alt" id="wipe">Wipe it</button>';
+    else p.innerHTML = '<span class="hint">Wrapped and in the fridge with ' + w.n + '\'s name on it.</span><button type="button" id="noon">Next day: noon</button>';
+    wire();
+  }
+  function wire() {
+    $('shelf').querySelectorAll('[data-f]').forEach(function (b) { b.onclick = function () { add(b.dataset.f); }; });
+    $('bento').querySelectorAll('[data-c]').forEach(function (b) { b.onclick = function () { if (st.step !== 'pack') return; var k = +b.dataset.c, c = st.cells[k]; if (!c) return; st.yen += FD[c].p; st.cells[k] = null; paint(); }; });
+    $('faces').querySelectorAll('[data-w]').forEach(function (b) { b.onclick = function () { W = b.dataset.w; paint(); }; });
+    $('card').querySelectorAll('[data-n]').forEach(function (b) { b.onclick = function () { st.note = +b.dataset.n; paint(); }; });
+    var l = $('lidb'); if (l) l.onclick = lidOn;
+    var c = $('clr'); if (c) c.onclick = function () { st.cells.forEach(function (x) { if (x) st.yen += FD[x].p; }); st.cells = [null, null, null, null, null]; paint(); };
+    var w = $('wrap'); if (w) w.onclick = wrapIt;
+    var wp = $('wipe'); if (wp) wp.onclick = clearCv;
+    var n = $('noon'); if (n) n.onclick = noon;
+  }
+  function add(id) {
+    var f = FD[id]; if (st.yen < f.p) return;
+    var k = f.base ? (st.cells[0] === null ? 0 : -1) : st.cells.indexOf(null, 1);
+    if (k < 0) return;
+    st.cells[k] = id; st.yen -= f.p; paint();
+  }
+  function lidOn() {
+    var n = NOTES[st.note]; $('lidnote').textContent = n === '(no note)' ? '' : n;
+    F.classList.add('lidon');
+    if (V === 'C') { st.step = 'draw'; sizeCv(); } else return wrapIt();
+    paint();
+  }
+  function wrapIt() { st.step = 'done'; st.lid = V === 'C' && drew ? $('cv').toDataURL() : null; F.classList.add('lidon', 'wrapped'); toast('Wrapped'); paint(); }
+  // ketchup on the lid
+  var cv = $('cv'), cx = cv.getContext('2d'), down = false, drew = false, last;
+  function sizeCv() { var r = cv.getBoundingClientRect(); cv.width = Math.max(10, r.width); cv.height = Math.max(10, r.height); clearCv(); }
+  function clearCv() { cx.clearRect(0, 0, cv.width, cv.height); drew = false; }
+  function pt(e) { var r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+  cv.addEventListener('pointerdown', function (e) { if (st.step !== 'draw') return; down = true; last = pt(e); cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', function (e) { if (!down) return; var p = pt(e); cx.strokeStyle = '#d7102c'; cx.lineWidth = Math.max(4, cv.width / 60); cx.lineCap = 'round'; cx.lineJoin = 'round'; cx.shadowColor = 'rgba(0,0,0,.35)'; cx.shadowOffsetY = 2; cx.beginPath(); cx.moveTo(last[0], last[1]); cx.lineTo(p[0], p[1]); cx.stroke(); last = p; drew = true; });
+  ['pointerup', 'pointercancel'].forEach(function (t) { cv.addEventListener(t, function () { down = false; }); });
+  function score() {
+    var w = WHO[W], s = 0, loved = [], hated = [];
+    st.cells.forEach(function (c) { if (w.love.indexOf(c) >= 0) { s += 2; if (loved.indexOf(c) < 0) loved.push(c); } if (w.hate.indexOf(c) >= 0) { s -= 2; if (hated.indexOf(c) < 0) hated.push(c); } });
+    if (st.note < 2) s += 1;
+    return { s: s, loved: loved, hated: hated };
+  }
+  function boxHtml(cells) { return '<div class="bento">' + cells.map(function (c, k) { var f = FD[c]; return '<span class="cell full' + (k === 0 ? ' base' : '') + (c === 'ume' ? ' ume' : '') + '" style="--c:' + f.c + '"><i class="blob"></i><i class="ume"></i><span class="lab">' + f.n + '</span></span>'; }).join('') + '</div>'; }
+  function noon() {
+    var w = WHO[W], r = score(), sv = $('say');
+    F.classList.add('noon'); F.classList.remove('lidon', 'wrapped');
+    $('hk').textContent = 'Next day · noon · the roof'; $('hb').textContent = w.n + ' opens it';
+    $('them').src = face(W, r.hated.length ? 'surprised' : 'happy');
+    $('open').innerHTML = boxHtml(st.cells) + (st.lid ? '<div class="lid2"><img src="' + st.lid + '" alt=""></div>' : '');
+    var line = W === 'aigis' ? w.open + ' ' + w.good : w.open + ' ' + (r.hated.length ? w.bad : r.s >= 3 ? w.good : 'It\'s good. It\'s really good.');
+    if (st.lid) line += ' ' + w.drawn;
+    var notes = r.loved.map(function (x) { return 'Loves ' + FD[x].n; }).concat(r.hated.map(function (x) { return 'won\'t touch ' + FD[x].n; }));
+    st.learned = st.learned || {}; st.learned[W] = true;
+    sv.innerHTML = '<p><span class="s">' + w.n + '</span>' + line + '</p><div class="res">' + (r.s >= 3 || W === 'aigis' ? '♪♪' : '♪') + (notes.length ? ' · Solar learned: ' + notes.join(', ') : W === 'aigis' ? ' · Solar learned: she likes how it looks' : '') + '</div><div class="acts">' + (V === 'B' ? '<button type="button" id="back">The day after</button>' : '') + '<button type="button" class="alt" id="again">Pack another</button></div>';
+    $('them').classList.toggle('x', false);
+    var b = $('back'); if (b) b.onclick = backDay;
+    $('again').onclick = function () { var keep = st.learned; reset(); st.learned = keep; paint(); };
+  }
+  function backDay() {
+    var w = WHO[W];
+    $('hk').textContent = 'The day after · noon'; $('hb').textContent = w.n + '\'s box';
+    $('them').src = face(W, 'flustered');
+    $('open').innerHTML = boxHtml(w.back.cells);
+    $('say').innerHTML = '<p><span class="s">' + w.n + '</span>' + w.back.line + '</p><div class="res">♪ · ' + w.n + '\'s box goes in the album</div><div class="acts"><button type="button" class="alt" id="again">Pack another</button></div>';
+    $('again').onclick = function () { var keep = st.learned; reset(); st.learned = keep; paint(); };
+  }
+  function toast(t) { var e = $('toast'); e.textContent = t; e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); }
+  document.querySelectorAll('[data-v]').forEach(function (b) { b.onclick = function () { V = b.dataset.v; document.querySelectorAll('[data-v]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); reset(); }; });
+  $('knows').onclick = function () { K = !K; this.setAttribute('aria-pressed', K); paint(); };
+  reset();
+})();
+</script>
+</body>
+</html>

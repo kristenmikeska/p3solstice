@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Both Lives</title>
+<!-- DESIGN MOCKUP ONLY (Nov 28 2026). Card 28 (bonds): the people from the other lives remembering, in a hangout. A two-world
+     character says something that belongs to another life (Syracuse, Incheon, Seoul) and their face double-exposes with
+     that life's face. Solar picks which "her" answers. A: double exposure (the talk). B: keepsakes (Solar shows them a small
+     thing from one of her lives; someone who wasn't there asks her to tell them). The lives bars count what they share.
+     People: Haechan (Syracuse + Incheon), Jungwon (Incheon + Seoul), Chaewon (every life), Akihiko (only here) for contrast.
+     Every line is a mood sample written for this page, not story. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.frame .bgi { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; filter: sepia(.55) hue-rotate(-35deg) saturate(1.6) brightness(.42); transition: filter .6s; }
+.frame.slip .bgi { filter: sepia(.9) hue-rotate(-50deg) saturate(2.6) brightness(.3) blur(2px); }
+.who { position: absolute; z-index: 3; left: 14cqw; bottom: 0; height: 82cqh; aspect-ratio: 1; }
+.who img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; transition: opacity .7s, transform .9s var(--swing), filter .7s; }
+.who img.ghost { opacity: 0; mix-blend-mode: screen; filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(3) brightness(.9) contrast(1.2); transform: translate(2.5cqw, -1cqh) scale(.97); }
+.frame.slip .who img.ghost { opacity: .55; animation: drift 4s ease-in-out infinite; }
+.frame.slip .who img.now { opacity: .8; }
+@keyframes drift { 50% { transform: translate(1.5cqw, -.4cqh) scale(.97); } }
+.lifetag { position: absolute; z-index: 5; left: 6cqw; top: 6cqh; padding: 1cqh 1.6cqw .8cqh; background: var(--bone); color: var(--ink); font: italic 900 3.4cqh/1 var(--loud); letter-spacing: .16em; text-transform: uppercase; transform: rotate(-4deg) scale(0); transition: transform .35s var(--tick); clip-path: polygon(0 6%, 100% 0, 97% 100%, 2% 94%); }
+.frame.slip .lifetag { transform: rotate(-4deg) scale(1); }
+.name { position: absolute; z-index: 5; left: 3cqw; top: 14cqh; font: italic 900 6cqh/.9 var(--loud); text-transform: uppercase; text-shadow: .4cqh .4cqh 0 var(--crim); }
+.me { position: absolute; z-index: 6; right: 30cqw; bottom: 32cqh; width: 15cqh; height: 15cqh; border-radius: 50%; border: .4cqh solid var(--red); background: 50% 18% / 170% no-repeat var(--ink); transition: background-image .4s; }
+.me small { position: absolute; left: 50%; bottom: -2.8cqh; transform: translateX(-50%); white-space: nowrap; font: italic 800 1.5cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; color: var(--ash); }
+
+.lives { position: absolute; z-index: 6; right: 2.4cqw; top: 3cqh; width: 24cqw; padding: 1.6cqh 1.4cqw; background: rgba(10, 3, 4, .9); border-top: .6cqh solid var(--red); }
+.lives h4 { margin: 0 0 1.2cqh; font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--red2); }
+.lv { margin-bottom: 1.4cqh; }
+.lv b { display: flex; justify-content: space-between; font: italic 900 2.4cqh/1 var(--loud); text-transform: uppercase; }
+.lv b span { font: 600 1.4cqh/1 var(--body); letter-spacing: .14em; color: var(--ash); align-self: end; }
+.lv .bar { display: flex; gap: .4cqw; margin-top: .6cqh; }
+.lv .bar i { flex: 1; height: 1.6cqh; background: var(--blood); transform: skewX(-20deg); transition: background .3s; }
+.lv .bar i.on { background: var(--red2); box-shadow: 0 0 1cqh var(--red); }
+.lv .bar i.heard { background: repeating-linear-gradient(90deg, var(--ash) 0 3px, transparent 3px 6px); }
+.lv.no b { color: var(--ash); }
+.lv.lit { animation: lit .6s var(--tick); }
+@keyframes lit { 40% { transform: translateX(-1cqw); } }
+
+.keeps { position: absolute; z-index: 7; right: 2.4cqw; top: 46cqh; width: 24cqw; display: none; flex-direction: column; gap: .8cqh; }
+.frame.vB .keeps { display: flex; }
+.keep { display: grid; grid-template-columns: 6cqh 1fr; gap: .8cqw; align-items: center; padding: .8cqh .8cqw; background: #ece2d8; color: var(--ink); transform: rotate(-1deg); clip-path: polygon(0 0, 100% 3%, 98% 100%, 1% 96%); }
+.keep:nth-child(even) { transform: rotate(1.2deg); }
+.keep:hover, .keep:focus-visible { background: var(--bone); transform: rotate(0) scale(1.03); }
+.keep.used { opacity: .45; }
+.keep i { width: 6cqh; height: 6cqh; background: var(--clot); border: .3cqh dashed var(--crim); display: grid; place-items: center; font: italic 900 1.1cqh/1 var(--loud); color: var(--bone); text-align: center; letter-spacing: .06em; }
+.keep b { font: italic 900 1.9cqh/1.05 var(--loud); text-transform: uppercase; }
+.keep span { display: block; font: 600 1.35cqh/1.2 var(--body); color: #5a3a36; }
+
+.box { position: absolute; z-index: 8; left: 3cqw; right: 28cqw; bottom: 3cqh; min-height: 23cqh; padding: 1.8cqh 2cqw; background: rgba(10, 3, 4, .95); border-left: .6cqw solid var(--red); clip-path: polygon(0 4%, 100% 0, 99% 100%, 0 96%); }
+.box .sp { font: italic 900 2.3cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; color: var(--red2); }
+.box p { margin: .8cqh 0 0; font: italic 500 2.6cqh/1.4 var(--body); }
+.box .acts { display: flex; flex-wrap: wrap; gap: .8cqw; margin-top: 1.4cqh; }
+.box .acts button { padding: 1cqh 1.4cqw .8cqh; font: italic 900 2cqh/1 var(--loud); letter-spacing: .05em; background: var(--crim); clip-path: polygon(0 0, 100% 0, 95% 100%, 0 100%); }
+.box .acts button:hover, .box .acts button:focus-visible { background: var(--bone); color: var(--ink); }
+.box .acts button.alt { background: #1e0d0a; }
+
+@media (max-width: 720px) {
+  .who { left: -4cqw; height: 50cqh; bottom: 30cqh; } .name { top: 8cqh; left: 4cqw; font-size: 3.6cqh; } .lifetag { top: 3cqh; left: 4cqw; font-size: 2.2cqh; }
+  .lives { width: 40cqw; top: 2cqh; padding: 1cqh 2cqw; } .lv b { font-size: 1.6cqh; } .lv b span { font-size: 1cqh; } .lv { margin-bottom: .8cqh; }
+  .keeps { width: 40cqw; top: 30cqh; } .keep b { font-size: 1.3cqh; } .keep span { display: none; } .keep i { width: 4cqh; height: 4cqh; font-size: .8cqh; }
+  .me { right: 4cqw; bottom: 30cqh; width: 8cqh; height: 8cqh; } .frame.vB .me { display: none; }
+  .box { right: 3cqw; min-height: 0; padding: 1.2cqh 3cqw; } .box p { font-size: 1.8cqh; } .box .acts button { font-size: 1.5cqh; } .box .sp { font-size: 1.6cqh; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="./">‹ All ideas</a>
+  <span class="kick">Equinox · idea 28 · bonds · the other lives</span>
+  <h1>Both <span>lives</span></h1>
+  <p>Everyone remembers. In private, the people who lived more than one life with Solar let the other ones slip through: a habit, a smell, a place. Their face double-exposes with who they were there, and Solar chooses which of her answers. The bars count what the two of them share.</p>
+</header>
+<main class="wrap">
+  <div class="frame vA" id="F">
+    <img class="bgi" id="bgi" src="" alt="">
+    <div class="who"><img class="now" id="now" src="" alt=""><img class="ghost" id="ghost" src="" alt=""></div>
+    <span class="lifetag" id="lifetag">Syracuse</span>
+    <span class="name" id="name">Haechan</span>
+    <span class="me" id="me"><small id="meLbl">Solar · here</small></span>
+    <div class="lives" id="lives"></div>
+    <div class="keeps" id="keeps"></div>
+    <div class="box" id="box"></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl"><span class="lbl">Show</span>
+    <button type="button" data-v="A" aria-pressed="true">A · Double exposure</button>
+    <button type="button" data-v="B" aria-pressed="false">B · Keepsakes</button>
+  </div>
+  <div class="ctrl" id="whoBtns"><span class="lbl">With</span></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>Kat's rule: anyone who lived two worlds remembers both, and in private with Solar talks openly about the other one. This turns that into something you can see and play. When a line belongs to another life, the screen goes red and soft, the life's name lands, and their face from that world floats over this one.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>Double exposure:</strong> Solar answers as the girl from Syracuse, Incheon or Seoul, or just as herself here. Answering from a life they shared fills that bar and her own face changes to match. Answering from a life they never had leaves them standing outside it.</li>
+      <li><b class="opt">B</b><strong>Keepsakes:</strong> Solar carries one small thing from each life. Show one to someone who was there and they remember out loud. Show it to someone who wasn't, and they ask her to tell them about it. That fills the bar too, hatched: heard about, not lived.</li>
+    </ul>
+    <p>Try Akihiko for contrast: he only has this life with her, and that's its own kind of scene. Haechan is the default because he's there all year.</p>
+    <p class="art">Who lived which life follows the cast plan. Every line is a mood sample for this page, not story.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none to try it (every world's faces exist). 8 to finish:</p>
+    <ul>
+      <li><b class="opt">1</b>Four keepsake pictures, transparent: a too-big college hoodie folded small (Syracuse), a soft paper ferry ticket (Incheon), a school council pin (Seoul), a Gekkoukan uniform button (here).</li>
+      <li><b class="opt">2</b>Four "double exposure" CGs for the strongest moments: Haechan, Jungwon, Chaewon and one more, each painted as two photographs of the same person laid over each other, one from this year and one from another life, blood-red and grainy.</li>
+    </ul>
+    <p><strong>Code:</strong> small to medium. A scene-line option (`life: 'syr' | 'inc' | 'seoul'`) that triggers the ghost face from that world's portraits and the red slip, a "lives" count per link stored as flags, and a keepsake pocket (four items) with one reaction per person per life.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>
+      1. A (the slip in normal talks) or B (keepsakes as their own thing), or A everywhere and B once per person?<br>
+      2. Should the lives bars do anything (a perk, a line at the end), or stay a keepsake to look at?<br>
+      3. Ghost faces: their portrait from that world as it is, or a new painted version that looks like an old photo?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var P = '../../assets/femc/', F = document.getElementById('F'), RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var LIFE = { syr: 'Syracuse', inc: 'Incheon', seoul: 'Seoul', here: 'Here' };
+  var SOLAR = { syr: 'solar-runners', inc: 'solar-strangers', seoul: 'solar-hoax', here: 'solar-equinox' };
+  var KEEP = { syr: ['Hoodie', 'A college hoodie, two sizes too big'], inc: ['Ferry ticket', 'Soft from a pocket, the date rubbed off'], seoul: ['Council pin', 'A school council pin, a little bent'], here: ['A button', 'Off a Gekkoukan blazer'] };
+  var SAY = { syr: 'Some things came with me from Syracuse. That one, apparently.', inc: 'In Incheon I’d have said the same thing. Quieter.', seoul: 'That’s such a Seoul thing to say. I’d know.', here: 'I’m here now. That’s the one I’m answering from.' };
+  var PEOPLE = {
+    haechan: { n: 'Haechan', dir: 'haechan-equinox', bg: 'kirijo-guesthouse-roof-night', lives: ['syr', 'inc', 'here'], ghost: { syr: 'haechan-runners', inc: 'haechan-strangers' },
+      lines: [{ l: 'syr', t: 'You still pull your sleeves over your hands when it’s cold. You did that in Syracuse too. Every winter.' },
+        { l: 'inc', t: 'The harbor used to smell like this at night. Salt and diesel. You never minded it.' },
+        { l: 'here', t: 'I’m not losing count of you again. That’s all. Eat your food.' }],
+      no: '…I was never there. Tell me who you were. I want all of them.' },
+    jungwon: { n: 'Jungwon', dir: 'jungwon-equinox', bg: 'school-library', lives: ['inc', 'seoul', 'here'], ghost: { inc: 'jungwon-strangers', seoul: 'jungwon-hoax' },
+      lines: [{ l: 'seoul', t: 'I still write the date in the corner of every page. The way the council did it.' },
+        { l: 'inc', t: 'You used to wait at the top of the stairs. I counted them on the way up, every time.' },
+        { l: 'here', t: 'Third-years here get so much homework. I keep reaching for a folder that isn’t mine.' }],
+      no: 'Syracuse. I wasn’t there. I hate that a little.' },
+    chaewon: { n: 'Chaewon', dir: 'chaewon', bg: 'eqx-cafe-terrace-evening', lives: ['syr', 'inc', 'seoul', 'here'], ghost: { syr: 'chaewon-runners', inc: 'chaewon-strangers', seoul: 'chaewon-hoax' },
+      lines: [{ l: 'syr', t: 'You owe me a coffee from Syracuse. With interest.' },
+        { l: 'inc', t: 'The you in Incheon was so serious. I liked her. I like this one too.' },
+        { l: 'seoul', t: 'In Seoul you never once came to a rehearsal. Just saying.' },
+        { l: 'here', t: 'Five of us remember everything. It’s loud in my head. Is it loud in yours?' }],
+      no: '' },
+    akihiko: { n: 'Akihiko', dir: 'akihiko-equinox', bg: 'eqx-station-boxing-gym', lives: ['here'], ghost: {},
+      lines: [{ l: 'here', t: 'Last year you beat me up the dorm stairs. Once. Don’t look so smug.' },
+        { l: 'here', t: 'You’ve got that look again. Like you’re somewhere else.' },
+        { l: 'here', t: 'Rematch. Tomorrow, six a.m. You’re not getting out of it.' }],
+      no: 'I only know you from here. That’s enough for me. Is it enough for you?' }
+  };
+  var v = 'A', who = 'haechan', fill, heard, li, used;
+  function pf(dir, e) { return P + 'portraits/' + dir + '/' + (e || 'neutral') + '.webp'; }
+  function face(e) { document.getElementById('now').src = pf(PEOPLE[who].dir, e); }
+  function me(l) { document.getElementById('me').style.backgroundImage = 'url(' + pf(SOLAR[l], 'neutral') + ')'; document.getElementById('meLbl').textContent = 'Solar · ' + LIFE[l]; }
+  function slip(l) {
+    var p = PEOPLE[who], g = p.ghost[l];
+    if (l === 'here' || !g) { F.classList.remove('slip'); return; }
+    document.getElementById('ghost').src = pf(g, 'neutral'); document.getElementById('lifetag').textContent = LIFE[l]; F.classList.add('slip');
+  }
+  function paintLives(lit) {
+    var p = PEOPLE[who];
+    document.getElementById('lives').innerHTML = '<h4>Lives with ' + p.n + '</h4>' + Object.keys(LIFE).map(function (l) {
+      var has = p.lives.indexOf(l) >= 0;
+      return '<div class="lv' + (has ? '' : ' no') + (lit === l ? ' lit' : '') + '"><b>' + LIFE[l] + '<span>' + (has ? 'shared' : heard[l] ? 'heard about' : 'wasn’t there') + '</span></b><div class="bar">' +
+        [0, 1, 2, 3].map(function (k) { return '<i class="' + (k < fill[l] ? 'on' : k < fill[l] + heard[l] ? 'heard' : '') + '"></i>'; }).join('') + '</div></div>'; }).join('');
+  }
+  function say(sp, text, acts) {
+    var b = document.getElementById('box');
+    b.innerHTML = (sp ? '<div class="sp">' + sp + '</div>' : '') + '<p>' + text + '</p><div class="acts">' + acts.map(function (a, i) { return '<button type="button" data-i="' + i + '"' + (a.alt ? ' class="alt"' : '') + '>' + a.t + '</button>'; }).join('') + '</div>';
+    b.querySelectorAll('[data-i]').forEach(function (x) { x.onclick = function () { acts[+x.dataset.i].go(); }; });
+  }
+  function start() {
+    var p = PEOPLE[who]; fill = { syr: 0, inc: 0, seoul: 0, here: 0 }; heard = { syr: 0, inc: 0, seoul: 0, here: 0 }; li = 0; used = {};
+    document.getElementById('bgi').src = P + 'bg/' + p.bg + '.webp'; document.getElementById('name').textContent = p.n;
+    F.classList.remove('slip'); face('neutral'); me('here'); paintLives(); paintKeeps();
+    if (v === 'A') line(); else say('', 'You have four small things in your pocket. One from each of you.', []);
+  }
+  // A
+  function line() {
+    var p = PEOPLE[who];
+    if (li >= p.lines.length) { F.classList.remove('slip'); face('happy'); return say('', 'The talk drifts back to here and now. Some of it stays with you both.', [{ t: 'Again', go: start }]); }
+    var L = p.lines[li]; slip(L.l); face(L.l === 'here' ? 'neutral' : 'happy');
+    say(p.n, L.t, Object.keys(LIFE).map(function (l) { return { t: l === 'here' ? 'Answer as yourself, here' : 'Answer as Syracuse’s Solar'.replace('Syracuse', LIFE[l]), alt: l === 'here', go: function () { reply(L, l); } }; }));
+  }
+  function reply(L, l) {
+    var p = PEOPLE[who], has = p.lives.indexOf(l) >= 0; me(l);
+    if (has) { fill[l] = Math.min(4, fill[l] + (l === L.l ? 2 : 1)); face(l === L.l ? 'happy' : 'neutral'); paintLives(l); slip(l); say('Solar', SAY[l] + (l === L.l ? '' : ' <span style="color:var(--ash)">(Not the life he meant. Close enough.)</span>'.replace(' he ', who === 'chaewon' ? ' she ' : ' he ')), [{ t: 'Next', go: function () { li++; line(); } }]); }
+    else { face(p.dir === 'akihiko-equinox' ? 'sad' : 'surprised'); F.classList.remove('slip'); paintLives();
+      say(p.n, p.no || '…', [{ t: '(Tell them about it.)', go: function () { heard[l] = Math.min(4 - fill[l], heard[l] + 1); paintLives(l); face('neutral'); say('', 'You tell them. They listen like it’s a place they might visit someday.', [{ t: 'Next', go: function () { li++; line(); } }]); } },
+        { t: 'Never mind.', alt: true, go: function () { li++; line(); } }]); }
+  }
+  // B
+  function paintKeeps() {
+    document.getElementById('keeps').innerHTML = Object.keys(KEEP).map(function (l) {
+      return '<button type="button" class="keep' + (used[l] ? ' used' : '') + '" data-k="' + l + '"><i>art to make</i><div><b>' + KEEP[l][0] + '</b><span>' + KEEP[l][1] + '</span></div></button>'; }).join('');
+  }
+  document.getElementById('keeps').addEventListener('click', function (e) {
+    var k = e.target.closest('[data-k]'); if (!k || v !== 'B') return; var l = k.dataset.k, p = PEOPLE[who], has = p.lives.indexOf(l) >= 0; used[l] = true; paintKeeps(); me(l);
+    if (has) { var L = p.lines.filter(function (x) { return x.l === l; })[0] || p.lines[p.lines.length - 1];
+      fill[l] = Math.min(4, fill[l] + 2); slip(l); face('happy'); paintLives(l);
+      say(p.n, '<span style="color:var(--ash)">They turn it over in their hands. </span>' + L.t, [{ t: 'Put it away', alt: true, go: function () { F.classList.remove('slip'); face('neutral'); say('', 'Show them something else?', []); } }]); }
+    else { F.classList.remove('slip'); face('surprised'); paintLives();
+      say(p.n, (p.no || '…') + ' <span style="color:var(--ash)">(' + KEEP[l][0].toLowerCase() + ')</span>', [{ t: '(Tell them where it’s from.)', go: function () { heard[l] = Math.min(4, heard[l] + 2); face('happy'); paintLives(l); say('', 'By the end they could find the place on a map. They ask to hold it again.', []); } }]); }
+  });
+  var wb = document.getElementById('whoBtns');
+  Object.keys(PEOPLE).forEach(function (id) { var b = document.createElement('button'); b.type = 'button'; b.dataset.w = id; b.textContent = PEOPLE[id].n; b.setAttribute('aria-pressed', id === who); wb.appendChild(b); });
+  function press(sel, el) { document.querySelectorAll(sel).forEach(function (y) { y.setAttribute('aria-pressed', y === el); }); }
+  wb.addEventListener('click', function (e) { var b = e.target.closest('[data-w]'); if (!b) return; who = b.dataset.w; press('[data-w]', b); start(); });
+  document.querySelectorAll('[data-v]').forEach(function (b) { b.onclick = function () { v = b.dataset.v; press('[data-v]', b); F.classList.remove('vA', 'vB'); F.classList.add('v' + v); start(); }; });
+  start();
+})();
+</script>
+</body>
+</html>
