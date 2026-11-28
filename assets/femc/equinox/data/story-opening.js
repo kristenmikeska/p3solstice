@@ -78,7 +78,7 @@
         { n: "She left it. Mitsuru saw her leave it, and something in her face eased, a quarter of an inch, and she went back to her coffee. Some things you only asked after breakfast." }
       ] }
     ] },
-    { s: 'akihiko', f: 'neutral', t: "I'll walk you to the gate. I'm not in classes. I'm not anything this year, apparently." },
+    { s: 'akihiko', f: 'neutral', t: "I'll walk you to the gate. My first lecture's not till eleven. I wasn't supposed to have lectures this year at all." },
     { s: 'junpei', f: 'surprised', t: "Wait, Aki-senpai, I thought you were going abroad? The training thing? You were all—" },
     { s: 'akihiko', f: 'neutral', t: "I postponed it." },
     { s: 'junpei', f: 'neutral', t: "...Since when?" },

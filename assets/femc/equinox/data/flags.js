@@ -285,7 +285,13 @@ window.FEMC_GAME_FLAGS = {
     'eqx-bd-yunjin-mud', 'eqx-bd-jaesang-key', 'eqx-bd-fuuka-egg', 'eqx-bd-eunchae-candid', 'eqx-bd-eunchae-both',
     'eqx-bd-chenle-everyone', 'eqx-bd-kim-sang', 'eqx-bd-sunghoon-ice', 'eqx-bd-niki-ate', 'eqx-bd-niki-sang',
     'eqx-bd-taejoon-stirred', 'eqx-bd-taejoon-carried', 'eqx-bd-mitsuru-folder', 'eqx-bd-mitsuru-roof', 'eqx-bd-jungwon-off',
-    'eqx-bd-jungwon-can', 'eqx-bd-saori-read', 'eqx-bd-saori-three', 'eqx-bd-jaehyun-ran', 'eqx-bd-jaehyun-counted'],
+    'eqx-bd-jungwon-can', 'eqx-bd-saori-read', 'eqx-bd-saori-three', 'eqx-bd-jaehyun-ran', 'eqx-bd-jaehyun-counted',
+    // School days (data/school-days.js; only that file reads them: eqx-sd-club-member on 2/2, eqx-sd-reel-filmed on 2/25).
+    'eqx-sd-budget-happy', 'eqx-sd-hems-listed', 'eqx-sd-reel-filmed', 'eqx-sd-pass-given', 'eqx-sd-liner-asked',
+    'eqx-sd-five-six-watched', 'eqx-sd-music-request', 'eqx-sd-column-rumour', 'eqx-sd-first-last-stayed', 'eqx-sd-club-member',
+    'eqx-sd-corner-hanlim', 'eqx-sd-second-asked', 'eqx-sd-bread-split', 'eqx-sd-koromogae-thanked', 'eqx-sd-hometown-written',
+    'eqx-sd-walkthrough-helped', 'eqx-sd-pin-off', 'eqx-sd-parcels-name', 'eqx-sd-listening-request', 'eqx-sd-count-in',
+    'eqx-sd-cram-asked', 'eqx-sd-oni-joke', 'eqx-sd-last-reel-filmed'],
   // The ending's name (Act V: data/endings.js; the flag the 3/5 finale or 12/24 set).
   endingName: f => f['eqx-end-bad'] ? 'it’s only me' : f['eqx-end-equinox'] ? 'sun and moon' : f['eqx-end-R'] ? 'the long way round'
     : f['eqx-end-S'] ? 'before the tide' : f['eqx-end-H'] ? 'a life nobody arranged' : 'here, again'

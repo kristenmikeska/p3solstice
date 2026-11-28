@@ -196,7 +196,7 @@
   // ── 1/8 · third term ────────────────────────────────────────────────────────────────────────────────────────────────
   // Third term opens on Saturday 1/8. Lunch is free (1/8's ranks open after school and in the evening).
   { id: 'eqx-bt3-third', date: '1/8', slot: 'lunch', consumes: true, title: 'third term', place: 'Gekkoukan High · Classroom 3-F', time: 'Lunchtime',
-    cast: { solar: 'Solar', yukari: 'Yukari', junpei: 'Junpei', fuuka: 'Fuuka', aigis: 'Aigis', bunkichi: 'Bunkichi', haechan: 'Haechan' },
+    cast: { solar: 'Solar', yukari: 'Yukari', junpei: 'Junpei', fuuka: 'Fuuka', aigis: 'Aigis', bunkichi: 'Bunkichi', haechan: 'Haechan', hanni: 'Hanni' },
     scene: [
     { place: 'Gekkoukan High · Classroom 3-F', time: 'Lunchtime', bg: 'gekkoukan-classroom-day', music: 'school' },
     { n: "School started again on a Saturday, which everyone agreed was a crime, and it started the way it always did, which was the worst part. The same bell. The same smell of floor wax and wet umbrellas and the radiator under the window burning dust off itself for the first time in two weeks. The homeroom teacher with his glasses on a cord came in and opened the register on his arm and read it, surname by surname, and got to her, and said *and, ah,* and looked at the empty box for a second as if it might have filled in over the holidays, and moved on." },
@@ -212,11 +212,12 @@
     { n: "Ms. Ichijo didn't touch any of it. Solar watched her, all lesson, walk round the edges of his things the way you'd walk round a sleeping person in a room. She didn't know why she was doing it. Her body did." },
     // BG: eqx-occult-room-winter — Gekkoukan's occult classroom in January daylight: a skull on a shelf, a sun-faded pentagram poster, a stack of old brown books on the windowsill with the top one face down and open; desks in rows, nobody in them.
     { place: 'Gekkoukan High · Classroom 3-F', time: 'Lunchtime', bg: 'gekkoukan-classroom-day', music: 'school', soft: true },
-    { n: "At lunch they pushed four desks together by the window, the way they'd done since April, the way they'd done in another year before that." },
+    { n: "At lunch they pushed four desks together by the window, the way they'd done since April, the way they'd done in another year before that. Hanni and Hyein dragged two more onto the end without asking, the way they'd done since the middle of April, and Minji sat sideways on Hyein's chair with her knees up and her bento balanced on them, and nobody had to say whose seat was whose anymore." },
     { n: "Junpei had a convenience-store bento and a new pair of headphones round his neck that he hadn't mentioned and that Yukari had clearly bought him. He was making jokes again. Smaller ones. He'd stopped for three days after the tin, the longest anybody had ever heard him go, and when he'd started again it was carefully, like someone walking on a leg they weren't sure had healed." },
     { s: 'junpei', f: 'neutral', t: "So, real talk. Third term. Final stretch. Who's crying at graduation? I'm opening a book. I've got Fuuka at two to one, Yuka-tan at evens, myself at, like, a thousand to one, because I'm a rock. I'm a rock, Yukari. Don't look at me like that." },
     { s: 'yukari', f: 'neutral', t: "You cried at the end of a dog food advert on Thursday." },
     { s: 'junpei', f: 'serious', t: "That dog was going home, Yukari. To his family. After a long journey. You don't get to use that against me." },
+    { s: 'hanni', f: 'neutral', t: "Put me down at evens too. I cried at the same advert. Hyein cried at the dog's little bowl." },
     { n: "Fuuka laughed, a little, and then didn't, and Solar saw her look down at the floor. Not at her lunch. At the floor itself, the scuffed lino between the desk legs, the way you'd look at something on it." },
     { s: 'solar', f: 'neutral', t: "Fuuka?" },
     { s: 'fuuka', f: 'neutral', t: "...Sorry. It's nothing. It's just. I can hear it from here now. In the daytime. I couldn't before." },
@@ -262,7 +263,7 @@
     cast: { solar: 'Solar', yunjin: 'Yunjin', bunkichi: 'Bunkichi', mitsuko: 'Mitsuko' },
     scene: [
     { place: 'Iwatodai Strip', time: 'After School', bg: 'shopping-street', music: 'tender' },
-    { n: "Yunjin walked her home from school on Fridays now. Nobody had arranged it. Mitsuru's rule was six, always six, nobody anywhere in fewer than six, and on Fridays the rule had a hole in it between the school gate and the strip where the others peeled off to the station and the guesthouse, and Yunjin had started turning up in it. Leaning on the railing by the gate in her long black coat, with her hands in her pockets, as if she happened to be passing a school she didn't go to, every Friday, at exactly ten past four." },
+    { n: "Yunjin walked her home from school on Fridays now. Nobody had arranged it. Mitsuru's rule was six, always six, nobody anywhere in fewer than six, and on Fridays the rule had a hole in it between the school gate and the strip where the others peeled off to the station and the guesthouse, and Yunjin had started turning up in it. Leaning on the railing by the gate in her long black coat over the uniform, with her hands in her pockets, as if her own class hadn't let out twenty minutes before Solar's and she just happened to still be there, every Friday, at exactly ten past four." },
     { n: "She kept her hands in her pockets a lot now. Since December her palms had been doing something nobody could explain: a fine red grit came up in the lines of them, like brick dust, like dried field, and she washed it off at every sink she passed and it came back. It didn't hurt, she said. It just felt like holding something." },
     { s: 'yunjin', f: 'neutral', t: "We're being waved at. Don't look. Okay, look. Old lady. Bookshop. She's waving at you like you owe her money." },
     { n: "It was Mitsuko. Standing in the open door of Bookworms in her apron and cardigan with her hair in its bun, beckoning them across the strip with one small fierce hand." },
