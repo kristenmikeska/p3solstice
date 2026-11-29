@@ -43,7 +43,7 @@
    Fences kept: no title of any book in any line; strangers fences (nothing about Incheon but a kitchen and windows); no
    earthquake; Dark Hour red; Koromaru never hurt or endangered; the protected stay alive; the dead are spoken of only where
    their flags say so.
-   Art wanted (stand-ins used): // BG: eqx-dorm-roof-coats (stand-in iwatodaidorm-roof-planters).
+   Art: eqx-dorm-roof-coats (in, art batch 205, Nov 29; was stand-in iwatodaidorm-roof-planters).
    No { cg } lines (no art exists for these). */
 {
   const KISS_HC = ['eqx-hc-roof-kiss', 'eqx-hc-stayed-night'];
@@ -383,8 +383,8 @@
       { n: "Shinjiro wouldn't let anyone else touch the stove. He did it himself on his knees with a scraper and a face like a man defusing something, and when Miseon came out of the kitchen at noon to let him in he stood up and bowed to her, a short real bow, one cook to another, and she bowed back, and that was the whole of the conversation, and it was enough." }
     ] },
     { n: "Then, at three, Mrs. Kim said the coats." },
-    { place: 'Iwatodai Dorm · Roof', time: 'Daytime', bg: 'iwatodaidorm-roof-planters', music: 'dorm', soft: true },
-    // BG: eqx-dorm-roof-coats — the dorm roof on a clear winter afternoon, a line strung between the planters hung with a long row of winter coats, two people beating one with a carpet beater, dust lifting pale into the low sun.
+    { place: 'Iwatodai Dorm · Roof', time: 'Daytime', bg: 'eqx-dorm-roof-coats', music: 'dorm', soft: true },
+    // BG: eqx-dorm-roof-coats (in, art batch 205, Nov 29) — the dorm roof on a clear winter afternoon, a line strung between the planters hung with a long row of winter coats, two people beating one with a carpet beater, dust lifting pale into the low sun.
     { n: "Every winter coat in the dorm went up to the roof. Mrs. Kim's rule: you beat the coats before the new year, out in the air, in the sun, or you wear the old year's dust out of the door on the first morning. Akihiko and Taejoon strung a line between the planters and the coats went up on it in a long row, twenty-six of them, the wool ones and the down ones and Ken's red one with the hood and Mitsuru's black one and the borrowed ones the mothers had worn up the dorm steps in December; and Junpei found the carpet beater in the cupboard under the stairs, an old cane one shaped like a pretzel, and Akihiko found a tennis racket, and they went down the line." },
     { n: "The first coat Junpei hit was his own." },
     { n: "Dust came off it. Of course it did. A coat is dust. It came off in a soft pale puff and hung in the low sun, glittering, and drifted across the roof toward the river, and Junpei hit it again, grinning, and more came, paler, finer, more than should have come off one coat, out of the seams and the cuffs and the folds of the hood, and he hit it a third time and stopped with the beater up." },

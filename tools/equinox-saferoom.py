@@ -43,6 +43,16 @@ IDS = ['solar', 'haechan', 'akihiko', 'mitsuru', 'yukari', 'junpei', 'aigis', 'k
        'jihoon', 'minji', 'yunjin', 'hyein', 'hanni']
 
 
+def find(name):
+    # top of the folder first; Kat files finished sources into subfolders (Nov 29: 'equinox battle/', 'equinox portraits:sheets/<id>/'),
+    # so fall back to the first match below it (read only, nothing moved)
+    p = SRC / name
+    if p.exists():
+        return p
+    hits = sorted(SRC.rglob(name))
+    return hits[0] if hits else p
+
+
 def ver(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()[:8]
 
@@ -93,19 +103,19 @@ def main():
         prev.mkdir(parents=True, exist_ok=True)
     idx = {'room': {}, 'sit': {}, 'watch': {}}
     for k, q in (('upper', 86), ('deep', 86), ('lip', 92)):
-        p = SRC / f'eq-saferoom-{k}.png'
+        p = find(f'eq-saferoom-{k}.png')
         if p.exists():
             im = Image.open(p)
             save(im.convert('RGBA' if k == 'lip' else 'RGB'), OUT / f'eq-saferoom-{k}.webp', q)
             idx['room'][k] = ver(p)
     for k in ('lantern', 'eyes'):
-        p = SRC / f'eq-saferoom-{k}.png'
+        p = find(f'eq-saferoom-{k}.png')
         if p.exists():
             idx[k] = sheet(p, f'eq-saferoom-{k}')
     shots = []
     for i in IDS:
         for kind in ('lantern', 'wall'):
-            p = SRC / f'eq-sit-{kind}-{i}.png'
+            p = find(f'eq-sit-{kind}-{i}.png')
             if not p.exists():
                 continue
             im = Image.open(p).convert('RGBA')

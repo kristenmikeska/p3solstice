@@ -123,6 +123,26 @@
     if (SEA[k] && !SEA['eqx-' + k]) SEA['eqx-' + k] = SEA[k].slice();
     if (TOD[k] && !TOD['eqx-' + k]) TOD['eqx-' + k] = TOD[k].slice();
   });
+  /* Art batch 205 (Nov 29, 40.72-40.123 but 40.120): Part 3, the same way. The front gate takes its whole year (spring,
+     summer, autumn and snow are all Equinox's now), the shrine its spring, the hallway its festival days, the lounge its rainy
+     nights and Christmas week, the riverside its snow, the rooftop its winter; the park path keeps Solstice's autumn / winter
+     pictures until Equinox has its own. The street, the station platform and the second bridge in the Dark Hour are painted
+     red ('eqx-darkhour-' has no weather; so has the red bridge, below). */
+  const OWN205 = ['aohigepharmacy-outside', 'darkhour-iwatodai-street', 'darkhour-station-platform', 'gekkoukan-classroom-day',
+    'gekkoukan-classroom-evening', 'gekkoukan-culture-festival', 'gekkoukan-gym', 'gekkoukan-nurse-office',
+    'gekkoukan-rooftop-night', 'gekkoukanhigh', 'gekkoukanhigh-autumn', 'gekkoukanhigh-summer', 'gekkoukanhigh-winter',
+    'green-bedroom', 'haechan-bedroom', 'hospital-hallway-day', 'hospital-outside', 'hospital-rooftop',
+    'hospital-treatment-room', 'hospital-ward-night', 'inside-mall', 'iwatodai-riverside-night-snow', 'iwatodai-supermarket',
+    'iwatodaidorm-kitchen-night-cake', 'iwatodaidorm-laundryroom', 'iwatodaidorm-livingroom-christmas',
+    'iwatodaidorm-livingroom-night-rain', 'kirijo-flat', 'location-1', 'moonlightbridge', 'moonlightbridge-night',
+    'naganaki-shrine-festival', 'naganaki-shrine-newyear', 'naganaki-shrine-spring', 'park', 'park-2', 'paulownia-atrium',
+    'paulownia-velvet-door', 'portisland-back-streets', 'portisland-christmas', 'rooftop-day-winter', 'rooftop-evening',
+    'school-entryhallway', 'school-hallway', 'seaside-park-rink-day', 'seaside-park-rink-night', 'shopping-street',
+    'station-platform-day', 'train-car-inside', 'velvetroom-elevator', 'yakushima-ferry'];
+  OWN205.forEach(k => {
+    if (SEA[k] && !SEA['eqx-' + k]) SEA['eqx-' + k] = SEA[k].slice();
+    if (TOD[k] && !TOD['eqx-' + k]) TOD['eqx-' + k] = TOD[k].slice();
+  });
   const BGS = (window.FEMC_GAME_CONFIG || {}).bgs || {};
   const own = img => BGS[img] || img;
   Object.keys(SEA).forEach(k => { SEA[k] = SEA[k].map(([m, img]) => [m, own(img)]); });
@@ -131,6 +151,7 @@
   if (LNG) SEA['eqx-iwatodaidorm-livingroom-night'] = LNG.map(([m, img]) => [m, m === 10 && img === 'eqx-iwatodaidorm-livingroom-night' ? 'eqx-iwatodaidorm-livingroom-night-autumn' : img]);
   OWN201.forEach(k => { const w = kindOf(k); if (w && !kindOf('eqx-' + k)) add(w, 'eqx-' + k + '$'); });
   OWN202.forEach(k => { const w = kindOf(k); if (w && !kindOf('eqx-' + k)) add(w, 'eqx-' + k + '$'); });
+  OWN205.forEach(k => { const w = kindOf(k); if (w && !kindOf('eqx-' + k)) add(w, 'eqx-' + k + '$'); });
   // section 42 (Solar's birthday, birthday.js): the back step in the rain is outdoors; the dressed lounge is a room with windows
   add('outdoor', 'eqx-dorm-back-step-rain');
   /* Art batch 203 (Nov 28, EQUINOX-ART-WIRING 42-44): the school gate, the fire stairs and the small house's step are outdoors
@@ -141,4 +162,14 @@
   add('none', 'eqx-dorm-kitchen-redhour');
   Object.assign(P.cgFocus, { 'eqx-bday-oka-box': '38% 50%', 'eqx-bday-surprise': '58% 45%', 'eqx-bday-jungwon': '45% 45%',
     'eqx-hs-blazer': '32% 45%', 'eqx-hs-one-umbrella': '72% 50%', 'eqx-aki-envelope': '40% 45%' });
+  /* Art batch 205 (Nov 29, section 41): the scenes between the beats. The station on the local line, the bridge at dawn, the
+     river steps and the roof with the coats are outdoors (the station steps in the rain already are: 'eqx-station-steps-');
+     the boarded-up front hall has no window left to see weather through; the chapel, the two kitchens, the study room, the
+     occult room and the long table are rooms with windows (default). The CGs that sit off-centre on narrow screens: */
+  add('outdoor', 'eqx-shiohama-station', 'eqx-moonlight-bridge-dawn', 'eqx-oka-river-steps-night', 'eqx-dorm-roof-coats');
+  add('sealed', 'eqx-oka-front-hall-boarded');
+  // Kat's red second view of the bridge (40.78) is the Dark Hour: no town weather
+  add('none', 'eqx-moonlightbridge$');
+  Object.assign(P.cgFocus, { 'eqx-two-on-the-step': '66% 55%', 'eqx-room-seven': '58% 45%', 'eqx-plumb-frost': '42% 45%',
+    'eqx-one-more-lamp': '40% 45%', 'eqx-one-for-the-room': '45% 45%' });
 })();

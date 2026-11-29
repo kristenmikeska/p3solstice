@@ -14,7 +14,7 @@
    Hour figures follow the acts: 60:33 (4/29) creeping to 61:04 (5/27), a little over a second a night (60:46 5/11, 60:48 5/13, 60:53 5/18, 60:56 5/20); 66:31 (9/10) to 67:12 (9/22).
    Speakers: the parents by their couple-link member ids (as story-act3.js); the three Kirijo men, the bathhouse attendant and the
    new night manager speak in narration only.
-   Art: stand-in backgrounds only; `// BG:` / `// CG:` comments mark what's wanted. */
+   Art: `// BG:` / `// CG:` comments mark what's wanted; art batch 205 (Nov 29) brought in every one but eqx-three-mirrors. */
 {
   // Nov 27 (continuity pass): romance lines play on the romance route OR once she has kissed him this year (the same
   // kiss flags story-act3.js reads), since the links' route choices come months after these dates.
@@ -71,7 +71,8 @@
     { place: 'Iwatodai Dorm · Front Steps', time: 'Evening', bg: 'iwatodaidorm-front-night', soft: true },
     { n: "Akihiko opened it in the end, because it was nine twenty-six and the street was lit and a man walking a shiba was passing at the bottom of the hill under the lamp, whistling, and if they couldn't open their own front door at nine twenty-six in the evening they'd have to admit something about the year that nobody had said out loud yet." },
     { n: "On the top step, square in the middle, where you'd put a newspaper, there was a white paper napkin folded in half, and on it two rice cakes." },
-    // CG: eqx-two-on-the-step — the dorm's front step under the porch light at night, a folded white paper napkin with two soft white rice cakes on it, a fine dust of flour on the stone around it, a dog's nose just in frame at the edge of the doorway.
+    // CG: eqx-two-on-the-step (in, art batch 205, Nov 29) — the dorm's front step under the porch light at night, a folded white paper napkin with two soft white rice cakes on it, a fine dust of flour on the stone around it, a dog's nose just in frame at the edge of the doorway.
+    { cg: 'eqx-two-on-the-step' },
     { n: "Soft and white and round, the size of a child's fist, dusted so fine they looked out of focus. The napkin was folded with its edges exactly square. There was flour on the stone around it in a faint pale ring, as if whoever had set it down had set it down very gently, and then stood there for a while." },
     { n: "Koromaru wouldn't cross the threshold. He stood just inside with his forelegs braced and looked at the rice cakes, and then up at Solar, and then at the rice cakes, and his ears went flat." },
     { s: 'ken', f: 'neutral', t: "...Is it a present?" },
@@ -82,6 +83,7 @@
     { s: 'hanni', f: 'serious', t: "Somebody walked up our steps at nine o'clock and nobody heard them come or go. Ken was *right there*." },
     { s: 'ken', f: 'sad', t: "I didn't hear anything. Before the knock. I wasn't asleep. I was doing fractions." },
     { n: "Solar crouched on the step. The cold came up through her socks. Close up the rice cakes smelled the way the kitchen by the river smelled, rice and sugar and something underneath them, warm, close, like a pillow somebody has only just got up from, and her mouth watered, and she hated it, and she stayed crouched there with her hands on her knees looking at them for longer than she meant to." },
+    { cg: null },
     { choose: [
       { t: "(Pick the napkin up by its corners and put the whole thing in the outside bin.)", flag: 'eqx-bt-step-binned', then: [
         { n: "She picked it up by two corners, the way you'd lift something a cat had brought in, and carried it round the side of the dorm to the bins with the rice cakes rocking in the fold, and dropped it in and shut the lid, and stood with her hand flat on the lid for a second." },
@@ -113,8 +115,8 @@
   { id: 'eqx-bt1-new-boy', date: '5/13', slot: 'evening', consumes: true, title: 'the new boy', place: 'Kirijo Guesthouse · Kitchen', time: 'Evening',
     cast: { solar: 'Solar', jungwon: 'Jungwon', jihoon: 'Jihoon', minji: 'Minji', jaehyun: 'Jaehyun', cherry: 'Cherry', haechan: 'Haechan' },
     scene: [
-    { bg: 'kirijo-guesthouse-night', music: 'city' },
-    // BG: eqx-guesthouse-kitchen-night — a small institutional kitchen in a Western-style guesthouse at night, a long table covered in textbooks and highlighters and convenience-store snacks, a glass-paned door to the lobby with a lace doily taped over the glass.
+    { bg: 'eqx-guesthouse-kitchen-night', music: 'city' },
+    // BG: eqx-guesthouse-kitchen-night (in, art batch 205, Nov 29) — a small institutional kitchen in a Western-style guesthouse at night, a long table covered in textbooks and highlighters and convenience-store snacks, a glass-paned door to the lobby with a lace doily taped over the glass.
     { n: "The midterms were on Monday and the guesthouse had decided, collectively and without a vote, to study in the kitchen, because nobody went into the lobby anymore unless they had to." },
     { n: "Nobody said that was why. Cherry said the kitchen had the good table. Jaehyun said the kitchen had the outlet that worked. Jihoon didn't say anything, he just came down at seven with his books under his arm and walked the long way round from the back stairs, past the laundry and the boiler cupboard, so he wouldn't have to cross the lobby carpet, and Solar, who'd come over with Haechan at six because Jungwon had texted *classical japanese. help. not for me. for them.* with three full stops, watched him do it and said nothing either." },
     { n: "They took up the whole long table. Jungwon at the end, with the rest of them arranged down both sides like a council he hadn't asked to chair and was chairing anyway: a stack of photocopies in front of him squared to the table edge, a pencil, a second pencil in case the first one failed him, and a timer." },
@@ -257,8 +259,8 @@
   { id: 'eqx-bt1-cram', date: '5/18', slot: 'late', consumes: true, title: 'breathing in time', place: 'Iwatodai Dorm · Study Room', time: 'Late Night',
     cast: { solar: 'Solar', fuuka: 'Fuuka', yukari: 'Yukari', haechan: 'Haechan' },
     scene: [
-    { bg: 'gekkoukan-study-group', music: 'night' },
-    // BG: eqx-dorm-study-room-night — the dorm's small second-floor study room late at night, a desk lamp over open textbooks and three mugs, a window onto the dark street, a wall clock.
+    { bg: 'eqx-dorm-study-room-night', music: 'night' },
+    // BG: eqx-dorm-study-room-night (in, art batch 205, Nov 29) — the dorm's small second-floor study room late at night, a desk lamp over open textbooks and three mugs, a window onto the dark street, a wall clock.
     { n: "The third day of midterms was English and maths, and the dorm's study room at a quarter to twelve the night before was three third-years who should have been in bed and weren't, because the alternative was lying in the dark waiting for the clock." },
     { n: "Yukari had her maths spread over half the desk in a fan, colour-coded, with sticky notes on the sticky notes. Fuuka had nothing out at all; she'd finished at nine and was only here, she said, to be useful, which meant she was making tea every forty minutes and then forgetting to drink it, so there was a little row of three cold mugs at her elbow going cloudy. Solar had English, which she could have taken in her sleep in any of her lives, and was pretending to read it so she'd have somewhere to put her eyes." },
     { s: 'yukari', f: 'neutral', t: "You're not reading that." },
@@ -364,8 +366,10 @@
     { s: 'jungwon', f: 'neutral', t: "She says it's a lady. She says the lady says she'll wait. In the lobby. She doesn't mind how long. She says, the lady says, *they're having such a nice time, I don't want to spoil it*." },
     { n: "Nobody moved." },
     { n: "On the screen, the song had ended and gone to the queue, the list of what was coming next, and Solar, who hadn't been looking at it, was suddenly looking at nothing else. Junpei's anime theme again, because he'd queued it twice. Cherry's second ballad. Hyein's. And at the bottom of the list, the last one, the one nobody had put on, with no artist and no year, just a title in plain small letters, the kind of entry the machine used for songs so old they were in the public domain." },
-    // CG: eqx-room-seven — a karaoke room's screen showing a queue of songs, the last entry a plain line with no artist, the room's twelve faces lit by it in the dark, a disco ball turning slowly above.
+    // CG: eqx-room-seven (in, art batch 205, Nov 29) — a karaoke room's screen showing a queue of songs, the last entry a plain line with no artist, the room's twelve faces lit by it in the dark, a disco ball turning slowly above.
+    { cg: 'eqx-room-seven' },
     { n: "*Komoriuta.* A lullaby." },
+    { cg: null },
     { n: "Haechan saw her see it. He reached over her, without a word, and took the remote off the table, and pressed delete on the last line, and it went. Then he pressed it on Junpei's second anime theme too, and Junpei didn't even complain." },
     { s: 'jihoon', f: 'neutral', t: "...Okay. Back way. There's a back way, right? There's always a back way. Fire stairs. I'm an expert in back ways." },
     { s: 'jaehyun', f: 'neutral', t: "There's a fire door at the end of the corridor. I saw it when we came in." },
@@ -399,11 +403,13 @@
     { n: "He brought it up. It took a long time; Haechan came over without being asked and took the coil end from him and wound as Akihiko pulled, the two of them in the sun in silence with the line coming up wet over the stone. It was wet. That was the first thing. It had gone down dry and it came up wet, dripping, and cold, colder than anything in the hot courtyard had a right to be, and the cold came up the line into their hands." },
     { n: "And the last thirty metres were white." },
     { n: "Frost. Real frost, the soft crystal fur of it, furring the line from the bob up, and when the lead plum came up through the gap in the lid into the hot May sun it was white all over, and smoking, and it smelled of nothing at all, which was worse; frost in May ought to smell of something. Solar's hands knew the cold of it before she did. A cold she'd walked home through, once, late, somewhere, with her breath going up in front of her, though she couldn't have said yet where." },
-    // CG: eqx-plumb-frost — a lead plumb bob on a surveyor's line coming up through the gap in an old well's wooden lid into bright summer sun, the last stretch of line and the bob furred white with frost and smoking, two pairs of hands winding the line.
+    // CG: eqx-plumb-frost (in, art batch 205, Nov 29) — a lead plumb bob on a surveyor's line coming up through the gap in an old well's wooden lid into bright summer sun, the last stretch of line and the bob furred white with frost and smoking, two pairs of hands winding the line.
+    { cg: 'eqx-plumb-frost' },
     { n: "Haechan let go of the line. He did it quite slowly, finger by finger, and wiped his hand on his jeans, and stepped back from the rim." },
     { s: 'haechan', f: 'serious', t: "...That's not well cold." },
     { n: "He said it to her, low, in English, so only she would hear. Not a guess; a thing his hands had told him. She'd known it before he said it. She'd known it in hers." },
     { s: 'solar', f: 'neutral', t: "I know." },
+    { cg: null },
     { s: 'haechan', f: 'serious', t: "I know you know. I'm saying it so it's not just you." },
     { n: "Mitsuru had come round the rim. She looked at the frosted bob in the sun for a long time with her clipboard against her chest, and then, without a word, took off her driving glove and touched it with one bare fingertip, the way you'd test an iron, and took her finger away, and looked at it, and put the glove back on." },
     { s: 'mitsuru', f: 'neutral', t: "Fuuka." },
@@ -439,8 +445,8 @@
   { id: 'eqx-bt1-lamps', date: '9/13', slot: 'early', consumes: true, title: 'one more lamp', place: 'Moonlight Bridge', time: 'Early Morning',
     cast: { solar: 'Solar', akihiko: 'Akihiko', haechan: 'Haechan' },
     scene: [
-    { bg: 'moonlightbridge', music: 'mystery' },
-    // BG: eqx-moonlight-bridge-dawn — Moonlight Bridge at first light in September, the long span empty, a row of tall lamp posts still lit and going pale, the bay flat and grey, mist on the water.
+    { bg: 'eqx-moonlight-bridge-dawn', music: 'mystery' },
+    // BG: eqx-moonlight-bridge-dawn (in, art batch 205, Nov 29) — Moonlight Bridge at first light in September, the long span empty, a row of tall lamp posts still lit and going pale, the bay flat and grey, mist on the water.
     { n: "Akihiko ran the bridge at five every morning, there and back, and had since April, and since the twenty-sixth of August he'd been running it with Solar, because on the twenty-sixth of August her father had looked at her across a breakfast table and said, mildly, in the voice he used for things that were not mild, that she looked like she wasn't getting enough exercise, and she'd been out of the door at four fifty the next day before she could think about why." },
     { n: "Haechan came on Mondays. He said it was because Monday was the only day he could stand it. He ran like somebody who'd learned to run in order to get away from things and had never once in his life run toward one, all elbows, swearing in two languages by the halfway lamp, and Akihiko, who could have lapped him twice, slowed down every Monday without comment and ran at his shoulder." },
     { s: 'haechan', f: 'serious', t: "I'm dying. I'm actually dying. Tell my mother— no, don't tell my mother anything. Tell Hanni I want my rota slots to go to someone who deserves them." },
@@ -457,10 +463,12 @@
     { n: "Twenty-nine. Thirty." },
     { n: "Thirty-one." },
     { n: "It was the same as the others. That was the thing that made her skin go tight. If it had been different she could have thought, somebody's put a new one in; the city, the Group, a contractor at night. But it was the same tall grey post with the same rust at the base and the same small dented plate with a number stamped on it, and the number on the plate was thirty. And the one before it, which she'd just touched, was thirty too. Two thirties, one after the other, the second one a little newer-looking, as if it had been copied from the first by someone who'd only seen it once." },
-    // CG: eqx-one-more-lamp — Akihiko's open hand flat on a grey lamp post on Moonlight Bridge at dawn, a small stamped number plate under it, the same number visible on the post behind, mist on the bay, Solar and Haechan watching.
+    // CG: eqx-one-more-lamp (in, art batch 205, Nov 29) — Akihiko's open hand flat on a grey lamp post on Moonlight Bridge at dawn, a small stamped number plate under it, the same number visible on the post behind, mist on the bay, Solar and Haechan watching.
+    { cg: 'eqx-one-more-lamp' },
     { n: "And it wasn't lit. Every other lamp on the bridge was burning pale in the dawn. This one was dark, and cold to touch, and when she looked up at the glass at the top of it, there was nothing in it at all, not even a bulb. Just glass, and the grey sky through it." },
     { s: 'haechan', f: 'neutral', t: "...It's getting longer." },
     { s: 'akihiko', f: 'serious', t: "One lamp. That's fifty metres." },
+    { cg: null },
     { s: 'haechan', f: 'serious', t: "Not the lamp. The bridge. It's getting longer and somebody's filling in the gap so we don't notice. Badly. Like when you copy someone's homework and change one word." },
     { n: "Solar crouched by the base of it, because something had caught her eye, and found it in the gap between the post and the rail, snagged on a rough patch of the paint: a single hair. Long. Pale, almost white, coarse and very straight, much too long to be anyone's. It moved in the wind off the bay. When she drew it out between two fingers it was more than half a metre, and it didn't curl or kink at all, and it smelled, faintly, of something resinous and sweet, like pine sap." },
     { n: "Bow hair. She knew it the way you know something you've only seen once, from close up, in a very bad moment. Horsehair, from a bow, one strand of it come loose and caught here, at the end of something played hard." },

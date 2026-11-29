@@ -539,11 +539,13 @@
         ] }
       ] },
       { n: "They went back in with the refills. Sunoo was where they'd left him, at the end of the table with the lunch boxes, humming. Four boxes closed. The fifth open." },
+      // CG: eqx-one-for-the-room (in, art batch 205, Nov 29: from the empty plate to the choice) — a karaoke booth table crowded with plates of food under a broken disco ball, a single clean white plate in the middle with a fine ring of flour round its rim, one boy laughing at the end of the table among lunch boxes, another boy standing with two pitchers looking past him.
+      { cg: 'eqx-one-for-the-room' },
       { n: "The plate in the middle of the table was empty." },
       { n: "Not scraped. Clean. White china shining under the broken disco ball, as if it had come out of the washer, as if nothing had ever been put on it; and round the rim, very fine, even, a ring of white. Like the ring a glass leaves. Like flour." },
       { s: 'sunoo', f: 'happy', t: "Ha! It did it again. The room ate. I didn't even see. I was looking right at the boxes. It's so fast." },
       { n: "He laughed, delighted, the sunshine laugh, every tooth. Jaemin put the pitchers down on the table very carefully, one, then the other, and didn't laugh. He looked at Solar over Sunoo's head. Sunoo was humming again. Solar knew the tune. It was the one from July. The one with no title." },
-      // CG: eqx-one-for-the-room — a karaoke booth table crowded with plates of food under a broken disco ball, a single clean white plate in the middle with a fine ring of flour round its rim, one boy laughing at the end of the table among lunch boxes, another boy standing with two pitchers looking past him.
+      { cg: null },
       { choose: [
         { t: "Stop ordering one for the room. From tonight.", notes: 3, flag: 'eqx-js-no-room', then: [
           { s: 'jaemin', f: 'neutral', t: "...Ten. Okay. Ten. Ten's a good number. Ten's a party." },

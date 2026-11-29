@@ -42,7 +42,8 @@
    stands behind every red hour (9/5); Mrs. Oka asked Bunkichi about keeping persimmons from dropping, and Bunkichi forgets
    Solar between the counter and the door (9/8); Minji's photo of the whole family at the gate, Ishida holding the
    sunshade, and the autofocus that won't find Mrs. Oka (9/10).
-   Art: stand-in backgrounds only; `// BG:` comments mark what's wanted. No CG lines (no art exists for these). */
+   Art: `// BG:` comments mark what's wanted; the river steps, the long table and the bridge at dawn are in (art batch 205,
+   Nov 29). No CG lines (no art exists for these). */
 {
   // Kiss flags (and Haechan's stayed night) set in the romance links' ranks and in Act II; the same lists as story-act3.js.
   const KISS = {
@@ -146,8 +147,8 @@
   { id: 'eqx-bt5-saucer', date: '8/5', slot: 'late', consumes: true, title: 'accepted', place: 'The Oka Boarding House · River Steps', time: 'Late Night',
     cast: { solar: 'Solar', hanni: 'Hanni', kazuha: 'Kazuha', chaewon: 'Chaewon', mrsoka: 'Mrs. Oka' },
     scene: [
-    { bg: 'iwatodai-riverside-night', music: 'night' },
-    // BG: eqx-oka-river-steps-night — the bottom of an old garden by a slow river at night: three worn stone steps going up from a narrow river path to a dark garden, a persimmon tree over a stone-capped well, the long veranda of an old wooden house behind, one upstairs window lit.
+    { bg: 'eqx-oka-river-steps-night', music: 'night' },
+    // BG: eqx-oka-river-steps-night (in, art batch 205, Nov 29) — the bottom of an old garden by a slow river at night: three worn stone steps going up from a narrow river path to a dark garden, a persimmon tree over a stone-capped well, the long veranda of an old wooden house behind, one upstairs window lit.
     { n: "It was Hanni's idea, and she'd had to argue for it." },
     { n: "Not with Solar; with Mitsuru, for forty minutes, at the kitchen table, with the rota between them and a pencil, until Mitsuru had taken the pencil off her and written the conditions down herself in the margin, in a small hard hand. *The river path only. Not the garden. Not through any gate, any door. Phones on, the line open to the girls. Twos. Akihiko on the bridge path within a shout. If anyone calls either of your names, you come home. If anything comes down the steps, you come home. Initial here.*" },
     { n: "Hanni had initialled it. Solar had initialled it under her. Mitsuru had looked at the two sets of initials for a long moment, and then at Hanni, and said, *why?*, and Hanni had said, *because every morning since the twenty-seventh Kazuha has washed that saucer and put the rice in it and every morning it's been like that, and nobody has once sat up and looked*, and Mitsuru hadn't had anything to say to that." },
@@ -475,8 +476,8 @@
     { n: "Haechan stood beside her with the ice cream sweating through its paper bag in his hand, and looked at the empty gateway, and didn't say anything for a moment." },
     { s: 'haechan', f: 'neutral', t: "...Huh. She's busy." },
     { n: "From inside the house came a sound she'd heard before and couldn't place at first. Small. Regular. Ceramic on wood. *Tock.* A pause. *Tock.* A pause. Like someone setting down pieces on a board, one at a time, very evenly, without hurrying, a long way off and getting further." },
-    { place: 'The Oka Boarding House · The Long Table', time: 'Daytime', bg: 'eqx-oka-dining-room', music: 'eerie' },
-    // BG: eqx-oka-long-table-laid — the long low dining room of the old house on a hot summer afternoon, screens open to a bright garden, the very long table laid all the way down for forty with bowls, plates and cups turned upside down at every place, the head of the table left completely bare.
+    { place: 'The Oka Boarding House · The Long Table', time: 'Daytime', bg: 'eqx-oka-long-table-laid', music: 'eerie' },
+    // BG: eqx-oka-long-table-laid (in, art batch 205, Nov 29) — the long low dining room of the old house on a hot summer afternoon, screens open to a bright garden, the very long table laid all the way down for forty with bowls, plates and cups turned upside down at every place, the head of the table left completely bare.
     { n: "The long table was being laid." },
     { n: "All the way down. The whole length of the front room and through the opened partition into the room beyond it, the long low table Mrs. Oka had put together out of three tables in June so that the whole town could sit at it, and on it, at every place, from the far end by the kitchen to within a few feet of the head, a setting. A rice bowl. A soup bowl. A small plate. Chopsticks on a rest. A cup. And every cup was upside down." },
     { n: "Mrs. Oka was halfway along it, on the garden side, with a tray. She moved down the table at a steady pace, bending at each cushion, setting down a bowl, a bowl, a plate, a rest, chopsticks, a cup, and the cup went down rim first, *tock*, and she straightened and took one step and bent again. She didn't look at the table while she did it. She was looking out at the garden through the open screens, at the persimmon, humming, and every piece went down exactly where the piece before it had gone at the place before, to the centimeter, as if the table had been marked out for her in a pattern only she could see." },
@@ -634,8 +635,8 @@
   { id: 'eqx-bt5-curtain', date: '9/5', slot: 'early', consumes: true, title: 'when the nights stop', place: 'Moonlight Bridge', time: 'Early Morning',
     cast: { solar: 'Solar', akihiko: 'Akihiko' },
     scene: [
-    { bg: 'moonlightbridge', music: 'tender' },
-    // BG: eqx-moonlight-bridge-dawn — Moonlight Bridge at first light in September, the long span empty, a row of tall lamp posts still lit and going pale, the bay flat and grey, mist on the water.
+    { bg: 'eqx-moonlight-bridge-dawn', music: 'tender' },
+    // BG: eqx-moonlight-bridge-dawn (in, art batch 205, Nov 29) — Moonlight Bridge at first light in September, the long span empty, a row of tall lamp posts still lit and going pale, the bay flat and grey, mist on the water.
     { n: "There was a man at the Iwatodai end of the bridge at five on Sunday morning, standing at the rail in his shirtsleeves, and it took Solar until she was nearly level with him to see that it was Ishida." },
     { n: "She'd never seen him without the jacket. He looked smaller without it, and older, and more like somebody's father. His tie was off and folded into his shirt pocket, and he had a can of vending-machine coffee in one hand, unopened, and he was looking along the bridge toward the island the way a man looks down a road he's waiting for somebody to come along." },
     { n: "He straightened when he saw them, and bowed. Akihiko, beside her, slowed and nodded back, and looked at Solar, and she lifted her chin at the far end of the bridge, *go*, and he went. Not far. She knew he'd turn at the halfway lamp and come back, and keep her in sight the whole way. He'd been running this bridge with her since the end of August, and in ten days he had never once let her get further than a shout away." },

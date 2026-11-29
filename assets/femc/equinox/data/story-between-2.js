@@ -171,8 +171,8 @@
   { id: 'eqx-bt2-under-clock', date: '10/16', slot: 'after', consumes: true, title: 'somewhere obvious', place: 'Shiohama Station · Concourse', time: 'After School',
     cast: { solar: 'Solar', jungwon: 'Jungwon', 'kim-dad': 'Mr. Kim' },
     scene: [
-    { bg: 'eqx-station-concourse-clock', music: 'tender' },
-    // BG: shiohama-station — a small, old suburban station on a local line on an autumn afternoon: one wooden-roofed island platform between two tracks, a footbridge over them, a round white clock on a post at the bottom of the stairs, a ticket gate, a bench, a vending machine.
+    { bg: 'eqx-shiohama-station', music: 'tender' },
+    // BG: eqx-shiohama-station (in, art batch 205, Nov 29) — a small, old suburban station on a local line on an autumn afternoon: one wooden-roofed island platform between two tracks, a footbridge over them, a round white clock on a post at the bottom of the stairs, a ticket gate, a bench, a vending machine.
     { n: "Shiohama was the eighteenth." },
     { n: "Jungwon had the list in the plastic folder. Every station on the green line, out from Iwatodai, in order, in his small upright hand, with the minutes beside each one and a box in the margin, and seventeen of the boxes had a tick in them, very neat, and one had nothing yet. He carried the folder against his chest on the train like a hymnbook. He'd come every Saturday. He'd come on two Wednesdays, after school, running from the gate to make the 3:52." },
     { n: "Solar had come today because he'd asked her to. Which in Jungwon meant he'd said *Mr. Kim is going to Shiohama on Saturday, it's very small, there's nothing there*, and then stood beside her shoe locker for a full minute saying nothing until she said *what time*." },
@@ -455,8 +455,8 @@
   { id: 'eqx-bt2-small-box', date: '12/3', slot: 'after', consumes: true, flag: 'dead.aigis', title: 'the size of a shoebox', place: 'Kirijo Chapel · Tatsumi', time: 'After School',
     cast: { solar: 'Solar', mitsuru: 'Mitsuru', hyein: 'Hyein', hanni: 'Hanni', junpei: 'Junpei', fuuka: 'Fuuka', yukari: 'Yukari', ken: 'Ken', akihiko: 'Akihiko', minji: 'Minji' },
     scene: [
-    { bg: 'eqx-funeral-hall', music: 'tender' },
-    // BG: kirijo-chapel — a small, plain private chapel on the grounds of a modern research campus at dusk in winter: white walls, pale wooden pews, a tall narrow window of frosted glass, a single low table at the front with a white cloth, a small white box, a framed photograph and white chrysanthemums.
+    { bg: 'eqx-kirijo-chapel', music: 'tender' },
+    // BG: eqx-kirijo-chapel (in, art batch 205, Nov 29) — a small, plain private chapel on the grounds of a modern research campus at dusk in winter: white walls, pale wooden pews, a tall narrow window of frosted glass, a single low table at the front with a white cloth, a small white box, a framed photograph and white chrysanthemums.
     { n: "The Kirijo chapel in Tatsumi was small and white and very clean, on the far side of the Group's campus from the ward where the mothers had lain for nine days, behind a hedge, down a path of raked gravel that crunched under their shoes so loudly that by the third step everybody was walking on the edges of it." },
     { n: "It was the kind of room the Group built for things it didn't have a department for. White walls. Pale pews, eight of them, four to a side. One tall window of frosted glass that let in the light of four o'clock in December and made it into nothing, gray, even, no shadows. No crosses, no altar, no Buddha. A table at the front with a white cloth on it." },
     { n: "And on the table, a box." },

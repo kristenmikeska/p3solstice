@@ -27,8 +27,8 @@
    empty seat on the rail, the rail warm; Mrs. Oka waving up at the dorm roof from the corner at the bottom of its street before anyone looked; Minji's video
    letters home with a hum under them and two knocks at the end; a white-lit second-floor window at Gekkoukan in the red with
    Hanlim's five-minute chime. No new speakers; Nozomi stays narration only.
-   Art: stand-ins only (existing bgs). Wanted: // BG: dorm-ken-room-redhour, // BG: station-steps-rain-day, // CG: eqx-bt4-overpass-seat,
-   // CG: eqx-bt4-lit-window (comments at the lines). */
+   Art: the station steps in the rain and both CGs are in (art batch 205, Nov 29). Still wanted: // BG: dorm-ken-room-redhour
+   (stand-in iwatodaidorm-hallway; comment at the line). */
 {
   // Nov 27 (continuity pass): romance lines play on the romance route OR once she has kissed him this year (the same
   // kiss flags story-act3.js reads), since the links' route choices come months after these dates.
@@ -112,8 +112,8 @@
   { id: 'eqx-bt4-steps', date: '6/20', slot: 'after', consumes: true, title: 'where she stood', place: 'Iwatodai Station · Steps', time: 'Daytime',
     cast: { solar: 'Solar', haechan: 'Haechan' },
     scene: [
-    { bg: 'eqx-station-steps-overhang', music: 'rain' },
-    // BG: station-steps-rain-day — the wide concrete steps down from a small Japanese commuter station on a gray rainy Sunday afternoon, a metal overhang at the top, puddles on every step, umbrellas going by, one dry pale rectangle partway down where the rain doesn't land.
+    { bg: 'eqx-station-steps-rain', music: 'rain' },
+    // BG: eqx-station-steps-rain (in, art batch 205, Nov 29) — the wide concrete steps down from a small Japanese commuter station on a gray rainy Sunday afternoon, a metal overhang at the top, puddles on every step, umbrellas going by, one dry pale rectangle partway down where the rain doesn't land.
     { n: "Sunday. The seventh day of the rain. It had gone on so long now that nobody mentioned it anymore, the way nobody mentions the sound of a fridge, and the whole town had settled into it: the umbrellas in the stands outside every shop, the plastic sleeves at the konbini door for wet ones, the wet-dog smell in the monorail, the salarymen on the station steps going up and down under black umbrellas in a slow gray tide, all of them looking at their feet." },
     { n: "Solar had come out without deciding to. She'd put on her shoes after lunch and taken the clear umbrella from the stand by the dorm door and walked, and her feet had brought her here, the way they used to bring her past this exact spot two years ago on the way to somewhere else, and she was standing at the top of Iwatodai Station's steps under the metal overhang with the rain drumming on it, and she was looking at a step about a third of the way down." },
     { n: "She'd walked past a woman on that step. Twice. A long blue coat. A black case at her feet. A face like somebody holding their breath underwater, waiting to be allowed up. Solar had walked past her on a Tuesday and on a Thursday, in a coat of her own, with her earphones in, thinking about something she couldn't even remember now, and hadn't stopped, because nobody stopped, because she was just a woman on some steps." },
@@ -332,9 +332,11 @@
     { n: "Coffins. Dozens of them. The last trains' last passengers, the cleaners, the man from the noodle stand, a whole tour group in matching caps who'd been waiting for the night bus, standing upright on the concourse floor in the red, in their rows, where the Dark Hour had caught them." },
     { n: "And every one of them had turned to face up." },
     { n: "Not toward the island. Not toward the school. Every coffin in that concourse, every single one, tilted back on its base by a few degrees, the way a crowd tilts its heads back at a stage, all of them pointing at the same place on the overpass rail, about ten meters from where Solar stood. An empty place. Just rail. Just black glass behind it." },
-    // CG: eqx-bt4-overpass-seat — a glass-sided station overpass at midnight lit red, an empty stretch of handrail, and below it a crowded concourse of upright black coffins all tilted back toward that one empty spot, like an audience looking up at a stage nobody is on.
+    // CG: eqx-bt4-overpass-seat (in, art batch 205, Nov 29) — a glass-sided station overpass at midnight lit red, an empty stretch of handrail, and below it a crowded concourse of upright black coffins all tilted back toward that one empty spot, like an audience looking up at a stage nobody is on.
+    { cg: 'eqx-bt4-overpass-seat' },
     { n: "Solar's breath went out of her and didn't come back for a second. She knew that look. Not the coffins. The arrangement. She'd seen a room arrange itself like that around one person a hundred times in a frat house in Syracuse, every face turning without meaning to toward the one girl on the stairs who was telling the story, because she was the one worth looking at, because she'd made sure of it." },
     { n: "The best seat in the house. Empty." },
+    { cg: null },
     { s: 'aigis', f: 'neutral', t: "...Thirty-four point one degrees." },
     { n: "She was standing at the empty place on the rail with her palm held flat an inch above it, not touching." },
     { s: 'aigis', f: 'neutral', t: "The rail here. Thirty-four point one. The rail on either side, sixteen. Something warm sat here. A person's warmth, through clothes, for some minutes. It's cooling at the rate a person's warmth cools." },
@@ -515,7 +517,8 @@
     { n: "It came down over the school like a hand closing. The streetlamps on the hill went out. The railings went black. The moon, a day off full, swollen and wet-looking, turned red at the edges and then all the way through. Somewhere down the hill a car stopped in the road and was a coffin." },
     { n: "And on the second floor of Gekkoukan, one window lit up." },
     { n: "White. Not red. Not the red that was in everything else. Flat, hard, fluorescent white, the white of a classroom at seven in the morning before anyone's in, the light of tubes that buzz. One window, the third from the left on the second floor, a long rectangle of it shining out over the dark courtyard as if somebody had walked in and flipped the switch." },
-    // CG: eqx-bt4-lit-window — the dark three-storey facade of a Japanese high school at midnight under a blood-red full moon, every window black except one on the second floor shining flat fluorescent white, three small figures at the front gate looking up at it, one of them sitting on the gatepost.
+    // CG: eqx-bt4-lit-window (in, art batch 205, Nov 29) — the dark three-storey facade of a Japanese high school at midnight under a blood-red full moon, every window black except one on the second floor shining flat fluorescent white, three small figures at the front gate looking up at it, one of them sitting on the gatepost.
+    { cg: 'eqx-bt4-lit-window' },
     { n: "Jungwon's breath stopped beside her. She felt it stop. His hand came out and found her elbow through the hoodie, the way he steered her through a crowded hall, and held on." },
     { n: "There was something in the window. Not a person. The edge of something. The top of a row of metal, gray, with vents punched in it, standing against the far wall of the room where Gekkoukan's classrooms had a blackboard and nothing else." },
     { s: 'jihoon', f: 'neutral', t: "...Lockers. Those are lockers. We don't have lockers in the classrooms here. Nobody here has lockers in the classrooms." },
@@ -528,6 +531,7 @@
     { s: 'jihoon', f: 'neutral', t: "...That's the five-minute bell. That's the bell before homeroom. I've been late to that bell nine hundred times." },
     { s: 'jungwon', f: 'neutral', t: "Eight hundred and forty. I took the register." },
     { n: "It wasn't a joke. Neither of them laughed. The chime finished. The window stayed lit for one more second, white and flat and crooked-blinded and full of lockers in a building that had never had them, and then it went out, and the second floor of Gekkoukan was black like the rest, and the red was in everything, and the school was only a school." },
+    { cg: null },
     { s: 'fuuka', f: 'neutral', t: "*...Solar? Jungwon-kun? Are you at the school? I heard something. Like a— like a doorbell, but for a whole building. I've never heard the school make a sound in the red. Not once. Not in two years.*" },
     { s: 'solar', f: 'neutral', t: "We heard it." },
     { s: 'fuuka', f: 'neutral', t: "*It's coming up. Whatever's at the bottom tomorrow. It's coming up to meet you. I can feel it, like when you're in a lift and it's going too fast.*" },

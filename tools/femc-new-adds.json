@@ -60804,6 +60804,990 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/art/saferoom/sit/solar-wall.webp",
    "placement": "Equinox art 45AB, Solar sitting (back to the wall), the safe room in the Well (equinox/battle/saferoom.js via saferoom/index.js; tools/equinox-saferoom.py) (manifest batch 204, Nov 28 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-portisland-back-streets.png",
+   "size": [
+    1679,
+    937
+   ],
+   "sha256": "190d2846756a1db0e9f64a8280e76b75f3066921ba361b09a53058d0c9802106",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-portisland-back-streets.webp",
+   "placement": "Equinox art 40.72, Port Island back streets (config.js bgs: portisland-back-streets -> eqx-portisland-back-streets; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-park.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "139a70bf4011debe1045ac8b2d4e4d6e42fe68290bd8b75b486b92825fb3517a",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-park.webp",
+   "placement": "Equinox art 40.73, The park by day (config.js bgs: park -> eqx-park; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-moonlightbridge-night.png",
+   "size": [
+    1679,
+    937
+   ],
+   "sha256": "066e144d6f5700a8822c50b4ef51dd1e5afb73edd45881d382f94bd56aff8a2f",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-moonlightbridge-night.webp",
+   "placement": "Equinox art 40.74, Moonlight Bridge at night (config.js bgs: moonlightbridge-night -> eqx-moonlightbridge-night; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-darkhour-iwatodai-street.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "2e04dd14d1bf22d6948640261cdf1670e49b3bcba592f8901611ce8b4ca7a25b",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-darkhour-iwatodai-street.webp",
+   "placement": "Equinox art 40.75, Iwatodai street in the Dark Hour (config.js bgs: darkhour-iwatodai-street -> eqx-darkhour-iwatodai-street; variants in places-extra.js OWN205; also 46A, the town fights' arena in equinox/battle/well.js) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-iwatodai-riverside-night-snow.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "de1b1cbf35d7a14a2438c5c90e792a73e513db61fa3c67f9a07ee2e26f6dc7ea",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-iwatodai-riverside-night-snow.webp",
+   "placement": "Equinox art 40.76, Riverside on a snowy night (config.js bgs: iwatodai-riverside-night-snow -> eqx-iwatodai-riverside-night-snow; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-haechan-bedroom.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "b6885b00f3bf31c4ff647a9d790ea1c8729b725402a4f9b3fc780654fb261bfb",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-haechan-bedroom.webp",
+   "placement": "Equinox art 40.77, Haechan's room (config.js bgs: haechan-bedroom -> eqx-haechan-bedroom; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-moonlightbridge.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "6fbabcea78c2204d9b62a39c90e276f8aa8029165d61974b3393a655e58c8a58",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-moonlightbridge.webp",
+   "placement": "Equinox art 40.78, Moonlight Bridge in the Dark Hour (second view) (red Dark Hour art; named directly in story-act3.js's red-hour crossing, the third place line; config.js maps moonlightbridge to 41E instead) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-school-hallway.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "33d287c1dd0a3fe87a3cd5df811480aa6a84af66a307447016dd9394bf835623",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-school-hallway.webp",
+   "placement": "Equinox art 40.79, School hallway by day (config.js bgs: school-hallway -> eqx-school-hallway; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-location-1.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "a0f337f751864e52cc68b8516a38aad12ad90077f5ac36fceaef0c248c45368b",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-location-1.webp",
+   "placement": "Equinox art 40.80, Port Island Station plaza at dusk (config.js bgs: location-1 -> eqx-location-1; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-gekkoukan-gym.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "22673491b4271187204e1ba88718c6042e56d936d653edc0a0b63bc174125e4a",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-gekkoukan-gym.webp",
+   "placement": "Equinox art 40.81, School gym (config.js bgs: gekkoukan-gym -> eqx-gekkoukan-gym; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-hospital-hallway-day.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "55d16c4f8a8479c557bf1b36dbb7837538198cd94818e4aa589eb5fdb859a6cb",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-hospital-hallway-day.webp",
+   "placement": "Equinox art 40.82, Hospital hallway (config.js bgs: hospital-hallway-day -> eqx-hospital-hallway-day; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-gekkoukan-classroom-day.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "9d5e96aa32c3a422936962b7b0271d5676438e8a95335ef65dcc1cb27f596a01",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-gekkoukan-classroom-day.webp",
+   "placement": "Equinox art 40.83, Classroom by day (config.js bgs: gekkoukan-classroom-day -> eqx-gekkoukan-classroom-day; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-shopping-street.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "3e6c5b7d453468e8d69a9d853f50469fb032c1eca7e545d1569f334de255c77f",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-shopping-street.webp",
+   "placement": "Equinox art 40.84, Shopping street (config.js bgs: shopping-street -> eqx-shopping-street; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-iwatodaidorm-livingroom-christmas.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "445c3a8f50f8ffb1eab10516417a5f1fd6da5cfc3469c47354b64d0a1e231e1c",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-iwatodaidorm-livingroom-christmas.webp",
+   "placement": "Equinox art 40.85, Dorm lounge at Christmas (config.js bgs: iwatodaidorm-livingroom-christmas -> eqx-iwatodaidorm-livingroom-christmas; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-hospital-outside.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "5521361bc5fbef802655706a4af7a91f0db1b8e00faf6c338bcc4bb27669f285",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-hospital-outside.webp",
+   "placement": "Equinox art 40.86, Hospital entrance (config.js bgs: hospital-outside -> eqx-hospital-outside; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-paulownia-atrium.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "876e67502432bd048f9a6d995913f15a8903cf12d7cedeb60c069ca2191156b2",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-paulownia-atrium.webp",
+   "placement": "Equinox art 40.87, Mall atrium by day (config.js bgs: paulownia-atrium -> eqx-paulownia-atrium; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-green-bedroom.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "58dbfb7797bf25c1c9a04450f86889742bce8d986145b8c6447b3cafa639842b",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-green-bedroom.webp",
+   "placement": "Equinox art 40.88, A boy's cluttered bedroom (config.js bgs: green-bedroom -> eqx-green-bedroom; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-gekkoukanhigh-winter.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "632e36890f7e7f4d8009f1e597cd7001288a8e0caa65802cae69384da054b89f",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-gekkoukanhigh-winter.webp",
+   "placement": "Equinox art 40.89, Gekkoukan High in snow (config.js bgs: gekkoukanhigh-winter -> eqx-gekkoukanhigh-winter; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-velvetroom-elevator.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "8659b088122a39b85df972ff3c2e1e1e00a88ae7836dc62b029b72acb96b6235",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-velvetroom-elevator.webp",
+   "placement": "Equinox art 40.90, The Velvet Room (the elevator) (config.js bgs: velvetroom-elevator -> eqx-velvetroom-elevator; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-hospital-treatment-room.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "b15bd5e3d5d938857ebdfe138635b69fe7a23518fa9ff13de1eff19995493980",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-hospital-treatment-room.webp",
+   "placement": "Equinox art 40.91, Hospital treatment room (config.js bgs: hospital-treatment-room -> eqx-hospital-treatment-room; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-naganaki-shrine-festival.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "58e23c463526054b44c371506c30c167d4c02d700e5a68f65827f6e3146d7597",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-naganaki-shrine-festival.webp",
+   "placement": "Equinox art 40.92, Shrine summer festival at night (config.js bgs: naganaki-shrine-festival -> eqx-naganaki-shrine-festival; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-hospital-rooftop.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "528c99e00546b244c7a56ff3ae88af6611b8ce7996286e3195c9acd6c768e7d9",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-hospital-rooftop.webp",
+   "placement": "Equinox art 40.93, Hospital rooftop (config.js bgs: hospital-rooftop -> eqx-hospital-rooftop; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-hospital-ward-night.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "0e0a92c17242d5c13a3438af93c72984724ea4fcc2494877037c874868f4bb40",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-hospital-ward-night.webp",
+   "placement": "Equinox art 40.94, Hospital room at night (config.js bgs: hospital-ward-night -> eqx-hospital-ward-night; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-gekkoukan-culture-festival.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "491d65128605df3e81a325879eed098c8271d7a21fa444756c4dd9fd04c2cea8",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-gekkoukan-culture-festival.webp",
+   "placement": "Equinox art 40.95, Culture festival hallway (config.js bgs: gekkoukan-culture-festival -> eqx-gekkoukan-culture-festival; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-iwatodaidorm-livingroom-night-rain.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "6056ffa07138678405e3e7165e451353e4b5977606fec56e279002b8054a3672",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-iwatodaidorm-livingroom-night-rain.webp",
+   "placement": "Equinox art 40.96, Dorm lounge, rainy night (config.js bgs: iwatodaidorm-livingroom-night-rain -> eqx-iwatodaidorm-livingroom-night-rain; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-naganaki-shrine-spring.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "c40b49d626e3d51e89c1aa301e4ef721710088ea6a0992598f782579340bfd4a",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-naganaki-shrine-spring.webp",
+   "placement": "Equinox art 40.97, Naganaki Shrine in spring (config.js bgs: naganaki-shrine-spring -> eqx-naganaki-shrine-spring; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-aohigepharmacy-outside.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "118cdac45d05a279a33d5b1b45dc6c0452fb14421a434cb655020a0ac5257e4e",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-aohigepharmacy-outside.webp",
+   "placement": "Equinox art 40.98, Aohige Pharmacy (config.js bgs: aohigepharmacy-outside -> eqx-aohigepharmacy-outside; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-gekkoukanhigh.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "9398ad8134d2ae8f5fdc785e92300c03a751bb02260789ece266f19015a5bdd2",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-gekkoukanhigh.webp",
+   "placement": "Equinox art 40.99, Gekkoukan High in spring (config.js bgs: gekkoukanhigh -> eqx-gekkoukanhigh; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-park-2.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "2fd97d5de0b62116b12d5ab140f0aa18b11602cc9b57f30130c72e1e2a835276",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-park-2.webp",
+   "placement": "Equinox art 40.100, Riverside park path (config.js bgs: park-2 -> eqx-park-2; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-yakushima-ferry.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "45ef17ec1d13cf60a3dfd8f45aa6e58caea46a7febdb921c2149a4cd11dfc303",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-yakushima-ferry.webp",
+   "placement": "Equinox art 40.101, On the ferry deck (config.js bgs: yakushima-ferry -> eqx-yakushima-ferry; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-gekkoukan-classroom-evening.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "64c4b1d84453143d4f20b80ae33ad568d15c848ca938309dab5cf88ac9ab752d",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-gekkoukan-classroom-evening.webp",
+   "placement": "Equinox art 40.102, Classroom at evening (config.js bgs: gekkoukan-classroom-evening -> eqx-gekkoukan-classroom-evening; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-iwatodaidorm-laundryroom.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "0de24dfc543ec8d51003d52cd04e9751c570ec69e0ad57b067d1c00b7bf40053",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-iwatodaidorm-laundryroom.webp",
+   "placement": "Equinox art 40.103, Dorm laundry room by day (config.js bgs: iwatodaidorm-laundryroom -> eqx-iwatodaidorm-laundryroom; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-darkhour-station-platform.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "45005b0cc952aceb7795314604254cf08902ed95ad76505e589f37332a918680",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-darkhour-station-platform.webp",
+   "placement": "Equinox art 40.104, Station platform in the Dark Hour (config.js bgs: darkhour-station-platform -> eqx-darkhour-station-platform; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-naganaki-shrine-newyear.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "cffa62202a03d32662375f615d4d3b77d5bd549973feed96a48ee81b0ff3a0db",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-naganaki-shrine-newyear.webp",
+   "placement": "Equinox art 40.105, Shrine at New Year (config.js bgs: naganaki-shrine-newyear -> eqx-naganaki-shrine-newyear; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-school-entryhallway.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "4cbca011d5e241f68c3345d5537af03c719cf11cfe1681af7955cfe79587e462",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-school-entryhallway.webp",
+   "placement": "Equinox art 40.106, School entrance hall (config.js bgs: school-entryhallway -> eqx-school-entryhallway; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-rooftop-day-winter.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "c6302cfbecb6c7925a662e0d5f65e36d97d249d2e0a52bfd4f0c33f247cde742",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-rooftop-day-winter.webp",
+   "placement": "Equinox art 40.107, School rooftop in snow (config.js bgs: rooftop-day-winter -> eqx-rooftop-day-winter; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-rooftop-evening.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "cf725727daad0d54c61d7ae57eed012a4323eb145a9ecaeec5e2a761f843894d",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-rooftop-evening.webp",
+   "placement": "Equinox art 40.108, School rooftop at evening (config.js bgs: rooftop-evening -> eqx-rooftop-evening; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-gekkoukan-nurse-office.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "8358e2f1b03b9880d7d3c27240cf880b56e1793b4023c4a9f2da6a7ba851bcf1",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-gekkoukan-nurse-office.webp",
+   "placement": "Equinox art 40.109, Nurse's office (config.js bgs: gekkoukan-nurse-office -> eqx-gekkoukan-nurse-office; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-train-car-inside.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "1009de2cf609ee76a0500fd9c24bcefadf4822ab411b3593f942886224972b31",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-train-car-inside.webp",
+   "placement": "Equinox art 40.110, Inside a train car (config.js bgs: train-car-inside -> eqx-train-car-inside; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-gekkoukan-rooftop-night.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "7fa620027e4d9fb26427609307e84af0d23915387168a9072df3c2bcc08d821b",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-gekkoukan-rooftop-night.webp",
+   "placement": "Equinox art 40.111, School rooftop at night (config.js bgs: gekkoukan-rooftop-night -> eqx-gekkoukan-rooftop-night; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-inside-mall.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "9fd42888ecc5024297441121765ab0a70dee3091bdb903a49e419ba105f055f0",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-inside-mall.webp",
+   "placement": "Equinox art 40.112, Inside the mall (config.js bgs: inside-mall -> eqx-inside-mall; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-paulownia-velvet-door.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "dea9f24e1f95d9363564debe79af7ffe3646cb190a5eb5ad3dd15ca5c0dd6962",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-paulownia-velvet-door.webp",
+   "placement": "Equinox art 40.113, The Velvet Room door (config.js bgs: paulownia-velvet-door -> eqx-paulownia-velvet-door; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-kirijo-flat.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "a163694b881ca1f102959d5cf4bbd242ad2e7acd61f3189b33477ec5be82b62e",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-kirijo-flat.webp",
+   "placement": "Equinox art 40.114, A small flat at night (config.js bgs: kirijo-flat -> eqx-kirijo-flat; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-iwatodaidorm-kitchen-night-cake.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "2c9ec13c929360bd3129a446bb635c7f2fed42a98fcefbf484b62107d4299137",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-iwatodaidorm-kitchen-night-cake.webp",
+   "placement": "Equinox art 40.115, Dorm kitchen at night, the cake (config.js bgs: iwatodaidorm-kitchen-night-cake -> eqx-iwatodaidorm-kitchen-night-cake; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-station-platform-day.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "6981b74ded187afe260e43367bf1e3e02867d7b0a2bf367905e3fd73e03f2547",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-station-platform-day.webp",
+   "placement": "Equinox art 40.116, Station platform by day (config.js bgs: station-platform-day -> eqx-station-platform-day; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-portisland-christmas.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "637a17347b714a724a37a55152d71a938314ae579d5a845f8e097a7a90f06b92",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-portisland-christmas.webp",
+   "placement": "Equinox art 40.117, Port Island at Christmas (config.js bgs: portisland-christmas -> eqx-portisland-christmas; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-seaside-park-rink-day.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "fbf1e018d9424a890ea956e7b66868f26aa872ce8f5e74467f6fd753259d77fd",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-seaside-park-rink-day.webp",
+   "placement": "Equinox art 40.118, Seaside Park ice rink by day (config.js bgs: seaside-park-rink-day -> eqx-seaside-park-rink-day; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-seaside-park-rink-night.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "6b5e3a0171c839d33ff5471d2efbf93c4835b290080f1dcabf38f7ca6d6c760b",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-seaside-park-rink-night.webp",
+   "placement": "Equinox art 40.119, Seaside Park ice rink at night (config.js bgs: seaside-park-rink-night -> eqx-seaside-park-rink-night; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-gekkoukanhigh-summer.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "99b5dc5ebf0204ede3152ae5fc9472bf742fac86f82dfa35949bb419de92804b",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-gekkoukanhigh-summer.webp",
+   "placement": "Equinox art 40.122, Gekkoukan High in summer (config.js bgs: gekkoukanhigh-summer -> eqx-gekkoukanhigh-summer; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-gekkoukanhigh-autumn.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "ea2ee9ef714de13ba78c98b96a055fcf39589e7a339bbe754fcb567daa76513d",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-gekkoukanhigh-autumn.webp",
+   "placement": "Equinox art 40.123, Gekkoukan High in autumn (config.js bgs: gekkoukanhigh-autumn -> eqx-gekkoukanhigh-autumn; variants in places-extra.js OWN205) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-iwatodai-supermarket-aisle.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "19436adf69d866b183e0f139066a3adda318077201aec733d2def2af177f4ae8",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-iwatodai-supermarket.webp",
+   "placement": "Equinox art 40.121, Supermarket aisle (config.js bgs: iwatodai-supermarket -> eqx-iwatodai-supermarket; variants in places-extra.js OWN205) (Kat's aisle picture, saved as -aisle; matches Solstice's view) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-shiohama-station.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "f0cebf7b4fd9dc1613db68c112da0f1623e0ee4e77e4055ab04435ebe9d33b58",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-shiohama-station.webp",
+   "placement": "Equinox art 41A, a small old station on a local line (story-between-2.js eqx-bt2-under-clock, was stand-in eqx-station-concourse-clock) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-kirijo-chapel.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "cd25a2b7c8b6ca6b24afd103fe4c68785268a1aca2acfb62c774a456f7f6a988",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-kirijo-chapel.webp",
+   "placement": "Equinox art 41B, a small private chapel (story-between-2.js eqx-bt2-small-box, was stand-in eqx-funeral-hall) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-guesthouse-kitchen-night.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "26fa1f3059714885b69917cb97c556ee7a1b7ad74485d2a3188884b359bf791a",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-guesthouse-kitchen-night.webp",
+   "placement": "Equinox art 41C, the guesthouse kitchen at night (story-between-1.js eqx-bt1-new-boy, was stand-in kirijo-guesthouse-night) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-dorm-study-room-night.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "8f9a61bde6bab89350f198c37a47f90817cfd123f2a1d712641f165327a5caeb",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-dorm-study-room-night.webp",
+   "placement": "Equinox art 41D, the dorm study room at night (story-between-1.js eqx-bt1-cram, was stand-in gekkoukan-study-group) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-moonlight-bridge-dawn.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "b2f5a8bfa8de63f92308333c5e859194fc510a3bb2f043f7ce0fe9732726e210",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-moonlight-bridge-dawn.webp",
+   "placement": "Equinox art 41E, Moonlight Bridge at dawn (story-between-1.js eqx-bt1-lamps and story-between-5.js eqx-bt5-curtain, were stand-in moonlightbridge; also config.js bgs for 'moonlightbridge' (the bridge by day / dawn)) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-oka-front-hall-boarded.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "0696ceb03fc2eeddd2e72948f9244f1fd070538239fc68b636d8098ea6f2378d",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-oka-front-hall-boarded.webp",
+   "placement": "Equinox art 41F, the boarding house hall, boarded up (story-between-3.js eqx-bt3-boards, was eqx-oka-front-hall-day) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-occult-room-winter.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "e5b6def7ef6c109046d7b3c72b82ac41b7fc19eb42308bd883843d4cb8a05e94",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-occult-room-winter.webp",
+   "placement": "Equinox art 41G, the occult classroom in winter (story-between-3.js eqx-bt3-third, a new bg line for third period) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-station-steps-rain.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "d5a0afc3cdb0d98f0d68534110a3312e554c4e682525c5ffd41b38be236ba371",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-station-steps-rain.webp",
+   "placement": "Equinox art 41N, station steps in the rain (story-between-4.js eqx-bt4-steps, was stand-in eqx-station-steps-overhang) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-oka-river-steps-night.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "09f1b02afabeb20bbe635d4ca8a27793db4d696c4a92c28e6704b91f510b695e",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-oka-river-steps-night.webp",
+   "placement": "Equinox art 41O, the river steps at night (story-between-5.js eqx-bt5-saucer, was stand-in iwatodai-riverside-night) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-oka-long-table-laid.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "f48766c01908452b0c55734d6c68e027dcdf4c03eaf5e989a9f5e665d037594e",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-oka-long-table-laid.webp",
+   "placement": "Equinox art 41P, the long table laid for forty (story-between-5.js eqx-bt5-forty, was stand-in eqx-oka-dining-room) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-dorm-roof-coat.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "cd1afa168122e5cda07de77d609e40a82dbc53c753440fce2f16f9bc874cc9b8",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-dorm-roof-coats.webp",
+   "placement": "Equinox art 41Q, coats on the dorm roof (story-between-6.js eqx-bt6-pockets, was stand-in iwatodaidorm-roof-planters) (saved as eqx-dorm-roof-coat.png) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-two-on-the-step.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "2c8deb2c81761a758d823f5d9f079eebefb4f36794d13c0511c3b465af911c81",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-two-on-the-step.webp",
+   "placement": "Equinox art 41H, two on the step (story-between-1.js eqx-bt1-step { cg } pair) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-room-seven.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "55bad1f5966c2a77132ecadb59dd708f83b0cfba5f19df16470b6b345ed4b683",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-room-seven.webp",
+   "placement": "Equinox art 41I, room seven (story-between-1.js eqx-bt1-karaoke { cg } pair) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-plumb-frost.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "ee4ca3ce89dd8a934d88e800119553a2a581888457903a061b26361a9f76125c",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-plumb-frost.webp",
+   "placement": "Equinox art 41J, the plumb line comes up frosted (story-between-1.js eqx-bt1-depth { cg } pair) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-one-more-lamp.png",
+   "size": [
+    1671,
+    941
+   ],
+   "sha256": "769f33ea3efd1154935c7a25e91e81d84b99f208e221f0a088c8c3506c8431fd",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-one-more-lamp.webp",
+   "placement": "Equinox art 41K, one more lamp (story-between-1.js eqx-bt1-lamps { cg } pair) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-bt4-overpass-seat.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "2effd704e158fa54047ade179cd80bb0bbbe05d8f06fea019b4668e9cccd405b",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-bt4-overpass-seat.webp",
+   "placement": "Equinox art 41R, the empty seat on the overpass (story-between-4.js eqx-bt4-overpass { cg } pair) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-bt4-lit-window.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "f91168191e60f2869a136f852b2981b41d7d3988ce308c31d742610fb9ea4bf0",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-bt4-lit-window.webp",
+   "placement": "Equinox art 41S, one window lit (story-between-4.js eqx-bt4-lit { cg } pair) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-iwatodai-supermarket.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "2b32bd01556fce43c8b42ad9f6b8828804cbbd156177094af5230441f682b4c0",
+   "status": "not used (alternate)",
+   "destination": null,
+   "placement": "Equinox art 40.121 alternate: the supermarket's checkout end, not Solstice's aisle view; Kat's eqx-iwatodai-supermarket-aisle.png is used instead (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eq-sit-wall-haechan.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "b72ea5c76a69f21b6603a282454a2ba0f27bbf9c4a133719b941d0e8e247bce2",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/saferoom/sit/haechan-wall.webp",
+   "placement": "Equinox art 45AB2, Haechan sitting (back to the wall), the safe room in the Well (equinox/battle/saferoom.js via saferoom/index.js; tools/equinox-saferoom.py) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eq-sit-wall-akihiko.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "ce7852d14d50c1400835b97836b3de85c8cb79b7fe32cb03e35e37e70c022a0d",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/saferoom/sit/akihiko-wall.webp",
+   "placement": "Equinox art 45AB3, Akihiko sitting (back to the wall), the safe room in the Well (equinox/battle/saferoom.js via saferoom/index.js; tools/equinox-saferoom.py) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eq-sit-wall-mitsuru.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "36b68797577648423329c8b09a8b27f9bfb849411de592aa704999ea1b0cae89",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/saferoom/sit/mitsuru-wall.webp",
+   "placement": "Equinox art 45AB4, Mitsuru sitting (back to the wall), the safe room in the Well (equinox/battle/saferoom.js via saferoom/index.js; tools/equinox-saferoom.py) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eq-sit-wall-yukari.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "1edefb844644f905163256d9ab1555d1f0bde80102d1875d9b4c60c18d635891",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/saferoom/sit/yukari-wall.webp",
+   "placement": "Equinox art 45AB5, Yukari sitting (back to the wall), the safe room in the Well (equinox/battle/saferoom.js via saferoom/index.js; tools/equinox-saferoom.py) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eq-sit-wall-junpei.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "04acf4a8179d5215f7799ef61be695c72333248a4e1b3fb8fb38d882aa34feac",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/saferoom/sit/junpei-wall.webp",
+   "placement": "Equinox art 45AB6, Junpei sitting (back to the wall), the safe room in the Well (equinox/battle/saferoom.js via saferoom/index.js; tools/equinox-saferoom.py) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eq-sit-wall-jungwon.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "385fc761c02679ff85c073ade0d231f7f361e6c5ad5d6b83e9b561674375109e",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/saferoom/sit/jungwon-wall.webp",
+   "placement": "Equinox art 45AB11, Jungwon sitting (back to the wall), the safe room in the Well (equinox/battle/saferoom.js via saferoom/index.js; tools/equinox-saferoom.py) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eq-sit-wall-jihoon.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "02d2f76fff9a595d46177789015573a36983f59186fb970ed360b7727ca158b7",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/saferoom/sit/jihoon-wall.webp",
+   "placement": "Equinox art 45AB12, Jihoon sitting (back to the wall), the safe room in the Well (equinox/battle/saferoom.js via saferoom/index.js; tools/equinox-saferoom.py) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eq-sit-wall-minji.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "70845c87bf82e2f0c8995e48cb60d1224358505ee9399805e1439e4cbccdf63a",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/saferoom/sit/minji-wall.webp",
+   "placement": "Equinox art 45AB13, Minji sitting (back to the wall), the safe room in the Well (equinox/battle/saferoom.js via saferoom/index.js; tools/equinox-saferoom.py) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eq-sit-wall-yunjin.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "28e5850fb7e8d26ed837116a51be7169fde0d63a22668df670c83aa3aaf837cf",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/saferoom/sit/yunjin-wall.webp",
+   "placement": "Equinox art 45AB14, Yunjin sitting (back to the wall), the safe room in the Well (equinox/battle/saferoom.js via saferoom/index.js; tools/equinox-saferoom.py) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eq-sit-wall-hyein.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "3df597a3be256bfafb3a3125de375d1b284d254f9bcb2b82f3dc2d9c13bb4faa",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/saferoom/sit/hyein-wall.webp",
+   "placement": "Equinox art 45AB15, Hyein sitting (back to the wall), the safe room in the Well (equinox/battle/saferoom.js via saferoom/index.js; tools/equinox-saferoom.py) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eq-sit-wall-hanni.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "d0772b1d26b8dcaa142b9a2c88129fc9abffc2fd405514fe09fec67acabbfa6a",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/saferoom/sit/hanni-wall.webp",
+   "placement": "Equinox art 45AB16, Hanni sitting (back to the wall), the safe room in the Well (equinox/battle/saferoom.js via saferoom/index.js; tools/equinox-saferoom.py) (manifest batch 205, Nov 29 2026)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/arai-house-kitchen.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "89f1a83ad7e18d3824056c7130610819909f3d281a381b9a3c2cbfb5d7d3a031",
+   "status": "integrated",
+   "destination": "assets/femc/bg/arai-house-kitchen.webp",
+   "placement": "Equinox art 44K, the kitchen of that small old house (links/kazuha.js rank 4, was stand-in iwatodaidorm-kitchen) (manifest batch 205, Nov 29 2026, late arrival)"
+  },
+  {
+   "batch": 205,
+   "source": "Equinox/eqx-one-for-the-room.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "102e43c07ed2ea5f292b200e0bf59467f4c6fb4174cb432401af4b3cc3a2b4b4",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-one-for-the-room.webp",
+   "placement": "Equinox art 44L, Jaemin and Sunoo's link rank 4 CG (links/jaemin-sunoo.js { cg } pair) (manifest batch 205, Nov 29 2026, late arrival)"
   }
  ],
  "batch1Validation": {
@@ -62391,6 +63375,15 @@
    "lantern / eyes cells cut on one union crop (the lantern keeps one base line across its six frames)",
    "jsc: saferoom.js, saferoom/index.js; a jsc stub run: every talk speaker is a fighter id or narration, no novel titles, pair talks only use their two speakers, the wrapper keeps the quiet corner when off or when Solar is alone",
    "tools/femc-check-scenes.py OK; not pane-tested (lead)"
+  ]
+ },
+ "batch205Validation": {
+  "checks": [
+   "80 PNGs saved after Nov 28 20:00 at the top of Femc Mode Images/Equinox (none in the manifest by sha256); 79 integrated, 1 alternate not used; 2 late arrivals (44K, 44L) added the same day",
+   "40.72-40.123 (51, not 40.120) each compared with its Solstice picture (same place and viewpoint); 41A-K, 41N-S checked against their entries",
+   "bg / cg: RGB WebP q86 method 6, native size; sitters: tools/equinox-saferoom.py (alpha q92 native), which now also finds sources in subfolders",
+   "jsc checkSyntax on config.js, places-extra.js, story-between-1..6.js, story-act3.js, battle/well.js, saferoom/index.js; every config.js bgs target exists (128)",
+   "tools/femc-check-scenes.py OK; event check 198 dup [] clash []; not pane-tested (lead)"
   ]
  }
 }

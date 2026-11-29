@@ -52,8 +52,8 @@
      ("forty-one doors"); Haechan's "there's a list" (wants, not asks) on 2/26.
    Fences kept: no title of any book in any line; nobody asks anyone to stay (no "Stay. Please." option anywhere); the dead are
    spoken of only where their flags say they're dead; the protected stay alive; nothing about any book's plot; no earthquake;
-   Dark Hour red; Koromaru never hurt or endangered. Stand-in backgrounds only; wanted art marked // BG: and // CG: (no { cg }
-   lines, since none of that art exists yet). */
+   Dark Hour red; Koromaru never hurt or endangered. Wanted art marked // BG: and // CG:; both backgrounds in
+   (art batch 205, Nov 29). */
 {
 (window.FEMC_GAME_EVENTS ||= []).push(
 
@@ -105,8 +105,8 @@
     { n: "He opened it. It was the pantry. Shelves, jars, rice sacks. The cedar smell. Nothing at all wrong with it except that it was there, and that the jars were all full, and that every one of them was the same white." },
     { n: "He shut it again. He looked at the plan. Then he wrote, small, in pencil, in the margin beside the wall that wasn't a door: *one more*. And then he went and got a board from the stack in the hall and held it over the pantry door with both hands, and waited, and didn't look at anyone, until Mr. Kim came with the drill." },
     { s: 'kim-dad', f: 'neutral', t: "Inside? We're doing an inside one? Oh. Oh, okay. Yes. No, I think that's sensible. I think I'd want that one done too." },
-    { place: 'The Oka Boarding House · Front Hall', time: 'Daytime', bg: 'eqx-oka-front-hall-day', music: 'eerie', soft: true },
-    // BG: eqx-oka-front-hall-boarded — (as eqx-oka-front-hall-day) the boarding house's front hall with every window boarded, thin lines of grey daylight round the plywood edges, forty pairs of slippers on the step facing the door.
+    { place: 'The Oka Boarding House · Front Hall', time: 'Daytime', bg: 'eqx-oka-front-hall-boarded', music: 'eerie', soft: true },
+    // BG: eqx-oka-front-hall-boarded (in, art batch 205, Nov 29) — (as eqx-oka-front-hall-day) the boarding house's front hall with every window boarded, thin lines of grey daylight round the plywood edges, forty pairs of slippers on the step facing the door.
     { n: "By four the house was dark inside. Thin grey lines of daylight round the edges of every board, like a house drawn in pencil. The slippers were still in their row on the step, forty pairs, every one of them facing the door. Nobody had moved those either." },
     { n: "Haechan had spent most of the afternoon holding boards for Taejoon. He hadn't been asked. He'd just gone and stood at the other end of whatever Taejoon was lifting, and taken the weight before it was offered, and held it level without being told, the way you'd hold something for someone you'd held a hundred things for in another life, in a yard by the sea, in a house where nobody said thank you because nobody had to. Taejoon hadn't said thank you either. He'd just started lifting things that took two." },
     { n: "Now Haechan was sitting on the genkan step with a mouthful of screws, which Mitsuru had told him twice to take out, sorting the rest into his palm by length." },
@@ -215,9 +215,10 @@
       { n: "Aigis sat by the door with her hands folded on the desk in exactly the place they'd been folded on the twenty-second of December, as if she'd never moved them, and answered the register in a voice so normal it made the girl beside her jump." }
     ] },
     { n: "Third period was meant to be Mr. Edogawa's. Everybody in the building knew that. The timetable on the noticeboard still had his name on it, in the old printing, and somebody had stuck a small typed label over it: *Ms. Ichijo (cover)*." },
+    // BG: eqx-occult-room-winter (in, art batch 205, Nov 29: from "She did it in Mr. Edogawa's room" to lunch) — Gekkoukan's occult classroom in January daylight: a skull on a shelf, a sun-faded pentagram poster, a stack of old brown books on the windowsill with the top one face down and open; desks in rows, nobody in them.
+    { bg: 'eqx-occult-room-winter', soft: true },
     { n: "Ms. Ichijo was the young teacher from the first-year corridor who'd covered for him in November and handed out his last paper in December, in a navy suit she kept straightening, and she was kind, and nobody had told her anything, and she taught them the circulatory system from the textbook for fifty minutes with real enthusiasm. She did it in Mr. Edogawa's room, because the timetable said so. His things were still in it. The skull on the shelf. The pentagram poster gone pale at the edges with sun. The stack of brown books on the windowsill, the topmost one still open, face down, at the page he'd been reading, as if he'd gone to make tea." },
     { n: "Ms. Ichijo didn't touch any of it. Solar watched her, all lesson, walk round the edges of his things the way you'd walk round a sleeping person in a room. She didn't know why she was doing it. Her body did." },
-    // BG: eqx-occult-room-winter — Gekkoukan's occult classroom in January daylight: a skull on a shelf, a sun-faded pentagram poster, a stack of old brown books on the windowsill with the top one face down and open; desks in rows, nobody in them.
     { place: 'Gekkoukan High · Classroom 3-F', time: 'Lunchtime', bg: 'gekkoukan-classroom-day', music: 'school', soft: true },
     { n: "At lunch they pushed four desks together by the window, the way they'd done since April, the way they'd done in another year before that. Hanni and Hyein dragged two more onto the end without asking, the way they'd done since the middle of April, and Minji sat sideways on Hyein's chair with her knees up and her bento balanced on them, and nobody had to say whose seat was whose anymore." },
     { n: "Junpei had a convenience-store bento and a new pair of headphones round his neck that he hadn't mentioned and that Yukari had clearly bought him. He was making jokes again. Smaller ones. He'd stopped for three days after the tin, the longest anybody had ever heard him go, and when he'd started again it was carefully, like someone walking on a leg they weren't sure had healed." },

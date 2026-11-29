@@ -1124,7 +1124,7 @@
     { n: "Then, from the back of the bridge, so far away it should have been impossible, so clear it was like a voice in Solar's own ear, a child said: *Mommy.*" },
     { n: "Solar knew the voice. She'd have known it anywhere. She'd been hearing it on recordings her whole life: on old videos at Thanksgiving, on a cassette in a drawer in a house on a hill, on the camcorder tape Mr. Kim played every New Year whether anyone wanted it or not." },
     { n: "It was her voice. Her own. At five years old." },
-    { place: 'Moonlight Bridge', time: 'The Red Hour', bg: 'darkhour-moonlight-bridge', music: 'tension' },
+    { place: 'Moonlight Bridge', time: 'The Red Hour', bg: 'eqx-moonlightbridge', music: 'tension' }, // the bridge's second view, red (40.78, art batch 205),
     { n: "She ran. They all ran. Back down the bridge toward the knot at the end of it, and the bridge ran away from them under their feet, lamp after lamp after lamp, and they gained on it, and lost, and gained, and the fathers ran with her, and Akihiko ahead of all of them with his taped hand out in front of him as if he could take hold of the distance and pull." },
     { n: "And because it was so far, and because it took so long, they saw everything." },
     { n: "There was something with the mothers. Low. About the height of a child. Solar couldn't see it properly. Nobody could; they compared it afterward and nobody had seen the same thing. It was a shape in the red at the edge of the walk, a smudge in the air like heat over a road, and it hummed, it hummed the lullaby, three up, two down, a long one, and the whole bridge hummed with it in its cables." },
