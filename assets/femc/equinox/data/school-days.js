@@ -68,9 +68,9 @@
    Fences kept: no title of any book in dialogue or narration (Syracuse, Seoul, Hanlim, Incheon, Songdo only); no earthquake;
    no reveal of Mrs. Oka, the tiger or anyone's ask; the dead are spoken of only where their flags say so; Danielle's leverage
    and Mark's history stay unsaid; Jihoon's thread and Jungwon's romance untouched; Koromaru not here.
-   Art wanted (stand-ins used): // BG: gekkoukan-girls-bathroom (stand-in school-hallway; 4/22, 6/17),
-     // BG: gekkoukan-empty-classroom-dance (stand-in gekkoukan-classroom-evening; 7/1), // BG: gekkoukan-fire-stairs
-     (stand-ins gekkoukanhigh-summer 9/2, rooftop-day-winter 2/2). */
+   Art (in, art batch 203, Nov 28): gekkoukan-girls-bathroom (4/22, 6/17; was school-hallway), gekkoukan-empty-classroom-dance
+     (7/1; was gekkoukan-classroom-evening), gekkoukan-fire-stairs (9/2 and 2/2; were gekkoukanhigh-summer / rooftop-day-winter;
+     one picture, September light, serves February too until a winter one exists). */
 {
   const SCHOOL = 'school';
 
@@ -119,7 +119,7 @@
   { id: 'eqx-sd-hems', date: '4/22', slot: 'lunch', consumes: true, title: 'two centimetres', place: 'Gekkoukan High · Girls’ Bathroom', time: 'Lunchtime',
     cast: { solar: 'Solar', hyein: 'Hyein', hanni: 'Hanni', yukari: 'Yukari' },
     scene: [
-    { bg: 'school-hallway', music: SCHOOL },
+    { bg: 'gekkoukan-girls-bathroom', music: SCHOOL },
     // BG: gekkoukan-girls-bathroom — the girls' bathroom on Gekkoukan's third-year floor at lunchtime: a row of white sinks under a long mirror, a frosted window cracked open on the spring, a school bag open on the counter with a sewing kit spilling out of it.
     { n: "The third-floor girls' bathroom had a window that didn't shut properly and a mirror that ran the whole length of the sinks, and by the second week it belonged to Hyein the way the roof belonged to Haechan, which was to say, nobody had given it to her, and nobody was going to take it back." },
     { n: "Solar found her there at lunch, sitting on the counter between two sinks with her shoes off and one foot up and her skirt in her lap. Not on. In her lap. She was wearing her gym shorts under the blazer and nothing else from the waist down and had a needle in her mouth and a tin of pins open beside her, and two third-year girls Solar had never spoken to were standing by the hand dryer watching her the way you'd watch somebody defuse something." },
@@ -247,7 +247,7 @@
   { id: 'eqx-sd-liner', date: '6/17', slot: 'lunch', consumes: true, title: 'the left wing', place: 'Gekkoukan High · Girls’ Bathroom', time: 'Lunchtime',
     cast: { solar: 'Solar', cherry: 'Cherry' },
     scene: [
-    { bg: 'school-hallway', music: 'rain' },
+    { bg: 'gekkoukan-girls-bathroom', music: 'rain' },
     // BG: gekkoukan-girls-bathroom (as 4/22), the rainy-season version: the frosted window streaming, the long mirror misted at the edges.
     { n: "It had been raining since Monday, the warm wet rain of June that never quite stopped and never quite started either, and the whole school smelled of damp summer shirts and wet umbrellas and the floor polish the caretaker put down twice as often in the rain season, and in the girls' bathroom on the second floor the long mirror had fogged at its edges, so that everyone in it looked as though they were standing in a frame." },
     { n: "Cherry was not in 3-F. She was two doors down with Jihoon and a class full of third-years who had learned, in eight weeks, that the Korean girl with the cardigan sleeves pulled over her hands did not do small talk and did do eyeliner, and that the second was worth the first." },
@@ -289,7 +289,7 @@
   { id: 'eqx-sd-five-six', date: '7/1', slot: 'after', consumes: true, title: 'the room on the fourth floor', place: 'Gekkoukan High · Empty Classroom', time: 'After School',
     cast: { solar: 'Solar', chaewon: 'Chaewon', sakura: 'Sakura', kazuha: 'Kazuha', yunjin: 'Yunjin', eunchae: 'Eunchae' },
     scene: [
-    { bg: 'gekkoukan-classroom-evening', music: 'tender' },
+    { bg: 'gekkoukan-empty-classroom-dance', music: 'tender' },
     // BG: gekkoukan-empty-classroom-dance — an unused classroom on Gekkoukan's fourth floor after school, the desks stacked against the back wall, the floor swept bare, a phone propped on the teacher's desk playing music, five pairs of indoor shoes in a row by the door, the window full of late-afternoon summer.
     { n: "There was a classroom on the fourth floor that hadn't had a class in it since the year the first-years shrank, and by the Thursday of their first week the five of them had found it, swept it, stacked its desks against the back wall in a neat cliff, and put a sign on the door in Chaewon's handwriting that said *IN USE* in three languages, none of which was quite the school's." },
     { n: "Solar heard them before she got there. A count, coming down the empty stairwell over the noise of the brass band two floors below. *Go, six, seven, eight.* Then the thud of five people landing on a floor at the same time, which isn't a sound you hear anywhere else, and then Chaewon, sharp, *again, Sakura's late*, and Sakura, *I'm not late, I'm early, the song is late*." },
@@ -455,7 +455,7 @@
   { id: 'eqx-sd-club-form', date: '9/2', slot: 'lunch', consumes: true, title: 'five members and an adviser', place: 'Gekkoukan High · Fire Stairs', time: 'Lunchtime',
     cast: { solar: 'Solar', junkyu: 'Junkyu', jaehyuk: 'Jaehyuk', asahi: 'Asahi', hyunsuk: 'Hyunsuk' },
     scene: [
-    { bg: 'gekkoukanhigh-summer', music: 'joy' },
+    { bg: 'gekkoukan-fire-stairs', music: 'joy' },
     // BG: gekkoukan-fire-stairs — the outside fire stairs on the back of Gekkoukan's main building, gray-painted steel steps zigzagging down the wall in September sun, a view over the bike sheds and the playing field to the bay.
     { n: "The Hate Club had been at Gekkoukan for two days, and on the second day at lunch they took the fire stairs." },
     { n: "Nobody had told them about the fire stairs. That was the remarkable part. Nobody in their class had said *the fire stairs at the back of the main building are where you go to eat if you don't want to be found*; they'd simply walked out of their classroom at the bell in a line, four boys, and followed some instinct older than any school, down the corridor and round a corner and through a door marked *emergency use only* that wasn't locked, onto the gray steel landing on the outside of the building, two floors up, with the playing field below them and the bay beyond it and the September sun coming down like a hand." },
@@ -986,7 +986,7 @@
   { id: 'eqx-sd-oni', date: '2/2', slot: 'lunch', consumes: true, title: 'out with the demons', place: 'Gekkoukan High · Fire Stairs', time: 'Lunchtime',
     cast: { solar: 'Solar', junkyu: 'Junkyu', jaehyuk: 'Jaehyuk', asahi: 'Asahi', hyunsuk: 'Hyunsuk' },
     scene: [
-    { bg: 'rooftop-day-winter', music: SCHOOL },
+    { bg: 'gekkoukan-fire-stairs', music: SCHOOL },
     // BG: gekkoukan-fire-stairs (as 9/2), the winter version: frost in the corners of the steel steps, the playing field white, the bay gray.
     { n: "The Club still had the fire stairs. In February that took dedication." },
     { n: "It was so cold the steel steps burned through your skirt, and the rail was furred with frost in the shade, and the field below had a crust of white on it that hadn't melted since Saturday, and the four of them were out there anyway, at lunch, in their coats and scarves, two floors up on the outside of the building with the wind coming in off the gray bay like it had a grudge, because it was theirs, and because, Junkyu said, the moment you gave up a place in winter you never got it back in spring." },

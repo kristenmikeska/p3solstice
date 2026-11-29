@@ -581,8 +581,9 @@
       { s: 'jungwon', f: 'neutral', t: "Don't step on Hanlim. It's the one on the left." },
       { choose: [
         { t: "(Step carefully over both. Sit down between them with him.)", notes: 3, then: [
-          { n: "She stepped over the left one, and then the right one, very carefully, the way you'd step over a sleeping dog, and sat down between them, facing him, knee to knee, and he took the pen out of his teeth and looked at her as if she'd done something brave." }
+          { n: "She stepped over the left one, and then the right one, very carefully, the way you'd step over a sleeping dog, and sat down between them, facing him, knee to knee, and he took the pen out of his teeth and looked at her as if she'd done something brave." },
           // CG: eqx-jw-two-strips (44I): Room 4 in August, two long taped strips of squared paper covered in writing down the floor, Jungwon cross-legged between them, Solar sitting knee to knee with him.
+          { cg: 'eqx-jw-two-strips' },
         ] },
         { t: "What is all this?", notes: 2, then: [
           { s: 'jungwon', f: 'neutral', t: "Inventory." },
@@ -595,6 +596,7 @@
       { s: 'jungwon', f: 'neutral', t: "Since Incheon I've been doing a test. Every night. Before I sleep. I write down everything I know about home. One list for each. What's on the walls. Who sits where. How many steps from the gate to the door. The name of every plant on my mother's balcony. Which drawer the spoons are in. Which floorboard." },
       { s: 'jungwon', f: 'neutral', t: "Then in the morning I read them back and check if I still know them." },
       { n: "He picked up the end of the right-hand strip, the sharp hand, and turned it so she could see. She could read it. That was the thing. She could read all of it, the house on the hill in his writing, the gate, the camellias, the pond, the long table, the order people came down the stairs in the morning, and she knew every line was right, because she'd been there." },
+      { cg: null },
       { ifEvent: 'eqx-incheon', then: [
         { s: 'jungwon', f: 'sad', t: "In the gondola I said I didn't feel terrible. On the hill where the house wasn't. Do you remember? I said that was the problem." },
         { s: 'jungwon', f: 'neutral', t: "I came back and I thought, if I don't feel terrible about losing it, maybe it's because I'm losing it. Maybe that's what it feels like. Not like a wound. Like a room you stop going into." }

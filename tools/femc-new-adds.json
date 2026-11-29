@@ -60396,6 +60396,198 @@
    "status": "integrated",
    "destination": "assets/femc/bg/eqx-dorm-back-step-rain.webp",
    "placement": "Equinox art 42B, the dorm's back step in the rain (birthday.js bg, was stand-in iwatodaidorm-front-night) (manifest batch 202, Nov 28 2026)"
+  },
+  {
+   "batch": 203,
+   "source": "Equinox/eqx-bday-surprise.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "2abf31be6d10b0ba3d86f737bf9040de4e9d1aa2d07663967f8756bf66d26478",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-bday-surprise.webp",
+   "placement": "Equinox art 42C, Solar's birthday surprise CG (birthday.js) (manifest batch 203, Nov 28 2026)"
+  },
+  {
+   "batch": 203,
+   "source": "Equinox/eqx-bday-oka-box.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "77e432a5cff44f0d04e19e010e4c8d04af8c90f5a1e15aa978886fe74b07fcf6",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-bday-oka-box.webp",
+   "placement": "Equinox art 42D, the box on the step CG (birthday.js) (manifest batch 203, Nov 28 2026)"
+  },
+  {
+   "batch": 203,
+   "source": "Equinox/eqx-bday-haechan.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "4d344b26cffa2c9e72ff16ea72d8b7afba3003379d6a7a2aecb8c424a6c1e2ae",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-bday-haechan.webp",
+   "placement": "Equinox art 42E, Haechan's birthday-night CG (birthday.js) (manifest batch 203, Nov 28 2026)"
+  },
+  {
+   "batch": 203,
+   "source": "Equinox/eqx-bday-jungwon.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "f10007aef143dea19a4dc30bde99efba86dc87181a901ee3cf1d6c52160254e0",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-bday-jungwon.webp",
+   "placement": "Equinox art 42G, Jungwon's birthday-night CG (birthday.js) (manifest batch 203, Nov 28 2026)"
+  },
+  {
+   "batch": 203,
+   "source": "Equinox/gekkoukan-girls-bathroom.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "9fcf6f598645a74b4860182ee0f308fe6b69d71886376354dcaa49fe5f0b90cc",
+   "status": "integrated",
+   "destination": "assets/femc/bg/gekkoukan-girls-bathroom.webp",
+   "placement": "Equinox art 43A, the girls' bathroom (school-days.js 4/22, 6/17; was school-hallway) (manifest batch 203, Nov 28 2026)"
+  },
+  {
+   "batch": 203,
+   "source": "Equinox/gekkoukan-empty-classroom-dance.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "0614492498b974ebe7019980e7457ff9175d58ac24feac7d52b6471ccc25b3e0",
+   "status": "integrated",
+   "destination": "assets/femc/bg/gekkoukan-empty-classroom-dance.webp",
+   "placement": "Equinox art 43B, the empty classroom (school-days.js 7/1; was gekkoukan-classroom-evening) (manifest batch 203, Nov 28 2026)"
+  },
+  {
+   "batch": 203,
+   "source": "Equinox/gekkoukan-fire-stairs.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "e01d3ad0b4becbfbc95ae0cb2f3a2b95ca9e63d513970994509d955ad42f94d1",
+   "status": "integrated",
+   "destination": "assets/femc/bg/gekkoukan-fire-stairs.webp",
+   "placement": "Equinox art 43C, the fire stairs (school-days.js 9/2, 2/2; were gekkoukanhigh-summer / rooftop-day-winter) (manifest batch 203, Nov 28 2026)"
+  },
+  {
+   "batch": 203,
+   "source": "Equinox/gekkoukan-front-gate-morning.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "43adce386a8ddc40d8d16f9db625368891dd1a23dabeb1496de0a9fb7e748a4b",
+   "status": "integrated",
+   "destination": "assets/femc/bg/gekkoukan-front-gate-morning.webp",
+   "placement": "Equinox art 44A, the school gate on a spring morning (haechan-school.js 4/15; was outside-school) (manifest batch 203, Nov 28 2026)"
+  },
+  {
+   "batch": 203,
+   "source": "Equinox/eqx-hs-blazer.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "fb6fea0ee97e9fa5e40241a4b867312ccee742a49bcf5740de99262679a80d10",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-hs-blazer.webp",
+   "placement": "Equinox art 44B, the first school morning CG (haechan-school.js 4/15) (manifest batch 203, Nov 28 2026)"
+  },
+  {
+   "batch": 203,
+   "source": "Equinox/eqx-dorm-kitchen-redhour.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "c837f77316a0be94b2764dff9ea85069cda96762092587623bb05f4dab29f9ec",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-dorm-kitchen-redhour.webp",
+   "placement": "Equinox art 44C, the dorm kitchen in the Red Hour (kitchen.js KR) (manifest batch 203, Nov 28 2026)"
+  },
+  {
+   "batch": 203,
+   "source": "Equinox/eqx-custom-koshin.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "bc5024e2e9286e227d019673344049cda54551f9ae89379c26569f454eeea4fb",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-custom-koshin.webp",
+   "placement": "Equinox art 44D, Koshin night CG (customs.js 5/10) (manifest batch 203, Nov 28 2026)"
+  },
+  {
+   "batch": 203,
+   "source": "Equinox/dorm-lounge-dawn-rain.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "cc7b11f2a04bea2fe0e78f24e6919fe7f521685beec20221174e3e6d8bc91ef9",
+   "status": "integrated",
+   "destination": "assets/femc/bg/dorm-lounge-dawn-rain.webp",
+   "placement": "Equinox art 44F, the lounge at dawn in the rain (story-remember.js 6/25; was iwatodaidorm-livingroom) (manifest batch 203, Nov 28 2026)"
+  },
+  {
+   "batch": 203,
+   "source": "Equinox/eqx-hs-one-umbrella.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "0ee12e9de45832732b4d58e26f63b71b1a9e0ba044d8620ded69ad34683322d2",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-hs-one-umbrella.webp",
+   "placement": "Equinox art 44E, one umbrella CG (haechan-school.js 6/22) (manifest batch 203, Nov 28 2026)"
+  },
+  {
+   "batch": 203,
+   "source": "Equinox/eqx-aki-envelope.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "e3e40fdd601781a1ec61f0e0a57c8da0a7664cc3f34912bb01ddca047e841566",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-aki-envelope.webp",
+   "placement": "Equinox art 44H, Akihiko rank 5 CG (manifest batch 203, Nov 28 2026)"
+  },
+  {
+   "batch": 203,
+   "source": "Equinox/eqx-jw-two-strips.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "fb0627600047a6f1dd281da410779cb7dc2341ac7889dc6a27eb2d0e7e62ca97",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-jw-two-strips.webp",
+   "placement": "Equinox art 44I, Jungwon rank 5 CG (manifest batch 203, Nov 28 2026)"
+  },
+  {
+   "batch": 203,
+   "source": "Equinox/arai-house-step.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "120b064b4100caf4fb1332b64b2e3dc73f53643df67c722f5d6dbd62fb1f851e",
+   "status": "integrated",
+   "destination": "assets/femc/bg/arai-house-step.webp",
+   "placement": "Equinox art 44J, the small house's step (kazuha.js rank 4; was shopping-street) (manifest batch 203, Nov 28 2026)"
   }
  ],
  "batch1Validation": {

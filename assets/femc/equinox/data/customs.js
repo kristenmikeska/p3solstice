@@ -29,7 +29,7 @@
    cucumber horse pattern; Aigis lays the cotton on Fuuka's roof chrysanthemums; Shinjiro's chestnuts; Hanni's Kōshin rota; the
    red hour stops the temple bell at stroke 107 and it rings the 108th after.
    Art (none needed; every bg exists):
-   // CG: eqx-custom-koshin — Solar, Hanni, Hyein and Yunjin awake round the lounge table at 23:59 with cards and tea, the clock behind them
+   // CG: eqx-custom-koshin (in, art batch 203, Nov 28) — Hanni and Solar at the lounge table at 23:59 with cards and tea, Hyein asleep, the clock behind them
    // CG: eqx-custom-mukaebi — Ken crouched lighting the little hemp-stalk fire at the dorm gate, Koromaru beside him, Solar and Akihiko behind in the dark
    // CG: eqx-custom-bell — Solar and Haechan (or Jungwon) under a red sky, the temple bell stopped mid-swing, the monk a coffin
    // BG: eqx-dorm-kotatsu — the dorm lounge with a kotatsu set out on the rug, quilt, a bowl of mikan, night */
@@ -49,6 +49,7 @@
       { s: 'hanni', f: 'happy', t: "They can't get out! They're stuck! So people stayed up all night together. In villages. Eating and playing games and keeping each other awake. It was a party. A party *against worms*." },
       { n: "She'd laid it all out on the low table already: two decks of cards, a thermos, a tin of rice crackers, a pen for the score, the blanket from Solar's bed that she must have walked in and taken. Hyein was asleep on the far couch before nine. Hanni drew a small careful worm on the back of her hand in pen and said it was a warning." },
       { n: "They played until the cards went soft. At eleven fifty-nine Hanni put her hand flat on the table between them, palm down, the way she did it every night now, and the clock on the wall stopped, and the room went the colour of a mouth, and the fridge in the kitchen stopped humming in the middle of a breath." },
+      { cg: 'eqx-custom-koshin' },
       { n: "On the far couch Hyein didn't move. Solar watched her chest for a long second before it rose." },
       { choose: [
         { t: "What would yours tell on you for?", notes: 3, then: [
@@ -60,6 +61,7 @@
           { s: 'hanni', f: 'happy', t: "Now they're stuck in here with me. Good. Nobody's going anywhere tonight." }
         ] }
       ] },
+      { cg: null },
       { n: "When the hour gave the world back, the fridge picked up its hum mid-note, as if it had only been holding it. Neither of them went to bed. That was the point." },
       { stat: { kindness: 2 } }
     ] });

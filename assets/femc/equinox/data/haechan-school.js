@@ -49,7 +49,7 @@
    "3-F" career survey answer (1/12); the date chalked under the hills (1/27); his red circle round 6/24 on the dorm kitchen
    calendar (6/22, a foreshadow only: 6/24 itself is kept free for birthday.js). Fences kept: no title of any book in dialogue or narration; no earthquake; Dark Hour red; the dead are spoken
    of only where their flags say so; Koromaru not here.
-   Art wanted (stand-ins used): // BG: gekkoukan-front-gate-morning (stand-in outside-school), // CG: eqx-hs-blazer (no line). */
+   Art: gekkoukan-front-gate-morning (was outside-school), eqx-hs-blazer, eqx-hs-one-umbrella (art batch 203, Nov 28). */
 {
   const KISS_HC = ['eqx-hc-roof-kiss', 'eqx-hc-stayed-night'];
   const datingHc = (then, els) => ({ ifRomance: 'haechan', then, else: [{ ifCount: { of: KISS_HC, min: 1 }, then, else: els || [] }] });
@@ -61,13 +61,14 @@
   { id: 'eqx-hs-first-day', date: '4/15', slot: 'morning', consumes: true, title: 'exchange programme', place: 'Gekkoukan High · Front Gate', time: 'Morning',
     cast: { solar: 'Solar', haechan: 'Haechan', mitsuru: 'Mitsuru', hanni: 'Hanni', hyein: 'Hyein', minji: 'Minji', junpei: 'Junpei', yukari: 'Yukari', fuuka: 'Fuuka', aigis: 'Aigis' },
     scene: [
-    { bg: 'outside-school', music: SCHOOL },
+    { bg: 'gekkoukan-front-gate-morning', music: SCHOOL },
     // BG: gekkoukan-front-gate-morning — Gekkoukan's front gate at ten to eight on a spring morning, students in navy blazers streaming in under late cherry blossom, a woman in a gray suit standing to one side of the gate with a small box in her hand.
     { n: "Mitsuru was at the gate at ten to eight on Thursday with a small white box in one hand and the thick folder under her arm, the one with the tab that said *Exchange students*, and she was standing slightly to one side of the stream of students the way a lighthouse stands slightly to one side of the sea." },
     { n: "There were four of them with Solar, that first morning, and three of them were trying very hard to look as if they did this every day. Hanni had her blazer buttoned to the top and her hair tied back so tight it pulled at her temples. Hyein had already lost her tie once on the hill and found it again round her own wrist. Minji had the camera in her bag, not round her neck, which for Minji was a kind of formal dress." },
     { n: "The fourth was walking a step behind Solar on her left, where he always walked, in a Gekkoukan blazer that fit him in the shoulders and nowhere else, with his hands shoved in the pockets of trousers that had been hemmed the night before by Fuuka, and the face of a man being marched to his own wedding." },
     { n: "He was older than this. That was the thing nobody could stop seeing. He'd been through high school already, twice, in two lives, in two different years, and walked out of it both times without looking back, and now here he was in a navy blazer on a hill full of sixteen-year-olds, and the sixteen-year-olds kept glancing at him on their way past, at the jaw and the shoulders and the way he stood, the way you'd glance at a teacher who'd lost his lanyard." },
     // CG: eqx-hs-blazer — a young man clearly too old for it, in a navy Gekkoukan blazer that fits only in the shoulders, hands in pockets at a school gate under cherry blossom, glaring at a small gold pin a woman in a gray suit is holding out to him; three girls in the same uniform behind him trying not to laugh.
+    { cg: 'eqx-hs-blazer' },
     { s: 'mitsuru', f: 'neutral', t: "Good morning. One each. On the left lapel, please. It tells the staff you're part of the Kirijo exchange programme, and it tells them not to ask about anything else." },
     { n: "The pins were tiny, gold, the Group's crest. Hanni put hers on at once and checked it in the reflection of the gate. Hyein put hers on upside down and then right way up. Minji held hers up to the light and looked at it for a second too long, the way she looked at everything she meant to remember, and then put it on." },
     { n: "Haechan looked at his in Mitsuru's palm as if it might bite." },
@@ -79,6 +80,7 @@
     { s: 'haechan', f: 'flustered', t: "...You said you'd *arrange* it. You didn't say you'd *narrate* it." },
     { s: 'mitsuru', f: 'neutral', t: "I'm arranging it. This is the arrangement." },
     { n: "She held out the pin. He took it. He didn't put it on; he turned it over in his fingers, and looked at the school, the white front of it and the clock over the doors and the courtyard you couldn't see from here, where a ring of stone sat in the paving with a folding sign beside it, and then he looked at Solar, which he'd been trying not to do since the bottom of the hill." },
+    { cg: null },
     { s: 'solar', f: 'neutral', t: "You asked her." },
     { s: 'haechan', f: 'neutral', t: "I asked her." },
     { s: 'haechan', f: 'serious', t: "You went out of my hands twice. Once here. Once over there." },
@@ -329,6 +331,7 @@
     { n: "The quickest way to the gate was across the courtyard." },
     { place: 'Gekkoukan High · Courtyard', time: 'After School', bg: 'eqx-courtyard-well-evening', soft: true },
     // CG: eqx-hs-one-umbrella (44E): Haechan and Solar under one small black umbrella in the empty rainy courtyard, the lidded stone well beside them, his fist in the back of her shirt.
+    { cg: 'eqx-hs-one-umbrella' },
     { n: "The courtyard was empty in the rain. The bench and the vending machine were gone from where they'd always been; the ring of stone sat in the middle of the paving with its folding sign, and somebody had put a plank lid over it since May, and the rope coiled on its lip was dark with wet." },
     { n: "The rain fell on everything. It fell on the paving and ran in the joins. It fell on the plank lid and drummed there. It fell on the sign and ran off it in a sheet." },
     { n: "It didn't fall on the gap. There was a gap at the edge of the lid, a hand's width, where the planks didn't meet the stone, and the rain was coming down into it as hard as it came down everywhere, she could see it go in, and there was no sound at all from inside. Not a drip. Not the hollow ringing of water hitting water at the bottom of a shaft. Just the rain going in, and in, and nothing coming back." },
@@ -337,6 +340,7 @@
     { s: 'solar', f: 'neutral', t: "No." },
     { s: 'haechan', f: 'serious', t: "Nine days. The whole town's flooding. The drains on the strip are coming up. And that's not filling up." },
     { n: "He was holding the umbrella in his left hand. With his right, she realized, he'd taken hold of the back of her shirt, a fistful of it, between her shoulder blades, the way you'd hold a child back from a road. She didn't think he knew he'd done it." },
+    { cg: null },
     { choose: [
       { t: "(Take the umbrella and walk him past it.)", flag: 'eqx-hs-umbrella-held', then: [
         { n: "She took the umbrella out of his hand, and held it over both of them, straight, and walked, and after a step he let go of her shirt and came, and they went round the well the long way, along the wall, the way the first-years did, not looking at it, and out through the side gate onto the road." }

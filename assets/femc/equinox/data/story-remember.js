@@ -10,14 +10,14 @@
    Sets nothing. No tallies, no asks, no ranks, no routes. Nobody asks anybody to stay.
    Who's here: Akihiko, Solar, Koromaru (at the door); Shinjiro at the stove (home since 5/29; no dead.* flag is possible by 6/25).
    Weather: 6/24 is rain in calendar.js (the eleventh day); this keeps it raining, so the lesson is indoors.
-   Art: stand-in iwatodaidorm-livingroom. Wanted: // BG: dorm-lounge-dawn-rain. */
+   Art: dorm-lounge-dawn-rain (art batch 203, Nov 28; was stand-in iwatodaidorm-livingroom), on both lounge lines. */
 (window.FEMC_GAME_EVENTS ||= []).push(
 
   // ── 6/25 · six o'clock ─────────────────────────────────────────────────────────────────────────────────────────────
   { id: 'eqx-rm-wraps', date: '6/25', slot: 'early', flag: 'eqx-bday-gift-akihiko', consumes: true, title: 'ten turns, then the thumb', place: 'Iwatodai Dorm · Lounge', time: 'Early Morning',
     cast: { solar: 'Solar', akihiko: 'Akihiko', shinjiro: 'Shinjiro' },
     scene: [
-    { bg: 'iwatodaidorm-livingroom', music: 'rain' },
+    { bg: 'dorm-lounge-dawn-rain', music: 'rain' },
     // BG: dorm-lounge-dawn-rain — the dorm lounge at six in the morning in the rainy season, gray light through rain-streaked windows, the couches pushed back to make floor space, a roll of red hand wraps on the coffee table beside a stopwatch.
     { n: "It was still raining at six. Of course it was; it had rained for eleven days and it saw no reason to stop for a birthday, or the morning after one. Solar came down the stairs in a t-shirt and the shorts she slept in, with the red wraps in her hand and her hair in the kind of knot that only happens before you're fully awake, and the lounge was gray and quiet and smelled of last night, of cake and candle smoke and the wet coats on the hooks." },
     { n: "Akihiko was already there. Obviously. He'd pushed the couches back against the wall to make a square of floor, quietly, because she hadn't heard a thing through the ceiling, and he was standing in the middle of it in his running clothes with his own wraps on and the stopwatch on the coffee table, looking at the rain on the window the way he'd looked at it last night with the paper bag on her knee." },
@@ -45,7 +45,7 @@
       { n: "She didn't say anything. He didn't seem to need her to. He picked up the second roll." }
     ] },
     { n: "She did the second one herself. He watched. She got it wrong twice, too tight and then too loose, and he didn't fix it, he only said *again*, the way he said it on the river, and she undid it and did it again, ten turns round the wrist, then the thumb, then across the back, and the third time he looked at it and nodded once, and that was the whole of the praise, and she felt it go through her anyway like something warm going down." },
-    { place: 'Iwatodai Dorm · Lounge', time: 'Early Morning', bg: 'iwatodaidorm-livingroom', soft: true },
+    { place: 'Iwatodai Dorm · Lounge', time: 'Early Morning', bg: 'dorm-lounge-dawn-rain', soft: true },
     { n: "He held his palms up and had her hit them. Not hard. Just the shape of it, the fist closing with the wrap inside it, the knuckles meeting his hand flat. Jab. Jab. The sound of it went small and flat round the gray lounge, under the rain, and her wrist didn't bend, and her knuckles didn't sting, and the third time she hit his palm she understood what he'd been looking at all those nights in the Well, watching her, saying nothing." },
     { s: 'akihiko', f: 'happy', t: "There. Feel that? It doesn't hurt. It's supposed to not hurt. That's the trick. Nobody tells you it's supposed to not hurt." },
     { s: 'solar', f: 'neutral', t: "That's a lot of trick for a protein bar." },

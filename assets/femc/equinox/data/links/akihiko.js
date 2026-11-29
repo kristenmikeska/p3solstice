@@ -664,6 +664,7 @@
       ] },
       { n: "He sat down next to her on the hot boards, on the very edge of her cardigan, and unzipped the side pocket of his bag, and took out the envelope." },
       // CG: eqx-aki-envelope (44H): the end of the pier on a white-hot late-August day, Akihiko and Solar sitting on the boards, him holding a sealed stamped envelope, the upturned white saucer on the last bollard behind.
+      { cg: 'eqx-aki-envelope' },
       { ifAfter: '9/1', then: [
         { n: "It was past the end of August. He'd known that; he'd known it the way he knew everything with a number in it. The program had phoned him on the thirty-first, at the dorm, on the landline, and he'd stood in the hall in his socks and given them his answer in his best formal Japanese and then in worse English, and they'd thanked him and asked him please to send it in writing as well, for the file. So he still had it. So it still had to go in a box." }
       ] },
@@ -692,6 +693,7 @@
           ] }
         ] }
       ] },
+      { cg: null },
       { place: 'Port Island Station · Post Box', time: 'Afternoon', bg: 'eqx-station-postbox', soft: true },
       // BG: eqx-station-postbox — a red cylindrical Japanese post box on a hot white pavement outside a modern island station, heat shimmer, a vending machine and a bicycle rack, the monorail track overhead.
       { n: "The post box outside Port Island Station was the old kind, red and round with a little hat, standing in the full sun beside a vending machine that hummed. Its slot was hot. She could feel the heat coming off it from a step away." },

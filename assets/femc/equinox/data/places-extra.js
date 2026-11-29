@@ -133,4 +133,12 @@
   OWN202.forEach(k => { const w = kindOf(k); if (w && !kindOf('eqx-' + k)) add(w, 'eqx-' + k + '$'); });
   // section 42 (Solar's birthday, birthday.js): the back step in the rain is outdoors; the dressed lounge is a room with windows
   add('outdoor', 'eqx-dorm-back-step-rain');
+  /* Art batch 203 (Nov 28, EQUINOX-ART-WIRING 42-44): the school gate, the fire stairs and the small house's step are outdoors
+     (the bathroom, the empty classroom and the lounge at dawn are rooms with windows); the dorm kitchen in the Red Hour has no
+     town weather. The new school / lounge / house backgrounds are everyday light without an eqx- name, so game.css's Dark Hour
+     drain already reads them red; eqx-dorm-kitchen-redhour is painted red. The CGs that sit off-centre on narrow screens: */
+  add('outdoor', 'gekkoukan-front-gate-morning', 'gekkoukan-fire-stairs', 'arai-house-step');
+  add('none', 'eqx-dorm-kitchen-redhour');
+  Object.assign(P.cgFocus, { 'eqx-bday-oka-box': '38% 50%', 'eqx-bday-surprise': '58% 45%', 'eqx-bday-jungwon': '45% 45%',
+    'eqx-hs-blazer': '32% 45%', 'eqx-hs-one-umbrella': '72% 50%', 'eqx-aki-envelope': '40% 45%' });
 })();

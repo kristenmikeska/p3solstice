@@ -53,8 +53,9 @@
    handwritten receipt for two birthdays); the late scenes' places (Haechan's room / the laundry room; Jungwon kept at the dorm
    for the hour; Akihiko and Minji on the roof; Jihoon on the back step; Shinjiro in the kitchen).
    Art: the two backgrounds are in (art batch 202, Nov 28: eqx-dorm-livingroom-birthday, eqx-dorm-back-step-rain; were stand-ins
-   iwatodaidorm-livingroom-birthday / iwatodaidorm-front-night); still wanted (comments at the lines): // CG: eqx-bday-surprise, eqx-bday-oka-box,
-   eqx-bday-haechan, eqx-bday-haechan-friend, eqx-bday-jungwon, eqx-bday-akihiko, eqx-bday-jihoon, eqx-bday-minji, eqx-bday-shinjiro. */
+   iwatodaidorm-livingroom-birthday / iwatodaidorm-front-night); CGs in (art batch 203, Nov 28): eqx-bday-surprise, eqx-bday-oka-box,
+   eqx-bday-haechan, eqx-bday-jungwon ({ cg } / { cg: null } pairs at their comments); still wanted (comments at the lines):
+   // CG: eqx-bday-haechan-friend, eqx-bday-akihiko, eqx-bday-jihoon, eqx-bday-minji, eqx-bday-shinjiro. */
 {
   // Who she's closest to in romance terms (story-act3.js's lists and helper): the romance route, or a kiss flag this year.
   const KISS = {
@@ -112,9 +113,11 @@
     { n: "At eleven fifty-nine he reached over and switched the lamp off himself, because Hanni's rule was nothing on, nothing open, and the room went dark and then, a minute later, went red." },
     { n: "Not the lamp. Everything. The window turned the color of the inside of an eyelid, and the rain stopped. Not tailed off. Stopped. Every drop she could see, all the way down past the glass to the yard, hung where it was in the red air like beads on a curtain nobody had drawn, and the whole building went so quiet she could hear the dryer downstairs not running, which was a sound, it turned out, if you'd been listening to it all year." },
     // CG: eqx-bday-haechan — a boy's room in the red hour, the rain hanging motionless outside the window, a boy and a girl on the floor against the bed, his headphones round his neck, a small folded paper in her hand, both of them looking at each other and not at the window.
+    { cg: 'eqx-bday-haechan' },
     { s: 'haechan', f: 'neutral', t: "Two more nights. Then the moon." },
     { s: 'haechan', f: 'serious', t: "I'm not going to say anything about it. I'm just telling you I know. So you don't have to be the only one in the room who knows." },
     { n: "Then he did the thing he did with silences, which was fill them, except this time with his mouth on her throat, under her jaw, slow, the way he'd put his hand flat over a headphone to keep a sound in, and the red hour went on outside the glass for sixty-two minutes, which she knew only because she'd stopped counting at about four, and the rest of it was his hands, and her hands in his hair, and her cardigan somewhere, and the bed at their backs and then under them, and the receipt, at some point, carefully, taken out of her fingers and put on the desk where it wouldn't get crushed, which was the most him thing that had ever happened to her." },
+    { cg: null },
     { n: "The rain fell all at once at four minutes past one, the whole hour of it landing on the town at the same instant like applause. Neither of them looked." },
     { choose: [
       { t: "(Stay. It's your birthday. Nobody's knocking.)", flag: 'eqx-bday-hc-woke', then: [
@@ -201,9 +204,11 @@
     { n: "At midnight the lamp went out. Not off: out, the way everything went, and the red came in through the rain on the windows and turned the lounge the color of the inside of a closed hand, and the rain outside stopped in the air and hung there, and in the hall Koromaru got up from across the front door, turned round once, and lay back down facing it." },
     { n: "Jungwon didn't look at the windows. He was very good at not looking at things. He looked at her, instead, close, on the sofa in the red, with the rain hung outside like a held breath, and said, in a low voice, very precisely, that he had sixty-two minutes, according to Akihiko's last count, and that he'd like to spend them on something other than the weather." },
     // CG: eqx-bday-jungwon — a dark dorm lounge in the red hour, a boy in a school blazer and a girl on a sofa, her hand fisted in his blazer, rain hanging motionless outside the window, two shoes neatly paired by the door.
+    { cg: 'eqx-bday-jungwon' },
     { n: "He kissed her the way he did everything, carefully at first, as if there were a correct way and he meant to find it, and then not carefully at all. Her back against the sofa cushions. His hand at her jaw and then at her waist, under the hem of her cardigan, warm against her skin, and the sound he made when her hand went to the back of his neck, which was the sound of a boy who had been holding very still in a cloakroom for six minutes. He said her name. In the red, against her mouth. Once, the way he said it in the council room, and once the other way, the way it had sounded in another house in another city, low, with the Korean round it, and she didn't ask which one of him was saying it, because it was both." },
     { n: "Somewhere in there the hour stopped being something to wait out." },
     { flag: 'eqx-bday-jw-hour' },
+    { cg: null },
     { n: "The rain came down at four past one, all at once, an hour of it landing on the town together, and the lamp came back on by itself and found them, and he sat up very fast and put his shirt in order with his hands not quite steady, and looked at her, and at the lamp, and at the clipboard Hanni had left on the hall table with his name on it." },
     { s: 'jungwon', f: 'neutral', t: "...Till one oh five. I've got a minute." },
     { s: 'jungwon', f: 'happy', t: "Happy birthday. I wanted to be last. I think I was." },
@@ -506,12 +511,14 @@
     { bg: 'eqx-dorm-livingroom-birthday', music: 'joy' },
     // BG: eqx-dorm-livingroom-birthday — the Iwatodai Dorm lounge decorated for a birthday at night in the rain: paper streamers, a hand-painted banner, balloons in four colors, a long table of food, far too many people's shoes by the door, a dog in a party hat. (In: art batch 202.)
     // CG: eqx-bday-surprise — a crowded dorm lounge the instant the lights come on, a girl in a wet school uniform in the doorway, twenty people shouting at once, streamers in the air, one party popper going off early onto a girl in pink, a silver-haired young man holding out a cake with nineteen lit candles, a white dog in a paw-print party hat.
+    { cg: 'eqx-bday-surprise' },
     { s: 'junpei', f: 'happy', t: "HAPPY BIRTHDAY!" },
     { n: "All of them. Everyone. Junpei with a party popper he'd set off half a second early, so that the streamers landed on Yukari, again, in exactly the same place, and Yukari standing there with pink paper in her hair saying *every year, every single year* in a voice that was trying very hard to be furious and failing. Hanni on the arm of the sofa with a clipboard, actually conducting. Hyein next to her clapping over her head. Minji on the stairs with the silver camera up and the little red light on, shooting all of it through the banister." },
     { n: "Jaehyun by the window in his good shirt, the one their mother would have called *nice*, with his hands in his pockets and his jaw set the way it got when he was trying not to have a face. Yunjin on the floor by the coffee table yelling *WIFEY* over everyone, and Cherry beside her yelling it too, because Cherry would yell anything if somebody else was already yelling it. Jihoon on the back of the sofa with a party horn in his mouth going *frrrp* at the wrong moments, and Jungwon beside the sofa, very upright in his blazer, applauding in a measured way exactly like Mitsuru, who was applauding in a measured way exactly like Mitsuru." },
     { n: "Ken, holding Koromaru's collar with both hands while Koromaru tried to get to her through four people's legs, in the paw-print party hat Junpei had kept in a drawer for a year, tail going like a flag. Aigis beside Ken, holding up a hand-painted banner by one end. Fuuka holding the other. It said *HAPPY BIRTHDAY SOLAR* in three alphabets, with the Korean done by Hyein and the Japanese done by Fuuka and the English done by Junpei, which was why the English sloped." },
     { n: "And in the middle of it, Akihiko, holding the cake out in both hands with every candle already lit, with tremendous seriousness, as if he'd been put in charge of a detonation for the second year running. It didn't lean. Behind him, in the kitchen doorway, with a tea towel over his shoulder and his bad hand in his coat pocket, Shinjiro, who had been on a hospital ward last June and was not, now, and was watching the cake, not her, the way he watched a pot." },
     { n: "And in the corner by the stereo, Haechan, with one hand still on the volume knob where he'd put the music in at exactly the right moment, under the shouting, so nobody had noticed it start. He wasn't shouting. He was looking at her. Counting, she thought. One. One's his favourite number." },
+    { cg: null },
     { choose: [
       { t: "...It's my birthday?", then: [
         { n: "She said it in exactly the voice she'd said it in last year, on purpose, word for word, with her wet umbrella in her hand." },
@@ -590,11 +597,13 @@
     { n: "The laugh went out of Akihiko's face like a lamp." },
     { n: "Junpei undid the knot. Inside the cloth, a lacquered box, and inside the box, on a bed of white paper, a round white rice cake the size of a dinner plate. Steamed. Perfectly smooth. Perfectly white, the white of new snow, with nothing on it at all: no writing, no candle, no name. It was still warm. The steam came up off it into the cold of the hall and smelled of rice and of something sweet underneath, sweet in the wrong place, at the back." },
     // CG: eqx-bday-oka-box — a dorm's front hall at night, rain bouncing on the steps beyond the open door, a boy in a cap holding out an open lacquered box with a perfectly round white steamed rice cake in it, steam rising, a cream cloth printed with small persimmons falling open around it; behind him a tall young man in a coat with a tea towel in his hand, very still, and a white dog with its hackles up.
+    { cg: 'eqx-bday-oka-box' },
     { s: 'jungwon', f: 'serious', t: "...That's baekseolgi. It's what you make for a child's first birthday. The hundredth day. The first year. White, so the child stays—" },
     { n: "He stopped. He stopped exactly the way a man stops on a stair that isn't there. *Pure*, he finished, quietly, which was the word, and wasn't the word he'd been about to say." },
     { n: "Down at the bottom of the dorm street, under the streetlamp by the corner, there was a woman in an apron, standing in the rain. No umbrella. White cotton gloves, held in front of her, one over the other, the way you'd hold them at a funeral or a wedding. She was too far off to see her face. She raised one gloved hand, slowly, and waved. Up at the house. Up at the lit doorway and the girl in it." },
     { n: "Then a bus went past at the bottom of the hill and threw up a sheet of water, and when it had gone the corner was empty, and the lamp was shining on the wet road and nothing else." },
     { n: "Koromaru was in the doorway. Not in the hat anymore. Ken had his collar in both hands and was leaning back on it with his whole weight. Koromaru wasn't pulling. He was standing across the threshold with his legs set and his hackles up all down his back in a white ridge, looking at the box in Junpei's hands, and making a sound low in his chest that Solar had heard him make exactly once before, at a corner by the post office, at the top of the river road." },
+    { cg: null },
     { s: 'hyein', f: 'happy', t: "Oh, it's Mrs. Oka. It's from Mrs. Oka. That's so sweet. How did she know? Did somebody tell her?" },
     { n: "Hyein said it the way Hyein said everything about Mrs. Oka, warm, without a thought, because Mrs. Oka had laid her a place at that table in April before anybody had answered the phone, and remembered how she took her tea." },
     { s: 'mitsuru', f: 'serious', t: "...I didn't tell her." },

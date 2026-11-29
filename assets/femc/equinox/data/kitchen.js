@@ -19,12 +19,13 @@
    dining table because the light's better; Fuuka's radio.
    Art (every bg exists):
    // CG: eqx-up-kitchen — the dorm kitchen at 23:59 under the red, Solar and whoever's up at the table, the kettle's steam stopped in the air
-   // BG: eqx-dorm-kitchen-redhour — the dorm kitchen in the Red Hour, the fridge door ajar and dark, steam frozen over the kettle */
+   // BG: eqx-dorm-kitchen-redhour (in, art batch 203: KR below) — the dorm kitchen in the Red Hour, the fridge door ajar and dark, steam frozen over the kettle */
 (function () {
   const L = id => (window.FEMC_GAME_LINKS || []).filter(l => l.id === id && l.status !== 'stub').pop();
   const add = (id, list) => { const l = L(id); if (!l) return; l.lateNights = [...(l.lateNights || []), ...list]; };
-  const K = 'iwatodaidorm-kitchen-night', DR = 'iwatodaidorm-diningroom-night';
-  // BG: eqx-dorm-kitchen-redhour (EQUINOX-ART-TODO 44C): the late-night kitchen visits' K, for the scenes set in the Red Hour; until then K stands in.
+  const K = 'iwatodaidorm-kitchen-night', DR = 'iwatodaidorm-diningroom-night', KR = 'eqx-dorm-kitchen-redhour';
+  // BG: eqx-dorm-kitchen-redhour (EQUINOX-ART-TODO 44C; in, art batch 203, Nov 28): KR, painted red. The kitchen visits stay on K
+  // until the red comes in, then a { bg: KR } line switches to it (Junpei's kettle, Haechan's ramyeon, Jungwon's tea).
   // A door: the light under it, then go in (the scene) or go back to bed.
   const door = (opener, body, bed) => [
     { n: opener },
@@ -42,6 +43,7 @@
         { n: "Junpei was standing at the counter in a T-shirt and boxer shorts with a cup of instant ramen in each hand and the kettle working itself up to a scream behind him. He looked at her the way a man looks at a witness." },
         { s: 'junpei', f: 'flustered', t: "This isn't what it looks like. It's exactly what it looks like. I got two. I always get two. One for me and one for whoever comes down. Somebody *always* comes down." },
         { n: "He poured. They sat at the end of the table with the lids weighed down by chopsticks and their phones as timers, and at eleven fifty-nine the fridge stopped humming in the middle of a breath and the light went red and the steam over the cups stopped where it was, hanging, a little white ghost of steam that wasn't going anywhere." },
+        { bg: KR },
         { s: 'junpei', f: 'serious', t: "...See, *this* is why I get two. Nobody should wait out the creepy hour with a three-minute noodle on their own." },
         { choose: [
           { t: "Thanks for always getting two.", notes: 1, then: [{ s: 'junpei', f: 'happy', t: "Hey. Somebody's gotta. It's like, my whole thing. Two cups, one dumb guy, zero problems." }] },
@@ -248,8 +250,10 @@
         { choose: [
           { t: "(Eat off the lid, standing, shoulder to shoulder at the stove.)", notes: 1, then: [
             { ifRomance: 'haechan', then: [
+              { bg: KR },
               { n: "At midnight the gas flame froze blue and still under the pot and he kissed her in the red with the taste of it on both of them, unhurried, like they had the whole stopped hour, which they did." }
             ], else: [
+              { bg: KR },
               { n: "At midnight the gas flame froze blue and still under the pot, and he looked at it, and then at her, and said *well, it'll stay warm, at least,* and it did." }
             ] }
           ] },
@@ -406,6 +410,7 @@
         { s: 'jungwon', f: 'neutral', t: "I'll go back before it stops. I've timed it. Eleven minutes, the way I walk." },
         { choose: [
           { t: "Come in. Have tea. Walk back after.", notes: 1, then: [
+            { bg: KR },
             { n: "He looked at his watch. Then he came in and sat at the kitchen table with a cup in front of him, and at midnight his watch kept running in the red while every clock in the house stopped, and he sat across from her listening to it tick, the only clock in the city still going, and didn't seem to mind at all." }
           ] },
           { t: "(Walk the four doors with him once more.)", then: [
