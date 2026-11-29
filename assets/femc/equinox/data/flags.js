@@ -296,7 +296,13 @@ window.FEMC_GAME_FLAGS = {
     'eqx-ans-yukari-truth', 'eqx-ans-yukari-fine', 'eqx-ans-hc-up', 'eqx-ans-hc-asleep', 'eqx-ans-aki-ran',
     // Seen together (data/seen.js; only that file reads them): a run-in's pick (cleared once read) and each talk.
     'seen.a-sit', 'seen.a-wave', 'seen.a-letgo', 'seen.a-hold', 'seen.talk-haechan', 'seen.talk-akihiko', 'seen.talk-shinjiro',
-    'seen.talk-jungwon', 'seen.talk-jihoon', 'seen.talk-minji'],
+    'seen.talk-jungwon', 'seen.talk-jihoon', 'seen.talk-minji',
+    // Over the wall (data/bathwall.js; only that file reads them): the last soak's outcome (cleared before each soak) and the
+    // flags scene.js's minigame line sets from its result.
+    'bw.zone', 'bw.over', 'bw.quick', 'bw.dizzy', 'bw.red', 'bw.mg-played', 'bw.mg-won', 'bw.mg-lost', 'bw.mg-grade-S',
+    'bw.mg-grade-A', 'bw.mg-grade-B', 'bw.mg-grade-C', 'bw.mg-good',
+    // Wrapped books (data/wrapped-books.js sets them; nothing reads them yet): an echo finished, a C night happened.
+    'wb.echo-syracuse', 'wb.echo-incheon', 'wb.echo-seoul', 'wb.c'],
   // The ending's name (Act V: data/endings.js; the flag the 3/5 finale or 12/24 set).
   endingName: f => f['eqx-end-bad'] ? 'it’s only me' : f['eqx-end-equinox'] ? 'sun and moon' : f['eqx-end-R'] ? 'the long way round'
     : f['eqx-end-S'] ? 'before the tide' : f['eqx-end-H'] ? 'a life nobody arranged' : 'here, again'
