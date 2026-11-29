@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tug of War</title>
-<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Card 74 (minigames): Gekkoukan sports day, class 2-F's tug of war, Solstice. A one-button
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Card 74 (minigames): Gekkoukan sports day, class 3-F's tug of war, Equinox. A one-button
      rhythm game: the class chants HEAVE … HO on a beat and Solar pulls on the chant words (Space / click / tap). On time pulls
-     the flag over to 2-F's side; a miss gives the rope away. The Final speeds up and the other class's anchor calls a triple
+     the flag over to 3-F's side; a miss gives the rope away. The Final speeds up and the other class's anchor calls a triple
      pull ("THREE!") that has to be answered pull-pull-pull. Pulled from games: Rhythm Heaven (one input, the cue a bar ahead,
-     the rhythm as the joke) and the sports-day events of Persona's school calendar. Solstice look: pink and black. Art used as
-     itself: the school backdrop and scene faces (Yukari, Junpei, Akihiko). ART TO MAKE is labelled (the class in gym clothes).
+     the rhythm as the joke) and the sports-day events of Persona's school calendar. Equinox look: blood red and black. Art used as
+     itself: the Equinox Gekkoukan backdrop and Equinox portraits (3-F: Yukari, Solar, Haechan, Hanni, Junpei; 3-B's anchor
+     Yunjin; Jungwon at the council tent). ART TO MAKE is labelled (3-F and 3-B in gym clothes).
      No audio: the beat is shown (a pulsing ring and the chant words). -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
 <style>
-:root { --ink: #0c0309; --deep: #14070f; --blood: #2a0f22; --clot: #4a1838; --crim: #b2437f; --red: #ff4f9e; --red2: #ff8cc0; --bone: #fff4f9; --ash: #d9a9c0; }
 .frame { user-select: none; -webkit-user-select: none; touch-action: none; cursor: pointer; }
-.frame .vig { background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(12, 3, 9, .6)); }
-.bg { position: absolute; inset: -2%; background: url(../../assets/femc/bg/outside-school.webp) center 30% / cover; filter: brightness(.7) saturate(1.1); }
-.ground { position: absolute; left: 0; right: 0; bottom: 0; height: 40cqh; background: linear-gradient(#c88f7a, #8a5a4c); }
+.frame .vig { background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(10, 3, 4, .6)); }
+.bg { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eqx-gekkoukanhigh-autumn.webp) center 30% / cover; filter: brightness(.6) saturate(.95); }
+.ground { position: absolute; left: 0; right: 0; bottom: 0; height: 40cqh; background: linear-gradient(#9a6a5a, #5a3830); }
 .ground::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: .6cqw; margin-left: -.3cqw; background: var(--bone); }
 .ground::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 8cqw, rgba(255, 255, 255, .06) 8cqw 8.4cqw); }
 .pull { position: absolute; left: 0; right: 0; bottom: 14cqh; height: 26cqh; transform: translateX(var(--off, 0cqw)); transition: transform .22s var(--spring); }
@@ -29,11 +29,11 @@
 .flag::after { content: ""; position: absolute; left: .4cqw; top: 0; width: 3cqw; height: 4cqh; background: var(--red); clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .team { position: absolute; top: 4%; display: flex; gap: 1.2cqw; }
 .team.l { right: 54%; flex-direction: row-reverse; } .team.r { left: 54%; }
-.kid { width: 5cqw; height: 22cqh; border-radius: 2.5cqw 2.5cqw .6cqw .6cqw; background: linear-gradient(var(--bone) 0 30%, #f6f0f3 30% 62%, #20131b 62%); position: relative; transform: rotate(var(--lean, -10deg)); transform-origin: 50% 100%; transition: transform .15s; }
-.team.r .kid { --lean: 10deg; background: linear-gradient(#e8dcd8 0 30%, #e8e4e6 30% 62%, #3a2a30 62%); }
+.kid { width: 5cqw; height: 22cqh; border-radius: 2.5cqw 2.5cqw .6cqw .6cqw; background: linear-gradient(var(--bone) 0 30%, #efe8e3 30% 62%, #1a0c0e 62%); position: relative; transform: rotate(var(--lean, -10deg)); transform-origin: 50% 100%; transition: transform .15s; }
+.team.r .kid { --lean: 10deg; background: linear-gradient(#e0d6d2 0 30%, #e4dfdc 30% 62%, #2e2022 62%); }
 .kid::before { content: ""; position: absolute; left: 0; right: 0; top: 34%; height: 8%; background: var(--red); }
 .team.r .kid::before { background: #a2a2a8; }
-.kid.face { background-image: none; overflow: hidden; background: #f6f0f3; }
+.kid.face { background-image: none; overflow: hidden; background: #efe8e3; }
 .kid.face img { position: absolute; left: 50%; top: -6%; width: 260%; max-width: none; transform: translateX(-50%); }
 .frame.heave .team.l .kid { --lean: -22deg; } .frame.slip .team.l .kid { --lean: 4deg; }
 .cue { position: absolute; z-index: 5; left: 50%; top: 14cqh; transform: translateX(-50%); text-align: center; }
@@ -44,18 +44,18 @@
 .ring i { position: absolute; inset: -.6cqh; border-radius: 50%; border: .5cqh solid var(--red2); transform: scale(var(--k, 3)); opacity: calc(1 - (var(--k, 3) - 1) / 2.4); }
 .judge { position: absolute; z-index: 6; left: 50%; top: 52cqh; transform: translateX(-50%); font: italic 900 4cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; }
 .judge.p { color: var(--red); } .judge.g { color: var(--bone); } .judge.m { color: var(--ash); }
-.meter { position: absolute; z-index: 6; left: 20cqw; right: 20cqw; bottom: 4cqh; height: 2.4cqh; background: #d8d0d4; border: .3cqh solid var(--ink); }
+.meter { position: absolute; z-index: 6; left: 20cqw; right: 20cqw; bottom: 4cqh; height: 2.4cqh; background: #d8ccc4; border: .3cqh solid var(--ink); }
 .meter i { position: absolute; top: -1cqh; bottom: -1cqh; width: 1cqw; margin-left: -.5cqw; background: var(--red); left: calc(50% + var(--m, 0) * 1%); transition: left .2s; }
 .meter b { position: absolute; top: -3.6cqh; font: italic 900 2.4cqh/1 var(--loud); color: var(--ink); text-shadow: 0 0 .6cqh #fff; } .meter b.l { left: 0; } .meter b.r { right: 0; }
 .side { position: absolute; z-index: 7; right: 2cqw; top: 3cqh; display: flex; align-items: center; gap: 1cqw; max-width: 40cqw; }
 .side img { width: 9cqh; height: 9cqh; object-fit: cover; object-position: 50% 10%; border-radius: 50%; border: .4cqh solid var(--red); background: var(--deep); flex: none; }
 .side p { margin: 0; padding: 1cqh 1.2cqw; background: var(--bone); color: var(--ink); font: 600 2.2cqh/1.3 var(--body); clip-path: polygon(0 0, 100% 4%, 97% 100%, 3% 95%); }
-.big { position: absolute; z-index: 20; inset: 0; display: grid; place-items: center; background: rgba(12, 3, 9, .72); text-align: center; transition: opacity .3s; }
+.big { position: absolute; z-index: 20; inset: 0; display: grid; place-items: center; background: rgba(10, 3, 4, .72); text-align: center; transition: opacity .3s; }
 .big.off { opacity: 0; pointer-events: none; }
 .big h3 { margin: 0; font: italic 900 10cqh/.9 var(--loud); text-transform: uppercase; color: var(--bone); text-shadow: .6cqh .6cqh 0 var(--crim); }
 .big p { margin: 1.4cqh auto 2cqh; max-width: 54cqw; font: 500 2.6cqh/1.4 var(--body); color: var(--ash); }
 .big button { padding: 1.3cqh 2.4cqw 1.1cqh; background: var(--red); color: var(--ink); font: italic 900 3cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
-.tag { position: absolute; z-index: 8; left: 2cqw; top: 3cqh; padding: .5cqh .8cqw; border: .15cqh dashed var(--red2); background: rgba(12, 3, 9, .7); font: 600 1.5cqh/1.2 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--red2); max-width: 24cqw; }
+.tag { position: absolute; z-index: 8; left: 2cqw; top: 3cqh; padding: .5cqh .8cqw; border: .15cqh dashed var(--red2); background: rgba(10, 3, 4, .7); font: 600 1.5cqh/1.2 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--red2); max-width: 24cqw; }
 @media (max-width: 720px) {
   .kid { width: 7cqw; height: 16cqh; } .team { gap: .6cqw; } .word { font-size: 9cqh; } .side { left: 3cqw; right: 3cqw; max-width: none; top: auto; bottom: 10cqh; } .side p { font-size: 1.9cqh; }
   .meter { left: 6cqw; right: 6cqw; } .tag { display: none; } .big p { max-width: 88cqw; } .big h3 { font-size: 8cqh; }
@@ -65,24 +65,24 @@
 <body>
 <header class="top">
   <a class="back" href="index.html?v=2#new">‹ All demos</a>
-  <span class="kick">Solstice · demo 74 · minigames</span>
+  <span class="kick">Equinox · demo 74 · minigames</span>
   <h1>Tug of <span>war</span></h1>
-  <p>Sports day, 2-F against 2-E. The class chants and Solar pulls on the chant: HEAVE … HO. One button, all rhythm. In the final the other side's anchor calls a triple pull, and you'd better answer it.</p>
+  <p>Sports day, 3-F against 3-B. The class chants and Solar pulls on the chant: HEAVE … HO. One button, all rhythm. In the final the other side's anchor calls a triple pull, and you'd better answer it.</p>
 </header>
 <main class="wrap">
   <div class="frame" id="F" tabindex="0" aria-label="Tug of war rhythm game. Press Space, click or tap on HEAVE and HO.">
     <i class="bg"></i><i class="ground"></i>
     <div class="pull" id="pull"><i class="rope"></i><i class="flag"></i>
-      <div class="team l"><span class="kid face"><img src="../../assets/femc/portraits/yukari/serious.webp" alt="Yukari"></span><span class="kid face"><img src="../../assets/femc/portraits/solar/serious.webp" alt="Solar"></span><span class="kid face"><img src="../../assets/femc/portraits/junpei/serious.webp" alt="Junpei"></span><span class="kid"></span><span class="kid"></span></div>
-      <div class="team r"><span class="kid"></span><span class="kid"></span><span class="kid"></span><span class="kid"></span><span class="kid"></span></div>
+      <div class="team l"><span class="kid face"><img src="../../assets/femc/portraits/yukari-equinox/serious.webp" alt="Yukari"></span><span class="kid face"><img src="../../assets/femc/portraits/solar-equinox/serious.webp" alt="Solar"></span><span class="kid face"><img src="../../assets/femc/portraits/haechan-equinox/serious.webp" alt="Haechan"></span><span class="kid face"><img src="../../assets/femc/portraits/hanni-equinox/serious.webp" alt="Hanni"></span><span class="kid face"><img src="../../assets/femc/portraits/junpei-equinox/serious.webp" alt="Junpei"></span></div>
+      <div class="team r"><span class="kid"></span><span class="kid"></span><span class="kid"></span><span class="kid"></span><span class="kid face"><img src="../../assets/femc/portraits/yunjin-equinox/serious.webp" alt="Yunjin"></span></div>
     </div>
     <div class="cue"><span class="word" id="w">HEAVE</span></div>
     <div class="ring"><i id="ring"></i></div>
     <div class="judge" id="j"></div>
-    <div class="meter" id="m"><b class="l">2-F</b><b class="r">2-E</b><i></i></div>
+    <div class="meter" id="m"><b class="l">3-F</b><b class="r">3-B</b><i></i></div>
     <div class="side" id="side"><img id="si" src="" alt=""><p id="sp"></p></div>
     <div class="big" id="big"><div><h3 id="bh">Sports day</h3><p id="bp">Pull on HEAVE and on HO: Space, click or tap. Watch the ring close on the beat.</p><button type="button" id="go">Grab the rope</button></div></div>
-    <div class="tag">Art to make: 2-F and 2-E in gym clothes pulling (a strip each side); stand-ins drawn</div>
+    <div class="tag">Art to make: 3-F and 3-B in gym clothes pulling (a strip each side); stand-ins drawn</div>
     <i class="vig"></i><i class="grain"></i>
   </div>
   <div class="ctrl" id="cv"><span class="lbl">Round</span>
@@ -91,18 +91,18 @@
 <section class="notes">
   <div>
     <h2>What it is</h2>
-    <p>Sports day is already on Solstice's calendar as a day; this gives it one event to play, about a minute. One button and a beat: the class's chant is the cue (no music needed, though it would sit on a drum loop in the game). The flag moves with every pull, so you always see who's winning.</p>
+    <p>Sports day is on Equinox's calendar as a day (the same school rhythm as Solstice); this gives it one event to play, about a minute. One button and a beat: the class's chant is the cue (no music needed, though it would sit on a drum loop in the game). The flag moves with every pull, so you always see who's winning.</p>
     <ul>
       <li><b class="opt">A</b><strong>Heat.</strong> A steady chant: HEAVE (pull) … HO (pull). Perfect pulls drag the rope, misses let it slide.</li>
-      <li><b class="opt">B</b><strong>Final.</strong> The beat speeds up. Every few bars the other anchor shouts THREE! a bar ahead, and 2-F has to answer with three quick pulls.</li>
+      <li><b class="opt">B</b><strong>Final.</strong> The beat speeds up. Every few bars the other anchor shouts THREE! a bar ahead, and 3-F has to answer with three quick pulls. 3-B's anchor is Yunjin, and she does not lose quietly.</li>
     </ul>
-    <p>Yukari, Junpei and whoever else is in 2-F pull in front of Solar; Akihiko yells from the 3rd-years' tent. Win and 2-F gets a class photo for the album and a small bump with classmates; lose and it's a funny scene, not a penalty.</p>
+    <p>Yukari, Haechan, Hanni, Junpei and the rest of 3-F (Fuuka, Aigis, Hyein, Minji) pull with Solar; Jungwon, on the student council tent, is supposed to be neutral and isn't. Haechan, older than everyone on the field, pulls like it's personal. Win and 3-F gets a class photo for the album and a small bump with classmates; lose and it's a funny scene, not a penalty.</p>
   </div>
   <div>
     <h2>What it would take</h2>
-    <p><strong>Art (3):</strong> 2-F pulling in gym clothes (a transparent strip, Yukari and Junpei in front), 2-E the same, one CG of the class after (win or lose). Optional: the school field as a sports-day backdrop with tents.</p>
+    <p><strong>Art (3, Equinox):</strong> 3-F pulling in gym clothes (a transparent strip: Yukari, Haechan, Hanni and Junpei in front, Kirijo pins on the exchange students' shirts), 3-B the same with Yunjin at the anchor, one Equinox CG of 3-F after (win or lose). Optional: the Gekkoukan field as a sports-day backdrop with tents under a heavy autumn sky.</p>
     <p><strong>Code: small.</strong> A beat clock and a judge (the booth game already has timing windows); one sports-day event in the calendar calls it.</p>
-    <div class="ask"><strong>Questions for Kat</strong><br>1. One event (tug of war) or a sports-day trio (relay, bread-eating race, tug of war)?<br>2. Drum loop under it, or truly silent like this demo?<br>3. Should Equinox's sports day bring it back, darker (a rope that pulls back on its own)?</div>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. One event (tug of war) or a sports-day trio (relay, bread-eating race, tug of war)?<br>2. Drum loop under it, or truly silent like this demo?<br>3. A rare uneasy heat: after the whistle, the rope keeps pulling toward 3-B for one second with nobody on it. In or out?</div>
   </div>
 </section>
 <script>
@@ -110,9 +110,9 @@
   var F = document.getElementById('F'), P = '../../assets/femc/portraits/', $ = function (id) { return document.getElementById(id); };
   var v = 'A', bpm, beatMs, t0, raf = 0, targets = [], m = 0, run = false, nextBeat = 0, bar = 0, lines = 0;
   var SAY = {
-    start: ['junpei', 'neutral', 'Okay 2-F, on the chant! HEAVE! HO!'], good: ['yukari', 'serious', 'Yes! Keep it, keep it!'], bad: ['junpei', 'surprised', 'Whoa whoa whoa, it’s going!'],
-    three: ['akihiko', 'serious', 'They’re calling a triple! Answer it!'], win: ['yukari', 'blushing', 'We WON? We won!'], lose: ['junpei', 'sad', 'Rematch. Next year. I’m training.'] };
-  function say(k) { var s = SAY[k]; $('si').src = P + s[0] + '/' + s[1] + '.webp'; $('sp').textContent = s[2]; }
+    start: ['junpei', 'neutral', 'Okay 3-F, on the chant! HEAVE! HO!'], good: ['haechan', 'smirk', 'That’s it. Pull like you mean it.'], bad: ['junpei', 'surprised', 'Whoa whoa whoa, it’s going!'],
+    three: ['jungwon', 'serious', 'Council’s meant to be neutral. …Yunjin’s calling a triple! Answer it!'], win: ['yukari', 'happy', 'We WON? We won!'], lose: ['hanni', 'sad', 'Rematch. Tomorrow. I’m training tonight.'] };
+  function say(k) { var s = SAY[k]; $('si').src = P + s[0] + '-equinox/' + s[1] + '.webp'; $('sp').textContent = s[2]; }
   // Build the chart: each bar = 4 beats; pulls on beat 0 (HEAVE) and 2 (HO). Final: some bars are THREE (pulls at 0, .5, 1) after a cue bar.
   function chart() {
     targets = []; var bars = v === 'A' ? 16 : 20, b = 2; // two count-in bars
@@ -164,8 +164,8 @@
   function paintM() { m = Math.max(-30, Math.min(30, m)); $('m').style.setProperty('--m', m * 1.6); $('pull').style.setProperty('--off', (m * .5) + 'cqw'); }
   function end() {
     run = false; cancelAnimationFrame(raf); var won = m < 0;
-    say(won ? 'win' : 'lose'); $('bh').textContent = won ? '2-F wins!' : '2-E takes it';
-    $('bp').textContent = won ? 'The class piles onto the rope in a heap. Somebody takes a photo (it goes in the album).' : 'Everybody falls over anyway. Junpei blames the rope.';
+    say(won ? 'win' : 'lose'); $('bh').textContent = won ? '3-F wins!' : '3-B takes it';
+    $('bp').textContent = won ? 'The class piles onto the rope in a heap. Somebody takes a photo (it goes in the album).' : 'Everybody falls over anyway. Junpei blames the rope. Yunjin offers Solar a hand up.';
     $('go').textContent = 'Again'; $('big').classList.remove('off'); $('go').focus();
   }
   F.addEventListener('pointerdown', function (e) { if (e.target.closest('.big')) return; e.preventDefault(); hit(); });
@@ -173,7 +173,7 @@
   $('go').addEventListener('click', start);
   $('cv').addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (!b) return;
     $('cv').querySelectorAll('[data-v]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); v = b.dataset.v;
-    run = false; cancelAnimationFrame(raf); m = 0; paintM(); $('bh').textContent = v === 'A' ? 'The heat' : 'The final'; $('bp').textContent = v === 'A' ? 'Pull on HEAVE and on HO: Space, click or tap. Watch the ring close on the beat.' : 'Faster, and when 2-E’s anchor shouts THREE!, answer on the next bar: pull, pull, pull (on the beat and the half-beat after).'; $('go').textContent = 'Grab the rope'; $('big').classList.remove('off'); });
+    run = false; cancelAnimationFrame(raf); m = 0; paintM(); $('bh').textContent = v === 'A' ? 'The heat' : 'The final'; $('bp').textContent = v === 'A' ? 'Pull on HEAVE and on HO: Space, click or tap. Watch the ring close on the beat.' : 'Faster, and when 3-B’s anchor shouts THREE!, answer on the next bar: pull, pull, pull (on the beat and the half-beat after).'; $('go').textContent = 'Grab the rope'; $('big').classList.remove('off'); });
   say('start'); paintM();
 })();
 </script>

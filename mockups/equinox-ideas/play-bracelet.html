@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Friendship Bracelet</title>
-<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Card 75 (minigames): knotting a friendship bracelet at Solar's desk, Solstice. Pick four
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Card 75 (minigames): knotting a friendship bracelet at Solar's desk in the Iwatodai dorm, Equinox. Pick four
      threads and a pattern, then tie it row by row: a needle sweeps across the row's four knots and each one wants a forward
      (←) or backward (→) knot as it passes. Clean knots make a clean pattern; misses leave lumps you can see. Then give it to
      someone (or keep it): their reaction, and it shows up on them later. Pulled from games: crafting minigames (Animal
-     Crossing DIY, Stardew's gift loop) with a timing bar like a Rhythm Heaven / Persona 5 crafting session. Solstice look:
-     pink and black. Art used as itself: Solar's dorm room, the keepsake cord item and scene faces. No audio. -->
+     Crossing DIY, Stardew's gift loop) with a timing bar like a Rhythm Heaven / Persona 5 crafting session. Equinox look:
+     blood red and black. Art used as itself: Solar's Equinox dorm room (bg/eqx-solar-dormroom-night), the keepsake cord item and
+     the Equinox scene faces (portraits/<id>-equinox). No audio. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
 <style>
-:root { --ink: #0c0309; --deep: #14070f; --blood: #2a0f22; --clot: #4a1838; --crim: #b2437f; --red: #ff4f9e; --red2: #ff8cc0; --bone: #fff4f9; --ash: #d9a9c0; }
 .frame { user-select: none; -webkit-user-select: none; }
-.frame .vig { background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(12, 3, 9, .7)); }
-.bg { position: absolute; inset: -2%; background: url(../../assets/femc/bg/solar-dormroom-night.webp) center / cover; filter: brightness(.38) blur(.3cqh); }
+.frame .vig { background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(10, 3, 4, .72)); }
+.bg { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eqx-solar-dormroom-night.webp) center / cover; filter: brightness(.38) blur(.3cqh); }
 .desk { position: absolute; left: 6cqw; right: 6cqw; top: 8cqh; bottom: 6cqh; background: rgba(20, 7, 15, .82); border: .3cqh solid var(--clot); clip-path: polygon(0 1%, 100% 0, 99.5% 100%, .5% 98%); }
 .step { position: absolute; inset: 0; padding: 4cqh 3cqw; display: none; }
 .step.on { display: block; }
@@ -43,8 +43,8 @@
 @keyframes knot { from { transform: scaleY(.3); opacity: 0; } }
 .lane { position: absolute; left: 50%; bottom: 14cqh; width: 52cqw; height: 15cqh; transform: translateX(-50%); display: grid; grid-template-columns: repeat(4, 1fr); gap: 1cqw; }
 .slot { position: relative; display: grid; place-items: center; background: var(--deep); border: .3cqh solid var(--clot); font: italic 900 7cqh/1 var(--loud); color: var(--ash); }
-.slot.now { border-color: var(--red2); color: var(--bone); box-shadow: 0 0 2cqh rgba(255, 79, 158, .5); }
-.slot.ok { background: var(--red); color: var(--ink); border-color: var(--red); } .slot.bad { background: #3a2a30; color: var(--ash); }
+.slot.now { border-color: var(--red2); color: var(--bone); box-shadow: 0 0 2cqh rgba(255, 90, 95, .5); }
+.slot.ok { background: var(--red); color: var(--ink); border-color: var(--red); } .slot.bad { background: #2a1214; color: var(--ash); }
 .needle { position: absolute; top: -3cqh; bottom: -3cqh; width: .5cqw; margin-left: -.25cqw; background: var(--bone); box-shadow: 0 0 1cqh var(--red2); left: var(--x, 0%); pointer-events: none; }
 .keys { position: absolute; left: 50%; bottom: 4cqh; transform: translateX(-50%); display: flex; gap: 2cqw; }
 .keys button { width: 14cqh; padding: 1.2cqh 0 1cqh; background: var(--clot); border: .3cqh solid var(--crim); font: italic 900 5cqh/1 var(--loud); text-align: center; }
@@ -73,9 +73,9 @@
 <body>
 <header class="top">
   <a class="back" href="index.html?v=2#new">‹ All demos</a>
-  <span class="kick">Solstice · demo 75 · minigames</span>
+  <span class="kick">Equinox · demo 75 · minigames</span>
   <h1>Friendship <span>bracelet</span></h1>
-  <p>An evening at Solar's desk: four threads, a pattern, and a needle sweeping across each row. Tie forward or backward as it passes. A clean one is a gift; a lumpy one is a better story.</p>
+  <p>An evening at Solar's desk in the dorm, the Dark Hour still hours off: four threads, a pattern, and a needle sweeping across each row. Tie forward or backward as it passes. A clean one is a gift; a lumpy one is a better story.</p>
 </header>
 <main class="wrap">
   <div class="frame" id="F" tabindex="0" aria-label="Friendship bracelet. Pick threads, then press left or right arrows as the needle reaches each knot.">
@@ -113,27 +113,28 @@
     <ul>
       <li><b class="opt">1</b><strong>Threads and pattern.</strong> Eight colours, three patterns. Someone's favourite colours (learned on their contact card) make it a "loved" gift.</li>
       <li><b class="opt">2</b><strong>Tying.</strong> The needle crosses each row; every knot asks for ← or →. Misses leave a visible lump in that row.</li>
-      <li><b class="opt">3</b><strong>Giving.</strong> A reaction scene, and it shows up later: on Yukari's bag strap, around Koromaru's collar, on Junpei's wrist in the Tartarus lobby, in a text photo. Kept ones go on Solar's shelf.</li>
+      <li><b class="opt">3</b><strong>Giving.</strong> A reaction scene, and it shows up later: on Yukari's bag strap, around Koromaru's collar, on Haechan's wrist at his desk in 3-F, on Junpei's wrist at the Well's rest stop, in a text photo. Kept ones go on Solar's shelf. Rare: a kept one is found knotted round the dorm's banister one morning, tied in a pattern she didn't pick.</li>
     </ul>
   </div>
   <div>
     <h2>What it would take</h2>
-    <p><strong>Art (3-8):</strong> Solar's hands at the desk with threads taped down (one CG-style backdrop); a small wrist close-up per close friend wearing one (optional, up to 6). The bracelet itself is drawn by code.</p>
+    <p><strong>Art (3-8):</strong> Solar's hands at her Equinox dorm desk with threads taped down (one CG-style backdrop, Equinox style, attach bg/eqx-solar-dormroom-night); a small wrist close-up per close friend wearing one (optional, up to 6: Yukari, Junpei, Haechan, Hanni, Minji, Koromaru's collar). Faces already in: portraits/&lt;id&gt;-equinox. The bracelet itself is drawn by code.</p>
     <p><strong>Code: small.</strong> A minigame overlay; the bracelet saved as { colours, pattern, lumps, to }; gift tiers from the contact cards' likes; a flag per person for the later sightings.</p>
-    <div class="ask"><strong>Questions for Kat</strong><br>1. Should matching bracelets (one for her, one for them) be a romance-only option?<br>2. Does Equinox remember who wore hers (they still have it)?<br>3. More crafts in the same shape later (origami, charms, a scarf in winter)?</div>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Should matching bracelets (one for her, one for them) be a romance-only option?<br>2. With a Solstice save imported, should whoever wore her Solstice bracelet still have it on?<br>3. More crafts in the same shape later (origami, charms, a scarf in winter)?</div>
   </div>
 </section>
 <script>
 (function () {
   var F = document.getElementById('F'), P = '../../assets/femc/portraits/', $ = function (id) { return document.getElementById(id); };
   var RM = matchMedia('(prefers-reduced-motion: reduce)');
-  var COLS = [['Pink', '#ff8cc0'], ['Hot pink', '#ff4f9e'], ['Cream', '#fff4f9'], ['Black', '#1c0d16'], ['Cherry', '#d7102c'], ['Peach', '#ffb38a'], ['Rose', '#8a4a5a'], ['Gold', '#ffc53d']];
+  var COLS = [['Crimson', '#d7102c'], ['Oxblood', '#6a0f1c'], ['Bone', '#f6efe9'], ['Black', '#2e1719'], ['Coral', '#ff5a5f'], ['Rust', '#a8431f'], ['Ash', '#9a7f7c'], ['Gold', '#c9a24a']];
   var WHO = [
-    { id: 'yukari', n: 'Yukari', fav: ['Pink', 'Cream'], e: 'blushing', loved: 'Is this… you made this? It’s going on my bag strap. Right now. Hold still, help me.', ok: 'Cute! Thank you. I’ll wear it to practice.', lumpy: 'Aw, it’s got character. I love it, seriously.' },
-    { id: 'junpei', n: 'Junpei', fav: ['Black', 'Cherry'], e: 'happy', loved: 'Dude. DUDE. Okay, this is my lucky charm now. No take-backs.', ok: 'Ha, nice! I’m showing everyone in class.', lumpy: 'This knot looks like my handwriting. Perfect.' },
-    { id: 'akihiko', n: 'Akihiko', fav: ['Cherry', 'Black'], e: 'happy', loved: 'It’s… good. Really good. I’ll keep it on under the tape.', ok: 'Thanks. It won’t get in the way of my gloves.', lumpy: 'You tied it like a hand wrap. I respect that.' },
-    { id: 'haechan', n: 'Haechan', fav: ['Hot pink', 'Black'], e: 'flustered', loved: 'You remembered my colours. …Tie it on for me, I can’t do it one-handed.', ok: 'Oh? A gift? Look at you. I’m never taking it off.', lumpy: 'It’s ugly and it’s mine and I love it.' },
-    { id: 'koromaru', n: 'Koromaru', fav: ['Cherry', 'Cream'], e: 'happy', loved: '(He holds very still while you tie it on his collar, then runs a lap of the lounge.)', ok: '(He sniffs it carefully and allows it.)', lumpy: '(He chews the lump. It’s his favourite part.)' },
+    { id: 'yukari', n: 'Yukari', fav: ['Coral', 'Bone'], e: 'flustered', loved: 'Is this… you made this? It’s going on my bag strap. Right now. Hold still, help me.', ok: 'Cute! Thank you. I’ll wear it to practice.', lumpy: 'Aw, it’s got character. I love it, seriously.' },
+    { id: 'junpei', n: 'Junpei', fav: ['Black', 'Crimson'], e: 'happy', loved: 'Dude. DUDE. Okay, this is my lucky charm now. No take-backs. I’m wearing it down there.', ok: 'Ha, nice! I’m showing everyone in 3-F.', lumpy: 'This knot looks like my handwriting. Perfect.' },
+    { id: 'haechan', n: 'Haechan', fav: ['Oxblood', 'Black'], e: 'flustered', loved: 'You remembered my colours. …Tie it on for me. Tight. I’m not losing anything else of yours.', ok: 'Oh? A gift? Look at you. I’m never taking it off.', lumpy: 'It’s ugly and it’s mine and I love it.' },
+    { id: 'hanni', n: 'Hanni', fav: ['Coral', 'Gold'], e: 'happy', loved: 'No way, these are my colours! Make Minji one. Make Hyein one. We match now, that’s the rule.', ok: 'Oh, cute! I’m wearing it to class tomorrow.', lumpy: 'It’s got a little lump, like a heartbeat. I like it.' },
+    { id: 'minji', n: 'Minji', fav: ['Bone', 'Ash'], e: 'happy', loved: 'You picked the quiet colours. …That’s really sweet. I’ll keep it on.', ok: 'Thank you. It goes with the uniform, actually.', lumpy: 'Handmade things should look handmade. It’s perfect.' },
+    { id: 'koromaru', n: 'Koromaru', fav: ['Crimson', 'Bone'], e: 'happy', loved: '(He holds very still while you tie it on his collar, then runs a lap of the lounge.)', ok: '(He sniffs it carefully and allows it.)', lumpy: '(He chews the lump. It’s his favourite part.)' },
     { id: 'solar', n: 'Keep it', e: 'happy', keep: 1 }];
   var pick = [], pat = 'chevron', rows = 10, row = 0, need = [], hits = [], lumps = 0, slot = -1, speed = 1, raf = 0, t0 = 0;
   $('threads').innerHTML = COLS.map(function (c, i) { return '<button type="button" class="th" data-c="' + i + '" style="--c:' + c[1] + '" aria-label="' + c[0] + '"></button>'; }).join('');
@@ -190,8 +191,8 @@
     var b = e.target.closest('[data-w]'); if (!b) return; var w = WHO.filter(function (x) { return x.id === b.dataset.w; })[0];
     var favs = w.fav ? pick.filter(function (i) { return w.fav.indexOf(COLS[i][0]) >= 0; }).length : 0;
     var tier = lumps >= 4 ? 'lumpy' : favs >= 1 ? 'loved' : 'ok';
-    $('ri').src = P + w.id + '/' + (w.keep ? 'happy' : tier === 'loved' ? w.e : w.id === 'yukari' ? 'blushing' : 'happy') + '.webp'; document.querySelector('.react .fig').style.display = 'block';
-    $('rp').innerHTML = w.keep ? '<b>Solar</b>(She ties it on her own wrist. It stays there through the next three fights.)' : '<b>' + w.n + (tier === 'loved' ? ' · loved it' : '') + '</b>' + w[tier];
+    $('ri').src = P + w.id + '-equinox/' + (w.keep ? 'happy' : tier === 'loved' ? w.e : 'happy') + '.webp'; document.querySelector('.react .fig').style.display = 'block';
+    $('rp').innerHTML = w.keep ? '<b>Solar</b>(She ties it on her own wrist. It stays there through the next three nights in the Well.)' : '<b>' + w.n + (tier === 'loved' ? ' · loved it' : '') + '</b>' + w[tier];
     $('again').style.display = '';
   });
   $('again').addEventListener('click', function () { show('s1'); });

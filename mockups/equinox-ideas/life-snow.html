@@ -4,21 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>First Snow</title>
-<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Demo 50 (seasons, Solstice; pink and black). The morning of the year's first snow gets its
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Demo 50 (seasons, Equinox; blood red and black). The morning of the year's first snow gets its
      own title card, and before school Solar can build a snowman in front of the dorm with whoever comes out: roll the base,
      roll the head, give it two things, and the friend adds one of theirs. The snowman then stays on the dorm-front screen and
-     melts over the next week (it slumps, loses its nose, drops the borrowed scarf), until there's a puddle and one thing left
+     melts over the next week (it slumps, loses its nose, drops the borrowed thing; one night someone's footprints circle it), until there's a puddle and one thing left
      to give back.
      Inspiration (header only): the build-a-snowman winter events of village life sims, and the seasonal "firsts" of slower
-     narrative games where the town notices the weather. Spoiler-free. Art used as itself: the dorm front in winter and
-     Solstice portraits. Snow, snowman and items are drawn. No audio. -->
+     narrative games where the town notices the weather. Spoiler-free. Art used as itself: the Equinox dorm front in winter and
+     Equinox portraits. Snow, snowman and items are drawn. No audio. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
 <style>
-:root { --ink: #14070f; --deep: #2a0f22; --blood: #4a1838; --clot: #6a2450; --crim: #b2437f; --red: #ff4f9e; --red2: #ff8fbf; --bone: #fff4f9; --ash: #c9a3b8; }
-.room { position: absolute; inset: -2%; background: url(../../assets/femc/bg/iwatodaidorm-front-winter.webp) center 60% / cover; filter: brightness(.75) saturate(.9); }
-.ground { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 22cqh; background: linear-gradient(transparent, rgba(255, 244, 249, .55) 40%, #f6eef2); transition: opacity 1s; }
+.room { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eqx-iwatodaidorm-front-winter.webp) center 60% / cover; filter: brightness(.62) saturate(.85); }
+.ground { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 22cqh; background: linear-gradient(transparent, rgba(246, 239, 233, .5) 40%, #ece4de); transition: opacity 1s; }
 canvas.snow { position: absolute; inset: 0; z-index: 6; width: 100%; height: 100%; pointer-events: none; }
 /* the title card */
 .tc { position: absolute; z-index: 30; inset: 0; display: grid; place-items: center; pointer-events: none; }
@@ -31,34 +30,34 @@ canvas.snow { position: absolute; inset: 0; z-index: 6; width: 100%; height: 100
 @keyframes tt { 0% { opacity: 0; transform: translateX(-20cqw); } 22%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateX(14cqw); } }
 /* the snowman */
 .sm { position: absolute; z-index: 4; left: 50%; bottom: 8cqh; width: 30cqh; height: 62cqh; margin-left: -15cqh; transform-origin: 50% 100%; transition: transform 1s var(--swing), filter 1s; }
-.ball { position: absolute; left: 50%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #f1e6ec 55%, #cdb9c4); box-shadow: inset -1.4cqh -1.4cqh 2.4cqh rgba(120, 80, 100, .25), 0 1cqh 1.6cqh rgba(0, 0, 0, .2); transform: translateX(-50%) scale(var(--k, 0)); transform-origin: 50% 100%; transition: transform .15s, bottom .6s var(--swing), width .6s, height .6s; }
+.ball { position: absolute; left: 50%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #efe8e3 55%, #c4b6af); box-shadow: inset -1.4cqh -1.4cqh 2.4cqh rgba(90, 50, 50, .25), 0 1cqh 1.6cqh rgba(0, 0, 0, .2); transform: translateX(-50%) scale(var(--k, 0)); transform-origin: 50% 100%; transition: transform .15s, bottom .6s var(--swing), width .6s, height .6s; }
 .ball.b { bottom: 0; width: 28cqh; height: 26cqh; }
 .ball.h { bottom: 24cqh; width: 18cqh; height: 17cqh; }
 .ball.h .eye { position: absolute; top: 36%; width: 1.8cqh; height: 1.8cqh; border-radius: 50%; background: #1a1014; }
 .ball.h .eye.l { left: 30%; } .ball.h .eye.r { right: 30%; }
 .ball.h .mouth { position: absolute; left: 30%; right: 30%; top: 62%; height: 3cqh; border-bottom: .6cqh dotted #1a1014; border-radius: 0 0 50% 50%; }
 .acc { position: absolute; transition: transform .8s var(--swing), opacity .6s, bottom .9s var(--swing); }
-.acc.nose { left: 50%; bottom: 31.5cqh; width: 0; height: 0; border-top: 1cqh solid transparent; border-bottom: 1cqh solid transparent; border-left: 6cqh solid #ff7a2a; transform: translateX(-.6cqh); }
-.acc.scarf { left: 50%; bottom: 22.5cqh; width: 22cqh; height: 4.4cqh; margin-left: -11cqh; border-radius: 2cqh; background: repeating-linear-gradient(90deg, #8f0b1f 0 2cqh, #f3e9ef 2cqh 3cqh); }
+.acc.nose { left: 50%; bottom: 31.5cqh; width: 0; height: 0; border-top: 1cqh solid transparent; border-bottom: 1cqh solid transparent; border-left: 6cqh solid #d9662a; transform: translateX(-.6cqh); }
+.acc.scarf { left: 50%; bottom: 22.5cqh; width: 22cqh; height: 4.4cqh; margin-left: -11cqh; border-radius: 2cqh; background: repeating-linear-gradient(90deg, #8f0b1f 0 2cqh, #1a0a0c 2cqh 3cqh); }
 .acc.scarf::after { content: ""; position: absolute; right: 3cqh; top: 2cqh; width: 4cqh; height: 11cqh; background: inherit; border-radius: 0 0 1cqh 1cqh; transform: rotate(-8deg); }
 .acc.cap { left: 50%; bottom: 38.5cqh; width: 14cqh; height: 6cqh; margin-left: -7cqh; background: #241a22; border-radius: 7cqh 7cqh 0 0; }
 .acc.cap::after { content: ""; position: absolute; right: -5cqh; bottom: 0; width: 7cqh; height: 1.4cqh; background: #241a22; border-radius: 1cqh; }
-.acc.muffs { left: 50%; bottom: 32cqh; width: 22cqh; height: 10cqh; margin-left: -11cqh; border: 1cqh solid #ff4f9e; border-bottom: 0; border-radius: 11cqh 11cqh 0 0; }
-.acc.muffs::before, .acc.muffs::after { content: ""; position: absolute; bottom: -4cqh; width: 6cqh; height: 6cqh; border-radius: 50%; background: radial-gradient(#ffd2e6, #ff4f9e); }
+.acc.muffs { left: 50%; bottom: 32cqh; width: 22cqh; height: 10cqh; margin-left: -11cqh; border: 1cqh solid #2a2224; border-bottom: 0; border-radius: 11cqh 11cqh 0 0; }
+.acc.muffs::before, .acc.muffs::after { content: ""; position: absolute; bottom: -4cqh; width: 6cqh; height: 6cqh; border-radius: 50%; background: radial-gradient(#f6efe9, #b8aca6); }
 .acc.muffs::before { left: -3.5cqh; } .acc.muffs::after { right: -3.5cqh; }
 .acc.band { left: 50%; bottom: 36.5cqh; width: 18.6cqh; height: 2.4cqh; margin-left: -9.3cqh; background: #d7102c; border-radius: 1cqh; }
 .acc.arms { left: 50%; bottom: 13cqh; width: 46cqh; height: 1px; margin-left: -23cqh; }
 .acc.arms::before, .acc.arms::after { content: ""; position: absolute; top: 0; width: 13cqh; height: 1cqh; background: #4d2a18; border-radius: 1cqh; }
 .acc.arms::before { left: 0; transform: rotate(-22deg); } .acc.arms::after { right: 0; transform: rotate(22deg); }
-.acc.leaf { left: 50%; bottom: 40cqh; width: 5cqh; height: 7cqh; margin-left: 2cqh; background: #b2437f; border-radius: 0 100% 0 100%; transform: rotate(20deg); }
+.acc.leaf { left: 50%; bottom: 40cqh; width: 5cqh; height: 7cqh; margin-left: 2cqh; background: #8f0b1f; border-radius: 0 100% 0 100%; transform: rotate(20deg); }
 .acc.drop { opacity: 0; }
-.puddle { position: absolute; z-index: 3; left: 50%; bottom: 6cqh; width: 10cqh; height: 3cqh; margin-left: -5cqh; border-radius: 50%; background: radial-gradient(ellipse, rgba(140, 120, 150, .55), rgba(140, 120, 150, 0) 70%); transition: width 1s, margin 1s; }
+.puddle { position: absolute; z-index: 3; left: 50%; bottom: 6cqh; width: 10cqh; height: 3cqh; margin-left: -5cqh; border-radius: 50%; background: radial-gradient(ellipse, rgba(110, 90, 90, .55), rgba(110, 90, 90, 0) 70%); transition: width 1s, margin 1s; }
 /* partner and panel */
 .pal { position: absolute; z-index: 5; left: 3cqw; bottom: 0; height: 56cqh; width: auto; max-width: none; transition: opacity .4s; filter: drop-shadow(0 0 2cqh rgba(0, 0, 0, .4)); }
-.pan { position: absolute; z-index: 10; right: 2.4cqw; top: 4cqh; width: 30cqw; padding: 2cqh 1.6cqw; background: rgba(20, 7, 15, .9); border-top: .5cqh solid var(--red); clip-path: polygon(0 0, 100% 1.5%, 98.5% 100%, 1% 98%); }
+.pan { position: absolute; z-index: 10; right: 2.4cqw; top: 4cqh; width: 30cqw; padding: 2cqh 1.6cqw; background: rgba(10, 3, 4, .9); border-top: .5cqh solid var(--red); clip-path: polygon(0 0, 100% 1.5%, 98.5% 100%, 1% 98%); }
 .pan .k { font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--red2); }
 .pan h3 { margin: .8cqh 0 1.2cqh; font: italic 900 4.2cqh/.95 var(--loud); text-transform: uppercase; }
-.pan p { margin: 0 0 1.2cqh; font: 500 2cqh/1.4 var(--body); color: #f0dde7; }
+.pan p { margin: 0 0 1.2cqh; font: 500 2cqh/1.4 var(--body); color: #e6d8d1; }
 .roll { width: 100%; padding: 1.6cqh 1cqw 1.4cqh; background: var(--red); color: var(--ink); font: italic 900 3cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%); touch-action: none; user-select: none; -webkit-user-select: none; }
 .roll:active { filter: brightness(1.15); }
 .meter { height: 1.4cqh; margin: 1cqh 0; background: var(--deep); border: .15cqh solid var(--clot); position: relative; }
@@ -72,7 +71,7 @@ canvas.snow { position: absolute; inset: 0; z-index: 6; width: 100%; height: 100
 .melt { margin-top: 1cqh; }
 .melt input { width: 100%; accent-color: var(--red); }
 .melt .d { display: flex; justify-content: space-between; font: italic 800 1.6cqh/1 var(--loud); letter-spacing: .1em; color: var(--ash); }
-.say { position: absolute; z-index: 11; left: 3cqw; right: 36cqw; bottom: 3cqh; padding: 1.6cqh 2cqw; background: rgba(20, 7, 15, .92); border-left: .5cqw solid var(--red); font: 500 2.4cqh/1.4 var(--body); opacity: 0; transform: translateY(2cqh); transition: opacity .3s, transform .4s var(--spring); }
+.say { position: absolute; z-index: 11; left: 3cqw; right: 36cqw; bottom: 3cqh; padding: 1.6cqh 2cqw; background: rgba(10, 3, 4, .92); border-left: .5cqw solid var(--red); font: 500 2.4cqh/1.4 var(--body); opacity: 0; transform: translateY(2cqh); transition: opacity .3s, transform .4s var(--spring); }
 .say.on { opacity: 1; transform: none; }
 .say b { display: block; font: italic 900 1.9cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--red2); margin-bottom: .5cqh; }
 @media (max-width: 720px) {
@@ -84,9 +83,9 @@ canvas.snow { position: absolute; inset: 0; z-index: 6; width: 100%; height: 100
 <body>
 <header class="top">
   <a class="back" href="index.html?v=2#new">‹ All demos</a>
-  <span class="kick">Solstice · demo 50 · seasons</span>
+  <span class="kick">Equinox · demo 50 · seasons</span>
   <h1>First <span>snow</span></h1>
-  <p>The morning of the year's first snow gets its own title card. Before school, Solar can build a snowman in front of the dorm with whoever comes out. Then it stays there all week, melting a little every day, until one borrowed thing is left to give back.</p>
+  <p>The morning of the year's first snow gets its own title card. Before school, Solar can build a snowman in front of the dorm with whoever comes out. Then it stays there all week, melting a little every day, until one borrowed thing is left to give back. One night that week, somebody walks round it twice.</p>
 </header>
 <main class="wrap">
   <div class="frame" id="F">
@@ -101,8 +100,8 @@ canvas.snow { position: absolute; inset: 0; z-index: 6; width: 100%; height: 100
     <i class="vig"></i><i class="grain"></i>
   </div>
   <div class="ctrl" id="cp"><span class="lbl">Who comes out</span>
-    <button type="button" data-p="junpei" aria-pressed="true">Junpei</button><button type="button" data-p="mitsuru" aria-pressed="false">Mitsuru</button>
-    <button type="button" data-p="akihiko" aria-pressed="false">Akihiko ♥</button><button type="button" data-p="koromaru" aria-pressed="false">Koromaru (and Ken)</button>
+    <button type="button" data-p="junpei" aria-pressed="true">Junpei</button><button type="button" data-p="minji" aria-pressed="false">Minji</button>
+    <button type="button" data-p="haechan" aria-pressed="false">Haechan ♥</button><button type="button" data-p="koromaru" aria-pressed="false">Koromaru (and Ken)</button>
     <button type="button" data-p="again" aria-pressed="false">Play the morning again</button></div>
 </main>
 <section class="notes">
@@ -110,8 +109,8 @@ canvas.snow { position: absolute; inset: 0; z-index: 6; width: 100%; height: 100
     <h2>What it is</h2>
     <p>Once a year, the first snow day (the weather calendar already has snow) opens with its own card instead of the usual date card. In the early slot, a choice: build a snowman before school (costs nothing, makes her a little late: no commute choice that morning) or go straight in.</p>
     <ul>
-      <li><b class="opt">A</b><strong>Build it.</strong> Hold to roll the base, let go in the pink zone (too small looks sad; too big and it cracks). Then the head. Pick two things for it; whoever came out adds one of theirs (Junpei's cap, Mitsuru's scarf, Akihiko's headband, Koromaru's leaf, Yukari's earmuffs).</li>
-      <li><b class="opt">B</b><strong>It stays.</strong> The dorm-front screen shows it every time Solar leaves or comes home that week. People react to it in passing lines.</li>
+      <li><b class="opt">A</b><strong>Build it.</strong> Hold to roll the base, let go in the red zone (too small looks sad; too big and it cracks). Then the head. Pick two things for it; whoever came out adds one of theirs (Junpei's cap, Haechan's scarf, Minji's earmuffs, Koromaru's leaf, Akihiko's headband).</li>
+      <li><b class="opt">B</b><strong>It stays.</strong> The dorm-front screen shows it every time Solar leaves or comes home that week. People react to it in passing lines, SEES and the exchange students on their way to Gekkoukan alike.</li>
       <li><b class="opt">C</b><strong>It melts.</strong> Over seven days it slumps, the nose falls, the arms drop, and the borrowed thing slides off. On the last day there's a puddle, and Solar gives it back (a short moment with its owner; a keepsake photo of the snowman for the album).</li>
     </ul>
   </div>
@@ -119,24 +118,24 @@ canvas.snow { position: absolute; inset: 0; z-index: 6; width: 100%; height: 100
     <h2>What it would take</h2>
     <p><strong>Art:</strong> none to play it (drawn snowman and items). To finish it, about 5 pictures:</p>
     <ul>
-      <li><b class="opt">1</b>The "First snow" title card as painted art (the dorm roofline in snow, pink slash).</li>
+      <li><b class="opt">1</b>The "First snow" title card as painted Equinox art (the dorm roofline in snow under a grey sky, blood-red slash).</li>
       <li><b class="opt">2</b>A snowman piece sheet: base and head at three melt stages, nose, arms, buttons (transparent).</li>
-      <li><b class="opt">3</b>Borrowed items as transparent pieces: cap, scarf, headband, earmuffs, leaf (one sheet).</li>
-      <li><b class="opt">4</b>A puddle-with-scarf picture for the last day, and an album photo frame.</li>
+      <li><b class="opt">3</b>Borrowed items as transparent pieces: Junpei's cap, Haechan's scarf, Minji's earmuffs, Akihiko's headband, a red leaf (one sheet).</li>
+      <li><b class="opt">4</b>A puddle-with-scarf picture in front of the Equinox dorm for the last day, a footprints-in-the-snow overlay (day 5), and an album photo frame.</li>
     </ul>
     <p><strong>Code: small.</strong> A first-snow check on the weather calendar, a tiny roll-and-dress minigame, `S.snowman` (items, size, day built) read by the dorm-front screen, melting by days since built, a return moment on day 7.</p>
-    <div class="ask"><strong>Questions for Kat</strong><br>1. First snow only, or a smaller second chance on any heavy snow day?<br>2. Who can come out: the dorm only, or a romance waiting at the gate?<br>3. Should the melt be visible every day, or just day 1, day 4 and the puddle?</div>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. First snow only, or a smaller second chance on any heavy snow day?<br>2. Who can come out: the dorm only, or anyone walking past to Gekkoukan (the exchange students)?<br>3. Should the melt be visible every day, or just day 1, day 4 and the puddle?</div>
   </div>
 </section>
 <script>
 (function () {
   var RM = matchMedia('(prefers-reduced-motion: reduce)'), P = '../../assets/femc/portraits/';
-  var ITEMS = { nose: ['Carrot', 'from the fridge'], arms: ['Stick arms', 'from the hedge'], cap: ['Junpei’s cap', 'borrowed'], scarf: ['Mitsuru’s scarf', 'borrowed'], muffs: ['Yukari’s earmuffs', 'borrowed'], band: ['Akihiko’s headband', 'borrowed'], leaf: ['A red leaf', 'Koromaru found it'] };
+  var ITEMS = { nose: ['Carrot', 'from the fridge'], arms: ['Stick arms', 'from the hedge'], cap: ['Junpei’s cap', 'borrowed'], scarf: ['Haechan’s scarf', 'borrowed'], muffs: ['Minji’s earmuffs', 'borrowed'], band: ['Akihiko’s headband', 'borrowed'], leaf: ['A red leaf', 'Koromaru found it'] };
   var PAL = {
-    junpei: { n: 'Junpei', f: 'junpei/happy', add: 'cap', hi: 'SNOW! Okay, okay. We’re making the greatest snowman Iwatodai has ever seen.', put: 'He puts his cap on it, backwards. “There. Now it’s got style.”', back: 'Junpei takes the cap back, damp, and puts it straight on. “It smells like snowman. Worth it.”' },
-    mitsuru: { n: 'Mitsuru', f: 'mitsuru/happy', add: 'scarf', hi: 'I’ve never actually built one. Show me how it’s done.', put: 'She unwinds her own scarf and ties it on, very properly. “It looked cold.”', back: 'Mitsuru folds the scarf over her arm. “Thank you for looking after it.” She doesn’t mean the scarf.' },
-    akihiko: { n: 'Akihiko', f: 'akihiko/happy', add: 'band', hi: 'Base training in the snow. Let’s see who can roll the bigger one.', put: 'He ties his headband round its head. “Now it’s a fighter.” He looks at her, not it.', back: 'Akihiko takes the headband and doesn’t put it on. He keeps it in his pocket all day.' },
-    koromaru: { n: 'Koromaru', f: 'koromaru/happy', add: 'leaf', hi: '(Koromaru bounds out and sneezes at the snow.) Ken: He’s never seen this much of it!', put: '(Koromaru brings a red leaf in his mouth and drops it at its feet. Ken puts it on its head.)', back: '(Koromaru sniffs the puddle where it was, then sits in it, solemn. Ken lets him.)' }
+    junpei: { n: 'Junpei', f: 'junpei-equinox/happy', add: 'cap', hi: 'SNOW! Okay, okay. We’re making the greatest snowman Iwatodai has ever seen.', put: 'He puts his cap on it, backwards. “There. Now it’s got style.”', back: 'Junpei takes the cap back, damp, and puts it straight on. “It smells like snowman. Worth it.”' },
+    minji: { n: 'Minji', f: 'minji-equinox/happy', add: 'muffs', hi: 'Snow! Solar, hurry, before Hanni wakes up and makes it weird.', put: 'She takes off her earmuffs and fits them on its head with great care. “There. Now it can’t hear Junpei.”', back: 'Minji takes the earmuffs back and puts them straight on, dripping. “Worth it. Same time next year?”' },
+    haechan: { n: 'Haechan', f: 'haechan-equinox/smirk', add: 'scarf', hi: 'You’re out here in your uniform? …Fine. Move over. I’m better at this than you.', put: 'He unwinds his scarf and wraps it round its neck twice. “It’s got your face. A little.”', back: 'Haechan shakes the slush off the scarf and loops it round her neck instead. “You keep it this time.”' },
+    koromaru: { n: 'Koromaru', f: 'koromaru-equinox/happy', add: 'leaf', hi: '(Koromaru bounds out and sneezes at the snow.) Ken: He’s never seen this much of it!', put: '(Koromaru brings a red leaf in his mouth and drops it at its feet. Ken puts it on its head.)', back: '(Koromaru sniffs the puddle where it was, then sits in it, solemn. Ken lets him.)' }
   };
   var F = document.getElementById('F'), pan = document.getElementById('pan'), sm = document.getElementById('sm'), pal = 'junpei', step = 0, base = 0, head = 0, picks = [], hold = null, gen = 0;
   function say(who, t) { var s = document.getElementById('say'); s.querySelector('b').textContent = who; s.querySelector('span').textContent = t; s.classList.add('on'); }
@@ -190,7 +189,7 @@ canvas.snow { position: absolute; inset: 0; z-index: 6; width: 100%; height: 100
     mr.addEventListener('input', function () { melt(+mr.value); });
     document.getElementById('pl').addEventListener('click', function () { var d = 1; (function next() { mr.value = d; melt(d); if (d++ < 7) later(1100, next); })(); });
   }
-  var MP = ['', 'Day 1: it’s perfect. Everyone leaving the dorm says hello to it.', 'Day 2: a little rounder at the bottom. Fuuka took a picture.', 'Day 3: it leans. Junpei says it’s “chilling”.', 'Day 4: the nose is gone. Koromaru is a suspect.', 'Day 5: the arms have dropped. It looks like it’s shrugging.', 'Day 6: about half a snowman. The borrowed thing slides off into the slush.', 'Day 7: a puddle, and one borrowed thing, waiting to be given back.'];
+  var MP = ['', 'Day 1: it’s perfect. Everyone leaving the dorm says hello to it.', 'Day 2: a little rounder at the bottom. Fuuka took a picture.', 'Day 3: it leans. Junpei says it’s “chilling”.', 'Day 4: the nose is gone. Koromaru is a suspect.', 'Day 5: the arms have dropped. Someone’s footprints go round it twice in the night. Nobody in the dorm owns up.', 'Day 6: about half a snowman. The borrowed thing slides off into the slush.', 'Day 7: a puddle, and one borrowed thing, waiting to be given back.'];
   function melt(d) {
     var k = 1 - (d - 1) * .12, tilt = d >= 3 ? (d - 2) * 2.4 : 0;
     sm.style.transform = (matchMedia('(max-width: 720px)').matches ? 'scale(.72) ' : '') + 'scaleY(' + Math.max(.14, k - (d >= 6 ? .2 : 0)) + ') scaleX(' + (1 + (d - 1) * .03) + ') rotate(' + tilt + 'deg)';
@@ -207,7 +206,7 @@ canvas.snow { position: absolute; inset: 0; z-index: 6; width: 100%; height: 100
   var cv = document.getElementById('cv'), ctx = cv.getContext('2d'), W, H, fl = [];
   function size() { var r = cv.getBoundingClientRect(); W = cv.width = Math.round(r.width); H = cv.height = Math.round(r.height); fl = []; for (var i = 0; i < 160; i++) fl.push({ x: Math.random() * W, y: Math.random() * H, r: .6 + Math.random() * 2.2, s: .3 + Math.random() * .8, p: Math.random() * 7 }); }
   function frame(t) {
-    ctx.clearRect(0, 0, W, H); ctx.fillStyle = 'rgba(255,248,252,.85)';
+    ctx.clearRect(0, 0, W, H); ctx.fillStyle = 'rgba(246,239,233,.85)';
     fl.forEach(function (f) {
       ctx.beginPath(); ctx.arc(f.x, f.y, f.r * W / 900, 0, 7); ctx.fill();
       if (!RM.matches) { f.y += f.s * H / 600; f.x += Math.sin(t / 1400 + f.p) * .4; if (f.y > H) { f.y = -4; f.x = Math.random() * W; } }

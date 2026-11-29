@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Comfort Settings</title>
-<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Demo 91, menus, collecting and presentation. BOTH games (shown in Equinox's look, since
-     Equinox's horror is what needs it most). A "Comfort" page in Settings with a LIVE preview: every change replays the same
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Demo 91, menus, collecting and presentation. EQUINOX only (its horror is what needs it).
+     A "Comfort" page in Settings with a LIVE preview: every change replays the same
      five-second Well beat (a drip, footsteps, the light, a Shadow, the follower at the edge, the navigator's line) with the setting
      applied. Scares Full / Softer / Gentle, flashes, shake, the follower, sound captions, text speed and size, a readable font,
-     heads-up cards, and three presets. Builds on what Solstice already has (Reduce flashes, Performance, reduced motion).
+     heads-up cards, and three presets. Builds on what the shared engine already has (Reduce flashes, Performance, reduced motion).
      Inspiration: the big accessibility menus of recent action games (preview while you change it) and the "assist mode" idea that
-     the player chooses how hard the game leans on them. Art used as itself: an Equinox Well backdrop, the Worn Mask's battle art,
-     Fuuka's Equinox face. No audio (the captions stand in for sounds). -->
+     the player chooses how hard the game leans on them. Art used as itself: an Equinox Well backdrop (bg/eqx-well-lockers), the Worn Mask's battle
+     art (shadows/eqx-worn-mask), Fuuka's Equinox face. No audio (the captions stand in for sounds). -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
@@ -67,7 +67,7 @@
 <body>
 <header class="top">
   <a class="back" href="index.html?v=2#new">‹ All demos</a>
-  <span class="kick">Both games · demo 91 · settings &amp; comfort</span>
+  <span class="kick">Equinox · demo 91 · settings &amp; comfort</span>
   <h1>Comfort <span>settings</span></h1>
   <p>Equinox is meant to be frightening. A Comfort page lets each player choose how much, and every change replays the same five seconds in the Well, so they can see what they're choosing.</p>
 </header>
@@ -91,18 +91,18 @@
 <section class="notes">
   <div>
     <h2>What it is</h2>
-    <p>A page under Settings, shared by both games, with presets on top and every option shown working beside it. The point isn't to make Equinox safe; it's to let a player who loves the story but hates jump scares stay, and to let a player who wants it worse turn everything up.</p>
+    <p>A page under Equinox's Settings, with presets on top and every option shown working beside it. The point isn't to make Equinox safe; it's to let a player who loves the story but hates jump scares stay, and to let a player who wants it worse turn everything up.</p>
     <ul>
       <li><b class="opt">1</b><strong>Scares.</strong> Full (sudden, shake, flash), Softer (it fades in over a second), Gentle (a heads-up card first, a slow fade, nothing at the edges). The staged Well moments Kat likes (the sweep, lights out, footsteps) read this one setting.</li>
       <li><b class="opt">2</b><strong>Flashes, shake, the follower.</strong> Each on its own. Flashes can be dimmed to a red pulse.</li>
       <li><b class="opt">3</b><strong>Reading.</strong> Sound captions for the quiet sounds the horror runs on ([a drip], [footsteps stop]); text speed; text size; a readable font.</li>
     </ul>
-    <p>Solstice already has Reduce flashes, Performance and reduced motion; this page gathers them with the new ones, so both games read the same settings.</p>
+    <p>The engine Equinox runs on already has Reduce flashes, Performance and reduced motion; this page gathers them with the new ones in one place on Equinox's settings screen. Solstice keeps its own settings as they are.</p>
   </div>
   <div>
     <h2>What it would take</h2>
-    <p><strong>Art: none.</strong></p>
-    <p><strong>Code: medium.</strong> New settings in the shared settings (core.js DEFAULTS, ui.js rows), a Comfort page with the preview (a small canned scene), and each horror piece reading <code>scares</code> / <code>flashes</code> / <code>shake</code> / <code>follower</code>. Sound captions need a caption line beside each sound cue in Equinox's Well files. Text size and the readable font are one CSS variable each.</p>
+    <p><strong>Art: none.</strong> The preview uses the Well's lockers, the Worn Mask and Fuuka's Equinox face, all in the game already.</p>
+    <p><strong>Code: medium.</strong> New settings in Equinox's settings (its own defaults on top of core.js DEFAULTS, rows only on Equinox's page), a Comfort page with the preview (a small canned scene), and each horror piece reading <code>scares</code> / <code>flashes</code> / <code>shake</code> / <code>follower</code>. Sound captions need a caption line beside each sound cue in Equinox's Well files. Text size and the readable font are one CSS variable each.</p>
     <div class="ask"><strong>Questions for Kat</strong><br>1. Default for a new Equinox save: As intended, or ask on the title screen the first time?<br>2. Should Gentle also soften what the Shadows look like (darker, smaller), or only how they arrive?<br>3. Sound captions on or off by default?</div>
   </div>
 </section>

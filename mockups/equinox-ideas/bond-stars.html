@@ -4,32 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Make Up a Star</title>
-<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Card 57 (bonds, SOLSTICE): lying on the dorm roof at night, making up constellations.
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Card 57 (bonds, EQUINOX): lying on the dorm roof at night, making up constellations.
      They draw one first (the line runs star to star and they name it), then it's Solar's turn: click stars to join them, then
      pick a name (funny, sweet or strange) and they react. Every made-up constellation goes in a Sky book that the roof
      remembers; on later nights the old ones are still up there, faintly. A: the two of them. B: the friends, three on the roof.
-     C: the green hour: the Dark Hour stops the twinkle, the moon fills the sky and the lines glow green and stay (Solstice's
-     Dark Hour is green). People: Haechan, Akihiko (romances), Fuuka, Junpei (friends). Solstice's pink and black. Inspired by the
+     C: the red hour: the Dark Hour stops the twinkle, the moon fills the sky and the lines glow blood red and stay (Equinox's
+     Dark Hour is red). People: Haechan, Jungwon (romances), Fuuka, Minji (friends). Equinox's blood red and black. Inspired by the
      star-drawing nights of Night in the Woods. Every line is a mood sample written for this page, not story. Art used as itself:
-     the dorm roof at night, Solstice scene portraits. Stars drawn. No audio. -->
+     the Equinox dorm roof at night, Equinox portraits. Stars drawn. No audio. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
 <style>
-:root { --ink: #14070f; --deep: #1c0a16; --blood: #2a0f22; --clot: #4a1838; --crim: #b0306e; --red: #ff4f9e; --red2: #ff8cc0; --bone: #fff4f9; --ash: #b893a8; --line: #ff8cc0; }
-.sky { position: absolute; inset: 0; background: linear-gradient(#07030a, #1c0a16 70%, #2a0f22); }
-.roof { position: absolute; left: 0; right: 0; bottom: 0; height: 34cqh; background: url(../../assets/femc/bg/iwatodaidorm-roof-night.webp) center 80% / cover; filter: brightness(.35) saturate(.7);
+:root { --line: #f3c9c4; }
+.sky { position: absolute; inset: 0; background: linear-gradient(#050203, #120406 70%, #2a0509); }
+.roof { position: absolute; left: 0; right: 0; bottom: 0; height: 34cqh; background: url(../../assets/femc/bg/eqx-iwatodaidorm-roof-night.webp) center 80% / cover; filter: brightness(.35) saturate(.7);
   -webkit-mask: linear-gradient(transparent, #000 40%); mask: linear-gradient(transparent, #000 40%); }
-.moon { position: absolute; right: 30cqw; top: 6cqh; width: 9cqh; height: 9cqh; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff4f9, #e9cfdc); box-shadow: 0 0 4cqh rgba(255, 244, 249, .4); transition: all 1.6s var(--swing); }
-.frame.green .sky { background: linear-gradient(#020a05, #06170d 70%, #0b2414); }
-.frame.green .moon { width: 40cqh; height: 40cqh; right: 22cqw; top: -6cqh; background: radial-gradient(circle at 40% 40%, #f2fff0, #b9e8b0 60%, #6fbf68); box-shadow: 0 0 10cqh rgba(120, 230, 120, .45); }
-.frame.green { --line: #7dff8a; }
-.frame.green .roof { filter: brightness(.3) sepia(1) hue-rotate(60deg) saturate(1.6); }
+.moon { position: absolute; right: 30cqw; top: 6cqh; width: 9cqh; height: 9cqh; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f6efe9, #ddd0c8); box-shadow: 0 0 4cqh rgba(246, 239, 233, .35); transition: all 1.6s var(--swing); }
+.frame.dh .sky { background: linear-gradient(#0a0000, #2a0306 70%, #4a0a12); }
+.frame.dh .moon { width: 40cqh; height: 40cqh; right: 22cqw; top: -6cqh; background: radial-gradient(circle at 40% 40%, #ffd0c8, #d7102c 60%, #6a0612); box-shadow: 0 0 10cqh rgba(215, 16, 44, .5); }
+.frame.dh { --line: #ff2a3a; }
+.frame.dh .roof { filter: brightness(.3) sepia(1) hue-rotate(-30deg) saturate(2.4); }
 #cv { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }
 .who { position: absolute; z-index: 4; bottom: -8cqh; height: 44cqh; width: auto; max-width: none; filter: brightness(.6) saturate(.8); transition: left 1.2s var(--swing), filter .4s; pointer-events: none; }
 .who.talk { filter: brightness(.95); }
-.frame.green .who { filter: brightness(.5) sepia(.6) hue-rotate(60deg); }
-.line { position: absolute; z-index: 6; left: 50%; bottom: 4cqh; width: min(62cqw, 760px); transform: translateX(-50%); padding: 1.4cqh 1.8cqw; background: rgba(20, 7, 15, .88); border-left: .5cqw solid var(--red);
+.frame.dh .who { filter: brightness(.5) sepia(.6) hue-rotate(-25deg) saturate(1.6); }
+.line { position: absolute; z-index: 6; left: 50%; bottom: 4cqh; width: min(62cqw, 760px); transform: translateX(-50%); padding: 1.4cqh 1.8cqw; background: rgba(10, 3, 4, .88); border-left: .5cqw solid var(--red);
   font: 500 2.8cqh/1.38 var(--body); opacity: 0; transition: opacity .3s; pointer-events: none; }
 .line.on { opacity: 1; }
 .line b { display: block; margin-bottom: .5cqh; font: italic 900 1.9cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--red2); }
@@ -39,35 +39,35 @@
 .ui { position: absolute; z-index: 7; left: 2.4cqw; top: 2.4cqh; display: flex; flex-direction: column; gap: 1cqh; align-items: flex-start; }
 .ui .k { font: italic 800 2cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--ash); }
 .ui button { padding: 1cqh 1.6cqw .8cqh; font: italic 900 2.4cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; background: var(--red); color: var(--ink); clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%); }
-.ui button.ghost { background: rgba(28, 10, 22, .9); color: var(--bone); border: .2cqh solid var(--clot); }
+.ui button.ghost { background: rgba(18, 4, 6, .9); color: var(--bone); border: .2cqh solid var(--clot); }
 .ui button[hidden] { display: none; }
 .names { position: absolute; z-index: 8; left: 50%; top: 40cqh; transform: translateX(-50%); display: flex; flex-direction: column; gap: 1.2cqh; align-items: center; }
-.names button { padding: 1.2cqh 2.4cqw 1cqh; font: italic 800 3cqh/1 var(--loud); letter-spacing: .06em; background: rgba(20, 7, 15, .94); border: .2cqh solid var(--clot); clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%); opacity: 0; animation: chin .4s var(--spring) forwards; }
+.names button { padding: 1.2cqh 2.4cqw 1cqh; font: italic 800 3cqh/1 var(--loud); letter-spacing: .06em; background: rgba(10, 3, 4, .94); border: .2cqh solid var(--clot); clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%); opacity: 0; animation: chin .4s var(--spring) forwards; }
 .names button:nth-child(2) { animation-delay: .08s; } .names button:nth-child(3) { animation-delay: .16s; }
 @keyframes chin { from { transform: translateY(2cqh); } to { opacity: 1; transform: none; } }
 .names button:hover, .names button:focus-visible { background: var(--bone); color: var(--deep); }
-.book { position: absolute; z-index: 7; right: 2.4cqw; top: 2.4cqh; width: 20cqw; padding: 1.4cqh 1cqw; background: rgba(20, 7, 15, .82); border: .2cqh solid var(--clot); }
+.book { position: absolute; z-index: 7; right: 2.4cqw; top: 2.4cqh; width: 20cqw; padding: 1.4cqh 1cqw; background: rgba(10, 3, 4, .82); border: .2cqh solid var(--clot); }
 .book b { display: block; font: italic 900 2cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--red2); margin-bottom: .8cqh; }
 .book ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .8cqh; max-height: 40cqh; overflow: auto; }
 .book li { display: flex; gap: .8cqw; align-items: center; font: 600 1.8cqh/1.2 var(--body); }
-.book li svg { width: 5cqh; height: 5cqh; flex: none; background: #07030a; }
+.book li svg { width: 5cqh; height: 5cqh; flex: none; background: #050203; }
 .book li small { display: block; color: var(--ash); font-size: 1.4cqh; }
-.frame.green .book li svg polyline { stroke: #7dff8a; }
+.frame.dh .book li svg polyline { stroke: #ff2a3a; }
 @media (max-width: 720px) { .book { width: 40cqw; top: auto; bottom: 18cqh; } .who { height: 30cqh; } .line { width: 92cqw; font-size: 2.2cqh; } .names button { font-size: 2.4cqh; } .name { font-size: 2.4cqh; } }
 </style>
 </head>
 <body>
 <header class="top">
   <a class="back" href="index.html?v=2#new">‹ All demos</a>
-  <span class="kick">Solstice · idea 57 · bonds</span>
+  <span class="kick">Equinox · idea 57 · bonds</span>
   <h1>Make up <span>a star</span></h1>
-  <p>Lying on the dorm roof, inventing constellations. They draw one and name it. Then it's your turn: join the stars, give it a name, see their face. The sky keeps every one you make.</p>
+  <p>Lying on the dorm roof above Iwatodai, inventing constellations. They draw one and name it. Then it's your turn: join the stars, give it a name, see their face. The sky keeps every one you make.</p>
 </header>
 <main class="wrap">
   <div class="frame" id="F">
     <i class="sky"></i><i class="moon"></i><i class="roof"></i>
     <canvas id="cv" aria-label="The night sky. Click stars to join them."></canvas>
-    <img class="who" id="wa" src="" alt=""><img class="who" id="wb" src="../../assets/femc/portraits/solar/happy.webp" alt=""><img class="who" id="wc" src="" alt="" hidden>
+    <img class="who" id="wa" src="" alt=""><img class="who" id="wb" src="../../assets/femc/portraits/solar-equinox/happy.webp" alt=""><img class="who" id="wc" src="" alt="" hidden>
     <span class="name" id="nm"></span>
     <div class="ui"><span class="k" id="turn">Their turn</span><button type="button" id="start">Look up</button><button type="button" id="done" hidden>That’s it</button><button type="button" class="ghost" id="undo" hidden>Undo a star</button></div>
     <div class="names" id="names"></div>
@@ -76,22 +76,22 @@
     <i class="vig"></i><i class="grain"></i>
   </div>
   <div class="ctrl" id="cm"><span class="lbl">Night</span>
-    <button type="button" data-m="A" aria-pressed="true">A · Just you two</button><button type="button" data-m="B" aria-pressed="false">B · The friends</button><button type="button" data-m="C" aria-pressed="false">C · The green hour</button></div>
+    <button type="button" data-m="A" aria-pressed="true">A · Just you two</button><button type="button" data-m="B" aria-pressed="false">B · The friends</button><button type="button" data-m="C" aria-pressed="false">C · The red hour</button></div>
   <div class="ctrl" id="cp"><span class="lbl">With</span></div>
 </main>
 <section class="notes">
   <div>
     <h2>What it is</h2>
-    <p>A quiet late-night hangout on the dorm roof, clear nights only (the weather already knows). No stakes and no wrong answers: it's a little drawing toy shared with someone. The names Solar gives are kept, and some come back (Haechan calls a melon bread "The Little Spoon" for a week).</p>
+    <p>A quiet late-night hangout on the dorm roof, clear nights only (the weather already knows). No stakes and no wrong answers: it's a little drawing toy shared with someone. The names Solar gives are kept, and some come back (Haechan calls a melon bread "The Little Spoon" for a week). Anyone can come up: SEES or the exchange students who walk Solar home.</p>
     <ul>
       <li><b class="opt">A</b><strong>Just you two.</strong> A romance or a close friend. At the end the faces move closer.</li>
       <li><b class="opt">B</b><strong>The friends.</strong> Three on the roof; the third one heckles the names.</li>
-      <li><b class="opt">C</b><strong>The green hour.</strong> In the Dark Hour the stars stop twinkling, the moon fills the sky and the lines glow green. A constellation drawn then is marked in the book with a small green moon.</li>
+      <li><b class="opt">C</b><strong>The red hour.</strong> In the Dark Hour the stars stop twinkling, the moon fills the sky and the lines glow blood red. A constellation drawn then is marked in the book with a small red moon, and on a later night one of its stars isn't quite where she left it.</li>
     </ul>
   </div>
   <div>
     <h2>What it would take</h2>
-    <p><strong>Art:</strong> none to build (the roof at night and the portraits are in the game). Optional, 2 + 6: a "lying on the roof, looking up" background from above (2: night and the green hour); one CG per romance of the two of them lying side by side pointing up (6).</p>
+    <p><strong>Art:</strong> none to build (the roof at night and the portraits are in the game). Optional, 2 + 3 Equinox pictures: a "lying on the dorm roof, looking up" background from above (2: night, and the red Dark Hour with the big moon); one CG per Equinox romance (Haechan, Jungwon, Akihiko) of the two of them lying side by side pointing up (3).</p>
     <p><strong>Code: small.</strong> One canvas toy in its own file, started from a roof hangout; the Sky book in the save (points and names), drawn faintly on later roof nights and readable in the Journal.</p>
     <div class="ask"><strong>Questions for Kat</strong><br>1. Romance only, friends, or both?<br>2. Should the names come back in later lines (a few hand-written echoes)?<br>3. C in or out (drawing in the Dark Hour)?</div>
   </div>
@@ -100,20 +100,20 @@
 (function () {
   var F = document.getElementById('F'), cv = document.getElementById('cv'), cx = cv.getContext('2d'), P = '../../assets/femc/portraits/', RM = window.matchMedia('(prefers-reduced-motion: reduce)');
   var PEOPLE = {
-    haechan: { n: 'Haechan', f: 'haechan', shape: { name: 'The Headphones', pts: [[.22, .34], [.26, .2], [.34, .14], [.42, .2], [.46, .34]] },
+    haechan: { n: 'Haechan', f: 'haechan-equinox', shape: { name: 'The Headphones', pts: [[.22, .34], [.26, .2], [.34, .14], [.42, .2], [.46, .34]] },
       intro: 'Okay, watch. This one, then this one, then… there. Headphones. Obviously.', react: { f: 'That’s so stupid. I love it. I’m telling everyone it’s real.', s: '…Okay. Yeah. That one’s ours now.', o: 'What. Why. Explain. No, don’t, keep it a mystery.' },
       close: 'Stay a bit longer. The stars aren’t going anywhere and neither am I.' },
-    akihiko: { n: 'Akihiko', f: 'akihiko', shape: { name: 'The Glove', pts: [[.24, .4], [.22, .26], [.3, .18], [.4, .2], [.42, .32], [.34, .4], [.24, .4]] },
-      intro: 'Never done this before. Is it… this? A glove. It’s a glove.', react: { f: 'Ha! Fine. That one’s yours.', s: 'You come up with things like that so easily.', o: 'I don’t get it. I like that I don’t get it.' },
-      close: 'I’ll come up here more. If you will.' },
-    fuuka: { n: 'Fuuka', f: 'fuuka', shape: { name: 'The Teacup', pts: [[.24, .26], [.42, .26], [.4, .38], [.26, .38], [.24, .26], [.44, .3]] },
+    jungwon: { n: 'Jungwon', f: 'jungwon-equinox', shape: { name: 'The Paper Plane', pts: [[.2, .3], [.46, .16], [.32, .38], [.3, .28], [.2, .3]] },
+      intro: 'I’m bad at this. That’s… a paper plane. The kind you fold in council meetings when nobody’s looking.', react: { f: 'That’s ridiculous. I’m putting it in the minutes.', s: '…You’re good at this. I didn’t know you’d be good at this.', o: 'I’m going to think about that one all night. Thanks.' },
+      close: 'It’s late. Five more minutes. I’m counting.' },
+    fuuka: { n: 'Fuuka', f: 'fuuka-equinox', shape: { name: 'The Teacup', pts: [[.24, .26], [.42, .26], [.4, .38], [.26, .38], [.24, .26], [.44, .3]] },
       intro: 'A teacup! With a handle. Do you see the handle? Right there.', react: { f: 'Hehe. I’m writing that one down.', s: 'Oh, that’s lovely. Can I use it in my notebook?', o: 'That’s… very creative! I think!' },
       close: 'Thank you for this. I don’t usually stay up.' },
-    junpei: { n: 'Junpei', f: 'junpei', shape: { name: 'The Home Run', pts: [[.2, .42], [.3, .3], [.38, .2], [.46, .14], [.5, .12]] },
-      intro: 'Ball goes crack, then up, up, up… HOME RUN. That’s a constellation now.', react: { f: 'HA! I’m dying. That’s the best one.', s: 'Whoa. Okay. That got me a little.', o: 'Bro. What.' },
-      close: 'Okay, last one. Then we sleep. Then one more.' }
+    minji: { n: 'Minji', f: 'minji-equinox', shape: { name: 'The Rabbit', pts: [[.24, .4], [.26, .22], [.3, .14], [.32, .28], [.36, .14], [.4, .22], [.42, .4]] },
+      intro: 'A rabbit! Ear, ear, face. Don’t tell Hanni I’m good at this.', react: { f: 'HA. Okay, that’s going in the group chat.', s: 'Oh… that’s really nice, Solar.', o: 'Weird. Good weird. Very you.' },
+      close: 'Same time next clear night? I’ll bring the blanket.' }
   };
-  var NAMES = { f: ['The Melon Bread', 'Junpei’s Hat', 'The Lost Sock', 'The Little Spoon', 'A Very Tired Dog'], s: ['The Way Home', 'Two Chairs', 'Saturday', 'The Long Walk', 'Someone Waiting'], o: ['The Ninth Floor', 'Elbow', 'The Thing Under the Bed', 'Tuesday’s Dream', 'A Door'] };
+  var NAMES = { f: ['The Melon Bread', 'Junpei’s Hat', 'The Lost Sock', 'The Little Spoon', 'A Very Tired Dog'], s: ['The Way Home', 'Two Chairs', 'Saturday', 'The Long Walk', 'Someone Waiting'], o: ['The Ninth Floor', 'Elbow', 'The Thing Under the Bed', 'Tuesday’s Dream', 'A Door Left Open'] };
   var mode = 'A', who = 'haechan', stars = [], mine = [], book = [], phase = 'idle', anim = null, T = [];
   function later(ms, fn) { T.push(setTimeout(fn, RM.matches ? Math.min(ms, 300) : ms)); }
   function size() { cv.width = F.clientWidth; cv.height = F.clientHeight; }
@@ -129,7 +129,7 @@
   function poly(pts, prog, alpha) {
     if (pts.length < 2) return;
     var W = cv.width, H = cv.height, seg = (pts.length - 1) * prog;
-    cx.strokeStyle = getComputedStyle(F).getPropertyValue('--line').trim() || '#ff8cc0'; cx.globalAlpha = alpha; cx.lineWidth = Math.max(1.5, H * .004); cx.shadowColor = cx.strokeStyle; cx.shadowBlur = 10;
+    cx.strokeStyle = getComputedStyle(F).getPropertyValue('--line').trim() || '#f3c9c4'; cx.globalAlpha = alpha; cx.lineWidth = Math.max(1.5, H * .004); cx.shadowColor = cx.strokeStyle; cx.shadowBlur = 10;
     cx.beginPath(); cx.moveTo(pts[0][0] * W, pts[0][1] * H);
     for (var i = 1; i <= Math.floor(seg); i++) cx.lineTo(pts[i][0] * W, pts[i][1] * H);
     var f = seg - Math.floor(seg), i2 = Math.floor(seg);
@@ -137,27 +137,27 @@
     cx.stroke(); cx.globalAlpha = 1; cx.shadowBlur = 0;
   }
   function draw(now) {
-    var W = cv.width, H = cv.height, green = mode === 'C'; cx.clearRect(0, 0, W, H);
-    stars.forEach(function (s) { var tw = green ? 1 : .55 + .45 * Math.sin(now / 700 + s.t * 3); cx.globalAlpha = tw; cx.fillStyle = green ? '#d9ffd6' : '#fff4f9';
+    var W = cv.width, H = cv.height, dark = mode === 'C'; cx.clearRect(0, 0, W, H);
+    stars.forEach(function (s) { var tw = dark ? 1 : .55 + .45 * Math.sin(now / 700 + s.t * 3); cx.globalAlpha = tw; cx.fillStyle = dark ? '#ffd6d2' : '#f6efe9';
       cx.beginPath(); cx.arc(s.x * W, s.y * H, s.r * (H / 700), 0, 7); cx.fill(); });
     cx.globalAlpha = 1;
     book.forEach(function (b) { if (b.pts !== (anim && anim.pts)) poly(b.pts, 1, .18); });
     if (anim) { var k = Math.min(1, (now - anim.t0) / anim.dur); poly(anim.pts, RM.matches ? 1 : k, 1); if (k >= 1 && anim.done) { var d = anim.done; anim.done = null; d(); } }
-    if (phase === 'mine') { poly(mine, 1, 1); mine.forEach(function (p) { cx.strokeStyle = '#fff4f9'; cx.lineWidth = 1.5; cx.beginPath(); cx.arc(p[0] * W, p[1] * H, H * .012, 0, 7); cx.stroke(); }); }
+    if (phase === 'mine') { poly(mine, 1, 1); mine.forEach(function (p) { cx.strokeStyle = '#f6efe9'; cx.lineWidth = 1.5; cx.beginPath(); cx.arc(p[0] * W, p[1] * H, H * .012, 0, 7); cx.stroke(); }); }
     requestAnimationFrame(draw);
   }
   function label(pts, text) {
     var x = 0, y = 1; pts.forEach(function (p) { x += p[0]; y = Math.min(y, p[1]); }); x /= pts.length;
     var n = document.getElementById('nm'); n.textContent = text; n.style.left = (x * 100) + '%'; n.style.top = Math.max(4, (y * 100 - 6)) + '%'; n.classList.remove('on'); void n.offsetWidth; n.classList.add('on');
   }
-  function thumb(pts) { return '<svg viewBox="0 0 1 .7"><polyline points="' + pts.map(function (p) { return p[0] + ',' + p[1]; }).join(' ') + '" fill="none" stroke="#ff8cc0" stroke-width=".015"/></svg>'; }
+  function thumb(pts) { return '<svg viewBox="0 0 1 .7"><polyline points="' + pts.map(function (p) { return p[0] + ',' + p[1]; }).join(' ') + '" fill="none" stroke="#f3c9c4" stroke-width=".015"/></svg>'; }
   function addBook(pts, name, by) { book.push({ pts: pts, name: name });
-    var li = document.createElement('li'); li.innerHTML = thumb(pts) + '<span>' + name + '<small>' + by + (mode === 'C' ? ' · in the green hour' : '') + '</small></span>'; document.getElementById('book').prepend(li); }
+    var li = document.createElement('li'); li.innerHTML = thumb(pts) + '<span>' + name + '<small>' + by + (mode === 'C' ? ' · in the Dark Hour' : '') + '</small></span>'; document.getElementById('book').prepend(li); }
   function start() {
     T.forEach(clearTimeout); T = []; mine = []; document.getElementById('names').innerHTML = ''; document.getElementById('nm').classList.remove('on');
     var p = PEOPLE[who]; phase = 'theirs'; document.getElementById('start').hidden = true; document.getElementById('turn').textContent = p.n + '’s turn';
     say(p.intro);
-    if (mode === 'B') later(2600, function () { say('That is just a bunch of stars, man.', 'Junpei' === p.n ? 'Fuuka' : 'Junpei'); });
+    if (mode === 'B') later(2600, function () { if (who === 'minji') say('Um… which stars? There are a lot of stars.', 'Fuuka'); else say('That’s just a bunch of stars. …Okay, it’s a good bunch.', 'Minji'); });
     later(900, function () { anim = { pts: p.shape.pts, t0: performance.now(), dur: 2600, done: function () { label(p.shape.pts, p.shape.name); addBook(p.shape.pts, p.shape.name, p.n);
       later(2600, function () { phase = 'mine'; document.getElementById('nm').classList.remove('on'); anim = null;
         document.getElementById('turn').textContent = 'Your turn · click stars'; say('Your turn. Go on, I’m watching.'); document.getElementById('undo').hidden = false; }); } }; });
@@ -187,19 +187,19 @@
   function placeWho() {
     var ph = F.clientWidth < 600, a = document.getElementById('wa'), b = document.getElementById('wb'), c = document.getElementById('wc');
     a.src = P + PEOPLE[who].f + '/happy.webp'; a.style.left = (ph ? 2 : 12) + '%'; b.style.left = (ph ? 54 : 62) + '%';
-    c.hidden = mode !== 'B'; if (mode === 'B') { var third = who === 'junpei' ? 'fuuka' : 'junpei'; c.src = P + PEOPLE[third].f + '/happy.webp'; c.style.left = (ph ? 28 : 37) + '%'; }
+    c.hidden = mode !== 'B'; if (mode === 'B') { var third = who === 'minji' ? 'fuuka' : 'minji'; c.src = P + PEOPLE[third].f + '/happy.webp'; c.style.left = (ph ? 28 : 37) + '%'; }
   }
-  function setup() { T.forEach(clearTimeout); T = []; phase = 'idle'; anim = null; mine = []; F.classList.toggle('green', mode === 'C'); placeWho();
+  function setup() { T.forEach(clearTimeout); T = []; phase = 'idle'; anim = null; mine = []; F.classList.toggle('dh', mode === 'C'); placeWho();
     document.getElementById('start').hidden = false; document.getElementById('start').textContent = 'Look up'; document.getElementById('done').hidden = true; document.getElementById('undo').hidden = true;
     document.getElementById('names').innerHTML = ''; document.getElementById('nm').classList.remove('on'); document.getElementById('line').classList.remove('on');
-    document.getElementById('turn').textContent = mode === 'C' ? '0:00 · the green hour' : 'Clear night · 23:40'; }
+    document.getElementById('turn').textContent = mode === 'C' ? '0:00 · the Dark Hour' : 'Clear night · 23:40'; }
   cv.addEventListener('click', pick);
   document.getElementById('start').onclick = start;
   document.getElementById('done').onclick = finishMine;
   document.getElementById('undo').onclick = function () { mine.pop(); document.getElementById('done').hidden = mine.length < 3; };
   document.querySelectorAll('#cm button').forEach(function (b) { b.onclick = function () { mode = b.dataset.m; document.querySelectorAll('#cm button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); setup(); }; });
   var cp = document.getElementById('cp');
-  Object.keys(PEOPLE).forEach(function (id) { var b = document.createElement('button'); b.type = 'button'; b.textContent = PEOPLE[id].n + (id === 'fuuka' || id === 'junpei' ? ' (friend)' : '');
+  Object.keys(PEOPLE).forEach(function (id) { var b = document.createElement('button'); b.type = 'button'; b.textContent = PEOPLE[id].n + (id === 'fuuka' || id === 'minji' ? ' (friend)' : '');
     b.onclick = function () { who = id; document.querySelectorAll('#cp button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); setup(); }; cp.appendChild(b); });
   cp.querySelector('button').setAttribute('aria-pressed', 'true');
   window.addEventListener('resize', function () { size(); placeWho(); });

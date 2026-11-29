@@ -5,45 +5,60 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Lounge Whiteboard</title>
 <!-- DESIGN MOCKUP ONLY (Nov 29 2026). Demo 44 (daily life, Equinox). The dorm lounge has a whiteboard. Everyone writes on it in
-     their own hand: Mitsuru's schedule, Junpei's doodles, Akihiko claiming the protein, Ken writing for Koromaru, Aigis's
+     their own hand: Mitsuru's schedule, Junpei's scrawl, Akihiko claiming the protein, Ken writing for Koromaru, Aigis's
      perfect print. It changes every morning. Solar can add one line a day (pick a line or a doodle); someone answers by the
-     next morning. Variant C (rare, staged): a line in a hand nobody in the dorm owns, and it answers her.
+     next morning. Variant B: echo lines that only show when they fit her imported habits. Variant C (rare, staged): a line in a
+     hand nobody in the dorm owns, and it answers her.
      Inspiration (header only): village bulletin boards in life-sim games (post a note, find a reply the next day) and the
      shared-house fridge notes of slice-of-life stories; C borrows the "message that answers you" beat of found-text horror.
      Spoiler-free: every note is a mood sample written for this page. Art used as itself: the Equinox dorm lounge backdrop. The
-     board and handwriting are drawn (Google handwriting fonts). No audio. -->
+     board and handwriting are drawn (one Google handwriting font per person). No audio.
+     Nov 29 fix pass: notes live in a slot grid (3x3 desktop, 2x4 phone), one thread per slot with its replies stacked under it,
+     jitter and tilt inside the slot only, and a fit step that shrinks a thread (never below a readable minimum) until it sits
+     inside its slot. Solar's lines roll off after their answer morning, so the board never holds more than it has slots. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&family=Caveat:wght@600&family=Gochi+Hand&family=Kalam:wght@400&family=Permanent+Marker&family=Nanum+Pen+Script&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&family=Architects+Daughter&family=Caveat:wght@700&family=Indie+Flower&family=Just+Another+Hand&family=Nothing+You+Could+Do&family=Patrick+Hand&family=Permanent+Marker&family=Rock+Salt&family=Shadows+Into+Light&family=Zeyada&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
 <style>
 .room { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eqx-iwatodaidorm-livingroom.webp) center / cover; filter: brightness(.4) saturate(.7); }
-.wb { position: absolute; z-index: 2; left: 4cqw; top: 6cqh; width: 66cqw; height: 84cqh; background: linear-gradient(160deg, #f3efea, #e2dcd6 70%, #d6cfc9); border: 1.4cqh solid #8d8783; border-bottom-width: 3cqh;
-  box-shadow: 0 2cqh 5cqh rgba(0, 0, 0, .7), inset 0 0 3cqh rgba(120, 100, 95, .25); overflow: hidden; }
-.wb::before { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .45) 38%, transparent 46%); pointer-events: none; }
-.wb .ghost { position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 40%, rgba(80, 60, 60, .07), transparent 40%), radial-gradient(ellipse at 75% 70%, rgba(80, 60, 60, .06), transparent 35%); }
+.frame .vig { background: radial-gradient(ellipse at 40% 45%, transparent 60%, rgba(10, 3, 4, .6)); }
+.wb { position: absolute; z-index: 2; left: 4cqw; top: 6cqh; width: 66cqw; height: 84cqh; background: linear-gradient(160deg, #f7f4f0, #ebe6e1 70%, #e0dad5); border: 1.4cqh solid #8d8783; border-bottom-width: 3cqh;
+  box-shadow: 0 2cqh 5cqh rgba(0, 0, 0, .7), inset 0 0 3cqh rgba(120, 100, 95, .2); overflow: hidden;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); grid-auto-flow: row dense; padding: 1.2cqh 1cqw; }
+.wb::before { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .4) 38%, transparent 46%); pointer-events: none; z-index: 1; }
+.wb .ghost { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 30% 40%, rgba(80, 60, 60, .06), transparent 40%), radial-gradient(ellipse at 75% 70%, rgba(80, 60, 60, .05), transparent 35%); }
 .tray { position: absolute; z-index: 3; left: 4cqw; top: calc(6cqh + 84cqh - 2.4cqh); width: 66cqw; height: 2cqh; }
 .tray i { position: absolute; bottom: .4cqh; width: 6cqw; height: 1.4cqh; border-radius: .4cqh; }
-.tray i:nth-child(1) { left: 6cqw; background: #1c1414; } .tray i:nth-child(2) { left: 13cqw; background: #b0101f; } .tray i:nth-child(3) { left: 20cqw; background: #5a2a20; } .tray i:nth-child(4) { left: 48cqw; width: 8cqw; height: 2cqh; background: #3a3533; border-top: .6cqh solid #9d9894; }
-.note { position: absolute; transform: rotate(var(--r, 0deg)); line-height: 1.05; white-space: pre-line; }
-.note .ink { display: inline-block; clip-path: inset(0 0 0 0); }
+.tray i:nth-child(1) { left: 6cqw; background: #1c1414; } .tray i:nth-child(2) { left: 13cqw; background: #b0101f; } .tray i:nth-child(3) { left: 20cqw; background: #3d5a8c; } .tray i:nth-child(4) { left: 48cqw; width: 8cqw; height: 2cqh; background: #3a3533; border-top: .6cqh solid #9d9894; }
+
+/* one slot = one grid cell; the thread jitters and tilts inside it, never outside */
+.slot { position: relative; min-width: 0; min-height: 0; padding: 1.4cqh 1.2cqw; display: flex; justify-content: var(--jx, flex-start); align-items: var(--jy, flex-start); }
+.slot.pin { grid-column: 1; grid-row: 1; }
+.slot.tall { grid-column: -2; grid-row: 2 / span 2; }
+.th { --k: 1; max-width: 100%; display: flex; flex-direction: column; gap: .9cqh; transform: translate(var(--tx, 0), var(--ty, 0)) rotate(var(--r, 0deg)); }
+.note { --fs: 3cqh; font-size: max(var(--min, 13px), calc(var(--fs) * var(--k))); line-height: 1.12; white-space: pre-line; overflow-wrap: break-word; }
+.note.re { margin-left: 1.2em; transform: rotate(var(--rr, 0deg)); }
+.note .ink { display: inline-block; max-width: 100%; clip-path: inset(0 0 0 0); }
 .note.new .ink { animation: write var(--d, 1.2s) steps(var(--n, 18)) both; }
 @keyframes write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-.note .by { display: block; margin-top: .4cqh; font: 600 1.3cqh/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: #8a7d78; opacity: 0; transition: opacity .2s; }
-.wb:hover .note .by, .frame.show .note .by { opacity: 1; }
-.note.wiped { animation: wipe 1.2s ease-in both; }
-@keyframes wipe { to { opacity: 0; filter: blur(.6cqh); transform: rotate(var(--r)) translateX(2cqw); } }
-.smear { position: absolute; width: 22cqw; height: 9cqh; border-radius: 50%; background: radial-gradient(ellipse, rgba(90, 40, 40, .16), transparent 70%); filter: blur(.4cqh); }
-.h-mitsuru { font: 400 2.5cqh "Kalam", cursive; color: #1c1414; }
-.h-junpei { font: 600 3.2cqh "Caveat", cursive; color: #1c1414; }
-.h-yukari { font: 400 2.9cqh "Gochi Hand", cursive; color: #b0101f; }
-.h-akihiko { font: 400 3cqh "Permanent Marker", cursive; color: #1c1414; text-transform: uppercase; }
-.h-ken { font: 400 3.6cqh "Nanum Pen Script", cursive; color: #5a2a20; }
-.h-fuuka { font: 400 2.4cqh "Kalam", cursive; color: #5a2a20; }
-.h-aigis { font: 700 2.3cqh/1.2 var(--loud); letter-spacing: .18em; text-transform: uppercase; color: #1c1414; }
-.h-solar { font: 600 3.1cqh "Caveat", cursive; color: #b0101f; }
-.h-shinjiro { font: 400 2.8cqh "Permanent Marker", cursive; color: #5a2a20; font-size: 2.3cqh; }
-.h-other { font: 400 4.2cqh "Reenie Beanie", cursive; color: #6d0a14; letter-spacing: .04em; }
-.doodle { width: 7cqw; height: auto; }
+.note .by { visibility: hidden; margin-left: .5em; font: 600 max(10px, 1.3cqh)/1 var(--body); letter-spacing: .1em; text-transform: uppercase; color: #8a7d78; white-space: nowrap; }
+.wb:hover .note .by, .frame.show .note .by { visibility: visible; }
+.nots { display: flex; flex-wrap: wrap; gap: .6cqh 1.6cqw; margin-left: 1em; }
+.smear { width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(ellipse, rgba(90, 40, 40, .17), transparent 70%); filter: blur(.4cqh); }
+
+/* one hand per person: font, size, ink */
+.h-mitsuru { --fs: 2.6cqh; font-family: "Nothing You Could Do", cursive; color: #1c1414; line-height: 1.35; }
+.h-junpei { --fs: 2.3cqh; font-family: "Rock Salt", cursive; color: #2c4a94; line-height: 1.45; }
+.h-yukari { --fs: 3.3cqh; font-family: "Indie Flower", cursive; color: #b3142a; }
+.h-akihiko { --fs: 3.1cqh; font-family: "Permanent Marker", cursive; color: #1c1414; text-transform: uppercase; }
+.h-ken { --fs: 3.2cqh; font-family: "Patrick Hand", cursive; color: #2c4a94; }
+.h-fuuka { --fs: 3.3cqh; font-family: "Shadows Into Light", cursive; color: #4d6c9c; }
+.h-aigis { --fs: 2.4cqh; font-family: "Architects Daughter", cursive; color: #1c1414; text-transform: uppercase; letter-spacing: .14em; line-height: 1.3; }
+.h-solar { --fs: 3.6cqh; font-family: "Caveat", cursive; font-weight: 700; color: #b0101f; }
+.h-shinjiro { --fs: 3.9cqh; font-family: "Just Another Hand", cursive; color: #3a2622; line-height: 1; }
+.h-other { --fs: 4cqh; font-family: "Zeyada", cursive; color: #6d0a14; letter-spacing: .03em; line-height: 1.15; }
+.doodle { width: 2.6em; height: auto; vertical-align: middle; }
+
 /* side panel */
 .side { position: absolute; z-index: 5; right: 2.4cqw; top: 6cqh; width: 25cqw; display: flex; flex-direction: column; gap: 1.4cqh; }
 .date { padding: 1.4cqh 1.4cqw 1.2cqh; background: var(--bone); color: var(--ink); clip-path: polygon(0 0, 100% 0, 96% 100%, 0 100%); }
@@ -51,20 +66,29 @@
 .date small { font: 600 1.6cqh/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--crim); }
 .wr { padding: 1.6cqh 1.4cqw; background: rgba(10, 3, 4, .9); border-top: .5cqh solid var(--red); }
 .wr .k { display: block; font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--red2); margin-bottom: 1cqh; }
-.wr button { display: block; width: 100%; margin-bottom: .8cqh; padding: 1cqh 1cqw; background: var(--deep); border-left: .4cqw solid var(--clot); font: 600 2.6cqh/1.1 "Caveat", cursive; color: var(--bone); transition: background .15s, transform .2s var(--tick); }
+.wr button { display: block; width: 100%; margin-bottom: .8cqh; padding: 1cqh 1cqw; background: var(--deep); border-left: .4cqw solid var(--clot); font: 700 max(14px, 2.7cqh)/1.1 "Caveat", cursive; color: var(--bone); transition: background .15s, transform .2s var(--tick); }
+.wr button small { display: block; font: 600 max(10px, 1.3cqh)/1.2 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--ash); margin-top: .3cqh; }
 .wr button:hover, .wr button:focus-visible { background: var(--red); color: var(--ink); transform: translateX(.5cqw); }
+.wr button:hover small, .wr button:focus-visible small { color: var(--ink); }
 .wr button:disabled { opacity: .35; pointer-events: none; }
 .next { padding: 1.4cqh 1cqw 1.2cqh; background: var(--red); color: var(--ink); text-align: center; font: italic 900 3cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%); }
 .cap { padding: 1.2cqh 1.2cqw; background: rgba(18, 4, 6, .9); border-left: .4cqw solid var(--crim); font: 500 1.9cqh/1.4 var(--body); color: #e4d6d0; min-height: 10cqh; }
 .frame.cold .room { filter: brightness(.28) saturate(.4); transition: filter 2s; }
 .frame.cold .wb { box-shadow: 0 2cqh 5cqh rgba(0, 0, 0, .8), 0 0 0 .3cqh rgba(143, 11, 31, .4); }
 @media (max-width: 720px) {
-  .wb { left: 2cqw; right: 2cqw; width: auto; top: 2cqh; height: 56cqh; } .tray { display: none; }
-  .note { font-size: 70% !important; }
-  .h-mitsuru, .h-fuuka { font-size: 1.7cqh; } .h-junpei, .h-solar { font-size: 2.2cqh; } .h-yukari, .h-akihiko, .h-shinjiro { font-size: 1.9cqh; } .h-ken { font-size: 2.4cqh; } .h-aigis { font-size: 1.5cqh; } .h-other { font-size: 2.8cqh; }
-  .side { left: 2cqw; right: 2cqw; width: auto; top: 60cqh; flex-direction: row; flex-wrap: wrap; gap: 1cqh; }
-  .date { flex: 1 1 30%; } .date b { font-size: 3cqh; } .next { flex: 1 1 30%; font-size: 2.2cqh; align-self: stretch; display: grid; place-items: center; }
-  .wr { flex: 1 1 100%; padding: 1cqh 2cqw; } .wr button { font-size: 2cqh; padding: .6cqh 2cqw; margin-bottom: .5cqh; } .cap { display: none; }
+  .frame { aspect-ratio: 9 / 20; }
+  .wb { left: 2.5cqw; right: 2.5cqw; width: auto; top: 1.2cqh; height: 63cqh; border-width: .8cqh; border-bottom-width: 1.6cqh; padding: .4cqh 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); }
+  .tray { display: none; }
+  .slot { padding: .7cqh 2.4cqw; } .slot.wide { grid-column: span 2; }
+  .th { gap: .4cqh; transform: rotate(calc(var(--r, 0deg) * .5)); } .note.re { margin-left: .7em; } .nots { gap: .2cqh 3cqw; margin-left: .7em; }
+  .note { --min: 12px; }
+  .side { left: 2.5cqw; right: 2.5cqw; width: auto; top: 65.6cqh; flex-direction: row; flex-wrap: wrap; gap: 1cqh 2cqw; }
+  .date { order: 0; flex: 1 1 40%; padding: .8cqh 3cqw; } .date b { font-size: 2.6cqh; } .date small { display: none; }
+  .next { order: 1; flex: 1 1 40%; font-size: max(12px, 1.9cqh); white-space: nowrap; align-self: stretch; display: grid; place-items: center; }
+  .wr { order: 2; flex: 1 1 100%; padding: .8cqh 3cqw .2cqh; } .wr .k { font-size: max(10px, 1.4cqh); margin-bottom: .7cqh; }
+  .wr button { font-size: 15px; padding: .5cqh 3cqw; margin-bottom: .5cqh; } .wr button small { display: inline; margin-left: .5em; }
+  .cap { order: 3; flex: 1 1 100%; min-height: 0; padding: .8cqh 3cqw; font-size: max(12px, 1.9cqh); line-height: 1.3; }
 }
 </style>
 </head>
@@ -78,7 +102,7 @@
 <main class="wrap">
   <div class="frame" id="F">
     <i class="room"></i>
-    <div class="wb" id="WB"><i class="ghost"></i></div>
+    <div class="wb" id="WB"></div>
     <div class="tray"><i></i><i></i><i></i><i></i></div>
     <div class="side">
       <div class="date"><small id="ds">Iwatodai dorm · lounge</small><b id="db">Mon 6/7</b></div>
@@ -90,6 +114,7 @@
   </div>
   <div class="ctrl" id="cv"><span class="lbl">Week</span>
     <button type="button" data-v="A" aria-pressed="true">A · An ordinary week</button>
+    <button type="button" data-v="B" aria-pressed="false">B · Echoes</button>
     <button type="button" data-v="C" aria-pressed="false">C · The other hand (rare)</button>
     <button type="button" data-v="who" aria-pressed="false">Show whose hand</button></div>
 </main>
@@ -110,91 +135,152 @@
       <li><b class="opt">1</b>A painted whiteboard on the lounge wall, empty, transparent around it, for the backdrop's corner (one picture).</li>
       <li><b class="opt">2</b>A small doodle sheet (Koromaru's paw, Junpei's cat, Solar's sun, a skull for Shinjiro): about 12 marker doodles, transparent.</li>
     </ul>
-    <p><strong>Code: small.</strong> Board notes as data (who, day range, gates, text); Solar's line picks and the replies they unlock; one rare C sequence on Equinox's wrong-days timer (it already spaces rare things out). A handwriting font per person.</p>
+    <p><strong>Code: small.</strong> Board notes as data (who, day range, gates, text); Solar's line picks and the replies they unlock; one rare C sequence on Equinox's wrong-days timer (it already spaces rare things out). A handwriting font per person, and a slot grid so notes never pile on top of each other.</p>
     <div class="ask"><strong>Questions for Kat</strong><br>1. Does a reply ever count toward a link (a tiny +1), or is it just flavour?<br>2. Should the board show on the morning screen, or only when Solar goes to look?<br>3. C: does the other hand ever say her name, or never?</div>
   </div>
 </section>
 <script>
 (function () {
-  var RM = matchMedia('(prefers-reduced-motion: reduce)');
-  var WHO = { mitsuru: 'Mitsuru', junpei: 'Junpei', yukari: 'Yukari', akihiko: 'Akihiko', ken: 'Ken (for Koromaru)', fuuka: 'Fuuka', aigis: 'Aigis', solar: 'Solar', shinjiro: 'Shinjiro', other: '—' };
-  var PAW = '<svg class="doodle" viewBox="0 0 60 60"><g fill="#5a2a20"><ellipse cx="30" cy="40" rx="13" ry="11"/><circle cx="14" cy="24" r="6"/><circle cx="25" cy="15" r="6"/><circle cx="37" cy="15" r="6"/><circle cx="47" cy="24" r="6"/></g></svg>';
-  var SUN = '<svg class="doodle" viewBox="0 0 60 60" fill="none" stroke="#b0101f" stroke-width="3" stroke-linecap="round"><circle cx="30" cy="30" r="11"/><path d="M30 6v8M30 46v8M6 30h8M46 30h8M13 13l6 6M41 41l6 6M13 47l6-6M41 19l6-6"/><path d="M25 28h.1M35 28h.1M25 34q5 4 10 0"/></svg>';
+  var RM = matchMedia('(prefers-reduced-motion: reduce)'), PH = matchMedia('(max-width: 720px)');
+  var WHO = { mitsuru: 'Mitsuru', junpei: 'Junpei', yukari: 'Yukari', akihiko: 'Akihiko', ken: 'Ken (for Koromaru)', fuuka: 'Fuuka', aigis: 'Aigis', solar: 'Solar', shinjiro: 'Shinjiro', other: '?' };
+  var PAW = '<svg class="doodle" viewBox="0 0 60 60" aria-hidden="true"><g fill="#2c4a94"><ellipse cx="30" cy="40" rx="13" ry="11"/><circle cx="14" cy="24" r="6"/><circle cx="25" cy="15" r="6"/><circle cx="37" cy="15" r="6"/><circle cx="47" cy="24" r="6"/></g></svg>';
+  var SUN = '<svg class="doodle" viewBox="0 0 60 60" fill="none" stroke="#b0101f" stroke-width="3" stroke-linecap="round" aria-label="a little sun"><circle cx="30" cy="30" r="11"/><path d="M30 6v8M30 46v8M6 30h8M46 30h8M13 13l6 6M41 41l6 6M13 47l6-6M41 19l6-6"/><path d="M25 28h.1M35 28h.1M25 34q5 4 10 0"/></svg>';
   var DAYS = ['Mon 6/7', 'Tue 6/8', 'Wed 6/9', 'Thu 6/10', 'Fri 6/11', 'Sat 6/12', 'Sun 6/13'];
-  // base notes per day (x, y in % of the board)
+  // Each day: up to 4 threads. A thread is a note plus the replies written under it. pin = Mitsuru's corner.
+  var SCHED = 'This week:\nMon  bins (Junpei)\nWed  bathroom (Akihiko)\nFri  kitchen (Yukari)';
   var BASE = [
-    [['mitsuru', 6, 6, -1, 'This week:\nMon  bins (Junpei)\nWed  bathroom (Akihiko)\nFri  kitchen (Yukari)'], ['akihiko', 56, 8, 3, 'Protein on 2nd shelf\nis MINE'], ['ken', 8, 62, -3, 'Koromaru says thank you\nfor the walk  ' + PAW], ['junpei', 52, 46, 4, 'who keeps taking\nthe good chopsticks']],
-    [['mitsuru', 6, 6, -1, 'This week:\nMon  bins (Junpei) ✓\nWed  bathroom (Akihiko)\nFri  kitchen (Yukari)'], ['akihiko', 56, 8, 3, 'Protein on 2nd shelf\nis MINE'], ['yukari', 56, 26, -2, 'it is literally\nnobody’s, Senpai'], ['aigis', 8, 64, 0, 'RAIN TOMORROW 80%.\nPLEASE TAKE UMBRELLAS.'], ['junpei', 52, 50, 4, 'who keeps taking\nthe good chopsticks'], ['fuuka', 54, 68, -1, 'sorry!! (it was me)']],
-    [['mitsuru', 6, 6, -1, 'This week:\nMon  bins (Junpei) ✓\nWed  bathroom (Akihiko)\nFri  kitchen (Yukari)'], ['junpei', 50, 10, 6, 'EXAMS IN 12 DAYS\n(i am fine)'], ['ken', 8, 62, -3, 'Koromaru ate a sock.\nHe is fine. Sorry Junpei-san'], ['shinjiro', 58, 52, -2, 'curry on the stove.\nwash the pot.']],
-    [['mitsuru', 6, 6, -1, 'Exams: study room open\nuntil 1 a.m. this week.'], ['junpei', 50, 10, 6, 'EXAMS IN 11 DAYS\n(i am not fine)'], ['akihiko', 54, 40, 2, 'ROADWORK 5 AM\nANYONE?'], ['yukari', 54, 58, -3, 'no.'], ['aigis', 8, 62, 0, 'I WILL COME.\nI DO NOT NEED SLEEP.']],
-    [['mitsuru', 6, 6, -1, 'Exams: study room open\nuntil 1 a.m. this week.'], ['ken', 8, 58, -2, 'Koromaru’s birthday is\nnot today but he says\nyou can still give him ham'], ['junpei', 50, 10, 6, 'EXAMS IN 10 DAYS'], ['fuuka', 56, 52, 2, 'Tea is in the cupboard\nfor late studying :)']],
-    [['junpei', 8, 8, -4, 'SATURDAY. no thoughts.'], ['akihiko', 56, 10, 3, 'Protein on 2nd shelf\nis MINE'], ['mitsuru', 8, 54, 0, 'Whoever drew on the\nschedule: I know.'], ['junpei', 60, 52, 8, '(it wasn’t me)']],
-    [['yukari', 8, 8, -2, 'movie night 8pm\nJunpei picks NOTHING'], ['junpei', 56, 12, 5, 'rude'], ['ken', 8, 56, -3, PAW + '  ' + PAW], ['mitsuru', 54, 54, 1, 'New schedule tomorrow.']]
+    [{ pin: 1, n: [['mitsuru', SCHED]] }, { n: [['akihiko', 'Protein on 2nd shelf\nis MINE']] }, { n: [['ken', 'Koromaru says thank you for the walk ' + PAW]] }, { n: [['junpei', 'who keeps taking the good chopsticks']] }],
+    [{ pin: 1, n: [['mitsuru', SCHED.replace('(Junpei)', '(Junpei) ✓')]] }, { n: [['akihiko', 'Protein on 2nd shelf\nis MINE'], ['yukari', 'it is literally nobody’s, Senpai']] }, { n: [['aigis', 'Rain tomorrow 80%.\nPlease take umbrellas.']] }, { n: [['junpei', 'who keeps taking the good chopsticks'], ['fuuka', 'sorry!! (it was me)']] }],
+    [{ pin: 1, n: [['mitsuru', SCHED.replace('(Junpei)', '(Junpei) ✓')]] }, { n: [['junpei', 'EXAMS IN 12 DAYS\n(i am fine)']] }, { n: [['ken', 'Koromaru ate a sock. He is fine. Sorry Junpei-san']] }, { n: [['shinjiro', 'curry on the stove.\nwash the pot.']] }],
+    [{ pin: 1, n: [['mitsuru', 'Exams: study room open\nuntil 1 a.m. this week.']] }, { n: [['junpei', 'EXAMS IN 11 DAYS\n(i am not fine)']] }, { n: [['akihiko', 'Roadwork 5 a.m.\nanyone?'], ['yukari', 'no.'], ['aigis', 'I will come.\nI do not need sleep.']] }],
+    [{ pin: 1, n: [['mitsuru', 'Exams: study room open\nuntil 1 a.m. this week.']] }, { n: [['ken', 'Koromaru’s birthday is not today but he says you can still give him ham']] }, { n: [['junpei', 'EXAMS IN 10 DAYS']] }, { n: [['fuuka', 'Tea is in the cupboard for late studying :)']] }],
+    [{ pin: 1, n: [['mitsuru', 'Whoever drew on the\nschedule: I know.'], ['junpei', '(it wasn’t me)']] }, { n: [['junpei', 'SATURDAY.\nno thoughts.']] }, { n: [['akihiko', 'Protein on 2nd shelf\nis MINE']] }],
+    [{ pin: 1, n: [['mitsuru', 'New schedule tomorrow.']] }, { n: [['yukari', 'movie night 8pm\nJunpei picks NOTHING'], ['junpei', 'rude']] }, { n: [['ken', PAW + ' ' + PAW]] }]
   ];
-  var LINES = [
-    { t: 'who wants to get ramen friday', ans: ['junpei', 'ME. me. i do.', 'akihiko', 'Only if it’s a big bowl.'] },
-    { t: 'thank you for the curry ♡', ans: ['shinjiro', 'don’t make it a thing.', 'yukari', '(she’s making it a thing)'] },
-    { t: 'SUN', doodle: 1, ans: ['aigis', 'THAT IS A GOOD SUN.', 'ken', 'Koromaru likes it'] }
-  ];
-  var OTHER = { t: 'you left the door open again last night', ask: 'who wrote this?', nots: [['junpei', 'not me'], ['yukari', 'not me??'], ['mitsuru', 'Not me.'], ['aigis', 'NOT ME.']], ans: 'i like it open' };
-  var v = 'A', d = 0, mine = [], wrote = -1, WB = document.getElementById('WB'), WR = document.getElementById('WR'), cap = document.getElementById('cap');
-  function note(n, isNew, extra) {
-    var who = n[0], el = document.createElement('div');
-    el.className = 'note h-' + who + (isNew ? ' new' : '') + (extra ? ' ' + extra : '');
-    el.style.left = n[1] + '%'; el.style.top = n[2] + '%'; el.style.setProperty('--r', n[3] + 'deg');
-    var len = String(n[4]).replace(/<[^>]+>/g, '').length;
+  var LINES = {
+    A: [
+      { t: 'who wants to get ramen friday', ans: ['junpei', 'ME. me. i do.', 'akihiko', 'Only if it’s a big bowl.'] },
+      { t: 'thank you for the curry ♡', ans: ['shinjiro', 'don’t make it a thing.', 'yukari', '(she’s making it a thing)'] },
+      { t: 'SUN', doodle: 1, ans: ['aigis', 'That is a good sun.', 'ken', 'Koromaru likes it'] }
+    ],
+    B: [
+      { t: 'river run at 6 a.m., anyone? (old habit)', tag: 'if she came from Syracuse', ans: ['akihiko', 'Finally. A runner.', 'junpei', 'you two need help'] },
+      { t: 'tteokbokki in the fridge, share it', tag: 'if she came from Incheon', ans: ['shinjiro', 'too sweet. ate it anyway.', 'yukari', 'my MOUTH is on FIRE'] },
+      { t: 'karaoke saturday? i know every song', tag: 'if she came from Seoul', ans: ['junpei', 'every song?? prove it', 'fuuka', 'I’ll come and clap!'] }
+    ]
+  };
+  var OTHER = { t: 'you left the door open again last night', ask: 'who wrote this?', nots: [['junpei', 'not me'], ['yukari', 'not me??'], ['mitsuru', 'Not me.'], ['aigis', 'Not me.']], ans: 'i like it open' };
+  var v = 'A', d = 0, mine = [], wrote = -1, asked = false, WB = document.getElementById('WB'), WR = document.getElementById('WR'), cap = document.getElementById('cap');
+  function F() { return document.getElementById('F'); }
+  function hash(s) { var h = 7; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
+  function note(who, text, isNew, re) {
+    var el = document.createElement('div');
+    el.className = 'note h-' + who + (isNew ? ' new' : '') + (re ? ' re' : '');
+    var len = String(text).replace(/<[^>]+>/g, '').length;
     el.style.setProperty('--n', Math.max(6, Math.min(40, len))); el.style.setProperty('--d', (RM.matches ? .01 : Math.min(2.4, .35 + len * .045)) + 's');
-    el.innerHTML = '<span class="ink">' + n[4] + '</span><span class="by">' + WHO[who] + '</span>';
-    WB.appendChild(el); return el;
+    if (re) el.style.setProperty('--rr', ((hash(text) % 5) - 2) + 'deg');
+    el.innerHTML = '<span class="ink">' + text + '</span><span class="by">' + WHO[who] + '</span>';
+    return el;
   }
+  // a slot holds one thread; tilt and offset are picked from the text so a note sits the same way every time it appears
+  function slot(key, cls) {
+    var s = document.createElement('div'), h = hash(key), th = document.createElement('div');
+    s.className = 'slot' + (cls ? ' ' + cls : '');
+    var J = ['flex-start', 'center', 'flex-end'];
+    s.style.setProperty('--jx', J[h % 3]); s.style.setProperty('--jy', J[(h >>> 3) % 3]);
+    th.className = 'th';
+    th.style.setProperty('--r', (((h >>> 6) % 7) - 3) * .8 + 'deg');
+    th.style.setProperty('--tx', (((h >>> 9) % 5) - 2) * .3 + 'cqw'); th.style.setProperty('--ty', (((h >>> 12) % 5) - 2) * .3 + 'cqh');
+    s.appendChild(th); WB.appendChild(s); return th;
+  }
+  function thread(notes, isNew, cls, key) {
+    var th = slot(key || String(notes[0][1]), cls);
+    notes.forEach(function (n, i) { th.appendChild(note(n[0], n[1], isNew === true || (isNew && isNew[i]), i > 0)); });
+    return th;
+  }
+  // shrink a thread a step at a time until it sits inside its slot (fonts keep a readable floor)
+  function fit(th) {
+    var s = th.parentNode, k = PH.matches ? .92 : 1;
+    th.style.setProperty('--k', k);
+    for (var i = 0; i < 14; i++) {
+      var a = s.getBoundingClientRect(), b = th.getBoundingClientRect();
+      if (b.top >= a.top - 1 && b.bottom <= a.bottom + 1 && b.left >= a.left - 1 && b.right <= a.right + 1) break;
+      if (k <= .6) break; k -= .05; th.style.setProperty('--k', k);
+    }
+  }
+  function fitAll() { WB.querySelectorAll('.th').forEach(fit); }
   function paint(fresh) {
-    WB.querySelectorAll('.note, .smear').forEach(function (n) { n.remove(); });
+    WB.innerHTML = '<i class="ghost"></i>';
     F().classList.toggle('cold', v === 'C' && d >= 3 && d <= 4);
     document.getElementById('db').textContent = DAYS[d];
-    BASE[d].forEach(function (n) { note(n, false); });
-    // Solar's earlier lines and replies
+    BASE[d].forEach(function (t) { var th = thread(t.n, false, t.pin ? 'pin' : ''); if (!t.pin) th.parentNode.dataset.base = 1; });
+    // Solar's lines: alone on the day she writes them, answered the next morning, then wiped to make room
     mine.forEach(function (m) {
-      if (m.day > d) return;
-      note(['solar', 30, m.y, -2, m.doodle ? SUN : m.t], m.day === d && fresh === 'write');
-      if (d > m.day && m.ans) { note([m.ans[0], 33, m.y + 9, 2, m.ans[1]], d === m.day + 1 && fresh === 'next'); if (m.ans[2]) note([m.ans[2], 37, m.y + 17, -1, m.ans[3]], d === m.day + 1 && fresh === 'next'); }
+      if (d < m.day || d > m.day + 1) return;
+      var n = [['solar', m.doodle ? SUN : m.t]], fr = [m.day === d && fresh === 'write'];
+      if (d === m.day + 1 && m.ans) { n.push([m.ans[0], m.ans[1]], [m.ans[2], m.ans[3]]); fr.push(fresh === 'next', fresh === 'next'); }
+      thread(n, fr, '', 'solar' + m.t);
     });
     if (v === 'C') other(fresh);
-    var can = wrote !== d && !(v === 'C' && d === 3);
-    WR.innerHTML = '<span class="k">Solar writes · one a day</span>' + (v === 'C' && d === 3 ? '<button type="button" data-ask="1">' + OTHER.ask + '</button>' : '') +
-      LINES.map(function (l, i) { return '<button type="button" data-l="' + i + '"' + (can && !mine.some(function (m) { return m.i === i; }) ? '' : ' disabled') + '>' + (l.doodle ? '(Draw a little sun.)' : l.t) + '</button>'; }).join('');
-    document.getElementById('nx').disabled = d === 6; document.getElementById('nx').textContent = d === 6 ? 'End of the week' : 'Next morning ›';
+    var ask = v === 'C' && d === 3, can = wrote !== d && !ask, L = LINES[v === 'B' ? 'B' : 'A'];
+    WR.innerHTML = '<span class="k">Solar writes · one a day</span>' + (ask ? '<button type="button" data-ask="1"' + (asked ? ' disabled' : '') + '>' + OTHER.ask + '<small>under the line</small></button>' :
+      L.map(function (l, i) { return '<button type="button" data-l="' + i + '"' + (can && !mine.some(function (m) { return m.i === i; }) ? '' : ' disabled') + '>' + (l.doodle ? '(Draw a little sun.)' : l.t) + (l.tag ? '<small>' + l.tag + '</small>' : '') + '</button>'; }).join(''));
+    var nx = document.getElementById('nx'); nx.disabled = d === 6; nx.textContent = d === 6 ? 'End of the week' : 'Next morning ›';
+    phone(); fitAll();
+  }
+  // phones: a thread of three notes takes a whole row; if the board runs out of rows, the oldest-listed dorm note is wiped for today
+  function phone() {
+    if (!PH.matches) return;
+    var rows = function () { return getComputedStyle(WB).gridTemplateRows.split(' ').length; };
+    var fits = function (s) { var a = s.getBoundingClientRect(), b = s.firstChild.getBoundingClientRect(); return b.top >= a.top - 1 && b.bottom <= a.bottom + 1 && b.left >= a.left - 1 && b.right <= a.right + 1; };
+    WB.querySelectorAll('.slot:not(.tall)').forEach(function (s) { if (s.firstChild.children.length >= 3) s.classList.add('wide'); });
+    for (var i = 0; i < 10; i++) {
+      fitAll();
+      WB.querySelectorAll('.slot:not(.tall):not(.pin):not(.wide)').forEach(function (s) { if (!fits(s)) s.classList.add('wide'); });
+      if (rows() <= 4) break;
+      var base = WB.querySelectorAll('.slot[data-base]:not(.wide)'), wide = WB.querySelectorAll('.slot[data-base].wide');
+      if (base.length) base[base.length - 1].remove(); else if (wide.length) wide[wide.length - 1].remove(); else break;
+    }
   }
   function other(fresh) {
-    if (d === 2) { var n = note(['other', 30, 84, -6, OTHER.t], fresh === 'next'); cap.textContent = 'A new line at the bottom. Hover it: nobody’s hand.'; }
-    if (d === 3) { note(['other', 30, 84, -6, OTHER.t], false); if (asked) { note(['solar', 34, 76, 2, OTHER.ask], fresh === 'write'); } }
+    if (d === 2) { thread([['other', OTHER.t]], fresh === 'next', 'tall', 'other'); cap.textContent = 'A new line on the board. Hover it: nobody’s hand.'; }
+    if (d === 3) { thread(asked ? [['other', OTHER.t], ['solar', OTHER.ask]] : [['other', OTHER.t]], [false, fresh === 'write'], 'tall', 'other'); }
     if (d === 4) {
-      note(['other', 30, 84, -6, OTHER.t], false); note(['solar', 34, 76, 2, OTHER.ask], false);
-      if (asked) {
-        OTHER.nots.forEach(function (x, i) { note([x[0], 60 + (i % 2) * 18, 62 + Math.floor(i / 2) * 8, (i % 2 ? 3 : -3), x[1]], fresh === 'next'); });
-        setTimeout(function () { if (d === 4) { note(['other', 64, 80, 7, OTHER.ans], true); cap.textContent = 'Under all the not-me’s. Nobody admits to it at breakfast.'; } }, RM.matches ? 50 : 2600);
-      }
+      var th = thread(asked ? [['other', OTHER.t], ['solar', OTHER.ask]] : [['other', OTHER.t]], false, 'tall', 'other');
+      if (!asked) { cap.textContent = 'Still there. Nobody mentions it.'; return; }
+      var row = document.createElement('div'); row.className = 'nots';
+      OTHER.nots.forEach(function (x) { row.appendChild(note(x[0], x[1], fresh === 'next', false)); });
+      th.appendChild(row);
+      setTimeout(function () {
+        if (d !== 4 || !th.isConnected) return;
+        th.appendChild(note('other', OTHER.ans, true, true)); fit(th);
+        cap.textContent = 'Under all the not-me’s. Nobody admits to it at breakfast.';
+      }, RM.matches ? 50 : 2600);
     }
     if (d >= 5) {
-      var s = document.createElement('i'); s.className = 'smear'; s.style.left = '28%'; s.style.top = '78%'; WB.appendChild(s);
+      var s = slot('smear'); s.parentNode.style.padding = '3cqh 2cqw'; s.style.width = s.style.height = '100%'; s.innerHTML = '<i class="smear"></i>';
       if (d === 5) cap.textContent = 'Wiped. Mitsuru asks who cleaned the board. Nobody did.';
     }
   }
-  var asked = false;
-  function F() { return document.getElementById('F'); }
   WR.addEventListener('click', function (e) {
     var a = e.target.closest('[data-ask]');
     if (a) { asked = true; wrote = d; paint('write'); cap.textContent = 'She writes under it, small.'; return; }
-    var b = e.target.closest('[data-l]'); if (!b) return; var l = LINES[+b.dataset.l];
-    mine.push({ i: +b.dataset.l, t: l.t, doodle: l.doodle, day: d, y: 26 + mine.length * 18, ans: l.ans }); wrote = d;
+    var b = e.target.closest('[data-l]'); if (!b) return; var l = LINES[v === 'B' ? 'B' : 'A'][+b.dataset.l];
+    mine.push({ i: +b.dataset.l, t: l.t, doodle: l.doodle, day: d, ans: l.ans }); wrote = d;
     cap.textContent = 'Written. Someone will answer by morning (or won’t, on a busy day).'; paint('write');
   });
-  document.getElementById('nx').addEventListener('click', function () { if (d < 6) { d++; cap.textContent = 'Hover the board to see whose hand is whose.'; paint('next'); } });
+  document.getElementById('nx').addEventListener('click', function () { if (d < 6) { d++; cap.textContent = v === 'B' ? 'Her lines here only show when they fit where she came from.' : 'Hover the board to see whose hand is whose.'; paint('next'); } });
   document.getElementById('cv').addEventListener('click', function (e) {
     var b = e.target.closest('[data-v]'); if (!b) return;
     if (b.dataset.v === 'who') { var on = F().classList.toggle('show'); b.setAttribute('aria-pressed', on); return; }
-    v = b.dataset.v; this.querySelectorAll('[data-v="A"],[data-v="C"]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-    d = 0; mine = []; wrote = -1; asked = false; cap.textContent = v === 'C' ? 'An ordinary start. Keep going through the week.' : 'Hover the board to see whose hand is whose.'; paint();
+    v = b.dataset.v; this.querySelectorAll('[data-v="A"],[data-v="B"],[data-v="C"]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    d = 0; mine = []; wrote = -1; asked = false;
+    cap.textContent = v === 'C' ? 'An ordinary start. Keep going through the week.' : v === 'B' ? 'Her lines here only show when they fit where she came from.' : 'Hover the board to see whose hand is whose.';
+    paint();
   });
+  var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(fitAll, 120); });
+  PH.addEventListener('change', function () { paint(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
   paint();
 })();
 </script>

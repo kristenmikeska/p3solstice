@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Game Night</title>
-<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Card 59 (bonds, SOLSTICE): a group game night in the dorm lounge, all banter. A: Two
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Card 59 (bonds, EQUINOX): a group game night in the dorm lounge, all banter. A: Two
      truths and a lie (each friend says three things; pick the lie; the table heckles; getting someone right shows you know
      them). B: Most likely to (a card is read, everyone points at someone at once, arrows fly across the table). C: Who said it
      (a line from the group chat is read out; guess who sent it). A "knows you" pip per friend fills with right answers.
-     Solstice's pink and black. Inspired by party games (Jackbox-style rounds) and Persona 4's group hangouts. Every line is a
-     mood sample written for this page, not story; the facts are harmless inventions. Art used as itself: the dorm lounge at
-     night, Solstice scene portraits. Cards drawn. No audio. -->
+     Equinox's blood red and black; the table is SEES and the exchange students (Junpei, Yukari, Haechan, Jungwon, Minji).
+     Inspired by party games (Jackbox-style rounds) and Persona 4's group hangouts. Every line is a
+     mood sample written for this page, not story; the facts are harmless inventions. Art used as itself: the Equinox dorm lounge at
+     night, Equinox portraits. Cards drawn. No audio. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
 <style>
-:root { --ink: #14070f; --deep: #1c0a16; --blood: #2a0f22; --clot: #4a1838; --crim: #b0306e; --red: #ff4f9e; --red2: #ff8cc0; --bone: #fff4f9; --ash: #b893a8; }
-.bg { position: absolute; inset: 0; background: url(../../assets/femc/bg/iwatodaidorm-livingroom-night.webp) center / cover; filter: brightness(.3) saturate(.8) blur(.2cqh); }
-.table { position: absolute; left: 22cqw; right: 22cqw; top: 30cqh; bottom: 12cqh; border-radius: 50%; background: radial-gradient(ellipse, #3b1a2c, #22101a 70%); border: .5cqh solid #4a2638; box-shadow: 0 3cqh 6cqh rgba(0, 0, 0, .6); }
+.bg { position: absolute; inset: 0; background: url(../../assets/femc/bg/eqx-iwatodaidorm-livingroom-night.webp) center / cover; filter: brightness(.3) saturate(.8) blur(.2cqh); }
+.table { position: absolute; left: 22cqw; right: 22cqw; top: 30cqh; bottom: 12cqh; border-radius: 50%; background: radial-gradient(ellipse, #2e0c10, #170608 70%); border: .5cqh solid #4a1a1e; box-shadow: 0 3cqh 6cqh rgba(0, 0, 0, .6); }
 .seat { position: absolute; z-index: 3; width: 13cqh; text-align: center; transform: translate(-50%, -50%); transition: transform .3s var(--spring); }
 .seat i { display: block; width: 13cqh; height: 13cqh; border-radius: 50%; border: .4cqh solid var(--clot); background: 50% 18% / 165% no-repeat var(--ink); transition: border-color .2s, box-shadow .2s; }
 .seat b { display: block; margin-top: .6cqh; font: italic 800 2cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; }
@@ -47,7 +47,7 @@ button.card:hover, button.card:focus-visible { background: var(--red2); }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 .score { position: absolute; z-index: 6; left: 2.4cqw; top: 2.4cqh; font: italic 900 3cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; }
 .score small { display: block; margin-top: .6cqh; font: 600 1.8cqh/1.3 var(--body); letter-spacing: .04em; text-transform: none; color: var(--ash); }
-.koro { position: absolute; z-index: 2; right: 4cqw; bottom: 3cqh; width: 14cqh; height: 14cqh; border-radius: 50%; background: url(../../assets/femc/portraits/koromaru/happy.webp) 50% 30% / 150% no-repeat; filter: brightness(.7); opacity: .85; }
+.koro { position: absolute; z-index: 2; right: 4cqw; bottom: 3cqh; width: 14cqh; height: 14cqh; border-radius: 50%; background: url(../../assets/femc/portraits/koromaru-equinox/happy.webp) 50% 30% / 150% no-repeat; filter: brightness(.7); opacity: .85; }
 .koro::after { content: "z z"; position: absolute; right: -1cqw; top: -2cqh; font: italic 800 2.6cqh/1 var(--loud); color: var(--ash); animation: zz 2.4s ease-in-out infinite; }
 @keyframes zz { 50% { transform: translate(.6cqw, -1cqh); opacity: .4; } }
 @media (max-width: 720px) {
@@ -60,9 +60,9 @@ button.card:hover, button.card:focus-visible { background: var(--red2); }
 <body>
 <header class="top">
   <a class="back" href="index.html?v=2#new">‹ All demos</a>
-  <span class="kick">Solstice · idea 59 · bonds</span>
+  <span class="kick">Equinox · idea 59 · bonds</span>
   <h1>Game <span>night</span></h1>
-  <p>Everyone in the lounge, a low table, no Tartarus tonight. Spot the lie, point at whoever's most likely to, guess who sent that text. Every right answer shows you know someone a little better.</p>
+  <p>Everyone in the lounge, a low table, no Well tonight. Spot the lie, point at whoever's most likely to, guess who sent that text. Every right answer shows you know someone a little better.</p>
 </header>
 <main class="wrap">
   <div class="frame" id="F">
@@ -88,40 +88,43 @@ button.card:hover, button.card:focus-visible { background: var(--red2); }
   </div>
   <div>
     <h2>What it would take</h2>
-    <p><strong>Art:</strong> none to build (lounge background and portraits). Optional, 1 + 1: a top-down "around the low table" background, and one group CG of the lounge mid-game (everyone laughing, Koromaru asleep) for the end.</p>
+    <p><strong>Art:</strong> none to build (Equinox lounge background and portraits). Optional, 1 + 1 Equinox pictures: a top-down "around the low table" background in the Equinox dorm lounge (one lamp, the rest dark), and one group CG of SEES and the exchange students mid-game (everyone laughing, Koromaru asleep) for the end.</p>
     <p><strong>Code: small.</strong> A dorm evening activity; rounds as data (facts gated by what Solar has learned, like the contact cards); pips in the save; one ♪ per full set.</p>
-    <div class="ask"><strong>Questions for Kat</strong><br>1. Which games (A, B, C, all mixed in one night)?<br>2. Solstice only, or an Equinox version later with its own crowd?<br>3. Should the facts come from what Solar has learned (rewarding), or be fresh each time?</div>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Which games (A, B, C, all mixed in one night)?<br>2. Who's at the table: 3-F and the dorm, or anyone from the exchange crowd Solar has met?<br>3. Should the facts come from what Solar has learned (rewarding), or be fresh each time?</div>
   </div>
 </section>
 <script>
 (function () {
   var P = '../../assets/femc/portraits/', RM = window.matchMedia('(prefers-reduced-motion: reduce)');
   var CAST = [
-    { id: 'junpei', n: 'Junpei', f: 'junpei', x: 24, y: 30 }, { id: 'yukari', n: 'Yukari', f: 'yukari', x: 40, y: 20, hf: 'blushing' },
-    { id: 'haechan', n: 'Haechan', f: 'haechan', x: 60, y: 20 }, { id: 'akihiko', n: 'Akihiko', f: 'akihiko', x: 76, y: 30 },
-    { id: 'fuuka', n: 'Fuuka', f: 'fuuka', x: 82, y: 64 }, { id: 'solar', n: 'Solar', f: 'solar', x: 18, y: 66 }
+    { id: 'junpei', n: 'Junpei', f: 'junpei-equinox', x: 24, y: 30 }, { id: 'yukari', n: 'Yukari', f: 'yukari-equinox', x: 40, y: 20 },
+    { id: 'haechan', n: 'Haechan', f: 'haechan-equinox', x: 60, y: 20 }, { id: 'jungwon', n: 'Jungwon', f: 'jungwon-equinox', x: 76, y: 30 },
+    { id: 'minji', n: 'Minji', f: 'minji-equinox', x: 82, y: 64 }, { id: 'solar', n: 'Solar', f: 'solar-equinox', x: 18, y: 66 }
   ];
   var TRUTHS = [
     { by: 'junpei', s: ['I once ate eleven takoyaki in one go.', 'I’ve never lost at rock-paper-scissors to Ken.', 'I own a hat for every day of the week.'], lie: 1,
       ok: ['haechan', 'Ken destroys him. Everyone knows.'], no: ['yukari', 'You thought he WINS? Against Ken? Oh, Solar.'] },
     { by: 'yukari', s: ['I can’t whistle.', 'I cried at a cat food commercial.', 'I’ve never been to a karaoke booth.'], lie: 2,
-      ok: ['junpei', 'She sang three songs last month. THREE.'], no: ['fuuka', 'She can’t whistle at all. It’s very sweet.'] },
+      ok: ['junpei', 'She sang three songs last month. THREE.'], no: ['minji', 'She can’t whistle at all. I tried to teach her for an hour.'] },
     { by: 'haechan', s: ['I can sleep standing up.', 'I hate melon bread.', 'I’ve watched the same movie twenty times.'], lie: 1,
-      ok: ['akihiko', 'He’s eaten mine. Twice.'], no: ['haechan', 'Hate melon bread? Who do you think I am?'] },
-    { by: 'akihiko', s: ['I’ve never had a cavity.', 'I can’t ride a bike.', 'I sleep with my gloves next to my bed.'], lie: 1,
-      ok: ['yukari', 'He rides to the gym. Badly, but he rides.'], no: ['junpei', 'Bro thinks Senpai can’t ride a bike. Iconic.'] }
+      ok: ['jungwon', 'He’s eaten mine. Twice. In the council room.'], no: ['haechan', 'Hate melon bread? Who do you think I am?'] },
+    { by: 'jungwon', s: ['I’ve never been late to a council meeting.', 'I can’t ride a bike.', 'I iron my uniform every night.'], lie: 1,
+      ok: ['minji', 'He cycles to school. Badly, but he cycles.'], no: ['junpei', 'Bro thinks Jungwon can’t ride a bike. Iconic.'] },
+    { by: 'minji', s: ['I’ve broken three umbrellas this year.', 'I can name every onigiri at the konbini.', 'I hate horror movies.'], lie: 2,
+      ok: ['yukari', 'She picked the haunted house at the festival. Twice.'], no: ['haechan', 'Minji? Scared? She laughed through the whole thing.'] }
   ];
   var LIKELY = [
-    { q: 'Most likely to fall asleep in class', v: { junpei: 'haechan', yukari: 'junpei', haechan: 'junpei', akihiko: 'junpei', fuuka: 'haechan' }, say: ['junpei', 'Betrayal. Betrayal from all sides.'] },
-    { q: 'Most likely to win a fight with a vending machine', v: { junpei: 'akihiko', yukari: 'akihiko', haechan: 'akihiko', akihiko: 'akihiko', fuuka: 'yukari' }, say: ['akihiko', 'I voted for myself. I stand by it.'] },
-    { q: 'Most likely to cry at a movie', v: { junpei: 'yukari', yukari: 'fuuka', haechan: 'junpei', akihiko: 'fuuka', fuuka: 'fuuka' }, say: ['fuuka', 'I… voted for me too. It’s just true.'] },
-    { q: 'Most likely to text back in three seconds', v: { junpei: 'haechan', yukari: 'haechan', haechan: 'solar', akihiko: 'fuuka', fuuka: 'haechan' }, say: ['haechan', 'Three seconds is slow. I’m insulted. Wait, who voted Solar? …Me. I did.'] }
+    { q: 'Most likely to fall asleep in class', v: { junpei: 'haechan', yukari: 'junpei', haechan: 'junpei', jungwon: 'junpei', minji: 'haechan' }, say: ['junpei', 'Betrayal. Betrayal from all sides.'] },
+    { q: 'Most likely to win a fight with a vending machine', v: { junpei: 'minji', yukari: 'minji', haechan: 'minji', jungwon: 'haechan', minji: 'minji' }, say: ['minji', 'I voted for myself. I stand by it.'] },
+    { q: 'Most likely to cry at a movie', v: { junpei: 'yukari', yukari: 'jungwon', haechan: 'junpei', jungwon: 'jungwon', minji: 'jungwon' }, say: ['jungwon', 'I… voted for me too. It’s just true.'] },
+    { q: 'Most likely to text back in three seconds', v: { junpei: 'haechan', yukari: 'haechan', haechan: 'solar', jungwon: 'minji', minji: 'haechan' }, say: ['haechan', 'Three seconds is slow. I’m insulted. Wait, who voted Solar? …Me. I did.'] },
+    { q: 'Most likely to still be awake at midnight', v: { junpei: 'haechan', yukari: 'solar', haechan: 'solar', jungwon: 'solar', minji: 'solar' }, say: ['yukari', '…Everyone said Solar. Huh. Okay. Next card.'] }
   ];
   var QUOTES = [
     { q: 'who took my charger. i will not be asking twice. (asks twice)', by: 'junpei', wrong: 'You think I type in lowercase?? …I do. Okay.' },
     { q: 'Reminder: the kitchen is not a gym.', by: 'yukari', wrong: 'That was Yukari. Look at me. Do I look like I own a reminder voice?' },
-    { q: 'Ran to the pier and back. Anyone up?', by: 'akihiko', wrong: 'I would never be up at five a.m. on purpose.' },
-    { q: 'I made too many cookies, please help ♡', by: 'fuuka', wrong: 'Okay, I wish I made cookies. That’s fair.' },
+    { q: 'Minutes from today’s meeting attached. Please actually read them.', by: 'jungwon', wrong: 'I would never send an attachment to a group chat on purpose.' },
+    { q: 'I bought too many snacks at the konbini, please help ♡', by: 'minji', wrong: 'Okay, I wish I bought snacks. That’s fair.' },
     { q: 'u awake', by: 'haechan', wrong: 'Not me! Two words, no capitals, eleven p.m.? That’s so Haechan.' }
   ];
   var mode = 'A', round = 0, know = {}, T = [];
@@ -129,7 +132,7 @@ button.card:hover, button.card:focus-visible { background: var(--red2); }
   var seats = document.getElementById('seats'), mid = document.getElementById('mid'), svg = document.getElementById('arrows'), F = document.getElementById('F');
   function later(ms, fn) { T.push(setTimeout(fn, RM.matches ? Math.min(ms, 200) : ms)); }
   function c(id) { return CAST.filter(function (x) { return x.id === id; })[0]; }
-  function face(id, w) { var p = c(id); if (w === 'happy' && p.hf) w = p.hf; return P + p.f + '/' + (w || 'happy') + '.webp'; }
+  function face(id, w) { var p = c(id); return P + p.f + '/' + (w || 'happy') + '.webp'; }
   CAST.forEach(function (p) {
     var d = document.createElement('div'); d.className = 'seat'; d.id = 's-' + p.id;
     d.innerHTML = '<button type="button" aria-label="' + p.n + '"><i style="background-image:url(' + face(p.id, 'neutral') + ')"></i><b>' + p.n + '</b></button>' + (p.id === 'solar' ? '' : '<span class="pip"><em></em><em></em><em></em></span>');

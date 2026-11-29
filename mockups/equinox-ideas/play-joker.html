@@ -4,25 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Joker</title>
-<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Card 71 (minigames): Old Maid (babanuki) on the dorm lounge floor, Solstice. Solar draws
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Card 71 (minigames): Old Maid (babanuki) on the dorm lounge floor, Equinox. Solar draws
      a card from the next player's hand; pairs go down; whoever's left holding the joker loses (and does the dishes). The trick:
      hover a face-down card and the holder's face changes. Everyone has a tell, and the tells are learned like link facts.
      Pulled from games: Old Maid as played in Persona and Yakuza side activities and classic card compilations, plus the
-     "read the face" feel of a poker tell. Solstice look: pink and black. Art used as itself: the lounge backdrop and scene
-     faces. ART TO MAKE: a card back and joker face (drawn stand-ins). No audio. -->
+     "read the face" feel of a poker tell. Equinox look: blood red and black. Art used as itself: the Equinox lounge backdrop and
+     Equinox portraits. Tables: Junpei, Yukari, Hanni / Mitsuru, Jungwon, Haechan. ART TO MAKE: a card back and joker face (drawn stand-ins). No audio. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
 <style>
-:root { --ink: #0c0309; --deep: #14070f; --blood: #2a0f22; --clot: #4a1838; --crim: #b2437f; --red: #ff4f9e; --red2: #ff8cc0; --bone: #fff4f9; --ash: #d9a9c0; }
-.frame .vig { background: radial-gradient(ellipse at 50% 45%, transparent 50%, rgba(12, 3, 9, .75)); }
-.bg { position: absolute; inset: -2%; background: url(../../assets/femc/bg/iwatodaidorm-livingroom-night.webp) center / cover; filter: brightness(.42) saturate(.9); }
-.rug { position: absolute; left: 10cqw; right: 10cqw; bottom: -10cqh; height: 60cqh; border-radius: 50%; background: radial-gradient(ellipse, rgba(255, 79, 158, .18), transparent 70%); }
+.frame .vig { background: radial-gradient(ellipse at 50% 45%, transparent 50%, rgba(10, 3, 4, .75)); }
+.bg { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eqx-iwatodaidorm-livingroom-night.webp) center / cover; filter: brightness(.42) saturate(.9); }
+.rug { position: absolute; left: 10cqw; right: 10cqw; bottom: -10cqh; height: 60cqh; border-radius: 50%; background: radial-gradient(ellipse, rgba(215, 16, 44, .16), transparent 70%); }
 .opps { position: absolute; z-index: 3; left: 0; right: 0; top: 2cqh; display: flex; justify-content: space-around; }
 .opp { position: relative; width: 28cqw; text-align: center; transition: opacity .3s; }
 .opp.out { opacity: .45; }
 .opp .face { position: relative; width: 22cqh; height: 22cqh; margin: 0 auto; overflow: hidden; border-radius: 50%; border: .5cqh solid var(--clot); background: var(--deep); transition: border-color .2s, transform .25s var(--spring); }
-.opp.target .face { border-color: var(--red); transform: scale(1.06); box-shadow: 0 0 3cqh rgba(255, 79, 158, .5); }
+.opp.target .face { border-color: var(--red); transform: scale(1.06); box-shadow: 0 0 3cqh rgba(215, 16, 44, .5); }
 .opp .face img { position: absolute; left: 50%; top: -4%; width: 150%; max-width: none; transform: translateX(-50%); }
 .opp .nm { display: inline-block; margin-top: -1.6cqh; position: relative; padding: .5cqh 1cqw .4cqh; background: var(--bone); color: var(--ink); font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%); }
 .opp .st { display: block; margin-top: .6cqh; font: 600 1.8cqh/1 var(--body); color: var(--ash); min-height: 2cqh; }
@@ -45,13 +44,13 @@
 @keyframes pair { to { transform: translateY(-6cqh) scale(.6); opacity: 0; } }
 .msg { position: absolute; z-index: 6; left: 50%; top: 52cqh; transform: translateX(-50%); width: 56cqw; text-align: center; font: 500 2.7cqh/1.35 var(--body); color: var(--bone); text-shadow: 0 .2cqh .6cqh #000; }
 .msg b { color: var(--red2); }
-.end { position: absolute; z-index: 20; inset: 0; display: grid; place-items: center; background: rgba(12, 3, 9, .75); opacity: 0; pointer-events: none; transition: opacity .3s; }
+.end { position: absolute; z-index: 20; inset: 0; display: grid; place-items: center; background: rgba(10, 3, 4, .75); opacity: 0; pointer-events: none; transition: opacity .3s; }
 .end.on { opacity: 1; pointer-events: auto; }
 .end div { padding: 3cqh 3cqw; max-width: 60cqw; background: var(--deep); border-top: .6cqh solid var(--red); text-align: center; transform: rotate(-2deg); }
 .end h3 { margin: 0 0 1cqh; font: italic 900 7cqh/.9 var(--loud); text-transform: uppercase; }
 .end p { margin: 0 0 1.6cqh; font: 500 2.5cqh/1.4 var(--body); color: var(--ash); }
 .end button { padding: 1.2cqh 2cqw 1cqh; background: var(--red); color: var(--ink); font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
-.tag { position: absolute; z-index: 7; left: 2cqw; bottom: 2cqh; padding: .5cqh .8cqw; border: .15cqh dashed var(--red2); background: rgba(12, 3, 9, .7); font: 600 1.5cqh/1.2 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--red2); max-width: 20cqw; }
+.tag { position: absolute; z-index: 7; left: 2cqw; bottom: 2cqh; padding: .5cqh .8cqw; border: .15cqh dashed var(--red2); background: rgba(10, 3, 4, .7); font: 600 1.5cqh/1.2 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--red2); max-width: 20cqw; }
 .reads { max-width: 1240px; margin: 14px auto 0; padding: 0 16px; }
 .reads h3 { margin: 0 0 8px; font: italic 900 20px/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; color: var(--ash); }
 .reads ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
@@ -67,7 +66,7 @@
 <body>
 <header class="top">
   <a class="back" href="index.html?v=2#new">‹ All demos</a>
-  <span class="kick">Solstice · demo 71 · minigames</span>
+  <span class="kick">Equinox · demo 71 · minigames</span>
   <h1>The <span>joker</span></h1>
   <p>Old Maid on the lounge floor after dinner. Draw from the next player's hand, pairs go down, and whoever ends up holding the joker does the dishes. Hover a card before you take it: everyone's face gives something away, if you know how to read it.</p>
 </header>
@@ -82,7 +81,7 @@
     <i class="vig"></i><i class="grain"></i>
   </div>
   <div class="ctrl" id="ct"><span class="lbl">Table</span>
-    <button type="button" data-t="a" aria-pressed="true">A · Junpei, Yukari, Akihiko</button><button type="button" data-t="b" aria-pressed="false">B · Mitsuru, Fuuka, Haechan</button></div>
+    <button type="button" data-t="a" aria-pressed="true">A · Junpei, Yukari, Hanni</button><button type="button" data-t="b" aria-pressed="false">B · Mitsuru, Jungwon, Haechan</button></div>
   <div class="ctrl" id="cr"><span class="lbl">Tells</span>
     <button type="button" data-r="1" aria-pressed="true">On (learn them)</button><button type="button" data-r="0" aria-pressed="false">Off (pure luck)</button></div>
 </main>
@@ -90,18 +89,18 @@
 <section class="notes">
   <div>
     <h2>What it is</h2>
-    <p>A dorm evening activity (the lounge, three or more S.E.E.S. members home), five minutes at most. Old Maid needs no teaching, so the whole game is in the faces: hover a face-down card and its holder reacts. Every player has a tell (a grin they can't hold, eyes that slide away, a face that goes too still), right only most of the time.</p>
+    <p>A dorm evening activity (the lounge, three or more people in: SEES, or exchange students who stayed after dinner), five minutes at most. Old Maid needs no teaching, so the whole game is in the faces: hover a face-down card and its holder reacts. Every player has a tell (a grin they can't hold, eyes that slide away, a face that goes too still), right only most of the time.</p>
     <ul>
-      <li><b class="opt">A</b><strong>The loud table.</strong> Junpei can't hide a grin, Yukari looks away, Akihiko stays still on the joker but frowns at good cards.</li>
-      <li><b class="opt">B</b><strong>The hard table.</strong> Mitsuru almost has no tell, Fuuka looks sorry for you, Haechan lies with his face on purpose.</li>
+      <li><b class="opt">A</b><strong>The loud table.</strong> Junpei can't hide a grin, Yukari looks away, Hanni's eyes go wide every time she thinks you'll take it.</li>
+      <li><b class="opt">B</b><strong>The hard table.</strong> Mitsuru (back from university for the evening) almost has no tell, Jungwon goes council-serious, Haechan lies with his face on purpose.</li>
     </ul>
     <p>Each tell, once Solar notices it (a few hovers over the joker), goes into "What Solar has read" and on that person's contact card as a learned line. The loser does the dishes: a one-line scene, and a small closeness bump with whoever dries.</p>
   </div>
   <div>
     <h2>What it would take</h2>
-    <p><strong>Art (2):</strong> a card back in Solstice pink (the sun motif) and a joker face. Optional (4): the lounge floor with cards spread, as a backdrop.</p>
+    <p><strong>Art (2, Equinox):</strong> a card back in Equinox blood red and black (the clock-face motif) and a joker face. Optional: the Equinox dorm lounge floor with cards spread under one lamp, as a backdrop.</p>
     <p><strong>Code: small.</strong> The game is tiny; tells are a per-character table (face on the joker, face otherwise, how reliable). Reads are flags shown on the contact card. Other card games could reuse the table (the hwatu engine already exists for the epilogue).</p>
-    <div class="ask"><strong>Questions for Kat</strong><br>1. Table A, B, or anyone home that night?<br>2. Should learned tells carry into Equinox (they remember Solar knows)?<br>3. Stakes: dishes (A), a dare (B), or the loser picks the next movie night (C)?</div>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Table A, B, or anyone home that night?<br>2. Should SEES tells Solar learned in Solstice carry over on import (they remember she knows)?<br>3. Stakes: dishes (A), a dare (B), or the loser picks the next movie night (C)?</div>
   </div>
 </section>
 <script>
@@ -111,11 +110,11 @@
   var CAST = {
     junpei: { n: 'Junpei', j: 'happy', o: 'neutral', rel: .9, read: 'Junpei can’t hold back a grin when you touch the joker.', lose: 'Junpei: “Best of three. BEST OF THREE.”' },
     yukari: { n: 'Yukari', j: 'serious', o: 'neutral', rel: .78, read: 'Yukari looks away when your hand is on the joker.', lose: 'Yukari: “Fine. But you’re drying.”' },
-    akihiko: { n: 'Akihiko', j: 'neutral', o: 'serious', rel: .72, read: 'Akihiko goes perfectly still on the joker, and frowns at good cards.', lose: 'Akihiko: “Again. I’ve figured out your pattern.”' },
+    hanni: { n: 'Hanni', j: 'surprised', o: 'neutral', rel: .85, read: 'Hanni’s eyes go wide when your hand is on the joker. She thinks she’s subtle.', lose: 'Hanni: “Again. I’ve figured out your pattern.”' },
     mitsuru: { n: 'Mitsuru', j: 'neutral', o: 'neutral', alt: 'surprised', altP: .25, rel: 1, read: 'Mitsuru almost never moves. Almost: once in a while, her eyes widen on the joker.', lose: 'Mitsuru: “…I see. I’ll take the dishes. It’s only fair.”' },
-    fuuka: { n: 'Fuuka', j: 'sad', o: 'happy', rel: .9, read: 'Fuuka looks sorry for you when you’re about to take the joker.', lose: 'Fuuka: “Oh no. That’s okay! I like washing up, actually.”' },
+    jungwon: { n: 'Jungwon', j: 'serious', o: 'neutral', rel: .75, read: 'Jungwon goes serious, like it’s a council vote, when your hand is on the joker.', lose: 'Jungwon: “I’d like to request a recount.”' },
     haechan: { n: 'Haechan', j: 'sad', o: 'happy', rel: .6, read: 'Haechan pulls a sad face on the joker to make you take it. Most of the time.', lose: 'Haechan: “I let you win. Write that down.”' }};
-  var TABLES = { a: ['junpei', 'yukari', 'akihiko'], b: ['mitsuru', 'fuuka', 'haechan'] };
+  var TABLES = { a: ['junpei', 'yukari', 'hanni'], b: ['mitsuru', 'jungwon', 'haechan'] };
   var SUITS = [['♥', 'h'], ['♠', 's'], ['♦', 'd'], ['♣', 'c']];
   var table = 'a', tells = true, hands, out, turn, busy, seen = {}, reads = {}, T = [];
   function later(ms, fn) { T.push(setTimeout(fn, RM.matches ? Math.min(ms, 250) : ms)); }
@@ -130,8 +129,7 @@
   }
   function dropPairs(h) { var keep = [], by = {}; h.forEach(function (c) { if (c.r === 'JK') { keep.push(c); return; } if (by[c.r]) { keep.splice(keep.indexOf(by[c.r]), 1); delete by[c.r]; } else { by[c.r] = c; keep.push(c); } }); return keep; }
   function nextAlive(i) { for (var k = 1; k < 4; k++) { var j = (i + k) % 4; if (!out[j]) return j; } return -1; }
-  var FIX = { yukari: { happy: 'blushing' } };
-  function face(who, e) { e = (FIX[who] || {})[e] || e; var img = document.querySelector('.opp[data-p="' + who + '"] img'); if (img) img.src = P + who + '/' + e + '.webp'; }
+  function face(who, e) { var img = document.querySelector('.opp[data-p="' + who + '"] img'); if (img) img.src = P + who + '-equinox/' + e + '.webp'; }
   function msg(h) { $('msg').innerHTML = h; }
   function cardHtml(c, cls) {
     if (c.r === 'JK') return '<div class="card front jk ' + (cls || '') + '"><span>JOKER</span></div>';
@@ -142,7 +140,7 @@
     $('opps').innerHTML = ids.map(function (id, k) {
       var i = k + 1, h = hands[i], n = h.length;
       var fan = h.map(function (c, ci) { var r = (ci - (n - 1) / 2) * 7; return '<button type="button" class="card back" data-c="' + ci + '" style="--r:' + r + 'deg" aria-label="Card ' + (ci + 1) + '"' + (i === tgt ? '' : ' tabindex="-1" disabled') + '></button>'; }).join('');
-      return '<div class="opp' + (out[i] ? ' out' : '') + (i === tgt ? ' target' : '') + '" data-p="' + id + '" data-i="' + i + '"><div class="face"><img src="' + P + id + '/neutral.webp" alt=""></div><span class="nm">' + CAST[id].n + '</span><span class="st">' + (out[i] ? 'Out' : n + ' cards') + '</span><div class="fan">' + fan + '</div></div>';
+      return '<div class="opp' + (out[i] ? ' out' : '') + (i === tgt ? ' target' : '') + '" data-p="' + id + '" data-i="' + i + '"><div class="face"><img src="' + P + id + '-equinox/neutral.webp" alt=""></div><span class="nm">' + CAST[id].n + '</span><span class="st">' + (out[i] ? 'Out' : n + ' cards') + '</span><div class="fan">' + fan + '</div></div>';
     }).join('');
     $('mine').innerHTML = hands[0].map(function (c) { return cardHtml(c, c === newCard ? 'new' : ''); }).join('');
   }

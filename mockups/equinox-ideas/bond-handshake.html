@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Our Handshake</title>
-<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Card 58 (bonds, SOLSTICE): a secret handshake with a friend that grows one move per rank.
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Card 58 (bonds, EQUINOX): a secret handshake with a friend that grows one move per rank.
      They show it on the beat; Solar repeats it (arrow keys + Space, or the pad). Hit it and the hands clash with a spark; miss
-     and they fumble and laugh. A new move is added at certain ranks and named. A: a friend (Junpei: the goofy finish). B: a
-     romance (Haechan: it ends on a held pinky, hold Space). C: the team: each S.E.E.S. member adds one move in turn and the
-     face swaps with each. Used as a greeting before hangouts and in the Tartarus lobby. Solstice's pink and black. Inspired by
+     and they fumble and laugh. A new move is added at certain ranks and named. A: a friend (Hanni: the pose for a camera that isn't there). B: a
+     romance (Haechan: it ends on a held pinky, hold Space). C: the team: SEES and the exchange students each add one move in
+     turn and the face swaps with each. Used as a greeting before hangouts and at the courtyard well before a descent into
+     the Well. Equinox's blood red and black. Inspired by
      Rhythm Heaven's call-and-response games and Simon. Every line is a mood sample written for this page, not story. Art used
-     as itself: Solstice scene portraits, the dorm lounge. Hands drawn (ART TO MAKE: a hands sheet). No audio: the beat is shown. -->
+     as itself: Equinox portraits, the Equinox dorm lounge at night. Hands drawn (ART TO MAKE: a hands sheet). No audio: the beat is shown. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
 <style>
-:root { --ink: #14070f; --deep: #1c0a16; --blood: #2a0f22; --clot: #4a1838; --crim: #b0306e; --red: #ff4f9e; --red2: #ff8cc0; --bone: #fff4f9; --ash: #b893a8; }
-.bg { position: absolute; inset: 0; background: url(../../assets/femc/bg/iwatodaidorm-livingroom-night.webp) center / cover; filter: brightness(.35) saturate(.8); }
+.bg { position: absolute; inset: 0; background: url(../../assets/femc/bg/eqx-iwatodaidorm-livingroom-night.webp) center / cover; filter: brightness(.35) saturate(.8); }
 .slash { position: absolute; left: -10%; right: -10%; top: 40%; height: 22cqh; background: var(--red); transform: rotate(-6deg); opacity: .16; }
 .pp { position: absolute; z-index: 2; bottom: -4cqh; height: 70cqh; width: auto; max-width: none; filter: brightness(.8); transition: opacity .25s, transform .3s var(--spring); }
 .pp.a { left: 0; } .pp.b { right: 0; }
@@ -49,7 +49,7 @@
 .beat i { width: 2cqh; height: 2cqh; border-radius: 50%; background: var(--clot); }
 .beat i.on { background: var(--red); box-shadow: 0 0 1.6cqh var(--red); }
 .track { position: absolute; z-index: 6; left: 50%; bottom: 5cqh; transform: translateX(-50%); display: flex; gap: .8cqw; }
-.track span { width: 7cqh; height: 7cqh; display: grid; place-content: center; font: 900 3.6cqh/1 var(--loud); background: rgba(20, 7, 15, .8); border: .25cqh solid var(--clot); color: var(--ash); clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); }
+.track span { width: 7cqh; height: 7cqh; display: grid; place-content: center; font: 900 3.6cqh/1 var(--loud); background: rgba(10, 3, 4, .8); border: .25cqh solid var(--clot); color: var(--ash); clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); }
 .track span.show { color: var(--bone); border-color: var(--red2); }
 .track span.ok { background: var(--red); color: var(--ink); border-color: var(--red); }
 .track span.new { animation: new 1s ease-in-out infinite; }
@@ -71,14 +71,14 @@
 <body>
 <header class="top">
   <a class="back" href="index.html?v=2#new">‹ All demos</a>
-  <span class="kick">Solstice · idea 58 · bonds</span>
+  <span class="kick">Equinox · idea 58 · bonds</span>
   <h1>Our <span>handshake</span></h1>
   <p>Every friend has a secret handshake, and it grows one move a rank. They show it on the beat, you do it back. Nail it and the hands clash; miss and you both fall apart laughing.</p>
 </header>
 <main class="wrap">
   <div class="frame" id="F" tabindex="0" aria-label="The handshake. Watch, then repeat with the arrow keys and Space.">
     <i class="bg"></i><i class="slash"></i>
-    <img class="pp a" id="pa" src="" alt=""><img class="pp b" id="pb" src="../../assets/femc/portraits/solar/happy.webp" alt="">
+    <img class="pp a" id="pa" src="" alt=""><img class="pp b" id="pb" src="../../assets/femc/portraits/solar-equinox/happy.webp" alt="">
     <div class="hands" id="hands"><i class="hand l"></i><i class="hand r"></i></div>
     <i class="spark" id="sp"></i>
     <span class="word" id="wd"></span>
@@ -91,25 +91,25 @@
     <i class="vig"></i><i class="grain"></i>
   </div>
   <div class="ctrl" id="cm"><span class="lbl">With</span>
-    <button type="button" data-m="A" aria-pressed="true">A · Junpei (friend)</button><button type="button" data-m="B" aria-pressed="false">B · Haechan (romance)</button><button type="button" data-m="C" aria-pressed="false">C · The team</button></div>
+    <button type="button" data-m="A" aria-pressed="true">A · Hanni (friend)</button><button type="button" data-m="B" aria-pressed="false">B · Haechan (romance)</button><button type="button" data-m="C" aria-pressed="false">C · The team</button></div>
   <div class="ctrl" id="cr"><span class="lbl">Rank</span></div>
 </main>
 <section class="notes">
   <div>
     <h2>What it is</h2>
-    <p>A greeting that's theirs. It plays at the start of a hangout (skippable) and can be done in the Tartarus lobby before a climb for a small boost to the next fight's first turn. Each link has a handshake of up to ten moves; rank-ups add the next one, so a rank-up card can say "New move: the Spin".</p>
+    <p>A greeting that's theirs. It plays at the start of a hangout (skippable) and can be done at the courtyard well before a descent into the Well for a small boost to the next fight's first turn. Each link has a handshake of up to ten moves; rank-ups add the next one, so a rank-up card can say "New move: the Spin".</p>
     <ul>
-      <li><b class="opt">A</b><strong>A friend.</strong> Junpei's ends with both of you pointing finger guns at nothing.</li>
+      <li><b class="opt">A</b><strong>A friend.</strong> Hanni's ends with both of you striking a pose for a camera that isn't there.</li>
       <li><b class="opt">B</b><strong>A romance.</strong> Haechan's last move is a held pinky (hold Space). At high ranks it stops being a joke.</li>
-      <li><b class="opt">C</b><strong>The team.</strong> Each member adds one move; the face changes with each. Played before full-moon nights.</li>
+      <li><b class="opt">C</b><strong>The team.</strong> SEES and the exchange students who go down with them each add one move; the face changes with each. Played before full-moon nights, in the quiet before the Well.</li>
     </ul>
     <p>Keys: ← snap, ↑ high five, ↓ down low, → fist bump, Space spin (or the pad on phones). No sound needed: the beat is the dots.</p>
   </div>
   <div>
     <h2>What it would take</h2>
-    <p><strong>Art:</strong> one hands sheet (Solar's hand and a generic partner hand in six poses: high five, down low, bump, snap, spin, pinky; transparent), about 6 pictures. Optional: one "the handshake" CG per romance at max rank (6).</p>
-    <p><strong>Code: small.</strong> A move list per link (data), the rank that adds each move, the minigame overlay (one file, reusing the booth's beat timing), a first-turn buff hook for the lobby.</p>
-    <div class="ask"><strong>Questions for Kat</strong><br>1. Every link, or just S.E.E.S. and romances?<br>2. Should the lobby boost exist, or keep it just for fun?<br>3. C (the team) in or out?</div>
+    <p><strong>Art:</strong> one Equinox hands sheet (Solar's hand in her Equinox uniform sleeve and a generic partner hand in six poses: high five, down low, bump, snap, spin, pinky; transparent), about 6 pictures. Optional: one "the handshake" Equinox CG per romance at max rank (Haechan, Jungwon, Akihiko: 3).</p>
+    <p><strong>Code: small.</strong> A move list per link (data), the rank that adds each move, the minigame overlay (one file, reusing the booth's beat timing), a first-turn buff hook for the courtyard well.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Every link, or just SEES, the exchange students and romances?<br>2. Should the lobby boost exist, or keep it just for fun?<br>3. C (the team) in or out?</div>
   </div>
 </section>
 <script>
@@ -118,17 +118,17 @@
   var MOVES = { up: ['↑', 'High five'], down: ['↓', 'Down low'], right: ['→', 'Bump'], left: ['←', 'Snap'], spin: ['⟳', 'Spin'], hold: ['♥', 'Pinky'] };
   var KEYS = { ArrowUp: 'up', w: 'up', ArrowDown: 'down', s: 'down', ArrowRight: 'right', d: 'right', ArrowLeft: 'left', a: 'left', ' ': 'spin' };
   var SETS = {
-    A: { who: ['junpei'], seq: ['up', 'down', 'right', 'right', 'spin', 'left', 'up', 'spin', 'right', 'left'],
-      win: 'Finger guns. Pew. We’re so cool. Nobody can know about this.', fail: 'Nooo, you went UP. We go DOWN on four. It’s sacred!', hi: 'Yo! Partner! You know what time it is.' },
+    A: { who: ['hanni'], seq: ['up', 'down', 'right', 'right', 'spin', 'left', 'up', 'spin', 'right', 'left'],
+      win: 'Pose! Hold it! …Okay. Nobody saw that. Good.', fail: 'Nooo, you went UP. We go DOWN on four. It’s sacred!', hi: 'Solar! Ours! You know what time it is.' },
     B: { who: ['haechan'], seq: ['right', 'up', 'left', 'right', 'down', 'spin', 'up', 'right', 'left', 'hold'],
       win: '(His pinky stays hooked in yours a second longer than the handshake needs.)', fail: 'You’re laughing. I’m laughing. We have to start over, it’s the rules.', hi: 'Okay. Ours. Ready?' },
-    C: { who: ['junpei', 'yukari', 'akihiko', 'mitsuru', 'fuuka', 'aigis', 'ken', 'koromaru', 'junpei', 'yukari'], seq: ['up', 'right', 'right', 'down', 'up', 'left', 'spin', 'down', 'up', 'spin'],
-      win: 'Everyone, at once: S.E.E.S.! (Koromaru barks on the S.)', fail: 'Mitsuru: Again. From the top. With conviction.', hi: 'Everybody in. Before the climb.' }
+    C: { who: ['junpei', 'yukari', 'haechan', 'mitsuru', 'fuuka', 'aigis', 'ken', 'koromaru', 'akihiko', 'jungwon'], seq: ['up', 'right', 'right', 'down', 'up', 'left', 'spin', 'down', 'up', 'spin'],
+      win: 'Everyone, at once: S.E.E.S.! (Koromaru barks on the S. Haechan says it a beat late, on purpose.)', fail: 'Mitsuru: Again. From the top. With conviction.', hi: 'Everybody in. Before we go down.' }
   };
   var mode = 'A', rank = 4, seq = [], phase = 'idle', at = 0, T = [], holdT = 0;
   var hands = document.getElementById('hands'), tr = document.getElementById('tr'), ln = document.getElementById('ln'), pa = document.getElementById('pa');
   function later(ms, fn) { T.push(setTimeout(fn, RM.matches ? Math.min(ms, 260) : ms)); }
-  function face(id, w) { if (w === 'happy' && (id === 'yukari')) w = 'blushing'; if (w === 'happy' && id === 'fuuka') w = 'happy'; return P + id + '/' + w + '.webp'; }
+  function face(id, w) { return P + id + '-equinox/' + w + '.webp'; }
   function len() { return Math.min(10, 2 + Math.ceil(rank * .8)); }
   function newAt() { return len() - 1; } // the move added by this rank
   function paintTrack(show) {

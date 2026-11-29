@@ -4,22 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Their Next Move</title>
-<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Solstice, battle. Every Shadow shows what it's about to do this round, above its head:
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Equinox, battle in the Well. Every Shadow shows what it's about to do this round, above its head:
      who it will hit and roughly how hard, a buff, a charge. Knocking a Shadow down cancels its move, so a round becomes a small
      puzzle: who do I stop first? Builds on the engine's existing 'telegraph' events (only charges and gathers show today) and
      Haechan's Hear the Room. Three settings: Full (icon, target, number), Hint (icon only), Off (as now). Inspiration: the enemy
      "intent" icons of deckbuilding roguelikes and the telegraphed attacks of grid tactics games (mechanic only).
-     Look: Solstice's pink and black (Kat's Oct 31 rule). Spoiler-free. Art used as itself: three Solstice Shadows, S.E.E.S. faces,
-     a Tartarus backdrop. No audio. -->
+     Look: Equinox's blood red and black (eqi.css). Spoiler-free. Art used as itself: three of the Well's Worn Shadows
+     (shadows/eqx-worn-*), Equinox faces (Yukari, Junpei, Haechan, Jungwon), a Well backdrop (bg/eq-well-2). No audio. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
 <style>
-:root { --ink: #0b0408; --deep: #14070f; --blood: #2a0f22; --clot: #4a1838; --crim: #b0306e; --red: #ff4f9e; --red2: #ff8fc4; --bone: #fff4f9; --ash: #b39aa8; }
-.bg { position: absolute; inset: -2%; background: url(../../assets/femc/bg/tartarus-tziah.webp) center / cover; filter: brightness(.34) saturate(.6); }
+.bg { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eq-well-2.webp) center / cover; filter: brightness(.34) saturate(.7); }
 .foes { position: absolute; z-index: 4; left: 4cqw; right: 4cqw; top: 13cqh; height: 44cqh; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3cqw; }
 .foe { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
-.foe img { height: 30cqh; width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 0 2cqh rgba(255, 79, 158, .35)); transition: transform .4s var(--spring), filter .3s; }
+.foe img { height: 30cqh; width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 0 2cqh rgba(215, 16, 44, .4)); transition: transform .4s var(--spring), filter .3s; }
 .foe .nm { margin-top: .4cqh; font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; }
 .foe .wk { font: 600 1.6cqh/1 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--ash); margin-top: .4cqh; }
 .foe .wk b { color: var(--red2); }
@@ -43,7 +42,7 @@
 .mode-off .intent.charge small { display: none; }
 /* party */
 .party { position: absolute; z-index: 6; left: 3cqw; right: 3cqw; bottom: 3cqh; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2cqw; }
-.pm { position: relative; display: grid; grid-template-columns: 9cqh 1fr; gap: .4cqh .8cqw; padding: .8cqh .8cqw; background: rgba(20, 7, 15, .9); border-bottom: .4cqh solid var(--clot); transition: border-color .2s, opacity .3s; }
+.pm { position: relative; display: grid; grid-template-columns: 9cqh 1fr; gap: .4cqh .8cqw; padding: .8cqh .8cqw; background: rgba(10, 3, 4, .9); border-bottom: .4cqh solid var(--clot); transition: border-color .2s, opacity .3s; }
 .pm img { grid-row: span 3; width: 9cqh; height: 9cqh; object-fit: cover; object-position: 50% 12%; }
 .pm b { font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; align-self: end; }
 .pm .hp { font: 700 1.8cqh/1 var(--body); color: var(--ash); } .pm .hp i { display: inline-block; width: 50%; height: .7cqh; margin-left: .4cqw; background: var(--blood); vertical-align: middle; } .pm .hp i span { display: block; height: 100%; background: var(--red2); transition: width .4s; }
@@ -55,10 +54,10 @@
 .pm .inc { position: absolute; right: .6cqw; top: -2.4cqh; padding: .3cqh .6cqw; background: var(--red); color: var(--ink); font: italic 900 1.7cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; }
 .mode-hint .pm .inc, .mode-off .pm .inc { display: none; }
 .pm.guard::before { content: "Guard"; position: absolute; left: .6cqw; top: -2.4cqh; padding: .3cqh .6cqw; background: var(--bone); color: var(--ink); font: italic 900 1.7cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; }
-.pm.ouch { animation: ouch .4s steps(3); background: rgba(255, 79, 158, .5); }
+.pm.ouch { animation: ouch .4s steps(3); background: rgba(215, 16, 44, .45); }
 @keyframes ouch { 33% { transform: translateX(-.6cqw); } 66% { transform: translateX(.6cqw); } }
 .bar { position: absolute; z-index: 8; left: 3cqw; right: 3cqw; top: 2.4cqh; display: flex; justify-content: space-between; align-items: center; gap: 2cqw; }
-.bar .log { flex: 1; padding: .9cqh 1.2cqw; background: rgba(20, 7, 15, .88); border-left: .4cqw solid var(--red); font: 500 2.1cqh/1.3 var(--body); min-height: 4.6cqh; }
+.bar .log { flex: 1; padding: .9cqh 1.2cqw; background: rgba(10, 3, 4, .88); border-left: .4cqw solid var(--red); font: 500 2.1cqh/1.3 var(--body); min-height: 4.6cqh; }
 .bar button { padding: 1cqh 1.6cqw .9cqh; background: var(--red); color: var(--ink); font: italic 900 2.4cqh/1 var(--loud); letter-spacing: .16em; text-transform: uppercase; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); white-space: nowrap; }
 .big { position: absolute; z-index: 20; left: 50%; top: 42%; transform: translate(-50%, -50%) rotate(-7deg); font: italic 900 12cqh/.9 var(--loud); text-transform: uppercase; color: var(--bone); text-shadow: 1cqh 1cqh 0 var(--crim); opacity: 0; pointer-events: none; white-space: nowrap; }
 .big.go { animation: big 1.1s var(--spring); }
@@ -75,9 +74,9 @@
 <body>
 <header class="top">
   <a class="back" href="index.html?v=2#new">‹ All demos</a>
-  <span class="kick">Solstice · demo 64 · battle</span>
+  <span class="kick">Equinox · demo 64 · battle</span>
   <h1>Their next <span>move</span></h1>
-  <p>Every Shadow shows what it's about to do this round: who it's going for, and how hard. Knock it down and the move is cancelled. A normal fight turns into a quick question every round: who do we stop first?</p>
+  <p>Down in the Well, every Shadow shows what it's about to do this round: who it's going for, and how hard. Knock it down and the move is cancelled. A normal fight turns into a quick question every round: who do we stop first?</p>
 </header>
 <main class="wrap">
   <div class="frame mode-full" id="F">
@@ -95,18 +94,19 @@
 <section class="notes">
   <div>
     <h2>What it is</h2>
-    <p>The rules are the same Persona rules: weaknesses, One More, All-Out. The only new thing is that each Shadow's chosen move is decided at the start of the round and shown. Down cancels it, so finding the weakness of the Shadow that's about to hurt someone matters more than hitting the biggest one. Try it: Yukari's Garu hits nobody's weakness; the other three each stop one Shadow.</p>
+    <p>The rules are the same Persona rules: weaknesses, One More, All-Out. The only new thing is that each Shadow's chosen move is decided at the start of the round and shown. Down cancels it, so finding the weakness of the Shadow that's about to hurt someone matters more than hitting the biggest one. Try it: Yukari's Garu hits nobody's weakness; Junpei, Haechan and Jungwon each stop one Shadow.</p>
     <ul>
       <li><b class="opt">F</b><strong>Full:</strong> icon, move name, target and a rough number; the target's card says "incoming".</li>
       <li><b class="opt">H</b><strong>Hint:</strong> only the icon (attack, buff, charge). Fuuka's Analysis or Haechan's Hear the Room could upgrade it to Full for a fight.</li>
       <li><b class="opt">O</b><strong>Off:</strong> as today: only a charge shows ("powering up…").</li>
+      <li><b class="opt">!</b><strong>Rare, the Well only:</strong> once in a long while a badge lies. It says one name and the hit lands on someone else, and the fight's log doesn't mention it.</li>
     </ul>
   </div>
   <div>
     <h2>What it would take</h2>
-    <p><strong>Art:</strong> none (drawn icons; existing Shadows and faces). Optional: four intent icons painted in the battle icon style (attack, magic, buff, charge).</p>
-    <p><strong>Code: medium.</strong> engine.js already picks a move per Shadow in `enemyAct`; this picks it at round start and stores it on the unit (the `telegraph` event gets a target and estimate), a Down clears it, and battle.js draws the badge. A setting (Full / Hint / Off), default Off so today's fights stay as they are. Works in both games.</p>
-    <div class="ask"><strong>Questions for Kat</strong><br>1. Every fight, or bosses and guardians only?<br>2. Default Full, Hint, or Off?<br>3. Should a navigator's rank make it more exact (Fuuka 10: real numbers)?</div>
+    <p><strong>Art:</strong> none (drawn icons; the Well's Shadows and Equinox faces). Optional: four intent icons painted in Equinox's battle icon style (attack, magic, buff, charge; blood red on bone, transparent background, attach shadows/eqx-worn-mask for the mood).</p>
+    <p><strong>Code: medium.</strong> engine.js already picks a move per Shadow in `enemyAct`; this picks it at round start and stores it on the unit (the `telegraph` event gets a target and estimate), a Down clears it, and battle.js draws the badge. A setting (Full / Hint / Off), default Off so today's fights stay as they are. Equinox first; the engine is shared, so Solstice could switch it on later.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Every fight, or bosses and guardians only?<br>2. Default Full, Hint, or Off?<br>3. Should a navigator's rank make it more exact (Fuuka 10: real numbers)? And should the lying badge stay in?</div>
   </div>
 </section>
 <script>
@@ -119,15 +119,15 @@
     charge: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.4" fill="none"/><path d="M13 5 L8 13 H12 L11 19 L16 11 H12Z" fill="currentColor"/></svg>'
   };
   var PARTY = [
-    { id: 'yukari', n: 'Yukari', f: 'yukari/serious', sk: 'Garu', el: 'wind' },
-    { id: 'junpei', n: 'Junpei', f: 'junpei/serious', sk: 'Agi', el: 'fire' },
-    { id: 'akihiko', n: 'Akihiko', f: 'akihiko/serious', sk: 'Zio', el: 'elec' },
-    { id: 'mitsuru', n: 'Mitsuru', f: 'mitsuru/serious', sk: 'Bufu', el: 'ice' }
+    { id: 'yukari', n: 'Yukari', f: 'yukari-equinox/serious', sk: 'Garu', el: 'wind' },
+    { id: 'junpei', n: 'Junpei', f: 'junpei-equinox/serious', sk: 'Agi', el: 'fire' },
+    { id: 'haechan', n: 'Haechan', f: 'haechan-equinox/serious', sk: 'Zio', el: 'elec' },
+    { id: 'jungwon', n: 'Jungwon', f: 'jungwon-equinox/serious', sk: 'Bufu', el: 'ice' }
   ];
   var FOES = [
-    { img: 'sx-hall-monitor', n: 'Hall Monitor', wk: 'elec', wkn: 'Elec' },
-    { img: 'sx-letter-locker', n: 'Letter Locker', wk: 'fire', wkn: 'Fire' },
-    { img: 'sx-vending-oni', n: 'Vending Oni', wk: 'ice', wkn: 'Ice' }
+    { img: 'eqx-worn-uniform', n: 'Worn Uniform', wk: 'elec', wkn: 'Elec' },
+    { img: 'eqx-worn-mask', n: 'Worn Mask', wk: 'fire', wkn: 'Fire' },
+    { img: 'eqx-worn-glove', n: 'Worn Glove', wk: 'ice', wkn: 'Ice' }
   ];
   // per round: [kind, move, target index or -1 (all), dmg]
   var ROUNDS = [

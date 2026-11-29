@@ -4,31 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shoe Locker Notes</title>
-<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Card 56 (bonds, SOLSTICE): notes in the shoe locker. Some mornings Solar's locker at
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Card 56 (bonds, EQUINOX): notes in the shoe locker. Some mornings Solar's locker at
      Gekkoukan has a folded note in it. Open the door, unfold it (each person has their own paper and handwriting), and write
      back with word tiles (a magnetic-poetry reply: the words lean warm, funny or bold, and the answer the next morning follows
      the lean). A: a note from someone (romance or friend). B: no name on it: guess who from the handwriting, the paper and the
-     doodle. C: the chain: a note passed round the group, each adding a line in their own hand, Solar writes the last.
-     Solstice's look (the game's pink and black, Kat's Oct 31 rule; not the old Dawn indigo / gold). Inspired by the letters of
+     doodle. C: the chain: a note passed round 3-F, each adding a line in their own hand, Solar writes the last.
+     Equinox's look (eqi.css blood red and black; gold only as a tiny accent). Cast: Haechan, Yukari, Junpei, Jungwon, Hanni
+     (3-F and the Kirijo exchange students). Inspired by the letters of
      Animal Crossing, the word-picking poem game of Doki Doki Literature Club (mechanic only) and the shoe-locker letters of
-     Japanese school dating sims. Every line is a mood sample written for this page, not story. Art used as itself: the school
-     entrance background, Solstice scene portraits. Lockers, paper and doodles are drawn. Handwriting from Google Fonts. No audio. -->
+     Japanese school dating sims. Every line is a mood sample written for this page, not story. Art used as itself: the Equinox school
+     entrance background, Equinox portraits. Lockers, paper and doodles are drawn. Handwriting from Google Fonts. No audio. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&family=Caveat:wght@500;700&family=Gochi+Hand&family=Nanum+Pen+Script&family=Reenie+Beanie&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
 <style>
-/* Solstice: the game's pink and black */
-:root { --ink: #14070f; --deep: #1c0a16; --blood: #2a0f22; --clot: #4a1838; --crim: #b0306e; --red: #ff4f9e; --red2: #ff8cc0; --bone: #fff4f9; --ash: #b893a8; }
-.hall { position: absolute; inset: 0; background: url(../../assets/femc/bg/school-entryhallway.webp) center / cover; filter: brightness(.45) saturate(.8); }
-.lockers { position: absolute; left: 4cqw; bottom: 0; width: 44cqw; height: 84cqh; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); gap: .6cqh; padding: .6cqh; background: #2a1a24; perspective: 120cqw; }
-.lk { position: relative; background: #3b2733; border: .2cqh solid #5a3e4e; }
-.lk::after { content: attr(data-n); position: absolute; left: 8%; top: 8%; font: 700 1.4cqh/1 var(--body); color: #b893a8; }
-.lk.me { background: #1a0c14; }
-.lk.me .door { position: absolute; inset: 0; background: linear-gradient(135deg, #6a4a5c, #4a3040); border: .2cqh solid #8a6a7c; transform-origin: 0 50%; transition: transform .9s var(--swing); z-index: 2;
+.hall { position: absolute; inset: 0; background: url(../../assets/femc/bg/eqx-school-entryhallway.webp) center / cover; filter: brightness(.45) saturate(.8); }
+.lockers { position: absolute; left: 4cqw; bottom: 0; width: 44cqw; height: 84cqh; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); gap: .6cqh; padding: .6cqh; background: #1e0e10; perspective: 120cqw; }
+.lk { position: relative; background: #2e1a1c; border: .2cqh solid #4a2e30; }
+.lk::after { content: attr(data-n); position: absolute; left: 8%; top: 8%; font: 700 1.4cqh/1 var(--body); color: #9a7f7c; }
+.lk.me { background: #120406; }
+.lk.me .door { position: absolute; inset: 0; background: linear-gradient(135deg, #4e3032, #3a2022); border: .2cqh solid #6e5052; transform-origin: 0 50%; transition: transform .9s var(--swing); z-index: 2;
   display: grid; place-content: center; font: italic 900 2.4cqh/1 var(--loud); color: var(--bone); letter-spacing: .1em; }
-.lk.me .door::before { content: ""; position: absolute; right: 10%; top: 45%; width: 8%; height: 14%; background: #b893a8; border-radius: .4cqh; }
+.lk.me .door::before { content: ""; position: absolute; right: 10%; top: 45%; width: 8%; height: 14%; background: #9a7f7c; border-radius: .4cqh; }
 .lk.me.open .door { transform: rotateY(-110deg); }
-.lk.me .shoe { position: absolute; left: 12%; right: 12%; bottom: 10%; height: 26%; border-radius: 40% 40% 10% 10%; background: #f2e6ec; }
+.lk.me .shoe { position: absolute; left: 12%; right: 12%; bottom: 10%; height: 26%; border-radius: 40% 40% 10% 10%; background: #e9e0da; }
 .lk.me .folded { position: absolute; left: 22%; top: 18%; width: 56%; height: 34%; background: var(--pc, #fff); transform: rotate(-8deg); box-shadow: 0 .6cqh 1cqh rgba(0, 0, 0, .5); cursor: pointer; z-index: 1; opacity: 0; transition: opacity .3s; }
 .lk.me .folded::after { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, transparent 48%, rgba(0, 0, 0, .15) 50%, transparent 52%); }
 .lk.me.has .folded { opacity: 1; animation: nudge 1.6s ease-in-out infinite; }
@@ -37,10 +36,10 @@
 .say { position: absolute; z-index: 9; left: 52cqw; right: 3cqw; top: 6cqh; font: italic 900 4cqh/1.05 var(--loud); text-transform: uppercase; letter-spacing: .04em; text-shadow: .3cqh .3cqh 0 var(--crim); }
 .say small { display: block; margin-top: 1cqh; font: 600 2cqh/1.4 var(--body); text-transform: none; letter-spacing: .02em; color: var(--ash); text-shadow: none; }
 /* the note */
-.note { position: absolute; z-index: 10; left: 52cqw; top: 18cqh; width: 42cqw; min-height: 46cqh; padding: 4cqh 3cqw 3cqh; background: var(--pc, #fff); color: #2a1a24;
+.note { position: absolute; z-index: 10; left: 52cqw; top: 18cqh; width: 42cqw; min-height: 46cqh; padding: 4cqh 3cqw 3cqh; background: var(--pc, #fff); color: #1e0e10;
   box-shadow: 0 2cqh 4cqh rgba(0, 0, 0, .6); transform-origin: 50% 0; transform: rotate(1.5deg) scaleY(0); opacity: 0; transition: transform .7s var(--spring), opacity .2s; }
 .note.on { transform: rotate(1.5deg) scaleY(1); opacity: 1; }
-.note.lined { background-image: repeating-linear-gradient(transparent 0 4.6cqh, rgba(176, 48, 110, .25) 4.6cqh calc(4.6cqh + 1px)); background-position: 0 3.6cqh; }
+.note.lined { background-image: repeating-linear-gradient(transparent 0 4.6cqh, rgba(143, 11, 31, .2) 4.6cqh calc(4.6cqh + 1px)); background-position: 0 3.6cqh; }
 .note.torn { clip-path: polygon(0 3%, 6% 0, 14% 2%, 22% 0, 30% 2%, 40% 0, 50% 2%, 60% 0, 70% 2%, 80% 0, 90% 2%, 100% 0, 100% 100%, 0 100%); }
 .note .t { font-size: 4.4cqh; line-height: 4.6cqh; white-space: pre-wrap; }
 .note .t span { display: block; clip-path: inset(0 100% 0 0); animation: write var(--d, 1.2s) steps(24) forwards; }
@@ -55,12 +54,12 @@
 .reply { position: absolute; z-index: 11; left: 52cqw; right: 3cqw; bottom: 3cqh; display: none; }
 .frame.replying .reply { display: block; }
 .frame.replying .note { top: 4cqh; min-height: 34cqh; transform: rotate(1.5deg) scale(.82); transform-origin: 50% 0; }
-.line { min-height: 7cqh; padding: 1cqh 1.2cqw; background: #fff; color: #2a1a24; display: flex; flex-wrap: wrap; gap: .6cqw; align-items: center; font-family: "Caveat", cursive; font-size: 3.4cqh; box-shadow: 0 1cqh 2cqh rgba(0, 0, 0, .5); }
-.line:empty::before { content: "Tap words to write back…"; color: #b893a8; }
+.line { min-height: 7cqh; padding: 1cqh 1.2cqw; background: #fff; color: #1e0e10; display: flex; flex-wrap: wrap; gap: .6cqw; align-items: center; font-family: "Caveat", cursive; font-size: 3.4cqh; box-shadow: 0 1cqh 2cqh rgba(0, 0, 0, .5); }
+.line:empty::before { content: "Tap words to write back…"; color: #9a7f7c; }
 .tray { display: flex; flex-wrap: wrap; gap: .6cqw; margin-top: 1.2cqh; }
 .tile { padding: .8cqh 1cqw; background: var(--bone); color: var(--ink); font: 700 2.2cqh/1 var(--body); box-shadow: 0 .4cqh 0 var(--clot); transform: rotate(var(--r, 0deg)); transition: transform .15s; }
 .tile:hover, .tile:focus-visible { transform: rotate(0) translateY(-.3cqh); background: var(--red2); }
-.tile[data-k="w"] { border-bottom: .4cqh solid #ff4f9e; } .tile[data-k="f"] { border-bottom: .4cqh solid #f2c14e; } .tile[data-k="b"] { border-bottom: .4cqh solid #b0306e; }
+.tile[data-k="w"] { border-bottom: .4cqh solid var(--red2); } .tile[data-k="f"] { border-bottom: .4cqh solid #c9a23a; } .tile[data-k="b"] { border-bottom: .4cqh solid var(--crim); }
 .line .tile { box-shadow: none; }
 .send { margin-top: 1.2cqh; padding: 1.2cqh 2cqw; font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; background: var(--red); color: var(--ink); clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%); }
 .send:disabled { opacity: .4; cursor: default; }
@@ -83,7 +82,7 @@
 <body>
 <header class="top">
   <a class="back" href="index.html?v=2#new">‹ All demos</a>
-  <span class="kick">Solstice · idea 56 · bonds</span>
+  <span class="kick">Equinox · idea 56 · bonds</span>
   <h1>Shoe locker <span>notes</span></h1>
   <p>Some mornings there's a folded note in Solar's shoe locker. Everyone writes in their own hand on their own paper. Write back with word tiles, slip it in their locker, and see what comes back tomorrow.</p>
 </header>
@@ -106,17 +105,17 @@
 <section class="notes">
   <div>
     <h2>What it is</h2>
-    <p>A small morning ritual for Solstice. On a school day after a hangout, sometimes (not every time) there's a note in the locker before class. Reading it is free; writing back takes the morning's free moment. The answer the next morning follows the lean of the words Solar chose (warm, funny or bold) and their rank.</p>
+    <p>A small morning ritual for Equinox, at the Gekkoukan shoe lockers. On a school day after a hangout, sometimes (not every time) there's a note in the locker before class. Reading it is free; writing back takes the morning's free moment. The answer the next morning follows the lean of the words Solar chose (warm, funny or bold) and their rank.</p>
     <ul>
-      <li><b class="opt">A</b><strong>From someone.</strong> A romance or a friend. Their paper and hand are theirs every time (Haechan's torn notebook page, Yukari's neat pink stationery, Junpei's doodles).</li>
-      <li><b class="opt">B</b><strong>No name.</strong> Guess from the hand, the paper and the doodle. Right: a grin and a ♪ in the hallway. Wrong: a funny line from whoever you accused.</li>
-      <li><b class="opt">C</b><strong>The chain.</strong> One page passed round the dorm, a line from each in their own hand. Solar adds the last.</li>
+      <li><b class="opt">A</b><strong>From someone.</strong> A romance or a friend. Their paper and hand are theirs every time (Haechan's torn notebook page, Yukari's neat pale stationery, Junpei's doodles, Jungwon's council memo slips).</li>
+      <li><b class="opt">B</b><strong>No name.</strong> Guess from the hand, the paper and the doodle. Right: a grin and a ♪ in the hallway. Wrong: a funny line from whoever you accused. Very rarely the hand is nobody's: every name you try says it wasn't them.</li>
+      <li><b class="opt">C</b><strong>The chain.</strong> One page passed round 3-F, a line from each in their own hand. Solar adds the last.</li>
     </ul>
     <p>Kept notes could go in the Album as a "Notes" row (they're drawn live, like the booth strips).</p>
   </div>
   <div>
     <h2>What it would take</h2>
-    <p><strong>Art:</strong> none to build (backgrounds and portraits in the game; paper and lockers drawn). Optional, about 12: a stationery sheet per person (transparent: torn notebook, pink letter paper, a receipt…) and a small doodle each; one locker-close-up background (the row of shoe lockers at Gekkoukan).</p>
+    <p><strong>Art:</strong> none to build (Equinox backgrounds and portraits in the game; paper and lockers drawn). Optional, about 12 Equinox pictures: a stationery sheet per person (transparent: torn notebook, pale letter paper, a council memo slip, a receipt…) and a small doodle each; one locker-close-up background (the row of shoe lockers at Gekkoukan in Equinox's dim, red-lit morning).</p>
     <p><strong>Code: small to medium.</strong> Notes as data per link (rank-gated, like texts); a morning hook before class; the tile composer; replies keyed to the lean. Handwriting uses web fonts.</p>
     <div class="ask"><strong>Questions for Kat</strong><br>1. A, B and C all, or just A?<br>2. Romances only, or friends too?<br>3. Keep the notes in the Album?</div>
   </div>
@@ -125,41 +124,41 @@
 (function () {
   var F = document.getElementById('F'), P = '../../assets/femc/portraits/', RM = window.matchMedia('(prefers-reduced-motion: reduce)');
   var DOODLE = {
-    haechan: '<path d="M20 70 Q50 20 80 70" stroke="#2a1a24" stroke-width="4" fill="none"/><circle cx="22" cy="72" r="9" fill="#2a1a24"/><circle cx="78" cy="72" r="9" fill="#2a1a24"/>',
-    yukari: '<path d="M50 80 C10 50 30 20 50 40 C70 20 90 50 50 80Z" fill="#ff4f9e"/><path d="M15 85 L85 15" stroke="#2a1a24" stroke-width="3"/>',
-    junpei: '<circle cx="50" cy="55" r="26" fill="none" stroke="#2a1a24" stroke-width="4"/><path d="M30 40 Q50 25 70 40 M32 70 Q50 82 68 70" stroke="#b0306e" stroke-width="3" fill="none"/>',
-    akihiko: '<rect x="28" y="30" width="44" height="40" rx="18" fill="none" stroke="#2a1a24" stroke-width="4"/><circle cx="28" cy="50" r="9" fill="none" stroke="#2a1a24" stroke-width="4"/>',
-    fuuka: '<path d="M30 60 Q50 10 70 60" stroke="#2a1a24" stroke-width="3" fill="none"/><circle cx="50" cy="66" r="12" fill="#ff8cc0"/><path d="M40 82 L60 82" stroke="#2a1a24" stroke-width="3"/>'
+    haechan: '<path d="M20 70 Q50 20 80 70" stroke="#1e0e10" stroke-width="4" fill="none"/><circle cx="22" cy="72" r="9" fill="#1e0e10"/><circle cx="78" cy="72" r="9" fill="#1e0e10"/>',
+    yukari: '<path d="M50 80 C10 50 30 20 50 40 C70 20 90 50 50 80Z" fill="#d7102c"/><path d="M15 85 L85 15" stroke="#1e0e10" stroke-width="3"/>',
+    junpei: '<circle cx="50" cy="55" r="26" fill="none" stroke="#1e0e10" stroke-width="4"/><path d="M30 40 Q50 25 70 40 M32 70 Q50 82 68 70" stroke="#8f0b1f" stroke-width="3" fill="none"/>',
+    jungwon: '<rect x="26" y="26" width="48" height="48" fill="none" stroke="#1e0e10" stroke-width="4"/><path d="M36 50 L47 62 L68 36" stroke="#8f0b1f" stroke-width="5" fill="none"/>',
+    hanni: '<rect x="30" y="14" width="40" height="72" rx="4" fill="none" stroke="#1e0e10" stroke-width="4"/><path d="M38 26 H62 M38 36 H62" stroke="#1e0e10" stroke-width="3"/><circle cx="42" cy="56" r="3" fill="#1e0e10"/><circle cx="58" cy="56" r="3" fill="#1e0e10"/><rect x="38" y="70" width="24" height="8" fill="#d7102c"/>'
   };
   var PEOPLE = {
-    haechan: { n: 'Haechan', f: 'haechan', h: 'h-gochi', pc: '#fbfbf6', paper: 'lined torn', sig: '— H (obviously)',
+    haechan: { n: 'Haechan', f: 'haechan-equinox', h: 'h-gochi', pc: '#fbfbf6', paper: 'lined torn', sig: '— H (obviously)',
       text: ['you fell asleep in third period', 'and you snore like a tiny engine', 'roof at lunch? i stole two melon breads'],
       words: [['roof', 'w'], ['lunch', 'w'], ['yes', 'w'], ['I', 'w'], ['do', 'b'], ['not', 'b'], ['snore', 'f'], ['you', 'w'], ['owe', 'f'], ['me', 'w'], ['both', 'f'], ['breads', 'f'], ['save', 'w'], ['a', 'w'], ['seat', 'w'], ['tomorrow', 'b'], ['too', 'b']],
       back: { w: 'Saved you a seat already. Been saving it all year, kind of.', f: 'Both breads?? Greedy. I respect it. Bringing three.', b: 'Tomorrow too, huh. Okay. Every day then. Your fault.' } },
-    yukari: { n: 'Yukari', f: 'yukari', h: 'h-caveat', pc: '#ffe6f1', paper: '', sig: '♡ Yukari',
+    yukari: { n: 'Yukari', f: 'yukari-equinox', h: 'h-caveat', pc: '#f3ebe4', paper: '', sig: '♡ Yukari',
       text: ['Don’t laugh, but I bought matching keychains.', 'You don’t have to use yours.', '(Use yours.)'],
       words: [['using', 'w'], ['it', 'w'], ['already', 'w'], ['on', 'w'], ['my', 'w'], ['bag', 'w'], ['laughing', 'f'], ['a', 'w'], ['little', 'f'], ['thank', 'w'], ['you', 'w'], ['twins', 'f'], ['forever', 'b'], ['now', 'b']],
       back: { w: 'You actually put it on. I saw it in the hall and had to look away so I wouldn’t smile.', f: 'A LITTLE laughing?? Fine. Twins. Don’t tell Junpei.', b: 'Forever now, huh. That’s a big word for a keychain. I’ll take it.' } },
-    junpei: { n: 'Junpei', f: 'junpei', h: 'h-reenie', pc: '#fff7d6', paper: 'lined', sig: 'JUNPEI IORI (legend)',
+    junpei: { n: 'Junpei', f: 'junpei-equinox', h: 'h-reenie', pc: '#fff7d6', paper: 'lined', sig: 'JUNPEI IORI (legend)',
       text: ['RANK THESE: ramen, burgers, takoyaki', 'wrong answers will be laughed at', 'by me. personally.'],
       words: [['ramen', 'w'], ['burgers', 'f'], ['takoyaki', 'f'], ['first', 'b'], ['last', 'b'], ['obviously', 'b'], ['you', 'w'], ['buy', 'f'], ['wrong', 'f'], ['all', 'w'], ['three', 'w'], ['tonight', 'b']],
       back: { w: 'All three?? Okay that’s the correct answer, I’m crying, we’re going tonight.', f: 'I DO NOT BUY. I am a poor man. …Fine. One takoyaki.', b: 'Tonight? Bold. Love it. Meet at the strip, 6.' } },
-    akihiko: { n: 'Akihiko', f: 'akihiko', h: 'h-nanum', pc: '#f4f4f4', paper: '', sig: '— Akihiko',
-      text: ['Morning run, Saturday, 6:00.', 'You don’t have to.', 'I’ll wait at the gate anyway.'],
-      words: [['six', 'b'], ['is', 'w'], ['too', 'f'], ['early', 'f'], ['I’ll', 'w'], ['be', 'w'], ['there', 'w'], ['seven', 'f'], ['wait', 'w'], ['for', 'w'], ['me', 'w'], ['race', 'b'], ['you', 'b']],
-      back: { w: 'You came. I didn’t think you would. I’m glad you did.', f: 'Seven. Fine. Six fifty-nine at the gate. Final offer.', b: 'Race me? You’re on. Loser buys breakfast.' } },
-    fuuka: { n: 'Fuuka', f: 'fuuka', h: 'h-caveat', pc: '#eef9f3', paper: 'lined', sig: 'Fuuka',
-      text: ['I tried a new recipe!', 'Please be honest if it’s bad.', 'Please also be kind.'],
-      words: [['it', 'w'], ['was', 'w'], ['good', 'w'], ['really', 'w'], ['honest', 'b'], ['kind', 'w'], ['a', 'f'], ['little', 'f'], ['crunchy', 'f'], ['make', 'w'], ['more', 'w'], ['teach', 'b'], ['me', 'b']],
-      back: { w: 'Really? You’re not just saying it? I’m making it again Friday!', f: 'Crunchy… was it supposed to be crunchy? (It was not.) Thank you for being honest!', b: 'Teach you? Yes! Kitchen, Sunday! I’ll make an apron for you!' } }
+    jungwon: { n: 'Jungwon', f: 'jungwon-equinox', h: 'h-nanum', pc: '#f4f4f4', paper: '', sig: '— Jungwon (council)',
+      text: ['Council needs two people on the festival gate.', 'I put your name down.', 'You can cross it out. (Please don’t.)'],
+      words: [['I', 'w'], ['won’t', 'w'], ['cross', 'b'], ['it', 'w'], ['out', 'b'], ['only', 'f'], ['if', 'f'], ['you', 'w'], ['are', 'w'], ['there', 'w'], ['too', 'w'], ['bring', 'f'], ['coffee', 'f'], ['fine', 'b']],
+      back: { w: 'I wasn’t going to make you. I put my name down first.', f: 'Coffee. Noted. Minuted, actually. It’s in the record now.', b: '“Fine.” I’ll take fine. Gate, Saturday, eight.' } },
+    hanni: { n: 'Hanni', f: 'hanni-equinox', h: 'h-caveat', pc: '#f6efe9', paper: 'lined', sig: 'Hanni ☆',
+      text: ['the vending machine on 2F ate my coins AGAIN', 'i think it is haunted', 'walk past it with me after class?'],
+      words: [['it', 'w'], ['is', 'w'], ['haunted', 'b'], ['not', 'f'], ['just', 'f'], ['broken', 'f'], ['I’ll', 'w'], ['come', 'w'], ['with', 'w'], ['you', 'w'], ['kick', 'b'], ['it', 'b'], ['bring', 'f'], ['snacks', 'f']],
+      back: { w: 'You came! It gave me TWO drinks. I think it likes you.', f: 'Broken?? It LOOKED at me, Solar. …Fine. You kick it next time.', b: 'You kicked it and it hummed for a whole minute after. We are never going back. (We’re going back tomorrow.)' } }
   };
-  var CHAIN = [['junpei', 'who ate the last pudding. confess.'], ['yukari', 'It wasn’t me. Ask Akihiko.'], ['akihiko', 'Protein. It was protein.'], ['haechan', 'i saw everything and i will be taking bribes']];
-  var CHAIN_END = [['(Draw a little pudding with a halo.)', 'The page comes back the next night with five more halos on it.'], ['It was me.', 'The next morning there’s a new pudding in the fridge with your name on it, in four different hands.'], ['Haechan, name your price.', 'Haechan, under it: one (1) walk to the konbini. Cash or kind.']];
+  var CHAIN = [['junpei', 'who took my umbrella off the rack. confess.'], ['yukari', 'It wasn’t me. Ask Hanni.'], ['hanni', 'it was RAINING. i brought it back!! (it is broken now)'], ['haechan', 'i saw everything and i will be taking bribes']];
+  var CHAIN_END = [['(Draw a little umbrella with a halo.)', 'The page comes back the next day with four more halos on it.'], ['It was me.', 'The next morning there’s a new umbrella in the rack with Junpei’s name on it, in four different hands.'], ['Haechan, name your price.', 'Haechan, under it: one (1) walk to the konbini. Cash or kind.']];
   var mode = 'A', who = 'haechan', T = [];
   var lockers = document.getElementById('lockers'), note = document.getElementById('note'), face = document.getElementById('face'), say = document.getElementById('say');
   for (var i = 0; i < 16; i++) { var d = document.createElement('div'); d.className = 'lk'; d.dataset.n = 201 + i; if (i === 6) { d.className = 'lk me'; d.id = 'me'; d.innerHTML = '<i class="shoe"></i><i class="folded"></i><b class="door">Solar</b>'; } lockers.appendChild(d); }
   var me = document.getElementById('me');
-  function fc(id, w) { if (id === 'yukari' && w === 'happy') w = 'blushing'; return P + PEOPLE[id].f + '/' + w + '.webp'; }
+  function fc(id, w) { return P + PEOPLE[id].f + '/' + w + '.webp'; }
   function later(ms, fn) { T.push(setTimeout(fn, RM.matches ? Math.min(ms, 120) : ms)); }
   function setSay(a, b) { say.innerHTML = a + '<small>' + b + '</small>'; }
   function reset() {
@@ -168,7 +167,7 @@
     document.getElementById('line').innerHTML = ''; document.getElementById('tray').innerHTML = ''; document.getElementById('guess').innerHTML = ''; document.getElementById('lean').textContent = '';
     document.getElementById('send').disabled = true; document.getElementById('send').style.display = '';
     var p = mode === 'C' ? PEOPLE.junpei : PEOPLE[who]; me.style.setProperty('--pc', mode === 'C' ? '#fff7d6' : p.pc);
-    setSay(['Monday, 8:12', 'Thursday, 8:05', 'Friday, 8:20'][' ABC'.indexOf(mode) - 1], mode === 'C' ? 'The page has been round the whole dorm. Click the locker.' : 'There’s something in your locker. Click it.');
+    setSay(['Monday, 8:12', 'Thursday, 8:05', 'Friday, 8:20'][' ABC'.indexOf(mode) - 1], mode === 'C' ? 'The page has been round all of 3-F. Click the locker.' : 'There’s something in your locker. Click it.');
   }
   function paper(p) { note.className = 'note ' + (p.paper || ''); note.style.setProperty('--pc', p.pc); }
   function write(lines) {
@@ -180,9 +179,9 @@
     me.classList.add('open'); me.classList.remove('has');
     later(700, function () {
       if (mode === 'C') {
-        paper(PEOPLE.junpei); write(CHAIN.map(function (c) { return [PEOPLE[c[0]].n.toUpperCase().slice(0, 1) + ': ' + c[1], PEOPLE[c[0]].h]; }));
+        paper(PEOPLE.junpei); write(CHAIN.map(function (c) { return [PEOPLE[c[0]].n + ': ' + c[1], PEOPLE[c[0]].h]; }));
         document.getElementById('ns').textContent = ''; document.getElementById('nd').innerHTML = DOODLE.junpei;
-        note.classList.add('on'); setSay('The pudding question', 'Four hands, one page. Yours is last.');
+        note.classList.add('on'); setSay('The umbrella question', 'Four hands, one page. Yours is last.');
         later(5200, chainEnd); return;
       }
       var p = PEOPLE[who]; paper(p); write(p.text.map(function (l) { return [l, p.h]; }));
@@ -231,7 +230,7 @@
     F.classList.add('replying'); document.getElementById('send').style.display = 'none';
     var g = document.getElementById('guess');
     CHAIN_END.forEach(function (c) { var b = document.createElement('button'); b.type = 'button'; b.textContent = c[0]; b.style.textTransform = 'none';
-      b.onclick = function () { g.innerHTML = ''; var t = document.getElementById('nt'), s = document.createElement('span'); s.className = 'h-caveat'; s.textContent = 'S: ' + c[0].replace(/^\(|\)$/g, ''); s.style.color = '#b0306e'; t.appendChild(s);
+      b.onclick = function () { g.innerHTML = ''; var t = document.getElementById('nt'), s = document.createElement('span'); s.className = 'h-caveat'; s.textContent = 'Solar: ' + c[0].replace(/^\(|\)$/g, ''); s.style.color = '#8f0b1f'; t.appendChild(s);
         later(1600, function () { setSay('The next day', c[1]); }); }; g.appendChild(b); });
   }
   me.onclick = open;
