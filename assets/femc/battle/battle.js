@@ -2160,6 +2160,10 @@
     await intro(spec, kinds);
     await entranceCard(spec);
     if (RL && RL.epi) epiOpen(spec);
+    // A boss's opening stage before the first turn (Equinox: equinox/battle/knock-doors.js sets window.FemcPreFight =
+    // { on(spec) → bool, run(api) → Promise }: the Knock's three doors). Unset (Solstice, practice outside Equinox): nothing changes.
+    const PF = window.FemcPreFight;
+    if (PF && !(RL && RL.epi)) { try { if (PF.on(spec)) await PF.run({ B, BT, spec, diff: diff(), sfx, say, sleep, fimg, member, navi: NAVI, navFace, syncAll, setCtl: c => { ctl = c; }, mark }); } catch (e) { ctl = null; } }
     if (fx.openBuff) await play(B.openBuff(fx.openBuff));
     if (B.start) await play(B.start());
     if (CLOCK && CLOCK.mount) { try { CLOCK.mount(BT.root, B); } catch (e) {} tip('dial'); }

@@ -1,0 +1,122 @@
+/* Persona 3: Equinox · Which door (equinox/battle/knock-doors.js; Nov 29 2026, Kat's pick of demo 62). The Knock's opening:
+   three drawn doors over the battlefield in the Well's red, the Knock's own art behind the real one. Only drawn in that fight. */
+.eqx-kd-on { --kd-ink: var(--eq-ink, #0a0304); --kd-deep: var(--eq-deep, #120406); --kd-blood: var(--eq-blood, #2a0509); --kd-crim: var(--eq-crim, #8f0b1f);
+  --kd-red: var(--eq-red, #d7102c); --kd-red2: var(--eq-red2, #ff5a5f); --kd-bone: var(--eq-bone, #f6efe9); --kd-ash: var(--eq-ash, #9a7f7c);
+  --kd-spring: cubic-bezier(.2, 1.4, .4, 1); --kd-swing: cubic-bezier(.6, 0, .2, 1); }
+/* The Shadows stay out of sight until the doors are done. */
+.eqx-kd-on .bt-field .bt-enemy { opacity: 0; pointer-events: none; transition: opacity .5s; }
+.eqx-kd-on.eqx-kd-out .bt-field .bt-enemy { opacity: 1; }
+.eqx-kd-on .bt-order { visibility: hidden; }
+
+.eqx-kd { position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 7; display: flex; align-items: flex-end; justify-content: center; padding: 0 3% 2%; transition: opacity .45s; }
+.eqx-kd-out .eqx-kd, .eqx-kd-out .eqx-kd-top { opacity: 0; }
+.eqx-kd.shake { animation: kdShake .45s steps(4); }
+@keyframes kdShake { 25% { transform: translate(-8px, 3px); } 50% { transform: translate(7px, -2px); } 75% { transform: translate(-4px, 1px); } }
+.kd-doors { width: min(100%, 760px); height: min(100%, 440px); display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 4vw, 48px); }
+.kd-door { position: relative; padding: 0; border: 0; background: none; perspective: 900px; cursor: pointer; color: var(--kd-bone); font: inherit; }
+.kd-door[disabled] { cursor: default; }
+.kd-door .jamb { position: absolute; inset: 0; background: #050102; box-shadow: inset 0 0 30px #000; border: 5px solid #2a1a17; border-bottom: 0; }
+.kd-door .behind { position: absolute; inset: 0; overflow: hidden; display: grid; place-items: end center; background: radial-gradient(ellipse at 50% 90%, rgba(215, 16, 44, .5), #050102 70%); }
+.kd-door .behind img { height: 104%; width: auto; max-width: none; opacity: 0; transform: translateY(8%) scale(.9); transition: opacity .2s, transform .5s var(--kd-spring); }
+.kd-door.real.open .behind img, .kd-door.real.peek .behind img { opacity: 1; transform: none; }
+.kd-door.real.peek .behind img { opacity: .55; }
+.kd-door .hand { position: absolute; left: 50%; top: 28%; width: 76%; height: 50%; transform: translateX(-50%) scale(.2); opacity: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 40%, #d8c7c0 0 14%, transparent 15%), repeating-linear-gradient(80deg, transparent 0 8%, #b9a39b 8% 11%, transparent 11% 18%);
+  filter: blur(1px) brightness(.8); border-radius: 50%; }
+.kd-door.wrong.open .hand { animation: kdReach .8s var(--kd-swing) forwards; }
+@keyframes kdReach { 60% { opacity: 1; transform: translateX(-50%) scale(1.3) translateY(10%); } 100% { opacity: 0; transform: translateX(-50%) scale(1.6) translateY(30%); } }
+.kd-door .leaf { position: absolute; inset: 5px 5px 0; transform-origin: 0 50%; transition: transform .6s var(--kd-swing), filter .2s;
+  background: linear-gradient(90deg, #3b2420, #2a1916 50%, #321e1a); border: 3px solid #120806; }
+.kd-door .leaf::before, .kd-door .leaf::after { content: ""; position: absolute; left: 12%; right: 12%; border: 3px solid rgba(0, 0, 0, .45); box-shadow: inset 0 0 12px rgba(0, 0, 0, .5); }
+.kd-door .leaf::before { top: 7%; height: 36%; } .kd-door .leaf::after { bottom: 7%; height: 40%; }
+.kd-door .knob { position: absolute; right: 9%; top: 52%; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #c7a98b, #5e4433); }
+.kd-door.open .leaf { transform: rotateY(-100deg); }
+.kd-door.peek .leaf { transform: rotateY(-22deg); }
+.kd-door .under { position: absolute; left: 6%; right: 6%; bottom: -8px; height: 14px; background: radial-gradient(ellipse, rgba(255, 90, 95, .7), transparent 70%); opacity: .2; transition: opacity .2s; }
+.kd-door .ring { position: absolute; left: 50%; top: 44%; width: 60%; aspect-ratio: 1; border: 4px solid var(--kd-red2); border-radius: 50%; transform: translate(-50%, -50%) scale(.3); opacity: 0; pointer-events: none; }
+.kd-door.knocking .leaf { animation: kdThud .3s cubic-bezier(.3, 1.9, .45, 1); filter: brightness(1.35); }
+.kd-door.knocking .under { opacity: 1; }
+.kd-door.knocking .ring { animation: kdRing .42s ease-out; }
+.kd-door.soft.knocking .leaf { animation-name: kdThud2; filter: brightness(1.15); }
+.kd-door.soft.knocking .ring { border-width: 2px; border-style: dashed; }
+@keyframes kdThud { 30% { transform: translateX(5px) scaleY(.995); } 60% { transform: translateX(-3px); } }
+@keyframes kdThud2 { 40% { transform: translateX(2px); } }
+@keyframes kdRing { 0% { opacity: .9; transform: translate(-50%, -50%) scale(.3); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.25); } }
+.kd-door:not([disabled]):hover .leaf, .kd-door:focus-visible .leaf, .kd-door:not([disabled]):focus .leaf { filter: brightness(1.55); }
+.kd-door:focus-visible, .kd-door:not([disabled]):focus { outline: 3px solid var(--kd-red2); outline-offset: 5px; }
+.kd-door .tally { position: absolute; left: 0; right: 0; bottom: -30px; display: flex; justify-content: center; gap: 5px; }
+.kd-door .tally i { width: 6px; height: 18px; background: var(--kd-red2); transform: skewX(-14deg); box-shadow: 0 0 8px rgba(255, 90, 95, .7); }
+.kd-door .kd-n { position: absolute; left: 50%; bottom: -34px; transform: translateX(-50%); min-width: 26px; padding: 2px 6px; background: var(--kd-crim);
+  font: italic 900 16px/1 var(--cond, "Avenir Next Condensed", sans-serif); color: var(--kd-bone); text-align: center; }
+.kd-word { position: absolute; z-index: 3; left: 50%; top: 30%; transform: translate(-50%, 0) rotate(var(--r, -6deg)); pointer-events: none; white-space: nowrap;
+  font: italic 900 clamp(22px, 3.2vw, 40px)/1 var(--cond, "Avenir Next Condensed", sans-serif); letter-spacing: .1em; color: var(--kd-bone); text-shadow: 0 0 14px var(--kd-red), 2px 2px 0 #000;
+  animation: kdWord 1.2s ease-out forwards; }
+.kd-word.soft { font-size: clamp(16px, 2.2vw, 26px); opacity: .7; color: var(--kd-ash); text-shadow: 1px 1px 0 #000; }
+.kd-word.voice { top: 12%; width: 118%; padding: 8px 10px; white-space: normal; text-align: center; letter-spacing: 0; text-transform: none;
+  font: italic 600 clamp(12px, 1.35vw, 16px)/1.3 var(--sans, "Avenir Next", sans-serif); background: rgba(10, 3, 4, .9); border: 2px solid var(--kd-crim); opacity: 1; color: var(--kd-bone);
+  animation: kdWord 3.4s ease-out forwards; }
+.kd-word.voice small { display: block; margin-top: 4px; font: italic 900 11px/1 var(--cond, "Avenir Next Condensed", sans-serif); letter-spacing: .18em; text-transform: uppercase; color: var(--kd-red2); text-decoration: line-through; }
+@keyframes kdWord { 0% { opacity: 0; transform: translate(-50%, 14px) rotate(var(--r, -6deg)); } 12% { opacity: 1; transform: translate(-50%, 0) rotate(var(--r, -6deg)); } 82% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -14px) rotate(var(--r, -6deg)); } }
+
+/* The top strip: the boss's name and pips, the navigator / hint line, Listen again */
+.eqx-kd-top { position: absolute; z-index: 31; left: 18px; right: 18px; top: 74px; display: flex; align-items: flex-start; gap: 16px; transition: opacity .45s; pointer-events: none; color: var(--kd-bone); }
+.eqx-kd-top > * { pointer-events: auto; }
+.kd-boss b { display: block; font: italic 900 30px/1 var(--cond, "Avenir Next Condensed", sans-serif); text-transform: uppercase; text-shadow: 3px 3px 0 var(--kd-crim); }
+.kd-boss small { font: 700 11px/1 var(--sans, "Avenir Next", sans-serif); letter-spacing: .16em; text-transform: uppercase; color: var(--kd-ash); }
+.kd-pips { display: flex; gap: 6px; margin-top: 7px; } .kd-pips i { width: 30px; height: 8px; background: var(--kd-blood); transform: skewX(-20deg); } .kd-pips i.on { background: var(--kd-red); box-shadow: 0 0 8px var(--kd-red); }
+.kd-msg { flex: 1; max-width: 560px; min-height: 58px; display: flex; gap: 10px; align-items: center; padding: 6px 14px 6px 6px; background: rgba(18, 4, 6, .92); border-left: 5px solid var(--kd-red); }
+.kd-msg.in { animation: kdIn .3s ease-out; }
+@keyframes kdIn { from { opacity: 0; transform: translateX(-10px); } }
+.kd-msg .pic { flex: none; width: 48px; height: 48px; overflow: hidden; background: var(--kd-blood); }
+.kd-msg .pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; }
+.kd-msg p { margin: 0; font: 500 15px/1.35 var(--sans, "Avenir Next", sans-serif); }
+.kd-msg b { display: block; margin-bottom: 2px; font: italic 900 12px/1 var(--cond, "Avenir Next Condensed", sans-serif); letter-spacing: .2em; text-transform: uppercase; color: var(--kd-red2); }
+.kd-btns { margin-left: auto; }
+.kd-again { padding: 9px 14px; border: 2px dashed var(--kd-crim); background: rgba(10, 3, 4, .85); color: var(--kd-bone); cursor: pointer;
+  font: italic 900 14px/1 var(--cond, "Avenir Next Condensed", sans-serif); letter-spacing: .16em; text-transform: uppercase; }
+.kd-again small { margin-left: 8px; padding: 1px 5px; border: 1px solid var(--kd-ash); font-size: 11px; color: var(--kd-ash); }
+.kd-again:disabled { opacity: .4; cursor: default; }
+.kd-again:not(:disabled):hover, .kd-again:focus-visible { border-style: solid; border-color: var(--kd-red2); }
+
+.eqx-kd-big { position: absolute; z-index: 32; left: 50%; top: 40%; transform: translate(-50%, -50%) rotate(-8deg); pointer-events: none; opacity: 0; white-space: nowrap;
+  font: italic 900 clamp(54px, 9vw, 130px)/.9 var(--cond, "Avenir Next Condensed", sans-serif); text-transform: uppercase; color: var(--kd-bone); text-shadow: 8px 8px 0 var(--kd-crim); }
+.eqx-kd-big.go { animation: kdBig 1.2s var(--kd-spring); }
+@keyframes kdBig { 0% { opacity: 0; transform: translate(-50%, -50%) rotate(-8deg) scale(2); } 20% { opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; } }
+.eqx-kd-red { position: absolute; inset: 0; z-index: 33; pointer-events: none; background: var(--kd-red); opacity: 0; mix-blend-mode: multiply; }
+.eqx-kd-red.go { animation: kdRed .6s ease-out; }
+@keyframes kdRed { 0% { opacity: .85; } 100% { opacity: 0; } }
+.eqx-kd-dmg { position: absolute; z-index: 34; transform: translate(-50%, -20%); pointer-events: none; font: italic 900 34px/1 var(--cond, "Avenir Next Condensed", sans-serif);
+  color: var(--kd-bone); text-shadow: 3px 3px 0 var(--kd-crim), 0 0 10px #000; animation: kdDmg 1.2s ease-out forwards; }
+@keyframes kdDmg { 0% { opacity: 0; transform: translate(-50%, 10%); } 15% { opacity: 1; transform: translate(-50%, -40%); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -90%); } }
+.bt-card.eqx-kd-hit { animation: kdHit .5s steps(3); filter: brightness(1.4) saturate(1.6); }
+@keyframes kdHit { 33% { translate: -8px 0; } 66% { translate: 8px 0; } }
+
+.eqx-kd-ask { position: absolute; z-index: 35; left: 50%; top: 44%; transform: translate(-50%, -50%); padding: 18px 22px; background: rgba(10, 3, 4, .94); border: 2px solid var(--kd-crim); text-align: center; color: var(--kd-bone); }
+.eqx-kd-ask p { margin: 0 0 12px; font: italic 900 22px/1.1 var(--cond, "Avenir Next Condensed", sans-serif); letter-spacing: .06em; text-transform: uppercase; }
+.eqx-kd-ask div { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+/* Phones: smaller doors, the strip stacks */
+@media (max-width: 760px), (max-width: 1100px) and (max-aspect-ratio: 4/5) {
+  .eqx-kd-top { top: 64px; left: 10px; right: 10px; flex-wrap: wrap; gap: 8px; }
+  .kd-boss b { font-size: 22px; } .kd-boss small { display: none; }
+  .kd-msg { order: 3; flex-basis: 100%; max-width: none; min-height: 0; } .kd-msg p { font-size: 13px; } .kd-msg .pic { width: 38px; height: 38px; }
+  .kd-doors { height: min(100%, 320px); gap: 12px; }
+  .kd-door .knob { width: 11px; height: 11px; }
+  .kd-word.voice { width: 150%; font-size: 12px; padding: 6px; }
+  .kd-door:nth-child(1) .kd-word.voice { left: 70%; } .kd-door:nth-child(3) .kd-word.voice { left: 30%; }
+}
+
+/* Reduced motion / Performance: no shake, no swing, no rings moving; the door glows and the word holds. */
+.eqx-kd.still .kd-door .leaf, .eqx-kd.still .kd-door .behind img { transition: none; }
+.eqx-kd.still .kd-door.knocking .leaf { animation: none; filter: brightness(1.7); }
+.eqx-kd.still .kd-door.knocking .ring { animation: none; opacity: .9; transform: translate(-50%, -50%) scale(.9); }
+.eqx-kd.still .kd-word { animation: kdFade 1.2s steps(1, end) forwards; transform: translate(-50%, 0) rotate(var(--r, -6deg)); }
+.eqx-kd.still .kd-word.voice { animation-duration: 3.4s; }
+.eqx-kd.still .kd-door.wrong.open .hand { animation: none; opacity: .9; transform: translateX(-50%) scale(1); }
+.eqx-kd.still.shake { animation: none; }
+@keyframes kdFade { 0% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .eqx-kd-big.go { animation: kdFade 1.2s steps(1, end); opacity: 1; transform: translate(-50%, -50%) rotate(-8deg); }
+  .kd-msg.in, .bt-card.eqx-kd-hit { animation: none; }
+}
+.bt-calm .eqx-kd-red, .bt-calm ~ .eqx-kd-red { display: none; }
