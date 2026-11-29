@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coin Laundry</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Demo 99, strange jobs: attendant at the all-night coin laundry in the Port Island back
+     streets, Equinox. The work: service washes; take a bag, put it in a free washer, move it to a dryer when it's done, fold it.
+     Juggling machines on timers. A ordinary (machine 4 starts by itself with nothing in it), B strange (one bag comes out wet,
+     cold and full of sand, smelling of the sea), C rare (in the red hour the drums turn by themselves; the last porthole has a
+     hand pressed to it from inside, and the clothes in it are the ones Solar is wearing). The regular, Mr. Noda, washes one white
+     shirt at 2:00 every night; Week changes his story. Pulled from games: timer-juggling management games (Overcooked, Diner Dash,
+     Stardew's machines) with the quiet, late "night shift" horror of convenience-store games. Spoiler-free.
+     Art used as itself: eqx-laundry-booth, Solar's and Minji's faces. ART TO MAKE labelled. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<link rel="stylesheet" href="job-kit.css?v=2">
+<style>
+.jk-bg { background-image: url(../../assets/femc/bg/eqx-laundry-booth.webp); filter: brightness(.36) saturate(.75); }
+.fluor { position: absolute; z-index: 2; left: 10cqw; right: 10cqw; top: 0; height: 1cqh; background: #f6efe9; box-shadow: 0 0 8cqh 3cqh rgba(246, 239, 233, .18); animation: buzz 7s steps(1) infinite; }
+@keyframes buzz { 0%, 91%, 94%, 100% { opacity: 1; } 92%, 95% { opacity: .2; } }
+.frame.jk-red .fluor { opacity: 0; animation: none; }
+/* machines */
+.row { position: absolute; z-index: 5; left: 25cqw; right: 22cqw; top: 22cqh; display: flex; gap: 1.2cqw; }
+.mc { position: relative; flex: 1; height: 40cqh; padding: 1.4cqh .8cqw; background: linear-gradient(#e7e0da, #b8aea8); border-radius: .8cqh; box-shadow: inset 0 -1cqh 0 rgba(0, 0, 0, .2), 0 1.6cqh 2cqh rgba(0, 0, 0, .5); text-align: center; color: #1a0608; }
+.mc.dry { background: linear-gradient(#d8cfc8, #a79b95); }
+.mc b { display: block; font: italic 900 2cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; }
+.mc small { display: block; height: 2cqh; margin: .4cqh 0 1cqh; font: 600 1.5cqh/1 var(--body); color: #5a4440; }
+.mc .port { position: relative; width: 82%; aspect-ratio: 1; margin: 0 auto; border-radius: 50%; background: #222; border: 1.2cqh solid #8d8582; overflow: hidden; }
+.mc .port i { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, rgba(246, 239, 233, .08) 0 40%, transparent 41%), repeating-conic-gradient(#2a2425 0 20deg, #3d3536 20deg 40deg); }
+.mc .port i.clothes { opacity: 0; background: conic-gradient(from 20deg, #f6efe9 0 70deg, #8f0b1f 70deg 120deg, #d9cdc4 120deg 200deg, #3a3030 200deg 260deg, #f6efe9 260deg); }
+.mc.full .port i.clothes { opacity: .85; }
+.mc.run .port i { animation: spin .7s linear infinite; }
+.mc.slow .port i { animation: spin 3s linear infinite; }
+.mc.wet .port i.clothes { background: conic-gradient(from 20deg, #3d4a48 0 90deg, #c9b089 90deg 140deg, #2c3533 140deg 260deg, #6c5a3e 260deg); }
+.mc .port .hand { position: absolute; z-index: 2; left: 30%; top: 22%; width: 40%; height: 55%; opacity: 0; transition: opacity 1.4s;
+  background: radial-gradient(ellipse 18% 30% at 50% 70%, rgba(246, 239, 233, .55), transparent 70%), radial-gradient(ellipse 6% 22% at 22% 30%, rgba(246, 239, 233, .5), transparent 70%), radial-gradient(ellipse 6% 26% at 38% 22%, rgba(246, 239, 233, .5), transparent 70%), radial-gradient(ellipse 6% 26% at 56% 20%, rgba(246, 239, 233, .5), transparent 70%), radial-gradient(ellipse 6% 22% at 74% 28%, rgba(246, 239, 233, .5), transparent 70%); filter: blur(.3cqh); }
+.mc.hand .port .hand { opacity: 1; }
+.mc .bar { height: .8cqh; margin-top: 1.4cqh; background: #5a4440; position: relative; } .mc .bar::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p, 0%); background: var(--red); }
+.mc.done { box-shadow: 0 0 0 .5cqh var(--red2), 0 0 3cqh rgba(215, 16, 44, .6); }
+.mc.done small { color: var(--crim); }
+.mc:hover, .mc:focus-visible { outline: .3cqh solid var(--bone); }
+.frame.jk-red .mc { filter: grayscale(.4) brightness(.55); }
+.frame.jk-red .mc.slow, .frame.jk-red .mc.hand { filter: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+/* bags and the fold table */
+.bags { position: absolute; z-index: 6; left: 3cqw; top: 15cqh; width: 19cqw; display: flex; flex-direction: column; gap: 1cqh; }
+.bags b { font: italic 800 1.6cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--ash); }
+.bag { padding: 1cqh 1cqw; background: #e9dfd8; color: #1a0608; text-align: left; border-left: .6cqw solid var(--c, var(--crim)); clip-path: polygon(0 0, 100% 0, 97% 100%, 0 100%); animation: in .4s var(--spring); }
+.bag span { display: block; font: italic 900 2.4cqh/1 var(--loud); } .bag small { font: 600 1.5cqh/1 var(--body); color: #6a5652; }
+.bag.on { background: var(--bone); outline: .4cqh solid var(--red); transform: translateX(1cqw); }
+@keyframes in { from { opacity: 0; transform: translateX(-3cqw); } }
+.fold { position: absolute; z-index: 6; right: 3cqw; top: 15cqh; width: 17cqw; min-height: 30cqh; padding: 1.2cqh 1cqw; background: rgba(10, 3, 4, .86); border-top: .4cqh solid var(--crim); }
+.fold b { display: block; font: italic 800 1.6cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--ash); margin-bottom: 1cqh; }
+.fold button { display: block; width: 100%; margin-bottom: .8cqh; padding: 1cqh .8cqw; background: var(--deep); border: .2cqh solid var(--clot); font: italic 800 2cqh/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; text-align: left; }
+.fold button:hover, .fold button:focus-visible { background: var(--red); color: var(--ink); }
+.fold .shirt { width: 10cqh; height: 10cqh; margin: 1cqh auto 0; background: #f6efe9; clip-path: polygon(30% 0, 70% 0, 100% 20%, 86% 36%, 80% 30%, 80% 100%, 20% 100%, 20% 30%, 14% 36%, 0 20%); opacity: 0; }
+.fold .shirt.go { animation: fold 1s var(--swing); }
+@keyframes fold { 0% { opacity: 1; } 40% { clip-path: polygon(30% 0, 70% 0, 80% 10%, 80% 36%, 80% 30%, 80% 100%, 20% 100%, 20% 30%, 20% 36%, 20% 10%); opacity: 1; } 100% { opacity: 0; transform: scaleY(.4) translateY(10cqh); } }
+@media (max-width: 720px) {
+  .row { left: 2cqw; right: 2cqw; top: 34cqh; gap: .6cqw; } .mc { height: 26cqh; } .mc b { font-size: 1.6cqh; } .mc small { display: none; }
+  .bags { top: 10cqh; width: 96cqw; flex-direction: row; flex-wrap: wrap; left: 2cqw; } .bags b { width: 100%; } .bag { flex: 1 1 40%; } .bag small { display: none; }
+  .fold { top: 62cqh; right: 2cqw; left: 2cqw; width: auto; min-height: 0; } .fold .shirt { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .mc.run .port i, .mc.slow .port i, .fluor { animation: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 99 · strange jobs</span>
+  <h1>Coin <span>laundry</span></h1>
+  <p>The all-night coin laundry in the Port Island back streets. Service washes: bag to washer, washer to dryer, dryer to the folding table, with the machines on their own timers. At two in the morning, machine 4 always has something in it.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" tabindex="0" aria-label="The laundry. Click a bag, then a free washer; click a finished machine to move its load on.">
+    <i class="jk-bg"></i><i class="fluor"></i>
+    <div class="bags" id="bags"><b>Service washes</b></div>
+    <div class="row" id="row"></div>
+    <div class="fold" id="fold"><b>Folding table</b><div id="fl"></div><i class="shirt" id="shirt"></i></div>
+    <div class="jk-tag">Art used as itself: the laundry booth backdrop. Art to make: the coin laundry by night, Mr. Noda (faces), machine sprites</div>
+  </div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>A late job for Equinox in the Port Island back streets: Friday and Sunday, 22:00 to 3:00, ¥3,000 and <strong>Proficiency +1, Courage +1</strong>. The owner pays someone to sit there overnight because people kept "leaving things in the machines". The work is a juggling game: three washers and two dryers on their own timers, service-wash bags to move along, folding at the end. A full table and a buzzing light.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>An ordinary shift.</strong> Minji drops in with her own bag and sits on a dryer for a while. One wrong thing: machine 4 starts on its own, with nothing in it, just water turning.</li>
+      <li><b class="opt">B</b><strong>A strange shift.</strong> One customer's bag comes out of the dryer wet, cold and heavy with sand, smelling of the sea. The ticket says it went in dry.</li>
+      <li><b class="opt">C</b><strong>The rare one.</strong> In the red hour every machine stops, then the drums start turning by themselves, slowly. The last porthole has a hand pressed against it from inside. When she opens it, the clothes inside are the clothes she's wearing, folded.</li>
+    </ul>
+    <p><strong>The regular, by week:</strong> Mr. Noda, a salaryman, washes one white shirt at 2:00 every night. Week 1: he can't get the smell of the sea out of it. Week 4: five identical shirts, all with tide lines. Week 8: machine 4 starts at 2:00 with his shirt in it, and he isn't there; the door camera has him standing outside, not moving, for an hour. Week 12: he's back, the shirt's fine, and his shoes leave wet prints.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art (6):</strong> the coin laundry at night and in the red hour (2 backdrops; the laundry booth stands in); Mr. Noda's faces (1 sheet); a washer / dryer sprite with porthole states (1 sheet); the hand on the glass (1 close-up CG); Minji sitting on the dryer (1 CG, optional, she can use her faces).</p>
+    <p><strong>Code: medium.</strong> Machines with timers and states, bags as data; a short shift screen. Equinox-only job; variants by the rare roll; Mr. Noda's stage from the shift count. A friend's visit (A) uses whoever is free that night from Who's free.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Who can drop in on a shift: the Syracuse girls only (Minji, Hanni, Hyein), anyone free, or a romance?<br>2. C: is "her own clothes" too much, or just right?<br>3. Should this job pay in odd items sometimes (lost things left in pockets) as its rare reward?</div>
+  </div>
+</section>
+<script src="job-kit.js?v=1"></script>
+<script>
+(function () {
+  var F = document.getElementById('F'), k = null, sel = null, done = 0, red = false, redDone = false;
+  var row = document.getElementById('row'), bagsEl = document.getElementById('bags'), fl = document.getElementById('fl');
+  var M = [['Washer 1', 'w'], ['Washer 2', 'w'], ['Washer 3', 'w'], ['Washer 4', 'w'], ['Dryer', 'd'], ['Dryer', 'd']].map(function (x, i) {
+    var d = document.createElement('button'); d.type = 'button'; d.className = 'mc' + (x[1] === 'd' ? ' dry' : ''); d.dataset.i = i;
+    d.innerHTML = '<b>' + x[0] + '</b><small></small><div class="port"><i></i><i class="clothes"></i><span class="hand"></span></div><div class="bar"></div>'; row.appendChild(d);
+    return { el: d, kind: x[1], bag: null, st: 'idle', t: null };
+  });
+  var BAGS = [{ n: 'Sato', s: 'whites · gentle', c: '#f6efe9' }, { n: 'Kimura', s: 'towels', c: '#8f0b1f' }, { n: 'Room 3 · the inn', s: 'sheets', c: '#d9cdc4' }, { n: 'Mori', s: 'darks', c: '#3a3030' }];
+  function mset(m, st, txt) { m.st = st; m.el.classList.toggle('run', st === 'run'); m.el.classList.toggle('done', st === 'done'); m.el.classList.toggle('full', !!m.bag || st === 'ghost'); m.el.querySelector('small').textContent = txt || ''; }
+  function addBag(b) { var e = document.createElement('button'); e.type = 'button'; e.className = 'bag'; e.style.setProperty('--c', b.c); e.innerHTML = '<span>' + b.n + '</span><small>' + b.s + '</small>'; e._b = b; bagsEl.appendChild(e); }
+  bagsEl.addEventListener('click', function (e) { var b = e.target.closest('.bag'); if (!b || !k.on) return; bagsEl.querySelectorAll('.bag').forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on'); sel = b; });
+  function run(m, ms, then) {
+    var g = k.alive(), t0 = performance.now(); mset(m, 'run', m.kind === 'w' ? 'washing…' : 'drying…');
+    (function step() { if (!g()) return; if (red) { requestAnimationFrame(step); t0 += 16; return; }
+      var p = Math.min(1, (performance.now() - t0) / ms); m.el.querySelector('.bar').style.setProperty('--p', (p * 100) + '%');
+      if (p < 1) requestAnimationFrame(step); else then(); })();
+  }
+  row.addEventListener('click', function (e) {
+    var el = e.target.closest('.mc'); if (!el || !k.on || red) return; var m = M[+el.dataset.i];
+    if (m.st === 'broken') { k.toast('Out of order', true); return; }
+    if (m.st === 'ghost') { k.toast('Nothing in it. It’s still turning.', true); return; }
+    if (m.st === 'idle' && sel && m.kind === 'w') { m.bag = sel._b; sel.remove(); sel = null; run(m, k.RM.matches ? 300 : 4200, function () { mset(m, 'done', 'done · move to a dryer'); }); return; }
+    if (m.st === 'idle' && m.kind === 'd' && moving) { m.bag = moving; moving = null; M.forEach(function (x) { x.el.classList.remove('pick'); }); run(m, k.RM.matches ? 300 : 3200, function () { mset(m, 'done', 'done · fold'); if (k.v === 'B' && m.bag.n === 'Kimura') { m.el.classList.add('wet'); } }); return; }
+    if (m.st === 'done' && m.kind === 'w') { if (moving) { k.toast('Hands full', true); return; } moving = m.bag; m.bag = null; mset(m, 'idle'); m.el.querySelector('.bar').style.setProperty('--p', '0%'); k.toast('Carrying ' + moving.n + '’s load · pick a dryer'); return; }
+    if (m.st === 'done' && m.kind === 'd') { var b = m.bag; m.bag = null; var wet = m.el.classList.contains('wet'); m.el.classList.remove('wet'); mset(m, 'idle'); m.el.querySelector('.bar').style.setProperty('--p', '0%'); toFold(b, wet); return; }
+    if (m.st === 'idle' && m.kind === 'w' && !sel) k.toast('Pick a bag first', true);
+  });
+  var moving = null;
+  function toFold(b, wet) {
+    var e = document.createElement('button'); e.type = 'button'; e.textContent = 'Fold · ' + b.n; fl.appendChild(e);
+    if (wet) k.say('Solar', 'solar-equinox/surprised', 'Kimura’s towels are wet. Cold. Full of sand, and they smell like the harbour. The ticket says they went in dry.', [['(Dry them again.)', function () { k.hush(); }], ['(Fold them as they are.)', function () { k.say('Solar', 'solar-equinox/serious', 'A little crab walks out of the fold and under the machines.'); }]]);
+    e.addEventListener('click', function () { var s = document.getElementById('shirt'); s.classList.remove('go'); void s.offsetWidth; s.classList.add('go'); e.remove(); done++; clock();
+      if (done === 1) week(); if (done === 2 && !redDone) k.later(900, redHour); else if (done >= 4) k.later(1100, finish); });
+  }
+  function clock() { if (red) return; var m = done < 2 || redDone ? (done < 2 ? done / 2 * 110 + 10 : 180 + (done - 2) / 2 * 120) : 120; k.time(m / 300); k.pay(Math.round(3000 * done / 4 / 10) * 10); k.task('Service washes folded · ' + done + ' / 4', done / 4); }
+  function ghost(on) { var m = M[3]; if (on) { mset(m, 'ghost', 'started by itself'); m.el.classList.add('run'); m.el.classList.remove('full'); } else { mset(m, 'idle'); } }
+  function redHour() {
+    red = true; k.clockWrong('0:00'); k.red(true); k.shake();
+    M.forEach(function (m) { m.el.classList.remove('run'); });
+    k.say('Solar', 'solar-equinox/serious', 'Midnight. The light goes out, the drums stop mid-turn. The red hour. I sit very still on the bench and wait.');
+    if (k.v !== 'C') { k.later(5000, endRed); return; }
+    M.forEach(function (m, i) { k.later(2000 + i * 700, function () { m.el.classList.add('slow'); }); });
+    k.later(2000 + M.length * 700 + 900, function () { M[3].el.classList.add('hand', 'full'); k.shake(); k.flash();
+      k.say('Solar', 'solar-equinox/surprised', 'They’re turning by themselves. Slowly. And on the glass of washer 4, from the inside, a hand.', [
+        ['(Open it.)', function () { M[3].el.classList.remove('hand'); k.say('Solar', 'solar-equinox/serious', 'Warm clothes, folded neatly. They’re the clothes I’m wearing. I check. I’m still wearing them.'); k.later(3600, endRed); }],
+        ['(Hold the door shut until one.)', function () { k.say('Solar', 'solar-equinox/serious', 'Something knocks twice, gently, like it doesn’t want to wake anyone. Then nothing.'); k.later(3200, endRed); }]]); });
+  }
+  function endRed() { if (!red) return; red = false; redDone = true; k.red(false); M.forEach(function (m) { m.el.classList.remove('slow', 'hand'); if (m.st === 'run') m.el.classList.add('run'); }); clock(); k.hush();
+    if (k.v === 'A' || k.w === '8') k.later(1500, function () { ghost(true); k.toast('Washer 4 started by itself', true); if (k.w === '8') k.say('Solar', 'solar-equinox/serious', 'Two o’clock. Washer 4 starts. Mr. Noda’s white shirt is turning in it. Mr. Noda isn’t here.'); });
+    addBag(BAGS[2]); addBag(BAGS[3]); }
+  function week() {
+    var w = k.w;
+    if (w === '1') k.say('Mr. Noda', '', 'Evening. Just the one shirt, as always. Hot wash, please. I can’t get the smell of the sea out of it. I don’t go near the sea.');
+    if (w === '4') k.say('Mr. Noda', '', 'Five tonight. (Five white shirts, identical, each with a grey tide line across the chest.) They were all in my wardrobe this morning.');
+    if (w === '8') k.say('Solar', 'solar-equinox/neutral', 'No Mr. Noda yet tonight. He’s never late.');
+    if (w === '12') k.say('Mr. Noda', '', 'The shirt’s fine now. Thank you for everything. (When he leaves, his shoes leave wet prints all the way to the door.)');
+  }
+  function finish() {
+    var lines = { A: 'Washer 4 again? Leave it running. It stops on its own around three.', B: 'Kimura? We don’t have a Kimura. Bin the ticket.', C: 'Washer 4, after midnight? Don’t ever open it then. I should have said.' };
+    k.end({ title: 'All folded', pay: 3000, raise: 'Raise 1 of 3 (+15%)', line: lines[k.v] });
+  }
+  k = JobKit({ frame: F,
+    job: { name: 'Night attendant', place: 'Coin laundry · Port Island back streets', pay: 3000, stats: 'Proficiency +1 · Courage +1', start: [22, 0], end: [3, 0], boss: 'The owner' },
+    shifts: [['A', 'A · Ordinary shift'], ['B', 'B · Strange shift'], ['C', 'C · The rare one']],
+    weeks: [['1', 'Week 1'], ['4', 'Week 4'], ['8', 'Week 8'], ['12', 'Week 12']],
+    start: { title: 'Coin laundry', text: 'Four service washes. Washer, then dryer, then the folding table. Three washers are yours. Washer 4 is out of order.', hint: 'Click a bag, then a free washer · click a finished washer, then a dryer · fold' },
+    taskIdle: 'Service washes folded · 0 / 4',
+    reset: function () { done = 0; red = false; redDone = false; sel = null; moving = null; bagsEl.querySelectorAll('.bag').forEach(function (b) { b.remove(); }); fl.innerHTML = '';
+      M.forEach(function (m) { m.bag = null; m.el.className = 'mc' + (m.kind === 'd' ? ' dry' : ''); m.el.querySelector('.bar').style.setProperty('--p', '0%'); m.st = 'idle'; m.el.querySelector('small').textContent = ''; });
+      M[3].st = 'broken'; M[3].el.querySelector('small').textContent = 'out of order'; },
+    begin: function () { addBag(BAGS[0]); addBag(BAGS[1]); clock();
+      if (k.v === 'A') k.say('Minji', 'minji-equinox/happy', 'The dorm machine ate my sock again. I’m sitting on this dryer and you can’t stop me. Go, work, I’ll supervise.');
+      else k.say('Solar', 'solar-equinox/neutral', 'Ten o’clock. Two bags on the counter. The light buzzes.');
+      k.later(3800, k.hush); },
+    weekNote: function () { return { '1': 'Week 1 · Mr. Noda’s shirt smells of the sea. He doesn’t go near the sea.', '4': 'Week 4 · Five identical shirts, five tide lines.', '8': 'Week 8 · His shirt turned in washer 4 at 2:00. The door camera has him outside, not moving, for an hour.', '12': 'Week 12 · He’s fine now. His shoes leave wet prints.' }[k.w]; } });
+})();
+</script>
+</body>
+</html>

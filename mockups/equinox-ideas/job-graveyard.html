@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Graveyard Shift</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Demo 94, strange jobs (Kat's first idea): night caretaker at the temple cemetery on the hill
+     above Iwatodai, Equinox. The shift: carry a lantern down the rows, relight the stone lanterns, lock the gate. The shift crosses
+     midnight, so the red hour falls in the middle of it. A ordinary (one lantern goes out behind her), B strange (someone stands in
+     the rows, only there inside the light, a row closer each pass), C rare (in the red hour the unlit lanterns light themselves,
+     one by one, toward the gate, and the gate she locked is open). The regular, Mr. Kuga, visits his wife's grave with two cans of
+     coffee; Week changes where he is in his story. Pulled from games: the flashlight sweep of Fatal Frame / the "only in the
+     light" ghosts of Lights Out, and Stardew-style chores as the job. Spoiler-free: invented townsfolk only, nothing explained.
+     Art used as itself: eqx-temple-cemetery-winter, Solar's and Haechan's Equinox faces. ART TO MAKE is labelled. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<link rel="stylesheet" href="job-kit.css?v=2">
+<style>
+.frame { cursor: none; touch-action: none; }
+.frame:not(.jk-on) { cursor: default; }
+.jk-bg { background-image: url(../../assets/femc/bg/eqx-temple-cemetery-winter.webp); }
+/* stone lanterns */
+.lan { position: absolute; z-index: 3; width: 3.4cqw; height: 9cqh; transform: translate(-50%, -100%); }
+.lan::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #2b2223, #6a5a57 45%, #241b1c);
+  clip-path: polygon(0 14%, 50% 0, 100% 14%, 86% 18%, 86% 46%, 100% 50%, 100% 56%, 70% 58%, 72% 100%, 28% 100%, 30% 58%, 0 56%, 0 50%, 14% 46%, 14% 18%); }
+.lan i { position: absolute; left: 30%; right: 30%; top: 22%; height: 20%; background: #0a0304; transition: background .3s, box-shadow .3s; }
+.lan.on i { background: radial-gradient(circle at 50% 60%, #fff1d8, #ff6b4a 55%, #b5161f); box-shadow: 0 0 2cqh 1cqh rgba(255, 106, 70, .55); animation: flick 1.3s ease-in-out infinite alternate; }
+.lan.on::after { content: ""; position: absolute; left: 50%; top: 30%; width: 22cqh; height: 22cqh; margin: -11cqh; border-radius: 50%; background: radial-gradient(rgba(255, 110, 80, .25), transparent 65%); pointer-events: none; }
+.lan.self i { background: radial-gradient(circle at 50% 60%, #ffd9d6, var(--red) 55%, var(--crim)); box-shadow: 0 0 3cqh 1cqh rgba(215, 16, 44, .8); }
+@keyframes flick { to { opacity: .78; } }
+.lan.near::before { filter: brightness(1.6); }
+/* the dark with a hole for the lantern Solar carries */
+.dark { position: absolute; inset: 0; z-index: 10; pointer-events: none;
+  background: radial-gradient(circle at var(--lx, 50%) var(--ly, 70%), rgba(10, 3, 4, 0) 0 var(--lr, 11cqw), rgba(10, 3, 4, .62) calc(var(--lr, 11cqw) + 3cqw), rgba(5, 1, 2, .9) calc(var(--lr, 11cqw) + 11cqw)); }
+.frame:not(.jk-on):not(.jk-done) .dark { opacity: .55; }
+.hand { position: absolute; z-index: 11; left: var(--lx, 50%); top: var(--ly, 70%); width: 2.4cqh; height: 2.4cqh; margin: -1.2cqh; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(#fff3df, #ff8a5c 60%, transparent 70%); box-shadow: 0 0 4cqh 2cqh rgba(255, 120, 80, .3); opacity: 0; }
+.frame.jk-on .hand { opacity: 1; }
+/* people, drawn stand-ins */
+.who { position: absolute; z-index: 4; width: 3.2cqw; height: 15cqh; transform: translate(-50%, -100%); opacity: 0; transition: opacity .25s, left 0s, top 0s; pointer-events: none; }
+.who::before { content: ""; position: absolute; left: 22%; right: 22%; top: 0; height: 22%; border-radius: 50%; background: #070203; }
+.who::after { content: ""; position: absolute; left: 0; right: 0; top: 20%; bottom: 0; border-radius: 40% 40% 8% 8% / 20% 20% 4% 4%; background: #070203; }
+.who.lit { opacity: 1; }
+.who.mourner::after { background: linear-gradient(#120406, #050102); box-shadow: 0 0 2cqh rgba(215, 16, 44, .35); }
+.who.kuga::before { box-shadow: inset 0 -.5cqh 0 #3a3030; }
+.coffin { position: absolute; z-index: 4; width: 3.6cqw; height: 15cqh; transform: translate(-50%, -100%); opacity: 0; pointer-events: none;
+  background: linear-gradient(90deg, #1a0508, #6a1420 50%, #160407); clip-path: polygon(26% 0, 74% 0, 100% 19%, 84% 100%, 16% 100%, 0 19%); filter: drop-shadow(0 0 1.6cqh rgba(215, 16, 44, .7)); }
+.frame.jk-red .coffin.here { opacity: 1; }
+.cans { position: absolute; z-index: 4; width: 2.6cqw; height: 2.2cqh; transform: translate(-50%, -100%); opacity: 0; pointer-events: none; }
+.cans::before, .cans::after { content: ""; position: absolute; bottom: 0; width: 40%; height: 100%; border-radius: 15%; background: linear-gradient(#c9b9a8, #6c5048); }
+.cans::before { left: 0; } .cans::after { right: 0; background: linear-gradient(#e8d3b5, #8a5a40); }
+.cans.lit { opacity: 1; }
+.steam { position: absolute; z-index: 4; width: 1cqw; height: 4cqh; transform: translate(-50%, -100%); opacity: 0; pointer-events: none;
+  background: linear-gradient(transparent, rgba(246, 239, 233, .35)); filter: blur(.4cqh); animation: steam 2s ease-in-out infinite; }
+.steam.lit { opacity: .8; }
+@keyframes steam { 50% { transform: translate(-30%, -110%) scaleY(1.2); } }
+.prints { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.prints i { position: absolute; width: .9cqw; height: 1.4cqh; border-radius: 50%; background: rgba(140, 20, 34, .7); transform: translate(-50%, -50%) rotate(-70deg); opacity: 0; transition: opacity .4s; }
+.prints i.on { opacity: .9; }
+/* the gate */
+.gate { position: absolute; z-index: 5; right: 3cqw; bottom: 12cqh; width: 9cqw; height: 26cqh; pointer-events: none; }
+.gate::before, .gate::after { content: ""; position: absolute; bottom: 0; width: 48%; height: 100%; transform-origin: 0 50%; transition: transform 1.6s var(--swing);
+  background: repeating-linear-gradient(90deg, #3d1218 0 .5cqw, transparent .5cqw 1.6cqw), linear-gradient(transparent 10%, #3d1218 10% 13%, transparent 13% 85%, #3d1218 85% 88%, transparent 88%); }
+.gate::before { left: 0; } .gate::after { right: 0; transform-origin: 100% 50%; }
+.gate.open::before { transform: perspective(40cqw) rotateY(70deg); } .gate.open::after { transform: perspective(40cqw) rotateY(-70deg); }
+.gate b { position: absolute; left: 50%; top: -5cqh; transform: translateX(-50%); white-space: nowrap; font: italic 900 1.8cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--red2); opacity: 0; transition: opacity .3s; }
+.frame.gatetime .gate b { opacity: 1; animation: jk-tick 1s steps(2) infinite; }
+@media (max-width: 720px) { .lan { width: 6cqw; height: 7cqh; } .who, .coffin { width: 6cqw; height: 11cqh; } .gate { width: 18cqw; height: 20cqh; } .cans { width: 5cqw; } }
+@media (prefers-reduced-motion: reduce) { .lan.on i, .steam { animation: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 94 · strange jobs</span>
+  <h1>Graveyard <span>shift</span></h1>
+  <p>Night caretaker at the temple cemetery on the hill. Carry the lantern down the rows, relight the stone lanterns, lock the gate. The shift runs through midnight, so the red hour falls in the middle of it, and the cemetery is never as empty as the plan says.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" tabindex="0" aria-label="The cemetery. Move the light with the mouse or arrow keys, click or Enter to light a lantern.">
+    <i class="jk-bg"></i>
+    <div id="L"></div>
+    <i class="who kuga" id="kuga"></i><i class="coffin" id="cof"></i><i class="cans" id="cans"></i><i class="steam" id="steam"></i>
+    <i class="who mourner" id="mo"></i>
+    <div class="prints" id="pr"></div>
+    <div class="gate" id="gate"><b>Lock the gate</b></div>
+    <i class="dark"></i><i class="hand"></i>
+    <div class="jk-tag">Art used as itself: the temple cemetery backdrop. Art to make: Mr. Kuga (faces), the figure in the rows, a stone-lantern set</div>
+  </div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>A new part-time job for Equinox, open from late spring: Tuesday and Friday nights, 23:00 to 1:30, ¥3,200 and <strong>Courage +2</strong> a shift (the most Courage of any job, because nobody else will take it). The head priest hires anyone who can stand the walk up the steps. The work is the minigame: the lantern only lights a small circle, the stone lanterns are dark until she finds them, and the gate has to be locked from the inside before she leaves.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>An ordinary shift.</strong> One wrong thing a night, never more: a lantern she lit is out again when she comes back down the row, a can of coffee is still warm on a grave nobody visited, the gate's chain is already looped twice.</li>
+      <li><b class="opt">B</b><strong>A strange shift.</strong> Someone is standing in the rows. They are only there inside the light; every time the light leaves them, they are a row closer. The last time, there's nobody, and red footprints that start in the middle of the path.</li>
+      <li><b class="opt">C</b><strong>The rare one</strong> (a few times a year, never twice running). In the red hour the lanterns she hasn't reached yet light themselves, one by one, in a line down to the gate. The gate she locked at the start of the shift is standing open.</li>
+    </ul>
+    <p><strong>The regular, by week:</strong> Mr. Kuga brings two cans of coffee to his wife's grave at 23:40, one too sweet for him. Week 1 he chats. Week 4 he comes on the wrong night ("She asked me to come early"). Week 8 the cans are there, still warm, and he isn't. Week 12 he stays past midnight, so in the red hour there's a coffin standing at her grave. The next shift he's back and doesn't remember walking up. It stays open.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art (8):</strong> Mr. Kuga's faces (1 sheet: neutral, smiling, confused, tired, startled, sad); the figure in the rows, standing and close (2, transparent); a stone lantern lit and unlit (1 sheet, transparent); the cemetery at the red hour (1 backdrop); a CG of the open gate with the lantern line (1); the two cans on the grave (1 small prop); a Haechan-at-the-gate CG for the walk home (1, optional).</p>
+    <p><strong>Code: medium.</strong> A job entry in Equinox's data (Solstice's jobs.js untouched) with `scene: 'cemetery'` that opens this lantern walk instead of a text shift; the regular's stage as a job-local count of shifts; variants by the job's rare roll (the existing `rareAt` rule keeps C from coming twice in a row). The light reuses First sighting's hole-in-the-dark.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Who walks her home: Haechan always (A), whoever is closest (B), or nobody, so it stays lonely (C)?<br>2. Mr. Kuga's last stage: back and fine, back and changed, or never seen again?<br>3. Should Koromaru be allowed to come along on the night walk (he'd bark at the figure before it shows)?</div>
+  </div>
+</section>
+<script src="job-kit.js?v=1"></script>
+<script>
+(function () {
+  var F = document.getElementById('F');
+  // lantern spots (% of the frame); the last is by the gate
+  var SPOTS = [[12, 78], [24, 70], [33, 83], [45, 66], [54, 78], [63, 62], [72, 74], [80, 60]];
+  var GRAVE = [40, 66], ROWS = [[78, 58], [66, 64], [56, 70], [46, 76]];
+  var k = null, Ls = [], lit = 0, lx = 50, ly = 72, R = 11, mi = 0, moSeen = false, redDone = false, phase = 'lan';
+  var el = function (id) { return document.getElementById(id); };
+  var mo = el('mo'), kuga = el('kuga'), cof = el('cof'), cans = el('cans'), steam = el('steam'), gate = el('gate'), pr = el('pr');
+  function put(e, p) { e.style.left = p[0] + '%'; e.style.top = p[1] + '%'; }
+  SPOTS.forEach(function (p) { var d = document.createElement('div'); d.className = 'lan'; put(d, p); el('L').appendChild(d); Ls.push(d); });
+  put(kuga, [GRAVE[0] - 3, GRAVE[1] + 1]); put(cof, [GRAVE[0] - 3, GRAVE[1] + 1]); put(cans, [GRAVE[0] + 1.5, GRAVE[1]]); put(steam, [GRAVE[0] + 1.5, GRAVE[1] - 2]);
+  var PRINTS = [[46, 76], [52, 75], [58, 73], [64, 72], [70, 71], [76, 70], [82, 69], [88, 70]];
+  PRINTS.forEach(function (p, i) { var d = document.createElement('i'); put(d, p); d.style.marginTop = (i % 2 ? 1 : -1) + 'cqh'; pr.appendChild(d); });
+
+  function dist(p) { var r = F.getBoundingClientRect(); return Math.hypot((p[0] - lx) * r.width / 100, (p[1] - ly) * r.height / 100) / r.width * 100; }
+  function inLight(p) { return dist(p) < R + 1; }
+  function light() {
+    F.style.setProperty('--lx', lx + '%'); F.style.setProperty('--ly', ly + '%');
+    if (!k) return;
+    Ls.forEach(function (d, i) { d.classList.toggle('near', !d.classList.contains('on') && inLight(SPOTS[i])); });
+    var kp = [GRAVE[0] - 3, GRAVE[1] - 6];
+    kuga.classList.toggle('lit', k.on && kugaHere && inLight(kp));
+    var cp = [GRAVE[0] + 1.5, GRAVE[1] - 1];
+    cans.classList.toggle('lit', cansHere && inLight(cp)); steam.classList.toggle('lit', cansHere && warm && inLight(cp));
+    if (k.v === 'B' && k.on && mi < ROWS.length) {
+      var p = [ROWS[mi][0], ROWS[mi][1] - 6], seen = inLight(p);
+      if (seen && !mo.classList.contains('lit')) { mo.classList.add('lit'); moSeen = true; if (mi === 0) k.say('Solar', 'solar-equinox/serious', 'There’s someone in the third row. Standing very still.'); }
+      if (!seen && moSeen && mo.classList.contains('lit')) { mo.classList.remove('lit'); moSeen = false; mi++; if (mi < ROWS.length) put(mo, ROWS[mi]); else footprints(); }
+    }
+  }
+  function footprints(then) {
+    mo.classList.remove('lit');
+    PRINTS.forEach(function (p, i) { k.later(i * 260, function () { pr.children[i].classList.add('on'); }); });
+    k.later(PRINTS.length * 260 + 200, function () {
+      if (k.v === 'B') k.say('Solar', 'solar-equinox/surprised', 'Nobody. Just footprints, starting in the middle of the path. Going to the gate.', [['Hello?', function () { k.say('Solar', 'solar-equinox/serious', 'Nothing answers. The lantern by the gate flickers once, like a nod.'); }], ['(Keep working.)', function () { k.hush(); }]]);
+      then && then();
+    });
+  }
+  var kugaHere = false, cansHere = false, warm = false;
+
+  function setClock() {
+    if (phase === 'red') return;
+    var m = lit <= 5 && !redDone ? lit / 5 * 59 : phase === 'done' ? 150 : 120 + Math.max(0, lit - 5) / 3 * 20 + (phase === 'gate' ? 5 : 0);
+    k.time(m / 150); k.pay(Math.round(3200 * Math.min(1, (lit + (phase === 'done' ? 1 : 0)) / 9) / 10) * 10);
+    k.task(phase === 'gate' ? 'Lock the gate from the inside' : 'Relight the stone lanterns · ' + lit + ' / 8', (lit + (phase === 'done' ? 1 : 0)) / 9);
+  }
+  function lightOne() {
+    if (!k.on) return;
+    if (phase === 'gate') { if (dist([92, 76]) < R + 6) lockGate(); return; }
+    if (phase === 'red' && k.v === 'C') return;
+    if (phase !== 'lan' && phase !== 'red') return;
+    var best = -1, bd = 99;
+    Ls.forEach(function (d, i) { var dd = dist(SPOTS[i]); if (!d.classList.contains('on') && dd < R + 1 && dd < bd) { bd = dd; best = i; } });
+    if (best < 0) return;
+    Ls[best].classList.add('on'); lit++; setClock(); light();
+    if (lit === 2) week();
+    if (k.v === 'A' && lit === 4) k.later(3000, function () { var i = Ls.findIndex(function (d) { return d.classList.contains('on'); }); if (i >= 0 && k.on) { Ls[i].classList.remove('on'); lit--; setClock(); k.toast('A lantern went out behind you', true); } });
+    if (lit === 5 && !redDone) redHour();
+    if (lit === 8 && phase !== 'red') { phase = 'gate'; F.classList.add('gatetime'); setClock(); k.say('Solar', 'solar-equinox/neutral', 'That’s the last one. Gate, then home.'); }
+  }
+  function redHour() {
+    phase = 'red'; k.clockWrong('0:00'); k.red(true); k.shake();
+    if (kugaHere && k.w === '12') { cof.classList.add('here'); kuga.style.visibility = 'hidden'; }
+    if (k.v === 'C') {
+      k.say('Solar', 'solar-equinox/serious', 'Midnight. The hour turns red, and the lanterns I haven’t reached yet…');
+      var rest = Ls.filter(function (d) { return !d.classList.contains('on'); });
+      rest.forEach(function (d, i) { k.later(1400 + i * 900, function () { d.classList.add('on', 'self'); lit++; k.task('Relight the stone lanterns · ' + lit + ' / 8', lit / 9); }); });
+      k.later(1400 + rest.length * 900 + 500, function () { gate.classList.add('open'); k.flash(); k.shake();
+        footprints(function () {
+          k.say('Solar', 'solar-equinox/surprised', 'They lit themselves all the way to the gate. And the gate is open. I locked it at eleven.', [
+            ['(Close it again.)', function () { gate.classList.remove('open'); endRed(); k.say('Solar', 'solar-equinox/serious', 'The chain is cold and wet. Someone went out. Nobody came in.'); }],
+            ['(Follow the footprints.)', function () { lx = 88; ly = 72; light(); endRed(); k.say('Solar', 'solar-equinox/serious', 'They stop at the top step. The street below is empty and red, then not red.'); }]]);
+        });
+      });
+      return;
+    }
+    if (k.v === 'A') k.say('Solar', 'solar-equinox/neutral', 'Midnight. Everything goes red and still for an hour. The lanterns don’t care. I keep going.');
+    k.later(k.v === 'B' ? 9000 : 6500, endRed);
+  }
+  function endRed() { if (phase !== 'red') return; redDone = true; k.red(false); cof.classList.remove('here'); kuga.style.visibility = ''; phase = lit >= 8 ? 'gate' : 'lan'; if (phase === 'gate') F.classList.add('gatetime'); setClock(); }
+  function lockGate() {
+    phase = 'done'; F.classList.remove('gatetime'); gate.classList.remove('open'); setClock(); k.toast('Gate locked');
+    k.later(700, function () {
+      k.say('Haechan', 'haechan-equinox/smirk', 'You know this is the creepiest job in Iwatodai, right? I brought buns. One’s yours if you stop looking back at the rows.', [
+        ['It pays.', function () { finish(); }], ['(Hand him the lantern.)', function () { finish(); }]]);
+    });
+  }
+  function finish() {
+    var lines = { A: 'The lanterns stayed lit. Mostly. Same time Friday.', B: 'You saw someone in the rows. Don’t tell me who. Write it in the book and go home.', C: 'The gate? I’ll see to the gate. Take an extra night’s pay and don’t come Friday.' };
+    k.end({ title: k.v === 'C' ? 'The gate was open' : 'Gate locked', pay: k.v === 'C' ? 6400 : 3200, raise: 'Raise 1 of 3 (+15%)', line: lines[k.v] });
+  }
+  function week() {
+    var w = k.w;
+    if (w === '1') { kugaHere = true; cansHere = true; warm = true; k.say('Mr. Kuga', '', 'Evening, miss. Two coffees: one for me, one for her. She always took it too sweet. I drink hers too, after.'); }
+    if (w === '4') { kugaHere = true; cansHere = true; warm = true; k.say('Mr. Kuga', '', 'Wednesday? No, it’s… She asked me to come early this week. In a dream, I think. I didn’t want to be late.'); }
+    if (w === '8') { cansHere = true; warm = true; k.say('Solar', 'solar-equinox/serious', 'Two cans on Mrs. Kuga’s grave. Still warm. Mr. Kuga isn’t anywhere on the hill.'); }
+    if (w === '12') { kugaHere = true; cansHere = true; warm = false; k.say('Mr. Kuga', '', 'I’ll stay a while past twelve tonight. She says the hour after midnight is the only quiet one.'); }
+    light();
+  }
+  function move(e) {
+    if (!k.on) return;
+    var r = F.getBoundingClientRect(), p = e.touches ? e.touches[0] : e;
+    lx = Math.max(2, Math.min(98, (p.clientX - r.left) / r.width * 100)); ly = Math.max(20, Math.min(96, (p.clientY - r.top) / r.height * 100)); light();
+  }
+  F.addEventListener('pointermove', move);
+  F.addEventListener('pointerdown', function (e) { if (!k.on || e.target.closest('button')) return; move(e); lightOne(); });
+  F.addEventListener('keydown', function (e) {
+    if (!k.on) return;
+    var s = 3, m = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] }[e.key];
+    if (m) { e.preventDefault(); lx = Math.max(2, Math.min(98, lx + m[0])); ly = Math.max(20, Math.min(96, ly + m[1])); light(); }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); lightOne(); }
+  });
+
+  k = JobKit({ frame: F,
+    job: { name: 'Night caretaker', place: 'Temple cemetery · the hill', pay: 3200, stats: 'Courage +2', start: [23, 0], end: [1, 30], boss: 'The head priest' },
+    shifts: [['A', 'A · Ordinary shift'], ['B', 'B · Strange shift'], ['C', 'C · The rare one']],
+    weeks: [['1', 'Week 1'], ['4', 'Week 4'], ['8', 'Week 8'], ['12', 'Week 12']],
+    start: { title: 'Graveyard shift', text: 'Eight stone lanterns, one gate, one lantern of your own. The shift crosses midnight.', hint: 'Mouse or arrow keys move the light · click or Enter lights a lantern · then the gate' },
+    taskIdle: 'Relight the stone lanterns',
+    reset: function () {
+      lit = 0; mi = 0; moSeen = false; redDone = false; phase = 'lan'; kugaHere = cansHere = warm = false;
+      Ls.forEach(function (d) { d.classList.remove('on', 'self', 'near'); });
+      [].forEach.call(pr.children, function (d) { d.classList.remove('on'); });
+      gate.classList.remove('open'); F.classList.remove('gatetime'); cof.classList.remove('here'); kuga.style.visibility = '';
+      put(mo, ROWS[0]); mo.classList.remove('lit'); lx = 50; ly = 72; light();
+    },
+    begin: function () { setClock(); F.focus({ preventScroll: true }); k.say('Solar', 'solar-equinox/neutral', 'Eleven o’clock. The steps are icy. Lantern in one hand, keys in the other.'); k.later(3500, function () { if (lit < 2) k.hush(); }); },
+    weekNote: function () {
+      return { '1': 'Week 1 · Mr. Kuga brought two coffees. He drank both.', '4': 'Week 4 · Mr. Kuga came on the wrong night. He said she asked him to.', '8': 'Week 8 · The cans were warm. Mr. Kuga wasn’t on the hill. The priest hasn’t seen him in town either.', '12': 'Week 12 · In the red hour, a coffin stood at her grave. Next shift he’s back, and doesn’t remember the walk up.' }[k.w];
+    } });
+})();
+</script>
+</body>
+</html>

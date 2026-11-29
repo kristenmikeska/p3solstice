@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The 108 Bells</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Demo 109, trips and special events. New Year's Eve into New Year's Day (Fri 12/31 to Sat 1/1,
+     the winter break), a special night in four beats: (1) plan the evening (soba at the dorm, the shrine stalls, the line at the
+     temple), (2) the bell: the temple rings 108 times to see the year out and Solar takes five strikes (hold to draw the log back,
+     let go at the top of the swing for a deep, clean note), (3) the first fortune of the year (shake the box, draw a stick, read the
+     slip, tie a bad one to the rack), (4) the first sunrise with whoever Solar picks.
+     The rare eerie variant: after the hundred and eighth strike and the cheering, the log swings back on its own with nobody holding
+     the rope, and the bell rings a hundred and ninth time; the counter turns red.
+     Inspiration (header only): Persona's New Year shrine visits (P3 / P4 / P5), the joya no kane custom, a timing-meter swing like a
+     golf game's power bar, omikuji; the 109th bell is a staged horror beat. Spoiler-free. Art used as itself: Equinox temple, shrine
+     and dawn backdrops, the Equinox portraits. ART TO MAKE is listed on the page. No audio (the bell is shown, not heard). Shared:
+     eqi.css, trip.css, trip.js. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<link rel="stylesheet" href="trip.css?v=1">
+<style>
+.snow { position: absolute; inset: 0; z-index: 8; pointer-events: none; overflow: hidden; }
+.snow i { position: absolute; top: -4%; width: .5cqh; height: .5cqh; border-radius: 50%; background: var(--bone); opacity: .6; animation: snowf linear infinite; }
+@keyframes snowf { to { transform: translate(2cqw, 110cqh); } }
+/* the bell */
+.bl { position: absolute; inset: 0; z-index: 10; cursor: pointer; touch-action: none; }
+.bl .roof { position: absolute; left: 30%; right: 20%; top: 4%; height: 8cqh; background: #120305; clip-path: polygon(6% 100%, 0 40%, 50% 0, 100% 40%, 94% 100%); }
+.bl .bell { position: absolute; left: 58%; top: 12%; width: 26cqh; height: 34cqh; margin-left: -13cqh; transform-origin: 50% 0; }
+.bl .bell i { position: absolute; inset: 0; border-radius: 40% 40% 8% 8% / 30% 30% 6% 6%; background: linear-gradient(90deg, #2a2224, #4a3a3c 35%, #2a2224 70%, #1a1416);
+  box-shadow: inset 0 -2cqh 0 #1a1416; }
+.bl .bell i::before { content: ""; position: absolute; left: 12%; right: 12%; top: 18%; height: 30%; background: repeating-linear-gradient(90deg, transparent 0 1.4cqh, rgba(255, 255, 255, .06) 1.4cqh 2cqh), repeating-linear-gradient(0deg, transparent 0 1.4cqh, rgba(255, 255, 255, .06) 1.4cqh 2cqh); }
+.bl .bell i::after { content: ""; position: absolute; left: 22%; top: 62%; width: 5cqh; height: 5cqh; border-radius: 50%; border: .5cqh solid #5a4a4c; }
+.bl .bell.ring { animation: bring .9s cubic-bezier(.2, .9, .3, 1); }
+@keyframes bring { 10% { transform: rotate(4deg); } 30% { transform: rotate(-2.6deg); } 50% { transform: rotate(1.5deg); } 70% { transform: rotate(-.8deg); } }
+.bl .rope { position: absolute; top: 12%; width: .4cqw; height: 34%; background: #6b3a2a; }
+.bl .rope.a { left: 26%; } .bl .rope.b { left: 38%; }
+.bl .log { position: absolute; left: 18%; top: 42%; width: 24cqw; height: 7cqh; border-radius: 3cqh; background: linear-gradient(#8a5a3a, #5a3420); box-shadow: inset 0 -1.2cqh 0 rgba(0, 0, 0, .3); transition: transform .12s ease-out; }
+.bl .log.hit { transition: transform .1s cubic-bezier(.6, 0, 1, .6); }
+.bl .wave { position: absolute; left: 58%; top: 30%; width: 30cqh; height: 30cqh; margin: -15cqh; border-radius: 50%; border: .5cqh solid rgba(246, 239, 233, .6); pointer-events: none; animation: wave 1.6s ease-out forwards; }
+.bl .wave.deep { border-color: rgba(255, 90, 95, .8); border-width: .8cqh; }
+.bl .wave.red { border-color: var(--red); box-shadow: 0 0 4cqh var(--red); }
+@keyframes wave { from { transform: scale(.4); opacity: 1; } to { transform: scale(3.6); opacity: 0; } }
+.bl .count { position: absolute; z-index: 3; left: 3cqw; bottom: 8cqh; font: italic 900 16cqh/.85 var(--loud); color: var(--bone); text-shadow: .1em .1em 0 var(--clot); }
+.bl .count small { display: block; font: italic 800 2.2cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--ash); text-shadow: none; }
+.bl .count.red { color: var(--red); animation: tshake .3s steps(2) 3; }
+.bl .pw { position: absolute; z-index: 3; right: 5cqw; bottom: 10cqh; width: 3.4cqw; height: 40cqh; background: #120305; border: .3cqh solid var(--clot); }
+.bl .pw .band { position: absolute; left: -.6cqw; right: -.6cqw; bottom: 80%; height: 18%; border: .3cqh dashed var(--bone); }
+.bl .pw i { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(0deg, var(--crim), var(--red2)); }
+.bl .pw::after { content: "Swing"; position: absolute; left: 50%; top: 102%; transform: translateX(-50%); padding-top: .6cqh; font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--ash); }
+.bl .who { position: absolute; z-index: 3; left: 10%; bottom: 14%; width: 12cqh; height: 12cqh; border-radius: 50%; border: .35cqh solid var(--bone); background: 50% 14% / 165% no-repeat var(--deep); transition: opacity .3s; }
+/* the fortune box */
+.om { position: absolute; inset: 0; z-index: 10; }
+.om .box { position: absolute; left: 50%; top: 18%; width: 16cqh; height: 34cqh; margin-left: -8cqh; background: linear-gradient(90deg, #5a0d16, #8f0b1f 50%, #5a0d16); border: .5cqh solid #2a0709; border-radius: 1cqh; cursor: pointer; transition: transform .1s; }
+.om .box::before { content: "Fortunes"; position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%) rotate(-90deg); font: italic 900 3cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--bone); white-space: nowrap; }
+.om .box.sh1 { transform: rotate(-14deg) translateY(-1cqh); } .om .box.sh2 { transform: rotate(12deg) translateY(-1cqh); }
+.om .stick { position: absolute; left: 50%; top: 18%; width: 1.2cqh; height: 14cqh; margin-left: -.6cqh; background: #e9d2c2; border-radius: .4cqh; transform: translateY(0); opacity: 0; transition: transform .5s var(--spring), opacity .2s; }
+.om .stick.out { opacity: 1; transform: translateY(-12cqh); }
+.om .stick b { position: absolute; left: 50%; top: .6cqh; transform: translateX(-50%); font: 900 1.6cqh/1 var(--loud); color: var(--crim); }
+.om .slip { position: absolute; z-index: 4; left: 50%; top: 50%; width: 44cqw; padding: 2.4cqh 2.4cqw; transform: translate(-50%, -50%); background: #efe6de; color: #1e0d0a; box-shadow: 0 2cqh 4cqh rgba(0, 0, 0, .6);
+  transform-origin: 50% 0; animation: unroll .6s var(--spring); }
+@keyframes unroll { from { transform: translate(-50%, -50%) scaleY(.05); } }
+.om .slip h4 { margin: 0 0 .4cqh; font: italic 900 6cqh/1 var(--loud); text-transform: uppercase; color: var(--crim); }
+.om .slip h4 small { display: block; font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .3em; color: #6b4a44; margin-bottom: .6cqh; }
+.om .slip p { margin: .8cqh 0 0; font: 500 2.3cqh/1.3 var(--body); } .om .slip p b { font: italic 800 2cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; color: #6b4a44; margin-right: .6cqw; }
+.om .slip .fb { margin-top: 1.6cqh; }
+.om .slip.tied { animation: tie .8s var(--swing) forwards; }
+@keyframes tie { to { transform: translate(30cqw, -40cqh) scale(.1) rotate(40deg); opacity: 0; } }
+.om .rack { position: absolute; right: 6cqw; top: 8%; width: 18cqw; height: 26cqh; border-top: .6cqh solid #3a1a10; background: repeating-linear-gradient(90deg, transparent 0 1cqw, rgba(239, 230, 222, .5) 1cqw 1.4cqw) 0 1cqh / 100% 6cqh no-repeat; }
+.om .tap { position: absolute; left: 50%; top: 82%; transform: translateX(-50%); font: italic 800 2.4cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--ash); }
+/* sunrise */
+.sun { position: absolute; z-index: 7; left: 50%; bottom: 20%; width: 22cqh; height: 22cqh; margin-left: -11cqh; border-radius: 50%; background: radial-gradient(circle, #ffe8d6, #ff5a5f 60%, transparent 70%);
+  box-shadow: 0 0 10cqh 4cqh rgba(255, 90, 95, .35); animation: sunup 14s ease-out forwards; pointer-events: none; }
+@keyframes sunup { from { transform: translateY(24cqh); opacity: .3; } to { transform: translateY(-6cqh); opacity: 1; } }
+@media (max-width: 720px) { .bl .count { font-size: 11cqh; } .om .slip { width: 86cqw; } .bl .bell { left: 62%; } .bl .log { width: 34cqw; left: 10%; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 109 · trips and special events</span>
+  <h1>The 108 <span>bells</span></h1>
+  <p>New Year's Eve at the temple: the bell rings a hundred and eight times to see the old year out, and Solar gets five of them. Then the first fortune of the year, and the first sunrise with someone. Rarely, the bell rings once more after midnight, with nobody on the rope.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" tabindex="0" aria-label="The 108 bells. Click to play.">
+    <div class="hint2 dyn" id="go">Out into the cold<small>Click · Enter</small></div>
+    <div class="artnote">The temple bell is drawn; a bell-tower backdrop is art to make</div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="ph"><span class="lbl">Part</span>
+    <button type="button" data-ph="0" aria-pressed="true">1 · The evening</button><button type="button" data-ph="1" aria-pressed="false">2 · The bell</button>
+    <button type="button" data-ph="2" aria-pressed="false">3 · First fortune</button><button type="button" data-ph="3" aria-pressed="false">4 · First sunrise</button></div>
+  <div class="ctrl" id="vr"><span class="lbl">Variant</span>
+    <button type="button" data-v="0" aria-pressed="true">Usual</button><button type="button" data-v="1" aria-pressed="false">Rare · eerie</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <div class="when"><span><b>Fits</b> Fri 12/31 night – Sat 1/1 dawn</span><span>winter break (12/24 – 1/7)</span><span>after the 12/21 full moon</span><span>check against any 12/31 story scene</span></div>
+    <p>An all-night special event: late night, the Dark Hour skipped or quiet, dawn. If the story already has a New Year's scene, this wraps around it (the bell before, the sunrise after) rather than replacing it.</p>
+    <ul>
+      <li><b class="opt">1</b><strong>The evening.</strong> Two slots: where to spend the last hours of the year, and with whom.</li>
+      <li><b class="opt">2</b><strong>The bell.</strong> Hold to draw the log back; the swing bar rises and falls. Let go inside the dashed band for a deep, clean note (red rings), early or late for a thin one. Five strikes, counting up to 108 with the line taking the others. <strong>Rare:</strong> the 109th.</li>
+      <li><b class="opt">3</b><strong>First fortune.</strong> Click to shake the box until a stick drops, read the slip, and if it's bad, tie it to the rack so it stays at the temple.</li>
+      <li><b class="opt">4</b><strong>First sunrise.</strong> On the bridge at dawn with whoever she picks.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p class="art"><strong>Art (5):</strong> the temple bell tower at night with the queue and the log (1), the omikuji stand with the tied-slip rack (1), Solar in her New Year's coat or a hanbok / kimono choice, scene faces (1 sheet), the bridge at first light with people waiting (1, or reuse the dawn bridge), the log swinging alone (1, a CG for the rare night).</p>
+    <p><strong>Code: small.</strong> A dated all-night event (late night and early morning slots), the bell meter and the fortune box as tiny minigames, fortunes and sunrise lines as data. The fortune could set a tiny luck buff for January (Persona-style).</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Does the 12/31 night stay free of the Dark Hour (a quiet one), or does the bell ring through it?<br>2. Fortune: flavour only, or a small January buff / curse?<br>3. The 109th bell: only on the eerie roll, or always, for players who imported a certain world?</div>
+  </div>
+</section>
+<script src="trip.js?v=1"></script>
+<script>
+(function () {
+  var F = document.getElementById('F'), eer = false, phase = 0, plan = [];
+  Trip.init(F);
+  function snow() { var s = Trip.dyn(F, 'snow'); var h = ''; for (var i = 0; i < 34; i++) h += '<i style="left:' + (Math.random() * 100) + '%;animation-duration:' + (6 + Math.random() * 6).toFixed(1) + 's;animation-delay:-' + (Math.random() * 10).toFixed(1) + 's"></i>'; s.innerHTML = h; }
+  var PLAN = { title: 'New Year’s Eve · <span>the evening</span>', sub: '12/31 · winter break', slots: [
+    { k: '9 p.m.', q: 'The last night of the year. Where?', places: [
+      { n: 'Year-end soba', s: 'the dorm kitchen, steam', bg: 'eqx-iwatodaidorm-kitchen-night', who: ['akihiko', 'fuuka', 'ken', 'koromaru'], m: 'happy', lines: {
+        akihiko: 'Akihiko makes the soba with an alarming amount of protein in it. Nobody complains out loud.',
+        fuuka: 'Fuuka slurps the long noodles carefully so the year doesn’t break, and makes Solar do it properly too.',
+        ken: 'Ken stays up past his bedtime for the first time all year and is incredibly serious about it.',
+        koromaru: 'Koromaru gets one noodle. He considers it the best noodle of the year.', _: '' } },
+      { n: 'The kotatsu', s: 'TV special, oranges, blankets', bg: 'eqx-dorm-kotatsu', who: ['junpei', 'yukari', 'hanni', 'hyein'], m: 'happy', lines: {
+        junpei: 'Junpei falls asleep under the kotatsu with an orange in each hand and wakes up for every countdown on TV.',
+        yukari: 'Yukari peels Solar’s oranges for her, perfectly, in one spiral, as a flex.',
+        hanni: 'Hanni keeps score on the singing contest and is furious about the results.',
+        hyein: 'Hyein steals all the blankets and builds a fort under the table.', _: '' } },
+      { n: 'The shrine stalls', s: 'amazake, lanterns, the crowd', bg: 'eqx-naganaki-shrine-newyear', who: ['haechan', 'jungwon', 'minji'], lines: {
+        haechan: 'He buys two cups of sweet amazake and burns his tongue on the first sip, on purpose, so she’ll blow on hers.',
+        jungwon: 'Jungwon’s family would be at a Seoul temple tonight. He says so once, and then makes sure she’s warm.',
+        minji: 'Minji holds her place in the crowd with her elbows and saves Solar the best view of the lanterns.', _: '' } } ] },
+    { k: '11:30 p.m.', q: 'The temple’s ringing the bell. Who goes in line with her?', places: [
+      { n: 'The temple line', s: 'cold, slow, lovely', bg: 'eqx-temple-cemetery-snow', who: ['haechan', 'jungwon', 'aigis', 'mitsuru', 'hanni'], m: 'neutral', lines: {
+        haechan: 'In line he puts her cold hands in his coat pockets, with his own, and the line moves very slowly, and he doesn’t mind.',
+        jungwon: 'Jungwon counts the strikes under his breath, very seriously, all the way up the line.',
+        aigis: 'Aigis asks why it’s a hundred and eight. Solar explains. Aigis thinks a long time. “I would like to ring the one for loneliness.”',
+        mitsuru: 'Mitsuru waits in line like everyone else, for the first time in her life, she says, and seems to like it.',
+        hanni: 'Hanni jumps up and down to stay warm and makes Solar jump too.', _: '' } }
+    ] } ] };
+
+  function mark() { document.querySelectorAll('#ph [data-ph]').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.ph === phase); }); }
+  function run(k) { Trip.clear(F); phase = k; F.classList.remove('eer'); mark(); [plane, bell, fortune, sunrise][k](); F.focus({ preventScroll: true }); }
+
+  function plane() {
+    Trip.setBg(F, 'eqx-naganaki-shrine-newyear'); snow();
+    Trip.card(F, { k: 'Equinox · 12/31', t: 'New Year’s <span>Eve</span>', p: 'Three hours left in the year. The temple starts ringing at eleven.' }, function () {
+      Trip.planner(F, PLAN, function (p) { plan = p; run(1); });
+    }, 2400);
+  }
+
+  // ── 2 · the bell ──
+  function bell() {
+    Trip.setBg(F, 'eqx-temple-cemetery-snow', 'brightness(.32) saturate(.6)'); snow();
+    Trip.card(F, { k: '11:52 p.m. · Solar’s turn', t: 'Ring the <span>bell</span>', p: 'Hold to draw the log back. Let go at the top of the swing, inside the dashed band, for a deep note. Five strikes.' }, playBell, 2800);
+  }
+  function playBell() {
+    var g = Trip.now(), B = Trip.dyn(F, 'bl'), count = 96, mine = 0, MINE = 5, holding = false, ht = 0, power = 0, busy = false, clean = 0;
+    var mate = (plan[1] && plan[1].who) || 'haechan';
+    B.innerHTML = '<i class="roof"></i><i class="rope a"></i><i class="rope b"></i><div class="bell"><i></i></div><i class="log"></i><div class="count">96<small>strikes</small></div><div class="pw"><i class="band"></i><i class="lv"></i></div><i class="who"></i>';
+    var bellEl = B.querySelector('.bell'), log = B.querySelector('.log'), cnt = B.querySelector('.count'), lv = B.querySelector('.pw .lv'), who = B.querySelector('.who');
+    who.style.backgroundImage = 'url(' + Trip.face(mate, 'happy') + ')';
+    var hud = Trip.dyn(F, 'hud', '<span class="t">Joya no kane<small>Hold, then let go in the band · with ' + Trip.NAMES[mate] + '</small></span><span class="s"><b id="bm">0</b><small>/ 5 strikes</small></span>');
+    function setCount(n, red) { cnt.innerHTML = n + '<small>' + (n === 108 ? 'the year is out' : n > 108 ? '' : 'strikes') + '</small>'; cnt.classList.toggle('red', !!red); }
+    function strike(kind, cb) {
+      busy = true; log.classList.add('hit'); log.style.transform = 'translateX(14cqw)';
+      setTimeout(function () {
+        if (!Trip.alive(g)) return;
+        bellEl.classList.remove('ring'); void bellEl.offsetWidth; bellEl.classList.add('ring'); Trip.fx(F, 'shake');
+        for (var i = 0; i < (kind === 'deep' ? 3 : 1); i++) (function (i) { setTimeout(function () { var w = Trip.el('i', 'wave ' + kind, null, B); setTimeout(function () { w.remove(); }, 1600); }, i * 220); })(i);
+        log.classList.remove('hit'); log.style.transform = 'translateX(0)';
+        count++; setCount(count, kind === 'red'); busy = false; if (cb) cb();
+      }, 120);
+    }
+    function others(n, cb) { if (n <= 0) { cb(); return; } Trip.later(900, function () { who.style.opacity = .3; strike('', function () { Trip.later(200, function () { who.style.opacity = 1; others(n - 1, cb); }); }); }); }
+    function down() { if (!Trip.alive(g) || busy || mine >= MINE || holding) return; holding = true; ht = 0; }
+    function up() {
+      if (!holding) return; holding = false;
+      var ok = power >= .8 && power <= .98; if (ok) clean++;
+      Trip.toast(F, ok ? 'Deep and clean' : power < .8 ? 'Thin' : 'Clunk', !ok);
+      strike(ok ? 'deep' : '', function () {
+        mine++; document.getElementById('bm').textContent = mine; lv.style.height = '0';
+        if (mine >= MINE) { Trip.later(700, midnight); return; }
+        busy = true; others(count >= 106 ? 1 : 2, function () { busy = false; Trip.toast(F, 'Your turn', true); });
+      });
+      power = 0;
+    }
+    B.addEventListener('pointerdown', down); window.addEventListener('pointerup', up);
+    function kd(e) { if (!Trip.alive(g)) { document.removeEventListener('keydown', kd); document.removeEventListener('keyup', ku); return; } if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); down(); } }
+    function ku(e) { if (e.key === ' ' || e.key === 'Enter') up(); }
+    document.addEventListener('keydown', kd); document.addEventListener('keyup', ku);
+    Trip.loop(function (dt) {
+      if (holding) { ht += dt; power = Math.max(0, Math.sin(Math.min(Math.PI, ht / 1.3 * Math.PI / 2 * 1.0))); if (ht > 2.6) power = Math.max(0, power); lv.style.height = power * 100 + '%'; log.style.transform = 'translateX(' + (-power * 10) + 'cqw)'; }
+    });
+    function midnight() {
+      var L = [function () { Trip.fx(F, 'flash'); }, { t: 'One hundred and eight. Somewhere down the hill a crowd counts zero, and the whole temple yard says it at once: Happy New Year.' },
+        { stand: { id: mate, m: 'happy' }, who: mate, m: mate === 'haechan' ? 'smirk' : 'happy', t: { haechan: 'Five for five. ' + (clean >= 4 ? 'Show-off.' : 'Mine would’ve been louder.') + ' Happy new year.', jungwon: 'A hundred and eight. I counted every one. Happy new year, Solar.',
+          aigis: 'The one for loneliness was yours. I listened. It was very loud. Happy new year.', mitsuru: 'Happy new year. I’m glad I waited in line.', hanni: 'HAPPY NEW YEAR! I’m so cold! I love you! I’m so cold!' }[mate] || 'Happy new year.' }, { stand: null }];
+      if (eer) L = L.concat([
+        { t: 'The crowd starts down the steps. Solar looks back at the bell tower once.', auto: 2600 },
+        function () {
+          F.classList.add('eer'); log.style.transition = 'transform 1.6s cubic-bezier(.4,0,.6,1)'; log.style.transform = 'translateX(-12cqw)';
+          setTimeout(function () { if (!Trip.alive(g)) return; log.style.transition = ''; strike('red'); Trip.fx(F, 'redflash'); }, 1700);
+        },
+        { t: 'The log draws back on its own. Nobody is on the rope. The rope isn’t moving.', red: true, auto: 2400 },
+        { t: 'One hundred and nine.', red: true },
+        { t: 'Nobody else turns round. The monk at the gate is sweeping snow and doesn’t look up. When Solar asks him later, he smiles: “Only a hundred and eight, miss. Always a hundred and eight.”' }]);
+      Trip.scene(F, L, function () { hud.remove(); Trip.card(F, { k: '1/1 · 12:40 a.m.', t: 'First <span>fortune</span>', p: 'At the shrine, a line for the fortune box.' }, function () { run(2); }, 1800); });
+    }
+  }
+
+  // ── 3 · first fortune ──
+  var FORT = [
+    { n: 'Great blessing', r: 'Daikichi', wish: 'It comes true, but not the way you asked.', love: 'The one you’re thinking of is thinking of you.', travel: 'Go. Come back.', lost: 'It was in a coat pocket all along.' },
+    { n: 'Blessing', r: 'Kichi', wish: 'Half of it. The better half.', love: 'Say it plainly.', travel: 'Pleasant, if you leave early.', lost: 'Ask someone younger.' },
+    { n: 'Small blessing', r: 'Shōkichi', wish: 'Later than you want.', love: 'Patience suits you.', travel: 'Pack an umbrella.', lost: 'Found by someone else.' },
+    { n: 'Curse', r: 'Kyō', wish: 'Not this year.', love: 'Someone is not saying something.', travel: 'Stay where the lights are.', lost: 'Some things should stay lost.', bad: 1 }];
+  function fortune() {
+    Trip.setBg(F, 'eqx-naganaki-shrine-newyear', 'brightness(.55)'); snow();
+    Trip.card(F, { k: 'The first visit of the year', t: 'First <span>fortune</span>', p: 'Click the box to shake it until a stick falls out.' }, playOm, 2200);
+  }
+  function playOm() {
+    var g = Trip.now(), O = Trip.dyn(F, 'om', '<i class="rack"></i><button type="button" class="box" aria-label="Shake the fortune box"></button><i class="stick"><b></b></i><span class="tap">Shake · 0 / 8</span>'), shakes = 0, done = false;
+    var box = O.querySelector('.box'), stick = O.querySelector('.stick'), tap = O.querySelector('.tap');
+    function shake() {
+      if (done || !Trip.alive(g)) return; shakes++; box.className = 'box sh' + (shakes % 2 + 1); setTimeout(function () { box.className = 'box'; }, 100);
+      tap.textContent = 'Shake · ' + shakes + ' / 8'; if (shakes >= 8) draw();
+    }
+    box.addEventListener('click', function (e) { e.stopPropagation(); shake(); });
+    function kd(e) { if (!Trip.alive(g)) { document.removeEventListener('keydown', kd); return; } if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); shake(); } }
+    document.addEventListener('keydown', kd);
+    function draw() {
+      done = true; var n = 1 + Math.floor(Math.random() * 100), f = FORT[Math.random() < .18 ? 3 : Math.floor(Math.random() * 3)];
+      stick.querySelector('b').textContent = n; stick.classList.add('out'); tap.textContent = 'Stick no. ' + n;
+      Trip.later(900, function () {
+        var s = Trip.el('div', 'slip', '<h4><small>No. ' + n + ' · ' + f.r + '</small>' + f.n + '</h4><p><b>Wish</b>' + f.wish + '</p><p><b>Love</b>' + f.love + '</p><p><b>Travel</b>' + f.travel + '</p><p><b>Lost things</b>' + f.lost + '</p>' +
+          (f.bad ? '<button type="button" class="fb" data-tie>Tie it to the rack</button>' : '<button type="button" class="fb" data-keep>Keep it in her wallet</button>'), O);
+        s.addEventListener('click', function (e) {
+          var b = e.target.closest('button'); if (!b) return; e.stopPropagation();
+          if (b.hasAttribute('data-tie')) { s.classList.add('tied'); Trip.toast(F, 'Left at the temple', true); }
+          else { s.classList.add('tied'); Trip.toast(F, 'Kept', true); }
+          Trip.later(900, function () { end(f); });
+        });
+      });
+    }
+    function end(f) {
+      var w = (plan[0] && plan[0].who) || 'hanni';
+      Trip.scene(F, [{ stand: { id: w, m: f.bad ? 'surprised' : 'happy' }, who: w, m: f.bad ? 'surprised' : 'happy', t: f.bad ? 'A CURSE? On the first day? Tie it up, tie it up, it doesn’t count if you tie it.' : 'Mine says “stay where the lights are.” What does that even mean? Swap?' }, { stand: null }],
+        function () { Trip.card(F, { k: '1/1 · 6:40 a.m.', t: 'First <span>sunrise</span>', p: 'Nobody slept. The bridge is lined with people facing the sea.' }, function () { run(3); }, 1800); });
+    }
+  }
+
+  // ── 4 · first sunrise ──
+  var DAWN = {
+    haechan: [{ who: 'haechan', m: 'neutral', t: 'First sunrise of the year. You’re supposed to wish on it.' }, { who: 'solar', m: 'happy', t: 'What did you wish?' },
+      { who: 'haechan', m: 'smirk', t: 'Same as last year. Still working on it.' }, { t: 'He doesn’t look at the sun once. He looks at her. She pretends not to notice, the whole time.' }],
+    jungwon: [{ who: 'jungwon', m: 'happy', t: 'At home we’d eat tteokguk now. It makes you a year older.' }, { t: 'He’s brought two cups of instant soup in his coat. “Close enough,” he says, and they’re both a year older.' }],
+    minji: [{ who: 'minji', m: 'neutral', t: '…It’s red.' }, { who: 'solar', m: 'neutral', t: 'It’s always red at first.' }, { t: 'Minji watches until it’s gold, and then nods, as if it passed.' }],
+    yukari: [{ who: 'yukari', m: 'happy', t: 'Okay, everyone, photo! First photo of the year! Solar, stand in the light!' }, { t: 'It comes out blurry and orange and perfect, and it’s the first thing in the album for January.' }],
+    akihiko: [{ who: 'akihiko', m: 'happy', t: 'I ran here. From the temple. I wanted to see if I could beat the sun.' }, { t: 'He beat the sun. He is unbearably proud of it.' }]
+  };
+  function sunrise() {
+    Trip.setBg(F, 'eqx-moonlight-bridge-dawn');
+    Trip.dyn(F, 'sun');
+    var pick = Object.keys(DAWN).map(function (w) { return { t: Trip.NAMES[w], go: [{ stand: { id: w, m: 'happy' } }].concat(DAWN[w]) }; });
+    Trip.scene(F, [{ k: '1/1 · 6:51 a.m.', t: 'The sea goes from black to grey to red. Who is she standing next to?', pick: pick }, { stand: null },
+      { t: 'They walk home in the new light, tired to the bone, through a town that hasn’t woken up yet. It feels like theirs.' }],
+      function () { Trip.card(F, { k: 'Event complete', t: 'Happy new <span>year</span>', p: 'Pick a part or a variant below to play it again.' }, null, 4000); });
+  }
+
+  document.getElementById('ph').addEventListener('click', function (e) { var b = e.target.closest('[data-ph]'); if (b) run(+b.dataset.ph); });
+  document.getElementById('vr').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-v]'); if (!b) return; eer = b.dataset.v === '1';
+    document.querySelectorAll('#vr [data-v]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); run(phase);
+  });
+  Trip.setBg(F, 'eqx-naganaki-shrine-newyear'); snow();
+  document.getElementById('go').addEventListener('click', function (e) { e.stopPropagation(); run(0); });
+  F.addEventListener('keydown', function (e) { if (document.getElementById('go') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); run(0); } });
+})();
+</script>
+</body>
+</html>

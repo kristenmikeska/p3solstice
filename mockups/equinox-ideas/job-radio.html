@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phone-In</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Demo 97, strange jobs: screening calls for a late-night phone-in show on Port Island FM,
+     Equinox. The work: lines light up on the switchboard; pick up, read the caller, put them on air or hang up by the producer's
+     rules (sticky note). The show runs 23:00 to 2:00 and goes dead for the red hour. A ordinary (a friend calls in under a fake
+     name; the hour is just silence), B strange (line 5 lights in the red hour; there are four lines), C rare (a caller can see the
+     studio through the window, and the figure in the glass is closer every time she looks). The regular, "Night Owl" Mr. Fukami,
+     requests the same song for his daughter every week; Week changes his story. Pulled from games: call-screening / switchboard
+     desks (Papers Please's rules, Not For Broadcast, Night Call) and late-night-radio horror. Spoiler-free.
+     Art used as itself: eqx-well-broadcast-booth (a stand-in studio), Solar's and Yunjin's faces. ART TO MAKE labelled. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<link rel="stylesheet" href="job-kit.css?v=2">
+<style>
+.jk-bg { background-image: url(../../assets/femc/bg/eqx-well-broadcast-booth.webp); filter: brightness(.42) saturate(.8); }
+/* the studio window, top right */
+.win { position: absolute; z-index: 3; right: 4cqw; top: 15cqh; width: 26cqw; height: 34cqh; overflow: hidden; background: linear-gradient(#0d0406, #050102); border: .8cqh solid #2a0f12;
+  box-shadow: inset 0 0 4cqh #000; }
+.win::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(100deg, transparent 0 3cqw, rgba(246, 239, 233, .05) 3cqw 3.15cqw); animation: rain .6s linear infinite; }
+@keyframes rain { to { background-position: -3cqw 6cqh; } }
+.win b { position: absolute; left: 1cqw; top: 1cqh; z-index: 2; font: italic 800 1.5cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--ash); }
+.fig { position: absolute; z-index: 1; left: 50%; bottom: -2cqh; width: 8cqw; height: 20cqh; transform: translateX(-50%) scale(var(--s, .3)); transform-origin: 50% 100%; opacity: 0; transition: transform 1.2s var(--swing), opacity .6s; }
+.fig::before { content: ""; position: absolute; left: 28%; right: 28%; top: 0; height: 30%; border-radius: 50%; background: #000; }
+.fig::after { content: ""; position: absolute; left: 0; right: 0; top: 26%; bottom: 0; border-radius: 45% 45% 0 0; background: #000; }
+.fig.on { opacity: .95; }
+/* on-air light and meters */
+.onair { position: absolute; z-index: 5; left: 4cqw; top: 15cqh; padding: 1cqh 1.6cqw; border: .3cqh solid #3d1218; background: #120406; font: italic 900 3.4cqh/1 var(--loud); letter-spacing: .2em; color: #3d1218; }
+.onair.on { background: var(--red); color: var(--bone); border-color: var(--red2); box-shadow: 0 0 3cqh rgba(215, 16, 44, .7); }
+.vu { position: absolute; z-index: 5; left: 4cqw; top: 25cqh; display: flex; align-items: flex-end; gap: .4cqw; height: 9cqh; }
+.vu i { width: 1cqw; height: var(--v, 10%); background: linear-gradient(0deg, #8f0b1f, #ff5a5f); transition: height .12s; }
+.note { position: absolute; z-index: 5; left: 4cqw; top: 37cqh; width: 20cqw; padding: 1.2cqh 1.1cqw; background: #f3dcc4; color: #2a0a0c; transform: rotate(-2deg); box-shadow: .3cqh .6cqh 0 rgba(0, 0, 0, .4);
+  font: 600 1.9cqh/1.35 "Bradley Hand", "Segoe Print", cursive; }
+.note b { display: block; font: italic 900 1.7cqh/1 var(--loud); letter-spacing: .2em; color: var(--crim); margin-bottom: .6cqh; }
+/* switchboard */
+.board { position: absolute; z-index: 6; left: 27cqw; right: 33cqw; bottom: 3cqh; display: flex; gap: 1cqw; padding: 1.4cqh 1.2cqw; background: linear-gradient(#2a1416, #120607); border-top: .5cqh solid #4a1a1e; }
+.board button { flex: 1; padding: 1cqh 0 .8cqh; background: #1a0a0b; border: .2cqh solid #3d1218; text-align: center; }
+.board button i { display: block; width: 3.4cqh; height: 3.4cqh; margin: 0 auto .7cqh; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #3a1016, #120406); border: .2cqh solid #5a1019; }
+.board button span { font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; color: var(--ash); }
+.board button.ring i { animation: lamp .5s steps(2) infinite; }
+.board button.held i { background: radial-gradient(circle at 40% 35%, #ffd9b0, #c86a20); }
+.board button.five { display: none; } .board button.five.show { display: block; }
+@keyframes lamp { 50% { background: radial-gradient(circle at 40% 35%, #ffd9d6, var(--red)); box-shadow: 0 0 2cqh var(--red); } }
+/* the caller card */
+.call { position: absolute; z-index: 7; left: 27cqw; right: 33cqw; top: 15cqh; padding: 2cqh 1.8cqw; background: rgba(10, 3, 4, .94); border-left: .5cqw solid var(--red); opacity: 0; transform: translateY(2cqh); transition: .3s var(--spring); pointer-events: none; }
+.call.on { opacity: 1; transform: none; pointer-events: auto; }
+.call .ln { font: italic 800 1.7cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--red2); }
+.call h4 { margin: .6cqh 0 1cqh; font: italic 900 4.4cqh/1 var(--loud); text-transform: uppercase; }
+.call p { margin: 0 0 1.6cqh; min-height: 12cqh; font: 500 2.4cqh/1.42 var(--body); color: #efe3dd; }
+.call .acts { display: flex; gap: 1cqw; }
+.call .acts button { flex: 1; padding: 1.2cqh 0 1cqh; background: var(--deep); border: .2cqh solid var(--clot); font: italic 900 2.3cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%); }
+.call .acts button:hover, .call .acts button:focus-visible { background: var(--red); color: var(--ink); }
+.call .acts button.air:hover { background: var(--bone); }
+@media (max-width: 720px) {
+  .win { top: 9cqh; width: 40cqw; height: 18cqh; right: 2cqw; } .onair { top: 17cqh; left: 2cqw; font-size: 2.4cqh; } .vu { top: 23cqh; left: 2cqw; } .note { display: none; }
+  .board { left: 2cqw; right: 2cqw; flex-wrap: wrap; } .board button { flex: 1 1 18%; }
+  .call { left: 2cqw; right: 2cqw; top: 30cqh; } .call p { font-size: 2cqh; min-height: 0; } .call h4 { font-size: 3.2cqh; }
+}
+@media (prefers-reduced-motion: reduce) { .win::before, .board button.ring i { animation: none; } .board button.ring i { background: var(--red); } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 97 · strange jobs</span>
+  <h1>The phone-<span>in</span></h1>
+  <p>Screening calls for Port Island FM's late show. Lines light up; pick up, listen, put them on air or hang up by the producer's rules. The show goes dead for an hour at midnight. There are four lines.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" tabindex="0" aria-label="The switchboard. Click a ringing line, then On air or Hang up.">
+    <i class="jk-bg"></i>
+    <div class="win" id="win"><b>Studio window · the street</b><i class="fig" id="fig"></i></div>
+    <div class="onair" id="onair">On air</div>
+    <div class="vu" id="vu"></div>
+    <div class="note"><b>Producer’s rules</b>Requests and stories: yes.<br>Ads, selling things: no.<br>Kids after 11: no, they should be asleep.<br>Anyone angry: no.</div>
+    <div class="call" id="call"><span class="ln" id="cln"></span><h4 id="cnm"></h4><p id="ctx"></p>
+      <div class="acts"><button type="button" class="air" data-a="air">On air</button><button type="button" data-a="drop">Hang up</button></div></div>
+    <div class="board" id="board"></div>
+    <div class="jk-tag">Art used as itself: a broadcast booth backdrop as the studio stand-in. Art to make: the FM studio, DJ Mamo, the figure at the window</div>
+  </div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>A night job for Equinox at the small radio station on Port Island: Tuesday and Saturday, 23:00 to 2:00, ¥2,800 and <strong>Charm +1, Kindness +1</strong>. DJ Mamo runs the show; Solar runs the phones. The work is quick judgement: read each caller against the sticky note's rules, put the good ones through, hang up on the rest. The rules get one new line every few weeks. At midnight the transmitter, the meters and the phones all stop for the red hour.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>An ordinary shift.</strong> Six calls. One is a friend under a fake name (Yunjin, "Pancake from Gekkoukan"). The red hour is just an hour of dead air and a still meter.</li>
+      <li><b class="opt">B</b><strong>A strange shift.</strong> In the red hour, line 5 lights up. The board has four lines. The caller is somewhere where everyone is "in boxes" and it's very red; she wants a song.</li>
+      <li><b class="opt">C</b><strong>The rare one.</strong> A caller says he can see the studio from the street, the girl at the board. Every time Solar looks up, the figure in the rain-streaked window is closer. His last call is two words.</li>
+    </ul>
+    <p><strong>The regular, by week:</strong> "Night Owl", Mr. Fukami, requests the same song for his daughter every Tuesday. Week 1: she's thirty, works nights, listens on the bus. Week 4: his voice is younger, and his daughter is twelve now. Week 8: the daughter calls, asking for the song for her father, who stopped calling in when she was twelve. Week 12: both call at once, on lines 2 and 3.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art (6):</strong> the FM studio by night and in the red hour (2 backdrops; the Well's broadcast booth stands in here); DJ Mamo's faces (1 sheet); the studio window with the figure, far and close (2, transparent figure); a switchboard plate (drawn, optional).</p>
+    <p><strong>Code: small to medium.</strong> Calls as data (line, name, text, which rule, right answer); the rules note grows with the shift count; the red hour pauses the clock. Equinox-only job; variants by the rare roll; Mr. Fukami's stage from the shift count.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Should cast members call in more often (a friend a shift, each in their own fake name)?<br>2. Week 12: patch the two Fukamis together (they hear each other), or never let them connect?<br>3. Should Solar ever go on air herself, as a reward (a minute of her own show)?</div>
+  </div>
+</section>
+<script src="job-kit.js?v=1"></script>
+<script>
+(function () {
+  var F = document.getElementById('F'), k = null, Q = [], cur = null, n = 0, red = false, redDone = false, figS = 0, vuT = null;
+  var board = document.getElementById('board'), call = document.getElementById('call'), fig = document.getElementById('fig');
+  for (var i = 1; i <= 5; i++) { var b = document.createElement('button'); b.type = 'button'; b.dataset.l = i; if (i === 5) b.className = 'five'; b.innerHTML = '<i></i><span>Line ' + i + '</span>'; board.appendChild(b); }
+  var vu = document.getElementById('vu'); for (var j = 0; j < 10; j++) vu.appendChild(document.createElement('i'));
+  function meters(on) { clearInterval(vuT); [].forEach.call(vu.children, function (b) { b.style.setProperty('--v', on ? '40%' : '4%'); });
+    if (on && !k.RM.matches) vuT = setInterval(function () { [].forEach.call(vu.children, function (b, i) { b.style.setProperty('--v', (15 + Math.random() * (85 - i * 5)) + '%'); }); }, 140); }
+  function air(on) { document.getElementById('onair').classList.toggle('on', on); meters(on); }
+  var CALLS = {
+    base: [
+      { nm: 'Kenji, a taxi driver', t: 'Long-time listener. I just want to say the harbour looks beautiful tonight and play something slow for the night shift.', ok: true },
+      { nm: 'Mrs. Ozaki', t: 'Hello, yes, I sell water purifiers, and I think your listeners deserve to know about a special offer—', ok: false, why: 'Selling things' },
+      { nm: 'Daichi, 9', t: 'I’m not supposed to be up. Can you say hi to my mum? She drives the night bus.', ok: false, why: 'A kid, after eleven' },
+      { nm: 'A man, no name', t: 'You people play the same garbage every night. Put me on, I’ve got things to say about the mayor.', ok: false, why: 'Angry' },
+      { nm: 'Pancake from Gekkoukan', face: 'yunjin-equinox/happy', t: 'Hiii, first time caller, I want to request a song for my classmate who is screening these calls right now and should go to sleep.', ok: true },
+      { nm: 'Sachi, a nurse on break', t: 'I’m on the roof of the hospital with a can of coffee. Could Mamo read out a hello to everyone working tonight?', ok: true }
+    ],
+    fukami: {
+      '1': { nm: 'Night Owl (Mr. Fukami)', t: 'Evening, miss. The usual, if Mamo will. “A Lamp on the Harbour.” For my daughter. She’s thirty, works nights, listens on the bus.', ok: true },
+      '4': { nm: 'Night Owl (Mr. Fukami)', t: 'Evening. The usual. For my girl. She’s twelve now; she stays up for it, don’t tell her mother. (His voice is younger than last week. A lot younger.)', ok: true },
+      '8': { nm: 'Fukami Aiko', t: 'This is silly. My father used to call your show every Tuesday when I was twelve, for a song. He stopped. Could you play it for him? He might be listening somewhere.', ok: true },
+      '12': { nm: 'Night Owl (line 2) · Aiko (line 3)', t: 'Two lines, at the same minute. The same request. On line 2 a man says “for my daughter”; on line 3 a woman says “for my father”. Neither can hear the other.', ok: true, both: true }
+    }
+  };
+  function queue() {
+    var b = CALLS.base;
+    Q = [b[0], b[1], CALLS.fukami[k.w], k.v === 'A' ? b[4] : b[5], b[2], b[3]];
+  }
+  function ringNext() {
+    if (!k.on || red || !Q.length) return;
+    var free = [].filter.call(board.children, function (b) { return !b.classList.contains('ring') && !b.classList.contains('five'); });
+    var b = free[Math.floor(Math.random() * free.length)]; b.classList.add('ring'); b._c = Q.shift();
+  }
+  board.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || !k.on || !b.classList.contains('ring') || cur) return;
+    b.classList.remove('ring'); b.classList.add('held'); cur = b;
+    var c = b._c; document.getElementById('cln').textContent = 'Line ' + b.dataset.l + (red ? ' · 0:00' : '');
+    document.getElementById('cnm').textContent = c.nm; type(c.t); call.classList.add('on');
+    if (c.face) k.say('Yunjin', c.face, 'Don’t you dare hang up on me, Solar.'); else k.hush();
+  });
+  function type(t) {
+    var p = document.getElementById('ctx'), i = 0, g = k.alive(); p.textContent = '';
+    if (k.RM.matches) { p.textContent = t; return; }
+    (function go() { if (!g()) return; p.textContent = t.slice(0, i); if (i++ < t.length) setTimeout(go, 16); })();
+  }
+  call.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-a]'); if (!a || !cur) return;
+    var c = cur._c, onAir = a.dataset.a === 'air'; cur.classList.remove('held'); cur = null; call.classList.remove('on');
+    if (c.special) { c.special(onAir); return; }
+    if (onAir === c.ok) k.toast(onAir ? 'Through to Mamo' : 'Good call'); else k.toast(c.ok ? 'Mamo wanted that one' : 'Wrong call · ' + c.why, true);
+    if (onAir) { air(true); k.later(2200, function () { air(false); }); }
+    if (c.both) k.say('Solar', 'solar-equinox/serious', 'I put line 2 through. Line 3 goes quiet, then: “…Dad?” Then both lines are dead.');
+    n++; clock();
+    if (n === 3 && !redDone) { k.later(1500, redHour); return; }
+    if (n >= 6) { k.later(1500, finish); return; }
+    k.later(1400, ringNext);
+  });
+  function clock() { if (red) return; var m = n <= 3 && !redDone ? n / 3 * 58 : 60 + (n - 3) / 3 * 120; k.time(m / 180); k.pay(Math.round(2800 * n / 6 / 10) * 10); k.task('Calls screened · ' + n + ' / 6', n / 6); }
+  function redHour() {
+    red = true; k.clockWrong('0:00'); k.red(true); k.shake(); air(false);
+    k.say('Solar', 'solar-equinox/serious', 'Midnight. The meters drop flat. The transmitter, the phones, Mamo mid-word: all stopped. Port Island FM doesn’t exist for an hour.');
+    if (k.v === 'A') { k.later(6000, endRed); return; }
+    if (k.v === 'B') { k.later(3200, function () { var f = board.querySelector('.five'); f.classList.add('show', 'ring');
+      f._c = { nm: 'Line 5', t: 'Hello? Is the radio on? It’s very red here. Everyone’s in boxes, standing up, all down the street. I just want a song. Anything. Please put me on.', special: function (on) {
+        board.querySelector('.five').classList.remove('show');
+        if (on) { air(true); k.say('Solar', 'solar-equinox/surprised', 'The ON AIR light comes on. In the red hour. The meter moves to a song I can’t hear.'); k.later(3800, function () { air(false); endRed(); }); }
+        else { k.say('Solar', 'solar-equinox/serious', 'I hang up. Line 5 isn’t on the board anymore. It never was.'); k.later(2600, endRed); }
+      } }; k.say('Solar', 'solar-equinox/surprised', 'A lamp is blinking. Line 5. There are four lines.'); }); return; }
+    // C: the window
+    var steps = [['Line 1', 'I can see the studio from the street. The girl at the board. You’re wearing red.'], ['Line 2', 'You looked up. You didn’t see me. I’m by the lamppost.'], ['Line 3', 'Closer now. The glass is cold.'], ['Line 4', 'Turn around.']];
+    var si = 0;
+    function nextWin() {
+      if (si >= steps.length) return;
+      var b = board.children[si]; b.classList.add('ring');
+      b._c = { nm: 'No name', t: steps[si][1], special: function () {
+        figS = [.45, .75, 1.3, 2.2][si]; fig.classList.add('on'); fig.style.setProperty('--s', figS); k.shake(); si++;
+        if (si < steps.length) k.later(1600, nextWin);
+        else { k.flash(); k.later(400, function () { fig.classList.remove('on');
+          k.say('Solar', 'solar-equinox/surprised', 'I turn around. The studio is empty. Mamo is a coffin at the mic. The window behind me is just rain.', [['(Sit back down.)', endRed], ['(Lock the studio door.)', endRed]]); }); }
+      } };
+    }
+    k.later(2600, function () { k.say('Solar', 'solar-equinox/serious', 'A line is ringing. Phones don’t ring in this hour.'); nextWin(); });
+  }
+  function endRed() { if (!red) return; red = false; redDone = true; k.red(false); fig.classList.remove('on'); [].forEach.call(board.children, function (b) { b.classList.remove('ring', 'held'); }); clock(); k.hush(); k.later(900, ringNext); }
+  function finish() {
+    var lines = { A: 'Good ears, good hands. And tell your friend Pancake she’s banned. Lovingly.', B: 'Line 5? We had it taken out in ’98. Go home.', C: 'Someone was at the window? We’re on the fourth floor, kid.' };
+    k.end({ title: 'Show’s over', pay: 2800, raise: 'Raise 1 of 3 (+15%)', line: lines[k.v] });
+  }
+  k = JobKit({ frame: F,
+    job: { name: 'Phone screener', place: 'Port Island FM · late show', pay: 2800, stats: 'Charm +1 · Kindness +1', start: [23, 0], end: [2, 0], boss: 'DJ Mamo' },
+    shifts: [['A', 'A · Ordinary shift'], ['B', 'B · Strange shift'], ['C', 'C · The rare one']],
+    weeks: [['1', 'Week 1'], ['4', 'Week 4'], ['8', 'Week 8'], ['12', 'Week 12']],
+    start: { title: 'The phone-in', text: 'Six calls tonight, give or take. Read the producer’s rules. Put the good ones through.', hint: 'Click a blinking line · read · On air or Hang up' },
+    taskIdle: 'Calls screened · 0 / 6',
+    reset: function () { n = 0; red = false; redDone = false; cur = null; call.classList.remove('on'); fig.classList.remove('on'); [].forEach.call(board.children, function (b) { b.classList.remove('ring', 'held', 'show'); }); if (k) air(false); },
+    begin: function () { queue(); clock(); k.say('DJ Mamo', '', 'Good evening, Port Island, it’s eleven o’clock and you’re not asleep either. Lines are open.'); k.later(1800, ringNext); k.later(4200, k.hush); },
+    weekNote: function () { return { '1': 'Week 1 · Night Owl’s daughter is thirty. She listens on the bus.', '4': 'Week 4 · His voice was younger. His daughter is twelve now.', '8': 'Week 8 · Aiko called for her father. He stopped calling when she was twelve.', '12': 'Week 12 · Both lines at once. For a second, line 3 said “Dad?”' }[k.w]; } });
+  air(false);
+})();
+</script>
+</body>
+</html>

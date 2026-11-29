@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Flower Room</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Demo 96, strange jobs: the flower room at the funeral hall in Iwatodai, during an all-night
+     vigil, Equinox. The work: build each standing wreath to its order slip (click flowers into the ring, the counts must match),
+     pick the right name card, and keep the vigil's incense burning (it must not go out tonight). A ordinary (the name on a slip is
+     different when she looks back), B strange (flowers wilt toward the hall door, the smoke bends that way, a red spider lily
+     nobody ordered), C rare (in the red hour the vigil hall fills with coffins, one per mourner, and one is open and empty). The
+     regular, Ms. Yae, comes to every wake whoever's it is; Week changes her story. Pulled from games: flower-arranging / order
+     matching (the florist minigames of life sims, Cooking Mama's recipe cards) with a Japanese wake's incense vigil. Spoiler-free.
+     Art used as itself: eqx-funeral-hall, eqx-meeting-hall-night (tinted), Solar's faces. ART TO MAKE labelled. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<link rel="stylesheet" href="job-kit.css?v=2">
+<style>
+.jk-bg { background-image: url(../../assets/femc/bg/eqx-funeral-hall.webp); filter: brightness(.38) saturate(.7); }
+.bench { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 30cqh; background: linear-gradient(#2a1512, #120806); border-top: .5cqh solid #3d2219; }
+/* the wreath */
+.ring { position: absolute; z-index: 5; left: 32cqw; top: 16cqh; width: 36cqh; height: 36cqh; border-radius: 50%; border: 2cqh solid #1f3a22; filter: saturate(.35) brightness(.7);
+  box-shadow: inset 0 0 0 .4cqh #0d1a0e, 0 0 4cqh rgba(0, 0, 0, .6); transition: transform .5s var(--spring); }
+.ring.out { transform: translateX(60cqw) rotate(30deg); opacity: 0; transition: transform .7s var(--swing), opacity .7s; }
+.ring .slot { position: absolute; left: 50%; top: 50%; width: 9cqh; height: 9cqh; margin: -4.5cqh; border-radius: 50%; transform: rotate(var(--a)) translateY(-15cqh) rotate(calc(-1 * var(--a))); }
+.ring .slot.f { animation: pop .35s var(--spring); }
+@keyframes pop { from { transform: rotate(var(--a)) translateY(-15cqh) rotate(calc(-1 * var(--a))) scale(.2); } }
+.fw { border-radius: 50%; }
+.fw.kiku { background: repeating-conic-gradient(#f6efe9 0 10deg, #d9cdc4 10deg 20deg); box-shadow: inset 0 0 0 1.6cqh rgba(246, 239, 233, .4); }
+.fw.lily { background: radial-gradient(circle, #8f0b1f 0 12%, transparent 13%), conic-gradient(from 30deg, #fff7ee 0 55deg, #e8dccf 55deg 65deg, #fff7ee 65deg 115deg, #e8dccf 115deg 125deg, #fff7ee 125deg 175deg, #e8dccf 175deg 185deg, #fff7ee 185deg 235deg, #e8dccf 235deg 245deg, #fff7ee 245deg 295deg, #e8dccf 295deg 305deg, #fff7ee 305deg); }
+.fw.carn { background: repeating-radial-gradient(circle, #d7102c 0 .6cqh, #8f0b1f .6cqh 1cqh); }
+.fw.spider { background: radial-gradient(circle, #ff5a5f 0 18%, transparent 19%), repeating-conic-gradient(#d7102c 0 6deg, transparent 6deg 30deg); }
+.fw.wilt { filter: grayscale(.8) brightness(.5); transform: rotate(var(--a)) translateY(-15cqh) rotate(calc(-1 * var(--a))) scale(.8) translateY(1cqh); transition: filter 2s, transform 2s; }
+/* buckets */
+.buckets { position: absolute; z-index: 6; left: 3cqw; bottom: 3cqh; display: flex; gap: 1.2cqw; }
+.buckets button { width: 12cqw; padding: 1cqh .6cqw .8cqh; background: rgba(10, 3, 4, .85); border: .2cqh solid var(--clot); text-align: center; }
+.buckets button i { display: block; width: 7cqh; height: 7cqh; margin: 0 auto .6cqh; }
+.buckets button span { font: italic 800 1.9cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; }
+.buckets button:hover, .buckets button:focus-visible { border-color: var(--red); background: var(--blood); }
+.buckets .clr { width: 8cqw; align-self: stretch; font: italic 900 2cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; color: var(--ash); }
+/* the order slip */
+.slip { position: absolute; z-index: 6; right: 3cqw; top: 14cqh; width: 25cqw; padding: 1.6cqh 1.4cqw; background: #f1e9df; color: #1a0608; transform: rotate(1.5deg); box-shadow: .4cqh .8cqh 0 rgba(0, 0, 0, .45); }
+.slip h4 { margin: 0 0 .8cqh; font: italic 900 2cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--crim); }
+.slip p { margin: 0 0 .5cqh; font: 600 2.1cqh/1.3 var(--body); }
+.slip p.ok { color: #1f5b2a; text-decoration: line-through; } .slip p.bad { color: var(--crim); }
+.slip .nm { margin-top: 1cqh; padding-top: .8cqh; border-top: .15cqh dashed #b9a79d; font: italic 600 2.3cqh/1.2 "Bradley Hand", "Segoe Print", cursive; transition: filter .4s; }
+.slip .nm.swap { animation: swap 1s; }
+@keyframes swap { 40% { filter: blur(.6cqh); opacity: .3; } }
+.names { position: absolute; z-index: 7; left: 30cqw; top: 56cqh; display: none; gap: 1cqw; }
+.names.on { display: flex; }
+.names button { padding: 1.2cqh 1.4cqw; background: #f6efe9; color: #1a0608; font: italic 600 2.4cqh/1 "Bradley Hand", "Segoe Print", cursive; clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%); }
+.names button:hover, .names button:focus-visible { background: var(--red); color: var(--bone); }
+/* incense */
+.inc { position: absolute; z-index: 6; left: 4cqw; top: 15cqh; width: 18cqw; padding: 1.2cqh 1.2cqw; background: rgba(10, 3, 4, .8); border-left: .4cqw solid var(--crim); }
+.inc b { display: block; font: italic 800 1.7cqh/1 var(--loud); letter-spacing: .22em; text-transform: uppercase; color: var(--ash); }
+.inc .stick { position: relative; height: 16cqh; margin: 1cqh 0; }
+.inc .stick i { position: absolute; left: 50%; bottom: 0; width: .5cqw; height: var(--h, 100%); background: #7a4c3a; transform: translateX(-50%); }
+.inc .stick i::after { content: ""; position: absolute; left: -.2cqw; top: -.6cqh; width: .9cqw; height: .9cqw; border-radius: 50%; background: #ff6b4a; box-shadow: 0 0 1cqh #ff6b4a; }
+.inc .smoke { position: absolute; left: 50%; bottom: var(--h, 100%); width: 2cqw; height: 9cqh; margin-left: -1cqw; background: linear-gradient(transparent, rgba(246, 239, 233, .25)); filter: blur(.6cqh); transform-origin: 50% 100%; animation: smoke 3s ease-in-out infinite; }
+.frame.bend .inc .smoke { animation: none; transform: rotate(60deg) scaleY(1.6); transition: transform 3s; }
+@keyframes smoke { 50% { transform: skewX(14deg) scaleY(1.1); } }
+.inc.out .stick i::after { background: #333; box-shadow: none; } .inc.out .smoke { opacity: 0; }
+.inc button { width: 100%; padding: .9cqh 0; background: var(--deep); border: .2cqh solid var(--clot); font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; }
+.inc button:hover, .inc button:focus-visible { background: var(--red); color: var(--ink); }
+/* finished wreaths */
+.row { position: absolute; z-index: 4; right: 3cqw; bottom: 3cqh; display: flex; gap: 1cqw; }
+.row i { width: 7cqh; height: 7cqh; border-radius: 50%; border: 1cqh solid #1f3a22; background: radial-gradient(circle, transparent 40%, #f6efe9 42%); filter: saturate(.4); animation: pop2 .4s var(--spring); }
+@keyframes pop2 { from { transform: scale(0); } }
+/* the red hour hall */
+.hall { position: absolute; inset: 0; z-index: 24; display: flex; align-items: flex-end; justify-content: center; gap: 2cqw; padding-bottom: 18cqh; pointer-events: none; opacity: 0; transition: opacity 1s;
+  background: url(../../assets/femc/bg/eqx-meeting-hall-night.webp) center / cover; }
+.hall::before { content: ""; position: absolute; inset: 0; background: rgba(42, 5, 9, .55); }
+.hall.on { opacity: 1; }
+.hall i { position: relative; width: 6cqw; height: 34cqh; background: linear-gradient(90deg, #1a0508, #6a1420 50%, #160407); clip-path: polygon(26% 0, 74% 0, 100% 19%, 84% 100%, 16% 100%, 0 19%);
+  filter: drop-shadow(0 0 2cqh rgba(215, 16, 44, .7)); opacity: 0; transform: translateY(4cqh); transition: opacity .6s, transform .6s var(--spring); }
+.hall i.up { opacity: 1; transform: none; }
+.hall i.open { background: linear-gradient(90deg, #050102, #120406 50%, #050102); box-shadow: inset 0 0 0 .5cqh #6a1420; }
+.hall i.open::after { content: ""; position: absolute; right: -60%; top: 0; width: 100%; height: 100%; background: linear-gradient(90deg, #4a0a12, #8f0b1f); clip-path: inherit; transform: rotate(12deg); transform-origin: 0 100%; }
+@media (max-width: 720px) {
+  .ring { left: 22cqw; top: 30cqh; width: 28cqh; height: 28cqh; } .ring .slot { width: 7cqh; height: 7cqh; margin: -3.5cqh; transform: rotate(var(--a)) translateY(-11.5cqh) rotate(calc(-1 * var(--a))); }
+  .slip { top: 9cqh; width: 46cqw; right: 2cqw; } .inc { top: 17cqh; width: 26cqw; left: 2cqw; } .inc .stick { height: 8cqh; }
+  .buckets { left: 2cqw; right: 2cqw; flex-wrap: wrap; } .buckets button { width: 21cqw; } .buckets button i { width: 5cqh; height: 5cqh; }
+  .names { left: 2cqw; right: 2cqw; top: 62cqh; flex-wrap: wrap; } .row { bottom: 20cqh; } .hall i { width: 12cqw; height: 26cqh; }
+}
+@media (prefers-reduced-motion: reduce) { .inc .smoke { animation: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 96 · strange jobs</span>
+  <h1>The flower <span>room</span></h1>
+  <p>The back room of the funeral hall during an all-night vigil. Build each standing wreath to its order slip, pick the right name card, and keep the incense burning in the hall: it must not go out tonight.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" tabindex="0" aria-label="The flower room. Click flowers into the wreath to match the slip.">
+    <i class="jk-bg"></i><i class="bench"></i>
+    <div class="ring" id="ring"></div>
+    <div class="slip" id="slip"><h4>Order · standing wreath</h4><div id="sl"></div><div class="nm" id="nm"></div></div>
+    <div class="names" id="names"></div>
+    <div class="inc" id="inc"><b>Vigil incense · the hall</b><div class="stick"><i id="stk"></i><span class="smoke"></span></div><button type="button" id="relight">Light a new stick</button></div>
+    <div class="buckets" id="bk"></div>
+    <div class="row" id="row"></div>
+    <div class="hall" id="hall"></div>
+    <div class="jk-tag">Art used as itself: the funeral hall and the meeting hall. Art to make: Ms. Yae (faces), the flower room, the vigil hall, flower sprites</div>
+  </div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>An evening job for Equinox at the funeral hall by the Iwatodai strip: whenever there's a vigil (two or three nights a week, the board at the station lists them), 20:00 to 2:00, ¥3,000 and <strong>Kindness +1, Proficiency +1</strong>. The director's wife runs the flower room and doesn't talk much. The work is the minigame: each order slip lists the flowers, the wreath has eight places, the name card must match. The incense in the hall burns down while she works; if it goes out, the family notices.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>An ordinary shift.</strong> Three wreaths. On one, the name on the slip is different when she looks back at it. The card she already wrote matches the new name.</li>
+      <li><b class="opt">B</b><strong>A strange shift.</strong> Flowers wilt in the ring when they face the hall door. The incense smoke bends toward the door and stays bent. A red spider lily is in the bucket. Nobody ordered it, and the slip now asks for one.</li>
+      <li><b class="opt">C</b><strong>The rare one.</strong> In the red hour she carries the last wreath into the vigil hall. Every mourner is a coffin now, standing in rows. There is one more coffin than there were mourners, and its lid is open, and it's empty.</li>
+    </ul>
+    <p><strong>The regular, by week:</strong> Ms. Yae comes to every wake, whoever's, and signs every book. Week 1: "Somebody should come." Week 4: her name is already in tomorrow's guestbook, in her hand. Week 8: an order slip for her own wake, flowers she chose, placed by herself. Week 12: she's in the flower room helping build it, and she likes the lilies best. The week after, she's signing other books again.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art (7):</strong> Ms. Yae's faces (1 sheet); the flower room (1 backdrop); the vigil hall by night and in the red hour (2 backdrops); flower sprites for the ring, five kinds plus wilted (1 sheet, transparent); a CG of the coffin rows with the open one (1); the director's wife's faces (1 sheet, optional).</p>
+    <p><strong>Code: medium.</strong> A shift screen with the ring, buckets, slip and incense timer; orders as data (an order is counts + a name); Equinox-only job; vigil nights from the calendar. Variants by the job's rare roll; Ms. Yae's stage from the shift count.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Should Solar ever find a name she knows on a slip (a townsperson from another job), or keep it strangers only?<br>2. Ms. Yae's week 12: keep her coming back forever (A), or let her stop after her wake (B)?<br>3. Spider lilies: rare and creepy (as here), or never in a funeral room at all?</div>
+  </div>
+</section>
+<script src="job-kit.js?v=1"></script>
+<script>
+(function () {
+  var F = document.getElementById('F'), k = null;
+  var KINDS = { kiku: 'Chrysanthemum', lily: 'White lily', carn: 'Red carnation', spider: 'Spider lily' };
+  var ring = document.getElementById('ring'), slots = [], put = [], oi = 0, burn = 100, step = 'build', redDone = false;
+  for (var i = 0; i < 8; i++) { var s = document.createElement('i'); s.className = 'slot'; s.style.setProperty('--a', (i * 45) + 'deg'); ring.appendChild(s); slots.push(s); }
+  var bk = document.getElementById('bk');
+  ['kiku', 'lily', 'carn', 'spider'].forEach(function (x) { var b = document.createElement('button'); b.type = 'button'; b.dataset.k = x; b.innerHTML = '<i class="fw ' + x + '"></i><span>' + KINDS[x] + '</span>'; bk.appendChild(b); });
+  var clr = document.createElement('button'); clr.type = 'button'; clr.className = 'clr'; clr.textContent = 'Clear'; bk.appendChild(clr);
+  var ORD = [{ c: { kiku: 4, lily: 2, carn: 2 }, n: 'Hamada Tsuneo', alt: ['Hamada Tsuneko', 'Hamano Tsuneo'] },
+             { c: { kiku: 6, lily: 2 }, n: 'Ogura Fumie', alt: ['Ogura Fumiko', 'Okura Fumie'] },
+             { c: { kiku: 4, carn: 4 }, n: 'Hamada Tsuneo', alt: ['Hamada Tsuneko', 'Takeda Tsuneo'] }];
+  var order;
+  function counts() { var c = {}; put.forEach(function (x) { c[x] = (c[x] || 0) + 1; }); return c; }
+  function paintSlip() {
+    var c = counts(), h = '';
+    Object.keys(order.c).forEach(function (x) { var have = c[x] || 0, cls = have === order.c[x] ? 'ok' : have > order.c[x] ? 'bad' : ''; h += '<p class="' + cls + '">' + KINDS[x] + ' × ' + order.c[x] + ' <small>(' + have + ')</small></p>'; });
+    document.getElementById('sl').innerHTML = h; document.getElementById('nm').textContent = 'Card: ' + order.n;
+  }
+  function load() {
+    order = JSON.parse(JSON.stringify(ORD[oi]));
+    if (oi === 1 && k.w === '8') { order.n = 'Yae Morimoto'; order.alt = ['Yae Morita', 'Mie Morimoto']; order.c = { lily: 6, kiku: 2 }; }
+    if (oi === 2 && k.v === 'B') order.c = { kiku: 4, carn: 3, spider: 1 };
+    put = []; slots.forEach(function (s) { s.className = 'slot'; }); ring.classList.remove('out'); step = 'build'; paintSlip();
+    document.getElementById('names').classList.remove('on');
+  }
+  bk.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || !k.on || step !== 'build') return;
+    if (b.classList.contains('clr')) { put = []; slots.forEach(function (s) { s.className = 'slot'; }); paintSlip(); return; }
+    if (put.length >= 8) return;
+    var x = b.dataset.k, s = slots[put.length]; put.push(x); s.className = 'slot fw f ' + x;
+    if (k.v === 'B' && (put.length === 4 || put.length === 5)) k.later(1200, function () { s.classList.add('wilt'); if (put.length < 8) k.toast('It wilted, facing the door', true); });
+    if (k.v === 'A' && oi === 1 && k.w !== '8' && put.length === 3) k.later(600, function () { var n = document.getElementById('nm'); order.n = 'Ogura Fumiko'; order.alt = ['Ogura Fumie', 'Okura Fumiko']; n.classList.add('swap'); paintSlip(); if (step === 'name') check(); k.say('Solar', 'solar-equinox/serious', 'The name on the slip just… It said Fumie. I’m sure it said Fumie.'); });
+    paintSlip();
+    if (put.length === 8) check();
+  });
+  function check() {
+    var c = counts(), ok = Object.keys(order.c).every(function (x) { return (c[x] || 0) === order.c[x]; });
+    if (!ok) { k.toast('Doesn’t match the slip', true); return; }
+    step = 'name'; var nb = document.getElementById('names'); nb.innerHTML = '';
+    [order.n].concat(order.alt).sort(function () { return Math.random() - .5; }).forEach(function (n) { var b = document.createElement('button'); b.type = 'button'; b.textContent = n; nb.appendChild(b); });
+    nb.classList.add('on');
+  }
+  document.getElementById('names').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || step !== 'name') return;
+    if (b.textContent !== order.n) { k.toast('Wrong name on the card', true); return; }
+    step = 'done'; document.getElementById('names').classList.remove('on'); ring.classList.add('out');
+    var w = document.createElement('i'); document.getElementById('row').appendChild(w); oi++; clock();
+    if (oi === 1) week();
+    if (oi === 2 && !redDone) { k.later(900, redHour); return; }
+    if (oi >= 3) { k.later(800, finish); return; }
+    k.later(800, load);
+  });
+  document.getElementById('relight').addEventListener('click', function () { if (!k.on) return; burn = 100; document.getElementById('inc').classList.remove('out'); k.toast('New incense lit'); });
+  function tick() {
+    if (!k.on) return; burn = Math.max(0, burn - (k.v === 'B' ? 3.2 : 2.4));
+    document.getElementById('stk').parentNode.parentNode.style.setProperty('--h', Math.max(8, burn) + '%');
+    if (burn === 0 && !document.getElementById('inc').classList.contains('out')) { document.getElementById('inc').classList.add('out'); k.toast('The incense went out', true); }
+    k.later(1000, tick);
+  }
+  function clock() { var m = oi < 2 || redDone ? (oi < 2 ? oi / 2 * 230 : 240 + (oi - 1) * 60) : null; if (m != null) k.time(m / 360); k.pay(Math.round(3000 * oi / 3 / 10) * 10); k.task('Wreaths for the vigil · ' + oi + ' / 3', oi / 3); }
+  function redHour() {
+    k.clockWrong('0:00'); k.red(true); k.shake();
+    if (k.v !== 'C') {
+      k.say('Solar', 'solar-equinox/neutral', 'Midnight. The red hour. The candles in the hall don’t flicker. I keep working; nobody out there will notice the time.');
+      k.later(4500, function () { redDone = true; k.red(false); clock(); load(); }); return;
+    }
+    k.say('Solar', 'solar-equinox/serious', 'The last wreath goes in the hall. It’s midnight. I carry it in anyway.');
+    var hall = document.getElementById('hall'); hall.innerHTML = ''; for (var i = 0; i < 7; i++) hall.appendChild(document.createElement('i'));
+    k.later(1800, function () {
+      hall.classList.add('on');
+      [].forEach.call(hall.children, function (c, i) { k.later(500 + i * 450, function () { c.classList.add('up'); }); });
+      k.later(500 + 7 * 450 + 600, function () { hall.children[6].classList.add('open'); k.shake(); k.flash();
+        k.say('Solar', 'solar-equinox/surprised', 'Six mourners came tonight. There are seven coffins standing in the rows. The last one is open. There’s nobody in it.', [
+          ['(Set the wreath beside the empty one.)', function () { leave('I set it down. When I look back from the door, the lid is shut.'); }],
+          ['(Back out of the hall.)', function () { leave('In the flower room, the slip for the last wreath has a seventh name on it, in pencil, still wet.'); }]]); });
+    });
+  }
+  function leave(t) { k.say('Solar', 'solar-equinox/serious', t); k.later(2400, function () { document.getElementById('hall').classList.remove('on'); redDone = true; k.red(false); clock(); load(); }); }
+  function week() {
+    var w = k.w;
+    if (w === '1') k.say('Ms. Yae', '', 'Oh, the new girl. I come to all of them, dear. Somebody should. Is that kiku? Good. He liked plain things, I think.');
+    if (w === '4') k.say('Solar', 'solar-equinox/serious', 'Tomorrow’s guestbook is on the table. The first line is already signed. Yae Morimoto, in a careful hand.');
+    if (w === '8') k.say('Solar', 'solar-equinox/serious', 'The next slip is for Yae Morimoto. Lilies, six. Placed in person, this afternoon, by Yae Morimoto.');
+    if (w === '12') k.say('Ms. Yae', '', 'Let me help with that one. I chose the lilies myself, you know. I always liked the lilies best.');
+  }
+  function finish() {
+    var lines = { A: 'Three wreaths, the right names. That is the whole job. Thank you.', B: 'Leave the lily. No, don’t throw it out. Leave it.', C: 'Seven? There were six. Go home. I’ll count again in the morning.' };
+    k.end({ title: 'Three wreaths', pay: 3000, raise: 'Raise 1 of 3 (+15%)', line: lines[k.v] });
+  }
+  k = JobKit({ frame: F,
+    job: { name: 'Flower room', place: 'Funeral hall · Iwatodai', pay: 3000, stats: 'Kindness +1 · Proficiency +1', start: [20, 0], end: [2, 0], boss: 'The director’s wife' },
+    shifts: [['A', 'A · Ordinary shift'], ['B', 'B · Strange shift'], ['C', 'C · The rare one']],
+    weeks: [['1', 'Week 1'], ['4', 'Week 4'], ['8', 'Week 8'], ['12', 'Week 12']],
+    start: { title: 'The flower room', text: 'Three standing wreaths for tonight’s vigil. Eight flowers each, to the slip. Keep the hall’s incense lit.', hint: 'Click a bucket to add a flower · match the slip · pick the name card · relight the incense' },
+    taskIdle: 'Wreaths for the vigil · 0 / 3',
+    reset: function () { oi = 0; burn = 100; redDone = false; document.getElementById('row').innerHTML = ''; document.getElementById('hall').className = 'hall'; document.getElementById('inc').classList.remove('out'); F.classList.remove('bend');
+      order = ORD[0]; put = []; slots.forEach(function (s) { s.className = 'slot'; }); paintSlip(); document.getElementById('stk').parentNode.parentNode.style.setProperty('--h', '100%'); },
+    begin: function () { load(); clock(); tick(); if (k.v === 'B') F.classList.add('bend'); k.say('Solar', 'solar-equinox/neutral', 'Eight o’clock. Three slips on the hook. The incense in the hall is new.'); k.later(3000, k.hush); },
+    weekNote: function () { return { '1': 'Week 1 · Ms. Yae signs every book. “Somebody should come.”', '4': 'Week 4 · Her name is already in tomorrow’s guestbook.', '8': 'Week 8 · You built the wreath for her wake. She ordered it herself.', '12': 'Week 12 · She helped build it. Next week she’s signing other books again.' }[k.w]; } });
+})();
+</script>
+</body>
+</html>

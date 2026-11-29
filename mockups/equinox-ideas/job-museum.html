@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Model Town</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Demo 101, strange jobs: night watch at the small city history museum on Port Island,
+     Equinox. The centrepiece is a big model of the town as it was (the station, the school, the shrine, the dorm's street, the
+     pier, the museum itself). The work: three rounds a night with a torch; compare the model with the photo taken at the start
+     of the shift and mark what has changed. A ordinary (a window lit, a lamp post moved), B strange (a tiny figure walks a
+     little further toward the dorm's street every round), C rare (in the red hour there's a tiny night guard with a torch in the
+     model museum, and a tiny figure right behind her). The regular, Mr. Moriya the day curator, leaves notes on the clipboard;
+     Week changes his story. Pulled from games: spot-the-difference / anomaly hunts (I'm on Observation Duty, the Exit 8) and the
+     haunted-museum night watch. Spoiler-free. Art used as itself: Solar's faces; the model is drawn. ART TO MAKE labelled. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<link rel="stylesheet" href="job-kit.css?v=2">
+<style>
+.jk-bg { background: radial-gradient(ellipse at 50% 40%, #2a1214, #0a0304 70%); filter: none; }
+.frame.jk-red .jk-bg { filter: none; background: radial-gradient(ellipse at 50% 40%, #5a0a14, #120304 70%); }
+.dio { position: absolute; z-index: 4; left: 26cqw; right: 3cqw; top: 13cqh; bottom: 5cqh; background: linear-gradient(#2d2a22, #1d1a15); border: 1.2cqh solid #3b2418; box-shadow: 0 2cqh 4cqh rgba(0, 0, 0, .7); cursor: crosshair; }
+.dio svg { width: 100%; height: 100%; display: block; }
+.frame.jk-red .dio svg { filter: sepia(1) hue-rotate(-50deg) saturate(3) brightness(.75); }
+.dio .mark { fill: none; stroke: var(--red2); stroke-width: 1; stroke-dasharray: 2 1; animation: mk .4s var(--spring); }
+@keyframes mk { from { r: 14; opacity: 0; } }
+.torch { position: absolute; inset: 0; z-index: 6; pointer-events: none;
+  background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), rgba(10, 3, 4, 0) 0 9cqw, rgba(10, 3, 4, .55) 13cqw, rgba(5, 1, 2, .85) 22cqw); }
+.frame:not(.jk-on) .torch { background: rgba(5, 1, 2, .4); }
+/* the side: photo, clipboard */
+.side { position: absolute; z-index: 7; left: 3cqw; top: 13cqh; bottom: 5cqh; width: 21cqw; display: flex; flex-direction: column; gap: 1.4cqh; }
+.photo { padding: 1cqh 1cqh 3.4cqh; background: #f1ebe4; transform: rotate(-2deg); box-shadow: .4cqh .8cqh 0 rgba(0, 0, 0, .5); position: relative; }
+.photo .ph { aspect-ratio: 200 / 110; background: #1d1a15; overflow: hidden; } .photo .ph svg { width: 100%; height: 100%; display: block; filter: sepia(.4) contrast(1.1); }
+.photo b { position: absolute; left: 1cqh; bottom: .8cqh; font: italic 600 1.8cqh/1 "Bradley Hand", "Segoe Print", cursive; color: #2a0a0c; }
+.clip { flex: 1; padding: 1.2cqh 1cqw; background: #e9dfd8; color: #1a0608; border-top: 1.4cqh solid #4a2c1e; font: 600 1.85cqh/1.35 "Bradley Hand", "Segoe Print", cursive; overflow: hidden; }
+.clip h4 { margin: 0 0 .6cqh; font: italic 900 1.7cqh/1 var(--loud); letter-spacing: .22em; text-transform: uppercase; color: var(--crim); }
+.clip p { margin: 0 0 .6cqh; } .clip .sig { color: #6a5652; }
+.side .same { padding: 1.1cqh 0 .9cqh; background: var(--deep); border: .2cqh solid var(--clot); font: italic 900 2.1cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; }
+.side .same:hover, .side .same:focus-visible { background: var(--bone); color: var(--ink); }
+@media (max-width: 720px) {
+  .dio { left: 2cqw; right: 2cqw; top: 43cqh; bottom: 17cqh; } .side { left: 2cqw; right: 2cqw; top: 9cqh; bottom: auto; width: auto; flex-direction: row; height: 26cqh; }
+  .photo { width: 46%; padding-bottom: 3cqh; } .clip { font-size: 1.5cqh; } .side .same { position: absolute; left: 0; right: 0; top: 27.5cqh; }
+}
+@media (prefers-reduced-motion: reduce) { .dio .mark { animation: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 101 · strange jobs</span>
+  <h1>The model <span>town</span></h1>
+  <p>Night watch at the city history museum. Its pride is a big model of the town as it was. Three rounds a night with a torch: compare the model with the photo from the start of the shift and mark what's changed. Nothing should have.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" tabindex="0" aria-label="The model town. Click what has changed since the photo, or Nothing's changed.">
+    <i class="jk-bg"></i>
+    <div class="dio" id="dio"></div>
+    <i class="torch"></i>
+    <div class="side">
+      <div class="photo"><div class="ph" id="ph"></div><b id="phl">22:00 · start of shift</b></div>
+      <div class="clip"><h4>Watch log · notes</h4><div id="clip"></div></div>
+      <button type="button" class="same" id="same">Done · nothing else</button>
+    </div>
+    <div class="jk-tag">Drawn model (stand-in). Art to make: the diorama hall, the model town in detail (day / night / red), Mr. Moriya (faces), the tiny figures</div>
+  </div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>A night job for Equinox at the small history museum by the Port Island monorail: Thursday and Sunday, 22:00 to 3:00, ¥3,000 and <strong>Knowledge +1, Courage +1</strong>. The museum is two rooms and one very large model of the town in the old days, built by volunteers over thirty years. The work: three rounds with a torch; at each, check the model against the photo the guard takes when the shift starts, mark anything changed, sign the log.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>An ordinary shift.</strong> Small things. A window lit in a house with no bulbs. A lamp post a centimetre from its glue mark. The pier's little boat gone, then back.</li>
+      <li><b class="opt">B</b><strong>A strange shift.</strong> A tiny figure by the model station is a little further up the dorm's street every round, until it is standing at the model dorm's door. The real dorm's door is where Solar sleeps.</li>
+      <li><b class="opt">C</b><strong>The rare one.</strong> In the red hour the model museum has a tiny night guard in it, holding a tiny torch. On the last round there's a tiny figure right behind her. Solar turns around.</li>
+    </ul>
+    <p><strong>The regular, by week:</strong> Mr. Moriya, the day curator, leaves notes on the clipboard. Week 1: "Please don't touch the model. It's settling." Week 4: "Count the people in the old town. There should be forty-one." Week 8: he's on leave; his note is in the model museum, folded tiny, and a tiny man in glasses stands at its door. Week 12: he's back, and says he spent two weeks somewhere very small and very quiet.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art (8):</strong> the diorama hall by night and in the red hour (2 backdrops); the model town top-down, painted, with each building separate (1 base + 1 sheet of parts, transparent); tiny figures, including the guard and Mr. Moriya (1 sheet); Mr. Moriya's faces (1 sheet); a CG of Solar turning around in the hall (1); the start-of-shift photo frame (drawn).</p>
+    <p><strong>Code: medium.</strong> The model as layered parts with positions; each round picks changes from a pool (rare ones for B / C, never the same pair twice running); a click near a changed part marks it. Equinox-only job; variants by the rare roll; Mr. Moriya's stage from the shift count. Pairs with "Same hallway" (anomaly spotting) but static and slow.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Should the model show places from Solar's other lives (a tiny Syracuse quad, a tiny Incheon gate) as rare changes?<br>2. How many rounds a night: three (as here) or one long one?<br>3. Week 12: is Mr. Moriya fine, or is there one more tiny man in glasses on the model now?</div>
+  </div>
+</section>
+<script src="job-kit.js?v=1"></script>
+<script>
+(function () {
+  var F = document.getElementById('F'), k = null, ns = 'http://www.w3.org/2000/svg';
+  var dio = document.getElementById('dio'), ph = document.getElementById('ph');
+  // the model: buildings, roads, figures (viewBox 200 x 110)
+  var BASE = '<svg viewBox="0 0 200 110" xmlns="' + ns + '">' +
+    '<path d="M0 72 H200 M38 0 V110 M128 0 V110 M38 40 H128" stroke="#4a4236" stroke-width="5" fill="none"/>' +
+    '<path d="M150 96 Q175 86 200 90 V110 H150 Z" fill="#1a1410"/>' +
+    b('station', 6, 58, 26, 12, 'Station') + b('school', 48, 10, 40, 22, 'School') + b('shrine', 140, 8, 22, 18, 'Shrine') + b('dorm', 98, 48, 22, 18, 'Dorm') + b('museum', 52, 80, 26, 16, 'Museum') + b('pier', 160, 74, 30, 10, 'Pier') +
+    '<rect id="dormwin" x="102" y="54" width="4" height="4" fill="#120c08"/><rect x="112" y="54" width="4" height="4" fill="#120c08"/>' +
+    '<g id="lamp"><rect x="92" y="64" width="1.2" height="7" fill="#8d8582"/><circle cx="92.6" cy="64" r="1.4" fill="#e9dfd8"/></g>' +
+    '<g id="boat"><path d="M168 98 h12 l-2 3 h-8 z" fill="#e9dfd8"/></g>' +
+    fig('f1', 20, 76) + fig('f2', 150, 32) + fig('f3', 178, 88) +
+    '<g id="extra"></g></svg>';
+  function b(id, x, y, w, h, t) { return '<g id="' + id + '"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="#5a4a3e" stroke="#2a2018" stroke-width=".6"/><path d="M' + (x - 1) + ' ' + y + ' L' + (x + w / 2) + ' ' + (y - 5) + ' L' + (x + w + 1) + ' ' + y + ' Z" fill="#6a1420"/><text x="' + (x + w / 2) + '" y="' + (y + h + 4.5) + '" font-size="3.2" text-anchor="middle" fill="#9a7f7c" font-family="Barlow Condensed, sans-serif" letter-spacing=".3">' + t + '</text></g>'; }
+  function fig(id, x, y, c) { return '<g id="' + id + '" transform="translate(' + x + ' ' + y + ')"><circle cx="0" cy="-3.2" r="1.1" fill="' + (c || '#e9dfd8') + '"/><rect x="-.9" y="-2.2" width="1.8" height="3" rx=".6" fill="' + (c || '#e9dfd8') + '"/></g>'; }
+  var round = 0, found = 0, changes = [], red = false;
+  function svg() { return dio.querySelector('svg'); }
+  function moveFig(id, x, y) { svg().getElementById(id).setAttribute('transform', 'translate(' + x + ' ' + y + ')'); }
+  function addExtra(html) { svg().getElementById('extra').insertAdjacentHTML('beforeend', html); }
+  // the pool: each change = [label, x, y, apply]
+  var POOL = {
+    dormwin: ['A lit window in the dorm', 104, 56, function () { svg().getElementById('dormwin').setAttribute('fill', '#ffb38a'); }],
+    lamp: ['The lamp post has moved', 86, 68, function () { svg().getElementById('lamp').setAttribute('transform', 'translate(-6 0)'); }],
+    boat: ['The boat is gone from the pier', 174, 99, function () { svg().getElementById('boat').style.display = 'none'; }],
+    f1a: ['The figure by the station has moved', 52, 76, function () { moveFig('f1', 52, 76); }],
+    f1b: ['It’s further up the dorm’s street', 92, 74, function () { moveFig('f1', 92, 74); }],
+    f1c: ['It’s at the dorm’s door', 109, 70, function () { moveFig('f1', 109, 70); }],
+    f2: ['The figure at the shrine is facing the dorm', 150, 32, function () { moveFig('f2', 140, 44); }],
+    village: ['One more person in the old town', 30, 46, function () { addExtra(fig('x1', 30, 46)); }],
+    note: ['A tiny folded note in the museum', 66, 88, function () { addExtra('<rect x="64" y="86" width="4" height="3" fill="#fff" transform="rotate(-15 66 88)"/>'); }],
+    moriya: ['A tiny man in glasses at the museum door', 60, 98, function () { addExtra(fig('xm', 60, 98, '#c9b9a8') + '<rect x="58.8" y="94.4" width="2.4" height=".6" fill="#120406"/>'); }],
+    guard: ['A tiny night guard in the museum, with a torch', 70, 92, function () { addExtra('<path d="M70 90 L84 84 L84 96 Z" fill="rgba(255,220,180,.45)"/>' + fig('xg', 70, 92, '#d7102c')); }],
+    behind: ['Something right behind her', 66, 92, function () { addExtra(fig('xb', 66.6, 92, '#050102')); }]
+  };
+  function plan() {
+    var v = k.v, w = k.w, R = [[], [], []];
+    R[0] = v === 'B' ? ['dormwin', 'f1a'] : ['dormwin', 'lamp'];
+    R[1] = v === 'A' ? ['boat'] : v === 'B' ? ['f1b', 'f2'] : ['guard'];
+    R[2] = v === 'A' ? ['f2'] : v === 'B' ? ['f1c'] : ['behind'];
+    if (w === '4') R[0].push('village'); if (w === '8') { R[1].push('note'); R[2].push('moriya'); }
+    return R;
+  }
+  var PLAN;
+  function startRound() {
+    found = 0; ph.innerHTML = dio.innerHTML; ph.querySelectorAll('.mark').forEach(function (m) { m.remove(); });
+    document.getElementById('phl').textContent = ['22:00 · start of shift', '0:00 · round two', '2:00 · round three'][round];
+    changes = PLAN[round].map(function (id) { var c = POOL[id]; c[3](); return { id: id, label: c[0], x: c[1], y: c[2], hit: false }; });
+    if (round === 1) redHour(); else k.later(400, function () { if (round === 0) k.say('Solar', 'solar-equinox/neutral', 'Round one. Torch on the model, photo in my hand. Look for what’s different.'); });
+    clock();
+  }
+  dio.addEventListener('click', function (e) {
+    if (!k.on || !svg()) return; var s = svg(), p = s.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; var q = p.matrixTransform(s.getScreenCTM().inverse());
+    var c = changes.find(function (c) { return !c.hit && Math.hypot(c.x - q.x, c.y - q.y) < 9; });
+    if (!c) { k.toast('Same as the photo', true); return; }
+    c.hit = true; found++; var m = document.createElementNS(ns, 'circle'); m.setAttribute('class', 'mark'); m.setAttribute('cx', c.x); m.setAttribute('cy', c.y); m.setAttribute('r', 7); s.appendChild(m);
+    k.toast(c.label); log(c.label); react(c.id); clock();
+  });
+  function react(id) {
+    if (id === 'f1c') k.say('Solar', 'solar-equinox/surprised', 'It’s standing at the model dorm’s door. That’s my door. In the real street, that’s my door.');
+    if (id === 'guard') k.say('Solar', 'solar-equinox/serious', 'A tiny guard, in the model museum, holding a tiny torch. Pointed at a tiny model of the town.');
+    if (id === 'behind') { k.shake(); k.flash(); k.say('Solar', 'solar-equinox/surprised', 'There’s something right behind the tiny guard. (The torch beam is very small. The hall behind me is very big.)', [
+      ['(Turn around.)', function () { k.say('Solar', 'solar-equinox/serious', 'Nothing. The doors, the dark, the exit sign. When I look back at the model, the tiny guard is alone, facing me.'); k.later(3200, nextRound); }],
+      ['(Don’t turn around.)', function () { k.say('Solar', 'solar-equinox/serious', 'I keep the torch on the model. Something breathes out, once, very close. Then the hall is just a hall.'); k.later(3200, nextRound); }]]); }
+    if (id === 'moriya') k.say('Solar', 'solar-equinox/serious', 'A tiny man in glasses at the museum’s tiny door. Mr. Moriya wears glasses like that.');
+    if (id === 'note') k.say('Solar', 'solar-equinox/serious', 'Inside the model museum, a note folded smaller than a fingernail. I can’t open it. The handwriting on the outside is his.');
+  }
+  document.getElementById('same').addEventListener('click', function () {
+    if (!k.on) return; var left = changes.filter(function (c) { return !c.hit; }).length;
+    if (left) { k.toast('Missed ' + left + ' · ' + changes.find(function (c) { return !c.hit; }).label, true); log('(missed something)'); }
+    nextRound();
+  });
+  var rdone = -1;
+  function nextRound() { if (rdone === round) return; rdone = round; k.hush(); if (red) endRed(); round++; if (round >= 3) { finish(); return; } startRound(); }
+  function log(t) { var c = document.getElementById('clip'); c.insertAdjacentHTML('beforeend', '<p>' + (red ? '0:00' : k.minute != null ? Math.floor(k.minute / 60) + ':' + ('0' + k.minute % 60).slice(-2) : '') + ' · ' + t + '</p>'); }
+  function clock() { var m = [30, 150, 250][round] + found * 15; if (!red) k.time(m / 300); k.pay(Math.round(3000 * round / 3 / 10) * 10); k.task('Round ' + (round + 1) + ' of 3 · marked ' + found, (round + found / Math.max(1, changes.length)) / 3); }
+  function redHour() {
+    red = true; k.clockWrong('0:00'); k.red(true); k.shake();
+    k.say('Solar', 'solar-equinox/serious', k.v === 'C' ? 'Round two, at midnight. The red hour. The model is red too. And the model museum isn’t empty.' : 'Round two, at midnight. The red hour. The model goes red with everything else. I check it anyway.');
+  }
+  function endRed() { red = false; k.red(false); }
+  function week() {
+    var c = document.getElementById('clip'), w = k.w, t = { '1': 'Please don’t touch the model. It’s settling. Thank you! — M.', '4': 'Count the people in the old town tonight. There should be forty-one. — M.', '8': '(No note. A card: “Mr. Moriya is on leave.”)', '12': 'Back now. Two weeks somewhere very small and very quiet. Don’t ask. Thank you for watching it. — M.' }[w];
+    c.innerHTML = '<p class="sig">' + t + '</p>';
+  }
+  function finish() {
+    var lines = { A: 'Write it all down. Things settle. That’s all it is.', B: 'The station figure? It’s glued. It’s been glued since 1981.', C: 'There’s no guard figure on the model. There never was. Show me. …I see.' };
+    k.end({ title: 'Three rounds signed', pay: 3000, raise: 'Raise 1 of 3 (+15%)', line: lines[k.v] });
+  }
+  F.addEventListener('pointermove', function (e) { var r = F.getBoundingClientRect(); F.style.setProperty('--lx', ((e.clientX - r.left) / r.width * 100) + '%'); F.style.setProperty('--ly', ((e.clientY - r.top) / r.height * 100) + '%'); });
+  k = JobKit({ frame: F,
+    job: { name: 'Night watch', place: 'City history museum · Port Island', pay: 3000, stats: 'Knowledge +1 · Courage +1', start: [22, 0], end: [3, 0], boss: 'Mr. Moriya (by note)' },
+    shifts: [['A', 'A · Ordinary shift'], ['B', 'B · Strange shift'], ['C', 'C · The rare one']],
+    weeks: [['1', 'Week 1'], ['4', 'Week 4'], ['8', 'Week 8'], ['12', 'Week 12']],
+    start: { title: 'The model town', text: 'Three rounds. At each, the model against the photo from the start of the shift. Click what’s changed, then Done.', hint: 'The torch follows the mouse · click a change on the model · Done when you’ve found them all' },
+    taskIdle: 'Round 1 of 3',
+    reset: function () { round = 0; rdone = -1; red = false; dio.innerHTML = BASE; ph.innerHTML = BASE; document.getElementById('phl').textContent = '22:00 · start of shift'; if (k) week(); },
+    begin: function () { PLAN = plan(); week(); startRound(); },
+    weekNote: function () { return { '1': 'Week 1 · “Please don’t touch the model. It’s settling.”', '4': 'Week 4 · There should be forty-one. Tonight there were forty-two.', '8': 'Week 8 · Mr. Moriya is on leave. A tiny man in glasses stands at the model museum.', '12': 'Week 12 · He’s back. Somewhere very small and very quiet, he says.' }[k.w]; } });
+  week();
+})();
+</script>
+</body>
+</html>

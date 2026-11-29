@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Beach Weekend</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Demo 103, trips and special events. Two days at the sea in the summer break (Mon 8/2 to
+     Tue 8/3: after the 7/26 full moon, before Obon and the shrine festival), a slice: (1) the day planner, (2) beach volleyball
+     (two-touch timing: receive, then spike, a shrinking ring), (3) the watermelon split, blindfolded (the screen goes dark; friends
+     shout directions from where they stand, and not all of them tell the truth), (4) dusk and the last sparkler.
+     The rare eerie variant: during the watermelon split, a voice with no face calls from the sea side, calm and very sure; follow it
+     and the blindfold comes off with Solar ankle-deep in the water. At dusk, footprints come up out of the sea to the towels.
+     Inspiration (header only): Persona's beach days (the volleyball, the watermelon), rhythm-timing rings, and blindfold party games;
+     the eerie voice is a Fatal Frame-style staged scare. Spoiler-free. Art used as itself: Equinox beach backdrops and portraits.
+     ART TO MAKE is listed on the page. No audio. Shared: eqi.css, trip.css, trip.js. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<link rel="stylesheet" href="trip.css?v=1">
+<style>
+/* volleyball */
+.vb { position: absolute; inset: 0; z-index: 10; cursor: pointer; }
+.vb .net { position: absolute; left: 50%; top: 44%; width: .5cqw; height: 34%; background: #efe3de; }
+.vb .net::before { content: ""; position: absolute; left: -9cqw; right: -9cqw; top: 0; height: 9cqh; margin: 0 auto; width: 18.5cqw;
+  background: repeating-linear-gradient(90deg, rgba(246, 239, 233, .5) 0 .2cqw, transparent .2cqw 1.6cqw), repeating-linear-gradient(0deg, rgba(246, 239, 233, .5) 0 .2cqh, transparent .2cqh 1.6cqh);
+  border-top: .6cqh solid var(--bone); transform: translateX(-8.8cqw); }
+.vb .ln { position: absolute; left: 6%; right: 6%; top: 84%; height: .4cqh; background: rgba(246, 239, 233, .5); }
+.vp { position: absolute; width: 0; height: 0; transition: left .5s var(--swing), top .5s var(--swing); }
+.vp .bd { position: absolute; left: -2.2cqw; top: 0; width: 4.4cqw; height: 18cqh; border-radius: 40% 40% 12% 12% / 20% 20% 6% 6%; background: #1a0507; border: .3cqh solid var(--crim); }
+.vp .hd { position: absolute; left: -4.5cqh; top: -9cqh; width: 9cqh; height: 9cqh; border-radius: 50%; border: .3cqh solid var(--crim); background: 50% 14% / 165% no-repeat var(--deep); }
+.vp.me .bd, .vp.me .hd { border-color: var(--bone); }
+.vp.jump { animation: jump .45s var(--spring); }
+@keyframes jump { 40% { transform: translateY(-9cqh); } }
+.ball { position: absolute; z-index: 12; width: 4cqh; height: 4cqh; margin: -2cqh; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #efe3de 40%, #d7102c 41% 52%, #efe3de 53%);
+  box-shadow: 0 0 2cqh rgba(255, 255, 255, .3); pointer-events: none; }
+.shadow { position: absolute; z-index: 11; width: 5cqh; height: 1.4cqh; margin: -.7cqh -2.5cqh; border-radius: 50%; background: rgba(0, 0, 0, .4); pointer-events: none; }
+.ring { position: absolute; z-index: 13; width: 12cqh; height: 12cqh; margin: -6cqh; border-radius: 50%; pointer-events: none; }
+.ring .tg { position: absolute; inset: 0; border-radius: 50%; border: .35cqh dashed rgba(246, 239, 233, .7); }
+.ring .sh { position: absolute; inset: 0; border-radius: 50%; border: .5cqh solid var(--red2); box-shadow: 0 0 2cqh var(--red); }
+.judge { position: absolute; z-index: 14; transform: translate(-50%, -100%); font: italic 900 4cqh/1 var(--loud); letter-spacing: .06em; text-transform: uppercase; color: var(--bone);
+  text-shadow: .2cqh .2cqh 0 var(--crim); pointer-events: none; animation: judge .8s var(--tick) forwards; }
+.judge.p { color: var(--red2); } .judge.m { color: var(--ash); }
+@keyframes judge { 0% { transform: translate(-50%, -60%) scale(.5); opacity: 0; } 25% { transform: translate(-50%, -100%) scale(1.2); opacity: 1; } 100% { transform: translate(-50%, -170%); opacity: 0; } }
+/* watermelon */
+.wm { position: absolute; inset: 0; z-index: 10; background: #050102; transition: background .6s; }
+.wm .cloth { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 50%, rgba(42, 5, 9, .35), transparent 60%),
+  repeating-linear-gradient(8deg, rgba(74, 10, 18, .18) 0 .4cqh, transparent .4cqh 1.6cqh); animation: cloth 6s ease-in-out infinite; }
+@keyframes cloth { 50% { opacity: .6; transform: scale(1.03); } }
+.wm.off { background: transparent; }
+.wm.off .cloth { opacity: 0; animation: none; }
+.voice { position: absolute; z-index: 12; display: flex; align-items: center; gap: 1cqw; max-width: 38cqw; padding: 1cqh 1.4cqw; background: rgba(246, 239, 233, .95); color: var(--ink);
+  font: italic 800 3cqh/1.15 var(--loud); letter-spacing: .02em; clip-path: polygon(0 0, 100% 0, 97% 100%, 3% 100%); animation: voice 1.8s ease-out forwards; pointer-events: none; }
+.voice i { flex: none; width: 6cqh; height: 6cqh; border-radius: 50%; background: 50% 14% / 165% no-repeat var(--deep); }
+.voice.sea { background: rgba(143, 11, 31, .9); color: var(--bone); font-style: normal; letter-spacing: .12em; }
+.voice.sea i { background: radial-gradient(circle, #050102 40%, var(--crim)); }
+@keyframes voice { 0% { opacity: 0; transform: scale(.8); } 12% { opacity: 1; transform: scale(1.04); } 75% { opacity: 1; } 100% { opacity: 0; } }
+.wm .steps { position: absolute; left: 50%; bottom: 16cqh; transform: translateX(-50%); font: italic 800 2.2cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--ash); }
+.wm .melon { position: absolute; z-index: 11; width: 16cqh; height: 13cqh; margin: -6.5cqh -8cqh; border-radius: 50%; background: repeating-linear-gradient(100deg, #1a0507 0 1.4cqh, #3a0a0f 1.4cqh 3cqh);
+  box-shadow: 0 1.4cqh 2cqh rgba(0, 0, 0, .5); opacity: 0; transition: opacity .4s; }
+.wm.off .melon { opacity: 1; }
+.wm .melon.split { background: radial-gradient(ellipse at 50% 40%, var(--red) 0 45%, #efe3de 46% 52%, #1a0507 53%); animation: split .5s var(--tick); }
+@keyframes split { 0% { transform: scale(1.3); } 100% { transform: none; } }
+.wm .solar { position: absolute; z-index: 11; width: 3cqw; height: 15cqh; margin: -15cqh -1.5cqw 0; border-radius: 40% 40% 12% 12% / 20% 20% 6% 6%; background: var(--bone); opacity: 0; transition: opacity .4s, left .3s, top .3s; }
+.wm.off .solar { opacity: 1; }
+.wm .stick { position: absolute; z-index: 13; right: 12cqw; bottom: -6cqh; width: 2.4cqw; height: 50cqh; border-radius: 1cqw; background: linear-gradient(90deg, #6b3a2a, #3a1a10); transform-origin: 50% 100%;
+  transform: rotate(18deg); transition: transform .12s; }
+.wm .stick.sw { transform: rotate(-38deg); }
+.wm.off .stick { opacity: 0; }
+.mbar .fb.k { min-width: 7cqh; text-align: center; }
+.water { position: absolute; z-index: 11; left: 0; right: 0; top: 0; height: 22%; background: linear-gradient(rgba(42, 5, 9, .0), rgba(143, 11, 31, .3)); border-bottom: .3cqh solid rgba(246, 239, 233, .4); opacity: 0; transition: opacity .4s; }
+.wm.off .water { opacity: 1; }
+.feet { position: absolute; z-index: 9; left: 46%; top: 0; width: 8cqw; height: 100%; pointer-events: none; opacity: 0;
+  background: radial-gradient(ellipse 1cqw 1.8cqh at 30% 6%, #0a0304 60%, transparent 62%) 0 0 / 100% 12cqh, radial-gradient(ellipse 1cqw 1.8cqh at 70% 12%, #0a0304 60%, transparent 62%) 0 6cqh / 100% 12cqh;
+  -webkit-mask: linear-gradient(transparent, #000 30%, #000 90%, transparent); mask: linear-gradient(transparent, #000 30%, #000 90%, transparent); transition: opacity 3s; }
+.feet.on { opacity: .85; }
+@media (max-width: 720px) { .voice { max-width: 60cqw; font-size: 2.3cqh; } .vp .bd { width: 6cqw; left: -3cqw; height: 12cqh; } .vp .hd { width: 7cqh; height: 7cqh; left: -3.5cqh; top: -7cqh; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 103 · trips and special events</span>
+  <h1>The beach <span>weekend</span></h1>
+  <p>Two days at the sea in the summer break. Plan the day, win a volleyball match on timing, split the watermelon blindfolded while everyone shouts directions, and stay for the last sparkler. Rarely, one of the voices comes from the sea.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" tabindex="0" aria-label="The beach weekend. Click to play.">
+    <div class="hint2 dyn" id="go">Head for the beach<small>Click · Enter</small></div>
+    <div class="artnote">Backdrops are Equinox's own beach art; the beach house is a stand-in</div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="ph"><span class="lbl">Part</span>
+    <button type="button" data-ph="0" aria-pressed="true">1 · Plan the day</button><button type="button" data-ph="1" aria-pressed="false">2 · Volleyball</button>
+    <button type="button" data-ph="2" aria-pressed="false">3 · Watermelon</button><button type="button" data-ph="3" aria-pressed="false">4 · Dusk</button></div>
+  <div class="ctrl" id="vr"><span class="lbl">Variant</span>
+    <button type="button" data-v="0" aria-pressed="true">Usual</button><button type="button" data-v="1" aria-pressed="false">Rare · eerie</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <div class="when"><span><b>Fits</b> Mon 8/2 – Tue 8/3</span><span>summer break (7/21 – 8/31)</span><span>after the 7/26 full moon</span><span>before Obon (8/13) and the festival (8/14)</span></div>
+    <p>Solstice's Yakushima trip was a whole villa; this is smaller and closer: the Port Island beach, a rented beach house and one night. Everyone is free in the break, so the cast list is wide. Each part is short.</p>
+    <ul>
+      <li><b class="opt">1</b><strong>Plan the day.</strong> Morning and afternoon: a place and a person each (dusk is part 4).</li>
+      <li><b class="opt">2</b><strong>Volleyball.</strong> Two touches a rally, both on timing: receive as the ring closes on the ball, then spike when the set comes down. Perfect spike = point; a good one gets dug back. First to five against Junpei and Akihiko, with the partner you pick.</li>
+      <li><b class="opt">3</b><strong>Watermelon split.</strong> Blindfolded. Step with the arrows, swing with Enter. Hanni is always right, Junpei always says “forward”, Haechan says hot and cold, Minji speaks once and is exact. Three swings. <strong>Rare:</strong> a fifth voice, from the sea side, calm, sure, no face.</li>
+      <li><b class="opt">4</b><strong>Dusk.</strong> The last sparkler with whoever you pick. <strong>Rare:</strong> a line of wet footprints from the waterline to the towels, and back.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p class="art"><strong>Art (7):</strong> the beach house inside (1), a volleyball court on the sand with a net (1), the watermelon on a towel, whole and split (2), sparklers at dusk, a close-up of hands (1); for the rare one, the waterline at dusk with footprints (1) and Solar ankle-deep in the sea, blindfold in her hand (1, a CG).</p>
+    <p><strong>Code: medium.</strong> A two-day `trips` entry with its planner, two minigames (volleyball's timing ring is reusable for the sports festival), the dusk lines as data. Volleyball and watermelon pay a little link progress with whoever was on Solar's side.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Port Island's beach (a day trip, sleep in the dorm) or somewhere farther with a night away?<br>2. Should the liar at the watermelon be random each year, or always Junpei?<br>3. Rare voice: once a playthrough at most, or can it come back the next summer in a New Game+?</div>
+  </div>
+</section>
+<script src="trip.js?v=1"></script>
+<script>
+(function () {
+  var F = document.getElementById('F'), eer = false, phase = 0, plan = [], partner = 'haechan';
+  Trip.init(F);
+  var PLAN = { title: 'The beach · <span>day plan</span>', sub: 'Summer break · 8/2', slots: [
+    { k: 'Morning', q: 'The sand’s already hot.', places: [
+      { n: 'The water', s: 'swim out to the buoys', bg: 'eqx-seaside-beach-august', who: ['haechan', 'minji', 'akihiko', 'junpei'], lines: {
+        haechan: 'He swims out past the buoys and dares her to follow. She does. He pretends to drown, badly, and she lets him.',
+        minji: 'Minji races her to the buoy and back. Then again. Then again. Minji does not lose three times in a row.',
+        akihiko: 'Akihiko times their laps with his waterproof watch and gives her notes. Very good notes.',
+        junpei: 'Junpei loses his sunglasses in the first wave and spends the morning looking for them.', _: '' } },
+      { n: 'The shallows', s: 'rock pools, crabs, the tide going out', bg: 'eqx-seaside-shallows', who: ['fuuka', 'hanni', 'ken', 'koromaru'], lines: {
+        fuuka: 'Fuuka names every creature in the pools and then apologises to each one for the shadow she casts.',
+        hanni: 'Hanni finds a crab, names it, and makes Solar swear to visit it again before they leave.',
+        ken: 'Ken finds a starfish and holds it so carefully it’s like he’s holding someone’s hand.',
+        koromaru: 'Koromaru digs a hole the size of Koromaru and sits in it, very pleased, for an hour.', _: '' } },
+      { n: 'The beach house', s: 'shade, shaved ice, a fan', bg: 'eqx-cafe-terrace-july', who: ['hyein', 'yunjin', 'jihoon'], m: 'happy', lines: {
+        hyein: 'Hyein orders shaved ice in a flavour that isn’t on the menu, and somehow gets it.',
+        yunjin: 'Yunjin finds the beach house karaoke machine. The beach house regrets having one.',
+        jihoon: 'Jihoon reads in the shade, and every time she looks over he’s on the same page.', _: '' } } ] },
+    { k: 'Afternoon', q: 'The hottest part of the day.', places: [
+      { n: 'Sandcastle', s: 'the big one, with a moat', bg: 'eqx-port-island-beach', who: ['jungwon', 'aigis', 'yukari'], lines: {
+        jungwon: 'Jungwon draws plans in the sand first. Real plans. The castle has a council chamber.',
+        aigis: 'Aigis builds the walls perfectly straight and then, very gently, lets the tide take them.',
+        yukari: 'Yukari’s tower is taller than Solar’s and she wants that written down somewhere.', _: '' } },
+      { n: 'The pier', s: 'jumping off the end', bg: 'eqx-port-island-pier', who: ['haechan', 'junpei', 'hanni'], lines: {
+        haechan: 'He jumps first and yells up that it’s warm. It is not warm. She jumps anyway, holding his hand.',
+        junpei: 'Junpei does a cannonball, then a worse cannonball, then a cannonball that the lifeguard whistles at.',
+        hanni: 'Hanni counts to three and jumps on two, dragging Solar with her, both of them screaming.', _: '' } },
+      { n: 'Under the umbrella', s: 'sunscreen, cards, a nap', bg: 'eqx-seaside-beach-august', who: ['mitsuru', 'minji', 'fuuka'], m: 'neutral', lines: {
+        mitsuru: 'Mitsuru plays cards like she’s negotiating a merger. She wins. She looks almost guilty about it.',
+        minji: 'Minji falls asleep on Solar’s shoulder and wakes up with a sunburn in the exact shape of the shoulder.',
+        fuuka: 'Fuuka reads aloud from a paperback, and Solar falls asleep somewhere in chapter two.', _: '' } } ] }
+  ] };
+
+  function mark() { document.querySelectorAll('#ph [data-ph]').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.ph === phase); }); }
+  function run(k) { Trip.clear(F); phase = k; F.classList.remove('eer'); mark(); [plane, volley, melon, dusk][k](); F.focus({ preventScroll: true }); }
+
+  function plane() {
+    Trip.setBg(F, 'eqx-seaside-beach-august');
+    Trip.card(F, { k: 'Equinox · 8/2 · summer break', t: 'The <span>beach</span>', p: 'The whole dorm, plus everyone they could fit on the train.' }, function () {
+      Trip.planner(F, PLAN, function (p) { plan = p; run(1); });
+    }, 2400);
+  }
+
+  // ── 2 · volleyball ──
+  function volley() {
+    Trip.setBg(F, 'eqx-port-island-beach', 'brightness(.8)');
+    var pick = ['haechan', 'hanni', 'minji', 'jungwon'].map(function (w) { return { t: Trip.NAMES[w], fn: function () { partner = w; } }; });
+    Trip.scene(F, [{ who: 'junpei', m: 'happy', t: 'Two on two! Me and Senpai versus you and— who’s your partner? Pick fast, the sand’s burning my feet.', stand: { id: 'junpei', m: 'happy' }, pick: pick }, { stand: null }], function () {
+      Trip.card(F, { k: 'First to five', t: 'Beach <span>volleyball</span>', p: 'Click or Space as the red ring closes on the dashed one: once to receive, once to spike.' }, playVB, 2600);
+    });
+  }
+  function playVB() {
+    var g = Trip.now(), V = Trip.dyn(F, 'vb'), me = 0, them = 0, pend = null;
+    V.innerHTML = '<i class="ln"></i><i class="net"></i>';
+    function player(x, y, id, cls) { var p = Trip.el('div', 'vp ' + (cls || ''), '<i class="bd"></i><i class="hd"></i>', V); p.style.left = x + '%'; p.style.top = y + '%'; p.querySelector('.hd').style.backgroundImage = 'url(' + Trip.face(id, 'happy') + ')'; return p; }
+    var pS = player(24, 66, 'solar', 'me'), pP = player(38, 60, partner), pA = player(64, 60, 'junpei'), pB = player(78, 66, 'akihiko');
+    var ball = Trip.el('i', 'ball', null, V), sh = Trip.el('i', 'shadow', null, V);
+    var hud = Trip.dyn(F, 'hud', '<span class="t">Beach volleyball<small>Solar &amp; ' + Trip.NAMES[partner] + ' vs Junpei &amp; Akihiko</small></span><span class="s"><b id="vs">0 – 0</b></span>');
+    function sc() { document.getElementById('vs').textContent = me + ' – ' + them; }
+    function arc(a, b, h, dur, done) {
+      var t0 = performance.now();
+      Trip.loop(function () {
+        var k = Math.min(1, (performance.now() - t0) / (Trip.RM.matches ? Math.min(dur, 300) : dur));
+        var x = a[0] + (b[0] - a[0]) * k, y = a[1] + (b[1] - a[1]) * k - h * 4 * k * (1 - k);
+        ball.style.left = x + '%'; ball.style.top = y + '%'; sh.style.left = x + '%'; sh.style.top = (a[1] + (b[1] - a[1]) * k + 14) + '%';
+        if (k >= 1) { if (done) done(); return false; }
+      });
+    }
+    function judge(x, y, t, c) { var j = Trip.el('span', 'judge ' + (c || ''), t, V); j.style.left = x + '%'; j.style.top = y + '%'; setTimeout(function () { j.remove(); }, 800); }
+    // a timing window: the ring closes over dur ms; press when it meets the dashed circle
+    function ringAt(x, y, dur, cb) {
+      var r = Trip.el('div', 'ring', '<i class="tg"></i><i class="sh"></i>', V); r.style.left = x + '%'; r.style.top = y + '%';
+      var s = r.querySelector('.sh'), t0 = performance.now(), D = dur;
+      pend = function () { var k = (performance.now() - t0) / D, e = Math.abs(1 - k); fin(e < .09 ? 'perfect' : e < .22 ? 'good' : 'miss'); };
+      function fin(res) { if (!pend) return; pend = null; r.remove(); judge(x, y - 8, res === 'perfect' ? 'Perfect!' : res === 'good' ? 'Good' : 'Miss', res === 'perfect' ? 'p' : res === 'miss' ? 'm' : ''); cb(res); }
+      Trip.loop(function () {
+        if (!pend) return false;
+        var k = (performance.now() - t0) / D; s.style.transform = 'scale(' + Math.max(.4, 3 - 2 * k) + ')';
+        if (k > 1.25) { fin('miss'); return false; }
+      });
+    }
+    function press() { if (Trip.alive(g) && pend) pend(); }
+    V.addEventListener('pointerdown', press);
+    function key(e) { if (!Trip.alive(g)) { document.removeEventListener('keydown', key); return; } if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); press(); } }
+    document.addEventListener('keydown', key);
+    function point(mine) {
+      if (mine) me++; else them++; sc();
+      Trip.toast(F, mine ? 'Point · Solar' : 'Point · Junpei', !mine);
+      if (me >= 5 || them >= 5) { Trip.later(900, end); return; }
+      Trip.later(1100, serve);
+    }
+    function serve() { pB.classList.remove('jump'); void pB.offsetWidth; pB.classList.add('jump'); arc([78, 50], [24, 58], 40, 1100); ringAt(24, 58, 1100, receive); }
+    function receive(res) {
+      if (res === 'miss') { arc([24, 58], [18, 82], 6, 380, function () { point(false); }); return; }
+      arc([24, 58], [38, 46], 26, 650, function () {
+        pP.classList.remove('jump'); void pP.offsetWidth; pP.classList.add('jump');
+        arc([38, 46], [44, 40], 30, 800); ringAt(44, 40, 800, spike);
+      });
+      pS.style.left = '40%';
+    }
+    function spike(res) {
+      pS.classList.remove('jump'); void pS.offsetWidth; pS.classList.add('jump');
+      Trip.later(700, function () { pS.style.left = '24%'; });
+      if (res === 'miss') { arc([44, 40], [46, 80], 3, 400, function () { point(false); }); return; }
+      if (res === 'perfect') { Trip.fx(F, 'shake'); arc([44, 40], [72 + Math.random() * 12, 84], -4, 300, function () { point(true); }); return; }
+      // good: dug back
+      arc([44, 40], [64, 62], 4, 420, function () {
+        if (Math.random() < .25) { judge(64, 52, 'Out of reach!', 'p'); point(true); return; }
+        pA.classList.remove('jump'); void pA.offsetWidth; pA.classList.add('jump');
+        arc([64, 62], [24, 58], 34, 1000); ringAt(24, 58, 1000, receive);
+      });
+    }
+    sc(); Trip.later(500, serve);
+    function end() {
+      var win = me > them;
+      Trip.scene(F, [{ stand: { id: partner, m: win ? 'happy' : 'sad' }, who: partner, m: win ? 'happy' : 'sad',
+        t: { haechan: win ? 'Told you. Best team on the beach. Second best is whoever’s second, I don’t care.' : 'We let them win. That was strategy. Don’t look at me like that.',
+          hanni: win ? 'WE’RE CHAMPIONS. Of this beach. Of this one afternoon. Forever.' : 'Rematch. After lunch. I’m not even mad. I’m a little mad.',
+          minji: win ? 'Good spikes. You hit like you’re angry at it.' : 'Next time I take the front.',
+          jungwon: win ? 'I want it noted I didn’t fall over once.' : 'I fell over four times. I counted. Don’t tell the council.' }[partner] },
+        { stand: { id: 'akihiko', m: win ? 'competitive' : 'happy' }, who: 'akihiko', m: win ? 'competitive' : 'happy', t: win ? 'Good match. We go again tomorrow at six. Bring water.' : 'Not bad. Your timing’s getting there.' },
+        { stand: null }],
+        function () { hud.remove(); Trip.card(F, { k: 'Late afternoon', t: 'Watermelon <span>split</span>', p: 'Blindfolded, spun three times, a stick in her hands.' }, function () { run(2); }, 1600); });
+    }
+  }
+
+  // ── 3 · watermelon ──
+  var VOICES = [
+    { id: 'hanni', at: [6, 30], honest: 1 }, { id: 'junpei', at: [62, 18], liar: 1 },
+    { id: 'haechan', at: [70, 56], hot: 1 }, { id: 'minji', at: [8, 64], once: 1 }];
+  function melon() {
+    Trip.setBg(F, 'eqx-seaside-beach-august', 'brightness(.85)');
+    Trip.scene(F, [
+      { who: 'yukari', m: 'happy', t: 'Okay! Blindfold on. Spin her— one, two, three— ', stand: { id: 'yukari', m: 'happy' } },
+      { stand: null, t: 'The red cloth goes over Solar’s eyes. Somebody puts a stick in her hands. The sand turns under her.' }], playWM);
+  }
+  function playWM() {
+    var g = Trip.now(), W = Trip.dyn(F, 'wm'), x = 0, y = 0, swings = 3, steps = 0, said = {}, done = false, seaCalls = 0;
+    var mx = (Math.random() < .5 ? -1 : 1) * (2 + Math.floor(Math.random() * 2)), my = 3 + Math.floor(Math.random() * 2);
+    W.innerHTML = '<i class="cloth"></i><i class="water"></i><i class="melon"></i><i class="solar"></i><i class="stick"></i><span class="steps">Blindfolded · 0 steps · 3 swings</span>';
+    var bar = Trip.dyn(F, 'mbar', '<button type="button" class="fb k" data-d="l">←</button><button type="button" class="fb k" data-d="u">↑</button><button type="button" class="fb k" data-d="d">↓</button><button type="button" class="fb k" data-d="r">→</button><button type="button" class="fb" data-d="s">Swing!</button>');
+    var hud = Trip.dyn(F, 'hud', '<span class="t">Watermelon split<small>Arrows to step · Enter to swing · listen</small></span><span class="s"><b id="sw">3</b><small>swings</small></span>');
+    function voice(v, txt) {
+      var n = Trip.el('div', 'voice' + (v ? '' : ' sea'), (v ? '<i style="background-image:url(' + Trip.face(v.id, 'happy') + ')"></i>' : '<i></i>') + '<span>' + txt + '</span>', W);
+      var at = v ? v.at : [38, 4]; n.style.left = at[0] + '%'; n.style.top = at[1] + '%'; setTimeout(function () { n.remove(); }, 1800);
+    }
+    function hint() {
+      var dx = mx - x, dy = my - y, d = Math.hypot(dx, dy);
+      var dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'Left!' : 'Right!') : (dy > 0 ? 'Forward!' : 'Back, back!');
+      var pool = VOICES.filter(function (v) { return !(v.once && said.minji); });
+      var a = pool[Math.floor(Math.random() * pool.length)], b = pool[Math.floor(Math.random() * pool.length)];
+      [a, b].filter(function (v, i, arr) { return arr.indexOf(v) === i; }).forEach(function (v, k) {
+        Trip.later(k * 380, function () {
+          if (v.honest) voice(v, d < 1 ? 'STOP! Swing!!' : dir);
+          else if (v.liar) voice(v, 'Forward! Trust me!');
+          else if (v.hot) voice(v, d < 1 ? 'You’re on fire. Swing.' : d < 2.2 ? 'Warmer…' : d < 3.5 ? 'Lukewarm. Like your jokes.' : 'Freezing. Arctic. Turn around.');
+          else if (v.once) { said.minji = 1; voice(v, (Math.abs(dx) ? Math.abs(dx) + (dx < 0 ? ' left' : ' right') + ', ' : '') + (dy > 0 ? dy + ' forward.' : 'stop.')); }
+        });
+      });
+      // rare: the sea calls, always "forward"
+      if (eer && steps >= 2) { seaCalls++; Trip.later(900, function () { voice(null, seaCalls > 2 ? 'Keep going. Nearly.' : 'Here. Forward. Here.'); F.classList.toggle('eer', seaCalls > 1); }); }
+    }
+    function upd() { W.querySelector('.steps').textContent = 'Blindfolded · ' + steps + ' steps · ' + swings + ' swings'; document.getElementById('sw').textContent = swings; }
+    function step(d) {
+      if (done || !Trip.alive(g)) return;
+      if (d === 's') return swing();
+      x += d === 'l' ? -1 : d === 'r' ? 1 : 0; y += d === 'u' ? 1 : d === 'd' ? -1 : 0; steps++; upd();
+      Trip.fx(F, 'shake');
+      if (eer && y >= 6) { return sea(); }
+      hint();
+    }
+    function reveal() {
+      W.classList.add('off'); Trip.setBg(F, 'eqx-seaside-beach-august', 'brightness(.85)');
+      var sx = 50 + x * 8, sy = 80 - y * 9;
+      W.querySelector('.solar').style.left = sx + '%'; W.querySelector('.solar').style.top = sy + '%';
+      var m = W.querySelector('.melon'); m.style.left = (50 + mx * 8) + '%'; m.style.top = (80 - my * 9) + '%'; return m;
+    }
+    function swing() {
+      var st = W.querySelector('.stick'); st.classList.add('sw'); setTimeout(function () { st.classList.remove('sw'); }, 260);
+      swings--; upd(); var d = Math.hypot(mx - x, my - y);
+      if (d < 1) { done = true; Trip.fx(F, 'flash'); Trip.fx(F, 'shake'); var m = reveal(); m.classList.add('split'); Trip.toast(F, 'Split!'); Trip.later(1500, function () { finish(true); }); return; }
+      Trip.toast(F, d < 2 ? 'Thwack! Sand!' : 'Whiff!', true);
+      if (swings <= 0) { done = true; reveal(); Trip.later(1500, function () { finish(false); }); }
+    }
+    function sea() {
+      done = true; F.classList.add('eer');
+      Trip.later(400, function () {
+        reveal(); W.querySelector('.water').style.height = '60%'; Trip.fx(F, 'redflash');
+        Trip.scene(F, [
+          { t: '(The blindfold slips.) Cold. Solar is up to her ankles in the sea. The water is pulling at the sand under her heels, gently, the way a hand pulls a sleeve.', red: true },
+          { t: 'Far up the beach, small, the others are shouting her name. The watermelon sits on its towel exactly where they put it.' },
+          { who: 'haechan', m: 'serious', stand: { id: 'haechan', m: 'serious' }, t: 'Solar! Who were you listening to? Nobody said forward. Nobody was saying anything.' },
+          { who: 'hanni', m: 'surprised', stand: { id: 'hanni', m: 'surprised' }, t: 'You just… kept walking. Straight in. Like someone was calling you.' },
+          { stand: null, t: 'Nobody plays again. They eat the watermelon cut with a knife, quietly, with their backs to the sea.' }], function () { hud.remove(); next(); });
+      });
+    }
+    function finish(won) {
+      Trip.scene(F, won ? [
+        { who: 'hanni', m: 'happy', stand: { id: 'hanni', m: 'happy' }, t: 'SHE DID IT. I was the one who told her! Everyone saw!' },
+        { who: 'junpei', m: 'flustered', stand: { id: 'junpei', m: 'flustered' }, t: 'I was also… helping.' },
+        { who: 'minji', m: 'neutral', stand: { id: 'minji', m: 'neutral' }, t: 'You said forward eleven times. She was facing the car park.' }, { stand: null }] : [
+        { who: 'haechan', m: 'smirk', stand: { id: 'haechan', m: 'smirk' }, t: 'In your defence, the sand looked a lot like a watermelon.' },
+        { who: 'yukari', m: 'happy', stand: { id: 'yukari', m: 'happy' }, t: 'My turn! Spin me harder than her!' }, { stand: null }], function () { hud.remove(); next(); });
+    }
+    function next() { bar.remove(); Trip.card(F, { k: 'Evening', t: 'The last <span>sparkler</span>', p: 'The sun goes into the sea. Somebody finds a pack of sparklers in the beach house.' }, function () { run(3); }, 1800); }
+    bar.addEventListener('click', function (e) { var b = e.target.closest('[data-d]'); if (b) { e.stopPropagation(); step(b.dataset.d); } });
+    function key(e) {
+      if (!Trip.alive(g)) { document.removeEventListener('keydown', key); return; }
+      var m = { ArrowLeft: 'l', ArrowRight: 'r', ArrowUp: 'u', ArrowDown: 'd', Enter: 's', ' ': 's' }[e.key]; if (m && !done) { e.preventDefault(); step(m); }
+    }
+    document.addEventListener('keydown', key);
+    Trip.later(600, function () { voice(VOICES[0], 'Okay go! Forward-ish!'); });
+  }
+
+  // ── 4 · dusk ──
+  var DUSK = {
+    haechan: [{ who: 'haechan', m: 'neutral', t: 'Whoever’s goes out first has to say something true.' },
+      { t: 'They hold them still. His drops first. He doesn’t look like he minds.' },
+      { who: 'haechan', m: 'blushing', t: 'True thing. I didn’t look at the sea once today. That’s it. That’s the true thing.' }],
+    jungwon: [{ who: 'jungwon', m: 'happy', t: 'You have to hold it perfectly still or the ball drops. That’s the whole trick.' },
+      { t: 'He holds his so still he forgets to breathe. Hers drops first. He looks so sorry about it she laughs until it hurts.' }],
+    hanni: [{ who: 'hanni', m: 'happy', t: 'Make a wish when it drops! That’s the rule! I made it up just now, it’s still a rule!' },
+      { t: 'Hanni’s wish is out loud and it’s about all of them, and it is, Solar thinks, a very good wish.' }],
+    minji: [{ who: 'minji', m: 'neutral', t: 'We used to do these on the roof. At home.' }, { t: 'She doesn’t say which home. Solar doesn’t ask. They light a second pair from the ends of the first.' }],
+    yunjin: [{ who: 'yunjin', m: 'happy', t: 'Okay, okay, write your name in the air, fast, I’ll take the photo—' },
+      { t: 'The photo is two blurred red names, and they’re both spelled wrong, and Yunjin says it’s the best one she’s taken all year.' }]
+  };
+  function dusk() {
+    Trip.setBg(F, 'eqx-seaside-beach-dusk');
+    var pick = ['haechan', 'jungwon', 'hanni', 'minji', 'yunjin'].map(function (w) { return { t: Trip.NAMES[w], go: [{ stand: { id: w, m: 'happy' } }].concat(DUSK[w]) }; });
+    var L = [{ k: 'Dusk · 8/2', t: 'There’s one sparkler left in the packet, and then another one, which makes two. Who does she share them with?', pick: pick }, { stand: null }];
+    if (eer) L = L.concat([function () { F.classList.add('eer'); var f = Trip.dyn(F, 'feet'); setTimeout(function () { f.classList.add('on'); }, 50); },
+      { t: '(Solar looks down the beach.) A line of footprints comes up out of the sea to their towels. Bare feet. Small. Wet, still.', red: true },
+      { t: 'They stop at Solar’s towel. Then they go back. Nobody else saw anyone come up the beach. Everyone was here the whole time.' },
+      { who: 'fuuka', m: 'serious', stand: { id: 'fuuka', m: 'serious' }, t: 'Let’s… go in now. It’s getting dark. Let’s all go in together.' }, { stand: null }]);
+    L.push({ t: 'Sand in everything, all the way home on the train. Somebody falls asleep on somebody.' });
+    Trip.scene(F, L, function () { Trip.card(F, { k: 'Trip complete', t: 'Back to <span>Iwatodai</span>', p: 'Pick a part or a variant below to play it again.' }, null, 4000); });
+  }
+
+  document.getElementById('ph').addEventListener('click', function (e) { var b = e.target.closest('[data-ph]'); if (b) run(+b.dataset.ph); });
+  document.getElementById('vr').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-v]'); if (!b) return; eer = b.dataset.v === '1';
+    document.querySelectorAll('#vr [data-v]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); run(phase);
+  });
+  Trip.setBg(F, 'eqx-seaside-beach-august');
+  document.getElementById('go').addEventListener('click', function (e) { e.stopPropagation(); run(0); });
+  F.addEventListener('keydown', function (e) { if (document.getElementById('go') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); run(0); } });
+})();
+</script>
+</body>
+</html>

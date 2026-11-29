@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Night Porter</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Demo 95, strange jobs: night porter at Tatsumi Port Island Hospital, Equinox. The shift is
+     a dispatch board and a service lift: take an order (linen, a wheelchair, a sample for the lab, a gurney back from B1), send
+     the car to the right floor. The building has no fourth floor. At midnight the lift stops dead for the red hour (machines stop),
+     and what it does then is the variant: A it waits (one order for Room 404 is on the board, then isn't), B the 404 order stays
+     and the car goes up between 3 and 5, C the dead car goes down by itself to a B2 the hospital doesn't have. The coworker, old
+     Mr. Ide, whistles on his rounds; Week changes what has happened to him. Pulled from games: dispatch / order-juggling games
+     (Overcooked's tickets, Papers Please's desk) and the elevator-to-a-floor-that-isn't-there horror. Spoiler-free.
+     Art used as itself: eqx-hospital-ward-night, eqx-hospital-hallway-day (tinted), Solar's faces. ART TO MAKE labelled. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<link rel="stylesheet" href="job-kit.css?v=2">
+<style>
+.jk-bg { background-image: url(../../assets/femc/bg/eqx-hospital-hallway-day.webp); filter: brightness(.3) sepia(.6) hue-rotate(-30deg) saturate(1.4); }
+/* lift shaft */
+.shaft { position: absolute; z-index: 5; left: 6cqw; top: 20cqh; bottom: 22cqh; width: 15cqw; display: flex; gap: 1cqw; }
+.shaft .col { position: relative; flex: 1; background: rgba(10, 3, 4, .85); border: .2cqh solid var(--clot); }
+.shaft .fl { position: absolute; left: 0; right: 0; height: calc(100% / 6); display: flex; align-items: center; justify-content: center; border-top: .15cqh dashed rgba(143, 11, 31, .35);
+  font: italic 900 3cqh/1 var(--loud); color: var(--ash); }
+.shaft .fl.x { color: var(--red2); }
+.car { position: absolute; z-index: 2; left: 8%; right: 8%; height: calc(100% / 6 - .6cqh); margin-top: .3cqh; background: linear-gradient(#5a1019, #2a0509); border: .25cqh solid var(--red2);
+  box-shadow: 0 0 2cqh rgba(215, 16, 44, .5); transition: top .9s var(--swing); }
+.car.load::after { content: ""; position: absolute; left: 25%; right: 25%; top: 25%; bottom: 25%; background: var(--bone); clip-path: polygon(0 20%, 100% 20%, 100% 100%, 0 100%); }
+.frame.jk-red .car { box-shadow: none; border-color: var(--clot); }
+.btns { flex: none; width: 5.4cqw; display: flex; flex-direction: column; gap: .6cqh; }
+.btns button { flex: 1; border-radius: 50%; aspect-ratio: 1; max-height: 6cqh; margin: 0 auto; width: 5cqw; background: radial-gradient(circle at 40% 35%, #3a1016, #120406); border: .3cqh solid #6b1420;
+  font: italic 900 2.2cqh/1 var(--loud); color: var(--bone); transition: background .15s; }
+.btns button:hover, .btns button:focus-visible { background: radial-gradient(circle at 40% 35%, #ff8a7d, var(--red)); color: var(--ink); }
+.frame.jk-red .btns button { opacity: .35; pointer-events: none; }
+.ind { position: absolute; z-index: 6; left: 6cqw; top: 13.5cqh; width: 15cqw; padding: .6cqh 0; text-align: center; background: #050102; border: .2cqh solid var(--clot);
+  font: 700 3.6cqh/1 "Courier New", monospace; color: var(--red2); letter-spacing: .2em; text-shadow: 0 0 1cqh var(--red); }
+/* dispatch board */
+.board { position: absolute; z-index: 5; left: 27cqw; right: 3cqw; top: 15cqh; bottom: 22cqh; padding: 1.4cqh 1.4cqw; background: repeating-linear-gradient(0deg, rgba(0,0,0,.12) 0 .2cqh, transparent .2cqh 4cqh), linear-gradient(#3a1d17, #24110d); border: .6cqh solid #4a2c1e; color: #1a0608;
+  clip-path: polygon(0 0, 100% 1%, 99.4% 100%, .4% 99%); display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: min-content; gap: 1.2cqh 1cqw; align-content: start; }
+.board h4 { grid-column: 1 / -1; margin: 0; font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; color: var(--red2); }
+.ord { position: relative; padding: 1cqh 1cqw; background: #fff; border-left: .5cqw solid var(--crim); box-shadow: .2cqh .4cqh 0 rgba(0, 0, 0, .25); text-align: left; animation: drop .4s var(--spring); }
+.ord b { display: block; font: italic 900 3.4cqh/1 var(--loud); color: var(--crim); }
+.ord span { display: block; margin-top: .4cqh; font: 600 1.9cqh/1.2 var(--body); }
+.ord small { display: block; margin-top: .4cqh; font: 600 1.4cqh/1 var(--body); color: #7a6260; letter-spacing: .06em; }
+.ord.on { outline: .4cqh solid var(--red); transform: rotate(-1.5deg) scale(1.04); }
+.ord.done { opacity: 0; transform: translateX(4cqw); transition: .4s; pointer-events: none; }
+.ord.odd { background: #f3e0dc; border-left-color: #222; }
+.ord.odd b { color: #222; } .ord.odd span { font-family: "Courier New", monospace; }
+.ord.ink { font-style: italic; }
+.ord.ink span { font: italic 600 2.1cqh/1.2 "Bradley Hand", "Segoe Print", cursive; color: #3a0c12; }
+.ord.gone { animation: gone 1.2s forwards; }
+@keyframes drop { from { opacity: 0; transform: translateY(-2cqh) rotate(2deg); } }
+@keyframes gone { 50% { filter: blur(.4cqh); } 100% { opacity: 0; filter: blur(1.4cqh); } }
+/* the doors opening on a floor */
+.view { position: absolute; z-index: 25; left: 22cqw; right: 22cqw; top: 12cqh; bottom: 20cqh; overflow: hidden; background: #050102 center / cover; opacity: 0; pointer-events: none; transition: opacity .3s; border: .4cqh solid #3d1218; }
+.view.on { opacity: 1; }
+.view::before, .view::after { content: ""; position: absolute; z-index: 3; top: 0; bottom: 0; width: 50%; background: linear-gradient(90deg, #6c5a58, #9b8a86 50%, #5d4b49); transition: transform 1.6s var(--swing); }
+.view::before { left: 0; } .view::after { right: 0; }
+.view.open::before { transform: translateX(-96%); } .view.open::after { transform: translateX(96%); }
+.view .bed { position: absolute; z-index: 2; left: 50%; bottom: 10%; width: 8cqw; height: 22cqh; transform: translateX(-50%); opacity: 0; transition: opacity 2s 1.2s; }
+.view.open .bed { opacity: 1; }
+.view .bed::before { content: ""; position: absolute; left: 30%; top: 0; width: 40%; height: 30%; border-radius: 50%; background: #050102; }
+.view .bed::after { content: ""; position: absolute; left: 0; right: 0; top: 26%; bottom: 0; border-radius: 40% 40% 0 0; background: linear-gradient(#e9dfd8, #8d7c78); }
+.view .gurney { position: absolute; z-index: 2; left: 50%; bottom: 8%; width: 20cqw; height: 8cqh; transform: translateX(-50%) scale(.3); transform-origin: 50% 100%; opacity: 0; }
+.view .gurney::before { content: ""; position: absolute; inset: 0 0 35% 0; border-radius: 40% 40% 10% 10%; background: linear-gradient(#f2ebe6, #b9aaa5); }
+.view .gurney::after { content: ""; position: absolute; left: 6%; right: 6%; bottom: 0; height: 35%; background: repeating-linear-gradient(90deg, #3a2a2a 0 .4cqw, transparent .4cqw 9cqw); }
+.view.roll .gurney { animation: roll 4.5s var(--swing) forwards; }
+@keyframes roll { 0% { opacity: 0; transform: translateX(-50%) scale(.3); } 20% { opacity: 1; } 100% { opacity: 1; transform: translateX(-50%) scale(1.25); } }
+.view i.lbl { position: absolute; z-index: 4; left: 1cqw; top: 1cqh; font: italic 900 2cqh/1 var(--loud); letter-spacing: .2em; color: var(--red2); text-transform: uppercase; }
+@media (max-width: 720px) {
+  .shaft { left: 3cqw; width: 30cqw; top: 22cqh; bottom: 30cqh; } .ind { left: 3cqw; width: 30cqw; top: 17cqh; } .btns { width: 10cqw; } .btns button { width: 9cqw; }
+  .board { left: 36cqw; top: 17cqh; bottom: 30cqh; grid-template-columns: 1fr; } .view { left: 4cqw; right: 4cqw; }
+}
+@media (prefers-reduced-motion: reduce) { .ord { animation: none; } .car { transition: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 95 · strange jobs</span>
+  <h1>Night <span>porter</span></h1>
+  <p>The night shift at the hospital: a dispatch board and a service lift. Take an order, send the car to the right floor. The building has no fourth floor. At midnight the lift stops dead for the red hour, and what it does next isn't on the board.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" tabindex="0" aria-label="The dispatch board. Click an order, then the floor button.">
+    <i class="jk-bg"></i>
+    <div class="ind" id="ind">1</div>
+    <div class="shaft"><div class="col" id="col"><i class="car" id="car"></i></div><div class="btns" id="btns"></div></div>
+    <div class="board" id="board"><h4>Night dispatch · Porter desk</h4></div>
+    <div class="view" id="view"><i class="lbl" id="vl"></i><i class="bed"></i><i class="gurney"></i></div>
+    <div class="jk-tag">Art used as itself: the hospital hallway and ward. Art to make: Mr. Ide (faces), the lift interior, the B2 corridor</div>
+  </div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>A night job for Equinox at the hospital on Port Island: Monday and Thursday, 22:00 to 2:00, ¥3,600 and <strong>Kindness +1, Courage +1</strong>. The work is a quick sorting game: orders drop onto the board (clean linen to 3F, a wheelchair to the lobby, a sample down to the lab in B1), she takes one and presses the floor. Wrong floor costs time; a full board makes the night nurse sigh. At midnight the lift stops: machines don't run in the red hour.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>An ordinary shift.</strong> The lift waits out the hour between floors. One order on the board is for Room 404. When she reaches for it, it isn't there.</li>
+      <li><b class="opt">B</b><strong>A strange shift.</strong> The 404 order stays. The car goes up past 3 and stops before 5. The doors open on a dark ward that isn't on any plan, and someone sits up in the only bed.</li>
+      <li><b class="opt">C</b><strong>The rare one.</strong> The dead lift goes down by itself, past B1, to B2. The doors open on a long corridor; a gurney rolls toward her on its own and stops at the doors. When the hour ends, the board says one more delivery was made than ordered.</li>
+    </ul>
+    <p><strong>The coworker, by week:</strong> old Mr. Ide shows her the ropes and whistles on his rounds. Week 1: "Never take B1 alone after midnight." Week 4: he takes every B1 run himself and comes back colder. Week 8: the car arrives with him in it, standing, eyes shut; he's been riding for an hour. Week 12: an order on the board in his handwriting, "Transfer: Ide, 4F", and he's at work, whistling a tune that's slightly wrong.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art (7):</strong> Mr. Ide's faces (1 sheet); the service lift inside, doors open and shut (2 backdrops); the ward between floors (1 backdrop, red); the B2 corridor with the gurney (1 CG); the night nurse's faces (1 sheet, optional); the dispatch board (drawn, no art needed).</p>
+    <p><strong>Code: medium.</strong> A job with its own shift screen (orders, floor buttons, a timer) instead of a text shift; Equinox-only data; the red-hour stop is the same midnight check the other night jobs use. Variants by the job's rare roll; Mr. Ide's stage from the shift count.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Should a regular patient appear too (a kid on the children's ward who asks for Solar by name), or keep it staff only?<br>2. Mr. Ide at week 12: stay ambiguous (A), get better after a rest (B), or leave the job and Solar takes his whistle (C)?<br>3. Could this job unlock only after a hospital visit in the story, or be open from April?</div>
+  </div>
+</section>
+<script src="job-kit.js?v=1"></script>
+<script>
+(function () {
+  var F = document.getElementById('F'), k = null;
+  var FLOORS = ['6', '5', '3', '2', '1', 'B1'], cur = 4, sel = null, done = 0, red = false, tasks = [], spawned = 0;
+  var col = document.getElementById('col'), car = document.getElementById('car'), board = document.getElementById('board'), ind = document.getElementById('ind'), view = document.getElementById('view');
+  FLOORS.forEach(function (f, i) { var d = document.createElement('i'); d.className = 'fl'; d.style.top = (i * 100 / 6) + '%'; d.textContent = f; col.appendChild(d);
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = f; b.dataset.f = i; document.getElementById('btns').appendChild(b); });
+  function carTo(i, cb) { cur = i; car.style.top = (i * 100 / 6) + '%'; var g = k.alive(); setTimeout(function () { if (!g()) return; ind.textContent = FLOORS[i]; cb && cb(); }, k.RM.matches ? 50 : 900); }
+  var ORDERS = [['3F', 'Clean linen', 'Ward 3 · nurse Abe'], ['1', 'Wheelchair', 'Lobby · discharge'], ['B1', 'Sample to the lab', 'Ward 5 · urgent'], ['5F', 'Meal trolley back', 'Ward 5'],
+    ['2F', 'Oxygen bottle', 'Treatment room'], ['6F', 'Linen', 'Ward 6 · night desk'], ['B1', 'Gurney back up', 'B1 · the long corridor'], ['3F', 'Wheelchair', 'Ward 3 · room 312']];
+  function fl(s) { return FLOORS.indexOf(s.replace('F', '')); }
+  function addOrder(o, cls) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'ord ' + (cls || ''); b.dataset.f = o[0];
+    b.innerHTML = '<b>' + o[0] + '</b><span>' + o[1] + '</span><small>' + o[2] + '</small>'; board.appendChild(b); return b;
+  }
+  function spawn() { if (!k.on || red || spawned >= ORDERS.length) return; addOrder(ORDERS[spawned++]); k.later(2600 + Math.random() * 1600, spawn); }
+  function clock() {
+    var m = red ? null : done <= 4 && !k.redDone ? done / 4 * 120 : 180 + (done - 4) / 4 * 60;
+    if (m != null) k.time(m / 240); k.pay(Math.round(3600 * done / 8 / 10) * 10); k.task('Orders delivered · ' + done + ' / 8', done / 8);
+  }
+  board.addEventListener('click', function (e) {
+    var o = e.target.closest('.ord'); if (!o || !k.on) return;
+    if (o.dataset.odd === 'vanish') { o.classList.add('gone'); k.toast('No such room', true); k.say('Solar', 'solar-equinox/serious', 'Room 404. There’s no fourth floor. When I look again, the slip isn’t there.'); return; }
+    if (o.dataset.odd === '404') { room404(o); return; }
+    board.querySelectorAll('.ord.on').forEach(function (x) { x.classList.remove('on'); }); o.classList.add('on'); sel = o;
+  });
+  document.getElementById('btns').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || !k.on || red) return;
+    var i = +b.dataset.f; car.classList.toggle('load', !!sel);
+    carTo(i, function () {
+      if (!sel) return;
+      if (fl(sel.dataset.f) !== i) { k.toast('Wrong floor', true); return; }
+      sel.classList.add('done'); sel = null; car.classList.remove('load'); done++; clock(); k.toast('Delivered');
+      if (done === 2) week();
+      if (done === 4 && !k.redDone) redHour();
+      if (done >= 8) finish();
+    });
+  });
+  function redHour() {
+    red = true; k.clockWrong('0:00'); k.red(true); k.shake(); ind.textContent = '—'; car.style.top = (cur * 100 / 6 + 7) + '%';
+    k.say('Solar', 'solar-equinox/serious', 'Midnight. The lift stops between floors. The lights stop. Everything stops for an hour except me.');
+    if (k.v === 'A') { k.later(2200, function () { var o = addOrder(['4F', 'Linen', 'Room 404'], 'odd'); o.dataset.odd = 'vanish'; }); k.later(8000, endRed); }
+    if (k.v === 'B') { k.later(2200, function () { var o = addOrder(['4F', 'Linen · ROOM 404', 'no name'], 'odd'); o.dataset.odd = '404'; k.say('Solar', 'solar-equinox/serious', 'A slip just came in. While nothing is moving. Room 404.'); }); }
+    if (k.v === 'C') k.later(2600, b2);
+  }
+  function room404(o) {
+    o.classList.add('done'); ind.textContent = '4'; car.style.top = (1.5 * 100 / 6) + '%';
+    k.later(1300, function () {
+      view.style.backgroundImage = 'url(../../assets/femc/bg/eqx-hospital-ward-night.webp)'; view.style.filter = ''; document.getElementById('vl').textContent = '4F · not on the plan';
+      view.classList.add('on'); k.later(300, function () { view.classList.add('open'); });
+      k.later(3200, function () { k.say('Solar', 'solar-equinox/surprised', 'A ward. One bed. Someone in it sits up, very slowly, when the doors open.', [
+        ['(Leave the linen on the floor.)', function () { closeView('The linen is gone from the board when the car moves again.'); }],
+        ['Sorry. Wrong floor.', function () { closeView('Behind the doors, before they meet: “No. It isn’t.”'); }]]); });
+    });
+  }
+  function b2() {
+    k.say('Solar', 'solar-equinox/surprised', 'The car is moving. Down. Nobody pressed anything.'); ind.textContent = 'B1';
+    car.style.top = (5 * 100 / 6) + '%';
+    k.later(1600, function () {
+      ind.textContent = 'B2'; car.style.top = '92%'; k.shake();
+      view.style.backgroundImage = 'url(../../assets/femc/bg/eqx-hospital-hallway-day.webp)'; view.style.filter = 'grayscale(1) sepia(1) hue-rotate(-50deg) saturate(3) brightness(.4)';
+      document.getElementById('vl').textContent = 'B2'; view.classList.add('on');
+      k.later(400, function () { view.classList.add('open'); });
+      k.later(2200, function () { view.classList.add('roll'); });
+      k.later(6800, function () { k.say('Solar', 'solar-equinox/serious', 'A gurney, rolling up the corridor by itself. It stops with its wheels at the doors. Waiting to be taken up.', [
+        ['(Pull it in.)', function () { closeView('It’s lighter than it looks. At 1:00 the board says nine deliveries. There were eight orders.'); }],
+        ['(Press the button until the doors close.)', function () { closeView('The doors close on it. At 1:00 the car is at B1, and the gurney is in the car anyway.'); }]]); });
+    });
+  }
+  function closeView(line) {
+    view.classList.remove('open', 'roll'); k.say('Solar', 'solar-equinox/serious', line);
+    k.later(1800, function () { view.classList.remove('on'); endRed(); });
+  }
+  function endRed() { if (!red) return; red = false; k.redDone = true; k.red(false); carTo(Math.min(cur, 5)); clock(); spawn(); }
+  function week() {
+    var w = k.w;
+    if (w === '1') k.say('Mr. Ide', '', 'You’re quick. Good. One rule, miss: never take a B1 run by yourself after midnight. Leave those for me.');
+    if (w === '4') k.say('Mr. Ide', '', 'I’ll take the B1 ones tonight. All of them. You stay up here where it’s warm. (His hands are freezing.)');
+    if (w === '8') { carTo(5, function () { k.say('Solar', 'solar-equinox/surprised', 'The car comes up from B1 with Mr. Ide in it, standing, eyes shut. He says he’s been riding for an hour. His watch agrees.'); }); }
+    if (w === '12') { addOrder(['4F', 'Transfer: Ide', 'patient · no ward'], 'ink').dataset.odd = 'vanish'; k.say('Mr. Ide', '', '(whistling a tune she knows, a half-step off) Hm? Oh, that slip. Leave it. Somebody’s joke.'); }
+  }
+  function finish() {
+    var lines = { A: 'Quiet night. The lift sticks at midnight, everybody knows. Go home, sleep.', B: 'Don’t write 404 in the log. There’s no form for it.', C: 'Nine? Then nine. Sign it and don’t talk about it on the ward.' };
+    k.end({ title: 'Board cleared', pay: 3600, raise: 'Raise 1 of 3 (+15%)', line: lines[k.v] });
+  }
+  k = JobKit({ frame: F,
+    job: { name: 'Night porter', place: 'Tatsumi Port Island Hospital', pay: 3600, stats: 'Kindness +1 · Courage +1', start: [22, 0], end: [2, 0], boss: 'The night nurse' },
+    shifts: [['A', 'A · Ordinary shift'], ['B', 'B · Strange shift'], ['C', 'C · The rare one']],
+    weeks: [['1', 'Week 1'], ['4', 'Week 4'], ['8', 'Week 8'], ['12', 'Week 12']],
+    start: { title: 'Night porter', text: 'Orders drop onto the board. Pick one, press its floor. There is no fourth floor.', hint: 'Click an order, then the lift button for its floor' },
+    taskIdle: 'Orders delivered · 0 / 8',
+    reset: function (kk) { done = 0; red = false; sel = null; spawned = 0; kk.redDone = false; board.querySelectorAll('.ord').forEach(function (o) { o.remove(); }); view.className = 'view'; cur = 4; car.style.top = (4 * 100 / 6) + '%'; ind.textContent = '1'; },
+    begin: function () { clock(); spawn(); spawn(); k.say('Solar', 'solar-equinox/neutral', 'Ten o’clock. The board is already filling up.'); k.later(3000, k.hush); },
+    weekNote: function () { return { '1': 'Week 1 · Mr. Ide: never take B1 alone after midnight.', '4': 'Week 4 · He took every B1 run. His hands were freezing.', '8': 'Week 8 · The car came up with him in it, standing, asleep. An hour gone.', '12': 'Week 12 · “Transfer: Ide, 4F” in his own handwriting. He whistled it away.' }[k.w]; } });
+})();
+</script>
+</body>
+</html>

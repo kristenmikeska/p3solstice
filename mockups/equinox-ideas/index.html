@@ -110,6 +110,67 @@ section.tab > .lede { max-width: 1240px; margin: 6px auto 0; padding: 0 16px; co
 .s4 img.bg, .s5 img.bg, .s6 img.bg { filter: brightness(.55); }
 .s7 img.bg { filter: brightness(.55) saturate(.7); }
 .s7 .cards { position: absolute; z-index: 1; left: 14%; right: 14%; top: 26%; display: flex; gap: 10px; } .s7 .cards i { flex: 1; height: 70px; background: rgba(255, 79, 158, .85); transform: skewX(-12deg); } .s7 .cards i:nth-child(2) { background: #efe4d8; }
+
+/* new demos: job */
+/* Strange jobs (94-101) */
+.t94 img.bg { filter: brightness(.4) saturate(.8); }
+.t94 .ln { position: absolute; z-index: 1; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(#fff1d8, #ff6b4a 55%, transparent 70%); box-shadow: 0 0 14px 4px rgba(255, 106, 70, .5); }
+.t94 .ln.a { left: 22%; top: 62%; } .t94 .ln.b { left: 44%; top: 54%; } .t94 .ln.c { left: 66%; top: 66%; background: radial-gradient(#ffd9d6, #d7102c 55%, transparent 70%); box-shadow: 0 0 14px 4px rgba(215, 16, 44, .7); }
+.t95 img.bg { filter: brightness(.35) sepia(.6) hue-rotate(-30deg) saturate(1.4); }
+.t95 .ind { position: absolute; z-index: 1; left: 14px; top: 14px; padding: 4px 10px; background: #050102; border: 2px solid #4a0a12; font: 700 22px/1 "Courier New", monospace; color: #ff5a5f; text-shadow: 0 0 8px #d7102c; }
+.t96 img.bg { filter: brightness(.45) saturate(.7); }
+.t96 .ring { position: absolute; z-index: 1; right: 16%; top: 22%; width: 74px; height: 74px; border-radius: 50%; border: 12px solid #1f3a22; background: transparent;
+  box-shadow: 0 0 0 3px rgba(246, 239, 233, .7) inset; filter: saturate(.4); }
+.t96 .ring::after { content: ""; position: absolute; left: 50%; top: -14px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: radial-gradient(circle, #ff5a5f 0 18%, transparent 19%), repeating-conic-gradient(#d7102c 0 6deg, transparent 6deg 30deg); }
+.t97 img.bg { filter: brightness(.45) saturate(.8); }
+.t97 .air { position: absolute; z-index: 1; left: 14px; top: 14px; padding: 5px 10px; background: #d7102c; color: #f6efe9; font: italic 900 16px/1 var(--loud); letter-spacing: .2em; box-shadow: 0 0 16px rgba(215, 16, 44, .7); }
+.t97 .l5 { position: absolute; z-index: 1; right: 14px; bottom: 30px; font: italic 800 13px/1 var(--loud); letter-spacing: .2em; color: #ff5a5f; text-transform: uppercase; }
+.t98 img.bg { filter: brightness(.3) blur(2px) saturate(.6); }
+.t98 .dl { position: absolute; z-index: 1; bottom: 26px; width: 26px; height: 60px; transform: perspective(80px) rotateY(var(--r, 0deg)); }
+.t98 .dl::before { content: ""; position: absolute; left: 20%; right: 20%; top: 0; height: 38%; border-radius: 50%; background: radial-gradient(circle at 36% 48%, #120406 0 7%, transparent 8%), radial-gradient(circle at 64% 48%, #120406 0 7%, transparent 8%), radial-gradient(circle, #f6efe9, #c9b7ac); }
+.t98 .dl::after { content: ""; position: absolute; left: 6%; right: 6%; top: 36%; bottom: 0; border-radius: 30% 30% 10% 10%; background: linear-gradient(#6a1420, #2a0509); }
+.t98 .dl.a { left: 30%; } .t98 .dl.b { left: 46%; } .t98 .dl.c { left: 62%; }
+.t99 img.bg { filter: brightness(.4) saturate(.75); }
+.t99 .port { position: absolute; z-index: 1; right: 18%; top: 24%; width: 70px; height: 70px; border-radius: 50%; background: #222; border: 9px solid #8d8582;
+  background-image: radial-gradient(ellipse 18% 30% at 50% 70%, rgba(246, 239, 233, .6), transparent 70%), radial-gradient(ellipse 6% 22% at 24% 32%, rgba(246, 239, 233, .5), transparent 70%), radial-gradient(ellipse 6% 26% at 40% 24%, rgba(246, 239, 233, .5), transparent 70%), radial-gradient(ellipse 6% 26% at 58% 22%, rgba(246, 239, 233, .5), transparent 70%), radial-gradient(ellipse 6% 22% at 76% 30%, rgba(246, 239, 233, .5), transparent 70%); }
+.t100 img.bg { filter: brightness(.35) saturate(.7); }
+.t100 .clk { position: absolute; z-index: 1; left: 14px; top: 14px; width: 54px; height: 54px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #e9e3df, #8d8582); border: 4px solid #3a3030;
+  display: flex; align-items: center; justify-content: center; font: 700 15px/1 "Courier New", monospace; color: #1a0608; }
+.t101 { background: radial-gradient(ellipse at 50% 40%, #2a1214, #0a0304 70%) !important; }
+.t101 .dio { position: absolute; z-index: 1; left: 12%; right: 12%; top: 18%; bottom: 18%; background: linear-gradient(#2d2a22, #1d1a15); border: 6px solid #3b2418;
+  background-image: linear-gradient(90deg, transparent 30%, #4a4236 30% 34%, transparent 34%), linear-gradient(transparent 60%, #4a4236 60% 66%, transparent 66%); }
+.t101 .dio::before, .t101 .dio::after { content: ""; position: absolute; width: 22px; height: 16px; background: #5a4a3e; border-top: 5px solid #6a1420; }
+.t101 .dio::before { left: 14%; top: 18%; } .t101 .dio::after { right: 18%; top: 38%; }
+.t101 .tiny { position: absolute; z-index: 2; left: 52%; top: 54%; width: 4px; height: 8px; border-radius: 2px; background: #d7102c; box-shadow: -5px 0 0 #050102; }
+.t101 .torch { position: absolute; z-index: 2; inset: 0; background: radial-gradient(circle at 54% 52%, transparent 0 18%, rgba(5, 1, 2, .7) 40%); }
+/* new demos: trip */
+/* Trips and special events (demos 102-109) */
+.t102 img.bg { object-position: center 40%; filter: brightness(.5) saturate(.8); }
+.t102 .fu { position: absolute; z-index: 1; bottom: 26px; width: 22%; height: 22px; border-radius: 50%; background: radial-gradient(ellipse at 50% 40%, #efe3de, #b9a8a2 70%); }
+.t102 .fu.a { left: 8%; } .t102 .fu.b { left: 39%; } .t102 .fu.c { left: 70%; background: radial-gradient(ellipse at 50% 40%, #2a0509, #050102 70%); box-shadow: 0 0 14px rgba(215, 16, 44, .5); }
+.t103 img.bg { filter: brightness(.6); }
+.t103 .vc { position: absolute; z-index: 1; left: 10%; top: 26%; padding: 6px 10px; background: rgba(143, 11, 31, .9); font: italic 800 15px/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; color: var(--bone); }
+.t103 .ml { position: absolute; z-index: 1; right: 16%; bottom: 30px; width: 48px; height: 38px; border-radius: 50%; background: repeating-linear-gradient(100deg, #1a0507 0 5px, #3a0a0f 5px 11px); }
+.t104 img.bg { filter: brightness(.45) sepia(.4) hue-rotate(-25deg); }
+.t104 .bk { position: absolute; z-index: 1; left: 18%; right: 18%; top: 34px; padding: 8px 12px; background: #efe6de; transform: rotate(-3deg); font: italic 700 19px/1.3 "Brush Script MT", "Segoe Script", cursive; color: var(--crim); }
+.t104 .bk small { display: block; font: 600 11px/1 var(--body); color: #6b4a44; font-style: normal; }
+.t105 img.bg { filter: brightness(.75) saturate(.6); }
+.t105 .wo { position: absolute; z-index: 1; inset: 0; background: radial-gradient(ellipse at 50% 70%, transparent 10%, rgba(233, 223, 217, .9) 45%); }
+.t105 .fg { position: absolute; z-index: 1; width: 3px; height: 34px; background: #3a1a10; } .t105 .fg::after { content: ""; position: absolute; left: 3px; top: 0; width: 12px; height: 10px; background: var(--red); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.t105 .fg.a { left: 38%; top: 58px; } .t105 .fg.b { left: 58%; top: 70px; }
+.t105 .rw { position: absolute; z-index: 1; left: 66%; top: 62px; width: 9px; height: 34px; border-radius: 4px; background: var(--crim); }
+.t106 img.bg { filter: brightness(.2) saturate(.4); }
+.t106 .lt { position: absolute; z-index: 1; left: 54%; top: 30%; width: 120px; height: 90px; border-radius: 50%; background: radial-gradient(rgba(246, 239, 233, .35), transparent 65%); }
+.t106 .tl { position: absolute; z-index: 1; left: 12%; top: 52%; width: 7px; height: 7px; border-radius: 50%; background: #ffe2c8; box-shadow: 0 0 12px 5px rgba(215, 16, 44, .5); }
+.t107 img.bg { filter: brightness(.6); }
+.t107 .ln { position: absolute; z-index: 1; width: 10px; height: 11px; background: linear-gradient(#ffe8d6, #ffb38a); box-shadow: 0 0 10px 4px rgba(255, 150, 110, .4); }
+.t107 .ln.a { left: 22%; top: 70%; } .t107 .ln.b { left: 40%; top: 76%; } .t107 .ln.c { left: 60%; top: 68%; }
+.t107 .ln.up { left: 76%; top: 60%; transform: scale(1.4); background: linear-gradient(#ffd6d0, var(--red2)); box-shadow: 0 0 14px 6px rgba(215, 16, 44, .6); }
+.t108 img.bg { filter: brightness(.45) sepia(.4) hue-rotate(-25deg); }
+.t108 .sl { position: absolute; z-index: 1; left: 16%; right: 22%; top: 40px; padding: 8px 12px; background: #efe6de; transform: rotate(-2deg); text-align: center; font: italic 700 20px/1.2 "Brush Script MT", "Segoe Script", cursive; color: var(--crim); }
+.t109 img.bg { filter: brightness(.3) saturate(.6); }
+.t109 .ct { position: absolute; z-index: 1; left: 14px; bottom: 26px; font: italic 900 64px/.85 var(--loud); color: var(--red); text-shadow: 3px 3px 0 var(--clot); }
+.t109 .bl { position: absolute; z-index: 1; right: 16%; top: 18px; width: 70px; height: 90px; border-radius: 40% 40% 8% 8% / 30% 30% 6% 6%; background: linear-gradient(90deg, #2a2224, #4a3a3c 35%, #2a2224 70%); }
 </style>
 <script>document.documentElement.className += ' js';</script>
 </head>
@@ -121,13 +182,84 @@ section.tab > .lede { max-width: 1240px; margin: 6px auto 0; padding: 0 16px; co
   <p>Every mockup, sorted by where it stands. New ones wait on your yes, no or pick. Current ones are in the game or being built (some waiting on art). Old ones weren't picked or aren't used any more, kept so you can still open them. No story on any of them: systems and moods only.</p>
 </header>
 <nav class="tabs" aria-label="Demo groups">
-  <a href="#new" data-tab="new">New <small>43</small></a>
+  <a href="#new" data-tab="new">New <small>59</small></a>
   <a href="#current" data-tab="current">Current <small>37</small></a>
   <a href="#old" data-tab="old">Old <small>23</small></a>
 </nav>
 
 <section class="tab" id="new">
   <p class="lede">New Nov 29: about fifty ideas across six genres, for Solstice, Equinox or both (each card says which, and what inspired it). Tell me yes, no or maybe on any of them.</p>
+  <h2 class="sub">Strange jobs</h2>
+  <div class="grid">
+<a class="card" href="job-graveyard.html">
+  <div class="pic tn t94"><span class="no">94</span><img class="bg" src="../../assets/femc/bg/eqx-temple-cemetery-winter.webp" alt=""><i class="ln a"></i><i class="ln b"></i><i class="ln c"></i></div>
+  <div class="txt"><h2>Graveyard <span>shift</span></h2><p>Night caretaker at the temple cemetery: carry the lantern down the rows, relight the stone lanterns, lock the gate, with the red hour in the middle of the shift. Someone stands in the rows only while the light is on them, and Mr. Kuga brings two coffees to his wife's grave.</p><span class="q">Equinox · like a flashlight-sweep horror walk and Stardew-style chores</span></div>
+</a>
+<a class="card" href="job-porter.html">
+  <div class="pic tn t95"><span class="no">95</span><img class="bg" src="../../assets/femc/bg/eqx-hospital-hallway-day.webp" alt=""><i class="ind">B2</i></div>
+  <div class="txt"><h2>Night <span>porter</span></h2><p>A dispatch board and a service lift at the hospital: take an order, send the car to its floor. The building has no fourth floor, the lift dies for the red hour, and sometimes it goes down to a B2 that isn't there.</p><span class="q">Equinox · like an order-juggling dispatch game and the elevator-to-nowhere legend</span></div>
+</a>
+<a class="card" href="job-funeral.html">
+  <div class="pic tn t96"><span class="no">96</span><img class="bg" src="../../assets/femc/bg/eqx-funeral-hall.webp" alt=""><i class="ring"></i></div>
+  <div class="txt"><h2>The flower <span>room</span></h2><p>The back room of the funeral hall during a vigil: build each wreath to its slip, pick the right name card, keep the incense lit. Ms. Yae comes to every wake, and one week the order slip is for hers.</p><span class="q">Equinox · like a florist's order-matching minigame with a wake's vigil</span></div>
+</a>
+<a class="card" href="job-radio.html">
+  <div class="pic tn t97"><span class="no">97</span><img class="bg" src="../../assets/femc/bg/eqx-well-broadcast-booth.webp" alt=""><i class="air">ON AIR</i><i class="l5">Line 5</i></div>
+  <div class="txt"><h2>The phone-<span>in</span></h2><p>Screening calls for a late-night radio show by the producer's rules: on air or hang up. The station goes dead for the red hour, and then line 5 lights up. There are four lines.</p><span class="q">Equinox · like a call-screening desk game and late-night radio horror</span></div>
+</a>
+<a class="card" href="job-dolls.html">
+  <div class="pic tn t98"><span class="no">98</span><img class="bg" src="../../assets/femc/bg/eqx-shopping-street.webp" alt=""><i class="dl a" style="--r:-40deg"></i><i class="dl b"></i><i class="dl c" style="--r:40deg"></i></div>
+  <div class="txt"><h2>Doll <span>hospital</span></h2><p>Stitch the torn seams and set the glass eyes at the doll repair shop. The same doll comes back with the same tear, the shelf turns to watch the bench, and closing time can come twice.</p><span class="q">Equinox · like a calm repair sim with doll horror and a time loop</span></div>
+</a>
+<a class="card" href="job-laundry.html">
+  <div class="pic tn t99"><span class="no">99</span><img class="bg" src="../../assets/femc/bg/eqx-laundry-booth.webp" alt=""><i class="port"></i></div>
+  <div class="txt"><h2>Coin <span>laundry</span></h2><p>Juggle washers and dryers on their timers at the all-night laundry. Machine 4 starts by itself at two, a bag comes out full of sea sand, and once, a hand presses on the glass from inside.</p><span class="q">Equinox · like a timer-juggling management game, the night-shift kind</span></div>
+</a>
+<a class="card" href="job-ferry.html">
+  <div class="pic tn t100"><span class="no">100</span><img class="bg" src="../../assets/femc/bg/eqx-hydrofoil.webp" alt=""><i class="clk">006</i></div>
+  <div class="txt"><h2>The last <span>ferry</span></h2><p>Sell the night's fares and count out the change, then count heads up the gangway on a clicker. Five tickets, six aboard; and in the red hour, a ferry that isn't on the timetable.</p><span class="q">Equinox · like a ticket-window cashier sim and the "one too many" ghost story</span></div>
+</a>
+<a class="card" href="job-museum.html">
+  <div class="pic tn t101"><span class="no">101</span><i class="dio"></i><i class="tiny"></i><i class="torch"></i></div>
+  <div class="txt"><h2>The model <span>town</span></h2><p>Night watch at the city history museum: three rounds with a torch, comparing the big model of the town with the start-of-shift photo. A tiny figure walks closer to the dorm every round.</p><span class="q">Equinox · like an observation-duty spot-the-difference game</span></div>
+</a>
+  </div>
+  <h2 class="sub">Trips and special events</h2>
+  <div class="grid">
+<a class="card" href="trip-school.html">
+  <div class="pic tn t102"><span class="no">102</span><img class="bg" src="../../assets/femc/bg/eqx-oka-tatami-room.webp" alt=""><i class="fu a"></i><i class="fu b"></i><i class="fu c"></i></div>
+  <div class="txt"><h2>The school <span>trip</span></h2><p>Kyoto with the whole third year: plan the days, win the pillow fight while the teacher patrols, sneak out to the vending machines at 1 a.m. with someone. Rarely, the girls' room has a seventh futon by the window.</p><span class="q">Equinox · like Persona's school trips, with whack-a-mole and red-light-green-light</span></div>
+</a>
+<a class="card" href="trip-beach.html">
+  <div class="pic tn t103"><span class="no">103</span><img class="bg" src="../../assets/femc/bg/eqx-seaside-beach-august.webp" alt=""><span class="vc">Here. Forward.</span><i class="ml"></i></div>
+  <div class="txt"><h2>The beach <span>weekend</span></h2><p>Volleyball on a timing ring, the watermelon split blindfolded while everyone shouts directions (Junpei lies), the last sparkler at dusk. Rarely, one of the voices comes from the sea.</p><span class="q">Equinox · like Persona's beach days plus a blindfold party game</span></div>
+</a>
+<a class="card" href="trip-onsen.html">
+  <div class="pic tn t104"><span class="no">104</span><img class="bg" src="../../assets/femc/bg/eqx-naganaki-flat-stones-snow.webp" alt=""><span class="bk"><small>2/12/2010 · room 7</small>Solar</span></div>
+  <div class="txt"><h2>The hot-spring <span>inn</span></h2><p>A snowed-in long weekend: table tennis in yukata, matching everyone's slippers at midnight, snow lanterns by the river. Rarely, the guest book already has her name in it, from a year ago.</p><span class="q">Equinox · like Persona's hot-spring trips and Yakuza's onsen table tennis</span></div>
+</a>
+<a class="card" href="trip-snow.html">
+  <div class="pic tn t105"><span class="no">105</span><img class="bg" src="../../assets/femc/bg/eqx-iwatodaidorm-front-winter.webp" alt=""><i class="wo"></i><i class="fg a"></i><i class="fg b"></i><i class="rw"></i></div>
+  <div class="txt"><h2>The ski <span>weekend</span></h2><p>A downhill run through the gates, a snowball siege aimed like a slingshot with Koromaru refereeing, the lodge fire at night. Rarely, a whiteout, and someone in red standing at every gate.</p><span class="q">Equinox · like an arcade slalom and a slingshot aim game</span></div>
+</a>
+<a class="card" href="trip-camp.html">
+  <div class="pic tn t106"><span class="no">106</span><img class="bg" src="../../assets/femc/bg/eqx-park.webp" alt=""><i class="lt"></i><i class="tl"></i></div>
+  <div class="txt"><h2>Lake <span>camp</span></h2><p>Keep the fire right for the camp curry, walk the dark path in pairs with one flashlight and whoever you trust, lie on the dock under the stars. Rarely, a third light follows you up the path.</p><span class="q">Equinox · like Persona 4's camping trip and a Fatal Frame flashlight walk</span></div>
+</a>
+<a class="card" href="trip-lanterns.html">
+  <div class="pic tn t107"><span class="no">107</span><img class="bg" src="../../assets/femc/bg/eqx-riverside-obon.webp" alt=""><i class="ln a"></i><i class="ln b"></i><i class="ln c"></i><i class="ln up"></i></div>
+  <div class="txt"><h2>Lantern <span>night</span></h2><p>The last night of Obon: photograph the fireworks at full bloom, write a paper lantern and steer it to the sea, watch the river of lights from the bridge. Rarely, one comes back upstream with her name on it.</p><span class="q">Equinox · like Persona's festival nights plus a snapshot timing game</span></div>
+</a>
+<a class="card" href="trip-sports.html">
+  <div class="pic tn t108"><span class="no">108</span><img class="bg" src="../../assets/femc/bg/eqx-riverside-ballpark.webp" alt=""><span class="sl">Someone who isn't here</span></div>
+  <div class="txt"><h2>Sports <span>festival</span></h2><p>Class against class: two-press relay handoffs and a borrowing race where you find the right person in the stands (one slip is about how Solar feels). Rarely, a slip in red pencil, and a PA call for lane seven.</p><span class="q">Equinox · like a school sports day (undokai) with rhythm-timing handoffs</span></div>
+</a>
+<a class="card" href="trip-bells.html">
+  <div class="pic tn t109"><span class="no">109</span><img class="bg" src="../../assets/femc/bg/eqx-temple-cemetery-snow.webp" alt=""><i class="bl"></i><span class="ct">109</span></div>
+  <div class="txt"><h2>The 108 <span>bells</span></h2><p>New Year's Eve: ring the temple bell on a swing meter as the count climbs to 108, draw the year's first fortune, watch the first sunrise with someone. Rarely, the bell rings once more, with nobody on the rope.</p><span class="q">Equinox · like Persona's New Year shrine visits with a power-bar swing</span></div>
+</a>
+  </div>
+
   <h2 class="sub">Daily life, school and the city</h2>
   <div class="grid">
 

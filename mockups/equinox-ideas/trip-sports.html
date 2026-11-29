@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sports Festival</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Demo 108, trips and special events. Gekkoukan's sports festival on Sat 10/9 (the weekend of
+     Sports Day, 10/11; before the 10/18 midterms), class against class, played as a special day: (1) sign up for events (the
+     planner: an event and a teammate per slot), (2) the class relay (two presses per handoff: Go when the runner reaches the mark,
+     Grab when the hands meet), (3) the borrowing race (draw a slip, find the right person in the stands before time runs out),
+     (4) the closing and the walk home with whoever Solar picks.
+     The rare eerie variant: the last slip is written in red pencil, “someone who isn’t here”, and one face in the stands is dark;
+     pick it and the judge stamps the slip OK. At dusk the PA calls the relay for lane seven. The track has six lanes.
+     Inspiration (header only): Persona 3 Reload / Persona 5's school events, the Japanese undokai (relay, borrowing race), rhythm-game
+     double-tap timing; staged horror for the PA call. Spoiler-free. Art used as itself: Equinox school and ballpark backdrops, the
+     Equinox portraits. ART TO MAKE is listed on the page. No audio. Shared: eqi.css, trip.css, trip.js. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<link rel="stylesheet" href="trip.css?v=1">
+<style>
+/* relay */
+.rl { position: absolute; inset: 0; z-index: 10; cursor: pointer; overflow: hidden; }
+.rl .trk { position: absolute; left: -10%; right: -10%; top: 46%; height: 40%; background: repeating-linear-gradient(0deg, #7a1a14 0 9.6cqh, rgba(246, 239, 233, .6) 9.6cqh 10cqh); }
+.rl .ticks { position: absolute; left: 0; top: 46%; height: 40%; width: 400cqw; background: repeating-linear-gradient(90deg, transparent 0 24cqw, rgba(246, 239, 233, .35) 24cqw 24.4cqw); }
+.rl .zone { position: absolute; top: 46%; height: 40%; width: 18cqw; border-left: .4cqw solid var(--bone); border-right: .4cqw dashed var(--bone); background: rgba(246, 239, 233, .08); }
+.rl .mark { position: absolute; top: 44%; width: .6cqw; height: 44%; background: var(--red2); box-shadow: 0 0 2cqh var(--red); }
+.rn { position: absolute; z-index: 3; width: 0; height: 0; }
+.rn i { position: absolute; left: -2cqw; bottom: 0; width: 4cqw; height: 17cqh; border-radius: 40% 40% 12% 12% / 20% 20% 6% 6%; background: #1a0507; border: .3cqh solid var(--bone); }
+.rn b { position: absolute; left: -4.5cqh; bottom: 16cqh; width: 9cqh; height: 9cqh; border-radius: 50%; border: .3cqh solid var(--bone); background: 50% 14% / 165% no-repeat var(--deep); }
+.rn em { position: absolute; left: 1.6cqw; bottom: 8cqh; width: 3cqw; height: 1.4cqh; background: var(--red); border-radius: .4cqh; opacity: 0; }
+.rn.has em { opacity: 1; }
+.rn.run i { animation: run .28s ease-in-out infinite; }
+@keyframes run { 50% { transform: translateY(-1cqh) skewX(-6deg); } }
+.rival { position: absolute; z-index: 2; height: 1cqh; background: var(--ash); border-radius: 1cqh; }
+.lanes { position: absolute; z-index: 5; right: 2.4cqw; top: 16cqh; width: 30cqw; display: grid; gap: .8cqh; }
+.lanes div { display: grid; grid-template-columns: 6cqw 1fr; align-items: center; gap: 1cqw; font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; color: var(--ash); }
+.lanes div.me { color: var(--bone); }
+.lanes div span { position: relative; height: 1.2cqh; background: #120305; }
+.lanes div span i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ash); transition: width .2s; }
+.lanes div.me span i { background: var(--red2); }
+.call { position: absolute; z-index: 12; left: 50%; top: 24%; transform: translateX(-50%); padding: 1.2cqh 2.6cqw; background: var(--bone); color: var(--ink); font: italic 900 6cqh/1 var(--loud); text-transform: uppercase;
+  letter-spacing: .06em; clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%); pointer-events: none; animation: call .7s var(--tick) both; }
+@keyframes call { from { transform: translateX(-50%) scale(1.6); opacity: 0; } }
+/* borrowing race */
+.br { position: absolute; inset: 0; z-index: 10; }
+.br .stands { position: absolute; left: 4cqw; right: 4cqw; top: 36%; display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.4cqh 1.4cqw; }
+.br .st { display: flex; flex-direction: column; align-items: center; gap: .6cqh; font: italic 800 1.7cqh/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; color: var(--ash); animation: popin .3s var(--spring) both; }
+.br .st i { width: 12cqh; height: 12cqh; border-radius: 50%; border: .35cqh solid var(--clot); background: 50% 14% / 165% no-repeat var(--deep); transition: transform .15s var(--tick), border-color .15s; }
+.br .st:hover i, .br .st:focus-visible i { transform: scale(1.1); border-color: var(--red2); }
+.br .st.ok i { border-color: var(--bone); transform: scale(1.15); } .br .st.no i { border-color: var(--ash); filter: grayscale(1) brightness(.5); }
+.br .st.dark i { background: radial-gradient(circle at 50% 38%, #120305 0 30%, #050102 60%); border-color: #1a0507; }
+.br .st.dark { color: transparent; }
+@keyframes popin { from { transform: scale(.4); opacity: 0; } }
+.slip { position: absolute; left: 50%; top: 9%; z-index: 12; width: 46cqw; padding: 2cqh 2.4cqw; transform: translateX(-50%) rotate(-2deg); background: #efe6de; color: #1e0d0a; box-shadow: 0 1.4cqh 3cqh rgba(0, 0, 0, .6);
+  font: italic 700 3.6cqh/1.15 "Brush Script MT", "Segoe Script", cursive; text-align: center; animation: slip .5s var(--spring); }
+.slip small { display: block; margin-bottom: .8cqh; font: italic 800 1.6cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: #6b4a44; }
+.slip.red { color: var(--crim); }
+@keyframes slip { from { transform: translateX(-50%) translateY(-6cqh) rotate(-14deg) scale(.6); opacity: 0; } }
+.timer { position: absolute; z-index: 12; left: 50%; top: 28%; width: 40cqw; height: 1cqh; transform: translateX(-50%); background: #120305; }
+.timer i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--red); }
+.stamp { position: absolute; z-index: 13; left: 66%; top: 12%; padding: .8cqh 1.6cqw; border: .5cqh solid var(--crim); color: var(--crim); font: italic 900 5cqh/1 var(--loud); letter-spacing: .1em; transform: rotate(12deg);
+  animation: stamp .35s var(--tick); pointer-events: none; }
+@keyframes stamp { from { transform: rotate(12deg) scale(2.2); opacity: 0; } }
+@media (max-width: 720px) { .br .stands { grid-template-columns: repeat(4, 1fr); top: 34%; } .br .st i { width: 8.4cqh; height: 8.4cqh; } .slip { width: 84cqw; } .timer { width: 70cqw; } .lanes { width: 50cqw; } .rn i { width: 6cqw; left: -3cqw; height: 12cqh; } .rn b { bottom: 11cqh; width: 7cqh; height: 7cqh; left: -3.5cqh; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 108 · trips and special events</span>
+  <h1>Sports <span>festival</span></h1>
+  <p>Gekkoukan's sports day, class against class: 3-F against the Hanlim kids' classes and the rest. Run the relay on two-press handoffs, find the right person in the stands for the borrowing race, and walk home sunburnt. Rarely, the last slip asks for someone who isn't there.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" tabindex="0" aria-label="Sports festival. Click to play.">
+    <div class="hint2 dyn" id="go">Line up on the field<small>Click · Enter</small></div>
+    <div class="artnote">Stand-in backdrop: the school sports ground is art to make</div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="ph"><span class="lbl">Part</span>
+    <button type="button" data-ph="0" aria-pressed="true">1 · Sign up</button><button type="button" data-ph="1" aria-pressed="false">2 · The relay</button>
+    <button type="button" data-ph="2" aria-pressed="false">3 · Borrowing race</button><button type="button" data-ph="3" aria-pressed="false">4 · Closing</button></div>
+  <div class="ctrl" id="vr"><span class="lbl">Variant</span>
+    <button type="button" data-v="0" aria-pressed="true">Usual</button><button type="button" data-v="1" aria-pressed="false">Rare · eerie</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <div class="when"><span><b>Fits</b> Sat 10/9</span><span>Sports Day weekend (10/11 holiday)</span><span>before the 10/18 midterms</span><span>or Sat 10/2 (clear)</span></div>
+    <p>A one-day school event: every class in the year competes, so the rivalries write themselves (3-F against Jungwon's and Jihoon's classes, LE SSERAFIM's 3-B, Jaehyun's 3-A). The day's result is a little class pride (a line in later scenes), not a stat.</p>
+    <ul>
+      <li><b class="opt">1</b><strong>Sign up.</strong> A morning and an afternoon event and who to do it with (three-legged race, bread-eating race, cheer squad, obstacle course…).</li>
+      <li><b class="opt">2</b><strong>The relay.</strong> Four handoffs. Press Go when the incoming runner hits the red mark, then Grab when your hands meet. Early or late costs metres; the lanes chart shows 3-F against three classes.</li>
+      <li><b class="opt">3</b><strong>Borrowing race.</strong> Three slips. Read it, find the right person in the stands in six seconds. Some slips have one answer, some have several, and one is about how Solar feels. <strong>Rare:</strong> a fourth slip in red pencil.</li>
+      <li><b class="opt">4</b><strong>Closing.</strong> The scores, then the walk home. <strong>Rare:</strong> the PA at dusk.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p class="art"><strong>Art (6):</strong> the school sports ground with tents and a track (day), the same at dusk, empty (2 backdrops); the stands full of students (1, the faces are placed on top); the 3-F class banner (1); Solar in the gym uniform with a headband, scene faces (1 sheet); the borrowing-race slip (1).</p>
+    <p><strong>Code: small to medium.</strong> A dated school event (no trip block: the day itself), two small minigames (the relay reuses the beach volleyball's timing), the borrowing race's slips as data with who fits each. "The person you like" reads the romance routes.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. The slip “the person you like”: should Solar be able to pick a romance in front of everyone (it would count as being seen together)?<br>2. Is 3-F against the Hanlim kids' classes the right rivalry, or class against class at random?<br>3. Lane seven: once, or a rumour that the board / whiteboard can pick up later?</div>
+  </div>
+</section>
+<script src="trip.js?v=1"></script>
+<script>
+(function () {
+  var F = document.getElementById('F'), eer = false, phase = 0, plan = [], relayPlace = 1;
+  Trip.init(F);
+  var FIELD = 'eqx-riverside-ballpark';
+  var PLAN = { title: 'Sports day · <span>sign up</span>', sub: '10/9 · 3-F', slots: [
+    { k: 'Morning event', q: 'Which event does Solar enter?', places: [
+      { n: 'Three-legged race', s: 'tied at the ankle', bg: 'eqx-gekkoukanhigh-autumn', who: ['haechan', 'hanni', 'minji', 'junpei'], lines: {
+        haechan: 'They fall at the first step, then get it, then fly, his arm around her waist, and cross second, laughing so hard they fall again.',
+        hanni: 'They count out loud the whole way, “one, two, one, two,” and Hanni starts singing it, and they win.',
+        minji: 'Minji sets the pace and doesn’t say a word, and they don’t miss a step.',
+        junpei: 'Junpei insists on the outside leg. They lose. He blames the leg.', _: '' } },
+      { n: 'Bread-eating race', s: 'hands behind your back', bg: 'eqx-gekkoukan-tennis-courts', who: ['hyein', 'yukari', 'aigis'], m: 'happy', lines: {
+        hyein: 'Hyein gets the bread first try and runs with it in her teeth like a dog with a prize.',
+        yukari: 'Yukari gets jam on her nose and refuses to accept the photo exists.',
+        aigis: 'Aigis jumps exactly the right height every time. The crowd goes silent, then loses its mind.', _: '' } },
+      { n: 'Cheer squad', s: 'pom-poms and a chant', bg: 'eqx-gekkoukan-gym', who: ['yunjin', 'fuuka', 'hanni'], m: 'happy', lines: {
+        yunjin: 'Yunjin choreographs 3-F’s cheer in a lunch break. It is too good. Other classes start copying it.',
+        fuuka: 'Fuuka is the loudest person on the squad. Nobody knew. Fuuka didn’t know.',
+        hanni: 'Hanni does a cartwheel she has never done before and lands it and can’t believe it.', _: '' } } ] },
+    { k: 'Afternoon event', q: 'One more before the relay.', places: [
+      { n: 'Obstacle course', s: 'net, tyres, balance beam', bg: 'eqx-riverside-ballpark', who: ['akihiko', 'jungwon', 'ken'], lines: {
+        akihiko: 'Akihiko came back as a graduate just to coach it. He runs beside her shouting splits.',
+        jungwon: 'Jungwon is in 3-C, the enemy. He races her through the net and they come out tangled and both disqualified.',
+        ken: 'Ken came to watch and ends up holding the tyres steady for everyone, very proud.', _: '' } },
+      { n: 'The class tent', s: 'shade, snacks, the scoreboard', bg: 'eqx-gekkoukanhigh-autumn', who: ['haechan', 'jihoon', 'fuuka'], m: 'neutral', lines: {
+        haechan: 'He’s “saving energy for the relay.” He’s asleep on the bench with his head in her lap.',
+        jihoon: 'Jihoon wanders over from 3-D’s tent to “check on the enemy” and stays an hour.',
+        fuuka: 'Fuuka keeps the scores in a notebook and is better at it than the official board.', _: '' } }
+    ] } ] };
+
+  function mark() { document.querySelectorAll('#ph [data-ph]').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.ph === phase); }); }
+  function run(k) { Trip.clear(F); phase = k; F.classList.remove('eer'); mark(); [plane, relay, borrow, closing][k](); F.focus({ preventScroll: true }); }
+
+  function plane() {
+    Trip.setBg(F, FIELD);
+    Trip.card(F, { k: 'Equinox · 10/9 · Gekkoukan', t: 'Sports <span>festival</span>', p: 'Every class, every tent, a sky that is trying very hard to be blue.' }, function () {
+      Trip.planner(F, PLAN, function (p) { plan = p; run(1); });
+    }, 2400);
+  }
+
+  // ── 2 · the relay ──
+  var LEGS = [['yukari', 'haechan'], ['haechan', 'solar'], ['solar', 'minji'], ['minji', 'junpei']];
+  function relay() {
+    Trip.setBg(F, FIELD, 'brightness(.7)');
+    Trip.card(F, { k: '3 p.m. · the class relay', t: 'Hand<span>off</span>', p: 'Two presses each handoff: GO when the runner hits the red mark, GRAB when the hands meet.' }, playRelay, 2600);
+  }
+  function playRelay() {
+    var g = Trip.now(), R = Trip.dyn(F, 'rl', '<i class="trk"></i><i class="ticks"></i><i class="zone"></i><i class="mark"></i>'), leg = 0, score = 0, stage = 'wait', a, b, ax, bx, t = 0, goAt = 0, tg = 0;
+    var zone = R.querySelector('.zone'), mk = R.querySelector('.mark'), ticks = R.querySelector('.ticks');
+    zone.style.left = '50%'; zone.style.width = '26%'; mk.style.left = '42%';
+    var lanes = Trip.dyn(F, 'lanes'), rivals = [['3-F', 0, 1], ['3-A', 0, .97 + Math.random() * .06], ['3-B', 0, .97 + Math.random() * .06], ['3-C', 0, .98 + Math.random() * .06]];
+    lanes.innerHTML = rivals.map(function (r, k) { return '<div class="' + (k ? '' : 'me') + '">' + r[0] + '<span><i></i></span></div>'; }).join('');
+    var hud = Trip.dyn(F, 'hud', '<span class="t">Class relay<small>Go at the red mark · Grab when the hands meet</small></span><span class="s"><b id="lg">1</b><small>/ 4 handoffs</small></span>');
+    function runner(id) { var n = Trip.el('div', 'rn', '<i></i><b></b><em></em>', R); n.querySelector('b').style.backgroundImage = 'url(' + Trip.face(id, 'happy') + ')'; n.style.top = '76%'; return n; }
+    function call(t2) { var c = Trip.el('div', 'call', t2, R); setTimeout(function () { c.remove(); }, 700); }
+    function setup() {
+      if (leg >= LEGS.length) { finish(); return; }
+      R.querySelectorAll('.rn').forEach(function (n) { n.remove(); });
+      a = runner(LEGS[leg][0]); b = runner(LEGS[leg][1]); a.classList.add('run', 'has'); ax = -8; bx = 52; stage = 'come'; t = 0; tg = 0;
+      document.getElementById('lg').textContent = leg + 1;
+    }
+    function press() {
+      if (!Trip.alive(g)) return;
+      if (stage === 'come') {
+        var d = ax - 42; stage = 'go'; goAt = ax; b.classList.add('run');
+        if (Math.abs(d) < 3) { call('GO!'); score += 2; } else if (d < 0) { call('Too early'); score -= 1; } else { call('Late'); score -= 1; }
+      } else if (stage === 'go') {
+        var gap = Math.abs(ax - bx);
+        if (gap < 4) { call('GRAB!'); score += 2; } else { call(gap < 8 ? 'Fumbled' : 'Dropped it!'); score -= gap < 8 ? 1 : 3; Trip.fx(F, 'shake'); }
+        stage = 'pass'; a.classList.remove('has'); b.classList.add('has');
+      }
+    }
+    R.addEventListener('pointerdown', press);
+    function kd(e) { if (!Trip.alive(g)) { document.removeEventListener('keydown', kd); return; } if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); press(); } }
+    document.addEventListener('keydown', kd);
+    var off = 0;
+    Trip.loop(function (dt) {
+      t += dt; off += dt * 30; ticks.style.transform = 'translateX(' + (-off % 24.4) + 'cqw)';
+      rivals.forEach(function (r, k) { var sp = k ? r[2] : 1 + score * .012; r[1] = Math.min(100, r[1] + dt * 2.6 * sp); lanes.children[k].querySelector('i').style.width = r[1] + '%'; });
+      if (stage === 'come') { ax += dt * 30; if (ax > 50) { stage = 'go'; call('Late!'); score -= 2; b.classList.add('run'); } }
+      else if (stage === 'go') { tg += dt; ax += dt * 30; bx += dt * (10 + 16 * Math.min(1, tg / 1.4)); if (bx > 76) { call('Out of the zone!'); score -= 2; stage = 'pass'; a.classList.remove('has'); b.classList.add('has'); } }
+      else if (stage === 'pass') { ax += dt * 12; bx += dt * 40; if (bx > 112) { leg++; stage = 'wait'; Trip.later(200, setup); } }
+      if (a) a.style.left = ax + '%'; if (b) b.style.left = bx + '%';
+    });
+    function finish() {
+      stage = 'done';
+      var mine = rivals[0][1], ahead = rivals.slice(1).filter(function (r) { return r[1] > mine; }).length; relayPlace = ahead + 1;
+      Trip.scene(F, [{ t: '3-F crosses the line ' + ['first', 'second', 'third', 'fourth'][ahead] + '. ' + (ahead === 0 ? 'The class tent explodes.' : 'The class tent cheers anyway, because Junpei fell over the line and that was worth it.') },
+        { stand: { id: 'haechan', m: ahead === 0 ? 'happy' : 'smirk' }, who: 'haechan', m: ahead === 0 ? 'happy' : 'smirk', t: ahead === 0 ? 'Clean hands. I felt that one. That was yours.' : 'Third best relay team in the world. Statistically. Of this school.' }, { stand: null }],
+        function () { hud.remove(); lanes.remove(); Trip.card(F, { k: '3:40 p.m.', t: 'Borrowing <span>race</span>', p: 'Draw a slip, read it, find the right person in the stands and run to the line together.' }, function () { run(2); }, 1800); });
+    }
+    Trip.later(400, setup);
+  }
+
+  // ── 3 · the borrowing race ──
+  var CROWD = ['haechan', 'jungwon', 'akihiko', 'mitsuru', 'koromaru', 'jihoon', 'hanni', 'fuuka', 'aigis', 'yunjin', 'ken', 'junpei'];
+  var SLIPS = [
+    { t: 'Someone wearing headphones', ok: ['haechan'], say: 'He takes them off his neck and puts them on her for the run, which is not how the slip works, and the judge allows it.' },
+    { t: 'A member of the student council', ok: ['jungwon'], say: 'Jungwon is from 3-C. He runs with her anyway, “in the interest of fairness,” and they both pretend that’s the reason.' },
+    { t: 'Someone older than you', ok: ['akihiko', 'mitsuru', 'haechan'], say: 'They run to the line together and the judge checks, and somebody in the tent yells “HOW much older?”' },
+    { t: 'Something with four legs', ok: ['koromaru'], say: 'Koromaru runs the whole way at her heel and is the most popular finisher of the day.' },
+    { t: 'Someone you’d want with you in the dark', ok: '*', say: '' },
+    { t: 'Someone who can sing', ok: ['yunjin', 'hanni'], say: 'Halfway down the track she starts singing to prove it. The judge applauds.' }
+  ];
+  var DARK = { haechan: 'He doesn’t make a joke. He just takes her hand and runs.', jungwon: 'He goes red to the ears in front of the whole school and runs anyway.', akihiko: '“Obviously,” he says, and they win by ten metres.',
+    mitsuru: 'Mitsuru looks surprised, then pleased, and runs in perfect form.', koromaru: 'Koromaru agrees completely.', jihoon: 'He laughs once, surprised, and runs with her like it’s a getaway.',
+    hanni: 'Hanni screams “YES” and nearly pulls her arm off.', fuuka: 'Fuuka goes pink and runs, holding on with both hands.', aigis: '“I will be,” Aigis says, and means it.',
+    yunjin: 'Yunjin blows the crowd a kiss on the way down.', ken: 'Ken stands up very straight, honoured, and runs his best race ever.', junpei: 'Junpei is so moved he cries a little. Then trips.' };
+  function borrow() {
+    Trip.setBg(F, FIELD, 'brightness(.45)');
+    Trip.card(F, { k: 'Three slips', t: 'Who do you <span>borrow</span>?', p: 'Six seconds a slip. Click the right person in the stands.' }, playBR, 2200);
+  }
+  function playBR() {
+    var g = Trip.now(), B = Trip.dyn(F, 'br'), deck = SLIPS.slice().sort(function () { return Math.random() - .5; }).slice(0, 3), k = 0, ok = 0, sayL = [], tm = null;
+    if (eer) deck.push({ t: 'Someone who isn’t here', ok: ['__'], red: 1 });
+    var hud = Trip.dyn(F, 'hud', '<span class="t">Borrowing race<small>Read the slip · find them</small></span><span class="s"><b id="bo">0</b><small>/ ' + deck.length + '</small></span>');
+    function slip() {
+      if (!Trip.alive(g)) return;
+      B.innerHTML = ''; if (k >= deck.length) { end(); return; }
+      var s = deck[k], who = CROWD.slice();
+      if (s.red) { F.classList.add('eer'); who.splice(Math.floor(Math.random() * who.length), 1, '__'); }
+      var sl = Trip.el('div', 'slip' + (s.red ? ' red' : ''), '<small>Slip ' + (k + 1) + '</small>' + s.t, B);
+      var timer = Trip.el('div', 'timer', '<i></i>', B), bar = timer.firstChild;
+      var st = Trip.el('div', 'stands', who.map(function (w, i) {
+        return '<button type="button" class="st' + (w === '__' ? ' dark' : '') + '" data-w="' + w + '" style="animation-delay:' + i * 30 + 'ms"><i' + (w === '__' ? '' : ' style="background-image:url(' + Trip.face(w, 'happy') + ')"') + '></i>' + (w === '__' ? '·' : Trip.NAMES[w]) + '</button>';
+      }).join(''), B);
+      var t0 = performance.now(), D = s.red ? 9000 : 6000, done = false;
+      Trip.loop(function () { if (done) return false; var u = (performance.now() - t0) / D; bar.style.width = Math.max(0, 100 - u * 100) + '%'; if (u >= 1) { done = true; Trip.toast(F, 'Time!'); k++; Trip.later(900, slip); return false; } });
+      st.addEventListener('click', function (e) {
+        var b2 = e.target.closest('[data-w]'); if (!b2 || done) return; var w = b2.dataset.w;
+        var right = s.ok === '*' || s.ok.indexOf(w) >= 0;
+        if (s.red && w !== '__') { b2.classList.add('no'); Trip.toast(F, 'The judge shakes her head'); return; }
+        if (!right) { b2.classList.add('no'); Trip.fx(F, 'shake'); Trip.toast(F, 'Doesn’t fit the slip', true); return; }
+        done = true; b2.classList.add('ok'); ok++; document.getElementById('bo').textContent = ok;
+        Trip.el('span', 'stamp', 'OK', B);
+        if (s.red) { Trip.fx(F, 'redflash'); }
+        else sayL.push({ stand: { id: w, m: 'happy' }, t: (s.ok === '*' ? DARK[w] : s.say) });
+        k++; Trip.later(1100, slip);
+      });
+    }
+    function end() {
+      var L = sayL.slice(0, 3); L.push({ stand: null, t: ok + ' of ' + deck.length + ' slips. 3-F gets the points either way, because the judge likes Hanni.' });
+      if (eer) L = L.concat([function () { F.classList.add('eer'); },
+        { t: 'The last slip was in red pencil. Solar ran to the line holding a hand that wasn’t there, and it felt like a hand. Cold, and very small.', red: true },
+        { t: 'The judge stamped it OK without looking up. When Fuuka checks the slips afterwards for the scoreboard, there are only three.' }]);
+      Trip.scene(F, L, function () { hud.remove(); Trip.card(F, { k: '5 p.m.', t: 'The <span>closing</span>', p: 'The scores go up. The tents come down.' }, function () { run(3); }, 1800); });
+    }
+    slip();
+  }
+
+  // ── 4 · closing ──
+  var HOME = {
+    haechan: [{ who: 'haechan', m: 'neutral', t: 'My legs are gone. I’m going to need you to carry me.' }, { who: 'solar', m: 'happy', t: 'No.' }, { who: 'haechan', m: 'smirk', t: 'Worth a try.' },
+      { t: 'He carries her bag instead, and his headband, and hers, and walks very slowly on purpose so the walk lasts.' }],
+    jungwon: [{ who: 'jungwon', m: 'flustered', t: 'For the record, 3-C was robbed. For the record, I’m glad it was you.' }, { t: 'He walks her to the corner and then past it and then all the way.' }],
+    hanni: [{ who: 'hanni', m: 'happy', t: 'Best day. Best day. I want a sports day every week. I want one tomorrow.' }, { t: 'She falls asleep on the train before the second stop, still holding her pom-pom.' }],
+    minji: [{ who: 'minji', m: 'happy', t: 'You ran the third leg like you meant it.' }, { t: 'From Minji, that’s a medal. Solar wears it all the way home.' }],
+    jihoon: [{ who: 'jihoon', m: 'neutral', t: 'I’m not supposed to walk home with the enemy.' }, { t: 'He does anyway, and buys them both ice lollies with the change from his class’s snack fund, which is technically theft.' }]
+  };
+  function closing() {
+    Trip.setBg(F, 'eqx-gekkoukanhigh-autumn', 'brightness(.6) sepia(.4) hue-rotate(-20deg)');
+    var pick = Object.keys(HOME).map(function (w) { return { t: Trip.NAMES[w], go: [{ stand: { id: w, m: 'happy' } }].concat(HOME[w]) }; });
+    var L = [{ k: '10/9 · 5:20 p.m.', t: 'Final scores: ' + (relayPlace === 1 ? '3-F first, and the class tent chants it until the teachers make them stop.' : '3-F ' + ['first', 'second', 'third', 'fourth'][relayPlace - 1] + ', and Junpei demands a recount.') },
+      { t: 'The field empties. Who does Solar walk home with?', pick: pick }, { stand: null }];
+    if (eer) L = L.concat([
+      { bg: FIELD, filter: 'brightness(.3) sepia(.7) hue-rotate(-35deg) saturate(1.6)', k: '10/9 · dusk', t: 'At the gate Solar realises she left her headband in the tent. She goes back alone. The field is empty and red.' },
+      function () { F.classList.add('eer'); },
+      { t: 'The PA crackles on. A girl’s voice, cheerful, a little slow: “Final call for the relay. Runner for 3-F to lane seven, please. Lane seven.”', red: true },
+      { t: '(Solar looks at the track.) Six lanes. The lines are freshly chalked. In the seventh, the one that isn’t there, on the grass beside the outside lane, a red baton is lying on the ground. Waiting to be picked up.' },
+      { t: 'She doesn’t pick it up. In the morning the groundskeeper finds nothing on the grass, and the PA, he says, has been broken since September.' }]);
+    Trip.scene(F, L, function () { Trip.card(F, { k: 'Event complete', t: 'Good <span>game</span>', p: 'Pick a part or a variant below to play it again.' }, null, 4000); });
+  }
+
+  document.getElementById('ph').addEventListener('click', function (e) { var b = e.target.closest('[data-ph]'); if (b) run(+b.dataset.ph); });
+  document.getElementById('vr').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-v]'); if (!b) return; eer = b.dataset.v === '1';
+    document.querySelectorAll('#vr [data-v]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); run(phase);
+  });
+  Trip.setBg(F, FIELD);
+  document.getElementById('go').addEventListener('click', function (e) { e.stopPropagation(); run(0); });
+  F.addEventListener('keydown', function (e) { if (document.getElementById('go') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); run(0); } });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doll Hospital</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Demo 98, strange jobs: the doll repair shop in the old shopping street, Equinox. After-school
+     shifts, 17:00 to 21:00. The work: stitch each doll's torn seam (click the needle holes in order, the thread follows), then set
+     glass eyes from the tray to match the ticket. A ordinary (the same doll comes back with the same tear, a new name on the ticket),
+     B strange (a mended doll's eyes follow her hand; the shelf has turned to watch the bench), C rare (closing time comes twice:
+     the clock runs back to 17:00, the bell rings, and the first doll is on the bench again). The regular, old Mrs. Hinata, owns the
+     shop; Week changes what is happening to her. Pulled from games: repair / restoration sims (Unpacking-style calm tasks, Cooking
+     Mama's stitching) with doll horror and a time loop. Spoiler-free. Art used as itself: eqx-shopping-street (the shop front),
+     Solar's faces. ART TO MAKE labelled (the dolls are drawn). No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<link rel="stylesheet" href="job-kit.css?v=2">
+<style>
+.jk-bg { background-image: url(../../assets/femc/bg/eqx-shopping-street.webp); filter: brightness(.25) blur(.6cqh) saturate(.6); }
+.lamp { position: absolute; z-index: 2; left: 30cqw; top: -10cqh; width: 50cqw; height: 110cqh; background: radial-gradient(ellipse at 50% 70%, rgba(255, 200, 160, .22), transparent 60%); pointer-events: none; }
+.frame.flick .lamp { animation: flk .2s steps(2) 6; }
+@keyframes flk { 50% { opacity: 0; } }
+.bench { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 38cqh; background: linear-gradient(#3b2418, #1a0e09); border-top: .6cqh solid #5a3828; }
+/* the shelf of finished dolls */
+.shelf { position: absolute; z-index: 3; left: 4cqw; right: 30cqw; top: 13cqh; height: 15cqh; display: flex; align-items: flex-end; gap: 1.4cqw; padding: 0 1cqw; border-bottom: 1cqh solid #4a2c1e; }
+.shelf i { position: relative; width: 4cqw; height: 12cqh; transition: transform .5s var(--tick); transform: perspective(20cqw) rotateY(var(--r, -50deg)); }
+.shelf i::before { content: ""; position: absolute; left: 20%; right: 20%; top: 0; height: 40%; border-radius: 50%; background: radial-gradient(circle at 60% 50%, #f6efe9, #c9b7ac); }
+.shelf i::after { content: ""; position: absolute; left: 6%; right: 6%; top: 38%; bottom: 0; border-radius: 30% 30% 10% 10%; background: linear-gradient(var(--c, #6a1420), #2a0509); }
+.shelf i.face { --r: 0deg; }
+.shelf i.face::before { background: radial-gradient(circle at 36% 48%, #120406 0 6%, transparent 7%), radial-gradient(circle at 64% 48%, #120406 0 6%, transparent 7%), radial-gradient(circle, #f6efe9, #c9b7ac); }
+.shelf i.old::after { background: linear-gradient(#e9dfd8 0 30%, #5a4a46 30%); }
+/* the doll on the bench */
+.doll { position: absolute; z-index: 5; left: 50%; bottom: 6cqh; width: 46cqh; height: 66cqh; transform: translateX(-50%); transition: transform .7s var(--swing), opacity .7s; }
+.doll.out { transform: translate(-150%, -40cqh) scale(.2); opacity: 0; }
+.doll.sit { animation: sit 1.8s var(--swing) forwards; }
+@keyframes sit { to { transform: translateX(-50%) rotate(-8deg) translateY(-6cqh); } }
+.doll svg { width: 100%; height: 100%; overflow: visible; }
+.doll .hole { fill: #120406; stroke: #f6efe9; stroke-width: .6; cursor: pointer; }
+.doll .hole.next { fill: var(--red); animation: hp .8s ease-in-out infinite alternate; }
+.doll .hole.sewn { fill: #5a1019; stroke: none; }
+@keyframes hp { to { r: 2.6; } }
+.doll .thread { fill: none; stroke: var(--red); stroke-width: 1; stroke-linecap: round; stroke-dasharray: 2.2 1.4; }
+.doll .tear { fill: none; stroke: #050102; stroke-width: 2.4; stroke-linecap: round; transition: opacity .4s; }
+.doll .socket { fill: #050102; }
+.doll .eye { opacity: 0; transition: opacity .3s; } .doll .eye.on { opacity: 1; }
+/* the ticket and the eye tray */
+.ticket { position: absolute; z-index: 6; right: 3cqw; top: 13cqh; width: 22cqw; padding: 1.4cqh 1.2cqw; background: #f1e3c8; color: #2a0a0c; transform: rotate(2deg); box-shadow: .3cqh .7cqh 0 rgba(0, 0, 0, .5);
+  border-left: .8cqw dashed #c9b28a; }
+.ticket h4 { margin: 0 0 .6cqh; font: italic 900 1.9cqh/1 var(--loud); letter-spacing: .22em; text-transform: uppercase; color: var(--crim); }
+.ticket p { margin: 0 0 .4cqh; font: 600 2.2cqh/1.3 "Bradley Hand", "Segoe Print", cursive; }
+.ticket.again { animation: again 1.2s; }
+@keyframes again { 30% { transform: rotate(-4deg) scale(1.08); box-shadow: 0 0 3cqh var(--red); } }
+.tray { position: absolute; z-index: 6; right: 3cqw; bottom: 4cqh; width: 26cqw; display: grid; grid-template-columns: repeat(3, 1fr); gap: .8cqh .6cqw; padding: 1.2cqh 1cqw; background: rgba(10, 3, 4, .88); border-top: .4cqh solid var(--crim); }
+.tray b { grid-column: 1 / -1; font: italic 800 1.6cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--ash); }
+.tray button { display: flex; flex-direction: column; align-items: center; gap: .4cqh; padding: .8cqh 0; background: var(--deep); border: .2cqh solid var(--clot); }
+.tray button span { display: flex; gap: .4cqw; } .tray button span i { width: 3cqh; height: 3cqh; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #fff 0 10%, var(--c) 12% 55%, #050102 57%); }
+.tray button small { font: 600 1.4cqh/1 var(--body); color: var(--ash); }
+.tray button:hover, .tray button:focus-visible { border-color: var(--red); }
+.tray:not(.open) { opacity: .4; pointer-events: none; }
+.how { position: absolute; z-index: 6; left: 4cqw; bottom: 6cqh; width: 22cqw; font: italic 600 2.1cqh/1.35 var(--body); color: var(--ash); }
+.how b { display: block; font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; color: var(--bone); margin-bottom: .6cqh; }
+.wall { position: absolute; z-index: 4; left: 4cqw; top: 31cqh; font: italic 900 6cqh/1 var(--loud); color: rgba(246, 239, 233, .08); letter-spacing: .1em; }
+.clockface { position: absolute; z-index: 4; right: 31cqw; top: 13cqh; width: 11cqh; height: 11cqh; border-radius: 50%; background: #e9dfd8; border: .6cqh solid #4a2c1e; }
+.clockface i { position: absolute; left: 50%; bottom: 50%; width: .5cqh; height: 4.4cqh; margin-left: -.25cqh; background: #120406; transform-origin: 50% 100%; transform: rotate(var(--h, 150deg)); transition: transform 1s var(--swing); }
+.clockface i.m { height: 4.6cqh; width: .3cqh; transform: rotate(var(--m, 0deg)); }
+.frame.loop .clockface i { transition: transform 2.6s cubic-bezier(.7, 0, .3, 1); }
+@media (max-width: 720px) {
+  .shelf { right: 3cqw; top: 9cqh; height: 10cqh; } .shelf i { width: 7cqw; height: 8cqh; }
+  .doll { width: 34cqh; height: 48cqh; bottom: 22cqh; } .ticket { top: 21cqh; width: 40cqw; } .tray { left: 2cqw; right: 2cqw; width: auto; bottom: 2cqh; grid-template-columns: repeat(6, 1fr); }
+  .tray button small { display: none; } .how { display: none; } .clockface { right: 4cqw; top: 39cqh; width: 8cqh; height: 8cqh; } .wall { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .doll .hole.next { animation: none; } .frame.flick .lamp { animation: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 98 · strange jobs</span>
+  <h1>Doll <span>hospital</span></h1>
+  <p>The doll repair shop at the end of the old shopping street. Stitch the torn seams, set the glass eyes, put the mended ones on the shelf for collection. Most dolls go home. Some come back.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" tabindex="0" aria-label="The repair bench. Click the needle holes in order, then pick the eyes on the ticket.">
+    <i class="jk-bg"></i><i class="lamp"></i>
+    <div class="wall">Hinata Doll Repair</div>
+    <div class="shelf" id="shelf"></div>
+    <div class="clockface"><i id="hh"></i><i class="m" id="mm"></i></div>
+    <i class="bench"></i>
+    <div class="doll" id="doll"><svg viewBox="0 0 100 140" aria-hidden="true">
+      <path d="M22 62 Q50 50 78 62 L86 128 Q50 138 14 128 Z" fill="#6a1420"/><path d="M22 62 Q50 50 78 62 L80 76 Q50 70 20 76 Z" fill="#f6efe9" opacity=".85"/>
+      <circle cx="50" cy="34" r="24" fill="#efe3d8"/><path d="M26 30 Q30 6 50 8 Q72 8 75 32 Q70 18 50 18 Q32 18 26 30" fill="#1a0a0b"/>
+      <circle class="socket" cx="41" cy="35" r="4.4"/><circle class="socket" cx="59" cy="35" r="4.4"/>
+      <g id="eyes"><circle class="eye" cx="41" cy="35" r="4.2"/><circle class="eye" cx="59" cy="35" r="4.2"/><circle class="eye pup" cx="41" cy="35" r="1.6" fill="#050102"/><circle class="eye pup" cx="59" cy="35" r="1.6" fill="#050102"/></g>
+      <path d="M44 46 Q50 49 56 46" stroke="#8f0b1f" stroke-width="1.4" fill="none"/>
+      <path class="tear" id="tear" d=""/><polyline class="thread" id="thr" points=""/><g id="holes"></g>
+    </svg></div>
+    <div class="ticket" id="tk"><h4>Repair ticket</h4><div id="tkb"></div></div>
+    <div class="tray" id="tray"><b>Glass eyes</b></div>
+    <div class="how"><b>The bench</b>Follow the red hole with the needle. Then the eyes on the ticket.</div>
+    <div class="jk-tag">Art used as itself: the shopping street, blurred behind the shop window. Art to make: the shop inside, Mrs. Hinata (faces), doll sprites</div>
+  </div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>An after-school job for Equinox in the old shopping street: Wednesday and Saturday, 17:00 to 21:00, ¥2,200 and <strong>Proficiency +1, Kindness +1</strong>. Old Mrs. Hinata has mended dolls here for fifty years; her hands are stiff now. The work is two calm little games: follow the needle holes along each tear (the thread draws behind the needle), then pick the glass eyes the ticket asks for. Three dolls a shift.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>An ordinary shift.</strong> The second doll is the first doll again, same dress, same tear in the same place, mended an hour ago. The ticket has a different name on it.</li>
+      <li><b class="opt">B</b><strong>A strange shift.</strong> Once its eyes are in, a doll's eyes follow her hand across the bench. When she looks up, every doll on the shelf has turned to face her.</li>
+      <li><b class="opt">C</b><strong>The rare one.</strong> Closing time comes twice. The clock's hands run back to five o’clock, the door's bell rings, and the first doll of the day is on the bench again, torn the same way. The shelf is watching.</li>
+    </ul>
+    <p><strong>The regular, by week:</strong> Mrs. Hinata. Week 1: "They come back when they're loved too much." Week 4: she talks to the dolls by name and waits for answers. Week 8: a note says she's visiting her sister, and there's a new doll on the shelf in her apron, with stiff little hands. Week 12: she's back at the counter, very still, very pale, and asks Solar to check her seams.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art (7):</strong> the shop inside, by evening and after closing (2 backdrops); Mrs. Hinata's faces (1 sheet); doll sprites, three kinds, torn and mended (1 sheet, transparent); the shelf of dolls facing away and facing her (1 sheet); the Hinata doll (1); a CG of the bench with the doll sitting up (1, optional).</p>
+    <p><strong>Code: small to medium.</strong> Tears as point lists, eyes as colour ids, tickets as data; the shelf keeps the shift's dolls. Equinox-only job; variants by the rare roll; Mrs. Hinata's stage from the shift count. C reuses the day-turn trick from "The day turns" (the clock runs back).</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Should Solar be able to keep one doll (a keepsake on her shelf at the dorm), or should the shop never let one go?<br>2. Mrs. Hinata at week 12: unsettling but alive (A) or left fully open (B)?<br>3. Should a cast member bring a doll in to be mended (a childhood toy from another life)?</div>
+  </div>
+</section>
+<script src="job-kit.js?v=1"></script>
+<script>
+(function () {
+  var F = document.getElementById('F'), k = null, ns = 'http://www.w3.org/2000/svg';
+  var EYES = [['brown', '#6b3a22'], ['black', '#120406'], ['grey', '#8d8582'], ['amber', '#b8732a'], ['red', '#d7102c'], ['green-grey', '#6d6f5c']];
+  var TEARS = [[[30, 84], [36, 90], [42, 95], [48, 99], [54, 104], [60, 108], [66, 113]], [[70, 70], [66, 78], [62, 86], [58, 95], [54, 104], [50, 113]], [[24, 110], [32, 112], [40, 113], [48, 113], [56, 112], [64, 110], [72, 107]]];
+  var DOLLS = [{ who: 'Tanaka Mio, 7', eye: 'brown', note: 'Dropped down the stairs.', t: 0, c: '#6a1420' }, { who: 'Murakami Sei', eye: 'grey', note: 'The dog got her. Please be gentle.', t: 1, c: '#3a3030' }, { who: 'Ishida Rin', eye: 'amber', note: 'My grandmother’s. Don’t change her.', t: 2, c: '#5a1019' }];
+  var di = 0, hi = 0, pts = [], d, step = 'sew', loops = 0, doll = document.getElementById('doll'), tray = document.getElementById('tray');
+  EYES.forEach(function (e) { var b = document.createElement('button'); b.type = 'button'; b.dataset.e = e[0]; b.innerHTML = '<span><i style="--c:' + e[1] + '"></i><i style="--c:' + e[1] + '"></i></span><small>' + e[0] + '</small>'; tray.appendChild(b); });
+  var shelf = document.getElementById('shelf');
+  function shelfInit() { shelf.innerHTML = ''; ['#6a1420', '#3a3030', '#8f0b1f', '#2a1416', '#5a1019', '#4a2c1e'].forEach(function (c, i) { var s = document.createElement('i'); s.style.setProperty('--c', c); s.style.setProperty('--r', (i % 2 ? 50 : -50) + 'deg'); shelf.appendChild(s); }); }
+  function setClock(min) { document.getElementById('hh').style.setProperty('--h', ((min / 60) % 12) * 30 + 'deg'); document.getElementById('mm').style.setProperty('--m', (min % 60) * 6 + 'deg'); }
+  function load() {
+    d = DOLLS[di]; if (k.v === 'A' && di === 1) d = { who: 'Hayashi Kaede', eye: 'brown', note: 'Found her on the train. Same tear?', t: 0, c: '#6a1420', again: true };
+    if (k.w === '8' && di === 2) d = { who: '(no name) · the shop’s own', eye: 'black', note: 'Her hands won’t bend. Mend what you can.', t: 2, c: '#e9dfd8' };
+    hi = 0; pts = TEARS[d.t]; step = 'sew'; doll.className = 'doll';
+    doll.querySelector('path').setAttribute('fill', d.c);
+    document.getElementById('tear').setAttribute('d', 'M' + pts.map(function (p) { return p.join(' '); }).join(' L')); document.getElementById('tear').style.opacity = 1;
+    document.getElementById('thr').setAttribute('points', '');
+    var g = document.getElementById('holes'); g.innerHTML = '';
+    pts.forEach(function (p, i) { var c = document.createElementNS(ns, 'circle'); c.setAttribute('cx', p[0]); c.setAttribute('cy', p[1]); c.setAttribute('r', 2.1); c.setAttribute('class', 'hole' + (i === 0 ? ' next' : '')); c.dataset.i = i; g.appendChild(c); });
+    doll.querySelectorAll('.eye').forEach(function (e) { e.classList.remove('on'); e.setAttribute('transform', ''); });
+    document.getElementById('tkb').innerHTML = '<p>' + d.who + '</p><p>Eyes: ' + d.eye + '</p><p><small>' + d.note + '</small></p>';
+    document.getElementById('tk').classList.toggle('again', !!d.again); tray.classList.remove('open');
+    if (d.again) k.later(700, function () { k.say('Solar', 'solar-equinox/serious', 'Same dress. Same tear, in the same place. I mended this one an hour ago. The ticket says a different name.'); });
+  }
+  doll.addEventListener('click', function (e) {
+    var h = e.target.closest('.hole'); if (!h || !k.on || step !== 'sew') return;
+    if (+h.dataset.i !== hi) { k.toast('Follow the red hole', true); return; }
+    h.classList.remove('next'); h.classList.add('sewn'); hi++;
+    document.getElementById('thr').setAttribute('points', pts.slice(0, hi).map(function (p) { return p.join(','); }).join(' '));
+    var nx = doll.querySelector('.hole[data-i="' + hi + '"]'); if (nx) nx.classList.add('next');
+    if (hi === pts.length) { document.getElementById('tear').style.opacity = .15; step = 'eyes'; tray.classList.add('open'); k.toast('Seam closed'); }
+  });
+  tray.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || step !== 'eyes') return;
+    if (b.dataset.e !== d.eye) { k.toast('Not what the ticket says', true); return; }
+    var col = EYES.find(function (x) { return x[0] === d.eye; })[1];
+    doll.querySelectorAll('.eye:not(.pup)').forEach(function (x) { x.setAttribute('fill', col); });
+    doll.querySelectorAll('.eye').forEach(function (x) { x.classList.add('on'); }); step = 'done'; tray.classList.remove('open');
+    if (k.v === 'B' && di === 1) { follow = true; k.say('Solar', 'solar-equinox/serious', 'Its eyes are following my hand. Glass eyes don’t do that.'); k.later(3200, function () { follow = false; [].forEach.call(shelf.children, function (s, i) { k.later(i * 260, function () { s.classList.add('face'); }); }); k.later(1800, function () { k.say('Solar', 'solar-equinox/surprised', 'I look up. Every doll on the shelf is facing the bench.'); }); k.later(4600, next); }); return; }
+    k.later(900, next);
+  });
+  var follow = false;
+  F.addEventListener('pointermove', function (e) {
+    if (!follow) return; var r = doll.getBoundingClientRect(), x = (e.clientX - r.left - r.width / 2) / r.width, y = (e.clientY - r.top - r.height * .25) / r.height;
+    doll.querySelectorAll('.pup').forEach(function (p) { p.setAttribute('transform', 'translate(' + Math.max(-2.2, Math.min(2.2, x * 8)) + ' ' + Math.max(-2, Math.min(2, y * 8)) + ')'); });
+  });
+  function next() {
+    doll.classList.add('out'); var s = document.createElement('i'); s.style.setProperty('--c', d.c); if (d.c === '#e9dfd8') s.classList.add('old'); if (k.v === 'B') s.classList.add('face');
+    k.later(600, function () { shelf.insertBefore(s, shelf.firstChild); });
+    di++; clock();
+    if (di === 1) week();
+    if (di >= 3) { if (k.v === 'C' && !loops) { k.later(1200, loopBack); return; } k.later(1200, finish); return; }
+    k.later(1100, load);
+  }
+  function clock() { var m = 17 * 60 + di / 3 * 240; k.time(di / 3); setClock(m); k.pay(Math.round(2200 * Math.min(di, 3) / 3 / 10) * 10); k.task('Dolls mended · ' + Math.min(di, 3) + ' / 3', Math.min(di, 3) / 3); }
+  function loopBack() {
+    loops = 1; F.classList.add('loop', 'flick'); k.clockWrong('17:00'); setClock(17 * 60 - 720 * 2); k.shake();
+    k.say('Solar', 'solar-equinox/surprised', 'The clock’s hands are running backwards. Five o’clock. The bell over the door rings, and nobody comes in.');
+    k.later(2800, function () { [].forEach.call(shelf.children, function (s) { s.classList.add('face'); }); di = 0; load(); doll.classList.remove('out');
+      k.say('Solar', 'solar-equinox/serious', 'The first doll is on the bench again. Tanaka Mio, 7. Torn the same way. The shelf is watching me.', [
+        ['(Mend it again.)', function () { k.hush(); F.classList.remove('flick'); }],
+        ['(Leave by the back door.)', function () { k.hush(); doll.classList.add('sit'); k.later(1600, function () { k.end({ title: 'Closing time, twice', pay: 2200, raise: 'Raise 1 of 3 (+15%)', line: 'You left early? The clock says you stayed till nine. Twice, it says.' }); }); }]]); });
+  }
+  function week() {
+    var w = k.w;
+    if (w === '1') k.say('Mrs. Hinata', '', 'Neat stitches. Good. They come back, you know, the ones that are loved too much. Always the same seam.');
+    if (w === '4') k.say('Mrs. Hinata', '', 'Hush, Ochiyo, she’s working. (She waits, head tilted, as if the doll on the counter is answering.) Yes. I’ll tell her.');
+    if (w === '8') { k.say('Solar', 'solar-equinox/serious', 'A note on the counter: “Visiting my sister. Mind the shop.” There’s a new doll at the end of the shelf, in her apron.'); var s = document.createElement('i'); s.className = 'old face'; shelf.appendChild(s); }
+    if (w === '12') k.say('Mrs. Hinata', '', '(Very still at the counter, her skin pale and smooth.) Dear, before you go… would you check my seams? My hands don’t bend the way they did.');
+  }
+  function finish() {
+    var lines = { A: 'The same one twice? It happens. Don’t write it down.', B: 'Turn the shelf back round before you go. They like the window.', C: 'You left early? The clock says you stayed till nine. Twice, it says.' };
+    k.end({ title: 'Three mended', pay: 2200, raise: 'Raise 1 of 3 (+15%)', line: lines[k.v] });
+  }
+  k = JobKit({ frame: F,
+    job: { name: 'Doll repair', place: 'Hinata Doll Repair · shopping street', pay: 2200, stats: 'Proficiency +1 · Kindness +1', start: [17, 0], end: [21, 0], boss: 'Mrs. Hinata' },
+    shifts: [['A', 'A · Ordinary shift'], ['B', 'B · Strange shift'], ['C', 'C · The rare one']],
+    weeks: [['1', 'Week 1'], ['4', 'Week 4'], ['8', 'Week 8'], ['12', 'Week 12']],
+    start: { title: 'Doll hospital', text: 'Three dolls on the repair list. Close each seam, set the eyes the ticket asks for, shelve them for collection.', hint: 'Click the red needle hole, then the next · then pick the eyes' },
+    taskIdle: 'Dolls mended · 0 / 3',
+    reset: function () { di = 0; loops = 0; follow = false; F.classList.remove('loop', 'flick'); shelfInit(); setClock(17 * 60); doll.className = 'doll'; if (k) { d = DOLLS[0]; } },
+    begin: function () { load(); clock(); k.say('Solar', 'solar-equinox/neutral', 'Five o’clock. Three dolls on the list. The shop smells of glue and old cloth.'); k.later(3000, k.hush); },
+    weekNote: function () { return { '1': 'Week 1 · Mrs. Hinata: they come back when they’re loved too much.', '4': 'Week 4 · She talks to the dolls and waits for them to answer.', '8': 'Week 8 · “Visiting my sister.” A new doll on the shelf, in her apron.', '12': 'Week 12 · She’s back. She asked you to check her seams.' }[k.w]; } });
+})();
+</script>
+</body>
+</html>

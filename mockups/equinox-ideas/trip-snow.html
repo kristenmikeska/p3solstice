@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Ski Weekend</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Demo 105, trips and special events. A ski weekend at a Kirijo lodge over the Coming of Age
+     Day long weekend (Sun 1/9 to Mon 1/10; school's third term starts 1/8, and 1/11 is the first heavy snow), a slice:
+     (1) the day planner, (2) the downhill run (steer through red gates, miss the trees, a drawn slalom), (3) the snowball siege
+     (drag back to aim like a slingshot, mind the wind, Duck when they throw back), (4) the lodge at night with whoever Solar picks.
+     The rare eerie variant: a whiteout halfway down; someone in red stands at each gate as Solar passes, a little closer each time;
+     at 2 a.m. the chairlift is running in the dark, one chair coming down with someone in it, and going back up empty.
+     Inspiration (header only): Persona's winter trips; the arcade slalom / downhill games; artillery and slingshot aim games for
+     the snowball siege; a staged horror whiteout. Spoiler-free. Art used as itself: Equinox winter backdrops as stand-ins, the
+     Equinox portraits. ART TO MAKE is listed on the page. No audio. Shared: eqi.css, trip.css, trip.js. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<link rel="stylesheet" href="trip.css?v=1">
+<style>
+.snow { position: absolute; inset: 0; z-index: 8; pointer-events: none; overflow: hidden; }
+.snow i { position: absolute; top: -4%; width: .6cqh; height: .6cqh; border-radius: 50%; background: var(--bone); opacity: .7; animation: snowf linear infinite; }
+@keyframes snowf { to { transform: translate(-4cqw, 110cqh); } }
+/* downhill */
+.dh { position: absolute; inset: 0; z-index: 10; overflow: hidden; background: linear-gradient(#e9dfd9, #cfc2bc); cursor: none; }
+.dh .tr { position: absolute; width: 0; height: 0; }
+.dh .tree { position: absolute; width: 7cqh; height: 11cqh; margin: -11cqh -3.5cqh 0; background: #2a0709; clip-path: polygon(50% 0, 100% 80%, 60% 80%, 60% 100%, 40% 100%, 40% 80%, 0 80%); }
+.dh .flag { position: absolute; width: .5cqw; height: 8cqh; margin-top: -8cqh; background: #3a1a10; }
+.dh .flag::after { content: ""; position: absolute; left: .5cqw; top: 0; width: 3cqh; height: 2.4cqh; background: var(--red); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.dh .flag.done::after { background: var(--ash); }
+.dh .who { position: absolute; width: 2.4cqw; height: 10cqh; margin: -10cqh -1.2cqw 0; border-radius: 40% 40% 10% 10% / 20% 20% 5% 5%; background: var(--crim); opacity: .9; }
+.dh .who::before { content: ""; position: absolute; left: 50%; top: -3.4cqh; width: 3.2cqh; height: 3.2cqh; margin-left: -1.6cqh; border-radius: 50%; background: #1a0507; }
+.dh .me { position: absolute; z-index: 3; top: 74%; width: 3.4cqw; height: 9cqh; margin-left: -1.7cqw; transition: transform .08s; }
+.dh .me i { position: absolute; left: 50%; top: 0; width: 2.4cqw; height: 7cqh; margin-left: -1.2cqw; border-radius: 40% 40% 12% 12%; background: #1a0507; border: .3cqh solid var(--bone); }
+.dh .me i::before { content: ""; position: absolute; left: 50%; top: -3.4cqh; width: 3.2cqh; height: 3.2cqh; margin-left: -1.6cqh; border-radius: 50%; background: var(--red); border: .3cqh solid var(--bone); }
+.dh .me b { position: absolute; left: -.6cqw; right: -.6cqw; bottom: 0; height: .8cqh; background: var(--red2); border-radius: 1cqh; }
+.dh .me.fall { animation: fall .6s var(--spring); }
+@keyframes fall { 50% { transform: rotate(90deg) translateY(-3cqh); } }
+.dh .trail { position: absolute; z-index: 1; width: .4cqw; height: .4cqw; border-radius: 50%; background: rgba(42, 5, 9, .18); }
+.dh .fog { position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0; transition: opacity 2.5s; background: radial-gradient(ellipse at 50% 75%, rgba(233, 223, 217, .1) 0 14%, rgba(233, 223, 217, .96) 32%); }
+.dh.white .fog { opacity: 1; }
+.dh.white .fog::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 75%, transparent 25%, rgba(143, 11, 31, .18)); }
+/* snowball siege */
+.sb { position: absolute; inset: 0; z-index: 10; cursor: crosshair; touch-action: none; }
+.sb .field { position: absolute; left: 0; right: 0; bottom: 0; height: 26%; background: linear-gradient(#efe6e0, #cfc2bc); }
+.sb .wall { position: absolute; bottom: 22%; height: 13cqh; width: 18cqw; border-radius: 3cqh 3cqh 0 0; background: linear-gradient(#f3ebe6, #d5c8c2); box-shadow: inset 0 -2cqh 0 rgba(0, 0, 0, .08); z-index: 3; }
+.sb .wall.l { left: 6cqw; } .sb .wall.r { right: 5cqw; width: 26cqw; }
+.sb .hd { position: absolute; z-index: 2; width: 10cqh; height: 10cqh; margin: -5cqh; border-radius: 50%; border: .35cqh solid var(--crim); background: 50% 14% / 165% no-repeat var(--deep); transition: transform .2s var(--tick); }
+.sb .hd.down { transform: translateY(9cqh); }
+.sb .hd.hit { border-color: var(--bone); background-color: var(--bone); }
+.sb .me { left: 13cqw; top: 60%; border-color: var(--bone); } .sb .mate { left: 21cqw; top: 61%; }
+.sb .me.down { transform: translateY(8cqh); }
+.sb .ball { position: absolute; z-index: 5; width: 3cqh; height: 3cqh; margin: -1.5cqh; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #e2d7d1); box-shadow: 0 .4cqh 1cqh rgba(0, 0, 0, .3); pointer-events: none; }
+.sb .ball.in { background: radial-gradient(circle at 35% 30%, #fff, #d8c9c2); }
+.sb .aim { position: absolute; z-index: 4; pointer-events: none; }
+.sb .aim i { position: absolute; width: 1cqh; height: 1cqh; margin: -.5cqh; border-radius: 50%; background: var(--red2); opacity: .8; }
+.sb .wind { position: absolute; z-index: 6; left: 50%; top: 14cqh; transform: translateX(-50%); font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .16em; text-transform: uppercase; color: var(--ink);
+  background: var(--bone); padding: .8cqh 1.6cqw; clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%); }
+.sb .puff { position: absolute; z-index: 6; width: 8cqh; height: 8cqh; margin: -4cqh; border-radius: 50%; background: radial-gradient(#fff, rgba(255, 255, 255, 0) 70%); pointer-events: none; animation: puff .5s ease-out forwards; }
+@keyframes puff { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
+.sb .ref { position: absolute; z-index: 2; left: 46%; bottom: 20%; width: 9cqh; height: 9cqh; border-radius: 50%; border: .3cqh solid var(--bone); background: 50% 14% / 165% no-repeat var(--deep); }
+.sb .ref::after { content: "REF"; position: absolute; left: 50%; bottom: -3cqh; transform: translateX(-50%); font: italic 900 1.8cqh/1 var(--loud); letter-spacing: .2em; color: var(--ink); }
+/* the lift */
+.lift { position: absolute; inset: 0; z-index: 9; pointer-events: none; }
+.lift .cable { position: absolute; left: -10%; right: -10%; top: 30%; height: .3cqh; background: #050102; transform: rotate(-16deg); transform-origin: 0 0; }
+.lift .chair { position: absolute; width: 6cqw; height: 9cqh; offset-path: none; }
+.lift .chair i { position: absolute; left: 50%; top: 0; width: .3cqw; height: 5cqh; background: #050102; }
+.lift .chair b { position: absolute; left: 0; right: 0; bottom: 0; height: 3cqh; border-bottom: .6cqh solid #050102; border-left: .4cqw solid #050102; }
+.lift .chair em { position: absolute; left: 40%; bottom: 3cqh; width: 2cqw; height: 5cqh; border-radius: 40% 40% 10% 10%; background: #050102; }
+.lift .chair em::before { content: ""; position: absolute; left: 50%; top: -2.4cqh; width: 2.4cqh; height: 2.4cqh; margin-left: -1.2cqh; border-radius: 50%; background: #050102; }
+@media (max-width: 720px) { .sb .wall { width: 24cqw; } .sb .wall.r { width: 34cqw; } .sb .me { left: 14cqw; } .sb .mate { left: 26cqw; } .dh .me { width: 6cqw; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 105 · trips and special events</span>
+  <h1>The ski <span>weekend</span></h1>
+  <p>A long January weekend at a lodge in the mountains: a downhill run through the gates, a snowball siege with a referee who is a dog, and the fireplace at night. Rarely, a whiteout comes down the mountain, and somebody in red is waiting at every gate.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" tabindex="0" aria-label="The ski weekend. Click to play.">
+    <div class="hint2 dyn" id="go">Up to the lodge<small>Click · Enter</small></div>
+    <div class="artnote">Stand-in backdrops: the lodge and the slopes are art to make</div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="ph"><span class="lbl">Part</span>
+    <button type="button" data-ph="0" aria-pressed="true">1 · Plan</button><button type="button" data-ph="1" aria-pressed="false">2 · Downhill</button>
+    <button type="button" data-ph="2" aria-pressed="false">3 · Snowball siege</button><button type="button" data-ph="3" aria-pressed="false">4 · The lodge</button></div>
+  <div class="ctrl" id="vr"><span class="lbl">Variant</span>
+    <button type="button" data-v="0" aria-pressed="true">Usual</button><button type="button" data-v="1" aria-pressed="false">Rare · eerie</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <div class="when"><span><b>Fits</b> Sun 1/9 – Mon 1/10</span><span>Coming of Age Day weekend</span><span>third term opens 1/8</span><span>first heavy snow 1/11</span></div>
+    <p>One night away right after the winter break, before the 1/20 full moon. The Kirijo lodge, the dorm and whoever's free. Small and cold and bright.</p>
+    <ul>
+      <li><b class="opt">1</b><strong>Plan.</strong> Two slots, a place and a person.</li>
+      <li><b class="opt">2</b><strong>Downhill.</strong> Steer with the mouse or ← →; pass between each pair of red flags, miss the trees. 30 seconds. <strong>Rare:</strong> a whiteout, the gates drifting off the course, and a figure in red standing by each one, closer each time.</li>
+      <li><b class="opt">3</b><strong>Snowball siege.</strong> Drag back from Solar and let go: the dots show the start of the arc; the wind pushes. Hit five heads over the far wall. Space or the button to Duck. Koromaru referees (and is never hit).</li>
+      <li><b class="opt">4</b><strong>The lodge.</strong> The fireplace with whoever she picks. <strong>Rare:</strong> 2 a.m., the lift.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p class="art"><strong>Art (7):</strong> the lodge outside in snow, the lodge's fireplace room at night, the slope from the top (3 backdrops); the chairlift at night from the lodge window (1); Solar in ski wear, scene faces (1 sheet); the figure in red at a gate, small and far (1, transparent); a snow fort pair (1, transparent). The minigames are drawn and work without it.</p>
+    <p><strong>Code: medium.</strong> A two-day `trips` entry; the downhill (small, a scroller) and the siege (small, slingshot arcs) as Equinox minigames; lines as data.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Ski weekend in January, or fold it into the winter break with the hot-spring inn as one longer trip?<br>2. Snowball siege: S.E.E.S. versus the Hanlim kids as teams (Jungwon's side vs Solar's)?<br>3. The figure in red: never explained (as now), or something the Well's stalker could echo later?</div>
+  </div>
+</section>
+<script src="trip.js?v=1"></script>
+<script>
+(function () {
+  var F = document.getElementById('F'), eer = false, phase = 0, plan = [];
+  Trip.init(F);
+  function snow() { var s = Trip.dyn(F, 'snow'); var h = ''; for (var i = 0; i < 40; i++) h += '<i style="left:' + (Math.random() * 110) + '%;animation-duration:' + (4 + Math.random() * 5).toFixed(1) + 's;animation-delay:-' + (Math.random() * 8).toFixed(1) + 's"></i>'; s.innerHTML = h; }
+  var PLAN = { title: 'The lodge · <span>day plan</span>', sub: '1/9 – 1/10 · Coming of Age Day', slots: [
+    { k: 'Day 1 · Morning', q: 'Fresh powder. What first?', places: [
+      { n: 'Ski lesson', s: 'the bunny slope, humiliating', bg: 'eqx-iwatodaidorm-front-winter', who: ['haechan', 'jungwon', 'hyein', 'junpei'], lines: {
+        haechan: 'He claims he can ski. He cannot ski. He falls on her, twice, and says the second time was on purpose.',
+        jungwon: 'Jungwon reads the instructor’s sign out loud, follows it exactly, and is somehow the best in the group.',
+        hyein: 'Hyein snowploughs the whole morning at the speed of a slow walk, completely serene.',
+        junpei: 'Junpei goes straight down the bunny slope into the instructor. The instructor is fine.', _: '' } },
+      { n: 'The top lift', s: 'up above the clouds', bg: 'eqx-guesthouse-roof-winter', who: ['akihiko', 'minji', 'mitsuru'], lines: {
+        akihiko: 'Akihiko races her down the blue run and waits at the bottom pretending he wasn’t out of breath.',
+        minji: 'On the lift Minji says, “Look,” and the clouds are below them, flat as a floor.',
+        mitsuru: 'Mitsuru skis like she was born doing it, and slows down without being asked so Solar can keep up.', _: '' } },
+      { n: 'Lodge café', s: 'hot chocolate, a window seat', bg: 'eqx-cafe-terrace-winter', who: ['fuuka', 'hanni', 'jihoon'], m: 'happy', lines: {
+        fuuka: 'Fuuka and Solar watch everyone else fall over from the window. Fuuka keeps a tally on a napkin.',
+        hanni: 'Hanni draws faces in the foam and makes Solar guess who they are. They’re all Solar.',
+        jihoon: 'Jihoon brings two hot chocolates and sits, and that is the whole plan, and it’s a good plan.', _: '' } } ] },
+    { k: 'Day 1 · Afternoon', q: 'The light goes early up here.', places: [
+      { n: 'Sledding hill', s: 'trays and plastic sleds', bg: 'eqx-shrine-playground-frost', who: ['ken', 'koromaru', 'yukari', 'haechan'], lines: {
+        ken: 'Ken builds a ramp. The ramp is too good. They go higher than anyone meant to and land in a drift, laughing.',
+        koromaru: 'Koromaru chases every sled down the hill and back up and never gets tired.',
+        yukari: 'Yukari screams the whole way down every single time and then runs straight back up for another go.',
+        haechan: 'They share one sled. It’s too small. They go anyway, and the crash at the bottom is the best part.', _: '' } },
+      { n: 'Snowman contest', s: 'judged by Mitsuru', bg: 'eqx-mall-roof-winter', who: ['hanni', 'jungwon', 'yunjin'], m: 'happy', lines: {
+        hanni: 'Their snowman has Junpei’s cap on. Junpei does not know this yet.',
+        jungwon: 'Jungwon builds a snowman with a little council armband. Mitsuru gives it an honourable mention.',
+        yunjin: 'Yunjin’s snowman has a microphone and a whole outfit, and wins.', _: '' } }
+    ] } ] };
+
+  function mark() { document.querySelectorAll('#ph [data-ph]').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.ph === phase); }); }
+  function run(k) { Trip.clear(F); phase = k; F.classList.remove('eer'); mark(); [plane, downhill, siege, lodge][k](); F.focus({ preventScroll: true }); }
+
+  function plane() {
+    Trip.setBg(F, 'eqx-iwatodaidorm-front-winter'); snow();
+    Trip.card(F, { k: 'Equinox · 1/9 · long weekend', t: 'Ski <span>weekend</span>', p: 'Mitsuru’s lodge, a bus full of the dorm, a sky the colour of milk.' }, function () {
+      Trip.planner(F, PLAN, function (p) { plan = p; run(1); });
+    }, 2400);
+  }
+
+  // ── 2 · downhill ──
+  function downhill() {
+    Trip.setBg(F, 'eqx-guesthouse-roof-winter', 'brightness(.7)');
+    Trip.card(F, { k: 'Day 1 · last run of the day', t: 'Down<span>hill</span>', p: 'Steer with the mouse or ← →. Pass between each pair of red flags. Miss the trees.' }, playDH, 2600);
+  }
+  function playDH() {
+    var g = Trip.now(), D = Trip.dyn(F, 'dh'), x = 50, tx = 50, keys = 0, t = 0, DUR = 30, speed = 26, gates = 0, missed = 0, falls = 0, objs = [], next = 1, white = false, figs = 0;
+    D.innerHTML = '<i class="fog"></i>';
+    var me = Trip.el('div', 'me', '<i></i><b></b>', D);
+    var hud = Trip.dyn(F, 'hud', '<span class="t">Downhill<small>Steer · between the flags</small></span><span class="s"><b id="gt">0</b><small>gates</small></span>');
+    var course = 50; // where the course drifts
+    D.addEventListener('pointermove', function (e) { var r = D.getBoundingClientRect(); tx = Math.max(6, Math.min(94, (e.clientX - r.left) / r.width * 100)); });
+    function kd(e) { if (!Trip.alive(g)) { document.removeEventListener('keydown', kd); document.removeEventListener('keyup', ku); return; } if (e.key === 'ArrowLeft') { keys = -1; e.preventDefault(); } if (e.key === 'ArrowRight') { keys = 1; e.preventDefault(); } }
+    function ku(e) { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') keys = 0; }
+    document.addEventListener('keydown', kd); document.addEventListener('keyup', ku);
+    function add(kind, ox, y) { var n = Trip.el('div', kind, null, D); objs.push({ el: n, k: kind, x: ox, y: y }); n.style.left = ox + '%'; n.style.top = y + '%'; return objs[objs.length - 1]; }
+    function spawnGate() {
+      course += (Math.random() - .5) * 24; if (white) course -= 7; course = Math.max(16, Math.min(84, course));
+      var gap = 13 - Math.min(5, t / 8), a = add('flag', course - gap / 2, 108), b = add('flag', course + gap / 2, 108); a.pair = b; a.gate = true; a.c = course; a.gap = gap;
+      if (eer && white) { figs++; var w = add('who', course + gap / 2 + Math.max(2, 9 - figs * 1.6), 108); w.fig = 1; }
+      for (var i = 0; i < 2; i++) { var tx2 = Math.random() * 100; if (Math.abs(tx2 - course) > gap) add('tree', tx2, 108 + Math.random() * 12); }
+    }
+    Trip.loop(function (dt) {
+      t += dt; if (t >= DUR) { end(); return false; }
+      if (keys) tx = Math.max(6, Math.min(94, tx + keys * dt * 60));
+      x += (tx - x) * Math.min(1, dt * 7); me.style.left = x + '%'; me.style.transform = 'rotate(' + Math.max(-30, Math.min(30, (tx - x) * 1.6)) + 'deg)';
+      speed = 26 + t * 1.1;
+      if (eer && !white && t > 12) { white = true; D.classList.add('white'); F.classList.add('eer'); Trip.toast(F, 'Whiteout'); }
+      next -= dt; if (next <= 0) { spawnGate(); next = Math.max(.9, 1.6 - t / 40); }
+      if (Math.random() < dt * 8) { var tr = Trip.el('i', 'trail', null, D); tr.style.left = x + '%'; tr.style.top = '76%'; objs.push({ el: tr, k: 'trail', x: x, y: 76 }); }
+      for (var i = objs.length - 1; i >= 0; i--) {
+        var o = objs[i]; o.y -= speed * dt; o.el.style.top = o.y + '%';
+        if (o.gate && !o.done && o.y < 74) { o.done = true; o.el.classList.add('done'); o.pair.el.classList.add('done');
+          if (Math.abs(x - o.c) < o.gap / 2) { gates++; document.getElementById('gt').textContent = gates; } else { missed++; Trip.toast(F, 'Missed a gate', true); } }
+        if (o.k === 'tree' && !o.done && Math.abs(o.y - 74) < 3 && Math.abs(o.x - x) < 3.4) { o.done = true; falls++; me.classList.remove('fall'); void me.offsetWidth; me.classList.add('fall'); Trip.fx(F, 'shake'); speed *= .5; Trip.toast(F, 'Tumble!'); }
+        if (o.fig && !o.seen && o.y < 80) { o.seen = true; if (figs > 2) Trip.fx(F, 'redflash'); }
+        if (o.y < -14) { o.el.remove(); objs.splice(i, 1); }
+      }
+    });
+    function end() {
+      var L = [{ t: gates + ' gates, ' + missed + ' missed, ' + falls + (falls === 1 ? ' tumble' : ' tumbles') + '. The lodge lights come on at the bottom of the run.' }];
+      if (eer) L = [function () { F.classList.add('eer'); },
+        { t: 'Solar stops. The whiteout lifts as fast as it came. There are no flags on this slope. There never were: it’s off the course, past the rope, at the edge of the trees.', red: true },
+        { t: 'Her tracks come down out of the white in a long line. Beside every place she turned, there are two small dents in the snow, side by side, like someone stood there to watch.' },
+        { who: 'akihiko', m: 'serious', stand: { id: 'akihiko', m: 'serious' }, t: 'SOLAR! There you are— we lost you in the cloud. What were you following?' },
+        { who: 'solar', m: 'serious', t: 'The flags.' }, { who: 'akihiko', m: 'serious', t: '…Ski patrol only uses orange.' }, { stand: null }];
+      Trip.scene(F, L, function () { hud.remove(); Trip.card(F, { k: 'Day 2 · morning', t: 'Snowball <span>siege</span>', p: 'Junpei, Akihiko and Ken have a fort. Solar and Haechan have a smaller fort. Koromaru is the referee.' }, function () { run(2); }, 1800); });
+    }
+  }
+
+  // ── 3 · snowball siege ──
+  function siege() {
+    Trip.setBg(F, 'eqx-iwatodaidorm-front-winter', 'brightness(.8)'); snow();
+    Trip.card(F, { k: 'First to five hits', t: 'Snowball <span>siege</span>', p: 'Drag back from Solar and let go. Watch the wind. Space or Duck when they throw.' }, playSB, 2600);
+  }
+  function playSB() {
+    var g = Trip.now(), S = Trip.dyn(F, 'sb'), hits = 0, taken = 0, balls = [], drag = null, down = false, wind = (Math.random() - .5) * 18, t = 0, nextFoe = 2.5, foes;
+    S.innerHTML = '<i class="field"></i><i class="ref"></i><i class="wall l"></i><i class="wall r"></i><span class="wind"></span><div class="aim"></div>';
+    S.querySelector('.ref').style.backgroundImage = 'url(' + Trip.face('koromaru', 'happy') + ')';
+    var me = Trip.el('i', 'hd me', null, S), mate = Trip.el('i', 'hd mate', null, S), aim = S.querySelector('.aim');
+    me.style.backgroundImage = 'url(' + Trip.face('solar', 'happy') + ')'; mate.style.backgroundImage = 'url(' + Trip.face('haechan', 'smirk') + ')';
+    foes = [['junpei', 76], ['akihiko', 84], ['ken', 91]].map(function (f) { var n = Trip.el('i', 'hd down', null, S); n.style.left = f[1] + '%'; n.style.top = '61%'; n.style.backgroundImage = 'url(' + Trip.face(f[0], 'happy') + ')'; return { el: n, id: f[0], x: f[1], up: 0 }; });
+    var hud = Trip.dyn(F, 'hud', '<span class="t">Snowball siege<small>Drag back · let go · Space to duck</small></span><span class="s"><b id="sh">0</b><small>hits · <b id="st">0</b> taken</small></span>');
+    var bar = Trip.dyn(F, 'mbar', '<button type="button" class="fb" data-duck>Duck ▾</button>');
+    function wl() { S.querySelector('.wind').textContent = 'Wind ' + (wind < 0 ? '◀ ' : '▶ ') + Math.abs(Math.round(wind / 3)); } wl();
+    function pos(e) { var r = S.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100]; }
+    S.addEventListener('pointerdown', function (e) { if (!Trip.alive(g) || down || e.target.closest('button')) return; drag = pos(e); try { S.setPointerCapture(e.pointerId); } catch (x) {} });
+    S.addEventListener('pointermove', function (e) {
+      if (!drag) return; var p = pos(e), v = vel(drag, p), h = '';
+      for (var i = 1; i < 9; i++) { var tt = i * .07; h += '<i style="left:' + (13 + v[0] * tt + wind * tt * tt / 2) + '%;top:' + (58 + v[1] * tt + 90 * tt * tt / 2) + '%"></i>'; }
+      aim.innerHTML = h;
+    });
+    S.addEventListener('pointerup', function (e) { if (!drag) return; var v = vel(drag, pos(e)); drag = null; aim.innerHTML = ''; if (Math.hypot(v[0], v[1]) > 20) throwBall(13, 58, v[0], v[1], false); });
+    function vel(a, b) { return [Math.max(-160, Math.min(160, (a[0] - b[0]) * 3.2)), Math.max(-160, Math.min(160, (a[1] - b[1]) * 3.2))]; }
+    function throwBall(x, y, vx, vy, incoming) { var n = Trip.el('i', 'ball' + (incoming ? ' in' : ''), null, S); balls.push({ el: n, x: x, y: y, vx: vx, vy: vy, inc: incoming }); }
+    function duck() { if (down) return; down = true; me.classList.add('down'); setTimeout(function () { down = false; me.classList.remove('down'); }, 650); }
+    bar.addEventListener('click', function (e) { e.stopPropagation(); duck(); });
+    S.addEventListener('pointerdown', function (e) { if (e.target.closest('[data-duck]')) e.stopPropagation(); }, true);
+    function kd(e) { if (!Trip.alive(g)) { document.removeEventListener('keydown', kd); return; } if (e.key === ' ' || e.key === 'ArrowDown') { e.preventDefault(); duck(); } }
+    document.addEventListener('keydown', kd);
+    function puff(x, y) { var p = Trip.el('i', 'puff', null, S); p.style.left = x + '%'; p.style.top = y + '%'; setTimeout(function () { p.remove(); }, 520); }
+    function sc() { document.getElementById('sh').textContent = hits; document.getElementById('st').textContent = taken; }
+    Trip.loop(function (dt) {
+      t += dt;
+      // foes bob up and throw back
+      nextFoe -= dt;
+      if (nextFoe <= 0) {
+        var f = foes[Math.floor(Math.random() * 3)];
+        if (!f.up) { f.up = 1.6; f.el.classList.remove('down', 'hit');
+          Trip.later(650, function () { if (f.up > 0) throwBall(f.x, 58, -(70 + Math.random() * 30), -(55 + Math.random() * 15), true); }); }
+        nextFoe = 1 + Math.random() * 1.2;
+        if (Math.random() < .25) { wind = (Math.random() - .5) * 18; wl(); }
+        if (Math.random() < .2) { Trip.toast(F, 'Haechan just missed ' + Trip.NAMES[foes[Math.floor(Math.random() * 3)].id], true); }
+      }
+      foes.forEach(function (f) { if (f.up > 0) { f.up -= dt; if (f.up <= 0) f.el.classList.add('down'); } });
+      for (var i = balls.length - 1; i >= 0; i--) {
+        var b = balls[i]; b.vy += 90 * dt; b.vx += (b.inc ? 0 : wind) * dt; b.x += b.vx * dt; b.y += b.vy * dt;
+        b.el.style.left = b.x + '%'; b.el.style.top = b.y + '%';
+        var gone = false;
+        if (!b.inc) foes.forEach(function (f) { if (!gone && f.up > 0 && Math.hypot(b.x - f.x, (b.y - 61) * .6) < 4.5) { gone = true; hits++; sc(); f.el.classList.add('hit'); f.up = .25; puff(b.x, b.y); Trip.toast(F, Trip.NAMES[f.id] + ' is out!', true); } });
+        if (b.inc && !gone && b.x < 16 && b.x > 9 && Math.abs(b.y - 60) < 7) { gone = true; puff(b.x, b.y); if (!down) { taken++; sc(); Trip.fx(F, 'flash'); Trip.fx(F, 'shake'); } else Trip.toast(F, 'Ducked!', true); }
+        if (!gone && (b.y > 78 || b.x > 104 || b.x < -4)) { gone = true; puff(b.x, Math.min(b.y, 78)); }
+        if (gone) { b.el.remove(); balls.splice(i, 1); }
+      }
+      if (hits >= 5 || taken >= 5) { end(hits >= 5); return false; }
+    });
+    function end(won) {
+      bar.remove();
+      Trip.scene(F, [{ stand: { id: 'koromaru', m: 'happy' }, who: 'koromaru', m: 'happy', t: won ? '(Koromaru barks twice and runs to Solar’s side of the field. The referee has spoken.)' : '(Koromaru barks twice and runs to Junpei. Junpei is unbearable about it.)' },
+        { stand: { id: 'haechan', m: won ? 'smirk' : 'neutral' }, who: 'haechan', m: won ? 'smirk' : 'neutral', t: won ? 'Undefeated. I’m putting it on my resume.' : 'They had three people. We had me and you. So, morally, we won.' }, { stand: null }],
+        function () { hud.remove(); Trip.card(F, { k: 'Day 2 · night', t: 'The <span>lodge</span>', p: 'Everyone’s asleep in a heap by the fire except whoever isn’t.' }, function () { run(3); }, 1800); });
+    }
+  }
+
+  // ── 4 · the lodge ──
+  var FIRE = {
+    haechan: [{ who: 'haechan', m: 'neutral', t: 'Everyone’s asleep. You’re still up.' }, { who: 'solar', m: 'happy', t: 'So are you.' },
+      { who: 'haechan', m: 'smirk', t: 'I’m always up. I’m nocturnal. It’s a whole thing.' }, { t: 'He puts another log on and sits back down closer than before, and they watch it catch.' }],
+    jungwon: [{ who: 'jungwon', m: 'happy', t: 'I’ve never been on a trip where nobody was keeping score.' }, { t: 'He says it like a confession. The fire pops. He laughs at himself, quietly, so as not to wake anyone.' }],
+    mitsuru: [{ who: 'mitsuru', m: 'neutral', t: 'My family brought me here once, when I was small. I couldn’t ski. I sat by this fire the whole weekend.' }, { t: 'She doesn’t say anything else, and Solar doesn’t ask. They sit by the same fire until it’s embers.' }],
+    hyein: [{ who: 'hyein', m: 'happy', t: 'Marshmallow. Don’t argue. Hold it closer. Closer. Perfect.' }, { t: 'It’s on fire. It’s perfect anyway.' }],
+    jihoon: [{ who: 'jihoon', m: 'neutral', t: 'Can’t sleep either?' }, { t: 'They play cards by firelight in total silence and he lets her win the last hand, badly, so she knows he did.' }]
+  };
+  function lodge() {
+    Trip.setBg(F, 'eqx-dorm-kotatsu', 'brightness(.55) sepia(.4) hue-rotate(-20deg)');
+    var pick = ['haechan', 'jungwon', 'mitsuru', 'hyein', 'jihoon'].map(function (w) { return { t: Trip.NAMES[w], go: [{ stand: { id: w, m: 'happy' } }].concat(FIRE[w]) }; });
+    var L = [{ k: 'Day 2 · 11 p.m.', t: 'The lodge fire is down to red. One other person is still awake.', pick: pick }, { stand: null }];
+    if (eer) L = L.concat([
+      { bg: 'eqx-guesthouse-roof-winter', filter: 'brightness(.18) saturate(.4)', k: 'Day 2 · 2:13 a.m.', t: 'Solar wakes up. The window is blue-black. Out on the mountain, the chairlift is running.' },
+      function () {
+        F.classList.add('eer'); var Lf = Trip.dyn(F, 'lift', '<i class="cable"></i>'); var c = Trip.el('div', 'chair', '<i></i><b></b><em></em>', Lf);
+        var k = 0; Trip.loop(function (dt) { k += dt / 9; var x = 96 - k * 90, y = 6 + k * 26; c.style.left = x + '%'; c.style.top = y + '%'; if (k > .55) c.querySelector('em').style.opacity = 0; if (k >= 1) k = 0; });
+      },
+      { t: 'One chair coming down. Someone in it, sitting very straight, hands in their lap.', red: true },
+      { t: 'The chair goes round the wheel at the bottom, where the lift hut is dark, and starts back up the mountain. Empty.' },
+      { t: 'In the morning the lift operator says it’s off at five. It’s always off at five. Somebody has left a pair of wet gloves on the lodge’s front step, very neatly, side by side.' }]);
+    L.push({ t: 'The bus down the mountain is quiet. Half of them sleep. Solar watches the snow until it turns to rain.' });
+    Trip.scene(F, L, function () { Trip.card(F, { k: 'Trip complete', t: 'Back to <span>Iwatodai</span>', p: 'Pick a part or a variant below to play it again.' }, null, 4000); });
+  }
+
+  document.getElementById('ph').addEventListener('click', function (e) { var b = e.target.closest('[data-ph]'); if (b) run(+b.dataset.ph); });
+  document.getElementById('vr').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-v]'); if (!b) return; eer = b.dataset.v === '1';
+    document.querySelectorAll('#vr [data-v]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); run(phase);
+  });
+  Trip.setBg(F, 'eqx-iwatodaidorm-front-winter'); snow();
+  document.getElementById('go').addEventListener('click', function (e) { e.stopPropagation(); run(0); });
+  F.addEventListener('keydown', function (e) { if (document.getElementById('go') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); run(0); } });
+})();
+</script>
+</body>
+</html>

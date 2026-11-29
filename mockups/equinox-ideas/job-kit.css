@@ -1,0 +1,94 @@
+/* Strange jobs (demos 94-101, Nov 29 2026). DESIGN MOCKUPS ONLY. Shared shift HUD for the job-*.html pages, on top of eqi.css:
+   the shift card (job, clock, pay), the speaker cut-in with choices, toasts, the red hour, the end-of-shift card, the task meter. */
+.frame { user-select: none; -webkit-user-select: none; }
+.jk-bg { position: absolute; inset: -2%; background-position: center 45%; background-size: cover; filter: brightness(.5) saturate(.85); transition: filter 1.2s; }
+.frame.jk-red .jk-bg { filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(4) brightness(.38) contrast(1.2); }
+
+/* shift card, top left */
+.jk-hud { position: absolute; z-index: 30; left: 2cqw; top: 2.6cqh; display: flex; align-items: stretch; gap: 0; pointer-events: none;
+  clip-path: polygon(0 0, 100% 0, 96% 100%, 0 100%); background: rgba(10, 3, 4, .86); border-left: .5cqw solid var(--red); }
+.jk-hud > div { padding: 1cqh 1.4cqw .9cqh; }
+.jk-hud .j { font: italic 900 2.5cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; }
+.jk-hud .j small { display: block; margin-top: .5cqh; font: 600 1.45cqh/1 var(--body); letter-spacing: .14em; color: var(--ash); }
+.jk-hud .c { font: italic 900 4.6cqh/1 var(--loud); color: var(--bone); border-left: .2cqh solid var(--clot); min-width: 11cqw; text-align: center; font-variant-numeric: tabular-nums; }
+.jk-hud .c.wrong { color: var(--red2); animation: jk-tick .5s steps(2) 3; }
+@keyframes jk-tick { 50% { opacity: .2; } }
+.jk-hud .p { font: italic 800 2.4cqh/1.15 var(--loud); color: var(--red2); border-left: .2cqh solid var(--clot); text-align: right; font-variant-numeric: tabular-nums; }
+.jk-hud .p small { display: block; font: 600 1.4cqh/1 var(--body); letter-spacing: .12em; color: var(--ash); text-transform: uppercase; }
+
+/* task meter, top right */
+.jk-task { position: absolute; z-index: 30; right: 2cqw; top: 2.6cqh; min-width: 22cqw; padding: 1cqh 1.3cqw; background: rgba(10, 3, 4, .82); border-top: .4cqh solid var(--crim); pointer-events: none; }
+.jk-task b { display: block; font: italic 800 1.7cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--ash); }
+.jk-task span { display: block; margin-top: .6cqh; font: 600 2.2cqh/1.25 var(--body); }
+.jk-task i { display: block; margin-top: .8cqh; height: .7cqh; background: var(--blood); position: relative; }
+.jk-task i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--k, 0%); background: var(--red); transition: width .35s var(--spring); }
+
+/* speaker cut-in, bottom */
+.jk-say { position: absolute; z-index: 32; left: 2cqw; right: 2cqw; bottom: 2.4cqh; display: flex; align-items: flex-end; gap: 1.4cqw; pointer-events: none;
+  opacity: 0; transform: translateY(2cqh); transition: opacity .2s, transform .35s var(--spring); }
+.jk-say.on { opacity: 1; transform: none; }
+.jk-say.on .t button { pointer-events: auto; }
+.jk-say .f { position: relative; width: 14cqh; height: 14cqh; flex: none; overflow: hidden; background: var(--deep); border: .3cqh solid var(--crim); clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); }
+.jk-say .f img { position: absolute; left: 50%; top: -4%; width: 175%; max-width: none; transform: translateX(-50%); }
+.jk-say .f.sil { background: linear-gradient(#2a0509, #0a0304); }
+.jk-say .f.sil::before { content: ""; position: absolute; left: 26%; top: 18%; width: 48%; height: 46%; border-radius: 50%; background: #050102; }
+.jk-say .f.sil::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: -14%; height: 46%; border-radius: 50% 50% 0 0; background: #050102; }
+.jk-say .f .atm { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: .3cqh 0; font: 700 1.1cqh/1 var(--body); letter-spacing: .08em; text-transform: uppercase; text-align: center; color: var(--red2); background: rgba(10, 3, 4, .8); }
+.jk-say .t { flex: 1; max-width: 72cqw; padding: 1.4cqh 1.8cqw 1.5cqh; background: rgba(12, 3, 5, .93); border-left: .45cqw solid var(--red); clip-path: polygon(0 0, 100% 0, 99% 100%, 0 100%);
+  font: 500 2.75cqh/1.38 var(--body); color: #efe3dd; }
+.jk-say .t b { display: block; margin-bottom: .5cqh; font: italic 900 1.9cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--red2); }
+.jk-say .t .ch { display: flex; flex-wrap: wrap; gap: .8cqw; margin-top: 1.2cqh; }
+.jk-say .t .ch button { padding: 1cqh 1.4cqw .9cqh; background: var(--deep); border: .2cqh solid var(--clot); font: 600 2.3cqh/1.1 var(--body); clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%); }
+.jk-say .t .ch button:hover, .jk-say .t .ch button:focus-visible { background: var(--bone); color: var(--ink); }
+
+/* toast, right edge */
+.jk-toasts { position: absolute; z-index: 33; right: 2cqw; top: 14cqh; display: flex; flex-direction: column; align-items: flex-end; gap: .8cqh; pointer-events: none; }
+.jk-toasts div { padding: .8cqh 1.2cqw; background: var(--bone); color: var(--ink); font: italic 800 2cqh/1 var(--loud); letter-spacing: .08em; text-transform: uppercase;
+  clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%); animation: jk-toast 2.6s var(--spring) forwards; }
+.jk-toasts div.bad { background: var(--red); color: var(--bone); }
+@keyframes jk-toast { 0% { opacity: 0; transform: translateX(4cqw); } 12%, 80% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-2cqh); } }
+
+/* the red hour */
+.jk-redhour { position: absolute; inset: 0; z-index: 28; pointer-events: none; opacity: 0; transition: opacity 1.4s;
+  background: radial-gradient(ellipse at 50% 30%, rgba(215, 16, 44, .25), rgba(42, 5, 9, .55) 70%); mix-blend-mode: multiply; }
+.frame.jk-red .jk-redhour { opacity: 1; }
+.jk-moon { position: absolute; z-index: 27; right: 9cqw; top: 12cqh; width: 9cqh; height: 9cqh; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #ff8a7d, var(--red) 60%, var(--crim));
+  box-shadow: 0 0 6cqh 1cqh rgba(215, 16, 44, .55); opacity: 0; transform: scale(.6); transition: opacity 1.4s, transform 2s var(--swing); pointer-events: none; }
+.frame.jk-red .jk-moon { opacity: 1; transform: none; }
+
+/* start and end cards */
+.jk-start, .jk-end { position: absolute; z-index: 36; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(60cqw, 92%); padding: 2.6cqh 2.6cqw 2.4cqh; background: rgba(10, 3, 4, .95);
+  border-top: .6cqh solid var(--red); clip-path: polygon(0 0, 100% 1.5%, 98.5% 100%, 1% 98%); text-align: left; }
+.jk-start .k, .jk-end .k { font: italic 800 1.9cqh/1 var(--loud); letter-spacing: .36em; text-transform: uppercase; color: var(--red2); }
+.jk-start h3, .jk-end h3 { margin: .8cqh 0 1.2cqh; font: italic 900 6.4cqh/.92 var(--loud); text-transform: uppercase; }
+.jk-start p, .jk-end p { margin: 0 0 1.2cqh; font: 500 2.4cqh/1.4 var(--body); color: #e4d6d0; }
+.jk-start .go, .jk-end .go { display: inline-block; margin-top: .6cqh; padding: 1.2cqh 2cqw 1cqh; background: var(--red); color: var(--ink); font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .16em; text-transform: uppercase;
+  clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%); }
+.jk-start small { display: block; margin-top: 1.2cqh; font: 600 1.6cqh/1.3 var(--body); letter-spacing: .06em; color: var(--ash); }
+.jk-end { display: none; } .frame.jk-done .jk-end { display: block; animation: jk-in .5s var(--spring); }
+.frame.jk-on .jk-start, .frame.jk-done .jk-start { display: none; }
+@keyframes jk-in { from { opacity: 0; transform: translate(-50%, -44%); } }
+.jk-end .row { display: flex; gap: 1.6cqw; margin: 0 0 1.4cqh; }
+.jk-end .row div { flex: 1; padding: 1cqh 1cqw; background: var(--deep); border-left: .3cqw solid var(--crim); font: italic 900 3.4cqh/1 var(--loud); }
+.jk-end .row div small { display: block; margin-bottom: .5cqh; font: 600 1.4cqh/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--ash); }
+.jk-end .arc { padding: 1cqh 1.2cqw; border: .15cqh dashed var(--crim); font: italic 500 2.2cqh/1.4 var(--body); color: var(--bone); }
+
+.jk-tag { position: absolute; z-index: 26; left: 2cqw; bottom: 1.4cqh; padding: .5cqh .8cqw; border: .15cqh dashed var(--red2); background: rgba(10, 3, 4, .7);
+  font: 600 1.35cqh/1.25 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--red2); max-width: 40cqw; pointer-events: none; transition: opacity .3s; }
+.frame.jk-on .jk-tag { opacity: 0; }
+.frame.jk-shake { animation: jk-shake .35s steps(2); }
+@keyframes jk-shake { 25% { transform: translate(-.5cqw, .3cqh); } 50% { transform: translate(.4cqw, -.4cqh); } 75% { transform: translate(-.2cqw, .2cqh); } }
+.jk-flash { position: absolute; inset: 0; z-index: 35; pointer-events: none; background: var(--bone); opacity: 0; }
+.jk-flash.go { animation: jk-flash .45s ease-out; }
+@keyframes jk-flash { 0% { opacity: .9; } 100% { opacity: 0; } }
+
+@media (max-width: 720px) {
+  .jk-hud .j { display: none; } .jk-hud .c { min-width: 16cqw; font-size: 3.4cqh; } .jk-hud > div { padding: .8cqh 1.6cqw .7cqh; }
+  .jk-task { top: 2.6cqh; right: 2cqw; min-width: 0; width: 50cqw; padding: .7cqh 1.6cqw; } .jk-task b { display: none; } .jk-task span { margin-top: 0; font-size: 1.7cqh; }
+  .jk-toasts { top: 19cqh; }
+  .jk-say .f { width: 9cqh; height: 9cqh; } .jk-say .t { font-size: 2.1cqh; max-width: none; } .jk-say .t .ch button { font-size: 1.9cqh; }
+  .jk-start, .jk-end { width: 92cqw; } .jk-start h3, .jk-end h3 { font-size: 4.6cqh; } .jk-start p, .jk-end p { font-size: 1.95cqh; }
+  .jk-end .row div { font-size: 2.6cqh; }
+  .jk-tag { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .frame.jk-shake { animation: none; } .jk-flash.go { animation: none; } .jk-hud .c.wrong { animation: none; } }

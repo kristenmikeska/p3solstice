@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Last Ferry</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Demo 100, strange jobs: the ticket booth for the last harbour ferry at the Port Island pier,
+     Equinox. The work, in two parts: sell tickets at the window (pick the fare, count out the change), then stand at the gangway
+     with a tally clicker and count heads as they board. The numbers must match. A ordinary (one passenger pays with coins nobody
+     has used in fifty years), B strange (six walk aboard on five tickets), C rare (after the last ferry has gone, in the red hour,
+     a ferry that isn't on the timetable comes in lit, its windows full of standing coffins, and one passenger steps off). The
+     regular, a woman who buys a return every Friday and never uses the return half; Week changes her story. Pulled from games:
+     ticket-booth / cashier sims (Papers Please's window, shop-keeping change-making) and the "one too many" headcount of ghost
+     stories. Spoiler-free. Art used as itself: eqx-hydrofoil (tinted to night), Solar's, Hanni's and Hyein's faces.
+     ART TO MAKE labelled. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<link rel="stylesheet" href="job-kit.css?v=2">
+<style>
+.jk-bg { background-image: url(../../assets/femc/bg/eqx-hydrofoil.webp); filter: brightness(.3) saturate(.7) hue-rotate(-8deg); }
+.water { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 26cqh; background: repeating-linear-gradient(0deg, rgba(143, 11, 31, .08) 0 .4cqh, transparent .4cqh 2cqh), linear-gradient(transparent, rgba(5, 1, 2, .8)); animation: lap 4s ease-in-out infinite; }
+@keyframes lap { 50% { background-position: 0 1cqh; } }
+/* the booth window */
+.booth { position: absolute; z-index: 5; left: 3cqw; top: 14cqh; bottom: 4cqh; width: 40cqw; padding: 1.4cqh 1.4cqw; background: rgba(18, 7, 8, .92); border: .5cqh solid #3d1218; }
+.fares { display: grid; grid-template-columns: 1fr 1fr; gap: .8cqh .8cqw; }
+.fares b { grid-column: 1 / -1; font: italic 800 1.6cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--ash); }
+.fares button { padding: 1cqh .8cqw; background: #f1e3c8; color: #2a0a0c; text-align: left; font: 600 1.9cqh/1.15 var(--body); clip-path: polygon(0 0, 100% 0, 98% 100%, 0 100%); }
+.fares button em { display: block; font: italic 900 2.4cqh/1 var(--loud); color: var(--crim); }
+.fares button.on { outline: .4cqh solid var(--red); transform: rotate(-1deg); }
+.till { margin-top: 1.6cqh; }
+.till b { display: block; font: italic 800 1.6cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--ash); margin-bottom: .6cqh; }
+.till .coins { display: flex; gap: .8cqw; align-items: center; }
+.till .coins button { width: 6.4cqh; height: 6.4cqh; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #c9c0b9 40%, #8d8582); color: #1a0608; font: italic 900 1.9cqh/1 var(--loud); box-shadow: 0 .4cqh 0 #4a4240; }
+.till .coins button.b { background: radial-gradient(circle at 35% 30%, #ffd9b0, #b8732a 45%, #6b3a22); }
+.till .coins button.give { width: auto; height: auto; border-radius: 0; margin-left: auto; padding: 1.2cqh 1.6cqw; background: var(--red); color: var(--ink); font-size: 2.4cqh; letter-spacing: .14em; text-transform: uppercase; box-shadow: none; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
+.till .coins button.clr { width: auto; height: auto; border-radius: 0; padding: 1cqh .8cqw; background: none; color: var(--ash); box-shadow: none; text-transform: uppercase; font-size: 1.6cqh; letter-spacing: .14em; }
+.till .sum { margin-top: 1cqh; font: italic 800 2.4cqh/1 var(--loud); color: var(--bone); }
+.till .sum span { color: var(--red2); }
+.req { margin-top: 1.6cqh; padding: 1.2cqh 1cqw; border-left: .4cqw solid var(--red); background: rgba(10, 3, 4, .7); font: 500 2.2cqh/1.4 var(--body); min-height: 9cqh; }
+.req b { display: block; font: italic 900 1.7cqh/1 var(--loud); letter-spacing: .22em; text-transform: uppercase; color: var(--red2); margin-bottom: .4cqh; }
+.req .paid { display: inline-block; margin-top: .6cqh; padding: .3cqh .7cqw; background: var(--bone); color: var(--ink); font: italic 900 2cqh/1 var(--loud); }
+.req .paid.old { background: #6b3a22; color: #ffd9b0; }
+/* passenger at the window and the gangway */
+.pax { position: absolute; z-index: 4; left: 44cqw; bottom: 22cqh; width: 9cqw; height: 40cqh; transition: transform .6s var(--spring), opacity .4s; opacity: 0; transform: translateX(6cqw); }
+.pax.on { opacity: 1; transform: none; }
+.pax { filter: drop-shadow(0 0 1.2cqh rgba(255, 90, 95, .45)); }
+.pax::before { content: ""; position: absolute; left: 30%; right: 30%; top: 0; height: 18%; border-radius: 50%; background: #2a1416; }
+.pax::after { content: ""; position: absolute; left: 4%; right: 4%; top: 16%; bottom: 0; border-radius: 45% 45% 6% 6% / 18% 18% 3% 3%; background: linear-gradient(var(--c, #3a2226), #0d0405); }
+.gang { position: absolute; z-index: 4; left: 46cqw; right: 0; bottom: 20cqh; height: 34cqh; pointer-events: none; }
+.gang i { position: absolute; bottom: 0; left: 0; width: 4cqw; height: 22cqh; opacity: 0; }
+.gang i { filter: drop-shadow(0 0 .8cqh rgba(255, 90, 95, .4)); }
+.gang i::before { content: ""; position: absolute; left: 28%; right: 28%; top: 0; height: 20%; border-radius: 50%; background: #2a1416; }
+.gang i::after { content: ""; position: absolute; left: 0; right: 0; top: 18%; bottom: 0; border-radius: 45% 45% 6% 6% / 18% 18% 3% 3%; background: linear-gradient(#2a1416, #0d0405); }
+.gang i.walk { animation: board 3.4s linear forwards; }
+.gang i.extra::after { box-shadow: 0 0 2cqh rgba(215, 16, 44, .5); }
+@keyframes board { 0% { opacity: 0; transform: translateX(0); } 10% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translateX(48cqw) translateY(-3cqh) scale(.8); } }
+.clicker { position: absolute; z-index: 7; right: 4cqw; bottom: 5cqh; width: 15cqh; height: 15cqh; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #e9e3df, #8d8582); border: .6cqh solid #3a3030;
+  display: none; align-items: center; justify-content: center; flex-direction: column; color: #1a0608; box-shadow: 0 .8cqh 0 #2a2425; }
+.clicker.on { display: flex; }
+.clicker b { font: 700 4.6cqh/1 "Courier New", monospace; } .clicker small { font: italic 800 1.4cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; }
+.clicker:active { transform: translateY(.4cqh); box-shadow: 0 .4cqh 0 #2a2425; }
+/* the timetable board */
+.tt { position: absolute; z-index: 3; right: 4cqw; top: 14cqh; width: 26cqw; padding: 1.2cqh 1.2cqw; background: #050102; border: .3cqh solid #2a0f12; font: 700 2cqh/1.6 "Courier New", monospace; color: var(--red2); }
+.tt div { display: flex; justify-content: space-between; } .tt .x { color: var(--bone); animation: jk-tick 1s steps(2) infinite; }
+/* the ferry that isn't on the timetable */
+.boat { position: absolute; z-index: 3; right: -60cqw; bottom: 20cqh; width: 56cqw; height: 22cqh; transition: right 6s cubic-bezier(.2, .7, .2, 1); pointer-events: none; }
+.boat.in { right: 4cqw; }
+.boat::before { content: ""; position: absolute; inset: 30% 0 0 0; background: linear-gradient(#e9e3df, #8d8582 60%, #2a2425); clip-path: polygon(0 0, 100% 0, 92% 100%, 4% 100%); }
+.boat .wins { position: absolute; left: 10%; right: 14%; top: 0; height: 46%; display: flex; gap: 1cqw; padding: 1cqh 1cqw; background: #2a2425; }
+.boat .wins i { flex: 1; background: radial-gradient(ellipse at 50% 40%, rgba(255, 90, 95, .7), #4a0a12); position: relative; }
+.boat .wins i::after { content: ""; position: absolute; left: 28%; right: 28%; top: 12%; bottom: 0; background: #1a0508; clip-path: polygon(26% 0, 74% 0, 100% 19%, 84% 100%, 16% 100%, 0 19%); }
+@media (max-width: 720px) {
+  .booth { left: 2cqw; right: 2cqw; width: auto; top: 30cqh; bottom: 2cqh; } .tt { top: 9cqh; width: 46cqw; right: 2cqw; font-size: 1.5cqh; }
+  .pax { left: 60cqw; bottom: 72cqh; width: 10cqw; height: 18cqh; } .gang { display: none; } .clicker { right: 4cqw; bottom: 4cqh; width: 11cqh; height: 11cqh; }
+  .fares button { font-size: 1.6cqh; } .req { font-size: 1.8cqh; } .boat { bottom: 70cqh; height: 12cqh; }
+}
+@media (prefers-reduced-motion: reduce) { .water, .tt .x { animation: none; } .boat { transition: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 100 · strange jobs</span>
+  <h1>The last <span>ferry</span></h1>
+  <p>The ticket booth for the last harbour ferry at the Port Island pier. Sell the fares, count out the change, then stand at the gangway with a clicker and count them aboard. The numbers have to match.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" tabindex="0" aria-label="The ticket booth. Pick the fare, make change, then count heads with the clicker.">
+    <i class="jk-bg"></i><i class="water"></i>
+    <div class="boat" id="boat"><div class="wins"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="tt"><div><span>Tatsumi Pier</span><span>23:50</span></div><div><span>Shiohama</span><span>23:50</span></div><div><span>Island loop</span><span>23:50</span></div><div class="x" id="ttx" hidden><span>— — —</span><span>0:00</span></div></div>
+    <i class="pax" id="pax"></i>
+    <div class="gang" id="gang"></div>
+    <div class="booth">
+      <div class="fares" id="fares"><b>Fares · tonight</b></div>
+      <div class="req" id="req"><b>At the window</b><span id="rq">Nobody yet.</span></div>
+      <div class="till"><b>Change</b><div class="coins" id="coins"><button type="button" data-v="10" class="b">10</button><button type="button" data-v="50">50</button><button type="button" data-v="100">100</button><button type="button" class="clr" data-v="0">Clear</button><button type="button" class="give" data-give>Give</button></div>
+        <div class="sum">Change: <span id="chg">¥0</span></div></div>
+    </div>
+    <button type="button" class="clicker" id="clk"><b id="cn">000</b><small>tap · per head</small></button>
+    <div class="jk-tag">Art used as itself: the hydrofoil pier, tinted to night. Art to make: the booth window, passengers, the regular (faces), the ferry in the red hour</div>
+  </div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>A night job for Equinox at the Port Island pier: Friday and Saturday, 21:00 to 0:30, ¥2,600 and <strong>Knowledge +1, Charm +1</strong> (fares, maths, being nice through glass). The harbour office pays a student to run the booth for the last sailing. Two little games: make change at the window (pick the fare, add the coins, Give), then count heads at the gangway on the clicker. If the count and the tickets don't match, the ferry waits.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>An ordinary shift.</strong> Hanni and Hyein buy two tickets for a night look at the water. One old man pays with coins nobody has used in fifty years, warm from his pocket.</li>
+      <li><b class="opt">B</b><strong>A strange shift.</strong> Five tickets sold. Six walk up the gangway. She counts again on the clicker. The ferry's crew counts five.</li>
+      <li><b class="opt">C</b><strong>The rare one.</strong> After the last ferry, while she cashes up, the red hour falls. A ferry that isn't on the timetable comes in, lit red, every window holding a standing coffin. One passenger steps off and slides a ticket under the glass, punched in this booth tonight.</li>
+    </ul>
+    <p><strong>The regular, by week:</strong> a woman in a grey coat buys a return every Friday and leaves the return half on the counter. Week 1: "Keep it. I never come back this way." Week 4: one way only; she'll walk back, she says, across the water. Week 8: every return half she ever left is in the booth's drawer, wet. Week 12: she steps off tonight's ferry from the other way, and the night ferry only goes one way.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art (8):</strong> the booth from inside, the window and the pier (1 backdrop); the pier by night and in the red hour (2 backdrops); passenger silhouettes, six (1 sheet, transparent); the woman in grey (1 sheet of faces); the red ferry with the coffins (1 CG); a ticket close-up, plain and punched (1); Hanni and Hyein at the window (they can use their faces).</p>
+    <p><strong>Code: small to medium.</strong> Fares and passengers as data, a change-making check, a boarding count with a list of who walks. Equinox-only job; variants by the rare roll; the regular's stage from the shift count.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Should the extra passenger in B ever be someone Solar knows (from the back, a coat she's seen)?<br>2. The woman in grey: keep her story open (A), or let Solar finally use one of the return halves (B, a scene)?<br>3. Would a romance waiting at the end of the pier, every shift, be nice, or should this job stay lonely?</div>
+  </div>
+</section>
+<script src="job-kit.js?v=1"></script>
+<script>
+(function () {
+  var F = document.getElementById('F'), k = null;
+  var FARES = [['tp1', 'Tatsumi Pier', 'one way', 300], ['tp2', 'Tatsumi Pier', 'return', 550], ['sh1', 'Shiohama', 'one way', 450], ['sh2', 'Shiohama', 'return', 800], ['lp', 'Island loop', 'one way', 600]];
+  var fares = document.getElementById('fares');
+  FARES.forEach(function (f) { var b = document.createElement('button'); b.type = 'button'; b.dataset.f = f[0]; b.innerHTML = '<em>¥' + f[3] + '</em>' + f[1] + ' · ' + f[2]; fares.appendChild(b); });
+  var Q = [], cur = null, pick = null, chg = 0, sold = 0, step = 'sell', count = 0, walkers = 0, red = false;
+  var pax = document.getElementById('pax'), gang = document.getElementById('gang'), clk = document.getElementById('clk');
+  function fare(id) { return FARES.find(function (f) { return f[0] === id; }); }
+  function queue() {
+    var w = { '1': { who: 'The woman in grey', t: 'A return to Shiohama, please.', f: 'sh2', pay: 1000, after: 'She slides the return half back under the glass. “Keep it. I never come back this way.”' },
+      '4': { who: 'The woman in grey', t: 'One way tonight. Shiohama. I’ll walk back.', f: 'sh1', pay: 500, after: 'Walk back? There’s nothing between here and Shiohama but water.' },
+      '8': { who: 'The woman in grey', t: 'A return, please. (Her coat is wet to the elbows.)', f: 'sh2', pay: 1000, after: 'When I open the drawer for change, it’s full of return halves. Every one she ever left. All of them wet.' },
+      '12': { who: 'The woman in grey', t: 'A return. I came the other way tonight, you see.', f: 'sh2', pay: 1000, after: 'The night ferry only goes one way. She didn’t come in on anything.' } }[k.w];
+    Q = [{ who: 'A man with a briefcase', t: 'Tatsumi Pier, one way.', f: 'tp1', pay: 500 }, w,
+      k.v === 'A' ? { who: 'Hanni & Hyein', face: 'hanni-equinox/happy', t: 'Two loops! We want to see the water at night. Hyein says it’s romantic, I say it’s cold.', f: 'lp', pay: 1000, two: true }
+                  : { who: 'A student', t: 'Island loop. Just going round, I can’t sleep.', f: 'lp', pay: 1000 },
+      k.v === 'A' ? { who: 'An old man', t: 'Tatsumi Pier. (He pays with a hundred-yen coin from 1957, silver, warm.)', f: 'tp1', pay: 500, old: true }
+                  : { who: 'A nurse, off shift', t: 'Tatsumi Pier, return.', f: 'tp2', pay: 1000 }];
+    if (k.v !== 'A') Q.push({ who: 'A fisherman', t: 'Shiohama, one way. (He smells of diesel and salt.)', f: 'sh1', pay: 500 });
+  }
+  function nextPax() {
+    if (!Q.length) { boarding(); return; }
+    cur = Q.shift(); pick = null; chg = 0; paint(); pax.style.setProperty('--c', cur.old ? '#5a4a46' : '#3a2226'); pax.classList.add('on');
+    document.getElementById('rq').innerHTML = '<b>' + cur.who + '</b>' + cur.t + '<br><span class="paid' + (cur.old ? ' old' : '') + '">Pays ¥' + cur.pay.toLocaleString() + '</span>';
+    if (cur.face) k.say('Hyein', 'hyein-equinox/happy', 'Solar! You work here? That’s so cool and also so creepy. Do we get a discount?');
+    fares.querySelectorAll('button').forEach(function (b) { b.classList.remove('on'); });
+  }
+  function paint() { document.getElementById('chg').textContent = '¥' + chg.toLocaleString(); }
+  fares.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b || !cur || step !== 'sell') return; fares.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); pick = b.dataset.f; });
+  document.getElementById('coins').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || !cur || step !== 'sell') return;
+    if (b.dataset.give != null) { give(); return; }
+    var v = +b.dataset.v; chg = v ? chg + v : 0; paint();
+  });
+  function give() {
+    var f = fare(cur.f), price = f[3] * (cur.two ? 2 : 1);
+    if (cur.two && pick === 'lp') price = 1200;
+    if (pick !== cur.f) { k.toast('Wrong fare', true); return; }
+    var need = cur.pay - price; if (cur.two) need = cur.pay >= 1200 ? 0 : 0;
+    if (cur.two) { if (cur.pay < 1200) { k.say('Hanni', 'hanni-equinox/flustered', 'Wait, it’s six hundred EACH? Hyein, give me two hundred. No, you give me.'); cur.pay = 1200; document.getElementById('rq').querySelector('.paid').textContent = 'Pays ¥1,200'; return; } }
+    if (chg !== need) { k.toast(chg < need ? 'Short change' : 'Too much change', true); return; }
+    sold += cur.two ? 2 : 1; k.toast('Ticket' + (cur.two ? 's' : '') + ' sold'); pax.classList.remove('on');
+    if (cur.after) k.say('Solar', 'solar-equinox/serious', cur.after);
+    else if (cur.old) k.say('Solar', 'solar-equinox/serious', 'A 1957 hundred-yen coin. Silver. It’s warm, like it’s been held for a very long time.');
+    else k.hush();
+    clock(); k.later(1200, nextPax);
+  }
+  function clock() { if (red) return; var m = step === 'sell' ? sold / 6 * 150 : step === 'count' ? 160 + count * 4 : 180; k.time(m / 210); k.pay(Math.round(2600 * Math.min(1, (sold + (step === 'done' ? 6 : 0)) / 12) / 10) * 10);
+    k.task(step === 'sell' ? 'Tickets sold · ' + sold : step === 'count' ? 'Count them aboard · sold ' + sold : 'Cash up', step === 'sell' ? sold / 12 : .6 + count / 20); }
+  function boarding() {
+    step = 'count'; count = 0; document.getElementById('cn').textContent = '000'; clk.classList.add('on'); clock(); cur = null;
+    document.getElementById('rq').textContent = 'Boarding. Count every head on the clicker.';
+    k.say('Solar', 'solar-equinox/neutral', 'Twenty to midnight. Out to the gangway with the clicker. ' + sold + ' tickets sold.'); k.later(2400, k.hush);
+    walkers = sold + (k.v === 'B' ? 1 : 0); gang.innerHTML = '';
+    for (var i = 0; i < walkers; i++) (function (i) { k.later(1600 + i * 1300, function () { var g = document.createElement('i'); if (k.v === 'B' && i === walkers - 2) g.className = 'extra'; gang.appendChild(g); void g.offsetWidth; g.classList.add('walk'); }); })(i);
+    k.later(1600 + walkers * 1300 + 2600, endCount);
+  }
+  clk.addEventListener('click', function () { if (step !== 'count') return; count++; document.getElementById('cn').textContent = ('00' + count).slice(-3); clock(); });
+  function endCount() {
+    if (step !== 'count') return; clk.classList.remove('on'); step = 'cash';
+    var ok = count === walkers;
+    if (k.v === 'B') k.say('Solar', 'solar-equinox/surprised', (ok ? 'Six. I counted six heads.' : 'I count again in my head. Six.') + ' Five tickets. The crew counts five and casts off anyway. Nobody stands at the rail.');
+    else k.say('Solar', 'solar-equinox/neutral', ok ? 'Count matches. The last ferry pulls out on time.' : 'My count’s off. The crewman counts for me, sighs, waves them off.');
+    k.later(3600, function () { if (k.v === 'C') redHour(); else { k.time(1); finish(ok); } });
+  }
+  function redHour() {
+    red = true; k.clockWrong('0:00'); k.red(true); k.shake(); document.getElementById('ttx').hidden = false;
+    k.say('Solar', 'solar-equinox/serious', 'Midnight. Cashing up. The pier goes red. The board has a new line on it, with no destination.');
+    k.later(2400, function () { document.getElementById('boat').classList.add('in'); });
+    k.later(k.RM.matches ? 600 : 8000, function () { k.shake(); pax.style.setProperty('--c', '#3a0a10'); pax.classList.add('on');
+      k.say('Solar', 'solar-equinox/surprised', 'A ferry nobody scheduled. Every window has a coffin standing in it. One passenger has stepped off, and slides a ticket under my glass. Punched here. Tonight.', [
+        ['Where did you get this?', function () { leave('No answer. When I look up from the ticket, the window is empty and the ferry is a long way out.'); }],
+        ['(Punch it again.)', function () { leave('The punch goes through. The passenger nods and walks back up the gangway, and the gangway isn’t there.'); }]]); });
+  }
+  function leave(t) { pax.classList.remove('on'); k.say('Solar', 'solar-equinox/serious', t); k.later(3000, function () { document.getElementById('boat').classList.remove('in'); red = false; k.red(false); document.getElementById('ttx').hidden = true; k.time(1); finish(true); }); }
+  function finish(ok) {
+    var lines = { A: ok ? 'Till’s right, count’s right. Leave the old coin in the jar, we keep those.' : 'Count was off. Happens. Count slower.', B: 'Six? The ferry carried five. Write five.', C: 'There’s no sailing at midnight. Give me the ticket. No, I’ll keep it.' };
+    k.end({ title: 'Last sailing gone', pay: 2600, raise: 'Raise 1 of 3 (+15%)', line: lines[k.v] });
+  }
+  k = JobKit({ frame: F,
+    job: { name: 'Ticket booth', place: 'Port Island pier · last ferry', pay: 2600, stats: 'Knowledge +1 · Charm +1', start: [21, 0], end: [0, 30], boss: 'The harbour office' },
+    shifts: [['A', 'A · Ordinary shift'], ['B', 'B · Strange shift'], ['C', 'C · The rare one']],
+    weeks: [['1', 'Week 1'], ['4', 'Week 4'], ['8', 'Week 8'], ['12', 'Week 12']],
+    start: { title: 'The last ferry', text: 'Sell the night’s tickets: pick the fare, count out the change. Then count them aboard. The numbers must match.', hint: 'Pick the fare · tap coins for the change · Give · then the clicker for every head' },
+    taskIdle: 'Tickets sold · 0',
+    reset: function () { sold = 0; count = 0; step = 'sell'; red = false; cur = null; pax.classList.remove('on'); clk.classList.remove('on'); gang.innerHTML = ''; document.getElementById('boat').classList.remove('in'); document.getElementById('ttx').hidden = true; document.getElementById('rq').textContent = 'Nobody yet.'; chg = 0; paint(); },
+    begin: function () { queue(); clock(); k.say('Solar', 'solar-equinox/neutral', 'Nine o’clock. The window light comes on. Someone’s already waiting.'); k.later(1400, nextPax); },
+    weekNote: function () { return { '1': 'Week 1 · The woman in grey left her return half. “I never come back this way.”', '4': 'Week 4 · One way. She’ll walk back, across the water.', '8': 'Week 8 · The drawer is full of her return halves, wet.', '12': 'Week 12 · She came the other way. The night ferry only goes one way.' }[k.w]; } });
+})();
+</script>
+</body>
+</html>
