@@ -9,8 +9,10 @@
      curry (hold to fan the fire and keep the heat in the band; add each ingredient when it's called), (3) the test of courage
      (pick a partner; hold to walk the dark path, aim the flashlight at whatever jumps out, hold hands to stay calm), (4) the
      stars from the dock with whoever Solar picks.
-     The rare eerie variant: on the test of courage a third light follows the pair from behind, closer each time it comes back, and
-     goes out whenever Solar turns her light on it; at the shrine one more token is gone from the box than pairs went up the path.
+     The rare eerie variant (a chance per trip, about 1 in 3; Kat, Nov 29): halfway up the path a light comes on across the lake
+     and copies Solar's flashlight, mirrored, a beat late, wherever she points it; then it stops copying and holds still on the
+     two of them; point at it and it blinks twice, and it's gone. Back at camp: there's no shore over there, only a cliff into
+     the water.
      Inspiration (header only): the camping trips of Persona 4 (the curry, the test of courage), Stardew-style cooking timers, and a
      Fatal Frame-style flashlight walk. Spoiler-free. Art used as itself: Equinox backdrops as stand-ins, the Equinox portraits.
      ART TO MAKE is listed on the page. No audio. Shared: eqi.css, trip.css, trip.js. -->
@@ -66,8 +68,17 @@
 .pa .shrine { position: absolute; z-index: 2; bottom: 26%; width: 14cqw; height: 26cqh; transform: translateX(-50%); }
 .pa .shrine::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3cqh; background: var(--crim); }
 .pa .shrine::after { content: ""; position: absolute; left: 10%; right: 10%; top: 3cqh; bottom: 0; border-left: 1.2cqw solid var(--crim); border-right: 1.2cqw solid var(--crim); }
-.pa .tail { position: absolute; z-index: 2; bottom: 34%; width: 1.4cqh; height: 1.4cqh; border-radius: 50%; background: #ffe2c8; box-shadow: 0 0 3cqh 1.4cqh rgba(255, 200, 160, .5), 0 0 7cqh 3cqh rgba(215, 16, 44, .35); opacity: 0; transition: opacity .3s; }
-.pa .tail.on { opacity: 1; }
+.pa .lake { position: absolute; z-index: 1; left: 0; right: 0; top: 30%; height: 12%; background: linear-gradient(#050102, #1a0507 40%, #0a0203); opacity: 0; transition: opacity 1.4s; }
+.pa .lake.on { opacity: 1; }
+.pa .far { position: absolute; z-index: 7; top: 33%; width: 1.2cqh; height: 1.2cqh; margin: -.6cqh; border-radius: 50%; background: #ffe2c8; opacity: 0; transition: opacity .25s;
+  box-shadow: 0 0 2.4cqh 1cqh rgba(255, 200, 160, .45), 0 0 6cqh 2.4cqh rgba(215, 16, 44, .3); }
+.pa .far.on { opacity: 1; }
+.pa .far.stare { box-shadow: 0 0 3cqh 1.6cqh rgba(255, 90, 95, .6), 0 0 10cqh 4cqh rgba(215, 16, 44, .45); }
+.pa .far i { position: absolute; left: 50%; top: 50%; width: 0; height: 0; border-left: 3cqw solid transparent; border-right: 3cqw solid transparent; border-top: 26cqh solid rgba(255, 210, 180, .07);
+  transform-origin: 50% 0; transform: translateX(-50%) rotate(var(--fa, 0deg)); filter: blur(.4cqh); }
+.pa .far.stare i { border-top-color: rgba(255, 90, 95, .12); }
+.pa .glint { position: absolute; z-index: 7; top: 41%; width: 1cqh; height: 6cqh; margin-left: -.5cqh; background: linear-gradient(rgba(255, 220, 200, .35), transparent); filter: blur(.3cqh); opacity: 0; transition: opacity .25s; }
+.pa .far.on + .glint { opacity: 1; }
 .pa .dark { position: absolute; inset: 0; z-index: 6; pointer-events: none;
   background: radial-gradient(ellipse 15cqw 24cqh at var(--lx, 60%) var(--ly, 60%), rgba(10, 3, 4, 0) 0, rgba(10, 3, 4, .6) 60%, rgba(5, 1, 2, .97) 100%); }
 .pa .calm { position: absolute; z-index: 8; left: 2.4cqw; bottom: 3cqh; width: 26cqw; height: 1.6cqh; background: #120305; border: .2cqh solid var(--clot); }
@@ -81,7 +92,7 @@
   <a class="back" href="index.html?v=2#new">‹ All demos</a>
   <span class="kick">Equinox · demo 106 · trips and special events</span>
   <h1>Lake <span>camp</span></h1>
-  <p>Tents by a mountain lake in the summer break. Keep the fire right for the curry, walk the dark path to the shrine and back in pairs, then lie on the dock and count the stars. Rarely, a third light follows the pair up the path.</p>
+  <p>Tents by a mountain lake in the summer break. Keep the fire right for the curry, walk the dark path to the shrine and back in pairs, then lie on the dock and count the stars. Rarely, a light across the lake copies Solar's.</p>
 </header>
 <main class="wrap">
   <div class="frame" id="F" tabindex="0" aria-label="Lake camp. Click to play.">
@@ -103,7 +114,7 @@
     <ul>
       <li><b class="opt">1</b><strong>Plan.</strong> One afternoon slot: the lake, the woods or the campsite.</li>
       <li><b class="opt">2</b><strong>Camp curry.</strong> Hold to fan; let go to let it settle. Keep the red bar inside the dashed band and the pot cooks; too hot and it catches. Click each ingredient as it's called. The grade decides how everyone's face looks at dinner.</li>
-      <li><b class="opt">3</b><strong>Test of courage.</strong> Pick a partner. Hold to walk, aim the light with the mouse. Light up whatever jumps out quickly and it's only Junpei; leave it in the dark and the nerve bar drops. H (or the button) to hold hands. <strong>Rare:</strong> a light behind them that goes out every time Solar looks, and the token box.</li>
+      <li><b class="opt">3</b><strong>Test of courage.</strong> Pick a partner. Hold to walk, aim the light with the mouse. Light up whatever jumps out quickly and it's only Junpei; leave it in the dark and the nerve bar drops. H (or the button) to hold hands. <strong>Rare:</strong> halfway up, a light comes on across the lake and copies hers, mirrored, a beat late. Then it stops copying and stays on them. Point at it and it blinks twice back.</li>
       <li><b class="opt">4</b><strong>The dock.</strong> Stars with whoever she picks.</li>
     </ul>
   </div>
@@ -202,9 +213,9 @@
       function () { Trip.card(F, { k: 'Solar &amp; ' + Trip.NAMES[mate], t: 'Up the <span>path</span>', p: 'Hold to walk. Aim the light with the mouse (or drag). H or the button to hold hands.' }, playPath, 2600); });
   }
   function playPath() {
-    var g = Trip.now(), P = Trip.dyn(F, 'pa'), d = 0, walking = false, calm = 100, held = false, lx = 60, ly = 55, scares = [], tail = null, tailD = 0, tailN = 0, END = 100;
-    P.innerHTML = '<i class="trees"></i><i class="ground"></i><div class="ppl"><i></i><i class="b"></i><i class="hand"></i></div><i class="shrine"></i><i class="tail"></i><i class="dark"></i><div class="calm"><i></i></div>';
-    var ppl = P.querySelector('.ppl'), trees = P.querySelector('.trees'), shrine = P.querySelector('.shrine'), calmEl = P.querySelector('.calm i'); tail = P.querySelector('.tail');
+    var g = Trip.now(), P = Trip.dyn(F, 'pa'), d = 0, walking = false, calm = 100, held = false, lx = 60, ly = 55, scares = [], far = null, glint = null, fs = 0, fx0 = 50, hist = [], ft = 0, END = 100;
+    P.innerHTML = '<i class="trees"></i><i class="ground"></i><div class="ppl"><i></i><i class="b"></i><i class="hand"></i></div><i class="lake"></i><i class="shrine"></i><i class="far"><i></i></i><i class="glint"></i><i class="dark"></i><div class="calm"><i></i></div>';
+    var ppl = P.querySelector('.ppl'), trees = P.querySelector('.trees'), shrine = P.querySelector('.shrine'), calmEl = P.querySelector('.calm i'); far = P.querySelector('.far'); glint = P.querySelector('.glint');
     ppl.style.left = '28%';
     [[22, 'junpei', 'sheet'], [48, 'yukari', 'dangle'], [74, 'akihiko', 'sheet']].forEach(function (s) {
       var n = Trip.el('div', 'sc ' + (s[2] === 'dangle' ? 'dangle' : ''), '<i class="sheet"></i><i class="fc"></i>', P); n.querySelector('.fc').style.backgroundImage = 'url(' + Trip.face(s[1], 'happy') + ')';
@@ -240,11 +251,18 @@
           else { s.t -= dt; if (s.t <= 0) { s.st = 2; s.el.classList.add('lit'); calm -= held ? 14 : 28; Trip.fx(F, 'flash'); Trip.toast(F, 'AAAH— oh. ' + Trip.NAMES[s.id]); } }
         }
       });
-      // rare: the light behind
-      if (eer && d > 18) {
-        tailD -= dt;
-        if (!tail.classList.contains('on') && tailD <= 0) { tailN++; tail.classList.add('on'); tail.style.left = Math.min(22, 2 + tailN * 4) + '%'; tailD = 9; F.classList.toggle('eer', tailN > 1); }
-        if (tail.classList.contains('on') && lx < Math.min(26, 6 + tailN * 4)) { tail.classList.remove('on'); tailD = 3 + Math.random() * 2; Trip.toast(F, '…nothing there'); }
+      // rare, staged: the light across the lake. 1 the lake opens out, 2 a light comes on, 3 it copies hers (mirrored, a beat late),
+      // 4 it stops copying and holds on the pair, 5 point at it and it blinks twice back, then it's gone
+      if (eer) {
+        ft += dt; hist.push([ft, lx]); while (hist.length && hist[0][0] < ft - .6) hist.shift();
+        var px = parseFloat(ppl.style.left) || 28;
+        if (fs === 0 && d > 30) { fs = 1; P.querySelector('.lake').classList.add('on'); Trip.toast(F, 'The trees open on the lake', true); }
+        if (fs === 1 && d > 38) { fs = 2; far.classList.add('on'); fx0 = 100 - lx; Trip.toast(F, 'A light, across the water'); }
+        if (fs === 2) { fx0 += ((100 - hist[0][1]) - fx0) * Math.min(1, dt * 4); far.style.setProperty('--fa', ((50 - fx0) * .5) + 'deg'); if (d > 62) { fs = 3; far.classList.add('stare'); F.classList.add('eer'); Trip.fx(F, 'redflash'); Trip.toast(F, 'It stopped copying'); } }
+        if (fs === 3) { fx0 += (px + 6 - fx0) * Math.min(1, dt * .8); far.style.setProperty('--fa', (-(px - fx0) * .3) + 'deg'); if (Math.abs(lx - fx0) < 8 && ly < 42) { fs = 4; } else if (d > 90) fs = 5; }
+        if (fs === 4) { fs = 6; far.classList.remove('on'); Trip.later(260, function () { far.classList.add('on'); }); Trip.later(520, function () { far.classList.remove('on'); }); Trip.later(780, function () { far.classList.add('on'); }); Trip.later(1100, function () { far.classList.remove('on'); Trip.toast(F, 'It blinked back. Twice.'); }); }
+        if (fs === 5) { fs = 6; far.classList.remove('on'); Trip.toast(F, '…gone'); }
+        far.style.left = fx0 + '%'; glint.style.left = fx0 + '%';
       }
       calm = Math.max(0, calm); calmEl.style.width = calm + '%';
       if (calm <= 0) { end(false); return false; }
@@ -255,11 +273,12 @@
       var L = made ? [{ t: 'The little shrine at the top. ' + MATES[mate] + ' The token box sits on the step.' },
         { stand: { id: mate, m: 'happy' }, who: mate, m: mate === 'haechan' ? 'smirk' : 'happy', t: { haechan: 'Take two. One for me. I’m not touching that box.', jungwon: 'We did it. I wasn’t scared. Can we go back now.', hanni: 'WE’RE ALIVE. Take the token, take the token—', minji: 'Got it. Let’s go before Junpei finds another sheet.', jihoon: 'Token. Great. I’m going to tell everyone I was brave.' }[mate] }, { stand: null }]
         : [{ t: 'Solar’s nerve goes. They run the whole way back down, screaming, ' + Trip.NAMES[mate] + ' laughing so hard they nearly fall.' }, { stand: { id: 'junpei', m: 'happy' }, who: 'junpei', m: 'happy', t: 'NO TOKEN! You didn’t go! It doesn’t count!' }, { stand: null }];
-      if (eer && made) L = L.concat([function () { F.classList.add('eer'); },
-        { t: '(Solar opens the box.) There were sixteen tokens this morning. Seven pairs went up before them. There should be two left.', red: true },
-        { t: 'There’s one. Warm, as if somebody has been holding it a long time.' },
-        { stand: { id: mate, m: 'serious' }, who: mate, m: 'serious', t: 'Who was walking behind us? With the light? I thought it was the next pair.' },
-        { stand: null, t: 'Back at camp, there is no next pair. They were the last to go.' }]);
+      if (eer && fs >= 2) L = L.concat([function () { F.classList.add('eer'); },
+        { stand: { id: mate, m: 'serious' }, who: mate, m: 'serious', t: 'That was somebody camping over there, right? Another group. Messing with us.' },
+        { stand: null, t: 'Back at camp, Fuuka unfolds the trail map by the fire. She looks at it for a long time.', red: true },
+        { stand: { id: 'fuuka', m: 'serious' }, who: 'fuuka', m: 'serious', t: 'There isn’t a shore on that side. It’s a cliff. It goes straight down into the water.' },
+        { stand: null, t: 'Koromaru stands at the edge of the lake all night, facing the far side, and won’t come into the tent.' },
+        { t: 'In the morning Solar looks across. Sheer grey rock, all the way down. Nowhere to stand. Nowhere to hold a light.' }]);
       Trip.scene(F, L, function () { hud.remove(); Trip.card(F, { k: 'Day 1 · midnight', t: 'The <span>dock</span>', p: 'The fire’s out. The lake is black and full of stars.' }, function () { run(3); }, 1800); });
     }
   }
