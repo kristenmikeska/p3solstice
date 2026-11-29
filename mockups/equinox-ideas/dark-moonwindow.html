@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moon Window</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). SOLSTICE idea. The moon at the window: Solar's dorm window as a nightly view. Drag through
+     the month and the moon fills toward full; at 0:00 the city turns Dark Hour green and the moon goes huge and yellow. Close the
+     curtains and open them again: most nights nothing, a few nights something. A someone on the roof across (closer each night it
+     comes back), B her reflection isn't in the glass (the room is, she isn't), C the moon is full a night early and bigger each time
+     she looks. Plus "Roll a rare night" (twelve small ones).
+     Inspiration (header only): the full-moon countdown of the original Persona 3 and the "don't open the curtains" of ghost stories.
+     Solstice look: pink and black UI (Kat's Oct 31 palette rule), the Dark Hour green only in the picture.
+     Spoiler-free: mood only. Art used as itself: Solstice's night city (rooftop-citynight), Solar's Solstice portrait, the Well
+     follower's walk frame as a far silhouette. Window, curtains and moon are drawn (ART TO MAKE: a painted window view, day and
+     Dark Hour). No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+/* Solstice: the game's pink and black */
+:root { --ink: #0c0409; --deep: #14070f; --blood: #2a0f22; --clot: #4a1838; --crim: #b0306e; --red: #ff4f9e; --red2: #ff9ccb; --bone: #fff4f9; --ash: #b99aac; --dh: #3cff9a; }
+.top h1 { text-shadow: .05em .05em 0 var(--clot); }
+.view { position: absolute; inset: 0; overflow: hidden; }
+.city { position: absolute; inset: -4% -4% -4% -4%; background: url(../../assets/femc/bg/rooftop-citynight.webp) 50% 70% / cover; filter: brightness(.7) saturate(.8); transition: filter 1.2s; }
+.frame.dh .city { filter: grayscale(1) sepia(1) hue-rotate(70deg) saturate(3.5) brightness(.45) contrast(1.2); }
+.sky { position: absolute; inset: 0; background: linear-gradient(#0a0612, transparent 55%); transition: background 1.2s; }
+.frame.dh .sky { background: linear-gradient(#031a0c, rgba(10, 60, 30, .2) 60%, transparent); }
+.moon { position: absolute; left: 62%; top: 12%; width: calc(var(--ms, 9) * 1cqw); aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, 0); overflow: hidden;
+  background: radial-gradient(circle at 40% 38%, #fffbe8, #f2e4b8 60%, #d7c48a); box-shadow: 0 0 4cqw 1cqw rgba(255, 244, 210, .35); transition: width 1s var(--swing), box-shadow 1s, background 1s; }
+.frame.dh .moon { background: radial-gradient(circle at 40% 38%, #fbffb0, #e8f06a 60%, #b8c43a); box-shadow: 0 0 8cqw 3cqw rgba(200, 255, 120, .4); }
+.moon i { position: absolute; inset: -2%; border-radius: 50%; background: #070310; transform: translateX(calc(var(--ph, 0) * 1%)); transition: transform .6s, background 1s; }
+.frame.dh .moon i { background: #031a0c; }
+.moon.twin { left: 30%; top: 22%; opacity: 0; } .frame.r-twin .moon.twin { opacity: .85; }
+.far { position: absolute; left: 24%; top: 47%; height: 13%; width: auto; max-width: none; opacity: 0; filter: brightness(0) drop-shadow(0 0 .5cqw rgba(200, 255, 220, .9)); transition: opacity .1s, height 1s, top 1s; }
+.frame.a .far { opacity: 1; } .frame.a.near .far { height: 26%; top: 40%; left: 30%; }
+/* glass reflection */
+.refl { position: absolute; left: 50%; bottom: -6%; height: 70%; width: auto; max-width: none; transform: translateX(-50%) scaleX(-1); opacity: .13; filter: grayscale(1) brightness(1.4); mix-blend-mode: screen; transition: opacity .2s; }
+.frame.b .refl { opacity: 0; }
+.roomrefl { position: absolute; inset: 0; background: url(../../assets/femc/bg/solar-dormroom-night.webp) center / cover; transform: scaleX(-1); opacity: .08; mix-blend-mode: screen; }
+.frame.b .roomrefl { opacity: .16; }
+/* window frame */
+.win { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, #1a0a14 0 5%, transparent 5% 48.5%, #1a0a14 48.5% 51.5%, transparent 51.5% 95%, #1a0a14 95%), linear-gradient(#1a0a14 0 4%, transparent 4% 82%, #1a0a14 82%); }
+.sill { position: absolute; left: 0; right: 0; bottom: 0; height: 18%; background: linear-gradient(#2a1620, #12070d); box-shadow: 0 -1cqh 2cqh rgba(0, 0, 0, .6); }
+.sill .r-obj { position: absolute; bottom: 70%; opacity: 0; transition: opacity .3s; }
+.frame.r-crane .crane { opacity: 1; } .crane { left: 30%; width: 4cqw; height: 4cqh; background: var(--bone); clip-path: polygon(0 100%, 40% 30%, 55% 0, 60% 40%, 100% 60%, 55% 70%); }
+.fog { position: absolute; left: 66%; top: 44%; width: 7cqw; height: 13cqh; opacity: 0; filter: blur(.4cqw);
+  background: radial-gradient(ellipse at 50% 72%, rgba(255, 244, 249, .35) 0 36%, transparent 40%), linear-gradient(90deg, transparent 10%, rgba(255, 244, 249, .3) 10% 20%, transparent 20% 32%, rgba(255, 244, 249, .3) 32% 42%, transparent 42% 54%, rgba(255, 244, 249, .3) 54% 64%, transparent 64% 76%, rgba(255, 244, 249, .3) 76% 86%, transparent 86%) top / 100% 50% no-repeat; }
+.frame.r-hand .fog { opacity: 1; }
+.cr { position: absolute; top: 0; bottom: 16%; width: 52%; z-index: 4; transition: transform 1.2s var(--swing);
+  background: repeating-linear-gradient(90deg, #3a1428 0 2.4cqw, #5a2040 2.4cqw 3.2cqw, #2a0c1c 3.2cqw 5cqw); box-shadow: 0 0 3cqw rgba(0, 0, 0, .7); }
+.cr.l { left: 0; transform: translateX(-86%); } .cr.r { right: 0; transform: translateX(86%); }
+.frame.shut .cr.l, .frame.shut .cr.r { transform: none; }
+.frame.dh .cr { filter: hue-rotate(80deg) brightness(.7); }
+/* HUD */
+.hud { position: absolute; z-index: 20; left: 2.4cqw; top: 3cqh; }
+.hud b { display: block; font: italic 900 6cqh/1 var(--loud); color: var(--bone); text-shadow: .3cqh .3cqh 0 var(--clot); }
+.hud span { font: 700 1.9cqh/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--red); }
+.frame.dh .hud span { color: var(--dh); }
+.cnt { position: absolute; z-index: 20; right: 2.4cqw; top: 3cqh; text-align: right; }
+.cnt b { display: block; font: italic 900 5cqh/1 var(--loud); color: var(--red); } .cnt span { font: 600 1.7cqh/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--ash); }
+.cap { position: absolute; z-index: 20; left: 2.4cqw; bottom: 3cqh; max-width: 54cqw; font: italic 600 2.5cqh/1.35 var(--body); color: var(--bone); text-shadow: 0 .3cqh .6cqh #000; }
+.acts { position: absolute; z-index: 21; right: 2.4cqw; bottom: 3cqh; display: flex; gap: 1cqw; }
+.acts button { padding: 1.3cqh 1.6cqw 1.1cqh; font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; background: var(--deep); border: .2cqh solid var(--crim); clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
+.acts button:hover, .acts button:focus-visible { background: var(--red); color: var(--ink); }
+.tag { position: absolute; z-index: 26; right: 2.4cqw; top: 13cqh; max-width: 26cqw; text-align: right; font: 600 1.4cqh/1.25 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--ash); }
+.scrub { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.scrub input { flex: 1; accent-color: #ff4f9e; } .scrub label { font: 600 12px/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--ash); }
+#rare { margin-top: 10px; padding: 12px 14px; background: var(--deep); border-left: 3px solid var(--red); font-size: 15px; line-height: 1.45; color: #e4d6d0; }
+#rare b { color: var(--red2); }
+@media (max-width: 720px) { .moon { left: 70%; } .cap { max-width: 92cqw; bottom: 12cqh; font-size: 2.1cqh; } .tag { display: none; } .refl { height: 50%; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Solstice · idea 83 · the full moon</span>
+  <h1>The moon at the <span>window</span></h1>
+  <p>Solar's window as a nightly view. Through the month the moon fills toward full; at midnight the city turns Dark Hour green. Close the curtains and open them again. Most nights, nothing. A few nights, something.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" tabindex="0" aria-label="Solar's window at night.">
+    <div class="view">
+      <i class="city"></i><i class="sky"></i>
+      <i class="moon twin" style="--ms:6"><i style="--ph:140"></i></i>
+      <i class="moon" id="moon"><i id="shade"></i></i>
+      <img class="far" src="../../assets/femc/equinox/art/walk/dread-walk-0.webp" alt="">
+      <i class="roomrefl"></i>
+      <img class="refl" src="../../assets/femc/portraits/solar/neutral.webp" alt="">
+      <i class="fog"></i>
+    </div>
+    <i class="win"></i>
+    <div class="sill"><i class="r-obj crane"></i></div>
+    <i class="cr l"></i><i class="cr r"></i>
+    <div class="hud"><b id="date">Tue 5/26</b><span id="slot">Late night · 23:58</span></div>
+    <div class="cnt"><b id="left">8</b><span>nights to the full moon</span></div>
+    <div class="cap" id="cap" aria-live="polite"></div>
+    <div class="acts"><button type="button" id="mid">Wait for 0:00</button><button type="button" id="cur">(Close the curtains)</button></div>
+    <span class="tag">Window, curtains and moon drawn (art to make) · the city is Solstice's own</span>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="scrub"><label for="night">Night</label><input type="range" id="night" min="0" max="29" value="21" aria-label="Night of the month"></div>
+  <div class="ctrl" id="cv"><span class="lbl">Tonight</span>
+    <button type="button" data-v="" aria-pressed="true">An ordinary night</button><button type="button" data-v="a" aria-pressed="false">A · The roof across</button><button type="button" data-v="b" aria-pressed="false">B · Her reflection</button><button type="button" data-v="c" aria-pressed="false">C · A night early</button>
+    <button type="button" data-v="r" aria-pressed="false">Roll a rare night</button></div>
+  <div id="rare" aria-live="polite">Rare nights are one in a few dozen. Pick one above, then close and open the curtains at 0:00.</div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>A tiny, quiet screen for Solstice's late slot: before bed Solar can look out of her window. The moon shows how many nights are left to the full moon (a softer version of the original game's countdown), and waiting up for 0:00 shows the city go green. The curtains are the toy: close them, open them. That's where the rare things live.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>The roof across.</strong> Someone standing on the building opposite, facing her window. When it comes back on a later night, it's on a closer roof.</li>
+      <li><b class="opt">B</b><strong>Her reflection.</strong> The glass shows the room behind her, the lamp, the bed. Not her.</li>
+      <li><b class="opt">C</b><strong>A night early.</strong> The moon is full one night before it should be, and bigger each time she opens the curtains.</li>
+    </ul>
+    <p><strong>Rare nights</strong> (twelve): two moons; a handprint fogged on the outside of a second-floor window; a paper crane on the sill that wasn't there; the curtains closed when she left them open; the moon setting the wrong way; every window across lit at 0:00; one window across with someone waving; a coffin on the roof across; a crow that doesn't move when the green comes; the clock on the sill reading 0:00 at 23:58; rain falling upward past the glass; and, once a year, nothing at all, but the curtains won't close.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art (3):</strong> a painted window view from Solar's room, night (1) and its Dark Hour green version (1); the curtains as a transparent overlay (1). The moon, the reflection and the rare things can stay drawn.</p>
+    <p><strong>Code: small.</strong> A "Look out the window" option in the dorm's late slot (Solstice's ui.js evening list), the moon phase from calendar.js's full moons, a rare roll with a cool-down.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Solstice only, or Equinox too (its window in red)?<br>2. Should any rare night echo later (A's figure turning up in the Well), or stay a one-off shiver?<br>3. Is the countdown useful, or just the mood?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), RM = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var night = document.getElementById('night'), v = '', dh = false, shut = false, opens = 0, T = [], rare = null;
+  var FULL = 29, DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var RARE = [
+    ['twin', 'Two moons. The second one is smaller, lower, and the same phase.'],
+    ['hand', 'A handprint fogged on the glass. On the outside. Second floor.'],
+    ['crane', 'A paper crane on the sill. Folded from a page of her own planner.'],
+    ['', 'The curtains were closed when she came in. She left them open this morning.'],
+    ['', 'The moon is setting. It’s going the wrong way.'],
+    ['', 'At 0:00 every window across the street is lit. Nobody in any of them.'],
+    ['', 'One window across. Someone in it, waving. Slowly. The same wave, over and over.'],
+    ['', 'On the roof across, a coffin, standing, facing her window.'],
+    ['', 'A crow on the railing. When the green comes, it doesn’t stop. It turns its head.'],
+    ['', 'The clock on the sill says 0:00. It’s 23:58.'],
+    ['', 'Rain, falling upward past the glass.'],
+    ['', 'Nothing at all. But the curtains won’t close.']
+  ];
+  function later(ms, fn) { T.push(setTimeout(fn, RM.matches ? Math.min(ms, 80) : ms)); }
+  function cap(t) { document.getElementById('cap').textContent = t; }
+  function moon() {
+    var n = +night.value, left = (FULL - n + 30) % 30, eff = v === 'c' ? Math.max(0, left - 1) : left;
+    var off = eff === 0 ? 140 : (eff <= 15 ? (1 - eff / 15) * 105 : -((eff - 15) / 15) * 105);
+    document.getElementById('shade').style.setProperty('--ph', off);
+    var ms = (dh ? 15 : 9) + (v === 'c' ? opens * 4 : 0);
+    document.getElementById('moon').style.setProperty('--ms', ms);
+    document.getElementById('left').textContent = eff === 0 ? 'Full' : eff;
+    var d = new Date(2026, 4, 5 + n); document.getElementById('date').textContent = DAYS[d.getDay()] + ' ' + (d.getMonth() + 1) + '/' + d.getDate();
+  }
+  function reset() {
+    T.forEach(clearTimeout); T = []; dh = false; shut = false; opens = 0;
+    F.className = 'frame'; document.getElementById('slot').textContent = 'Late night · 23:58';
+    document.getElementById('mid').hidden = false; document.getElementById('cur').textContent = '(Close the curtains)'; cap('');
+    if (v === 'r') { rare = RARE[Math.floor(Math.random() * RARE.length)]; document.getElementById('rare').innerHTML = '<b>Tonight (1 of 12):</b> ' + rare[1]; }
+    moon();
+  }
+  function midnight() {
+    dh = true; F.classList.add('dh'); document.getElementById('mid').hidden = true;
+    document.getElementById('slot').textContent = 'The Dark Hour · 0:00'; cap('The city stops. The moon gets close.'); moon();
+  }
+  function curtains() {
+    var b = document.getElementById('cur');
+    if (!shut) { shut = true; F.classList.add('shut'); b.textContent = '(Open them)'; cap(''); return; }
+    shut = false; opens++; F.classList.remove('shut'); b.textContent = '(Close the curtains)';
+    if (!dh) { cap('Nothing. The town, the moon. Wait for midnight.'); return; }
+    if (v === 'a') { F.classList.add('a'); if (opens > 1) F.classList.add('near'); later(1100, function () { cap(opens > 1 ? 'It’s on a closer roof now.' : 'On the roof across, someone. Facing her window.'); }); }
+    else if (v === 'b') { F.classList.add('b'); later(1100, function () { cap('In the glass: the lamp, the bed, the room behind her. She isn’t in it.'); }); }
+    else if (v === 'c') { moon(); later(1100, function () { cap(opens > 1 ? 'Bigger. She’s sure it’s bigger.' : 'Full. The calendar says tomorrow.'); }); }
+    else if (v === 'r') { if (rare[0]) F.classList.add('r-' + rare[0]); later(1100, function () { cap(rare[1]); }); }
+    else later(900, function () { cap('Nothing. Just the green, and the moon.'); });
+  }
+  document.getElementById('mid').addEventListener('click', midnight);
+  document.getElementById('cur').addEventListener('click', curtains);
+  night.addEventListener('input', moon);
+  document.getElementById('cv').addEventListener('click', function (e) {
+    var t = e.target.closest('[data-v]'); if (!t) return;
+    this.querySelectorAll('[data-v]').forEach(function (b) { b.setAttribute('aria-pressed', b === t); });
+    v = t.dataset.v; if (v !== 'r') document.getElementById('rare').textContent = 'Rare nights are one in a few dozen. Pick one above, then close and open the curtains at 0:00.'; reset();
+  });
+  reset();
+})();
+</script>
+</body>
+</html>

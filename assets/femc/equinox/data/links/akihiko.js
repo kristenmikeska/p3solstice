@@ -1396,9 +1396,11 @@
         ] },
         { t: "(Go round the back of the bag and hold it for him.)", notes: 3, then: [
           { n: "She went round the back of the heavy bag and put her arms round it and her shoulder into it, the way she'd seen Shinjiro do for him a year ago from the bench, and set her feet, and looked at him over the top of it." },
+          { cg: 'eqx-aki-one-punch' },
           { n: "He looked at her for a long moment. Then he stepped back. And threw one. Just one. Loose, loose, and then shut, right at the end, and through: a flat hard pop that went into the bag and through it and into her shoulder and round the empty gym and back off the mirror. And his hand came back open." },
-          // CG: eqx-aki-one-punch (44AT): the old boxing gym under one long tube light in January, Solar bracing the heavy bag from behind, Akihiko throwing a single punch, the key on a bootlace round his neck.
-          { n: "He didn't throw another. He stood there looking at his open hand as if it had told him something." }
+          // CG: eqx-aki-one-punch (in, art batch 206, Nov 29) (44AT): the old boxing gym under one long tube light in January, Solar bracing the heavy bag from behind, Akihiko throwing a single punch, the key on a bootlace round his neck.
+          { n: "He didn't throw another. He stood there looking at his open hand as if it had told him something." },
+          { cg: null }
         ] }
       ] },
       { n: "He took the bootlace off over his head. The key hung on it, brass, worn smooth, the size of his thumb." },

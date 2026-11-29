@@ -724,8 +724,9 @@
       { n: "Jungwon looked at him. Then, very slightly, at one corner of his mouth, he smiled, and put the watch away; and at midnight the courtyard went red all at once, like a lamp turned up, and the frost turned the color of something spilled, and they went down the rope." },
       { place: 'The Well · The Second Hill', time: 'The Red Hour', bg: 'eq-well-4', music: 'eerie' },
       { dark: true },
-      // BG: eqx-well-genkan — a red-lit mudflat at low tide inside a vast well, a wall of gray water standing still in the distance, and alone on the mud a stone doorstep and the frame of a front door with no house behind it, three pairs of shoes on the step with their toes facing out, three coats hanging on hooks beside the frame.
+      // BG: eqx-well-genkan (in, art batch 206, Nov 29) — a red-lit mudflat at low tide inside a vast well, a wall of gray water standing still in the distance, and alone on the mud a stone doorstep and the frame of a front door with no house behind it, three pairs of shoes on the step with their toes facing out, three coats hanging on hooks beside the frame.
       { n: "It was past the place where the tide stood up. They walked a long time on the mud, under the standing water, the wall of it gray and still and higher than buildings, with things in it that Solar didn't look at, and the ringing came and went ahead of them, thin, tinny, an old tune going up and up, and Chenle in their ears said *left, left, okay, straight now, it's straight*, quietly, as if he were afraid of waking somebody." },
+      { bg: 'eqx-well-genkan', soft: true },
       { n: "And then there was a doorstep." },
       { n: "On the mud. On its own. A stone step, wide and worn in the middle, and on it the frame of a front door, dark wood, with nothing behind it; the mud went on through the doorframe the same as round it. Over the frame, on a curl of iron, a little brass bell. It was ringing. Nothing was touching it." },
       { n: "On the step, in a row, three pairs of shoes. Their toes facing out. Ready. So that whoever came in barefoot wouldn't have to stand on the cold stone." },

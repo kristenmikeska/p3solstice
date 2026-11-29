@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phone Charms</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Card 55 (bonds): little charms people give Solar, hanging from the flip phone's strap.
+     A link gives one at a set rank (or a romance at a moment); it hangs on the phone wherever the phone is shown (menu, texts,
+     calls) and swings with real physics: drag the phone and they clatter. Hover or tap one: who gave it, when, and the line they
+     said. The strap holds six; the rest go in a tin. A: on the phone. B: on her school bag (bigger, bouncier). C: the stopped
+     hour: the Dark Hour freezes them mid-swing, tinted red, and they drop when it ends. Inspired by Japanese phone-strap culture
+     and the keepsake collecting of Animal Crossing, with toy physics. Every line is a mood sample written for this page, not
+     story. Art used as itself: the flip phone (equinox/art/phone-closed.webp). The charms are drawn stand-ins (ART TO MAKE).
+     No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.desk { position: absolute; inset: 0; background: radial-gradient(ellipse at 45% 40%, #2a0b0e, var(--ink) 70%); }
+.desk::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(100deg, transparent 0 4cqw, rgba(74, 10, 18, .12) 4cqw 4.2cqw); }
+#cv { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#cv.drag { cursor: grabbing; }
+.ph { position: absolute; z-index: 3; width: auto; max-width: none; pointer-events: none; transform: translate(-50%, -50%) rotate(var(--rot, 0deg)); filter: drop-shadow(0 2cqh 2cqh rgba(0, 0, 0, .6)); }
+.bag { position: absolute; z-index: 3; pointer-events: none; transform: translate(-50%, -50%) rotate(var(--rot, 0deg)); width: 34cqh; height: 26cqh; border-radius: 3cqh 3cqh 2cqh 2cqh; background: linear-gradient(#3b0d13, #1c0508);
+  border: .4cqh solid #5a1019; box-shadow: 0 2cqh 3cqh rgba(0, 0, 0, .6); display: none; }
+.bag::before { content: ""; position: absolute; left: 22%; right: 22%; top: -9cqh; height: 11cqh; border: .9cqh solid #5a1019; border-bottom: 0; border-radius: 6cqh 6cqh 0 0; }
+.bag::after { content: "GEKKOUKAN"; position: absolute; left: 0; right: 0; top: 40%; text-align: center; font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .3em; color: rgba(246, 239, 233, .25); }
+.frame.onbag .ph { display: none; } .frame.onbag .bag { display: block; }
+.frame.stopped .desk { background: radial-gradient(ellipse at 45% 40%, #3a0509, #070102 70%); }
+.frame.stopped .ph, .frame.stopped .bag { filter: sepia(1) hue-rotate(-40deg) saturate(3) brightness(.6) drop-shadow(0 0 2cqh rgba(215, 16, 44, .5)); }
+.clock { position: absolute; z-index: 6; right: 3cqw; top: 3cqh; font: italic 900 5cqh/1 var(--loud); letter-spacing: .06em; color: var(--ash); font-variant-numeric: tabular-nums; }
+.frame.stopped .clock { color: var(--red); text-shadow: 0 0 2cqh var(--red); }
+.info { position: absolute; z-index: 8; left: 3cqw; bottom: 4cqh; width: 36cqw; padding: 2cqh 1.6cqw; background: rgba(10, 3, 4, .94); border-left: .5cqw solid var(--red); opacity: 0; transform: translateY(2cqh); transition: opacity .2s, transform .3s var(--spring); pointer-events: none; }
+.info.on { opacity: 1; transform: none; }
+.info .k { font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--red2); }
+.info h3 { margin: .6cqh 0; font: italic 900 5cqh/.95 var(--loud); text-transform: uppercase; }
+.info p { margin: 0; font: 500 2.4cqh/1.4 var(--body); color: #e4d6d0; }
+.tin { position: absolute; z-index: 7; right: 3cqw; bottom: 4cqh; width: 26cqw; padding: 1.6cqh 1.2cqw; background: rgba(18, 4, 6, .9); border: .2cqh solid var(--clot); }
+.tin b { display: block; font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--red2); margin-bottom: 1cqh; }
+.tin .row { display: flex; flex-wrap: wrap; gap: .6cqw; }
+.tin button { padding: .7cqh .8cqw; font: 700 1.7cqh/1 var(--body); letter-spacing: .04em; background: var(--ink); border: .15cqh solid var(--clot); }
+.tin button.on { background: var(--red); color: var(--ink); border-color: var(--red); }
+.tin button:hover { border-color: var(--red2); }
+.tin small { display: block; margin-top: 1cqh; font: 600 1.5cqh/1.3 var(--body); color: var(--ash); }
+.hint { position: absolute; z-index: 6; left: 3cqw; top: 3cqh; font: italic 800 2cqh/1.2 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--ash); }
+.tag { position: absolute; z-index: 6; left: 3cqw; top: 8cqh; padding: .6cqh 1cqw; border: .15cqh dashed var(--red2); font: 600 1.5cqh/1.25 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--red2); max-width: 30cqw; }
+@media (max-width: 720px) { .info { left: 3cqw; right: 3cqw; width: auto; bottom: 26cqh; } .tin { left: 3cqw; right: 3cqw; width: auto; bottom: 2cqh; } .info h3 { font-size: 3.6cqh; } .info p { font-size: 2cqh; } .tag { display: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · idea 55 · bonds</span>
+  <h1>Phone <span>charms</span></h1>
+  <p>Little things people give Solar, hanging off the flip phone's strap. They swing when you move it, and each one remembers who gave it and what they said. Six fit on the strap; the rest wait in a tin.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F">
+    <i class="desk"></i>
+    <img class="ph" id="ph" src="../../assets/femc/equinox/art/phone-closed.webp" alt="The flip phone">
+    <i class="bag" id="bag"></i>
+    <canvas id="cv" aria-label="Drag the phone; hover a charm to read it"></canvas>
+    <span class="hint">Drag the phone · hover a charm</span>
+    <span class="tag">Charms are drawn stand-ins · art to make</span>
+    <span class="clock" id="clock">21:14</span>
+    <div class="info" id="info"><span class="k" id="ik"></span><h3 id="ih"></h3><p id="ip"></p></div>
+    <div class="tin"><b>On the strap · in the tin</b><div class="row" id="row"></div><small id="cnt"></small></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cm"><span class="lbl">Where</span>
+    <button type="button" data-m="A" aria-pressed="true">A · The phone</button><button type="button" data-m="B" aria-pressed="false">B · Her bag</button><button type="button" data-m="C" aria-pressed="false">C · The stopped hour</button>
+    <button type="button" id="shake">Shake it</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>A keepsake you can see. Each link gives a charm once (most at rank 5, a romance at a moment of its own), handed over in the rank scene. The charms hang on the phone everywhere it's drawn: the menu, the texts screen, calls. Solar picks which six ride on the strap; the tin keeps the rest, and the tin is a page you can open to read them all.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>The phone.</strong> Small, quick swings; they clatter when it buzzes with a text.</li>
+      <li><b class="opt">B</b><strong>Her bag.</strong> On the school bag in town and at school scenes: bigger and bouncier, visible to others (a line or two notices whose charm it is).</li>
+      <li><b class="opt">C</b><strong>The stopped hour.</strong> At 0:00 everything freezes mid-swing and goes red. When the hour ends they drop and swing again. Nothing is broken, only paused.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> one small charm per giver, about 30 (transparent, front-on, no cord: a tiny pair of headphones, a boxing glove, a bunny, a paw, a council pin, a rose…). Optional: the school bag as a picture (1).</p>
+    <p><strong>Code: small to medium.</strong> A charm list in the save (who, date, line, on the strap or in the tin); a small physics layer for the phone (one canvas); a "charm" field on rank scenes to give one. The tin is a short page in the phone.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. A, B, or both (phone in menus, bag in scenes)?<br>2. Everyone gives one, or only close links and romances?<br>3. Should C be in (the freeze at 0:00), or keep the charms out of the Dark Hour?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), cv = document.getElementById('cv'), cx = cv.getContext('2d'), ph = document.getElementById('ph'), bag = document.getElementById('bag');
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var CHARMS = [
+    { id: 'phones', n: 'Headphones', from: 'Haechan', r: 'Rank 5 · June', line: 'So you can hear me even when I’m not talking. Don’t make that face. It’s romantic.', c: '#d7102c' },
+    { id: 'bunny', n: 'Bunny', from: 'Minji', r: 'Rank 5 · May', line: 'Her name is Kim Bunny. She is very serious. Respect her.', c: '#f6efe9' },
+    { id: 'glove', n: 'Boxing glove', from: 'Akihiko', r: 'Rank 5 · July', line: 'For luck. Not that you need it. But for luck.', c: '#ff5a5f' },
+    { id: 'paw', n: 'Paw', from: 'Koromaru', r: 'Rank 5 · May', line: '(He drops it in your lap and sits, very proud.)', c: '#9a7f7c' },
+    { id: 'star', n: 'Council pin', from: 'Jungwon', r: 'Rank 5 · August', line: 'It’s the spare. Nobody will miss it. I won’t say I didn’t want you to have it.', c: '#c9a227' },
+    { id: 'cap', n: 'Little cap', from: 'Junpei', r: 'Rank 5 · June', line: 'Limited edition! From a vending machine! Took me eleven tries!', c: '#8f0b1f' },
+    { id: 'heart', n: 'Arrow heart', from: 'Yukari', r: 'Rank 5 · June', line: 'It was on sale. Don’t read into it. …Okay, read into it a little.', c: '#ff5a5f' },
+    { id: 'cat', n: 'Cat', from: 'Hanni', r: 'Rank 5 · July', line: 'He looks like the windowsill cat. I asked the cat. He approves.', c: '#f6efe9' },
+    { id: 'rose', n: 'Rose', from: 'Mitsuru', r: 'Rank 5 · September', line: 'A small thing. It suited you more than it suited my desk.', c: '#d7102c' }
+  ];
+  var on = ['phones', 'bunny', 'glove', 'paw', 'star'], mode = 'A', stopped = 0, hover = null;
+  var W = 0, H = 0, ph0 = { x: 0, y: 0 }, pos = { x: 0, y: 0 }, vel = { x: 0, y: 0 }, target = null, drag = 0, chains = [];
+  function size() { W = cv.width = F.clientWidth; H = cv.height = F.clientHeight; ph0 = { x: W * (W < 600 ? .5 : .46), y: H * (W < 600 ? .3 : .36) }; if (!pos.x) pos = { x: ph0.x, y: ph0.y };
+    var h = H * (W < 600 ? .34 : .5); ph.style.height = h + 'px'; build(); }
+  function anchor() { // the strap ring at the phone's top-left hinge
+    if (mode === 'B') return { x: pos.x - H * .1, y: pos.y - H * .2 };
+    var h = parseFloat(ph.style.height) || H * .5; return { x: pos.x - h * .2, y: pos.y - h * .34 };
+  }
+  function build() {
+    var a = anchor(), L = H * (mode === 'B' ? .07 : .045);
+    chains = on.map(function (id, k) {
+      var pts = [], n = 4, off = (k - (on.length - 1) / 2) * H * .012;
+      for (var i = 0; i <= n; i++) pts.push({ x: a.x + off * i / n, y: a.y + L * i, px: a.x + off * i / n, py: a.y + L * i });
+      return { id: id, pts: pts, len: L * (1 + (k % 3) * .22), off: off, c: CHARMS.filter(function (c) { return c.id === id; })[0] };
+    });
+  }
+  function step(dt) {
+    // the phone: follow the pointer while dragging, else spring home with a little idle sway
+    var tx = target ? target.x : ph0.x, ty = target ? target.y : ph0.y;
+    if (!stopped) {
+      vel.x += (tx - pos.x) * (drag ? .3 : .06); vel.y += (ty - pos.y) * (drag ? .3 : .06); vel.x *= drag ? .55 : .8; vel.y *= drag ? .55 : .8;
+      pos.x += vel.x; pos.y += vel.y;
+    }
+    var rot = stopped ? 8 : Math.max(-14, Math.min(14, vel.x * .6));
+    [ph, bag].forEach(function (el) { el.style.left = pos.x + 'px'; el.style.top = pos.y + 'px'; el.style.setProperty('--rot', rot + 'deg'); });
+    if (stopped) return;
+    var a = anchor(), g = H * (mode === 'B' ? 2.4 : 2) * dt * dt * 60;
+    chains.forEach(function (ch) {
+      var p = ch.pts; p[0].x = a.x + ch.off * .3; p[0].y = a.y;
+      for (var i = 1; i < p.length; i++) { var q = p[i], vx = (q.x - q.px) * .985, vy = (q.y - q.py) * .985; q.px = q.x; q.py = q.y; q.x += vx; q.y += vy + g; }
+      for (var it = 0; it < 6; it++) for (var j = 1; j < p.length; j++) {
+        var A = p[j - 1], B = p[j], dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy) || 1, seg = ch.len / (p.length - 1), k = (d - seg) / d;
+        if (j === 1) { B.x -= dx * k; B.y -= dy * k; } else { A.x += dx * k * .5; A.y += dy * k * .5; B.x -= dx * k * .5; B.y -= dy * k * .5; }
+      }
+    });
+    // charms bump each other a little
+    for (var m = 0; m < chains.length; m++) for (var n = m + 1; n < chains.length; n++) {
+      var e1 = chains[m].pts[4], e2 = chains[n].pts[4], dx = e2.x - e1.x, dy = e2.y - e1.y, d = Math.hypot(dx, dy), r = H * .045;
+      if (d < r && d > 0) { var k2 = (r - d) / d * .25; e1.x -= dx * k2; e1.y -= dy * k2; e2.x += dx * k2; e2.y += dy * k2; }
+    }
+  }
+  function shape(c, s) {
+    cx.fillStyle = c.c; cx.strokeStyle = '#0a0304'; cx.lineWidth = s * .08;
+    function circ(x, y, r) { cx.beginPath(); cx.arc(x, y, r, 0, Math.PI * 2); cx.fill(); cx.stroke(); }
+    switch (c.id) {
+      case 'phones': cx.beginPath(); cx.arc(0, s * .1, s * .5, Math.PI, 0); cx.lineWidth = s * .14; cx.strokeStyle = c.c; cx.stroke(); cx.lineWidth = s * .08; cx.strokeStyle = '#0a0304'; circ(-s * .48, s * .2, s * .2); circ(s * .48, s * .2, s * .2); break;
+      case 'bunny': circ(0, s * .15, s * .38); cx.beginPath(); cx.ellipse(-s * .16, -s * .35, s * .1, s * .3, -.15, 0, 7); cx.fill(); cx.stroke(); cx.beginPath(); cx.ellipse(s * .16, -s * .35, s * .1, s * .3, .15, 0, 7); cx.fill(); cx.stroke();
+        cx.fillStyle = '#0a0304'; cx.fillRect(-s * .14, s * .08, s * .06, s * .06); cx.fillRect(s * .08, s * .08, s * .06, s * .06); break;
+      case 'glove': cx.beginPath(); cx.roundRect(-s * .32, -s * .3, s * .64, s * .6, s * .28); cx.fill(); cx.stroke(); circ(-s * .32, s * .02, s * .14); cx.fillStyle = '#f6efe9'; cx.fillRect(-s * .3, s * .3, s * .6, s * .14); break;
+      case 'paw': circ(0, s * .18, s * .28); circ(-s * .3, -s * .14, s * .12); circ(-s * .1, -s * .3, s * .12); circ(s * .12, -s * .3, s * .12); circ(s * .32, -s * .14, s * .12); break;
+      case 'star': cx.beginPath(); for (var i = 0; i < 10; i++) { var r = i % 2 ? s * .2 : s * .46, a = -Math.PI / 2 + i * Math.PI / 5; cx.lineTo(Math.cos(a) * r, Math.sin(a) * r); } cx.closePath(); cx.fill(); cx.stroke(); break;
+      case 'cap': cx.beginPath(); cx.arc(0, s * .1, s * .36, Math.PI, 0); cx.closePath(); cx.fill(); cx.stroke(); cx.beginPath(); cx.ellipse(s * .3, s * .12, s * .3, s * .08, 0, 0, 7); cx.fill(); cx.stroke(); break;
+      case 'heart': cx.beginPath(); cx.moveTo(0, s * .38); cx.bezierCurveTo(-s * .6, -s * .05, -s * .3, -s * .5, 0, -s * .18); cx.bezierCurveTo(s * .3, -s * .5, s * .6, -s * .05, 0, s * .38); cx.fill(); cx.stroke();
+        cx.strokeStyle = '#f6efe9'; cx.lineWidth = s * .06; cx.beginPath(); cx.moveTo(-s * .55, s * .3); cx.lineTo(s * .55, -s * .3); cx.stroke(); break;
+      case 'cat': circ(0, s * .1, s * .36); cx.beginPath(); cx.moveTo(-s * .34, -s * .02); cx.lineTo(-s * .26, -s * .46); cx.lineTo(-s * .06, -s * .24); cx.fill(); cx.beginPath(); cx.moveTo(s * .34, -s * .02); cx.lineTo(s * .26, -s * .46); cx.lineTo(s * .06, -s * .24); cx.fill();
+        cx.fillStyle = '#0a0304'; cx.fillRect(-s * .16, s * .04, s * .07, s * .1); cx.fillRect(s * .09, s * .04, s * .07, s * .1); break;
+      case 'rose': circ(0, 0, s * .32); cx.strokeStyle = '#4a0a12'; cx.lineWidth = s * .06; cx.beginPath(); for (var t = 0; t < 12; t += .3) cx.lineTo(Math.cos(t) * t * s * .022, Math.sin(t) * t * s * .022); cx.stroke();
+        cx.fillStyle = '#4a0a12'; cx.beginPath(); cx.ellipse(s * .28, s * .3, s * .16, s * .07, .6, 0, 7); cx.fill(); break;
+    }
+  }
+  function draw() {
+    cx.clearRect(0, 0, W, H);
+    var s = H * (mode === 'B' ? .075 : .055);
+    chains.forEach(function (ch) {
+      var p = ch.pts;
+      cx.strokeStyle = stopped ? '#8f0b1f' : '#1c0508'; cx.lineWidth = Math.max(1.5, H * .004); cx.beginPath(); cx.moveTo(p[0].x, p[0].y);
+      for (var i = 1; i < p.length; i++) cx.lineTo(p[i].x, p[i].y); cx.stroke();
+      var e = p[p.length - 1], b = p[p.length - 2], ang = Math.atan2(e.y - b.y, e.x - b.x) - Math.PI / 2;
+      cx.save(); cx.translate(e.x, e.y + s * .45); cx.rotate(ang * .8);
+      if (stopped) cx.filter = 'sepia(1) hue-rotate(-40deg) saturate(3) brightness(.7)';
+      if (hover === ch) { cx.shadowColor = '#ff5a5f'; cx.shadowBlur = 18; }
+      shape(ch.c, s); cx.restore();
+      ch.hit = { x: e.x, y: e.y + s * .45, r: s * .6 };
+    });
+    // the ring
+    var a = anchor(); cx.strokeStyle = '#9a7f7c'; cx.lineWidth = H * .006; cx.beginPath(); cx.arc(a.x, a.y, H * .012, 0, 7); cx.stroke();
+  }
+  var last = 0;
+  function loop(now) { var dt = Math.min(.033, (now - (last || now)) / 1000) || .016; last = now; step(dt); draw(); requestAnimationFrame(loop); }
+  function pt(e) { var r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+  function hit(p) { for (var i = chains.length - 1; i >= 0; i--) { var h = chains[i].hit; if (h && Math.hypot(p.x - h.x, p.y - h.y) < h.r) return chains[i]; } return null; }
+  function show(ch) {
+    hover = ch; var info = document.getElementById('info');
+    if (!ch) { info.classList.remove('on'); return; }
+    document.getElementById('ik').textContent = 'From ' + ch.c.from + ' · ' + ch.c.r; document.getElementById('ih').textContent = ch.c.n; document.getElementById('ip').textContent = ch.c.line; info.classList.add('on');
+  }
+  cv.addEventListener('pointerdown', function (e) { var p = pt(e), h = hit(p); if (h && e.pointerType !== 'mouse') { show(h); return; } drag = 1; target = p; cv.classList.add('drag'); cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', function (e) { var p = pt(e); if (drag) target = p; else if (e.pointerType === 'mouse') show(hit(p)); });
+  function up() { drag = 0; target = null; cv.classList.remove('drag'); }
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  function shake() { if (stopped) return; vel.x += (Math.random() < .5 ? -1 : 1) * H * .06; vel.y -= H * .03; }
+  document.getElementById('shake').onclick = shake;
+  var row = document.getElementById('row');
+  function paintTin() {
+    row.innerHTML = '';
+    CHARMS.forEach(function (c) { var b = document.createElement('button'); b.type = 'button'; b.textContent = c.n; b.className = on.indexOf(c.id) >= 0 ? 'on' : ''; b.title = 'From ' + c.from;
+      b.onclick = function () { var k = on.indexOf(c.id); if (k >= 0) on.splice(k, 1); else { if (on.length >= 6) on.shift(); on.push(c.id); } build(); paintTin(); shake(); };
+      b.onmouseenter = function () { show({ c: c }); }; b.onmouseleave = function () { show(null); };
+      row.appendChild(b); });
+    document.getElementById('cnt').textContent = on.length + ' of 6 on the strap · ' + (CHARMS.length - on.length) + ' in the tin';
+  }
+  var clockT = 0;
+  function setMode(m) {
+    mode = m; clearTimeout(clockT);
+    document.querySelectorAll('#cm [data-m]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.m === m)); });
+    F.classList.toggle('onbag', m === 'B'); stopped = 0; F.classList.remove('stopped'); document.getElementById('clock').textContent = '21:14';
+    build();
+    if (m === 'C') { var t = 58; (function tickC() { document.getElementById('clock').textContent = '23:59:' + String(t).padStart(2, '0'); shake(); if (t++ < 59) clockT = setTimeout(tickC, 700); else clockT = setTimeout(function () {
+        stopped = 1; F.classList.add('stopped'); document.getElementById('clock').textContent = '—:—';
+        clockT = setTimeout(function () { stopped = 0; F.classList.remove('stopped'); document.getElementById('clock').textContent = '1:00'; shake(); }, RM.matches ? 2500 : 6000); }, 500); })(); }
+  }
+  document.querySelectorAll('#cm [data-m]').forEach(function (b) { b.onclick = function () { setMode(b.dataset.m); }; });
+  window.addEventListener('resize', size);
+  size(); paintTin(); requestAnimationFrame(loop);
+  setTimeout(shake, 300);
+})();
+</script>
+</body>
+</html>

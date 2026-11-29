@@ -291,7 +291,12 @@ window.FEMC_GAME_FLAGS = {
     'eqx-sd-five-six-watched', 'eqx-sd-music-request', 'eqx-sd-column-rumour', 'eqx-sd-first-last-stayed', 'eqx-sd-club-member',
     'eqx-sd-corner-hanlim', 'eqx-sd-second-asked', 'eqx-sd-bread-split', 'eqx-sd-koromogae-thanked', 'eqx-sd-hometown-written',
     'eqx-sd-walkthrough-helped', 'eqx-sd-pin-off', 'eqx-sd-parcels-name', 'eqx-sd-listening-request', 'eqx-sd-count-in',
-    'eqx-sd-cram-asked', 'eqx-sd-oni-joke', 'eqx-sd-last-reel-filmed'],
+    'eqx-sd-cram-asked', 'eqx-sd-oni-joke', 'eqx-sd-last-reel-filmed',
+    // Her other answers (data/answers.js; only that file reads them).
+    'eqx-ans-yukari-truth', 'eqx-ans-yukari-fine', 'eqx-ans-hc-up', 'eqx-ans-hc-asleep', 'eqx-ans-aki-ran',
+    // Seen together (data/seen.js; only that file reads them): a run-in's pick (cleared once read) and each talk.
+    'seen.a-sit', 'seen.a-wave', 'seen.a-letgo', 'seen.a-hold', 'seen.talk-haechan', 'seen.talk-akihiko', 'seen.talk-shinjiro',
+    'seen.talk-jungwon', 'seen.talk-jihoon', 'seen.talk-minji'],
   // The ending's name (Act V: data/endings.js; the flag the 3/5 finale or 12/24 set).
   endingName: f => f['eqx-end-bad'] ? 'it’s only me' : f['eqx-end-equinox'] ? 'sun and moon' : f['eqx-end-R'] ? 'the long way round'
     : f['eqx-end-S'] ? 'before the tide' : f['eqx-end-H'] ? 'a life nobody arranged' : 'here, again'

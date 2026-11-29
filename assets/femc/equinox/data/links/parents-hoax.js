@@ -922,10 +922,12 @@
       { ifFlag: 'eqx-kim-photo', then: [
         { n: "Solar thought of the photo on her phone. The one from September. The back of a navy vest, and an apron's knot, and a line. She didn't take the phone out. She didn't need to; she knew it was still turned round." }
       ] },
-      // CG: eqx-nineteenth — a small camcorder's flip-out screen in a man's hands on frozen shrine steps at night, on it a middle-aged woman seated very upright against a stone balustrade under lanterns, looking straight into the lens with her chin up, her daughter beside her.
+      // CG: eqx-nineteenth (in, art batch 206, Nov 29) — a small camcorder's flip-out screen in a man's hands on frozen shrine steps at night, on it a middle-aged woman seated very upright against a stone balustrade under lanterns, looking straight into the lens with her chin up, her daughter beside her.
+      { cg: 'eqx-nineteenth' },
       { n: "Her father lowered the camera. He looked at the little screen. He played it back, there, on the step, the whole minute, with his glasses pushed up on his forehead and his face very close to it." },
       { s: 'kim-dad', f: 'sad', t: "...I got your face. Nineteen years. I got it." },
       { s: 'kim-mom', f: 'neutral', t: "Mm. Don't make a thing of it." },
+      { cg: null },
       { n: "He made a thing of it. He sat down on the step below them and watched it twice more with the sound off. Then he reached into his fleece and took out the car keys: the plain ring, three keys, the car-wash tag, the little enamel Samoyed with its chipped ear. He'd carried them since September. He held them out to her on his open palm." },
       { s: 'kim-dad', f: 'neutral', t: "These are yours. I was only holding them." },
       { n: "Her mother looked at them. Then she took them, and closed her hand on them, so that the teeth came out between her knuckles the way they had at the long table in August; and kept her hand closed on her knee, and didn't put them away." },

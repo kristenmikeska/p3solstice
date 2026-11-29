@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>You Hang Up</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Card 53 (bonds): a live late-night phone call. The flip phone rings; answer it and the
+     call runs on a clock. Things to talk about drift across the screen and leave if you don't pick them (each gets a reaction:
+     a laugh, a heart, a pause). Silence is a choice too: early on it's awkward, at a high rank it's comfortable and counts.
+     Then the ending ritual: "You hang up." "No, you." up to three rounds, then hang up or stay on the line (both fall asleep;
+     the timer keeps going). The call is logged in the phone's Calls (already built). People: Haechan, Jungwon (romances),
+     Hanni (friend). Rank toggle: 3 or 12. Inspired by the drifting talk topics of the Yakuza series' hostess-club chats and the
+     phone calls of dating sims (Tokimeki Memorial). Every line is a mood sample written for this page, not story. Art used as
+     itself: the flip phone (equinox/art/phone-open.webp), Solar's room at night, Equinox scene portraits. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.room { position: absolute; inset: 0; background: url(../../assets/femc/bg/eqx-solar-dormroom-night.webp) center / cover; filter: brightness(.3) saturate(.6) blur(.3cqh); transform: scale(1.04); }
+.glow { position: absolute; inset: 0; background: radial-gradient(circle at 50% 46%, rgba(215, 16, 44, .28), transparent 42%); animation: glow 4s ease-in-out infinite; }
+@keyframes glow { 50% { opacity: .6; } }
+/* ringing phone */
+.ring { position: absolute; z-index: 5; left: 50%; top: 50%; height: 78cqh; width: auto; max-width: none; transform: translate(-50%, -50%); transition: opacity .4s, transform .5s var(--swing); }
+.frame.ringing .ring { animation: buzz .9s steps(2) infinite; }
+@keyframes buzz { 0%, 60% { transform: translate(-50%, -50%) rotate(0); } 70% { transform: translate(-50.6%, -50%) rotate(-2deg); } 80% { transform: translate(-49.4%, -50%) rotate(2deg); } 90% { transform: translate(-50.6%, -50%) rotate(-2deg); } }
+.frame.oncall .ring, .frame.done .ring { opacity: 0; transform: translate(-50%, -40%) scale(.9); pointer-events: none; }
+.rname { position: absolute; z-index: 6; left: 50%; top: 24cqh; transform: translateX(-50%); text-align: center; font: italic 900 4.4cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; color: var(--bone); text-shadow: 0 0 2cqh var(--red); transition: opacity .3s; }
+.rname small { display: block; margin-top: .6cqh; font: 700 1.8cqh/1 var(--body); letter-spacing: .3em; color: var(--red2); animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: .3; } }
+.answer { position: absolute; z-index: 7; left: 50%; bottom: 8cqh; transform: translateX(-50%); padding: 1.6cqh 3cqw; font: italic 900 3.4cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; background: var(--red); color: var(--ink);
+  clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%); }
+.answer:hover, .answer:focus-visible { background: var(--bone); }
+.frame.oncall .rname, .frame.oncall .answer, .frame.done .rname, .frame.done .answer { opacity: 0; pointer-events: none; }
+/* the call */
+.call { position: absolute; z-index: 8; inset: 0; opacity: 0; pointer-events: none; transition: opacity .5s; }
+.frame.oncall .call, .frame.done .call { opacity: 1; pointer-events: auto; }
+.face { position: absolute; left: 50%; top: 12cqh; width: 30cqh; height: 30cqh; margin-left: -15cqh; border-radius: 50%; overflow: hidden; border: .5cqh solid var(--crim); background: var(--deep);
+  box-shadow: 0 0 0 var(--ring, 0) rgba(215, 16, 44, .25); transition: box-shadow .12s; }
+.face img { position: absolute; left: 50%; top: -6%; width: 170%; max-width: none; transform: translateX(-50%); }
+.who { position: absolute; left: 50%; top: 44cqh; transform: translateX(-50%); text-align: center; font: italic 900 3.6cqh/1 var(--loud); text-transform: uppercase; letter-spacing: .1em; white-space: nowrap; }
+.who small { display: block; margin-top: .7cqh; font: 700 2.2cqh/1 var(--body); letter-spacing: .3em; color: var(--red2); font-variant-numeric: tabular-nums; }
+.wave { position: absolute; left: 50%; top: 52cqh; width: 26cqw; height: 5cqh; transform: translateX(-50%); display: flex; align-items: center; gap: .4cqw; }
+.wave i { flex: 1; height: 12%; background: var(--red2); border-radius: 1cqh; transition: height .1s; }
+.say { position: absolute; left: 50%; top: 60cqh; width: min(70cqw, 880px); transform: translateX(-50%); text-align: center; font: 500 3.2cqh/1.4 var(--body); min-height: 9cqh; }
+.say.solar { color: var(--red2); font-style: italic; }
+.topics { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.topic { position: absolute; pointer-events: auto; padding: 1.1cqh 1.6cqw; background: var(--bone); color: var(--ink); font: italic 800 2.6cqh/1 var(--loud); letter-spacing: .04em; white-space: nowrap;
+  clip-path: polygon(4% 0, 100% 6%, 96% 100%, 0 92%); box-shadow: 0 1cqh 2cqh rgba(0, 0, 0, .5); }
+.topic:hover, .topic:focus-visible { background: var(--red); color: var(--bone); }
+.topic::before { content: attr(data-k); margin-right: .6cqw; color: var(--crim); }
+.topic:hover::before { color: var(--bone); }
+.react { position: absolute; z-index: 9; left: 50%; top: 10cqh; font: 900 7cqh/1 var(--loud); color: var(--red2); opacity: 0; pointer-events: none; text-shadow: 0 0 2cqh var(--red); }
+.react.go { animation: react 1.2s ease-out; }
+@keyframes react { 0% { opacity: 0; transform: translate(-50%, 2cqh) scale(.5); } 25% { opacity: 1; transform: translate(-50%, 0) scale(1.2); } 100% { opacity: 0; transform: translate(-50%, -6cqh) scale(1); } }
+.warm { position: absolute; left: 3cqw; top: 3cqh; width: 18cqw; font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--ash); }
+.warm i { display: block; height: .9cqh; margin-top: .7cqh; background: var(--blood); } .warm i b { display: block; height: 100%; width: 0; background: var(--red); transition: width .4s; }
+.silence { position: absolute; right: 3cqw; top: 3cqh; font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--ash); text-align: right; }
+.silence i { display: block; width: 14cqw; height: .9cqh; margin: .7cqh 0 0 auto; background: var(--blood); } .silence i b { display: block; height: 100%; width: 0; background: var(--ash); }
+.ends { position: absolute; left: 50%; bottom: 5cqh; transform: translateX(-50%); display: flex; gap: 1.2cqw; flex-wrap: wrap; justify-content: center; }
+.ends button { padding: 1.3cqh 2cqw 1.1cqh; font: italic 800 2.8cqh/1 var(--loud); letter-spacing: .05em; background: rgba(18, 4, 6, .94); border: .2cqh solid var(--clot); clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%);
+  opacity: 0; animation: chin .35s var(--spring) forwards; }
+.ends button:nth-child(2) { animation-delay: .07s; } .ends button:nth-child(3) { animation-delay: .14s; }
+@keyframes chin { from { transform: translateY(2cqh); } to { opacity: 1; transform: none; } }
+.ends button:hover, .ends button:focus-visible { background: var(--bone); color: var(--deep); }
+.hold { position: relative; overflow: hidden; }
+.hold i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--red); z-index: -1; }
+.frame.asleep .room { filter: brightness(.12) saturate(.4) blur(.5cqh); }
+.frame.asleep .face { opacity: .45; } .frame.asleep .wave i { height: 8% !important; }
+.log { position: absolute; z-index: 12; right: 3cqw; bottom: 4cqh; width: 30cqw; padding: 1.6cqh 1.4cqw; background: rgba(10, 3, 4, .94); border-left: .4cqw solid var(--red); opacity: 0; transform: translateX(4cqw); transition: opacity .4s, transform .5s var(--spring); }
+.log.on { opacity: 1; transform: none; }
+.log .k { font: italic 800 1.7cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--red2); }
+.log p { margin: .8cqh 0 0; font: 600 2.2cqh/1.35 var(--body); }
+.log button { margin-top: 1.2cqh; font: italic 900 2cqh/1 var(--loud); letter-spacing: .16em; text-transform: uppercase; color: var(--red2); }
+@media (max-width: 720px) {
+  .face { width: 22cqh; height: 22cqh; margin-left: -11cqh; top: 10cqh; } .who { top: 34cqh; } .wave { top: 41cqh; width: 60cqw; } .say { top: 47cqh; width: 92cqw; font-size: 2.4cqh; }
+  .topic { font-size: 2cqh; } .warm { width: 36cqw; } .silence i { width: 30cqw; } .log { left: 4cqw; right: 4cqw; width: auto; }
+  .ends button { font-size: 2.1cqh; } .ring { height: 60cqh; }
+}
+@media (prefers-reduced-motion: reduce) { .frame.ringing .ring { animation: none; } .glow { animation: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · idea 53 · bonds</span>
+  <h1>You <span>hang up</span></h1>
+  <p>A real phone call, live. Things to say drift past and go if you wait too long; saying nothing is a choice too. At the end, the oldest game there is: you hang up. No, you.</p>
+</header>
+<main class="wrap">
+  <div class="frame ringing" id="F" tabindex="0" aria-label="A phone call. Answer, then pick things to talk about as they drift past.">
+    <i class="room"></i><i class="glow"></i>
+    <img class="ring" src="../../assets/femc/equinox/art/phone-open.webp" alt="The flip phone, ringing">
+    <div class="rname" id="rn">Haechan<small>Incoming · 0:48</small></div>
+    <button type="button" class="answer" id="ans">Answer</button>
+    <div class="call" id="call">
+      <span class="warm">Warmth<i><b id="wm"></b></i></span>
+      <span class="silence" id="sil">Quiet<i><b></b></i></span>
+      <div class="face" id="face"><img id="fimg" src="" alt=""></div>
+      <div class="who" id="who"><span id="wn"></span><small id="clock">0:00</small></div>
+      <div class="wave" id="wave"></div>
+      <div class="say" id="say" aria-live="polite"></div>
+      <div class="topics" id="tp"></div>
+      <span class="react" id="rx"></span>
+      <div class="ends" id="ends"></div>
+    </div>
+    <div class="log" id="log"><span class="k">Calls · logged</span><p id="lt"></p><button type="button" id="again">Call again</button></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cp"><span class="lbl">Caller</span></div>
+  <div class="ctrl" id="cr"><span class="lbl">Rank</span><button type="button" data-r="3" aria-pressed="false">Rank 3</button><button type="button" data-r="12" aria-pressed="true">Rank 12</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>Some nights, instead of a text, someone calls (the 0:00 call already exists for the Dark Hour; these are the ordinary ones, before midnight). The call is a small conversation game, about a minute long. Topics come from what's happened lately (a test, the weather, something from a rank scene), so the list is never the same twice. Each one lands as a laugh (♪), a heart (♥) or a shrug (~).</p>
+    <ul>
+      <li><b class="opt">1</b><strong>Silence.</strong> Let the quiet bar fill. Early on it's awkward and costs a little. At a high rank it's the best part of the call.</li>
+      <li><b class="opt">2</b><strong>The ending.</strong> You hang up. No, you. Up to three rounds, each line sillier, then hang up (hold the button) or stay on the line, and the call runs for hours while you both sleep.</li>
+      <li><b class="opt">3</b><strong>The log.</strong> The call goes in the phone's Calls with its length and a mark. Falling asleep on the line is a keepsake.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none (the flip phone, Solar's room and the scene portraits are in the game). Optional, 6: a "phone to her ear in bed" picture of each romance for the asleep-on-the-line ending (transparent or in their rooms at night).</p>
+    <p><strong>Code: medium.</strong> A call overlay in Equinox's phone file; topics as data per link, gated by flags and rank like texts; the log entry in Calls (exists). Warmth could feed a ♪ for the link.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Romances only, or friends call too?<br>2. Topics drifting past (a little pressure), or a calm list to pick from?<br>3. Should falling asleep on the line be rare (once per romance), or any time?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), P = '../../assets/femc/portraits/', RM = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var PEOPLE = {
+    haechan: { n: 'Haechan', f: 'haechan-equinox', friend: 0,
+      open: ['Hey. You were awake, right? Say you were awake.', 'Hey you. I was bored. That’s a lie, I wanted to hear you.'],
+      topics: [['The test tomorrow', 'Don’t. I’m studying by osmosis. I put the book under my pillow.', '♪'], ['What you’re wearing', 'A hoodie. Your hoodie, technically. Possession is nine-tenths.', '♥'],
+        ['The rain', 'Listen. (He holds the phone to the window.) Hear that? That’s for you.', '♥'], ['Junpei’s haircut', 'I said nothing. I said NOTHING. My face said a lot.', '♪'],
+        ['A song stuck in your head', 'Hum it. No, really, hum it. …Okay, that’s a commercial jingle.', '♪'], ['Tomorrow', 'Walk with me? Before class. I’ll even be on time.', '♥']],
+      sil: ['…So. Uh. You still there?', '(Neither of you says anything. You can hear him smiling. Somehow.)'],
+      late: 'It’s late. I should let you sleep.', noyou: ['You hang up.', 'No, you hang up.', 'I’m not hanging up first, I’m a gentleman.', 'Fine. On three. One… two…'],
+      asleep: '(His breathing goes slow. The line stays open.)', bye: 'Night. Dream about me. Or don’t. But do.' },
+    jungwon: { n: 'Jungwon', f: 'jungwon-equinox', friend: 0,
+      open: ['Are you busy? I can call back.', 'Hi. I don’t really have a reason. Is that okay?'],
+      topics: [['Your day', 'Long. Better now.', '♥'], ['Something funny', 'Haechan tried to cook. That’s the whole story.', '♪'], ['The rain', 'I like it when it rains at night. Everything’s quieter.', '~'],
+        ['A book', 'You’d like it. I folded the corners on the parts I thought you’d like.', '♥'], ['The council', 'Please. Anything but the council.', '♪'], ['Tomorrow', 'Lunch? On the roof. I’ll bring the good drinks.', '♥']],
+      sil: ['…Sorry. I’m not good at phones.', '(It’s quiet. It doesn’t need to be anything else.)'],
+      late: 'I’ll let you sleep.', noyou: ['You hang up.', 'You first.', 'I’m very patient. I can wait all night.', 'Okay. Together. Ready?'],
+      asleep: '(He stops talking mid-sentence. You don’t hang up.)', bye: 'Goodnight, Solar.' },
+    hanni: { n: 'Hanni', f: 'hanni-equinox', friend: 1,
+      open: ['SOLAR. Okay. Okay okay okay. I have news.', 'Are you awake? I’m awake. Talk to me, I’m bored.'],
+      topics: [['Her news', 'I found a cat. Not mine. He just lives on my windowsill now.', '♪'], ['The test', 'What test. There’s a test? (Long scream.)', '♪'], ['Minji', 'She’s asleep. She sleeps like a princess. It’s offensive.', '♪'],
+        ['The rain', 'I left my window open. My desk is a lake.', '~'], ['Snacks', 'Konbini tomorrow. The new chips. Swear on it.', '♥'], ['A secret', 'Okay but you can’t tell. I like the new teacher’s handwriting. That’s it. That’s the secret.', '♪']],
+      sil: ['Hello? Did you fall asleep on me?', '(She’s eating something very crunchy right into the phone.)'],
+      late: 'Okay, okay, I’ll let you go.', noyou: ['Bye! You hang up!', 'No, YOU.', 'This is a war now.', 'On three!'],
+      asleep: '(Snoring. Very small snoring.)', bye: 'Byeee. Love you. Bye.' }
+  };
+  var who = 'haechan', rank = 12, T = [], raf = 0, last = 0, S;
+  var tp = document.getElementById('tp'), say = document.getElementById('say'), ends = document.getElementById('ends');
+  var wave = document.getElementById('wave'); for (var i = 0; i < 24; i++) wave.appendChild(document.createElement('i'));
+  function later(ms, fn) { T.push(setTimeout(fn, RM.matches ? Math.min(ms, 300) : ms)); }
+  function reset() { T.forEach(clearTimeout); T = []; S = { t: 0, talk: 0, warm: 0, quiet: 0, picks: 0, live: 0, spawnAt: 1, used: {}, ending: 0, rounds: 0, asleep: 0 }; tp.innerHTML = ''; ends.innerHTML = ''; say.textContent = ''; }
+  function fmt(t) { var h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, s = Math.floor(t) % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0'); }
+  function he(t, dur) { say.className = 'say'; say.textContent = t; S.talk = dur || Math.min(3.2, .6 + t.length / 28); }
+  function me(t) { say.className = 'say solar'; say.textContent = t; S.talk = 0; }
+  function react(k) { var r = document.getElementById('rx'); r.textContent = k; r.classList.remove('go'); void r.offsetWidth; r.classList.add('go');
+    S.warm = Math.min(100, S.warm + (k === '♥' ? 22 : k === '♪' ? 14 : 4)); document.getElementById('wm').style.width = S.warm + '%'; }
+  function spawn() {
+    var p = PEOPLE[who], left = p.topics.filter(function (x) { return !S.used[x[0]] && !tp.querySelector('[data-t="' + x[0] + '"]'); });
+    if (!left.length || tp.children.length >= (F.clientWidth < 600 ? 2 : 3)) return;
+    var x = left[Math.floor(Math.random() * left.length)], b = document.createElement('button');
+    b.type = 'button'; b.className = 'topic'; b.dataset.t = x[0]; b.dataset.k = '›'; b.textContent = x[0];
+    var lane = [14, 30, 74, 84][Math.floor(Math.random() * 4)];
+    b.style.top = lane + '%'; b._x = 100; b._v = (RM.matches ? 3 : 6) + Math.random() * 3; b.style.left = '100%';
+    b.onclick = function () { pick(x, b); };
+    tp.appendChild(b);
+  }
+  function pick(x, b) {
+    if (S.ending) return;
+    S.used[x[0]] = 1; b.remove(); S.picks++; S.quiet = 0;
+    me('(' + x[0] + '.)');
+    later(700, function () { he(x[1]); react(x[2]); });
+    if (S.picks >= 4) later(3600, ending);
+  }
+  function ending() {
+    if (S.ending) return; S.ending = 1; tp.innerHTML = '';
+    he(PEOPLE[who].late);
+    later(1800, endChoices);
+  }
+  function endChoices() {
+    ends.innerHTML = '';
+    var p = PEOPLE[who], opts = [];
+    if (S.rounds < 3) opts.push(['You hang up first.', function () { me('You hang up first.'); later(800, function () { he(p.noyou[Math.min(S.rounds + 1, 3)]); S.rounds++; later(1400, endChoices); }); }]);
+    opts.push(['(Hold to hang up.)', null]);
+    if (!p.friend || rank >= 12) opts.push(['(Stay on the line.)', function () { stay(); }]);
+    opts.forEach(function (o) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = o[0];
+      if (o[1]) b.onclick = function () { ends.innerHTML = ''; o[1](); };
+      else { b.className = 'hold'; b.innerHTML = '<i></i>' + o[0]; holdable(b); }
+      ends.appendChild(b);
+    });
+    ends.querySelector('button').focus({ preventScroll: true });
+  }
+  function holdable(b) {
+    var t0 = 0, id = 0, bar = b.querySelector('i');
+    function down(e) { e.preventDefault(); t0 = performance.now(); id = requestAnimationFrame(step); }
+    function step(now) { var k = Math.min(1, (now - t0) / 1200); bar.style.width = k * 100 + '%'; if (k >= 1) { ends.innerHTML = ''; hang(); return; } id = requestAnimationFrame(step); }
+    function up() { if (!t0) return; cancelAnimationFrame(id); var k = (performance.now() - t0) / 1200; t0 = 0; bar.style.width = '0';
+      if (k < 1) { he('…You’re still there. I can hear you.'); } }
+    b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up);
+    b.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && !t0) down(e); });
+    b.addEventListener('keyup', function (e) { if (e.key === 'Enter' || e.key === ' ') up(); });
+  }
+  function hang() { var p = PEOPLE[who]; he(p.bye); later(2200, function () { F.classList.remove('oncall'); F.classList.add('done'); S.live = 0; log(false); }); }
+  function stay() { var p = PEOPLE[who]; me('(You don’t hang up.)'); later(1200, function () { he(p.asleep, 2); S.asleep = 1; F.classList.add('asleep'); S.warm = 100; document.getElementById('wm').style.width = '100%'; later(3200, function () { log(true); }); }); }
+  function log(asleep) {
+    var p = PEOPLE[who], len = asleep ? 3 * 3600 + 12 * 60 + 44 : S.t;
+    document.getElementById('lt').innerHTML = '<b>' + p.n + '</b> · ' + fmt(len) + ' · ' + (S.warm > 60 ? '♥' : S.warm > 30 ? '♪' : '~') + '<br>' + (asleep ? 'Fell asleep on the line. Kept.' : S.rounds ? 'Hung up after ' + S.rounds + ' round' + (S.rounds > 1 ? 's' : '') + ' of “no, you.”' : 'Hung up.');
+    document.getElementById('log').classList.add('on');
+  }
+  function tick(now) {
+    var dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
+    if (S.live) {
+      S.t += S.asleep ? dt * 400 : dt; document.getElementById('clock').textContent = fmt(S.t);
+      S.talk = Math.max(0, S.talk - dt);
+      var bars = wave.children, amp = S.asleep ? .06 : S.talk > 0 ? 1 : .08;
+      for (var i = 0; i < bars.length; i++) bars[i].style.height = (8 + amp * 92 * Math.abs(Math.sin(now / 90 + i * 1.7) * Math.sin(now / 230 + i))) + '%';
+      document.getElementById('face').style.setProperty('--ring', (S.talk > 0 ? 1.2 + Math.sin(now / 120) : 0) + 'cqh');
+      if (!S.ending && !S.asleep) {
+        S.spawnAt -= dt; if (S.spawnAt <= 0) { spawn(); S.spawnAt = 2.2 + Math.random() * 1.8; }
+        [].slice.call(tp.children).forEach(function (b) { b._x -= b._v * dt; b.style.left = b._x + '%'; if (b._x < -30) b.remove(); });
+        if (S.talk <= 0) { S.quiet += dt / 7; if (S.quiet >= 1) { S.quiet = 0; var p = PEOPLE[who];
+          if (rank >= 12) { he(p.sil[1], 2.5); react('♥'); } else { he(p.sil[0]); S.warm = Math.max(0, S.warm - 8); document.getElementById('wm').style.width = S.warm + '%'; } } }
+        document.querySelector('#sil b').style.width = S.quiet * 100 + '%';
+        if (S.t > 70) ending();
+      }
+    }
+    raf = requestAnimationFrame(tick);
+  }
+  function answer() {
+    if (S.live) return;
+    var p = PEOPLE[who];
+    F.classList.remove('ringing', 'done', 'asleep'); F.classList.add('oncall'); S.live = 1;
+    document.getElementById('log').classList.remove('on');
+    he(p.open[rank >= 12 ? 1 : 0]);
+  }
+  function setup() {
+    reset(); var p = PEOPLE[who];
+    F.classList.remove('oncall', 'done', 'asleep'); F.classList.add('ringing'); document.getElementById('log').classList.remove('on');
+    document.getElementById('rn').firstChild.nodeValue = p.n;
+    document.getElementById('wn').textContent = p.n; document.getElementById('fimg').src = P + p.f + '/happy.webp';
+    document.getElementById('wm').style.width = '0';
+  }
+  var cp = document.getElementById('cp');
+  Object.keys(PEOPLE).forEach(function (id) { var b = document.createElement('button'); b.type = 'button'; b.dataset.p = id; b.textContent = PEOPLE[id].n + (PEOPLE[id].friend ? ' (friend)' : '');
+    b.onclick = function () { who = id; document.querySelectorAll('#cp button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); setup(); }; cp.appendChild(b); });
+  cp.querySelector('button').setAttribute('aria-pressed', 'true');
+  document.querySelectorAll('#cr button').forEach(function (b) { b.onclick = function () { rank = +b.dataset.r; document.querySelectorAll('#cr button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); setup(); }; });
+  document.getElementById('ans').onclick = answer;
+  document.getElementById('again').onclick = setup;
+  F.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && F.classList.contains('ringing') && e.target === F) { e.preventDefault(); answer(); } });
+  setup(); raf = requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

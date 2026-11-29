@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Fusion</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Both games: Echo Fusion in the Velvet Room as a moment, not a menu confirm. Today the fusion
+     screen (echoes-ui.js openFusion) shows the result card at once; this stages it. A Solstice: the two cards rise, circle each
+     other and slam together in pink light. B Equinox: Elizabeth stitches the two cards together with red thread and the new Echo
+     comes out with a seam. C Accident (rare, either game): it goes wrong halfway and something else comes out. Inspiration: the
+     fusion rituals and fusion accidents of the earlier Persona games (mechanic only). Look: Solstice's pink and black for A, the
+     Equinox palette for B; C keeps whichever world is showing. Spoiler-free. Art used as itself: Echo art from both sets,
+     Elizabeth's faces, both Velvet Rooms. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+body.sol { --ink: #0b0408; --deep: #14070f; --blood: #2a0f22; --clot: #4a1838; --crim: #b0306e; --red: #ff4f9e; --red2: #ff8fc4; --bone: #fff4f9; --ash: #b39aa8; }
+.vr { position: absolute; inset: -2%; background: center 40% / cover; filter: brightness(.35) saturate(.7); transition: background-image .3s; }
+body.sol .vr { background-image: url(../../assets/femc/bg/velvetroom-1.webp); filter: brightness(.3) saturate(.4) hue-rotate(80deg); }
+body:not(.sol) .vr { background-image: url(../../assets/femc/bg/eqx-velvetroom.webp); }
+.liz { position: absolute; z-index: 3; left: -2cqw; bottom: 0; height: 78cqh; width: auto; max-width: none; opacity: .95; filter: drop-shadow(0 0 3cqh rgba(0, 0, 0, .8)); }
+.line { position: absolute; z-index: 12; left: 3cqw; top: 4cqh; max-width: 34cqw; padding: 1.4cqh 1.6cqw; background: var(--bone); color: var(--ink); font: italic 600 2.5cqh/1.35 var(--body);
+  clip-path: polygon(0 0, 100% 3%, 98% 100%, 2% 96%); }
+.line b { display: block; font: italic 900 1.7cqh/1 var(--loud); letter-spacing: .26em; text-transform: uppercase; color: var(--crim); margin-bottom: .5cqh; }
+.altar { position: absolute; z-index: 6; left: 32cqw; right: 3cqw; top: 6cqh; height: 56cqh; }
+.card { position: absolute; top: 4cqh; width: 15cqw; aspect-ratio: 5 / 7; background: linear-gradient(160deg, var(--blood), var(--deep)); border: .35cqh solid var(--crim);
+  box-shadow: 0 1.5cqh 4cqh rgba(0, 0, 0, .6); display: flex; flex-direction: column; align-items: center; overflow: hidden; transition: transform .8s var(--swing), opacity .4s, left .8s var(--swing); }
+.card img { flex: 1; width: 92%; min-height: 0; object-fit: contain; margin-top: 1cqh; }
+.card b { width: 100%; padding: .8cqh 0; background: var(--bone); color: var(--ink); text-align: center; font: italic 900 2.4cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; }
+.card small { position: absolute; left: .6cqw; top: .6cqh; font: italic 800 1.4cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; color: var(--red2); }
+#c0 { left: 8%; } #c1 { left: 62%; }
+.card.empty { border-style: dashed; background: transparent; box-shadow: none; } .card.empty b { background: transparent; color: var(--ash); }
+#res { left: 35%; top: 0; width: 19cqw; opacity: 0; transform: rotateY(90deg) scale(.6); }
+#res.on { opacity: 1; transform: none; transition: transform .7s var(--spring), opacity .2s; }
+#res.seam::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 3cqh; width: .5cqh; transform: translateX(-50%);
+  background: repeating-linear-gradient(var(--red) 0 1.2cqh, transparent 1.2cqh 2cqh); filter: drop-shadow(0 0 .6cqh var(--red)); }
+#res.odd img { animation: odd 2.4s steps(1) infinite; }
+@keyframes odd { 0%, 90% { filter: none; } 92% { filter: invert(1) hue-rotate(180deg); } 95% { transform: translateX(.6cqw); } }
+.arrow { position: absolute; left: 0; right: 0; bottom: -2cqh; text-align: center; font: italic 900 3.4cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; color: var(--red2); min-height: 4cqh; }
+/* A: orbit */
+.altar.orbit #c0 { animation: orbA 1.6s var(--swing) forwards; } .altar.orbit #c1 { animation: orbB 1.6s var(--swing) forwards; }
+@keyframes orbA { 40% { left: 30%; transform: translateY(-6cqh) rotate(-200deg) scale(.8); } 100% { left: 38%; transform: rotate(-720deg) scale(.1); opacity: 0; } }
+@keyframes orbB { 40% { left: 40%; transform: translateY(6cqh) rotate(200deg) scale(.8); } 100% { left: 38%; transform: rotate(720deg) scale(.1); opacity: 0; } }
+.burst { position: absolute; z-index: 9; left: 44%; top: 34%; width: 2cqw; height: 2cqw; border-radius: 50%; background: var(--bone); box-shadow: 0 0 0 0 var(--red); opacity: 0; pointer-events: none; }
+.burst.go { animation: burst .9s ease-out; }
+@keyframes burst { 0% { opacity: 1; box-shadow: 0 0 0 0 var(--red), 0 0 0 0 var(--red2); } 100% { opacity: 0; transform: scale(14); box-shadow: 0 0 0 2cqw transparent, 0 0 0 4cqw transparent; } }
+/* B: stitch */
+.thread { position: absolute; z-index: 10; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.thread path { fill: none; stroke: var(--red); stroke-width: .5; stroke-dasharray: 260; stroke-dashoffset: 260; filter: drop-shadow(0 0 .6px var(--red2)); }
+.altar.stitch .thread path { animation: sew 2s ease-in-out forwards; }
+@keyframes sew { to { stroke-dashoffset: 0; } }
+.altar.stitch #c0 { animation: foldA 2.8s var(--swing) forwards; } .altar.stitch #c1 { animation: foldB 2.8s var(--swing) forwards; }
+@keyframes foldA { 0% { left: 8%; } 30%, 70% { left: 28%; transform: none; opacity: 1; } 100% { left: 35%; transform: scaleX(0); opacity: 0; } }
+@keyframes foldB { 0% { left: 62%; } 30%, 70% { left: 44.5%; transform: none; opacity: 1; } 100% { left: 37%; transform: scaleX(0); opacity: 0; } }
+/* C: flicker */
+.altar.wrong { animation: wrong .9s steps(2) 2; }
+@keyframes wrong { 50% { filter: invert(1) hue-rotate(160deg) contrast(1.6); transform: translateX(.8cqw) skewX(-4deg); } }
+/* picker */
+.pickrow { position: absolute; z-index: 11; left: 32cqw; right: 3cqw; bottom: 3cqh; display: grid; grid-template-columns: repeat(6, 1fr); gap: .8cqw; }
+.pk { position: relative; aspect-ratio: 5 / 6; background: rgba(10, 3, 4, .8); border: .25cqh solid var(--clot); display: flex; flex-direction: column; align-items: center; overflow: hidden; transition: transform .2s var(--tick), border-color .15s; }
+.pk img { flex: 1; min-height: 0; width: 86%; object-fit: contain; }
+.pk span { width: 100%; padding: .4cqh 0; text-align: center; font: italic 800 1.6cqh/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; background: var(--deep); }
+.pk:hover, .pk:focus-visible { transform: translateY(-1cqh); border-color: var(--red2); }
+.pk[aria-pressed="true"] { border-color: var(--red); background: var(--clot); }
+.fuse { position: absolute; z-index: 12; right: 3cqw; top: 66cqh; padding: 1.2cqh 2.2cqw 1cqh; background: var(--red); color: var(--ink); font: italic 900 3cqh/1 var(--loud); letter-spacing: .18em; text-transform: uppercase;
+  clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
+.fuse[disabled] { background: var(--blood); color: var(--ash); cursor: default; }
+.after { position: absolute; z-index: 13; right: 3cqw; top: 66cqh; display: none; gap: .8cqw; }
+.after.on { display: flex; }
+.after button { padding: 1.1cqh 1.6cqw 1cqh; background: var(--deep); border: .2cqh solid var(--crim); font: italic 900 2.4cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; }
+.after button:hover { background: var(--bone); color: var(--ink); }
+@media (max-width: 720px) {
+  .liz { height: 40cqh; left: -6cqw; bottom: auto; top: 6cqh; opacity: .5; }
+  .line { max-width: 90cqw; left: 3cqw; right: 3cqw; font-size: 2cqh; }
+  .altar { left: 3cqw; top: 15cqh; height: 44cqh; } .card { width: 26cqw; } #res { width: 32cqw; left: 32%; } .card b { font-size: 1.8cqh; }
+  .pickrow { left: 3cqw; grid-template-columns: repeat(3, 1fr); } .pk { aspect-ratio: 5 / 4; }
+  .fuse, .after { top: 59cqh; right: 3cqw; } .fuse { font-size: 2.4cqh; } .after button { font-size: 1.9cqh; }
+}
+</style>
+</head>
+<body class="sol">
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Solstice + Equinox · demo 63 · Echoes</span>
+  <h1>The <span>fusion</span></h1>
+  <p>Fusing two Echoes in the Velvet Room is a menu today: pick two, press Fuse, the new card appears. This makes it a small ceremony, different in each game, and once in a long while it goes wrong.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F">
+    <i class="vr"></i>
+    <img class="liz" id="liz" src="" alt="Elizabeth">
+    <div class="line" id="line"><b>Elizabeth</b><span></span></div>
+    <div class="altar" id="alt">
+      <div class="card empty" id="c0"><small></small><img alt=""><b>?</b></div>
+      <div class="card empty" id="c1"><small></small><img alt=""><b>?</b></div>
+      <div class="card" id="res"><small>New</small><img alt=""><b></b></div>
+      <svg class="thread" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M30 20 L52 26 L30 32 L52 38 L30 44 L52 50 L30 56 L52 62 L30 68 L52 74"/></svg>
+      <i class="burst" id="burst"></i>
+      <div class="arrow" id="arrow"></div>
+    </div>
+    <div class="pickrow" id="pick"></div>
+    <button type="button" class="fuse" id="fuse" disabled>Fuse</button>
+    <div class="after" id="after"><button type="button" data-af="keep">Keep it</button><button type="button" data-af="again">Again</button></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cv"><span class="lbl">Ceremony</span>
+    <button type="button" data-v="A" aria-pressed="true">A · Solstice · the cards</button><button type="button" data-v="B" aria-pressed="false">B · Equinox · the thread</button><button type="button" data-v="C" aria-pressed="false">C · Accident</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>The same fusion rules as now (echoes.js: the arcana chart, inheritance, the preview); only the moment after Fuse changes. About two seconds, skippable with a click, and Short / Off in settings like Theurgy's.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>Solstice: the cards.</strong> Both cards rise, circle each other faster and faster and slam together in a burst; the new card turns over.</li>
+      <li><b class="opt">B</b><strong>Equinox: the thread.</strong> Elizabeth sews the two cards together with red thread (the Thread is already Equinox's motif); the new Echo comes out with a stitched seam down its card, kept on its Compendium page.</li>
+      <li><b class="opt">C</b><strong>Accident.</strong> About one fusion in twenty: the room glitches halfway and the result isn't the preview. Usually something a few levels stronger, sometimes an odd one. Solar can keep it or let it go (the two Echoes come back).</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none needed (Echo art, Elizabeth's faces, both Velvet Rooms). Optional, 2: a card-back for each game's Echo cards (Solstice pink, Equinox red with a thread border).</p>
+    <p><strong>Code: small (A, B), medium (C).</strong> A play-it overlay in echoes-ui.js between `fuse()` and the result panel, picking A or B by `FEMC_GAME_CONFIG.id`. C adds a roll in `X.fuse` (an accident table per arcana) and a Keep / Let go step that refunds both.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. A for Solstice and B for Equinox, or one look for both?<br>2. Accidents: yes, no, or only in Equinox (it fits the Well's wrongness)?<br>3. Should Elizabeth say a line every time, or only on a first fusion and accidents?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var EC = { sol: '../../assets/femc/battle/art/echoes/', eq: '../../assets/femc/equinox/art/echoes/' };
+  var SETS = {
+    sol: { pick: ['kappa', 'tengu', 'kodama', 'nekomata', 'tanuki', 'raijin'], res: ['kamaitachi', 'susanoo', 'kaguya', 'jorogumo'], odd: 'jorogumo', liz: 'elizabeth/happy', lizO: 'elizabeth/serious' },
+    eq: { pick: ['gotgam', 'kkachi', 'daltokki', 'dukkeobi', 'eopsin', 'jowangshin'], res: ['munsin', 'cheuksin', 'seongju', 'teoju'], odd: 'byeoljubu', liz: 'elizabeth-equinox/neutral', lizO: 'elizabeth-equinox/surprised' }
+  };
+  var LINES = {
+    sol: ['Bring me two, and I’ll show you a third.', 'Watch closely. It’s over before you blink.', 'There. Introduce yourselves.'],
+    eq: ['Two answers to one question. Hold still, I’ll sew them shut.', 'Mind your fingers. The thread is hungry tonight.', 'There. It will hold. It always holds.'],
+    odd: ['Oh.', '…That isn’t what I asked for. Shall we keep it anyway?']
+  };
+  var ARC = ['Fool', 'Magician', 'Priestess', 'Empress', 'Emperor', 'Hierophant', 'Lovers', 'Chariot', 'Justice', 'Hermit', 'Fortune', 'Strength'];
+  var w = 'sol', v = 'A', sel = [], busy = false, T = [];
+  var nm = function (id) { return id.charAt(0).toUpperCase() + id.slice(1).replace(/_/g, ' '); };
+  var $ = function (id) { return document.getElementById(id); };
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function say(t) { $('line').querySelector('span').textContent = t; }
+  function setCard(el, id, lvl) {
+    el.classList.toggle('empty', !id);
+    el.querySelector('img').src = id ? EC[w] + id + '.webp' : '';
+    el.querySelector('img').style.visibility = id ? '' : 'hidden';
+    el.querySelector('b').textContent = id ? nm(id) : '?';
+    el.querySelector('small').textContent = id ? (el.id === 'res' ? 'New · Lv ' + lvl : ARC[SETS[w].pick.indexOf(id)] + ' · Lv ' + lvl) : '';
+  }
+  function result() { var a = SETS[w].pick.indexOf(sel[0]), b = SETS[w].pick.indexOf(sel[1]); return SETS[w].res[(a + b) % SETS[w].res.length]; }
+  function reset() {
+    T.forEach(clearTimeout); T = []; busy = false; sel = [];
+    document.body.classList.toggle('sol', w === 'sol');
+    $('liz').src = '../../assets/femc/portraits/' + SETS[w].liz + '.webp';
+    say(LINES[w][0]);
+    $('pick').innerHTML = SETS[w].pick.map(function (id) { return '<button type="button" class="pk" data-id="' + id + '" aria-pressed="false"><img src="' + EC[w] + id + '.webp" alt=""><span>' + nm(id) + '</span></button>'; }).join('');
+    ['c0', 'c1'].forEach(function (c) { var el = $(c); el.style.cssText = ''; setCard(el, null); });
+    $('res').className = 'card'; $('alt').className = 'altar'; $('arrow').textContent = ''; $('after').classList.remove('on'); $('fuse').style.display = ''; $('fuse').disabled = true;
+  }
+  function paintSel() {
+    $('pick').querySelectorAll('.pk').forEach(function (b) { b.setAttribute('aria-pressed', sel.indexOf(b.dataset.id) > -1); });
+    setCard($('c0'), sel[0], 6 + SETS[w].pick.indexOf(sel[0]) * 4); setCard($('c1'), sel[1], 6 + SETS[w].pick.indexOf(sel[1]) * 4);
+    $('fuse').disabled = sel.length < 2;
+    $('arrow').textContent = sel.length === 2 ? '→ ' + nm(result()) : '';
+  }
+  function later(ms, fn) { T.push(setTimeout(fn, RM.matches ? 50 : ms)); }
+  function fuse() {
+    if (busy || sel.length < 2) return; busy = true; $('fuse').style.display = 'none'; $('arrow').textContent = '';
+    var odd = v === 'C', out = odd ? SETS[w].odd : result(), alt = $('alt'), stitch = w === 'eq', dur = stitch ? 2800 : 1600;
+    say(LINES[w][1]);
+    alt.classList.add(stitch ? 'stitch' : 'orbit');
+    if (odd) later(dur * .45, function () { alt.classList.add('wrong'); say(LINES.odd[0]); $('liz').src = '../../assets/femc/portraits/' + SETS[w].lizO + '.webp'; });
+    later(dur, function () {
+      var b = $('burst'); b.classList.remove('go'); void b.offsetWidth; b.classList.add('go');
+      var r = $('res'); setCard(r, out, 30); r.className = 'card on' + (stitch ? ' seam' : '') + (odd ? ' odd' : '');
+      say(odd ? LINES.odd[1] : LINES[w][2]);
+      $('arrow').textContent = odd ? 'Accident · ' + nm(out) + ' (not ' + nm(result()) + ')' : nm(out) + ' · registered';
+      $('after').classList.add('on'); $('after').querySelector('[data-af=keep]').textContent = odd ? 'Keep it' : 'Done';
+    });
+  }
+  $('pick').addEventListener('click', function (e) {
+    var b = e.target.closest('.pk'); if (!b || busy) return; var id = b.dataset.id, i = sel.indexOf(id);
+    if (i > -1) sel.splice(i, 1); else { if (sel.length === 2) sel.shift(); sel.push(id); }
+    paintSel();
+  });
+  $('fuse').addEventListener('click', fuse);
+  $('after').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-af]'); if (!b) return;
+    if (b.dataset.af === 'keep' && v === 'C') { say('Wise. Or brave. I can never tell which with you.'); b.parentNode.classList.remove('on'); T.push(setTimeout(reset, 1800)); }
+    else reset();
+  });
+  $('cv').addEventListener('click', function (e) {
+    var t = e.target.closest('[data-v]'); if (!t) return; v = t.dataset.v;
+    if (v === 'A') w = 'sol'; else if (v === 'B') w = 'eq';
+    this.querySelectorAll('[data-v]').forEach(function (x) { x.setAttribute('aria-pressed', x === t); }); reset();
+  });
+  reset();
+})();
+</script>
+</body>
+</html>

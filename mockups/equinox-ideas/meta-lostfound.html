@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lost Property</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Demo 92, menus, collecting and presentation. A collection that is also a mystery: things
+     found in the Well (a ribbon, a glove, a music box, a train pass dated tomorrow…) are tagged and kept in a pigeonhole cabinet
+     in the dorm. Each has a handwritten tag, where it was found, and clues to its owner gathered by asking around town; return it
+     for a small line and a thank-you. Some can't be returned, and one comes back by itself. "Found tonight" plays the tagging.
+     Inspiration: a museum-donation collection (bring it in, see it on the shelf), survival-horror file and item boxes, and the
+     haunted-object lists of ghost-photography games. Spoiler-free: invented objects, owners are townspeople or unknown.
+     Art used as itself: the Equinox dorm hallway backdrop. Objects are drawn stand-ins (art to make). No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.frame { background: #0b0304; }
+.wall { position: absolute; inset: 0; background: url(../../assets/femc/bg/eqx-iwatodaidorm-hallway.webp) center / cover; filter: brightness(.22) saturate(.6); }
+.cab { position: absolute; z-index: 2; left: 3cqw; top: 6cqh; width: 54cqw; height: 86cqh; padding: 1.6cqh 1.2cqw 2cqh; background: linear-gradient(#2a1110, #1a0907); border: .8cqh solid #120504; box-shadow: 0 3cqh 6cqh rgba(0, 0, 0, .8);
+  display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: auto repeat(3, 1fr); gap: 1.2cqh .8cqw; }
+.cab h4 { grid-column: 1 / -1; margin: 0; text-align: center; font: italic 900 2.4cqh/1 var(--loud); letter-spacing: .5em; text-transform: uppercase; color: #c8a99a; }
+.hole { position: relative; background: #0c0403; box-shadow: inset 0 1.4cqh 2cqh rgba(0, 0, 0, .9); border: .25cqh solid #3a1a14; display: grid; place-items: center; overflow: hidden; transition: border-color .2s; }
+.hole:hover, .hole.on { border-color: var(--red); }
+.hole svg { width: 70%; height: 70%; transition: transform .3s var(--spring); filter: drop-shadow(0 .6cqh .6cqh rgba(0, 0, 0, .8)); }
+.hole:hover svg, .hole.on svg { transform: translateY(-.6cqh) scale(1.06); }
+.hole.empty svg { opacity: 0; }
+.hole.empty::after { content: "?"; font: italic 900 5cqh/1 var(--loud); color: #2e1410; }
+.hole .tg { position: absolute; left: 6%; bottom: 6%; padding: .2cqh .5cqw; background: #efe3cf; color: #2a0f0c; font: 700 1.5cqh/1 "Caveat", cursive; transform: rotate(-6deg); }
+.hole .tg.r { background: var(--red); color: var(--ink); }
+.hole.ret svg { opacity: .25; }
+.hole.ret .tg { background: #3a1a14; color: #c8a99a; }
+.hole.slide svg { animation: slide .7s var(--spring); } @keyframes slide { from { transform: translateY(-20cqh) rotate(-20deg); opacity: 0; } }
+
+.det { position: absolute; z-index: 3; right: 3cqw; top: 6cqh; width: 37cqw; height: 86cqh; display: flex; flex-direction: column; }
+.det .obj { position: relative; height: 34cqh; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 60%, rgba(143, 11, 31, .35), transparent 70%); }
+.det .obj svg { height: 82%; width: auto; animation: turn 6s ease-in-out infinite alternate; } @keyframes turn { from { transform: rotate(-4deg); } to { transform: rotate(4deg) translateY(-1cqh); } }
+.det .tag { align-self: flex-start; margin: -2cqh 0 1cqh 2cqw; padding: 1cqh 1.4cqw 1cqh 2.4cqw; background: #efe3cf; color: #2a0f0c; font: 700 3.4cqh/1.05 "Caveat", cursive; transform: rotate(-3deg);
+  clip-path: polygon(10% 0, 100% 0, 100% 100%, 10% 100%, 0 50%); position: relative; }
+.det .tag::before { content: ""; position: absolute; left: 3.5%; top: 42%; width: 1.2cqh; height: 1.2cqh; border-radius: 50%; background: #0b0304; }
+.det h3 { margin: .4cqh 0 .2cqh; font: italic 900 5cqh/.95 var(--loud); text-transform: uppercase; }
+.det .where { font: italic 800 1.9cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--red2); }
+.det p { margin: 1.2cqh 0 0; font: 500 2.3cqh/1.4 var(--body); color: #e4d6d0; }
+.clues { margin: 1.2cqh 0 0; padding: 0; list-style: none; }
+.clues li { margin: .7cqh 0; padding-left: 1.6cqw; border-left: .3cqw solid var(--crim); font: 500 2.1cqh/1.35 var(--body); }
+.clues li.no { color: #6a5654; border-color: var(--blood); }
+.acts { margin-top: auto; display: flex; gap: .8cqw; }
+.acts button { flex: 1; padding: 1.3cqh 1cqw 1.1cqh; font: italic 900 2.4cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; background: var(--deep); border: .2cqh solid var(--clot); text-align: center;
+  clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%); }
+.acts button:hover:not(:disabled) { background: var(--red); color: var(--ink); border-color: var(--red); }
+.acts button:disabled { opacity: .35; cursor: default; }
+.say { margin-top: 1.2cqh; min-height: 6cqh; font: italic 600 2.2cqh/1.35 var(--body); color: var(--red2); }
+.count { position: absolute; z-index: 4; left: 3cqw; bottom: 1.4cqh; font: 600 1.6cqh/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--ash); }
+.stand { position: absolute; z-index: 4; right: 3cqw; bottom: 1.4cqh; font: 600 1.4cqh/1 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--red2); border: .15cqh dashed var(--red2); padding: .4cqh .6cqw; }
+@media (max-width: 720px) {
+  .cab { left: 3cqw; right: 3cqw; width: auto; top: 2cqh; height: 44cqh; } .cab h4 { font-size: 1.6cqh; }
+  .det { left: 3cqw; right: 3cqw; width: auto; top: 48cqh; height: 49cqh; } .det .obj { height: 12cqh; } .det h3 { font-size: 3.2cqh; } .det .tag { font-size: 2.2cqh; margin-top: 0; }
+  .det p, .clues li { font-size: 1.7cqh; } .acts button { font-size: 1.7cqh; } .say { font-size: 1.7cqh; min-height: 3cqh; } .stand, .count { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .det .obj svg { animation: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 92 · collecting</span>
+  <h1>Lost <span>property</span></h1>
+  <p>Things turn up in the Well that belong to someone. Solar tags them and keeps them in a cabinet in the dorm, asks around town, and gives back what she can. Not everything can be given back.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F">
+    <i class="wall"></i>
+    <div class="cab" id="cab"><h4>Lost property · Iwatodai Dorm</h4></div>
+    <div class="det" id="det">
+      <div class="obj" id="obj"></div><span class="tag" id="tag"></span>
+      <span class="where" id="where"></span><h3 id="nm"></h3><p id="ds"></p><ul class="clues" id="cl"></ul>
+      <div class="say" id="say" aria-live="polite"></div>
+      <div class="acts"><button type="button" id="ask">Ask around</button><button type="button" id="ret">Return it</button></div>
+    </div>
+    <span class="count" id="count"></span><span class="stand">Objects are drawn stand-ins · art to make</span>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl"><span class="lbl">Try</span><button type="button" id="found">Found tonight ›</button><button type="button" id="next">The next night ›</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>A Records page that fills up like a museum: twelve to thirty objects across the year, found in the Well's event rooms and dropped by the Worn. Each is tagged in Solar's hand with where and when. Asking around (a free option at the places in town where the clues point) narrows down whose it is; returning it gives a short line and sometimes a small thank-you (an item, a discount, a text).</p>
+    <ul>
+      <li><b class="opt">✓</b><strong>Most go home.</strong> The ribbon, the glove, the crane: small kindnesses that make the town feel lived in.</li>
+      <li><b class="opt">?</b><strong>Some can't.</strong> The scratched name tag, the watch at 0:00, the key that fits no door. They stay on the shelf all year.</li>
+      <li><b class="opt">!</b><strong>One comes back.</strong> Return the music box and, a night later, it's in its hole again with a new tag nobody wrote. Try "Return it" on the music box, then "The next night".</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art (12 to 30):</strong> each object as a small transparent painted picture, lit from one side (a red ribbon, a single glove, a wind-up music box, a fishing float, a train pass, a cassette, a paper crane, a library card, a cracked watch, a pressed camellia, a key on red string, a scratched name tag). One painted cabinet of pigeonholes (transparent openings) is optional.</p>
+    <p><strong>Code: medium.</strong> A data list (object, where found, clues with their places, owner, return line, reward), a find hook in the Well's event rooms, "Ask around" as an option at the clue's place, and the Records page.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Yes as a collection? About how many: 12, 20 or 30?<br>2. Rewards for returning: just the line, or small things (an item, a discount)?<br>3. Should a few belong to people Solar knows (a party member's lost thing as a tiny link moment)?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var S = 'stroke="#f6efe9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+  var SVG = {
+    ribbon: '<svg viewBox="0 0 100 100"><path d="M50 50 L20 30 Q12 50 20 70 Z M50 50 L80 30 Q88 50 80 70 Z" fill="#c8102e" ' + S + '/><path d="M46 52 L38 90 M54 52 L62 90" ' + S + ' fill="none"/><circle cx="50" cy="50" r="6" fill="#8f0b1f" ' + S + '/></svg>',
+    tag: '<svg viewBox="0 0 100 100"><rect x="14" y="34" width="72" height="32" rx="4" fill="#d8ccbf" ' + S + '/><path d="M24 46 L76 54 M24 54 L70 46 M30 50 L66 50" stroke="#8f0b1f" stroke-width="3"/></svg>',
+    musicbox: '<svg viewBox="0 0 100 100"><rect x="18" y="44" width="64" height="38" rx="3" fill="#5a1a16" ' + S + '/><path d="M18 44 L26 26 L90 26 L82 44" fill="#7a2a20" ' + S + '/><path d="M82 62 L94 62 M94 56 L94 68" ' + S + ' fill="none"/></svg>',
+    glove: '<svg viewBox="0 0 100 100"><path d="M34 88 L32 46 L30 22 Q34 16 38 22 L40 42 L42 16 Q46 10 50 16 L50 42 L54 18 Q58 12 62 18 L60 44 L66 26 Q70 22 72 28 L68 56 L74 50 Q80 48 78 56 L66 88 Z" fill="#2a2a2a" ' + S + '/></svg>',
+    float: '<svg viewBox="0 0 100 100"><path d="M50 8 L50 30" ' + S + '/><ellipse cx="50" cy="50" rx="16" ry="22" fill="#c8102e" ' + S + '/><path d="M34 50 L66 50" ' + S + '/><path d="M50 72 L50 92" ' + S + '/></svg>',
+    pass: '<svg viewBox="0 0 100 100"><rect x="12" y="28" width="76" height="46" rx="5" fill="#e8ddd0" ' + S + '/><path d="M22 42 L60 42 M22 52 L50 52" stroke="#2a0f0c" stroke-width="3"/><text x="22" y="68" font-size="10" font-family="Barlow Condensed" font-weight="800" fill="#c8102e">VALID TOMORROW</text></svg>',
+    tape: '<svg viewBox="0 0 100 100"><rect x="12" y="26" width="76" height="50" rx="4" fill="#1a1a1a" ' + S + '/><rect x="22" y="32" width="56" height="16" fill="#efe3cf"/><circle cx="36" cy="60" r="7" fill="none" ' + S + '/><circle cx="64" cy="60" r="7" fill="none" ' + S + '/><path d="M26 40 Q40 36 56 42" stroke="#8f0b1f" stroke-width="2.5" fill="none"/></svg>',
+    crane: '<svg viewBox="0 0 100 100"><path d="M10 56 L50 46 L90 30 L62 54 L84 70 L50 62 L30 72 Z" fill="#c8102e" ' + S + '/><path d="M50 46 L50 62" ' + S + '/></svg>',
+    card: '<svg viewBox="0 0 100 100"><rect x="20" y="16" width="60" height="70" rx="3" fill="#d8ccbf" ' + S + '/><path d="M30 30 L70 30 M30 42 L70 42 M30 54 L70 54 M30 66 L70 66" stroke="#8f0b1f" stroke-width="2"/><text x="44" y="51" font-size="9" fill="#2a0f0c" font-family="Barlow Condensed">1999</text></svg>',
+    watch: '<svg viewBox="0 0 100 100"><path d="M40 10 L60 10 L58 26 L42 26 Z M40 90 L60 90 L58 74 L42 74 Z" fill="#3a1a14" ' + S + '/><circle cx="50" cy="50" r="24" fill="#efe3cf" ' + S + '/><path d="M50 50 L50 30" stroke="#c8102e" stroke-width="3.5"/><path d="M36 38 L48 56 L44 66" stroke="#2a0f0c" stroke-width="1.5" fill="none"/></svg>',
+    camellia: '<svg viewBox="0 0 100 100"><g fill="#a00f26" ' + S + '><circle cx="50" cy="34" r="14"/><circle cx="34" cy="50" r="14"/><circle cx="66" cy="50" r="14"/><circle cx="40" cy="66" r="14"/><circle cx="60" cy="66" r="14"/></g><circle cx="50" cy="52" r="8" fill="#e8c34a"/></svg>',
+    key: '<svg viewBox="0 0 100 100"><path d="M10 14 Q30 40 40 44" stroke="#c8102e" stroke-width="3" fill="none"/><circle cx="46" cy="48" r="10" fill="none" ' + S + '/><path d="M53 55 L84 86 M72 74 L64 82 M78 80 L72 86" ' + S + ' fill="none"/></svg>'
+  };
+  var IT = [
+    { k: 'ribbon', n: 'A red hair ribbon', t: 'Ribbon · 4/27', w: 'Well · Doorstep, 3F', d: 'Silk, tied and untied a lot. One end is cut clean.', clues: ['Gekkoukan: "A first-year in the archery club lost one in spring."', 'Archery range: she ties her hair back before every round.'], owner: 'A first-year at the archery range', line: 'She held it a long time before she said thank you. "I was sure I lost it in the gym."' },
+    { k: 'tag', n: 'A scratched name tag', t: 'Name tag ?', w: 'Well · Doorstep, 5F', d: 'A Gekkoukan name tag. Every letter is scratched out, hard, from the back.', clues: ['Faculty office: no student reported one missing.', 'Nobody’s name fits the space left.'], owner: '', line: '' },
+    { k: 'musicbox', n: 'A music box', t: 'Music box', w: 'Well · the field, 9F', d: 'It still winds. Nobody in the party will say what it played.', clues: ['Antique shop: "Not one of mine. Nobody in town sells those."', 'Its key fits no box but this one.'], owner: 'The antique shop will hold it', line: 'The shopkeeper set it on the high shelf. "It can wait here."', back: 1 },
+    { k: 'glove', n: 'One glove', t: 'Glove (L)', w: 'Well · the field, 11F', d: 'A work glove, left hand, cracked across the palm. Smells like bread.', clues: ['Bakery: the delivery boy has worn one glove since May.'], owner: 'The bakery’s delivery boy', line: '"I thought the dog took it." He gave her a bun for the road.' },
+    { k: 'float', n: 'A fishing float', t: 'Float', w: 'Well · the water, 15F', d: 'Red and white, a little chipped, still dry.', clues: ['Fishing pier: an old man fishes there every morning.', 'He paints his floats himself.'], owner: 'The old man at the pier', line: 'He turned it in his fingers. "Thirty years I’ve had this one."' },
+    { k: 'pass', n: 'A train pass', t: 'Pass, valid tmrw', w: 'Well · the water, 16F', d: 'A monorail pass, valid tomorrow. It says tomorrow every day.', clues: ['Station: the name on it isn’t in their records.', 'It changes date at midnight. She stayed up to watch.'], owner: '', line: '' },
+    { k: 'tape', n: 'A cassette', t: 'Tape (mine?)', w: 'Well · the stage, 19F', d: 'The label is in Solar’s handwriting. She doesn’t remember writing it.', clues: ['The dorm has no tape deck.'], owner: '', line: '' },
+    { k: 'crane', n: 'A paper crane', t: 'Crane', w: 'Well · Doorstep, 6F', d: 'Folded from a page of a maths workbook. The answers are wrong.', clues: ['Shrine playground: a boy folds cranes on the bench after school.'], owner: 'A boy at the shrine playground', line: 'He fixed one of the answers, then gave it back to her. "You keep it."' },
+    { k: 'watch', n: 'A wristwatch', t: 'Watch 0:00', w: 'Well · the field, 12F', empty: 1 },
+    { k: 'camellia', n: 'A pressed camellia', t: 'Camellia', w: 'Well · the house, 21F', empty: 1 },
+    { k: 'key', n: 'A key on red string', t: 'Key', w: 'Well · the house, 22F', empty: 1 },
+    { k: 'card', n: 'A library card', t: 'Library card', w: 'Well · the stage, 18F', empty: 1 }
+  ];
+  IT[8].d = 'Stopped at 0:00. Wind it and it runs, until you look away.'; IT[8].clues = ['Watch repair, Port Island: "That’s not broken."']; IT[8].owner = '';
+  IT[9].d = 'Flattened between two pages, still red.'; IT[9].clues = ['The old house with the garden has camellias like it.']; IT[9].owner = 'The house with the camellias'; IT[9].line = 'Nobody answered the gate. She left it on the step, under a stone.';
+  IT[10].d = 'Brass, warm from somewhere.'; IT[10].clues = ['It fits no door in the dorm.', 'It fits no door at school.']; IT[10].owner = '';
+  IT[11].d = 'Gekkoukan library. Last stamped years ago.'; IT[11].clues = ['Library: the name was never on their list.']; IT[11].owner = '';
+  var cab = document.getElementById('cab'), sel = 0, st = IT.map(function (x) { return { clues: 0, ret: false, gone: false, newTag: '' }; });
+  IT.forEach(function (x, i) { cab.insertAdjacentHTML('beforeend', '<button type="button" class="hole' + (x.empty ? ' empty' : '') + '" data-i="' + i + '" aria-label="' + (x.empty ? 'Empty' : x.n) + '">' + SVG[x.k] + (x.empty ? '' : '<span class="tg">' + x.t + '</span>') + '</button>'); });
+  function holes() { return cab.querySelectorAll('.hole'); }
+  function paint() {
+    var x = IT[sel], s = st[sel], h = holes();
+    h.forEach(function (e, k) { e.classList.toggle('on', k === sel); e.classList.toggle('ret', st[k].ret && !st[k].gone); });
+    var empty = h[sel].classList.contains('empty');
+    document.getElementById('obj').innerHTML = empty ? '' : SVG[x.k];
+    document.getElementById('tag').textContent = empty ? '' : (s.newTag || x.t);
+    document.getElementById('tag').style.visibility = empty ? 'hidden' : '';
+    document.getElementById('where').textContent = empty ? 'Not found yet' : 'Found · ' + x.w;
+    document.getElementById('nm').textContent = empty ? 'An empty hole' : x.n;
+    document.getElementById('ds').textContent = empty ? 'Something will go here. The tag hasn’t been written.' : x.d;
+    document.getElementById('cl').innerHTML = empty ? '' : x.clues.map(function (c, k) { return k < s.clues ? '<li>' + c + '</li>' : '<li class="no">A clue, somewhere in town.</li>'; }).join('');
+    document.getElementById('ask').disabled = empty || s.clues >= x.clues.length || s.ret;
+    var can = !empty && !s.ret && s.clues >= x.clues.length && !!x.owner;
+    document.getElementById('ret').disabled = !can;
+    document.getElementById('ret').textContent = s.ret ? 'Returned' : x.owner || empty ? 'Return it' : 'Nobody to return it to';
+    if (!empty && s.clues >= x.clues.length && !x.owner && !s.ret) document.getElementById('ret').disabled = true;
+    var got = st.filter(function (q, k) { return !holes()[k].classList.contains('empty'); }).length, back = st.filter(function (q) { return q.ret; }).length;
+    document.getElementById('count').textContent = got + ' kept · ' + back + ' returned · ' + (IT.length - got) + ' not found yet';
+  }
+  function say(t) { document.getElementById('say').textContent = t; }
+  cab.addEventListener('click', function (e) { var b = e.target.closest('.hole'); if (!b) return; sel = +b.dataset.i; say(''); paint(); });
+  document.getElementById('ask').addEventListener('click', function () { st[sel].clues++; say('(She asks around.)'); paint(); });
+  document.getElementById('ret').addEventListener('click', function () {
+    var x = IT[sel]; st[sel].ret = true; holes()[sel].querySelector('.tg').textContent = 'Returned'; say(x.owner + ': ' + x.line); paint();
+  });
+  document.getElementById('found').addEventListener('click', function () {
+    var i = IT.findIndex(function (x, k) { return holes()[k].classList.contains('empty'); }); if (i < 0) { say('The cabinet is full. (Plenty more in the real game.)'); return; }
+    var h = holes()[i]; h.classList.remove('empty'); h.insertAdjacentHTML('beforeend', '<span class="tg r">' + IT[i].t + '</span>'); h.classList.add('slide');
+    sel = i; st[i].clues = 0; say('(Solar writes the tag and slides it in.)'); paint();
+    setTimeout(function () { h.classList.remove('slide'); var t = h.querySelector('.tg'); if (t) t.classList.remove('r'); }, 2400);
+  });
+  document.getElementById('next').addEventListener('click', function () {
+    var mb = 2, h = holes()[mb];
+    if (st[mb].ret && !st[mb].gone) {
+      st[mb].ret = false; st[mb].gone = false; st[mb].newTag = 'Yours'; h.classList.remove('ret'); h.querySelector('.tg').textContent = 'Yours'; h.querySelector('.tg').classList.add('r'); h.classList.add('slide');
+      sel = mb; say('(The music box is back in its hole. The new tag isn’t in her handwriting.)'); paint();
+      setTimeout(function () { h.classList.remove('slide'); }, 900);
+    } else say('(A quiet night. Nothing new on the shelf.)');
+  });
+  st[0].clues = 1; paint();
+})();
+</script>
+</body>
+</html>

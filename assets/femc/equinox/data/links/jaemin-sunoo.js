@@ -609,8 +609,8 @@
       { s: 'jaemin', f: 'neutral', t: "Quarter to five. The guesthouse kitchen. I'll set four alarms. I'll set five. Would you come?" },
       { s: 'solar', f: 'neutral', t: "Quarter to five." },
       { s: 'jaemin', f: 'neutral', t: "...Twice now. Twice somebody's said that to me and meant it." },
-      { place: 'Kirijo Guesthouse · Kitchen', time: 'Early Morning', bg: 'kirijo-guesthouse-lobby', music: 'night' },
-      // BG: kirijo-guesthouse-kitchen-dark — a small old-fashioned guesthouse kitchen before dawn in winter, one hanging lamp lit over a wooden counter with three stools, a handwritten paper sign taped to the inside of a door, a black window, a back door with a frosted glass pane.
+      { place: 'Kirijo Guesthouse · Kitchen', time: 'Early Morning', bg: 'kirijo-guesthouse-kitchen-dark', music: 'night' },
+      // BG: kirijo-guesthouse-kitchen-dark (in, art batch 206, Nov 29) — a small old-fashioned guesthouse kitchen before dawn in winter, one hanging lamp lit over a wooden counter with three stools, a handwritten paper sign taped to the inside of a door, a black window, a back door with a frosted glass pane.
       { n: "At a quarter to five the guesthouse was black and silent from the gate to the roof, and cold in the way of old buildings with the heating off, the cold coming up out of the floorboards through her socks. The kitchen was the only room lit. One lamp over the counter. The kettle. The radio on very low, a man reading the weather for somewhere far away." },
       { ifFlag: 'eqx-js-five', then: [
         { n: "The sign was on the door, the printer paper gone soft and grey at the corners from three months of being pushed against: *YEOBO'S (TEMPORARY). OPEN 5–7. NO RESERVATIONS.* And under it *ask about our loyalty program*, and under that, newer, in Sunoo's round letters with a star, *CLOSED SUNDAYS (I SLEEP)*. On the wall behind the counter, in black marker, very big, *JAEMIN — FIRST*, with the star." }
@@ -682,7 +682,7 @@
           { s: 'sunoo', f: 'sad', t: "I'd have opened it. In the end. You know that. If you hadn't. I was going to open it." }
         ] }
       ] },
-      { place: 'Kirijo Guesthouse · Kitchen', time: 'Dawn', bg: 'kirijo-guesthouse-lobby', music: 'tender', soft: true },
+      { place: 'Kirijo Guesthouse · Kitchen', time: 'Dawn', bg: 'kirijo-guesthouse-kitchen-dark', music: 'tender', soft: true },
       { n: "At half past six it got light, the way it got light in November, gray and slow and late, the yard coming up out of the dark one bin at a time. Jaemin opened the back door." },
       { n: "There was a white box on the step. Tied with string. Three rice cakes in it, round and pale, dusted so fine it was like powder, and on the lid in the heavy pressed hand, *for the café*." },
       { n: "Jaemin picked it up and carried it down the yard to the bins and stood over them with it the way he had in August. Solar watched from the doorway. This time he didn't stand there long. He dropped it in, and put the lid on, and put both hands flat on the lid, and leaned on it a moment with his head down, as if he were holding something in." },

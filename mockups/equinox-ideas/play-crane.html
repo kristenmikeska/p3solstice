@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crane Game</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Card 70 (minigames): the crane game at Game Panic, Solstice. Hold to slide the claw, let go
+     to drop it; the claw grips, maybe slips, and carries the prize to the chute. ¥100 a try. Whoever came along reacts, gives a
+     tip, or takes a turn; a won prize goes on Solar's shelf or to them as a gift. Pulled from games: the UFO catchers in the
+     Yakuza series' arcades (one-shot hold-to-move, slippery grips, prizes nudged closer by failed tries). Solstice look: pink
+     and black. Art used as itself: Game Panic's backdrop, the goods pictures (Koromaru and Solar plushes, acrylic stands) and
+     scene faces. ART TO MAKE is labelled (more plushes). No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+/* Solstice: pink and black (Kat, Oct 31: no gold-heavy, purple, indigo, blue or green UI) */
+:root { --ink: #0c0309; --deep: #14070f; --blood: #2a0f22; --clot: #4a1838; --crim: #b2437f; --red: #ff4f9e; --red2: #ff8cc0; --bone: #fff4f9; --ash: #d9a9c0; }
+.frame { user-select: none; -webkit-user-select: none; touch-action: none; }
+.frame .vig { background: radial-gradient(ellipse at 50% 45%, transparent 50%, rgba(12, 3, 9, .75)); }
+.bg { position: absolute; inset: -2%; background: url(../../assets/femc/bg/gamepanic-inside.webp) center / cover; filter: brightness(.45) saturate(1.1) blur(.3cqh); }
+/* the machine */
+.mac { position: absolute; z-index: 2; left: 30cqw; top: 4cqh; width: 46cqw; height: 92cqh; background: linear-gradient(var(--clot), var(--deep)); border-radius: 3cqh 3cqh 1cqh 1cqh; box-shadow: 0 0 6cqh rgba(255, 79, 158, .35); padding: 7cqh 2cqw 2cqh; }
+.mac::before { content: "SUN PRIZE"; position: absolute; left: 0; right: 0; top: 1.4cqh; text-align: center; font: italic 900 4cqh/1 var(--loud); letter-spacing: .3em; color: var(--bone); text-shadow: 0 0 1.5cqh var(--red); animation: neon 3s steps(1) infinite; }
+@keyframes neon { 92% { opacity: 1; } 94% { opacity: .3; } 96% { opacity: 1; } }
+.glass { position: relative; height: 72cqh; background: linear-gradient(160deg, rgba(255, 244, 249, .1), rgba(255, 79, 158, .06) 40%, rgba(12, 3, 9, .4)); border: .4cqh solid var(--red2); overflow: hidden; }
+.glass::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .12) 34%, transparent 40%); pointer-events: none; }
+.chute { position: absolute; left: 0; bottom: 0; width: 15%; height: 30%; border-right: .4cqh solid var(--red2); border-top: .4cqh solid var(--red2); background: repeating-linear-gradient(45deg, rgba(255, 79, 158, .2) 0 1cqh, transparent 1cqh 2cqh); }
+.chute b { position: absolute; left: 0; right: 0; top: 30%; text-align: center; font: italic 900 2cqh/1 var(--loud); letter-spacing: .1em; color: var(--red2); }
+.floor { position: absolute; left: 15%; right: 0; bottom: 0; height: 12%; background: linear-gradient(var(--crim), var(--clot)); }
+.prize { position: absolute; bottom: 9%; width: 20%; transform: translateX(-50%) rotate(var(--r, 0deg)); transform-origin: 50% 100%; transition: left .5s var(--swing); }
+.prize img, .prize .stand { width: 100%; height: auto; filter: drop-shadow(0 .6cqh .6cqh rgba(0, 0, 0, .5)); }
+.prize .stand { aspect-ratio: 1; border-radius: 40% 40% 30% 30%; background: var(--c, #fff); display: grid; place-items: center; font: italic 900 2cqh/1 var(--loud); color: var(--ink); text-align: center; border: .3cqh dashed var(--ink); }
+.prize.held { transition: none; }
+.prize.gone { opacity: 0; transition: opacity .3s; }
+.claw { position: absolute; top: 0; width: 12%; margin-left: -6%; pointer-events: none; }
+.claw .rope { width: .5cqh; margin: 0 auto; background: var(--ash); height: var(--rope, 4cqh); }
+.claw .hd { position: relative; height: 5cqh; }
+.claw .hd::before { content: ""; position: absolute; left: 25%; right: 25%; top: 0; height: 2cqh; background: var(--bone); border-radius: .6cqh; }
+.claw .hd i { position: absolute; top: 1.6cqh; width: 40%; height: 4.5cqh; border: .6cqh solid var(--bone); border-top: 0; transition: transform .3s; }
+.claw .hd i.l { left: 2%; border-right: 0; border-radius: 0 0 0 2cqh; transform-origin: 100% 0; transform: rotate(var(--o, 22deg)); }
+.claw .hd i.r { right: 2%; border-left: 0; border-radius: 0 0 2cqh 0; transform-origin: 0 0; transform: rotate(calc(var(--o, 22deg) * -1)); }
+.panel { display: flex; justify-content: space-between; align-items: center; margin-top: 1.4cqh; gap: 1cqw; }
+.btn { flex: 1; padding: 1.6cqh 0 1.3cqh; border-radius: 1cqh; background: var(--red); color: var(--ink); text-align: center; font: italic 900 2.8cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; box-shadow: 0 .7cqh 0 var(--crim); }
+.btn:active, .btn.on { transform: translateY(.5cqh); box-shadow: 0 .2cqh 0 var(--crim); }
+.btn.cue { background: var(--bone); box-shadow: 0 0 2cqh var(--red2), 0 .2cqh 0 var(--crim); }
+.btn[disabled] { opacity: .45; }
+.coin { font: 700 2.2cqh/1 var(--body); color: var(--bone); white-space: nowrap; }
+/* companion */
+.mate { position: absolute; z-index: 4; right: 0; bottom: 0; width: 24cqw; height: 54cqh; overflow: hidden; pointer-events: none; }
+.mate img { position: absolute; left: 0; bottom: -3cqh; width: 100%; height: auto; transform: scaleX(-1); }
+.say { position: absolute; z-index: 6; right: 3cqw; top: 8cqh; width: 21cqw; padding: 1.4cqh 1.4cqw; background: var(--bone); color: var(--ink); font: 500 2.4cqh/1.35 var(--body); clip-path: polygon(0 0, 100% 3%, 97% 100%, 3% 96%); opacity: 0; transition: opacity .2s; }
+.say.on { opacity: 1; }
+.say b { display: block; font: italic 900 1.9cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--crim); margin-bottom: .5cqh; }
+/* shelf */
+.shelf { position: absolute; z-index: 4; left: 2cqw; top: 6cqh; width: 25cqw; }
+.shelf h4 { margin: 0 0 1cqh; font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; color: var(--red2); }
+.shelf .row { display: flex; flex-wrap: wrap; gap: .8cqw; min-height: 10cqh; padding: 1cqh; background: rgba(12, 3, 9, .7); border-bottom: .8cqh solid var(--clot); }
+.shelf .row img, .shelf .row .stand { width: 5cqw; height: auto; }
+.shelf .row .stand { aspect-ratio: 1; border-radius: 40%; background: var(--c); }
+.shelf p { margin: 1cqh 0 0; font: 500 2cqh/1.35 var(--body); color: var(--ash); }
+.give { position: absolute; z-index: 20; left: 50%; top: 50%; width: 40cqw; padding: 2.6cqh 2.4cqw; transform: translate(-50%, -50%) scale(.6); opacity: 0; pointer-events: none; background: var(--deep); border: .4cqh solid var(--red); text-align: center; transition: opacity .2s, transform .35s var(--tick); }
+.give.on { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%); }
+.give .pz { width: 14cqh; margin: 0 auto 1cqh; }
+.give h3 { margin: 0 0 .6cqh; font: italic 900 5cqh/1 var(--loud); text-transform: uppercase; }
+.give p { margin: 0 0 1.6cqh; font: 500 2.3cqh/1.35 var(--body); color: var(--ash); }
+.give .ch { display: flex; gap: 1cqw; justify-content: center; }
+.give button { padding: 1.2cqh 1.6cqw 1cqh; font: italic 900 2.5cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; background: var(--clot); clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
+.give button:hover, .give button:focus-visible { background: var(--red); color: var(--ink); }
+.tag { position: absolute; z-index: 26; left: 2cqw; bottom: 2cqh; padding: .5cqh .8cqw; border: .15cqh dashed var(--red2); background: rgba(12, 3, 9, .7); font: 600 1.5cqh/1.2 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--red2); max-width: 26cqw; }
+@media (max-width: 720px) {
+  .mac { left: 4cqw; width: 70cqw; top: 3cqh; height: 70cqh; } .glass { height: 50cqh; } .mac::before { font-size: 3cqh; }
+  .mate { width: 34cqw; height: 32cqh; } .say { left: 4cqw; right: 4cqw; width: auto; top: auto; bottom: 2cqh; font-size: 2.1cqh; }
+  .shelf { left: auto; right: 2cqw; top: 3cqh; width: 22cqw; } .shelf p, .shelf h4 { display: none; } .shelf .row img, .shelf .row .stand { width: 8cqw; }
+  .give { width: 88cqw; } .tag { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .mac::before { animation: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Solstice · demo 70 · minigames</span>
+  <h1>Crane <span>game</span></h1>
+  <p>Game Panic's prize machine. Hold to slide the claw, let go to drop it. The claw is weak, the plushes are heavy, and the friend next to you has opinions. Win one and decide: Solar's shelf, or theirs.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" tabindex="0" aria-label="The crane game. Hold the button, Space or the right arrow to move the claw, let go to drop.">
+    <i class="bg"></i>
+    <div class="shelf"><h4>Solar's shelf</h4><div class="row" id="shelf"></div><p id="sp">Prizes she keeps end up in her room.</p></div>
+    <div class="mac">
+      <div class="glass" id="G">
+        <div class="chute"><b>PRIZE</b></div><i class="floor"></i>
+        <div id="pz"></div>
+        <div class="claw" id="cl"><div class="rope"></div><div class="hd"><i class="l"></i><i class="r"></i></div></div>
+      </div>
+      <div class="panel"><span class="coin" id="yen">¥1,000</span><button class="btn" type="button" id="go">Hold ▶</button></div>
+    </div>
+    <div class="mate"><img id="mi" src="" alt=""></div>
+    <div class="say" id="say"><b id="sn"></b><span id="st"></span></div>
+    <div class="give" id="give"><div class="pz" id="gp"></div><h3 id="gn">Got it!</h3><p>Where does it go?</p><div class="ch"><button type="button" data-g="keep">(Put it on the shelf.)</button><button type="button" data-g="give">This one’s yours.</button></div></div>
+    <div class="tag">Art used as itself: the goods plushes and stands. Art to make: plushes of the rest of the cast (dashed stand-ins)</div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cv"><span class="lbl">Machine</span>
+    <button type="button" data-v="A" aria-pressed="true">A · Plush (heavy, slips)</button><button type="button" data-v="B" aria-pressed="false">B · Stands (light, narrow)</button></div>
+  <div class="ctrl" id="cm"><span class="lbl">With</span>
+    <button type="button" data-m="junpei" aria-pressed="true">Junpei</button><button type="button" data-m="haechan" aria-pressed="false">Haechan</button><button type="button" data-m="yukari" aria-pressed="false">Yukari</button><button type="button" data-m="koromaru" aria-pressed="false">Koromaru</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>A Game Panic activity (After School / Evening, ¥100 a try), alone or with a link who's free. One button: hold to slide, let go to drop. The grip is a dice roll weighted by how centred the claw was, so the tries feel fair but never certain. A prize that slips lands a little nearer the chute, so a second try is always tempting.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>Plush machine.</strong> Big targets, weak grip: a centred drop holds two times in three.</li>
+      <li><b class="opt">B</b><strong>Stand machine.</strong> Small acrylic stands, a firm grip, but you have to land almost exactly on one.</li>
+    </ul>
+    <p>The friend matters: Junpei always says "go a hair further", Yukari tells you when to let go (a blink on the button), Haechan leans on the glass and narrates, Koromaru watches the claw like prey. Give a prize to them and it shows up later: on Yukari's bag, on Haechan's desk in a text photo, in Koromaru's bed. Kept prizes go on the shelf in Solar's room (one more keepsake set for the album).</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art (about 14):</strong> a plush of each main link (12, small, transparent, like the Koromaru and Solar plushes), two machine skins (front glass, optional; the drawn one works). Optional: the prize seen later (on a bag, a desk) as small CG inserts.</p>
+    <p><strong>Code: small to medium.</strong> One minigame file; prizes as items (gift tier "loved" for the matching link); the shelf reads them. The Game Panic place gets the activity.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Should a given prize show up again later (a bag, a desk, a text photo)?<br>2. Plushes of everyone, or a monthly machine (one set, swapped each month)?<br>3. A pity rule (every 8th try grips for sure)?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), G = document.getElementById('G'), GD = '../../assets/femc/game/art/goods/', P = '../../assets/femc/portraits/';
+  var RM = matchMedia('(prefers-reduced-motion: reduce)'), $ = function (id) { return document.getElementById(id); };
+  var SETS = {
+    A: [{ n: 'Koromaru plush', img: 'gd-pl-koro', x: 32, w: 20 }, { n: 'Solar plush', img: 'gd-pl-solar', x: 55, w: 20 }, { n: 'Junpei plush', c: '#ffd6e8', x: 76, w: 19 }, { n: 'Yukari plush', c: '#ff8cc0', x: 92, w: 16 }],
+    B: [{ n: 'Haechan stand', img: 'gd-as-haechan', x: 30, w: 12 }, { n: 'Akihiko stand', img: 'gd-as-akihiko', x: 48, w: 12 }, { n: 'Solar stand', img: 'gd-as-solar', x: 66, w: 12 }, { n: 'Koromaru stand', img: 'gd-st-koro', x: 84, w: 12 }]};
+  var MATES = {
+    junpei: { n: 'Junpei', start: 'Okay, okay, trust me. Go a hair further than you think.', grab: 'IT’S GOT IT. Don’t breathe.', slip: 'Nooo. That machine is rigged, I’m telling you.', miss: 'Whiff. Classic. ¥100 says next one.', win: 'Yo! Who’s that one for?', got: 'For me? Dude. It’s going on my bed. Don’t tell anybody.', keep: 'Fair. Shelf of honour.' },
+    haechan: { n: 'Haechan', start: 'I’m just going to lean here and judge you.', grab: 'Oh? Oh. Look at you.', slip: 'Tragic. Truly. I felt that.', miss: 'You aimed at the air. Bold.', win: 'Okay, champion. Who gets it?', got: '…You’re giving it to me? I’m keeping this forever. Don’t make it weird.', keep: 'Good. Now I have to win you one back.' },
+    yukari: { n: 'Yukari', start: 'Watch the shadow on the floor, not the claw. Let go when it’s on the head.', grab: 'Yes yes yes yes—', slip: 'It’s rigged! It’s so rigged.', miss: 'Too early. Next one, wait a beat.', win: 'You got it! I’m so jealous.', got: 'Wait, really? It’s going on my bag. Thank you!', keep: 'It’s so cute. Put it somewhere you’ll see it.' },
+    koromaru: { n: 'Koromaru', start: '(He sits very straight and watches the claw like it’s a bird.)', grab: '(His tail stops. Everything stops.)', slip: '(A small, offended woof at the machine.)', miss: '(He looks at you. He looks at the claw. He sighs through his nose.)', win: '(He spins in a circle.)', got: '(He carries it to the door very carefully, and won’t let go of it the whole walk home.)', keep: '(He nudges it straight on the shelf with his nose.)' }};
+  var v = 'A', mate = 'junpei', yen = 1000, st = 'idle', cx = 8, depth = 0, held = null, T = [], raf = 0, prizes = [], shelf = [];
+  function later(ms, fn) { T.push(setTimeout(fn, RM.matches ? Math.min(ms, 200) : ms)); }
+  // Solstice face sets differ: Yukari has no happy, Koromaru no surprised / flustered
+  var FACES = { yukari: { happy: 'blushing', flustered: 'blushing' }, koromaru: { surprised: 'serious', flustered: 'happy' } };
+  function say(k, e) { var M = MATES[mate]; e = e || 'neutral'; e = (FACES[mate] || {})[e] || e; $('sn').textContent = M.n; $('st').textContent = M[k]; $('say').classList.add('on'); $('mi').src = P + mate + '/' + e + '.webp'; }
+  function pzHtml(p) { return p.img ? '<img src="' + GD + p.img + '.webp" alt="' + p.n + '">' : '<span class="stand" style="--c:' + p.c + '">' + p.n.split(' ')[0] + '</span>'; }
+  function build() {
+    prizes = SETS[v].map(function (p) { return Object.assign({ r: (Math.random() * 10 - 5).toFixed(1) }, p); });
+    $('pz').innerHTML = prizes.map(function (p, i) { return '<div class="prize" data-i="' + i + '" style="left:' + p.x + '%;width:' + p.w + '%;--r:' + p.r + 'deg">' + pzHtml(p) + '</div>'; }).join('');
+  }
+  function claw(open) {
+    var c = $('cl'), gh = G.clientHeight, rope = F.clientHeight * .04 + depth * gh * .5;
+    c.style.left = cx + '%'; c.style.setProperty('--rope', rope + 'px'); c.style.setProperty('--o', open ? '28deg' : '2deg');
+    if (held) { var el = $('pz').children[held.i], tip = rope + F.clientHeight * .055; el.style.left = cx + '%'; el.style.bottom = Math.max(gh * .09, gh - tip - el.offsetHeight * .8) + 'px'; }
+  }
+  function money() { $('yen').textContent = '¥' + yen.toLocaleString(); $('go').disabled = yen < 100; }
+  function reset() { T.forEach(clearTimeout); T = []; cancelAnimationFrame(raf); st = 'idle'; cx = 8; depth = 0; held = null; claw(true); $('give').classList.remove('on'); }
+  function tween(from, to, ms, set, done) {
+    if (RM.matches) { set(to); done && done(); return; }
+    var t0 = performance.now(); (function step(t) { var k = Math.min(1, (t - t0) / ms); set(from + (to - from) * k); if (k < 1) raf = requestAnimationFrame(step); else done && done(); })(t0);
+  }
+  function startMove() {
+    if (st !== 'idle' || yen < 100) return;
+    yen -= 100; money(); st = 'move'; $('go').classList.add('on'); say('start');
+    var last = performance.now();
+    (function step(t) { var dt = (t - last) / 1000; last = t; cx = Math.min(96, cx + dt * 20); claw(true);
+      if (mate === 'yukari') go.classList.toggle('cue', prizes.some(function (p) { return !p.won && Math.abs(p.x - cx) < 1.6; }));
+      if (cx >= 96) return drop(); raf = requestAnimationFrame(step); })(last);
+  }
+  function drop() {
+    if (st !== 'move') return; cancelAnimationFrame(raf); st = 'drop'; $('go').classList.remove('on', 'cue');
+    tween(0, 1, 1100, function (d) { depth = d; claw(true); }, function () {
+      claw(false);
+      var hit = null, best = 99; prizes.forEach(function (p, i) { var d = Math.abs(p.x - cx); if (!p.won && d < p.w * (v === 'A' ? .45 : .32) && d < best) { best = d; hit = { i: i, p: p, off: d / p.w }; } });
+      later(450, function () {
+        if (!hit) { tween(1, 0, 900, function (d) { depth = d; claw(false); }, function () { back(); say('miss', 'sad'); }); return; }
+        held = { i: hit.i, w: hit.p.w * .55 }; $('pz').children[hit.i].classList.add('held'); say('grab', 'surprised');
+        var hold = v === 'A' ? .82 - hit.off * 1.3 : .95 - hit.off * .8, slipAt = Math.random() > hold ? .25 + Math.random() * .6 : -1;
+        tween(1, 0, 1000, function (d) { depth = d; claw(false); if (slipAt > 0 && d < 1 - slipAt && held) slip(hit); }, function () {
+          if (!held) return back();
+          tween(cx, 7, 1200, function (x) { cx = x; claw(false); }, function () { claw(true); win(hit); });
+        });
+      });
+    });
+  }
+  function slip(hit) {
+    var el = $('pz').children[hit.i]; held = null; el.classList.remove('held');
+    hit.p.x = Math.max(24, hit.p.x - 4 - Math.random() * 6); hit.p.r = (Math.random() * 30 - 15).toFixed(1);
+    el.style.bottom = ''; el.style.left = hit.p.x + '%'; el.style.setProperty('--r', hit.p.r + 'deg'); say('slip', 'sad');
+  }
+  function back() { tween(cx, 8, 900, function (x) { cx = x; claw(true); }, function () { st = 'idle'; claw(true); }); }
+  function win(hit) {
+    var el = $('pz').children[hit.i]; held = null; el.style.bottom = '-30%'; el.classList.add('gone'); hit.p.won = 1;
+    later(500, function () { $('gp').innerHTML = pzHtml(hit.p); $('gn').textContent = hit.p.n; $('give').classList.add('on'); $('give').dataset.i = hit.i; say('win', 'happy'); $('give').querySelector('button').focus(); });
+  }
+  $('give').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-g]'); if (!b) return; var p = prizes[+$('give').dataset.i];
+    if (b.dataset.g === 'keep') { shelf.push(p); $('shelf').innerHTML = shelf.map(pzHtml).join(''); say('keep', 'happy'); }
+    else { say('got', mate === 'yukari' ? 'blushing' : mate === 'koromaru' ? 'happy' : 'flustered'); $('sp').textContent = 'Given away: ' + p.n + ' (to ' + MATES[mate].n + ').'; }
+    $('give').classList.remove('on'); st = 'idle'; F.focus();
+    if (prizes.every(function (q) { return q.won; })) later(1200, function () { build(); });
+  });
+  var go = $('go');
+  go.addEventListener('pointerdown', function (e) { e.preventDefault(); startMove(); });
+  addEventListener('pointerup', function () { if (st === 'move') drop(); });
+  F.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'ArrowRight') && !e.repeat && !$('give').classList.contains('on')) { e.preventDefault(); startMove(); } });
+  F.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'ArrowRight') drop(); });
+  function group(el, attr, fn) { el.addEventListener('click', function (e) { var b = e.target.closest('[data-' + attr + ']'); if (!b) return;
+    el.querySelectorAll('[data-' + attr + ']').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); fn(b.dataset[attr]); reset(); }); }
+  group($('cv'), 'v', function (x) { v = x; build(); });
+  group($('cm'), 'm', function (x) { mate = x; say('start'); });
+  build(); money(); reset(); say('start');
+})();
+</script>
+</body>
+</html>

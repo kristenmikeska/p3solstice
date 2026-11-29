@@ -31,8 +31,8 @@
    Art (none needed; every bg exists):
    // CG: eqx-custom-koshin (in, art batch 203, Nov 28) — Hanni and Solar at the lounge table at 23:59 with cards and tea, Hyein asleep, the clock behind them
    // CG: eqx-custom-mukaebi — Ken crouched lighting the little hemp-stalk fire at the dorm gate, Koromaru beside him, Solar and Akihiko behind in the dark
-   // CG: eqx-custom-bell — Solar and Haechan (or Jungwon) under a red sky, the temple bell stopped mid-swing, the monk a coffin
-   // BG: eqx-dorm-kotatsu — the dorm lounge with a kotatsu set out on the rug, quilt, a bowl of mikan, night */
+   // CG: eqx-custom-bell (in, art batch 206, Nov 29) — Solar and Haechan (or Jungwon) under a red sky, the temple bell stopped mid-swing, the monk a coffin
+   // BG: eqx-dorm-kotatsu (in, art batch 206, Nov 29) — the dorm lounge with a kotatsu set out on the rug, quilt, a bowl of mikan, night */
 (function () {
   const L = id => (window.FEMC_GAME_LINKS || []).filter(l => l.id === id && l.status !== 'stub').pop();
   const add = (id, md, h) => { const l = L(id); if (!l) return; l.holidays = Object.assign(l.holidays || {}, { [md]: h }); };
@@ -262,8 +262,8 @@
   /* 11/9 · Boar Day · Junpei */
   add('junpei', '11/9', {
     ask: 'SOL. boar day. you know what that means. KOTATSU SEASON. mitsuru said the dorm has one in a cupboard and nobody has ever used it which is a CRIME. lounge tonight', yes: 'im there', ok: 'yesss bring mikan', sorry: 'cant tonight dude', no: 'ok but the kotatsu waits for no one',
-    slot: 'evening', title: 'kotatsu season', place: 'Iwatodai Dorm · Lounge', time: 'Evening', music: 'joy', bg: 'iwatodaidorm-livingroom-night-autumn',
-    // BG: eqx-dorm-kotatsu (44T): the lounge with the kotatsu out on the rug, quilt, a bowl of mikan, night (stand-in iwatodaidorm-livingroom-night-autumn).
+    slot: 'evening', title: 'kotatsu season', place: 'Iwatodai Dorm · Lounge', time: 'Evening', music: 'joy', bg: 'eqx-dorm-kotatsu',
+    // BG: eqx-dorm-kotatsu (in, art batch 206, Nov 29) (44T): the lounge with the kotatsu out on the rug, quilt, a bowl of mikan, night (stand-in iwatodaidorm-livingroom-night-autumn).
     scene: [
       { n: "It had taken Junpei and two chairs and a broom handle to get the kotatsu down from the top of the storeroom cupboard, and it had come with a quilt in a dry-cleaning bag from some year nobody could name, and a note in Mitsuru's handwriting taped to the leg that said FOR EMERGENCIES ONLY." },
       { s: 'junpei', f: 'happy', t: "This is an emergency. It's November. That's the emergency." },
@@ -288,13 +288,14 @@
   add('haechan', '12/31', {
     ask: 'toshikoshi soba at 11. long noodles = long life, you cut your bad luck off with the noodle. then the temple bells from the roof. last night of the year. with me?', yes: 'with you', ok: 'good. ill boil the water', sorry: 'cant tonight', no: 'ok. ill eat yours. for your long life',
     slot: 'evening', title: 'one hundred and eight', place: 'Iwatodai Dorm · Roof', time: 'Late Night', music: 'night', bg: 'iwatodaidorm-roof-night',
-    // CG: eqx-custom-bell (44AQ): Haechan and Solar on the dorm roof in the red with two bowls of soba, the city below gone still, the temple roof far off.
+    // CG: eqx-custom-bell (in, art batch 206, Nov 29) (44AQ): Haechan and Solar on the dorm roof in the red with two bowls of soba, the city below gone still, the temple roof far off.
     scene: [
       { n: "He'd made the soba himself in the dorm kitchen, badly, two bowls of buckwheat noodles in broth with a slice of fishcake each and too much spring onion, and carried them up the four flights with a towel over each so they'd stay warm. They hadn't. They ate them anyway, on the roof, with their knees touching, while the city across the bay waited for the year to end." },
       { s: 'haechan', f: 'neutral', t: "You bite through. You don't slurp it all in one, you bite it off. That's the year. Cut. Done. Gone." },
       { n: "From the temple behind the station the bell began. Low, enormous, a sound you felt in your sternum before you heard it, and then the long hum after it, going out over the roofs. One hundred and eight times, one for every desire that keeps a person tied to the world." },
       { s: 'haechan', f: 'serious', t: "Hundred and eight. Feels low, honestly. I've got like three hundred. Half of them are you." },
       { n: "They counted under their breath. At a hundred and seven, the bell swung back, and the clock stopped, and the sky turned the colour it turned, and the hum of that stroke hung in the red with no end to it, a note held by nobody." },
+      { cg: 'eqx-custom-bell' },
       { n: "The city was coffins. Somewhere a monk stood in the temple yard with the rope in his hands, a coffin with the rope in its hands. The last stroke didn't come." },
       { choose: [
         { t: "(Hold his hand until it does.)", notes: 3, then: [
@@ -310,6 +311,7 @@
           ] }
         ] }
       ] },
+      { cg: null },
       { n: "When the hour let the world go the bell rang. The hundred and eighth, a full hour late, and the monk below didn't know it, and nobody in the city did, and it was the best sound she'd ever heard." },
       { stat: { courage: 2 } }
     ] });

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cats of Iwatodai</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Demo 45 (city secrets, Equinox). The town's stray cats, as a notebook Solar keeps. Each
+     cat has a spot and only shows at certain times and in certain weather (the rain cat under the noodle stall's awning, the
+     snow cat on the shrine steps). Sit with one on three different days and it lets her name it; it goes in the notebook with
+     a little drawing. Twelve cats, a few only in one season. Variant C (rare, staged): a black cat with no spot. It turns up
+     wherever she just was, and its page fills itself in.
+     Inspiration (header only): cat-collecting phone games and the critter encyclopedias of village life sims (find it by
+     place, time and weather). Spoiler-free. Art used as itself: Equinox backdrops as the spot cards. Cats are drawn (SVG).
+     No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.frame { background: #0a0304; }
+.spots { position: absolute; z-index: 2; left: 2.4cqw; top: 4cqh; width: 58cqw; height: 92cqh; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr); gap: 1.2cqh .8cqw; }
+.sp { position: relative; overflow: hidden; background: #120406 center / cover; border: .2cqh solid var(--blood); text-align: left; transition: border-color .2s, transform .25s var(--spring); }
+.sp::before { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgba(10, 3, 4, .85)); }
+.sp:hover { border-color: var(--red); transform: translateY(-.6cqh); }
+.sp .nm { position: absolute; left: .8cqw; bottom: 1cqh; right: .8cqw; font: italic 900 2cqh/1 var(--loud); letter-spacing: .06em; text-transform: uppercase; }
+.sp .nm small { display: block; margin-top: .4cqh; font: 600 1.3cqh/1.2 var(--body); letter-spacing: .06em; color: var(--ash); text-transform: none; }
+.sp .cat { position: absolute; left: 50%; bottom: 7cqh; width: 7cqw; transform: translateX(-50%); filter: drop-shadow(0 .6cqh .6cqh rgba(0, 0, 0, .7)); opacity: 0; transition: opacity .5s, transform .5s var(--spring); }
+.sp .cat.on { opacity: 1; }
+.sp .cat svg { width: 100%; height: auto; display: block; }
+.sp .hearts { position: absolute; left: 50%; top: 1cqh; transform: translateX(-50%); font: 700 1.8cqh/1 var(--body); color: var(--red2); letter-spacing: .2em; text-shadow: 0 .2cqh .4cqh #000; }
+.sp.wet::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(105deg, transparent 0 1.2cqw, rgba(246, 239, 233, .12) 1.2cqw 1.3cqw); pointer-events: none; }
+.sp.snow::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, rgba(255, 255, 255, .7) .15cqw, transparent .2cqw) 0 0 / 2.4cqw 3cqh; pointer-events: none; }
+.sp.dim { filter: brightness(.55); }
+.frame.morning .sp { filter: brightness(1.05) saturate(.9); } .frame.evening .sp { filter: brightness(.6) saturate(.7) sepia(.3) hue-rotate(-20deg); }
+.frame.evening .sp .cat svg .eye { fill: #ff5a5f; }
+/* notebook */
+.nb { position: absolute; z-index: 3; right: 2.4cqw; top: 4cqh; width: 34cqw; height: 92cqh; padding: 2.4cqh 1.6cqw; background: #efe6dc repeating-linear-gradient(transparent 0 3.6cqh, rgba(143, 11, 31, .18) 3.6cqh 3.75cqh); color: #24100d;
+  box-shadow: 0 2cqh 5cqh rgba(0, 0, 0, .7); transform: rotate(.6deg); overflow: hidden; }
+.nb h3 { margin: 0 0 1.2cqh; font: 700 4.4cqh/1 "Caveat", cursive; } .nb h3 small { font-size: 2.2cqh; color: #8f0b1f; margin-left: .6cqw; }
+.ent { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1cqh .6cqw; }
+.ent div { position: relative; padding: .6cqh .4cqw; min-height: 15cqh; border: .15cqh dashed rgba(143, 11, 31, .35); text-align: center; font: 600 2cqh/1.1 "Caveat", cursive; }
+.ent div svg { width: 70%; height: auto; margin: 0 auto; display: block; }
+.ent div small { display: block; font: 600 1.15cqh/1.2 var(--body); color: #7a5a52; }
+.ent div.q { color: #b8a59c; font-size: 4cqh; display: grid; place-items: center; }
+.ent div.new { animation: ink .9s ease-out; }
+@keyframes ink { from { opacity: 0; filter: blur(.5cqh); } }
+.ent div.blk { background: #120406; color: var(--red2); border-color: var(--red); }
+.ent div.blk small { color: var(--ash); }
+/* naming */
+.name { position: absolute; z-index: 20; left: 30cqw; top: 50%; width: 36cqw; transform: translate(-50%, -46%); padding: 2.4cqh 2cqw; background: rgba(10, 3, 4, .96); border-top: .5cqh solid var(--red); clip-path: polygon(0 0, 100% 2%, 98% 100%, 2% 97%); opacity: 0; pointer-events: none; transition: opacity .3s, transform .4s var(--spring); }
+.name.on { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%); }
+.name p { margin: 0 0 1.4cqh; font: 500 2.1cqh/1.4 var(--body); color: #e4d6d0; }
+.name .row { display: flex; gap: .6cqw; flex-wrap: wrap; }
+.name button { padding: 1cqh 1.2cqw .8cqh; background: var(--deep); border: .2cqh solid var(--clot); font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; }
+.name button:hover { background: var(--red); color: var(--ink); }
+.cap { position: absolute; z-index: 6; left: 2.4cqw; bottom: 1cqh; width: 58cqw; font: 600 1.6cqh/1.3 var(--body); color: var(--ash); }
+@media (max-width: 720px) {
+  .spots { left: 2cqw; right: 2cqw; width: auto; height: 52cqh; grid-template-columns: repeat(4, 1fr); } .sp .nm { font-size: 1.2cqh; } .sp .nm small { display: none; } .sp .cat { width: 13cqw; bottom: 4cqh; }
+  .nb { left: 2cqw; right: 2cqw; width: auto; top: 58cqh; height: 40cqh; padding: 1.2cqh 3cqw; transform: none; } .nb h3 { font-size: 2.8cqh; } .ent { grid-template-columns: repeat(6, 1fr); } .ent div { min-height: 8cqh; font-size: 1.3cqh; } .ent div small { display: none; }
+  .name { left: 50%; width: 88cqw; } .cap { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 45 · city secrets</span>
+  <h1>Cats of <span>Iwatodai</span></h1>
+  <p>Solar keeps a notebook of the town's stray cats. Each one has its spot and only comes out at certain times, in certain weather. Sit with one three times and it lets her give it a name. One cat doesn't have a spot.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F">
+    <div class="spots" id="S"></div>
+    <div class="nb"><h3>Cats <small id="cnt">0 / 12</small></h3><div class="ent" id="EN"></div></div>
+    <div class="name" id="NM"><p id="np"></p><div class="row" id="nr"></div></div>
+    <div class="cap" id="cap">Pick a time and the weather below, then click a spot with a cat in it to sit with it.</div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="ct"><span class="lbl">Time</span>
+    <button type="button" data-t="morning" aria-pressed="false">Morning</button><button type="button" data-t="after" aria-pressed="true">After school</button><button type="button" data-t="evening" aria-pressed="false">Evening</button></div>
+  <div class="ctrl" id="cw"><span class="lbl">Weather</span>
+    <button type="button" data-w="clear" aria-pressed="true">Clear</button><button type="button" data-w="rain" aria-pressed="false">Rain</button><button type="button" data-w="snow" aria-pressed="false">Snow</button>
+    <button type="button" data-w="C" aria-pressed="false">C · The one with no spot (rare)</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>A small collection running quietly under the year. On Go Out, a spot with a cat shows a tiny cat icon; "Sit with it" costs no time slot. Three visits on different days and it trusts her: she names it (three suggestions, each person she knows offers one if they're with her), and it gets a page with a drawing. Finding all twelve: a keepsake and Kindness +1. Cats that come only in the rainy season or the snow make the weather matter.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>Where and when.</strong> Twelve cats, eight spots: the dorm back step, the shrine steps, the station postbox, the riverside, the konbini, the school roof, the pier, the noodle stall.</li>
+      <li><b class="opt">B</b><strong>Company.</strong> Bring someone and their reaction goes on the page (Koromaru and a cat: a whole scene; Aigis "has never been trusted by a cat before").</li>
+      <li><b class="opt">C</b><strong>The one with no spot.</strong> Two or three times a year, a black cat is wherever Solar just was. She never sits with it. Its page fills itself in: Seen everywhere. Name: it already has one.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none to play it (drawn cats, existing backdrops). To finish it, about 4 sheets:</p>
+    <ul>
+      <li><b class="opt">1</b>Twelve stray cats sitting, painted, transparent, one sheet (plus a sleeping pose each, a second sheet).</li>
+      <li><b class="opt">2</b>The notebook page as a painted paper background, and a pencil-sketch version of each cat for the pages (one sheet).</li>
+      <li><b class="opt">3</b>The black cat: sitting, and only eyes in the dark (two pictures).</li>
+    </ul>
+    <p><strong>Code: small to medium.</strong> Cats as data (spot, slots, weather, months), a "Sit with it" option on Go Out spots, visits and names in the save, a Notebook page in the menu's Records, C on the wrong-days timer.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Should cats show on the Go Out map, or only when Solar is at the spot?<br>2. Twelve cats, or more (some only after certain story months)?<br>3. C: should the black cat ever let her sit with it?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var BG = '../../assets/femc/bg/';
+  var SPOTS = [
+    ['back', 'Dorm back step', 'eqx-dorm-back-step-rain'], ['shrine', 'Shrine steps', 'eqx-shrine-steps-day'], ['post', 'Station postbox', 'eqx-station-postbox'], ['river', 'Riverside', 'eqx-iwatodai-riverside-night'],
+    ['konbini', 'The konbini', 'eqx-konbini-day'], ['roof', 'School roof', 'eqx-rooftop-evening'], ['pier', 'The pier', 'eqx-port-island-pier'], ['noodle', 'Noodle stall', 'eqx-noodle-stall-rain']
+  ];
+  var CATS = [
+    { id: 'tab', spot: 'back', t: ['morning', 'evening'], w: ['clear', 'rain'], c: '#d98a4a', p: '#8a4a20', names: ['Marmalade', 'Toast', 'Biscuit'], note: 'Waits for whoever opens the back door first.' },
+    { id: 'white', spot: 'shrine', t: ['morning', 'after'], w: ['clear', 'snow'], c: '#f4efe8', p: '#d8cfc4', names: ['Mochi', 'Snowdrop', 'Daifuku'], note: 'Only on the top step. Never the second.' },
+    { id: 'grey', spot: 'post', t: ['after', 'evening'], w: ['clear'], c: '#8d8783', p: '#5e5955', names: ['Stamp', 'Postie', 'Mr. Grey'], note: 'Sits on the postbox like it’s waiting for a letter.' },
+    { id: 'calico', spot: 'river', t: ['after', 'evening'], w: ['clear'], c: '#f1e6dc', p: '#c8642a', p2: '#2a1810', names: ['Patches', 'Three', 'Kimono'], note: 'Watches the water. Ignores the ducks on principle.' },
+    { id: 'tux', spot: 'konbini', t: ['evening'], w: ['clear', 'rain', 'snow'], c: '#1c1414', p: '#f4efe8', names: ['Clerk', 'Point Card', 'Tux'], note: 'Inside if it’s raining. Nobody stops it.' },
+    { id: 'ginger', spot: 'roof', t: ['after'], w: ['clear'], c: '#e0782e', p: '#a04a14', names: ['Lunch', 'Sunny', 'Captain'], note: 'Somebody feeds it at lunch. Nobody admits who.' },
+    { id: 'brown', spot: 'pier', t: ['morning', 'after'], w: ['clear', 'rain'], c: '#6a4a32', p: '#3a2618', names: ['Anchor', 'Salty', 'Barnacle'], note: 'Knows the fishing boats by their engines.' },
+    { id: 'rain', spot: 'noodle', t: ['evening'], w: ['rain'], c: '#4a4040', p: '#2a2424', names: ['Umbrella', 'Ramen', 'Drip'], note: 'Only under the awning, only in the rain.' }
+  ];
+  var BLACK = { id: 'black', c: '#050102', p: '#050102', note: 'Seen: everywhere. Name: it already has one.' };
+  var F = document.getElementById('F'), S = document.getElementById('S'), time = 'after', wx = 'clear', rare = false, visits = {}, named = {}, last = 'back', blackAt = null, blackDone = false;
+  function catSvg(c, small) {
+    return '<svg viewBox="0 0 60 60"><path d="M14 56 C10 40 16 30 22 26 L18 12 L27 20 C29 19 33 19 35 20 L44 12 L40 26 C46 30 50 40 46 56 Z" fill="' + c.c + '"/>' +
+      (c.p !== c.c ? '<path d="M22 40 C26 34 34 34 38 40 C36 48 24 48 22 40Z" fill="' + c.p + '" opacity=".8"/>' : '') + (c.p2 ? '<path d="M38 28 C42 30 44 36 40 38Z" fill="' + c.p2 + '"/>' : '') +
+      '<path d="M46 54 C56 52 58 40 52 36" stroke="' + c.c + '" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+      '<g class="eye" fill="' + (c.id === 'black' ? '#ff5a5f' : '#2a1a10') + '"><ellipse cx="25" cy="26" rx="1.6" ry="2.2"/><ellipse cx="35" cy="26" rx="1.6" ry="2.2"/></g></svg>';
+  }
+  function here(spot) {
+    if (rare && blackAt === spot && !blackDone) return BLACK;
+    return CATS.filter(function (c) { return c.spot === spot && c.t.indexOf(time) >= 0 && c.w.indexOf(wx) >= 0; })[0] || null;
+  }
+  function paint() {
+    F.className = 'frame ' + time;
+    S.innerHTML = SPOTS.map(function (s) {
+      var c = here(s[0]), v = c ? (visits[c.id] || 0) : 0;
+      return '<button type="button" class="sp ' + (wx === 'rain' ? 'wet' : wx === 'snow' ? 'snow' : '') + '" data-s="' + s[0] + '" style="background-image:url(' + BG + s[2] + '.webp)">' +
+        (c ? '<span class="cat on">' + catSvg(c) + '</span>' + (c.id !== 'black' ? '<span class="hearts">' + '♥'.repeat(Math.min(3, v)) + '♡'.repeat(Math.max(0, 3 - v)) + '</span>' : '') : '') +
+        '<span class="nm">' + s[1] + '<small>' + (c ? (c.id === 'black' ? 'It’s looking at her.' : named[c.id] ? named[c.id] + ' is here' : 'A cat!') : 'Nobody here right now') + '</small></span></button>';
+    }).join('');
+    var all = CATS.concat(rare || blackDone ? [BLACK] : []);
+    document.getElementById('EN').innerHTML = all.map(function (c) {
+      if (c.id === 'black') return blackDone ? '<div class="blk new">' + catSvg(c) + '???<small>' + c.note + '</small></div>' : '<div class="q">?</div>';
+      return named[c.id] ? '<div>' + catSvg(c) + named[c.id] + '<small>' + SPOTS.filter(function (s) { return s[0] === c.spot; })[0][1] + ' · ' + c.note + '</small></div>' : '<div class="q">?</div>';
+    }).join('') + '<div class="q">?</div><div class="q">?</div><div class="q">?</div>';
+    document.getElementById('cnt').textContent = Object.keys(named).length + ' / 12';
+  }
+  S.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-s]'); if (!b) return; var c = here(b.dataset.s), cap = document.getElementById('cap');
+    var prev = last; last = b.dataset.s;
+    if (!c) { cap.textContent = 'Nobody here at this time, in this weather. Try another hour.'; if (rare && !blackDone && prev !== b.dataset.s) { blackAt = prev; paint(); cap.textContent = 'Nobody here. Behind her, at the spot she just left, something black is sitting very still.'; } return; }
+    if (c.id === 'black') { blackDone = true; paint(); cap.textContent = 'She doesn’t sit with it. When she looks at her notebook, its page is already written.'; return; }
+    if (named[c.id]) { cap.textContent = named[c.id] + ' blinks slowly at her. That means something, in cat.'; return; }
+    visits[c.id] = (visits[c.id] || 0) + 1;
+    cap.textContent = visits[c.id] < 3 ? 'She sits with it for a while. (Visit ' + visits[c.id] + ' of 3; in the game, on different days.)' : 'It climbs into her lap.';
+    if (rare && !blackDone && prev !== b.dataset.s) blackAt = prev;
+    paint();
+    if (visits[c.id] >= 3) {
+      document.getElementById('np').textContent = 'It lets her scratch behind its ears. It needs a name.';
+      document.getElementById('nr').innerHTML = c.names.map(function (n) { return '<button type="button" data-n="' + n + '" data-c="' + c.id + '">' + n + '</button>'; }).join('');
+      document.getElementById('NM').classList.add('on');
+    }
+  });
+  document.getElementById('nr').addEventListener('click', function (e) { var b = e.target.closest('[data-n]'); if (!b) return; named[b.dataset.c] = b.dataset.n; document.getElementById('NM').classList.remove('on'); paint(); document.getElementById('cap').textContent = b.dataset.n + ' goes in the notebook.'; });
+  function group(id, attr, fn) { document.getElementById(id).addEventListener('click', function (e) { var t = e.target.closest('[data-' + attr + ']'); if (!t) return; if (t.dataset[attr] === 'C') { rare = !rare; t.setAttribute('aria-pressed', rare); blackAt = null; blackDone = false; document.getElementById('cap').textContent = rare ? 'Go and sit with a few cats. Then look behind you.' : ''; paint(); return; } this.querySelectorAll('[data-' + attr + ']:not([data-w="C"])').forEach(function (b) { b.setAttribute('aria-pressed', b === t); }); fn(t.dataset[attr]); paint(); }); }
+  group('ct', 't', function (v) { time = v; }); group('cw', 'w', function (v) { wx = v; });
+  paint();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Projection Room</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Demo 89, menus, collecting and presentation. Equinox's scene replay as a projection room:
+     scenes are reels in film cans on a shelf; one plays on a screen with sprockets, flicker, a timecode and a scrub bar. Two modes:
+     A "Clean theatre" (it plays the same every time) and B "It changes": on a rewatch, rarely, the reel is not the one you saw.
+     12 rare variants (a figure in the back, one word different, the eyes, a spliced frame, a line nobody said, the timecode running
+     backwards, it runs long, the label rewritten, the red fade, one more name in the credits, an empty frame, and a warm outtake).
+     Inspiration: a scene theatre/replay gallery, analog-tape and found-footage horror, a haunted camera's "the photo isn't what you
+     took". Lines are mood samples written for this page, not story. Art used as itself: Equinox backgrounds and portraits, the
+     stalker's battle art for one spliced frame. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.frame { background: #070102; }
+.beam { position: absolute; z-index: 1; right: -4cqw; top: -6cqh; width: 80cqw; height: 70cqh; background: conic-gradient(from 228deg at 100% 0, transparent 0deg, rgba(255, 220, 200, .07) 8deg, rgba(255, 220, 200, .03) 30deg, transparent 38deg); pointer-events: none; }
+.shelf { position: absolute; z-index: 3; left: 2.4cqw; top: 6cqh; bottom: 6cqh; width: 22cqw; display: flex; flex-direction: column; gap: 1.6cqh; }
+.shelf h4 { margin: 0 0 .6cqh; font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .4em; text-transform: uppercase; color: var(--red2); }
+.can { position: relative; display: flex; align-items: center; gap: 1cqw; padding: 1cqh .8cqw; background: var(--deep); border: .2cqh solid var(--clot); transition: transform .2s var(--tick), border-color .2s; }
+.can:hover, .can.on { border-color: var(--red); transform: translateX(.8cqw); }
+.can i { flex: none; width: 8cqh; height: 8cqh; border-radius: 50%; background: radial-gradient(circle, #3a1216 0 18%, #1a0507 19% 24%, #5a1a20 25% 26%, #2a0b0e 27% 60%, #6a2028 61% 64%, #1a0507 65%);
+  box-shadow: inset 0 0 0 .4cqh #8f0b1f; }
+.can.on i { animation: spin 2s linear infinite; } .frame.paused .can.on i { animation-play-state: paused; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.can b { display: block; font: italic 800 2.3cqh/1.05 var(--loud); text-transform: uppercase; }
+.can small { font: 500 1.7cqh/1.2 var(--body); color: var(--ash); }
+.can small.w { color: var(--red2); }
+
+.screen { position: absolute; z-index: 2; left: 27cqw; right: 2.4cqw; top: 6cqh; height: 70cqh; background: #000; overflow: hidden; box-shadow: 0 0 6cqh rgba(255, 220, 200, .08); }
+.film { position: absolute; inset: 0 4.6cqw; overflow: hidden; }
+.sprk { position: absolute; top: 0; bottom: 0; width: 4.6cqw; background: #0b0304 repeating-linear-gradient(transparent 0 2cqh, #2a1a18 2cqh 5.5cqh) 50% 0 / 2cqw 100% no-repeat; }
+.sprk.l { left: 0; } .sprk.r { right: 0; }
+.frame.playing .sprk { animation: roll .4s linear infinite; } @keyframes roll { to { background-position: 50% 7cqh; } }
+.shot { position: absolute; inset: -2%; background: center / cover; filter: sepia(.35) hue-rotate(-20deg) saturate(.9) brightness(.7) contrast(1.1); }
+.frame.playing .shot { animation: flick .12s steps(2) infinite; } @keyframes flick { 50% { filter: sepia(.35) hue-rotate(-20deg) saturate(.9) brightness(.64) contrast(1.1); } }
+.who { position: absolute; bottom: 0; height: 92%; width: auto; max-width: none; left: 50%; transform: translateX(-50%); transition: opacity .25s, transform .3s; filter: sepia(.3) brightness(.85); }
+.who.solar { left: 70%; } .who.mirror { transform: translateX(-50%) scaleX(-1); }
+.fig { position: absolute; z-index: 1; left: 14%; bottom: 22%; width: 2.6%; height: 30%; background: #000; border-radius: 45% 45% 10% 10% / 18% 18% 4% 4%; opacity: 0; transition: opacity .1s; box-shadow: 0 0 2cqh #000; }
+.splice { position: absolute; z-index: 5; inset: 0; background: #000 center 30% / contain no-repeat; opacity: 0; filter: sepia(1) hue-rotate(-50deg) saturate(5) contrast(1.4); }
+.sub { position: absolute; z-index: 6; left: 8%; right: 8%; bottom: 6%; text-align: center; font: 600 3.4cqh/1.3 var(--body); color: #fff6ee; text-shadow: 0 .3cqh .6cqh #000, 0 0 .2cqh #000; min-height: 4.4cqh; }
+.sub em { font-style: italic; color: var(--ash); }
+.sub b { display: block; font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--red2); margin-bottom: .6cqh; }
+.card { position: absolute; z-index: 7; inset: 0; display: grid; place-items: center; background: #050102; opacity: 0; transition: opacity .4s; text-align: center; }
+.card.on { opacity: 1; }
+.card h3 { margin: 0; font: italic 900 9cqh/1 var(--loud); text-transform: uppercase; color: var(--bone); }
+.card.red h3 { color: var(--red); text-shadow: 0 0 3cqh var(--red); }
+.card p { margin: 1cqh 0 0; font: 600 2cqh/1.6 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--ash); }
+.redwash { position: absolute; z-index: 4; inset: 0; background: #8f0b1f; mix-blend-mode: multiply; opacity: 0; transition: opacity 2s; }
+.scratch { position: absolute; z-index: 8; inset: 0; pointer-events: none; background: repeating-linear-gradient(90deg, transparent 0 23cqw, rgba(255, 255, 255, .06) 23cqw 23.2cqw, transparent 23.2cqw 61cqw); }
+.frame.playing .scratch { animation: scr .3s steps(3) infinite; } @keyframes scr { 33% { transform: translateX(7cqw); } 66% { transform: translateX(-11cqw); } }
+
+.deck { position: absolute; z-index: 3; left: 27cqw; right: 2.4cqw; top: 79cqh; display: grid; grid-template-columns: auto 1fr auto; gap: 1.4cqw; align-items: center; }
+.deck .play { width: 7cqh; height: 7cqh; background: var(--red); clip-path: polygon(20% 10%, 90% 50%, 20% 90%); }
+.frame.playing .deck .play { clip-path: polygon(15% 10%, 40% 10%, 40% 90%, 15% 90%, 15% 10%, 60% 10%, 85% 10%, 85% 90%, 60% 90%, 60% 10%); }
+.bar { position: relative; height: 3cqh; background: var(--deep); border: .2cqh solid var(--clot); cursor: pointer; touch-action: none; }
+.bar b { position: absolute; left: 0; top: 0; bottom: 0; width: var(--p, 0%); background: linear-gradient(90deg, var(--crim), var(--red)); }
+.bar i { position: absolute; top: 0; bottom: 0; width: .3cqw; background: var(--bone); opacity: .35; }
+.tc { font: 700 2.6cqh/1 "Barlow Condensed", var(--loud); letter-spacing: .14em; color: var(--bone); min-width: 11cqw; text-align: right; }
+.tc.back { color: var(--red2); }
+.seen { position: absolute; z-index: 3; left: 27cqw; top: 89cqh; font: italic 800 2cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--ash); }
+.vars { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.vars button { padding: 7px 10px 6px; background: var(--deep); border: 1px solid var(--clot); font: 600 13px/1.1 var(--body); color: #d9c9c3; }
+.vars button:hover, .vars button[aria-pressed="true"] { border-color: var(--red); color: var(--bone); background: var(--blood); }
+@media (max-width: 720px) {
+  .shelf { left: 3cqw; right: 3cqw; top: 3cqh; bottom: auto; width: auto; flex-direction: row; flex-wrap: wrap; gap: 1cqh 2cqw; } .shelf h4 { width: 100%; }
+  .can { width: calc(50% - 1cqw); padding: .6cqh 1.6cqw; } .can i { width: 5cqh; height: 5cqh; } .can b { font-size: 1.8cqh; } .can small { font-size: 1.4cqh; }
+  .screen { left: 3cqw; right: 3cqw; top: 30cqh; height: 46cqh; } .sub { font-size: 2.4cqh; } .deck { left: 3cqw; right: 3cqw; top: 80cqh; } .seen { left: 3cqw; top: 90cqh; }
+}
+@media (prefers-reduced-motion: reduce) { .frame.playing .shot, .frame.playing .scratch, .frame.playing .sprk, .can.on i { animation: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 89 · menus &amp; collecting</span>
+  <h1>The projection <span>room</span></h1>
+  <p>Scenes you've seen are reels on a shelf, and they play on a screen with the film's flicker. Most nights a reel plays exactly as you remember it. Now and then, on a rewatch, it doesn't.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" tabindex="0" aria-label="The projection room. Space plays or pauses; arrows scrub.">
+    <i class="beam"></i>
+    <div class="shelf" id="shelf"><h4>Reels</h4></div>
+    <div class="screen" id="scr">
+      <div class="film"><i class="shot" id="shot"></i><i class="fig" id="fig"></i><img class="who" id="who" src="" alt=""><i class="redwash" id="rw"></i><i class="splice" id="spl"></i>
+        <div class="sub" id="sub"></div><div class="card" id="card"><div><h3 id="ch"></h3><p id="cp"></p></div></div><i class="scratch"></i></div>
+      <i class="sprk l"></i><i class="sprk r"></i>
+    </div>
+    <div class="deck"><button class="play" id="play" type="button" aria-label="Play or pause"></button><div class="bar" id="bar"><b></b></div><span class="tc" id="tc">00:00:00</span></div>
+    <span class="seen" id="seen"></span>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cm"><span class="lbl">Mode</span>
+    <button type="button" data-m="A" aria-pressed="false">A · Clean theatre</button><button type="button" data-m="B" aria-pressed="true">B · It changes</button></div>
+  <div class="ctrl"><span class="lbl">On the next play (B only)</span></div>
+  <div class="vars" id="vs"></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>Equinox's scene replay (Solstice's Theater, re-dressed) as a little cinema in the dorm or the Velvet Room: film cans on a shelf, each labelled in handwriting with the place and the day, one on the screen with sprockets, grain and a scrub bar. Kat can rewatch anything, and the shelf fills as the year does.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>Clean theatre.</strong> A reel always plays as it was. Bookmarks, skip, a speed button.</li>
+      <li><b class="opt">B</b><strong>It changes.</strong> Rarely (about one rewatch in fifteen, never the first rewatch, never a romance scene's ending, never twice in a row) the reel is a little different. Twelve ways, nine uneasy and three gentle, so it isn't always a scare. A reel that changed gets a red mark on its can, and plays clean again after.</li>
+    </ul>
+    <p>The changes never alter the story or the save. They're the Well leaking into the one place that should be safe.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art: none to build it.</strong> Optional, 3: a painted projection room backdrop (a small cinema off the Velvet Room, red seats, transparent screen area); a film-can sprite (label area blank); a projector-light overlay.</p>
+    <p><strong>Code: medium.</strong> The replay engine already plays any seen scene; this is a new screen in front of it and a filter while it runs. B needs a per-reel rewatch count in the save and a small list of "changes" the replay can apply (an extra overlay, one swapped line, a spliced frame), chosen at random.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. A or B?<br>2. Where is the room: the dorm (a projector in the lounge), the Velvet Room, or an old cinema in town?<br>3. Should a changed reel stay changed (B keeps the red mark and plays wrong again), or always go back?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), A = '../../assets/femc/', RM = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var P = A + 'portraits/';
+  var REELS = [
+    { t: 'The roof', d: 'Dorm roof · 5/18 · night', bg: 'bg/eqx-iwatodaidorm-roof-night.webp', w: 'haechan', n: 'Haechan', watched: 6,
+      L: [['haechan', 'neutral', 'It’s colder up here than it looks.'], ['solar', 'neutral', 'You say that every time.'], ['haechan', 'smirk', 'And you come up every time.'], ['', '', '(The wind drops for a moment.)'], ['solar', 'happy', 'Five more minutes.']] },
+    { t: 'Station steps', d: 'Iwatodai Station · 6/2 · rain', bg: 'bg/eqx-station-steps-rain.webp', w: 'jungwon', n: 'Jungwon', watched: 2,
+      L: [['jungwon', 'neutral', 'You missed the train.'], ['solar', 'neutral', 'I missed it on purpose.'], ['jungwon', 'happy', 'Then share this. To the corner.'], ['', '', '(Rain on the umbrella.)'], ['jungwon', 'neutral', 'Only to the corner.']] },
+    { t: 'The kitchen', d: 'Dorm kitchen · 6/9 · 1 a.m.', bg: 'bg/eqx-iwatodaidorm-kitchen-night.webp', w: 'akihiko', n: 'Akihiko', watched: 4,
+      L: [['akihiko', 'neutral', 'Can’t sleep either?'], ['solar', 'neutral', 'The fridge hums too loud.'], ['akihiko', 'happy', 'Protein shake?'], ['solar', 'happy', 'It’s one in the morning.'], ['akihiko', 'earnest', 'So, yes.']] },
+    { t: 'Rest stop', d: 'The Well · 14F', bg: 'bg/eqx-well-rest-stop.webp', w: 'fuuka', n: 'Fuuka', watched: 9,
+      L: [['fuuka', 'neutral', 'Rest here. I’ll keep watch.'], ['solar', 'serious', 'Is it quiet?'], ['fuuka', 'neutral', 'It’s quiet.'], ['', '', '(Something drips, far off.)'], ['fuuka', 'happy', 'Still quiet.']] }
+  ];
+  var VARS = [['', 'As it was'], ['fig', 'Someone in the back'], ['word', 'One word different'], ['eyes', 'The eyes'], ['splice', 'A spliced frame'], ['extra', 'A line nobody said'],
+    ['back', 'The timecode runs back'], ['long', 'It runs long'], ['label', 'The label is rewritten'], ['red', 'The red fade'], ['credits', 'One more name'], ['empty', 'An empty frame'], ['warm', 'An outtake (warm)']];
+  var CUE = 2600, reel = 0, mode = 'B', v = '', next = '', t = 0, playing = false, last = 0, total = 0;
+  var shelf = document.getElementById('shelf'), who = document.getElementById('who'), sub = document.getElementById('sub');
+  REELS.forEach(function (r, i) { shelf.insertAdjacentHTML('beforeend', '<button class="can" type="button" data-r="' + i + '"><i></i><span><b>' + r.t + '</b><small>' + r.d + '</small><br><small class="w">Watched ' + r.watched + '×</small></span></button>'); });
+  var vs = document.getElementById('vs');
+  VARS.forEach(function (x) { vs.insertAdjacentHTML('beforeend', '<button type="button" data-v="' + x[0] + '">' + x[1] + '</button>'); });
+  function paintVars() { vs.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === next); }); }
+  vs.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { next = b.dataset.v; paintVars(); } });
+  function lines() {
+    var L = REELS[reel].L.slice();
+    if (v === 'extra') L.splice(3, 0, ['', '', '— You’ve seen this one.']);
+    if (v === 'warm') L.push(['solar', 'happy', '(Both of them laughing; the take is ruined.)']);
+    if (v === 'long') L.push(['', '', '[breathing]']);
+    return L;
+  }
+  function load(i) {
+    reel = i; v = mode === 'B' ? next : ''; next = ''; paintVars();
+    shelf.querySelectorAll('.can').forEach(function (c, k) { c.classList.toggle('on', k === i); });
+    var r = REELS[i]; document.getElementById('shot').style.backgroundImage = 'url(' + A + r.bg + ')';
+    document.getElementById('spl').style.backgroundImage = 'url(' + A + 'battle/art/shadows/eqx-stalker.webp)';
+    total = lines().length * CUE + 2400; t = 0; card('', ''); document.getElementById('rw').style.opacity = 0;
+    document.getElementById('seen').textContent = 'Watched ' + r.watched + '× · this is ' + (r.watched + 1) + (v ? ' · this time it’s different' : '');
+    paint();
+  }
+  function card(h, p, red) { var c = document.getElementById('card'); document.getElementById('ch').textContent = h; document.getElementById('cp').innerHTML = p; c.classList.toggle('on', !!h); c.classList.toggle('red', !!red); }
+  function fmt(ms) { var s = Math.max(0, ms) / 1000, f = Math.floor((s % 1) * 24); return '00:' + String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0') + ':' + String(f).padStart(2, '0'); }
+  function paint() {
+    var L = lines(), k = Math.floor(t / CUE), r = REELS[reel];
+    document.getElementById('bar').style.setProperty('--p', Math.min(100, t / total * 100) + '%');
+    var tc = document.getElementById('tc'), back = v === 'back' && t > total * .45 && t < total * .55;
+    tc.textContent = fmt(back ? total * .45 - (t - total * .45) * 2 : t); tc.classList.toggle('back', back);
+    document.getElementById('fig').style.opacity = v === 'fig' && k === 2 ? .55 : 0;
+    document.getElementById('spl').style.opacity = v === 'splice' && Math.abs(t - total * .6) < 90 ? 1 : 0;
+    document.getElementById('rw').style.opacity = v === 'red' && t > total * .5 ? .55 : 0;
+    if (k < L.length) {
+      card('', '');
+      var c = L[k], id = c[0] === 'solar' ? 'solar-equinox' : c[0] ? c[0] + '-equinox' : '';
+      if (v === 'empty' && k === 1) id = '';
+      var ex = c[1]; if (v === 'eyes' && k === 2) ex = 'serious';
+      var src = id ? P + id + '/' + ex + '.webp' : '';
+      if (src && who.getAttribute('src') !== src) who.src = src;
+      who.style.opacity = src ? 1 : 0;
+      who.className = 'who' + (c[0] === 'solar' ? ' solar' : '') + (v === 'eyes' && k === 2 ? ' mirror' : '');
+      var txt = c[2]; if (v === 'word' && k === L.length - 1) txt = txt.replace(/\.$/, '') + ', again.';
+      sub.innerHTML = (c[0] ? '<b>' + (c[0] === 'solar' ? 'Solar' : r.n) + '</b>' : '') + (c[0] ? txt : '<em>' + txt + '</em>');
+    } else {
+      sub.innerHTML = ''; who.style.opacity = 0;
+      var cr = 'Solar<br>' + r.n + (v === 'credits' ? '<br>—' : '');
+      card(v === 'red' ? 'Fin' : 'End of reel', cr, v === 'red');
+    }
+  }
+  function loop(now) {
+    if (!playing) return;
+    t += Math.min(100, now - last); last = now;
+    if (t >= total) { t = total; playing = false; F.classList.remove('playing'); end(); }
+    paint(); if (playing) requestAnimationFrame(loop);
+  }
+  function end() {
+    var c = shelf.querySelectorAll('.can')[reel], r = REELS[reel];
+    r.watched++; c.querySelector('.w').textContent = 'Watched ' + r.watched + '×';
+    if (v === 'label') c.querySelector('b').textContent = 'Don’t';
+    if (v) c.querySelector('.w').textContent += ' · ●';
+  }
+  function toggle() { if (t >= total) load(reel); playing = !playing; F.classList.toggle('playing', playing); F.classList.toggle('paused', !playing); if (playing) { last = performance.now(); requestAnimationFrame(loop); } }
+  document.getElementById('play').addEventListener('click', toggle);
+  shelf.addEventListener('click', function (e) { var c = e.target.closest('[data-r]'); if (!c) return; playing = false; F.classList.remove('playing'); load(+c.dataset.r); toggle(); });
+  var bar = document.getElementById('bar');
+  function scrub(e) { var b = bar.getBoundingClientRect(); t = Math.max(0, Math.min(1, (e.clientX - b.left) / b.width)) * total; paint(); }
+  bar.addEventListener('pointerdown', function (e) { bar.setPointerCapture(e.pointerId); scrub(e); bar.onpointermove = scrub; });
+  bar.addEventListener('pointerup', function () { bar.onpointermove = null; });
+  F.addEventListener('keydown', function (e) {
+    if (e.key === ' ' || e.key === 'Enter') { if (e.target.closest('button')) return; e.preventDefault(); toggle(); }
+    if (e.key === 'ArrowRight') { t = Math.min(total, t + CUE); paint(); } if (e.key === 'ArrowLeft') { t = Math.max(0, t - CUE); paint(); }
+  });
+  function group(id, attr, fn) { var el = document.getElementById(id); el.addEventListener('click', function (e) { var x = e.target.closest('[data-' + attr + ']'); if (!x) return; el.querySelectorAll('[data-' + attr + ']').forEach(function (y) { y.setAttribute('aria-pressed', y === x); }); fn(x.dataset[attr]); }); }
+  group('cm', 'm', function (m) { mode = m; vs.style.opacity = m === 'B' ? 1 : .35; });
+  next = 'fig'; paintVars(); load(0);
+})();
+</script>
+</body>
+</html>

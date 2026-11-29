@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Batting Cage</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Card 76 (minigames): the batting cages by the riverside ballpark, Equinox. Ten pitches for
+     ¥300: read the machine's light (fast, slow, curve), swing as the ball reaches the plate (Space / click / tap). Timing makes a
+     whiff, a foul, a grounder, a liner or a home run, with a distance. B: Junpei pitches, and his face gives the pitch away.
+     C (Late): the counter hits zero and the machine throws one more, unpaid. Pulled from games: the Yakuza batting centres and
+     Persona's stat-building side activities (a home-run streak nudges a stat). Spoiler-free: a mood only. Art used as itself:
+     the ballpark backdrop and Equinox scene faces. ART TO MAKE is labelled (Solar at the plate). No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.frame { user-select: none; -webkit-user-select: none; touch-action: none; cursor: pointer; }
+.bg { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eqx-riverside-ballpark.webp) center 40% / cover; filter: brightness(.55) saturate(.85); transition: filter 1s; }
+.frame.late .bg { filter: brightness(.22) saturate(.3) sepia(.5) hue-rotate(-30deg); }
+.net { position: absolute; inset: 0; background: repeating-linear-gradient(45deg, transparent 0 2.4cqh, rgba(246, 239, 233, .07) 2.4cqh 2.6cqh), repeating-linear-gradient(-45deg, transparent 0 2.4cqh, rgba(246, 239, 233, .07) 2.4cqh 2.6cqh); pointer-events: none; }
+.machine { position: absolute; left: 50%; top: 24cqh; width: 10cqw; height: 16cqh; margin-left: -5cqw; background: linear-gradient(#2a0509, #120406); border: .3cqh solid var(--clot); border-radius: 1cqh 1cqh 0 0; }
+.machine::after { content: ""; position: absolute; left: 50%; bottom: 2cqh; width: 3cqh; height: 3cqh; margin-left: -1.5cqh; border-radius: 50%; background: #000; box-shadow: inset 0 0 1cqh #000; }
+.lamp { position: absolute; left: 50%; top: 1.6cqh; width: 5cqh; height: 2cqh; margin-left: -2.5cqh; border-radius: .6cqh; background: #2a0f12; }
+.lamp.fast { background: var(--bone); box-shadow: 0 0 2.4cqh var(--bone); } .lamp.slow { background: var(--red); box-shadow: 0 0 2.4cqh var(--red); }
+.lamp.curve { background: var(--ash); animation: flick .16s steps(2) infinite; } @keyframes flick { 50% { opacity: .2; } }
+.lamp.dead { background: #ff2a2a; box-shadow: 0 0 4cqh #ff2a2a; }
+.count { position: absolute; left: 50%; top: 12cqh; transform: translateX(-50%); padding: .6cqh 1.2cqw; background: #0a0304; border: .3cqh solid var(--clot); font: 700 3cqh/1 "Courier New", monospace; color: var(--red2); letter-spacing: .1em; }
+.ball { position: absolute; z-index: 4; left: var(--x, 50%); top: var(--y, 37cqh); width: 6cqh; height: 6cqh; margin: -3cqh; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, #d8cfc9 60%, #a89a94); transform: scale(var(--s, 0)); box-shadow: 0 0 1cqh rgba(0, 0, 0, .4); }
+.ball::before, .ball::after { content: ""; position: absolute; top: 10%; bottom: 10%; width: 30%; border: .3cqh solid var(--red); border-radius: 50%; } .ball::before { left: -8%; border-left: 0; border-top: 0; border-bottom: 0; } .ball::after { right: -8%; border-right: 0; border-top: 0; border-bottom: 0; }
+.ball.old { background: radial-gradient(circle at 35% 35%, #c8b9a0, #7a6a58 60%, #3a2e26); }
+.plate { position: absolute; z-index: 3; left: 50%; top: 70cqh; width: 16cqh; height: 16cqh; margin: -8cqh; border-radius: 50%; border: .4cqh dashed rgba(246, 239, 233, .45); }
+.bat { position: absolute; z-index: 5; left: 62cqw; top: 66cqh; width: 26cqw; height: 2.6cqh; border-radius: 2cqh .6cqh .6cqh 2cqh; background: linear-gradient(90deg, #d9b98e, #8a6a48); transform-origin: 100% 50%; transform: rotate(-60deg); transition: transform .12s ease-out; }
+.frame.swing .bat { transform: rotate(18deg); }
+.fly { position: absolute; z-index: 4; width: 3cqh; height: 3cqh; margin: -1.5cqh; border-radius: 50%; background: #fff; pointer-events: none; }
+.call { position: absolute; z-index: 6; left: 50%; top: 52cqh; transform: translateX(-50%); text-align: center; pointer-events: none; }
+.call b { display: block; font: italic 900 9cqh/1 var(--loud); text-transform: uppercase; color: var(--bone); text-shadow: .4cqh .4cqh 0 var(--crim); opacity: 0; transform: scale(.6); }
+.call b.on { opacity: 1; transform: none; transition: transform .2s var(--tick); }
+.call b.hr { color: var(--red2); } .call span { font: 600 2.6cqh/1 var(--body); color: var(--ash); }
+.card { position: absolute; z-index: 6; left: 2.4cqw; top: 3cqh; width: 22cqw; padding: 1.4cqh 1.2cqw; background: rgba(10, 3, 4, .85); border-left: .4cqw solid var(--red); }
+.card div { display: flex; justify-content: space-between; font: italic 800 2.4cqh/1.6 var(--loud); letter-spacing: .1em; text-transform: uppercase; }
+.card div b { color: var(--red2); }
+.legend { margin-top: 1cqh; font: 500 1.7cqh/1.4 var(--body); color: var(--ash); }
+.legend i { display: inline-block; width: 1.6cqh; height: 1cqh; margin-right: .4cqw; border-radius: .2cqh; vertical-align: middle; }
+.mate { position: absolute; z-index: 3; right: 0; bottom: 0; width: 22cqw; height: 52cqh; overflow: hidden; pointer-events: none; transition: opacity .4s; }
+.mate img { position: absolute; left: 0; bottom: -3cqh; width: 100%; height: auto; transform: scaleX(-1); filter: brightness(.9); }
+.frame.pitcher .mate { left: 50%; right: auto; width: 16cqw; height: 26cqh; bottom: auto; top: 14cqh; margin-left: -8cqw; }
+.frame.pitcher .mate img { transform: none; bottom: auto; top: 0; }
+.frame.pitcher .machine, .frame.pitcher .count { display: none; }
+.say { position: absolute; z-index: 7; right: 3cqw; bottom: 54cqh; width: 22cqw; padding: 1.2cqh 1.2cqw; background: rgba(10, 3, 4, .92); border-left: .4cqw solid var(--red); font: 500 2.2cqh/1.35 var(--body); opacity: 0; transition: opacity .2s; pointer-events: none; }
+.say.on { opacity: 1; } .say b { display: block; font: italic 900 1.7cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--red2); margin-bottom: .4cqh; }
+.frame.pitcher .say { bottom: auto; top: 40cqh; right: 4cqw; }
+.start { position: absolute; z-index: 20; inset: 0; display: grid; place-items: center; background: rgba(10, 3, 4, .6); transition: opacity .3s; }
+.start.off { opacity: 0; pointer-events: none; }
+.start div { text-align: center; padding: 3cqh 3cqw; background: var(--deep); border-top: .6cqh solid var(--red); max-width: 56cqw; }
+.start h3 { margin: 0; font: italic 900 7cqh/1 var(--loud); text-transform: uppercase; } .start p { margin: 1cqh 0 2cqh; font: 500 2.4cqh/1.4 var(--body); color: #e4d6d0; } .start p.cold { color: var(--red2); }
+.start button { padding: 1.3cqh 2.4cqw 1.1cqh; background: var(--red); color: var(--ink); font: italic 900 3cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
+.tag { position: absolute; z-index: 8; left: 2.4cqw; bottom: 2cqh; padding: .5cqh .8cqw; border: .15cqh dashed var(--red2); background: rgba(10, 3, 4, .7); font: 600 1.5cqh/1.2 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--red2); max-width: 24cqw; }
+@media (max-width: 720px) {
+  .card { width: 44cqw; } .legend { display: none; } .mate { width: 34cqw; height: 30cqh; } .say { left: 3cqw; right: 3cqw; width: auto; bottom: 2cqh; font-size: 1.9cqh; }
+  .frame.pitcher .mate { width: 30cqw; margin-left: -15cqw; } .frame.pitcher .say { top: auto; bottom: 2cqh; } .bat { left: 56cqw; width: 40cqw; } .machine { width: 20cqw; margin-left: -10cqw; }
+  .tag { display: none; } .start div { max-width: 90cqw; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 76 · minigames</span>
+  <h1>Batting <span>cage</span></h1>
+  <p>Ten pitches for ¥300 under the lights by the river. Read the machine's lamp, swing when the ball hits the plate. Or let Junpei pitch, and read his face instead. Stay till closing and the machine might not stop at ten.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" tabindex="0" aria-label="Batting cage. Press Space, click or tap to swing.">
+    <i class="bg"></i>
+    <div class="machine"><i class="lamp" id="lamp"></i></div><span class="count" id="cnt">10</span>
+    <i class="plate"></i>
+    <div class="mate"><img id="mi" src="" alt=""></div>
+    <div class="say" id="say"><b id="sn"></b><span id="st"></span></div>
+    <i class="ball" id="ball"></i>
+    <i class="bat"></i>
+    <div class="call"><b id="cb"></b><span id="cs"></span></div>
+    <div class="card"><div>Hits <b id="hh">0</b></div><div>Homers <b id="hr">0</b></div><div>Longest <b id="lg">0 m</b></div>
+      <p class="legend" id="leg"><i style="background:#f6efe9"></i>fast · <i style="background:#d7102c"></i>slow · <i style="background:#9a7f7c"></i>curve (flicker)</p></div>
+    <i class="net"></i>
+    <div class="start" id="S"><div><h3 id="sh">¥300 · 10 balls</h3><p id="sp">Swing with Space, a click or a tap as the ball reaches the ring.</p><p class="cold" id="sc"></p><button type="button" id="go">Step in</button></div></div>
+    <div class="tag">Art to make: Solar at the plate from behind (a swing sheet, 3 frames); stand-in: the drawn bat</div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cv"><span class="lbl">Pitcher</span>
+    <button type="button" data-v="A" aria-pressed="true">A · The machine</button><button type="button" data-v="B" aria-pressed="false">B · Junpei pitches</button><button type="button" data-v="C" aria-pressed="false">C · Closing time (rare)</button></div>
+  <div class="ctrl" id="cm"><span class="lbl">Watching</span>
+    <button type="button" data-m="akihiko" aria-pressed="true">Akihiko</button><button type="button" data-m="haechan" aria-pressed="false">Haechan</button><button type="button" data-m="ken" aria-pressed="false">Ken</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>A riverside activity (After School / Evening, ¥300), under a minute. One button, three pitches to read. Home-run streaks nudge Courage a little (like the stat activities do), and the best distance is kept on a little board at the cage, where a friend's record sometimes appears beside Solar's.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>The machine.</strong> Its lamp tells the pitch a beat ahead: white fast, red slow, a flicker for the curve (it drifts).</li>
+      <li><b class="opt">B</b><strong>Junpei pitches.</strong> No lamp: his face before the throw is the tell (a grin for the slow one, a frown for heat, a smirk for the curve). Only after his link is high enough; he's very proud of his arm.</li>
+      <li><b class="opt">C</b><strong>Closing time.</strong> Rare, late. The counter reaches 0. The lights over the other cages go out. The lamp comes on red and it throws one more. The ball that rolls back is old and dry.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art (3-4):</strong> Solar at the plate seen from behind (three frames: stance, swing, follow-through, transparent); the cage at night as a backdrop (the ballpark one works for now); optional: Junpei mid-windup (one pose).</p>
+    <p><strong>Code: small.</strong> A minigame overlay, a pitch table, the board as a save field, C as a rare roll on late visits.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Who can pitch to her (Junpei only, or Akihiko and Shinjiro too)?<br>2. Stat link: Courage, or nothing (just for fun)?<br>3. Should C ever happen on a date?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), P = '../../assets/femc/portraits/', $ = function (id) { return document.getElementById(id); };
+  var RM = matchMedia('(prefers-reduced-motion: reduce)');
+  var PITCH = { fast: { ms: 720, drift: 0 }, slow: { ms: 1150, drift: 0 }, curve: { ms: 900, drift: 1 } };
+  var JUN = { fast: 'serious', slow: 'happy', curve: 'flustered' };
+  var MATES = {
+    akihiko: { n: 'Akihiko', start: 'Weight on the back foot. It’s just like a counter.', hr: 'That’s it. That’s the timing.', miss: 'You flinched. Don’t flinch.', late: 'Solar. The machine’s off. …Step out of the cage.' },
+    haechan: { n: 'Haechan', start: 'If you hit one out I’m buying dinner.', hr: 'Okay, dinner’s on me. Ugh.', miss: 'Swing and a miss, ladies and gentlemen.', late: 'Hey. Hey, who’s still running it? Come out of there.' },
+    ken: { n: 'Ken', start: 'The fast one is 110 kilometres an hour. I read the sign.', hr: 'That went over the net! It actually went over!', miss: 'Early. Wait for it to get to the circle.', late: 'It says zero. Why is it still—' }};
+  var v = 'A', mate = 'akihiko', left = 10, stats, cur = null, raf = 0, T = [], busy = false;
+  function later(ms, fn) { T.push(setTimeout(fn, ms)); }
+  function say(k, e) { var M = MATES[mate]; if (v === 'B') return; $('sn').textContent = M.n; $('st').textContent = M[k]; $('say').classList.add('on'); $('mi').src = P + mate + '-equinox/' + (e || 'neutral') + '.webp'; }
+  function sayJ(t, e) { $('sn').textContent = 'Junpei'; $('st').textContent = t; $('say').classList.add('on'); $('mi').src = P + 'junpei-equinox/' + e + '.webp'; }
+  function call(big, small, hr) { var b = $('cb'); b.className = ''; b.textContent = big; $('cs').textContent = small || ''; void b.offsetWidth; b.className = 'on' + (hr ? ' hr' : ''); }
+  function setup() {
+    T.forEach(clearTimeout); T = []; cancelAnimationFrame(raf); left = 10; stats = { h: 0, hr: 0, lg: 0 }; busy = false; cur = null;
+    F.className = 'frame' + (v === 'B' ? ' pitcher' : ''); $('cnt').textContent = '10'; $('lamp').className = 'lamp'; $('ball').style.setProperty('--s', 0); $('ball').className = 'ball';
+    paint(); $('sh').textContent = v === 'B' ? 'Junpei · 10 balls' : '¥300 · 10 balls'; $('sp').textContent = v === 'B' ? 'No lamp: watch his face before each throw.' : 'Read the lamp, swing (Space / click / tap) as the ball reaches the ring.';
+    $('sc').textContent = ''; $('go').textContent = 'Step in'; $('S').classList.remove('off');
+    if (v === 'B') sayJ('Alright, alright. The arm is BACK. Ten pitches, you won’t touch one.', 'happy'); else say('start');
+    $('leg').style.display = v === 'B' ? 'none' : '';
+  }
+  function paint() { $('hh').textContent = stats.h; $('hr').textContent = stats.hr; $('lg').textContent = stats.lg + ' m'; }
+  function pitch(extra) {
+    if (left <= 0 && !extra) return finish();
+    var kinds = ['fast', 'slow', 'curve'], k = extra ? 'fast' : kinds[Math.floor(Math.random() * 3)];
+    cur = { k: k, swung: false };
+    if (v === 'B') sayJ(['…', 'Here it comes.', 'Ready?'][Math.floor(Math.random() * 3)], JUN[k]);
+    else $('lamp').className = 'lamp ' + (extra ? 'dead' : k);
+    later(v === 'B' ? 1300 : 900, function () { if (v !== 'B') $('lamp').className = extra ? 'lamp dead' : 'lamp'; throwBall(extra); });
+  }
+  function throwBall(extra) {
+    var p = PITCH[cur.k], ms = p.ms * (RM.matches ? 1.3 : 1) * (extra ? .85 : 1), dir = Math.random() < .5 ? -1 : 1, b = $('ball');
+    b.className = 'ball' + (extra ? ' old' : ''); cur.t0 = performance.now(); cur.T = ms;
+    (function step(now) {
+      var k = (now - cur.t0) / ms; if (k > 1.25) { if (!cur.swung) result(9999); return; }
+      var e = k * k; b.style.setProperty('--s', .15 + e * 1.5);
+      b.style.setProperty('--y', 'calc(37cqh + ' + (e * 33) + 'cqh)');
+      b.style.setProperty('--x', 'calc(50% + ' + (p.drift ? dir * Math.sin(k * 2.4) * 6 : 0) + 'cqw)');
+      raf = requestAnimationFrame(step);
+    })(cur.t0);
+    if (!extra) { left--; $('cnt').textContent = left; }
+  }
+  function swing() {
+    if (!$('S').classList.contains('off')) return;
+    F.classList.remove('swing'); void F.offsetWidth; F.classList.add('swing'); later(260, function () { F.classList.remove('swing'); });
+    if (!cur || cur.swung || !cur.t0) return; cur.swung = true; result(performance.now() - cur.t0 - cur.T);
+  }
+  function result(err) {
+    cancelAnimationFrame(raf); var a = Math.abs(err), b = $('ball'), extra = cur.extra;
+    if (a < 45) { var d = 95 + Math.round(Math.random() * 30); stats.h++; stats.hr++; stats.lg = Math.max(stats.lg, d); call('Home run!', d + ' m', 1); fly(1); say('hr', 'happy'); if (v === 'B') sayJ('NO WAY. Again. That was a fluke.', 'surprised'); }
+    else if (a < 95) { var d2 = 45 + Math.round(Math.random() * 35); stats.h++; stats.lg = Math.max(stats.lg, d2); call('Line drive', d2 + ' m'); fly(.6); }
+    else if (a < 160) { call(err < 0 ? 'Foul' : 'Grounder', err < 0 ? 'early: pulled it' : 'late: got under it'); fly(.2); }
+    else { call('Strike', err > 5000 ? 'didn’t swing' : err < 0 ? 'way early' : 'way late'); b.style.setProperty('--s', 0); say('miss', 'serious'); if (v === 'B') sayJ('Heh. Too easy.', 'happy'); }
+    paint(); cur = null;
+    later(1500, function () {
+      if (extra) return lateEnd();
+      if (left > 0) pitch(); else finish();
+    });
+  }
+  function fly(power) {
+    var b = $('ball'); b.style.setProperty('--s', 0); if (RM.matches) return;
+    var f = document.createElement('i'); f.className = 'fly'; F.appendChild(f); var t0 = performance.now(), dx = (Math.random() - .5) * 40;
+    (function step(now) { var k = (now - t0) / 1100; if (k > 1) { f.remove(); return; }
+      f.style.left = (50 + dx * k) + '%'; f.style.top = (70 - Math.sin(k * Math.PI * .9) * 70 * power - k * 20 * power) + '%'; f.style.transform = 'scale(' + (1 - k * .8) + ')'; requestAnimationFrame(step); })(t0);
+  }
+  function finish() {
+    if (v === 'C') {
+      F.classList.add('late'); $('cnt').textContent = '0'; say('late', 'serious');
+      later(2600, function () { cur = { extra: true }; var c = cur; pitch(true); cur.extra = true; });
+      return;
+    }
+    $('sh').textContent = stats.hr ? stats.hr + (stats.hr === 1 ? ' home run' : ' home runs') : stats.h + ' hits';
+    $('sp').textContent = stats.hr >= 3 ? 'Three in one go: Courage goes up a little. The board by the cage gets her name.' : 'Longest: ' + stats.lg + ' m. The board by the cage says the record is 131.';
+    $('go').textContent = 'Another ¥300'; $('S').classList.remove('off'); $('go').focus();
+  }
+  function lateEnd() {
+    $('sh').textContent = 'Closed'; $('sp').textContent = 'The ball rolls back to her feet down the chute. It isn’t one of theirs: the leather is old and dry, the stitches brown.';
+    $('sc').textContent = 'The counter still says 0. Nobody fed it a coin.'; $('go').textContent = 'Leave'; $('S').classList.remove('off');
+  }
+  $('go').addEventListener('click', function () { if ($('go').textContent === 'Leave' || $('go').textContent === 'Another ¥300') setup(); $('S').classList.add('off'); F.focus(); later(500, pitch); });
+  F.addEventListener('pointerdown', function (e) { if (e.target.closest('.start')) return; e.preventDefault(); swing(); });
+  F.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && $('S').classList.contains('off')) { e.preventDefault(); if (!e.repeat) swing(); } });
+  function group(el, attr, fn) { el.addEventListener('click', function (e) { var b = e.target.closest('[data-' + attr + ']'); if (!b) return;
+    el.querySelectorAll('[data-' + attr + ']').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); fn(b.dataset[attr]); setup(); }); }
+  group($('cv'), 'v', function (x) { v = x; });
+  group($('cm'), 'm', function (x) { mate = x; });
+  setup();
+})();
+</script>
+</body>
+</html>

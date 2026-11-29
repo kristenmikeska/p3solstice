@@ -1316,7 +1316,8 @@
       { s: 'jungwon', f: 'neutral', t: "I asked the guesthouse if I could have it. The ledger. Since 1974. Every umbrella anyone ever left in that lobby and never came back for." },
       { s: 'jungwon', f: 'sad', t: "I'm going to put him in it. Ueda-san. It's not the right book. There isn't a right book. But it's a book where somebody writes down the things that got left behind and keeps them, in case. That's the closest I can find." },
       { n: "He opened it at the last page with writing on. October 2009: *one glove, wool, gray, left hand*. He uncapped his pen. And under it, in the smaller hand, slowly, he wrote the date, and then a name, both names, the family name and the given one that he'd had to go to the security office to find out, and then, in the column headed *Description*:" },
-      // CG: eqx-jw-ledger (44AS): the council room in January, Jungwon at the long table writing in an old cloth-bound ledger, a brass room key with a paper tag beside it, Solar standing at his shoulder.
+      // CG: eqx-jw-ledger (in, art batch 206, Nov 29) (44AS): the council room in January, Jungwon at the long table writing in an old cloth-bound ledger, a brass room key with a paper tag beside it, Solar standing at his shoulder.
+      { cg: 'eqx-jw-ledger' },
       { n: "*Gate. Sat on a stool. Drank the tea.*" },
       { n: "And in the column headed *Claimed by*, after a long time, nothing. He left it blank. He capped the pen." },
       { ifFlag: 'eqx-jw-key-his', then: [
@@ -1325,6 +1326,7 @@
       { ifFlag: 'eqx-jw-key-again', then: [
         { n: "There was a key on the table by the ledger. Brass, old, with a paper tag. Room 6. He'd gone back every Sunday since October and held it out at the gate, and every Sunday Mr. Ueda had patted his hand and said *next week*. He'd held it out on the last Sunday too. He looked at it now and didn't pick it up." }
       ] },
+      { cg: null },
       { s: 'jungwon', f: 'serious', t: "I'd like you to read something. Not the ledger. Mine." },
       { n: "He took the black diary out of his blazer. He'd never let it out of arm's length; she'd seen him in two lives sleep with it under a pillow, go into a bath with it in a plastic bag. He put it on the table between them and took his hand off it and slid it across. Two fingers." },
       { s: 'jungwon', f: 'neutral', t: "All of it. Since April. Both hands. I'd like one person to have read it, all the way through, so that if I go through a door in March and the year goes in the field with everything else, there's somebody who knows what was written. So it isn't only me remembering." },

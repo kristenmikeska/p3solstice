@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Goldfish Scooping</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Card 72 (minigames): goldfish scooping at the summer festival at Naganaki Shrine, Equinox.
+     Hold to slide the paper scoop under the water, let go to lift; the paper softens while it's under and tears if you rush or
+     lift a big one. Whoever came with Solar watches, teases, takes the bag home. Equinox twist (Late toggle): one pale fish the
+     scoop passes straight through, and at the end there is one more fish in the bag than she caught. Pulled from games: the
+     festival goldfish stalls of Yakuza / Animal Crossing / Persona summer festivals (kingyo-sukui). Spoiler-free: a mood only.
+     Art used as itself: the shrine festival backdrop and Equinox scene faces. ART TO MAKE is labelled. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.frame { cursor: none; user-select: none; -webkit-user-select: none; touch-action: none; }
+.bg { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eqx-naganaki-shrine-festival.webp) center 30% / cover; filter: brightness(.5) blur(.4cqh); }
+.tub { position: absolute; z-index: 2; left: 26cqw; top: 14cqh; width: 52cqw; height: 74cqh; border-radius: 3cqh; background: radial-gradient(ellipse at 40% 30%, #3a1016, #160406 70%); border: 1.4cqh solid #6b1420; box-shadow: inset 0 0 6cqh rgba(0, 0, 0, .8), 0 2cqh 4cqh rgba(0, 0, 0, .6); overflow: hidden; }
+.tub::before { content: ""; position: absolute; inset: 0; background: repeating-radial-gradient(circle at 30% 40%, transparent 0 3cqh, rgba(255, 220, 200, .04) 3cqh 3.3cqh); animation: shimmer 6s linear infinite; }
+@keyframes shimmer { to { background-position: 4cqw 2cqh; } }
+.lant { position: absolute; width: 8cqw; height: 4cqh; border-radius: 50%; background: radial-gradient(rgba(255, 140, 110, .35), transparent 70%); }
+.fish { position: absolute; width: 5cqw; height: 2.6cqw; margin: -1.3cqw -2.5cqw; transform: rotate(var(--a)); pointer-events: none; }
+.fish svg { width: 100%; height: 100%; overflow: visible; }
+.fish .tail { transform-origin: 70% 50%; animation: wag .5s ease-in-out infinite alternate; }
+@keyframes wag { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+.fish.big { width: 7cqw; height: 3.6cqw; margin: -1.8cqw -3.5cqw; }
+.fish.pale { opacity: .55; filter: blur(.08cqw); }
+.fish.caught { transition: transform .5s ease-in, opacity .5s; opacity: 0; }
+.poi { position: absolute; z-index: 5; width: 9cqw; height: 9cqw; margin: -4.5cqw; pointer-events: none; transition: transform .12s; }
+.poi .ring { position: absolute; inset: 0; border-radius: 50%; border: .7cqw solid #f6efe9; box-shadow: 0 .6cqh 1cqh rgba(0, 0, 0, .5); }
+.poi .paper { position: absolute; inset: .7cqw; border-radius: 50%; background: rgba(246, 239, 233, calc(var(--hp, 1) * .55 + .1)); }
+.poi .handle { position: absolute; left: 50%; top: 92%; width: 1.4cqw; height: 9cqw; margin-left: -.7cqw; background: #f6efe9; border-radius: .4cqw; transform: rotate(-20deg); transform-origin: 50% 0; }
+.poi.under { transform: scale(.92); } .poi.under .paper { background: rgba(246, 239, 233, calc(var(--hp, 1) * .25 + .05)); }
+.poi.torn .paper { background: none; border: .3cqw dashed rgba(246, 239, 233, .5); clip-path: polygon(0 0, 60% 0, 45% 40%, 70% 55%, 40% 100%, 0 100%); }
+.hud { position: absolute; z-index: 6; left: 2.4cqw; top: 3cqh; width: 21cqw; }
+.hud .k { font: italic 800 1.9cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--red2); }
+.hud .n { font: italic 900 9cqh/1 var(--loud); }
+.hud .meter { height: 1.4cqh; margin-top: 1cqh; background: var(--blood); border: .2cqh solid var(--clot); }
+.hud .meter i { display: block; height: 100%; background: var(--bone); transition: width .1s linear; }
+.hud p { margin: 1cqh 0 0; font: 500 1.9cqh/1.35 var(--body); color: var(--ash); }
+.bowl { position: absolute; z-index: 6; left: 4cqw; bottom: 6cqh; width: 16cqw; height: 16cqw; border-radius: 0 0 50% 50% / 0 0 60% 60%; background: rgba(246, 239, 233, .1); border: .4cqh solid rgba(246, 239, 233, .5); border-top: 0; overflow: hidden; }
+.bowl i { position: absolute; width: 2.2cqw; height: 1.1cqw; border-radius: 50% 30% 30% 50%; background: var(--red); animation: drift 3s ease-in-out infinite alternate; }
+.bowl i.blk { background: #1c0a0c; border: 1px solid #5a1a20; } .bowl i.pl { background: #e8d8d2; opacity: .7; }
+@keyframes drift { to { transform: translate(1cqw, -1cqh) rotate(12deg); } }
+.mate { position: absolute; z-index: 4; right: 0; bottom: 0; width: 22cqw; height: 50cqh; overflow: hidden; pointer-events: none; }
+.mate img { position: absolute; left: 0; bottom: -3cqh; width: 100%; height: auto; transform: scaleX(-1); filter: drop-shadow(0 0 2cqh #000); }
+.say { position: absolute; z-index: 8; right: 3cqw; top: 6cqh; width: 20cqw; padding: 1.3cqh 1.3cqw; background: rgba(10, 3, 4, .92); border-left: .5cqw solid var(--red); font: 500 2.3cqh/1.35 var(--body); opacity: 0; transition: opacity .2s; pointer-events: none; }
+.say.on { opacity: 1; } .say b { display: block; font: italic 900 1.8cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--red2); margin-bottom: .5cqh; }
+.end { position: absolute; z-index: 20; inset: 0; display: grid; place-items: center; background: rgba(10, 3, 4, .7); opacity: 0; pointer-events: none; transition: opacity .4s; cursor: default; }
+.end.on { opacity: 1; pointer-events: auto; }
+.end > div { max-width: 56cqw; padding: 3cqh 3cqw; background: var(--deep); border-top: .6cqh solid var(--red); text-align: center; }
+.end h3 { margin: 0 0 1cqh; font: italic 900 7cqh/.9 var(--loud); text-transform: uppercase; }
+.end p { margin: 0 0 1.4cqh; font: 500 2.4cqh/1.4 var(--body); color: #e4d6d0; }
+.end p.cold { color: var(--red2); font-style: italic; }
+.end button { padding: 1.2cqh 2cqw 1cqh; background: var(--red); color: var(--ink); font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
+.hint { position: absolute; z-index: 7; left: 50%; bottom: 3cqh; transform: translateX(-50%); padding: .8cqh 1.6cqw; background: rgba(10, 3, 4, .75); border: .2cqh dashed var(--crim); font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .18em; text-transform: uppercase; white-space: nowrap; }
+.tag { position: absolute; z-index: 26; right: 2cqw; bottom: 2cqh; padding: .5cqh .8cqw; border: .15cqh dashed var(--red2); background: rgba(10, 3, 4, .7); font: 600 1.4cqh/1.2 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--red2); max-width: 20cqw; }
+@media (max-width: 720px) {
+  .tub { left: 4cqw; width: 92cqw; top: 22cqh; height: 52cqh; } .fish { width: 9cqw; height: 4.6cqw; margin: -2.3cqw -4.5cqw; } .fish.big { width: 12cqw; height: 6cqw; margin: -3cqw -6cqw; }
+  .poi { width: 15cqw; height: 15cqw; margin: -7.5cqw; } .poi .handle { height: 14cqw; width: 2.4cqw; }
+  .hud { width: 40cqw; top: 2cqh; } .hud .n { font-size: 6cqh; } .hud p { display: none; }
+  .bowl { left: 4cqw; bottom: 4cqh; width: 20cqw; height: 18cqw; } .mate { width: 34cqw; height: 24cqh; } .say { left: 30cqw; right: 3cqw; width: auto; top: auto; bottom: 2cqh; font-size: 1.9cqh; }
+  .hint, .tag { display: none; } .end > div { max-width: 90cqw; }
+}
+@media (prefers-reduced-motion: reduce) { .tub::before, .fish .tail, .bowl i { animation: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 72 · minigames</span>
+  <h1>Goldfish <span>scooping</span></h1>
+  <p>The summer festival at Naganaki Shrine: a tub of red fish and a scoop made of paper. Hold to slide it under, let go to lift. The paper softens the longer it stays wet. Late in the night, the tub has one fish too many.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" tabindex="0" aria-label="Goldfish scooping. Move the scoop; hold to put it under, release to lift. Keys: arrows to move, Space to hold.">
+    <i class="bg"></i>
+    <div class="tub" id="tub"><i class="lant" style="left:18%;top:22%"></i><i class="lant" style="left:64%;top:58%"></i></div>
+    <div class="poi" id="poi"><i class="paper"></i><i class="ring"></i><i class="handle"></i></div>
+    <div class="hud"><span class="k">In the bag</span><div class="n" id="cnt">0</div><div class="meter"><i id="hp" style="width:100%"></i></div><p>Paper: tears faster if you sweep fast or lift a big one.</p></div>
+    <div class="bowl" id="bowl"></div>
+    <div class="mate"><img id="mi" src="" alt=""></div>
+    <div class="say" id="say"><b id="sn"></b><span id="st"></span></div>
+    <div class="end" id="end"><div><h3 id="eh"></h3><p id="ep"></p><p class="cold" id="ec"></p><button type="button" id="again">Another scoop (¥300)</button></div></div>
+    <div class="hint" id="hint">Hold to scoop · let go to lift</div>
+    <div class="tag">Art to make: Solar and her date in yukata at the stall (one CG); fish are drawn</div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="ct"><span class="lbl">Night</span>
+    <button type="button" data-t="0" aria-pressed="true">Early (just fish)</button><button type="button" data-t="1" aria-pressed="false">Late (rare: the pale one)</button></div>
+  <div class="ctrl" id="cm"><span class="lbl">With</span>
+    <button type="button" data-m="haechan" aria-pressed="true">Haechan</button><button type="button" data-m="jungwon" aria-pressed="false">Jungwon</button><button type="button" data-m="ken" aria-pressed="false">Ken</button><button type="button" data-m="yukari" aria-pressed="false">Yukari</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>A stall at the summer festival (and the autumn one), ¥300 a scoop, a minute or less. One paper, as many fish as it lasts. It's the festival's small game the way the booth is Studio 4B's: a thing to do with whoever Solar asked to come.</p>
+    <ul>
+      <li><b class="opt">1</b><strong>Hold</strong> to put the scoop under (the paper starts going soft), slide it beneath a fish, <strong>let go</strong> to lift. Small red fish are easy, the black one fights, a fast sweep tears the paper.</li>
+      <li><b class="opt">2</b><strong>The bag</strong> goes home: the fish live in a bowl in the dorm lounge after (they show in its backdrop, and someone feeds them).</li>
+      <li><b class="opt">L</b><strong>Late.</strong> A pale fish in the tub that the paper passes straight through. When the stall man ties the bag there's one more fish than she caught. Nobody else notices. The bowl in the lounge keeps the extra one.</li>
+    </ul>
+    <p>The date matters a little: Haechan heckles and then wins her one, Jungwon is quietly better at it than her, Ken counts and takes it very seriously, Yukari wants the black one.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art (2-4):</strong> one CG of Solar and her date at the stall in yukata (or one per romance, 4); optional: the lounge backdrop with a fishbowl. Fish, tub and scoop are drawn.</p>
+    <p><strong>Code: small.</strong> A minigame file; the bowl is a flag the lounge backdrop reads (a small overlay); the extra fish is one more flag.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Does the extra fish do anything later, or just stay in the bowl?<br>2. Festival only, or also a goldfish shop at the mall?<br>3. Should the date also play (their own count, a little contest)?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), tub = document.getElementById('tub'), poi = document.getElementById('poi'), P = '../../assets/femc/portraits/';
+  var RM = matchMedia('(prefers-reduced-motion: reduce)'), $ = function (id) { return document.getElementById(id); };
+  var MATES = {
+    haechan: { n: 'Haechan', start: 'Ten thousand won says you get zero.', got: 'Okay. Okay, that was clean.', tear: 'Rip. RIP. Here, give me one, I’ll win you one.', big: 'You went for the fat one. Respect.', end: 'He holds the bag up to the lanterns like it’s a trophy.' },
+    jungwon: { n: 'Jungwon', start: 'Angle it. Don’t chase them, let them come over it.', got: 'There. See?', tear: 'It’s okay. The paper here is thin on purpose.', big: 'That one’s too heavy. …Oh. Nice.', end: 'He carries the bag home without being asked, very carefully.' },
+    ken: { n: 'Ken', start: 'The record at this stall is nine. I asked.', got: 'That’s one. Keep going!', tear: 'Oh no. You were on pace for six.', big: 'The black one counts double. I decided.', end: 'He names every one of them on the walk back.' },
+    yukari: { n: 'Yukari', start: 'Get me the black one. Please. I’ll owe you.', got: 'Cute! So cute.', tear: 'Nooo. Okay, my turn, hold my bag.', big: 'THE BLACK ONE. Marry me.', end: 'She argues with the stall man about a bigger bag.' }};
+  var mate = 'haechan', late = false, fish = [], px = .5, py = .5, under = false, hp = 1, caught = [], over = false, raf = 0, last = 0, lastP = { x: .5, y: .5 }, keys = {}, T = [];
+  function say(k, e) { var M = MATES[mate]; $('sn').textContent = M.n; $('st').textContent = M[k]; $('say').classList.add('on'); $('mi').src = P + mate + '-equinox/' + (e || 'neutral') + '.webp'; }
+  function svg(c, big) { return '<svg viewBox="0 0 50 26"><g class="tail"><path d="M34 13 L48 3 L45 13 L48 23Z" fill="' + c + '" opacity=".85"/></g><ellipse cx="20" cy="13" rx="17" ry="' + (big ? 9 : 7.5) + '" fill="' + c + '"/><circle cx="8" cy="10" r="1.8" fill="#0a0304"/></svg>'; }
+  function spawn() {
+    tub.querySelectorAll('.fish').forEach(function (f) { f.remove(); }); fish = [];
+    var n = 11; for (var i = 0; i < n; i++) {
+      var kind = i === 0 ? 'blk' : i < 3 ? 'big' : 'red';
+      fish.push({ x: .1 + Math.random() * .8, y: .1 + Math.random() * .8, a: Math.random() * 6.28, s: .05 + Math.random() * .06, kind: kind });
+    }
+    if (late) fish.push({ x: .5, y: .5, a: 1, s: .03, kind: 'pale' });
+    fish.forEach(function (f) { var el = document.createElement('span'); el.className = 'fish' + (f.kind === 'big' || f.kind === 'blk' ? ' big' : '') + (f.kind === 'pale' ? ' pale' : '');
+      el.innerHTML = svg(f.kind === 'blk' ? '#1c0a0c' : f.kind === 'pale' ? '#efe3de' : f.kind === 'big' ? '#ff5a5f' : '#d7102c', f.kind !== 'red'); f.el = el; tub.appendChild(el); });
+  }
+  function start() {
+    T.forEach(clearTimeout); T = []; cancelAnimationFrame(raf); hp = 1; caught = []; over = false; under = false;
+    $('end').classList.remove('on'); poi.className = 'poi'; $('bowl').innerHTML = ''; $('cnt').textContent = '0'; spawn(); say('start'); last = performance.now(); raf = requestAnimationFrame(tick);
+  }
+  function tick(now) {
+    var dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (keys.ArrowLeft) px -= dt * .5; if (keys.ArrowRight) px += dt * .5; if (keys.ArrowUp) py -= dt * .5; if (keys.ArrowDown) py += dt * .5;
+    px = Math.max(0, Math.min(1, px)); py = Math.max(0, Math.min(1, py));
+    var r = tub.getBoundingClientRect(), fr = F.getBoundingClientRect();
+    poi.style.left = (r.left - fr.left + px * r.width) + 'px'; poi.style.top = (r.top - fr.top + py * r.height) + 'px';
+    var speed = Math.hypot(px - lastP.x, py - lastP.y) / dt; lastP = { x: px, y: py };
+    if (under && !over) { hp -= dt * (.09 + Math.max(0, speed - .6) * .5); if (hp <= 0) tear(); }
+    $('hp').style.width = Math.max(0, hp * 100) + '%'; poi.style.setProperty('--hp', Math.max(0, hp));
+    fish.forEach(function (f) {
+      if (f.gone) return;
+      var flee = under && Math.hypot(f.x - px, f.y - py) < .14 && f.kind !== 'pale';
+      f.a += (Math.random() - .5) * dt * 3 + (flee ? Math.atan2(f.y - py, f.x - px) - f.a : 0) * dt * 2;
+      var sp = f.s * (flee ? (f.kind === 'blk' ? 4 : 2.2) : 1) * (RM.matches ? .6 : 1);
+      f.x += Math.cos(f.a) * sp * dt; f.y += Math.sin(f.a) * sp * dt;
+      if (f.x < .05 || f.x > .95) { f.a = Math.PI - f.a; f.x = Math.max(.05, Math.min(.95, f.x)); }
+      if (f.y < .06 || f.y > .94) { f.a = -f.a; f.y = Math.max(.06, Math.min(.94, f.y)); }
+      f.el.style.left = (f.x * 100) + '%'; f.el.style.top = (f.y * 100) + '%'; f.el.style.setProperty('--a', (f.a * 57.3 + 180) + 'deg');
+    });
+    if (!over) raf = requestAnimationFrame(tick);
+  }
+  function lift() {
+    if (!under || over) return; under = false; poi.classList.remove('under');
+    var reach = .085, got = fish.filter(function (f) { return !f.gone && Math.hypot(f.x - px, (f.y - py) * .7) < reach; });
+    if (!got.length) return;
+    got.forEach(function (f) {
+      if (f.kind === 'pale') { say('got', 'surprised'); $('st').textContent = '(The paper passes through it. It doesn’t move.)'; return; }
+      var cost = f.kind === 'red' ? .12 : f.kind === 'big' ? .3 : .38;
+      if (hp - cost <= 0 && Math.random() < .7) { hp = 0; return; }
+      hp -= cost; f.gone = 1; f.el.classList.add('caught'); f.el.style.transform += ' translateY(-8cqh) scale(.6)'; caught.push(f.kind);
+      var b = document.createElement('i'); b.className = f.kind === 'blk' ? 'blk' : ''; b.style.left = (15 + Math.random() * 60) + '%'; b.style.top = (25 + Math.random() * 50) + '%'; b.style.animationDelay = -Math.random() * 3 + 's'; $('bowl').appendChild(b);
+      say(f.kind === 'red' ? 'got' : 'big', 'happy');
+    });
+    $('cnt').textContent = caught.length;
+    if (hp <= 0) tear();
+  }
+  function tear() {
+    if (over) return; over = true; under = false; poi.className = 'poi torn'; $('hp').style.width = '0%'; say('tear', caught.length ? 'happy' : 'sad');
+    T.push(setTimeout(function () {
+      var n = caught.length, M = MATES[mate];
+      $('eh').textContent = n ? n + (n === 1 ? ' fish' : ' fish') : 'Not one';
+      $('ep').textContent = n ? M.end : 'The stall man gives her one anyway, out of pity. It counts.';
+      $('ec').textContent = late ? 'At the dorm, tipping the bag into the bowl, she counts ' + (Math.max(1, n) + 1) + '. One of them is pale.' : '';
+      if (late) { var b = document.createElement('i'); b.className = 'pl'; b.style.left = '45%'; b.style.top = '55%'; $('bowl').appendChild(b); }
+      $('end').classList.add('on'); $('again').focus();
+    }, RM.matches ? 300 : 1400));
+  }
+  function aim(e) { var r = tub.getBoundingClientRect(); px = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); py = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)); }
+  F.addEventListener('pointermove', aim);
+  F.addEventListener('pointerdown', function (e) { if (e.target.closest('.end')) return; aim(e); if (!over) { under = true; poi.classList.add('under'); $('hint').style.display = 'none'; } });
+  addEventListener('pointerup', lift);
+  F.addEventListener('keydown', function (e) { if (e.key.indexOf('Arrow') === 0) { keys[e.key] = 1; e.preventDefault(); }
+    if (e.key === ' ' && !e.repeat && !over) { e.preventDefault(); under = true; poi.classList.add('under'); } });
+  F.addEventListener('keyup', function (e) { keys[e.key] = 0; if (e.key === ' ') lift(); });
+  $('again').addEventListener('click', function () { start(); F.focus(); });
+  function group(el, attr, fn) { el.addEventListener('click', function (e) { var b = e.target.closest('[data-' + attr + ']'); if (!b) return;
+    el.querySelectorAll('[data-' + attr + ']').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); fn(b.dataset[attr]); start(); }); }
+  group($('ct'), 't', function (x) { late = x === '1'; });
+  group($('cm'), 'm', function (x) { mate = x; });
+  start();
+})();
+</script>
+</body>
+</html>

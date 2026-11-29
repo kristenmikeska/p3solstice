@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Which Door</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Equinox, battle: a boss gimmick for the Knock (its existing art). Phase one of the fight
+     happens behind three doors: it hides, it knocks, and the party has to strike the right door. A wrong door opens on nothing,
+     and something reaches out of the dark at whoever's nearest. Three tells: A count the knocks (the real one knocks once more),
+     B the echo (the first knock is real, the second is the Well copying it), C the voice (a door speaks in a party member's voice;
+     the real one is the door that says nothing). Inspiration: shell-game boss puzzles from adventure games and the "don't open the
+     door" scares of Japanese ghost-camera horror (mechanic and mood only). Spoiler-free: the boss's art and name only, no story.
+     Art used as itself: the Knock's battle art, a Well backdrop, Equinox faces. Doors are drawn (art to make optional). No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.room { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eqx-well-hallway-futons.webp) center 40% / cover; filter: brightness(.28) saturate(.5); }
+.doors { position: absolute; z-index: 4; left: 8cqw; right: 8cqw; bottom: 14cqh; height: 58cqh; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6cqw; }
+.door { position: relative; perspective: 80cqw; cursor: pointer; }
+.door[disabled] { cursor: default; }
+.door .jamb { position: absolute; inset: 0; background: #050102; box-shadow: inset 0 0 4cqh #000; border: .6cqh solid #2a1a17; border-bottom: 0; }
+.door .behind { position: absolute; inset: 0; overflow: hidden; display: grid; place-items: end center; background: radial-gradient(ellipse at 50% 90%, rgba(215, 16, 44, .5), #050102 70%); }
+.door .behind img { height: 100%; width: auto; max-width: none; opacity: 0; transform: translateY(8%) scale(.9); transition: opacity .2s, transform .5s var(--spring); }
+.door.real.open .behind img { opacity: 1; transform: none; }
+.door .hand { position: absolute; left: 50%; top: 30%; width: 70%; height: 50%; transform: translateX(-50%) scale(.2); opacity: 0;
+  background: radial-gradient(ellipse at 50% 40%, #d8c7c0 0 14%, transparent 15%), repeating-linear-gradient(80deg, transparent 0 8%, #b9a39b 8% 11%, transparent 11% 18%);
+  filter: blur(.15cqh) brightness(.8); border-radius: 50%; }
+.door.wrong.open .hand { animation: reach .7s var(--swing) forwards; }
+@keyframes reach { 60% { opacity: 1; transform: translateX(-50%) scale(1.3) translateY(10%); } 100% { opacity: 0; transform: translateX(-50%) scale(1.6) translateY(30%); } }
+.door .leaf { position: absolute; inset: .6cqh .6cqh 0; transform-origin: 0 50%; transition: transform .6s var(--swing);
+  background: linear-gradient(90deg, #3b2420, #2a1916 50%, #321e1a); border: .3cqh solid #120806; }
+.door .leaf::before, .door .leaf::after { content: ""; position: absolute; left: 12%; right: 12%; border: .3cqh solid rgba(0, 0, 0, .45); box-shadow: inset 0 0 1.5cqh rgba(0, 0, 0, .5); }
+.door .leaf::before { top: 7%; height: 36%; } .door .leaf::after { bottom: 7%; height: 40%; }
+.door .knob { position: absolute; right: 9%; top: 52%; width: 2.4cqh; height: 2.4cqh; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #c7a98b, #5e4433); }
+.door.open .leaf { transform: rotateY(-100deg); }
+.door .under { position: absolute; left: 8%; right: 8%; bottom: -1cqh; height: 2cqh; background: radial-gradient(ellipse, rgba(255, 90, 95, .65), transparent 70%); opacity: .25; transition: opacity .2s; }
+.door.knocking .leaf { animation: thud .26s var(--tick); }
+.door.knocking .under { opacity: 1; }
+.door.soft.knocking .leaf { animation-name: thud2; }
+@keyframes thud { 30% { transform: translateX(.5cqw) scaleY(.995); } 60% { transform: translateX(-.3cqw); } }
+@keyframes thud2 { 40% { transform: translateX(.15cqw); } }
+.door:not([disabled]):hover .leaf, .door:focus-visible .leaf { filter: brightness(1.5); }
+.door:focus-visible { outline: .3cqh solid var(--red2); outline-offset: .6cqh; }
+.word { position: absolute; z-index: 6; left: 50%; top: 32%; transform: translate(-50%, 0) rotate(var(--r, -6deg)); font: italic 900 5cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase;
+  color: var(--bone); text-shadow: 0 0 2cqh var(--red); pointer-events: none; white-space: nowrap; animation: word 1.1s ease-out forwards; }
+.word.soft { font-size: 3.4cqh; opacity: .6; color: var(--ash); text-shadow: none; }
+.word.voice { font: italic 600 2.5cqh/1.3 var(--body); letter-spacing: 0; text-transform: none; white-space: normal; width: 24cqw; text-align: center; padding: 1cqh 1cqw; background: rgba(10, 3, 4, .85); border: .15cqh solid var(--crim); animation-duration: 2.6s; }
+@keyframes word { 0% { opacity: 0; transform: translate(-50%, 2cqh) rotate(var(--r, -6deg)); } 15% { opacity: 1; transform: translate(-50%, 0) rotate(var(--r, -6deg)); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -2cqh) rotate(var(--r, -6deg)); } }
+.party { position: absolute; z-index: 10; left: 2.4cqw; bottom: 2cqh; right: 2.4cqw; display: flex; gap: 1.4cqw; }
+.pm { display: flex; align-items: center; gap: .6cqw; padding: .4cqh .8cqw .4cqh .3cqw; background: rgba(10, 3, 4, .85); border-bottom: .3cqh solid var(--crim); transition: background .2s; }
+.pm img { width: 6cqh; height: 6cqh; object-fit: cover; object-position: 50% 12%; }
+.pm b { display: block; font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; }
+.pm i { display: block; margin-top: .5cqh; width: 9cqw; height: .8cqh; background: var(--blood); }
+.pm i span { display: block; height: 100%; background: var(--red); transition: width .5s; }
+.pm.hit { background: var(--red); animation: hit .4s steps(3); }
+@keyframes hit { 33% { transform: translateX(-.6cqw); } 66% { transform: translateX(.6cqw); } }
+.top2 { position: absolute; z-index: 10; left: 2.4cqw; right: 2.4cqw; top: 2.4cqh; display: flex; justify-content: space-between; align-items: flex-start; gap: 2cqw; }
+.bossbar b { display: block; font: italic 900 4.4cqh/1 var(--loud); text-transform: uppercase; }
+.bossbar small { font: 600 1.7cqh/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--ash); }
+.pips { display: flex; gap: .6cqw; margin-top: .8cqh; } .pips i { width: 4cqw; height: 1cqh; background: var(--blood); transform: skewX(-20deg); } .pips i.on { background: var(--red); }
+.msg { max-width: 46cqw; padding: 1cqh 1.4cqw; background: rgba(18, 4, 6, .9); border-left: .4cqw solid var(--red); font: 500 2.3cqh/1.35 var(--body); min-height: 5cqh; }
+.msg b { display: block; font: italic 900 1.7cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--red2); margin-bottom: .4cqh; }
+.red { position: absolute; inset: 0; z-index: 30; pointer-events: none; background: var(--red); opacity: 0; mix-blend-mode: multiply; }
+.red.go { animation: red .6s ease-out; }
+@keyframes red { 0% { opacity: .85; } 100% { opacity: 0; } }
+.big { position: absolute; z-index: 25; left: 50%; top: 40%; transform: translate(-50%, -50%) rotate(-8deg); font: italic 900 14cqh/.9 var(--loud); text-transform: uppercase; color: var(--bone);
+  text-shadow: 1cqh 1cqh 0 var(--crim); pointer-events: none; opacity: 0; }
+.big.go { animation: big 1.2s var(--spring); }
+@keyframes big { 0% { opacity: 0; transform: translate(-50%, -50%) rotate(-8deg) scale(2); } 20% { opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; } }
+.go-btn { position: absolute; z-index: 26; left: 50%; top: 46%; transform: translate(-50%, -50%); padding: 1.6cqh 2.6cqw; border: .2cqh dashed var(--crim); background: rgba(10, 3, 4, .8);
+  font: italic 900 3.2cqh/1 var(--loud); letter-spacing: .22em; text-transform: uppercase; }
+.go-btn small { display: block; margin-top: .8cqh; font: 600 1.6cqh/1 var(--body); letter-spacing: .1em; color: var(--ash); }
+.frame.playing .go-btn { display: none; }
+@media (max-width: 720px) {
+  .doors { left: 4cqw; right: 4cqw; bottom: 16cqh; height: 44cqh; gap: 3cqw; }
+  .pm img { width: 4.6cqh; height: 4.6cqh; } .pm b { font-size: 1.4cqh; } .pm i { width: 12cqw; } .party { gap: 1cqw; } .pm:nth-child(4) { display: none; }
+  .top2 { flex-direction: column; } .msg { max-width: none; font-size: 1.9cqh; } .word.voice { width: 40cqw; font-size: 1.8cqh; }
+}
+@media (prefers-reduced-motion: reduce) { .word { animation: none; opacity: 1; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 62 · a boss gimmick</span>
+  <h1>Which <span>door</span></h1>
+  <p>The Knock doesn't come out to fight. It hides behind one of three doors and knocks, and the party has to guess which door to hit. Guess wrong and the door opens on nothing at all, and something reaches out of the dark.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F">
+    <i class="room"></i>
+    <div class="top2">
+      <div class="bossbar"><b>The Knock</b><small>Phase one · behind the doors</small><div class="pips" id="pips"><i></i><i></i><i></i></div></div>
+      <div class="msg" id="msg"><b>Fuuka</b><span></span></div>
+    </div>
+    <div class="doors" id="doors"></div>
+    <div class="party" id="party"></div>
+    <button type="button" class="go-btn" id="go">Listen<small>Click or Enter</small></button>
+    <div class="big" id="big"></div>
+    <i class="red" id="red"></i>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cv"><span class="lbl">The tell</span>
+    <button type="button" data-v="A" aria-pressed="true">A · Count the knocks</button><button type="button" data-v="B" aria-pressed="false">B · The echo</button><button type="button" data-v="C" aria-pressed="false">C · The voice</button>
+    <button type="button" id="replay">Hear it again</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>Phase one of one boss fight (the Knock's full moon, or a guardian), three rounds long. Each round the boss knocks; the player picks a door with any attack. Right door: it's dragged out, knocked down, and the party gets a free One More. Wrong door: nothing there; the nearest fighter takes a hit and the knocking gets faster. After three right doors it's out in the open and the normal fight starts.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>Count the knocks.</strong> It knocks on every door. The real one always knocks one time more. Later rounds knock faster.</li>
+      <li><b class="opt">B</b><strong>The echo.</strong> One knock, then the Well copies it from another door, softer. Hit the first. Later rounds: two echoes.</li>
+      <li><b class="opt">C</b><strong>The voice.</strong> Doors talk in a party member's voice, asking to be let in, while that person is standing right beside Solar. The real door is the one that stays silent.</li>
+    </ul>
+    <p>Hear it again costs nothing in the demo; in the game it could cost a turn, or Haechan's Hear the Room passive could replay it for free.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none needed (the Knock's art, drawn doors). Optional, 3: a set of three Well doors (closed / open on darkness, transparent), the hand coming out of a doorway (transparent), a backdrop of a corridor with three doors.</p>
+    <p><strong>Code: medium.</strong> A boss "gimmick" hook already exists in engine.js (the Zenith superboss's phases); this adds a door phase the battle screen draws over the field: hidden target, tells as data, a wrong-door hit. Equinox only.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. A, B or C, or all three as its three rounds?<br>2. Should Haechan (Hear the Room) or Chenle as navigator give a hint?<br>3. Only the Knock, or a few guardians with their own hiding games?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), RM = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var P = '../../assets/femc/portraits/';
+  var PARTY = [['solar', 'Solar', 'solar-equinox/serious'], ['haechan', 'Haechan', 'haechan-equinox/serious'], ['jungwon', 'Jungwon', 'jungwon-equinox/serious'], ['hyein', 'Hyein', 'hyein-equinox/serious']];
+  var hp = [100, 100, 100, 100], v = 'A', round = 0, real = 0, busy = false, T = [], g = 0;
+  var doors = document.getElementById('doors');
+  doors.innerHTML = [0, 1, 2].map(function (i) {
+    return '<button type="button" class="door" data-d="' + i + '" aria-label="Door ' + (i + 1) + '" disabled><i class="jamb"></i><span class="behind"><img src="../../assets/femc/battle/art/shadows/eqx-boss-knock.webp" alt=""></span><i class="hand"></i><span class="leaf"><i class="knob"></i></span><i class="under"></i></button>';
+  }).join('');
+  document.getElementById('party').innerHTML = PARTY.map(function (p, i) { return '<div class="pm" data-p="' + i + '"><img src="' + P + p[2] + '.webp" alt=""><span><b>' + p[1] + '</b><i><span style="width:100%"></span></i></span></div>'; }).join('');
+  var D = function (i) { return doors.children[i]; };
+  var NAV = {
+    A: ['It’s knocking on all of them. Count.', 'Faster now. Count again.', 'I lost count. Did you?'],
+    B: ['One knock. Then the same one, somewhere else.', 'Two copies this time. Which came first?', 'The echoes are louder than it is now.'],
+    C: ['Don’t answer them. Whatever they sound like.', 'It knows our voices now.', 'Solar. The quiet one.']
+  };
+  var VOICES = [['Haechan', 'Solar? It’s me. Open up, it’s freezing out here.'], ['Jungwon', 'Solar. I got separated. Let me in, please.'], ['Hyein', 'Unnie, I’m scared, open the door.'], ['Haechan', 'Why aren’t you opening it? It’s me.']];
+  function later(ms, fn) { var my = g; T.push(setTimeout(function () { if (my === g) fn(); }, RM.matches ? Math.min(ms, ms * .5) : ms)); }
+  function say(t, who) { var m = document.getElementById('msg'); m.querySelector('b').textContent = who || 'Fuuka'; m.querySelector('span').textContent = t; }
+  function word(i, txt, cls) {
+    var w = document.createElement('span'); w.className = 'word ' + (cls || ''); w.style.setProperty('--r', (Math.random() * 14 - 7).toFixed(1) + 'deg'); w.textContent = txt;
+    D(i).appendChild(w); T.push(setTimeout(function () { w.remove(); }, 2800));
+  }
+  function knock(i, soft) {
+    var d = D(i); d.classList.toggle('soft', !!soft); d.classList.remove('knocking'); void d.offsetWidth; d.classList.add('knocking');
+    word(i, 'knock', soft ? 'soft' : ''); T.push(setTimeout(function () { d.classList.remove('knocking'); }, 260));
+  }
+  function enable(on) { [0, 1, 2].forEach(function (i) { D(i).disabled = !on; }); if (on) D(1).focus({ preventScroll: true }); busy = !on; }
+  function pips() { document.getElementById('pips').querySelectorAll('i').forEach(function (p, i) { p.classList.toggle('on', i < round); }); }
+  function reset(full) {
+    T.forEach(clearTimeout); T = []; g++;
+    if (full) { round = 0; hp = [100, 100, 100, 100]; paintHp(); F.classList.remove('playing'); say('It’s gone quiet. It’s behind one of them.'); }
+    [0, 1, 2].forEach(function (i) { D(i).className = 'door'; D(i).querySelectorAll('.word').forEach(function (w) { w.remove(); }); });
+    enable(false); pips();
+  }
+  function paintHp() { document.querySelectorAll('.pm').forEach(function (p, i) { p.querySelector('i span').style.width = hp[i] + '%'; }); }
+  function play() {
+    reset(false); F.classList.add('playing'); busy = true;
+    real = Math.floor(Math.random() * 3);
+    var fast = 1 - round * .22, t = 400, others = [0, 1, 2].filter(function (x) { return x !== real; });
+    say(NAV[v][round]);
+    if (v === 'A') {
+      var counts = [0, 0, 0], base = 1 + round; counts[real] = base + 1; others.forEach(function (o) { counts[o] = base; });
+      var seq = []; [0, 1, 2].forEach(function (i) { for (var k = 0; k < counts[i]; k++) seq.push(i); });
+      seq.sort(function () { return Math.random() - .5; });
+      seq.forEach(function (i) { later(t, function () { knock(i); }); t += 520 * fast; });
+    } else if (v === 'B') {
+      later(t, function () { knock(real); }); t += 600 * fast;
+      for (var e = 0; e <= round && e < 2; e++) { (function (o) { later(t, function () { knock(o, true); }); })(others[e]); t += 600 * fast; }
+      if (round === 2) { later(t, function () { knock(others[0], true); }); t += 500; }
+    } else {
+      var vs = VOICES.slice(round, round + 2);
+      others.forEach(function (o, k) { later(t, function () { knock(o, true); word(o, vs[k][1], 'voice'); say(vs[k][0] === 'Haechan' ? 'That’s not me. I’m right here.' : 'I’m right here, Solar.', vs[k][0]); }); t += 2200 * fast; });
+      later(t, function () { say(NAV.C[round]); });
+    }
+    later(t + 500, function () { enable(true); });
+  }
+  function pick(i) {
+    if (busy) return; enable(false);
+    var d = D(i);
+    if (i === real) {
+      d.classList.add('real', 'open'); round++; pips(); bigWord('Down!');
+      later(1500, function () {
+        if (round >= 3) { say('It’s out. It can’t hide any more. Everyone, now!'); bigWord('Phase two'); later(1600, function () { reset(true); }); }
+        else { say('Got it! It’s slipping back… listen.'); later(1100, play); }
+      });
+    } else {
+      d.classList.add('wrong', 'open'); flash();
+      var who = Math.min(3, i + 1), pm = document.querySelector('[data-p="' + who + '"]');
+      hp[who] = Math.max(10, hp[who] - 28); paintHp(); pm.classList.add('hit'); setTimeout(function () { pm.classList.remove('hit'); }, 450);
+      say('Nothing! It was never there. It was behind that one.');
+      later(900, function () { D(real).classList.add('real'); D(real).querySelector('.leaf').style.transform = 'rotateY(-18deg)'; });
+      later(2300, function () { D(real).querySelector('.leaf').style.transform = ''; play(); });
+    }
+  }
+  function bigWord(t) { var b = document.getElementById('big'); b.textContent = t; b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); }
+  function flash() { var r = document.getElementById('red'); r.classList.remove('go'); void r.offsetWidth; r.classList.add('go'); F.classList.remove('shake'); void F.offsetWidth; F.classList.add('shake'); }
+  doors.addEventListener('click', function (e) { var d = e.target.closest('.door'); if (d && !d.disabled) pick(+d.dataset.d); });
+  document.getElementById('go').addEventListener('click', play);
+  document.getElementById('replay').addEventListener('click', function () { if (F.classList.contains('playing')) play(); });
+  F.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && !F.classList.contains('playing') && e.target === F) { e.preventDefault(); play(); } });
+  F.tabIndex = 0;
+  document.getElementById('cv').addEventListener('click', function (e) {
+    var t = e.target.closest('[data-v]'); if (!t) return; v = t.dataset.v;
+    this.querySelectorAll('[data-v]').forEach(function (x) { x.setAttribute('aria-pressed', x === t); }); reset(true);
+  });
+  reset(true);
+})();
+</script>
+</body>
+</html>

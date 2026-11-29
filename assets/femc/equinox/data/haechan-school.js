@@ -728,8 +728,10 @@
       { n: "Crossing the courtyard on the way out he'd walked on her left, the side by the well, without seeming to decide to, the way she'd walked him round it under one umbrella in June with his fist in the back of her shirt. Neither of them had mentioned June since. He'd gone the long way round by the wall every day after, and so had she, which was its own conversation." }
     ] },
     { n: "They walked. The light went early now; by four the streetlamps on the hill were on and the sky over the bay was the deep clear blue that comes before snow. At the corner by the konbini he stopped and took the scarf off and put it round her neck, the long end over her shoulder, without asking, and tucked it, and stepped back." },
-    // CG: eqx-hs-scarf (44AP): at the konbini corner on the school hill at dusk in December, Haechan putting the dorm's gray scarf round Solar's neck, the lit konbini window beside them.
+    // CG: eqx-hs-scarf (in, art batch 206, Nov 29) (44AP): at the konbini corner on the school hill at dusk in December, Haechan putting the dorm's gray scarf round Solar's neck, the lit konbini window beside them.
+    { cg: 'eqx-hs-scarf' },
     { s: 'haechan', f: 'neutral', t: "You were cold in the last exam. You did the thing with your sleeves." },
+    { cg: null },
     { choose: [
       { t: "You can ask me, you know. About the twenty-fourth.", then: [
         { s: 'haechan', f: 'neutral', t: "I know I can. That's why I'm not." },

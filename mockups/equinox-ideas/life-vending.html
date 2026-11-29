@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vending Roulette</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Demo 42 (shops and the city, Solstice; pink and black). Builds on the station's existing
+     "Something from the vending machine" activity: the machine is now a screen. Pick a drink (each has a tiny effect and a
+     line), the can drops with a clunk, and the four-digit roulette on the front spins. 7777 = a free second drink, and Solar
+     can give it to whoever's on the platform (a short moment). The lineup changes with the season (hot drinks in winter, red
+     price tags = HOT), and one "???" can is different every week.
+     Inspiration (header only): the lottery roulettes on real Japanese vending machines, and the drink machines of city-life
+     RPGs where a can is a tiny buff. Spoiler-free. Art used as itself: the station platform backdrop and Solstice portraits.
+     The machine and cans are drawn. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+:root { --ink: #14070f; --deep: #2a0f22; --blood: #4a1838; --clot: #6a2450; --crim: #b2437f; --red: #ff4f9e; --red2: #ff8fbf; --bone: #fff4f9; --ash: #c9a3b8; }
+.room { position: absolute; inset: -2%; background: url(../../assets/femc/bg/station-platform-night.webp) center / cover; filter: brightness(.45) saturate(.8) blur(.2cqh); }
+.vm { position: absolute; z-index: 3; left: 6cqw; top: 4cqh; width: 36cqw; height: 92cqh; background: linear-gradient(90deg, #e9dde4, #fff4f9 30%, #e3d4dd); border-radius: 1.4cqh; box-shadow: 0 0 6cqh rgba(255, 79, 158, .35), 0 3cqh 6cqh rgba(0, 0, 0, .7); padding: 2cqh 1.6cqw; display: flex; flex-direction: column; gap: 1.4cqh; }
+.vm::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, .5) 46%, transparent 52%); pointer-events: none; }
+.win { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr); gap: 1cqh .6cqw; padding: 1.4cqh .8cqw; background: linear-gradient(#1a0a14, #2a0f22); border: .5cqh solid #c9b6c2; border-radius: .6cqh; box-shadow: inset 0 0 3cqh rgba(255, 180, 220, .35); }
+.slot { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: .5cqh; }
+.can { position: relative; width: 4.4cqw; height: 15cqh; border-radius: .7cqw .7cqw .5cqw .5cqw; background: linear-gradient(90deg, rgba(0, 0, 0, .25), transparent 30%, rgba(255, 255, 255, .35) 45%, transparent 60%, rgba(0, 0, 0, .3)), var(--c); box-shadow: 0 .6cqh 1cqh rgba(0, 0, 0, .5); }
+.can::before { content: ""; position: absolute; left: 8%; right: 8%; top: -.8cqh; height: 1cqh; border-radius: 50%; background: linear-gradient(#ddd, #888); }
+.can b { position: absolute; left: 0; right: 0; top: 34%; text-align: center; font: italic 900 1.5cqh/1 var(--loud); letter-spacing: .04em; color: var(--l, #fff); text-transform: uppercase; transform: rotate(-90deg) translateX(-1cqh); white-space: nowrap; }
+.slot button { padding: .5cqh .5cqw .3cqh; background: var(--bone); color: var(--ink); border-radius: .3cqh; font: italic 900 1.6cqh/1 var(--loud); letter-spacing: .06em; border-bottom: .4cqh solid #bba; min-width: 4.6cqw; text-align: center; transition: transform .1s; }
+.slot button.hot { background: var(--red); color: var(--bone); border-bottom-color: #8a1d52; }
+.slot button:active { transform: translateY(.3cqh); }
+.slot button:disabled { opacity: .5; }
+.slot .nm { font: 600 1.15cqh/1.1 var(--body); color: #e9d5df; text-align: center; min-height: 2.6cqh; }
+.panel { display: flex; gap: 1cqw; align-items: stretch; }
+.lot { flex: 1; padding: 1cqh .8cqw; background: #0b0508; border-radius: .6cqh; display: flex; flex-direction: column; align-items: center; }
+.lot small { font: 700 1.2cqh/1 var(--body); letter-spacing: .2em; color: var(--red2); text-transform: uppercase; }
+.digits { display: flex; gap: .5cqw; margin-top: .6cqh; }
+.digits i { width: 3.4cqw; height: 7cqh; display: grid; place-items: center; background: #1c0a12; border-radius: .4cqh; font: 800 5.4cqh/1 "Courier New", monospace; font-style: normal; color: #ff3b7a; text-shadow: 0 0 1.4cqh #ff4f9e; }
+.lot.win7 { animation: lotw .25s steps(2) 8; } @keyframes lotw { 50% { background: #ff4f9e; } }
+.coin { width: 8cqw; padding: 1cqh .4cqw; background: #cbbac4; border-radius: .6cqh; text-align: center; font: 700 1.4cqh/1.2 var(--body); color: #3a1430; }
+.coin b { display: block; font: italic 900 3cqh/1 var(--loud); color: var(--ink); }
+.chute { position: relative; height: 12cqh; background: #1a0a14; border-radius: .6cqh; overflow: hidden; border: .4cqh solid #c9b6c2; }
+.chute::after { content: "PUSH"; position: absolute; right: 1cqw; bottom: .8cqh; font: 800 1.3cqh/1 var(--body); letter-spacing: .3em; color: #6a5560; }
+.drop { position: absolute; left: 40%; top: -16cqh; width: 4.4cqw; height: 15cqh; transform-origin: 50% 50%; }
+.drop.go { animation: drop .7s cubic-bezier(.5, 0, .9, .4) forwards; }
+@keyframes drop { 0% { top: -16cqh; transform: rotate(0); } 70% { top: 0; transform: rotate(80deg); } 85% { top: -1.5cqh; transform: rotate(88deg); } 100% { top: 0; transform: rotate(90deg); } }
+.vm.thud { animation: thud .25s; } @keyframes thud { 40% { transform: translateY(.5cqh); } }
+/* right side */
+.side { position: absolute; z-index: 5; left: 46cqw; right: 3cqw; top: 6cqh; display: flex; flex-direction: column; gap: 1.6cqh; }
+.out { padding: 2cqh 1.8cqw; background: rgba(20, 7, 15, .92); border-top: .5cqh solid var(--red); clip-path: polygon(0 0, 100% 2%, 99% 100%, 1% 98%); min-height: 24cqh; }
+.out .k { font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--red2); }
+.out h3 { margin: .8cqh 0 1cqh; font: italic 900 5cqh/.95 var(--loud); text-transform: uppercase; }
+.out p { margin: 0; font: 500 2.2cqh/1.45 var(--body); color: #f0dde7; }
+.out .fx { display: inline-block; margin-top: 1.2cqh; padding: .5cqh 1cqw .4cqh; background: var(--red); color: var(--ink); font: italic 900 1.8cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; }
+.atari { position: absolute; z-index: 20; left: 24cqw; top: 26cqh; transform: translate(-50%, -50%) rotate(-8deg) scale(0); padding: 1.6cqh 2.4cqw; background: var(--red); color: var(--bone); font: italic 900 9cqh/1 var(--loud); text-transform: uppercase; text-shadow: .5cqh .5cqh 0 var(--ink); box-shadow: 0 0 0 .6cqh var(--bone), 0 0 6cqh var(--red); transition: transform .4s var(--tick); pointer-events: none; }
+.atari.on { transform: translate(-50%, -50%) rotate(-8deg) scale(1); }
+.give { display: none; padding: 1.6cqh 1.4cqw; background: rgba(20, 7, 15, .92); border-left: .5cqw solid var(--red); }
+.give.on { display: block; }
+.give b { display: block; font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; margin-bottom: 1cqh; }
+.give .row { display: flex; gap: 1cqw; }
+.give button { width: 10cqw; text-align: center; font: italic 800 1.7cqh/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; color: var(--ash); }
+.give button i { display: block; width: 10cqw; height: 10cqw; margin-bottom: .6cqh; background: 50% 18% / 170% no-repeat var(--deep); border: .3cqh solid var(--clot); clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%); }
+.give button:hover i { border-color: var(--red); }
+.log { font: 600 1.6cqh/1.4 var(--body); color: var(--ash); }
+@media (max-width: 720px) {
+  .vm { left: 3cqw; right: 3cqw; width: auto; top: 2cqh; height: 58cqh; padding: 1.4cqh 3cqw; } .can { width: 9cqw; height: 9cqh; } .can b { font-size: 1.1cqh; } .slot button { min-width: 10cqw; font-size: 1.3cqh; } .slot .nm { font-size: 1cqh; }
+  .digits i { width: 7cqw; height: 5cqh; font-size: 3.6cqh; } .coin { width: 18cqw; } .chute { height: 7cqh; } .drop { width: 9cqw; height: 9cqh; }
+  .side { left: 3cqw; top: 62cqh; gap: 1cqh; } .out { min-height: 0; padding: 1.2cqh 3cqw; } .out h3 { font-size: 3cqh; } .out p { font-size: 1.6cqh; }
+  .give button, .give button i { width: 16cqw; } .give button i { height: 16cqw; } .atari { left: 50%; font-size: 6cqh; } .log { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Solstice · demo 42 · shops and the city</span>
+  <h1>Vending <span>roulette</span></h1>
+  <p>The station's vending machine as a little screen of its own: pick a can, hear it drop, watch the four red digits spin. Four sevens and the machine gives her a second one, and there's always somebody on the platform who could use it.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F">
+    <i class="room"></i>
+    <div class="vm" id="VM">
+      <div class="win" id="W"></div>
+      <div class="panel">
+        <div class="lot" id="LOT"><small>Lucky number</small><div class="digits" id="D"><i>0</i><i>0</i><i>0</i><i>0</i></div></div>
+        <div class="coin">Wallet<b id="yen">¥3,120</b></div>
+      </div>
+      <div class="chute" id="CH"></div>
+    </div>
+    <i class="atari" id="AT">7777!</i>
+    <div class="side">
+      <div class="out" id="O"><span class="k">Iwatodai Station · platform 2</span><h3>Something to drink</h3><p>Press a price button. Each can is ¥120-150, and has a tiny effect.</p></div>
+      <div class="give" id="G"><b>A free one. Give it to…</b><div class="row" id="GR"></div></div>
+      <div class="log" id="L"></div>
+    </div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cs"><span class="lbl">Season</span>
+    <button type="button" data-s="sum" aria-pressed="true">Summer (all cold)</button><button type="button" data-s="win" aria-pressed="false">Winter (hot drinks, red tags)</button></div>
+  <div class="ctrl" id="co"><span class="lbl">Odds</span>
+    <button type="button" data-o="30" aria-pressed="true">Real (1 in 30)</button><button type="button" data-o="2" aria-pressed="false">Demo (1 in 2)</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>The station's existing "Something from the vending machine" becomes a quick screen. Eight drinks, changing by season; each gives a tiny, honest effect (a Charm point for the fancy tea, full energy for one Tartarus floor from the energy drink, nothing at all from the water but a nice line). It costs no time slot after the first can of the day.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>The roulette.</strong> Every can spins the four digits. 7777 (about 1 in 30) gives a second can.</li>
+      <li><b class="opt">B</b><strong>Give it away.</strong> The free can goes to whoever's around (rank 2+, met). Each person has a favourite (and a can they hate); handing over the favourite fills in their contact card's "likes" line.</li>
+      <li><b class="opt">C</b><strong>The ??? can.</strong> One slot's label changes every week. Usually something odd and harmless (cold oden, bean-paste soda). Once a year it's something nobody has heard of and that the machine never stocks again.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none to play it (drawn machine and cans). To finish it, 3 pictures:</p>
+    <ul>
+      <li><b class="opt">1</b>The vending machine front, painted, glowing pink at night, window and slot left transparent (one picture, plus a winter version with red HOT tags).</li>
+      <li><b class="opt">2</b>A can sheet: about 14 invented drink cans, front-on, transparent (summer and winter lineups, the ??? can).</li>
+      <li><b class="opt">3</b>A small "hand a can over" gesture for the give-away moment (optional; portraits work).</li>
+    </ul>
+    <p><strong>Code: small.</strong> A screen for the existing activity, a drink table (price, season, effect, line), a seeded roulette, the give-away through the existing gift reactions (core.js `noteGift`).</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Should drinks have real small effects, or be pure flavour?<br>2. Station only, or machines at school and the dorm street too (different lineups)?<br>3. Should 7777 be rarer (1 in 50) so it feels special?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var RM = matchMedia('(prefers-reduced-motion: reduce)'), P = '../../assets/femc/portraits/';
+  var SUM = [
+    { n: 'Mad Bull', p: 150, c: '#c8102e', l: '#fff', fx: 'Next Tartarus floor: no SP cost for one skill', t: 'Tastes like a battery dissolved in syrup. She can hear her own heartbeat. Good.' },
+    { n: 'Royal Milk Tea', p: 130, c: '#e9d2b8', l: '#5a2a20', fx: 'Charm +1 (once a week)', t: 'Sweet enough to make her teeth hum. She feels, briefly, like the kind of person who has a tea order.' },
+    { n: 'Mineral Water', p: 120, c: '#dfe8ea', l: '#3a4a50', fx: 'Nothing. Very refreshing.', t: 'It is water. It is cold. She has never been so grateful for something so plain.' },
+    { n: 'Melon Soda', p: 130, c: '#7fd18b', l: '#0d3a1a', fx: 'Courage +0.5', t: 'It is the exact green of nothing found in nature. Fizz goes straight up her nose.' },
+    { n: 'Pocari-ish', p: 130, c: '#f4f6f8', l: '#3a2a4a', fx: 'Cures Tired after a late night', t: 'It tastes like being looked after. She drinks the whole thing on the bench.' },
+    { n: 'Protein+', p: 150, c: '#1c1c1c', l: '#ff4f9e', fx: 'Akihiko’s favourite', t: 'Chalk, then vanilla, then chalk again. Somewhere, Akihiko feels a disturbance.' },
+    { n: 'Peach Water', p: 130, c: '#ffc6d6', l: '#8a1d52', fx: 'Yukari’s favourite', t: 'Like peach-flavoured air. Pleasant in a way she can’t argue with.' },
+    { n: '???', p: 120, c: '#2a0f22', l: '#ff8fbf', fx: 'Different every week', t: 'This week: “Cold Oden Broth.” It is exactly what it says. She finishes it out of spite.' }
+  ];
+  var WIN = [
+    { n: 'Hot Cocoa', p: 130, c: '#5a2a20', l: '#ffd2a6', hot: 1, fx: 'Warm hands (Kindness +0.5)', t: 'Too hot to hold, so she holds it through her sleeve and lets it warm her whole arm.' },
+    { n: 'Corn Soup', p: 130, c: '#ffd03b', l: '#6a3a00', hot: 1, fx: 'Junpei’s favourite', t: 'There are always kernels left in the bottom. She spends a full minute trying to get them out.' },
+    { n: 'Hot Lemon', p: 130, c: '#fff07a', l: '#6a5a00', hot: 1, fx: 'Cures a cold one day sooner', t: 'Sharp and sweet. Her sinuses thank her.' },
+    { n: 'Royal Milk Tea', p: 130, c: '#e9d2b8', l: '#5a2a20', hot: 1, fx: 'Charm +1 (once a week)', t: 'Hot, sweet, and the can is the warmest thing on the platform.' },
+    { n: 'Canned Coffee', p: 130, c: '#3a2418', l: '#fff', hot: 1, fx: 'Mitsuru would disapprove', t: 'It tastes like a long night shift. She feels instantly ten years older and more capable.' },
+    { n: 'Mineral Water', p: 120, c: '#dfe8ea', l: '#3a4a50', fx: 'Nothing. Still cold, somehow.', t: 'Why did she buy cold water in December. Why.' },
+    { n: 'Oshiruko', p: 150, c: '#7a1d2a', l: '#ffd2a6', hot: 1, fx: 'Fuuka’s favourite', t: 'Sweet red-bean soup in a can, with one rice cake that refuses to leave it.' },
+    { n: '???', p: 120, c: '#2a0f22', l: '#ff8fbf', fx: 'Different every week', t: 'This week: “Hot Ginger Cola.” It fights back.' }
+  ];
+  var WHO = [
+    { id: 'junpei', n: 'Junpei', f: 'junpei/happy', fav: 'Corn Soup', y: 'Junpei cracks it open like a trophy. “Dude. You’re a hero. A legend.”', no: 'Junpei drinks it anyway, which is very Junpei.' },
+    { id: 'yukari', n: 'Yukari', f: 'yukari/neutral', fav: 'Peach Water', y: 'Yukari blinks. “How did you know that’s my one?” She looks pleased about it all the way home.', no: 'Yukari says thanks, and puts it in her bag for “later”.' },
+    { id: 'akihiko', n: 'Akihiko', f: 'akihiko/happy', fav: 'Protein+', y: 'Akihiko looks at her like she’s understood something important. “You get it.”', no: 'Akihiko drinks it in one go, out of politeness, and then stretches.' },
+    { id: 'haechan', n: 'Haechan ♥', f: 'haechan/happy', fav: 'Melon Soda', y: 'Haechan presses the cold can to her cheek first, then opens it. “Lucky. You should be lucky more often.”', no: 'Haechan takes it, and steals a sip of hers too, to be fair.' }
+  ];
+  var F = document.getElementById('F'), W = document.getElementById('W'), season = 'sum', odds = 30, yen = 3120, busy = false, spin;
+  function later(ms, fn) { setTimeout(fn, RM.matches ? Math.min(ms, 60) : ms); }
+  function list() { return season === 'win' ? WIN : SUM; }
+  function canHtml(d) { return '<i class="can" style="--c:' + d.c + ';--l:' + d.l + '"><b>' + d.n + '</b></i>'; }
+  function paint() {
+    W.innerHTML = list().map(function (d, i) { return '<div class="slot">' + canHtml(d) + '<span class="nm">' + d.n + '</span><button type="button" class="' + (d.hot ? 'hot' : '') + '" data-i="' + i + '">' + (d.hot ? 'HOT ' : '') + '¥' + d.p + '</button></div>'; }).join('');
+    document.getElementById('G').classList.remove('on');
+  }
+  function say(k, h, t, fx) { document.getElementById('O').innerHTML = '<span class="k">' + k + '</span><h3>' + h + '</h3><p>' + t + '</p>' + (fx ? '<span class="fx">' + fx + '</span>' : ''); }
+  W.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-i]'); if (!b || busy) return; var d = list()[+b.dataset.i];
+    busy = true; yen -= d.p; document.getElementById('yen').textContent = '¥' + yen.toLocaleString('en-US');
+    var ch = document.getElementById('CH'); ch.innerHTML = '<div class="drop">' + canHtml(d) + '</div>';
+    var dr = ch.firstChild; void dr.offsetWidth; dr.classList.add('go');
+    later(650, function () { document.getElementById('VM').classList.remove('thud'); void F.offsetWidth; document.getElementById('VM').classList.add('thud'); say('Clunk', d.n, d.t, d.fx); roll(d); });
+  });
+  function roll(d) {
+    var D = document.querySelectorAll('#D i'), win = Math.random() * odds < 1, t0 = performance.now(), dur = RM.matches ? 0 : 1800;
+    var fin = win ? [7, 7, 7, 7] : [7, 7, 7, Math.floor(Math.random() * 7)].map(function (x, i) { return i < 3 ? (Math.random() < .5 ? 7 : Math.floor(Math.random() * 10)) : x; });
+    clearInterval(spin);
+    spin = setInterval(function () {
+      var el = performance.now() - t0;
+      D.forEach(function (x, i) { if (el > dur * (.45 + i * .18)) x.textContent = fin[i]; else x.textContent = Math.floor(Math.random() * 10); });
+      if (el > dur * 1.0) { clearInterval(spin); done(win, d); }
+    }, 60);
+  }
+  function done(win, d) {
+    var L = document.getElementById('L');
+    if (!win) { L.textContent = 'Not this time. (' + document.getElementById('D').textContent + ')'; busy = false; return; }
+    var lot = document.getElementById('LOT'); lot.classList.remove('win7'); void lot.offsetWidth; lot.classList.add('win7');
+    document.getElementById('AT').classList.add('on'); later(1400, function () { document.getElementById('AT').classList.remove('on'); });
+    var free = list()[Math.floor(Math.random() * 7)];
+    L.textContent = '7777: a free ' + free.n + ' drops into the chute.';
+    var G = document.getElementById('G'); G.classList.add('on'); G.dataset.free = free.n;
+    document.getElementById('GR').innerHTML = WHO.map(function (w) { return '<button type="button" data-w="' + w.id + '"><i style="background-image:url(' + P + w.f + '.webp)"></i>' + w.n + '</button>'; }).join('') + '<button type="button" data-w="me"><i style="background-image:url(' + P + 'solar/happy.webp)"></i>Keep it</button>';
+    busy = false;
+  }
+  document.getElementById('GR').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-w]'); if (!b) return; var free = document.getElementById('G').dataset.free;
+    if (b.dataset.w === 'me') say('Two cans', 'Greedy', 'She drinks both, one after the other, on the bench, and regrets nothing.', 'Two effects');
+    else { var w = WHO.filter(function (x) { return x.id === b.dataset.w; })[0], fav = w.fav === free; say('A free ' + free, w.n, fav ? w.y : w.no, fav ? 'Favourite! Their card learns it · +1' : '+1 toward the next rank'); }
+    document.getElementById('G').classList.remove('on');
+  });
+  function group(id, attr, fn) { document.getElementById(id).addEventListener('click', function (e) { var t = e.target.closest('[data-' + attr + ']'); if (!t) return; this.querySelectorAll('[data-' + attr + ']').forEach(function (b) { b.setAttribute('aria-pressed', b === t); }); fn(t.dataset[attr]); }); }
+  group('cs', 's', function (v) { season = v; paint(); });
+  group('co', 'o', function (v) { odds = +v; });
+  paint();
+})();
+</script>
+</body>
+</html>

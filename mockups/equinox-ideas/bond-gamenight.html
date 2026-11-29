@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Game Night</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Card 59 (bonds, SOLSTICE): a group game night in the dorm lounge, all banter. A: Two
+     truths and a lie (each friend says three things; pick the lie; the table heckles; getting someone right shows you know
+     them). B: Most likely to (a card is read, everyone points at someone at once, arrows fly across the table). C: Who said it
+     (a line from the group chat is read out; guess who sent it). A "knows you" pip per friend fills with right answers.
+     Solstice's pink and black. Inspired by party games (Jackbox-style rounds) and Persona 4's group hangouts. Every line is a
+     mood sample written for this page, not story; the facts are harmless inventions. Art used as itself: the dorm lounge at
+     night, Solstice scene portraits. Cards drawn. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+:root { --ink: #14070f; --deep: #1c0a16; --blood: #2a0f22; --clot: #4a1838; --crim: #b0306e; --red: #ff4f9e; --red2: #ff8cc0; --bone: #fff4f9; --ash: #b893a8; }
+.bg { position: absolute; inset: 0; background: url(../../assets/femc/bg/iwatodaidorm-livingroom-night.webp) center / cover; filter: brightness(.3) saturate(.8) blur(.2cqh); }
+.table { position: absolute; left: 22cqw; right: 22cqw; top: 30cqh; bottom: 12cqh; border-radius: 50%; background: radial-gradient(ellipse, #3b1a2c, #22101a 70%); border: .5cqh solid #4a2638; box-shadow: 0 3cqh 6cqh rgba(0, 0, 0, .6); }
+.seat { position: absolute; z-index: 3; width: 13cqh; text-align: center; transform: translate(-50%, -50%); transition: transform .3s var(--spring); }
+.seat i { display: block; width: 13cqh; height: 13cqh; border-radius: 50%; border: .4cqh solid var(--clot); background: 50% 18% / 165% no-repeat var(--ink); transition: border-color .2s, box-shadow .2s; }
+.seat b { display: block; margin-top: .6cqh; font: italic 800 2cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; }
+.seat .pip { display: flex; gap: .3cqw; justify-content: center; margin-top: .5cqh; }
+.seat .pip em { width: 1.2cqh; height: 1.2cqh; border-radius: 50%; background: var(--blood); } .seat .pip em.on { background: var(--red); box-shadow: 0 0 .8cqh var(--red); }
+.seat.talk { transform: translate(-50%, -50%) scale(1.12); } .seat.talk i { border-color: var(--red); box-shadow: 0 0 2cqh var(--red); }
+.seat button { all: unset; cursor: pointer; display: block; }
+.seat.pickable i { border-color: var(--red2); animation: pk 1s ease-in-out infinite; }
+@keyframes pk { 50% { box-shadow: 0 0 2cqh var(--red2); } }
+.bub { position: absolute; z-index: 6; max-width: 26cqw; padding: 1cqh 1.2cqw; background: var(--bone); color: var(--ink); font: 600 2.1cqh/1.3 var(--body); border-radius: 1.4cqh; box-shadow: 0 1cqh 2cqh rgba(0, 0, 0, .5);
+  opacity: 0; transform: translate(-50%, -100%) scale(.7); transition: opacity .2s, transform .3s var(--tick); pointer-events: none; }
+.bub.on { opacity: 1; transform: translate(-50%, -100%) scale(1); }
+.mid { position: absolute; z-index: 5; left: 50%; top: 52%; width: 50cqw; transform: translate(-50%, -50%); display: flex; flex-direction: column; gap: 1.2cqh; align-items: stretch; }
+.card { position: relative; padding: 1.4cqh 1.6cqw; background: var(--bone); color: var(--ink); font: 600 2.5cqh/1.3 var(--body); text-align: left; clip-path: polygon(0 0, 100% 4%, 99% 100%, 1% 96%);
+  transform: rotateX(90deg); transform-origin: 50% 0; animation: flip .45s var(--spring) forwards; }
+.card:nth-child(2) { animation-delay: .25s; } .card:nth-child(3) { animation-delay: .5s; } .card:nth-child(4) { animation-delay: .75s; }
+@keyframes flip { to { transform: none; } }
+button.card:hover, button.card:focus-visible { background: var(--red2); }
+.card.lie { background: var(--red); color: var(--bone); } .card.lie::after { content: "LIE"; position: absolute; right: 1.2cqw; top: 50%; transform: translateY(-50%) rotate(-8deg); font: italic 900 3.4cqh/1 var(--loud); letter-spacing: .1em; }
+.card.true { opacity: .55; }
+.card.head { background: var(--ink); color: var(--bone); border: .3cqh solid var(--red); font: italic 900 3.4cqh/1.1 var(--loud); text-transform: uppercase; text-align: center; letter-spacing: .04em; }
+.card.quote { font: italic 600 3cqh/1.35 var(--body); text-align: center; }
+.mid .nx { align-self: center; padding: 1cqh 2cqw; font: italic 900 2.4cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; background: var(--red); color: var(--ink); clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%); }
+#arrows { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; pointer-events: none; }
+#arrows path { fill: none; stroke: var(--red2); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .6s ease-out forwards; }
+#arrows path.solar { stroke: var(--bone); stroke-width: 4; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.score { position: absolute; z-index: 6; left: 2.4cqw; top: 2.4cqh; font: italic 900 3cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; }
+.score small { display: block; margin-top: .6cqh; font: 600 1.8cqh/1.3 var(--body); letter-spacing: .04em; text-transform: none; color: var(--ash); }
+.koro { position: absolute; z-index: 2; right: 4cqw; bottom: 3cqh; width: 14cqh; height: 14cqh; border-radius: 50%; background: url(../../assets/femc/portraits/koromaru/happy.webp) 50% 30% / 150% no-repeat; filter: brightness(.7); opacity: .85; }
+.koro::after { content: "z z"; position: absolute; right: -1cqw; top: -2cqh; font: italic 800 2.6cqh/1 var(--loud); color: var(--ash); animation: zz 2.4s ease-in-out infinite; }
+@keyframes zz { 50% { transform: translate(.6cqw, -1cqh); opacity: .4; } }
+@media (max-width: 720px) {
+  .table { left: 6cqw; right: 6cqw; top: 26cqh; bottom: 16cqh; } .seat { width: 9cqh; } .seat i { width: 9cqh; height: 9cqh; } .seat b { font-size: 1.5cqh; }
+  .mid { width: 86cqw; top: 58%; } .card { font-size: 2cqh; } .card.head { font-size: 2.4cqh; } .bub { max-width: 44cqw; font-size: 1.7cqh; } .koro { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .card { animation: none; transform: none; } .koro::after { animation: none; } #arrows path { animation: none; stroke-dashoffset: 0; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Solstice · idea 59 · bonds</span>
+  <h1>Game <span>night</span></h1>
+  <p>Everyone in the lounge, a low table, no Tartarus tonight. Spot the lie, point at whoever's most likely to, guess who sent that text. Every right answer shows you know someone a little better.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F">
+    <i class="bg"></i><i class="table"></i><i class="koro" title="Koromaru, asleep"></i>
+    <svg id="arrows" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+    <div id="seats"></div>
+    <div class="mid" id="mid"></div>
+    <div class="score" id="sc">Round 1<small>Pick the lie.</small></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cm"><span class="lbl">Game</span>
+    <button type="button" data-m="A" aria-pressed="true">A · Two truths and a lie</button><button type="button" data-m="B" aria-pressed="false">B · Most likely to</button><button type="button" data-m="C" aria-pressed="false">C · Who said it</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>A group hangout for a free evening in the dorm, now and then (a holiday, the night after exams, a rainy Saturday). Five or six rounds, a few minutes in all. The pips under each face fill when Solar gets someone right; a full set gives that link a ♪. The facts come from things Solar could already know (their likes, earlier scenes), so paying attention pays off.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>Two truths and a lie.</strong> Three cards; tap the lie. The others heckle either way.</li>
+      <li><b class="opt">B</b><strong>Most likely to.</strong> Everyone points at once; arrows cross the table; Solar's vote is the white one. Being pointed at a lot gets a line.</li>
+      <li><b class="opt">C</b><strong>Who said it.</strong> A real-sounding line from the group chat; pick the face. Mix-ups get the best reactions.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none to build (lounge background and portraits). Optional, 1 + 1: a top-down "around the low table" background, and one group CG of the lounge mid-game (everyone laughing, Koromaru asleep) for the end.</p>
+    <p><strong>Code: small.</strong> A dorm evening activity; rounds as data (facts gated by what Solar has learned, like the contact cards); pips in the save; one ♪ per full set.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Which games (A, B, C, all mixed in one night)?<br>2. Solstice only, or an Equinox version later with its own crowd?<br>3. Should the facts come from what Solar has learned (rewarding), or be fresh each time?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var P = '../../assets/femc/portraits/', RM = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var CAST = [
+    { id: 'junpei', n: 'Junpei', f: 'junpei', x: 24, y: 30 }, { id: 'yukari', n: 'Yukari', f: 'yukari', x: 40, y: 20, hf: 'blushing' },
+    { id: 'haechan', n: 'Haechan', f: 'haechan', x: 60, y: 20 }, { id: 'akihiko', n: 'Akihiko', f: 'akihiko', x: 76, y: 30 },
+    { id: 'fuuka', n: 'Fuuka', f: 'fuuka', x: 82, y: 64 }, { id: 'solar', n: 'Solar', f: 'solar', x: 18, y: 66 }
+  ];
+  var TRUTHS = [
+    { by: 'junpei', s: ['I once ate eleven takoyaki in one go.', 'I’ve never lost at rock-paper-scissors to Ken.', 'I own a hat for every day of the week.'], lie: 1,
+      ok: ['haechan', 'Ken destroys him. Everyone knows.'], no: ['yukari', 'You thought he WINS? Against Ken? Oh, Solar.'] },
+    { by: 'yukari', s: ['I can’t whistle.', 'I cried at a cat food commercial.', 'I’ve never been to a karaoke booth.'], lie: 2,
+      ok: ['junpei', 'She sang three songs last month. THREE.'], no: ['fuuka', 'She can’t whistle at all. It’s very sweet.'] },
+    { by: 'haechan', s: ['I can sleep standing up.', 'I hate melon bread.', 'I’ve watched the same movie twenty times.'], lie: 1,
+      ok: ['akihiko', 'He’s eaten mine. Twice.'], no: ['haechan', 'Hate melon bread? Who do you think I am?'] },
+    { by: 'akihiko', s: ['I’ve never had a cavity.', 'I can’t ride a bike.', 'I sleep with my gloves next to my bed.'], lie: 1,
+      ok: ['yukari', 'He rides to the gym. Badly, but he rides.'], no: ['junpei', 'Bro thinks Senpai can’t ride a bike. Iconic.'] }
+  ];
+  var LIKELY = [
+    { q: 'Most likely to fall asleep in class', v: { junpei: 'haechan', yukari: 'junpei', haechan: 'junpei', akihiko: 'junpei', fuuka: 'haechan' }, say: ['junpei', 'Betrayal. Betrayal from all sides.'] },
+    { q: 'Most likely to win a fight with a vending machine', v: { junpei: 'akihiko', yukari: 'akihiko', haechan: 'akihiko', akihiko: 'akihiko', fuuka: 'yukari' }, say: ['akihiko', 'I voted for myself. I stand by it.'] },
+    { q: 'Most likely to cry at a movie', v: { junpei: 'yukari', yukari: 'fuuka', haechan: 'junpei', akihiko: 'fuuka', fuuka: 'fuuka' }, say: ['fuuka', 'I… voted for me too. It’s just true.'] },
+    { q: 'Most likely to text back in three seconds', v: { junpei: 'haechan', yukari: 'haechan', haechan: 'solar', akihiko: 'fuuka', fuuka: 'haechan' }, say: ['haechan', 'Three seconds is slow. I’m insulted. Wait, who voted Solar? …Me. I did.'] }
+  ];
+  var QUOTES = [
+    { q: 'who took my charger. i will not be asking twice. (asks twice)', by: 'junpei', wrong: 'You think I type in lowercase?? …I do. Okay.' },
+    { q: 'Reminder: the kitchen is not a gym.', by: 'yukari', wrong: 'That was Yukari. Look at me. Do I look like I own a reminder voice?' },
+    { q: 'Ran to the pier and back. Anyone up?', by: 'akihiko', wrong: 'I would never be up at five a.m. on purpose.' },
+    { q: 'I made too many cookies, please help ♡', by: 'fuuka', wrong: 'Okay, I wish I made cookies. That’s fair.' },
+    { q: 'u awake', by: 'haechan', wrong: 'Not me! Two words, no capitals, eleven p.m.? That’s so Haechan.' }
+  ];
+  var mode = 'A', round = 0, know = {}, T = [];
+  CAST.forEach(function (c) { know[c.id] = 0; });
+  var seats = document.getElementById('seats'), mid = document.getElementById('mid'), svg = document.getElementById('arrows'), F = document.getElementById('F');
+  function later(ms, fn) { T.push(setTimeout(fn, RM.matches ? Math.min(ms, 200) : ms)); }
+  function c(id) { return CAST.filter(function (x) { return x.id === id; })[0]; }
+  function face(id, w) { var p = c(id); if (w === 'happy' && p.hf) w = p.hf; return P + p.f + '/' + (w || 'happy') + '.webp'; }
+  CAST.forEach(function (p) {
+    var d = document.createElement('div'); d.className = 'seat'; d.id = 's-' + p.id;
+    d.innerHTML = '<button type="button" aria-label="' + p.n + '"><i style="background-image:url(' + face(p.id, 'neutral') + ')"></i><b>' + p.n + '</b></button>' + (p.id === 'solar' ? '' : '<span class="pip"><em></em><em></em><em></em></span>');
+    seats.appendChild(d);
+    var bub = document.createElement('span'); bub.className = 'bub'; bub.id = 'b-' + p.id; F.appendChild(bub);
+  });
+  function place() { var ph = F.clientWidth < 600; CAST.forEach(function (p) { var s = document.getElementById('s-' + p.id), y = ph ? (p.y < 50 ? p.y - 4 : 84) : p.y, x = ph && p.y > 50 ? (p.id === 'solar' ? 14 : 86) : p.x;
+    s.style.left = x + '%'; s.style.top = y + '%'; var b = document.getElementById('b-' + p.id); b.style.left = x + '%'; b.style.top = (y - (ph ? 6 : 9)) + '%'; p.px = x; p.py = y; }); }
+  function talk(id, t, ms) {
+    document.querySelectorAll('.seat').forEach(function (s) { s.classList.remove('talk'); });
+    var s = document.getElementById('s-' + id); s.classList.add('talk'); s.querySelector('i').style.backgroundImage = 'url(' + face(id, 'happy') + ')';
+    var b = document.getElementById('b-' + id); b.textContent = t; b.classList.add('on');
+    later(ms || 2600, function () { b.classList.remove('on'); s.classList.remove('talk'); });
+  }
+  function pip(id) { if (id === 'solar') return; know[id] = Math.min(3, know[id] + 1); document.querySelectorAll('#s-' + id + ' .pip em').forEach(function (e, k) { e.classList.toggle('on', k < know[id]); });
+    if (know[id] === 3) later(800, function () { talk(id, 'Okay, you actually know me. ♪', 2200); }); }
+  function score(a, b) { document.getElementById('sc').innerHTML = a + '<small>' + b + '</small>'; }
+  function clear() { T.forEach(clearTimeout); T = []; mid.innerHTML = ''; svg.innerHTML = ''; document.querySelectorAll('.seat').forEach(function (s) { s.classList.remove('pickable'); s.querySelector('button').onclick = null; }); document.querySelectorAll('.bub').forEach(function (b) { b.classList.remove('on'); }); }
+  function nextBtn(fn) { var b = document.createElement('button'); b.type = 'button'; b.className = 'nx'; b.textContent = 'Next round'; b.onclick = fn; mid.appendChild(b); }
+  function playA() {
+    clear(); var r = TRUTHS[round % TRUTHS.length], p = c(r.by);
+    score('Round ' + (round + 1) + ' · ' + p.n, 'Two truths and a lie. Tap the lie.');
+    talk(r.by, 'Okay, okay. Here goes.', 1800);
+    r.s.forEach(function (t, k) { var b = document.createElement('button'); b.type = 'button'; b.className = 'card'; b.textContent = t;
+      b.onclick = function () { [].forEach.call(mid.querySelectorAll('.card'), function (x, j) { x.disabled = true; x.classList.add(j === r.lie ? 'lie' : 'true'); });
+        var right = k === r.lie; if (right) pip(r.by);
+        later(500, function () { var h = right ? r.ok : r.no; talk(h[0], h[1], 3200); score(right ? 'Got it' : 'Fooled', right ? p.n + ' · +1 know-you pip' : 'The lie was the ' + ['first', 'second', 'third'][r.lie] + ' one.'); nextBtn(function () { round++; playA(); }); }); };
+      mid.appendChild(b); });
+  }
+  function arrow(from, to, cls) { var a = c(from), b = c(to), mx = (a.px + b.px) / 2 + (a.py - b.py) * .2, my = (a.py + b.py) / 2 - 8;
+    var p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', 'M' + a.px + ' ' + a.py + ' Q' + mx + ' ' + my + ' ' + b.px + ' ' + b.py); p.setAttribute('pathLength', '1'); if (cls) p.setAttribute('class', cls); svg.appendChild(p); }
+  function playB() {
+    clear(); var r = LIKELY[round % LIKELY.length];
+    score('Round ' + (round + 1), 'Tap who you point at. Everyone points at once.');
+    var h = document.createElement('div'); h.className = 'card head'; h.textContent = r.q; mid.appendChild(h);
+    CAST.forEach(function (p) { if (p.id === 'solar') return; var s = document.getElementById('s-' + p.id); s.classList.add('pickable');
+      s.querySelector('button').onclick = function () {
+        document.querySelectorAll('.seat').forEach(function (x) { x.classList.remove('pickable'); x.querySelector('button').onclick = null; });
+        arrow('solar', p.id, 'solar');
+        var votes = {}; Object.keys(r.v).forEach(function (k, j) { later(250 + j * 160, function () { arrow(k, r.v[k]); }); votes[r.v[k]] = (votes[r.v[k]] || 0) + 1; });
+        votes[p.id] = (votes[p.id] || 0) + 1;
+        var top = Object.keys(votes).sort(function (a, b) { return votes[b] - votes[a]; })[0];
+        if (p.id === top) pip(p.id);
+        later(1500, function () { talk(r.say[0], r.say[1], 3400); score(c(top).n + ' · ' + votes[top] + ' votes', p.id === top ? 'You read the room. +1 pip for ' + c(top).n : 'You went your own way.'); nextBtn(function () { round++; playB(); }); });
+      }; });
+  }
+  function playC() {
+    clear(); var r = QUOTES[round % QUOTES.length];
+    score('Round ' + (round + 1), 'Who sent this to the group chat? Tap the face.');
+    var h = document.createElement('div'); h.className = 'card quote'; h.textContent = '“' + r.q + '”'; mid.appendChild(h);
+    CAST.forEach(function (p) { if (p.id === 'solar') return; var s = document.getElementById('s-' + p.id); s.classList.add('pickable');
+      s.querySelector('button').onclick = function () {
+        document.querySelectorAll('.seat').forEach(function (x) { x.classList.remove('pickable'); x.querySelector('button').onclick = null; });
+        var right = p.id === r.by; arrow('solar', p.id, 'solar');
+        if (right) { pip(p.id); talk(p.id, 'Guilty. Completely guilty.', 2600); score('Right', c(r.by).n + ' sent it.'); }
+        else { talk(p.id, r.wrong, 3400); later(1200, function () { arrow(p.id, r.by); }); score('Wrong', 'It was ' + c(r.by).n + '.'); }
+        later(1200, function () { nextBtn(function () { round++; playC(); }); });
+      }; });
+  }
+  function play() { ({ A: playA, B: playB, C: playC })[mode](); }
+  document.querySelectorAll('#cm button').forEach(function (b) { b.onclick = function () { mode = b.dataset.m; round = 0; document.querySelectorAll('#cm button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); play(); }; });
+  window.addEventListener('resize', place);
+  place(); play();
+})();
+</script>
+</body>
+</html>

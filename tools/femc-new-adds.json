@@ -61788,6 +61788,342 @@
    "status": "integrated",
    "destination": "assets/femc/cg/eqx-one-for-the-room.webp",
    "placement": "Equinox art 44L, Jaemin and Sunoo's link rank 4 CG (links/jaemin-sunoo.js { cg } pair) (manifest batch 205, Nov 29 2026, late arrival)"
+  },
+  {
+   "batch": 206,
+   "source": "Equinox/eqx-footsteps.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "86ed64647dc23011a7c6d0b7e76b3e430477728aafe7fd367f15354f20e266cb",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-footsteps.webp",
+   "placement": "Equinox art 44M, Fuuka and Chenle rank 4 (links/fuuka-chenle.js rank 4 { cg } pair) (manifest batch 206, Nov 29 2026)"
+  },
+  {
+   "batch": 206,
+   "source": "Equinox/eqx-one-over.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "87ae48d3b65a2ff2f162bc156834d38daa57edb5d6ea3b0d425f360894e68ba6",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-one-over.webp",
+   "placement": "Equinox art 44N, Chaewon rank 4 (links/chaewon.js rank 4 { cg } pair) (manifest batch 206, Nov 29 2026)"
+  },
+  {
+   "batch": 206,
+   "source": "Equinox/eqx-kimjang.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "9a762d8e8ca9f80ca4f2058452d4b1407f66e2ef3adcf3874c20d0489fa5f041",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-kimjang.webp",
+   "placement": "Equinox art 44O, the strangers parents rank 4 (links/parents-strangers.js SALT (rank 4) { cg } pair) (manifest batch 206, Nov 29 2026)"
+  },
+  {
+   "batch": 206,
+   "source": "Equinox/eqx-twelfth.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "4a5e66464a0fe2b7e62dceef47a54ffc7e45b78b8d3ce8ee197d13d37e262838",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-twelfth.webp",
+   "placement": "Equinox art 44P, the Runners parents rank 4 (links/parents-runners.js rank 4 { cg } pair) (manifest batch 206, Nov 29 2026)"
+  },
+  {
+   "batch": 206,
+   "source": "Equinox/gamepanic-tournament.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "18d9769fceacc23bf33e2bfe4e45a594d70cb49f269ac14b723ffeb6edc8f62c",
+   "status": "integrated",
+   "destination": "assets/femc/bg/gamepanic-tournament.webp",
+   "placement": "Equinox art 44Q, the arcade on a tournament night (links/sakura.js rank 5, scene bg and the eerie place line) (manifest batch 206, Nov 29 2026)"
+  },
+  {
+   "batch": 206,
+   "source": "Equinox/eqx-not-on-the-record.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "5d87ac2370944f3e43138b882518b8e6e04dd6a20d25703a4c087cd5e49241e5",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-not-on-the-record.webp",
+   "placement": "Equinox art 44R, Sakura rank 5 (links/sakura.js rank 5 { cg } pair) (manifest batch 206, Nov 29 2026)"
+  },
+  {
+   "batch": 206,
+   "source": "Equinox/eqx-the-corner.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "b576e8a3c83156d1d2f44a0afb02ce1a89edd1935a9bc72e0cb137c825b447b6",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-the-corner.webp",
+   "placement": "Equinox art 44S, Fuuka and Chenle rank 5 (links/fuuka-chenle.js rank 5 { cg } pair) (manifest batch 206, Nov 29 2026)"
+  },
+  {
+   "batch": 206,
+   "source": "Equinox/eqx-dorm-kotatsu.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "ae0cf2773209c466db8797b8b9364e83502ba45248892c8eec10869b98578cd4",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-dorm-kotatsu.webp",
+   "placement": "Equinox art 44T, the dorm lounge with the kotatsu out (customs.js 11/9 kotatsu season bg) (manifest batch 206, Nov 29 2026)"
+  },
+  {
+   "batch": 206,
+   "source": "Equinox/eqx-river-street-dusk.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "e6b15ac663993b4a83dbb5342628ae4a9502529901e432b386874e217d81381e",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-river-street-dusk.webp",
+   "placement": "Equinox art 44U, a river street at a wet dusk (links/danielle.js rank 5 place line) (manifest batch 206, Nov 29 2026)"
+  },
+  {
+   "batch": 206,
+   "source": "Equinox/clubescapade-cloakroom.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "a33c165f6191454857ff8909032e428b19000410f16d020c8dc2905b59cf851f",
+   "status": "integrated",
+   "destination": "assets/femc/bg/clubescapade-cloakroom.webp",
+   "placement": "Equinox art 44V, the nightclub cloakroom (links/chaewon.js rank 5, scene bg and two place lines) (manifest batch 206, Nov 29 2026)"
+  },
+  {
+   "batch": 206,
+   "source": "Equinox/gekkoukan-pool-drained.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "f400367c04217003b8ce2135aa9d8a74ef375615533fb1812a43ae65d249adec",
+   "status": "integrated",
+   "destination": "assets/femc/bg/gekkoukan-pool-drained.webp",
+   "placement": "Equinox art 44W, the school pool drained for winter (links/eunchae.js rank 5 scene bg) (manifest batch 206, Nov 29 2026)"
+  },
+  {
+   "batch": 206,
+   "source": "Equinox/kirijo-guesthouse-kitchen-dark.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "5889a85ec9419782b4e52ce7f3da78396b8e5e9e5087ce11222f5d534a9d5051",
+   "status": "integrated",
+   "destination": "assets/femc/bg/kirijo-guesthouse-kitchen-dark.webp",
+   "placement": "Equinox art 44X, the guesthouse kitchen before dawn (links/jaemin-sunoo.js rank 5, both kitchen place lines) (manifest batch 206, Nov 29 2026)"
+  },
+  {
+   "batch": 206,
+   "source": "Equinox/eqx-aohige-inside.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "5aa8283900bab5b7394824776b5606ebd07e645f487375e94a92dc3b1bc6944a",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-aohige-inside.webp",
+   "placement": "Equinox art 44Z, inside the pharmacy at night (links/parents-strangers.js rank 5, a new { bg, soft } line) (manifest batch 206, Nov 29 2026)"
+  },
+  {
+   "batch": 206,
+   "source": "Equinox/eqx-the-long-pin.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "7c6b5cbd70a7a62beabb235948024a8e7a91d21233588e4ead43e8a7f7cba995",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-the-long-pin.webp",
+   "placement": "Equinox art 44AA, the strangers parents rank 5 (links/parents-strangers.js rank 5 { cg } pair) (manifest batch 206, Nov 29 2026)"
+  },
+  {
+   "batch": 206,
+   "source": "Equinox/eqx-well-genkan.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "a93a20a142409af6898e38619c1bc5c788e5a74cca586bfcd1c3dccd3c63b7e5",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-well-genkan.webp",
+   "placement": "Equinox art 44AB, inside the Well, late November (links/trio.js rank 6, a new { bg, soft } line at the doorstep) (manifest batch 206, Nov 29 2026)"
+  },
+  {
+   "batch": 206,
+   "source": "Equinox/eqx-well-commandroom.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "fb5e9e0df7c2ae8737a872f7c4a16d6f56e6560bef8da40841abc8b07a833e1e",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-well-commandroom.webp",
+   "placement": "Equinox art 44AD, a room inside the Well, early December (links/fuuka-chenle.js rank 6 place line) (manifest batch 206, Nov 29 2026)"
+  },
+  {
+   "batch": 206,
+   "source": "Equinox/eqx-confirm.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "b2582ae95487064c8901c21b126f062c2fa8932450462cbf4164eabf1fd20216",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-confirm.webp",
+   "placement": "Equinox art 44AE, Fuuka and Chenle rank 6 (links/fuuka-chenle.js rank 6 { cg } pair) (manifest batch 206, Nov 29 2026)"
+  },
+  {
+   "batch": 206,
+   "source": "Equinox/station-concourse-christmas.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "4627ac2556be47b03bd6ff7067087a2980e97e57dc2d56b6f5ac4a565364f7ea",
+   "status": "integrated",
+   "destination": "assets/femc/bg/station-concourse-christmas.webp",
+   "placement": "Equinox art 44AF, the station concourse at Christmas (links/eunchae.js rank 6 scene bg) (manifest batch 206, Nov 29 2026)"
+  },
+  {
+   "batch": 206,
+   "source": "Equinox/eqx-red-eye.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "144a9609bbca1b423cb76bb1d71bf4391fee4b78a96c538f0129141c3eabe2a4",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-red-eye.webp",
+   "placement": "Equinox art 44AG, Eunchae rank 6 (links/eunchae.js rank 6 { cg } pair) (manifest batch 206, Nov 29 2026)"
+  },
+  {
+   "batch": 206,
+   "source": "Equinox/eqx-red-beans.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "bef062e589770d3663c769063519a77a794173ac6d298223a22d27809d8fccea",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-red-beans.webp",
+   "placement": "Equinox art 44AH, the strangers parents rank 6 (links/parents-strangers.js rank 6 { cg } pair) (manifest batch 206, Nov 29 2026)"
+  },
+  {
+   "batch": 206,
+   "source": "Equinox/eqx-nineteenth.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "9352f112620ddf91944a6329f0ac95dc745aa3c9aadc94834d462f796e46aaf6",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-nineteenth.webp",
+   "placement": "Equinox art 44AI, the HOAX parents rank 6 (links/parents-hoax.js rank 6 { cg } pair) (manifest batch 206, Nov 29 2026)"
+  },
+  {
+   "batch": 206,
+   "source": "Equinox/eqx-danielle-best-seat.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "99563bb7b6210da6045ea480c336df6bb4b3d9d860b0c1a5dc6eace656f37c50",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-danielle-best-seat.webp",
+   "placement": "Equinox art 44AJ, Danielle rank 6 (links/danielle.js rank 6 { cg } pair) (manifest batch 206, Nov 29 2026)"
+  },
+  {
+   "batch": 206,
+   "source": "Equinox/eqx-well-thread.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "54124668a1d09b1b8234df71fc4e4195bd38eb4af8e6841021a1e9bfccba1b0f",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-well-thread.webp",
+   "placement": "Equinox art 44AK, inside the Well, mid-December (links/hateclub.js rank 6 place line) (manifest batch 206, Nov 29 2026)"
+  },
+  {
+   "batch": 206,
+   "source": "Equinox/eqx-hs-scarf.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "b76e6d8a3e988b34ab22f5813bdcf3addd4b7db8462f06b444a2b9bc92b8fc0d",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-hs-scarf.webp",
+   "placement": "Equinox art 44AP, a December afternoon after school (haechan-school.js eqx-hs-scarf { cg } pair) (manifest batch 206, Nov 29 2026)"
+  },
+  {
+   "batch": 206,
+   "source": "Equinox/eqx-custom-bell.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "006b0a6f65d69bcbedb154db71fed196338479fffcf7a7e5f9cc6486b8ec4920",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-custom-bell.webp",
+   "placement": "Equinox art 44AQ, New Year's Eve on the roof (customs.js 12/31 { cg } pair) (manifest batch 206, Nov 29 2026)"
+  },
+  {
+   "batch": 206,
+   "source": "Equinox/eqx-hc-rows.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "a91583128fc2b9f4973e09460de3b7cd8534e03d52600729d2df967d8159bd54",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-hc-rows.webp",
+   "placement": "Equinox art 44AR, Haechan rank 10 (links/haechan.js rank 10 { cg } pair) (manifest batch 206, Nov 29 2026)"
+  },
+  {
+   "batch": 206,
+   "source": "Equinox/eqx-jw-ledger.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "b970e5fcc6ae1f8331d7e477eaf933177add83e7ca97fbeb7dff57e76372015f",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-jw-ledger.webp",
+   "placement": "Equinox art 44AS, Jungwon rank 10 (links/jungwon.js rank 10 { cg } pair) (manifest batch 206, Nov 29 2026)"
+  },
+  {
+   "batch": 206,
+   "source": "Equinox/eqx-aki-one-punch.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "59427266bc3c7b91fd775e0ef63b7e1e492ca361f4f673d9efc183b325d806f3",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-aki-one-punch.webp",
+   "placement": "Equinox art 44AT, Akihiko rank 10 (links/akihiko.js rank 10 { cg } pair) (manifest batch 206, Nov 29 2026)"
   }
  ],
  "batch1Validation": {
@@ -63383,6 +63719,15 @@
    "40.72-40.123 (51, not 40.120) each compared with its Solstice picture (same place and viewpoint); 41A-K, 41N-S checked against their entries",
    "bg / cg: RGB WebP q86 method 6, native size; sitters: tools/equinox-saferoom.py (alpha q92 native), which now also finds sources in subfolders",
    "jsc checkSyntax on config.js, places-extra.js, story-between-1..6.js, story-act3.js, battle/well.js, saferoom/index.js; every config.js bgs target exists (128)",
+   "tools/femc-check-scenes.py OK; event check 198 dup [] clash []; not pane-tested (lead)"
+  ]
+ },
+ "batch206Validation": {
+  "checks": [
+   "28 PNGs saved Nov 29 after 11:34 at the top of Femc Mode Images/Equinox (none in the manifest by sha256); all 28 integrated (EQUINOX-ART-TODO 44M-44X, 44Z-44AB, 44AD-44AK, 44AP-44AT)",
+   "each checked by eye against its entry; 6 copied to Place Prompt Attachments under the names later prompts attach (sources untouched)",
+   "bg / cg: RGB WebP q86 method 6, native size (1672 x 941)",
+   "jsc checkSyntax on places-extra.js, customs.js, haechan-school.js and 14 links/*.js; every new bg / cg name exists (28)",
    "tools/femc-check-scenes.py OK; event check 198 dup [] clash []; not pane-tested (lead)"
   ]
  }

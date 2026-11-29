@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Their Next Move</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Solstice, battle. Every Shadow shows what it's about to do this round, above its head:
+     who it will hit and roughly how hard, a buff, a charge. Knocking a Shadow down cancels its move, so a round becomes a small
+     puzzle: who do I stop first? Builds on the engine's existing 'telegraph' events (only charges and gathers show today) and
+     Haechan's Hear the Room. Three settings: Full (icon, target, number), Hint (icon only), Off (as now). Inspiration: the enemy
+     "intent" icons of deckbuilding roguelikes and the telegraphed attacks of grid tactics games (mechanic only).
+     Look: Solstice's pink and black (Kat's Oct 31 rule). Spoiler-free. Art used as itself: three Solstice Shadows, S.E.E.S. faces,
+     a Tartarus backdrop. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+:root { --ink: #0b0408; --deep: #14070f; --blood: #2a0f22; --clot: #4a1838; --crim: #b0306e; --red: #ff4f9e; --red2: #ff8fc4; --bone: #fff4f9; --ash: #b39aa8; }
+.bg { position: absolute; inset: -2%; background: url(../../assets/femc/bg/tartarus-tziah.webp) center / cover; filter: brightness(.34) saturate(.6); }
+.foes { position: absolute; z-index: 4; left: 4cqw; right: 4cqw; top: 13cqh; height: 44cqh; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3cqw; }
+.foe { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+.foe img { height: 30cqh; width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 0 2cqh rgba(255, 79, 158, .35)); transition: transform .4s var(--spring), filter .3s; }
+.foe .nm { margin-top: .4cqh; font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; }
+.foe .wk { font: 600 1.6cqh/1 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--ash); margin-top: .4cqh; }
+.foe .wk b { color: var(--red2); }
+.foe .hpb { width: 60%; height: .7cqh; margin-top: .5cqh; background: var(--blood); } .foe .hpb i { display: block; height: 100%; background: var(--red); transition: width .4s; }
+.foe.down img { transform: rotate(-14deg) translateY(3cqh); filter: brightness(.55); }
+.foe.down::after { content: "Down"; position: absolute; top: 40%; left: 50%; transform: translateX(-50%) rotate(-8deg); padding: .4cqh 1cqw; background: var(--red); color: var(--ink); font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; }
+.frame.aim .foe { cursor: crosshair; }
+.frame.aim .foe:hover img, .frame.aim .foe:focus-visible img { filter: drop-shadow(0 0 3cqh var(--red)) brightness(1.2); }
+/* the intent badge */
+.intent { position: absolute; top: -9cqh; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: .6cqw; padding: .7cqh 1cqw .6cqh .7cqw; background: var(--bone); color: var(--ink);
+  clip-path: polygon(0 0, 100% 0, 100% 78%, 56% 78%, 50% 100%, 44% 78%, 0 78%); padding-bottom: 2.2cqh; white-space: nowrap; transition: opacity .3s, transform .3s var(--spring); }
+.intent svg { width: 3.6cqh; height: 3.6cqh; flex: none; }
+.intent b { font: italic 900 2.3cqh/1 var(--loud); letter-spacing: .06em; text-transform: uppercase; }
+.intent small { display: block; font: 600 1.6cqh/1.1 var(--body); color: var(--clot); }
+.intent.charge { background: var(--red); animation: pulse 1s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: translateX(-50%) scale(1.07); } }
+.foe.down .intent { opacity: .9; } .foe.down .intent::after { content: ""; position: absolute; left: 4%; right: 4%; top: 36%; height: .5cqh; background: var(--crim); transform: rotate(-8deg); }
+.mode-hint .intent small, .mode-hint .intent .num { display: none; }
+.mode-off .intent { opacity: 0; transform: translateX(-50%) translateY(1cqh); }
+.mode-off .intent.charge { opacity: 1; transform: translateX(-50%); }
+.mode-off .intent.charge small { display: none; }
+/* party */
+.party { position: absolute; z-index: 6; left: 3cqw; right: 3cqw; bottom: 3cqh; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2cqw; }
+.pm { position: relative; display: grid; grid-template-columns: 9cqh 1fr; gap: .4cqh .8cqw; padding: .8cqh .8cqw; background: rgba(20, 7, 15, .9); border-bottom: .4cqh solid var(--clot); transition: border-color .2s, opacity .3s; }
+.pm img { grid-row: span 3; width: 9cqh; height: 9cqh; object-fit: cover; object-position: 50% 12%; }
+.pm b { font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; align-self: end; }
+.pm .hp { font: 700 1.8cqh/1 var(--body); color: var(--ash); } .pm .hp i { display: inline-block; width: 50%; height: .7cqh; margin-left: .4cqw; background: var(--blood); vertical-align: middle; } .pm .hp i span { display: block; height: 100%; background: var(--red2); transition: width .4s; }
+.pm .acts { display: flex; gap: .4cqw; }
+.pm .acts button { padding: .6cqh .7cqw .5cqh; background: var(--blood); font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%); }
+.pm .acts button:hover, .pm .acts button:focus-visible, .pm .acts button[aria-pressed="true"] { background: var(--red); color: var(--ink); }
+.pm.spent { opacity: .45; } .pm.spent .acts { pointer-events: none; }
+.pm.target { border-bottom-color: var(--red); }
+.pm .inc { position: absolute; right: .6cqw; top: -2.4cqh; padding: .3cqh .6cqw; background: var(--red); color: var(--ink); font: italic 900 1.7cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; }
+.mode-hint .pm .inc, .mode-off .pm .inc { display: none; }
+.pm.guard::before { content: "Guard"; position: absolute; left: .6cqw; top: -2.4cqh; padding: .3cqh .6cqw; background: var(--bone); color: var(--ink); font: italic 900 1.7cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; }
+.pm.ouch { animation: ouch .4s steps(3); background: rgba(255, 79, 158, .5); }
+@keyframes ouch { 33% { transform: translateX(-.6cqw); } 66% { transform: translateX(.6cqw); } }
+.bar { position: absolute; z-index: 8; left: 3cqw; right: 3cqw; top: 2.4cqh; display: flex; justify-content: space-between; align-items: center; gap: 2cqw; }
+.bar .log { flex: 1; padding: .9cqh 1.2cqw; background: rgba(20, 7, 15, .88); border-left: .4cqw solid var(--red); font: 500 2.1cqh/1.3 var(--body); min-height: 4.6cqh; }
+.bar button { padding: 1cqh 1.6cqw .9cqh; background: var(--red); color: var(--ink); font: italic 900 2.4cqh/1 var(--loud); letter-spacing: .16em; text-transform: uppercase; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); white-space: nowrap; }
+.big { position: absolute; z-index: 20; left: 50%; top: 42%; transform: translate(-50%, -50%) rotate(-7deg); font: italic 900 12cqh/.9 var(--loud); text-transform: uppercase; color: var(--bone); text-shadow: 1cqh 1cqh 0 var(--crim); opacity: 0; pointer-events: none; white-space: nowrap; }
+.big.go { animation: big 1.1s var(--spring); }
+@keyframes big { 0% { opacity: 0; transform: translate(-50%, -50%) rotate(-7deg) scale(1.8); } 20%, 75% { opacity: 1; transform: translate(-50%, -50%) rotate(-7deg) scale(1); } 100% { opacity: 0; } }
+@media (max-width: 720px) {
+  .foes { top: 17cqh; height: 34cqh; gap: 2cqw; } .foe img { height: 18cqh; } .intent { top: -7cqh; } .intent b { font-size: 1.6cqh; } .intent small { font-size: 1.3cqh; } .intent svg { width: 2.6cqh; height: 2.6cqh; }
+  .foe .nm { font-size: 1.6cqh; } .foe .wk { font-size: 1.3cqh; }
+  .party { grid-template-columns: 1fr 1fr; gap: 3cqh 2cqw; } .pm { grid-template-columns: 6cqh 1fr; } .pm img { width: 6cqh; height: 6cqh; } .pm b { font-size: 1.7cqh; } .pm .acts button { font-size: 1.5cqh; }
+  .bar { flex-direction: column; align-items: stretch; } .bar .log { font-size: 1.7cqh; } .bar button { font-size: 1.9cqh; }
+}
+@media (prefers-reduced-motion: reduce) { .intent.charge { animation: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Solstice · demo 64 · battle</span>
+  <h1>Their next <span>move</span></h1>
+  <p>Every Shadow shows what it's about to do this round: who it's going for, and how hard. Knock it down and the move is cancelled. A normal fight turns into a quick question every round: who do we stop first?</p>
+</header>
+<main class="wrap">
+  <div class="frame mode-full" id="F">
+    <i class="bg"></i>
+    <div class="bar"><div class="log" id="log"></div><button type="button" id="end">End round</button></div>
+    <div class="foes" id="foes"></div>
+    <div class="party" id="party"></div>
+    <div class="big" id="big"></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cm"><span class="lbl">Show moves</span>
+    <button type="button" data-m="full" aria-pressed="true">Full</button><button type="button" data-m="hint" aria-pressed="false">Hint (icon only)</button><button type="button" data-m="off" aria-pressed="false">Off (as now)</button>
+    <button type="button" id="again">Restart</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>The rules are the same Persona rules: weaknesses, One More, All-Out. The only new thing is that each Shadow's chosen move is decided at the start of the round and shown. Down cancels it, so finding the weakness of the Shadow that's about to hurt someone matters more than hitting the biggest one. Try it: Yukari's Garu hits nobody's weakness; the other three each stop one Shadow.</p>
+    <ul>
+      <li><b class="opt">F</b><strong>Full:</strong> icon, move name, target and a rough number; the target's card says "incoming".</li>
+      <li><b class="opt">H</b><strong>Hint:</strong> only the icon (attack, buff, charge). Fuuka's Analysis or Haechan's Hear the Room could upgrade it to Full for a fight.</li>
+      <li><b class="opt">O</b><strong>Off:</strong> as today: only a charge shows ("powering up…").</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none (drawn icons; existing Shadows and faces). Optional: four intent icons painted in the battle icon style (attack, magic, buff, charge).</p>
+    <p><strong>Code: medium.</strong> engine.js already picks a move per Shadow in `enemyAct`; this picks it at round start and stores it on the unit (the `telegraph` event gets a target and estimate), a Down clears it, and battle.js draws the badge. A setting (Full / Hint / Off), default Off so today's fights stay as they are. Works in both games.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Every fight, or bosses and guardians only?<br>2. Default Full, Hint, or Off?<br>3. Should a navigator's rank make it more exact (Fuuka 10: real numbers)?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var S = '../../assets/femc/battle/art/shadows/', P = '../../assets/femc/portraits/';
+  var ICON = {
+    hit: '<svg viewBox="0 0 24 24"><path d="M3 21 L14 10 M10 6 L18 14 M15 3 L21 9 L19 11 L13 5Z" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>',
+    magic: '<svg viewBox="0 0 24 24"><path d="M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5Z" fill="currentColor"/></svg>',
+    buff: '<svg viewBox="0 0 24 24"><path d="M12 3 L20 12 H15 V21 H9 V12 H4Z" fill="currentColor"/></svg>',
+    charge: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.4" fill="none"/><path d="M13 5 L8 13 H12 L11 19 L16 11 H12Z" fill="currentColor"/></svg>'
+  };
+  var PARTY = [
+    { id: 'yukari', n: 'Yukari', f: 'yukari/serious', sk: 'Garu', el: 'wind' },
+    { id: 'junpei', n: 'Junpei', f: 'junpei/serious', sk: 'Agi', el: 'fire' },
+    { id: 'akihiko', n: 'Akihiko', f: 'akihiko/serious', sk: 'Zio', el: 'elec' },
+    { id: 'mitsuru', n: 'Mitsuru', f: 'mitsuru/serious', sk: 'Bufu', el: 'ice' }
+  ];
+  var FOES = [
+    { img: 'sx-hall-monitor', n: 'Hall Monitor', wk: 'elec', wkn: 'Elec' },
+    { img: 'sx-letter-locker', n: 'Letter Locker', wk: 'fire', wkn: 'Fire' },
+    { img: 'sx-vending-oni', n: 'Vending Oni', wk: 'ice', wkn: 'Ice' }
+  ];
+  // per round: [kind, move, target index or -1 (all), dmg]
+  var ROUNDS = [
+    [['buff', 'Tarukaja', -2, 0], ['magic', 'Garula', 0, 34], ['hit', 'Power Slash', 1, 52]],
+    [['hit', 'Lunge', 3, 26], ['magic', 'Marin Karin', 2, 0], ['charge', 'Powering up', -3, 0]],
+    [['magic', 'Zio', 2, 30], ['hit', 'Lunge', 0, 24], ['hit', 'Crushing Swing', -1, 70]]
+  ];
+  var mode = 'full', r = 0, hp, fhp, down, spent, guard, picking = null;
+  var F = document.getElementById('F'), $ = function (id) { return document.getElementById(id); };
+  function log(t) { $('log').innerHTML = t; }
+  function big(t) { var b = $('big'); b.textContent = t; b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); }
+  function intent(i) {
+    var it = ROUNDS[r % 3][i], tgt = it[2] >= 0 ? PARTY[it[2]].n : it[2] === -1 ? 'Everyone' : it[2] === -2 ? 'Its side' : 'Next round ×3';
+    return '<div class="intent ' + (it[0] === 'charge' ? 'charge' : '') + '">' + ICON[it[0]] + '<span><b>' + it[1] + '</b><small>→ ' + tgt + (it[3] ? ' · <span class="num">~' + it[3] + '</span>' : '') + '</small></span></div>';
+  }
+  function paint() {
+    $('foes').innerHTML = FOES.map(function (f, i) {
+      return '<div class="foe' + (down[i] ? ' down' : '') + '" data-f="' + i + '" tabindex="-1" role="button" aria-label="' + f.n + '">' + intent(i) + '<img src="' + S + f.img + '.webp" alt=""><span class="nm">' + f.n + '</span><span class="wk">Weak: <b>' + f.wkn + '</b></span><span class="hpb"><i style="width:' + fhp[i] + '%"></i></span></div>';
+    }).join('');
+    var inc = [0, 0, 0, 0];
+    ROUNDS[r % 3].forEach(function (it, i) { if (down[i] || !it[3]) return; if (it[2] >= 0) inc[it[2]]++; else if (it[2] === -1) inc = inc.map(function (x) { return x + 1; }); });
+    $('party').innerHTML = PARTY.map(function (p, i) {
+      return '<div class="pm' + (spent[i] ? ' spent' : '') + (guard[i] ? ' guard' : '') + (inc[i] ? ' target' : '') + '" data-p="' + i + '">' + (inc[i] ? '<span class="inc">' + inc[i] + ' incoming</span>' : '') +
+        '<img src="' + P + p.f + '.webp" alt=""><b>' + p.n + '</b><span class="hp">' + hp[i] + '<i><span style="width:' + hp[i] + '%"></span></i></span>' +
+        '<span class="acts"><button type="button" data-sk="' + i + '" aria-pressed="' + (picking === i) + '">' + p.sk + '</button><button type="button" data-gd="' + i + '">Guard</button></span></div>';
+    }).join('');
+    F.classList.toggle('aim', picking !== null);
+    if (picking !== null) $('foes').querySelectorAll('.foe').forEach(function (f) { f.tabIndex = 0; });
+  }
+  function start(full) {
+    if (full) { r = 0; hp = [100, 100, 100, 100]; }
+    fhp = fhp && !full ? fhp : [100, 100, 100]; down = [0, 0, 0]; spent = [0, 0, 0, 0]; guard = [0, 0, 0, 0]; picking = null;
+    log('Round ' + (r + 1) + '. Their moves are up. Pick a skill, then a Shadow. A weakness knocks it down, cancels its move and gives that fighter One More.');
+    paint();
+  }
+  function hit(pi, fi) {
+    var p = PARTY[pi], f = FOES[fi]; picking = null;
+    if (p.el === f.wk && !down[fi]) {
+      down[fi] = 1; fhp[fi] = Math.max(5, fhp[fi] - 22); big('1 More!');
+      log(p.n + '’s ' + p.sk + ' hits ' + f.n + '’s weakness. Down! Its ' + ROUNDS[r % 3][fi][1] + ' is cancelled. ' + p.n + ' can act again.');
+      if (down.every(Boolean)) { setTimeout(function () { big('All-Out!'); log('Everyone’s down. All-Out Attack. Nothing they planned this round happens.'); fhp = fhp.map(function (x) { return Math.max(0, x - 45); }); spent = [1, 1, 1, 1]; paint(); }, 900); }
+    } else {
+      fhp[fi] = Math.max(5, fhp[fi] - 10); spent[pi] = 1;
+      log(p.n + '’s ' + p.sk + ' lands on ' + f.n + (down[fi] ? ' (already down)' : '') + '. Not a weakness: its move still happens.');
+    }
+    paint();
+  }
+  function endRound() {
+    var lines = [], plan = ROUNDS[r % 3];
+    plan.forEach(function (it, i) {
+      if (down[i]) return;
+      if (!it[3]) { lines.push(FOES[i].n + ': ' + it[1] + '.'); return; }
+      var ts = it[2] >= 0 ? [it[2]] : [0, 1, 2, 3];
+      ts.forEach(function (t) { var d = guard[t] ? Math.round(it[3] / 2) : it[3]; hp[t] = Math.max(1, hp[t] - Math.round(d / ts.length * (ts.length > 1 ? 1.4 : 1))); });
+      lines.push(FOES[i].n + ': ' + it[1] + ' → ' + (it[2] >= 0 ? PARTY[it[2]].n : 'everyone') + '.');
+    });
+    log(lines.length ? lines.join(' ') : 'Nobody on their side could move. Clean round.');
+    paint();
+    $('party').querySelectorAll('.pm.target').forEach(function (x) { x.classList.add('ouch'); });
+    r++; setTimeout(function () { start(false); }, 2200);
+  }
+  F.addEventListener('click', function (e) {
+    var sk = e.target.closest('[data-sk]'), gd = e.target.closest('[data-gd]'), fo = e.target.closest('.foe');
+    if (sk) { var i = +sk.dataset.sk; picking = picking === i ? null : i; paint(); if (picking !== null) { log(PARTY[i].n + ': ' + PARTY[i].sk + ' on which Shadow?'); $('foes').querySelector('.foe').focus({ preventScroll: true }); } return; }
+    if (gd) { var g = +gd.dataset.gd; guard[g] = 1; spent[g] = 1; picking = null; log(PARTY[g].n + ' guards: half damage this round.'); paint(); return; }
+    if (fo && picking !== null) hit(picking, +fo.dataset.f);
+  });
+  $('foes').addEventListener('keydown', function (e) { var fo = e.target.closest('.foe'); if (fo && picking !== null && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); hit(picking, +fo.dataset.f); } });
+  $('end').addEventListener('click', endRound);
+  $('again').addEventListener('click', function () { fhp = null; start(true); });
+  $('cm').addEventListener('click', function (e) {
+    var t = e.target.closest('[data-m]'); if (!t) return; mode = t.dataset.m;
+    this.querySelectorAll('[data-m]').forEach(function (x) { x.setAttribute('aria-pressed', x === t); });
+    F.className = 'frame mode-' + mode;
+  });
+  start(true);
+})();
+</script>
+</body>
+</html>

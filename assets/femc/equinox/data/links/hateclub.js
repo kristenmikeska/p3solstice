@@ -780,9 +780,9 @@
       { s: 'hyunsuk', f: 'neutral', t: "...Okay. Wow. That's a not-joke. You do not-jokes too." },
       { s: 'hanni', f: 'happy', t: "I'm a professional. Rope." },
       { n: "At midnight the courtyard went red, and the frost on the paving went the color of something spilled, and the well opened its stone mouth, and they went down the rope one at a time, Hanni first, then Junkyu, then Jaehyuk, then Hyunsuk, then Asahi, then Solar, and Asahi didn't look down once, and at the bottom he took his hand off the rope and looked at it, at the white still in the creases, and put it in his pocket." },
-      { place: 'The Well · The Third Hill', time: 'The Red Hour', bg: 'eq-well-5', music: 'eerie' },
+      { place: 'The Well · The Third Hill', time: 'The Red Hour', bg: 'eqx-well-thread', music: 'eerie' },
       { dark: true },
-      // BG: eqx-well-thread — a long Korean high-school corridor in white static under a red light, rows of metal lockers on both sides with their doors ajar and phone screens glowing inside every one, a plain classroom door at the far end with a paper sign taped to it.
+      // BG: eqx-well-thread (in, art batch 206, Nov 29) — a long Korean high-school corridor in white static under a red light, rows of metal lockers on both sides with their doors ajar and phone screens glowing inside every one, a plain classroom door at the far end with a paper sign taped to it.
       { n: "It was Hanlim. Their Hanlim. The second-floor corridor outside the music room, the one with the bad radiator and the window that didn't shut; Junkyu said so out loud, as soon as they turned the corner, in a small voice, and then put his hand over his mouth because he'd said something." },
       { n: "But it went on longer than the real one. It went on and on. And the lockers on both sides had their doors open a hand's width, every one, and inside every one there was a phone, lit, face out, buzzing on the metal shelf, and every screen was the thread." },
       { n: "*where is park jihoon.* *rehab 100%.* *jail.* *dead lol.* *my aunt saw him at a bus stop in busan.* *his friends know, look at their faces.* *the short one cries in every photo.* *hate club more like hate themselves club.* The blurry boy at the bus stop with the red circle round him, over and over, in every locker, a hundred red circles going down the corridor into the dark." },

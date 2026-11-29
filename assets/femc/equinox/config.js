@@ -26,6 +26,25 @@ window.FEMC_GAME_CONFIG = {
   title: { name: 'Persona 3: Equinox', tagline: 'Day Equals Night', ghost: 'Equinox' },
   prologueSlot: 'early',
   yearLabel: 'Third-year',
+  /* Her other answers (Nov 29 2026; Kat's yes to demo 37, mockups/equinox-ideas/bond-answers.html; EQUINOX-TECH.md "Her other
+     answers"). scene.js ask() reads it; Solstice never sets it, so there nothing changes.
+       lived()  the places of every world Solar has lived: each finished Solstice epilogue the import recorded
+                (state.solstice.epilogues: import.js keeps all of them, not only the last) plus any eqx-from-<world> flag.
+                Runners → syracuse, strangers → incheon, HOAX → seoul, the true route → all three (one day each); Stay (this
+                dorm) adds no place. A fresh start lives none. A choice option with `lived: '<place>'` shows only while it holds.
+       tags     every option with a `why` (or a `lived`) draws its "because…" tag under it, always (Kat, Nov 29); an option
+                Solar hasn't earned is hidden, never greyed. */
+  answers: {
+    tags: true,
+    places: { syracuse: 'Syracuse', incheon: 'Incheon', seoul: 'Seoul' },
+    lived() {
+      const S = (window.FemcGame && window.FemcGame.S) || {}, f = S.flags || {};
+      const MAP = { runners: ['syracuse'], strangers: ['incheon'], hoax: ['seoul'], true: ['syracuse', 'incheon', 'seoul'] };
+      const worlds = ((S.solstice && S.solstice.epilogues) || []).map(e => e && e.world);
+      Object.keys(MAP).forEach(w => { if (f[`eqx-from-${w}`]) worlds.push(w); });
+      return [...new Set(worlds.flatMap(w => MAP[w] || []))];
+    }
+  },
   // Everyone who woke on 4/6 already knows Solar: met from the first school day (core.js knownTick), not "???" before rank 1.
   // Later arrivals are met in their own first scenes.
   knownFrom: { akihiko: '4/8', mitsuru: '4/8', yukari: '4/8', junpei: '4/8', aigis: '4/8', 'ken-koromaru': '4/8', shinjiro: '4/8',

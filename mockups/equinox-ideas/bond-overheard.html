@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Overheard</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Card 52 (bonds): the party's bonds with EACH OTHER. Two people who fight side by side in
+     the Well fill a support bar between them (C, B, A). When a level is ready a "!" shows on the pair, and the next evening in
+     the dorm Solar walks into their talk. A: she overhears it (seen past a door frame; step in, keep listening, or leave them to
+     it). B: they pull her into it ("settle this": side with one, or neither). Reaching A gives the pair a follow-up in battle
+     (the card at the end). Pairs here: Akihiko + Haechan, Minji + Hanni, Yukari + Hyein, Junpei + Ken. Jealousy-free: nobody
+     talks about Solar as a prize. Inspired by Fire Emblem's support conversations between party members (C / B / A ranks).
+     Every line is a mood sample written for this page, not story. Art used as itself: Equinox scene portraits, the dorm hallway.
+     No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.frame { display: grid; grid-template-columns: 31cqw 1fr; }
+.list { position: relative; z-index: 10; padding: 3cqh 1.6cqw; background: linear-gradient(90deg, rgba(10, 3, 4, .96), rgba(18, 4, 6, .9)); border-right: .3cqh solid var(--clot); display: flex; flex-direction: column; gap: 1.4cqh; }
+.list h3 { margin: 0 0 .6cqh; font: italic 900 4cqh/1 var(--loud); text-transform: uppercase; letter-spacing: .04em; }
+.list h3 span { color: var(--red); }
+.pair { position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 1cqw; padding: 1cqh 1cqw; background: var(--deep); border: .2cqh solid var(--blood);
+  clip-path: polygon(0 0, 100% 0, 97% 100%, 0 100%); transition: background .15s, transform .2s var(--tick); }
+.pair:hover, .pair.on { background: var(--clot); transform: translateX(.8cqw); }
+.pair .faces { display: flex; }
+.pair .faces i { width: 6.4cqh; height: 6.4cqh; border-radius: 50%; border: .25cqh solid var(--crim); background: 50% 18% / 170% no-repeat var(--ink); }
+.pair .faces i + i { margin-left: -1.6cqh; }
+.pair .nm { font: italic 800 2.3cqh/1 var(--loud); letter-spacing: .06em; text-transform: uppercase; }
+.pair .bar { display: flex; gap: .5cqw; margin-top: .8cqh; }
+.pair .bar b { flex: 1; height: 1.2cqh; background: var(--blood); position: relative; overflow: hidden; }
+.pair .bar b i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--red); transition: width .5s var(--swing); }
+.pair .bar b::after { content: attr(data-l); position: absolute; right: .3cqw; top: -.1cqh; font: 900 1.1cqh/1.2cqh var(--loud); color: var(--bone); opacity: .6; }
+.pair .bang { position: absolute; right: 1.4cqw; top: .6cqh; font: italic 900 3.6cqh/1 var(--loud); color: var(--red2); opacity: 0; transform: scale(.4); transition: opacity .2s, transform .35s var(--tick); text-shadow: 0 0 1.2cqh var(--red); }
+.pair.ready .bang { opacity: 1; transform: none; animation: bang 1.4s ease-in-out infinite; }
+@keyframes bang { 50% { transform: translateY(-.6cqh) rotate(6deg); } }
+.list .fight { margin-top: auto; padding: 1.2cqh 1cqw; font: italic 900 2.4cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; background: var(--red); color: var(--ink); clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%); }
+.list .fight:hover { background: var(--bone); }
+.list small { font: 600 1.5cqh/1.35 var(--body); color: var(--ash); letter-spacing: .04em; }
+
+.scene { position: relative; overflow: hidden; container-type: size; }
+.scene .bg { position: absolute; inset: 0; background: url(../../assets/femc/bg/eqx-iwatodaidorm-hallway.webp) center / cover; filter: brightness(.5) sepia(.3) hue-rotate(-20deg); }
+.scene .p { position: absolute; bottom: 14cqh; height: 60cqh; width: auto; max-width: none; transition: transform .5s var(--spring), filter .4s, opacity .4s; }
+.scene .p.l { left: 6cqw; } .scene .p.r { right: 6cqw; transform: scaleX(-1); }
+.scene .p.dim { filter: brightness(.55) saturate(.7); }
+.scene .p.talk { filter: none; }
+.scene .p.l.talk { transform: translateY(-1cqh); } .scene .p.r.talk { transform: scaleX(-1) translateY(-1cqh); }
+/* A: seen past a door frame */
+.door { position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0; transition: opacity .5s;
+  background: linear-gradient(90deg, #050102 0 7cqw, #1a0507 7cqw 9cqw, transparent 9cqw 91cqw, #1a0507 91cqw 93cqw, #050102 93cqw), linear-gradient(#050102 0 6cqh, transparent 6cqh); }
+.scene.a .door { opacity: 1; }
+.scene.a .p { filter: brightness(.8) blur(.05cqh); }
+.scene .tag { position: absolute; z-index: 6; left: 50%; top: 4cqh; transform: translateX(-50%); padding: .7cqh 1.4cqw; background: var(--red); color: var(--ink); font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase;
+  clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%); white-space: nowrap; }
+.box { position: absolute; z-index: 8; left: 4cqw; right: 4cqw; bottom: 4cqh; min-height: 18cqh; padding: 2cqh 2.4cqw; background: rgba(10, 3, 4, .92); border-top: .4cqh solid var(--red);
+  clip-path: polygon(0 0, 100% 3%, 99% 100%, 1% 97%); }
+.box b { display: block; font: italic 900 2.4cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--red2); margin-bottom: 1cqh; }
+.box p { margin: 0; font: 500 3.2cqh/1.38 var(--body); }
+.box .nx { position: absolute; right: 2cqw; bottom: 1.4cqh; width: 1.6cqh; height: 1.6cqh; border-right: .4cqh solid var(--red2); border-bottom: .4cqh solid var(--red2); transform: rotate(45deg); animation: nx 1s ease-in-out infinite; }
+@keyframes nx { 50% { translate: 0 .6cqh; } }
+.chs { position: absolute; z-index: 9; right: 4cqw; bottom: 26cqh; display: flex; flex-direction: column; align-items: flex-end; gap: 1.2cqh; }
+.chs button { padding: 1.2cqh 2cqw 1cqh; font: italic 800 3cqh/1 var(--loud); letter-spacing: .05em; background: rgba(18, 4, 6, .94); border: .2cqh solid var(--clot); clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%); }
+.chs button:hover, .chs button:focus-visible { background: var(--bone); color: var(--deep); }
+.idle { position: absolute; inset: 0; z-index: 7; display: grid; place-content: center; text-align: center; background: rgba(10, 3, 4, .6); font: italic 900 4cqh/1.1 var(--loud); text-transform: uppercase; letter-spacing: .1em; }
+.idle[hidden] { display: none; }
+.idle small { display: block; margin-top: 1.4cqh; font: 600 2cqh/1.4 var(--body); letter-spacing: .06em; text-transform: none; color: var(--ash); }
+/* the battle unlock card */
+.unlock { position: absolute; z-index: 12; left: 50%; top: 50%; width: 56cqw; transform: translate(-50%, -50%) rotate(-3deg) scale(.6); opacity: 0; padding: 3cqh 3cqw; background: var(--bone); color: var(--ink);
+  clip-path: polygon(0 4%, 100% 0, 97% 100%, 2% 95%); transition: transform .5s var(--tick), opacity .25s; pointer-events: none; }
+.unlock.on { opacity: 1; transform: translate(-50%, -50%) rotate(-3deg); }
+.unlock .k { font: italic 800 2cqh/1 var(--loud); letter-spacing: .4em; text-transform: uppercase; color: var(--crim); }
+.unlock h4 { margin: .8cqh 0; font: italic 900 7cqh/.9 var(--loud); text-transform: uppercase; }
+.unlock p { margin: 0; font: 600 2.4cqh/1.35 var(--body); }
+@media (max-width: 720px) {
+  .frame { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .list { flex-direction: row; flex-wrap: wrap; gap: 1cqw; padding: 1.4cqh 2cqw; border-right: 0; border-bottom: .3cqh solid var(--clot); }
+  .list h3, .list small { display: none; }
+  .pair { width: calc(50% - 1cqw); grid-template-columns: 1fr; padding: .8cqh 1.4cqw; }
+  .pair .faces i { width: 4.4cqh; height: 4.4cqh; } .pair .nm { font-size: 1.6cqh; }
+  .list .fight { margin: 0; width: 100%; font-size: 1.8cqh; padding: 1cqh; }
+  .scene .p { height: 50cqh; bottom: 22cqh; } .box p { font-size: 2.6cqh; } .chs button { font-size: 2.4cqh; } .unlock { width: 84cqw; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · idea 52 · bonds</span>
+  <h1><span>Over</span>heard</h1>
+  <p>The party's bonds with each other, not just with Solar. Fight side by side and two people grow closer on their own; when they're ready, Solar walks in on the talk. Overhear it, or get pulled into the middle of it.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F">
+    <aside class="list" id="list">
+      <h3>Sup<span>ports</span></h3>
+      <small>Fill a bar by fighting with both in the party. A "!" means a talk is waiting.</small>
+      <button type="button" class="fight" id="fight">▶ A night in the Well</button>
+    </aside>
+    <section class="scene" id="sc">
+      <i class="bg"></i>
+      <img class="p l" id="pl" src="" alt=""><img class="p r" id="pr" src="" alt="">
+      <i class="door"></i>
+      <span class="tag" id="tag">Support C</span>
+      <div class="box" id="box" hidden><b id="bn"></b><p id="bt"></p><i class="nx"></i></div>
+      <div class="chs" id="chs"></div>
+      <div class="idle" id="idle">Pick a pair<small>Or play a night in the Well to fill their bars.</small></div>
+      <div class="unlock" id="un"><span class="k">Support A · new follow-up</span><h4 id="unh"></h4><p id="unp"></p></div>
+    </section>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cm"><span class="lbl">Solar is</span>
+    <button type="button" data-m="a" aria-pressed="true">A · Overhearing</button><button type="button" data-m="b" aria-pressed="false">B · In the middle</button>
+    <button type="button" id="fill">Fill every bar</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>Persona's links are all Solar-and-someone. This gives the party lives with each other. A pair's bar fills a little every fight both are in (a bit more for follow-ups and covers between them). At C, B and A a short talk waits in the dorm the next evening: three to six lines, a picture of who they are when she's not the centre.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>Overhearing.</strong> Seen past a door frame. Step in (she joins and both get a ♪), keep listening (she hears the end, which can be a little private), or leave them to it.</li>
+      <li><b class="opt">B</b><strong>In the middle.</strong> They spot her and ask her to settle it. Side with one, or neither. No wrong answer, only a different last line.</li>
+    </ul>
+    <p>At A the pair gets a follow-up in fights (the card at the end), which fits the Thread that's already built. About 15-20 pairs across the cast; romances can pair up as friends, but nobody ever talks about Solar like she's a prize.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none (Equinox scene portraits and dorm backgrounds). Optional, 1 per pair (15-20): a small two-person "support" picture for the A talk (transparent, both in their everyday clothes).</p>
+    <p><strong>Code: medium.</strong> A pair bar fed by battle results (a small hook after a fight: who fought together); talks as dorm evening events (the late-night system can host them); one follow-up per pair in the battle threads file.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. A, B or both (A for most pairs, B for the bickering ones)?<br>2. Should A rank give a battle follow-up, or stay story only?<br>3. Which pairs do you most want? (Akihiko + Haechan, Minji + Hanni, Yukari + Hyein, Junpei + Ken are samples.)</div>
+  </div>
+</section>
+<script>
+(function () {
+  var P = '../../assets/femc/portraits/', RM = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // s: 0 = left person, 1 = right person, 2 = Solar
+  var PAIRS = [
+    { a: ['Akihiko', 'akihiko-equinox'], b: ['Haechan', 'haechan-equinox'], fu: 'Pace setter', fud: 'When either is knocked down, the other strikes next, for free.',
+      lv: [
+        { l: [[0, 'You’re running in jeans.'], [1, 'I’m not running. I’m walking fast, with purpose.'], [0, 'Your purpose is losing. Tomorrow, six a.m.'], [1, 'Absolutely not. …What time exactly?']], win: ['Ha! Six a.m.!', 'Fine. Fine!'], ask: 'Is waking up at six a.m. a personality? Tell him.' },
+        { l: [[1, 'You ate four bowls.'], [0, 'Protein.'], [1, 'Ramen isn’t protein, it’s a lifestyle.'], [0, 'Then I live well.'], [1, '…Okay, that was actually good.']], win: ['See? Protein.', 'It’s a lifestyle!'], ask: 'Settle it. Is ramen protein?' },
+        { l: [[0, 'You covered me back there. You didn’t have to.'], [1, 'Yeah, I did. That’s kind of the whole deal.'], [0, 'Then next time I’ve got you.'], [1, 'Six a.m. still?'], [0, 'Six a.m. still.']], win: ['Told you.', 'Unbelievable.'], ask: 'Who’s faster? Be honest.' }] },
+    { a: ['Minji', 'minji-equinox'], b: ['Hanni', 'hanni-equinox'], fu: 'Two-step', fud: 'A hit on a downed Shadow by one lets the other dance in for a second.',
+      lv: [
+        { l: [[1, 'You fold your socks?'], [0, 'You don’t?'], [1, 'I throw them in a drawer and let them decide.'], [0, 'That’s chaos.'], [1, 'That’s freedom.']], win: ['Folded. Always.', 'Freedom!'], ask: 'Socks. Folded or free?' },
+        { l: [[0, 'You’ve been quiet.'], [1, 'Just tired. Different tired. You know.'], [0, 'I know. Want to sit on the roof?'], [1, '…Bring the blanket.']], win: ['Roof it is.', 'Blanket’s mine.'], ask: 'Roof or bed? She needs rest.' },
+        { l: [[1, 'If we got split up down there.'], [0, 'We won’t.'], [1, 'If.'], [0, 'Then I’d find you. Obviously.'], [1, 'Obviously.']], win: ['Obviously.', 'Obviously!'], ask: 'Who’d find who first?' }] },
+    { a: ['Yukari', 'yukari-equinox'], b: ['Hyein', 'hyein-equinox'], fu: 'Clean shot', fud: 'After one heals, the other’s next attack can’t miss.',
+      lv: [
+        { l: [[0, 'Elbow up. No, higher.'], [1, 'It’s up!'], [0, 'It’s up like a question. Make it an answer.'], [1, '…That’s so dramatic. Okay. Like this?']], win: ['That’s an answer.', 'It was up!'], ask: 'Was her elbow up? You saw it.' },
+        { l: [[1, 'Do people at school know you’re like this?'], [0, 'Like what?'], [1, 'Nice. Secretly very nice.'], [0, 'Tell anyone and I’ll deny it.']], win: ['Deny everything.', 'So nice though.'], ask: 'She’s nice, right? Back me up.' },
+        { l: [[0, 'You hit the target three times today.'], [1, 'Four.'], [0, 'Three and a lucky one.'], [1, 'Luck counts.'], [0, '…Luck counts.']], win: ['Three.', 'Four!'], ask: 'Did the fourth one count?' }] },
+    { a: ['Junpei', 'junpei-equinox'], b: ['Ken', 'ken-equinox'], fu: 'Batter up', fud: 'When one lands a critical, the other swings straight after.',
+      lv: [
+        { l: [[0, 'Kid. Your swing. It’s textbook.'], [1, 'Thank you?'], [0, 'It’s a bad textbook.'], [1, 'You haven’t swung since spring.'], [0, '…Okay, low blow.']], win: ['Textbook!', 'Low blow, accepted.'], ask: 'Whose swing is better? Honestly.' },
+        { l: [[1, 'Can I ask you something?'], [0, 'Shoot.'], [1, 'Is it normal to be scared before? Every time?'], [0, 'Every single time. Don’t tell anybody.']], win: ['Every time.', 'I won’t tell.'], ask: 'He says it’s normal to be scared. Is it?' },
+        { l: [[0, 'Catch, after this? Ten minutes.'], [1, 'You said ten minutes last time. It was two hours.'], [0, 'And whose fault was that.'], [1, 'Yours.'], [0, 'Mine. Ten minutes.']], win: ['Two hours it is.', 'Ten minutes!'], ask: 'Ten minutes or two hours?' }] }
+  ];
+  var bars = PAIRS.map(function () { return 0; }); // 0..300: each 100 = one level
+  var seen = PAIRS.map(function () { return 0; });
+  var mode = 'a', cur = -1, step = 0, play = null, T = [];
+  var list = document.getElementById('list'), fightBtn = document.getElementById('fight');
+  var pl = document.getElementById('pl'), pr = document.getElementById('pr'), box = document.getElementById('box'), chs = document.getElementById('chs'), sc = document.getElementById('sc');
+  function later(ms, fn) { T.push(setTimeout(fn, RM.matches ? Math.min(ms, 120) : ms)); }
+  PAIRS.forEach(function (p, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'pair'; b.dataset.i = i;
+    b.innerHTML = '<span class="faces"><i style="background-image:url(' + P + p.a[1] + '/happy.webp)"></i><i style="background-image:url(' + P + p.b[1] + '/happy.webp)"></i></span>' +
+      '<span><span class="nm">' + p.a[0] + ' + ' + p.b[0] + '</span><span class="bar"><b data-l="C"><i></i></b><b data-l="B"><i></i></b><b data-l="A"><i></i></b></span></span><span class="bang">!</span>';
+    b.onclick = function () { open(i); };
+    list.insertBefore(b, fightBtn);
+  });
+  function paint() {
+    document.querySelectorAll('.pair').forEach(function (el, i) {
+      var v = bars[i];
+      el.querySelectorAll('.bar b i').forEach(function (f, k) { f.style.width = Math.max(0, Math.min(100, v - k * 100)) + '%'; });
+      el.classList.toggle('ready', Math.floor(v / 100) > seen[i]);
+      el.classList.toggle('on', i === cur);
+    });
+  }
+  function say(s, t) {
+    var p = PAIRS[cur];
+    box.hidden = false;
+    document.getElementById('bn').textContent = s === 2 ? 'Solar' : s === 3 ? '' : (s === 0 ? p.a : p.b)[0];
+    document.getElementById('bt').textContent = t;
+    pl.classList.toggle('talk', s === 0); pr.classList.toggle('talk', s === 1);
+    pl.classList.toggle('dim', s !== 0); pr.classList.toggle('dim', s !== 1);
+  }
+  function open(i) {
+    T.forEach(clearTimeout); T = []; chs.innerHTML = ''; document.getElementById('un').classList.remove('on');
+    cur = i; paint();
+    var p = PAIRS[i], lvl = seen[i], ready = Math.floor(bars[i] / 100) > lvl;
+    pl.src = P + p.a[1] + '/neutral.webp'; pr.src = P + p.b[1] + '/neutral.webp';
+    document.getElementById('idle').hidden = ready;
+    if (!ready) {
+      document.getElementById('idle').innerHTML = (lvl >= 3 ? 'Support A reached' : 'Not yet') + '<small>' + (lvl >= 3 ? 'All three talks seen. Their follow-up is in your fights.' : 'Fight with both of them in the party to fill the bar.') + '</small>';
+      box.hidden = true; return;
+    }
+    sc.classList.toggle('a', mode === 'a');
+    document.getElementById('tag').textContent = 'Support ' + 'CBA'[lvl] + (mode === 'a' ? ' · overheard' : '');
+    play = p.lv[lvl]; step = 0;
+    if (mode === 'b') { say(0, play.ask.replace(/^(.)/, function (m) { return m; })); pl.src = P + p.a[1] + '/happy.webp'; askSide(); return; }
+    next();
+  }
+  function next() {
+    if (!play) return;
+    var L = play.l;
+    if (mode === 'a' && step === 2 && !chs.children.length && !play.chose) { // the mid-talk choice
+      play.chose = 1;
+      chs.innerHTML = '';
+      [['(Step in.)', function () { say(2, 'Hey. What are we talking about?'); later(900, function () { say(0, 'Oh. Solar. Pull up a chair.'); play.joined = 1; }); }],
+       ['(Keep listening.)', function () { next(); }],
+       ['(Leave them to it.)', function () { say(3, '(Solar backs away from the door. Whatever comes next is theirs.)'); finish(1); }]].forEach(function (o) {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = o[0]; b.onclick = function () { chs.innerHTML = ''; o[1](); }; chs.appendChild(b); });
+      chs.querySelector('button').focus({ preventScroll: true });
+      return;
+    }
+    if (step >= L.length) { finish(); return; }
+    var ln = L[step++]; say(ln[0], ln[1]);
+    if (ln[0] === 0) pl.src = P + PAIRS[cur].a[1] + '/' + (step % 2 ? 'happy' : 'neutral') + '.webp';
+    if (ln[0] === 1) pr.src = P + PAIRS[cur].b[1] + '/' + (step % 2 ? 'happy' : 'neutral') + '.webp';
+  }
+  function askSide() {
+    var p = PAIRS[cur];
+    later(600, function () {
+      [['(Side with ' + p.a[0] + '.)', 0], ['(Side with ' + p.b[0] + '.)', 1], ['Neither of you.', 2]].forEach(function (o) {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = o[0];
+        b.onclick = function () { chs.innerHTML = '';
+          if (o[1] === 2) { say(2, 'Neither of you. Both of you. Figure it out.'); later(1400, function () { say(1, 'That’s so unfair. She’s right, though.'); finish(); }); }
+          else { say(o[1], play.win[o[1]]); later(1400, function () { say(1 - o[1], play.win[1 - o[1]].replace(/!$/, '…')); finish(); }); } };
+        chs.appendChild(b); });
+      chs.querySelector('button').focus({ preventScroll: true });
+    });
+  }
+  function finish(left) {
+    var i = cur, lvl = seen[i];
+    seen[i] = lvl + 1; play = null; paint();
+    var gain = mode === 'b' ? '♪ ' + PAIRS[i].a[0] + ' and ' + PAIRS[i].b[0] : left ? 'Their moment, untouched' : 'Support ' + 'CBA'[lvl] + ' seen';
+    later(1600, function () {
+      say(3, gain + (lvl < 2 ? ' · next talk at Support ' + 'CBA'[lvl + 1] : ''));
+      if (lvl === 2) { document.getElementById('unh').textContent = PAIRS[i].fu; document.getElementById('unp').textContent = PAIRS[i].fud; document.getElementById('un').classList.add('on'); later(3600, function () { document.getElementById('un').classList.remove('on'); }); }
+    });
+  }
+  box.addEventListener('click', function () { if (play && mode === 'a' && !chs.children.length) next(); });
+  document.getElementById('F').addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && play && mode === 'a' && !chs.children.length && !e.target.closest('.pair, .fight, .chs button')) { e.preventDefault(); next(); } });
+  document.getElementById('F').tabIndex = 0;
+  fightBtn.onclick = function () {
+    // a party of four: two random pairs fight together tonight
+    var picks = [0, 1, 2, 3].sort(function () { return Math.random() - .5; }).slice(0, 2);
+    picks.forEach(function (k) { bars[k] = Math.min(300, Math.max(bars[k], seen[k] * 100) + 45 + Math.round(Math.random() * 30)); });
+    paint();
+    fightBtn.textContent = '▶ Tonight: ' + picks.map(function (k) { return PAIRS[k].a[0] + ' + ' + PAIRS[k].b[0]; }).join(', ');
+  };
+  document.getElementById('fill').onclick = function () { bars = bars.map(function (v, i) { return Math.min(300, (seen[i] + 1) * 100); }); paint(); };
+  document.querySelectorAll('#cm [data-m]').forEach(function (b) { b.onclick = function () { mode = b.dataset.m;
+    document.querySelectorAll('#cm [data-m]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    if (cur >= 0) { if (play) seen[cur] = seen[cur]; open(cur); } }; });
+  bars[0] = 100; bars[1] = 60; bars[2] = 100; bars[3] = 30;
+  paint();
+})();
+</script>
+</body>
+</html>

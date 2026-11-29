@@ -172,4 +172,13 @@
   add('none', 'eqx-moonlightbridge$');
   Object.assign(P.cgFocus, { 'eqx-two-on-the-step': '66% 55%', 'eqx-room-seven': '58% 45%', 'eqx-plumb-frost': '42% 45%',
     'eqx-one-more-lamp': '40% 45%', 'eqx-one-for-the-room': '45% 45%' });
+  /* Art batch 206 (Nov 29, section 44): the river street and the drained school pool are outdoors; the arcade on its
+     tournament night is as windowless as on any other ('clubescapade' already covers the cloakroom); the guesthouse kitchen,
+     the station concourse, the lounge with the kotatsu and the inside of the pharmacy are rooms with windows (default); the
+     three rooms inside the Well are already 'eqx-well-' (none). The CGs that sit off-centre on narrow screens: */
+  add('outdoor', 'eqx-river-street-dusk', 'gekkoukan-pool-drained');
+  add('sealed', 'gamepanic-tournament');
+  Object.assign(P.cgFocus, { 'eqx-footsteps': '45% 45%', 'eqx-one-over': '38% 40%', 'eqx-kimjang': '45% 50%',
+    'eqx-not-on-the-record': '35% 45%', 'eqx-the-corner': '66% 45%', 'eqx-the-long-pin': '60% 45%', 'eqx-red-beans': '62% 45%',
+    'eqx-danielle-best-seat': '38% 55%', 'eqx-hs-scarf': '62% 40%', 'eqx-custom-bell': '30% 45%', 'eqx-hc-rows': '42% 40%' });
 })();

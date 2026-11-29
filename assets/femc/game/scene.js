@@ -377,7 +377,11 @@ window.FemcScene = (() => {
       // An option's `when` (any condition line's test, e.g. { ifRouteOpen: 'haechan' } or { ifBond: { minji: 4 } }) shows it only
       // while that holds; a replay shows every option.
       const whenOk = c => { if (replay) return true; const r = G.branch({ ...c, then: [1], else: [] }); return r === null || r.length > 0; };
-      const shown = options.filter(o => (!o.ifFlag || flagOn(o.ifFlag)) && (!o.when || whenOk(o.when)) && !(o.hide && o.needs && !replay && G.lacking(o.needs)));
+      // Equinox's other answers (Nov 29 2026, demo 37; default-off: FEMC_GAME_CONFIG.answers, which Solstice never sets): an
+      // option's `lived: '<place>'` shows only while that place is one of the worlds Solar has lived (config.js answers.lived());
+      // its `why` (or the lived place) draws a "because…" tag under the words, coloured by `whyKind` (imp | ch | rank | stat).
+      const ANS = (window.FEMC_GAME_CONFIG || {}).answers || null, livedIn = ANS && !replay ? ANS.lived() : [];
+      const shown = options.filter(o => (!o.ifFlag || flagOn(o.ifFlag)) && (!o.when || whenOk(o.when)) && (!o.lived || replay || livedIn.includes(o.lived)) && !(o.hide && o.needs && !replay && G.lacking(o.needs)));
       const offered = shown.flatMap(o => (o.flag && typeof o.flag === 'object' && !Array.isArray(o.flag) ? Object.keys(o.flag) : []).map(k => /^xmas-(.+)$/.exec(k)?.[1]).filter(Boolean));
       const list = shown.flatMap(o => (o.christmasOptions ? (replay ? [] : G.christmasChoices(offered)) : [o]));
       if (replay && !list.length) list.push({ t: '(Carry on.)' });
@@ -388,7 +392,8 @@ window.FemcScene = (() => {
         const lock = o.needs && G.lacking(o.needs);
         // A stat option (hide + needs) that's open: its stat names as a tag before the words.
         const tag = o.hide && o.needs && !lock ? Object.keys(o.needs).map(k => G.D?.stats?.stats?.[G.statId ? G.statId(k) : k]?.name).filter(Boolean).join(' · ') : '';
-        b.innerHTML = `${tag ? `<b class="gs-stat-tag">${esc(tag)}</b>` : ''}<span></span>${lock ? `<small>${esc(lock)}</small>` : ''}`;
+        const why = ANS && ANS.tags ? o.why || (o.lived ? `because you lived in ${(ANS.places || {})[o.lived] || o.lived}` : '') : '';
+        b.innerHTML = `${tag ? `<b class="gs-stat-tag">${esc(tag)}</b>` : ''}<span></span>${lock ? `<small>${esc(lock)}</small>` : ''}${why ? `<small class="gs-why gs-why-${esc(o.whyKind || (o.lived ? 'imp' : 'ch'))}">${esc(G.sub(why))}</small>` : ''}`;
         b.querySelector('span').textContent = G.sub(o.t);
         if (lock) { b.disabled = true; b.classList.add('locked'); }
         // Nov 14 2026 (Kat: Solar said some choices twice): when the option's own `then` opens with Solar saying the same

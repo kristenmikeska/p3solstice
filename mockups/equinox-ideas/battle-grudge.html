@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The One That Got Away</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Equinox, battle. Now and then a Worn gets away from a fight. It comes back on a deeper floor,
+     weeks later, wearing the mark of whatever hit it last, a little stronger, with a name it has earned and a grudge against
+     whoever did it. Four meetings across the year; the third changes by version: A it brings friends, B it hits back with the move
+     that scarred it, C it's waiting outside the safe room. Beat it at the fourth and its Compendium page is yours. Inspiration: the
+     "nemesis" captains of a fantasy open-world action game that remember and grow from every fight (mechanic only).
+     Spoiler-free. Art used as itself: Worn Shadow art, Well backdrops, Equinox faces. Scars are drawn overlays. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.bg { position: absolute; inset: -2%; background: center / cover; filter: brightness(.3) saturate(.6); transition: background-image .4s; }
+.foe { position: absolute; z-index: 4; left: 6cqw; bottom: 4cqh; width: 44cqw; height: 80cqh; }
+.foe img { position: absolute; left: 50%; bottom: 0; height: calc(70cqh * var(--g, 1)); width: auto; max-width: none; transform: translateX(-50%); transform-origin: 50% 100%;
+  filter: drop-shadow(0 0 3cqh rgba(215, 16, 44, .45)); transition: height .8s var(--spring); }
+.foe.enter img { animation: enter .9s var(--spring); }
+@keyframes enter { from { transform: translateX(-50%) translateY(10cqh) scale(.9); opacity: 0; } }
+.friends img.f { height: calc(36cqh * var(--g, 1)); opacity: .55; filter: brightness(.5) drop-shadow(0 0 2cqh rgba(215, 16, 44, .3)); }
+.friends img.f:nth-of-type(2) { left: 14%; } .friends img.f:nth-of-type(3) { left: 86%; }
+/* scars, drawn over the Shadow */
+.scar { position: absolute; z-index: 2; left: 50%; bottom: 0; width: calc(52cqh * var(--g, 1)); height: calc(70cqh * var(--g, 1)); transform: translateX(-50%); pointer-events: none; opacity: 0; transition: opacity .6s; }
+.scar.on { opacity: 1; }
+.scar.burn { background: radial-gradient(ellipse 22% 14% at 58% 42%, rgba(20, 4, 2, .85), rgba(143, 11, 31, .5) 55%, transparent 70%), radial-gradient(ellipse 10% 8% at 42% 60%, rgba(20, 4, 2, .8), transparent 70%); mix-blend-mode: multiply; }
+.scar.burn::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 18% 10% at 58% 42%, rgba(255, 90, 95, .5), transparent 60%); mix-blend-mode: screen; animation: ember 2.2s ease-in-out infinite; }
+@keyframes ember { 50% { opacity: .3; } }
+.scar.bolt svg { width: 100%; height: 100%; }
+.scar.bolt path { fill: none; stroke: #f6efe9; stroke-width: 1.2; filter: drop-shadow(0 0 1px #ff5a5f); }
+.scar.smug { background: radial-gradient(circle at 50% 22%, rgba(255, 90, 95, .4), transparent 18%); mix-blend-mode: screen; }
+/* its file */
+.file { position: absolute; z-index: 8; right: 2.6cqw; top: 4cqh; bottom: 4cqh; width: 44cqw; display: flex; flex-direction: column; }
+.file .k { font: italic 800 1.9cqh/1 var(--loud); letter-spacing: .34em; text-transform: uppercase; color: var(--red2); }
+.file h3 { margin: .6cqh 0 .2cqh; font: italic 900 6.6cqh/.92 var(--loud); text-transform: uppercase; text-shadow: .5cqh .5cqh 0 var(--clot); }
+.file h3 i { font-style: normal; color: var(--red); }
+.file .lv { font: 600 1.9cqh/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--ash); }
+.file .lv b { color: var(--bone); }
+.taunt { margin: 1.6cqh 0; padding: 1.4cqh 1.6cqw; background: var(--bone); color: var(--ink); font: italic 600 2.8cqh/1.3 var(--body); clip-path: polygon(0 4%, 100% 0, 99% 96%, 2% 100%); min-height: 8cqh; }
+.traits { display: flex; flex-wrap: wrap; gap: .6cqw; margin-bottom: 1.4cqh; }
+.traits span { padding: .5cqh .8cqw; border: .15cqh solid var(--crim); font: italic 800 1.7cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; color: var(--bone); background: rgba(18, 4, 6, .8); animation: tin .4s var(--spring); }
+.traits span.grudge { background: var(--red); color: var(--ink); border-color: var(--red); }
+@keyframes tin { from { transform: scale(.6); opacity: 0; } }
+.log { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: .6cqh; }
+.log div { display: grid; grid-template-columns: 7cqw 1fr; gap: 1cqw; padding: .7cqh .8cqw; background: rgba(18, 4, 6, .82); border-left: .35cqw solid var(--clot); font: 500 1.9cqh/1.3 var(--body); }
+.log div b { font: italic 900 2cqh/1.1 var(--loud); letter-spacing: .06em; text-transform: uppercase; color: var(--red2); }
+.log div.now { border-left-color: var(--red); background: rgba(74, 10, 18, .85); }
+.step { display: flex; gap: .8cqw; margin-top: 1.2cqh; }
+.step button { padding: 1.1cqh 1.6cqw 1cqh; background: var(--red); color: var(--ink); font: italic 900 2.4cqh/1 var(--loud); letter-spacing: .16em; text-transform: uppercase; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
+.step button.alt { background: var(--deep); color: var(--bone); border: .2cqh solid var(--crim); }
+.step button[disabled] { opacity: .35; cursor: default; }
+.who { position: absolute; z-index: 9; left: 3cqw; top: 3cqh; display: flex; align-items: center; gap: .8cqw; padding: .6cqh 1cqw .6cqh .4cqw; background: rgba(18, 4, 6, .88); border-left: .4cqw solid var(--red); max-width: 42cqw; opacity: 0; transition: opacity .3s; }
+.who.on { opacity: 1; } .who img { width: 6.4cqh; height: 6.4cqh; object-fit: cover; object-position: 50% 10%; }
+.who p { margin: 0; font: 500 2cqh/1.3 var(--body); } .who b { display: block; font: italic 900 1.6cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--red2); }
+@media (max-width: 720px) {
+  .foe { left: 0; width: 100cqw; bottom: auto; top: 0; height: 42cqh; } .foe img { height: calc(36cqh * var(--g, 1)); } .scar { width: calc(27cqh * var(--g, 1)); height: calc(36cqh * var(--g, 1)); }
+  .friends img.f { height: calc(20cqh * var(--g, 1)); }
+  .file { left: 3cqw; right: 3cqw; width: auto; top: 43cqh; bottom: 2cqh; } .file h3 { font-size: 3.8cqh; } .taunt { font-size: 1.9cqh; margin: 1cqh 0; min-height: 0; } .traits span { font-size: 1.3cqh; }
+  .log div { font-size: 1.5cqh; grid-template-columns: 12cqw 1fr; } .log div b { font-size: 1.5cqh; } .step button { font-size: 1.8cqh; }
+  .who { max-width: 70cqw; } .who p { font-size: 1.6cqh; }
+}
+@media (prefers-reduced-motion: reduce) { .scar.burn::after { animation: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 68 · battle</span>
+  <h1>The one that <span>got away</span></h1>
+  <p>Once in a while a Worn escapes. It comes back weeks later on a deeper floor, wearing the scar of what hit it, a little bigger, with a name it earned and a grudge against whoever did it. Four meetings in a year. Finish it on the last one.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F">
+    <i class="bg" id="bg"></i>
+    <div class="foe" id="foe"></div>
+    <div class="who" id="who"><img id="whof" src="" alt=""><p><b id="whon"></b><span id="whot"></span></p></div>
+    <div class="file">
+      <span class="k" id="k">It got away</span>
+      <h3 id="nm"></h3>
+      <span class="lv" id="lv"></span>
+      <div class="taunt" id="taunt"></div>
+      <div class="traits" id="traits"></div>
+      <div class="log" id="log"></div>
+      <div class="step"><button type="button" id="next">Next meeting ›</button><button type="button" class="alt" id="restart">From the start</button></div>
+    </div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cs"><span class="lbl">It got away after</span>
+    <button type="button" data-s="burn" aria-pressed="true">Solar's fire</button><button type="button" data-s="bolt" aria-pressed="false">Haechan's lightning</button><button type="button" data-s="smug" aria-pressed="false">The party ran</button></div>
+  <div class="ctrl" id="cv"><span class="lbl">Third meeting</span>
+    <button type="button" data-v="A" aria-pressed="true">A · Brings friends</button><button type="button" data-v="B" aria-pressed="false">B · Hits back</button><button type="button" data-v="C" aria-pressed="false">C · At the door</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>A rare thing, maybe two or three a year: when a Worn is the last one standing at low HP, it sometimes runs. It's then "out there", and turns up three more times on deeper floors across the year. What it remembers comes from how it got away: who hit it last, with what, or that the party ran.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>Brings friends.</strong> Third time, it's not alone; it leads a group of lesser Worn that copy its scar.</li>
+      <li><b class="opt">B</b><strong>Hits back.</strong> It has learned the move that scarred it and aims it at whoever used it.</li>
+      <li><b class="opt">C</b><strong>At the door.</strong> It's waiting outside the safe room when the party comes out. Nobody can rest easy on that floor.</li>
+    </ul>
+    <p>Fourth meeting: it doesn't run. Beat it and its own Compendium page opens (its name, its scars, every meeting), with a keepsake drop. Miss it and it simply isn't seen again.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none needed (Worn art plus drawn scar overlays). Optional, about 10: scarred versions of a few Worn (burnt, frozen, split), and a "grown" version of each with something extra (more hands, a longer coat).</p>
+    <p><strong>Code: medium.</strong> A flee rule in the Equinox fights (a Worn at low HP may run; engine.js already has golden Shadows that flee on round 3), a `grudges` list in the save (kind, scar, who, meetings), placement in the Well's pools on later floors, a name builder, and its Compendium page.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. A, B or C for the third meeting (or random)?<br>2. How rare: one a year, or one per block?<br>3. Should a grudge follow a romance partner who hurt it (it goes for Haechan, not Solar)?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var SH = '../../assets/femc/battle/art/shadows/', P = '../../assets/femc/portraits/', BG = '../../assets/femc/bg/';
+  var SC = {
+    burn: { who: 'Solar', f: 'solar-equinox/serious', tr: 'Burnt', mv: 'Agilao', t: ['hot. hot. you did that.', 'I kept the burn. it keeps me warm.', 'your turn to be warm.', 'you put the fire out of me. try.'] },
+    bolt: { who: 'Haechan', f: 'haechan-equinox/smirk', tr: 'Struck', mv: 'Zionga', t: ['the loud one. where is the loud one.', 'I still hear it. buzzing. buzzing.', 'I brought the noise back for him.', 'tell him to sing for me again.'] },
+    smug: { who: 'the party', f: 'jungwon-equinox/serious', tr: 'Unbeaten', mv: 'Pursuit', t: ['you ran. I remember backs.', 'I tell the others how you ran.', 'nobody runs from here.', 'one more time. run.'] }
+  };
+  var M = [
+    { fl: 'B12F', bg: 'eq-well-2', g: 1, lv: 18 },
+    { fl: 'B31F', bg: 'eq-well-4', g: 1.12, lv: 27 },
+    { fl: 'B58F', bg: 'eq-well-6', g: 1.24, lv: 36 },
+    { fl: 'B96F', bg: 'eq-well-8', g: 1.36, lv: 49 }
+  ];
+  var s = 'burn', v = 'A', at = 0;
+  var $ = function (id) { return document.getElementById(id); };
+  function name(i) {
+    var t = SC[s].tr;
+    return ['Worn <i>Glove</i>', 'Worn Glove, <i>' + t + '</i>', 'The <i>' + t + '</i> Glove', 'The Glove That <i>Remembers</i>'][i];
+  }
+  function third() {
+    var w = SC[s].who;
+    return { A: 'It comes with four lesser Worn, each with the same mark painted on.', B: 'It opens with ' + SC[s].mv + ' aimed at ' + w + '.', C: 'It’s outside the safe room door when the party comes out. The rest didn’t count.' }[v];
+  }
+  function paint(anim) {
+    var m = M[at], sc = SC[s];
+    $('bg').style.backgroundImage = 'url(' + BG + m.bg + '.webp)';
+    var friends = at === 2 && v === 'A';
+    var bolt = '<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M60 20 L48 38 L58 42 L44 62 L54 66 L40 86"/><path d="M58 42 L68 50" /></svg>';
+    $('foe').className = 'foe' + (friends ? ' friends' : '') + (anim ? ' enter' : '');
+    $('foe').style.setProperty('--g', m.g);
+    $('foe').innerHTML = '<img src="' + SH + 'eqx-worn-glove.webp" alt="Worn Glove">' + (friends ? '<img class="f" src="' + SH + 'eqx-worn-glove.webp" alt=""><img class="f" src="' + SH + 'eqx-worn-glove.webp" alt="">' : '') +
+      '<span class="scar ' + s + (at > 0 ? ' on' : '') + '">' + (s === 'bolt' ? bolt : '') + '</span>';
+    $('k').textContent = at === 0 ? 'First meeting · it gets away' : at === 3 ? 'Fourth meeting · it won’t run' : 'Meeting ' + (at + 1) + ' · it remembers';
+    $('nm').innerHTML = name(at);
+    $('lv').innerHTML = m.fl + ' · Lv <b>' + m.lv + '</b>' + (at ? ' · usual Worn here: Lv ' + (m.lv - 6) : '');
+    $('taunt').textContent = sc.t[at];
+    var tr = [];
+    if (at > 0) tr.push('<span>' + sc.tr + '</span>', '<span class="grudge">Grudge: ' + sc.who + '</span>');
+    if (at > 1) tr.push('<span>' + (s === 'smug' ? 'Never flinches' : 'Resists ' + (s === 'burn' ? 'fire' : 'electric')) + '</span>');
+    if (at > 2) tr.push('<span>Won’t run</span>', '<span>Its own page</span>');
+    $('traits').innerHTML = tr.join('');
+    var L = [
+      ['B12F', 'Down to a sliver after ' + (s === 'smug' ? 'nothing: the party ran.' : sc.who + '’s ' + sc.mv + '.') + ' It crawled into a crack in the wall.'],
+      ['B31F', 'Back, bigger, marked. It went straight for ' + sc.who + '. Got away again.'],
+      ['B58F', third()],
+      ['B96F', 'The last one. Beat it: its Compendium page and a keepsake. Let it be: never seen again.']
+    ];
+    $('log').innerHTML = L.slice(0, at + 1).map(function (l, i) { return '<div class="' + (i === at ? 'now' : '') + '"><b>' + l[0] + '</b><span>' + l[1] + '</span></div>'; }).join('');
+    $('next').disabled = at === 3;
+    var w = $('who');
+    if (at > 0) { $('whof').src = P + (at === 3 ? 'fuuka-equinox/serious' : sc.f) + '.webp'; $('whon').textContent = at === 3 ? 'Fuuka' : s === 'smug' ? 'Jungwon' : sc.who; $('whot').textContent = at === 3 ? 'It’s not looking for a way out this time.' : s === 'bolt' ? 'Oh, it’s that guy. It got a haircut.' : s === 'burn' ? 'That’s mine. I know that burn.' : 'It’s the one from before. It followed us.'; w.classList.add('on'); }
+    else w.classList.remove('on');
+  }
+  $('next').addEventListener('click', function () { if (at < 3) { at++; paint(true); } });
+  $('restart').addEventListener('click', function () { at = 0; paint(true); });
+  function group(el, attr, fn) { el.addEventListener('click', function (e) { var t = e.target.closest('[data-' + attr + ']'); if (!t) return; el.querySelectorAll('[data-' + attr + ']').forEach(function (x) { x.setAttribute('aria-pressed', x === t); }); fn(t.dataset[attr]); paint(false); }); }
+  group($('cs'), 's', function (x) { s = x; });
+  group($('cv'), 'v', function (x) { v = x; if (at < 2) at = 2; });
+  paint(true);
+})();
+</script>
+</body>
+</html>

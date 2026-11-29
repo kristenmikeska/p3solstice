@@ -592,11 +592,13 @@
       { n: "He turned round. He looked at her. In Solar's ears his heart came back, the bass line, steady; and only then did she understand that for a few seconds it hadn't been there. Not stopped. She'd have noticed stopped. Gone quiet. The way the bridge was quiet. As if somebody had put a hand over it, gently, and held it, and let go." },
       { s: 'fuuka', f: 'sad', t: "*Your heart goes. When you listen at that house. I heard it go. I did it your way, I let everything in, and then I heard you stop. Three seconds. Four. Every time you turn toward it. And then you come back.*" },
       { s: 'fuuka', f: 'sad', t: "*I've heard your heart every night since July. I'd know it in a stadium. It goes quiet, Chenle-kun. Like the end of the pier.*" },
+      { cg: 'eqx-footsteps' },
       { n: "Chenle didn't say anything. He looked at the map on the middle monitor, at the blank square by the river with the tree beside it. He pushed his glasses up, which were already up, and his hand stayed there, over his eyes." },
       { s: 'chenle', f: 'neutral', t: "*...That's lag. I'm on a bad connection, it drops packets, that's—*" },
       { s: 'chenle', f: 'neutral', t: "*...If one hears, say. You heard. You said. Okay. Okay.*" },
       { s: 'chenle', f: 'sad', t: "*I didn't feel anything. That's the bit I don't like. In a game when you take damage you know. The screen goes red. I didn't feel anything at all.*" },
-      // CG: eqx-footsteps — a dark command room bathed in blood-red monitor light, a girl in a headset turned toward the boy beside her with her hand out not quite touching his sleeve, the boy with his hand over his eyes, a hand-drawn town map glowing on the screens with one small blank square by a river.
+      // CG: eqx-footsteps (in, art batch 206, Nov 29) — a dark command room bathed in blood-red monitor light, a girl in a headset turned toward the boy beside her with her hand out not quite touching his sleeve, the boy with his hand over his eyes, a hand-drawn town map glowing on the screens with one small blank square by a river.
+      { cg: null },
       { n: "They both looked at Solar. Of course they did. The red light on their faces and the rain standing still in the window and the two chairs side by side, and her on the edge of the desk where she always sat, in the old headset, being looked at, the way rooms looked at her." },
       { choose: [
         { t: "Don't listen at that house again. Either of you. Not for a second.", notes: 3, flag: 'eqx-fc-house-off', then: [
@@ -674,6 +676,7 @@
       { n: "A headset on the desk. His. You could tell from across the room: the left ear cushion mended with tape, the way the old one up in the command room was mended. He picked it up." },
       { s: 'fuuka', f: 'neutral', t: "*Chenle-kun, you've stopped. Are you at the door? I've got you stopped in the snow. Is it open?*" },
       { n: "She couldn't see it. Solar had known she wouldn't, and it was still strange, standing in a warm room with forty screens and hearing Fuuka in her ear calling the three of them as three dots in an empty field of snow." },
+      { cg: 'eqx-the-corner' },
       { n: "Chenle sat down." },
       { n: "He did it the way he'd done it a thousand times, Solar could see that: one knee on the seat first, the chair turning under him, the hand on the desk edge, his back finding the shape it had worn into the cushion. The chair didn't squeak. He put the headset on, over his hood, over his own headset, two pairs, a hat on a hat, and sat with his hands on the keyboard and didn't press anything." },
       { n: "And the room said it. Not out loud. The way a warm room says it after a long night in the cold. Through the soles of your feet and the backs of your knees. *Hold the corner. That's your job. You're good at it. Nobody looks at the corner. Nobody will ever look at you here, and nobody will ever talk about you, and you'll be exactly where you're supposed to be every night, for everyone, forever.*" },
@@ -682,8 +685,9 @@
       { s: 'chenle', f: 'sad', t: "Both. It's both. That's so stupid. Why's it both." },
       { s: 'fuuka', f: 'neutral', t: "*Chenle-kun. You've been stopped for two minutes. I can hear your heart. It's slowing down. It's slowing down like you're falling asleep.*" },
       { s: 'fuuka', f: 'sad', t: "*...Confirm. Please. Chenle-kun, confirm.*" },
-      // CG: eqx-the-corner — a dark computer lab lit only by rows of glowing monitors all scrolling the same unreadable text, a boy in a grey hoodie sitting in the back corner chair wearing two headsets at once with his hands resting on a keyboard, a girl standing behind the chair in the aisle, the light from the screens oxblood red.
+      // CG: eqx-the-corner (in, art batch 206, Nov 29) — a dark computer lab lit only by rows of glowing monitors all scrolling the same unreadable text, a boy in a grey hoodie sitting in the back corner chair wearing two headsets at once with his hands resting on a keyboard, a girl standing behind the chair in the aisle, the light from the screens oxblood red.
       { n: "Junpei was in the aisle with his hands open at his sides, looking at Solar. Waiting to be told. Everybody in her life, it turned out, waited to be told. She stood behind the corner chair with forty screens scrolling a story about somebody else's party, and the warm air pressing on the backs of her knees, and Fuuka in her ear saying *confirm*, *confirm*, into a field of snow." },
+      { cg: null },
       { choose: [
         { t: "Chenle. It's your call. Whatever you call, I'll back it.", notes: 3, flag: 'eqx-fc-own-call', then: [
           { n: "He didn't move for a long moment. His hands on the keyboard. The thread scrolling. Then his right hand came up off the keys and went to the headset, the mended one, and took it off, and held it." }
@@ -808,9 +812,10 @@
       { n: "The Doorstep was Iwatodai upside down: the streets on the ceiling, the shop signs hanging the wrong way, the station clock overhead with its hands going backward, and doors everywhere, in every wall, at every height, most of them shut. Four floors down from where Akihiko and Yukari had held, at the end of a street that ran across the ceiling exactly where the hill ran up from the station, there was the dorm." },
       { n: "Upside down. Its front steps going up into the dark. Its windows lit. And on the fourth floor, the window of the command room, lit red." },
       { n: "Inside, they went up the stairs that went down, the three of them, Akihiko first, Yukari with her bow half drawn, and the voice in their ears all the way, calling callouts in two voices at once, *Here, Here, Here*, as if to say: you've arrived. Good. Come in." },
-      { place: 'The Well · A Room on the Doorstep', time: 'The Red Hour', bg: 'iwatodaidorm-commandroom', music: 'mystery' },
-      // BG: eqx-well-commandroom — a dorm command room reflected upside down at the bottom of a dark well: the wall of monitors glowing blood red, the ceiling a still black water that reflects the room, two desk chairs bolted to the floor side by side facing the screens, two headsets lying on the desk.
+      { place: 'The Well · A Room on the Doorstep', time: 'The Red Hour', bg: 'eqx-well-commandroom', music: 'mystery' },
+      // BG: eqx-well-commandroom (in, art batch 206, Nov 29) — a dorm command room reflected upside down at the bottom of a dark well: the wall of monitors glowing blood red, the ceiling a still black water that reflects the room, two desk chairs bolted to the floor side by side facing the screens, two headsets lying on the desk.
       { n: "It was the command room. Exactly. The wall of monitors, the desk, the shelf with the kettle and the tin. Except that the ceiling was water, black and still, and in it the room hung upside down again, so that it was right side up in the reflection, and the reflection was the one that looked real." },
+      { cg: 'eqx-confirm' },
       { n: "And there were two chairs at the desk. The good one and the cheap one. Side by side, their backs to the room. Somebody had bolted them to the floor. Steel brackets, through the casters, through the boards, four bolts each, done carefully, neatly, the way a man who's good with his hands does a job for a woman he wants to impress." },
       { n: "On the screens, the map. Their map, the town. Every place on it was shaded grey. The station, the Strip, the shrine, the river, the school, the hill: all of it gone over and over with the side of a pencil, soft and even, the way they shaded quiet places. All of it but one. In the middle of the grey, the dorm, white, and on it in two hands, square and round, written over each other so that you couldn't separate them, *Here*." },
       { n: "Two headsets lay on the desk in front of the chairs. They were talking." },
@@ -819,7 +824,8 @@
       { n: "The real ones were in her ear. The real ones were up the hill, in the real room, and she could hear them breathing, and she could hear the copies on the desk asking each other, in their own voices, for the thing each of them had asked her for in October in the rain; and they sounded exactly alike. Exactly. To the breath." },
       { s: 'akihiko', f: 'serious', t: "...Which ones are ours." },
       { n: "Yukari had her bow up. She didn't know where to point it." },
-      // CG: eqx-confirm — a blood-red command room at the bottom of a well, its ceiling a still black mirror of water, two empty desk chairs bolted side by side to the floor with steel brackets, two headsets lying on the desk lit by monitors that show a town map shaded entirely grey except one small white square.
+      // CG: eqx-confirm (in, art batch 206, Nov 29) — a blood-red command room at the bottom of a well, its ceiling a still black mirror of water, two empty desk chairs bolted side by side to the floor with steel brackets, two headsets lying on the desk lit by monitors that show a town map shaded entirely grey except one small white square.
+      { cg: null },
       { choose: [
         { t: "(Put on one of the floor's headsets. Listen for the one who says sorry.)", notes: 3, flag: 'eqx-fc-sorry', then: [
           { n: "She picked one up off the desk. It was warm, the way the chair in the lab had been warm: not anybody's warmth. She put it on." },

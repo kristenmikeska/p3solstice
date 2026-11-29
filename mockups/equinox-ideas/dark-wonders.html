@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seven Wonders</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Gekkoukan's seven wonders: every school has its ghost stories, and Equinox lets Solar test
+     them during the Dark Hour, when the school is red and stopped. Three are playable: A the thirteenth step (climb the back stairs
+     one click at a time; by day there are twelve), B the nurse's curtain (pull it open, look away, it's drawn again), C the
+     metronome (stop it when the arm is upright; it starts again, slower, until it keeps time with Solar's pulse).
+     Inspiration (header only): Japanese school "seven mysteries" ghost stories and the hands-on dread of first-person horror games.
+     Spoiler-free: invented school legends, no plot. Art used as itself: Gekkoukan's back stairwell, the nurse's office and the music
+     room drained to red with the game's Dark Hour filter; the Well follower's walk frames. ART TO MAKE (optional): red Dark Hour
+     versions of the three rooms; a curtain-and-bed close-up; a metronome prop. Drawn stand-ins here. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.bg { position: absolute; inset: -4%; background: center / cover; filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(3.2) brightness(.42) contrast(1.15);
+  transform: scale(var(--z, 1)) translate(var(--tx, 0), var(--ty, 0)); transition: transform .7s var(--swing); }
+.stage > * { position: absolute; }
+.stage { position: absolute; inset: 0; z-index: 3; display: none; } .stage.on { display: block; }
+/* A: the stairs */
+.count { right: 4cqw; top: 8cqh; text-align: right; z-index: 6; }
+.count b { display: block; font: italic 900 22cqh/.85 var(--loud); color: var(--bone); text-shadow: .5cqh .5cqh 0 var(--clot); transition: color .3s; }
+.count b.wrong { color: var(--red); font-style: normal; letter-spacing: -.04em; transform: skewX(8deg); }
+.count span { font: 600 2cqh/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--ash); }
+.steps { left: 4cqw; bottom: 14cqh; display: flex; flex-direction: column-reverse; gap: .5cqh; z-index: 6; }
+.steps i { width: 3cqw; height: 1.6cqh; background: rgba(246, 239, 233, .15); transform: skewX(-20deg); transition: background .2s; }
+.steps i.on { background: var(--bone); } .steps i.x { background: var(--red); box-shadow: 0 0 1cqw var(--red); }
+.feet { left: 46%; top: 2cqh; height: 46cqh; width: auto; max-width: none; transform: translateX(-50%); opacity: 0; transition: opacity .1s; filter: brightness(0) drop-shadow(0 0 .8cqh rgba(255, 90, 95, .8)); z-index: 4; }
+.feet.on { opacity: 1; }
+/* B: the curtain */
+.bed { left: 46cqw; bottom: 10cqh; width: 40cqw; height: 28cqh; z-index: 3; background: linear-gradient(#d8cbc6, #9a8580); border-radius: 1cqh; box-shadow: inset 0 -5cqh 4cqh rgba(0, 0, 0, .35); filter: brightness(.55) sepia(.5) hue-rotate(-30deg); }
+.bed::before { content: ""; position: absolute; left: 8%; top: 18%; width: 22%; height: 30%; border-radius: 40%; background: #efe6de; }
+.bed::after { content: ""; position: absolute; left: 34%; top: 26%; width: 56%; height: 40%; border-radius: 50%; background: radial-gradient(ellipse, rgba(60, 20, 20, .45), transparent 70%); }
+.steam { left: 62cqw; bottom: 30cqh; width: 10cqw; height: 16cqh; z-index: 4; opacity: 0; background: radial-gradient(ellipse at 50% 100%, rgba(246, 239, 233, .35), transparent 65%); filter: blur(1cqh); }
+.steam.on { opacity: 1; animation: steam 2.4s ease-in-out infinite; } @keyframes steam { 50% { transform: translateY(-3cqh) scaleX(1.3); opacity: .4; } }
+.cur { left: 42cqw; top: 0; bottom: 6cqh; width: 50cqw; z-index: 5; transform-origin: 100% 0; transition: transform 1.1s var(--swing);
+  background: repeating-linear-gradient(90deg, #cfc2bc 0 2.2cqw, #8e7c78 2.2cqw 3cqw, #e6dcd6 3cqw 4.4cqw); filter: brightness(.5) sepia(.6) hue-rotate(-30deg) saturate(1.4); box-shadow: -1cqw 0 3cqw rgba(0, 0, 0, .6); }
+.cur.open { transform: scaleX(.12); }
+.cur::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2cqh; background: #3a2a29; }
+.toes { left: 58cqw; bottom: 5.4cqh; width: 9cqw; height: 2.4cqh; z-index: 6; opacity: 0; background: radial-gradient(ellipse at 25% 70%, #0a0304 0 45%, transparent 50%), radial-gradient(ellipse at 75% 70%, #0a0304 0 45%, transparent 50%); transition: opacity .1s; }
+.toes.on { opacity: 1; }
+/* C: the metronome */
+.met { left: 50%; bottom: 10cqh; width: 18cqw; height: 50cqh; margin-left: -9cqw; z-index: 4; }
+.met .body { position: absolute; inset: 0; background: linear-gradient(90deg, #2a0f0c, #5a2418 45%, #2a0f0c); clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%); }
+.met .face { position: absolute; left: 34%; right: 34%; top: 8%; bottom: 22%; background: #e6d6c4; clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%); opacity: .8; }
+.met .arm { position: absolute; left: 50%; bottom: 20%; width: .7cqw; height: 66%; margin-left: -.35cqw; background: var(--bone); transform-origin: 50% 100%; transform: rotate(var(--a, 0deg)); border-radius: .3cqw; }
+.met .arm::after { content: ""; position: absolute; left: 50%; top: 22%; width: 2.6cqw; height: 3.4cqh; margin-left: -1.3cqw; background: var(--red); border-radius: .3cqw; }
+.met .mid { position: absolute; left: 50%; top: 4%; width: .3cqw; height: 4cqh; margin-left: -.15cqw; background: var(--red2); box-shadow: 0 0 1cqw var(--red); opacity: .8; }
+.pulse { inset: 0; z-index: 7; pointer-events: none; box-shadow: inset 0 0 0 0 rgba(215, 16, 44, 0); }
+.pulse.beat { animation: beat .35s ease-out; } @keyframes beat { 0% { box-shadow: inset 0 0 12cqw 3cqw rgba(215, 16, 44, .55); } 100% { box-shadow: inset 0 0 0 0 rgba(215, 16, 44, 0); } }
+.bpm { right: 4cqw; top: 8cqh; text-align: right; z-index: 6; }
+.bpm b { display: block; font: italic 900 10cqh/.9 var(--loud); color: var(--bone); } .bpm span { font: 600 1.8cqh/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--ash); }
+.page { left: 60cqw; bottom: 26cqh; width: 8cqw; height: 11cqh; z-index: 5; background: repeating-linear-gradient(#efe6de 0 1.3cqh, #6a5a56 1.3cqh 1.45cqh); transform-origin: 0 50%; filter: brightness(.6) sepia(.6) hue-rotate(-30deg); }
+.page.turn { animation: turn 1.4s var(--swing) forwards; } @keyframes turn { to { transform: perspective(40cqw) rotateY(-170deg); } }
+
+.leg { position: absolute; z-index: 20; left: 2.4cqw; top: 3cqh; max-width: 54cqw; padding: 1.4cqh 1.6cqw; background: rgba(18, 4, 6, .88); border-left: .4cqw solid var(--red); }
+.leg b { display: block; margin-bottom: .6cqh; font: italic 900 2cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--red2); }
+.leg span { font: 500 2.5cqh/1.35 var(--body); }
+.cap { position: absolute; z-index: 21; left: 2.4cqw; bottom: 3cqh; max-width: 56cqw; font: italic 600 2.5cqh/1.35 var(--body); color: var(--red2); }
+.acts { position: absolute; z-index: 22; right: 2.4cqw; bottom: 3cqh; display: flex; gap: 1cqw; flex-wrap: wrap; justify-content: flex-end; max-width: 46cqw; }
+.acts button { padding: 1.3cqh 1.6cqw 1.1cqh; font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; background: var(--deep); border: .2cqh solid var(--clot); clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
+.acts button:hover, .acts button:focus-visible { background: var(--red); color: var(--ink); }
+.frame.shake { animation: shake .35s steps(2); }
+@keyframes shake { 25% { transform: translate(-.5cqw, .3cqh); } 50% { transform: translate(.4cqw, -.4cqh); } 75% { transform: translate(-.2cqw, .2cqh); } }
+.flick { position: absolute; inset: 0; z-index: 30; background: #000; opacity: 0; pointer-events: none; }
+.flick.go { animation: flick .5s steps(3); } @keyframes flick { 33% { opacity: 1; } 66% { opacity: .2; } 100% { opacity: 0; } }
+.tag { position: absolute; z-index: 26; right: 2.4cqw; top: 1cqh; font: 600 1.4cqh/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--ash); }
+@media (max-width: 720px) {
+  .leg { max-width: 92cqw; } .leg span { font-size: 2cqh; } .cap { max-width: 92cqw; bottom: 12cqh; font-size: 2.1cqh; } .acts { max-width: 92cqw; }
+  .count { top: 22cqh; } .count b { font-size: 16cqh; } .steps { bottom: 30cqh; } .bpm { top: 22cqh; }
+  .met { width: 30cqw; margin-left: -15cqw; height: 40cqh; bottom: 22cqh; } .cur { left: 30cqw; width: 66cqw; } .bed { left: 32cqw; width: 60cqw; bottom: 22cqh; }
+  .toes { left: 52cqw; bottom: 18cqh; width: 14cqw; } .page { left: 70cqw; bottom: 34cqh; width: 12cqw; } .tag { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .steam.on { animation: none; } .frame.shake { animation: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · idea 80 · urban legends</span>
+  <h1>Seven <span>wonders</span></h1>
+  <p>Every school has its ghost stories. During the Dark Hour, with Gekkoukan red and stopped, Solar can go and test them. Three of the seven, playable: the stairs, the curtain and the metronome.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" tabindex="0" aria-label="A school legend, played.">
+    <i class="bg" id="bg"></i>
+    <div class="stage" id="sA">
+      <img class="feet" id="feet" src="../../assets/femc/equinox/art/walk/dread-walk-0.webp" alt="">
+      <div class="steps" id="steps"></div>
+      <div class="count"><b id="cnt">0</b><span id="cntl">steps · by day: 12</span></div>
+    </div>
+    <div class="stage" id="sB"><i class="bed"></i><i class="steam" id="steam"></i><i class="cur" id="cur"></i><i class="toes" id="toes"></i></div>
+    <div class="stage" id="sC">
+      <div class="met"><i class="body"></i><i class="face"></i><i class="mid"></i><i class="arm" id="arm"></i></div>
+      <i class="page" id="page"></i><i class="pulse" id="pulse"></i>
+      <div class="bpm"><b id="bpm">80</b><span id="bpml">ticks a minute</span></div>
+    </div>
+    <div class="leg" id="leg"><b></b><span></span></div>
+    <div class="cap" id="cap" aria-live="polite"></div>
+    <div class="acts" id="acts"></div>
+    <span class="tag">Rooms drained red by filter · bed, curtain, metronome drawn (art to make)</span>
+    <i class="flick" id="fk"></i>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cv"><span class="lbl">Wonder</span>
+    <button type="button" data-v="A" aria-pressed="true">A · The thirteenth step</button><button type="button" data-v="B" aria-pressed="false">B · The nurse's curtain</button><button type="button" data-v="C" aria-pressed="false">C · The metronome</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>Gekkoukan's seven wonders, heard as gossip through the year (a classmate, a club, a note in a library book). Each one, once heard, can be tested on a Dark Hour night instead of going to the Well: a short, hands-on scene at school. Finishing one ticks it off a list in the Records; finishing all seven is its own small reward.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>The thirteenth step.</strong> Click to climb. By day, twelve. Tonight the count keeps going, and on the step above the thirteenth something is already standing.</li>
+      <li><b class="opt">B</b><strong>The nurse's curtain.</strong> Pull it open: an empty bed, the sheet dented, still warm. Turn to the door. Turn back: the curtain is drawn again, and there are feet under the hem.</li>
+      <li><b class="opt">C</b><strong>The metronome.</strong> It keeps time for whoever is still practising. Stop it when the arm stands straight up. It starts again, slower. The third time, it's ticking with Solar's heartbeat.</li>
+    </ul>
+    <p>The other four, for later: the art room's portrait that's finished a little more each night, the pool that's always full during the Dark Hour, the extra desk in 3-F, and the PA chime at 0:00 that calls a name. Rare variants for each, so a second visit isn't the same.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art (7 to 10):</strong> red Dark Hour versions of the back stairs, the nurse's office and the music room (3; the drained filter works until then); a curtain-and-bed close-up (1); a metronome on the piano (1); something standing on a stair, feet and legs only, transparent (1); the art-room portrait in four stages (4, for the later wonder).</p>
+    <p><strong>Code: medium.</strong> Each wonder is a small scene with one interaction (count, pull, timing). A wonders list in Records, legends given by existing scenes, one Dark Hour night slot "Test a legend".</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Should Solar go alone, or take one link along (their reactions would be the fun)?<br>2. All seven, or just these three to start?<br>3. Reward: just the list, or something small (a keepsake, a Fuuka line, a new Well room)?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), bg = document.getElementById('bg'), acts = document.getElementById('acts');
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var B = '../../assets/femc/bg/', v = 'A', T = [], n = 0, raf = 0, stops = 0, bpm = 80, armT = 0;
+  var LEG = {
+    A: ['The thirteenth step', 'The back stairs have twelve steps. Count them going up at midnight and there’s one more.', 'gekkoukan-stairwell.webp'],
+    B: ['The nurse’s curtain', 'Bed three’s curtain is always drawn. Open it at midnight and someone’s just left.', 'eqx-gekkoukan-nurse-office.webp'],
+    C: ['The metronome', 'The music room’s metronome keeps time for whoever’s still practising. Don’t let it find yours.', 'gekkoukan-music-room.webp']
+  };
+  function later(ms, fn) { T.push(setTimeout(fn, RM.matches ? Math.min(ms, 80) : ms)); }
+  function cap(t) { document.getElementById('cap').textContent = t; }
+  function btns(list) {
+    acts.innerHTML = ''; list.forEach(function (b) { var e = document.createElement('button'); e.type = 'button'; e.textContent = b[0]; e.addEventListener('click', b[1]); acts.appendChild(e); });
+  }
+  function flick() { var f = document.getElementById('fk'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
+  function shake() { F.classList.remove('shake'); void F.offsetWidth; F.classList.add('shake'); }
+  function reset() {
+    T.forEach(clearTimeout); T = []; cancelAnimationFrame(raf); n = 0; stops = 0; bpm = 80;
+    F.className = 'frame'; ['sA', 'sB', 'sC'].forEach(function (s) { document.getElementById(s).classList.toggle('on', s === 's' + v); });
+    var L = LEG[v]; bg.style.backgroundImage = 'url(' + B + L[2] + ')'; bg.style.setProperty('--z', 1); bg.style.setProperty('--tx', 0); bg.style.setProperty('--ty', 0);
+    document.querySelector('#leg b').textContent = L[0]; document.querySelector('#leg span').textContent = L[1]; cap('');
+    if (v === 'A') {
+      var st = document.getElementById('steps'); st.innerHTML = ''; for (var i = 0; i < 13; i++) st.appendChild(document.createElement('i'));
+      document.getElementById('cnt').textContent = 0; document.getElementById('cnt').className = ''; document.getElementById('feet').classList.remove('on');
+      document.getElementById('cntl').textContent = 'steps · by day: 12';
+      btns([['(Climb) ↑', climb]]); cap('Click or press ↑ to climb.');
+    } else if (v === 'B') {
+      document.getElementById('cur').classList.remove('open'); document.getElementById('steam').classList.remove('on'); document.getElementById('toes').classList.remove('on');
+      btns([['(Pull the curtain)', pull]]);
+    } else {
+      document.getElementById('page').classList.remove('turn'); document.getElementById('bpm').textContent = bpm; document.getElementById('bpml').textContent = 'ticks a minute';
+      btns([['(Stop it) · Space', stopMet]]); cap('Stop it when the arm stands straight up (the red mark).'); swing();
+    }
+  }
+  /* A */
+  function climb() {
+    if (n >= 13) return; n++;
+    var c = document.getElementById('cnt'), steps = document.querySelectorAll('#steps i');
+    steps[n - 1].classList.add(n === 13 ? 'x' : 'on'); c.textContent = n;
+    bg.style.setProperty('--z', 1 + n * .035); bg.style.setProperty('--ty', (n * .5) + 'cqh');
+    if (n === 12) cap('Twelve. The landing should be right here.');
+    if (n === 13) {
+      c.className = 'wrong'; acts.innerHTML = ''; shake(); cap('Thirteen.');
+      document.getElementById('cntl').textContent = 'steps · by day: 12 · tonight: 13';
+      later(1300, function () { flick(); document.getElementById('feet').classList.add('on'); });
+      later(2000, function () { cap('Something is already standing on the fourteenth.'); });
+      later(2800, function () { btns([['(Back down. Slowly.)', function () { acts.innerHTML = ''; cap('She counts going down. Twelve. The bottom step is wet.'); later(2400, function () { btns([['Again', reset]]); }); }],
+        ['(Take one more)', function () { acts.innerHTML = ''; flick(); document.getElementById('feet').classList.remove('on'); bg.style.setProperty('--z', 1.6); cap('Fourteen. Nothing there. The stairs go on up into the red, further than the building is tall.'); later(2800, function () { btns([['Again', reset]]); }); }]]); });
+    }
+  }
+  /* B */
+  function pull() {
+    acts.innerHTML = ''; document.getElementById('cur').classList.add('open');
+    later(1200, function () { document.getElementById('steam').classList.add('on'); cap('Empty. The sheet is dented where someone lay. It’s still warm.'); });
+    later(2400, function () { btns([['(Turn to the door)', away]]); });
+  }
+  function away() {
+    acts.innerHTML = ''; bg.style.setProperty('--tx', '18cqw'); document.getElementById('sB').style.transition = 'transform .7s var(--swing)'; document.getElementById('sB').style.transform = 'translateX(60cqw)';
+    cap('Nobody at the door. The hall is red and empty.');
+    later(1800, function () { document.getElementById('cur').classList.remove('open'); document.getElementById('steam').classList.remove('on'); });
+    later(2400, function () { btns([['(Turn back)', back]]); });
+  }
+  function back() {
+    acts.innerHTML = ''; bg.style.setProperty('--tx', 0); document.getElementById('sB').style.transform = '';
+    later(800, function () { cap('The curtain is drawn again.'); });
+    later(2200, function () { flick(); document.getElementById('toes').classList.add('on'); shake(); cap('Two bare feet under the hem. Facing her.'); });
+    later(3600, function () { btns([['(Leave)', function () { acts.innerHTML = ''; cap('She doesn’t run. She doesn’t look back. Behind her, the curtain rings slide, slowly, all the way open.'); later(2600, function () { btns([['Again', reset]]); }); }], ['Again', reset]]); });
+  }
+  /* C */
+  function swing() {
+    var arm = document.getElementById('arm'), pulse = document.getElementById('pulse'), last = 0, t0 = performance.now();
+    cancelAnimationFrame(raf);
+    (function f(t) {
+      var per = 60000 / bpm * 2, ph = ((t - t0) % per) / per, a = Math.sin(ph * Math.PI * 2) * 32;
+      if (RM.matches) a = 0; armT = a; arm.style.setProperty('--a', a + 'deg');
+      var side = a >= 0 ? 1 : -1; if (side !== last) { last = side; if (stops >= 2) { pulse.classList.remove('beat'); void pulse.offsetWidth; pulse.classList.add('beat'); } }
+      raf = requestAnimationFrame(f);
+    })(t0);
+  }
+  function stopMet() {
+    if (v !== 'C' || !acts.firstChild) return;
+    if (Math.abs(armT) > 7 && !RM.matches) { cap('Not upright. It keeps going.'); shake(); return; }
+    cancelAnimationFrame(raf); stops++; acts.innerHTML = '';
+    if (stops === 1) { cap('It stops. The room is very quiet.'); later(1800, function () { bpm = 62; document.getElementById('bpm').textContent = bpm; cap('It starts again. Slower.'); swing(); btns([['(Stop it) · Space', stopMet]]); }); }
+    else if (stops === 2) { cap('Stopped. She takes her hand away.'); later(1800, function () { bpm = 104; document.getElementById('bpm').textContent = bpm; document.getElementById('bpml').textContent = 'ticks a minute · your pulse: 104'; cap('It starts again. It’s keeping time with her heartbeat. Faster when she’s scared.'); swing(); btns([['(Stop it) · Space', stopMet]]); }); }
+    else { cap('It stops. So does the red pulse at the edge of everything, for one beat too long.'); later(1600, function () { document.getElementById('page').classList.add('turn'); cap('On the piano, the music turns its own page.'); }); later(3400, function () { btns([['Again', reset]]); }); }
+  }
+  F.addEventListener('keydown', function (e) {
+    if (v === 'A' && (e.key === 'ArrowUp' || e.key === 'Enter')) { e.preventDefault(); climb(); }
+    if (v === 'C' && (e.key === ' ' || e.key === 'Enter') && e.target === F) { e.preventDefault(); stopMet(); }
+  });
+  document.getElementById('cv').addEventListener('click', function (e) {
+    var t = e.target.closest('[data-v]'); if (!t) return;
+    this.querySelectorAll('[data-v]').forEach(function (b) { b.setAttribute('aria-pressed', b === t); });
+    v = t.dataset.v; document.getElementById('sB').style.transform = ''; reset();
+  });
+  reset();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Ring Lock</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Card 77 (minigames): a ring-lock puzzle on a door in the Well, Equinox. Turn four rings
+     until the picture lines up; turning a ring also drags the ring inside it one notch, so it's solved from the outside in.
+     Every turn is a footstep: something in the corridor behind the party comes one step closer, and at the limit it's there
+     (fight now, or keep turning and give it the first move). Three pictures: A the clock face, B a Well photo, C Solar's own
+     face, which doesn't stay lined up. Pulled from games: the rotating-ring locks of survival-horror puzzles (Resident Evil /
+     Silent Hill) with Fatal Frame's "it's getting closer" dread. Spoiler-free: moods only. Art used as itself: Equinox's
+     clock face, a Well backdrop, Solar's Equinox face, navigator faces. No new art needed. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.frame { user-select: none; -webkit-user-select: none; background: #050102; }
+.wall { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eq-well-6.webp) center / cover; filter: brightness(.25) saturate(.5); }
+.lockw { position: absolute; z-index: 3; left: 50%; top: 50%; width: 70cqh; height: 70cqh; margin: -35cqh; border-radius: 50%; background: #120406; box-shadow: 0 0 0 1.4cqh #2a0509, 0 0 0 1.8cqh #4a0a12, 0 0 8cqh rgba(215, 16, 44, .25); cursor: pointer; }
+.ring { position: absolute; left: 50%; top: 50%; border-radius: 50%; overflow: hidden; transform: translate(-50%, -50%) rotate(var(--a, 0deg)); transition: transform .35s var(--spring); box-shadow: 0 0 0 .4cqh #0a0304, 0 0 1.2cqh #000; }
+.ring .pic { position: absolute; left: 50%; top: 50%; width: 68cqh; height: 68cqh; margin: -34cqh; background: #1a0507 var(--img) center / cover; }
+.ring.sel { box-shadow: 0 0 0 .5cqh var(--red2), 0 0 2cqh var(--red); }
+.ring::after { content: ""; position: absolute; left: 50%; top: 0; width: .5cqh; height: 2.4cqh; margin-left: -.25cqh; background: var(--red); opacity: .8; }
+.lockw.solved .ring { box-shadow: none; } .lockw.solved .ring::after { display: none; } .lockw.solved { box-shadow: 0 0 0 1.4cqh #2a0509, 0 0 0 1.8cqh var(--red), 0 0 12cqh rgba(215, 16, 44, .6); }
+.marker { position: absolute; z-index: 4; left: 50%; top: calc(50% - 37cqh); width: 0; height: 0; margin-left: -1.4cqh; border-left: 1.4cqh solid transparent; border-right: 1.4cqh solid transparent; border-top: 2.2cqh solid var(--bone); }
+/* the corridor behind */
+.behind { position: absolute; z-index: 2; left: 3cqw; bottom: 0; width: 22cqw; height: 74cqh; background: linear-gradient(#050102, #120406); border: .3cqh solid #2a0509; border-bottom: 0; overflow: hidden; }
+.behind::before { content: "BEHIND"; position: absolute; left: .8cqw; top: .8cqh; font: italic 800 1.6cqh/1 var(--loud); letter-spacing: .3em; color: var(--ash); }
+.fig { position: absolute; left: 50%; bottom: 0; width: 6cqw; height: 26cqh; margin-left: -3cqw; background: #000; border-radius: 45% 45% 8% 8% / 18% 18% 4% 4%; transform-origin: 50% 100%; transform: scale(var(--d, .2)); transition: transform .6s var(--swing); box-shadow: 0 0 3cqh 1cqh rgba(0, 0, 0, .8); }
+.fig::before, .fig::after { content: ""; position: absolute; top: 3.4cqh; width: .9cqh; height: .9cqh; border-radius: 50%; background: #ff2a2a; box-shadow: 0 0 1cqh #ff2a2a; } .fig::before { left: 28%; } .fig::after { right: 28%; }
+.steps { position: absolute; z-index: 5; left: 3cqw; top: 3cqh; font: italic 900 2.4cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; color: var(--ash); }
+.steps b { color: var(--red2); font-size: 4cqh; }
+.nav { position: absolute; z-index: 8; right: 2.4cqw; top: 3cqh; display: flex; align-items: center; gap: 1cqw; max-width: 34cqw; opacity: 0; transition: opacity .25s; }
+.nav.on { opacity: 1; }
+.nav img { width: 9cqh; height: 9cqh; object-fit: cover; object-position: 50% 10%; border: .3cqh solid var(--crim); background: var(--deep); flex: none; clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); }
+.nav p { margin: 0; padding: 1cqh 1.2cqw; background: rgba(18, 4, 6, .92); border-left: .4cqw solid var(--red); font: 500 2.3cqh/1.3 var(--body); }
+.nav p b { display: block; font: italic 900 1.7cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--red2); margin-bottom: .4cqh; }
+.turn { position: absolute; z-index: 6; right: 3cqw; bottom: 4cqh; display: flex; gap: .8cqw; }
+.turn button { width: 9cqh; height: 9cqh; background: var(--deep); border: .3cqh solid var(--crim); font: 900 4.4cqh/1 var(--body); text-align: center; }
+.turn button:hover, .turn button:active { background: var(--red); color: var(--ink); }
+.help { position: absolute; z-index: 6; right: 3cqw; bottom: 15cqh; width: 22cqw; font: 500 1.8cqh/1.4 var(--body); color: var(--ash); text-align: right; }
+.red { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; background: radial-gradient(rgba(42, 5, 9, .5), rgba(10, 3, 4, .96)); opacity: 0; pointer-events: none; transition: opacity .5s; }
+.red.on { opacity: 1; pointer-events: auto; }
+.red div { text-align: center; max-width: 60cqw; }
+.red h3 { margin: 0; font: italic 900 9cqh/.9 var(--loud); text-transform: uppercase; color: var(--red); text-shadow: 0 0 3cqh var(--red); }
+.red p { margin: 1.4cqh 0 2.4cqh; font: 500 2.5cqh/1.4 var(--body); color: #e4d6d0; }
+.red button { margin: 0 .5cqw; padding: 1.2cqh 1.8cqw 1cqh; background: var(--deep); border: .2cqh solid var(--clot); font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
+.red button:hover, .red button:focus-visible { background: var(--red); color: var(--ink); }
+.frame.shake { animation: shake .3s steps(2); }
+@keyframes shake { 25% { transform: translate(-.5cqw, .3cqh); } 75% { transform: translate(.4cqw, -.3cqh); } }
+@media (max-width: 720px) {
+  .lockw { width: 84cqw; height: 84cqw; margin: -42cqw; top: 44%; } .ring .pic { width: 80cqw; height: 80cqw; margin: -40cqw; } .marker { top: calc(44% - 45cqw); }
+  .behind { width: 24cqw; height: 22cqh; } .fig { height: 14cqh; } .help { display: none; } .nav { left: 3cqw; right: 3cqw; max-width: none; top: auto; bottom: 14cqh; } .nav p { font-size: 1.9cqh; }
+  .steps { left: auto; right: 3cqw; } .red div { max-width: 90cqw; }
+}
+@media (prefers-reduced-motion: reduce) { .frame.shake { animation: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 77 · minigames</span>
+  <h1>The ring <span>lock</span></h1>
+  <p>A door in the Well with a lock made of rings. Turn them until the picture lines up. Every turn is loud, and something in the corridor behind the party is counting.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" tabindex="0" aria-label="Ring lock puzzle. Up and down pick a ring, left and right turn it. Turning a ring also turns the one inside it.">
+    <i class="wall"></i>
+    <div class="behind"><i class="fig" id="fig"></i></div>
+    <span class="steps">Steps <b id="sc">0</b> / <span id="lim">0</span></span>
+    <div class="lockw" id="L"></div><i class="marker"></i>
+    <div class="nav" id="nav"><img id="ni" src="" alt=""><p><b id="nn"></b><span id="nt"></span></p></div>
+    <p class="help">Click a ring to pick it. ← → turn · ↑ ↓ pick. Turning a ring drags the one inside it a notch.</p>
+    <div class="turn"><button type="button" data-d="-1" aria-label="Turn left">⟲</button><button type="button" data-d="1" aria-label="Turn right">⟳</button></div>
+    <div class="red" id="R"><div><h3 id="rh">It’s here</h3><p id="rp"></p><span id="rb"></span></div></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cv"><span class="lbl">Picture</span>
+    <button type="button" data-v="A" aria-pressed="true">A · The clock</button><button type="button" data-v="B" aria-pressed="false">B · A photo</button><button type="button" data-v="C" aria-pressed="false">C · Her face</button></div>
+  <div class="ctrl" id="cn"><span class="lbl">Navigator</span>
+    <button type="button" data-n="fuuka" aria-pressed="true">Fuuka</button><button type="button" data-n="chenle" aria-pressed="false">Chenle</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>A door that some Well floors put between the party and the stairs (or a chest room), about a minute. A small puzzle with a cost: there's no timer, only turns, and every turn is a step from whatever follows the party. Solve it within the limit and the door gives; run out and it's on you.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>The clock.</strong> Equinox's own clock face cut into rings. Calm, readable, the first one players meet.</li>
+      <li><b class="opt">B</b><strong>A photo.</strong> A picture of a Well room, from an angle nobody was standing at.</li>
+      <li><b class="opt">C</b><strong>Her face.</strong> Solar's own face. Once it lines up, the middle ring turns one notch by itself.</li>
+    </ul>
+    <p>At the limit: <strong>Fight now</strong> (a normal fight, it moves first) or <strong>Keep turning</strong> (six more turns, but when it comes it's a full-moon-card fight). Pictures can be drawn from what's already in the game: the album's photos, the backdrops, the party's faces.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art: none.</strong> Any square picture works. Optional (3): a lock housing (iron, red rust) drawn round the rings, and two "painted wrong" versions of party photos for B.</p>
+    <p><strong>Code: small to medium.</strong> A room type in the Well's floor data (`lock`), the puzzle overlay, the follower's steps feeding the existing dread / stalker rules, the two outcomes through the existing fight call.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Which pictures: A, B, C, or a rotation by block?<br>2. How many lock doors a block: one (rare) or one a floor on deep blocks?<br>3. Does C ever show someone else's face?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), L = document.getElementById('L'), P = '../../assets/femc/portraits/', $ = function (id) { return document.getElementById(id); };
+  var RM = matchMedia('(prefers-reduced-motion: reduce)');
+  var PICS = { A: '../../assets/femc/equinox/art/clockface.webp', B: '../../assets/femc/bg/eq-well-3.webp', C: '../../assets/femc/portraits/solar-equinox/neutral.webp' };
+  var SIZES = [96, 74, 52, 30], N = 8; // % of the lock; ring 0 is the outside
+  var LINES = {
+    fuuka: { start: 'There’s a lock on the door. Something is coming up the corridor behind you, slowly.', half: 'It’s halfway. It’s not hurrying.', near: 'Solar, it’s very close now.', done: 'It opened! Go, go through.', c: 'Did… did the middle just move?' },
+    chenle: { start: 'Okay, puzzle door. Also, uh, footsteps. Behind you. Every time you turn it.', half: 'Halfway. It’s matching you. Like, exactly.', near: 'I can hear it breathing on the comms. That’s not us breathing.', done: 'Open! Open, go, shut it behind you!', c: 'Wait. That ring wasn’t like that a second ago.' }};
+  var v = 'A', nav = 'fuuka', pos, sel = 0, steps = 0, limit = 0, solved = false, extra = false, T = [];
+  function later(ms, fn) { T.push(setTimeout(fn, RM.matches ? Math.min(ms, 300) : ms)); }
+  function say(k) { var n = $('nav'); if (!k) { n.classList.remove('on'); return; } $('ni').src = P + nav + '-equinox/' + (k === 'near' || k === 'c' ? 'surprised' : k === 'done' ? 'happy' : 'serious') + '.webp'; $('nn').textContent = nav === 'fuuka' ? 'Fuuka' : 'Chenle'; $('nt').textContent = LINES[nav][k]; n.classList.add('on'); }
+  function build() {
+    L.innerHTML = SIZES.map(function (s, i) { return '<div class="ring" data-r="' + i + '" style="width:' + s + '%;height:' + s + '%"><i class="pic" style="--img:url(' + PICS[v] + ')"></i></div>'; }).join('');
+  }
+  function turnRaw(i, d) { pos[i] = (pos[i] + d + N) % N; if (i < 3) pos[i + 1] = (pos[i + 1] + d + N) % N; }
+  function setup() {
+    T.forEach(clearTimeout); T = []; build(); pos = [0, 0, 0, 0]; solved = false; extra = false; steps = 0; sel = 0; L.classList.remove('solved'); $('R').classList.remove('on');
+    var moves = 0; for (var k = 0; k < 9; k++) { var i = Math.floor(Math.random() * 4), d = Math.random() < .5 ? -1 : 1; turnRaw(i, d); moves++; }
+    if (pos.every(function (p) { return p === 0; })) turnRaw(1, 1);
+    // the shortest outside-in solution is at most 4 rings x 4 notches; the limit leaves room to fumble
+    limit = 24; $('lim').textContent = limit; paint(); say('start');
+  }
+  function paint() {
+    Array.prototype.forEach.call(L.children, function (el, i) { el.style.setProperty('--a', (pos[i] * 360 / N) + 'deg'); el.classList.toggle('sel', i === sel && !solved); });
+    $('sc').textContent = steps; $('fig').style.setProperty('--d', Math.min(1.25, .18 + steps / limit * 1.05));
+  }
+  function turn(d) {
+    if (solved || $('R').classList.contains('on')) return;
+    turnRaw(sel, d); steps++; paint();
+    if (steps === Math.round(limit / 2)) say('half'); if (steps === limit - 4) say('near');
+    if (steps % 4 === 0 && steps > limit * .6) { F.classList.remove('shake'); void F.offsetWidth; F.classList.add('shake'); }
+    if (pos.every(function (p) { return p === 0; })) return win();
+    if (steps >= limit) caught();
+  }
+  function win() {
+    solved = true; L.classList.add('solved'); paint(); say('done'); $('fig').style.setProperty('--d', .05);
+    if (v === 'C') later(2600, function () { pos[2] = 1; L.children[2].style.setProperty('--a', '45deg'); L.classList.remove('solved'); say('c'); });
+  }
+  function caught() {
+    $('rh').textContent = extra ? 'It’s here' : 'It’s right behind you';
+    $('rp').textContent = extra ? 'No more turns. The fight opens with it already moving: a full-moon card is dealt.' : 'The steps stopped at the party’s backs. Turn around now, or keep turning and let it have the first move.';
+    $('rb').innerHTML = extra ? '<button type="button" data-o="again">Try the lock again</button>' : '<button type="button" data-o="fight">Fight now</button><button type="button" data-o="more">Keep turning (+6)</button>';
+    $('R').classList.add('on'); $('R').querySelector('button').focus();
+  }
+  $('R').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-o]'); if (!b) return;
+    if (b.dataset.o === 'fight') { $('rh').textContent = 'Fight'; $('rp').textContent = 'The fight opens; it moves first. (The lock stays shut; the next turn starts over.)'; $('rb').innerHTML = '<button type="button" data-o="again">Try the lock again</button>'; }
+    else if (b.dataset.o === 'more') { extra = true; limit += 6; $('lim').textContent = limit; $('R').classList.remove('on'); F.focus(); }
+    else setup();
+  });
+  L.addEventListener('click', function (e) {
+    var r = L.getBoundingClientRect(), dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2, dist = Math.hypot(dx, dy) / (r.width / 2) * 100;
+    var i = 3; for (var k = 0; k < 4; k++) { if (dist > SIZES[k + 1] || k === 3) { i = k; break; } }
+    if (i === sel) turn(dx > 0 ? 1 : -1); else { sel = i; paint(); }
+  });
+  document.querySelector('.turn').addEventListener('click', function (e) { var b = e.target.closest('[data-d]'); if (b) turn(+b.dataset.d); });
+  F.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); turn(e.key === 'ArrowLeft' ? -1 : 1); }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : 3)) % 4; paint(); }
+  });
+  function group(el, attr, fn) { el.addEventListener('click', function (e) { var b = e.target.closest('[data-' + attr + ']'); if (!b) return;
+    el.querySelectorAll('[data-' + attr + ']').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); fn(b.dataset[attr]); setup(); }); }
+  group($('cv'), 'v', function (x) { v = x; });
+  group($('cn'), 'n', function (x) { nav = x; });
+  setup();
+})();
+</script>
+</body>
+</html>

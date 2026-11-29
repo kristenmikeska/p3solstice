@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Steps</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Demo 46 (daily life and the phone, Equinox). A step-counter app on Solar's flip phone:
+     today's count, the hours, the week, a friends' board, and a little map that traces where she walked. Small rewards for
+     streaks. And the Dark Hour: steps taken in the hour that doesn't exist are logged under "—:—" (the Well's floors count,
+     listed below the town). Variant C (rare, staged): a night she slept straight through, the app logged a walk anyway, and
+     its trace ends outside her own door. While you look, the count goes up by one.
+     Inspiration (header only): phone fitness and pedometer apps (and walking-pet toys that reward steps), and the found-phone
+     horror of games where the device knows more than you do. Spoiler-free: places only; every number is a sample.
+     Art used as itself: Equinox portraits for the friends' board. The phone, app and map are drawn. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.frame { background: radial-gradient(ellipse at 30% 50%, #1e0609, #070203 70%); }
+/* the phone */
+.ph { position: absolute; z-index: 3; left: 4cqw; top: 5cqh; width: 30cqw; height: 90cqh; border-radius: 3cqh; background: linear-gradient(160deg, #2b0a0f, #120406); border: .4cqh solid #4a0a12; box-shadow: 0 3cqh 6cqh rgba(0, 0, 0, .8), inset 0 0 0 .5cqh #1a0507; padding: 4cqh 1.6cqw 3cqh; }
+.ph::before { content: ""; position: absolute; left: 50%; top: 1.4cqh; width: 6cqw; height: .8cqh; margin-left: -3cqw; border-radius: 1cqh; background: #0a0304; }
+.scr { position: relative; height: 100%; background: #0d0405; border: .3cqh solid #000; border-radius: 1cqh; overflow: hidden; padding: 1.6cqh 1.2cqw; font-family: var(--body); }
+.scr .bar { display: flex; justify-content: space-between; font: 700 1.6cqh/1 var(--loud); letter-spacing: .14em; color: var(--ash); }
+.scr .bar .tm.dh { color: var(--red); animation: blink 1.2s steps(2) infinite; }
+@keyframes blink { 50% { opacity: .35; } }
+.scr h3 { margin: 1.4cqh 0 0; font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--red2); }
+.ring { position: relative; width: 20cqh; height: 20cqh; margin: 1.4cqh auto 0; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring .n { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font: italic 900 4.6cqh/1 var(--loud); color: var(--bone); }
+.ring .n small { display: block; margin-top: .4cqh; font: 600 1.3cqh/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--ash); }
+.ring .n.bump { animation: bump .5s var(--tick); }
+@keyframes bump { 40% { transform: scale(1.15); color: var(--red2); } }
+.hrs { display: flex; align-items: flex-end; gap: .15cqw; height: 10cqh; margin-top: 2cqh; border-bottom: .2cqh solid var(--clot); }
+.hrs i { flex: 1; background: var(--crim); min-height: .3cqh; transition: height .6s var(--spring); }
+.hrs i.dh { background: var(--red2); box-shadow: 0 0 1cqh var(--red); }
+.hl { display: flex; justify-content: space-between; margin-top: .5cqh; font: 600 1.2cqh/1 var(--body); color: var(--ash); }
+.hl b { color: var(--red2); font-weight: 700; }
+.wk { display: flex; gap: .5cqw; margin-top: 1.8cqh; }
+.wk button { flex: 1; padding: .8cqh 0 .6cqh; text-align: center; background: var(--deep); border: .15cqh solid var(--clot); font: italic 800 1.5cqh/1 var(--loud); color: var(--ash); }
+.wk button b { display: block; font-size: 1.2cqh; margin-top: .3cqh; color: var(--bone); }
+.wk button[aria-pressed="true"] { background: var(--red); color: var(--ink); border-color: var(--red); } .wk button[aria-pressed="true"] b { color: var(--ink); }
+.streak { margin-top: 1.6cqh; font: 600 1.55cqh/1.35 var(--body); color: #e4d6d0; }
+.streak b { color: var(--red2); }
+.below { margin-top: 1.4cqh; padding: 1cqh .8cqw; border: .15cqh dashed var(--red); font: 600 1.5cqh/1.4 var(--body); color: var(--red2); display: none; }
+.frame.well .below, .frame.slept .below { display: block; }
+.frame.slept .scr { animation: flick 6s steps(1) infinite; }
+@keyframes flick { 0%, 92%, 100% { filter: none; } 93% { filter: brightness(1.8) contrast(1.4); } 95% { filter: none; } 96% { filter: brightness(.4); } }
+/* the map */
+.map { position: absolute; z-index: 2; left: 37cqw; top: 5cqh; width: 60cqw; height: 66cqh; background: #0c0304; border: .2cqh solid var(--blood); }
+.map svg { width: 100%; height: 100%; }
+.map .k { position: absolute; left: 1.4cqw; top: 1.4cqh; font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--bone); }
+.map .k small { display: block; margin-top: .5cqh; font: 600 1.4cqh/1 var(--body); letter-spacing: .12em; color: var(--ash); }
+.trace { fill: none; stroke: var(--red); stroke-width: .8; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 .6px var(--red)); }
+.trace.dh { stroke: var(--red2); stroke-dasharray: 1.6 1.2; }
+.node circle { fill: #2a0509; stroke: var(--ash); stroke-width: .3; }
+.node text { fill: #cdb8b3; font: 600 2.6px var(--body); letter-spacing: .05em; text-transform: uppercase; }
+.node.on circle { fill: var(--red); stroke: var(--bone); }
+.dot { fill: var(--bone); filter: drop-shadow(0 0 1px #fff); }
+.board { position: absolute; z-index: 2; left: 37cqw; top: 74cqh; width: 60cqw; height: 21cqh; display: flex; gap: 1cqw; }
+.board div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: .6cqh; padding: 1cqh .4cqw; background: var(--deep); border-top: .3cqh solid var(--clot); font: italic 800 1.7cqh/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; text-align: center; }
+.board div i { width: 8cqh; height: 8cqh; background: 50% 18% / 170% no-repeat var(--ink); border-radius: 50%; border: .25cqh solid var(--crim); }
+.board div b { font: 600 1.6cqh/1 var(--body); letter-spacing: .04em; color: var(--red2); text-transform: none; }
+.board div.me { border-top-color: var(--red); }
+.cap { position: absolute; z-index: 4; left: 39cqw; top: 58cqh; max-width: 54cqw; padding: 1cqh 1.2cqw; background: rgba(10, 3, 4, .9); border-left: .4cqw solid var(--red); font: 500 1.9cqh/1.4 var(--body); opacity: 0; transition: opacity .4s; }
+.cap.on { opacity: 1; }
+@media (max-width: 720px) {
+  .ph { left: 2cqw; top: 2cqh; width: 44cqw; height: 62cqh; padding: 3cqh 1.6cqw 2cqh; }
+  .scr { padding: 1cqh 2cqw; } .ring { width: 14cqh; height: 14cqh; } .ring .n { font-size: 3.2cqh; } .hrs { height: 6cqh; margin-top: 1cqh; } .wk button { font-size: 1.1cqh; } .wk button b { display: none; } .streak, .below { font-size: 1.15cqh; }
+  .map { left: 48cqw; top: 2cqh; width: 50cqw; height: 62cqh; } .board { left: 2cqw; width: 96cqw; top: 66cqh; height: 15cqh; }
+  .board div i { width: 5cqh; height: 5cqh; } .board div { font-size: 1.2cqh; } .board div b { font-size: 1.1cqh; }
+  .cap { left: 2cqw; right: 2cqw; top: 83cqh; max-width: none; font-size: 1.6cqh; }
+}
+@media (prefers-reduced-motion: reduce) { .frame.slept .scr, .scr .bar .tm.dh { animation: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 46 · the phone</span>
+  <h1><span>Steps</span></h1>
+  <p>A step counter on Solar's flip phone: today, the hours, the week, the friends' board, and a little map of where she walked. It counts the Dark Hour too, under a time that doesn't exist. Once in a while it counts a walk she never took.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F">
+    <div class="ph"><div class="scr">
+      <div class="bar"><span class="tm" id="tm">18:42</span><span>▮▮▮▮ 100%</span></div>
+      <h3>Steps</h3>
+      <div class="ring"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="#2a0509" stroke-width="3.4"/><circle id="rg" cx="20" cy="20" r="16" fill="none" stroke="#d7102c" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="100.5" stroke-dashoffset="100.5" style="transition: stroke-dashoffset 1.4s var(--swing)"/></svg>
+        <div class="n" id="n">0<small>of 8,000</small></div></div>
+      <div class="hrs" id="hrs"></div>
+      <div class="hl"><span>6</span><span>12</span><span>18</span><b id="hdh">—:—</b></div>
+      <div class="wk" id="wk"></div>
+      <div class="streak" id="st"></div>
+      <div class="below" id="bl"></div>
+    </div></div>
+    <div class="map"><span class="k">Where she walked<small id="mk">Tue 6/8</small></span>
+      <svg viewBox="0 0 100 70" id="M"></svg></div>
+    <div class="board" id="bd"></div>
+    <div class="cap" id="cap" aria-live="polite"></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cv"><span class="lbl">Day</span>
+    <button type="button" data-v="A" aria-pressed="true">A · An ordinary day</button>
+    <button type="button" data-v="B" aria-pressed="false">B · A night in the Well</button>
+    <button type="button" data-v="C" aria-pressed="false">C · A night she slept (rare)</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>A small app on the flip phone beside Photos, Voicemail and Calls. It reads what Solar already did that day (school, the places she went, jobs, the Well) and draws it as a count and a trace. A goal of 8,000 a day: seven days running gives Courage +1, a month gives a keepsake (a little step-counter charm on the phone).</p>
+    <ul>
+      <li><b class="opt">A</b><strong>An ordinary day.</strong> Dorm, station, school, the mall, home. The friends' board: Akihiko always first, Aigis "0 (does not count)", Junpei suspiciously high on game days.</li>
+      <li><b class="opt">B</b><strong>A night in the Well.</strong> The hour column after midnight reads —:—, and the steps from the Well are listed below the town, floor by floor. The map stops at the courtyard well.</li>
+      <li><b class="opt">C</b><strong>A night she slept.</strong> Two or three times a year: she went to bed at 23:10, and the app logged a walk at —:—. Its trace goes down the dorm stairs, out to the street, and back, and stops outside her own door. While you watch, it adds one more step.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none (the app and map are drawn, faces from the Equinox portraits). Optional, 2 pictures:</p>
+    <ul>
+      <li><b class="opt">1</b>A simple painted town map of Iwatodai and Port Island, top-down, red-black, no labels (for the trace).</li>
+      <li><b class="opt">2</b>The step-counter charm keepsake on the flip phone (one small picture).</li>
+    </ul>
+    <p><strong>Code: small to medium.</strong> A steps estimate per slot from what the day did (places have rough step costs; the Well's floors add their own), a Steps tab in phone.js, the C night on the wrong-days timer, the streak reward through the existing stat code.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Should the Well's steps be visible on the app (B), or does the phone show nothing at all for the Dark Hour?<br>2. C: is the walk ever explained, or never?<br>3. A friends' board with everyone, or only the dorm and Haechan?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var RM = matchMedia('(prefers-reduced-motion: reduce)'), P = '../../assets/femc/portraits/';
+  var NODES = { dorm: [18, 44, 'Dorm'], street: [30, 52, 'Dorm street'], station: [40, 34, 'Iwatodai Stn'], school: [70, 20, 'Gekkoukan'], well: [80, 34, 'Courtyard well'], mall: [56, 52, 'Paulownia Mall'], shrine: [26, 20, 'Naganaki Shrine'], port: [86, 58, 'Port Island'], room: [12, 36, 'Her room'] };
+  var DAYS = {
+    A: { day: 'Tue 6/8', tm: '18:42', total: 9412, path: ['dorm', 'street', 'station', 'school', 'station', 'mall', 'street', 'dorm'], hrs: [0, 0, 0, 0, 0, 0, 0, 2, 9, 4, 2, 1, 7, 2, 1, 3, 9, 8, 5, 3, 1, 0, 0, 0], dh: 0,
+      cap: 'School, the mall after, home by seven. Goal met: four days running.' },
+    B: { day: 'Fri 6/11', tm: '—:—', total: 12873, path: ['dorm', 'street', 'station', 'school', 'station', 'street', 'dorm'], night: ['dorm', 'street', 'station', 'school', 'well'], hrs: [0, 0, 0, 0, 0, 0, 0, 2, 8, 3, 2, 1, 6, 2, 1, 2, 4, 2, 2, 3, 1, 1, 2, 0], dh: 10,
+      below: 'Below the town · —:— · B1 1,204 · B2 988 · B3 926 · total 3,118', cap: 'After midnight the clock reads —:— and the trace stops at the courtyard well. The rest is listed below the town.' },
+    C: { day: 'Mon 6/14', tm: '—:—', total: 412, path: ['room', 'dorm', 'street', 'dorm', 'room'], night: 1, hrs: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], dh: 6,
+      below: 'Bedtime 23:10 · woke 7:02 · steps at —:— · 412', cap: 'She went to bed at 23:10. Down the stairs, out to the street, back up. It stops outside her door.' }
+  };
+  var WEEK = [['M', '8.1k'], ['T', '9.4k'], ['W', '7.2k'], ['T', '8.8k'], ['F', '12.9k'], ['S', '6.0k'], ['M', '412']];
+  var BOARD = [['solar-equinox/neutral', 'Solar', 0, 1], ['akihiko-equinox/competitive', 'Akihiko', '31,906'], ['junpei-equinox/happy', 'Junpei', '11,240'], ['haechan-equinox/smirk', 'Haechan', '4,018 (took the bus)'], ['aigis-equinox/neutral', 'Aigis', '0 (does not count)']];
+  var F = document.getElementById('F'), M = document.getElementById('M'), v = 'A', T = [], raf, gen = 0;
+  function later(ms, fn) { T.push(setTimeout(fn, RM.matches ? Math.min(ms, 60) : ms)); }
+  function pts(list) { return list.map(function (k) { return NODES[k][0] + ',' + NODES[k][1]; }).join(' '); }
+  function count(to, ms) {
+    var n = document.getElementById('n'), t0 = performance.now(); cancelAnimationFrame(raf);
+    (function step(t) { var k = RM.matches ? 1 : Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3); n.firstChild.nodeValue = Math.round(to * e).toLocaleString('en-US'); if (k < 1) raf = requestAnimationFrame(step); })(t0);
+    document.getElementById('rg').style.strokeDashoffset = 100.5 * (1 - Math.min(1, to / 8000));
+  }
+  function paint() {
+    T.forEach(clearTimeout); T = []; gen++;
+    var d = DAYS[v]; F.className = 'frame' + (v === 'B' ? ' well' : v === 'C' ? ' slept' : '');
+    var tm = document.getElementById('tm'); tm.textContent = d.tm; tm.classList.toggle('dh', d.tm === '—:—');
+    document.getElementById('mk').textContent = d.day;
+    var mx = Math.max.apply(null, d.hrs.concat([d.dh]));
+    document.getElementById('hrs').innerHTML = d.hrs.map(function (h, i) { return '<i style="height:0"></i>'; }).join('') + '<i class="dh" style="height:0"></i>';
+    later(60, function () { var bars = document.querySelectorAll('#hrs i'); d.hrs.forEach(function (h, i) { bars[i].style.height = (h / (mx || 1) * 100) + '%'; }); bars[24].style.height = (d.dh / (mx || 1) * 100) + '%'; });
+    document.getElementById('wk').innerHTML = WEEK.map(function (w, i) { var on = (v === 'A' && i === 1) || (v === 'B' && i === 4) || (v === 'C' && i === 6); return '<button type="button" aria-pressed="' + on + '">' + w[0] + '<b>' + w[1] + '</b></button>'; }).join('');
+    document.getElementById('st').innerHTML = v === 'C' ? 'Streak: <b>0</b> days. Goal not met.' : 'Streak: <b>' + (v === 'A' ? 4 : 7) + '</b> days · ' + (v === 'A' ? '3 more for Courage +1' : '<b>Courage +1</b>');
+    document.getElementById('bl').textContent = d.below || '';
+    // map
+    var g = '<g opacity=".35" stroke="#4a0a12" stroke-width=".5" fill="none"><path d="M0 62 Q40 56 64 64 T100 60"/><path d="M48 0 V70"/><path d="M0 30 H100"/></g><path d="M62 66 Q80 50 100 52 V70 H58Z" fill="#120406"/>';
+    Object.keys(NODES).forEach(function (k) { if (k === 'room' && v !== 'C') return; if (k === 'well' && v !== 'B') return; var n = NODES[k]; g += '<g class="node" data-n="' + k + '"><circle cx="' + n[0] + '" cy="' + n[1] + '" r="1.3"/><text x="' + (n[0] + 2) + '" y="' + (n[1] + 1) + '">' + n[2] + '</text></g>'; });
+    var line = d.night === 1 ? '<polyline class="trace dh" id="tr" points="' + pts(d.path) + '"/>' : '<polyline class="trace" id="tr" points="' + pts(d.path) + '"/>' + (d.night ? '<polyline class="trace dh" id="tr2" points="' + pts(d.night) + '"/>' : '');
+    M.innerHTML = g + line + '<circle class="dot" id="dot" r="1.1" cx="' + NODES[d.path[0]][0] + '" cy="' + NODES[d.path[0]][1] + '"/>';
+    draw(document.getElementById('tr'), 2600, d.path, function () {
+      var t2 = document.getElementById('tr2'); if (t2) draw(t2, 1800, d.night, done); else done();
+    });
+    count(d.total, 2400);
+    document.getElementById('cap').classList.remove('on');
+    function done() {
+      if (d !== DAYS[v]) return;
+      document.getElementById('cap').textContent = d.cap; document.getElementById('cap').classList.add('on');
+      if (v === 'C') later(2600, function () { // one more step, while she's looking
+        var n = document.getElementById('n'); n.firstChild.nodeValue = '413'; n.classList.remove('bump'); void n.offsetWidth; n.classList.add('bump');
+        document.getElementById('bl').textContent = 'Bedtime 23:10 · woke 7:02 · steps at —:— · 413';
+        document.getElementById('cap').textContent = 'The phone is on the desk. Nobody is holding it. 413.';
+      });
+    }
+    document.getElementById('bd').innerHTML = BOARD.map(function (b) { return '<div class="' + (b[3] ? 'me' : '') + '"><i style="background-image:url(' + P + b[0] + '.webp)"></i>' + b[1] + '<b>' + (b[3] ? d.total.toLocaleString('en-US') : b[2]) + '</b></div>'; }).join('');
+  }
+  function draw(el, ms, path, fn) {
+    var len = el.getTotalLength(), dot = document.getElementById('dot'), dashed = el.classList.contains('dh'), g = gen;
+    function fin() { if (dashed) { el.style.strokeDasharray = '1.6 1.2'; } else el.style.strokeDashoffset = 0; mark(path); fn && fn(); }
+    if (RM.matches) { var e = el.getPointAtLength(len); dot.setAttribute('cx', e.x); dot.setAttribute('cy', e.y); fin(); return; }
+    el.style.strokeDasharray = len + ' ' + len; el.style.strokeDashoffset = len;
+    var t0 = performance.now();
+    (function step(t) {
+      if (g !== gen) return;
+      var k = Math.min(1, (t - t0) / ms), p = el.getPointAtLength(len * k);
+      dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y);
+      el.style.strokeDashoffset = len * (1 - k);
+      if (k < 1) requestAnimationFrame(step); else fin();
+    })(t0);
+  }
+  function mark(path) { M.querySelectorAll('.node').forEach(function (n) { if (path.indexOf(n.dataset.n) >= 0) n.classList.add('on'); }); }
+  document.getElementById('cv').addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (!b) return; v = b.dataset.v; this.querySelectorAll('[data-v]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); paint(); });
+  paint();
+})();
+</script>
+</body>
+</html>

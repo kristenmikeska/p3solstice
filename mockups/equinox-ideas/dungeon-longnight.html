@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Long Night</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Solstice, Tartarus. An optional short run once a month, the night after a full moon:
+     seven dream floors of Tartarus, and at every landing three S.E.E.S. members each hold out a gift for the night (a small rule
+     change). Gifts stack; two members who fight well together unlock a duo gift. At dawn everything fades but one gift, which
+     Solar keeps as a Revelation card. Inspiration: the god-gift picks of an underworld roguelike and the path maps of deckbuilder
+     roguelikes (mechanic only). Look: Solstice's real game palette (pink and black, Kat's Oct 31 rule), not the Dawn mockup's
+     indigo and gold. Spoiler-free. Art used as itself: S.E.E.S. faces, Tartarus backdrops, a Solstice Shadow. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+/* Solstice: the game's own pink and black (game.css --pink #ff4f9e, --night #14070f) */
+:root { --ink: #0b0408; --deep: #14070f; --blood: #2a0f22; --clot: #4a1838; --crim: #b0306e; --red: #ff4f9e; --red2: #ff8fc4; --bone: #fff4f9; --ash: #b39aa8; }
+.bg { position: absolute; inset: -2%; background: url(../../assets/femc/bg/tartarus-scene.webp) center / cover; filter: brightness(.3) saturate(.6) hue-rotate(-20deg); }
+.bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20, 7, 15, .9), transparent 40%, rgba(20, 7, 15, .85)); }
+.ghostw { position: absolute; z-index: 1; right: -2cqw; top: -3cqh; font: italic 900 26cqh/.8 var(--loud); text-transform: uppercase; color: rgba(255, 79, 158, .06); pointer-events: none; white-space: nowrap; }
+/* the floor path */
+.path { position: absolute; z-index: 5; left: 2.4cqw; top: 6cqh; bottom: 6cqh; width: 11cqw; display: flex; flex-direction: column-reverse; justify-content: space-between; align-items: center; }
+.path::before { content: ""; position: absolute; left: 50%; top: 2cqh; bottom: 2cqh; width: .3cqw; background: repeating-linear-gradient(var(--clot) 0 1.2cqh, transparent 1.2cqh 2cqh); transform: translateX(-50%); }
+.fl { position: relative; width: 7cqh; height: 7cqh; display: grid; place-items: center; background: var(--deep); border: .3cqh solid var(--clot); transform: rotate(45deg);
+  font: italic 900 2.4cqh/1 var(--loud); color: var(--ash); transition: background .3s, border-color .3s, transform .4s var(--tick); }
+.fl span { transform: rotate(-45deg); }
+.fl small { position: absolute; left: 120%; top: 50%; transform: rotate(-45deg) translate(-10%, -150%); white-space: nowrap; font: 600 1.5cqh/1 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--ash); }
+.fl.done { background: var(--clot); border-color: var(--crim); color: var(--bone); }
+.fl.now { background: var(--red); border-color: var(--bone); color: var(--ink); transform: rotate(45deg) scale(1.2); box-shadow: 0 0 3cqh rgba(255, 79, 158, .6); }
+.fl.boss { width: 9cqh; height: 9cqh; }
+/* the three gifts */
+.mid { position: absolute; z-index: 6; left: 16cqw; right: 27cqw; top: 5cqh; bottom: 5cqh; display: flex; flex-direction: column; }
+.mid h3 { margin: 0; font: italic 900 6cqh/.9 var(--loud); text-transform: uppercase; }
+.mid h3 span { color: var(--red); }
+.mid .sub { margin: .8cqh 0 2cqh; font: 500 2.2cqh/1.3 var(--body); color: var(--ash); }
+.gifts { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4cqw; min-height: 0; }
+.g { position: relative; display: flex; flex-direction: column; padding: 0 0 1.6cqh; background: linear-gradient(170deg, var(--blood), var(--deep) 60%); border: .25cqh solid var(--clot);
+  clip-path: polygon(0 0, 100% 0, 100% 94%, 92% 100%, 0 100%); text-align: left; overflow: hidden; opacity: 0; transform: translateY(5cqh) rotate(2deg);
+  transition: opacity .3s, transform .5s var(--spring), border-color .15s; }
+.gifts.on .g { opacity: 1; transform: none; } .gifts.on .g:nth-child(2) { transition-delay: .09s; } .gifts.on .g:nth-child(3) { transition-delay: .18s; }
+.g:hover, .g:focus-visible { border-color: var(--red); transform: translateY(-1.2cqh); }
+.g .face { position: relative; height: 46%; overflow: hidden; background: radial-gradient(circle at 50% 80%, var(--crim), transparent 70%); }
+.g .face img { position: absolute; left: 50%; top: 4%; width: 92%; transform: translateX(-50%); }
+.g .who { position: absolute; left: 0; bottom: 1cqh; padding: .4cqh 1cqw; background: var(--bone); color: var(--ink); font: italic 900 2cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; }
+.g .rar { position: absolute; right: .8cqw; top: .8cqh; font: italic 800 1.5cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--red2); }
+.g h4 { margin: 1.4cqh 1.2cqw .6cqh; font: italic 900 3.4cqh/.95 var(--loud); text-transform: uppercase; color: var(--red2); }
+.g p { margin: 0 1.2cqw; font: 500 2.1cqh/1.3 var(--body); color: #f0dce6; }
+.g .duo { margin: auto 1.2cqw 0; font: italic 700 1.7cqh/1.2 var(--body); color: var(--ash); }
+.g.taken { animation: take .55s var(--swing) forwards; }
+@keyframes take { to { transform: translate(40cqw, -10cqh) scale(.3) rotate(10deg); opacity: 0; } }
+/* the stack */
+.side { position: absolute; z-index: 6; right: 2.4cqw; top: 5cqh; bottom: 5cqh; width: 22cqw; display: flex; flex-direction: column; gap: .8cqh; }
+.side h5 { margin: 0 0 .4cqh; font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--red); }
+.held { display: flex; flex-direction: column; gap: .6cqh; overflow: hidden; }
+.held div { display: flex; align-items: center; gap: .8cqw; padding: .6cqh .8cqw; background: rgba(20, 7, 15, .85); border-left: .4cqw solid var(--crim); font: 600 1.9cqh/1.15 var(--body); animation: in .4s var(--spring); }
+.held div.duo { border-left-color: var(--bone); background: linear-gradient(90deg, var(--crim), var(--deep)); }
+.held img { width: 4cqh; height: 4cqh; object-fit: cover; object-position: 50% 10%; border-radius: 50%; flex: none; }
+.held div small { display: block; font-weight: 500; color: var(--ash); }
+@keyframes in { from { transform: translateX(4cqw); opacity: 0; } }
+.duos { margin-top: auto; padding-top: 1cqh; border-top: .2cqh dashed var(--clot); font: 500 1.7cqh/1.35 var(--body); color: var(--ash); }
+.duos b { color: var(--bone); }
+.duos .lit { color: var(--red2); }
+/* dawn */
+.dawn { position: absolute; inset: 0; z-index: 20; display: none; place-items: center; background: radial-gradient(ellipse at 50% 110%, rgba(255, 143, 196, .55), rgba(20, 7, 15, .96) 65%); text-align: center; padding: 4cqh 4cqw; }
+.frame.end .dawn { display: grid; animation: fade .9s ease-out; }
+@keyframes fade { from { opacity: 0; } }
+.dawn h3 { margin: 0; font: italic 900 9cqh/.9 var(--loud); text-transform: uppercase; }
+.dawn p { margin: 1.4cqh auto 2.4cqh; max-width: 60cqw; font: 500 2.4cqh/1.4 var(--body); color: #f0dce6; }
+.keep { display: flex; flex-wrap: wrap; justify-content: center; gap: .8cqw; max-width: 80cqw; }
+.keep button { padding: 1cqh 1.4cqw; background: var(--deep); border: .2cqh solid var(--clot); font: 600 2cqh/1.2 var(--body); transition: opacity .6s, background .15s; }
+.keep button:hover, .keep button:focus-visible { background: var(--red); color: var(--ink); }
+.keep.picked button:not(.k) { opacity: .08; }
+.keep button.k { background: var(--bone); color: var(--ink); }
+.dawn .out { margin-top: 2cqh; min-height: 3cqh; font: italic 700 2.2cqh/1.3 var(--body); color: var(--red2); }
+.dawn .again { margin-top: 1.4cqh; font: italic 800 2cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--bone); text-decoration: underline; }
+.bossart { position: absolute; z-index: 4; right: 26cqw; bottom: 0; height: 70cqh; opacity: 0; filter: drop-shadow(0 0 4cqh rgba(255, 79, 158, .5)) brightness(.8); transition: opacity .6s; max-width: none; }
+.frame.atboss .bossart { opacity: .9; }
+@media (max-width: 720px) {
+  .path { left: 0; right: 0; top: 1.6cqh; bottom: auto; width: auto; height: 7cqh; flex-direction: row; padding: 0 5cqw; }
+  .path::before { left: 4cqw; right: 4cqw; top: 50%; bottom: auto; width: auto; height: .3cqh; transform: none; background: repeating-linear-gradient(90deg, var(--clot) 0 1.2cqh, transparent 1.2cqh 2cqh); }
+  .fl { width: 4.4cqh; height: 4.4cqh; font-size: 1.8cqh; } .fl.boss { width: 5.4cqh; height: 5.4cqh; } .fl small { display: none; }
+  .mid { left: 3cqw; right: 3cqw; top: 11cqh; bottom: 27cqh; } .mid h3 { font-size: 4cqh; } .mid .sub { font-size: 1.8cqh; margin-bottom: 1cqh; }
+  .gifts { gap: 1.6cqw; } .g h4 { font-size: 2.2cqh; } .g p { font-size: 1.55cqh; } .g .duo { display: none; } .g .who { font-size: 1.5cqh; }
+  .side { left: 3cqw; right: 3cqw; top: auto; bottom: 2cqh; width: auto; height: 23cqh; } .held div { font-size: 1.6cqh; } .duos { font-size: 1.4cqh; }
+  .ghostw { display: none; } .bossart { right: 0; height: 40cqh; bottom: 30cqh; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Solstice · demo 61 · Tartarus</span>
+  <h1>The long <span>night</span></h1>
+  <p>Once a month, the night after the full moon, Tartarus dreams. Seven short floors; at each landing three of S.E.E.S. hold out a gift for the night. Build something silly and strong, beat what waits at the top, and at dawn keep one.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F">
+    <i class="bg"></i><span class="ghostw">Long night</span>
+    <img class="bossart" src="../../assets/femc/battle/art/shadows/sx-twelve-oclock.webp" alt="">
+    <div class="path" id="path"></div>
+    <div class="mid">
+      <h3 id="h">Floor <span>1</span></h3>
+      <div class="sub" id="sub"></div>
+      <div class="gifts" id="gifts"></div>
+    </div>
+    <div class="side">
+      <h5>Tonight's gifts</h5>
+      <div class="held" id="held"></div>
+      <div class="duos" id="duos"></div>
+    </div>
+    <div class="dawn"><div>
+      <h3>Dawn</h3>
+      <p>The dream floors fold away and the gifts go with them, all but one. Solar keeps it as a Revelation card.</p>
+      <div class="keep" id="keep"></div>
+      <div class="out" id="out" aria-live="polite"></div>
+      <button type="button" class="again" id="again">Another night</button>
+    </div></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl"><span class="lbl">Run</span><button type="button" id="restart">Start over</button><button type="button" id="skip">Skip to the top</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>A side mode, never required: about fifteen minutes, offered at the Tartarus entrance the night after each full moon (twelve a year). Levels, gear and Personas are Solar's real ones; only the gifts are temporary. Fights on the dream floors are short (one wave), so the run is mostly picks.</p>
+    <ul>
+      <li><b class="opt">1</b><strong>Gifts.</strong> Each member has a small pool of rule changes that sound like them: Junpei's crits, Mitsuru's All-Outs, Fuuka's maps, Koromaru's nose. A member's best gift is offered only at a high link rank.</li>
+      <li><b class="opt">2</b><strong>Duo gifts.</strong> Holding gifts from two members who belong together (Yukari and Junpei bickering, Ken and Koromaru) lights a duo gift that's stronger than either.</li>
+      <li><b class="opt">3</b><strong>Dawn.</strong> Keep one gift as a Revelation card (the card system exists), so every night leaves something. The year's twelve nights could each have a different Shadow at the top.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none needed (S.E.E.S. faces, Tartarus backdrops, existing Shadows). Optional: a dream-floor backdrop (Tartarus melting into a pink sky, 1), and a gift card face per member (8, a pose holding something out, transparent).</p>
+    <p><strong>Code: large.</strong> A new run screen (path, gift picks, the stack), about 30 gifts as modifiers the engine already understands (passives, start buffs, map reveals), a run kind in the handoff (like the Velvet Trials' `trial`), and the keep-one reward into the card list. No story or link changes.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Once a month after the full moon, or any night from the Velvet Room?<br>2. Searchers too (Haechan, Jungwon, Minji, Jihoon gifts once they've joined), or S.E.E.S. only?<br>3. Should losing a run cost anything, or just end it?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var P = '../../assets/femc/portraits/';
+  var M = {
+    yukari: ['Yukari', 'yukari/neutral', [['Featherfall', 'The first hit on Solar each fight misses.'], ['Second Wind', 'Heal 10% of HP after every fight.'], ['Sharp Eye', 'Wind skills cost no SP after a One More.']]],
+    junpei: ['Junpei', 'junpei/happy', [['Big Swing', 'Physical critical hits deal +25%.'], ['Pep Talk', 'Every fight starts with the party’s attack up.'], ['Pinch Hitter', 'Below 30% HP, the next attack is a sure critical.']]],
+    akihiko: ['Akihiko', 'akihiko/serious', [['Roadwork', 'An extra action in the first round.'], ['Counterpunch', '20% chance to hit back when struck.'], ['Thunderclap', 'Electric hits shock twice as often.']]],
+    mitsuru: ['Mitsuru', 'mitsuru/neutral', [['Executive Order', 'All-Out Attacks deal +30%.'], ['Cold Open', 'The first Ice spell each fight always freezes.'], ['Composure', 'Nobody can be panicked or charmed.']]],
+    fuuka: ['Fuuka', 'fuuka/happy', [['Map Ahead', 'Every floor’s rooms are shown from the start.'], ['Weak Point', 'Every weakness is known before the first hit.'], ['Soft Voice', '+5 SP for everyone on each new floor.']]],
+    koromaru: ['Koromaru', 'koromaru/happy', [['Good Nose', 'A chest on every floor.'], ['Loyal', 'Once a fight, he barks a warning and the hit on Solar misses.'], ['Fire Fang', 'Fire hits deal +20%.']]],
+    aigis: ['Aigis', 'aigis/neutral', [['Plating', 'The party takes 15% less damage.'], ['Lock-On', 'Attacks never miss.'], ['Overdrive', 'Once tonight, two actions a turn for three turns.']]],
+    ken: ['Ken', 'ken/happy', [['Hustle', 'The party moves first in every fight.'], ['First Aid', 'A free heal at every landing.'], ['Spear Rush', 'Attacks go through guards.']]]
+  };
+  var DUOS = [
+    ['yukari', 'junpei', 'Bickering', 'Both their gifts count double while both are standing.'],
+    ['akihiko', 'mitsuru', 'Old Team', 'The first knock-down each fight is an automatic All-Out.'],
+    ['ken', 'koromaru', 'Walkies', 'Every chest has a second thing in it.'],
+    ['fuuka', 'aigis', 'Clear Signal', 'Shadows are knocked down by their weakness for two rounds.']
+  ];
+  var ROOMS = ['Shadows', 'A chest', 'Shadows', 'A quiet corner', 'Shadows', 'Shadows', 'The top'];
+  var floor = 0, held = [], offered = [], seed = 1, busy = false;
+  var F = document.getElementById('F'), gifts = document.getElementById('gifts');
+  function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+  function path() {
+    var h = ''; for (var i = 0; i < 7; i++) h += '<div class="fl' + (i === 6 ? ' boss' : '') + (i < floor ? ' done' : '') + (i === floor ? ' now' : '') + '"><span>' + (i === 6 ? '★' : i + 1) + '</span><small>' + ROOMS[i] + '</small></div>';
+    document.getElementById('path').innerHTML = h;
+  }
+  function stack() {
+    var have = held.map(function (g) { return g.m; });
+    var hs = held.map(function (g) { return '<div><img src="' + P + M[g.m][1] + '.webp" alt=""><span>' + g.n + '<small>' + M[g.m][0] + '</small></span></div>'; });
+    var ds = DUOS.map(function (d) {
+      var on = have.indexOf(d[0]) > -1 && have.indexOf(d[1]) > -1;
+      if (on) hs.push('<div class="duo"><span>★ ' + d[2] + '<small>' + d[3] + '</small></span></div>');
+      return '<span class="' + (on ? 'lit' : '') + '"><b>' + d[2] + '</b> ' + M[d[0]][0] + ' + ' + M[d[1]][0] + '</span>';
+    });
+    document.getElementById('held').innerHTML = hs.join('') || '<div><span>Nothing yet.<small>Pick a gift at each landing.</small></span></div>';
+    document.getElementById('duos').innerHTML = 'Duo gifts: ' + ds.join(' · ');
+  }
+  function deal() {
+    path(); stack();
+    if (floor >= 6) { top(); return; }
+    document.getElementById('h').innerHTML = 'Floor <span>' + (floor + 1) + '</span>';
+    document.getElementById('sub').textContent = 'Ahead: ' + ROOMS[floor].toLowerCase() + '. Three of them have something for you.';
+    var ids = Object.keys(M), pick = [];
+    while (pick.length < 3) { var m = ids[Math.floor(rnd() * ids.length)]; if (pick.indexOf(m) < 0) pick.push(m); }
+    offered = pick.map(function (m) { var g = M[m][2][Math.floor(rnd() * 3)]; return { m: m, n: g[0], d: g[1] }; });
+    gifts.classList.remove('on');
+    gifts.innerHTML = offered.map(function (g, i) {
+      var duo = DUOS.filter(function (d) { return d.indexOf(g.m) > -1 && d.indexOf(g.m) < 2; })[0], partner = duo ? (duo[0] === g.m ? duo[1] : duo[0]) : '';
+      return '<button type="button" class="g" data-i="' + i + '"><span class="face"><img src="' + P + M[g.m][1] + '.webp" alt=""><span class="who">' + M[g.m][0] + '</span></span>' +
+        '<span class="rar">' + (i === 1 && floor > 2 ? 'Rank 9 gift' : 'Gift') + '</span><h4>' + g.n + '</h4><p>' + g.d + '</p>' + (partner ? '<span class="duo">Duo with ' + M[partner][0] + '</span>' : '') + '</button>';
+    }).join('');
+    requestAnimationFrame(function () { requestAnimationFrame(function () { gifts.classList.add('on'); busy = false; }); });
+  }
+  function top() {
+    F.classList.add('atboss');
+    document.getElementById('h').innerHTML = 'The <span>top</span>';
+    document.getElementById('sub').textContent = 'Twelve O’Clock is waiting. With ' + held.length + ' gifts, it doesn’t stand a chance. (Fight plays here.)';
+    gifts.innerHTML = '<button type="button" class="g" id="win" style="opacity:1;transform:none;grid-column:2"><span class="face"></span><h4>Fight</h4><p>One wave, the night’s gifts on.</p></button>';
+  }
+  function dawn() {
+    F.classList.add('end');
+    document.getElementById('keep').innerHTML = held.map(function (g, i) { return '<button type="button" data-k="' + i + '">' + g.n + ' · ' + M[g.m][0] + '</button>'; }).join('');
+    document.getElementById('keep').classList.remove('picked'); document.getElementById('out').textContent = '';
+  }
+  function start() { floor = 0; held = []; seed = (Date.now() % 1000) + 7; F.className = 'frame'; deal(); }
+  gifts.addEventListener('click', function (e) {
+    if (e.target.closest('#win')) { dawn(); return; }
+    var b = e.target.closest('.g'); if (!b || busy) return; busy = true;
+    var g = offered[+b.dataset.i]; held.push(g); b.classList.add('taken');
+    setTimeout(function () { floor++; deal(); }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 520);
+  });
+  document.getElementById('keep').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-k]'); if (!b || this.classList.contains('picked')) return;
+    b.classList.add('k'); this.classList.add('picked');
+    var g = held[+b.dataset.k];
+    document.getElementById('out').textContent = 'Kept: a ' + g.n + ' card (' + M[g.m][0] + '). The rest go pale and come apart like paper in the light.';
+  });
+  document.getElementById('again').addEventListener('click', start);
+  document.getElementById('restart').addEventListener('click', start);
+  document.getElementById('skip').addEventListener('click', function () {
+    var ids = Object.keys(M); while (held.length < 6) { var m = ids[held.length]; held.push({ m: m, n: M[m][2][0][0], d: M[m][2][0][1] }); }
+    floor = 6; F.className = 'frame'; deal();
+  });
+  start();
+})();
+</script>
+</body>
+</html>

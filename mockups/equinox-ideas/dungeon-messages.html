@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>On the Wall</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Equinox, the Well (side-on walk). Chalk messages on the Well's walls, left by "whoever came
+     down before", with a count of how many found them helpful. Three versions: A helpful, until they aren't (the most helpful one
+     is the wrong one), B in Solar's own handwriting, about floors she hasn't reached yet, C it answers (Solar writes a message from
+     word lists; on the next floor something has written back under it). Inspiration: the player-left floor messages of a
+     notoriously hard dark-fantasy action series, turned in-world (mechanic only; no online part). Spoiler-free: no plot, only mood.
+     Art used as itself: Solar's walk and phone-light frames, a Well backdrop. Chalk font: Caveat (Google Fonts). No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.wall { position: absolute; z-index: 1; top: 0; bottom: 0; left: 0; width: 400cqw; background: url(../../assets/femc/bg/eqx-well-lockers.webp) 0 40% / 100cqw auto repeat-x; filter: brightness(.55) saturate(.6);
+  transition: transform 1.4s var(--swing); }
+.floor { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 14cqh; background: linear-gradient(transparent, rgba(10, 3, 4, .95) 40%); }
+.msgs { position: absolute; z-index: 3; top: 0; bottom: 0; left: 0; width: 400cqw; transition: transform 1.4s var(--swing); }
+.m { position: absolute; top: 20cqh; width: 40cqw; transform: translateX(-50%) rotate(var(--r, -3deg)); text-align: center; font: 700 7cqh/1 "Caveat", cursive; color: rgba(246, 239, 233, .92);
+  text-shadow: 0 0 .4cqh rgba(246, 239, 233, .4); filter: url(#chalk); opacity: .04; transition: opacity .8s; }
+.m.lit { opacity: 1; }
+.m.mine { color: #f0d6d0; font-weight: 500; letter-spacing: .02em; }
+.m.wet { color: var(--red2); }
+.m .reply { display: block; margin-top: 1.4cqh; font-size: .7em; color: var(--red2); transform: rotate(4deg) translateX(4cqw); opacity: 0; transition: opacity 1.6s 1s; }
+.m.lit .reply { opacity: 1; }
+.m .rate { display: inline-flex; gap: .8cqw; margin-top: 2cqh; font: 600 1.8cqh/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--ash); filter: none; }
+.m .rate button { padding: .5cqh .8cqw; border: .15cqh solid var(--clot); background: rgba(10, 3, 4, .7); }
+.m .rate button:hover, .m .rate button[aria-pressed="true"] { background: var(--red); color: var(--ink); }
+.light { position: absolute; z-index: 4; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 30cqw 46cqh at 56% 44%, transparent 0, rgba(10, 3, 4, .6) 60%, rgba(5, 1, 2, .97) 100%); animation: flick 5s steps(1) infinite; }
+@keyframes flick { 0%, 92%, 96% { opacity: 1; } 94% { opacity: .85; } }
+.solar { position: absolute; z-index: 5; left: 36cqw; bottom: 6cqh; height: 50cqh; width: auto; max-width: none; }
+.hud { position: absolute; z-index: 10; left: 2.4cqw; top: 2.4cqh; right: 2.4cqw; display: flex; justify-content: space-between; gap: 2cqw; align-items: flex-start; }
+.hud .fl { font: italic 900 4cqh/1 var(--loud); letter-spacing: .08em; } .hud .fl small { display: block; font: 600 1.6cqh/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--ash); margin-top: .4cqh; }
+.nav { max-width: 44cqw; padding: 1cqh 1.4cqw; background: rgba(18, 4, 6, .9); border-left: .4cqw solid var(--red); font: 500 2.2cqh/1.3 var(--body); opacity: 0; transition: opacity .3s; }
+.nav.on { opacity: 1; } .nav b { display: block; font: italic 900 1.7cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--red2); margin-bottom: .4cqh; }
+.walk { position: absolute; z-index: 10; right: 2.4cqw; bottom: 3cqh; display: flex; gap: .8cqw; }
+.walk button { padding: 1.2cqh 1.8cqw 1cqh; background: rgba(10, 3, 4, .85); border: .2cqh solid var(--crim); font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .16em; text-transform: uppercase; }
+.walk button:hover, .walk button:focus-visible { background: var(--bone); color: var(--ink); }
+.walk button[disabled] { opacity: .3; cursor: default; }
+.write { position: absolute; z-index: 12; left: 50%; bottom: 14cqh; transform: translateX(-50%); display: none; flex-wrap: wrap; justify-content: center; align-items: center; gap: .8cqw; padding: 1.4cqh 1.6cqw; background: rgba(10, 3, 4, .92); border: .2cqh dashed var(--crim); }
+.write.on { display: flex; }
+.write span { font: italic 800 2.2cqh/1 var(--loud); letter-spacing: .16em; text-transform: uppercase; color: var(--ash); }
+.write select, .write button { font: 600 2.2cqh/1 var(--body); padding: .7cqh .8cqw; background: var(--deep); color: var(--bone); border: .15cqh solid var(--clot); }
+.write button { background: var(--red); color: var(--ink); font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; }
+@media (max-width: 720px) {
+  .m { top: 22cqh; width: 80cqw; font-size: 5cqh; } .solar { left: 22cqw; height: 34cqh; bottom: 10cqh; }
+  .nav { max-width: 60cqw; font-size: 1.8cqh; } .write { left: 3cqw; right: 3cqw; transform: none; bottom: 12cqh; } .write select { font-size: 1.8cqh; }
+  .light { background: radial-gradient(ellipse 50cqw 40cqh at 50% 44%, transparent 0, rgba(10, 3, 4, .6) 60%, rgba(5, 1, 2, .97) 100%); }
+}
+@media (prefers-reduced-motion: reduce) { .light { animation: none; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="chalk"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/><feComposite operator="in" in2="SourceGraphic"/></filter></svg>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 65 · the Well</span>
+  <h1>On the <span>wall</span></h1>
+  <p>Somebody came down here before. They left chalk on the walls, little tips for whoever's next, and a tally of how many people found each one useful. Walk along with the phone light and read them.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F">
+    <i class="wall" id="wall"></i>
+    <div class="msgs" id="msgs"></div>
+    <i class="floor"></i>
+    <img class="solar" id="sol" src="../../assets/femc/equinox/art/walk/solar-light-0.webp" alt="Solar">
+    <i class="light"></i>
+    <div class="hud"><div class="fl" id="fl">B17F<small>The Lockers</small></div><div class="nav" id="nav"><b>Fuuka</b><span></span></div></div>
+    <div class="write" id="write"><span>Write</span><select id="w1"></select><select id="w2"></select><button type="button" id="leave">Leave it</button></div>
+    <div class="walk"><button type="button" id="back">‹ Back</button><button type="button" id="fwd">Walk on ›</button></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cv"><span class="lbl">The messages</span>
+    <button type="button" data-v="A" aria-pressed="true">A · Helpful, until</button><button type="button" data-v="B" aria-pressed="false">B · Her handwriting</button><button type="button" data-v="C" aria-pressed="false">C · It answers</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>Chalk on the Well's walls, found as Solar walks past with her light (the side-on walk). Most are just useful: a chest ahead, a weak point, a lamp. Some floors have a little run of them that turns. Arrow keys or the buttons walk.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>Helpful, until they aren't.</strong> Real tips with real tallies; the last in a run is wrong, and it's the one with the most "helpful" marks.</li>
+      <li><b class="opt">B</b><strong>Her handwriting.</strong> Fuuka recognises it. They're signed S. and dated days that haven't happened yet. They're always right, which is worse.</li>
+      <li><b class="opt">C</b><strong>It answers.</strong> Solar can leave one message per floor from word lists (no free typing). On a later floor, something has written back under it, twisting what she said.</li>
+    </ul>
+    <p>Rating a message (helpful / not) does nothing in the demo; in the game it could feed the tally in C's replies ("you didn't like my last one").</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none needed (chalk is drawn text; Solar's walk frames). Optional, 2: a chalk-scrawl overlay texture, and a "smeared hand" stamp for B.</p>
+    <p><strong>Code: small to medium.</strong> Message spots as a new decoration on the walk's floor strips (walk.js already places doors and lamps along a strip); about 60 messages as data, grouped in runs; B's dates read the calendar; C keeps Solar's messages in the Equinox save and picks a reply template.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. A, B or C, or all three with B and C rare?<br>2. Should the tips be really useful (a reason to read them), or mostly mood?<br>3. Can party members' handwriting show up too (Jungwon's neat print, Haechan's doodles)?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var D = {
+    A: { fl: ['B17F', 'The Lockers'], m: [
+      ['Lamp ahead →', 41, ''], ['Weak to fire. Trust me', 88, ''], ['Chest behind the third locker', 132, ''], ['DONT open the third locker', 412, 'wet']
+    ], nav: ['Someone left these. They’ve been right so far.', 'A lot of people liked that one.', 'Solar, the third locker… the tally keeps going up while we watch.'] },
+    B: { fl: ['B17F', 'The Lockers'], m: [
+      ['Count the party twice. — S. 11/14', 0, 'mine'], ['The lamp lies. Rest at the second one. — S. 11/21', 0, 'mine'], ['Don’t let him go first on B23F. — S. 12/2', 0, 'mine'], ['I’m sorry I didn’t wait for you. — S.', 0, 'mine']
+    ], nav: ['Solar… that’s your handwriting.', 'That date hasn’t happened yet.', 'Who’s “him”? Never mind. Just… don’t.'] },
+    C: { fl: ['B17F', 'The Lockers'], m: [
+      ['Leave a message for the next one', 0, ''], ['', 0, 'mine'], ['', 0, 'mine'], ['', 0, 'mine']
+    ], nav: ['There’s chalk on the floor. You could leave one.', 'It’s still there. And something under it.', 'It writes back faster now.'] }
+  };
+  var T1 = ['___ ahead', 'Be wary of ___', 'Don’t trust ___', 'Try ___', 'No ___ here'];
+  var T2 = ['the light', 'the stairs', 'the lockers', 'counting', 'the quiet', 'running', 'her'];
+  var REPLY = { 0: function (w) { return w + ' behind'; }, 1: function (w) { return w + ' is wary of you'; }, 2: function (w) { return 'trust ' + w; }, 3: function (w) { return 'it tried ' + w + '. it’s still trying'; }, 4: function (w) { return w + ' was here. you were late'; } };
+  var v = 'A', at = 0, moving = false, mine = null, T = [];
+  var $ = function (id) { return document.getElementById(id); }, RM = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var W = '../../assets/femc/equinox/art/walk/solar-';
+  $('w1').innerHTML = T1.map(function (t, i) { return '<option value="' + i + '">' + t + '</option>'; }).join('');
+  $('w2').innerHTML = T2.map(function (t) { return '<option>' + t + '</option>'; }).join('');
+  var X = function (i) { return 60 + i * 80; };
+  function build() {
+    var d = D[v];
+    $('msgs').innerHTML = d.m.map(function (m, i) {
+      var txt = m[0];
+      if (v === 'C' && i > 0) txt = mine ? mine.text : '';
+      var reply = v === 'C' && i > 0 && mine ? '<span class="reply">' + (i === 1 ? REPLY[mine.t](mine.w) : i === 2 ? REPLY[mine.t](mine.w).toUpperCase() : 'we liked your last one') + '</span>' : '';
+      var rate = m[1] ? '<span class="rate"><button type="button" aria-pressed="false">Helpful · ' + m[1] + '</button><button type="button" aria-pressed="false">Not</button></span>' : '';
+      return '<div class="m ' + m[2] + '" style="left:' + X(i) + 'cqw;--r:' + ((i % 2 ? 3 : -3) + i) + 'deg">' + txt + reply + (rate ? '<br>' + rate : '') + '</div>';
+    }).join('');
+    $('fl').innerHTML = d.fl[0] + '<small>' + d.fl[1] + '</small>';
+  }
+  function nav(t) { $('nav').classList.toggle('on', !!t); if (t) $('nav').querySelector('span').textContent = t; }
+  function go(n, instant) {
+    at = n; var off = 'translateX(' + (-X(n) + 60) + 'cqw)';
+    $('wall').style.transform = $('msgs').style.transform = off;
+    if (instant) { $('wall').style.transition = $('msgs').style.transition = 'none'; requestAnimationFrame(function () { $('wall').style.transition = $('msgs').style.transition = ''; }); }
+    $('back').disabled = n === 0; $('fwd').disabled = n === 3 || (v === 'C' && !mine && n === 0);
+    $('msgs').querySelectorAll('.m').forEach(function (m) { m.classList.remove('lit'); });
+    walkAnim(instant ? 0 : 1400, function () {
+      var m = $('msgs').children[n]; m.classList.add('lit');
+      if (v === 'A' && n === 3) { var b = m.querySelector('.rate button'); var c = 412; T.push(setInterval(function () { c += 1 + Math.floor(Math.random() * 3); b.textContent = 'Helpful · ' + c; }, 700)); }
+      var lines = D[v].nav; nav(n === 0 ? lines[0] : n === 3 ? lines[2] : n === 2 ? lines[1] : '');
+      $('write').classList.toggle('on', v === 'C' && n === 0 && !mine);
+      if (v === 'C' && n > 0) $('fl').innerHTML = 'B' + (17 + n * 3) + 'F<small>' + ['', 'The Steps', 'The Water', 'Further'][n] + '</small>';
+    });
+  }
+  function walkAnim(ms, done) {
+    T.forEach(function (t) { clearTimeout(t); clearInterval(t); }); T = [];
+    if (!ms || RM.matches) { $('sol').src = W + 'light-0.webp'; done(); return; }
+    moving = true; var k = 0, sol = $('sol');
+    var iv = setInterval(function () { sol.src = W + 'walk-' + (k++ % 6) + '.webp'; }, 110); T.push(iv);
+    T.push(setTimeout(function () { clearInterval(iv); sol.src = W + 'light-0.webp'; moving = false; done(); }, ms));
+  }
+  function reset() { mine = null; build(); go(0, true); }
+  $('fwd').addEventListener('click', function () { if (!moving && at < 3) go(at + 1); });
+  $('back').addEventListener('click', function () { if (!moving && at > 0) go(at - 1); });
+  document.addEventListener('keydown', function (e) {
+    if (e.target.closest('select')) return;
+    if (e.key === 'ArrowRight' && !$('fwd').disabled) { e.preventDefault(); $('fwd').click(); }
+    if (e.key === 'ArrowLeft' && !$('back').disabled) { e.preventDefault(); $('back').click(); }
+  });
+  $('leave').addEventListener('click', function () {
+    var t = +$('w1').value, w = $('w2').value; mine = { t: t, w: w, text: T1[t].replace('___', w) };
+    var m = $('msgs').children[0]; m.innerHTML = mine.text; m.classList.add('mine');
+    build(); $('msgs').children[0].innerHTML = mine.text; $('msgs').children[0].classList.add('lit', 'mine');
+    $('write').classList.remove('on'); nav('Okay. Let’s keep going.'); $('fwd').disabled = false;
+  });
+  $('msgs').addEventListener('click', function (e) { var b = e.target.closest('.rate button'); if (b) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); });
+  $('cv').addEventListener('click', function (e) {
+    var t = e.target.closest('[data-v]'); if (!t) return; v = t.dataset.v;
+    this.querySelectorAll('[data-v]').forEach(function (x) { x.setAttribute('aria-pressed', x === t); }); reset();
+  });
+  reset();
+})();
+</script>
+</body>
+</html>

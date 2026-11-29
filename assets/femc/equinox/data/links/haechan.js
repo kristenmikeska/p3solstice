@@ -1612,7 +1612,8 @@
       { s: 'haechan', f: 'neutral', t: "So I was sitting here thinking. The fourth bar. I've got it open in the machine upstairs. A rest, like you said. Or a hole, like it said. Depends who's looking at it." },
       { n: "He didn't ask her. She watched him not ask her. It went through his whole body, not asking: the jaw, the shoulders, the wrapped hands on his knees going very slightly tight and then, on purpose, loose." },
       { n: "She went upstairs and got the keyboard. The little one with the broken middle C that lived under his bed, and the laptop, and the microphone with the sock on it, and came back down and set them up on the cold dryer while he watched her with his face doing nothing, very loudly." },
-      // CG: eqx-hc-rows (44AR): the laundry room near two in the morning, Haechan sitting on the dryer with both hands wrapped in white gauze and headphones round his neck, the little keyboard and sock-headed mic set up beside him, Solar beside the dryer. (The other branch sets it up too, line ~1608: same picture.)
+      // CG: eqx-hc-rows (in, art batch 206, Nov 29) (44AR): the laundry room near two in the morning, Haechan sitting on the dryer with both hands wrapped in white gauze and headphones round his neck, the little keyboard and sock-headed mic set up beside him, Solar beside the dryer. (The other branch sets it up too, line ~1608: same picture.)
+      { cg: 'eqx-hc-rows' },
       { choose: [
         { t: "(Sing into the fourth bar. Whatever comes. Don't ask him what he wants.)", notes: 3, flag: 'eqx-hc-her-bar', then: [
           { n: "She pressed the key with her elbow because his hands couldn't, and the song came round in the headphones, the hum and the kick and the turn, and his voice under it, and at the fourth bar she sang." },
@@ -1636,6 +1637,7 @@
           { s: 'haechan', f: 'happy', t: "No. That's terrifying. Do it again, I wasn't recording." }
         ] }
       ] },
+      { cg: null },
       { n: "At midnight, earlier, the town had gone red around them, and stayed red for its hour, and come back; and in the red, standing at the laundry room's little black window, she'd seen the moon over the yard. Not the tiger's moon. Just the moon. Pale, a little lopsided, a few days past full. In the glass beside it was his reflection, behind her, looking at it too." },
       { s: 'haechan', f: 'neutral', t: "Dalnim's quiet since the field. You know what the moon is, right? It's a rock. It's got no light. It only shines because the sun's on it." },
       { s: 'haechan', f: 'neutral', t: "I used to think that was a sad thing to be. I'm going off that. I think it's just the job." },

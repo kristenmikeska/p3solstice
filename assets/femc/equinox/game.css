@@ -27,6 +27,10 @@
    same way (the street, the station platform and the second bridge in the Dark Hour are painted red already and stay as
    painted under the /eqx- skip above; so does the red Velvet Room elevator, which is never in the Dark Hour). */
 .gs.gs-darkhour .gs-bg:is([style*="/eqx-aohigepharmacy-outside.webp"], [style*="/eqx-gekkoukan-classroom-day.webp"], [style*="/eqx-gekkoukan-classroom-evening.webp"], [style*="/eqx-gekkoukan-culture-festival.webp"], [style*="/eqx-gekkoukan-gym.webp"], [style*="/eqx-gekkoukan-nurse-office.webp"], [style*="/eqx-gekkoukan-rooftop-night.webp"], [style*="/eqx-gekkoukanhigh.webp"], [style*="/eqx-gekkoukanhigh-autumn.webp"], [style*="/eqx-gekkoukanhigh-summer.webp"], [style*="/eqx-gekkoukanhigh-winter.webp"], [style*="/eqx-green-bedroom.webp"], [style*="/eqx-haechan-bedroom.webp"], [style*="/eqx-hospital-hallway-day.webp"], [style*="/eqx-hospital-outside.webp"], [style*="/eqx-hospital-rooftop.webp"], [style*="/eqx-hospital-treatment-room.webp"], [style*="/eqx-hospital-ward-night.webp"], [style*="/eqx-inside-mall.webp"], [style*="/eqx-iwatodai-riverside-night-snow.webp"], [style*="/eqx-iwatodai-supermarket.webp"], [style*="/eqx-iwatodaidorm-kitchen-night-cake.webp"], [style*="/eqx-iwatodaidorm-laundryroom.webp"], [style*="/eqx-iwatodaidorm-livingroom-christmas.webp"], [style*="/eqx-iwatodaidorm-livingroom-night-rain.webp"], [style*="/eqx-kirijo-flat.webp"], [style*="/eqx-location-1.webp"], [style*="/eqx-moonlightbridge-night.webp"], [style*="/eqx-naganaki-shrine-festival.webp"], [style*="/eqx-naganaki-shrine-newyear.webp"], [style*="/eqx-naganaki-shrine-spring.webp"], [style*="/eqx-park.webp"], [style*="/eqx-park-2.webp"], [style*="/eqx-paulownia-atrium.webp"], [style*="/eqx-paulownia-velvet-door.webp"], [style*="/eqx-portisland-back-streets.webp"], [style*="/eqx-portisland-christmas.webp"], [style*="/eqx-rooftop-day-winter.webp"], [style*="/eqx-rooftop-evening.webp"], [style*="/eqx-school-entryhallway.webp"], [style*="/eqx-school-hallway.webp"], [style*="/eqx-seaside-park-rink-day.webp"], [style*="/eqx-seaside-park-rink-night.webp"], [style*="/eqx-shopping-street.webp"], [style*="/eqx-station-platform-day.webp"], [style*="/eqx-train-car-inside.webp"], [style*="/eqx-yakushima-ferry.webp"], [style*="/eqx-shiohama-station.webp"], [style*="/eqx-kirijo-chapel.webp"], [style*="/eqx-guesthouse-kitchen-night.webp"], [style*="/eqx-dorm-study-room-night.webp"], [style*="/eqx-moonlight-bridge-dawn.webp"], [style*="/eqx-oka-front-hall-boarded.webp"], [style*="/eqx-occult-room-winter.webp"], [style*="/eqx-station-steps-rain.webp"], [style*="/eqx-oka-river-steps-night.webp"], [style*="/eqx-oka-long-table-laid.webp"], [style*="/eqx-dorm-roof-coats.webp"]) { filter: var(--eqx-dh-filter); }
+/* art batch 206 (Nov 29): three more everyday pictures from section 44 (the lounge with the kotatsu, the river street at
+   dusk, inside the pharmacy), drained the same way. The section's other new backgrounds have no eqx- name (the general
+   drain above reads them red) or are the Well's own red rooms (painted red, left as painted). */
+.gs.gs-darkhour .gs-bg:is([style*="/eqx-dorm-kotatsu.webp"], [style*="/eqx-river-street-dusk.webp"], [style*="/eqx-aohige-inside.webp"]) { filter: var(--eqx-dh-filter); }
 
 /* The dread layer: while a scene is in the Dark Hour, or a Dark Hour / Tartarus backdrop is up. */
 .gs::after {
@@ -116,3 +120,13 @@
   font: 600 .64em/1.2 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .14em; text-transform: uppercase; color: #c9333f; opacity: .9; }
 @keyframes eqx-ph-flick { 0%, 93%, 100% { transform: none; opacity: 1; } 94% { transform: translateX(2px); opacity: .55; } 95.5% { transform: translateX(-1px); opacity: .85; } }
 html.eqx-calm .g-phone-ov .g-ph-msg.eqx-glitch, html.eqx-still .g-phone-ov .g-ph-msg.eqx-glitch { animation: none; }
+
+/* ── Her other answers (Nov 29 2026, demo 37; scene.js ask(), config.js answers): the "because…" tag under an answer ──
+   Always shown when the option has one. Bone = a world she lived, red = a choice she made, dashed = a rank or a social stat. */
+.gs-choices button small.gs-why { display: block; width: fit-content; margin-top: 5px; padding: 2px 7px 3px; border: 1px solid #5a1a1e;
+  color: #b9a89c; font: normal 600 11.5px/1.25 var(--sans, system-ui, sans-serif); letter-spacing: .04em; }
+.gs-choices button small.gs-why-imp { color: #e9dfd0; border-color: #e9dfd0; }
+.gs-choices button small.gs-why-ch { color: #ff5a64; border-color: #a3121f; }
+.gs-choices button small:is(.gs-why-rank, .gs-why-stat) { color: #e8b9ae; border-style: dashed; border-color: #8a5a52; }
+.gs-choices button:is(:hover, :focus-visible) small.gs-why { color: #0a0304; border-color: #0a0304; }
+@media (max-width: 600px) { .gs-choices button small.gs-why { font-size: 10.5px; margin-top: 3px; } }

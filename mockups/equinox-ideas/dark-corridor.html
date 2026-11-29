@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Same Hallway</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Same hallway: a few nights a year, Solar steps out of her room into the dorm's second-floor
+     hall during the Dark Hour and the hall loops. Every time she reaches the end she's back at the start. If nothing is wrong, keep
+     walking. If anything is wrong, turn back. Six right in a row and her own door opens. One wrong call and the count goes to zero.
+     Fourteen anomalies, from obvious to very quiet; the first loop is always normal.
+     Inspiration (header only): looping "spot the anomaly" corridor games and the safe-place-gone-wrong of psychological horror.
+     Spoiler-free: mood only. Art used as itself: the Equinox dorm hallway, the Well follower's walk frame. Anomalies are drawn
+     overlays and filters (ART TO MAKE optional: a few painted versions of the hall). No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.hall { position: absolute; inset: 0; overflow: hidden; transition: transform .9s var(--swing), filter .6s, opacity .4s; }
+.frame.go .hall { transform: scale(1.6); opacity: 0; } .frame.turn .hall { transform: translateX(-30cqw) rotateY(30deg); opacity: 0; }
+.hbg { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eqx-iwatodaidorm-hallway.webp) center / cover; filter: brightness(.55) sepia(.55) hue-rotate(-28deg) saturate(1.6); transform-origin: 50% 50%; }
+.ov { position: absolute; pointer-events: none; display: none; }
+.a-door .ov.door, .a-hand .ov.hand, .a-fig .ov.fig, .a-close .ov.fig, .a-slip .ov.slip, .a-under .ov.under, .a-wet .ov.wet, .a-sign .ov.sign { display: block; }
+/* anomalies (class on .hall) */
+.a-mirror .hbg { transform: scaleX(-1); }
+.a-long .hbg { transform: scale(1.25, 1.05) translateY(2%); }
+.a-tilt .hbg { transform: rotate(1.6deg) scale(1.06); }
+.a-dark .hbg { filter: brightness(.22) sepia(.55) hue-rotate(-28deg) saturate(1.6); }
+.a-light::after { content: ""; position: absolute; left: 47%; top: 4%; width: 10%; height: 10%; background: #0a0304; filter: blur(1cqw); }
+.a-door .ov.door { left: 66%; top: 24%; width: 6%; height: 50%; background: linear-gradient(90deg, #000, rgba(215, 16, 44, .55)); box-shadow: 0 0 3cqw rgba(215, 16, 44, .4); transform: skewY(8deg); }
+.a-hand .ov.hand { left: 26%; top: 38%; width: 4cqw; height: 6cqh; background: radial-gradient(ellipse at 50% 72%, rgba(143, 11, 31, .85) 0 32%, transparent 36%), linear-gradient(90deg, transparent 12%, rgba(143, 11, 31, .85) 12% 22%, transparent 22% 34%, rgba(143, 11, 31, .85) 34% 44%, transparent 44% 56%, rgba(143, 11, 31, .85) 56% 66%, transparent 66% 78%, rgba(143, 11, 31, .85) 78% 88%, transparent 88%) top / 100% 55% no-repeat; transform: rotate(-8deg); }
+.a-fig .ov.fig { left: 50%; top: 30%; height: 30%; transform: translateX(-50%); filter: brightness(.25); }
+.a-slip .ov.slip { left: 38%; bottom: 10%; width: 7%; height: 4%; background: radial-gradient(ellipse at 25% 50%, #e8dcd0 0 40%, transparent 44%), radial-gradient(ellipse at 75% 50%, #e8dcd0 0 40%, transparent 44%); opacity: .75; }
+.a-under .ov.under { left: 62%; top: 72%; width: 7%; height: 1.2%; background: var(--red2); box-shadow: 0 0 2cqw var(--red); animation: under 1.2s steps(2) infinite; transform: skewY(8deg); }
+@keyframes under { 50% { opacity: .2; } }
+.a-wet .ov.wet { left: 30%; right: 30%; bottom: 0; height: 26%; background: linear-gradient(transparent, rgba(215, 16, 44, .25)); mix-blend-mode: screen; }
+.a-sign .ov.sign { left: 18%; top: 34%; padding: .4cqh .6cqw; background: #e8dcd0; font: 700 2.2cqh/1 var(--body); color: #3d0b12; transform: skewY(-10deg); }
+.a-close .ov.fig { left: 72%; top: 6%; height: 92%; transform: translateX(-50%); filter: brightness(.15) blur(.2cqw); }
+.a-slow .hbg { animation: drift 6s ease-in-out infinite; } @keyframes drift { 50% { transform: scale(1.05) translateY(1%); } }
+/* HUD */
+.plate { position: absolute; z-index: 10; left: 50%; top: 4cqh; transform: translateX(-50%); padding: 1cqh 2cqw; background: #e8dcd0; color: #120406; text-align: center; clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%); }
+.plate b { display: block; font: italic 900 4cqh/1 var(--loud); letter-spacing: .08em; } .plate span { font: 600 1.6cqh/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--clot); }
+.pips { position: absolute; z-index: 10; left: 50%; top: 15cqh; transform: translateX(-50%); display: flex; gap: .8cqw; }
+.pips i { width: 2.4cqw; height: 1.2cqh; background: rgba(246, 239, 233, .2); transform: skewX(-20deg); transition: background .3s; } .pips i.on { background: var(--red); box-shadow: 0 0 1cqw var(--red); }
+.cap { position: absolute; z-index: 12; left: 50%; bottom: 15cqh; transform: translateX(-50%); width: 80cqw; text-align: center; font: italic 600 2.6cqh/1.35 var(--body); color: var(--bone); text-shadow: 0 .3cqh .6cqh #000; }
+.acts { position: absolute; z-index: 12; left: 0; right: 0; bottom: 4cqh; display: flex; justify-content: center; gap: 2cqw; }
+.acts button { min-width: 22cqw; padding: 1.6cqh 2cqw 1.4cqh; font: italic 900 3cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; background: var(--deep); border: .2cqh solid var(--clot); clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%); }
+.acts button:hover, .acts button:focus-visible { background: var(--red); color: var(--ink); }
+.acts[hidden] { display: none; }
+.res { position: absolute; z-index: 14; inset: 0; display: grid; place-items: center; pointer-events: none; opacity: 0; transition: opacity .3s; }
+.res b { font: italic 900 12cqh/1 var(--loud); text-transform: uppercase; color: var(--red); text-shadow: .6cqh .6cqh 0 var(--ink); }
+.res.on { opacity: 1; }
+.end { position: absolute; z-index: 15; inset: 0; display: none; place-items: center; text-align: center; background: url(../../assets/femc/bg/eqx-solar-dormroom-night.webp) center / cover; }
+.end::before { content: ""; position: absolute; inset: 0; background: rgba(10, 3, 4, .55); }
+.end div { position: relative; max-width: 60cqw; } .end b { display: block; font: italic 900 7cqh/1 var(--loud); text-transform: uppercase; color: var(--bone); }
+.end p { font: 500 2.6cqh/1.4 var(--body); color: #e4d6d0; } .end button { margin-top: 2cqh; padding: 1.2cqh 2cqw; font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; background: var(--red); color: var(--ink); }
+.frame.won .end { display: grid; }
+#log { margin-top: 10px; padding: 12px 14px; background: var(--deep); border-left: 3px solid var(--red); font-size: 15px; line-height: 1.45; color: #e4d6d0; min-height: 48px; }
+#log b { color: var(--red2); }
+@media (max-width: 720px) { .acts button { min-width: 40cqw; font-size: 2.6cqh; } .cap { width: 92cqw; font-size: 2.1cqh; bottom: 14cqh; } .end div { max-width: 88cqw; } .pips i { width: 5cqw; } .plate b { font-size: 3.2cqh; } }
+@media (prefers-reduced-motion: reduce) { .a-under .ov.under, .a-slow .hbg { animation: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · idea 82 · the Dark Hour</span>
+  <h1>Same <span>hallway</span></h1>
+  <p>Solar steps out of her room at midnight and the dorm's hall loops: every time she reaches the end, she's back at the start. If nothing's wrong, keep walking. If anything's wrong, turn back. Six right in a row and her door opens.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" tabindex="0" aria-label="The dorm hallway. Keep walking (right arrow) or turn back (left arrow).">
+    <div class="hall" id="H"><i class="hbg"></i><i class="ov door"></i><i class="ov hand"></i><img class="ov fig" src="../../assets/femc/equinox/art/walk/dread-walk-0.webp" alt=""><i class="ov slip"></i><i class="ov under"></i><i class="ov wet"></i><span class="ov sign">2—</span></div>
+    <div class="plate"><b id="fl">2F · Room 207</b><span>Iwatodai dorm · 0:00</span></div>
+    <div class="pips" id="pips"></div>
+    <div class="cap" id="cap" aria-live="polite"></div>
+    <div class="acts" id="acts"><button type="button" id="back">‹ Turn back</button><button type="button" id="fwd">Keep walking ›</button></div>
+    <div class="res" id="res"><b id="resb"></b></div>
+    <div class="end"><div><b>Her door</b><p>The handle turns. Her room, the lamp still on, the clock on the desk still reading 0:00. Behind her, the hall is just a hall.</p><button type="button" id="again">Again</button></div></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cv"><span class="lbl">Show</span>
+    <button type="button" data-h="0" aria-pressed="true">Play it straight</button><button type="button" data-h="1" aria-pressed="false">Name the anomaly after each call</button></div>
+  <div id="log" aria-live="polite">Fourteen anomalies. The first loop is always normal. Arrow keys work too.</div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>A rare Dark Hour event (a few times a year), played instead of a night's usual start. The safest place in the game, Solar's own hallway, becomes a loop. Every pass is the same hall, or not quite. No fights, no timer; just looking. It ends when she gets six in a row, or (an option) when she gives up and the navigator's voice pulls her out at a cost.</p>
+    <ul>
+      <li><strong>The fourteen:</strong> the hall is mirrored, the hall is longer, the picture is tilted, the lights are lower, one ceiling light is out, room 207's door is open on red, a red handprint at shoulder height, someone at the far end, slippers lined up facing the wall, light blinking under a door, the floor is wet and red, the room plate says "2—", the hall breathes, and someone right beside the camera.</li>
+      <li><strong>Variants:</strong> later in the year the anomalies get quieter, and a few are about Solar herself (her door is the wrong colour; her name plate has another name). An imported Solstice ending can add one from that world.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art (0 to 5):</strong> none to play (the dorm hall and drawn changes). Optional: four painted versions of the hall (door open on red, the handprint, someone at the end, the hall stretched) and Solar's door from inside the hall (1).</p>
+    <p><strong>Code: small.</strong> A loop screen, anomalies as data (a class, a line), a streak counter, a rare-night roll. It lives in Equinox's files.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Six in a row, or fewer (four) so it's shorter?<br>2. A way out if she's stuck (Fuuka or Chenle pulls her out, she loses the night)?<br>3. Dorm hall only, or other safe places later (the school corridor, the station underpass)?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), H = document.getElementById('H'), RM = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var A = [
+    ['mirror', 'The hall is mirrored. The doors are on the wrong side.'], ['long', 'The hall is longer.'], ['tilt', 'The picture is tilted. Only a little.'],
+    ['dark', 'The lights are lower.'], ['light', 'One ceiling light is out.'], ['door', 'Room 207 is open. The light inside is red.'],
+    ['hand', 'A red handprint at shoulder height.'], ['fig', 'Someone is standing at the far end.'], ['slip', 'A pair of slippers, lined up, facing the wall.'],
+    ['under', 'Light blinking under a door.'], ['wet', 'The floor is wet, and red.'], ['sign', 'The room plate says “2—”.'], ['slow', 'The hall is breathing.'],
+    ['close', 'Someone is right beside her.']
+  ];
+  var streak = 0, cur = null, loops = 0, hints = 0, busy = false, used = [];
+  function pips() { var p = document.getElementById('pips'); p.innerHTML = ''; for (var i = 0; i < 6; i++) { var e = document.createElement('i'); if (i < streak) e.className = 'on'; p.appendChild(e); } }
+  function roll() {
+    loops++;
+    if (loops === 1 || Math.random() < .42) { cur = null; }
+    else { var pool = A.filter(function (a) { return used.indexOf(a[0]) < 0; }); if (!pool.length) { used = []; pool = A; } cur = pool[Math.floor(Math.random() * pool.length)]; used.push(cur[0]); }
+    H.className = 'hall' + (cur ? ' a-' + cur[0] : '');
+    document.getElementById('fl').textContent = '2F · Room ' + (cur && cur[0] === 'sign' ? '2—' : '207');
+    document.getElementById('cap').textContent = loops === 1 ? 'Her own hall. Look carefully.' : '';
+  }
+  function call(fwd) {
+    if (busy || F.classList.contains('won')) return; busy = true;
+    var right = fwd ? !cur : !!cur, r = document.getElementById('res'), b = document.getElementById('resb');
+    F.classList.add(fwd ? 'go' : 'turn');
+    if (right) streak++; else streak = 0;
+    var what = cur ? cur[1] : 'Nothing was wrong.';
+    document.getElementById('log').innerHTML = hints ? '<b>' + (right ? 'Right.' : 'Wrong.') + '</b> ' + what : (right ? 'The plate ticks on.' : 'The count is back to zero.');
+    setTimeout(function () {
+      b.textContent = right ? (streak >= 6 ? '' : String(streak)) : '0'; r.classList.toggle('on', streak < 6 || !right);
+      setTimeout(function () {
+        r.classList.remove('on'); F.classList.remove('go', 'turn'); pips();
+        if (streak >= 6) { F.classList.add('won'); busy = false; return; }
+        roll(); busy = false;
+      }, RM.matches ? 200 : 700);
+    }, RM.matches ? 80 : 700);
+  }
+  function reset() { streak = 0; loops = 0; used = []; F.classList.remove('won', 'go', 'turn'); pips(); roll(); busy = false; }
+  document.getElementById('fwd').addEventListener('click', function () { call(true); });
+  document.getElementById('back').addEventListener('click', function () { call(false); });
+  document.getElementById('again').addEventListener('click', reset);
+  F.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); call(true); } else if (e.key === 'ArrowLeft') { e.preventDefault(); call(false); } });
+  document.getElementById('cv').addEventListener('click', function (e) {
+    var t = e.target.closest('[data-h]'); if (!t) return;
+    this.querySelectorAll('[data-h]').forEach(function (b) { b.setAttribute('aria-pressed', b === t); }); hints = +t.dataset.h;
+  });
+  reset();
+})();
+</script>
+</body>
+</html>

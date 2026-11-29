@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Town Card</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Demo 93, menus, collecting and presentation. SOLSTICE (pink and black, Kat's Oct 31 palette).
+     A stamp rally card for the town: every place Solar visits stamps its square, and HOW she went changes the stamp (evening ink is
+     dark plum, rain smudges it, snow leaves it embossed, going with someone adds their little initial stamp). A full row gives a
+     small prize; three hidden stamps need a certain place + time + weather + company. Two cards (spring, summer). Inspiration:
+     Japanese station stamp rallies and their stamp books, and the completion checklists of open-town games that reward simply
+     going everywhere. Spoiler-free: places only. Art used as itself: a Solstice background behind the card. Stamps are drawn.
+     No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+:root { --ink: #14070f; --deep: #1e0a17; --blood: #2a0f22; --clot: #4a1838; --crim: #c23a7c; --red: #ff4f9e; --red2: #ff8fc4; --bone: #fff4f9; --ash: #b99aab; --gold: #ffc53d; }
+.top p, .notes p, .notes li { color: #f0dbe6; }
+.bgi { position: absolute; inset: -2%; background: url(../../assets/femc/bg/paulownia-mall.webp) center / cover; filter: brightness(.3) saturate(.8); }
+.bgi.summer { background-image: url(../../assets/femc/bg/naganaki-shrine-summer.webp); }
+.card { position: absolute; z-index: 2; left: 3cqw; top: 5cqh; width: 58cqw; height: 90cqh; background: #fff4f9; color: var(--ink); transform: rotate(-1.2deg); box-shadow: 0 3cqh 6cqh rgba(0, 0, 0, .7);
+  padding: 2.4cqh 2cqw; display: grid; grid-template-rows: auto 1fr; }
+.card::before { content: ""; position: absolute; inset: 1cqh; border: .3cqh solid var(--red); pointer-events: none; }
+.card header { display: flex; justify-content: space-between; align-items: baseline; padding: 0 .6cqw 1cqh; }
+.card h3 { margin: 0; font: italic 900 4.6cqh/1 var(--loud); text-transform: uppercase; color: var(--ink); }
+.card h3 span { color: var(--red); }
+.card header small { font: 700 1.7cqh/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--crim); }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr) 7cqw; grid-template-rows: repeat(4, 1fr); gap: .8cqh .6cqw; }
+.sq { position: relative; border: .2cqh dashed #f0b7d3; display: grid; place-items: center; background: #fffafc; }
+.sq:hover, .sq:focus-visible { background: #ffe6f2; }
+.sq .nm { position: absolute; left: 0; right: 0; bottom: .5cqh; text-align: center; font: 700 1.35cqh/1 var(--body); letter-spacing: .06em; text-transform: uppercase; color: #c98fac; }
+.sq.has .nm { color: var(--ink); }
+.stp { position: relative; width: 74%; aspect-ratio: 1; transform: rotate(var(--r, -8deg)); opacity: 0; }
+.sq.has .stp { opacity: var(--o, .92); }
+.stp svg { width: 100%; height: 100%; overflow: visible; }
+.stp.thud { animation: thud .45s var(--tick); }
+@keyframes thud { 0% { transform: rotate(var(--r)) scale(1.9); opacity: 0; } 55% { transform: rotate(var(--r)) scale(.92); opacity: 1; } 100% { transform: rotate(var(--r)) scale(1); } }
+.stp.rain { filter: blur(.12cqh); } .stp.rain::after { content: ""; position: absolute; left: 40%; top: 70%; width: 8%; height: 40%; background: linear-gradient(var(--ink-c, #ff4f9e), transparent); border-radius: 1cqw; opacity: .7; }
+.stp.snow svg { filter: drop-shadow(.15cqh .15cqh 0 rgba(255, 79, 158, .8)) drop-shadow(-.1cqh -.1cqh 0 #fff); }
+.stp .with { position: absolute; right: -14%; bottom: -8%; width: 38%; aspect-ratio: 1; border-radius: 50%; border: .25cqh solid var(--ink-c, #ff4f9e); display: grid; place-items: center;
+  font: italic 900 2.2cqh/1 var(--loud); color: var(--ink-c, #ff4f9e); background: rgba(255, 244, 249, .6); transform: rotate(14deg); }
+.stp.rare::before { content: ""; position: absolute; inset: -8%; border-radius: 50%; border: .3cqh dotted var(--gold); }
+.prize { display: grid; place-items: center; border-left: .2cqh solid #f0b7d3; font: italic 800 1.5cqh/1.1 var(--loud); text-transform: uppercase; color: #d6a5bf; text-align: center; padding: 0 .3cqw; }
+.prize.got { color: var(--red); } .prize.got b { display: block; font-size: 3cqh; }
+.side { position: absolute; z-index: 3; right: 3cqw; top: 5cqh; width: 33cqw; height: 90cqh; display: flex; flex-direction: column; gap: 1.6cqh; }
+.side h4 { margin: 0; font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .4em; text-transform: uppercase; color: var(--red2); }
+.pickrow { display: flex; flex-wrap: wrap; gap: .5cqw .5cqh; }
+.pickrow button { padding: .9cqh 1cqw .8cqh; background: var(--deep); border: .2cqh solid var(--clot); font: italic 800 2cqh/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; color: var(--bone); }
+.pickrow button[aria-pressed="true"] { background: var(--red); color: var(--ink); border-color: var(--red); }
+.pickrow button img { width: 3cqh; height: 3cqh; border-radius: 50%; object-fit: cover; object-position: 50% 15%; vertical-align: middle; margin-right: .4cqw; }
+.secrets { margin-top: auto; background: rgba(30, 10, 23, .88); border: .2cqh dashed var(--crim); padding: 1.4cqh 1.2cqw; }
+.secrets li { list-style: none; margin: .7cqh 0; font: 500 1.9cqh/1.3 var(--body); color: var(--ash); }
+.secrets li.got { color: var(--bone); } .secrets li.got::before { content: "★ "; color: var(--gold); }
+.secrets ul { margin: .6cqh 0 0; padding: 0; }
+.pop { position: absolute; z-index: 20; left: 32cqw; top: 50%; transform: translate(-50%, -50%) scale(.6); opacity: 0; pointer-events: none; padding: 2.4cqh 3cqw; background: var(--ink); border: .4cqh solid var(--red);
+  text-align: center; transition: .35s var(--tick); box-shadow: 0 0 6cqh rgba(255, 79, 158, .4); }
+.pop.on { opacity: 1; transform: translate(-50%, -50%) rotate(-3deg); }
+.pop b { display: block; font: italic 900 2cqh/1 var(--loud); letter-spacing: .4em; text-transform: uppercase; color: var(--red2); }
+.pop strong { display: block; margin-top: 1cqh; font: italic 900 5cqh/1 var(--loud); text-transform: uppercase; color: var(--bone); }
+.pop small { display: block; margin-top: .8cqh; font: 500 1.9cqh/1.3 var(--body); color: var(--ash); }
+.hint2 { font: 500 1.8cqh/1.35 var(--body); color: var(--ash); }
+@media (max-width: 720px) {
+  .card { left: 2cqw; right: 2cqw; width: auto; top: 1.5cqh; height: 52cqh; padding: 1.4cqh 2cqw; transform: none; } .card h3 { font-size: 2.8cqh; } .card header small { display: none; }
+  .grid { grid-template-columns: repeat(4, 1fr) 10cqw; } .sq .nm { font-size: 1cqh; } .prize { font-size: 1cqh; } .stp .with { font-size: 1.4cqh; }
+  .side { left: 3cqw; right: 3cqw; width: auto; top: 56cqh; height: 42cqh; gap: 1cqh; } .side h4 { font-size: 1.5cqh; } .pickrow button { font-size: 1.5cqh; padding: .6cqh 1.6cqw; }
+  .secrets { padding: .8cqh 2cqw; } .secrets li { font-size: 1.4cqh; } .hint2 { display: none; } .pop { left: 50%; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Solstice · demo 93 · collecting</span>
+  <h1>The town <span>card</span></h1>
+  <p>A stamp rally card for the town. Every place stamps its square, and how Solar went there shows in the ink: evening, rain, snow, or with someone. A full row gives a little prize.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F">
+    <i class="bgi" id="bgi"></i>
+    <div class="card"><header><h3 id="ct">Iwatodai <span>· Spring card</span></h3><small>Collect all 16</small></header><div class="grid" id="grid"></div></div>
+    <div class="side">
+      <div><h4>When</h4><div class="pickrow" data-k="time"><button type="button" data-v="day">After school</button><button type="button" data-v="eve">Evening</button></div></div>
+      <div><h4>Weather</h4><div class="pickrow" data-k="wx"><button type="button" data-v="clear">Clear</button><button type="button" data-v="rain">Rain</button><button type="button" data-v="snow">Snow</button></div></div>
+      <div><h4>With</h4><div class="pickrow" data-k="with" id="withs"></div></div>
+      <p class="hint2">Set how she's going, then click a square on the card to visit it. Click a stamped square to visit again with a different ink.</p>
+      <div class="secrets"><h4>Hidden stamps</h4><ul id="sec"></ul></div>
+    </div>
+    <div class="pop" id="pop"><b>Row complete</b><strong id="pz"></strong><small id="pzs"></small></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cc"><span class="lbl">Card</span><button type="button" data-c="spring" aria-pressed="true">Spring card</button><button type="button" data-c="summer" aria-pressed="false">Summer card</button><button type="button" id="clr">Clear the card</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>A pocket card in Solar's wallet (Menu → Items → Town card, or on the phone) with sixteen squares, one per place. Going there stamps it automatically, with a small thump the first time. It quietly rewards simply living in the town, without new chores: you'd go to these places anyway.</p>
+    <ul>
+      <li><b class="opt">1</b><strong>The ink remembers how.</strong> Pink after school, dark plum in the evening, smudged in the rain, raised white in the snow, plus a little initial stamp for whoever came along. A card ends up a record of her year, not just a checklist.</li>
+      <li><b class="opt">2</b><strong>Rows give prizes.</strong> Small, cosmetic or cute: a keychain for the album shelf, a phone strap, a sticker sheet. A full card gives a wallpaper.</li>
+      <li><b class="opt">3</b><strong>Hidden stamps.</strong> Three a card, each needing a place, a time, weather and sometimes a person. The hints are vague on purpose.</li>
+    </ul>
+    <p>Four cards a year (spring, summer, autumn, winter), each with a few seasonal places (the summer festival, the beach).</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art (optional, about 20):</strong> one stamp design per place (a round rubber-stamp drawing in one colour, transparent, 16 spring + 4 seasonal per later card), a card paper texture, prize pictures (4 a card). The drawn stamps here work until then.</p>
+    <p><strong>Code: small.</strong> Go Out already knows the place, slot, weather and company; one hook after a visit writes the stamp into the save. The card is a Records/Items page. Prizes reuse cosmetics and keychains.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Yes for Solstice? Also an Equinox card (red ink, the Well's floors as a second card)?<br>2. Prizes: cosmetic only, or small useful things (an item, a discount)?<br>3. Show the initial stamp for romances, or only for friends?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var P = '../../assets/femc/portraits/';
+  var ICON = {
+    train: '<rect x="34" y="34" width="32" height="30" rx="5" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M38 70 L32 76 M62 70 L68 76 M40 46 L60 46" stroke="currentColor" stroke-width="3.5"/>',
+    bag: '<path d="M34 44 L66 44 L62 72 L38 72 Z M42 44 Q42 32 50 32 Q58 32 58 44" fill="none" stroke="currentColor" stroke-width="3.5"/>',
+    torii: '<path d="M30 38 L70 38 M34 46 L66 46 M38 38 L38 74 M62 38 L62 74" stroke="currentColor" stroke-width="4"/>',
+    bowl: '<path d="M30 52 L70 52 Q68 70 50 70 Q32 70 30 52 Z M44 46 L58 30 M50 46 L64 32" fill="none" stroke="currentColor" stroke-width="3.5"/>',
+    bridge: '<path d="M26 64 Q50 34 74 64 M26 64 L74 64 M38 52 L38 64 M50 48 L50 64 M62 52 L62 64" fill="none" stroke="currentColor" stroke-width="3.5"/>',
+    school: '<path d="M30 72 L30 46 L50 34 L70 46 L70 72 Z M44 72 L44 58 L56 58 L56 72" fill="none" stroke="currentColor" stroke-width="3.5"/>',
+    wave: '<path d="M28 50 Q36 42 44 50 T60 50 T76 50 M28 62 Q36 54 44 62 T60 62 T76 62" fill="none" stroke="currentColor" stroke-width="3.5"/>',
+    cup: '<path d="M34 42 L62 42 L58 70 L38 70 Z M62 48 Q72 50 62 60" fill="none" stroke="currentColor" stroke-width="3.5"/>',
+    book: '<path d="M30 40 L50 46 L70 40 L70 68 L50 74 L30 68 Z M50 46 L50 74" fill="none" stroke="currentColor" stroke-width="3.5"/>',
+    star: '<path d="M50 30 L56 46 L72 46 L59 56 L64 72 L50 62 L36 72 L41 56 L28 46 L44 46 Z" fill="none" stroke="currentColor" stroke-width="3.5"/>',
+    moon: '<path d="M58 30 A22 22 0 1 0 58 72 A16 16 0 1 1 58 30 Z" fill="none" stroke="currentColor" stroke-width="3.5"/>',
+    fire: '<path d="M50 28 L50 36 M50 64 L50 72 M28 50 L36 50 M64 50 L72 50 M35 35 L40 40 M60 60 L65 65 M65 35 L60 40 M40 60 L35 65" stroke="currentColor" stroke-width="3.5"/><circle cx="50" cy="50" r="6" fill="currentColor"/>'
+  };
+  var CARDS = {
+    spring: { title: 'Spring card', bg: '', places: [['Iwatodai Station', 'train'], ['Paulownia Mall', 'bag'], ['Naganaki Shrine', 'torii'], ['Hagakure', 'bowl'],
+      ['Moonlight Bridge', 'bridge'], ['Gekkoukan Gate', 'school'], ['Seaside Park', 'wave'], ['Chagall Café', 'cup'],
+      ['Bookworms', 'book'], ['Port Island Sta.', 'train'], ['Wild-Duck Burger', 'bowl'], ['Dorm Roof', 'moon'],
+      ['Game Panic', 'star'], ['Karaoke', 'star'], ['Be Blue V', 'bag'], ['Iwatodai Strip', 'bag']],
+      prizes: [['Keychain', 'A station keychain for the album shelf'], ['Charm', 'A shrine charm for the phone'], ['Stickers', 'A sticker sheet: the town in pink'], ['Strap', 'A phone strap with a tiny card']],
+      secrets: [[4, 'eve', 'rain', '', 'The bridge, at night, in the rain'], [2, 'day', '', 'yukari', 'The shrine, after school, with a friend who shoots arrows'], [3, '', '', 'junpei', 'Ramen with the loudest one in 2-F']] },
+    summer: { title: 'Summer card', bg: 'summer', places: [['Iwatodai Station', 'train'], ['Summer Festival', 'fire'], ['Naganaki Shrine', 'torii'], ['Hagakure', 'bowl'],
+      ['Moonlight Bridge', 'bridge'], ['The Beach', 'wave'], ['Seaside Park', 'wave'], ['Chagall Café', 'cup'],
+      ['Paulownia Mall', 'bag'], ['Port Island Sta.', 'train'], ['Wild-Duck Burger', 'bowl'], ['Dorm Roof', 'moon'],
+      ['Fireworks', 'fire'], ['Karaoke', 'star'], ['Gekkoukan Pool', 'wave'], ['Iwatodai Strip', 'bag']],
+      prizes: [['Fan', 'A paper fan with the festival stamp'], ['Goldfish', 'A goldfish keychain'], ['Stickers', 'A summer sticker sheet'], ['Towel', 'A beach towel for the dorm roof']],
+      secrets: [[1, 'eve', 'clear', 'haechan', 'The festival at night, with someone who sings'], [12, 'eve', '', '', 'Fireworks, from anywhere, after dark'], [5, 'day', 'rain', '', 'The beach in the rain (nobody else is there)']] }
+  };
+  var WITH = [['', 'Alone'], ['haechan', 'Haechan'], ['yukari', 'Yukari'], ['junpei', 'Junpei'], ['akihiko', 'Akihiko']];
+  var cur = 'spring', C = CARDS.spring, opt = { time: 'day', wx: 'clear', with: '' }, stamps = { spring: {}, summer: {} };
+  var withs = document.getElementById('withs');
+  WITH.forEach(function (w) { withs.insertAdjacentHTML('beforeend', '<button type="button" data-v="' + w[0] + '">' + (w[0] ? '<img src="' + P + w[0] + '/neutral.webp" alt="">' : '') + w[1] + '</button>'); });
+  function paintOpts() { document.querySelectorAll('.pickrow').forEach(function (r) { r.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === opt[r.dataset.k]); }); }); }
+  document.querySelectorAll('.pickrow').forEach(function (r) { r.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; opt[r.dataset.k] = b.dataset.v; paintOpts(); }); });
+  function stampSvg(i, s) {
+    var nm = C.places[i][0].toUpperCase(), ink = s.time === 'eve' ? '#4a1838' : '#ff4f9e';
+    if (s.wx === 'snow') ink = '#fff4f9';
+    var id = 'p' + cur + i;
+    return '<svg viewBox="0 0 100 100" style="color:' + ink + '"><defs><path id="' + id + '" d="M50 50 m-35 0 a35 35 0 1 1 70 0 a35 35 0 1 1 -70 0"/></defs>' +
+      '<circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="50" r="27" fill="none" stroke="currentColor" stroke-width="2"/>' +
+      '<text font-family="Barlow Condensed" font-weight="800" font-size="10.5" letter-spacing="1.2" fill="currentColor"><textPath href="#' + id + '" startOffset="4%">' + nm + ' · ' + nm + '</textPath></text>' +
+      '<g transform="translate(14 14) scale(.72)">' + ICON[C.places[i][1]] + '</g></svg>';
+  }
+  function secretHit(i, s) { return C.secrets.some(function (q) { return q[0] === i && (!q[1] || q[1] === s.time) && (!q[2] || q[2] === s.wx) && (!q[3] || q[3] === s.with); }); }
+  function build() {
+    document.getElementById('ct').innerHTML = 'Iwatodai <span>· ' + C.title + '</span>';
+    document.getElementById('bgi').className = 'bgi ' + C.bg;
+    var g = document.getElementById('grid'), h = '';
+    for (var r = 0; r < 4; r++) {
+      for (var c = 0; c < 4; c++) { var i = r * 4 + c; h += '<button type="button" class="sq" data-i="' + i + '"><span class="stp" style="--r:' + (((i * 37) % 24) - 12) + 'deg"></span><span class="nm">' + C.places[i][0] + '</span></button>'; }
+      h += '<div class="prize" data-r="' + r + '">' + C.prizes[r][0] + '</div>';
+    }
+    g.innerHTML = h;
+    Object.keys(stamps[cur]).forEach(function (i) { put(+i, stamps[cur][i], true); });
+    rows(true); secrets();
+  }
+  function put(i, s, quiet) {
+    var sq = document.querySelector('.sq[data-i="' + i + '"]'), st = sq.querySelector('.stp');
+    st.className = 'stp' + (s.wx === 'rain' ? ' rain' : '') + (s.wx === 'snow' ? ' snow' : '') + (s.rare ? ' rare' : '');
+    st.style.setProperty('--ink-c', s.time === 'eve' ? '#4a1838' : '#ff4f9e');
+    st.innerHTML = stampSvg(i, s) + (s.with ? '<span class="with">' + s.with[0].toUpperCase() + '</span>' : '');
+    sq.classList.add('has');
+    if (!quiet) { void st.offsetWidth; st.classList.add('thud'); }
+  }
+  function rows(quiet) {
+    for (var r = 0; r < 4; r++) {
+      var full = [0, 1, 2, 3].every(function (c) { return stamps[cur][r * 4 + c]; }), el = document.querySelector('.prize[data-r="' + r + '"]');
+      if (full && !el.classList.contains('got')) {
+        el.classList.add('got'); el.innerHTML = '<b>✓</b>' + C.prizes[r][0];
+        if (!quiet) pop('Row complete', C.prizes[r][0], C.prizes[r][1]);
+      }
+    }
+  }
+  function secrets() {
+    document.getElementById('sec').innerHTML = C.secrets.map(function (q) { var s = stamps[cur][q[0]], got = s && s.rare; return '<li class="' + (got ? 'got' : '') + '">' + (got ? C.places[q[0]][0] + ': ' : '') + q[4] + '</li>'; }).join('');
+  }
+  function pop(k, a, b) { var p = document.getElementById('pop'); p.querySelector('b').textContent = k; document.getElementById('pz').textContent = a; document.getElementById('pzs').textContent = b; p.classList.add('on'); clearTimeout(pop.t); pop.t = setTimeout(function () { p.classList.remove('on'); }, 2400); }
+  document.getElementById('grid').addEventListener('click', function (e) {
+    var sq = e.target.closest('.sq'); if (!sq) return; var i = +sq.dataset.i;
+    var s = { time: opt.time, wx: opt.wx, with: opt.with }; var prev = stamps[cur][i];
+    s.rare = secretHit(i, s) || (prev && prev.rare);
+    stamps[cur][i] = s; put(i, s); rows(false); secrets();
+    if (secretHit(i, s) && !(prev && prev.rare)) pop('Hidden stamp', C.places[i][0], 'A star goes round the stamp.');
+  });
+  var cc = document.getElementById('cc');
+  cc.addEventListener('click', function (e) {
+    if (e.target.id === 'clr') { stamps[cur] = {}; build(); return; }
+    var t = e.target.closest('[data-c]'); if (!t) return; cc.querySelectorAll('[data-c]').forEach(function (x) { x.setAttribute('aria-pressed', x === t); }); cur = t.dataset.c; C = CARDS[cur]; build();
+  });
+  // a few stamps to start, so the card isn't blank
+  stamps.spring = { 0: { time: 'day', wx: 'clear', with: '' }, 1: { time: 'eve', wx: 'clear', with: 'yukari' }, 3: { time: 'day', wx: 'rain', with: 'junpei', rare: true }, 6: { time: 'day', wx: 'clear', with: 'haechan' }, 9: { time: 'eve', wx: 'rain', with: '' } };
+  stamps.summer = { 0: { time: 'day', wx: 'clear', with: '' }, 2: { time: 'day', wx: 'rain', with: 'akihiko' } };
+  paintOpts(); build();
+})();
+</script>
+</body>
+</html>

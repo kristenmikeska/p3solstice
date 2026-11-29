@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wrapped Books</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Demo 49 (shops, Equinox). The used bookshop wraps some books in brown paper with three
+     handwritten words on the front: a "blind date with a book". Pick one by its three words, unwrap it, and it's a real book
+     with a reading effect like the game's books (a stat over a few evenings). And because it's used, it has someone else's
+     notes in the margins: each evening Solar reads, the next note shows, a stranger's little story across the book.
+     B (echo): one parcel's words fit the world she came from (Syracuse, Incheon or Seoul), and the notes are in her own
+     handwriting. C (rare, staged): the notes keep going, and tonight's answers what Solar did today.
+     Inspiration (header only): "blind date with a book" displays in real bookshops, and the stat-raising books of the
+     Persona games; the margin story borrows from found-note mysteries. Spoiler-free: invented titles, everyday notes.
+     Art used as itself: the bookshop backdrop. Parcels and covers are drawn. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&family=Caveat:wght@600&family=Reenie+Beanie&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.room { position: absolute; inset: -2%; background: url(../../assets/femc/bg/bookworms-inside.webp) center / cover; filter: brightness(.35) saturate(.5) sepia(.3) hue-rotate(-20deg); }
+.shelf { position: absolute; z-index: 2; left: 2.4cqw; top: 6cqh; width: 54cqw; height: 88cqh; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 3cqh 1.6cqw; padding: 2cqh 1.4cqw; background: linear-gradient(#2a1208, #1a0b05); border: 1cqh solid #3a1a0c; box-shadow: inset 0 0 4cqh #000; }
+.pk { position: relative; perspective: 80cqw; transition: transform .25s var(--spring); }
+.pk:hover { transform: translateY(-1cqh) rotate(-1deg); }
+.pk.sel { transform: translateY(-1.4cqh) scale(1.04); }
+.pk.sel .paper { box-shadow: 0 0 0 .4cqh var(--red), 0 2cqh 3cqh rgba(0, 0, 0, .6); }
+.cover, .paper { position: absolute; inset: 0; border-radius: .4cqh; }
+.cover { display: flex; flex-direction: column; justify-content: space-between; padding: 2cqh 1.2cqw; background: var(--bc); color: var(--bt); box-shadow: inset -.8cqw 0 0 rgba(0, 0, 0, .25); }
+.cover b { font: italic 600 2.8cqh/1.05 "Cormorant Garamond", serif; }
+.cover small { font: 700 1.3cqh/1 var(--body); letter-spacing: .2em; text-transform: uppercase; opacity: .8; }
+.paper { background: #b28a5e repeating-linear-gradient(35deg, rgba(0, 0, 0, .03) 0 .4cqw, transparent .4cqw .8cqw); box-shadow: 0 1.4cqh 2cqh rgba(0, 0, 0, .6); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6cqh; text-align: center; padding: 1cqh .8cqw; transition: clip-path .9s var(--swing), transform .9s var(--swing), opacity .9s; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+.paper::before, .paper::after { content: ""; position: absolute; background: #e6d8c4; }
+.paper::before { left: 0; right: 0; top: 46%; height: .5cqh; } .paper::after { top: 0; bottom: 0; left: 48%; width: .4cqw; }
+.paper span { position: relative; z-index: 1; font: 700 2.6cqh/1 "Caveat", cursive; color: #2a1208; background: #b28a5e; padding: 0 .4cqw; }
+.paper em { position: relative; z-index: 1; font-style: normal; font: 700 1.6cqh/1 var(--body); letter-spacing: .14em; color: #5a3a1e; background: #b28a5e; padding: 0 .4cqw; }
+.pk.open .paper { clip-path: polygon(0 0, 46% 0, 52% 30%, 44% 58%, 50% 100%, 0 100%); transform: translateX(-60%) rotate(-12deg); opacity: 0; }
+.pk.echo .paper span { color: #8f0b1f; }
+/* the reading */
+.rd { position: absolute; z-index: 4; right: 2.4cqw; top: 6cqh; width: 38cqw; height: 88cqh; display: flex; flex-direction: column; gap: 1.2cqh; padding: 2.4cqh 1.8cqw; background: rgba(10, 3, 4, .93); border-top: .5cqh solid var(--red); clip-path: polygon(0 0, 100% 1%, 99% 100%, 1% 99%); }
+.rd .k { font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--red2); }
+.rd h3 { margin: 0; font: italic 600 4.4cqh/1 "Cormorant Garamond", serif; color: var(--bone); }
+.rd .fx { font: 600 1.8cqh/1.4 var(--body); color: var(--ash); }
+.rd .fx b { color: var(--red2); }
+.page { position: relative; flex: 1; padding: 2cqh 1.4cqw 2cqh 5cqw; background: #efe6dc; color: #2a1c18; border-radius: .3cqh; overflow: hidden; font: 500 1.9cqh/1.6 "Cormorant Garamond", serif; }
+.page p { margin: 0 0 1cqh; opacity: .55; }
+.page::before { content: ""; position: absolute; left: 3.6cqw; top: 0; bottom: 0; width: .15cqw; background: rgba(143, 11, 31, .35); }
+.mg { position: relative; margin: .4cqh 0 1.4cqh -3cqw; font: 400 3cqh/1.05 "Reenie Beanie", cursive; color: #3a2a2a; transform: rotate(var(--r, -2deg)); }
+.mg.mine { font: 700 2.5cqh/1.1 "Caveat", cursive; color: #8f0b1f; }
+.mg.wrong { color: #6d0a14; font-size: 3.4cqh; }
+.mg.new { animation: mg 1.2s ease-out; }
+@keyframes mg { from { opacity: 0; filter: blur(.6cqh); } }
+.acts { display: flex; gap: .8cqw; }
+.acts button { flex: 1; padding: 1.3cqh .8cqw 1.1cqh; background: var(--red); color: var(--ink); font: italic 900 2.4cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%); }
+.acts button:disabled { background: var(--clot); color: var(--ash); }
+.yen { position: absolute; z-index: 5; left: 3cqw; bottom: 1cqh; font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--ash); }
+@media (max-width: 720px) {
+  .shelf { left: 2cqw; right: 2cqw; width: auto; top: 2cqh; height: 42cqh; gap: 1.4cqh 1.6cqw; } .paper span { font-size: 1.7cqh; } .paper em { font-size: 1.1cqh; } .cover b { font-size: 1.8cqh; }
+  .rd { left: 2cqw; right: 2cqw; width: auto; top: 46cqh; height: 52cqh; padding: 1.2cqh 3cqw; gap: .6cqh; } .rd h3 { font-size: 2.8cqh; } .rd .fx { font-size: 1.3cqh; } .page { font-size: 1.4cqh; padding-left: 8cqw; } .mg { font-size: 2.2cqh; margin-left: -6cqw; } .mg.mine { font-size: 1.8cqh; } .acts button { font-size: 1.8cqh; } .yen { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .paper { transition: opacity .2s; } .pk.open .paper { transform: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 49 · shops</span>
+  <h1>Wrapped <span>books</span></h1>
+  <p>The used bookshop wraps some books in brown paper with three words on the front. Pick one by its words, unwrap it, read it over a few evenings. It's secondhand, so someone else already read it, and they wrote in the margins.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F">
+    <i class="room"></i>
+    <div class="shelf" id="SH"></div>
+    <div class="rd">
+      <span class="k" id="rk">The wrapped shelf · ¥300 each</span>
+      <h3 id="rh">Pick a parcel</h3>
+      <div class="fx" id="rf">Three words on the paper. That’s all you get.</div>
+      <div class="page" id="PG"><p>Each one is a real book underneath, with a reading effect like the other books Solar reads at night.</p><p>Used books come with someone else in them.</p></div>
+      <div class="acts"><button type="button" id="ub" disabled>Unwrap (¥300)</button><button type="button" id="rb" disabled>Read tonight</button></div>
+    </div>
+    <span class="yen" id="yen">Wallet ¥4,800</span>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cv"><span class="lbl">Shelf</span>
+    <button type="button" data-v="A" aria-pressed="true">A · This week’s parcels</button>
+    <button type="button" data-v="B" aria-pressed="false">B · An echo</button>
+    <button type="button" data-v="C" aria-pressed="false">C · The notes keep going (rare)</button></div>
+  <div class="ctrl" id="cw"><span class="lbl">For B: she came from</span>
+    <button type="button" data-w="syr" aria-pressed="true">Syracuse</button><button type="button" data-w="inc" aria-pressed="false">Incheon</button><button type="button" data-w="seo" aria-pressed="false">Seoul</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>A shelf at the used bookshop, restocked every two weeks with five or six parcels. The game's books already raise a stat over a few nights of reading; these do the same, but you choose by three words and find out what it is when you tear the paper. The margins are the hook: a stranger's notes across the book, one revealed each evening she reads, each book a tiny story (a recipe that changes, a crossed-out phone number, a guess at the murderer that's always wrong).</p>
+    <ul>
+      <li><b class="opt">A</b><strong>This week's parcels.</strong> Pick by the words, unwrap, read. Finishing a book adds it to her shelf with its effect, as the bought books do.</li>
+      <li><b class="opt">B</b><strong>An echo.</strong> One parcel a season has words that fit the world she came from. The margin notes inside are in her own handwriting. She has never owned this book. Nothing is explained.</li>
+      <li><b class="opt">C</b><strong>The notes keep going.</strong> Rarely, a book has more notes than pages read, and the newest one is about today: where she went, how late she came in.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none to play it (drawn parcels and covers, the bookshop backdrop). To finish it, 3 pictures:</p>
+    <ul>
+      <li><b class="opt">1</b>The wrapped shelf: a painted bookcase section with six brown-paper parcels tied with string (transparent around it).</li>
+      <li><b class="opt">2</b>A cover sheet: about 12 invented book covers, front-on, painted (one sheet).</li>
+      <li><b class="opt">3</b>An open book page with a margin, as a reading background (one picture).</li>
+    </ul>
+    <p><strong>Code: small.</strong> Parcels as data on the shop (three words, the book id), unwrapping reuses the bought-book code (core.js reading nights), margin notes as data per book (one per evening read), B reading the import, C on the wrong-days timer.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Should the margin stories ever connect to each other (the same stranger in several books)?<br>2. B: one echo book per world, or one a season?<br>3. Keep the bookshop's normal books too, or are all its books wrapped?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var BOOKS = [
+    { w: ['sea', 'night shift', 'a promise'], t: 'Lamps of the Harbour', a: 'R. Ito', bc: '#2a1e1c', bt: '#e9e0c8', fx: 'Courage +2 over 3 evenings', lines: ['The lighthouse keeper counted the ships each night, out loud, to nobody.', 'In winter the lamp oil froze, and he warmed it in his hands.'],
+      m: ['underlined: “to nobody” — not true. to me.', 'we read this on the ferry. you fell asleep at chapter 4.', 'I kept the promise. did you?'] },
+    { w: ['flour', 'war', 'comfort'], t: 'A Short History of Bread', a: 'M. Hart', bc: '#c9a26a', bt: '#2a1208', fx: 'Proficiency +2 over 2 evenings', lines: ['Every city that has ever been besieged has, at some point, argued about bread.', 'The recipe on the next page is three hundred years old.'],
+      m: ['tried this. too much salt.', 'tried again. less salt. Grandma says it’s still wrong.', 'Grandma’s version written on the back cover. Don’t lose it.'] },
+    { w: ['rain', 'a dog', 'confession'], t: 'The Kind Detective', a: 'H. Sato', bc: '#4a0a12', bt: '#f6efe9', fx: 'Charm +2 over 3 evenings', lines: ['The detective never raised his voice. People told him everything anyway.', 'The dog found the second letter before he did.'],
+      m: ['it’s the gardener.', 'ok it’s the sister. definitely the sister.', 'IT WAS THE DOG?? I want my money back. (5 stars)'] },
+    { w: ['stamps', 'winter', 'a sister'], t: 'Letters to Nobody', a: 'J. Moon', bc: '#e8dccf', bt: '#4a0a12', fx: 'Kindness +2 over 2 evenings', lines: ['She wrote to an address that had not existed for eleven years.', 'The post office returned every letter, unopened, with a kind note.'],
+      m: ['(a pressed plum blossom, flat and brown)', 'a phone number, crossed out so hard the page tore.', 'I called. She picked up.'] },
+    { w: ['maps', 'blisters', 'sky'], t: 'Walking the High Paths', a: 'K. Mori', bc: '#3a2a18', bt: '#e9e0c8', fx: 'Courage +1, Proficiency +1', lines: ['Do not trust a map drawn before you were born.', 'The best views are always one more hour up than you want to walk.'],
+      m: ['did this with Dad, summer 2003.', 'the hut on page 40 is gone now. went back.', 'one more hour up. still true.'] },
+    { w: ['moths', 'a garden', 'a key'], t: 'The Night Garden', a: 'E. Vance', bc: '#120406', bt: '#ff8fbf', fx: 'Knowledge +2 over 3 evenings', lines: ['Some flowers open only after dark, for the ones who stay up for them.', 'The gate key was buried under the third rose, wrapped in cloth.'],
+      m: ['moonflowers. planted some on the roof.', 'they opened! nobody else saw.', 'leaving this book at the shop for whoever stays up next.'] }
+  ];
+  var ECHO = {
+    syr: { w: ['snow', 'a campus', 'running'], t: 'Lake-Effect', a: 'D. Holloway', bc: '#d7102c', bt: '#fff', fx: 'Courage +2 · and something else', lines: ['The snow came off the lake sideways, and the whole campus learned to walk bent over.', 'Somebody always ran across the quad in the first storm, for luck.'] },
+    inc: { w: ['a harbour', 'tides', 'a house'], t: 'The Tide Tables', a: 'S. Han', bc: '#1c1414', bt: '#e9e0c8', fx: 'Courage +2 · and something else', lines: ['At low tide the whole bay was mud, and you could walk out to where the boats had been.', 'The old houses on the hill faced the water, every one.'] },
+    seo: { w: ['a school', 'a vote', 'winter'], t: 'Student Body', a: 'Y. Kim', bc: '#2a2a2a', bt: '#f6efe9', fx: 'Charm +2 · and something else', lines: ['The council room had one window, and the radiator under it knocked like someone asking to come in.', 'Every vote was close. Every one.'] }
+  };
+  var ECHO_M = ['she knows this hand. it is hers.', 'a doodle of a sun in the corner. she always draws them like that.', '“don’t forget.” in her writing. she has never owned this book.'];
+  var C_M = ['someone underlined half a page. nothing else.', 'a note: “you’re reading late again.”', 'tonight’s note, new ink: “you went down further than you meant to. go to sleep.”'];
+  var F = document.getElementById('F'), SH = document.getElementById('SH'), v = 'A', world = 'syr', list, sel = -1, opened = {}, read = {}, yen = 4800;
+  function build() {
+    list = BOOKS.slice(0, 5).concat([v === 'B' ? Object.assign({ echo: 1, m: ECHO_M }, ECHO[world]) : v === 'C' ? Object.assign({ c: 1 }, BOOKS[5], { m: C_M }) : BOOKS[5]]);
+    sel = -1; opened = {}; read = {};
+    SH.innerHTML = list.map(function (b, i) {
+      return '<button type="button" class="pk' + (b.echo ? ' echo' : '') + '" data-i="' + i + '"><span class="cover" style="--bc:' + b.bc + ';--bt:' + b.bt + '"><b>' + b.t + '</b><small>' + b.a + '</small></span>' +
+        '<span class="paper">' + b.w.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '<em>¥300</em></span></button>';
+    }).join('');
+    show();
+  }
+  function show() {
+    var b = list[sel], ub = document.getElementById('ub'), rb = document.getElementById('rb'), PG = document.getElementById('PG');
+    SH.querySelectorAll('.pk').forEach(function (p) { p.classList.toggle('sel', +p.dataset.i === sel); p.classList.toggle('open', !!opened[+p.dataset.i]); });
+    if (!b) return;
+    var o = opened[sel], n = read[sel] || 0;
+    document.getElementById('rk').textContent = o ? 'Unwrapped · ' + n + ' of 3 evenings read' : 'Wrapped · ¥300';
+    document.getElementById('rh').textContent = o ? b.t : b.w.join(' · ');
+    document.getElementById('rf').innerHTML = o ? '<b>' + b.fx + '</b> · by ' + b.a : 'Three words on the paper. That’s all you get.';
+    ub.disabled = !!o; rb.disabled = !o || n >= 3;
+    rb.textContent = n >= 3 ? 'Finished' : 'Read tonight';
+    if (!o) { PG.innerHTML = '<p>Wrapped in brown paper, tied with string. It’s a book-shaped book.</p>'; return; }
+    var html = b.lines.map(function (l) { return '<p>' + l + '</p>'; }).join('');
+    for (var i = 0; i < n; i++) html += '<div class="mg' + (b.echo ? ' mine' : '') + (b.c && i === 2 ? ' wrong' : '') + (i === n - 1 && F.dataset.fresh ? ' new' : '') + '" style="--r:' + (i % 2 ? 2 : -2) + 'deg">' + b.m[i] + '</div>';
+    if (!n) html += '<p style="opacity:.8">(The margins are full of somebody else’s pencil. Read tonight to see.)</p>';
+    if (n >= 3) html += '<p style="opacity:.9">' + (b.echo ? 'She closes it and holds it for a long time.' : b.c ? 'She didn’t tell anyone where she went tonight.' : 'Finished. It goes on her shelf.') + '</p>';
+    PG.innerHTML = html; F.dataset.fresh = '';
+  }
+  SH.addEventListener('click', function (e) { var p = e.target.closest('.pk'); if (!p) return; sel = +p.dataset.i; show(); });
+  document.getElementById('ub').addEventListener('click', function () { if (sel < 0) return; opened[sel] = 1; yen -= 300; document.getElementById('yen').textContent = 'Wallet ¥' + yen.toLocaleString('en-US'); show(); });
+  document.getElementById('rb').addEventListener('click', function () { if (sel < 0) return; read[sel] = Math.min(3, (read[sel] || 0) + 1); F.dataset.fresh = 1; show(); });
+  function group(id, attr, fn) { document.getElementById(id).addEventListener('click', function (e) { var t = e.target.closest('[data-' + attr + ']'); if (!t) return; this.querySelectorAll('[data-' + attr + ']').forEach(function (b) { b.setAttribute('aria-pressed', b === t); }); fn(t.dataset[attr]); build(); }); }
+  group('cv', 'v', function (x) { v = x; }); group('cw', 'w', function (x) { world = x; });
+  build();
+})();
+</script>
+</body>
+</html>

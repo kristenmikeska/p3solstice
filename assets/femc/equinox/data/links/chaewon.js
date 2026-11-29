@@ -524,6 +524,7 @@
       { n: "At twelve the town went red." },
       { dark: true },
       { n: "It came the way it always came, all at once, the lamps along the mall dying in one breath and the hum of the vending machines stopping dead, and the dry fountain basin filling up with the color like a dish being filled from below; and on the far side of the mall, by the shuttered shoe shop, a coffin stood upright where a night cleaner had been pushing his machine, turned a few degrees off true, toward the water." },
+      { cg: 'eqx-one-over' },
       { n: "Chaewon's phone lit up on the notebook." },
       { n: "It shouldn't have. Nothing lit up in the red; you learned that the first week. The screen came on anyway, the color of the hour, dim and wrong, the way a screen looks from under water. One new message. No name above it. No number. A blank line where the sender should have been, as if whoever it was had come in without being counted at the door." },
       { n: "*here*" },
@@ -533,7 +534,8 @@
       { s: 'chaewon', f: 'serious', t: "One under, somebody's missing. I know what to do about one under. You go back in. You look. You wait on the bench." },
       { s: 'chaewon', f: 'sad', t: "One over is somebody here who shouldn't be. I don't have a rule for one over. I never needed one. Nobody ever came in without being counted." },
       { s: 'chaewon', f: 'sad', t: "...The twenty-sixth. That's us. That's the night we came through." },
-      // CG: eqx-one-over — two young women on the rim of a drained mall fountain in the red hour, a pile of coins in the dry basin, an open notebook of ruled boxes and ticks on one girl's knee and a phone glowing on it with a single word from no sender, the whole scene in deep red light.
+      // CG: eqx-one-over (in, art batch 206, Nov 29) — two young women on the rim of a drained mall fountain in the red hour, a pile of coins in the dry basin, an open notebook of ruled boxes and ticks on one girl's knee and a phone glowing on it with a single word from no sender, the whole scene in deep red light.
+      { cg: null },
       { choose: [
         { t: "It's not ours. Don't count it.", notes: 3, flag: 'eqx-chaewon-over-not-ours', then: [
           { n: "Chaewon looked at her. Then she turned the notebook over, to the back, to RULES, and wrote it under the last one in the square hard hand, pressing so hard the pencil squeaked: *Over is not ours.*" },
@@ -586,8 +588,8 @@
       { n: "She stood under the lamp and looked at the number for a while. Then she put the phone away and went on up the hill, and the whole way up she could feel it in her pocket, warm against her hip through the cloth, the way you can feel somebody's hand after they've let go of it." }
     ] },
     { after: '11/12', title: '5: ticket one', place: 'Paulownia Mall · Club Escapade', time: 'Evening', music: 'city', scene: [
-      { bg: 'clubescapade' },
-      // BG: clubescapade-cloakroom — the cloakroom of a small nightclub, a half-door counter with a bell and a roll of numbered paper tickets, rows of winter coats on hangers on a long rail behind it, a single caged bulb, purple light leaking in from the dance floor beyond.
+      { bg: 'clubescapade-cloakroom' },
+      // BG: clubescapade-cloakroom (in, art batch 206, Nov 29) — the cloakroom of a small nightclub, a half-door counter with a bell and a roll of numbered paper tickets, rows of winter coats on hangers on a long rail behind it, a single caged bulb, purple light leaking in from the dance floor beyond.
       { n: "In November it rained. Not the summer rain that came down hot and was gone in an hour, but a gray cold drizzle that set in on the Monday and didn't lift, that got into the mall through the automatic doors every time they opened and lay on the tiles in long wet footprints that the cleaners couldn't keep up with, and it meant coats. Everybody who came into Club Escapade that week came in wet, in a coat, and the coats had to go somewhere." },
       { n: "The cloakroom girl had quit at the end of October. Nobody knew why. She'd simply not come in one Wednesday, and not answered her phone, and on the Friday her brother had come for her last pay packet and said she'd gone home to Hiroshima, and that she'd said to say sorry. So on Wednesdays now, before the door got busy, Chaewon did the cloakroom too." },
       { n: "She stood behind the half-door in her blue lanyard with a roll of numbered paper tickets, tearing them off in pairs, one pinned to the coat and one into the owner's hand, and hanging every coat on the long rail behind her in order, number by number, with a care that made the man in front of Solar in the line say, in a low voice to his girlfriend, *she's going to iron it*." },
@@ -609,7 +611,7 @@
       { n: "Solar gave her own coat in. Chaewon tore her a ticket, *eighty*, and pinned the other half to the collar, and hung it on the rail, and then, instead of handing the ticket over, she leaned across the half-door and tucked it into the pocket of Solar's shirt herself, and patted it flat, the way you'd tuck a note into a child's lunchbox." },
       { s: 'chaewon', f: 'neutral', t: "Come round. Through the flap. You can help me. You're allowed back here, I'm saying you are." },
 
-      { place: 'Paulownia Mall · Club Escapade', time: 'Night', bg: 'clubescapade', music: 'tender', soft: true },
+      { place: 'Paulownia Mall · Club Escapade', time: 'Night', bg: 'clubescapade-cloakroom', music: 'tender', soft: true },
       { n: "The cloakroom was a narrow room behind the counter that smelled of wet wool and other people's perfume, with a single caged bulb in the ceiling and one long chrome rail down the length of it, and the coats hanging in their numbered rows, dark and damp and heavy, shoulder to shoulder, so that when you walked down the middle of the room you walked between them, and they moved a little as you passed, as if they'd turned to look." },
       { n: "Chaewon had a stool at the back, between the end of the rail and the wall. On the floor beside it was a hook, low down, with a black sports bag hanging on it. Big. Zipped. With a ticket pinned to the strap, like a coat." },
       { s: 'chaewon', f: 'neutral', t: "Forty-one. It's mine. I packed it again. The third time." },
@@ -671,7 +673,7 @@
         { s: 'chaewon', f: 'neutral', t: "It's in here now. It goes where I go. In case." }
       ] },
 
-      { place: 'Paulownia Mall · Club Escapade', time: 'The Red Hour', bg: 'clubescapade', music: 'eerie' },
+      { place: 'Paulownia Mall · Club Escapade', time: 'The Red Hour', bg: 'clubescapade-cloakroom', music: 'eerie' },
       { n: "They didn't leave before twelve. Neither of them suggested it. The red came while they were sitting there, between one bass note and the next: the bulb in its cage went out, and the hum in the wall stopped, and the coats stopped ticking on the rail, and the color came in under the cloakroom door like water under a door in a flood, and filled the room from the floor up." },
       { dark: true },
       { n: "In the red the coats were only coats. Wet wool, in rows, hanging very still. Chaewon got up off her stool without a word and walked down the rail between them with her lips moving, counting, the way she counted the floor from the booth, and Solar got up and went after her, because she'd written *never count alone* or *wait however long* or *somebody counts Chaewon* on the back page of a notebook in August and whatever she'd written she'd meant." },

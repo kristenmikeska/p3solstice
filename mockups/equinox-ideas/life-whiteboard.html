@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Lounge Whiteboard</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Demo 44 (daily life, Equinox). The dorm lounge has a whiteboard. Everyone writes on it in
+     their own hand: Mitsuru's schedule, Junpei's doodles, Akihiko claiming the protein, Ken writing for Koromaru, Aigis's
+     perfect print. It changes every morning. Solar can add one line a day (pick a line or a doodle); someone answers by the
+     next morning. Variant C (rare, staged): a line in a hand nobody in the dorm owns, and it answers her.
+     Inspiration (header only): village bulletin boards in life-sim games (post a note, find a reply the next day) and the
+     shared-house fridge notes of slice-of-life stories; C borrows the "message that answers you" beat of found-text horror.
+     Spoiler-free: every note is a mood sample written for this page. Art used as itself: the Equinox dorm lounge backdrop. The
+     board and handwriting are drawn (Google handwriting fonts). No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&family=Caveat:wght@600&family=Gochi+Hand&family=Kalam:wght@400&family=Permanent+Marker&family=Nanum+Pen+Script&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.room { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eqx-iwatodaidorm-livingroom.webp) center / cover; filter: brightness(.4) saturate(.7); }
+.wb { position: absolute; z-index: 2; left: 4cqw; top: 6cqh; width: 66cqw; height: 84cqh; background: linear-gradient(160deg, #f3efea, #e2dcd6 70%, #d6cfc9); border: 1.4cqh solid #8d8783; border-bottom-width: 3cqh;
+  box-shadow: 0 2cqh 5cqh rgba(0, 0, 0, .7), inset 0 0 3cqh rgba(120, 100, 95, .25); overflow: hidden; }
+.wb::before { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .45) 38%, transparent 46%); pointer-events: none; }
+.wb .ghost { position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 40%, rgba(80, 60, 60, .07), transparent 40%), radial-gradient(ellipse at 75% 70%, rgba(80, 60, 60, .06), transparent 35%); }
+.tray { position: absolute; z-index: 3; left: 4cqw; top: calc(6cqh + 84cqh - 2.4cqh); width: 66cqw; height: 2cqh; }
+.tray i { position: absolute; bottom: .4cqh; width: 6cqw; height: 1.4cqh; border-radius: .4cqh; }
+.tray i:nth-child(1) { left: 6cqw; background: #1c1414; } .tray i:nth-child(2) { left: 13cqw; background: #b0101f; } .tray i:nth-child(3) { left: 20cqw; background: #5a2a20; } .tray i:nth-child(4) { left: 48cqw; width: 8cqw; height: 2cqh; background: #3a3533; border-top: .6cqh solid #9d9894; }
+.note { position: absolute; transform: rotate(var(--r, 0deg)); line-height: 1.05; white-space: pre-line; }
+.note .ink { display: inline-block; clip-path: inset(0 0 0 0); }
+.note.new .ink { animation: write var(--d, 1.2s) steps(var(--n, 18)) both; }
+@keyframes write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.note .by { display: block; margin-top: .4cqh; font: 600 1.3cqh/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: #8a7d78; opacity: 0; transition: opacity .2s; }
+.wb:hover .note .by, .frame.show .note .by { opacity: 1; }
+.note.wiped { animation: wipe 1.2s ease-in both; }
+@keyframes wipe { to { opacity: 0; filter: blur(.6cqh); transform: rotate(var(--r)) translateX(2cqw); } }
+.smear { position: absolute; width: 22cqw; height: 9cqh; border-radius: 50%; background: radial-gradient(ellipse, rgba(90, 40, 40, .16), transparent 70%); filter: blur(.4cqh); }
+.h-mitsuru { font: 400 2.5cqh "Kalam", cursive; color: #1c1414; }
+.h-junpei { font: 600 3.2cqh "Caveat", cursive; color: #1c1414; }
+.h-yukari { font: 400 2.9cqh "Gochi Hand", cursive; color: #b0101f; }
+.h-akihiko { font: 400 3cqh "Permanent Marker", cursive; color: #1c1414; text-transform: uppercase; }
+.h-ken { font: 400 3.6cqh "Nanum Pen Script", cursive; color: #5a2a20; }
+.h-fuuka { font: 400 2.4cqh "Kalam", cursive; color: #5a2a20; }
+.h-aigis { font: 700 2.3cqh/1.2 var(--loud); letter-spacing: .18em; text-transform: uppercase; color: #1c1414; }
+.h-solar { font: 600 3.1cqh "Caveat", cursive; color: #b0101f; }
+.h-shinjiro { font: 400 2.8cqh "Permanent Marker", cursive; color: #5a2a20; font-size: 2.3cqh; }
+.h-other { font: 400 4.2cqh "Reenie Beanie", cursive; color: #6d0a14; letter-spacing: .04em; }
+.doodle { width: 7cqw; height: auto; }
+/* side panel */
+.side { position: absolute; z-index: 5; right: 2.4cqw; top: 6cqh; width: 25cqw; display: flex; flex-direction: column; gap: 1.4cqh; }
+.date { padding: 1.4cqh 1.4cqw 1.2cqh; background: var(--bone); color: var(--ink); clip-path: polygon(0 0, 100% 0, 96% 100%, 0 100%); }
+.date b { display: block; font: italic 900 5cqh/1 var(--loud); text-transform: uppercase; }
+.date small { font: 600 1.6cqh/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--crim); }
+.wr { padding: 1.6cqh 1.4cqw; background: rgba(10, 3, 4, .9); border-top: .5cqh solid var(--red); }
+.wr .k { display: block; font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--red2); margin-bottom: 1cqh; }
+.wr button { display: block; width: 100%; margin-bottom: .8cqh; padding: 1cqh 1cqw; background: var(--deep); border-left: .4cqw solid var(--clot); font: 600 2.6cqh/1.1 "Caveat", cursive; color: var(--bone); transition: background .15s, transform .2s var(--tick); }
+.wr button:hover, .wr button:focus-visible { background: var(--red); color: var(--ink); transform: translateX(.5cqw); }
+.wr button:disabled { opacity: .35; pointer-events: none; }
+.next { padding: 1.4cqh 1cqw 1.2cqh; background: var(--red); color: var(--ink); text-align: center; font: italic 900 3cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%); }
+.cap { padding: 1.2cqh 1.2cqw; background: rgba(18, 4, 6, .9); border-left: .4cqw solid var(--crim); font: 500 1.9cqh/1.4 var(--body); color: #e4d6d0; min-height: 10cqh; }
+.frame.cold .room { filter: brightness(.28) saturate(.4); transition: filter 2s; }
+.frame.cold .wb { box-shadow: 0 2cqh 5cqh rgba(0, 0, 0, .8), 0 0 0 .3cqh rgba(143, 11, 31, .4); }
+@media (max-width: 720px) {
+  .wb { left: 2cqw; right: 2cqw; width: auto; top: 2cqh; height: 56cqh; } .tray { display: none; }
+  .note { font-size: 70% !important; }
+  .h-mitsuru, .h-fuuka { font-size: 1.7cqh; } .h-junpei, .h-solar { font-size: 2.2cqh; } .h-yukari, .h-akihiko, .h-shinjiro { font-size: 1.9cqh; } .h-ken { font-size: 2.4cqh; } .h-aigis { font-size: 1.5cqh; } .h-other { font-size: 2.8cqh; }
+  .side { left: 2cqw; right: 2cqw; width: auto; top: 60cqh; flex-direction: row; flex-wrap: wrap; gap: 1cqh; }
+  .date { flex: 1 1 30%; } .date b { font-size: 3cqh; } .next { flex: 1 1 30%; font-size: 2.2cqh; align-self: stretch; display: grid; place-items: center; }
+  .wr { flex: 1 1 100%; padding: 1cqh 2cqw; } .wr button { font-size: 2cqh; padding: .6cqh 2cqw; margin-bottom: .5cqh; } .cap { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 44 · the dorm</span>
+  <h1>The lounge <span>whiteboard</span></h1>
+  <p>Everyone in the dorm writes on it in their own hand, and it's different every morning. Solar can add one line a day; somebody answers by breakfast. Very rarely, somebody answers who doesn't live here.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F">
+    <i class="room"></i>
+    <div class="wb" id="WB"><i class="ghost"></i></div>
+    <div class="tray"><i></i><i></i><i></i><i></i></div>
+    <div class="side">
+      <div class="date"><small id="ds">Iwatodai dorm · lounge</small><b id="db">Mon 6/7</b></div>
+      <div class="wr" id="WR"><span class="k">Solar writes</span></div>
+      <button type="button" class="next" id="nx">Next morning ›</button>
+      <div class="cap" id="cap" aria-live="polite">Hover the board to see whose hand is whose.</div>
+    </div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cv"><span class="lbl">Week</span>
+    <button type="button" data-v="A" aria-pressed="true">A · An ordinary week</button>
+    <button type="button" data-v="C" aria-pressed="false">C · The other hand (rare)</button>
+    <button type="button" data-v="who" aria-pressed="false">Show whose hand</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>A small screen in the dorm lounge (a "Look at the whiteboard" option, and a glance of it in the morning). Notes change daily: chores, reminders, claims on food, jokes left for each other, the weather, an exam countdown. They are the dorm talking about itself when Solar isn't in the room.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>An ordinary week.</strong> Solar picks one line (or a doodle) a day. By the next morning somebody's answered in their own hand, and the answers change with link rank and the month. Busy days, nobody does.</li>
+      <li><b class="opt">B</b><strong>Echoes.</strong> Some of Solar's lines only appear when they fit her (an imported Syracuse, Incheon or Seoul habit, a club, a job); the dorm's answers can tease her about it.</li>
+      <li><b class="opt">C</b><strong>The other hand.</strong> Two or three times a year, one line in a hand nobody owns. If Solar asks who wrote it, everyone says not me, and under the "not me"s, the other hand answers. A day later it has been wiped, and nobody wiped it. Ten or more written.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none to play it (the board and the handwriting are drawn with fonts). Optional, 2 pictures:</p>
+    <ul>
+      <li><b class="opt">1</b>A painted whiteboard on the lounge wall, empty, transparent around it, for the backdrop's corner (one picture).</li>
+      <li><b class="opt">2</b>A small doodle sheet (Koromaru's paw, Junpei's cat, Solar's sun, a skull for Shinjiro): about 12 marker doodles, transparent.</li>
+    </ul>
+    <p><strong>Code: small.</strong> Board notes as data (who, day range, gates, text); Solar's line picks and the replies they unlock; one rare C sequence on Equinox's wrong-days timer (it already spaces rare things out). A handwriting font per person.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Does a reply ever count toward a link (a tiny +1), or is it just flavour?<br>2. Should the board show on the morning screen, or only when Solar goes to look?<br>3. C: does the other hand ever say her name, or never?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var RM = matchMedia('(prefers-reduced-motion: reduce)');
+  var WHO = { mitsuru: 'Mitsuru', junpei: 'Junpei', yukari: 'Yukari', akihiko: 'Akihiko', ken: 'Ken (for Koromaru)', fuuka: 'Fuuka', aigis: 'Aigis', solar: 'Solar', shinjiro: 'Shinjiro', other: '—' };
+  var PAW = '<svg class="doodle" viewBox="0 0 60 60"><g fill="#5a2a20"><ellipse cx="30" cy="40" rx="13" ry="11"/><circle cx="14" cy="24" r="6"/><circle cx="25" cy="15" r="6"/><circle cx="37" cy="15" r="6"/><circle cx="47" cy="24" r="6"/></g></svg>';
+  var SUN = '<svg class="doodle" viewBox="0 0 60 60" fill="none" stroke="#b0101f" stroke-width="3" stroke-linecap="round"><circle cx="30" cy="30" r="11"/><path d="M30 6v8M30 46v8M6 30h8M46 30h8M13 13l6 6M41 41l6 6M13 47l6-6M41 19l6-6"/><path d="M25 28h.1M35 28h.1M25 34q5 4 10 0"/></svg>';
+  var DAYS = ['Mon 6/7', 'Tue 6/8', 'Wed 6/9', 'Thu 6/10', 'Fri 6/11', 'Sat 6/12', 'Sun 6/13'];
+  // base notes per day (x, y in % of the board)
+  var BASE = [
+    [['mitsuru', 6, 6, -1, 'This week:\nMon  bins (Junpei)\nWed  bathroom (Akihiko)\nFri  kitchen (Yukari)'], ['akihiko', 56, 8, 3, 'Protein on 2nd shelf\nis MINE'], ['ken', 8, 62, -3, 'Koromaru says thank you\nfor the walk  ' + PAW], ['junpei', 52, 46, 4, 'who keeps taking\nthe good chopsticks']],
+    [['mitsuru', 6, 6, -1, 'This week:\nMon  bins (Junpei) ✓\nWed  bathroom (Akihiko)\nFri  kitchen (Yukari)'], ['akihiko', 56, 8, 3, 'Protein on 2nd shelf\nis MINE'], ['yukari', 56, 26, -2, 'it is literally\nnobody’s, Senpai'], ['aigis', 8, 64, 0, 'RAIN TOMORROW 80%.\nPLEASE TAKE UMBRELLAS.'], ['junpei', 52, 50, 4, 'who keeps taking\nthe good chopsticks'], ['fuuka', 54, 68, -1, 'sorry!! (it was me)']],
+    [['mitsuru', 6, 6, -1, 'This week:\nMon  bins (Junpei) ✓\nWed  bathroom (Akihiko)\nFri  kitchen (Yukari)'], ['junpei', 50, 10, 6, 'EXAMS IN 12 DAYS\n(i am fine)'], ['ken', 8, 62, -3, 'Koromaru ate a sock.\nHe is fine. Sorry Junpei-san'], ['shinjiro', 58, 52, -2, 'curry on the stove.\nwash the pot.']],
+    [['mitsuru', 6, 6, -1, 'Exams: study room open\nuntil 1 a.m. this week.'], ['junpei', 50, 10, 6, 'EXAMS IN 11 DAYS\n(i am not fine)'], ['akihiko', 54, 40, 2, 'ROADWORK 5 AM\nANYONE?'], ['yukari', 54, 58, -3, 'no.'], ['aigis', 8, 62, 0, 'I WILL COME.\nI DO NOT NEED SLEEP.']],
+    [['mitsuru', 6, 6, -1, 'Exams: study room open\nuntil 1 a.m. this week.'], ['ken', 8, 58, -2, 'Koromaru’s birthday is\nnot today but he says\nyou can still give him ham'], ['junpei', 50, 10, 6, 'EXAMS IN 10 DAYS'], ['fuuka', 56, 52, 2, 'Tea is in the cupboard\nfor late studying :)']],
+    [['junpei', 8, 8, -4, 'SATURDAY. no thoughts.'], ['akihiko', 56, 10, 3, 'Protein on 2nd shelf\nis MINE'], ['mitsuru', 8, 54, 0, 'Whoever drew on the\nschedule: I know.'], ['junpei', 60, 52, 8, '(it wasn’t me)']],
+    [['yukari', 8, 8, -2, 'movie night 8pm\nJunpei picks NOTHING'], ['junpei', 56, 12, 5, 'rude'], ['ken', 8, 56, -3, PAW + '  ' + PAW], ['mitsuru', 54, 54, 1, 'New schedule tomorrow.']]
+  ];
+  var LINES = [
+    { t: 'who wants to get ramen friday', ans: ['junpei', 'ME. me. i do.', 'akihiko', 'Only if it’s a big bowl.'] },
+    { t: 'thank you for the curry ♡', ans: ['shinjiro', 'don’t make it a thing.', 'yukari', '(she’s making it a thing)'] },
+    { t: 'SUN', doodle: 1, ans: ['aigis', 'THAT IS A GOOD SUN.', 'ken', 'Koromaru likes it'] }
+  ];
+  var OTHER = { t: 'you left the door open again last night', ask: 'who wrote this?', nots: [['junpei', 'not me'], ['yukari', 'not me??'], ['mitsuru', 'Not me.'], ['aigis', 'NOT ME.']], ans: 'i like it open' };
+  var v = 'A', d = 0, mine = [], wrote = -1, WB = document.getElementById('WB'), WR = document.getElementById('WR'), cap = document.getElementById('cap');
+  function note(n, isNew, extra) {
+    var who = n[0], el = document.createElement('div');
+    el.className = 'note h-' + who + (isNew ? ' new' : '') + (extra ? ' ' + extra : '');
+    el.style.left = n[1] + '%'; el.style.top = n[2] + '%'; el.style.setProperty('--r', n[3] + 'deg');
+    var len = String(n[4]).replace(/<[^>]+>/g, '').length;
+    el.style.setProperty('--n', Math.max(6, Math.min(40, len))); el.style.setProperty('--d', (RM.matches ? .01 : Math.min(2.4, .35 + len * .045)) + 's');
+    el.innerHTML = '<span class="ink">' + n[4] + '</span><span class="by">' + WHO[who] + '</span>';
+    WB.appendChild(el); return el;
+  }
+  function paint(fresh) {
+    WB.querySelectorAll('.note, .smear').forEach(function (n) { n.remove(); });
+    F().classList.toggle('cold', v === 'C' && d >= 3 && d <= 4);
+    document.getElementById('db').textContent = DAYS[d];
+    BASE[d].forEach(function (n) { note(n, false); });
+    // Solar's earlier lines and replies
+    mine.forEach(function (m) {
+      if (m.day > d) return;
+      note(['solar', 30, m.y, -2, m.doodle ? SUN : m.t], m.day === d && fresh === 'write');
+      if (d > m.day && m.ans) { note([m.ans[0], 33, m.y + 9, 2, m.ans[1]], d === m.day + 1 && fresh === 'next'); if (m.ans[2]) note([m.ans[2], 37, m.y + 17, -1, m.ans[3]], d === m.day + 1 && fresh === 'next'); }
+    });
+    if (v === 'C') other(fresh);
+    var can = wrote !== d && !(v === 'C' && d === 3);
+    WR.innerHTML = '<span class="k">Solar writes · one a day</span>' + (v === 'C' && d === 3 ? '<button type="button" data-ask="1">' + OTHER.ask + '</button>' : '') +
+      LINES.map(function (l, i) { return '<button type="button" data-l="' + i + '"' + (can && !mine.some(function (m) { return m.i === i; }) ? '' : ' disabled') + '>' + (l.doodle ? '(Draw a little sun.)' : l.t) + '</button>'; }).join('');
+    document.getElementById('nx').disabled = d === 6; document.getElementById('nx').textContent = d === 6 ? 'End of the week' : 'Next morning ›';
+  }
+  function other(fresh) {
+    if (d === 2) { var n = note(['other', 30, 84, -6, OTHER.t], fresh === 'next'); cap.textContent = 'A new line at the bottom. Hover it: nobody’s hand.'; }
+    if (d === 3) { note(['other', 30, 84, -6, OTHER.t], false); if (asked) { note(['solar', 34, 76, 2, OTHER.ask], fresh === 'write'); } }
+    if (d === 4) {
+      note(['other', 30, 84, -6, OTHER.t], false); note(['solar', 34, 76, 2, OTHER.ask], false);
+      if (asked) {
+        OTHER.nots.forEach(function (x, i) { note([x[0], 60 + (i % 2) * 18, 62 + Math.floor(i / 2) * 8, (i % 2 ? 3 : -3), x[1]], fresh === 'next'); });
+        setTimeout(function () { if (d === 4) { note(['other', 64, 80, 7, OTHER.ans], true); cap.textContent = 'Under all the not-me’s. Nobody admits to it at breakfast.'; } }, RM.matches ? 50 : 2600);
+      }
+    }
+    if (d >= 5) {
+      var s = document.createElement('i'); s.className = 'smear'; s.style.left = '28%'; s.style.top = '78%'; WB.appendChild(s);
+      if (d === 5) cap.textContent = 'Wiped. Mitsuru asks who cleaned the board. Nobody did.';
+    }
+  }
+  var asked = false;
+  function F() { return document.getElementById('F'); }
+  WR.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-ask]');
+    if (a) { asked = true; wrote = d; paint('write'); cap.textContent = 'She writes under it, small.'; return; }
+    var b = e.target.closest('[data-l]'); if (!b) return; var l = LINES[+b.dataset.l];
+    mine.push({ i: +b.dataset.l, t: l.t, doodle: l.doodle, day: d, y: 26 + mine.length * 18, ans: l.ans }); wrote = d;
+    cap.textContent = 'Written. Someone will answer by morning (or won’t, on a busy day).'; paint('write');
+  });
+  document.getElementById('nx').addEventListener('click', function () { if (d < 6) { d++; cap.textContent = 'Hover the board to see whose hand is whose.'; paint('next'); } });
+  document.getElementById('cv').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-v]'); if (!b) return;
+    if (b.dataset.v === 'who') { var on = F().classList.toggle('show'); b.setAttribute('aria-pressed', on); return; }
+    v = b.dataset.v; this.querySelectorAll('[data-v="A"],[data-v="C"]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    d = 0; mine = []; wrote = -1; asked = false; cap.textContent = v === 'C' ? 'An ordinary start. Keep going through the week.' : 'Hover the board to see whose hand is whose.'; paint();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>

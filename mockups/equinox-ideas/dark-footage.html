@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Tape</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). The tape: someone leaves a camcorder recording overnight (a dare, a club project, Solar
+     testing a rumour). Machines stop in the Dark Hour, so the tape jumps from 23:59:59 straight to 1:00:00. Scrub it, and find
+     what changed across the gap: click the differences. Three tapes: A the lounge (the chairs have turned to face the camera),
+     B the hallway (a shut door stands open, wet prints), C Solar's room (she's asleep; after the gap the camera is closer to the bed).
+     Inspiration (header only): found-footage horror and spot-the-difference / anomaly-hunting games.
+     Spoiler-free: mood only. Art used as itself: the Equinox dorm lounge at night, the dorm hallway, Solar's Equinox room at night,
+     the Well follower's walk frame. Changes are drawn overlays (ART TO MAKE: an "after" painting per tape). No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.shot { position: absolute; inset: 0; overflow: hidden; }
+.img { position: absolute; inset: -2%; background: center / cover; filter: grayscale(.75) sepia(.35) hue-rotate(-25deg) contrast(1.25) brightness(.62); transform-origin: var(--ox, 50%) var(--oy, 60%); transition: transform .25s; }
+.frame.after .img { transform: scale(var(--zoom, 1)); }
+.ov { position: absolute; opacity: 0; transition: opacity .1s; pointer-events: none; }
+.frame.after .ov { opacity: 1; }
+.ov.fig { width: auto; max-width: none; filter: brightness(0) drop-shadow(0 0 .5cqw rgba(215, 16, 44, .7)); }
+.ov.prints { background: radial-gradient(ellipse, rgba(20, 8, 8, .8) 0 38%, transparent 42%) 0 0 / 3cqw 3cqh; }
+.ov.gap { background: linear-gradient(90deg, #000, rgba(80, 10, 18, .9)); box-shadow: 0 0 3cqw rgba(215, 16, 44, .4); }
+.ov.chair { border: .5cqh solid rgba(246, 239, 233, .0); }
+.ov.turned { background: linear-gradient(#1a0806, #0a0304); border-radius: 40% 40% 12% 12%; box-shadow: 0 0 1.2cqw rgba(215, 16, 44, .55); }
+.ov.hand { background: radial-gradient(ellipse at 50% 70%, rgba(10, 3, 4, .95) 0 38%, transparent 40%), linear-gradient(90deg, transparent 20%, rgba(10, 3, 4, .95) 20% 30%, transparent 30% 40%, rgba(10, 3, 4, .95) 40% 50%, transparent 50% 60%, rgba(10, 3, 4, .95) 60% 70%, transparent 70%) top / 100% 55% no-repeat; }
+.ov.mug { border-radius: 50%; background: radial-gradient(circle, rgba(246, 239, 233, .7), transparent 60%); }
+/* found marks */
+.hit { position: absolute; z-index: 8; border: .35cqh solid var(--red2); border-radius: 50%; box-shadow: 0 0 1.4cqw var(--red); pointer-events: none; animation: ring .4s var(--spring); }
+@keyframes ring { from { transform: scale(1.6); opacity: 0; } }
+.miss { position: absolute; z-index: 8; width: 2cqw; height: 2cqw; margin: -1cqw; pointer-events: none; }
+.miss::before, .miss::after { content: ""; position: absolute; left: 45%; top: 0; width: 10%; height: 100%; background: var(--ash); transform: rotate(45deg); } .miss::after { transform: rotate(-45deg); }
+/* VHS dressing */
+.scan { position: absolute; inset: 0; z-index: 6; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .28) 0 .35cqh, transparent .35cqh .7cqh); }
+.roll { position: absolute; left: 0; right: 0; height: 9cqh; z-index: 6; pointer-events: none; background: linear-gradient(transparent, rgba(246, 239, 233, .07), transparent); animation: roll 5s linear infinite; }
+@keyframes roll { from { top: -10cqh; } to { top: 100cqh; } }
+.osd { position: absolute; z-index: 9; font: 700 3.6cqh/1 "Courier New", monospace; color: #f6efe9; text-shadow: .2cqw .2cqw 0 #000, 0 0 .6cqw rgba(246, 239, 233, .5); letter-spacing: .06em; }
+.osd.rec { left: 3cqw; top: 4cqh; } .osd.rec i { display: inline-block; width: 2.4cqh; height: 2.4cqh; margin-right: .8cqw; border-radius: 50%; background: var(--red); vertical-align: -.2cqh; animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.osd.tc { right: 3cqw; top: 4cqh; } .osd.dt { right: 3cqw; top: 9.5cqh; font-size: 2.6cqh; }
+.osd.gapw { left: 50%; top: 44%; transform: translateX(-50%); font-size: 5cqh; color: var(--red2); display: none; white-space: nowrap; }
+.frame.gapping .osd.gapw { display: block; }
+.frame.gapping .shot { filter: url(#n) brightness(.3); }
+.static { position: absolute; inset: 0; z-index: 7; pointer-events: none; opacity: 0; background: var(--grain); background-size: 120px; }
+.frame.gapping .static { opacity: .8; animation: grain .2s steps(3) infinite; }
+.bar { position: absolute; z-index: 12; left: 3cqw; right: 3cqw; bottom: 3cqh; display: flex; align-items: center; gap: 1.4cqw; padding: 1.2cqh 1.4cqw; background: rgba(10, 3, 4, .82); border-top: .3cqh solid var(--crim); }
+.bar button { flex: none; padding: 1cqh 1.2cqw .8cqh; font: italic 900 2.4cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; background: var(--deep); border: .2cqh solid var(--clot); }
+.bar button:hover, .bar button:focus-visible { background: var(--red); color: var(--ink); }
+.bar input { flex: 1; min-width: 0; accent-color: #d7102c; height: 3cqh; }
+.bar .found { flex: none; font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .1em; color: var(--red2); white-space: nowrap; }
+.cap { position: absolute; z-index: 12; left: 3cqw; bottom: 13cqh; max-width: 70cqw; padding: 1cqh 1.2cqw; background: rgba(10, 3, 4, .75); font: italic 600 2.4cqh/1.35 var(--body); color: var(--bone); }
+.cap:empty { display: none; }
+.tag { position: absolute; z-index: 26; left: 3cqw; top: 10cqh; font: 600 1.4cqh/1.2 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--ash); max-width: 30cqw; }
+@media (max-width: 720px) {
+  .osd { font-size: 2.6cqh; } .osd.dt { font-size: 1.9cqh; top: 8cqh; } .osd.gapw { font-size: 3.4cqh; }
+  .bar { flex-wrap: wrap; } .bar input { flex-basis: 100%; order: -1; } .cap { max-width: 94cqw; bottom: 17cqh; font-size: 2cqh; } .tag { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .roll { animation: none; display: none; } .osd.rec i { animation: none; } .frame.gapping .static { animation: none; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1"/><feColorMatrix values="0 0 0 0 .6 0 0 0 0 .1 0 0 0 0 .12 0 0 0 .9 0"/><feComposite in2="SourceGraphic" operator="in"/></filter></svg>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · idea 81 · found footage</span>
+  <h1>The <span>tape</span></h1>
+  <p>Someone left a camcorder running overnight. Machines stop in the Dark Hour, so the tape jumps from 23:59:59 straight to 1:00:00. Scrub across the gap and click what changed.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" aria-label="Recorded footage. Drag the bar across the gap, then click what changed.">
+    <div class="shot" id="shot"><i class="img" id="img"></i><div id="ovs"></div></div>
+    <i class="scan"></i><i class="roll"></i><i class="static"></i>
+    <span class="osd rec"><i></i>REC</span><span class="osd tc" id="tc">23:58:40</span><span class="osd dt" id="dt">THU 10.15</span>
+    <span class="osd gapw">— NO SIGNAL —</span>
+    <span class="tag">Changes are drawn overlays on the game's own rooms (art to make: one "after" painting per tape)</span>
+    <div class="cap" id="cap" aria-live="polite"></div>
+    <div class="bar"><button type="button" id="play">▶ Play</button><input type="range" id="sc" min="0" max="100" value="0" aria-label="Scrub the tape"><button type="button" id="ab">Before / After</button><span class="found" id="found">0 / 3</span></div>
+    <i class="vig"></i>
+  </div>
+  <div class="ctrl" id="cv"><span class="lbl">Tape</span>
+    <button type="button" data-v="A" aria-pressed="true">A · The lounge</button><button type="button" data-v="B" aria-pressed="false">B · The hallway</button><button type="button" data-v="C" aria-pressed="false">C · Her room</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>A rare night event and a little side mystery. A tape turns up (Junpei's dare, the film club's project, or Solar tests a rumour herself) and she watches it the next day on the lounge TV. The footage is the same room either side of a missing hour. Scrub back and forth and click what's different; the Before / After button flips between the last frame and the first.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>The lounge.</strong> Two of the armchairs have turned to face the camera. A mug on the table is still steaming. And at the back, by the stairs, someone.</li>
+      <li><b class="opt">B</b><strong>The hallway.</strong> A door that was shut stands open on red. Wet prints come out of it and stop under the camera.</li>
+      <li><b class="opt">C</b><strong>Her room.</strong> Solar recorded herself sleeping, to test a rumour. After the gap she's still asleep, but the camera is closer to the bed, and there's a hand on the edge of the frame.</li>
+    </ul>
+    <p>Finding all three keeps the tape (a Records entry with the "after" frame); missing some lets the next tape be a little worse. Ten or more tapes across the year, each rare.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art (3, more per extra tape):</strong> one "after" painting per tape (the same room, same angle, with the changes painted in, so they read properly). The "before" is the room's existing background. A camcorder prop for the scene that finds it (optional, 1).</p>
+    <p><strong>Code: small to medium.</strong> A viewer screen (scrub, timecode, the gap), hotspot rectangles per tape as data, a found count; the tape given by a rare evening event.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Who leaves the camera: Junpei's dares, a club, Solar herself, or all of them?<br>2. Does Solar watch alone, or with whoever's in the lounge (they react to each find)?<br>3. Should missed changes matter (the next tape worse), or is it just for the shiver?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), img = document.getElementById('img'), ovs = document.getElementById('ovs'), sc = document.getElementById('sc');
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)'), B = '../../assets/femc/bg/', W = '../../assets/femc/equinox/art/walk/';
+  // hot: x, y, w, h in % of the frame; ov: drawn overlay to show after the gap
+  var TAPES = {
+    A: { bg: 'eqx-iwatodaidorm-livingroom-night.webp', date: 'THU 10.15', zoom: 1, hot: [
+      { x: 16, y: 52, w: 16, h: 22, ov: 'turned', say: 'The armchair is facing the camera. It wasn’t.' },
+      { x: 52, y: 60, w: 7, h: 9, ov: 'mug', say: 'The mug on the table. Steam. Everyone was in bed by eleven.' },
+      { x: 76, y: 22, w: 7, h: 40, ov: 'fig', say: 'By the stairs. Standing very straight. Not moving at all.' } ] },
+    B: { bg: 'eqx-iwatodaidorm-hallway.webp', date: 'SAT 11.07', zoom: 1, hot: [
+      { x: 60, y: 22, w: 8, h: 50, ov: 'gap', say: 'Room 207. It was shut. It’s open, and the light inside is red.' },
+      { x: 40, y: 76, w: 22, h: 14, ov: 'prints', say: 'Wet prints, out of the door and up the hall.' },
+      { x: 46, y: 30, w: 5, h: 22, ov: 'fig', say: 'At the far end of the hall. Smaller than a person should be at that distance.' } ] },
+    C: { bg: 'eqx-solar-dormroom-night.webp', date: 'FRI 12.04', zoom: 1.35, ox: '30%', oy: '70%', hot: [
+      { x: 0, y: 0, w: 100, h: 8, ov: null, say: 'The frame. The camera is closer to the bed than where she put it.' },
+      { x: 2, y: 62, w: 12, h: 20, ov: 'hand', say: 'Fingers, on the edge of the frame. Holding the camera.' },
+      { x: 60, y: 14, w: 14, h: 26, ov: 'fig', say: 'In the window. Reflected. Somebody standing behind the camera.' } ] }
+  };
+  var v = 'A', found = {}, playing = 0;
+  function tc(p) {
+    var s = p < 50 ? (23 * 3600 + 58 * 60 + 40) + Math.round(p / 50 * 79) : 3600 + Math.round((p - 50) / 50 * 80);
+    var h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60, ss = s % 60;
+    return (h < 10 ? h : h) + ':' + ('0' + m).slice(-2) + ':' + ('0' + ss).slice(-2);
+  }
+  function show(p) {
+    document.getElementById('tc').textContent = tc(p);
+    F.classList.toggle('after', p > 52); F.classList.toggle('gapping', p >= 48 && p <= 52);
+  }
+  function build() {
+    var t = TAPES[v]; found = {}; ovs.innerHTML = '';
+    img.style.backgroundImage = 'url(' + B + t.bg + ')'; F.style.setProperty('--zoom', t.zoom); F.style.setProperty('--ox', t.ox || '50%'); F.style.setProperty('--oy', t.oy || '60%');
+    document.getElementById('dt').textContent = t.date;
+    t.hot.forEach(function (h, i) {
+      if (!h.ov) return;
+      var e;
+      if (h.ov === 'fig') { e = document.createElement('img'); e.src = W + 'dread-walk-0.webp'; e.alt = ''; e.className = 'ov fig'; e.style.height = h.h + '%'; e.style.left = (h.x + h.w / 2) + '%'; e.style.top = h.y + '%'; e.style.transform = 'translateX(-50%)'; }
+      else { e = document.createElement('i'); e.className = 'ov ' + h.ov; e.style.left = h.x + '%'; e.style.top = h.y + '%'; e.style.width = h.w + '%'; e.style.height = h.h + '%'; }
+      ovs.appendChild(e);
+    });
+    F.querySelectorAll('.hit, .miss').forEach(function (e) { e.remove(); });
+    document.getElementById('found').textContent = '0 / 3'; document.getElementById('cap').textContent = 'Drag the bar past the gap (or press Play), then click what changed.';
+    sc.value = 0; show(0);
+  }
+  function click(e) {
+    if (!F.classList.contains('after') || e.target.closest('.bar')) return;
+    var r = F.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100;
+    var t = TAPES[v], hit = -1;
+    t.hot.forEach(function (h, i) { if (x >= h.x - 2 && x <= h.x + h.w + 2 && y >= h.y - 2 && y <= h.y + h.h + 2 && !found[i] && hit < 0) hit = i; });
+    var m = document.createElement('i');
+    if (hit >= 0) {
+      var h = t.hot[hit]; found[hit] = 1; m.className = 'hit';
+      var w = Math.min(h.w, 30) + 4, hh = Math.min(h.h, 40) + 4;
+      m.style.left = (h.x + h.w / 2 - w / 2) + '%'; m.style.top = (h.y + h.h / 2 - hh / 2) + '%'; m.style.width = w + '%'; m.style.height = hh + '%';
+      if (h.w > 60) { m.style.borderRadius = '0'; }
+      var n = Object.keys(found).length; document.getElementById('found').textContent = n + ' / 3';
+      document.getElementById('cap').textContent = h.say + (n === 3 ? '  The tape ends. Solar keeps it.' : '');
+    } else { m.className = 'miss'; m.style.left = x + '%'; m.style.top = y + '%'; setTimeout(function () { m.remove(); }, 700); }
+    F.appendChild(m);
+  }
+  F.addEventListener('click', click);
+  sc.addEventListener('input', function () { cancelAnimationFrame(playing); show(+sc.value); });
+  document.getElementById('play').addEventListener('click', function () {
+    cancelAnimationFrame(playing); var p0 = +sc.value >= 100 ? 0 : +sc.value, t0 = performance.now();
+    if (RM.matches) { sc.value = 60; show(60); return; }
+    (function f(t) { var p = Math.min(100, p0 + (t - t0) / 60); sc.value = p; show(p); if (p < 62) playing = requestAnimationFrame(f); })(t0);
+  });
+  document.getElementById('ab').addEventListener('click', function () { cancelAnimationFrame(playing); var p = +sc.value > 52 ? 40 : 60; sc.value = p; show(p); });
+  document.getElementById('cv').addEventListener('click', function (e) {
+    var t = e.target.closest('[data-v]'); if (!t) return;
+    this.querySelectorAll('[data-v]').forEach(function (b) { b.setAttribute('aria-pressed', b === t); });
+    v = t.dataset.v; build();
+  });
+  build();
+})();
+</script>
+</body>
+</html>

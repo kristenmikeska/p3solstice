@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Friendship Bracelet</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Card 75 (minigames): knotting a friendship bracelet at Solar's desk, Solstice. Pick four
+     threads and a pattern, then tie it row by row: a needle sweeps across the row's four knots and each one wants a forward
+     (←) or backward (→) knot as it passes. Clean knots make a clean pattern; misses leave lumps you can see. Then give it to
+     someone (or keep it): their reaction, and it shows up on them later. Pulled from games: crafting minigames (Animal
+     Crossing DIY, Stardew's gift loop) with a timing bar like a Rhythm Heaven / Persona 5 crafting session. Solstice look:
+     pink and black. Art used as itself: Solar's dorm room, the keepsake cord item and scene faces. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+:root { --ink: #0c0309; --deep: #14070f; --blood: #2a0f22; --clot: #4a1838; --crim: #b2437f; --red: #ff4f9e; --red2: #ff8cc0; --bone: #fff4f9; --ash: #d9a9c0; }
+.frame { user-select: none; -webkit-user-select: none; }
+.frame .vig { background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(12, 3, 9, .7)); }
+.bg { position: absolute; inset: -2%; background: url(../../assets/femc/bg/solar-dormroom-night.webp) center / cover; filter: brightness(.38) blur(.3cqh); }
+.desk { position: absolute; left: 6cqw; right: 6cqw; top: 8cqh; bottom: 6cqh; background: rgba(20, 7, 15, .82); border: .3cqh solid var(--clot); clip-path: polygon(0 1%, 100% 0, 99.5% 100%, .5% 98%); }
+.step { position: absolute; inset: 0; padding: 4cqh 3cqw; display: none; }
+.step.on { display: block; }
+.step h3 { margin: 0 0 .4cqh; font: italic 900 5cqh/1 var(--loud); text-transform: uppercase; } .step h3 span { color: var(--red); }
+.step .sub { margin: 0 0 2.4cqh; font: 500 2.3cqh/1.35 var(--body); color: var(--ash); }
+.threads { display: flex; flex-wrap: wrap; gap: 1.2cqw; }
+.th { width: 7cqw; height: 18cqh; border-radius: 1cqh; background: repeating-linear-gradient(170deg, var(--c) 0 .8cqh, color-mix(in srgb, var(--c), #000 18%) .8cqh 1.6cqh); border: .3cqh solid transparent; position: relative; }
+.th.on { border-color: var(--bone); transform: translateY(-1.2cqh); box-shadow: 0 1cqh 2cqh rgba(0, 0, 0, .5); }
+.th b { position: absolute; left: 50%; bottom: -3.4cqh; transform: translateX(-50%); font: italic 900 2.4cqh/1 var(--loud); color: var(--bone); }
+.pats { display: flex; gap: 1.4cqw; margin-top: 6cqh; align-items: center; }
+.pats .lbl, .threads + .lbl { font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .16em; text-transform: uppercase; color: var(--ash); }
+.pat { padding: 1.2cqh 1.6cqw 1cqh; background: var(--deep); border: .2cqh solid var(--crim); font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
+.pat.on, .pat:hover { background: var(--red); color: var(--ink); }
+.cta { position: absolute; right: 3cqw; bottom: 4cqh; padding: 1.4cqh 2.4cqw 1.2cqh; background: var(--red); color: var(--ink); font: italic 900 3cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
+.cta[disabled] { opacity: .4; }
+/* the band */
+.band { position: absolute; left: 3cqw; right: 3cqw; top: 11cqh; height: 26cqh; display: flex; align-items: center; overflow: hidden; }
+.band .tie { flex: none; width: 4cqw; height: 1cqh; background: repeating-linear-gradient(90deg, var(--ash) 0 .4cqw, transparent .4cqw .7cqw); }
+.rows { display: flex; flex: 1; gap: .2cqw; overflow: hidden; height: 100%; align-items: center; }
+.row { flex: none; display: grid; grid-template-rows: repeat(8, 1fr); width: 2.6cqh; height: 21cqh; gap: .2cqh; animation: knot .3s var(--spring); }
+.row i { border-radius: 40% 60% 40% 60%; background: var(--c); transform: rotate(var(--rot, 35deg)); box-shadow: inset 0 -.3cqh 0 rgba(0, 0, 0, .25); }
+.row.lump i:nth-child(3), .row.lump i:nth-child(6) { transform: scale(1.35) rotate(10deg); filter: brightness(.6); }
+@keyframes knot { from { transform: scaleY(.3); opacity: 0; } }
+.lane { position: absolute; left: 50%; bottom: 14cqh; width: 52cqw; height: 15cqh; transform: translateX(-50%); display: grid; grid-template-columns: repeat(4, 1fr); gap: 1cqw; }
+.slot { position: relative; display: grid; place-items: center; background: var(--deep); border: .3cqh solid var(--clot); font: italic 900 7cqh/1 var(--loud); color: var(--ash); }
+.slot.now { border-color: var(--red2); color: var(--bone); box-shadow: 0 0 2cqh rgba(255, 79, 158, .5); }
+.slot.ok { background: var(--red); color: var(--ink); border-color: var(--red); } .slot.bad { background: #3a2a30; color: var(--ash); }
+.needle { position: absolute; top: -3cqh; bottom: -3cqh; width: .5cqw; margin-left: -.25cqw; background: var(--bone); box-shadow: 0 0 1cqh var(--red2); left: var(--x, 0%); pointer-events: none; }
+.keys { position: absolute; left: 50%; bottom: 4cqh; transform: translateX(-50%); display: flex; gap: 2cqw; }
+.keys button { width: 14cqh; padding: 1.2cqh 0 1cqh; background: var(--clot); border: .3cqh solid var(--crim); font: italic 900 5cqh/1 var(--loud); text-align: center; }
+.keys button:active { background: var(--red); color: var(--ink); }
+.prog { position: absolute; right: 3cqw; top: 4cqh; font: italic 900 3cqh/1 var(--loud); letter-spacing: .1em; color: var(--red2); }
+/* give */
+.who { display: flex; flex-wrap: wrap; gap: 1.2cqw; }
+.who button { width: 14cqh; text-align: center; font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; }
+.who img { width: 14cqh; height: 14cqh; object-fit: cover; object-position: 50% 10%; border-radius: 50%; border: .4cqh solid var(--clot); background: var(--deep); margin-bottom: .8cqh; }
+.who button:hover img, .who button:focus-visible img { border-color: var(--red); }
+.react { display: flex; gap: 2cqw; align-items: center; margin-top: 3cqh; min-height: 22cqh; }
+.react .fig { width: 22cqh; height: 22cqh; flex: none; border-radius: 50%; overflow: hidden; border: .5cqh solid var(--red); background: var(--deep); display: none; }
+.react .fig img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+.react p { margin: 0; font: 500 2.8cqh/1.4 var(--body); }
+.react p b { display: block; font: italic 900 2cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--red2); margin-bottom: .6cqh; }
+.mini { position: absolute; right: 3cqw; top: 4cqh; width: 26cqw; text-align: center; }
+.mini img { width: 100%; height: auto; filter: drop-shadow(0 1cqh 2cqh #000); }
+.mini span { font: 600 1.6cqh/1.2 var(--body); color: var(--ash); }
+@media (max-width: 720px) {
+  .desk { left: 3cqw; right: 3cqw; } .th { width: 16cqw; height: 12cqh; } .threads { gap: 2.6cqw 2cqw; } .pats { flex-wrap: wrap; margin-top: 5cqh; }
+  .lane { width: 88cqw; } .keys button { width: 18cqw; } .band { top: 13cqh; height: 22cqh; } .row { height: 17cqh; width: 2.2cqh; }
+  .who button { width: 18cqw; } .who img { width: 18cqw; height: 18cqw; } .mini { display: none; } .step h3 { font-size: 3.8cqh; } .react p { font-size: 2.2cqh; } .react .fig { width: 14cqh; height: 14cqh; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Solstice · demo 75 · minigames</span>
+  <h1>Friendship <span>bracelet</span></h1>
+  <p>An evening at Solar's desk: four threads, a pattern, and a needle sweeping across each row. Tie forward or backward as it passes. A clean one is a gift; a lumpy one is a better story.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" tabindex="0" aria-label="Friendship bracelet. Pick threads, then press left or right arrows as the needle reaches each knot.">
+    <i class="bg"></i>
+    <div class="desk">
+      <div class="step on" id="s1">
+        <h3>Pick four <span>threads</span></h3><p class="sub">The order matters: the first is the outside edge.</p>
+        <div class="threads" id="threads"></div>
+        <div class="pats" id="pats"><span class="lbl">Pattern</span><button type="button" class="pat on" data-p="chevron">Chevron</button><button type="button" class="pat" data-p="stripe">Candy stripe</button><button type="button" class="pat" data-p="diamond">Diamonds</button></div>
+        <div class="mini"><img src="../../assets/femc/game/art/items/keepsake-cord.webp" alt=""><span>The keepsake cord already in the game: the finished piece could use it</span></div>
+        <button type="button" class="cta" id="tie" disabled>Start tying</button>
+      </div>
+      <div class="step" id="s2">
+        <h3>Tie <span>it</span></h3><p class="sub">Press ← or → (keys or buttons) as the needle reaches each knot.</p>
+        <span class="prog" id="prog">Row 1 / 10</span>
+        <div class="band"><i class="tie"></i><div class="rows" id="rows"></div><i class="tie"></i></div>
+        <div class="lane" id="lane"><i class="needle" id="needle"></i></div>
+        <div class="keys"><button type="button" data-k="L" aria-label="Forward knot">←</button><button type="button" data-k="R" aria-label="Backward knot">→</button></div>
+      </div>
+      <div class="step" id="s3">
+        <h3 id="gh">Who's it <span>for?</span></h3><p class="sub" id="gq"></p>
+        <div class="who" id="who"></div>
+        <div class="react"><span class="fig"><img id="ri" src="" alt=""></span><p id="rp"></p></div>
+        <button type="button" class="cta" id="again" style="display:none">Make another</button>
+      </div>
+    </div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cs"><span class="lbl">Speed</span><button type="button" data-s="1" aria-pressed="true">Relaxed</button><button type="button" data-s="1.5" aria-pressed="false">Quick fingers</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>A desk activity for evenings in (it fits beside Sew), about a minute: pick four threads and a pattern, tie ten rows, give it away. The finished bracelet is an item with its own colours and pattern drawn live, so no two are the same.</p>
+    <ul>
+      <li><b class="opt">1</b><strong>Threads and pattern.</strong> Eight colours, three patterns. Someone's favourite colours (learned on their contact card) make it a "loved" gift.</li>
+      <li><b class="opt">2</b><strong>Tying.</strong> The needle crosses each row; every knot asks for ← or →. Misses leave a visible lump in that row.</li>
+      <li><b class="opt">3</b><strong>Giving.</strong> A reaction scene, and it shows up later: on Yukari's bag strap, around Koromaru's collar, on Junpei's wrist in the Tartarus lobby, in a text photo. Kept ones go on Solar's shelf.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art (3-8):</strong> Solar's hands at the desk with threads taped down (one CG-style backdrop); a small wrist close-up per close friend wearing one (optional, up to 6). The bracelet itself is drawn by code.</p>
+    <p><strong>Code: small.</strong> A minigame overlay; the bracelet saved as { colours, pattern, lumps, to }; gift tiers from the contact cards' likes; a flag per person for the later sightings.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Should matching bracelets (one for her, one for them) be a romance-only option?<br>2. Does Equinox remember who wore hers (they still have it)?<br>3. More crafts in the same shape later (origami, charms, a scarf in winter)?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), P = '../../assets/femc/portraits/', $ = function (id) { return document.getElementById(id); };
+  var RM = matchMedia('(prefers-reduced-motion: reduce)');
+  var COLS = [['Pink', '#ff8cc0'], ['Hot pink', '#ff4f9e'], ['Cream', '#fff4f9'], ['Black', '#1c0d16'], ['Cherry', '#d7102c'], ['Peach', '#ffb38a'], ['Rose', '#8a4a5a'], ['Gold', '#ffc53d']];
+  var WHO = [
+    { id: 'yukari', n: 'Yukari', fav: ['Pink', 'Cream'], e: 'blushing', loved: 'Is this… you made this? It’s going on my bag strap. Right now. Hold still, help me.', ok: 'Cute! Thank you. I’ll wear it to practice.', lumpy: 'Aw, it’s got character. I love it, seriously.' },
+    { id: 'junpei', n: 'Junpei', fav: ['Black', 'Cherry'], e: 'happy', loved: 'Dude. DUDE. Okay, this is my lucky charm now. No take-backs.', ok: 'Ha, nice! I’m showing everyone in class.', lumpy: 'This knot looks like my handwriting. Perfect.' },
+    { id: 'akihiko', n: 'Akihiko', fav: ['Cherry', 'Black'], e: 'happy', loved: 'It’s… good. Really good. I’ll keep it on under the tape.', ok: 'Thanks. It won’t get in the way of my gloves.', lumpy: 'You tied it like a hand wrap. I respect that.' },
+    { id: 'haechan', n: 'Haechan', fav: ['Hot pink', 'Black'], e: 'flustered', loved: 'You remembered my colours. …Tie it on for me, I can’t do it one-handed.', ok: 'Oh? A gift? Look at you. I’m never taking it off.', lumpy: 'It’s ugly and it’s mine and I love it.' },
+    { id: 'koromaru', n: 'Koromaru', fav: ['Cherry', 'Cream'], e: 'happy', loved: '(He holds very still while you tie it on his collar, then runs a lap of the lounge.)', ok: '(He sniffs it carefully and allows it.)', lumpy: '(He chews the lump. It’s his favourite part.)' },
+    { id: 'solar', n: 'Keep it', e: 'happy', keep: 1 }];
+  var pick = [], pat = 'chevron', rows = 10, row = 0, need = [], hits = [], lumps = 0, slot = -1, speed = 1, raf = 0, t0 = 0;
+  $('threads').innerHTML = COLS.map(function (c, i) { return '<button type="button" class="th" data-c="' + i + '" style="--c:' + c[1] + '" aria-label="' + c[0] + '"></button>'; }).join('');
+  $('threads').addEventListener('click', function (e) {
+    var b = e.target.closest('.th'); if (!b) return; var i = +b.dataset.c, at = pick.indexOf(i);
+    if (at >= 0) pick.splice(at, 1); else if (pick.length < 4) pick.push(i);
+    document.querySelectorAll('.th').forEach(function (x) { var k = pick.indexOf(+x.dataset.c); x.classList.toggle('on', k >= 0); x.innerHTML = k >= 0 ? '<b>' + (k + 1) + '</b>' : ''; });
+    $('tie').disabled = pick.length < 4;
+  });
+  $('pats').addEventListener('click', function (e) { var b = e.target.closest('.pat'); if (!b) return; pat = b.dataset.p; document.querySelectorAll('.pat').forEach(function (x) { x.classList.toggle('on', x === b); }); });
+  function colAt(r, c) { // 8 strands across, 4 colours
+    var k = pat === 'chevron' ? Math.round(Math.abs(c - 3.5) - .5 + r) : pat === 'stripe' ? (c + r) : (Math.abs(c - 3.5) + Math.abs((r % 6) - 3) > 3 ? 0 : 2 + (r % 2));
+    return COLS[pick[((k % 4) + 4) % 4]][1];
+  }
+  function show(id) { ['s1', 's2', 's3'].forEach(function (s) { $(s).classList.toggle('on', s === id); }); }
+  $('tie').addEventListener('click', function () { show('s2'); row = 0; lumps = 0; $('rows').innerHTML = ''; nextRow(); F.focus(); });
+  function nextRow() {
+    if (row >= rows) return done();
+    $('prog').textContent = 'Row ' + (row + 1) + ' / ' + rows;
+    need = [0, 1, 2, 3].map(function (i) { return pat === 'chevron' ? (i < 2 ? 'L' : 'R') : pat === 'stripe' ? (row % 2 ? 'L' : 'R') : (Math.random() < .5 ? 'L' : 'R'); });
+    hits = [null, null, null, null];
+    $('lane').innerHTML = '<i class="needle" id="needle"></i>' + need.map(function (k) { return '<span class="slot">' + (k === 'L' ? '←' : '→') + '</span>'; }).join('');
+    slot = -1; t0 = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(sweep);
+  }
+  function sweep(now) {
+    var dur = (RM.matches ? 3600 : 2600) / speed, k = (now - t0) / dur, x = Math.min(1, k) * 100;
+    $('needle').style.setProperty('--x', x + '%');
+    var s = Math.floor(k * 4 - .0001), slots = $('lane').querySelectorAll('.slot');
+    if (s !== slot) { if (slot >= 0 && hits[slot] === null) { hits[slot] = false; slots[slot].className = 'slot bad'; } slot = s; if (slots[s] && hits[s] === null) slots[s].classList.add('now'); }
+    if (k >= 1) { tieRow(); return; }
+    raf = requestAnimationFrame(sweep);
+  }
+  function press(key) {
+    if (!$('s2').classList.contains('on') || slot < 0 || slot > 3 || hits[slot] !== null) return;
+    var ok = need[slot] === key; hits[slot] = ok; $('lane').querySelectorAll('.slot')[slot].className = 'slot ' + (ok ? 'ok' : 'bad');
+  }
+  function tieRow() {
+    var bad = hits.filter(function (h) { return h !== true; }).length, el = document.createElement('div');
+    el.className = 'row' + (bad ? ' lump' : ''); lumps += bad ? 1 : 0;
+    for (var c = 0; c < 8; c++) { var i = document.createElement('i'); i.style.setProperty('--c', colAt(row, c)); i.style.setProperty('--rot', (pat === 'chevron' ? (c < 4 ? 35 : -35) : 35) + 'deg'); el.appendChild(i); }
+    $('rows').appendChild(el); row++; setTimeout(nextRow, RM.matches ? 100 : 350);
+  }
+  function done() {
+    var rowsEl = $('rows'); Array.prototype.slice.call(rowsEl.children).forEach(function (r) { rowsEl.appendChild(r.cloneNode(true)); });
+    Array.prototype.slice.call(rowsEl.children).slice(0, rows).forEach(function (r) { rowsEl.appendChild(r.cloneNode(true)); });
+    setTimeout(function () {
+      show('s3'); $('gh').innerHTML = (lumps === 0 ? 'Perfect. ' : lumps < 4 ? 'Nice. ' : 'Lumpy. ') + 'Who’s it <span>for?</span>';
+      $('gq').textContent = 'Clean rows: ' + (rows - lumps) + ' / ' + rows + ' · ' + pick.map(function (i) { return COLS[i][0]; }).join(', ') + ' · ' + pat;
+      $('who').innerHTML = WHO.map(function (w) { return '<button type="button" data-w="' + w.id + '"><img src="' + P + w.id + '/' + (w.keep ? 'happy' : 'neutral') + '.webp" alt="">' + w.n + '</button>'; }).join('');
+      document.querySelector('.react .fig').style.display = 'none'; $('rp').innerHTML = ''; $('again').style.display = 'none';
+    }, 700);
+  }
+  $('who').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-w]'); if (!b) return; var w = WHO.filter(function (x) { return x.id === b.dataset.w; })[0];
+    var favs = w.fav ? pick.filter(function (i) { return w.fav.indexOf(COLS[i][0]) >= 0; }).length : 0;
+    var tier = lumps >= 4 ? 'lumpy' : favs >= 1 ? 'loved' : 'ok';
+    $('ri').src = P + w.id + '/' + (w.keep ? 'happy' : tier === 'loved' ? w.e : w.id === 'yukari' ? 'blushing' : 'happy') + '.webp'; document.querySelector('.react .fig').style.display = 'block';
+    $('rp').innerHTML = w.keep ? '<b>Solar</b>(She ties it on her own wrist. It stays there through the next three fights.)' : '<b>' + w.n + (tier === 'loved' ? ' · loved it' : '') + '</b>' + w[tier];
+    $('again').style.display = '';
+  });
+  $('again').addEventListener('click', function () { show('s1'); });
+  document.querySelector('.keys').addEventListener('pointerdown', function (e) { var b = e.target.closest('[data-k]'); if (b) { e.preventDefault(); press(b.dataset.k); } });
+  F.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); if (!e.repeat) press(e.key === 'ArrowLeft' ? 'L' : 'R'); } });
+  $('cs').addEventListener('click', function (e) { var b = e.target.closest('[data-s]'); if (!b) return; $('cs').querySelectorAll('[data-s]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); speed = +b.dataset.s; });
+})();
+</script>
+</body>
+</html>

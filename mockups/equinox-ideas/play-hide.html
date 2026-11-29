@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hide and Seek</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Card 73 (minigames): hide and seek in the dorm at night, Equinox. Solar is "it": the dorm
+     as a cutaway of eight rooms, two hiding spots each, a minute on the clock and three Listens (a sound cue in one room).
+     Find all four. Then the staged part, three versions: A one more (a knock from a spot already searched; the count goes to
+     4 / 5), B ready or not (a voice from a room nobody went into), C the wrong one (someone you found says they were
+     somewhere else the whole time). Pulled from games: Fatal Frame-style staged scares, the dorm-cutaway of Persona's
+     evenings and the "one too many" headcount horror Kat liked. Spoiler-free: moods only. Art used as itself: the Equinox
+     dorm backdrops and scene faces. No new art needed. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.frame { background: #050102; }
+.house { position: absolute; inset: 9cqh 2cqw 3cqh; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr 1fr; gap: 1cqh .8cqw; }
+.house .fl { position: absolute; left: -1.6cqw; font: italic 900 1.8cqh/1 var(--loud); letter-spacing: .2em; color: var(--ash); writing-mode: vertical-rl; transform: rotate(180deg); }
+.room { position: relative; overflow: hidden; background: #0a0304 var(--img) center / cover; border: .2cqh solid var(--blood); transition: filter .6s; }
+.room::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(10, 3, 4, .55), rgba(10, 3, 4, .75)); transition: background .6s; }
+.room.lit::before { background: linear-gradient(rgba(10, 3, 4, .2), rgba(10, 3, 4, .45)); }
+.room.out { filter: brightness(.25) saturate(0); }
+.room h4 { position: absolute; left: .8cqw; top: .8cqh; margin: 0; font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; color: var(--bone); text-shadow: 0 .2cqh .5cqh #000; }
+.spot { position: absolute; padding: .6cqh .7cqw .5cqh; border: .2cqh dashed rgba(246, 239, 233, .55); background: rgba(10, 3, 4, .55); font: 600 1.7cqh/1.1 var(--body); color: var(--bone); max-width: 46%; }
+.spot:hover, .spot:focus-visible { border-style: solid; border-color: var(--red2); background: rgba(143, 11, 31, .6); }
+.spot.done { opacity: .5; text-decoration: line-through; pointer-events: none; }
+.spot.knock { opacity: 1; text-decoration: none; pointer-events: auto; border: .3cqh solid var(--red); background: rgba(215, 16, 44, .35); animation: knock .5s steps(2) infinite; }
+@keyframes knock { 50% { transform: translateX(.3cqw); } }
+.who { position: absolute; z-index: 2; bottom: 0; right: .4cqw; width: 52%; height: 70%; overflow: hidden; pointer-events: none; animation: pop .4s var(--spring); }
+.who img { position: absolute; left: 0; bottom: -10%; width: 100%; height: auto; }
+.who.blank img { filter: brightness(0); opacity: .8; transition: filter 1.6s, opacity 1.6s; }
+@keyframes pop { from { transform: translateY(40%); opacity: 0; } }
+.cue { position: absolute; z-index: 3; left: 0; right: 0; bottom: 1cqh; text-align: center; font: italic 600 1.9cqh/1.2 var(--body); color: var(--red2); text-shadow: 0 0 .6cqh #000; animation: fade 3.2s forwards; pointer-events: none; }
+@keyframes fade { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+.voice { position: absolute; z-index: 4; inset: 0; display: grid; place-items: center; font: italic 900 3.6cqh/1 var(--loud); letter-spacing: .1em; color: var(--red); text-shadow: 0 0 1.4cqh var(--red); text-transform: uppercase; animation: pop .6s var(--spring); }
+.bar { position: absolute; z-index: 5; left: 2cqw; right: 2cqw; top: 2cqh; height: 5cqh; display: flex; align-items: center; gap: 1.4cqw; }
+.bar .k { font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+.bar .k b { color: var(--red2); }
+.bar .t { flex: 1; height: 1.2cqh; background: var(--blood); } .bar .t i { display: block; height: 100%; background: var(--red); transition: width .25s linear; }
+.bar button { padding: .9cqh 1.2cqw .7cqh; background: var(--deep); border: .2cqh solid var(--crim); font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+.bar button:hover { background: var(--red); color: var(--ink); }
+.bar button[disabled] { opacity: .4; pointer-events: none; }
+.line { position: absolute; z-index: 30; left: 50%; bottom: 5cqh; transform: translateX(-50%); display: flex; align-items: center; gap: 1.2cqw; max-width: 70cqw; padding: 1.2cqh 1.6cqw; background: rgba(10, 3, 4, .94); border-left: .5cqw solid var(--red); opacity: 0; transition: opacity .25s; pointer-events: none; }
+.line.on { opacity: 1; }
+.line img { width: 8cqh; height: 8cqh; object-fit: cover; object-position: 50% 12%; border-radius: 50%; border: .3cqh solid var(--crim); flex: none; }
+.line p { margin: 0; font: 500 2.6cqh/1.35 var(--body); } .line b { display: block; font: italic 900 1.8cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--red2); margin-bottom: .4cqh; }
+.count { position: absolute; z-index: 40; inset: 0; display: grid; place-items: center; background: #050102; text-align: center; transition: opacity .6s; }
+.count.off { opacity: 0; pointer-events: none; }
+.count .n { font: italic 900 22cqh/1 var(--loud); color: var(--red); }
+.count p { margin: 0; font: 500 2.6cqh/1.4 var(--body); color: var(--ash); }
+.count button { margin-top: 2cqh; padding: 1.2cqh 2cqw 1cqh; background: var(--red); color: var(--ink); font: italic 900 2.8cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
+@media (max-width: 720px) {
+  .house { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(4, 1fr); inset: 10cqh 3cqw 2cqh 5cqw; } .house .fl { display: none; }
+  .spot { font-size: 1.5cqh; } .room h4 { font-size: 1.8cqh; } .bar .k { font-size: 2cqh; } .bar button { font-size: 1.8cqh; } .line { max-width: 94cqw; width: 94cqw; } .line p { font-size: 2.1cqh; }
+}
+@media (prefers-reduced-motion: reduce) { .spot.knock { animation: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 73 · minigames</span>
+  <h1>Hide and <span>seek</span></h1>
+  <p>Lights off, one minute, the whole dorm. Solar counts to ten and goes looking: four people, sixteen places to hide, three chances to stop and listen. Find everyone. Then count again.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" aria-label="Hide and seek in the dorm.">
+    <div class="bar"><span class="k">Found <b id="fc">0 / 4</b></span><span class="t"><i id="tm" style="width:100%"></i></span><button type="button" id="ls">Listen (3)</button></div>
+    <div class="house" id="H"></div>
+    <div class="line" id="L"><img id="li" src="" alt=""><p><b id="ln"></b><span id="lt"></span></p></div>
+    <div class="count" id="C"><div><div class="n" id="cn">10</div><p id="cp">Solar faces the wall in the lounge, eyes covered.</p><button type="button" id="go">Count</button></div></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cv"><span class="lbl">After the last one</span>
+    <button type="button" data-v="A" aria-pressed="true">A · One more</button><button type="button" data-v="B" aria-pressed="false">B · Ready or not</button><button type="button" data-v="C" aria-pressed="false">C · The wrong one</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>A late-night dorm game when four or more are home (a "Who's up?" choice in the One a.m. idea), a minute long. The finding is light and funny: everyone hides like themselves, and the Listen cues are theirs (Junpei can't stop laughing, Koromaru's tail thumps, Ken whispers to himself, Yukari's phone buzzes). It's the ending that belongs to Equinox, and it's rare: most nights the game just ends with everyone on the couch.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>One more.</strong> Everyone's found; then a knock from inside a cupboard you already opened. The count reads 4 / 5. It's empty.</li>
+      <li><b class="opt">B</b><strong>Ready or not.</strong> Everyone's in the lounge with her. From the roof, where nobody went: "Ready or not." The roof's light goes out.</li>
+      <li><b class="opt">C</b><strong>The wrong one.</strong> Someone she found in one room tells her they were in another the whole time. The face in the room she found them in goes dark.</li>
+    </ul>
+    <p>None of it is mentioned the next day unless Solar brings it up (a reply option for a few days, like the wrong days).</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art: none.</strong> The dorm's Equinox backdrops and faces are enough. Optional (8): small "found!" peeking pictures (each hider half out of their spot).</p>
+    <p><strong>Code: small to medium.</strong> One page-overlay minigame, the hiders' spots and cues as data, the three endings as a rare roll (like the last train's), a few days of reply options.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. A, B, C, or all three as rare endings?<br>2. How often: once a year (A), a few times (B)?<br>3. Should the hiders be whoever's awake (the One a.m. cast) or always this four?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), BG = '../../assets/femc/bg/', P = '../../assets/femc/portraits/', $ = function (id) { return document.getElementById(id); };
+  var RM = matchMedia('(prefers-reduced-motion: reduce)');
+  var ROOMS = [
+    { id: 'roof', n: 'Roof', bg: 'eqx-iwatodaidorm-roof-night', s: [['Behind the planters', 12, 62], ['Under the tarp', 56, 30]] },
+    { id: 'hall', n: '2F hallway', bg: 'eqx-iwatodaidorm-hallway', s: [['Linen cupboard', 8, 30], ['Behind the vending machine', 48, 66]] },
+    { id: 'study', n: 'Study room', bg: 'eqx-dorm-study-room-night', s: [['Under the desk', 10, 64], ['Behind the curtain', 54, 28]] },
+    { id: 'stairs', n: 'Stairs', bg: 'eqx-iwatodaidorm-stairs-night', s: [['Under the landing', 10, 62], ['Shoe cupboard', 52, 32]] },
+    { id: 'lounge', n: 'Lounge', bg: 'eqx-iwatodaidorm-livingroom-night', s: [['Behind the sofa', 8, 64], ['Under the blanket', 50, 34]] },
+    { id: 'dining', n: 'Dining room', bg: 'eqx-iwatodaidorm-diningroom-night', s: [['Under the table', 12, 60], ['Behind the door', 56, 28]] },
+    { id: 'kitchen', n: 'Kitchen', bg: 'eqx-iwatodaidorm-kitchen-night', s: [['Pantry', 10, 34], ['Under the sink', 50, 64]] },
+    { id: 'laundry', n: 'Laundry', bg: 'eqx-iwatodaidorm-laundryroom-night', s: [['Laundry basket', 10, 60], ['Inside the dryer (?!)', 46, 30]] }];
+  var HIDERS = [
+    { id: 'junpei', n: 'Junpei', cue: 'A snort. Someone trying very hard not to laugh.', found: 'Aw, man! I was SO quiet.', where: ['lounge', 'roof', 'kitchen'] },
+    { id: 'ken', n: 'Ken', cue: 'A whisper, counting under his breath.', found: 'You found me in forty seconds. That’s fair. That’s fair.', where: ['study', 'dining', 'stairs'] },
+    { id: 'koromaru', n: 'Koromaru', cue: 'A tail thumping on wood. Thump. Thump.', found: '(He bursts out wagging so hard the whole spot shakes.)', where: ['laundry', 'hall', 'lounge'] },
+    { id: 'yukari', n: 'Yukari', cue: 'A phone buzzing, smothered fast.', found: 'Ugh, my phone. Don’t say anything.', where: ['laundry', 'hall', 'study'] }];
+  var v = 'A', hide = {}, found = 0, left = 60, listens = 3, timer = 0, ended = false, lastSpot = null, T = [];
+  function later(ms, fn) { T.push(setTimeout(fn, RM.matches ? Math.min(ms, 400) : ms)); }
+  function line(id, n, t, e) { $('li').src = P + id + '-equinox/' + (e || 'neutral') + '.webp'; $('ln').textContent = n; $('lt').textContent = t; $('L').classList.add('on'); }
+  function room(id) { return document.querySelector('.room[data-r="' + id + '"]'); }
+  function build() {
+    $('H').innerHTML = '<span class="fl" style="top:8%">2F · ROOF</span><span class="fl" style="top:58%">1F</span>' + ROOMS.map(function (r) {
+      return '<div class="room" data-r="' + r.id + '" style="--img:url(' + BG + r.bg + '.webp)"><h4>' + r.n + '</h4>' +
+        r.s.map(function (s, i) { return '<button type="button" class="spot" data-s="' + r.id + ':' + i + '" style="left:' + s[1] + '%;top:' + s[2] + '%">' + s[0] + '</button>'; }).join('') + '</div>';
+    }).join('');
+  }
+  function setup() {
+    T.forEach(clearTimeout); T = []; clearInterval(timer); build(); hide = {}; found = 0; left = 60; listens = 3; ended = false;
+    var taken = {};
+    HIDERS.forEach(function (h) {
+      var rm; do { rm = h.where[Math.floor(Math.random() * h.where.length)]; } while (taken[rm] && Object.keys(taken).length < 8 && Math.random() < .9);
+      var key = rm + ':' + Math.floor(Math.random() * 2); if (taken[key]) key = rm + ':' + (key.slice(-1) === '0' ? 1 : 0); taken[key] = 1; taken[rm] = 1; hide[key] = h;
+    });
+    $('fc').textContent = '0 / 4'; $('ls').textContent = 'Listen (3)'; $('ls').disabled = false; $('tm').style.width = '100%'; $('L').classList.remove('on');
+    $('C').classList.remove('off'); $('cn').textContent = '10'; $('cp').textContent = 'Solar faces the wall in the lounge, eyes covered.'; $('go').style.display = '';
+  }
+  function count() {
+    $('go').style.display = 'none'; var n = 10;
+    (function tick() { $('cn').textContent = n; if (n === 0) { $('cp').textContent = 'Ready or not.'; later(600, start); return; } n--; later(n > 6 ? 380 : 300, tick); })();
+  }
+  function start() {
+    $('C').classList.add('off');
+    timer = setInterval(function () { if (ended) return; left -= .25; $('tm').style.width = (left / 60 * 100) + '%'; if (left <= 0) timeUp(); }, 250);
+  }
+  $('H').addEventListener('click', function (e) {
+    var s = e.target.closest('.spot'); if (!s || $('C').classList.contains('off') === false) return;
+    var key = s.dataset.s, rm = room(key.split(':')[0]);
+    if (s.classList.contains('knock')) return knockOpen(s);
+    if (ended) return;
+    s.classList.add('done'); rm.classList.add('lit'); later(700, function () { rm.classList.remove('lit'); });
+    var h = hide[key];
+    if (!h) { left -= 2; $('L').classList.remove('on'); return; }
+    found++; h.at = key; lastSpot = key; $('fc').textContent = found + ' / 4';
+    var w = document.createElement('div'); w.className = 'who'; w.dataset.h = h.id; w.innerHTML = '<img src="' + P + h.id + '-equinox/happy.webp" alt="' + h.n + '">'; rm.appendChild(w);
+    line(h.id, h.n, h.found, 'happy');
+    if (found === 4) { ended = true; clearInterval(timer); later(1800, allFound); }
+  });
+  $('ls').addEventListener('click', function () {
+    if (!listens || ended) return; listens--; $('ls').textContent = 'Listen (' + listens + ')'; if (!listens) $('ls').disabled = true;
+    var rest = Object.keys(hide).filter(function (k) { return !hide[k].at; }); if (!rest.length) return;
+    var k = rest[Math.floor(Math.random() * rest.length)], c = document.createElement('div'); c.className = 'cue'; c.textContent = hide[k].cue; room(k.split(':')[0]).appendChild(c);
+    later(3300, function () { c.remove(); });
+  });
+  function timeUp() {
+    ended = true; clearInterval(timer);
+    line('junpei', 'Junpei', 'Time! Okay, everybody out, she’s hopeless.', 'happy');
+    later(2400, allFound);
+  }
+  function allFound() {
+    line('junpei', 'Junpei', 'That’s everyone! Lounge, now, loser picks the movie.', 'happy');
+    later(2600, function () {
+      if (v === 'A') {
+        var done = document.querySelectorAll('.spot.done'), pick = done[Math.floor(Math.random() * done.length)] || document.querySelector('.spot');
+        var k = pick.dataset.s; while (hide[k] && done.length > 1) { pick = done[Math.floor(Math.random() * done.length)]; k = pick.dataset.s; }
+        pick.classList.add('knock'); pick.textContent = 'knock knock knock'; $('fc').textContent = '4 / 5';
+        line('ken', 'Ken', '…Who else is playing? We’re all here, right?', 'serious');
+      } else if (v === 'B') {
+        var r = room('roof'), vo = document.createElement('div'); vo.className = 'voice'; vo.textContent = 'Ready or not.'; r.appendChild(vo);
+        line('yukari', 'Yukari', 'Who’s on the roof? …Solar. Who’s on the roof.', 'surprised');
+        later(2600, function () { vo.remove(); r.classList.add('out'); line('koromaru', 'Koromaru', '(He stands at the bottom of the stairs, facing up, and doesn’t move.)', 'serious'); });
+      } else {
+        var y = HIDERS[3], at = y.at || lastSpot, rm = at && room(at.split(':')[0]);
+        var foundIn = at ? at.split(':')[0] : '', other = ROOMS.filter(function (r) { return r.id !== foundIn && r.id !== 'lounge'; })[2];
+        var fname = (ROOMS.filter(function (r) { return r.id === foundIn; })[0] || { n: 'there' }).n.toLowerCase();
+        line('yukari', 'Yukari', 'I was in the ' + other.n.toLowerCase() + ' the whole time. You never came in. …Who did you find in the ' + fname + '?', 'serious');
+        if (rm) later(1500, function () { var w = rm.querySelector('.who[data-h="yukari"]') || rm.querySelector('.who'); if (w) w.classList.add('blank'); });
+      }
+    });
+  }
+  function knockOpen(s) {
+    s.classList.remove('knock'); s.textContent = '(empty)'; s.classList.add('done'); var rm = s.closest('.room'); rm.classList.add('out');
+    line('junpei', 'Junpei', 'Dude. Close it. Close it and let’s go watch the movie with all the lights on.', 'serious');
+  }
+  $('go').addEventListener('click', count);
+  $('cv').addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (!b) return;
+    $('cv').querySelectorAll('[data-v]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); v = b.dataset.v; setup(); });
+  setup();
+})();
+</script>
+</body>
+</html>

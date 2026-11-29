@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Haunted House</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Demo 48 (school and festivals, Equinox). Class 3-F's stall at the culture festival is a
+     haunted house, and Solar plans the route: six rooms, a scare in each, every scare performed by a classmate. Then the doors
+     open and visitors walk through; fear builds, repeats bore them, the right order sends them out screaming. The class's
+     score goes on the festival ranking. Variant C (rare, staged): the door counts one more in than come out.
+     Inspiration (header only): haunt-builder strategy games where you place ghosts and watch visitors flee, and the
+     school-festival stalls of school-life RPGs. Spoiler-free: the cast as classmates only. Art used as itself: Equinox
+     portraits and the culture-festival backdrop. The floor plan and visitors are drawn. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.room { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eqx-gekkoukan-culture-festival.webp) center / cover; filter: brightness(.25) saturate(.5) blur(.4cqh); }
+.plan { position: absolute; z-index: 2; left: 3cqw; top: 6cqh; width: 60cqw; height: 74cqh; background: #0a0304; border: .4cqh solid var(--clot); box-shadow: 0 2cqh 5cqh rgba(0, 0, 0, .8); }
+.plan .ttl { position: absolute; left: 1.4cqw; top: -4.4cqh; font: italic 900 3cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; }
+.plan .ttl span { color: var(--red); }
+.cell { position: absolute; width: 18cqw; height: 31cqh; background: #120406; border: .2cqh dashed #3a0b10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .8cqh; text-align: center; transition: background .2s, border-color .2s; }
+.cell:hover, .cell.sel { border-color: var(--red); background: #1e070a; }
+.cell .no { position: absolute; left: .8cqw; top: .6cqh; font: italic 900 2.6cqh/1 var(--loud); color: transparent; -webkit-text-stroke: .12cqh var(--red2); }
+.cell .f { width: 11cqh; height: 11cqh; background: 50% 18% / 170% no-repeat var(--deep); border-radius: 50%; border: .3cqh solid var(--crim); filter: grayscale(.4) brightness(.8); }
+.cell .sc { font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; color: var(--bone); }
+.cell .sc small { display: block; margin-top: .4cqh; font: 600 1.4cqh/1 var(--body); letter-spacing: .12em; color: var(--ash); }
+.cell .empty { font: 600 1.6cqh/1.3 var(--body); color: #6d5553; letter-spacing: .1em; text-transform: uppercase; }
+.cell.boo { animation: boo .35s steps(2); background: #3a0b10; }
+@keyframes boo { 50% { background: var(--red); } }
+.cell.still { background: #050102; }
+.cell.still .f, .cell.still .sc { opacity: .15; }
+.door { position: absolute; font: italic 800 1.6cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--red2); }
+.vis { position: absolute; z-index: 5; width: 1.6cqw; height: 4.4cqh; margin: -2.2cqh 0 0 -.8cqw; border-radius: 1cqw 1cqw .3cqw .3cqw; background: var(--bone); box-shadow: 0 0 1cqh rgba(246, 239, 233, .4); pointer-events: none; }
+.vis::before { content: ""; position: absolute; left: 50%; top: -1.8cqh; width: 1.4cqw; height: 1.4cqw; margin-left: -.7cqw; border-radius: 50%; background: inherit; }
+.vis.fear { background: var(--red2); }
+.vis.run { background: var(--red); box-shadow: 0 0 2cqh var(--red); }
+.vis.dark { background: #000; box-shadow: 0 0 0 .15cqh #2a0509; }
+.vis .bang { position: absolute; left: 100%; top: -4cqh; font: italic 900 3cqh/1 var(--loud); color: var(--red); white-space: nowrap; text-shadow: .2cqh .2cqh 0 #000; }
+/* tray */
+.tray { position: absolute; z-index: 6; right: 2.4cqw; top: 3cqh; width: 31cqw; display: flex; flex-direction: column; gap: .6cqh; }
+.tray .k { font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--red2); }
+.sc-btn { display: flex; gap: 1cqw; align-items: center; padding: .5cqh .8cqw; background: rgba(18, 4, 6, .92); border-left: .4cqw solid var(--clot); text-align: left; transition: background .15s, transform .2s var(--tick); }
+.sc-btn:hover, .sc-btn:focus-visible { background: var(--blood); transform: translateX(.5cqw); }
+.sc-btn i { width: 6cqh; height: 6cqh; flex: none; background: 50% 18% / 170% no-repeat var(--deep); border: .2cqh solid var(--crim); clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%); }
+.sc-btn b { display: block; font: italic 900 1.9cqh/1 var(--loud); letter-spacing: .06em; text-transform: uppercase; }
+.sc-btn span { font: 500 1.45cqh/1.25 var(--body); color: var(--ash); }
+.sc-btn em { font-style: normal; color: var(--red2); font-weight: 700; }
+.sc-btn.used { opacity: .4; }
+.open { margin-top: .4cqh; padding: 1.2cqh 1cqw 1cqh; background: var(--red); color: var(--ink); text-align: center; font: italic 900 3cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%); }
+.open:disabled { background: var(--clot); color: var(--ash); }
+.ct { position: absolute; z-index: 6; left: 3cqw; bottom: 4cqh; width: 60cqw; display: flex; gap: 2cqw; font: italic 800 2.2cqh/1 var(--loud); letter-spacing: .16em; text-transform: uppercase; color: var(--ash); }
+.ct b { color: var(--bone); }
+.ct .bad b { color: var(--red); }
+.rank { position: absolute; z-index: 20; left: 50%; top: 50%; width: 46cqw; transform: translate(-50%, -46%); padding: 3cqh 2.4cqw; background: rgba(10, 3, 4, .96); border-top: .6cqh solid var(--red);
+  clip-path: polygon(0 0, 100% 2%, 98% 100%, 2% 97%); opacity: 0; pointer-events: none; transition: opacity .3s, transform .45s var(--spring); }
+.rank.on { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%); }
+.rank h3 { margin: 0 0 1.4cqh; font: italic 900 5.6cqh/.9 var(--loud); text-transform: uppercase; } .rank h3 span { color: var(--red); }
+.rank ol { margin: 0 0 1.4cqh; padding: 0; list-style: none; counter-reset: r; }
+.rank li { counter-increment: r; display: flex; gap: 1cqw; padding: .8cqh 0; border-bottom: .15cqh solid var(--blood); font: 500 2.2cqh/1 var(--body); }
+.rank li::before { content: counter(r); width: 3cqw; font: italic 900 2.6cqh/1 var(--loud); color: var(--red2); }
+.rank li.us { color: var(--bone); font-weight: 700; } .rank li.us::after { content: "3-F"; margin-left: auto; font: italic 900 2cqh/1 var(--loud); color: var(--red); }
+.rank p { margin: 0 0 1.4cqh; font: italic 600 2cqh/1.4 var(--body); color: var(--ash); }
+.rank p.c { color: var(--red2); font-style: normal; font-weight: 600; }
+.rank button { padding: 1.2cqh 2cqw 1cqh; background: var(--red); color: var(--ink); font: italic 900 2.4cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%); }
+@media (max-width: 720px) {
+  .plan { left: 2cqw; width: 96cqw; top: 6cqh; height: 44cqh; } .cell { width: 29cqw; height: 18cqh; } .cell .f { width: 6cqh; height: 6cqh; } .cell .sc { font-size: 1.5cqh; } .cell .sc small { display: none; }
+  .tray { left: 2cqw; right: 2cqw; width: auto; top: 54cqh; display: grid; grid-template-columns: 1fr 1fr; gap: .6cqh; } .tray .k { grid-column: 1 / -1; }
+  .sc-btn i { width: 4.6cqh; height: 4.6cqh; } .sc-btn b { font-size: 1.5cqh; } .sc-btn span { display: none; } .open { grid-column: 1 / -1; font-size: 2.2cqh; }
+  .ct { top: 51cqh; bottom: auto; left: 2cqw; width: 96cqw; font-size: 1.4cqh; } .rank { width: 90cqw; } .rank h3 { font-size: 4cqh; } .rank li { font-size: 1.7cqh; }
+  .vis { width: 2.4cqw; height: 3cqh; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 48 · the culture festival</span>
+  <h1>The haunted <span>house</span></h1>
+  <p>Class 3-F's stall is a haunted house, and Solar plans the route: six rooms, one classmate in each. Then the doors open. Fear builds room by room, the same trick twice bores them, the right order sends them out screaming.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F">
+    <i class="room"></i>
+    <div class="plan" id="PL"><span class="ttl">3-F · <span>the route</span></span></div>
+    <div class="tray" id="TR"><span class="k">Click a room, then a scare</span></div>
+    <div class="ct" id="ct"><span>In <b id="cin">0</b></span><span>Out <b id="cout">0</b></span><span>Screaming <b id="cscr">0</b></span></div>
+    <div class="rank" id="RK"><h3>Festival <span>ranking</span></h3><ol id="rl"></ol><p id="rp"></p><button type="button" id="ra">Plan it again</button></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cv"><span class="lbl">Day</span>
+    <button type="button" data-v="A" aria-pressed="true">A · Festival day</button>
+    <button type="button" data-v="C" aria-pressed="false">C · One more in line (rare)</button>
+    <button type="button" data-v="auto" aria-pressed="false">Fill the route for me</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>A one-day event for Equinox's culture festival, if 3-F votes for a haunted house (the stall vote could be its own small choice). Solar plans six rooms; each scare is performed by a classmate, and some are better at it than others. Then eight visitors walk the route.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>How fear works.</strong> Each scare has a kind (jump, creep, sound, touch) and a strength. The same kind twice in a row is half as scary; a creep before a jump doubles the jump. Fear past 100 and they run out screaming (the score).</li>
+      <li><b class="opt">B</b><strong>Who's in each room</strong> gives a small link moment afterwards: Junpei sulks if his sheet scared nobody, Aigis is very proud of standing still, Haechan won't say what he whispered.</li>
+      <li><b class="opt">C</b><strong>One more in line.</strong> Rarely, the door counts one more visitor than came out. At closing, the last room isn't empty. Nobody in 3-F will go back in for the decorations.</li>
+    </ul>
+    <p>Score goes on the festival ranking against the other classes (3-A's haunted house is the rival). A top-three finish: Charm +1 and a class photo for the album.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none to play it (drawn plan, portraits). To finish it, about 10 pictures:</p>
+    <ul>
+      <li><b class="opt">1</b>3-F's classroom turned into a haunted house: black bin bags on the windows, a paper sign (one backdrop).</li>
+      <li><b class="opt">2</b>Costume busts for the performers: Junpei in a sheet, Aigis as a doll, Hanni with the fishing line, Fuuka at the speakers, Haechan in the corner (6, transparent).</li>
+      <li><b class="opt">3</b>A floor-plan sheet (six room tiles, top-down, transparent) and a visitor sprite (2 frames, plus a running frame).</li>
+      <li><b class="opt">4</b>The class photo in costume (one CG).</li>
+    </ul>
+    <p><strong>Code: medium.</strong> A small planning minigame (placing, the fear rules, the walk), a festival-day hook in Equinox's calendar, the result read by the ranking and the link moments.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Is the haunted house always 3-F's stall, or a vote between three stalls?<br>2. Should Solar take a room herself (she picks her own scare)?<br>3. C: once only, or a few variants (a child who isn't anyone's, a visitor in last year's uniform)?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var RM = matchMedia('(prefers-reduced-motion: reduce)'), P = '../../assets/femc/portraits/';
+  var SC = [
+    { id: 'sheet', n: 'The sheet', who: 'Junpei', f: 'junpei-equinox/happy', k: 'jump', s: 30, d: 'Leaps out yelling. Loud, not subtle.' },
+    { id: 'doll', n: 'The doll', who: 'Aigis', f: 'aigis-equinox/neutral', k: 'creep', s: 34, d: 'Stands perfectly still. Then turns her head.' },
+    { id: 'line', n: 'Cold hand', who: 'Hanni', f: 'hanni-equinox/happy', k: 'touch', s: 26, d: 'Something wet on a fishing line, at neck height.' },
+    { id: 'radio', n: 'The radio', who: 'Fuuka', f: 'fuuka-equinox/neutral', k: 'sound', s: 24, d: 'Static, then a voice that knows your name.' },
+    { id: 'corner', n: 'The corner', who: 'Haechan', f: 'haechan-equinox/smirk', k: 'creep', s: 30, d: 'Someone in the corner whispers. He won’t say what.' },
+    { id: 'mirror', n: 'The mirror', who: 'Yukari', f: 'yukari-equinox/serious', k: 'jump', s: 36, d: 'Your reflection, then hers, behind you.' },
+    { id: 'lights', n: 'Lights out', who: 'Minji', f: 'minji-equinox/neutral', k: 'sound', s: 20, d: 'Every light goes at once. A long count.' },
+    { id: 'chase', n: 'The chase', who: 'Hyein', f: 'hyein-equinox/happy', k: 'touch', s: 32, d: 'Footsteps behind them, faster when they run.' }
+  ];
+  // snake route: 1 2 3 on top, 6 5 4 below
+  var POS = [[2, 6], [21.5, 6], [41, 6], [41, 52], [21.5, 52], [2, 52]];
+  var F = document.getElementById('F'), PL = document.getElementById('PL'), TR = document.getElementById('TR');
+  var plan = [null, null, null, null, null, null], sel = 0, v = 'A', running = false, gen = 0, vis = [];
+  function later(ms, fn) { var g = gen; setTimeout(function () { if (g === gen) fn(); }, RM.matches ? Math.min(ms, 30) : ms); }
+  function cellHtml(i) {
+    var s = plan[i] != null ? SC[plan[i]] : null;
+    return '<button type="button" class="cell' + (i === sel ? ' sel' : '') + '" data-c="' + i + '" style="left:' + POS[i][0] + 'cqw;top:' + POS[i][1] + 'cqh"><span class="no">' + (i + 1) + '</span>' +
+      (s ? '<i class="f" style="background-image:url(' + P + s.f + '.webp)"></i><span class="sc">' + s.n + '<small>' + s.who + ' · ' + s.k + '</small></span>' : '<span class="empty">Empty room<br>click to fill</span>') + '</button>';
+  }
+  function paint() {
+    PL.querySelectorAll('.cell, .door').forEach(function (n) { n.remove(); });
+    PL.insertAdjacentHTML('beforeend', plan.map(function (_, i) { return cellHtml(i); }).join('') + '<span class="door" style="left:-0.2cqw;top:38cqh">◀ in</span><span class="door" style="left:-0.2cqw;top:84cqh">◀ out</span>');
+    TR.innerHTML = '<span class="k">Room ' + (sel + 1) + ': pick a scare</span>' + SC.map(function (s, i) {
+      return '<button type="button" class="sc-btn' + (plan.indexOf(i) >= 0 ? ' used' : '') + '" data-s="' + i + '"><i style="background-image:url(' + P + s.f + '.webp)"></i><div><b>' + s.n + '</b><span>' + s.who + ' · <em>' + s.k + ' ' + s.s + '</em> · ' + s.d + '</span></div></button>';
+    }).join('') + '<button type="button" class="open" id="op"' + (plan.indexOf(null) >= 0 || running ? ' disabled' : '') + '>Open the doors</button>';
+    if (matchMedia('(max-width: 720px)').matches) PL.querySelectorAll('.cell').forEach(function (c, i) { c.style.left = (1 + [0, 1, 2, 2, 1, 0][i] * 32) + 'cqw'; c.style.top = (i < 3 ? 3 : 23) + 'cqh'; });
+  }
+  PL.addEventListener('click', function (e) { var c = e.target.closest('[data-c]'); if (!c || running) return; sel = +c.dataset.c; paint(); });
+  TR.addEventListener('click', function (e) {
+    if (e.target.closest('#op')) return run();
+    var b = e.target.closest('[data-s]'); if (!b || running) return; var i = +b.dataset.s, was = plan.indexOf(i);
+    if (was >= 0) plan[was] = null; plan[sel] = i; var nx = plan.indexOf(null); if (nx >= 0) sel = nx; paint();
+  });
+  function centre(i) { var c = PL.querySelectorAll('.cell')[i], r = c.getBoundingClientRect(), pr = PL.getBoundingClientRect(); return [(r.left - pr.left + r.width / 2) / pr.width * 100, (r.top - pr.top + r.height / 2) / pr.height * 100]; }
+  function run() {
+    running = true; gen++; paint(); vis.forEach(function (x) { x.el.remove(); }); vis = [];
+    var n = v === 'C' ? 9 : 8, out = 0, scr = 0, cin = 0, score = 0, pts = plan.map(function (_, i) { return centre(i); });
+    document.getElementById('cin').textContent = 0; document.getElementById('cout').textContent = 0; document.getElementById('cscr').textContent = 0; document.getElementById('cout').parentNode.classList.remove('bad');
+    for (var k = 0; k < n; k++) (function (k) {
+      var dark = v === 'C' && k === 5;
+      later(k * 1500, function () {
+        var el = document.createElement('i'); el.className = 'vis' + (dark ? ' dark' : ''); PL.appendChild(el);
+        var me = { el: el, fear: 0, brave: 20 + (k * 37) % 50, last: '', prevCreep: false }; vis.push(me);
+        cin++; document.getElementById('cin').textContent = cin;
+        var path = [[-3, 30]].concat(pts).concat([[-3, 76]]);
+        step(me, path, 0, dark, function (fled) {
+          el.remove();
+          if (dark) { PL.querySelectorAll('.cell')[5].classList.add('still'); return; }
+          out++; document.getElementById('cout').textContent = out; if (fled) { scr++; document.getElementById('cscr').textContent = scr; }
+          if (out + (v === 'C' ? 1 : 0) === n) finish(scr, out, n);
+        });
+      });
+    })(k);
+  }
+  function step(me, path, i, dark, done) {
+    if (i >= path.length - 1) return done(me.fear >= 100);
+    var a = path[i], b = path[i + 1], t0 = performance.now(), ms = RM.matches ? 30 : (me.fear >= 100 ? 380 : 900), g = gen;
+    (function mv(t) {
+      if (g !== gen) return;
+      var k = Math.min(1, (t - t0) / ms); me.el.style.left = (a[0] + (b[0] - a[0]) * k) + '%'; me.el.style.top = (a[1] + (b[1] - a[1]) * k) + '%';
+      if (k < 1) return requestAnimationFrame(mv);
+      var room = i; // arrived at room index i (path[1] = room 0)
+      if (room < 6 && !dark && me.fear < 100) {
+        var s = SC[plan[room]], hit = s.s * (s.k === me.last ? .5 : 1) * (s.k === 'jump' && me.prevCreep ? 2 : 1) * (52 / (40 + me.brave));
+        me.fear += hit; me.prevCreep = s.k === 'creep'; me.last = s.k;
+        var c = PL.querySelectorAll('.cell')[room]; c.classList.remove('boo'); void c.offsetWidth; c.classList.add('boo');
+        me.el.classList.toggle('fear', me.fear > 50);
+        if (me.fear >= 100) { me.el.classList.add('run'); me.el.innerHTML = '<span class="bang">!!</span>'; // runs straight for the exit
+          return step(me, [path[i + 1], path[path.length - 1]], 0, dark, done); }
+      }
+      if (dark && room === 5) return done(false); // it stays in the last room
+      setTimeout(function () { step(me, path, i + 1, dark, done); }, RM.matches ? 0 : (dark ? 900 : 250));
+    })(t0);
+  }
+  function finish(scr, out, n) {
+    running = false;
+    var us = scr * 12 + 10, list = [['3-A · Haunted house', 70], ['2-C · Maid café', 54], ['3-D · Takoyaki', 46], ['1-B · Fortune telling', 30]];
+    list.push(['3-F · ', us, 1]); list.sort(function (a, b) { return b[1] - a[1]; });
+    document.getElementById('rl').innerHTML = list.map(function (l) { return '<li' + (l[2] ? ' class="us"' : '') + '>' + (l[2] ? 'Our haunted house · ' + scr + ' screaming' : l[0]) + '</li>'; }).join('');
+    var place = list.findIndex(function (l) { return l[2]; }) + 1;
+    var p = document.getElementById('rp');
+    p.className = ''; p.textContent = place <= 3 ? 'Top three. Charm +1, and the class photo in costume goes in the album.' : 'Not this year. Junpei blames the sheet. The sheet blames Junpei.';
+    if (v === 'C') {
+      document.getElementById('cout').parentNode.classList.add('bad');
+      later(1600, function () { p.className = 'c'; p.textContent = 'Counted at the door: ' + n + ' in. ' + out + ' out. Room 6 is still dark when they close up. Nobody goes back in for the decorations.'; });
+    }
+    paint(); if (v === 'C') PL.querySelectorAll('.cell')[5].classList.add('still');
+    later(700, function () { document.getElementById('RK').classList.add('on'); });
+  }
+  document.getElementById('ra').addEventListener('click', function () { document.getElementById('RK').classList.remove('on'); gen++; running = false; vis.forEach(function (x) { x.el.remove(); }); vis = []; paint(); });
+  document.getElementById('cv').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-v]'); if (!b) return;
+    if (b.dataset.v === 'auto') { plan = [3, 1, 0, 2, 4, 5]; sel = 0; paint(); return; }
+    v = b.dataset.v; this.querySelectorAll('[data-v="A"],[data-v="C"]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    document.getElementById('RK').classList.remove('on'); gen++; running = false; vis.forEach(function (x) { x.el.remove(); }); vis = []; paint();
+  });
+  addEventListener('resize', function () { if (!running) paint(); });
+  paint();
+})();
+</script>
+</body>
+</html>

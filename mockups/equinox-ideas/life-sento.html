@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Over the Wall</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Demo 43 (rest and stats, Solstice; pink and black). Builds on the existing "Soak at the
+     bathhouse" activity. The women's and men's baths share one tall wall that doesn't reach the ceiling, so the dorm talks
+     over it. A heat gauge climbs while Solar soaks: every topic she throws over the wall (and every answer) costs a little
+     more heat; stay too long and she gets dizzy. Leaving at the right time gives the rest the bath already gives, plus small
+     link points for whoever answered. Nobody is seen; it's all voices and steam (portraits only as round name tags).
+     Variants: A a dorm night (the girls on her side, the boys over the wall), B just the two of them (a quiet night, Haechan
+     on the other side; never more than voices), C too long (what happens at 100).
+     Inspiration (header only): the bathhouse scenes of school-life RPGs and the "shout over the bath wall" gag of slice-of-
+     life anime; the heat gauge borrows from timing minigames in city-life games. Spoiler-free. Art used as itself: the
+     bathhouse backdrop and Solstice portraits as name tags. Steam is drawn. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+:root { --ink: #14070f; --deep: #2a0f22; --blood: #4a1838; --clot: #6a2450; --crim: #b2437f; --red: #ff4f9e; --red2: #ff8fbf; --bone: #fff4f9; --ash: #c9a3b8; }
+.room { position: absolute; inset: -2%; background: url(../../assets/femc/bg/iwatodai-bathhouse.webp) center / cover; filter: brightness(.6) saturate(.8) blur(.3cqh); transition: filter .5s; }
+.frame.hot .room { filter: brightness(.7) saturate(1.2) blur(.8cqh) hue-rotate(-10deg); }
+.frame.dizzy .room { animation: dz 2.4s ease-in-out infinite; }
+@keyframes dz { 50% { transform: rotate(1.2deg) scale(1.03); filter: brightness(.9) blur(1.4cqh); } }
+.wall { position: absolute; z-index: 2; left: 50%; top: 22cqh; bottom: 0; width: 4cqw; margin-left: -2cqw; background-size: 100% 4cqh; background: linear-gradient(90deg, #c9b8a8, #efe4d8 40%, #b8a696); box-shadow: 0 0 3cqh rgba(0, 0, 0, .4); }
+.wall::before { content: ""; position: absolute; left: -1cqw; right: -1cqw; top: -1.4cqh; height: 1.4cqh; background: #8d7a6c; }
+.side-l, .side-r { position: absolute; z-index: 3; top: 3cqh; font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--bone); text-shadow: 0 .3cqh .8cqh #000; }
+.side-l { left: 3cqw; } .side-r { right: 3cqw; text-align: right; }
+.steam { position: absolute; z-index: 4; bottom: -10cqh; width: 30cqw; height: 50cqh; border-radius: 50%; background: radial-gradient(ellipse, rgba(255, 244, 249, .28), transparent 65%); filter: blur(2cqh); animation: rise 9s linear infinite; pointer-events: none; }
+@keyframes rise { 0% { transform: translateY(0) scale(.8); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-80cqh) scale(1.4); opacity: 0; } }
+.frame.hot .steam { background: radial-gradient(ellipse, rgba(255, 220, 236, .45), transparent 65%); }
+.water { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 22cqh; background: linear-gradient(rgba(255, 200, 225, .12), rgba(255, 140, 190, .25)); border-top: .3cqh solid rgba(255, 244, 249, .35); }
+/* bubbles of speech */
+.b { position: absolute; z-index: 8; max-width: 34cqw; display: flex; gap: .8cqw; align-items: flex-start; opacity: 0; transform: translateY(2cqh) scale(.96); transition: opacity .3s, transform .4s var(--spring); }
+.b.on { opacity: 1; transform: none; }
+.b.l { left: 3cqw; } .b.r { right: 3cqw; flex-direction: row-reverse; text-align: right; }
+.b .f { width: 7cqh; height: 7cqh; flex: none; border-radius: 50%; background: 50% 18% / 170% no-repeat var(--deep); border: .3cqh solid var(--red); }
+.b .t { padding: 1cqh 1.2cqw; background: rgba(255, 244, 249, .94); color: var(--ink); border-radius: 1.6cqh; font: 600 2.1cqh/1.35 var(--body); }
+.b .t b { display: block; font: italic 900 1.6cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--crim); margin-bottom: .3cqh; }
+.b.r .t { background: rgba(42, 15, 34, .94); color: var(--bone); } .b.r .t b { color: var(--red2); }
+.b.far .t { font-style: italic; opacity: .85; }
+/* heat and choices */
+.heat { position: absolute; z-index: 9; left: 50%; top: 4cqh; width: 30cqw; margin-left: -15cqw; text-align: center; }
+.heat b { display: block; font: italic 900 2cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--bone); margin-bottom: .6cqh; text-shadow: 0 .3cqh .8cqh #000; }
+.heat .m { position: relative; height: 2.2cqh; background: rgba(20, 7, 15, .8); border: .2cqh solid var(--clot); }
+.heat .m i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ffd2e6, var(--red) 70%, #ff2a5a); transition: width .4s; }
+.heat .m .z { position: absolute; top: -.6cqh; bottom: -.6cqh; left: 60%; width: 20%; border: .2cqh dashed var(--bone); }
+.heat small { display: block; margin-top: .6cqh; font: 600 1.5cqh/1 var(--body); letter-spacing: .1em; color: var(--bone); text-shadow: 0 .2cqh .5cqh #000; }
+.ch { position: absolute; z-index: 10; left: 3cqw; bottom: 3cqh; width: 44cqw; display: flex; flex-direction: column; gap: .8cqh; }
+.ch button { padding: 1.1cqh 1.2cqw 1cqh; background: rgba(20, 7, 15, .9); border-left: .5cqw solid var(--clot); font: 600 2.1cqh/1.2 var(--body); text-align: left; transition: background .15s, transform .2s var(--tick); }
+.ch button:hover, .ch button:focus-visible { background: var(--red); color: var(--ink); transform: translateX(.6cqw); }
+.ch button.out { border-left-color: var(--red); font-weight: 700; }
+.end { position: absolute; z-index: 20; left: 50%; top: 50%; width: 46cqw; transform: translate(-50%, -46%); padding: 3cqh 2.4cqw; background: rgba(20, 7, 15, .96); border-top: .6cqh solid var(--red);
+  clip-path: polygon(0 0, 100% 2%, 98% 100%, 2% 97%); opacity: 0; pointer-events: none; transition: opacity .3s, transform .45s var(--spring); }
+.end.on { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%); }
+.end h3 { margin: 0 0 1.2cqh; font: italic 900 5.4cqh/.9 var(--loud); text-transform: uppercase; } .end h3 span { color: var(--red); }
+.end p { margin: 0 0 1.2cqh; font: 500 2.2cqh/1.45 var(--body); color: #f0dde7; }
+.end ul { margin: 0 0 1.6cqh; padding: 0; list-style: none; } .end li { display: flex; justify-content: space-between; padding: .6cqh 0; border-bottom: .15cqh solid var(--blood); font: 500 2cqh/1.2 var(--body); } .end li b { color: var(--red2); font: italic 900 2.2cqh/1 var(--loud); }
+.end button { padding: 1.2cqh 2cqw 1cqh; background: var(--red); color: var(--ink); font: italic 900 2.4cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%); }
+@media (max-width: 720px) {
+  .heat { width: 70cqw; margin-left: -35cqw; top: 6cqh; } .side-l, .side-r { font-size: 1.4cqh; top: 1.4cqh; }
+  .b { max-width: 60cqw; } .b .t { font-size: 1.6cqh; } .b .f { width: 5cqh; height: 5cqh; }
+  .ch { left: 3cqw; right: 3cqw; width: auto; } .ch button { font-size: 1.6cqh; padding: .8cqh 2cqw; } .end { width: 90cqw; } .end h3 { font-size: 3.6cqh; } .end p, .end li { font-size: 1.6cqh; }
+}
+@media (prefers-reduced-motion: reduce) { .steam { animation: none; opacity: .6; } .frame.dizzy .room { animation: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Solstice · demo 43 · rest</span>
+  <h1>Over <span>the wall</span></h1>
+  <p>The bathhouse's two baths share one tall wall that stops short of the ceiling, so the dorm talks over it. Every question Solar throws over the wall keeps her in the hot water a little longer. Leave in time.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F">
+    <i class="room"></i>
+    <i class="steam" style="left:6cqw;animation-delay:-1s"></i><i class="steam" style="left:36cqw;animation-delay:-4s"></i><i class="steam" style="left:64cqw;animation-delay:-7s"></i>
+    <i class="wall"></i><i class="water"></i>
+    <span class="side-l">Her side</span><span class="side-r">Over the wall</span>
+    <div class="heat"><b>Heat</b><div class="m"><i id="hm"></i><span class="z"></span></div><small id="hs">Just right: get out in the dashed zone</small></div>
+    <div id="bubbles"></div>
+    <div class="ch" id="CH"></div>
+    <div class="end" id="E"><h3 id="eh"></h3><p id="ep"></p><ul id="el"></ul><button type="button" id="ea">Soak again</button></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cv"><span class="lbl">Night</span>
+    <button type="button" data-v="A" aria-pressed="true">A · A dorm night</button>
+    <button type="button" data-v="B" aria-pressed="false">B · Just the two of them</button>
+    <button type="button" data-v="C" aria-pressed="false">C · Too long</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>The existing "Soak at the bathhouse" gets a talk screen when someone she knows is there (about half the time on a dorm night). Steam, the wall, voices. Each topic costs heat; the answers come back over the wall, and sometimes someone on the far side starts a topic of their own. Get out in the dashed zone: the bath's usual rest plus a link point for each person who talked. Too long: dizzy, and Yukari has to fan her on the bench (no rest bonus, a funny line).</p>
+    <ul>
+      <li><b class="opt">A</b><strong>A dorm night.</strong> Yukari and Fuuka on her side, Junpei and Akihiko over the wall. The two sides start arguing about things (whose bath is hotter) on their own.</li>
+      <li><b class="opt">B</b><strong>Just the two of them.</strong> A late night, the bath nearly empty: Haechan on the other side (romance rank 5+). Quiet questions, long pauses, the wall between. Only voices, always.</li>
+      <li><b class="opt">C</b><strong>Too long.</strong> Keep talking past the red to see what happens at 100.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none to play it (the bathhouse backdrop, drawn wall and steam, round name tags). Optional, 2 pictures:</p>
+    <ul>
+      <li><b class="opt">1</b>The bath hall seen from her side: the tiled wall, the painted mountain mural, steam, no people (one backdrop).</li>
+      <li><b class="opt">2</b>The changing-room bench afterwards with a bottle of milk on it (for the ending card).</li>
+    </ul>
+    <p><strong>Code: small.</strong> A talk screen for the existing activity: topics as data per person (rank gates), heat per line, the zone check, the ending reusing the activity's existing rest and the bond code.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Is B (romance over the wall) welcome, or keep the bath friends-only?<br>2. Should the far side ever ask Solar something she has to answer (a pick-one)?<br>3. Bottle of coffee milk afterwards as a little ritual (+ one line)?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var RM = matchMedia('(prefers-reduced-motion: reduce)'), P = '../../assets/femc/portraits/';
+  var SETS = {
+    A: { near: [['yukari', 'Yukari', 'yukari/neutral'], ['fuuka', 'Fuuka', 'fuuka/happy']], far: [['junpei', 'Junpei', 'junpei/happy'], ['akihiko', 'Akihiko', 'akihiko/happy']],
+      open: ['junpei', 'HEY. Is that you guys? Our side is way hotter.'],
+      topics: [
+        ['Ours is hotter, actually.', [['akihiko', 'Ours is 44 degrees. I checked.'], ['yukari', 'Who brings a thermometer to a bath??'], ['akihiko', '…Everyone should.']]],
+        ['Junpei, are you singing in there?', [['junpei', 'No. (He was.)'], ['fuuka', 'It was nice! It was… a song, I think!']]],
+        ['What’s everyone doing this weekend?', [['akihiko', 'Roadwork. Then more roadwork.'], ['junpei', 'Sleeping. Gaming. Sleeping again.'], ['yukari', 'Shopping. Solar’s coming. Right?']]],
+        ['(Throw the rubber duck over.)', [['junpei', 'OW. Wait. Is this a duck?'], ['junpei', 'I’m keeping the duck.']]]
+      ] },
+    B: { near: [], far: [['haechan', 'Haechan', 'haechan/happy']], open: ['haechan', '…Solar? I’d know that sigh anywhere.'],
+      topics: [
+        ['How did you know it was me?', [['haechan', 'You hum when the water’s too hot. Same song every time.']]],
+        ['What are you thinking about?', [['haechan', 'Nothing.'], ['haechan', '…The walk home. Wait for me outside?']]],
+        ['It’s so quiet tonight.', [['haechan', 'Yeah.'], ['haechan', '(A long pause. Then a knock on the wall, twice, soft. She knocks back.)']]],
+        ['Don’t fall asleep in there.', [['haechan', 'Too late. I live here now. Bring me snacks.']]]
+      ] }
+  };
+  var F = document.getElementById('F'), heat, v = 'A', used, said, T = [], gen = 0;
+  function later(ms, fn) { var g = gen; T.push(setTimeout(function () { if (g === gen) fn(); }, RM.matches ? Math.min(ms, 120) : ms)); }
+  function set() { return SETS[v === 'B' ? 'B' : 'A']; }
+  function who(id) { var s = set(); return s.near.concat(s.far).concat([['solar', 'Solar', 'solar/happy']]).filter(function (x) { return x[0] === id; })[0]; }
+  function bubble(id, text, i) {
+    var w = who(id), side = id === 'solar' || set().near.some(function (x) { return x[0] === id; }) ? 'l' : 'r';
+    var el = document.createElement('div'); el.className = 'b ' + side + (side === 'r' ? ' far' : '');
+    el.style.top = (14 + (i % 5) * 11.5) + 'cqh';
+    el.innerHTML = '<i class="f" style="background-image:url(' + P + w[2] + '.webp)"></i><div class="t"><b>' + w[1] + '</b>' + text + '</div>';
+    var box = document.getElementById('bubbles'); box.appendChild(el); setTimeout(function () { el.classList.add('on'); }, 30);
+    var all = box.querySelectorAll('.b'); if (all.length > 5) all[0].remove();
+    box.querySelectorAll('.b').forEach(function (b, k) { b.style.top = (14 + k * 11.5) + 'cqh'; });
+  }
+  function hud() {
+    document.getElementById('hm').style.width = Math.min(100, heat) + '%';
+    F.classList.toggle('hot', heat >= 80); F.classList.toggle('dizzy', heat >= 100);
+    document.getElementById('hs').textContent = heat < 60 ? 'Warming up · ' + Math.round(heat) : heat <= 80 ? 'Just right · get out now for the full rest' : heat < 100 ? 'Too hot · her head is swimming' : 'Dizzy';
+  }
+  function choices() {
+    var s = set(), html = s.topics.map(function (t, i) { return used[i] ? '' : '<button type="button" data-t="' + i + '">' + t[0] + '</button>'; }).join('');
+    document.getElementById('CH').innerHTML = html + '<button type="button" class="out" data-out="1">(Get out.)</button>';
+    if (heat >= 100) end();
+  }
+  function start() {
+    gen++; T.forEach(clearTimeout); T = []; heat = 20; used = {}; said = {}; document.getElementById('bubbles').innerHTML = ''; document.getElementById('E').classList.remove('on');
+    F.className = 'frame'; hud(); document.getElementById('CH').innerHTML = '';
+    var s = set(); later(500, function () { bubble(s.open[0], s.open[1], 0); said[s.open[0]] = 1; choices(); });
+    if (v === 'C') heat = 52;
+    tick();
+  }
+  function tick() { var g = gen; T.push(setTimeout(function () { if (g !== gen) return; heat += .8; hud(); if (heat >= 100) { choices(); return; } tick(); }, 1000)); }
+  document.getElementById('CH').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.out) return end();
+    var i = +b.dataset.t, t = set().topics[i]; used[i] = 1; document.getElementById('CH').innerHTML = '';
+    bubble('solar', t[0], 0); heat += 6; hud();
+    t[1].forEach(function (r, k) { later(900 + k * 1100, function () { bubble(r[0], r[1], k + 1); said[r[0]] = 1; heat += 3; hud(); if (k === t[1].length - 1) choices(); }); });
+  });
+  function end() {
+    gen++; T.forEach(clearTimeout); var zone = heat >= 60 && heat <= 80, dizzy = heat >= 100;
+    document.getElementById('eh').innerHTML = dizzy ? 'Too <span>long</span>' : zone ? 'Just <span>right</span>' : 'A quick <span>soak</span>';
+    document.getElementById('ep').textContent = dizzy ? (v === 'B' ? 'She stands up too fast and has to sit on the edge. From over the wall: “Solar? …Solar? I’m coming round.” (He doesn’t. He waits outside with a cold bottle of milk, worried.)' : 'She wakes up on the changing-room bench with Yukari fanning her with a towel and Fuuka holding a cold bottle of milk to her forehead.') : zone ? 'Pink-cheeked and loose-limbed, she buys a bottle of coffee milk and drinks it the proper way, hand on hip.' : 'In and out. Warm enough, but she didn’t really stay.';
+    var rows = '<li>Rest <b>' + (dizzy ? 'none' : zone ? 'full · Tired cured' : 'half') + '</b></li>';
+    Object.keys(said).forEach(function (k) { if (k !== 'solar') rows += '<li>' + who(k)[1] + ' <b>+1 link</b></li>'; });
+    if (zone) rows += '<li>Charm <b>+1</b></li>';
+    document.getElementById('el').innerHTML = rows; document.getElementById('CH').innerHTML = '';
+    later(200, function () { document.getElementById('E').classList.add('on'); });
+  }
+  document.getElementById('ea').addEventListener('click', start);
+  document.getElementById('cv').addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (!b) return; v = b.dataset.v; this.querySelectorAll('[data-v]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); start(); });
+  start();
+})();
+</script>
+</body>
+</html>

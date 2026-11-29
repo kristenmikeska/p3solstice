@@ -183,6 +183,7 @@
         { n: "The salt found the cut on her thumb in the first minute. She let it. Her father watched her do it and didn't say anything, and then took his watch off and put it on the windowsill behind him, which was the same thing." }
       ] }
     ] },
+    { cg: 'eqx-kimjang' },
     { n: "Her father salted on top." },
     { n: "Of course he did. He knelt on the other side of the basin with his trousers rolled and a half cabbage in his big careful hands and threw the salt over it like a man feeding hens, and it ran off the outside leaves into the basin, and he looked at it, satisfied, and reached for the next one." },
     { s: 'solar', f: 'serious', t: "Between." },
@@ -195,8 +196,9 @@
     { s: 'taesang-strangers', f: 'neutral', t: "No. Don't. ...Don't." },
     { n: "He looked down at the cabbage. He lifted the outside leaf with his thumb, and put the salt in under it, between, clumsily, too much, and then the next one, and didn't look up again for a long time." },
     { n: "Nobody said anything about it. Haechan started talking about Mrs. Bang and the ladle, and how she'd hit his knuckles with it in his first November for standing too close to the tubs, and how he'd stood too close every year after on purpose so she'd have someone to hit; and he told it in Korean, loud, with his hands, the way he'd have told it on the annex step; and her father said *mm*, and *mm*, and once, *she hit me with that ladle too*, and Haechan put his face in his hands." },
+    { cg: null },
     { place: 'Iwatodai Dorm · Kitchen', time: 'Late Night', bg: 'iwatodaidorm-kitchen-night', soft: true },
-    // CG: eqx-kimjang — late at night in a dorm kitchen, a gray-templed man in rolled shirtsleeves and a girl kneeling on newspapers spread on the floor beside a dented aluminum basin of halved napa cabbages, coarse salt on their wrists, a young man sitting on the counter above them with a sack of salt on his knees, one lamp over the table and the window black.
+    // CG: eqx-kimjang (in, art batch 206, Nov 29) — late at night in a dorm kitchen, a gray-templed man in rolled shirtsleeves and a girl kneeling on newspapers spread on the floor beside a dented aluminum basin of halved napa cabbages, coarse salt on their wrists, a young man sitting on the counter above them with a sack of salt on his knees, one lamp over the table and the window black.
     { n: "They did all four. Eight halves, salted, laid in the basin cut side up in two layers, the white stems out, the way the tubs in the courtyard had looked from the study window if you were a man who'd been told to stay in the study and had stood at the window every year instead. Haechan found the lid. Her father found the weight: the dorm's ten-kilo rice sack, which he lifted onto the lid with a grunt and squared off, exactly, the corners to the corners, and stood back from, and looked at, the way he looked at a board when the stones had come out right." }
   ];
 
@@ -1135,8 +1137,9 @@
           { s: 'taesang-strangers', f: 'neutral', t: "Seven pins. I brought them from the boarding house, from the dish. The long one's gone. Down there. She's been putting the chopstick through where it goes and she doesn't look in the mirror when she does it." }
         ]),
         { place: 'Iwatodai Strip · Aohige Pharmacy', time: 'Evening', bg: 'aohigepharmacy-outside', soft: true },
-        // BG: eqx-aohige-inside — the inside of a small old neighborhood pharmacy at night under bright white tubes, narrow aisles of shampoo and plasters and hair things on hooks, a glass counter with a white-coated pharmacist behind it, the dark Strip beyond the glass door.
+        // BG: eqx-aohige-inside (in, art batch 206, Nov 29) — the inside of a small old neighborhood pharmacy at night under bright white tubes, narrow aisles of shampoo and plasters and hair things on hooks, a glass counter with a white-coated pharmacist behind it, the dark Strip beyond the glass door.
         { n: "Aohige Pharmacy was the brightest thing on the Strip after dark, white tubes in a long row across the ceiling making everything in it look like it had been washed, the shampoo and the plasters and the throat sweets and the old pharmacist in his white coat behind the glass counter, reading a newspaper folded very small." },
+        { bg: 'eqx-aohige-inside', soft: true },
         { n: "The hair things were at the back. A whole wall of them, on hooks. Elastics in packets of fifty. Velvet scrunchies in every color a scrunchie had ever been. Plastic claw clips with rhinestones on them, shaped like butterflies, shaped like bows, shaped like a little cat's face. Black bobby pins on cards. Brown bobby pins on cards. Gold ones, for some reason." },
         { n: "Her father put his reading glasses on and stood in front of it." },
         { n: "He stood there for a long time. He took things down off the hooks one at a time and held them up to the white light and read the backs, in a language he couldn't read, with the face he wore for a contract somebody had tried to sneak something into; and put them back, exactly where they'd come from, on the right hook, facing the right way." },
@@ -1188,10 +1191,12 @@
         { n: "A hairpin. Long, the length of a hand and a half. Plain black lacquer, no flowers, no beads, nothing on it at all, the lacquer worn through to pale wood at the tip where it had gone into a knot of hair every morning for years and years and years. It lay across the purple cloth on his big brown palm like something asleep." },
         { s: 'goto', f: 'neutral', t: "My wife's. Forty-one years. Every day. In a drawer since. Eleven years in a drawer." },
         { s: 'goto', f: 'neutral', t: "A pin's for a head. It's no good in a drawer. Take it." },
-        // CG: eqx-the-long-pin — the front room of an old bathhouse at night, an old bald man in a padded jacket holding out a long plain black lacquered hairpin on a square of faded purple cloth across a go board, a gray-templed man in a coat bowing low in front of him, a girl in a school blazer beside them.
+        // CG: eqx-the-long-pin (in, art batch 206, Nov 29) — the front room of an old bathhouse at night, an old bald man in a padded jacket holding out a long plain black lacquered hairpin on a square of faded purple cloth across a go board, a gray-templed man in a coat bowing low in front of him, a girl in a school blazer beside them.
+        { cg: 'eqx-the-long-pin' },
         { n: "Her father bowed. Low. Lower than Solar had ever seen him bow to anyone, in either life; and stayed down; and said, into the floor, in his careful Japanese, the word for *no*, and then the word for *I can't*, and then the word for *thank you*, all three, the way you'd put down three stones one after another in a corner you'd already lost." },
         { s: 'goto', f: 'neutral', t: "Eh? Can't. What's can't. Take it. I'm giving it. Nobody asked me. I'm giving it." },
         { n: "Her father didn't come up out of the bow. Mr. Goto stood holding out his wife's pin. The baseball went on in silence over their heads. Somebody on the screen slid into a base in a cloud of dust and was safe, and nobody in the room knew." },
+        { cg: null },
         { choose: [
           { t: "Appa. He's not asking you for anything. Let him give it.", notes: 3, flag: 'eqx-ps-let-him', then: [
             { n: "Her father came up out of the bow. Slowly. He looked at her, and she held it, the way she'd held her mother's look on the stairs at home at two in the morning." },
@@ -1351,12 +1356,14 @@
             { n: "She took the bowl, and held it in both hands, warm, and stood in the doorway beside her mother, shoulder to shoulder, not quite touching, the way they'd stood at every gate, and her mother dipped the spoon and reached out into the cold." }
           ] }
         ] },
+        { cg: 'eqx-red-beans' },
         { n: "Her mother painted the doorposts. Both sides, top to bottom, thick dark red on the old pale wood, slowly, carefully, the way she'd ice a cake for somebody she didn't like and wanted to impress; and her breath went up white in the lamp with every stroke, and her hands shook with the cold, and she didn't stop until it was done." },
         { n: "Then she stood on the top step and looked at it. The red on the white frame. The empty street. The lamp. Her husband in the hall behind her with his hand on the door, ready to shut it. Koromaru against the wall with his chin up, watching the street, his ears forward." },
         { s: 'miyeon-strangers', f: 'neutral', t: "...It's for people who believe in things." },
         { s: 'solar', f: 'neutral', t: "I know." },
         { s: 'miyeon-strangers', f: 'neutral', t: "Good. Then it's for us." },
-        // CG: eqx-red-beans — a dormitory's front door at night in winter, a slight woman in a cardigan and house slippers on the top step with her hair pinned up by one long black pin, painting thick dark red bean porridge onto the white doorframe with a spoon, a girl beside her holding the bowl, a white dog lying watchful inside the hall.
+        // CG: eqx-red-beans (in, art batch 206, Nov 29) — a dormitory's front door at night in winter, a slight woman in a cardigan and house slippers on the top step with her hair pinned up by one long black pin, painting thick dark red bean porridge onto the white doorframe with a spoon, a girl beside her holding the bowl, a white dog lying watchful inside the hall.
+        { cg: null },
         { n: "Her father shut the door. Exactly as hard as you shut a door on a cold night to keep the heat in." },
         { n: "At a quarter to twelve her mother said *go to bed, Solar, the hour*, and her father said *mm*, and the two of them went up the stairs together, her father a step behind and to the side, where she could see him; and Solar didn't go up. She sat down in the hall on the bottom stair, with Koromaru, who came and put his head on her knee, and waited." },
         { n: "At midnight the hall went red." },

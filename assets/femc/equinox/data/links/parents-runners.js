@@ -670,6 +670,7 @@
           ] }
         ] }
       ] },
+      { cg: 'eqx-twelfth' },
       { n: "He put the phone down on the rim of the fountain between them, face up, the screen still lit. He didn't take his hand off it." },
       { s: 'jaesang-runners', f: 'neutral', t: "There's a twelfth." },
       { n: "She looked. The little gray list: eleven rows, her mother's name eleven times, eleven dates going back nine years. And above them, at the top, in the bold type a phone keeps for things you haven't opened yet." },
@@ -689,7 +690,8 @@
       ] },
       { s: 'jaesang-runners', f: 'serious', t: "You play it. Tell me if it's her. You'd know. You always knew her voice from the other end of a building. You'd hear her in a lobby through two sets of doors and go the other way." },
       { n: "He didn't say it unkindly. He said it the way he'd say a fact about a market. It was true, they both knew it, and he held the phone out." },
-      // CG: eqx-twelfth — a dark, useless smartphone lying face up on the wet stone rim of a lit mall fountain at night, its screen showing a short gray list of voicemails with one bold unheard line at the top; a man's hand resting beside it, not touching, orange paper bats blurred overhead.
+      // CG: eqx-twelfth (in, art batch 206, Nov 29) — a dark, useless smartphone lying face up on the wet stone rim of a lit mall fountain at night, its screen showing a short gray list of voicemails with one bold unheard line at the top; a man's hand resting beside it, not touching, orange paper bats blurred overhead.
+      { cg: null },
       { choose: [
         { t: "(Take it. Listen first. Alone.)", notes: 2, flag: 'eqx-solji-vm-heard', then: [
           { n: "She took it across to the shoe shop window, away from him, and stood with her back to the fountain and the phone to her ear, and pressed it." },

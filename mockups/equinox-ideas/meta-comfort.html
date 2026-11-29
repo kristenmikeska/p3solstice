@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comfort Settings</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Demo 91, menus, collecting and presentation. BOTH games (shown in Equinox's look, since
+     Equinox's horror is what needs it most). A "Comfort" page in Settings with a LIVE preview: every change replays the same
+     five-second Well beat (a drip, footsteps, the light, a Shadow, the follower at the edge, the navigator's line) with the setting
+     applied. Scares Full / Softer / Gentle, flashes, shake, the follower, sound captions, text speed and size, a readable font,
+     heads-up cards, and three presets. Builds on what Solstice already has (Reduce flashes, Performance, reduced motion).
+     Inspiration: the big accessibility menus of recent action games (preview while you change it) and the "assist mode" idea that
+     the player chooses how hard the game leans on them. Art used as itself: an Equinox Well backdrop, the Worn Mask's battle art,
+     Fuuka's Equinox face. No audio (the captions stand in for sounds). -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.lay { display: grid; grid-template-columns: minmax(300px, 400px) 1fr; gap: 18px; align-items: start; }
+@media (max-width: 900px) { .lay { grid-template-columns: 1fr; } .opts { order: 2; } }
+.opts { background: var(--deep); border: 1px solid var(--blood); padding: 14px 14px 6px; }
+.opts h3 { margin: 0 0 10px; font: italic 900 24px/1 var(--loud); text-transform: uppercase; letter-spacing: .04em; }
+.opts h3 span { color: var(--red); }
+.pre { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+.pre button { flex: 1; padding: 8px 8px 7px; border: 1px solid var(--crim); font: italic 800 14px/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; }
+.pre button:hover, .pre button[aria-pressed="true"] { background: var(--red); color: var(--ink); border-color: var(--red); }
+.row { padding: 9px 0 10px; border-top: 1px solid var(--blood); }
+.row > b { display: block; font: italic 800 16px/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; }
+.row > small { display: block; margin: 3px 0 7px; font-size: 13px; line-height: 1.35; color: var(--ash); }
+.seg { display: flex; gap: 0; border: 1px solid var(--clot); }
+.seg button { flex: 1; padding: 7px 4px 6px; font: 600 13px/1 var(--body); color: #d9c9c3; border-right: 1px solid var(--clot); text-align: center; }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--bone); color: var(--ink); }
+.stage .frame { aspect-ratio: 16 / 9; }
+@media (max-width: 720px) { .stage .frame { aspect-ratio: 4 / 5; } }
+.room { position: absolute; inset: -3%; background: url(../../assets/femc/bg/eqx-well-lockers.webp) center / cover; filter: brightness(.4) saturate(.8); }
+.dark { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: radial-gradient(circle at var(--lx, 30%) 60%, transparent 0 var(--lr, 12cqw), rgba(5, 1, 2, .96) calc(var(--lr, 12cqw) + 10cqw)); transition: --lx 0s; }
+.sh { position: absolute; z-index: 2; left: 62%; bottom: 6cqh; height: 70cqh; width: auto; max-width: none; transform: translateX(-50%); opacity: 0; filter: drop-shadow(0 0 3cqh rgba(215, 16, 44, .4)); }
+.sh.in { opacity: 1; } .sh.fade { transition: opacity 1.2s; }
+.flw { position: absolute; z-index: 4; right: 1.5cqw; bottom: 10cqh; width: 3cqw; height: 34cqh; background: #000; border-radius: 45% 45% 10% 10% / 18% 18% 4% 4%; opacity: 0; transition: opacity 1.4s; box-shadow: 0 0 3cqh 1cqh #000; }
+.flw.in { opacity: .9; }
+.flw::before, .flw::after { content: ""; position: absolute; top: 9%; width: .4cqw; height: .4cqw; border-radius: 50%; background: #ff2a2a; box-shadow: 0 0 .8cqh #ff2a2a; } .flw::before { left: 24%; } .flw::after { right: 24%; }
+.flash { position: absolute; inset: 0; z-index: 30; background: var(--bone); opacity: 0; pointer-events: none; }
+.flash.go { animation: fl .45s ease-out; } .flash.dim { background: #d7102c; }
+@keyframes fl { 0% { opacity: var(--fo, 1); } 100% { opacity: 0; } }
+.frame.shake { animation: shake .4s steps(2); }
+@keyframes shake { 25% { transform: translate(-.8cqw, .5cqh); } 50% { transform: translate(.6cqw, -.6cqh); } 75% { transform: translate(-.3cqw, .3cqh); } }
+.cap { position: absolute; z-index: 20; left: 50%; top: 6cqh; transform: translateX(-50%); padding: .6cqh 1.2cqw; background: rgba(10, 3, 4, .8); font: 600 calc(2.4cqh * var(--ts, 1))/1.2 var(--tf, var(--body)); color: var(--bone); letter-spacing: .04em; opacity: 0; transition: opacity .2s; white-space: nowrap; }
+.cap.on { opacity: 1; }
+.cap.side { left: auto; right: 2cqw; transform: none; }
+.box { position: absolute; z-index: 21; left: 3cqw; right: 3cqw; bottom: 3cqh; display: flex; gap: 1.4cqw; align-items: flex-start; padding: 1.6cqh 1.6cqw; background: rgba(10, 3, 4, .92); border-left: .5cqw solid var(--red); opacity: 0; transition: opacity .2s; }
+.box.on { opacity: 1; }
+.box img { width: 10cqh; height: 10cqh; object-fit: cover; object-position: 50% 10%; flex: none; border: .3cqh solid var(--crim); }
+.box b { display: block; font: italic 900 2cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--red2); margin-bottom: .6cqh; }
+.box p { margin: 0; font: 500 calc(2.8cqh * var(--ts, 1))/1.35 var(--tf, var(--body)); }
+.heads { position: absolute; z-index: 25; inset: 0; display: grid; place-items: center; background: rgba(7, 1, 2, .9); opacity: 0; pointer-events: none; transition: opacity .3s; text-align: center; }
+.heads.on { opacity: 1; }
+.heads div { max-width: 60cqw; border: .2cqh dashed var(--crim); padding: 3cqh 3cqw; }
+.heads b { display: block; font: italic 900 3.4cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--red2); }
+.heads p { margin: 1.4cqh 0 0; font: 500 calc(2.6cqh * var(--ts, 1))/1.4 var(--tf, var(--body)); }
+.replay { position: absolute; z-index: 26; right: 2cqw; top: 2cqh; padding: .8cqh 1.2cqw; border: .2cqh solid var(--crim); background: rgba(10, 3, 4, .7); font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; }
+.replay:hover { background: var(--red); color: var(--ink); }
+.what { margin: 10px 0 0; font-size: 14px; line-height: 1.45; color: var(--ash); min-height: 3em; }
+@media (prefers-reduced-motion: reduce) { .frame.shake { animation: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Both games · demo 91 · settings &amp; comfort</span>
+  <h1>Comfort <span>settings</span></h1>
+  <p>Equinox is meant to be frightening. A Comfort page lets each player choose how much, and every change replays the same five seconds in the Well, so they can see what they're choosing.</p>
+</header>
+<main class="wrap lay">
+  <div class="opts" id="opts">
+    <h3>Settings · <span>Comfort</span></h3>
+    <div class="pre" id="pre"><button type="button" data-p="full">As intended</button><button type="button" data-p="light">Lighter</button><button type="button" data-p="calm">Calm</button></div>
+  </div>
+  <div class="stage">
+    <div class="frame" id="F">
+      <i class="room"></i><img class="sh" id="sh" src="../../assets/femc/battle/art/shadows/eqx-worn-mask.webp" alt="A Shadow"><i class="dark" id="dk"></i><i class="flw" id="flw"></i>
+      <span class="cap" id="cap"></span>
+      <div class="box" id="box"><img src="../../assets/femc/portraits/fuuka-equinox/serious.webp" alt=""><div><b>Fuuka</b><p id="say"></p></div></div>
+      <div class="heads" id="heads"><div><b>Heads-up</b><p>The next room has a sudden scare. Press to go on.</p></div></div>
+      <button class="replay" id="rp" type="button">Replay ↻</button>
+      <i class="flash" id="fl"></i><i class="vig"></i><i class="grain"></i>
+    </div>
+    <p class="what" id="what"></p>
+  </div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>A page under Settings, shared by both games, with presets on top and every option shown working beside it. The point isn't to make Equinox safe; it's to let a player who loves the story but hates jump scares stay, and to let a player who wants it worse turn everything up.</p>
+    <ul>
+      <li><b class="opt">1</b><strong>Scares.</strong> Full (sudden, shake, flash), Softer (it fades in over a second), Gentle (a heads-up card first, a slow fade, nothing at the edges). The staged Well moments Kat likes (the sweep, lights out, footsteps) read this one setting.</li>
+      <li><b class="opt">2</b><strong>Flashes, shake, the follower.</strong> Each on its own. Flashes can be dimmed to a red pulse.</li>
+      <li><b class="opt">3</b><strong>Reading.</strong> Sound captions for the quiet sounds the horror runs on ([a drip], [footsteps stop]); text speed; text size; a readable font.</li>
+    </ul>
+    <p>Solstice already has Reduce flashes, Performance and reduced motion; this page gathers them with the new ones, so both games read the same settings.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art: none.</strong></p>
+    <p><strong>Code: medium.</strong> New settings in the shared settings (core.js DEFAULTS, ui.js rows), a Comfort page with the preview (a small canned scene), and each horror piece reading <code>scares</code> / <code>flashes</code> / <code>shake</code> / <code>follower</code>. Sound captions need a caption line beside each sound cue in Equinox's Well files. Text size and the readable font are one CSS variable each.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Default for a new Equinox save: As intended, or ask on the title screen the first time?<br>2. Should Gentle also soften what the Shadows look like (darker, smaller), or only how they arrive?<br>3. Sound captions on or off by default?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), RM = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var OPTS = [
+    ['scare', 'Scares', 'How sudden things are.', [['full', 'Full'], ['soft', 'Softer'], ['gentle', 'Gentle']]],
+    ['flash', 'Flashes', 'Camera flashes, lights snapping on.', [['on', 'On'], ['dim', 'Dim'], ['off', 'Off']]],
+    ['shake', 'Screen shake', '', [['on', 'On'], ['off', 'Off']]],
+    ['follow', 'The thing at the edge', 'Something that sometimes stands at the side of the screen.', [['on', 'On'], ['off', 'Off']]],
+    ['caps', 'Sound captions', 'Quiet sounds written on screen.', [['off', 'Off'], ['on', 'On'], ['side', 'On, beside the sound']]],
+    ['speed', 'Text speed', '', [['slow', 'Slow'], ['norm', 'Normal'], ['inst', 'Instant']]],
+    ['size', 'Text size', '', [['1', 'S'], ['1.2', 'M'], ['1.45', 'L']]],
+    ['font', 'Readable font', 'A font made for easy reading.', [['off', 'Off'], ['on', 'On']]],
+    ['heads', 'Heads-up cards', 'A short warning before the most intense scenes.', [['off', 'Off'], ['on', 'On']]]
+  ];
+  var PRE = {
+    full: { scare: 'full', flash: 'on', shake: 'on', follow: 'on', caps: 'off', speed: 'norm', size: '1', font: 'off', heads: 'off' },
+    light: { scare: 'soft', flash: 'dim', shake: 'off', follow: 'on', caps: 'on', speed: 'norm', size: '1.2', font: 'off', heads: 'off' },
+    calm: { scare: 'gentle', flash: 'off', shake: 'off', follow: 'off', caps: 'on', speed: 'slow', size: '1.2', font: 'on', heads: 'on' }
+  };
+  var WHAT = { full: 'As Equinox is made: sudden, with a shake and a flash.', soft: 'Things fade in over a second. No jolt.', gentle: 'A heads-up first, a slow fade, nothing at the edges of the screen.' };
+  var S = Object.assign({}, PRE.full), T = [], gen = 0;
+  var opts = document.getElementById('opts');
+  OPTS.forEach(function (o) {
+    opts.insertAdjacentHTML('beforeend', '<div class="row"><b>' + o[1] + '</b>' + (o[2] ? '<small>' + o[2] + '</small>' : '') + '<div class="seg" data-k="' + o[0] + '">' +
+      o[3].map(function (c) { return '<button type="button" data-v="' + c[0] + '">' + c[1] + '</button>'; }).join('') + '</div></div>');
+  });
+  function paint() {
+    opts.querySelectorAll('.seg').forEach(function (s) { s.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === S[s.dataset.k]); }); });
+    document.querySelectorAll('#pre button').forEach(function (b) { var p = PRE[b.dataset.p]; b.setAttribute('aria-pressed', Object.keys(p).every(function (k) { return p[k] === S[k]; })); });
+    F.style.setProperty('--ts', S.size); F.style.setProperty('--tf', S.font === 'on' ? '"Atkinson Hyperlegible", sans-serif' : 'var(--body)');
+    document.getElementById('what').textContent = WHAT[S.scare] + (S.caps !== 'off' ? ' Captions on.' : '') + (S.flash === 'dim' ? ' Flashes become a red pulse.' : S.flash === 'off' ? ' No flashes.' : '');
+  }
+  opts.addEventListener('click', function (e) { var b = e.target.closest('.seg button'); if (!b) return; S[b.parentNode.dataset.k] = b.dataset.v; paint(); play(); });
+  document.getElementById('pre').addEventListener('click', function (e) { var b = e.target.closest('[data-p]'); if (!b) return; S = Object.assign({}, PRE[b.dataset.p]); paint(); play(); });
+  function at(ms, fn) { var g = gen; T.push(setTimeout(function () { if (g === gen) fn(); }, RM.matches ? Math.min(ms, ms * .4) : ms)); }
+  function cap(t, side) { var c = document.getElementById('cap'); if (S.caps === 'off' || !t) { c.classList.remove('on'); return; } c.textContent = t; c.classList.toggle('side', S.caps === 'side' && !!side); c.classList.add('on'); }
+  function type(txt) {
+    var p = document.getElementById('say'), box = document.getElementById('box'); box.classList.add('on');
+    if (S.speed === 'inst' || RM.matches) { p.textContent = txt; return; }
+    var i = 0, ms = S.speed === 'slow' ? 70 : 32, g = gen; p.textContent = '';
+    (function tick() { if (g !== gen) return; p.textContent = txt.slice(0, ++i); if (i < txt.length) setTimeout(tick, ms); })();
+  }
+  function light(x0, x1, ms) {
+    var dk = document.getElementById('dk'), t0 = performance.now(), g = gen;
+    if (RM.matches) { dk.style.setProperty('--lx', x1 + '%'); return; }
+    (function step(t) { if (g !== gen) return; var k = Math.min(1, (t - t0) / ms); dk.style.setProperty('--lx', (x0 + (x1 - x0) * (k * k * (3 - 2 * k))) + '%'); if (k < 1) requestAnimationFrame(step); })(t0);
+  }
+  function play() {
+    gen++; T.forEach(clearTimeout); T = [];
+    var sh = document.getElementById('sh'), fl = document.getElementById('fl'), heads = document.getElementById('heads');
+    sh.className = 'sh'; document.getElementById('flw').classList.remove('in'); document.getElementById('box').classList.remove('on'); cap('');
+    document.getElementById('dk').style.setProperty('--lx', '20%'); document.getElementById('dk').style.setProperty('--lr', '12cqw'); F.classList.remove('shake');
+    var t = 0;
+    if (S.heads === 'on' || S.scare === 'gentle') { heads.classList.add('on'); t = 1800; at(t, function () { heads.classList.remove('on'); }); } else heads.classList.remove('on');
+    at(t + 300, function () { cap('[water dripping]', 1); });
+    at(t + 1300, function () { cap('[footsteps, then they stop]', 1); light(20, 62, 1400); });
+    at(t + 2800, function () {
+      cap('');
+      if (S.scare === 'full') { sh.classList.add('in'); document.getElementById('dk').style.setProperty('--lr', '22cqw'); if (S.shake === 'on' && !RM.matches) F.classList.add('shake'); }
+      else { sh.classList.add('fade'); void sh.offsetWidth; sh.classList.add('in'); document.getElementById('dk').style.setProperty('--lr', '18cqw'); }
+      if (S.flash !== 'off' && S.scare !== 'gentle') { fl.classList.toggle('dim', S.flash === 'dim'); fl.style.setProperty('--fo', S.flash === 'dim' ? .35 : 1); fl.classList.remove('go'); void fl.offsetWidth; fl.classList.add('go'); }
+    });
+    at(t + 3600, function () { type('It was there the whole time. It’s not moving. Back away slowly.'); cap('[a breath, close]'); });
+    if (S.follow === 'on' && S.scare !== 'gentle') at(t + 4600, function () { document.getElementById('flw').classList.add('in'); });
+  }
+  document.getElementById('rp').addEventListener('click', play);
+  paint(); play();
+})();
+</script>
+</body>
+</html>

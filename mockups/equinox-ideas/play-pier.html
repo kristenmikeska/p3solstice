@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Off the Pier</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Card 69 (minigames): fishing off the Port Island pier with one of the cast, Equinox.
+     Cast (timing), wait for the bite (a short window), then reel: hold to lift the catch bar and keep the fish inside it until
+     the line is full. Pulled from games: the catch-bar fishing of a farming sim (Stardew Valley) and Persona 4's fishing spot
+     (who you fish with matters). Equinox twist: the Late slot can hook things that aren't fish (10 "wrong catches"), and once
+     in a while a second float bobs beside yours. Spoiler-free: objects and moods only. Art used as itself: the pier backdrops
+     and the Equinox scene faces. ART TO MAKE is labelled (fish and object icons, Solar casting). No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.frame { cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: none; }
+.bg { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eqx-fishing-pier.webp) center 60% / cover; transition: filter .8s; }
+.frame[data-t="eve"] .bg { filter: sepia(.5) hue-rotate(-30deg) saturate(1.5) brightness(.6); }
+.frame[data-t="late"] .bg { background-image: url(../../assets/femc/bg/eqx-port-island-pier-night.webp); filter: brightness(.45) saturate(.6); }
+.water { position: absolute; left: 0; right: 0; bottom: 0; height: 38cqh; background: linear-gradient(transparent, rgba(10, 3, 4, .55)); }
+.water::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent 0 2.4cqh, rgba(246, 239, 233, .06) 2.4cqh 2.6cqh); animation: lap 4s linear infinite; }
+@keyframes lap { to { background-position: 0 5cqh; } }
+/* the line and the float */
+.line { position: absolute; z-index: 4; left: 18cqw; top: 12cqh; width: 1px; height: 1px; pointer-events: none; }
+.line svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.float { position: absolute; z-index: 5; width: 2.2cqw; height: 2.2cqw; margin: -1.1cqw; border-radius: 50%; background: radial-gradient(circle at 40% 35%, var(--bone) 0 30%, var(--red) 32%); box-shadow: 0 0 1.2cqw rgba(215, 16, 44, .6); opacity: 0; transition: opacity .2s; }
+.float.on { opacity: 1; animation: bob 1.6s ease-in-out infinite; }
+.float.bite { animation: dip .25s ease-in-out 3; }
+@keyframes bob { 50% { transform: translateY(.5cqh); } }
+@keyframes dip { 50% { transform: translateY(2cqh) scale(.8); } }
+.float.twin { background: radial-gradient(circle at 40% 35%, #c9b8b2 0 30%, #5a0a14 32%); box-shadow: none; animation-delay: -.4s; }
+.ring { position: absolute; z-index: 4; width: 6cqw; height: 2cqh; margin: -1cqh -3cqw; border: 1px solid rgba(246, 239, 233, .5); border-radius: 50%; opacity: 0; }
+.ring.go { animation: ring 1s ease-out; }
+@keyframes ring { from { opacity: .9; transform: scale(.3); } to { opacity: 0; transform: scale(1.8); } }
+.bang { position: absolute; z-index: 8; font: italic 900 9cqh/1 var(--loud); color: var(--red2); text-shadow: .3cqh .3cqh 0 var(--ink); opacity: 0; transform: translate(-50%, -140%) scale(.4); }
+.bang.on { opacity: 1; transform: translate(-50%, -140%) scale(1); transition: transform .18s var(--tick); }
+/* the cast meter */
+.power { position: absolute; z-index: 9; left: 4cqw; bottom: 8cqh; width: 3cqw; height: 40cqh; border: .3cqh solid var(--bone); background: rgba(10, 3, 4, .7); display: none; }
+.power i { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(var(--red2), var(--crim)); }
+.frame.s-cast .power { display: block; }
+/* the reel */
+.reel { position: absolute; z-index: 9; right: 5cqw; top: 10cqh; bottom: 10cqh; width: 9cqw; display: none; }
+.frame.s-reel .reel { display: flex; gap: 1cqw; }
+.track { position: relative; flex: 1; background: rgba(10, 3, 4, .85); border: .3cqh solid var(--bone); clip-path: polygon(0 1%, 100% 0, 100% 100%, 0 99%); }
+.bar { position: absolute; left: 6%; right: 6%; height: 24%; background: rgba(246, 239, 233, .25); border: .3cqh solid var(--bone); }
+.bar.in { background: rgba(215, 16, 44, .55); border-color: var(--red2); }
+.fish { position: absolute; left: 50%; width: 5cqw; height: 3cqh; margin: -1.5cqh -2.5cqw; }
+.fish svg { width: 100%; height: 100%; fill: var(--bone); }
+.prog { position: relative; width: 1.4cqw; background: rgba(10, 3, 4, .85); border: .2cqh solid var(--clot); }
+.prog i { position: absolute; left: 0; right: 0; bottom: 0; background: var(--red); transition: height .08s linear; }
+/* companion */
+.mate { position: absolute; z-index: 6; left: 1cqw; bottom: 0; width: 26cqw; height: 46cqh; overflow: hidden; pointer-events: none; }
+.mate img { position: absolute; left: 0; bottom: -4cqh; width: 100%; height: auto; filter: drop-shadow(0 0 2cqh rgba(0, 0, 0, .6)); }
+.say { position: absolute; z-index: 10; left: 22cqw; bottom: 6cqh; max-width: 44cqw; padding: 1.4cqh 1.6cqw; background: rgba(10, 3, 4, .9); border-left: .5cqw solid var(--red); font: 500 2.7cqh/1.35 var(--body); opacity: 0; transform: translateY(1cqh); transition: opacity .2s, transform .25s var(--spring); pointer-events: none; }
+.say.on { opacity: 1; transform: none; }
+.say b { display: block; font: italic 900 1.9cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--red2); margin-bottom: .6cqh; }
+/* the catch card */
+.got { position: absolute; z-index: 20; left: 50%; top: 46%; width: 40cqw; padding: 2.4cqh 2.2cqw; background: rgba(10, 3, 4, .94); border-top: .5cqh solid var(--red); text-align: center; transform: translate(-50%, -50%) rotate(-2deg) scale(.6); opacity: 0; pointer-events: none; transition: opacity .2s, transform .4s var(--tick); }
+.got.on { opacity: 1; transform: translate(-50%, -50%) rotate(-2deg); }
+.got .ic { width: 16cqh; height: 10cqh; margin: 0 auto 1cqh; }
+.got .ic svg { width: 100%; height: 100%; }
+.got .k { font: italic 800 1.9cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--ash); }
+.got h3 { margin: .6cqh 0 .8cqh; font: italic 900 6cqh/.9 var(--loud); text-transform: uppercase; }
+.got p { margin: 0; font: 500 2.3cqh/1.35 var(--body); color: #e4d6d0; }
+.got.wrong { border-color: var(--bone); background: rgba(42, 5, 9, .95); }
+.got.wrong h3 { color: var(--red2); }
+.hint { position: absolute; z-index: 12; left: 50%; top: 8cqh; transform: translateX(-50%); padding: 1cqh 2cqw; background: rgba(10, 3, 4, .75); border: .2cqh dashed var(--crim); font: italic 900 2.8cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; }
+.tag { position: absolute; z-index: 26; right: 2cqw; bottom: 2cqh; padding: .5cqh .8cqw; border: .15cqh dashed var(--red2); background: rgba(10, 3, 4, .7); font: 600 1.5cqh/1.2 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--red2); max-width: 30cqw; }
+.frame.s-reel .tag { display: none; }
+.frame.dim::before { content: ""; position: absolute; inset: 0; z-index: 7; background: rgba(5, 1, 2, .55); pointer-events: none; }
+/* the log */
+.log { max-width: 1240px; margin: 14px auto 0; padding: 0 16px; }
+.log h3 { margin: 0 0 8px; font: italic 900 20px/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; color: var(--ash); }
+.log ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.log li { padding: 8px 6px; background: var(--deep); border: 1px solid var(--blood); font: 600 12px/1.2 var(--body); text-align: center; color: var(--ash); min-height: 46px; }
+.log li.has { color: var(--bone); border-color: var(--crim); }
+.log li.w { border-style: dashed; } .log li.w.has { color: var(--red2); border-color: var(--red2); }
+@media (max-width: 720px) {
+  .mate { width: 44cqw; height: 34cqh; } .say { left: 4cqw; right: 4cqw; max-width: none; bottom: 36cqh; font-size: 2.1cqh; }
+  .reel { width: 16cqw; } .got { width: 84cqw; } .power { width: 6cqw; } .tag { display: none; } .hint { font-size: 2.2cqh; }
+  .fish { width: 10cqw; margin-left: -5cqw; } .float { width: 4cqw; height: 4cqw; margin: -2cqw; }
+}
+@media (prefers-reduced-motion: reduce) { .float.on, .water::before { animation: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 69 · minigames</span>
+  <h1>Off the <span>pier</span></h1>
+  <p>An evening off at the Port Island pier with someone from the dorm. Cast, wait for the float to dip, then hold to keep the fish in the bar. Stay out late enough and the line brings up things that were never fish.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" data-t="day" tabindex="0" aria-label="Fishing. Click, tap or hold Space to play.">
+    <i class="bg"></i><i class="water"></i>
+    <div class="line"><svg id="ln" width="1" height="1"><path id="lp" d="" stroke="rgba(246,239,233,.7)" stroke-width="1.2" fill="none"/></svg></div>
+    <i class="ring" id="ring"></i><i class="float" id="fl"></i><i class="float twin" id="tw"></i>
+    <span class="bang" id="bang">!</span>
+    <div class="mate"><img id="mi" src="" alt=""></div>
+    <div class="say" id="say"><b id="sn"></b><span id="st"></span></div>
+    <div class="power"><i id="pw"></i></div>
+    <div class="reel"><div class="track" id="tr"><i class="bar" id="bar"></i><span class="fish" id="fs"><svg viewBox="0 0 40 20"><path d="M2 10 Q12 0 26 4 L38 0 L34 10 L38 20 L26 16 Q12 20 2 10Z"/></svg></span></div><div class="prog"><i id="pg"></i></div></div>
+    <div class="got" id="got"><div class="ic" id="gi"></div><span class="k" id="gk"></span><h3 id="gn"></h3><p id="gp"></p></div>
+    <div class="hint" id="hint">Click · Space to cast</div>
+    <div class="tag">Art to make: an icon per catch (22), Solar casting from the rail. Stand-ins: drawn shapes</div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="ct"><span class="lbl">When</span>
+    <button type="button" data-t="day" aria-pressed="true">Afternoon</button><button type="button" data-t="eve" aria-pressed="false">Evening</button><button type="button" data-t="late" aria-pressed="false">Late (rare catches)</button></div>
+  <div class="ctrl" id="cm"><span class="lbl">With</span>
+    <button type="button" data-m="junpei" aria-pressed="true">Junpei</button><button type="button" data-m="akihiko" aria-pressed="false">Akihiko</button><button type="button" data-m="koromaru" aria-pressed="false">Koromaru</button><button type="button" data-m="haechan" aria-pressed="false">Haechan</button></div>
+</main>
+<section class="log"><h3>Catch log · <span id="lc">0</span> / 22</h3><ul id="log"></ul></section>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>A pier activity for evenings off (After School / Daytime, Late on weekends), about a minute a cast. It's the one quiet place in town Equinox lets stay quiet in daylight, so the creep only arrives in the Late slot, and only sometimes.</p>
+    <ul>
+      <li><b class="opt">1</b><strong>Cast.</strong> A power meter: a long cast reaches deeper water, where the bigger fish and the rare catches are.</li>
+      <li><b class="opt">2</b><strong>The bite.</strong> The float dips: click within about half a second or it spits the hook.</li>
+      <li><b class="opt">3</b><strong>Reel.</strong> Hold to lift the bar, let go to drop it; keep the fish inside until the line fills. Every fish swims its own way (lazy, darting, sinking).</li>
+      <li><b class="opt">L</b><strong>Late.</strong> Ten "wrong catches" (a shoe with its laces tied, a phone with one unread message, a watch stopped at twelve…). They go in the log like fish. Sometimes a second float bobs beside yours, then isn't there.</li>
+    </ul>
+    <p>Who comes along changes the lines and one rule each: Junpei talks the fish away (bite window shorter, but he cheers every catch), Akihiko times you, Koromaru barks at the bite (a warning beat), Haechan steadies your hands (the bar a little wider). Fish can be cooked at the dorm or given as gifts.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art (24):</strong> an icon per catch, 12 fish and 10 wrong catches (small, transparent, painted like the item art); Solar at the rail casting (one pose, transparent); optional: a pier backdrop at dusk.</p>
+    <p><strong>Code: medium.</strong> One minigame file like the epilogue ones (cast, bite, reel), a catch log in the save, the companion rules as data, a pier activity in places. The wrong catches are a weighted table read only in the Late slot.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. Do wrong catches stay in the log as keepsakes, or vanish from it the next morning?<br>2. Pier only, or also the riverside and the beach?<br>3. Companions: anyone with a link (A), or a fishing crowd of four (B)?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), P = '../../assets/femc/portraits/', RM = matchMedia('(prefers-reduced-motion: reduce)');
+  var $ = function (id) { return document.getElementById(id); };
+  // name, cm range, move (calm / dart / sink), depth needed (0-1)
+  var FISH = [
+    ['Harbour goby', 6, 12, 'calm', 0], ['Sea bream', 22, 40, 'dart', .3], ['Horse mackerel', 15, 28, 'calm', 0], ['Rockfish', 18, 30, 'sink', .2],
+    ['Flatfish', 20, 45, 'sink', .4], ['Rabbitfish', 14, 26, 'dart', .2], ['Sardine', 10, 18, 'calm', 0], ['Mullet', 30, 60, 'dart', .5],
+    ['Sea bass', 35, 70, 'dart', .6], ['Filefish', 12, 24, 'calm', .1], ['Small squid', 12, 22, 'sink', .3], ['Black porgy', 25, 45, 'dart', .7]];
+  var WRONG = [
+    ['A school shoe', 'The laces are tied in a double knot. Somebody meant to keep it on.'], ['A flip phone', 'Dry inside. One unread message. The screen won’t say who.'],
+    ['A name tag', 'Gekkoukan’s. The name has been scratched off, carefully, letter by letter.'], ['A red ribbon', 'Not faded at all. It smells like someone’s shampoo.'],
+    ['A key on a string', 'A dorm key. It fits a door that was locked when she checked.'], ['A wristwatch', 'Stopped at twelve. When she looks again it has moved one minute.'],
+    ['A photograph', 'Completely dry. The pier, from the water. Two people at the rail.'], ['A paper mask', 'A smile drawn on in marker. The inside is warm.'],
+    ['A hair tie', 'Hers. She’s wearing it. She checks; she is still wearing it.'], ['A lantern', 'Still lit. It goes out the moment it clears the water.']];
+  var MATES = {
+    junpei: { n: 'Junpei', win: ['Dude! DUDE. Okay, photo, hold it up.', 'That’s dinner. You’re cooking it though.'], miss: 'It heard me. I talk too loud for fish.', wrong: 'Put it back. Seriously, put it back.', bite: 0.85, wide: 1 },
+    akihiko: { n: 'Akihiko', win: ['Eleven seconds. Again.', 'Good wrists. You held the line steady.'], miss: 'Too slow on the strike. Watch the float, not me.', wrong: 'That isn’t from the bay. Don’t touch it with your bare hands.', bite: 1, wide: 1 },
+    koromaru: { n: 'Koromaru', win: ['Arf! (He’s already guarding it.)', '(He sniffs it, sneezes, and looks very proud of you.)'], miss: '(He looks at the water, then at you, very disappointed.)', wrong: '(He backs away from it, low, and won’t stop growling at the water.)', bite: 1.1, wide: 1, bark: 1 },
+    haechan: { n: 'Haechan', win: ['Okay, show-off. That one’s getting posted.', 'See, you’re good at this. I just stand here and look nice.'], miss: 'It’s fine, it was ugly anyway.', wrong: 'Hey. Look at me, not at that. We’re going home.', bite: 1, wide: 1.18 }};
+  var t = 'day', mate = 'junpei', st = 'idle', T = [], raf = 0, power = 0, pdir = 1, hold = false, got = {}, total = 0;
+  var R = { bar: .3, v: 0, fy: .5, ft: .5, fv: 0, next: 0, prog: .3, fish: null, wrong: null };
+  function later(ms, fn) { T.push(setTimeout(fn, ms)); }
+  function clear() { T.forEach(clearTimeout); T = []; cancelAnimationFrame(raf); }
+  function face(e) { $('mi').src = P + mate + '-equinox/' + e + '.webp'; }
+  function say(x) { var s = $('say'); if (!x) { s.classList.remove('on'); return; } $('sn').textContent = MATES[mate].n; $('st').textContent = x; s.classList.add('on'); }
+  function hint(x) { $('hint').style.display = x ? '' : 'none'; $('hint').textContent = x || ''; }
+  function setS(s) { st = s; F.className = 'frame s-' + s + (F.classList.contains('dim') && s !== 'idle' ? ' dim' : ''); }
+  // the float sits where the cast landed; the line is drawn from the rod tip (top left)
+  var FP = { x: 50, y: 70 };
+  function place() {
+    var w = F.clientWidth, h = F.clientHeight, phone = w < h;
+    var x0 = (phone ? .3 : .18) * w, y0 = .12 * h, x = FP.x / 100 * w, y = FP.y / 100 * h;
+    ['fl', 'ring', 'bang'].forEach(function (id) { $(id).style.left = x + 'px'; $(id).style.top = y + 'px'; });
+    $('tw').style.left = (x + w * .07) + 'px'; $('tw').style.top = (y + h * .01) + 'px';
+    var L = document.querySelector('.line'); L.style.left = x0 + 'px'; L.style.top = y0 + 'px';
+    $('lp').setAttribute('d', st === 'idle' || st === 'cast' ? '' : 'M0 0 Q' + ((x - x0) * .5) + ' ' + ((y - y0) * (st === 'reel' ? .2 : .9)) + ' ' + (x - x0) + ' ' + (y - y0));
+  }
+  function reset() {
+    clear(); setS('idle'); F.classList.remove('dim'); hold = false;
+    $('fl').className = 'float'; $('tw').className = 'float twin'; $('bang').classList.remove('on'); $('got').className = 'got';
+    face('neutral'); say(''); hint('Click · Space to cast'); place();
+  }
+  function cast() {
+    setS('cast'); hint('Click again at full power'); power = 0; pdir = 1; var last = performance.now();
+    (function loop(now) { var dt = (now - last) / 1000; last = now; power += pdir * dt * 1.4; if (power > 1) { power = 1; pdir = -1; } if (power < 0) { power = 0; pdir = 1; }
+      $('pw').style.height = (power * 100) + '%'; raf = requestAnimationFrame(loop); })(last);
+  }
+  function release() {
+    cancelAnimationFrame(raf); var phone = F.clientWidth < F.clientHeight;
+    FP.x = (phone ? 40 : 36) + power * (phone ? 40 : 44); FP.y = 78 - power * 14;
+    setS('wait'); hint(''); place(); var r = $('ring'); r.classList.remove('go'); void r.offsetWidth; r.classList.add('go');
+    $('fl').classList.add('on'); say(power > .8 ? 'Long one. Deep water out there.' : power < .3 ? 'That’s… basically under the pier.' : '');
+    if (power < .3 && mate === 'koromaru') say('(Koromaru watches the float like it owes him money.)');
+    var late = t === 'late', wait = 1400 + Math.random() * 2600;
+    if (late && Math.random() < .45) later(wait * .5, function () { $('tw').classList.add('on'); later(1300, function () { $('tw').className = 'float twin'; }); });
+    if (MATES[mate].bark) later(wait - 450, function () { say('(A low woof. Get ready.)'); });
+    later(wait, bite);
+  }
+  function bite() {
+    setS('bite'); $('fl').classList.add('bite'); $('bang').classList.add('on'); face('surprised');
+    later((RM.matches ? 1100 : 620) * MATES[mate].bite, function () { if (st === 'bite') miss(); });
+  }
+  function miss() { setS('done'); $('bang').classList.remove('on'); $('fl').className = 'float'; face('sad'); say(MATES[mate].miss); hint('Click to cast again'); }
+  function strike() {
+    $('bang').classList.remove('on'); setS('reel'); hint(''); say(''); face('happy');
+    var late = t === 'late', deep = power;
+    if (late && Math.random() < .42 + deep * .2) { R.wrong = WRONG[Math.floor(Math.random() * WRONG.length)]; R.fish = null; R.mv = 'sink'; }
+    else { var pool = FISH.filter(function (f) { return f[4] <= deep + .05; }); R.fish = pool[Math.floor(Math.random() * pool.length)]; R.wrong = null; R.mv = R.fish[3]; }
+    R.bar = .3; R.v = 0; R.fy = .4; R.ft = .5; R.next = 0; R.prog = .3;
+    var size = .24 * MATES[mate].wide; $('bar').style.height = (size * 100) + '%'; R.size = size;
+    var last = performance.now();
+    (function loop(now) {
+      var dt = Math.min(.05, (now - last) / 1000); last = now;
+      R.v += (hold ? 2.6 : -2.2) * dt; R.v = Math.max(-1.4, Math.min(1.4, R.v)); R.bar += R.v * dt;
+      if (R.bar < 0) { R.bar = 0; R.v = 0; } if (R.bar > 1 - R.size) { R.bar = 1 - R.size; R.v = 0; }
+      R.next -= dt;
+      if (R.next <= 0) {
+        var m = R.mv; R.next = m === 'dart' ? .35 + Math.random() * .5 : m === 'sink' ? .9 + Math.random() : .7 + Math.random() * .8;
+        R.ft = m === 'sink' ? Math.random() * .55 : .05 + Math.random() * .9;
+      }
+      var sp = R.mv === 'dart' ? 3.2 : R.mv === 'sink' ? 1.2 : 1.6; R.fy += (R.ft - R.fy) * Math.min(1, dt * sp);
+      var inside = R.fy >= R.bar && R.fy <= R.bar + R.size;
+      R.prog += (inside ? .3 : -.2) * dt;
+      $('bar').style.bottom = (R.bar * 100) + '%'; $('bar').classList.toggle('in', inside);
+      $('fs').style.bottom = (R.fy * 100) + '%'; $('fs').style.top = 'auto'; $('pg').style.height = (Math.max(0, R.prog) * 100) + '%';
+      if (R.prog >= 1) return land(); if (R.prog <= 0) return miss();
+      raf = requestAnimationFrame(loop);
+    })(last);
+  }
+  function icon(w) { return w ? '<svg viewBox="0 0 60 40"><rect x="14" y="6" width="32" height="28" rx="3" fill="none" stroke="#ff5a5f" stroke-width="2" stroke-dasharray="4 3"/><text x="30" y="25" text-anchor="middle" font-size="12" fill="#ff5a5f" font-family="sans-serif">?</text></svg>'
+    : '<svg viewBox="0 0 60 30"><path d="M4 15 Q18 0 38 6 L56 0 L50 15 L56 30 L38 24 Q18 30 4 15Z" fill="#f6efe9"/><circle cx="14" cy="13" r="2" fill="#0a0304"/></svg>'; }
+  function land() {
+    setS('done'); $('fl').className = 'float'; var M = MATES[mate], g = $('got');
+    if (R.wrong) {
+      F.classList.add('dim'); g.className = 'got wrong on'; $('gk').textContent = 'That isn’t a fish'; $('gn').textContent = R.wrong[0]; $('gp').textContent = R.wrong[1];
+      $('gi').innerHTML = icon(1); face('serious'); later(900, function () { say(M.wrong); }); mark('w' + WRONG.indexOf(R.wrong));
+    } else {
+      var cm = Math.round(R.fish[1] + Math.random() * (R.fish[2] - R.fish[1]));
+      g.className = 'got on'; $('gk').textContent = 'Caught'; $('gn').textContent = R.fish[0]; $('gp').textContent = cm + ' cm · ' + ({ calm: 'an easy swimmer', dart: 'a fighter', sink: 'a bottom-hugger' })[R.fish[3]];
+      $('gi').innerHTML = icon(0); face('happy'); say(M.win[Math.floor(Math.random() * 2)]); mark('f' + FISH.indexOf(R.fish));
+    }
+    hint('Click to cast again');
+  }
+  function mark(k) { if (!got[k]) { got[k] = 1; total++; } paintLog(); }
+  function paintLog() {
+    $('lc').textContent = total;
+    $('log').innerHTML = FISH.map(function (f, i) { return '<li class="' + (got['f' + i] ? 'has' : '') + '">' + (got['f' + i] ? f[0] : '?') + '</li>'; }).join('') +
+      WRONG.map(function (w, i) { return '<li class="w ' + (got['w' + i] ? 'has' : '') + '">' + (got['w' + i] ? w[0] : 'Late · ?') + '</li>'; }).join('');
+  }
+  function press() {
+    if (st === 'idle' || st === 'done') { if (st === 'done') reset(); cast(); }
+    else if (st === 'cast') release();
+    else if (st === 'bite') strike();
+    else if (st === 'wait') { clear(); miss(); say('Too early. You pulled it out of the water.'); }
+    hold = true;
+  }
+  F.addEventListener('pointerdown', function (e) { e.preventDefault(); press(); });
+  addEventListener('pointerup', function () { hold = false; });
+  F.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowUp') { e.preventDefault(); if (!e.repeat) press(); else hold = true; } });
+  F.addEventListener('keyup', function () { hold = false; });
+  addEventListener('resize', place);
+  function group(el, attr, fn) { el.addEventListener('click', function (e) { var b = e.target.closest('[data-' + attr + ']'); if (!b) return;
+    el.querySelectorAll('[data-' + attr + ']').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); fn(b.dataset[attr]); reset(); }); }
+  group($('ct'), 't', function (x) { t = x; F.dataset.t = x; });
+  group($('cm'), 'm', function (x) { mate = x; });
+  paintLog(); reset();
+  var keepT = F.dataset.t; F.className = 'frame s-idle'; F.dataset.t = keepT;
+})();
+</script>
+</body>
+</html>

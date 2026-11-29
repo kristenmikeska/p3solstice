@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phone Charms</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Equinox, equipment. Solar's flip phone already has a strap with a ribbon and a bell. People
+     she's close to give her small charms for it (one per link, at a set rank); she can clip three on. Each does one small thing in
+     the Well, and each moves when its giver is in trouble. Three versions of that moment: A it swings in the corner of the battle
+     screen, B it "speaks" (a line the giver once said comes back), C it cracks (it takes one knockout for its giver, then the
+     giver re-strings it next day). Inspiration: early-2000s Japanese phone straps, and equippable keepsakes tied to friendships in
+     the later Persona games (mechanic and feel only). Spoiler-free. Art used as itself: Equinox's flip phone, Equinox faces.
+     Charms are drawn stand-ins (art to make). No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 55%, var(--clot), var(--ink) 70%); }
+.ph { position: absolute; z-index: 3; left: 4cqw; top: 8cqh; height: 66cqh; aspect-ratio: 506 / 512; }
+.ph img { width: 100%; height: 100%; filter: drop-shadow(0 2cqh 4cqh rgba(0, 0, 0, .7)); }
+.ph.jolt { animation: jolt .5s var(--tick); }
+@keyframes jolt { 30% { transform: rotate(-3deg); } 60% { transform: rotate(2deg); } }
+/* charms hang from the strap's ring (about 27% / 18% of the phone picture) */
+.hang { position: absolute; left: 22%; top: 46%; width: 30%; height: 70%; pointer-events: none; }
+.ch { position: absolute; top: 0; width: 8cqh; transform-origin: 50% 0; animation: sway 3.4s ease-in-out infinite; pointer-events: auto; }
+.ch:nth-child(1) { left: -10%; } .ch:nth-child(2) { left: 22%; animation-delay: -1.2s; animation-duration: 3s; } .ch:nth-child(3) { left: 54%; animation-delay: -2.1s; animation-duration: 3.8s; }
+.ch .cord { display: block; width: .3cqh; margin: 0 auto; background: #2a1a17; }
+.ch:nth-child(1) .cord { height: 9cqh; } .ch:nth-child(2) .cord { height: 14cqh; } .ch:nth-child(3) .cord { height: 6cqh; }
+.ch svg { display: block; width: 8cqh; height: 8cqh; filter: drop-shadow(0 .6cqh .8cqh rgba(0, 0, 0, .6)); }
+@keyframes sway { 50% { transform: rotate(7deg); } }
+.ch.ring { animation: ring .9s var(--tick) 2; } .ch.ring svg { filter: drop-shadow(0 0 1.4cqh var(--red2)); }
+@keyframes ring { 15% { transform: rotate(-28deg); } 40% { transform: rotate(22deg); } 65% { transform: rotate(-12deg); } 85% { transform: rotate(5deg); } }
+.ch.cracked svg { filter: grayscale(.6) brightness(.7); }
+.ch.cracked::after { content: ""; position: absolute; left: 30%; bottom: 1cqh; width: 40%; height: 5cqh; background: linear-gradient(115deg, transparent 45%, var(--ink) 47%, var(--ink) 53%, transparent 55%), linear-gradient(60deg, transparent 46%, var(--ink) 48%, transparent 52%); }
+/* tray */
+.tray { position: absolute; z-index: 6; right: 2.4cqw; top: 4cqh; width: 46cqw; }
+.tray h3 { margin: 0 0 .4cqh; font: italic 900 5cqh/1 var(--loud); text-transform: uppercase; } .tray h3 span { color: var(--red); }
+.tray p.s { margin: 0 0 1.4cqh; font: 500 2cqh/1.3 var(--body); color: var(--ash); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: .8cqh .8cqw; }
+.cm { display: grid; grid-template-columns: 6.4cqh 1fr; gap: 0 .8cqw; align-items: center; padding: .8cqh .8cqw; background: rgba(18, 4, 6, .85); border: .2cqh solid var(--blood); text-align: left; transition: border-color .15s, background .15s; }
+.cm svg { grid-row: span 2; width: 6.4cqh; height: 6.4cqh; }
+.cm b { font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; display: flex; align-items: center; gap: .5cqw; }
+.cm b img { width: 3cqh; height: 3cqh; object-fit: cover; object-position: 50% 10%; border-radius: 50%; }
+.cm small { font: 500 1.6cqh/1.25 var(--body); color: #d9c9c3; }
+.cm:hover, .cm:focus-visible { border-color: var(--red2); }
+.cm[aria-pressed="true"] { background: var(--clot); border-color: var(--red); }
+.cm.locked { opacity: .4; cursor: default; }
+/* the fight preview */
+.fight { position: absolute; z-index: 6; right: 2.4cqw; bottom: 3cqh; width: 46cqw; padding: 1.2cqh 1.2cqw; background: rgba(10, 3, 4, .9); border-top: .4cqh solid var(--red); }
+.fight .k { font: italic 800 1.7cqh/1 var(--loud); letter-spacing: .26em; text-transform: uppercase; color: var(--red2); }
+.fight .bt { display: flex; flex-wrap: wrap; gap: .6cqw; margin: 1cqh 0; }
+.fight .bt button { padding: .7cqh .9cqw .6cqh; background: var(--blood); font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
+.fight .bt button:hover, .fight .bt button:focus-visible { background: var(--red); color: var(--ink); }
+.out { min-height: 9cqh; font: 500 2.1cqh/1.35 var(--body); }
+.out q { display: block; margin-top: .6cqh; font: italic 600 2.3cqh/1.3 var(--body); color: var(--red2); quotes: none; }
+.out .eff { display: inline-block; margin-top: .6cqh; padding: .3cqh .7cqw; border: .15cqh solid var(--red2); color: var(--red2); font: italic 800 1.6cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; }
+@media (max-width: 720px) {
+  .ph { left: 50%; transform: translateX(-50%); top: 2cqh; height: 26cqh; } .ch, .ch svg { width: 4.4cqh; height: 4.4cqh; } .ch:nth-child(1) .cord { height: 4cqh; } .ch:nth-child(2) .cord { height: 6cqh; } .ch:nth-child(3) .cord { height: 3cqh; }
+  .tray { left: 3cqw; right: 3cqw; top: 31cqh; width: auto; } .tray h3 { font-size: 3cqh; } .tray p.s { display: none; }
+  .cm { grid-template-columns: 4cqh 1fr; } .cm svg { width: 4cqh; height: 4cqh; } .cm b { font-size: 1.5cqh; } .cm small { font-size: 1.2cqh; } .cm b img { display: none; }
+  .fight { left: 3cqw; right: 3cqw; width: auto; bottom: 2cqh; } .fight .bt button { font-size: 1.4cqh; } .out { font-size: 1.6cqh; min-height: 7cqh; } .out q { font-size: 1.7cqh; }
+}
+@media (prefers-reduced-motion: reduce) { .ch { animation: none; } .ch.ring { animation: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 66 · equipment</span>
+  <h1>Phone <span>charms</span></h1>
+  <p>The flip phone already has a strap with a red ribbon and a bell. People Solar gets close to give her little charms for it. She clips three on, each does one small thing down in the Well, and each one moves when the person who gave it is in trouble.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F">
+    <i class="bg"></i>
+    <div class="ph" id="ph"><img src="../../assets/femc/equinox/art/phone-closed.webp" alt="Solar's flip phone"><div class="hang" id="hang"></div></div>
+    <div class="tray">
+      <h3>The <span>strap</span></h3>
+      <p class="s">Three at a time. Tap to clip on or take off.</p>
+      <div class="grid" id="grid"></div>
+    </div>
+    <div class="fight">
+      <span class="k">In a fight</span>
+      <div class="bt" id="bt"></div>
+      <div class="out" id="out" aria-live="polite">Clip some charms on, then pick who gets hurt.</div>
+    </div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cv"><span class="lbl">When its giver is hurt</span>
+    <button type="button" data-v="A" aria-pressed="true">A · It swings</button><button type="button" data-v="B" aria-pressed="false">B · It speaks</button><button type="button" data-v="C" aria-pressed="false">C · It cracks</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>A fourth kind of equipment, Solar only: up to three charms on the phone strap. Each is a link's gift at a set rank (rank 3 or so), so they come naturally through the year and never need grinding. Effects are small and practical, nothing a build is planned around.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>It swings.</strong> The strap sits in a corner of the battle screen; when a giver drops below a third of their HP, their charm swings hard and glows, and its effect kicks in.</li>
+      <li><b class="opt">B</b><strong>It speaks.</strong> As A, plus one line the giver said to Solar once (a line from their own link scenes) comes back in their voice.</li>
+      <li><b class="opt">C</b><strong>It cracks.</strong> Once, it takes a knockout for its giver (they stay at 1 HP). The charm cracks and does nothing until the next day, when the giver notices and re-strings it (a two-line text).</li>
+    </ul>
+    <p>Koromaru's charm never reacts to him being hurt (he never is): it rattles after a fight, when he brings something back.</p>
+    <p>On a romance route the partner's charm could change at a high rank (scratched initials, a second little bead) without changing what it does.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> about 14 small transparent charm pictures (one per fighting link, plus romance versions for the main romances), and optionally the phone strap at a size for the battle corner (the existing phone art may be enough).</p>
+    <p><strong>Code: medium.</strong> A `charms` list in the Equinox battle save; gifts from link ranks (data in the link files); three small battle hooks (a low-HP check already exists for some passives; C uses the same "would fall" pause the Thread's Hold On uses); a Strap section in the menu's Equipment tab.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. A, B or C (C with B's line when it cracks)?<br>2. Which links give one: fighters only, or anyone (a friend's charm that just helps in the Well)?<br>3. Should the strap show on the phone screen in the life sim too?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var P = '../../assets/femc/portraits/';
+  var SVG = {
+    sun: '<svg viewBox="0 0 40 40"><g stroke="#d7102c" stroke-width="2.4" stroke-linecap="round">' + [0, 45, 90, 135, 180, 225, 270, 315].map(function (a) { return '<line x1="20" y1="4" x2="20" y2="9" transform="rotate(' + a + ' 20 20)"/>'; }).join('') + '</g><circle cx="20" cy="20" r="8" fill="#ff5a5f"/><circle cx="20" cy="20" r="8" fill="none" stroke="#c9a35a" stroke-width="1"/><circle cx="17" cy="18" r="2" fill="#f6efe9" opacity=".6"/></svg>',
+    key: '<svg viewBox="0 0 40 40"><circle cx="20" cy="11" r="6.5" fill="none" stroke="#e7d9cf" stroke-width="3"/><rect x="18.5" y="17" width="3" height="18" fill="#e7d9cf"/><rect x="21" y="27" width="5" height="2.6" fill="#e7d9cf"/><rect x="21" y="31.5" width="3.5" height="2.6" fill="#e7d9cf"/></svg>',
+    bell: '<svg viewBox="0 0 40 40"><path d="M10 28 Q10 10 20 9 Q30 10 30 28Z" fill="#8f0b1f"/><path d="M8 28 H32 V31 H8Z" fill="#d7102c"/><circle cx="20" cy="33" r="3" fill="#e7d9cf"/><path d="M14 16 Q16 12 20 12" stroke="#ff5a5f" stroke-width="1.6" fill="none"/></svg>',
+    lantern: '<svg viewBox="0 0 40 40"><rect x="15" y="5" width="10" height="3" fill="#2a0509"/><path d="M12 9 H28 Q31 20 28 31 H12 Q9 20 12 9Z" fill="#d7102c"/><path d="M14 13 H26 M13 20 H27 M14 27 H26" stroke="#8f0b1f" stroke-width="1.4"/><ellipse cx="20" cy="20" rx="4" ry="6" fill="#ff5a5f" opacity=".8"/><rect x="18" y="31" width="4" height="4" fill="#2a0509"/></svg>',
+    die: '<svg viewBox="0 0 40 40"><rect x="9" y="9" width="22" height="22" rx="4" fill="#f6efe9" transform="rotate(12 20 20)"/><g fill="#8f0b1f" transform="rotate(12 20 20)"><circle cx="15" cy="15" r="2.2"/><circle cx="20" cy="20" r="2.2"/><circle cx="25" cy="25" r="2.2"/></g></svg>',
+    paw: '<svg viewBox="0 0 40 40"><g fill="#f6efe9"><ellipse cx="20" cy="25" rx="7.5" ry="6.5"/><circle cx="11" cy="16" r="3.4"/><circle cx="17" cy="11" r="3.4"/><circle cx="23" cy="11" r="3.4"/><circle cx="29" cy="16" r="3.4"/></g><circle cx="20" cy="25" r="2" fill="#d7102c"/></svg>'
+  };
+  var C = [
+    { id: 'haechan', n: 'Haechan', f: 'haechan-equinox/smirk', i: 'sun', nm: 'Little sun', fx: 'When he’s low, Solar’s next skill on him costs nothing.', line: 'You keep that on. I’ll know if you take it off.' },
+    { id: 'jungwon', n: 'Jungwon', f: 'jungwon-equinox/neutral', i: 'key', nm: 'Spare key', fx: 'If Solar is knocked down, he acts at once.', line: 'In case you lock yourself out. Of anything.' },
+    { id: 'hanni', n: 'Hanni', f: 'hanni-equinox/happy', i: 'bell', nm: 'Second bell', fx: 'The party dodges more in the first round.', line: 'Now you jingle twice! Nobody can sneak up on you.' },
+    { id: 'yunjin', n: 'Yunjin', f: 'yunjin-equinox/happy', i: 'lantern', nm: 'Paper lantern', fx: 'The phone light lasts longer on each floor.', line: 'For the dark parts. There are always dark parts.' },
+    { id: 'jihoon', n: 'Jihoon', f: 'jihoon-equinox/neutral', i: 'die', nm: 'Loaded die', fx: 'Critical hits are a little more likely.', line: 'It always lands on three. Don’t ask.' },
+    { id: 'koromaru', n: 'Koromaru', f: 'koromaru-equinox/happy', i: 'paw', nm: 'Paw print', fx: 'One extra find after every fight.', line: '(He wagged so hard he fell over.)' }
+  ];
+  var on = ['haechan', 'hanni'], v = 'A', broke = {};
+  var $ = function (id) { return document.getElementById(id); };
+  function byId(id) { return C.filter(function (c) { return c.id === id; })[0]; }
+  function paint() {
+    $('grid').innerHTML = C.map(function (c) {
+      return '<button type="button" class="cm" data-c="' + c.id + '" aria-pressed="' + (on.indexOf(c.id) > -1) + '">' + SVG[c.i] + '<b><img src="' + P + c.f + '.webp" alt="">' + c.nm + '</b><small>' + c.n + ' · ' + c.fx + '</small></button>';
+    }).join('');
+    $('hang').innerHTML = on.map(function (id) { return '<span class="ch' + (broke[id] ? ' cracked' : '') + '" data-h="' + id + '"><i class="cord"></i>' + SVG[byId(id).i] + '</span>'; }).join('');
+    $('bt').innerHTML = on.map(function (id) { return id === 'koromaru' ? '<button type="button" data-hurt="koromaru">A fight ends</button>' : '<button type="button" data-hurt="' + id + '">' + byId(id).n + ' takes a big hit</button>'; }).join('') || '<span class="out">Nothing on the strap.</span>';
+  }
+  $('grid').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-c]'); if (!b) return; var id = b.dataset.c, i = on.indexOf(id);
+    if (i > -1) on.splice(i, 1); else { if (on.length === 3) on.shift(); on.push(id); }
+    paint(); $('out').textContent = on.length + ' of 3 on the strap.';
+  });
+  $('bt').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-hurt]'); if (!b) return; var c = byId(b.dataset.hurt);
+    var h = $('hang').querySelector('[data-h="' + c.id + '"]');
+    h.classList.remove('ring'); void h.offsetWidth; h.classList.add('ring');
+    var ph = $('ph'); ph.classList.remove('jolt'); void ph.offsetWidth; ph.classList.add('jolt');
+    if (c.id === 'koromaru') { $('out').innerHTML = 'The fight’s over. The paw print taps the phone twice, and Koromaru trots back with something in his mouth.' + (v === 'B' ? '<q>' + c.line + '</q>' : '') + '<br><span class="eff">' + c.fx + '</span>'; return; }
+    var t = c.n + ' is down to a third of their HP. The ' + c.nm.toLowerCase() + ' on Solar’s strap swings hard against the phone.';
+    if (v === 'B') t += '<q>' + c.line + '</q>';
+    if (v === 'C') {
+      if (broke[c.id]) t = 'The ' + c.nm.toLowerCase() + ' is already cracked. It can’t hold anything tonight.';
+      else { broke[c.id] = 1; t = 'The hit should have knocked ' + c.n + ' out. The ' + c.nm.toLowerCase() + ' cracks instead, and ' + c.n + ' stays standing at 1 HP.<q>Next day, a text: ' + (c.id === 'koromaru' ? '(Koromaru drops a new cord at her feet.)' : 'give me your phone. I’m fixing that.') + '</q>';
+        setTimeout(function () { var x = $('hang').querySelector('[data-h="' + c.id + '"]'); if (x) x.classList.add('cracked'); }, 600); }
+    }
+    $('out').innerHTML = t + '<br><span class="eff">' + (v === 'C' ? 'Held at 1 HP · once' : c.fx) + '</span>';
+  });
+  $('cv').addEventListener('click', function (e) {
+    var t = e.target.closest('[data-v]'); if (!t) return; v = t.dataset.v; broke = {};
+    this.querySelectorAll('[data-v]').forEach(function (x) { x.setAttribute('aria-pressed', x === t); }); paint(); $('out').textContent = 'Pick who gets hurt.';
+  });
+  paint();
+})();
+</script>
+</body>
+</html>

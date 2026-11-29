@@ -726,8 +726,8 @@
         ] }
       ] },
 
-      { place: 'Iwatodai · The River Street', time: 'Evening', bg: 'iwatodai-strip-rain', music: 'badfeeling', soft: true },
-      // BG: eqx-river-street-dusk — a narrow old street along a river at a wet November dusk, low wooden houses with lit windows, a single lamp burning at a gate far down the street, a lamppost in the foreground shining on wet stones.
+      { place: 'Iwatodai · The River Street', time: 'Evening', bg: 'eqx-river-street-dusk', music: 'badfeeling', soft: true },
+      // BG: eqx-river-street-dusk (in, art batch 206, Nov 29) — a narrow old street along a river at a wet November dusk, low wooden houses with lit windows, a single lamp burning at a gate far down the street, a lamppost in the foreground shining on wet stones.
       { n: "The river street at dusk was the color of tea gone cold. The rain had thinned to almost nothing, a wet that sat in the air and on your eyelashes, and the old wooden houses along it had their lamps on behind paper and frosted glass, and the stones of the street shone with it, every one, so that walking down it was like walking on the backs of a lot of wet black fish. At the far end, where the river bent, a single lamp burned at a gate. It was always the first lamp lit. It always would be." },
       { n: "Danielle stopped at the lamppost on the corner. Not a step further. Solar watched her stop; she did it the way a dog stops at the edge of a road it's been taught not to cross, all of a sudden, all four feet." },
       { s: 'danielle', f: 'neutral', t: "This is me. This is as far as I go. This lamppost is mine. I've stood here every night since July. It's practically my apartment." },
@@ -871,11 +871,13 @@
       { s: 'danielle', f: 'neutral', t: "There's a floor with my name on it." },
       { n: "Solar turned her head." },
       { s: 'danielle', f: 'neutral', t: "In the Well. Your hole in the ground. I know. Before you. I always know first. Chenle sits on the guesthouse stairs at one in the morning on the phone to Fuuka in the red, and he has a voice like a bike bell, and my room is right at the top of the stairs. He doesn't know I'm awake. Nobody ever knows I'm awake." },
+      { cg: 'eqx-danielle-best-seat' },
       { s: 'danielle', f: 'neutral', t: "First Hill. Your college. The snowy one. There's an overpass. Glass, like this one, going on and on, and gates under it going *pon, pon*. And every face going through the gates is somebody I know. Every one. From home, from here. Hundreds of them. And they all look up. Through the glass. At the overpass. All at once. And nobody says anything." },
       { s: 'danielle', f: 'neutral', t: "And on the rail there's a phone. Face up. With a list on it. And the list's writing itself. In my handwriting. Chenle said Fuuka could hear it writing. Like little feet." },
       { s: 'danielle', f: 'serious', t: "And there's a seat. On the rail. The best seat. Where you can see everyone. And it's empty, and it's warm, and Fuuka says it's waiting." },
       { flag: 'eqx-floor-danielle' },
-      // CG: eqx-danielle-best-seat — a long glass overpass deep underground lit blood red and bone white, snow falling outside the glass, ticket gates below crowded with upturned faces, and on the rail an empty seat-shaped hollow beside a single glowing phone covered in lines of tiny handwriting.
+      // CG: eqx-danielle-best-seat (in, art batch 206, Nov 29) — a long glass overpass deep underground lit blood red and bone white, snow falling outside the glass, ticket gates below crowded with upturned faces, and on the rail an empty seat-shaped hollow beside a single glowing phone covered in lines of tiny handwriting.
+      { cg: null },
       { s: 'danielle', f: 'neutral', t: "I'm giving you that. For free. I've lost count of the free ones. I never lose count. Make a note." },
       { n: "She said it lightly. She'd pushed the duvet back off her head while she talked, and her hair was flat and staticky from it, and her face in the gray light had nothing arranged on it at all, and she was looking at the gates, not at Solar, the whole time." },
       { choose: [
