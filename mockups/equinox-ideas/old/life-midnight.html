@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Twelve</title>
+<!-- DESIGN MOCKUP ONLY (Nov 28 2026). The moment the red Dark Hour falls, wherever Solar is at midnight. Today the late slot just
+     opens red; this makes the turn itself a beat. Three ways: A the bleed (red rises up the picture like water and the lights go
+     out under it), B the stop (the second hand sticks on twelve, the picture jolts and is red in one frame, a tick echoes),
+     C the drop (the room lurches down like a lift, then the red falls over it from the top). Then the place's red painting holds,
+     and sometimes a figure stands where nobody was (toggle). Setting: Full / Short / Off.
+     Spoiler-free: a transition, no story. Art used as itself: Equinox backgrounds and their painted red-hour versions where they exist
+     (Oka dining room, the atrium, the harbor); Solar's room has none yet, so the game's own red filter stands in (ART TO MAKE).
+     The figure is a drawn stand-in (ART TO MAKE). No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../eqi.css?v=1">
+<style>
+.pic { position: absolute; inset: -3%; background-position: center; background-size: cover; }
+.day { z-index: 1; filter: brightness(.8); }
+.red { z-index: 2; clip-path: inset(100% 0 0 0); }
+.red.filt { filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(4) brightness(.44) contrast(1.28); } /* the game's own --eqx-dh-filter */
+.frame.redd .red { clip-path: inset(0 0 0 0); }
+/* A: the bleed: a level that rises, with a wet edge */
+.lvl { position: absolute; z-index: 3; left: 0; right: 0; height: 2.4cqh; top: calc(100% - var(--lv, 0%)); pointer-events: none; opacity: 0;
+  background: linear-gradient(transparent, rgba(255, 90, 95, .55) 45%, rgba(143, 11, 31, .8)); filter: blur(.4cqh); }
+.frame.vA.going .lvl { opacity: 1; }
+/* lamps: soft glows over the day picture that go out */
+.lamp { position: absolute; z-index: 2; width: 12cqw; height: 12cqw; margin: -6cqw 0 0 -6cqw; border-radius: 50%; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(closest-side, rgba(255, 210, 160, .55), rgba(255, 140, 90, .15) 60%, transparent); transition: opacity .15s; animation: hum 3s ease-in-out infinite; }
+.lamp.out { opacity: 0; }
+@keyframes hum { 50% { transform: scale(.94); } }
+/* the figure that wasn't there */
+.fig { position: absolute; z-index: 4; width: 3.2cqw; height: 20cqh; transform: translateX(-50%); opacity: 0; pointer-events: none;
+  background: radial-gradient(ellipse 55% 13% at 50% 9%, #050102 98%, transparent), linear-gradient(#050102, #050102) 50% 100% / 70% 84% no-repeat;
+  clip-path: polygon(30% 0, 70% 0, 72% 16%, 100% 30%, 92% 100%, 8% 100%, 0 30%, 28% 16%); filter: drop-shadow(0 0 1cqh rgba(215, 16, 44, .6)); transition: opacity 2.6s; }
+.frame.fig-on.after .fig { opacity: .82; }
+/* the clock (drawn, like the game's day dial) */
+.clk { position: absolute; z-index: 20; right: 2.6cqw; top: 3cqh; display: flex; align-items: center; gap: 1.4cqw; }
+.dial { position: relative; width: 14cqh; height: 14cqh; border-radius: 50%; background: radial-gradient(circle, var(--deep) 58%, var(--blood) 60%, var(--deep) 63%);
+  border: .4cqh solid var(--bone); box-shadow: 0 0 0 .4cqh var(--ink), 0 0 3cqh rgba(215, 16, 44, .3); transition: border-color .1s, box-shadow .2s; }
+.dial i { position: absolute; left: 50%; bottom: 50%; transform-origin: 50% 100%; border-radius: .4cqh; }
+.dial .h { width: .9cqh; height: 3.8cqh; margin-left: -.45cqh; background: var(--bone); transform: rotate(var(--hr)); }
+.dial .m { width: .6cqh; height: 5.4cqh; margin-left: -.3cqh; background: var(--bone); transform: rotate(var(--mr)); }
+.dial .s { width: .3cqh; height: 6cqh; margin-left: -.15cqh; background: var(--red2); transform: rotate(var(--sr)); }
+.dial b { position: absolute; left: 50%; top: 50%; width: 1.4cqh; height: 1.4cqh; margin: -.7cqh; border-radius: 50%; background: var(--red); }
+.dial em { position: absolute; left: 50%; top: .8cqh; transform: translateX(-50%); font: italic 900 1.8cqh/1 var(--loud); color: var(--ash); font-style: normal; }
+.frame.redd .dial { border-color: var(--red); box-shadow: 0 0 0 .4cqh var(--ink), 0 0 5cqh rgba(215, 16, 44, .8); }
+.frame.redd .dial .s { background: var(--bone); }
+.dig { text-align: right; }
+.dig b { display: block; font: italic 900 6cqh/.9 var(--loud); letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.dig span { font: italic 800 1.9cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--ash); }
+.frame.redd .dig b { color: var(--red2); }
+/* the stamp */
+.stamp { position: absolute; z-index: 22; left: 4cqw; bottom: 9cqh; opacity: 0; transform: translateX(-4cqw) skewX(-8deg); transition: opacity .5s, transform .6s var(--spring); pointer-events: none; }
+.frame.after .stamp { opacity: 1; transform: skewX(-8deg); }
+.stamp .k { font: italic 800 2.2cqh/1 var(--loud); letter-spacing: .4em; text-transform: uppercase; color: var(--red2); }
+.stamp h3 { margin: .4cqh 0 0; font: italic 900 13cqh/.85 var(--loud); text-transform: uppercase; color: var(--bone); text-shadow: .05em .05em 0 var(--crim); }
+.stamp p { margin: 1.2cqh 0 0; font: 500 2.4cqh/1.35 var(--body); color: #e4d6d0; max-width: 46cqw; text-transform: none; }
+.ghost { position: absolute; z-index: 3; right: -2cqw; bottom: -4cqh; font: italic 900 30cqh/.8 var(--loud); text-transform: uppercase; color: transparent; -webkit-text-stroke: .25cqh rgba(255, 90, 95, .22);
+  opacity: 0; transition: opacity 1.2s; pointer-events: none; white-space: nowrap; }
+.frame.after .ghost { opacity: 1; }
+.echo { position: absolute; z-index: 21; font: italic 900 4cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--bone); opacity: 0; pointer-events: none; }
+.echo.go { animation: echo 1.4s ease-out forwards; }
+@keyframes echo { 0% { opacity: .95; transform: scale(1); } 100% { opacity: 0; transform: scale(1.5); } }
+.frame.frozen .grain, .frame.frozen .vig, .frame.frozen .lamp { animation-play-state: paused; }
+.frame.jolt { animation: jolt .22s steps(2); }
+@keyframes jolt { 50% { transform: translate(.6cqw, -.5cqh) rotate(.25deg); } }
+.frame.vC:is(.going, .after) :is(.day, .red, .lamp) { animation: drop 1.6s steps(1) forwards; }
+@keyframes drop { 0% { translate: 0 0; } 20% { translate: 0 1.6cqh; } 55% { translate: 0 4cqh; } 100% { translate: 0 4cqh; } }
+.frame.vC .red { clip-path: inset(0 0 100% 0); }
+.frame.vC.redd .red { clip-path: inset(0 0 0 0); }
+.hint { position: absolute; z-index: 25; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 1.6cqh 2.4cqw; border: .2cqh dashed var(--crim); background: rgba(10, 3, 4, .72);
+  font: italic 900 3.4cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; text-align: center; }
+.hint small { display: block; margin-top: 1cqh; font: 600 1.7cqh/1 var(--body); letter-spacing: .12em; color: var(--ash); }
+.frame.going .hint, .frame.after .hint { display: none; }
+.tag { position: absolute; z-index: 23; right: 2.6cqw; bottom: 3cqh; padding: .6cqh 1cqw; border: .15cqh dashed var(--red2); background: rgba(10, 3, 4, .7);
+  font: 600 1.5cqh/1.25 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--red2); max-width: 30cqw; }
+@media (max-width: 720px) {
+  .dial { width: 10cqh; height: 10cqh; } .dial .h { height: 2.6cqh; } .dial .m { height: 3.8cqh; } .dial .s { height: 4.2cqh; } .dig b { font-size: 4.4cqh; }
+  .stamp h3 { font-size: 8cqh; } .stamp p { max-width: 86cqw; font-size: 2cqh; } .stamp { bottom: 12cqh; }
+  .ghost { font-size: 16cqh; }
+  .tag { left: 3cqw; right: 3cqw; max-width: none; bottom: 2cqh; }
+  .lamp { width: 22cqw; height: 22cqw; margin: -11cqw 0 0 -11cqw; }
+  .fig { width: 6cqw; height: 16cqh; }
+}
+@media (prefers-reduced-motion: reduce) { .lamp { animation: none; } .frame.jolt { animation: none; } .frame.vC :is(.day, .red, .lamp) { animation: none !important; } .echo.go { animation: none; opacity: 0; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../#old">‹ All demos</a>
+  <span class="kick">Equinox · idea 29 · the red Dark Hour</span>
+  <h1><span>Twelve</span></h1>
+  <p>At midnight the Dark Hour falls, wherever Solar happens to be. Right now the late slot just opens red. This makes the turn itself a moment: the second it happens, the room changes around her.</p>
+</header>
+<main class="wrap">
+  <div class="frame vA" id="F" tabindex="0" aria-label="Midnight. Click or press Enter to let it strike.">
+    <i class="pic day" id="day"></i><i class="pic red" id="red"></i><i class="lvl"></i>
+    <div id="lamps"></div>
+    <i class="fig" id="fig"></i>
+    <span class="ghost">Dark Hour</span>
+    <div class="clk"><div class="dig"><b id="dg">11:59</b><span id="dw">Thursday · Late</span></div>
+      <div class="dial"><em>XII</em><i class="h"></i><i class="m"></i><i class="s" id="sec"></i><b></b></div></div>
+    <div class="stamp"><span class="k" id="sk">Solar's room · 12:00</span><h3>Dark Hour</h3><p id="sp">The lights are out. Nothing ticks.</p></div>
+    <div class="hint">11:59 and some seconds<small>Click · Enter to let it strike</small></div>
+    <span class="echo" id="echo">tick</span>
+    <div class="tag" id="tag"></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cv"><span class="lbl">How it falls</span>
+    <button type="button" data-v="A" aria-pressed="true">A · The bleed</button><button type="button" data-v="B" aria-pressed="false">B · The stop</button><button type="button" data-v="C" aria-pressed="false">C · The drop</button></div>
+  <div class="ctrl" id="cp"><span class="lbl">Where</span></div>
+  <div class="ctrl" id="co"><span class="lbl">Options</span>
+    <button type="button" data-o="fig" aria-pressed="true">Someone standing there</button>
+    <button type="button" data-l="full" aria-pressed="true">Full</button><button type="button" data-l="short" aria-pressed="false">Short</button><button type="button" data-l="off" aria-pressed="false">Off</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>When a day's late slot begins (in the dorm, out at a late hangout, on the way home), the clock reaches twelve on screen and the Dark Hour takes the place. Each place turns into its red painting, or into the game's red filter where there's no painting yet. The first time each month it plays in full; after that, Short (one second) unless the player picks otherwise.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>The bleed.</strong> Red rises from the floor up the picture like water. Every lamp it reaches goes out.</li>
+      <li><b class="opt">B</b><strong>The stop.</strong> 11:59:57, 58, 59. The second hand reaches twelve and sticks. One jolt, and the room is red in a single frame. The grain stops moving. "Tick" echoes, quieter each time, though nothing is ticking.</li>
+      <li><b class="opt">C</b><strong>The drop.</strong> The room lurches down twice, like a lift slipping, and then the red falls over it from the top like a curtain.</li>
+    </ul>
+    <p><strong>Someone standing there:</strong> now and then (one in five, say), once the red has settled, a figure stands somewhere in the picture where nobody was. It never does anything. It is gone the next time you look. Horror mood only, no story.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> a painted red-hour version of each place Solar can be at midnight that lacks one (her dorm room, the dorm lounge, the dorm street, the station, the shrine, the mall roof, the harbor at Iwatodai: about 10 to 12, painted from the same angle as the normal picture so the change lines up); a standing-figure layer per place (transparent, small, half in shadow; 6 to 8, or one figure reused).</p>
+    <p><strong>Code: small.</strong> An Equinox overlay played by the life sim when the late slot opens (a default-off hook where the slot changes); a list pairing each background with its red version; the setting Full / Short / Off beside Equinox's other screen settings.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>1. A, B or C (or a different one per place: indoors B, outdoors A)?<br>2. Should the standing figure be in it, and how often: rare, or only after a deep night in the Well?<br>3. Paint red versions from the same angle (the change lines up), or keep the crossfade between different pictures?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), B = '../../../assets/femc/bg/';
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // where: day picture, red picture (null = the game's red filter on the same picture), lamps [x%, y%], the figure's spot, the line
+  var PLACES = [
+    { id: 'room', n: 'Solar’s room', day: 'eqx-solar-dormroom-night', red: null, lamps: [[34, 34], [60, 44], [83, 18]], fig: [68, 52], day2: 'Thursday · Late',
+      line: 'The desk lamp is out. The fairy lights are out. Outside, the city has stopped mid-breath.' },
+    { id: 'dining', n: 'The Oka house', day: 'eqx-oka-dining-room', red: 'eqx-oka-dining-room-redhour', lamps: [[52, 22], [12, 38]], fig: [86, 56], day2: 'Saturday · Late',
+      line: 'The table is still set. The tea in the cups has stopped steaming, mid-curl.' },
+    { id: 'atrium', n: 'Paulownia Mall', day: 'paulownia-atrium-evening', red: 'eqx-paulownia-atrium-redhour', lamps: [[26, 30], [72, 26], [50, 58]], fig: [80, 66], day2: 'Friday · Late',
+      line: 'The fountain hangs in the air. The shop music cut off on a held note you can still almost hear.' },
+    { id: 'harbor', n: 'The harbor', day: 'eqx-harbor-low-tide-evening', red: 'eqx-port-island-harbor-red-hour', lamps: [[30, 40], [64, 44]], fig: [56, 62], day2: 'Sunday · Late',
+      line: 'The water isn’t moving. A wave stands at the end of the pier and doesn’t fall.' }
+  ];
+  var v = 'A', pi = 0, fig = true, len = 'full', T = [], secs = 52, playing = false;
+  function later(ms, fn) { T.push(setTimeout(fn, RM.matches ? Math.min(ms, 80) : ms)); }
+  function clock(h, m, s) {
+    F.style.setProperty('--hr', ((h % 12) * 30 + m * .5) + 'deg'); F.style.setProperty('--mr', (m * 6 + s * .1) + 'deg'); F.style.setProperty('--sr', (s * 6) + 'deg');
+    document.getElementById('dg').textContent = (h === 0 ? '0' : h) + ':' + (m < 10 ? '0' : '') + m + (h === 0 ? '' : ':' + (s < 10 ? '0' : '') + s);
+  }
+  function reset() {
+    T.forEach(clearTimeout); T = []; playing = false;
+    var p = PLACES[pi], day = document.getElementById('day'), red = document.getElementById('red');
+    day.style.backgroundImage = 'url(' + B + p.day + '.webp)';
+    red.style.backgroundImage = 'url(' + B + (p.red || p.day) + '.webp)';
+    red.classList.toggle('filt', !p.red);
+    F.className = 'frame v' + v + (fig ? ' fig-on' : '');
+    F.style.setProperty('--lv', '0%'); red.style.clipPath = '';
+    document.getElementById('lamps').innerHTML = p.lamps.map(function (l) { return '<i class="lamp" style="left:' + l[0] + '%;top:' + l[1] + '%" data-y="' + l[1] + '"></i>'; }).join('');
+    var f = document.getElementById('fig'); f.style.left = p.fig[0] + '%'; f.style.top = (p.fig[1] - 10) + '%';
+    document.getElementById('sk').textContent = p.n + ' · 0:00';
+    document.getElementById('sp').textContent = p.line;
+    document.getElementById('dw').textContent = p.day2;
+    document.getElementById('tag').textContent = p.red ? 'Art used as itself: the place and its painted red-hour version' : 'Art to make: this place’s red painting (stand-in: the game’s red filter). The figure is a drawn stand-in';
+    secs = 52; clock(23, 59, secs);
+  }
+  function settle() {
+    F.classList.remove('going'); F.classList.add('redd', 'after');
+    document.querySelectorAll('.lamp').forEach(function (l) { l.classList.add('out'); });
+    clock(0, 0, 0); document.getElementById('dg').textContent = '0:00'; playing = false;
+  }
+  function tickTo(n, ms, then) { // seconds count up to :59, then the strike
+    var go = function () { secs++; clock(23, 59, secs); if (secs < 59) later(ms, go); else later(ms, then); };
+    later(ms, go);
+  }
+  function echo(i) {
+    var e = document.getElementById('echo');
+    e.style.left = (30 + i * 14) + '%'; e.style.top = (30 + (i % 2) * 18) + '%'; e.style.opacity = '';
+    e.style.fontSize = (4 - i * .8) + 'cqh';
+    e.classList.remove('go'); void e.offsetWidth; e.classList.add('go');
+  }
+  function jolt() { if (RM.matches) return; F.classList.remove('jolt'); void F.offsetWidth; F.classList.add('jolt'); }
+  function play() {
+    if (playing) return;
+    if (F.classList.contains('after')) reset();
+    playing = true; F.classList.add('going');
+    if (len === 'off') { settle(); return; }
+    if (len === 'short') { secs = 58; clock(23, 59, 58); later(300, function () { clock(0, 0, 0); jolt(); settle(); }); return; }
+    if (v === 'A') {
+      tickTo(59, 520, function () {
+        clock(0, 0, 0);
+        var lv = 0, red = document.getElementById('red');
+        (function rise() {
+          lv += RM.matches ? 100 : 1.6; if (lv > 100) lv = 100;
+          F.style.setProperty('--lv', lv + '%'); red.style.clipPath = 'inset(' + (100 - lv) + '% 0 0 0)';
+          document.querySelectorAll('.lamp').forEach(function (l) { if (100 - (+l.dataset.y) < lv) l.classList.add('out'); });
+          if (lv < 100) T.push(setTimeout(rise, 40)); else { red.style.clipPath = ''; later(200, settle); }
+        })();
+      });
+    } else if (v === 'B') {
+      tickTo(59, 820, function () {
+        clock(0, 0, 0); jolt(); F.classList.add('frozen'); settle(); F.classList.add('frozen');
+        [0, 1, 2].forEach(function (i) { later(500 + i * 900, function () { echo(i); }); });
+      });
+    } else {
+      tickTo(59, 520, function () {
+        clock(0, 0, 0); jolt();
+        later(350, jolt);
+        later(1300, function () {
+          var dn = 0, red = document.getElementById('red');
+          (function fall() {
+            dn += RM.matches ? 100 : 2.4; if (dn > 100) dn = 100;
+            red.style.clipPath = 'inset(0 0 ' + (100 - dn) + '% 0)';
+            document.querySelectorAll('.lamp').forEach(function (l) { if (+l.dataset.y < dn) l.classList.add('out'); });
+            if (dn < 100) T.push(setTimeout(fall, 30)); else { red.style.clipPath = ''; later(150, settle); }
+          })();
+        });
+      });
+    }
+  }
+  F.addEventListener('click', play);
+  F.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (F.classList.contains('after')) { reset(); } play(); } });
+  var cp = document.getElementById('cp');
+  PLACES.forEach(function (p, i) { var b = document.createElement('button'); b.type = 'button'; b.dataset.p = i; b.textContent = p.n; b.setAttribute('aria-pressed', i === 0); cp.appendChild(b); });
+  function group(el, attr, fn) {
+    el.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-' + attr + ']'); if (!t) return;
+      el.querySelectorAll('[data-' + attr + ']').forEach(function (x) { x.setAttribute('aria-pressed', x === t); });
+      fn(t.dataset[attr]); reset();
+    });
+  }
+  group(document.getElementById('cv'), 'v', function (x) { v = x; });
+  group(cp, 'p', function (x) { pi = +x; });
+  group(document.getElementById('co'), 'l', function (x) { len = x; });
+  document.getElementById('co').addEventListener('click', function (e) {
+    var t = e.target.closest('[data-o]'); if (!t) return;
+    fig = !fig; t.setAttribute('aria-pressed', fig); F.classList.toggle('fig-on', fig);
+  });
+  reset();
+})();
+</script>
+</body>
+</html>

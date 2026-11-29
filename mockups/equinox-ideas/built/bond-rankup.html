@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rank Up</title>
+<!-- DESIGN MOCKUP ONLY (Nov 27 2026). Card 17 (bonds): Equinox's rank-up screen redesigned. Three takes on one moment:
+     A the link's tarot card cracks a little more each rank (the cracks fill red by 15), B the red thread between Solar and them
+     pulls tighter and gains a knot, C their face flickers between their home-world face and their Personaverse face before it settles.
+     Ranks 11-15 (February) get their own pips. Lines on screen are mood samples written for this page, not story. Not wired to the game. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../eqi.css?v=1">
+<style>
+.frame { background: radial-gradient(ellipse at 30% 45%, #3a0910, var(--deep) 50%, #050102); }
+.frame .bgimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; opacity: .22; filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(3) brightness(.5); }
+.slash { position: absolute; z-index: 1; left: -10%; right: -10%; top: 38%; height: 30%; background: linear-gradient(100deg, transparent, var(--crim) 30%, var(--red) 55%, transparent); clip-path: polygon(0 70%, 100% 0, 100% 40%, 0 100%); opacity: .55; transform-origin: 0 50%; }
+.frame.go .slash { animation: slashIn .5s var(--tick) both; }
+@keyframes slashIn { from { transform: scaleX(0); } }
+
+/* the card */
+.card { position: absolute; z-index: 3; left: 7cqw; top: 10cqh; height: 72cqh; aspect-ratio: 360 / 510; transform: rotate(-7deg); filter: drop-shadow(0 2cqh 3cqh rgba(0,0,0,.8)); }
+.card img { width: 100%; height: 100%; object-fit: cover; border: .5cqh solid var(--bone); filter: grayscale(.6) sepia(.6) hue-rotate(-40deg) saturate(1.8) brightness(.9); }
+.card svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.card .cr { fill: none; stroke: var(--ink); stroke-width: .9; stroke-linecap: round; stroke-linejoin: round; }
+.card .cr.red { stroke: var(--red); filter: drop-shadow(0 0 1.2px var(--red2)); }
+.card .cr.new { stroke-dasharray: 120; animation: crack .7s ease-out both; }
+@keyframes crack { from { stroke-dashoffset: 120; } to { stroke-dashoffset: 0; } }
+.frame.go .card { animation: thud .45s var(--tick); }
+@keyframes thud { 30% { transform: rotate(-9deg) scale(1.04); } }
+.card .arc { position: absolute; left: 0; right: 0; bottom: -6cqh; text-align: center; font: italic 900 3.2cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--bone); }
+
+/* the words */
+.words { position: absolute; z-index: 4; left: 36cqw; top: 9cqh; }
+.words .k { font: italic 800 2.4cqh/1 var(--loud); letter-spacing: .4em; text-transform: uppercase; color: var(--red2); }
+.words .nm { font: italic 900 6.4cqh/1 var(--loud); text-transform: uppercase; margin-top: .6cqh; }
+.words .big { display: flex; align-items: flex-end; gap: 1.2cqw; margin-top: 1cqh; }
+.words .big b { font: italic 900 26cqh/.8 var(--loud); color: var(--bone); text-shadow: .9cqh .9cqh 0 var(--crim); letter-spacing: -.02em; }
+.words .big small { font: italic 900 4.2cqh/1 var(--loud); letter-spacing: .2em; color: var(--red); padding-bottom: 2cqh; text-transform: uppercase; }
+.frame.go .words .big b { animation: pop .55s var(--tick) both; }
+@keyframes pop { from { transform: translateY(-6cqh) scale(1.4); opacity: 0; } }
+.pips { display: flex; gap: .7cqw; margin-top: 2.6cqh; }
+.pips i { width: 2cqw; height: 2cqw; max-width: 2.6cqh; max-height: 2.6cqh; background: var(--blood); transform: skewX(-14deg); border: 1px solid var(--clot); }
+.pips i.on { background: var(--red); border-color: var(--red2); }
+.pips i.feb { transform: rotate(45deg) scale(.82); margin-left: .25cqw; }
+.pips i.feb.on { background: var(--bone); border-color: var(--bone); box-shadow: 0 0 1cqh var(--red); }
+.pips i.just { animation: pip .6s var(--tick); }
+@keyframes pip { 40% { transform: skewX(-14deg) scale(1.8); } }
+.febnote { margin-top: 1cqh; font: 600 1.7cqh/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--ash); }
+
+/* their face */
+.face { position: absolute; z-index: 2; right: -2cqw; bottom: 0; height: 88cqh; aspect-ratio: 1; }
+.face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
+.face img.home { opacity: 0; filter: grayscale(.3); }
+.frame.vC.go .face img.home { animation: homeF 1.5s steps(1) both; }
+.frame.vC.go .face img.pv { animation: pvF 1.5s steps(1) both; }
+@keyframes homeF { 0% { opacity: 1; } 18% { opacity: 0; } 30% { opacity: 1; } 44% { opacity: 0; } 52% { opacity: 1; } 60%, 100% { opacity: 0; } }
+@keyframes pvF { 0% { opacity: 0; } 18% { opacity: 1; } 30% { opacity: 0; } 44% { opacity: 1; } 52% { opacity: 0; } 60%, 100% { opacity: 1; } }
+.face .tag { position: absolute; right: 6cqw; top: 6cqh; padding: .6cqh 1cqw .5cqh; background: var(--bone); color: var(--deep); font: italic 900 1.8cqh/1 var(--loud); letter-spacing: .16em; text-transform: uppercase; clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%); opacity: 0; }
+.frame.vC .face .tag { opacity: 1; }
+.frame.vC.go .face .tag { animation: tagF 1.5s steps(1) both; }
+@keyframes tagF { 0%, 52% { opacity: 0; } 60% { opacity: 1; } }
+
+/* Solar's little face for the thread */
+.me { position: absolute; z-index: 5; left: 2cqw; bottom: 2cqh; width: 11cqh; height: 11cqh; border-radius: 50%; overflow: hidden; border: .4cqh solid var(--red); background: var(--deep); opacity: 0; transition: opacity .3s; }
+.me img { width: 170%; max-width: none; margin: -8% 0 0 -35%; }
+.frame.vB .me { opacity: 1; }
+.thread { position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0; transition: opacity .3s; }
+.frame.vB .thread { opacity: 1; }
+.thread path { fill: none; stroke: var(--red); stroke-width: 3; filter: drop-shadow(0 0 4px var(--red)); }
+.thread circle { fill: var(--red2); stroke: var(--ink); stroke-width: 1.5; }
+
+/* the line */
+.line { position: absolute; z-index: 6; left: 30cqw; right: 22cqw; bottom: 6cqh; padding: 2cqh 2cqw 2cqh 2.4cqw; background: rgba(10, 3, 4, .92); border-left: .6cqw solid var(--red); clip-path: polygon(0 0, 100% 0, 97% 100%, 0 100%); }
+.line b { display: block; font: italic 900 2.3cqh/1 var(--loud); letter-spacing: .18em; text-transform: uppercase; color: var(--red2); }
+.line p { margin: .8cqh 0 0; font: italic 500 2.8cqh/1.35 var(--body); color: var(--bone); }
+.frame.go .line { animation: lineIn .5s .35s var(--spring) both; }
+@keyframes lineIn { from { transform: translateX(-4cqw); opacity: 0; } }
+.max { position: absolute; z-index: 7; left: 36cqw; top: 46cqh; font: italic 900 8cqh/1 var(--loud); letter-spacing: .1em; color: var(--red); -webkit-text-stroke: .2cqh var(--bone); opacity: 0; }
+.frame.isMax .max { opacity: 1; }
+.frame.isMax.go .max { animation: pop .6s .2s var(--tick) both; }
+
+@media (max-width: 720px) {
+  .card { left: 5cqw; top: 6cqh; height: 34cqh; }
+  .words { left: 44cqw; top: 5cqh; right: 3cqw; }
+  .words .k { font-size: 1.5cqh; letter-spacing: .2em; } .febnote { font-size: 1.2cqh; }
+  .words .nm { font-size: 4cqh; } .words .big b { font-size: 13cqh; } .words .big small { font-size: 2.6cqh; padding-bottom: 1cqh; }
+  .pips { flex-wrap: wrap; gap: 1.4cqw; } .pips i { width: 3.2cqw; height: 3.2cqw; }
+  .face { height: 58cqh; right: -8cqw; }
+  .line { left: 3cqw; right: 3cqw; bottom: 3cqh; } .line p { font-size: 2.2cqh; }
+  .max { left: 5cqw; top: 44cqh; font-size: 6cqh; }
+  .me { width: 9cqh; height: 9cqh; top: 44cqh; bottom: auto; left: 30cqw; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../#current">‹ All demos</a>
+  <span class="kick">Equinox · idea 17 · bonds</span>
+  <h1>Rank <span>up</span></h1>
+  <p>The rank-up screen, three ways: the card cracks, the thread tightens, or their face can't decide which life it's from. Press Rank up (or Enter) and watch it climb to 15.</p>
+</header>
+<main class="wrap">
+  <div class="frame vA" id="F">
+    <img class="bgimg" id="bg" src="../../../assets/femc/bg/iwatodaidorm-roof-night.webp" alt="">
+    <i class="slash"></i>
+    <div class="card" id="card"><img id="tarot" src="" alt=""><svg viewBox="0 0 100 140" preserveAspectRatio="none" id="cracks"></svg><span class="arc" id="arc"></span></div>
+    <div class="face" id="face"><img class="home" id="home" src="" alt=""><img class="pv" id="pv" src="" alt=""><span class="tag">Personaverse</span></div>
+    <div class="me"><img src="../../../assets/femc/portraits/solar-equinox/happy.webp" alt=""></div>
+    <svg class="thread" id="thread"><path id="tp" d=""/><g id="knots"></g></svg>
+    <div class="words">
+      <span class="k">Social Link · rank up</span>
+      <div class="nm" id="nm"></div>
+      <div class="big"><small>Rank</small><b id="rk">1</b></div>
+      <div class="pips" id="pips"></div>
+      <div class="febnote">◆ ranks 11-15 open in February</div>
+    </div>
+    <div class="max">MAX</div>
+    <div class="line"><b id="who"></b><p id="say"></p></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl">
+    <span class="lbl">Take</span>
+    <button type="button" data-v="A" aria-pressed="true">A · The card cracks</button>
+    <button type="button" data-v="B" aria-pressed="false">B · The thread</button>
+    <button type="button" data-v="C" aria-pressed="false">C · Two faces</button>
+  </div>
+  <div class="ctrl">
+    <span class="lbl">Who</span>
+    <button type="button" data-p="haechan" aria-pressed="true">Haechan</button>
+    <button type="button" data-p="jungwon" aria-pressed="false">Jungwon</button>
+    <button type="button" data-p="yukari" aria-pressed="false">Yukari</button>
+    <button type="button" data-p="minji" aria-pressed="false">Minji</button>
+    <button type="button" data-p="akihiko" aria-pressed="false">Akihiko</button>
+  </div>
+  <div class="ctrl">
+    <span class="lbl">Try</span>
+    <button type="button" id="up">Rank up ▶ (Enter)</button>
+    <button type="button" id="reset">Back to rank 1</button>
+  </div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>Equinox's rank-up card, redone so a rank feels like something happened to the bond, not just a number going up. One look per take; Kat picks one (or mixes: cracks on the card and the thread under it).</p>
+    <ul>
+      <li><b class="opt">A</b><strong>The card cracks.</strong> Their tarot card takes one new crack per rank, drawn in as it happens. From rank 11 the cracks fill red, like gold mending in kintsugi but blood-coloured, so a MAX card is held together by its cracks.</li>
+      <li><b class="opt">B</b><strong>The thread.</strong> A red thread from Solar's little face to theirs. It hangs slack at rank 1 and pulls taut a bit more each rank, gaining a knot. Ties into the Thread meter Equinox already has (the rope in the menu).</li>
+      <li><b class="opt">C</b><strong>Two faces.</strong> For a beat their face flickers between the one from home and their Personaverse face, then settles on this world's. Strongest for the two-world people (Haechan, Jungwon).</li>
+    </ul>
+    <p>Always: big slanted rank number, 15 pips (the last five are diamonds, February's ranks), one short line in their voice, MAX at 15. Lines here are samples written for the page, not story.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none to build A or B (tarot cards and faces are in the game). Optional, 3 pictures:</p>
+    <ul>
+      <li><b class="opt">1</b>A cracked-glass texture sheet (transparent), so the cracks look painted, not drawn.</li>
+      <li><b class="opt">2</b>A frayed red thread with a knot (transparent, horizontal), to replace the drawn line in B.</li>
+      <li><b class="opt">3</b>A MAX "mended card" frame: a tarot border with red-filled cracks (transparent centre).</li>
+    </ul>
+    <p><strong>Code:</strong> small. The rank-up card already exists (ui.js, thread.js draws on it); this swaps its look in Equinox's CSS and adds a few lines per rank to link data.</p>
+    <div class="ask"><strong>Questions for Kat</strong><br>
+      1. A, B or C, or cracks + thread together?<br>
+      2. A line in their voice on every rank, or only on 5, 10 and 15?<br>
+      3. February's ranks (11-15): diamonds like here, or a whole different card colour?</div>
+  </div>
+</section>
+<script>
+(function () {
+  var P = '../../../assets/femc/', F = document.getElementById('F');
+  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var PEOPLE = {
+    haechan: { n: 'Haechan', arc: 'universe', home: 'haechan/neutral', face: 'haechan-equinox/', bg: 'iwatodaidorm-roof-night',
+      lines: ['Don’t make it weird. I just sat down.', 'You keep checking the door. I’m not going anywhere.', 'Same time tomorrow. I’m not asking.', 'Hey. Look at me. Still here.'] },
+    jungwon: { n: 'Jungwon', arc: 'hierophant', home: 'jungwon/neutral', face: 'jungwon-equinox/', bg: 'eqx-council-room-autumn',
+      lines: ['I made a list. You’re on it. Don’t read it.', 'You can say no to me. You never do.', 'I remember both of you. I like this one.', 'Stay where I can see you.'] },
+    yukari: { n: 'Yukari', arc: 'lovers', home: 'yukari/neutral', face: 'yukari-equinox/', bg: 'eqx-archery-range-autumn',
+      lines: ['You’re late. I saved you the good seat anyway.', 'Third year. We actually made it.', 'Text me when you’re home. Every time.', 'Okay, I’m crying. Don’t look.'] },
+    minji: { n: 'Minji', arc: 'moon', home: 'minji/neutral', face: 'minji-equinox/', bg: 'eqx-guesthouse-roof-summer',
+      lines: ['This place is so weird. You fit right in.', 'I was going to call. I chickened out.', 'Come here, your collar’s wrong.', 'You and me. Whatever world it is.'] },
+    akihiko: { n: 'Akihiko', arc: 'star', home: 'akihiko/neutral', face: 'akihiko-equinox/', bg: 'eqx-station-boxing-gym',
+      lines: ['You hit harder than last spring.', 'You still owe me a rematch. I’m counting.', 'Run with me tomorrow. Early.', 'Don’t make me say it twice.'] }
+  };
+  var FACE = ['neutral', 'happy', 'serious', 'happy'];
+  var who = 'haechan', rank = 1, sag = 1;
+  // fifteen cracks on a 100 x 140 card, one per rank
+  var CR = ['M50 0 L46 18 L52 30', 'M100 40 L82 46 L76 58', 'M0 90 L18 84 L24 96', 'M52 30 L40 44 L44 60', 'M76 58 L64 66 L66 80',
+    'M24 96 L36 104 L34 118', 'M44 60 L56 72 L52 88', 'M66 80 L58 92 L62 108', 'M34 118 L46 126 L44 140', 'M40 44 L22 50 L14 66',
+    'M52 88 L48 100 L56 112', 'M62 108 L78 116 L100 112', 'M14 66 L0 70', 'M56 112 L50 124 L60 140', 'M82 46 L94 22 L100 20'];
+  function lineFor(r) { return PEOPLE[who].lines[r >= 15 ? 3 : r >= 10 ? 2 : r >= 5 ? 1 : 0]; }
+  function paint(anim) {
+    var p = PEOPLE[who];
+    document.getElementById('tarot').src = P + 'tarot/' + p.arc + '.webp';
+    document.getElementById('arc').textContent = p.arc === 'hierophant' ? 'Hierophant' : p.arc.charAt(0).toUpperCase() + p.arc.slice(1);
+    document.getElementById('bg').src = P + 'bg/' + p.bg + '.webp';
+    document.getElementById('home').src = P + 'portraits/' + p.home + '.webp';
+    document.getElementById('pv').src = P + 'portraits/' + p.face + FACE[rank >= 15 ? 3 : rank >= 10 ? 2 : rank >= 5 ? 1 : 0] + '.webp';
+    document.getElementById('nm').textContent = p.n;
+    document.getElementById('rk').textContent = rank;
+    document.getElementById('who').textContent = p.n;
+    document.getElementById('say').textContent = lineFor(rank);
+    var pips = '';
+    for (var i = 1; i <= 15; i++) pips += '<i class="' + (i > 10 ? 'feb ' : '') + (i <= rank ? 'on ' : '') + (anim && i === rank ? 'just' : '') + '"></i>';
+    document.getElementById('pips').innerHTML = pips;
+    var s = '';
+    for (var c = 0; c < rank - 1 && c < 15; c++) s += '<path class="cr' + (rank > 10 ? ' red' : '') + (anim && c === rank - 2 ? ' new' : '') + '" d="' + CR[c] + '"/>';
+    document.getElementById('cracks').innerHTML = s;
+    F.classList.toggle('isMax', rank >= 15);
+    if (anim && !RM) { F.classList.remove('go'); void F.offsetWidth; F.classList.add('go'); }
+    tighten(anim);
+  }
+  // B: the thread from Solar's face to theirs; slack = 1 at rank 1, 0 at 15
+  function drawThread(k) {
+    var fr = F.getBoundingClientRect(), a = F.querySelector('.me').getBoundingClientRect(), b = document.getElementById('face').getBoundingClientRect();
+    var svg = document.getElementById('thread'); svg.setAttribute('viewBox', '0 0 ' + fr.width + ' ' + fr.height);
+    var x1 = a.left - fr.left + a.width / 2, y1 = a.top - fr.top + a.height / 2;
+    var x2 = b.left - fr.left + b.width * .36, y2 = b.top - fr.top + b.height * .86;
+    var mx = (x1 + x2) / 2, my = Math.max(y1, y2) + k * fr.height * .5 - (1 - k) * fr.height * .08;
+    var tp = document.getElementById('tp'); tp.setAttribute('d', 'M' + x1 + ' ' + y1 + ' Q' + mx + ' ' + my + ' ' + x2 + ' ' + y2);
+    var L = tp.getTotalLength(), g = '';
+    for (var i = 1; i < rank; i++) { var pt = tp.getPointAtLength(L * i / 15); g += '<circle cx="' + pt.x + '" cy="' + pt.y + '" r="' + (i > 10 ? 5 : 3.5) + '"/>'; }
+    document.getElementById('knots').innerHTML = g;
+  }
+  var raf;
+  function tighten(anim) {
+    var to = 1 - (rank - 1) / 14, from = sag; cancelAnimationFrame(raf);
+    if (!anim || RM) { sag = to; drawThread(sag); return; }
+    var t0 = performance.now();
+    (function step(t) { var u = Math.min(1, (t - t0) / 900); var e = 1 - Math.pow(1 - u, 3);
+      // overshoot: snaps a touch tighter, then settles
+      sag = from + (to - from) * e - Math.sin(u * Math.PI) * .08; drawThread(Math.max(0, sag)); if (u < 1) raf = requestAnimationFrame(step); else sag = to; })(t0);
+  }
+  function up() { if (rank < 15) { rank++; paint(true); } }
+  document.getElementById('up').addEventListener('click', up);
+  document.getElementById('reset').addEventListener('click', function () { rank = 1; sag = 1; paint(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') { up(); e.preventDefault(); } });
+  document.querySelectorAll('[data-v]').forEach(function (b) { b.addEventListener('click', function () {
+    document.querySelectorAll('[data-v]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    F.classList.remove('vA', 'vB', 'vC'); F.classList.add('v' + b.dataset.v); paint(true); }); });
+  document.querySelectorAll('[data-p]').forEach(function (b) { b.addEventListener('click', function () {
+    document.querySelectorAll('[data-p]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    who = b.dataset.p; paint(true); }); });
+  addEventListener('resize', function () { drawThread(sag); });
+  rank = 6; sag = 1 - 5 / 14; paint(false);
+})();
+</script>
+</body>
+</html>

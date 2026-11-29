@@ -3,31 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Equinox Ideas</title>
-<!-- DESIGN MOCKUPS ONLY (Nov 23 2026, overnight): ten ideas for Persona 3: Equinox that need Kat's decision before they're built.
-     Static pages, no build step; shared shell eqi.css. Spoiler-free: systems and moods only. Longer list: IDEAS.md in this folder. -->
+<title>Workbench Demos</title>
+<!-- Kat's mockup hub, Demos (Nov 29 2026; was "Open ideas", same URL). Every mockup in three tabs: New (waiting on Kat's yes / no /
+     pick), Current (approved: in the game or being built, even if waiting on art), Old (not picked / not in use). Tabs follow the
+     URL hash (#new, #current, #old); without JS all three show. Pages of built ideas live in built/, rejected ones in old/
+     (restored from git Nov 29, paths fixed), the old UI directions in ../equinox-ui/old/. Sorting comes from IDEAS.md.
+     Shared CSS: eqi.css + ../equinox-ui/hub.css; the thumbnails (tN / sN / uN) are below. Spoiler-free: systems and moods only. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
+<link rel="stylesheet" href="../equinox-ui/hub.css?v=1">
 <style>
-.grid { max-width: 1240px; margin: 0 auto; padding: 18px 16px 60px; display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 22px; }
-@media (max-width: 400px) { .grid { grid-template-columns: 1fr; } }
-.card { position: relative; display: block; text-decoration: none; background: var(--deep); border: 1px solid var(--blood); overflow: hidden; transition: transform .25s var(--tick), border-color .2s; }
-.card:hover, .card:focus-visible { transform: translateY(-4px) rotate(-.6deg); border-color: var(--red); }
-.card .pic { position: relative; height: 190px; overflow: hidden; background: var(--ink); }
-.card .pic img { position: absolute; }
-.card .pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 50%, var(--deep)); }
-.card .no { position: absolute; z-index: 2; left: 14px; top: 10px; font: italic 900 54px/1 var(--loud); color: transparent; -webkit-text-stroke: 1.5px var(--red2); }
-.card .txt { padding: 4px 18px 20px; }
-.card h2 { margin: 0; font: italic 900 32px/.95 var(--loud); text-transform: uppercase; color: var(--bone); }
-.card h2 span { color: var(--red); }
-.card p { margin: 8px 0 0; font-size: 15px; line-height: 1.45; color: #d9c9c3; }
-.card .q { display: inline-block; margin-top: 12px; padding: 5px 12px 4px 9px; background: var(--red); color: var(--ink); font: italic 800 14px/1 var(--loud); letter-spacing: .1em; text-transform: uppercase;
-  clip-path: polygon(0 0, 100% 0, 93% 100%, 0 100%); }
-/* thumbnails from existing art */
+/* tabs */
+.tabs { position: sticky; top: 0; z-index: 10; max-width: 1240px; margin: 0 auto; padding: 14px 16px 10px; display: flex; flex-wrap: wrap; gap: 10px; background: linear-gradient(var(--ink) 80%, transparent); }
+.tabs a { display: inline-flex; align-items: baseline; gap: 8px; padding: 9px 18px 8px 14px; text-decoration: none; font: italic 900 22px/1 var(--loud); letter-spacing: .06em; text-transform: uppercase; color: var(--bone); background: var(--deep); border: 1px solid var(--crim);
+  clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%); transition: background .15s, color .15s; }
+.tabs a small { font: 700 13px/1 var(--body); letter-spacing: .1em; color: var(--red2); }
+.tabs a[aria-current="true"] { background: var(--red); border-color: var(--red); color: var(--ink); }
+.tabs a[aria-current="true"] small { color: var(--ink); }
+.tabs a:hover { border-color: var(--red2); }
+.js section.tab { display: none; } .js section.tab.on { display: block; }
+section.tab > .lede { max-width: 1240px; margin: 6px auto 0; padding: 0 16px; color: #d9c9c3; font-size: 15px; }
+@media (max-width: 480px) { .tabs a { font-size: 18px; padding: 8px 14px 7px 11px; } }
+/* thumbnails from existing art (numbers = demo numbers) */
 .t1 img.a { height: 58%; left: 40%; top: 2%; } .t1 img.b { height: 58%; left: 40%; top: 60%; transform-origin: 50% 0; transform: scaleY(-.6) translateY(-100%); filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(4) brightness(.55); }
 .t1::after { display: none; } .t1 { background: radial-gradient(ellipse at 50% 60%, var(--clot), var(--ink) 70%) !important; } .t1 .wl { position: absolute; z-index: 1; left: 0; right: 0; top: 60%; height: 2px; background: var(--red2); box-shadow: 0 0 10px var(--red); }
-.t2 img { height: 100%; top: 10%; } .t2 img:nth-child(1) { left: 2%; } .t2 img:nth-child(2) { left: 21%; } .t2 img:nth-child(3) { left: 40%; } .t2 img:nth-child(4) { left: 59%; } .t2 img:nth-child(5) { left: 78%; }
+.t2 img { height: 100%; top: 10%; } .t2 img:nth-child(2) { left: 2%; } .t2 img:nth-child(3) { left: 21%; } .t2 img:nth-child(4) { left: 40%; } .t2 img:nth-child(5) { left: 59%; } .t2 img:nth-child(6) { left: 78%; }
 .t2 img { filter: saturate(.9) brightness(.9); }
 .t3 { background: linear-gradient(100deg, var(--bone) 50%, var(--ink) 50%) !important; }
 .t3 img.a { height: 170%; left: 4%; top: -10%; } .t3 img.b { height: 170%; right: 4%; top: -10%; }
@@ -56,17 +57,6 @@
 .t11 .p.a { left: 46%; border-color: var(--bone); } .t11 .p.b { left: 37%; } .t11 .p.c { left: 28%; border-color: var(--ash); } .t11 .p.d { left: 19%; border-color: var(--red2); }
 .t11 .ey { position: absolute; z-index: 1; right: 12%; top: 54%; width: 16px; height: 4px; background: radial-gradient(circle, #ff5a5f 0 2px, transparent 2.5px) 0 0 / 8px 4px; filter: drop-shadow(0 0 4px #ff2a2a); }
 .t11 i { position: absolute; z-index: 1; right: 8%; top: 16%; font: italic 700 14px/1 var(--body); color: var(--ash); }
-.t12 { background: radial-gradient(ellipse at 50% 90%, var(--clot), var(--ink) 70%) !important; }
-.t12 img { height: 92%; bottom: 0; } .t12 img.a { left: 22%; } .t12 img.b { left: 50%; opacity: .7; }
-.t12 .hl { position: absolute; z-index: 1; left: 0; right: 0; top: 14%; border-top: 2px solid var(--red2); box-shadow: 0 0 8px var(--red); }
-.t13 { background: #000 !important; } .t13 img.bg { width: 100%; height: 100%; object-fit: cover; filter: brightness(.35) saturate(.5); }
-.t13 .gl { position: absolute; z-index: 1; left: 0; right: 0; top: 78%; border-top: 2px solid var(--red); }
-.t13 .hl { position: absolute; z-index: 1; left: 0; right: 0; top: 34%; border-top: 1px dashed var(--bone); opacity: .7; }
-.t13 .p { position: absolute; z-index: 1; bottom: 22%; width: 18px; height: 72px; border: 2px solid var(--bone); border-radius: 9px 9px 3px 3px; background: #0b0304; } .t13 .p::before { content: ""; position: absolute; left: 0; top: -20px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid; border-color: inherit; background: #0b0304; }
-.t13 .p.a { left: 30%; } .t13 .p.b { left: 44%; height: 78px; border-color: var(--red2); } .t13 .p.c { left: 58%; height: 68px; border-color: var(--ash); }
-.more { max-width: 1240px; margin: 0 auto; padding: 0 16px 60px; color: var(--ash); font-size: 15px; }
-.more code { color: var(--bone); }
-/* Nov 27 2026 (night): cards 14-22 */
 .tn img.bg { width: 100%; height: 100%; object-fit: cover; }
 .t14 img.bg { filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(2.4) brightness(.45); }
 .t14 .face { position: absolute; z-index: 1; right: 12%; top: 22%; width: 92px; height: 92px; border-radius: 50%; border: 3px solid var(--red); background: url(../../assets/femc/portraits/haechan-equinox/neutral.webp) 50% 22% / 175% no-repeat var(--ink); }
@@ -79,107 +69,302 @@
 .t18 { background: radial-gradient(ellipse at 50% 40%, var(--clot), var(--ink) 70%) !important; } .t18 img { height: 200%; top: -10%; left: 50%; transform: translateX(-50%) rotate(-3deg); }
 .t19 img.bg { filter: sepia(.6) hue-rotate(-35deg) saturate(1.8) brightness(.55); } .t19 .door { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 3px; background: var(--red); box-shadow: 0 0 20px var(--red); }
 .t20 { background: radial-gradient(ellipse at 50% 60%, var(--clot), var(--ink) 70%) !important; } .t20 img { height: 120%; left: 50%; top: -6%; transform: translateX(-50%); filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(4) brightness(.6) contrast(1.3); }
-.t20 .moon { position: absolute; z-index: 1; right: 18px; top: 16px; width: 34px; height: 34px; border-radius: 50%; background: var(--red); box-shadow: 0 0 18px var(--red); }
+.t20 .moon { position: absolute; z-index: 1; right: 18px; top: 46px; width: 34px; height: 34px; border-radius: 50%; background: var(--red); box-shadow: 0 0 18px var(--red); }
 .t21 img.bg { filter: brightness(.32); } .t21::before { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse at 50% 100%, rgba(215, 16, 44, .45), transparent 60%); }
 .t21 img.p { height: 92%; bottom: 0; z-index: 2; } .t21 img.p.a { left: 18%; } .t21 img.p.b { left: 50%; }
 .t22 .marks { position: absolute; z-index: 1; left: 14px; bottom: 34px; display: flex; gap: 4px; } .t22 .marks i { width: 7px; height: 18px; background: var(--red); transform: skewX(-18deg); }
-/* cards 23-35 (Nov 28) */
-.t24 img.bg { filter: sepia(.7) hue-rotate(-35deg) saturate(1.7) brightness(.42); }
+.t23 img.bg { transform: rotate(-7deg) scale(1.2); filter: blur(4px) sepia(.7) hue-rotate(-35deg) saturate(1.6) brightness(.5); }
+.t24 img.bg, .t36 img.bg { filter: sepia(.7) hue-rotate(-35deg) saturate(1.7) brightness(.42); }
 .t25 img.bg { filter: sepia(.6) hue-rotate(-35deg) saturate(1.7) brightness(.45); }
-.t26 img.bg { filter: sepia(.6) hue-rotate(-35deg) saturate(1.7) brightness(.45); }
-.t28 img.bg { filter: sepia(.6) hue-rotate(-35deg) saturate(1.7) brightness(.45); }
+.t26 img.bg, .t27 img.bg, .t28 img.bg { filter: sepia(.6) hue-rotate(-35deg) saturate(1.7) brightness(.45); }
+.t29 img.bg { object-position: center 40%; filter: brightness(.8); }
 .t30 img.bg { object-fit: contain; filter: drop-shadow(0 0 20px rgba(215,16,44,.5)); }
-.t36 img.bg { filter: sepia(.7) hue-rotate(-35deg) saturate(1.7) brightness(.42); }
+.t31 img.bg { filter: brightness(.6); }
+.t32 img.bg { filter: brightness(.4) sepia(.5) hue-rotate(-30deg); }
+.t33 img.bg { object-fit: contain; filter: grayscale(1) sepia(1) hue-rotate(-38deg) saturate(3) brightness(.8); }
+.t34 img.bg { object-position: center 60%; filter: brightness(.7); }
+.t35 img.bg { filter: brightness(.35) sepia(.4) hue-rotate(-25deg); }
 .t37 img.bg { filter: sepia(.55) hue-rotate(-35deg) saturate(1.6) brightness(.42); }
 .t38 img.bg { object-position: center 55%; filter: brightness(.5); }
 .t39 img.bg { filter: brightness(.35); }
 .t40 img.bg { filter: brightness(.38); }
 .t41 img.bg { filter: brightness(.6); }
+/* the Equilux look and the four old UI directions */
+.u0 { background: conic-gradient(from 200deg at 50% 100%, var(--bone) 0 140deg, var(--blood) 140deg 360deg) !important; }
+.u0 .hand { position: absolute; z-index: 1; left: 50%; bottom: 0; width: 4px; height: 150px; margin-left: -2px; background: var(--red); transform-origin: 50% 100%; transform: rotate(-20deg); box-shadow: 0 0 10px var(--red); }
+.u0 .w { position: absolute; z-index: 1; left: 0; right: 0; top: 34%; text-align: center; font: italic 900 46px/1 var(--loud); text-transform: uppercase; color: var(--ink); mix-blend-mode: difference; filter: invert(1); }
+.u1 { background: linear-gradient(90deg, #f4ede8 50%, #0e0709 50%) !important; } .u1 .seam { position: absolute; z-index: 1; left: 50%; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: #ff4f9e; box-shadow: 0 0 12px #ff4f9e; }
+.u2 { background: linear-gradient(#070204, #2a0509) !important; } .u2 .water { position: absolute; z-index: 1; left: 0; right: 0; top: 58%; height: 2px; background: #ffd9e0; box-shadow: 0 0 10px #ff3b6b; }
+.u2 .rule { position: absolute; z-index: 1; right: 14px; top: 12px; bottom: 12px; width: 8px; background: repeating-linear-gradient(#c8102e 0 2px, transparent 2px 12px); }
+.u3 { background: #f5ece4 repeating-linear-gradient(transparent 0 22px, rgba(138, 125, 120, .3) 22px 23px) !important; } .u3::after { display: none; }
+.u3 .thr { position: absolute; z-index: 1; left: 8%; right: 8%; top: 48%; height: 3px; background: #e8336d; border-radius: 3px; transform: rotate(-6deg); box-shadow: 0 1px 0 rgba(0, 0, 0, .2); }
+.u4 { background: radial-gradient(ellipse at 50% 30%, #2a2226, #0b0809 70%) !important; }
+.u4 .chrome { position: absolute; z-index: 1; left: 0; right: 0; top: 30%; text-align: center; font: 700 34px/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; background: linear-gradient(#fff, #f6e8ee 38%, #8d7a82 50%, #f1dce4 62%, #fff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ux .lbl { position: absolute; z-index: 2; left: 14px; bottom: 30px; font: italic 900 30px/1 var(--loud); text-transform: uppercase; color: var(--red2); text-shadow: 0 2px 8px rgba(0, 0, 0, .6); }
+/* Solstice and epilogue pages */
+.sx img.bg { width: 100%; height: 100%; object-fit: cover; }
+.s1 { background: #14070f !important; } .s1 .sl { position: absolute; left: -10%; right: 40%; top: 36%; height: 42px; background: #ff4f9e; transform: skewX(-20deg) rotate(-4deg); }
+.s1 img.f { height: 100%; right: 6%; bottom: 0; z-index: 1; }
+.s2 { background: linear-gradient(90deg, #4a1838, #14070f 30%, #14070f 70%, #4a1838) !important; } .s2 img.f { height: 112%; left: 50%; top: 4%; transform: translateX(-50%); }
+.s3 img.bg { object-position: 60% 20%; filter: brightness(.8); }
+.s4 img.bg, .s5 img.bg, .s6 img.bg { filter: brightness(.55); }
+.s7 img.bg { filter: brightness(.55) saturate(.7); }
+.s7 .cards { position: absolute; z-index: 1; left: 14%; right: 14%; top: 26%; display: flex; gap: 10px; } .s7 .cards i { flex: 1; height: 70px; background: rgba(255, 79, 158, .85); transform: skewX(-12deg); } .s7 .cards i:nth-child(2) { background: #fff4f9; }
 </style>
+<script>document.documentElement.className += ' js';</script>
 </head>
 <body>
 <header class="top">
-  <a class="back" href="../equinox-ui/">‹ Equinox UI looks</a>
-  <span class="kick">Persona 3: Equinox · ideas for Kat</span>
-  <h1>Open <span>ideas</span></h1>
-  <p>Mockups of things that need your yes, no or pick before they're built. Each page has a working demo and your picks so far (what's still open, and what's waiting on art). Built ideas come off this page. New: 36-41. No story on any of them: systems and moods only.</p>
+  <a class="back" href="../equinox-ui/">‹ Hub</a>
+  <span class="kick">Workbench · demos</span>
+  <h1>All the <span>demos</span></h1>
+  <p>Every mockup, sorted by where it stands. New ones wait on your yes, no or pick. Current ones are in the game or being built (some waiting on art). Old ones weren't picked or aren't used any more, kept so you can still open them. No story on any of them: systems and moods only.</p>
 </header>
-<nav class="grid">
-  <a class="card" href="stage.html">
-    <div class="pic t2"><span class="no">2</span>
-      <img src="../../assets/femc/portraits/chaewon/happy.webp" alt=""><img src="../../assets/femc/portraits/sakura/happy.webp" alt=""><img src="../../assets/femc/portraits/yunjin-equinox/happy.webp" alt=""><img src="../../assets/femc/portraits/kazuha/happy.webp" alt=""><img src="../../assets/femc/portraits/eunchae/happy.webp" alt=""></div>
-    <div class="txt"><h2>The <span>stage</span></h2><p>LE SSERAFIM's performances on the booth rhythm game, set on a red stage with a crowd.</p><span class="q">Kat: Solar on stage · where it fits can wait</span></div>
-  </a>
-  <a class="card" href="album.html">
-    <div class="pic t5"><span class="no">5</span><img src="../../assets/femc/cg/eqx-breakfast.webp" alt=""></div>
-    <div class="txt"><h2>Photos that <span>develop wrong</span></h2><p>Equinox's memory cards as stained instant photos that change after you've kept them.</p><span class="q">Kat: loved it · eerie photos as new art</span></div>
-  </a>
-  <a class="card" href="battle-sizes.html">
-    <div class="pic t12"><span class="no">12</span><i class="hl"></i><img class="b" src="../../assets/femc/equinox/art/poses/solar-pose-0.webp" alt=""><img class="a" src="../../assets/femc/equinox/art/poses/haechan-pose-0.webp" alt=""></div>
-    <div class="txt"><h2>Battle <span>sizes</span></h2><p>A tool, not an idea: every fighter's battle body on a Well floor beside Solar, with size, place and hand point to fix, and a line-up of all 16.</p><span class="q">Kat: fix anyone who looks off · Copy for Claude</span></div>
-  </a>
-  <a class="card" href="walk-sizes.html">
-    <div class="pic t13"><span class="no">13</span><img class="bg" src="../../assets/femc/bg/eq-well-2.webp" alt=""><i class="hl"></i><i class="gl"></i><span class="p a"></span><span class="p b"></span><span class="p c"></span></div>
-    <div class="txt"><h2>Walk <span>sizes</span></h2><p>A tool for the Well's side-on walk art: everyone in a row on one ground line beside Solar, every sheet playable frame by frame, with size, height, mirror and speed to fix. Stand-in figures until the sheets are cut.</p><span class="q">Kat: when the walk sheets come · Copy for Claude</span></div>
-  </a>
-
-  <a class="card" href="bond-latenight.html">
-    <div class="pic tn t19"><span class="no">19</span><img class="bg" src="../../assets/femc/bg/iwatodaidorm-laundryroom-night.webp" alt=""><i class="door"></i></div>
-    <div class="txt"><h2>One <span>a.m.</span></h2><p>Late night as a place: who's awake at 1 a.m., as a cut-away of every room or a hallway with light under the doors. Knock, find people in the laundry room, the kitchen or on the roof; 3:00 means bed.</p><span class="q">Kat picked the cut-away · waiting on art (section 45)</span></div>
-  </a>
-  <a class="card" href="battle-fullmoon.html">
-    <div class="pic tn t20"><span class="no">20</span><img src="../../assets/femc/battle/art/shadows/hanged-man-shadow.webp" alt=""><i class="moon"></i></div>
-    <div class="txt"><h2>Full moon <span>cards</span></h2><p>Before each full-moon fight: the moon fills red, the navigator cuts in with one line, a painted splash of the boss rises and its name lands: slammed, bled in like ink, or gathered out of whispers.</p><span class="q">Kat picked slam, bleed for the worst · waiting on art (section 45)</span></div>
-  </a>
-  <a class="card" href="well-saferoom.html">
-    <div class="pic tn t21"><span class="no">21</span><img class="bg" src="../../assets/femc/bg/eq-well-2.webp" alt=""><img class="p a" src="../../assets/femc/portraits/solar-equinox/happy.webp" alt=""><img class="p b" src="../../assets/femc/portraits/haechan-equinox/smirk.webp" alt=""></div>
-    <div class="txt"><h2>The safe <span>room</span></h2><p>A quiet room in the Well where the party sits round the lantern; you choose who sits next to whom. Neighbours talk, and Solar's talks change with link rank. Each talk steadies the lantern.</p><span class="q">Kat picked lantern, then backs to the wall deeper · waiting on art (section 45)</span></div>
-  </a>
-  <a class="card" href="life-lasttrain.html">
-    <div class="pic tn t24"><span class="no">24</span><img class="bg" src="../../assets/femc/bg/train-car-inside.webp" alt=""></div>
-    <div class="txt"><h2>The last <span>train</span></h2><p>Coming home late from Port Island: the town in the window, the stops ticking toward midnight. Talk, look out, lean on someone; lean too long and she sleeps past her stop.</p><span class="q">Kat: yes, but rare · 10+ scenes each, more for romances, animated (take two: 36)</span></div>
-  </a>
-  <a class="card" href="life-lunch.html">
-    <div class="pic tn t25"><span class="no">25</span><img class="bg" src="../../assets/femc/bg/iwatodaidorm-kitchen-night.webp" alt=""></div>
-    <div class="txt"><h2>Two <span>lunches</span></h2><p>Pack a bento at night from what's in the fridge, pick the note for the lid, and at noon they open it on the roof. What they love or won't touch goes on their card.</p><span class="q">Kat: maybe · a cooking minigame, if it can be made worth it</span></div>
-  </a>
-  <a class="card" href="bond-seen.html">
-    <div class="pic tn t26"><span class="no">26</span><img class="bg" src="../../assets/femc/bg/eqx-cafe-terrace-evening.webp" alt=""></div>
-    <div class="txt"><h2>Seen <span>together</span></h2><p>Dating more than one person in a small town: places have regulars, another romance walks in mid-date, or a friend's photo travels through the group chats by morning.</p><span class="q">Kat: maybe · interesting, but could make romances frustrating</span></div>
-  </a>
-  <a class="card" href="bond-lives.html">
-    <div class="pic tn t28"><span class="no">28</span><img class="bg" src="../../assets/femc/bg/kirijo-guesthouse-roof-night.webp" alt=""></div>
-    <div class="txt"><h2>Both <span>lives</span></h2><p>People who remember the other lives: when a line belongs to Syracuse, Incheon or Seoul, their face from that world fades in over this one, and Solar chooses which of her answers.</p><span class="q">Kat: yes · answers change with choices and the imported ending (see 37)</span></div>
-  </a>
-  <a class="card" href="well-firstsight.html">
-    <div class="pic tn t30"><span class="no">30</span><img class="bg" src="../../assets/femc/battle/art/shadows/eqx-worn-mask.webp" alt=""></div>
-    <div class="txt"><h2>First <span>sighting</span></h2><p>The first time the party meets a kind of Shadow, someone has to find it: the light sweeps past it, a camera flash catches it closer, or the warning comes too late. Then its name.</p><span class="q">Kat: SO GOOD · the sweep · more like this (38-41)</span></div>
-  </a>
-  <a class="card" href="life-lasttrain-2.html">
-    <div class="pic tn t36"><span class="no">36</span><img class="bg" src="../../assets/femc/bg/train-car-inside.webp" alt=""></div>
-    <div class="txt"><h2>The last train, <span>take two</span></h2><p>The ride home as a short animated film that only plays on certain nights. Every main link has 10 or more versions and romances more, unlocked by rank, month, weather, a choice or the world Solar came from.</p><span class="q">Kat: camera A, B or C · rare or very rare</span></div>
-  </a>
-  <a class="card" href="bond-answers.html">
-    <div class="pic tn t37"><span class="no">37</span><img class="bg" src="../../assets/femc/bg/eqx-station-steps-night.webp" alt=""></div>
-    <div class="txt"><h2>Her other <span>answers</span></h2><p>Someone asks an everyday question, and Solar's answers change with what she's done: the world she came from, earlier choices, rank and Courage. Each answer can say why it's there.</p><span class="q">Kat: show the why-tags, and hide or grey locked answers</span></div>
-  </a>
-  <a class="card" href="well-headcount.html">
-    <div class="pic tn t38"><span class="no">38</span><img class="bg" src="../../assets/femc/bg/eqx-well-steps.webp" alt=""></div>
-    <div class="txt"><h2>The <span>headcount</span></h2><p>Before the stairs the party counts off by name, a card over each head. Tonight the count doesn't come out right.</p><span class="q">Kat: too many, too few, or the echo</span></div>
-  </a>
-  <a class="card" href="well-lightsout.html">
-    <div class="pic tn t39"><span class="no">39</span><img class="bg" src="../../assets/femc/bg/eqx-well-office-floor.webp" alt=""></div>
-    <div class="txt"><h2>Lights <span>out</span></h2><p>The lantern dies mid-floor and only Solar's phone is left. Sweep it yourself to find the way down, and something that wasn't there.</p><span class="q">Kat: second pass, battery, or someone else's light</span></div>
-  </a>
-  <a class="card" href="well-footsteps.html">
-    <div class="pic tn t40"><span class="no">40</span><img class="bg" src="../../assets/femc/bg/eqx-well-lockers.webp" alt=""></div>
-    <div class="txt"><h2>It stops when <span>you stop</span></h2><p>Hold to walk a Well corridor. Something behind the party keeps their pace, and when they stop it takes one more step.</p><span class="q">Kat: one more step, closer every time, or from ahead</span></div>
-  </a>
-  <a class="card" href="well-photo.html">
-    <div class="pic tn t41"><span class="no">41</span><img class="bg" src="../../assets/femc/bg/eqx-well-rest-stop.webp" alt=""></div>
-    <div class="txt"><h2>The <span>photo</span></h2><p>Solar takes a picture of the party for the album: three, two, one, flash. The review screen shows someone who isn't in the room.</p><span class="q">Kat: behind them, one more in line, or closer each time</span></div>
-  </a>
+<nav class="tabs" aria-label="Demo groups">
+  <a href="#new" data-tab="new">New <small>7</small></a>
+  <a href="#current" data-tab="current">Current <small>28</small></a>
+  <a href="#old" data-tab="old">Old <small>16</small></a>
 </nav>
-<p class="more">More ideas, one or two lines each, are in <code>mockups/equinox-ideas/IDEAS.md</code>.</p>
+
+<section class="tab" id="new">
+  <p class="lede">Waiting on you: a yes, a no, or a pick between versions.</p>
+  <div class="grid">
+    <a class="card" href="life-lasttrain-2.html">
+      <div class="pic tn t36"><span class="no">36</span><img class="bg" src="../../assets/femc/bg/train-car-inside.webp" alt=""></div>
+      <div class="txt"><h2>The last train, <span>take two</span></h2><p>The ride home as a short animated film that only plays on certain nights. Every main link has 10 or more versions and romances more, unlocked by rank, month, weather, a choice or the world Solar came from.</p><span class="q">Kat: camera A, B or C · rare or very rare</span></div>
+    </a>
+    <a class="card" href="bond-answers.html">
+      <div class="pic tn t37"><span class="no">37</span><img class="bg" src="../../assets/femc/bg/eqx-station-steps-night.webp" alt=""></div>
+      <div class="txt"><h2>Her other <span>answers</span></h2><p>Someone asks an everyday question, and Solar's answers change with what she's done: the world she came from, earlier choices, rank and Courage. Each answer can say why it's there.</p><span class="q">Kat: show the why-tags, and hide or grey locked answers</span></div>
+    </a>
+    <a class="card" href="well-headcount.html">
+      <div class="pic tn t38"><span class="no">38</span><img class="bg" src="../../assets/femc/bg/eqx-well-steps.webp" alt=""></div>
+      <div class="txt"><h2>The <span>headcount</span></h2><p>Before the stairs the party counts off by name, a card over each head. Tonight the count doesn't come out right.</p><span class="q">Kat: too many, too few, or the echo</span></div>
+    </a>
+    <a class="card" href="well-photo.html">
+      <div class="pic tn t41"><span class="no">41</span><img class="bg" src="../../assets/femc/bg/eqx-well-rest-stop.webp" alt=""></div>
+      <div class="txt"><h2>The <span>photo</span></h2><p>Solar takes a picture of the party for the album: three, two, one, flash. The review screen shows someone who isn't in the room.</p><span class="q">Kat: behind them, one more in line, or closer each time</span></div>
+    </a>
+    <a class="card" href="life-lunch.html">
+      <div class="pic tn t25"><span class="no">25</span><img class="bg" src="../../assets/femc/bg/iwatodaidorm-kitchen-night.webp" alt=""><span class="chip">Maybe</span></div>
+      <div class="txt"><h2>Two <span>lunches</span></h2><p>Pack a bento at night from what's in the fridge, pick the note for the lid, and at noon they open it on the roof. What they love or won't touch goes on their card.</p><span class="q dim">Kat: maybe · a cooking minigame, if it can be made worth it</span></div>
+    </a>
+    <a class="card" href="bond-seen.html">
+      <div class="pic tn t26"><span class="no">26</span><img class="bg" src="../../assets/femc/bg/eqx-cafe-terrace-evening.webp" alt=""><span class="chip">Maybe</span></div>
+      <div class="txt"><h2>Seen <span>together</span></h2><p>Dating more than one person in a small town: places have regulars, another romance walks in mid-date, or a friend's photo travels through the group chats by morning.</p><span class="q dim">Kat: maybe · interesting, but could make romances frustrating</span></div>
+    </a>
+    <a class="card" href="../solstice-ui/goout.html">
+      <div class="pic sx s7"><img class="bg" src="../../assets/femc/bg/city.webp" alt=""><span class="cards"><i></i><i></i><i></i></span><span class="chip">Solstice</span></div>
+      <div class="txt"><h2>Go Out <span>restyles</span></h2><p>Three looks for the Go Out map and the area view in Solstice's pink and black: a Reload-style list, cards on a slant, or a city map.</p><span class="q">Kat: A, B or C</span></div>
+    </a>
+  </div>
+</section>
+
+<section class="tab" id="current">
+  <p class="lede">Yes from you: in the game already, or being built (some waiting on art). Built ones open their original demo; the game's version may have moved on.</p>
+  <h2 class="sub">Equinox</h2>
+  <div class="grid">
+    <a class="card" href="well-lightsout.html">
+      <div class="pic tn t39"><span class="no">39</span><img class="bg" src="../../assets/femc/bg/eqx-well-office-floor.webp" alt=""><span class="chip b">Yes · Nov 29</span></div>
+      <div class="txt"><h2>Lights <span>out</span></h2><p>The lantern dies mid-floor and only Solar's phone is left. Sweep it yourself to find the way down, and something that wasn't there.</p><span class="q">Kat: yes · all three, as rare random events</span></div>
+    </a>
+    <a class="card" href="well-footsteps.html">
+      <div class="pic tn t40"><span class="no">40</span><img class="bg" src="../../assets/femc/bg/eqx-well-lockers.webp" alt=""><span class="chip b">Yes · Nov 29</span></div>
+      <div class="txt"><h2>It stops when <span>you stop</span></h2><p>Hold to walk a Well corridor. Something behind the party keeps their pace, and when they stop it takes one more step.</p><span class="q">Kat: yes · a few times a year</span></div>
+    </a>
+    <a class="card" href="well-saferoom.html">
+      <div class="pic tn t21"><span class="no">21</span><img class="bg" src="../../assets/femc/bg/eq-well-2.webp" alt=""><img class="p a" src="../../assets/femc/portraits/solar-equinox/happy.webp" alt=""><img class="p b" src="../../assets/femc/portraits/haechan-equinox/smirk.webp" alt=""><span class="chip b">Built</span></div>
+      <div class="txt"><h2>The safe <span>room</span></h2><p>A quiet room in the Well where the party sits round the lantern; you choose who sits next to whom. Neighbours talk, and Solar's talks change with link rank. Each talk steadies the lantern.</p><span class="q">Kat picked lantern, then backs to the wall deeper</span></div>
+    </a>
+    <a class="card" href="well-firstsight.html">
+      <div class="pic tn t30"><span class="no">30</span><img class="bg" src="../../assets/femc/battle/art/shadows/eqx-worn-mask.webp" alt=""><span class="chip">Being built</span></div>
+      <div class="txt"><h2>First <span>sighting</span></h2><p>The first time the party meets a kind of Shadow, someone has to find it: the light sweeps past it, a camera flash catches it closer, or the warning comes too late. Then its name.</p><span class="q">Kat: SO GOOD · the sweep</span></div>
+    </a>
+    <a class="card" href="bond-lives.html">
+      <div class="pic tn t28"><span class="no">28</span><img class="bg" src="../../assets/femc/bg/kirijo-guesthouse-roof-night.webp" alt=""><span class="chip">Being built</span></div>
+      <div class="txt"><h2>Both <span>lives</span></h2><p>People who remember the other lives: when a line belongs to Syracuse, Incheon or Seoul, their face from that world fades in over this one, and Solar chooses which of her answers.</p><span class="q">Kat: yes · answers change with choices and the imported ending (37 is New)</span></div>
+    </a>
+    <a class="card" href="life-lasttrain.html">
+      <div class="pic tn t24"><span class="no">24</span><img class="bg" src="../../assets/femc/bg/train-car-inside.webp" alt=""><span class="chip">Being built</span></div>
+      <div class="txt"><h2>The last <span>train</span></h2><p>Coming home late from Port Island: the town in the window, the stops ticking toward midnight. Talk, look out, lean on someone; lean too long and she sleeps past her stop.</p><span class="q">Kat: yes, but rare · 10+ scenes each (take two, 36, is New)</span></div>
+    </a>
+    <a class="card" href="bond-latenight.html">
+      <div class="pic tn t19"><span class="no">19</span><img class="bg" src="../../assets/femc/bg/iwatodaidorm-laundryroom-night.webp" alt=""><i class="door"></i><span class="chip">Waiting on art</span></div>
+      <div class="txt"><h2>One <span>a.m.</span></h2><p>Late night as a place: who's awake at 1 a.m., as a cut-away of every room or a hallway with light under the doors. Knock, find people in the laundry room, the kitchen or on the roof; 3:00 means bed.</p><span class="q">Kat picked the cut-away · art section 45</span></div>
+    </a>
+    <a class="card" href="battle-fullmoon.html">
+      <div class="pic tn t20"><span class="no">20</span><img src="../../assets/femc/battle/art/shadows/hanged-man-shadow.webp" alt=""><i class="moon"></i><span class="chip">Waiting on art</span></div>
+      <div class="txt"><h2>Full moon <span>cards</span></h2><p>Before each full-moon fight: the moon fills red, the navigator cuts in with one line, a painted splash of the boss rises and its name lands: slammed, bled in like ink, or gathered out of whispers.</p><span class="q">Kat picked slam, bleed for the worst · art section 45</span></div>
+    </a>
+    <a class="card" href="stage.html">
+      <div class="pic t2"><span class="no">2</span><img src="../../assets/femc/portraits/chaewon/happy.webp" alt=""><img src="../../assets/femc/portraits/sakura/happy.webp" alt=""><img src="../../assets/femc/portraits/yunjin-equinox/happy.webp" alt=""><img src="../../assets/femc/portraits/kazuha/happy.webp" alt=""><img src="../../assets/femc/portraits/eunchae/happy.webp" alt=""><span class="chip">Yes</span></div>
+      <div class="txt"><h2>The <span>stage</span></h2><p>LE SSERAFIM's performances on the booth rhythm game, set on a red stage with a crowd.</p><span class="q">Kat: Solar on stage · where it fits can wait</span></div>
+    </a>
+    <a class="card" href="album.html">
+      <div class="pic t5"><span class="no">5</span><img src="../../assets/femc/cg/eqx-breakfast.webp" alt=""><span class="chip">Waiting on art</span></div>
+      <div class="txt"><h2>Photos that <span>develop wrong</span></h2><p>Equinox's memory cards as stained instant photos that change after you've kept them.</p><span class="q">Kat: loved it · eerie photos as new art</span></div>
+    </a>
+    <a class="card" href="built/bond-rankup.html">
+      <div class="pic tn t17"><span class="no">17</span><i class="sl"></i><img class="a" src="../../assets/femc/tarot/universe.webp" alt=""><img class="b" src="../../assets/femc/portraits/haechan-equinox/neutral.webp" alt=""><span class="chip b">Built</span></div>
+      <div class="txt"><h2>Rank <span>up</span></h2><p>Equinox's rank-up: their card cracks a little more each rank, a red thread pulls tight and knots, or their face flickers between both lives.</p><span class="q">Built Nov 28 · in the game</span></div>
+    </a>
+    <a class="card" href="built/bond-phone.html">
+      <div class="pic tn t18"><span class="no">18</span><img src="../../assets/femc/equinox/art/phone-open.webp" alt=""><span class="chip b">Built</span></div>
+      <div class="txt"><h2>After <span>midnight</span></h2><p>The flip phone's own apps: Photos (the year by month), a Voicemail box, Calls. In the Dark Hour the screen goes red and the clock reads —:—.</p><span class="q">Built Nov 28 · in the game</span></div>
+    </a>
+    <a class="card" href="built/battle-clock.html">
+      <div class="pic t7"><span class="no">7</span><img class="b" src="../../assets/femc/equinox/art/personas/haenim.webp?v=1" alt=""><img class="a" src="../../assets/femc/equinox/art/clockface.webp" alt=""><span class="ph">XII</span><span class="chip b">Built</span></div>
+      <div class="txt"><h2>The <span>clock</span></h2><p>Turn order as a 12-hour dial: actions cost hours, and passing XII flips the field between day and night.</p><span class="q">Built Nov 28 · big fights only</span></div>
+    </a>
+    <a class="card" href="built/battle-thread.html">
+      <div class="pic t8"><span class="no">8</span><i class="th"></i><img class="a" src="../../assets/femc/portraits/solar-equinox/serious.webp" alt=""><img class="b" src="../../assets/femc/portraits/haechan-equinox/serious.webp" alt=""><span class="chip b">Built</span></div>
+      <div class="txt"><h2>The <span>thread</span></h2><p>Threads between fighters, as strong as their link: follow-ups, covers, and Hold On, which frays the thread.</p><span class="q">Built Nov 28 · Solar's links only</span></div>
+    </a>
+    <a class="card" href="built/well-map.html">
+      <div class="pic t4"><span class="no">4</span><img src="../../assets/femc/bg/eq-well-2.webp" alt=""><span class="chip b">Built</span></div>
+      <div class="txt"><h2>The descent <span>map</span></h2><p>The Well's hub and teleport screen as a shaft, with a lantern on a rope.</p><span class="q">Built Nov 28 · the Teleport screen · unreached = darkness</span></div>
+    </a>
+    <a class="card" href="built/reflections.html">
+      <div class="pic t1"><span class="no">1</span><i class="wl"></i><img class="a" src="../../assets/femc/battle/art/poses/haechan-pose-0.webp" alt=""><img class="b" src="../../assets/femc/battle/art/poses/haechan-pose-0.webp" alt=""><span class="chip b">Built</span></div>
+      <div class="txt"><h2>Reflection <span>rooms</span></h2><p>Well rooms where the enemies are the party's own reflections, and they ask before they fight.</p><span class="q">Built · B, even creepier · new art</span></div>
+    </a>
+    <a class="card" href="built/duo.html">
+      <div class="pic t3"><span class="no">3</span><img class="a" src="../../assets/femc/equinox/art/personas/haenim.webp?v=1" alt=""><img class="b" src="../../assets/femc/equinox/art/personas/dalnim.webp?v=1" alt=""><span class="chip b">Built</span></div>
+      <div class="txt"><h2>Sun <span>and moon</span></h2><p>The duo attack's cut-in for Haenim and Dalnim, ending in an eclipse.</p><span class="q">Built · C, the clock face with them in it</span></div>
+    </a>
+    <a class="card" href="built/ledger.html">
+      <div class="pic t6"><span class="no">6</span><div class="lines"></div><span class="chip b">Built</span></div>
+      <div class="txt"><h2>The sign-out <span>book</span></h2><p>A save screen inside the world, where overwritten saves are crossed out, never erased.</p><span class="q">Built · your favourite · the save screen</span></div>
+    </a>
+    <a class="card" href="built/well-walk.html">
+      <div class="pic t11"><span class="no">11</span><span class="cn"></span><i>…thirty-four…</i><span class="gl"></span><span class="p d"></span><span class="p c"></span><span class="p b"></span><span class="p a"></span><span class="ey"></span><span class="chip b">Built</span></div>
+      <div class="txt"><h2>Walk <span>the Well</span></h2><p>The Well side-on: Solar leads the party down a shaft by phone light, ladders, drops and jumps, Shadows as eyes at the light's edge.</p><span class="q">Built · walk sheets still to come</span></div>
+    </a>
+    <a class="card" href="built/well-descent.html">
+      <div class="pic t9"><span class="no">9</span><span class="lt"></span><i class="x">drip. … drip.</i><i class="y">…thirty-four…</i><i class="z">step. step.</i><span class="chip b">Built</span></div>
+      <div class="txt"><h2>Down in <span>the dark</span></h2><p>Walking a Well floor by phone light, finding rooms by sound. Folded into Walk the Well.</p><span class="q">Built · part of Walk the Well</span></div>
+    </a>
+    <a class="card" href="built/well-dread.html">
+      <div class="pic t10"><span class="no">10</span><img src="../../assets/femc/bg/eqx-well-lockers.webp" alt=""><i class="fg"></i><i class="m"></i><span class="chip b">Built</span></div>
+      <div class="txt"><h2>The <span>dread</span></h2><p>Something follows you down. As dread rises the screen goes wrong: misprints, faces turned away, a lying map.</p><span class="q">Built · part of Walk the Well</span></div>
+    </a>
+    <a class="card" href="../equinox-ui/equilux.html">
+      <div class="pic ux u0"><i class="hand"></i><span class="w">Equilux</span><span class="chip b">The look</span></div>
+      <div class="txt"><h2><span>Equilux</span></h2><p>Equinox's whole look: the 24-hour clock as the signature, blood red and black, title, field menu, dialogue, battle commands and time passing.</p><span class="q">Your mix · the game's UI</span></div>
+    </a>
+  </div>
+  <h2 class="sub">Solstice and the epilogues</h2>
+  <div class="grid">
+    <a class="card" href="../solstice-ui/">
+      <div class="pic sx s1"><i class="sl"></i><img class="f" src="../../assets/femc/portraits/solar/happy.webp" alt=""><span class="chip b">Built</span></div>
+      <div class="txt"><h2>Solstice <span>UI</span></h2><p>The Reload-style restyle: ghost words, slanted lists, the selection slash, paper tags. The game uses the shapes in its own pink and black.</p><span class="q">Built Oct 31 · pink and black, not this page's colours</span></div>
+    </a>
+    <a class="card" href="../wardrobe/">
+      <div class="pic sx s2"><img class="f" src="../../assets/femc/profile/solar-poses/arms-crossed.webp" alt=""><span class="chip b">Built</span></div>
+      <div class="txt"><h2>Fitting <span>room</span></h2><p>The Wardrobe as a fitting room: tabs per character, the booth with a curtain, poses and reactions to each outfit.</p><span class="q">Built Nov 4 · in the game</span></div>
+    </a>
+    <a class="card" href="../boutique/">
+      <div class="pic sx s3"><img class="bg" src="../../assets/femc/game/art/banners/bloom.webp" alt=""><span class="chip b">Built</span></div>
+      <div class="txt"><h2>The <span>Boutique</span></h2><p>The outfit gacha, P5X style: a banner list, a big splash, calling-card pulls.</p><span class="q">Built Nov 4 · in the game</span></div>
+    </a>
+    <a class="card" href="../minigames/">
+      <div class="pic sx s4"><img class="bg" src="../../assets/femc/bg/epi-r-esports-lab.webp" alt=""><span class="chip b">In the story</span></div>
+      <div class="txt"><h2>Epilogue <span>minigames</span></h2><p>Every minigame to try on its own: the booth, dumplings, listen, the mix, Hold On, the party games and more.</p><span class="q">In the epilogues · a few still demo-only</span></div>
+    </a>
+    <a class="card" href="../minigames/regionals.html">
+      <div class="pic sx s5"><img class="bg" src="../../assets/femc/bg/epi-r-regionals.webp" alt=""><span class="chip b">In the story</span></div>
+      <div class="txt"><h2><span>Regionals</span></h2><p>Best of three as Solar on her team: keep the team up, take the point, throw kunai when you can.</p><span class="q">In the Runners epilogue · your art</span></div>
+    </a>
+    <a class="card" href="../minigames/support.html">
+      <div class="pic sx s6"><img class="bg" src="../../assets/femc/bg/epi-r-regionals-green-room.webp" alt=""><span class="chip b">In the story</span></div>
+      <div class="txt"><h2>Regionals: <span>support</span></h2><p>Keep the team alive for seventy seconds: throw healing charms, ring the bell at the callout.</p><span class="q">In the Runners epilogue</span></div>
+    </a>
+  </div>
+</section>
+
+<section class="tab" id="old">
+  <p class="lede">Not picked, or not in use. Kept so you can still open them; say the word and any of them comes back.</p>
+  <div class="grid">
+    <a class="card" href="old/life-sickday.html">
+      <div class="pic tn t23"><span class="no">23</span><img class="bg" src="../../assets/femc/bg/eqx-solar-dormroom-day.webp" alt=""></div>
+      <div class="txt"><h2>Sick <span>day</span></h2><p>A day lived from the pillow: sleep moves the hours, the flip phone fills up, and whoever she's close to knocks.</p><span class="q ash">Not picked · Nov 28</span></div>
+    </a>
+    <a class="card" href="old/bond-dads.html">
+      <div class="pic tn t27"><span class="no">27</span><img class="bg" src="../../assets/femc/bg/eqx-hagakure-ramen.webp" alt=""></div>
+      <div class="txt"><h2>Three <span>dads</span></h2><p>Three fathers take whoever Solar is seeing out for ramen, each keeping his own score.</p><span class="q ash">Not picked · Nov 28</span></div>
+    </a>
+    <a class="card" href="old/life-midnight.html">
+      <div class="pic tn t29"><span class="no">29</span><img class="bg" src="../../assets/femc/bg/eqx-oka-dining-room-redhour.webp" alt=""></div>
+      <div class="txt"><h2><span>Twelve</span></h2><p>The moment midnight strikes wherever Solar is, and the room turns into its red self.</p><span class="q ash">Not picked · Nov 28</span></div>
+    </a>
+    <a class="card" href="old/well-run.html">
+      <div class="pic tn t31"><span class="no">31</span><img class="bg" src="../../assets/femc/equinox/art/well-layers/eq-well-1-far.webp" alt=""></div>
+      <div class="txt"><h2><span>Run</span></h2><p>When something catches the party on a floor, run for the stairs: hold to run, jump the rubble. Playable.</p><span class="q ash">Not picked · Nov 28</span></div>
+    </a>
+    <a class="card" href="old/persona-broadcast.html">
+      <div class="pic tn t32"><span class="no">32</span><img class="bg" src="../../assets/femc/bg/eqx-oka-front-room.webp" alt=""></div>
+      <div class="txt"><h2>Channel <span>zero</span></h2><p>On rainy nights the old TV switches itself on at 0:00 to red static. Turn the dial until it shows someone.</p><span class="q ash">Not picked · Nov 28</span></div>
+    </a>
+    <a class="card" href="old/persona-reading.html">
+      <div class="pic tn t33"><span class="no">33</span><img class="bg" src="../../assets/femc/tarot/moon.webp" alt=""></div>
+      <div class="txt"><h2>The morning <span>reading</span></h2><p>One card before school, upright or reversed, with a real effect for the day.</p><span class="q ash">Not picked · Nov 28</span></div>
+    </a>
+    <a class="card" href="old/persona-declare.html">
+      <div class="pic tn t34"><span class="no">34</span><img class="bg" src="../../assets/femc/bg/eqx-courtyard-well-night.webp" alt=""></div>
+      <div class="txt"><h2>The <span>declaration</span></h2><p>The week before a full moon the party writes to the Well: pick the words, everyone signs, the card drops down the well.</p><span class="q ash">Not picked · Nov 28</span></div>
+    </a>
+    <a class="card" href="old/persona-dance.html">
+      <div class="pic tn t35"><span class="no">35</span><img class="bg" src="../../assets/femc/bg/eqx-guesthouse-roof-summer.webp" alt=""></div>
+      <div class="txt"><h2>Dance <span>with me</span></h2><p>A late-night dance with one link: notes fly out of the red moon to four rings. Playable.</p><span class="q ash">Not picked · Nov 28</span></div>
+    </a>
+    <a class="card" href="old/life-3f.html">
+      <div class="pic tn t14"><span class="no">14</span><img class="bg" src="../../assets/femc/bg/gekkoukan-classroom-day.webp" alt=""><i class="face"></i></div>
+      <div class="txt"><h2>Class <span>3-F</span></h2><p>A school day as a screen: the seating chart, notes passed desk to desk, lunch where the desks slide together.</p><span class="q ash">Not picked · Nov 28</span></div>
+    </a>
+    <a class="card" href="old/life-where.html">
+      <div class="pic tn t15"><span class="no">15</span><img class="bg" src="../../assets/femc/bg/kirijo-guesthouse-night.webp" alt=""><span class="faces"><i style="background-image:url(../../assets/femc/portraits/haechan-equinox/neutral.webp)"></i><i style="background-image:url(../../assets/femc/portraits/minji-equinox/neutral.webp)"></i><i style="background-image:url(../../assets/femc/portraits/jungwon-equinox/neutral.webp)"></i><i style="background-image:url(../../assets/femc/portraits/yunjin-equinox/neutral.webp)"></i></span></div>
+      <div class="txt"><h2>Where is <span>everyone</span></h2><p>A living town map at a given hour: every face where that person really is, walking when you move the clock.</p><span class="q ash">Not picked · Nov 28</span></div>
+    </a>
+    <a class="card" href="old/life-room.html">
+      <div class="pic tn t16"><span class="no">16</span><img class="bg" src="../../assets/femc/bg/eqx-solar-dormroom-night.webp" alt=""></div>
+      <div class="txt"><h2>Solar's <span>room</span></h2><p>Her room keeps the year: keepsakes on a shelf, photos on the wall, the season in the window.</p><span class="q ash">Not picked · Nov 28</span></div>
+    </a>
+    <a class="card" href="old/well-town.html">
+      <div class="pic tn t22"><span class="no">22</span><img class="bg" src="../../assets/femc/bg/eqx-darkhour-gekkoukan-gate.webp" alt=""><span class="marks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+      <div class="txt"><h2>The frozen <span>town</span></h2><p>Walking the town while the Dark Hour holds it still; every look spends one of the hour's twelve marks.</p><span class="q ash">Not picked · Nov 28</span></div>
+    </a>
+    <a class="card" href="../equinox-ui/old/halfway.html">
+      <div class="pic ux u1"><i class="seam"></i><span class="lbl">UI 1</span></div>
+      <div class="txt"><h2><span>Halfway</span></h2><p>Day equals night: every screen split bone and black with a hot-pink seam, menus mirrored across it.</p><span class="q ash">UI direction · Equilux was the pick</span></div>
+    </a>
+    <a class="card" href="../equinox-ui/old/well.html">
+      <div class="pic ux u2"><i class="water"></i><i class="rule"></i><span class="lbl">UI 2</span></div>
+      <div class="txt"><h2>The <span>Well</span></h2><p>Descent: crimson on black, tall type, depth numbers, water lines, words that sink in.</p><span class="q ash">UI direction · Equilux was the pick</span></div>
+    </a>
+    <a class="card" href="../equinox-ui/old/thread.html">
+      <div class="pic ux u3"><i class="thr"></i><span class="lbl">UI 3</span></div>
+      <div class="txt"><h2>Red <span>Thread</span></h2><p>The string of fate: paper and ink, one red-pink thread tying your choice to faces.</p><span class="q ash">UI direction · Equilux was the pick</span></div>
+    </a>
+    <a class="card" href="../equinox-ui/old/mirror.html">
+      <div class="pic ux u4"><span class="chrome">Mirror</span><span class="lbl">UI 4</span></div>
+      <div class="txt"><h2><span>Mirror</span></h2><p>Reflections: chrome and rose-silver on black glass, every title reflected, a crack on what you choose.</p><span class="q ash">UI direction · Equilux was the pick</span></div>
+    </a>
+  </div>
+</section>
+<p class="more">More ideas, one or two lines each, and every pick so far are in <code>mockups/equinox-ideas/IDEAS.md</code>. <a href="../equinox-ui/tools.html">Tools →</a></p>
+<script>
+// tabs follow the URL hash; New is the default
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('.tabs a')), secs = [].slice.call(document.querySelectorAll('section.tab'));
+  function show() {
+    var id = (location.hash || '#new').slice(1);
+    if (!document.getElementById(id) || !/^(new|current|old)$/.test(id)) id = 'new';
+    secs.forEach(function (s) { s.classList.toggle('on', s.id === id); });
+    tabs.forEach(function (a) { a.setAttribute('aria-current', a.dataset.tab === id ? 'true' : 'false'); });
+  }
+  tabs.forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); history.replaceState(null, '', '#' + a.dataset.tab); show(); }); });
+  addEventListener('hashchange', show); show();
+})();
+</script>
 </body>
 </html>

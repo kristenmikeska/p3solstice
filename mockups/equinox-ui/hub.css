@@ -1,0 +1,35 @@
+/* Kat's mockup hub (Nov 29 2026): shared by the hub (equinox-ui/index.html), Tools (equinox-ui/tools.html) and Demos
+   (equinox-ideas/index.html). Loads after equinox-ideas/eqi.css (Equilux tokens: blood red and black, bone, ash). Plain CSS. */
+.grid { max-width: 1240px; margin: 0 auto; padding: 18px 16px 40px; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px; }
+@media (max-width: 400px) { .grid { grid-template-columns: 1fr; } }
+.card { position: relative; display: block; text-decoration: none; background: var(--deep); border: 1px solid var(--blood); overflow: hidden; transition: transform .25s var(--tick), border-color .2s; }
+.card:hover, .card:focus-visible { transform: translateY(-4px) rotate(-.6deg); border-color: var(--red); }
+:focus-visible { outline: 2px solid var(--red2); outline-offset: 3px; }
+.card .pic { position: relative; height: 170px; overflow: hidden; background: var(--ink); }
+.card .pic img { position: absolute; }
+.card .pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 50%, var(--deep)); pointer-events: none; }
+.card .no { position: absolute; z-index: 3; left: 14px; top: 10px; font: italic 900 50px/1 var(--loud); color: transparent; -webkit-text-stroke: 1.5px var(--red2); }
+.card .chip { position: absolute; z-index: 3; right: 10px; top: 10px; padding: 4px 8px 3px; font: 700 11px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; background: var(--ink); color: var(--bone); border: 1px solid var(--crim); }
+.card .chip.b { background: var(--red); color: var(--ink); border-color: var(--red); }
+.card .txt { padding: 4px 18px 18px; }
+.card h2 { margin: 0; font: italic 900 30px/.95 var(--loud); text-transform: uppercase; color: var(--bone); }
+.card h2 span { color: var(--red); }
+.card p { margin: 8px 0 0; font-size: 15px; line-height: 1.45; color: #d9c9c3; }
+.card .q { display: inline-block; margin-top: 12px; padding: 5px 12px 4px 9px; background: var(--red); color: var(--ink); font: italic 800 14px/1.1 var(--loud); letter-spacing: .1em; text-transform: uppercase;
+  clip-path: polygon(0 0, 100% 0, 93% 100%, 0 100%); }
+.card .q.dim { background: var(--clot); color: var(--bone); }
+.card .q.ash { background: #3a2a29; color: #cdbdb8; }
+.sub { max-width: 1240px; margin: 10px auto 0; padding: 0 16px; font: italic 900 24px/1 var(--loud); letter-spacing: .06em; text-transform: uppercase; color: var(--ash); }
+.sub::after { content: ""; display: block; width: 120px; height: 3px; margin-top: 8px; background: var(--crim); transform: skewX(-20deg); }
+.more { max-width: 1240px; margin: 0 auto; padding: 0 16px 50px; color: var(--ash); font-size: 15px; }
+.more code { color: var(--bone); }
+.more a { color: var(--red2); }
+/* drawn thumbnails shared by tools and demos */
+.pic.dark::after { display: none; }
+.lanes { position: absolute; inset: 18px 22% 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.lanes i { position: relative; border-left: 1px solid var(--clot); border-right: 1px solid var(--clot); background: rgba(42, 5, 9, .5); }
+.lanes b { position: absolute; left: 10%; right: 10%; height: 9px; background: var(--red); box-shadow: 0 0 8px var(--red); }
+.hitline { position: absolute; z-index: 1; left: 16%; right: 16%; bottom: 26px; height: 3px; background: var(--bone); }
+.box { position: absolute; z-index: 1; border: 2px dashed var(--bone); }
+.box.r { border-color: var(--red2); border-style: solid; box-shadow: 0 0 0 4px rgba(215, 16, 44, .25); }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover, .card:focus-visible { transform: none; } }

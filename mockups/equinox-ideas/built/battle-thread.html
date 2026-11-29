@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Thread</title>
+<!-- DESIGN MOCKUP ONLY (Nov 23 2026, overnight). Idea 8: the red thread in battle. Party members are tied by threads whose
+     strength comes from their link rank. A thread lets a follow-up or a cover happen; when an ally would fall, another member can
+     "Hold On": spend their turn holding the thread so the ally stays at 1 HP, and the thread frays (and can snap). Numbers are made
+     up for the toy. Art used as itself: Equinox portraits, one Solstice Shadow tinted red. Threads drawn in SVG. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../eqi.css?v=1">
+<style>
+.frame { background: radial-gradient(ellipse at 50% 70%, var(--blood), var(--ink) 75%); }
+.bgimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.22) saturate(.6); }
+.foe { position: absolute; right: 4cqw; top: 4cqh; width: 30cqw; height: 52cqh; z-index: 3; text-align: right; }
+.foe img { position: absolute; right: 0; bottom: 0; height: 46cqh; width: auto; max-width: none; filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(4) brightness(.5) contrast(1.4); transition: transform .2s; }
+.foe.hit img { transform: translateX(1cqw) rotate(2deg); }
+.foe .n { position: relative; z-index: 2; font: italic 900 3.6cqh/1 var(--loud); text-transform: uppercase; }
+.foe .bar { position: relative; z-index: 2; margin: .8cqh 0 0 auto; width: 20cqw; height: 1.2cqh; background: var(--blood); }
+.foe .bar i { position: absolute; right: 0; top: 0; bottom: 0; background: var(--red); transition: width .4s; }
+.web { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; }
+.web line { stroke: var(--red); stroke-linecap: round; transition: stroke-width .4s, opacity .4s; }
+.web line.glow { stroke: var(--red2); filter: drop-shadow(0 0 4px var(--red)); }
+.web line.frayed { stroke-dasharray: 10 4 3 6; }
+.web line.worn { stroke-dasharray: 4 7 2 9; opacity: .7; }
+.web line.snap { stroke-dasharray: 2 18; opacity: .25; }
+.web line.pulse { animation: pulse .7s ease-out; }
+@keyframes pulse { 0% { stroke: var(--bone); } 100% { stroke: var(--red); } }
+.web .fib { stroke: var(--red2); stroke-width: 1; opacity: .8; }
+.web text { font: italic 900 13px var(--loud); fill: var(--bone); text-anchor: middle; paint-order: stroke; stroke: var(--ink); stroke-width: 3px; }
+.mem { position: absolute; z-index: 5; width: 17cqw; transform: translate(-50%, -50%); text-align: center; cursor: pointer; }
+.mem .ph { position: relative; width: 12cqh; height: 12cqh; margin: 0 auto; border-radius: 50%; overflow: hidden; border: .4cqh solid var(--clot); background: var(--deep); transition: border-color .2s, transform .2s var(--spring); }
+.mem img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; }
+.mem .n { margin-top: .6cqh; font: italic 900 2.6cqh/1 var(--loud); text-transform: uppercase; text-shadow: .06em .06em 0 var(--ink); }
+.mem .hp { font: 700 2cqh/1 var(--loud); letter-spacing: .08em; color: var(--ash); }
+.mem .tag { display: inline-block; margin-top: .4cqh; padding: .3cqh .6cqw; background: var(--bone); color: var(--deep); font: italic 900 1.6cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; }
+.mem.now .ph { border-color: var(--red2); transform: scale(1.1); box-shadow: 0 0 2cqh var(--red); }
+.mem.low .hp { color: var(--red2); }
+.mem.down { opacity: .3; }
+.mem.down .ph img { filter: grayscale(1); }
+.mem.held .ph { border-color: var(--bone); }
+.mem.pick .ph { border-color: var(--bone); box-shadow: 0 0 0 .5cqh var(--red); }
+/* menu */
+.menu { position: absolute; left: 3cqw; bottom: 4cqh; z-index: 8; }
+.menu .who { font: italic 800 2.2cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--red2); }
+.menu button { display: block; font: italic 900 5cqh/1.08 var(--loud); text-transform: uppercase; color: var(--bone); text-shadow: .06em .06em 0 var(--deep); }
+.menu button small { font: 700 1.9cqh/1 var(--loud); letter-spacing: .12em; color: var(--ash); margin-left: .8cqw; }
+.menu button:disabled { opacity: .3; cursor: default; }
+.log { position: absolute; right: 3cqw; bottom: 4cqh; z-index: 8; width: 36cqw; font: 500 2.1cqh/1.4 var(--body); color: var(--ash); }
+.log p { margin: 0; } .log p:first-child { color: var(--bone); }
+.log b { color: var(--red2); }
+/* Hold On prompt */
+.hold { position: absolute; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center; background: rgba(10, 3, 4, .72); }
+.hold.on { display: flex; }
+.hold .box { width: 58cqw; padding: 3cqh 3cqw; background: var(--deep); border: .3cqh solid var(--red); clip-path: polygon(0 0, 100% 2%, 98% 100%, 1% 97%); }
+.hold h3 { margin: 0; font: italic 900 9cqh/.9 var(--loud); text-transform: uppercase; color: var(--bone); text-shadow: .05em .05em 0 var(--red); }
+.hold p { margin: 1.2cqh 0 1.6cqh; font: italic 600 2.4cqh/1.35 var(--body); color: #e4d6d0; }
+.hold .opts { display: flex; flex-wrap: wrap; gap: 1cqh 2cqw; }
+.hold .opts button { padding: 1cqh 1.6cqw .9cqh; background: var(--red); color: var(--ink); font: italic 900 3cqh/1 var(--loud); text-transform: uppercase; clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%); }
+.hold .opts button.let { background: transparent; color: var(--ash); border: .2cqh solid var(--clot); }
+.hold .opts button small { display: block; font: 700 1.6cqh/1.2 var(--loud); letter-spacing: .08em; }
+.end { position: absolute; inset: 0; z-index: 21; display: none; place-items: center; background: rgba(10, 3, 4, .85); text-align: center; }
+.end.on { display: grid; }
+.end h3 { margin: 0; font: italic 900 9cqh/1 var(--loud); text-transform: uppercase; color: var(--red); }
+.end button { margin-top: 2cqh; padding: 1cqh 2cqw; background: var(--red); color: var(--ink); font: italic 900 3cqh/1 var(--loud); text-transform: uppercase; }
+.keys { position: absolute; left: 3cqw; top: 3cqh; z-index: 6; font: 600 1.6cqh/1.5 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--ash); }
+@media (max-width: 720px) {
+  .foe { width: 50cqw; height: 26cqh; top: 2cqh; } .foe img { height: 22cqh; } .foe .bar { width: 36cqw; } .foe .n { font-size: 2.4cqh; }
+  .mem { width: 24cqw; } .mem .ph { width: 8cqh; height: 8cqh; } .mem .n { font-size: 2cqh; } .mem .hp { font-size: 1.6cqh; }
+  .menu { bottom: 2cqh; } .menu button { font-size: 3.4cqh; } .log { width: 46cqw; font-size: 1.6cqh; bottom: 2cqh; }
+  .hold .box { width: 90cqw; } .hold h3 { font-size: 6cqh; } .keys { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../#current">‹ All demos</a>
+  <span class="kick">Equinox · idea 8 · battle</span>
+  <h1>The <span>thread</span></h1>
+  <p>The red thread in a fight. Party members are tied by threads as strong as their link; a thread can carry a follow-up, a cover, or hold someone up when they'd fall.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F">
+    <img class="bgimg" src="../../../assets/femc/bg/eq-well-3.webp" alt="">
+    <div class="foe" id="foe"><div class="n">Wild Beast</div><div class="bar"><i id="fbar"></i></div><img src="../../../assets/femc/battle/art/shadows/wildbeast.webp" alt=""></div>
+    <svg class="web" id="web"></svg>
+    <div id="mems"></div>
+    <div class="menu" id="menu"></div>
+    <div class="log" id="log"></div>
+    <div class="keys">A attack · C then 1-4 cover · when asked: 1-4 hold, Esc let go</div>
+    <div class="hold" id="hold"><div class="box"><h3>Hold on</h3><p id="holdP"></p><div class="opts" id="holdO"></div></div></div>
+    <div class="end" id="end"><div><h3 id="endT"></h3><button type="button" id="again">Again</button></div></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl">
+    <span class="lbl">Threads</span>
+    <button type="button" data-w="star" aria-pressed="true">Solar's links only</button>
+    <button type="button" data-w="web" aria-pressed="false">Party web too</button>
+    <span class="lbl" style="margin-left:14px">Test</span>
+    <button type="button" id="force">Make someone fall</button>
+  </div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What it is</h2>
+    <p>A battle system built on Equinox's red thread. Everyone in the party is tied to someone; how thick the thread is depends on their link rank (1 to 15). Threads are drawn on the field between the fighters, so you can see who's holding whom.</p>
+    <h2>How it would play</h2>
+    <p><strong>Follow-up:</strong> after an attack, someone tied to the attacker by a thread of rank 5 or more may strike too (chance grows with rank). <strong>Cover:</strong> spend a turn standing in front of someone you're tied to; their next hit lands on you, halved. <strong>Hold On:</strong> when an ally would fall, the fight stops and asks. Anyone tied to them can hold their thread: the ally stays at 1 HP, the holder loses their next turn, and the thread frays. A frayed thread shows gaps and loose fibres; one more hold and it can snap, gone for the rest of the night. Strong links fray slower.</p>
+    <p class="art">Art: none needed (threads drawn; portraits and a Shadow used as themselves).</p>
+  </div>
+  <div>
+    <h2>What Kat decides</h2>
+    <ul>
+      <li><b class="opt">A</b><strong>Solar's links only:</strong> every thread runs through Solar (simple; she's the knot).</li>
+      <li><b class="opt">B</b><strong>Party web:</strong> members are tied to each other too, by their own bonds (try the toggle).</li>
+      <li><b class="opt">?</b><strong>Does a snapped thread mend</strong> overnight, after a hangout with that person, or only at a lit rest spot?</li>
+      <li><b class="opt">?</b><strong>Keep Solstice's own follow-ups</strong> beside the thread, or let the thread replace them?</li>
+    </ul>
+    <p class="art">Engine hooks it would need: a "would fall" hook in the shared battle engine (default off) that can pause for a choice; a turn-skip flag for the holder; follow-up and cover hooks reading Equinox's thread data. Thread state would live in Equinox's own files.</p>
+  </div>
+</section>
+<script>
+(function () {
+  var A = '../../../assets/femc/';
+  var F = document.getElementById('F'), web = document.getElementById('web');
+  var mode = 'star', M, T, foe, turn, holdReq, logs, pickCover;
+  var POS = { so: [22, 46], hc: [42, 30], jw: [44, 66], mj: [20, 80] }, POSN = { so: [18, 44], hc: [46, 38], jw: [46, 62], mj: [18, 72] };
+  function fresh() {
+    M = [
+      { id: 'so', nm: 'Solar', hp: 70, max: 70, face: 'portraits/solar-equinox/serious.webp' },
+      { id: 'hc', nm: 'Haechan', hp: 64, max: 64, face: 'portraits/haechan-equinox/serious.webp' },
+      { id: 'jw', nm: 'Jungwon', hp: 58, max: 58, face: 'portraits/jungwon-equinox/serious.webp' },
+      { id: 'mj', nm: 'Minji', hp: 52, max: 52, face: 'portraits/minji-equinox/serious.webp' }
+    ];
+    M.forEach(function (m) { m.skip = false; m.cover = null; });
+    T = [{ a: 'so', b: 'hc', r: 10 }, { a: 'so', b: 'jw', r: 6 }, { a: 'so', b: 'mj', r: 3 }];
+    if (mode === 'web') T.push({ a: 'hc', b: 'jw', r: 5 }, { a: 'jw', b: 'mj', r: 4 });
+    T.forEach(function (t) { t.hp = 100; });
+    foe = { hp: 260, max: 260 }; turn = 0; holdReq = null; logs = []; pickCover = false;
+    document.getElementById('end').classList.remove('on'); document.getElementById('hold').classList.remove('on');
+    say('Threads tied. The Shadow hits hard; someone will fall soon.'); skipDead(); paint();
+  }
+  function byId(id) { return M.filter(function (m) { return m.id === id; })[0]; }
+  function threadsOf(id) { return T.filter(function (t) { return (t.a === id || t.b === id) && t.hp > 0; }); }
+  function other(t, id) { return t.a === id ? t.b : t.a; }
+  function tie(a, b) { return T.filter(function (t) { return t.hp > 0 && ((t.a === a && t.b === b) || (t.a === b && t.b === a)); })[0]; }
+  function say(s) { logs.unshift(s); logs = logs.slice(0, 5); }
+  function cur() { return M[turn]; }
+  function narrow() { return F.clientWidth < F.clientHeight; }
+  function paint(pulse) {
+    var W = F.clientWidth, H = F.clientHeight, P = narrow() ? POSN : POS, h = '';
+    T.forEach(function (t) {
+      var a = P[t.a], b = P[t.b], x1 = a[0] / 100 * W, y1 = a[1] / 100 * H, x2 = b[0] / 100 * W, y2 = b[1] / 100 * H;
+      var cls = t.hp <= 0 ? 'snap' : t.hp <= 35 ? 'worn' : t.hp < 100 ? 'frayed' : '';
+      var w = t.hp <= 0 ? 2 : (1.5 + t.r * 0.55) * (0.45 + t.hp / 180);
+      h += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" class="' + cls + (t === pulse ? ' pulse' : '') + (t.r >= 8 && t.hp > 0 ? ' glow' : '') + '" style="stroke-width:' + w.toFixed(1) + '"/>';
+      if (t.hp < 100 && t.hp > 0) { // loose fibres where it frays
+        var n = Math.round((100 - t.hp) / 15);
+        for (var i = 0; i < n; i++) { var f = (i + 1) / (n + 1), fx = x1 + (x2 - x1) * f, fy = y1 + (y2 - y1) * f, s = (i % 2 ? 1 : -1) * (6 + i * 2);
+          h += '<line class="fib" x1="' + fx + '" y1="' + fy + '" x2="' + (fx + s) + '" y2="' + (fy + s * .8) + '"/>'; }
+      }
+      h += '<text x="' + ((x1 + x2) / 2) + '" y="' + ((y1 + y2) / 2 - 8) + '">' + (t.hp <= 0 ? 'snapped' : 'R' + t.r + (t.hp < 100 ? ' · ' + t.hp + '%' : '')) + '</text>';
+    });
+    web.setAttribute('viewBox', '0 0 ' + W + ' ' + H); web.innerHTML = h;
+    var c = cur();
+    document.getElementById('mems').innerHTML = M.map(function (m, i) {
+      var p = P[m.id], tag = m.skip ? 'holding on' : m.cover ? 'covering ' + byId(m.cover).nm : '';
+      return '<div class="mem' + (m === c && !holdReq ? ' now' : '') + (m.hp <= 0 ? ' down' : '') + (m.hp > 0 && m.hp <= m.max * .3 ? ' low' : '') + (m.skip ? ' held' : '') + (pickCover && m !== c && tie(c.id, m.id) && m.hp > 0 ? ' pick' : '') + '" data-i="' + i + '" style="left:' + p[0] + '%;top:' + p[1] + '%">' +
+        '<div class="ph"><img src="' + A + m.face + '" alt=""></div><div class="n">' + (i + 1) + ' ' + m.nm + '</div><div class="hp">' + Math.max(0, m.hp) + ' / ' + m.max + '</div>' + (tag ? '<span class="tag">' + tag + '</span>' : '') + '</div>';
+    }).join('');
+    document.getElementById('fbar').style.width = Math.max(0, foe.hp / foe.max * 100) + '%';
+    var canCover = c && threadsOf(c.id).some(function (t) { return byId(other(t, c.id)).hp > 0; });
+    document.getElementById('menu').innerHTML = c ? '<div class="who">' + c.nm + "'s turn</div>" +
+      '<button type="button" data-a="atk">Attack<small>A</small></button>' +
+      '<button type="button" data-a="cov"' + (canCover ? '' : ' disabled') + '>' + (pickCover ? 'Cover whom? (1-4)' : 'Cover') + '<small>C</small></button>' : '';
+    document.getElementById('log').innerHTML = logs.map(function (s) { return '<p>' + s + '</p>'; }).join('');
+  }
+  function skipDead() {
+    if (!M.some(function (m) { return m.hp > 0; })) { end('All threads cut'); return; }
+    var tries = 0;
+    while (tries++ < 5 && (cur().hp <= 0 || cur().skip)) {
+      if (cur().skip && cur().hp > 0) { say(cur().nm + ' is still holding on. Turn spent.'); cur().skip = false; }
+      next(true);
+    }
+  }
+  function next(quiet) {
+    turn++;
+    if (turn >= M.length) { turn = 0; enemy(); if (holdReq) return; }
+    if (!quiet) skipDead();
+  }
+  function act(a) {
+    var c = cur(); if (!c || holdReq) return;
+    if (a === 'cov') { pickCover = !pickCover; paint(); return; }
+    pickCover = false;
+    var d = 22 + Math.floor(Math.random() * 6); foe.hp -= d; say(c.nm + ' hits for ' + d + '.');
+    hitFx();
+    // follow-up along a thread
+    var ts = threadsOf(c.id).filter(function (t) { return t.r >= 5 && byId(other(t, c.id)).hp > 0 && !byId(other(t, c.id)).skip; });
+    ts.sort(function (x, y) { return y.r - x.r; });
+    if (ts.length && Math.random() < ts[0].r * 0.07) {
+      var o = byId(other(ts[0], c.id)), fd = Math.round(d * .6); foe.hp -= fd;
+      say('<b>Thread:</b> ' + o.nm + ' follows ' + c.nm + "'s lead for " + fd + '.'); paint(ts[0]); if (win()) return; next(); paint(); return;
+    }
+    if (win()) return; next(); paint();
+  }
+  function cover(i) {
+    var c = cur(), m = M[i]; if (!pickCover || m === c || m.hp <= 0 || !tie(c.id, m.id)) return;
+    pickCover = false; M.forEach(function (x) { if (x.cover === m.id) x.cover = null; }); c.cover = m.id;
+    say(c.nm + ' steps in front of ' + m.nm + '.'); var t = tie(c.id, m.id); next(); paint(t);
+  }
+  function hitFx() { var f = document.getElementById('foe'); f.classList.add('hit'); setTimeout(function () { f.classList.remove('hit'); }, 200); }
+  function win() { if (foe.hp <= 0) { paint(); end('It lets go first'); return true; } return false; }
+  function enemy() {
+    for (var k = 0; k < 2; k++) {
+      var alive = M.filter(function (m) { return m.hp > 0; }); if (!alive.length) break;
+      alive.sort(function (a, b) { return a.hp - b.hp; });
+      var v = Math.random() < .6 ? alive[0] : alive[Math.floor(Math.random() * alive.length)];
+      strike(v, 26 + Math.floor(Math.random() * 8));
+      if (holdReq) return;
+    }
+    M.forEach(function (m) { m.cover = null; });
+  }
+  function strike(v, d) {
+    var cv = M.filter(function (m) { return m.cover === v.id && m.hp > 0; })[0];
+    if (cv) { d = Math.round(d / 2); say('The Shadow strikes ' + v.nm + '; <b>' + cv.nm + '</b> takes it for ' + d + '.'); cv.cover = null; v = cv; }
+    else say('The Shadow strikes ' + v.nm + ' for ' + d + '.');
+    if (v.hp - d <= 0) {
+      var holders = threadsOf(v.id).map(function (t) { return { t: t, m: byId(other(t, v.id)) }; }).filter(function (o) { return o.m.hp > 0 && !o.m.skip; });
+      if (holders.length) { v.hp = 0; holdReq = { v: v, holders: holders }; askHold(); return; }
+    }
+    v.hp -= d; if (v.hp <= 0) say('<b>' + v.nm + ' falls.</b> No thread left to hold.');
+  }
+  function askHold() {
+    var r = holdReq;
+    document.getElementById('holdP').innerHTML = r.v.nm + ' is about to fall. Someone tied to ' + (r.v.id === 'so' ? 'her' : 'them') + ' can hold the thread: ' + r.v.nm + ' stays up at 1 HP, the holder loses their next turn, and the thread frays.';
+    document.getElementById('holdO').innerHTML = r.holders.map(function (o, i) {
+      var cost = Math.max(20, 70 - o.t.r * 4), left = o.t.hp - cost;
+      return '<button type="button" data-h="' + i + '">' + (i + 1) + ' ' + o.m.nm + ' holds<small>R' + o.t.r + ' · thread ' + o.t.hp + '% → ' + (left <= 0 ? 'SNAPS' : left + '%') + '</small></button>';
+    }).join('') + '<button type="button" class="let" data-h="x">Let go<small>Esc</small></button>';
+    document.getElementById('hold').classList.add('on'); paint();
+    var b = document.querySelector('#holdO button'); if (b) b.focus();
+  }
+  function answer(k) {
+    var r = holdReq; if (!r) return;
+    document.getElementById('hold').classList.remove('on'); holdReq = null;
+    if (k === 'x') { say('<b>' + r.v.nm + ' falls.</b> Nobody held on.'); }
+    else {
+      var o = r.holders[k], cost = Math.max(20, 70 - o.t.r * 4);
+      r.v.hp = 1; o.m.skip = true; o.t.hp = Math.max(0, o.t.hp - cost);
+      say('<b>' + o.m.nm + ' holds on.</b> ' + r.v.nm + ' stays up at 1 HP. ' + (o.t.hp <= 0 ? 'The thread snaps.' : 'The thread frays to ' + o.t.hp + '%.'));
+      paint(o.t);
+    }
+    if (!M.some(function (m) { return m.hp > 0; })) { paint(); return end('All threads cut'); }
+    M.forEach(function (m) { m.cover = null; });
+    skipDead(); paint();
+  }
+  function end(t) { document.getElementById('endT').textContent = t; document.getElementById('end').classList.add('on'); }
+  document.getElementById('menu').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b && !b.disabled) act(b.dataset.a); });
+  document.getElementById('mems').addEventListener('click', function (e) { var m = e.target.closest('.mem'); if (m) cover(+m.dataset.i); });
+  document.getElementById('holdO').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) answer(b.dataset.h === 'x' ? 'x' : +b.dataset.h); });
+  document.getElementById('again').addEventListener('click', fresh);
+  document.getElementById('force').addEventListener('click', function () {
+    if (holdReq) return; var alive = M.filter(function (m) { return m.hp > 0 && m.id !== 'so'; }); if (!alive.length) return;
+    var v = alive[Math.floor(Math.random() * alive.length)]; say('(Test) The Shadow lunges at ' + v.nm + '.'); strike(v, 999);
+    if (!holdReq) { skipDead(); paint(); }
+  });
+  document.addEventListener('keydown', function (e) {
+    var k = e.key.toLowerCase();
+    if (holdReq) { if (k === 'escape') answer('x'); else if (/^[1-4]$/.test(k) && holdReq.holders[k - 1]) answer(k - 1); return; }
+    if (k === 'a') act('atk');
+    if (k === 'c') act('cov');
+    if (/^[1-4]$/.test(k)) cover(k - 1);
+  });
+  [].forEach.call(document.querySelectorAll('[data-w]'), function (b) {
+    b.addEventListener('click', function () {
+      [].forEach.call(document.querySelectorAll('[data-w]'), function (c) { c.setAttribute('aria-pressed', c === b); });
+      mode = b.dataset.w; fresh();
+    });
+  });
+  addEventListener('resize', function () { paint(); });
+  fresh();
+})();
+</script>
+</body>
+</html>

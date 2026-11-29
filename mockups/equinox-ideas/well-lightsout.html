@@ -128,7 +128,7 @@ canvas.dk { position: absolute; inset: 0; z-index: 8; width: 100%; height: 100%;
     <div class="ask"><strong>Questions for Kat</strong><br>1. A, B or C, or a different one each time it happens?<br>2. Should the battery be real (the phone charge carries over between floors, like the lantern oil idea), or only a mood in this scene?<br>3. Hand-placed way-down spots per backdrop, or random each time?</div>
   </div>
 </section>
-<script src="../../assets/femc/equinox/art/walk/index.js?v=8"></script>
+<script src="../../assets/femc/equinox/art/walk/index.js?v=11"></script>
 <script>
 (function () {
   var F = document.getElementById('F'), CV = document.getElementById('dk'), X = CV.getContext('2d');
@@ -181,7 +181,8 @@ canvas.dk { position: absolute; inset: 0; z-index: 8; width: 100%; height: 100%;
     T.forEach(clearTimeout); T = []; gen++; st = null; F.className = 'frame';
     var pw = WAYS[Math.floor(Math.random() * WAYS.length)];
     way.style.left = pw[0] * 100 + '%'; way.style.top = pw[1] * 100 + '%'; way.classList.remove('found'); way.dataset.x = pw[0]; way.dataset.y = pw[1];
-    thing.classList.remove('on'); thing.src = A + 'equinox/art/walk/dread-appear-5.webp?v=' + ((WI.dread || {}).appear || {}).v; thing.style.height = '46cqh';
+    thing.classList.remove('on'); thing.style.height = '46cqh';
+    ['appear', 'vanish'].forEach(function (k) { var s = (WI.dread || {})[k]; if (s) for (var i = 0; i < s.n; i++) (new Image()).src = A + 'equinox/art/walk/dread-' + k + '-' + i + '.webp?v=' + s.v; });
     lamp.style.setProperty('--fl', .9);
     document.getElementById('party').innerHTML = PARTIES[pi].map(function (id) { return '<span class="pf" data-id="' + id + '"><img src="' + P + id + '-equinox/' + (id === 'koromaru' ? 'neutral' : 'serious') + '.webp" alt="' + NAME[id] + '"></span>'; }).join('');
     ['line', 'card', 'bat', 'how'].forEach(function (id) { document.getElementById(id).classList.remove('on'); });
@@ -217,7 +218,13 @@ canvas.dk { position: absolute; inset: 0; z-index: 8; width: 100%; height: 100%;
     }
     paint();
   }
-  function placeThing(x, y) { thing.style.left = x * 100 + '%'; thing.style.top = y * 100 + '%'; thing.dataset.x = x; thing.dataset.y = y; thing.classList.add('on'); st.thing = true; }
+  // Nov 29 smoothness pass: the follower gathers out of nothing (its appear sheet, frames preloaded in reset) instead of popping
+  // in on one still; under reduced motion it's simply there
+  function placeThing(x, y) {
+    thing.style.left = x * 100 + '%'; thing.style.top = y * 100 + '%'; thing.dataset.x = x; thing.dataset.y = y; thing.classList.add('on'); st.thing = true;
+    var s = (WI.dread || {}).appear; if (!s || RM.matches) { thing.src = A + 'equinox/art/walk/dread-appear-5.webp?v=' + (s || {}).v; return; }
+    for (var i = 0; i < s.n; i++) (function (i) { later(i * 90, function () { thing.src = A + 'equinox/art/walk/dread-appear-' + i + '.webp?v=' + s.v; }); })(i);
+  }
   // A: once you've swept enough, it stands in a place you've already lit (not where the light is now)
   function stepA(t) {
     if (!st.thing && !st.met && st.swept > .9) {
@@ -242,7 +249,7 @@ canvas.dk { position: absolute; inset: 0; z-index: 8; width: 100%; height: 100%;
     st.flick = st.bat < .1 && Math.random() < .12;
     if (st.bat <= 0) {
       st.phase = 'held'; st.on = false; document.getElementById('bat').classList.remove('on');
-      later(1500, function () { st.lamp = 32; lamp.style.setProperty('--fl', .9); thing.src = A + 'equinox/art/walk/dread-appear-5.webp?v=' + ((WI.dread || {}).appear || {}).v; thing.style.height = '58cqh'; placeThing(.57, .7); F.classList.add('shake'); });
+      later(1500, function () { st.lamp = 32; lamp.style.setProperty('--fl', .9); thing.style.height = '58cqh'; placeThing(.57, .7); F.classList.add('shake'); });
       later(2400, function () { thing.classList.remove('on'); F.classList.remove('shake'); speak(0, LINES.B[0]); });
       later(3300, function () { st.lamp = 75; });
       later(4600, function () { speak(1, LINES.B[1]); way.classList.add('found'); });

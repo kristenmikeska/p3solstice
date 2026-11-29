@@ -131,8 +131,12 @@
     map.nodes.forEach(n => { S.doors[n.id] = { f: isOpenNow(n) ? 3 : 0, t: 0, chest: 0 }; });
     // the follower's grab / peek frames, so the first grab doesn't blink in empty
     ['close', 'reach', 'vanish', 'peek'].forEach(k => { const sh = sheet('dread', k); if (sh) for (let i = 0; i < sh.n; i++) img(frameSrc('dread', k, i)); });
+    // every sheet the walkers can play, loaded before it's needed, so no kind change (walk → idle → run → act …) shows a
+    // blank or a held frame while its picture loads (Nov 29 smoothness pass; img() caches, so only the first floor loads them)
+    ['solar'].concat(party).forEach(id => { const c = IDX()[id] || {}; Object.keys(c).forEach(k => { const sh = c[k]; if (sh && sh.n) for (let i = 0; i < sh.n; i++) img(frameSrc(id, k, i)); }); });
     if (arrive) startArrival();
     else if (map.steps === 0) arrivedLine();
+    if (W.FemcWellDark) W.FemcWellDark.floor(S);   // well-dark.js: Lights Out / It stops when you stop (rolls for this floor)
   }
   function mk(id) { return { id, x: 0, y: GY, f: 1, ph: 0, moving: false, st: 'walk', run: false, vx: 0, vy: 0, a: 1, jc: 0, jf: -1, landT: 0, coy: 0, hold: 0, jumped: false, one: null, idle: 0, hy: 0, turn: null, back: false, sink: 0 }; }
   function seedCrumbs(x0, x1) {
@@ -180,6 +184,7 @@
     m: 'strip', M: 'strip' };   // M: the floor strip (walk-strip.js, Nov 28)
   function keyDown(e) {
     const k = KEYS[e.key]; if (!k) return false;
+    if (S && W.FemcWellDark && W.FemcWellDark.key(k, e)) return true;   // Lights Out takes the keys while it's up
     if (S && S.grab && S.phase === 'grab') { if ((k === 'left' || k === 'right' || k === 'jump') && !e.repeat) struggle(); return true; }
     if (!S || frozen()) return true;
     if (k === 'left' || k === 'right' || k === 'run' || k === 'down') { keys[k] = true; if (k !== 'run' && k !== 'down') S.auto = null; if (k === 'down' && !e.repeat) press('down'); return true; }
@@ -200,6 +205,7 @@
   W.addEventListener('blur', clearKeys);
   const frozen = () => !api || api.busy() || S.phase !== 'walk' || S.arrive;
   function press(k) {
+    if (S && W.FemcWellDark && W.FemcWellDark.key(k, { key: '', repeat: false })) return;   // the pad's pick / back during Lights Out
     if (!S || frozen() || S.grab) return;
     const n = nearRoom();
     if (k === 'act' || k === 'up') { if (n) return use(n); if (k === 'up') return tryJump(); return; }
@@ -672,6 +678,7 @@
     upGrab(dt);
     upPeek(dt);
     upMoments(dt);
+    if (W.FemcWellDark) W.FemcWellDark.update(dt, S);
     upDoors(dt);
     upSmall(dt);
     upWander(dt); upStalker(dt); upFx(dt); upDrift(dt);
@@ -820,6 +827,7 @@
       m.run = !!c0.run; m.sneak = !!c0.sneak;
       if (m.moving && c0.st !== 'air') step(m, d, m.run ? RUN_STRIDE : m.sneak ? STRIDE * 0.6 : STRIDE, m.run ? 'run' : m.sneak ? 'sneak' : 'walk');
       if (m.moving && d > 0.05) m.f = dx > 0 ? 1 : -1;
+      else if (!m.moving && m.faceT > 0) m.faceT -= dt;   // turned to something on purpose (well-dark.js: Koromaru at the dark)
       else if (!m.moving && Math.abs(P.x - m.x) > 2) m.f = P.x > m.x ? 1 : -1;
       m.x = nx; m.y = ny; m.st = c0.st === 'air' ? 'air' : 'walk';
       m.jf = m.hold > 0 ? 0 : c0.st === 'air' ? c0.jf : m.landT > 0 ? 5 : -1;
@@ -1243,6 +1251,7 @@
     drawGlows(sp);
     drawPeek();
     drawThing();
+    if (W.FemcWellDark) { tr(cx, 1); W.FemcWellDark.draw(cx, S); }   // well-dark.js: the prints, the thing at the edge of the light
     drawParts();
     drawFx();
     drawDrift();
@@ -1524,7 +1533,7 @@
         const pop = RM() ? 1 : 1 + 0.3 * Math.max(0, 1 - c.t / 0.15);
         if (fxDraw('ui-alert', c.mk, c.x, c.y - SH * 0.05, SH * (c.mk === 4 ? 0.5 : 0.34) * pop, 'c', a)) return;
       }
-      cx.fillStyle = c.cls === 'close' && /knock/.test(c.txt) ? `rgba(255,90,95,${a})` : c.cls === 'step' ? `rgba(154,127,124,${a * 0.8})` : `rgba(240,226,220,${a * (c.cls === 'far' ? 0.6 : 0.9)})`;
+      cx.fillStyle = c.cls === 'them' ? `rgba(255,90,95,${a * 0.85})` : c.cls === 'close' && /knock/.test(c.txt) ? `rgba(255,90,95,${a})` : c.cls === 'step' ? `rgba(154,127,124,${a * 0.8})` : `rgba(240,226,220,${a * (c.cls === 'far' ? 0.6 : 0.9)})`;
       cx.shadowColor = '#000'; cx.shadowBlur = 8; cx.fillText(c.txt, c.x, c.y); cx.shadowBlur = 0;
     });
     // names over the doors near Solar
@@ -1676,12 +1685,17 @@
     };
     a.setCtl(dom.ctl);
     if (a.newLine) { const tx = el.querySelector('.wk-nav .tx'); if (tx && a.typeInto) a.typeInto(tx, tx.textContent); }
+    if (W.FemcWellDark) W.FemcWellDark.mount(el);
     if (newFloor && S.title && (LAY()[S.bn] || {}).title) showTitle();   // a block without its title art yet (block 4, Nov 26) skips the card
     if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
   }
 
   // peek (Nov 28): read-only state for walk-strip.js (the floor strip and the scan summary); null when no floor is drawn.
-  W.FemcWalk = { on, render: renderWalk, ready, blockOf, peek: () => (S && dom && dom.cv.isConnected ? { S, api, root: dom.root, viewW: viewW(), visible, live } : null) };
+  W.FemcWalk = { on, render: renderWalk, ready, blockOf, peek: () => (S && dom && dom.cv.isConnected ? { S, api, root: dom.root, viewW: viewW(), visible, live } : null),
+    // kit (Nov 29): the pieces well-dark.js plays its events with (walk clock, bubbles, cues, one-shots, the sheets)
+    kit: { api: () => api, play, bubble, cue, later, shake, has, sheet, frameSrc, img, ok, place, idx: id => IDX()[id] || {}, clearKeys, NAMES, SH, GY, VH } };
+  // well-dark.js (Nov 29: Lights Out, It stops when you stop) loads itself from here, so no page needs a new script tag
+  if (!W.FemcWellDark && !document.getElementById('eqx-well-dark')) { const sc = document.createElement('script'); sc.id = 'eqx-well-dark'; sc.src = 'assets/femc/equinox/battle/well-dark.js?v=1'; document.head.appendChild(sc); }
   // tests
   W.__eqxWalkState = () => S && { x: Math.round(S.P.x), st: S.P.st, phase: S.phase, pos: S.map.pos, stage: S.stage, dread: Math.round(dreadNow()), party: S.F.map(m => [m.id, Math.round(m.x), m.st]),
     near: (nearRoom() || {}).id || null, live: api.opts.map(o => o.id), spots: S.lay.spots, frame: (frameOf(S.P) || {}).kind, thing: +S.thing.a.toFixed(2), tx: Math.round(S.thing.x), cam: Math.round(S.cam.x), arrive: !!S.arrive,

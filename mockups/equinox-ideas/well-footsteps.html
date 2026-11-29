@@ -126,8 +126,8 @@
     <div class="ask"><strong>Questions for Kat</strong><br>1. A, B or C, or one per block?<br>2. Should the step strip be on screen, or only the prints (quieter, harder to notice)?<br>3. In B, should "won't stop again" really take the controls away until the stairs, or just make stopping slow?</div>
   </div>
 </section>
-<script src="../../assets/femc/equinox/art/walk/index.js?v=8"></script>
-<script src="../../assets/femc/equinox/data/walk-place.js?v=1"></script>
+<script src="../../assets/femc/equinox/art/walk/index.js?v=11"></script>
+<script src="../../assets/femc/equinox/data/walk-place.js?v=2"></script>
 <script>
 (function () {
   var F = document.getElementById('F'), LAY = document.getElementById('lay'), PR = document.getElementById('prints');
@@ -137,19 +137,25 @@
   /* ── side-on sprites (sizes from walk/index.js + walk-place.js, as the real walk draws them) ── */
   var SP = [];
   function kindOf(id, k) { var c = WI[id] || {}; return c[k] ? k : (c.idle && k !== 'walk' ? 'idle' : 'walk'); }
-  function Spr(id, kind, x, face) { var im = new Image(); im.className = 'spr'; im.alt = ''; LAY.appendChild(im); var o = { el: im, id: id, x: x, face: face || 1, f: 0, t: 0 }; SP.push(o); setK(o, kind); return o; }
-  function setK(o, k, fps, once) { k = kindOf(o.id, k); if (o.kind !== k) { o.kind = k; o.f = 0; } o.fps = fps || (k === 'walk' ? 9 : k === 'idle' ? 3 : 8); o.once = !!once; draw(o); }
+  function Spr(id, kind, x, face) { var im = new Image(); im.className = 'spr'; im.alt = ''; LAY.appendChild(im); var o = { el: im, id: id, i: SP.length, x: x, face: face || 1, f: 0, t: 0, ph: 0, pose: null }; SP.push(o); setK(o, kind); return o; }
+  // Nov 29 smoothness pass: idle breathes on frames 0-1 only (frame 2 is the whole-body "looking back", 3 startled, 4 crouch,
+  // 5 kneel: the walk's own meanings), the walk's frame follows the distance walked (no foot sliding), one-shots at their fps
+  function setK(o, k, fps, once) { k = kindOf(o.id, k); if (o.kind !== k) { o.kind = k; o.f = 0; o.ph = 0; } o.fps = fps || 8; o.once = !!once; draw(o); }
   function sh(o) { return WI[o.id][o.kind]; }
   function draw(o) {
     var s = sh(o), c = WI[o.id], p = WP[o.id] || {}, ps = (p['*'] || {}).s || 1, pk = (p[o.kind] || {}).s || 1;
     var W = F.clientWidth, H = F.clientHeight, tall = H * (W < H ? .26 : .36);
     var sc = tall * c.s * ps * pk / s.fig, ax = o.face > 0 ? s.ax : s.w - s.ax;
-    o.el.src = A + 'equinox/art/walk/' + o.id + '-' + o.kind + '-' + o.f + '.webp?v=' + s.v;
+    // keep the frame that's up until the next one has loaded (no blank frame), then swap
+    var src = A + 'equinox/art/walk/' + o.id + '-' + o.kind + '-' + o.f + '.webp?v=' + s.v, im = pic(src);
+    if (im.complete && im.naturalWidth) { if (o.el.getAttribute('src') !== src) o.el.src = src; } else { im.onload = function () { draw(o); }; if (!o.el.getAttribute('src')) o.el.src = src; }
     o.el.style.width = s.w * sc + 'px'; o.el.style.height = s.h * sc + 'px';
     o.el.style.left = (o.x * W - ax * sc) + 'px'; o.el.style.top = (H * GROUND - s.gy * sc) + 'px';
     o.el.style.transform = o.face > 0 ? '' : 'scaleX(-1)';
   }
-  function preload(id) { Object.keys(WI[id] || {}).forEach(function (k) { var s = WI[id][k]; if (s && s.n) for (var i = 0; i < s.n; i++) (new Image()).src = A + 'equinox/art/walk/' + id + '-' + k + '-' + i + '.webp?v=' + s.v; }); }
+  var PICS = {};
+  function pic(src) { var im = PICS[src]; if (!im) { im = PICS[src] = new Image(); im.decoding = 'async'; im.src = src; } return im; }
+  function preload(id) { Object.keys(WI[id] || {}).forEach(function (k) { var s = WI[id][k]; if (s && s.n) for (var i = 0; i < s.n; i++) pic(A + 'equinox/art/walk/' + id + '-' + k + '-' + i + '.webp?v=' + s.v); }); }
   if (window.ResizeObserver) new ResizeObserver(function () { SP.forEach(draw); }).observe(F);
 
   var PARTIES = [['solar', 'haechan', 'jungwon'], ['solar', 'haechan', 'jungwon', 'koromaru']];
@@ -159,10 +165,15 @@
     A: [['jungwon', 'Did you hear that?'], ['haechan', 'It stops when we stop.'], ['haechan', 'Then don’t stop.']],
     B: [['jungwon', 'Did you hear that?'], ['haechan', 'That one was closer.'], ['jungwon', 'Solar. Keep the light forward.'], ['solar', 'Don’t stop again.']],
     C: [['jungwon', 'That wasn’t behind us.'], ['haechan', 'It’s in front. Walk slower.'], ['jungwon', 'It’s been in front the whole time.']] };
-  var v = 'A', pi = 0, gen = 0, T = [], party = [], cam = 0, walking = false, want = false, stops = 0, lock = false, auto = false, nextStep = 0, done = false, lastT = 0;
+  var v = 'A', pi = 0, gen = 0, T = [], party = [], cam = 0, walking = false, want = false, stops = 0, lock = false, auto = false, done = false, lastT = 0;
   var thing = document.getElementById('thing');
 
   function later(ms, fn) { var g = gen; T.push(setTimeout(function () { if (g === gen) fn(); }, RM.matches ? Math.min(ms, 400) : ms)); }
+  function thingShow(x) {   // the follower gathers out of nothing (its appear sheet), unless motion is reduced
+    var s = (WI.dread || {}).appear; thing.style.left = x * 100 + '%'; thing.classList.add('on');
+    if (!s || RM.matches) { thing.src = A + 'equinox/art/walk/dread-appear-5.webp?v=' + (s || {}).v; return; }
+    for (var i = 0; i < s.n; i++) (function (i) { later(i * 80, function () { thing.src = A + 'equinox/art/walk/dread-appear-' + i + '.webp?v=' + s.v; }); })(i);
+  }
   function xs() { return F.clientWidth < F.clientHeight ? XT : XW; }
   function sub(who, t) { var s = document.getElementById('sub'); if (!t) { s.classList.remove('on'); return; } s.innerHTML = '<b>' + NAME[who] + '</b>' + t; s.classList.add('on'); }
   function cc(t) { var c = document.getElementById('cc'); if (!t) { c.classList.remove('on'); return; } c.textContent = t; c.classList.add('on'); }
@@ -183,7 +194,7 @@
     document.getElementById('tkL').textContent = v === 'C' ? 'Ahead' : 'Behind';
     cam = 0; walking = false; want = false; stops = 0; lock = false; auto = false; done = false;
     var X = xs(); PARTIES[pi].forEach(function (id, i) { preload(id); party.push(Spr(id, 'idle', X[i], 1)); });
-    thing.src = A + 'equinox/art/walk/dread-appear-5.webp?v=' + ((WI.dread || {}).appear || {}).v; thing.classList.remove('on');
+    thing.classList.remove('on'); preload('dread');
     F.className = 'frame'; light(.56); sub(); cc(); document.getElementById('end').classList.remove('on'); paintCam();
   }
   function paintCam() {
@@ -200,15 +211,22 @@
   (function loop(t) {
     var dt = Math.min(.05, (t - (lastT || t)) / 1000); lastT = t;
     var g = gen;
-    if (want && !walking) { walking = true; party.forEach(function (o) { o.face = 1; setK(o, 'walk'); }); light(.56); cc(); nextStep = t + 200; }
+    // starting off: everyone faces the way they walk, nobody holds a look-back pose (a stop's beats can't turn anyone mid-walk)
+    if (want && !walking) { walking = true; party.forEach(function (o) { o.face = 1; o.pose = null; setK(o, 'walk'); }); light(.56); cc(); }
     if (!want && walking) { walking = false; party.forEach(function (o) { setK(o, 'idle'); }); stopped(); }
-    if (walking) {
-      cam += dt * (RM.matches ? .06 : .11); paintCam();
-      if (t >= nextStep) { nextStep = t + 380; tick('tkP'); tick('tkT'); party.forEach(function (o, i) { if ((i + Math.floor(t / 380)) % 2 === 0) dust(o.x - .01); }); }
-    }
+    // the walk's own speed and stride (walk.js: 1.35 and 0.9 of a figure's height a second / a stride), in screen widths
+    var tall = F.clientHeight * (F.clientWidth < F.clientHeight ? .26 : .36), v = tall * 1.35 / Math.max(1, F.clientWidth), stride = .9 * tall / Math.max(1, F.clientWidth);
+    if (walking) { cam += dt * v; paintCam(); }
     SP.forEach(function (o) {
-      if (RM.matches && !o.once) return; if (t - o.t < 1000 / o.fps) return; o.t = t;
-      var n = o.kind === 'idle' ? 3 : sh(o).n; if (o.once && o.f >= n - 1) return; o.f = (o.f + 1) % n; draw(o);
+      var n = sh(o).n, f = o.f;
+      if (o.once) { if (t - o.t < 1000 / o.fps || o.f >= n - 1) return; o.t = t; f = o.f + 1; }
+      else if (o.kind === 'walk' && walking) {
+        var before = Math.floor(o.ph / (n / 2)); o.ph += dt * v / stride * n; f = Math.floor(o.ph) % n;
+        // a footfall every half stride: the step strip and the dust keep time with Solar's feet
+        if (o === party[0] && Math.floor(o.ph / (n / 2)) !== before) { tick('tkP'); tick('tkT'); party.forEach(function (p, i) { if (i % 2 === Math.floor(o.ph / (n / 2)) % 2) dust(p.x - .01); }); }
+      }
+      else if (o.kind === 'idle') f = o.pose != null ? o.pose : Math.floor((t / 1000 + o.i * .37) / .9) % 2;
+      if (f !== o.f) { o.f = f; draw(o); }
     });
     requestAnimationFrame(loop);
   })(0);
@@ -223,13 +241,16 @@
         var bx = v === 'A' ? .1 : [.14, .2, .25, lastX - .06][Math.min(n, 3)];
         print(bx, v === 'B' && n >= 3); cc('[ one more step, behind them ]');
       }
-      if (party[3]) { later(250, function () { party[3].face = v === 'C' ? 1 : -1; draw(party[3]); cc('[ Koromaru growls at the dark ' + (v === 'C' ? 'ahead' : 'behind them') + ' ]'); }); }
+      // Koromaru turns his whole body to the dark (only while they're standing still) and growls; nothing comes near him
+      if (party[3]) { later(250, function () { if (walking) return; party[3].face = v === 'C' ? 1 : -1; draw(party[3]); cc('[ Koromaru growls at the dark ' + (v === 'C' ? 'ahead' : 'behind them') + ' ]'); }); }
     });
-    later(1000, function () { var o = v === 'C' ? null : party[1]; if (o) { o.face = -1; draw(o); } });
+    // the last of them turns round to look: the walk's whole-body look-back frame (idle 2), never a mirrored profile, and only
+    // while they're still standing (set off again and the pose is dropped: they face the way they walk)
+    later(1000, function () { var o = v === 'C' ? null : party[2]; if (o && !walking) { o.pose = 2; o.f = -1; } });
     later(1500, function () { var l = L[Math.min(n, L.length - 1)]; if (n < L.length) sub(l[0], l[1]); });
     later(3600, function () { sub(); });
     if (v === 'B' && n === 3) {
-      later(1100, function () { thing.style.left = (lastX - .12) * 100 + '%'; thing.classList.add('on'); F.classList.add('shake'); setTimeout(function () { F.classList.remove('shake'); }, 400); });
+      later(1100, function () { thingShow(lastX - .12); F.classList.add('shake'); setTimeout(function () { F.classList.remove('shake'); }, 400); });
       later(1600, function () { thing.classList.remove('on'); });
       later(2600, function () { lock = true; auto = true; want = true; party.forEach(function (o) { o.face = 1; }); sub('solar', 'Don’t stop again.'); });
       later(9000, function () { done = true; want = false; var e = document.getElementById('end'); e.innerHTML = 'The stairs<small>They didn’t stop again. The strip kept ticking the whole way.</small>'; e.classList.add('on'); });

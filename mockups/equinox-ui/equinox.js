@@ -10,7 +10,7 @@
   'use strict';
   var O = window.EQ_OPTS || {};
   var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var P = '../../assets/femc/portraits/';
+  var P = window.EQ_PORTRAITS || '../../assets/femc/portraits/'; // pages in old/ set EQ_PORTRAITS (Nov 29)
   var DATA = {
     title: ['New Game', 'Import from Solstice', 'Continue', 'Settings'],
     field: ['Party', 'Personas', 'Skills', 'Equipment', 'Items', 'Wardrobe', 'Links', 'Status', 'Records'],

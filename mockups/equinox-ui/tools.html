@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Workbench Tools</title>
+<!-- Kat's mockup hub, Tools (Nov 29 2026): every helper page in the repo for UI, sizes and placements. One card each.
+     Shared CSS: ../equinox-ideas/eqi.css + hub.css. Add a card here whenever a new tool page is made. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../equinox-ideas/eqi.css?v=1">
+<link rel="stylesheet" href="hub.css?v=1">
+<style>
+.k1 { background: radial-gradient(ellipse at 50% 80%, var(--clot), var(--ink) 70%) !important; }
+.k1 img { height: 96%; bottom: 0; } .k1 img.a { left: 12%; } .k1 img.b { right: 12%; transform: scaleX(-1); }
+.k1 .hl { position: absolute; z-index: 1; left: 0; right: 0; top: 30%; border-top: 1px dashed rgba(246, 239, 233, .6); }
+.k1 .box { left: 15%; top: 14%; width: 26%; height: 32%; }
+.k2 { background: radial-gradient(ellipse at 50% 60%, var(--clot), var(--ink) 70%) !important; }
+.k2 img { height: 100%; top: 4%; } .k2 img.a { left: 18%; } .k2 img.b { left: 48%; }
+.k2 .hl { position: absolute; z-index: 1; left: 0; right: 0; top: 14%; border-top: 2px solid var(--red2); box-shadow: 0 0 8px var(--red); }
+.k3 img.bg { width: 100%; height: 100%; object-fit: cover; filter: brightness(.35) saturate(.5); }
+.k3 .gl { position: absolute; z-index: 1; left: 0; right: 0; top: 78%; border-top: 2px solid var(--red); }
+.k3 .hl { position: absolute; z-index: 1; left: 0; right: 0; top: 34%; border-top: 1px dashed var(--bone); opacity: .7; }
+.k3 .p { position: absolute; z-index: 1; bottom: 22%; width: 18px; height: 72px; border: 2px solid var(--bone); border-radius: 9px 9px 3px 3px; background: #0b0304; }
+.k3 .p::before { content: ""; position: absolute; left: 0; top: -20px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid; border-color: inherit; background: #0b0304; }
+.k3 .p.a { left: 30%; } .k3 .p.b { left: 44%; height: 78px; border-color: var(--red2); } .k3 .p.c { left: 58%; height: 68px; border-color: var(--ash); }
+.k4 { background: linear-gradient(var(--ink), var(--blood)) !important; }
+.k5 img.bg { width: 100%; height: 100%; object-fit: cover; filter: brightness(.45) saturate(.7); }
+.k5 .box.t { left: 8%; top: 14%; width: 44%; height: 24%; } .k5 .box.r { right: 8%; bottom: 30%; width: 30%; height: 22%; } .k5 .box.s { left: 8%; bottom: 30%; width: 34%; height: 14%; }
+.k6 img.bg { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: brightness(.75); }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="./">‹ Hub</a>
+  <span class="kick">Workbench · tools</span>
+  <h1><span>Tools</span></h1>
+  <p>Helper pages for the UI, sizes and placements. Each keeps your changes in this browser until you press Copy for Claude and paste it to me.</p>
+</header>
+<nav class="grid">
+  <a class="card" href="../solstice-ui/placements.html">
+    <div class="pic k1"><img class="a" src="../../assets/femc/portraits/haechan/happy.webp" alt=""><img class="b" src="../../assets/femc/portraits/solar/happy.webp" alt=""><i class="hl"></i><i class="box r"></i><span class="chip">Both games</span></div>
+    <div class="txt"><h2>Portrait <span>placements</span></h2><p>Every character as the dialogue speaker beside Solar: nudge, resize and mirror each face so they all stand the same way in scenes.</p><span class="q">New faces get placed here · Copy for Claude</span></div>
+  </a>
+  <a class="card" href="../equinox-ideas/battle-sizes.html">
+    <div class="pic k2"><i class="hl"></i><img class="b" src="../../assets/femc/equinox/art/poses/solar-pose-0.webp" alt=""><img class="a" src="../../assets/femc/equinox/art/poses/haechan-pose-0.webp" alt=""><span class="chip">Equinox</span></div>
+    <div class="txt"><h2>Battle <span>sizes</span></h2><p>Every fighter's battle body on a Well floor beside Solar: size, place and hand points, plus a line-up of all 16.</p><span class="q">Fix anyone who looks off · Copy for Claude</span></div>
+  </a>
+  <a class="card" href="../equinox-ideas/walk-sizes.html">
+    <div class="pic k3"><img class="bg" src="../../assets/femc/bg/eq-well-2.webp" alt=""><i class="hl"></i><i class="gl"></i><span class="p a"></span><span class="p b"></span><span class="p c"></span><span class="chip">Equinox</span></div>
+    <div class="txt"><h2>Walk <span>sizes</span></h2><p>Everyone who walks the Well on one ground line beside Solar, each sheet played frame by frame: size, height, mirror and speed.</p><span class="q dim">For when the walk sheets come · stand-ins until then</span></div>
+  </a>
+  <a class="card" href="../minigames/sing-editor.html">
+    <div class="pic k4 dark"><div class="lanes"><i><b style="top:20%"></b><b style="top:62%"></b></i><i><b style="top:40%"></b></i><i><b style="top:8%"></b><b style="top:74%"></b></i><i><b style="top:50%"></b></i></div><i class="hitline"></i><span class="chip">Solstice</span></div>
+    <div class="txt"><h2>Booth chart <span>editor</span></h2><p>Chart the booth rhythm game's songs yourself while the song plays: place notes, redo small parts, test your chart.</p><span class="q">Your charts · Copy for Claude</span></div>
+  </a>
+  <a class="card" href="../../femc-game.html?bqedit=1">
+    <div class="pic k5"><img class="bg" src="../../assets/femc/bg/clothing-store.webp" alt=""><i class="box t"></i><i class="box r"></i><i class="box s"></i><span class="chip b">Opens the game</span></div>
+    <div class="txt"><h2>Boutique <span>layout</span></h2><p>The game with an edit bar on the Boutique: drag and resize each banner's title, plate, strip and buttons, and crop the art.</p><span class="q">Turn the sound down first · Copy for Claude</span></div>
+  </a>
+  <a class="card" href="../runners-posts/">
+    <div class="pic k6"><img class="bg" src="../runners-posts/solchan-picks.jpg" alt=""><span class="chip">Epilogues</span></div>
+    <div class="txt"><h2>Post photo <span>picker</span></h2><p>Candidate photos for each epilogue post, with codes to reply with. Your picks so far are marked.</p><span class="q dim">Picks in · a few posts still open</span></div>
+  </a>
+</nav>
+<p class="more">Art cutting tools (the <code>tools/*.py</code> scripts) run from the command line, so they aren't here. <a href="../equinox-ideas/">Demos →</a></p>
+</body>
+</html>
