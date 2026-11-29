@@ -60588,6 +60588,222 @@
    "status": "integrated",
    "destination": "assets/femc/bg/arai-house-step.webp",
    "placement": "Equinox art 44J, the small house's step (kazuha.js rank 4; was shopping-street) (manifest batch 203, Nov 28 2026)"
+  },
+  {
+   "batch": 204,
+   "source": "Equinox/eq-saferoom-upper.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "6c533e7f071283a7d4dcf1c1ea05eb723b4a45c90a864e8a115fb5fe379e028f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/saferoom/eq-saferoom-upper.webp",
+   "placement": "Equinox art 45V, safe room backdrop, view A (around the lantern), the safe room in the Well (equinox/battle/saferoom.js via saferoom/index.js; tools/equinox-saferoom.py) (manifest batch 204, Nov 28 2026)"
+  },
+  {
+   "batch": 204,
+   "source": "Equinox/eq-saferoom-deep.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "3bd45b86bd7a659ff8089fb6bf709000cbcb96a3573f5d50d7b8b2c85137e654",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/saferoom/eq-saferoom-deep.webp",
+   "placement": "Equinox art 45W, safe room backdrop, view B (backs to the wall), the safe room in the Well (equinox/battle/saferoom.js via saferoom/index.js; tools/equinox-saferoom.py) (manifest batch 204, Nov 28 2026)"
+  },
+  {
+   "batch": 204,
+   "source": "Equinox/eq-saferoom-lip.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "61d15a36fe565f29678d7da9fdd027b0a27884b7b7f08642f757c8d625a4c25f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/saferoom/eq-saferoom-lip.webp",
+   "placement": "Equinox art 45X, safe room foreground lip, the safe room in the Well (equinox/battle/saferoom.js via saferoom/index.js; tools/equinox-saferoom.py) (manifest batch 204, Nov 28 2026)"
+  },
+  {
+   "batch": 204,
+   "source": "Equinox/eq-saferoom-lantern.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "3966b113140ca73d67dfa22e574fa87fb5547f794d752a267eb4e1710dea276a",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/saferoom/eq-saferoom-lantern-0..5.webp",
+   "placement": "Equinox art 45Y, the lantern (0-4 guttering to brightest, 5 out), the safe room in the Well (equinox/battle/saferoom.js via saferoom/index.js; tools/equinox-saferoom.py) (manifest batch 204, Nov 28 2026)"
+  },
+  {
+   "batch": 204,
+   "source": "Equinox/eq-saferoom-eyes.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "a68bd25c71129207ddd4c2fd8312394205ca85b9eb83360aa6df2b4e1279f35a",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/saferoom/eq-saferoom-eyes-0..5.webp",
+   "placement": "Equinox art 45Z, the eyes in the dark (view B only), the safe room in the Well (equinox/battle/saferoom.js via saferoom/index.js; tools/equinox-saferoom.py) (manifest batch 204, Nov 28 2026)"
+  },
+  {
+   "batch": 204,
+   "source": "Equinox/eq-sit-lantern-akihiko.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "3371f57996c9176e7fe11c212c430c074ebd7f2df09ca6f4f9be2d0c6ce6fdca",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/saferoom/sit/akihiko-lantern.webp",
+   "placement": "Equinox art 45AA, Akihiko sitting (by the lantern), the safe room in the Well (equinox/battle/saferoom.js via saferoom/index.js; tools/equinox-saferoom.py) (manifest batch 204, Nov 28 2026)"
+  },
+  {
+   "batch": 204,
+   "source": "Equinox/eq-sit-lantern-haechan.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "882c0ef9fabf66da4514110d318c44f3e0e7aaea388ad4af72cd16c8ad5a7be8",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/saferoom/sit/haechan-lantern.webp",
+   "placement": "Equinox art 45AA, Haechan sitting (by the lantern), the safe room in the Well (equinox/battle/saferoom.js via saferoom/index.js; tools/equinox-saferoom.py) (manifest batch 204, Nov 28 2026)"
+  },
+  {
+   "batch": 204,
+   "source": "Equinox/eq-sit-lantern-hanni.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "15cf9908b8e8d149893fbe417321384c8487266ee4d3b3bcc09e83a251fa12e8",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/saferoom/sit/hanni-lantern.webp",
+   "placement": "Equinox art 45AA, Hanni sitting (by the lantern), the safe room in the Well (equinox/battle/saferoom.js via saferoom/index.js; tools/equinox-saferoom.py) (manifest batch 204, Nov 28 2026)"
+  },
+  {
+   "batch": 204,
+   "source": "Equinox/eq-sit-lantern-hyein.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "674da47bb62bb0dac4a2462a8fc921a5c43a9ac5e2071ac921a3d52f522d178d",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/saferoom/sit/hyein-lantern.webp",
+   "placement": "Equinox art 45AA, Hyein sitting (by the lantern), the safe room in the Well (equinox/battle/saferoom.js via saferoom/index.js; tools/equinox-saferoom.py) (manifest batch 204, Nov 28 2026)"
+  },
+  {
+   "batch": 204,
+   "source": "Equinox/eq-sit-lantern-jihoon.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "30582e46bd25a6cd3e335990946b5d25024c118ecf06993dd0e28d547337c789",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/saferoom/sit/jihoon-lantern.webp",
+   "placement": "Equinox art 45AA, Jihoon sitting (by the lantern), the safe room in the Well (equinox/battle/saferoom.js via saferoom/index.js; tools/equinox-saferoom.py) (manifest batch 204, Nov 28 2026)"
+  },
+  {
+   "batch": 204,
+   "source": "Equinox/eq-sit-lantern-jungwon.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "d255be07c9dfff6c7df1726b40a33af8beab4c30b01dd4f9d0f26f09aac3507e",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/saferoom/sit/jungwon-lantern.webp",
+   "placement": "Equinox art 45AA, Jungwon sitting (by the lantern), the safe room in the Well (equinox/battle/saferoom.js via saferoom/index.js; tools/equinox-saferoom.py) (manifest batch 204, Nov 28 2026)"
+  },
+  {
+   "batch": 204,
+   "source": "Equinox/eq-sit-lantern-junpei.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "e0b8262f315270358f914e63e21d2c990fe8e651da8d48b30095cf50859680a2",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/saferoom/sit/junpei-lantern.webp",
+   "placement": "Equinox art 45AA, Junpei sitting (by the lantern), the safe room in the Well (equinox/battle/saferoom.js via saferoom/index.js; tools/equinox-saferoom.py) (manifest batch 204, Nov 28 2026)"
+  },
+  {
+   "batch": 204,
+   "source": "Equinox/eq-sit-lantern-minji.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "a4b031f8497680d561ad7d332e3bdf54824bdeeb328506c79b63a2c7cf9ad735",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/saferoom/sit/minji-lantern.webp",
+   "placement": "Equinox art 45AA, Minji sitting (by the lantern), the safe room in the Well (equinox/battle/saferoom.js via saferoom/index.js; tools/equinox-saferoom.py) (manifest batch 204, Nov 28 2026)"
+  },
+  {
+   "batch": 204,
+   "source": "Equinox/eq-sit-lantern-mitsuru.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "f9bfbc39303d11c20528838c0f9c6435378ab6cb20d45aad58ea3e5bb60a05d6",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/saferoom/sit/mitsuru-lantern.webp",
+   "placement": "Equinox art 45AA, Mitsuru sitting (by the lantern), the safe room in the Well (equinox/battle/saferoom.js via saferoom/index.js; tools/equinox-saferoom.py) (manifest batch 204, Nov 28 2026)"
+  },
+  {
+   "batch": 204,
+   "source": "Equinox/eq-sit-lantern-solar.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "a4d1f944c69e57bd1a52acae1b1f844af7107ceaa011b6f37fcded7918f42696",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/saferoom/sit/solar-lantern.webp",
+   "placement": "Equinox art 45AA, Solar sitting (by the lantern), the safe room in the Well (equinox/battle/saferoom.js via saferoom/index.js; tools/equinox-saferoom.py) (manifest batch 204, Nov 28 2026)"
+  },
+  {
+   "batch": 204,
+   "source": "Equinox/eq-sit-lantern-yukari.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "36a204c3be4923a9b7bb1bc3aa3dd3e5a156c67833fc4c0a17031931686a84b3",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/saferoom/sit/yukari-lantern.webp",
+   "placement": "Equinox art 45AA, Yukari sitting (by the lantern), the safe room in the Well (equinox/battle/saferoom.js via saferoom/index.js; tools/equinox-saferoom.py) (manifest batch 204, Nov 28 2026)"
+  },
+  {
+   "batch": 204,
+   "source": "Equinox/eq-sit-lantern-yunjin.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "dc06284bc78df08dafae7dd1589d72887de0559c2fbf0c28a881d79c7aef20c7",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/saferoom/sit/yunjin-lantern.webp",
+   "placement": "Equinox art 45AA, Yunjin sitting (by the lantern), the safe room in the Well (equinox/battle/saferoom.js via saferoom/index.js; tools/equinox-saferoom.py) (manifest batch 204, Nov 28 2026)"
+  },
+  {
+   "batch": 204,
+   "source": "Equinox/eq-sit-wall-solar.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "ed7a93f5ebda023ba1463d48bc8ef862c52fb64d8068f52051e509482197fc59",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/saferoom/sit/solar-wall.webp",
+   "placement": "Equinox art 45AB, Solar sitting (back to the wall), the safe room in the Well (equinox/battle/saferoom.js via saferoom/index.js; tools/equinox-saferoom.py) (manifest batch 204, Nov 28 2026)"
   }
  ],
  "batch1Validation": {
@@ -62166,6 +62382,15 @@
    "walk/index.js fig corrected for every kind (= the walk fig)",
    "jsc: walk.js, walk/index.js, well-layers/index.js",
    "walk-sizes.html opened once in the built-in pane: 9 new kinds load at their index sizes, no console errors; no localStorage written"
+  ]
+ },
+ "batch204Validation": {
+  "date": "2026-11-28",
+  "checks": [
+   "tools/equinox-saferoom.py cut all 18 sources; every source viewed (contact sheets: sitters over a red ground line at one scale, lantern and eyes sheets, both backdrops, the lip)",
+   "lantern / eyes cells cut on one union crop (the lantern keeps one base line across its six frames)",
+   "jsc: saferoom.js, saferoom/index.js; a jsc stub run: every talk speaker is a fighter id or narration, no novel titles, pair talks only use their two speakers, the wrapper keeps the quiet corner when off or when Solar is alone",
+   "tools/femc-check-scenes.py OK; not pane-tested (lead)"
   ]
  }
 }

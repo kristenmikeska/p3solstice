@@ -1,0 +1,102 @@
+/* Persona 3: Equinox · the safe room (equinox/battle/saferoom.js documents it). From Kat's mockup
+   mockups/equinox-ideas/well-saferoom.html. Blood red, oxblood, near-black and bone only. Loaded only inside Equinox
+   (femc-battle.html's Equinox line). The scene is a 16:9 box (sizes in its cqw / cqh); the words sit over the whole screen. */
+.bt-screen.eqx-sr { display: block; padding: 0; gap: 0; background: #000; overflow: hidden; }
+.bt-screen.eqx-sr::before, .bt-screen.eqx-sr::after { content: none; display: none; }
+.eqsr { --ink: var(--eq-ink, #0a0304); --deep: var(--eq-deep, #120406); --blood: var(--eq-blood, #2a0509); --clot: var(--eq-clot, #4a0a12);
+  --crim: var(--eq-crim, #8f0b1f); --red: var(--eq-red, #d7102c); --red2: var(--eq-red2, #ff5a5f); --bone: var(--eq-bone, #f6efe9); --ash: var(--eq-ash, #9a7f7c);
+  --loud: var(--cond, "Avenir Next Condensed"), "Barlow Condensed", "Arial Narrow", sans-serif; --body: "Avenir Next", "Barlow Semi Condensed", "Helvetica Neue", sans-serif;
+  --swing: cubic-bezier(.6, 0, .2, 1);
+  position: absolute; inset: 0; overflow: hidden; container: eqsr / size; isolation: isolate; color: var(--bone); background: #000; }
+:where(.eqsr) button { font: inherit; color: inherit; }
+
+/* the scene */
+.eqsr-scene { position: absolute; left: 50%; top: 50%; width: min(100cqw, 177.78cqh); aspect-ratio: 16 / 9; transform: translate(-50%, -50%); container-type: size; overflow: hidden; }
+.eqsr-room { position: absolute; inset: 0; background: center / cover no-repeat; filter: brightness(calc(.45 + .5 * var(--oil, 1))) saturate(.9); transition: filter 1.2s var(--swing); }
+.eqsr-room.none { background: radial-gradient(ellipse at 50% 80%, var(--clot), var(--deep) 60%, #000); }
+.eqsr.vB .eqsr-room { filter: brightness(calc(.5 + .45 * var(--oil, 1))) saturate(.85); }
+.eqsr-warm { position: absolute; z-index: 2; width: 80cqw; height: 80cqh; margin: -40cqh 0 0 -40cqw; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(closest-side, rgba(255, 150, 90, calc(.34 * var(--oil, 1))), rgba(215, 16, 44, calc(.13 * var(--oil, 1))) 55%, transparent);
+  animation: eqsr-warm 2.8s ease-in-out infinite; }
+@keyframes eqsr-warm { 50% { opacity: .8; transform: scale(.97); } }
+.eqsr-lamp { position: absolute; z-index: 6; width: auto; max-width: none; transform: translateX(-50%); pointer-events: none;
+  filter: drop-shadow(0 0 calc(2.4cqh * var(--oil, 1)) rgba(255, 140, 80, .55)); }
+.eqsr-lamp.drawn { width: 5cqh; height: 7cqh; border-radius: 30% 30% 22% 22%; border: .35cqh solid #2a1510; background: radial-gradient(circle at 50% 58%, #fff 0 10%, var(--red2) 30%, var(--red) 60%, var(--crim)); }
+.eqsr-lip { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; z-index: 8; pointer-events: none; filter: brightness(calc(.55 + .45 * var(--oil, 1))); }
+
+/* the people */
+.eqsr-fig { all: unset; position: absolute; z-index: 5; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.eqsr-fig img { position: absolute; inset: 0; width: 100%; height: 100%; transform: scaleX(var(--m, 1)); pointer-events: none;
+  filter: brightness(calc(.6 + .4 * var(--oil, 1))) saturate(.9) drop-shadow(0 0 1.6cqh rgba(215, 16, 44, .3)); transition: filter .3s, translate .3s; }
+.eqsr-fig.watch { z-index: 4; }
+.eqsr-fig.watch img { filter: brightness(calc(.4 + .3 * var(--oil, 1))) saturate(.75); }
+.eqsr-fig .nm { position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%) skewX(-8deg); padding: .5cqh .8cqw; background: var(--bone); color: var(--deep);
+  font: italic 900 2cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; opacity: 0; transition: opacity .2s; z-index: 9; pointer-events: none; }
+.eqsr-fig:is(:hover, :focus-visible, .on, .sel) .nm { opacity: 1; }
+.eqsr-fig.sel img, .eqsr-fig.on img { filter: brightness(1) drop-shadow(0 0 1.4cqh var(--red2)); }
+.eqsr-fig.target::after { content: "Sit here"; position: absolute; left: 50%; top: 12%; transform: translateX(-50%); font: italic 800 2cqh/1 var(--loud); letter-spacing: .2em; color: var(--red2); text-transform: uppercase; white-space: nowrap; }
+.eqsr.talking .eqsr-fig img { filter: brightness(.35) saturate(.6); }
+.eqsr.talking .eqsr-fig.in img { filter: brightness(.75) saturate(.85); }
+.eqsr.talking .eqsr-fig.say img { filter: brightness(1.05) drop-shadow(0 0 2cqh rgba(255, 90, 95, .5)); translate: 0 -1cqh; }
+
+/* the eyes (view B): placed and swapped by saferoom.js */
+.eqsr-eyes { position: absolute; z-index: 3; width: 12cqh; height: 8.5cqh; margin-left: -6cqh; background: center / contain no-repeat; pointer-events: none; transition: opacity .4s; }
+
+/* talk bubbles */
+.eqsr-bub { all: unset; position: absolute; z-index: 10; width: 6cqh; height: 4.8cqh; margin-left: -3cqh; background: var(--red); color: var(--ink); cursor: pointer;
+  font: italic 900 2.6cqh/3.6cqh var(--loud); text-align: center; clip-path: polygon(0 0, 100% 0, 100% 74%, 40% 74%, 18% 100%, 22% 74%, 0 74%);
+  animation: eqsr-bob 2.4s ease-in-out infinite; transition: transform .2s; }
+.eqsr-bub:is(:hover, :focus-visible, .on) { transform: scale(1.2); }
+.eqsr-bub.solar { background: var(--bone); }
+.eqsr-bub.heard { background: var(--clot); color: var(--ash); }
+@keyframes eqsr-bob { 50% { translate: 0 -.8cqh; } }
+
+/* top left: the room, the faces */
+.eqsr-top { position: absolute; z-index: 15; left: 2.4cqw; top: 2.4cqh; max-width: 52cqw; }
+.eqsr-top .k { font: italic 800 clamp(10px, 2cqh, 18px)/1 var(--loud); letter-spacing: .36em; text-transform: uppercase; color: var(--red2); }
+.eqsr-top h1 { margin: .6cqh 0 1.2cqh; font: italic 900 clamp(26px, 6cqh, 64px)/.9 var(--loud); text-transform: uppercase; text-shadow: .05em .05em 0 var(--crim); color: var(--bone); }
+.eqsr-rosrow { display: flex; gap: .8cqw; flex-wrap: wrap; }
+.eqsr-ros { all: unset; position: relative; width: clamp(38px, 7cqh, 72px); height: clamp(38px, 7cqh, 72px); overflow: hidden; background: var(--deep); border: .25cqh solid var(--clot);
+  clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); cursor: pointer; }
+.eqsr-ros .pic { position: absolute; inset: 0; }
+.eqsr-ros.watch { opacity: .5; cursor: default; }
+.eqsr-ros:is(.sel, .on, :focus-visible) { border-color: var(--bone); box-shadow: inset 0 0 0 .4cqh var(--red2); }
+.eqsr-hint { margin: 1cqh 0 0; font: 600 clamp(11px, 1.8cqh, 16px)/1.3 var(--body); color: var(--ash); max-width: 46cqw; text-shadow: 0 1px 2px #000; }
+
+/* top right: lantern and dread */
+.eqsr-meters { position: absolute; z-index: 15; right: 2.4cqw; top: 3cqh; width: clamp(150px, 24cqw, 300px); display: grid; gap: 1.4cqh; }
+.eqsr-meter b { display: flex; justify-content: space-between; font: italic 800 clamp(10px, 2cqh, 18px)/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--ash); }
+.eqsr-meter .bar { margin-top: .6cqh; height: 1.3cqh; min-height: 6px; background: var(--blood); clip-path: polygon(0 0, 100% 0, 98% 100%, 0 100%); }
+.eqsr-meter .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--crim), var(--red2)); transition: width 1.2s var(--swing); }
+.eqsr-meter.dread .bar i { background: repeating-linear-gradient(90deg, var(--red) 0 1cqw, var(--crim) 1cqw 1.3cqw); }
+.eqsr-note { margin: 0; font: 600 clamp(11px, 1.8cqh, 16px)/1.3 var(--body); color: var(--bone); text-shadow: 0 1px 2px #000; min-height: 2.6em; }
+
+/* the talk box */
+.eqsr-box { position: absolute; z-index: 20; left: 6cqw; right: 6cqw; bottom: 3cqh; min-height: 14cqh; display: flex; align-items: center; gap: 2cqw; padding: 1.6cqh 2.4cqw 1.6cqh 2cqw;
+  background: rgba(18, 4, 6, .94); border-left: .5cqw solid var(--red); clip-path: polygon(0 0, 100% 0, 98.5% 100%, 0 100%); cursor: pointer; outline: none; animation: eqsr-rise .25s ease-out; }
+@keyframes eqsr-rise { from { transform: translateY(2cqh); opacity: 0; } }
+.eqsr-box .pic { position: relative; flex: none; width: clamp(48px, 11cqh, 110px); height: clamp(48px, 11cqh, 110px); overflow: hidden; border: .25cqh solid var(--clot); background: var(--deep); }
+.eqsr-box .who { display: inline-block; padding: .4cqh 1cqw; background: var(--bone); color: var(--deep); font: italic 900 clamp(11px, 2.2cqh, 20px)/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; transform: skewX(-8deg); }
+.eqsr-box p { margin: 1cqh 0 0; font: 500 clamp(14px, 3cqh, 26px)/1.35 var(--body); color: var(--bone); }
+.eqsr-box.act p { margin: 0; font-style: italic; color: #e4cfc8; }
+.eqsr-box .more { position: absolute; right: 2cqw; bottom: 1.2cqh; font: 600 clamp(9px, 1.6cqh, 14px)/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--ash); }
+.eqsr-up { all: unset; position: absolute; z-index: 16; right: 2.4cqw; bottom: 3cqh; padding: 1.2cqh 2.4cqw; background: var(--bone); color: var(--deep); cursor: pointer;
+  font: italic 900 clamp(13px, 2.6cqh, 24px)/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
+.eqsr-up:is(:hover, :focus-visible, .on) { background: var(--red2); color: var(--ink); }
+.eqsr-up[hidden] { display: none; }
+
+/* phones (taller than wide): the words above and below the scene */
+@container eqsr (max-aspect-ratio: 1 / 1) {
+  .eqsr-scene { top: 54%; }
+  .eqsr-top { max-width: 92cqw; }
+  .eqsr-hint { max-width: 92cqw; }
+  .eqsr-meters { left: 4cqw; right: 4cqw; width: auto; top: auto; bottom: 14cqh; grid-template-columns: 1fr 1fr; gap: 3cqw; }
+  .eqsr-note { grid-column: 1 / -1; min-height: 0; }
+  .eqsr-box { left: 3cqw; right: 3cqw; }
+}
+
+/* still: reduced motion, Performance */
+.eqsr.still .eqsr-warm, .eqsr.still .eqsr-bub, .eqsr.still .eqsr-box { animation: none; }
+.eqsr.still .eqsr-room, .eqsr.still .eqsr-eyes, .eqsr.still .eqsr-fig img { transition: none; }
+.bt-calm .eqsr-lamp { filter: none; }
+@media (prefers-reduced-motion: reduce) { .eqsr-warm, .eqsr-bub, .eqsr-box { animation: none; } }
