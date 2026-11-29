@@ -302,7 +302,11 @@ window.FEMC_GAME_FLAGS = {
     'bw.zone', 'bw.over', 'bw.quick', 'bw.dizzy', 'bw.red', 'bw.mg-played', 'bw.mg-won', 'bw.mg-lost', 'bw.mg-grade-S',
     'bw.mg-grade-A', 'bw.mg-grade-B', 'bw.mg-grade-C', 'bw.mg-good',
     // Wrapped books (data/wrapped-books.js sets them; nothing reads them yet): an echo finished, a C night happened.
-    'wb.echo-syracuse', 'wb.echo-incheon', 'wb.echo-seoul', 'wb.c'],
+    'wb.echo-syracuse', 'wb.echo-incheon', 'wb.echo-seoul', 'wb.c',
+    // The jobs after dark (data/jobs-eerie-a.js / -b.js; only those files read them): Solar's pick in each job's arc.
+    'jb.bw-called', 'jb.bw-shut', 'jb.tu-towel', 'jb.tu-stared', 'jb.fl-gave', 'jb.fl-asked', 'jb.kb-asked', 'jb.ch-told',
+    'jb.ch-played', 'jb.hg-served', 'jb.hg-unplugged', 'jb.am-held', 'jb.am-called', 'jb.rs-listened', 'jb.rs-locked',
+    'jb.fm-scarf', 'jb.yb-blind', 'jb.yb-wiped'],
   // The ending's name (Act V: data/endings.js; the flag the 3/5 finale or 12/24 set).
   endingName: f => f['eqx-end-bad'] ? 'it’s only me' : f['eqx-end-equinox'] ? 'sun and moon' : f['eqx-end-R'] ? 'the long way round'
     : f['eqx-end-S'] ? 'before the tide' : f['eqx-end-H'] ? 'a life nobody arranged' : 'here, again'
