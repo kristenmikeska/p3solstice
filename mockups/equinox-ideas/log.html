@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scene Log</title>
+<!-- DESIGN MOCKUP ONLY (Nov 30 2026). The scene log (the L key / Log button in a scene). Today it's scene.js's plain list
+     (.gs-log: a name and the text per line, choices written in as narration), the same in both games. Two Equinox looks: a
+     transcript with faces, your choices slashed in red with the ♪ they earned, and a red thread with each line hung on it.
+     Lines are samples written for this page, not story. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.55) saturate(.8); transition: filter .4s; }
+.por { position: absolute; z-index: 4; bottom: 0; height: 72cqh; transition: opacity .3s; }
+.por.l { left: 8cqw; } .por.r { right: 6cqw; transform: scaleX(-1); }
+.box { position: absolute; z-index: 6; left: 24cqw; right: 3cqw; bottom: 3.5cqh; padding: 2cqh 2.4cqw 2.4cqh; background: rgba(10, 3, 4, .9); border-left: .5cqh solid var(--red); clip-path: polygon(0 0, 100% 0, 99% 100%, 0 100%); }
+.box b { display: block; margin-bottom: .8cqh; font: italic 900 2.4cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--red2); }
+.box p { margin: 0; font: 500 3cqh/1.35 var(--body); }
+.tools { position: absolute; z-index: 7; right: 3cqw; top: 3cqh; display: flex; gap: .6cqw; }
+.tools button { padding: .9cqh 1.2cqw .7cqh; font: italic 800 2.1cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; background: rgba(10, 3, 4, .88); border: .2cqh solid var(--clot); clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%); }
+.tools button:hover, .tools button:focus-visible { background: var(--bone); color: var(--ink); outline: none; }
+
+/* The log over the scene */
+.log { position: absolute; inset: 0; z-index: 20; display: flex; opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+.log.on { opacity: 1; visibility: visible; transition: opacity .3s; }
+.frame.logon .bg { filter: brightness(.18) saturate(.4) blur(.4cqh); }
+.frame.logon .por, .frame.logon .box { opacity: .12; }
+.frame.logon .tools { opacity: 0; pointer-events: none; }
+.lhead { position: absolute; left: 4cqw; top: 4cqh; z-index: 2; }
+.lhead small { display: block; font: italic 800 2cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--red2); }
+.lhead b { display: block; margin-top: .6cqh; font: italic 900 8cqh/.9 var(--loud); text-transform: uppercase; text-shadow: .5cqh .5cqh 0 var(--clot); }
+.lhead span { display: block; margin-top: 1cqh; font: 600 1.8cqh/1 var(--body); color: var(--ash); letter-spacing: .1em; }
+.lflt { position: absolute; left: 4cqw; top: 25cqh; z-index: 2; display: flex; flex-direction: column; gap: .8cqh; }
+.lflt button { padding: .8cqh 1.2cqw .6cqh; font: italic 800 2cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; border: .2cqh solid var(--clot); background: var(--deep); text-align: left; }
+.lflt button[aria-pressed="true"] { background: var(--bone); color: var(--ink); border-color: var(--bone); }
+.lclose { position: absolute; right: 3cqw; top: 3cqh; z-index: 3; padding: .9cqh 1.4cqw .7cqh; font: italic 800 2.1cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; background: var(--red); color: var(--ink); }
+.scroll { position: absolute; left: 26cqw; right: 3cqw; top: 9cqh; bottom: 3cqh; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--crim) transparent; padding: 2cqh 2cqw 6cqh 0;
+  -webkit-mask: linear-gradient(transparent, #000 6%, #000 90%, transparent); mask: linear-gradient(transparent, #000 6%, #000 90%, transparent); }
+.ln { position: relative; display: flex; gap: 1.2cqw; align-items: flex-start; margin: 0 0 1.6cqh; opacity: 0; transform: translateX(2cqw); transition: opacity .3s, transform .4s var(--spring); }
+.log.on .ln { opacity: 1; transform: none; transition-delay: var(--d); }
+.ln .fc { flex: none; width: 7.4cqh; height: 7.4cqh; overflow: hidden; background: var(--blood); }
+.ln .fc img { width: 100%; height: 160%; object-fit: cover; object-position: 50% 4%; }
+.ln .tx b { display: block; margin-bottom: .4cqh; font: italic 900 2cqh/1 var(--loud); letter-spacing: .18em; text-transform: uppercase; color: var(--red2); }
+.ln .tx p { margin: 0; font: 500 2.5cqh/1.4 var(--body); color: #e9dcd6; }
+.ln.nar .tx p { font-style: italic; color: var(--ash); }
+.ln.me { flex-direction: row-reverse; text-align: right; }
+.ln.ch .tx p { color: var(--bone); font-weight: 600; }
+.ln .gain { display: inline-block; margin-left: .8cqw; padding: .3cqh .6cqw .2cqh; font: italic 900 1.8cqh/1 var(--loud); letter-spacing: .06em; background: var(--red); color: var(--ink); vertical-align: .2cqh; }
+.ln .alt { display: block; margin-top: .6cqh; font: 600 1.6cqh/1.3 var(--body); letter-spacing: .04em; color: var(--ash); }
+.ln .alt s { text-decoration-color: var(--red); text-decoration-thickness: .25cqh; margin-right: .8cqw; }
+.ln.hide { display: none; }
+.ln.now .tx p { color: var(--bone); }
+.ln.now::after { content: "Now"; position: absolute; right: 0; top: -.4cqh; font: italic 900 1.6cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--red); }
+.ln.me.now::after { right: auto; left: 0; }
+
+/* A · Transcript: angular plates, faces in slanted frames, your answers slashed in red */
+.A .ln .fc { clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); box-shadow: inset 0 0 0 .3cqh var(--crim); }
+.A .ln .tx { max-width: 68%; padding: 1.2cqh 1.4cqw 1.4cqh; background: rgba(18, 4, 6, .92); border-left: .4cqh solid var(--clot); clip-path: polygon(0 0, 100% 0, 98.5% 100%, 0 100%); }
+.A .ln.me .tx { border-left: 0; border-right: .4cqh solid var(--red); clip-path: polygon(1.5% 0, 100% 0, 100% 100%, 0 100%); }
+.A .ln.ch .tx { position: relative; background: var(--bone); color: var(--ink); }
+.A .ln.ch .tx p { color: var(--ink); }
+.A .ln.ch .tx b { color: var(--crim); }
+.A .ln.ch .tx::before { content: ""; position: absolute; left: -6%; right: -6%; top: 45%; height: .9cqh; background: var(--red); transform: rotate(-4deg); mix-blend-mode: multiply; opacity: .55; }
+.A .ln.nar .tx { background: transparent; border: 0; padding-left: 0; }
+.A .ln.nar .fc { visibility: hidden; }
+
+/* B · Red thread: one red thread down the middle, each line hung off it like a tag; your answers knot it */
+.B .scroll::before { content: ""; position: absolute; left: 50%; top: 0; height: var(--th, 100%); width: .3cqh; background: var(--red); box-shadow: 0 0 1cqh var(--red); }
+.B .ln { width: 50%; }
+.B .ln:not(.me) { margin-left: 0; padding-right: 3cqw; flex-direction: row-reverse; text-align: right; }
+.B .ln.me { margin-left: 50%; padding-left: 3cqw; flex-direction: row; text-align: left; }
+.B .ln::before { content: ""; position: absolute; top: 3.2cqh; width: 3cqw; height: .2cqh; background: var(--crim); }
+.B .ln:not(.me)::before { right: 0; } .B .ln.me::before { left: 0; }
+.B .ln .fc { border-radius: 50%; box-shadow: 0 0 0 .3cqh var(--bone); }
+.B .ln .tx { padding: 1cqh 1.2cqw 1.2cqh; background: #efe5dc; color: var(--ink); border-radius: .4cqh; box-shadow: .4cqh .5cqh 0 rgba(0, 0, 0, .5); transform: rotate(var(--tilt, -.6deg)); }
+.B .ln .tx p { color: var(--ink); } .B .ln .tx b { color: var(--crim); }
+.B .ln.nar { width: 100%; margin-left: 0; padding: 0; justify-content: center; text-align: center; }
+.B .ln.nar::before, .B .ln.nar .fc { display: none; }
+.B .ln.nar .tx { position: relative; z-index: 1; max-width: 60%; background: var(--ink); color: var(--ash); box-shadow: none; transform: none; }
+.B .ln.nar .tx p { color: var(--ash); }
+.B .ln.ch .tx { background: var(--red); } .B .ln.ch .tx p, .B .ln.ch .tx b { color: var(--ink); }
+.B .ln.ch::after { content: ""; position: absolute; left: -1.1cqh; top: 2.3cqh; width: 2cqh; height: 2cqh; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 .3cqh var(--ink), 0 0 1.2cqh var(--red); }
+.B .ln.now::after { content: none; }
+.B .ln .alt { color: #5a3a37; }
+
+@media (max-width: 720px) {
+  .lhead b { font-size: 5cqh; } .lflt { top: auto; bottom: 3cqh; flex-direction: row; } .scroll { left: 3cqw; top: 18cqh; bottom: 10cqh; }
+  .A .ln .tx { max-width: 80%; } .B .ln { width: 100%; } .B .ln.me { margin-left: 0; } .B .scroll::before { left: 1cqw; } .B .ln:not(.me) { flex-direction: row; text-align: left; padding: 0 0 0 3cqw; }
+  .B .ln.me { padding-left: 3cqw; } .B .ln::before { left: 0 !important; right: auto !important; } .B .ln.ch::after { left: -.4cqh; } .box { left: 3cqw; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=5#new">‹ All demos</a>
+  <span class="kick">Equinox · UI · the scene log</span>
+  <h1>What was <span>said</span></h1>
+  <p>The log you open mid-scene to read back. Today it's a plain list of names and lines, with your answers written in as if someone narrated them. Here it's Equinox's: faces beside the lines, your answers marked with the ♪ they earned and the ones you didn't pick crossed out beside them. Click through the scene a little, then open the log (or press L).</p>
+</header>
+<main class="wrap">
+  <div class="frame A" id="F" tabindex="0" aria-label="A scene in the dorm lounge. Click to read on, press L or the Log button to open the log.">
+    <img class="bg" alt="" src="../../assets/femc/bg/eqx-iwatodaidorm-livingroom-night-spring.webp">
+    <img class="por l" id="pL" alt="" src="../../assets/femc/portraits/haechan-equinox/neutral.webp">
+    <img class="por r" id="pR" alt="" src="../../assets/femc/portraits/yukari-equinox/neutral.webp">
+    <div class="tools"><button type="button" id="bLog">Log</button><button type="button" id="bNext">Next ▸</button></div>
+    <div class="box" id="box"><b id="who">Haechan</b><p id="say"></p></div>
+    <div class="log" id="log" role="dialog" aria-label="Scene log">
+      <div class="lhead"><small>Log</small><b>Lounge</b><span>Thu 5/14 · Evening</span></div>
+      <div class="lflt" id="flt"><button type="button" data-f="all" aria-pressed="true">Everything</button><button type="button" data-f="ch">Your answers</button><button type="button" data-f="talk">Only talk</button></div>
+      <button type="button" class="lclose" id="bClose">Close · L</button>
+      <div class="scroll" id="scroll"></div>
+    </div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cStyle"><span class="lbl">Look</span>
+    <button type="button" data-s="A" aria-pressed="true">A · Transcript</button><button type="button" data-s="B">B · Red thread</button>
+  </div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <ul>
+      <li><b class="opt">A</b><strong>Transcript.</strong> Each line on an angular plate with the speaker's face in a slanted frame, Solar's on the right. Your answers are bone plates with a red slash through them and a "+♪♪" tag; the answers you didn't pick sit crossed out underneath. Narration is plain italic between.</li>
+      <li><b class="opt">B</b><strong>Red thread.</strong> One red thread runs down the middle, everyone else's lines hung off the left like paper tags, Solar's off the right; each of your answers ties a red knot on the thread. Narration sits on the thread in black. The thread draws down as you scroll.</li>
+    </ul>
+    <p>Both: filters for everything, only your answers (handy for "what did I say to him last time?") or only talk; the newest line is marked Now and the log opens scrolled to it; lines slide in one after another when it opens. Reduced motion: no slide.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none needed (the faces are the portraits already in the game, cropped).</p>
+    <p><strong>Code:</strong> small. scene.js already keeps every line; it would also note who spoke (for the face), which lines were your answers, the ♪ each gave and the options you passed over. Equinox only draws the new look (equinox/ui.css); Solstice could keep its list or take look A in pink.</p>
+    <p class="ask"><strong>Questions for you:</strong> A or B? Show the answers you didn't pick, or only the one you chose? Should the ♪ count show in the log, or stay a surprise you only see in the moment?</p>
+  </div>
+</section>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); }, F = $('F'), RMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var P = '../../assets/femc/portraits/';
+  var FACE = { haechan: P + 'haechan-equinox/', yukari: P + 'yukari-equinox/', solar: P + 'solar-equinox/' };
+  var NAME = { haechan: 'Haechan', yukari: 'Yukari', solar: 'Solar' };
+  // [who, mood, text] · who '' = narration · choice: [who 'solar', '', picked text, ♪, [other options]]
+  var LINES = [
+    ['', '', 'The lounge smells like someone burned popcorn on purpose.'],
+    ['haechan', 'smirk', 'Before you say anything: it was Junpei. I was a witness. A very supportive witness.'],
+    ['yukari', 'neutral', 'You were holding the bag.'],
+    ['haechan', 'neutral', 'Holding it for him. There\'s a difference. Sol, back me up.'],
+    ['solar', 'ch', 'You were definitely holding the bag.', 2, ['He\'s innocent.', '(Open a window.)']],
+    ['haechan', 'flustered', 'Betrayed. In my own home. By my own—okay, fine, I was holding the bag.'],
+    ['yukari', 'happy', 'Thank you. Somebody in this dorm tells the truth.'],
+    ['', '', 'Yukari drops onto the other end of the couch, careful of the burnt bowl.'],
+    ['yukari', 'serious', 'Are you two going to the shrine tomorrow? Fuuka said there\'s a stall that reads your fortune off the rain.'],
+    ['solar', 'ch', '(Look at Haechan.)', 1, ['I\'ll go with you, Yukari.', 'Fortunes are fake.']],
+    ['haechan', 'happy', 'Don\'t look at me like that, I already said yes in my head. Out loud too, now. Yes.'],
+    ['yukari', 'neutral', 'Great. I\'ll bring an umbrella for the fortune and a second one for him.']
+  ];
+  var at = 4, style = 'A';
+  function face(who, mood) { return FACE[who] + (who === 'solar' ? 'neutral' : (mood || 'neutral')) + '.webp'; }
+  function show() {
+    var L = LINES[at];
+    if (L[2] === undefined) return;
+    if (L[0] === 'solar') { $('who').textContent = 'Solar'; $('say').textContent = L[2]; }
+    else if (L[0]) { $('who').textContent = NAME[L[0]]; $('say').textContent = L[2]; var img = L[0] === 'haechan' ? $('pL') : $('pR'); img.src = face(L[0], L[1]); }
+    else { $('who').textContent = ''; $('say').textContent = L[2]; }
+  }
+  function build() {
+    var h = '';
+    for (var i = 0; i <= at; i++) {
+      var L = LINES[i], me = L[0] === 'solar', ch = L[1] === 'ch', nar = !L[0];
+      h += '<div class="ln' + (me ? ' me' : '') + (ch ? ' ch' : '') + (nar ? ' nar' : '') + (i === at ? ' now' : '') + '" style="--d:' + (RMQ.matches ? 0 : Math.max(0, (i - at + 7)) * 55) + 'ms;--tilt:' + ((i % 3) - 1) * .7 + 'deg">' +
+        (nar ? '<div class="fc"></div>' : '<div class="fc"><img alt="" src="' + face(L[0], L[1]) + '"></div>') +
+        '<div class="tx">' + (nar ? '' : '<b>' + NAME[L[0]] + '</b>') + '<p>' + L[2] + (ch ? '<span class="gain">+' + '♪'.repeat(L[3]) + '</span>' : '') + '</p>' +
+        (ch ? '<span class="alt">' + L[4].map(function (o) { return '<s>' + o + '</s>'; }).join('') + '</span>' : '') + '</div></div>';
+    }
+    $('scroll').innerHTML = h; filter();
+  }
+  var mode = 'all';
+  function filter() { [].forEach.call($('scroll').children, function (n) { n.classList.toggle('hide', mode === 'ch' ? !n.classList.contains('ch') : mode === 'talk' ? n.classList.contains('nar') : false); }); }
+  function thread() { var s = $('scroll'); s.style.setProperty('--th', (s.scrollTop + s.clientHeight) + 'px'); }
+  function open() { build(); F.classList.add('logon'); $('log').classList.add('on'); var s = $('scroll'); s.scrollTop = s.scrollHeight; thread(); $('bClose').focus({ preventScroll: true }); }
+  function close() { F.classList.remove('logon'); $('log').classList.remove('on'); F.focus({ preventScroll: true }); }
+  function next() { if (at < LINES.length - 1) { at++; show(); } }
+  $('bLog').addEventListener('click', function (e) { e.stopPropagation(); open(); });
+  $('bNext').addEventListener('click', function (e) { e.stopPropagation(); next(); });
+  $('bClose').addEventListener('click', close);
+  $('scroll').addEventListener('scroll', thread);
+  $('flt').addEventListener('click', function (e) { var b = e.target.closest('[data-f]'); if (!b) return; mode = b.dataset.f; [].forEach.call(this.children, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); filter(); thread(); });
+  F.addEventListener('click', function (e) { if (!$('log').classList.contains('on') && !e.target.closest('button')) next(); });
+  F.addEventListener('keydown', function (e) {
+    if (e.key === 'l' || e.key === 'L') { e.preventDefault(); $('log').classList.contains('on') ? close() : open(); }
+    else if (e.key === 'Escape' && $('log').classList.contains('on')) { e.preventDefault(); close(); }
+    else if ((e.key === 'Enter' || e.key === ' ') && !$('log').classList.contains('on')) { e.preventDefault(); next(); }
+  });
+  $('cStyle').addEventListener('click', function (e) { var b = e.target.closest('[data-s]'); if (!b) return; style = b.dataset.s; F.className = 'frame ' + style + ($('log').classList.contains('on') ? ' logon' : '');
+    [].forEach.call(document.querySelectorAll('[data-s]'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); thread(); });
+  show(); open();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pause Settings</title>
+<!-- DESIGN MOCKUP ONLY (Nov 30 2026). Settings today are ui.js openSettings(): Solstice's list, recoloured red by recolor.js.
+     Two Equinox looks for the same rows: A every value is a small dial (the HUD's 24-hour clock in miniature), B every slider
+     is a red thread with a bead you pull along. A dialogue box at the bottom types a sample line at the chosen text speed.
+     Nothing is saved; the sample line is written for this page. No audio (the volume rows only move). -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.35) saturate(.7); }
+.ghost { position: absolute; z-index: 2; right: -2cqw; top: -4cqh; font: italic 900 30cqh/1 var(--loud); text-transform: uppercase; color: transparent; -webkit-text-stroke: .2cqh rgba(215, 16, 44, .25); pointer-events: none; }
+.title { position: absolute; z-index: 10; left: 4cqw; top: 4cqh; font: italic 900 7cqh/1 var(--loud); text-transform: uppercase; text-shadow: .4cqh .4cqh 0 var(--crim); }
+.title small { display: block; font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .3em; color: var(--red2); text-shadow: none; margin-bottom: .6cqh; }
+.list { position: absolute; z-index: 10; left: 4cqw; top: 17cqh; width: 60cqw; margin: 0; padding: 0; list-style: none; }
+.list li { display: grid; grid-template-columns: 18cqw 1fr 8cqw; align-items: center; height: 7.4cqh; padding: 0 1.4cqw; cursor: pointer; position: relative; }
+.list li::before { content: ""; position: absolute; inset: .6cqh 0; z-index: -1; background: var(--bone); transform: scaleX(0); transform-origin: 0 50%; transition: transform .2s var(--tick);
+  clip-path: polygon(0 6%, 30% 0, 62% 5%, 100% 0, 98% 94%, 66% 100%, 30% 95%, 0 100%); }
+.list li.on::before { transform: scaleX(1); }
+.list li .k { font: italic 900 3cqh/1 var(--loud); letter-spacing: .06em; text-transform: uppercase; }
+.list li.on .k, .list li.on .v { color: var(--deep); }
+.list li .v { text-align: right; font: italic 800 2.2cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; color: var(--red2); }
+.ctl { height: 100%; display: flex; align-items: center; }
+/* A · dials */
+.dials { display: flex; gap: 1.4cqw; align-items: center; }
+.dl { width: 5.2cqh; height: 5.2cqh; position: relative; }
+.dl svg { width: 100%; height: 100%; overflow: visible; }
+.dl .f { fill: var(--deep); stroke: var(--clot); stroke-width: 6; transition: fill .2s, stroke .2s; }
+.dl .h { stroke: var(--ash); stroke-width: 8; stroke-linecap: round; transform-origin: 50px 50px; transition: transform .35s var(--tick); }
+.dl.sel .f { fill: var(--red); stroke: var(--bone); } .dl.sel .h { stroke: var(--bone); }
+.dl.big { width: 6.4cqh; height: 6.4cqh; }
+.list li.on .dl:not(.sel) .f { fill: #d9cbc4; stroke: var(--crim); }
+.knob { width: 6cqh; height: 6cqh; }
+.knob .f { fill: var(--deep); stroke: var(--red); stroke-width: 6; } .knob .h { stroke: var(--bone); stroke-width: 8; stroke-linecap: round; transform-origin: 50px 50px; transition: transform .3s var(--tick); }
+.knob .arc { fill: none; stroke: var(--red); stroke-width: 7; stroke-linecap: round; }
+.knob .track { fill: none; stroke: var(--clot); stroke-width: 7; }
+.list li.on .knob .f { fill: var(--bone); } .list li.on .knob .h { stroke: var(--deep); }
+.B .dials, .B .knob { display: none; }
+/* B · threads */
+.thread { display: none; position: relative; width: 100%; height: 100%; }
+.B .thread { display: block; }
+.thread svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.thread .t { fill: none; stroke: var(--red); stroke-width: 2.2; }
+.thread .slack { fill: none; stroke: var(--clot); stroke-width: 1.6; stroke-dasharray: 3 3; }
+.thread .knot { fill: var(--crim); }
+.thread .bead { fill: var(--bone); stroke: var(--red); stroke-width: 2.4; transition: cx .3s var(--spring); }
+.list li.on .thread .t { stroke: var(--crim); } .list li.on .thread .bead { fill: var(--red); stroke: var(--deep); }
+/* the sample dialogue box */
+.box { position: absolute; z-index: 12; left: 4cqw; right: 30cqw; bottom: 4cqh; padding: 2cqh 2.2cqw; background: rgba(10, 3, 4, .92); border-left: .5cqh solid var(--red); clip-path: polygon(0 0, 100% 0, 99% 100%, 0 100%); }
+.box b { display: block; margin-bottom: .8cqh; font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--red2); }
+.box p { margin: 0; min-height: 8cqh; font: 500 2.8cqh/1.35 var(--body); }
+.box p i { display: inline-block; width: 1.2cqh; height: 1.2cqh; margin-left: .6cqh; background: var(--red); transform: rotate(45deg); animation: caret 1s steps(2) infinite; font-style: normal; }
+@keyframes caret { 50% { opacity: 0; } }
+.por { position: absolute; z-index: 11; right: 3cqw; bottom: 0; height: 70cqh; }
+.keys { position: absolute; z-index: 12; right: 3cqw; top: 4cqh; font: 600 1.6cqh/1.6 var(--body); color: var(--ash); text-align: right; }
+.keys kbd { padding: .1cqh .6cqh; border: 1px solid var(--clot); font: inherit; color: var(--bone); }
+@media (max-width: 720px) { .list { width: 92cqw; top: 13cqh; } .list li { grid-template-columns: 30cqw 1fr 12cqw; height: 6.6cqh; } .list li .k { font-size: 2.4cqh; } .box { right: 4cqw; } .por, .keys, .ghost { display: none; } .dials { gap: 2cqw; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=5#new">‹ All demos</a>
+  <span class="kick">Equinox · screens · settings</span>
+  <h1>Pause, <span>settings</span></h1>
+  <p>The Settings screen in Equinox's own look: every value as a little dial (A) or a red thread you pull a bead along (B). The dialogue box at the bottom types at the text speed you pick. Use the mouse, or ↑ ↓ to choose a row and ← → to change it.</p>
+</header>
+<main class="wrap">
+  <div class="frame A" id="F" tabindex="0" aria-label="Settings. Up and down choose a row, left and right change it.">
+    <img class="bg" alt="" src="../../assets/femc/equinox/art/menu-dark.webp">
+    <span class="ghost" aria-hidden="true">Pause</span>
+    <p class="title"><small>Menu · System</small>Settings</p>
+    <p class="keys"><kbd>↑</kbd> <kbd>↓</kbd> choose · <kbd>←</kbd> <kbd>→</kbd> change<br><kbd>Esc</kbd> back</p>
+    <ul class="list" id="list"></ul>
+    <img class="por" alt="" src="../../assets/femc/portraits/junpei-equinox/happy.webp">
+    <div class="box"><b>Junpei</b><p id="line"></p></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cStyle"><span class="lbl">Look</span>
+    <button type="button" data-s="A" aria-pressed="true">A · Dials</button><button type="button" data-s="B">B · Threads</button>
+  </div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <ul>
+      <li><b class="opt">A</b><strong>Dials.</strong> Choices are a row of small clock faces, the picked one red with its hand turned to it; volumes are a single knob with a red arc. Ties Settings to the 24-hour clock everywhere else.</li>
+      <li><b class="opt">B</b><strong>Threads.</strong> Every row is a red thread with knots at each step; pull the bead along it. Volume is how taut the thread is, the slack part hangs dashed. Ties to the Thread and the rank-up card.</li>
+    </ul>
+    <p>Both keep the jagged bone selection bar the menus use, a ghost word, key hints, and the live dialogue sample (text speed and Auto take effect at once). Today's rows (text, sound, motion, tips, screen size and the rest) all fit one of the two kinds: a choice or a slider.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none needed (the menu backdrop and a scene face exist). Optional, art to make: 1 Solar pose for the right side instead of a classmate (for example sitting on the dorm stairs with her phone).</p>
+    <p><strong>Code:</strong> small to medium. Equinox only: a re-dress of the existing settings list (same rows, same keys and save), the dials or threads drawn beside each row's value; the sample box is new.</p>
+    <p class="ask"><strong>Questions for you:</strong> Dials or threads? Should the sample line be a different person each time you open Settings, or always the same? Keep Settings as one long list, or split it into tabs (Text, Sound, Screen, Story)?</p>
+  </div>
+</section>
+<script>
+(function () {
+  'use strict';
+  var F = document.getElementById('F'), list = document.getElementById('list'), line = document.getElementById('line');
+  var RMQ = matchMedia('(prefers-reduced-motion: reduce)');
+  var ROWS = [
+    { k: 'Text speed', opts: ['Slow', 'Normal', 'Fast', 'Instant'], v: 1 },
+    { k: 'Auto', opts: ['Off', 'Slow', 'Normal', 'Fast'], v: 0 },
+    { k: 'Music', range: true, v: 70 },
+    { k: 'Sound', range: true, v: 80 },
+    { k: 'Motion', opts: ['Full', 'Calm', 'Still'], v: 0 },
+    { k: 'Flashes', opts: ['On', 'Reduced'], v: 0 },
+    { k: 'Tips', opts: ['On', 'Off'], v: 0 }
+  ];
+  var sel = 0;
+  function dialSvg(a) { return '<svg viewBox="0 0 100 100"><circle class="f" cx="50" cy="50" r="44"/><line class="h" x1="50" y1="50" x2="50" y2="18" style="transform:rotate(' + a + 'deg)"/></svg>'; }
+  function knobSvg(v) {
+    var a0 = -135, a = a0 + 270 * v / 100, R = 40, pt = function (d) { var r = (d - 90) * Math.PI / 180; return (50 + R * Math.cos(r)).toFixed(1) + ' ' + (50 + R * Math.sin(r)).toFixed(1); };
+    var big = (a - a0) > 180 ? 1 : 0;
+    return '<svg class="knob" viewBox="0 0 100 100"><path class="track" d="M' + pt(a0) + 'A40 40 0 1 1 ' + pt(135) + '"/>' + (v ? '<path class="arc" d="M' + pt(a0) + 'A40 40 0 ' + big + ' 1 ' + pt(a) + '"/>' : '') +
+      '<circle class="f" cx="50" cy="50" r="28"/><line class="h" x1="50" y1="50" x2="50" y2="28" style="transform:rotate(' + a + 'deg)"/></svg>';
+  }
+  function threadSvg(r) {
+    var n = r.range ? 11 : r.opts.length, f = r.range ? r.v / 100 : r.v / (n - 1), x = 4 + f * 92, sag = r.range ? (100 - r.v) / 100 * 14 : 0, knots = '';
+    for (var i = 0; i < n; i++) { var kx = 4 + i / (n - 1) * 92; knots += '<circle class="knot" cx="' + kx + '%" cy="50%" r="' + (r.range ? 1.6 : 3) + '"/>'; }
+    var slack = r.range ? '<path class="slack" d="M' + x + ' 50 Q' + ((x + 96) / 2) + ' ' + (50 + sag) + ' 96 50" vector-effect="non-scaling-stroke" transform="scale(1 1)"/>' : '';
+    return '<div class="thread"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line class="t" x1="4" y1="50" x2="' + x + '" y2="50" vector-effect="non-scaling-stroke"/>' + slack + '</svg>' +
+      '<svg>' + knots + '<circle class="bead" cx="' + x + '%" cy="50%" r="9"/></svg></div>';
+  }
+  function val(r) { return r.range ? (r.v ? r.v + '%' : 'Off') : r.opts[r.v]; }
+  function draw() {
+    list.innerHTML = ROWS.map(function (r, i) {
+      var ctl = r.range ? knobSvg(r.v) : '<div class="dials">' + r.opts.map(function (o, j) { return '<span class="dl' + (j === r.v ? ' sel' : '') + '" data-j="' + j + '" title="' + o + '">' + dialSvg(j * (360 / r.opts.length)) + '</span>'; }).join('') + '</div>';
+      return '<li class="' + (i === sel ? 'on' : '') + '" data-i="' + i + '"><span class="k">' + r.k + '</span><span class="ctl">' + ctl + threadSvg(r) + '</span><span class="v">' + val(r) + '</span></li>';
+    }).join('');
+  }
+  function change(i, d) {
+    var r = ROWS[i]; if (r.range) r.v = Math.max(0, Math.min(100, r.v + d * 10)); else r.v = (r.v + d + r.opts.length) % r.opts.length;
+    draw(); if (i <= 1) type();
+  }
+  list.addEventListener('click', function (e) {
+    var li = e.target.closest('li'); if (!li) return; var i = +li.dataset.i, r = ROWS[i]; sel = i;
+    var dl = e.target.closest('[data-j]'); if (dl) { r.v = +dl.dataset.j; draw(); if (i <= 1) type(); return; }
+    if (r.range) { var c = li.querySelector('.ctl').getBoundingClientRect(); var f = (e.clientX - c.left) / c.width; if (f >= 0 && f <= 1) { r.v = Math.round(f * 10) * 10; draw(); return; } }
+    change(i, 1);
+  });
+  list.addEventListener('mousemove', function (e) { var li = e.target.closest('li'); if (li && +li.dataset.i !== sel) { sel = +li.dataset.i; [].forEach.call(list.children, function (x, j) { x.classList.toggle('on', j === sel); }); } });
+  F.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : ROWS.length - 1)) % ROWS.length; draw(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); change(sel, e.key === 'ArrowRight' ? 1 : -1); }
+  });
+  // the sample line, typed at the chosen speed; Auto moves to the next line on its own
+  var LINES = ['Okay, real talk. Who keeps putting the remote in the fridge? Because it\'s cold, Sol. It\'s COLD.', 'Rice is on. If it burns, it was like that when I got here.', 'Midterms are in two weeks and I have read one page. It was the cover.'];
+  var li = 0, timer = 0;
+  function type() {
+    clearTimeout(timer); var t = LINES[li % LINES.length], speed = [55, 30, 12, 0][ROWS[0].v], n = 0;
+    if (!speed || RMQ.matches) { line.innerHTML = t + '<i></i>'; return auto(); }
+    (function step() { n += 1; line.textContent = t.slice(0, n); if (n < t.length) timer = setTimeout(step, speed); else { line.insertAdjacentHTML('beforeend', '<i></i>'); auto(); } })();
+  }
+  function auto() { var a = [0, 3200, 2000, 1000][ROWS[1].v]; if (a) timer = setTimeout(function () { li += 1; type(); }, a); }
+  F.addEventListener('dblclick', function () { li += 1; type(); });
+  document.getElementById('cStyle').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-s]'); if (!b) return; F.className = 'frame ' + b.dataset.s;
+    [].forEach.call(this.querySelectorAll('[data-s]'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+  });
+  draw(); type();
+})();
+</script>
+</body>
+</html>

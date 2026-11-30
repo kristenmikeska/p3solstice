@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Clock Stops</title>
+<!-- DESIGN MOCKUP ONLY (Nov 30 2026). Equinox has no Game Over screen of its own: when the party falls in the Well, battle.js
+     shows Solstice's plain loss (the Save Point perk can wake the party at the last access point once a night). Three looks for
+     the moment everyone is down: the 24-hour dial's hand stops, red bleeds in from the edges, then Continue / Load / Title.
+     No named character is shown hurt; the faces only grey out. No audio (the game would cut the music to a single low tone). -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.45) saturate(.7); transition: filter 2.4s; }
+.frame.go .bg { filter: brightness(.18) saturate(0) contrast(1.2); }
+/* the party strip, greying out one by one */
+.party { position: absolute; z-index: 6; left: 3cqw; bottom: 4cqh; display: flex; gap: 1cqw; transition: opacity .8s 3.2s; }
+.party figure { margin: 0; width: 9cqh; height: 9cqh; overflow: hidden; border: .3cqh solid var(--red); background: var(--blood); clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%); transition: filter .5s, border-color .5s; }
+.party img { width: 100%; height: 190%; object-fit: cover; object-position: 50% 4%; }
+.party figure.down { filter: grayscale(1) brightness(.45); border-color: var(--clot); }
+.frame.go .party { opacity: 0; }
+/* red bleed from the edges */
+.bleed { position: absolute; inset: 0; z-index: 8; pointer-events: none; background: radial-gradient(ellipse at 50% 50%, transparent 20%, rgba(143, 11, 31, .85) 70%, #2a0509);
+  opacity: 0; transform: scale(1.6); transition: opacity 2.6s .6s, transform 3.4s .6s cubic-bezier(.2, .8, .2, 1); }
+.frame.go .bleed { opacity: 1; transform: scale(1); }
+.stage { position: absolute; inset: 0; z-index: 10; display: grid; place-items: center; pointer-events: none; }
+.stage > * { grid-area: 1 / 1; }
+/* A · the stopped clock */
+.dial { width: 52cqh; height: 52cqh; opacity: 0; transform: scale(.85); transition: opacity 1s .4s, transform 1.4s .4s var(--spring); }
+.frame.go .dial { opacity: 1; transform: none; }
+.dial .face { fill: #f2e9e3; } .dial .night { fill: var(--deep); } .dial .rim { fill: none; stroke: var(--red); stroke-width: 4; }
+.dial line.t { stroke: var(--red); stroke-width: 1.4; } .dial line.t.M { stroke-width: 3.4; }
+.dial .hand { transform-origin: 100px 100px; } .dial .hand polygon { fill: var(--red); }
+.dial .sec { stroke: var(--red2); stroke-width: 2; transform-origin: 100px 100px; }
+.dial .crack { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-dasharray: 260; stroke-dashoffset: 260; transition: stroke-dashoffset .35s 3.1s; }
+.frame.go .dial .crack { stroke-dashoffset: 0; }
+.frame.go .dial { animation: shudder .3s 3.1s; }
+@keyframes shudder { 25% { translate: -1cqh 0; } 50% { translate: 1.2cqh .4cqh; } 75% { translate: -.5cqh -.3cqh; } }
+/* B · the lid */
+.lid { position: absolute; top: 0; bottom: 0; width: 50%; background: linear-gradient(90deg, #120406, #1b0507 60%, #0a0304); box-shadow: inset 0 0 6cqh #000; transition: transform 2.2s cubic-bezier(.7, 0, .25, 1) .5s; }
+.lid.l { left: 0; transform: translateX(-102%); border-right: .3cqh solid var(--clot); }
+.lid.r { right: 0; transform: translateX(102%); border-left: .3cqh solid var(--clot); }
+.frame.go .lid { transform: translateX(-1.2cqw); } .frame.go .lid.r { transform: translateX(1.2cqw); }
+.seam { position: absolute; left: 50%; top: 0; bottom: 0; width: 2.4cqw; margin-left: -1.2cqw; background: linear-gradient(90deg, transparent, var(--red) 45%, var(--red2) 50%, var(--red) 55%, transparent);
+  opacity: 0; filter: blur(.6cqh); transition: opacity .8s 2.4s; }
+.frame.go .seam { opacity: 1; animation: seam 3s 3s ease-in-out infinite; }
+@keyframes seam { 50% { opacity: .55; } }
+.cross { position: absolute; left: 50%; top: 12cqh; width: 12cqh; height: 30cqh; margin-left: -6cqh; opacity: 0; transition: opacity 1.2s 2.8s; }
+.frame.go .cross { opacity: .5; }
+/* C · the torn Fool */
+.card { position: relative; width: 26cqh; height: 44cqh; opacity: 0; transition: opacity .8s .3s; }
+.frame.go .card { opacity: 1; }
+.half { position: absolute; inset: 0; background: #efe5dd; border: .5cqh solid var(--red); box-shadow: 0 2cqh 4cqh #000; display: grid; place-items: center; text-align: center; color: var(--deep);
+  font: italic 900 3cqh/1 var(--loud); letter-spacing: .14em; transition: transform 1.6s cubic-bezier(.5, 0, .7, 1) 2.6s, opacity 1.4s 2.9s; }
+.half small { display: block; font-size: 7cqh; color: var(--red); letter-spacing: 0; margin-bottom: 1cqh; }
+.half.a { clip-path: polygon(0 0, 100% 0, 100% 44%, 78% 52%, 60% 46%, 42% 57%, 22% 49%, 0 58%); }
+.half.b { clip-path: polygon(0 58%, 22% 49%, 42% 57%, 60% 46%, 78% 52%, 100% 44%, 100% 100%, 0 100%); }
+.frame.go .half.a { transform: translate(-3cqh, -6cqh) rotate(-9deg); opacity: .25; }
+.frame.go .half.b { transform: translate(4cqh, 26cqh) rotate(14deg); opacity: 0; }
+/* words + menu */
+.word { position: absolute; z-index: 12; left: 0; right: 0; top: 9cqh; text-align: center; font: italic 900 9cqh/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; color: var(--bone);
+  text-shadow: .5cqh .5cqh 0 var(--crim); opacity: 0; transform: translateY(2cqh); transition: opacity .6s 3.4s, transform .9s 3.4s var(--spring); }
+.word small { display: block; margin-top: 1.4cqh; font: 600 2.2cqh/1 var(--body); letter-spacing: .3em; color: var(--red2); text-shadow: none; }
+.frame.go .word { opacity: 1; transform: none; }
+.menu { position: absolute; z-index: 14; right: 5cqw; bottom: 7cqh; display: flex; flex-direction: column; align-items: flex-end; gap: 1.2cqh; opacity: 0; transition: opacity .6s 4.2s; }
+.frame.go .menu { opacity: 1; }
+.menu button { font: italic 900 3.6cqh/1 var(--loud); letter-spacing: .06em; text-transform: uppercase; }
+.menu .pick:not(.on) > b { color: #cdb9b2; }
+.toast { position: absolute; z-index: 30; left: 50%; bottom: 3cqh; transform: translateX(-50%); padding: 1cqh 2cqw; background: var(--bone); color: var(--deep); font: 600 2cqh/1.2 var(--body); opacity: 0; transition: opacity .3s; }
+.toast.on { opacity: 1; }
+.A .lid, .A .seam, .A .cross, .A .card, .B .dial, .B .card, .C .dial, .C .lid, .C .seam, .C .cross { display: none; }
+@media (max-width: 720px) { .word { font-size: 6.5cqh; top: 7cqh; } .menu { left: 4cqw; right: 4cqw; align-items: center; } .menu button { font-size: 3.2cqh; } }
+@media (prefers-reduced-motion: reduce) { .frame .dial, .frame .half, .frame .lid { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=5#new">‹ All demos</a>
+  <span class="kick">Equinox · screens · game over</span>
+  <h1>The clock <span>stops</span></h1>
+  <p>When the whole party goes down in the Well, the 24-hour dial's hand slows and stops, red bleeds in from the edges, and only then do you get Continue. Three looks for that moment. Press Fall to play it.</p>
+</header>
+<main class="wrap">
+  <div class="frame A" id="F" tabindex="0" aria-label="The Game Over screen. Press Fall to play it.">
+    <img class="bg" alt="" src="../../assets/femc/bg/eqx-well-bottom.webp">
+    <div class="party" id="party"></div>
+    <div class="bleed"></div>
+    <div class="stage" aria-hidden="true">
+      <svg class="dial" viewBox="0 0 200 200" id="dial"></svg>
+      <div class="lid l"></div><div class="lid r"></div><div class="seam"></div>
+      <svg class="cross" viewBox="0 0 40 100"><path d="M20 0V100M4 26H36" stroke="#4a0a12" stroke-width="5" fill="none"/></svg>
+      <div class="card"><div class="half a"><div><small>0</small>THE FOOL</div></div><div class="half b"><div><small>0</small>THE FOOL</div></div></div>
+    </div>
+    <p class="word" id="word">The clock stops<small>Everyone is down</small></p>
+    <div class="menu" id="menu">
+      <button type="button" class="pick on" data-m="Back to the last access point"><b>Continue</b></button>
+      <button type="button" class="pick" data-m="Opens the sign-out book"><b>Load a save</b></button>
+      <button type="button" class="pick" data-m="Back to the title clock"><b>Return to title</b></button>
+    </div>
+    <span class="toast" id="toast"></span>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cStyle"><span class="lbl">Look</span>
+    <button type="button" data-s="A" aria-pressed="true">A · Stopped clock</button><button type="button" data-s="B">B · The lid</button><button type="button" data-s="C">C · Torn Fool</button>
+  </div>
+  <div class="ctrl"><span class="lbl">Play</span><button type="button" id="bGo">Fall</button><button type="button" id="bReset">Reset</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <ul>
+      <li><b class="opt">A</b><strong>Stopped clock.</strong> The game's own 24-hour dial fills the screen, its second hand ticking slower and slower until it stops, then the glass cracks with a shudder. The most Equinox of the three: the clock is the signature, and stopping it is what the Dark Hour does.</li>
+      <li><b class="opt">B</b><strong>The lid.</strong> Two black panels slide shut from both sides like a heavy lid, leaving one red seam of light breathing down the middle. Quiet and creepy, no clock at all.</li>
+      <li><b class="opt">C</b><strong>Torn Fool.</strong> Solar's card, 0 The Fool, tears across; the bottom half falls away and the top half hangs, faded. Closest to the tarot look of the menus.</li>
+    </ul>
+    <p>All three: the party's faces grey out one by one first, then the bleed, then the words and the menu. Continue goes back to the last access point (the same place the Save Point perk wakes you). Reduced motion: the screen simply cuts to its last frame.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none needed (dial, lid and card are drawn in code). Optional, art to make: 1 painted card "0 The Fool" in Equinox red for C, and 1 still of the Well's floor seen from the ground, tipped sideways, for the background (now a dimmed existing picture).</p>
+    <p><strong>Code:</strong> small. Equinox only: the battle frame tells the game the party fell, this screen plays over it, and its three buttons call what already exists (back to the access point, the save screen, the title).</p>
+    <p class="ask"><strong>Questions for you:</strong> Which look, A, B or C? Should Continue always be offered, or only when you have an access point from tonight (otherwise just Load / Title)? One line of text under the words, or a different line each time (A, "Everyone is down", or something the Well says)?</p>
+  </div>
+</section>
+<script>
+(function () {
+  'use strict';
+  var F = document.getElementById('F'), dial = document.getElementById('dial'), party = document.getElementById('party'), toast = document.getElementById('toast');
+  var RMQ = matchMedia('(prefers-reduced-motion: reduce)');
+  var PEOPLE = ['solar', 'yukari', 'akihiko', 'haechan'];
+  party.innerHTML = PEOPLE.map(function (p) { return '<figure><img alt="" src="../../assets/femc/portraits/' + p + '-equinox/serious.webp"></figure>'; }).join('');
+  // The dial: day half bone (left), night half deep (right), 24 ticks, hour hand, second hand
+  var s = '<circle class="face" cx="100" cy="100" r="92"/><path class="night" d="M100 8A92 92 0 0 1 100 192Z"/><circle class="rim" cx="100" cy="100" r="92"/>';
+  for (var t = 0; t < 24; t++) { var a = t * 15 * Math.PI / 180, r1 = t % 6 ? 82 : 74; s += '<line class="t' + (t % 6 ? '' : ' M') + '" x1="' + (100 + r1 * Math.sin(a)).toFixed(1) + '" y1="' + (100 - r1 * Math.cos(a)).toFixed(1) + '" x2="' + (100 + 90 * Math.sin(a)).toFixed(1) + '" y2="' + (100 - 90 * Math.cos(a)).toFixed(1) + '"/>'; }
+  s += '<g class="hand" style="transform:rotate(172deg)"><polygon points="96,104 100,22 104,104"/></g><line class="sec" id="sec" x1="100" y1="112" x2="100" y2="14"/><circle cx="100" cy="100" r="6" fill="#120406" stroke="#d7102c" stroke-width="3"/>';
+  s += '<path class="crack" d="M118 64 L132 40 L128 30 M132 40 L150 36 M118 64 L96 72 L84 60 M96 72 L104 96 L88 122 L92 150 M88 122 L66 128"/>';
+  dial.innerHTML = s;
+  var sec = document.getElementById('sec'), ang = 0, timers = [];
+  function later(fn, ms) { timers.push(setTimeout(fn, RMQ.matches ? 0 : ms)); }
+  function setSec(a) { sec.style.transform = 'rotate(' + a + 'deg)'; }
+  function slowTicks() { // the second hand ticks slower and slower, then stops
+    var gaps = [160, 200, 260, 340, 440, 560, 720, 900], i = 0;
+    (function step() { if (i >= gaps.length || !F.classList.contains('go')) return; ang += 6; setSec(ang); timers.push(setTimeout(step, gaps[i++])); })();
+  }
+  function reset() { timers.forEach(clearTimeout); timers = []; F.classList.remove('go'); [].forEach.call(party.children, function (f) { f.classList.remove('down'); }); ang = 0; setSec(0); }
+  function go() {
+    reset(); void F.offsetWidth;
+    [].forEach.call(party.children, function (f, i) { later(function () { f.classList.add('down'); }, 250 + i * 320); });
+    later(function () { F.classList.add('go'); slowTicks(); }, 1500);
+  }
+  document.getElementById('bGo').addEventListener('click', go);
+  document.getElementById('bReset').addEventListener('click', reset);
+  document.getElementById('cStyle').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-s]'); if (!b) return; F.className = 'frame ' + b.dataset.s;
+    [].forEach.call(this.querySelectorAll('[data-s]'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); reset();
+  });
+  var menu = document.getElementById('menu');
+  function pick(b) { [].forEach.call(menu.children, function (x) { x.classList.toggle('on', x === b); }); }
+  menu.addEventListener('mouseover', function (e) { var b = e.target.closest('.pick'); if (b) pick(b); });
+  menu.addEventListener('focusin', function (e) { var b = e.target.closest('.pick'); if (b) pick(b); });
+  menu.addEventListener('click', function (e) { var b = e.target.closest('.pick'); if (!b) return; toast.textContent = b.dataset.m + ' (mockup)'; toast.classList.add('on'); setTimeout(function () { toast.classList.remove('on'); }, 1600); });
+  F.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  setTimeout(go, 600);
+})();
+</script>
+</body>
+</html>

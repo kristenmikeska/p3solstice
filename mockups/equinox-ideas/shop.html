@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>At the Counter</title>
+<!-- DESIGN MOCKUP ONLY (Nov 30 2026). A shop screen for Equinox: the clerk behind the counter, the goods as tagged items on a
+     shelf, a receipt printing as you buy and the wallet counting down. Today shops are a list panel. Prices and goods are
+     samples; the clerk is a stand-in (Solstice's clerk, dimmed). No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.45) saturate(.7) blur(.25cqh); }
+.clerk { position: absolute; z-index: 4; left: 3cqw; bottom: 22cqh; height: 62cqh; filter: brightness(.55) sepia(.4) hue-rotate(-25deg); }
+.stand { position: absolute; z-index: 5; left: 4cqw; bottom: 64cqh; padding: .4cqh .8cqw; background: var(--ink); border: .2cqh dashed var(--ash); font: 600 1.4cqh/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--ash); }
+.counter { position: absolute; z-index: 6; left: 0; right: 0; bottom: 0; height: 24cqh; background: linear-gradient(var(--clot), var(--blood) 12%, var(--deep)); border-top: .5cqh solid var(--red); }
+.say { position: absolute; z-index: 8; left: 3cqw; bottom: 26cqh; max-width: 28cqw; padding: 1.2cqh 1.4cqw; background: var(--bone); color: var(--ink); font: 500 2cqh/1.3 var(--body); clip-path: polygon(0 0, 100% 0, 100% 82%, 14% 82%, 6% 100%, 8% 82%, 0 82%); padding-bottom: 3cqh; }
+.shop { position: absolute; z-index: 7; left: 33cqw; right: 22cqw; top: 6cqh; bottom: 6cqh; display: flex; flex-direction: column; }
+.shop h2 { margin: 0 0 1.4cqh; font: italic 900 6cqh/.9 var(--loud); text-transform: uppercase; text-shadow: .4cqh .4cqh 0 var(--crim); }
+.shop h2 small { display: block; font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .3em; color: var(--red2); margin-bottom: .6cqh; }
+.list { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 1.2cqh 1cqw; align-content: start; }
+.it { position: relative; display: flex; align-items: center; gap: .8cqw; padding: 1cqh 1cqw; cursor: pointer; text-align: left; transition: transform .2s var(--spring), background .15s; }
+.it .ic { flex: none; width: 5.4cqh; height: 5.4cqh; display: grid; place-items: center; }
+.it .ic svg { width: 84%; height: 84%; } .it .ic svg * { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.it b { display: block; font: italic 800 2.2cqh/1.05 var(--loud); letter-spacing: .04em; }
+.it small { font: 500 1.5cqh/1.2 var(--body); color: var(--ash); }
+.it .pr { margin-left: auto; font: italic 900 2.4cqh/1 var(--loud); white-space: nowrap; }
+.it .own { position: absolute; right: .6cqw; top: .4cqh; font: 600 1.3cqh/1 var(--body); color: var(--ash); }
+.it:disabled { opacity: .4; cursor: not-allowed; }
+/* A · Shelf tags: each item on a bone price tag hung on a string */
+.A .it { background: var(--bone); color: var(--ink); clip-path: polygon(6% 0, 100% 0, 100% 100%, 6% 100%, 0 50%); padding-left: 2cqw; }
+.A .it::before { content: ""; position: absolute; left: 2.4%; top: 44%; width: .9cqh; height: .9cqh; border-radius: 50%; background: var(--deep); }
+.A .it small { color: #6b4d49; } .A .it .pr { color: var(--crim); }
+.A .it:hover, .A .it:focus-visible { transform: rotate(-2deg) translateY(-.4cqh); background: #fff; outline: none; }
+.A .it .ic { color: var(--crim); }
+/* B · Blood list: the Equilux list, slanted rows, the bone selection bar */
+.B .list { grid-template-columns: 1fr; gap: .6cqh; }
+.B .it { background: rgba(10,3,4,.85); border-left: .4cqh solid var(--crim); clip-path: polygon(0 0, 100% 0, 98% 100%, 0 100%); }
+.B .it:hover, .B .it:focus-visible { background: var(--bone); color: var(--ink); transform: translateX(1cqw); outline: none; }
+.B .it:hover small { color: var(--crim); } .B .it .ic { color: var(--red2); } .B .it:hover .ic { color: var(--crim); }
+/* The receipt */
+.rcpt { position: absolute; z-index: 9; right: 3cqw; top: 0; width: 17cqw; padding: 2cqh 1.2cqw 3cqh; background: #f1e8de; color: #2a1412; font: 600 1.6cqh/1.5 "Courier New", monospace;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.2cqh), 92% 100%, 84% calc(100% - 1.2cqh), 76% 100%, 68% calc(100% - 1.2cqh), 60% 100%, 52% calc(100% - 1.2cqh), 44% 100%, 36% calc(100% - 1.2cqh), 28% 100%, 20% calc(100% - 1.2cqh), 12% 100%, 4% calc(100% - 1.2cqh), 0 100%);
+  transform: translateY(-100%); transition: transform .5s var(--swing); box-shadow: 0 1cqh 2cqh rgba(0,0,0,.5); }
+.rcpt.on { transform: translateY(0); }
+.rcpt h3 { margin: 0 0 1cqh; text-align: center; font: inherit; font-weight: 800; letter-spacing: .14em; }
+.rcpt .ln { display: flex; justify-content: space-between; animation: pr .3s steps(4) both; } @keyframes pr { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.rcpt .tot { margin-top: 1cqh; padding-top: .6cqh; border-top: .2cqh dashed #8a6a64; display: flex; justify-content: space-between; font-weight: 800; }
+.rcpt .st { margin-top: 1.4cqh; text-align: center; color: var(--crim); font-weight: 800; letter-spacing: .2em; transform: rotate(-6deg); border: .25cqh solid var(--crim); }
+.wal { position: absolute; z-index: 9; right: 3cqw; bottom: 4cqh; text-align: right; font: italic 900 5cqh/1 var(--loud); text-shadow: .4cqh .4cqh 0 var(--crim); }
+.wal small { display: block; font: 600 1.5cqh/1 var(--body); letter-spacing: .2em; color: var(--ash); text-transform: uppercase; }
+.wal.hit { animation: hit .35s; } @keyframes hit { 30% { transform: translateY(-.8cqh); color: var(--red2); } }
+@media (max-width: 720px) { .clerk { height: 34cqh; opacity: .5; } .say { max-width: 60cqw; bottom: 26cqh; } .shop { left: 3cqw; right: 3cqw; top: 3cqh; bottom: 48cqh; } .rcpt { width: 40cqw; } .A .list { grid-template-columns: 1fr; } .stand { display: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=5#new">‹ All demos</a>
+  <span class="kick">Equinox · UI · shops</span>
+  <h1>At the <span>counter</span></h1>
+  <p>A shop as a place, not a list: the clerk behind the counter, the goods on price tags, a receipt that prints down from the top as you buy and the yen counting down. Buy a few things, then Pay to tear the receipt off.</p>
+</header>
+<main class="wrap">
+  <div class="frame A" id="F" aria-label="Shop mockup">
+    <img class="bg" alt="" src="../../assets/femc/bg/eqx-aohige-inside.webp">
+    <img class="clerk" alt="The pharmacist" src="../../assets/femc/portraits/clerk/neutral.webp">
+    <span class="stand">Art to make · the Equinox clerk</span>
+    <div class="counter"></div>
+    <p class="say" id="say">Evening. Mind the umbrella stand, it bites.</p>
+    <div class="shop"><h2><small>Iwatodai · Evening</small>Aohige Pharmacy</h2><div class="list" id="list"></div></div>
+    <div class="rcpt" id="rcpt"></div>
+    <div class="wal" id="wal"><small>Wallet</small><span id="yen">¥8,400</span></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cStyle"><span class="lbl">Look</span>
+    <button type="button" data-s="A" aria-pressed="true">A · Shelf tags</button><button type="button" data-s="B">B · Blood list</button>
+  </div>
+  <div class="ctrl"><span class="lbl">Till</span><button type="button" id="bPay">Pay and tear off</button><button type="button" id="bReset">Reset wallet</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <ul>
+      <li><b class="opt">A</b><strong>Shelf tags.</strong> Every item hangs on a bone price tag with a string hole; hovering tips the tag. Feels like browsing a real shelf.</li>
+      <li><b class="opt">B</b><strong>Blood list.</strong> The Equilux list from the menus: slanted dark rows with the bone selection bar. Faster to read, more like the rest of the UI.</li>
+    </ul>
+    <p>Both: the clerk talks (a new line now and then as you buy), owned counts sit in the tag's corner, the receipt prints a line per buy and the wallet jumps. Pay stamps PAID and tears the receipt off. Reduced motion: no swing, the receipt simply appears.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> art to make: an Equinox clerk portrait per shop that has a person behind the counter (about 4: pharmacy, bookstore, boutique, the antique dealer), 2-3 faces each. Optional: a counter strip per shop. Item icons can be drawn in code (see the icon set page).</p>
+    <p><strong>Code:</strong> medium. An Equinox skin over the existing shop panel (same buy rules and prices), plus the receipt and clerk lines.</p>
+    <p class="ask"><strong>Questions for you:</strong> A or B? Should clerks get their own lines (a few per shop, changing with the season)? Keep the receipt, or is it one thing too many?</p>
+  </div>
+</section>
+<script>
+(function () {
+  'use strict';
+  var F = document.getElementById('F'), list = document.getElementById('list'), rcpt = document.getElementById('rcpt'), yenEl = document.getElementById('yen'), wal = document.getElementById('wal'), say = document.getElementById('say');
+  var IC = { bottle: '<svg viewBox="0 0 24 24"><path d="M9 3h6v4l2 3v10H7V10l2-3zM9 14h6M12 11v6"/></svg>', bead: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M9 10a3 3 0 0 1 3-2"/></svg>',
+    tin: '<svg viewBox="0 0 24 24"><rect x="5" y="6" width="14" height="14" rx="2"/><path d="M5 10h14M9 14h6"/></svg>', drop: '<svg viewBox="0 0 24 24"><path d="M12 3c4 6 6 9 6 12a6 6 0 0 1-12 0c0-3 2-6 6-12z"/></svg>',
+    band: '<svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-30 12 12)"/><path d="M10 11h.1M14 13h.1"/></svg>', candy: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M8 12L3 9v6zM16 12l5-3v6z"/></svg>' };
+  var GOODS = [['Medicine', 'Restores a little HP', 400, 'bottle', 3], ['Bead', 'Restores one ally fully', 1800, 'bead', 0], ['Snuff Soul', 'Restores a little SP', 1200, 'tin', 1],
+    ['Eye drops', 'For late nights', 300, 'drop', 0], ['Plasters', 'A gift for someone clumsy', 250, 'band', 0], ['Throat sweets', 'A gift for a singer', 350, 'candy', 0]];
+  var LINES = ['Good choice.', 'You again. Rough week?', 'That one sells out on full moons. No idea why.', 'Don\'t tell me what it\'s for.', 'Careful walking home.'];
+  var yen = 8400, bag = [], li = 0;
+  var fmt = function (n) { return '¥' + n.toLocaleString(); };
+  function paint() {
+    list.innerHTML = GOODS.map(function (g, i) { return '<button type="button" class="it" data-i="' + i + '"' + (g[2] > yen ? ' disabled' : '') + '><span class="ic">' + IC[g[3]] + '</span><span><b>' + g[0] + '</b><small>' + g[1] + '</small></span><span class="pr">' + fmt(g[2]) + '</span>' + (g[4] ? '<span class="own">×' + g[4] + '</span>' : '') + '</button>'; }).join('');
+    yenEl.textContent = fmt(yen);
+  }
+  function receipt(fresh) {
+    var tot = bag.reduce(function (a, g) { return a + g[2]; }, 0);
+    rcpt.innerHTML = '<h3>AOHIGE PHARMACY</h3>' + bag.map(function (g, i) { return '<div class="ln"' + (i < bag.length - 1 && !fresh ? ' style="animation:none"' : '') + '><span>' + g[0] + '</span><span>' + g[2] + '</span></div>'; }).join('') +
+      '<div class="tot"><span>TOTAL</span><span>' + fmt(tot) + '</span></div>';
+    rcpt.classList.toggle('on', bag.length > 0);
+  }
+  list.addEventListener('click', function (e) { var b = e.target.closest('[data-i]'); if (!b || b.disabled) return; var g = GOODS[+b.dataset.i];
+    yen -= g[2]; g[4] += 1; bag.push(g); wal.classList.remove('hit'); void wal.offsetWidth; wal.classList.add('hit');
+    if (bag.length % 2 === 1) say.textContent = LINES[li++ % LINES.length];
+    paint(); receipt(); });
+  document.getElementById('bPay').addEventListener('click', function () { if (!bag.length) return;
+    rcpt.insertAdjacentHTML('beforeend', '<div class="st">PAID</div>'); say.textContent = 'Thanks. Come back before it rains.';
+    setTimeout(function () { rcpt.classList.remove('on'); bag = []; }, 1400); });
+  document.getElementById('bReset').addEventListener('click', function () { yen = 8400; bag = []; GOODS.forEach(function (g, i) { g[4] = [3, 0, 1, 0, 0, 0][i]; }); rcpt.classList.remove('on'); paint(); });
+  document.getElementById('cStyle').addEventListener('click', function (e) { var b = e.target.closest('[data-s]'); if (!b) return;
+    F.className = 'frame ' + b.dataset.s; [].forEach.call(this.querySelectorAll('[data-s]'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); });
+  paint();
+})();
+</script>
+</body>
+</html>

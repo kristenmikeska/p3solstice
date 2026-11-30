@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Text Effects</title>
+<!-- DESIGN MOCKUP ONLY (Nov 30 2026). Demo 124, animation. Moving words inside the text box. Today scene.js types every
+     line the same way (only *italics*). A small set of marks a writer could put in a line: shake, whisper, red, slow, glitch,
+     loud, and a held pause. Two strengths to compare (A subtle, B loud). The lines are samples written for this page. Art used
+     as itself: the dorm hallway and Solar's Equinox face. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.45) saturate(.7); }
+.por { position: absolute; left: 4cqw; bottom: 0; height: 74cqh; }
+.box { position: absolute; z-index: 10; left: 22cqw; right: 4cqw; bottom: 4cqh; min-height: 20cqh; padding: 2.2cqh 2.6cqw; background: rgba(10, 3, 4, .92); border-left: .5cqh solid var(--red); font: 500 3cqh/1.5 var(--body); cursor: pointer; }
+.box > b { display: block; margin-bottom: .6cqh; font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .2em; color: var(--red2); text-transform: uppercase; }
+.ch { display: inline-block; white-space: pre; opacity: 0; }
+.ch.in { opacity: 1; }
+.shake .ch.in { animation: sh .12s steps(2) infinite; }
+.B .shake .ch.in { animation-duration: .08s; }
+@keyframes sh { 0% { transform: translate(.08em, -.05em); } 100% { transform: translate(-.08em, .06em); } }
+.B .shake .ch.in { animation-name: shB; } @keyframes shB { 0% { transform: translate(.16em, -.1em) rotate(3deg); } 100% { transform: translate(-.16em, .1em) rotate(-3deg); } }
+.whisper { font-size: .78em; color: var(--ash); letter-spacing: .04em; } .B .whisper { opacity: .7; font-style: italic; }
+.whisper .ch.in { animation: fadein .6s both; } @keyframes fadein { from { opacity: 0; } }
+.red { color: var(--red2); } .red .ch.in { text-shadow: 0 0 .4em var(--red); animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { text-shadow: 0 0 .1em var(--red); } }
+.B .red .ch.in { animation: pulse 1.6s ease-in-out infinite, drip .6s ease-out both; } @keyframes drip { from { transform: translateY(-.3em); } }
+.loud { font: italic 900 1.5em/1 var(--loud); text-transform: uppercase; } .loud .ch.in { animation: pop .3s cubic-bezier(.2, 1.6, .4, 1) both; }
+.B .loud { font-size: 1.9em; } @keyframes pop { from { transform: scale(2.2); opacity: 0; } }
+.glitch .ch.in { animation: gl 2s steps(1) infinite; }
+@keyframes gl { 0%, 86% { transform: none; color: inherit; } 88% { transform: translateX(.1em); color: var(--red2); } 92% { transform: translateX(-.08em); } 96% { transform: none; } }
+.hint { position: absolute; right: 1.6cqw; bottom: 1cqh; font: 600 1.4cqh/1 var(--body); letter-spacing: .3em; color: var(--ash); text-transform: uppercase; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; font: 600 13px/1.4 var(--body); color: var(--ash); }
+.legend code { color: var(--bone); background: var(--deep); padding: 2px 6px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 124 · animation</span>
+  <h1>Text <span>effects</span></h1>
+  <p>Words that move: a line can shake, whisper, glow red, slow down, glitch or shout. Click the box to go through the samples.</p>
+</header>
+<main class="wrap">
+  <div class="frame A" id="F" tabindex="0">
+    <img class="bg" alt="" src="../../assets/femc/bg/eqx-iwatodaidorm-hallway.webp">
+    <img class="por" alt="" src="../../assets/femc/portraits/solar-equinox/surprised.webp" id="por">
+    <div class="box" id="box"></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cL"><span class="lbl">Strength</span>
+    <button type="button" data-v="A" aria-pressed="true">A · Subtle</button><button type="button" data-v="B" aria-pressed="false">B · Loud</button></div>
+  <div class="legend">Marks a writer would use: <code>{~shake~}</code> <code>{.whisper.}</code> <code>{!red!}</code> <code>{_slow_}</code> <code>{%glitch%}</code> <code>{^LOUD^}</code> <code>|</code> = a held pause</div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <p>Seven marks, used sparingly: <strong>shake</strong> (fear, cold, laughing too hard), <strong>whisper</strong> (small and grey, fades in), <strong>red</strong> (glows and pulses; Equinox could use it for anything said in the Dark Hour), <strong>slow</strong> (typed one letter at a time with weight), <strong>glitch</strong> (now and then a letter jumps and flashes red, for the wrong things), <strong>loud</strong> (a word slams in big), and a <strong>pause</strong> that holds the typing for a beat.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>Subtle.</strong> Small moves, readable at a glance.</li>
+      <li><b class="opt">B</b><strong>Loud.</strong> Bigger shake, red that drips in, loud words even bigger. Fun, but tiring if used often.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none.</p>
+    <p><strong>Code: small.</strong> scene.js's typer learns six marks (Equinox CSS only, Solstice ignores them as plain text after a strip). Reduced motion: marks become colour and size only, no movement.</p>
+    <p class="ask"><strong>Questions for Kat:</strong> A or B? Should the red be automatic for lines in the Dark Hour, or only where a writer marks it? Any marks to drop or add?</p>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), box = document.getElementById('box'), RM = matchMedia('(prefers-reduced-motion: reduce)');
+  var L = [
+    ['Solar', 'I counted the doors on this floor {~three times~}.| There are {^nine^}.'],
+    ['Solar', '{.Don\'t turn around. It only moves when you look.|.}'],
+    ['Solar', 'The clock in the hall says {!0:00!}. It has said {!0:00!} for {_a very long time_}.'],
+    ['Solar', 'Room 2{%0%}6. Room 2{%0%}7. Room {%2O8%}. That one wasn\'t there yesterday.'],
+    ['Solar', 'Okay.| Okay.| {.okay.}| I\'m going to bed {^NOW^}.']
+  ];
+  var i = 0, timer = null, all = [];
+  function parse(s) {
+    var out = [], re = /\{(~|\.|!|_|%|\^)([\s\S]*?)\1\}|(\|)|([^{|]+)/g, m, K = { '~': 'shake', '.': 'whisper', '!': 'red', '_': 'slow', '%': 'glitch', '^': 'loud' };
+    while ((m = re.exec(s))) { if (m[3]) out.push({ pause: 1 }); else if (m[1]) out.push({ cls: K[m[1]], t: m[2].replace(/\|/g, '') , p: m[2].indexOf('|') >= 0 }); else out.push({ t: m[4] }); }
+    return out;
+  }
+  function play() {
+    clearTimeout(timer); var l = L[i]; box.innerHTML = '<b>' + l[0] + '</b><span id="tx"></span><span class="hint">' + (i + 1) + ' / ' + L.length + ' · click</span>';
+    var tx = document.getElementById('tx'), q = [];
+    parse(l[1]).forEach(function (seg) {
+      if (seg.pause) { q.push({ wait: 500 }); return; }
+      var host = tx; if (seg.cls) { host = document.createElement('span'); host.className = seg.cls; tx.appendChild(host); }
+      seg.t.split('').forEach(function (c) { var s = document.createElement('span'); s.className = 'ch'; s.textContent = c; host.appendChild(s); q.push({ el: s, d: seg.cls === 'slow' ? 140 : seg.cls === 'whisper' ? 45 : 28 }); });
+      if (seg.p) q.push({ wait: 600 });
+    });
+    all = q;
+    (function step() { var it = q.shift(); if (!it) return; if (it.el) it.el.classList.add('in'); timer = setTimeout(step, RM.matches ? 0 : (it.wait || it.d)); })();
+  }
+  function next() { if (all.length) { clearTimeout(timer); all.forEach(function (x) { if (x.el) x.el.classList.add('in'); }); all = []; return; } i = (i + 1) % L.length; play(); }
+  box.addEventListener('click', next); F.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } });
+  document.getElementById('cL').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); F.className = 'frame ' + b.dataset.v; play(); });
+  play();
+})();
+</script>
+</body>
+</html>

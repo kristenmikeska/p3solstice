@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arrival Card</title>
+<!-- DESIGN MOCKUP ONLY (Nov 30 2026). Demo 113, animation. Arriving somewhere. Today a scene's place is a small slanted tag
+     top left (scene.js .gs-place: date + "time · place"), and picking a pin on the Go Out map (ui.js goOut) zooms into the area
+     page with a plain cut. Here: the walk from pin to pin on the map (a red route draws, Solar's own walk-cycle sprite from the
+     Well walks it), then the arrival in three looks: A a slanted plate slam with the backdrop sliding in, B a station name board,
+     C an iris dive into the pin. Each place gets a small drawn landmark icon. Art used as itself: the Go Out map (evening),
+     Solar's walk frames (equinox/art/walk/solar-walk-*), Equinox backgrounds. Spoiler-free: places and times only. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.map { position: absolute; inset: 0; transform-origin: var(--ox, 50%) var(--oy, 50%); transition: transform .9s var(--swing), filter .9s; }
+.map img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; filter: brightness(.55) sepia(.6) hue-rotate(-30deg) saturate(1.6); }
+.frame.dh .map img { filter: brightness(.4) sepia(1) hue-rotate(-50deg) saturate(4); }
+.map.dive { transform: scale(5); filter: blur(.3cqh); }
+.map svg.route { position: absolute; inset: 0; width: 100%; height: 100%; }
+.route path { fill: none; stroke: var(--red2); stroke-width: .5; stroke-dasharray: 1.2 1; stroke-linecap: round; }
+.pin { position: absolute; z-index: 3; transform: translate(-50%, -100%); display: flex; align-items: center; gap: .6cqw; }
+.pin i { width: 2.4cqh; height: 2.4cqh; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--red); border: .3cqh solid var(--bone); }
+.pin b { padding: .4cqh .8cqw; background: var(--ink); transform: skewX(-12deg); font: italic 900 2cqh/1 var(--loud); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.pin:hover b, .pin:focus-visible b { background: var(--bone); color: var(--ink); }
+.pin.here i { background: var(--bone); border-color: var(--red); }
+.pin.here b::after { content: " · here"; color: var(--red2); }
+.walker { position: absolute; z-index: 4; width: 5cqh; height: 6.25cqh; transform: translate(-50%, -92%); background-size: contain; background-repeat: no-repeat; background-position: 50% 100%; display: none; filter: drop-shadow(0 .4cqh .4cqh rgba(0, 0, 0, .8)); }
+.walker.on { display: block; }
+.maphead { position: absolute; z-index: 6; left: 2.4cqw; top: 2.6cqh; font: italic 900 6cqh/.9 var(--loud); text-transform: uppercase; transform: skewX(-8deg); text-shadow: .4cqh .4cqh 0 var(--crim); transition: opacity .3s; }
+.maphead small { display: block; font: italic 800 1.8cqh/1.4 var(--loud); letter-spacing: .3em; color: var(--red2); }
+.frame.there .maphead { opacity: 0; }
+
+.place { position: absolute; inset: 0; z-index: 10; display: none; overflow: hidden; }
+.frame.there .place { display: block; }
+.place .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.6) saturate(.85); }
+.frame.eve .place .bg { filter: brightness(.45) saturate(.8) sepia(.3) hue-rotate(-15deg); }
+.frame.dh .place .bg { filter: brightness(.38) sepia(1) hue-rotate(-50deg) saturate(4); }
+.back { position: absolute; z-index: 30; right: 2.4cqw; bottom: 3cqh; padding: 1cqh 1.8cqw; background: var(--ink); border: .2cqh solid var(--red); font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; display: none; }
+.frame.there .back { display: block; }
+.ico { width: 1em; height: 1em; }
+.ico path, .ico circle, .ico rect { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* A · plate slam */
+.pA .bg { animation: slidebg .7s var(--swing) both; }
+@keyframes slidebg { from { transform: translateX(30%) scale(1.1); opacity: 0; } }
+.pA .wipe { position: absolute; inset: 0; background: var(--red); transform: skewX(-14deg) translateX(-120%); animation: wipe .6s var(--swing) both; }
+@keyframes wipe { 50% { transform: skewX(-14deg) translateX(0); } 100% { transform: skewX(-14deg) translateX(130%); } }
+.pA .plate { position: absolute; left: -2cqw; top: 9cqh; padding: 2cqh 4cqw 2cqh 5cqw; background: var(--ink); transform: skewX(-14deg); box-shadow: 1cqh 1cqh 0 var(--red); animation: plate .5s .35s cubic-bezier(.2, 1.4, .4, 1) both; }
+.pA .plate > * { transform: skewX(14deg); }
+@keyframes plate { from { transform: skewX(-14deg) translateX(-100%); } }
+.pA .when { font: italic 800 2.2cqh/1 var(--loud); letter-spacing: .35em; color: var(--red2); text-transform: uppercase; }
+.pA .nm { display: flex; align-items: center; gap: 1.4cqw; margin-top: .6cqh; font: italic 900 8cqh/.95 var(--loud); text-transform: uppercase; animation: slam .4s .6s cubic-bezier(.2, 1.5, .4, 1) both; }
+.pA .nm .ico { font-size: 7cqh; color: var(--red2); animation: icon .5s .8s var(--spring) both; }
+@keyframes slam { from { opacity: 0; transform: skewX(14deg) scale(1.6); transform-origin: 0 50%; } }
+@keyframes icon { from { transform: rotate(-90deg) scale(0); } }
+.pA .area { margin-top: .8cqh; font: 600 2cqh/1 var(--body); letter-spacing: .2em; color: var(--ash); text-transform: uppercase; animation: fade .4s 1s both; }
+@keyframes fade { from { opacity: 0; } }
+.pA .tag { position: absolute; left: 2.4cqw; top: 3cqh; padding: .6cqh 1.2cqw; background: var(--ink); transform: skewX(-14deg); box-shadow: .5cqh .5cqh 0 rgba(215, 16, 44, .55);
+  font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; color: var(--red2); opacity: 0; }
+.pA.small .plate { animation: shrink .5s var(--swing) forwards; }
+@keyframes shrink { to { transform: skewX(-14deg) translate(-110%, -6cqh); opacity: 0; } }
+.pA.small .tag { opacity: 1; transition: opacity .3s .3s; }
+
+/* B · station board */
+.pB .bg { animation: fade .5s both; }
+.pB .board { position: absolute; left: 50%; top: 10cqh; width: min(70cqw, 120cqh); transform: translateX(-50%); background: var(--bone); color: var(--ink); box-shadow: 0 2cqh 4cqh rgba(0, 0, 0, .7);
+  transform-origin: 50% 0; animation: swing 1s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes swing { 0% { transform: translateX(-50%) translateY(-40cqh) rotate(0); } 40% { transform: translateX(-50%) rotate(4deg); } 70% { transform: translateX(-50%) rotate(-2deg); } 100% { transform: translateX(-50%) rotate(0); } }
+.pB .board::before, .pB .board::after { content: ""; position: absolute; top: -10cqh; width: .5cqh; height: 10cqh; background: #3a2a28; }
+.pB .board::before { left: 18%; } .pB .board::after { right: 18%; }
+.pB .top { display: flex; align-items: center; justify-content: center; gap: 2cqw; padding: 2.6cqh 3cqw 1.4cqh; }
+.pB .top .ico { font-size: 7cqh; color: var(--crim); }
+.pB .top b { font: 900 8cqh/1 var(--loud); letter-spacing: .04em; text-transform: uppercase; }
+.pB .stripe { height: 2cqh; background: var(--red); position: relative; }
+.pB .stripe::after { content: ""; position: absolute; left: 50%; top: 50%; width: 3cqh; height: 3cqh; margin: -1.5cqh; border-radius: 50%; background: var(--bone); border: .5cqh solid var(--red); }
+.pB .nb { display: flex; justify-content: space-between; padding: 1.2cqh 2cqw 1.6cqh; font: 700 2.2cqh/1 var(--body); color: #5a3a36; text-transform: uppercase; letter-spacing: .1em; }
+.pB .when { position: absolute; left: 50%; bottom: 8cqh; transform: translateX(-50%); padding: .8cqh 2cqw; background: var(--ink); font: italic 900 2.8cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--red2); white-space: nowrap; animation: fade .4s .9s both; }
+
+/* C · iris dive */
+.pC { clip-path: circle(0 at var(--ox) var(--oy)); animation: iris .8s .1s var(--swing) forwards; }
+@keyframes iris { to { clip-path: circle(150% at var(--ox) var(--oy)); } }
+.pC .bg { animation: zoomout 1.4s var(--swing) both; }
+@keyframes zoomout { from { transform: scale(1.4); } }
+.pC .ringw { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); text-align: center; }
+.pC .medal { width: 18cqh; height: 18cqh; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; background: var(--ink); border: .5cqh solid var(--red); box-shadow: 0 0 0 1.2cqh rgba(10, 3, 4, .6), 0 0 4cqh var(--red);
+  font-size: 10cqh; color: var(--bone); animation: medal .6s .6s cubic-bezier(.2, 1.5, .4, 1) both; }
+@keyframes medal { from { transform: scale(0) rotate(-120deg); } }
+.pC .nm { margin-top: 2cqh; font: italic 900 7cqh/1 var(--loud); text-transform: uppercase; text-shadow: .4cqh .4cqh 0 var(--crim); }
+.pC .nm span { display: inline-block; opacity: 0; animation: letter .3s var(--spring) forwards; }
+@keyframes letter { from { opacity: 0; transform: translateY(2cqh); } to { opacity: 1; transform: none; } }
+.pC .when { margin-top: 1cqh; font: italic 800 2.4cqh/1 var(--loud); letter-spacing: .4em; color: var(--red2); text-transform: uppercase; animation: fade .4s 1.3s both; }
+.pC .when::before, .pC .when::after { content: ""; display: inline-block; width: 6cqw; height: .2cqh; margin: 0 1.4cqw; vertical-align: middle; background: var(--red2); }
+@media (max-width: 720px) { .pA .nm { font-size: 6cqh; } .pB .top b { font-size: 5cqh; } .pB .board { width: 92cqw; } .pin b { font-size: 1.7cqh; } .maphead { font-size: 4.4cqh; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 113 · animation</span>
+  <h1>Arrival <span>card</span></h1>
+  <p>Pick a pin on the map: Solar walks the route, then the place arrives with its name, the time and a little landmark. Today the map just cuts to the place and the name sits in a small tag.</p>
+</header>
+<main class="wrap">
+  <div class="frame eve" id="F">
+    <div class="map" id="map"><img alt="" src="../../assets/femc/game/art/goout-map-evening.webp"><svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none"><path id="route" d=""/></svg><i class="walker" id="walker"></i></div>
+    <div class="maphead" id="mh"><small>Iwatodai · Evening</small>Go out</div>
+    <div class="place" id="place"></div>
+    <button class="back" id="back" type="button">‹ Map</button>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cL"><span class="lbl">Look</span>
+    <button type="button" data-v="A" aria-pressed="true">A · Plate slam</button><button type="button" data-v="B" aria-pressed="false">B · Station board</button><button type="button" data-v="C" aria-pressed="false">C · Iris dive</button></div>
+  <div class="ctrl" id="cT"><span class="lbl">Time</span>
+    <button type="button" data-v="After School" aria-pressed="false">After school</button><button type="button" data-v="Evening" aria-pressed="true">Evening</button><button type="button" data-v="Dark Hour" aria-pressed="false">Dark Hour</button></div>
+  <div class="ctrl" id="cW"><span class="lbl">Walk</span>
+    <button type="button" data-v="1" aria-pressed="true">Solar walks the route</button><button type="button" data-v="0" aria-pressed="false">Straight there</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <p><strong>The walk:</strong> a dotted red route draws from where she is to the pin, and Solar's own little walk cycle (the Well's walk frames) trots it, mirrored when she heads left. About a second; a click skips it. Then the arrival:</p>
+    <ul>
+      <li><b class="opt">A</b><strong>Plate slam.</strong> A red wipe, the backdrop slides in from the right, a black slanted plate shoots in with the time, the name slams on with its landmark icon spinning in. After a beat the plate tucks itself up into today's small corner tag, so scenes keep their tag.</li>
+      <li><b class="opt">B</b><strong>Station board.</strong> A Japanese station name board swings down on its two posts and settles: the place big, its icon, the red line, the neighbours either side (where you came from on the left). Very Iwatodai.</li>
+      <li><b class="opt">C</b><strong>Iris dive.</strong> The map zooms into the pin and a circle opens out of it onto the place; a round medal with the landmark pops, the name drops in letter by letter between two red rules.</li>
+    </ul>
+    <p>Dark Hour turns everything red (the map too). The icons are drawn: train, torii, ramen bowl, fountain, school gate, monorail.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art (optional, about 15):</strong> one small landmark icon per Go Out place in Equinox's line style (bone on transparent; dorm, station, shrine, strip, Hagakure, hospital, Port Island, Gekkoukan, mall, seaside park, the Oka house, and the new Equinox spots). For B, a painted station board frame. Optional: a red Equinox version of the Go Out map (today's evening map is tinted here).</p>
+    <p><strong>Code: small to medium.</strong> Equinox only: the walk is drawn over the existing map between pins it already has; the arrival plays when ui.js opens an area, and A's tuck-away lands on the scene tag scene.js already draws.</p>
+    <p class="ask"><strong>Questions for Kat:</strong> A, B or C? Should the arrival also play when a scene changes place mid-story (busier), or only when you choose where to go? Walk every time, or only the first visit of the day?</p>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), map = document.getElementById('map'), place = document.getElementById('place'), walker = document.getElementById('walker'), route = document.getElementById('route');
+  var RM = matchMedia('(prefers-reduced-motion: reduce)');
+  var IC = {
+    train: '<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/><circle cx="9" cy="14" r=".6"/><circle cx="15" cy="14" r=".6"/>',
+    torii: '<path d="M2 5c6 1 14 1 20 0M4 9h16M7 5v16M17 5v16"/>',
+    ramen: '<path d="M3 11h18a9 9 0 0 1-18 0zM9 20h6"/><path d="M14 2l-3 9M18 3l-4 8"/>',
+    fountain: '<path d="M4 20h16M6 20v-4h12v4M12 16V8M12 8c-2-3-5-3-6 0M12 8c2-3 5-3 6 0"/>',
+    gate: '<path d="M3 21V9l9-5 9 5v12M7 21v-8h10v8M12 13v8"/>',
+    rail: '<path d="M2 8h20M6 8v4h12V8M4 12h16v4H4zM8 16l-2 5M16 16l2 5"/>'
+  };
+  var P = {
+    dorm: { n: 'Iwatodai Dorm', x: 7.8, y: 7.5, ic: 'gate', bg: 'eqx-iwotodaidorm-outside', area: 'Iwatodai', nb: ['Shrine', 'Station'] },
+    station: { n: 'Iwatodai Station', x: 20, y: 31.5, ic: 'train', bg: 'eqx-iwatodai-station', dh: 'eqx-darkhour-station-platform', area: 'Iwatodai', nb: ['Dorm', 'Port Island'] },
+    shrine: { n: 'Naganaki Shrine', x: 33.4, y: 20, ic: 'torii', bg: 'eqx-naganaki-shrine-autumn', area: 'Iwatodai', nb: ['Dorm', 'Station'] },
+    strip: { n: 'Hagakure Ramen', x: 13.5, y: 44, ic: 'ramen', bg: 'eqx-hagakure-ramen', area: 'Iwatodai Strip Mall', nb: ['Station', 'Hospital'] },
+    portisland: { n: 'Port Island Station', x: 56, y: 38.5, ic: 'rail', bg: 'eqx-portisland-station-night', area: 'Port Island', nb: ['Iwatodai', 'Gekkoukan'] },
+    gekkoukan: { n: 'Gekkoukan High', x: 63, y: 15, ic: 'gate', bg: 'eqx-gekkoukanhigh-autumn', dh: 'eqx-darkhour-gekkoukan-gate', area: 'Port Island', nb: ['Port Island', 'Mall'] },
+    mall: { n: 'Paulownia Mall', x: 64, y: 50, ic: 'fountain', bg: 'eqx-paulownia-mall', dh: 'eqx-paulownia-atrium-redhour', area: 'Port Island', nb: ['Gekkoukan', 'Seaside'] }
+  };
+  var here = 'dorm', look = 'A', time = 'Evening', walk = 1, busy = false, run = 0;
+  function ico(k) { return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' + IC[k] + '</svg>'; }
+  function wait(ms) { var r = run; return new Promise(function (ok, no) { setTimeout(function () { r === run ? ok() : no('x'); }, RM.matches ? Math.min(ms, 60) : ms); }); }
+  function pins() {
+    map.querySelectorAll('.pin').forEach(function (p) { p.remove(); });
+    Object.keys(P).forEach(function (id) {
+      var p = P[id], b = document.createElement('button'); b.type = 'button'; b.className = 'pin' + (id === here ? ' here' : ''); b.style.left = p.x + '%'; b.style.top = p.y + '%';
+      b.innerHTML = '<i></i><b>' + p.n + '</b>'; b.addEventListener('click', function () { go(id); }); map.appendChild(b);
+    });
+  }
+  // walking: Solar's walk frames (6) along a bent path
+  var frames = [0, 1, 2, 3, 4, 5].map(function (i) { var im = new Image(); im.src = '../../assets/femc/equinox/art/walk/solar-walk-' + i + '.webp'; return im.src; });
+  function walkTo(a, b) {
+    var mx = (a.x + b.x) / 2, my = Math.min(a.y, b.y) - 6;
+    route.setAttribute('d', 'M' + a.x + ' ' + a.y + ' Q' + mx + ' ' + my + ' ' + b.x + ' ' + b.y);
+    var L = route.getTotalLength(); route.style.strokeDashoffset = 0;
+    if (!walk || RM.matches) return wait(100);
+    walker.classList.add('on'); walker.style.transform = 'translate(-50%,-92%)' + (b.x < a.x ? ' scaleX(-1)' : '');
+    var dur = 900 + L * 14, t0 = performance.now(), r = run;
+    return new Promise(function (ok) {
+      (function step(t) {
+        if (r !== run) return ok();
+        var k = Math.min(1, (t - t0) / dur), pt = route.getPointAtLength(L * k);
+        walker.style.left = pt.x + '%'; walker.style.top = pt.y + '%';
+        walker.style.backgroundImage = 'url(' + frames[Math.floor(t / 110) % 6] + ')';
+        route.style.strokeDasharray = '1.2 1'; route.style.clipPath = '';
+        if (k < 1) requestAnimationFrame(step); else ok();
+      })(t0);
+    });
+  }
+  function bgOf(p) { return '../../assets/femc/bg/' + (time === 'Dark Hour' && p.dh ? p.dh : p.bg) + '.webp'; }
+  function arrive(id, from) {
+    var p = P[id], when = time, ox = p.x + '%', oy = p.y + '%';
+    place.style.setProperty('--ox', ox); place.style.setProperty('--oy', oy);
+    if (look === 'A') {
+      place.className = 'place pA';
+      place.innerHTML = '<img class="bg" alt="" src="' + bgOf(p) + '"><i class="wipe"></i><div class="plate"><div class="when">' + when + '</div><div class="nm">' + ico(p.ic) + p.n + '</div><div class="area">' + p.area + '</div></div><span class="tag">' + when + ' · ' + p.n + '</span>';
+      return wait(2400).then(function () { place.classList.add('small'); });
+    }
+    if (look === 'B') {
+      var nb = p.nb.slice(); if (from && P[from]) nb[0] = P[from].n.replace(/ (Station|Dorm|Ramen|High|Mall|Shrine)$/, '');
+      place.className = 'place pB';
+      place.innerHTML = '<img class="bg" alt="" src="' + bgOf(p) + '"><div class="board"><div class="top">' + ico(p.ic) + '<b>' + p.n + '</b></div><div class="stripe"></div><div class="nb"><span>‹ ' + nb[0] + '</span><span>' + nb[1] + ' ›</span></div></div><div class="when">' + when + '</div>';
+      return wait(100);
+    }
+    place.className = 'place pC';
+    map.style.setProperty('--ox', ox); map.style.setProperty('--oy', oy); map.classList.add('dive');
+    place.innerHTML = '<img class="bg" alt="" src="' + bgOf(p) + '"><div class="ringw"><div class="medal">' + ico(p.ic) + '</div><div class="nm">' + p.n.split('').map(function (c, i) { return '<span style="animation-delay:' + (.8 + i * .04) + 's">' + (c === ' ' ? '&nbsp;' : c) + '</span>'; }).join('') + '</div><div class="when">' + when + '</div></div>';
+    return wait(100);
+  }
+  function go(id) {
+    if (busy || id === here) return; busy = true;
+    var from = here;
+    walkTo(P[here], P[id]).then(function () { walker.classList.remove('on'); F.classList.add('there'); return arrive(id, from); })
+      .then(function () { here = id; busy = false; }).catch(function () { busy = false; });
+  }
+  function toMap() { run++; busy = false; F.classList.remove('there'); place.innerHTML = ''; map.classList.remove('dive'); walker.classList.remove('on'); route.setAttribute('d', ''); pins(); }
+  document.getElementById('back').addEventListener('click', toMap);
+  F.addEventListener('click', function (e) { if (busy && walker.classList.contains('on') && !e.target.closest('.pin')) { run++; walker.classList.remove('on'); var t = here; busy = false; } });
+  function group(id, set) { var g = document.getElementById(id); g.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); set(b.dataset.v); toMap(); }); }
+  group('cL', function (v) { look = v; });
+  group('cT', function (v) { time = v; F.classList.toggle('eve', v === 'Evening'); F.classList.toggle('dh', v === 'Dark Hour'); document.getElementById('mh').firstChild.textContent = 'Iwatodai · ' + v; });
+  group('cW', function (v) { walk = +v; });
+  pins();
+})();
+</script>
+</body>
+</html>

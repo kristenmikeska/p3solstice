@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Loading Run</title>
+<!-- DESIGN MOCKUP ONLY (Nov 30 2026). Demo 125, animation. The wait while a fight or the Well loads. Today Equinox shows a
+     still (equinox/art/loading-between.webp / loading-well.webp, config `loading`) and nothing moves. Two ways to make the wait
+     alive, like P5's running Morgana: A Solar runs along the bottom (her own run cycle from the Well walks) and the bar is her
+     path, B a clock hand ticks round the corner with a rotating line of tips. Art used as itself: both loading stills and Solar's
+     run frames. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.75); }
+.word { position: absolute; z-index: 5; right: 3cqw; top: 3cqh; font: italic 900 5cqh/1 var(--loud); text-transform: uppercase; letter-spacing: .06em; text-shadow: .3cqh .3cqh 0 var(--crim); }
+.word i { font-style: normal; animation: dot 1.2s steps(1) infinite; }
+.word i:nth-child(2) { animation-delay: .2s; } .word i:nth-child(3) { animation-delay: .4s; }
+@keyframes dot { 50% { opacity: 0; } }
+/* A run */
+.track { position: absolute; z-index: 5; left: 4cqw; right: 4cqw; bottom: 5cqh; height: 1cqh; background: rgba(10, 3, 4, .7); transform: skewX(-20deg); }
+.track .fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--red); width: 0; }
+.track .fill::after { content: ""; position: absolute; right: -1.4cqw; top: -.4cqh; width: 1.4cqw; height: 1.8cqh; background: var(--bone); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.runner { position: absolute; z-index: 6; bottom: 5.6cqh; width: 14cqh; height: 17.5cqh; margin-left: -7cqh; background-size: contain; background-repeat: no-repeat; background-position: 50% 100%; filter: drop-shadow(0 .5cqh .4cqh rgba(0, 0, 0, .7)); }
+.dust { position: absolute; z-index: 5; bottom: 5.6cqh; width: 2cqh; height: 2cqh; border-radius: 50%; background: rgba(246, 239, 233, .4); animation: dust .6s ease-out forwards; }
+@keyframes dust { to { transform: translate(-3cqw, -2cqh) scale(2); opacity: 0; } }
+/* B clock */
+.clock { position: absolute; z-index: 5; left: 3cqw; bottom: 4cqh; width: 16cqh; height: 16cqh; border-radius: 50%; background: rgba(10, 3, 4, .8); border: .5cqh solid var(--bone); }
+.clock i { position: absolute; left: 50%; top: 50%; width: .7cqh; height: 6.5cqh; margin-left: -.35cqh; background: var(--red2); transform-origin: 50% 100%; translate: 0 -100%; }
+.clock b { position: absolute; left: 50%; top: 50%; width: 2cqh; height: 2cqh; margin: -1cqh; border-radius: 50%; background: var(--red); }
+.clock .arc { position: absolute; inset: -1.4cqh; border-radius: 50%; background: conic-gradient(var(--red) var(--p, 0%), transparent var(--p, 0%)); mask: radial-gradient(circle, transparent 62%, #000 63%); -webkit-mask: radial-gradient(circle, transparent 62%, #000 63%); }
+.tip { position: absolute; z-index: 5; left: 24cqh; right: 4cqw; bottom: 7cqh; padding: 1.4cqh 2cqw; background: rgba(10, 3, 4, .85); border-left: .5cqh solid var(--red); font: 500 2.4cqh/1.4 var(--body); transition: opacity .3s; }
+.tip b { display: block; font: italic 900 1.8cqh/1 var(--loud); letter-spacing: .3em; color: var(--red2); text-transform: uppercase; margin-bottom: .4cqh; }
+.done { position: absolute; z-index: 7; left: 50%; top: 50%; transform: translate(-50%, -50%) skewX(-10deg); padding: 1.2cqh 3cqw; background: var(--bone); color: var(--ink); font: italic 900 5cqh/1 var(--loud); text-transform: uppercase; display: none; }
+.done.on { display: block; animation: pop .35s cubic-bezier(.2, 1.5, .4, 1); }
+@keyframes pop { from { transform: translate(-50%, -50%) skewX(-10deg) scale(1.8); opacity: 0; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 125 · animation</span>
+  <h1>Loading <span>run</span></h1>
+  <p>Loading stills don't move, so a slow load feels like a freeze. A little life in the corner tells you the game is still going.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F">
+    <img class="bg" alt="" id="bg" src="../../assets/femc/equinox/art/loading-between.webp">
+    <div class="word">Now loading<i>.</i><i>.</i><i>.</i></div>
+    <div id="stage"></div>
+    <span class="done" id="done">Ready</span>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cL"><span class="lbl">Look</span>
+    <button type="button" data-v="A" aria-pressed="true">A · She runs</button><button type="button" data-v="B" aria-pressed="false">B · The clock and tips</button></div>
+  <div class="ctrl" id="cS"><span class="lbl">Still</span>
+    <button type="button" data-v="loading-between" aria-pressed="true">Between</button><button type="button" data-v="loading-well" aria-pressed="false">The Well</button>
+    <button type="button" id="again" style="margin-left:12px">Load again</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <ul>
+      <li><b class="opt">A</b><strong>She runs.</strong> Solar's run cycle crosses the bottom of the still; the red bar fills behind her as the load goes. Stalls make her slow to a walk, then pick up again. Little dust puffs at her heels.</li>
+      <li><b class="opt">B</b><strong>The clock and tips.</strong> A small clock in the corner: the red arc is the progress, the hand ticks once a second; a tip line beside it changes every few seconds.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art (optional, 1):</strong> a side-on chibi run sheet of Solar (6 frames, transparent) if you'd like a cuter loading runner than the Well's walk frames; A uses those for now. Optional too: a run frame for each party member, picked at random.</p>
+    <p><strong>Code: small.</strong> Equinox only, over the loading still ui.js already shows; the real fight load fires its progress (or a timer for the minimum wait).</p>
+    <p class="ask"><strong>Questions for Kat:</strong> A or B (or both: runner plus tips)? Should the runner sometimes be a friend instead of Solar?</p>
+  </div>
+</section>
+<script>
+(function () {
+  var stage = document.getElementById('stage'), bg = document.getElementById('bg'), done = document.getElementById('done');
+  var RM = matchMedia('(prefers-reduced-motion: reduce)'), look = 'A', raf, run = 0;
+  var W = '../../assets/femc/equinox/art/walk/solar-';
+  var TIPS = ['Shadows that see you first get the first move. Keep to the dark side of the hall.', 'Tired? One night of rest clears it. The Well will still be there.', 'Kindness 15 heals the party a little after every fight in the Well.', 'A friend who\'s free shows on the phone\'s Who\'s free app.'];
+  function go() {
+    cancelAnimationFrame(raf); var r = ++run; done.classList.remove('on');
+    var t0 = performance.now(), dur = RM.matches ? 300 : 5200;
+    if (look === 'A') {
+      stage.innerHTML = '<div class="track"><i class="fill" id="fill"></i></div><i class="runner" id="rn"></i>';
+      var fill = document.getElementById('fill'), rn = document.getElementById('rn'), lastDust = 0;
+      (function step(t) {
+        if (r !== run) return; var k = Math.min(1, (t - t0) / dur); var p = k < .45 ? k : k < .62 ? .45 + (k - .45) * .25 : .4925 + (k - .62) * (1 - .4925) / .38;
+        var slow = k > .45 && k < .62;
+        fill.style.width = p * 100 + '%'; rn.style.left = (4 + p * 92) + 'cqw';
+        rn.style.backgroundImage = 'url(' + W + (slow ? 'walk-' : 'run-') + (Math.floor(t / (slow ? 130 : 80)) % 6) + '.webp)';
+        if (!slow && t - lastDust > 260 && !RM.matches) { lastDust = t; var d = document.createElement('i'); d.className = 'dust'; d.style.left = (2 + p * 92) + 'cqw'; stage.appendChild(d); setTimeout(function () { d.remove(); }, 600); }
+        if (k < 1) raf = requestAnimationFrame(step); else done.classList.add('on');
+      })(t0);
+    } else {
+      stage.innerHTML = '<div class="clock" id="ck"><i class="arc"></i><i id="hd"></i><b></b></div><div class="tip" id="tp"><b>Tip</b>' + TIPS[0] + '</div>';
+      var ck = document.getElementById('ck'), hd = document.getElementById('hd'), tp = document.getElementById('tp'), ti = 0, lastTip = t0;
+      (function step(t) {
+        if (r !== run) return; var k = Math.min(1, (t - t0) / dur);
+        ck.style.setProperty('--p', k * 100 + '%'); hd.style.transform = 'rotate(' + Math.floor((t - t0) / 1000 * 4) * 30 + 'deg)';
+        if (t - lastTip > 2600) { lastTip = t; ti = (ti + 1) % TIPS.length; tp.style.opacity = 0; setTimeout(function () { tp.innerHTML = '<b>Tip</b>' + TIPS[ti]; tp.style.opacity = 1; }, 300); }
+        if (k < 1) raf = requestAnimationFrame(step); else done.classList.add('on');
+      })(t0);
+    }
+  }
+  function group(id, set) { var g = document.getElementById(id); g.addEventListener('click', function (e) { var b = e.target.closest('button[data-v]'); if (!b) return; g.querySelectorAll('button[data-v]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); set(b.dataset.v); go(); }); }
+  group('cL', function (v) { look = v; }); group('cS', function (v) { bg.src = '../../assets/femc/equinox/art/' + v + '.webp'; });
+  document.getElementById('again').onclick = go;
+  go();
+})();
+</script>
+</body>
+</html>

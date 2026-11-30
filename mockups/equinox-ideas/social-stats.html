@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Five Sides</title>
+<!-- DESIGN MOCKUP ONLY (Nov 30 2026). The Status page's five social stats (Knowledge, Courage, Proficiency, Charm, Kindness;
+     ranks to 15, rewards at 5 / 8 / 10 / 12 / 15) drawn three Equinox ways beside Solar. Today Status lists them as rows.
+     Rank names here are samples. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.frame { background: radial-gradient(ellipse at 30% 60%, var(--blood), var(--ink) 70%); }
+.fig { position: absolute; z-index: 4; left: 2cqw; bottom: -8cqh; height: 112cqh; filter: drop-shadow(1cqh 0 0 var(--crim)); }
+.ghost { position: absolute; z-index: 1; left: 0; top: 4cqh; font: italic 900 26cqh/.8 var(--loud); text-transform: uppercase; color: transparent; -webkit-text-stroke: .25cqh var(--clot); white-space: nowrap; }
+.ttl { position: absolute; z-index: 6; right: 4cqw; top: 4cqh; text-align: right; }
+.ttl small { display: block; font: italic 800 2cqh/1 var(--loud); letter-spacing: .3em; color: var(--red2); text-transform: uppercase; }
+.ttl b { font: italic 900 7cqh/1 var(--loud); text-transform: uppercase; text-shadow: .4cqh .4cqh 0 var(--crim); }
+.stage { position: absolute; z-index: 5; left: 34cqw; right: 3cqw; top: 16cqh; bottom: 14cqh; }
+.det { position: absolute; z-index: 6; left: 34cqw; right: 3cqw; bottom: 3cqh; padding: 1.4cqh 1.6cqw; background: rgba(10,3,4,.9); border-left: .5cqh solid var(--red); font: 500 2.2cqh/1.35 var(--body); min-height: 9cqh; }
+.det b { font: italic 800 2.6cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; color: var(--red2); margin-right: 1cqw; }
+.det em { font-style: normal; color: var(--ash); }
+.view { position: absolute; inset: 0; display: none; } .A .vA, .B .vB, .C .vC { display: block; }
+/* A · the web */
+.vA svg { width: 100%; height: 100%; overflow: visible; }
+.vA .grid { fill: none; stroke: var(--clot); stroke-width: .5; }
+.vA .spoke { stroke: var(--clot); stroke-width: .4; }
+.vA .shape { fill: rgba(215,16,44,.22); stroke: var(--red); stroke-width: 1.2; stroke-linejoin: round; filter: drop-shadow(0 0 1.5px var(--red)); transition: d .9s var(--spring); }
+.vA .knot { fill: var(--bone); stroke: var(--red); stroke-width: .8; cursor: pointer; transition: cx .9s var(--spring), cy .9s var(--spring); }
+.vA .lab { font: italic 800 4.2px var(--loud); letter-spacing: .08em; text-transform: uppercase; fill: var(--bone); text-anchor: middle; cursor: pointer; }
+.vA .lab.on { fill: var(--red2); } .vA .rk { font: italic 900 3.4px var(--loud); fill: var(--ash); text-anchor: middle; }
+.vA .rw { fill: var(--red); }
+/* B · cards */
+.vB { display: none; } .B .vB { display: flex; gap: 1.2cqw; align-items: flex-end; justify-content: center; }
+.card { position: relative; flex: 1; max-width: 13cqw; aspect-ratio: 5 / 8.4; padding: 1.4cqh .8cqw; background: linear-gradient(var(--deep), var(--ink)); border: .3cqh solid var(--crim); outline: .2cqh solid var(--clot); outline-offset: -1cqh;
+  text-align: center; cursor: pointer; transition: transform .4s var(--spring); }
+.card:hover, .card.on { transform: translateY(-2.4cqh) rotate(-2deg); border-color: var(--red2); }
+.card .num { font: italic 900 2cqh/1 var(--loud); color: var(--red); letter-spacing: .2em; }
+.card svg { width: 70%; margin: 1.6cqh auto; display: block; }
+.card svg * { fill: none; stroke: var(--bone); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.card .nm { font: italic 800 2cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; }
+.card .bar { position: absolute; left: 12%; right: 12%; bottom: 2cqh; height: .9cqh; background: var(--blood); }
+.card .bar i { display: block; height: 100%; background: var(--red); width: 0; transition: width 1s var(--spring); }
+.card .r { position: absolute; right: .8cqw; top: 1cqh; font: italic 900 3cqh/1 var(--loud); }
+/* C · dials */
+.vC { display: none; } .C .vC { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2cqh 1cqw; align-content: center; }
+.dial { text-align: center; cursor: pointer; } .dial svg { width: 15cqh; height: 15cqh; }
+.dial .tk { stroke: var(--clot); stroke-width: 3; } .dial .tk.f { stroke: var(--red); } .dial .tk.rw { stroke: var(--bone); }
+.dial .hd { transform-origin: 50px 50px; transition: transform 1s var(--spring); } .dial .hd path { fill: var(--red2); }
+.dial b { display: block; font: italic 800 2.2cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; } .dial small { font: 600 1.6cqh var(--body); color: var(--ash); }
+.dial.on b { color: var(--red2); }
+@media (max-width: 720px) { .fig { height: 60cqh; left: -6cqw; opacity: .45; } .stage, .det { left: 3cqw; } .card { max-width: 18cqw; } .card .nm { font-size: 1.6cqh; } .ttl b { font-size: 5cqh; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=5#new">‹ All demos</a>
+  <span class="kick">Equinox · UI · status</span>
+  <h1>Five <span>sides</span></h1>
+  <p>The Status page's five social stats drawn as something to look at, not a list: a red-thread web, five cards, or five dials, beside Solar. Click a stat to see its rank and next reward; "Study" and "Spend the day" raise one so you can watch it grow.</p>
+</header>
+<main class="wrap">
+  <div class="frame A" id="F" aria-label="Social stats mockup">
+    <span class="ghost" aria-hidden="true">Status</span>
+    <img class="fig" alt="Solar" src="../../assets/femc/equinox/art/solar/arms-crossed.webp">
+    <div class="ttl"><small>Solar · 3-F</small><b>Social stats</b></div>
+    <div class="stage">
+      <div class="view vA"><svg viewBox="-60 -54 120 110" id="web"></svg></div>
+      <div class="view vB" id="cards"></div>
+      <div class="view vC" id="dials"></div>
+    </div>
+    <div class="det" id="det"></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cStyle"><span class="lbl">Look</span>
+    <button type="button" data-s="A" aria-pressed="true">A · Red thread web</button><button type="button" data-s="B">B · Five cards</button><button type="button" data-s="C">C · Five dials</button>
+  </div>
+  <div class="ctrl"><span class="lbl">Try</span><button type="button" id="bUp">Study (+1 to the chosen stat)</button><button type="button" id="bReset">Reset</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <ul>
+      <li><b class="opt">A</b><strong>Red thread web.</strong> A pentagon of five ranks to 15, the shape stitched in red thread; it pulls outward when a stat grows. Reward ranks are red rings on the web.</li>
+      <li><b class="opt">B</b><strong>Five cards.</strong> Each stat is a little tarot card with a drawn emblem, its rank in the corner and a bar to the next rank. Picking one lifts it.</li>
+      <li><b class="opt">C</b><strong>Five dials.</strong> Fifteen ticks round a clock face, the hand sweeping to the rank; reward ticks are bone white. Matches the 24-hour clock in the HUD.</li>
+    </ul>
+    <p>All three: the detail strip says the rank's name, what the next reward is and how far it is. Reduced motion: shapes change without travel.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none needed (Solar's menu figure is already in). Optional, art to make: 5 painted stat emblems (book, flame, wrench, lips, open hand) for B, or Solar in five study / courage / ... poses for the detail strip.</p>
+    <p><strong>Code:</strong> small. An Equinox-only drawing on the Status page that reads the same numbers it shows now.</p>
+    <p class="ask"><strong>Questions for you:</strong> A, B or C? Should the five stats get their own rank names (like P3's "Genius", "Badass") or keep numbers? Open the menu's Status on this view, or keep it on a second tab?</p>
+  </div>
+</section>
+<script>
+(function () {
+  'use strict';
+  var F = document.getElementById('F'), det = document.getElementById('det');
+  var ST = [['Knowledge', 'Bookish'], ['Courage', 'Steady'], ['Proficiency', 'Handy'], ['Charm', 'Noticed'], ['Kindness', 'Warm']];
+  var START = [7, 5, 4, 9, 6], R = START.slice(), sel = 0, REW = [5, 8, 10, 12, 15];
+  var ICON = ['<path d="M8 12h16v24H8zM24 12h16v24H24"/><path d="M12 18h8M12 24h8M28 18h8"/>', '<path d="M24 6c6 8 10 12 10 20a10 10 0 0 1-20 0c0-6 4-8 4-14 4 4 6 4 6 0z"/>',
+    '<path d="M14 34l14-14M30 10a6 6 0 1 0 8 8l-4-1-2-2-1-4zM12 36a2 2 0 1 0 0-.1"/>', '<path d="M10 24c4-6 10-6 14-2 4-4 10-4 14 2-6 6-22 6-28 0zM10 24c8 4 20 4 28 0"/>', '<path d="M14 36V22a3 3 0 0 1 6 0v-8a3 3 0 0 1 6 0v8-10a3 3 0 0 1 6 0v12-6a3 3 0 0 1 6 0v10c0 8-6 12-14 12s-10-4-12-8z"/>'];
+  var ang = function (i) { return (-90 + i * 72) * Math.PI / 180; };
+  var pt = function (i, v) { var r = 6 + 40 * v / 15; return [Math.cos(ang(i)) * r, Math.sin(ang(i)) * r]; };
+  function next(r) { for (var i = 0; i < REW.length; i++) if (REW[i] > r) return REW[i]; return null; }
+  function web() {
+    var svg = document.getElementById('web'), sh = svg.querySelector('.shape');
+    if (sh) { // update in place so the thread visibly pulls outward
+      sh.style.d = 'path("' + shapeD() + '")';
+      [].forEach.call(svg.querySelectorAll('.knot'), function (k, i) { var p = pt(i, R[i]); k.style.cx = p[0].toFixed(1) + 'px'; k.style.cy = p[1].toFixed(1) + 'px'; });
+      [].forEach.call(svg.querySelectorAll('.lab'), function (l, i) { l.classList.toggle('on', i === sel); });
+      [].forEach.call(svg.querySelectorAll('.rk'), function (l, i) { l.textContent = R[i] + ' / 15'; });
+      return;
+    }
+    var s = '';
+    [5, 10, 15].forEach(function (v) { s += '<polygon class="grid" points="' + [0, 1, 2, 3, 4].map(function (i) { return pt(i, v).map(function (n) { return n.toFixed(1); }).join(','); }).join(' ') + '"/>'; });
+    for (var i = 0; i < 5; i++) { var e = pt(i, 15); s += '<line class="spoke" x1="0" y1="0" x2="' + e[0].toFixed(1) + '" y2="' + e[1].toFixed(1) + '"/>';
+      REW.forEach(function (v) { var p = pt(i, v); s += '<circle class="rw" r=".7" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '"/>'; }); }
+    s += '<path class="shape" d="' + shapeD() + '"/>';
+    for (i = 0; i < 5; i++) { var p = pt(i, R[i]), l = pt(i, 19.5);
+      s += '<circle class="knot" data-i="' + i + '" r="1.8" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '"/><text class="lab' + (i === sel ? ' on' : '') + '" data-i="' + i + '" x="' + l[0].toFixed(1) + '" y="' + l[1].toFixed(1) + '">' + ST[i][0] + '</text><text class="rk" x="' + l[0].toFixed(1) + '" y="' + (l[1] + 4.4).toFixed(1) + '">' + R[i] + ' / 15</text>'; }
+    document.getElementById('web').innerHTML = s;
+  }
+  function shapeD() { return 'M' + [0, 1, 2, 3, 4].map(function (i) { return pt(i, R[i]).map(function (n) { return n.toFixed(2); }).join(' '); }).join('L') + 'Z'; }
+  function cards() {
+    document.getElementById('cards').innerHTML = ST.map(function (s, i) { var n = next(R[i]), lo = [0].concat(REW).filter(function (v) { return v <= R[i]; }).pop();
+      return '<div class="card' + (i === sel ? ' on' : '') + '" data-i="' + i + '" role="button" tabindex="0"><span class="r">' + R[i] + '</span><div class="num">' + ['I', 'II', 'III', 'IV', 'V'][i] + '</div><svg viewBox="0 0 48 48">' + ICON[i] + '</svg><div class="nm">' + s[0] + '</div><div class="bar"><i style="width:' + (n ? (R[i] - lo) / (n - lo) * 100 : 100) + '%"></i></div></div>'; }).join('');
+  }
+  function dials() {
+    document.getElementById('dials').innerHTML = ST.map(function (s, i) { var t = '';
+      for (var k = 1; k <= 15; k++) { var a = (-90 + k * 22.5) * Math.PI / 180; t += '<line class="tk' + (REW.indexOf(k) > -1 ? ' rw' : '') + (k <= R[i] ? ' f' : '') + '" x1="' + (50 + Math.cos(a) * 34).toFixed(1) + '" y1="' + (50 + Math.sin(a) * 34).toFixed(1) + '" x2="' + (50 + Math.cos(a) * 44).toFixed(1) + '" y2="' + (50 + Math.sin(a) * 44).toFixed(1) + '"/>'; }
+      return '<div class="dial' + (i === sel ? ' on' : '') + '" data-i="' + i + '" role="button" tabindex="0"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="#120406" stroke="#4a0a12"/>' + t + '<g class="hd" style="transform:rotate(' + (R[i] * 22.5) + 'deg)"><path d="M48 50L50 20L52 50Z"/></g><circle cx="50" cy="50" r="3" fill="#d7102c"/></svg><b>' + s[0] + '</b><small>Rank ' + R[i] + ' of 15</small></div>'; }).join('');
+  }
+  function detail() { var n = next(R[sel]);
+    det.innerHTML = '<b>' + ST[sel][0] + ' ' + R[sel] + '</b>' + ST[sel][1] + (R[sel] > 9 ? ', and then some' : '') + '. <em>' + (n ? 'Next reward at rank ' + n + ' (' + (n - R[sel]) + ' to go).' : 'Every reward earned.') + '</em>'; }
+  function paint() { web(); cards(); dials(); detail(); }
+  F.addEventListener('click', function (e) { var t = e.target.closest('[data-i]'); if (t) { sel = +t.getAttribute('data-i'); paint(); } });
+  F.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset && e.target.dataset.i) { e.preventDefault(); sel = +e.target.dataset.i; paint(); } });
+  document.getElementById('bUp').addEventListener('click', function () { if (R[sel] < 15) R[sel] += 1; paint(); });
+  document.getElementById('bReset').addEventListener('click', function () { R = START.slice(); paint(); });
+  document.getElementById('cStyle').addEventListener('click', function (e) { var b = e.target.closest('[data-s]'); if (!b) return;
+    F.className = 'frame ' + b.dataset.s; [].forEach.call(this.querySelectorAll('[data-s]'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); });
+  paint();
+})();
+</script>
+</body>
+</html>

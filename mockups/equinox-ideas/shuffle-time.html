@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shuffle Time</title>
+<!-- DESIGN MOCKUP ONLY (Nov 30 2026). Demo 118, animation. Shuffle Time after a fight in the Well is still Solstice's P3P
+     layout recoloured (equinox/css/battle-battle.css .bt-shuffle: face up, flip, shuffle, spin, pick). Two Equinox ways to deal
+     and pick: A on the clock (twelve cards round a dial, the hand spins and you stop it), B the cut (the deck riffles past and a
+     slash cuts one out). Same rules either way. Art used as itself: the tarot card faces (assets/femc/tarot). No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.25) sepia(1) hue-rotate(-50deg) saturate(3); }
+.title { position: absolute; z-index: 5; left: 3cqw; top: 3cqh; font: italic 900 7cqh/.9 var(--loud); text-transform: uppercase; transform: skewX(-8deg); text-shadow: .4cqh .4cqh 0 var(--crim); }
+.title small { display: block; font: italic 800 2cqh/1.3 var(--loud); letter-spacing: .3em; color: var(--red2); }
+.card { position: absolute; width: 9cqh; height: 12.6cqh; margin: -6.3cqh -4.5cqh; transform-style: preserve-3d; transition: transform .45s var(--spring), left .5s var(--swing), top .5s var(--swing); }
+.card .f, .card .b { position: absolute; inset: 0; backface-visibility: hidden; border-radius: .6cqh; box-shadow: 0 1cqh 2cqh rgba(0, 0, 0, .6); }
+.card .f { background-size: cover; transform: rotateY(180deg); }
+.card .b { background: var(--blood) radial-gradient(circle at 50% 50%, transparent 30%, rgba(0, 0, 0, .4)); border: .3cqh solid var(--red); }
+.card .b::before { content: ""; position: absolute; left: 50%; top: 50%; width: 5cqh; height: 5cqh; margin: -2.5cqh; border-radius: 50%; border: .3cqh solid var(--bone); }
+.card .b::after { content: ""; position: absolute; left: 50%; top: 50%; width: .3cqh; height: 2.3cqh; margin: -2.3cqh 0 0 -.15cqh; background: var(--red2); }
+.card.up { transform: rotateY(180deg); }
+.card.hot .b { box-shadow: 0 0 0 .4cqh var(--bone), 0 0 3cqh var(--red); }
+.card.won { z-index: 10; transform: rotateY(180deg) scale(2.6); left: 50% !important; top: 50% !important; }
+.card.lost { opacity: .15; }
+/* A dial */
+.dial { position: absolute; left: 50%; top: 52%; width: 66cqh; height: 66cqh; margin: -33cqh; border-radius: 50%; border: .4cqh solid var(--clot); box-shadow: inset 0 0 6cqh rgba(215, 16, 44, .25); }
+.dhand { position: absolute; left: 50%; top: 52%; width: .8cqh; height: 22cqh; margin-left: -.4cqh; background: var(--red2); transform-origin: 50% 100%; translate: 0 -100%; box-shadow: 0 0 2cqh var(--red); z-index: 6; }
+.hub { position: absolute; left: 50%; top: 52%; width: 3cqh; height: 3cqh; margin: -1.5cqh; border-radius: 50%; background: var(--ink); border: .5cqh solid var(--red); z-index: 7; }
+/* B riffle */
+.slit { position: absolute; left: 50%; top: 50%; width: 2cqw; height: 40cqh; margin: -20cqh -1cqw; border-left: .3cqh dashed var(--red2); border-right: .3cqh dashed var(--red2); }
+.slash { position: absolute; left: 30cqw; right: 30cqw; top: 50%; height: 1cqh; background: var(--bone); transform: rotate(-24deg) scaleX(0); z-index: 12; }
+.slash.go { animation: slash .3s ease-out; }
+@keyframes slash { 50% { transform: rotate(-24deg) scaleX(1); opacity: 1; } 100% { transform: rotate(-24deg) scaleX(1); opacity: 0; } }
+.say { position: absolute; z-index: 20; left: 0; right: 0; bottom: 4cqh; text-align: center; font: italic 900 3.4cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; }
+.say b { color: var(--red2); }
+.btn { position: absolute; z-index: 25; right: 2.4cqw; bottom: 3cqh; padding: 1.2cqh 2cqw; background: var(--red); color: var(--ink); font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 118 · animation</span>
+  <h1>Shuffle <span>time</span></h1>
+  <p>The card pick after a fight, made Equinox's own. Same rules as now (you pick one card, it's yours); only the deal and the pick change.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" tabindex="0">
+    <img class="bg" alt="" src="../../assets/femc/bg/eq-well-5.webp">
+    <div class="title"><small>Pick one</small>Shuffle time</div>
+    <div id="stage"></div>
+    <div class="say" id="say"></div>
+    <button class="btn" id="btn" type="button">Deal ›</button>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cL"><span class="lbl">Look</span>
+    <button type="button" data-v="A" aria-pressed="true">A · On the clock</button><button type="button" data-v="B" aria-pressed="false">B · The cut</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <ul>
+      <li><b class="opt">A</b><strong>On the clock.</strong> Twelve cards are shown face up round a dial, flip down, swap places in pairs, then the red hand starts spinning over them. Click (or Enter) to stop it; it coasts a little and the card it points at turns over big. A skill game with a bit of luck, like P3P's spin.</li>
+      <li><b class="opt">B</b><strong>The cut.</strong> The cards riffle past a narrow slot in a stream, faster and faster. Click and a white slash cuts the card in the slot out of the stream; it flips up big. Timing, Persona 5 style.</li>
+    </ul>
+    <p>Both end the same: the winning card turns and grows, the rest fade. Reduced motion: no spin or stream, the cards just sit face down to click.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art (optional, 1-2):</strong> an Equinox card back (blood red with the clock and thread, 5:7, the drawn one is a stand-in); optional a dial ring for A.</p>
+    <p><strong>Code: small to medium.</strong> A new Shuffle Time layer for Equinox's fights only, using the same deal (build.js) and result; Solstice keeps P3P's.</p>
+    <p class="ask"><strong>Questions for Kat:</strong> A or B? Should Proficiency's 15 perk (luckier Shuffle Time) show as a slower hand / slower stream?</p>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), stage = document.getElementById('stage'), say = document.getElementById('say'), btn = document.getElementById('btn');
+  var RM = matchMedia('(prefers-reduced-motion: reduce)');
+  var ARC = ['fool', 'magician', 'priestess', 'lovers', 'star', 'moon', 'sun', 'tower', 'strength', 'hermit', 'fortune', 'justice'];
+  var NAME = { fool: 'Fool', magician: 'Magician', priestess: 'Priestess', lovers: 'Lovers', star: 'Star', moon: 'Moon', sun: 'Sun', tower: 'Tower', strength: 'Strength', hermit: 'Hermit', fortune: 'Fortune', justice: 'Justice' };
+  var look = 'A', state = 'idle', cards = [], deg = 0, speed = 0, raf, order;
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, RM.matches ? 40 : ms); }); }
+  function mk(i) { var c = document.createElement('div'); c.className = 'card up'; c.innerHTML = '<i class="b"></i><i class="f" style="background-image:url(../../assets/femc/tarot/' + ARC[i] + '.webp)"></i>'; c.dataset.a = ARC[i]; stage.appendChild(c); return c; }
+  function pos(c, k) { var a = k / 12 * 2 * Math.PI - Math.PI / 2; c.style.left = (50 + Math.cos(a) * 26 * (F.clientHeight / F.clientWidth)) + '%'; c.style.top = (52 + Math.sin(a) * 26) + '%'; }
+  function dealA() {
+    stage.innerHTML = '<i class="dial"></i><i class="dhand" id="hd"></i><i class="hub"></i>'; order = ARC.map(function (_, i) { return i; });
+    cards = ARC.map(function (_, i) { var c = mk(i); pos(c, i); return c; });
+    say.textContent = 'Remember where they are…';
+    return wait(1400).then(function () { cards.forEach(function (c) { c.classList.remove('up'); }); return wait(500); })
+      .then(function () { var p = Promise.resolve(); for (var s = 0; s < 5; s++) p = p.then(function () { var a = Math.floor(Math.random() * 12), b = (a + 1 + Math.floor(Math.random() * 10)) % 12; var t = order[a]; order[a] = order[b]; order[b] = t; order.forEach(function (ci, k) { pos(cards[ci], k); }); return wait(420); }); return p; })
+      .then(function () { state = 'spin'; speed = RM.matches ? 0 : 9; say.innerHTML = '<b>Click</b> to stop the hand'; btn.textContent = 'Stop!'; spin(); });
+  }
+  function spin() {
+    var hd = document.getElementById('hd'); if (!hd) return;
+    deg = (deg + speed) % 360; hd.style.transform = 'rotate(' + deg + 'deg)';
+    var k = Math.round(deg / 30) % 12; cards.forEach(function (c) { c.classList.remove('hot'); }); cards[order[k]].classList.add('hot');
+    if (state === 'coast') { speed *= .93; if (speed < .25) { deg = k * 30; hd.style.transform = 'rotate(' + deg + 'deg)'; return win(cards[order[k]]); } }
+    raf = requestAnimationFrame(spin);
+  }
+  var pos2 = 0, rid = 0;
+  function dealB() {
+    stage.innerHTML = '<i class="slit"></i><i class="slash" id="sl"></i>'; cards = ARC.map(function (_, i) { var c = mk(i); c.style.left = (8 + i * 7.6) + '%'; c.style.top = '50%'; c.style.transition = 'none'; return c; });
+    say.textContent = 'The deck…';
+    return wait(1200).then(function () { cards.forEach(function (c) { c.classList.remove('up'); }); return wait(500); })
+      .then(function () { state = 'stream'; speed = RM.matches ? 0 : .35; say.innerHTML = '<b>Click</b> to cut one out'; btn.textContent = 'Cut!'; pos2 = 0; stream(); });
+  }
+  function stream() {
+    if (state !== 'stream') return;
+    speed = Math.min(1.4, speed + .003); pos2 += speed;
+    cards.forEach(function (c, i) { var x = ((i * 9 - pos2) % 108 + 108) % 108 - 4; c.style.left = x + '%'; c.style.transform = 'rotateZ(' + ((x - 50) / 4) + 'deg)'; });
+    raf = requestAnimationFrame(stream);
+  }
+  function cutB() {
+    state = 'done'; cancelAnimationFrame(raf);
+    var best = null, bd = 99; cards.forEach(function (c) { var d = Math.abs(parseFloat(c.style.left) - 50); if (d < bd) { bd = d; best = c; } });
+    var sl = document.getElementById('sl'); sl.classList.add('go');
+    best.style.transition = ''; setTimeout(function () { best.style.transform = ''; win(best); }, 200);
+  }
+  function win(c) {
+    state = 'done'; cancelAnimationFrame(raf);
+    cards.forEach(function (x) { if (x !== c) x.classList.add('lost'); x.classList.remove('hot'); });
+    c.classList.add('won'); say.innerHTML = 'Got it: <b>' + NAME[c.dataset.a] + '</b>'; btn.textContent = 'Again ›';
+  }
+  function act() {
+    if (state === 'idle' || state === 'done') { state = 'deal'; btn.textContent = '…'; (look === 'A' ? dealA : dealB)(); }
+    else if (state === 'spin') { state = 'coast'; if (RM.matches) { cards.forEach(function () {}); win(cards[order[Math.floor(Math.random() * 12)]]); } }
+    else if (state === 'stream') cutB();
+  }
+  btn.addEventListener('click', act);
+  F.addEventListener('click', function (e) { if (e.target === btn) return; var c = e.target.closest('.card'); if (RM.matches && c && state === 'spin') return win(c); if (state === 'spin' || state === 'stream') act(); });
+  F.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+  document.getElementById('cL').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); look = b.dataset.v; cancelAnimationFrame(raf); state = 'idle'; stage.innerHTML = ''; say.textContent = ''; btn.textContent = 'Deal ›'; });
+})();
+</script>
+</body>
+</html>

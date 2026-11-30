@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Hour Ends</title>
+<!-- DESIGN MOCKUP ONLY (Nov 30 2026). Demo 126, animation. The other end of the Dark Hour: the moment it lets go after a
+     night in the Well and the party walks out into ordinary time. Today the night just ends on a results screen and the dorm.
+     Two ways for the red to leave: A the clock hand sweeps ordinary colour back round the screen, B the red rinses down and
+     away like water. Either can show the party walking home (their walk frames from the Well) and the clocks starting again.
+     Spoiler-free: a street, a clock, sprites. Art used as itself: the dorm street at night, walk frames. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.lay { position: absolute; inset: 0; }
+.lay img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.norm img { filter: brightness(.6) saturate(.85); }
+.red img { filter: brightness(.38) sepia(1) hue-rotate(-50deg) saturate(4.5); }
+.red::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(215, 16, 44, .15), rgba(10, 3, 4, .6)); }
+.red { clip-path: none; }
+.clk { position: absolute; z-index: 10; left: 50%; top: 6cqh; transform: translateX(-50%); font: italic 900 7cqh/1 var(--loud); color: var(--red2); text-shadow: 0 0 2cqh var(--red); transition: color .6s, text-shadow .6s; }
+.clk.go { color: var(--bone); text-shadow: .4cqh .4cqh 0 var(--clot); }
+.hand { position: absolute; z-index: 9; left: 50%; top: 50%; width: .8cqh; height: 120cqh; margin-left: -.4cqh; background: var(--bone); transform-origin: 50% 100%; translate: 0 -100%; box-shadow: 0 0 2cqh var(--bone); opacity: 0; }
+.party { position: absolute; z-index: 8; bottom: 8cqh; left: 0; right: 0; height: 26cqh; }
+.party i { position: absolute; bottom: 0; height: 26cqh; aspect-ratio: 419 / 524; background-size: contain; background-repeat: no-repeat; background-position: 50% 100%; filter: drop-shadow(0 .5cqh .5cqh rgba(0, 0, 0, .7)); }
+.sum { position: absolute; z-index: 11; left: 3cqw; bottom: 4cqh; padding: 1.4cqh 2cqw; background: rgba(10, 3, 4, .85); border-left: .5cqh solid var(--red); font: italic 800 2.2cqh/1.4 var(--loud); letter-spacing: .1em; text-transform: uppercase; opacity: 0; transition: opacity .5s; }
+.sum.on { opacity: 1; } .sum b { color: var(--red2); }
+.btn { position: absolute; z-index: 25; right: 2.4cqw; top: 3cqh; padding: 1.2cqh 2cqw; background: var(--red); color: var(--ink); font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 126 · animation</span>
+  <h1>The hour <span>ends</span></h1>
+  <p>After the Well: the red lets go, the clocks start again and the party walks home through a city that never noticed.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F">
+    <div class="lay norm"><img alt="" src="../../assets/femc/bg/eqx-dorm-street-night.webp"></div>
+    <div class="lay red" id="red"><img alt="" src="../../assets/femc/bg/eqx-dorm-street-night.webp"></div>
+    <i class="hand" id="hand"></i>
+    <div class="party" id="party"></div>
+    <span class="clk" id="clk">0:00:00</span>
+    <div class="sum" id="sum">Back at the dorm <b>0:00:01</b> · 6 floors · nobody hurt</div>
+    <button class="btn" id="go" type="button">The hour ends ›</button>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cL"><span class="lbl">Look</span>
+    <button type="button" data-v="A" aria-pressed="true">A · The hand sweeps</button><button type="button" data-v="B" aria-pressed="false">B · It rinses away</button></div>
+  <div class="ctrl" id="cP"><span class="lbl">Party</span>
+    <button type="button" data-v="1" aria-pressed="true">Walk home</button><button type="button" data-v="0" aria-pressed="false">No sprites</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <ul>
+      <li><b class="opt">A</b><strong>The hand sweeps.</strong> A bone clock hand swings once round from twelve and ordinary colour comes back behind it, like the Dark Hour being wound off. The clock unfreezes: 0:00:00, 0:00:01, 0:00:02.</li>
+      <li><b class="opt">B</b><strong>It rinses away.</strong> The red drains down the screen from the top like water off glass, leaving the normal street; the clock starts at the same moment.</li>
+    </ul>
+    <p>With <strong>Walk home</strong>, tonight's party trots across the bottom in their Well walk frames, then a small line sums up the night. About three seconds; click skips.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none needed (the street, the walk frames exist). Optional (2-3): a "walking home" street painted wide for a side-on walk, at night, in normal colour and a red version.</p>
+    <p><strong>Code: small.</strong> Equinox only, between a night's last fight and the dorm (where ui.js returns from the Well); the party and the floors come from the night's result.</p>
+    <p class="ask"><strong>Questions for Kat:</strong> A or B? Every night, or only nights you went deep (or with someone new)?</p>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), red = document.getElementById('red'), hand = document.getElementById('hand'), party = document.getElementById('party'), clk = document.getElementById('clk'), sum = document.getElementById('sum'), go = document.getElementById('go');
+  var RM = matchMedia('(prefers-reduced-motion: reduce)'), look = 'A', walk = 1, run = 0, raf, ti;
+  var WHO = ['solar', 'haechan', 'hanni', 'akihiko'];
+  function reset() { run++; cancelAnimationFrame(raf); clearInterval(ti); red.style.clipPath = 'none'; red.style.maskImage = red.style.webkitMaskImage = ''; hand.style.opacity = 0; party.innerHTML = ''; clk.className = 'clk'; clk.textContent = '0:00:00'; sum.classList.remove('on'); go.textContent = 'The hour ends ›'; }
+  function sweep(k) { var a = k * 360; var pts = ['50% 50%', '50% -50%']; for (var d = 0; d <= a; d += 10) { var r = (d - 90) * Math.PI / 180; pts.push((50 + Math.cos(r) * 150) + '% ' + (50 + Math.sin(r) * 150) + '%'); }
+    var r2 = (a - 90) * Math.PI / 180; pts.push((50 + Math.cos(r2) * 150) + '% ' + (50 + Math.sin(r2) * 150) + '%');
+    red.style.clipPath = k >= 1 ? 'inset(100%)' : 'polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, ' + pts.join(',') + ', 50% 50%)'; hand.style.transform = 'rotate(' + a + 'deg)'; }
+  function play() {
+    reset(); var r = run; go.textContent = 'Reset'; var t0 = performance.now(), dur = RM.matches ? 50 : 1600;
+    if (look === 'A') hand.style.opacity = 1;
+    setTimeout(function () { clk.classList.add('go'); var s = 0; ti = setInterval(function () { clk.textContent = '0:00:' + String(++s).padStart(2, '0'); }, 1000); }, RM.matches ? 0 : 300);
+    if (walk) { party.innerHTML = WHO.map(function (w, i) { return '<i data-w="' + w + '" style="left:' + (-10 - i * 9) + 'cqw"></i>'; }).join(''); }
+    var sp = [].slice.call(party.children);
+    (function step(t) {
+      if (r !== run) return; var k = Math.min(1, (t - t0) / dur);
+      if (look === 'A') sweep(k); else { var m = 'linear-gradient(transparent ' + (k * 120 - 20) + '%, #000 ' + (k * 120) + '%)'; red.style.maskImage = red.style.webkitMaskImage = m; }
+      var w = (t - t0) / 3200;
+      sp.forEach(function (s, i) { s.style.left = (-10 - i * 9 + w * 110) + 'cqw'; s.style.backgroundImage = 'url(../../assets/femc/equinox/art/walk/' + s.dataset.w + '-walk-' + (Math.floor(t / 120 + i * 2) % 6) + '.webp)'; });
+      if (k >= 1) { hand.style.opacity = 0; if (look === 'B') red.style.clipPath = 'inset(100%)'; }
+      if (k >= 1 && (!walk || w > 1.1)) { sum.classList.add('on'); return; }
+      raf = requestAnimationFrame(step);
+    })(t0);
+  }
+  go.addEventListener('click', function () { if (go.textContent === 'Reset') reset(); else play(); });
+  function group(id, set) { var g = document.getElementById(id); g.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); set(b.dataset.v); reset(); }); }
+  group('cL', function (v) { look = v; }); group('cP', function (v) { walk = +v; });
+})();
+</script>
+</body>
+</html>

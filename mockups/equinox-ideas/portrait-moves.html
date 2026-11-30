@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portrait Moves</title>
+<!-- DESIGN MOCKUP ONLY (Nov 30 2026). Demo 119, animation. How the faces in a conversation move. Today scene.js place()
+     stands each portrait on the bottom edge and swaps the picture when the expression changes; the speaker isn't marked
+     beyond the name plate. Three ways to make the faces act: A lively (speaker steps up, listener dims, each emotion has a little
+     move), B breathing (quiet idle breath, soft crossfades), C cut-ins (a strong beat gets a slanted close-up panel, P5 style).
+     The lines are samples written for this page, not story. Art used as itself: Solar's and Haechan's Equinox faces. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.55) saturate(.8); }
+.por { position: absolute; bottom: 0; height: 78cqh; transform-origin: 50% 100%; transition: filter .3s, transform .35s var(--spring), opacity .3s; }
+.por img { height: 100%; display: block; }
+.por img.next { position: absolute; left: 0; top: 0; opacity: 0; }
+.por.l { left: 4cqw; } .por.r { right: 4cqw; } .por.r img { transform: scaleX(-1); }
+.box { position: absolute; z-index: 10; left: 18cqw; right: 18cqw; bottom: 4cqh; padding: 2cqh 2.4cqw 2.4cqh; background: rgba(10, 3, 4, .92); border-left: .5cqh solid var(--red); font: 500 2.7cqh/1.4 var(--body); min-height: 15cqh; }
+.box b { display: inline-block; margin-bottom: .8cqh; padding: .3cqh 1cqw; background: var(--bone); color: var(--ink); font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; transform: skewX(-12deg); }
+.box small { position: absolute; right: 1.4cqw; bottom: 1cqh; font: 600 1.4cqh/1 var(--body); letter-spacing: .3em; color: var(--ash); text-transform: uppercase; }
+/* A lively */
+.A .por { filter: brightness(.45) saturate(.6); transform: scale(.96); }
+.A .por.on { filter: none; transform: scale(1.02) translateY(-1cqh); }
+.A .por.e-surprised, .A .por.e-slight-surprise { animation: hop .4s var(--spring); }
+.A .por.e-sad { animation: sink .7s var(--swing); }
+.A .por.e-flustered, .A .por.e-blushing { animation: jit .4s steps(4); }
+.A .por.e-angry, .A .por.e-serious { animation: lean .4s var(--spring); }
+.A .por.e-happy, .A .por.e-smirk { animation: bob .5s var(--spring); }
+@keyframes hop { 30% { transform: scale(1.02) translateY(-5cqh); } }
+@keyframes sink { 50% { transform: scale(1.02) translateY(2cqh); } }
+@keyframes jit { 25% { transform: scale(1.02) translateX(-.6cqw); } 75% { transform: scale(1.02) translateX(.6cqw); } }
+@keyframes lean { 40% { transform: scale(1.08) translateY(-1cqh); } }
+@keyframes bob { 40% { transform: scale(1.02) translateY(-2.5cqh) rotate(-1deg); } }
+/* B breathing */
+.B .por img { animation: breath 4.2s ease-in-out infinite; transform-origin: 50% 100%; }
+.B .por.r img { animation-name: breathR; animation-delay: -1.6s; }
+@keyframes breath { 50% { transform: scaleY(1.012) translateY(-.2cqh); } }
+@keyframes breathR { 0%, 100% { transform: scaleX(-1); } 50% { transform: scaleX(-1) scaleY(1.012) translateY(-.2cqh); } }
+.B .por:not(.on) { filter: brightness(.75); }
+.B .por img.next { transition: opacity .45s; }
+/* C cut-ins */
+.C .por:not(.on) { filter: brightness(.5); }
+.cut { position: absolute; z-index: 8; top: 10cqh; width: 46cqw; height: 34cqh; overflow: hidden; background: var(--red); clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%); display: none; }
+.cut.on { display: block; animation: cut 1.4s var(--swing) forwards; }
+.cut.lft { left: 6cqw; } .cut.rgt { right: 6cqw; }
+.cut img { position: absolute; left: 50%; top: -10cqh; height: 80cqh; transform: translateX(-50%); }
+.cut.rgt img { transform: translateX(-50%) scaleX(-1); }
+.cut::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-60deg, transparent 0 1.6cqh, rgba(10, 3, 4, .25) 1.6cqh 1.9cqh); }
+@keyframes cut { 0% { transform: translateX(-60cqw); } 18%, 78% { transform: none; } 100% { transform: translateX(60cqw); opacity: 0; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 119 · animation</span>
+  <h1>Portrait <span>moves</span></h1>
+  <p>Faces that act. Click through a short sample exchange and watch who's talking, how each feeling lands, and (C) when a beat gets its own close-up.</p>
+</header>
+<main class="wrap">
+  <div class="frame A" id="F" tabindex="0" aria-label="A sample conversation. Click to go on.">
+    <img class="bg" alt="" src="../../assets/femc/bg/eqx-iwatodaidorm-livingroom-night.webp">
+    <div class="por l" id="pS"><img alt="Solar" src="../../assets/femc/portraits/solar-equinox/neutral.webp"></div>
+    <div class="por r" id="pH"><img alt="Haechan" src="../../assets/femc/portraits/haechan-equinox/neutral.webp"></div>
+    <div class="cut" id="cut"><img alt=""></div>
+    <div class="box" id="box"></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cL"><span class="lbl">Look</span>
+    <button type="button" data-v="A" aria-pressed="true">A · Lively</button><button type="button" data-v="B" aria-pressed="false">B · Breathing</button><button type="button" data-v="C" aria-pressed="false">C · Cut-ins</button></div>
+  <div class="ctrl"><button type="button" id="next">Next line ›</button><button type="button" id="restart">Start over</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <ul>
+      <li><b class="opt">A</b><strong>Lively.</strong> The speaker steps up a touch and lights up, the listener dims back. Each feeling has a move: surprised hops, sad sinks, flustered jitters, angry/serious leans in, happy bobs. Close to P5 and Reload.</li>
+      <li><b class="opt">B</b><strong>Breathing.</strong> Quieter: both faces breathe slowly, out of step; a new expression crossfades instead of snapping; the listener only dims a little. Suits Equinox's slower, eerier scenes.</li>
+      <li><b class="opt">C</b><strong>Cut-ins.</strong> A plus: a line marked as a big beat throws a slanted red close-up of the speaker's face across the top for a second. Rare, so it stays special.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none. The moves use the faces that exist. Optional later: a few "big beat" close-up paintings for C (otherwise it crops the portrait, as here).</p>
+    <p><strong>Code: small.</strong> Equinox only: a speaker class and an emotion class on the portraits scene.js already places; C reads a new optional <code>cut: true</code> on a line.</p>
+    <p class="ask"><strong>Questions for Kat:</strong> A, B or C (C includes A)? Or B in the Dark Hour and the Well, A in daylight?</p>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), box = document.getElementById('box'), cut = document.getElementById('cut'), P = { s: document.getElementById('pS'), h: document.getElementById('pH') };
+  var DIR = { s: 'solar-equinox', h: 'haechan-equinox' }, NM = { s: 'Solar', h: 'Haechan' };
+  var L = [
+    ['h', 'smirk', 'You bought the melon soda again. On purpose. With your own money.'],
+    ['s', 'serious', 'It was the only button that lit up.'],
+    ['h', 'surprised', 'Solar. The machine was unplugged.', 1],
+    ['s', 'surprised', 'Then why is it cold?'],
+    ['h', 'sad', 'Okay, I hate that. I hate that a lot.'],
+    ['s', 'happy', 'You can have half.'],
+    ['h', 'flustered', 'I am not drinking the haunted soda.'],
+    ['h', 'blushing', '…Give it here.', 1]
+  ];
+  var i = -1, look = 'A';
+  function face(w, e) {
+    var p = P[w], cur = p.querySelector('img:not(.next)'), src = '../../assets/femc/portraits/' + DIR[w] + '/' + e + '.webp';
+    if (cur.getAttribute('src') === src) return;
+    if (look === 'B') { var n = cur.cloneNode(); n.className = 'next'; n.src = src; p.appendChild(n); requestAnimationFrame(function () { n.style.opacity = 1; }); setTimeout(function () { cur.remove(); n.className = ''; n.style.opacity = ''; }, 460); }
+    else cur.src = src;
+  }
+  function show() {
+    var l = L[i]; if (!l) return;
+    Object.keys(P).forEach(function (k) { P[k].className = 'por ' + (k === 's' ? 'l' : 'r') + (k === l[0] ? ' on' : ''); });
+    face(l[0], l[1]); void P[l[0]].offsetWidth; P[l[0]].classList.add('e-' + l[1]);
+    box.innerHTML = '<b>' + NM[l[0]] + '</b><br>' + l[2] + '<small>' + (i + 1) + ' / ' + L.length + '</small>';
+    cut.className = 'cut';
+    if (look === 'C' && l[3]) { cut.querySelector('img').src = '../../assets/femc/portraits/' + DIR[l[0]] + '/' + l[1] + '.webp'; void cut.offsetWidth; cut.className = 'cut on ' + (l[0] === 's' ? 'lft' : 'rgt'); }
+  }
+  function next() { if (i < L.length - 1) { i++; show(); } }
+  function restart() { i = -1; face('s', 'neutral'); face('h', 'neutral'); next(); }
+  F.addEventListener('click', next); F.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } });
+  document.getElementById('next').onclick = next; document.getElementById('restart').onclick = restart;
+  document.getElementById('cL').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); look = b.dataset.v; F.className = 'frame ' + look + (look === 'C' ? ' A' : ''); restart(); });
+  restart();
+})();
+</script>
+</body>
+</html>

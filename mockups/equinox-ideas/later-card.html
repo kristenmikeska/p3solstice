@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Later That Night</title>
+<!-- DESIGN MOCKUP ONLY (Nov 30 2026). Demo 120, animation. The jumps inside a scene: "Later that night", "Twenty minutes
+     later", "Meanwhile". Today a scene break ({ place, time, bg } in scene.js) fades to black and back, and the time is only in
+     the corner tag. Three short interstitials for the jump itself. Art used as itself: Equinox backgrounds. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.55) saturate(.8); transition: opacity .6s; }
+.bg.b2 { opacity: 0; } .frame.swap .bg.b2 { opacity: 1; } .frame.swap .bg.b1 { opacity: 0; }
+.ov { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
+/* A clock jump */
+.ja .veil { position: absolute; inset: 0; background: rgba(10, 3, 4, .82); animation: fade .3s both; }
+.ja.out .veil { animation: fade .4s reverse forwards; }
+.ja .dial { position: absolute; left: 50%; top: 42%; width: 22cqh; height: 22cqh; margin: -11cqh; border-radius: 50%; border: .5cqh solid var(--bone); animation: pop .4s var(--spring) both; }
+.ja .dial::before { content: ""; position: absolute; left: 50%; top: 50%; width: .6cqh; height: 7cqh; margin-left: -.3cqh; background: var(--bone); transform-origin: 50% 100%; translate: 0 -100%; transform: rotate(var(--h)); transition: transform .9s var(--tick); }
+.ja .dial::after { content: ""; position: absolute; left: 50%; top: 50%; width: .5cqh; height: 9.5cqh; margin-left: -.25cqh; background: var(--red2); transform-origin: 50% 100%; translate: 0 -100%; transform: rotate(var(--m)); transition: transform .9s var(--tick); }
+.ja .w { position: absolute; left: 0; right: 0; top: 60%; text-align: center; font: italic 900 6cqh/1 var(--loud); text-transform: uppercase; letter-spacing: .02em; animation: up .4s .5s var(--spring) both; }
+.ja.out .dial, .ja.out .w { animation: fade .3s reverse forwards; }
+@keyframes pop { from { transform: scale(0); } }
+@keyframes up { from { opacity: 0; transform: translateY(2cqh); } }
+@keyframes fade { from { opacity: 0; } }
+/* B the line */
+.jb { background: var(--ink); animation: fade .25s both; }
+.jb.out { animation: fade .5s reverse forwards; }
+.jb .ln { position: absolute; left: 10cqw; right: 10cqw; top: 54%; height: .4cqh; background: var(--red); transform: scaleX(0); transform-origin: 0 50%; animation: line .7s .1s var(--swing) forwards; }
+@keyframes line { to { transform: scaleX(1); } }
+.jb .w { position: absolute; left: 10cqw; bottom: 47%; font: italic 800 4.6cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; clip-path: inset(0 100% 0 0); animation: write .9s .5s steps(24) forwards; }
+.jb .s { position: absolute; right: 10cqw; top: 57%; font: 600 2cqh/1 var(--body); letter-spacing: .2em; color: var(--ash); text-transform: uppercase; animation: fade .4s 1.2s both; }
+@keyframes write { to { clip-path: inset(0 0 0 0); } }
+/* C blinds */
+.jc i { position: absolute; left: 0; right: 0; height: 12.6%; background: var(--ink); transform: scaleY(0); animation: blind .35s var(--swing) forwards; }
+.jc.out i { animation: unblind .35s var(--swing) forwards; }
+@keyframes blind { to { transform: scaleY(1.02); } }
+@keyframes unblind { from { transform: scaleY(1.02); } to { transform: scaleY(0); } }
+.jc .w { position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-50%, -50%) skewX(-10deg); padding: 1cqh 3cqw; background: var(--red); color: var(--ink); font: italic 900 5cqh/1 var(--loud); text-transform: uppercase; white-space: nowrap; animation: pop .35s .4s cubic-bezier(.2, 1.5, .4, 1) both; }
+.jc.out .w { animation: fade .2s reverse forwards; }
+.tag { position: absolute; z-index: 5; left: 2.4cqw; top: 3cqh; padding: .6cqh 1.2cqw; background: var(--ink); transform: skewX(-14deg); box-shadow: .5cqh .5cqh 0 rgba(215, 16, 44, .55); font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; color: var(--red2); }
+.btn { position: absolute; z-index: 25; right: 2.4cqw; bottom: 3cqh; padding: 1.2cqh 2cqw; background: var(--red); color: var(--ink); font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 120 · animation</span>
+  <h1>Later <span>that night</span></h1>
+  <p>The little card for a jump in time inside a scene. One or two seconds, click to skip.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F">
+    <img class="bg b1" id="b1" alt="" src="../../assets/femc/bg/eqx-iwatodaidorm-livingroom.webp">
+    <img class="bg b2" id="b2" alt="" src="../../assets/femc/bg/eqx-iwatodaidorm-livingroom-night.webp">
+    <span class="tag" id="tag">Evening · Iwatodai Dorm</span>
+    <div class="ov" id="ov"></div>
+    <button class="btn" id="go" type="button">Jump ›</button>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cL"><span class="lbl">Look</span>
+    <button type="button" data-v="A" aria-pressed="true">A · The clock jumps</button><button type="button" data-v="B" aria-pressed="false">B · The line</button><button type="button" data-v="C" aria-pressed="false">C · Blinds</button></div>
+  <div class="ctrl" id="cJ"><span class="lbl">Jump</span>
+    <button type="button" data-v="0" aria-pressed="true">Later that night</button><button type="button" data-v="1" aria-pressed="false">Twenty minutes later</button><button type="button" data-v="2" aria-pressed="false">The next morning</button><button type="button" data-v="3" aria-pressed="false">Meanwhile</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <ul>
+      <li><b class="opt">A</b><strong>The clock jumps.</strong> The room dims, a small clock face pops up and its hands spin forward by exactly the gap, the words rise under it, the new room fades in. "Meanwhile" just ticks once.</li>
+      <li><b class="opt">B</b><strong>The line.</strong> Black, a red line draws across, the words are typed along it, the new time and place in small type under. Literary, like a novel's section break.</li>
+      <li><b class="opt">C</b><strong>Blinds.</strong> Eight black slats snap shut, a red slanted tag with the words, slats open on the new room. Quick and punchy, P5-ish.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none.</p>
+    <p><strong>Code: small.</strong> A new optional line, <code>{ later: 'Later that night' }</code> (or read from a scene break's <code>time</code> when the place stays the same), Equinox only. Writers mark the jumps; nothing plays unless marked.</p>
+    <p class="ask"><strong>Questions for Kat:</strong> A, B or C? Should every same-place time change get one automatically, or only lines a writer marks?</p>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), ov = document.getElementById('ov'), b1 = document.getElementById('b1'), b2 = document.getElementById('b2'), tag = document.getElementById('tag'), go = document.getElementById('go');
+  var RM = matchMedia('(prefers-reduced-motion: reduce)');
+  var J = [
+    { w: 'Later that night', a: 'eqx-iwatodaidorm-livingroom', b: 'eqx-iwatodaidorm-livingroom-night', t0: 'Evening · Iwatodai Dorm', t1: 'Late Night · Iwatodai Dorm', from: [7, 0], to: [11, 40] },
+    { w: 'Twenty minutes later', a: 'eqx-hagakure-ramen', b: 'eqx-hagakure-ramen', t0: 'Evening · Hagakure', t1: 'Evening · Hagakure', from: [6, 10], to: [6, 30] },
+    { w: 'The next morning', a: 'eqx-solar-dormroom-night', b: 'eqx-solar-dormroom-day', t0: 'Late Night · Solar\'s room', t1: 'Early Morning · Solar\'s room', from: [11, 50], to: [6, 45] },
+    { w: 'Meanwhile', a: 'eqx-paulownia-mall', b: 'eqx-gekkoukan-rooftop-night', t0: 'Evening · Paulownia Mall', t1: 'Evening · Gekkoukan rooftop', from: [7, 30], to: [7, 30] }
+  ];
+  var look = 'A', j = 0, busy = false, skip = null;
+  function wait(ms) { return new Promise(function (r) { var t = setTimeout(r, RM.matches ? 60 : ms); skip = function () { clearTimeout(t); r(); }; }); }
+  function ang(h, m) { return { h: (h % 12) * 30 + m / 2, m: m * 6 }; }
+  function setup() { var x = J[j]; F.classList.remove('swap'); b1.src = '../../assets/femc/bg/' + x.a + '.webp'; b2.src = '../../assets/femc/bg/' + x.b + '.webp'; tag.textContent = x.t0; ov.innerHTML = ''; ov.className = 'ov'; go.textContent = 'Jump ›'; busy = false; }
+  function play() {
+    if (busy) { skip && skip(); return; } busy = true; var x = J[j];
+    if (go.textContent !== 'Jump ›') { setup(); busy = true; }
+    var p;
+    if (look === 'A') {
+      var a0 = ang(x.from[0], x.from[1]), a1 = ang(x.to[0], x.to[1]); var turns = x.w === 'Meanwhile' ? 0 : (x.to[0] < x.from[0] ? 12 : 0);
+      var dm = a0.m + ((x.to[0] + turns - x.from[0]) * 60 + x.to[1] - x.from[1]) * 6, dh = a0.h + ((x.to[0] + turns - x.from[0]) * 60 + x.to[1] - x.from[1]) / 2;
+      if (x.w === 'Meanwhile') dm = a0.m + 360;
+      ov.className = 'ov ja'; ov.innerHTML = '<i class="veil"></i><i class="dial" style="--h:' + a0.h + 'deg;--m:' + a0.m + 'deg"></i><div class="w">' + x.w + '</div>';
+      var d = ov.querySelector('.dial');
+      p = wait(450).then(function () { d.style.setProperty('--h', dh + 'deg'); d.style.setProperty('--m', dm + 'deg'); F.classList.add('swap'); tag.textContent = x.t1; return wait(1400); })
+        .then(function () { ov.classList.add('out'); return wait(400); });
+    } else if (look === 'B') {
+      ov.className = 'ov jb'; ov.innerHTML = '<i class="ln"></i><div class="w">' + x.w + '</div><div class="s">' + x.t1 + '</div>';
+      p = wait(300).then(function () { F.classList.add('swap'); tag.textContent = x.t1; return wait(1900); }).then(function () { ov.classList.add('out'); return wait(500); });
+    } else {
+      var s = ''; for (var i = 0; i < 8; i++) s += '<i style="top:' + (i * 12.5) + '%;animation-delay:' + (i * .03) + 's"></i>'; ov.className = 'ov jc'; ov.innerHTML = s + '<div class="w">' + x.w + '</div>';
+      p = wait(400).then(function () { F.classList.add('swap'); tag.textContent = x.t1; return wait(1100); }).then(function () { ov.classList.add('out'); return wait(400); });
+    }
+    p.then(function () { ov.innerHTML = ''; busy = false; go.textContent = 'Again ›'; });
+  }
+  go.addEventListener('click', function (e) { e.stopPropagation(); play(); });
+  F.addEventListener('click', function () { if (busy && skip) skip(); });
+  function group(id, set) { var g = document.getElementById(id); g.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); set(b.dataset.v); setup(); }); }
+  group('cL', function (v) { look = v; }); group('cJ', function (v) { j = +v; });
+  setup();
+})();
+</script>
+</body>
+</html>

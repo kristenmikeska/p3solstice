@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Small News</title>
+<!-- DESIGN MOCKUP ONLY (Nov 30 2026). The little notices in the field: a social stat rising, an item obtained, a text
+     arriving on the flip phone, a link ready to rank up. Today these are plain toasts (ui.js flushToasts). Two Equinox looks
+     and a queue so several can arrive at once. Names and items are samples. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.6) saturate(.8); }
+.stack { position: absolute; z-index: 20; right: 2.4cqw; top: 6cqh; display: flex; flex-direction: column; align-items: flex-end; gap: 1.2cqh; width: 40cqw; }
+.t { position: relative; display: flex; align-items: center; gap: 1.2cqw; transition: transform .45s var(--spring), opacity .3s, margin .35s; }
+.t .ic { flex: none; width: 6cqh; height: 6cqh; display: grid; place-items: center; }
+.t .ic svg { width: 80%; height: 80%; }
+.t .ic svg * { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.t .ic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; }
+.t .tx b { display: block; font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; }
+.t .tx span { font: 500 1.9cqh/1.25 var(--body); color: #e4d6d0; }
+.t.in { animation: tin .5s var(--spring) both; } .t.out { opacity: 0; transform: translateX(6cqw); }
+
+/* A · Torn tag: a strip of bone paper torn at the left, a red stamp for the icon, slides in tilted */
+.A .t { padding: 1.1cqh 1.8cqw 1.1cqh 1cqw; background: var(--bone); color: var(--ink); clip-path: polygon(2% 0, 100% 0, 100% 100%, 0 100%, 1.4% 78%, 0 58%, 1.8% 36%, 0 16%); transform: rotate(-1.5deg); box-shadow: .8cqh .8cqh 0 rgba(0,0,0,.5); }
+.A .t:nth-child(even) { transform: rotate(1deg); }
+.A .t .ic { background: var(--red); color: var(--bone); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.A .t .tx span { color: #4a2a28; }
+.A .t.k-text .ic { background: var(--ink); }
+@keyframes tin { 0% { opacity: 0; transform: translateX(12cqw) rotate(6deg); } 100% { opacity: 1; } }
+/* B · Blood slash: a dark plate with a red slash wiping through, the word punched big */
+.B .t { padding: 1cqh 2cqw 1cqh 1.2cqw; background: rgba(10,3,4,.92); color: var(--bone); border-left: .5cqh solid var(--red); clip-path: polygon(0 0, 100% 0, 96% 100%, 0 100%); overflow: hidden; }
+.B .t::after { content: ""; position: absolute; left: 0; right: 0; top: 40%; height: 22%; background: var(--red); transform: skewX(-30deg) translateX(-110%); animation: wipe .7s var(--swing) .1s both; mix-blend-mode: screen; }
+@keyframes wipe { 60% { transform: skewX(-30deg) translateX(0); } 100% { transform: skewX(-30deg) translateX(110%); } }
+.B .t .ic { color: var(--red2); border: .25cqh solid var(--crim); border-radius: 50%; }
+.B .t .tx b { color: var(--red2); }
+.B .t.k-link .tx b { color: var(--bone); text-shadow: .3cqh .3cqh 0 var(--crim); }
+
+/* The flip phone: buzzes in the corner when a text lands */
+.phone { position: absolute; z-index: 18; left: 3cqw; bottom: 4cqh; width: 7cqh; opacity: .9; transition: transform .3s; }
+.phone svg { width: 100%; } .phone.buzz { animation: buzz .5s 3; }
+@keyframes buzz { 20% { transform: translate(-.4cqh, 0) rotate(-6deg); } 40% { transform: translate(.4cqh, 0) rotate(6deg); } 60% { transform: translate(-.3cqh, 0) rotate(-4deg); } 80% { transform: rotate(3deg); } }
+.phone .lit { fill: var(--blood); transition: fill .2s; } .phone.buzz .lit { fill: var(--red); }
+@media (max-width: 720px) { .stack { width: 88cqw; top: 4cqh; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=5#new">‹ All demos</a>
+  <span class="kick">Equinox · UI · notifications</span>
+  <h1>Small <span>news</span></h1>
+  <p>The little notices that pop up while you walk around: a stat rising, an item picked up, a text landing on the flip phone, a link ready to rank up. Fire them one at a time or all at once to see how they stack and leave.</p>
+</header>
+<main class="wrap">
+  <div class="frame A" id="F" aria-label="Notification mockup">
+    <img class="bg" alt="" src="../../assets/femc/bg/eqx-iwatodai-strip-rain.webp">
+    <div class="stack" id="stack" aria-live="polite"></div>
+    <div class="phone" id="phone" aria-hidden="true"><svg viewBox="0 0 40 70"><rect x="4" y="2" width="32" height="66" rx="6" fill="#120406" stroke="#8f0b1f" stroke-width="2"/><rect class="lit" x="9" y="8" width="22" height="16" rx="2"/><circle cx="20" cy="48" r="5" fill="none" stroke="#9a7f7c" stroke-width="1.5"/></svg></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cStyle"><span class="lbl">Look</span>
+    <button type="button" data-s="A" aria-pressed="true">A · Torn tag</button><button type="button" data-s="B">B · Blood slash</button>
+  </div>
+  <div class="ctrl" id="cFire"><span class="lbl">Fire</span>
+    <button type="button" data-k="stat">Stat up</button><button type="button" data-k="item">Item</button><button type="button" data-k="text">Text</button><button type="button" data-k="link">Link ready</button><button type="button" data-k="all">All four</button>
+  </div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <ul>
+      <li><b class="opt">A</b><strong>Torn tag.</strong> Each notice is a strip of bone paper torn on one side with a red stamp for its icon, slapped on a little crooked. Reads like the ledger and the town card.</li>
+      <li><b class="opt">B</b><strong>Blood slash.</strong> A dark plate with a red slash wiping through as it lands, the word in red. Closer to the battle screens.</li>
+    </ul>
+    <p>Both: notices stack top right (top on phones), the newest pushes the others down, each leaves after a few seconds, at most four at once. A text also buzzes the flip phone in the corner. Reduced motion: they fade in and out.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none needed (icons are drawn; a text uses the sender's portrait). Optional, art to make: 1 small painted flip-phone corner icon, closed and open.</p>
+    <p><strong>Code:</strong> small. An Equinox restyle of the toasts the game already sends, plus the phone buzz.</p>
+    <p class="ask"><strong>Questions for you:</strong> A or B? Top right, or bottom left near the phone? Should a text show the first words of the message, or only who it's from?</p>
+  </div>
+</section>
+<script>
+(function () {
+  'use strict';
+  var F = document.getElementById('F'), stack = document.getElementById('stack'), phone = document.getElementById('phone');
+  var SVG = {
+    stat: '<svg viewBox="0 0 24 24"><path d="M4 18l6-6 4 4 6-8M15 8h5v5"/></svg>',
+    item: '<svg viewBox="0 0 24 24"><path d="M4 9h16v11H4zM2 6h20v3H2zM12 6v14M12 6c-2-4-6-4-6-1s4 1 6 1c2 0 6 2 6-1s-4-3-6 1"/></svg>',
+    link: '<svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg>'
+  };
+  var STATS = [['Charm rose', 'Solar feels a little more noticed.'], ['Courage rose', 'Something about tonight took nerve.'], ['Knowledge rose', 'The notes are starting to stick.']];
+  var ITEMS = [['Obtained', 'Umbrella keychain ×1'], ['Obtained', 'Bead ×2'], ['Obtained', 'Vending machine fortune']];
+  var TEXTS = [['haechan', 'Haechan', 'are you outside or are you being dramatic in the rain'], ['hanni', 'Hanni', 'did you see the sky. look up'], ['jungwon', 'Jungwon', 'Library tomorrow? I saved a table.']];
+  var LINKS = [['Yukari', 'Lovers · ready to rank up'], ['Junpei', 'Magician · ready to rank up']];
+  var n = 0;
+  function make(k) {
+    var i = n++, h, cls = 'k-' + k;
+    if (k === 'stat') { var s = STATS[i % 3]; h = '<span class="ic">' + SVG.stat + '</span><span class="tx"><b>' + s[0] + '</b><span>' + s[1] + '</span></span>'; }
+    if (k === 'item') { var it = ITEMS[i % 3]; h = '<span class="ic">' + SVG.item + '</span><span class="tx"><b>' + it[0] + '</b><span>' + it[1] + '</span></span>'; }
+    if (k === 'text') { var t = TEXTS[i % 3]; h = '<span class="ic"><img alt="" src="../../assets/femc/portraits/' + t[0] + '-equinox/neutral.webp"></span><span class="tx"><b>' + t[1] + '</b><span>' + t[2] + '</span></span>';
+      phone.classList.remove('buzz'); void phone.offsetWidth; phone.classList.add('buzz'); }
+    if (k === 'link') { var l = LINKS[i % 2]; h = '<span class="ic">' + SVG.link + '</span><span class="tx"><b>' + l[0] + '</b><span>' + l[1] + '</span></span>'; }
+    var el = document.createElement('div'); el.className = 't in ' + cls; el.innerHTML = h;
+    stack.insertBefore(el, stack.firstChild);
+    while (stack.children.length > 4) stack.lastChild.remove();
+    setTimeout(function () { el.classList.add('out'); setTimeout(function () { el.remove(); }, 400); }, 4200);
+  }
+  document.getElementById('cFire').addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (!b) return;
+    if (b.dataset.k === 'all') ['stat', 'item', 'text', 'link'].forEach(function (k, j) { setTimeout(function () { make(k); }, j * 380); }); else make(b.dataset.k); });
+  document.getElementById('cStyle').addEventListener('click', function (e) { var b = e.target.closest('[data-s]'); if (!b) return;
+    F.className = 'frame ' + b.dataset.s; [].forEach.call(this.querySelectorAll('[data-s]'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); make('stat'); });
+  setTimeout(function () { make('text'); }, 600); setTimeout(function () { make('stat'); }, 1300);
+})();
+</script>
+</body>
+</html>

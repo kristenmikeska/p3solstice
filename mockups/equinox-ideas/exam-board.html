@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Exam Board</title>
+<!-- DESIGN MOCKUP ONLY (Nov 30 2026). Demo 122, animation. Exam results day. Today core.js examResult works out her standing
+     and the game reports it in a scene line and a toast. Two ways to make the posting a moment, like the Persona games' hallway
+     board: A the board (the list goes up, rows fill from the top, the eye hunts for her name, a red circle lands on it), B the
+     roulette (her rank spins like a slot and slams). Names other than Solar's are samples. Art used as itself: the school
+     hallway (Equinox). No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.5) saturate(.8); }
+.sheet { position: absolute; left: 50%; top: 6cqh; width: min(56cqw, 90cqh); height: 84cqh; transform: translateX(-50%) rotate(-1deg); background: var(--bone); color: var(--ink); padding: 3cqh 3cqw; box-shadow: 0 2cqh 5cqh rgba(0, 0, 0, .7); animation: pin .5s var(--spring) both; }
+@keyframes pin { from { transform: translateX(-50%) translateY(-90cqh) rotate(-8deg); } }
+.sheet::before, .sheet::after { content: ""; position: absolute; top: 1.2cqh; width: 2cqh; height: 2cqh; border-radius: 50%; background: var(--red); box-shadow: 0 .4cqh .4cqh rgba(0, 0, 0, .5); }
+.sheet::before { left: 2cqw; } .sheet::after { right: 2cqw; }
+.sheet h4 { margin: 0 0 1.6cqh; text-align: center; font: italic 900 3.4cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--crim); }
+.row { position: relative; display: flex; gap: 2cqw; padding: .55cqh 0; border-bottom: .15cqh solid #d8c9bc; font: 600 2.3cqh/1.1 var(--body); opacity: 0; }
+.row.in { animation: rowin .25s ease-out forwards; }
+@keyframes rowin { from { opacity: 0; transform: translateX(-1cqw); } to { opacity: 1; } }
+.row b { width: 3.6cqw; font: 900 2.4cqh/1.1 var(--loud); color: var(--crim); }
+.row span { flex: 1; } .row em { font: italic 800 2.2cqh/1.1 var(--loud); color: #5a3a36; }
+.row.me span { font-weight: 800; }
+.circ { position: absolute; left: -1.4cqw; right: -1cqw; top: -.6cqh; bottom: -.6cqh; pointer-events: none; }
+.circ ellipse { fill: none; stroke: var(--red); stroke-width: 2.2; stroke-dasharray: 260; stroke-dashoffset: 260; animation: draw .6s .1s ease-out forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.eye { position: absolute; z-index: 5; width: 10cqh; height: 10cqh; border-radius: 50%; border: .4cqh solid var(--red2); box-shadow: 0 0 2cqh var(--red); transition: left .35s var(--swing), top .35s var(--swing); pointer-events: none; opacity: 0; }
+.eye.on { opacity: 1; }
+.big { position: absolute; z-index: 6; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; }
+.slot { width: 30cqh; height: 26cqh; margin: 0 auto; overflow: hidden; background: var(--ink); border: .5cqh solid var(--red); box-shadow: 0 0 5cqh rgba(215, 16, 44, .5); }
+.reel span { display: block; height: 26cqh; font: italic 900 22cqh/26cqh var(--loud); color: var(--bone); }
+.big .k { font: italic 800 2.6cqh/1 var(--loud); letter-spacing: .4em; color: var(--red2); text-transform: uppercase; margin-bottom: 1.4cqh; }
+.big .of { margin-top: 1.6cqh; font: italic 900 4.4cqh/1 var(--loud); text-transform: uppercase; opacity: 0; }
+.big .of.on { animation: slam .4s cubic-bezier(.2, 1.5, .4, 1) forwards; }
+@keyframes slam { from { opacity: 0; transform: scale(1.8); } to { opacity: 1; } }
+.btn { position: absolute; z-index: 25; right: 2.4cqw; bottom: 3cqh; padding: 1.2cqh 2cqw; background: var(--red); color: var(--ink); font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 122 · animation</span>
+  <h1>Exam <span>board</span></h1>
+  <p>Results day in the hallway: the list goes up and you look for her name, the way the Persona games do it.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F">
+    <img class="bg" alt="" src="../../assets/femc/bg/eqx-school-hallway.webp">
+    <div id="stage"></div>
+    <button class="btn" id="go" type="button">Post results ›</button>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cL"><span class="lbl">Look</span>
+    <button type="button" data-v="A" aria-pressed="true">A · The board</button><button type="button" data-v="B" aria-pressed="false">B · The roulette</button></div>
+  <div class="ctrl" id="cR"><span class="lbl">Her result</span>
+    <button type="button" data-v="1" aria-pressed="false">Top</button><button type="button" data-v="4" aria-pressed="true">4th</button><button type="button" data-v="9" aria-pressed="false">9th</button><button type="button" data-v="0" aria-pressed="false">Not listed</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <ul>
+      <li><b class="opt">A</b><strong>The board.</strong> The sheet is pinned up, the top ten fill in row by row, a red ring (your eye) hunts down the list and lands on her name, then a red marker circle is drawn round it. Not listed: the ring reaches the bottom and slides off.</li>
+      <li><b class="opt">B</b><strong>The roulette.</strong> Her rank spins like a slot reel, slows, stops, and "Top of the year" / "4th of 240" slams under it.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none needed. Optional (1): a painted noticeboard close-up for the hallway.</p>
+    <p><strong>Code: small.</strong> Equinox only: one card on exam-results day before the results scene, fed by core.js examResult; the other names come from a fixed list of classmates (Kat picks who appears).</p>
+    <p class="ask"><strong>Questions for Kat:</strong> A or B? Should friends' names show on the list near hers (who's on it could change by link)?</p>
+  </div>
+</section>
+<script>
+(function () {
+  var stage = document.getElementById('stage'), go = document.getElementById('go'), F = document.getElementById('F');
+  var RM = matchMedia('(prefers-reduced-motion: reduce)'), look = 'A', rank = 4;
+  var N = ['Sample A. Name', 'Sample B. Name', 'Sample C. Name', 'Sample D. Name', 'Sample E. Name', 'Sample F. Name', 'Sample G. Name', 'Sample H. Name', 'Sample I. Name', 'Sample J. Name'];
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, RM.matches ? 30 : ms); }); }
+  function A() {
+    var names = N.slice(); if (rank) names.splice(rank - 1, 0, 'Lee Solar'); names = names.slice(0, 10);
+    stage.innerHTML = '<div class="sheet" id="sh"><h4>Term exams · top ten · year 3</h4>' + names.map(function (n, i) { return '<div class="row' + (n === 'Lee Solar' ? ' me' : '') + '"><b>' + (i + 1) + '</b><span>' + n + '</span><em>' + (488 - i * 7 - (i * i) % 5) + '</em></div>'; }).join('') + '</div><i class="eye" id="eye"></i>';
+    var rows = [].slice.call(stage.querySelectorAll('.row')), eye = document.getElementById('eye'), p = wait(500);
+    rows.forEach(function (r) { p = p.then(function () { r.classList.add('in'); return wait(110); }); });
+    var fr = F.getBoundingClientRect();
+    function at(r) { var b = r.getBoundingClientRect(); eye.style.left = (b.left - fr.left + b.width * .3) + 'px'; eye.style.top = (b.top - fr.top + b.height / 2 - eye.offsetHeight / 2) + 'px'; }
+    p = p.then(function () { at(rows[0]); eye.classList.add('on'); return wait(400); });
+    var stop = rank ? rank - 1 : rows.length - 1;
+    for (var k = 1; k <= stop; k++) (function (k) { p = p.then(function () { at(rows[k]); return wait(k === stop ? 500 : 260); }); })(k);
+    p.then(function () {
+      if (rank) { eye.classList.remove('on'); rows[stop].insertAdjacentHTML('beforeend', '<svg class="circ" viewBox="0 0 100 20" preserveAspectRatio="none"><ellipse cx="50" cy="10" rx="48" ry="8.5"/></svg>'); }
+      else { eye.style.top = (parseFloat(eye.style.top) + 80) + 'px'; eye.style.opacity = 0; }
+    });
+  }
+  function B() {
+    var nums = ''; for (var i = 0; i < 24; i++) nums += '<span>' + (1 + (i * 37) % 99) + '</span>'; var fin = rank || '—'; nums += '<span>' + fin + '</span>';
+    stage.innerHTML = '<div class="big"><div class="k">Term exams · your rank</div><div class="slot"><div class="reel" id="rl">' + nums + '</div></div><div class="of" id="of">' + (rank === 1 ? 'Top of the year!' : rank ? rank + (rank === 1 ? 'st' : rank === 2 ? 'nd' : rank === 3 ? 'rd' : 'th') + ' of 240' : 'Not in the top ten') + '</div></div>';
+    var rl = document.getElementById('rl');
+    rl.style.transition = 'transform ' + (RM.matches ? .01 : 2.2) + 's cubic-bezier(.15,.7,.2,1)';
+    requestAnimationFrame(function () { requestAnimationFrame(function () { rl.style.transform = 'translateY(-' + 24 * 26 + 'cqh)'; }); });
+    wait(2300).then(function () { document.getElementById('of').classList.add('on'); if (!RM.matches) F.animate([{ transform: 'translateY(.6cqh)' }, { transform: 'none' }], { duration: 200 }); });
+  }
+  go.addEventListener('click', function () { (look === 'A' ? A : B)(); go.textContent = 'Again ›'; });
+  function group(id, set) { var g = document.getElementById(id); g.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); set(b.dataset.v); stage.innerHTML = ''; go.textContent = 'Post results ›'; }); }
+  group('cL', function (v) { look = v; }); group('cR', function (v) { rank = +v; });
+})();
+</script>
+</body>
+</html>

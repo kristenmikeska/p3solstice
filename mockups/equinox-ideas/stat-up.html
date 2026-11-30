@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stat Up</title>
+<!-- DESIGN MOCKUP ONLY (Nov 30 2026). Demo 112, animation. Social stat gains and rank-ups. Today: a plain slanted toast
+     ("Charm +2", game/ui.js flushToasts .g-toast.k-stat, coloured by the stat) and the big card (ui.js statCard, .g-statup: two
+     bands, a spinning sun, old rank struck through, sun pips). The stats are game/data/stats.js: Knowledge, Courage, Proficiency,
+     Charm, Kindness, 15 ranks each (rank names used as they are). Equinox keeps to blood red and bone, so each stat gets a drawn
+     glyph instead of its Solstice colour. Three looks for the small gain AND the big rank-up. Art used as itself: Solar's Equinox
+     faces and the Gekkoukan classroom. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.5) saturate(.8); }
+.line { position: absolute; z-index: 5; left: 4cqw; right: 4cqw; bottom: 4cqh; padding: 2cqh 2.4cqw; background: rgba(10, 3, 4, .88); border-left: .5cqh solid var(--red); font: 500 2.6cqh/1.4 var(--body); }
+.line b { display: block; margin-bottom: .6cqh; font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .2em; color: var(--red2); text-transform: uppercase; }
+.gly { width: 1em; height: 1em; display: inline-block; vertical-align: -.15em; }
+.gly path, .gly circle { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* the small gain */
+.toasts { position: absolute; z-index: 20; right: 2.4cqw; top: 3cqh; display: grid; gap: 1cqh; justify-items: end; }
+/* A · tick chip with a little bar */
+.tA { display: flex; align-items: center; gap: 1cqw; padding: .9cqh 1.4cqw .9cqh 1cqw; background: var(--ink); border: .2cqh solid var(--red); transform: skewX(-10deg); box-shadow: .6cqh .6cqh 0 rgba(215, 16, 44, .45);
+  animation: tin .4s var(--spring) both, tout .35s 2.4s ease-in forwards; }
+.tA > * { transform: skewX(10deg); }
+.tA .gly { font-size: 3.4cqh; color: var(--red2); }
+.tA b { font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .06em; text-transform: uppercase; }
+.tA em { font: italic 900 2.6cqh/1 var(--loud); color: var(--red2); }
+.tA .bar { width: 8cqw; height: .9cqh; background: var(--blood); position: relative; overflow: hidden; }
+.tA .bar i { position: absolute; inset: 0; background: var(--bone); transform-origin: 0 50%; transition: transform .7s .35s var(--swing); }
+@keyframes tin { from { opacity: 0; transform: translateX(6cqw) skewX(-10deg); } }
+@keyframes tout { to { opacity: 0; transform: translateY(-2cqh) skewX(-10deg); } }
+/* B · the glyph pops off Solar */
+.tB { position: absolute; z-index: 21; font: italic 900 3.4cqh/1 var(--loud); color: var(--bone); text-shadow: .3cqh .3cqh 0 var(--crim); white-space: nowrap; animation: rise 1.8s var(--swing) forwards; }
+.tB .gly { font-size: 5cqh; color: var(--red2); margin-right: .6cqw; animation: spinin .5s var(--spring); }
+@keyframes rise { 0% { opacity: 0; transform: translateY(2cqh) scale(.6); } 15% { opacity: 1; transform: none; } 75% { opacity: 1; transform: translateY(-6cqh); } 100% { opacity: 0; transform: translateY(-9cqh); } }
+@keyframes spinin { from { transform: rotate(-180deg) scale(0); } }
+/* C · the pentagon in the corner */
+.radar { position: absolute; z-index: 20; right: 2.4cqw; top: 3cqh; width: 20cqh; height: 20cqh; opacity: 0; transition: opacity .3s; }
+.radar.on { opacity: 1; }
+.radar svg { width: 100%; height: 100%; overflow: visible; }
+.radar .web { fill: none; stroke: var(--clot); stroke-width: .6; }
+.radar .val { fill: rgba(215, 16, 44, .45); stroke: var(--red2); stroke-width: 1; transition: all .6s var(--spring); }
+.radar text { font: italic 900 6px var(--loud); fill: var(--ash); text-anchor: middle; letter-spacing: .1em; }
+.radar text.hit { fill: var(--bone); }
+.radar .ping { fill: none; stroke: var(--bone); stroke-width: 1.4; opacity: 0; }
+.radar .ping.go { animation: ping .7s ease-out; }
+@keyframes ping { from { opacity: 1; r: 2; } to { opacity: 0; r: 14; } }
+.radar .plus { position: absolute; left: 50%; top: 104%; transform: translateX(-50%); font: italic 900 2.6cqh/1 var(--loud); color: var(--red2); white-space: nowrap; }
+
+/* the rank-up */
+.ru { position: absolute; inset: 0; z-index: 30; display: none; overflow: hidden; }
+.ru.on { display: block; }
+.ru .dim { position: absolute; inset: 0; background: rgba(10, 3, 4, .7); animation: fade .3s both; }
+@keyframes fade { from { opacity: 0; } }
+/* A · P5 cut-in */
+.ruA .slashbg { position: absolute; left: -10%; right: -10%; top: 18cqh; height: 64cqh; background: var(--red); transform: skewY(-8deg); animation: band .4s var(--swing) both; }
+.ruA .slashbg.k { top: 24cqh; height: 52cqh; background: var(--ink); animation-delay: .06s; }
+@keyframes band { from { transform: skewY(-8deg) translateX(-110%); } }
+.ruA .face { position: absolute; left: 2cqw; bottom: 0; height: 88cqh; filter: drop-shadow(1.2cqw 0 0 var(--red)); animation: facein .5s .15s var(--spring) both; }
+@keyframes facein { from { transform: translateX(-30cqw); opacity: 0; } }
+.ruA .txt { position: absolute; left: 40cqw; right: 3cqw; top: 30cqh; }
+.ruA .k { font: italic 800 2.4cqh/1 var(--loud); letter-spacing: .4em; color: var(--red2); text-transform: uppercase; animation: fade .3s .3s both; }
+.ruA .nm { display: flex; align-items: center; gap: 1.4cqw; margin-top: 1cqh; font: italic 900 11cqh/.9 var(--loud); text-transform: uppercase; letter-spacing: -.01em; transform: skewX(-8deg); animation: slam .45s .35s cubic-bezier(.2, 1.5, .4, 1) both; }
+.ruA .nm .gly { font-size: 9cqh; color: var(--red2); }
+@keyframes slam { from { opacity: 0; transform: skewX(-8deg) scale(1.8); } }
+.ruA .up { display: inline-block; margin-top: 1.6cqh; padding: .6cqh 1.6cqw; background: var(--bone); color: var(--ink); font: italic 900 4.4cqh/1 var(--loud); letter-spacing: .08em; text-transform: uppercase;
+  clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%); animation: stamp .35s .75s cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes stamp { from { opacity: 0; transform: scale(2.4) rotate(-8deg); } }
+.ruA .rk { margin-top: 2cqh; font: italic 800 3.4cqh/1.2 var(--loud); letter-spacing: .06em; animation: fade .4s 1.05s both; }
+.ruA .rk s { color: var(--ash); } .ruA .rk b { color: var(--red2); font-size: 1.3em; }
+.pips { display: flex; gap: .7cqw; margin-top: 1.6cqh; animation: fade .3s 1.2s both; }
+.pips i { width: 2.6cqh; height: 2.6cqh; transform: rotate(45deg); border: .3cqh solid var(--clot); }
+.pips i.on { background: var(--bone); border-color: var(--bone); }
+.pips i.new { background: var(--red); border-color: var(--red2); animation: pip .5s 1.5s var(--spring) both; }
+@keyframes pip { from { transform: rotate(45deg) scale(0); } }
+.pips small { margin-left: 1cqw; font: italic 800 2cqh/2.6cqh var(--loud); letter-spacing: .2em; color: var(--ash); }
+/* B · the stamp on Solar's notes page */
+.ruB .paper { position: absolute; left: 50%; top: 50%; width: 52cqw; height: 74cqh; transform: translate(-50%, -50%) rotate(-3deg); background: var(--bone); color: var(--ink); padding: 5cqh 4cqw;
+  box-shadow: 0 3cqh 6cqh rgba(0, 0, 0, .7); animation: paper .45s var(--spring) both; background-image: repeating-linear-gradient(transparent 0 5.4cqh, rgba(143, 11, 31, .15) 5.4cqh 5.6cqh); }
+@keyframes paper { from { transform: translate(-50%, 60%) rotate(-12deg); } }
+.ruB .paper h4 { margin: 0; font: italic 900 3cqh/1 var(--loud); letter-spacing: .3em; color: var(--crim); text-transform: uppercase; }
+.ruB .rows { margin-top: 3cqh; display: grid; gap: 1.4cqh; }
+.ruB .row { display: flex; align-items: center; gap: 1.4cqw; font: 600 2.6cqh/1 var(--body); }
+.ruB .row .gly { font-size: 3.4cqh; color: var(--crim); }
+.ruB .row span { flex: 1; } .ruB .row em { font: italic 800 2.4cqh/1 var(--loud); color: #5a3a36; }
+.ruB .row.hit em s { color: #a08a84; }
+.ruB .row.hit em b { position: relative; color: var(--crim); }
+.ruB .row.hit em b::after { content: ""; position: absolute; left: -10%; right: -10%; bottom: -.4cqh; height: .5cqh; background: var(--red); transform: scaleX(0); transform-origin: 0 50%; animation: ul .4s 1.5s ease-out forwards; }
+@keyframes ul { to { transform: scaleX(1); } }
+.ruB .row.hit em b { opacity: 0; animation: fade .3s 1.3s forwards; }
+.ruB .seal { position: absolute; right: 3cqw; bottom: 5cqh; width: 18cqh; height: 18cqh; border-radius: 50%; border: .7cqh double var(--red); color: var(--red); display: grid; place-items: center; text-align: center;
+  font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; transform: rotate(-14deg); opacity: 0; animation: seal .4s .8s cubic-bezier(.2, 1.6, .4, 1) forwards; mix-blend-mode: multiply; }
+.ruB .seal big { display: block; font-size: 6cqh; }
+@keyframes seal { from { opacity: 0; transform: rotate(-14deg) scale(3); } to { opacity: .92; transform: rotate(-14deg); } }
+.ruB .face { position: absolute; right: 1cqw; bottom: 0; height: 62cqh; animation: facein2 .5s .2s var(--spring) both; }
+@keyframes facein2 { from { transform: translateX(20cqw); opacity: 0; } }
+/* C · the clock strikes */
+.ruC .ring { position: absolute; left: 50%; top: 46%; width: 50cqh; height: 50cqh; margin: -25cqh; border-radius: 50%; border: .6cqh solid var(--red); box-shadow: 0 0 4cqh var(--red), inset 0 0 4cqh var(--red); animation: ringin .6s var(--spring) both; }
+.ruC .ring::before { content: ""; position: absolute; inset: 6%; border-radius: 50%; border: .2cqh dashed var(--clot); animation: turn 12s linear infinite; }
+@keyframes ringin { from { transform: scale(.2); opacity: 0; } }
+@keyframes turn { to { transform: rotate(360deg); } }
+.ruC .ticks i { position: absolute; left: 50%; top: 46%; width: .6cqh; height: 4cqh; margin-left: -.3cqh; background: var(--clot); transform-origin: 50% 0; }
+.ruC .ticks i.on { background: var(--bone); box-shadow: 0 0 1cqh var(--bone); }
+.ruC .ticks i.new { background: var(--red2); box-shadow: 0 0 2cqh var(--red2); animation: tk .4s 1.2s var(--spring) both; }
+@keyframes tk { from { opacity: 0; } }
+.ruC .mid { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); text-align: center; }
+.ruC .mid .gly { font-size: 12cqh; color: var(--red2); animation: spinin .7s .2s var(--spring) both; }
+.ruC .mid b { display: block; font: italic 900 6cqh/1 var(--loud); text-transform: uppercase; animation: fade .3s .5s both; }
+.ruC .mid small { display: block; margin-top: .6cqh; font: italic 800 2cqh/1 var(--loud); letter-spacing: .3em; color: var(--red2); animation: fade .3s .6s both; }
+.ruC .name { position: absolute; left: 0; right: 0; bottom: 9cqh; text-align: center; font: italic 900 7cqh/1 var(--loud); text-transform: uppercase; letter-spacing: .02em; text-shadow: .4cqh .4cqh 0 var(--crim); }
+.ruC .name span { display: inline-block; opacity: 0; animation: letter .3s var(--spring) forwards; }
+@keyframes letter { from { opacity: 0; transform: translateY(-3cqh) scale(1.6); } to { opacity: 1; transform: none; } }
+.ruC .was { position: absolute; left: 0; right: 0; bottom: 4.6cqh; text-align: center; font: italic 800 2cqh/1 var(--loud); letter-spacing: .3em; color: var(--ash); text-transform: uppercase; animation: fade .4s 1.6s both; }
+.hint { position: absolute; z-index: 40; right: 2cqw; bottom: 2cqh; font: 600 1.6cqh/1 var(--body); letter-spacing: .3em; color: var(--ash); text-transform: uppercase; display: none; }
+.ru.on ~ .hint { display: block; }
+.stats { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 720px) { .ruA .face { height: 56cqh; opacity: .5; } .ruA .txt { left: 4cqw; top: 22cqh; } .ruA .nm { font-size: 8cqh; } .ruB .paper { width: 86cqw; } .ruB .face { display: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 112 · animation</span>
+  <h1>Stat <span>up</span></h1>
+  <p>Two sizes of the same moment: the little "+ Charm" while you're mid-scene, and the big stop-everything "Charm rank up!" when a rank fills. Each look below does both, so you can pick them as a pair.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" tabindex="0">
+    <img class="bg" alt="" src="../../assets/femc/bg/eqx-gekkoukan-classroom-day.webp">
+    <div class="line"><b>Teacher</b>Lee-san. You look like you know this one. Go on, the whole class is waiting.</div>
+    <div class="toasts" id="toasts"></div>
+    <div class="radar" id="radar"></div>
+    <div class="ru" id="ru"></div>
+    <span class="hint">Click to go on</span>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cL"><span class="lbl">Look</span>
+    <button type="button" data-v="A" aria-pressed="true">A · Cut-in</button><button type="button" data-v="B" aria-pressed="false">B · Her notes</button><button type="button" data-v="C" aria-pressed="false">C · The clock</button></div>
+  <div class="ctrl" id="cS"><span class="lbl">Stat</span></div>
+  <div class="ctrl"><span class="lbl">Fire</span>
+    <button type="button" id="small">+ Small gain</button><button type="button" id="two">+ Two stats at once</button><button type="button" id="big">Rank up!</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <ul>
+      <li><b class="opt">A</b><strong>Cut-in.</strong> Small: a slanted chip under the HUD with the stat's glyph and a bar that fills a bit. Big: P5 style, red and black bands, Solar's face cuts in from the left, the stat name slams, a bone "Rank up!" stamp, old rank struck, the new one in red, diamond pips.</li>
+      <li><b class="opt">B</b><strong>Her notes.</strong> Small: the glyph spins out of the text box and floats up like the bond notes. Big: a lined page from Solar's notebook slaps down with all five stats; the one that grew gets a red seal stamped and its new rank written in and underlined. Calmer, more personal.</li>
+      <li><b class="opt">C</b><strong>The clock.</strong> Small: the five-stat pentagon fades in at the corner and its point grows with a ping. Big: Equinox's clock ring, one tick lit per rank (15 around the dial), the new tick flares red, the rank name drops in letter by letter.</li>
+    </ul>
+    <p>Two stats at once stack (A), float side by side (B) or grow two points of the pentagon together (C). Rank names are the game's own (Charm 3 is "Magnetic").</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art (optional, 5 + 1):</strong> five stat emblems in Equinox's style to replace the drawn glyphs (book for Knowledge, flame for Courage, wrench for Proficiency, lips for Charm, open hand for Kindness; bone line art on transparent). For B, a notebook page texture. A uses Solar's existing faces.</p>
+    <p><strong>Code: small.</strong> Equinox only: restyle the stat toasts (they already carry the stat) and swap the inside of the rank-up card (ui.js statCard already passes old and new rank). C needs the pentagon drawn from the current points (the Status screen already has the numbers).</p>
+    <p class="ask"><strong>Questions for Kat:</strong> A, B or C (or the small of one with the big of another)? Should a rank-up show the reward it opens (title, wallpaper, job pay) on the card, or save that for the Status screen? Keep Solstice's stat colours in Equinox, or all red like here?</p>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), toasts = document.getElementById('toasts'), radar = document.getElementById('radar'), ru = document.getElementById('ru');
+  var G = {
+    knowledge: '<path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v14"/>',
+    courage: '<path d="M12 22c-4 0-7-3-7-7 0-4 3-6 4-10 1 2 2 3 3 3 0-2 1-4 3-6 1 4 4 7 4 12 0 5-3 8-7 8z"/><path d="M12 22c-2 0-3-2-3-4s2-3 3-5c1 2 3 3 3 5s-1 4-3 4z"/>',
+    proficiency: '<path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9a4 4 0 0 1-2-2z"/><circle cx="17" cy="7" r="1"/>',
+    charm: '<path d="M2 12c3-4 6-5 10-3 4-2 7-1 10 3-3 3-6 5-10 5s-7-2-10-5z"/><path d="M2 12c4 1 7 1 10 0 3 1 6 1 10 0"/>',
+    kindness: '<path d="M7 13V6a1.5 1.5 0 0 1 3 0v5V4a1.5 1.5 0 0 1 3 0v7V5a1.5 1.5 0 0 1 3 0v8l1-2a1.5 1.5 0 0 1 2.6 1.5L16 19a5 5 0 0 1-4 2h-1a5 5 0 0 1-5-5v-3a1.5 1.5 0 0 1 1-1.5z"/>'
+  };
+  var ST = {
+    knowledge: { n: 'Knowledge', r: ['Clueless', 'Bookish', 'Well-Read', 'Brilliant', 'Luminary'] },
+    courage: { n: 'Courage', r: ['Skittish', 'Steady', 'Gutsy', 'Fearless', 'Unflinching'] },
+    proficiency: { n: 'Proficiency', r: ['All Thumbs', 'Handy', 'Capable', 'Deft', 'Virtuoso'] },
+    charm: { n: 'Charm', r: ['Wallflower', 'Noticed', 'Magnetic', 'Radiant', 'Main Character'] },
+    kindness: { n: 'Kindness', r: ['Polite', 'Thoughtful', 'Warmhearted', 'Devoted', 'Heart of Gold'] }
+  };
+  var ORDER = ['knowledge', 'courage', 'proficiency', 'charm', 'kindness'];
+  var rank = { knowledge: 2, courage: 1, proficiency: 2, charm: 2, kindness: 3 }, pts = { knowledge: .4, courage: .7, proficiency: .2, charm: .8, kindness: .5 };
+  var look = 'A', stat = 'charm', RM = matchMedia('(prefers-reduced-motion: reduce)');
+  function gly(id) { return '<svg class="gly" viewBox="0 0 24 24" aria-hidden="true">' + G[id] + '</svg>'; }
+  var cs = document.getElementById('cS');
+  ORDER.forEach(function (id) { cs.insertAdjacentHTML('beforeend', '<button type="button" data-v="' + id + '" aria-pressed="' + (id === stat) + '">' + gly(id) + ' ' + ST[id].n + '</button>'); });
+
+  function small(id, k) {
+    var gain = .15 + Math.random() * .1; pts[id] = Math.min(.98, pts[id] + gain);
+    if (look === 'A') {
+      var el = document.createElement('div'); el.className = 'tA'; el.style.animationDelay = (k * .15) + 's, ' + (2.4 + k * .15) + 's';
+      el.innerHTML = gly(id) + '<b>' + ST[id].n + '</b><em>+' + Math.round(gain * 10) + '</em><span class="bar"><i style="transform:scaleX(' + (pts[id] - gain) + ')"></i></span>';
+      toasts.appendChild(el); setTimeout(function () { el.querySelector('.bar i').style.transform = 'scaleX(' + pts[id] + ')'; }, 30);
+      setTimeout(function () { el.remove(); }, 3200);
+    } else if (look === 'B') {
+      var t = document.createElement('div'); t.className = 'tB'; t.style.left = (52 + k * 16) + 'cqw'; t.style.top = '62cqh'; t.style.animationDelay = (k * .2) + 's';
+      t.innerHTML = gly(id) + ST[id].n + ' +'; F.appendChild(t); setTimeout(function () { t.remove(); }, 2400);
+    } else drawRadar(id);
+  }
+  var rT;
+  function drawRadar(hit) {
+    var P = function (i, v) { var a = -Math.PI / 2 + i * 2 * Math.PI / 5; return [50 + Math.cos(a) * 40 * v, 50 + Math.sin(a) * 40 * v]; };
+    var web = [1, .66, .33].map(function (v) { return '<polygon class="web" points="' + ORDER.map(function (_, i) { return P(i, v).join(','); }).join(' ') + '"/>'; }).join('');
+    var vals = function (o) { return ORDER.map(function (id, i) { return P(i, (rank[id] - 1 + (o[id] != null ? o[id] : pts[id])) / 5 + .12).join(','); }).join(' '); };
+    var hits = [].concat(hit);
+    var before = {}; hits.forEach(function (h) { before[h] = Math.max(0, pts[h] - .2); });
+    radar.innerHTML = '<svg viewBox="0 0 100 100">' + web + '<polygon class="val" points="' + vals(before) + '"/>' +
+      ORDER.map(function (id, i) { var p = P(i, 1.2); return '<text x="' + p[0] + '" y="' + (p[1] + 2) + '"' + (hits.indexOf(id) >= 0 ? ' class="hit"' : '') + '>' + ST[id].n.slice(0, 4).toUpperCase() + '</text>'; }).join('') +
+      hits.map(function (h) { var p = P(ORDER.indexOf(h), (rank[h] - 1 + pts[h]) / 5 + .12); return '<circle class="ping" cx="' + p[0] + '" cy="' + p[1] + '" r="2"/>'; }).join('') + '</svg><span class="plus">' + hits.map(function (h) { return '+ ' + ST[h].n; }).join('  ') + '</span>';
+    radar.classList.add('on');
+    setTimeout(function () { radar.querySelector('.val').setAttribute('points', vals({})); radar.querySelectorAll('.ping').forEach(function (c) { c.classList.add('go'); }); }, 120);
+    clearTimeout(rT); rT = setTimeout(function () { radar.classList.remove('on'); }, 2600);
+  }
+
+  function pipsHtml(to) { var s = ''; for (var i = 1; i <= 5; i++) s += '<i class="' + (i < to ? 'on' : i === to ? 'new' : '') + '"></i>'; return '<div class="pips">' + s + '<small>Rank ' + to + ' / 15</small></div>'; }
+  function big(id) {
+    var from = rank[id], to = Math.min(5, from + 1); if (to === from) { rank[id] = 1; return big(id); }
+    rank[id] = to; pts[id] = .1;
+    var d = ST[id], face = '../../assets/femc/portraits/solar-equinox/' + (id === 'courage' ? 'serious' : 'happy') + '.webp';
+    ru.className = 'ru on ru' + look;
+    if (look === 'A') ru.innerHTML = '<i class="dim"></i><i class="slashbg"></i><i class="slashbg k"></i><img class="face" alt="" src="' + face + '"><div class="txt"><div class="k">Social stat</div><div class="nm">' + gly(id) + d.n + '</div>' +
+      '<span class="up">Rank up!</span><div class="rk"><s>' + d.r[from - 1] + '</s> ▸ <b>Lv ' + to + ' “' + d.r[to - 1] + '”</b></div>' + pipsHtml(to) + '</div>';
+    else if (look === 'B') ru.innerHTML = '<i class="dim"></i><div class="paper"><h4>Me, lately</h4><div class="rows">' + ORDER.map(function (s) {
+        var hit = s === id; return '<div class="row' + (hit ? ' hit' : '') + '">' + gly(s) + '<span>' + ST[s].n + '</span><em>' + (hit ? '<s>' + ST[s].r[from - 1] + '</s> <b>' + ST[s].r[to - 1] + '</b>' : ST[s].r[rank[s] - 1]) + '</em></div>';
+      }).join('') + '</div><div class="seal"><span>' + d.n + '<big>' + to + '</big>rank up</span></div></div><img class="face" alt="" src="' + face + '">';
+    else {
+      var ticks = ''; for (var i = 0; i < 15; i++) ticks += '<i class="' + (i < to - 1 ? 'on' : i === to - 1 ? 'new' : '') + '" style="transform:rotate(' + (i * 24) + 'deg) translateY(-23cqh)"></i>';
+      var name = ('“' + d.r[to - 1] + '”').split('').map(function (c, i) { return '<span style="animation-delay:' + (.9 + i * .05) + 's">' + (c === ' ' ? '&nbsp;' : c) + '</span>'; }).join('');
+      ru.innerHTML = '<i class="dim"></i><i class="ring"></i><div class="ticks">' + ticks + '</div><div class="mid">' + gly(id) + '<b>' + d.n + '</b><small>Rank ' + to + ' of 15</small></div><div class="name">' + name + '</div><div class="was">was ' + d.r[from - 1] + '</div>';
+    }
+    if (look === 'A' && !RM.matches) setTimeout(function () { F.animate([{ transform: 'translate(.5cqw,0)' }, { transform: 'translate(-.5cqw,.3cqh)' }, { transform: 'none' }], { duration: 240 }); }, 380);
+  }
+  ru.addEventListener('click', function () { ru.className = 'ru'; ru.innerHTML = ''; });
+  F.addEventListener('keydown', function (e) { if (ru.classList.contains('on') && (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape')) { e.preventDefault(); ru.click(); } });
+  document.getElementById('small').onclick = function () { small(stat, 0); };
+  document.getElementById('two').onclick = function () { var o = ORDER[(ORDER.indexOf(stat) + 2) % 5]; if (look === 'C') { pts[stat] = Math.min(.98, pts[stat] + .2); pts[o] = Math.min(.98, pts[o] + .2); drawRadar([stat, o]); } else { small(stat, 0); small(o, 1); } };
+  document.getElementById('big').onclick = function () { big(stat); F.focus({ preventScroll: true }); };
+  function group(id, set) { var g = document.getElementById(id); g.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); set(b.dataset.v); }); }
+  group('cL', function (v) { look = v; ru.click(); }); group('cS', function (v) { stat = v; });
+})();
+</script>
+</body>
+</html>

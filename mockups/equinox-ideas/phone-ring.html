@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phone Ring</title>
+<!-- DESIGN MOCKUP ONLY (Nov 30 2026). Demo 123, animation. An ordinary call during the day (a friend ringing; not the 0:00
+     Dark Hour call, which equinox/phone.js already plays). Today a call simply starts as a "· Call" scene. Two ways for the ring
+     and the pick-up: A the flip phone buzzes up from the corner and flips open, B a P5-style split where the caller's half of the
+     screen slides in. The call's lines are samples written for this page. Art used as itself: the flip phone (closed and open),
+     Jungwon's Equinox face, Solar's room. No audio (the game would buzz). -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.55) saturate(.8); transition: filter .4s; }
+.frame.call .bg { filter: brightness(.3) saturate(.5); }
+/* A */
+.ph { position: absolute; z-index: 10; right: 4cqw; bottom: -40cqh; width: 22cqh; transition: bottom .45s var(--spring); }
+.ph img { width: 100%; }
+.ph.up { bottom: 4cqh; }
+.ph.buzz { animation: buzz .5s steps(6) infinite; }
+@keyframes buzz { 0%, 60%, 100% { transform: none; } 10% { transform: translateX(-.6cqh) rotate(-3deg); } 20% { transform: translateX(.6cqh) rotate(3deg); } 30% { transform: translateX(-.6cqh) rotate(-2deg); } 40% { transform: translateX(.6cqh) rotate(2deg); } }
+.ph .id { position: absolute; left: 22%; right: 22%; top: 36%; text-align: center; font: italic 900 2.2cqh/1.1 var(--loud); color: var(--red2); text-shadow: 0 0 1cqh var(--red); text-transform: uppercase; animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: .3; } }
+.big { position: absolute; z-index: 12; left: 50%; top: 50%; height: 92cqh; transform: translate(-50%, -50%) scale(.3); opacity: 0; transition: all .5s var(--spring); }
+.big.on { transform: translate(-50%, -50%); opacity: 1; }
+.big img { height: 100%; }
+.big .face { position: absolute; left: 22%; right: 22%; top: 13%; height: 32%; overflow: hidden; background: var(--blood); }
+.big .face img { width: 100%; height: auto; margin-top: -4%; }
+.big .face b { position: absolute; left: 0; right: 0; bottom: 0; padding: .6cqh; background: rgba(10, 3, 4, .8); text-align: center; font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; }
+.big .t { position: absolute; left: 24%; right: 24%; top: 47%; font: 900 2cqh/1 var(--loud); color: var(--red2); text-align: center; letter-spacing: .2em; }
+/* B */
+.half { position: absolute; z-index: 12; top: 0; bottom: 0; right: 0; width: 56cqw; background: var(--blood); clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%); transform: translateX(110%); transition: transform .5s var(--swing); overflow: hidden; }
+.half.on { transform: none; }
+.half::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-60deg, transparent 0 2cqh, rgba(215, 16, 44, .25) 2cqh 2.4cqh); }
+.half img { position: absolute; right: 2cqw; bottom: 0; height: 90cqh; }
+.half .nm { position: absolute; left: 18cqw; top: 6cqh; font: italic 900 8cqh/1 var(--loud); text-transform: uppercase; transform: skewX(-10deg); text-shadow: .4cqh .4cqh 0 var(--ink); }
+.half .nm small { display: block; font-size: .3em; letter-spacing: .3em; color: var(--red2); }
+.half .wave { position: absolute; left: 14cqw; top: 22cqh; display: flex; gap: .5cqw; align-items: center; height: 6cqh; }
+.half .wave i { width: .6cqw; background: var(--bone); animation: wv .5s ease-in-out infinite alternate; }
+@keyframes wv { from { height: 1cqh; } to { height: 6cqh; } }
+.me { position: absolute; z-index: 11; left: 0; bottom: 0; height: 76cqh; transform: translateX(-60%); transition: transform .5s .1s var(--swing); }
+.me.on { transform: none; }
+.ring { position: absolute; z-index: 13; left: 50%; top: 42%; transform: translate(-50%, -50%) skewX(-10deg); padding: 1.4cqh 3cqw; background: var(--bone); color: var(--ink); font: italic 900 6cqh/1 var(--loud); text-transform: uppercase; animation: buzz .5s steps(6) infinite; display: none; }
+.ring.on { display: block; }
+.box { position: absolute; z-index: 15; left: 6cqw; right: 6cqw; bottom: 4cqh; padding: 2cqh 2.4cqw; background: rgba(10, 3, 4, .92); border-left: .5cqh solid var(--red); font: 500 2.6cqh/1.4 var(--body); display: none; }
+.box b { display: block; font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .2em; color: var(--red2); text-transform: uppercase; margin-bottom: .6cqh; }
+.box.on { display: block; }
+.acts { position: absolute; z-index: 16; left: 50%; bottom: 6cqh; transform: translateX(-50%); display: none; gap: 2cqw; }
+.acts.on { display: flex; }
+.acts button { padding: 1.2cqh 2.6cqw; background: var(--ink); border: .3cqh solid var(--red); font: italic 900 2.8cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; transform: skewX(-10deg); }
+.acts button:first-child { background: var(--red); color: var(--ink); }
+.btn { position: absolute; z-index: 25; right: 2.4cqw; top: 3cqh; padding: 1.2cqh 2cqw; background: var(--red); color: var(--ink); font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 123 · animation</span>
+  <h1>Phone <span>ring</span></h1>
+  <p>Someone calls during the day. The ring should make you sit up, and picking up should feel like the call is happening, not like a new scene starting.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F">
+    <img class="bg" alt="" src="../../assets/femc/bg/eqx-solar-dormroom-day.webp">
+    <div class="ph" id="ph"><img alt="" src="../../assets/femc/equinox/art/phone-closed.webp"><span class="id">Jungwon</span></div>
+    <div class="big" id="big"><img alt="" src="../../assets/femc/equinox/art/phone-open.webp"><div class="face"><img alt="" src="../../assets/femc/portraits/jungwon-equinox/neutral.webp"><b>Jungwon</b></div><div class="t" id="tm">00:00</div></div>
+    <img class="me" id="me" alt="" src="../../assets/femc/portraits/solar-equinox/neutral.webp">
+    <div class="half" id="half"><img alt="" src="../../assets/femc/portraits/jungwon-equinox/happy.webp"><div class="nm"><small>Calling</small>Jungwon</div><div class="wave"><i></i><i style="animation-delay:-.2s"></i><i style="animation-delay:-.4s"></i><i style="animation-delay:-.1s"></i><i style="animation-delay:-.3s"></i></div></div>
+    <span class="ring" id="ring">Ring ring</span>
+    <div class="acts" id="acts"><button type="button" id="ans">Answer</button><button type="button" id="dec">Let it ring</button></div>
+    <div class="box" id="box"></div>
+    <button class="btn" id="go" type="button">Call her ›</button>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cL"><span class="lbl">Look</span>
+    <button type="button" data-v="A" aria-pressed="true">A · The flip phone</button><button type="button" data-v="B" aria-pressed="false">B · Split screen</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <ul>
+      <li><b class="opt">A</b><strong>The flip phone.</strong> Her phone buzzes up from the bottom corner, rattling, the caller's name blinking on the little outer screen. Answer: it flips open big in the middle with the caller's face on the screen and a call timer running while you talk.</li>
+      <li><b class="opt">B</b><strong>Split screen.</strong> A slanted "Ring ring" shakes on screen. Answer: the caller's half slides in from the right on a red striped panel with their name and a voice wave, Solar slides in on the left: the two of them talking across the line, P5 style.</li>
+    </ul>
+    <p>Let it ring: the phone drops away (A) or the panel slides off (B) and a missed call goes in the Calls app.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none needed (the flip phone art exists). Optional (1-2): an outer-screen close-up of the closed phone for the caller ID, and a "phone to ear" bust of Solar for B.</p>
+    <p><strong>Code: small.</strong> Equinox only: wraps the start of a call scene (the scene already knows it's a call); Let it ring files a missed call through phone.js's Calls list.</p>
+    <p class="ask"><strong>Questions for Kat:</strong> A or B? Can you let a friend's call ring out (a missed call they mention later), or is it always answer?</p>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), ph = document.getElementById('ph'), big = document.getElementById('big'), half = document.getElementById('half'), me = document.getElementById('me'), ring = document.getElementById('ring'), acts = document.getElementById('acts'), box = document.getElementById('box'), go = document.getElementById('go'), tm = document.getElementById('tm');
+  var look = 'A', timer, li = 0;
+  var L = [['Jungwon', 'You picked up. Good. Are you busy, or are you pretending to study?'], ['Solar', 'Pretending. Why?'], ['Jungwon', 'There\'s a bakery by the station that sells out by five. I\'m already in line.']];
+  function reset() { clearInterval(timer); F.className = 'frame'; [ph, big, half, me, ring, acts, box].forEach(function (e) { e.classList.remove('up', 'buzz', 'on'); }); go.textContent = 'Call her ›'; li = 0; }
+  function line() { if (li >= L.length) return reset(); box.innerHTML = '<b>' + L[li][0] + '</b>' + L[li][1]; li++; }
+  go.addEventListener('click', function () {
+    reset(); go.textContent = 'Reset';
+    if (look === 'A') { ph.classList.add('up'); setTimeout(function () { ph.classList.add('buzz'); acts.classList.add('on'); }, 450); }
+    else { ring.classList.add('on'); acts.classList.add('on'); }
+  });
+  document.getElementById('ans').addEventListener('click', function () {
+    acts.classList.remove('on'); F.classList.add('call');
+    if (look === 'A') { ph.classList.remove('buzz', 'up'); big.classList.add('on'); var s = 0; timer = setInterval(function () { s++; tm.textContent = '00:' + String(s).padStart(2, '0'); }, 1000); }
+    else { ring.classList.remove('on'); half.classList.add('on'); me.classList.add('on'); }
+    setTimeout(function () { box.classList.add('on'); line(); }, 500);
+  });
+  document.getElementById('dec').addEventListener('click', function () { acts.classList.remove('on'); ph.classList.remove('buzz', 'up'); ring.classList.remove('on'); box.classList.add('on'); box.innerHTML = '<b>Calls</b>Missed call · Jungwon · 4:12 p.m.'; li = 99; });
+  box.addEventListener('click', line);
+  document.getElementById('cL').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); look = b.dataset.v; reset(); });
+})();
+</script>
+</body>
+</html>
