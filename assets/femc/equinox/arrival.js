@@ -44,8 +44,8 @@
 .eqa .nm { display: flex; align-items: center; gap: 1.6vw; margin-top: .8vh; font: italic 900 clamp(34px, 9vh, 96px)/.95 var(--loud); text-transform: uppercase;
   animation: eqaSlam .4s .6s cubic-bezier(.2, 1.5, .4, 1) both; transform-origin: 0 50%; }
 @keyframes eqaSlam { from { opacity: 0; transform: skewX(14deg) scale(1.6); } }
-.eqa .nm svg { width: .8em; height: .8em; flex: none; color: var(--red2); animation: eqaIcon .5s .8s cubic-bezier(.2, 1.4, .4, 1) both; }
-.eqa .nm svg * { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.eqa .nm > svg { width: .8em; height: .8em; flex: none; color: var(--red2); animation: eqaIcon .5s .8s cubic-bezier(.2, 1.4, .4, 1) both; }
+.eqa .nm > svg * { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 @keyframes eqaIcon { from { transform: rotate(-90deg) scale(0); } }
 .eqa .sub { margin-top: 1vh; font: 600 2.1vh/1 var(--body); letter-spacing: .2em; color: var(--ash); text-transform: uppercase; animation: eqaFade .4s 1s both; }
 @keyframes eqaFade { from { opacity: 0; } }
@@ -53,7 +53,7 @@
 .eqa.out .plate { animation: eqaShrink .45s var(--swing) forwards; }
 @keyframes eqaShrink { to { transform: skewX(-14deg) translate(-110%, -6vh); opacity: 0; } }
 @keyframes eqaOut { 60% { opacity: 1; } to { opacity: 0; } }
-.eqa.still .bg, .eqa.still .wipe, .eqa.still .plate, .eqa.still .nm, .eqa.still .nm svg, .eqa.still .sub { animation: none; }
+.eqa.still .bg, .eqa.still .wipe, .eqa.still .plate, .eqa.still .nm, .eqa.still .nm > svg, .eqa.still .sub { animation: none; }
 .eqa.still .wipe { display: none; }
 .eqa.still { animation: eqaFade .3s both; }
 .eqa.still.out { animation: eqaOut .3s forwards; }
@@ -127,7 +127,7 @@
     el.className = 'eqa' + (still() ? ' still' : '');
     el.setAttribute('role', 'status'); el.setAttribute('aria-label', `${when}, ${a.name}`);
     el.innerHTML = `<img class="bg" alt="" src="${esc(bgUrl)}"><i class="wipe"></i><div class="plate"><div class="when">${esc(when)}</div>` +
-      `<div class="nm">${a.home ? HOME : PIN}${esc(a.name)}</div><div class="sub">${esc([info && info.md, wx].filter(Boolean).join(' · '))}</div></div>`;
+      `<div class="nm">${(W.FemcEqxIcons && W.FemcEqxIcons.area(a.id)) || (a.home ? HOME : PIN)}${esc(a.name)}</div><div class="sub">${esc([info && info.md, wx].filter(Boolean).join(' · '))}</div></div>`;
     document.body.appendChild(el);
     const done = () => {
       if (!open) return; open = null;

@@ -98,7 +98,8 @@
     svg.setAttribute('class', 'eqx-rk-cracks'); svg.setAttribute('viewBox', '0 0 100 140'); svg.setAttribute('preserveAspectRatio', 'none');
     svg.setAttribute('aria-hidden', 'true'); svg.innerHTML = paths;
     card.appendChild(svg);
-    card.insertAdjacentHTML('beforeend', `<span class="eqx-rk-arc">${esc(l.arcana || '')}</span>`);
+    // The arcana as a cut-paper chip when equinox/icons.js is on (Nov 30, demo 114 A; no numeral: the tarot above shows its own).
+    card.insertAdjacentHTML('beforeend', `<span class="eqx-rk-arc${window.FemcEqxIcons ? ' eqi-chip' : ''}">${esc(l.arcana || '')}</span>`);
     if (max) card.classList.add('mended');
     crackArt(card, n, top);
 

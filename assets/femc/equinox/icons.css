@@ -1,0 +1,92 @@
+/* Persona 3: Equinox · the cut-paper icon set (Nov 30 2026; Kat's pick A of demo 114; equinox/icons.js draws and places them).
+   Bone shapes, ink rim, hard ink drop, on a torn red scrap, a little crooked. Phone tabs: the same glyph on a small oxblood
+   tile with a bone edge, to sit beside Kat's three painted tiles. Arcana chips: bone scraps with a red numeral.
+   Motion: a small lift and tilt on hover / focus / the selected entry only; none under reduced motion or html.eqx-still.
+   Equinox page only; blood red, oxblood, near-black, bone. Load after the other Equinox stylesheets. */
+.eqi { --eqi-red: #d7102c; --eqi-bone: #f6efe9; --eqi-ink: #0a0304; --eqi-ox: #3a0710;
+  position: relative; display: inline-grid; place-items: center; width: var(--eqi, 1.5em); height: var(--eqi, 1.5em); flex: none;
+  margin: 0; padding: 0; border: 0; background: none; font-style: normal; line-height: 1; vertical-align: middle; pointer-events: none; }
+.eqi::before { content: ""; position: absolute; inset: 6%; z-index: 0; background: var(--eqi-red);
+  clip-path: polygon(8% 14%, 40% 2%, 92% 9%, 100% 52%, 88% 94%, 46% 100%, 4% 86%, 0 40%); transform: rotate(var(--tw, -6deg)); transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); }
+.eqi.v1::before { --tw: 7deg; clip-path: polygon(0 10%, 58% 0, 100% 22%, 94% 80%, 60% 100%, 10% 92%, 4% 50%); }
+.eqi.v2::before { --tw: -2deg; clip-path: polygon(4% 4%, 70% 0, 100% 30%, 96% 96%, 30% 100%, 0 70%); }
+.eqi > svg.eqi-g { position: relative; z-index: 1; display: block; width: 78%; height: 78%; margin: 0; overflow: visible; filter: drop-shadow(calc(var(--eqi, 1.5em) * .045) calc(var(--eqi, 1.5em) * .06) 0 var(--eqi-ink));
+  transform: rotate(-3deg); transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); }
+.eqi .s { fill: var(--eqi-bone); stroke: var(--eqi-ink); stroke-width: 1.3; stroke-linejoin: round; paint-order: stroke; }
+.eqi .l, .eqi .rl { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.eqi .l { stroke: var(--eqi-bone); stroke-width: 2.4; }
+.eqi .k, .eqi .r { fill: var(--eqi-ink); }
+.eqi .rl { stroke: var(--eqi-ink); stroke-width: 2.2; }
+
+/* The tile (phone tabs): oxblood, a bone edge, rounded like Kat's painted tiles */
+.eqi.tile::before { inset: 0; border-radius: 24%; clip-path: none; transform: none; background: radial-gradient(circle at 50% 38%, #6e0817, var(--eqi-ox) 68%, #1b0507);
+  box-shadow: inset 0 0 0 1.5px #c9a2a5, inset 0 0 0 2.5px var(--eqi-ox), 0 1px 2px rgba(10, 3, 4, .55); }
+.eqi.tile > svg.eqi-g { width: 70%; height: 70%; transform: none; }
+
+/* Motion: only on the entry the pointer / focus / selection is on */
+:is(button, a, li, [role="tab"]):is(:hover, :focus-visible, .on, .sel, .in, [aria-selected="true"], [aria-current="page"]) > .eqi::before,
+.g-fmh-list li:is(:hover, .sel) .eqi::before, .g-pin:is(:hover, :focus-visible, .px-on) .eqi::before { transform: rotate(calc(var(--tw, -6deg) + 10deg)) scale(1.08); }
+:is(button, a, li, [role="tab"]):is(:hover, :focus-visible, .on, .sel, .in, [aria-selected="true"], [aria-current="page"]) > .eqi > svg.eqi-g,
+.g-fmh-list li:is(:hover, .sel) .eqi > svg.eqi-g, .g-pin:is(:hover, :focus-visible, .px-on) .eqi > svg.eqi-g { transform: rotate(3deg) scale(1.08) translateY(-4%); }
+:is(button, a):is(:hover, :focus-visible, .on, [aria-current="page"]) > .eqi.tile::before { transform: none; box-shadow: inset 0 0 0 1.5px var(--eqi-bone), inset 0 0 0 2.5px var(--eqi-ox), 0 1px 2px rgba(10, 3, 4, .55); }
+html.eqx-still .eqi::before, html.eqx-still .eqi > svg.eqi-g { transition: none !important; transform: rotate(var(--tw, -6deg)) !important; }
+html.eqx-still .eqi > svg.eqi-g { transform: rotate(-3deg) !important; }
+html.eqx-still .eqi.tile::before, html.eqx-still .eqi.tile > svg.eqi-g { transform: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .eqi::before, .eqi > svg.eqi-g { transition: none !important; transform: rotate(var(--tw, -6deg)) !important; }
+  .eqi > svg.eqi-g { transform: rotate(-3deg) !important; }
+  .eqi.tile::before, .eqi.tile > svg.eqi-g { transform: none !important; }
+}
+
+/* ── Where they sit ── */
+/* Menu tab strips: the old sticker's box (game.css / solstice-pages.css size .g-tab-ico) */
+.g-tabs .eqi.g-tab-ico { --eqi: 22px; width: var(--eqi); height: var(--eqi); object-fit: initial; }
+.g-fm-ov.is-page .g-fm-tabs .eqi.g-tab-ico { --eqi: 18px; }
+.g-fm-ov.is-page .g-fm-sub .eqi.g-tab-ico { --eqi: 16px; }
+/* The menu screen's list: one icon before each word, a little under the cap height */
+.g-fmh-it .eqi-home { --eqi: .92em; z-index: 2; margin: -.1em .22em 0 -.1em; vertical-align: -.02em; }
+.g-fmh-list li.sel .g-fmh-it .eqi-home::before { background: var(--eqi-ink); }
+.g-fmh-list li.sel .g-fmh-it .eqi-home .s { stroke: var(--eqi-red); }
+/* Phone: the engine's tabs get a row like phone.js's three */
+.g-phone-ov .g-ph-tabs > [data-tab].eqi-tab { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 0; }
+.g-phone-ov .g-ph-tabs > [data-tab].eqi-tab .eqi { --eqi: 20px; }
+.g-phone-ov .g-ph-tabs .eqx-ic > .eqi { --eqi: 20px; }
+.g-phone-ov .g-ph-tabs .eqx-ic.art > .eqi { visibility: hidden; }
+@media (max-width: 420px) { .g-phone-ov .g-ph-tabs > [data-tab].eqi-tab .eqi { --eqi: 17px; } }
+/* inside the inverted Dark Hour phone: inverted back, like its pictures */
+.g-phone-ov.eqx-ph-dh .g-phone .eqi { filter: invert(1) hue-rotate(180deg); }
+/* Social stats */
+.g-ss-name .eqi-stat { --eqi: 2em; margin: -.3em .35em -.2em -.1em; }
+.g-su-name .eqi-stat { --eqi: .9em; margin: 0 .2em 0 0; vertical-align: -.06em; }
+.g-toast .eqi-toast { --eqi: 22px; margin: -4px 8px -4px -6px; vertical-align: middle; }
+/* Weather: the old drawing's box */
+.g-sky .g-wx .eqi-wx { --eqi: 30px; transform: skewX(10deg); }
+.g-hud .g-sky .g-wx .eqi-wx { --eqi: 31px; }
+.g-dc-info .eqi-wx { --eqi: 30px; }
+.g-city-wx .eqi-wx { --eqi: 24px; }
+.g-ph-wx li .eqi-wx { --eqi: 30px; }
+@media (max-width: 700px) { .g-sky .g-wx .eqi-wx, .g-hud .g-sky .g-wx .eqi-wx { --eqi: 26px; } }
+/* Gifts */
+.g-list li > .eqi.g-li-ico { --eqi: 30px; align-self: center; }
+.g-gf-row .eqi-gift, .gs-gift .eqi-gift { --eqi: 1.5em; margin: -.25em .4em -.2em -.1em; }
+/* Go Out map pins: inside the label plate, before the name */
+.g-pin-lb b .eqi-pin { --eqi: 1.35em; margin: -.25em .3em -.2em -.15em; vertical-align: -.2em; }
+.g-pin-off .g-pin-lb b .eqi-pin { opacity: .8; }
+/* arrival.js's plate: the place's icon beside its name */
+.eqa .nm > .eqi-place { --eqi: .9em; animation: eqaIcon .5s .8s cubic-bezier(.2, 1.4, .4, 1) both; }
+.eqa.still .nm > .eqi-place { animation: none; }
+
+/* ── Arcana chips: bone scraps with a red numeral ── */
+.g-sl-num { background: var(--eqi-bone, #f6efe9); color: #d7102c; clip-path: polygon(0 6%, 94% 0, 100% 90%, 6% 100%); box-shadow: inset 0 -4px 0 #d7102c; font-weight: 800; }
+.g-sl-cards li.sel .g-sl-num { background: #0a0304; color: #ff5a5f; box-shadow: inset 0 -4px 0 #d7102c; }
+.g-sl-card.on .g-sl-num { box-shadow: inset 0 -4px 0 #d7102c, inset 0 0 0 2px #d7102c; }
+.eqn .plate .num { padding: .5vh .6vh .8vh; background: #f6efe9; color: #d7102c; clip-path: polygon(0 8%, 96% 0, 100% 88%, 4% 100%); box-shadow: inset 0 -.5vh 0 #d7102c; }
+.gs-rank.eqx-rk .eqx-rk-arc.eqi-chip { left: 50%; right: auto; display: inline-flex; align-items: center; gap: .35em; padding: .35em .7em .3em .55em; transform: translateX(-50%) rotate(-2deg);
+  background: #f6efe9; color: #0a0304; clip-path: polygon(0 8%, 96% 0, 100% 88%, 4% 100%); box-shadow: inset 0 -.25em 0 #d7102c; letter-spacing: .14em; white-space: nowrap; }
+.gs-rank.eqx-rk .eqx-rk-arc.eqi-chip i { font-style: normal; font-weight: 900; color: #d7102c; letter-spacing: .02em; }
+
+/* The debug sheet (window.__eqxIcons.sheet()) */
+#eqi-sheet { position: fixed; z-index: 9999; inset: 4vh 4vw; overflow: auto; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 12px; padding: 18px; background: rgba(10, 3, 4, .96);
+  border: 2px solid #d7102c; cursor: pointer; }
+#eqi-sheet > span { display: grid; justify-items: center; gap: 4px; width: 74px; color: #c9a2a5; font: 600 11px/1.1 -apple-system, sans-serif; }
+#eqi-sheet .eqi { --eqi: 52px; }
