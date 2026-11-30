@@ -68,6 +68,28 @@
 @keyframes settle { from { transform: scale(1.08) rotate(2deg); } }
 .A-chips { position: absolute; left: 0; right: 0; top: 82cqh; }
 
+/* K · the knife (Kat, Nov 30: B, "with our own Equinox touch of the Persona knife into the day number") */
+.slam .new .dd { position: relative; display: inline-block; font-weight: inherit; }
+.kn { position: absolute; z-index: 6; width: 13cqh; height: 60cqh; pointer-events: none; transform-origin: 50% 100%; }
+.slam .new .dd.stabbed { animation: split .5s cubic-bezier(.2, 1.4, .4, 1) .38s both; }
+@keyframes split { 30% { text-shadow: .05em .05em 0 var(--red), 0 0 .3em #ff1f3d; filter: brightness(1.3); } }
+.kn svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(.8cqh 1cqh 0 rgba(10, 3, 4, .55)); }
+.kn.in svg { clip-path: polygon(-400% -400%, 500% -400%, 500% 88%, -400% 88%); }
+.kn .thr { fill: none; stroke: #d7102c; stroke-width: 1.6; stroke-linecap: round; }
+.kn.quiver { animation: quiver .5s ease-out; }
+@keyframes quiver { 20% { rotate: 3deg; } 40% { rotate: -2.2deg; } 60% { rotate: 1.4deg; } 80% { rotate: -.6deg; } }
+.crack { position: absolute; z-index: 5; width: 22cqh; height: 22cqh; margin: -11cqh 0 0 -11cqh; pointer-events: none; overflow: visible; }
+.crack path { fill: none; stroke: #0a0304; stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 60; stroke-dashoffset: 60; animation: crk .22s ease-out forwards; }
+.crack path.r { stroke: #d7102c; stroke-width: .7; }
+@keyframes crk { to { stroke-dashoffset: 0; } }
+.drip { position: absolute; z-index: 4; width: .9cqh; border-radius: 0 0 1cqh 1cqh; background: linear-gradient(#ff1f3d, #8f0b1f); transform-origin: 50% 0; transform: scaleY(0); animation: drip 1.6s cubic-bezier(.5, 0, .4, 1) forwards; }
+@keyframes drip { 70% { transform: scaleY(1); } 100% { transform: scaleY(1.06); } }
+.spark { position: absolute; z-index: 7; width: 1cqh; height: .25cqh; background: #f6efe9; transform-origin: 0 50%; animation: spk .35s ease-out forwards; }
+@keyframes spk { from { opacity: 1; scale: .3 1; } to { opacity: 0; scale: 1.6 1; translate: var(--dx) var(--dy); } }
+.frame.dh .slam .new .dd { color: #ffd9dc; }
+.frame.impact { animation: impact .32s steps(4); }
+@keyframes impact { 25% { transform: translate(-.9cqw, .8cqh); } 50% { transform: translate(.7cqw, -.5cqh); } 75% { transform: translate(-.3cqw, .3cqh); } }
+
 /* B · the slam */
 .band { position: absolute; left: -20%; right: -20%; top: 50%; height: 44cqh; background: var(--ink); transform: translateY(-50%) skewY(-6deg); box-shadow: 0 0 0 .8cqh var(--red); animation: band .45s cubic-bezier(.2, 1, .3, 1) both; }
 .band.b2 { height: 56cqh; background: var(--red); box-shadow: none; z-index: -1; animation-delay: .05s; opacity: .9; }
@@ -135,7 +157,9 @@
     <i class="vig"></i><i class="grain"></i>
   </div>
   <div class="ctrl" id="cL"><span class="lbl">Look</span>
-    <button type="button" data-v="A" aria-pressed="true">A · Pages</button><button type="button" data-v="B" aria-pressed="false">B · Slam</button><button type="button" data-v="C" aria-pressed="false">C · The clock</button></div>
+    <button type="button" data-v="A" aria-pressed="true">A · Pages</button><button type="button" data-v="B" aria-pressed="false">B · Slam</button><button type="button" data-v="C" aria-pressed="false">C · The clock</button><button type="button" data-v="K" aria-pressed="false">B + the knife</button></div>
+  <div class="ctrl" id="cK"><span class="lbl">Knife</span>
+    <button type="button" data-v="tanto" aria-pressed="true">Tanto + red thread</button><button type="button" data-v="hand" aria-pressed="false">The clock's hand</button><button type="button" data-v="kitchen" aria-pressed="false">Kitchen knife</button></div>
   <div class="ctrl" id="cN"><span class="lbl">Tonight</span>
     <button type="button" data-v="plain" aria-pressed="true">Plain night</button><button type="button" data-v="dh" aria-pressed="false">Dark Hour night</button></div>
   <div class="ctrl" id="cS"><span class="lbl">Days</span>
@@ -217,12 +241,53 @@
     if (skip > 1) { strip = '<div class="strip">'; for (var i = 1; i < skip; i++) strip += '<i>' + md(add(from, i)) + '</i>'; strip += '</div>'; }
     stage.innerHTML = '<div class="band b2"></div><div class="band"></div>' + strip + '<div class="slam"><div class="mo">' + (skip > 1 ? skip + ' days later' : MON[to.getMonth()] + ' 2010') + '</div><div class="big">' +
       '<span class="old a">' + md(from) + '<small>' + WD[from.getDay()] + '</small></span><span class="old b">' + md(from) + '<small>' + WD[from.getDay()] + '</small></span>' +
-      '<span class="new">' + md(to) + '<small>' + WD[to.getDay()] + '</small></span><i class="slash"></i></div><div class="chips">' + chips(to) + '</div></div>';
+      '<span class="new">' + (to.getMonth() + 1) + '/<b class="dd">' + to.getDate() + '</b><small>' + WD[to.getDay()] + '</small></span><i class="slash"></i></div><div class="chips">' + chips(to) + '</div></div>';
     var q = function (s) { return stage.querySelector(s); };
     return wait(skip > 1 ? 1100 : 550).then(function () { q('.slash').classList.add('go'); return wait(160); })
       .then(function () { q('.old.a').classList.add('cut'); q('.old.b').classList.add('cut2'); return wait(260); })
       .then(function () { q('.new').classList.add('in'); return wait(220); })
-      .then(function () { if (!RM.matches) { F.classList.remove('shake'); void F.offsetWidth; F.classList.add('shake'); } chipsIn(); return wait(1400); });
+      .then(function () { if (!RM.matches) { F.classList.remove('shake'); void F.offsetWidth; F.classList.add('shake'); } chipsIn(); return wait(look === 'K' ? 250 : 1400); });
+  }
+  // B + the knife: B's slam, then a knife spins in from the top right and stabs into the day number. Cracks, sparks, a red
+  // drip from the cut (longer after a Dark Hour night), the blade quivers; it rides along into the HUD with the date.
+  var KN = {
+    tanto: '<svg viewBox="0 0 40 200"><path class="thr" d="M20 6 C 34 -20, 10 -40, 30 -70 S 60 -110, 52 -150"/>' +
+      '<rect x="15" y="4" width="10" height="66" rx="3" fill="#120406"/>' + [12, 22, 32, 42, 52, 62].map(function (y) { return '<path d="M14 ' + y + ' L26 ' + (y + 6) + '" stroke="#d7102c" stroke-width="2.4"/>'; }).join('') +
+      '<rect x="9" y="70" width="22" height="6" rx="1.5" fill="#2a0509" stroke="#8f0b1f" stroke-width="1"/>' +
+      '<path d="M14 76 L26 76 L26 168 L20 200 L14 186 Z" fill="#e9e1db"/><path d="M20 76 L26 76 L26 168 L20 200 Z" fill="#b9aea8"/><path d="M14 78 L14 186" stroke="#d7102c" stroke-width="1.2"/></svg>',
+    hand: '<svg viewBox="0 0 40 200"><path class="thr" d="M20 14 C 30 -10, 8 -30, 26 -60"/><circle cx="20" cy="14" r="10" fill="none" stroke="#f6efe9" stroke-width="4"/><circle cx="20" cy="14" r="3" fill="#d7102c"/>' +
+      '<path d="M16 24 L24 24 L23 150 L20 200 L17 150 Z" fill="#f6efe9"/><path d="M17.5 150 L22.5 150 L20 200 Z" fill="#d7102c"/></svg>',
+    kitchen: '<svg viewBox="0 0 40 200"><path class="thr" d="M20 4 C 32 -18, 12 -36, 28 -64"/><rect x="13" y="2" width="14" height="68" rx="4" fill="#1a0a0c"/><circle cx="20" cy="18" r="2" fill="#9a7f7c"/><circle cx="20" cy="38" r="2" fill="#9a7f7c"/><circle cx="20" cy="56" r="2" fill="#9a7f7c"/>' +
+      '<path d="M12 70 L28 70 L28 120 Q 28 176 20 200 L12 150 Z" fill="#dcd5d0"/><path d="M20 70 L28 70 L28 120 Q 28 176 20 200 Z" fill="#aaa19c"/></svg>'
+  };
+  var knife = 'tanto';
+  function playK(from, to) {
+    return playB(from, to).then(function () {
+      var dd = stage.querySelector('.new .dd'); if (!dd) return;
+      var sr = stage.getBoundingClientRect(), r = dd.getBoundingClientRect(), fh = F.getBoundingClientRect().height / 100;
+      var tx = r.left - sr.left + r.width * .5, ty = r.top - sr.top + r.height * .42;
+      dd.classList.add('stabbed');
+      var kn = document.createElement('div'); kn.className = 'kn'; kn.innerHTML = KN[knife];
+      kn.style.left = (tx - 6.5 * fh) + 'px'; kn.style.top = (ty - 60 * fh + 5 * fh) + 'px';
+      stage.appendChild(kn);
+      var lean = knife === 'hand' ? -38 : -30;
+      if (RM.matches) { kn.style.transform = 'rotate(' + lean + 'deg)'; kn.classList.add('in'); return wait(900); }
+      return kn.animate([{ transform: 'translate(70cqw, -80cqh) rotate(-330deg)', opacity: 1 }, { transform: 'translate(0, 0) rotate(' + lean + 'deg)', opacity: 1 }],
+        { duration: 380, easing: 'cubic-bezier(.55, 0, .8, .2)', fill: 'forwards' }).finished.then(function () {
+        kn.classList.add('in', 'quiver');
+        F.classList.remove('impact'); void F.offsetWidth; F.classList.add('impact');
+        var cr = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); cr.setAttribute('class', 'crack'); cr.setAttribute('viewBox', '-50 -50 100 100');
+        cr.innerHTML = [[-38, -20], [-30, 22], [34, -26], [40, 14], [-6, 40], [10, -44], [-44, 2]].map(function (p, i) {
+          var mx = p[0] * .5 + (i % 2 ? 6 : -6), my = p[1] * .5 + (i % 2 ? -5 : 5); return '<path' + (i % 3 === 0 ? ' class="r"' : '') + ' d="M0 0 L' + mx + ' ' + my + ' L' + p[0] + ' ' + p[1] + '" style="animation-delay:' + (i * 25) + 'ms"/>';
+        }).join('');
+        cr.style.left = tx + 'px'; cr.style.top = ty + 'px'; stage.appendChild(cr);
+        for (var i = 0; i < 7; i++) { var sp = document.createElement('i'); sp.className = 'spark'; var a = -Math.PI * (.15 + Math.random() * .7); sp.style.left = tx + 'px'; sp.style.top = ty + 'px';
+          sp.style.transform = 'rotate(' + (a * 180 / Math.PI) + 'deg)'; sp.style.setProperty('--dx', (Math.cos(a) * 6) + 'cqh'); sp.style.setProperty('--dy', (Math.sin(a) * 6) + 'cqh'); stage.appendChild(sp); }
+        var drips = night === 'dh' ? [[0, 16], [-1.6, 9], [1.4, 22]] : [[0, 7]];
+        drips.forEach(function (d, i) { var dr = document.createElement('i'); dr.className = 'drip'; dr.style.left = (tx + d[0] * fh) + 'px'; dr.style.top = (ty + 1 * fh) + 'px'; dr.style.height = d[1] + 'cqh'; dr.style.animationDelay = (120 + i * 180) + 'ms'; stage.appendChild(dr); });
+        return wait(1500);
+      });
+    });
   }
   function playC(from, to) {
     var nums = ''; for (var i = 0; i <= skip; i++) nums += '<span>' + add(from, i).getDate() + '</span>';
@@ -243,14 +308,14 @@
     run++; go.disabled = true; stage.className = 'stage'; stage.innerHTML = ''; F.classList.remove('morning', 'dh');
     var from = day, to = add(day, skip);
     paintHud(from, night === 'dh' ? 'Dark Hour' : 'Late Night');
-    midnight().then(function () { return ({ A: playA, B: playB, C: playC })[look](from, to); })
+    midnight().then(function () { return ({ A: playA, B: playB, C: playC, K: playK })[look](from, to); })
       .then(function () { stage.classList.add('land'); return wait(520); })
       .then(function () { stage.innerHTML = ''; paintHud(to, 'Early Morning'); hud.classList.remove('pulse'); void hud.offsetWidth; hud.classList.add('pulse'); day = to; go.disabled = false; go.textContent = 'Sleep again ›'; })
       .catch(function () {});
   }
   function reset() { run++; stage.innerHTML = ''; stage.className = 'stage'; slab.classList.remove('on'); clk.classList.add('off'); F.classList.remove('morning', 'dh'); paintHud(day, 'Late Night'); go.disabled = false; go.textContent = 'Sleep ›'; }
   function group(id, set) { var g = document.getElementById(id); g.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); set(b.dataset.v); reset(); }); }
-  group('cL', function (v) { look = v; }); group('cN', function (v) { night = v; }); group('cS', function (v) { skip = +v; });
+  group('cL', function (v) { look = v; }); group('cK', function (v) { knife = v; look = 'K'; document.querySelectorAll('#cL button').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.v === 'K'); }); }); group('cN', function (v) { night = v; }); group('cS', function (v) { skip = +v; });
   go.addEventListener('click', play);
   paintHud(day, 'Late Night');
 })();

@@ -62,6 +62,23 @@
 @keyframes band { from { transform: skewY(-8deg) translateX(-110%); } }
 .ruA .face { position: absolute; left: 2cqw; bottom: 0; height: 88cqh; filter: drop-shadow(1.2cqw 0 0 var(--red)); animation: facein .5s .15s var(--spring) both; }
 @keyframes facein { from { transform: translateX(-30cqw); opacity: 0; } }
+/* A, Kat's pick (Nov 30): Solar does something for each stat. Stand-ins: her Equinox menu poses; art to make: one cut-in per stat. */
+.ruA .fig { position: absolute; left: 3cqw; bottom: -2cqh; height: 96cqh; filter: drop-shadow(1.2cqw 0 0 var(--red)); transform-origin: 50% 100%; animation: facein .5s .15s var(--spring) both; }
+.ruA .fig.knowledge { animation: facein .5s .15s var(--spring) both, kno 1.4s .7s ease-in-out both; }
+@keyframes kno { 30% { rotate: -4deg; translate: 0 -1cqh; } 55% { rotate: 2deg; } 80% { rotate: -1deg; } }
+.ruA .fig.courage { animation: facein .5s .15s var(--spring) both, cou .9s .65s cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes cou { 35% { translate: 0 -6cqh; scale: 1.04; } 60% { translate: 0 0; scale: .98 1.03; } }
+.ruA .fig.proficiency { animation: facein .5s .15s var(--spring) both, pro 1.2s .7s steps(6) both; }
+@keyframes pro { 20%, 60% { translate: .5cqw 0; } 40%, 80% { translate: -.5cqw 0; } }
+.ruA .fig.charm { animation: facein .5s .15s var(--spring) both, cha 1.4s .65s cubic-bezier(.3, 1.4, .5, 1) both; }
+@keyframes cha { 30% { rotate: 5deg; translate: 1.5cqw 0; } 60% { rotate: -2deg; } }
+.ruA .fig.kindness { animation: facein .5s .15s var(--spring) both, kin 2s .7s ease-in-out both; }
+@keyframes kin { 40% { scale: 1.03; translate: 0 -1cqh; } }
+.ruA .pfx { position: absolute; z-index: 3; left: 6cqw; top: 14cqh; width: 32cqw; height: 70cqh; pointer-events: none; }
+.ruA .pfx i { position: absolute; color: var(--red2); font-style: normal; opacity: 0; animation: pfx 1.6s ease-out var(--d) both; }
+.ruA .pfx svg { width: 100%; height: 100%; } .ruA .pfx svg * { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes pfx { 0% { opacity: 0; transform: translate(0, 2cqh) scale(.4) rotate(var(--r)); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1.1) rotate(0deg); } }
+.ruA .artnote { position: absolute; left: 3cqw; bottom: 2cqh; padding: .4cqh .8cqw; border: .15cqh dashed var(--crim); font: 600 1.4cqh/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--ash); background: rgba(10, 3, 4, .7); }
 .ruA .txt { position: absolute; left: 40cqw; right: 3cqw; top: 30cqh; }
 .ruA .k { font: italic 800 2.4cqh/1 var(--loud); letter-spacing: .4em; color: var(--red2); text-transform: uppercase; animation: fade .3s .3s both; }
 .ruA .nm { display: flex; align-items: center; gap: 1.4cqw; margin-top: 1cqh; font: italic 900 11cqh/.9 var(--loud); text-transform: uppercase; letter-spacing: -.01em; transform: skewX(-8deg); animation: slam .45s .35s cubic-bezier(.2, 1.5, .4, 1) both; }
@@ -126,7 +143,7 @@
 .hint { position: absolute; z-index: 40; right: 2cqw; bottom: 2cqh; font: 600 1.6cqh/1 var(--body); letter-spacing: .3em; color: var(--ash); text-transform: uppercase; display: none; }
 .ru.on ~ .hint { display: block; }
 .stats { display: flex; flex-wrap: wrap; gap: 8px; }
-@media (max-width: 720px) { .ruA .face { height: 56cqh; opacity: .5; } .ruA .txt { left: 4cqw; top: 22cqh; } .ruA .nm { font-size: 8cqh; } .ruB .paper { width: 86cqw; } .ruB .face { display: none; } }
+@media (max-width: 720px) { .ruA .face, .ruA .fig { height: 60cqh; opacity: .55; } .ruA .artnote { display: none; } .ruA .txt { left: 4cqw; top: 22cqh; } .ruA .nm { font-size: 8cqh; } .ruB .paper { width: 86cqw; } .ruB .face { display: none; } }
 </style>
 </head>
 <body>
@@ -222,13 +239,27 @@
     clearTimeout(rT); rT = setTimeout(function () { radar.classList.remove('on'); }, 2600);
   }
 
+  // Kat (Nov 30): Solar does something for each stat in the cut-in. Stand-ins from her Equinox menu poses, each with its own move
+  // and little things flying off her: Knowledge studies (pages), Courage cheers (flames), Proficiency sews (sparks), Charm teases
+  // (sparkles), Kindness makes a heart (hearts).
+  var POSE = { knowledge: 'study', courage: 'cheer', proficiency: 'sewing', charm: 'tease', kindness: 'heart' };
+  Object.keys(POSE).forEach(function (k) { POSE[k] = '../../assets/femc/equinox/art/solar/' + POSE[k] + '.webp'; });
+  var PFX = {
+    knowledge: '<path d="M4 6h7v13H4zM13 6h7v13h-7z"/>', courage: G.courage, proficiency: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>',
+    charm: '<path d="M12 3l2.2 6.8H21l-5.5 4 2.1 6.7L12 16.4l-5.6 4.1 2.1-6.7L3 9.8h6.8z"/>', kindness: '<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>'
+  };
+  function pfx(id) {
+    var h = ''; for (var i = 0; i < 7; i++) h += '<i style="left:' + (20 + Math.random() * 60) + '%;top:' + (25 + Math.random() * 40) + '%;width:' + (3 + Math.random() * 3) + 'cqh;height:' + (3 + Math.random() * 3) + 'cqh;--d:' + (.6 + i * .12) + 's;--r:' + (Math.random() * 80 - 40) + 'deg;--x:' + (Math.random() * 14 - 7) + 'cqw;--y:' + (-12 - Math.random() * 14) + 'cqh"><svg viewBox="0 0 24 24">' + PFX[id] + '</svg></i>';
+    return '<div class="pfx">' + h + '</div>';
+  }
   function pipsHtml(to) { var s = ''; for (var i = 1; i <= 5; i++) s += '<i class="' + (i < to ? 'on' : i === to ? 'new' : '') + '"></i>'; return '<div class="pips">' + s + '<small>Rank ' + to + ' / 15</small></div>'; }
   function big(id) {
     var from = rank[id], to = Math.min(5, from + 1); if (to === from) { rank[id] = 1; return big(id); }
     rank[id] = to; pts[id] = .1;
     var d = ST[id], face = '../../assets/femc/portraits/solar-equinox/' + (id === 'courage' ? 'serious' : 'happy') + '.webp';
     ru.className = 'ru on ru' + look;
-    if (look === 'A') ru.innerHTML = '<i class="dim"></i><i class="slashbg"></i><i class="slashbg k"></i><img class="face" alt="" src="' + face + '"><div class="txt"><div class="k">Social stat</div><div class="nm">' + gly(id) + d.n + '</div>' +
+    if (look === 'A') ru.innerHTML = '<i class="dim"></i><i class="slashbg"></i><i class="slashbg k"></i><img class="fig ' + id + '" alt="" src="' + POSE[id] + '">' + pfx(id) +
+      '<span class="artnote">Stand-in pose · art to make: Solar\'s ' + d.n + ' cut-in</span><div class="txt"><div class="k">Social stat</div><div class="nm">' + gly(id) + d.n + '</div>' +
       '<span class="up">Rank up!</span><div class="rk"><s>' + d.r[from - 1] + '</s> ▸ <b>Lv ' + to + ' “' + d.r[to - 1] + '”</b></div>' + pipsHtml(to) + '</div>';
     else if (look === 'B') ru.innerHTML = '<i class="dim"></i><div class="paper"><h4>Me, lately</h4><div class="rows">' + ORDER.map(function (s) {
         var hit = s === id; return '<div class="row' + (hit ? ' hit' : '') + '">' + gly(s) + '<span>' + ST[s].n + '</span><em>' + (hit ? '<s>' + ST[s].r[from - 1] + '</s> <b>' + ST[s].r[to - 1] + '</b>' : ST[s].r[rank[s] - 1]) + '</em></div>';
