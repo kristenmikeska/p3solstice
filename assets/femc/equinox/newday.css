@@ -1,0 +1,93 @@
+/* Persona 3: Equinox · The New Date (Nov 30 2026; Kat's pick "B + the knife" of demo 111). equinox/newday.js builds it on the
+   engine's morning date card (.g-datecard.eqnd); everything here is scoped to that class, so nothing else changes.
+   Blood red, oxblood, near-black, bone. Reduced motion / html.eqx-still: newday.js adds .still (no slash, no flight). */
+.g-datecard.eqnd { background: rgba(10, 3, 4, .58); }
+.g-datecard.eqnd.out { animation: eqndFade .38s ease forwards; }
+@keyframes eqndFade { to { opacity: 0; } }
+.eqnd .eqnd-fly { position: absolute; inset: 0; display: grid; place-items: center; }
+.eqnd .eqnd-fly.shake { animation: eqndShake .3s steps(3); }
+@keyframes eqndShake { 33% { transform: translate(.6vw, -.6vh); } 66% { transform: translate(-.6vw, .4vh); } }
+.eqnd .eqnd-fly.impact { animation: eqndImpact .32s steps(4); }
+@keyframes eqndImpact { 25% { transform: translate(-.9vw, .8vh); } 50% { transform: translate(.7vw, -.5vh); } 75% { transform: translate(-.3vw, .3vh); } }
+
+/* The bands: B's red under black, slamming in from the left (the engine's own keyframes) */
+.eqnd .g-dc-band { background: #0a0304; box-shadow: 0 0 0 6px #d7102c, 0 0 60px rgba(215, 16, 44, .45); }
+.eqnd .g-dc-band.b2 { background: #d7102c; box-shadow: none; }
+.eqnd .g-dc-inner > .eqx-dial.card { display: none; } /* equinox/ui.js's turning dial: the knife's dial flash replaces it here */
+.eqnd .g-dc-month { color: #ff5a5f; letter-spacing: .5em; }
+
+/* The date: the old one in two halves on top of the new one */
+.eqnd .g-dc-roll { position: relative; height: 1em; overflow: visible; font-size: clamp(64px, min(17vw, 24vh), 210px); }
+.eqnd .g-dc-days { position: relative; animation: none !important; transform: none !important; }
+.eqnd .g-dc-days > span { position: relative; text-shadow: .05em .05em 0 #d7102c; }
+.eqnd .g-dc-days > span small { color: #ff5a5f; }
+.eqnd .g-dc-days > span.eqnd-old { position: absolute; left: 0; right: 0; top: 0; }
+.eqnd .eqnd-old.a { clip-path: polygon(0 0, 100% 0, 100% 38%, 0 58%); }
+.eqnd .eqnd-old.b { clip-path: polygon(0 58%, 100% 38%, 100% 100%, 0 100%); }
+.eqnd.cut .eqnd-old.a { animation: eqndCutA .45s cubic-bezier(.6, 0, .2, 1) forwards; }
+.eqnd.cut .eqnd-old.b { animation: eqndCutB .45s cubic-bezier(.6, 0, .2, 1) forwards; }
+@keyframes eqndCutA { 30% { transform: skewX(-8deg); } 100% { transform: translate(-30vw, 4vh) rotate(-8deg) skewX(-8deg); opacity: 0; } }
+@keyframes eqndCutB { 30% { transform: skewX(-8deg); } 100% { transform: translate(30vw, 6vh) rotate(6deg) skewX(-8deg); opacity: 0; } }
+.eqnd .eqnd-new { opacity: 0; }
+.eqnd .eqnd-new.in { animation: eqndPunch .5s cubic-bezier(.2, 1.5, .4, 1) forwards; }
+@keyframes eqndPunch { from { opacity: 0; transform: scale(2.4) skewX(-8deg); } to { opacity: 1; transform: skewX(-8deg); } }
+.eqnd .eqnd-dd { position: relative; display: inline-block; font-weight: inherit; }
+.eqnd .eqnd-dd.stabbed { animation: eqndSplit .5s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes eqndSplit { 30% { text-shadow: .05em .05em 0 #d7102c, 0 0 .3em #ff1f3d; filter: brightness(1.3); } }
+.eqnd.dh .eqnd-dd { color: #ffd9dc; }
+.eqnd .eqnd-slash { position: absolute; z-index: 2; left: 8%; right: 8%; top: 50%; height: .045em; background: #f6efe9; transform: rotate(-8deg) scaleX(0); transform-origin: 0 50%; pointer-events: none; }
+.eqnd .eqnd-slash.go { animation: eqndSlash .22s ease-out forwards; }
+@keyframes eqndSlash { 60% { transform: rotate(-8deg) scaleX(1); opacity: 1; } 100% { transform: rotate(-8deg) scaleX(1); opacity: 0; } }
+
+/* Weather and moon chips snap in one after the other */
+.eqnd .g-dc-info { animation: none; }
+.eqnd .g-dc-info > span { opacity: 0; background: rgba(246, 239, 233, .1); }
+.eqnd.chips .g-dc-info > span { animation: eqndChip .45s cubic-bezier(.2, 1.4, .4, 1) forwards; }
+.eqnd.chips .g-dc-info > span:nth-child(2) { animation-delay: .16s; }
+.eqnd .g-dc-info > span.fm { background: #d7102c; color: #0a0304; }
+@keyframes eqndChip { from { opacity: 0; transform: translateX(-4vw) skewX(-12deg); } to { opacity: 1; transform: skewX(-12deg); } }
+
+/* Skipped days zip by */
+.eqnd .eqnd-strip { position: absolute; z-index: 1; left: 0; top: 16vh; display: flex; gap: 1vw; white-space: nowrap; pointer-events: none; animation: eqndStrip 1s linear forwards; }
+.eqnd .eqnd-strip i { display: grid; place-items: center; width: max(64px, 9vw); height: 9vh; background: rgba(246, 239, 233, .12); color: #9a7f7c; font: italic 900 4vh/1 var(--cond); transform: skewX(-12deg); }
+@keyframes eqndStrip { from { transform: translateX(100vw); } to { transform: translateX(calc(-100% - 10vw)); } }
+
+/* The knife */
+.eqnd .eqnd-kn { position: absolute; z-index: 6; pointer-events: none; transform-origin: 50% 100%; }
+.eqnd .eqnd-kn > svg, .eqnd .eqnd-kn > img { display: block; width: 100%; height: 100%; overflow: visible; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(.8vh 1vh 0 rgba(10, 3, 4, .55)); }
+.eqnd .eqnd-kn.in > svg, .eqnd .eqnd-kn.in > img { clip-path: polygon(-400% -400%, 500% -400%, 500% 88%, -400% 88%); }
+.eqnd .eqnd-kn .thr { fill: none; stroke: #d7102c; stroke-width: 1.6; stroke-linecap: round; }
+.eqnd .eqnd-kn.quiver { animation: eqndQuiver .5s ease-out; }
+@keyframes eqndQuiver { 20% { rotate: 3deg; } 40% { rotate: -2.2deg; } 60% { rotate: 1.4deg; } 80% { rotate: -.6deg; } }
+.eqnd .eqnd-crack { position: absolute; z-index: 5; pointer-events: none; overflow: visible; }
+.eqnd .eqnd-crack path { fill: none; stroke: #0a0304; stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 60; stroke-dashoffset: 60; animation: eqndCrk .22s ease-out forwards; }
+.eqnd .eqnd-crack path.r { stroke: #d7102c; stroke-width: .7; }
+.eqnd .eqnd-crack.quiet path { animation: none; stroke-dashoffset: 0; }
+@keyframes eqndCrk { to { stroke-dashoffset: 0; } }
+.eqnd .eqnd-drip { position: absolute; z-index: 4; border-radius: 0 0 1vh 1vh; background: linear-gradient(#ff1f3d, #8f0b1f); transform-origin: 50% 0; transform: scaleY(0); pointer-events: none; animation: eqndDrip 1.6s cubic-bezier(.5, 0, .4, 1) forwards; }
+@keyframes eqndDrip { 70% { transform: scaleY(1); } 100% { transform: scaleY(1.06); } }
+.eqnd .eqnd-spark { position: absolute; z-index: 7; background: #f6efe9; transform-origin: 0 50%; pointer-events: none; animation: eqndSpk .35s ease-out forwards; }
+@keyframes eqndSpk { from { opacity: 1; scale: .3 1; } to { opacity: 0; scale: 1.6 1; translate: var(--dx) var(--dy); } }
+/* Equinox's touch: the red dial flash with its falling tick, and the thread snapping taut to the HUD clock */
+.eqnd .eqnd-dial { position: absolute; z-index: 4; pointer-events: none; opacity: 0; animation: eqndDial .9s ease-out forwards; }
+.eqnd .eqnd-dial i { position: absolute; left: 50%; top: 0; width: 4px; height: 7.6%; margin-left: -2px; background: #ff1f3d; transform-origin: 50% var(--r); box-shadow: 0 0 8px #d7102c; }
+.eqnd .eqnd-dial i.drop { animation: eqndTick .9s .25s cubic-bezier(.5, 0, .9, .4) forwards; }
+@keyframes eqndDial { 0% { opacity: 0; transform: scale(.6) rotate(-20deg); } 25% { opacity: 1; transform: scale(1.04) rotate(0); } 70% { opacity: .9; } 100% { opacity: 0; transform: scale(1.12); } }
+@keyframes eqndTick { to { translate: 0 22vh; rotate: 40deg; opacity: 0; } }
+.eqnd .eqnd-taut { position: absolute; z-index: 5; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.eqnd .eqnd-taut path { fill: none; stroke: #d7102c; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100;
+  filter: drop-shadow(0 0 3px rgba(215, 16, 44, .8)); animation: eqndTaut .3s .08s ease-out forwards, eqndTug .4s .55s ease-in forwards; }
+@keyframes eqndTaut { to { stroke-dashoffset: 0; } }
+@keyframes eqndTug { to { stroke-width: 1.2; opacity: .45; } }
+
+/* The HUD's date box takes the hit when the card lands */
+.g-hud-day.eqnd-pulse { animation: eqndHud .6s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes eqndHud { 0% { filter: drop-shadow(0 0 0 #d7102c) drop-shadow(0 0 14px #d7102c) brightness(1.6); transform: scale(1.08); } 100% { filter: none; transform: none; } }
+
+/* Still: the new date simply stands, the knife already in it */
+.eqnd.still .eqnd-old, .eqnd.still .eqnd-slash, .eqnd.still .eqnd-strip { display: none; }
+.eqnd.still .eqnd-new { opacity: 1; transform: skewX(-8deg); animation: none; }
+.eqnd.still .g-dc-info > span { opacity: 1; transform: skewX(-12deg); animation: none; }
+.eqnd.still .eqnd-fly, .eqnd.still .eqnd-kn { animation: none; }
+:root.eqx-still .g-hud-day.eqnd-pulse { animation: none; }
+@media (prefers-reduced-motion: reduce) { .g-hud-day.eqnd-pulse { animation: none; } }

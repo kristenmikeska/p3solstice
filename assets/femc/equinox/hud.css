@@ -1,0 +1,118 @@
+/* Persona 3: Equinox · the date box (Nov 30 2026; Kat's pick A "Reload strip" of demo 115). equinox/hud.js marks the field
+   HUD's date corner .g-hud-day.eqh and adds the ribbon (.eqh-strip), the moon tip (.eqh-mtip) and the red wipe (.eqh-wipe);
+   the moon (.g-moon.eqh-moon) and weather tile (.g-wx.eqh-wx[data-wxk]) are the engine's own elements, restyled.
+   Blood red, oxblood, near-black, bone. Load after equinox/ui.css (and icons.css if present). */
+.g-hud-day.eqh { --eqh-sw: 300px; --w: 100px; }
+.g-hud-day.eqh > .eqh-strip, .g-hud-day.eqh > .eqh-mtip { justify-self: end; }
+.g-hud-day.eqh.eqx-has-dial > .eqh-strip, .g-hud-day.eqh.eqx-has-dial > .eqh-mtip { grid-column: 1; }
+.g-hud-day.eqh > .eqx-dial.hud { grid-row: 1 / span 3; align-self: start; }
+.g-hud-day.eqh .g-hud-row { position: relative; gap: 14px; }
+
+/* The part of the day lives in the ribbon; the engine's word stays in the box for the tests and wrong.js, hidden from view */
+.g-hud .eqh .g-when .g-slot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.g-hud .eqh .g-when:not(:has(.g-label)) { margin: 0; }
+
+/* ── The moon behind the date ── */
+.g-hud .eqh .g-sky .g-moon.eqh-moon { position: absolute; z-index: -1; left: 6px; top: -20px; width: 86px; height: 86px; padding: 0; border: 0; background: none; transform: none; opacity: .85;
+  transition: width .6s, height .6s, top .6s, opacity .6s; pointer-events: auto; }
+.g-hud .eqh .g-moon.eqh-moon svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.g-hud .eqh .g-moon .dk { fill: #2a0509; stroke: #8f0b1f; stroke-width: .6; }
+.g-hud .eqh .g-moon .lt { fill: #f6efe9; }
+.g-hud .eqh .g-moon.full svg { filter: drop-shadow(0 0 6px #f6efe9) drop-shadow(0 0 16px #d7102c); }
+:root:not(.eqx-still) .g-hud .eqh .g-moon.full svg { animation: eqhFull 2.6s ease-in-out infinite; }
+@keyframes eqhFull { 50% { filter: drop-shadow(0 0 3px #f6efe9) drop-shadow(0 0 28px #d7102c); } }
+.g-hud.dark .eqh .g-sky .g-moon.eqh-moon { width: 120px; height: 120px; top: -36px; left: -6px; opacity: 1; }
+.g-hud.dark .eqh .g-moon .lt { fill: #f3d9d2; }
+.eqh-mtip { margin-top: 3px; font: 600 11px/1.2 var(--cond); letter-spacing: .08em; color: #9a7f7c; text-align: right; text-shadow: 0 0 8px #0a0304; white-space: nowrap; }
+.eqh-mtip b { color: #ff5a5f; font-weight: 700; }
+
+/* ── The weather tile, its icon moving ── */
+.g-hud .eqh .g-sky button.g-wx.eqh-wx { display: grid; place-items: center; width: 50px; height: 50px; padding: 4px; transform: none; border: 2px solid #4a0a12; background: rgba(10, 3, 4, .85);
+  clip-path: polygon(10% 0, 100% 6%, 90% 100%, 0 92%); }
+.g-hud .eqh .g-sky button.g-wx.eqh-wx:is(:hover, :focus-visible) { border-color: #f6efe9; background: #2a0509; }
+.g-hud .eqh .g-sky .g-wx.eqh-wx .eqi-wx { --eqi: 38px; transform: none; }
+.g-hud .eqh .g-wx.eqh-wx > svg.eqh-wxd { width: 100%; height: 100%; overflow: visible; }
+/* the cut-paper icon (equinox/icons.js): .s shapes, .l / .rl lines, .r ink shapes */
+.eqh-wx .eqi-g * { transform-box: view-box; }
+.eqh-wx[data-wxk="clear"] .eqi-g .rl { transform-origin: 12px 12px; animation: eqhSpin 14s linear infinite; }
+.eqh-wx:is([data-wxk="cloudy"], [data-wxk="drizzle"], [data-wxk="rain"], [data-wxk="storm"], [data-wxk="snow"], [data-wxk="heavy"], [data-wxk="fog"]) .eqi-g .s { animation: eqhDrift 5s ease-in-out infinite alternate; }
+.eqh-wx[data-wxk="cloudy"] .eqi-g .l { animation: eqhDrift 4s ease-in-out infinite alternate-reverse; }
+.eqh-wx:is([data-wxk="drizzle"], [data-wxk="rain"]) .eqi-g .rl { animation: eqhFall .9s linear infinite; }
+.eqh-wx[data-wxk="drizzle"] .eqi-g .rl { animation-duration: 1.5s; }
+.eqh-wx[data-wxk="storm"] .eqi-g .r { animation: eqhBolt 3.2s steps(1) infinite; }
+.eqh-wx:is([data-wxk="snow"], [data-wxk="heavy"]) .eqi-g circle.r { animation: eqhSnow 2.8s linear infinite; }
+.eqh-wx:is([data-wxk="snow"], [data-wxk="heavy"]) .eqi-g circle.r:nth-of-type(2n) { animation-delay: -1.3s; }
+.eqh-wx:is([data-wxk="snow"], [data-wxk="heavy"]) .eqi-g circle.r:nth-of-type(3n) { animation-delay: -.6s; }
+.eqh-wx[data-wxk="fog"] .eqi-g .rl { animation: eqhFog 4s ease-in-out infinite alternate; }
+/* the drawn fallback (no icons.js on the page) */
+.eqh-wxd .cl { fill: #f6efe9; } .eqh-wxd .cl2 { fill: #d9c2b8; } .eqh-wxd .sun { fill: #ff5a5f; }
+.eqh-wxd .ray { stroke: #ff5a5f; stroke-width: 2.4; stroke-linecap: round; }
+.eqh-wxd .rays { transform-origin: 20px 20px; animation: eqhSpin 14s linear infinite; }
+.eqh-wxd .drift { animation: eqhDrift 5s ease-in-out infinite alternate; }
+.eqh-wxd .dr { stroke: #ff5a5f; stroke-width: 1.8; stroke-linecap: round; animation: eqhFall .9s linear infinite; }
+.eqh-wx[data-wxk="drizzle"] .eqh-wxd .dr { animation-duration: 1.5s; }
+.eqh-wxd .sn { fill: #f6efe9; animation: eqhSnow 2.8s linear infinite; }
+.eqh-wxd .bolt { fill: #d7102c; animation: eqhBolt 3.2s steps(1) infinite; }
+.eqh-wxd .fg { stroke: #9a7f7c; stroke-width: 2.4; stroke-linecap: round; animation: eqhFog 4s ease-in-out infinite alternate; }
+.eqh-wxd .fg:nth-of-type(2n) { animation-direction: alternate-reverse; }
+@keyframes eqhSpin { to { transform: rotate(360deg); } }
+@keyframes eqhDrift { from { transform: translateX(-1.4px); } to { transform: translateX(1.4px); } }
+@keyframes eqhFall { 0% { transform: translate(1px, -3px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translate(-1.5px, 5px); opacity: 0; } }
+@keyframes eqhSnow { 0% { transform: translate(0, -3px); opacity: 0; } 20% { opacity: 1; } 50% { transform: translate(1px, 1px); } 100% { transform: translate(-.6px, 6px); opacity: 0; } }
+@keyframes eqhBolt { 0%, 8%, 14%, 100% { opacity: .15; } 4%, 10% { opacity: 1; } }
+@keyframes eqhFog { from { transform: translateX(-2px); } to { transform: translateX(2px); } }
+
+/* ── The ribbon of the day's parts ── */
+.eqh-strip { position: relative; width: var(--eqh-sw); height: 30px; margin-top: 6px; overflow: hidden; background: rgba(10, 3, 4, .88); transform: skewX(-14deg); border-right: 6px solid #d7102c; }
+.eqh-strip .mark { position: absolute; left: calc(50% - var(--w) / 2); top: 4px; bottom: 4px; width: var(--w); background: #f6efe9;
+  clip-path: polygon(1.5% 6%, 22% 0, 47% 5%, 74% 0, 100% 3%, 98.5% 94%, 77% 100%, 52% 95%, 26% 100%, 0 97%); }
+.eqh-strip .rail { position: absolute; z-index: 1; top: 0; bottom: 0; left: 50%; display: flex; align-items: center;
+  transform: translateX(calc(var(--k, 0) * var(--w) * -1 - var(--w) / 2)); transition: transform .9s cubic-bezier(.6, 0, .2, 1); }
+.eqh-strip .rail.hold { transition: none; }
+.eqh-strip .rail span { flex: none; width: var(--w); overflow: hidden; text-align: center; white-space: nowrap; transform: skewX(14deg);
+  font: italic 800 13px/1 var(--cond); letter-spacing: .1em; text-transform: uppercase; color: #9a7f7c; transition: color .4s; }
+.eqh-strip .rail span.on { color: #0a0304; }
+.g-hud.dark .eqh-strip { background: #2a0509; border-color: #ff5a5f; }
+.g-hud.dark .eqh-strip .mark { background: #d7102c; }
+.g-hud.dark .eqh-strip .rail span { color: #8f0b1f; } .g-hud.dark .eqh-strip .rail span.on { color: #0a0304; }
+
+/* The part of the day changing: a red wipe across the box */
+.eqh-wipe { position: absolute; z-index: 3; inset: -8px -14px; overflow: hidden; pointer-events: none; }
+.eqh-wipe::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 70%;
+  background: linear-gradient(100deg, transparent 8%, #d7102c 8% 16%, #0a0304 16% 84%, transparent 84%); transform: translateX(160%); animation: eqhWipe .8s cubic-bezier(.6, 0, .2, 1) forwards; }
+@keyframes eqhWipe { to { transform: translateX(-160%); } }
+
+/* ── The Dark Hour: red, and everything that moved stops where it is ── */
+.g-hud.dark .eqh .g-wx *, .g-hud.dark .eqh .g-moon * { animation-play-state: paused !important; }
+.g-hud.dark .eqh-wxd .cl, .g-hud.dark .eqh-wxd .cl2 { fill: #4a0a12; }
+.g-hud.dark .eqh-wxd :is(.dr, .ray) { stroke: #d7102c; }
+.g-hud.dark .eqh-wxd .sn { fill: #ff5a5f; }
+:root:not(.eqx-still):not(.eqx-calm) .g-hud.dark .eqh .g-date b { animation: eqhGlitch 2.2s steps(1) infinite; }
+@keyframes eqhGlitch { 0%, 86%, 100% { transform: none; } 88% { transform: translateX(6px) skewX(-8deg); text-shadow: -8px 0 0 #d7102c; } 92% { transform: translateX(-4px); text-shadow: 8px 0 0 #ff5a5f; } }
+
+/* ── Still (reduced motion, Performance): no loops, no slide ── */
+:root.eqx-still .eqh *, :root.eqx-still .eqh *::before { animation: none !important; transition: none !important; }
+:root.eqx-still .eqh-wipe { display: none; }
+@media (prefers-reduced-motion: reduce) { .eqh *, .eqh *::before { animation: none !important; transition: none !important; } .eqh-wipe { display: none; } }
+
+/* ── Smaller windows ── */
+@media (max-height: 760px) and (min-width: 701px) {
+  .g-hud-day.eqh { --eqh-sw: 260px; --w: 86px; }
+  .g-hud .eqh .g-sky .g-moon.eqh-moon { width: 72px; height: 72px; top: -14px; }
+}
+@media (max-width: 700px), (max-aspect-ratio: 13/10) {
+  .g-hud-day.eqh { --eqh-sw: 210px; --w: 70px; }
+  .eqh-strip { height: 24px; margin-top: 4px; }
+  .eqh-strip .rail span { font-size: 11px; letter-spacing: .06em; }
+  .g-hud .eqh .g-sky .g-moon.eqh-moon { width: 58px; height: 58px; top: -10px; left: 2px; }
+  .g-hud.dark .eqh .g-sky .g-moon.eqh-moon { width: 76px; height: 76px; top: -18px; }
+  .g-hud .eqh .g-sky button.g-wx.eqh-wx { width: 38px; height: 38px; }
+  .g-hud .eqh .g-sky .g-wx.eqh-wx .eqi-wx { --eqi: 28px; }
+  .eqh-mtip { display: none; }
+}
+/* Wide but short phones: one HUD row; the ribbon and tip go, the word comes back */
+@media (orientation: landscape) and (max-height: 500px) {
+  .eqh-strip, .eqh-mtip { display: none; }
+  .g-hud .eqh .g-when .g-slot { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+  .g-hud .eqh .g-sky .g-moon.eqh-moon, .g-hud.dark .eqh .g-sky .g-moon.eqh-moon { position: static; width: 30px; height: 30px; }
+}
