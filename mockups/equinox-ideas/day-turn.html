@@ -87,6 +87,15 @@
 .spark { position: absolute; z-index: 7; width: 1cqh; height: .25cqh; background: #f6efe9; transform-origin: 0 50%; animation: spk .35s ease-out forwards; }
 @keyframes spk { from { opacity: 1; scale: .3 1; } to { opacity: 0; scale: 1.6 1; translate: var(--dx) var(--dy); } }
 .frame.dh .slam .new .dd { color: #ffd9dc; }
+.dial { position: absolute; z-index: 4; width: 34cqh; height: 34cqh; margin: -17cqh 0 0 -17cqh; pointer-events: none; opacity: 0; animation: dial .9s ease-out forwards; }
+.dial i { position: absolute; left: 50%; top: 0; width: .45cqh; height: 2.6cqh; margin-left: -.22cqh; background: #ff1f3d; transform-origin: 50% 17cqh; box-shadow: 0 0 .8cqh #d7102c; }
+.dial i.drop { animation: tickdrop .9s .25s cubic-bezier(.5, 0, .9, .4) forwards; }
+@keyframes dial { 0% { opacity: 0; transform: scale(.6) rotate(-20deg); } 25% { opacity: 1; transform: scale(1.04) rotate(0); } 70% { opacity: .9; } 100% { opacity: 0; transform: scale(1.12); } }
+@keyframes tickdrop { to { translate: 0 22cqh; rotate: 40deg; opacity: 0; } }
+.taut { position: absolute; z-index: 5; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.taut path { fill: none; stroke: #d7102c; stroke-width: .35; stroke-linecap: round; stroke-dasharray: 200; stroke-dashoffset: 200; animation: taut .35s .1s ease-out forwards, tug .5s 1.1s ease-in forwards; }
+@keyframes taut { to { stroke-dashoffset: 0; } }
+@keyframes tug { to { stroke-width: .15; opacity: .4; } }
 .frame.impact { animation: impact .32s steps(4); }
 @keyframes impact { 25% { transform: translate(-.9cqw, .8cqh); } 50% { transform: translate(.7cqw, -.5cqh); } 75% { transform: translate(-.3cqw, .3cqh); } }
 
@@ -272,10 +281,19 @@
       stage.appendChild(kn);
       var lean = knife === 'hand' ? -38 : -30;
       if (RM.matches) { kn.style.transform = 'rotate(' + lean + 'deg)'; kn.classList.add('in'); return wait(900); }
-      return kn.animate([{ transform: 'translate(70cqw, -80cqh) rotate(-330deg)', opacity: 1 }, { transform: 'translate(0, 0) rotate(' + lean + 'deg)', opacity: 1 }],
-        { duration: 380, easing: 'cubic-bezier(.55, 0, .8, .2)', fill: 'forwards' }).finished.then(function () {
+      return kn.animate([{ transform: 'translate(64cqw, -76cqh) rotate(-300deg)', opacity: 1 }, { transform: 'translate(0, 0) rotate(' + lean + 'deg)', opacity: 1 }],
+        { duration: 300, easing: 'cubic-bezier(.55, 0, .8, .2)', fill: 'forwards' }).finished.then(function () {
         kn.classList.add('in', 'quiver');
         F.classList.remove('impact'); void F.offsetWidth; F.classList.add('impact');
+        // Equinox: a red clock dial flashes round the number and one tick falls (a second gone); the red thread on the hilt
+        // snaps taut up to the clock in the corner, which pulls the date there when it lands.
+        var dl = document.createElement('div'); dl.className = 'dial'; dl.style.left = tx + 'px'; dl.style.top = ty + 'px';
+        for (var t = 0; t < 12; t++) dl.innerHTML += '<i' + (t === 2 ? ' class="drop"' : '') + ' style="transform:rotate(' + (t * 30) + 'deg)"></i>';
+        stage.appendChild(dl);
+        var hb = hud.getBoundingClientRect(), sw = sr.width / 100, sh = sr.height / 100;
+        var hx = (hb.left - sr.left + hb.width * .5) / sw, hy = (hb.top - sr.top + hb.height * .5) / sh, ax = (tx + 5 * fh) / sw, ay = (ty - 44 * fh) / sh;
+        var ta = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); ta.setAttribute('class', 'taut'); ta.setAttribute('viewBox', '0 0 100 100'); ta.setAttribute('preserveAspectRatio', 'none');
+        ta.innerHTML = '<path d="M' + ax + ' ' + ay + ' Q ' + ((ax + hx) / 2) + ' ' + (Math.min(ay, hy) - 4) + ' ' + hx + ' ' + hy + '"/>'; stage.appendChild(ta);
         var cr = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); cr.setAttribute('class', 'crack'); cr.setAttribute('viewBox', '-50 -50 100 100');
         cr.innerHTML = [[-38, -20], [-30, 22], [34, -26], [40, 14], [-6, 40], [10, -44], [-44, 2]].map(function (p, i) {
           var mx = p[0] * .5 + (i % 2 ? 6 : -6), my = p[1] * .5 + (i % 2 ? -5 : 5); return '<path' + (i % 3 === 0 ? ' class="r"' : '') + ' d="M0 0 L' + mx + ' ' + my + ' L' + p[0] + ' ' + p[1] + '" style="animation-delay:' + (i * 25) + 'ms"/>';
