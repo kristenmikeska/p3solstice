@@ -11,8 +11,14 @@
      place of the last scene that played in that slot (read off the scene's DOM as it plays), else the link's home place's
      background (old saves, a reload), who was there (a duo / couple link's members) and the date. Never Elizabeth.
      In the Dark Hour the phone's photos are too dark to see: nothing else is shown unless art exists.
-     // ART: optional Dark Hour photo variants (the same place, empty, wrong). Drop `equinox/art/photos-dh/<bg slug>.webp`
-     //      and list the slug in DH_ART below; until then a Dark Hour photo is only black with its date.
+     Dark Hour photo variants (art batch 212, EQUINOX-ART-TODO 45G-45N; the same place, empty, wrong):
+     `equinox/art/phone/photos/eq-photo-dark-<bg slug>.webp`, slugs listed in DH_ART. A photo's bg is matched on its Solstice
+     slug (an `eqx-` twin and a -snow / -rain / -winter variant of the same view count too: dhSlug); any other photo stays black
+     with no date. A drawn one has the static (45F) flickering over it (phone.css .eqx-static).
+   Art (art batch 212, tools/equinox-ideas.py): the three tabs' icons `art/phone/eq-app-<photos|voicemail|calls>[-dark].webp`
+     (the -dark set in the Dark Hour; the drawn SVG stays underneath until the picture loads, and if it never does); the 0:00
+     call's screen `eq-phone-call-0000.webp` and static `eq-phone-static-0..2.webp` are phone.css backgrounds (.eqx-call-shot,
+     .eqx-static), so a missing file only leaves the drawn red screen.
    Voicemail (data/voicemails.js; Kat: links AND the parents / people at home, a few each, dated, gated): a message arrives
      on its date (and slot) when its gates pass, up to GRACE days late (a skipped stretch doesn't deliver old news); it shows
      as a missed call in Calls too. Read as a transcript typed over a drawn waveform. Keep (★) up to ten.
@@ -43,7 +49,9 @@
   const ORDER = ['early', 'morning', 'lunch', 'afternoon', 'after', 'evening', 'late'];
   const slotIx = s => Math.max(0, ORDER.indexOf(s));
   const GRACE = 10, STAR_MAX = 10, RING_GAP = 4, RING_CHANCE = 0.22, RING_FROM = '4/9', RING_BY = '4/20';
-  const DH_ART = []; // ART: bg slugs with a Dark Hour photo variant in equinox/art/photos-dh/ (none yet)
+  const DH_ART = ['gamepanic-inside', 'port-island-seaside-park', 'port-island-pier', 'iwatodaidorm-laundryroom-night',
+    'iwatodaidorm-kitchen-night', 'gekkoukan-student-council', 'iwatodaidorm-roof-night', 'paulownia-mall-night']; // art batch 212
+  const ART = 'assets/femc/equinox/art/phone/';
   const NO_PHOTO = ['elizabeth', 'unknown'];
   const VBYID = Object.fromEntries((VM.list || []).map(v => [v.id, v]));
   const save = () => { try { if (G().sandboxed && G().sandboxed()) return; G().saveQuiet(); } catch (e) {} };
@@ -192,6 +200,9 @@
     calls: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>'
   };
   const APPS = [['photos', 'Photos'], ['voice', 'Voicemail'], ['calls', 'Calls']];
+  const ICON_ART = { photos: 'photos', voice: 'voicemail', calls: 'calls' };
+  // Kat's icon over the drawn one: the SVG shows until the picture has loaded (and stays if it never does)
+  const iconHtml = k => `<span class="eqx-ic">${ICON[k]}<img src="${esc(`${base()}${ART}eq-app-${ICON_ART[k]}${dark() ? '-dark' : ''}.webp`)}" alt="" onload="this.parentNode.classList.add('art')" onerror="this.remove()"></span>`;
   const NAME = { photos: 'Photos', voice: 'Voicemail', calls: 'Calls' };
 
   function addTabs(ov, nav) {
@@ -199,7 +210,7 @@
     const st = ov.__eqx || (ov.__eqx = {});
     const n = unheard();
     nav.classList.add('eqx-tabs');
-    nav.insertAdjacentHTML('beforeend', APPS.map(([k, t]) => `<button type="button" class="eqx-tab${st.app === k ? ' on' : ''}" data-eqx-app="${k}"${st.app === k ? ' aria-current="page"' : ''}>${ICON[k]}<span>${t}</span>${k === 'voice' && n ? `<em aria-label="${n} new">${n}</em>` : ''}</button>`).join(''));
+    nav.insertAdjacentHTML('beforeend', APPS.map(([k, t]) => `<button type="button" class="eqx-tab${st.app === k ? ' on' : ''}" data-eqx-app="${k}"${st.app === k ? ' aria-current="page"' : ''}>${iconHtml(k)}<span>${t}</span>${k === 'voice' && n ? `<em aria-label="${n} new">${n}</em>` : ''}</button>`).join(''));
   }
   function parts(ov) {
     return { body: ov.querySelector('.g-ph-body'), title: ov.querySelector('.g-ph-top b'), back: ov.querySelector('.g-ph-back') };
@@ -284,17 +295,23 @@
     return { ids, names: names.length > 2 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names.join(' and ') };
   }
   const slugOf = bg => (/([^/]+)\.webp/.exec(bg || '') || [])[1] || '';
+  // the Dark Hour twin's slug for a photo's bg: its own, its Solstice name under an eqx- twin, or the same view's weather variant
+  function dhSlug(bg) {
+    const s = slugOf(bg).replace(/^eqx-/, '');
+    return DH_ART.includes(s) ? s : DH_ART.includes(s.replace(/-(snow|rain|winter)$/, '')) ? s.replace(/-(snow|rain|winter)$/, '') : '';
+  }
+  const dhUrl = bg => { const s = dhSlug(bg); return s ? `${base()}${ART}photos/eq-photo-dark-${s}.webp` : ''; };
   function thumbHtml(ph, i, dh) {
     const w = who(ph), i0 = info(ph.d), f = w.ids[0] && face(w.ids[0], 'happy');
-    const dhArt = dh && DH_ART.includes(slugOf(ph.bg)) ? `${base()}assets/femc/equinox/art/photos-dh/${slugOf(ph.bg)}.webp` : '';
+    const dhArt = dh ? dhUrl(ph.bg) : '';
     return `<button type="button" class="eqx-th${dh ? ' dh' : ''}" data-ph="${i}" aria-label="${esc(dh ? 'A photo, too dark to see' : `${i0?.md || ''}, with ${w.names}`)}">${ph.bg || dhArt ? `<img class="bg${dhArt ? ' dhart' : ''}" src="${esc(dhArt || urlOf(ph.bg))}" alt="" loading="lazy">` : ''}${!dh && f ? `<img class="who" src="${esc(f)}" alt="">` : ''}<span>${esc(dh ? '—:—' : i0?.md || '')}</span></button>`;
   }
   function photoHtml(ph, dh) {
     const w = who(ph), i0 = info(ph.d);
-    const art = dh && DH_ART.includes(slugOf(ph.bg)) ? `${base()}assets/femc/equinox/art/photos-dh/${slugOf(ph.bg)}.webp` : '';
+    const art = dh ? dhUrl(ph.bg) : '';
     const faces = !dh ? w.ids.map(id => face(id, 'happy')).filter(Boolean) : [];
     const cap = dh ? '— — —' : `${i0 ? `${i0.day} ${i0.md}` : ''}${ph.p ? ` · ${ph.p.split(' · ')[0]}` : ''}`;
-    return `<figure class="eqx-photo${dh ? ' dh' : ''}"><div class="eqx-ph-frame">${ph.bg || art ? `<img class="bg${art ? ' dhart' : ''}" src="${esc(art || urlOf(ph.bg))}" alt="">` : ''}
+    return `<figure class="eqx-photo${dh ? ' dh' : ''}"><div class="eqx-ph-frame">${ph.bg || art ? `<img class="bg${art ? ' dhart' : ''}" src="${esc(art || urlOf(ph.bg))}" alt="">` : ''}${art ? '<i class="eqx-static" aria-hidden="true"></i>' : ''}
       ${faces.length ? `<div class="eqx-ph-faces n${Math.min(faces.length, 4)}">${faces.map(src => `<img src="${esc(src)}" alt="">`).join('')}</div>` : ''}
       <figcaption>${esc(cap)}</figcaption></div></figure>
       <p class="eqx-pa-meta">${dh ? 'Too dark to see. The date on it has gone too.' : `With ${esc(w.names)}${ph.p ? `<br><small>${esc(ph.p)}</small>` : ''}`}</p>`;
@@ -435,7 +452,7 @@
     save();
     const rec = () => (state()?.calls || []).find(c => c.kind === 'ghost' && c.d === d0);
     let answered = false, over = false, tone = null, auto = null;
-    const o = ui.overlay(`<div class="eqx-call" role="group" aria-label="Incoming call"><p class="eqx-call-top">Incoming · 0:00</p>
+    const o = ui.overlay(`<i class="eqx-call-shot" aria-hidden="true"></i><i class="eqx-static" aria-hidden="true"></i><div class="eqx-call" role="group" aria-label="Incoming call"><p class="eqx-call-top">Incoming · 0:00</p>
       <div class="eqx-call-av" aria-hidden="true"><i>?</i></div><b class="eqx-call-who">— — —</b><small class="eqx-call-sub">No caller ID</small>
       <p class="eqx-call-tr" hidden></p>
       <div class="eqx-call-btns"><button type="button" class="eqx-ans" data-ans>Answer</button><button type="button" data-close>Let it ring</button></div></div>`, 'g-phone-ov eqx-ring-ov', () => {

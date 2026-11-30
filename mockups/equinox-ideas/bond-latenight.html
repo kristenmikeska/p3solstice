@@ -7,10 +7,14 @@
 <!-- DESIGN MOCKUP ONLY (Nov 27 2026). Card 19 (bonds): a "late night" hub. At 1 a.m. the dorm or the guesthouse is shown as a
      cut-away (A) or as a hallway of doors with light under some of them (B): who's awake right now. Knock on a door, go down to
      the laundry room or the kitchen, or up to the roof. Each visit costs half an hour; at 3:00 Solar has to sleep. Rain changes
-     who's up and locks the roof. Who lives in which room is a stand-in (housing isn't set yet); lines are mood samples, not story. -->
+     who's up and locks the roof. Who lives in which room is a stand-in (housing isn't set yet); lines are mood samples, not story.
+     Art batch 212 (Nov 30): A draws Kat's cut-away of each building (assets/femc/equinox/art/latenight/, EQX_LATENIGHT): the dark
+     picture, and each awake room shows the lit twin clipped to that room's measured box; the guesthouse kitchen and laundry
+     use their own backgrounds now. Without the art, A falls back to the drawn grid. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
+<script src="../../assets/femc/equinox/art/latenight/index.js?v=1"></script>
 <style>
 .frame { background: #050102; }
 .frame .out { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(2.4) brightness(.32); }
@@ -43,6 +47,18 @@
 .rm.sel { outline: .4cqh solid var(--bone); outline-offset: -.4cqh; z-index: 2; }
 .rm.shut { opacity: .45; }
 .rm:hover .lab { background: var(--bone); color: var(--ink); }
+
+/* A with Kat's cut-away: the dark picture, rooms as boxes over it, an awake room shows the lit twin inside its box */
+.cut.art { display: block; bottom: auto; height: auto; aspect-ratio: 16 / 9; max-height: 89cqh; }
+.cut.art::before { display: none; }
+.cut.art .cutd { display: block; width: 100%; height: 100%; object-fit: fill; }
+.cut.art .rm { position: absolute; background: transparent; border-color: transparent; }
+.cut.art .rm .bgi { display: none; }
+.cut.art .rm .litp { position: absolute; max-width: none; height: auto; opacity: 0; transition: opacity .5s; pointer-events: none; }
+.cut.art .rm.lit .litp { opacity: 1; }
+.cut.art .rm.lit { box-shadow: none; border-color: transparent; }
+.cut.art .rm .who { height: 74%; right: 4%; filter: drop-shadow(0 0 1cqh rgba(0, 0, 0, .6)); }
+.cut.art .rm.shut .litp { opacity: 0; }
 
 /* B: the hallway, one floor at a time */
 .hall { position: absolute; z-index: 3; left: 4cqw; top: 8cqh; bottom: 6cqh; width: 58cqw; display: none; flex-direction: column; }
@@ -178,13 +194,14 @@
     guest: { n: 'Kirijo Guesthouse', out: 'kirijo-guesthouse-night', room: 'eqx-guesthouse-room-night',
       roof: { n: 'Roof', bg: 'kirijo-guesthouse-roof-night', wetbg: 'kirijo-guesthouse-roof-night' },
       floors: [['haechan', 'jungwon', 'jihoon'], ['minji', 'hanni', 'hyein'],
-        [{ n: 'Common room', bg: 'eqx-guesthouse-room-winter' }, { n: 'Kitchen', bg: 'iwatodaidorm-kitchen-night', todo: true }, { n: 'Laundry', bg: 'eqx-laundry-booth' }]] }
+        [{ n: 'Common room', bg: 'eqx-guesthouse-room-winter' }, { n: 'Kitchen', bg: 'eqx-guesthouse-kitchen-night' }, { n: 'Laundry', bg: 'eqx-guesthouse-laundry-night' }]] }
   };
   var SHARED = {
     Lounge: 'The TV is on with the sound off. Someone left half a cup of tea.', Kitchen: 'The fridge hums. A note on it says DON’T in three handwritings.',
     Laundry: 'A dryer is still turning. Someone’s hoodie is in it, warm.', 'Common room': 'The heater ticks. A board game is set up mid-turn, abandoned.',
     Roof: 'The city’s quiet. The wind smells like the sea.'
   };
+  var LN = window.EQX_LATENIGHT || {}, LNP = P + 'equinox/art/latenight/', LNKEY = { dorm: 'dorm', guest: 'guesthouse' };
   var b = 'dorm', wet = false, seed = 3, mins = 0, tired = 0, sel = [1, 0], flr = 1, visited = {};
   function rnd(s) { var x = Math.sin(s * 9301 + seed * 49297) * 233280; return x - Math.floor(x); }
   function awake(id, i) { return id !== 'me' && rnd(i + id.length * 7) < PEOPLE[id].up[wet ? 1 : 0]; }
@@ -208,7 +225,16 @@
     document.getElementById('where').textContent = bd.n + (wet ? ' · rain' : '');
     var t = ''; for (var i = 0; i < 3; i++) t += '<i class="' + (i < tired ? '' : 'off') + '"></i>'; document.getElementById('tired').innerHTML = t;
     // A
-    document.getElementById('cut').innerHTML = rows.map(function (row, ri) {
+    var art = LN[LNKEY[b]], cut = document.getElementById('cut');
+    cut.classList.toggle('art', !!(art && art.dark && art.lit));
+    if (art && art.dark && art.lit) {
+      // Kat's cut-away: each room a button over its measured box [x, y, w, h] (% of the picture)
+      cut.innerHTML = '<img class="cutd" src="' + LNP + art.dark + '" alt="">' + rows.map(function (row, ri) { return row.map(function (c, ci) {
+        var bx = ri ? art.floors[ri - 1][ci] : art.roof;
+        var lit = '<img class="litp" src="' + LNP + art.lit + '" alt="" style="width:' + (10000 / bx[2]) + '%;left:' + (-bx[0] / bx[2] * 100) + '%;top:' + (-bx[1] / bx[3] * 100) + '%">';
+        return room(c, ri, ci).replace('<img class="bgi"', lit + '<img class="bgi"').replace('class="rm', 'style="left:' + bx[0] + '%;top:' + bx[1] + '%;width:' + bx[2] + '%;height:' + bx[3] + '%" class="rm');
+      }).join(''); }).join('');
+    } else cut.innerHTML = rows.map(function (row, ri) {
       return '<div class="' + (ri ? 'floor' : 'roofrow') + '">' + row.map(function (c, ci) { return room(c, ri, ci); }).join('') + '</div>'; }).join('');
     // B: one floor
     var row = rows[flr], lbl = flr === 0 ? 'Roof stairs' : (4 - flr) + 'F';

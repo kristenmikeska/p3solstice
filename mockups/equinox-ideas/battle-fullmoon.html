@@ -8,10 +8,13 @@
      cuts in with one line, a painted splash of the boss rises, and its name slams (A), bleeds in (B) or gathers out of whispers (C).
      Spoiler-free: no Equinox boss names or art are used. The bosses here are STAND-INS (Solstice full-moon Shadows, art already in
      the game, drained to red); the real cards would each get a painted splash (art to make). Navigator portraits: Equinox Fuuka /
-     Chenle. No audio. Enter / Space / click skips to the end or replays. -->
+     Chenle. No audio. Enter / Space / click skips to the end or replays.
+     Art batch 212 (Nov 30): Kat's painted red moon fills the disc, and the Splash row shows her painted splashes by month
+     (assets/femc/equinox/art/fullmoon/, EQX_FULLMOON; names stay stand-ins). Months without a splash yet keep the stand-ins. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
+<script src="../../assets/femc/equinox/art/fullmoon/index.js?v=1"></script>
 <style>
 .frame { cursor: pointer; background: radial-gradient(ellipse at 70% 40%, var(--blood), var(--ink) 70%); }
 .frame.shake { animation: shake .42s steps(6) 1; }
@@ -27,6 +30,10 @@
 .moon::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 40% 38%, var(--red2), var(--red) 45%, var(--crim) 80%);
   clip-path: inset(100% 0 0 0); transition: clip-path 1.1s var(--swing); }
 .moon::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--grain); opacity: .35; mix-blend-mode: multiply; }
+.moon.art::before { background: var(--moonart) center / cover no-repeat; }
+.moon.art { background: radial-gradient(circle at 38% 36%, #1c0508, #0a0203 70%); }
+.splash.art img { filter: drop-shadow(0 0 4cqh rgba(215, 16, 44, .45)); -webkit-mask: linear-gradient(transparent, #000 12%); mask: linear-gradient(transparent, #000 12%); }
+.splash.art .stroke { display: none; }
 .s1 .moon::before, .s2 .moon::before, .s3 .moon::before, .s4 .moon::before, .s5 .moon::before { clip-path: inset(0 0 0 0); }
 .s1 .moon { box-shadow: 0 0 10cqh 2cqh rgba(215, 16, 44, .55); }
 .s2 .moon, .s3 .moon, .s4 .moon, .s5 .moon { left: 7cqw; top: 9cqh; width: 9cqh; height: 9cqh; margin: 0; box-shadow: 0 0 4cqh rgba(215, 16, 44, .6); }
@@ -143,6 +150,7 @@
   <div class="ctrl" id="cb"><span class="lbl">Stand-in</span>
     <button type="button" data-b="0" aria-pressed="true">One</button><button type="button" data-b="1" aria-pressed="false">Two</button><button type="button" data-b="2" aria-pressed="false">Three</button>
     <button type="button" id="replay">↻ Replay</button></div>
+  <div class="ctrl" id="cm"><span class="lbl">Splash (Kat's art)</span></div>
 </main>
 <section class="notes">
   <div>
@@ -176,16 +184,29 @@
     chenle: { who: 'Chenle · navigating', face: 'chenle-equinox/serious', lines: ['Okay. That one is NOT on any floor I mapped.', 'Weakness? Give me a turn. Maybe two. Don’t die in the first one.', 'I’m reading it. It’s… reading me back? No. Fight. Go.'], late: 'Wait. When did that get there?' }
   };
   var WH = ['down here', 'you came', 'sit', 'it’s late', 'stay', 'who let you', 'quiet now', 'all of you'];
-  var v = 'A', nv = 'fuuka', b = 0, timers = [], step = 0;
+  var v = 'A', nv = 'fuuka', b = 0, timers = [], step = 0, mo = null;
+  // Kat's painted splashes (art batch 212), by month only
+  var FM = window.EQX_FULLMOON || { moon: null, ops: {} }, FMP = P + 'equinox/art/fullmoon/';
+  var MONTHS = [['eqx-knock', 'April'], ['eqx-first-hill', 'May'], ['eqx-second-hill', 'June'], ['eqx-third-hill', 'July'], ['eqx-table-op', 'August'],
+    ['eqx-equinox', 'September'], ['eqx-1023', 'October'], ['eqx-1122', 'November'], ['eqx-1221', 'December'], ['eqx-0120', 'January'],
+    ['eqx-0218', 'February'], ['eqx-0305', 'March']];
+  if (FM.moon) { var md = F.querySelector('.moon'); md.classList.add('art'); md.style.setProperty('--moonart', 'url("' + FMP + FM.moon + '")'); }
+  (function () {
+    var g = document.getElementById('cm'), h = '<button type="button" data-m="" aria-pressed="true">Stand-ins</button>';
+    MONTHS.forEach(function (m) { if (FM.ops[m[0]]) h += '<button type="button" data-m="' + m[0] + '" aria-pressed="false">' + m[1] + '</button>'; });
+    g.insertAdjacentHTML('beforeend', h);
+  })();
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function setS(n) { step = n; F.className = F.className.replace(/\bs\d\b/g, '').replace(/\s+/g, ' ').trim() + ' s' + n; }
   function fill() {
-    var B = BOSS[b], N = NAV[nv];
-    document.getElementById('simg').src = P + 'battle/art/shadows/' + B.img + '.webp';
+    var B = BOSS[b], N = NAV[nv], M = mo && MONTHS.filter(function (x) { return x[0] === mo; })[0];
+    document.getElementById('simg').src = M ? FMP + FM.ops[mo] : P + 'battle/art/shadows/' + B.img + '.webp';
+    F.querySelector('.splash').classList.toggle('art', !!M);
+    F.querySelector('.tag').textContent = M ? 'Kat’s painted splash · ' + M[1] + ' · name is a stand-in' : 'Stand-in boss (Solstice art) · painted splash = art to make';
     document.getElementById('nimg').src = P + 'portraits/' + N.face + '.webp';
     document.getElementById('nwho').textContent = N.who;
     document.getElementById('nline').textContent = v === 'C' ? N.late : N.lines[b];
-    document.getElementById('narc').textContent = B.arc;
+    document.getElementById('narc').textContent = M ? 'The ' + M[1] + ' full moon' : B.arc;
     document.getElementById('nepi').textContent = B.epi;
     var nm = NAMES[b], h = '';
     for (var i = 0; i < nm.length; i++) {
@@ -230,6 +251,7 @@
   group('cv', 'data-v', function (x) { F.classList.remove('v' + v); v = x; F.classList.add('v' + v); });
   group('cn', 'data-n', function (x) { nv = x; });
   group('cb', 'data-b', function (x) { b = +x; });
+  group('cm', 'data-m', function (x) { mo = x || null; });
   document.getElementById('replay').addEventListener('click', play);
   play();
 })();

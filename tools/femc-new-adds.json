@@ -65644,6 +65644,403 @@
     "assets/femc/cg/eqx-trip-beach-pier-cg.webp": "eb75358831977305abb295c1e9c3f8592fd60d563af928ee2a01a062c76e110f"
    },
    "placement": "Equinox art 56B-CG9, the beach weekend; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); Kat's file is named qx-trip-beach-pier-cg.png (missing e), read as eqx-; not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 212,
+   "source": "Equinox/eq-phone-apps.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "634a002c8f5fc021167de3310a48b1d8d5ba01e23ff6fa0d4651b329b59fbb42",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/phone/eq-app-photos.webp",
+   "outputs": {
+    "assets/femc/equinox/art/phone/eq-app-photos.webp": "67fe1ba0a4f5a1f0d65983ffc445d1420f3435b089a9966563157c0fd65576a6",
+    "assets/femc/equinox/art/phone/eq-app-voicemail.webp": "c293ad756585081571729f24d1740c111306f76b8e16f8ee4f52b8d1740c429c",
+    "assets/femc/equinox/art/phone/eq-app-calls.webp": "e5e8039cbb637715841939076dad3c1298ec5a213a4d2f24c88b63b1d38b27db",
+    "assets/femc/equinox/art/phone/eq-app-photos-dark.webp": "0253717639a2a8e38a709dc45108f6f13f63340b5aa8ef7c202e00d4b312b86b",
+    "assets/femc/equinox/art/phone/eq-app-voicemail-dark.webp": "26fcb77dd074a3a90ec1a6a6376bd2eaca0856bc2441c74fd1cb0b647648fa48",
+    "assets/femc/equinox/art/phone/eq-app-calls-dark.webp": "862c85827749ba2837dbb827baadfb9340a909ddb234066a498fb410938c4ba4"
+   },
+   "placement": "Equinox art 45D; 3 x 2 cut at the emptiest lines, each icon trimmed and centred on one square, 128 px q92 alpha (tools/equinox-ideas.py); faint alpha<=8 haze cleared (2.8% of the picture); phone.js tab icons (the -dark set in the Dark Hour), the drawn SVG stays as fallback (manifest batch 212, Nov 30 2026)"
+  },
+  {
+   "batch": 212,
+   "source": "Equinox/eq-phone-call-0000.png",
+   "size": [
+    1086,
+    1448
+   ],
+   "sha256": "79fa94f44030912dbe1d648f8603730038e89a25bf7e954cf59eb71b70f9d271",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/phone/eq-phone-call-0000.webp",
+   "outputs": {
+    "assets/femc/equinox/art/phone/eq-phone-call-0000.webp": "d09c18aa1a2656e9b76c8732a1f92ba33f0cc808b71d8f6dbef016020d3bb8b3"
+   },
+   "placement": "Equinox art 45E; RGB q86 native; phone.css .eqx-call-shot behind the 0:00 incoming call (manifest batch 212, Nov 30 2026)"
+  },
+  {
+   "batch": 212,
+   "source": "Equinox/eq-phone-static.png",
+   "size": [
+    1923,
+    818
+   ],
+   "sha256": "e6e78ae64a915b53b032874b598d0de7a7359f11e61fa33c15cdb680beb965fb",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/phone/eq-phone-static-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/phone/eq-phone-static-0.webp": "91da3a6d959f48a05d07ebef166b72066d6fc503b17170a2c1dceec27570aa6f",
+    "assets/femc/equinox/art/phone/eq-phone-static-1.webp": "9615e09e6ba96d3c5503d375e803872d5562305bf09e5c769a155501e7151b01",
+    "assets/femc/equinox/art/phone/eq-phone-static-2.webp": "92da2bf8860e54946e98381f14c0a30c3d9f1c51bbe6fc3940d427843ceb9957"
+   },
+   "placement": "Equinox art 45F; cut in equal thirds, q90 alpha; the sheet is nearly empty (alpha mostly 1-15) so our copy's alpha is x4 (<=2 cleared); phone.css .eqx-static loop over the 0:00 call and drawn Dark Hour photos (manifest batch 212, Nov 30 2026)"
+  },
+  {
+   "batch": 212,
+   "source": "Equinox/eq-photo-dark-gamepanic-inside.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "3220c45dbbb53079a09ba9d64bca4678d54d068244e84db718627c85759cdd19",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/phone/photos/eq-photo-dark-gamepanic-inside.webp",
+   "outputs": {
+    "assets/femc/equinox/art/phone/photos/eq-photo-dark-gamepanic-inside.webp": "9b1086d5b87bd77e4c046d31310b620895b591b859af9b818039d1e583a05240"
+   },
+   "placement": "Equinox art 45G-45N (gamepanic-inside); RGB q86 method 6 native; phone.js DH_ART: the Photos app shows it for a photo of gamepanic-inside (or its eqx- / weather twin) in the Dark Hour (manifest batch 212, Nov 30 2026)"
+  },
+  {
+   "batch": 212,
+   "source": "Equinox/eq-photo-dark-port-island-seaside-park.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "de4ec51916a14c92851285ff053c2e795218a90fc032fe059bbec211de179f0f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/phone/photos/eq-photo-dark-port-island-seaside-park.webp",
+   "outputs": {
+    "assets/femc/equinox/art/phone/photos/eq-photo-dark-port-island-seaside-park.webp": "d1ff23a0cca1cc651148fb09c0c946dd965de9bb7867fd0ab4f41413c3663750"
+   },
+   "placement": "Equinox art 45G-45N (port-island-seaside-park); RGB q86 method 6 native; phone.js DH_ART: the Photos app shows it for a photo of port-island-seaside-park (or its eqx- / weather twin) in the Dark Hour (manifest batch 212, Nov 30 2026)"
+  },
+  {
+   "batch": 212,
+   "source": "Equinox/eq-photo-dark-port-island-pier.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "9c4914afeed8e9530912608ba9831ca3a5827cfa18d33d247833cc369eaa93b3",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/phone/photos/eq-photo-dark-port-island-pier.webp",
+   "outputs": {
+    "assets/femc/equinox/art/phone/photos/eq-photo-dark-port-island-pier.webp": "60b2a6436bfccd5da312684eaab64ee09ef5a5b1da31d7f76c9f2d211c70be96"
+   },
+   "placement": "Equinox art 45G-45N (port-island-pier); RGB q86 method 6 native; phone.js DH_ART: the Photos app shows it for a photo of port-island-pier (or its eqx- / weather twin) in the Dark Hour (manifest batch 212, Nov 30 2026)"
+  },
+  {
+   "batch": 212,
+   "source": "Equinox/eq-photo-dark-iwatodaidorm-laundryroom-night.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "1674dde1b542c924e886d4bc10d71a77da444f44f8005f26af5e9eacf9f5bfcb",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/phone/photos/eq-photo-dark-iwatodaidorm-laundryroom-night.webp",
+   "outputs": {
+    "assets/femc/equinox/art/phone/photos/eq-photo-dark-iwatodaidorm-laundryroom-night.webp": "090f65c01c36a361b705d52f5aa9a53883621dae6e5e5d5627a35ee1173114c2"
+   },
+   "placement": "Equinox art 45G-45N (iwatodaidorm-laundryroom-night); RGB q86 method 6 native; phone.js DH_ART: the Photos app shows it for a photo of iwatodaidorm-laundryroom-night (or its eqx- / weather twin) in the Dark Hour (manifest batch 212, Nov 30 2026)"
+  },
+  {
+   "batch": 212,
+   "source": "Equinox/eq-photo-dark-iwatodaidorm-kitchen-night.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "1a614e19ba5cd6b740bf25db2d2720aabcebb5fa23612b2a4a9f5335aaea8f1d",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/phone/photos/eq-photo-dark-iwatodaidorm-kitchen-night.webp",
+   "outputs": {
+    "assets/femc/equinox/art/phone/photos/eq-photo-dark-iwatodaidorm-kitchen-night.webp": "4e290bf032dac4806e8bd18d493e3eb9e67343cf35cc22e3516e8e1948ebcd7b"
+   },
+   "placement": "Equinox art 45G-45N (iwatodaidorm-kitchen-night); RGB q86 method 6 native; phone.js DH_ART: the Photos app shows it for a photo of iwatodaidorm-kitchen-night (or its eqx- / weather twin) in the Dark Hour (manifest batch 212, Nov 30 2026)"
+  },
+  {
+   "batch": 212,
+   "source": "Equinox/eq-photo-dark-gekkoukan-student-council.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "c5fa1cb960b06211c01c69a05cc9d14c7d71faae7295f63b644fb05eff89568c",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/phone/photos/eq-photo-dark-gekkoukan-student-council.webp",
+   "outputs": {
+    "assets/femc/equinox/art/phone/photos/eq-photo-dark-gekkoukan-student-council.webp": "876d272e6c169d11fbf492588a66e18412dbda820c062ab383808899106f35eb"
+   },
+   "placement": "Equinox art 45G-45N (gekkoukan-student-council); RGB q86 method 6 native; phone.js DH_ART: the Photos app shows it for a photo of gekkoukan-student-council (or its eqx- / weather twin) in the Dark Hour (manifest batch 212, Nov 30 2026)"
+  },
+  {
+   "batch": 212,
+   "source": "Equinox/eq-photo-dark-iwatodaidorm-roof-night.png",
+   "size": [
+    1679,
+    937
+   ],
+   "sha256": "4126c9e0e17d8d2ffa152e45da1ba3178a78e77809aa215313f2c8f7912c9dc3",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/phone/photos/eq-photo-dark-iwatodaidorm-roof-night.webp",
+   "outputs": {
+    "assets/femc/equinox/art/phone/photos/eq-photo-dark-iwatodaidorm-roof-night.webp": "b78734c8e4de12a587b2aec9f3266c729ece88931ccfbcbaed01ccf17b7379d2"
+   },
+   "placement": "Equinox art 45G-45N (iwatodaidorm-roof-night); RGB q86 method 6 native; phone.js DH_ART: the Photos app shows it for a photo of iwatodaidorm-roof-night (or its eqx- / weather twin) in the Dark Hour (manifest batch 212, Nov 30 2026)"
+  },
+  {
+   "batch": 212,
+   "source": "Equinox/eq-photo-dark-paulownia-mall-night.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "d8081f46c3865cc63dce02b06fa9f964a78c494ae647d98d7203f8f90de437da",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/phone/photos/eq-photo-dark-paulownia-mall-night.webp",
+   "outputs": {
+    "assets/femc/equinox/art/phone/photos/eq-photo-dark-paulownia-mall-night.webp": "2ba6333a05f0e0fd5cfa52f9d1b591febaf00062968b6d035285c1fe791de6d0"
+   },
+   "placement": "Equinox art 45G-45N (paulownia-mall-night); RGB q86 method 6 native; phone.js DH_ART: the Photos app shows it for a photo of paulownia-mall-night (or its eqx- / weather twin) in the Dark Hour (manifest batch 212, Nov 30 2026)"
+  },
+  {
+   "batch": 212,
+   "source": "Equinox/eq-latenight-dorm.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "d83fc449b95ccaacae50171bd1e6eb51f6ec9b0ccc0bd23adde58d8fda8ad89f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/latenight/eq-latenight-dorm.webp",
+   "outputs": {
+    "assets/femc/equinox/art/latenight/eq-latenight-dorm.webp": "7e3d89ced0ef463178e84c0aa913fd3725a5411bf9fdddf395511ec1dc108054"
+   },
+   "placement": "Equinox art 45O; RGB q86 native; room boxes in latenight/index.js (EQX_LATENIGHT); the Late Night feature is not built: shown in mockups/equinox-ideas/bond-latenight.html (manifest batch 212, Nov 30 2026)"
+  },
+  {
+   "batch": 212,
+   "source": "Equinox/eq-latenight-dorm-lit.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "80f34febea53254ab44e32976d10f95451cec420626a62451c3fcda6a766e0ab",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/latenight/eq-latenight-dorm-lit.webp",
+   "outputs": {
+    "assets/femc/equinox/art/latenight/eq-latenight-dorm-lit.webp": "8b7dc86e3ccb86adc0e4b634bd85e8af9794d24bc671e32698c9d4646de2f8fe"
+   },
+   "placement": "Equinox art 45P; RGB q86 native; room boxes in latenight/index.js (EQX_LATENIGHT); the Late Night feature is not built: shown in mockups/equinox-ideas/bond-latenight.html (manifest batch 212, Nov 30 2026)"
+  },
+  {
+   "batch": 212,
+   "source": "Equinox/eq-latenight-guesthouse.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "9535adf01836efd0d9230e58fc539d173386374da76989d55a0313131ad06b3e",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/latenight/eq-latenight-guesthouse.webp",
+   "outputs": {
+    "assets/femc/equinox/art/latenight/eq-latenight-guesthouse.webp": "85847cc43913deea7822e8ac30cb773c3b031ea33fdc5b5eed192234229095f2"
+   },
+   "placement": "Equinox art 45Q; RGB q86 native; room boxes in latenight/index.js (EQX_LATENIGHT); the Late Night feature is not built: shown in mockups/equinox-ideas/bond-latenight.html (manifest batch 212, Nov 30 2026)"
+  },
+  {
+   "batch": 212,
+   "source": "Equinox/eq-latenight-guesthouse-lit.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "89ee96814345053dfa97bc13f8ac8e2c27b1e13eebc48aa3abb76a82ab7d2749",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/latenight/eq-latenight-guesthouse-lit.webp",
+   "outputs": {
+    "assets/femc/equinox/art/latenight/eq-latenight-guesthouse-lit.webp": "85147300705b03e95aa09af36e035ccdfc936055995fafa1f2ed048063e3479f"
+   },
+   "placement": "Equinox art 45R; RGB q86 native; room boxes in latenight/index.js (EQX_LATENIGHT); the Late Night feature is not built: shown in mockups/equinox-ideas/bond-latenight.html (manifest batch 212, Nov 30 2026)"
+  },
+  {
+   "batch": 212,
+   "source": "Equinox/eq-fm-moon.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "f9ecb00b92ba5be6b15cee9f9f7977413e930cffb5700d7dd0ecbc4f420f4c15",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/fullmoon/eq-fm-moon.webp",
+   "outputs": {
+    "assets/femc/equinox/art/fullmoon/eq-fm-moon.webp": "20eeea69f738c077a8c80a762881e2830043d243ca9a97f8602c18c037a6ecff"
+   },
+   "placement": "Equinox art 45T; q92 alpha native, faint haze cleared (alpha<=8 and small faint specks); fullmoon/index.js (EQX_FULLMOON); the full-moon card is not built: shown in mockups/equinox-ideas/battle-fullmoon.html (manifest batch 212, Nov 30 2026)"
+  },
+  {
+   "batch": 212,
+   "source": "Equinox/eq-fm-knock.png",
+   "size": [
+    1086,
+    1448
+   ],
+   "sha256": "3c0a9046b4869a65b4175fe92146ab853b91babb319a2ef45a8dec5fd7d4d20d",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/fullmoon/eq-fm-knock.webp",
+   "outputs": {
+    "assets/femc/equinox/art/fullmoon/eq-fm-knock.webp": "145131ee24cf8da1d9eeceed865da3603a6ce8391acaac1e5f5e0b69ebe0ea89"
+   },
+   "placement": "Equinox art 45U1; q92 alpha native, faint haze cleared (alpha<=8 and small faint specks); fullmoon/index.js (EQX_FULLMOON); the full-moon card is not built: shown in mockups/equinox-ideas/battle-fullmoon.html (manifest batch 212, Nov 30 2026)"
+  },
+  {
+   "batch": 212,
+   "source": "Equinox/eq-fm-first-hill.png",
+   "size": [
+    1086,
+    1448
+   ],
+   "sha256": "d8c6370c983400abb2e01d8108d11b08803a1f7f83f5a664a67569199d485f47",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/fullmoon/eq-fm-first-hill.webp",
+   "outputs": {
+    "assets/femc/equinox/art/fullmoon/eq-fm-first-hill.webp": "e5103dc8def68e269f75387eacab5a7aaf46eaa8b427bda7ccd4670e86c52520"
+   },
+   "placement": "Equinox art 45U2; q92 alpha native, faint haze cleared (alpha<=8 and small faint specks); fullmoon/index.js (EQX_FULLMOON); the full-moon card is not built: shown in mockups/equinox-ideas/battle-fullmoon.html (manifest batch 212, Nov 30 2026)"
+  },
+  {
+   "batch": 212,
+   "source": "Equinox/eq-fm-second-hill.png",
+   "size": [
+    1086,
+    1448
+   ],
+   "sha256": "9dc9e5799ba892e7a2ed964ecfdac98d725285582be55e8e44ea29459b6be01f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/fullmoon/eq-fm-second-hill.webp",
+   "outputs": {
+    "assets/femc/equinox/art/fullmoon/eq-fm-second-hill.webp": "e614ef5f4b1e7fdc93de3e5b9d5a935859796fc209e11497f890e9eb3273e986"
+   },
+   "placement": "Equinox art 45U3; q92 alpha native, faint haze cleared (alpha<=8 and small faint specks); fullmoon/index.js (EQX_FULLMOON); the full-moon card is not built: shown in mockups/equinox-ideas/battle-fullmoon.html (manifest batch 212, Nov 30 2026)"
+  },
+  {
+   "batch": 212,
+   "source": "Equinox/eq-fm-third-hill.png",
+   "size": [
+    1086,
+    1448
+   ],
+   "sha256": "bb948eb45852cdabcdc645a658a158a302265c8a3254d1fba31601371208d0c3",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/fullmoon/eq-fm-third-hill.webp",
+   "outputs": {
+    "assets/femc/equinox/art/fullmoon/eq-fm-third-hill.webp": "cefb24b3aae1688d07257368f9793c5058d165238edc09c5ef659d4a78a64976"
+   },
+   "placement": "Equinox art 45U4; q92 alpha native, faint haze cleared (alpha<=8 and small faint specks); fullmoon/index.js (EQX_FULLMOON); the full-moon card is not built: shown in mockups/equinox-ideas/battle-fullmoon.html (manifest batch 212, Nov 30 2026)"
+  },
+  {
+   "batch": 212,
+   "source": "Equinox/eq-fm-long-table.png",
+   "size": [
+    1086,
+    1448
+   ],
+   "sha256": "8f00d7538fe51d05dfeacdd55e7da3cdc4f4322df41ffc63f94e8754ee4c22e4",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/fullmoon/eq-fm-long-table.webp",
+   "outputs": {
+    "assets/femc/equinox/art/fullmoon/eq-fm-long-table.webp": "38268167d42fd5aae57db024c4b40e559505a2fcbed57c5911c6b9ba1a7d4f8c"
+   },
+   "placement": "Equinox art 45U5; q92 alpha native, faint haze cleared (alpha<=8 and small faint specks); fullmoon/index.js (EQX_FULLMOON); the full-moon card is not built: shown in mockups/equinox-ideas/battle-fullmoon.html (manifest batch 212, Nov 30 2026)"
+  },
+  {
+   "batch": 212,
+   "source": "Equinox/eq-fm-equinox.png",
+   "size": [
+    1086,
+    1448
+   ],
+   "sha256": "8bced5faa5f23b6c5b0473452b10f3df2b1425e90310909606ce1157b2b8fb44",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/fullmoon/eq-fm-equinox.webp",
+   "outputs": {
+    "assets/femc/equinox/art/fullmoon/eq-fm-equinox.webp": "6795559b4a24d976bb2359054ff1ab881c61c6f46a8a5dd86db87da959c71c5a"
+   },
+   "placement": "Equinox art 45U6; q92 alpha native, faint haze cleared (alpha<=8 and small faint specks); fullmoon/index.js (EQX_FULLMOON); the full-moon card is not built: shown in mockups/equinox-ideas/battle-fullmoon.html (manifest batch 212, Nov 30 2026)"
+  },
+  {
+   "batch": 212,
+   "source": "Equinox/eq-fm-hill.png",
+   "size": [
+    1086,
+    1448
+   ],
+   "sha256": "a3d992629c9d13774dd9079575ae244ee1e08a20bd142c114c23d4ec1a3cf1e7",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/fullmoon/eq-fm-hill.webp",
+   "outputs": {
+    "assets/femc/equinox/art/fullmoon/eq-fm-hill.webp": "84b48a9e709c28173eb379d0d583c20297aa5bb19d48ddca0537d76ea57533f5"
+   },
+   "placement": "Equinox art 45U7; q92 alpha native, faint haze cleared (alpha<=8 and small faint specks); fullmoon/index.js (EQX_FULLMOON); the full-moon card is not built: shown in mockups/equinox-ideas/battle-fullmoon.html (manifest batch 212, Nov 30 2026)"
+  },
+  {
+   "batch": 212,
+   "source": "Equinox/eq-fm-tree.png",
+   "size": [
+    1086,
+    1448
+   ],
+   "sha256": "08ca7459f932a12afe8360dac34e74e232c38b4f4e97bb895ae1dee34440e1ff",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/fullmoon/eq-fm-tree.webp",
+   "outputs": {
+    "assets/femc/equinox/art/fullmoon/eq-fm-tree.webp": "504fa106b9b5bf53e419aa65afefd2b82796a550ea6a68eca0f45044a09b36ad"
+   },
+   "placement": "Equinox art 45U8; q92 alpha native, faint haze cleared (alpha<=8 and small faint specks); fullmoon/index.js (EQX_FULLMOON); the full-moon card is not built: shown in mockups/equinox-ideas/battle-fullmoon.html (manifest batch 212, Nov 30 2026)"
+  },
+  {
+   "batch": 212,
+   "source": "Equinox/eq-fm-red-moon.png",
+   "size": [
+    1086,
+    1448
+   ],
+   "sha256": "cad720dba5b7445f5a4028afc665172ada1162c2bca4641f9e13eac1cc9a4707",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/fullmoon/eq-fm-red-moon.webp",
+   "outputs": {
+    "assets/femc/equinox/art/fullmoon/eq-fm-red-moon.webp": "4bea6e71cae6c8fbb859d6e9c241b81a1009867329fdfc672e87949e23dff73f"
+   },
+   "placement": "Equinox art 45U9; q92 alpha native, faint haze cleared (alpha<=8 and small faint specks); fullmoon/index.js (EQX_FULLMOON); the full-moon card is not built: shown in mockups/equinox-ideas/battle-fullmoon.html (manifest batch 212, Nov 30 2026)"
+  },
+  {
+   "batch": 212,
+   "source": "Equinox/eqx-guesthouse-laundry-night.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "6f49ac061df5fb5d72ee1d2cb0190ad6eaec620c2fa95343f28be707daa5b7a7",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-guesthouse-laundry-night.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-guesthouse-laundry-night.webp": "177bce47acaeac2e8ff04a0c5199b96359ca46e403e234b3d2f81789ef78650c"
+   },
+   "placement": "Equinox art 45S; RGB q86 method 6 native; Late Night's guesthouse laundry room (bond-latenight.html, replacing the eqx-laundry-booth stand-in); no game scene uses it yet (manifest batch 212, Nov 30 2026)"
   }
  ],
  "batch1Validation": {
@@ -67293,5 +67690,12 @@
    "every picture looked at against its entry (contact sheets: every sheet beside Solar's Well walk at walk scale; the props sheets); no SCALE_FIX needed",
    "jsc checkSyntax trips/index.js, trip.js and the trip-beach / trip-school / trip-onsen scripts; not pane-tested (lead)"
   ]
- }
+ },
+ "batch212Validation": [
+  "26 PNGs saved Nov 30 in Femc Mode Images/Equinox (EQUINOX-ART-TODO 45D-45U9); all converted by the new tools/equinox-ideas.py; Kat's files untouched",
+  "phone (45D-45N) wired in-game: equinox/phone.js tab icons, Dark Hour photo twins (DH_ART), phone.css 0:00 call screen + static; Late Night (45O-45S) and full-moon cards (45T-45U9) have no game feature yet: staged in equinox/art/latenight|fullmoon with index files and shown in their demos",
+  "alpha checked: the icons and every full-moon splash had invisible alpha<=8 haze (1.1-6.8% of the picture, worst the September splash) cleared by clean_fx; no checkerboards, fills or floor shadows; eq-phone-static is nearly empty (alpha boosted x4 in our copy)",
+  "Late Night dark / lit twins line up to the pixel (phase correlation 0,0); room boxes measured on the walls",
+  "jsc checkSyntax phone.js, latenight/index.js, fullmoon/index.js and both demos' scripts; femc-check-scenes OK; not pane-tested (lead)"
+ ]
 }

@@ -112,3 +112,25 @@ html:not(.eqx-still) .eqx-ring-ov.buzz .g-panel, html:not(.eqx-still) .eqx-ring-
 /* The HUD's Phone button: a red dot for a voicemail not heard yet */
 .g-hud .g-menu [data-ui="phone"] .eqx-vm-dot { display: inline-block; width: 7px; height: 7px; margin-left: 5px; border-radius: 50%; background: #d7102c;
   box-shadow: 0 0 0 1.5px #f6efe9; vertical-align: 2px; }
+
+/* ── Kat's art (art batch 212; tools/equinox-ideas.py → art/phone/). Each piece sits over the drawn version; a missing file
+   leaves the drawn one. ── */
+/* the tab icons: the SVG until the picture has loaded (phone.js iconHtml) */
+.g-phone-ov .g-ph-tabs .eqx-tab .eqx-ic { position: relative; flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; }
+.g-phone-ov .g-ph-tabs .eqx-tab .eqx-ic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; }
+.g-phone-ov .g-ph-tabs .eqx-tab .eqx-ic.art img { opacity: 1; }
+.g-phone-ov .g-ph-tabs .eqx-tab .eqx-ic.art svg { visibility: hidden; }
+/* the static (45F, three frames) over the 0:00 call and over a drawn Dark Hour photo */
+.eqx-static { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: url("art/phone/eq-phone-static-0.webp") center / 100% 100% no-repeat; mix-blend-mode: screen; }
+html:not(.eqx-still):not(.eqx-calm) .eqx-static { animation: eqx-static .36s steps(1) infinite; }
+@keyframes eqx-static { 0% { background-image: url("art/phone/eq-phone-static-0.webp"); } 33% { background-image: url("art/phone/eq-phone-static-1.webp"); transform: scaleX(-1); }
+  66% { background-image: url("art/phone/eq-phone-static-2.webp"); transform: none; } }
+.eqx-ph-frame .eqx-static { opacity: .9; }
+/* the 0:00 call's screen (45E): the hallway behind the caller card, dimmed toward the buttons */
+.eqx-ring-ov .eqx-call-shot { position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(rgba(22, 2, 3, .35), rgba(22, 2, 3, .15) 35%, rgba(22, 2, 3, .78) 70%, rgba(22, 2, 3, .92)), url("art/phone/eq-phone-call-0000.webp") center 30% / cover no-repeat; }
+.eqx-ring-ov .eqx-static { z-index: 1; opacity: .8; }
+.eqx-ring-ov .eqx-call { position: relative; z-index: 2; }
+.eqx-ring-ov .eqx-call-av { background: rgba(10, 3, 4, .55); }
+/* inside the inverted Dark Hour phone: inverted back like its pictures, laid on plainly (a screen blend under the invert reads dark) */
+.g-phone-ov.eqx-ph-dh .eqx-static { filter: invert(1) hue-rotate(180deg); mix-blend-mode: normal; }
