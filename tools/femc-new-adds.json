@@ -64269,6 +64269,1381 @@
     "assets/femc/equinox/art/trips/school/minji-sneak-5.webp": "21df67f3e75a8701462789279999f4d71ddafcee899d59cfa4124b42ce996e92"
    },
    "placement": "Equinox art 56A-MIN4, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.people.minji.sneak); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-beachkit-1.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "dc9cccd3ca4bd241be0c3564c0c069aaf7864f98cb41cd021bf6519cb3309872",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/beachkit-v1-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/beachkit-v1-0.webp": "12e6cc3ddcbe021f42b5864256d9cb2997be4cf316a19a75247089f915e25857",
+    "assets/femc/equinox/art/trips/beach/beachkit-v1-1.webp": "f2b47ee663444015be6b6d1dc456797e81c03f4594d950ab36103a4ca32a2a52",
+    "assets/femc/equinox/art/trips/beach/beachkit-v1-2.webp": "b4fbe422658e505bc210fc3b5220dbb65d638f288f74dbc07340b0420de41bbe",
+    "assets/femc/equinox/art/trips/beach/beachkit-v1-3.webp": "9bfbe82aba66c7517bcf9c3aff8b3eadadb1a1ed3b6dd92b6d8d121a8f449744",
+    "assets/femc/equinox/art/trips/beach/beachkit-v1-4.webp": "240959c17f36879d2dbae32cedb633a178042e3bbddead872f33632b857be8b8",
+    "assets/femc/equinox/art/trips/beach/beachkit-v1-5.webp": "6addaf31098e093591a784bdb0516c3654b5fe2e431ce39b38b4c07cbd2bddd3"
+   },
+   "placement": "Equinox art 56B-P3, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.props.beachkit-v1); version 1 of 2 (Kat, Nov 29: both used, one picked at random each play); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-beachkit-v2.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "fc797bced8cb150baac6ccd60304ee7e2a98d70c91836bd80a95ac07d86d5108",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/beachkit-v2-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/beachkit-v2-0.webp": "47f8ccad827c0cd653470987faccd31fbb1e09fcce59265262dbc63a97016784",
+    "assets/femc/equinox/art/trips/beach/beachkit-v2-1.webp": "ce6094e6bb7ee24cfa5f6d4d201543c2799cffd55d893d61c1f5f0c6aabf8497",
+    "assets/femc/equinox/art/trips/beach/beachkit-v2-2.webp": "356b568b551cc99146d8771804b5bab6852a757ad4f42d54969cae2196329b66",
+    "assets/femc/equinox/art/trips/beach/beachkit-v2-3.webp": "367db88269e7ca355028badb8bcfdea79a12f13da89618090919951619629731",
+    "assets/femc/equinox/art/trips/beach/beachkit-v2-4.webp": "eceef3542d92aeaf3c4d0e3966f758a8cd2edba83429125255dc8dd5b0d627de",
+    "assets/femc/equinox/art/trips/beach/beachkit-v2-5.webp": "ba5757d1af8e22c6530b4d1b94ad818fe4329902faff0cc802ac804d00b1fd3b"
+   },
+   "placement": "Equinox art 56B-P3, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.props.beachkit-v2); version 2 of 2 (Kat, Nov 29: both used, one picked at random each play); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-fx-prints-v1.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "48abdef5ae3e996271fa52523b47c074bd7e80b7e09e588f43d059d98b920ed5",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/fx-prints-v1-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/fx-prints-v1-0.webp": "7113891976b1192bbfbf7affb0890aa8aad7d38fedf662ebed38f2dc4b4dbab2",
+    "assets/femc/equinox/art/trips/beach/fx-prints-v1-1.webp": "2f0d9a5e442182a38112604c06c7a5769edaac11c8f5009795da218965c9339d",
+    "assets/femc/equinox/art/trips/beach/fx-prints-v1-2.webp": "310deeea613d333498c5a0a6072822b77122dba04a052dc6e9cedac7509f1521",
+    "assets/femc/equinox/art/trips/beach/fx-prints-v1-3.webp": "42c58a97329c9fb9ab2b434403baddb8982862efa82e4cffac80c6cc6049bb66",
+    "assets/femc/equinox/art/trips/beach/fx-prints-v1-4.webp": "a7482be0c4de54424350df592062c31884313a59e14706d547cca238966772f8",
+    "assets/femc/equinox/art/trips/beach/fx-prints-v1-5.webp": "3f7b62ec2493c3b51a370a691ecf75b3f49f8de16160d6dd0c4e85a40cacf001"
+   },
+   "placement": "Equinox art 56B-FX2, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.props.fx-prints-v1); version 1 of 2 (Kat, Nov 29: both used, one picked at random each play); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-fx-prints-v2.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "3eb942304495530ead026a1ea4d2b9aba4853c36771e633d6f7c4b1580803eff",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/fx-prints-v2-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/fx-prints-v2-0.webp": "5b5d4c4bdf7b7c3aad9e82b58903be7751dde33981a034417f911d00f9404214",
+    "assets/femc/equinox/art/trips/beach/fx-prints-v2-1.webp": "378eb9197a436e73f1fd0d4ffd42f301af9049190122bc4541f9750aab917580",
+    "assets/femc/equinox/art/trips/beach/fx-prints-v2-2.webp": "234131b7d27106d7630f3215d343a8ed960995f1e77f8be3843d8b829291b1a0",
+    "assets/femc/equinox/art/trips/beach/fx-prints-v2-3.webp": "4e6d96f5dc75df752dc81566e97a97e09c58ce52d12c8eaae0de7647d1f5a89c",
+    "assets/femc/equinox/art/trips/beach/fx-prints-v2-4.webp": "dd33a88133c11029edf278a9b83d17434c7a7d32417f519f61578c81d19223b8",
+    "assets/femc/equinox/art/trips/beach/fx-prints-v2-5.webp": "9875ad847c5401cf30958bb95c48c199dabda301eb5728d6183800dc9f6f95cd"
+   },
+   "placement": "Equinox art 56B-FX2, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.props.fx-prints-v2); version 2 of 2 (Kat, Nov 29: both used, one picked at random each play); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-fx-sparkler.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "341cc03c367d2c8915f53f8124131a224e11b53fde669b669684e02e7f772205",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/fx-sparkler-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/fx-sparkler-0.webp": "384728d0717dee718e67e4968c5e70ec44e7ef93a3f1aa11989924c43a0d98ca",
+    "assets/femc/equinox/art/trips/beach/fx-sparkler-1.webp": "64d3e57b8b562a2def82910c660b177077a9e5c2f644c8113c21dc61afa9d678",
+    "assets/femc/equinox/art/trips/beach/fx-sparkler-2.webp": "b55457924f53644e71e32ab268c3ff8470d5efa678d4a841123b1b38c77659b7",
+    "assets/femc/equinox/art/trips/beach/fx-sparkler-3.webp": "22a8fb38b06f1928ad0767691d24ab7da2f44aa6bd7b16bdca6cacfa3666c711",
+    "assets/femc/equinox/art/trips/beach/fx-sparkler-4.webp": "b08ea2a2c31ee2e217e18d70b9e58341349f3912fa11788f90456de126ded4b5",
+    "assets/femc/equinox/art/trips/beach/fx-sparkler-5.webp": "bbfccc9d3a1f3f1b335fb557fb79c5941ecbd74cd02620fd167bfb8e0f629101"
+   },
+   "placement": "Equinox art 56B-FX1, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.props.fx-sparkler); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-fx-splash-v1.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "7f18c95000923299c67035fe5609334caf4e2f74396b16cc24a2c79b74856506",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/fx-splash-v1-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/fx-splash-v1-0.webp": "fe5bde92e2af6a88551666e85c31b746ae970c8b0444d717da5ef21a9d07d70c",
+    "assets/femc/equinox/art/trips/beach/fx-splash-v1-1.webp": "58db981940c3552aa4d66bf46c69a646d0e656f89f019f335a2eff18105ef627",
+    "assets/femc/equinox/art/trips/beach/fx-splash-v1-2.webp": "0b7842a08832829eb1fc10506ebe9b0063716e72f2cc5a640de4f46a9fbbac0d",
+    "assets/femc/equinox/art/trips/beach/fx-splash-v1-3.webp": "2e21407bb2aec4a3156663a0d981dae2f8487946a3f918e21209e5b469d57fb4",
+    "assets/femc/equinox/art/trips/beach/fx-splash-v1-4.webp": "fab513b977749159b720ca189b02c0bb3cd4f8abb210525a6dfd1e022e32dd00",
+    "assets/femc/equinox/art/trips/beach/fx-splash-v1-5.webp": "351e0dfea1c62cfdcfa0da902d98ab1d02196911c75c8fdc7f2703317a65265b"
+   },
+   "placement": "Equinox art 56B-FX3, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.props.fx-splash-v1); version 1 of 2 (Kat, Nov 29: both used, one picked at random each play); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-fx-splash-v2.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "14aaeec03af5f5011050baa0fb197e6252acae0a12c6819c72af51a785b8ea10",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/fx-splash-v2-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/fx-splash-v2-0.webp": "7c7f7f8f9922f9bc99ea301867be7c7723e12236772af53c0fecbe0313c9de4b",
+    "assets/femc/equinox/art/trips/beach/fx-splash-v2-1.webp": "7a99a403f76cc82d778fd411d88e18c25ca2dee15cabef623da3b5049a746964",
+    "assets/femc/equinox/art/trips/beach/fx-splash-v2-2.webp": "e4de4abbbbb2e6efad52e528319995439cb91ffc57b89bc46fef7a0a2d11c151",
+    "assets/femc/equinox/art/trips/beach/fx-splash-v2-3.webp": "22fc05f98cb18c73dce44a9fdf7c665f1f970533e3559c88d067852943e2f48d",
+    "assets/femc/equinox/art/trips/beach/fx-splash-v2-4.webp": "bc58ecaf3e0b1870463d3a8acab8622a870ec67f6832c4057a710c5fac786514",
+    "assets/femc/equinox/art/trips/beach/fx-splash-v2-5.webp": "26b3f76e92259b85ce4a92cbbce07cbce622742ff86c06e39611cabe0fd654da"
+   },
+   "placement": "Equinox art 56B-FX3, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.props.fx-splash-v2); version 2 of 2 (Kat, Nov 29: both used, one picked at random each play); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-haechan-idle.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "d4e1ff8985983497af2b04c8feca8d2e1e68644d24e531aec87c79dc52021cd2",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/haechan-idle-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/haechan-idle-0.webp": "82a5503d0ac1a1d944d255fc3fc90871bfb2b76645675782366a52c74b09aad7",
+    "assets/femc/equinox/art/trips/beach/haechan-idle-1.webp": "846dd77e86e44b2875a96ba21d914566325d9e4a8208a3c55ec95de727165c2d",
+    "assets/femc/equinox/art/trips/beach/haechan-idle-2.webp": "3c09d6d33119d79005e0ae7d3a1e0ba2efa5dd61f92a7158f59a91c7f12cdbe6",
+    "assets/femc/equinox/art/trips/beach/haechan-idle-3.webp": "05b15ef0680ab50de0b2361aba5e4f9d49b1e5f811a22475008ddbbec22544ec",
+    "assets/femc/equinox/art/trips/beach/haechan-idle-4.webp": "0e9c97664162344286f5bc6ccd11ba08b723dc1d262f82498dafa5f64d6786c8",
+    "assets/femc/equinox/art/trips/beach/haechan-idle-5.webp": "ef617e073376e449715f8f2decdfc084b09b04fc8bfb74242b11f71adbc6b7bc"
+   },
+   "placement": "Equinox art 56B-HAE2, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.people.haechan.idle); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-haechan-melon.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "d85a96a9ddcc60d759931b06b225319dbf209c602780f48431b38542bf2c9b9d",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/haechan-melon-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/haechan-melon-0.webp": "611b227d9a5dce4378ae180ad69caa4a3127616903052632d9d815280c4f19d9",
+    "assets/femc/equinox/art/trips/beach/haechan-melon-1.webp": "28c96d97c3e765251ad2f93470b65b24c259f80d3e8d24dfc91e7fdd164f6cb9",
+    "assets/femc/equinox/art/trips/beach/haechan-melon-2.webp": "4acdeb9c2ff6942f4bf6bef21d12ffc6764a50b3bdba10c369cc0fa1aacc0811",
+    "assets/femc/equinox/art/trips/beach/haechan-melon-3.webp": "18302ca1f71fc586df2ab777966890234f84bb0dfe240e9b21e8f13dd83ac8ba",
+    "assets/femc/equinox/art/trips/beach/haechan-melon-4.webp": "d0adcdfbd966862cc5c15a1130746a85fc637eda7ff84f6ec5527417721b21c8",
+    "assets/femc/equinox/art/trips/beach/haechan-melon-5.webp": "348cadac9b647dc0b5ae4dbb57977e515dc766cb26a190f5c69ad92fab229c21"
+   },
+   "placement": "Equinox art 56B-HAE4, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.people.haechan.melon); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-haechan-volley.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "882019268c32280a08a3f581d793bc7884f71d08ab86b9dba80648bf687d1250",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/haechan-volley-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/haechan-volley-0.webp": "0d19cbce976d038f6a6cf6cfe6a3c8714be8ee3ad8939255dd6d6c0999067575",
+    "assets/femc/equinox/art/trips/beach/haechan-volley-1.webp": "af260ed4e2ce5db8e9ffec8446cb860f06b99a11e5ee02914c34896e6bf60237",
+    "assets/femc/equinox/art/trips/beach/haechan-volley-2.webp": "c3a295cf5d8dd8dc36b6b4da0cf5c341cf27d2b52d65c3d14cf165fce2099283",
+    "assets/femc/equinox/art/trips/beach/haechan-volley-3.webp": "021b8b6dfed03d5edcc36c606c863f178d2a2d6e03d01495cb742d659b3a5e36",
+    "assets/femc/equinox/art/trips/beach/haechan-volley-4.webp": "af6c68deaf91c403db5624e9e82b9b1b44ebf2471c03aec0c6bba37355bee9e7",
+    "assets/femc/equinox/art/trips/beach/haechan-volley-5.webp": "fb68f04a8d73c49325ef5e1a12c7a00b1a137ceafbb7b64b6070f7bc7da23dc8"
+   },
+   "placement": "Equinox art 56B-HAE3, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.people.haechan.volley); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-haechan-walk.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "4ff3af30939568eca497162a35f660f74b3599c9cf26e08abd2d81df09a0e482",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/haechan-walk-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/haechan-walk-0.webp": "0f320dc3e50da4524fa9fa8d0bc0d8821b4cfa291778a3e6c26c59a14cadb49c",
+    "assets/femc/equinox/art/trips/beach/haechan-walk-1.webp": "f424dccfa6d2a104b8953a5e3e6fae6b629318e05a0aa3892c3cd070d68fb99b",
+    "assets/femc/equinox/art/trips/beach/haechan-walk-2.webp": "a6b22235fcac07dcbfefd9b400293812a7630294407853e1f7b1b6a8722b27c9",
+    "assets/femc/equinox/art/trips/beach/haechan-walk-3.webp": "a6bebc436cd6dbebef0130c0260870f4968ca96d3467f2efa8992b32b1df1403",
+    "assets/femc/equinox/art/trips/beach/haechan-walk-4.webp": "251721102db4d990c5530591d6e8e2be885965f97edd69bb2b0a9cfb8c299abd",
+    "assets/femc/equinox/art/trips/beach/haechan-walk-5.webp": "8240d1159662448022c32cdf86d39fe37ff4800a8cb0bdaca22f39bc7bc5e2f4"
+   },
+   "placement": "Equinox art 56B-HAE1, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.people.haechan.walk); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-hanni-idle.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "2a7177a79fdfc0d8346b0ac602ea4af0ceaa4d9355e6a73d7034998dbf8e54fd",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/hanni-idle-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/hanni-idle-0.webp": "ef53c4f757b94c14f63a6c8a3d3dc3a0575534d16ec866c7cd6e1d50b67b90af",
+    "assets/femc/equinox/art/trips/beach/hanni-idle-1.webp": "3605de8a6cf6eff6e8d452d240ac063c26e462cd77460abbc15aa57cfbdd7568",
+    "assets/femc/equinox/art/trips/beach/hanni-idle-2.webp": "5413bd1665e82a09948805e120535ab6578b253308446574447e0127e628ddb8",
+    "assets/femc/equinox/art/trips/beach/hanni-idle-3.webp": "06bbcd491d7edcd7e5a94f4f8183863793ea8dbcaa341752656b85ee754ca27a",
+    "assets/femc/equinox/art/trips/beach/hanni-idle-4.webp": "ba35a0f6dc1665e9d8a635b64ba68b5d28a564db4bba49ccd6d8b66977e6b993",
+    "assets/femc/equinox/art/trips/beach/hanni-idle-5.webp": "59b6ac138bc5d5285499e1eab7401de6c192d2757a162b0bb38b086954171c50"
+   },
+   "placement": "Equinox art 56B-HAN2, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.people.hanni.idle); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-hanni-melon.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "3676821aa2cb6ef3c8ee914f57f8f39176d604bdad12fd24ae68d359da2c5d4f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/hanni-melon-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/hanni-melon-0.webp": "40d34c88fa223e3369d1eb7bd0a0387a9d33b098bb3ad4ca9b2ef9e42b40bf7f",
+    "assets/femc/equinox/art/trips/beach/hanni-melon-1.webp": "09b5630e66721c759c195b2e78f0dc5774572945f3ce0d935c8b385ca1fdce4e",
+    "assets/femc/equinox/art/trips/beach/hanni-melon-2.webp": "2a7bc1d33c0ca9242543222b94fc36e0780fc23788e8f7968e482b9e55cd95b1",
+    "assets/femc/equinox/art/trips/beach/hanni-melon-3.webp": "ef56ed4e99e2f5929fbc7c0ccfa69dc6896ca143b3f8a18a8f00c84ecf8e18f7",
+    "assets/femc/equinox/art/trips/beach/hanni-melon-4.webp": "3828aced65295d943e600beebcd6e8ed2ce5de40a2e3cae4f2ccc2e0b6e39f77",
+    "assets/femc/equinox/art/trips/beach/hanni-melon-5.webp": "d60e8bc15b95b98591f751c1967814a94c5dc7534d089a3e4c76e10ae0f425d7"
+   },
+   "placement": "Equinox art 56B-HAN4, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.people.hanni.melon); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-hanni-volley.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "b5676fbf0c853827bf88b4bece5ed96eeae5bc45fd892a6e11bbf0d087bdc7f9",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/hanni-volley-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/hanni-volley-0.webp": "119573d0859d85f6c335644a5b2ce946802613f6dcbc91e758360c954f6d14c6",
+    "assets/femc/equinox/art/trips/beach/hanni-volley-1.webp": "4ace013b96b0eb616405de1516c98b17b25a67ee636322a233d38bcab59bacc6",
+    "assets/femc/equinox/art/trips/beach/hanni-volley-2.webp": "d05fd307be286f9040113551b86e2c7e12eda31166ed2d403e86390308cd34fd",
+    "assets/femc/equinox/art/trips/beach/hanni-volley-3.webp": "991892492201baca8bed4199df69bfb05207c5ef38d942474519bcc30aeb48da",
+    "assets/femc/equinox/art/trips/beach/hanni-volley-4.webp": "d86159084c53d3d1b5f9f1db4523532a5c92f7014617091a66e51eaf3961f8cf",
+    "assets/femc/equinox/art/trips/beach/hanni-volley-5.webp": "5c35e2a5c454d852f9da4c21623f183e363466708e8ca055c6a4240ca65dfff3"
+   },
+   "placement": "Equinox art 56B-HAN3, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.people.hanni.volley); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-hanni-walk.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "695a3d611ab77be9e1517f9c76f235adff751e2878bb77627810274267c4e2a7",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/hanni-walk-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/hanni-walk-0.webp": "6955d9609df4c89b750c0adc1165b556fd4aa36ce72b16a5fdbeb172cc446a1e",
+    "assets/femc/equinox/art/trips/beach/hanni-walk-1.webp": "4927cd3fb93392164b12067f1ceae8bf2e37d31b781a1778de6d0c096f25b0bd",
+    "assets/femc/equinox/art/trips/beach/hanni-walk-2.webp": "a297a7ec996afb82416236a3bab2c0cf3e9e8da554ca417b48806e04bb78b6af",
+    "assets/femc/equinox/art/trips/beach/hanni-walk-3.webp": "747e7bee27dbd7109dde5a78bbca612791a80472be2dfd9c50f84b29a05a5312",
+    "assets/femc/equinox/art/trips/beach/hanni-walk-4.webp": "224c43acb014ca621c37fe9b26571c5df374841f27c30e9a3b6ed84ce80d3247",
+    "assets/femc/equinox/art/trips/beach/hanni-walk-5.webp": "e37b1fa11b130703630e05f653764de2082f8b2aae76174778d5b20682e0d971"
+   },
+   "placement": "Equinox art 56B-HAN1, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.people.hanni.walk); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-hyein-idle.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "5a99455a567e6015cbc6f617f49596b56b732a4b4d63b8a14aabfb8b02ddd66f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/hyein-idle-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/hyein-idle-0.webp": "e071fbcc8ca3be8b2cd98689be9b636d84f208cf3908c5bd7dc7b1a3611e5470",
+    "assets/femc/equinox/art/trips/beach/hyein-idle-1.webp": "9029e548753c22162be8f7d00910e399c6245bee60a26b2c263195ff6acac31d",
+    "assets/femc/equinox/art/trips/beach/hyein-idle-2.webp": "333595a9461465a39b21cfd30d1f91160e25f9e07e19c1e4ff616ff3dc68e231",
+    "assets/femc/equinox/art/trips/beach/hyein-idle-3.webp": "2248a64ad2225744e7ed87ea6bb163c393f51b53e7463b8df78d4b2c3f750c6d",
+    "assets/femc/equinox/art/trips/beach/hyein-idle-4.webp": "9c13ac36db4341ac741ce7ca0ad012d111903def2c45f24eb03bd5d046126793",
+    "assets/femc/equinox/art/trips/beach/hyein-idle-5.webp": "7db3a9239b18813c2ca67e53574e70bb6b76174f731b84d036c8189c13add8d0"
+   },
+   "placement": "Equinox art 56B-HYE2, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.people.hyein.idle); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-hyein-melon.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "37beb662d2a2cfb6ff5bec9abccda8b24fb8c0888d956c1b4ed01e2dc69dccfd",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/hyein-melon-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/hyein-melon-0.webp": "3b632158291594417517ee2960eb6da1d6b2a581800711ca90ebda8b49914c0c",
+    "assets/femc/equinox/art/trips/beach/hyein-melon-1.webp": "204c216e4b9109688e7dce698bf9803be98c5e9375515a51912710ac8d59a0e4",
+    "assets/femc/equinox/art/trips/beach/hyein-melon-2.webp": "a6978e34ce8ddf887666719b04563b9e22f889f5c35cfb1ba048140497912144",
+    "assets/femc/equinox/art/trips/beach/hyein-melon-3.webp": "9c144239534cfd1e71f1e3342a89e5787267e117f4b7d07511ff0efd44f2a83d",
+    "assets/femc/equinox/art/trips/beach/hyein-melon-4.webp": "e2876843066da60ed582c349edf034a104bac05aa26810bd36218fb8eade8764",
+    "assets/femc/equinox/art/trips/beach/hyein-melon-5.webp": "c2522d19623622df787c201ebd727ad45b4bb13f46c97fa600365d8eb7b95fd9"
+   },
+   "placement": "Equinox art 56B-HYE4, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.people.hyein.melon); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-hyein-volley.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "6e46dac12f41891e728cea937a6ef91fab6b92f9e915d7a6e0efb250ef74e93f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/hyein-volley-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/hyein-volley-0.webp": "0921380e2c7a00552832a4da5c63829bac28f7b8dd9bad161c457bbbb8b012ed",
+    "assets/femc/equinox/art/trips/beach/hyein-volley-1.webp": "774db67867e30e9d851d7d26137c2c3cc58ad4e1b7b837787dab1d2a8de5a89f",
+    "assets/femc/equinox/art/trips/beach/hyein-volley-2.webp": "8343d46e17dcdee3108d8c385c156dd05ed674d07416e2ca783d3861715afe74",
+    "assets/femc/equinox/art/trips/beach/hyein-volley-3.webp": "f86281f1c0f3f7aaa42af0e28d1ad2697494b9f9324169c0171ed1b1b7eaceae",
+    "assets/femc/equinox/art/trips/beach/hyein-volley-4.webp": "d0a5725d2e160867a413126377996c119a82efc1c1c78c19be5bc65524b28766",
+    "assets/femc/equinox/art/trips/beach/hyein-volley-5.webp": "248d5743162e9018dc531ea6cb46a3ede52d378df095ab0963b124dbc5e51c58"
+   },
+   "placement": "Equinox art 56B-HYE3, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.people.hyein.volley); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-hyein-walk.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "de860a574eec5c29f136008d6a2a1488e2f0db4debfbafb0ebd2924ea45e8395",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/hyein-walk-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/hyein-walk-0.webp": "c80931d8eee6dc7a1267822d834ae8b0c995394760549bd6e6575a9fa2e6f998",
+    "assets/femc/equinox/art/trips/beach/hyein-walk-1.webp": "8ef77a43c19bc3aa9dcf9d9fde48cafd496cf88ebf27168d91dcc78d7ab941af",
+    "assets/femc/equinox/art/trips/beach/hyein-walk-2.webp": "70701af9cc1f5b7a0a288399bbd46cc14aaa9f39de0435cc587f7e5cae9fa36b",
+    "assets/femc/equinox/art/trips/beach/hyein-walk-3.webp": "033a0866c3cc3a65fc51fc34bc73ff1e525393c407901e1dc0b3c5c1628792bc",
+    "assets/femc/equinox/art/trips/beach/hyein-walk-4.webp": "9a184a87c972429b349b20246f000c249de124c259639f14acbc1e1c544a6bda",
+    "assets/femc/equinox/art/trips/beach/hyein-walk-5.webp": "c5c99977439f8f4b4b1f5abcee2b9c33bc12f38b9966ddacc4e80816a8265f93"
+   },
+   "placement": "Equinox art 56B-HYE1, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.people.hyein.walk); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-jihoon-walk.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "31deb99604dc186825e87ff267c5a7c0ce4b3269cc409d198652d03ea8420594",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/jihoon-walk-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/jihoon-walk-0.webp": "0e37cc9fc5d926e9e917c00042f70cd62d06db024e64dbf740acd65b7551af85",
+    "assets/femc/equinox/art/trips/beach/jihoon-walk-1.webp": "6816371c4ac673b28c25ec95dbdeda164557780f8d5b2df16bac3bc7f4483135",
+    "assets/femc/equinox/art/trips/beach/jihoon-walk-2.webp": "01e6c7a25efce33ade06764b768173fc2202020d590cb6de1bf6b3ef394ae2a7",
+    "assets/femc/equinox/art/trips/beach/jihoon-walk-3.webp": "730fec2f5fc38ce611559ed5ec440c9e2a7fb62305e22afe3c5c8f1087e550bc",
+    "assets/femc/equinox/art/trips/beach/jihoon-walk-4.webp": "623277d051986da89e2136dd69aae545c068b10c9bbaaae871f34066f78a603a",
+    "assets/femc/equinox/art/trips/beach/jihoon-walk-5.webp": "557c78c9997102ec0c4bc5fd35239c037cde656740f948ca0fd1944a8360aba9"
+   },
+   "placement": "Equinox art 56B-JIH1, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.people.jihoon.walk); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-jungwon-idle.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "1dd8502918b8b1d2bc34140c91d3c9b2d8e13d3ccbcd2b0f9a9bb76050d39143",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/jungwon-idle-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/jungwon-idle-0.webp": "9c48b196ddb1c0887891f806a7275be3e5ab1946a7468ddd40a6929d34b42fa8",
+    "assets/femc/equinox/art/trips/beach/jungwon-idle-1.webp": "8d93117c229b5d365600e56652db3d77b771da6b65aad3714efefcbc4795825d",
+    "assets/femc/equinox/art/trips/beach/jungwon-idle-2.webp": "137a5129f39b317e5c34c5eb0a67d3faaec9a4b0a16abc73993599cab834b073",
+    "assets/femc/equinox/art/trips/beach/jungwon-idle-3.webp": "561511dc36d71e4fcfa6cb56940f8cdae3cc44a610a835430b094c75ef349134",
+    "assets/femc/equinox/art/trips/beach/jungwon-idle-4.webp": "a82b67b41d9b321fb41ecaf8fa5c228746d94c501dc9584a643715937a7efc5a",
+    "assets/femc/equinox/art/trips/beach/jungwon-idle-5.webp": "f3cc1abd3b66688b6f9cd02e0b71d7211c46e445f30e28899d090e0884ad0e60"
+   },
+   "placement": "Equinox art 56B-JUN2, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.people.jungwon.idle); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-jungwon-melon.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "9aa320b716a4cae14c62d3edb8275644dd30addcbc2a83e9090a359d2eb9a1e4",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/jungwon-melon-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/jungwon-melon-0.webp": "eb8fe4961472be696285df998355484c54b5109ee0409c7c1dfdc40e5087b988",
+    "assets/femc/equinox/art/trips/beach/jungwon-melon-1.webp": "2039f072228c648770014ccf93e85cd52326fe6225fb42139034815ec4e84165",
+    "assets/femc/equinox/art/trips/beach/jungwon-melon-2.webp": "8255bfe3f616f5daa791b908a78f88c35b62728622eff16e8f9e4f67ef9b4f09",
+    "assets/femc/equinox/art/trips/beach/jungwon-melon-3.webp": "c565d06a767a7deef84165e226a1c92fb3e3f10368dd79298925467967ca4220",
+    "assets/femc/equinox/art/trips/beach/jungwon-melon-4.webp": "078544903352670d59c3f2280dfb1a6acb7dcd7c8bc11479bdbd98c15f61d945",
+    "assets/femc/equinox/art/trips/beach/jungwon-melon-5.webp": "448ea5b8c6d518cf6f176b7aaf78da4c170b9fd01a0eae76d04236c180da28ad"
+   },
+   "placement": "Equinox art 56B-JUN4, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.people.jungwon.melon); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-jungwon-volley.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "159a6e9429ddbd8dd059a9bce98277136dd87210660509c6a2975b75bd24ac0f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/jungwon-volley-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/jungwon-volley-0.webp": "41d8e3b87c1cdff0d7b40e6fc7cfb6ecfa37277bff412f4e40719ff3fac412f1",
+    "assets/femc/equinox/art/trips/beach/jungwon-volley-1.webp": "ec32701d4d5387804b89fb1aa28270c1d383a002d2fccdec19d75716011bf22b",
+    "assets/femc/equinox/art/trips/beach/jungwon-volley-2.webp": "91f0fb6200aeda889f097f54fc3b6e8da2370ded66459b008edd7012d88863e4",
+    "assets/femc/equinox/art/trips/beach/jungwon-volley-3.webp": "e49d3ea33c10610081b7816377c8f8d843583b91339bcc8efcaead72bedbbabd",
+    "assets/femc/equinox/art/trips/beach/jungwon-volley-4.webp": "95cec5d1fadaae86442c5654235f102413fcd1b7dee34da0c6aa12f6d27c0b17",
+    "assets/femc/equinox/art/trips/beach/jungwon-volley-5.webp": "d49421df57b5411a82092a63222474f589f6540105160230feed78fddced579c"
+   },
+   "placement": "Equinox art 56B-JUN3, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.people.jungwon.volley); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-jungwon-walk.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "67e50d3af9b73465d31f922f7e4318b08dc03d8c3e145f9253024bc14ec6fb49",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/jungwon-walk-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/jungwon-walk-0.webp": "14147b35df5a8c767130da8daca19c9d3b8577526cb9b9a2fc12b140f433fb1a",
+    "assets/femc/equinox/art/trips/beach/jungwon-walk-1.webp": "dac28799aa4d3c8077f5ac7697326d3475c2f3a5b3b7daa539fd1576684345ca",
+    "assets/femc/equinox/art/trips/beach/jungwon-walk-2.webp": "5062bca10659545f6c497a1d7ed9dde1cc560db253e5d2ed8d7afb3a92b03b15",
+    "assets/femc/equinox/art/trips/beach/jungwon-walk-3.webp": "a869d1754eba6aec23bc4bf2d5d74fc06519590a7a13562a9ed5fc63cf362624",
+    "assets/femc/equinox/art/trips/beach/jungwon-walk-4.webp": "fb2bb939990d65e6238bd92b10f406d8f41af23a4f6afa99bb1493567f9d15b8",
+    "assets/femc/equinox/art/trips/beach/jungwon-walk-5.webp": "0233f423008f9bb8513809b0e082c5c6d9d1021fb45734dbfb33ee27d59cb9b1"
+   },
+   "placement": "Equinox art 56B-JUN1, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.people.jungwon.walk); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-minji-idle.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "10ea2320d3374e13dede057b255de97fa0f3a75676cb96c5fdedfcf68f7b5c73",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/minji-idle-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/minji-idle-0.webp": "4f316d1f65f187258456f0b393e2e2ffc6dc6216cde6490b34a65479ecb4180b",
+    "assets/femc/equinox/art/trips/beach/minji-idle-1.webp": "1c13f64471980db607927e768745948de726c7cd2f63fe4adda24faef8c5da10",
+    "assets/femc/equinox/art/trips/beach/minji-idle-2.webp": "7885450025ee18bc1a7c416b57626f7774989cae2d155156344d71847e605ee3",
+    "assets/femc/equinox/art/trips/beach/minji-idle-3.webp": "6820986deb5569e9e48b9757d9a34b7ecc7825f1d6d19556bfe856922f38aea4",
+    "assets/femc/equinox/art/trips/beach/minji-idle-4.webp": "09f5fd32c1a379c4b89e775cfe9f380bba633f38cb8729b9deb39aca50cf530e",
+    "assets/femc/equinox/art/trips/beach/minji-idle-5.webp": "d5eec3f2b2d5a467b36f749909baa5e9ece631b6f7c0dfba169610a427564713"
+   },
+   "placement": "Equinox art 56B-MIN2, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.people.minji.idle); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-minji-melon.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "efd1ec76085e3c8cf71a522addfa03e04e561e5ebb6f8d4d8ef8997fbe194de8",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/minji-melon-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/minji-melon-0.webp": "41c26a0f5572a39204cb6d8a01eeb68b9d332b7492ac8e807a02a845ec5bcfdc",
+    "assets/femc/equinox/art/trips/beach/minji-melon-1.webp": "de3086d3ea8be11c91a68b24b3fed1888bc86905f977cfe52fbed989dc546697",
+    "assets/femc/equinox/art/trips/beach/minji-melon-2.webp": "35d571273adf185b278cd39524ea266bb4b868e199ae978174d4806217d22943",
+    "assets/femc/equinox/art/trips/beach/minji-melon-3.webp": "f2d6986c1ac06f91a2cf8de31c3a4d9e683f0a6ef7f849747867f8b980a50311",
+    "assets/femc/equinox/art/trips/beach/minji-melon-4.webp": "9ad8fdfe9fa0ea8cc592f599b7108a5f46ddb6a0897556e049e5e50f96d8d329",
+    "assets/femc/equinox/art/trips/beach/minji-melon-5.webp": "17a8f91cdf3fb7bafff6223314fd1c0530a7a8f8f8e9d17e9f88208f7e0b8ff0"
+   },
+   "placement": "Equinox art 56B-MIN4, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.people.minji.melon); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-minji-volley.png",
+   "size": [
+    2172,
+    724
+   ],
+   "sha256": "3b8f66a96427053cb43fa773c40115acbc344963039d3f16ae7d9ba8d5bc36cf",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/minji-volley-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/minji-volley-0.webp": "37371fbbbb5ce45516ea6bcce2af9e97a80a0acc244b6b8adacd47e6c86ddd78",
+    "assets/femc/equinox/art/trips/beach/minji-volley-1.webp": "87f88df9b758296e3cd09b1a925a2f2bcf68050755322e2cc4a96180ec92c291",
+    "assets/femc/equinox/art/trips/beach/minji-volley-2.webp": "ada5e526205b5358cd955629f1505769fc7699765971d3165f551d53a502fa34",
+    "assets/femc/equinox/art/trips/beach/minji-volley-3.webp": "4b89bcca72011f71070a6f0ff0010caa3efa51e9a9119363e4164c3a8e7d77fb",
+    "assets/femc/equinox/art/trips/beach/minji-volley-4.webp": "3d91fdeff9169a3a585149bb5cde9bf39b1ef1283f12b48aa49fa975cb53fcfe",
+    "assets/femc/equinox/art/trips/beach/minji-volley-5.webp": "73958eca911ed91b7108ba8a2006f9c55adcb5285d0f0dbf070b18049b86de7a"
+   },
+   "placement": "Equinox art 56B-MIN3, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.people.minji.volley); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-minji-walk.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "84e42908ad0f98844252b0f925c89588fcc93819598c24fc77a9889158b64212",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/minji-walk-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/minji-walk-0.webp": "e01206c2c062c37472ef3e9d5dc864f4cfae5ad2e0d4f870f063e812cf7bd3cd",
+    "assets/femc/equinox/art/trips/beach/minji-walk-1.webp": "c050f1a072a30bf08fb989559360b32b4bab591f7cbfbc7a692ba4c10f5ef059",
+    "assets/femc/equinox/art/trips/beach/minji-walk-2.webp": "abf861cb57ce16490b4bae61382b57d34e734372e7199411a7c59ef161e66231",
+    "assets/femc/equinox/art/trips/beach/minji-walk-3.webp": "00b98e609d18410750bf39fa89c5c166103fd3b7700f1996c92729072ec71536",
+    "assets/femc/equinox/art/trips/beach/minji-walk-4.webp": "c8f51347d7ac4e7872727f2659c1da94822e83a73100251c63c760d07b9319ec",
+    "assets/femc/equinox/art/trips/beach/minji-walk-5.webp": "9b0ac5bb53aa1a22b7daef99971e724bcb05355c8ade5518de4f153bc81bcf63"
+   },
+   "placement": "Equinox art 56B-MIN1, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.people.minji.walk); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-solar-idle.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "de06daf543c03cf940f3a08a921ba2a8f90559fa4ebbba1ee2de7eb3d1f68fca",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/solar-idle-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/solar-idle-0.webp": "745f760d18dd2c1a194a3de9ce945a257a8a3854b3a81d7b2e7a5ce9930a0fc1",
+    "assets/femc/equinox/art/trips/beach/solar-idle-1.webp": "cd9ee0cd2eee0b02c93ebfd328c409ac77945a86d5c413412517eb15e0c26de7",
+    "assets/femc/equinox/art/trips/beach/solar-idle-2.webp": "1dd8a0354f6d2ceacd7244dbf12112855412802ad5bdc28655e8225a8d375050",
+    "assets/femc/equinox/art/trips/beach/solar-idle-3.webp": "af3da1eedcc91269d7d74a605f75ed504f0f68f6db0a1ce084621ef45c8d3137",
+    "assets/femc/equinox/art/trips/beach/solar-idle-4.webp": "2fa5e7b8a64d51ae315d15c9c63df40f220ce0f9f1b733ce6ad402910b4fb0f0",
+    "assets/femc/equinox/art/trips/beach/solar-idle-5.webp": "e38d8b9ff4deaee59d301a348d75e2e44c9f76cf6047bf4092f5588a7967039b"
+   },
+   "placement": "Equinox art 56B-SOL2, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.people.solar.idle); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-solar-melon.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "19758da123eb6453b525517a09233e5c27655c8a87a5bc2a9de635db315ecede",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/solar-melon-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/solar-melon-0.webp": "33082cfbc464563b27c0c698b45c8f42a83643fbf0b8f59b009e9057b07842bf",
+    "assets/femc/equinox/art/trips/beach/solar-melon-1.webp": "b2aa9400507d36c7aaff98361ac35879010d3e053c46a52746a469195df1566b",
+    "assets/femc/equinox/art/trips/beach/solar-melon-2.webp": "1fef9edf783131681290a91991e6eea725ea3338ed7b9807711596378c897eb7",
+    "assets/femc/equinox/art/trips/beach/solar-melon-3.webp": "699138e7275dcab53e7169c9721f63cd7df0c0820bc523a1f49263abc8492297",
+    "assets/femc/equinox/art/trips/beach/solar-melon-4.webp": "06b73e5fd268b8c1240e3bcdcd28536a13a3e22c3976f2c368d1c0a46d3e74eb",
+    "assets/femc/equinox/art/trips/beach/solar-melon-5.webp": "cb63e83c1977acd841c160e2e4c57743475b10131decbc2165eae604ba5c7284"
+   },
+   "placement": "Equinox art 56B-SOL4, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.people.solar.melon); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-solar-volley-1.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "fbbd9125fb86cd7a8a2870d4f3cb937a38e571b5fd9098efda7878925ce4c41c",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/solar-volley-v1-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/solar-volley-v1-0.webp": "aae2d50c1029a639b8fdbaff3dc7e665d65aecdae86b3ab4ba57f7a142d7ab10",
+    "assets/femc/equinox/art/trips/beach/solar-volley-v1-1.webp": "aa9c3bcba297ceb25bb793c684e11ff4a5691dedc43f28927e737deefef867e4",
+    "assets/femc/equinox/art/trips/beach/solar-volley-v1-2.webp": "c34e0be71d51c95947b8af643516593e69e6e97e76a50e9d4821b7baa92622b5",
+    "assets/femc/equinox/art/trips/beach/solar-volley-v1-3.webp": "0159a84d74aeae086a2db5039f86808436f65f36a253cd4c5a33bc86f32cd1a1",
+    "assets/femc/equinox/art/trips/beach/solar-volley-v1-4.webp": "0ead784dfec5b8ef1749a356f2aa13bcc11cd11bb2606683c2312cff92ec0ad1",
+    "assets/femc/equinox/art/trips/beach/solar-volley-v1-5.webp": "52d15806c060b2b63e356804a4751072b0fa8aeaee260d3fdd6319b649003365"
+   },
+   "placement": "Equinox art 56B-SOL3, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.people.solar.volley-v1); version 1 of 2 (Kat, Nov 29: both used, one picked at random each play); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-solar-volley-2.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "ea447ae9f1a4b56738e957ee324ecdd7c40dba4fb4a020f3ef9172d202ffcbf8",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/solar-volley-v2-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/solar-volley-v2-0.webp": "a29a22e82526945f809c6c075b82edbe669586bd935f9a5fbe3d26b5e5d0ffae",
+    "assets/femc/equinox/art/trips/beach/solar-volley-v2-1.webp": "dbde9f51cd54074d356cb1fad6f260bf39b7986aca904b4223e62dc1c4a94777",
+    "assets/femc/equinox/art/trips/beach/solar-volley-v2-2.webp": "be39bd10fc58028db5e1fab40098a16366e1d5f852cc90d0a9598c0619ca2e18",
+    "assets/femc/equinox/art/trips/beach/solar-volley-v2-3.webp": "859aa1fdfca8d4cd2b0e1bb1548079baff9cdae18df0e56d3f67f1ff6ef4a5eb",
+    "assets/femc/equinox/art/trips/beach/solar-volley-v2-4.webp": "e1484e452afc8f0a34aa26d71a2904c6c7c59364ad5189fcfd5a22fe9cef2a8e",
+    "assets/femc/equinox/art/trips/beach/solar-volley-v2-5.webp": "51a0c17a359b5cc9073eca36a0a9ccc14918e6ffd03617002bffac1e9f6b0cd6"
+   },
+   "placement": "Equinox art 56B-SOL3, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.people.solar.volley-v2); version 2 of 2 (Kat, Nov 29: both used, one picked at random each play); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-solar-walk.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "1ea0c2ada0792c5db2412935e7dfc4780a88a8ff3292d67d5627608bdd4e7863",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/solar-walk-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/solar-walk-0.webp": "0901d94bc1abbd9277f07a1d37421d8d0685c7332a48e41a8a54710e44e505f0",
+    "assets/femc/equinox/art/trips/beach/solar-walk-1.webp": "88f39d607e2c2298cab3f2a5b66ac67d17ea043a607af4b69c76e9f844f3175f",
+    "assets/femc/equinox/art/trips/beach/solar-walk-2.webp": "c7f9fef761fd10522e5971b0a283aa081734382c8de41c2add00d6ac988e05c5",
+    "assets/femc/equinox/art/trips/beach/solar-walk-3.webp": "f2e7c4b256d739a472e0cfc6d3618eaa780746a256c7766e4145c98470698ce8",
+    "assets/femc/equinox/art/trips/beach/solar-walk-4.webp": "1c9d74caee0242f71a1aa69d5112feebfba673b8d8ec8713caefd7952c4af0dc",
+    "assets/femc/equinox/art/trips/beach/solar-walk-5.webp": "1ece455d8549e7816986ef273d5e6397e6b46a1d8a251b290ddc2b6f98384930"
+   },
+   "placement": "Equinox art 56B-SOL1, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.people.solar.walk); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-ui-blindfold.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "77ceef6da11639eff50ae27612a7271472bb81a7e92104b2406d13dca272945d",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/ui-blindfold.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/ui-blindfold.webp": "0c99757d86c397445998abed7335c95521b5f6b00283471904617d4a8059e91a"
+   },
+   "placement": "Equinox art 56B-UI1, the beach weekend; tools/equinox-trip.py, index EQX_TRIPS beach.ui.ui-blindfold; not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-ui-card.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "202e4156cbf0154f506e371f1b1a1c109f0a1813ac20a4f71bf5ec300106593d",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/ui-card.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/ui-card.webp": "c7a2eace295e7f1af3ea57b937f1d7a526420810ba0a51ed4bff1cd7a1a79e74"
+   },
+   "placement": "Equinox art 56B-UI2, the beach weekend; tools/equinox-trip.py, index EQX_TRIPS beach.ui.ui-card; not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-ui-places.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "cc1eafe843c995461fe5b4e49dab0792c06816fac1a2ea7454412bf2207de230",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/ui-places-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/ui-places-0.webp": "2b0fdb270dd6464abbd975a8f7d2b2ea8dcc04b0a4e4562e83e7a07b34c6ee32",
+    "assets/femc/equinox/art/trips/beach/ui-places-1.webp": "df468e1c8a5920351196254e85bb6da120b4c924f83caae865c08ce32b7c0a42",
+    "assets/femc/equinox/art/trips/beach/ui-places-2.webp": "619c308dfb64f12ec1dfc92b8b7840fb6b31901eb433fdba94bff92eaf9073b2",
+    "assets/femc/equinox/art/trips/beach/ui-places-3.webp": "a46d178ce595d43317f4b9a62d90c3355b5e26feee79f5d0c4965eaf8fd11cc6",
+    "assets/femc/equinox/art/trips/beach/ui-places-4.webp": "77ab2e7ea2f7aaa8ecc419a0b02cb81b6184b578ff2eb6058059a6e1a0b9e967",
+    "assets/femc/equinox/art/trips/beach/ui-places-5.webp": "268206eaae45f176af71a512fa05253130614749f65ad10c63aa1925ac025102"
+   },
+   "placement": "Equinox art 56B-UI3, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.props.ui-places); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-volleyball.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "5139bd0bccfa0b03d7c67de791b70683a2c18e04ecd3051fb458a4a39b10e8a1",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/volleyball-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/volleyball-0.webp": "d7688fe120afdbba1a915018b34afc65360f131a90cbf131b87d9a70f57a7079",
+    "assets/femc/equinox/art/trips/beach/volleyball-1.webp": "b5620afb1ee62d2df118f4c5133edd180f9421953021090f37db0ea4eb1f24e0",
+    "assets/femc/equinox/art/trips/beach/volleyball-2.webp": "bb03b3905e48fc829711042a9ac88bc887589b8925c284b67f0c828d050435e1",
+    "assets/femc/equinox/art/trips/beach/volleyball-3.webp": "2c979bf7b973aea6bfe42f61f74775d70bd17c15d6b67acdfabba771418f1de1",
+    "assets/femc/equinox/art/trips/beach/volleyball-4.webp": "0e51a43fe404d058a585a41442d3a3266e53214a8ab00760e5d51ea6486ca721",
+    "assets/femc/equinox/art/trips/beach/volleyball-5.webp": "1a95355802aab30011dfd34b1691c4c6f4f05dfd5b8a25bb29617f7081efe925"
+   },
+   "placement": "Equinox art 56B-P1, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.props.volleyball); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-watermelon.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "00b2430a89d8199fe9c6b30b987062f6f457b0e47f5733728bdfed7ceba94916",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/watermelon-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/watermelon-0.webp": "1cffbe5a736cf3d65d441e6f7f05cc938844775a632c6e198269a45695d99570",
+    "assets/femc/equinox/art/trips/beach/watermelon-1.webp": "12c2bb9f73835af796f3265f4ada210b62e1d22298cefaeb4a5669f18087682a",
+    "assets/femc/equinox/art/trips/beach/watermelon-2.webp": "494de7c8e75f00be9165e8054cb05abbf0b8375b21e27725aac7abc12b6160a5",
+    "assets/femc/equinox/art/trips/beach/watermelon-3.webp": "eab970e439493cbe9a05cbc16e87811ec503717f375cb6d9d56609f694d3590c",
+    "assets/femc/equinox/art/trips/beach/watermelon-4.webp": "aaf9676aad81bde347682b6eaddc1b75c89d0ae21f32567158fb345583ab7582",
+    "assets/femc/equinox/art/trips/beach/watermelon-5.webp": "69f349f7e61ea0c053104ce74415a5a723340f92c857d23cf3a8de7a73e37195"
+   },
+   "placement": "Equinox art 56B-P2, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.props.watermelon); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-yunjin-idle.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "1994442ad96bb0e5beedcbecd48a0239407aeedb79da94498ed01351a76e3803",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/yunjin-idle-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/yunjin-idle-0.webp": "c223da081851e4b0a6a5f0320df577b8f45718229aa9c909400bbf2e4aabb6af",
+    "assets/femc/equinox/art/trips/beach/yunjin-idle-1.webp": "fd3321c9aeacb6dd60865b6b2d994af9f6e1bc4b077abef7b37c10d83dbdd008",
+    "assets/femc/equinox/art/trips/beach/yunjin-idle-2.webp": "439d414bcbbc3a509296997ad4541d57b5e334ec3a07d14df923eea3a33930be",
+    "assets/femc/equinox/art/trips/beach/yunjin-idle-3.webp": "f13cd1c82e5a840b348fd16f1d3c591318776666c58e940eab8a1ef9614b0468",
+    "assets/femc/equinox/art/trips/beach/yunjin-idle-4.webp": "fd91977fecd22c547e243a49e9e1bfe3e43ed94d6971c3023177ea204e63b67d",
+    "assets/femc/equinox/art/trips/beach/yunjin-idle-5.webp": "797f25d90d53e574fce916be8a1a6a2355540e3b6f5e1e0468ffc10cadb7d271"
+   },
+   "placement": "Equinox art 56B-YUN2, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.people.yunjin.idle); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-yunjin-melon.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "43a6791635c30233eccfa1522c3430032451ab27e50524364c3d25dd4693b9db",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/yunjin-melon-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/yunjin-melon-0.webp": "e05fedd5cae24e26ff0225d0c8cc429c8d99c31949c0fa3c964a3432f3b9eb54",
+    "assets/femc/equinox/art/trips/beach/yunjin-melon-1.webp": "19a63eebc55264d6c8f31e1cd77452d6d6f8ead1fbecfb182f9e10e830ee0505",
+    "assets/femc/equinox/art/trips/beach/yunjin-melon-2.webp": "e5d935d941495e241ce8bed0f9b107493eea46f45ea1695c79811df4ef15b49a",
+    "assets/femc/equinox/art/trips/beach/yunjin-melon-3.webp": "fd9f87b0cc947ac15f0022aacae59bc132672da291bca5b3937b8abaf212ccba",
+    "assets/femc/equinox/art/trips/beach/yunjin-melon-4.webp": "2888cf39d4e3f07536c0ad9be226c19891322b99308644591a769bb2054eff09",
+    "assets/femc/equinox/art/trips/beach/yunjin-melon-5.webp": "30a346062203fb089f55581ded12e0e10aeba451409a7481c245a3cc670e6adc"
+   },
+   "placement": "Equinox art 56B-YUN4, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.people.yunjin.melon); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-yunjin-volley.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "d266d4f168f3e46175c018d4b3acb8d61ff72f5c520c0d8efbbefa9bfa86f005",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/yunjin-volley-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/yunjin-volley-0.webp": "0bbd3fe67b139c1b6c61a2b7070a96367b224eafe78ecada3f71a99d385d0f45",
+    "assets/femc/equinox/art/trips/beach/yunjin-volley-1.webp": "28610fe4b2eab99c19daddee73ea9ab8929b01b4454c4eb95a303428821680a3",
+    "assets/femc/equinox/art/trips/beach/yunjin-volley-2.webp": "1c13e0f66fd0fc8fabac6f6e5e5914f4b04d37ac86711278a0b84de94b1c4f4c",
+    "assets/femc/equinox/art/trips/beach/yunjin-volley-3.webp": "38d165732e72a470f8de08b5da2eb3dada836bfc5f401997d9cce295919a01cd",
+    "assets/femc/equinox/art/trips/beach/yunjin-volley-4.webp": "2d3eac5e1c52c60f79f30c3369f5874eb319dd22a410c83972f21fb270226835",
+    "assets/femc/equinox/art/trips/beach/yunjin-volley-5.webp": "2d3269ca4f40d8e537d2ceb1a12e916e1680718089b9ca497b99454ee9685b3e"
+   },
+   "placement": "Equinox art 56B-YUN3, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.people.yunjin.volley); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-beach-yunjin-walk.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "f8d27b003f0b4c3eefa51d511b6f1d649986b78522660a0b4e46693b31edb440",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/yunjin-walk-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/yunjin-walk-0.webp": "140f333962cd43435030b4c2d887d305c274539646a0b806711d4b8ba9c2934f",
+    "assets/femc/equinox/art/trips/beach/yunjin-walk-1.webp": "12c4eb99e2a9060b57a36420a5ad7f9f0427c27114e8085613ea40b69cd31614",
+    "assets/femc/equinox/art/trips/beach/yunjin-walk-2.webp": "15c4576a9bbd7429be2317010f9b3ace55047dbd4f9a104d3305f9dca268c3db",
+    "assets/femc/equinox/art/trips/beach/yunjin-walk-3.webp": "f5e1a8fd2f07bbe1816337ec064e108404a4bdcaa825fc349f61226a03fb150e",
+    "assets/femc/equinox/art/trips/beach/yunjin-walk-4.webp": "cae47f92e852d9e240f3a10d9221b9472cf60ce897cc785113e5554d8ff6608d",
+    "assets/femc/equinox/art/trips/beach/yunjin-walk-5.webp": "9c7655a615bbc0cc3d0b15da51dcb174bf55f930347547660804e3c7c1680173"
+   },
+   "placement": "Equinox art 56B-YUN1, the beach weekend; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS beach.people.yunjin.walk); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-school-cans.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "049a0b8da3658830ed643308de91bd0e691272d5439c5fee470ad4ac14ed285c",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/cans-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/cans-0.webp": "04450204e57723d922e9f26b52b6622521e3e6887bbc283adce6142cac5d0063",
+    "assets/femc/equinox/art/trips/school/cans-1.webp": "41a3f38000d76bad4bc54a40adbabb193ee1fe5323f6ad6a39da6bffef07f980",
+    "assets/femc/equinox/art/trips/school/cans-2.webp": "6ea64fe82401ce370afd9967c8d8108a4d7bae20426d515290428ba643106e37",
+    "assets/femc/equinox/art/trips/school/cans-3.webp": "174fed4101eafdb684adf2317c7754478a1385b10c4f66addb164ba4763f838b",
+    "assets/femc/equinox/art/trips/school/cans-4.webp": "23bd0a8c0af733a5e9d975ce1e75153a004276e694e45c4e33a25c0f4da75226",
+    "assets/femc/equinox/art/trips/school/cans-5.webp": "9405e6ecd19cd73f36977337f2a9a2799a489b45732f51bdf34159937996296c"
+   },
+   "placement": "Equinox art 56A-P3, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.props.cans); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-school.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-school-futons.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "79b20cbef569372f2cd1b67bb9c393deb533574f45192887cc86f10f54c434ef",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/futons-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/futons-0.webp": "4b590b83bca4e1d59125bef52025a8e479833f98077d3b63c501b19efe04b845",
+    "assets/femc/equinox/art/trips/school/futons-1.webp": "43f1e377923c52b7d5bca95759f56ab010f281a75072108b43d9681d2f733471",
+    "assets/femc/equinox/art/trips/school/futons-2.webp": "9a55dabbf28022db5f776c8149a801ba637ff18ae4948ab5afd98ca4256a044d",
+    "assets/femc/equinox/art/trips/school/futons-3.webp": "08cd5629a39c8844d3f05bfdd8620fd974faa2b513e518174c42112b80c5329b",
+    "assets/femc/equinox/art/trips/school/futons-4.webp": "57ad666f204aadfe71e13553897deced342bf2d253e2b96fbe1cd615a0131eb6",
+    "assets/femc/equinox/art/trips/school/futons-5.webp": "26e84c94df27c5a1f2c9faee0a71acd9f2b1a04f6a92ed4ba47f00a3d5540f49"
+   },
+   "placement": "Equinox art 56A-P2, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.props.futons); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-school.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-school-fx-flashlight.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "552a00ea148d18b05c044aaa8ff976fa2bc08ed3b5eb33d559698672e97a1fb9",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/fx-flashlight-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/fx-flashlight-0.webp": "fad940b55b60478dd9acecd5823121b3c649248726f115e2652b9cd1e0aa0345",
+    "assets/femc/equinox/art/trips/school/fx-flashlight-1.webp": "515fc209057532ad531bea1678f9e1d893cc87eab8de7e5b1344ff0aa41fb7b0",
+    "assets/femc/equinox/art/trips/school/fx-flashlight-2.webp": "368ae3c257b7b01e1f480daf33cb99c00a5d117c46abca8b49321ed8b8451ee8",
+    "assets/femc/equinox/art/trips/school/fx-flashlight-3.webp": "ed3cde3b7786577c133c84cf76575b2f509b6d6f198827b432f6a88e0caeb7ea",
+    "assets/femc/equinox/art/trips/school/fx-flashlight-4.webp": "868e2fe1fb044f3c9a8c08e1d3fdf6038595961334862c3de27cc9da8e546af6",
+    "assets/femc/equinox/art/trips/school/fx-flashlight-5.webp": "c70a175b91338a16cac8dcd08d23becceca2830e0603ca8bae0aadf94740cfde"
+   },
+   "placement": "Equinox art 56A-FX1, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.props.fx-flashlight); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-school.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-school-jungwon-pillow.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "8b84419e6942d3dd0e8a357a7d500ad77b66b9e218bc2d6bf138817afa89840e",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/jungwon-pillow-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/jungwon-pillow-0.webp": "8c23eca01b94a7857571b0b47e07e05c1f3c20aa7143c4b2cd44029b1892f976",
+    "assets/femc/equinox/art/trips/school/jungwon-pillow-1.webp": "4aad93f2bb1d6283db75f7538a1268a25eede5eb771b149edfb0221bd07f14bf",
+    "assets/femc/equinox/art/trips/school/jungwon-pillow-2.webp": "f77bc72b88469c2973c9a2df363ce86b00407b08fdde3f125193da25bcb68c35",
+    "assets/femc/equinox/art/trips/school/jungwon-pillow-3.webp": "bf387035ae72324f1b1085e046a0d0bbb4fe91619088886c8109e45aab31dba6",
+    "assets/femc/equinox/art/trips/school/jungwon-pillow-4.webp": "bd26f1bfdf4040570ea644ee1c968e5e2293a10942f5e4c78255f87cc7e21b86",
+    "assets/femc/equinox/art/trips/school/jungwon-pillow-5.webp": "d57d4b504579ab857f58748981403d58b3df5f66fbaba4c683ac5020f6958dcd"
+   },
+   "placement": "Equinox art 56A-JUN3, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.people.jungwon.pillow); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-school.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-school-jungwon-sneak.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "7be99a79e80f5b015a479755d002a28697c09b6557de2cc6d56c96484137c6ec",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/jungwon-sneak-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/jungwon-sneak-0.webp": "e309628856ac1d14561c213bdf225b39ef372cd644395f6efc11e7bb3a316807",
+    "assets/femc/equinox/art/trips/school/jungwon-sneak-1.webp": "6d975a3042e59e5115bee707ff900c6357010b0e441a7b6b90af24aa804a0353",
+    "assets/femc/equinox/art/trips/school/jungwon-sneak-2.webp": "a59fcf36df974a63832fe7f9ac95b6c4b008552ea715e0172e9f9613cc0757a9",
+    "assets/femc/equinox/art/trips/school/jungwon-sneak-3.webp": "f9a4287330a3479afdca71a528c55baa10d77356c99767b8568fe9fd20bcbce6",
+    "assets/femc/equinox/art/trips/school/jungwon-sneak-4.webp": "7a0aadfb3ba3bee9a110c8c075e237865034dbefce3a41966e6b99809c259345",
+    "assets/femc/equinox/art/trips/school/jungwon-sneak-5.webp": "af445867402eab72483104ca8c20f75343ed8a0cbcce4e05ff927745d18e9ad7"
+   },
+   "placement": "Equinox art 56A-JUN4, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.people.jungwon.sneak); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-school.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-school-pillows-v1.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "c2050e0553b49c0834440737650bb3b5b735ff62cc76ac25771004362deee92c",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/pillows-v1-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/pillows-v1-0.webp": "a6fa8553c90749f5ede163404a1cc0e49e69f749fd31f24309d28c6875f15665",
+    "assets/femc/equinox/art/trips/school/pillows-v1-1.webp": "cbe067664c44b01350e9f5919ff89193b1bdee86c3ddf854f96c13904d9ebba5",
+    "assets/femc/equinox/art/trips/school/pillows-v1-2.webp": "e9db5fd45a320e38f2be6c9a7fc1bc388c089b294c981ea54422c73c7f1fcfef",
+    "assets/femc/equinox/art/trips/school/pillows-v1-3.webp": "012bd2d4c0be5d0e04823c57cbf698f5658a8327c652229e7e161ee214d442f4",
+    "assets/femc/equinox/art/trips/school/pillows-v1-4.webp": "716945f7c7177b235eed0a41450415ab8702e0102012972e26885a498bdf2e8b",
+    "assets/femc/equinox/art/trips/school/pillows-v1-5.webp": "9b031c65bb32fdce9027beaedc0988567fc04f3088428f24bfe2811ffaa21e2c"
+   },
+   "placement": "Equinox art 56A-P1, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.props.pillows-v1); version 1 of 2 (Kat, Nov 29: both used, one picked at random each play); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-school.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-school-pillows-v2.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "6204e52e97267c3f90a4d2eda6ffc1591b684ebf3a52687253d70493773c45e9",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/pillows-v2-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/pillows-v2-0.webp": "fa28ea238c795724c36deb3bbebe7c4371fb4c5032e0891ffe6c8277df38080c",
+    "assets/femc/equinox/art/trips/school/pillows-v2-1.webp": "da3002015d4bbbf9e381af8940fc9ab6216b99c5dd5f8befe87f75fdb4f4ce49",
+    "assets/femc/equinox/art/trips/school/pillows-v2-2.webp": "764b52411df2b5487e05db97a33292f07d91d90973599ef1e7aca72abd987fdb",
+    "assets/femc/equinox/art/trips/school/pillows-v2-3.webp": "2e940bacb6f499abca5b747ba2cb09d46f861888fcc6078bafb6f8d965deade6",
+    "assets/femc/equinox/art/trips/school/pillows-v2-4.webp": "70f5ec0dec06aaa5cdfc439a9f8cb4730fe8fbab3a8f306adaa923be9f5d239b",
+    "assets/femc/equinox/art/trips/school/pillows-v2-5.webp": "06c0f0b63273fdc026ab29cc7c37924900dd2a0d5d8b8feeb4d7a5776c35dd08"
+   },
+   "placement": "Equinox art 56A-P1, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.props.pillows-v2); version 2 of 2 (Kat, Nov 29: both used, one picked at random each play); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-school.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-school-souvenirs.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "2c15787cb8056570ba762b8d790d2bc591c193d6f71e10996eaca85dd5557840",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/souvenirs-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/souvenirs-0.webp": "0df33d29332015270b0abb1ebc954219aeeacc2346cf3613a846fd4bf510520f",
+    "assets/femc/equinox/art/trips/school/souvenirs-1.webp": "29f773f0f791a871bd0349d993bab892a6cd156ce7e7a5eaf597b30c739b47e2",
+    "assets/femc/equinox/art/trips/school/souvenirs-2.webp": "db9277dd18b8551e7efcbedce1af47788f31236f1cfb7e6fa07ab1cebdb208d9",
+    "assets/femc/equinox/art/trips/school/souvenirs-3.webp": "7cccc8c8c9bad4fcf17926d640700418780183934849ec3e0582a499ed4bb559",
+    "assets/femc/equinox/art/trips/school/souvenirs-4.webp": "9064839ffac81b9b1afbf25459a57fe7de875429b2d0343573d9f8dcf45344c0",
+    "assets/femc/equinox/art/trips/school/souvenirs-5.webp": "c50d2cd97d2a2814d973e09f97d82b5ec4dfef305b37bd02ab057598b6d33eb9"
+   },
+   "placement": "Equinox art 56A-P4, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.props.souvenirs); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-school.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-school-ui-card.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "1bcd476bd6957b2be75bb4a040472e8a94bcbc5c5be8667b282777be0d407ed1",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/ui-card.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/ui-card.webp": "3a2b4db8ae61e451928fc9ce63ffecfabdc63b0725a18ed98183e6f6057fc4a2"
+   },
+   "placement": "Equinox art 56A-UI1, the school trip to Kyoto; tools/equinox-trip.py, index EQX_TRIPS school.ui.ui-card; not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-school.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-school-ui-places.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "d478236ce9b6e94879ce3d9026a3d2720776d23c31beba28c2674605c7ccca80",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/ui-places-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/ui-places-0.webp": "f58c529561ccce7c286d53faacbe3bab075b89a678905cc875214fc7fe66a347",
+    "assets/femc/equinox/art/trips/school/ui-places-1.webp": "b3b1fd46355284fb7d818d1638bd0c57020fab07f7117d407b0ecccdcfbdfbbf",
+    "assets/femc/equinox/art/trips/school/ui-places-2.webp": "5c37bf35de6ec47758b6535166fc70f0447d226fadaa471d0a71ae1368b89676",
+    "assets/femc/equinox/art/trips/school/ui-places-3.webp": "4ee2847709a8a9ea6b093eae2edfa9224694affc23ccd03e1c02ade8237c7b06",
+    "assets/femc/equinox/art/trips/school/ui-places-4.webp": "ed86a402b807d72af9563f704eaa340adcfb0dc05bee60664401564a4f02e346",
+    "assets/femc/equinox/art/trips/school/ui-places-5.webp": "51c759772f44f1ce409195ba2b80895d9b11736c89f5be26adb25baf8a047388"
+   },
+   "placement": "Equinox art 56A-UI2, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.props.ui-places); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-school.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-school-yunjin-night.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "fbb3dba78c6fc1d912930d584ee61a1c076dd4dcff9620f9cb242cfeac1dd8ce",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/yunjin-night-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/yunjin-night-0.webp": "26a6a50e9d4b8c0cc68e31f285946387b5980406882131a9ed13ef53f44a0639",
+    "assets/femc/equinox/art/trips/school/yunjin-night-1.webp": "0329caab9bbd1fb37bfc88002765374e68efef141db9cc7bfc72d20e8866a38a",
+    "assets/femc/equinox/art/trips/school/yunjin-night-2.webp": "d05f0511180c727d6dce0d2a31fb8c8cf69ab9cadbff0efdf01e21114283bb9b",
+    "assets/femc/equinox/art/trips/school/yunjin-night-3.webp": "6dd65c22e55e190376bb1447bbc9c4f0a331c59afda7626141dcd72c46617abd",
+    "assets/femc/equinox/art/trips/school/yunjin-night-4.webp": "b2034643a71683981bead72b6d081751773b652edaab8e4a7c23c6b86fba0ba5",
+    "assets/femc/equinox/art/trips/school/yunjin-night-5.webp": "9a0ee76d3c4943ab5d912c5abdaa64f7b9d30a36aa7dddd1711df70e95e43670"
+   },
+   "placement": "Equinox art 56A-YUN2, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.people.yunjin.night); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-school.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-school-yunjin-pillow.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "9a1fe228f2dc19f7daad9613d286fe4597a1918f9e2dd4b9c440f2f130cae00f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/yunjin-pillow-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/yunjin-pillow-0.webp": "3ef7f948bc77fcfbb78056658d0fc3b0b7787596f1e0359387398afc6c92babb",
+    "assets/femc/equinox/art/trips/school/yunjin-pillow-1.webp": "18b5d1cf90ade7bda3e2a6f76ffe5509c947639250d47cb22c2ce7d3bce2a4bf",
+    "assets/femc/equinox/art/trips/school/yunjin-pillow-2.webp": "1311c15b2af78b2a98391a3d0bcfc306aaa1ee84f5c182be5c333f6220ff2aee",
+    "assets/femc/equinox/art/trips/school/yunjin-pillow-3.webp": "581936c5314c2037e993079dda27160ace2f8bda4d34e59056e2f3bcf589bac8",
+    "assets/femc/equinox/art/trips/school/yunjin-pillow-4.webp": "2b30e4c37fec548cfc9b0ec4ed7ec1b21223419a9353a31fe7a567922981747c",
+    "assets/femc/equinox/art/trips/school/yunjin-pillow-5.webp": "0d4a64450450a5cfcd8b82322fd20f4234b4fa36176f847e995e5d1375bdba07"
+   },
+   "placement": "Equinox art 56A-YUN3, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.people.yunjin.pillow); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-school.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-school-yunjin-sneak.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "3f56a0aea43b78a20f1183916c9ca7b8c70f9762cf383da54d87d64b73719c3b",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/yunjin-sneak-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/yunjin-sneak-0.webp": "91a8de6dfd45b028d0fdb9af5ded947d31edec41fba8aec6a78037d090fbf2b9",
+    "assets/femc/equinox/art/trips/school/yunjin-sneak-1.webp": "77b42a704e20e07dffb32c71130d7fab6fa25a7b1bdb98a05d37ca63053a3acc",
+    "assets/femc/equinox/art/trips/school/yunjin-sneak-2.webp": "6267110055571c74498653174a198652f3e835aa9ecfa746730fb2f42ac4984d",
+    "assets/femc/equinox/art/trips/school/yunjin-sneak-3.webp": "c2e51ad0eb17d1173e893d44e603e5a1b6dbf854d8c22389464366f3f9e5176f",
+    "assets/femc/equinox/art/trips/school/yunjin-sneak-4.webp": "53c30abdeddc465c35c2d635a0b082012662590251c760898a1d43d2fc8191ca",
+    "assets/femc/equinox/art/trips/school/yunjin-sneak-5.webp": "a853e6477560517a2b72f6c8484d3ba8fb7c98ba66a6e5efd66872f230658d41"
+   },
+   "placement": "Equinox art 56A-YUN4, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.people.yunjin.sneak); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-school.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eq-trip-school-yunjin-walk.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "442e5ae5a0fb911513b0774bc660dc0d81025aca5d4428a91371b388900d1c34",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/yunjin-walk-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/yunjin-walk-0.webp": "935ea0da352e0ecabcc894eff81d88a63bc6122497e8a473274122430b5465c1",
+    "assets/femc/equinox/art/trips/school/yunjin-walk-1.webp": "a7d283a5388a86d77c7076924b96eae5d5f7391b535d27be2963f0c1d8a9f4e9",
+    "assets/femc/equinox/art/trips/school/yunjin-walk-2.webp": "2b4c1e872bd04e4317eac0cdb8099e3bbff1f016adce77844c3889e7c0e0d599",
+    "assets/femc/equinox/art/trips/school/yunjin-walk-3.webp": "e7e3264a73ce07522cb4ce1f48eaddf6e75765d0f7caf2484ac77c5bad8a43ff",
+    "assets/femc/equinox/art/trips/school/yunjin-walk-4.webp": "cbf810057a7f4eaa8a310a5e7ad32edc4f24590eb5f20b200e1128cdaf8f53c0",
+    "assets/femc/equinox/art/trips/school/yunjin-walk-5.webp": "39d2a542fd80fb9f4666a88e5ae1813175491f0ac3e1b15f68130fdc0bbfeaad"
+   },
+   "placement": "Equinox art 56A-YUN1, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.people.yunjin.walk); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-school.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eqx-trip-beach-afternoon.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "d38a635b005c997514a3ddbde1e78a3074eb372bce84f274b51a353fb8a07ed2",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-beach-afternoon.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-trip-beach-afternoon.webp": "67ba9bb00d3bafd51aa84e30b743c0c1fbf81e0367c1e3900e369b1c6609c369"
+   },
+   "placement": "Equinox art 56B-BG2, the beach weekend; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eqx-trip-beach-beachhouse-cg.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "e4b3c96a7ebb6ab45c7019be5b7f52d7de723e8f9620b838c4635d870ca32b0e",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-trip-beach-beachhouse-cg.webp",
+   "outputs": {
+    "assets/femc/cg/eqx-trip-beach-beachhouse-cg.webp": "9f31d253f84dff126f26716a2e5141f04f33dc0fb582ad510eeac8b150481e02"
+   },
+   "placement": "Equinox art 56B-CG8, the beach weekend; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eqx-trip-beach-beachhouse.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "3182124e02340d8e2eb830c907579f2920daf56d79c07cb90842cc2b085198f4",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-beach-beachhouse.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-trip-beach-beachhouse.webp": "c5b0be25edfb50878b756b5ac56990c1a81c4b76731dc0dfe28010b26469b6b7"
+   },
+   "placement": "Equinox art 56B-BG7, the beach weekend; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eqx-trip-beach-court.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "5122eab1632bf90db121811428a239da73ed9e083db4418a63050cfe0a3cc0f4",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-beach-court.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-trip-beach-court.webp": "bebb564324fb336f6173a8bc330337b2ab9f7c005e22a276d4d3b477d0dd98fa"
+   },
+   "placement": "Equinox art 56B-BG8, the beach weekend; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eqx-trip-beach-dusk-haechan.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "dd6c7bc2569d67d7f6883f6b62e668a1aca55dde4d7804724f0f6bf0bfc6fad8",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-trip-beach-dusk-haechan.webp",
+   "outputs": {
+    "assets/femc/cg/eqx-trip-beach-dusk-haechan.webp": "4b444552a41bc70e0076b49c1358233abec93c1006327c2ec9c5d8dc510a4a0e"
+   },
+   "placement": "Equinox art 56B-CG1, the beach weekend; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eqx-trip-beach-dusk.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "4f19fa47c714990111069a2ec5cea2f9f499e929df391a08408bb6b45417316d",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-beach-dusk.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-trip-beach-dusk.webp": "66ed03dbcd7a1f5f85a8c13f2e9827fdc31ba00fce4400addcd1f840e1bda75c"
+   },
+   "placement": "Equinox art 56B-BG3, the beach weekend; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eqx-trip-beach-morning.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "599c0618d648e38992e4f4610c7d121dc2f590543ab2b34c9466e73ede227bb2",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-beach-morning.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-trip-beach-morning.webp": "d3fb0db008a03a82e80ea17e59aadbe3b10a1aeef1cb55fb3a60e849e27fa09c"
+   },
+   "placement": "Equinox art 56B-BG1, the beach weekend; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eqx-trip-beach-night.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "22a6b1c34a38f55e13cc20c62f5b447354977ea330ae4d736bfd4bb8ca344554",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-beach-night.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-trip-beach-night.webp": "5e28f5bd6a2d95592a05eb64ed40c23351935606c826db8f4181110eedb55152"
+   },
+   "placement": "Equinox art 56B-BG4, the beach weekend; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eqx-trip-beach-pier.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "0d26f9937c4d1e00d75d1dcb7cda1f0162ed0d4489d6a44ed00211983e0b864d",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-beach-pier.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-trip-beach-pier.webp": "484a699ef3af1b52db1f760b7ed367851bd5b4bdb3532f25c52d6da5998b942f"
+   },
+   "placement": "Equinox art 56B-BG10, the beach weekend; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eqx-trip-beach-pools.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "a15e64f154b6e35d3bf62a8c8367d4b668161dde23a2b6ceebb0191e33e7696b",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-beach-pools.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-trip-beach-pools.webp": "3ebe1f1187ca4ae02b819a3e6535ceb0b0b2db8c39b4326955adbbb95674130a"
+   },
+   "placement": "Equinox art 56B-BG9, the beach weekend; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eqx-trip-beach-volleyball.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "75df671af5e1fb8029f7fe53396ad4b604b2df7be807cb3af121478c736a5bf5",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-trip-beach-volleyball.webp",
+   "outputs": {
+    "assets/femc/cg/eqx-trip-beach-volleyball.webp": "451cdcc265edd790bd098f50dfe0a35af2d0438d15e9c6d35c1f1310a7df43f6"
+   },
+   "placement": "Equinox art 56B-CG6, the beach weekend; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eqx-trip-beach-watermelon.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "925cd1569c573f3d0914e634bf19cd9de9896a4d1bce69cd3bd9ce20b5933122",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-trip-beach-watermelon.webp",
+   "outputs": {
+    "assets/femc/cg/eqx-trip-beach-watermelon.webp": "06e904b3ac4b98b1ead7854b5416fc9661b90cdc66ff0621b3f2969044d48a7c"
+   },
+   "placement": "Equinox art 56B-CG7, the beach weekend; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eqx-trip-onsen-footbath.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "960953814bd3bf4f55918dc661992aab8b30fe93e386f6ce952e2e8d6b1e6189",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-onsen-footbath.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-trip-onsen-footbath.webp": "abc24c3bafeb5ec8b88e4ccb7af8dd82f367d2c82951a30998e9ed3a024a7b9c"
+   },
+   "placement": "Equinox art 56C-BG4, the hot-spring inn; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-onsen.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eqx-trip-onsen-garden.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "8202b0b4ddd7ed7459798b6bee34f0e55aa91e241cd0026f9869a86fdaf61afe",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-onsen-garden.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-trip-onsen-garden.webp": "01ae8f66180a0792e0e05173ae60f4fc14a672b43cb8e48f830fcd1de145148d"
+   },
+   "placement": "Equinox art 56C-BG5, the hot-spring inn; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-onsen.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eqx-trip-onsen-inn-day.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "cb03acb629a7f063d11eccec94ad606ba90a48dfd36920e3cfd4a76eff14a6d1",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-onsen-inn-day.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-trip-onsen-inn-day.webp": "4aa40cb1a47f089926c96699e3ce1ca2e4499234cd6c4e68e4253a27d7df0d0e"
+   },
+   "placement": "Equinox art 56C-BG1, the hot-spring inn; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-onsen.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eqx-trip-onsen-inn-night.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "c31d645b271a3a03b61157a4b49cff1926f3b30227ceb2128c5c8af30be16bd2",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-onsen-inn-night.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-trip-onsen-inn-night.webp": "e4bf63f6812e3116f133c968f2adb65a57a9bb976e0abb873203757142b8ca5f"
+   },
+   "placement": "Equinox art 56C-BG2, the hot-spring inn; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-onsen.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/eqx-trip-onsen-street.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "0019c5a685953a5426231dea8b06231980a260ae7ad684334a5a081b459321a5",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-onsen-street.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-trip-onsen-street.webp": "5485d91a3ff0ba491e83f0783ae82eb64ce57df3fd8278ae6a682dfb7590f591"
+   },
+   "placement": "Equinox art 56C-BG3, the hot-spring inn; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-onsen.html (manifest batch 211, Nov 30 2026)"
+  },
+  {
+   "batch": 211,
+   "source": "Equinox/qx-trip-beach-pier-cg.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "dfe18a188e564ea2167c4a4d57422e71ca43da36b02279cd870252054c2b4f7e",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-trip-beach-pier-cg.webp",
+   "outputs": {
+    "assets/femc/cg/eqx-trip-beach-pier-cg.webp": "eb75358831977305abb295c1e9c3f8592fd60d563af928ee2a01a062c76e110f"
+   },
+   "placement": "Equinox art 56B-CG9, the beach weekend; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); Kat's file is named qx-trip-beach-pier-cg.png (missing e), read as eqx-; not wired into the game (the trips are not built yet); shown in mockups/equinox-ideas/trip-beach.html (manifest batch 211, Nov 30 2026)"
   }
  ],
  "batch1Validation": {
@@ -65908,6 +67283,15 @@
    "alpha checked on every sheet: Hyein's pillow-fight sheet had a faint near-white haze (alpha up to ~14) over 74% of the picture; every other sheet had only alpha 1-3 specks around the figures; the tool clears everything more than 6 px from the drawing in its own copy (clean()); no floor shadows, no solid / checkerboard fills",
    "every picture looked at against its entry; contact sheets checked by eye (every sheet over its ground line and beside Solar's Well walk at walk scale; far layer and floor rolled half a width, no visible seam); no SCALE_FIX needed",
    "jsc checkSyntax trips/index.js, trip.js and the trip-school.html script; not pane-tested (lead)"
+  ]
+ },
+ "batch211Validation": {
+  "checks": [
+   "74 PNGs saved after Nov 29 20:45 in Femc Mode Images/Equinox (eq-trip-* / eqx-trip-* for the school trip, the beach and the hot-spring inn; qx-trip-beach-pier-cg.png read as eqx-); all integrated: 13 more of 56A, 51 of 56B, 5 of 56C, plus 5 second versions (pillows, beach kit, prints, splash, Solar's volley) kept per Kat's ruling; Kat's files untouched; eq-trip-school-hyein-sneak.png also has a new date but the same sha256 as batch 210 (already in), so nothing to redo",
+   "tools/equinox-trip.py extended: props / effects / icon sheets (3 x 2, cells trimmed, index props c = [w, h, ox, oy, cw, ch]); single screen pieces (ui-card opaque, ui-blindfold kept as drawn) -> index ui; -1/-2/-v1/-v2 -> <slug>-v1/-v2; volley scaled on the set cell to the head top above the torso, the spike cells kept in the air; beach / onsen CG lists",
+   "alpha checked on every sheet: every one had a faint haze or specks at alpha 1-16 (invisible; worst: Minji's beach walk 21.5% of the picture, the flashlight 18.2%, Solar's volley v2 10.4%); cleaned in the tool's copy (people: clean(); props / effects: clean_fx(), which keeps the faint flashlight cones and thin sparks); no checkerboards, solid fills or floor shadows",
+   "every picture looked at against its entry (contact sheets: every sheet beside Solar's Well walk at walk scale; the props sheets); no SCALE_FIX needed",
+   "jsc checkSyntax trips/index.js, trip.js and the trip-beach / trip-school / trip-onsen scripts; not pane-tested (lead)"
   ]
  }
 }

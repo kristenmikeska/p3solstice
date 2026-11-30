@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Equinox's trips and special events (EQUINOX-ART-TODO 56, art batch 210, Nov 29 2026): the converter and cutter.
+"""Equinox's trips and special events (EQUINOX-ART-TODO 56, art batches 210 and 211, Nov 29-30 2026): the converter and cutter.
 Kat's sources are ONLY read (never moved, renamed or rewritten): eqx-trip-* / eq-trip-* PNGs in
 ~/Documents/UniverseHub-Images/Femc Mode Images/Equinox/ (the top first, then its subfolders: equinox-walk.py's src_files).
 Built on tools/equinox-walk.py (imported: grid cuts at the emptiest lines, body measure, place / compose, preview, sha) and
@@ -24,7 +24,17 @@ OUT
              (umbrella's pins(); the Well walk's fig counts the naginata tip, so her height can't be used)
       others: the trip's walk sheet = the tallest head-to-heel vs that person's Well walk `fig` (EQX_WALK_INDEX); every
              other sheet of theirs in the trip = its standing cells (STAND) vs that trip walk's tallest frame
+      volley (art batch 211): no plain standing cell, so the set (cell 3) is measured feet to the head's top straight above
+             the torso (the raised hands and the ball left out); the two spike cells keep their height off the ground (AIR)
     SCALE_FIX[(trip, who, slug)] overrides by hand where the contact sheet disagrees.
+  props, effects and icon sheets (art batch 211) eq-trip-<trip>-<name>.png where <name> isn't one of the eight mains
+    (fx-*, ui-places, pillows, futons, cans, souvenirs, volleyball, watermelon, beachkit…): 3 x 2 -> trips/<trip>/<name>-0..5.webp,
+    native size (drawn at walk scale), each cell trimmed; index `props` keeps per cell [w, h, ox, oy, cw, ch] like the Well's
+    EQX_WALK_FX (the trimmed picture sat at ox, oy inside its grid cell cw x ch: effects anchor on the cell, props on their own).
+    Single pictures (ui-card: opaque 16:9 -> RGB q86; ui-blindfold: a see-through full-screen overlay, kept as it is) ->
+    trips/<trip>/<name>.webp, index `ui`.
+  versions (Kat, Nov 29): a sheet saved twice as -v1 / -v2 (or -1 / -2) is used both ways, one picked at random each play:
+    both are kept, as <slug>-v1 and <slug>-v2. qx-trip-* (a missing leading e in Kat's file name) is read as eqx-trip-*.
     A sheet that isn't truly transparent (a faint haze or fill) is cleaned in our copy first (clean(): only what's within 6 px
     of alpha > 128 is kept); the run lists which ones needed it.
   index: assets/femc/equinox/art/trips/index.js, window.EQX_TRIPS (its header documents the fields). Other trips' entries
@@ -50,10 +60,20 @@ TRIPS = ['school', 'beach', 'onsen', 'snow', 'camp', 'lanterns', 'sports', 'bell
 # "Save as" became <slug>-cg.png (Nov 29), so it can't overwrite the background in Kat's folder. School CG2 was `train` (BG20's
 # name): Kat saved it as train-cards.
 CGS = {'school': ['class-photo', 'train-cards', 'pillowfight', 'caught', 'vending-haechan', 'vending-jungwon', 'vending-minji',
-                  'vending-jihoon', 'vending-friends', 'count', 'can']}
+                  'vending-jihoon', 'vending-friends', 'count', 'can'],
+       'beach': ['dusk-haechan', 'dusk-jungwon', 'dusk-minji', 'dusk-jihoon', 'dusk-friends', 'volleyball', 'watermelon'],
+       'onsen': ['hut-haechan', 'hut-jungwon', 'hut-minji', 'hut-jihoon', 'hut-friends', 'pingpong', 'coffeemilk', 'slippers',
+                 'soaked', 'guestbook']}
+PEOPLE = {'solar', 'haechan', 'jungwon', 'minji', 'jihoon', 'hanni', 'hyein', 'yunjin'}
+SINGLE = {'ui-card', 'ui-blindfold'}   # one picture, not a 3 x 2 sheet
+KEEP_ALPHA = {'ui-blindfold'}           # see-through on purpose: never cleaned
 # standing cells per sheet slug (for the scale; walk = every cell): night idle in / out and the can; pillow the wind-up and the
 # throw (the ready crouch, the duck and the hit are low); sneak pressed flat to the doorway and caught in the light
-STAND = {'night': [0, 1, 5], 'pillow': [1, 2], 'sneak': [4, 5]}
+STAND = {'night': [0, 1, 5], 'pillow': [1, 2], 'sneak': [4, 5],
+         # the beach (art batch 211): idle breathing in / out; melon the still sparkler (cell 5); volley the set (see HEADTOP)
+         'idle': [0, 1], 'melon': [4], 'volley': [2]}
+HEADTOP = {'volley'}                   # measured to the head's top above the torso (hands and ball above the head)
+ew.AIR['trip-volley'] = [3, 4]         # the spike: in the air
 SCALE_FIX = {}
 CLEANED = []                           # sheets whose background wasn't truly transparent (printed at the end)
 SOLAR_PIN = None                       # set in main: Solar's Well walk hairpin-to-feet (walk px)
@@ -73,6 +93,43 @@ def clean(im):
     return im, frac
 
 
+def clean_fx(im):
+    """props / effects (art batch 211): a gentler clean than clean() (a faint flashlight cone or a thin spark is the drawing):
+    alpha <= 8 (invisible haze) cleared, then any small faint speck (under 400 px and never above alpha 96) dropped.
+    -> (image, share of the picture's pixels whose alpha was cleared)"""
+    from scipy import ndimage as nd
+    a = np.asarray(im).copy(); al = a[..., 3]
+    gone = (al > 0) & (al <= 8)
+    lab, n = nd.label(al > 8, structure=np.ones((3, 3)))
+    if n:
+        idx = np.arange(1, n + 1)
+        area = nd.sum(np.ones_like(al), lab, idx); peak = nd.maximum(al, lab, idx)
+        bad = idx[((area < 400) & (peak <= 96)) | (area < 4)]
+        gone |= np.isin(lab, bad)
+    frac = gone.mean()
+    if frac > 0.001: a[gone, 3] = 0; return Image.fromarray(a), frac
+    return im, frac
+
+
+def vis(im, cleaned):
+    """share of the cleared pixels that were visible (alpha > 16) in the source"""
+    a0 = np.asarray(im.getchannel('A')); a1 = np.asarray(cleaned.getchannel('A'))
+    g = (a0 > 0) & (a1 == 0)
+    return float(((a0 > 16) & g).sum()) / max(1, int(g.sum()))
+
+
+def head_top(cell, m, thr=40):
+    """the head's top row straight above the torso (body()'s ax, +-4 px), for cells with the hands / ball above the head"""
+    a = np.asarray(cell.getchannel('A')) > thr; x = int(round(m['ax']))
+    cols = a[:, max(0, x - 4):x + 5]; rows = np.nonzero(cols.sum(1) >= 3)[0]
+    return int(rows[0]) if len(rows) else m['top']
+
+
+def vslug(s):
+    """-1 / -2 / -v1 / -v2 at the end -> -v1 / -v2 (Kat: both versions used, one picked at random each play)"""
+    return re.sub(r'-v?([0-9])$', r'-v\1', s)
+
+
 def save(im, path, q=90):
     im.save(path, 'WEBP', quality=q, method=6)
 
@@ -80,9 +137,9 @@ def save(im, path, q=90):
 def sources(trip):
     pat = re.compile(rf'eqx?-trip-{trip}-([a-z0-9-]+)$')
     got = {}
-    for p in ew.src_files(f'eq*-trip-{trip}-*.png'):
-        m = pat.match(p.stem)
-        if m: got[p.stem] = p
+    for p in ew.src_files(f'eq*-trip-{trip}-*.png') + ew.src_files(f'qx-trip-{trip}-*.png'):
+        stem = 'e' + p.stem if p.stem.startswith('qx-') else p.stem    # art batch 211: Kat's qx-trip-beach-pier-cg.png
+        if pat.match(stem) and stem not in got: got[stem] = p
     return got
 
 
@@ -130,7 +187,7 @@ def people(trip, srcs, idx, pv, walk_idx, rep):
     sheets = {}
     for stem, p in srcs.items():
         m = re.match(rf'eq-trip-{trip}-([a-z]+)-([a-z0-9-]+)$', stem)
-        if m: sheets.setdefault(m.group(1), {})[m.group(2)] = p
+        if m and m.group(1) in PEOPLE: sheets.setdefault(m.group(1), {})[vslug(m.group(2))] = p
     well2 = Image.open(WALK / 'solar-walk-2.webp').convert('RGBA'); wgy = walk_idx['solar']['walk']['gy']
     for who in sorted(sheets):
         kinds = sheets[who]; entry = ppl.setdefault(who, {})
@@ -138,11 +195,14 @@ def people(trip, srcs, idx, pv, walk_idx, rep):
         ref_ht = None
         for slug in order:
             p = kinds[slug]
-            sheet_im, haze = clean(Image.open(p).convert('RGBA'))
-            if haze > 0.001: CLEANED.append(f'{p.name}: {haze:.1%} of its pixels had stray alpha (cleared in our copy)')
+            src_im = Image.open(p).convert('RGBA'); sheet_im, haze = clean(src_im)
+            if haze > 0.001: CLEANED.append(f'{p.name}: {haze:.1%} of its pixels had stray alpha ({vis(src_im, sheet_im):.0%} of that visible; cleared in our copy)')
             frames = [(c, o, r, ew.body(c, 40)) for c, o, r in ew.grid(sheet_im)]
             if any(m is None for *_, m in frames): print('EMPTY cell in', p.name); continue
-            stand = list(range(6)) if slug == 'walk' else STAND.get(slug, [0])
+            base = re.sub(r'-v[0-9]$', '', slug)
+            stand = list(range(6)) if base == 'walk' else STAND.get(base, [0])
+            if base in HEADTOP:
+                for i in stand: frames[i][3]['ht'] = frames[i][3]['feet'] - head_top(frames[i][0], frames[i][3])
             if (trip, who, slug) in SCALE_FIX: f, how = SCALE_FIX[(trip, who, slug)], 'fix'
             elif who == 'solar':
                 pv_ = [frames[i][3]['feet'] - ps[0][0] for i in stand if (ps := eu.pins(frames[i][0]))]
@@ -153,7 +213,7 @@ def people(trip, srcs, idx, pv, walk_idx, rep):
             else:
                 if not ref_ht: print('no trip walk yet for', who, '(skipping', slug + ')'); continue
                 st = float(np.median([frames[i][3]['ht'] for i in stand])); f, how = ref_ht / st, f'stand {st:.0f} vs trip walk {ref_ht:.0f}'
-            anchors = ew.place(frames, '', f)
+            anchors = ew.place(frames, 'trip-volley' if base == 'volley' else '', f)
             ims, w, h, ax, gy = ew.compose(frames, anchors, f)
             (OUT / trip).mkdir(parents=True, exist_ok=True)
             for i, im in enumerate(ims): save(im, OUT / trip / f'{who}-{slug}-{i}.webp')
@@ -163,6 +223,45 @@ def people(trip, srcs, idx, pv, walk_idx, rep):
             if pv:
                 ew.preview(Path(pv) / f'{trip}-{who}-{slug}.png', ims, gy, ax, f'{trip} {who} {slug} x{f:.3f}')
                 eu.side(Path(pv) / f'{trip}-size-{who}-{slug}.png', well2, wgy, ims[stand[0]], gy)
+
+
+# ── props, effects, icons and screen pieces (art batch 211) ─────────────────────────────────────────────────────────
+def props(trip, srcs, idx, pv, rep):
+    pr = idx.setdefault('props', {}); ui = idx.setdefault('ui', {})
+    for stem, p in sorted(srcs.items()):
+        m = re.match(rf'eq-trip-{trip}-([a-z0-9-]+)$', stem)
+        if not m or m.group(1).split('-')[0] in PEOPLE: continue
+        name = vslug(m.group(1)); src = Image.open(p)
+        if name in SINGLE:
+            if src.mode == 'RGBA' and name in KEEP_ALPHA:
+                im = src.convert('RGBA'); save(im, OUT / trip / f'{name}.webp')
+                a = np.asarray(im.getchannel('A')); note = f'see-through overlay, alpha {int(np.median(a))} (median), kept as drawn'
+            else:
+                im = src.convert('RGB'); save(im, OUT / trip / f'{name}.webp', 86); note = 'opaque'
+            ui[name] = {'w': im.width, 'h': im.height, 'v': ew.sha([p])}
+            rep.append(f'ui {name}: {im.width}x{im.height}, {note}')
+            continue
+        raw = src.convert('RGBA'); im, haze = clean_fx(raw)
+        if haze > 0.001: CLEANED.append(f'{p.name}: {haze:.1%} of its pixels had stray alpha ({vis(raw, im):.0%} of that visible; cleared in our copy)')
+        cells = ew.grid(im); boxes = []
+        for stale in (OUT / trip).glob(f'{name}-*.webp'):
+            t = stale.stem[len(name) + 1:]
+            if t.isdigit() and int(t) >= len(cells): stale.unlink()
+        for i, (c, o, r) in enumerate(cells):
+            b = ew.trim_box(c) or (0, 0, 1, 1); save(c.crop(b), OUT / trip / f'{name}-{i}.webp')
+            boxes.append([b[2] - b[0], b[3] - b[1], b[0], b[1], c.width, c.height])
+        pr[name] = {'n': len(cells), 'c': boxes, 'v': ew.sha([p])}
+        rep.append(f'props {name}: {len(cells)} cells, ' + ' '.join(f'{w}x{h}' for w, h, *_ in boxes))
+        if pv:
+            W = sum(b[4] for b in boxes[:3]); H = sum(boxes[i][5] for i in (0, 3))
+            sh = Image.new('RGB', (W, H + 24), (96, 96, 106)); d = ImageDraw.Draw(sh)
+            for i, (c, o, r) in enumerate(cells):
+                x = sum(b[4] for b in boxes[r * 3:i]); y = 24 + (boxes[0][5] if r else 0)
+                sh.paste(c, (x, y), c); d.rectangle([x, y, x + boxes[i][4] - 1, y + boxes[i][5] - 1], outline=(60, 60, 70))
+                d.text((x + 4, y + 2), str(i), fill=(255, 255, 0))
+            d.text((4, 4), f'{trip} {name} (cleaned copy)', fill=(255, 255, 255))
+            if sh.width > 1600: sh = sh.resize((1600, round(sh.height * 1600 / sh.width)))
+            sh.save(Path(pv) / f'{trip}-props-{name}.png')
 
 
 def main():
@@ -184,8 +283,11 @@ def main():
         (OUT / trip).mkdir(parents=True, exist_ok=True)
         rep = []; t = IDX.setdefault(trip, {})
         (None if only_people else flat(trip, srcs, rep)); layers(trip, srcs, t, pv, rep); people(trip, srcs, t, pv, walk_idx, rep)
+        (None if only_people else props(trip, srcs, t, pv, rep))
+        for k in ('layers', 'people', 'props', 'ui'):
+            if not t.get(k): t.pop(k, None)
         print(f'── {trip} ({len(srcs)} sources)\n' + '\n'.join(rep))
-    js = ('/* Persona 3: Equinox · trips and special events (EQUINOX-ART-TODO 56; art batch 210, Nov 29 2026): what is cut. Written\n'
+    js = ('/* Persona 3: Equinox · trips and special events (EQUINOX-ART-TODO 56; art batches 210-211, Nov 29-30): what is cut. Written\n'
           '   by tools/equinox-trip.py, never by hand. Files: assets/femc/equinox/art/trips/<trip>/*.webp (backgrounds and CGs go to\n'
           '   the usual bg/ and cg/ folders and are not listed here).\n'
           '   window.EQX_TRIPS = {\n'
@@ -199,6 +301,13 @@ def main():
           '       people: { <who>: { <slug>: { n, w, h, gy, ax, f, v } } }   <who>-<slug>-0..n-1, one canvas per sheet: the lowest\n'
           '                         row (feet, or knees / seat when kneeling or sitting) on gy, the body centre on ax; f = the scale\n'
           '                         used. Facing right: mirror for left.\n'
+          '       props: { <name>: { n, v, c: [[w, h, ox, oy, cw, ch], ...] } }   <name>-0..n-1, each cell trimmed: the picture w x h\n'
+          '                         sat at ox, oy inside its grid cell cw x ch (like EQX_WALK_FX); native size = walk px. fx-* are\n'
+          '                         effects (anchor them on the cell), ui-places the planner icons, the rest props\n'
+          '       ui: { <name>: { w, h, v } }   single pictures <name>.webp: ui-card (opaque title-card art), ui-blindfold\n'
+          '                         (a see-through full-screen overlay)\n'
+          '       A key ending -v1 / -v2 (people slugs, props) is one of two versions of the same sheet: pick one at random\n'
+          '       each play (Kat, Nov 29).\n'
           '     }\n'
           '   }   v = the source\'s hash (cache version). */\n')
     if CLEANED: print('backgrounds cleaned:\n  ' + '\n  '.join(CLEANED))

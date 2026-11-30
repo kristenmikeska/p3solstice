@@ -3,7 +3,9 @@
    crossfading backdrops, a talk-box scene player (lines, choices, a standing portrait, a slot tag), title cards, the day planner
    (pick a place per slot, then who to spend it with, then a short montage of the day), toasts and flashes.
    Lines: { t, who, m (mood), name, bg, k (slot tag), stand: { id, m, l }, red, fx: 'shake' | 'flash' | 'redflash', pick: [{ t, go: [lines], fn }] }
-   or a function (run, then go on). No audio. Reduced motion: timers shortened, typing instant. */
+   or a function (run, then go on). No audio. Reduced motion: timers shortened, typing instant.
+   Art batch 211 (Nov 30): card(F, { …, art: url }) lays Kat's title-card picture behind the card (class .art, styled by the page);
+   a planner place may carry icon: url (her day-plan badge, class .ic, styled by the page). */
 window.Trip = (function () {
   var P = '../../assets/femc/portraits/', B = '../../assets/femc/bg/';
   var RM = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -96,6 +98,7 @@ window.Trip = (function () {
   function card(F, o, done, ms) {
     var g = gen;
     var c = dyn(F, 'tcard', '<span class="k">' + (o.k || '') + '</span><h3>' + o.t + '</h3>' + (o.p ? '<p>' + o.p + '</p>' : '') + '<i class="bar"></i>');
+    if (o.art) { c.classList.add('art'); c.style.backgroundImage = 'url(' + o.art + ')'; }
     var went = false;
     function go() { if (went || g !== gen) return; went = true; c.remove(); if (done) setTimeout(function () { if (g === gen) done(); }, 0); }
     c.addEventListener('click', go);
@@ -116,7 +119,7 @@ window.Trip = (function () {
         return '<span class="chip' + (k === si ? ' on' : '') + (d && d.place ? ' done' : '') + '">' + f + x.k + (d && d.place ? ' · ' + d.place.n : '') + '</span>';
       }).join('');
       var places = s.places.map(function (p, k) {
-        return '<button type="button" class="pl' + (pick.place === p ? ' on' : '') + '" data-p="' + k + '"><img src="' + bg(p.bg) + '" alt=""><span>' + p.n + (p.s ? '<small>' + p.s + '</small>' : '') + '</span></button>';
+        return '<button type="button" class="pl' + (pick.place === p ? ' on' : '') + '" data-p="' + k + '"><img src="' + bg(p.bg) + '" alt="">' + (p.icon ? '<i class="ic" style="background-image:url(' + p.icon + ')"></i>' : '') + '<span>' + p.n + (p.s ? '<small>' + p.s + '</small>' : '') + '</span></button>';
       }).join('');
       var who = '';
       if (pick.place) {
