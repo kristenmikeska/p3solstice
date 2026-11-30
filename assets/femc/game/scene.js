@@ -365,6 +365,8 @@ window.FemcScene = (() => {
       G.sfx('femc-note');
       const box = document.createElement('div');
       box.className = 'gs-notes';
+      // For add-ons (Equinox's notes.js): how many, whose link, the scene's ♪ so far. Nothing reads them in Solstice.
+      box.dataset.n = n; box.dataset.link = curLink || ''; box.dataset.total = gained;
       box.innerHTML = Array.from({ length: n }, (_, i) => `<i style="--d:${i * 0.12}s">♪</i>`).join('');
       el.appendChild(box);
       setTimeout(() => box.remove(), 1700);

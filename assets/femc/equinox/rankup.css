@@ -26,6 +26,15 @@
 :root.eqx-calm .gs-rank.eqx-rk .eqx-rk-cracks .cr.red { filter: none; }
 :root:not(.eqx-still) .gs-rank.eqx-rk .eqx-rk-cracks .cr.new { stroke-dasharray: 1; stroke-dashoffset: 1; animation: eqx-rk-crack .7s calc(.75s + var(--d, 0s)) ease-out forwards; }
 @keyframes eqx-rk-crack { to { stroke-dashoffset: 0; } }
+/* Kat's crack pictures (art batch 213; rankup.js crackArt): the last rank's stage, this rank's fading in over it; the drawn
+   cracks hide once a picture is up. */
+.gs-rank.eqx-rk .gs-card > .eqx-rk-crackart { visibility: visible; position: absolute; inset: 0; pointer-events: none; }
+.eqx-rk-crackart img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
+.eqx-rk-crackart.red img.now { filter: drop-shadow(0 0 1.2px var(--eq-red2)); }
+:root.eqx-calm .eqx-rk-crackart.red img.now { filter: none; }
+:root:not(.eqx-still) .eqx-rk-crackart img.now.fresh { animation: eqx-rk-crackin .7s .75s ease-out both; }
+@keyframes eqx-rk-crackin { from { opacity: 0; transform: scale(1.04); } }
+.gs-rank.eqx-rk .gs-card.eqx-rk-art > .eqx-rk-cracks { visibility: hidden; }
 /* ART: a MAX "mended card" frame (tarot border, red-filled cracks, transparent centre) would sit in .gs-card.mended::after. */
 .gs-rank.eqx-rk .gs-card.mended { box-shadow: 0 2cqh 3cqh rgba(0, 0, 0, .8), 0 0 0 .3cqh var(--eq-red), 0 0 3cqh rgba(215, 16, 44, .55); }
 :root.eqx-calm .gs-rank.eqx-rk .gs-card.mended { box-shadow: 0 2cqh 3cqh rgba(0, 0, 0, .8), 0 0 0 .3cqh var(--eq-red); }
@@ -62,11 +71,15 @@
 @keyframes eqx-rk-face { from { opacity: 0; transform: translateX(4cqw); } }
 .gs-rank.eqx-rk .eqx-rk-me { position: absolute; z-index: 6; left: 2cqw; bottom: 2cqh; width: 11cqh; height: 11cqh; overflow: hidden; border: .4cqh solid var(--eq-red); border-radius: 50%; background: var(--eq-deep); }
 .eqx-rk-me img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.8); }
-/* ART: a frayed red thread with a knot (transparent, horizontal) would replace this stroke. */
+/* Kat's yarn (art batch 213; rankup.js drawArt) replaces this stroke and the dots once it loads (.art). */
 .gs-rank.eqx-rk .eqx-rk-thread { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .eqx-rk-thread path { fill: none; stroke: var(--eq-red); stroke-width: 3; stroke-linecap: round; filter: drop-shadow(0 0 4px var(--eq-red)); }
 .eqx-rk-thread circle { fill: var(--eq-red2); stroke: var(--eq-ink); stroke-width: 1.5; }
 :root.eqx-calm .eqx-rk-thread path { filter: none; }
+.eqx-rk-thread.art path { stroke-opacity: 0; filter: none; }
+.eqx-rk-thread.art .kn { display: none; }
+.eqx-rk-thread .art { filter: drop-shadow(0 0 3px rgba(215, 16, 44, .55)) drop-shadow(1px 2px 1px rgba(7, 2, 3, .8)); }
+:root.eqx-calm .eqx-rk-thread .art { filter: drop-shadow(1px 2px 1px rgba(7, 2, 3, .8)); }
 
 /* the line (ranks 5, 10, 15) and the MAX stamp */
 .gs-rank.eqx-rk .eqx-rk-line { position: absolute; z-index: 7; left: 30cqw; right: 22cqw; bottom: 6cqh; padding: 2cqh 2cqw 2cqh 2.4cqw; background: rgba(10, 3, 4, .92);

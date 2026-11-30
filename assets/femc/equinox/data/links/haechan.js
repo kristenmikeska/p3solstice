@@ -1714,8 +1714,10 @@
       { choose: [
         { t: "(Take the other microphone. Pick the worst duet in the book.)", notes: 3, then: [
           { n: "She found the worst duet in the book. A nineties ballad from a drama nobody had watched, with a key change that went up like a staircase in a nightmare. He looked at the screen and then at her with real fear." },
-          { n: "They sang it. All of it. He took the man's part and then, at the key change, without discussing it, the woman's, an octave up, cracking, and she took the man's an octave down, and by the last chorus they were both bent double on the purple bench and the scoring screen gave them a forty-one and a little animation of a crying fish." }
           // CG: eqx-hc-karaoke (44AU): a tiny karaoke booth, Haechan and Solar bent double laughing on the bench with a microphone each, the screen's beach glowing behind them.
+          { cg: 'eqx-hc-karaoke' },
+          { n: "They sang it. All of it. He took the man's part and then, at the key change, without discussing it, the woman's, an octave up, cracking, and she took the man's an octave down, and by the last chorus they were both bent double on the purple bench and the scoring screen gave them a forty-one and a little animation of a crying fish." },
+          { cg: null }
         ] },
         { t: "Sing one of yours. Just once. Just for me.", notes: 2, then: [
           { s: 'haechan', f: 'neutral', t: "...That's asking." },
@@ -1793,8 +1795,10 @@
       { s: 'haechan', f: 'serious', t: "—and it means I've still got it. Even if you can't see it. Even if there's nothing on it. It means I've still got it. That's all. It's not a question. You don't have to wave back." },
       { choose: [
         { t: "(Put your palm flat against his.)", notes: 3, then: [
-          { n: "She put her hand up against his. Palm to palm, flat, in the cold. His line against the middle of her hand, where she could feel it, a thread of raised skin no wider than a hair. They stood like that a long time. Neither of them closed their fingers. That was the point, she thought. That was the whole point." }
           // CG: eqx-hc-palm (44AV): the dorm roof on a February night, Haechan and Solar standing at the parapet palm to palm, flat, his hood up, the stairwell door's lamp on them.
+          { cg: 'eqx-hc-palm' },
+          { n: "She put her hand up against his. Palm to palm, flat, in the cold. His line against the middle of her hand, where she could feel it, a thread of raised skin no wider than a hair. They stood like that a long time. Neither of them closed their fingers. That was the point, she thought. That was the whole point." },
+          { cg: null }
         ] },
         { t: "I'll know what it means.", notes: 3, then: [
           { s: 'haechan', f: 'neutral', t: "Yeah. I know you will. That's why I'm only telling you." }

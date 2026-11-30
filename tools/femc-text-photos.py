@@ -5,6 +5,8 @@ Sources are only read, never changed.
         one photo from anywhere (Kat drops hers in ~/Documents/UniverseHub-Images/Femc Mode Images/Text Photos/<Runners|
         strangers|HOAX|Stay>/ with free names), optionally cropped first (pixels of the original, after EXIF rotation)
         -> assets/femc/game/art/texts/<world>/<slug>.webp for slot id tp-<world>-<slug>
+        (worlds: runners, strangers, hoax, stay, and equinox since art batch 213: Seen together's group-chat photos,
+        tp-equinox-seen-<place>, equinox/data/seen.js; femc-equinox-game.html loads the same index.js)
   python3 tools/femc-text-photos.py --index    only rewrite art/texts/index.js from the webps already there
   python3 tools/femc-text-photos.py --list     every slot id the epilogue data names, with ✓ when its picture exists
   (--no-bump: leave femc-game.html's ?v= alone; --no-record: leave tools/femc-new-adds.json alone)
@@ -25,7 +27,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'assets/femc/game/art/texts')
 DATA = os.path.join(ROOT, 'assets/femc/game/data/epi')
 MANIFEST = os.path.join(ROOT, 'tools/femc-new-adds.json')
-ID = re.compile(r'^tp-(runners|strangers|hoax|stay)-([a-z0-9]+(?:-[a-z0-9]+)*)$')
+ID = re.compile(r'^tp-(runners|strangers|hoax|stay|equinox)-([a-z0-9]+(?:-[a-z0-9]+)*)$')
+EQX_DATA = os.path.join(ROOT, 'assets/femc/equinox/data')
 MAX = 1080
 HOME = os.path.expanduser('~')
 
@@ -35,9 +38,10 @@ def sha(path):
 
 
 def data_slots():
-    """Every tp- id named in the epilogue data, with the file:line of its first mention."""
+    """Every tp- id named in the epilogue data (and Equinox's data, art batch 213), with the file:line of its first mention.
+    Equinox's ids may be built in code (seen.js `tp-equinox-seen-${pl.photo}`), so a slot it doesn't spell out only warns."""
     seen = {}
-    for f in sorted(glob.glob(os.path.join(DATA, '*', '*.js'))):
+    for f in sorted(glob.glob(os.path.join(DATA, '*', '*.js'))) + sorted(glob.glob(os.path.join(EQX_DATA, '*.js'))):
         for n, line in enumerate(open(f, encoding='utf-8'), 1):
             for m in re.finditer(r"'(tp-[a-z]+-[a-z0-9-]+)'", line):
                 seen.setdefault(m.group(1), f'{os.path.relpath(f, ROOT)}:{n}')

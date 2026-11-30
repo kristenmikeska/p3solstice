@@ -16,10 +16,14 @@
    thread.js's small Thread meter, appended to the same box, is placed top right by rankup.css.
    Clicks and keys are scene.js's own (the whole box dismisses); nothing here adds a control or changes the timing.
    Motion: html.eqx-still (ui.js: reduced motion / Performance) draws everything at rest; eqx-calm (Reduce flashes) drops
-   the glow. ART: (optional, not needed; the drawn versions stay as the fallback)
-     a cracked-glass texture sheet (transparent) to paint the cracks: rankup.css `.eqx-rk-cracks` would mask it in;
-     a frayed red thread with a knot (transparent, horizontal): would replace the drawn stroke along `#eqx-rk-tp`;
-     a MAX "mended card" frame (tarot border, red-filled cracks, transparent centre): `.gs-card.mended::after`.
+   the glow. ART (art batch 213, Nov 30; `assets/femc/equinox/art/bond/`, cut by tools/equinox-rankcard.py; the drawn versions
+   stay as the fallback and show until a picture loads, or for good if it fails):
+     cracks: `eq-rank-cracks-0..4.webp` are five stages laid over the tarot as ranks climb (`crackStage`), `-5` the red-filled
+       set for ranks 11+ and MAX; the last rank's stage sits under the new one, which fades in as the drawn cracks used to
+       (`.eqx-rk-crackart`); with a picture up the drawn cracks hide (`.gs-card.eqx-rk-art`).
+     thread: Kat's yarn tiled along the same curve (`eq-rank-thread-body.webp` in short slices, `drawArt`), her knot
+       (`eq-rank-knot.webp`; ranks 11+ the frayed one, bigger) at each rank's point; the drawn stroke and dots hide (`.art`).
+     still to come: a MAX "mended card" frame (tarot border, red-filled cracks, transparent centre): `.gs-card.mended::after`.
    Test hook: window.__eqxRankUp(id, n) shows the card for link `id` at rank n (scene.js rankUp; it changes no save). */
 (function () {
   'use strict';
@@ -37,6 +41,11 @@
   const topOf = l => Math.max(10, +(l && l.maxRank) || 10);
   const cracksAt = (n, top) => (n <= 1 ? 0 : Math.round((n - 1) * CR.length / (top - 1)));
   const slackAt = (n, top) => Math.max(0, 1 - (n - 1) / (top - 1));
+  // Kat's pictures (art/bond/): loaded once a page, each a promise of true / false.
+  const ART = 'assets/femc/equinox/art/bond/', PICS = {};
+  const pic = name => PICS[name] || (PICS[name] = new Promise(ok => { const i = new Image(); i.onload = () => ok(true); i.onerror = () => ok(false); i.src = ART + name; }));
+  // Which crack picture a rank shows: none at rank 1, stages 0-4 as the ranks climb to 10 (or MAX for a 10-rank link), 5 red.
+  const crackStage = (n, top) => (n <= 1 ? -1 : (n >= top || n > 10) ? 5 : Math.min(4, Math.floor((n - 1) * 5 / (Math.min(top, 10) - 1))));
 
   function findLink(box) {
     const name = (box.querySelector('.gs-ranknum small')?.textContent || '').trim();
@@ -81,7 +90,7 @@
     box.classList.add('eqx-rk');
     box.classList.toggle('eqx-rk-max', max);
     const ln = lineFor(l, n), speaker = (ln && ln.s) || l.id, face = faceUrl(speaker, n, top);
-    // ART: the card's art is the shared tarot (core.js tarot); a cracked-glass sheet would be masked into .eqx-rk-cracks.
+    // The card's art is the shared tarot (core.js tarot); Kat's crack pictures go over it (crackArt), these drawn ones under them.
     const now = cracksAt(n, top), before = cracksAt(n - 1, top);
     let paths = '';
     for (let c = 0; c < now; c++) paths += `<path class="cr${red ? ' red' : ''}${c >= before ? ' new' : ''}" pathLength="1" style="--d:${(c - before) * 0.12}s" d="${CR[c]}"/>`;
@@ -91,6 +100,7 @@
     card.appendChild(svg);
     card.insertAdjacentHTML('beforeend', `<span class="eqx-rk-arc">${esc(l.arcana || '')}</span>`);
     if (max) card.classList.add('mended');
+    crackArt(card, n, top);
 
     let pips = '';
     for (let i = 1; i <= top; i++) pips += `<i class="${i > 10 ? 'feb ' : ''}${i <= n ? 'on ' : ''}${i === n ? 'just' : ''}"></i>`;
@@ -110,6 +120,64 @@
     thread(box, n, top);
   }
 
+  // A, Kat's crack pictures over the card: the last rank's stage underneath, this rank's fading in over it.
+  function crackArt(card, n, top) {
+    const now = crackStage(n, top), was = crackStage(n - 1, top);
+    if (now < 0) return;
+    const names = [now].concat(was >= 0 && was !== now ? [was] : []).map(k => `eq-rank-cracks-${k}.webp`);
+    Promise.all(names.map(pic)).then(ok => {
+      if (!ok.every(Boolean) || !card.isConnected) return;
+      const el = document.createElement('div');
+      el.className = 'eqx-rk-crackart' + (now === 5 ? ' red' : '');
+      el.setAttribute('aria-hidden', 'true');
+      el.innerHTML = (names[1] ? `<img class="was" src="${ART + names[1]}" alt="">` : '') +
+        `<img class="now${was !== now ? ' fresh' : ''}" src="${ART + names[0]}" alt="">`;
+      card.appendChild(el);
+      card.classList.add('eqx-rk-art');
+    });
+  }
+
+  // B, Kat's thread: short slices of her yarn laid end to end along the curve, her knots at the rank points.
+  const SEGS = 36;
+  function drawArt(svg, tp, L, n, top, h) {
+    let g = svg.querySelector('g.art');
+    if (!g) {
+      g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'art');
+      for (let i = 0; i < SEGS; i++) {
+        const im = document.createElementNS(NS, 'image');
+        im.setAttribute('href', ART + 'eq-rank-thread-body.webp');
+        im.setAttribute('preserveAspectRatio', i % 2 ? 'xMaxYMid slice' : 'xMinYMid slice');
+        g.appendChild(im);
+      }
+      for (let i = 1; i < n; i++) {
+        const im = document.createElementNS(NS, 'image'), feb = i > 10;
+        im.setAttribute('href', ART + (feb ? 'eq-rank-knot-frayed.webp' : 'eq-rank-knot.webp'));
+        im.setAttribute('class', 'knot'); im.dataset.r = i;
+        g.appendChild(im);
+      }
+      svg.insertBefore(g, svg.querySelector('.kn'));
+    }
+    if (!L) return;
+    const T = Math.max(7, h * 0.022);
+    const at = d => tp.getPointAtLength(Math.max(0, Math.min(L, d)));
+    const segs = g.querySelectorAll('image:not(.knot)');
+    for (let i = 0; i < SEGS; i++) {
+      const a = at(L * i / SEGS), b = at(L * (i + 1) / SEGS), len = Math.hypot(b.x - a.x, b.y - a.y);
+      const ang = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI, im = segs[i];
+      im.setAttribute('x', -0.75); im.setAttribute('y', (-T / 2).toFixed(1));
+      im.setAttribute('width', (len + 1.5).toFixed(1)); im.setAttribute('height', T.toFixed(1));
+      im.setAttribute('transform', `translate(${a.x.toFixed(1)} ${a.y.toFixed(1)}) rotate(${ang.toFixed(1)})`);
+    }
+    g.querySelectorAll('image.knot').forEach(im => {
+      const i = +im.dataset.r, feb = i > 10, d = L * i / top;
+      const p = at(d), q = at(d + 2), ang = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
+      const kh = T * (feb ? 3.4 : 2.6), kw = kh * (feb ? 160 / 96 : 120 / 96);
+      im.setAttribute('x', (-kw / 2).toFixed(1)); im.setAttribute('y', (-kh / 2).toFixed(1));
+      im.setAttribute('width', kw.toFixed(1)); im.setAttribute('height', kh.toFixed(1));
+      im.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${ang.toFixed(1)})`);
+    });
+  }
+
   // B: the thread. Solar's face centre → the link's face (low on the chest) or the card; slack sags below the lower end.
   function draw(box, k, n, top) {
     const fr = box.getBoundingClientRect(), me = box.querySelector('.eqx-rk-me'), svg = box.querySelector('.eqx-rk-thread');
@@ -126,12 +194,18 @@
     let g = '';
     if (L) for (let i = 1; i < n; i++) { const p = tp.getPointAtLength(L * i / top); g += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${i > 10 ? 5 : 3.5}"/>`; }
     svg.querySelector('.kn').innerHTML = g;
+    if (svg.classList.contains('art')) drawArt(svg, tp, L, n, top, fr.height);
   }
   function thread(box, n, top) {
     const to = slackAt(n, top), from = n > 1 ? slackAt(n - 1, top) : 1.15;
     let raf = 0, k = to;
     const onResize = () => { if (!box.isConnected) { removeEventListener('resize', onResize); return; } draw(box, k, n, top); };
     addEventListener('resize', onResize);
+    Promise.all(['eq-rank-thread-body.webp', 'eq-rank-knot.webp'].concat(n > 11 ? ['eq-rank-knot-frayed.webp'] : []).map(pic)).then(ok => {
+      const svg = box.querySelector('.eqx-rk-thread');
+      if (!ok.every(Boolean) || !svg || !box.isConnected) return;
+      svg.classList.add('art'); draw(box, k, n, top);
+    });
     requestAnimationFrame(() => {
       if (still()) { draw(box, to, n, top); return; }
       const t0 = performance.now() + 650; // after the card lands

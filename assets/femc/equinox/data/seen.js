@@ -45,6 +45,12 @@
      .a()                     the next hangout at a public place (any place, with pretend) plays the run-in
      .talk(id)                the next hangout with <id> offers the talk
      .reset()                 clears S.eqxSeen (and the seen.* flags)
+   Art (art batch 213, Nov 30; EQUINOX-ART-TODO 48): the run-in shows Kat's CG of the one who walks in,
+     cg/eqx-seen-caught-<id>.webp (`CAUGHT`), from the arrival line until the four choices, only when the run-in happens at
+     the place that picture is drawn in (each shows one place: Haechan the mall, Akihiko the pier, Shinjiro the strip,
+     Jungwon school, Jihoon Game Panic in the mall, Minji seaside park); anywhere else it stays words. The witness's post
+     carries the place's photo, tp-equinox-seen-<place> (art/texts/equinox/, tools/femc-text-photos.py): in for the pier,
+     seaside park, the gym, the station and the mall; the strip, school and the shrine stay text until their pictures come.
    Writing: no novel titles, places only; plain choice = Solar speaks, (parentheses) = she acts; cut away before anything.
    [INVENTED — confirm]: who's a regular where and who witnesses (PLACES); the witnesses' chat lines and the forward into
    the rota; the red in the glass in the photo (one B in three); every line here. */
@@ -82,6 +88,8 @@
       arrive: 'when someone came up the last of the stone steps and stopped' }
   ];
   const placeOf = p => PLACES.find(x => x.re.test(String(p || ''))) || null;
+  // Kat's "walking in" CGs: who → the PLACES key their picture is drawn at (see the header).
+  const CAUGHT = { haechan: 'mall', akihiko: 'pier', shinjiro: 'strip', jungwon: 'school', jihoon: 'mall', minji: 'seaside' };
 
   /* ── The six: names, pronouns and every line they say here. {d} = the date's name. ── */
   const P = { haechan: 'he', akihiko: 'he', shinjiro: 'he', jungwon: 'he', jihoon: 'he', minji: 'she' };
@@ -337,9 +345,11 @@
   /* ── A · the run-in (lines appended to a hangout) ── */
   function runIn(dateId, other, pl) {
     const o = L[other], open = isOpen(other), dn = NAME[dateId];
+    const cg = pl && CAUGHT[other] === pl.key ? `eqx-seen-caught-${other}` : null;
     const lines = [N(`The evening had gone the colour it goes before the hour that isn’t on any clock, red at the edges of the glass, and ${dn} was halfway through a sentence ${pl ? pl.arrive : 'when someone stopped in the doorway'}.`),
-      ...o.walk(dateId)];
+      ...(cg ? [{ cg }] : []), ...o.walk(dateId)];
     if (dateId === 'haechan') lines.push(L.haechan.toOther(other));
+    if (cg) lines.push({ cg: null });
     const sitT = `${NAME[other]}. Hi. Sit with us.`;
     lines.push({ choose: [
       { t: sitT, flag: 'seen.a-sit', then: other === 'haechan' ? L.haechan.sit(dateId, open) : o.sit(dateId, open) },

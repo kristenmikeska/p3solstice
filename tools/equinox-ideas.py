@@ -4,6 +4,7 @@ full-moon cards, plus Late Night's guesthouse laundry room (45S). Kat's sources 
 ~/Documents/UniverseHub-Images/Femc Mode Images/Equinox/ (the top first, then its subfolders: equinox-walk.py's src_files).
 
   python3 tools/equinox-ideas.py            convert / cut everything found; writes the two index files; prints what it cleaned
+  python3 tools/equinox-ideas.py fullmoon   only idea 20 (the moon and the splashes; batch 213 added January-March this way)
   add  --preview DIR                       contact sheets (icons, static, splashes on black, Late Night with the room boxes)
 
 OUT
@@ -116,6 +117,29 @@ def sheet(path, ims, cell, bg):
     s.save(path)
 
 
+def fullmoon(one, srcs, pv):
+    """Idea 20: convert every eq-fm-*.png found; index.js lists every splash webp that exists (found now or converted before)."""
+    made = []
+    if one('eq-fm-moon.png'):
+        p = FM / 'eq-fm-moon.webp'; FM.mkdir(parents=True, exist_ok=True)
+        clean_fx(Image.open(srcs['eq-fm-moon.png']), 'eq-fm-moon.png').save(p, 'WEBP', quality=92, method=6); made.append(p)
+    for op, s in FM_OPS.items():
+        if one(f'eq-fm-{s}.png'):
+            p = FM / f'eq-fm-{s}.webp'; FM.mkdir(parents=True, exist_ok=True)
+            clean_fx(Image.open(srcs[f'eq-fm-{s}.png']), f'eq-fm-{s}.png').save(p, 'WEBP', quality=92, method=6); made.append(p)
+    fm = {'moon': 'eq-fm-moon.webp' if (FM / 'eq-fm-moon.webp').exists() else None,
+          'ops': {op: f'eq-fm-{s}.webp' for op, s in FM_OPS.items() if (FM / f'eq-fm-{s}.webp').exists()}}
+    if fm['moon'] or fm['ops']:
+        (FM / 'index.js').write_text(
+            '/* Equinox full-moon cards (art batches 212-213, tools/equinox-ideas.py; EQUINOX-ART-WIRING 45 idea 20): the red moon disc and\n'
+            '   the painted splash per full-moon op id (transparent, portrait 3:4, lit from the left, the bottom edge solid), April to March.\n'
+            '   An op missing here shows the moon and its name only (moon-card.js). */\n'
+            f'window.EQX_FULLMOON = {json.dumps(fm, indent=1)};\n')
+        made.append(FM / 'index.js')
+        if pv: sheet(pv / 'fullmoon.png', ([Image.open(FM / fm['moon'])] if fm['moon'] else []) + [Image.open(FM / n) for n in fm['ops'].values()], (270, 360), (8, 2, 3))
+    return made
+
+
 def main():
     pv = None
     if '--preview' in sys.argv: pv = Path(sys.argv[sys.argv.index('--preview') + 1]); pv.mkdir(parents=True, exist_ok=True)
@@ -124,6 +148,12 @@ def main():
         p = ew.src_one(name)
         if p: srcs[name] = p
         return p
+    if 'fullmoon' in sys.argv[1:]:
+        made += fullmoon(one, srcs, pv)
+        print(f'{len(made)} files written')
+        for n, s in srcs.items(): print('  src', s.relative_to(ew.SRC))
+        print('cleaned (alpha <= 8 haze / faint specks, % of the picture):', CLEANED or 'none')
+        return
     if one('eq-phone-apps.png'): made += apps(srcs['eq-phone-apps.png'], pv)
     if one('eq-phone-call-0000.png'): made.append(rgb(srcs['eq-phone-call-0000.png'], PHONE / 'eq-phone-call-0000.webp'))
     if one('eq-phone-static.png'): made += static(srcs['eq-phone-static.png'], pv)
@@ -151,22 +181,7 @@ def main():
             '   picture clipped to its box (clip-path: inset()). */\n'
             f'window.EQX_LATENIGHT = {json.dumps(late, indent=1)};\n')
         made.append(LATE / 'index.js')
-    fm = {'moon': None, 'ops': {}}
-    if one('eq-fm-moon.png'):
-        p = FM / 'eq-fm-moon.webp'; FM.mkdir(parents=True, exist_ok=True)
-        clean_fx(Image.open(srcs['eq-fm-moon.png']), 'eq-fm-moon.png').save(p, 'WEBP', quality=92, method=6); made.append(p); fm['moon'] = p.name
-    for op, s in FM_OPS.items():
-        if one(f'eq-fm-{s}.png'):
-            p = FM / f'eq-fm-{s}.webp'; FM.mkdir(parents=True, exist_ok=True)
-            clean_fx(Image.open(srcs[f'eq-fm-{s}.png']), f'eq-fm-{s}.png').save(p, 'WEBP', quality=92, method=6); made.append(p); fm['ops'][op] = p.name
-    if fm['moon'] or fm['ops']:
-        (FM / 'index.js').write_text(
-            '/* Equinox full-moon cards (art batch 212, tools/equinox-ideas.py; EQUINOX-ART-WIRING 45 idea 20): the red moon disc and the\n'
-            '   painted splash per full-moon op id (transparent, portrait 3:4, lit from the left, the bottom edge solid). An op missing here\n'
-            '   falls back to its battle art. */\n'
-            f'window.EQX_FULLMOON = {json.dumps(fm, indent=1)};\n')
-        made.append(FM / 'index.js')
-        if pv: sheet(pv / 'fullmoon.png', [Image.open(FM / fm['moon'])] + [Image.open(FM / n) for n in fm['ops'].values()], (270, 360), (8, 2, 3))
+    made += fullmoon(one, srcs, pv)
     if one('eqx-guesthouse-laundry-night.png'): made.append(rgb(srcs['eqx-guesthouse-laundry-night.png'], BG / 'eqx-guesthouse-laundry-night.webp'))
     print(f'{len(made)} files written')
     for n, s in srcs.items(): print('  src', s.relative_to(ew.SRC))

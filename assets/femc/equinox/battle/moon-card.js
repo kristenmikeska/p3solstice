@@ -13,9 +13,9 @@
          letters soak through one by one like ink and then run (Kat: "bleed for the worst ones"; which ones is her call, so
          BLEED is empty until she names them);
      5 · a short hold, then it fades into the fight.
-   About 5.4 s at 1x (battle speed applies). Months with no splash yet (January, February, March): no stand-in picture; the moon
-   stays big in the middle and the name slams in under it (the demo's art-less path, minus the stand-in bosses). A splash that
-   fails to load drops the same way.
+   About 5.4 s at 1x (battle speed applies). Every month has its splash since art batch 213 (Nov 30). An op missing from
+   EQX_FULLMOON gets no stand-in picture: the moon stays big in the middle and the name slams in under it (the demo's art-less
+   path, minus the stand-in bosses). A splash that fails to load drops the same way.
    Skip: click / tap anywhere, Enter, Space or Esc (window-capture keys while it's up, so the battle never sees them; pad.js
    sends keys). A retry of the same op in this page (a lost fight's Retry, a replay) plays the short version (moon already
    full, splash and name together, ~2.2 s).

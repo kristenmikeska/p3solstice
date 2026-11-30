@@ -49,7 +49,7 @@
    "3-F" career survey answer (1/12); the date chalked under the hills (1/27); his red circle round 6/24 on the dorm kitchen
    calendar (6/22, a foreshadow only: 6/24 itself is kept free for birthday.js). Fences kept: no title of any book in dialogue or narration; no earthquake; Dark Hour red; the dead are spoken
    of only where their flags say so; Koromaru not here.
-   Art: gekkoukan-front-gate-morning (was outside-school), eqx-hs-blazer, eqx-hs-one-umbrella (art batch 203, Nov 28). */
+   Art: gekkoukan-front-gate-morning (was outside-school), eqx-hs-blazer, eqx-hs-one-umbrella (art batch 203, Nov 28), eqx-hs-last-corner (art batch 213, Nov 30). */
 {
   const KISS_HC = ['eqx-hc-roof-kiss', 'eqx-hc-stayed-night'];
   const datingHc = (then, els) => ({ ifRomance: 'haechan', then, else: [{ ifCount: { of: KISS_HC, min: 1 }, then, else: els || [] }] });
@@ -911,8 +911,9 @@
     { ifFlag: 'eqx-hs-survey-blank', then: [
       { s: 'haechan', f: 'neutral', t: "Our homeroom teacher told Mitsuru you handed the survey in blank. He said it was the most honest one in the year. She told me. I'm not supposed to know that." }
     ] },
-    { n: "He had a can of corn soup. The last one. The machine on the landing was being taken out over the break; there was a sign on it. He held it out without looking. She took it." },
     // CG: eqx-hs-last-corner (44AX): the warm corner behind the rooftop water tank in early March, Haechan holding out a can of soup without looking, Solar taking it, the front gate and hill below.
+    { cg: 'eqx-hs-last-corner' },
+    { n: "He had a can of corn soup. The last one. The machine on the landing was being taken out over the break; there was a sign on it. He held it out without looking. She took it." },
     { choose: [
       { t: "(Hold it till it's warm. Don't give it back.)", flag: 'eqx-hs-last-roof-held', then: [
         { n: "She held it until it was just warm, and then she didn't give it back. She held it, in both hands, against her chest. He waited for it, the way he'd waited a hundred and forty times, and it didn't come, and he looked at her, and at the can, and something in his face came apart a little and was put back together by hand." },
@@ -928,6 +929,7 @@
         { s: 'haechan', f: 'neutral', t: "...You're welcome. For the corner." }
       ] }
     ] },
+    { cg: null },
     datingHc([
       { n: "He kissed her behind the water tank, where nobody could see from the door, with the cold on both their faces and the bell going two floors down and neither of them moving for it, and when he stopped he didn't step back, he put his forehead on hers and stayed there, and said, very low, in no particular language, *I'm not asking you anything*, which was the closest he had ever come." }
     ], [

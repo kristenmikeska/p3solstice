@@ -66041,6 +66041,331 @@
     "assets/femc/bg/eqx-guesthouse-laundry-night.webp": "177bce47acaeac2e8ff04a0c5199b96359ca46e403e234b3d2f81789ef78650c"
    },
    "placement": "Equinox art 45S; RGB q86 method 6 native; Late Night's guesthouse laundry room (bond-latenight.html, replacing the eqx-laundry-booth stand-in); no game scene uses it yet (manifest batch 212, Nov 30 2026)"
+  },
+  {
+   "batch": 213,
+   "source": "eqx-seen-pier.png",
+   "sourceNow": "~/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-seen-pier.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "159cc5fda7709018933390659b2d23894ba365852c8a8c014cdc1e9549141982",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/texts/equinox/seen-pier.webp",
+   "conversion": "EXIF rotation, longest side at most 1080, WebP q82",
+   "placement": "text photo slot tp-equinox-seen-pier (FEMC-TEXT-PHOTOS.md): a photo bubble in the epilogue phone / scene phone, its banner thumbnail",
+   "tool": "python3 tools/femc-text-photos.py tp-equinox-seen-pier <source>",
+   "outputs": {
+    "assets/femc/game/art/texts/equinox/seen-pier.webp": "c9fc4dbe0eec2fb70c6cdbf81c06e44df5ef8705bb95a86f89393f1c61ce510f"
+   }
+  },
+  {
+   "batch": 213,
+   "source": "eqx-seen-seaside.png",
+   "sourceNow": "~/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-seen-seaside.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "0f20b358cf65485d1de8e9fc54a093be0bbd528d55f7c02849bb2ad9f454fbd3",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/texts/equinox/seen-seaside.webp",
+   "conversion": "EXIF rotation, longest side at most 1080, WebP q82",
+   "placement": "text photo slot tp-equinox-seen-seaside (FEMC-TEXT-PHOTOS.md): a photo bubble in the epilogue phone / scene phone, its banner thumbnail",
+   "tool": "python3 tools/femc-text-photos.py tp-equinox-seen-seaside <source>",
+   "outputs": {
+    "assets/femc/game/art/texts/equinox/seen-seaside.webp": "ecd687b47cd2934db23fdb168d4a41bca29b4ecf90db9b8e2ebb8852f93e9f14"
+   }
+  },
+  {
+   "batch": 213,
+   "source": "eqx-seen-gym.png",
+   "sourceNow": "~/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-seen-gym.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "218c4c896d6740c725c6145ed7a298c083aea97f8231d1efde1c27b29f8a9eae",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/texts/equinox/seen-gym.webp",
+   "conversion": "EXIF rotation, longest side at most 1080, WebP q82",
+   "placement": "text photo slot tp-equinox-seen-gym (FEMC-TEXT-PHOTOS.md): a photo bubble in the epilogue phone / scene phone, its banner thumbnail",
+   "tool": "python3 tools/femc-text-photos.py tp-equinox-seen-gym <source>",
+   "outputs": {
+    "assets/femc/game/art/texts/equinox/seen-gym.webp": "137fedfe00c73be47ca54f4bedaaf0446189aa025c648e02108396b4ff7b206a"
+   }
+  },
+  {
+   "batch": 213,
+   "source": "eqx-seen-station.png",
+   "sourceNow": "~/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-seen-station.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "f88ca986ae3717e80541873c0053e235897403e4a00f87322120920ed5028f94",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/texts/equinox/seen-station.webp",
+   "conversion": "EXIF rotation, longest side at most 1080, WebP q82",
+   "placement": "text photo slot tp-equinox-seen-station (FEMC-TEXT-PHOTOS.md): a photo bubble in the epilogue phone / scene phone, its banner thumbnail",
+   "tool": "python3 tools/femc-text-photos.py tp-equinox-seen-station <source>",
+   "outputs": {
+    "assets/femc/game/art/texts/equinox/seen-station.webp": "b28fa0105f87eb8017bf214207494c9406f812554d24f75aa02a7362099a8d7e"
+   }
+  },
+  {
+   "batch": 213,
+   "source": "eqx-seen-mall.png",
+   "sourceNow": "~/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-seen-mall.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "2e180e9a3c8bdfaa7af708f91d3ae8ee1552f615092bd7332d0de0b27c8329ca",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/texts/equinox/seen-mall.webp",
+   "conversion": "EXIF rotation, longest side at most 1080, WebP q82",
+   "placement": "text photo slot tp-equinox-seen-mall (FEMC-TEXT-PHOTOS.md): a photo bubble in the epilogue phone / scene phone, its banner thumbnail",
+   "tool": "python3 tools/femc-text-photos.py tp-equinox-seen-mall <source>",
+   "outputs": {
+    "assets/femc/game/art/texts/equinox/seen-mall.webp": "9d11a1ae57c4203228bb3b22f20984a3cdf04c8da5775653b76faaa0d40ae969"
+   }
+  },
+  {
+   "batch": 213,
+   "source": "Equinox/eqx-hc-karaoke.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "9e358f196b506542e0957a73c7c77c1b363e18410045cfcf0c4c855f2898c410",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-hc-karaoke.webp",
+   "outputs": {
+    "assets/femc/cg/eqx-hc-karaoke.webp": "b63274dc9e8218b9b4d36f50db2c14ae2b64a14af70d538e4f7c83a165d132c9"
+   },
+   "placement": "Equinox art 44AU; RGB q86 method 6 native; links/haechan.js rank 12 '12: another hour', first choice's branch ({ cg } pair over the duet line) (manifest batch 213, Nov 30 2026)"
+  },
+  {
+   "batch": 213,
+   "source": "Equinox/eqx-hc-palm.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "ae141f889088d73f842063463b0fa9aca5ea27140a7948bf1b91996720dbe8b5",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-hc-palm.webp",
+   "outputs": {
+    "assets/femc/cg/eqx-hc-palm.webp": "39cb6bfd43e150d9ce0c307c894d7d1003bfe1bd35f0d8ab0a8ca2bccb11a5ba"
+   },
+   "placement": "Equinox art 44AV; RGB q86 method 6 native; links/haechan.js rank 13 '13: grey strands', the palm-to-palm choice ({ cg } pair); cgFocus 45% 45% (manifest batch 213, Nov 30 2026)"
+  },
+  {
+   "batch": 213,
+   "source": "Equinox/eqx-hs-last-corner.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "73ad644e5f0b1cc6f28f576e98a22a6efb3f66bea90a1472711d1a0215340e4c",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-hs-last-corner.webp",
+   "outputs": {
+    "assets/femc/cg/eqx-hs-last-corner.webp": "bde1bf1faec5a8a1f3135dea0dc8c4910b161330a6f431761bf77327046005a7"
+   },
+   "placement": "Equinox art 44AX; RGB q86 method 6 native; haechan-school.js eqx-hs-last-roof (3/2), from the can of soup through the choice ({ cg } pair); cgFocus 62% 50% (manifest batch 213, Nov 30 2026)"
+  },
+  {
+   "batch": 213,
+   "source": "Equinox/eqx-seen-caught-haechan.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "4b8f5f938c9db87dc9c046286b66ce0b1c97ffd9e28e1c8f553ffb79c84977e0",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-seen-caught-haechan.webp",
+   "outputs": {
+    "assets/femc/cg/eqx-seen-caught-haechan.webp": "9ff6943cf98f7797623e5c4f7c6893b6a6dbfe09878e968e36b3dc8f64b4e102"
+   },
+   "placement": "Equinox art 48; RGB q86 method 6 native; seen.js runIn CAUGHT: shown from the arrival line to the choices when haechan walks in at the mall; cgFocus in places-extra.js (manifest batch 213, Nov 30 2026)"
+  },
+  {
+   "batch": 213,
+   "source": "Equinox/eqx-seen-caught-akihiko.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "23a9d9da407be904443bedf41d75c238d62456383e57ae04b1fc3716b3a5da32",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-seen-caught-akihiko.webp",
+   "outputs": {
+    "assets/femc/cg/eqx-seen-caught-akihiko.webp": "a09d5196a602b4200ab93ad6079e75148a1f6bb1f233d85a0463cb36e5d07fc7"
+   },
+   "placement": "Equinox art 48; RGB q86 method 6 native; seen.js runIn CAUGHT: shown from the arrival line to the choices when akihiko walks in at the pier; cgFocus in places-extra.js (manifest batch 213, Nov 30 2026)"
+  },
+  {
+   "batch": 213,
+   "source": "Equinox/eqx-seen-caught-shinjiro.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "d209e570b1d63f4844363c88016b75999ddeb6fa0e4277ac898ee59d162ed811",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-seen-caught-shinjiro.webp",
+   "outputs": {
+    "assets/femc/cg/eqx-seen-caught-shinjiro.webp": "e12596cea2319ce743ba7fc3e0241c0c9f507c15131f8c35e18de66248c9f8ca"
+   },
+   "placement": "Equinox art 48; RGB q86 method 6 native; seen.js runIn CAUGHT: shown from the arrival line to the choices when shinjiro walks in at the strip; cgFocus in places-extra.js (manifest batch 213, Nov 30 2026)"
+  },
+  {
+   "batch": 213,
+   "source": "Equinox/eqx-seen-caught-jungwon.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "c71485e510fcd796d378eaf2562eb2bd12a173bfd525e4a796967ec5200a96ca",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-seen-caught-jungwon.webp",
+   "outputs": {
+    "assets/femc/cg/eqx-seen-caught-jungwon.webp": "62a577395ab0d1a2eeee3be754a8f0439918768c827d4be263bac1d8b6c802c0"
+   },
+   "placement": "Equinox art 48; RGB q86 method 6 native; seen.js runIn CAUGHT: shown from the arrival line to the choices when jungwon walks in at school; cgFocus in places-extra.js (manifest batch 213, Nov 30 2026)"
+  },
+  {
+   "batch": 213,
+   "source": "Equinox/eqx-seen-caught-jihoon.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "2dade78cefe881582781656c2db9eb4ffd0e96066be895f2f6d671aad6789032",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-seen-caught-jihoon.webp",
+   "outputs": {
+    "assets/femc/cg/eqx-seen-caught-jihoon.webp": "c769cf7d1ef96c488ccab52f0b937f3bafdb35d47ff4ae349dee97b72fef16ce"
+   },
+   "placement": "Equinox art 48; RGB q86 method 6 native; seen.js runIn CAUGHT: shown from the arrival line to the choices when jihoon walks in at Game Panic (the mall); cgFocus in places-extra.js (manifest batch 213, Nov 30 2026)"
+  },
+  {
+   "batch": 213,
+   "source": "Equinox/eqx-seen-caught-minji.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "29203a1c7a008818debed31f111e5a757911245d4f18857bc75cf65d959f0047",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-seen-caught-minji.webp",
+   "outputs": {
+    "assets/femc/cg/eqx-seen-caught-minji.webp": "320f7980f589290cf6bac63674be48f06a3a14b5fc0a8784acc5165f790182e7"
+   },
+   "placement": "Equinox art 48; RGB q86 method 6 native; seen.js runIn CAUGHT: shown from the arrival line to the choices when minji walks in at seaside park; cgFocus in places-extra.js (manifest batch 213, Nov 30 2026)"
+  },
+  {
+   "batch": 213,
+   "source": "Equinox/eqx-dorm-lounge-candles.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "1c4f7e163f57dab20cacd821de6520f27ab3f3a06878516ab32976bd8f591ffa",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-dorm-lounge-candles.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-dorm-lounge-candles.webp": "1cb6286b7a4865ebe87ba8584dad9fdb10afd3396e58fb4b213b06162db2e8a5"
+   },
+   "placement": "Equinox art 46B; RGB q86 method 6 native; the hundred-candles scene's background: no scene is written yet, so nothing names it (manifest batch 213, Nov 30 2026)"
+  },
+  {
+   "batch": 213,
+   "source": "Equinox/eq-fm-sower.png",
+   "size": [
+    1086,
+    1448
+   ],
+   "sha256": "9ab13bb7eed5acd82b7eabc5a0700ff40ef69ca3c6d695226866f483c9f43129",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/fullmoon/eq-fm-sower.webp",
+   "outputs": {
+    "assets/femc/equinox/art/fullmoon/eq-fm-sower.webp": "e36395d5a77f2a8b8ead9e117fe672e453783092603209e08a69c702243e9041"
+   },
+   "placement": "Equinox art 45U (January); q92 alpha method 6 native, haze cleared (tools/equinox-ideas.py fullmoon); fullmoon/index.js EQX_FULLMOON.ops['eqx-0120'], the full-moon card's splash (battle/moon-card.js) (manifest batch 213, Nov 30 2026)"
+  },
+  {
+   "batch": 213,
+   "source": "Equinox/eq-fm-rotten-rope.png",
+   "size": [
+    1086,
+    1448
+   ],
+   "sha256": "14109db5ff2b2dca888f1a47d20edb4486f1d09074abbcfccfd4f4715472452d",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/fullmoon/eq-fm-rotten-rope.webp",
+   "outputs": {
+    "assets/femc/equinox/art/fullmoon/eq-fm-rotten-rope.webp": "a03f02b279e7ac3d8a9997564fb563be1e1bb8fc328d9c1e1f852bffb2c4f60a"
+   },
+   "placement": "Equinox art 45U (February); q92 alpha method 6 native, haze cleared (tools/equinox-ideas.py fullmoon); fullmoon/index.js EQX_FULLMOON.ops['eqx-0218'], the full-moon card's splash (battle/moon-card.js) (manifest batch 213, Nov 30 2026)"
+  },
+  {
+   "batch": 213,
+   "source": "Equinox/eq-fm-horangi.png",
+   "size": [
+    1086,
+    1448
+   ],
+   "sha256": "8ef79caa1c038a8f4d14ae61d43376d42604120fdb8b756283eb2ce7bdaf7f43",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/fullmoon/eq-fm-horangi.webp",
+   "outputs": {
+    "assets/femc/equinox/art/fullmoon/eq-fm-horangi.webp": "5b85c4759ce4f5055bf84407e17a52290dcfea4632a86df5b32792706143b255"
+   },
+   "placement": "Equinox art 45U (March); q92 alpha method 6 native, haze cleared (tools/equinox-ideas.py fullmoon); fullmoon/index.js EQX_FULLMOON.ops['eqx-0305'], the full-moon card's splash (battle/moon-card.js) (manifest batch 213, Nov 30 2026)"
+  },
+  {
+   "batch": 213,
+   "source": "Equinox/eq-rank-cracks.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "8b1fa3b2c20319d2a083cd1515b92b26d5ff909b3714b67ab90d15338b37cc6f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/bond/eq-rank-cracks-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/bond/eq-rank-cracks-0.webp": "e58115b513f4f9cf16867552532409e38335bf1262101438690490322e180c42",
+    "assets/femc/equinox/art/bond/eq-rank-cracks-1.webp": "6596776bd9bd14cb4ed4d64ab860030b6367535288c60d292e49515974b29bcb",
+    "assets/femc/equinox/art/bond/eq-rank-cracks-2.webp": "4777ff84bd163b9c560eab177aea7e0688d8c5f394a8bf27477122ea74182c0c",
+    "assets/femc/equinox/art/bond/eq-rank-cracks-3.webp": "d4f530932460f376e2d76310324d1b6254a3c5d15b0cb5b779e66cb1757f395f",
+    "assets/femc/equinox/art/bond/eq-rank-cracks-4.webp": "76843e604b16fb9d9a1c509cfabf2afb904dcde14c6f207ef291a94a429ba2a9",
+    "assets/femc/equinox/art/bond/eq-rank-cracks-5.webp": "0fb15ac977e4836ed7aeaf0aee89a3638f9dc1c47bf420b4fba1ee4c53c51c63"
+   },
+   "placement": "Equinox art 45A; tools/equinox-rankcard.py: 3 x 2 cells cut on one 350 x 490 box each, q92 alpha; rankup.js crackArt (stages 0-4 by rank, 5 red for 11+ / MAX) (manifest batch 213, Nov 30 2026)"
+  },
+  {
+   "batch": 213,
+   "source": "Equinox/eq-rank-thread.png",
+   "size": [
+    2172,
+    724
+   ],
+   "sha256": "73516af6ff7d839fdc2f6a8f1afc11e66deb4c74624c806a1cc8928b30423b81",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/bond/eq-rank-thread-taut.webp",
+   "outputs": {
+    "assets/femc/equinox/art/bond/eq-rank-thread-taut.webp": "01d801e32257d99cd6cb5ba5f153a3640868e1268e42e8b77523b04ee63e7581",
+    "assets/femc/equinox/art/bond/eq-rank-thread-slack.webp": "f409fa9ded5a4efc7e23934ca15dda725867f9d0d3b400ff64bbfc5b94155aa9",
+    "assets/femc/equinox/art/bond/eq-rank-thread-frayed.webp": "de1bc71b7dbe480b685fc79edac983bb4a4df8f2ef6677af171bde8786009421",
+    "assets/femc/equinox/art/bond/eq-rank-thread-body.webp": "85ef6face6f12b1ada4a1bbb66b0ad78064050cf201fac1a2c85d0832ec03fd9",
+    "assets/femc/equinox/art/bond/eq-rank-knot.webp": "f94be266c58e4776709ebf17181d9e4ec6e494e05cb7c839f5953280f52743fd",
+    "assets/femc/equinox/art/bond/eq-rank-knot-frayed.webp": "71c53bea27491bd98c54cf4654f0b52a5df31fa9ba60e946745ea3ebc4494544"
+   },
+   "placement": "Equinox art 45B; tools/equinox-rankcard.py: the three rows trimmed (kept for the record), the taut row's plain stretch (body) and the taut / frayed knots, q92 alpha; rankup.js drawArt tiles the body along the drawn curve, knots at the rank points (frayed for ranks 11+) (manifest batch 213, Nov 30 2026)"
   }
  ],
  "batch1Validation": {
@@ -67697,5 +68022,17 @@
   "alpha checked: the icons and every full-moon splash had invisible alpha<=8 haze (1.1-6.8% of the picture, worst the September splash) cleared by clean_fx; no checkerboards, fills or floor shadows; eq-phone-static is nearly empty (alpha boosted x4 in our copy)",
   "Late Night dark / lit twins line up to the pixel (phase correlation 0,0); room boxes measured on the walls",
   "jsc checkSyntax phone.js, latenight/index.js, fullmoon/index.js and both demos' scripts; femc-check-scenes OK; not pane-tested (lead)"
- ]
+ ],
+ "batch213Validation": {
+  "date": "2026-11-30",
+  "sources": 20,
+  "checks": [
+   "jsc checkSyntax on every JS file touched",
+   "tools/femc-check-scenes.py OK",
+   "event check 198 dup [] clash []",
+   "contact sheets of every source and of the cut rank-card pieces / full-moon splashes looked at"
+  ],
+  "notBrowserChecked": true,
+  "notes": "Sources only read. Text photos (5) recorded by tools/femc-text-photos.py under this batch."
+ }
 }

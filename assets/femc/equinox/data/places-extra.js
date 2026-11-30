@@ -181,4 +181,9 @@
   Object.assign(P.cgFocus, { 'eqx-footsteps': '45% 45%', 'eqx-one-over': '38% 40%', 'eqx-kimjang': '45% 50%',
     'eqx-not-on-the-record': '35% 45%', 'eqx-the-corner': '66% 45%', 'eqx-the-long-pin': '60% 45%', 'eqx-red-beans': '62% 45%',
     'eqx-danielle-best-seat': '38% 55%', 'eqx-hs-scarf': '62% 40%', 'eqx-custom-bell': '30% 45%', 'eqx-hc-rows': '42% 40%' });
+  /* Art batch 213 (Nov 30, sections 44 and 48): the CGs that sit off-centre on narrow screens (the karaoke booth is centred).
+     The seen.js run-ins hold on the one walking in. */
+  Object.assign(P.cgFocus, { 'eqx-hc-palm': '45% 45%', 'eqx-hs-last-corner': '62% 50%',
+    'eqx-seen-caught-haechan': '30% 40%', 'eqx-seen-caught-akihiko': '52% 40%', 'eqx-seen-caught-shinjiro': '72% 45%',
+    'eqx-seen-caught-jungwon': '44% 45%', 'eqx-seen-caught-jihoon': '50% 40%', 'eqx-seen-caught-minji': '70% 45%' });
 })();
