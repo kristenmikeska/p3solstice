@@ -1,0 +1,94 @@
+/* Persona 3: Equinox · Full-moon cards (equinox/battle/moon-card.js; idea 20, demo mockups/equinox-ideas/battle-fullmoon.html).
+   One card over the battle screen before a full-moon fight, in the Dark Hour's red. Steps s1..s5 as the demo; .reduced shows
+   s5 still; .perf no shake / blur; .calm no flash; .nosplash keeps the moon big in the middle with the name under it. */
+.eqx-mc { --ink: var(--eq-ink, #0a0304); --blood: var(--eq-blood, #2a0509); --crim: var(--eq-crim, #8f0b1f); --red: var(--eq-red, #d7102c);
+  --red2: var(--eq-red2, #ff5a5f); --bone: var(--eq-bone, #f6efe9); --swing: cubic-bezier(.6, 0, .2, 1);
+  position: absolute; inset: 0; z-index: 60; overflow: hidden; container-type: size; cursor: pointer; user-select: none; -webkit-user-select: none;
+  touch-action: manipulation; animation: eqx-mc-in .35s ease-out both; transition: opacity .4s; }
+.eqx-mc.out { opacity: 0; pointer-events: none; }
+@keyframes eqx-mc-in { from { opacity: 0; } to { opacity: 1; } }
+.eqx-mc .mc-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 40%, var(--blood), var(--ink) 70%); }
+.eqx-mc .mc-vig { position: absolute; inset: 0; z-index: 20; pointer-events: none; background: radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0, 0, 0, .7)); }
+.eqx-mc.hit { animation: eqx-mc-in .35s ease-out both, eqx-mc-shake calc(.42s / var(--spd, 1)) steps(6) 1; }
+.eqx-mc.reduced.hit, .eqx-mc.perf.hit { animation: eqx-mc-in .35s ease-out both; }
+@keyframes eqx-mc-shake { 20% { transform: translate(-1.2%, .6%); } 40% { transform: translate(1%, -.8%); } 60% { transform: translate(-.6%, .4%); } 80% { transform: translate(.4%, -.2%); } }
+.eqx-mc .mc-flash { position: absolute; inset: 0; z-index: 30; background: var(--red2); opacity: 0; pointer-events: none; mix-blend-mode: screen; }
+.eqx-mc.hit .mc-flash { animation: eqx-mc-flash calc(.35s / var(--spd, 1)) ease-out 1; }
+.eqx-mc.calm .mc-flash, .eqx-mc.reduced .mc-flash { display: none; }
+@keyframes eqx-mc-flash { 0% { opacity: .7; } 100% { opacity: 0; } }
+
+/* 1. the moon fills red */
+.eqx-mc .mc-moon { position: absolute; z-index: 3; left: 50%; top: 44%; width: 46cqh; height: 46cqh; margin: -23cqh 0 0 -23cqh; border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #3a0a10, #12040680 70%); box-shadow: inset 0 0 0 .3cqh rgba(246, 239, 233, .25);
+  transition: all calc(.9s / var(--spd, 1)) var(--swing); overflow: hidden; }
+.eqx-mc .mc-moon.art { background: radial-gradient(circle at 38% 36%, #1c0508, #0a0203 70%); }
+.eqx-mc .mc-moon::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 40% 38%, var(--red2), var(--red) 45%, var(--crim) 80%);
+  clip-path: inset(100% 0 0 0); transition: clip-path calc(1.1s / var(--spd, 1)) var(--swing); }
+.eqx-mc .mc-moon.art::before { background: var(--moonart) center / cover no-repeat; }
+.eqx-mc:is(.s1, .s2, .s3, .s4, .s5) .mc-moon::before { clip-path: inset(0 0 0 0); }
+.eqx-mc.s1 .mc-moon { box-shadow: 0 0 10cqh 2cqh rgba(215, 16, 44, .55); }
+.eqx-mc:is(.s2, .s3, .s4, .s5) .mc-moon { left: 7cqw; top: 9cqh; width: 9cqh; height: 9cqh; margin: 0; box-shadow: 0 0 4cqh rgba(215, 16, 44, .6); }
+/* No splash (January to March for now): the moon stays the picture, a little smaller and higher, the name under it. */
+.eqx-mc.nosplash:is(.s2, .s3, .s4, .s5) .mc-moon { left: 50%; top: 38%; width: 38cqh; height: 38cqh; margin: -19cqh 0 0 -19cqh; box-shadow: 0 0 9cqh 1cqh rgba(215, 16, 44, .5); }
+.eqx-mc .mc-title { position: absolute; z-index: 4; left: 0; right: 0; top: 74%; text-align: center; font: italic 900 6cqh/1 var(--cond, sans-serif); letter-spacing: .5em;
+  text-transform: uppercase; color: var(--bone); opacity: 0; transition: opacity .3s; text-shadow: .06em .06em 0 var(--crim); }
+.eqx-mc.s1 .mc-title { opacity: 1; animation: eqx-mc-stamp .3s steps(5) both; }
+@keyframes eqx-mc-stamp { 0% { transform: scale(1.35) skewX(-10deg); filter: blur(3px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.eqx-mc .mc-corner { position: absolute; z-index: 4; left: calc(7cqw + 11cqh); top: 11.5cqh; font: italic 800 2.6cqh/1.2 var(--cond, sans-serif); letter-spacing: .3em;
+  text-transform: uppercase; color: var(--red2); opacity: 0; transition: opacity .4s .4s; }
+.eqx-mc:is(.s2, .s3, .s4, .s5) .mc-corner { opacity: 1; }
+.eqx-mc.nosplash .mc-corner { left: 0; right: 0; top: auto; bottom: 34cqh; text-align: center; }
+
+/* 3. Kat's painted splash */
+.eqx-mc .mc-splash { position: absolute; z-index: 5; right: -2cqw; bottom: 0; width: 62cqw; height: 100cqh; opacity: 0; transform: translateY(6cqh) scale(1.06);
+  transition: opacity calc(1s / var(--spd, 1)), transform calc(1.4s / var(--spd, 1)) var(--swing); pointer-events: none; }
+.eqx-mc .mc-splash img { position: absolute; right: 0; bottom: 0; width: 100%; height: 100%; object-fit: contain; object-position: 80% 100%;
+  filter: drop-shadow(0 0 4cqh rgba(215, 16, 44, .45)); -webkit-mask: linear-gradient(transparent, #000 12%); mask: linear-gradient(transparent, #000 12%); }
+.eqx-mc.perf .mc-splash img { filter: none; }
+.eqx-mc:is(.s3, .s4, .s5) .mc-splash { opacity: 1; transform: none; }
+
+/* 4. the name slams in */
+.eqx-mc .mc-name { position: absolute; z-index: 10; left: 4cqw; bottom: 12cqh; max-width: 70cqw; pointer-events: none; }
+.eqx-mc .mc-name h2 { margin: 0; font: italic 900 17cqh/.84 var(--cond, sans-serif); text-transform: uppercase; letter-spacing: -.01em; color: var(--bone); }
+.eqx-mc.long .mc-name h2 { font-size: 12cqh; }
+.eqx-mc .mc-name h2 .w { white-space: nowrap; }
+.eqx-mc .mc-name h2 i { display: inline-block; font-style: inherit; opacity: 0; }
+.eqx-mc:is(.s4, .s5) .mc-name h2 i { opacity: 1; text-shadow: .045em .045em 0 var(--crim), -.02em 0 0 var(--red2); }
+.eqx-mc.s4:not(.reduced) .mc-name h2 i { animation: eqx-mc-slam calc(.34s / var(--spd, 1)) steps(4) both; }
+.eqx-mc.perf.s4 .mc-name h2 i { animation-name: eqx-mc-slam-flat; }
+@keyframes eqx-mc-slam { 0% { opacity: 0; transform: scale(2.6) skewX(-14deg); filter: blur(4px); } 70% { transform: scale(.94); } 100% { opacity: 1; transform: none; } }
+@keyframes eqx-mc-slam-flat { 0% { opacity: 0; transform: scale(2.6) skewX(-14deg); } 70% { transform: scale(.94); } 100% { opacity: 1; transform: none; } }
+.eqx-mc.nosplash .mc-name { left: 4cqw; right: 4cqw; max-width: none; bottom: 12cqh; text-align: center; }
+.eqx-mc .mc-crack { position: absolute; z-index: 11; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
+.eqx-mc:is(.s4, .s5) .mc-crack { opacity: .85; }
+.eqx-mc.nosplash .mc-crack { display: none; }
+.eqx-mc .mc-crack path { fill: none; stroke: var(--bone); stroke-width: .18; stroke-linecap: round; }
+.eqx-mc .mc-hint { position: absolute; z-index: 12; right: 3cqw; bottom: 3cqh; font: 600 1.7cqh/1 var(--cond, sans-serif); letter-spacing: .16em; text-transform: uppercase;
+  color: rgba(246, 239, 233, .45); }
+
+@media (max-width: 720px) {
+  .eqx-mc .mc-moon { top: 38%; width: 40cqw; height: 40cqw; margin: -20cqw 0 0 -20cqw; }
+  .eqx-mc:is(.s2, .s3, .s4, .s5) .mc-moon { left: 5cqw; top: 4cqh; width: 7cqh; height: 7cqh; }
+  .eqx-mc.nosplash:is(.s2, .s3, .s4, .s5) .mc-moon { left: 50%; top: 34%; width: 52cqw; height: 52cqw; margin: -26cqw 0 0 -26cqw; }
+  .eqx-mc .mc-corner { left: calc(5cqw + 9cqh); top: 5.6cqh; font-size: 1.8cqh; }
+  .eqx-mc.nosplash .mc-corner { left: 0; top: auto; bottom: 30cqh; }
+  .eqx-mc .mc-title { top: 62%; font-size: 3.6cqh; letter-spacing: .3em; }
+  .eqx-mc .mc-splash { width: 110cqw; height: 72cqh; right: -8cqw; }
+  .eqx-mc .mc-name { bottom: 12cqh; max-width: 92cqw; }
+  .eqx-mc .mc-name h2, .eqx-mc.long .mc-name h2 { font-size: 12cqw; }
+  .eqx-mc .mc-hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .eqx-mc, .eqx-mc.hit { animation: none; } .eqx-mc .mc-moon, .eqx-mc .mc-splash, .eqx-mc .mc-moon::before { transition: none; } }
+.eqx-mc.reduced .mc-moon, .eqx-mc.reduced .mc-splash, .eqx-mc.reduced .mc-moon::before { transition: none; }
+
+/* B · Bleed (ops in moon-card.js BLEED): no hit; the letters soak through one at a time, then run. No crack, flash or shake. */
+.eqx-mc.bleed .mc-crack { display: none; }
+.eqx-mc.bleed.s4:not(.reduced) .mc-name h2 i { position: relative; animation: eqx-mc-bleed calc(1.4s / var(--spd, 1)) ease-out both; animation-delay: calc(var(--k) * 90ms / var(--spd, 1)); }
+.eqx-mc.bleed.perf.s4 .mc-name h2 i { animation-name: eqx-mc-bleed-flat; }
+@keyframes eqx-mc-bleed { 0% { opacity: 0; filter: blur(1.4cqh); color: var(--crim); } 60% { opacity: 1; filter: blur(.3cqh); color: var(--red); } 100% { opacity: 1; filter: none; color: var(--bone); } }
+@keyframes eqx-mc-bleed-flat { 0% { opacity: 0; color: var(--crim); } 60% { opacity: 1; color: var(--red); } 100% { opacity: 1; color: var(--bone); } }
+.eqx-mc.bleed .mc-name h2 i { position: relative; }
+.eqx-mc.bleed .mc-name h2 i::after { content: ""; position: absolute; left: var(--x, 40%); top: 84%; width: .12em; height: 0; background: linear-gradient(var(--red), var(--crim)); border-radius: 0 0 50% 50%; }
+.eqx-mc.bleed.s4:not(.reduced) .mc-name h2 i::after { animation: eqx-mc-drip calc(2.6s / var(--spd, 1)) ease-in both; animation-delay: calc((var(--k) * 90ms + 1s) / var(--spd, 1)); }
+.eqx-mc.bleed.reduced .mc-name h2 i::after { height: calc(var(--d, 30%) * .5); }
+@keyframes eqx-mc-drip { to { height: var(--d, 30%); } }

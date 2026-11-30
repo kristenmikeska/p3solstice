@@ -4497,6 +4497,10 @@
       BT.root.appendChild(el);
       sfx('ko');
       await sleep(2200);
+    } else if (floor.boss && floor.op && window.FemcMoonCard && window.FemcMoonCard.on(floor)) {
+      // Equinox's full-moon card (equinox/battle/moon-card.js, idea 20) in place of the plain card below. Unset (Solstice): unchanged.
+      try { await window.FemcMoonCard.run({ BT, spec: floor, speed: speed(), reduced: !FX || FX.reduced(), perf: perf(), calm: !!ST().calm, mark }); } catch (e) {}
+      return;
     } else if (floor.boss) {
       el.className = 'bt-moon';
       const bosses = [...new Set(group)].map(k => D.enemies[k]).filter(d => d.boss);
