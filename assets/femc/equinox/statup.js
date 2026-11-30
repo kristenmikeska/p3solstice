@@ -209,9 +209,11 @@
     return `<div class="pfx" aria-hidden="true">${h}</div>`;
   }
   const range = n => Array.from({ length: n }, (_, i) => i);
-  function figHtml(id) {
-    const n = artCount(id), last = n - 1;
-    if (n >= 2) return `<div class="fig art ${id}" aria-hidden="true">${range(n).map(i => `<img class="${i === (still() ? last : 0) ? 'on' : ''}" alt="" src="${frameUrl(id, i)}">`).join('')}</div>`;
+  // Ranks 6-15 use the stat's second sheet when it's cut (`<stat>-hi` in EQX_STATUP, frames art/statup/<stat>-hi-0..5.webp;
+  // Kat, Nov 30: a bigger moment for the higher ranks), else the first sheet, else the faces.
+  function figHtml(id, to) {
+    const key = to >= 6 && artCount(`${id}-hi`) >= 2 ? `${id}-hi` : id, n = artCount(key), last = n - 1;
+    if (n >= 2) return `<div class="fig art ${id}" aria-hidden="true">${range(n).map(i => `<img class="${i === (still() ? last : 0) ? 'on' : ''}" alt="" src="${frameUrl(key, i)}">`).join('')}</div>`;
     return poseHtml(id);
   }
   // Kat's frames (anticipation → action → settle): played once at FRAME_MS each once she has cut in, holding the last; any
@@ -240,7 +242,7 @@
     const calm = still();
     el.classList.add('eqx-su'); if (calm) el.classList.add('still');
     el.style.removeProperty('--c');
-    el.innerHTML = `<div class="cut"><i class="dim"></i><i class="band"></i><i class="band k"></i>${figHtml(info.id)}${calm ? '' : pfx(info.id)}
+    el.innerHTML = `<div class="cut"><i class="dim"></i><i class="band"></i><i class="band k"></i>${figHtml(info.id, to)}${calm ? '' : pfx(info.id)}
       <div class="txt"><p class="k">Social stat</p><p class="nm">${gly(info.id)}<span>${esc(d.name)}</span></p><p class="up">Rank up!</p>
         <p class="rk"><s>${esc(d.ranks[from - 1] || '')}</s><span aria-hidden="true">▸</span><b>${esc(d.ranks[to - 1] || '')}</b></p>
         <p class="pips" aria-label="Rank ${to} of ${max}">${pips}<small>Rank ${to} / ${max}</small></p>${(info.perks || []).map(t => `<p class="perk">${esc(t)}</p>`).join('')}</div>
