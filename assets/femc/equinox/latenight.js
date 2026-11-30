@@ -29,22 +29,30 @@
      1 in 10 per shared room, and a knock answered from an empty room), never gory, no plot.
    Time: 1:00 → 3:00. (Sit a while.) / (Stay a while.) and the walk to or from the guesthouse cost 30 minutes; knocking is free.
      The walk: before 12/21 only (Mitsuru's rule of six after that), not in a storm, with 60 minutes left, and someone met lives
-     there. Tiredness: flavour only for now (Kat's question 3 is open); nothing about the next day changes.
+     there. Tired (Kat, Nov 30: "just a few lines the next day"): a night that ran to 2:00 or later leaves two lines on the
+     next day's first plain screen (a body line + someone noticing, `TIRED`); nothing else changes.
+   Stay the night (Kat, Nov 30: "yes yes yes", while Solar is romancing them): after (Sit a while.) in a romance's own room
+     (dating(): route romance, not reversed; the six with `STAY` lines) they ask her to stay; (Stay.) ends the night there,
+     cutting away before anything explicit (the end card), sets the engine's morning-after glow (core.js setGlow { who: link,
+     kind: 'night' }; nothing in Equinox reads it yet) and leaves that romance's morning on the next day's first plain screen,
+     plus Haechan's needle when it wasn't him (sarcastic, secure, never cracks). Goodnight. leaves as before.
    ♪: sitting with someone gives their link ♪ +1 (core.js bond: met, not reversed, not MAX), at most once per link per 7 days.
-     No flags, no ranks, no routes, no glow; visits stay short (Kat's question 2 is open: romance cuts away at the half hour).
+     No flags, no ranks, no routes; the only glow is a stayed night's.
    Writing: plain lines (no wrapping quotes); Solar's actions as (parentheses); no novel titles, places only (Syracuse, Incheon,
      Seoul). A room is private, so people who crossed talk about the other lives openly. Haechan steady: up most nights, on the
      slice, answers a knock on a dark door, and passes through a shared room when Solar's with another romance (sarcastic,
      secure, never cracks). [INVENTED — confirm]: every line here; who's on which floor; who sits up how often.
    Save: S.eqxLate = { n (nights stayed up), last: { link: day of the last ♪ }, seen: { id: visits }, log: [{ d, b, who }],
-     night: { d, mins, b, done: { cell: 1 }, knocked: { cell: 1 } } }.
+     night: { d, mins, b, done: { cell: 1 }, knocked: { cell: 1 }, ask, stay }, stays: { id: nights },
+     after: { d, tired, stay, b, shown } (the next day's lines) }.
    Debug: window.__eqxLateNight
      .open({ awake: 'all' | [ids], wx: 'rain' | 'snow' | …, b: 'dorm' | 'guest', eerie: true })  open now over any screen
                                      (♪ apply; Sleep only closes it unless the bedtime screen is under it)
      .force(o) / .force(null)        the same overrides for the next Stay up
      .plan()                         tonight's slice, who's up, who's where (no roll saved)
      .can()                          would Stay up show now, and why not
-     .state() / .reset()             S.eqxLate / clear it */
+     .state() / .reset()             S.eqxLate / clear it
+     .after({ tired } | { stay: id })  pretend last night was that and show the next-day lines now */
 (function () {
   'use strict';
   if (/[?&]nolatenight=1/.test((window.location && window.location.search) || '')) return;
@@ -269,6 +277,46 @@
   const END = { dorm: 'She went back to her room and lay down in the dark, and listened to the building settle around everyone still in it, and didn’t remember falling asleep.',
     guest: 'She walked home at three with her hands in her sleeves, let herself in past Koromaru, and didn’t remember falling asleep.' };
 
+  /* ── Stay the night (romance only). ask = their line after the half hour; stay = the end card (cuts away); morning = the
+        next day; needle = Haechan at the dorm the morning after (not on his own). [INVENTED — confirm] all of it. ── */
+  const STAY = {
+    haechan: { ask: ['Three flights back to your room. In the dark. Alone. Honestly a terrible idea. Stay.',
+        'You could go. Door’s right there. I’m just saying the bed’s already warm and I’m very good company. …Stay, Sol.'],
+      stay: ['She stayed. He made a show of giving her the side by the wall like it was a great sacrifice, and turned the lamp off, and the last thing she heard before the night went where it went was him laughing, low, at something she hadn’t even said yet.',
+        'She kicked her slippers off and he caught one and kept it hostage, and then the lamp went out, and the dorm went quiet around the two of them, and the rest of the night was theirs.'],
+      morning: ['She woke up with his arm across her and his alarm going off on the far side of the room, where he’d put it so he’d have to get up, and he didn’t, and she was late to breakfast, and Yukari looked at her over her toast and said nothing in a very loud way.',
+        'He walked her up to her floor at seven in his hoodie, his hair a disaster, said Morning, Takeba, to Yukari on the stairs like a man with absolutely nothing to hide, and went back to bed.'] },
+    akihiko: { ask: ['You could stay. If you wanted. I’d get up for my run and you could keep sleeping. I’d be quiet. Mostly.'],
+      stay: ['She stayed. He set his alarm for the run, and then, after a while, quietly turned it off again, and she pretended not to see, and the lamp went out.'],
+      morning: ['Akihiko went for his run anyway, an hour late, and came back with two cartons of milk from the convenience store and set one on the pillow beside her like a trophy.'],
+      needle: ['Haechan slid the salt across the breakfast table without looking up from his phone. Sanada was out the door at eight, he said. Late. Very unlike him. Must’ve been the protein.'] },
+    shinjiro: { ask: ['…Hall’s freezing. Just stay. Don’t make it a thing.'],
+      stay: ['She stayed. He complained about the size of the bed and the blanket and her feet, and pulled her closer every time he did, and then the lamp went out and he stopped complaining.'],
+      morning: ['She woke to the smell of something on the hotplate and Shinjiro at the desk with his back to her, cooking eggs he wasn’t allowed to cook, and he handed her a plate without turning round. Eat, he said. You’re late.'],
+      needle: ['Haechan met her on the stairs, took one look at her and sniffed the air. Eggs? Aragaki’s doing breakfast for people now? Tell him I want mine over easy.'] },
+    jungwon: { ask: ['It’s late to walk back. There’s room. I’ll set an alarm so you’re home before anyone’s up. …If you want.'],
+      stay: ['She stayed. He set two alarms and checked both of them, and then lay down very carefully on his side of the bed as if there were rules, and there weren’t, and the lamp went out.'],
+      morning: ['He walked her back to the dorm at six in the blue cold, both alarms having done their job, holding her hand inside his coat pocket and letting go a block early, just in case, and then taking it again.'],
+      needle: ['Haechan was in the dorm kitchen when she let herself in, already up or never down, and held out a mug without being asked. Morning. Tell the student council his curfew paperwork is very convincing. I’m sure he wrote it himself.'] },
+    jihoon: { ask: ['You know what would be iconic? You staying. Nobody would believe it. Stay.'],
+      stay: ['She stayed. He narrated it under his breath like a rumour he was starting, until she put her hand over his mouth, and he laughed into her palm, and the lamp went out.'],
+      morning: ['Jihoon walked her to the corner at six in yesterday’s jacket and swore he’d tell nobody, and looked so pleased with himself about it that she knew he’d been composing the rumour the whole way.'],
+      needle: ['Haechan was on the dorm step with a coffee when she came up the path at half six, and for two whole seconds he said nothing, which for him was a record. Park Jihoon. Bold. Does he narrate in his sleep too, or only awake?'] },
+    minji: { ask: ['Sol. It’s cold out. Stay? I have two pillows. Okay, one and a half. Stay.'],
+      stay: ['She stayed. Minji gave her the good pillow and kept the half one, and talked until her voice went slow, and then the lamp went out and it was only the two of them and the guesthouse creaking around them.'],
+      morning: ['Minji woke her by taking a picture of her asleep, deleted it while Solar watched, took another, and walked her home at six with both their hands in one shared pocket.'],
+      needle: ['Haechan held the dorm door for her at six like a doorman, coffee in his other hand. Kim Minji. Good taste. I’ve always said so. You look like you slept about nine minutes.'] }
+  };
+  // Tired after a night past 2:00: one body line + someone noticing (each { id } only if they're around that morning).
+  const TIRED = { body: ['Her eyes felt full of sand all morning, and she brushed her teeth with them closed and nearly put her blazer on inside out.',
+      'The light was too bright and everybody was too loud, and she promised herself she’d go to bed early tonight, the way she always did.',
+      'She yawned so hard at breakfast that her jaw clicked, and the coffee did nothing, and then a little something, and then nothing again.'],
+    who: [{ id: 'junpei', t: 'Junpei told her she looked like a raccoon. She didn’t argue. He wasn’t wrong.' },
+      { id: 'mitsuru', t: 'Mitsuru set a cup of coffee in front of her without a word, which was somehow worse than a word.' },
+      { id: 'haechan', t: 'Haechan put a can of coffee by her hand, still cold from the machine. One a.m. club, he said. Membership has its costs.' },
+      { id: 'yukari', t: 'Yukari looked at her once and passed her the concealer without being asked.' },
+      { id: 'fuuka', t: 'Fuuka asked, very gently, if she’d slept at all, and then let her not answer.' }] };
+
   /* ── State and rolls ── */
   let force = null;
   function st() {
@@ -372,7 +420,7 @@
     if ((c.info.ops || []).length) return 'an operation night';
     if ((g.D.events || []).some(e => e.date === c.md && (S.events || []).includes(e.id))) return 'a story day';
     const n = (S.eqxLate || {}).night; // read only: the save gets S.eqxLate the first night she stays up
-    if (n && n.d === S.day && n.mins >= 120) return 'already up till three';
+    if (n && n.d === S.day && (n.mins >= 120 || n.stay)) return n.stay ? 'stayed the night' : 'already up till three';
     return '';
   }
   function canWalk(p, c, n) {
@@ -571,6 +619,7 @@
           picH = pic(r, ci, g.portrait(id, done ? 'happy' : 'neutral'), w.room);
           body = note || say(id, lineFor(id, 'say', P.c));
           if (!done) acts += act('sit', '(Sit a while.)', '30 min');
+          else if (n.ask === id && STAY[id] && dating(id, P.c)) acts += act('stay', '(Stay.)', 'the night');
           acts += act('bye', 'Goodnight.', '', true);
         } else {
           k = 'Dark under the door';
@@ -585,13 +634,14 @@
     function toast(t) { const tt = $('.toast'); tt.textContent = t; tt.classList.remove('on'); void tt.offsetWidth; tt.classList.add('on'); }
     function spend() {
       n.mins += 30; g.save();
-      if (n.mins >= 120) later(finish, still ? 0 : 900);
+      if (n.mins >= 120 && !n.ask) later(finish, still ? 0 : 900);
     }
     const timers = new Set();
     const later = (fn, ms) => { const id = setTimeout(() => { timers.delete(id); if (open) fn(); }, ms); timers.add(id); };
     function finish() {
-      $('.clk b').textContent = '3:00';
-      $('.end p').textContent = END[n.b] || END.dorm;
+      $('.clk b').textContent = n.stay ? clock() : '3:00';
+      $('.end b').textContent = n.stay ? 'Goodnight' : '3:00';
+      $('.end p').textContent = n.stay ? pickLine(STAY[n.stay].stay, P.c, n.stay, `st-${n.stay}`) : (END[n.b] || END.dorm);
       el.classList.add('done');
       setTimeout(() => $('.end button').focus({ preventScroll: true }), 60);
     }
@@ -599,7 +649,17 @@
     function act(a) {
       const [r, ci] = sel, c = cellAt(r, ci);
       if (a === 'sleep') return finish();
-      if (a === 'back' || a === 'bye') { sel = n.b === 'dorm' ? [1, 0] : [1, 0]; return paint(); }
+      if (a === 'back' || a === 'bye') { if (n.ask) { n.ask = null; g.save(); if (n.mins >= 120) return finish(); } sel = [1, 0]; return paint(); }
+      if (a === 'stay') {
+        const id = n.ask, w = PEOPLE[id];
+        if (!id || !STAY[id]) return paint();
+        n.stay = id; n.ask = null;
+        const x2 = st(); x2.stays ||= {}; x2.stays[id] = (x2.stays[id] || 0) + 1; logWho(id);
+        g.setGlow && g.setGlow({ who: w.link, kind: 'night' });
+        g.save();
+        return finish();
+      }
+      if (n.mins >= 120) return finish();
       if (a === 'knock') {
         n.knocked[c.k] = 1; g.save();
         const id = c.id;
@@ -620,7 +680,11 @@
             const t = v === 'akihiko' && roll('pass-aki') < 0.5 ? PASSER_AKI : PASSER[Math.floor(roll('pass-l') * PASSER.length) % PASSER.length];
             out += `<p class="say"><b>Haechan</b>${esc(t)}</p>`;
           }
-        } else { who = c.id; out = `<p>${esc(lineFor(c.id, 'sit', P.c))}</p>`; }
+        } else {
+          who = c.id; out = `<p>${esc(lineFor(c.id, 'sit', P.c))}</p>`;
+          // A romance asks her to stay (their own room; Kat, Nov 30).
+          if (STAY[c.id] && dating(c.id, P.c) && !n.stay) { n.ask = c.id; out += `<p class="say"><b>${esc(PEOPLE[c.id].n)}</b>${esc(pickLine(STAY[c.id].ask, P.c, c.id, `sa-${c.id}`))}</p>`; }
+        }
         if (who) {
           const x2 = st(); x2.seen[who] = (x2.seen[who] || 0) + 1; logWho(who);
           const got = bondOnce(who);
@@ -645,6 +709,9 @@
       W.removeEventListener('keydown', key, true);
       el.remove(); open = null;
       if (sleep) {
+        const x3 = st(); x3.after = { d: S.day, tired: n.mins >= 60, stay: n.stay || null, b: n.b };
+        if (!x3.after.tired && !x3.after.stay) delete x3.after;
+        G().save();
         const b = document.querySelector('#g-main [data-next]');
         if (b && !b.disabled && G().S.slot === 'late') b.click();
       } else { refreshButton(); const b = document.querySelector('#g-main .eqx-ln-go'); b && b.focus({ preventScroll: true }); }
@@ -678,7 +745,7 @@
     W.addEventListener('keydown', key, true);
     open = { el, close };
     paint();
-    if (n.mins >= 120) finish();
+    if (n.mins >= 120 || n.stay) finish();
     else { const b = el.querySelector('.rm.sel'); b && b.focus({ preventScroll: true }); }
   }
 
@@ -702,12 +769,40 @@
     b.addEventListener('click', () => { if (!sleep.disabled) show(force || {}); });
     sleep.parentNode.insertBefore(b, sleep);
   }
+  /* ── The next day: a few lines on its first plain screen (Kat, Nov 30) ── */
+  function afterLines(a, c) {
+    const pick = (list, key) => { const ok = list.filter(l => !l.id || around(l.id, c)); return ok.length ? txt(ok[Math.floor(roll(key) * ok.length) % ok.length]) : ''; };
+    if (a.stay && STAY[a.stay]) {
+      const s = STAY[a.stay], out = [pick(s.morning, `am-${a.stay}`)];
+      if (s.needle && a.stay !== 'haechan' && around('haechan', c)) out.push(pick(s.needle, `nd-${a.stay}`));
+      return out.filter(Boolean);
+    }
+    if (a.tired) return [pick(TIRED.body, 'tb'), pick(TIRED.who, 'tw')].filter(Boolean);
+    return [];
+  }
+  function morning() {
+    const g = G(), S = g && g.S, x = S && S.eqxLate, a = x && x.after;
+    if (!a || a.shown || S.phase !== 'play') return;
+    if (S.day > a.d + 1) { delete x.after; return; }
+    if (S.day !== a.d + 1) return;
+    const main = document.getElementById('g-main'), box = main && main.classList.contains('is-seg') && main.querySelector('.g-seg-box');
+    if (!box || box.querySelector('.eqx-ln-after')) return;
+    const lines = afterLines(a, ctxNow());
+    a.shown = 1; g.save();
+    if (!lines.length) return;
+    if (!document.getElementById('eqx-ln-after-css')) {
+      const s = document.createElement('style'); s.id = 'eqx-ln-after-css';
+      s.textContent = '.eqx-ln-after{margin:0 0 .8em;padding:.1em 0 .1em .8em;border-left:2px solid #8f0b1f;font-style:italic;opacity:.92}.eqx-ln-after span{display:block;font-size:.72em;letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:#ff5a5f;margin-bottom:.3em}.eqx-ln-after p{margin:.25em 0}';
+      document.head.appendChild(s);
+    }
+    box.insertAdjacentHTML('afterbegin', `<div class="eqx-ln-after"><span>${a.stay ? 'The morning after' : 'Last night'}</span>${lines.map(t => `<p>${esc(t)}</p>`).join('')}</div>`);
+  }
   function watch() {
     const main = document.getElementById('g-main');
     if (!main) return setTimeout(watch, 300);
     let q = false;
-    new MutationObserver(() => { if (q) return; q = true; setTimeout(() => { q = false; try { refreshButton(); } catch (e) {} }, 30); }).observe(main, { childList: true });
-    try { refreshButton(); } catch (e) {}
+    new MutationObserver(() => { if (q) return; q = true; setTimeout(() => { q = false; try { refreshButton(); } catch (e) {} try { morning(); } catch (e) {} }, 30); }).observe(main, { childList: true });
+    try { refreshButton(); } catch (e) {} try { morning(); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
 
@@ -718,6 +813,7 @@
     plan: (b = 'dorm', o = {}) => { const p = plan(b, Object.assign({}, force || {}, o)); return { doors: p.doors, up: Object.keys(p.up).filter(k => p.up[k]), asleep: Object.keys(p.up).filter(k => !p.up[k]), shared: p.vis, eerie: Object.keys(p.eerie).filter(k => p.eerie[k]), wx: p.c.wx }; },
     can: () => why(force || {}) || 'yes',
     state: () => G().S.eqxLate,
+    after: (o = { tired: true }) => { const x = st(); x.after = Object.assign({ d: G().S.day - 1 }, o); G().save(); morning(); return x.after; },
     reset: () => { delete G().S.eqxLate; G().save(); }
   };
 })();
