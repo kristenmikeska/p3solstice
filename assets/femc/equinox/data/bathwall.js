@@ -513,17 +513,31 @@
     }
     return how === 'quick' ? 'In and out. Warm enough, but she hadn’t really stayed. She drank her coffee milk on the step anyway, hand on hip, because a bath without one didn’t count.' : rnd(A);
   }
+  /* Kat's art (EQUINOX-ART-TODO 50, art batch 209). The changing-room bench (eqx-sento-bench) is the backdrop of every A
+     after-line and of Minji's dizzy B (all set inside); the two CGs are { cg } pairs: the dorm's coffee milk in a row
+     (eqx-sento-milk-row: Junpei, Yukari, Solar, Akihiko, Fuuka, Hanni) on the "in a row" milk line when at least three of
+     the five drawn with her are there, and Haechan with two bottles (eqx-sento-two-bottles) on his B zone / over line and
+     his dizzy B (not the quick one, not the red one: the picture is him teasing). scene.js drops a CG whose file is gone. */
+  const BENCH = { bg: 'eqx-sento-bench' };
+  const ROW = ['junpei', 'yukari', 'akihiko', 'fuuka', 'hanni'];
+  function milkL(P, how) {
+    const t = milk(P, how);
+    if (P.kind === 'A' && /in a row/.test(t) && ROW.filter(id => P.near.includes(id) || P.far.includes(id)).length >= 3) return [{ cg: 'eqx-sento-milk-row' }, N(t), { cg: null }];
+    if (P.kind === 'B' && P.who === 'haechan' && how !== 'quick') return [{ cg: 'eqx-sento-two-bottles' }, N(t), { cg: null }];
+    return [N(t)];
+  }
   function after(P) {
-    const zone = [N('She got out while it was just right: pink to the ears and loose in every joint, the day come off her like a coat.'), N(milk(P, 'zone'))];
-    const quickL = [N(milk(P, 'quick'))];
-    const overL = [N('She got out a minute later than she should have, and the floor of the changing room did one slow polite tilt and then thought better of it.'), N(milk(P, 'zone'))];
+    const A = P.kind === 'A';
+    const zone = [N('She got out while it was just right: pink to the ears and loose in every joint, the day come off her like a coat.'), ...milkL(P, 'zone')];
+    const quickL = milkL(P, 'quick');
+    const overL = [N('She got out a minute later than she should have, and the floor of the changing room did one slow polite tilt and then thought better of it.'), ...milkL(P, 'zone')];
     const h = tag(P.helper), farOne = P.far.find(id => id !== P.helper) || P.far[0];
     const dizzyA = [N(`She came round on the changing-room bench with ${h} fanning her with a towel and a cold bottle of coffee milk pressed to her forehead${farOne && P.kind === 'A' ? `, and from somewhere beyond the curtain ${tag(farOne)}’s voice asking whether she was dead, and if not, whether she was going to finish that` : ''}.`),
       N('She finished it. Lying down. Hand on hip anyway, on principle, which made somebody laugh so hard they had to sit on the floor.')];
     const dizzyB = P.who === 'minji'
       ? [N('Minji got her out by the elbow and sat her on the bench and held a cold bottle of coffee milk to the back of her neck and said nothing at all for a full minute, which for Minji was a speech.'), N('Then: "I’m not filming this. I want you to know I’m being so strong right now."')]
-      : [N(`He couldn’t come round. He knew he couldn’t. So when she got herself out to the step, slow, the Strip swimming, ${tag(P.who)} was already there under the awning with two bottles of coffee milk, his hair still dripping, the cold one held out before she reached him.`),
-        N('"Forty-four degrees," he said. "I did tell you." She drank it sitting down. He let her do the cap.')];
+      : [...(P.who === 'haechan' ? [{ cg: 'eqx-sento-two-bottles' }] : []), N(`He couldn’t come round. He knew he couldn’t. So when she got herself out to the step, slow, the Strip swimming, ${tag(P.who)} was already there under the awning with two bottles of coffee milk, his hair still dripping, the cold one held out before she reached him.`),
+        N('"Forty-four degrees," he said. "I did tell you." She drank it sitting down. He let her do the cap.'), ...(P.who === 'haechan' ? [{ cg: null }] : [])];
     const redA = [N(`When she opened her eyes the changing room was the ordinary yellow it always was, and ${h} was fanning her with a towel and saying she’d only been out a second, a second, that was all.`),
       N('Nobody had said anything about staying. Nobody had said anything at all. There was a white dust on the rim of the wooden bucket by her feet, fine as rice flour, and when she looked again it was soap.'),
       N('She drank the coffee milk they gave her. Hand on hip. It tasted the way it always did, and she was more grateful for that than she could have said.')];
@@ -531,8 +545,9 @@
       ? [N('Minji had her by both wrists on the bench outside, and was very pale under the pink, and was not, for once, holding anything that recorded.'), N('"It came from behind you," she said. "Not the wall. Behind you. On our side." Then she bought two coffee milks and they drank them standing, hands on hips, close, with their backs to the door.')]
       : [N(`${tag(P.who)} was waiting under the awning with two bottles of coffee milk and no joke on his face at all, and when she came out he didn’t say anything, only looked at her, all of her, quickly, the way you count something you were afraid you’d dropped.`),
         N('"That wasn’t me," he said again, out there, in the ordinary streetlight. He walked on the street side of her the whole way home and didn’t let go of her sleeve, and she let him.')];
-    return [{ ifFlag: 'bw.dizzy', then: [{ ifFlag: 'bw.red', then: P.kind === 'B' ? redB : redA, else: P.kind === 'B' ? dizzyB : dizzyA }],
+    const lines = [{ ifFlag: 'bw.dizzy', then: [{ ifFlag: 'bw.red', then: P.kind === 'B' ? redB : redA, else: P.kind === 'B' ? (P.who === 'minji' ? [BENCH, ...dizzyB] : dizzyB) : dizzyA }],
       else: [{ ifFlag: 'bw.quick', then: quickL, else: [{ ifFlag: 'bw.over', then: overL, else: zone }] }] }];
+    return A ? [BENCH, ...lines] : lines;
   }
 
   /* ── The screen ── */
@@ -545,6 +560,11 @@
  position:fixed;inset:0;z-index:3000;container-type:size;overflow:hidden;background:#14070f;color:var(--bone);font-family:inherit}
 .bw *{box-sizing:border-box}
 .bw .room{position:absolute;inset:-2%;background:var(--bw-bg) center/cover,#2a0f22;filter:brightness(.6) saturate(.8) blur(.3cqh);transition:filter .6s}
+.bw.art .room{filter:brightness(.66) saturate(.95) blur(.15cqh)}
+.bw.art .wall,.bw.art .water{display:none}
+.bw .rr{position:absolute;inset:-2%;z-index:1;background:var(--bw-red) center/cover;opacity:0;transition:opacity 1.6s;filter:brightness(.8) blur(.15cqh);pointer-events:none}
+.bw.red .rr{opacity:1}.bw.dizzy .rr{animation:bw-dz 2.4s ease-in-out infinite}
+.bw.red.art-red .steam{animation-play-state:paused}
 .bw.hot .room{filter:brightness(.72) saturate(1.2) blur(.8cqh) hue-rotate(-10deg)}
 .bw.dizzy .room{animation:bw-dz 2.4s ease-in-out infinite}
 @keyframes bw-dz{50%{transform:rotate(1.2deg) scale(1.03);filter:brightness(.9) blur(1.4cqh)}}
@@ -591,14 +611,16 @@
 .bw .end h3{margin:0 0 1.2cqh;font-style:italic;font-weight:900;font-size:5.4cqh;line-height:.9;text-transform:uppercase}.bw .end h3 span{color:var(--red)}
 .bw .end p{margin:0 0 1.2cqh;font-weight:500;font-size:2.2cqh;line-height:1.45;color:#f0dde7}
 .bw .end ul{margin:0 0 1.6cqh;padding:0;list-style:none}.bw .end li{display:flex;justify-content:space-between;padding:.6cqh 0;border-bottom:.15cqh solid var(--blood);font-size:2cqh}.bw .end li b{color:var(--red2);font-style:italic;font-weight:900}
+.bw .end .milk{position:absolute;right:2.2cqw;top:2.4cqh;height:17cqh;width:auto;transform:rotate(7deg);filter:drop-shadow(0 .6cqh 1cqh rgba(0,0,0,.6));pointer-events:none}
+.bw .end.has-milk h3,.bw .end.has-milk p{padding-right:13cqh}
 .bw .end button{font:inherit;border:0;cursor:pointer;padding:1.2cqh 2cqw 1cqh;background:var(--red);color:var(--ink);font-style:italic;font-weight:900;font-size:2.4cqh;letter-spacing:.14em;text-transform:uppercase;clip-path:polygon(4% 0,100% 0,96% 100%,0 100%)}
 .bw .end button:focus-visible{outline:.3cqh solid var(--bone);outline-offset:.4cqh}
 .bw .flash{position:absolute;inset:0;z-index:15;background:var(--dh);opacity:0;pointer-events:none;mix-blend-mode:multiply;transition:opacity 1.2s}
 .bw.red .flash{opacity:.45}
 @media (max-width:720px){.bw .heat{width:70cqw;margin-left:-35cqw;top:6cqh}.bw .side{font-size:1.4cqh;top:1.4cqh}.bw .b{max-width:62cqw}.bw .b .t{font-size:1.7cqh}.bw .b .f{width:5cqh;height:5cqh}
  .bw .ch{left:3cqw;right:3cqw;width:auto}.bw .ch button{font-size:1.7cqh;padding:.8cqh 2cqw}.bw .end{width:90cqw}.bw .end h3{font-size:3.6cqh}.bw .end p,.bw .end li{font-size:1.7cqh}}
-@media (prefers-reduced-motion:reduce){.bw .steam{animation:none;opacity:.6}.bw.dizzy .room{animation:none}.bw .b{transition:opacity .2s}}
-.bw.still .steam{animation:none;opacity:.6}.bw.still.dizzy .room{animation:none}`;
+@media (prefers-reduced-motion:reduce){.bw .steam{animation:none;opacity:.6}.bw.dizzy .room,.bw.dizzy .rr{animation:none}.bw .b{transition:opacity .2s}}
+.bw.still .steam{animation:none;opacity:.6}.bw.still.dizzy .room,.bw.still.dizzy .rr{animation:none}`;
     document.head.appendChild(s);
   }
   const esc = t => String(t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
@@ -616,14 +638,21 @@
       el.dataset.padnav = '';
       el.setAttribute('role', 'application'); el.setAttribute('aria-label', 'Over the wall');
       const base = g.base || '';
-      el.style.setProperty('--bw-bg', `url("${base}assets/femc/bg/eqx-iwatodai-bathhouse.webp"), url("${base}assets/femc/bg/iwatodai-bathhouse.webp")`);
+      // Kat's bath hall from her side (eqx-sento-wall, art batch 209) over the old backdrops; once it has loaded, the drawn
+      // wall and water step aside (.art). The red hall (eqx-sento-red) fades in over it for the red C (.rr; the steam stops
+      // with it, .art-red); without it the old red filter on the room does the job.
+      const bgU = n => `${base}assets/femc/bg/${n}.webp`;
+      el.style.setProperty('--bw-bg', `url("${bgU('eqx-sento-wall')}"), url("${bgU('eqx-iwatodai-bathhouse')}"), url("${bgU('iwatodai-bathhouse')}")`);
+      el.style.setProperty('--bw-red', `url("${bgU('eqx-sento-red')}")`);
+      [['eqx-sento-wall', 'art'], ['eqx-sento-red', 'art-red']].forEach(([n, c]) => { const im = new Image(); im.onload = () => el.classList.add(c); im.src = bgU(n); });
       const sides = P.kind === 'B' && P.who === 'minji' ? ['Her side', 'The far corner'] : ['Her side', 'Over the wall'];
-      el.innerHTML = `<i class="room"></i><i class="steam" style="left:6cqw;animation-delay:-1s"></i><i class="steam" style="left:36cqw;animation-delay:-4s"></i><i class="steam" style="left:64cqw;animation-delay:-7s"></i>
+      el.innerHTML = `<i class="room"></i><i class="rr"></i><i class="steam" style="left:6cqw;animation-delay:-1s"></i><i class="steam" style="left:36cqw;animation-delay:-4s"></i><i class="steam" style="left:64cqw;animation-delay:-7s"></i>
         <i class="wall"></i><i class="water"></i><span class="side l">${sides[0]}</span><span class="side r">${sides[1]}</span>
         <div class="heat"><b>Heat</b><div class="m"><i></i><span class="z"></span></div><small aria-live="polite">Get out in the dashed zone</small></div>
         <div class="bubbles" aria-live="polite"></div><div class="ch"></div><i class="flash"></i>
-        <div class="end" role="dialog" aria-modal="true"><h3></h3><p></p><ul></ul><button type="button">Get dressed</button></div>`;
+        <div class="end" role="dialog" aria-modal="true"><img class="milk" alt="" src="${base}assets/femc/equinox/art/sento/milk.webp"><h3></h3><p></p><ul></ul><button type="button">Get dressed</button></div>`;
       document.body.appendChild(el);
+      { const m = el.querySelector('.end .milk'); m.addEventListener('error', () => m.remove(), { once: true }); m.addEventListener('load', () => m.parentNode && m.parentNode.classList.add('has-milk'), { once: true }); if (m.complete && m.naturalWidth) m.parentNode.classList.add('has-milk'); }
       const $ = s => el.querySelector(s), box = $('.bubbles'), ch = $('.ch');
       let heat = P.start, ready = false, over = false, busy = false, inAsk = false, hinted = 0, k = 0, asked = 0, sinceAsk = 0, stayed = 0;
       const said = new Set(), timers = new Set(), used = [];
@@ -798,6 +827,8 @@
     Object.keys(orig).forEach(k => { playW[k] = orig[k]; });
     playW.__bathwall = true;
     SC.play = playW;
+    const PL = window.FEMC_GAME_PLACES; // narrow-screen crops of the two CGs (art batch 209)
+    if (PL) PL.cgFocus = Object.assign(PL.cgFocus || {}, { 'eqx-sento-milk-row': '50% 40%', 'eqx-sento-two-bottles': '36% 45%' });
     const da = g.doActivity;
     if (da && !da.__bathwall) {
       const daW = function (a) { if (a && a.id === 'bathhouse') mem.pre = g.S.condition; return da.apply(this, arguments); };

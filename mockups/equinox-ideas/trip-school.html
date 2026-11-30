@@ -12,13 +12,34 @@
      The rare eerie variant: a seventh futon by the window and the teacher counting one too many; a red light behind Solar in
      the corridor. Inspiration (header only): the school trips of Persona 3 / 4 / 5 (the inn, the rules, the night), whack-a-mole
      and red-light-green-light for the two minigames. Spoiler-free: no plot, only the cast and the mood.
-     Art used as itself: Equinox backgrounds as stand-ins for the Kyoto places and the inn, the Equinox portraits. ART TO MAKE is
-     listed on the page. No audio. Shared: eqi.css, trip.css, trip.js. -->
+     Art (art batch 210, Nov 29 2026: Kat's first school-trip pictures, EQUINOX-ART-TODO 56A): the real Kyoto, inn and train
+     backgrounds (assets/femc/bg/eqx-trip-school-*), the CGs (cg/eqx-trip-school-train-cards, -class-photo, -pillowfight, -caught,
+     -vending-haechan) and, cut by tools/equinox-trip.py into assets/femc/equinox/art/trips/school/ (index.js = window.EQX_TRIPS),
+     the side-on corridor (far wall + floor strip) and the trip sheets (walk, night, pillow, sneak) of whoever has them. Part 3
+     is now a side-on canvas sneak down that corridor with Solar's sneak / night sheets. What's still missing keeps its stand-in
+     (the Equinox portraits, drawn shapes, a filtered stand-in backdrop) and is listed in the corner as "Still to make". The
+     flashlight is drawn in code until its effect sheet (56A-FX1) exists. No audio. Shared: eqi.css, trip.css, trip.js. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
 <link rel="stylesheet" href="trip.css?v=1">
 <style>
+/* art batch 210: a CG over the backdrop, the walk-in on the day plan, Solar's pillow-fight sheet, the side-on corridor */
+.cgl { position: absolute; inset: 0; z-index: 12; background: center / cover no-repeat; opacity: 0; transition: opacity .8s; pointer-events: none; }
+.cgl.on { opacity: 1; }
+.walkers { position: absolute; inset: 0; z-index: 19; pointer-events: none; }
+.walkers .w { position: absolute; bottom: 24cqh; width: 0; height: 0; }
+.walkers .w::after { content: ""; position: absolute; left: -5cqh; width: 10cqh; height: 1.6cqh; bottom: -.8cqh; border-radius: 50%; background: rgba(5, 1, 2, .55); filter: blur(.6cqh); }
+.walkers img, .mepf { position: absolute; max-width: none; filter: brightness(.86) sepia(.12); }
+.mepf { z-index: 14; pointer-events: none; filter: brightness(.74) sepia(.25) drop-shadow(0 0 2cqh rgba(5, 1, 2, .7)); }
+.pop.spr { width: 24cqh; height: 30cqh; transform: translate(-50%, -96%) scaleX(-1); }
+.pop.spr i { border: 0; border-radius: 0; background: 50% 100% / contain no-repeat; filter: brightness(.8) sepia(.2); }
+.pop.spr.wind i { border: 0; } .pop.spr.hit i { transform: translateY(6%) rotate(-6deg); }
+@media (max-width: 720px) { .pop.spr { width: 17cqh; height: 21cqh; } }
+.cor2 { position: absolute; inset: 0; z-index: 10; touch-action: none; cursor: pointer; }
+.cor2 canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cor2 .tip { position: absolute; left: 50%; bottom: 3cqh; transform: translateX(-50%); font: italic 800 2.2cqh/1 var(--loud); letter-spacing: .18em; text-transform: uppercase; color: var(--ash); white-space: nowrap; pointer-events: none; text-shadow: 0 0 1cqh var(--ink); }
+@media (max-width: 720px) { .walkers .w { bottom: 22cqh; } .cor2 .tip { font-size: 1.7cqh; } }
 /* pillow fight */
 .pfw { position: absolute; inset: 0; z-index: 10; transition: transform .25s var(--spring); }
 .pfw.duck { transform: translateY(9cqh) rotate(-2deg); }
@@ -82,7 +103,7 @@
 <main class="wrap">
   <div class="frame" id="F" tabindex="0" aria-label="The school trip. Click to play.">
     <div class="hint2 dyn" id="go">Set off for Kyoto<small>Click · Enter</small></div>
-    <div class="artnote">Stand-in backdrops: Kyoto places and the inn are art to make</div>
+    <div class="artnote" id="an">Still to make: the day-plan icons and title card</div>
     <i class="vig"></i><i class="grain"></i>
   </div>
   <div class="ctrl" id="ph"><span class="lbl">Part</span>
@@ -105,58 +126,102 @@
   </div>
   <div>
     <h2>What it would take</h2>
-    <p class="art"><strong>Art (11):</strong> the wooden-stage temple, the thousand red gates, the old lanes, the bamboo grove, the rock garden, the arcade street, the river at dusk (7 Kyoto backdrops, day); the inn's girls' room at night with futons, the inn corridor at night, the vending-machine corner (3); the seventh futon, empty and made up (1, for the rare night).</p>
+    <p class="art"><strong>Art (EQUINOX-ART-TODO 56A, 72 pictures):</strong> in since Nov 29 (art batch 210): the bullet train, the wooden stage, the red gates, the old lanes, the bamboo grove, the rock garden, the kimono shop, the arcade street, the river at dusk, the inn outside and its lobby, the girls' room, the corridor (and its side-on wall and floor), the vending corner; the CGs on the train, the class photo, the pillow fight, caught in the hall and 1 a.m. with Haechan; the walk, night, pillow and sneak sheets of Solar, Haechan, Hanni, Hyein, Jihoon and Minji, Jungwon's walk and night. Still to make: the lanes at evening, the rare seventh futon, red corridor and warm can backgrounds, the other 1 a.m. CGs, the kimono CG, the rare CGs, Jungwon's pillow and sneak sheets and all of Yunjin's, the pillows, futons, cans and souvenirs, the flashlight and red light effects, the title card and the day-plan icons.</p>
     <p><strong>Code: medium.</strong> A `trips` entry with its own slots (Solstice's Yakushima trip already does this: `slots`, a day plan file), the planner as a screen over the trip days, two small minigames in Equinox's minigame folder, the event lines as data. The eerie night is a 1-in-8 roll per playthrough.</p>
     <div class="ask"><strong>Questions for Kat</strong><br>1. Kyoto (as Persona 3's trip) or somewhere new (Hiroshima, Nara, Okinawa)?<br>2. Should the 1 a.m. pick count as a date for a romance (seen-together rules apply), or always be a friendly sneak-out?<br>3. Pillow fight: a tiny link bonus for the winner, or just for fun?</div>
   </div>
 </section>
-<script src="trip.js?v=1"></script>
+<script src="../../assets/femc/equinox/art/trips/index.js?v=1"></script>
+<script src="trip.js?v=2"></script>
 <script>
 (function () {
   var F = document.getElementById('F'), eer = false, phase = 0, plan = [];
   Trip.init(F);
   var DIM = 'brightness(.62) saturate(.85)';
+
+  // ── art batch 210: Kat's pictures (window.EQX_TRIPS, tools/equinox-trip.py) ──
+  var IX = window.EQX_TRIPS || {}, SCH = IX.school || {}, PPL = SCH.people || {}, FIG = IX.fig || 493;
+  var ART = '../../assets/femc/equinox/art/trips/school/', CGP = '../../assets/femc/cg/';
+  var PHONE = window.matchMedia('(max-width: 720px)');
+  function sheet(who, slug) { return PPL[who] && PPL[who][slug]; }
+  function frame(who, slug, i) { var e = sheet(who, slug); return ART + who + '-' + slug + '-' + i + '.webp?v=' + (e ? e.v : 0); }
+  function note(t) { var n = document.getElementById('an'); if (n) n.textContent = 'Still to make: ' + t; }
+  // a CG over the backdrop (under the talk box); cg(null) fades it out
+  function cg(name) {
+    var old = F.querySelector('.cgl'); if (old) { old.classList.remove('on'); setTimeout(function () { old.remove(); }, 800); }
+    if (!name) return;
+    var c = Trip.dyn(F, 'cgl'); c.style.backgroundImage = 'url(' + CGP + name + '.webp)'; void c.offsetWidth; c.classList.add('on');
+  }
+  function cgLine(name) { return function () { cg(name); }; }
+  // a side-on sprite placed by its sheet's anchor: feet (gy) on the bottom of `box`, body centre (ax) on its left edge;
+  // h = Solar's figure height in cqh (her Well walk's fig)
+  function placeSprite(img, e, h) {
+    var s = h / FIG; img.style.height = (e.h * s) + 'cqh'; img.style.left = (-e.ax * s) + 'cqh'; img.style.bottom = (-(e.h - e.gy) * s) + 'cqh';
+  }
+  // the day plan's walk-in: Solar (and whoever she picked, if they have a walk sheet) walk in from the left, then stand
+  function walkIn(d) {
+    var old = F.querySelector('.walkers'); if (old) old.remove();
+    var ids = ['solar']; if (d && d.who && sheet(d.who, 'walk')) ids.push(d.who);
+    if (!sheet('solar', 'walk')) return;
+    var W = Trip.dyn(F, 'walkers'), H = PHONE.matches ? 24 : 34, T = 2.6, t = 0;
+    var ws = ids.map(function (id, j) {
+      var w = Trip.el('div', 'w', null, W), im = Trip.el('img', null, null, w), e = sheet(id, 'walk');
+      im.alt = ''; placeSprite(im, e, H); im.src = frame(id, 'walk', 2);
+      for (var i = 0; i < e.n; i++) new Image().src = frame(id, 'walk', i);
+      return { w: w, im: im, id: id, to: (PHONE.matches ? 34 : 26) - j * (PHONE.matches ? 16 : 9), e: e };
+    });
+    function put(p) { ws.forEach(function (o) { o.w.style.left = (-12 + (o.to + 12) * p) + '%'; }); }
+    if (Trip.RM.matches) { put(1); return; }
+    put(0);
+    Trip.loop(function (dt) {
+      if (!W.isConnected) return false;
+      t += dt; var p = Math.min(1, t / T);
+      put(1 - (1 - p) * (1 - p));
+      ws.forEach(function (o, j) { o.im.src = frame(o.id, 'walk', p < 1 ? Math.floor(t * 9 + j * 3) % o.e.n : 2); });
+      return p < 1;
+    });
+  }
   var PLAN = { title: 'Kyoto · <span>day plan</span>', sub: 'Third-year trip · 11/16 – 11/19', slots: [
     { k: 'Day 1 · Afternoon', q: 'The class lets out at the temples.', places: [
-      { n: 'The wooden stage', s: 'the temple on the hill, all of Kyoto below', bg: 'eqx-shrine-steps-autumn', who: ['haechan', 'hanni', 'fuuka', 'junpei'], lines: {
+      { n: 'The wooden stage', s: 'the temple on the hill, all of Kyoto below', bg: 'eqx-trip-school-kiyomizu', who: ['haechan', 'hanni', 'fuuka', 'junpei'], lines: {
         haechan: 'He leans on the rail like he owns the view. “People used to jump off this for luck.” He does not let go of her sleeve the whole time.',
         hanni: 'Hanni photographs every maple leaf and then, very seriously, Solar’s face next to each one.',
         fuuka: 'Fuuka reads every sign out loud, softly, and knows the year each beam went up.',
         junpei: 'Junpei leans too far over the rail, and three teachers yell at once.', _: '' } },
-      { n: 'Thousand red gates', s: 'up the mountain, gate after gate', bg: 'eqx-naganaki-shrine-autumn', who: ['jungwon', 'minji', 'aigis', 'yukari'], m: 'happy', lines: {
+      { n: 'Thousand red gates', s: 'up the mountain, gate after gate', bg: 'eqx-trip-school-gates', who: ['jungwon', 'minji', 'aigis', 'yukari'], m: 'happy', lines: {
         jungwon: 'Jungwon counts the gates out loud until he loses count, and then pretends he didn’t.',
         minji: 'Minji races her to the next landing and wins, and buys the fox-shaped crackers as a prize.',
         aigis: 'Aigis tells her there are 10,000 of them. She is counting, too. She is at 4,212.',
         yukari: 'Yukari makes her stop every hundred gates for a photo, and every photo is better than the last.', _: '' } },
-      { n: 'Old lanes', s: 'teahouses, sweets, slopes', bg: 'eqx-river-street-dusk', who: ['hyein', 'jihoon', 'yunjin', 'haechan'], lines: {
+      { n: 'Old lanes', s: 'teahouses, sweets, slopes', bg: 'eqx-trip-school-lanes', who: ['hyein', 'jihoon', 'yunjin', 'haechan'], lines: {
         hyein: 'Hyein buys one of every sweet and makes Solar rank them. The rankings are binding.',
         jihoon: 'Jihoon finds the one shop selling old film cameras and talks to the owner for an hour.',
         yunjin: 'Yunjin sings under her breath down every slope. By the bottom, Solar knows the words.',
         haechan: 'He buys her a hairpin from a stall and makes her wear it at dinner, where everyone sees it.', _: '' } } ] },
     { k: 'Day 2 · Morning', q: 'A free morning before the bus.', places: [
-      { n: 'Bamboo grove', s: 'green dark, wind in the tops', bg: 'eqx-park-2', who: ['jungwon', 'hanni', 'haechan'], lines: {
+      { n: 'Bamboo grove', s: 'dark, wind in the tops', bg: 'eqx-trip-school-bamboo', who: ['jungwon', 'hanni', 'haechan'], lines: {
         jungwon: 'The bamboo creaks above them. Jungwon says it sounds like a house settling and walks a little closer.',
         hanni: 'Hanni stands very still with her eyes shut, listening. “It sounds like rain that isn’t coming.”',
         haechan: 'He pulls her off the path for a picture where nobody else is, then a second, then a fourth.', _: '' } },
-      { n: 'Rock garden', s: 'fifteen stones, you only ever see fourteen', bg: 'eqx-oka-garden-shoji', who: ['fuuka', 'jihoon', 'minji'], m: 'serious', lines: {
+      { n: 'Rock garden', s: 'fifteen stones, you only ever see fourteen', bg: 'eqx-trip-school-rockgarden', who: ['fuuka', 'jihoon', 'minji'], m: 'serious', lines: {
         fuuka: 'Fuuka explains the trick: from anywhere you sit, one stone is always hidden. They sit a long time.',
         jihoon: 'Jihoon moves seat by seat, trying to see all fifteen. He never does. It bothers him all day.',
         minji: 'Minji says nothing for twenty minutes, which for Minji is a speech.', _: '' } },
-      { n: 'Kimono rental', s: 'an hour in borrowed silk', bg: 'eqx-boutique-fitting-room', who: ['yukari', 'hyein', 'yunjin'], m: 'happy', lines: {
+      { n: 'Kimono rental', s: 'an hour in borrowed silk', bg: 'eqx-trip-school-kimono', who: ['yukari', 'hyein', 'yunjin'], m: 'happy', lines: {
         yukari: 'Yukari ties Solar’s obi for her, twice, until it’s perfect. “There. Now you look like you live here.”',
         hyein: 'Hyein picks the loudest print in the shop and wears it like a dare.',
         yunjin: 'Yunjin poses on every bridge like it’s a photo shoot. Solar is the photographer. She is fired twice.', _: '' } } ] },
     { k: 'Day 2 · Free afternoon', q: 'The afternoon is yours.', places: [
-      { n: 'Arcade street', s: 'covered market, souvenirs', bg: 'eqx-shopping-street', who: ['junpei', 'minji', 'jungwon', 'hanni'], m: 'happy', lines: {
+      { n: 'Arcade street', s: 'covered market, souvenirs', bg: 'eqx-trip-school-arcade', who: ['junpei', 'minji', 'jungwon', 'hanni'], m: 'happy', lines: {
         junpei: 'Junpei buys a wooden sword and is told, firmly, that it won’t fit on the bus.',
         minji: 'Minji haggles for a keychain in three languages and wins in none of them.',
         jungwon: 'Jungwon buys sweets for his whole council. He keeps the best box. He gives it to her.',
         hanni: 'Hanni buys matching charms, one for each of the girls, and hides Solar’s in her pocket for later.', _: '' } },
-      { n: 'The river at dusk', s: 'stepping stones, the light going', bg: 'eqx-oka-river-steps-night', who: ['haechan', 'jihoon', 'aigis'], m: 'neutral', lines: {
+      { n: 'The river at dusk', s: 'stepping stones, the light going', bg: 'eqx-trip-school-river-dusk', who: ['haechan', 'jihoon', 'aigis'], m: 'neutral', lines: {
         haechan: 'They cross on the turtle-shaped stones. He goes first and turns around on every one, walking backwards, to watch her.',
         jihoon: 'Jihoon skims stones until the light goes. He’s very good at it. He looks surprised to be.',
         aigis: 'Aigis stands on the last stone and watches the water. “It goes on without anyone asking it to.”', _: '' } },
-      { n: 'Back at the inn', s: 'a nap, a bath, the lobby TV', bg: 'eqx-oka-tatami-room', who: ['hyein', 'fuuka', 'yukari'], lines: {
+      { n: 'Back at the inn', s: 'a nap, a bath, the lobby TV', bg: 'eqx-trip-school-inn-lobby', who: ['hyein', 'fuuka', 'yukari'], lines: {
         hyein: 'Hyein falls asleep mid-sentence on the tatami. Solar puts a blanket over her and steals her sweets.',
         fuuka: 'Fuuka and Solar share earbuds on the floor and don’t talk at all. It’s the best hour of the day.',
         yukari: 'Yukari paints Solar’s nails red and says it’s for luck at the pillow fight.', _: '' } } ] } ] };
@@ -165,17 +230,50 @@
   function run(k) { Trip.clear(F); phase = k; F.classList.remove('eer'); mark(); [plane, pillow, sneak, oneam][k](); F.focus({ preventScroll: true }); }
 
   // ── 1 · plan ──
+  PLAN.each = walkIn;
   function plane() {
-    Trip.setBg(F, 'eqx-shrine-steps-autumn', DIM);
+    note('the title card, the day-plan icons, the kimono CG, the lanes at evening, Yunjin’s walk');
+    Trip.setBg(F, 'eqx-trip-school-train', DIM);
     Trip.card(F, { k: 'Equinox · 11/16 – 11/19', t: 'School <span>trip</span>', p: 'The whole third year on the early train to Kyoto. Three free slots before the nights.' }, function () {
-      Trip.planner(F, PLAN, function (p) { plan = p; Trip.card(F, { k: 'That night', t: 'Lights out <span>at ten</span>', p: 'Nobody in the girls’ room is going to sleep.' }, function () { run(1); }, 1800); });
+      Trip.scene(F, [
+        { bg: 'eqx-trip-school-train', filter: 'brightness(.8)', k: 'Day 1 · Morning<small>The bullet train</small>', t: 'Somewhere past Nagoya the cards come out. Haechan is asleep before the first hand is dealt.' },
+        cgLine('eqx-trip-school-train-cards'),
+        { who: 'junpei', m: 'surprised', t: 'How is she winning? She hasn’t smiled once!' },
+        { who: 'hanni', m: 'happy', t: 'That’s the strategy, Junpei. Look at her. Nothing.' },
+        cgLine(null),
+        { bg: 'eqx-trip-school-kiyomizu', filter: 'brightness(.85)', k: 'Day 1 · Noon<small>The wooden stage</small>', t: 'First stop: the wooden stage, the whole city in haze below. The photographer counts down from three. Three people move on two.' },
+        cgLine('eqx-trip-school-class-photo'),
+        { t: 'It goes in the album anyway. Nobody is looking at the camera except Aigis, and Minji is filming the photographer.' },
+        cgLine(null)
+      ], function () {
+        Trip.planner(F, PLAN, function (p) {
+          plan = p; var w = F.querySelector('.walkers'); if (w) w.remove();
+          Trip.scene(F, [
+            { bg: 'eqx-trip-school-inn-outside', filter: 'brightness(.85)', k: 'Night<small>The inn</small>', t: 'The coach drops them at an old inn on a quiet street, every upper window lit behind paper.' },
+            { bg: 'eqx-trip-school-inn-lobby', filter: 'brightness(.85)', t: 'Room keys on wooden tags, slippers in rows, a teacher reading the rules off a card. Lights out at ten. Nobody listens past "lights".' }
+          ], function () { Trip.card(F, { k: 'That night', t: 'Lights out <span>at ten</span>', p: 'Nobody in the girls’ room is going to sleep.' }, function () { run(1); }, 1800); });
+        });
+      });
     }, 2600);
   }
 
   // ── 2 · pillow fight ──
-  var SPOTS = [[20, 56, 'far'], [42, 52, 'far'], [64, 54, 'far'], [26, 82, ''], [74, 82, '']], CAST = ['hanni', 'hyein', 'minji', 'yukari', 'fuuka'];
+  // the five spots sit on the room picture's own six futons (art batch 210), so only the rare seventh is drawn
+  var SPOTS = [[27, 57, 'far'], [47, 56, 'far'], [67, 57, 'far'], [36, 84, ''], [74, 84, '']], CAST = ['hanni', 'hyein', 'minji', 'yukari', 'fuuka'];
+  // Solar's pillow sheet (56A-SOL3): 0 ready, 1 wind-up, 2 throw, 3 duck, 4 hit, 5 freeze; drawn bottom left, facing right
+  function meSprite() {
+    var e = sheet('solar', 'pillow'); if (!e) return null;
+    var box = Trip.dyn(F, 'mebox'); box.style.cssText = 'position:absolute;z-index:14;bottom:0;left:' + (PHONE.matches ? 13 : 10) + '%;width:0;height:0;pointer-events:none';
+    var im = Trip.el('img', 'mepf', null, box); im.alt = ''; placeSprite(im, e, PHONE.matches ? 34 : 58);
+    for (var i = 0; i < e.n; i++) new Image().src = frame('solar', 'pillow', i);
+    var hold = 0, cur = 0;
+    function show(i, ms) { cur = i; im.src = frame('solar', 'pillow', i); hold = ms || 0; }
+    show(0);
+    return { el: box, show: show, tick: function (dt, base) { if (hold > 0) { hold -= dt * 1000; if (hold <= 0) show(base); } else if (cur !== base) show(base); } };
+  }
   function pillow() {
-    Trip.setBg(F, 'eqx-oka-tatami-room', 'brightness(.4) saturate(.7) sepia(.3) hue-rotate(-20deg)');
+    note('the thrown pillows, the futons, the rare seventh-futon room and the teacher counting seven');
+    Trip.setBg(F, 'eqx-trip-school-room-night', 'brightness(.78)');
     Trip.card(F, { k: 'Night one · the girls’ room', t: 'Pillow <span>fight</span>', p: 'Click whoever pops up. Duck (Space or the button) when one winds up. When the footsteps come, freeze.' }, playPF, 2800);
   }
   function playPF() {
@@ -185,22 +283,26 @@
     var warn = Trip.dyn(F, 'warn', ''), door = Trip.dyn(F, 'door', '<i class="sil"></i>');
     var pale = null, tState = 'none', tAt = 11, tEnd = 0;
     var spots = SPOTS.slice(); if (eer) spots.push([90, 44, 'far window']);
+    var me = meSprite();
     var pops = spots.map(function (s, k) {
-      var f = Trip.el('i', 'fu ' + s[2], null, W); f.style.left = s[0] + '%'; f.style.top = s[1] + '%';
+      if (k === 5) { var f = Trip.el('i', 'fu ' + s[2], null, W); f.style.left = s[0] + '%'; f.style.top = s[1] + '%'; }
       var p = Trip.el('div', 'pop' + (k === 5 ? ' pale' : ''), '<i></i>', W); p.style.left = s[0] + '%'; p.style.top = (s[1] + 2) + '%';
-      if (k < 5) p.firstChild.style.backgroundImage = 'url(' + Trip.face(CAST[k], 'happy') + ')';
-      return { el: p, up: 0, life: 0, wind: 0, who: CAST[k], k: k };
+      var spr = k < 5 && sheet(CAST[k], 'pillow');   // her pillow-fight sheet when Kat has made it (art batch 210), else her face
+      if (spr) { p.classList.add('spr'); for (var i = 0; i < spr.n; i++) new Image().src = frame(CAST[k], 'pillow', i); }
+      if (k < 5) p.firstChild.style.backgroundImage = 'url(' + (spr ? frame(CAST[k], 'pillow', 0) : Trip.face(CAST[k], 'happy')) + ')';
+      return { el: p, up: 0, life: 0, wind: 0, who: CAST[k], k: k, spr: !!spr };
     });
     if (eer) pale = pops[5];
     function score() { document.getElementById('pfs').textContent = hits; document.getElementById('pft').textContent = taken; }
-    function down(p) { p.up = 0; p.wind = 0; p.el.className = 'pop' + (p === pale ? ' pale' : ''); }
-    function duck() { if (ducking) return; ducking = true; W.classList.add('duck'); setTimeout(function () { ducking = false; W.classList.remove('duck'); }, 520); }
+    function cell(p, i) { if (p.spr) p.el.firstChild.style.backgroundImage = 'url(' + frame(p.who, 'pillow', i) + ')'; }   // 0 ready, 1 wind-up, 2 throw, 4 hit
+    function down(p) { p.up = 0; p.wind = 0; p.el.className = 'pop' + (p === pale ? ' pale' : '') + (p.spr ? ' spr' : ''); cell(p, 0); }
+    function duck() { if (ducking) return; ducking = true; W.classList.add('duck'); if (me) me.show(3, 520); setTimeout(function () { ducking = false; W.classList.remove('duck'); }, 520); }
     function throwAt(p) {
-      inc = Trip.dyn(F, 'inc'); inc.style.setProperty('--fx', ((p.k % 3) - 1) * 18 + 'cqw'); var me = inc;
+      inc = Trip.dyn(F, 'inc'); inc.style.setProperty('--fx', ((p.k % 3) - 1) * 18 + 'cqw'); var pil = inc;
       Trip.later(560, function () {
-        if (ducking) { me.classList.add('miss'); Trip.toast(F, 'Dodged!', true); hits += 0; }
-        else { Trip.fx(F, 'flash'); Trip.fx(F, 'shake'); taken++; score(); Trip.toast(F, Trip.NAMES[p.who] + ' got you'); }
-        Trip.later(500, function () { me.remove(); }); inc = null;
+        if (ducking) { pil.classList.add('miss'); Trip.toast(F, 'Dodged!', true); hits += 0; }
+        else { Trip.fx(F, 'flash'); Trip.fx(F, 'shake'); taken++; score(); if (me) me.show(4, 520); Trip.toast(F, Trip.NAMES[p.who] + ' got you'); }
+        Trip.later(500, function () { pil.remove(); }); inc = null;
       });
     }
     var over = false;
@@ -212,9 +314,10 @@
       fly.style.left = (e.clientX - r.left) + 'px'; fly.style.top = (e.clientY - r.top) + 'px';
       fly.style.setProperty('--sx', (r.width / 2 - (e.clientX - r.left)) * .9 + 'px'); fly.style.setProperty('--sy', (r.height - (e.clientY - r.top)) * .9 + 'px');
       setTimeout(function () { fly.remove(); }, 480);
+      if (me) { me.show(1, 110); Trip.later(110, function () { me.show(2, 260); }); }
       if (!p || !p.up) return;
       if (p === pale) { Trip.later(260, function () { pale.el.firstChild.style.transform = 'rotate(-14deg)'; }); return; }
-      hits++; score(); p.el.classList.add('hit'); p.el.classList.remove('wind'); p.wind = 0;
+      hits++; score(); p.el.classList.add('hit'); p.el.classList.remove('wind'); p.wind = 0; cell(p, 4);
       Trip.later(260, function () { down(p); });
     });
     bar.querySelector('[data-duck]').addEventListener('click', function (e) { e.stopPropagation(); duck(); });
@@ -223,6 +326,7 @@
     function closeDoor() { door.classList.remove('on'); warn.className = 'dyn warn'; tAt = t + 9 + Math.random() * 3; tState = 'none'; }
     Trip.loop(function (dt) {
       t += dt;
+      if (me) me.tick(dt, tState === 'steps' || tState === 'open' ? 5 : 0);
       if (t >= DUR) { pops.forEach(down); end(); return false; }
       // the teacher
       if (tState === 'none' && t >= tAt) { tState = 'steps'; tEnd = t + 1.6; warn.textContent = 'Footsteps…'; warn.className = 'dyn warn on'; }
@@ -238,23 +342,27 @@
       if (next <= 0) {
         var free = pops.filter(function (p) { return !p.up && p !== pale; });
         if (free.length) { var p = free[Math.floor(Math.random() * free.length)]; p.up = 1; p.life = 1.1 + Math.random() * .5; p.el.classList.add('up');
-          if (Math.random() < .3 && !inc) { p.wind = .75; p.el.classList.add('wind'); } }
+          if (Math.random() < .3 && !inc) { p.wind = .75; p.el.classList.add('wind'); cell(p, 1); } }
         next = .35 + Math.random() * .45 - Math.min(.2, t / 120);
       }
       if (pale && !pale.up && t > 14) { pale.up = 1; pale.el.classList.add('up'); }
       pops.forEach(function (p) {
         if (!p.up || p === pale) return;
-        if (p.wind) { p.wind -= dt; if (p.wind <= 0) { p.wind = 0; p.el.classList.remove('wind'); if (!inc) throwAt(p); } }
+        if (p.wind) { p.wind -= dt; if (p.wind <= 0) { p.wind = 0; p.el.classList.remove('wind'); cell(p, 2); if (!inc) throwAt(p); } }
         p.life -= dt; if (p.life <= 0 && !p.wind) down(p);
       });
     });
     function end() {
-      over = true; warn.remove(); bar.remove(); door.remove();
+      over = true; warn.remove(); bar.remove(); door.remove(); if (me) me.el.remove();
       var L = [
+        cgLine('eqx-trip-school-pillowfight'),
         { who: 'yukari', m: 'happy', t: 'Okay, truce, TRUCE— I can’t breathe—' },
         { who: 'hanni', m: 'happy', t: hits > 14 ? 'Solar. Who taught you to throw like that. Who hurt you.' : 'We’re doing this again tomorrow and I’m on Solar’s side.' },
         { t: hits + ' hits, ' + taken + ' taken' + (caught ? ', ' + caught + ' time kneeling in the hall.' : '. Nobody got caught.') }
       ];
+      if (caught) L = L.concat([cgLine('eqx-trip-school-caught'),
+        { t: '(Solar kneels in the hall with her hands on her knees.) Junpei was caught on his way back from the boys’ room with a pillow under his arm. Haechan was caught for no reason anyone can name.' }]);
+      L.push(cgLine(null));
       if (eer) L = L.concat([
         function () { F.classList.add('eer'); },
         { who: 'fuuka', m: 'serious', t: 'Did the teacher say seven?' },
@@ -268,8 +376,118 @@
 
   // ── 3 · sneak out ──
   function sneak() {
-    Trip.setBg(F, 'eqx-oka-front-hall-night', 'brightness(.3) saturate(.6)');
-    Trip.card(F, { k: 'Night two · 1:04 a.m.', t: 'Down the <span>hall</span>', p: 'Hold (mouse, finger or Space) to creep. Let go in a doorway when the flashlight sweeps.' }, playSneak, 2600);
+    var side = SCH.layers && SCH.layers.corridor && SCH.layers.corridor.far && sheet('solar', 'sneak');
+    note(side ? 'the flashlight and the red light (drawn in code for now), the red corridor (rare)' : 'the corridor art');
+    Trip.setBg(F, 'eqx-trip-school-corridor', 'brightness(.45)');
+    Trip.card(F, { k: 'Night two · 1:04 a.m.', t: 'Down the <span>hall</span>', p: 'Hold (mouse, finger, Space or →) to creep. Stop in a doorway when the flashlight sweeps.' }, side ? playSide : playSneak, 2600);
+  }
+  // side-on, on Kat's corridor (art batch 210): the wall (x1: it's right behind her) and the floor strip tile; Solar's sneak sheet
+  // (0-3 the creep, 4 pressed flat, 5 caught in the light) and night sheet (0-1 breathing) at walk.js's stage numbers
+  function playSide() {
+    var g = Trip.now(), LY = SCH.layers.corridor, C = Trip.dyn(F, 'cor2'), cv = Trip.el('canvas', null, null, C), cx = cv.getContext('2d');
+    Trip.el('span', 'tip', 'Hold to creep · stop in a doorway', C);
+    var hud = Trip.dyn(F, 'hud', '<span class="t">Sneak out<small>Hold to creep · the light comes from the end</small></span><span class="s"><b id="sc">0</b><small>caught</small></span>');
+    var VH = 540, VW = 960, GY = VH * 0.8, SH = VH * 0.36, dpr = 1;
+    function fit() {
+      if (!Trip.alive(g)) { window.removeEventListener('resize', fit); return; }
+      dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.round(F.clientWidth * dpr); cv.height = Math.round(F.clientHeight * dpr);
+      VW = cv.width / (cv.height / VH); SH = VH * (VW < VH ? 0.3 : 0.36);
+    }
+    fit(); window.addEventListener('resize', fit);
+    var IM = {};
+    function img(src) { if (!IM[src]) { IM[src] = new Image(); IM[src].src = src; } return IM[src]; }
+    function ok(i) { return i && i.complete && i.naturalWidth; }
+    var TI = {};   // the sprites tinted for the dark hall (the sheets are flat-lit on purpose)
+    function tinted(slug, i) {
+      var key = slug + i; if (TI[key]) return TI[key];
+      var s = img(frame('solar', slug, i)); if (!ok(s)) return null;
+      var c = document.createElement('canvas'); c.width = s.naturalWidth; c.height = s.naturalHeight; var x = c.getContext('2d');
+      x.drawImage(s, 0, 0); x.globalCompositeOperation = 'source-atop'; x.fillStyle = 'rgba(26, 6, 8, .38)'; x.fillRect(0, 0, c.width, c.height);
+      return (TI[key] = c);
+    }
+    ['sneak', 'night'].forEach(function (k) { var e = sheet('solar', k); if (e) for (var i = 0; i < e.n; i++) img(frame('solar', k, i)); });
+    var farI = img(ART + 'corridor-far.webp?v=' + LY.far.v), flI = LY.floor ? img(ART + 'corridor-floor.webp?v=' + LY.floor.v) : null;
+    // the wall: its skirting (~97% down the picture) just under the ground line; hiding spots = its two sliding doors and the alcove
+    var FH = (GY + 6) / 0.973, FW = LY.far.w * FH / LY.far.h, U = FH / LY.far.h, TILES = 4;
+    var SPOTS = [];
+    for (var ti = 0; ti < TILES; ti++) [[396, 200], [820, 115], [1633, 115]].forEach(function (d) { SPOTS.push([ti * FW + d[0] * U, d[1] * U]); });
+    var x = FW * 0.06, END = FW * (TILES - 0.3), cam = 0, dist = 0, moving = false, safe = x, caught = 0, t = 0;
+    var ph = 'dark', pt = 2.2, spot = -1, frozen = 0, redOn = false, rt = 5, red = 0;
+    function hold(v) { if (Trip.alive(g) && !frozen) moving = v; }
+    C.addEventListener('pointerdown', function (e) { e.preventDefault(); hold(true); });
+    window.addEventListener('pointerup', function up() { if (!Trip.alive(g)) { window.removeEventListener('pointerup', up); return; } moving = false; });
+    C.addEventListener('pointerleave', function () { moving = false; });
+    function key(e) { if (!Trip.alive(g)) { document.removeEventListener('keydown', key); document.removeEventListener('keyup', ku); return; } if (e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); hold(true); } }
+    function ku(e) { if (e.key === ' ' || e.key === 'ArrowRight') moving = false; }
+    document.addEventListener('keydown', key); document.addEventListener('keyup', ku);
+    // her own room's doorway at the start counts as one (-2)
+    function inDoor() { if (x < FW * 0.09) return -2; for (var i = 0; i < SPOTS.length; i++) if (Math.abs(x - SPOTS[i][0]) < SPOTS[i][1]) return i; return -1; }
+    function tile(im, w, h, y) { if (!ok(im)) return; var off = -(cam % w); for (var X = off; X < VW; X += w) cx.drawImage(im, X, y, w + 0.5, h); }
+    function sprite(slug, i) {
+      var e = sheet('solar', slug), c = tinted(slug, i); if (!e || !c) return;
+      var k = SH / FIG; cx.drawImage(c, x - cam - e.ax * k, GY - e.gy * k, e.w * k, e.h * k);
+    }
+    function draw() {
+      cx.setTransform(cv.height / VH, 0, 0, cv.height / VH, 0, 0);
+      cx.fillStyle = '#070203'; cx.fillRect(0, 0, VW, VH);
+      tile(farI, FW, FH, 0);
+      cx.fillStyle = 'rgba(8, 2, 3, .28)'; cx.fillRect(0, 0, VW, VH);
+      if (flI && ok(flI)) { var fs = (VH - GY + 12) / (LY.floor.h - LY.floor.top); tile(flI, LY.floor.w * fs, LY.floor.h * fs, GY - LY.floor.top * fs); }
+      // the vending alcove's glow at the end of the hall (its own picture is the next part)
+      var ex = END + FW * 0.22 - cam;
+      if (ex < VW + 200) { var gl = cx.createRadialGradient(ex, GY - SH * 0.4, 10, ex, GY - SH * 0.4, SH * 1.4); gl.addColorStop(0, 'rgba(255, 150, 90, .45)'); gl.addColorStop(1, 'rgba(255, 150, 90, 0)'); cx.fillStyle = gl; cx.fillRect(0, 0, VW, VH); }
+      // Solar
+      var d = inDoor(); if (d === -2) d = 0;
+      if (frozen) sprite('sneak', 5);
+      else if (moving) sprite('sneak', Trip.RM.matches ? 0 : Math.floor(dist / (SH * 0.17)) % 4);
+      else if (d >= 0) sprite('sneak', 4);
+      else sprite(sheet('solar', 'night') ? 'night' : 'sneak', sheet('solar', 'night') ? (Trip.RM.matches ? 0 : Math.floor(t / 1.2) % 2) : 4);
+      // the teacher's flashlight (drawn here until 56A-FX1): a warm glow at the end of the hall, then a beam sweeping toward her
+      if (ph === 'warn') { var w = cx.createLinearGradient(VW, 0, VW * 0.82, 0); w.addColorStop(0, 'rgba(255, 236, 214, ' + (0.18 + 0.1 * Math.sin(t * 30)) + ')'); w.addColorStop(1, 'rgba(255, 236, 214, 0)'); cx.fillStyle = w; cx.fillRect(0, 0, VW, VH); }
+      if (ph === 'sweep' && spot > -1e4) {
+        cx.save(); cx.globalCompositeOperation = 'lighter';
+        var b = cx.createLinearGradient(VW, 0, spot - SH * 0.6, 0); b.addColorStop(0, 'rgba(255, 236, 214, .22)'); b.addColorStop(1, 'rgba(255, 236, 214, 0)'); cx.fillStyle = b; cx.fillRect(0, 0, VW, VH);
+        var s = cx.createRadialGradient(spot, GY - SH * 0.5, 4, spot, GY - SH * 0.5, SH * 0.7); s.addColorStop(0, 'rgba(255, 240, 222, .55)'); s.addColorStop(1, 'rgba(255, 240, 222, 0)'); cx.fillStyle = s; cx.fillRect(0, 0, VW, VH);
+        cx.restore();
+      }
+      if (red > 0) { var r = cx.createLinearGradient(0, 0, VW * 0.7, 0); r.addColorStop(0, 'rgba(215, 16, 44, ' + 0.55 * red + ')'); r.addColorStop(1, 'rgba(143, 11, 31, 0)'); cx.fillStyle = r; cx.fillRect(0, 0, VW, VH); }
+    }
+    Trip.loop(function (dt) {
+      t += dt;
+      if (frozen) { frozen -= dt; if (frozen <= 0) { frozen = 0; x = safe; dist = 0; } }
+      else if (moving) { var v = VH * 0.2 * dt; x = Math.min(END, x + v); dist += v; }
+      var d = inDoor(); if (d >= 0 && !moving) safe = SPOTS[d][0];
+      if (d === -2) d = 0;
+      cam = Math.max(0, Math.min(FW * TILES - VW, x - VW * (VW < VH ? 0.32 : 0.36)));
+      // the light: dark -> warn (a glow at the end) -> sweep (a spot crossing the screen from the right) -> back
+      pt -= dt;
+      if (ph === 'dark' && pt <= 0) { ph = 'warn'; pt = 0.8; }
+      else if (ph === 'warn' && pt <= 0) { ph = 'sweep'; pt = 1.6; spot = VW + SH; }
+      else if (ph === 'sweep') {
+        spot -= (VW + SH * 2) / 1.6 * dt;
+        if (!frozen && Math.abs(spot - (x - cam)) < SH * 0.45 && (moving || d < 0)) {
+          caught++; document.getElementById('sc').textContent = caught; Trip.fx(F, 'flash');
+          Trip.toast(F, '“Who’s there?” Back to ' + (safe > FW * 0.07 ? 'the doorway' : 'your room')); frozen = 0.9; moving = false;
+        }
+        if (pt <= 0) { ph = 'dark'; pt = 1.4 + Math.random() * 1.6; spot = -1e5; }
+      }
+      if (eer) {
+        rt -= dt;
+        if (!redOn && rt <= 0 && x > FW * 0.8) { redOn = true; rt = 1.4; F.classList.add('eer'); }
+        else if (redOn && rt <= 0) { redOn = false; rt = 4 + Math.random() * 3; F.classList.remove('eer'); }
+        red += ((redOn ? 1 : 0) - red) * Math.min(1, dt * 6);
+      }
+      draw();
+      if (x >= END && !frozen) { end(); return false; }
+    });
+    function end() {
+      moving = false; F.classList.remove('eer');
+      var L = [{ t: caught ? 'Caught ' + caught + ' times, and still made it. The vending machines hum at the end of the hall like they were waiting.' : 'Not seen once. The vending machines hum at the end of the hall like they were waiting.' }];
+      if (eer) L = L.concat([function () { F.classList.add('eer'); },
+        { t: '(Solar looks into the room at the end, where the light came from.) The teacher is asleep in a chair, flashlight in her lap, switched off. By the sound of it she has been asleep for an hour.' },
+        { t: 'Down the hall behind Solar, a light clicks off.', red: true }]);
+      Trip.scene(F, L, function () { hud.remove(); run(3); });
+    }
   }
   function playSneak() {
     var g = Trip.now(), C = Trip.dyn(F, 'cor'), x = 6, moving = false, safe = 6, caught = 0, t = 0, ph = 'dark', pt = 2.4, redOn = false, rt = 5;
@@ -326,7 +544,8 @@
       { who: 'solar', m: 'flustered', t: 'You were listening?' },
       { who: 'haechan', m: 'neutral', t: 'I was waiting. Different thing.' },
       { t: 'He buys two hot cans of corn soup without asking which she wants. It’s the one she wants. They drink them sitting on the floor with their backs against the humming machine.' },
-      { who: 'haechan', m: 'happy', t: 'Third school trip of my life. First one I liked.' }],
+      { stand: null }, cgLine('eqx-trip-school-vending-haechan'),
+      { who: 'haechan', m: 'happy', t: 'Third school trip of my life. First one I liked.' }, cgLine(null)],
     jungwon: [{ who: 'jungwon', m: 'serious', t: 'Room 303. I’m supposed to write your name down.' },
       { who: 'solar', m: 'happy', t: 'Are you going to?' },
       { who: 'jungwon', m: 'flustered', t: '…I don’t have a pen.' },
@@ -339,7 +558,8 @@
     _: [{ t: 'Whoever was coming didn’t make it past the teacher. Solar buys one can of hot cocoa and drinks it alone by the window, watching Kyoto sleep.' }]
   };
   function oneam() {
-    Trip.setBg(F, 'eqx-iwatodai-konbini-day', 'brightness(.28) saturate(.5) sepia(.5) hue-rotate(-30deg)');
+    note(eer ? 'the rare vending corner and the warm can' : 'the 1 a.m. CGs with Jungwon, Minji, Jihoon and friends, the cans');
+    Trip.setBg(F, 'eqx-trip-school-vending', 'brightness(.85)');
     var who = ['haechan', 'jungwon']; plan.forEach(function (p) { if (p.who && who.indexOf(p.who) < 0 && NIGHT[p.who]) who.push(p.who); });
     ['hanni', 'minji', 'jihoon'].forEach(function (w) { if (who.length < 4 && who.indexOf(w) < 0) who.push(w); });
     var pick = who.map(function (w) { return { t: Trip.NAMES[w], go: [{ stand: { id: w, m: 'happy' } }].concat(NIGHT[w]) }; });
@@ -356,7 +576,7 @@
     document.querySelectorAll('#vr [data-v]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); run(phase);
   });
   var go = document.getElementById('go');
-  Trip.setBg(F, 'eqx-shrine-steps-autumn', DIM);
+  Trip.setBg(F, 'eqx-trip-school-train', DIM);
   go.addEventListener('click', function (e) { e.stopPropagation(); run(0); });
   F.addEventListener('keydown', function (e) { if (document.getElementById('go') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); run(0); } });
 })();

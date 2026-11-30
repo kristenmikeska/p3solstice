@@ -174,6 +174,57 @@
   .eqx-fr .fr-foot { left: 4vw; right: 4vw; justify-content: space-between; }
 }
 
+/* Kat's art (EQUINOX-ART-TODO 52, art batch 209; fusion-rite.js "Kat's pictures"). fusion-rite.js puts `a-<name>` on the
+   overlay for every picture that loaded before the rite began; without it the drawn piece above stays as it was. */
+.eqx-fr .fr-art { display: none; pointer-events: none; }
+.eqx-fr .fr-fxb { z-index: 2; }
+.eqx-fr .fr-spr { position: absolute; translate: -50% -50%; height: auto; opacity: 0; pointer-events: none; will-change: transform, opacity; }
+/* the needle (threaded): the shaft on the drawn needle's line, point at the bottom */
+.eqx-fr .fr-needle svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.eqx-fr .fr-needle img { position: absolute; top: 0; left: calc(50% - var(--cw) * .032); width: auto; height: 100%; }
+.eqx-fr.a-needle-1 .fr-needle img { display: block; }
+.eqx-fr.a-needle-1 .fr-needle svg { display: none; }
+/* the taut thread down the join (shown by the JS at "taut") */
+.eqx-fr .fr-taut { position: absolute; z-index: 4; left: 50%; top: calc(50% - var(--cw) * .03); width: calc(var(--cw) * 1.3); height: auto;
+  translate: -50% -50%; rotate: 90deg; opacity: 0; filter: drop-shadow(0 0 5px rgba(255, 90, 95, .8)); }
+.eqx-fr.a-needle-3 .fr-taut { display: block; }
+/* the snap: Kat's frames replace the two drawn halves */
+.eqx-fr.art-snap .fr-th.cut { opacity: 0 !important; }
+/* the seam on the new card, drawn on top to bottom */
+.eqx-fr .fr-seamimg { position: absolute; z-index: 3; left: 50%; top: 2%; height: 78%; width: auto; translate: -50% 0; clip-path: inset(0 0 100% 0);
+  filter: drop-shadow(0 0 3px rgba(255, 90, 95, .7)); }
+.eqx-fr.a-needle-5 .fr-seam { display: none; }
+.eqx-fr.a-needle-5 .fr-resw.sewn .fr-seamimg { display: block; }
+.eqx-fr.a-needle-5 .fr-resw.drawn .fr-seamimg, .eqx-fr.still.a-needle-5 .fr-resw.sewn .fr-seamimg { clip-path: none; }
+/* the card back: the new card turns over from it (thread) */
+.eqx-fr .fr-back { position: absolute; z-index: 4; inset: 0; display: none; background: var(--fa-card-back) center / 100% 100% no-repeat;
+  transform: rotateY(180deg); backface-visibility: hidden; pointer-events: none; }
+.eqx-fr .fr-resw.flip { transform-style: preserve-3d; }
+.eqx-fr .fr-resw.flip .fr-back { display: block; }
+/* the basin: the water's centre (fraction of the picture's height, measured by tools/equinox-fusion.py's contact sheet) sits
+   on the cards' waterline, 0.38 card widths below the basin box's top */
+.eqx-fr .fr-bimg { position: absolute; left: 50%; width: calc(var(--cw) * 2.9); height: auto; margin-left: calc(var(--cw) * -1.45);
+  top: calc(var(--cw) * .38 - var(--cw) * 2.9 * var(--ar) * var(--wy)); --ar: .459; --wy: .30; filter: drop-shadow(0 2vh 3vh rgba(0, 0, 0, .8)); transition: opacity .5s; }
+.eqx-fr .fr-bimg.w { --ar: .506; --wy: .295; opacity: 0; }
+.eqx-fr.a-basin .fr-bimg:not(.w), .eqx-fr.a-basin-wrong .fr-bimg.w { display: block; }
+.eqx-fr.a-basin .fr-rim, .eqx-fr.a-basin .fr-surf, .eqx-fr.a-basin .fr-lip { display: none; }
+.eqx-fr.a-basin.a-basin-wrong .fr-black { display: none; }
+.eqx-fr.blackout .fr-bimg.w { opacity: 1; }
+.eqx-fr.a-basin.blackout:not(.a-basin-wrong) .fr-bimg:not(.w) { filter: brightness(.55) drop-shadow(0 2vh 3vh rgba(0, 0, 0, .8)); }
+/* ripples: the looping rings, faster ones when the water's taken something, the broken ones when it goes wrong */
+.eqx-fr.a-ripples-1 .fr-ring { border: 0; border-radius: 0; background: var(--fa-ripples-1) center / contain no-repeat; }
+.eqx-fr.a-ripples-2.ripple .fr-ring, .eqx-fr.a-ripples-2.ripple2 .fr-ring { border: 0; background-image: var(--fa-ripples-2); }
+.eqx-fr.a-ripples-5.blackout .fr-ring { border: 0; background-image: var(--fa-ripples-5); }
+/* drops and bubbles */
+.eqx-fr.a-drops-0 .fr-p.drop { width: 10px; height: 18px; margin: 0 -5px; border-radius: 0; box-shadow: none; background: var(--fa-drops-0) center / contain no-repeat; }
+.eqx-fr.a-drops-5 .fr-p.bubble.big { width: calc(var(--cw) * .14); height: calc(var(--cw) * .33); margin: calc(var(--cw) * -.165) calc(var(--cw) * -.07);
+  border: 0; border-radius: 0; background: var(--fa-drops-5) center / contain no-repeat; }
+/* the reveal's burst (ash when it went wrong) */
+.eqx-fr.a-embers-0 .fr-burst:not(.dark) { background: var(--fa-embers-0) center / contain no-repeat; border-radius: 0; }
+.eqx-fr.a-embers-4 .fr-burst.dark { background: var(--fa-embers-4) center / contain no-repeat; border-radius: 0; }
+/* the thread mark on stock tiles: Kat's seam picture once it's known to load (html.eqx-fr-seam, set by fusion-rite.js) */
+.eqx-fr-seam .ec-pic.eqx-rite-thread::after { width: 14%; background: url(../art/fusion/needle-5.webp) center / auto 100% no-repeat; }
+
 /* The mark on the new Echo, kept outside the rite: stock tiles, the equipped slot, the result card (classes from fusion-rite.js) */
 .ec-pic.eqx-rite-thread::after { content: ''; position: absolute; left: 50%; top: 4%; bottom: 10%; width: 3px; transform: translateX(-50%); pointer-events: none;
   background: repeating-linear-gradient(#d7102c 0 7px, transparent 7px 11px); filter: drop-shadow(0 0 2px #ff5a5f); opacity: .9; }

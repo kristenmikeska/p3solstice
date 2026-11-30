@@ -103,7 +103,8 @@ window.Trip = (function () {
   }
 
   // ── the day planner ──
-  // cfg: { title, sub, slots: [{ k, q, places: [{ n, s, bg, who: [ids], lines: { <id> | _: line }, m }] }], alone }
+  // cfg: { title, sub, slots: [{ k, q, places: [{ n, s, bg, who: [ids], lines: { <id> | _: line }, m }] }], alone, each }
+  // each(pick, k): optional, called as each montage line starts (art batch 210: the school trip's walk-in)
   function planner(F, cfg, done) {
     var g = gen, si = 0, plan = [];
     var pl = dyn(F, 'plan');
@@ -147,6 +148,7 @@ window.Trip = (function () {
       var L = [];
       plan.forEach(function (d, k) {
         var s = cfg.slots[k], p = d.place, line = (p.lines && (p.lines[d.who] || p.lines._)) || '';
+        if (cfg.each) L.push(function () { cfg.each(d, k); });
         if (d.who) L.push({ bg: p.bg, k: s.k + '<small>' + p.n + '</small>', stand: { id: d.who, m: p.m || 'happy' }, who: d.who, m: p.m || 'happy', t: line });
         else L.push({ bg: p.bg, k: s.k + '<small>' + p.n + '</small>', stand: null, t: (p.lines && p.lines['']) || 'Solar takes it in on her own, slowly, and nobody hurries her.' });
       });

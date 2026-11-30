@@ -63194,6 +63194,1081 @@
     "assets/femc/equinox/art/umbrella/street-prop-5.webp": "da05293b0818a5d63a334b21895e6f04cef3fb5e7e417e413d30f66ed877f097"
    },
    "placement": "Equinox art 49BG4, One umbrella: the props sheet (dorm door, station awning, vending machine, bus shelter, streetlight, crossing); tools/equinox-umbrella.py, index assets/femc/equinox/art/umbrella/index.js (EQX_UMBRELLA); shown in mockups/equinox-ideas/umbrella-walk.html, not wired into the game (manifest batch 208, Nov 29 2026)"
+  },
+  {
+   "batch": 209,
+   "source": "Equinox/eqx-sento-wall.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "fec87df8603729bcaf3dc2a2ca0496898c93eb30b029998dc95e67ddaa70d0bc",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-sento-wall.webp",
+   "placement": "Equinox art 50A, Over the wall: the bath hall from her side, the screen's backdrop (bathwall.js play() --bw-bg; the drawn wall and water hidden once it loads) (manifest batch 209, Nov 29 2026)"
+  },
+  {
+   "batch": 209,
+   "source": "Equinox/eqx-sento-red.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "87ea6af2cc5f1bd750a0cb2461d88e3edf27bb6e8edb42fffadadb067de5137c",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-sento-red.webp",
+   "placement": "Equinox art 50B, Over the wall: the red hall for the red C (bathwall.js .rr layer on .bw.red) (manifest batch 209, Nov 29 2026)"
+  },
+  {
+   "batch": 209,
+   "source": "Equinox/eqx-sento-bench.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "16a80d9bae9e8e0407e7a54c3dce5ac307cae1e7fede76993bb9a747a5e9195e",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-sento-bench.webp",
+   "placement": "Equinox art 50C, Over the wall: the changing-room bench, { bg } on A's after-lines and Minji's dizzy B (bathwall.js after()) (manifest batch 209, Nov 29 2026)"
+  },
+  {
+   "batch": 209,
+   "source": "Equinox/eqx-sento-milk-row.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "67e4bf317bfeeab08167f8bbe141bf0d83c6ec6e57d6ea884aae966d80c9afa0",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-sento-milk-row.webp",
+   "placement": "Equinox art 50D, Over the wall: the dorm's coffee milk in a row, a { cg } pair on the 'in a row' milk line (bathwall.js milkL()) (manifest batch 209, Nov 29 2026)"
+  },
+  {
+   "batch": 209,
+   "source": "Equinox/eqx-sento-two-bottles.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "094a4e6d765c043ee56302e58bc96c8a9d9c4c7e32a02c6e313b24f526279bf4",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-sento-two-bottles.webp",
+   "placement": "Equinox art 50E, Over the wall: Haechan waits with two bottles, a { cg } pair on his B zone / over milk line and his dizzy B (bathwall.js) (manifest batch 209, Nov 29 2026)"
+  },
+  {
+   "batch": 209,
+   "source": "Equinox/eqx-sento-milk.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "a18ab403d5bd8340f23898921874b781e3d78ccc77efcd401c70877bf3a7e8f8",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/sento/milk.webp",
+   "outputs": {
+    "assets/femc/equinox/art/sento/milk.webp": "347167167cb0d790f177c3812a095c653e65f8ebf2c6320b8f61c36e1275c82e"
+   },
+   "placement": "Equinox art 50F, Over the wall: the coffee milk bottle on the result card (bathwall.js .end .milk) (manifest batch 209, Nov 29 2026)"
+  },
+  {
+   "batch": 209,
+   "source": "Equinox/eqx-fusion-needle.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "6421d1309f91fb983e467ff04c97f2acd688e7de30257b87aeb0026e85fd7fab",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/fusion/needle-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/fusion/needle-0.webp": "01a3ce7cc102a4b9c1c214ca925578ab9074b9057f754929fd02601ed9857332",
+    "assets/femc/equinox/art/fusion/needle-1.webp": "97fd4268a1a631ab88795f95932e62426df45e9b8830ae3fd64180d145d720ea",
+    "assets/femc/equinox/art/fusion/needle-2.webp": "98bb28f952943a93bdf68db22362c412ab6d7749d3c477769b1e7f29a830f44e",
+    "assets/femc/equinox/art/fusion/needle-3.webp": "e069839c2fbb95dc2a3778fe81747924e6db5c207c79fa073e569ced2b7389bb",
+    "assets/femc/equinox/art/fusion/needle-4.webp": "e99e30cc1c3b36bc877e8df421be4f5c4041de4ef40b56b5357e3f910ac419ef",
+    "assets/femc/equinox/art/fusion/needle-5.webp": "23c8320f16155208a604d619cf265753c0574b7fa867d3e535b66c902019e026"
+   },
+   "placement": "Equinox art 52A, the fusion rite: the needle and the red thread (needle, taut thread, knot, seam, slack curl); tools/equinox-fusion.py, wired in assets/femc/equinox/battle/fusion-rite.js / .css (manifest batch 209, Nov 29 2026)"
+  },
+  {
+   "batch": 209,
+   "source": "Equinox/eqx-fusion-snap-version1.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "80961afa9d9e15db36557b25df8bcd76bf24a2abd103b61020e40899839457b8",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/fusion/snap-v1-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/fusion/snap-v1-0.webp": "2abe40ba4c423dea95d42f0cf1a65d673910bb0f3a361335b69fac5d89d74e2e",
+    "assets/femc/equinox/art/fusion/snap-v1-1.webp": "9feff5e30ede8463faae560190b3d9b3a84dbadc2154a251e3affe9e301fa2db",
+    "assets/femc/equinox/art/fusion/snap-v1-2.webp": "db476e237c2b1510095097809b9643f5ffb7ad67695d5eccd0f239454e186e2f",
+    "assets/femc/equinox/art/fusion/snap-v1-3.webp": "ab626a2f03106a93cf819ec44b3e63f714b077add625cf45f41ac9994ab621e2",
+    "assets/femc/equinox/art/fusion/snap-v1-4.webp": "ad2a8e70c1e5c8379ce549066cdd3569b2f26a1916345ca181e35c2de13281b1",
+    "assets/femc/equinox/art/fusion/snap-v1-5.webp": "b78a7aac271bae12de6ebf1c16c8951e2c6ce091ad3623a4f7fea91387d4c19b"
+   },
+   "placement": "Equinox art 52B version 1 of 2, the fusion rite: the thread snapping (Kat: both versions used interchangeably, one at random per snap); tools/equinox-fusion.py, wired in assets/femc/equinox/battle/fusion-rite.js / .css (manifest batch 209, Nov 29 2026)"
+  },
+  {
+   "batch": 209,
+   "source": "Equinox/eqx-fusion-snap-version2.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "4e84a09077ec3a5e34528200ed9560b5eb089fd006be0033728d9aae01186e4c",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/fusion/snap-v2-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/fusion/snap-v2-0.webp": "1033c21ec8f872f20c47f3d277c448237995d167b191e7c5a5d1f80f969fb7b6",
+    "assets/femc/equinox/art/fusion/snap-v2-1.webp": "974aa3047131bd15663bfa522b5b2eb00cbb007fa5dea2f4095d9d58a24ad750",
+    "assets/femc/equinox/art/fusion/snap-v2-2.webp": "ec26894260177ff9ecf13348d88685a7f5ae3febfc44ef8b73a691184c4ace79",
+    "assets/femc/equinox/art/fusion/snap-v2-3.webp": "1cc1af5604432b54002e343e1bddb52bddd8761c8b947bec18d9aadaea947fb5",
+    "assets/femc/equinox/art/fusion/snap-v2-4.webp": "400452eaf3f6d3859246c54bd65e0d517e28d619d95f7f294d607979bd228fe7",
+    "assets/femc/equinox/art/fusion/snap-v2-5.webp": "64faa7359b5d4bbee24d5f79daa92e65fcee76e3aa3bbcd0d49039217394c89b"
+   },
+   "placement": "Equinox art 52B version 2 of 2, the fusion rite: the thread snapping (Kat: both versions used interchangeably, one at random per snap); tools/equinox-fusion.py, wired in assets/femc/equinox/battle/fusion-rite.js / .css (manifest batch 209, Nov 29 2026)"
+  },
+  {
+   "batch": 209,
+   "source": "Equinox/eqx-fusion-basin.png",
+   "size": [
+    1774,
+    887
+   ],
+   "sha256": "04cd7455c7be20b3eb256bd39c12a9e9ae944ab5c0fc628865b27808fc4af7b6",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/fusion/basin.webp",
+   "outputs": {
+    "assets/femc/equinox/art/fusion/basin.webp": "9e7a557c7358f252ec103bc97013a3b6b2e2a63e9b9a6e70b165bb71faec0fdf"
+   },
+   "placement": "Equinox art 52C, the fusion rite: the basin of dark water; tools/equinox-fusion.py, wired in assets/femc/equinox/battle/fusion-rite.js / .css (manifest batch 209, Nov 29 2026)"
+  },
+  {
+   "batch": 209,
+   "source": "Equinox/eqx-fusion-ripples.png",
+   "size": [
+    2172,
+    724
+   ],
+   "sha256": "7ac702c9efd333c28e3d43009d9734b6987596b30313b550d0f07fb826e28c2a",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/fusion/ripples-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/fusion/ripples-0.webp": "7b20fdf92dc3a7fbfd43ab03d0b43e217a5e569b02c3af9e8a718b037bf837a4",
+    "assets/femc/equinox/art/fusion/ripples-1.webp": "0a9ed7e985718ccde8728b3757459428aff882fa2739d8345368203c18a6b3fb",
+    "assets/femc/equinox/art/fusion/ripples-2.webp": "957b0996359efbba5247b3e9429e17b719edfc4cd1cb272978db6daa56a2d418",
+    "assets/femc/equinox/art/fusion/ripples-3.webp": "8ffd18be83da93c737a920153451ef3c9d82dc823d508b7ffae0af01ed9c56ac",
+    "assets/femc/equinox/art/fusion/ripples-4.webp": "8a94e11dae5ab19f4bd7c6564fb47b7912cc49a5d8dfff59f1615a58e59e9d4a",
+    "assets/femc/equinox/art/fusion/ripples-5.webp": "deb271ee24184e7433d5d99296aa596738fc1b999b06482a434fb255efcc6f40"
+   },
+   "placement": "Equinox art 52D, the fusion rite: ripples on the dark water; tools/equinox-fusion.py, wired in assets/femc/equinox/battle/fusion-rite.js / .css (manifest batch 209, Nov 29 2026)"
+  },
+  {
+   "batch": 209,
+   "source": "Equinox/eqx-fusion-drops.png",
+   "size": [
+    2172,
+    724
+   ],
+   "sha256": "ba3c5a61ec0a1eca3d37cb987565b2b059780ecb82c92c7eb81411188dbf353f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/fusion/drops-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/fusion/drops-0.webp": "47b2ea4f9a15a2b1982ad3c96c4b6174ab51f7a050acbe5c6dc3c3597aa1ee9e",
+    "assets/femc/equinox/art/fusion/drops-1.webp": "52d32c01bd7a9e64bb57f4fb349f3ae74486eaade142d64c079ef5d063edac1f",
+    "assets/femc/equinox/art/fusion/drops-2.webp": "a10e0c2d05c472376d87bd788213296caef8ac7db8dcd0e9998f6a9b59688133",
+    "assets/femc/equinox/art/fusion/drops-3.webp": "37e6bc8935f448b6ac76d3e432f5cbb5b867823a29914ff9ca684f484fb6f04c",
+    "assets/femc/equinox/art/fusion/drops-4.webp": "156bb603ea78964f53c03d71a4bffd40cf03deab599659fd804f25c02f164139",
+    "assets/femc/equinox/art/fusion/drops-5.webp": "bb11c3d557714b7bdc4bcc1530f763c6fce7c102c633f6a0ae1b50e326a58f46"
+   },
+   "placement": "Equinox art 52E, the fusion rite: drops, drips, splashes, bubbles; tools/equinox-fusion.py, wired in assets/femc/equinox/battle/fusion-rite.js / .css (manifest batch 209, Nov 29 2026)"
+  },
+  {
+   "batch": 209,
+   "source": "Equinox/eqx-fusion-basin-wrong.png",
+   "size": [
+    1673,
+    940
+   ],
+   "sha256": "8061df07b9c2ca2bce172e2288a503def9ba3f2b36808e84c4a5fea5b2b5a475",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/fusion/basin-wrong.webp",
+   "outputs": {
+    "assets/femc/equinox/art/fusion/basin-wrong.webp": "53141fd2ec3ea9f990139dc108d65e33374977b65b580d18527e39f10d01e819"
+   },
+   "placement": "Equinox art 52F, the fusion rite: the water gone black (accidents); tools/equinox-fusion.py, wired in assets/femc/equinox/battle/fusion-rite.js / .css (manifest batch 209, Nov 29 2026)"
+  },
+  {
+   "batch": 209,
+   "source": "Equinox/eqx-echo-card-back.png",
+   "size": [
+    1031,
+    1525
+   ],
+   "sha256": "4bb4f9ba9510b2aadba0ef9acd22858e2487176303b117745be1f4458743c6db",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/fusion/card-back.webp",
+   "outputs": {
+    "assets/femc/equinox/art/fusion/card-back.webp": "220a23f073493e305743eab6bc23618654c2b7090a38028bbaa9a30be1addbdf"
+   },
+   "placement": "Equinox art 52G, the fusion rite: the Equinox Echo card back (the new card turns over from it); tools/equinox-fusion.py, wired in assets/femc/equinox/battle/fusion-rite.js / .css (manifest batch 209, Nov 29 2026)"
+  },
+  {
+   "batch": 209,
+   "source": "Equinox/eqx-fusion-embers.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "67e8837851e489ae4cc9665ca55d73599f1b504c1ca846e3d3863dabc0a124f8",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/fusion/embers-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/fusion/embers-0.webp": "eea6876237cdf7d88a7fd30d3beb6ae5777cbf65aa95cdd230177e384764b441",
+    "assets/femc/equinox/art/fusion/embers-1.webp": "17548eae4b5a25d0aebac45624e11cdb893eb613cccb81b47521c3b894e4a878",
+    "assets/femc/equinox/art/fusion/embers-2.webp": "ac2d4fdf86366ad9c9bf20226d3908d91be278acf902841170e4ee1755693c58",
+    "assets/femc/equinox/art/fusion/embers-3.webp": "dfc3720d6c810862ca5326528105e0e08d8a820e35946ed16e9120f1c9e6de1b",
+    "assets/femc/equinox/art/fusion/embers-4.webp": "b5f67a4a0b8b93b5b2931d95f414554cf3621d950486c66a2d6f89425917ead6",
+    "assets/femc/equinox/art/fusion/embers-5.webp": "ee3b064dcd0f6c0fe13891125f5f8c8a01f6569c38d898507225d98489538fa9"
+   },
+   "placement": "Equinox art 52H, the fusion rite: red light and embers; tools/equinox-fusion.py, wired in assets/femc/equinox/battle/fusion-rite.js / .css (manifest batch 209, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eqx-trip-school-kiyomizu.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "710251d14b54fc7cec3763d6ab21dc3b935643d8871eccdf5d2a3035adcfb214",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-school-kiyomizu.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-trip-school-kiyomizu.webp": "15a7feb2b8d6e6cd3e8360f3f710f9da05c931c658289f8217a477ec9486f082"
+   },
+   "placement": "Equinox art 56A-BG1, the school trip to Kyoto; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eqx-trip-school-gates.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "05f1a44990c76e76f18b696315436cbb732e1cd324e4c8c72f42205f3539148b",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-school-gates.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-trip-school-gates.webp": "a77255b7ed52f22582df055d114203ac194c7fb6e201ff57f4057d843edddabe"
+   },
+   "placement": "Equinox art 56A-BG2, the school trip to Kyoto; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eqx-trip-school-lanes.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "2b4313b14cacdbf5c4cefaacafbef4dbd7db10d19e145f7eb33bf9cd0bf2c5e0",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-school-lanes.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-trip-school-lanes.webp": "fc85781ae903a589c7ea8695f465631e991b78241c7f06a10337a4d7562e4161"
+   },
+   "placement": "Equinox art 56A-BG3, the school trip to Kyoto; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eqx-trip-school-bamboo.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "33f4f275829dfd4d4ef7fb4dcf30e33c5568970a4b2b83b03ee74a649603901f",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-school-bamboo.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-trip-school-bamboo.webp": "375b56e8e282ecf8437e1863a5dabc2afdb295a4478b153f828e9cd27b6e7d1b"
+   },
+   "placement": "Equinox art 56A-BG5, the school trip to Kyoto; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eqx-trip-school-rockgarden.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "8e4fcf6d5b4c98aa2bb4a2bd9acde50f0842ebbeca5e67fbb539d5f486623cd4",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-school-rockgarden.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-trip-school-rockgarden.webp": "031ff566c8d75f52203580bab337278d45b514b1289f5284eae36d64c66fc8ec"
+   },
+   "placement": "Equinox art 56A-BG6, the school trip to Kyoto; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eqx-trip-school-kimono.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "791562b88e192adec211ed24d8773617393c3f8db48ef0ec849e730d25e416c7",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-school-kimono.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-trip-school-kimono.webp": "b37009ba0d7e66549003e49c91655cfa32caa521b1517db23119356798201fa2"
+   },
+   "placement": "Equinox art 56A-BG7, the school trip to Kyoto; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eqx-trip-school-arcade.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "17e4104458ecf121efd7582abf787e03873b286bd96ae3b890d67979386613b4",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-school-arcade.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-trip-school-arcade.webp": "34e454c9b72ef8456bdb65932e511b0f1abe1e245b4a26bf6c3b5df265ccc443"
+   },
+   "placement": "Equinox art 56A-BG8, the school trip to Kyoto; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eqx-trip-school-river-dusk.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "c20445e8dfd0fd2b8e9ea787a5c19fc0c86bf99400fc705a4ddc3374958e205f",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-school-river-dusk.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-trip-school-river-dusk.webp": "ba69cf448ac397a1c1e1276c0bf9627d5b811b76356a0fd955c60e135b67e80e"
+   },
+   "placement": "Equinox art 56A-BG9, the school trip to Kyoto; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eqx-trip-school-inn-outside.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "71378ba8cadd38f582acfdc3f4af9127b0f75b1bc10cd788f09ae3784b617e56",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-school-inn-outside.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-trip-school-inn-outside.webp": "1d04815a687e987ce5ce2af6afa17a5f6a9e62c130eec58009a99ebb19290595"
+   },
+   "placement": "Equinox art 56A-BG10, the school trip to Kyoto; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eqx-trip-school-inn-lobby.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "93fb04943510d75dc6088d09a340073c13f50474ebd3107c16cce83127efc2b3",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-school-inn-lobby.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-trip-school-inn-lobby.webp": "34ad67649c4ba9a0368b211fe5ec97ce0fa23e49edd30b9e7845514d190907a3"
+   },
+   "placement": "Equinox art 56A-BG11, the school trip to Kyoto; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eqx-trip-school-room-night.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "1038ddf66d3eec0235f342f91462f0ee919151b2872f82f03868b6e1d7f477a3",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-school-room-night.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-trip-school-room-night.webp": "8cafd1bb4f4aa853f14e73c1dd22504cca8c300735dc889538ef91c83f47742a"
+   },
+   "placement": "Equinox art 56A-BG12, the school trip to Kyoto; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eqx-trip-school-corridor.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "70aa6ac5d751c6261706b24cfd672e23b26af2bcbf661b678f08a58ddf2ba78b",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-school-corridor.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-trip-school-corridor.webp": "f69eedf1dde0fc43e14e480b95edf46ef371dd1a713d541f9a09ce0bbeb656b9"
+   },
+   "placement": "Equinox art 56A-BG14, the school trip to Kyoto; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eqx-trip-school-corridor-far.png",
+   "size": [
+    1913,
+    822
+   ],
+   "sha256": "f5a21c212aba0422a032fa5eab16f701ab8c70509deb329e118de6c88edb2076",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/corridor-far.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/corridor-far.webp": "b987a6d2997a0faf1fcfd6995b4974ac600b5923ce762b254c10dab94fe3003a"
+   },
+   "placement": "Equinox art 56A-BG16, the school trip to Kyoto; tools/equinox-trip.py side-on layer, index EQX_TRIPS school.layers.corridor.far; not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eqx-trip-school-corridor-floor.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "bba290f44ab96fca67d5830093f6ea9058283fec0da008ee3a58f9ff7723110d",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/corridor-floor.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/corridor-floor.webp": "e1348b5fb84c78d5e1eeca161d7a5dca4ae5b59a08cdb1a8451452399b1d9f7f"
+   },
+   "placement": "Equinox art 56A-BG17, the school trip to Kyoto; tools/equinox-trip.py side-on layer, index EQX_TRIPS school.layers.corridor.floor; not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eqx-trip-school-vending.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "e2cf31d264a88f696b3fd8e407bfae1a76aa16c9d8d01ecc31faccfff05fb07c",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-school-vending.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-trip-school-vending.webp": "0254624e512269604ed55655f69e84e7f5246eaec5ee681d4d306f4d76318177"
+   },
+   "placement": "Equinox art 56A-BG18, the school trip to Kyoto; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eqx-trip-school-train.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "57f66405baf694f7ade57b8e7af4fc5aff118b1c718ee31baccc2db2b1aa0799",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-school-train.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-trip-school-train.webp": "335aef140b640090faae08c2777bdd3190dd60f288828b7c7db8e5d01797698a"
+   },
+   "placement": "Equinox art 56A-BG20, the school trip to Kyoto; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eqx-trip-school-class-photo.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "c8b788c7e2e39e5b7338f605e4da674f330c9b990164bcc5166b2908d7aa95ed",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-trip-school-class-photo.webp",
+   "outputs": {
+    "assets/femc/cg/eqx-trip-school-class-photo.webp": "9534aee2022786ad0f503332043364259ee4e38c7a67b4130d00834d9414a76f"
+   },
+   "placement": "Equinox art 56A-CG1, the school trip to Kyoto; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eqx-trip-school-train-cards.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "3560e19f4ba4b0920fa944375433531ca6b74f6cdd6aeecac84b5023aee14815",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-trip-school-train-cards.webp",
+   "outputs": {
+    "assets/femc/cg/eqx-trip-school-train-cards.webp": "422ca372b5489ed0a621970d0b22afe68a62a76744a7936b9cfa79d3b9fb86c5"
+   },
+   "placement": "Equinox art 56A-CG2, the school trip to Kyoto; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eqx-trip-school-pillowfight.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "493da5cc6ce524de66e00622a3072b49d30cc872eaf7ac1439beab28930c6ae1",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-trip-school-pillowfight.webp",
+   "outputs": {
+    "assets/femc/cg/eqx-trip-school-pillowfight.webp": "9c9fdaa6fb3e1c9dd99435f32f68302927d9bceb8a2c8965d328d7a3c27ab99e"
+   },
+   "placement": "Equinox art 56A-CG3, the school trip to Kyoto; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eqx-trip-school-caught.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "8749b99eaeb937b2bcd1b04a871ace7dd41abe1d3a056232277bbada126ef6b3",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-trip-school-caught.webp",
+   "outputs": {
+    "assets/femc/cg/eqx-trip-school-caught.webp": "6e78af2da789fc54f99c4ce721c343437a7f157b83ebb88e1994de50266a7b6f"
+   },
+   "placement": "Equinox art 56A-CG4, the school trip to Kyoto; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eqx-trip-school-vending-haechan.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "9e8eeebfcbf0a9b4bb28877788e6fa5068288e201920cf00403df5f4fa652c9a",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-trip-school-vending-haechan.webp",
+   "outputs": {
+    "assets/femc/cg/eqx-trip-school-vending-haechan.webp": "aba04611dca3582469d9d22428b0aaea2c457541d927bb3878916d3bbb67b926"
+   },
+   "placement": "Equinox art 56A-CG5, the school trip to Kyoto; RGB q86 method 6, native 1672 x 941 (tools/equinox-trip.py); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eq-trip-school-solar-walk.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "1e1e16ea11e08013cbd4a02b472e6d3fc789ea2f808e44e24f9b626f7e3e6c94",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/solar-walk-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/solar-walk-0.webp": "d2c00de35585ad4202211db7376138185ec9ffa8762fd266eae01ee4bd8508ca",
+    "assets/femc/equinox/art/trips/school/solar-walk-1.webp": "50ac840b5325aa3c2563a9be694a79e2bfee599f32d7c13762a1bbf459f20187",
+    "assets/femc/equinox/art/trips/school/solar-walk-2.webp": "5346f845ad9baadbd9ee2b12b33a728a1a62da1cf5a3a3ea40e998778c2b64b3",
+    "assets/femc/equinox/art/trips/school/solar-walk-3.webp": "f2bcb099ea0d1f6e7fb8d49ac23c2c8026f32295c4752bce6160e54ad0de3076",
+    "assets/femc/equinox/art/trips/school/solar-walk-4.webp": "36ae25b17b743abd192b0ac4f3d85b2b5f69d5862ff71103f880cf33121ff0dc",
+    "assets/femc/equinox/art/trips/school/solar-walk-5.webp": "7e83ee1e4ac054d7d5b4e4933d88116b710bfbcd97c8567518d3b7638c33f59c"
+   },
+   "placement": "Equinox art 56A-SOL1, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.people.solar.walk); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eq-trip-school-solar-night.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "0962ac378ad2003c9414834bb4c02e7c81483e0ddbe339973e0c3068c89f86d9",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/solar-night-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/solar-night-0.webp": "4665d58674f9cfa2ec0a3fba88a132805b377bcea14e3779c3e3e1e1f31fc0df",
+    "assets/femc/equinox/art/trips/school/solar-night-1.webp": "af4c3206d4715a32e4c3c3d5221bda708c73754fe49fc1467df94c10cf59684f",
+    "assets/femc/equinox/art/trips/school/solar-night-2.webp": "c40536b3e33ab6c20b0db728581a3f0a783389c71c93ba04ca0c1ab3ca7400d9",
+    "assets/femc/equinox/art/trips/school/solar-night-3.webp": "16457115f67c5747c8bd264ac848424718b8be2bc4c564eb16fc603c584c7df2",
+    "assets/femc/equinox/art/trips/school/solar-night-4.webp": "e710a7c5f33110255f74a84c1d80485eedf1132266df7f3ff79fc7d4f61f6a6e",
+    "assets/femc/equinox/art/trips/school/solar-night-5.webp": "dd35543c7456f8917eec2990dd58ba8cafe453ad353fecefa54448b96c8320f5"
+   },
+   "placement": "Equinox art 56A-SOL2, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.people.solar.night); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eq-trip-school-solar-pillow.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "e8d065f01388b5cffc2ae51ebaf0bf77151947345c3e17daefc8cf3a5f87337c",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/solar-pillow-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/solar-pillow-0.webp": "a466c3cd72102d6bda69257879b4f2f33dc881c977273e1581fc242f2f75b8e3",
+    "assets/femc/equinox/art/trips/school/solar-pillow-1.webp": "5d546982e75b58b95ab4f8cb3bd5dcf9b48818aecf393fc25741397db53e2857",
+    "assets/femc/equinox/art/trips/school/solar-pillow-2.webp": "93114738847ae51144c634739d266e887c3c83d7e3fff4c886840dd4906e9e0e",
+    "assets/femc/equinox/art/trips/school/solar-pillow-3.webp": "a4cf5143bf05375991925168145fa5258f95b2c3fc3ec03faf584894a5dab636",
+    "assets/femc/equinox/art/trips/school/solar-pillow-4.webp": "9cca0c234c76c2b06edef0a3149729e9fe62483f8752c646c2372b7a2e33eba3",
+    "assets/femc/equinox/art/trips/school/solar-pillow-5.webp": "525c69bb396d57b67039fd8208e8912dfc100c8150ebb157c9a470513c9d4624"
+   },
+   "placement": "Equinox art 56A-SOL3, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.people.solar.pillow); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eq-trip-school-solar-sneak.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "ea3fba161d3c59d7a134231d6bc3d587bf71137f29a15c43f726baece16580cd",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/solar-sneak-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/solar-sneak-0.webp": "7059aa397e49d71619c358ef88e369ac5351a66ddfcb48cc842260c632b074dd",
+    "assets/femc/equinox/art/trips/school/solar-sneak-1.webp": "c4c914fee1e24b7cefa220025cbb070dc6b931540992ee78467723e8af6bb7c4",
+    "assets/femc/equinox/art/trips/school/solar-sneak-2.webp": "8be3fef393ed3ae74c8488abbab3bfd78856b4792c19f8d4f357d1ba122a13f5",
+    "assets/femc/equinox/art/trips/school/solar-sneak-3.webp": "b030d112d56e6d503d10a7b9cf48b915a8f363f7c02a7f12e8d6664a80ee9e52",
+    "assets/femc/equinox/art/trips/school/solar-sneak-4.webp": "0f6483bcf69e73f6b23c8428668f5b28b8da3332e9abf651699a5aefa2c74340",
+    "assets/femc/equinox/art/trips/school/solar-sneak-5.webp": "b28913587c67fbf54581567178ba36096f814464e4e6a482c5ad88b2aed85896"
+   },
+   "placement": "Equinox art 56A-SOL4, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.people.solar.sneak); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eq-trip-school-haechan-walk.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "f2060990f42f0bcd2db2a6a0d6dce8608987dc781c4c9ac8a142e85df8f5794d",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/haechan-walk-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/haechan-walk-0.webp": "998db4723ffa46a4d39b34a2d45f6dda2ae474e437037313e86e3d18451b3c5c",
+    "assets/femc/equinox/art/trips/school/haechan-walk-1.webp": "ee559ccbe327ea5acf1cff9bcbe4d11343f1c1d422bd0ea819e771092b9c3f4c",
+    "assets/femc/equinox/art/trips/school/haechan-walk-2.webp": "b7b52e528977ab149acc39f7976e46b6be55204b63adb77ea5ee60fc5f3de749",
+    "assets/femc/equinox/art/trips/school/haechan-walk-3.webp": "72e7d6f83883a52ba66e5ae2655b4bd3a08e1a2eeb00a4ceb1c8b5238b0e5e98",
+    "assets/femc/equinox/art/trips/school/haechan-walk-4.webp": "8bee2a68dc0ca2976edcb892c31e72462d7f2269da4b6200f2753cc34e55787c",
+    "assets/femc/equinox/art/trips/school/haechan-walk-5.webp": "0af1d23cfbf830c93b1ad04ffefe7d7d5b471220581f71a7164d674afad68e8e"
+   },
+   "placement": "Equinox art 56A-HAE1, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.people.haechan.walk); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eq-trip-school-haechan-night.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "f3a2020e2997be061352f69a4d4e3593451fbe7a4d39d067d287e9eca3cdf17a",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/haechan-night-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/haechan-night-0.webp": "5c7a07af846414c0842023ca1c01b30d8ecd0f2f8592caea73aedc10387b1680",
+    "assets/femc/equinox/art/trips/school/haechan-night-1.webp": "30688abc4683a277a2ed1ab63bcd5673dc181d76fb2391488acde50fb3392b5b",
+    "assets/femc/equinox/art/trips/school/haechan-night-2.webp": "01ae52aa450f03657f614d028286153cc25cebb4eb83e4f71635fb789e3e993b",
+    "assets/femc/equinox/art/trips/school/haechan-night-3.webp": "e4130b630edd1a4fd843200b4463ea93fddccd3f7e13b900b03f64362d026fa4",
+    "assets/femc/equinox/art/trips/school/haechan-night-4.webp": "d32e10eb98c2bf1517d0ceeb3c7169fb05e5c939a71a871267d1339b99f98077",
+    "assets/femc/equinox/art/trips/school/haechan-night-5.webp": "1f9cbaddac33ab1dc14ed958900285a5b64df72f31456bd3be2230e17ceb52ae"
+   },
+   "placement": "Equinox art 56A-HAE2, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.people.haechan.night); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eq-trip-school-haechan-pillow.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "4eee7bd1b6c2d4a62a1d1feb90ee95565adca5ae7260a9ecf141e4d71b403973",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/haechan-pillow-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/haechan-pillow-0.webp": "dad010b82dfcc8ece06ff113a0585bcbb20cb713f0030a7d8ef3e4bd80b91181",
+    "assets/femc/equinox/art/trips/school/haechan-pillow-1.webp": "3238857c1d0b210c29ee9bc560d2e1a9dc2dfb993a44abdaa83e9aa1b5e90851",
+    "assets/femc/equinox/art/trips/school/haechan-pillow-2.webp": "20c8189b6dfd0dc34fc44643a5a78a20f70ae8ab1269eb7e30077598108181ad",
+    "assets/femc/equinox/art/trips/school/haechan-pillow-3.webp": "805117bda7072e273b462af6845e4dbad633aa6d2a637f3368ccf0045376da77",
+    "assets/femc/equinox/art/trips/school/haechan-pillow-4.webp": "4bd031c9fda9be7a660e69602ee7bbf95e7ff79c1847ed3e4338d3fc6d22fdd4",
+    "assets/femc/equinox/art/trips/school/haechan-pillow-5.webp": "43ebb497be1bf8777bb82b819e193df6494fa9359e6b69102c12fb1d6d8165eb"
+   },
+   "placement": "Equinox art 56A-HAE3, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.people.haechan.pillow); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eq-trip-school-haechan-sneak.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "587c490f464ffff534b15153d6511b4afff1c8599d6625c585d412feb5484836",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/haechan-sneak-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/haechan-sneak-0.webp": "d4714ff3505558735a3501f321936d8090e20c17eba6d7eef7c7267b40029d35",
+    "assets/femc/equinox/art/trips/school/haechan-sneak-1.webp": "b5372ce7a7f0755495f8d475a4f84fb3c72462b84103810afe8dd93e323d546d",
+    "assets/femc/equinox/art/trips/school/haechan-sneak-2.webp": "218c31c0ba84e99b62f3036eb9f396927bcd0a5f072b9dc7ac8c243284e5f17e",
+    "assets/femc/equinox/art/trips/school/haechan-sneak-3.webp": "66407be5f414c35dcdc7dedf89732df3c34981efd1bcc5916757c6f7c8765777",
+    "assets/femc/equinox/art/trips/school/haechan-sneak-4.webp": "390d32a6522418a971b8af76425e8069dad54ede3b546fbbe692ea5dcd87f1a5",
+    "assets/femc/equinox/art/trips/school/haechan-sneak-5.webp": "4fe07109508a5dbf6981b208ff8e2753f244f1e1b1b64473db4692f3442eeba8"
+   },
+   "placement": "Equinox art 56A-HAE4, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.people.haechan.sneak); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eq-trip-school-hanni-walk.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "4e4d85a0fae17c0838fa5a9369add710c761e19999a81c65e33b494a7d57627c",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/hanni-walk-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/hanni-walk-0.webp": "ea6d880b35e76092ef734172411fe6ef98ff7fabbe56a1d960629d6ca66be2d8",
+    "assets/femc/equinox/art/trips/school/hanni-walk-1.webp": "ab26b6b8b3615afd71a59bc59c1f0ee3f454b574258434abc061217776341327",
+    "assets/femc/equinox/art/trips/school/hanni-walk-2.webp": "68ab3920c6d2e0f454da3cf61f2f3d6e994e57cc7af247efcc65d5886ea5f15e",
+    "assets/femc/equinox/art/trips/school/hanni-walk-3.webp": "d3dee3607eb7df1b429954dccfb57f83921f24f23646e608e25320c72726e7b7",
+    "assets/femc/equinox/art/trips/school/hanni-walk-4.webp": "8791a565b76fb65ba54fd9eaa6def74bef1d929b3c82b95f31287faecd580a4a",
+    "assets/femc/equinox/art/trips/school/hanni-walk-5.webp": "4f9813eedb8889e0f6a2f10cfae0f44b298ab9dc94fce1d08c5b330781b08137"
+   },
+   "placement": "Equinox art 56A-HAN1, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.people.hanni.walk); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eq-trip-school-hanni-night.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "ee7299a3aaf67a333e89b5db74ce245c98800dde406d5920bc68504a013f342d",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/hanni-night-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/hanni-night-0.webp": "d5a6a0413e5d9f947ba9d704608db2656b541a3d6cf2fc8c4cba96def42f2fb6",
+    "assets/femc/equinox/art/trips/school/hanni-night-1.webp": "f827133e6ae602492463cbffee89b91c3270b0064819e3a66fd5936798195990",
+    "assets/femc/equinox/art/trips/school/hanni-night-2.webp": "e187c7749b420bd5ed339c540e767c35252941bfc85e7bef56e2623bf1415d02",
+    "assets/femc/equinox/art/trips/school/hanni-night-3.webp": "3d96355b025aac6ee4c2640e9c1db29842b6e8de1a5163a1ff8fc983f49cfdd5",
+    "assets/femc/equinox/art/trips/school/hanni-night-4.webp": "59843ec9e202b71025402d094f590c84eb58ec66cc664da2b7995222f605a139",
+    "assets/femc/equinox/art/trips/school/hanni-night-5.webp": "d2d632f0a0ef46ade35f58ababe771da1752e3317d26e30da39bf6ac20472a30"
+   },
+   "placement": "Equinox art 56A-HAN2, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.people.hanni.night); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eq-trip-school-hanni-pillow.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "45c69ea8e6e66ee0b446528c0be0781ad411ddfdcd2c2a4c5165d0319fead4e2",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/hanni-pillow-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/hanni-pillow-0.webp": "b02d6e79894ff691423cfdb070f6af3d86d54586cabc09b9182da5e3505c7a19",
+    "assets/femc/equinox/art/trips/school/hanni-pillow-1.webp": "52b63339b9c2912a84f340f8f319d47490eb94cb4d803a0a5f612dad80ecd722",
+    "assets/femc/equinox/art/trips/school/hanni-pillow-2.webp": "832e0831b3a9557ec1572081fdc4c74eb5762742f6f5cbf9848969c5866db8ca",
+    "assets/femc/equinox/art/trips/school/hanni-pillow-3.webp": "5075e0db7d3989a1b91d3e946de27787caa86238d830e0fb1265b6fe07c91443",
+    "assets/femc/equinox/art/trips/school/hanni-pillow-4.webp": "ac44d82e8900a8f704c3d0635872a585f74e8baaf8b307476b00697350ffb304",
+    "assets/femc/equinox/art/trips/school/hanni-pillow-5.webp": "251f00e38203ca7de5dd5cc36de253500b4fe8fbe4243e5912031ca5463a86fa"
+   },
+   "placement": "Equinox art 56A-HAN3, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.people.hanni.pillow); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eq-trip-school-jihoon-walk.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "eb830dd5cb2b347bd3d9c51006bdd328381acc2fdca637aa78b64c27dc2409bb",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/jihoon-walk-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/jihoon-walk-0.webp": "bd27ed517d55460f705aa98f152a661f03dc04add0f15964e0e4fafcc53c9714",
+    "assets/femc/equinox/art/trips/school/jihoon-walk-1.webp": "b70ba007b84991a746965b5debd0e60c2d56233e946fa1417dfb74cf6b901178",
+    "assets/femc/equinox/art/trips/school/jihoon-walk-2.webp": "9bb3ad3079a9760b0adb60c5f1ab841386e0cd327d154cb3cda1a75b2af334d7",
+    "assets/femc/equinox/art/trips/school/jihoon-walk-3.webp": "8f58442f3f5d9fc276860190781fc15bd47123ebf5d2dcd7bc90acbe85520a41",
+    "assets/femc/equinox/art/trips/school/jihoon-walk-4.webp": "d65f280c2f11540814f4a82f8cc946da064599f7e358ae9947d5fe3c493387b5",
+    "assets/femc/equinox/art/trips/school/jihoon-walk-5.webp": "84a2f102d904e3144a026f29c5e99652481c6d1d3a71022ccaf5a4268f7763f4"
+   },
+   "placement": "Equinox art 56A-JIH1, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.people.jihoon.walk); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eq-trip-school-jihoon-night.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "90ded62eedd4633afad26f5bfc50faf803a2a0802b2bb5e31686abb916467548",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/jihoon-night-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/jihoon-night-0.webp": "f96f57c3eb56634be5f552bda151c914f0c57672b6c71a1ac7b63ac276ef0e87",
+    "assets/femc/equinox/art/trips/school/jihoon-night-1.webp": "8062dd2ea0b85eeaae969df03e3312c6d88633f1d7f8e383668e0229f2a40c0a",
+    "assets/femc/equinox/art/trips/school/jihoon-night-2.webp": "7f21479bb927f812eca21adb104186a95d07992d895620c65dcc8cf4dbe9502b",
+    "assets/femc/equinox/art/trips/school/jihoon-night-3.webp": "09ac32264efaa102a4e3451a8c84836191fafe0be4c44e2abb401401abb919bb",
+    "assets/femc/equinox/art/trips/school/jihoon-night-4.webp": "0af940251bab6217293579f4f35b3def0087d00f43f64477e025b7d8fb7aa1e7",
+    "assets/femc/equinox/art/trips/school/jihoon-night-5.webp": "904039816108085db5e5cf54ae6ff50535b2b852c5e9abfa20dc59126d30c2c2"
+   },
+   "placement": "Equinox art 56A-JIH2, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.people.jihoon.night); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eq-trip-school-jungwon-walk.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "5eaf693a9c0d44faa3c159e580910edbbab70c6f2cf927563f92bcf7f3aa8ff0",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/jungwon-walk-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/jungwon-walk-0.webp": "e43c2a9b6eeb620a24b0acd436f06ce6ffdc0587ba9fe8bafd2085acd28bc71c",
+    "assets/femc/equinox/art/trips/school/jungwon-walk-1.webp": "015cc81f6c6f9b36b5e51423dd2d34c3f4b8345df56f5b27f397f299fea14971",
+    "assets/femc/equinox/art/trips/school/jungwon-walk-2.webp": "8b5559e35928cd608559a5c79289a485d6ac44235fe348ff3a35f4480f432cc7",
+    "assets/femc/equinox/art/trips/school/jungwon-walk-3.webp": "4d17e0e03f60f99ef86f27c1bc53e19b617e365ad080a97aa79ba8ed4909d441",
+    "assets/femc/equinox/art/trips/school/jungwon-walk-4.webp": "61b94b80d0183609c5ac6d9b5b9f08a7c1cde872d262e9388449b9ad4744ba49",
+    "assets/femc/equinox/art/trips/school/jungwon-walk-5.webp": "e78394f589db040ee6d7e752a52cd2fde074a69e3f505f930e0bbe935a0ff250"
+   },
+   "placement": "Equinox art 56A-JUN1, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.people.jungwon.walk); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eq-trip-school-jungwon-night.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "07818870fdd413711088c28c7de73f59c1cd9894423e0be137d55e58de2e5346",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/jungwon-night-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/jungwon-night-0.webp": "0dc3aab51419387fa2231dc2d3f078ec37a3dcd1aa92a06517348d7c77ee87b5",
+    "assets/femc/equinox/art/trips/school/jungwon-night-1.webp": "c2e0cdb4e4358350cbcc73f7e366b7ce29a76a8bc4aefb2483cd842d04213199",
+    "assets/femc/equinox/art/trips/school/jungwon-night-2.webp": "758755a2e67074fc1b258de8448ce54f9833a9ecb6b230e3c6d99f19df666174",
+    "assets/femc/equinox/art/trips/school/jungwon-night-3.webp": "a4e9b7bc3594025a90e64e46d83d3daf8b1ff30383f2388a8b960006563a98fe",
+    "assets/femc/equinox/art/trips/school/jungwon-night-4.webp": "df3224a61a2f86e55c3c91c6a9718bfacfaacbaea5983540bab64b45101ad762",
+    "assets/femc/equinox/art/trips/school/jungwon-night-5.webp": "a3b7fa6b7c442169a1929005f3b8ccbba6548c2b2c92020eb739173fd1a74b09"
+   },
+   "placement": "Equinox art 56A-JUN2, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.people.jungwon.night); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eq-trip-school-minji-walk.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "cc2ed5719aadd417df8e1bf4a6be26665b991489d23cd2f6c6206a30cd540521",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/minji-walk-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/minji-walk-0.webp": "6b1aaabb6a0cea56a12ce0e569bffc4a9c1eb3b6dbfc8d19c812cfb449a50103",
+    "assets/femc/equinox/art/trips/school/minji-walk-1.webp": "06ee6c893d082bde2041ee413412d4a0abc0c94b72321698934b2e5a535ae011",
+    "assets/femc/equinox/art/trips/school/minji-walk-2.webp": "a8e5c22b1e5b439e7b53e0a96f0aaa548d0dc269e39a65333090504a90ff96b6",
+    "assets/femc/equinox/art/trips/school/minji-walk-3.webp": "4e08490fd0149352e8068a37898d1b418a408231726e998c42c0fa1e341bdafe",
+    "assets/femc/equinox/art/trips/school/minji-walk-4.webp": "e3d775536c57b5a7fc46f4ef66239e6eeb13ca926ae2e63e3f2327622682fb45",
+    "assets/femc/equinox/art/trips/school/minji-walk-5.webp": "71321c5a1aec5f220a57aaa6b3ad85f0fe83fe7f3d4f4df444ced40588c172ef"
+   },
+   "placement": "Equinox art 56A-MIN1, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.people.minji.walk); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eq-trip-school-minji-night.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "8ef08f1f7a449be11038bb7f26a916b737ea44fe054aba13e40f97be4aae950f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/minji-night-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/minji-night-0.webp": "b7994c170d63421d77e7acd1ccb6de9e40edf3f24746ce5e8c261fa720273652",
+    "assets/femc/equinox/art/trips/school/minji-night-1.webp": "5dbfaab1937fbcd85d1c06561bf1acb54db1b7df4e4943056bbf295def326231",
+    "assets/femc/equinox/art/trips/school/minji-night-2.webp": "66ed434242a05ee8ea48113b9013ca45896b0e0c3456263e2d9d1bf67fb3178c",
+    "assets/femc/equinox/art/trips/school/minji-night-3.webp": "4c0da67d8ffff0bedc714aad9e8086df716238cfa6ec6b0bad4a11e82170cb9f",
+    "assets/femc/equinox/art/trips/school/minji-night-4.webp": "31e5f71722dac1df2b5add058472c80187a765037c12a150140ba566b1cc5f5e",
+    "assets/femc/equinox/art/trips/school/minji-night-5.webp": "529c590ae655e53ef3a7408a2fc539fad949d21de90236b1a14b76b7e1685307"
+   },
+   "placement": "Equinox art 56A-MIN2, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.people.minji.night); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eq-trip-school-minji-pillow.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "70cd5778763652560ebeedede61aa86d4c916c3516fb118d8032ecac38d4a835",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/minji-pillow-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/minji-pillow-0.webp": "b629706aa5c7bedde7c5a3eb505b68815f4bb6542cf87d1e6de9443c37598bdf",
+    "assets/femc/equinox/art/trips/school/minji-pillow-1.webp": "c62a3c651d35e184ccff1150e36ec88c5846a70c0e586645da90e220b4c7345e",
+    "assets/femc/equinox/art/trips/school/minji-pillow-2.webp": "f8ff687b6daf7856ac1874c5a187bddbf65136d60f069b761a3d71daa561d63a",
+    "assets/femc/equinox/art/trips/school/minji-pillow-3.webp": "0ce637a717d80d928f7b833191e2036c79416bf3bc81bc0b22c4d37e3a513c75",
+    "assets/femc/equinox/art/trips/school/minji-pillow-4.webp": "c18714d525687ffbf3e75ef7600fb7655a0557a52924619f9acbfcb22720e094",
+    "assets/femc/equinox/art/trips/school/minji-pillow-5.webp": "5c3e481d15a4dbd40282bbaea162a16413853d000b291e162194839a2559e3c3"
+   },
+   "placement": "Equinox art 56A-MIN3, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.people.minji.pillow); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eq-trip-school-hanni-sneak.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "3ac4abb3f8d25e44f162788d69c34de7125c68970ffe36d5db1b8fd9005dd777",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/hanni-sneak-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/hanni-sneak-0.webp": "d7f48f8d39c65b30f0816f7eaa686312e2543369059c3b0abd3d0ea1e0620460",
+    "assets/femc/equinox/art/trips/school/hanni-sneak-1.webp": "25b3a3fb01d0dbf7f72e35adc18adf61f80718c08faddf0d78c9b37fb13162ec",
+    "assets/femc/equinox/art/trips/school/hanni-sneak-2.webp": "b7675bf98062ff32cc6f906efbf0a3feb85c24cf0b6c6ceda1d33b07ae7ae80c",
+    "assets/femc/equinox/art/trips/school/hanni-sneak-3.webp": "5e64d865055185f3cccdd02fcaccf7aa57bed03ec7dca6d4dd09b972b1734e7e",
+    "assets/femc/equinox/art/trips/school/hanni-sneak-4.webp": "52181baba92d98d5507c2dd2638d027364b03b66a11f87405175a9d0881fab2b",
+    "assets/femc/equinox/art/trips/school/hanni-sneak-5.webp": "0dbb1bb9d0ba341a772b0c369805614296438a71f061a484b9ca7b5063c2195f"
+   },
+   "placement": "Equinox art 56A-HAN4, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.people.hanni.sneak); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eq-trip-school-hyein-walk.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "c4ed7559c8d9f12f79cab05b6bd57da1edd78382c36835cb9b702f56f8002634",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/hyein-walk-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/hyein-walk-0.webp": "699f9a26a0f4039305f2190d79288a825307fcbe2b7c71546673f997bcbf6ed7",
+    "assets/femc/equinox/art/trips/school/hyein-walk-1.webp": "640f7bc753a585a64acc7e56ef143d61984d86db8090647ad027a7e2157dba8a",
+    "assets/femc/equinox/art/trips/school/hyein-walk-2.webp": "5c8cc6713f5734d950aa1398759da0a6f185099b6ce9df56bee35fdfc2e09222",
+    "assets/femc/equinox/art/trips/school/hyein-walk-3.webp": "74b1094965fb3c5ee983529206f424a880208dc2f73055a8cd20a1d414f1248e",
+    "assets/femc/equinox/art/trips/school/hyein-walk-4.webp": "f4ac6658d4f7840d0b7d5f5cbe9e41599d80f14044c913ee812f7a17f4db872b",
+    "assets/femc/equinox/art/trips/school/hyein-walk-5.webp": "51782c7916959b08be908314225182fbc54b156234f6040da2f9c9fa13f91a35"
+   },
+   "placement": "Equinox art 56A-HYE1, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.people.hyein.walk); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eq-trip-school-hyein-night.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "b4d363829ddd90de993f53f7b1d0ad7b24a3e1a78ce4a27b5920dd52fa317138",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/hyein-night-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/hyein-night-0.webp": "d623f795b363be54f575a64170f1d917a0378cf9a5620021a808adb9e70e864e",
+    "assets/femc/equinox/art/trips/school/hyein-night-1.webp": "a35906fc420a0a623aedefa752593f214f0493195b4ac48387f06aaf1afd6061",
+    "assets/femc/equinox/art/trips/school/hyein-night-2.webp": "46fb90860f6e025ba68d7c0218dda341ef149e7d95ee982f70060f5f92f239de",
+    "assets/femc/equinox/art/trips/school/hyein-night-3.webp": "283c6d2f8f77e0d41a7470280122a6ba3c1264efaff5c1bf776660a655e2b4fa",
+    "assets/femc/equinox/art/trips/school/hyein-night-4.webp": "eeacc7be8e2020b735e8dc51d70aabd559fd93ca0aabdab4c0c585625182b13e",
+    "assets/femc/equinox/art/trips/school/hyein-night-5.webp": "fac65b56568593f80145c2b90d7f891f617f392213015e67d384d052b7062fc2"
+   },
+   "placement": "Equinox art 56A-HYE2, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.people.hyein.night); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eq-trip-school-hyein-pillow.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "e45b766ffe5d0e84c64261b2fc564b3fee8b063cbc50319b0ee8dde885c78cf3",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/hyein-pillow-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/hyein-pillow-0.webp": "446a9b47d166fe0abe55ce54026a7a101ba782608908e5095e49948ea6d92c59",
+    "assets/femc/equinox/art/trips/school/hyein-pillow-1.webp": "2b6929b87f936a6a54f5dc3df457020d21f1c61fb32458c0110c1426f2de8faa",
+    "assets/femc/equinox/art/trips/school/hyein-pillow-2.webp": "44049ed4e51424a223295a8b9c4359b2d9444012011984d583d216cf75f3aa15",
+    "assets/femc/equinox/art/trips/school/hyein-pillow-3.webp": "5ec8a5f12a9878ab334bdf52c715d65e3152443b69e1810538a32314a50d2c61",
+    "assets/femc/equinox/art/trips/school/hyein-pillow-4.webp": "436403c4e8f59b27f5b2085b025acd03d6d19592c2e2f4ed204677d5f4ca6aed",
+    "assets/femc/equinox/art/trips/school/hyein-pillow-5.webp": "0c1ad7c0f138c11b13c926a975788d7d0ba202080f233a3f556cb43ac2fe706e"
+   },
+   "placement": "Equinox art 56A-HYE3, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.people.hyein.pillow); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eq-trip-school-hyein-sneak.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "e93237625dd9269cc5fa5ac73d5b1d00a3b911bcd666675a1599c0d96fe2c45f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/hyein-sneak-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/hyein-sneak-0.webp": "ec04e9798dcb8a97f5892f444b6a4c80e9950fb4383b29004d93f276558d9078",
+    "assets/femc/equinox/art/trips/school/hyein-sneak-1.webp": "2dee86889cab10f089d337d13fc61fc6a7f408cb0b88ae4fce7cda3004113643",
+    "assets/femc/equinox/art/trips/school/hyein-sneak-2.webp": "72550137224e3645e7f3576471cc1cbc3333f68f15856a1c64c9a8f13afdf9d2",
+    "assets/femc/equinox/art/trips/school/hyein-sneak-3.webp": "0f47f0a4b1ae466536f06bbbe99780dbb2a79d28bec5a7496cd068a4efc2360f",
+    "assets/femc/equinox/art/trips/school/hyein-sneak-4.webp": "b957468361a4d74b97a6f76c7b5c92e70783524bcc15eae81138c3b2b16db4e7",
+    "assets/femc/equinox/art/trips/school/hyein-sneak-5.webp": "57dec019e9bc222ee480c0b36e21bde88a615992e4b3d0dc3e3154c6e3de2553"
+   },
+   "placement": "Equinox art 56A-HYE4, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.people.hyein.sneak); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eq-trip-school-jihoon-pillow.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "2c8472e53a29abbdb0ed7d17ecc65a4dfa1ddfba03fbdaba5852e214deee9d01",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/jihoon-pillow-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/jihoon-pillow-0.webp": "6d9b48e44864d94dbf9e4249b7128b7a2d3d6c703613b85c3d31dca6fbe8615f",
+    "assets/femc/equinox/art/trips/school/jihoon-pillow-1.webp": "3bfeba00c6adea35316451c092fa69e61e05f666c8cef0b804cdac2eac9cb558",
+    "assets/femc/equinox/art/trips/school/jihoon-pillow-2.webp": "ceef8336bc7a924529082221075e18c1d5577bf80262242c2a8e31cc14621172",
+    "assets/femc/equinox/art/trips/school/jihoon-pillow-3.webp": "822833311bf55256c8a833edcb7497231d06bb436da1d538c5c2aa6ac0aafac4",
+    "assets/femc/equinox/art/trips/school/jihoon-pillow-4.webp": "8957bd509016f6a56244176527f352cb88b03f3751f38789a21311ee2f5de92c",
+    "assets/femc/equinox/art/trips/school/jihoon-pillow-5.webp": "4d30e5f600df57d10a32b647404dcdf465d6f3c21ff3d75d1f599f595f7d417e"
+   },
+   "placement": "Equinox art 56A-JIH3, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.people.jihoon.pillow); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eq-trip-school-jihoon-sneak.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "d17f612ff844c6435d1438a198ad2b69e08cc65d5d648bbfdd69ee0d4a3d2896",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/jihoon-sneak-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/jihoon-sneak-0.webp": "9d3c0d4d5ec8fe3dd3e6101d3738bbcd047a7149840a97700f07bede70955fdf",
+    "assets/femc/equinox/art/trips/school/jihoon-sneak-1.webp": "a597a7838f4320f82e521c0867d3f305c2789d4a7725d4de6c182dbd010c3ee6",
+    "assets/femc/equinox/art/trips/school/jihoon-sneak-2.webp": "ce39e6c10d70df65f1f5a709032b5c2e2a69b010daa62c8cea52e709d89ff948",
+    "assets/femc/equinox/art/trips/school/jihoon-sneak-3.webp": "c84aae5eb025b040a9593ff842981e202afa2ef3676db51fab447185bc062a0a",
+    "assets/femc/equinox/art/trips/school/jihoon-sneak-4.webp": "6cfffc3812181491eff40bbb4638ee870c6aae1695a143b4cd2dbf8201328d08",
+    "assets/femc/equinox/art/trips/school/jihoon-sneak-5.webp": "0147ac7605f5b60843947b8369402c6134b198f3c66619c1f6610caac68c88ae"
+   },
+   "placement": "Equinox art 56A-JIH4, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.people.jihoon.sneak); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
+  },
+  {
+   "batch": 210,
+   "source": "Equinox/eq-trip-school-minji-sneak.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "5f4754b57b82f24c1307b18c11e0dfffad91f19495f8abee37b4294e1758dc4f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/minji-sneak-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/school/minji-sneak-0.webp": "9c1beb6c0da8104ccd0eb210de34546328c73ace5892bd36435fe88b20060115",
+    "assets/femc/equinox/art/trips/school/minji-sneak-1.webp": "879bb40cd9b777278f284e0ef465759f1c04f4dcacfe687ef59422a7595014a2",
+    "assets/femc/equinox/art/trips/school/minji-sneak-2.webp": "91dbe6657630d70d9d09e28f6fb19d33490e4b220daa437f90d41714f44448c9",
+    "assets/femc/equinox/art/trips/school/minji-sneak-3.webp": "08dbf96e91929c10506e8d24596286e7e6e13fb33e5f343e4ece319c82e94922",
+    "assets/femc/equinox/art/trips/school/minji-sneak-4.webp": "ebee16491e04a38544a0e1fc22d3e5beec358784180ef3dd7e9d35e9e6b9d4cc",
+    "assets/femc/equinox/art/trips/school/minji-sneak-5.webp": "21df67f3e75a8701462789279999f4d71ddafcee899d59cfa4124b42ce996e92"
+   },
+   "placement": "Equinox art 56A-MIN4, the school trip to Kyoto; tools/equinox-trip.py, index assets/femc/equinox/art/trips/index.js (EQX_TRIPS school.people.minji.sneak); not wired into the game (the trips wait on the date check and the rest of 56A); shown in mockups/equinox-ideas/trip-school.html (manifest batch 210, Nov 29 2026)"
   }
  ],
  "batch1Validation": {
@@ -64816,6 +65891,23 @@
    "new tools/equinox-umbrella.py (imports tools/equinox-walk.py: grid cuts, body, place / compose, preview): people scaled to Solar's Well walk by her hairpin-to-feet (452 walk px); props / fx kept native with sc (umbrella canopy = the A walk's canopy width)",
    "contact sheets checked by eye: every people sheet beside Solar's Well walk at walk scale (hairpin lines agree), ground lines, far layers rolled half a width (no visible seam), the canopy fx over the umbrella; no PIN_FIX needed",
    "jsc checkSyntax umbrella/index.js and the umbrella-walk.html script; not pane-tested (lead)"
+  ]
+ },
+ "batch209Validation": {
+  "checks": [
+   "15 PNGs saved Nov 29 evening at the top of Femc Mode Images/Equinox (eqx-sento-*, eqx-fusion-*, eqx-echo-card-back; none in the manifest by sha256); all 15 integrated (EQUINOX-ART-TODO 50A-50F, 52A-52H; 52B in two versions, both used at random per Kat's ruling); sources untouched",
+   "each checked by eye against its entry (contact sheets for the six fusion sheets as cut); Photoshop notes in EQUINOX-ART-WIRING 50 / 52",
+   "bg / cg: RGB WebP q86 method 6, native 1672 x 941; props / fx: WebP q90 alpha method 6 (tools/equinox-fusion.py; milk trimmed to 640 tall)",
+   "jsc checkSyntax bathwall.js, fusion-rite.js, the umbrella-walk.html script; tools/femc-check-scenes.py OK; not pane-tested (lead)"
+  ]
+ },
+ "batch210Validation": {
+  "checks": [
+   "47 PNGs saved Nov 29 19:28-20:45 in Femc Mode Images/Equinox (eqx-trip-school-* / eq-trip-school-*; none in the manifest by sha256); all 47 integrated (EQUINOX-ART-TODO 56A-BG1-3, BG5-12, BG14, BG16-18, BG20, CG1-5, SOL1-4, HAE1-4, HAN1-4, HYE1-4, JIH1-4, MIN1-4, JUN1-2); Kat's files untouched",
+   "new tools/equinox-trip.py (imports equinox-walk.py and equinox-umbrella.py): backgrounds -> bg/ and CGs -> cg/ (RGB q86 method 6, native 1672 x 941); corridor far layer (RGB q86, seam diff 1.8 vs 3.1 inside) and floor strip (cropped; index top = the walking surface under the slippers) -> equinox/art/trips/school/; sheets in walk px: Solar by hairpin to feet vs her Well walk (452), others' walks by head-to-heel vs their Well walk fig, their other sheets by standing cells vs that trip walk",
+   "alpha checked on every sheet: Hyein's pillow-fight sheet had a faint near-white haze (alpha up to ~14) over 74% of the picture; every other sheet had only alpha 1-3 specks around the figures; the tool clears everything more than 6 px from the drawing in its own copy (clean()); no floor shadows, no solid / checkerboard fills",
+   "every picture looked at against its entry; contact sheets checked by eye (every sheet over its ground line and beside Solar's Well walk at walk scale; far layer and floor rolled half a width, no visible seam); no SCALE_FIX needed",
+   "jsc checkSyntax trips/index.js, trip.js and the trip-school.html script; not pane-tested (lead)"
   ]
  }
 }

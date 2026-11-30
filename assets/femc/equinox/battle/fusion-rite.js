@@ -137,6 +137,32 @@
       new Promise(res => setTimeout(res, 700))
     ]);
   }
+  /* Kat's pictures (EQUINOX-ART-TODO 52, art batch 209; cut by tools/equinox-fusion.py into equinox/art/fusion/). Every piece
+     is optional: a picture that hasn't loaded by the time the rite starts leaves the drawn version in place.
+       needle-1 the needle (threaded)   needle-2 slack curl (Let go)   needle-3 taut thread   needle-4 knot   needle-5 the seam
+       snap-v1-0..5 / snap-v2-0..5 the thread snapping (Kat's two versions, Nov 29: "we can use both versions interchangeably",
+         so each snap picks one at random)
+       basin / basin-wrong (the water gone black)   ripples-0..5   drops-0..5 (0 drop, 1 drip, 3 crown splash, 4 wide splash,
+         5 bubbles)   embers-0..5 (0 burst, 1 ring, 2 rising, 3 big embers, 4 ash, 5 shaft of light)   card-back */
+  const ART_DIR = 'assets/femc/equinox/art/fusion/';
+  const artUrl = n => `${(G() && G().base) || ''}${ART_DIR}${n}.webp`;
+  const ART_OK = {};
+  const has = n => ART_OK[n] === true;
+  function artLoad(names) {
+    const one = n => new Promise(res => {
+      if (ART_OK[n] !== undefined && ART_OK[n] !== null) return res();
+      const im = new Image(); im.onload = () => { ART_OK[n] = true; res(); }; im.onerror = () => { ART_OK[n] = false; res(); };
+      ART_OK[n] = null; im.src = artUrl(n);
+    });
+    return Promise.race([Promise.all(names.map(one)), new Promise(res => setTimeout(res, 700))]);
+  }
+  const frames = (k, list) => list.map(i => `${k}-${i}`);
+  function artFor(job) {
+    const fx = frames('embers', [0, 1, 2, 3, 4, 5]);
+    if (job.style === 'water') return fx.concat('basin', 'basin-wrong', frames('ripples', [1, 2, 5]), frames('drops', [0, 1, 3, 4, 5]));
+    return fx.concat('card-back', frames('needle', [1, 2, 3, 4, 5]), job.acc ? frames('snap-v1', [1, 2, 3, 4, 5]).concat(frames('snap-v2', [1, 2, 3, 4, 5])) : []);
+  }
+
   function cardHtml(id, lvl, kick, cls = '') {
     const x = X.byId(id); if (!x) return '';
     return `<div class="fr-card ${cls}" data-id="${esc(id)}"><div class="fr-face">${X.cardHtml(id, { cls: 'fr-pic' })}<i class="fr-sheen"></i></div><small>${esc(kick)}</small><b>${esc(x.name)}</b><em>Lv ${lvl}</em></div>`;
@@ -227,15 +253,18 @@
       <img class="fr-liz" alt="" src="${esc(face('neutral') || '')}">
       <div class="fr-say" aria-live="polite"><b>Elizabeth</b><span></span></div>
       <div class="fr-shake"><div class="fr-stage">
-        <div class="fr-basin" aria-hidden="true"><i class="fr-rim"></i><i class="fr-surf"></i><i class="fr-ring r1"></i><i class="fr-ring r2"></i><i class="fr-ring r3"></i><i class="fr-glint"></i><i class="fr-black"></i></div>
+        <div class="fr-fx fr-fxb"></div>
+        <div class="fr-basin" aria-hidden="true"><img class="fr-art fr-bimg" alt="" data-art="basin"><img class="fr-art fr-bimg w" alt="" data-art="basin-wrong"><i class="fr-rim"></i><i class="fr-surf"></i><i class="fr-ring r1"></i><i class="fr-ring r2"></i><i class="fr-ring r3"></i><i class="fr-glint"></i><i class="fr-black"></i></div>
         <div class="fr-well">${cardHtml(job.a.id, job.a.lvl, kickA, 'fr-a')}${cardHtml(job.b.id, job.b.lvl, kickB, 'fr-b')}
         <svg class="fr-thread" viewBox="0 0 60 140" preserveAspectRatio="none" aria-hidden="true">
           <path class="fr-th glow" pathLength="1" d="M${zig.join(' L')}"/><path class="fr-th" pathLength="1" d="M${zig.join(' L')}"/>
           <g class="fr-snapA"><path class="fr-th cut" d="M${zig.slice(0, 5).join(' L')}"/></g><g class="fr-snapB"><path class="fr-th cut" d="M${zig.slice(4).join(' L')}"/></g>
         </svg>
-        <svg class="fr-needle" viewBox="0 0 12 60" aria-hidden="true"><path d="M6 0 L7.4 46 Q6 60 6 60 Q6 60 4.6 46 Z" class="n"/><ellipse cx="6" cy="9" rx="1.1" ry="3.2" class="eye"/></svg>
-        <div class="fr-resw">${cardHtml(out.id, out.lvl, job.acc ? 'Something else' : 'New Echo', 'fr-res')}
+        <img class="fr-art fr-taut" alt="" data-art="needle-3">
+        <div class="fr-needle" aria-hidden="true"><svg viewBox="0 0 12 60"><path d="M6 0 L7.4 46 Q6 60 6 60 Q6 60 4.6 46 Z" class="n"/><ellipse cx="6" cy="9" rx="1.1" ry="3.2" class="eye"/></svg><img class="fr-art" alt="" data-art="needle-1"></div>
+        <div class="fr-resw">${cardHtml(out.id, out.lvl, job.acc ? 'Something else' : 'New Echo', 'fr-res')}<i class="fr-back"></i>
           <svg class="fr-seam" viewBox="0 0 20 140" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M10 4 L10 132"/><path class="x" pathLength="1" d="${Array.from({ length: 9 }, (_, i) => `M5 ${10 + i * 14} L15 ${16 + i * 14}`).join(' ')}"/></svg>
+          <img class="fr-art fr-seamimg" alt="" data-art="needle-5">
           <i class="fr-wet"></i></div></div>
         <i class="fr-lip" aria-hidden="true"></i>
         <i class="fr-burst"></i><div class="fr-fx"></div>
@@ -245,7 +274,12 @@
       <div class="fr-foot"><button type="button" class="fr-short" hidden aria-pressed="${short}">Short version · ${short ? 'on' : 'off'}</button><span class="fr-hint">Tap to skip</span></div>`;
     const $ = q => el.querySelector(q);
     const ca = $('.fr-a'), cb = $('.fr-b'), res = $('.fr-res'), resw = $('.fr-resw'), stage = $('.fr-stage'), shaker = $('.fr-shake');
-    const liz = $('.fr-liz'), sayEl = $('.fr-say'), fx = $('.fr-fx');
+    const liz = $('.fr-liz'), sayEl = $('.fr-say'), fx = $('.fr-fx:not(.fr-fxb)'), fxb = $('.fr-fxb');
+    // Kat's art: each picture that loaded marks the overlay `a-<name>` (fusion-rite.css swaps the drawn piece for it).
+    const ART = artFor(job), snapV = Math.random() < .5 ? 'snap-v1' : 'snap-v2';
+    el.querySelectorAll('img[data-art]').forEach(im => { if (ART.includes(im.dataset.art)) im.src = artUrl(im.dataset.art); });
+    ['card-back', 'ripples-1', 'ripples-2', 'ripples-5', 'drops-0', 'drops-5', 'embers-0', 'embers-4'].forEach(n => { if (ART.includes(n)) el.style.setProperty(`--fa-${n}`, `url("${artUrl(n)}")`); });
+    const artify = () => ART.forEach(n => el.classList.toggle(`a-${n}`, has(n)));
     const setFace = f => { const u = face(f); if (u && liz.getAttribute('src') !== u) { liz.classList.remove('react'); void liz.offsetWidth; liz.src = u; liz.classList.add('react'); } };
     const say = t => { if (!t) return; sayEl.querySelector('span').textContent = t; sayEl.classList.remove('on'); void sayEl.offsetWidth; sayEl.classList.add('on'); };
     const n = (mem().n || 0) + 1;
@@ -269,6 +303,26 @@
         const a = an(p, [{ transform: `translate(${x}px,${y}px) scale(${.6 + Math.random() * .8})`, opacity: 0 }, { opacity: 1, offset: .15 }, { transform: `translate(${x + dx}px,${y + dy}px) scale(.2)`, opacity: 0 }], { duration: dur * (.7 + Math.random() * .6), delay: Math.random() * 220, easing: 'cubic-bezier(.2,.6,.4,1)', fill: 'forwards' });
         if (a) a.onfinish = () => p.remove(); else p.remove();
       }
+    }
+    // One of Kat's pictures as a one-shot sprite, centred on (x, y) in the stage's pixels, w px wide (nothing without the art).
+    function spr(name, x, y, w, kf, o = {}, back = false) {
+      if (stillNow || !has(name)) return null;
+      const im = doc.createElement('img'); im.className = 'fr-spr'; im.alt = ''; im.src = artUrl(name);
+      im.style.cssText = `left:${x}px;top:${y}px;width:${w}px`;
+      (back ? fxb : fx).appendChild(im);
+      const a = an(im, kf, Object.assign({ fill: 'forwards', easing: 'ease-out' }, o));
+      if (a) a.onfinish = () => im.remove(); else im.remove();
+      return im;
+    }
+    // The snap (thread accidents): Kat's frames 1-5 of one of her two versions, picked at random, across the join.
+    function snapArt(x, y) {
+      const v = [snapV, snapV === 'snap-v1' ? 'snap-v2' : 'snap-v1'].find(s => has(`${s}-1`) && has(`${s}-5`));
+      if (!v) return false;
+      const r = 'rotate(90deg)';
+      const im = spr(`${v}-1`, x, y, cw * 1.3, [{ transform: r, opacity: 1 }, { transform: r, opacity: 1, offset: .8 }, { transform: `${r} translateY(6px)`, opacity: 0 }], { duration: 1800, easing: 'linear' });
+      if (!im) return false;
+      [[2, 130], [3, 300], [4, 620], [5, 1000]].forEach(([k, ms]) => later(ms, () => { if (has(`${v}-${k}`)) im.src = artUrl(`${v}-${k}`); }));
+      return true;
     }
     const bob = (c, dir) => an(c, [{ transform: `translate(${dir * gap}px,-6px) rotate(${dir * 3}deg)` }, { transform: `translate(${dir * gap}px,6px) rotate(${dir * 2}deg)` }], { duration: 1500, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' });
 
@@ -295,13 +349,36 @@
         if (!job.acc) for (let i = 0; i < (short ? 4 : 14); i++) later((short ? 300 : 700) + i * 140, drip);
         sparks(short ? 6 : 16, 'splash', b0.width / 2, r0.bottom - b0.top, cw * 1.4, -cw * .35, 700);
         an($('.fr-wet'), [{ opacity: 1 }, { opacity: .25 }], { duration: 3200, delay: 600, easing: 'ease-out', fill: 'forwards' });
+        // Kat's art: the wide splash at the waterline, a shaft of red light up from below, a drip off the new card's edge.
+        const wl = b0.height / 2 + cw * .86;
+        spr('drops-4', b0.width / 2, wl - cw * .12, cw * 1.7, [{ transform: 'scale(.5,.2)', opacity: 1 }, { transform: 'scale(1,1)', opacity: 1, offset: .4 }, { transform: 'scale(1.05,1.1)', opacity: 0 }], { duration: short ? 600 : 1000 });
+        if (!dark) spr('embers-5', b0.width / 2, b0.height / 2, cw * .22, [{ transform: 'scaleY(.2)', opacity: 0 }, { transform: 'scaleY(1)', opacity: .9, offset: .3 }, { transform: 'scaleY(1.1)', opacity: 0 }], { duration: short ? 900 : 1800 }, true);
+        if (!job.acc) later(short ? 300 : 650, () => {
+          const d = spr('drops-1', r0.left - b0.left + r0.width * .62, r0.bottom - b0.top + cw * .17, cw * .3, [{ transform: 'scaleY(0)', opacity: 1 }, { transform: 'scaleY(1)', opacity: 1, offset: .6 }, { transform: 'scaleY(1.05) translateY(8px)', opacity: 0 }], { duration: 1400, easing: 'ease-in' });
+          if (d) d.style.transformOrigin = '50% 0';
+        });
       } else {
-        an(resw, [{ transform: 'rotateY(90deg) scale(.6)', opacity: 0 }, { opacity: 1, offset: .2 }, { transform: 'rotateY(-12deg) scale(1.06)', offset: .7 }, { transform: 'none', opacity: 1 }], { duration: short ? 480 : 950, easing: spring, fill: 'forwards' });
-        if (job.style === 'thread' && !job.acc) later(short ? 200 : 450, () => { resw.classList.add('sewn'); $('.fr-seam').querySelectorAll('path').forEach((pp, i) => an(pp, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: short ? 400 : 900, delay: i * 250, easing: 'ease-out', fill: 'forwards' })); });
+        // With Kat's card back the new card turns over from its back; without it, in from edge-on as before.
+        const flip = job.style === 'thread' && has('card-back'), from = flip ? 'rotateY(180deg) scale(.6)' : 'rotateY(90deg) scale(.6)';
+        if (flip) resw.classList.add('flip');
+        an(resw, [{ transform: from, opacity: 0 }, { opacity: 1, offset: .2 }, { transform: 'rotateY(-12deg) scale(1.06)', offset: .7 }, { transform: 'none', opacity: 1 }], { duration: short ? 480 : 950, easing: spring, fill: 'forwards' });
+        if (job.style === 'thread' && !job.acc) later(short ? 200 : 450, () => {
+          resw.classList.add('sewn');
+          $('.fr-seam').querySelectorAll('path').forEach((pp, i) => an(pp, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: short ? 400 : 900, delay: i * 250, easing: 'ease-out', fill: 'forwards' }));
+          if (has('needle-5')) an($('.fr-seamimg'), [{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)' }], { duration: short ? 500 : 1100, easing: 'ease-out', fill: 'forwards' });
+        });
       }
       if (job.acc && !stillNow && !calmNow) an(res, [{ transform: 'none', opacity: 1 }, { transform: 'translateX(4px) skewX(-6deg)', opacity: .6 }, { transform: 'none', opacity: 1 }], { duration: 160, iterations: 6, delay: 300, easing: 'steps(2)' });
       const b0 = stage.getBoundingClientRect();
       sparks(short ? 8 : 22, job.acc ? 'ash' : 'ember', b0.width / 2, b0.height * .45, cw * 1.6, -cw * 1.1, 1400);
+      // Kat's embers: a ring opening and embers rising, or ash falling when it went wrong.
+      const cx = b0.width / 2, cy = b0.height * .46;
+      if (job.acc) spr('embers-4', cx, cy, cw * 1.3, [{ transform: 'scale(.6) rotate(0deg)', opacity: 0 }, { transform: 'scale(1) rotate(8deg)', opacity: .9, offset: .25 }, { transform: `translateY(${cw * .45}px) scale(1.15) rotate(18deg)`, opacity: 0 }], { duration: 2200 });
+      else {
+        if (!calmNow) spr('embers-1', cx, cy, cw * .8, [{ transform: 'scale(.4)', opacity: .95 }, { transform: 'scale(2.8)', opacity: 0 }], { duration: short ? 600 : 950 });
+        spr('embers-2', cx, cy, cw * 1.5, [{ transform: 'translateY(0) scale(.8)', opacity: 0 }, { opacity: 1, offset: .25 }, { transform: `translateY(${-cw * 1.1}px) scale(1.1)`, opacity: 0 }], { duration: short ? 1000 : 2000, delay: 120 });
+        if (!short) spr('embers-3', cx + cw * .2, cy + cw * .2, cw * .9, [{ transform: 'translateY(0) scaleY(-1)', opacity: 0 }, { opacity: .9, offset: .2 }, { transform: `translateY(${-cw * 1.3}px) scaleY(-1)`, opacity: 0 }], { duration: 1700, delay: 250 });
+      }
     }
     function ending() {
       if (job.acc) return toChoice();
@@ -336,6 +413,7 @@
         // The cards come back: the result sinks or unravels, both Echoes return.
         if (!stillNow) {
           an(resw, [{ transform: 'none', opacity: 1 }, { transform: job.style === 'water' ? `translateY(${cw}px) scaleY(.6)` : 'scaleX(0)', opacity: 0 }], { duration: 600, easing: ease, fill: 'forwards' });
+          if (job.style === 'thread') { const b = stage.getBoundingClientRect(); spr('needle-2', b.width / 2, b.height * .45, cw * .45, [{ transform: 'translateY(0) rotate(0deg)', opacity: 1 }, { transform: `translateY(${cw * .9}px) rotate(-25deg)`, opacity: 0 }], { duration: 1200, delay: 150, easing: 'ease-in' }); }
           [[ca, -1], [cb, 1]].forEach(([c, d]) => { c.style.opacity = ''; an(c, [{ transform: 'translate(0,0) scale(.6)', opacity: 0 }, { transform: `translate(${d * gap}px,0) rotate(${d * 3}deg)`, opacity: 1 }], { duration: 700, delay: 300, easing: spring, fill: 'forwards' }); });
         } else { resw.style.opacity = '0'; ca.style.opacity = cb.style.opacity = '1'; }
         job.commit(false);
@@ -386,7 +464,7 @@
       skip();
     });
 
-    preload([artOf(job.a.id), artOf(job.b.id), artOf(out.id)].concat(FACES.map(face))).then(() => { if (!done) run(); });
+    Promise.all([preload([artOf(job.a.id), artOf(job.b.id), artOf(out.id)].concat(FACES.map(face))), artLoad(ART)]).then(() => { if (!done) { artify(); run(); } });
 
     function run() {
       el.classList.add('go');
@@ -417,6 +495,7 @@
     /* A · the thread: the cards come together, the needle sews down the join, the thread pulls taut, they fold into one. */
     function runThread(t0) {
       const join = cw * .18;
+      let pts = null;
       later(t0 + 500, () => {
         A.forEach(a => { if (a.effect && (a.effect.target === ca || a.effect.target === cb)) a.cancel(); });
         [[ca, -1], [cb, 1]].forEach(([c, d]) => an(c, [{ transform: `translate(${d * gap}px,0) rotate(${d * 3}deg)` }, { transform: `translate(${d * (cw / 2 - join)}px,0) rotate(${d * .6}deg)` }], { duration: 700, easing: spring, fill: 'forwards' }));
@@ -430,7 +509,7 @@
         ths.forEach(pp => an(pp, [{ strokeDashoffset: 1 }, { strokeDashoffset: 1 - stop }], { duration: sewMs * stop, easing: 'linear', fill: 'forwards' }));
         // The needle runs the zigzag (the same points as the thread, in the thread box's pixels).
         const tb = $('.fr-thread').getBoundingClientRect(), sb = stage.getBoundingClientRect(), nd = $('.fr-needle');
-        const pts = zig.map(z => z.split(' ').map(Number)).map(([x, y]) => [tb.left - sb.left + x / 60 * tb.width, tb.top - sb.top + y / 140 * tb.height]);
+        pts = zig.map(z => z.split(' ').map(Number)).map(([x, y]) => [tb.left - sb.left + x / 60 * tb.width, tb.top - sb.top + y / 140 * tb.height]);
         const nUse = job.acc ? 5 : pts.length;
         const kf = pts.slice(0, nUse).map(([x, y], i) => ({ transform: `translate(${x}px,${y}px) rotate(${i % 2 ? -64 : 64}deg)`, opacity: 1 }));
         kf.unshift({ transform: `translate(${pts[0][0] - 40}px,${pts[0][1] - 40}px) rotate(40deg)`, opacity: 0 });
@@ -449,6 +528,7 @@
           an($('.fr-snapA'), [{ transform: 'none', opacity: 1 }, { transform: 'translate(-18px,-30px) rotate(-24deg)', opacity: 0 }], { duration: 700, easing: 'cubic-bezier(.1,.8,.3,1)', fill: 'forwards' });
           an($('.fr-snapB'), [{ transform: 'none', opacity: 1 }, { transform: 'translate(16px,34px) rotate(20deg)', opacity: 0 }], { duration: 700, easing: 'cubic-bezier(.1,.8,.3,1)', fill: 'forwards' });
           an($('.fr-needle'), [{ opacity: 1 }, { transform: 'translate(40px,220px) rotate(200deg)', opacity: 0 }], { duration: 800, easing: 'ease-in', fill: 'forwards', composite: 'add' });
+          if (pts && snapArt(pts[4][0], pts[4][1])) el.classList.add('art-snap');
           setFace('surprised'); say(line('oops-thread', L.oops.thread)); shake(1.6, 520); flash(.6, 300); glitch();
         });
         later(tS + sewMs * .46 + 1300, () => fold(true));
@@ -458,6 +538,9 @@
       later(tS + sewMs, () => {
         el.classList.add('taut');
         an($('.fr-needle'), [{ opacity: 1 }, { opacity: 0, transform: 'translate(0,-40px)' }], { duration: 400, fill: 'forwards', composite: 'add' });
+        // Kat's taut thread lies straight down the join as the zigzag pulls in, and the end is knotted off.
+        if (has('needle-3')) { an($('.fr-taut'), [{ opacity: 0 }, { opacity: 1 }], { duration: 260, fill: 'forwards' }); an($('.fr-thread'), [{ opacity: 1 }, { opacity: .3 }], { duration: 260, fill: 'forwards' }); }
+        if (pts) { const p = pts[pts.length - 1]; spr('needle-4', p[0], p[1], cw * .34, [{ transform: 'scale(.4)', opacity: 0 }, { transform: 'scale(1.1)', opacity: 1, offset: .3 }, { transform: 'scale(1)', opacity: 1, offset: .75 }, { transform: 'scale(.6)', opacity: 0 }], { duration: 1050 }); }
         shake(.5, 260);
       });
       later(tS + sewMs + 450, () => fold(false));
@@ -468,6 +551,7 @@
       const join = cw * .18;
       [[ca, -1], [cb, 1]].forEach(([c, d]) => an(c, [{ transform: `translate(${d * (cw / 2 - join)}px,0)`, opacity: 1 }, { transform: `translate(${d * 6}px,0) scaleX(.5)`, opacity: 1, offset: .6 }, { transform: 'translate(0,0) scaleX(0)', opacity: 0 }], { duration: 600, easing: ease, fill: 'forwards' }));
       an($('.fr-thread'), [{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: 'forwards' });
+      an($('.fr-taut'), [{ opacity: 0 }], { duration: 400, fill: 'forwards' });
       if (dark) el.classList.add('blackout');
     }
 
@@ -489,7 +573,8 @@
       });
       // The surface takes them: rings and bubbles.
       const b0 = () => stage.getBoundingClientRect();
-      later(tS + sinkMs * .45, () => { el.classList.add('ripple'); shake(.35, 240); const b = b0(); sparks(10, 'splash', b.width / 2, b.height * .66, cw * 1.2, -cw * .3, 600); });
+      later(tS + sinkMs * .45, () => { el.classList.add('ripple'); shake(.35, 240); const b = b0(); sparks(10, 'splash', b.width / 2, b.height * .66, cw * 1.2, -cw * .3, 600);
+        spr('drops-3', b.width / 2, b.height / 2 + cw * .62, cw * .95, [{ transform: 'scale(.6,.2)', opacity: 1 }, { transform: 'scale(1,1)', opacity: 1, offset: .45 }, { transform: 'scale(1.05,.9)', opacity: 0 }], { duration: 900 }); });
       for (let i = 0; i < 9; i++) later(tS + sinkMs * .5 + i * 170, () => { const b = b0(); sparks(2, 'bubble', b.width / 2, b.height * .7, cw * 1.1, -cw * .25, 900); });
       if (job.acc) {
         // The water goes black, the light goes red underneath, a glitch; something else is drawn up.
@@ -520,6 +605,9 @@
     });
     const on = b.echo.on && b.echo.list.find(z => z.u === b.echo.on), slot = doc.querySelector('.g-ec-slot .ec-pic');
     if (slot && on && MARK[on.rite]) slot.classList.add(MARK[on.rite]);
+    // Kat's seam picture for the thread mark, once it's known to exist (html.eqx-fr-seam; the drawn stitches otherwise).
+    if (ART_OK['needle-5'] === undefined && doc.querySelector('.eqx-rite-thread')) artLoad(['needle-5']).then(() => setTimeout(() => root.classList.toggle('eqx-fr-seam', has('needle-5')), 800));
+    else if (has('needle-5')) root.classList.add('eqx-fr-seam');
   }
   let q = false;
   const mo = new MutationObserver(() => { if (q) return; q = true; requestAnimationFrame(() => { q = false; try { markAll(); } catch (e) {} }); });

@@ -6,8 +6,8 @@
 <title>One Umbrella Walk</title>
 <!-- DESIGN MOCKUP ONLY (Nov 29 2026). Art batch 208: "One umbrella" (EQUINOX-ART-TODO 49) played with Kat's real art, side-on
      like the Well walk. Haechan's pair (walk A, walk close, B, C, stand, gust, the car, the door), Solar alone (run, open, walk,
-     wait), the street (three far layers, floor, near layer, the props sheet), the props and the effects (fx 1 vs 2 for puddles,
-     car and drips: Kat picks). The rain is drawn in code (grey on an ordinary evening, red only in the Dark Hour). Cut by
+     wait), the street (three far layers, floor, near layer, the props sheet), the props and the effects (fx 1 and 2 for puddles,
+     car and drips: Kat, Nov 29, both used interchangeably; "Mixed (game)", the default, picks one at random each play). The rain is drawn in code (grey on an ordinary evening, red only in the Dark Hour). Cut by
      tools/equinox-umbrella.py into assets/femc/equinox/art/umbrella/ (index.js = window.EQX_UMBRELLA). Not wired into the game:
      only Haechan's pair exists yet. The lines are mood samples written for this page, not story. No audio. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -100,7 +100,7 @@
   <div class="ctrl" id="cFar"><span class="lbl">Street</span>
     <button type="button" data-far="street" aria-pressed="true">Iwatodai street</button><button type="button" data-far="riverside" aria-pressed="false">Riverside</button><button type="button" data-far="shops" aria-pressed="false">Shopping street</button></div>
   <div class="ctrl" id="cFx"><span class="lbl">Effects (puddles, car, drips)</span>
-    <button type="button" data-fxv="v1" aria-pressed="true">Version 1</button><button type="button" data-fxv="v2" aria-pressed="false">Version 2</button>
+    <button type="button" data-fxv="mix" aria-pressed="true">Mixed (game)</button><button type="button" data-fxv="v1" aria-pressed="false">Version 1</button><button type="button" data-fxv="v2" aria-pressed="false">Version 2</button>
     <span class="lbl" style="margin-left:10px">Hour</span>
     <button type="button" data-hour="eve" aria-pressed="true">Evening</button><button type="button" data-hour="dark" aria-pressed="false">Dark Hour</button></div>
 </main>
@@ -122,7 +122,7 @@
   </div>
   <div>
     <h2>What it would take</h2>
-    <p><strong>Art still needed for the game:</strong> the other partners' pair sheets (Jungwon, Minji, Jihoon 8 each; Hanni, Hyein, Yunjin 6 each), their jacket props (Jungwon, Minji, Jihoon), the 13 CGs and the 7 phone photos. Kat's pick of fx version 1 or 2.</p>
+    <p><strong>Art still needed for the game:</strong> the other partners' pair sheets (Jungwon, Minji, Jihoon 8 each; Hanni, Hyein, Yunjin 6 each), their jacket props (Jungwon, Minji, Jihoon), the 13 CGs and the 7 phone photos. (Both fx versions are kept: Kat, Nov 29, "used interchangeably", one picked at random each play.)</p>
     <p class="art">Files: assets/femc/equinox/art/umbrella/ (cut by tools/equinox-umbrella.py; index.js = window.EQX_UMBRELLA). People are cut at the Well walk's scale and drawn like walk.js: ground line 82% down, Solar 38% of the stage height.</p>
   </div>
 </section>
@@ -177,12 +177,15 @@
   /* ── State ── */
   var S;
   function fresh() {
-    S = { mode: S ? S.mode : 'pair', hold: S ? S.hold : 'A', far: S ? S.far : 'street', fxv: S ? S.fxv : 'v1', dark: S ? S.dark : false,
+    S = { mode: S ? S.mode : 'pair', hold: S ? S.hold : 'A', far: S ? S.far : 'street', fxv: S ? S.fxv : 'mix', dark: S ? S.dark : false,
       x: X.start, dir: 1, moving: false, auto: false, keys: {}, t: 0, ft: 0, fr: 0, close: false,
       act: null,        // a held or timed pose: { kind, cells: [..], i, dt, hold, then }
       beat: null,       // 'car' | 'door' | null
       gusted: false, carred: false, door: -1, hWet: 0, sWet: 0, umb: false, ran: 0, wind: 0.18, glare: -1, car: null, splash: null,
       steps: [], started: false, ended: false };
+    // Kat's ruling (Nov 29): both versions of the puddles, the car and the drips are used interchangeably, so in "Mixed (game)"
+    // every play picks one at random: each puddle's rings, each footstep splash, each person's drips, each car.
+    S.pv = PUDDLES.map(pickV); S.dv = [pickV(), pickV()];
     hideLine(); document.getElementById('ch').innerHTML = ''; document.getElementById('end').classList.remove('on'); F.classList.remove('playing');
     paint();
   }
@@ -258,8 +261,10 @@
     if (mirror) cx.scale(-1, 1);
     cx.drawImage(c, -((b[0] + b[2]) / 2) * s, -b[3] * s, e.w * s, e.h * s); cx.restore();
   }
-  function fxE(name) { var e = U.fx[name]; return e && (e.v1 || e.v2) ? (e[S.fxv] || e.v1) : e; }
-  function fxName(name) { var e = U.fx[name]; return 'fx-' + name + (e && (e.v1 || e.v2) ? '-' + S.fxv : ''); }
+  function pickV() { return Math.random() < 0.5 ? 'v1' : 'v2'; }   // read only in "Mixed (game)"; the version buttons override
+  function fxV(v) { return v || (S.fxv === 'mix' ? 'v1' : S.fxv); }
+  function fxE(name, v) { var e = U.fx[name]; return e && (e.v1 || e.v2) ? (e[fxV(v)] || e.v1) : e; }
+  function fxName(name, v) { var e = U.fx[name]; return 'fx-' + name + (e && (e.v1 || e.v2) ? '-' + (e[fxV(v)] ? fxV(v) : 'v1') : ''); }
 
   /* ── Rain, in code ── */
   var drops = [], ticks = [];
@@ -350,7 +355,7 @@
   function step() {
     if (RM()) return;
     var e = fxE('puddles'); if (!e) return;
-    S.steps.push({ t: 0, x: S.x + (Math.random() - 0.5) * SH * 0.3 + S.dir * SH * 0.12 });
+    S.steps.push({ t: 0, x: S.x + (Math.random() - 0.5) * SH * 0.3 + S.dir * SH * 0.12, v: pickV() });
   }
   function draw(dt) {
     cx.setTransform(scale, 0, 0, scale, 0, 0);
@@ -362,11 +367,12 @@
     var fl = U.street.floor;
     if (fl) { var flh = VH * 0.26, flw = fl.w * flh / fl.h; tiled(tint('street-floor', fl.v, 'rgba(12,3,4,.22)'), flw, flh, 1, GY); }
     // puddle ripples (fx puddles cells 3-5, a loop)
-    var pe = fxE('puddles'), pn = fxName('puddles'), k = K();
+    var pe = fxE('puddles'), k = K();
     if (pe) PUDDLES.forEach(function (px, j) {
       var x = px - S.cam; if (x < -200 || x > VW + 200) return;
+      var v = S.fxv === 'mix' ? S.pv[j] : null, e = fxE('puddles', v);
       var c = 3 + (RM() ? 0 : Math.floor(S.t * 5 + j) % 3);
-      fxDraw(pn, pe, c, x, GY + VH * 0.07, pe.sc * k * 1.4, false, 0.85);
+      fxDraw(fxName('puddles', v), e, c, x, GY + VH * 0.07, e.sc * k * 1.4, false, 0.85);
     });
     // street props
     var sp = U.street.props;
@@ -377,7 +383,7 @@
       cx.drawImage(c, x - w / 2, GY + sink - sp.h * s, w, sp.h * s);
     });
     // footstep splashes
-    S.steps.forEach(function (st) { fxDraw(pn, pe, Math.min(2, Math.floor(st.t / 0.12)), st.x - S.cam, GY + VH * 0.01, pe.sc * k, false, 0.9); });
+    S.steps.forEach(function (st) { var v = S.fxv === 'mix' ? st.v : null, e = fxE('puddles', v); if (e) fxDraw(fxName('puddles', v), e, Math.min(2, Math.floor(st.t / 0.12)), st.x - S.cam, GY + VH * 0.01, e.sc * k, false, 0.9); });
     // the walkers
     var cur = current(), roof = sprite(cur[0], cur[1], cur[2]);
     // rain on the canopy (a level umbrella only)
@@ -390,18 +396,18 @@
       if (ok(c2)) { cx.globalAlpha = S.dark ? 0.9 : 0.75; cx.drawImage(c2, roof.x0 - b[0] * s2, roof.top + cw * 0.2 - b[1] * s2, ce.w * s2, ce.h * s2); cx.globalAlpha = 1; }
     }
     // drips off whoever got wet (fx drips: hair, sleeve, hem; a puddle at the feet when still)
-    var de = fxE('drips'), dn = fxName('drips');
-    if (de) {
+    if (fxE('drips')) {
       var ppl = S.mode === 'alone' ? [[0, S.sWet]] : [[-0.13, S.hWet], [0.12, S.sWet]];
       ppl.forEach(function (p, j) {
         if (p[1] < 0.5) return;
+        var dv = S.fxv === 'mix' ? S.dv[j] : null, de = fxE('drips', dv), dn = fxName('drips', dv);
         var x = S.x - S.cam + p[0] * SH * S.dir, f3 = RM() ? 0 : Math.floor(S.t * 2.5 + j) % 3, yy = [0.62, 0.42, 0.25][f3];
         fxDraw(dn, de, f3, x + (f3 === 1 ? 0.06 : 0) * SH, GY - SH * yy, de.sc * k, false, 0.9);
         if (!S.moving) fxDraw(dn, de, 4, x, GY + 4, de.sc * k * 1.4, false, 0.8);
       });
     }
     // the car, the headlights, the wave
-    var ca = fxE('car'), can = fxName('car');
+    var cv = S.car && S.fxv === 'mix' ? S.car.v : null, ca = fxE('car', cv), can = fxName('car', cv);
     if (S.car && ca) {
       if (S.car.stage === 'glare' || S.car.stage === 'wait') {
         var g = S.car.stage === 'wait' ? 4 : 3 + Math.min(2, Math.floor(S.car.t / 0.34));
@@ -432,7 +438,7 @@
   }
   function carBeat() {
     S.carred = true; S.beat = 'car'; S.auto = false; paint();
-    S.car = { stage: 'glare', t: 0, x: S.cam - VH * 1.2, hit: false, onGlare: null, onHit: null };
+    S.car = { stage: 'glare', t: 0, x: S.cam - VH * 1.2, hit: false, onGlare: null, onHit: null, v: pickV() };
     if (S.mode === 'pair') play('haechan', 'splash', [0], 1, null, true);
     S.car.onGlare = function () {
       if (S.mode === 'alone') { drive(function () { if (!S.umb) S.sWet = 1; else S.sWet = Math.max(S.sWet, .6); play('solar', 'solar-wait', [4, 5, 5], 1.2, end); }); return; }
@@ -589,7 +595,7 @@
       if (kind === 'street') return '<div class="sheet"><h3>' + title + '</h3>' + cells('street-prop', U.street.props, caps, true) + '</div>';
       if (kind === 'fx') return '<div class="sheet"><h3>' + title + '</h3>' + cells('fx-' + name, U.fx[name], caps) + '</div>';
       var e = U.fx[name] || {};
-      return '<div class="sheet"><h3>' + title + ' <small>version 1 and version 2 (the walk uses version ' + S.fxv.slice(1) + ')</small></h3><div class="duo">' +
+      return '<div class="sheet"><h3>' + title + ' <small>version 1 and version 2 (' + (S.fxv === 'mix' ? 'the walk picks one at random each play, as the game will' : 'the walk uses version ' + S.fxv.slice(1)) + ')</small></h3><div class="duo">' +
         ['v1', 'v2'].map(function (v) { return '<div><h3><small>Version ' + v.slice(1) + '</small></h3>' + cells('fx-' + name + '-' + v, e[v], caps) + '</div>'; }).join('') + '</div></div>';
     }).join('');
   }
