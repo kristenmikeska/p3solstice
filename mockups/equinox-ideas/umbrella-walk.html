@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One Umbrella Walk</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). Art batch 208: "One umbrella" (EQUINOX-ART-TODO 49) played with Kat's real art, side-on
+     like the Well walk. Haechan's pair (walk A, walk close, B, C, stand, gust, the car, the door), Solar alone (run, open, walk,
+     wait), the street (three far layers, floor, near layer, the props sheet), the props and the effects (fx 1 vs 2 for puddles,
+     car and drips: Kat picks). The rain is drawn in code (grey on an ordinary evening, red only in the Dark Hour). Cut by
+     tools/equinox-umbrella.py into assets/femc/equinox/art/umbrella/ (index.js = window.EQX_UMBRELLA). Not wired into the game:
+     only Haechan's pair exists yet. The lines are mood samples written for this page, not story. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+#cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hud { position: absolute; z-index: 20; left: 2.4cqw; right: 2.4cqw; top: 2.4cqh; display: flex; justify-content: space-between; align-items: flex-start; gap: 2cqw; pointer-events: none; }
+.hud .tag { font: italic 800 2cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--bone); text-shadow: 0 0 1cqh var(--ink); }
+.hud .tag small { display: block; margin-top: .6cqh; font: 600 1.5cqh/1.2 var(--body); letter-spacing: .12em; color: var(--ash); }
+.road { position: absolute; z-index: 20; left: 30cqw; right: 30cqw; top: 3.4cqh; height: .5cqh; background: rgba(246, 239, 233, .2); pointer-events: none; }
+.road b { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--red); }
+.road i { position: absolute; top: -1cqh; width: 2.4cqh; height: 2.4cqh; margin-left: -1.2cqh; border-radius: 50%; background: var(--bone); box-shadow: 0 0 1cqh var(--red); }
+.line { position: absolute; z-index: 22; left: 50%; bottom: 4cqh; width: min(70cqw, 900px); transform: translateX(-50%) translateY(2cqh); padding: 1.6cqh 2cqw; background: rgba(10, 3, 4, .9); border-left: .5cqw solid var(--red);
+  font: 500 2.9cqh/1.35 var(--body); opacity: 0; transition: opacity .25s, transform .35s var(--spring); pointer-events: none; }
+.line.on { opacity: 1; transform: translateX(-50%); }
+.line b { display: block; margin-bottom: .6cqh; font: italic 900 2cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--red2); }
+.ch { position: absolute; z-index: 23; right: 3cqw; top: 24cqh; display: flex; flex-direction: column; align-items: flex-end; gap: 1.2cqh; }
+.ch button { padding: 1.2cqh 2cqw 1cqh 1.6cqw; font: italic 800 3cqh/1 var(--loud); letter-spacing: .04em; background: rgba(18, 4, 6, .92); border: .2cqh solid var(--clot); color: var(--bone);
+  clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%); opacity: 0; transform: translateX(4cqw); animation: chin .35s var(--spring) forwards; }
+.ch button:nth-child(2) { animation-delay: .07s; } .ch button:nth-child(3) { animation-delay: .14s; }
+@keyframes chin { to { opacity: 1; transform: none; } }
+.ch button:hover, .ch button:focus-visible { background: var(--bone); color: var(--deep); }
+.hint { position: absolute; z-index: 25; left: 50%; top: 46%; transform: translate(-50%, -50%); padding: 1.6cqh 2.4cqw; border: .2cqh dashed var(--crim); background: rgba(10, 3, 4, .78); text-align: center;
+  font: italic 900 3.4cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; pointer-events: none; }
+.hint small { display: block; margin-top: 1cqh; font: 600 1.8cqh/1.3 var(--body); letter-spacing: .1em; color: var(--ash); }
+.frame.playing .hint { display: none; }
+.end { position: absolute; inset: 0; z-index: 30; display: grid; place-content: center; text-align: center; padding: 4cqh 6cqw; background: rgba(10, 3, 4, .82); opacity: 0; pointer-events: none; transition: opacity .6s; }
+.end.on { opacity: 1; pointer-events: auto; }
+.end .k { font: italic 800 2cqh/1 var(--loud); letter-spacing: .4em; text-transform: uppercase; color: var(--red2); }
+.end h3 { margin: 1.4cqh 0; font: italic 900 9cqh/.9 var(--loud); text-transform: uppercase; }
+.end p { margin: 0 auto 1.4cqh; max-width: 60cqw; font: 500 3cqh/1.4 var(--body); }
+.end button { margin-top: 2cqh; justify-self: center; padding: 1.2cqh 2.4cqw; font: italic 900 2.8cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; background: var(--red); color: var(--ink); clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%); }
+.keys { position: absolute; z-index: 20; left: 2.4cqw; bottom: 2.4cqh; font: 600 1.6cqh/1.3 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--ash); pointer-events: none; }
+.ctrl button[disabled] { opacity: .35; cursor: default; }
+.ctrl button.go { background: var(--crim); border-color: var(--red); }
+/* the props gallery */
+.gal { max-width: 1240px; margin: 0 auto; padding: 26px 16px 0; }
+.gal h2 { margin: 0 0 4px; font: italic 900 24px/1 var(--loud); letter-spacing: .04em; text-transform: uppercase; color: var(--red2); }
+.gal > p { margin: 0 0 12px; max-width: 70ch; font-size: 15px; line-height: 1.45; color: #d9c9c3; }
+.gtabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.sheet { margin: 0 0 18px; }
+.sheet h3 { margin: 0 0 8px; font: italic 800 16px/1 var(--loud); letter-spacing: .16em; text-transform: uppercase; color: var(--bone); }
+.sheet h3 small { font: 600 12px/1 var(--body); letter-spacing: .08em; text-transform: none; color: var(--ash); margin-left: 6px; }
+.cells { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+@media (max-width: 720px) { .cells { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.cells figure { margin: 0; padding: 6px; background: linear-gradient(180deg, #24070b, #0e0304); border: 1px solid var(--blood); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.cells img { width: 100%; height: 110px; object-fit: contain; }
+.cells.tall img { height: 150px; }
+.cells figcaption { font: 600 11px/1.25 var(--body); letter-spacing: .06em; color: var(--ash); }
+.cells figure.empty img { visibility: hidden; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 720px) { .duo { grid-template-columns: 1fr; } }
+.duo .cells { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 720px) {
+  .road { left: 4cqw; right: 4cqw; top: 9cqh; } .hud .tag { font-size: 1.6cqh; }
+  .line { width: 92cqw; bottom: 2cqh; font-size: 2.2cqh; } .ch { right: 3cqw; left: 3cqw; top: auto; bottom: 16cqh; } .ch button { font-size: 2.3cqh; }
+  .end h3 { font-size: 6cqh; } .end p { max-width: 86cqw; font-size: 2.3cqh; } .keys { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · art batch 208 · one umbrella</span>
+  <h1>Walk home <span>in the rain</span></h1>
+  <p>The walk with Kat's new art: the street, Haechan's pair, Solar on her own, the props and both versions of the puddles, the car and the drips. Walk right, stop, step in closer, take the gust and the car, and get to the dorm door.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" tabindex="0" aria-label="The walk home in the rain. Arrow keys walk; Space does the next thing.">
+    <canvas id="cv"></canvas>
+    <div class="hud"><span class="tag" id="who">With Haechan<small id="held">A · He holds it</small></span><span class="tag" id="wet" style="text-align:right">Dry<small id="wet2">Both of you</small></span></div>
+    <div class="road" id="road"><b></b><i></i></div>
+    <div class="line" id="line" aria-live="polite"><b></b><span></span></div>
+    <div class="ch" id="ch"></div>
+    <div class="end" id="end"><span class="k">Iwatodai Dorm</span><h3 id="eh">Home</h3><p id="ep"></p><button type="button" id="again">Walk it again</button></div>
+    <div class="hint" id="hint">It's still raining<small>→ or ▶ Walk to start</small></div>
+    <span class="keys">← → walk · Space next · C step closer · G gust</span>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cGo"><span class="lbl">Walk</span>
+    <button type="button" id="bBack" aria-label="Walk back">◀</button><button type="button" id="bWalk" aria-pressed="false">▶ Walk</button>
+    <button type="button" id="bCloser">Step in closer</button><button type="button" id="bTalk">Talk</button><button type="button" id="bFace">Face him</button><button type="button" id="bCatch">Catch the rain</button>
+    <button type="button" id="bOpen">Open the umbrella</button><button type="button" id="bPhone">Check phone</button>
+    <button type="button" id="bGust">Gust</button><button type="button" id="bNext">Next</button><button type="button" id="bReset">Start over</button></div>
+  <div class="ctrl" id="cWho"><span class="lbl">Who</span>
+    <button type="button" data-who="pair" aria-pressed="true">With Haechan</button><button type="button" data-who="alone" aria-pressed="false">Solar alone</button></div>
+  <div class="ctrl" id="cHold"><span class="lbl">Who holds it</span>
+    <button type="button" data-hold="A" aria-pressed="true">A · He does</button><button type="button" data-hold="B" aria-pressed="false">B · You do</button><button type="button" data-hold="C" aria-pressed="false">C · His jacket</button></div>
+  <div class="ctrl" id="cFar"><span class="lbl">Street</span>
+    <button type="button" data-far="street" aria-pressed="true">Iwatodai street</button><button type="button" data-far="riverside" aria-pressed="false">Riverside</button><button type="button" data-far="shops" aria-pressed="false">Shopping street</button></div>
+  <div class="ctrl" id="cFx"><span class="lbl">Effects (puddles, car, drips)</span>
+    <button type="button" data-fxv="v1" aria-pressed="true">Version 1</button><button type="button" data-fxv="v2" aria-pressed="false">Version 2</button>
+    <span class="lbl" style="margin-left:10px">Hour</span>
+    <button type="button" data-hour="eve" aria-pressed="true">Evening</button><button type="button" data-hour="dark" aria-pressed="false">Dark Hour</button></div>
+</main>
+<section class="gal" id="gal">
+  <h2>Props and effects</h2>
+  <p>Every cell as cut, on a dark ground. The effects come in Kat's two versions side by side where she made two.</p>
+  <div class="gtabs ctrl" id="gTabs"></div>
+  <div id="gBody"></div>
+</section>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <ul>
+      <li><b class="opt">A</b><strong>He holds it.</strong> Walk A; stop and he stands under it with you (Talk, Face him, Catch the rain); Step in closer turns it into the close walk.</li>
+      <li><b class="opt">B</b><strong>You hold it.</strong> Walk B, a little unsteady. The gust pulls it out of your hand and he catches it with you.</li>
+      <li><b class="opt">C</b><strong>His jacket.</strong> Walk C, almost a jog. The gust turns the hoodie into a sail.</li>
+    </ul>
+    <p>On the way: a gust about halfway, then headlights and the car through the puddle by the kerb (three ways it goes), then the dorm door (six beats, Next). Solar alone: she waits under the station awning, runs for it with her bag over her head, or opens her umbrella and walks; run far enough and she's soaked.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art still needed for the game:</strong> the other partners' pair sheets (Jungwon, Minji, Jihoon 8 each; Hanni, Hyein, Yunjin 6 each), their jacket props (Jungwon, Minji, Jihoon), the 13 CGs and the 7 phone photos. Kat's pick of fx version 1 or 2.</p>
+    <p class="art">Files: assets/femc/equinox/art/umbrella/ (cut by tools/equinox-umbrella.py; index.js = window.EQX_UMBRELLA). People are cut at the Well walk's scale and drawn like walk.js: ground line 82% down, Solar 38% of the stage height.</p>
+  </div>
+</section>
+<script src="../../assets/femc/equinox/art/umbrella/index.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var U = window.EQX_UMBRELLA, ART = '../../assets/femc/equinox/art/umbrella/';
+  var F = document.getElementById('F'), cv = document.getElementById('cv'), cx = cv.getContext('2d');
+  var RMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function RM() { return RMQ.matches; }
+  if (!U) { F.querySelector('.hint').innerHTML = 'Art not cut yet<small>run tools/equinox-umbrella.py</small>'; return; }
+
+  /* ── Pictures: one Image per file, a darkened copy for the evening (the art is drawn in flat light) ── */
+  var IM = {}, TI = {};
+  function src(name, v) { return ART + name + '.webp?v=' + (v || 1); }
+  function img(name, v) {
+    var k = name; if (IM[k]) return IM[k];
+    var i = new Image(); i.decoding = 'async'; i.src = src(name, v); IM[k] = i; return i;
+  }
+  function ok(i) { return i && i.complete && i.naturalWidth > 0; }
+  // darkened copy: source-atop fill (people in the red evening; the near layer darker and softer)
+  function tint(name, v, rgba, blur) {
+    var key = name + '|' + rgba + '|' + (blur || 0); if (TI[key]) return TI[key];
+    var i = img(name, v); if (!ok(i)) return null;
+    var c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight;
+    var g = c.getContext('2d');
+    if (blur && 'filter' in g) g.filter = 'blur(' + blur + 'px)';
+    g.drawImage(i, 0, 0); g.filter = 'none';
+    g.globalCompositeOperation = 'source-atop'; g.fillStyle = rgba; g.fillRect(0, 0, c.width, c.height);
+    TI[key] = c; return c;
+  }
+
+  /* ── The stage (walk.js's numbers: VH 540, ground 82%, Solar 38%) ── */
+  var VH = 540, GY = VH * 0.82, SH = VH * 0.38, VW = 960, scale = 1, dpr = 1;
+  var K = function () { return SH / U.fig; };   // walk px -> stage px
+  function fit() {
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    var w = F.clientWidth, h = F.clientHeight;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    scale = cv.height / VH; VW = cv.width / scale;
+    SH = VH * (VW / VH < 1 ? 0.34 : 0.38);
+  }
+  window.addEventListener('resize', fit);
+
+  /* ── The street: where things stand (stage px along the walk) ── */
+  var X = { start: VH * 0.55, gust: VH * 4.6, car: VH * 8.4, door: VH * 11.6, end: VH * 11.25 };
+  var PROPS = [   // [prop cell, x]: 0 dorm door, 1 station awning, 2 vending machine, 3 bus shelter, 4 streetlight, 5 crossing
+    [1, VH * 0.55], [4, VH * 1.9], [2, VH * 3.0], [4, VH * 4.2], [3, VH * 5.6], [4, VH * 6.9], [5, VH * 7.7], [4, VH * 9.2], [2, VH * 10.2], [0, VH * 11.75]];
+  var PUDDLES = [1.3, 2.4, 3.6, 5.0, 6.3, 7.3, 8.9, 9.8, 10.9].map(function (f) { return f * VH; });
+
+  /* ── State ── */
+  var S;
+  function fresh() {
+    S = { mode: S ? S.mode : 'pair', hold: S ? S.hold : 'A', far: S ? S.far : 'street', fxv: S ? S.fxv : 'v1', dark: S ? S.dark : false,
+      x: X.start, dir: 1, moving: false, auto: false, keys: {}, t: 0, ft: 0, fr: 0, close: false,
+      act: null,        // a held or timed pose: { kind, cells: [..], i, dt, hold, then }
+      beat: null,       // 'car' | 'door' | null
+      gusted: false, carred: false, door: -1, hWet: 0, sWet: 0, umb: false, ran: 0, wind: 0.18, glare: -1, car: null, splash: null,
+      steps: [], started: false, ended: false };
+    hideLine(); document.getElementById('ch').innerHTML = ''; document.getElementById('end').classList.remove('on'); F.classList.remove('playing');
+    paint();
+  }
+
+  /* ── Lines (plain = Solar speaks, (parentheses) = she acts) ── */
+  var lineT = null;
+  function say(who, t, ms) {
+    var L = document.getElementById('line'); L.querySelector('b').textContent = who || ''; L.querySelector('b').style.display = who ? '' : 'none';
+    L.querySelector('span').textContent = t; L.classList.add('on'); clearTimeout(lineT);
+    if (ms) lineT = setTimeout(hideLine, ms);
+  }
+  function hideLine() { document.getElementById('line').classList.remove('on'); }
+  function choices(list) {
+    var ch = document.getElementById('ch'); ch.innerHTML = '';
+    list.forEach(function (o) { var b = document.createElement('button'); b.type = 'button'; b.textContent = o[0]; b.addEventListener('click', function () { ch.innerHTML = ''; o[1](); F.focus(); }); ch.appendChild(b); });
+    var f = ch.querySelector('button'); if (f) setTimeout(function () { f.focus(); }, 50);
+  }
+
+  /* ── Which sheet and cell is showing ── */
+  function walkKind() {
+    if (S.mode === 'alone') return S.umb ? ['solar', 'solar-walk'] : ['solar', 'solar-run'];
+    if (S.hold === 'B') return ['haechan', 'walk-b'];
+    if (S.hold === 'C') return ['haechan', 'walk-c'];
+    return ['haechan', S.close ? 'walk-close' : 'walk-a'];
+  }
+  // sheets are stored per who: haechan's kinds are walk-a ..., Solar's are run / open / walk / wait
+  function sheet(who, kind) { var p = U.people[who]; return p && p[kind.replace(/^solar-/, '')]; }
+  function current() {
+    if (S.act) return [S.act.who, S.act.kind, S.act.cells[Math.min(S.act.i, S.act.cells.length - 1)]];
+    var wk = walkKind();
+    if (S.moving) return [wk[0], wk[1], S.fr % 6];
+    // standing still
+    var idle = Math.floor(S.t / 1.3) % 2;
+    if (S.mode === 'alone') {
+      if (S.umb) return ['solar', 'solar-walk', 2];
+      if (S.sWet > 0.5) return ['solar', 'solar-wait', 4 + idle];
+      return ['solar', 'solar-wait', idle];
+    }
+    if (S.hold === 'B') return ['haechan', 'walk-b', 2];
+    if (S.hold === 'C') return ['haechan', 'walk-c', 2];
+    return ['haechan', 'stand', S.close ? 3 : idle];
+  }
+  function play(who, kind, cells, fps, then, hold) {
+    S.act = { who: who, kind: kind, cells: cells, i: 0, dt: 1 / (RM() ? Math.min(fps, 2) : fps), acc: 0, then: then, hold: !!hold };
+  }
+
+  /* ── Drawing helpers ── */
+  function tiled(c, w, h, par, y) {
+    if (!c) return;
+    var off = -((S.cam * par) % w); if (off > 0) off -= w;
+    for (var x = off; x < VW; x += w) cx.drawImage(c, x, y, w + 0.5, h);
+  }
+  function sprite(who, kind, i) {
+    var e = sheet(who, kind); if (!e) return null;
+    var name = (who === 'solar' ? 'solar-' + kind.replace(/^solar-/, '') : who + '-' + kind) + '-' + i;
+    var c = tint(name, e.v, S.dark ? 'rgba(70,4,12,.34)' : 'rgba(32,8,10,.26)'), k = K(), x = S.x - S.cam;
+    var m = S.dir < 0;
+    if (c) {
+      cx.save(); cx.translate(x, GY - e.gy * k);
+      if (m) cx.scale(-1, 1);
+      cx.drawImage(c, -e.ax * k, 0, e.w * k, e.h * k); cx.restore();
+    }
+    var r = e.roof && e.roof[i]; if (!r) return null;
+    var x0 = (r[0] - e.ax) * k, x1 = (r[2] - e.ax) * k;
+    if (m) { var t = x0; x0 = -x1; x1 = -t; }
+    return { x0: x + x0, x1: x + x1, top: GY + (r[1] - e.gy) * k, kind: kind, cell: i };
+  }
+  // an effect cell, drawn so the bottom centre of what's drawn in it sits on (x, yb)
+  function fxDraw(name, e, i, x, yb, s, mirror, alpha) {
+    if (!e) return; var b = e.box[i]; if (!b) return;
+    var c = img(name + '-' + i, e.v); if (!ok(c)) return;
+    cx.save(); cx.globalAlpha = alpha == null ? 1 : alpha; cx.translate(x, yb);
+    if (mirror) cx.scale(-1, 1);
+    cx.drawImage(c, -((b[0] + b[2]) / 2) * s, -b[3] * s, e.w * s, e.h * s); cx.restore();
+  }
+  function fxE(name) { var e = U.fx[name]; return e && (e.v1 || e.v2) ? (e[S.fxv] || e.v1) : e; }
+  function fxName(name) { var e = U.fx[name]; return 'fx-' + name + (e && (e.v1 || e.v2) ? '-' + S.fxv : ''); }
+
+  /* ── Rain, in code ── */
+  var drops = [], ticks = [];
+  function seedRain() {
+    drops = []; var n = Math.round(VW * 0.32);
+    for (var i = 0; i < n; i++) drops.push({ x: Math.random() * (VW + 200) - 100, y: Math.random() * VH, z: Math.random(), l: 10 + Math.random() * 18 });
+  }
+  function rain(dt, front, roof) {
+    var col = S.dark ? [215, 16, 44] : [214, 204, 198], hard = S.mode === 'alone' && !S.umb ? 1 : 0.85;
+    cx.lineWidth = front ? 1.4 : 0.9; cx.lineCap = 'round';
+    for (var i = 0; i < drops.length; i++) {
+      var d = drops[i]; if ((d.z > 0.55) !== front) continue;
+      if (!RM()) { var sp = (520 + d.z * 520) * dt; d.y += sp; d.x += S.wind * sp * 0.6; }
+      var ground = GY + (d.z - 0.5) * VH * 0.3;
+      if (d.y > ground) {
+        if (front && !RM() && ticks.length < 80) ticks.push({ x: d.x, y: ground, t: 0 });
+        d.y = -Math.random() * 60; d.x = Math.random() * (VW + 200) - 100;
+      }
+      if (d.x > VW + 120) d.x -= VW + 220; else if (d.x < -120) d.x += VW + 220;
+      if (front && roof && d.x > roof.x0 && d.x < roof.x1 && d.y > roof.top - 4 && d.y < GY) continue;   // under the canopy: dry
+      var a = (front ? 0.32 : 0.16) * hard * (0.6 + d.z * 0.6);
+      cx.strokeStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + a.toFixed(3) + ')';
+      cx.beginPath(); cx.moveTo(d.x, d.y); cx.lineTo(d.x - S.wind * d.l * 0.6, d.y - d.l * (front ? 1.2 : 0.8)); cx.stroke();
+    }
+    if (front) {
+      cx.strokeStyle = S.dark ? 'rgba(255,90,95,.35)' : 'rgba(246,239,233,.28)'; cx.lineWidth = 1;
+      ticks = ticks.filter(function (t) { t.t += dt; return t.t < 0.18; });
+      ticks.forEach(function (t) { var w = 3 + t.t * 30; cx.beginPath(); cx.moveTo(t.x - w, t.y); cx.lineTo(t.x - w * .4, t.y - 3); cx.moveTo(t.x + w, t.y); cx.lineTo(t.x + w * .4, t.y - 3); cx.stroke(); });
+    }
+  }
+
+  /* ── One frame ── */
+  var last = 0;
+  function frame(now) {
+    var dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
+    update(dt); draw(dt);
+    requestAnimationFrame(frame);
+  }
+  function update(dt) {
+    S.t += dt;
+    // walking
+    var want = S.beat ? 0 : (S.keys.r || S.auto ? 1 : S.keys.l ? -1 : 0);
+    if (S.act && !S.act.hold && want) want = 0;   // a beat plays out first
+    if (S.act && S.act.hold && want) S.act = null; // a held pose ends when she walks
+    if (want && !S.started) { S.started = true; F.classList.add('playing'); hideLine(); }
+    S.moving = !!want && !S.ended;
+    if (S.moving) {
+      S.dir = want;
+      var run = S.mode === 'alone' && !S.umb, jog = S.mode === 'pair' && S.hold === 'C';
+      var sp = VH * (run ? 0.42 : jog ? 0.32 : S.close ? 0.22 : 0.26), fps = run ? 11 : jog ? 9 : S.close ? 6.5 : 7.5;
+      S.x = Math.max(X.start - VH * 0.2, Math.min(X.end, S.x + want * sp * dt));
+      S.ft += dt; if (S.ft > 1 / fps) { S.ft = 0; S.fr++; if (S.fr % 3 === 0) step(); }
+      if (run) { S.ran += sp * dt; if (S.ran > VH * 2.4) S.sWet = Math.min(1, S.sWet + dt * 0.25); }
+      if (S.mode === 'pair' && S.hold === 'C') { S.hWet = Math.min(.6, S.hWet + dt * .02); S.sWet = Math.min(.5, S.sWet + dt * .02); }
+      if (S.mode === 'pair' && S.hold === 'A' && !S.close) S.hWet = Math.min(.5, S.hWet + dt * .03);
+    }
+    if (!S.gusted && S.x > X.gust && S.dir > 0) gust();
+    if (!S.carred && S.x > X.car && S.dir > 0) carBeat();
+    if (S.beat !== 'door' && !S.ended && S.x >= X.end - 1 && S.dir > 0) door();
+    // a playing pose
+    if (S.act) {
+      S.act.acc += dt;
+      if (S.act.acc >= S.act.dt) { S.act.acc = 0; S.act.i++; }
+      if (S.act.i >= S.act.cells.length) {
+        var th = S.act.then;
+        if (S.act.hold) S.act.i = S.act.cells.length - 1; else S.act = null;
+        if (th) { if (S.act) S.act.then = null; th(); }
+      }
+    }
+    S.wind += (0.18 - S.wind) * Math.min(1, dt * 1.2);
+    // camera
+    var lead = VW < VH ? 0.5 : 0.38;
+    S.cam = Math.max(0, S.x - VW * lead);
+    // the car
+    if (S.car) {
+      S.car.t += dt;
+      if (S.car.stage === 'glare') { if (S.car.t > (RM() ? 0.2 : 1.0)) { S.car.stage = 'wait'; S.car.onGlare(); } }
+      else if (S.car.stage === 'drive') {
+        S.car.x += VH * 3.2 * dt * (RM() ? 4 : 1);
+        if (!S.car.hit && S.car.x > S.x - VH * 0.1) { S.car.hit = true; S.car.onHit(); S.splash = { t: 0, x: S.x - VH * 0.05 }; }
+        if (S.car.x > S.cam + VW + VH) S.car = null;
+      }
+    }
+    if (S.splash) { S.splash.t += dt; if (S.splash.t > 0.7) S.splash = null; }
+    S.steps = S.steps.filter(function (p) { p.t += dt; return p.t < 0.36; });
+    document.querySelector('#road b').style.width = document.querySelector('#road i').style.left = (Math.max(0, Math.min(1, (S.x - X.start) / (X.end - X.start))) * 100).toFixed(1) + '%';
+  }
+  function step() {
+    if (RM()) return;
+    var e = fxE('puddles'); if (!e) return;
+    S.steps.push({ t: 0, x: S.x + (Math.random() - 0.5) * SH * 0.3 + S.dir * SH * 0.12 });
+  }
+  function draw(dt) {
+    cx.setTransform(scale, 0, 0, scale, 0, 0);
+    cx.fillStyle = '#050102'; cx.fillRect(0, 0, VW, VH);
+    var far = U.street.far[S.far] || U.street.far.street;
+    if (far) { var fh = VH, fw = far.w * fh / far.h; tiled(tint(S.far + '-far', far.v, S.dark ? 'rgba(40,0,6,.42)' : 'rgba(12,3,4,.3)'), fw, fh, 0.25, 0); }
+    if (S.dark) { cx.fillStyle = 'rgba(90,0,14,.18)'; cx.fillRect(0, 0, VW, VH); }
+    rain(dt, false);
+    var fl = U.street.floor;
+    if (fl) { var flh = VH * 0.26, flw = fl.w * flh / fl.h; tiled(tint('street-floor', fl.v, 'rgba(12,3,4,.22)'), flw, flh, 1, GY); }
+    // puddle ripples (fx puddles cells 3-5, a loop)
+    var pe = fxE('puddles'), pn = fxName('puddles'), k = K();
+    if (pe) PUDDLES.forEach(function (px, j) {
+      var x = px - S.cam; if (x < -200 || x > VW + 200) return;
+      var c = 3 + (RM() ? 0 : Math.floor(S.t * 5 + j) % 3);
+      fxDraw(pn, pe, c, x, GY + VH * 0.07, pe.sc * k * 1.4, false, 0.85);
+    });
+    // street props
+    var sp = U.street.props;
+    if (sp) PROPS.forEach(function (p) {
+      var x = p[1] - S.cam, s = sp.sc * k, w = sp.w * s; if (x < -w || x > VW + w) return;
+      var c = tint('street-prop-' + p[0], sp.v, 'rgba(12,3,4,.2)'); if (!c) return;
+      var sink = sp.sink[p[0]] * sp.wh[p[0]][1] * s;
+      cx.drawImage(c, x - w / 2, GY + sink - sp.h * s, w, sp.h * s);
+    });
+    // footstep splashes
+    S.steps.forEach(function (st) { fxDraw(pn, pe, Math.min(2, Math.floor(st.t / 0.12)), st.x - S.cam, GY + VH * 0.01, pe.sc * k, false, 0.9); });
+    // the walkers
+    var cur = current(), roof = sprite(cur[0], cur[1], cur[2]);
+    // rain on the canopy (a level umbrella only)
+    var ce = U.fx.canopy;
+    // the six cells share one canvas as drawn; cell 0's box spans the canopy's rim, its crowns sit ~0.2 of the canopy's width
+    // below the umbrella's tip (checked on the contact sheet: fx canopy over prop umbrella cell 0)
+    if (roof && ce && (/walk-a|walk-close|walk-b|solar-walk/.test(cur[1]) || (cur[1] === 'stand' && cur[2] !== 2 && cur[2] !== 5))) {
+      var b = ce.box[0], cw = roof.x1 - roof.x0, s2 = cw / (b[2] - b[0]), fi = RM() ? 0 : Math.floor(S.t * 8) % 6;
+      var c2 = img('fx-canopy-' + fi, ce.v);
+      if (ok(c2)) { cx.globalAlpha = S.dark ? 0.9 : 0.75; cx.drawImage(c2, roof.x0 - b[0] * s2, roof.top + cw * 0.2 - b[1] * s2, ce.w * s2, ce.h * s2); cx.globalAlpha = 1; }
+    }
+    // drips off whoever got wet (fx drips: hair, sleeve, hem; a puddle at the feet when still)
+    var de = fxE('drips'), dn = fxName('drips');
+    if (de) {
+      var ppl = S.mode === 'alone' ? [[0, S.sWet]] : [[-0.13, S.hWet], [0.12, S.sWet]];
+      ppl.forEach(function (p, j) {
+        if (p[1] < 0.5) return;
+        var x = S.x - S.cam + p[0] * SH * S.dir, f3 = RM() ? 0 : Math.floor(S.t * 2.5 + j) % 3, yy = [0.62, 0.42, 0.25][f3];
+        fxDraw(dn, de, f3, x + (f3 === 1 ? 0.06 : 0) * SH, GY - SH * yy, de.sc * k, false, 0.9);
+        if (!S.moving) fxDraw(dn, de, 4, x, GY + 4, de.sc * k * 1.4, false, 0.8);
+      });
+    }
+    // the car, the headlights, the wave
+    var ca = fxE('car'), can = fxName('car');
+    if (S.car && ca) {
+      if (S.car.stage === 'glare' || S.car.stage === 'wait') {
+        var g = S.car.stage === 'wait' ? 4 : 3 + Math.min(2, Math.floor(S.car.t / 0.34));
+        fxDraw(can, ca, g === 5 ? 4 : g, VH * 0.25, GY + VH * 0.02, ca.sc * k * 1.6, true, S.car.stage === 'wait' ? 0.6 + 0.2 * Math.sin(S.t * 9) : 1);
+      } else if (S.car.stage === 'drive') {
+        fxDraw(can, ca, RM() ? 0 : Math.floor(S.car.t * 14) % 3, S.car.x - S.cam, GY + VH * 0.21, ca.sc * k, true, 1);
+      }
+    }
+    if (S.splash && U.fx.splash) {
+      var se = U.fx.splash, si = Math.min(5, Math.floor(S.splash.t / 0.11));
+      if (RM()) si = 2;
+      fxDraw('fx-splash', se, si, S.splash.x - S.cam, GY + VH * 0.08, se.sc * k, false, 1);
+    }
+    rain(dt, true, roof);
+    // near layer, over everything (x1.3)
+    var ne = U.street.near;
+    if (ne) { var nh = VH * 0.92, nw = ne.w * nh / ne.h; tiled(tint('street-near', ne.v, S.dark ? 'rgba(30,0,4,.55)' : 'rgba(8,2,3,.5)', 2), nw, nh, 1.3, VH - nh + VH * 0.04); }
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+  }
+
+  /* ── Beats ── */
+  function gust() {
+    S.gusted = true; S.wind = 1.6;
+    if (S.mode === 'alone') { if (S.umb) say('', '(The wind shoves the umbrella back; she hangs on.)', 2200); return; }
+    if (S.hold === 'C') { play('haechan', 'gust', [5, 5, 5, 5], 2.2, function () { say('Haechan', 'It’s a sail now. We’re sailing.', 2400); }); return; }
+    if (S.hold === 'B') { play('haechan', 'gust', [3, 3, 4, 4], 2.4, function () { say('Haechan', 'Got it. Got you. Keep walking.', 2400); }); return; }
+    play('haechan', 'gust', [0, 0, 1, 1, 2, 2], 3, function () { S.hWet = Math.max(S.hWet, .3); });
+  }
+  function carBeat() {
+    S.carred = true; S.beat = 'car'; S.auto = false; paint();
+    S.car = { stage: 'glare', t: 0, x: S.cam - VH * 1.2, hit: false, onGlare: null, onHit: null };
+    if (S.mode === 'pair') play('haechan', 'splash', [0], 1, null, true);
+    S.car.onGlare = function () {
+      if (S.mode === 'alone') { drive(function () { if (!S.umb) S.sWet = 1; else S.sWet = Math.max(S.sWet, .6); play('solar', 'solar-wait', [4, 5, 5], 1.2, end); }); return; }
+      say('', 'Headlights, behind you, and the puddle by the kerb.');
+      choices([
+        ['(Let him take the street side.)', function () { hideLine(); play('haechan', 'splash', [1], 1, null, true); drive(function () { S.hWet = 1; play('haechan', 'splash', [2, 2, 5, 5], 1, function () { say('Haechan', 'You’re welcome. Don’t look at my sleeve.', 2600); end(); }); }); }],
+        ['(Freeze.)', function () { hideLine(); drive(function () { S.hWet = 1; S.sWet = 1; play('haechan', 'splash', [3, 3, 5, 5], 1, function () { say('Haechan', 'We failed so hard. Same time tomorrow?', 2600); end(); }); }); }],
+        ['(Step out in front of him.)', function () { hideLine(); play('haechan', 'splash', [4], 1, null, true); drive(function () { S.sWet = 1; play('haechan', 'splash', [4, 4, 5, 5], 1, function () { say('Haechan', 'You did not just do that.', 2600); end(); }); }); }]
+      ]);
+    };
+    function drive(after) { S.car.stage = 'drive'; S.car.t = 0; S.car.x = S.cam - VH * 1.2; S.car.onHit = after; }
+    function end() { S.beat = null; S.act = null; paint(); }
+  }
+  var DOOR = [
+    ['Haechan', 'Home. Dry. Mostly.'],
+    ['', '(He shakes the umbrella out over the step.)'],
+    ['', '(He snaps the strap round it.)'],
+    ['', 'You’re soaked on one side.'],
+    ['Haechan', 'Keep it. It’s warmer on you anyway.'],
+    ['', '(He moves a wet strand of hair off her cheek.)']
+  ];
+  function door() {
+    S.beat = 'door'; S.auto = false; S.moving = false; S.door = -1; paint();
+    if (S.mode === 'alone') {
+      play('solar', 'solar-wait', S.sWet > .5 ? [4, 5] : [0, 1], 1, function () { finish(); }, false); return;
+    }
+    nextDoor();
+  }
+  function nextDoor() {
+    if (S.beat !== 'door' || S.mode !== 'pair') return;
+    S.door++;
+    if (S.door > 5) { finish(); return; }
+    play('haechan', 'door', [S.door], 1, null, true);
+    var l = DOOR[S.door]; say(l[0], l[1]);
+    paint();
+  }
+  function finish() {
+    S.ended = true; S.act = S.act || null; hideLine();
+    var h = S.hWet > .5, s = S.sWet > .5, t;
+    if (S.mode === 'alone') t = s ? 'Solar got home soaked through.' : 'Solar got home dry, under her own umbrella.';
+    else t = h && s ? 'Both of you got soaked.' : h ? 'Haechan took the rain. Solar stayed dry.' : s ? 'Solar took the wave. Haechan stayed dry.' : 'Nobody got wet.';
+    document.getElementById('eh').textContent = 'Home';
+    document.getElementById('ep').textContent = t + ' (In the game, who got wet echoes later: a text that night or a line in a later scene.)';
+    setTimeout(function () { document.getElementById('end').classList.add('on'); document.getElementById('again').focus(); }, RM() ? 0 : 900);
+  }
+
+  /* ── Controls ── */
+  function act(name) {
+    if (S.beat || S.ended) return;
+    if (!S.started) { S.started = true; F.classList.add('playing'); }
+    S.auto = false; S.keys = {};
+    var pair = S.mode === 'pair';
+    if (name === 'closer' && pair && S.hold === 'A' && !S.close) { play('haechan', 'stand', [3, 3], 1.5, function () { S.close = true; say('Haechan', 'Oh. Okay. Yeah, that works.', 2400); paint(); }); }
+    if (name === 'talk' && pair && S.hold === 'A') { play('haechan', 'stand', [2, 2, 2], 1, null); say('Haechan', 'You’re walking like the rain owes you money.', 2600); }
+    if (name === 'face' && pair && S.hold === 'A') play('haechan', 'stand', [4], 1, null, true);
+    if (name === 'catch') {
+      if (pair && S.hold === 'A') { play('haechan', 'stand', [5, 5, 5], 1, null); say('', '(He flicks rain at her. She flinches, laughing.)', 2400); }
+      else if (!pair && !S.umb) play('solar', 'solar-wait', [2, 2, 2], 1, null);
+    }
+    if (name === 'phone' && !pair && !S.umb) play('solar', 'solar-wait', [3, 3, 3], 1, null);
+    if (name === 'open' && !pair && !S.umb) play('solar', 'solar-open', [0, 1, 2, 3, 4, 5, 5], 3.2, function () { S.umb = true; paint(); });
+    if (name === 'gust') { S.gusted = false; gust(); }
+    paint();
+  }
+  function paint() {
+    var pair = S.mode === 'pair', still = !S.beat && !S.ended;
+    var A = pair && S.hold === 'A';
+    var dis = { bCloser: !(still && A && !S.close), bTalk: !(still && A), bFace: !(still && A), bCatch: !(still && (A || (!pair && !S.umb))),
+      bOpen: !(still && !pair && !S.umb), bPhone: !(still && !pair && !S.umb), bGust: !(still && (pair || S.umb)), bNext: S.beat !== 'door' || !pair,
+      bWalk: !still, bBack: !still };
+    Object.keys(dis).forEach(function (id) { document.getElementById(id).disabled = dis[id]; });
+    document.getElementById('bWalk').setAttribute('aria-pressed', S.auto ? 'true' : 'false');
+    document.getElementById('bWalk').classList.toggle('go', !!S.auto);
+    document.getElementById('cHold').style.display = pair ? '' : 'none';
+    document.getElementById('bCloser').hidden = document.getElementById('bTalk').hidden = document.getElementById('bFace').hidden = !pair;
+    document.getElementById('bOpen').hidden = document.getElementById('bPhone').hidden = pair;
+    document.getElementById('bFace').textContent = 'Face him';
+    document.querySelector('#who').firstChild.nodeValue = pair ? 'With Haechan' : 'Solar alone';
+    document.getElementById('held').textContent = pair ? ({ A: 'A · He holds it', B: 'B · You hold it', C: 'C · His jacket' })[S.hold] + (S.close ? ' · close' : '') : (S.umb ? 'Her umbrella' : 'No umbrella');
+    var h = S.hWet > .5, s = S.sWet > .5;
+    document.querySelector('#wet').firstChild.nodeValue = (h || s) ? 'Wet' : 'Dry';
+    document.getElementById('wet2').textContent = pair ? (h && s ? 'Both of you' : h ? 'Haechan' : s ? 'Solar' : 'Both of you') : 'Solar';
+    [['cWho', 'who', S.mode], ['cHold', 'hold', S.hold], ['cFar', 'far', S.far], ['cFx', 'fxv', S.fxv], ['cFx', 'hour', S.dark ? 'dark' : 'eve']].forEach(function (g) {
+      document.querySelectorAll('#' + g[0] + ' [data-' + g[1] + ']').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset[g[1]] === g[2] ? 'true' : 'false'); });
+    });
+  }
+  function hold(id, dir) {
+    var b = document.getElementById(id);
+    b.addEventListener('pointerdown', function (e) { if (b.disabled) return; e.preventDefault(); S.auto = false; S.keys[dir] = true; b.setPointerCapture(e.pointerId); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (ev) { b.addEventListener(ev, function () { S.keys[dir] = false; }); });
+  }
+  hold('bBack', 'l');
+  document.getElementById('bWalk').addEventListener('click', function () { if (S.beat || S.ended) return; S.auto = !S.auto; S.act = S.act && S.act.hold ? null : S.act; paint(); });
+  [['bCloser', 'closer'], ['bTalk', 'talk'], ['bFace', 'face'], ['bCatch', 'catch'], ['bOpen', 'open'], ['bPhone', 'phone'], ['bGust', 'gust']].forEach(function (p) {
+    document.getElementById(p[0]).addEventListener('click', function () { act(p[1]); });
+  });
+  document.getElementById('bNext').addEventListener('click', nextDoor);
+  document.getElementById('bReset').addEventListener('click', function () { fresh(); F.focus(); });
+  document.getElementById('again').addEventListener('click', function () { fresh(); F.focus(); });
+  document.querySelectorAll('#cWho [data-who]').forEach(function (b) { b.addEventListener('click', function () { S.mode = b.dataset.who; fresh(); }); });
+  document.querySelectorAll('#cHold [data-hold]').forEach(function (b) { b.addEventListener('click', function () { if (S.beat) return; S.hold = b.dataset.hold; S.close = false; S.act = null; paint(); }); });
+  document.querySelectorAll('#cFar [data-far]').forEach(function (b) { b.addEventListener('click', function () { S.far = b.dataset.far; paint(); }); });
+  document.querySelectorAll('#cFx [data-fxv]').forEach(function (b) { b.addEventListener('click', function () { S.fxv = b.dataset.fxv; paint(); gallery(); }); });
+  document.querySelectorAll('#cFx [data-hour]').forEach(function (b) { b.addEventListener('click', function () { S.dark = b.dataset.hour === 'dark'; paint(); }); });
+  window.addEventListener('keydown', function (e) {
+    if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if (document.getElementById('gal').contains(document.activeElement)) return;   // the walk keys work from the stage and its controls
+    if (e.key === 'ArrowRight' || e.key === 'd') { S.keys.r = true; S.auto = false; e.preventDefault(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'a') { S.keys.l = true; S.auto = false; e.preventDefault(); }
+    else if (e.key === ' ' || e.key === 'Enter') {
+      if (document.activeElement && document.activeElement.tagName === 'BUTTON') return;
+      e.preventDefault(); if (S.beat === 'door') nextDoor(); else if (!S.beat && !S.ended) { S.auto = !S.auto; paint(); }
+    }
+    else if (e.key === 'c' || e.key === 'C') act('closer');
+    else if (e.key === 'g' || e.key === 'G') act('gust');
+  });
+  window.addEventListener('keyup', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'd') S.keys.r = false;
+    if (e.key === 'ArrowLeft' || e.key === 'a') S.keys.l = false;
+  });
+  window.addEventListener('blur', function () { S.keys = {}; });
+
+  /* ── The props gallery ── */
+  var GAL = [
+    ['Umbrella', [['props', 'umbrella', 'The umbrella in six tilts', ['level', '15° right', '30° right', '15° left', '30° left', 'gust']],
+      ['props', 'closing', 'Closing', ['open', 'half closed', 'nearly shut', 'furled', 'dripping', 'propped']],
+      ['props', 'clear', 'Clear convenience-store umbrella', ['level', '15° right', '30° right', '15° left', '30° left', 'gust']],
+      ['props', 'broken', 'Broken', ['rib snapped', 'half inside out', 'inside out', 'torn seam', 'folded crooked', 'dropped']],
+      ['props', 'jacket-haechan', 'Haechan’s hoodie', ['roof', 'gust', 'soaked', 'over an arm', 'on a hook', 'on a chair']]]],
+    ['Street', [['street', 'props', 'Street props', ['dorm door', 'station awning', 'vending machine', 'bus shelter', 'streetlight', 'crossing']]]],
+    ['Effects', [['fx', 'splash', 'The wave', ['low fan', 'rising', 'peak', 'falling', 'drops', 'last drops']],
+      ['fx', 'canopy', 'Rain on the canopy', ['1', '2', '3', '4', '5', '6']],
+      ['fx2', 'puddles', 'Puddles', ['step 1', 'step 2', 'step 3', 'rings 1', 'rings 2', 'rings 3']],
+      ['fx2', 'car', 'The car', ['car 1', 'car 2', 'car 3', 'glare faint', 'glare bright', 'glare gone']],
+      ['fx2', 'drips', 'Drips', ['hair', 'sleeve', 'hem', 'elbow', 'puddle', 'shaken off']]]]
+  ];
+  var gTab = 0;
+  function cells(base, e, caps, tall) {
+    if (!e) return '<p class="art">Not cut yet.</p>';
+    var h = '<div class="cells' + (tall ? ' tall' : '') + '">';
+    for (var i = 0; i < e.n; i++) {
+      var empty = e.empty && e.empty.indexOf(i) >= 0;
+      h += '<figure' + (empty ? ' class="empty"' : '') + '><img loading="lazy" alt="' + (caps[i] || '') + '" src="' + src(base + '-' + i, e.v) + '"><figcaption>' + (i + 1) + ' · ' + (caps[i] || '') + (empty ? ' (empty)' : '') + '</figcaption></figure>';
+    }
+    return h + '</div>';
+  }
+  function gallery() {
+    var tabs = document.getElementById('gTabs');
+    tabs.innerHTML = GAL.map(function (g, i) { return '<button type="button" data-g="' + i + '" aria-pressed="' + (i === gTab) + '">' + g[0] + '</button>'; }).join('');
+    tabs.querySelectorAll('[data-g]').forEach(function (b) { b.addEventListener('click', function () { gTab = +b.dataset.g; gallery(); }); });
+    document.getElementById('gBody').innerHTML = GAL[gTab][1].map(function (s) {
+      var kind = s[0], name = s[1], title = s[2], caps = s[3];
+      if (kind === 'props') return '<div class="sheet"><h3>' + title + '</h3>' + cells('prop-' + name, U.props[name], caps) + '</div>';
+      if (kind === 'street') return '<div class="sheet"><h3>' + title + '</h3>' + cells('street-prop', U.street.props, caps, true) + '</div>';
+      if (kind === 'fx') return '<div class="sheet"><h3>' + title + '</h3>' + cells('fx-' + name, U.fx[name], caps) + '</div>';
+      var e = U.fx[name] || {};
+      return '<div class="sheet"><h3>' + title + ' <small>version 1 and version 2 (the walk uses version ' + S.fxv.slice(1) + ')</small></h3><div class="duo">' +
+        ['v1', 'v2'].map(function (v) { return '<div><h3><small>Version ' + v.slice(1) + '</small></h3>' + cells('fx-' + name + '-' + v, e[v], caps) + '</div>'; }).join('') + '</div></div>';
+    }).join('');
+  }
+
+  /* ── Go ── */
+  fit(); fresh(); seedRain(); gallery();
+  say('Haechan', 'One umbrella. Try to keep up.', 3200);
+  requestAnimationFrame(function (t) { last = t; requestAnimationFrame(frame); });
+  RMQ.addEventListener && RMQ.addEventListener('change', seedRain);
+})();
+</script>
+</body>
+</html>

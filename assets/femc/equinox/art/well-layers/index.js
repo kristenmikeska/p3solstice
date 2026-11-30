@@ -5,6 +5,7 @@
      floor: { w, h, top, v }                    the strip, cropped: its top surface is row `top` (on the 82% line)
      prop / open: { n, w, h, v }                prop-0..5 / open-0..5 share ONE canvas w x h, base on its bottom edge
      build / ev: { n, wh: [[w, h], ...], v }    each cell trimmed to itself
+     waydown: { w, h, v }                       Lights Out's way down, front-on, trimmed (art batch 207)
    } }   v = the source's hash (cache version). */
 window.EQX_WELL_LAYERS = {
  "1": {
@@ -75,6 +76,11 @@ window.EQX_WELL_LAYERS = {
    "h": 941,
    "v": "78aa2712",
    "w": 1672
+  },
+  "waydown": {
+   "h": 869,
+   "v": "fbdb9f09",
+   "w": 1226
   }
  },
  "2": {
@@ -175,6 +181,11 @@ window.EQX_WELL_LAYERS = {
    "h": 941,
    "v": "87e374b0",
    "w": 1672
+  },
+  "waydown": {
+   "h": 811,
+   "v": "8bb86997",
+   "w": 1086
   }
  },
  "3": {
@@ -275,6 +286,11 @@ window.EQX_WELL_LAYERS = {
    "h": 941,
    "v": "88fd5962",
    "w": 1672
+  },
+  "waydown": {
+   "h": 687,
+   "v": "b419bc80",
+   "w": 1433
   }
  },
  "4": {
@@ -375,6 +391,11 @@ window.EQX_WELL_LAYERS = {
    "h": 941,
    "v": "69a94948",
    "w": 1672
+  },
+  "waydown": {
+   "h": 831,
+   "v": "cc956b20",
+   "w": 1389
   }
  },
  "5": {
@@ -475,6 +496,11 @@ window.EQX_WELL_LAYERS = {
    "h": 941,
    "v": "22ef0d95",
    "w": 1672
+  },
+  "waydown": {
+   "h": 899,
+   "v": "15fceb24",
+   "w": 1376
   }
  },
  "6": {
@@ -575,6 +601,11 @@ window.EQX_WELL_LAYERS = {
    "h": 941,
    "v": "2da4e110",
    "w": 1672
+  },
+  "waydown": {
+   "h": 819,
+   "v": "47cc4374",
+   "w": 1363
   }
  },
  "7": {
@@ -675,6 +706,11 @@ window.EQX_WELL_LAYERS = {
    "h": 941,
    "v": "eb7aa8e6",
    "w": 1672
+  },
+  "waydown": {
+   "h": 781,
+   "v": "d8957a66",
+   "w": 1298
   }
  },
  "8": {
@@ -775,6 +811,11 @@ window.EQX_WELL_LAYERS = {
    "h": 941,
    "v": "13ce9f47",
    "w": 1672
+  },
+  "waydown": {
+   "h": 903,
+   "v": "5cd3ea87",
+   "w": 1307
   }
  }
 };

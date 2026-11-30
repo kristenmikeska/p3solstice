@@ -27,6 +27,13 @@
    Stand-ins until the art exists (47): the way down is drawn in CSS; the prints are drawn in code; the follower uses its own
    walk sheets (appear / vanish). Reduced motion: no shake, no slide, the light follows at once; Reduce flashes (bt-calm): no
    flicker, no shake. Performance: fewer prints.
+   Art batch 207 (Nov 29; EQUINOX-ART-WIRING 47), each piece only when its picture is cut (else the stand-in above, unchanged):
+     the prints are Kat's decals (walk/fx prints 0-5: a pair per stop, fresh 0 -> half dried 1 -> almost gone 2; the wrong ones
+     3 -> 4 for B's last two stops and all of C; B's last, right behind them, 5: one print and a drag); the follower in Lights
+     Out A / B is its front-on close-up (walk/fx dread-lit) faded in and out instead of the appear / vanish frames; the way down
+     is that block's picture (well-layers eq-well-<n>-waydown) with the label over it; turning to the steps is the turn sheet
+     (walk.js plays it for any look back), B's thing and C's prints startle whoever has a startle sheet, and when the lantern
+     dies (Lights Out) and at C's last stop, whoever has a phone sheet gets their phone out; they put it away when Solar walks on.
    Hooks: window.__eqxDark = false turns both off; window.__eqxDarkForce = { lo: 'A' | 'B' | 'C' } or { fs: 'A' | 'B' | 'C' }
    plans that event on the next floor drawn (and starts it after 1 s of walking); __eqxDarkNow(k, v) starts one now (k 'lo' /
    'fs'); __eqxDarkStep(n) runs n Lights Out frames; FemcWellDark.state(). */
@@ -66,7 +73,7 @@
   /* ── Per floor ── */
   let plan = null, ev = null, stage = null, S = null;
   function floor(s) {
-    end(true); S = s; plan = null;
+    end(true); S = s; plan = null; if (phones) phones.ms.forEach(m => { m.hold = 0; }); phones = null;
     const m = mem(); m.fl++;
     if (W.__eqxDark === false) return;
     const f = W.__eqxDarkForce; if (f) { W.__eqxDarkForce = null; if (f.lo) plan = { k: 'lo', v: f.lo, at: 1 }; else if (f.fs) plan = { k: 'fs', v: f.fs, at: 1 }; return; }
@@ -83,6 +90,7 @@
   const calm = () => { const k = K(), a = k && k.api(); return S && a && S.phase === 'walk' && !S.arrive && !S.grab && !S.mom && !S.peek && !a.busy() && !(S.map && S.map.reaper); };
   function update(dt, s) {
     S = s;
+    if (phones) phonesTick(dt);
     if (ev && ev.k === 'fs') upFs(dt);
     if (ev || !plan || W.__eqxDark === false) return;
     if (!calm()) return;
@@ -157,7 +165,11 @@
 @keyframes wks-slide{to{transform:translateX(-260px) skewX(-14deg)}}
 @media (pointer:coarse),(max-width:760px),(max-aspect-ratio:11/10){.wkd .way{width:22cqw;height:9cqh}.wkd .pf{width:6cqh;height:6cqh}.wkd .ln{max-width:92cqw;font-size:2.1cqh;bottom:10cqh}.wkd .cd{left:3cqw;right:3cqw;width:auto;bottom:3cqh}.wkd .cd h3{font-size:5cqh}.wks{left:8px;top:8px;width:46vw}}
 @media (prefers-reduced-motion:reduce){.wkd.shake{animation:none}.wks .tk i{animation:none;position:relative;display:inline-block;margin-left:6px}.wks .tk{display:flex;justify-content:flex-end}.wkd,.wkd .ln,.wkd .cd{transition:none}}
-html.bt-calm .wkd.shake{animation:none}`;
+html.bt-calm .wkd.shake{animation:none}
+.wkd .th.lit{filter:drop-shadow(0 0 1.6cqh rgba(215,16,44,.35));transition:opacity .35s}
+.wkd .way.art{width:24cqw;height:auto}.wkd .way.art img{display:block;width:100%;height:auto}.wkd .way.art b{top:-1cqh}
+@media (pointer:coarse),(max-width:760px),(max-aspect-ratio:11/10){.wkd .way.art{width:34cqw;height:auto}}
+@media (prefers-reduced-motion:reduce){.wkd .th.lit{transition:none}}`;
   const style = () => { if (!document.getElementById('wkd-css')) { const s = document.createElement('style'); s.id = 'wkd-css'; s.textContent = CSS; document.head.appendChild(s); } };
 
   // [who, text]: who = 0 the first to speak, 1 the second (another member, else Solar), 's' Solar
@@ -169,6 +181,32 @@ html.bt-calm .wkd.shake{animation:none}`;
     way: 'There. The way down.' };
   const WAYS = [[0.18, 0.74], [0.84, 0.7], [0.62, 0.56], [0.3, 0.6]];
   const THING = (k, n) => { const kit = K(); return kit && kit.has('dread', k) ? kit.frameSrc('dread', k, n) : null; };
+  // art batch 207: the follower's front-on close-up, the block's way down, the prints sheet (null / false while not cut)
+  const LIT = () => { const kit = K(), im = kit && kit.fx && kit.fx('dread-lit') && kit.fxImg('dread-lit', 0); return im ? im.src : null; };
+  const WAY = bn => { const L = (W.EQX_WELL_LAYERS || {})[bn], d = L && L.waydown; return d ? `assets/femc/equinox/art/well-layers/eq-well-${bn}-waydown.webp?v=${d.v}` : null; };
+  const PRINTS = () => { const kit = K(); return !!(kit && kit.fx && kit.fx('prints') && kit.fx('prints').n >= 6); };
+  /* phones out (47P): whoever in the party has a phone sheet takes it out and holds it up (cells 0-3, held on 3; `low`: ends
+     pointing at the floor, cell 5); put away (2-0) when Solar walks on, or after `max` seconds */
+  let phones = null;
+  function phonesUp(low, max) {
+    const kit = K(); if (!kit || !S) return;
+    const ms = S.F.filter(m => m.id !== 'koromaru' && kit.has(m.id, 'phone') && m.a > 0.3); if (!ms.length) return;
+    ms.forEach((m, i) => { m.hold = 99; kit.play(m, 'phone', low ? [0, 1, 2, 3, 3, 5] : [0, 1, 2, 3], low ? 1.6 : 0.9, () => kit.play(m, 'phone', [low ? 5 : 3], 99)); });
+    phones = { ms, t: 0, max: max || 8, wait: 1.2 };
+  }
+  function phonesTick(dt) {
+    const P = phones; if (!P || !S) return; P.t += dt;
+    if (S.phase === 'dark' || P.t < P.wait) return;
+    if (!(S.P.moving || P.t > P.max)) return;
+    const kit = K(); phones = null;
+    P.ms.forEach(m => { if (!m.one || m.one.kind !== 'phone') { m.hold = 0; return; } m.hold = 0.5; kit.play(m, 'phone', [2, 1, 0], 0.5); });
+  }
+  // a startle (47S) on the member nearest x who has the sheet (never Koromaru); nothing without one
+  function startleNear(x) {
+    const kit = K(); if (!kit || !S) return;
+    const m = S.F.filter(e => e.id !== 'koromaru' && kit.has(e.id, 'startle') && e.a > 0.3).sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0];
+    if (m) { m.hold = Math.max(m.hold || 0, 1.4); kit.play(m, 'startle', [0, 1, 2, 3, 3, 4, 5], 1.4); }
+  }
 
   function startLo(v) {
     const kit = K(), pk = W.FemcWalk && W.FemcWalk.peek(); if (!kit || !pk) return false;
@@ -178,7 +216,8 @@ html.bt-calm .wkd.shake{animation:none}`;
     const ids = talkers().map(m => m.id), all = S.F.map(m => m.id);
     const el = document.createElement('div'); el.className = 'wkd'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Lights out: move the light with the mouse, a finger or the arrow keys to find the way down.');
     const bg = (S.floor && S.floor.bg) || 'assets/femc/bg/eqx-well-office-floor.webp';
-    el.innerHTML = `<i class="rm" style="background-image:url('${esc(bg)}')"></i><div class="way"><i></i><b>▼ Way down</b></div><span class="lamp"></span><img class="th" alt="">
+    const waySrc = WAY(S.bn), litSrc = LIT();
+    el.innerHTML = `<i class="rm" style="background-image:url('${esc(bg)}')"></i><div class="way${waySrc ? ' art' : ''}">${waySrc ? `<img src="${esc(waySrc)}" alt="">` : '<i></i>'}<b>▼ Way down</b></div><span class="lamp"></span><img class="th${litSrc ? ' lit' : ''}" alt="">
       <canvas aria-hidden="true"></canvas><div class="bat"><i></i><span>34%</span></div>
       <div class="pty">${all.map(id => `<span class="pf" data-id="${esc(id)}"><img src="assets/femc/portraits/${esc(id)}-equinox/${id === 'koromaru' ? 'neutral' : 'serious'}.webp" alt="${esc(NAME(id))}"></span>`).join('')}</div>
       <div class="ln" aria-live="polite"><b></b><span></span></div><span class="how">Move the light · mouse · finger · arrow keys</span>
@@ -189,8 +228,9 @@ html.bt-calm .wkd.shake{animation:none}`;
     const way = q('.way'); way.style.left = pw[0] * 100 + '%'; way.style.top = pw[1] * 100 + '%';
     const thing = q('.th'); thing.style.height = '46cqh';
     // the follower's frames, loaded before anything plays (no blank frame when it shows)
-    ['appear', 'vanish'].forEach(k => { for (let i = 0; i < 6; i++) { const s = THING(k, i); if (s) kit.img(s); } });
-    ev = { k: 'lo', v, el, X, cv, ids, way: pw, thing, t: 0, tm: [], st: { lamp: 75, on: false, x: 0.5, y: 0.55, tx: 0.5, ty: 0.55, r: 14, bat: 1, other: false, ox: 0.9, oy: 0.3, or: 9, seen: [], swept: 0, phase: 'lamp', sweepT: 0 }, raf: 0, last: 0 };
+    if (litSrc) kit.img(litSrc); else ['appear', 'vanish'].forEach(k => { for (let i = 0; i < 6; i++) { const s = THING(k, i); if (s) kit.img(s); } });
+    phonesUp(false, 8);   // 47P: the others get their phones out as the lantern dies (seen as the dark comes down, and when it lifts)
+    ev = { k: 'lo', v, el, X, cv, ids, way: pw, thing, lit: litSrc, t: 0, tm: [], st: { lamp: 75, on: false, x: 0.5, y: 0.55, tx: 0.5, ty: 0.55, r: 14, bat: 1, other: false, ox: 0.9, oy: 0.3, or: 9, seen: [], swept: 0, phase: 'lamp', sweepT: 0 }, raf: 0, last: 0 };
     const E = ev;
     const size = () => { const r = el.getBoundingClientRect(), d = Math.min(2, W.devicePixelRatio || 1); cv.width = Math.max(1, r.width * d); cv.height = Math.max(1, r.height * d); };
     size(); E.ro = W.ResizeObserver ? new ResizeObserver(size) : null; if (E.ro) E.ro.observe(el);
@@ -238,12 +278,13 @@ html.bt-calm .wkd.shake{animation:none}`;
   function lit(x, y, r) { const st = ev.st, el = ev.el; return st.on && !st.flick && Math.hypot((st.x - x) * el.clientWidth, (st.y - y) * el.clientHeight) < (r || st.r * 0.55) * el.clientWidth / 100; }
   function placeThing(x, y) {
     const E = ev, t = E.thing; t.style.left = x * 100 + '%'; t.style.top = y * 100 + '%'; E.tx = x; E.ty = y; E.st.thing = true;
+    if (E.lit) { t.src = E.lit; E.anim = null; t.classList.add('on'); return; }   // 47F: front-on, it is simply there in the light
     // it gathers out of nothing (appear 0-5), unless motion is reduced: then it's simply there
     const n = RM() ? 5 : 0; t.src = THING('appear', n) || ''; t.classList.add('on'); E.anim = RM() ? null : { k: 'appear', t: 0 };
   }
   function hideThing() {
     const E = ev; if (!E) return; E.st.thing = false;
-    if (RM() || !THING('vanish', 0)) { E.thing.classList.remove('on'); return; }
+    if (E.lit || RM() || !THING('vanish', 0)) { E.thing.classList.remove('on'); return; }
     E.anim = { k: 'vanish', t: 0 };
   }
   function loFrame(ts) {
@@ -397,8 +438,10 @@ html.bt-calm .wkd.shake{animation:none}`;
     const E = ev, r = E.el.querySelectorAll('.tk')[row]; if (!r) return;
     const i = document.createElement('i'); if (x) i.className = 'x'; r.appendChild(i); while (r.children.length > 18) r.removeChild(r.firstChild);
   }
-  function fsPrint(x, dir, keep) {
-    const E = ev; E.prints.push({ x, dir, keep: !!keep, t: 0 });
+  function fsPrint(x, dir, keep, wrong, drag) {
+    const E = ev;
+    if (PRINTS()) { E.prints.push({ x, dir, keep: !!keep, t: 0, art: true, wrong: !!wrong, drag: !!drag }); const max = PERF() ? 5 : 12; while (E.prints.length > max) E.prints.shift(); return; }
+    E.prints.push({ x, dir, keep: !!keep, t: 0 });
     E.prints.push({ x: x - dir * 22, dir, keep: !!keep, t: -0.05, lo: 1 });
     const max = PERF() ? 10 : 24; while (E.prints.length > max) E.prints.shift();
   }
@@ -433,7 +476,8 @@ html.bt-calm .wkd.shake{animation:none}`;
       let x, dir;
       if (v === 'C') { x = P.x + P.f * SH * [3.4, 2.7, 2.0][Math.min(n, 2)]; dir = -P.f; }
       else { x = tail.x + back * SH * (v === 'A' ? 2.3 : [2.7, 2.0, 1.4, 0.6][Math.min(n, 3)]); dir = P.f; }
-      fsPrint(x, dir, v === 'B' && n >= 3 || v === 'C' && n >= 2);
+      fsPrint(x, dir, v === 'B' && n >= 3 || v === 'C' && n >= 2, v === 'C' || v === 'B' && n >= 2, v === 'B' && n >= 3);
+      if (v === 'C' && n === 2) kit.later(RM() ? 0.1 : 0.3, () => { if (ev === E) startleNear(x); });   // 47S: prints in front of them
       kit.cue('step.', x, kit.GY - 6, 'them');
       if (k) kit.later(RM() ? 0.1 : 0.25, () => { if (ev !== E) return; k.f = Math.sign(x - k.x) || k.f; k.faceT = 2; kit.cue('grrr…', k.x, kit.GY - kit.SH * 0.55, 'close'); });
     });
@@ -447,18 +491,31 @@ html.bt-calm .wkd.shake{animation:none}`;
         // right behind the last of them, for half a second; never near Koromaru
         let x = tail.x + back * SH * 0.9; if (k && Math.abs(x - k.x) < SH * 1.4) x = k.x + back * SH * 1.4;
         E.thing = { x, t: 0.5, f: -back }; kit.shake(4, 0.3);
+        startleNear(x);   // 47S
       });
       kit.later(RM() ? 0.8 : 2.6, () => { if (ev !== E) return; E.done = true; E.lock = 4.5; kit.clearKeys(); S.auto = { x: P.x + P.f * SH * 6, res: null }; });
     }
-    if (v === 'C' && n === 2) kit.later(RM() ? 0.5 : 1.9, () => { if (ev !== E) return; E.done = true; if (kit.has('solar', 'light')) kit.play(P, 'light', [0, 1, 2, 2], 1.4); kit.cue('just prints. coming this way.', P.x + P.f * SH * 2, kit.GY - SH * 0.5, 'them'); E.endT = 4; });
+    if (v === 'C' && n === 2) kit.later(RM() ? 0.5 : 1.9, () => { if (ev !== E) return; E.done = true; if (kit.has('solar', 'light')) kit.play(P, 'light', [0, 1, 2, 2], 1.4); phonesUp(true, 6); kit.cue('just prints. coming this way.', P.x + P.f * SH * 2, kit.GY - SH * 0.5, 'them'); E.endT = 4; });
     if (v === 'A' && n === 2) kit.later(RM() ? 0.5 : 4.2, () => { if (ev !== E) return; E.done = true; kit.cue('the steps keep pace from here on', P.x, kit.GY - SH * 1.4, 'them'); E.endT = 6; });
   }
   function draw(cx, s) {
     const E = ev; if (!E || E.k !== 'fs') return;
     const kit = K(), P = s.P, SH = kit.SH, GY = kit.GY;
     cx.save();
+    // (drawn prints and the decals share the loop below)
+    // 47A: Kat's decals, one pair a stop, on the floor just in front of the ground line, the toe the way it walks
+    const pc = PRINTS() && kit.fx('prints').c, ps = pc ? SH * 0.34 * pc[0][5] / pc[0][0] : 0;   // cell 0 (a staggered pair) about a third of a person's height long: each print ~0.2
     E.prints.forEach(p => {
       if (p.t < 0) return;
+      if (p.art) {
+        if (!pc) return;
+        const life = p.keep ? 1 : clamp(1 - (p.t - 6) / 2, 0, 1), inA = Math.min(1, p.t / 0.25), near = clamp(1 - Math.abs(p.x - P.x) / (SH * 5), 0.45, 1);
+        const al = 0.95 * life * inA * near; if (al < 0.02) return;
+        const seq = p.drag ? [5] : p.wrong ? [3, 4] : [0, 1, 2], st = p.keep ? 0 : p.t / 2.2, i = Math.min(seq.length - 1, Math.floor(st)), mix = p.keep || i >= seq.length - 1 ? 0 : clamp((st - i - 0.75) / 0.25, 0, 1);
+        kit.fxDraw('prints', seq[i], p.x, GY + SH * 0.035, ps, 'c', al * (1 - mix), p.dir < 0);
+        if (mix > 0) kit.fxDraw('prints', seq[i + 1], p.x, GY + SH * 0.035, ps, 'c', al * mix, p.dir < 0);
+        return;
+      }
       const life = p.keep ? 1 : clamp(1 - (p.t - 4) / 2, 0, 1), inA = Math.min(1, p.t / 0.25);
       const near = clamp(1 - Math.abs(p.x - P.x) / (SH * 5), 0.4, 1), al = 0.85 * life * inA * near; if (al < 0.02) return;
       const y = GY + (p.lo ? 7 : 3), w = SH * 0.07, h = SH * 0.018;

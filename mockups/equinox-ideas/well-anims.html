@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Well Animations</title>
+<!-- DESIGN MOCKUP ONLY (Nov 29 2026). A viewer for art batch 207 (EQUINOX-ART-TODO 47): the new side-on sheets (turn, startle,
+     phone) at the walk's real size on a Well block, the "hears a step, turns, stares, turns back" beat, the footprint decals, the
+     follower's front-on close-up at the edge of a phone light, and the eight ways down on their blocks. Reads only what the game
+     reads (walk/index.js, walk-place.js, walk/fx/index.js, well-layers/index.js), so a re-cut shows here at once. Anyone without
+     a sheet shows what the game keeps showing instead (the idle look-back, the idle startle, Solar's own phone-light sheet).
+     No audio. Reduced motion: nothing loops; each button shows the pose it ends on, and the frame strip steps by hand. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.far { position: absolute; inset: 0 0 18% 0; background: 0 100% / auto 100% repeat-x; filter: brightness(.55) saturate(.9); }
+.flr { position: absolute; left: 0; right: 0; top: 82%; bottom: 0; background: 0 0 / auto 100% repeat-x; filter: brightness(.6); }
+.lit { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: radial-gradient(ellipse 34% 60% at var(--lx, 50%) 62%, transparent 30%, rgba(5, 1, 2, .72) 100%); }
+.spr { position: absolute; z-index: 5; max-width: none; pointer-events: none; }
+.cue { position: absolute; z-index: 8; transform: translate(-50%, -100%); font: italic 800 3cqh/1 var(--loud); letter-spacing: .2em; text-transform: lowercase; color: var(--red2);
+  text-shadow: 0 0 1cqh var(--red); opacity: 0; transition: opacity .25s; }
+.cue.on { opacity: 1; }
+.cap { position: absolute; left: 2.4cqw; top: 2.4cqh; z-index: 9; font: italic 900 3.6cqh/1 var(--loud); text-transform: uppercase; letter-spacing: .04em; }
+.cap small { display: block; margin-top: .6cqh; font: 600 1.9cqh/1.3 var(--body); text-transform: none; letter-spacing: .02em; color: var(--ash); }
+.cap small.miss { color: var(--red2); }
+.strip { display: flex; gap: 6px; margin: 10px 0 0; overflow-x: auto; padding-bottom: 4px; }
+.strip button { flex: none; width: 74px; height: 98px; background: var(--deep); border: 1px solid var(--clot); position: relative; }
+.strip button img { position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 18px); object-fit: contain; }
+.strip button span { position: absolute; left: 0; right: 0; bottom: 2px; font: 700 11px/1 var(--loud); color: var(--ash); text-align: center; }
+.strip button.on { border-color: var(--red); background: var(--blood); }
+h2.sec { max-width: 1240px; margin: 34px auto 0; padding: 0 16px; font: italic 900 30px/1 var(--loud); text-transform: uppercase; color: var(--red2); }
+p.sub { max-width: 1240px; margin: 6px auto 0; padding: 0 16px; color: #d9c9c3; font-size: 15px; line-height: 1.45; }
+/* prints */
+.pf { position: absolute; z-index: 4; transform: translate(-50%, -50%); }
+.pl { position: absolute; z-index: 6; transform: translateX(-50%); top: 92%; font: 700 2cqh/1 var(--loud); letter-spacing: .1em; color: var(--ash); text-transform: uppercase; white-space: nowrap; }
+.dk { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: rgba(5, 1, 2, var(--dk, .35)); }
+/* dread-lit */
+#D { cursor: crosshair; touch-action: none; }
+#D .rm { position: absolute; inset: -2%; background: center / cover; filter: brightness(.9) saturate(.9); }
+#D .th { position: absolute; z-index: 2; height: 52cqh; width: auto; max-width: none; transform: translate(-50%, -100%); filter: drop-shadow(0 0 1.6cqh rgba(215, 16, 44, .35)); }
+#D canvas { position: absolute; inset: 0; z-index: 5; width: 100%; height: 100%; pointer-events: none; }
+/* ways down */
+.ways { max-width: 1240px; margin: 14px auto 0; padding: 0 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.way { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--blood); background: var(--ink); }
+.way .rm { position: absolute; inset: 0; background: center / cover; filter: brightness(.5); }
+.way img { position: absolute; left: 50%; top: 66%; width: 38%; transform: translate(-50%, -50%); }
+.way .lb { position: absolute; left: 8px; top: 8px; z-index: 2; font: italic 900 18px/1 var(--loud); text-transform: uppercase; text-shadow: 0 2px 0 var(--ink); }
+.way .lb small { display: block; font: 600 11px/1.2 var(--body); text-transform: none; color: var(--ash); }
+.way.dark .rm { filter: brightness(.12); }
+.way.dark img { -webkit-mask: radial-gradient(circle at 50% 45%, #000 30%, transparent 72%); mask: radial-gradient(circle at 50% 45%, #000 30%, transparent 72%); }
+@media (max-width: 720px) { .strip button { width: 58px; height: 78px; } .cap { font-size: 3cqh; } .cap small { font-size: 1.7cqh; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2">‹ All ideas</a>
+  <span class="kick">Equinox · art batch 207 · the Well</span>
+  <h1>The new <span>Well animations</span></h1>
+  <p>Kat's section 47 pictures as the walk draws them: turning round to face the dark, startled, phones out, the prints, the follower in a phone light and the ways down.</p>
+</header>
+
+<main class="wrap">
+  <div class="frame" id="F" aria-label="The chosen character on a Well block at the walk's size">
+    <i class="far" id="far"></i><i class="flr" id="flr"></i>
+    <img class="spr" id="spr" alt="">
+    <span class="cue" id="cue">step.</span>
+    <i class="lit"></i>
+    <div class="cap" id="cap"></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="who"><span class="lbl">Who</span></div>
+  <div class="ctrl" id="what"><span class="lbl">Play</span>
+    <button type="button" data-a="turn">Turn</button><button type="button" data-a="back">Turn back</button><button type="button" data-a="startle">Startle</button>
+    <button type="button" data-a="phone">Phone</button><button type="button" data-a="beat">The beat</button><button type="button" data-a="walk">Walk</button></div>
+  <div class="ctrl" id="blk"><span class="lbl">Block</span></div>
+  <div class="ctrl"><span class="lbl">Loop</span><button type="button" id="loop" aria-pressed="true">On</button></div>
+  <div class="strip" id="strip" aria-label="Frames of this sheet"></div>
+</main>
+
+<h2 class="sec">The prints</h2>
+<p class="sub">All six cells of <code>eq-well-prints</code> on a floor, at the size the walk lays them (a staggered pair about a third of a person's height long), toe to the right as walked. 0-2 ordinary (fresh, half dried, almost gone), 3-4 the wrong ones, 5 the single print with the drag (B's last stop).</p>
+<main class="wrap"><div class="frame" id="P" aria-label="The six footprint decals on a Well floor"><i class="far" id="pfar"></i><i class="flr" id="pflr"></i><i class="dk"></i><i class="vig"></i><i class="grain"></i></div></main>
+
+<h2 class="sec">The follower, lit</h2>
+<p class="sub">Lights Out A and B: it stands at the edge of Solar's phone light. Move the light (mouse, finger or arrow keys); the follower stays where it is.</p>
+<main class="wrap"><div class="frame" id="D" tabindex="0" aria-label="Move the phone light with the mouse, a finger or the arrow keys"><i class="rm" id="drm"></i><img class="th" id="dth" alt=""><canvas id="dcv" aria-hidden="true"></canvas><div class="cap" id="dcap"></div><i class="vig"></i><i class="grain"></i></div>
+  <div class="ctrl"><span class="lbl">Light</span><button type="button" id="dfull" aria-pressed="false">Lights on (check the picture)</button></div></main>
+
+<h2 class="sec">The ways down</h2>
+<p class="sub">Each block's front-on way down on its own backdrop (the Lights Out room). Dark = roughly how it reads under the phone light.</p>
+<div class="ctrl" style="max-width:1240px;margin:10px auto 0;padding:0 16px"><span class="lbl">Show</span><button type="button" id="wdark" aria-pressed="false">In the dark</button></div>
+<div class="ways" id="ways"></div>
+
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <p><strong>Turn</strong> plays cells 0-4 (and 5 once held), <strong>Turn back</strong> 4-0, <strong>The beat</strong> is the game's It stops when you stop look: a step behind, the turn, a stare, the turn back. <strong>Startle</strong> plays 0, 1, 2, 3, 3, 4, 5 over 1.4 s; <strong>Phone</strong> takes it out and holds it up (0-3), then points it at the floor (5).</p>
+    <p>Anyone without the sheet shows what the game still shows them: the idle sheet's look back (idle 2) or start (idle 3); Solar's phone is her own light sheet.</p>
+  </div>
+  <div>
+    <h2>Where it is in the game</h2>
+    <p>The turn plays for every look back on the walk (the last in line glancing at the dark, It stops when you stop, Solar's glance at Wrong and her look at the hand). Startles: the drip moment, B's thing at the edge of the light, C's prints. Phones: when the lantern dies in Lights Out and at C's last stop. Prints, the lit follower and the ways down: It stops when you stop and Lights Out.</p>
+    <p class="art">Reads assets/femc/equinox/art/walk/ (index.js, fx/index.js), data/walk-place.js and art/well-layers/index.js.</p>
+  </div>
+</section>
+
+<script src="../../assets/femc/equinox/data/walk-place.js?v=2"></script>
+<script src="../../assets/femc/equinox/art/walk/index.js?v=12"></script>
+<script src="../../assets/femc/equinox/art/walk/fx/index.js?v=4"></script>
+<script src="../../assets/femc/equinox/art/well-layers/index.js?v=8"></script>
+<script>
+(function () {
+  'use strict';
+  var A = '../../assets/femc/', WI = window.EQX_WALK_INDEX || {}, WP = window.EQX_WALK_PLACE || {}, FX = window.EQX_WALK_FX || {}, WL = window.EQX_WELL_LAYERS || {};
+  var RMQ = window.matchMedia('(prefers-reduced-motion: reduce)'), RM = function () { return RMQ.matches; };
+  var $ = function (id) { return document.getElementById(id); };
+  var BLOCKS = ['The Mouth', 'The Doorstep', 'The First Hill', 'The Second Hill', 'The Third Hill', 'The Road Home', 'The Tree', 'The Sorghum Field'];
+  var WHO = ['solar', 'haechan', 'jungwon', 'minji', 'yunjin', 'hanni', 'hyein', 'jihoon'];
+  var NAME = { solar: 'Solar', haechan: 'Haechan', jungwon: 'Jungwon', minji: 'Minji', yunjin: 'Yunjin', hanni: 'Hanni', hyein: 'Hyein', jihoon: 'Jihoon' };
+  var FPS = { walk: 9, idle: 1.1, turn: 8, startle: 8, phone: 6, light: 3 };
+  var PICS = {};
+  function pic(src) { var im = PICS[src]; if (!im) { im = PICS[src] = new Image(); im.decoding = 'async'; im.src = src; } return im; }
+  function has(id, k) { return !!(WI[id] && WI[id][k]); }
+  function src(id, k, n) { return A + 'equinox/art/walk/' + id + '-' + k + '-' + n + '.webp?v=' + WI[id][k].v; }
+  function layer(bn, part) { var L = (WL[bn] || {})[part]; return L ? A + 'equinox/art/well-layers/eq-well-' + bn + '-' + part + '.webp?v=' + L.v : null; }
+  function fxSrc(nm, i) { var f = FX[nm]; return f && i < f.n ? A + 'equinox/art/walk/fx/' + nm + '-' + i + '.webp?v=' + f.v : null; }
+
+  /* ── the stage: one sprite at the walk's size (Solar head-to-heel 38% of a 16:9 stage, ground at 82%) ── */
+  var F = $('F'), SP = $('spr'), who = 'solar', bn = 2, loop = !RM(), gen = 0, T = [], cur = { k: 'idle', f: 0 };
+  function later(ms, fn) { var g = gen; T.push(setTimeout(function () { if (g === gen) fn(); }, ms)); }
+  function stop() { gen++; T.forEach(clearTimeout); T = []; }
+  function show(k, f) {
+    if (!has(who, k)) return;
+    cur = { k: k, f: f };
+    var s = WI[who][k], c = WI[who], p = WP[who] || {}, ps = (p['*'] || {}).s || 1, pk = (p[k] || {}).s || 1, mx = ((p['*'] || {}).x || 0) + ((p[k] || {}).x || 0);
+    var W = F.clientWidth, H = F.clientHeight, tall = (W < H ? W * 9 / 16 * 1.25 : H) * .38;
+    var sc = tall * c.s * ps * pk / s.fig, u = src(who, k, f), im = pic(u);
+    var put = function () { SP.src = u; }; if (im.complete && im.naturalWidth) put(); else im.onload = put;
+    SP.style.width = s.w * sc + 'px'; SP.style.height = s.h * sc + 'px';
+    SP.style.left = (W * .5 + mx / 100 * H - s.ax * sc) + 'px'; SP.style.top = (H * .82 - s.gy * sc) + 'px';
+    paintStrip();
+  }
+  function seq(k, frames, dur, then) {   // frames over dur seconds (the game's one-shots); reduced motion: the last frame only
+    if (!has(who, k)) return then && then();
+    if (RM()) { show(k, frames[frames.length - 1]); return then && then(); }
+    frames.forEach(function (f, i) { later(i * dur * 1000 / frames.length, function () { show(k, f); }); });
+    later(dur * 1000, function () { if (then) then(); });
+  }
+  function cue(on) { var c = $('cue'); c.style.left = '24%'; c.style.top = '74%'; c.classList.toggle('on', !!on); }
+  function cap(t, note, miss) { $('cap').innerHTML = t + (note ? '<small' + (miss ? ' class="miss"' : '') + '>' + note + '</small>' : ''); }
+  function again(fn, ms) { if (loop && !RM()) later(ms, fn); }
+
+  var ACT = {
+    turn: function () {
+      if (!has(who, 'turn')) { cap('Turn', 'No turn sheet yet: the game shows the idle look-back (idle 2).', true); show('idle', 2); return; }
+      cap('Turn', 'Cells 0-4 forward, then 5 once held a second.'); show('turn', 0);
+      seq('turn', [0, 1, 2, 3, 4], .62, function () { later(1000, function () { show('turn', 5); again(ACT.turn, 1400); }); });
+    },
+    back: function () {
+      if (!has(who, 'turn')) { cap('Turn back', 'No turn sheet yet: the game drops straight back to idle.', true); show('idle', 0); return; }
+      cap('Turn back', 'Cells 4-0 (the game plays the turn backwards).'); show('turn', 4);
+      later(500, function () { seq('turn', [4, 3, 2, 1, 0], .62, function () { again(ACT.back, 1200); }); });
+    },
+    startle: function () {
+      if (!has(who, 'startle')) { cap('Startle', 'No startle sheet yet: the game shows idle 3 for half a second.', true); show('idle', 3); again(ACT.startle, 1500); return; }
+      cap('Startle', '0, 1, 2, 3, 3, 4, 5 over 1.4 s.'); show('startle', 0);
+      seq('startle', [0, 1, 2, 3, 3, 4, 5], 1.4, function () { again(ACT.startle, 1400); });
+    },
+    phone: function () {
+      var k = has(who, 'phone') ? 'phone' : who === 'solar' && has('solar', 'light') ? 'light' : null;
+      if (!k) { cap('Phone', 'No phone sheet yet: the game keeps them as they are (idle).', true); show('idle', 0); return; }
+      cap('Phone', k === 'light' ? 'Solar uses her own phone-light sheet (light).' : 'Out and up (0-3), held, then pointed at the floor (5), put away (2-0).');
+      show(k, 0);
+      seq(k, [0, 1, 2, 3], .9, function () { later(1400, function () { seq(k, [4], .6, function () { seq(k, [5], 1, function () { seq(k, [2, 1, 0], .5, function () { again(ACT.phone, 900); }); }); }); }); });
+    },
+    beat: function () {
+      cap('Hears a step, turns, stares, turns back', has(who, 'turn') ? 'It stops when you stop: the last in line.' : 'No turn sheet: the game\'s look back is idle 2.', !has(who, 'turn'));
+      show('idle', 0); cue(false);
+      later(RM() ? 0 : 700, function () { cue(true); });
+      later(RM() ? 0 : 1600, function () {
+        if (!has(who, 'turn')) { show('idle', 2); later(RM() ? 0 : 2200, function () { show('idle', 0); cue(false); again(ACT.beat, 1500); }); return; }
+        seq('turn', [0, 1, 2, 3, 4], .5, function () {
+          cue(false); later(RM() ? 0 : 1000, function () { show('turn', 5);
+            later(RM() ? 0 : 1100, function () { seq('turn', [5, 4, 3, 2, 1, 0], .55, function () { show('idle', 0); again(ACT.beat, 1800); }); }); });
+        });
+      });
+    },
+    walk: function () {
+      cap('Walk', 'For comparison: the walk at its own frame rate.');
+      var n = WI[who].walk.n, i = 0;
+      (function step() { show('walk', i % n); i++; if (!RM() && (loop || i < n)) later(1000 / FPS.walk, step); })();
+    }
+  };
+  var act = 'beat';
+  function run(a) { stop(); cue(false); act = a; document.querySelectorAll('#what button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.a === a)); }); ACT[a](); }
+
+  function paintStrip() {
+    var k = cur.k, s = WI[who][k], el = $('strip'); if (!s) return;
+    if (el.dataset.k !== who + k) {
+      el.dataset.k = who + k; el.innerHTML = '';
+      for (var i = 0; i < s.n; i++) { var b = document.createElement('button'); b.type = 'button'; b.dataset.f = i; b.innerHTML = '<img alt="" src="' + src(who, k, i) + '"><span>' + k + ' ' + i + '</span>'; el.appendChild(b); }
+    }
+    el.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', +b.dataset.f === cur.f); });
+  }
+  $('strip').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; stop(); show(cur.k, +b.dataset.f); });
+
+  function setBlock(n) {
+    bn = n; $('far').style.backgroundImage = 'url("' + layer(n, 'far') + '")'; $('flr').style.backgroundImage = 'url("' + layer(n, 'floor') + '")';
+    document.querySelectorAll('#blk button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.b === n)); });
+  }
+  WHO.forEach(function (id) {
+    if (!WI[id]) return;
+    var b = document.createElement('button'); b.type = 'button'; b.dataset.w = id;
+    var got = ['turn', 'startle', 'phone'].filter(function (k) { return has(id, k); }).length + (id === 'solar' && has(id, 'light') ? 1 : 0);
+    b.textContent = NAME[id] + (got ? '' : ' (none yet)'); $('who').appendChild(b);
+  });
+  for (var n = 1; n <= 8; n++) { var b = document.createElement('button'); b.type = 'button'; b.dataset.b = n; b.textContent = n; b.title = BLOCKS[n - 1]; $('blk').appendChild(b); }
+  $('who').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; who = b.dataset.w; $('strip').dataset.k = '';
+    document.querySelectorAll('#who button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    Object.keys(WI[who]).forEach(function (k) { if (WI[who][k].n) for (var i = 0; i < WI[who][k].n; i++) pic(src(who, k, i)); }); run(act); });
+  $('what').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) run(b.dataset.a); });
+  $('blk').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setBlock(+b.dataset.b); });
+  $('loop').addEventListener('click', function () { loop = !loop; this.setAttribute('aria-pressed', String(loop)); this.textContent = loop ? 'On' : 'Off'; run(act); });
+  if (RM()) { $('loop').setAttribute('aria-pressed', 'false'); $('loop').textContent = 'Off (reduced motion)'; $('loop').disabled = true; }
+  setBlock(2); document.querySelector('#who button').click();
+  if (window.ResizeObserver) new ResizeObserver(function () { show(cur.k, cur.f); paintPrints(); }).observe(F);
+
+  /* ── the prints on a floor ── */
+  var PF = $('P');
+  $('pfar').style.backgroundImage = 'url("' + layer(2, 'far') + '")'; $('pflr').style.backgroundImage = 'url("' + layer(2, 'floor') + '")';
+  function paintPrints() {
+    PF.querySelectorAll('.pf,.pl').forEach(function (e) { e.remove(); });
+    var f = FX.prints; if (!f) { var m = document.createElement('div'); m.className = 'pl'; m.style.left = '50%'; m.style.top = '40%'; m.textContent = 'eq-well-prints not cut yet'; PF.appendChild(m); return; }
+    var W = PF.clientWidth, H = PF.clientHeight, SH = (W < H ? W * 9 / 16 * 1.25 : H) * .38, c0 = f.c[0], s = SH * .34 / c0[0];
+    var NAMES = ['fresh', 'half dried', 'almost gone', 'wrong, fresh', 'wrong, dried', 'drag'];
+    for (var i = 0; i < 6 && i < f.n; i++) {
+      var c = f.c[i], im = document.createElement('img'), x = W * (.1 + i * .16);
+      im.className = 'pf'; im.alt = 'prints ' + i; im.src = fxSrc('prints', i);
+      im.style.width = c[0] * s + 'px'; im.style.left = x + 'px'; im.style.top = (H * .82 + SH * .035) + 'px'; PF.appendChild(im);
+      var l = document.createElement('div'); l.className = 'pl'; l.style.left = x + 'px'; l.textContent = i + ' · ' + NAMES[i]; PF.appendChild(l);
+    }
+  }
+  paintPrints();
+
+  /* ── the follower at the edge of a phone light ── */
+  var D = $('D'), cv = $('dcv'), X = cv.getContext('2d'), L = { x: .42, y: .55, tx: .42, ty: .55 }, full = false;
+  $('drm').style.backgroundImage = 'url("' + A + 'bg/eq-well-3.webp")';
+  var lit = fxSrc('dread-lit', 0); $('dth').src = lit || (has('dread', 'appear') ? src('dread', 'appear', 5) : '');
+  $('dth').style.left = '64%'; $('dth').style.top = '84%';
+  $('dcap').innerHTML = lit ? 'Lights Out<small>eq-dread-lit, front-on</small>' : 'Lights Out<small class="miss">eq-dread-lit not cut yet: the game uses its side-on appear frames</small>';
+  function dsize() { var r = D.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.max(1, r.width * d); cv.height = Math.max(1, r.height * d); }
+  dsize(); if (window.ResizeObserver) new ResizeObserver(dsize).observe(D);
+  function aim(e) { var r = D.getBoundingClientRect(); L.tx = (e.clientX - r.left) / r.width; L.ty = (e.clientY - r.top) / r.height; }
+  D.addEventListener('pointermove', aim); D.addEventListener('pointerdown', aim);
+  D.addEventListener('keydown', function (e) { var d = { ArrowLeft: [-.05, 0], ArrowRight: [.05, 0], ArrowUp: [0, -.06], ArrowDown: [0, .06] }[e.key]; if (d) { e.preventDefault(); L.tx = Math.max(0, Math.min(1, L.tx + d[0])); L.ty = Math.max(0, Math.min(1, L.ty + d[1])); } });
+  $('dfull').addEventListener('click', function () { full = !full; this.setAttribute('aria-pressed', String(full)); });
+  (function frame() {
+    var k = RM() ? 1 : .12; L.x += (L.tx - L.x) * k; L.y += (L.ty - L.y) * k;
+    var w = cv.width, h = cv.height, u = w / 100;
+    X.globalCompositeOperation = 'source-over'; X.clearRect(0, 0, w, h);
+    if (!full) {
+      X.fillStyle = 'rgba(4,1,2,.985)'; X.fillRect(0, 0, w, h); X.globalCompositeOperation = 'destination-out';
+      var g = X.createRadialGradient(L.x * w, L.y * h, 0, L.x * w, L.y * h, 16 * u); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(.55, 'rgba(0,0,0,.8)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      X.fillStyle = g; X.beginPath(); X.arc(L.x * w, L.y * h, 16 * u, 0, 7); X.fill();
+      X.globalCompositeOperation = 'source-over';
+      var t = X.createRadialGradient(L.x * w, L.y * h, 0, L.x * w, L.y * h, 16 * u); t.addColorStop(0, 'rgba(255,90,95,.12)'); t.addColorStop(1, 'rgba(255,90,95,0)'); X.fillStyle = t; X.fillRect(0, 0, w, h);
+    }
+    requestAnimationFrame(frame);
+  })();
+
+  /* ── the ways down ── */
+  for (var b2 = 1; b2 <= 8; b2++) {
+    var d = WL[b2] && WL[b2].waydown, el = document.createElement('div'); el.className = 'way';
+    el.innerHTML = '<i class="rm" style="background-image:url(\'' + A + 'bg/eq-well-' + b2 + '.webp\')"></i>' + (d ? '<img alt="" src="' + layer(b2, 'waydown') + '">' : '') +
+      '<span class="lb">' + b2 + ' · ' + BLOCKS[b2 - 1] + '<small>' + (d ? 'eq-waydown-' + b2 + ' · ' + d.w + ' × ' + d.h : 'not made yet: the game draws a dark hole') + '</small></span>';
+    $('ways').appendChild(el);
+  }
+  $('wdark').addEventListener('click', function () { var on = this.getAttribute('aria-pressed') !== 'true'; this.setAttribute('aria-pressed', String(on)); document.querySelectorAll('.way').forEach(function (w) { w.classList.toggle('dark', on); }); });
+})();
+</script>
+</body>
+</html>

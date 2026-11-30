@@ -62124,6 +62124,1076 @@
    "status": "integrated",
    "destination": "assets/femc/cg/eqx-aki-one-punch.webp",
    "placement": "Equinox art 44AT, Akihiko rank 10 (links/akihiko.js rank 10 { cg } pair) (manifest batch 206, Nov 29 2026)"
+  },
+  {
+   "batch": 207,
+   "source": "Equinox/eq-turn-solar.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "93dc4eade3dbf3b7f28c6cbd249ef6408eb57c99c313ae1c8a51351a47f49d80",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/solar-turn-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/walk/solar-turn-0.webp": "66afa7d9d10f3df19f5c6ba23ab48c144a12107f817d06be84013a14e293d7cf",
+    "assets/femc/equinox/art/walk/solar-turn-1.webp": "9a735970c456e3e29991e53f6608cc1c920257748ca10ad70759bed991e6a210",
+    "assets/femc/equinox/art/walk/solar-turn-2.webp": "c8e5b3dd280c6b3664746f8a41631f4ae082692038566014b32110a8963cc9e9",
+    "assets/femc/equinox/art/walk/solar-turn-3.webp": "7096ebc10c08e945f254479548c30df5e2e7eb1f67afe7e8480d9517fdaca163",
+    "assets/femc/equinox/art/walk/solar-turn-4.webp": "f7e670d0f9d5a9a9a966eda06b73da5fb43492ff75792e661fd96ebfc14509b5",
+    "assets/femc/equinox/art/walk/solar-turn-5.webp": "101c50671f801d3a7a169e2032544d11195e6df8e036ceef56268ddcb0ae6e0e"
+   },
+   "placement": "Equinox art 47T, solar turning round to face the dark: walk.js plays it for every look back (followers, Solar at Wrong+, the hand), It stops when you stop; tools/equinox-walk.py walk --kinds (manifest batch 207, Nov 29 2026)"
+  },
+  {
+   "batch": 207,
+   "source": "Equinox/eq-turn-haechan.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "cec00edf39a086ea861586ef0a0075101c10377246aefb0e638002f4dbb2691a",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/haechan-turn-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/walk/haechan-turn-0.webp": "c8c8249ee3534836789b6aadbe76f8976e6622da56c257ebd8daae8c64caa26a",
+    "assets/femc/equinox/art/walk/haechan-turn-1.webp": "8bfe1b3db9a3e586414682c92413ca2a750b07899de721e57c23eaaa5dfab01b",
+    "assets/femc/equinox/art/walk/haechan-turn-2.webp": "2a914a40aa3810cd426d3b6d98ec84393799419539158413925cbd23fe86d7e8",
+    "assets/femc/equinox/art/walk/haechan-turn-3.webp": "fe664766ec02c4b1fd19514f61aa8c1efab918615a316b6a859f14c44b989bce",
+    "assets/femc/equinox/art/walk/haechan-turn-4.webp": "d37215ea72c46b1bf7d936caffd0d12f977f5a91de3c30fa39363d528cc1237c",
+    "assets/femc/equinox/art/walk/haechan-turn-5.webp": "4b2306377e8c82e793ef7bcb1275f0792efdc74432813c88414f47eea278499e"
+   },
+   "placement": "Equinox art 47T, haechan turning round to face the dark: walk.js plays it for every look back (followers, Solar at Wrong+, the hand), It stops when you stop; tools/equinox-walk.py walk --kinds (manifest batch 207, Nov 29 2026)"
+  },
+  {
+   "batch": 207,
+   "source": "Equinox/eq-turn-jungwon.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "91e6eb1ef909dadcdaa3aa34e57eef0e77ddfdc9fd924843c9d9ccf8b10a244b",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/jungwon-turn-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/walk/jungwon-turn-0.webp": "8e9af4932fa30a5a87a5d23187087df142f855dde4a1dfdfa8a11b94e9a61e8d",
+    "assets/femc/equinox/art/walk/jungwon-turn-1.webp": "c6db57688ab67a58aed3c2b90a9f4b3761f0f0a1280d8c5bb1e0e2b0a82a8775",
+    "assets/femc/equinox/art/walk/jungwon-turn-2.webp": "8f78dea67b699ff134c55f760d8b3a57b4df1116e9bb93c425a8ae832563653c",
+    "assets/femc/equinox/art/walk/jungwon-turn-3.webp": "fabc5d9a3fadc5eca8c6fbd885faf999e6172236363fb48542fd0072106e73b1",
+    "assets/femc/equinox/art/walk/jungwon-turn-4.webp": "5f000312046ccd9a2b0787e8bef202e001d85746b99817250953b28d39efcfb4",
+    "assets/femc/equinox/art/walk/jungwon-turn-5.webp": "1ea6da89ea9031fe06a363fa3ddcadbde1e839ef2098fd3cfc0eac94aef1f408"
+   },
+   "placement": "Equinox art 47T, jungwon turning round to face the dark: walk.js plays it for every look back (followers, Solar at Wrong+, the hand), It stops when you stop; tools/equinox-walk.py walk --kinds (manifest batch 207, Nov 29 2026)"
+  },
+  {
+   "batch": 207,
+   "source": "Equinox/eq-turn-minji.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "841c2aef6792d31e4a721d07e3af15298d35e253d8bf6c318bbb4fc7405e79fc",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/minji-turn-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/walk/minji-turn-0.webp": "44a8c7be6be9d90f278a26cda5431af1810d2edd2b54357e0d8a5720dfdbd818",
+    "assets/femc/equinox/art/walk/minji-turn-1.webp": "3696ce4b9d5cadaff5604b69658b08ee404da9e94092ee2f00081f1ceffa7a08",
+    "assets/femc/equinox/art/walk/minji-turn-2.webp": "5a20ba7932f06babf4541dcb250092b9a803115721382e711b30dc4078c24379",
+    "assets/femc/equinox/art/walk/minji-turn-3.webp": "cdf105bc6e5706aeaebed92646995f82e2d782cb4445d3fd6d98c4b247c9c02c",
+    "assets/femc/equinox/art/walk/minji-turn-4.webp": "2bdbdfa7ce7da536e3a8b662a21220e59d19f412dce796eacfced753c9ced2cd",
+    "assets/femc/equinox/art/walk/minji-turn-5.webp": "04a24d212ecacd3e093506e2b930eadae3fce058e7c3fd0c273a8324cad9a557"
+   },
+   "placement": "Equinox art 47T, minji turning round to face the dark: walk.js plays it for every look back (followers, Solar at Wrong+, the hand), It stops when you stop; tools/equinox-walk.py walk --kinds (manifest batch 207, Nov 29 2026)"
+  },
+  {
+   "batch": 207,
+   "source": "Equinox/eq-turn-yunjin.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "0b095a0d3e43344eb1832a7830aeb86f222d483144afa7bfeffbdf202e7952cd",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/yunjin-turn-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/walk/yunjin-turn-0.webp": "28ad8fadb9eb81a675c2dc8d22fb927e38bf30389a0ba8b03a426c2d3a6500d3",
+    "assets/femc/equinox/art/walk/yunjin-turn-1.webp": "543c83eb959ce078c77a31a7ac06432075941682d4a2032d3360cb12d0c50bf1",
+    "assets/femc/equinox/art/walk/yunjin-turn-2.webp": "006982a83008e7a12c895ad2ce758d70885980d7126f56ccffb23a965bdf2ef6",
+    "assets/femc/equinox/art/walk/yunjin-turn-3.webp": "8a427dd2da4c4ca089566470b06aa58d2afab4cdb024f2c769e3315456685521",
+    "assets/femc/equinox/art/walk/yunjin-turn-4.webp": "1fb1286ed48d229887bac1068096006cdbc7a63c5bba78701419de5a2bd3c8df",
+    "assets/femc/equinox/art/walk/yunjin-turn-5.webp": "4db6e0f27b8b479f68aed1ffe9c331915738c1dda1e2d9caa4e81b12a6f8046b"
+   },
+   "placement": "Equinox art 47T, yunjin turning round to face the dark: walk.js plays it for every look back (followers, Solar at Wrong+, the hand), It stops when you stop; tools/equinox-walk.py walk --kinds (manifest batch 207, Nov 29 2026)"
+  },
+  {
+   "batch": 207,
+   "source": "Equinox/eq-turn-hanni.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "634b998461747084a981143bb0a91c913d4ff0ba9a338c47cd9eca71badf251d",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/hanni-turn-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/walk/hanni-turn-0.webp": "aa791f27499467281787d7ff611e51804043795cca6bc9a325a0c0819b540a2c",
+    "assets/femc/equinox/art/walk/hanni-turn-1.webp": "8901ef2b48ce1f801a8641845409f53a916ac26cace6f557da6fdba956659db2",
+    "assets/femc/equinox/art/walk/hanni-turn-2.webp": "2af10b5fa69acf5e51a16f5b2a3442f074dc7b1e0d457ccbd597964c9318fbe7",
+    "assets/femc/equinox/art/walk/hanni-turn-3.webp": "a73412d982444396e58288d76f85cafd2af470988c132048409ca15cc7c3c288",
+    "assets/femc/equinox/art/walk/hanni-turn-4.webp": "a540020a9aab114db471a0c546d0f79d4eb222d59c2776e072abe82d262117a5",
+    "assets/femc/equinox/art/walk/hanni-turn-5.webp": "6c661610af4c7270e0b715bdc539aa8c95cdf1eaa708dc0ca69aa119fde82a9a"
+   },
+   "placement": "Equinox art 47T, hanni turning round to face the dark: walk.js plays it for every look back (followers, Solar at Wrong+, the hand), It stops when you stop; tools/equinox-walk.py walk --kinds (manifest batch 207, Nov 29 2026)"
+  },
+  {
+   "batch": 207,
+   "source": "Equinox/eq-turn-hyein.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "7cab1aa03299c02bbc764a930b9545bc213b9bbe8cb007950f890e35f29493c6",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/hyein-turn-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/walk/hyein-turn-0.webp": "9710e9535e0710f51fab9e4449ffd955b9ca8f485ab595639fb29c17ad6fbd94",
+    "assets/femc/equinox/art/walk/hyein-turn-1.webp": "46b93d07e7ac814eab34e089731c64a11a1c4b55f4d2ed6c30cfd3a020fe610a",
+    "assets/femc/equinox/art/walk/hyein-turn-2.webp": "c03be3c1e885aee34fa1dfab2c9a0643af90010dc1d4b1a598b8edfbd22fffd4",
+    "assets/femc/equinox/art/walk/hyein-turn-3.webp": "21db40dba0b033c14f4d66064e1d70924b05ab5299eb9072e16133ab4fd8f8c3",
+    "assets/femc/equinox/art/walk/hyein-turn-4.webp": "7b240dc7e914d0bd4cbf67a5d3c9aedff4ea7d6f6c0ab66e67ffaf8fce98efd9",
+    "assets/femc/equinox/art/walk/hyein-turn-5.webp": "2dbe7d3a66e4cce8bf972d373f797876317c0d7a70f7b6b561e9398c05a07af8"
+   },
+   "placement": "Equinox art 47T, hyein turning round to face the dark: walk.js plays it for every look back (followers, Solar at Wrong+, the hand), It stops when you stop; tools/equinox-walk.py walk --kinds (manifest batch 207, Nov 29 2026)"
+  },
+  {
+   "batch": 207,
+   "source": "Equinox/eq-startle-solar.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "82c26d79983bf20ad25441fdc98a700faf7c2ee58b5f10f9cfb613b5abed3182",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/solar-startle-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/walk/solar-startle-0.webp": "8f346e9ff7e872734d95dd22adfaa3eab207af9d7df1d23146392c7d7e62cbfc",
+    "assets/femc/equinox/art/walk/solar-startle-1.webp": "ef24a1d770a5ae1f8145c8163615621a21a4bcac9fb8c9cd26f59a5ac5af1ae5",
+    "assets/femc/equinox/art/walk/solar-startle-2.webp": "5157b6dbde03903eed27318d493871797488a0bea43f38b05e08c15e2fe4513c",
+    "assets/femc/equinox/art/walk/solar-startle-3.webp": "b6560f5761b4ed30c1e6f23a86ef70bd2f503500298dba2921242cad3ceefb4b",
+    "assets/femc/equinox/art/walk/solar-startle-4.webp": "2f166d93d0c0e16fef8ad3c7e3d99132e6e3dd0996724f89e14a9793b415755f",
+    "assets/femc/equinox/art/walk/solar-startle-5.webp": "d373b694913854b14b25aeeef9d4cbbde00a544411e465292f2c8a3bd61c64be"
+   },
+   "placement": "Equinox art 47S, solar startled: walk.js drip startle, well-dark.js B's thing and C's prints; tools/equinox-walk.py walk --kinds (manifest batch 207, Nov 29 2026)"
+  },
+  {
+   "batch": 207,
+   "source": "Equinox/eq-startle-haechan.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "f5281649c065ea855a7636d1f0941bd108d5534bc40ed2f2ee36cc19f06fa0f8",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/haechan-startle-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/walk/haechan-startle-0.webp": "e3861cbcf104052211589a94a13f0742c2a08f5a577267b18a68abcbf0bce93b",
+    "assets/femc/equinox/art/walk/haechan-startle-1.webp": "cd4a52d9b3bc515edc05bdd65bb0b6b99febab0a3553bfa81c1722426f7769b9",
+    "assets/femc/equinox/art/walk/haechan-startle-2.webp": "2b885d699e2bb743c9bffacb735f3effad93efab1e31981d753d90337224224a",
+    "assets/femc/equinox/art/walk/haechan-startle-3.webp": "edd669c54c5c4131fb395c82064871f5f435826c2407c53c9b4e38cf8acac151",
+    "assets/femc/equinox/art/walk/haechan-startle-4.webp": "d7c05244f4f2ff8c8323ce1c586982152ed35b463874c2825c2c22c9cd9a5708",
+    "assets/femc/equinox/art/walk/haechan-startle-5.webp": "91fc4b43f517e39755d875bd7f9a9a6f5523dffaeac08f926dec5a475c950a13"
+   },
+   "placement": "Equinox art 47S, haechan startled: walk.js drip startle, well-dark.js B's thing and C's prints; tools/equinox-walk.py walk --kinds (manifest batch 207, Nov 29 2026)"
+  },
+  {
+   "batch": 207,
+   "source": "Equinox/eq-startle-jungwon.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "e8bea7f8109ea76031702e0809b66d7fcbd8dd32399ae32aef54fcd15897481c",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/jungwon-startle-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/walk/jungwon-startle-0.webp": "a49d797f85f7c13b91fd3d87654b0d6bc19806d8bc21111b6e8270e007b1429e",
+    "assets/femc/equinox/art/walk/jungwon-startle-1.webp": "6829914649bf3580d94a25b0240ae83f1865716563cbcdc85ed3fed74a63349f",
+    "assets/femc/equinox/art/walk/jungwon-startle-2.webp": "8b35e222c6ff5cfee7485b4c73dc1350ea409f2b9a92ec39a6face7bfd83533b",
+    "assets/femc/equinox/art/walk/jungwon-startle-3.webp": "7079cbb01beca13925f9d8c44afb60ec37ab67542adf8a37953cfcfbabf8ef5e",
+    "assets/femc/equinox/art/walk/jungwon-startle-4.webp": "a3cadc37dc834d27bcb70cf8af3c1635578c9b1b850059e5ccbd5993ada1c233",
+    "assets/femc/equinox/art/walk/jungwon-startle-5.webp": "bb8a9595239f9b70532e8170b2891834daff4bf1cd3ea3818ef32fd04590f921"
+   },
+   "placement": "Equinox art 47S, jungwon startled: walk.js drip startle, well-dark.js B's thing and C's prints; tools/equinox-walk.py walk --kinds (manifest batch 207, Nov 29 2026)"
+  },
+  {
+   "batch": 207,
+   "source": "Equinox/eq-startle-minji.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "56994352af497068241c2482172049abcb16681fb96609686eabc232f661b78d",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/minji-startle-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/walk/minji-startle-0.webp": "110444ee508f03d9cb02cdda826ab97e8387f8caff8e52bafd289d653d98c1f7",
+    "assets/femc/equinox/art/walk/minji-startle-1.webp": "03bcc67dc6a5521495f1ea508b297fd2e41ad2cf458b43f479147ade791a2fb9",
+    "assets/femc/equinox/art/walk/minji-startle-2.webp": "26c41aca19b7ce79ba8d088398d5490677142fa1796b0e8e1279fb818f7f7576",
+    "assets/femc/equinox/art/walk/minji-startle-3.webp": "58a9ac59abb65f631689800fb7769ac017fc35e1a7890e329238e16975c50a8a",
+    "assets/femc/equinox/art/walk/minji-startle-4.webp": "2e046d4d0181f0256b32053cac56d53de7b2db5c733120722ad3880b3fbc6cf1",
+    "assets/femc/equinox/art/walk/minji-startle-5.webp": "de00cfbe820cce29e52529d4e6b3fbcf93596a30d6f30c0b2c581188a6410c37"
+   },
+   "placement": "Equinox art 47S, minji startled: walk.js drip startle, well-dark.js B's thing and C's prints; tools/equinox-walk.py walk --kinds (manifest batch 207, Nov 29 2026)"
+  },
+  {
+   "batch": 207,
+   "source": "Equinox/eq-startle-yunjin.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "a96843580f95d78df17959fa20e1fc11af20aba609d3b4a109785da9f819f277",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/yunjin-startle-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/walk/yunjin-startle-0.webp": "a0f73c27b7b0453d5b64f6818e0e41d8a7d2d08d44abb72eb233e06a66aac120",
+    "assets/femc/equinox/art/walk/yunjin-startle-1.webp": "42c876118800ff2f9568e1e6334205d790930e6af8b4e48c07716c86f4b18a60",
+    "assets/femc/equinox/art/walk/yunjin-startle-2.webp": "834835de664d41bb63a160b2a9a886752d6caea9463d571237e0c50205a38914",
+    "assets/femc/equinox/art/walk/yunjin-startle-3.webp": "5a4834763e9feb7783dc348c824a66c566f3aba9177886276f7713beef41dcf4",
+    "assets/femc/equinox/art/walk/yunjin-startle-4.webp": "18e23ea8af09b6fa39ea7b3f62a1cfbb578ccfa57503b5a6fa2ff072b18bb7fb",
+    "assets/femc/equinox/art/walk/yunjin-startle-5.webp": "3701ddbfc560b3793509dd437cf1390b6c182795b9d5e380ae9a7b10a02c65a7"
+   },
+   "placement": "Equinox art 47S, yunjin startled: walk.js drip startle, well-dark.js B's thing and C's prints; tools/equinox-walk.py walk --kinds (manifest batch 207, Nov 29 2026)"
+  },
+  {
+   "batch": 207,
+   "source": "Equinox/eq-startle-hanni.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "8a922bdf072dbd964f282c9fe1bd82c0420701d15f5efd3a5bbc83faa431970b",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/hanni-startle-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/walk/hanni-startle-0.webp": "35a4324eed6bb3475bc20f09ef937963ee9af0dd25cb3167c2e7e06963b0881a",
+    "assets/femc/equinox/art/walk/hanni-startle-1.webp": "112aea1f86bdea7d93ba31430208bc7bb9c78c71336335e5607a9a3c8a8e2da0",
+    "assets/femc/equinox/art/walk/hanni-startle-2.webp": "a212579ae499ca1231549bf0bd2b7957c81229ee564cb3e3bdad412be65a3bde",
+    "assets/femc/equinox/art/walk/hanni-startle-3.webp": "70a966fe172655436f3af7ae2b182886a7705c908c8bb36a555ce088cc4b884f",
+    "assets/femc/equinox/art/walk/hanni-startle-4.webp": "7d4089c03b3f7ed8848ff36b3a4aeb319078c8bb3ec7ec6eea59c59e93842bf4",
+    "assets/femc/equinox/art/walk/hanni-startle-5.webp": "c037b74cb9fa111f87b6f12c03f33ecaa4bd9f543b1e0c76106cc85c3f3b996c"
+   },
+   "placement": "Equinox art 47S, hanni startled: walk.js drip startle, well-dark.js B's thing and C's prints; tools/equinox-walk.py walk --kinds (manifest batch 207, Nov 29 2026)"
+  },
+  {
+   "batch": 207,
+   "source": "Equinox/eq-startle-hyein.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "82f1b6b796a40f1e7bc7cabd9d57546ef3cb303e778610d6cce253da507b1d66",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/hyein-startle-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/walk/hyein-startle-0.webp": "4830e2db48a61e23094122e0771fd9e0819c3a09963603c32a6b93fc45f745a4",
+    "assets/femc/equinox/art/walk/hyein-startle-1.webp": "e4e670b4c5d192b2788edd5b6583f0857a0c63b21639bed8ad7f22d940e4bbd4",
+    "assets/femc/equinox/art/walk/hyein-startle-2.webp": "e88290fb65b08eb27964ac135d69e683d9df6d11085db38492bae72cd62b4284",
+    "assets/femc/equinox/art/walk/hyein-startle-3.webp": "ab3181f91dacb8e6dec84bee67a6cd485a181646b66e1164cfac6397d67de436",
+    "assets/femc/equinox/art/walk/hyein-startle-4.webp": "c94a836a70923610bfe59fab13d7489e1edc9d47cad1fc757a1c3ce4914138a8",
+    "assets/femc/equinox/art/walk/hyein-startle-5.webp": "baf076051a931b53af276cdf8a8d96384d79d19e626c25bc8985999eade0473a"
+   },
+   "placement": "Equinox art 47S, hyein startled: walk.js drip startle, well-dark.js B's thing and C's prints; tools/equinox-walk.py walk --kinds (manifest batch 207, Nov 29 2026)"
+  },
+  {
+   "batch": 207,
+   "source": "Equinox/eq-phone-haechan.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "630c840c63a19ddcffbfdeff111cd65f7f048ddc9ef7232646637a401502be00",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/haechan-phone-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/walk/haechan-phone-0.webp": "7f52509dc6d2ace3f941e778f7ac1e2734dfd9d2d7a5decc9be2c232afbdf3e9",
+    "assets/femc/equinox/art/walk/haechan-phone-1.webp": "192470031ce5dd6052aecf8a1883b89e264094c34351431b5b935b3bceaa2aa5",
+    "assets/femc/equinox/art/walk/haechan-phone-2.webp": "b9c85cd25dedcb0450acfd8e2739f38c106b0076e8afdf08a233edc231bbc211",
+    "assets/femc/equinox/art/walk/haechan-phone-3.webp": "4f5bb7718ba84a05df17807c1ff8d260587c31385c25d53fbb600f696b627a99",
+    "assets/femc/equinox/art/walk/haechan-phone-4.webp": "50689577d9b98865cff69215d469f0b5c9b5007bdcd847190c0edc29684d6f45",
+    "assets/femc/equinox/art/walk/haechan-phone-5.webp": "a768e71b0b23234eea6e30adf3fd29550b965de0a64941f7a42501540b4f5424"
+   },
+   "placement": "Equinox art 47P, haechan phone light: well-dark.js phones out when the lantern dies (Lights Out) and at It stops when you stop C's last stop (manifest batch 207, Nov 29 2026)"
+  },
+  {
+   "batch": 207,
+   "source": "Equinox/eq-phone-jungwon.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "8dcb573f2336c0ca17da707b8bc998d649d3ecd16305a911fdd2d84aae76a5e9",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/jungwon-phone-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/walk/jungwon-phone-0.webp": "a7d15666e593bdd059e6a30d8881bdc70318d77e56c73fb1ba70f7f2863628df",
+    "assets/femc/equinox/art/walk/jungwon-phone-1.webp": "107e95d96a4833f2ae6a8747758a504308b8eacb0e3095fdcebf191643ae75dc",
+    "assets/femc/equinox/art/walk/jungwon-phone-2.webp": "e574a80dc64c2c6ca9b1a34605977105a83a3a12b1d535dc7fbcd24ef24bf014",
+    "assets/femc/equinox/art/walk/jungwon-phone-3.webp": "a7d35e60856067bf7a596801782125ce0e94f1e9bcf458f4ef76bd8e614a08c1",
+    "assets/femc/equinox/art/walk/jungwon-phone-4.webp": "0382dfd7e49a8c8077fda7fd096dc1f9707122ab0172966eeae5846c49d41f56",
+    "assets/femc/equinox/art/walk/jungwon-phone-5.webp": "2d8790fb2620c8d765f1d18b533dc58ae1d40f37bec054ce8a0066ffdaa6aa6a"
+   },
+   "placement": "Equinox art 47P, jungwon phone light: well-dark.js phones out when the lantern dies (Lights Out) and at It stops when you stop C's last stop (manifest batch 207, Nov 29 2026)"
+  },
+  {
+   "batch": 207,
+   "source": "Equinox/eq-well-prints.png",
+   "size": [
+    2172,
+    724
+   ],
+   "sha256": "e7c75f0c81a99d6244804a92a23d01c48d591d92f8e07c0f1aec9ace0d21b513",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/fx/prints-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/walk/fx/prints-0.webp": "6c89194cea2094a61be30a6dd6ada8f9f4d9d9e1fe62a4fcfdcb5097bbf792b3",
+    "assets/femc/equinox/art/walk/fx/prints-1.webp": "7e0d9817a6e673b3cfc4a92742fbccf8cefb740b69743ee3479d8bd4402fec25",
+    "assets/femc/equinox/art/walk/fx/prints-2.webp": "4bf9db095dde470a145a09fb2a41b57999e1dc5bb2d67b1ace4fb6383f679f89",
+    "assets/femc/equinox/art/walk/fx/prints-3.webp": "c079e4afa5cc8e425ada335bb631102b91951951b2bc69067d3cdc91ba805fe8",
+    "assets/femc/equinox/art/walk/fx/prints-4.webp": "94618bebb895f941ed208f328c71c9796bb0d9936f0035778b37903feb74808d",
+    "assets/femc/equinox/art/walk/fx/prints-5.webp": "c422442ad9ab0e2104b9fbd8dc2abc246221bba742173e93d38ff78ed5712850"
+   },
+   "placement": "Equinox art 47A, the wet prints: walk/fx prints 0-5 (EQX_WALK_FX), well-dark.js draw() (manifest batch 207, Nov 29 2026)"
+  },
+  {
+   "batch": 207,
+   "source": "Equinox/eq-dread-lit.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "897c723e0a0ab6d8790a76027640ed86c706ba17cc39c866e8c0a4533b0bfcea",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/fx/dread-lit-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/walk/fx/dread-lit-0.webp": "aa002ecfd850e313d4bc4910a54b2764d59f2ab0e228fadd8ed0a382e88b9a1b"
+   },
+   "placement": "Equinox art 47F, the follower front-on in a phone light: walk/fx dread-lit, well-dark.js Lights Out A / B (manifest batch 207, Nov 29 2026)"
+  },
+  {
+   "batch": 207,
+   "source": "Equinox/eq-waydown-1.png",
+   "size": [
+    1448,
+    1086
+   ],
+   "sha256": "fbdb9f0939e5b464b32bec0d21c92b90f7dafb528cb55b35ea9040d3f45227c0",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-1-waydown.webp",
+   "outputs": {
+    "assets/femc/equinox/art/well-layers/eq-well-1-waydown.webp": "77ee005a840798ad394ad6d4343ef7db717fcdce2756207c9fb5ddee5807bbe1"
+   },
+   "placement": "Equinox art 47W1, the way down in block 1: EQX_WELL_LAYERS[1].waydown, well-dark.js Lights Out (manifest batch 207, Nov 29 2026)"
+  },
+  {
+   "batch": 207,
+   "source": "Equinox/eq-waydown-2.png",
+   "size": [
+    1448,
+    1086
+   ],
+   "sha256": "8bb86997b84abb999304a7e1543cda999dfeb54cd7728e5276e2ea541340e72e",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-2-waydown.webp",
+   "outputs": {
+    "assets/femc/equinox/art/well-layers/eq-well-2-waydown.webp": "a0d75a5a06764c0e40247f12804b63e5b0a0d658adccdc217c0982a1e06327a4"
+   },
+   "placement": "Equinox art 47W2, the way down in block 2: EQX_WELL_LAYERS[2].waydown, well-dark.js Lights Out (manifest batch 207, Nov 29 2026)"
+  },
+  {
+   "batch": 207,
+   "source": "Equinox/eq-waydown-3.png",
+   "size": [
+    1448,
+    1086
+   ],
+   "sha256": "b419bc8055f304d9551ae8f33fa446bfbb614a31035e61f2733294e0865cba88",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-3-waydown.webp",
+   "outputs": {
+    "assets/femc/equinox/art/well-layers/eq-well-3-waydown.webp": "45c2b668ebbed1bc4c142c55ab931be8af160681437fc4880607f506d772cbca"
+   },
+   "placement": "Equinox art 47W3, the way down in block 3: EQX_WELL_LAYERS[3].waydown, well-dark.js Lights Out (manifest batch 207, Nov 29 2026)"
+  },
+  {
+   "batch": 207,
+   "source": "Equinox/eq-waydown-4.png",
+   "size": [
+    1448,
+    1086
+   ],
+   "sha256": "cc956b20a05f85f282878c72bb1d3e9919b943833bf99871ec0adcca20c8d497",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-4-waydown.webp",
+   "outputs": {
+    "assets/femc/equinox/art/well-layers/eq-well-4-waydown.webp": "f6ce12f8f63ce7db5bef037f88d877d10b8aee0f3dc6629924766429aed3bf86"
+   },
+   "placement": "Equinox art 47W4, the way down in block 4: EQX_WELL_LAYERS[4].waydown, well-dark.js Lights Out (manifest batch 207, Nov 29 2026)"
+  },
+  {
+   "batch": 207,
+   "source": "Equinox/eq-waydown-5.png",
+   "size": [
+    1448,
+    1086
+   ],
+   "sha256": "15fceb2470f33bb27329a4b4ea8447ebd6546e27750646db46b6c5338bb6d5b1",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-5-waydown.webp",
+   "outputs": {
+    "assets/femc/equinox/art/well-layers/eq-well-5-waydown.webp": "59b0c334246ea2b24ac5406e25222fa8d178b2ce1e52f60a8ac8162bf4fe2123"
+   },
+   "placement": "Equinox art 47W5, the way down in block 5: EQX_WELL_LAYERS[5].waydown, well-dark.js Lights Out (manifest batch 207, Nov 29 2026)"
+  },
+  {
+   "batch": 207,
+   "source": "Equinox/eq-waydown-6.png",
+   "size": [
+    1448,
+    1086
+   ],
+   "sha256": "47cc4374caa8a9f5caef0de01a1b0c46e4c69a63e425f3e22f0f7a22a7a7fad9",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-6-waydown.webp",
+   "outputs": {
+    "assets/femc/equinox/art/well-layers/eq-well-6-waydown.webp": "480ef380e1f16f758f0889a93753eb4d13859a76af7c3a14439e7601203cfd8e"
+   },
+   "placement": "Equinox art 47W6, the way down in block 6: EQX_WELL_LAYERS[6].waydown, well-dark.js Lights Out (manifest batch 207, Nov 29 2026)"
+  },
+  {
+   "batch": 207,
+   "source": "Equinox/eq-waydown-7.png",
+   "size": [
+    1448,
+    1086
+   ],
+   "sha256": "d8957a66c7447eac4e1e6092cfbfc25dd336d7af81fa1d57bce99cdbe24175d5",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-7-waydown.webp",
+   "outputs": {
+    "assets/femc/equinox/art/well-layers/eq-well-7-waydown.webp": "af719ca0995d95e7eeda1db5e17eeab93b8f35b1646d1fcf1ee67a56c92bbad1"
+   },
+   "placement": "Equinox art 47W7, the way down in block 7: EQX_WELL_LAYERS[7].waydown, well-dark.js Lights Out (manifest batch 207, Nov 29 2026)"
+  },
+  {
+   "batch": 207,
+   "source": "Equinox/eq-waydown-8.png",
+   "size": [
+    1448,
+    1086
+   ],
+   "sha256": "5cd3ea871d830deb58bcf347824dff85e97912136bba81304078102fd8181371",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/well-layers/eq-well-8-waydown.webp",
+   "outputs": {
+    "assets/femc/equinox/art/well-layers/eq-well-8-waydown.webp": "90f6b8468cca3bdfee080ac85068181e03c3c11fb797faa75ef6a12d851ffd18"
+   },
+   "placement": "Equinox art 47W8, the way down in block 8: EQX_WELL_LAYERS[8].waydown, well-dark.js Lights Out (manifest batch 207, Nov 29 2026)"
+  },
+  {
+   "batch": 208,
+   "source": "Equinox/eq-umb-fx-canopy.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "7f5cfe7fd23cec96ebf681b66b4c757a2a82a785473687019d049a91dcfe019d",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/fx-canopy-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/fx-canopy-0.webp": "6b771fba65eb2c8895a144a958327abc1c57af9276e9f940658e18f5ca5b94eb",
+    "assets/femc/equinox/art/umbrella/fx-canopy-1.webp": "deb97c13f32c60757250f437756b81b1e2ed0eb4b97a3f7db39438f343f1e2bf",
+    "assets/femc/equinox/art/umbrella/fx-canopy-2.webp": "9b0bd9c8901ecd68b399fd93d7ee181e92de61417a112199016caaac2070a054",
+    "assets/femc/equinox/art/umbrella/fx-canopy-3.webp": "589fa83aa4d3f405665d8aaf97d465f49c08b1b25571b114983de2a75819b1b4",
+    "assets/femc/equinox/art/umbrella/fx-canopy-4.webp": "a57471ebf818224d553995a49e3875a32e3686e33750dc4ccf0fd867170a3c1f",
+    "assets/femc/equinox/art/umbrella/fx-canopy-5.webp": "8fc82c67588072cfaa7d6ca0492604eeb046eab9f30ec444e93a41e57678b251"
+   },
+   "placement": "Equinox art 49FX2, One umbrella: rain on the canopy; tools/equinox-umbrella.py, index assets/femc/equinox/art/umbrella/index.js (EQX_UMBRELLA); shown in mockups/equinox-ideas/umbrella-walk.html, not wired into the game (manifest batch 208, Nov 29 2026)"
+  },
+  {
+   "batch": 208,
+   "source": "Equinox/eq-umb-fx-car-version1.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "05879b3b230a05f780836c79f4f80ca413570f6f190ef6b659f0c3626d2ea602",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/fx-car-v1-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/fx-car-v1-0.webp": "b5f3d9f00e892a2cdfcac9aa0ce179572399f7d585324fbeaa6ca792f0425574",
+    "assets/femc/equinox/art/umbrella/fx-car-v1-1.webp": "67b94194ca939e7b04dfe0988ebe14304a045235cdd5dd9f5054d88a7b785c03",
+    "assets/femc/equinox/art/umbrella/fx-car-v1-2.webp": "b22a0f4bd0c5b31cc161ac5d1d3a559445ea0447ccf886e7b80901ef31258d3c",
+    "assets/femc/equinox/art/umbrella/fx-car-v1-3.webp": "b378c9fd9976b939b3c5df0cdc601b58a64ef2be9e2fd88235b6204f4e2d7022",
+    "assets/femc/equinox/art/umbrella/fx-car-v1-4.webp": "b01d92d8071614e6121e51da2ef7dc0a64665a4aab16e116204abea089b1b89d",
+    "assets/femc/equinox/art/umbrella/fx-car-v1-5.webp": "3768d828107342dde8f3eba35584a77a86330d374662eb5bbdeb0d11788d548b"
+   },
+   "placement": "Equinox art 49FX4, One umbrella: fx car, version 1 of 2 (Kat to pick); tools/equinox-umbrella.py, index assets/femc/equinox/art/umbrella/index.js (EQX_UMBRELLA); shown in mockups/equinox-ideas/umbrella-walk.html, not wired into the game (manifest batch 208, Nov 29 2026)"
+  },
+  {
+   "batch": 208,
+   "source": "Equinox/eq-umb-fx-car-version2.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "d13f21175cf396192390f4f2f2cf7aedaf6a3068620488f18dbf3219da35a6be",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/fx-car-v2-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/fx-car-v2-0.webp": "0c94c70333c6bd0564bf75a45014848dcecf8c6f1a15533f9a59d1c00f387f32",
+    "assets/femc/equinox/art/umbrella/fx-car-v2-1.webp": "b94d75cee39c84db1ce855ab6200053cc99d818ca2a83a02eeb7bd2ed4a45f0d",
+    "assets/femc/equinox/art/umbrella/fx-car-v2-2.webp": "6c75b961ad30589ae6964903e1d0d1b80b7368b817175d8976d5e9044e825f12",
+    "assets/femc/equinox/art/umbrella/fx-car-v2-3.webp": "80002e4a49510f290836f6379e9d0eb574b0750cbf78834fc9bd70e149844b7c",
+    "assets/femc/equinox/art/umbrella/fx-car-v2-4.webp": "431249f578e7d001aa42e684d5d49ecf6df5b5ed18be932c44b54a1948dea32c",
+    "assets/femc/equinox/art/umbrella/fx-car-v2-5.webp": "fba84d6faf5fe9ababe80232c1cf276cce2bade31ce683a833c2e3611b4fde08"
+   },
+   "placement": "Equinox art 49FX4, One umbrella: fx car, version 2 of 2 (Kat to pick); tools/equinox-umbrella.py, index assets/femc/equinox/art/umbrella/index.js (EQX_UMBRELLA); shown in mockups/equinox-ideas/umbrella-walk.html, not wired into the game (manifest batch 208, Nov 29 2026)"
+  },
+  {
+   "batch": 208,
+   "source": "Equinox/eq-umb-fx-drips-version1.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "d678f97c191ca717b8d5ab9a3b8a9a25b382809c0cc15e1154fc27b82f699c19",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/fx-drips-v1-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/fx-drips-v1-0.webp": "107a7b3f4da77d94e0d3b6a0655a5bc86d6a551e9133a6a639f14e31589540a6",
+    "assets/femc/equinox/art/umbrella/fx-drips-v1-1.webp": "15914b40d6528420173dc0f21501d9a1c714476e1e754fa4b8ba299ef164872a",
+    "assets/femc/equinox/art/umbrella/fx-drips-v1-2.webp": "977d3c5c42f33c0e7747a950ea416934ff0b7380e353dd3dbe3ddde7a79bebf1",
+    "assets/femc/equinox/art/umbrella/fx-drips-v1-3.webp": "433b122e3aa55bb7feec53d391b43df65df919bdf57ba8a13c596c334ea1a4a0",
+    "assets/femc/equinox/art/umbrella/fx-drips-v1-4.webp": "545deea01d626e7ac63d70bc5a261bd2dabee6937331b2fc62bf4129a7ce8b2c",
+    "assets/femc/equinox/art/umbrella/fx-drips-v1-5.webp": "1c018aa4313615d23d4a5ce7078a926fb295c86338394d37344e890062c9a45c"
+   },
+   "placement": "Equinox art 49FX5, One umbrella: fx drips, version 1 of 2 (Kat to pick); tools/equinox-umbrella.py, index assets/femc/equinox/art/umbrella/index.js (EQX_UMBRELLA); shown in mockups/equinox-ideas/umbrella-walk.html, not wired into the game (manifest batch 208, Nov 29 2026)"
+  },
+  {
+   "batch": 208,
+   "source": "Equinox/eq-umb-fx-drips-version2.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "e2ba92457d9f79613a94dee56e9579cc16fdb4cac535fdce57bce299640771ec",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/fx-drips-v2-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/fx-drips-v2-0.webp": "5cf83946bcf357e851bc4e4568f7ba82422d76655c7118542633f702a6928745",
+    "assets/femc/equinox/art/umbrella/fx-drips-v2-1.webp": "2b7f7b86cf1e322195f3c4e6b38f2941dacb582259c6f7c388c296c87a054958",
+    "assets/femc/equinox/art/umbrella/fx-drips-v2-2.webp": "ea2f596575b18edf1fde3cf4bf0afec0cbe9ae2f698dea9498fe8ecd1c7771da",
+    "assets/femc/equinox/art/umbrella/fx-drips-v2-3.webp": "7267d3e1588c4fbff22db8ad9943f42075693815038412d2db7de4b0c62cb72f",
+    "assets/femc/equinox/art/umbrella/fx-drips-v2-4.webp": "44e8a7b3566f8bf3a76cff44bb485f401b323c2ac647d94cbbbf2de781d2b700",
+    "assets/femc/equinox/art/umbrella/fx-drips-v2-5.webp": "211d9c2dcc9e040dfd73f2d281ccb1d2138b122dc70548e90d3a270d137280e7"
+   },
+   "placement": "Equinox art 49FX5, One umbrella: fx drips, version 2 of 2 (Kat to pick); tools/equinox-umbrella.py, index assets/femc/equinox/art/umbrella/index.js (EQX_UMBRELLA); shown in mockups/equinox-ideas/umbrella-walk.html, not wired into the game (manifest batch 208, Nov 29 2026)"
+  },
+  {
+   "batch": 208,
+   "source": "Equinox/eq-umb-fx-puddles-version1.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "7cad6b8447e37b4217fb06140d7ff06e1b0ec08d197f3104e363d2878d3366a3",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/fx-puddles-v1-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/fx-puddles-v1-0.webp": "9ed364bc0b65207ac29f1eafd1f3ac61c089040a142cdba3d589f5512081a910",
+    "assets/femc/equinox/art/umbrella/fx-puddles-v1-1.webp": "2aa20a9c0ef013f447291165a8e72107d7a6f6a6b690db99fa6e8ee54dd7f1c9",
+    "assets/femc/equinox/art/umbrella/fx-puddles-v1-2.webp": "b6db79c9b89a10cd2b4bf64eece31e2bb8992e5f6224c7dd76512c95eac72b5f",
+    "assets/femc/equinox/art/umbrella/fx-puddles-v1-3.webp": "43910bfde10bcf32ab5c47707de7ecb516b0661d6c761756039b3d95ee26f638",
+    "assets/femc/equinox/art/umbrella/fx-puddles-v1-4.webp": "07605aee511e8461fbf105eee33a0c0a1413b51abb065f27ad0655c84729b96f",
+    "assets/femc/equinox/art/umbrella/fx-puddles-v1-5.webp": "cee9c99de264a23c4fb5aaf56453396bc1fe000f7efeefe4078369d77062a108"
+   },
+   "placement": "Equinox art 49FX3, One umbrella: fx puddles, version 1 of 2 (Kat to pick); tools/equinox-umbrella.py, index assets/femc/equinox/art/umbrella/index.js (EQX_UMBRELLA); shown in mockups/equinox-ideas/umbrella-walk.html, not wired into the game (manifest batch 208, Nov 29 2026)"
+  },
+  {
+   "batch": 208,
+   "source": "Equinox/eq-umb-fx-puddles-version2.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "5e17afc323a9ced6a2df4c85090d442c2694a5e5a317a2aae522d382f6d9180e",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/fx-puddles-v2-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/fx-puddles-v2-0.webp": "23257297db1d0a4bfe670ce8ff7f12f7e81d29e55c447c07d2bb4dee693b5bf5",
+    "assets/femc/equinox/art/umbrella/fx-puddles-v2-1.webp": "24163dedd252dcc2e634a6191fdf6780e3f819c55c8c2b9387ce0a2e7fb28cc7",
+    "assets/femc/equinox/art/umbrella/fx-puddles-v2-2.webp": "123e6769fc2dcda23e205efeeccd1250dec0274def8f62bbf53af64ace9c7c2b",
+    "assets/femc/equinox/art/umbrella/fx-puddles-v2-3.webp": "d87ba284a50af265266edfd214bf281a31cea7c3cd692eaafa845f1b2a2a8638",
+    "assets/femc/equinox/art/umbrella/fx-puddles-v2-4.webp": "24d49e43f15bf1b94314088c7f0a60f2b77a84632315091d939f563fe56396a4",
+    "assets/femc/equinox/art/umbrella/fx-puddles-v2-5.webp": "44b9b8e5975184f352fdd959d96df29fd6ab74f6fb7a234c4b802e700b5a50ec"
+   },
+   "placement": "Equinox art 49FX3, One umbrella: fx puddles, version 2 of 2 (Kat to pick); tools/equinox-umbrella.py, index assets/femc/equinox/art/umbrella/index.js (EQX_UMBRELLA); shown in mockups/equinox-ideas/umbrella-walk.html, not wired into the game (manifest batch 208, Nov 29 2026)"
+  },
+  {
+   "batch": 208,
+   "source": "Equinox/eq-umb-fx-splash.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "9f5833c20d12acca3c403a7287aad922c291da3ecb24247db40f7f1837120f22",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/fx-splash-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/fx-splash-0.webp": "54c3244cfd001f6961e74fd4188b1498a1c69f77fa98b63bb500ef40650bc732",
+    "assets/femc/equinox/art/umbrella/fx-splash-1.webp": "7dd5ae47a9f735f4d8476056717aa27710757a4f8ac9ae198ca7476e34db5224",
+    "assets/femc/equinox/art/umbrella/fx-splash-2.webp": "8a7cb88382d038be4c10088899747de1734a3d1435b3a8c9772571e949c23176",
+    "assets/femc/equinox/art/umbrella/fx-splash-3.webp": "5d49c62d6ef6ce032559dece107983247d391f839890a9079a7c170bd841dfb9",
+    "assets/femc/equinox/art/umbrella/fx-splash-4.webp": "1983f20edebb2063978d66289b631bbe3287dfec0681c4a2013401c9539b99d5",
+    "assets/femc/equinox/art/umbrella/fx-splash-5.webp": "fff51f8ba9b7af3376c46afa555577aeab28312bb4eab9ee1d9bf3b49ec7607f"
+   },
+   "placement": "Equinox art 49FX1, One umbrella: the wave from the car; tools/equinox-umbrella.py, index assets/femc/equinox/art/umbrella/index.js (EQX_UMBRELLA); shown in mockups/equinox-ideas/umbrella-walk.html, not wired into the game (manifest batch 208, Nov 29 2026)"
+  },
+  {
+   "batch": 208,
+   "source": "Equinox/eq-umb-haechan-door.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "1f04b169048d39e9db133da54f5be256f237577bdba30f8c633476619d06a6ca",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/haechan-door-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/haechan-door-0.webp": "784a3c8ec56c9777d6dff313dcaaa41ad16f3cd18edbc25ff196739df25664ef",
+    "assets/femc/equinox/art/umbrella/haechan-door-1.webp": "9f1ee320e8ec18a166b988e227dc330068d6cb4a0f71dadd9a993bc8e62de0c4",
+    "assets/femc/equinox/art/umbrella/haechan-door-2.webp": "a348984f8162494d633d97b8334ffbb118f77b3eef3a65cc3230639e3db8cb1e",
+    "assets/femc/equinox/art/umbrella/haechan-door-3.webp": "37fcf8b9916f8f08fff9a7c681ee5c52fc5ddb749f9d8714af02ac5efef9dc31",
+    "assets/femc/equinox/art/umbrella/haechan-door-4.webp": "53e72b860ccd7c0ea9f128ab7f5a1e2fb9376f192e8589a67476a4f055d47280",
+    "assets/femc/equinox/art/umbrella/haechan-door-5.webp": "01db99e3df39f9b67386055ccec7c15f67b2e1a2ea069f8d89815c89e0a6a0c5"
+   },
+   "placement": "Equinox art 49B8, One umbrella: Haechan and Solar: door; tools/equinox-umbrella.py, index assets/femc/equinox/art/umbrella/index.js (EQX_UMBRELLA); shown in mockups/equinox-ideas/umbrella-walk.html, not wired into the game (manifest batch 208, Nov 29 2026)"
+  },
+  {
+   "batch": 208,
+   "source": "Equinox/eq-umb-haechan-gust.png",
+   "size": [
+    1681,
+    936
+   ],
+   "sha256": "59da938863c448dc7c0ea30769862ece70f44b585952d8c05ba060e0b0f5b8a3",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/haechan-gust-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/haechan-gust-0.webp": "05199593b2fd564ddd15792c6792b782cdadc9a72c5af21fea4291de5d53920c",
+    "assets/femc/equinox/art/umbrella/haechan-gust-1.webp": "2f52ea4cda6bc4c8a143e2259dbbb89100faacd7e0858d327093eeedeffc02c1",
+    "assets/femc/equinox/art/umbrella/haechan-gust-2.webp": "c2a17b78607920ff538ea12a71c8dcec971a9b9f9d68b3c5b5de3fde32772f39",
+    "assets/femc/equinox/art/umbrella/haechan-gust-3.webp": "88ed97c5ec5f293307e2175534fb1e3e83fbde9543426c3d0950f9299f34558a",
+    "assets/femc/equinox/art/umbrella/haechan-gust-4.webp": "ba0ebd63ba30d57491ddc5dec47b3d921f755cc4d4744bd1ef16807ba18793c6",
+    "assets/femc/equinox/art/umbrella/haechan-gust-5.webp": "d79ea4926eb0995f1689b5c3276bbb0da9a4cbdb02c9c0d2ea0391902681bfc1"
+   },
+   "placement": "Equinox art 49B6, One umbrella: Haechan and Solar: gust; tools/equinox-umbrella.py, index assets/femc/equinox/art/umbrella/index.js (EQX_UMBRELLA); shown in mockups/equinox-ideas/umbrella-walk.html, not wired into the game (manifest batch 208, Nov 29 2026)"
+  },
+  {
+   "batch": 208,
+   "source": "Equinox/eq-umb-haechan-splash.png",
+   "size": [
+    1681,
+    936
+   ],
+   "sha256": "a1e4bc487c2273a7ad08b87d4e146aa8175d2828e84070973c1bf2c377802d04",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/haechan-splash-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/haechan-splash-0.webp": "4298377139f0ad4986f86e7462babaa9b250a091e5893ce0757b0a152ad9bfbc",
+    "assets/femc/equinox/art/umbrella/haechan-splash-1.webp": "9c46810f271ac69e5b0225956cee23f81fc1760729cd8514abe19d73edfe5c83",
+    "assets/femc/equinox/art/umbrella/haechan-splash-2.webp": "ad5fd99cf42a0efb405ae3048c776d48de723c0c6152eeb42d9424b77bcb50bf",
+    "assets/femc/equinox/art/umbrella/haechan-splash-3.webp": "c1e74c61a840c47c6cb483e09e81bc84dc5044831387b3dd41c586e93395e7f2",
+    "assets/femc/equinox/art/umbrella/haechan-splash-4.webp": "826f338bab11fe6217cf58a38e3fd36b0b6c76b5d5a91fb4f36dcc94c18569ae",
+    "assets/femc/equinox/art/umbrella/haechan-splash-5.webp": "ddedccd20d4d5cf40dedcec87b162b1f4afeb04fa7a38e01467c77bbbe3d2eab"
+   },
+   "placement": "Equinox art 49B7, One umbrella: Haechan and Solar: splash; tools/equinox-umbrella.py, index assets/femc/equinox/art/umbrella/index.js (EQX_UMBRELLA); shown in mockups/equinox-ideas/umbrella-walk.html, not wired into the game (manifest batch 208, Nov 29 2026)"
+  },
+  {
+   "batch": 208,
+   "source": "Equinox/eq-umb-haechan-stand.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "b285b1df4a7dc854573429bf021372b8008606c490e53110e2bc279b8d5fb749",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/haechan-stand-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/haechan-stand-0.webp": "117414e9153c8b24f14a8f92eff199b4c81fe2dc6a7f654a8912c69cdaa93baf",
+    "assets/femc/equinox/art/umbrella/haechan-stand-1.webp": "c71ed51d64214e2180753c51c1741fc49f5bd857c1b8f7d8ed96b5b143dc253a",
+    "assets/femc/equinox/art/umbrella/haechan-stand-2.webp": "e30d7d307526f148df49c94025214c50cab234c2d46b3ab13613a0dece5b34bc",
+    "assets/femc/equinox/art/umbrella/haechan-stand-3.webp": "22b49946be79c89c42dc60e98d74196a239dfde942ff65fa60e0034e23271e38",
+    "assets/femc/equinox/art/umbrella/haechan-stand-4.webp": "58b69e0bb49ba29b4df52751a75132ca7c95bc0486cfa69972b13d2b61a00f5d",
+    "assets/femc/equinox/art/umbrella/haechan-stand-5.webp": "048f432d7b4301b655d4381f7bc70a4fcfc47697a2f2721b2facd724fd24285e"
+   },
+   "placement": "Equinox art 49B5, One umbrella: Haechan and Solar: stand; tools/equinox-umbrella.py, index assets/femc/equinox/art/umbrella/index.js (EQX_UMBRELLA); shown in mockups/equinox-ideas/umbrella-walk.html, not wired into the game (manifest batch 208, Nov 29 2026)"
+  },
+  {
+   "batch": 208,
+   "source": "Equinox/eq-umb-haechan-walk-a.png",
+   "size": [
+    1681,
+    936
+   ],
+   "sha256": "a8bc30416b6286200a8772b2b616f8025628d755be782f856f5f372f3aa8ea97",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/haechan-walk-a-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/haechan-walk-a-0.webp": "74a4c982dd312338da5578ec960738b7db76f839e3fded0477d09fe604865aac",
+    "assets/femc/equinox/art/umbrella/haechan-walk-a-1.webp": "1e87a6a0e4cae02ae78c8d87ace7353436d289cbd67acc33bbf572192758451b",
+    "assets/femc/equinox/art/umbrella/haechan-walk-a-2.webp": "58084c12df48d4d6fa376477937db62533c9675316e20472981d7f4486a1b42d",
+    "assets/femc/equinox/art/umbrella/haechan-walk-a-3.webp": "f0aabd90d080206761562328ce0e09488c46d52273eda583f5a5f5a890270298",
+    "assets/femc/equinox/art/umbrella/haechan-walk-a-4.webp": "47fef9196ef3da45e80d5814633750344f76e95de9ff7bb7fdb5c1e28cf02a9c",
+    "assets/femc/equinox/art/umbrella/haechan-walk-a-5.webp": "475ee70b73cda8d29b40629e3390267ed98d6f37cbd6d674774c04356492b462"
+   },
+   "placement": "Equinox art 49B1, One umbrella: Haechan and Solar: walk-a; tools/equinox-umbrella.py, index assets/femc/equinox/art/umbrella/index.js (EQX_UMBRELLA); shown in mockups/equinox-ideas/umbrella-walk.html, not wired into the game (manifest batch 208, Nov 29 2026)"
+  },
+  {
+   "batch": 208,
+   "source": "Equinox/eq-umb-haechan-walk-b.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "8d9ad0ccaca7d522f2cdef37661eba10e317a401cd4a343205a2af37e423c19c",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/haechan-walk-b-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/haechan-walk-b-0.webp": "2e558e9fc4a2a1a711e44230d4ee3917cf53ce26035a0dad41aa3644940198fa",
+    "assets/femc/equinox/art/umbrella/haechan-walk-b-1.webp": "4835034300c188c28e84fcf32672f00909cbf75ba887d0d335fbe5388d084817",
+    "assets/femc/equinox/art/umbrella/haechan-walk-b-2.webp": "fff792bf207919e4fa5a2f8becbe85b3a428e52b97f6d5a380d392b6f5e9cb92",
+    "assets/femc/equinox/art/umbrella/haechan-walk-b-3.webp": "6332eab8a36e8469b7d6ceda5d1790ad9849b1a42789c65af30114852507004b",
+    "assets/femc/equinox/art/umbrella/haechan-walk-b-4.webp": "9ba6b522866d03c1886d36a3c36d792153b153ce151d2b3fdb5e5bb5b74ad9c2",
+    "assets/femc/equinox/art/umbrella/haechan-walk-b-5.webp": "fbeab409964e3609a4658e75d7aee6eb42716d093b8e4309b39e95172fd73927"
+   },
+   "placement": "Equinox art 49B3, One umbrella: Haechan and Solar: walk-b; tools/equinox-umbrella.py, index assets/femc/equinox/art/umbrella/index.js (EQX_UMBRELLA); shown in mockups/equinox-ideas/umbrella-walk.html, not wired into the game (manifest batch 208, Nov 29 2026)"
+  },
+  {
+   "batch": 208,
+   "source": "Equinox/eq-umb-haechan-walk-c.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "c1b76acd9656ac620c48efd28574d6dfcc5d571ae62ec1e2d7a48e5b35c6bee5",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/haechan-walk-c-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/haechan-walk-c-0.webp": "8bca84df2a17f546e2225ff49f9c438c559617a62df00d8d4486b7ba66fd5617",
+    "assets/femc/equinox/art/umbrella/haechan-walk-c-1.webp": "fffcd9a41e1b3e597fa2e6ed708427c453ff9157a7b8eeedb1db1ba9915164af",
+    "assets/femc/equinox/art/umbrella/haechan-walk-c-2.webp": "f70dee755563ebdf2da9f9290d9caa3d8095e8ec6461f257b8752238e3f4dd24",
+    "assets/femc/equinox/art/umbrella/haechan-walk-c-3.webp": "d4d777c986eff0fd0163d6be47549d1cb38ecdbf9d079db01f4738b0f033acac",
+    "assets/femc/equinox/art/umbrella/haechan-walk-c-4.webp": "da0d4e2ff5566a19c17b91cb90e906ae3b13070cd2ac2f4d32c12e61a02a847a",
+    "assets/femc/equinox/art/umbrella/haechan-walk-c-5.webp": "499da831a035cab9c701410453c7be9450f0c276d7e2a9af8ca09741d6b74d21"
+   },
+   "placement": "Equinox art 49B4, One umbrella: Haechan and Solar: walk-c; tools/equinox-umbrella.py, index assets/femc/equinox/art/umbrella/index.js (EQX_UMBRELLA); shown in mockups/equinox-ideas/umbrella-walk.html, not wired into the game (manifest batch 208, Nov 29 2026)"
+  },
+  {
+   "batch": 208,
+   "source": "Equinox/eq-umb-haechan-walk-close.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "7d4bc229f75e31675518afc01bae286349769c50f2743f8d45b3e55594e28628",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/haechan-walk-close-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/haechan-walk-close-0.webp": "4a06d119445072fe7c11404ceda9e7d4f9e961fd6c7d5d6176a0e07bcb355a32",
+    "assets/femc/equinox/art/umbrella/haechan-walk-close-1.webp": "4b5e7c0767dcb60e833ab51ab289b243d96b4ad52c05ba76e1180fd4974ee8e2",
+    "assets/femc/equinox/art/umbrella/haechan-walk-close-2.webp": "7dc981a32f039393d4114e2d7b288be84a43409df7a02716b55dcb2c1c4e754e",
+    "assets/femc/equinox/art/umbrella/haechan-walk-close-3.webp": "da7b48b9933d892723ea969dc248cb71bab9735c096fc9e5ede325bf612338cc",
+    "assets/femc/equinox/art/umbrella/haechan-walk-close-4.webp": "db53e66ef6e43e7b2d0067131a7efc85f7f7715c126839300d33621681cf2e1d",
+    "assets/femc/equinox/art/umbrella/haechan-walk-close-5.webp": "c04a02f92183ed1525d26be2067802c65af4f8553807855aa407d2721c5e6d00"
+   },
+   "placement": "Equinox art 49B2, One umbrella: Haechan and Solar: walk-close; tools/equinox-umbrella.py, index assets/femc/equinox/art/umbrella/index.js (EQX_UMBRELLA); shown in mockups/equinox-ideas/umbrella-walk.html, not wired into the game (manifest batch 208, Nov 29 2026)"
+  },
+  {
+   "batch": 208,
+   "source": "Equinox/eq-umb-prop-broken.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "481caed345b58c457311efda24ce9838191aada9da9ff84797247772b5e40ba3",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/prop-broken-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/prop-broken-0.webp": "e8907b8543f5682ffdf96e26d89a65dcaa98518b6db1056c61dec88b00738913",
+    "assets/femc/equinox/art/umbrella/prop-broken-1.webp": "604d182f56ad9303ded9f72869ae5de57d665143f6d6183c5a6c275342197120",
+    "assets/femc/equinox/art/umbrella/prop-broken-2.webp": "e424040d627f010d998d998c7f3f29f58608bbea593ac33f4b3fc441dc65b5d5",
+    "assets/femc/equinox/art/umbrella/prop-broken-3.webp": "630b0ff65822c24ee9be29a5d30eb6c5a4db33481d082a8fd408f738cb92e303",
+    "assets/femc/equinox/art/umbrella/prop-broken-4.webp": "b30f92e371abca3fc9b099a2b0fb345fb7ec3a95ad6f590a1816555746e50302",
+    "assets/femc/equinox/art/umbrella/prop-broken-5.webp": "36d24760073d023d8398a94ac1c730330f79ae5784c77dc756b65465f6a5328d"
+   },
+   "placement": "Equinox art 49P4, One umbrella: prop: broken; tools/equinox-umbrella.py, index assets/femc/equinox/art/umbrella/index.js (EQX_UMBRELLA); shown in mockups/equinox-ideas/umbrella-walk.html, not wired into the game (manifest batch 208, Nov 29 2026)"
+  },
+  {
+   "batch": 208,
+   "source": "Equinox/eq-umb-prop-clear.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "e3290db55301ec5cb7ce7178511590d53abb26de663085b523ed560aa9ae079b",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/prop-clear-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/prop-clear-0.webp": "e45970a0db8c78f4fd9bbab622e9722825cbc64c7a522dc451b66c9c90f0b83d",
+    "assets/femc/equinox/art/umbrella/prop-clear-1.webp": "80dc7eb5be592a759b91b9b8487438e0b3d499acd32f066e09b2947fe732a3f3",
+    "assets/femc/equinox/art/umbrella/prop-clear-2.webp": "d146679bde3eb31c63c7fe98e031e085a58c7827187e556606fa63e5b7a8fd6c",
+    "assets/femc/equinox/art/umbrella/prop-clear-3.webp": "30b14ae7400336a1be118834d451d2f5dfda5ac192ce266c554df2dad18ba03a",
+    "assets/femc/equinox/art/umbrella/prop-clear-4.webp": "67ff3884573206b5b48011c215754581210d158ab75c01ec02b67e20150e6b20",
+    "assets/femc/equinox/art/umbrella/prop-clear-5.webp": "a3456fe2d7bbd1947bea33271816160de838bff22f8628b5ecc8ba092acf0674"
+   },
+   "placement": "Equinox art 49P3, One umbrella: prop: clear; tools/equinox-umbrella.py, index assets/femc/equinox/art/umbrella/index.js (EQX_UMBRELLA); shown in mockups/equinox-ideas/umbrella-walk.html, not wired into the game (manifest batch 208, Nov 29 2026)"
+  },
+  {
+   "batch": 208,
+   "source": "Equinox/eq-umb-prop-closing.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "c498ec37e0f5b15ea773da9c46c40bbae059236f7263ddfa23fda3c84c05d89f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/prop-closing-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/prop-closing-0.webp": "9ba53ae967246580def5424d58ec669ae20e485eaa4df17b0fac4abbace5cc49",
+    "assets/femc/equinox/art/umbrella/prop-closing-1.webp": "df812307575af91072adbe252715776bb14fe6d304ade92608eef6432685df26",
+    "assets/femc/equinox/art/umbrella/prop-closing-2.webp": "b2bfdd6cf15015fd71e8199f78e3bf84513005a79dbbc6bbf625b08ec8c92553",
+    "assets/femc/equinox/art/umbrella/prop-closing-3.webp": "a854c90d701bf1817d95de2ef4e4d770f940992ce61f8000e798bef58f0b9614",
+    "assets/femc/equinox/art/umbrella/prop-closing-4.webp": "1e8a39017728c00f57eccb984ad3a1263319a0600f2648ca9aa11692c25c616f",
+    "assets/femc/equinox/art/umbrella/prop-closing-5.webp": "922756b362374ee1bbb6c75b871b5ecee60a55fd7515eb6655a7fdfd5dd7cc20"
+   },
+   "placement": "Equinox art 49P2, One umbrella: prop: closing; tools/equinox-umbrella.py, index assets/femc/equinox/art/umbrella/index.js (EQX_UMBRELLA); shown in mockups/equinox-ideas/umbrella-walk.html, not wired into the game (manifest batch 208, Nov 29 2026)"
+  },
+  {
+   "batch": 208,
+   "source": "Equinox/eq-umb-prop-jacket-haechan.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "297c5f95d7d8e048f60f5360ff4ff13c95a38e2f4064cfa43fff72618981d608",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/prop-jacket-haechan-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/prop-jacket-haechan-0.webp": "2050a8ba6e8320e12597d7c90ff671fa4fc182aff8de21f6cb541ddfcecce2fd",
+    "assets/femc/equinox/art/umbrella/prop-jacket-haechan-1.webp": "9d1d578379890f20aa8dfea3ab09d6ae26440707c9803bb91d347ca8f43487c5",
+    "assets/femc/equinox/art/umbrella/prop-jacket-haechan-2.webp": "d16c8c009bb42e110f63e21a79187afc44635728f5493260aac4036dcc3c3fe7",
+    "assets/femc/equinox/art/umbrella/prop-jacket-haechan-3.webp": "23dc4850e76808cc692d96c015e3ebddad6a4c1bbf518831f1f20037de496a4f",
+    "assets/femc/equinox/art/umbrella/prop-jacket-haechan-4.webp": "6679defb55de1cc83b8ec67c5b378211387139e6fb04d65b45a3329c746b36c0",
+    "assets/femc/equinox/art/umbrella/prop-jacket-haechan-5.webp": "2eb7f89e7d14ab94af2d494e6e4d29bc6ecf6a97b2c073a24cf101a7d29fe4c4"
+   },
+   "placement": "Equinox art 49P5, One umbrella: prop: jacket-haechan; tools/equinox-umbrella.py, index assets/femc/equinox/art/umbrella/index.js (EQX_UMBRELLA); shown in mockups/equinox-ideas/umbrella-walk.html, not wired into the game (manifest batch 208, Nov 29 2026)"
+  },
+  {
+   "batch": 208,
+   "source": "Equinox/eq-umb-prop-umbrella.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "55750b8dab6c9cc0ff3621541c289190ada409746735ba125ec4f2bdb9c13c87",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/prop-umbrella-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/prop-umbrella-0.webp": "ff8d6c9f9c516be2d8d4f8bb77c681e90d2df3c417f81d5989bf5fbbac19af72",
+    "assets/femc/equinox/art/umbrella/prop-umbrella-1.webp": "83ac5b33f1cb61d0b0885fe5cfec54a40e5caafabccbe6f3e80c2558c16ddd24",
+    "assets/femc/equinox/art/umbrella/prop-umbrella-2.webp": "be4bfcc26b1430c02452a4db246b76229012b43eb450ff25156655a808dff27c",
+    "assets/femc/equinox/art/umbrella/prop-umbrella-3.webp": "9ba140298d9f5b672de74b88b221026a8fb59f1855382b82e2f0c189c5c86f35",
+    "assets/femc/equinox/art/umbrella/prop-umbrella-4.webp": "f6b7a2e63439118e6f3ce2b6de239339a8aeed6f92ac5ec7fd544ae10b51f90a",
+    "assets/femc/equinox/art/umbrella/prop-umbrella-5.webp": "641862cdf0e66113504a909fa76c712115df06a8e6cee1a901ddb7e06f5f00cc"
+   },
+   "placement": "Equinox art 49P1, One umbrella: prop: umbrella; tools/equinox-umbrella.py, index assets/femc/equinox/art/umbrella/index.js (EQX_UMBRELLA); shown in mockups/equinox-ideas/umbrella-walk.html, not wired into the game (manifest batch 208, Nov 29 2026)"
+  },
+  {
+   "batch": 208,
+   "source": "Equinox/eq-umb-riverside-far.png",
+   "size": [
+    1914,
+    822
+   ],
+   "sha256": "debee16dd371efeac3cdcecff5aa90f04ec189ee9326fb2a2ba62e998fe61e0e",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/riverside-far.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/riverside-far.webp": "044b2aea9ee6593b231cfe16505b5bbbc5112b94695ed08e3ee129762a03422f"
+   },
+   "placement": "Equinox art 49BG5, One umbrella: the riverside far layer; tools/equinox-umbrella.py, index assets/femc/equinox/art/umbrella/index.js (EQX_UMBRELLA); shown in mockups/equinox-ideas/umbrella-walk.html, not wired into the game (manifest batch 208, Nov 29 2026)"
+  },
+  {
+   "batch": 208,
+   "source": "Equinox/eq-umb-shops-far.png",
+   "size": [
+    1914,
+    822
+   ],
+   "sha256": "79503d73251f992f7c93fb3dc1f02572e66cc3baee25494604e21e87e9a0b29c",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/shops-far.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/shops-far.webp": "f019dfc8e0ed7787d721bd3fa6a841e472034bf12cacad4c80e099e0c9e5ffc4"
+   },
+   "placement": "Equinox art 49BG6, One umbrella: the shopping street far layer; tools/equinox-umbrella.py, index assets/femc/equinox/art/umbrella/index.js (EQX_UMBRELLA); shown in mockups/equinox-ideas/umbrella-walk.html, not wired into the game (manifest batch 208, Nov 29 2026)"
+  },
+  {
+   "batch": 208,
+   "source": "Equinox/eq-umb-solar-open.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "2ef5fc320be98a812e615bb8dbd93dfcceefbd3cdd3709e480c7856e761d5236",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/solar-open-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/solar-open-0.webp": "0695bd0a61b25dd8d7b5a4f2f895e3f750cc0f6816a7f4b2932e8e056b8fa8af",
+    "assets/femc/equinox/art/umbrella/solar-open-1.webp": "8ae2c85e1c60462ca440f7a0bf32117864e62b88768a145494295b47e6424113",
+    "assets/femc/equinox/art/umbrella/solar-open-2.webp": "257f462546e504f2063cd9a2b55a349f4af6db3a3d041d35a9059754869431ad",
+    "assets/femc/equinox/art/umbrella/solar-open-3.webp": "2efeeb0006bb1c83c7ff86316e5e846f20e60846b29bd50c7c68d9def9a6d9e8",
+    "assets/femc/equinox/art/umbrella/solar-open-4.webp": "12e81607c6e9386674e30459f979b89960b78dfb59a8721bfcf37c95c2d22cc2",
+    "assets/femc/equinox/art/umbrella/solar-open-5.webp": "399bab271f3c5a85dcf69d3162e38a411f4c7ef14dfcf27df1afad3df5c195c1"
+   },
+   "placement": "Equinox art 49A2, One umbrella: Solar alone: open; tools/equinox-umbrella.py, index assets/femc/equinox/art/umbrella/index.js (EQX_UMBRELLA); shown in mockups/equinox-ideas/umbrella-walk.html, not wired into the game (manifest batch 208, Nov 29 2026)"
+  },
+  {
+   "batch": 208,
+   "source": "Equinox/eq-umb-solar-run.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "f7a37b58c2b9120476f909f2ab002c1d597f0bb012aea7c2529173c3fa19989a",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/solar-run-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/solar-run-0.webp": "52d16a9cd5d661b0167287b028703319b16d3f0bb97141bac19b12d59308470c",
+    "assets/femc/equinox/art/umbrella/solar-run-1.webp": "79e73ea1e46c9ff9ebdeed9fa582cc48db4a20b048d03a3c2b40fbae90d029e4",
+    "assets/femc/equinox/art/umbrella/solar-run-2.webp": "23a03461638a41fef8a7f459d4c89fba1531f98f184d47f8ee0b2748abc17b95",
+    "assets/femc/equinox/art/umbrella/solar-run-3.webp": "81e3660e9391d2554999b5dcaab23b365a4ff5a99d9c775845c7ae451e521c5c",
+    "assets/femc/equinox/art/umbrella/solar-run-4.webp": "7aa5fdff878b5eb52df732f1aecfb8c4d57fb2af0b1a74e8c7a122787532878d",
+    "assets/femc/equinox/art/umbrella/solar-run-5.webp": "a0c7956160eabcb52a6a6855b56232fe0df681f4da98965afd61dd675a4e90b8"
+   },
+   "placement": "Equinox art 49A1, One umbrella: Solar alone: run; tools/equinox-umbrella.py, index assets/femc/equinox/art/umbrella/index.js (EQX_UMBRELLA); shown in mockups/equinox-ideas/umbrella-walk.html, not wired into the game (manifest batch 208, Nov 29 2026)"
+  },
+  {
+   "batch": 208,
+   "source": "Equinox/eq-umb-solar-wait.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "6a2949cfaf561ee608085b954cf4894ba11c315b8699eef9abbc372885a30365",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/solar-wait-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/solar-wait-0.webp": "3056de609f1961467b631c4d97c03fa68a6e28d2a1035a2ee4f247d38e0d3735",
+    "assets/femc/equinox/art/umbrella/solar-wait-1.webp": "e1a6bdedde0a437fef3d49ab52eed5f0a8a263f3b30f606552ed7383dc05ebea",
+    "assets/femc/equinox/art/umbrella/solar-wait-2.webp": "d9713c59392cdf7f8b849571cb415ff6a6a841eb3040cfc9073c78eb29ec4872",
+    "assets/femc/equinox/art/umbrella/solar-wait-3.webp": "a18f25625ddd8654a48d4155230ec7733ee26032f2d9eda55564d99ff99140d6",
+    "assets/femc/equinox/art/umbrella/solar-wait-4.webp": "628a157834be3f780223e3ca9f3fb136e11859ab74eef6215ca5a4fc9c98e83c",
+    "assets/femc/equinox/art/umbrella/solar-wait-5.webp": "11a9a6e35fbf4e91d1f34058994e5daf659371ddffbe7e85237549ad9bda3c08"
+   },
+   "placement": "Equinox art 49A4, One umbrella: Solar alone: wait; tools/equinox-umbrella.py, index assets/femc/equinox/art/umbrella/index.js (EQX_UMBRELLA); shown in mockups/equinox-ideas/umbrella-walk.html, not wired into the game (manifest batch 208, Nov 29 2026)"
+  },
+  {
+   "batch": 208,
+   "source": "Equinox/eq-umb-solar-walk.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "40d84ec3053f14d418a6adf90f6cb4f530084a436fadd098183eda706884eebf",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/solar-walk-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/solar-walk-0.webp": "dcf2520c28098c6b1d6e2aa6e661b4cba37877ef9ca6c9b2fa0457df79975fdb",
+    "assets/femc/equinox/art/umbrella/solar-walk-1.webp": "edce5831275df54923e587a0c876c1ce7ac489fe4feabc35b3ddec786a8e7830",
+    "assets/femc/equinox/art/umbrella/solar-walk-2.webp": "3ca8f2a7c5a8b41a993acb2e5812a6256962571c68cd64c8d590eaf31c40232a",
+    "assets/femc/equinox/art/umbrella/solar-walk-3.webp": "ba070285ffb01de973ddba624e1d13f543659598403f08ddcf926b03b46e4e98",
+    "assets/femc/equinox/art/umbrella/solar-walk-4.webp": "737710c02e0ca00d0bae35829e15cebb9681a9b59b69fb6d548c466c89b31174",
+    "assets/femc/equinox/art/umbrella/solar-walk-5.webp": "83b281bbffff82f73487372ab15114f8865afceaf4bc58a22e224d033eb2882b"
+   },
+   "placement": "Equinox art 49A3, One umbrella: Solar alone: walk; tools/equinox-umbrella.py, index assets/femc/equinox/art/umbrella/index.js (EQX_UMBRELLA); shown in mockups/equinox-ideas/umbrella-walk.html, not wired into the game (manifest batch 208, Nov 29 2026)"
+  },
+  {
+   "batch": 208,
+   "source": "Equinox/eq-umb-street-fa.png",
+   "size": [
+    1914,
+    822
+   ],
+   "sha256": "0d6d0b3ffd8fa41b4945a184e13ffd880a97bc9a042403fa78999b50a0cd6c39",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/street-far.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/street-far.webp": "5956c5569eb6f8f8e3c47a97027795352b69099f61723495ef3d53ce189ef69b"
+   },
+   "placement": "Equinox art 49BG1, One umbrella: the street far layer (Kat saved it as eq-umb-street-fa.png: read as -far); tools/equinox-umbrella.py, index assets/femc/equinox/art/umbrella/index.js (EQX_UMBRELLA); shown in mockups/equinox-ideas/umbrella-walk.html, not wired into the game (manifest batch 208, Nov 29 2026)"
+  },
+  {
+   "batch": 208,
+   "source": "Equinox/eq-umb-street-floor.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "e7b9b423fbf8d506b2535f73177e4c7282e4f558be0d7f79b47d63323c6fe1fb",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/street-floor.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/street-floor.webp": "fc95a1536856862bc6573f88e54d8d10dd12842430bc2546fb5a316d4ee7e571"
+   },
+   "placement": "Equinox art 49BG2, One umbrella: the wet pavement strip, cropped to its top surface; tools/equinox-umbrella.py, index assets/femc/equinox/art/umbrella/index.js (EQX_UMBRELLA); shown in mockups/equinox-ideas/umbrella-walk.html, not wired into the game (manifest batch 208, Nov 29 2026)"
+  },
+  {
+   "batch": 208,
+   "source": "Equinox/eq-umb-street-near.png",
+   "size": [
+    1914,
+    822
+   ],
+   "sha256": "c89a887d2588f67123502680d6af8f759b43b52c841c65a941c20a915f465051",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/street-near.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/street-near.webp": "1953f97b00872edb02130639585c95d35a051fcb24cc3081e9e5d19c2f93a4c6"
+   },
+   "placement": "Equinox art 49BG3, One umbrella: the near layer; tools/equinox-umbrella.py, index assets/femc/equinox/art/umbrella/index.js (EQX_UMBRELLA); shown in mockups/equinox-ideas/umbrella-walk.html, not wired into the game (manifest batch 208, Nov 29 2026)"
+  },
+  {
+   "batch": 208,
+   "source": "Equinox/eq-umb-street-props.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "78ae1cf9c0ec0aa1c7b6078bca7061ead9a290b638ae5a63e8282fcb13bf8289",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/street-prop-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/street-prop-0.webp": "273ca0dd01b7f755a23f876179dd6440ad3f9181e20242313bb07e08bbd72061",
+    "assets/femc/equinox/art/umbrella/street-prop-1.webp": "ad6424e27d7d902561e11b002649172d9dc39042437022c5da3d9290a98a3348",
+    "assets/femc/equinox/art/umbrella/street-prop-2.webp": "522587f256d1ab546d02ab365052aa0f82199976498a2e52d3587a299fd4381f",
+    "assets/femc/equinox/art/umbrella/street-prop-3.webp": "4eda8896f47ecfd8b2d00ce75ef9e328c59f046572f22c92bab5c6afb47da6d0",
+    "assets/femc/equinox/art/umbrella/street-prop-4.webp": "547a2a8f6954a75c36951dac778ed587505de36770e64a36aa85d3a0d3ab2b28",
+    "assets/femc/equinox/art/umbrella/street-prop-5.webp": "da05293b0818a5d63a334b21895e6f04cef3fb5e7e417e413d30f66ed877f097"
+   },
+   "placement": "Equinox art 49BG4, One umbrella: the props sheet (dorm door, station awning, vending machine, bus shelter, streetlight, crossing); tools/equinox-umbrella.py, index assets/femc/equinox/art/umbrella/index.js (EQX_UMBRELLA); shown in mockups/equinox-ideas/umbrella-walk.html, not wired into the game (manifest batch 208, Nov 29 2026)"
   }
  ],
  "batch1Validation": {
@@ -63729,6 +64799,23 @@
    "bg / cg: RGB WebP q86 method 6, native size (1672 x 941)",
    "jsc checkSyntax on places-extra.js, customs.js, haechan-school.js and 14 links/*.js; every new bg / cg name exists (28)",
    "tools/femc-check-scenes.py OK; event check 198 dup [] clash []; not pane-tested (lead)"
+  ]
+ },
+ "batch207Validation": {
+  "checks": [
+   "26 PNGs saved Nov 29 16:56-17:16 at the top of Femc Mode Images/Equinox (none in the manifest by sha256); all 26 integrated (EQUINOX-ART-TODO 47A, 47T1-7, 47S1-7, 47P1-2, 47F, 47W1-8); sources untouched",
+   "tools/equinox-walk.py: new kinds turn / startle / phone (walk --kinds: only these kinds, scaled to the index walk fig; every other kind byte-for-byte unchanged), fx names prints / dread-lit (FX_NAMED), waydown subcommand; sources now also found in Kat's subfolders (old* skipped)",
+   "contact sheets checked by eye against each walk and idle (scale and ground line): no SCALE_FIX needed",
+   "walk index / fx index / layers index: additions only (diffed against backups)",
+   "jsc checkSyntax walk.js, well-dark.js, the three index files, well-anims.html script; tools/femc-check-scenes.py OK; not pane-tested (lead)"
+  ]
+ },
+ "batch208Validation": {
+  "checks": [
+   "31 PNGs saved Nov 29 17:21-18:59 at the top of Femc Mode Images/Equinox (eq-umb-*; none in the manifest by sha256); all 31 integrated (EQUINOX-ART-TODO 49BG1-6, 49A1-4, 49B1-8, 49P1-5, 49FX1-5; puddles / car / drips in two versions each, both cut); sources untouched (eq-umb-street-fa.png read as the far layer, not renamed)",
+   "new tools/equinox-umbrella.py (imports tools/equinox-walk.py: grid cuts, body, place / compose, preview): people scaled to Solar's Well walk by her hairpin-to-feet (452 walk px); props / fx kept native with sc (umbrella canopy = the A walk's canopy width)",
+   "contact sheets checked by eye: every people sheet beside Solar's Well walk at walk scale (hairpin lines agree), ground lines, far layers rolled half a width (no visible seam), the canopy fx over the umbrella; no PIN_FIX needed",
+   "jsc checkSyntax umbrella/index.js and the umbrella-walk.html script; not pane-tested (lead)"
   ]
  }
 }

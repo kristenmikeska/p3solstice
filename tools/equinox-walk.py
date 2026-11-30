@@ -8,11 +8,18 @@ Kat's sources are ONLY read (never moved, renamed or rewritten): the loose eq-*.
                                                 (ids not named keep their old index entry)
   python3 tools/equinox-walk.py layers [N ...]  block layers only (all blocks found, or these block numbers)
   python3 tools/equinox-walk.py fx [NAME ...]    effects (eq-fx-*), the dark (eq-dark-*) and screen pieces (eq-ui-* as ui-<name>) -> walk/fx/ (Nov 28)
+  python3 tools/equinox-walk.py walk --kinds turn,startle,phone [ID ...]   only these kinds (art batch 207, Nov 29): every other
+                                                kind of each id keeps its index entry and files exactly; the scale comes from the
+                                                index's walk `fig` (so the walk's own source isn't needed: Kat files sheets away)
+  python3 tools/equinox-walk.py waydown [N ...] Lights Out's way down per block (eq-waydown-<n>.png, 47W) -> well-layers/
+                                                eq-well-<n>-waydown.webp (q92 alpha, trimmed) + `waydown` in the layers index
   add  --preview DIR                            also write contact sheets (frames over a red ground line) into DIR
+  Sources: the top of Equinox/ first, then its subfolders (Kat files them away; folders named old* are skipped), read only.
 
 SPRITES -> assets/femc/equinox/art/walk/<id>-<kind>-<n>.webp (WebP q90, alpha) + walk/index.js (window.EQX_WALK_INDEX)
   Sources: eq-<sheet>-<id>.png, a transparent 3 x 2 sheet (cell 0-5, reading order), sheet = walk idle jump run ladder stairs
-  drop sneak hurt scared act light signal (ladder -> kind `climb`); the follower eq-dread-<kind>.png (walk close reach vanish
+  drop sneak hurt scared act light signal turn startle phone (ladder -> kind `climb`; art batch 207: turn = the whole-body turn
+  right -> left (47T), startle (47S), phone = holding up a phone light (47P; Solar's own phone sheet is `light`)); the follower eq-dread-<kind>.png (walk close reach vanish
   appear peek; `close` is one frame); Shadows eq-wander-<slug>.png -> id wander-<slug>, kind wander. A FRAME LIST instead of a
   sheet: eq-<sheet>-<id>-1.png ... -N.png, one frame per file in that order (Jungwon's walk, 9 frames, Nov 24).
   1. Cells are cut at the emptiest line near each grid line (femc-minigame-art.py `cuts`), not by equal division.
@@ -56,12 +63,14 @@ OUT = ROOT / 'assets/femc/equinox/art/walk'
 LAY = ROOT / 'assets/femc/equinox/art/well-layers'
 
 SHEETS = {'walk': 'walk', 'idle': 'idle', 'jump': 'jump', 'run': 'run', 'ladder': 'climb', 'stairs': 'stairs', 'drop': 'drop',
-          'sneak': 'sneak', 'hurt': 'hurt', 'scared': 'scared', 'act': 'act', 'light': 'light', 'signal': 'signal'}
+          'sneak': 'sneak', 'hurt': 'hurt', 'scared': 'scared', 'act': 'act', 'light': 'light', 'signal': 'signal',
+          'turn': 'turn', 'startle': 'startle', 'phone': 'phone'}
 DREAD = ['walk', 'close', 'reach', 'vanish', 'appear', 'peek']
 KIND_ORDER = ['walk', 'idle', 'jump', 'run', 'climb', 'stairs', 'drop', 'sneak', 'hurt', 'scared', 'act', 'light', 'signal',
-              'close', 'reach', 'vanish', 'appear', 'peek', 'wander']
+              'turn', 'startle', 'phone', 'close', 'reach', 'vanish', 'appear', 'peek', 'wander']
 STAND = {'idle': [0, 1], 'scared': [0, 5], 'act': [3, 4, 5], 'light': [0, 1, 2], 'signal': [0, 1, 2, 3, 4, 5], 'hurt': [5],
-         'drop': [5], 'stairs': [0, 1, 2, 3, 4, 5], 'climb': [0, 1, 2, 3, 4, 5]}   # frames standing up (for the scale)
+         'drop': [5], 'stairs': [0, 1, 2, 3, 4, 5], 'climb': [0, 1, 2, 3, 4, 5],
+         'turn': [0, 1, 2, 3, 4], 'startle': [0, 5], 'phone': [0, 1, 2, 3]}   # frames standing up (for the scale)
 AIR = {'jump': [2, 3, 4], 'run': [2, 5], 'drop': [1, 2]}                          # frames drawn with the feet off the ground
 HIPS = {'stairs', 'climb'}                                                         # aligned on the hips, not the feet
 SCALE_FIX = {('solar', 'scared'): 1.0}      # (id, kind): scale vs the walk, by hand, where the measured one looks wrong on the contact sheet
@@ -144,10 +153,27 @@ def frames_of(path_or_list, thr):
     return [(c, o, r, body(c, thr)) for c, o, r in cells]
 
 
+def src_files(pat='eq-*.png'):
+    """Kat's files matching pat: the top of Equinox/ first, then its subfolders (art batch 207: she files sheets away into
+    `equinox portraits:sheets/<id>/`, `equinox battle/` …); a name at the top wins; folders named old* (her older versions) and
+    DO-NOT-OPEN files are skipped. Only read."""
+    seen, out = set(), []
+    for p in sorted(SRC.glob(pat)) + sorted(q for q in SRC.rglob(pat) if q.parent != SRC):
+        if p.name in seen or p.name.startswith('DO-NOT-OPEN') or not p.is_file(): continue
+        if any(part.lower().startswith('old') for part in p.relative_to(SRC).parts[:-1]): continue
+        seen.add(p.name); out.append(p)
+    return out
+
+
+def src_one(name):
+    """one source by file name (top first, then the subfolders), or None"""
+    fs = src_files(name); return fs[0] if fs else None
+
+
 def sources():
-    """{id: {kind: Path or [Path, ...]}} from the loose files at the top of Equinox/"""
+    """{id: {kind: Path or [Path, ...]}} from Kat's eq-*.png files (src_files: the top of Equinox/, then its subfolders)"""
     got, lists, over = {}, {}, {}
-    for p in sorted(SRC.glob('eq-*.png')):
+    for p in sorted(src_files(), key=lambda q: q.name):
         m = re.match(r'eq-(\w+)-([a-z]+)-(\d+)$', p.stem)
         if m and m.group(1) in SHEETS:
             lists.setdefault((m.group(2), SHEETS[m.group(1)]), []).append((int(m.group(3)), p)); continue
@@ -162,7 +188,7 @@ def sources():
         elif a == 'wander': got.setdefault('wander-' + b, {})['wander'] = p
     # a frame list in its own folder at the top of Equinox/ (Nov 26: `eq-jungwon-run/01-contact-near.png ... 06-...`):
     # eq-<id>-<sheet>/ or eq-<sheet>-<id>/, frames in the order of the number their names start with (only read, never moved)
-    for d in sorted(p for p in SRC.glob('eq-*') if p.is_dir()):
+    for d in sorted((p for p in SRC.rglob('eq-*') if p.is_dir() and not any(x.lower().startswith('old') for x in p.relative_to(SRC).parts)), key=lambda q: q.name):
         m = re.match(r'eq-([a-z]+)-([a-z]+)$', d.name)
         if not m: continue
         a, b = m.groups(); who, sheet = (b, a) if a in SHEETS else (a, b) if b in SHEETS else (None, None)
@@ -257,17 +283,37 @@ def save(im, path, q=90):
     im.save(path, 'WEBP', quality=q, method=6)
 
 
-def cut_walk(ids, pv):
+def cut_walk(ids, pv, only=None):
     srcs = sources(); OUT.mkdir(parents=True, exist_ok=True)
     idx_path = OUT / 'index.js'
     old = {}
     if idx_path.exists():
         old = read_js(idx_path, 'EQX_WALK_INDEX')
-    solar_ht = walk_ref(frames_of(srcs['solar']['walk'], 40))['ht']
+    solar_ht = walk_ref(frames_of(srcs['solar']['walk'], 40))['ht'] if not only else None
     report = []
     for who in sorted(srcs):
         if ids and who not in ids: continue
         kinds = srcs[who]; thr = 128 if who == 'dread' else 40
+        if only:   # art batch 207: just these kinds, scaled to the walk's fig already in the index; the rest of the entry untouched
+            ow = (old.get(who) or {}).get('walk')
+            ks = [k for k in sorted(kinds, key=KIND_ORDER.index) if k in only]
+            if not ks: continue
+            if not ow: print('skip', who, '(no walk in the index)'); continue
+            entry = dict(old[who]); ref = {'ht': float(ow['fig']), 'area': None}
+            for kind in ks:
+                src = kinds[kind]; frames = frames_of(src, thr)
+                if any(m is None for *_, m in frames): print('EMPTY cell in', who, kind); continue
+                f, how = scale_to_walk(who, kind, frames, ref, 1.0)
+                anchors = place(frames, kind, f)
+                ims, w, h, ax, gy = compose(frames, anchors, f)
+                for i, im in enumerate(ims): save(im, OUT / f'{who}-{kind}-{i}.webp')
+                e = {'n': len(ims), 'w': w, 'h': h, 'gy': gy, 'ax': ax, 'fig': int(ow['fig']), 'v': sha(src if isinstance(src, list) else [src])}
+                entry[kind] = e
+                report.append(f'{who:9s} {kind:7s} n={len(ims)} {w}x{h} gy={gy} ax={ax} fig={e["fig"]} scale={f:.3f} ({how})')
+                if pv: preview_vs(Path(pv) / f'{who}-{kind}.png', who, kind, ims, gy, ax, f'{who} {kind} x{f:.3f} {how}', old[who])
+            # keep the entry's kinds in KIND_ORDER
+            old[who] = {'s': entry['s'], **{k: entry[k] for k in sorted((k for k in entry if k != 's'), key=KIND_ORDER.index)}}
+            continue
         ref_kind = 'walk' if 'walk' in kinds else ('wander' if 'wander' in kinds else None)
         if not ref_kind: print('skip', who, '(no walk sheet yet)'); continue
         wf = frames_of(kinds[ref_kind], thr); ref = walk_ref(wf)
@@ -307,6 +353,28 @@ def cut_walk(ids, pv):
     head = t[:t.rfind('*/') + 2] + '\n' if '*/' in t else ''
     idx_path.write_text(head + 'window.EQX_WALK_INDEX = ' + body_js + ';\n')
     print('\n'.join(report)); print('s:', {k: old[k]['s'] for k in order})
+
+
+def preview_vs(path, who, kind, ims, gy, ax, label, entry):
+    """a contact sheet for a new kind with the character's walk frame 0 and idle frame 0 first (both as cut), all at the draw
+    scale the game uses (fig is shared, so equal pixels = equal size on screen): checks scale and ground line by eye"""
+    refs = []
+    for k in ('walk', 'idle'):
+        e = entry.get(k)
+        if not e: continue
+        im = Image.open(OUT / f'{who}-{k}-0.webp').convert('RGBA')
+        refs.append((im, e['gy'], e['ax'], k))
+    H = max([ims[0].height] + [r[0].height for r in refs]); top = max([gy] + [r[1] for r in refs])
+    W = sum(i.width for i in ims) + sum(r[0].width for r in refs) + 4 * (len(ims) + len(refs)) + 12
+    sh = Image.new('RGB', (W, top + (H - min([gy] + [r[1] for r in refs])) + 40), (96, 96, 106)); d = ImageDraw.Draw(sh); x = 0
+    for im, g, a, k in refs + [(i, gy, ax, str(n)) for n, i in enumerate(ims)]:
+        y0 = 30 + top - g
+        sh.paste(im, (x, y0), im); d.line([(x, 30 + top), (x + im.width, 30 + top)], fill=(220, 0, 0), width=2)
+        d.line([(x + a, y0), (x + a, y0 + im.height)], fill=(0, 200, 200), width=1); d.text((x + 4, 4), k, fill=(255, 255, 0))
+        x += im.width + 4 + (12 if k == 'idle' else 0)
+    d.text((W - 300, 4), label, fill=(255, 255, 255))
+    if sh.width > 3000: sh = sh.resize((3000, round(sh.height * 3000 / sh.width)))
+    sh.save(path)
 
 
 # ── Block layers ──────────────────────────────────────────────────────────────
@@ -399,17 +467,20 @@ def cut_layers(blocks, pv):
 
 # ── Effects and the dark (art batch 198, Nov 28; EQUINOX-ART-WIRING 38 "Effects" / 38Z Z10-Z11) ───────────────────────
 FXD = OUT / 'fx'
-SINGLE = {'fog-low', 'fog-high', 'edges', 'ui-dread', 'ui-phone', 'ui-ambush', 'ui-caught', 'ui-caughtup'}   # whole pictures, kept as drawn (fog: no trim, it tiles)
+SINGLE = {'fog-low', 'fog-high', 'edges', 'ui-dread', 'ui-phone', 'ui-ambush', 'ui-caught', 'ui-caughtup', 'dread-lit'}
+# art batch 207 (Nov 29; EQUINOX-ART-TODO 47A / 47F): pictures with their own names that go in with the effects
+FX_NAMED = {'eq-well-prints': 'prints', 'eq-dread-lit': 'dread-lit'}   # whole pictures, kept as drawn (fog: no trim, it tiles)
 def cut_fx(names, pv):
     """eq-fx-<name>.png and eq-dark-<name>.png (3 x 2) -> walk/fx/<name>-0..5.webp (dark ones as dark-<name>), each cell trimmed
     to itself; fx/index.js (window.EQX_WALK_FX) keeps per cell [w, h, ox, oy] = the trim box inside its grid cell and per sheet
     cw / ch = the median grid cell, so the walker can anchor a cell on its centre or its bottom as the sheet was drawn"""
     FXD.mkdir(parents=True, exist_ok=True); idx_path = FXD / 'index.js'
     idx = read_js(idx_path, 'EQX_WALK_FX') if idx_path.exists() else {}
-    for p in sorted(list(SRC.glob('eq-fx-*.png')) + list(SRC.glob('eq-dark-*.png')) + list(SRC.glob('eq-ui-*.png'))):
+    for p in sorted(src_files('eq-fx-*.png') + src_files('eq-dark-*.png') + src_files('eq-ui-*.png') + [q for n in FX_NAMED if (q := src_one(n + '.png'))], key=lambda q: q.name):
         m = re.match(r'eq-(fx|dark|ui)-([a-z-]+)$', p.stem)
-        if not m: continue
-        name = m.group(2) if m.group(1) == 'fx' else m.group(1) + '-' + m.group(2)
+        if p.stem in FX_NAMED: name = FX_NAMED[p.stem]
+        elif not m: continue
+        else: name = m.group(2) if m.group(1) == 'fx' else m.group(1) + '-' + m.group(2)
         if names and name not in names: continue
         im = Image.open(p).convert('RGBA')
         # one picture, not a 3 x 2 sheet (Nov 28): the fog strips, the dark edges, the meter frame, the phone, the banners
@@ -427,11 +498,33 @@ def cut_fx(names, pv):
     idx_path.write_text(js + 'window.EQX_WALK_FX = ' + json.dumps(idx, indent=1, sort_keys=True) + ';\n')
 
 
+# ── Lights Out's way down (art batch 207, Nov 29; EQUINOX-ART-TODO 47W) ──────────────────────────────────────────────────
+def cut_waydown(blocks, pv):
+    """eq-waydown-<n>.png (one front-on picture, 4:3, transparent) -> well-layers/eq-well-<n>-waydown.webp, trimmed to what's
+    drawn (q92 alpha); the layers index gains `waydown: { w, h, v }` (nothing else in it changes)"""
+    idx_path = LAY / 'index.js'; idx = read_js(idx_path, 'EQX_WELL_LAYERS')
+    for p in src_files('eq-waydown-*.png'):
+        m = re.match(r'eq-waydown-(\d+)$', p.stem)
+        if not m or (blocks and int(m.group(1)) not in blocks): continue
+        n = m.group(1); im = Image.open(p).convert('RGBA'); b = trim_box(im); im = im.crop(b) if b else im
+        save(im, LAY / f'eq-well-{n}-waydown.webp', 92)
+        idx.setdefault(n, {})['waydown'] = {'w': im.width, 'h': im.height, 'v': sha([p])}
+        print('block', n, 'waydown', im.size)
+        if pv: sh = Image.new('RGB', im.size, (30, 8, 10)); sh.paste(im, (0, 0), im); sh.save(Path(pv) / f'waydown-{n}.png')
+    t = idx_path.read_text(); head = t[:t.rfind('window.EQX_WELL_LAYERS = ')]
+    if 'waydown' not in head: head = head.replace("     build / ev: { n, wh: [[w, h], ...], v }    each cell trimmed to itself\n",
+                                                  "     build / ev: { n, wh: [[w, h], ...], v }    each cell trimmed to itself\n"
+                                                  "     waydown: { w, h, v }                       Lights Out's way down, front-on, trimmed (art batch 207)\n")
+    idx_path.write_text(head + 'window.EQX_WELL_LAYERS = ' + json.dumps(idx, indent=1, sort_keys=True) + ';\n')
+
+
 def main():
-    a = sys.argv[1:]; pv = None
+    a = sys.argv[1:]; pv = None; only = None
     if '--preview' in a: i = a.index('--preview'); pv = a[i + 1]; del a[i:i + 2]; Path(pv).mkdir(parents=True, exist_ok=True)
-    what = a[0] if a and a[0] in ('walk', 'layers', 'fx') else None; rest = a[1:] if what else a
-    if what in (None, 'walk'): cut_walk(set(rest) if what else set(), pv)
+    if '--kinds' in a: i = a.index('--kinds'); only = set(a[i + 1].split(',')); del a[i:i + 2]
+    what = a[0] if a and a[0] in ('walk', 'layers', 'fx', 'waydown') else None; rest = a[1:] if what else a
+    if what == 'waydown': return cut_waydown({int(x) for x in rest}, pv)
+    if what in (None, 'walk'): cut_walk(set(rest) if what else set(), pv, only)
     if what in (None, 'layers'): cut_layers({int(x) for x in rest} if what else set(), pv)
     if what in (None, 'fx'): cut_fx(set(rest) if what else set(), pv)
 

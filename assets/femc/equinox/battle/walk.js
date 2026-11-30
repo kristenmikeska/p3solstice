@@ -52,9 +52,14 @@
   const G = 3900, JV = 1180, HOLD = 0.24, HOLD_G = 0.42, CROUCH = 0.09;
   const STEP = 6, GAP = Math.round(SH * 0.55 / STEP);
   const FPS = { walk: 9, idle: 1.1, jump: 10, run: 15, climb: 8, stairs: 8, drop: 10, sneak: 7, hurt: 8, scared: 7, act: 6, light: 3, signal: 10,
-    appear: 5, vanish: 6 };   // the follower's one-shots (~200 / ~170 ms a frame)
+    turn: 8, startle: 8, phone: 6, appear: 5, vanish: 6 };   // the follower's one-shots (~200 / ~170 ms a frame)
   const dreadOne = k => has('dread', k) && !RM();
-  const FB = { run: 'walk', sneak: 'walk', scared: 'walk', stairs: 'walk', climb: 'walk', drop: 'jump', jump: 'walk', act: 'idle', hurt: 'idle', light: 'idle', signal: 'idle', idle: 'walk' };
+  const FB = { run: 'walk', sneak: 'walk', scared: 'walk', stairs: 'walk', climb: 'walk', drop: 'jump', jump: 'walk', act: 'idle', hurt: 'idle', light: 'idle', signal: 'idle', turn: 'idle', startle: 'idle', phone: 'idle', idle: 'walk' };
+  /* Art batch 207 (Nov 29; EQUINOX-ART-TODO 47T / 47S / 47P): `turn` (the whole body turning right -> left, 0-5), `startle`
+     (0-5) and `phone` (a phone held up, 0-5), each only for whoever has the sheet; everyone else keeps the old frames exactly.
+     A look back with a turn sheet is the turn played out (m.lk 0 -> 1: frames 0-4, then 5 once held a second) and back again
+     (1 -> 0); a follower about to walk on turns back first (a short hold). Solar's own glance back at Wrong+ and her look at
+     the hand use it too. */
   const STAGES = ['Quiet', 'Uneasy', 'Wrong', 'Lying', ''];
 
   const imgs = new Map();
@@ -616,14 +621,16 @@
     if (!calmNow() || S.stCD > 0 || S.stage < 1) return false;
     const m = S.F.find(e => Math.abs(e.x - x) < SH * 1.1 && !e.one && !e.gc); if (!m) return false;
     S.stCD = rnd(35, 60);
-    play(m, 'idle', [3], 0.5, () => { if (S && !S.grab) bubble(m, walkLine(m.id, 'laugh')); });
+    const laugh = () => { if (S && !S.grab) bubble(m, walkLine(m.id, 'laugh')); };
+    if (has(m.id, 'startle')) { m.hold = Math.max(m.hold || 0, 1.4); play(m, 'startle', [0, 1, 2, 3, 3, 4, 5], 1.4, laugh); }   // art batch 207
+    else play(m, 'idle', [3], 0.5, laugh);
     return true;
   }
   function handMoment(force) {
     const P = S.P, mate = S.mate; if (!mate || (S.handDone && !force)) return false;
     S.handDone = true;
     mate.f = toward(mate.x, P.x); play(mate, 'act', [0], 2.2);
-    play(P, 'idle', [2], 1.6);
+    if (has('solar', 'turn')) play(P, 'turn', [0, 1, 2, 3, 4, 4, 4, 4, 4, 3, 2, 1], 1.6); else play(P, 'idle', [2], 1.6);
     const line = walkLine(mate.id, 'hand', true); if (!line) return true;
     bubble(mate, line[0]);
     if (line[1]) later(RM() ? 0.3 : 2.0, () => { if (!S.grab) bubble(P, line[1]); });
@@ -806,6 +813,7 @@
       if (P.st === 'walk') while (tgt < lastN && crumbAt(tgt).st === 'air') tgt++;
       if (cur.st === 'air') tgt = Math.max(tgt, Math.min(lastN, m.cn + 44 * dt * (RUN_V / 230)));
       if (m.landT > 0) m.landT -= dt;
+      if (m.lk > 0.02 && tgt > m.cn + 1 && !(m.hold > 0) && has(m.id, 'turn')) { m.look = 0; m.lkBack = true; m.hold = m.lk * 0.5 + 0.03; }   // turn back first
       if (m.hold > 0) m.hold -= dt;
       else if (tgt > m.cn) {
         const sp = (m.hurry > 0 ? 1.4 : 1) * (crumbAt(Math.max(m.cn, tgt)).run ? RUN_V : WALK_V) * 1.08 / STEP;
@@ -831,6 +839,13 @@
       else if (!m.moving && Math.abs(P.x - m.x) > 2) m.f = P.x > m.x ? 1 : -1;
       m.x = nx; m.y = ny; m.st = c0.st === 'air' ? 'air' : 'walk';
       m.jf = m.hold > 0 ? 0 : c0.st === 'air' ? c0.jf : m.landT > 0 ? 5 : -1;
+      // the turn sheet's progress (art batch 207): out while looking and standing, back otherwise (~0.5 s each way)
+      if (has(m.id, 'turn')) {
+        const want = m.look && !m.moving && !m.lkBack ? 1 : 0;
+        m.lk = clamp((m.lk || 0) + (want ? 1 : -1) * dt / (RM() ? 0.15 : 0.5), 0, 1);
+        m.lkT = m.lk >= 1 ? (m.lkT || 0) + dt : 0;
+        if (m.lkBack && m.lk <= 0) m.lkBack = false;
+      }
       // glancing back: more when standing; the last one keeps looking toward the follower once it shows
       m.lookT -= dt;
       if (i === S.F.length - 1 && S.thing.a > 0.3) { m.look = 1; m.lookT = 1; return; }
@@ -961,10 +976,16 @@
       if (keys.down) { kind = 'idle'; fr = 4; }
       else if (keys.light) { kind = 'idle'; fr = 5; }
       else if (S.aim && has(id, 'light')) { kind = 'light'; fr = S.aim > 0 ? 2 : 0; }
-      else if (S.stage >= 2 && Math.sin(S.t * 0.9) > 0.75) { kind = 'idle'; fr = 2; }
+      else if (S.stage >= 2 && Math.sin(S.t * 0.9) > 0.75) {
+        if (has(id, 'turn')) {   // the glance as a turn: out over the first third of the window, held, back over the last third
+          const u = ((S.t * 0.9) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI), a0 = Math.asin(0.75), p = clamp((u - a0) / (Math.PI - 2 * a0), 0, 1);
+          kind = 'turn'; fr = Math.round(clamp(Math.min(p, 1 - p) / 0.3, 0, 1) * 4);
+        } else { kind = 'idle'; fr = 2; }
+      }
       else { kind = 'idle'; fr = Math.floor(S.t / 0.9) % 2; }
     } else {
       if (S.stage >= 3 && has(id, 'scared') && S.F.indexOf(e) === S.F.length - 1) { kind = 'scared'; fr = 5; }
+      else if (has(id, 'turn') && (e.look || e.lk > 0)) { kind = 'turn'; fr = e.lk >= 1 && e.lkT > 1 ? 5 : Math.min(4, Math.floor((e.lk || 0) * 5)); }
       else if (e.look) { kind = 'idle'; fr = 2; }
       else { kind = 'idle'; fr = Math.floor((S.t + e.i * 0.37) / 0.9) % 2; }
     }
@@ -1693,9 +1714,10 @@
   // peek (Nov 28): read-only state for walk-strip.js (the floor strip and the scan summary); null when no floor is drawn.
   W.FemcWalk = { on, render: renderWalk, ready, blockOf, peek: () => (S && dom && dom.cv.isConnected ? { S, api, root: dom.root, viewW: viewW(), visible, live } : null),
     // kit (Nov 29): the pieces well-dark.js plays its events with (walk clock, bubbles, cues, one-shots, the sheets)
-    kit: { api: () => api, play, bubble, cue, later, shake, has, sheet, frameSrc, img, ok, place, idx: id => IDX()[id] || {}, clearKeys, NAMES, SH, GY, VH } };
+    kit: { api: () => api, play, bubble, cue, later, shake, has, sheet, frameSrc, img, ok, place, idx: id => IDX()[id] || {}, clearKeys, NAMES, SH, GY, VH,
+      fxImg, fxDraw, fx: nm => FXI()[nm] || null, RM } };   // art batch 207: the effect pictures (prints, dread-lit) for well-dark.js
   // well-dark.js (Nov 29: Lights Out, It stops when you stop) loads itself from here, so no page needs a new script tag
-  if (!W.FemcWellDark && !document.getElementById('eqx-well-dark')) { const sc = document.createElement('script'); sc.id = 'eqx-well-dark'; sc.src = 'assets/femc/equinox/battle/well-dark.js?v=1'; document.head.appendChild(sc); }
+  if (!W.FemcWellDark && !document.getElementById('eqx-well-dark')) { const sc = document.createElement('script'); sc.id = 'eqx-well-dark'; sc.src = 'assets/femc/equinox/battle/well-dark.js?v=2'; document.head.appendChild(sc); }
   // tests
   W.__eqxWalkState = () => S && { x: Math.round(S.P.x), st: S.P.st, phase: S.phase, pos: S.map.pos, stage: S.stage, dread: Math.round(dreadNow()), party: S.F.map(m => [m.id, Math.round(m.x), m.st]),
     near: (nearRoom() || {}).id || null, live: api.opts.map(o => o.id), spots: S.lay.spots, frame: (frameOf(S.P) || {}).kind, thing: +S.thing.a.toFixed(2), tx: Math.round(S.thing.x), cam: Math.round(S.cam.x), arrive: !!S.arrive,
