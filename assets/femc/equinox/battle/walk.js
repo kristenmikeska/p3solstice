@@ -712,6 +712,10 @@
     if (P.landT > 0) P.landT -= dt;
     if (P.st === 'walk' && P.jc > 0) { P.jc -= dt; if (dir) face(P, dir); if (P.jc <= 0) takeoff(dir); return; }
     if (P.st === 'walk') {
+      // Nov 30 fix (Kat: "Solar's walk freezes"): P.jf (the air frame) used to stay at its last value after landing, and frameOf
+      // draws the jump sheet whenever jf >= 0, so after her first jump / fall off rubble she showed one jump frame (it looks like
+      // her run) while walking, running or standing, until the next room. On the ground she has no air frame.
+      P.jf = -1;
       if (P.one && (P.one.kind === 'act' || P.one.kind === 'hurt' || P.one.kind === 'drop' || (P.one.kind === 'light' && P.one.frames[0] >= 3))) dir = 0;
       const back = keys.down && dir !== 0 && !S.auto;
       P.back = back;
@@ -740,7 +744,7 @@
       if (groundAt(ax) < Math.min(P.y, ay) - 1) { ax = P.x; P.vx = 0; }
       P.x = ax;
       const g = groundAt(P.x);
-      if (P.vy >= 0 && ay >= g) { P.y = g; P.st = 'walk'; P.landT = 0.15; P.vy = 0; dust(P.x, g, 7); fxPush('land', [0, 1, 2], P.x, g, SH * 0.45, 'b', 0.36); const lc = S.crumbs[S.crumbs.length - 1]; if (lc && lc.st === 'air') S.crumbs.push({ x: P.x, y: g, st: 'air', jf: 5, j1: 1 }); P.jumped = false; return; }
+      if (P.vy >= 0 && ay >= g) { P.y = g; P.st = 'walk'; P.jf = -1; P.landT = 0.15; P.vy = 0; dust(P.x, g, 7); fxPush('land', [0, 1, 2], P.x, g, SH * 0.45, 'b', 0.36); const lc = S.crumbs[S.crumbs.length - 1]; if (lc && lc.st === 'air') S.crumbs.push({ x: P.x, y: g, st: 'air', jf: 5, j1: 1 }); P.jumped = false; return; }
       P.y = ay;
       P.jf = P.jumped && P.jt < 0.07 ? 1 : P.vy < -300 ? 2 : P.vy < 300 ? 3 : 4;
     }
