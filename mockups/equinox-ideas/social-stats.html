@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
+<link rel="stylesheet" href="../../assets/femc/equinox/statweb.css?v=1">
 <style>
 .frame { background: radial-gradient(ellipse at 30% 60%, var(--blood), var(--ink) 70%); }
 .fig { position: absolute; z-index: 4; left: 2cqw; bottom: -8cqh; height: 112cqh; filter: drop-shadow(1cqh 0 0 var(--crim)); }
@@ -21,7 +22,21 @@
 .det { position: absolute; z-index: 6; left: 34cqw; right: 3cqw; bottom: 3cqh; padding: 1.4cqh 1.6cqw; background: rgba(10,3,4,.9); border-left: .5cqh solid var(--red); font: 500 2.2cqh/1.35 var(--body); min-height: 9cqh; }
 .det b { font: italic 800 2.6cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; color: var(--red2); margin-right: 1cqw; }
 .det em { font-style: normal; color: var(--ash); }
-.view { position: absolute; inset: 0; display: none; } .A .vA, .B .vB, .C .vC { display: block; }
+.view { position: absolute; inset: 0; display: none; } .A .vA, .B .vB, .C .vC, .D .vD, .E .vE { display: block; }
+/* D · in the game (equinox/statweb.js + .css, the game's own drawing) and E · before (the plain rows) fill the frame */
+.D .fig, .D .ttl, .D .det, .E .det, .D .ghost { display: none; }
+.D .stage, .E .stage { left: 2cqw; right: 2cqw; top: 3cqh; bottom: 3cqh; }
+.E .fig { opacity: .25; } .E .ttl { display: none; }
+.vD .eqx-sw { height: 100%; min-height: 0; margin: 0; max-width: none; }
+.vD .eqx-sw-svg { height: 52cqh; }
+.vD .eqx-sw-det { min-height: 0; }
+.vE { overflow: auto; } .E .vE { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 10px 14px; align-content: start; }
+.row { padding: 10px 14px 12px; background: rgba(42, 5, 9, .82); border-left: 3px solid var(--red2); box-shadow: 5px 5px 0 rgba(215, 16, 44, .32); font: 500 13px/1.3 var(--body); }
+.row p { margin: 0; } .row .n { font: italic 900 18px/1 var(--loud); letter-spacing: .06em; text-transform: uppercase; color: var(--red2); }
+.row .r { margin-top: 2px; font: italic 900 22px/1 var(--loud); text-transform: uppercase; text-shadow: 3px 3px 0 var(--deep); }
+.row .s { margin-top: 4px; color: var(--ash); font: italic 800 12px/1 var(--loud); letter-spacing: .1em; }
+.row .m { height: 8px; margin: 6px 0 4px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,90,95,.45); transform: skewX(-18deg); } .row .m i { display: block; height: 100%; background: var(--red); }
+.row ul { margin: 6px 0 0; padding: 0; list-style: none; color: var(--ash); } .row li.got { color: var(--bone); } .row li b { display: inline-block; min-width: 2em; color: var(--red2); }
 /* A · the web */
 .vA svg { width: 100%; height: 100%; overflow: visible; }
 .vA .grid { fill: none; stroke: var(--clot); stroke-width: .5; }
@@ -69,12 +84,14 @@
       <div class="view vA"><svg viewBox="-60 -54 120 110" id="web"></svg></div>
       <div class="view vB" id="cards"></div>
       <div class="view vC" id="dials"></div>
+      <div class="view vD"><section class="eqx-sw" id="gameWeb" aria-label="Social stats"></section></div>
+      <div class="view vE" id="rows"></div>
     </div>
     <div class="det" id="det"></div>
     <i class="vig"></i><i class="grain"></i>
   </div>
   <div class="ctrl" id="cStyle"><span class="lbl">Look</span>
-    <button type="button" data-s="A" aria-pressed="true">A · Red thread web</button><button type="button" data-s="B">B · Five cards</button><button type="button" data-s="C">C · Five dials</button>
+    <button type="button" data-s="A" aria-pressed="true">A · Red thread web</button><button type="button" data-s="B">B · Five cards</button><button type="button" data-s="C">C · Five dials</button><button type="button" data-s="D">D · In the game</button><button type="button" data-s="E">E · Before</button>
   </div>
   <div class="ctrl"><span class="lbl">Try</span><button type="button" id="bUp">Study (+1 to the chosen stat)</button><button type="button" id="bReset">Reset</button></div>
 </main>
@@ -85,6 +102,8 @@
       <li><b class="opt">A</b><strong>Red thread web.</strong> A pentagon of five ranks to 15, the shape stitched in red thread; it pulls outward when a stat grows. Reward ranks are red rings on the web.</li>
       <li><b class="opt">B</b><strong>Five cards.</strong> Each stat is a little tarot card with a drawn emblem, its rank in the corner and a bar to the next rank. Picking one lifts it.</li>
       <li><b class="opt">C</b><strong>Five dials.</strong> Fifteen ticks round a clock face, the hand sweeping to the rank; reward ticks are bone white. Matches the 24-hour clock in the HUD.</li>
+      <li><b class="opt">D</b><strong>In the game (Nov 30).</strong> Kat picked A; this is the web as equinox/statweb.js and .css draw it on the menu's Status page, with the game's own rank names and rewards (5 title, 8 job, 10 choices, 12 exam, 15 battle): the shape creeps outward between ranks too, earned reward rings fill red, Solar's menu figure beside it, the detail strip says the rank name, the next rank and the next reward with how many ranks away. The first time Status opens after a stat grew, the thread pulls out from where it was (Study shows it). Arrow keys move round the web, Enter / click choose. Status opens straight on it.</li>
+      <li><b class="opt">E</b><strong>Before.</strong> The Status page's rows as the game showed them: rank name, Rank n / 15, the meter, the next rank and the reward ladder.</li>
     </ul>
     <p>All three: the detail strip says the rank's name, what the next reward is and how far it is. Reduced motion: shapes change without travel.</p>
   </div>
@@ -95,6 +114,9 @@
     <p class="ask"><strong>Questions for you:</strong> A, B or C? Should the five stats get their own rank names (like P3's "Genius", "Badass") or keep numbers? Open the menu's Status on this view, or keep it on a second tab?</p>
   </div>
 </section>
+<script src="../../assets/femc/game/data/stats.js?v=5"></script>
+<script>window.EQX_STATWEB_DEMO = true;</script>
+<script src="../../assets/femc/equinox/statweb.js?v=1"></script>
 <script>
 (function () {
   'use strict';
@@ -136,8 +158,29 @@
   }
   function detail() { var n = next(R[sel]);
     det.innerHTML = '<b>' + ST[sel][0] + ' ' + R[sel] + '</b>' + ST[sel][1] + (R[sel] > 9 ? ', and then some' : '') + '. <em>' + (n ? 'Next reward at rank ' + n + ' (' + (n - R[sel]) + ' to go).' : 'Every reward earned.') + '</em>'; }
-  function paint() { web(); cards(); dials(); detail(); }
-  F.addEventListener('click', function (e) { var t = e.target.closest('[data-i]'); if (t) { sel = +t.getAttribute('data-i'); paint(); } });
+  // D: the game's drawing (EqxStatWebDraw from statweb.js), fed the real stats.js names and reward ranks; E: the old rows.
+  var SD = window.FEMC_GAME_STATS, IDS = ['knowledge', 'courage', 'proficiency', 'charm', 'kindness'], drawn = null;
+  function rwText(id, kind) { var d = SD.stats[id];
+    return { title: 'The "' + d.ranks[4] + ' Title" title and a wallpaper', job: '+' + SD.rewards.jobPct + '% pay at her ' + d.name + ' jobs', choices: 'New choices in scenes',
+      exam: id === 'knowledge' ? 'A big lift in exam rankings, and in class she just knows the answer' : 'A lift in exam rankings', battle: d.battle + ' (story fights)' }[kind]; }
+  function model() { return IDS.map(function (id, i) { var d = SD.stats[id], r = R[i];
+    return { id: id, name: d.name, ranks: d.ranks, at: d.at, max: d.ranks.length, rank: r, prog: r >= d.ranks.length ? 1 : .35, pts: d.at[r - 1],
+      rewards: ['title', 'job', 'choices', 'exam', 'battle'].map(function (k) { return { kind: k, rank: SD.rewards[k], text: rwText(id, k), got: r >= SD.rewards[k] }; }) }; }); }
+  function game() {
+    var D = window.EqxStatWebDraw, box = document.getElementById('gameWeb'); if (!D || !SD) return;
+    var m = model(), from = drawn && drawn.some(function (v, i) { return v !== R[i]; }) ? drawn.map(function (r, i) { return D.val({ rank: r, prog: r >= 15 ? 1 : .35, max: 15 }); }) : null;
+    var grew = drawn ? IDS.filter(function (id, i) { return R[i] > drawn[i]; }) : [];
+    box.className = 'eqx-sw';
+    box.innerHTML = D.html(m, { sel: IDS[sel], grew: from ? grew : [], fig: '../../assets/femc/equinox/art/solar/arms-crossed.webp' });
+    D.mount(box, m, { from: from, onChoose: function (id) { sel = IDS.indexOf(id); web(); cards(); dials(); detail(); rows(); } });
+    drawn = R.slice();
+  }
+  function rows() { if (!SD) return;
+    document.getElementById('rows').innerHTML = IDS.map(function (id, i) { var d = SD.stats[id], r = R[i], top = r >= 15;
+      return '<div class="row"><p class="n">' + d.name + '</p><p class="r">' + d.ranks[r - 1] + '</p><p class="s">' + (top ? 'MAX' : 'Rank ' + r + ' / 15') + '</p><div class="m"><i style="width:' + (top ? 100 : 35) + '%"></i></div><p>' + (top ? 'Mastered.' : 'Next: ' + d.ranks[r]) + '</p><ul>' +
+        ['title', 'job', 'choices', 'exam', 'battle'].map(function (k) { return '<li class="' + (r >= SD.rewards[k] ? 'got' : '') + '"><b>' + SD.rewards[k] + '</b>' + rwText(id, k) + '</li>'; }).join('') + '</ul></div>'; }).join(''); }
+  function paint() { web(); cards(); dials(); detail(); game(); rows(); }
+  F.addEventListener('click', function (e) { if (e.target.closest('.eqx-sw')) return; var t = e.target.closest('[data-i]'); if (t) { sel = +t.getAttribute('data-i'); paint(); } });
   F.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset && e.target.dataset.i) { e.preventDefault(); sel = +e.target.dataset.i; paint(); } });
   document.getElementById('bUp').addEventListener('click', function () { if (R[sel] < 15) R[sel] += 1; paint(); });
   document.getElementById('bReset').addEventListener('click', function () { R = START.slice(); paint(); });
