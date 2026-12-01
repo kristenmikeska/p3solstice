@@ -14,6 +14,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
+<!-- Dec 1: Kat's battle revamp art (EQUINOX-ART-TODO 64 / 65) and the demos' shared loader for it (revamp-art.js) -->
+<script src="../../assets/femc/equinox/battle/art/revamp/index.js?v=1"></script>
+<script src="revamp-art.js?v=1"></script>
 <style>
 .bg { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eq-well-2.webp) center / cover; filter: brightness(.34) saturate(.7); }
 .foes { position: absolute; z-index: 4; left: 4cqw; right: 4cqw; top: 13cqh; height: 44cqh; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3cqw; }
@@ -69,6 +72,9 @@
   .bar { flex-direction: column; align-items: stretch; } .bar .log { font-size: 1.7cqh; } .bar button { font-size: 1.9cqh; }
 }
 @media (prefers-reduced-motion: reduce) { .intent.charge { animation: none; } }
+/* Dec 1: Kat's DOWN tag (64Q) and 1 MORE (64O) */
+html.xa .foe.down::after { content: ""; width: 12cqh; height: 6cqh; padding: 0; background: url(../../assets/femc/equinox/battle/art/revamp/ui/down.webp) center / contain no-repeat; }
+.big img { display: block; width: 44cqw; height: auto; }
 </style>
 </head>
 <body>
@@ -77,6 +83,7 @@
   <span class="kick">Equinox · demo 64 · battle</span>
   <h1>Their next <span>move</span></h1>
   <p>Down in the Well, every Shadow shows what it's about to do this round: who it's going for, and how hard. Knock it down and the move is cancelled. A normal fight turns into a quick question every round: who do we stop first?</p>
+  <p class="nowart"><strong>Now with your art:</strong> a knocked-down Shadow wears your DOWN tag and a weakness slams your 1 MORE. The intent tags and the rest are still drawn.</p>
 </header>
 <main class="wrap">
   <div class="frame mode-full" id="F">
@@ -138,7 +145,8 @@
   var mode = 'full', r = 0, hp, fhp, down, spent, guard, picking = null;
   var F = document.getElementById('F'), $ = function (id) { return document.getElementById(id); };
   function log(t) { $('log').innerHTML = t; }
-  function big(t) { var b = $('big'); b.textContent = t; b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); }
+  var XA = window.EQXArt || { ok: false }; if (XA.ok) document.documentElement.classList.add('xa'); // Dec 1: Kat's revamp art
+  function big(t) { var b = $('big'); if (t === '1 More!' && XA.ok && XA.hasUI('onemore')) b.innerHTML = XA.uiImg('onemore', '', t); else b.textContent = t; b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); }
   function intent(i) {
     var it = ROUNDS[r % 3][i], tgt = it[2] >= 0 ? PARTY[it[2]].n : it[2] === -1 ? 'Everyone' : it[2] === -2 ? 'Its side' : 'Next round ×3';
     return '<div class="intent ' + (it[0] === 'charge' ? 'charge' : '') + '">' + ICON[it[0]] + '<span><b>' + it[1] + '</b><small>→ ' + tgt + (it[3] ? ' · <span class="num">~' + it[3] + '</span>' : '') + '</small></span></div>';

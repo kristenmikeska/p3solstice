@@ -14,6 +14,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
+<!-- Dec 1: Kat's battle revamp art (EQUINOX-ART-TODO 64 / 65) and the demos' shared loader for it (revamp-art.js) -->
+<script src="../../assets/femc/equinox/battle/art/revamp/index.js?v=1"></script>
+<script src="revamp-art.js?v=1"></script>
 <style>
 .bg { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eq-well-6.webp) center / cover; filter: brightness(.36) saturate(.7); transition: filter 1.2s; }
 .foe { position: absolute; z-index: 3; right: 8cqw; bottom: 22cqh; height: 54cqh; width: auto; filter: drop-shadow(0 0 2cqh rgba(215, 16, 44, .4)); transition: transform .6s; }
@@ -103,6 +106,16 @@
   .beats { top: 12cqh; } .cut img { width: 54cqw; left: 26%; top: -8cqh; } .cut .words { right: 4cqw; } .cut .words b { font-size: 3.6cqh; }
 }
 @media (prefers-reduced-motion: reduce) { .cut.go, .cut.go img { animation: none; } .cut.go { transform: rotate(-4deg) scaleY(1); } }
+/* Dec 1: Kat's revamp art: Solar's big fighter (65B: breathing, badly hurt, down on one knee at 1 HP), the DANGER / CRITICAL tags
+   (64Q) in A and B, the black-and-white heads (64P) in A and B (C keeps the coloured faces: their expressions change) */
+.figbox { position: absolute; z-index: 5; left: 3cqw; bottom: 10cqh; width: 40cqw; height: 62cqh; pointer-events: none; display: none; }
+.frame.art .figbox { display: block; } .frame.art .fig { visibility: hidden; }
+.figbox img.xa-fig { filter: drop-shadow(0 0 1.4cqh rgba(0, 0, 0, .8)); transition: filter .3s; }
+.frame.held .figbox img.xa-fig { filter: grayscale(.5) brightness(.25); }
+.pm .face img.hd { left: 4%; top: 6%; width: 92%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.look-a .pm.low .tag.art, .look-b .pm.low .tag.art { padding: 0; background: none; border: 0; clip-path: none; top: -4.6cqh; }
+.tag.art img { display: block; height: 5.4cqh; width: auto; filter: drop-shadow(.3cqh .3cqh 0 var(--ink)); }
+@media (max-width: 720px) { .figbox { height: 40cqh; bottom: 24cqh; left: -4cqw; } }
 </style>
 </head>
 <body>
@@ -111,13 +124,14 @@
   <span class="kick">Equinox · demo 147 · battle</span>
   <h1>Close <span>call</span></h1>
   <p>What the screen does when the party is running low, and when someone is one hit from falling. The P3 Reload red pulse, the P5 cracked glass, and Equinox's own: the edges bleed, the stopped clock ticks with her heartbeat, and at the last hit point Solar holds her breath.</p>
+  <p class="nowart"><strong>Now with your art:</strong> Solar is your new big fighter: breathing when the party is fine, hunched and hurt when it's low, down on one knee at 1 HP. In A and B the warning tags are your DANGER and CRITICAL pieces and the party are your black-and-white heads (C keeps the coloured faces, since their faces change). The pulse, glass, bleeding edges and clock are still drawn.</p>
 </header>
 <main class="wrap">
   <div class="frame look-c st-ok" id="F">
     <i class="bg"></i>
     <i class="drain"></i>
     <img class="foe" src="../../assets/femc/battle/art/shadows/eqx-stalker.webp" alt="">
-    <img class="fig" id="fig" src="../../assets/femc/battle/art/poses/solar-pose-0.webp" alt="">
+    <img class="fig" id="fig" src="../../assets/femc/battle/art/poses/solar-pose-0.webp" alt=""><div class="figbox" id="figbox"></div>
     <div class="log" id="log"></div>
     <div class="party" id="party"></div>
     <i class="edgeA"></i>
@@ -164,6 +178,10 @@
   var P = '../../assets/femc/portraits/';
   var PARTY = [{ id: 'solar', n: 'Solar', max: 284 }, { id: 'haechan', n: 'Haechan', max: 251 }, { id: 'jungwon', n: 'Jungwon', max: 238 }, { id: 'minji', n: 'Minji', max: 226 }];
   var HP = { ok: [284, 251, 212, 226], low: [71, 58, 164, 139], crit: [1, 44, 92, 101] };
+  // Dec 1: Kat's revamp art (revamp-art.js)
+  var XA = window.EQXArt || { ok: false }, FIG = null;
+  if (XA.ok && XA.info('solar')) FIG = XA.fighter(document.getElementById('figbox'), 'solar', { face: 'right', alt: 'Solar' });
+  function tagArt(t) { var n = t === 'Danger' ? 'danger' : t === 'Critical' ? 'critical' : ''; return n && XA.ok && XA.hasUI(n) ? XA.uiImg(n, '', t) : ''; }
   var look = 'c', state = 'ok', beatT = null, holdT = null, tick = 0, held = false;
   var $ = function (id) { return document.getElementById(id); }, F = $('F');
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -173,11 +191,14 @@
     $('party').innerHTML = PARTY.map(function (p, i) {
       var hp = HP[state][i], f = hp / p.max, cls = f <= .34 ? (hp <= 1 ? ' low crit' : ' low') : '';
       var tag = hp <= 1 ? (look === 'c' ? '1 HP' : 'Critical') : 'Danger';
-      return '<div class="pm' + cls + '"><span class="tag">' + tag + '</span><span class="face"><img src="' + P + p.id + '-equinox/' + (cls ? 'surprised' : 'serious') + '.webp" alt=""></span><b>' + p.n + '</b>' +
+      var ta = look !== 'c' && tagArt(tag), hd = look !== 'c' && XA.ok && XA.hasHead(p.id);
+      return '<div class="pm' + cls + '"><span class="tag' + (ta ? ' art' : '') + '">' + (ta || tag) + '</span><span class="face">' + (hd ? '<img class="hd" src="' + XA.head(p.id) + '" alt="">' : '<img src="' + P + p.id + '-equinox/' + (cls ? 'surprised' : 'serious') + '.webp" alt="">') + '</span><b>' + p.n + '</b>' +
         '<span class="hp">' + hp + '<i><span style="width:' + (f * 100) + '%"></span></i></span></div>';
     }).join('');
     F.className = 'frame look-' + look + ' st-' + state + (held ? ' held' : '');
     $('fig').src = '../../assets/femc/battle/art/poses/solar-pose-' + (state === 'ok' ? 0 : 4) + '.webp';
+    F.classList.toggle('art', !!FIG);
+    if (FIG) { if (state === 'ok') FIG.idle(); else FIG.act(state === 'crit' ? 'kneel' : 'low'); }
   }
   function period() { return state === 'crit' ? 640 : 1000; }
   function beat() {

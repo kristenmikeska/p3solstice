@@ -15,6 +15,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
+<!-- Dec 1: Kat's battle revamp art (EQUINOX-ART-TODO 64 / 65) and the demos' shared loader for it (revamp-art.js) -->
+<script src="../../assets/femc/equinox/battle/art/revamp/index.js?v=1"></script>
+<script src="revamp-art.js?v=1"></script>
 <style>
 .frame:focus-visible { outline: 2px solid var(--red2); outline-offset: 3px; }
 .stage { position: absolute; inset: 0; }
@@ -137,6 +140,8 @@
   .c .mirror { width: 70cqw; height: 50cqh; } .c .side.l { top: 56cqh; width: 44cqw; } .c .side.r { top: 56cqh; width: 46cqw; } .c .plaque { bottom: auto; top: 50cqh; } .c .etch { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .b .page.turn { animation: none; } .c .cracks path { animation: none; stroke-dashoffset: 0; } }
+/* Dec 1: Kat's element icons (64N) in the three new looks */
+img.el { object-fit: contain; filter: drop-shadow(.15cqh .15cqh 0 rgba(10, 3, 4, .6)); }
 </style>
 </head>
 <body>
@@ -145,6 +150,7 @@
   <span class="kick">Equinox · demo 160 · menus</span>
   <h1><span>Personas</span></h1>
   <p>The menu's Personas and Skills pages: the Persona's art, its arcana and name, the seven stats, what it's weak to, and the skills it holds. A P5R-style status screen, a page torn from a Compendium, and a mirror the Persona stands behind. "Before" is today's page.</p>
+  <p class="nowart"><strong>Now with your art:</strong> the three new looks show your painted element icons on the affinities and skills. The Before view is the game's own page, so it's unchanged.</p>
 </header>
 <main class="wrap">
   <div class="frame" id="F" tabindex="0" aria-label="Personas. Left and right change whose Persona, up and down choose a skill, Enter reads it.">
@@ -185,7 +191,10 @@
     ice: 'M12 3 V21 M4 7.5 L20 16.5 M20 7.5 L4 16.5', elec: 'M13 2 L6 13 H11 L10 22 L18 10 H13Z', wind: 'M3 9 H15 A3 3 0 1 0 12 6 M3 14 H18 A3 3 0 1 1 15 17',
     light: 'M12 4 L14 10 L20 12 L14 14 L12 20 L10 14 L4 12 L10 10Z', dark: 'M15 4 A8 8 0 1 0 20 15 A6.5 6.5 0 0 1 15 4Z'
   };
-  function el(k) { var fill = /fire|elec|light|dark/.test(k); return '<svg class="el" viewBox="0 0 24 24"><path d="' + ICON[k] + '" fill="' + (fill ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
+  // Dec 1: Kat's painted element icons (revamp-art.js) where they're cut; the drawn glyphs otherwise
+  var XA = window.EQXArt || { ok: false };
+  function el(k) { var n = XA.ok && XA.el(k); if (n) return XA.uiImg(n, 'el', k); return el0(k); }
+  function el0(k) { var fill = /fire|elec|light|dark/.test(k); return '<svg class="el" viewBox="0 0 24 24"><path d="' + ICON[k] + '" fill="' + (fill ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
   var SK = {
     agi: ['Agi', 'fire', '4 SP', 'Light fire damage to one foe.'], daybreak: ['Daybreak', 'light', '8 SP', 'A dawn-colored flare. Medium light damage to one foe.'],
     dia: ['Dia', 'light', '3 SP', 'Restores a little HP to one ally.'], golden_rope: ['Golden Rope', 'strike', '9 HP', 'Medium strike damage; may Bind the foe for a turn.'],

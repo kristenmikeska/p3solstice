@@ -23,6 +23,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
+<!-- Dec 1: Kat's battle revamp art (EQUINOX-ART-TODO 64 / 65) and the demos' shared loader for it (revamp-art.js) -->
+<script src="../../assets/femc/equinox/battle/art/revamp/index.js?v=1"></script>
+<script src="revamp-art.js?v=1"></script>
 <style>
 .bg { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eq-well-5.webp) center / cover; filter: brightness(.36) saturate(.7); }
 .solar { position: absolute; z-index: 5; left: 3cqw; bottom: 2cqh; height: 52cqh; width: auto; filter: drop-shadow(0 0 1.5cqh rgba(10, 3, 4, .9)); }
@@ -139,6 +142,12 @@
   .C-n b { filter: none; }
 }
 @keyframes rmF { 0% { opacity: 0; } 15% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
+/* Dec 1: Kat's revamp art: Solar's big fighter (65B) and, in D, her CRITICAL and WEAK tags (64Q) beside and behind the digits */
+.solbox { width: 30cqw; height: 50cqh; pointer-events: none; }
+.D-tg.art { width: auto; height: auto; }
+.D-tg.art img { display: block; width: auto; height: 9cqh; filter: drop-shadow(.4cqh .4cqh 0 var(--ink)); }
+.D-tg.wk.art { left: 74%; top: -10cqh; } .D-tg.cr.art { left: -46%; top: -11cqh; }
+@media (max-width: 720px) { .solbox { height: 30cqh; } .D-tg.art img { height: 6cqh; } }
 </style>
 </head>
 <body>
@@ -147,6 +156,7 @@
   <span class="kick">Equinox · demo 150 · battle</span>
   <h1>Damage <span>numbers</span></h1>
   <p>What a hit, a critical, a weakness, a heal and a miss look like when the number lands. Four looks; D (new) mixes P5's numbers with A's slash and C's ink. Press the buttons under the screen.</p>
+  <p class="nowart"><strong>Now with your art:</strong> Solar is your new big fighter in every look, and in D a critical or a weakness shows your CRITICAL and WEAK tags beside the number (behind it, so the number always reads). The digits, the starburst, the slash and the ink are still drawn: the damage pops (65D) aren't made yet.</p>
 </header>
 <main class="wrap">
   <div class="frame" id="F">
@@ -186,6 +196,13 @@
 <script>
 (function () {
   var F = document.getElementById('F'), fx = document.getElementById('fx'), foe = document.getElementById('foe'), sol = document.getElementById('sol'), tot = document.getElementById('tot');
+  // Dec 1: Kat's revamp art (revamp-art.js): her big fighter takes the old frame's place (same id, so heals still glow on her)
+  var XA = window.EQXArt || { ok: false };
+  if (XA.ok && XA.info('solar')) {
+    var bx = document.createElement('div'); bx.className = 'solar solbox'; sol.parentNode.insertBefore(bx, sol); sol.remove(); bx.id = 'sol'; sol = bx;
+    XA.fighter(bx, 'solar', { face: 'right', alt: 'Solar' });
+  }
+  function dtag(n, cls, word, drawn) { return XA.ok && XA.hasUI(n) ? '<span class="D-tg ' + cls + ' art">' + XA.uiImg(n, '', word) + '</span>' : '<span class="D-tg ' + cls + '">' + drawn + '<b>' + word + '</b></span>'; }
   var look = 'D', fhp = 100, shp = 62, stains = [], tt;
   var RM = matchMedia('(prefers-reduced-motion: reduce)');
   function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
@@ -239,7 +256,7 @@
     } else if (look === 'D') {
       if (kind === 'miss') { add('n C-miss', '<b>miss</b><svg viewBox="0 0 120 20" preserveAspectRatio="none"><path d="M2 12 C20 4, 34 18, 52 9 S86 6, 100 12 S112 14, 118 8"/></svg>', x, y, 1900); return; }
       if (kind === 'crit') { add('A-sl', '', x, y, 500); add('A-sl x', '', x, y, 500); add('D-star', STAR, x, y, 1400); }
-      var tg = kind === 'crit' ? '<span class="D-tg cr">' + CRITB + '<b>Critical</b></span>' : kind === 'weak' ? '<span class="D-tg wk">' + WEAKB + '<b>Weak</b></span>' : '', dd = '';
+      var tg = kind === 'crit' ? dtag('critical', 'cr', 'Critical', CRITB) : kind === 'weak' ? dtag('weak', 'wk', 'Weak', WEAKB) : '', dd = '';
       /* Dec 1: ink only every so often: crits, weaknesses and every fourth plain hit */
       var ink = !heal && (kind !== 'hit' || (++hits % 4 === 0));
       if (ink) for (var k = 0; k < 2; k++) dd += '<i class="dr" style="left:' + (20 + k * 45 + rnd(-8, 8)) + '%;--len:' + rnd(3, 8) + 'cqh;animation-delay:' + (.35 + k * .15) + 's"></i>';

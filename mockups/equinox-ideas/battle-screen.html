@@ -32,6 +32,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
+<!-- Dec 1: Kat's battle revamp art (EQUINOX-ART-TODO 64 / 65) and the demos' shared loader for it -->
+<script src="../../assets/femc/equinox/battle/art/revamp/index.js?v=1"></script>
+<script src="revamp-art.js?v=1"></script>
 <style>
 .frame { outline: none; user-select: none; -webkit-user-select: none; }
 .frame:focus-visible { outline: 2px solid var(--red2); outline-offset: 2px; }
@@ -159,6 +162,11 @@
   filter: drop-shadow(.5cqh 0 0 var(--red)) drop-shadow(-.5cqh 0 0 var(--red)) drop-shadow(0 -.5cqh 0 var(--red)) drop-shadow(0 .4cqh 0 var(--red)) drop-shadow(1.2cqh 1.2cqh 0 var(--ink)); }
 .v3 .actor img.body { filter: drop-shadow(.4cqh 0 0 var(--bone)) drop-shadow(-.4cqh 0 0 var(--bone)) drop-shadow(0 -.4cqh 0 var(--bone)) drop-shadow(1cqh 1cqh 0 var(--ink)); }
 .actor.idle { opacity: .35; filter: grayscale(.6); }
+/* Dec 1: the big fighters (65B) stand in the actor's box; the old frame stays (hidden) so the hit lines still measure from it */
+.actor .xa-box { position: absolute; left: 0; right: 0; bottom: 0; height: 92%; display: none; }
+.actor.art .xa-box { display: block; } .actor.art img.body { visibility: hidden; }
+.actor .xa-box img.xa-fig { filter: drop-shadow(.5cqh 0 0 var(--red)) drop-shadow(-.5cqh 0 0 var(--red)) drop-shadow(0 -.5cqh 0 var(--red)) drop-shadow(0 .4cqh 0 var(--red)) drop-shadow(1.2cqh 1.2cqh 0 var(--ink)); }
+.v3 .actor .xa-box img.xa-fig { filter: drop-shadow(.4cqh 0 0 var(--bone)) drop-shadow(-.4cqh 0 0 var(--bone)) drop-shadow(0 -.4cqh 0 var(--bone)) drop-shadow(1cqh 1cqh 0 var(--ink)); }
 .lp3 .actor, .lp3 .ring3, .lp3 .arc { opacity: 0; }
 .pfl { position: absolute; left: -4cqw; bottom: -4cqh; height: 74cqh; width: auto; max-width: none; opacity: 0; filter: drop-shadow(0 0 3cqh var(--red)) sepia(.3); }
 .pfl.go { animation: pfl .9s var(--swing); }
@@ -535,6 +543,7 @@
   <span class="kick">Equinox · demo 153 · battle</span>
   <h1>The battle <span>screen</span></h1>
   <p>The whole fight screen, three ways, after Kat's reference shots: the Persona 5 Royal command fan, the Persona 3 Reload command ring and skill panel, and Persona 5: The Phantom X's stacked plates, all in Equinox's blood red. A playable little fight: click the scene, then use the arrow keys, Enter and Esc, or just click.</p>
+  <p class="nowart"><strong>Now with your art:</strong> all three looks use your battle pieces: the command words and plates, the burst, the P3R ring, skill panel and Theurgy pieces, the P5X plates and buttons, the speech bubble, the black-and-white heads, element icons, DANGER, CRITICAL, DOWN, WEAK, 1 MORE, Fight! and Victory, the slash wipe, the All-Out plate and the heart target. Solar, Haechan, Jungwon and Minji are your new big fighters, with Attack and Persona moves. The enemy bars show try 1 until you pick. Still drawn: the P3R target diamond and Resist / Null / Drain.</p>
 </header>
 <main class="wrap">
   <div class="frame vr" id="F" tabindex="0" aria-label="Battle screen (arrow keys to move, Enter to pick, Esc to go back)">
@@ -544,7 +553,7 @@
     <div class="foes" id="foes"></div>
     <svg class="rth" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="rth" d=""/></svg>
     <div class="lock" id="lock"></div>
-    <div class="actor idle" id="actor"><img class="pfl" id="pfl" alt=""><img class="body" id="abody" alt=""><i class="guardfx"></i></div>
+    <div class="actor idle" id="actor"><img class="pfl" id="pfl" alt=""><img class="body" id="abody" alt=""><div class="xa-box" id="abig"></div><i class="guardfx"></i></div>
     <div class="ring3 only3 off" id="ring3" data-slot="ring-p3"></div>
     <div class="cmds off" id="cmds"></div>
     <div class="thr only3" id="thr" data-slot="theurgy-ribbon" role="button" aria-label="Theurgy"></div>
@@ -565,7 +574,7 @@
     <div class="fx" id="fx"></div>
     <i class="flash" id="flash"></i>
     <div class="wipe" id="wipe"><div class="band" data-slot="wipe" id="wband"></div><div class="wf" id="wf"></div><div class="wn" id="wn"></div></div>
-    <div class="ban" id="ban"><div class="bplate" id="bplate"></div><div class="bword" id="bword"></div><img class="vpose" alt="" src="../../assets/femc/battle/art/poses/solar-pose-5.webp"></div>
+    <div class="ban" id="ban"><div class="bplate" id="bplate"></div><div class="bword" id="bword"></div><img class="vpose" id="vpose" alt="" src="../../assets/femc/battle/art/poses/solar-pose-5.webp"></div>
     <div class="allout" id="allout"></div>
     <i class="edge"></i>
     <i class="vig"></i><i class="grain"></i>
@@ -586,7 +595,7 @@
       <li><b class="opt">X</b><strong>P5X: the plates.</strong> Big stacked diagonal plates bottom right, each word with an oversized first letter (PERSONA's in blood red, ATTACK's in light red, GUARD's in ash, ITEM's in bone), a subtitle and a pad badge. The Theurgy star sits above them with its % and RB. The party is bottom centre as cut-out faces, with a jagged bone ACTION tag over whoever still acts this round (red on whoever acts now). The turn order is top left as little black-and-white heads with red underlines. Speed ×1 / ×2, Auto and a menu (Tactics) are top right, with "01 Actions" (02 after a 1 MORE). Tap a plate, then a Shadow.</li>
       <li><b class="opt">+</b><strong>In all three.</strong> A red slash wipe with the next actor's cut-out face between turns, a Persona flash on skills, 1 MORE on a weakness, Pass, Down, the All-Out prompt (the full brawl is <a href="battle-allout.html">demo 144</a>), Theurgy (an all-out Almighty hit once the gauge is full), Victory, and the red Danger pulse on the screen's edge with a Danger / Critical tag on the member (147 A). Hits and numbers are simple on purpose (demos 148, 150 and 151 are being reworked separately).</li>
     </ul>
-    <p>"Show art slots" outlines every piece that has a painted file waiting, with its name. Each one loads <code>assets/femc/equinox/art/battleui/&lt;name&gt;.webp</code> the moment that file exists; until then the page draws it in code. The black-and-white heads are the Equinox faces put through a high-contrast filter until the painted head plates come.</p>
+    <p>"Show art slots" outlines every piece that has a painted file waiting, with its name. Each one now uses your cut piece from <code>assets/femc/equinox/battle/art/revamp/</code>; anything not made yet is drawn in code. The black-and-white heads are the Equinox faces put through a high-contrast filter until the painted head plates come.</p>
   </div>
   <div>
     <h2>What it would take</h2>
@@ -602,19 +611,18 @@
   var P = '../../assets/femc/portraits/', PO = '../../assets/femc/battle/art/poses/', SH = '../../assets/femc/battle/art/shadows/';
   var EP = '../../assets/femc/equinox/art/personas/', BP = '../../assets/femc/battle/art/personas/', ART = '../../assets/femc/equinox/art/battleui/';
 
-  /* ── Art slots: probe each painted file once; draw the code stand-in until it exists ── */
-  var HAS = {};
+  /* ── Art slots. Dec 1: Kat's battle revamp art (EQUINOX-ART-TODO 64 / 65) is in assets/femc/equinox/battle/art/revamp/; the
+     manifest (EQX_REVAMP via revamp-art.js) says which pieces are cut, so nothing is probed. The enemy name bars use try 1 until
+     Kat picks (64E), the P5R target is the heart pierced by a clock hand (65A4 replaced 64F), the P3R diamond stays drawn. ── */
+  var HAS = {}, XA = window.EQXArt || { ok: false };
+  var SRC = { 'ebar-p5': 'ebar-p5-v1', 'ebar-p3': 'ebar-p3-v1', 'target-p5': 'target-heart' };
   var SLOTS = ['head-solar', 'head-haechan', 'head-jungwon', 'head-minji', 'word-skill', 'word-attack', 'word-guard', 'word-item', 'word-tactics', 'word-rush', 'word-pass',
     'cmd-plate', 'cmd-plate-on', 'burst', 'bubble', 'ebar-p5', 'ebar-p3', 'target-p5', 'target-p3', 'ring-p3', 'theurgy-ribbon', 'theurgy-star', 'panel-p3', 'xplate', 'xplate-on',
     'action', 'btn-speed', 'btn-auto', 'btn-menu', 'turn-frame', 'el-sl', 'el-st', 'el-pi', 'el-fi', 'el-ic', 'el-el', 'el-wi', 'el-li', 'el-da', 'el-al', 'el-heal', 'el-sup',
     'onemore', 'danger', 'critical', 'down', 'weak', 'start', 'victory', 'allout', 'wipe', 'skillrow', 'plate-name'];
-  SLOTS.forEach(function (n) {
-    var im = new Image();
-    im.onload = function () { HAS[n] = 1; repaintAll(); };
-    im.onerror = function () { HAS[n] = 0; };
-    im.src = ART + n + '.webp';
-  });
-  function art(n) { return HAS[n] ? '<img class="art" alt="" src="' + ART + n + '.webp">' : ''; }
+  function srcOf(n) { return n.indexOf('head-') === 0 ? XA.head(n.slice(5)) : XA.ui(SRC[n] || n); }
+  SLOTS.forEach(function (n) { HAS[n] = XA.ok && (n.indexOf('head-') === 0 ? XA.hasHead(n.slice(5)) : XA.hasUI(SRC[n] || n)) ? 1 : 0; });
+  function art(n) { return HAS[n] ? '<img class="art" alt="" src="' + srcOf(n) + '">' : ''; }
   function slot(n, standIn) { return HAS[n] ? art(n) : '<span class="si">' + (standIn || '') + '</span>'; }
 
   /* ── Glyphs ── */
@@ -840,11 +848,22 @@
   }
 
   /* ── The actor ── */
+  var fighter = null;
   function showActor(id, pose) {
     var a = $('actor');
-    if (!id || isFoe(id)) { a.classList.add('idle'); return; }
+    if (!id || isFoe(id)) { a.classList.add('idle'); if (fighter) fighter.stop(); return; }
     a.classList.remove('idle'); a.classList.toggle('guarding', st.P[id].guard);
     $('abody').src = PO + id + '-' + (pose || 'pose-0') + '.webp';
+    // Dec 1: the big fighter when it's cut (65B), facing the Shadows on the right; pose-2 = Attack, pose-3 = Persona
+    var big = XA.ok && XA.info(id);
+    a.classList.toggle('art', !!big);
+    if (!big) return;
+    if (!fighter || fighter.who !== id) { if (fighter) fighter.stop(); $('abig').innerHTML = ''; fighter = XA.fighter($('abig'), id, { face: 'right', alt: MEM[id].n }); }
+    if (pose === 'pose-2') fighter.play('attack', 110);
+    else if (pose === 'pose-3') fighter.seq([['persona', 0], ['persona', 1], ['persona', 2], ['persona', 3], ['persona', 3], ['persona', 4], ['persona', 5]], 130);
+    else if (st.P[id].guard) fighter.act('guard');
+    else if (st.P[id].hp < MEM[id].mhp * .3) fighter.act('low');
+    else fighter.idle();
   }
 
   /* ── P5R starburst ── */
@@ -1314,6 +1333,7 @@
   $('bSlots').addEventListener('click', function () { var on = F.classList.toggle('show-slots'); this.setAttribute('aria-pressed', on); });
 
   function paintXb() { ['btn-speed:xSpd', 'btn-auto:xAuto', 'btn-menu:xMenu'].forEach(function (x) { var a = x.split(':'); if (HAS[a[0]]) { var si = $(a[1]).querySelector('.si'); if (si) si.outerHTML = art(a[0]); } }); }
+  if (XA.ok && XA.info('solar')) $('vpose').src = XA.frame('solar', 'moves', 4);
   function repaintAll() { if (!st) return; paintXb(); buildFoes(); buildParty(); buildCmds(); buildBurst(); paintFoes(); paintParty(); paintCmds(); paintList(); paintLock(); }
   function start() {
     fresh(); SPD = 1; $('q').innerHTML = ''; $('allout').classList.remove('on'); $('ban').className = 'ban'; F.classList.remove('lo', 'lp3');

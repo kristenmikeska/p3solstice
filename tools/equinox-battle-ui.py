@@ -92,6 +92,32 @@ def load(p):
     return a, gone.mean()
 
 
+# Dec 1 (Kat: the poses looked blurry sized up): the fighters' pixels come from a 4x Real-ESRGAN anime upscale of each sheet
+# (realesrgan-ncnn-vulkan, model realesrgan-x4plus-anime, installed at ~/.local/share/realesrgan/pkg), cached by the
+# source's hash in ~/.local/share/realesrgan/cache/. Everything is still MEASURED on Kat's sheet (cells, head match, scale);
+# each frame is then taken from the upscale at the same box, masked by its cell, and saved at RES x the sheet's pixels.
+# No upscaler found = the sheet's own pixels at RES x (soft; reported).
+import hashlib, subprocess
+UPS = Path.home() / '.local/share/realesrgan'
+RES = 2
+
+def upscaled(p, a_clean):
+    exe = UPS / 'pkg/realesrgan-ncnn-vulkan'
+    h = hashlib.sha256(p.read_bytes()).hexdigest()[:16]
+    out = UPS / 'cache' / f'{p.stem}-{h}-x4.png'
+    if not out.exists():
+        if not exe.exists():
+            problems.append(f'{p.name}: no upscaler at {exe}, frames are the sheet stretched (soft)')
+            return np.asarray(Image.fromarray(a_clean).resize((a_clean.shape[1] * 4, a_clean.shape[0] * 4), Image.LANCZOS))
+        out.parent.mkdir(parents=True, exist_ok=True)
+        print(f'  upscaling {p.name} (about 30 s)')
+        subprocess.run([str(exe), '-i', str(p), '-o', str(out), '-n', 'realesrgan-x4plus-anime'], cwd=exe.parent,
+                       check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    u = np.asarray(Image.open(out).convert('RGBA')).copy()
+    al = u[..., 3]; al[al >= 240] = 255
+    return u
+
+
 def blobs(a, thr=40, join=3):
     """connected blobs of ink: (label image over the soft ink, list of (id, area, cy, cx, (x0, y0, x1, y1)))"""
     m = a[..., 3] > thr
@@ -319,7 +345,8 @@ def sheet_scale(tpl, regs):
 def cut_fighters(index, pv, only=None):
     got = index.get('fighters', {})
     for who in (only or FIGHTERS):
-        srcs = [(k, ew.src_one(f'eq-big-{who}-{k}.png')) for k in SHEETS]
+        # a sheet Kat had to make in tries (eq-big-yunjin-commands-1/-2/-3.png, Dec 1): the first try is the full 3 x 2 sheet
+        srcs = [(k, ew.src_one(f'eq-big-{who}-{k}.png') or ew.src_one(f'eq-big-{who}-{k}-1.png')) for k in SHEETS]
         srcs = [(k, p) for k, p in srcs if p]
         if not srcs: continue
         if srcs[0][0] != 'idle':
@@ -332,6 +359,7 @@ def cut_fighters(index, pv, only=None):
             a, frac = load(p)
             H, W = a.shape[:2]; cw, ch = W / 3, H / 2
             cells = fighter_cells(a, p.name)
+            up = upscaled(p, a)
             if tpl is None:
                 idle_cells = cells
                 c0, b0 = cells[0]; hx0, hy0, hx1, hy1, fig = head_box(c0, b0)
@@ -354,7 +382,9 @@ def cut_fighters(index, pv, only=None):
             for n, (c, box) in enumerate(cells):
                 col, row = n % 3, n // 3
                 x0, y0, x1, y1 = box
-                crop = c[y0:y1, x0:x1]
+                m = c[y0:y1, x0:x1, 3] > 0
+                m4 = nd.binary_dilation(np.kron(m, np.ones((4, 4), bool)), iterations=3)
+                crop = up[y0 * 4:y1 * 4, x0 * 4:x1 * 4].copy(); crop[~m4, 3] = 0
                 if key == 'idle' and n > 0:
                     sc2, loc = match(tpl, region(c, box), 1.0)
                     # line up on frame 0's head: frame 0's head x in its own cell vs this frame's
@@ -362,21 +392,21 @@ def cut_fighters(index, pv, only=None):
                     left = x0 - col * cw - dx_head - cw / 2      # crop's left edge relative to the centre line
                 else:
                     left = x0 - (col + .5) * cw                     # as drawn in its cell
-                if s != 1.0:
-                    crop = np.asarray(Image.fromarray(crop).resize((max(1, round(crop.shape[1] / s)), max(1, round(crop.shape[0] / s))), Image.LANCZOS))
-                    left = left / s
+                f = RES / (4 * s)                                   # the upscale is 4x the sheet; frames are RES x idle's size
+                crop = np.asarray(Image.fromarray(crop).resize((max(1, round(crop.shape[1] * f)), max(1, round(crop.shape[0] * f))), Image.LANCZOS))
+                left = left * RES / s
                 frames.append((key, n, crop, left))
         # canvas: feet (each crop's bottom) on the ground line, symmetric round the centre line
-        half = max(max(-f[3], f[3] + f[2].shape[1]) for f in frames) + 8
-        Hc = max(f[2].shape[0] for f in frames) + 8
-        Wc = int(np.ceil(2 * half)); gy = Hc - 4; cx = Wc / 2
+        half = max(max(-f[3], f[3] + f[2].shape[1]) for f in frames) + 8 * RES
+        Hc = max(f[2].shape[0] for f in frames) + 8 * RES
+        Wc = int(np.ceil(2 * half)); gy = Hc - 4 * RES; cx = Wc / 2
         for key, n, crop, left in frames:
             cv = np.zeros((Hc, Wc, 4), np.uint8)
             x = int(round(cx + left)); y = gy - crop.shape[0]
             assert x >= 0 and y >= 0 and x + crop.shape[1] <= Wc, f'{who} {key}-{n} cropped'
             cv[y:y + crop.shape[0], x:x + crop.shape[1]] = crop
             save(cv, OUT / 'fighters' / who / f'{key}-{n}.webp')
-        got[who] = {'canvas': [Wc, Hc], 'baseline': gy, 'cx': round(cx, 1), 'fig': int(fig),
+        got[who] = {'canvas': [Wc, Hc], 'baseline': gy, 'cx': round(cx, 1), 'fig': int(fig * RES), 'res': RES,
                     'sheets': {k: 6 for k, _ in srcs}, 'scale': scales}
         print(f'  {who}: canvas {Wc} x {Hc}, ground line y {gy}, idle figure {fig} px tall')
         if pv:

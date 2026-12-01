@@ -73,8 +73,8 @@
 .kn { position: absolute; z-index: 6; width: 13cqh; height: 60cqh; pointer-events: none; transform-origin: 50% 100%; }
 .slam .new .dd.stabbed { animation: split .5s cubic-bezier(.2, 1.4, .4, 1) .38s both; }
 @keyframes split { 30% { text-shadow: .05em .05em 0 var(--red), 0 0 .3em #ff1f3d; filter: brightness(1.3); } }
-.kn svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(.8cqh 1cqh 0 rgba(10, 3, 4, .55)); }
-.kn.in svg { clip-path: polygon(-400% -400%, 500% -400%, 500% 88%, -400% 88%); }
+.kn svg, .kn img { display: block; width: 100%; height: 100%; overflow: visible; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(.8cqh 1cqh 0 rgba(10, 3, 4, .55)); }
+.kn.in svg, .kn.in img { clip-path: polygon(-400% -400%, 500% -400%, 500% 88%, -400% 88%); }
 .kn .thr { fill: none; stroke: #d7102c; stroke-width: 1.6; stroke-linecap: round; }
 .kn.quiver { animation: quiver .5s ease-out; }
 @keyframes quiver { 20% { rotate: 3deg; } 40% { rotate: -2.2deg; } 60% { rotate: 1.4deg; } 80% { rotate: -.6deg; } }
@@ -224,6 +224,7 @@
   <span class="kick">Equinox · demo 111 · animation</span>
   <h1>The new <span>date</span></h1>
   <p>The card the game plays every morning, made to move like the Persona games: the old day goes, the new date lands hard, weather and moon follow, and the date flies up into its corner. Try a plain night, a Dark Hour night and a skipped stretch.</p>
+  <p class="nowart"><strong>Now with your art:</strong> "B + the knife" uses your painted knife, sized like the game, with the red thread leaving its pommel ring.</p>
 </header>
 <main class="wrap">
   <div class="frame" id="F">
@@ -240,7 +241,7 @@
   <div class="ctrl" id="cL"><span class="lbl">Look</span>
     <button type="button" data-v="A" aria-pressed="true">A · Pages</button><button type="button" data-v="B" aria-pressed="false">B · Slam</button><button type="button" data-v="C" aria-pressed="false">C · The clock</button><button type="button" data-v="K" aria-pressed="false">B + the knife</button><button type="button" data-v="D" aria-pressed="false">D · In the game</button><button type="button" data-v="E" aria-pressed="false">E · Before</button></div>
   <div class="ctrl" id="cK"><span class="lbl">Knife</span>
-    <button type="button" data-v="tanto" aria-pressed="true">Tanto + red thread</button><button type="button" data-v="hand" aria-pressed="false">The clock's hand</button><button type="button" data-v="kitchen" aria-pressed="false">Kitchen knife</button></div>
+    <button type="button" data-v="art" aria-pressed="true">Your painted knife</button><button type="button" data-v="tanto" aria-pressed="false">Tanto + red thread</button><button type="button" data-v="hand" aria-pressed="false">The clock's hand</button><button type="button" data-v="kitchen" aria-pressed="false">Kitchen knife</button></div>
   <div class="ctrl" id="cN"><span class="lbl">Tonight</span>
     <button type="button" data-v="plain" aria-pressed="true">Plain night</button><button type="button" data-v="dh" aria-pressed="false">Dark Hour night</button></div>
   <div class="ctrl" id="cS"><span class="lbl">Days</span>
@@ -342,7 +343,11 @@
     kitchen: '<svg viewBox="0 0 40 200"><path class="thr" d="M20 4 C 32 -18, 12 -36, 28 -64"/><rect x="13" y="2" width="14" height="68" rx="4" fill="#1a0a0c"/><circle cx="20" cy="18" r="2" fill="#9a7f7c"/><circle cx="20" cy="38" r="2" fill="#9a7f7c"/><circle cx="20" cy="56" r="2" fill="#9a7f7c"/>' +
       '<path d="M12 70 L28 70 L28 120 Q 28 176 20 200 L12 150 Z" fill="#dcd5d0"/><path d="M20 70 L28 70 L28 120 Q 28 176 20 200 Z" fill="#aaa19c"/></svg>'
   };
-  var knife = 'tanto';
+  // Kat's painted knife (art/knife/eq-knife.webp): 513 x 2078, tip at the bottom centre, the thread leaves the pommel ring
+  // 0.827 of the height above the tip (sized like equinox/newday.js: ART_AR, ART_HILT). The drawn ones: 13:60, thread at 0.97.
+  KN.art = '<img alt="" src="../../assets/femc/equinox/art/knife/eq-knife.webp">';
+  var ART_AR = 513 / 2078, ART_HILT = 0.827;
+  var knife = 'art';
   function playK(from, to) {
     return playB(from, to).then(function () {
       var dd = stage.querySelector('.new .dd'); if (!dd) return;
@@ -350,7 +355,9 @@
       var tx = r.left - sr.left + r.width * .5, ty = r.top - sr.top + r.height * .42;
       dd.classList.add('stabbed');
       var kn = document.createElement('div'); kn.className = 'kn'; kn.innerHTML = KN[knife];
-      kn.style.left = (tx - 6.5 * fh) + 'px'; kn.style.top = (ty - 60 * fh + 5 * fh) + 'px';
+      var art = knife === 'art', kw = art ? 60 * ART_AR : 13;
+      if (art) kn.style.width = kw + 'cqh';
+      kn.style.left = (tx - kw / 2 * fh) + 'px'; kn.style.top = (ty - 60 * fh + 5 * fh) + 'px';
       stage.appendChild(kn);
       var lean = knife === 'hand' ? -38 : -30;
       if (RM.matches) { kn.style.transform = 'rotate(' + lean + 'deg)'; kn.classList.add('in'); return wait(900); }
@@ -365,6 +372,7 @@
         stage.appendChild(dl);
         var hb = hud.getBoundingClientRect(), sw = sr.width / 100, sh = sr.height / 100;
         var hx = (hb.left - sr.left + hb.width * .5) / sw, hy = (hb.top - sr.top + hb.height * .5) / sh, ax = (tx + 5 * fh) / sw, ay = (ty - 44 * fh) / sh;
+        if (art) { var rd = lean * Math.PI / 180; ax = (tx + 60 * fh * ART_HILT * Math.sin(rd)) / sw; ay = (ty + 5 * fh - 60 * fh * ART_HILT * Math.cos(rd)) / sh; }
         var ta = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); ta.setAttribute('class', 'taut'); ta.setAttribute('viewBox', '0 0 100 100'); ta.setAttribute('preserveAspectRatio', 'none');
         ta.innerHTML = '<path d="M' + ax + ' ' + ay + ' Q ' + ((ax + hx) / 2) + ' ' + (Math.min(ay, hy) - 4) + ' ' + hx + ' ' + hy + '"/>'; stage.appendChild(ta);
         var cr = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); cr.setAttribute('class', 'crack'); cr.setAttribute('viewBox', '-50 -50 100 100');

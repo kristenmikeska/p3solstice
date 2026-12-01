@@ -31,6 +31,8 @@
 .fp::after { content: ""; position: absolute; right: -.5cqw; top: 10%; width: .8cqw; height: .7cqh; border-radius: 50%; background: rgba(143, 11, 31, .6); }
 .fp.ahead::after { right: auto; left: -.5cqw; }
 .fp.keep { animation: printk 1.2s ease-out forwards; }
+/* Kat's print decals (47A: cell 0 a fresh pair, 3 the wrong pair), about a third of a person long, as in the game */
+.fp.art { width: 13cqh; height: auto; border-radius: 0; background: none; } .fp.art::after { display: none; }
 @keyframes print { 0% { opacity: 0; } 8% { opacity: .9; } 70% { opacity: .55; } 100% { opacity: 0; } }
 @keyframes printk { 0% { opacity: 0; } 15% { opacity: .95; } 100% { opacity: .55; } }
 .dust { position: absolute; z-index: 5; width: 3cqw; height: 1.4cqh; border-radius: 50%; background: radial-gradient(rgba(154, 127, 124, .35), transparent 70%); transform: translate(-50%, -50%); animation: dust .7s ease-out forwards; pointer-events: none; }
@@ -70,7 +72,7 @@
 .hold { touch-action: none; }
 .hold.down { background: var(--red) !important; color: var(--ink) !important; }
 @media (max-width: 720px) {
-  .steps { width: 52cqw; } .row b { width: 12cqw; font-size: 1.5cqh; } .fp { width: 4cqw; }
+  .steps { width: 52cqw; } .row b { width: 12cqw; font-size: 1.5cqh; } .fp { width: 4cqw; } .fp.art { width: 9cqh; }
   .sub { max-width: 92cqw; font-size: 2.2cqh; } .cc { top: 14cqh; font-size: 2cqh; } .tag { display: none; }
   .thing { height: 36cqh; }
 }
@@ -83,6 +85,7 @@
   <span class="kick">Equinox · idea 40 · the Well</span>
   <h1>It stops when <span>you stop</span></h1>
   <p>Walking a corridor, the party's footsteps have company: something behind them keeps their pace exactly. Stop, and it takes one more step.</p>
+  <p class="nowart"><strong>Now with your art:</strong> the prints are your footprint decals (the wrong ones on the later stops), and the last in line turns round on your turn sheet.</p>
 </header>
 <main class="wrap">
   <div class="frame" id="F" tabindex="0" aria-label="Hold Space, the right arrow, or press and hold on the picture to walk; let go to stop.">
@@ -99,7 +102,7 @@
     <div class="sub" id="sub" aria-live="polite"></div>
     <div class="end" id="end"></div>
     <div class="hint">Walk the corridor<small>Hold Space / → · or press and hold here · let go to stop</small></div>
-    <div class="tag">Art used as itself: walk sprites, the follower. Art to make: footprint decals (drawn here)</div>
+    <div class="tag">Kat's art: walk sprites, the follower, the footprint decals, the turn-round sheets</div>
     <i class="vig"></i><i class="grain"></i>
   </div>
   <div class="ctrl"><button type="button" class="hold" id="hold">Hold to walk</button><button type="button" id="back">Look back</button><button type="button" id="replay">↻ Replay</button></div>
@@ -126,7 +129,8 @@
     <div class="ask"><strong>Questions for Kat</strong><br>1. A, B or C, or one per block?<br>2. Should the step strip be on screen, or only the prints (quieter, harder to notice)?<br>3. In B, should "won't stop again" really take the controls away until the stairs, or just make stopping slow?</div>
   </div>
 </section>
-<script src="../../assets/femc/equinox/art/walk/index.js?v=11"></script>
+<script src="../../assets/femc/equinox/art/walk/index.js?v=12"></script>
+<script src="../../assets/femc/equinox/art/walk/fx/index.js?v=4"></script>
 <script src="../../assets/femc/equinox/data/walk-place.js?v=2"></script>
 <script>
 (function () {
@@ -140,7 +144,7 @@
   function Spr(id, kind, x, face) { var im = new Image(); im.className = 'spr'; im.alt = ''; LAY.appendChild(im); var o = { el: im, id: id, i: SP.length, x: x, face: face || 1, f: 0, t: 0, ph: 0, pose: null }; SP.push(o); setK(o, kind); return o; }
   // Nov 29 smoothness pass: idle breathes on frames 0-1 only (frame 2 is the whole-body "looking back", 3 startled, 4 crouch,
   // 5 kneel: the walk's own meanings), the walk's frame follows the distance walked (no foot sliding), one-shots at their fps
-  function setK(o, k, fps, once) { k = kindOf(o.id, k); if (o.kind !== k) { o.kind = k; o.f = 0; o.ph = 0; } o.fps = fps || 8; o.once = !!once; draw(o); }
+  function setK(o, k, fps, once) { o.hold = null; k = kindOf(o.id, k); if (o.kind !== k) { o.kind = k; o.f = 0; o.ph = 0; } o.fps = fps || 8; o.once = !!once; draw(o); }
   function sh(o) { return WI[o.id][o.kind]; }
   function draw(o) {
     var s = sh(o), c = WI[o.id], p = WP[o.id] || {}, ps = (p['*'] || {}).s || 1, pk = (p[o.kind] || {}).s || 1;
@@ -178,7 +182,14 @@
   function sub(who, t) { var s = document.getElementById('sub'); if (!t) { s.classList.remove('on'); return; } s.innerHTML = '<b>' + NAME[who] + '</b>' + t; s.classList.add('on'); }
   function cc(t) { var c = document.getElementById('cc'); if (!t) { c.classList.remove('on'); return; } c.textContent = t; c.classList.add('on'); }
   function tick(id, x) { var r = document.getElementById(id), i = document.createElement('i'); if (x) i.className = 'x'; r.appendChild(i); if (r.children.length > 18) r.removeChild(r.firstChild); }
-  function print(sx, keep, ahead) {
+  function print(sx, keep, ahead, wrong) {
+    var PF = (window.EQX_WALK_FX || {}).prints;
+    if (PF && PF.n >= 6) {   // Kat's decals: one picture is a whole staggered pair; facing the way it walks
+      var im = document.createElement('img'); im.alt = ''; im.className = 'fp art' + (keep ? ' keep' : '');
+      im.src = A + 'equinox/art/walk/fx/prints-' + (wrong || ahead ? 3 : 0) + '.webp?v=' + PF.v; im.style.setProperty('--d', ahead ? -1 : 1);
+      im.dataset.w = cam + sx; im.style.top = (GROUND * 100 + 3) + '%'; PR.appendChild(im);
+      placePrints(); if (PR.children.length > 40) PR.removeChild(PR.firstChild); return;
+    }
     var W = F.clientWidth, d = document.createElement('i'); d.className = 'fp' + (keep ? ' keep' : '') + (ahead ? ' ahead' : '');
     d.dataset.w = cam + sx; d.style.top = (GROUND * 100 + 2 + Math.random() * 3) + '%'; PR.appendChild(d);
     var d2 = d.cloneNode(); d2.dataset.w = cam + sx + (ahead ? .025 : -.025); d2.style.top = (GROUND * 100 + 5 + Math.random() * 2) + '%'; PR.appendChild(d2);
@@ -219,7 +230,7 @@
     if (walking) { cam += dt * v; paintCam(); }
     SP.forEach(function (o) {
       var n = sh(o).n, f = o.f;
-      if (o.once) { if (t - o.t < 1000 / o.fps || o.f >= n - 1) return; o.t = t; f = o.f + 1; }
+      if (o.once) { if (t - o.t < 1000 / o.fps || o.f >= (o.hold != null ? o.hold : n - 1)) return; o.t = t; f = o.f + 1; }
       else if (o.kind === 'walk' && walking) {
         var before = Math.floor(o.ph / (n / 2)); o.ph += dt * v / stride * n; f = Math.floor(o.ph) % n;
         // a footfall every half stride: the step strip and the dust keep time with Solar's feet
@@ -239,14 +250,14 @@
       if (v === 'C') { var ax = [.97, .9, .83][Math.min(n, 2)]; print(ax, n >= 2, true); cc('[ a step, somewhere ahead ]'); }
       else {
         var bx = v === 'A' ? .1 : [.14, .2, .25, lastX - .06][Math.min(n, 3)];
-        print(bx, v === 'B' && n >= 3); cc('[ one more step, behind them ]');
+        print(bx, v === 'B' && n >= 3, false, v === 'B' && n >= 2); cc('[ one more step, behind them ]');
       }
       // Koromaru turns his whole body to the dark (only while they're standing still) and growls; nothing comes near him
       if (party[3]) { later(250, function () { if (walking) return; party[3].face = v === 'C' ? 1 : -1; draw(party[3]); cc('[ Koromaru growls at the dark ' + (v === 'C' ? 'ahead' : 'behind them') + ' ]'); }); }
     });
     // the last of them turns round to look: the walk's whole-body look-back frame (idle 2), never a mirrored profile, and only
     // while they're still standing (set off again and the pose is dropped: they face the way they walk)
-    later(1000, function () { var o = v === 'C' ? null : party[2]; if (o && !walking) { o.pose = 2; o.f = -1; } });
+    later(1000, function () { var o = v === 'C' ? null : party[2]; if (o && !walking) { if ((WI[o.id] || {}).turn) { setK(o, 'turn', 8, true); o.hold = 4; } else { o.pose = 2; o.f = -1; } } });   // 47T: Kat's turn sheet, 0-4, held on 4 (as in the game)
     later(1500, function () { var l = L[Math.min(n, L.length - 1)]; if (n < L.length) sub(l[0], l[1]); });
     later(3600, function () { sub(); });
     if (v === 'B' && n === 3) {

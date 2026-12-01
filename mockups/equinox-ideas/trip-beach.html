@@ -69,6 +69,7 @@
   repeating-linear-gradient(8deg, rgba(74, 10, 18, .18) 0 .4cqh, transparent .4cqh 1.6cqh); animation: cloth 6s ease-in-out infinite; }
 @keyframes cloth { 50% { opacity: .6; transform: scale(1.03); } }
 .wm.off { background: transparent; }
+.wm.gone > * { opacity: 0 !important; transition: opacity .8s; }
 .wm.off .cloth { opacity: 0; animation: none; }
 .voice { position: absolute; z-index: 12; display: flex; align-items: center; gap: 1cqw; max-width: 38cqw; padding: 1cqh 1.4cqw; background: rgba(246, 239, 233, .95); color: var(--ink);
   font: italic 800 3cqh/1.15 var(--loud); letter-spacing: .02em; clip-path: polygon(0 0, 100% 0, 97% 100%, 3% 100%); animation: voice 1.8s ease-out forwards; pointer-events: none; }
@@ -110,6 +111,7 @@
   <span class="kick">Equinox · demo 103 · trips and special events</span>
   <h1>The beach <span>weekend</span></h1>
   <p>Two days at the sea in the summer break. Plan the day, win a volleyball match on timing, split the watermelon blindfolded while everyone shouts directions, and stay for the last sparkler. Rarely, one of the voices comes from the sea.</p>
+  <p class="nowart"><strong>Now with your art:</strong> on the rare watermelon walk, Solar ends up looking out over your ankle-deep sea.</p>
 </header>
 <main class="wrap">
   <div class="frame" id="F" tabindex="0" aria-label="The beach weekend. Click to play.">
@@ -142,7 +144,7 @@
     <div class="ask"><strong>Questions for Kat</strong><br>1. Port Island's beach (a day trip, sleep in the dorm) or somewhere farther with a night away?<br>2. Should the liar at the watermelon be random each year, or always Junpei?<br>3. Rare voice: once a playthrough at most, or can it come back the next summer in a New Game+?</div>
   </div>
 </section>
-<script src="../../assets/femc/equinox/art/trips/index.js?v=2"></script>
+<script src="../../assets/femc/equinox/art/trips/index.js?v=3"></script>
 <script src="trip.js?v=3"></script>
 <script>
 (function () {
@@ -272,7 +274,7 @@
   function run(k) { Trip.clear(F); VER = {}; phase = k; F.classList.remove('eer'); mark(); [plane, volley, melon, dusk][k](); F.focus({ preventScroll: true }); }
 
   function plane() {
-    note('the ankle-deep sea (the rare one, a background and a CG), the footprints background, the dusk CGs with Jungwon, Minji, Jihoon and friends, Jihoon’s idle, volley and melon sheets');
+    note('the ankle-deep CG (the rare one), the footprints background, the dusk CGs with Jungwon, Minji, Jihoon and friends');
     Trip.setBg(F, 'eqx-trip-beach-morning', 'brightness(.8)');
     Trip.card(F, { k: 'Equinox · 8/2 · summer break', t: 'The <span>beach</span>', p: 'The whole dorm, plus everyone they could fit on the train.', art: uiSrc('ui-card') }, function () {
       Trip.scene(F, [{ bg: 'eqx-trip-beach-morning', k: 'Morning<small>Port Island beach</small>', t: '(Solar kicks off her sandals at the top of the steps.) The sea is flat as a plate and nobody else is up yet. We have the whole beach.' }], function () {
@@ -384,7 +386,7 @@
     { id: 'hanni', at: [6, 30], honest: 1 }, { id: 'junpei', at: [62, 18], liar: 1 },
     { id: 'haechan', at: [70, 56], hot: 1 }, { id: 'minji', at: [8, 64], once: 1 }];
   function melon() {
-    note(eer ? 'the ankle-deep sea (background and CG): a stand-in here' : 'Junpei’s sheet (he is only drawn into the CGs)');
+    note(eer ? 'the ankle-deep CG (the sea itself is Kat’s background)' : 'Junpei’s sheet (he is only drawn into the CGs)');
     Trip.setBg(F, 'eqx-trip-beach-afternoon', 'brightness(.85)');
     Trip.scene(F, [
       { who: 'yukari', m: 'happy', t: 'Okay! Blindfold on. Spin her— one, two, three— ', stand: { id: 'yukari', m: 'happy' } },
@@ -458,6 +460,8 @@
       Trip.later(400, function () {
         reveal(0); W.querySelector('.water').style.height = '60%'; Trip.fx(F, 'redflash');
         if (me) { me.el.style.top = '52%'; burst(W, 'fx-splash', 3, 5, SX, 53); }   // ankle-deep: the water splash, cells 4-6
+        // Kat's ankle-deep sea (56B-BG6): the beach fades and her view out to sea takes over
+        Trip.later(900, function () { W.classList.add('gone'); Trip.setBg(F, 'eqx-trip-beach-ankledeep'); });
         Trip.scene(F, [
           { t: '(The blindfold slips. Solar looks down.) Cold. I’m up to my ankles in the sea. The water keeps pulling the sand out from under my heels, gently, like a hand pulling a sleeve.', red: true },
           { t: '(Far up the beach, small, the others are shouting her name.) The watermelon is still on its towel, right where they put it. I walked straight past it.' },

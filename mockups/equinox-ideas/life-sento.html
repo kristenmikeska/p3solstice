@@ -18,9 +18,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
 <style>
-.room { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eqx-sento-women.webp) center / cover; filter: brightness(.6) saturate(.8) blur(.3cqh); transition: filter .5s; }
+.room { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eqx-sento-wall.webp) center / cover; filter: brightness(.6) saturate(.8) blur(.3cqh); transition: filter .5s; }
 .frame.hot .room { filter: brightness(.7) saturate(1.2) blur(.8cqh) sepia(.2); }
 .frame.dizzy .room { animation: dz 2.4s ease-in-out infinite; }
+/* Kat's art (section 50): her painted wall replaces the drawn wall and water; the red hall fades in at 100 on C; the bench
+   and the coffee milk on the end card */
+.wall, .water { display: none; }
+.rr { position: absolute; inset: -2%; z-index: 1; background: url(../../assets/femc/bg/eqx-sento-red.webp) center / cover; opacity: 0; transition: opacity 1.6s; filter: brightness(.8) blur(.15cqh); pointer-events: none; }
+.frame.red .rr { opacity: 1; }
+.bench { position: absolute; inset: 0; z-index: 19; background: url(../../assets/femc/bg/eqx-sento-bench.webp) center / cover; opacity: 0; transition: opacity .6s; pointer-events: none; }
+.frame.ended .bench { opacity: 1; }
+.end .milk { float: right; height: 16cqh; margin: 0 0 1cqh 1.6cqw; }
 @keyframes dz { 50% { transform: rotate(1.2deg) scale(1.03); filter: brightness(.9) blur(1.4cqh); } }
 .wall { position: absolute; z-index: 2; left: 50%; top: 22cqh; bottom: 0; width: 4cqw; margin-left: -2cqw; background-size: 100% 4cqh; background: linear-gradient(90deg, #c9b8a8, #efe4d8 40%, #b8a696); box-shadow: 0 0 3cqh rgba(0, 0, 0, .4); }
 .wall::before { content: ""; position: absolute; left: -1cqw; right: -1cqw; top: -1.4cqh; height: 1.4cqh; background: #8d7a6c; }
@@ -71,17 +79,19 @@
   <span class="kick">Equinox · demo 43 · rest</span>
   <h1>Over <span>the wall</span></h1>
   <p>The bathhouse's two baths share one tall wall that stops short of the ceiling, so whoever's in from 3-F talks over it. Every question Solar throws over the wall keeps her in the hot water a little longer. Leave in time.</p>
+  <p class="nowart"><strong>Now with your art:</strong> the bath hall and its wall are your painting, C turns into your red hall at 100, and the end card sits on your bench with the coffee milk.</p>
 </header>
 <main class="wrap">
   <div class="frame" id="F">
-    <i class="room"></i>
+    <i class="room"></i><i class="rr"></i>
     <i class="steam" style="left:6cqw;animation-delay:-1s"></i><i class="steam" style="left:36cqw;animation-delay:-4s"></i><i class="steam" style="left:64cqw;animation-delay:-7s"></i>
     <i class="wall"></i><i class="water"></i>
     <span class="side-l">Her side</span><span class="side-r">Over the wall</span>
     <div class="heat"><b>Heat</b><div class="m"><i id="hm"></i><span class="z"></span></div><small id="hs">Just right: get out in the dashed zone</small></div>
     <div id="bubbles"></div>
     <div class="ch" id="CH"></div>
-    <div class="end" id="E"><h3 id="eh"></h3><p id="ep"></p><ul id="el"></ul><button type="button" id="ea">Soak again</button></div>
+    <i class="bench"></i>
+    <div class="end" id="E"><img class="milk" src="../../assets/femc/equinox/art/sento/milk.webp" alt=""><h3 id="eh"></h3><p id="ep"></p><ul id="el"></ul><button type="button" id="ea">Soak again</button></div>
     <i class="vig"></i><i class="grain"></i>
   </div>
   <div class="ctrl" id="cv"><span class="lbl">Night</span>
@@ -146,7 +156,7 @@
   }
   function hud() {
     document.getElementById('hm').style.width = Math.min(100, heat) + '%';
-    F.classList.toggle('hot', heat >= 80); F.classList.toggle('dizzy', heat >= 100);
+    F.classList.toggle('hot', heat >= 80); F.classList.toggle('dizzy', heat >= 100); F.classList.toggle('red', heat >= 100 && v === 'C');
     document.getElementById('hs').textContent = heat < 60 ? 'Warming up · ' + Math.round(heat) : heat <= 80 ? 'Just right · get out now for the full rest' : heat < 100 ? 'Too hot · her head is swimming' : 'Dizzy';
   }
   function choices() {
@@ -177,7 +187,7 @@
     Object.keys(said).forEach(function (k) { if (k !== 'solar') rows += '<li>' + who(k)[1] + ' <b>+1 link</b></li>'; });
     if (zone) rows += '<li>Charm <b>+1</b></li>';
     document.getElementById('el').innerHTML = rows; document.getElementById('CH').innerHTML = '';
-    later(200, function () { document.getElementById('E').classList.add('on'); });
+    later(200, function () { F.classList.add('ended'); document.getElementById('E').classList.add('on'); });
   }
   document.getElementById('ea').addEventListener('click', start);
   document.getElementById('cv').addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (!b) return; v = b.dataset.v; this.querySelectorAll('[data-v]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); start(); });

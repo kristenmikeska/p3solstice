@@ -14,6 +14,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
+<!-- Dec 1: Kat's battle revamp art (EQUINOX-ART-TODO 64 / 65) and the demos' shared loader for it (revamp-art.js) -->
+<script src="../../assets/femc/equinox/battle/art/revamp/index.js?v=1"></script>
+<script src="revamp-art.js?v=1"></script>
 <style>
 .bg { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eq-well-5.webp) center / cover; filter: brightness(.32) saturate(.7); }
 .foes { position: absolute; z-index: 3; right: 3cqw; top: 22cqh; width: 52cqw; height: 44cqh; display: flex; justify-content: space-around; align-items: flex-end; }
@@ -96,6 +99,11 @@
   .dial { left: 50cqw; top: 16cqh; width: 40cqh; transform: translate(-50%, 0); } .mk { width: 6cqh; height: 6cqh; }
   .lC .foes { width: 94cqw; }
 }
+/* Dec 1 (html.xa = Kat's revamp art loaded): the party as the black-and-white cut-out heads (64P), DOWN (64Q) and 1 MORE (64O) */
+.t img.hd, .mk img.hd, .pm img.hd { object-fit: contain; object-position: 50% 100%; }
+.mk img.hd { background: var(--ink); }
+html.xa .foe.down::after, html.xa .pm.down::after { content: ""; width: 12cqh; height: 6cqh; padding: 0; background: url(../../assets/femc/equinox/battle/art/revamp/ui/down.webp) center / contain no-repeat; }
+.big img { display: block; width: 46cqw; height: auto; }
 </style>
 </head>
 <body>
@@ -104,6 +112,7 @@
   <span class="kick">Equinox · demo 142 · battle</span>
   <h1>Whose <span>turn</span></h1>
   <p>The turn order, three ways. Step through a round, and hit a weakness to see the "1 MORE" extra turn: the same fighter goes again before the order moves on.</p>
+  <p class="nowart"><strong>Now with your art:</strong> the party are your black-and-white cut-out heads in all three looks (strip, queue, dial and the row at the bottom), a downed fighter or Shadow gets your DOWN tag, and a weakness slams your 1 MORE. The strip, the dial and the Shadows' cards are still drawn.</p>
 </header>
 <main class="wrap">
   <div class="frame lA" id="F">
@@ -154,15 +163,20 @@
     uniform: { n: 'Worn Uniform', s: 1, img: S + 'eqx-worn-uniform.webp' },
     glove: { n: 'Worn Glove', s: 1, img: S + 'eqx-worn-glove.webp' }
   };
+  // Dec 1: Kat's black-and-white cut-out heads (64P) for the party, when they're cut
+  var XA = window.EQXArt || { ok: false };
+  if (XA.ok) document.documentElement.classList.add('xa');
+  Object.keys(WHO).forEach(function (id) { if (!WHO[id].s && XA.ok && XA.hasHead(id)) { WHO[id].img = XA.head(id); WHO[id].hd = 1; } });
+  function im(id) { return '<img alt=""' + (WHO[id].hd ? ' class="hd"' : '') + ' src="' + WHO[id].img + '">'; }
   var ORDER = ['solar', 'mask', 'haechan', 'uniform', 'jungwon', 'glove', 'minji'], N = ORDER.length, SHOW = 7;
   var t, down, ang, look = 'A';
   function cur() { return ORDER[t % N]; }
   function log(x) { $('log').innerHTML = x; }
-  function big(x) { var b = $('big'); b.textContent = x; b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); }
+  function big(x) { var b = $('big'); if (x === '1 More!' && XA.ok && XA.hasUI('onemore')) b.innerHTML = XA.uiImg('onemore', '', x); else b.textContent = x; b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); }
   function scene() {
     var c = cur();
     $('foes').innerHTML = ['mask', 'uniform', 'glove'].map(function (id) { return '<div class="foe' + (c === id ? ' act' : '') + (down[id] ? ' down' : '') + '"><img src="' + WHO[id].img + '" alt=""><b>' + WHO[id].n + '</b></div>'; }).join('');
-    $('party').innerHTML = ['solar', 'haechan', 'jungwon', 'minji'].map(function (id) { return '<div class="pm' + (c === id ? ' act' : '') + (down[id] ? ' down' : '') + '"><img src="' + WHO[id].img + '" alt=""><b>' + WHO[id].n + '</b></div>'; }).join('');
+    $('party').innerHTML = ['solar', 'haechan', 'jungwon', 'minji'].map(function (id) { return '<div class="pm' + (c === id ? ' act' : '') + (down[id] ? ' down' : '') + '">' + im(id) + '<b>' + WHO[id].n + '</b></div>'; }).join('');
     $('rnd').textContent = 'Round ' + (Math.floor(t / N) + 1);
   }
   // the queue: nodes keyed by turn number so they slide
@@ -172,7 +186,7 @@
       var s = t + k, id = ORDER[s % N], el = q.querySelector('[data-s="' + s + '"]');
       if (!el) {
         el = document.createElement('div'); el.dataset.s = s; el.className = 't ' + (WHO[id].s ? 's' : 'p');
-        el.innerHTML = '<img alt="" src="' + WHO[id].img + '"><span class="nm">' + WHO[id].n + '</span><span class="om">1 More</span>';
+        el.innerHTML = im(id) + '<span class="nm">' + WHO[id].n + '</span><span class="om">1 More</span>';
         el.style.setProperty('--k', SHOW); el.dataset.k = SHOW; el.style.opacity = 0; q.appendChild(el); void el.offsetWidth; el.style.opacity = '';
       }
       el.style.setProperty('--k', k); el.dataset.k = k; el.style.setProperty('--j', s % 2);
@@ -188,7 +202,7 @@
   function marks() {
     $('marks').innerHTML = ORDER.map(function (id, i) {
       var a = i * 360 / N * Math.PI / 180;
-      return '<span class="mk ' + (WHO[id].s ? 's' : 'p') + (cur() === id ? ' act' : '') + (down[id] ? ' down' : '') + '" style="left:' + (50 + 50 * Math.sin(a)).toFixed(2) + '%;top:' + (50 - 50 * Math.cos(a)).toFixed(2) + '%"><img alt="" src="' + WHO[id].img + '"></span>';
+      return '<span class="mk ' + (WHO[id].s ? 's' : 'p') + (cur() === id ? ' act' : '') + (down[id] ? ' down' : '') + '" style="left:' + (50 + 50 * Math.sin(a)).toFixed(2) + '%;top:' + (50 - 50 * Math.cos(a)).toFixed(2) + '%">' + im(id) + '</span>';
     }).join('');
   }
   function hand(rew) { var h = $('hand'); h.classList.toggle('rew', !!rew); h.style.transform = 'rotate(' + ang + 'deg)'; }

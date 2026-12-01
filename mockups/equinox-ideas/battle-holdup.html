@@ -13,6 +13,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
+<!-- Dec 1: Kat's battle revamp art (EQUINOX-ART-TODO 64 / 65) and the demos' shared loader for it (revamp-art.js) -->
+<script src="../../assets/femc/equinox/battle/art/revamp/index.js?v=1"></script>
+<script src="revamp-art.js?v=1"></script>
 <style>
 .room { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eq-well-5.webp) center 50% / cover; filter: brightness(.38) saturate(.7); }
 .row { position: absolute; z-index: 3; left: 4cqw; right: 4cqw; bottom: 16cqh; display: flex; justify-content: space-around; align-items: flex-end; }
@@ -71,6 +74,8 @@
   .party { display: none; } .nav { display: none; } .res { font-size: 2cqh; }
 }
 @media (prefers-reduced-motion: reduce) { .sw .spot { animation: none; } }
+/* Dec 1: Kat's DOWN tag (64Q) on the downed Worn */
+html.xa .sw .down { width: 12cqh; height: 6cqh; padding: 0; font-size: 0; color: transparent; background: url(../../assets/femc/equinox/battle/art/revamp/ui/down.webp) center / contain no-repeat; }
 </style>
 </head>
 <body>
@@ -79,6 +84,7 @@
   <span class="kick">Equinox · demo 60 · battle</span>
   <h1>They <span>talk</span></h1>
   <p>Knock every Shadow down and the party holds them in their phone lights. Next to All-Out there's a new choice: Talk. The Worn answer in scraps of things they overheard somewhere, and they remember what Solar says back.</p>
+  <p class="nowart"><strong>Now with your art:</strong> each downed Worn wears your DOWN tag. Everything else is still drawn.</p>
 </header>
 <main class="wrap">
   <div class="frame idle" id="F">
@@ -119,6 +125,7 @@
 </section>
 <script>
 (function () {
+  if (window.EQXArt && EQXArt.hasUI('down')) document.documentElement.classList.add('xa'); // Dec 1: Kat's DOWN tag
   var F = document.getElementById('F'), SH = '../../assets/femc/battle/art/shadows/', P = '../../assets/femc/portraits/';
   var RM = window.matchMedia('(prefers-reduced-motion: reduce)');
   // r: result text, t: reward tags, k: 1 = it gets up (bad)

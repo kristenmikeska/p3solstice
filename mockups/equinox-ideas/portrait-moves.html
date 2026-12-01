@@ -64,6 +64,11 @@
 .cut .pic img { position: absolute; left: 50%; top: calc(50% - 34cqh); height: 100cqh; max-width: none; translate: -48% 0; transition: translate 1.9s cubic-bezier(.2, .6, .4, 1); }
 .cut.on .pic img { translate: -52% 0; }
 .cut.flip .pic img { transform: scaleX(-1); }
+/* Dec 1: Kat's painted cut-in strips (assets/femc/equinox/art/cutins/<who>-<mood>.webp, 4:1), placed like the game's
+   portraits.js .eqc .pic img.art: filling the bar, object-position 50% 42%, never flipped */
+.cut .pic img.art { left: 0; top: 50%; width: 100%; height: calc(var(--bh) * 1.06); margin-top: calc(var(--bh) * -.53); object-fit: cover; object-position: 50% 42%; translate: 2.5cqw 0; }
+.cut.on .pic img.art { translate: -1cqw 0; }
+.cut.flip .pic img.art { transform: none; }
 .cut .bar::before { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(90deg, rgba(58, 7, 14, .55), transparent 30% 70%, rgba(58, 7, 14, .55)),
   repeating-linear-gradient(-62deg, transparent 0 1.4cqh, rgba(215, 16, 44, .16) 1.4cqh 1.7cqh); }
 .cut .bar::after { content: ""; position: absolute; inset: 0; z-index: 3; background: var(--bone); opacity: 0; mix-blend-mode: screen; }
@@ -105,6 +110,7 @@
   <span class="kick">Equinox · demo 119 · animation</span>
   <h1>Portrait <span>moves</span></h1>
   <p>Faces that act. Click through a short sample exchange and watch who's talking, how each feeling lands, and (C) when a beat gets its own close-up.</p>
+  <p class="nowart"><strong>Now with your art:</strong> C's bar shows your painted cut-in strips. Pick anyone and a mood below and press "Play this cut-in".</p>
 </header>
 <main class="wrap">
   <div class="frame A" id="F" tabindex="0" aria-label="A sample conversation. Click to go on.">
@@ -119,6 +125,10 @@
   <div class="ctrl" id="cL"><span class="lbl">Look</span>
     <button type="button" data-v="A" aria-pressed="true">A · Lively</button><button type="button" data-v="B" aria-pressed="false">B · Breathing</button><button type="button" data-v="C" aria-pressed="false">C · Breathing + bar</button><button type="button" data-v="D" aria-pressed="false">D · Before</button><button type="button" data-v="E" aria-pressed="false">E · B (first demo)</button><button type="button" data-v="F" aria-pressed="false">F · C (first demo)</button></div>
   <div class="ctrl"><button type="button" id="next">Next line ›</button><button type="button" id="restart">Start over</button></div>
+  <div class="ctrl" id="cW"><span class="lbl">Cut-in</span>
+    <button type="button" data-v="solar" aria-pressed="false">Solar</button><button type="button" data-v="haechan" aria-pressed="true">Haechan</button><button type="button" data-v="jungwon" aria-pressed="false">Jungwon</button><button type="button" data-v="minji" aria-pressed="false">Minji</button><button type="button" data-v="yunjin" aria-pressed="false">Yunjin</button><button type="button" data-v="hanni" aria-pressed="false">Hanni</button><button type="button" data-v="hyein" aria-pressed="false">Hyein</button><button type="button" data-v="jihoon" aria-pressed="false">Jihoon</button></div>
+  <div class="ctrl" id="cM"><span class="lbl">Mood</span>
+    <button type="button" data-v="surprised" aria-pressed="true">Surprised</button><button type="button" data-v="flustered" aria-pressed="false">Flustered</button><button type="button" data-v="angry" aria-pressed="false">Angry</button><button type="button" id="playcut">Play this cut-in ›</button></div>
 </main>
 <section class="notes">
   <div>
@@ -126,7 +136,7 @@
     <ul>
       <li><b class="opt">A</b><strong>Lively.</strong> The speaker steps up a touch and lights up, the listener dims back. Each feeling has a move: surprised hops, sad sinks, flustered jitters, angry/serious leans in, happy bobs. Close to P5 and Reload.</li>
       <li><b class="opt">B</b><strong>Breathing, toned down (Nov 30).</strong> Very slight now: about half a percent, one slow breath every five seconds, the two faces half a breath apart; a new expression crossfades; the listener only dims a little. The same numbers are in the game.</li>
-      <li><b class="opt">C</b><strong>Breathing + the bar (Nov 30).</strong> B, plus Reload's cut-in: on a line marked as a big beat, a slanted red-and-black bar slams across the whole screen behind the faces (Kat: "put the bar behind their faces"), the speaker's eyes close up in the half away from them while they pop in front; it holds a moment and slides out. Click skips it. Here it uses their face; Kat's own strips replace it once made (art list section 60).</li>
+      <li><b class="opt">C</b><strong>Breathing + the bar (Nov 30).</strong> B, plus Reload's cut-in: on a line marked as a big beat, a slanted red-and-black bar slams across the whole screen behind the faces (Kat: "put the bar behind their faces"), the speaker's eyes close up in the half away from them while they pop in front; it holds a moment and slides out. Click skips it. Now it shows Kat's painted strips (Dec 1): all eight mains, surprised, flustered or angry.</li>
       <li><b class="opt">D</b><strong>Before (the game before Nov 30).</strong> The faces stand still where scene.js places them, a new expression swaps in at once, and whoever isn't talking dims. No breathing, no bar.</li>
       <li><b class="opt">E</b><strong>B, first demo.</strong> The breathing as first shown, before "toned down even more": a 4.2-second breath, 1.2% taller, so you can see how much quieter B is now.</li>
       <li><b class="opt">F</b><strong>C, first demo.</strong> The first cut-in idea: A's moves plus a slanted red close-up of the speaker across the top for a second, before it became the full-width bar.</li>
@@ -146,12 +156,12 @@
   var L = [
     ['h', 'smirk', 'You bought the melon soda again. On purpose. With your own money.'],
     ['s', 'serious', 'It was the only button that lit up.'],
-    ['h', 'surprised', 'Solar. The machine was unplugged.', 1],
+    ['h', 'surprised', 'Solar. The machine was unplugged.', 'surprised'],
     ['s', 'surprised', 'Then why is it cold?'],
     ['h', 'sad', 'Okay, I hate that. I hate that a lot.'],
     ['s', 'happy', 'You can have half.'],
     ['h', 'flustered', 'I am not drinking the haunted soda.'],
-    ['h', 'blushing', '…Give it here.', 1]
+    ['h', 'blushing', '…Give it here.', 'flustered']
   ];
   var i = -1, look = 'A';
   function face(w, e) {
@@ -168,15 +178,29 @@
     closeCut(true);
     var c0 = document.getElementById('cut0'); c0.className = 'cut0';
     if (look === 'F' && l[3]) { c0.querySelector('img').src = '../../assets/femc/portraits/' + DIR[l[0]] + '/' + l[1] + '.webp'; void c0.offsetWidth; c0.className = 'cut0 on ' + (l[0] === 's' ? 'lft' : 'rgt'); }
-    if (look === 'C' && l[3]) { cut.querySelector('img').src = '../../assets/femc/portraits/' + DIR[l[0]] + '/' + l[1] + '.webp'; void cut.offsetWidth; cut.className = 'cut on side-' + (l[0] === 's' ? 'r' : 'l') + (l[0] === 'h' ? ' flip' : ''); cutT = setTimeout(function () { closeCut(); }, 1700); var sp = P[l[0]]; setTimeout(function () { sp.classList.remove('pop'); void sp.offsetWidth; sp.classList.add('pop'); }, 200); }
+    if (look === 'C' && l[3]) playCut(l[0] === 's' ? 'solar' : 'haechan', l[3], l[0]);
   }
-  var cutT = 0;
+  // C's bar with Kat's strip for who + mood (the 24 in art/cutins/); the speaker (if on stage) pops in front.
+  function playCut(who, mood, spk) {
+    closeCut(true);
+    var img = cut.querySelector('img'); img.className = 'art'; img.src = '../../assets/femc/equinox/art/cutins/' + who + '-' + mood + '.webp';
+    void cut.offsetWidth; cut.className = 'cut on side-' + (who === 'haechan' ? 'l' : 'r');
+    cutT = setTimeout(function () { closeCut(); }, 1700);
+    var sp = spk && P[spk]; if (sp) setTimeout(function () { sp.classList.remove('pop'); void sp.offsetWidth; sp.classList.add('pop'); }, 200);
+  }
+  var cutT = 0, pickW = 'haechan', pickM = 'surprised';
   function closeCut(now) { clearTimeout(cutT); if (!/\bon\b/.test(cut.className)) { if (now) cut.className = 'cut'; return; } if (now) { cut.className = 'cut'; return; } cut.className = cut.className.replace(/\bon\b/, 'out'); cutT = setTimeout(function () { cut.className = 'cut'; }, 320); }
   function next() { if (/\bon\b/.test(cut.className)) { closeCut(); return; } if (i < L.length - 1) { i++; show(); } }
   function restart() { i = -1; face('s', 'neutral'); face('h', 'neutral'); next(); }
   F.addEventListener('click', next); F.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } });
   document.getElementById('next').onclick = next; document.getElementById('restart').onclick = restart;
   document.getElementById('cL').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); look = b.dataset.v; F.className = 'frame ' + look + (look === 'C' ? ' B' : look === 'F' ? ' A' : ''); restart(); });
+  function pick(id, fn) { document.getElementById(id).addEventListener('click', function (e) { var b = e.target.closest('button[data-v]'); if (!b) return; this.querySelectorAll('button[data-v]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); fn(b.dataset.v); }); }
+  pick('cW', function (v) { pickW = v; }); pick('cM', function (v) { pickM = v; });
+  document.getElementById('playcut').onclick = function () {
+    if (look !== 'C') { look = 'C'; F.className = 'frame C B'; document.querySelectorAll('#cL button').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.v === 'C'); }); }
+    playCut(pickW, pickM, pickW === 'solar' ? 's' : pickW === 'haechan' ? 'h' : null);
+  };
   restart();
 })();
 </script>

@@ -27,6 +27,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
+<!-- Dec 1: Kat's battle revamp art (EQUINOX-ART-TODO 64 / 65) and the demos' shared loader for it (revamp-art.js) -->
+<script src="../../assets/femc/equinox/battle/art/revamp/index.js?v=1"></script>
+<script src="revamp-art.js?v=1"></script>
 <style>
 .stage { position: absolute; inset: 0; transform-origin: 62% 50%; transition: transform 1.2s var(--swing), filter 1.4s; }
 .bg { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eq-well-7.webp) center / cover; filter: brightness(.4) saturate(.75); transition: filter 1.6s; }
@@ -188,6 +191,8 @@
   .glitch.on::before, .glitch.on::after { display: none; }
 }
 @keyframes rmF { 0% { opacity: 0; } 15% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
+/* Dec 1: Kat's element icons (64N) on D's affinity tags */
+.aff span img.eli { display: inline-block; height: 2.6cqh; width: auto; margin: -.5cqh .5cqw -.6cqh 0; vertical-align: middle; transform: skewX(10deg); }
 </style>
 </head>
 <body>
@@ -196,6 +201,7 @@
   <span class="kick">Equinox · demo 151 · battle</span>
   <h1>It <span>changes</span></h1>
   <p>A boss drops under half its HP and turns into something worse. The moment the fight tells you the rules just changed. D (new, opens first) is a real cut-scene, P5 / P3 style.</p>
+  <p class="nowart"><strong>Now with your art:</strong> D's affinity tags under the boss's name show your element icons. Everything else is still drawn: the phase-change art (65E, 65F) isn't made yet.</p>
 </header>
 <main class="wrap">
   <div class="frame lk-D" id="F">
@@ -255,7 +261,10 @@
   function hp(w) { $('hp').style.width = w + '%'; }
   var SH = '../../assets/femc/battle/art/shadows/', LINE = '“You thought the clock would wait for you?”';
   var AFF1 = [['Fire', 'Weak'], ['Ice', '—'], ['Dark', 'Null']], AFF2 = [['Fire', 'Resist'], ['Wind', 'Weak'], ['Dark', 'Drain']];
-  function aff(list, fresh) { $('aff').innerHTML = list.map(function (a) { return '<span' + (fresh ? ' class="new"' : '') + '>' + a[0] + '<b>' + a[1] + '</b></span>'; }).join(''); }
+  // Dec 1: Kat's element icons (revamp-art.js) in front of each affinity
+  var XA = window.EQXArt || { ok: false };
+  function eli(n) { var k = XA.ok && XA.el(n); return k ? XA.uiImg(k, 'eli', '') : ''; }
+  function aff(list, fresh) { $('aff').innerHTML = list.map(function (a) { return '<span' + (fresh ? ' class="new"' : '') + '>' + eli(a[0]) + a[0] + '<b>' + a[1] + '</b></span>'; }).join(''); }
   // reduced motion: an ink crossfade with the change made under it
   function xfade(fn) { $('xf').animate([{ opacity: 0 }, { opacity: 1, offset: .45 }, { opacity: 1, offset: .55 }, { opacity: 0 }], { duration: 700 }); later(fn, 330); }
   function type(t, done) {

@@ -68,6 +68,10 @@
 .msg div small { display: block; font: italic 800 1.4cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; color: var(--red2); margin-bottom: .3cqh; }
 .msg.sys div { background: none; color: var(--ash); font-style: italic; text-align: center; grid-column: 1 / -1; }
 .msg.sys { grid-template-columns: 1fr; }
+.msg.photo .pic { display: block; width: 100%; height: 18cqh; margin-top: .6cqh; object-fit: cover; border: .2cqh solid var(--clot); }
+.msg.photo.art div::after { display: none; }
+.cgi { position: absolute; inset: 0; z-index: 7; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s; pointer-events: none; }
+.cgi.on { opacity: 1; }
 .msg.photo div::after { content: "photo · blurry · art to make"; display: block; margin-top: .6cqh; height: 7cqh; background: repeating-linear-gradient(45deg, #2a0509 0 6px, #1a0406 6px 12px); font: italic 800 1.3cqh/7cqh var(--loud); letter-spacing: .14em; text-align: center; color: var(--ash); text-transform: uppercase; }
 @keyframes msgIn { from { opacity: 0; transform: translateY(1.5cqh); } }
 
@@ -90,6 +94,7 @@
   <span class="kick">Equinox · idea 26 · bonds</span>
   <h1>Seen <span>together</span></h1>
   <p>Dates in town, when Solar is seeing more than one person. Every place has its regulars, so sometimes someone sees. Pick who she's out with and where, then play it through. Watch the hearts on the right: who knows, and how hard it landed.</p>
+  <p class="nowart"><strong>Now with your art:</strong> in A, a run-in at the place their CG is drawn shows it (Haechan or Jihoon at the mall, the café or Game Panic; Minji at the seaside park; Shinjiro at Hagakure); in B, the group-chat photo is your photo of that place.</p>
 </header>
 <main class="wrap">
   <div class="frame" id="F">
@@ -101,6 +106,7 @@
     <div class="place"><b id="pName">Café terrace</b><span id="pWhen">Saturday · Evening</span></div>
     <div class="hearts" id="hearts"></div>
     <div class="phone" id="phone"><div class="bar"><span id="chatName">Dorm chat</span><span id="chatTime">21:40</span></div><div class="msgs" id="msgs"></div></div>
+    <img class="cgi" id="cgi" alt="">
     <div class="box" id="box"></div>
     <i class="vig"></i><i class="grain"></i>
   </div>
@@ -162,14 +168,18 @@
       polite: '…Hey.', hurt: '…Tch. Enjoy your food.', cool: '…Get the large. It’s better.', letgo: 'He just looks at his hands for a second. Then the menu.',
       textHurt: '…Saw. Eat breakfast.', textCool: '…Saw. Looked like a good place.' }
   };
+  // Kat's art (section 48), keyed as the game's seen.js: each romance's run-in CG is drawn at one place (CAUGHT); the group-chat
+  // photo is the place's own (PL ph). The café and Game Panic count as the mall, Hagakure as the strip, as in the game.
+  var CAUGHT = { haechan: 'mall', akihiko: 'pier', shinjiro: 'strip', jungwon: 'school', jihoon: 'mall', minji: 'seaside' };
+  function cgShow(name) { var c = document.getElementById('cgi'); if (!name) { c.classList.remove('on'); return; } c.src = P + 'cg/' + name + '.webp'; c.classList.add('on'); }
   var ORDER = ['haechan', 'jungwon', 'jihoon', 'minji', 'akihiko', 'shinjiro'];
   var PL = {
-    cafe: { n: 'Café terrace', bg: 'eqx-cafe-terrace-evening', reg: ['jungwon', 'haechan'], w: 'yukari' },
-    mall: { n: 'Paulownia Mall', bg: 'paulownia-mall-night', reg: ['jihoon', 'minji'], w: 'junpei' },
-    ramen: { n: 'Hagakure', bg: 'eqx-hagakure-ramen', reg: ['shinjiro', 'akihiko'], w: 'junpei' },
-    seaside: { n: 'Seaside park', bg: 'port-island-seaside-park-sunset', reg: ['minji', 'haechan'], w: 'hanni' },
-    shrine: { n: 'Naganaki Shrine', bg: 'naganaki-shrine-night', reg: ['jungwon', 'shinjiro'], w: 'fuuka' },
-    arcade: { n: 'Game Panic', bg: 'gamepanic-inside', reg: ['akihiko', 'jihoon'], w: 'hyein' }
+    cafe: { n: 'Café terrace', ph: 'mall', bg: 'eqx-cafe-terrace-evening', reg: ['jungwon', 'haechan'], w: 'yukari' },
+    mall: { n: 'Paulownia Mall', ph: 'mall', bg: 'paulownia-mall-night', reg: ['jihoon', 'minji'], w: 'junpei' },
+    ramen: { n: 'Hagakure', ph: 'strip', bg: 'eqx-hagakure-ramen', reg: ['shinjiro', 'akihiko'], w: 'junpei' },
+    seaside: { n: 'Seaside park', ph: 'seaside', bg: 'port-island-seaside-park-sunset', reg: ['minji', 'haechan'], w: 'hanni' },
+    shrine: { n: 'Naganaki Shrine', ph: 'shrine', bg: 'naganaki-shrine-night', reg: ['jungwon', 'shinjiro'], w: 'fuuka' },
+    arcade: { n: 'Game Panic', ph: 'mall', bg: 'gamepanic-inside', reg: ['akihiko', 'jihoon'], w: 'hyein' }
   };
   var WIT = { yukari: { n: 'Yukari', chat: 'dorm' }, junpei: { n: 'Junpei', chat: 'dorm' }, fuuka: { n: 'Fuuka', chat: 'dorm' }, hanni: { n: 'Hanni', chat: 'girls' }, hyein: { n: 'Hyein', chat: 'girls' } };
   var CHATS = { dorm: { n: 'Dorm chat', who: ['akihiko', 'shinjiro'] }, girls: { n: 'Girls', who: ['minji'] }, guest: { n: 'Guesthouse', who: ['haechan', 'jungwon', 'jihoon'] } };
@@ -192,7 +202,7 @@
   }
   function reset() {
     ORDER.forEach(function (id) { H[id] = H[id] || { c: 0, knows: false }; });
-    F.classList.remove('caught', 'peeked', 'phoneup', 'rivals');
+    F.classList.remove('caught', 'peeked', 'phoneup', 'rivals'); cgShow(null);
     var p = PL[place], d = R[date];
     document.getElementById('bgi').src = P + 'bg/' + p.bg + '.webp';
     document.getElementById('pName').textContent = p.n;
@@ -209,12 +219,15 @@
       F.classList.add('caught');
       var rv = (o === 'haechan' && date === 'akihiko') || (o === 'akihiko' && date === 'haechan');
       F.classList.toggle('rivals', rv);
-      say(ro.n, rv ? (o === 'haechan' ? 'Sanada. Of course it’s you.' : 'Haechan. Round two, then.') : (ro.n + ' stops in the doorway. Sees you. Sees who you’re with.'), [
+      var arrive = rv ? (o === 'haechan' ? 'Sanada. Of course it’s you.' : 'Haechan. Round two, then.') : (ro.n + ' stops in the doorway. Sees you. Sees who you’re with.');
+      // the game: the CG from the arrival line until the four choices, only at the place it's drawn at
+      if (CAUGHT[o] === PL[place].ph) { cgShow('eqx-seen-caught-' + o); say(ro.n, arrive, [{ t: '…', go: function () { cgShow(null); choices(); } }]); } else choices();
+      function choices() { say(ro.n, arrive, [
         { t: 'Introduce them.', go: function () { if (!open) crack(o, 1); else bump(o); H[o].knows = true; after(o, open ? ro.cool : ro.polite); } },
         { t: '(Wave and keep going.)', go: function () { crack(o, open ? 0 : 1); after(o, open ? ro.cool : ro.hurt); } },
         { t: '(Let go of ' + d.n + '’s hand.)', go: function () { H[o].knows = true; crack(date, 1); paintHearts(); after(date, d.letgo, true); } },
         { t: '(Hold on tighter.)', go: function () { crack(o, open ? 0 : 2); after(o, open ? ro.cool : ro.hurt); } }
-      ]);
+      ]); }
     } }]);
   }
   function after(id, line, narr) {
@@ -248,8 +261,8 @@
           if (!open) crack(x, x === 'haechan' ? 1 : 1); add(x, R[x].n, open ? R[x].textCool : R[x].textHurt); });
         return 'The morning texts.'; }
     ];
-    function add(id, n, t, photo) { var el = document.createElement('div'); el.className = 'msg' + (id ? '' : ' sys') + (photo ? ' photo' : '');
-      el.innerHTML = id ? '<i style="background-image:url(' + face(id, 'neutral') + ')"></i><div><small>' + n + '</small>' + t + '</div>' : '<div>' + t + '</div>'; m.appendChild(el); }
+    function add(id, n, t, photo) { var el = document.createElement('div'); el.className = 'msg' + (id ? '' : ' sys') + (photo ? ' photo art' : '');
+      el.innerHTML = id ? '<i style="background-image:url(' + face(id, 'neutral') + ')"></i><div><small>' + n + '</small>' + t + (photo ? '<img class="pic" alt="" src="' + P + 'game/art/texts/equinox/seen-' + p.ph + '.webp">' : '') + '</div>' : '<div>' + t + '</div>'; m.appendChild(el); }
     function next() { var line = steps[step++](); paintHearts();
       if (step < steps.length) say('', line, [{ t: 'Next', go: next }]);
       else say('', line + ' Nothing she can do about it now but answer.', [{ t: 'Another date', go: function () { step = 0; reset(); } }, { t: 'Mend the cracks (a hangout each)', alt: true, go: function () { step = 0; F.classList.remove('phoneup'); mend(); } }]); }

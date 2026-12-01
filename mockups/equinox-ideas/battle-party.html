@@ -14,6 +14,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
+<!-- Dec 1: Kat's battle revamp art (EQUINOX-ART-TODO 64 / 65) and the demos' shared loader for it (revamp-art.js) -->
+<script src="../../assets/femc/equinox/battle/art/revamp/index.js?v=1"></script>
+<script src="revamp-art.js?v=1"></script>
 <style>
 .bg { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eq-well-5.webp) center / cover; filter: brightness(.34) saturate(.7); }
 .foe { position: absolute; z-index: 3; left: 30cqw; top: 14cqh; height: 52cqh; width: auto; filter: drop-shadow(0 0 2cqh rgba(215, 16, 44, .4)); }
@@ -117,6 +120,12 @@
   .ail { width: 3cqh; height: 3cqh; }
 }
 @media (prefers-reduced-motion: reduce) { .lc .bleed i { display: none !important; } .la .pm.low, .lb .pm.low .ring .hp { animation: none; } }
+/* Dec 1: Kat's black-and-white cut-out heads (64P) in every look, and her DANGER tag (64Q) on a member at low HP */
+.face img.hd { position: absolute; left: 4%; top: 6%; width: 92%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.pm .dz { position: absolute; z-index: 3; pointer-events: none; height: 5cqh; width: auto; left: 50%; top: -3.4cqh; transform: translateX(-50%) rotate(-6deg) scale(0); transition: transform .25s var(--spring); }
+.pm.low .dz { transform: translateX(-50%) rotate(-6deg) scale(1); }
+.la .pm .dz { left: 6cqh; top: -2.6cqh; }
+.lc .pm .dz { display: none; }
 </style>
 </head>
 <body>
@@ -125,6 +134,7 @@
   <span class="kick">Equinox · demo 146 · battle</span>
   <h1>The party <span>cards</span></h1>
   <p>How the party's HP, SP and status sit on the edge of the fight. The P3 Reload panels, the P5 rings, and Equinox's own: four torn tarot cards, HP a red thread that frays, SP a little clock that loses its ticks.</p>
+  <p class="nowart"><strong>Now with your art:</strong> every look shows the party as your black-and-white cut-out heads, and in A and B a member at low HP gets your DANGER tag. The panels, rings, tarot cards and ailment icons are still drawn (your little clock head frame, 65A2, waits on your pick of try 1 or 2: it's in demo 161).</p>
 </header>
 <main class="wrap">
   <div class="frame" id="F">
@@ -181,8 +191,10 @@
   var $ = function (id) { return document.getElementById(id); }, F = $('F');
   function fresh() { st = PARTY.map(function (p) { return { hp: p.hp, sp: p.sp, down: false, ail: null }; }); }
   function log(t) { $('log').innerHTML = t; }
-  function face(p) { return '<span class="face"><img src="' + P + p.id + '-equinox/serious.webp" alt=""></span>'; }
-  function ails() { return '<span class="ails"></span>'; }
+  // Dec 1: Kat's revamp art (revamp-art.js): the B&W heads and the DANGER tag
+  var XA = window.EQXArt || { ok: false };
+  function face(p) { return '<span class="face">' + (XA.ok && XA.hasHead(p.id) ? '<img class="hd" src="' + XA.head(p.id) + '" alt="">' : '<img src="' + P + p.id + '-equinox/serious.webp" alt="">') + '</span>'; }
+  function ails() { return '<span class="ails"></span>' + (XA.ok && XA.hasUI('danger') ? XA.uiImg('danger', 'dz', 'Danger') : ''); }
   function build() {
     var h = '';
     if (look === 'a') {

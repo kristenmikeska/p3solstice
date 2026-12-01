@@ -15,6 +15,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
+<!-- Dec 1: Kat's battle revamp art (EQUINOX-ART-TODO 64 / 65) and the demos' shared loader for it (revamp-art.js) -->
+<script src="../../assets/femc/equinox/battle/art/revamp/index.js?v=1"></script>
+<script src="revamp-art.js?v=1"></script>
 <style>
 .frame:focus-visible { outline: 2px solid var(--red2); outline-offset: 3px; }
 .stage { position: absolute; inset: 0; }
@@ -162,6 +165,21 @@
   .log { font-size: 1.7cqh; } .again { bottom: 22cqh; }
 }
 @media (prefers-reduced-motion: reduce) { .cloud, .cloud .pk, .cloud .st, .blk { animation: none !important; } .sil { display: none; } }
+/* Dec 1 (html.xa = Kat's revamp art loaded): Solar's big fighter (65B), the DOWN tags (64Q), the black-and-white heads (64P),
+   B's prompt on the All-Out plate (64S), her new frames for the finish cards and B's silhouettes */
+html.xa .sol { background: none; }
+.sol .xa-box { position: absolute; left: 0; right: 0; bottom: 0; height: 96%; }
+html.xa .downs b { width: 11cqh; height: 5.4cqh; padding: 0; font-size: 0; background: url(../../assets/femc/equinox/battle/art/revamp/ui/down.webp) center / contain no-repeat; }
+.pm img.hd, .cloud .pk img.hd { object-fit: contain; object-position: 50% 100%; }
+.lB .ask img.aoplate { position: absolute; left: 50%; top: 40%; width: min(82cqw, 140cqh); height: auto; transform: translate(-50%, -50%) rotate(-4deg); filter: drop-shadow(1cqh 1cqh 0 var(--ink)); }
+.lB .ask img.face.hd { object-fit: contain; object-position: 50% 100%; border-radius: 0; }
+html.xa .lB .ask h2 { top: 30%; }
+html.xa .lB .ask small { top: 47%; color: var(--ink); font-weight: 700; }
+html.xa .lB .ask .opts { top: 66%; }
+html.xa .finA .pz { background-image: url(../../assets/femc/equinox/battle/art/revamp/fighters/solar/moves-4.webp); }
+html.xa .finB .pz { background-image: url(../../assets/femc/equinox/battle/art/revamp/fighters/solar/attack-3.webp); }
+html.xa .finC .pz { background-image: url(../../assets/femc/equinox/battle/art/revamp/fighters/solar/moves-4.webp); scale: -1 1; }
+.sil.flip { scale: -1 1; }
 </style>
 </head>
 <body>
@@ -170,6 +188,7 @@
   <span class="kick">Equinox · demo 144 · battle</span>
   <h1>All-<span>Out</span></h1>
   <p>Every Shadow is down. The hold-up prompt asks: go All-Out, or not yet (keep the extra turn). Then the brawl and the finish card, three ways. Arrow keys + Enter work on the prompt.</p>
+  <p class="nowart"><strong>Now with your art:</strong> Solar is your new big fighter, the downed Shadows wear your DOWN tags, and the party row and A's dust cloud use your black-and-white heads. In B the hold-up asks on your All-Out plate with Solar's head, the silhouettes are everyone's new Attack frames, and every finish card shows her new victory or strike frame. Still drawn: the dust cloud, the red thread, the scissors and the TIME'S UP stamp.</p>
 </header>
 <main class="wrap">
   <div class="frame lA" id="F" tabindex="0" aria-label="All-Out Attack scene (arrow keys and Enter on the prompt)">
@@ -218,19 +237,25 @@
   var RM = matchMedia('(prefers-reduced-motion: reduce)');
   var P = '../../assets/femc/portraits/', PO = '../../assets/femc/battle/art/poses/';
   var PARTY = [['solar', 'Solar'], ['haechan', 'Haechan'], ['jungwon', 'Jungwon'], ['minji', 'Minji']];
+  // Dec 1: Kat's revamp art (revamp-art.js)
+  var XA = window.EQXArt || { ok: false };
+  if (XA.ok) document.documentElement.classList.add('xa');
+  if (XA.ok && XA.info('solar')) { var bx = document.createElement('div'); bx.className = 'xa-box'; $('sol').appendChild(bx); XA.fighter(bx, 'solar', { face: 'right', alt: 'Solar' }); }
+  function headTag(id) { return XA.ok && XA.hasHead(id) ? '<img class="hd" alt="" src="' + XA.head(id) + '">' : '<img alt="" src="' + P + id + '-equinox/serious.webp">'; }
   var look = 'A', sel = 0, state = 'ask', run = 0, shk = null;
   function wait(ms) { var me = run; return new Promise(function (ok, no) { setTimeout(function () { if (me === run) ok(); }, RM.matches ? Math.min(ms, 350) : ms); }); }
   function log(t) { $('log').innerHTML = t; }
   function flash(red) { var f = $('fl'); f.className = 'flash' + (red ? ' red' : ''); void f.offsetWidth; f.classList.add('go'); }
   function shake() { if (RM.matches) return; var s = $('stage'); s.classList.remove('shake'); void s.offsetWidth; s.classList.add('shake'); }
   function party(om) {
-    $('party').innerHTML = PARTY.map(function (p, i) { return '<div class="pm' + (om && i === 0 ? ' om1' : '') + '"><img alt="" src="' + P + p[0] + '-equinox/serious.webp"><b>' + p[1] + '</b><span class="om">1 More</span></div>'; }).join('');
+    $('party').innerHTML = PARTY.map(function (p, i) { return '<div class="pm' + (om && i === 0 ? ' om1' : '') + '">' + headTag(p[0]) + '<b>' + p[1] + '</b><span class="om">1 More</span></div>'; }).join('');
   }
   var OPT = { A: ['Go!', 'Not yet'], B: ['All out!', 'Not yet'], C: ['Pull it tight', 'Not yet'] };
   function ask() {
     state = 'ask'; sel = 0; $('askAgain').classList.remove('on');
     var a = $('ask'), h = '';
     if (look === 'A') h = '<img class="face" alt="" src="' + P + 'solar-equinox/serious.webp"><h2>All-Out Attack?</h2><small>Every Shadow is down.</small>';
+    else if (look === 'B' && XA.ok && XA.hasUI('allout')) h = XA.uiImg('allout', 'aoplate') + (XA.hasHead('solar') ? '<img class="face hd" alt="" src="' + XA.head('solar') + '">' : '') + '<h2>Hold up!</h2><small>They\'re all down. Finish it?</small>';
     else if (look === 'B') h = '<i class="burst"></i><img class="face" alt="" src="' + P + 'solar-equinox/serious.webp"><h2>Hold up!</h2><small>They\'re all down. Finish it?</small>';
     else h = '<h2>Every one of them is <span>down</span></h2><small>Pull the thread?</small>';
     h += '<div class="opts">' + OPT[look].map(function (o, i) { return '<button type="button" class="' + (look === 'A' ? 'pick' : '') + '" data-o="' + i + '"><b>' + o + '</b></button>'; }).join('') + '</div>';
@@ -267,7 +292,7 @@
   function brawlA() {
     var puffs = '', p = [[10, 30, 40], [34, 12, 46], [58, 26, 40], [20, 50, 44], [50, 48, 48], [72, 44, 34], [2, 56, 30], [80, 18, 26]];
     p.forEach(function (q) { puffs += '<i style="left:' + q[0] + '%;top:' + q[1] + '%;width:' + q[2] + '%;aspect-ratio:1"></i>'; });
-    var pk = [[4, 20], [86, 30], [40, -8], [70, 78]].map(function (q, i) { return '<span class="pk" style="left:' + q[0] + '%;top:' + q[1] + '%;animation-delay:' + (i * .12) + 's"><img alt="" src="' + P + PARTY[i][0] + '-equinox/serious.webp"></span>'; }).join('');
+    var pk = [[4, 20], [86, 30], [40, -8], [70, 78]].map(function (q, i) { return '<span class="pk" style="left:' + q[0] + '%;top:' + q[1] + '%;animation-delay:' + (i * .12) + 's">' + headTag(PARTY[i][0]) + '</span>'; }).join('');
     var st = [[0, 10], [96, 60], [30, 92], [64, -4], [90, 6]].map(function (q, i) { return '<b class="st" style="left:' + q[0] + '%;top:' + q[1] + '%;animation-delay:' + (i * .07) + 's"></b>'; }).join('');
     $('fx').innerHTML = '<div class="cloud">' + puffs + pk + st + '</div>';
     $('foes').style.opacity = 0; $('sol').style.opacity = 0;
@@ -276,7 +301,10 @@
   }
   function brawlB() {
     var h = '<i class="blk"></i>', who = ['haechan', 'jungwon', 'minji', 'solar'];
-    who.forEach(function (w, i) { h += '<i class="sil" style="left:0;animation-delay:' + (i * .35) + 's;background-image:url(' + PO + w + '-pose-2.webp)"></i>'; });
+    who.forEach(function (w, i) {
+      var big = XA.ok && XA.info(w), src = big ? XA.frame(w, 'attack', 3) : PO + w + '-pose-2.webp';
+      h += '<i class="sil' + (big && XA.drawn[w] === 'left' ? ' flip' : '') + '" style="left:0;animation-delay:' + (i * .35) + 's;background-image:url(' + src + ')"></i>';
+    });
     [-14, 18, -30, 8].forEach(function (a, i) { h += '<i class="cut" style="top:' + (24 + i * 14) + 'cqh;--a:' + a + 'deg;animation-delay:' + (.2 + i * .35) + 's"></i>'; });
     $('fx').innerHTML = h; clearInterval(shk); shk = setInterval(shake, 350);
     return wait(1800).then(function () {

@@ -25,6 +25,8 @@
 <link rel="stylesheet" href="trip.css?v=1">
 <style>
 /* snow over everything */
+.cgl { position: absolute; inset: 0; z-index: 12; background: center / cover no-repeat; opacity: 0; transition: opacity .8s; pointer-events: none; }
+.cgl.on { opacity: 1; }
 .snow { position: absolute; inset: 0; z-index: 8; pointer-events: none; overflow: hidden; }
 .snow i { position: absolute; top: -4%; width: .6cqh; height: .6cqh; border-radius: 50%; background: var(--bone); opacity: .7; animation: snowf linear infinite; }
 @keyframes snowf { to { transform: translate(4cqw, 110cqh); } }
@@ -91,11 +93,12 @@
   <span class="kick">Equinox · demo 104 · trips and special events</span>
   <h1>The hot-spring <span>inn</span></h1>
   <p>A long weekend snowed in at an old inn in the mountains. Yukata, table tennis after the bath, everyone's slippers in a heap at midnight, snow lanterns along the river. Rarely, the inn remembers Solar from a visit she never made.</p>
+  <p class="nowart"><strong>Now with your art:</strong> the gorge, game room, outdoor bath, genkan, lantern path, snow hut and front desk are your paintings, and sitting in the hut with Haechan shows your CG.</p>
 </header>
 <main class="wrap">
   <div class="frame" id="F" tabindex="0" aria-label="The hot-spring inn. Click to play.">
     <div class="hint2 dyn" id="go">Take the bus up the mountain<small>Click · Enter</small></div>
-    <div class="artnote">Kat’s art: the inn by day and night, the street, the foot bath, the garden. Art to make: the gorge, the game room, the baths, the genkan, the lantern path, the hut, the front desk, the CGs and the yukata sheets</div>
+    <div class="artnote">Kat’s art: the inn, the street, the foot bath, the garden, the gorge, the game room, the outdoor bath, the genkan, the lantern path, the hut, the front desk and the hut with Haechan. Art to make: the other CGs, the red rooms and the yukata sheets</div>
     <i class="vig"></i><i class="grain"></i>
   </div>
   <div class="ctrl" id="ph"><span class="lbl">Part</span>
@@ -118,7 +121,7 @@
   </div>
   <div>
     <h2>What it would take</h2>
-    <p class="art"><strong>In (art batch 211, Nov 30):</strong> the inn by day and by night, the old street, the foot bath and the snow garden (5 of EQUINOX-ART-TODO 56C’s 58). <strong>Still to make:</strong> 53 of 56C’s pictures: the gorge, the game room, the guest room, the genkan and the bath corridor (each with its rare red version), the outdoor bath, the lantern path, the snow hut, the front desk; the ten CGs (the hut with each pick, table tennis, coffee milk, the slippers, the soaked slippers, the guest book); the 24 yukata sheets; the table-tennis kit, the slippers, the inn things, the snow-lantern and wet-print effects; the guest-book page, the title card and the planner icons.</p>
+    <p class="art"><strong>In (art batches 211 and 214):</strong> the inn by day and by night, the old street, the foot bath, the snow garden, the gorge, the game room, the guest room, the genkan, the bath corridor, the outdoor bath, the lantern path, the snow hut, the front desk and the hut CG with Haechan (15 of EQUINOX-ART-TODO 56C’s 58). <strong>Still to make:</strong> the rare red versions of the rooms; the other CGs (the hut with the other picks, table tennis, coffee milk, the slippers, the soaked slippers, the guest book); the 24 yukata sheets; the table-tennis kit, the slippers, the inn things, the snow-lantern and wet-print effects; the guest-book page, the title card and the planner icons.</p>
     <p><strong>Code: medium.</strong> A three-day `trips` entry with its planner; table tennis (small), the rack (small), lantern lines as data. The guest-book page is a picture plus Solar's own name drawn in.</p>
     <div class="ask"><strong>Questions for Kat</strong><br>1. February (closer to the end, sadder) or the winter break?<br>2. Should the yukata be an outfit Solar keeps after the trip (Wardrobe)?<br>3. The guest book: one rare beat, or a thread that comes back at the end of the year?</div>
   </div>
@@ -128,6 +131,12 @@
 (function () {
   var F = document.getElementById('F'), eer = false, phase = 0, plan = [], foe = 'akihiko';
   Trip.init(F);
+  // a CG over the backdrop (under the talk box); cg(null) fades it out (same as the beach demo)
+  function cg(name) {
+    var old = F.querySelector('.cgl'); if (old) { old.classList.remove('on'); setTimeout(function () { old.remove(); }, 800); }
+    if (!name) return;
+    var c = Trip.dyn(F, 'cgl'); c.style.backgroundImage = 'url(../../assets/femc/cg/' + name + '.webp)'; void c.offsetWidth; c.classList.add('on');
+  }
   function snow() { var s = Trip.dyn(F, 'snow'); var h = ''; for (var i = 0; i < 46; i++) h += '<i style="left:' + (Math.random() * 100) + '%;animation-duration:' + (4 + Math.random() * 5).toFixed(1) + 's;animation-delay:-' + (Math.random() * 8).toFixed(1) + 's;opacity:' + (.3 + Math.random() * .6).toFixed(2) + '"></i>'; s.innerHTML = h; }
   var PLAN = { title: 'The inn · <span>day plan</span>', sub: '2/11 – 2/13 · snowed in', slots: [
     { k: 'Day 1 · Afternoon', q: 'Snow on everything. Where first?', places: [
@@ -145,15 +154,15 @@
         aigis: 'Aigis stands in the falling snow until she is a little white. “It is very quiet,” she says. “I like it.”',
         koromaru: 'Koromaru discovers snow can be bitten. He bites all of it.', _: '' } } ] },
     { k: 'Day 2 · Morning', q: 'Breakfast, then the morning.', places: [
-      { n: 'The gorge walk', s: 'a frozen waterfall', bg: 'eqx-shrine-steps-snow', who: ['akihiko', 'haechan', 'yunjin'], lines: {
+      { n: 'The gorge walk', s: 'a frozen waterfall', bg: 'eqx-trip-onsen-gorge', who: ['akihiko', 'haechan', 'yunjin'], lines: {
         akihiko: 'Akihiko jogs the whole gorge and back. Twice. He brings her a hot can from the top.',
         haechan: 'At the frozen waterfall he takes her photo, and then hands her the camera and stands very still for his.',
         yunjin: 'Yunjin sings at the frozen waterfall to hear it echo. It echoes. She sings louder.', _: '' } },
-      { n: 'Game room', s: 'old cabinets, a claw machine', bg: 'eqx-gamepanic-inside', who: ['junpei', 'jihoon', 'hanni'], m: 'happy', lines: {
+      { n: 'Game room', s: 'old cabinets, a claw machine', bg: 'eqx-trip-onsen-gameroom', who: ['junpei', 'jihoon', 'hanni'], m: 'happy', lines: {
         junpei: 'Junpei finds a fighting game from 1994 and beats her eleven times. Then she wins once, and he talks about it all day.',
         jihoon: 'Jihoon wins her a stuffed snow monkey from the claw machine on the first try and acts like that’s normal.',
         hanni: 'Hanni and Solar get the high score on the shooting game and sign it HANSOL.', _: '' } },
-      { n: 'Back to the bath', s: 'the outdoor one, nobody else up', bg: 'eqx-sento-women', who: ['mitsuru', 'yukari', 'minji'], m: 'neutral', lines: {
+      { n: 'Back to the bath', s: 'the outdoor one, nobody else up', bg: 'eqx-trip-onsen-bath-outside', who: ['mitsuru', 'yukari', 'minji'], m: 'neutral', lines: {
         mitsuru: 'Mitsuru talks, for once, about nothing at all. The snow comes down into the water and melts before it lands.',
         yukari: 'Yukari and Solar float on their backs and count the snowflakes until they lose count.',
         minji: 'Minji falls asleep in the water and Solar holds her elbow so she doesn’t slide under.', _: '' } } ] }
@@ -180,7 +189,7 @@
   // ── 2 · table tennis ──
   var FOES = { junpei: { miss: .18, sp: .85, n: 'wild' }, akihiko: { miss: .07, sp: 1.15, n: 'fast' }, mitsuru: { miss: .05, sp: 1, n: 'exact' } };
   function pong() {
-    Trip.setBg(F, 'eqx-iwatodaidorm-livingroom-night-winter', 'brightness(.35) sepia(.4) hue-rotate(-25deg)');
+    Trip.setBg(F, 'eqx-trip-onsen-gameroom', 'brightness(.55)');
     var pick = ['junpei', 'akihiko', 'mitsuru'].map(function (w) { return { t: Trip.NAMES[w] + ' (' + FOES[w].n + ')', fn: function () { foe = w; } }; });
     Trip.scene(F, [{ t: 'After the bath, in borrowed yukata. The game room has one table with a sagging net and three paddles. Who does Solar challenge?', pick: pick }], function () {
       Trip.card(F, { k: 'First to five', t: 'Table <span>tennis</span>', p: 'Move the paddle with the mouse or ← →. Click or Space just as the ball reaches you: smash.' }, playPong, 2600);
@@ -245,7 +254,7 @@
   var GOT = { solar: 'Hers. She puts them on, finally, and her feet stop freezing.', hanni: 'Mine! Thank you! I was going to wear Junpei’s, and nobody wants that.', hyein: 'Those are mine, I drew the flower on them, I was bored.',
     minji: 'Mine. Thanks.', haechan: 'Mine. You knew which were mine without looking. That’s cute.', junpei: 'MY SLIPPERS. My babies. Where were you.' };
   function slippers() {
-    Trip.setBg(F, 'eqx-oka-front-hall-night', 'brightness(.4) sepia(.5) hue-rotate(-25deg) saturate(.7)');
+    Trip.setBg(F, 'eqx-trip-onsen-genkan', 'brightness(.5)');
     Trip.card(F, { k: 'Midnight · the genkan', t: 'Match the <span>pairs</span>', p: 'Flip two cubbies at a time. Find each pair and put them back.' }, playRack, 2200);
   }
   function playRack() {
@@ -314,7 +323,7 @@
   // ── 4 · snow lanterns ──
   var HUT = {
     haechan: [{ who: 'haechan', m: 'neutral', t: 'It’s smaller in here than it looked.' }, { who: 'solar', m: 'happy', t: 'You picked it.' },
-      { who: 'haechan', m: 'smirk', t: 'I know. I’m very smart.' }, { t: 'The candle makes the snow walls glow red-gold. Their breath goes up together. He puts her hands inside his coat to warm them and doesn’t say anything about it.' }],
+      { who: 'haechan', m: 'smirk', t: 'I know. I’m very smart.' }, function () { cg('eqx-trip-onsen-hut-haechan'); }, { stand: null, t: 'The candle makes the snow walls glow red-gold. Their breath goes up together. He puts her hands inside his coat to warm them and doesn’t say anything about it.' }],
     jungwon: [{ who: 'jungwon', m: 'happy', t: 'Do you think whoever made these sat in them? After?' },
       { t: 'They sit until the candle is half gone, talking about who made it, and who sat in it, and whether in a hundred years someone will sit where they’re sitting.' }],
     minji: [{ who: 'minji', m: 'neutral', t: 'Don’t talk. Just for a minute.' }, { t: 'They don’t talk. Snow falls off the river trees in soft heaps. It’s the best minute of the trip.' }],
@@ -322,10 +331,10 @@
     akihiko: [{ who: 'akihiko', m: 'neutral', t: 'It’s warmer in here than outside. Physics. Insulation.' }, { t: 'He explains insulation for a while, and she lets him, because his voice is warm too.' }]
   };
   function lanterns() {
-    Trip.setBg(F, 'eqx-iwatodai-riverside-night-snow'); snow();
-    var pick = ['haechan', 'jungwon', 'minji', 'hanni', 'akihiko'].map(function (w) { return { t: Trip.NAMES[w], go: [{ stand: { id: w, m: 'happy' } }].concat(HUT[w]) }; });
-    var L = [{ k: 'Day 2 · 8 p.m.', t: 'Hundreds of little snow huts along the river, a candle in each. There’s room for two inside. Who does she sit with?', pick: pick }, { stand: null },
-      { bg: 'eqx-kirijo-guesthouse-lobby', filter: 'brightness(.6) sepia(.3)', k: 'Day 3 · check-out', t: 'At the front desk, the old woman turns the guest book round. Everyone signs. Solar signs last.' },
+    Trip.setBg(F, 'eqx-trip-onsen-lanternpath'); snow();
+    var pick = ['haechan', 'jungwon', 'minji', 'hanni', 'akihiko'].map(function (w) { return { t: Trip.NAMES[w], go: [{ bg: 'eqx-trip-onsen-hut', stand: { id: w, m: 'happy' } }].concat(HUT[w]) }; });
+    var L = [{ k: 'Day 2 · 8 p.m.', t: 'Hundreds of little snow huts along the river, a candle in each. There’s room for two inside. Who does she sit with?', pick: pick }, function () { cg(null); }, { stand: null },
+      { bg: 'eqx-trip-onsen-frontdesk', k: 'Day 3 · check-out', t: 'At the front desk, the old woman turns the guest book round. Everyone signs. Solar signs last.' },
       function () {
         var bk = Trip.dyn(F, 'book');
         var rows = [['Mitsuru Kirijo', 'party of 16'], ['Yukari Takeba', ''], ['Haechan', '“the good room pls”']];

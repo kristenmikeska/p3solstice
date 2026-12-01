@@ -13,6 +13,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
+<!-- Dec 1: Kat's battle revamp art (EQUINOX-ART-TODO 64 / 65) and the demos' shared loader for it (revamp-art.js) -->
+<script src="../../assets/femc/equinox/battle/art/revamp/index.js?v=1"></script>
+<script src="revamp-art.js?v=1"></script>
 <style>
 .stage { position: absolute; inset: 0; }
 .bg { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eq-well-6.webp) center / cover; filter: brightness(.34) saturate(.7); }
@@ -98,6 +101,18 @@
   .downA, .dizzy { left: 62cqw; } .dizzy { width: 36cqw; } .log { font-size: 1.7cqh; } .om { font-size: 4cqh; }
 }
 @media (prefers-reduced-motion: reduce) { .dizzy i { animation: none; } }
+/* Dec 1: Kat's revamp art: Solar's big fighter (65B), the WEAK / CRITICAL / DOWN tags (64Q) in A and B, 1 MORE (64O) */
+.sol.art { background: none !important; }
+.sol .xa-box { position: absolute; left: 0; right: 0; bottom: 0; height: 96%; }
+.wA img.tag { display: block; height: 15cqh; width: auto; filter: drop-shadow(.6cqh .6cqh 0 var(--ink)); }
+.wA.crit img.tag { height: 16cqh; }
+.wB.art { width: auto; height: auto; }
+.wB.art img.tag { display: block; height: 19cqh; width: auto; transform: rotate(4deg); filter: drop-shadow(.8cqh .8cqh 0 var(--ink)); }
+.wB.art .n { right: -4cqh; bottom: -8cqh; }
+.downA img.tag, .dizzy img.tag { display: block; height: 9cqh; width: auto; filter: drop-shadow(.5cqh .5cqh 0 var(--ink)); }
+.dizzy img.tag { position: absolute; left: 50%; top: -10cqh; transform: translateX(-50%) rotate(6deg); }
+.om.art { padding: 0; background: none; clip-path: none; }
+.om.art img { display: block; height: 22cqh; width: auto; }
 </style>
 </head>
 <body>
@@ -106,6 +121,7 @@
   <span class="kick">Equinox · demo 143 · battle</span>
   <h1>Weak<span>!</span></h1>
   <p>What a hit says when it lands: weakness, critical, resist, null, drain or miss, and the Down state a weakness or critical leaves behind. Three looks; press a result to see it.</p>
+  <p class="nowart"><strong>Now with your art:</strong> Solar is your new big fighter (her swing for Critical and Miss, the Evoker for spells). In A and B, Weak and Critical are your WEAK and CRITICAL tags and a downed Shadow wears your DOWN tag. The extra turn is your 1 MORE. Still drawn: Resist, Null, Drain and Miss, and all of C (the cracked glass and red thread).</p>
 </header>
 <main class="wrap">
   <div class="frame lA" id="F">
@@ -160,7 +176,17 @@
     miss: { w: 'Miss', n: 0, sm: 1, line: 'Solar\'s swing goes wide.' }
   };
   function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
-  function pose(n) { $('sol').style.backgroundImage = 'url(' + PO + 'solar-' + n + '.webp)'; }
+  // Dec 1: Kat's revamp art (revamp-art.js): Solar's big fighter, facing the Shadow; the tags as cut pieces where they exist
+  var XA = window.EQXArt || { ok: false }, FIG = null;
+  if (XA.ok && XA.info('solar')) { $('sol').classList.add('art'); var bx = document.createElement('div'); bx.className = 'xa-box'; $('sol').appendChild(bx); FIG = XA.fighter(bx, 'solar', { face: 'right', alt: 'Solar' }); }
+  if (XA.ok && XA.hasUI('onemore')) { $('om').classList.add('art'); $('om').innerHTML = XA.uiImg('onemore', '', '1 More!'); }
+  function tag(key) { var n = { weak: 'weak', crit: 'critical', down: 'down' }[key]; return n && XA.ok && XA.hasUI(n) ? XA.uiImg(n, 'tag', key) : ''; }
+  function pose(n) {
+    if (!FIG) { $('sol').style.backgroundImage = 'url(' + PO + 'solar-' + n + '.webp)'; return; }
+    if (n === 'pose-2') FIG.seq([['attack', 1], ['attack', 2], ['attack', 3], ['attack', 4]], 110, 'hold');
+    else if (n === 'pose2-0') FIG.seq([['persona', 1], ['persona', 2], ['persona', 3], ['persona', 4]], 110, 'hold');
+    else FIG.idle();
+  }
   function log(t) { $('log').innerHTML = t; }
   function flash(red) { var f = $('fl'); f.className = 'flash' + (red ? ' red' : ''); void f.offsetWidth; f.classList.add('go'); }
   function shake() { if (RM.matches) return; var s = $('stage'); s.classList.remove('shake'); void s.offsetWidth; s.classList.add('shake'); }
@@ -168,8 +194,8 @@
     $('foe').classList.toggle('down', down);
     var d = $('downfx');
     if (!down) { d.innerHTML = ''; return; }
-    if (look === 'A') d.innerHTML = '<div class="downA"><span class="pick on"><b>Down</b></span></div>';
-    else if (look === 'B') d.innerHTML = '<div class="dizzy"><i></i><i></i><b>Down!</b></div>';
+    if (look === 'A') d.innerHTML = '<div class="downA">' + (tag('down') || '<span class="pick on"><b>Down</b></span>') + '</div>';
+    else if (look === 'B') d.innerHTML = '<div class="dizzy"><i></i><i></i>' + (tag('down') || '<b>Down!</b>') + '</div>';
     else d.innerHTML = thread();
   }
   // C: red thread over the Shadow, pinned to the floor at both sides (viewBox in % of the frame)
@@ -198,7 +224,9 @@
   function popup(r, key) {
     var fx = $('fx'), n = r.n ? (key === 'drain' ? '+' + r.n : r.n) : '', h = '';
     if (look === 'A') {
-      h = '<div class="wA ' + (r.sm ? 'sm ' : '') + (key === 'crit' ? 'crit' : '') + '"><span class="pick on"><b>' + r.w + (r.sm ? '' : '!') + '</b></span>' + (n !== '' ? '<span class="n">' + n + '</span>' : '') + '</div>';
+      h = '<div class="wA ' + (r.sm ? 'sm ' : '') + (key === 'crit' ? 'crit' : '') + '">' + (tag(key) || '<span class="pick on"><b>' + r.w + (r.sm ? '' : '!') + '</b></span>') + (n !== '' ? '<span class="n">' + n + '</span>' : '') + '</div>';
+    } else if (look === 'B' && tag(key)) {
+      h = '<div class="wB art">' + tag(key) + (n !== '' ? '<span class="n">' + n + '</span>' : '') + '</div>';
     } else if (look === 'B') {
       var fill = key === 'weak' || key === 'crit' ? 'var(--red)' : key === 'drain' ? 'var(--crim)' : 'var(--ink)';
       h = '<div class="wB' + (r.sm ? ' sm' : '') + '"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs><pattern id="ht" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="rgba(10,3,4,.35)"/></pattern></defs>' +

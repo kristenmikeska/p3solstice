@@ -14,6 +14,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
+<!-- Dec 1: Kat's battle revamp art (EQUINOX-ART-TODO 64 / 65) and the demos' shared loader for it (revamp-art.js) -->
+<script src="../../assets/femc/equinox/battle/art/revamp/index.js?v=1"></script>
+<script src="revamp-art.js?v=1"></script>
 <style>
 .frame:focus-visible { outline: 2px solid var(--red2); outline-offset: 3px; }
 .bgi { position: absolute; inset: -2%; width: 104%; height: 104%; object-fit: cover; filter: brightness(.22) saturate(.5); }
@@ -140,6 +143,7 @@
   <span class="kick">Equinox · demo 159 · menus</span>
   <h1>The <span>party</span></h1>
   <p>The menu's Party and Equipment pages: who goes down with Solar, who waits on the bench, and what each of them is carrying. Three looks (P5X cards, tarot cards, the red-thread line-up) and "Before", today's.</p>
+  <p class="nowart"><strong>Now with your art:</strong> A's Equipment page and B's tarot cards show your new big battle fighters instead of the old frames, for everyone whose fighter is cut. The rest, the faces and the Before view are unchanged.</p>
 </header>
 <main class="wrap">
   <div class="frame" id="F" tabindex="0" aria-label="Party and Equipment. Arrow keys move, Enter picks, Q and E switch pages, Esc cancels.">
@@ -176,6 +180,9 @@
 <script>
 (function () {
   var F = document.getElementById('F'), ST = document.getElementById('stage'), P = '../../assets/femc/portraits/', PO = '../../assets/femc/equinox/art/poses/';
+  // Dec 1: Kat's new big battle fighters (EQUINOX-ART-TODO 65B, revamp-art.js) stand in for the old frames wherever they're cut
+  var XA = window.EQXArt || { ok: false };
+  function figSrc(id) { return XA.ok && XA.info(id) ? XA.frame(id, 'idle', 0) : PO + id + '-pose-0.webp'; }
   var M = {
     solar: { n: 'Solar', lv: 11, per: 'Haenim', arc: 'Fool', no: '0', hp: [131, 142], sp: [62, 88], role: 'Fire · Light · Leader', tac: 'Always Direct', st: [9, 12, 8, 10, 9], gear: ['Tomoe Naginata', 'Chain Vest', 'Garnet Ring'] },
     haechan: { n: 'Haechan', lv: 11, per: 'Dalnim', arc: 'Universe', no: 'XXI', hp: [118, 124], sp: [40, 52], role: 'Elec · Slash', tac: 'Act Freely', st: [12, 9, 8, 13, 9], gear: ['Tantō', 'Chain Vest', 'Silver Ring'] },
@@ -208,7 +215,7 @@
         var i = j + 4, m = M[id]; return '<button type="button" class="bc' + cls(i) + '" data-i="' + i + '"><img src="' + face(id) + '" alt=""><span><b>' + m.n + '</b><small>Lv ' + m.lv + ' · ' + m.per + '<br>' + m.role + '</small></span></button>';
       }).join('') + '</div>';
       var id = order[who], m = M[id];
-      return '<i class="splash"></i><div class="eqv"><div class="big"><img src="' + PO + id + '-pose-0.webp" alt=""><span class="nm">' + m.n + '</span><div class="who">' + order.slice(0, 4).map(function (o, i) { return '<button type="button" data-w="' + i + '" class="' + (i === who ? 'on' : '') + '"><img src="' + face(o) + '" alt=""></button>'; }).join('') + '</div></div><div class="gear">' +
+      return '<i class="splash"></i><div class="eqv"><div class="big"><img src="' + figSrc(id) + '" alt=""><span class="nm">' + m.n + '</span><div class="who">' + order.slice(0, 4).map(function (o, i) { return '<button type="button" data-w="' + i + '" class="' + (i === who ? 'on' : '') + '"><img src="' + face(o) + '" alt=""></button>'; }).join('') + '</div></div><div class="gear">' +
         SLOT.map(function (s, i) { return '<button type="button" class="gs' + (i === slot ? ' sel' : '') + '" data-s="' + i + '"><small>' + s + '</small><b>' + m.gear[i] + '</b><em>' + gv(m, i) + '</em></button>'; }).join('') + statRow(m, 'gstats') + '</div></div>';
     },
     b: function () {
@@ -242,7 +249,7 @@
   };
   function statRow(m, c) { return '<div class="' + c + '">' + [['HP', m.hp[1]], ['SP', m.sp[1]], ['St', m.st[0]], ['Ma', m.st[1]], ['En', m.st[2]], ['Ag', m.st[3]], ['Lu', m.st[4]]].map(function (s) { return '<span>' + s[0] + '<b>' + s[1] + '</b></span>'; }).join('') + '</div>'; }
   function tcard(id, i) {
-    var m = M[id]; return '<button type="button" class="tc' + (i >= 0 ? cls(i) : ' sel') + '" ' + (i >= 0 ? 'data-i="' + i + '"' : '') + '><span class="n">' + m.no + '</span><span class="art"><img src="' + PO + id + '-pose-0.webp" alt=""></span><b>' + m.n + '</b><span class="arc">' + m.arc + ' · ' + m.per + ' · Lv ' + m.lv + '</span>' + bars(m) + '</button>';
+    var m = M[id]; return '<button type="button" class="tc' + (i >= 0 ? cls(i) : ' sel') + '" ' + (i >= 0 ? 'data-i="' + i + '"' : '') + '><span class="n">' + m.no + '</span><span class="art"><img src="' + figSrc(id) + '" alt=""></span><b>' + m.n + '</b><span class="arc">' + m.arc + ' · ' + m.per + ' · Lv ' + m.lv + '</span>' + bars(m) + '</button>';
   }
   function paint() {
     F.classList.toggle('real', look === 'x');

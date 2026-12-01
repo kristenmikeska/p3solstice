@@ -50,6 +50,37 @@
 .shut .lid { transform: none; }
 .frame.blur .mall img { filter: brightness(.4) blur(1cqh); transform: scale(1.06); }
 .btn { position: absolute; z-index: 25; right: 2.4cqw; top: 3cqh; padding: 1.2cqh 2cqw; background: var(--red); color: var(--ink); font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
+/* K · A + the blink with Kat's art (Dec 1): a copy of the game's equinox/velvet.css inside the 16:9 frame (vh → cqh).
+   Pictures: assets/femc/equinox/art/velvet/ door-1..3, key, blink-0..2. The keyhole sits at 39.95% / 57.5% of the picture;
+   the key is --kh (30%) of its height. */
+.eqv { position: absolute; inset: 0; z-index: 10; overflow: hidden; background: #0a0304; transition: background-color .45s ease, opacity .25s ease; }
+.eqv.clear { background-color: rgba(10, 3, 4, 0); }
+.eqv-cam { position: absolute; left: 50%; top: 50%; width: max(100cqw, 177.78cqh); height: max(56.25cqw, 100cqh); transform: translate(-50%, -50%) scale(var(--z, 1));
+  transform-origin: 50% 55%; transition: transform var(--zt, 1.4s) cubic-bezier(.6, 0, .2, 1), opacity .45s ease; }
+.eqv.clear .eqv-cam { opacity: 0; }
+.eqv-cam > img.eqv-d { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s ease; }
+.eqv-cam > img.eqv-d.on { opacity: 1; }
+.eqv-cam > img.eqv-d.d1 { transition-duration: .45s; }
+.eqv-glow { position: absolute; left: 50%; top: 47%; width: 34%; height: 104%; transform: translate(-50%, -50%); opacity: 0; pointer-events: none;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(215, 16, 44, .55), rgba(143, 11, 31, .22) 55%, transparent 72%); mix-blend-mode: screen; transition: opacity .6s ease; }
+.eqv-glow.on { opacity: 1; animation: eqvPulse 1.1s ease-in-out infinite alternate; }
+@keyframes eqvPulse { to { filter: brightness(1.35); } }
+.eqv-key { position: absolute; left: 39.95%; top: 57.5%; height: var(--kh, 30%); aspect-ratio: 252 / 1000; transform-origin: 50% 100%;
+  transform: translate(-50%, -100%) translateY(-6%) rotate(0deg); opacity: 0; pointer-events: none;
+  transition: opacity .3s ease, transform .35s cubic-bezier(.2, 1.4, .4, 1); filter: drop-shadow(0 0 1.2cqh rgba(215, 16, 44, .65)); }
+.eqv-key img { display: block; width: 100%; height: 100%; }
+.eqv-key.in { opacity: 1; transform: translate(-50%, -100%) rotate(0deg); }
+.eqv-key.turn { opacity: 1; transform: translate(-50%, -100%) rotate(-90deg); transition: opacity .25s ease, transform .4s cubic-bezier(.3, 1.9, .45, 1); }
+.eqv-key.gone { opacity: 0; }
+.eqv-blink { position: absolute; left: 0; right: 0; top: 50%; aspect-ratio: 4 / 1; max-height: 100cqh; transform: translateY(-50%) scale(1.04); opacity: 0; pointer-events: none;
+  transition: opacity .3s ease, transform 2.2s cubic-bezier(.2, .6, .3, 1);
+  -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent); }
+.eqv-blink.on { opacity: 1; transform: translateY(-50%) scale(1); }
+.eqv-blink img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .12s linear; }
+.eqv-blink img.on { opacity: 1; }
+.eqv.hold .eqv-key { opacity: 1; transform: translate(-50%, -100%) rotate(0deg); }
+@media (prefers-reduced-motion: reduce) { .eqv-cam { transform: translate(-50%, -50%); } .eqv-glow.on { animation: none; } .eqv-key, .eqv-blink { display: none; } }
+#cKey input { accent-color: var(--red); width: 160px; vertical-align: middle; }
 /* The Velvet Room's text box, before and now (equinox/css/solstice-scene.css .gs.gs-velvet, before and after a825b3e7) */
 .vbox { position: relative; margin-top: 14px; aspect-ratio: 16 / 6; overflow: hidden; container-type: size; background: #0a0304; border: 1px solid var(--clot); }
 .vbox > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.7); }
@@ -73,6 +104,7 @@
   <span class="kick">Equinox · demo 121 · animation</span>
   <h1>Velvet <span>door</span></h1>
   <p>Walking into the Velvet Room should feel like leaving the world for a moment. Three ways in from the mall.</p>
+  <p class="nowart"><strong>Now with your art:</strong> "A + the blink" plays your door, key and eye paintings, timed and placed like the game.</p>
 </header>
 <main class="wrap">
   <div class="frame" id="F">
@@ -83,7 +115,9 @@
     <i class="vig"></i><i class="grain"></i>
   </div>
   <div class="ctrl" id="cL"><span class="lbl">Look</span>
-    <button type="button" data-v="A" aria-pressed="true">A · The door</button><button type="button" data-v="B" aria-pressed="false">B · The elevator</button><button type="button" data-v="C" aria-pressed="false">C · The blink</button></div>
+    <button type="button" data-v="K" aria-pressed="true">A + the blink · your art</button><button type="button" data-v="A" aria-pressed="false">A · The door</button><button type="button" data-v="B" aria-pressed="false">B · The elevator</button><button type="button" data-v="C" aria-pressed="false">C · The blink</button></div>
+  <div class="ctrl" id="cKey"><span class="lbl">Key size</span>
+    <input type="range" id="kh" min="18" max="42" step="1" value="30" aria-label="Key size, percent of the picture's height"> <span id="khv">30%</span> <button type="button" id="khshow">Show the key in the lock</button></div>
   <div class="vbox" id="vbox"><img alt="" src="../../assets/femc/bg/eqx-velvetroom.webp"><img class="vel" alt="Elizabeth" src="../../assets/femc/portraits/elizabeth-equinox/happy.webp">
     <span class="tag" id="vTag">Now · red</span>
     <div class="gsb"><span class="gs-name">Elizabeth</span><p class="gs-text">Welcome back. The wheel was beginning to wonder about you.</p></div></div>
@@ -95,6 +129,7 @@
     <h2>What's here</h2>
     <ul>
       <li><b class="opt">A</b><strong>The door.</strong> The camera pushes in on the mall's door, it glows red, a bone key appears and turns with a tick, the door swings in on light, and the room fades up with Elizabeth already there.</li>
+      <li><b class="opt">K</b><strong>A + the blink, your art (Dec 1).</strong> Kat's pick, with her paintings: the camera pushes in on the door, it glows, the bone key drops into the keyhole and turns, the door swings open, light floods out, Solar's eyes close against it and open in the Velvet Room. The same timings and key spot as the game. The slider tries other key sizes (the game uses 30%).</li>
       <li><b class="opt">B</b><strong>The elevator.</strong> P3's lift: closed doors, the counter climbing through floors that don't exist, bands of red light passing, then the doors part on the room.</li>
       <li><b class="opt">C</b><strong>The blink.</strong> The mall blurs, Solar's eyelids close from top and bottom, a breath of dark, they open on the room. Quiet and uncanny.</li>
       <li><b class="opt">+</b><strong>Text box: Before (blue) / Now (red).</strong> Under the demo: the Velvet Room's dialogue box as the game drew it before Nov 30 (Solstice's blue) and now (blood red). The door entrance waits for its art (section 61).</li>
@@ -111,9 +146,9 @@
 <script>
 (function () {
   var F = document.getElementById('F'), fx = document.getElementById('fx'), go = document.getElementById('go'), mallImg = F.querySelector('.mall img');
-  var RM = matchMedia('(prefers-reduced-motion: reduce)'), look = 'A', busy = false;
+  var RM = matchMedia('(prefers-reduced-motion: reduce)'), look = 'K', busy = false, kT = [];
   function wait(ms) { return new Promise(function (r) { setTimeout(r, RM.matches ? 60 : ms); }); }
-  function reset() { F.className = 'frame'; fx.className = 'fx'; fx.innerHTML = ''; mallImg.style.transform = ''; busy = false; go.textContent = 'Enter ›'; }
+  function reset() { kT.forEach(clearTimeout); kT = []; F.className = 'frame'; fx.className = 'fx'; fx.innerHTML = ''; mallImg.style.transform = ''; busy = false; go.textContent = 'Enter ›'; }
   function A() {
     fx.innerHTML = '<div class="door" id="dr"><i class="glow"></i><i class="light"></i><i class="leaf"></i><i class="key"></i></div><i class="flood" id="fd"></i>';
     var dr = document.getElementById('dr');
@@ -133,9 +168,47 @@
     F.classList.add('blur');
     return wait(600).then(function () { fx.classList.add('shut'); return wait(900); }).then(function () { F.classList.add('in'); fx.classList.remove('shut'); return wait(600); }).then(function () { fx.innerHTML = ''; });
   }
+  // K · A + the blink with Kat's art: the game's velvet.js runFull timeline (about 5.7 s), played inside the frame.
+  var VD = '../../assets/femc/equinox/art/velvet/', kh = 30;
+  function buildK() {
+    fx.innerHTML = '<div class="eqv" id="eqv" style="--kh:' + kh + '%"><div class="eqv-cam"><img class="eqv-d d1" alt="" src="' + VD + 'door-1.webp"><img class="eqv-d d2" alt="" src="' + VD + 'door-2.webp"><img class="eqv-d d3" alt="" src="' + VD + 'door-3.webp">' +
+      '<i class="eqv-glow"></i><span class="eqv-key"><img alt="" src="' + VD + 'key.webp"></span></div>' +
+      '<div class="eqv-blink"><img class="b0" alt="" src="' + VD + 'blink-0.webp"><img class="b1" alt="" src="' + VD + 'blink-1.webp"><img class="b2" alt="" src="' + VD + 'blink-2.webp"></div></div>';
+    return document.getElementById('eqv');
+  }
+  function K() {
+    var el = buildK(), $ = function (q) { return el.querySelector(q); }, cam = $('.eqv-cam');
+    function at(ms, fn) { kT.push(setTimeout(fn, ms)); }
+    function on(q, yes) { var n = $(q); if (n) n.classList.toggle('on', yes !== false); }
+    function zoom(z, t) { cam.style.setProperty('--zt', t + 'ms'); cam.style.setProperty('--z', z); }
+    function blink(i) { ['.b0', '.b1', '.b2'].forEach(function (q, j) { on(q, i === j); }); }
+    if (RM.matches) { // the game's still version: crossfades only
+      on('.d1'); at(700, function () { on('.d2'); }); at(1300, function () { on('.d3'); }); at(1900, function () { el.classList.add('clear'); F.classList.add('in'); }); at(2400, function () { fx.innerHTML = ''; });
+      return;
+    }
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      on('.d1'); zoom(1.1, 1400);
+      at(700, function () { on('.eqv-glow'); });
+      at(1200, function () { $('.eqv-key').classList.add('in'); });
+      at(1550, function () { $('.eqv-key').classList.add('turn'); });
+      at(2000, function () { on('.d2'); $('.eqv-key').classList.add('gone'); zoom(1.22, 1600); });
+      at(2800, function () { on('.d3'); on('.eqv-glow', false); zoom(1.3, 1400); });
+      at(3300, function () { blink(0); on('.eqv-blink'); });
+      at(3650, function () { blink(1); });
+      at(3850, function () { blink(2); });
+      at(3950, function () { el.classList.add('clear'); F.classList.add('in'); });
+      at(4650, function () { blink(1); });
+      at(4850, function () { blink(0); });
+      at(5250, function () { on('.eqv-blink', false); });
+      at(5700, function () { fx.innerHTML = ''; });
+    }); });
+  }
+  // Key size: --kh, live (the game uses 30%). "Show the key in the lock" holds door-1 with the key standing in it.
+  document.getElementById('kh').addEventListener('input', function () { kh = +this.value; document.getElementById('khv').textContent = kh + '%'; var e = document.getElementById('eqv'); if (e) e.style.setProperty('--kh', kh + '%'); });
+  document.getElementById('khshow').addEventListener('click', function () { reset(); busy = true; go.textContent = 'Leave'; var el = buildK(); el.classList.add('hold'); el.querySelector('.d1').classList.add('on'); });
   document.getElementById('cBox').addEventListener('click', function (e) { var b = e.target.closest('[data-b]'); if (!b) return; this.querySelectorAll('[data-b]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
     document.getElementById('vbox').classList.toggle('blue', b.dataset.b === 'blue'); document.getElementById('vTag').textContent = b.dataset.b === 'blue' ? 'Before · blue' : 'Now · red'; });
-  go.addEventListener('click', function () { if (busy) return reset(); busy = true; go.textContent = 'Leave'; ({ A: A, B: B, C: C })[look](); });
+  go.addEventListener('click', function () { if (busy) return reset(); busy = true; go.textContent = 'Leave'; ({ A: A, B: B, C: C, K: K })[look](); });
   document.getElementById('cL').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); look = b.dataset.v; reset(); });
 })();
 </script>

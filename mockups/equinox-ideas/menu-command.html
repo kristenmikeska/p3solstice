@@ -114,6 +114,8 @@
 .pm:nth-child(even) { transform: translateY(calc(-1.4 * var(--u))) rotate(3deg); } .pm:nth-child(odd) { transform: rotate(-3deg); }
 .pm .hd { width: 100%; aspect-ratio: 1; background: var(--ink); clip-path: polygon(10% 4%, 92% 0, 100% 70%, 84% 100%, 6% 94%, 0 30%); overflow: hidden; }
 .pm .hd img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; transform: scale(1.35); transform-origin: 50% 25%; filter: grayscale(1) contrast(2.2) brightness(1.15); }
+.pm .hd.art { aspect-ratio: .88; clip-path: none; background: none; overflow: visible; }
+.pm .hd.art img { object-fit: contain; object-position: 50% 100%; transform: none; filter: none; }   /* Kat's head plates (64P): already black and white */
 .pm .g { display: grid; gap: calc(.3 * var(--u)); margin-top: calc(.5 * var(--u)); padding: calc(.35 * var(--u)) calc(.4 * var(--u)); background: var(--ink); transform: skewX(-12deg); }
 .pm .g i { display: block; height: calc(.7 * var(--u)); background: #3a1016; } .pm .g i u { display: block; height: 100%; background: var(--red); }
 .pm .g i + i u { background: var(--bone); }
@@ -133,6 +135,7 @@
   <span class="kick">Equinox · demo 164 · menus</span>
   <h1>The menu, <span>P5 style</span></h1>
   <p>Your P5R pause menu, made Equinox's own: Solar in stark black and white behind a giant clock face (or a gloved hand), a red splash, the nine entries cut from ransom-note letters, the chosen one red and shaking. Esc throws the menu off the screen; Enter slams it back.</p>
+  <p class="nowart"><strong>Now with your art:</strong> the party along the bottom are your black-and-white head plates. Solar's menu portrait, the clock, the glove and the words are still drawn here.</p>
 </header>
 <main class="wrap">
   <div class="frame" id="F" data-look="a" tabindex="0" aria-label="The menu. Arrow keys choose, Enter opens, Esc closes the menu.">
@@ -277,7 +280,7 @@
     F.querySelector('[data-words]').innerHTML = E.map(function (e, i) { return '<button type="button" class="w" data-e="' + i + '" style="--i:' + i + '" aria-label="' + e[1] + '"><span class="in">' + ransom(e[1], i + 1) + '</span></button>'; }).join('');
     F.querySelector('[data-menu]').innerHTML = ransom('MENU', 77);
     F.querySelector('[data-pty]').innerHTML = PTY.map(function (p) {
-      return '<div class="pm"><div class="hd"><img src="' + P + p[0] + '-equinox/serious.webp" alt=""></div><div class="g"><i><u style="width:' + p[1] + '%"></u></i><i><u style="width:' + p[2] + '%"></u></i></div></div>';
+      return '<div class="pm"><div class="hd art"><img src="../../assets/femc/equinox/battle/art/revamp/heads/' + p[0] + '.webp" alt="" onerror="this.onerror=null;this.parentNode.className=\'hd\';this.src=\'' + P + p[0] + '-equinox/serious.webp\'"></div><div class="g"><i><u style="width:' + p[1] + '%"></u></i><i><u style="width:' + p[2] + '%"></u></i></div></div>';
     }).join('');
     place();
   }

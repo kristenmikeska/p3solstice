@@ -14,6 +14,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
+<!-- Dec 1: Kat's battle revamp art (EQUINOX-ART-TODO 64 / 65) and the demos' shared loader for it (revamp-art.js) -->
+<script src="../../assets/femc/equinox/battle/art/revamp/index.js?v=1"></script>
+<script src="revamp-art.js?v=1"></script>
 <style>
 .bg { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eq-well-3.webp) center / cover; filter: brightness(.32) saturate(.7); transition: filter .5s; }
 .frame.on .bg { filter: brightness(.22) saturate(.5); }
@@ -122,6 +125,12 @@
   .strip { left: 8cqw; bottom: 6cqh; } .strip b { font-size: 4.4cqh; } .say { font-size: 1.7cqh; max-width: 60cqw; }
 }
 @media (prefers-reduced-motion: reduce) { .shard, .cards, .fire { display: none !important; } .shake { animation: none; } .band.go { animation: none; transform: rotate(-7deg); opacity: 1; } }
+/* Dec 1: the big fighters (65B: Solar, Haechan, Hyein) in the caller's spot, facing the Shadow; the head mark follows them */
+.fw.art .fig { visibility: hidden; }
+.fw .xa-box { position: absolute; left: 0; right: 0; bottom: 2%; height: 86%; display: none; }
+.fw.art .xa-box { display: block; }
+.fw .xa-box img.xa-fig { filter: drop-shadow(0 0 1.4cqh rgba(0, 0, 0, .8)); }
+.fw.art .head { left: 50%; top: 19%; }
 </style>
 </head>
 <body>
@@ -130,6 +139,7 @@
   <span class="kick">Equinox · demo 145 · battle</span>
   <h1>Sum<span>mon</span></h1>
   <p>The moment a Persona is called. Three ways to play it: the P3 Reload Evoker shot, the P5 mask tear, and Equinox's own, where the shot stops a pocket watch and the Persona climbs out through its broken glass.</p>
+  <p class="nowart"><strong>Now with your art:</strong> Solar, Haechan and Hyein are your new big fighters. Their Persona frames play the summon: the reach, the Evoker at the temple, the shot and the burst (in B, the point at the Shadow as the Persona lands). The glass, mask, fire, watch and tarot cards are still drawn.</p>
 </header>
 <main class="wrap">
   <div class="frame look-c" id="F">
@@ -180,6 +190,22 @@
     hyein: { n: 'Hyein', per: 'jiknyeo', name: 'Jiknyeo', ko: '직녀', sub: 'Lovers · Hyein’s Persona' }
   };
   var look = 'c', who = 'solar', timers = [];
+  // Dec 1: Kat's revamp art (revamp-art.js): each caller's Persona sheet plays the summon (reach, Evoker up, the shot, the burst)
+  var XA = window.EQXArt || { ok: false }, FIG = null, figWho = '';
+  function fig(step) {
+    var fw = document.getElementById('fw'), big = XA.ok && XA.info(who);
+    fw.classList.toggle('art', !!big);
+    if (!big) { document.getElementById('fig').src = PO + who + (step === 'idle' ? '-pose-0' : '-pose-1') + '.webp'; return; }
+    if (!FIG || figWho !== who) {
+      if (FIG) FIG.stop();
+      var bx = fw.querySelector('.xa-box'); if (!bx) { bx = document.createElement('div'); bx.className = 'xa-box'; fw.insertBefore(bx, fw.firstChild.nextSibling); }
+      bx.innerHTML = ''; FIG = XA.fighter(bx, who, { face: 'right', alt: WHO[who].n }); figWho = who;
+    }
+    if (step === 'idle') FIG.idle();
+    else if (step === 'evoke') FIG.seq([['persona', 0], ['persona', 1]], 200, 'hold');
+    else if (step === 'shot') FIG.seq([['persona', 2], ['persona', 3]], 120, 'hold');
+    else if (step === 'call') FIG.seq([['persona', 3], ['persona', 4]], 160, 'hold');
+  }
   var $ = function (id) { return document.getElementById(id); }, F = $('F');
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function later(ms, fn) { timers.push(setTimeout(fn, calm ? Math.min(ms, ms * .5) : ms)); }
@@ -189,7 +215,7 @@
     timers.forEach(clearTimeout); timers = [];
     var w = WHO[who];
     F.className = 'frame look-' + look;
-    $('fig').src = PO + who + '-pose-0.webp';
+    fig('idle');
     $('per').src = PA + w.per + '.webp'; $('per').className = 'per';
     ['band', 'ransom', 'strip', 'cards', 'fire', 'flash'].forEach(function (id) { $(id).classList.remove('go'); });
     $('watch').className = 'watch'; $('mask').className = 'mask'; $('type').textContent = '';
@@ -216,8 +242,8 @@
     var w = WHO[who];
     F.classList.add('on');
     if (look === 'a') {
-      $('fig').src = PO + who + '-pose-1.webp'; say(w.n + ' raises the Evoker…');
-      later(550, function () { restart($('flash'), 'go'); restart(F, 'shake'); var p = point($('head')); shards(p[0], p[1], 16, 34); say('“Persona!”'); });
+      fig('evoke'); say(w.n + ' raises the Evoker…');
+      later(550, function () { fig('shot'); restart($('flash'), 'go'); restart(F, 'shake'); var p = point($('head')); shards(p[0], p[1], 16, 34); say('“Persona!”'); });
       later(750, function () { $('per').classList.add('up'); });
       later(1150, function () { $('bandName').textContent = w.name; $('bandSub').innerHTML = w.ko + '<br>' + w.sub; restart($('band'), 'go'); });
       later(3800, function () { say(w.name + ' answers. (Press again to replay.)'); });
@@ -229,7 +255,7 @@
         for (var i = 0; i < 9; i++) f.innerHTML += '<i style="--fx:' + (i * 4 - 16) + 'cqw;--fw:' + (10 + Math.random() * 10) + 'cqw;--fh:' + (50 + Math.random() * 40) + 'cqh;--fd:' + (Math.random() * .25).toFixed(2) + 's"></i>';
         restart(f, 'go'); restart($('flash'), 'go'); restart(F, 'shake');
       });
-      later(950, function () { $('per').classList.add('up'); });
+      later(950, function () { fig('call'); $('per').classList.add('up'); });
       later(1250, function () {
         var t = w.name.toUpperCase().split('');
         $('ransom').innerHTML = t.map(function (c, i) { return '<span style="--rr:' + (Math.random() * 16 - 8).toFixed(1) + 'deg;--d:' + (i * .07) + 's">' + c + '</span>'; }).join('') + '<small>' + w.sub + '</small>';
@@ -237,8 +263,8 @@
       });
       later(3600, function () { say(w.name + ' answers. (Press again to replay.)'); });
     } else {
-      $('fig').src = PO + who + '-pose-1.webp'; say(w.n + ' raises the Evoker…');
-      later(500, function () { restart($('flash'), 'go'); $('watch').classList.add('in'); say('The shot. Time catches on something.'); });
+      fig('evoke'); say(w.n + ' raises the Evoker…');
+      later(500, function () { fig('shot'); restart($('flash'), 'go'); $('watch').classList.add('in'); say('The shot. Time catches on something.'); });
       later(1300, function () { $('watch').classList.add('stop'); restart(F, 'shake'); say('Tick.'); });
       later(1800, function () { $('watch').classList.add('crack'); });
       later(2200, function () {

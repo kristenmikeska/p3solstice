@@ -10,7 +10,7 @@
      something beside it), C someone else's light (a second light in the room, held by no one, that shows you the stairs).
      Spoiler-free: the presence is the Well's follower (existing walk art), no lore.
      Art used as itself: an Equinox Well backdrop, the follower's walk frames, Equinox faces. ART TO MAKE: a "way down" prop per block
-     (8, transparent); optional: the follower lit from a phone, close. The way down here is a drawn stand-in. No audio. -->
+     (8, transparent); optional: the follower lit from a phone, close. Dec 1: both are in (47W, 47F) and shown here. No audio. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
@@ -24,6 +24,9 @@
   background: repeating-linear-gradient(180deg, #050102 0 1.4cqh, #2a0509 1.4cqh 1.7cqh), #000; box-shadow: inset 0 0 2cqh #000; }
 .way b { position: absolute; left: 50%; top: -3.6cqh; transform: translateX(-50%); padding: .4cqh .8cqw; background: var(--clot); font: italic 900 1.8cqh/1 var(--loud); letter-spacing: .2em; color: var(--bone); white-space: nowrap; }
 .way.found b { background: var(--red); color: var(--ink); }
+/* Kat's way down (47W, one per block), sized like the game's well-dark.js */
+.way.art { width: 24cqw; height: auto; } .way.art img { display: block; width: 100%; height: auto; } .way.art b { top: -1cqh; }
+.thing.lit { filter: drop-shadow(0 0 1.6cqh rgba(215, 16, 44, .35)); transition: opacity .35s; }
 .thing { position: absolute; z-index: 3; width: auto; max-width: none; transform: translate(-50%, -100%); opacity: 0; pointer-events: none; filter: drop-shadow(0 0 2cqh rgba(215, 16, 44, .3)); }
 .thing.on { opacity: 1; }
 .lamp { position: absolute; z-index: 2; left: 50%; top: 66%; width: 2.6cqw; height: 5cqh; transform: translate(-50%, -100%); border: .3cqh solid #3a0a10; border-radius: 30% 30% 12% 12%;
@@ -67,7 +70,7 @@ canvas.dk { position: absolute; inset: 0; z-index: 8; width: 100%; height: 100%;
 .frame.shake { animation: shake .35s steps(2); }
 @keyframes shake { 25% { transform: translate(-.5cqw, .3cqh); } 50% { transform: translate(.4cqw, -.4cqh); } 75% { transform: translate(-.2cqw, .2cqh); } }
 @media (max-width: 720px) {
-  .way { width: 22cqw; height: 9cqh; } .lamp { width: 4.6cqw; height: 4cqh; }
+  .way { width: 22cqw; height: 9cqh; } .way.art { width: 34cqw; height: auto; } .lamp { width: 4.6cqw; height: 4cqh; }
   .pf { width: 6cqh; height: 6cqh; } .line { max-width: 92cqw; font-size: 2.1cqh; bottom: 10cqh; }
   .card { left: 3cqw; right: 3cqw; width: auto; bottom: 3cqh; } .card h3 { font-size: 5cqh; } .card p { font-size: 2cqh; }
   .tag { display: none; }
@@ -81,6 +84,7 @@ canvas.dk { position: absolute; inset: 0; z-index: 8; width: 100%; height: 100%;
   <span class="kick">Equinox · idea 39 · the Well</span>
   <h1>Lights <span>out</span></h1>
   <p>The lantern goes out mid-floor. All that's left is Solar's phone. You sweep it yourself to find the way down, and the room you're sweeping isn't quite the room the lantern showed you.</p>
+  <p class="nowart"><strong>Now with your art:</strong> the way down is your painting (a different block each play), and the follower is your phone-lit close-up.</p>
 </header>
 <main class="wrap">
   <div class="frame" id="F" tabindex="0" aria-label="Lights out. Click or press Enter to start; then move the light with the mouse, a finger or the arrow keys.">
@@ -101,7 +105,7 @@ canvas.dk { position: absolute; inset: 0; z-index: 8; width: 100%; height: 100%;
       <div class="res" id="res" aria-live="polite"></div>
     </div>
     <div class="hint">The lantern's running low<small>Click · Enter</small></div>
-    <div class="tag">Art used as itself: backdrop, the follower's frames. Art to make: the way down per block (drawn stand-in here)</div>
+    <div class="tag">Kat's art: the backdrop, the way down (a different block each play) and the follower lit by the phone</div>
     <i class="vig"></i><i class="grain"></i>
   </div>
   <div class="ctrl" id="cv"><span class="lbl">Dark</span>
@@ -128,7 +132,9 @@ canvas.dk { position: absolute; inset: 0; z-index: 8; width: 100%; height: 100%;
     <div class="ask"><strong>Questions for Kat</strong><br>1. A, B or C, or a different one each time it happens?<br>2. Should the battery be real (the phone charge carries over between floors, like the lantern oil idea), or only a mood in this scene?<br>3. Hand-placed way-down spots per backdrop, or random each time?</div>
   </div>
 </section>
-<script src="../../assets/femc/equinox/art/walk/index.js?v=11"></script>
+<script src="../../assets/femc/equinox/art/walk/index.js?v=12"></script>
+<script src="../../assets/femc/equinox/art/walk/fx/index.js?v=4"></script>
+<script src="../../assets/femc/equinox/art/well-layers/index.js?v=8"></script>
 <script>
 (function () {
   var F = document.getElementById('F'), CV = document.getElementById('dk'), X = CV.getContext('2d');
@@ -182,6 +188,11 @@ canvas.dk { position: absolute; inset: 0; z-index: 8; width: 100%; height: 100%;
     var pw = WAYS[Math.floor(Math.random() * WAYS.length)];
     way.style.left = pw[0] * 100 + '%'; way.style.top = pw[1] * 100 + '%'; way.classList.remove('found'); way.dataset.x = pw[0]; way.dataset.y = pw[1];
     thing.classList.remove('on'); thing.style.height = '46cqh';
+    // Kat's art (47W / 47F): a block's way down (a different block each play) and the follower's front-on close-up
+    var LY = window.EQX_WELL_LAYERS || {}, bns = Object.keys(LY).filter(function (k) { return LY[k] && LY[k].waydown; }), bn = bns[Math.floor(Math.random() * bns.length)];
+    if (bn) { way.className = 'way art'; way.innerHTML = '<img src="' + A + 'equinox/art/well-layers/eq-well-' + bn + '-waydown.webp?v=' + LY[bn].waydown.v + '" alt=""><b>▼ Way down</b>'; }
+    var LF = (window.EQX_WALK_FX || {})['dread-lit']; LIT = LF ? A + 'equinox/art/walk/fx/dread-lit-0.webp?v=' + LF.v : null;
+    thing.classList.toggle('lit', !!LIT); if (LIT) (new Image()).src = LIT;
     ['appear', 'vanish'].forEach(function (k) { var s = (WI.dread || {})[k]; if (s) for (var i = 0; i < s.n; i++) (new Image()).src = A + 'equinox/art/walk/dread-' + k + '-' + i + '.webp?v=' + s.v; });
     lamp.style.setProperty('--fl', .9);
     document.getElementById('party').innerHTML = PARTIES[pi].map(function (id) { return '<span class="pf" data-id="' + id + '"><img src="' + P + id + '-equinox/' + (id === 'koromaru' ? 'neutral' : 'serious') + '.webp" alt="' + NAME[id] + '"></span>'; }).join('');
@@ -220,8 +231,10 @@ canvas.dk { position: absolute; inset: 0; z-index: 8; width: 100%; height: 100%;
   }
   // Nov 29 smoothness pass: the follower gathers out of nothing (its appear sheet, frames preloaded in reset) instead of popping
   // in on one still; under reduced motion it's simply there
+  var LIT = null;
   function placeThing(x, y) {
     thing.style.left = x * 100 + '%'; thing.style.top = y * 100 + '%'; thing.dataset.x = x; thing.dataset.y = y; thing.classList.add('on'); st.thing = true;
+    if (LIT) { thing.src = LIT; return; }   // 47F: front-on, it is simply there in the light (as in the game)
     var s = (WI.dread || {}).appear; if (!s || RM.matches) { thing.src = A + 'equinox/art/walk/dread-appear-5.webp?v=' + (s || {}).v; return; }
     for (var i = 0; i < s.n; i++) (function (i) { later(i * 90, function () { thing.src = A + 'equinox/art/walk/dread-appear-' + i + '.webp?v=' + s.v; }); })(i);
   }

@@ -75,6 +75,18 @@
 @keyframes chm { 0% { opacity: 0; } 18% { opacity: 1; } 100% { opacity: 0; } }
 @media (max-width: 720px) { .stB .tm { font-size: 4.4cqh; } .stB .cf { width: 5.4cqh; height: 5.4cqh; } }
 @media (prefers-reduced-motion: reduce) { .drip { display: none; } .stB.chime .cf::after { animation: none; } .pud { transition: opacity .6s; } .pud.gone { transform: none; filter: none; } }
+/* B with Kat's art (Dec 1): her side-on street (normal and Dark Hour red) and the pavement strip, laid out like the game's
+   equinox/walkhome.js (.eqw): pictures cover the frame from the bottom, the strip is the bottom 22%, only the strip is tinted
+   red; the party walks on a canvas the way walkhome.js draws it. A keeps the dorm street and the drawn kerb. */
+.lay .flr { display: none; position: absolute; left: 0; right: 0; bottom: 0; height: 22cqh; background-repeat: repeat-x; background-position: 0 0; background-size: auto 100%; }
+.lkB .lay .flr { display: block; }
+.lkB .lay img { object-position: 50% 100%; }
+.lkB .norm img, .lkB .red img { filter: none; }
+.lkB .red .flr { filter: brightness(.5) sepia(1) hue-rotate(-50deg) saturate(4); }
+.lkB .red::after { background: radial-gradient(ellipse at 50% 45%, rgba(215, 16, 44, .08), rgba(10, 3, 4, .45)); }
+.lkB .kerb, .lkB .party { display: none; }
+.walkcv { position: absolute; inset: 0; z-index: 5; width: 100%; height: 100%; pointer-events: none; display: none; }
+.lkB .walkcv { display: block; }
 .btn { position: absolute; z-index: 25; right: 2.4cqw; top: 3cqh; padding: 1.2cqh 2cqw; background: var(--red); color: var(--ink); font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
 </style>
 </head>
@@ -84,13 +96,15 @@
   <span class="kick">Equinox · demo 126 · animation</span>
   <h1>The hour <span>ends</span></h1>
   <p>After the Well: the red lets go, the clocks start again and the party walks home through a city that never noticed.</p>
+  <p class="nowart"><strong>Now with your art:</strong> B plays on your side-on street (red, then washed clean) and pavement, with the party walking the way the game draws them.</p>
 </header>
 <main class="wrap">
   <div class="frame lkB" id="F">
-    <div class="lay norm"><img alt="" src="../../assets/femc/bg/eqx-dorm-street-night.webp"></div>
-    <div class="lay red" id="red"><img alt="" src="../../assets/femc/bg/eqx-dorm-street-night.webp"></div>
+    <div class="lay norm"><img alt="" src="../../assets/femc/equinox/art/walkhome/eq-walkhome-street.webp"><i class="flr" style="background-image:url('../../assets/femc/equinox/art/walkhome/eq-walkhome-floor.webp')"></i></div>
+    <div class="lay red" id="red"><img alt="" src="../../assets/femc/equinox/art/walkhome/eq-walkhome-street-dark.webp"><i class="flr" style="background-image:url('../../assets/femc/equinox/art/walkhome/eq-walkhome-floor.webp')"></i></div>
     <i class="pud" style="left:16%;top:80%;--w:15cqw"></i><i class="pud" style="left:44%;top:84%;--w:21cqw"></i><i class="pud" style="left:69%;top:79%;--w:12cqw"></i><i class="pud" style="left:88%;top:85%;--w:17cqw"></i>
     <svg class="edge" id="edge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wetg" x1="0" x2="1"><stop offset="0" stop-color="#d7102c" stop-opacity="0"/><stop offset="1" stop-color="#d7102c" stop-opacity=".42"/></linearGradient></defs><path id="wet"/><path id="ep"/><path id="ep2"/></svg>
+    <canvas class="walkcv" id="walkcv"></canvas>
     <div class="drips" id="drips"></div>
     <i class="chm" id="chm"></i>
     <i class="hand" id="hand"></i>
@@ -112,6 +126,7 @@
     <h2>What's here</h2>
     <ul>
       <li><b class="opt">A</b><strong>The hand sweeps.</strong> A bone clock hand swings once round from twelve and ordinary colour comes back behind it, like the Dark Hour being wound off. The clock unfreezes: 0:00:00, 0:00:01, 0:00:02.</li>
+      <li><b class="opt">B</b><strong>Now on Kat's art (Dec 1):</strong> her side-on street, red in the Dark Hour and clean after, with her pavement strip; the party (Solar, Haechan, Hanni, Akihiko) walks along it at the game's sizes and speed. The drawn kerb and puddle spots are from before the art; the puddles stay here as part of the demo, the game has none.</li>
       <li><b class="opt">B</b><strong>It rinses away (your pick; rebuilt Dec 1, opens first).</strong> Modelled on the way P3 Reload lets go of the Dark Hour, in Equinox red. A beat of frozen red: blood puddles on the street, the clock stuck at 0:00. Then a wave of colour washes in from the left like water rinsing red off glass: a wobbly liquid edge with a bright rim and a wet red trail, drips running down off it. The puddles shrink and dissolve as it reaches them. A small clock's minute hand sweeps a full turn with the wave. When the last red is gone, a soft chime moment: a ring and a brief glow, and the clock flips 0:00 → 0:01. The party walks the whole time.</li>
     </ul>
     <p>With <strong>Walk home</strong>, tonight's party trots across the bottom in their Well walk frames, then a small line sums up the night. About three seconds; click skips.</p>
@@ -124,6 +139,9 @@
     <p class="ask"><strong>Questions for Kat:</strong> B is in. Every night, or only nights you went deep (or with someone new)? Should the wave come from the left (now), or from where the Well's exit is?</p>
   </div>
 </section>
+<script src="../../assets/femc/equinox/art/walk/index.js?v=12"></script>
+<script src="../../assets/femc/equinox/data/walk-place.js?v=2"></script>
+<script src="../../assets/femc/equinox/art/walkhome/index.js?v=1"></script>
 <script>
 (function () {
   var F = document.getElementById('F'), red = document.getElementById('red'), hand = document.getElementById('hand'), party = document.getElementById('party'), clk = document.getElementById('clk'), sum = document.getElementById('sum'), go = document.getElementById('go');
@@ -150,7 +168,7 @@
     puds.forEach(function (p) { if (xOf(parseFloat(p.style.top), k, t) > parseFloat(p.style.left) + 2) p.classList.add('gone'); });
     $('stmh').style.transform = 'rotate(' + (k * 360) + 'deg)';
   }
-  function reset() { run++; cancelAnimationFrame(raf); clearInterval(ti); red.style.clipPath = 'none'; red.style.opacity = ''; red.style.transition = ''; drips.innerHTML = ''; ['ep', 'ep2', 'wet'].forEach(function (id) { $(id).setAttribute('d', ''); }); puds.forEach(function (p) { p.classList.remove('gone'); }); stB.className = 'stB'; $('stT').textContent = '0:00'; $('stmh').style.transform = ''; $('chm').className = 'chm'; red.style.maskImage = red.style.webkitMaskImage = ''; hand.style.opacity = 0; party.innerHTML = ''; clk.className = 'clk'; clk.textContent = '0:00:00'; sum.classList.remove('on'); go.textContent = 'The hour ends ›'; }
+  function reset() { run++; if (cx) cx.clearRect(0, 0, cv.width, cv.height); cancelAnimationFrame(raf); clearInterval(ti); red.style.clipPath = 'none'; red.style.opacity = ''; red.style.transition = ''; drips.innerHTML = ''; ['ep', 'ep2', 'wet'].forEach(function (id) { $(id).setAttribute('d', ''); }); puds.forEach(function (p) { p.classList.remove('gone'); }); stB.className = 'stB'; $('stT').textContent = '0:00'; $('stmh').style.transform = ''; $('chm').className = 'chm'; red.style.maskImage = red.style.webkitMaskImage = ''; hand.style.opacity = 0; party.innerHTML = ''; clk.className = 'clk'; clk.textContent = '0:00:00'; sum.classList.remove('on'); go.textContent = 'The hour ends ›'; }
   function sweep(k) { var a = k * 360; var pts = ['50% 50%', '50% -50%']; for (var d = 0; d <= a; d += 10) { var r = (d - 90) * Math.PI / 180; pts.push((50 + Math.cos(r) * 150) + '% ' + (50 + Math.sin(r) * 150) + '%'); }
     var r2 = (a - 90) * Math.PI / 180; pts.push((50 + Math.cos(r2) * 150) + '% ' + (50 + Math.sin(r2) * 150) + '%');
     red.style.clipPath = k >= 1 ? 'inset(100%)' : 'polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, ' + pts.join(',') + ', 50% 50%)'; hand.style.transform = 'rotate(' + a + 'deg)'; }
@@ -176,27 +194,52 @@
     return [].slice.call(party.children);
   }
   function walkAt(sp, t, t0) { var w = (t - t0) / 3600; sp.forEach(function (s, i) { s.style.left = (-10 - i * 9 + w * 110) + 'cqw'; s.style.backgroundImage = 'url(../../assets/femc/equinox/art/walk/' + s.dataset.w + '-walk-' + (Math.floor(t / 120 + i * 2) % 6) + '.webp)'; }); return w; }
+  /* B with Kat's art: the street pictures per look (A keeps the dorm street), and the party drawn like equinox/walkhome.js */
+  var ST = '../../assets/femc/equinox/art/walkhome/', DORM = '../../assets/femc/bg/eqx-dorm-street-night.webp';
+  function streets() { var b = look === 'B'; F.querySelector('.norm img').src = b ? ST + 'eq-walkhome-street.webp' : DORM; red.querySelector('img').src = b ? ST + 'eq-walkhome-street-dark.webp' : DORM; }
+  var WI = window.EQX_WALK_INDEX || {}, WP = window.EQX_WALK_PLACE || {}, WH = window.EQX_WALKHOME || {}, cv = $('walkcv'), cx = cv.getContext('2d'), frames = {};
+  var SHK = 0.36, SPEED = 1.2, GAP = 0.62, FPS = 8; // the game's: Solar's height × stage height; speed and spacing in her heights
+  function sheet(id) { var c = WI[id]; return c && c.walk ? c.walk : null; }
+  function place(id) { var P = WP[id] || {}, a = P['*'] || {}, b = P.walk || {}; return { s: (a.s || 1) * (b.s || 1), x: (a.x || 0) + (b.x || 0), y: (a.y || 0) + (b.y || 0), m: (a.m ? 1 : 0) ^ (b.m ? 1 : 0) }; }
+  WHO.forEach(function (id) { var sh = sheet(id); if (!sh) return; frames[id] = []; for (var n = 0; n < sh.n; n++) { var im = new Image(); im.src = '../../assets/femc/equinox/art/walk/' + id + '-walk-' + n + '.webp?v=' + sh.v; frames[id].push(im); } });
+  function drawParty(t, t0, rm) {
+    var r = Math.min(2, window.devicePixelRatio || 1), w = cv.clientWidth, h = cv.clientHeight;
+    if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
+    cx.setTransform(r, 0, 0, r, 0, 0); cx.clearRect(0, 0, w, h);
+    if (!walk) return;
+    var who = WHO.filter(function (id) { return sheet(id); });
+    var SH = Math.min(h * SHK, w * 0.3), FL = WH.floor, fh = h * 0.22, gy = FL ? h - fh + fh * (FL.walk / FL.h) : h * 0.86;
+    var secs = rm ? 0 : Math.max(0, t - t0) / 1000, lead = rm ? w * 0.5 + (who.length - 1) * GAP * SH / 2 : w * 0.22 + secs * SPEED * SH;
+    who.forEach(function (id, i) {
+      var sh = sheet(id), pl = place(id), imgs = frames[id], n = rm ? 0 : Math.floor(secs * FPS + i * 2) % sh.n, im = imgs[n] || imgs[0];
+      if (!im || !im.complete || !im.naturalWidth) return;
+      var k = SH * (WI[id].s || 1) * pl.s / sh.fig, nud = SH / 0.38 / 100, x = lead - i * GAP * SH, y = gy + pl.y * nud;
+      cx.save(); cx.fillStyle = 'rgba(0,0,0,.45)'; cx.beginPath(); cx.ellipse(x, y, SH * 0.2, SH * 0.035, 0, 0, Math.PI * 2); cx.fill();
+      cx.translate(x + pl.x * nud, y); if (pl.m) cx.scale(-1, 1);
+      cx.drawImage(im, -sh.ax * k, -sh.gy * k, sh.w * k, sh.h * k); cx.restore();
+    });
+  }
   /* B, Dec 1: hold the frozen red (0.5 s), the rinse sweeps across (2.4 s), then the chime and 0:00 → 0:01 */
   function playB(r, t0) {
-    var rm = RM.matches, hold = rm ? 300 : 550, dur = rm ? 700 : 2400, chimed = false, sp = walkers();
+    var rm = RM.matches, hold = rm ? 300 : 550, dur = rm ? 700 : 2400, chimed = false;
     if (rm) { red.style.transition = 'opacity .7s'; setTimeout(function () { if (r === run) { red.style.opacity = 0; puds.forEach(function (p) { p.classList.add('gone'); }); } }, hold); }
     (function step(t) {
       if (r !== run) return;
       var k = Math.max(0, Math.min(1, (t - t0 - hold) / dur));
       if (!rm) edgeB(k * k * (3 - 2 * k), t); // eased: slow start, a rush through the middle, settling off the right edge
       else $('stmh').style.transform = 'rotate(' + (k * 360) + 'deg)';
-      var w = walk ? walkAt(sp, t, t0) : 9;
+      drawParty(t, t0, rm); var w = 9; // the game's walk: time-based, so the line comes up after the chime beat
       if (k >= 1 && !chimed) {
         chimed = true; red.style.clipPath = 'inset(100%)'; ['ep', 'ep2', 'wet'].forEach(function (id) { $(id).setAttribute('d', ''); });
         stB.classList.add('chime'); $('stT').textContent = '0:01'; $('chm').className = 'chm go';
       }
-      if (chimed && w > 1.1 && t - t0 > hold + dur + 900) { sum.classList.add('on'); return; }
+      if (chimed && w > 1.1 && t - t0 > hold + dur + 900) { sum.classList.add('on'); if (rm || !walk || t - t0 > hold + dur + 1800) return; }
       raf = requestAnimationFrame(step);
     })(t0);
   }
   go.addEventListener('click', function () { if (go.textContent === 'Reset') reset(); else play(); });
   function group(id, set) { var g = document.getElementById(id); g.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); set(b.dataset.v); reset(); }); }
-  group('cL', function (v) { look = v; F.classList.toggle('lkB', v === 'B'); }); group('cP', function (v) { walk = +v; document.getElementById('kerb').style.display = walk ? '' : 'none'; });
+  group('cL', function (v) { look = v; F.classList.toggle('lkB', v === 'B'); streets(); }); group('cP', function (v) { walk = +v; document.getElementById('kerb').style.display = walk ? '' : 'none'; });
 })();
 </script>
 </body>

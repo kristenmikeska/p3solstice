@@ -14,6 +14,8 @@
 <style>
 .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.45) saturate(.7) blur(.25cqh); }
 .clerk { position: absolute; z-index: 4; left: 3cqw; bottom: 22cqh; height: 62cqh; filter: brightness(.55) sepia(.4) hue-rotate(-25deg); }
+.clerk.art { bottom: 15cqh; height: 56cqh; filter: drop-shadow(0 1cqh 1.2cqh rgba(0, 0, 0, .7)); transition: opacity .15s; }
+.clerk.art ~ .stand { display: none; }
 .stand { position: absolute; z-index: 5; left: 4cqw; bottom: 64cqh; padding: .4cqh .8cqw; background: var(--ink); border: .2cqh dashed var(--ash); font: 600 1.4cqh/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--ash); }
 .counter { position: absolute; z-index: 6; left: 0; right: 0; bottom: 0; height: 24cqh; background: linear-gradient(var(--clot), var(--blood) 12%, var(--deep)); border-top: .5cqh solid var(--red); }
 .say { position: absolute; z-index: 8; left: 3cqw; bottom: 26cqh; max-width: 28cqw; padding: 1.2cqh 1.4cqw; background: var(--bone); color: var(--ink); font: 500 2cqh/1.3 var(--body); clip-path: polygon(0 0, 100% 0, 100% 82%, 14% 82%, 6% 100%, 8% 82%, 0 82%); padding-bottom: 3cqh; }
@@ -84,11 +86,12 @@
   <span class="kick">Equinox · UI · shops</span>
   <h1>At the <span>counter</span></h1>
   <p>A shop as a place, not a list: the clerk behind the counter, the goods on price tags, a receipt that prints down from the top as you buy and the yen counting down. Buy a few things, then Pay to tear the receipt off.</p>
+  <p class="nowart"><strong>Now with your art:</strong> the clerk is your painting for each shop (Mitsuko at Bookworms), and the face changes like the game: neutral when you walk in, thanks after a buy, happy after a sale.</p>
 </header>
 <main class="wrap">
   <div class="frame A" id="F" aria-label="Shop mockup">
     <img class="bg" alt="" src="../../assets/femc/bg/eqx-aohige-inside.webp">
-    <img class="clerk" alt="The pharmacist" src="../../assets/femc/portraits/clerk/neutral.webp">
+    <img class="clerk art" id="clerk" alt="The pharmacist" src="../../assets/femc/equinox/art/clerks/aohige-neutral.webp">
     <span class="stand">Art to make · the Equinox clerk</span>
     <div class="counter"></div>
     <p class="say" id="say">Evening. Mind the umbrella stand, it bites.</p>
@@ -101,7 +104,9 @@
   <div class="ctrl" id="cStyle"><span class="lbl">Look</span>
     <button type="button" data-s="A" aria-pressed="true">A · Shelf tags</button><button type="button" data-s="B">B · Blood list</button><button type="button" data-s="C">C · In the game</button><button type="button" data-s="D">D · Before</button>
   </div>
-  <div class="ctrl"><span class="lbl">Till</span><button type="button" id="bPay">Pay and tear off</button><button type="button" id="bReset">Reset wallet</button></div>
+  <div class="ctrl" id="cShop"><span class="lbl">Shop</span>
+    <button type="button" data-k="aohige" aria-pressed="true">Aohige Pharmacy</button><button type="button" data-k="bebluev" aria-pressed="false">Be Blue V</button><button type="button" data-k="mayoido" aria-pressed="false">Mayoido Antiques</button><button type="button" data-k="books" aria-pressed="false">Bookworms</button></div>
+  <div class="ctrl"><span class="lbl">Till</span><button type="button" id="bPay">Pay and tear off</button><button type="button" id="bSell">Sell one back</button><button type="button" id="bReset">Reset wallet</button></div>
 </main>
 <section class="notes">
   <div>
@@ -132,6 +137,17 @@
     ['Eye drops', 'For late nights', 300, 'drop', 0], ['Plasters', 'A gift for someone clumsy', 250, 'band', 0], ['Throat sweets', 'A gift for a singer', 350, 'candy', 0]];
   var LINES = ['Good choice.', 'You again. Rough week?', 'That one sells out on full moons. No idea why.', 'Don\'t tell me what it\'s for.', 'Careful walking home.'];
   var yen = 8400, bag = [], li = 0;
+  /* Dec 1: Kat's clerk faces (assets/femc/equinox/art/clerks/<shop>-<face>.webp; Bookworms shows Mitsuko's portrait, one face).
+     As in equinox/shop.js: neutral on arrival, thanks after a buy, happy after a sale. Names and hello lines are shop.js's. */
+  var CLERK = { aohige: { name: 'Aohige Pharmacy', who: 'The pharmacist', bg: 'eqx-aohige-inside', hi: 'Welcome in. Run down again? You look it.' },
+    bebluev: { name: 'Be Blue V', who: 'The clerk', bg: 'bebluev-outside', hi: 'Hi! Everything here is a little bit lucky.' },
+    mayoido: { name: 'Mayoido Antiques', who: 'The dealer', bg: 'mayoidoantiques-outside', hi: 'Ah. A customer. Look with your eyes first.' },
+    books: { name: 'Bookworms', who: 'Bookworms', bg: 'bookworms-inside', hi: 'Hello, dear. Take your time. The good ones hide.' } };
+  var shopK = 'aohige', clerk = document.getElementById('clerk');
+  function face(f) { clerk.src = shopK === 'books' ? '../../assets/femc/portraits/mitsuko/neutral.webp' : '../../assets/femc/equinox/art/clerks/' + shopK + '-' + f + '.webp'; }
+  function enter(k) { var c = CLERK[k]; shopK = k; face('neutral'); clerk.alt = c.who; say.textContent = c.hi;
+    F.querySelector('.bg').src = '../../assets/femc/bg/' + c.bg + '.webp';
+    F.querySelector('.shop h2').innerHTML = '<small>Iwatodai · Evening</small>' + c.name; }
   var fmt = function (n) { return '¥' + n.toLocaleString(); };
   function paint() {
     list.innerHTML = GOODS.map(function (g, i) { return '<button type="button" class="it" data-i="' + i + '"' + (g[2] > yen ? ' disabled' : '') + '><span class="ic">' + IC[g[3]] + '</span><span><b>' + g[0] + '</b><small>' + g[1] + '</small></span><span class="pr">' + fmt(g[2]) + '</span>' + (g[4] ? '<span class="own">×' + g[4] + '</span>' : '') + '</button>'; }).join('');
@@ -139,17 +155,22 @@
   }
   function receipt(fresh) {
     var tot = bag.reduce(function (a, g) { return a + g[2]; }, 0);
-    rcpt.innerHTML = '<h3>AOHIGE PHARMACY</h3>' + bag.map(function (g, i) { return '<div class="ln"' + (i < bag.length - 1 && !fresh ? ' style="animation:none"' : '') + '><span>' + g[0] + '</span><span>' + g[2] + '</span></div>'; }).join('') +
+    rcpt.innerHTML = '<h3>' + CLERK[shopK].name.toUpperCase() + '</h3>' + bag.map(function (g, i) { return '<div class="ln"' + (i < bag.length - 1 && !fresh ? ' style="animation:none"' : '') + '><span>' + g[0] + '</span><span>' + g[2] + '</span></div>'; }).join('') +
       '<div class="tot"><span>TOTAL</span><span>' + fmt(tot) + '</span></div>';
     rcpt.classList.toggle('on', bag.length > 0);
   }
   list.addEventListener('click', function (e) { var b = e.target.closest('[data-i]'); if (!b || b.disabled) return; var g = GOODS[+b.dataset.i];
     yen -= g[2]; g[4] += 1; bag.push(g); wal.classList.remove('hit'); void wal.offsetWidth; wal.classList.add('hit');
     if (bag.length % 2 === 1) say.textContent = LINES[li++ % LINES.length];
+    face('thanks');
     paint(); receipt(); });
   document.getElementById('bPay').addEventListener('click', function () { if (!bag.length) return;
     rcpt.insertAdjacentHTML('beforeend', '<div class="st">PAID</div>'); say.textContent = 'Thanks. Come back before it rains.';
     setTimeout(function () { rcpt.classList.remove('on'); bag = []; }, 1400); });
+  document.getElementById('bSell').addEventListener('click', function () { var g = GOODS.filter(function (x) { return x[4] > 0; })[0]; if (!g) return;
+    g[4] -= 1; yen += Math.floor(g[2] / 2); wal.classList.remove('hit'); void wal.offsetWidth; wal.classList.add('hit'); say.textContent = 'I\'ll take that off your hands.'; face('happy'); paint(); });
+  document.getElementById('cShop').addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (!b) return;
+    [].forEach.call(this.querySelectorAll('[data-k]'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); bag = []; rcpt.classList.remove('on'); enter(b.dataset.k); });
   document.getElementById('bReset').addEventListener('click', function () { yen = 8400; bag = []; GOODS.forEach(function (g, i) { g[4] = [3, 0, 1, 0, 0, 0][i]; }); rcpt.classList.remove('on'); paint(); });
   document.getElementById('cStyle').addEventListener('click', function (e) { var b = e.target.closest('[data-s]'); if (!b) return;
     F.className = 'frame ' + b.dataset.s; [].forEach.call(this.querySelectorAll('[data-s]'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); });

@@ -21,6 +21,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
+<!-- Dec 1: Kat's battle revamp art (EQUINOX-ART-TODO 64 / 65) and the demos' shared loader for it (revamp-art.js) -->
+<script src="../../assets/femc/equinox/battle/art/revamp/index.js?v=1"></script>
+<script src="revamp-art.js?v=1"></script>
 <style>
 .bg { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eq-well-7.webp) center / cover; filter: brightness(.34) saturate(.7); }
 .foe { position: absolute; z-index: 3; left: 50%; top: 12cqh; height: 52cqh; width: auto; translate: -50% 0; filter: drop-shadow(0 0 2cqh rgba(215, 16, 44, .4)); transition: transform .4s var(--spring), filter .3s; }
@@ -176,6 +179,8 @@
   .slap.go *, .strip.go, .strip.go b, .thread.go .cutin, .thread.go .dim, .thread.go .clock { animation: none !important; opacity: 1; transform: none; }
   .look-b .strip.go { transform: rotate(-5deg); }
 }
+/* Dec 1: Kat's black-and-white heads (64P) in the party row */
+.pm .face img.hd { left: 4%; top: 6%; width: 92%; height: 100%; object-fit: contain; object-position: 50% 100%; }
 </style>
 </head>
 <body>
@@ -184,6 +189,7 @@
   <span class="kick">Equinox · demo 148 · battle</span>
   <h1>Pass it <span>on</span></h1>
   <p>Hit a weakness, then hand the extra turn to someone else: they act now, a little stronger, and can pass it on again. The P5 hand-slap, the P3 Reload "1 More" strip, Equinox's own red thread, and now the fighters themselves: D, a real high-five, and E, a softer hand-hold when the pass goes to someone Solar is romancing.</p>
+  <p class="nowart"><strong>Now with your art:</strong> in D and E, Solar, Haechan, Jungwon and Minji run in on their new dash frames and meet on their new "Pass it on" frames (hand up for the slap), and the party row shows your black-and-white heads. The slap and hand-hold pictures themselves (65C) aren't made yet, so the burst, hearts, bow and face cut-ins are still drawn. Solar's pass frame faces the front, so her hand meets theirs a little stiffly.</p>
 </header>
 <main class="wrap">
   <div class="frame look-e" id="F">
@@ -262,11 +268,23 @@
   var GEST = ['Pinky hook', 'Finger lace', 'Quick squeeze'];
   var TEASE = ['That was not a high-five.', 'Held on a beat too long.', 'Nobody saw that. Everybody saw that.', 'Smooth. Not subtle.', 'The Shadow waits. Politely.'];
   var love = [false, true, true, false], word = true, anims = [], gi = 0;
-  function src(who, fr) { return PO + who + '-' + fr + '.webp'; }
-  function setF(el, who, fr, mir) { var im = el.firstElementChild; im.src = src(who, fr); im.style.transform = mir ? 'scaleX(-1)' : ''; }
+  /* Dec 1: Kat's big fighters (65B) where they're cut: the reach is each one's "Pass it on" frame (commands-5, hand up for the
+     slap; hx / hy measured by eye off the art, flip = the hand is on the picture's right), the dash is moves-0. Each box is
+     sized by the canvas so every figure comes out the same height. Solar's pass frame faces front (a known flaw in the art). */
+  var XA = window.EQXArt || { ok: false };
+  var NEWFR = { solar: { hx: .756, hy: .048, flip: 1 }, haechan: { hx: .618, hy: .236, flip: 1 }, jungwon: { hx: .2, hy: .214 }, minji: { hx: .319, hy: .062 } };
+  if (XA.ok) Object.keys(NEWFR).forEach(function (w) {
+    var d = XA.info(w); if (!d || !d.sheets.commands) return;
+    FR[w] = { r: 'commands-5', hx: NEWFR[w].hx, hy: NEWFR[w].hy, flip: NEWFR[w].flip, a: d.canvas[0] / d.canvas[1], k: d.canvas[1] / d.fig / 1.1, big: 1 };
+  });
+  function src(who, fr) {
+    if (FR[who] && FR[who].big) { if (fr === 'pose2-5') fr = 'moves-0'; var p = fr.split('-'); return XA.frame(who, p[0], p[1]); }
+    return PO + who + '-' + fr + '.webp';
+  }
+  function setF(el, who, fr, mir) { var im = el.firstElementChild; im.src = src(who, fr); if (FR[who] && FR[who].big && fr === 'pose2-5' && XA.drawn[who] === 'right') mir = !mir; im.style.transform = mir ? 'scaleX(-1)' : ''; }
   // puts a fighter so its reaching hand lands on the meet point (50% across, 38% down), a little apart (gap > 0) or overlapping (gap < 0)
   function layout(el, who, side, gap) {
-    var W = F.clientWidth, H = F.clientHeight, d = FR[who], h = H * (W < H ? .46 : .66), w = h * d.a;
+    var W = F.clientWidth, H = F.clientHeight, d = FR[who], h = H * (W < H ? .46 : .66) * (d.k || 1), w = h * d.a;
     var mir = side === 'L' ? !d.flip : !!d.flip, hx = (mir ? 1 - d.hx : d.hx) * w, mx = W * .5 + (side === 'L' ? -gap : gap), my = H * .38;
     el.style.width = w + 'px'; el.style.height = h + 'px'; el.style.left = (mx - hx) + 'px'; el.style.top = (my - d.hy * h) + 'px';
     return { mir: mir, w: w, left: mx - hx, W: W, H: H };
@@ -335,7 +353,7 @@
   function paint() {
     $('party').innerHTML = PARTY.map(function (p, i) {
       var s = i === holder ? (chain ? 'Has the turn · ' + BOOST[chain] : 'Has the turn') : used[i] ? 'Passed' : 'Ready';
-      return '<div class="pm' + (i === holder ? ' hold' : used[i] ? ' used' : '') + (look === 'e' && love[i] ? ' love' : '') + '"><span class="face"><img src="' + face(i) + '" alt=""></span><b>' + p.n + '</b><small>' + s + '</small></div>';
+      return '<div class="pm' + (i === holder ? ' hold' : used[i] ? ' used' : '') + (look === 'e' && love[i] ? ' love' : '') + '"><span class="face">' + (XA.ok && XA.hasHead(p.id) ? '<img class="hd" src="' + XA.head(p.id) + '" alt="">' : '<img src="' + face(i) + '" alt="">') + '</span><b>' + p.n + '</b><small>' + s + '</small></div>';
     }).join('');
     $('boost').textContent = 'Boost ' + BOOST[chain]; $('boost').classList.toggle('on', chain > 0);
     $('cP').querySelectorAll('[data-p]').forEach(function (b) { var k = b.dataset.p; if (/\d/.test(k)) b.disabled = used[+k]; });

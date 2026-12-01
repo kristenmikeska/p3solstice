@@ -15,6 +15,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
+<!-- Dec 1: Kat's battle revamp art (EQUINOX-ART-TODO 64 / 65) and the demos' shared loader for it (revamp-art.js) -->
+<script src="../../assets/femc/equinox/battle/art/revamp/index.js?v=1"></script>
+<script src="revamp-art.js?v=1"></script>
 <style>
 .bg { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eq-well-4.webp) center / cover; filter: brightness(.38) saturate(.7); }
 .solar { position: absolute; z-index: 5; left: 1cqw; bottom: 2cqh; height: 54cqh; width: auto; filter: drop-shadow(0 0 1.5cqh rgba(10, 3, 4, .9)); pointer-events: none; }
@@ -112,6 +115,21 @@
   .wks .ic { width: 5.5cqh; height: 5.5cqh; font-size: 1.5cqh; } .tagB { font-size: 2.2cqh; }
 }
 @media (prefers-reduced-motion: reduce) { .ret .sp, .ret .tri { animation: none !important; } .frame .page, .frame .ret { transition: opacity .25s !important; } }
+/* Dec 1: Kat's revamp art: Solar's big fighter (65B), the element icons in every look, and in B the lock-on is
+   her one target mark, the heart pierced by a clock hand in its ring of ticks (65A4) */
+.solbox { position: absolute; z-index: 5; left: 1cqw; bottom: 2cqh; width: 30cqw; height: 50cqh; pointer-events: none; }
+.solbox img.xa-fig { filter: drop-shadow(0 0 1.5cqh rgba(10, 3, 4, .9)); }
+img.eli { display: block; margin: 0 auto; height: 2.6cqh; width: auto; }
+.hr img.eli { height: 2.2cqh; }
+.wks .ic.art { background: none; clip-path: none; }
+.wks .ic.art img.eli { height: 100%; width: 100%; object-fit: contain; filter: drop-shadow(.3cqh .3cqh 0 var(--ink)); }
+.xh.art svg { display: none; }
+.xh .ring2 { position: absolute; inset: -8%; width: 116%; height: 116%; object-fit: contain; animation: tspin 12s linear infinite; }
+.xh .heart2 { position: absolute; left: 22%; top: 24%; width: 56%; height: auto; animation: tbeat 1.1s ease-in-out infinite; filter: drop-shadow(.3cqh .4cqh 0 rgba(10, 3, 4, .7)); }
+@keyframes tspin { to { transform: rotate(360deg); } }
+@keyframes tbeat { 0%, 100% { transform: scale(1); } 14% { transform: scale(1.12); } 28% { transform: scale(.98); } 42% { transform: scale(1.07); } }
+@media (max-width: 720px) { .solbox { height: 34cqh; } }
+@media (prefers-reduced-motion: reduce) { .xh .ring2, .xh .heart2 { animation: none; } }
 </style>
 </head>
 <body>
@@ -120,6 +138,7 @@
   <span class="kick">Equinox · demo 149 · battle</span>
   <h1>Take <span>aim</span></h1>
   <p>Picking a Shadow and seeing what Solar knows about it. Move the aim with the arrow keys, then find a weakness and watch it fill in.</p>
+  <p class="nowart"><strong>Now with your art:</strong> Solar is your new big fighter, and every look shows your element icons (A's affinity row, B's weakness icons, C's clock hours). B's lock-on is now your one target mark: the heart pierced by a clock hand, beating inside its turning ring. Still drawn: A's reticle, the LOCK ON tag, C's thread and Compendium page, and Charm and Fear (no icons for those).</p>
 </header>
 <main class="wrap">
   <div class="frame lk-C" id="F">
@@ -169,6 +188,18 @@
     { img: 'sx-twelve-oclock', n: 'Twelve O’Clock', lv: 26, no: 47, a: ['rs', 'rs', 'rs', '', '', 'wk', '', 'wk', 'rp', '', 'nu', 'nu'] }
   ];
   var F = document.getElementById('F'), $ = function (id) { return document.getElementById(id); };
+  // Dec 1: Kat's revamp art (revamp-art.js). The fighter's box takes the id "sol", so the thread still starts at her.
+  var XA = window.EQXArt || { ok: false };
+  if (XA.ok && XA.info('solar')) {
+    var old = $('sol'), bx = document.createElement('div'); bx.className = 'solbox';
+    old.id = 'sol0'; old.style.display = 'none'; old.parentNode.insertBefore(bx, old); bx.id = 'sol';
+    XA.fighter(bx, 'solar', { face: 'right', alt: 'Solar' });
+  }
+  function eli(i) { var n = XA.ok && XA.el(AFF[i]); return n ? XA.uiImg(n, 'eli', AFN[i]) : ''; }
+  if (XA.ok && XA.hasUI('target-ring') && XA.hasUI('target-heart')) {
+    var xh = $('xh'); xh.classList.add('art');
+    xh.insertAdjacentHTML('afterbegin', XA.uiImg('target-ring', 'ring2') + XA.uiImg('target-heart', 'heart2'));
+  }
   var look = 'C', cur = 0, known, last = -1, fresh = -1;
   function reset() { known = FOES.map(function () { var k = []; for (var i = 0; i < 12; i++) k.push(i === 9); return k; }); known[0][0] = known[0][1] = true; last = -1; fresh = -1; }
   $('foes').innerHTML = FOES.map(function (f, i) { return '<button type="button" class="foe f' + i + '" data-f="' + i + '" aria-label="Aim at ' + f.n + '"><img alt="" src="' + S + f.img + '.webp"></button>'; }).join('');
@@ -184,7 +215,7 @@
     place($('ret'), g);
     var f = FOES[cur], k = known[cur], row = '';
     for (var i = 0; i < 9; i++) {
-      var v = f.a[i]; row += '<div class="c ' + (k[i] ? (v || 'no') : 'u') + (i === fresh ? ' new' : '') + '"><b>' + AFF[i] + '</b><span>' + (k[i] ? VAL[v] : '?') + '</span></div>';
+      var v = f.a[i]; row += '<div class="c ' + (k[i] ? (v || 'no') : 'u') + (i === fresh ? ' new' : '') + '"><b>' + (eli(i) || AFF[i]) + '</b><span>' + (k[i] ? VAL[v] : '?') + '</span></div>';
     }
     $('plA').innerHTML = '<div class="nm">' + f.n + '<small>Lv ' + f.lv + '</small></div><div class="row">' + row + '</div>';
     if (moved) restart($('plA'), 'go');
@@ -193,7 +224,7 @@
     place($('xh'), g); place($('tagB'), g); place($('wks'), g);
     $('wks').classList.toggle('flip', cur === 2);
     var f = FOES[cur], k = known[cur], h = '', unk = 0;
-    for (var i = 0; i < 9; i++) { if (!k[i]) unk++; else if (f.a[i] === 'wk') h += '<span class="ic' + (i === fresh ? ' new' : '') + '">' + AFF[i] + '</span>'; }
+    for (var i = 0; i < 9; i++) { if (!k[i]) unk++; else if (f.a[i] === 'wk') h += '<span class="ic' + (eli(i) ? ' art' : '') + (i === fresh ? ' new' : '') + '" title="' + AFN[i] + '">' + (eli(i) || AFF[i]) + '</span>'; }
     $('wks').innerHTML = h + (unk ? '<span class="unk">? ×' + unk + '</span>' : '');
     $('tagB').textContent = f.n;
     if (moved) { restart($('xh'), 'go'); restart($('tagB'), 'go'); }
@@ -217,7 +248,7 @@
       var a = (i + 1) * 30 * Math.PI / 180, px = 50 + 39 * Math.sin(a), py = 50 - 39 * Math.cos(a), v = f.a[i], rr = ((i * 37) % 17) - 8;
       if (k[i] && v === 'wk') wk.push(AFN[i]);
       hrs += '<span class="hr ' + (k[i] ? 'k ' + (v === 'wk' ? 'wk' : v === 'nu' || v === 'rp' || v === 'dr' ? 'st' : v === 'rs' ? 'rs' : 'no') : 'u') + (i === fresh ? ' new' : '') + '" style="left:' + px.toFixed(1) + '%;top:' + py.toFixed(1) + '%;--r:' + rr + 'deg">' +
-        (k[i] ? '<span><b>' + AFF[i] + '</b>' + VAL[v] + '</span>' : '<span>' + ROM[i] + '</span>') + '</span>';
+        (k[i] ? '<span><b>' + (eli(i) || AFF[i]) + '</b>' + VAL[v] + '</span>' : '<span>' + ROM[i] + '</span>') + '</span>';
     }
     var hand = last >= 0 ? (last + 1) * 30 : 0;
     pg.innerHTML = '<div class="kk">Compendium · No. ' + f.no + '</div><div class="nm">' + f.n + '</div><div class="lv">Shadow · Lv ' + f.lv + '</div>' +
