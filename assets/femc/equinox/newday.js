@@ -40,6 +40,9 @@
   const hasArt = () => Array.isArray(W.EQX_KNIFE) && W.EQX_KNIFE.indexOf('eq-knife') >= 0;
   const knifeHtml = () => hasArt() ? `<img alt="" src="${esc(((G() && G().base) || '') + 'assets/femc/equinox/art/knife/eq-knife.webp')}">` : TANTO;
   const LEAN = -30;
+  // Kat's painting (art/knife/eq-knife.webp, cut by tools/equinox-cutins-clerks.py): canvas 513 x 2078, the tip at the bottom
+  // centre; its pommel ring (where the thread leaves the hilt) sits 0.827 of the height above the tip. The drawn tanto: 13:60, 0.97.
+  const ART_AR = 513 / 2078, ART_HILT = 0.827;
 
   /* ── Skips and Dark Hour nights, from the last card this save saw ── */
   let force = null; // the debug hook's { skip, dh }
@@ -146,15 +149,15 @@
   function stab(card, fly, geo, dh, quiet) {
     if (!geo || !card.isConnected) return;
     const { tx, ty, H, fr } = geo;
-    const kh = Math.min(innerHeight * 0.62, H * 2.5), kw = kh * 13 / 60;
+    const art = hasArt(), kh = Math.min(innerHeight * 0.62, H * 2.5), kw = kh * (art ? ART_AR : 13 / 60);
     const kn = document.createElement('div');
-    kn.className = 'eqnd-kn' + (hasArt() ? ' art' : '');
+    kn.className = 'eqnd-kn' + (art ? ' art' : '');
     kn.innerHTML = knifeHtml();
     kn.style.width = `${kw}px`; kn.style.height = `${kh}px`;
     kn.style.left = `${tx - kw / 2}px`; kn.style.top = `${ty + kh * 0.083 - kh}px`;
     fly.appendChild(kn);
     const tipY = ty + kh * 0.083, rad = LEAN * Math.PI / 180;
-    const hilt = { x: tx + kh * 0.97 * Math.sin(rad), y: tipY - kh * 0.97 * Math.cos(rad) };
+    const hk = art ? ART_HILT : 0.97, hilt = { x: tx + kh * hk * Math.sin(rad), y: tipY - kh * hk * Math.cos(rad) };
     if (quiet) {
       kn.style.transform = `rotate(${LEAN}deg)`; kn.classList.add('in');
       fly.appendChild(cracks(tx, ty, H, true));

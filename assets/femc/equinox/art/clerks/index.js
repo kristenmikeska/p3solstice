@@ -8,5 +8,8 @@
 /* Dec 1 2026 (Kat): Bookworms already has its owners' portraits (Mitsuko and Bunkichi, used in the Bookworms job), so 63D was
    dropped and the counter shows Mitsuko's face from portraits/mitsuko/ (`dir`; only neutral exists, so every face falls back to it). */
 window.EQX_CLERKS = {
+  aohige: ['neutral', 'happy', 'thanks', 'surprised', 'sorry', 'serious'],
+  bebluev: ['neutral', 'happy', 'thanks', 'surprised', 'sorry', 'serious'],
+  mayoido: ['neutral', 'happy', 'thanks', 'surprised', 'sorry', 'serious'],
   books: { dir: 'assets/femc/portraits/mitsuko/', faces: ['neutral'] }
 };

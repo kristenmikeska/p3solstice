@@ -66890,6 +66890,563 @@
     "assets/femc/equinox/art/bond/eq-rank-mended-frame.webp": "4bcd63af607d04a2265dc9f67782ad5e7de053da89bd8b2cd1589a1f36254294"
    },
    "placement": "Equinox art 45C; tools/equinox-rankcard.py: trimmed to the frame, q92 alpha, haze cleared; rankup.js mendArt lays it over a MAX card (.eqx-rk-mendart) (manifest batch 214, Nov 30 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-knife.png",
+   "size": [
+    724,
+    2172
+   ],
+   "sha256": "e5a28301f676f02fbd1e96c388ad2d3bcbda8e398512958ae80b8b1bb06c3264",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/knife/eq-knife.webp",
+   "outputs": {
+    "assets/femc/equinox/art/knife/eq-knife.webp": "da800f661647014a74bb09b33ab53dde423622cd1e6cee79f5c2958547bc6f88"
+   },
+   "placement": "Equinox art 59A; tools/equinox-cutins-clerks.py knife; EQX_KNIFE; newday.js ART_AR (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-cutin-solar-surprised.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "db53336a56d181509706a38df521b3583f779b6d724f7d9a4d4151bf88246002",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/cutins/solar-surprised.webp",
+   "outputs": {
+    "assets/femc/equinox/art/cutins/solar-surprised.webp": "b2261e947ef1f3f4de26388a49e5d1678cea24d3647a33e0f8e0c48e88674798"
+   },
+   "placement": "Equinox art 60; tools/equinox-cutins-clerks.py cutins; EQX_CUTINS (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-cutin-solar-flustered.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "5a1b2def1eae2cfe6e463a21263201f764f9367dfd40b3f7e591788d964732fe",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/cutins/solar-flustered.webp",
+   "outputs": {
+    "assets/femc/equinox/art/cutins/solar-flustered.webp": "f94023d086b6ed6ddb9b738c20e42235795dd4e025b8795442b13808ddc7a750"
+   },
+   "placement": "Equinox art 60; tools/equinox-cutins-clerks.py cutins; EQX_CUTINS (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-cutin-solar-angry.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "610a1f31f97f1809eac330df53be92a217d06b4ffd3801413e37be9101833442",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/cutins/solar-angry.webp",
+   "outputs": {
+    "assets/femc/equinox/art/cutins/solar-angry.webp": "98e6156c4a838216bac660d6f3bd507f115236b1aa538bb3fc27a9466363f8c6"
+   },
+   "placement": "Equinox art 60; tools/equinox-cutins-clerks.py cutins; EQX_CUTINS (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-cutin-haechan-surprised.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "f544f5702573681d39a3978238e2e0683ef95bb0419cf4495c5ff0ad1274c8f9",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/cutins/haechan-surprised.webp",
+   "outputs": {
+    "assets/femc/equinox/art/cutins/haechan-surprised.webp": "2d395c499d7928d16cc395a9ee04b1f710d1da589d2f0d6d3726120750621ff5"
+   },
+   "placement": "Equinox art 60; tools/equinox-cutins-clerks.py cutins; EQX_CUTINS (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-cutin-haechan-flustered.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "64f9f1a24aca58bab27b1dd50f8f9dc3dbcdba1fa8902db45027b205e015a066",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/cutins/haechan-flustered.webp",
+   "outputs": {
+    "assets/femc/equinox/art/cutins/haechan-flustered.webp": "c67f1772a6093d9005848ce77c5f54eb8cb2f1b17d3f067691fb69164c0b7b6b"
+   },
+   "placement": "Equinox art 60; tools/equinox-cutins-clerks.py cutins; EQX_CUTINS (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-cutin-haechan-angry.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "f221732e399e4f1fbc72af983b331ea61717b3bf59e5c4729b863d0038aedf7e",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/cutins/haechan-angry.webp",
+   "outputs": {
+    "assets/femc/equinox/art/cutins/haechan-angry.webp": "7b92f0e4a3d3109b585b59c951a96882224724b1c4342c8334968b2b847360f8"
+   },
+   "placement": "Equinox art 60; tools/equinox-cutins-clerks.py cutins; EQX_CUTINS (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-cutin-jungwon-surprised.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "9e29e65ff604262b6a1e23c323eec5d70b031a67a0b4ec471125fea781f7114f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/cutins/jungwon-surprised.webp",
+   "outputs": {
+    "assets/femc/equinox/art/cutins/jungwon-surprised.webp": "6d01de8bc5bf3a34879bad37e8ee7054a8e3b841ba6723e67574265d4b57fe52"
+   },
+   "placement": "Equinox art 60; tools/equinox-cutins-clerks.py cutins; EQX_CUTINS (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-cutin-jungwon-flustered.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "82664a07ff6590cc4e51b64efe22a97989d2a53ebe3a47ccd0da0bdfcde16b08",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/cutins/jungwon-flustered.webp",
+   "outputs": {
+    "assets/femc/equinox/art/cutins/jungwon-flustered.webp": "670cb300bd3625cb0bc65e9defa1cffbf38df5ac8c2c866852a7e48c050c7fca"
+   },
+   "placement": "Equinox art 60; tools/equinox-cutins-clerks.py cutins; EQX_CUTINS (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-cutin-jungwon-angry.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "bafeee26d6653ee8ced48cc2a4871deba7752f46fbd4044e6debef4f96ca93d4",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/cutins/jungwon-angry.webp",
+   "outputs": {
+    "assets/femc/equinox/art/cutins/jungwon-angry.webp": "d8903e1031d78e5d171c958c3740d9707f33faa887eedfb05643436a376e967f"
+   },
+   "placement": "Equinox art 60; tools/equinox-cutins-clerks.py cutins; EQX_CUTINS (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-cutin-minji-surprised.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "8b66910cf4648ce58f6f06c3f0fd01033c34186bfbf4e76eb51ad920704a0d2b",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/cutins/minji-surprised.webp",
+   "outputs": {
+    "assets/femc/equinox/art/cutins/minji-surprised.webp": "06b3f4be06de0df8e126965a9e515086d5e72b1cc5c3272ee9da09674b6c43d2"
+   },
+   "placement": "Equinox art 60; tools/equinox-cutins-clerks.py cutins; EQX_CUTINS (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-cutin-minji-flustered.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "79f7bde22fbddd8ca922a8fc30c6acd9d448f8647f4f3a3f54ccae1581b53c96",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/cutins/minji-flustered.webp",
+   "outputs": {
+    "assets/femc/equinox/art/cutins/minji-flustered.webp": "aa77f5b4ad8a6355d91b14a03e97fda4e4e80f6056fcd1755ab31717eff233cb"
+   },
+   "placement": "Equinox art 60; tools/equinox-cutins-clerks.py cutins; EQX_CUTINS (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-cutin-minji-angry.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "6c08e17d1b90f05c2624d290e234ca7446389e834bbaf2990d861f8b2f590da8",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/cutins/minji-angry.webp",
+   "outputs": {
+    "assets/femc/equinox/art/cutins/minji-angry.webp": "8fb41e921150d4fcf1162ee2c1d5f0cedf2327185637f4c0dbdbec551d20f253"
+   },
+   "placement": "Equinox art 60; tools/equinox-cutins-clerks.py cutins; EQX_CUTINS (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-cutin-yunjin-surprised.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "e36d65cc30aad9710b4ff7027f17983beac18999182a73385a49ca78f21e6a56",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/cutins/yunjin-surprised.webp",
+   "outputs": {
+    "assets/femc/equinox/art/cutins/yunjin-surprised.webp": "d68c9972e4d07cc66e5e1d08b15af426216fc811df13b57e3abf982d8c4bc7e9"
+   },
+   "placement": "Equinox art 60; tools/equinox-cutins-clerks.py cutins; EQX_CUTINS (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-cutin-yunjin-flustered.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "4d02da755f62c97caecfbe3c6ba712a011b80ee7894a009c4590098ff9a0f37e",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/cutins/yunjin-flustered.webp",
+   "outputs": {
+    "assets/femc/equinox/art/cutins/yunjin-flustered.webp": "29e2a0f0aada52b732f69591b46da1dec18410574f951eacff6c9394ab55fbfb"
+   },
+   "placement": "Equinox art 60; tools/equinox-cutins-clerks.py cutins; EQX_CUTINS (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-cutin-yunjin-angry.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "0a8ba44c1e127afc027e3fc7128ba793ef91422211656bf48cc9dc65e740d394",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/cutins/yunjin-angry.webp",
+   "outputs": {
+    "assets/femc/equinox/art/cutins/yunjin-angry.webp": "5033e9789a4c746003733506d1f9ab4149a26e09c9d40e6639a63cb7c5091819"
+   },
+   "placement": "Equinox art 60; tools/equinox-cutins-clerks.py cutins; EQX_CUTINS (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-cutin-hanni-surprised.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "49469843aab8bb3435bedd164f7242c734ab64cf0767774f16bc78a6fcb52d42",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/cutins/hanni-surprised.webp",
+   "outputs": {
+    "assets/femc/equinox/art/cutins/hanni-surprised.webp": "ca594a6e8e08ff1f07555ee21aa73b7f879d5ae7d5596f22a7c1345f5ceb716b"
+   },
+   "placement": "Equinox art 60; tools/equinox-cutins-clerks.py cutins; EQX_CUTINS (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-cutin-hanni-flustered.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "db4e97df3220f6a2cc66f6bc1655ad823505dfeaac77100467c8e5f3cee5caaf",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/cutins/hanni-flustered.webp",
+   "outputs": {
+    "assets/femc/equinox/art/cutins/hanni-flustered.webp": "d103e4c2a09242fff40399065f84ca7ba400389ee11835907e30308e3e979705"
+   },
+   "placement": "Equinox art 60; tools/equinox-cutins-clerks.py cutins; EQX_CUTINS (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-cutin-hanni-angry.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "c7928b4c2530c268ead4cae320aef0414608aeef7247bf2708d91732d0b0a142",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/cutins/hanni-angry.webp",
+   "outputs": {
+    "assets/femc/equinox/art/cutins/hanni-angry.webp": "0daf99ff32bebe2a0a771c9ffac877557f2f6a7b139155be134318d7a376e3e5"
+   },
+   "placement": "Equinox art 60; tools/equinox-cutins-clerks.py cutins; EQX_CUTINS (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-cutin-hyein-surprised.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "bfb0f15f349d56cb02c6e5f8c2c990316f8562cbe929230eb3016e6988ab6ae5",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/cutins/hyein-surprised.webp",
+   "outputs": {
+    "assets/femc/equinox/art/cutins/hyein-surprised.webp": "67942e6c6d64e21038b8d734fa20ecdb43c783dd8ecfb916eaf9de4edd944669"
+   },
+   "placement": "Equinox art 60; tools/equinox-cutins-clerks.py cutins; EQX_CUTINS (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-cutin-hyein-flustered.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "dbca7ae17e3bd4b3ca8d7a3237d48ecd3cdfd051465a193419aad742687638e7",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/cutins/hyein-flustered.webp",
+   "outputs": {
+    "assets/femc/equinox/art/cutins/hyein-flustered.webp": "2c70f8bd3b004113e072fe74e091a5d21a5888fcb580b008a7083839080201f7"
+   },
+   "placement": "Equinox art 60; tools/equinox-cutins-clerks.py cutins; EQX_CUTINS (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-cutin-hyein-angry.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "628a527d24ac03965973eb0b0b5673609e36e2756e9cccb8bda4a87684818138",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/cutins/hyein-angry.webp",
+   "outputs": {
+    "assets/femc/equinox/art/cutins/hyein-angry.webp": "6fcef82bf6474ce44397a48f23225338cf585e2707364e83f302af431689da10"
+   },
+   "placement": "Equinox art 60; tools/equinox-cutins-clerks.py cutins; EQX_CUTINS (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-cutin-jihoon-surprised.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "f572774784ce8013c85b5eb739549923ada1b58d5703a6fa3a1d049bb92308ea",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/cutins/jihoon-surprised.webp",
+   "outputs": {
+    "assets/femc/equinox/art/cutins/jihoon-surprised.webp": "b2029ad6c379a091b083ef95fb1251f6b299f44d52e45dede01f19bae301aa0f"
+   },
+   "placement": "Equinox art 60; tools/equinox-cutins-clerks.py cutins; EQX_CUTINS (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-cutin-jihoon-flustered.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "d2416c2388bc549f453c9ff4d773fcd5494f64ab1190b8842144ceec3b059286",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/cutins/jihoon-flustered.webp",
+   "outputs": {
+    "assets/femc/equinox/art/cutins/jihoon-flustered.webp": "17f50fc7e2d224f53677473c2f9ca5675671029954eeeb6311d92c1446bcdea5"
+   },
+   "placement": "Equinox art 60; tools/equinox-cutins-clerks.py cutins; EQX_CUTINS (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-cutin-jihoon-angry.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "1eb25ced635d4be4dfea4abbbc6d6f0e4bcb3126517813969067c278009301f2",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/cutins/jihoon-angry.webp",
+   "outputs": {
+    "assets/femc/equinox/art/cutins/jihoon-angry.webp": "4034308e6beb1e1e62b862e5fe254285809f5353fac50f14b3c08c1577e9b056"
+   },
+   "placement": "Equinox art 60; tools/equinox-cutins-clerks.py cutins; EQX_CUTINS (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-clerk-aohige.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "1e85238563a2dba1b8fc6dc8379bd3c4eedf3936a2448a1a60d5ce0b3f4f3ab5",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/clerks/aohige-neutral.webp",
+   "outputs": {
+    "assets/femc/equinox/art/clerks/aohige-neutral.webp": "c2a8327a503499d51264eaa98651b9100f499bf6ecaebd345b95d2fee3f80334",
+    "assets/femc/equinox/art/clerks/aohige-happy.webp": "0ee5ad46a514ad06478c21f31bec59ba4573285393024f0ca0eeaf4859dfc939",
+    "assets/femc/equinox/art/clerks/aohige-thanks.webp": "c15f88066cccfd7b051a9a2fe10062e03cfb25b4b088506aad9f395c47bdb997",
+    "assets/femc/equinox/art/clerks/aohige-surprised.webp": "9fc8f6c8a9dc3b05cf3c52d5b2858d82b1e6440012e70b0a500f6da55bd303fd",
+    "assets/femc/equinox/art/clerks/aohige-sorry.webp": "3a467c6c9e69a6630a7edbaef3618bb69bfeaa417fa32d17f60072ef53f96261",
+    "assets/femc/equinox/art/clerks/aohige-serious.webp": "55af630d6948d64afbb0bb84d62c667f1da7f4cf307364b825780395c62c459a"
+   },
+   "placement": "Equinox art 63; tools/equinox-cutins-clerks.py clerks; EQX_CLERKS (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-clerk-bebluev.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "a848e047a27f279c445a2ebee55cd9f618b3e227669632677179e1c3f3886e73",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/clerks/bebluev-neutral.webp",
+   "outputs": {
+    "assets/femc/equinox/art/clerks/bebluev-neutral.webp": "1646f52203f46ece8aa166d13c512b80dcdcfbb1dda38365780dfeb1177da387",
+    "assets/femc/equinox/art/clerks/bebluev-happy.webp": "faf9cf1e039d7ed2094921fd53231c1551be260b76ccf458a045e965cbd0df86",
+    "assets/femc/equinox/art/clerks/bebluev-thanks.webp": "0ab2d4eb5b61aa68bc792e9d0fae735f411f6e841478fc52305fb8ba97079d91",
+    "assets/femc/equinox/art/clerks/bebluev-surprised.webp": "8a10d1a1f9d21a42bd7c34dff9a3e2e79e7233f729de45e7e5c20699d4174fee",
+    "assets/femc/equinox/art/clerks/bebluev-sorry.webp": "d6d849d9f938238619f4f100ce2bcc368de7ae9314c6352c0d01a68c5e301b59",
+    "assets/femc/equinox/art/clerks/bebluev-serious.webp": "4fd9110a9628c66375f28a15aac4d764431c5ff28dafd1924d3b4d42c9c7d896"
+   },
+   "placement": "Equinox art 63; tools/equinox-cutins-clerks.py clerks; EQX_CLERKS (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-clerk-mayoido.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "cd9002a6f7b58fd25ea796dbe9216c77b58aa28b339bc4eed01717fcaea13b31",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/clerks/mayoido-neutral.webp",
+   "outputs": {
+    "assets/femc/equinox/art/clerks/mayoido-neutral.webp": "3206d3c8ff02075129db04503f9255a66ea171ad1aefb8b2f84d0c2c1f35eeb2",
+    "assets/femc/equinox/art/clerks/mayoido-happy.webp": "dfff09a16e3264521f56d4ec0d94d111300e58cdd839d427b70e622e9add137a",
+    "assets/femc/equinox/art/clerks/mayoido-thanks.webp": "62ac02c0b74f4618d303d3606d87598c022247a58e4ee252f92cd3202b9d1d8a",
+    "assets/femc/equinox/art/clerks/mayoido-surprised.webp": "ded0456f6eb8c1b19651efc71aa11c71b45e67821300e589cf933c2bb57767b4",
+    "assets/femc/equinox/art/clerks/mayoido-sorry.webp": "e375f322f23ebd39693499060ec9e3ad2817a63bf1904292b7154413bf5d64a3",
+    "assets/femc/equinox/art/clerks/mayoido-serious.webp": "d35937f40f12021a97a8ede1c9c0e96c55544057f93c751b169642c987dac3d0"
+   },
+   "placement": "Equinox art 63; tools/equinox-cutins-clerks.py clerks; EQX_CLERKS (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-velvet-door-1.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "2a78ea7b92e8732a3efdc752e17d3e56ea8cbabaf8967211392947c4b824cb37",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/velvet/door-1.webp",
+   "outputs": {
+    "assets/femc/equinox/art/velvet/door-1.webp": "bd54fe06441b6dfe6ff5cb7216a8998c404023b832ad7e3afcc74cbe75684454"
+   },
+   "placement": "Equinox art 61; tools/equinox-velvet.py; velvet.js (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-velvet-door-2.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "9f8e2fbe5a52909842a3fc2ed51b5525a6ec37959180d73053051fb0d427a076",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/velvet/door-2.webp",
+   "outputs": {
+    "assets/femc/equinox/art/velvet/door-2.webp": "5f977bbbf99f22855a742804211755fdbdce315d923d470b0ef2852118f5cbf6"
+   },
+   "placement": "Equinox art 61; tools/equinox-velvet.py; velvet.js (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-velvet-door-3.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "c440b2be52f72657bbdd93212e5fef50036af605d8eaa47d5dd1c78305bfb9d9",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/velvet/door-3.webp",
+   "outputs": {
+    "assets/femc/equinox/art/velvet/door-3.webp": "e48fa5ae0a21a62496517398669ba1dec922dcd6c68c59a229bee2e22ed5cc33"
+   },
+   "placement": "Equinox art 61; tools/equinox-velvet.py; velvet.js (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-velvet-key.png",
+   "size": [
+    724,
+    2172
+   ],
+   "sha256": "6a35774a9491fb2c686c4c0d22986c740827bc0b5e4f1a4001b46f551f3e30dd",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/velvet/key.webp",
+   "outputs": {
+    "assets/femc/equinox/art/velvet/key.webp": "5f8fcf3fddbce02ae69889d5efdc649f126d2e78315a29efaa10e5f090983b8c"
+   },
+   "placement": "Equinox art 61D; tools/equinox-velvet.py; velvet.js (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-velvet-blink.png",
+   "size": [
+    1448,
+    1086
+   ],
+   "sha256": "f7fd2fd54340df8dfa4c4ceef88f1032daf9aa7cf8b43e0943b7659761832be6",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/velvet/blink-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/velvet/blink-0.webp": "b6a8467bfbd7811e6a8af1c00a8936eb7107bdb7162f816ad9a3edc11e133eb8",
+    "assets/femc/equinox/art/velvet/blink-1.webp": "a887fb7f8a0956ef2bbae64173e898da5b3e4987362b5b0037d0fcef9b1adf29",
+    "assets/femc/equinox/art/velvet/blink-2.webp": "1fbfd0874bad5cbf722e8db94e5881141754c94c762fb4eb6b6ef2a8135132dd"
+   },
+   "placement": "Equinox art 61E; tools/equinox-velvet.py; velvet.js (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-walkhome-street.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "cdf158917f024ef71ab9d856dce68e8989c4c614ad655339946646c1be6b6add",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walkhome/eq-walkhome-street.webp",
+   "outputs": {
+    "assets/femc/equinox/art/walkhome/eq-walkhome-street.webp": "ee74bde77517443805341061c3ed9065dbeb5a4bae1b060038667240c71de18b"
+   },
+   "placement": "Equinox art 62; tools/equinox-walkhome.py; walkhome.js (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-walkhome-street-dark.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "e555475c127954229e2815db238960273b326acb556e0bc2a8608ae1088864dd",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walkhome/eq-walkhome-street-dark.webp",
+   "outputs": {
+    "assets/femc/equinox/art/walkhome/eq-walkhome-street-dark.webp": "2a50bf880e2bfc47f076ed45a36bce3b914fa5a2636113643a851bfa3fdd3aa6"
+   },
+   "placement": "Equinox art 62; tools/equinox-walkhome.py; walkhome.js (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-walkhome-floor.png",
+   "size": [
+    2172,
+    724
+   ],
+   "sha256": "5fe3e3b0656e65b1e0cf0c033a600d68dea6a0a6f1c7ad97dc178438f9649285",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walkhome/eq-walkhome-floor.webp",
+   "outputs": {
+    "assets/femc/equinox/art/walkhome/eq-walkhome-floor.webp": "c89462ff6a369324ebc2a54ee72a1a6af68ae94d65acce7a1998f89d2c45a387"
+   },
+   "placement": "Equinox art 62; tools/equinox-walkhome.py; walkhome.js (batch 215, Dec 1 2026)"
   }
  ],
  "batch1Validation": {
