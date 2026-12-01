@@ -11,7 +11,8 @@ OUT -> assets/femc/equinox/art/bond/ (all q92 alpha, method 6; alpha <= 8 haze a
   45B eq-rank-thread.png (3 rows)       -> eq-rank-thread-taut / -slack / -frayed.webp (each row trimmed to its ink, for the record),
         and the pieces rankup.js draws with: eq-rank-thread-body.webp (a plain stretch of the taut row, no knot, no ends: tiled
         along the game's curve) and eq-rank-knot.webp / eq-rank-knot-frayed.webp (the taut row's knot, the frayed row's knot).
-  45C eq-rank-mended-frame.png (if found) -> eq-rank-mended-frame.webp (not wired: rankup.css .gs-card.mended::after)."""
+  45C eq-rank-mended-frame.png (art batch 214) -> eq-rank-mended-frame.webp, trimmed to the frame's outer edge (994 x 1430, a
+        transparent window, the round number plate opaque): rankup.js mendArt lays it over a MAX card (`.eqx-rk-mendart`)."""
 import importlib.util, sys
 from pathlib import Path
 import numpy as np
@@ -81,7 +82,9 @@ def main():
     p = ew.src_one('eq-rank-thread.png')
     if p: thread(p, made)
     p = ew.src_one('eq-rank-mended-frame.png')
-    if p: save(ideas.clean_fx(Image.open(p).convert('RGBA'), p.name), 'eq-rank-mended-frame.webp', made)
+    if p:   # art batch 214: trimmed to its ink (the card's outer edge), so rankup.css can lay it edge to edge over the card
+        im = ideas.clean_fx(Image.open(p).convert('RGBA'), p.name)
+        save(im.crop(im.getchannel('A').point(lambda v: 255 if v > 16 else 0).getbbox()), 'eq-rank-mended-frame.webp', made)
     if '--preview' in sys.argv:
         pv = Path(sys.argv[sys.argv.index('--preview') + 1]); pv.mkdir(parents=True, exist_ok=True)
         ims = [Image.open(f).convert('RGBA') for f in made]

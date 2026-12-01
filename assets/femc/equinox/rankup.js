@@ -23,7 +23,8 @@
        (`.eqx-rk-crackart`); with a picture up the drawn cracks hide (`.gs-card.eqx-rk-art`).
      thread: Kat's yarn tiled along the same curve (`eq-rank-thread-body.webp` in short slices, `drawArt`), her knot
        (`eq-rank-knot.webp`; ranks 11+ the frayed one, bigger) at each rank's point; the drawn stroke and dots hide (`.art`).
-     still to come: a MAX "mended card" frame (tarot border, red-filled cracks, transparent centre): `.gs-card.mended::after`.
+     mended frame (art batch 214): `eq-rank-mended-frame.webp`, a MAX card's border held together by red-filled cracks,
+       laid edge to edge over the card (`mendArt`, `.eqx-rk-mendart`; transparent window, Kat's own number plate).
    Test hook: window.__eqxRankUp(id, n) shows the card for link `id` at rank n (scene.js rankUp; it changes no save). */
 (function () {
   'use strict';
@@ -102,6 +103,7 @@
     card.insertAdjacentHTML('beforeend', `<span class="eqx-rk-arc${window.FemcEqxIcons ? ' eqi-chip' : ''}">${esc(l.arcana || '')}</span>`);
     if (max) card.classList.add('mended');
     crackArt(card, n, top);
+    if (max) mendArt(card);
 
     let pips = '';
     for (let i = 1; i <= top; i++) pips += `<i class="${i > 10 ? 'feb ' : ''}${i <= n ? 'on ' : ''}${i === n ? 'just' : ''}"></i>`;
@@ -135,6 +137,14 @@
         `<img class="now${was !== now ? ' fresh' : ''}" src="${ART + names[0]}" alt="">`;
       card.appendChild(el);
       card.classList.add('eqx-rk-art');
+    });
+  }
+
+  // A at MAX, Kat's mended frame over the whole card (border, red seams, number plate; the window shows the tarot).
+  function mendArt(card) {
+    pic('eq-rank-mended-frame.webp').then(ok => {
+      if (!ok || !card.isConnected) return;
+      card.insertAdjacentHTML('beforeend', `<img class="eqx-rk-mendart" src="${ART}eq-rank-mended-frame.webp" alt="" aria-hidden="true">`);
     });
   }
 

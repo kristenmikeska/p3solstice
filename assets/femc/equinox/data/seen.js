@@ -49,8 +49,8 @@
      cg/eqx-seen-caught-<id>.webp (`CAUGHT`), from the arrival line until the four choices, only when the run-in happens at
      the place that picture is drawn in (each shows one place: Haechan the mall, Akihiko the pier, Shinjiro the strip,
      Jungwon school, Jihoon Game Panic in the mall, Minji seaside park); anywhere else it stays words. The witness's post
-     carries the place's photo, tp-equinox-seen-<place> (art/texts/equinox/, tools/femc-text-photos.py): in for the pier,
-     seaside park, the gym, the station and the mall; the strip, school and the shrine stay text until their pictures come.
+     carries the place's photo, tp-equinox-seen-<place> (art/texts/equinox/, tools/femc-text-photos.py): all eight are in
+     (the pier, seaside park, the gym, the station and the mall in batch 213; the strip, school and the shrine in batch 214).
    Writing: no novel titles, places only; plain choice = Solar speaks, (parentheses) = she acts; cut away before anything.
    [INVENTED — confirm]: who's a regular where and who witnesses (PLACES); the witnesses' chat lines and the forward into
    the rota; the red in the glass in the photo (one B in three); every line here. */

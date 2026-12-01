@@ -150,6 +150,8 @@
 .ruD .gfig { position: absolute; z-index: 2; left: 1cqw; bottom: 0; height: min(88cqh, 50.7cqw); aspect-ratio: 899 / 992; filter: drop-shadow(1.2cqw 0 0 var(--red)); transform-origin: 50% 100%; animation: facein .5s .15s var(--spring) both; }
 .ruD .gfig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; transition: opacity .18s ease; }
 .ruD .gfig img + img { opacity: 0; } .ruD .gfig.swap img:first-child { opacity: 0; } .ruD .gfig.swap img + img { opacity: 1; }
+/* Kat's six-frame sheets (art batch 214, art/statup/; the game's statup.js plays them the same way) */
+.ruD .gfig.art img { opacity: 0; transition: none; } .ruD .gfig.art img.on { opacity: 1; }
 .ruD .gfig.knowledge { animation: facein .5s .15s var(--spring) both, kno 1.4s .7s ease-in-out both; }
 .ruD .gfig.courage { animation: facein .5s .15s var(--spring) both, cou .9s .65s cubic-bezier(.2, 1.6, .4, 1) both; }
 .ruD .gfig.proficiency { animation: facein .5s .15s var(--spring) both, pro 1.2s .7s steps(6) both; }
@@ -223,6 +225,7 @@
 .stats { display: flex; flex-wrap: wrap; gap: 8px; }
 @media (max-width: 720px) { .ruA .face, .ruA .fig { height: 60cqh; opacity: .55; } .ruA .artnote { display: none; } .ruA .txt { left: 4cqw; top: 22cqh; } .ruA .nm { font-size: 8cqh; } .ruB .paper { width: 86cqw; } .ruB .face { display: none; } }
 </style>
+<script src="../../assets/femc/equinox/art/statup/index.js?v=2"></script>
 </head>
 <body>
 <header class="top">
@@ -355,11 +358,16 @@
     if (look === 'D') {
       for (var j = 1; j <= 5; j++) pips += '<i class="' + (j < from + 1 ? 'on' : j === to ? 'new' : '') + '"></i>';
       ru.className = 'ru on ruD';
-      ru.innerHTML = '<i class="dim"></i><i class="band"></i><i class="band k"></i><div class="gfig ' + id + (RM.matches ? ' swap' : '') + '">' +
-        FACES[id].map(function (f) { return '<img alt="" src="../../assets/femc/portraits/solar-equinox/' + f + '.webp">'; }).join('') + '</div>' + (RM.matches ? '' : pfx(id)) +
+      // Kat's frames when they're cut (ranks 6+ use the -hi sheet), else the stand-in faces
+      var SU = window.EQX_STATUP || {}, key = to >= 6 && SU[id + '-hi'] ? id + '-hi' : id, nfr = SU[key] || 0, figIn = '';
+      for (var f = 0; f < nfr; f++) figIn += '<img alt="" class="' + (f === (RM.matches ? nfr - 1 : 0) ? 'on' : '') + '" src="../../assets/femc/equinox/art/statup/' + key + '-' + f + '.webp">';
+      ru.innerHTML = '<i class="dim"></i><i class="band"></i><i class="band k"></i><div class="gfig ' + id + (nfr ? ' art' : RM.matches ? ' swap' : '') + '">' +
+        (nfr ? figIn : FACES[id].map(function (f) { return '<img alt="" src="../../assets/femc/portraits/solar-equinox/' + f + '.webp">'; }).join('')) + '</div>' + (RM.matches ? '' : pfx(id)) +
         '<div class="txt"><p class="k">Social stat</p><p class="nm">' + gly(id) + '<span>' + d.n + '</span></p><p class="up">Rank up!</p>' +
         '<p class="rk"><s>' + d.r[from - 1] + '</s><span>▸</span><b>' + d.r[to - 1] + '</b></p><p class="pips">' + pips + '<small>Rank ' + to + ' / 15</small></p></div><p class="ghint">' + hint + '</p>';
-      if (!RM.matches) { var fg = ru.querySelector('.gfig'); setTimeout(function () { fg.classList.add('swap'); }, 900);
+      if (!RM.matches && nfr) { var fims = ru.querySelectorAll('.gfig img');
+        for (var q = 1; q < nfr; q++) (function (q) { setTimeout(function () { fims.forEach(function (x, m) { x.classList.toggle('on', m === q); }); }, 520 + q * 105); })(q); }
+      if (!RM.matches) { var fg = ru.querySelector('.gfig'); if (!nfr) setTimeout(function () { fg.classList.add('swap'); }, 900);
         setTimeout(function () { ru.animate([{ transform: 'translate(.5cqw,0)' }, { transform: 'translate(-.5cqw,.3cqh)' }, { transform: 'none' }], { duration: 240 }); }, 380); }
     } else {
       for (var i = 1; i <= 5; i++) pips += SUNE(i <= to ? (i > from ? 'on new' : 'on') : '');

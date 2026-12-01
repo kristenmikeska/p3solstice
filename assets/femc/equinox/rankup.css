@@ -35,7 +35,10 @@
 :root:not(.eqx-still) .eqx-rk-crackart img.now.fresh { animation: eqx-rk-crackin .7s .75s ease-out both; }
 @keyframes eqx-rk-crackin { from { opacity: 0; transform: scale(1.04); } }
 .gs-rank.eqx-rk .gs-card.eqx-rk-art > .eqx-rk-cracks { visibility: hidden; }
-/* ART: a MAX "mended card" frame (tarot border, red-filled cracks, transparent centre) would sit in .gs-card.mended::after. */
+/* Kat's MAX "mended card" frame (art batch 214; rankup.js mendArt): over the card and its bone border, edge to edge, above the
+   crack pictures; it fades in with the last cracks. */
+.gs-rank.eqx-rk .gs-card > .eqx-rk-mendart { visibility: visible; position: absolute; z-index: 2; inset: -.5cqh; width: calc(100% + 1cqh); height: calc(100% + 1cqh); object-fit: fill; pointer-events: none; }
+:root:not(.eqx-still) .gs-rank.eqx-rk .gs-card > .eqx-rk-mendart { animation: eqx-rk-crackin .7s .75s ease-out both; }
 .gs-rank.eqx-rk .gs-card.mended { box-shadow: 0 2cqh 3cqh rgba(0, 0, 0, .8), 0 0 0 .3cqh var(--eq-red), 0 0 3cqh rgba(215, 16, 44, .55); }
 :root.eqx-calm .gs-rank.eqx-rk .gs-card.mended { box-shadow: 0 2cqh 3cqh rgba(0, 0, 0, .8), 0 0 0 .3cqh var(--eq-red); }
 .gs-rank.eqx-rk .eqx-rk-arc { position: absolute; left: 0; right: 0; bottom: -6cqh; text-align: center; font: italic 900 3.2cqh/1 var(--cond); letter-spacing: .3em; text-transform: uppercase; color: var(--eq-bone); }

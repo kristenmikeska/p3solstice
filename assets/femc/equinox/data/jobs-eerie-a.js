@@ -56,7 +56,7 @@ Object.assign(window.EQX_JOBS_EERIE, {
         { n: "At closing he folded the timetable into his coat pocket, bowed to Mitsuko, tipped an invisible cap to Solar, and went out into the blue evening, and the bell over the door rang behind him, once, like it was counting." }
       ] },
       { id: 'jb-bw-2', at: 5, after: '6/15', prev: 'jb-bw-1', scene: [
-        { place: 'Iwatodai Strip · Bookworms · The Back Room' }, // BG: Bookworms' back room, a long narrow stockroom of shelves that goes further than it should, one bare bulb
+        { place: 'Iwatodai Strip · Bookworms · The Back Room', bg: 'eqx-bookworms-backroom' }, // art 55A (art batch 214)
         { n: "Bunkichi sent her into the back room for a box of house-clearance books Mr. Tsukada had dropped off, *on the left, dear, by the mop, you can't miss it*, and she had been in the back room a hundred times and knew exactly what it looked like, which was a closet, essentially, a closet with ambitions, a mop and a sink and four shelves of overflow and a calendar from 1998." },
         { n: "It was longer than that. Not much. A shelf's length, maybe two. She stood in the doorway with the light switch under her thumb and the bulb swinging a little on its cord and counted the shelves, four, five, six, and past six the bulb didn't reach, and the shelves went on into the dark the way a corridor does, the books on them dark too, spines without titles." },
         { n: "The air back there was cold and damp in a way the shop never was, a cellar cold, a stone cold, and it smelled faintly of old water. Somewhere further in, not close, a page turned." },
@@ -80,7 +80,7 @@ Object.assign(window.EQX_JOBS_EERIE, {
         { n: "She put it back exactly the way it had been, face-down, open, his place kept, and Mitsuko watched her do it and nodded, once, like that was the right thing, like they'd agreed on something." }
       ] },
       { id: 'jb-bw-4', at: 11, after: '10/20', prev: 'jb-bw-3', scene: [
-        { place: 'Iwatodai Strip · Bookworms · The Back Room' }, // BG: the back room again (same as jb-bw-2), the far end lit faintly red
+        { place: 'Iwatodai Strip · Bookworms · The Back Room', bg: 'eqx-bookworms-backroom-red' }, // art 55B (art batch 214)
         { n: "The back room was long again. She knew it before she opened the door, because the cold was coming under it, a thin cellar draft across her ankles that smelled of old water, and because from the other side of it, down at the far end where the bulb didn't reach, a voice was reading station names, pleasantly, to nobody." },
         { s: 'hirata', t: "...then all stations. Mind the gap. Mind the gap, please." },
         { n: "She stood with her hand on the knob. Bunkichi was at the front with a customer. Mitsuko had gone to the post office. The bulb on its cord was very still, and the dark past the sixth shelf had a faint warm color in it now, deep down, the color the sky went at midnight that nobody else in this town ever saw, and she had a very good idea what the far end of that corridor would be like, and how far down it would go." },

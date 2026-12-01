@@ -66366,6 +66366,530 @@
     "assets/femc/equinox/art/bond/eq-rank-knot-frayed.webp": "71c53bea27491bd98c54cf4654f0b52a5df31fa9ba60e946745ea3ebc4494544"
    },
    "placement": "Equinox art 45B; tools/equinox-rankcard.py: the three rows trimmed (kept for the record), the taut row's plain stretch (body) and the taut / frayed knots, q92 alpha; rankup.js drawArt tiles the body along the drawn curve, knots at the rank points (frayed for ranks 11+) (manifest batch 213, Nov 30 2026)"
+  },
+  {
+   "batch": 214,
+   "source": "eqx-seen-strip.png",
+   "sourceNow": "~/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-seen-strip.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "c65f5185a1e30fc57e9fd21377b0532f99592884d8409f1fbb6bb5ebc39777cc",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/texts/equinox/seen-strip.webp",
+   "conversion": "EXIF rotation, longest side at most 1080, WebP q82",
+   "placement": "text photo slot tp-equinox-seen-strip (FEMC-TEXT-PHOTOS.md): a photo bubble in the epilogue phone / scene phone, its banner thumbnail",
+   "tool": "python3 tools/femc-text-photos.py tp-equinox-seen-strip <source>",
+   "outputs": {
+    "assets/femc/game/art/texts/equinox/seen-strip.webp": "27e27bc66d7c93dbf741b78b7893ae25566a5aaee68ef9c56da4257596bad72f"
+   }
+  },
+  {
+   "batch": 214,
+   "source": "eqx-seen-school.png",
+   "sourceNow": "~/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-seen-school.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "b8819e1335dd77ad1fcbc4ebf08c1a1620126258bc3bacd33613325b233f992c",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/texts/equinox/seen-school.webp",
+   "conversion": "EXIF rotation, longest side at most 1080, WebP q82",
+   "placement": "text photo slot tp-equinox-seen-school (FEMC-TEXT-PHOTOS.md): a photo bubble in the epilogue phone / scene phone, its banner thumbnail",
+   "tool": "python3 tools/femc-text-photos.py tp-equinox-seen-school <source>",
+   "outputs": {
+    "assets/femc/game/art/texts/equinox/seen-school.webp": "2ccfdb9d6674ca296838b48c0d21e3dab0e48b1788253738b0c1e66a03c6be25"
+   }
+  },
+  {
+   "batch": 214,
+   "source": "eqx-seen-shrine.png",
+   "sourceNow": "~/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-seen-shrine.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "9499a27a3f9dabc4c87545d560aa9baee445ad21c5f2329543a33574676313ec",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/texts/equinox/seen-shrine.webp",
+   "conversion": "EXIF rotation, longest side at most 1080, WebP q82",
+   "placement": "text photo slot tp-equinox-seen-shrine (FEMC-TEXT-PHOTOS.md): a photo bubble in the epilogue phone / scene phone, its banner thumbnail",
+   "tool": "python3 tools/femc-text-photos.py tp-equinox-seen-shrine <source>",
+   "outputs": {
+    "assets/femc/game/art/texts/equinox/seen-shrine.webp": "631e90e5e1a09b92e69e44b5199f4faf7af279ae9650204aba1511f4ec90939b"
+   }
+  },
+  {
+   "batch": 214,
+   "source": "Equinox/eq-statup-knowledge.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "dbf8097fb41b34ade083925258430ac671313e338f0861448b104a19d94cccee",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/statup/knowledge-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/statup/knowledge-0.webp": "2fbf4b624e352d0e3b79da9aff7a5e9b042d6ed53972c938af2bc8a1dac9c8e4",
+    "assets/femc/equinox/art/statup/knowledge-1.webp": "520489a87233d7a59eeae76fe8ade5a12d1923f6908c3388f7a07789958ea00d",
+    "assets/femc/equinox/art/statup/knowledge-2.webp": "3486f8eb7c1b8d43a266e34915df73b9ded1314d54d66fd329cdca58e67d6c27",
+    "assets/femc/equinox/art/statup/knowledge-3.webp": "d5573631f4b9bb70b3ccdd9c75d418fd900f2111d1090c6d2506ec6e7a49abeb",
+    "assets/femc/equinox/art/statup/knowledge-4.webp": "e592aa8152b0cefe545454e3a5b699ec004974a754b6b2d9c83a276536fd97d4",
+    "assets/femc/equinox/art/statup/knowledge-5.webp": "3755b606a0c67f7c2c3c7e29a21d8c560afb37cbaf8e4b6476fc9d67f43c7562"
+   },
+   "placement": "Equinox art 58A; tools/equinox-statup.py: six frames on one canvas per stat (head-matched x, bust cut on the bottom, never cropped), q92 alpha, haze cleared; art/statup/index.js EQX_STATUP.knowledge = 6, statup.js plays them in the rank-up cut-in (ranks 1-5, or every rank without a -hi sheet) (manifest batch 214, Nov 30 2026)"
+  },
+  {
+   "batch": 214,
+   "source": "Equinox/eq-statup-courage.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "b68b164d1092751b94f2f567f210f250eb06695d82fbb05c2d41efef9fb63355",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/statup/courage-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/statup/courage-0.webp": "4e87d9cfee1969deefff33e16fc7ea9249210b1a6036b6810260a9e25a17620f",
+    "assets/femc/equinox/art/statup/courage-1.webp": "1e588670bdc8e7419e5a19813c4d1068b6db8ee1d4a620f8a043696d7f7bd215",
+    "assets/femc/equinox/art/statup/courage-2.webp": "58e94425370190be5a887b976a384ac93c416a36601d8b5d4215b75ef8797182",
+    "assets/femc/equinox/art/statup/courage-3.webp": "121007d395bb346ac8f0fed276482b5c5671106ae1093dc76c0638aaa514cd44",
+    "assets/femc/equinox/art/statup/courage-4.webp": "b6bf679f969a3514c3fbc96f6a45cac27acab1ea52d871afcb0c468063141ace",
+    "assets/femc/equinox/art/statup/courage-5.webp": "bc8f9f56a05192df21bda96191ef5813861e4a70ceb4e772a5d7d95467920c8f"
+   },
+   "placement": "Equinox art 58B; tools/equinox-statup.py: six frames on one canvas per stat (head-matched x, bust cut on the bottom, never cropped), q92 alpha, haze cleared; art/statup/index.js EQX_STATUP.courage = 6, statup.js plays them in the rank-up cut-in (ranks 1-5, or every rank without a -hi sheet) (manifest batch 214, Nov 30 2026)"
+  },
+  {
+   "batch": 214,
+   "source": "Equinox/eq-statup-proficiency.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "518c044e4d91758fa04f98392cf0ebf2e59f996e15fc3d0305e8d2c515d37cc8",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/statup/proficiency-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/statup/proficiency-0.webp": "e94e23423504782ed2e2804e471ec494f81863b95739609c6e7c0c80adb9085f",
+    "assets/femc/equinox/art/statup/proficiency-1.webp": "aeeca9d505fea779a1496ba8552c0fad8e9c1a9495eaf2446c0185521632214e",
+    "assets/femc/equinox/art/statup/proficiency-2.webp": "f6b8a81456dba6dbc7b2455baa57a164fb8952f5d725db0de97b73c635eb243b",
+    "assets/femc/equinox/art/statup/proficiency-3.webp": "4e2a01d3771b1734e87e7c99625ab20d5d9dd244300b45c41911c90b78a07eb5",
+    "assets/femc/equinox/art/statup/proficiency-4.webp": "129e123b184b99e4008c702cb33d1c82689e95714446640f1703f5e7da25018a",
+    "assets/femc/equinox/art/statup/proficiency-5.webp": "3a320f233ed378de6f349446c6973800b738ea249381c9b2faa20ed4a376861d"
+   },
+   "placement": "Equinox art 58C; tools/equinox-statup.py: six frames on one canvas per stat (head-matched x, bust cut on the bottom, never cropped), q92 alpha, haze cleared; art/statup/index.js EQX_STATUP.proficiency = 6, statup.js plays them in the rank-up cut-in (ranks 1-5, or every rank without a -hi sheet) (manifest batch 214, Nov 30 2026)"
+  },
+  {
+   "batch": 214,
+   "source": "Equinox/eq-statup-charm.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "caa0abe9a2da28eaee7cf8dd7dee98c0b6a8e9b1df57b77f11bb3bb8b58af65c",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/statup/charm-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/statup/charm-0.webp": "aaad8ca46ca3dfe963097ae73bf6d5bcf077f13fab2475cc23f85bfa773fea3a",
+    "assets/femc/equinox/art/statup/charm-1.webp": "0215b9452092ee0801a110063c252fb29100fab9873f155b18c9b1f2c6271596",
+    "assets/femc/equinox/art/statup/charm-2.webp": "041b052880199c4c40aa162a5a94ccde4387b7aa7737b84fcfde64fb1e90b56b",
+    "assets/femc/equinox/art/statup/charm-3.webp": "47310c990a297da9ef660efcdcb3408dc08eee589cf2a30cd8249beda8f1acf4",
+    "assets/femc/equinox/art/statup/charm-4.webp": "f19ca0e214a95ed684c7204f04d330d4a0e5309b324ee606ae6cc27c5524c531",
+    "assets/femc/equinox/art/statup/charm-5.webp": "3db7b22fb62b68cfa18cdcae9b736d30a68db5220aa3132cf72eff16f0d3b309"
+   },
+   "placement": "Equinox art 58D; tools/equinox-statup.py: six frames on one canvas per stat (head-matched x, bust cut on the bottom, never cropped), q92 alpha, haze cleared; art/statup/index.js EQX_STATUP.charm = 6, statup.js plays them in the rank-up cut-in (ranks 1-5, or every rank without a -hi sheet) (manifest batch 214, Nov 30 2026)"
+  },
+  {
+   "batch": 214,
+   "source": "Equinox/eq-statup-kindness.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "f9d0823be9d0bea9ae2ad69e8b2edde3eda4afe3d50fa84bccf32db53e98d341",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/statup/kindness-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/statup/kindness-0.webp": "7f5191da66535c2ea5f97d2747fcc7f816bc4da9f82f66e412fda5f20d29953c",
+    "assets/femc/equinox/art/statup/kindness-1.webp": "0bc4d8be16ebd1be6fa4504187fcb04297c0ebbe9a19597507c043c74f66370c",
+    "assets/femc/equinox/art/statup/kindness-2.webp": "bd38b0c0a9d805cd2e547ab4a04926712290c1f958a8791d2dc17781e70d1181",
+    "assets/femc/equinox/art/statup/kindness-3.webp": "8d2e9fbcb603a31ade15143cfd69693102f5aa23c935889d68ebebf32fee5e89",
+    "assets/femc/equinox/art/statup/kindness-4.webp": "a841aa20eb4471f8b0c981c33ab9a479c3b982aa429107a100fc0ab2b1598f56",
+    "assets/femc/equinox/art/statup/kindness-5.webp": "a3d68337f4ed5ca7802dbe58fd4f88a48a7428c8a5e3561be1bb475bea90f01f"
+   },
+   "placement": "Equinox art 58E; tools/equinox-statup.py: six frames on one canvas per stat (head-matched x, bust cut on the bottom, never cropped), q92 alpha, haze cleared; art/statup/index.js EQX_STATUP.kindness = 6, statup.js plays them in the rank-up cut-in (ranks 1-5, or every rank without a -hi sheet) (manifest batch 214, Nov 30 2026)"
+  },
+  {
+   "batch": 214,
+   "source": "Equinox/eq-statup-knowledge-hi.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "83723aef2bd60023fb6a8af70900d88a7ae4c6244ff795397174f1d668842ea5",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/statup/knowledge-hi-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/statup/knowledge-hi-0.webp": "b67221823799b35a6ce79341885b749bd36431609966275a29d3f65c030e608f",
+    "assets/femc/equinox/art/statup/knowledge-hi-1.webp": "566a596c24e83db680968ca98972df9c539b0983dfb55aa13ac44cbfcfef5ac5",
+    "assets/femc/equinox/art/statup/knowledge-hi-2.webp": "78267dffd771a81d1d2a3389c5839a6200ede3769f00f2e1f5468f82820ac6b5",
+    "assets/femc/equinox/art/statup/knowledge-hi-3.webp": "7c5dbda1a72b623b1f6b42e88df856958f718137690664f636e7f16aaee6a2da",
+    "assets/femc/equinox/art/statup/knowledge-hi-4.webp": "28a6607368c8e04c1b7c0862f1131b096705b00f300a4c5d70add7208d4a7c75",
+    "assets/femc/equinox/art/statup/knowledge-hi-5.webp": "96b99d6712145554827737257c1cbd02462f33641579fd13cc453a5a1cf63404"
+   },
+   "placement": "Equinox art 58F; tools/equinox-statup.py: on the same canvas as the knowledge sheet, q92 alpha, haze cleared; EQX_STATUP[\"knowledge-hi\"] = 6, statup.js plays them for ranks 6-15 (manifest batch 214, Nov 30 2026)"
+  },
+  {
+   "batch": 214,
+   "source": "Equinox/eq-statup-courage-hi.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "bf35cedad25b12b5aa68617c1913f74d4a8f0c88df295a2b24b4b1a0b516bf3f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/statup/courage-hi-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/statup/courage-hi-0.webp": "fc73f5263291c3825fd12bdf0795b57c90494f65dfbe145d428897c7f35b4ca2",
+    "assets/femc/equinox/art/statup/courage-hi-1.webp": "6d8cb1099546fd6f697cddd1c05cfef6d395be57fbbf2bd6be968537fccc848a",
+    "assets/femc/equinox/art/statup/courage-hi-2.webp": "5d9f0c9cca7e6c9b55244a272e0db93e50cb8d7b450af7c858b8e50a79355f5d",
+    "assets/femc/equinox/art/statup/courage-hi-3.webp": "81a819632f2c2412fe60c24b58e9cb4b2ecee5b453e12492e3d0583e2c77b627",
+    "assets/femc/equinox/art/statup/courage-hi-4.webp": "c8d582e02d3394c6c98cdd8552767f7724078cae22616854f3fdc45df2a2e26f",
+    "assets/femc/equinox/art/statup/courage-hi-5.webp": "d01c7a8823cd457a69435658b6ae3922e731e1a9da89b1339b4ed922626cae26"
+   },
+   "placement": "Equinox art 58G; tools/equinox-statup.py: on the same canvas as the courage sheet, q92 alpha, haze cleared; EQX_STATUP[\"courage-hi\"] = 6, statup.js plays them for ranks 6-15 (manifest batch 214, Nov 30 2026)"
+  },
+  {
+   "batch": 214,
+   "source": "Equinox/eq-statup-proficiency-hi.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "4b552ab9d97d6116c7bd6f6325b124a8aa21adfa88999c34e308464d8814c58a",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/statup/proficiency-hi-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/statup/proficiency-hi-0.webp": "84b17bb18169750e77e44433c007e54bb3ebdb088acd7cfb58b93ad1dbc73f81",
+    "assets/femc/equinox/art/statup/proficiency-hi-1.webp": "8b61c60691cfa4bfc5510e268272ad293d1c2835957f58caab30ca425d428860",
+    "assets/femc/equinox/art/statup/proficiency-hi-2.webp": "bd2eb9f31a2ca81b7bb281426bb070c8fa416d6f27e0d430440d331a84d60284",
+    "assets/femc/equinox/art/statup/proficiency-hi-3.webp": "208d5a606f99dd24788aaee8fccc7c3856accefe1478ff7f5e02bc7d9a3d0443",
+    "assets/femc/equinox/art/statup/proficiency-hi-4.webp": "971a2b14ce5f2679c53cef503272097d71293555a41787019c1e6f4a48cfbafa",
+    "assets/femc/equinox/art/statup/proficiency-hi-5.webp": "6ae0cbc64b79a41521f554cebd03ed451897bfe1da7ca0f7a0d604fa129407c7"
+   },
+   "placement": "Equinox art 58H; tools/equinox-statup.py: on the same canvas as the proficiency sheet, q92 alpha, haze cleared; EQX_STATUP[\"proficiency-hi\"] = 6, statup.js plays them for ranks 6-15 (manifest batch 214, Nov 30 2026)"
+  },
+  {
+   "batch": 214,
+   "source": "Equinox/eq-statup-charm-hi.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "ccb4ba64ecc96238da7f876e6d45e0c255aea875cedf86371fb65c52a05165d7",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/statup/charm-hi-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/statup/charm-hi-0.webp": "c00390a8be7dd984c4ffdf03436b186ac329514149df00a2f2347ac91c645cc0",
+    "assets/femc/equinox/art/statup/charm-hi-1.webp": "31062c3a742dbf6afb98bc413560981db6891e79525944388eeec8b3cdd13585",
+    "assets/femc/equinox/art/statup/charm-hi-2.webp": "9377aa28f25785c007f978c1c9a662794bc9bcd2928d782ca54a647e6ee67b6e",
+    "assets/femc/equinox/art/statup/charm-hi-3.webp": "40f95d72d472b7e24d068ff1ec62a71b5b231c7aee4532a7e95b9efb264bad14",
+    "assets/femc/equinox/art/statup/charm-hi-4.webp": "f54309d66c1b75395b7173879605980164a578ec756c1979f64c33f6997ea79c",
+    "assets/femc/equinox/art/statup/charm-hi-5.webp": "e33cada2fe016dd9746c9e75fcc4122acd3c9370a75519808cd898581de74a02"
+   },
+   "placement": "Equinox art 58I; tools/equinox-statup.py: on the same canvas as the charm sheet, q92 alpha, haze cleared; EQX_STATUP[\"charm-hi\"] = 6, statup.js plays them for ranks 6-15 (manifest batch 214, Nov 30 2026)"
+  },
+  {
+   "batch": 214,
+   "source": "Equinox/eq-statup-kindness-hi.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "5a9f7e37573c8356abd662d02af1b39feb652b36be0d49a1966c6660236fc1d3",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/statup/kindness-hi-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/statup/kindness-hi-0.webp": "616609374d25b30e8a96ca11ea45ad19b84e754ca11a7d351bbe40cc0f189355",
+    "assets/femc/equinox/art/statup/kindness-hi-1.webp": "96fc530e42208b3d3cae5636f1bf7d46527d13feefec61cdcb2a4c6caa50d5dd",
+    "assets/femc/equinox/art/statup/kindness-hi-2.webp": "6e182ac728b632daf5f9b36a4cf366ce8576001d4e91e53c4cc2d93511162884",
+    "assets/femc/equinox/art/statup/kindness-hi-3.webp": "71daba9a94295c0195814e60c041fc878263a282a79e479b3931cd599a46348f",
+    "assets/femc/equinox/art/statup/kindness-hi-4.webp": "9fabf4407fb06c83936700872d6076035c76273a6372f9b6103150d71b2b05bb",
+    "assets/femc/equinox/art/statup/kindness-hi-5.webp": "469a4f0a8b946898cead2fd87201cdfc883f9ad97eab54d3d4b477ae91342180"
+   },
+   "placement": "Equinox art 58J; tools/equinox-statup.py: on the same canvas as the kindness sheet, q92 alpha, haze cleared; EQX_STATUP[\"kindness-hi\"] = 6, statup.js plays them for ranks 6-15 (manifest batch 214, Nov 30 2026)"
+  },
+  {
+   "batch": 214,
+   "source": "Equinox/eqx-trip-onsen-frontdesk.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "d077b4869336d938723a32e63962520b3c8aa6c571f7734b55bae5c4fb554490",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-onsen-frontdesk.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-trip-onsen-frontdesk.webp": "82d074f3f696c2fdf7caaa8fe101bddc35483648efc448b628aed8361f14ad37"
+   },
+   "placement": "Equinox art 56C-BG16 (check-out); bg: RGB q86 method 6 native (tools/equinox-trip.py); the hot-spring inn trip is not built yet: file only, its demo trip-onsen.html (manifest batch 214, Nov 30 2026)"
+  },
+  {
+   "batch": 214,
+   "source": "Equinox/eqx-trip-onsen-hut.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "2209bb996557c046056f46acf51da8432d32ff049e99ebad65e3450fda0fbb3b",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-onsen-hut.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-trip-onsen-hut.webp": "d0f1fd4da9243f5051b8c058ca0737f0584890667aebe9ca02554c544aa50817"
+   },
+   "placement": "Equinox art 56C-BG15 (inside a snow hut); bg: RGB q86 method 6 native (tools/equinox-trip.py); the hot-spring inn trip is not built yet: file only, its demo trip-onsen.html (manifest batch 214, Nov 30 2026)"
+  },
+  {
+   "batch": 214,
+   "source": "Equinox/eqx-trip-onsen-lanternpath.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "b3b79c17ee79c1972d20ea6f7208dbb241e45508da4c9c3e3c63e9d7aabc0a9d",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-onsen-lanternpath.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-trip-onsen-lanternpath.webp": "94c22973caf03d92d4cbace96c109fbffa1379a5cb1dc5741faffa8c7949e90f"
+   },
+   "placement": "Equinox art 56C-BG14 (the snow-lantern path); bg: RGB q86 method 6 native (tools/equinox-trip.py); the hot-spring inn trip is not built yet: file only, its demo trip-onsen.html (manifest batch 214, Nov 30 2026)"
+  },
+  {
+   "batch": 214,
+   "source": "Equinox/eqx-trip-onsen-bath-outside.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "b0bb001493471ec903dddfa65cd81f7294ab03a9149610551beb755a0a19352f",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-onsen-bath-outside.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-trip-onsen-bath-outside.webp": "550815baedd083ef22c263d60dfbbfaa3de5524077ceb0053679da2932c73a46"
+   },
+   "placement": "Equinox art 56C-BG13 (the outdoor bath); bg: RGB q86 method 6 native (tools/equinox-trip.py); the hot-spring inn trip is not built yet: file only, its demo trip-onsen.html (manifest batch 214, Nov 30 2026)"
+  },
+  {
+   "batch": 214,
+   "source": "Equinox/eqx-trip-onsen-bath-corridor.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "f748d6a8d88b51510fdbe8c70b14f7d930592d481bafccb7ed9e8dd84d0fd192",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-onsen-bath-corridor.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-trip-onsen-bath-corridor.webp": "81a26818d1d2dfe463772bf6d38afbb529a2975b8609161846cf0f0b8ed3fc1e"
+   },
+   "placement": "Equinox art 56C-BG11 (the corridor to the bath); bg: RGB q86 method 6 native (tools/equinox-trip.py); the hot-spring inn trip is not built yet: file only, its demo trip-onsen.html (manifest batch 214, Nov 30 2026)"
+  },
+  {
+   "batch": 214,
+   "source": "Equinox/eqx-trip-onsen-genkan.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "fb116b0d9c8d5415783aaac429fb599f42a8366cff68e4992d075316285bedf0",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-onsen-genkan.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-trip-onsen-genkan.webp": "a29d3b78409743c37eb93694df997e1fad2681de85845229116cbebbbfc0b0d2"
+   },
+   "placement": "Equinox art 56C-BG9 (the slipper rack); bg: RGB q86 method 6 native (tools/equinox-trip.py); the hot-spring inn trip is not built yet: file only, its demo trip-onsen.html (manifest batch 214, Nov 30 2026)"
+  },
+  {
+   "batch": 214,
+   "source": "Equinox/eqx-trip-onsen-room.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "6d12d22ad4adae2f666e788eb71372912239686b276d867e80ee3780e1e86617",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-onsen-room.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-trip-onsen-room.webp": "34a3ff701cd7e4efcbba7836b05120d9c4aecb5f30c1f9f80f8aec83ebe9dab0"
+   },
+   "placement": "Equinox art 56C-BG8 (the guest room); bg: RGB q86 method 6 native (tools/equinox-trip.py); the hot-spring inn trip is not built yet: file only, its demo trip-onsen.html (manifest batch 214, Nov 30 2026)"
+  },
+  {
+   "batch": 214,
+   "source": "Equinox/eqx-trip-onsen-gameroom.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "1c1a4bc8bd486449b2721040e2318c1e5fe5dad5b6dfbb9a1a316d11ff4ce01d",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-onsen-gameroom.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-trip-onsen-gameroom.webp": "50f3508631b5ec77597476d99a6d408099ca9211e026ce1b99311eb8d0daf3b3"
+   },
+   "placement": "Equinox art 56C-BG7 (table tennis); bg: RGB q86 method 6 native (tools/equinox-trip.py); the hot-spring inn trip is not built yet: file only, its demo trip-onsen.html (manifest batch 214, Nov 30 2026)"
+  },
+  {
+   "batch": 214,
+   "source": "Equinox/eqx-trip-onsen-gorge.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "cb206ad1f121c071d6af455dfa3fd2eaa454deda25cbc7c7c378acb2afe0ea04",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-onsen-gorge.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-trip-onsen-gorge.webp": "606a9cab9bff9c14be8d0e1e3246b605d918ceabddcd3c826da70d2290961fc3"
+   },
+   "placement": "Equinox art 56C-BG6 (the gorge walk); bg: RGB q86 method 6 native (tools/equinox-trip.py); the hot-spring inn trip is not built yet: file only, its demo trip-onsen.html (manifest batch 214, Nov 30 2026)"
+  },
+  {
+   "batch": 214,
+   "source": "Equinox/eqx-trip-onsen-hut-haechan.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "cdf127205d5f6dbc5ea5e300d1236edffbe3d64d433a0dc67667730c31e7542f",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-trip-onsen-hut-haechan.webp",
+   "outputs": {
+    "assets/femc/cg/eqx-trip-onsen-hut-haechan.webp": "5d8e6911810c48c94983fa97da941b1b650f4b3a6e59eb567e77d3e20fab7f2f"
+   },
+   "placement": "Equinox art 56C-CG1; CG RGB q86 method 6 native (tools/equinox-trip.py CGS); the trip is not built yet: file only (manifest batch 214, Nov 30 2026)"
+  },
+  {
+   "batch": 214,
+   "source": "Equinox/eqx-trip-beach-ankledeep.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "a6a9bc8ee0ef005759582d8ca994c6e3e20d2abd08ce53b8d80fe7646170749c",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-beach-ankledeep.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-trip-beach-ankledeep.webp": "4159e0b1bc87cb7652ceea5ff9802def73105e62216c391d9545290f30de551e"
+   },
+   "placement": "Equinox art 56B-BG6 (rare); bg: RGB q86 method 6 native (tools/equinox-trip.py); the beach trip is not built yet: file only (manifest batch 214, Nov 30 2026)"
+  },
+  {
+   "batch": 214,
+   "source": "Equinox/eq-trip-beach-jihoon-idle.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "74775113738f6dba57aa811d6fffa9178496a118ac5700eabac6742419b990b3",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/jihoon-idle-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/jihoon-idle-0.webp": "df770a19228a2f4bba1bd071c9e87f80a0b6e84a81d15f7a6a3c80d51f235383",
+    "assets/femc/equinox/art/trips/beach/jihoon-idle-1.webp": "692e0238316894503b44d33da246610b289571941e64c5d004b4904c19bb3993",
+    "assets/femc/equinox/art/trips/beach/jihoon-idle-2.webp": "c62f8778d8af196736f25104014846118cd81e51dfbc60089b06d657687a4a0d",
+    "assets/femc/equinox/art/trips/beach/jihoon-idle-3.webp": "97678fbe82d2d9dbbab9723477ca7c6a8485634606f3700c25121bda3ae2425d",
+    "assets/femc/equinox/art/trips/beach/jihoon-idle-4.webp": "51802a36a6ffbe254e9c3e9ba303680a675451f4562e9bad23aa28ca94f2c747",
+    "assets/femc/equinox/art/trips/beach/jihoon-idle-5.webp": "e47e565283eb7e4a146106531842fc5f33a165b3ca0a75fc6af4e807981aeb43"
+   },
+   "placement": "Equinox art 56B-JIH2; tools/equinox-trip.py beach: one canvas per sheet in walk px (scaled on his standing cells vs his beach walk), q90 alpha, haze cleared; trips/index.js EQX_TRIPS.beach.people.jihoon.idle; not built yet (demo trip-beach.html) (manifest batch 214, Nov 30 2026)"
+  },
+  {
+   "batch": 214,
+   "source": "Equinox/eq-trip-beach-jihoon-volley.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "b521c0ebd7da76bf69b70be10f54d876bfecb5fcca6e4a6990d4b8054c82a49c",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/jihoon-volley-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/jihoon-volley-0.webp": "c402bfa8072c67b79b6db47914e7b58b1b556cee3c5cf68ffd86e39a5f1e9666",
+    "assets/femc/equinox/art/trips/beach/jihoon-volley-1.webp": "68e1cba9d562721a939ce94047fa96eaf9f4f2380ae7342d35000982f668d016",
+    "assets/femc/equinox/art/trips/beach/jihoon-volley-2.webp": "f49da9740db8bcb4c838ec3316c237c143fe1f58fe1ba37369bb245aaba2ae1d",
+    "assets/femc/equinox/art/trips/beach/jihoon-volley-3.webp": "c0dfbe73f55537390937aac9211731e8c45f0f2c56505151e08802d564d50f19",
+    "assets/femc/equinox/art/trips/beach/jihoon-volley-4.webp": "484d74176b52287f658803ca728e96e5ec702afeb9b3d4b96d503275099f61ba",
+    "assets/femc/equinox/art/trips/beach/jihoon-volley-5.webp": "58ca17a8d701acf935acf1f77068db16ee5c2f31223e86f899cfbfd394a55693"
+   },
+   "placement": "Equinox art 56B-JIH3; tools/equinox-trip.py beach: one canvas per sheet in walk px (scaled on his standing cells vs his beach walk), q90 alpha, haze cleared; trips/index.js EQX_TRIPS.beach.people.jihoon.volley; not built yet (demo trip-beach.html) (manifest batch 214, Nov 30 2026)"
+  },
+  {
+   "batch": 214,
+   "source": "Equinox/eq-trip-beach-jihoon-melon.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "34cbda76836bacbb375fc10fc6781a65d602817858a8710a220d28cf75c371cd",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/beach/jihoon-melon-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/trips/beach/jihoon-melon-0.webp": "5fcb245b4709ee7ef46912e092ac9871edc2e1f5e31296bb6b75dcb8703a5d0d",
+    "assets/femc/equinox/art/trips/beach/jihoon-melon-1.webp": "0a0f90c05032c3828589daef66afa049e3faefdafa6cc7cc478bc4f3f56cd3be",
+    "assets/femc/equinox/art/trips/beach/jihoon-melon-2.webp": "de08a9bf03638f90bdfa320815005863922492094b0cd6952e7e76d150526fc2",
+    "assets/femc/equinox/art/trips/beach/jihoon-melon-3.webp": "b55c356e850b3199cbb765211a0502c1f7821c226ad15e53dd4bdf0d037de7df",
+    "assets/femc/equinox/art/trips/beach/jihoon-melon-4.webp": "9ccc13a876f687d5c1524242098e92dfa7e8bc96c4d3122e47953ea1c629ef3f",
+    "assets/femc/equinox/art/trips/beach/jihoon-melon-5.webp": "f28eda484c63192ba1477934e2d0a1857c071ee47e5094e9ae60c46d6123004d"
+   },
+   "placement": "Equinox art 56B-JIH4; tools/equinox-trip.py beach: one canvas per sheet in walk px (scaled on his standing cells vs his beach walk), q90 alpha, haze cleared; trips/index.js EQX_TRIPS.beach.people.jihoon.melon; not built yet (demo trip-beach.html) (manifest batch 214, Nov 30 2026)"
+  },
+  {
+   "batch": 214,
+   "source": "Equinox/eqx-bookworms-backroom.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "f63ebfdd1d122706ad6ea851ec9c903340d96dfaeca7d88e47bd0d101e166f76",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-bookworms-backroom.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-bookworms-backroom.webp": "9965692ffcb8ca97577d1b982f3589d4df19faf6f1e7e583d0695c51da332fe4"
+   },
+   "placement": "Equinox art 55A; RGB q86 method 6 native; jobs-eerie-a.js jb-bw-2 place line bg; places-extra.js weather sealed (manifest batch 214, Nov 30 2026)"
+  },
+  {
+   "batch": 214,
+   "source": "Equinox/eqx-bookworms-backroom-red.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "a5aba9139b2945a889964a844fa2097d0ee77d4fbb4623133ca7f06c871d650a",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-bookworms-backroom-red.webp",
+   "outputs": {
+    "assets/femc/bg/eqx-bookworms-backroom-red.webp": "70ba1cf9a2a6851ef5a8d25adf21cca993f7344c6a37ed00feb2dc668eddfc3f"
+   },
+   "placement": "Equinox art 55B; RGB q86 method 6 native; jobs-eerie-a.js jb-bw-4 place line bg; sealed (prefix eqx-bookworms-backroom) (manifest batch 214, Nov 30 2026)"
+  },
+  {
+   "batch": 214,
+   "source": "Equinox/eq-rank-mended-frame.png",
+   "size": [
+    1060,
+    1484
+   ],
+   "sha256": "7520f417c1e29c38112d73607920e720faf2ee11d6035c7ab59eabd0f6be1af9",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/bond/eq-rank-mended-frame.webp",
+   "outputs": {
+    "assets/femc/equinox/art/bond/eq-rank-mended-frame.webp": "4bcd63af607d04a2265dc9f67782ad5e7de053da89bd8b2cd1589a1f36254294"
+   },
+   "placement": "Equinox art 45C; tools/equinox-rankcard.py: trimmed to the frame, q92 alpha, haze cleared; rankup.js mendArt lays it over a MAX card (.eqx-rk-mendart) (manifest batch 214, Nov 30 2026)"
   }
  ],
  "batch1Validation": {
@@ -68034,5 +68558,16 @@
   ],
   "notBrowserChecked": true,
   "notes": "Sources only read. Text photos (5) recorded by tools/femc-text-photos.py under this batch."
+ },
+ "batch214Validation": {
+  "date": "2026-11-30",
+  "sources": 30,
+  "checks": [
+   "every source looked at against its EQUINOX-ART-TODO entry (contact sheets of the cut stat frames, the beach sheets beside Solar's Well walk, the backgrounds / CG / photos / frame)",
+   "alpha: every stat sheet had a faint alpha 1-20 glow round her (0.3-1% of the sheet) cleared in our copy; Jihoon's beach sheets 2.4-6.3% invisible haze (equinox-trip.py clean); the frame 1.8% (clean_fx)",
+   "tools/equinox-rankcard.py re-cut the cracks / thread byte-identical; equinox-trip.py beach onsen rewrote nothing already in git",
+   "jsc checkSyntax on every JS file touched and the stat-up demo's script; tools/femc-check-scenes.py OK"
+  ],
+  "notes": "Sources only read. Text photos (3: seen strip / school / shrine) recorded by tools/femc-text-photos.py under this batch."
  }
 }

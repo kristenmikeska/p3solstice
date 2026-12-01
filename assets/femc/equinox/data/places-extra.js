@@ -186,4 +186,7 @@
   Object.assign(P.cgFocus, { 'eqx-hc-palm': '45% 45%', 'eqx-hs-last-corner': '62% 50%',
     'eqx-seen-caught-haechan': '30% 40%', 'eqx-seen-caught-akihiko': '52% 40%', 'eqx-seen-caught-shinjiro': '72% 45%',
     'eqx-seen-caught-jungwon': '44% 45%', 'eqx-seen-caught-jihoon': '50% 40%', 'eqx-seen-caught-minji': '70% 45%' });
+  /* Art batch 214 (Nov 30, section 55): Bookworms' back room (jobs-eerie-a.js jb-bw-2, and its red twin in jb-bw-4) has no
+     window: no weather in it. */
+  add('sealed', 'eqx-bookworms-backroom');
 })();
