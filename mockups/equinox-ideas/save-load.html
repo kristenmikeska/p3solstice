@@ -146,6 +146,78 @@
 .cont .num { display: none; }
 .C .cont .num { display: block; font: 900 3.4cqh/1 Georgia, serif; color: var(--red2); }
 
+/* ── D · In the game (equinox/between.js, built Nov 30) and E · Before (the game this morning) ── */
+.gd { display: none; position: absolute; inset: 0; z-index: 4; background: #040208; }
+.D .ld .gd, .E .ld .gd { display: block; }
+.D .ld .dest, .E .ld .dest, .D .ld .motif, .E .ld .motif, .D .ld .where, .E .ld .where, .D .ld .tip, .E .ld .tip, .D .ld .bar, .E .ld .bar { display: none; }
+.gd .still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.gd .still::after { content: ''; }
+.gd .dim { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(4, 2, 8, .55), rgba(4, 2, 8, .1) 70%); }
+.gd.run .still { animation: gdStill .6s 1.05s ease both; }
+@keyframes gdStill { from { opacity: 0; } to { opacity: 1; } }
+.gd .wash { position: absolute; inset: 0; opacity: 0; mix-blend-mode: screen; background: radial-gradient(ellipse at 50% 30%, rgba(255, 14, 38, .55), rgba(49, 11, 15, .9) 70%), repeating-linear-gradient(-58deg, rgba(255, 14, 38, .08) 0 2px, transparent 2px 26px); }
+.gd.run .wash { animation: gdWash 1.1s ease-out both; }
+@keyframes gdWash { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
+.gd .ttl { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) skewX(-8deg); display: grid; justify-items: center; gap: 1cqh; text-align: center; opacity: 0; width: 92cqw; z-index: 2; }
+.gd.run .ttl { animation: gdTtl 1.9s .95s ease both; }
+@keyframes gdTtl { 0% { opacity: 0; transform: translate(-50%, -50%) skewX(-8deg) scale(1.3); } 18% { opacity: 1; transform: translate(-50%, -50%) skewX(-8deg) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; } }
+.gd .ttl small { color: #ff4255; font: italic 800 2cqh/1 var(--loud); letter-spacing: .4em; text-transform: uppercase; }
+.gd .ttl b { font: italic 900 13cqh/.9 var(--loud); color: #fff; text-shadow: .05em .05em 0 #57141a, 0 0 4cqh rgba(255, 14, 38, .5); text-transform: uppercase; }
+.gd .ttl span { color: #ff7d8a; font: italic 700 2cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; }
+.gd .wait { position: absolute; left: 50%; bottom: 6cqh; z-index: 3; margin: 0; transform: translateX(-50%); color: #ff4255; font: italic 700 1.6cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; }
+/* the game's .eqb layer, vh/vw → the frame's cqh/cqw */
+.eqb { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; }
+.E .eqb { display: none; }
+.gd.run .eqb { animation: eqbIn .5s 1.1s ease both; }
+@keyframes eqbIn { to { opacity: 1; } }
+.eqb .posts { position: absolute; left: 0; right: 0; bottom: 12cqh; height: 26cqh; background: repeating-linear-gradient(90deg, transparent 0 22cqw, rgba(143, 11, 31, .55) 22cqw 22.6cqw);
+  animation: eqbRoad 2.8s linear infinite; -webkit-mask: linear-gradient(transparent, #000 60%); mask: linear-gradient(transparent, #000 60%); }
+@keyframes eqbRoad { to { background-position: -22.6cqw 0; } }
+.eqb .ground { position: absolute; left: 0; right: 0; bottom: 12cqh; height: 3px; background: repeating-linear-gradient(90deg, var(--red) 0 6cqw, transparent 6cqw 7cqw); animation: eqbGround .9s linear infinite; }
+@keyframes eqbGround { to { background-position: -7cqw 0; } }
+.eqb .walker2 { position: absolute; left: 0; bottom: 12cqh; height: min(34cqh, 60cqw); aspect-ratio: 367 / 517; background: center bottom / contain no-repeat; will-change: transform;
+  filter: brightness(0) drop-shadow(.35cqh 0 0 var(--red)) drop-shadow(-.2cqh 0 0 var(--red2)); }
+.eqb .card { position: absolute; right: 5cqw; top: 7cqh; height: min(46cqh, 74cqw); aspect-ratio: 5 / 8; perspective: 140cqh; }
+.eqb .in { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 1s var(--swing); }
+.eqb.turn .in { transform: rotateY(180deg); }
+.eqb .face, .eqb .back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 1.4cqh;
+  box-shadow: 0 0 0 .4cqh var(--bone), 0 0 0 .9cqh var(--blood), 0 0 0 1.1cqh var(--crim), 0 2cqh 5cqh rgba(0, 0, 0, .7); }
+.eqb .back { background: radial-gradient(circle at 50% 45%, var(--clot), var(--blood) 55%, var(--ink)); display: grid; place-items: center; }
+.eqb .back img { width: 80%; filter: drop-shadow(0 0 1cqh rgba(0, 0, 0, .6)); }
+.eqb .face { transform: rotateY(180deg); background: linear-gradient(170deg, #f6efe9, #e3d2c9); color: var(--ink); padding: 2.6cqh 2.2cqh 2.2cqh; display: flex; flex-direction: column; align-items: center; text-align: center; box-sizing: border-box; overflow: hidden; }
+.eqb .face i { font: 900 4cqh/1 Georgia, serif; color: var(--crim); font-style: normal; }
+.eqb .face h4 { margin: 1.2cqh 0 1cqh; font: italic 900 2.5cqh/1.05 var(--loud); letter-spacing: .12em; text-transform: uppercase; }
+.eqb .face p { margin: 0; font: 500 1.85cqh/1.35 var(--body); }
+.eqb .face .rule { width: 60%; height: .25cqh; margin: auto 0 0; background: var(--crim); flex: none; }
+.eqb .face small { margin-top: 1cqh; font: 700 1.4cqh/1 var(--body); letter-spacing: .24em; text-transform: uppercase; color: var(--crim); }
+.eqb.turn .card { animation: eqbHover 3s ease-in-out infinite; }
+@keyframes eqbHover { 50% { transform: translateY(-1.2cqh) rotate(-1.5deg); } }
+.D .mark .gA { display: block; }
+.D .mark { padding: 10px 16px 10px 18px; border-width: 2px; }
+.D .mark .w { font-size: 15px; } .D .mark .w small { font-size: 11px; margin-top: 4px; letter-spacing: .08em; } .D .mark .g { width: 110px; height: 38px; }
+.D .stamp { right: 10px; top: -12px; padding: 2px 7px; font-size: 13px; border-width: 2px; }
+.E .mark { display: none; }
+.nomark { display: none; position: absolute; right: 3cqw; bottom: 4cqh; font: italic 700 1.8cqh/1.3 var(--body); color: var(--ash); max-width: 40cqw; text-align: right; }
+.E .nomark { display: block; }
+.D .cont, .E .cont { display: none; }
+.contD { display: none; position: absolute; z-index: 4; right: 8cqw; top: 3.4cqw; width: 25cqw; padding: 1.3cqw 1.4cqw 1.5cqw; pointer-events: none;
+  background: #efe5dc; color: var(--ink); background-image: repeating-linear-gradient(transparent 0 2.2cqw, rgba(143, 11, 31, .18) 2.2cqw 2.3cqw);
+  clip-path: polygon(0 1%, 4% 0, 9% 1.5%, 15% 0, 22% 1.2%, 30% 0, 38% 1.4%, 47% 0, 56% 1.2%, 64% 0, 73% 1.5%, 82% 0, 91% 1.2%, 100% 0, 100% 100%, 0 100%);
+  filter: drop-shadow(0 .6cqw .8cqw rgba(10, 3, 4, .5)); opacity: 0; transform: translateX(3cqw) rotate(-2deg); transition: opacity .35s, transform .5s var(--spring); }
+.D .contD { display: block; }
+.contD.on { opacity: 1; transform: rotate(-2deg); }
+.contD .k { display: block; font: italic 800 .95cqw/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--crim); }
+.contD .big { margin-top: .35cqw; font: italic 900 2.9cqw/1 var(--loud); text-transform: uppercase; color: var(--crim); }
+.contD .pic { position: relative; height: 8.6cqw; margin: .8cqw 0; overflow: hidden; background: var(--blood); }
+.contD .pic img { width: 100%; height: 100%; object-fit: cover; display: block; filter: sepia(.5) hue-rotate(-30deg) saturate(1.4) brightness(.85); }
+.contD dl { display: grid; grid-template-columns: auto 1fr; gap: .35cqw .9cqw; margin: 0; font: 600 1.15cqw/1.2 var(--body); }
+.contD dt { font: italic 800 1cqw/1.2 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--crim); }
+.contD dd { margin: 0; }
+.contD .party { display: flex; gap: .4cqw; margin-top: .8cqw; }
+.contD .party img { width: 3.2cqw; height: 3.2cqw; object-fit: cover; object-position: 50% 12%; border-radius: 50%; background: var(--blood); box-shadow: 0 0 0 .18cqw var(--crim); }
+.D .tt ul, .E .tt ul { top: 62cqh; }
+.footD { display: none; } .D .tt .foot, .E .tt .foot { display: none; } .D .footD, .E .footD { display: block; }
+
 @media (max-width: 720px) {
   .tip { width: 88cqw; } .where b { font-size: 6cqh; } .mA .walker { left: 52cqw; height: 34cqh; bottom: 30cqh; } .mA .ground, .mA .posts { bottom: 30cqh; }
   .C .tip { width: 88cqw; } .mC .clock { width: 40cqh; height: 40cqh; margin: -24cqh 0 0 -20cqh; }
@@ -175,6 +247,12 @@
       <div class="where" id="where"><small>On the way to</small><b id="wName">Naganaki Shrine</b><span id="wWhen">Evening</span></div>
       <div class="tip" id="tip"><h4 id="tHead">Tip</h4><p id="tText"></p></div>
       <i class="bar"></i>
+      <div class="gd" id="gd"><img class="still" alt="" src="../../assets/femc/equinox/art/loading-between.webp"><i class="dim"></i><i class="wash"></i>
+        <div class="ttl"><small>Full moon</small><b>The Dark Hour</b><span>5/14 · Thursday</span></div>
+        <div class="eqb" id="eqb"><i class="posts"></i><i class="ground"></i><div class="walker2" id="walker2"></div>
+          <div class="card"><div class="in"><div class="back"><img alt="" src="../../assets/femc/equinox/art/emblem.webp"></div>
+          <div class="face"><i id="dNum">VII</i><h4 id="dHead">Card slots</h4><p id="dText"></p><span class="rule"></span><small>Tip</small></div></div></div></div>
+        <p class="wait" id="gdWait"></p></div>
     </div>
     <!-- Autosave -->
     <div class="scr sv" id="sv">
@@ -183,6 +261,7 @@
         <div class="gA"><svg viewBox="0 0 100 34" aria-hidden="true"><path class="ink" d="M4 22c6-14 10-14 14-10s-2 14 6 10 8-18 14-12-4 16 4 12 10-14 16-14-2 16 6 14 8-12 14-10 4 8 10 6 6-4 8-2"/><g class="nib"><path d="M0 0l6-10 3 2-6 10z"/></g></svg></div>
         <div class="gB"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2a18 18 0 0 0 0 36z" fill="#f6efe9"/><path d="M20 2a18 18 0 0 1 0 36z" fill="#120406"/><circle cx="20" cy="20" r="18" fill="none" stroke="#d7102c" stroke-width="2"/><g class="hd"><path d="M19 21l1-15 1 15z" fill="#d7102c"/></g></svg></div>
         <div class="gC"><i></i></div></div><span class="stamp">Signed</span></div>
+      <p class="nomark">Before: nothing shows. The game saved after everything you did, silently.</p>
     </div>
     <!-- Title: Continue -->
     <div class="scr tt" id="tt">
@@ -193,14 +272,19 @@
         <dl><dt>Where</dt><dd>The dorm lounge · Evening, 19:30</dd><dt>Played</dt><dd>14 h 22 m · Level 18</dd><dt>Signed</dt><dd>Autosave, last night</dd></dl>
         <div class="party"><img alt="Solar" src="../../assets/femc/portraits/solar-equinox/neutral.webp"><img alt="Haechan" src="../../assets/femc/portraits/haechan-equinox/neutral.webp"><img alt="Yukari" src="../../assets/femc/portraits/yukari-equinox/neutral.webp"><img alt="Akihiko" src="../../assets/femc/portraits/akihiko-equinox/neutral.webp"></div>
       </div>
+      <aside class="contD" id="contD" aria-hidden="true"><span class="k">Where she left off</span><div class="big">Thu 5/14</div>
+        <div class="pic"><img alt="" src="../../assets/femc/bg/eqx-iwatodaidorm-livingroom-night.webp"></div>
+        <dl><dt>Where</dt><dd>Dorm · lounge · Evening, 19:30</dd><dt>Played</dt><dd>14 h 22 m · Level 18</dd><dt>Signed</dt><dd>Autosave · Nov 29, 11:42 PM</dd></dl>
+        <div class="party"><img alt="" src="../../assets/femc/portraits/solar-equinox/neutral.webp"><img alt="" src="../../assets/femc/portraits/haechan-equinox/neutral.webp"><img alt="" src="../../assets/femc/portraits/yukari-equinox/neutral.webp"><img alt="" src="../../assets/femc/portraits/akihiko-equinox/neutral.webp"></div></aside>
       <ul id="tmenu"><li><button type="button" class="tp on" data-t="cont">Continue</button></li><li><button type="button" class="tp" data-t="new">New Game</button></li><li><button type="button" class="tp" data-t="imp">Import from Solstice</button></li><li><button type="button" class="tp" data-t="back">Back to Solstice</button></li></ul>
+      <p class="foot footD" id="footD"></p>
       <p class="foot">Today: "Autosave · Thu 5/14 Evening" on one line under the menu</p>
     </div>
     <span class="label" id="label">Loading between places</span>
     <i class="vig"></i><i class="grain"></i>
   </div>
   <div class="ctrl" id="cStyle"><span class="lbl">Look</span>
-    <button type="button" data-s="A" aria-pressed="true">A · Walking</button><button type="button" data-s="B">B · Tarot tip</button><button type="button" data-s="C">C · The clock</button>
+    <button type="button" data-s="A" aria-pressed="true">A · Walking</button><button type="button" data-s="B">B · Tarot tip</button><button type="button" data-s="C">C · The clock</button><button type="button" data-s="D">D · In the game</button><button type="button" data-s="E">E · Before</button>
   </div>
   <div class="ctrl" id="cScr"><span class="lbl">Screen</span>
     <button type="button" data-v="ld" aria-pressed="true">Going somewhere</button><button type="button" data-v="sv">Autosave</button><button type="button" data-v="tt">Title · Continue</button>
@@ -214,6 +298,10 @@
       <li><b class="opt">A</b><strong>Walking.</strong> Going somewhere shows Solar's walk cycle as a black silhouette with a red edge, the road and posts running under her, the place's picture dark behind and its name top right, then the picture brightens as she arrives. The autosave writes a line of ink with a red nib and stamps it "Signed". Continue is a page torn out of the sign-out book.</li>
       <li><b class="opt">B</b><strong>Tarot tip.</strong> A card with the Equinox emblem on its back turns over to show a tip on its face. The autosave turns a tiny card. Continue is a polaroid of where you were, the party along its edge.</li>
       <li><b class="opt">C</b><strong>The clock.</strong> Your clock face, its red hand sweeping from the time you left to the time you'll arrive, a red wedge for the time that passed. The autosave spins the little 24-hour dial once. Continue is a tarot card with the place in its arched window and the date in numerals.</li>
+    </ul>
+    <ul>
+      <li><b class="opt">D</b><strong>In the game (built Nov 30).</strong> What equinox/between.js does now: there's still only one loading screen, the fight one, so Going somewhere shows the fight loading still with its title, then Solar's walk cycle crosses the red road as an ink silhouette (13% of the screen a second, a frame every 0.1 s) while the tarot card at the top right turns over to a tip after 1.7 s. The autosave is A's pen and "Signed" stamp, small, bottom right, only when the day or time of day changes. Continue is the torn sign-out page in the top right, only while Continue is chosen.</li>
+      <li><b class="opt">E</b><strong>Before (the game this morning).</strong> The fight loading still and its title, nothing else; no autosave mark at all; Continue alone on the title, no card.</li>
     </ul>
     <p>The loading screen is short (about 3 seconds, skippable) and only between areas, never between two rooms of the same place. Tips are the game's own first-time tips, one at a time, the ones you've already seen first. Reduced motion: no walking or turning, the tip just fades in.</p>
   </div>
@@ -250,10 +338,37 @@
     (function step(t) { var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3), a = a0 + (a1 - a0) * e; hand.setAttribute('transform', 'rotate(' + a.toFixed(1) + ' 50 50)');
       wedge.setAttribute('d', a - a0 < .5 ? '' : 'M50 50L' + polar(a0, 40) + 'A40 40 0 ' + (a - a0 > 180 ? 1 : 0) + ' 1 ' + polar(a, 40) + 'Z'); if (k < 1 && view === 'ld') requestAnimationFrame(step); })(t0);
   }
-  function clear() { timers.forEach(clearTimeout); timers = []; }
+  function clear() { timers.forEach(clearTimeout); timers = []; walkOn = 0; }
+  // D · In the game: between.js dress() on the fight loading screen
+  var FR = []; for (var j = 0; j < 6; j++) FR.push(B + 'equinox/art/walk/solar-walk-' + j + '.webp');
+  FR.forEach(function (f) { var im = new Image(); im.src = f; });
+  var walkOn = 0;
+  function gameLoad() {
+    var gd = $('gd'), eqb = $('eqb'), man = $('walker2'), T = TIPS[ti % TIPS.length], d = F.classList.contains('D'); ti++;
+    $('label').textContent = 'The fight loading screen (the only one in the game)';
+    gd.classList.remove('run'); eqb.classList.remove('turn'); void gd.offsetWidth; gd.classList.add('run');
+    $('dNum').textContent = T[0]; $('dHead').textContent = T[1]; $('dText').textContent = T[2]; $('gdWait').textContent = '';
+    timers.push(setTimeout(function () { $('gdWait').textContent = 'Loading the Dark Hour…'; }, 6000));
+    man.style.backgroundImage = "url('" + FR[0] + "')";
+    if (!d) return;
+    if (RMQ.matches) { eqb.classList.add('turn'); man.style.transform = 'translateX(' + (F.clientWidth / 2 - man.offsetWidth / 2) + 'px)'; return; }
+    timers.push(setTimeout(function () { eqb.classList.add('turn'); }, 1700));
+    var me = ++walkOn, t0 = performance.now(), speed = 13; // % of the width a second, as the game's vw
+    (function step(t) {
+      if (me !== walkOn || view !== 'ld') return;
+      var W = F.clientWidth || 1, w = man.offsetWidth / W * 100 || 12, span = 100 + w * 2;
+      var x = ((((t - t0) / 1000) * speed + 8) % span) - w;
+      man.style.transform = 'translateX(' + (x * W / 100).toFixed(1) + 'px)';
+      man.style.backgroundImage = "url('" + FR[Math.floor(t / 105) % 6] + "')";
+      requestAnimationFrame(step);
+    })(t0);
+  }
   function go() {
     clear();
-    if (view === 'ld') {
+    var DE = F.classList.contains('D') || F.classList.contains('E');
+    if (view === 'ld' && DE) { gameLoad(); }
+    else if (view === 'ld') {
+      $('label').textContent = 'Loading between places';
       var P = PLACES[pi % PLACES.length], T = TIPS[ti % TIPS.length], ld = $('ld'); pi++; ti++;
       ld.classList.remove('run', 'arrive'); void ld.offsetWidth;
       $('dest').src = B + 'bg/' + P[2] + '.webp'; $('wName').textContent = P[0]; $('wWhen').textContent = P[1];
@@ -262,10 +377,13 @@
       sweep(P[3], P[4]);
       timers.push(setTimeout(function () { ld.classList.add('arrive'); }, 3300));
     } else if (view === 'sv') {
-      var m = $('mark'); m.classList.remove('on'); void m.offsetWidth; m.classList.add('on');
+      var m = $('mark'); $('mark').querySelector('small').textContent = F.classList.contains('D') ? 'Autosave · Thu 5/14 · Evening' : 'Autosave · Thu 5/14 · 19:30'; m.classList.remove('on'); void m.offsetWidth; m.classList.add('on');
       timers.push(setTimeout(function () { m.classList.remove('on'); }, 3600));
     } else {
       var c = $('cont'); c.classList.remove('on'); void c.offsetWidth; c.classList.add('on');
+      var cd = $('contD'); cd.classList.remove('on'); void cd.offsetWidth; cd.classList.add('on');
+      $('footD').textContent = F.classList.contains('E') ? 'Before: Continue on its own, nothing about the save' : 'In the game: the page shows only while Continue is chosen';
+      [].forEach.call(document.querySelectorAll('#tmenu [data-t]'), function (x) { x.classList.toggle('on', x.dataset.t === 'cont'); });
     }
   }
   function setView(v) {
@@ -279,7 +397,7 @@
   $('cStyle').addEventListener('click', function (e) { var b = e.target.closest('[data-s]'); if (!b) return; F.className = 'frame ' + b.dataset.s;
     [].forEach.call(document.querySelectorAll('[data-s]'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); go(); });
   $('bGo').addEventListener('click', go);
-  $('tmenu').addEventListener('pointerover', function (e) { var b = e.target.closest('[data-t]'); if (!b) return; [].forEach.call(this.querySelectorAll('[data-t]'), function (x) { x.classList.toggle('on', x === b); }); $('cont').classList.toggle('on', b.dataset.t === 'cont'); });
+  $('tmenu').addEventListener('pointerover', function (e) { var b = e.target.closest('[data-t]'); if (!b) return; [].forEach.call(this.querySelectorAll('[data-t]'), function (x) { x.classList.toggle('on', x === b); }); $('cont').classList.toggle('on', b.dataset.t === 'cont'); $('contD').classList.toggle('on', b.dataset.t === 'cont'); });
   F.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   setView('ld');
 })();

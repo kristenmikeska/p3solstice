@@ -34,6 +34,26 @@
 .hint { position: absolute; right: 1.6cqw; bottom: 1cqh; font: 600 1.4cqh/1 var(--body); letter-spacing: .3em; color: var(--ash); text-transform: uppercase; }
 .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; font: 600 13px/1.4 var(--body); color: var(--ash); }
 .legend code { color: var(--bone); background: var(--deep); padding: 2px 6px; }
+/* C · In the game: equinox/textfx.css exactly (built Nov 30), scoped to this box */
+.gs-fx .gs-w { display: inline-block; white-space: nowrap; }
+.gs-fx .gs-ch { display: inline-block; white-space: pre; }
+.gs-fx-shake .gs-ch.in { animation: eqx-tx-shake .12s steps(2) infinite; animation-delay: calc(var(--i, 0) * -17ms); }
+@keyframes eqx-tx-shake { 0% { transform: translate(.05em, -.035em); } 100% { transform: translate(-.05em, .04em); } }
+.gs-fx-shake .gs-ch:nth-child(2n).in { animation-direction: reverse; }
+.gs-fx-whisper { font-size: .84em; color: #b9a8a6; letter-spacing: .03em; }
+.gs-fx-whisper .gs-ch.in { animation: eqx-tx-fade .6s ease-out both; }
+@keyframes eqx-tx-fade { from { opacity: 0; } }
+.gs-fx-red { color: #ff5a5f; }
+.gs-fx-red .gs-ch.in { text-shadow: 0 0 .35em rgba(215, 16, 44, .85); animation: eqx-tx-pulse 1.8s ease-in-out infinite; }
+@keyframes eqx-tx-pulse { 50% { text-shadow: 0 0 .1em rgba(215, 16, 44, .5); } }
+.gs-fx-slow { font-weight: 700; letter-spacing: .02em; }
+.gs-fx-glitch .gs-ch.in { animation: eqx-tx-glitch 2.4s steps(1) infinite; animation-delay: calc(var(--gk, 0) * -2.4s); }
+@keyframes eqx-tx-glitch { 0%, 88% { transform: none; color: inherit; } 90% { transform: translateX(.08em); color: #ff5a5f; } 94% { transform: translateX(-.06em); color: inherit; } 97% { transform: none; } }
+.gs-fx-loud { font-style: italic; font-weight: 900; font-size: 1.32em; line-height: 1; text-transform: uppercase; letter-spacing: .01em; }
+.gs-fx-loud .gs-ch.in { animation: eqx-tx-pop .28s cubic-bezier(.2, 1.5, .4, 1) both; }
+@keyframes eqx-tx-pop { from { transform: scale(1.9); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .gs-fx .gs-ch.in { animation: none !important; } }
+.legend2 { display: none; } .frame.C ~ .legend2 { display: flex; } .frame.C ~ .legend:not(.legend2) { display: none; }
 </style>
 </head>
 <body>
@@ -51,8 +71,9 @@
     <i class="vig"></i><i class="grain"></i>
   </div>
   <div class="ctrl" id="cL"><span class="lbl">Strength</span>
-    <button type="button" data-v="A" aria-pressed="true">A · Subtle</button><button type="button" data-v="B" aria-pressed="false">B · Loud</button></div>
+    <button type="button" data-v="A" aria-pressed="true">A · Subtle</button><button type="button" data-v="B" aria-pressed="false">B · Loud</button><button type="button" data-v="C" aria-pressed="false">C · In the game</button><button type="button" data-v="D" aria-pressed="false">D · Before</button></div>
   <div class="legend">Marks a writer would use: <code>{~shake~}</code> <code>{.whisper.}</code> <code>{!red!}</code> <code>{_slow_}</code> <code>{%glitch%}</code> <code>{^LOUD^}</code> <code>|</code> = a held pause</div>
+  <div class="legend legend2">The game's marks (scene.js): <code>{~shake~}</code> <code>{.whisper.}</code> <code>{!red!}</code> <code>{_slow_}</code> <code>{%glitch%}</code> <code>{^LOUD^}</code> <code>{|}</code> = a held pause, <code>*italics*</code> as before</div>
 </main>
 <section class="notes">
   <div>
@@ -61,6 +82,8 @@
     <ul>
       <li><b class="opt">A</b><strong>Subtle.</strong> Small moves, readable at a glance.</li>
       <li><b class="opt">B</b><strong>Loud.</strong> Bigger shake, red that drips in, loud words even bigger. Fun, but tiring if used often.</li>
+      <li><b class="opt">C</b><strong>In the game (built Nov 30).</strong> A as the game now draws it: equinox/textfx.css as it is, and scene.js's typer timing at the Normal text speed (24 ms a letter, six times that after . ! ?, slow letters five times, whispers 1.6 times, a {|} pause about 0.4 s). The moves are a little smaller than A's, the whisper a touch bigger, loud words 1.32x. The pause mark is <code>{|}</code> in the game (a bare | would show).</li>
+      <li><b class="opt">D</b><strong>Before (the game this morning).</strong> The same lines typed plain, as scene.js typed every line before: only *italics*, nothing moves.</li>
     </ul>
   </div>
   <div>
@@ -80,6 +103,49 @@
     ['Solar', 'Room 2{%0%}6. Room 2{%0%}7. Room {%2O8%}. That one wasn\'t there yesterday.'],
     ['Solar', 'Okay.| Okay.| {.okay.}| I\'m going to bed {^NOW^}.']
   ];
+  // C: the same samples in the game's own syntax ({|} for a pause; *italics* still work)
+  var LG = [
+    ['Solar', 'I counted the doors on this floor {~three times~}.{|} There are {^nine^}.'],
+    ['Solar', '{.Don\'t turn around. It only moves when you look..}'],
+    ['Solar', 'The clock in the hall says {!0:00!}. It has said {!0:00!} for {_a very long time_}.'],
+    ['Solar', 'Room 2{%0%}6. Room 2{%0%}7. Room {%2O8%}. That one *wasn\'t* there yesterday.'],
+    ['Solar', 'Okay.{|} Okay.{|} {.okay.}{|} I\'m going to bed {^NOW^}.']
+  ];
+  var FX_RE = /\{([~.!_%^])([^{}]*?)\1\}|\{\|\}/g, FX_K = { '~': 'shake', '.': 'whisper', '!': 'red', '_': 'slow', '%': 'glitch', '^': 'loud' };
+  function segs(text) { var out = []; String(text).split(/(\*[^*]+\*)/).forEach(function (p) { if (!p) return; var m = /^\*([^*]+)\*$/.exec(p); out.push(m ? { t: m[1], em: true } : { t: p }); }); return out; }
+  // scene.js sayFx, at the Normal text speed (core.js textDelay 24)
+  function playGame(text) {
+    var tx = document.getElementById('tx'), q = [], last = 0, speed = 24;
+    function put(str, fx, host) { segs(str).forEach(function (sg) {
+      var h = host; if (sg.em) { var e = document.createElement('em'); h.appendChild(e); h = e; }
+      var word = null;
+      sg.t.split('').forEach(function (c) {
+        var sp = document.createElement('span'); sp.className = 'gs-ch'; sp.textContent = c; sp.style.opacity = '0';
+        if (fx === 'glitch') sp.style.setProperty('--gk', (q.length * 37) % 100 / 100);
+        if (fx && c !== ' ') { if (!word) { word = document.createElement('span'); word.className = 'gs-w'; h.appendChild(word); } word.appendChild(sp); } else { word = null; h.appendChild(sp); }
+        q.push({ el: sp, c: c, fx: fx });
+      }); }); }
+    text.replace(FX_RE, function (m, k, t, at) {
+      if (at > last) put(text.slice(last, at), '', tx);
+      if (k) { var w = document.createElement('span'); w.className = 'gs-fx gs-fx-' + FX_K[k]; tx.appendChild(w); put(t, FX_K[k], w); } else q.push({ pause: true });
+      last = at + m.length; return m;
+    });
+    if (last < text.length) put(text.slice(last), '', tx);
+    all = q;
+    function show(sp) { sp.style.opacity = ''; sp.classList.add('in'); }
+    if (RM.matches) { q.forEach(function (x) { if (x.el) show(x.el); }); all = []; return; }
+    var j = 0;
+    (function step() { var x = q[j++]; if (!x) { all = []; return; } if (x.pause) { timer = setTimeout(step, Math.max(420, speed * 18)); return; }
+      show(x.el); var k = x.fx === 'slow' ? 5 : x.fx === 'whisper' ? 1.6 : 1; timer = setTimeout(step, ('.!?'.indexOf(x.c) >= 0 ? speed * 6 : speed) * k); })();
+  }
+  // D: before, scene.js say() typed every line plain (only *italics*)
+  function playPlain(text) {
+    var tx = document.getElementById('tx'), sg = segs(text), full = sg.reduce(function (n, s) { return n + s.t.length; }, 0), flat = sg.map(function (s) { return s.t; }).join(''), n = 0;
+    function paint(k) { tx.innerHTML = ''; var left = k; sg.forEach(function (s) { if (left <= 0) return; var piece = s.t.slice(0, left); left -= piece.length; if (s.em) { var e = document.createElement('em'); e.textContent = piece; tx.appendChild(e); } else tx.appendChild(document.createTextNode(piece)); }); }
+    all = [{ plain: true, done: function () { paint(full); } }];
+    if (RM.matches) { paint(full); all = []; return; }
+    (function step() { n++; paint(n); if (n < full) timer = setTimeout(step, '.!?'.indexOf(flat[n - 1]) >= 0 ? 144 : 24); else all = []; })();
+  }
   var i = 0, timer = null, all = [];
   function parse(s) {
     var out = [], re = /\{(~|\.|!|_|%|\^)([\s\S]*?)\1\}|(\|)|([^{|]+)/g, m, K = { '~': 'shake', '.': 'whisper', '!': 'red', '_': 'slow', '%': 'glitch', '^': 'loud' };
@@ -88,6 +154,9 @@
   }
   function play() {
     clearTimeout(timer); var l = L[i]; box.innerHTML = '<b>' + l[0] + '</b><span id="tx"></span><span class="hint">' + (i + 1) + ' / ' + L.length + ' · click</span>';
+    var look = F.classList.contains('C') ? 'C' : F.classList.contains('D') ? 'D' : '';
+    if (look === 'C') return playGame(LG[i][1]);
+    if (look === 'D') return playPlain(LG[i][1].replace(FX_RE, function (m, k, t) { return k ? t : ''; }));
     var tx = document.getElementById('tx'), q = [];
     parse(l[1]).forEach(function (seg) {
       if (seg.pause) { q.push({ wait: 500 }); return; }
@@ -98,7 +167,7 @@
     all = q;
     (function step() { var it = q.shift(); if (!it) return; if (it.el) it.el.classList.add('in'); timer = setTimeout(step, RM.matches ? 0 : (it.wait || it.d)); })();
   }
-  function next() { if (all.length) { clearTimeout(timer); all.forEach(function (x) { if (x.el) x.el.classList.add('in'); }); all = []; return; } i = (i + 1) % L.length; play(); }
+  function next() { if (all.length) { clearTimeout(timer); all.forEach(function (x) { if (x.el) { x.el.style.opacity = ''; x.el.classList.add('in'); } if (x.plain) x.done(); }); all = []; return; } i = (i + 1) % L.length; play(); }
   box.addEventListener('click', next); F.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } });
   document.getElementById('cL').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); F.className = 'frame ' + b.dataset.v; play(); });
   play();

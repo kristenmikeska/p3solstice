@@ -70,6 +70,27 @@
 @keyframes cOut { from { clip-path: inset(0 0 0 0); translate: 0 0; } to { clip-path: inset(0 100% 0 0); translate: -30cqw 0; } }
 @keyframes cFlash { 0% { opacity: .75; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .cut.on .band, .cut.on .e1, .cut.on .e2, .cut.out .band, .cut.out .e1, .cut.out .e2, .cut.on .bar::after { animation: none; } .cut .pic img { transition: none; } }
+/* D · Before (the game before Nov 30): scene.js place() stands them still; the face swaps at once; whoever isn't talking dims
+   (solstice-scene.css .gs-portrait.dim / .gs-solar.dim: brightness .55) */
+.D .por { transition: none; }
+.D .por:not(.on) { filter: brightness(.55); }
+/* E · B as first demoed (before Kat's "toned down even more"): a 4.2 s breath, 1.2% taller */
+.E .por img { animation: breath0 4.2s ease-in-out infinite; transform-origin: 50% 100%; }
+.E .por.r img { animation-name: breathR0; animation-delay: -1.6s; }
+@keyframes breath0 { 50% { transform: scaleY(1.012) translateY(-.2cqh); } }
+@keyframes breathR0 { 0%, 100% { transform: scaleX(-1); } 50% { transform: scaleX(-1) scaleY(1.012) translateY(-.2cqh); } }
+.E .por:not(.on) { filter: brightness(.75); }
+.E .por img.next { transition: opacity .45s; }
+/* F · C as first demoed: A plus a slanted red close-up across the top for a moment */
+.F .por:not(.on) { filter: brightness(.5); }
+.cut0 { position: absolute; z-index: 8; top: 10cqh; width: 46cqw; height: 34cqh; overflow: hidden; background: var(--red); clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%); display: none; }
+.cut0.on { display: block; animation: cut0 1.4s var(--swing) forwards; }
+.cut0.lft { left: 6cqw; } .cut0.rgt { right: 6cqw; }
+.cut0 img { position: absolute; left: 50%; top: -10cqh; height: 80cqh; transform: translateX(-50%); }
+.cut0.rgt img { transform: translateX(-50%) scaleX(-1); }
+.cut0::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-60deg, transparent 0 1.6cqh, rgba(10, 3, 4, .25) 1.6cqh 1.9cqh); }
+@keyframes cut0 { 0% { transform: translateX(-60cqw); } 18%, 78% { transform: none; } 100% { transform: translateX(60cqw); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .E .por img { animation: none; } .cut0.on { animation: none; } }
 </style>
 </head>
 <body>
@@ -85,11 +106,12 @@
     <div class="por l" id="pS"><img alt="Solar" src="../../assets/femc/portraits/solar-equinox/neutral.webp"></div>
     <div class="por r" id="pH"><img alt="Haechan" src="../../assets/femc/portraits/haechan-equinox/neutral.webp"></div>
     <div class="cut" id="cut"><i class="veil"></i><div class="band"><i class="e1"></i><div class="bar"><div class="pic"><img alt=""></div></div><i class="e2"></i></div></div>
+    <div class="cut0" id="cut0"><img alt=""></div>
     <div class="box" id="box"></div>
     <i class="vig"></i><i class="grain"></i>
   </div>
   <div class="ctrl" id="cL"><span class="lbl">Look</span>
-    <button type="button" data-v="A" aria-pressed="true">A · Lively</button><button type="button" data-v="B" aria-pressed="false">B · Breathing</button><button type="button" data-v="C" aria-pressed="false">C · Breathing + bar</button></div>
+    <button type="button" data-v="A" aria-pressed="true">A · Lively</button><button type="button" data-v="B" aria-pressed="false">B · Breathing</button><button type="button" data-v="C" aria-pressed="false">C · Breathing + bar</button><button type="button" data-v="D" aria-pressed="false">D · Before</button><button type="button" data-v="E" aria-pressed="false">E · B (first demo)</button><button type="button" data-v="F" aria-pressed="false">F · C (first demo)</button></div>
   <div class="ctrl"><button type="button" id="next">Next line ›</button><button type="button" id="restart">Start over</button></div>
 </main>
 <section class="notes">
@@ -99,6 +121,9 @@
       <li><b class="opt">A</b><strong>Lively.</strong> The speaker steps up a touch and lights up, the listener dims back. Each feeling has a move: surprised hops, sad sinks, flustered jitters, angry/serious leans in, happy bobs. Close to P5 and Reload.</li>
       <li><b class="opt">B</b><strong>Breathing, toned down (Nov 30).</strong> Very slight now: about half a percent, one slow breath every five seconds, the two faces half a breath apart; a new expression crossfades; the listener only dims a little. The same numbers are in the game.</li>
       <li><b class="opt">C</b><strong>Breathing + the bar (Nov 30).</strong> B, plus Reload's cut-in: on a line marked as a big beat, a slanted red-and-black bar slams across the whole screen with the speaker's eyes close up, holds a moment and slides out. Click skips it. Here it uses their face; Kat's own strips replace it once made (art list section 60).</li>
+      <li><b class="opt">D</b><strong>Before (the game before Nov 30).</strong> The faces stand still where scene.js places them, a new expression swaps in at once, and whoever isn't talking dims. No breathing, no bar.</li>
+      <li><b class="opt">E</b><strong>B, first demo.</strong> The breathing as first shown, before "toned down even more": a 4.2-second breath, 1.2% taller, so you can see how much quieter B is now.</li>
+      <li><b class="opt">F</b><strong>C, first demo.</strong> The first cut-in idea: A's moves plus a slanted red close-up of the speaker across the top for a second, before it became the full-width bar.</li>
     </ul>
   </div>
   <div>
@@ -126,7 +151,7 @@
   function face(w, e) {
     var p = P[w], cur = p.querySelector('img:not(.next)'), src = '../../assets/femc/portraits/' + DIR[w] + '/' + e + '.webp';
     if (cur.getAttribute('src') === src) return;
-    if (look === 'B' || look === 'C') { var n = cur.cloneNode(); n.className = 'next'; n.src = src; p.appendChild(n); requestAnimationFrame(function () { n.style.opacity = 1; }); setTimeout(function () { cur.remove(); n.className = ''; n.style.opacity = ''; }, 460); }
+    if (look === 'B' || look === 'C' || look === 'E') { var n = cur.cloneNode(); n.className = 'next'; n.src = src; p.appendChild(n); requestAnimationFrame(function () { n.style.opacity = 1; }); setTimeout(function () { cur.remove(); n.className = ''; n.style.opacity = ''; }, 460); }
     else cur.src = src;
   }
   function show() {
@@ -135,6 +160,8 @@
     face(l[0], l[1]); void P[l[0]].offsetWidth; P[l[0]].classList.add('e-' + l[1]);
     box.innerHTML = '<b>' + NM[l[0]] + '</b><br>' + l[2] + '<small>' + (i + 1) + ' / ' + L.length + '</small>';
     closeCut(true);
+    var c0 = document.getElementById('cut0'); c0.className = 'cut0';
+    if (look === 'F' && l[3]) { c0.querySelector('img').src = '../../assets/femc/portraits/' + DIR[l[0]] + '/' + l[1] + '.webp'; void c0.offsetWidth; c0.className = 'cut0 on ' + (l[0] === 's' ? 'lft' : 'rgt'); }
     if (look === 'C' && l[3]) { cut.querySelector('img').src = '../../assets/femc/portraits/' + DIR[l[0]] + '/' + l[1] + '.webp'; void cut.offsetWidth; cut.className = 'cut on' + (l[0] === 'h' ? ' flip' : ''); cutT = setTimeout(function () { closeCut(); }, 1700); }
   }
   var cutT = 0;
@@ -143,7 +170,7 @@
   function restart() { i = -1; face('s', 'neutral'); face('h', 'neutral'); next(); }
   F.addEventListener('click', next); F.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } });
   document.getElementById('next').onclick = next; document.getElementById('restart').onclick = restart;
-  document.getElementById('cL').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); look = b.dataset.v; F.className = 'frame ' + look + (look === 'C' ? ' B' : ''); restart(); });
+  document.getElementById('cL').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); look = b.dataset.v; F.className = 'frame ' + look + (look === 'C' ? ' B' : look === 'F' ? ' A' : ''); restart(); });
   restart();
 })();
 </script>

@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
+<link rel="stylesheet" href="../../assets/femc/equinox/battle/moon-card.css?v=2">
 <script src="../../assets/femc/equinox/art/fullmoon/index.js?v=1"></script>
 <style>
 .frame { cursor: pointer; background: radial-gradient(ellipse at 70% 40%, var(--blood), var(--ink) 70%); }
@@ -117,6 +118,10 @@
   .go { font-size: 2.6cqh; bottom: 3cqh; } .hint { display: none; } .tag { font-size: 1.3cqh; }
 }
 @media (prefers-reduced-motion: reduce) { .whis { display: none; } .frame.shake { animation: none; } }
+/* D / E: the game's own card (equinox/battle/moon-card.css, linked above), over the frame */
+.eqx-mc { --cond: var(--loud); }
+.eqx-mc .mc-hint { display: none; }
+.mc-end { position: absolute; z-index: 70; left: 50%; bottom: 3cqh; transform: translateX(-50%); font: 600 1.6cqh/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: rgba(246, 239, 233, .5); pointer-events: none; }
 </style>
 </head>
 <body>
@@ -144,7 +149,7 @@
     <i class="flash"></i><i class="vig"></i><i class="grain"></i>
   </div>
   <div class="ctrl" id="cv"><span class="lbl">The name</span>
-    <button type="button" data-v="A" aria-pressed="true">A · Slam</button><button type="button" data-v="B" aria-pressed="false">B · Bleed</button><button type="button" data-v="C" aria-pressed="false">C · Whisper</button></div>
+    <button type="button" data-v="A" aria-pressed="true">A · Slam</button><button type="button" data-v="B" aria-pressed="false">B · Bleed</button><button type="button" data-v="C" aria-pressed="false">C · Whisper</button><button type="button" data-v="D" aria-pressed="false">D · In the game</button><button type="button" data-v="E" aria-pressed="false">E · Before</button></div>
   <div class="ctrl" id="cn"><span class="lbl">Navigator</span>
     <button type="button" data-n="fuuka" aria-pressed="true">Fuuka</button><button type="button" data-n="chenle" aria-pressed="false">Chenle</button></div>
   <div class="ctrl" id="cb"><span class="lbl">Stand-in</span>
@@ -160,6 +165,10 @@
       <li><b class="opt">A</b><strong>Slam.</strong> The name is thrown at the screen: shake, a red flash, the glass cracks around the first letter.</li>
       <li><b class="opt">B</b><strong>Bleed.</strong> No hit. The letters soak through one by one like ink on wet paper, then run. Slower, quieter, worse.</li>
       <li><b class="opt">C</b><strong>Whisper.</strong> The order flips: half-heard words drift past, the letters gather out of them, and the navigator only cuts in once it's already there.</li>
+    </ul>
+    <ul>
+      <li><b class="opt">D</b><strong>In the game (Nov 30).</strong> The card as equinox/battle/moon-card.js and .css play it now, with the game's own stylesheet and timings (the moon fills at 0.15 s, goes to the corner at 1.7 s, the splash rises at 2.4 s, the name lands at 3.5 s; about 5 s, longer when it bleeds). Most months slam; December, February and March (the Last Night) bleed in. A beat after the name, the navigator's one line slides in top right: Fuuka, or Chenle from the Third Hill down (pick him with the Navigator buttons). Pick a month under Splash; Stand-ins shows November. The names stay stand-ins here. The card holds at the end (in the game it fades into the fight).</li>
+      <li><b class="opt">E</b><strong>Before (the card this morning).</strong> The same card with no navigator line and every month slamming.</li>
     </ul>
     <p>The line under the name is one sentence of mood (never what it is or why). The navigator's line would change if the fight is retried after a loss.</p>
   </div>
@@ -237,22 +246,65 @@
     }
   }
   // C skips step 2: the navigator stays out until s5, then slides in late with her "late" line
+
+  /* D / E: the game's card (moon-card.js run(), its timings at 1x; names stay stand-ins) */
+  var NAV_LINES = {
+    'eqx-knock': { fuuka: 'It’s right outside. It knocked, and now it’s waiting for someone to answer.' },
+    'eqx-first-hill': { fuuka: 'It’s bigger than anything on my readings. Please stay close to each other.' },
+    'eqx-second-hill': { fuuka: 'It pulls like a tide. If your feet start to slide, tell me right away.' },
+    'eqx-third-hill': { fuuka: 'There’s so much static down there. I can still hear you. Keep talking.', chenle: 'Third Hill. It’s loud down here. Good. Loud means I hear it coming.' },
+    'eqx-1023': { fuuka: 'It’s standing at the top of the hill like it’s been waiting for you.', chenle: 'It’s standing up there like it owns the hill. Let’s take it off it.' },
+    'eqx-1122': { fuuka: 'Something is hanging in the branches. It isn’t moving. Please be careful.', chenle: 'Something’s hanging in the branches. It isn’t moving. That’s worse.' },
+    'eqx-1221': { fuuka: 'Even the moon is red tonight. Please don’t look at it for too long.', chenle: 'The moon’s red down here too. Don’t look at it too long.' },
+    'eqx-0120': { fuuka: 'It’s holding on to something. A lot of somethings. Don’t let it hold on to you.', chenle: 'It keeps things. I can hear them in there. Don’t let it keep you.' },
+    'eqx-0218': { fuuka: 'The rope is fraying on my readings. Don’t trust anything you’re standing on.', chenle: 'The rope’s rotten. Don’t trust anything you’re standing on.' },
+    'eqx-0305': { fuuka: 'This is the last night. I’m right here, all the way down.', chenle: 'This is it. I’m not going anywhere. Neither are you, okay?' }
+  };
+  var BLEED = { 'eqx-1221': 1, 'eqx-0218': 1, 'eqx-0305': 1 };
+  var gTimers = [], gEl = null, gStep = 0;
+  function gClear() { gTimers.forEach(clearTimeout); gTimers = []; if (gEl) { gEl.remove(); gEl = null; } var e = F.querySelector('.mc-end'); if (e) e.remove(); }
+  function gLetters(name) { var k = 0; return name.split(/\s+/).filter(Boolean).map(function (w) { return '<span class="w">' + w.split('').map(function (c) { var i = k++; return '<i style="--k:' + i + ';--x:' + (25 + (i * 37) % 50) + '%;--d:' + (18 + (i * 53) % 60) + '%">' + c + '</i>'; }).join('') + '</span>'; }).join(' '); }
+  function playGame(toEnd) {
+    clear(); gClear();
+    var id = mo || 'eqx-1122', M = MONTHS.filter(function (x) { return x[0] === id; })[0], now = v === 'D';
+    var name = NAMES[b], style = now && BLEED[id] ? 'bleed' : 'slam';
+    var L = now ? NAV_LINES[id] : null, nav = L ? (nv === 'chenle' && L.chenle ? { id: 'chenle', name: 'Chenle', t: L.chenle } : L.fuuka ? { id: 'fuuka', name: 'Fuuka', t: L.fuuka } : null) : null;
+    var splash = FM.ops[id] ? FMP + FM.ops[id] : null, bleedMs = style === 'bleed' ? 1400 + name.replace(/\s/g, '').length * 90 + 900 : 0;
+    var el = document.createElement('div');
+    el.className = 'eqx-mc' + (splash ? '' : ' nosplash') + (reduce ? ' reduced' : '') + (name.length > 14 ? ' long' : '') + ' ' + style;
+    el.style.setProperty('--spd', 1);
+    el.innerHTML = '<i class="mc-bg"></i><div class="mc-moon' + (FM.moon ? ' art' : '') + '"' + (FM.moon ? ' style="--moonart:url(\'' + FMP + FM.moon + '\')"' : '') + '></div>' +
+      '<div class="mc-title">The moon is full</div><div class="mc-corner">Full Moon · ' + (M ? M[1] : 'November') + '</div>' +
+      (splash ? '<div class="mc-splash"><img src="' + splash + '" alt="" draggable="false"></div>' : '') +
+      '<svg class="mc-crack" viewBox="0 0 100 56.25" preserveAspectRatio="none" aria-hidden="true"><path d="M31 40 l-4 -6 l-3 -2 l-5 -7 M31 40 l6 -3 l4 -8 l7 -5 M31 40 l-2 7 l-6 4 l-3 6 M31 40 l8 4 l5 9 M27 34 l-5 2 M37 37 l3 4"/></svg>' +
+      '<div class="mc-name"><h2>' + gLetters(name.toUpperCase()) + '</h2></div>' +
+      (nav ? '<div class="mc-nav" data-nav="' + nav.id + '"><b>' + nav.name + '</b><span>' + nav.t + '</span></div>' : '') + '<i class="mc-flash"></i><i class="mc-vig"></i>';
+    F.appendChild(el); gEl = el; void el.offsetWidth;
+    var st = function (n) { el.classList.remove('s1', 's2', 's3', 's4', 's5'); el.classList.add('s' + n); gStep = n; };
+    var end = function () { gStep = 9; F.insertAdjacentHTML('beforeend', '<span class="mc-end">The game fades into the fight here · click to replay</span>'); };
+    var tAt = function (ms, fn) { gTimers.push(setTimeout(fn, ms)); };
+    if (reduce || toEnd) { st(5); end(); return; }
+    tAt(150, function () { st(1); }); tAt(1700, function () { st(2); }); tAt(2400, function () { st(3); });
+    tAt(3500, function () { st(4); if (style === 'slam') el.classList.add('hit'); });
+    tAt(5000 + bleedMs, end);
+  }
+  var game = function () { return v === 'D' || v === 'E'; };
   function skip() { clear(); fill(); setS(5); }
-  F.addEventListener('click', function () { step === 5 ? play() : skip(); });
-  F.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); step === 5 ? play() : skip(); } });
+  F.addEventListener('click', function () { if (game()) return playGame(gStep !== 9); step === 5 ? play() : skip(); });
+  F.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (game()) return playGame(gStep !== 9); step === 5 ? play() : skip(); } });
   function group(id, attr, fn) {
     var g = document.getElementById(id);
     g.addEventListener('click', function (e) {
       var t = e.target.closest('button[' + attr + ']'); if (!t) return;
       g.querySelectorAll('button[' + attr + ']').forEach(function (x) { x.setAttribute('aria-pressed', x === t); });
-      fn(t.getAttribute(attr)); play();
+      fn(t.getAttribute(attr)); if (game()) playGame(); else { gClear(); play(); }
     });
   }
   group('cv', 'data-v', function (x) { F.classList.remove('v' + v); v = x; F.classList.add('v' + v); });
   group('cn', 'data-n', function (x) { nv = x; });
   group('cb', 'data-b', function (x) { b = +x; });
   group('cm', 'data-m', function (x) { mo = x || null; });
-  document.getElementById('replay').addEventListener('click', play);
+  document.getElementById('replay').addEventListener('click', function () { if (game()) playGame(); else play(); });
   play();
 })();
 </script>
