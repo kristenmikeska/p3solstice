@@ -177,19 +177,19 @@
 @keyframes eqbGround { to { background-position: -7cqw 0; } }
 .eqb .walker2 { position: absolute; left: 0; bottom: 12cqh; height: min(34cqh, 60cqw); aspect-ratio: 367 / 517; background: center bottom / contain no-repeat; will-change: transform;
   filter: brightness(0) drop-shadow(.35cqh 0 0 var(--red)) drop-shadow(-.2cqh 0 0 var(--red2)); }
-.eqb .card { position: absolute; right: 5cqw; top: 7cqh; height: min(46cqh, 74cqw); aspect-ratio: 5 / 8; perspective: 140cqh; }
+.eqb .card { position: absolute; right: 5cqw; top: 8cqh; height: min(32cqh, 56cqw); aspect-ratio: 5 / 7; perspective: 110cqh; }
 .eqb .in { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 1s var(--swing); }
 .eqb.turn .in { transform: rotateY(180deg); }
-.eqb .face, .eqb .back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 1.4cqh;
-  box-shadow: 0 0 0 .4cqh var(--bone), 0 0 0 .9cqh var(--blood), 0 0 0 1.1cqh var(--crim), 0 2cqh 5cqh rgba(0, 0, 0, .7); }
+.eqb .face, .eqb .back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 1cqh;
+  box-shadow: 0 0 0 .3cqh var(--bone), 0 0 0 .65cqh var(--blood), 0 0 0 .8cqh var(--crim), 0 1.4cqh 3.5cqh rgba(0, 0, 0, .7); }
 .eqb .back { background: radial-gradient(circle at 50% 45%, var(--clot), var(--blood) 55%, var(--ink)); display: grid; place-items: center; }
 .eqb .back img { width: 80%; filter: drop-shadow(0 0 1cqh rgba(0, 0, 0, .6)); }
-.eqb .face { transform: rotateY(180deg); background: linear-gradient(170deg, #f6efe9, #e3d2c9); color: var(--ink); padding: 2.6cqh 2.2cqh 2.2cqh; display: flex; flex-direction: column; align-items: center; text-align: center; box-sizing: border-box; overflow: hidden; }
-.eqb .face i { font: 900 4cqh/1 Georgia, serif; color: var(--crim); font-style: normal; }
-.eqb .face h4 { margin: 1.2cqh 0 1cqh; font: italic 900 2.5cqh/1.05 var(--loud); letter-spacing: .12em; text-transform: uppercase; }
-.eqb .face p { margin: 0; font: 500 1.85cqh/1.35 var(--body); }
+.eqb .face { transform: rotateY(180deg); background: linear-gradient(170deg, #f6efe9, #e3d2c9); color: var(--ink); padding: 1.9cqh 1.6cqh 1.6cqh; display: flex; flex-direction: column; align-items: center; text-align: center; box-sizing: border-box; overflow: hidden; }
+.eqb .face i { font: 900 2.9cqh/1 Georgia, serif; color: var(--crim); font-style: normal; }
+.eqb .face h4 { margin: .8cqh 0 .7cqh; font: italic 900 1.85cqh/1.05 var(--loud); letter-spacing: .12em; text-transform: uppercase; }
+.eqb .face p { margin: 0; font: 500 1.45cqh/1.35 var(--body); }
 .eqb .face .rule { width: 60%; height: .25cqh; margin: auto 0 0; background: var(--crim); flex: none; }
-.eqb .face small { margin-top: 1cqh; font: 700 1.4cqh/1 var(--body); letter-spacing: .24em; text-transform: uppercase; color: var(--crim); }
+.eqb .face small { margin-top: .7cqh; font: 700 1.1cqh/1 var(--body); letter-spacing: .24em; text-transform: uppercase; color: var(--crim); }
 .eqb.turn .card { animation: eqbHover 3s ease-in-out infinite; }
 @keyframes eqbHover { 50% { transform: translateY(-1.2cqh) rotate(-1.5deg); } }
 .D .mark .gA { display: block; }
@@ -300,7 +300,7 @@
       <li><b class="opt">C</b><strong>The clock.</strong> Your clock face, its red hand sweeping from the time you left to the time you'll arrive, a red wedge for the time that passed. The autosave spins the little 24-hour dial once. Continue is a tarot card with the place in its arched window and the date in numerals.</li>
     </ul>
     <ul>
-      <li><b class="opt">D</b><strong>In the game (built Nov 30).</strong> What equinox/between.js does now: there's still only one loading screen, the fight one, so Going somewhere shows the fight loading still with its title, then Solar's walk cycle crosses the red road as an ink silhouette (13% of the screen a second, a frame every 0.1 s) while the tarot card at the top right turns over to a tip after 1.7 s. The autosave is A's pen and "Signed" stamp, small, bottom right, only when the day or time of day changes. Continue is the torn sign-out page in the top right, only while Continue is chosen.</li>
+      <li><b class="opt">D</b><strong>In the game (built Nov 30; the tarot card made smaller the same night, Kat: not overwhelming).</strong> What equinox/between.js does now: there's still only one loading screen, the fight one, so Going somewhere shows the fight loading still with its title, then Solar's walk cycle crosses the red road as an ink silhouette (13% of the screen a second, a frame every 0.1 s) while the tarot card at the top right turns over to a tip after 1.7 s. The autosave is A's pen and "Signed" stamp, small, bottom right, only when the day or time of day changes. Continue is the torn sign-out page in the top right, only while Continue is chosen.</li>
       <li><b class="opt">E</b><strong>Before (the game this morning).</strong> The fight loading still and its title, nothing else; no autosave mark at all; Continue alone on the title, no card.</li>
     </ul>
     <p>The loading screen is short (about 3 seconds, skippable) and only between areas, never between two rooms of the same place. Tips are the game's own first-time tips, one at a time, the ones you've already seen first. Reduced motion: no walking or turning, the tip just fades in.</p>

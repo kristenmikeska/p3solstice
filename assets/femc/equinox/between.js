@@ -68,26 +68,27 @@
 @keyframes eqbGround { to { background-position: -7vw 0; } }
 .eqb .walker { position: absolute; left: 0; bottom: 12vh; height: min(34vh, 60vw); aspect-ratio: 367 / 517; background: center bottom / contain no-repeat; will-change: transform;
   filter: brightness(0) drop-shadow(.35vh 0 0 var(--red)) drop-shadow(-.2vh 0 0 var(--red2)); }
-.eqb .card { position: absolute; right: 5vw; top: 7vh; height: min(46vh, 74vw); aspect-ratio: 5 / 8; perspective: 140vh; }
+/* Kat, Nov 30: the card mustn't feel overwhelming: about two-thirds of its first size (and a touch wider, so a long tip still fits). */
+.eqb .card { position: absolute; right: 5vw; top: 8vh; height: min(32vh, 56vw); aspect-ratio: 5 / 7; perspective: 110vh; }
 .eqb .in { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 1s var(--swing); }
 .eqb.turn .in { transform: rotateY(180deg); }
-.eqb .face, .eqb .back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 1.4vh;
-  box-shadow: 0 0 0 .4vh var(--bone), 0 0 0 .9vh var(--blood), 0 0 0 1.1vh var(--crim), 0 2vh 5vh rgba(0, 0, 0, .7); }
+.eqb .face, .eqb .back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 1vh;
+  box-shadow: 0 0 0 .3vh var(--bone), 0 0 0 .65vh var(--blood), 0 0 0 .8vh var(--crim), 0 1.4vh 3.5vh rgba(0, 0, 0, .7); }
 .eqb .back { background: radial-gradient(circle at 50% 45%, var(--clot), var(--blood) 55%, var(--ink)); display: grid; place-items: center; }
 .eqb .back img { width: 80%; filter: drop-shadow(0 0 1vh rgba(0, 0, 0, .6)); }
-.eqb .face { transform: rotateY(180deg); background: linear-gradient(170deg, #f6efe9, #e3d2c9); color: var(--ink); padding: 2.6vh 2.2vh 2.2vh; display: flex; flex-direction: column; align-items: center; text-align: center; box-sizing: border-box; overflow: hidden; }
-.eqb .face i { font: 900 4vh/1 Georgia, serif; color: var(--crim); font-style: normal; }
-.eqb .face h4 { margin: 1.2vh 0 1vh; font: italic 900 2.5vh/1.05 var(--loud); letter-spacing: .12em; text-transform: uppercase; }
-.eqb .face p { margin: 0; font: 500 1.85vh/1.35 var(--body); }
+.eqb .face { transform: rotateY(180deg); background: linear-gradient(170deg, #f6efe9, #e3d2c9); color: var(--ink); padding: 1.9vh 1.6vh 1.6vh; display: flex; flex-direction: column; align-items: center; text-align: center; box-sizing: border-box; overflow: hidden; }
+.eqb .face i { font: 900 2.9vh/1 Georgia, serif; color: var(--crim); font-style: normal; }
+.eqb .face h4 { margin: .8vh 0 .7vh; font: italic 900 1.85vh/1.05 var(--loud); letter-spacing: .12em; text-transform: uppercase; }
+.eqb .face p { margin: 0; font: 500 1.45vh/1.35 var(--body); }
 .eqb .face .rule { width: 60%; height: .25vh; margin: auto 0 0; background: var(--crim); flex: none; }
-.eqb .face small { margin-top: 1vh; font: 700 1.4vh/1 var(--body); letter-spacing: .24em; text-transform: uppercase; color: var(--crim); }
+.eqb .face small { margin-top: .7vh; font: 700 1.1vh/1 var(--body); letter-spacing: .24em; text-transform: uppercase; color: var(--crim); }
 .eqb.turn .card { animation: eqbHover 3s ease-in-out infinite; }
 @keyframes eqbHover { 50% { transform: translateY(-1.2vh) rotate(-1.5deg); } }
 .eqb.still { animation-duration: .3s; animation-delay: .1s; }
 .eqb.still .posts, .eqb.still .ground, .eqb.still .card { animation: none; }
 .eqb.still .in { transition: none; }
 .eqb.still .walker { left: 50%; transform: translateX(-50%); }
-@media (max-width: 640px) { .eqb .card { right: 50%; margin-right: calc(min(36vh, 74vw) * -5 / 16); top: 5vh; height: min(36vh, 74vw); } .eqb .posts, .eqb .ground, .eqb .walker { bottom: 9vh; } .eqb .walker { height: min(26vh, 50vw); } }
+@media (max-width: 640px) { .eqb .card { right: 50%; margin-right: calc(min(26vh, 56vw) * -5 / 14); top: 5vh; height: min(26vh, 56vw); } .eqb .posts, .eqb .ground, .eqb .walker { bottom: 9vh; } .eqb .walker { height: min(26vh, 50vw); } }
 
 /* The autosave mark */
 .eqb-mark { ${VARS} position: fixed; z-index: 2200; right: max(16px, 2.4vw); bottom: max(16px, 3vh); display: flex; align-items: center; gap: 12px; padding: 10px 16px 10px 18px;
