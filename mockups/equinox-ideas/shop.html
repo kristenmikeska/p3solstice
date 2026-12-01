@@ -6,7 +6,8 @@
 <title>At the Counter</title>
 <!-- DESIGN MOCKUP ONLY (Nov 30 2026). A shop screen for Equinox: the clerk behind the counter, the goods as tagged items on a
      shelf, a receipt printing as you buy and the wallet counting down. Today shops are a list panel. Prices and goods are
-     samples; the clerk is a stand-in (Solstice's clerk, dimmed). No audio. -->
+     samples; the clerk is a stand-in (Solstice's clerk, dimmed). No audio.
+     Nov 30: Kat picked B. C is the game's own panel dressed by equinox/shop.js (a stand-in FemcGame below), D the panel before. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
@@ -51,6 +52,29 @@
 .wal { position: absolute; z-index: 9; right: 3cqw; bottom: 4cqh; text-align: right; font: italic 900 5cqh/1 var(--loud); text-shadow: .4cqh .4cqh 0 var(--crim); }
 .wal small { display: block; font: 600 1.5cqh/1 var(--body); letter-spacing: .2em; color: var(--ash); text-transform: uppercase; }
 .wal.hit { animation: hit .35s; } @keyframes hit { 30% { transform: translateY(-.8cqh); color: var(--red2); } }
+/* C · In the game / D · Before: the game's own shop panel (ui.js openShop markup; base rules copied from equinox/css/game.css,
+   scoped to .gx). C lets equinox/shop.js dress it; D is the panel as it was. */
+.gx { position: absolute; inset: 0; z-index: 20; display: none; place-items: center; padding: 3cqh 3cqw; background: rgba(10, 3, 3, .5); font-family: var(--body); }
+.frame.C .gx.c, .frame.D .gx.d { display: grid; }
+.frame.C > :is(.clerk, .stand, .counter, .say, .shop, .rcpt, .wal), .frame.D > :is(.clerk, .stand, .counter, .say, .shop, .rcpt, .wal) { display: none; }
+.gx .g-panel { position: relative; width: min(640px, 100%); max-height: 100%; overflow: auto; padding: 22px; border: 2px solid #ff8a8f; border-radius: 4px 26px 4px 26px;
+  background: linear-gradient(180deg, rgba(10, 3, 4, .82), rgba(10, 3, 4, .98) 40%), var(--pic, none) center top / cover no-repeat, #0a0304; box-shadow: 10px 10px 0 rgba(215, 16, 44, .45); }
+.gx .g-st-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.gx .g-st-head h2 { margin: 0; font: italic 900 26px/1 var(--loud); text-transform: uppercase; } .gx .g-st-head h2 small { display: block; font: 600 13px/1.3 var(--body); color: var(--ash); text-transform: none; }
+.gx .g-btn { padding: 7px 14px; border: 0; background: rgba(10, 3, 4, .92); color: #fff; font: italic 900 14px/1.1 var(--loud); text-transform: uppercase; transform: skewX(-12deg); box-shadow: 3px 3px 0 rgba(215, 16, 44, .55); }
+.gx .g-shop-top { display: flex; gap: 12px; align-items: center; margin: 8px 0; }
+.gx .g-shop-say { flex: 1; min-width: 0; margin: 0; font-style: italic; color: #ffc2c4; }
+.gx .g-shop-yen { flex: none; color: #e7b75a; font: italic 900 20px/1 var(--loud); }
+.gx .g-note { margin: 8px 0; color: var(--ash); font-size: 13px; }
+.gx .g-shop-tabs:empty { display: none; }
+.gx .g-act { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; margin: 0 0 10px; padding: 10px 14px; border: 0; background: rgba(10, 3, 4, .92); color: var(--bone); text-align: left; transform: skewX(-8deg); box-shadow: 4px 4px 0 rgba(215, 16, 44, .5); }
+.gx .g-act > * { transform: skewX(8deg); }
+.gx .g-act b { display: block; font: italic 900 17px/1.1 var(--loud); } .gx .g-act small { display: block; color: #ff8a8f; font-size: 12.5px; }
+.gx .g-act em { color: #e7b75a; font: italic 900 14px/1.1 var(--loud); text-align: right; }
+.gx .g-act:is(:hover, :focus-visible):not(:disabled) { background: #fff; color: #14070f; box-shadow: 6px 6px 0 #ff4f9e; outline: none; }
+.gx .g-act:disabled { opacity: .5; }
+.gx .g-shop-list { min-height: 0; }
+.gx .g-overlay.g-shop-ov.eqs .g-panel { width: 100%; height: 100%; } /* the game sizes it to the window; here, to the stage */
 @media (max-width: 720px) { .clerk { height: 34cqh; opacity: .5; } .say { max-width: 60cqw; bottom: 26cqh; } .shop { left: 3cqw; right: 3cqw; top: 3cqh; bottom: 48cqh; } .rcpt { width: 40cqw; } .A .list { grid-template-columns: 1fr; } .stand { display: none; } }
 </style>
 </head>
@@ -71,10 +95,11 @@
     <div class="shop"><h2><small>Iwatodai · Evening</small>Aohige Pharmacy</h2><div class="list" id="list"></div></div>
     <div class="rcpt" id="rcpt"></div>
     <div class="wal" id="wal"><small>Wallet</small><span id="yen">¥8,400</span></div>
+    <div class="gx c" id="gxC"></div><div class="gx d" id="gxD"></div>
     <i class="vig"></i><i class="grain"></i>
   </div>
   <div class="ctrl" id="cStyle"><span class="lbl">Look</span>
-    <button type="button" data-s="A" aria-pressed="true">A · Shelf tags</button><button type="button" data-s="B">B · Blood list</button>
+    <button type="button" data-s="A" aria-pressed="true">A · Shelf tags</button><button type="button" data-s="B">B · Blood list</button><button type="button" data-s="C">C · In the game</button><button type="button" data-s="D">D · Before</button>
   </div>
   <div class="ctrl"><span class="lbl">Till</span><button type="button" id="bPay">Pay and tear off</button><button type="button" id="bReset">Reset wallet</button></div>
 </main>
@@ -84,6 +109,8 @@
     <ul>
       <li><b class="opt">A</b><strong>Shelf tags.</strong> Every item hangs on a bone price tag with a string hole; hovering tips the tag. Feels like browsing a real shelf.</li>
       <li><b class="opt">B</b><strong>Blood list.</strong> The Equilux list from the menus: slanted dark rows with the bone selection bar. Faster to read, more like the rest of the UI.</li>
+      <li><b class="opt">C</b><strong>In the game (Kat's pick B, Nov 30).</strong> The game's own shop panel dressed by <code>equinox/shop.js</code>: the blood list, a wooden counter with the clerk's name tag and line, the receipt printing from a till slot, the wallet counting down; Leave stamps and tears it off. No clerk picture until the art (section 63) exists.</li>
+      <li><b class="opt">D</b><strong>Before.</strong> The shop panel as it was: a list in a box.</li>
     </ul>
     <p>Both: the clerk talks (a new line now and then as you buy), owned counts sit in the tag's corner, the receipt prints a line per buy and the wallet jumps. Pay stamps PAID and tears the receipt off. Reduced motion: no swing, the receipt simply appears.</p>
   </div>
@@ -127,6 +154,42 @@
   document.getElementById('cStyle').addEventListener('click', function (e) { var b = e.target.closest('[data-s]'); if (!b) return;
     F.className = 'frame ' + b.dataset.s; [].forEach.call(this.querySelectorAll('[data-s]'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); });
   paint();
+})();
+</script>
+<script>
+// C / D: a stand-in for the game (FemcGame) so equinox/shop.js can dress the real shop markup (ui.js openShop, buy tab only).
+window.FEMC_GAME_CONFIG = { id: 'equinox' };
+window.FemcGame = { base: '../../', S: { yen: 8400 }, D: { battle: { shops: { aohige: { name: 'Aohige Pharmacy' } } } } };
+window.EQX_CLERKS = {};
+</script>
+<script src="../../assets/femc/equinox/shop.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var S = window.FemcGame.S, own = { medicine: 3, snuff: 1 };
+  var STOCK = [['medicine', 'Medicine', 'Restores 50 HP to one ally.', 400], ['snuff', 'Snuff Soul', 'Restores 30 SP to one ally.', 1200], ['bead', 'Bead', 'Fully restores one ally’s HP.', 1800],
+    ['revival', 'Revival Bead', 'Revives a fallen ally with half HP.', 1500], ['patra', 'Patra Gem', 'Cures dizziness, fear and confusion.', 300], ['dis', 'Dis-Poison', 'Cures poison.', 250]];
+  function open(host, dress) {
+    host.innerHTML = '<div class="g-overlay g-shop-ov" style="--pic:url(\'../../assets/femc/bg/aohigepharmacy-outside.webp\')"' + (dress ? '' : ' data-eqs="before"') + '><div class="g-panel"><div class="g-shop"><div class="g-st-head"><h2>Aohige Pharmacy<small>Medicine</small></h2><button type="button" class="g-btn small" data-close>Leave</button></div>' +
+      '<div class="g-shop-top"><p class="g-shop-say">Welcome! Feeling run down? I’ve got just the thing.</p><b class="g-shop-yen"></b></div>' +
+      '<p class="g-note small">Whatever you buy goes with you into Tartarus.</p><div class="g-shop-tabs g-row"></div><div class="g-shop-list"></div></div></div></div>';
+    var ov = host.firstChild, list = ov.querySelector('.g-shop-list');
+    // gx overlays sit inside the frame, not on <body>: position them like the frame's other layers
+    ov.style.cssText += ';position:absolute;inset:0;display:grid;place-items:center;padding:3cqh 3cqw';
+    function render() {
+      list.innerHTML = STOCK.map(function (x, i) { return '<button type="button" class="g-act" data-i="' + i + '"' + (S.yen < x[3] ? ' disabled' : '') + '><span><b>' + x[1] + '</b><small>' + x[2] + '</small></span><em>¥' + x[3].toLocaleString() + (own[x[0]] ? ' · own ' + own[x[0]] : '') + '</em></button>'; }).join('');
+      ov.querySelector('.g-shop-yen').textContent = '¥' + S.yen.toLocaleString();
+      list.querySelectorAll('[data-i]').forEach(function (b) { b.addEventListener('click', function () { var x = STOCK[+b.dataset.i];
+        if (S.yen >= x[3]) { S.yen -= x[3]; own[x[0]] = (own[x[0]] || 0) + 1; }
+        ov.querySelector('.g-shop-say').textContent = 'Thank you very much!'; render(); }); });
+    }
+    ov.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) { ov.classList.add('out'); setTimeout(function () { open(host, dress); }, 1200); } });
+    render();
+    if (dress && window.__eqxShop) window.__eqxShop.scan();
+  }
+  var C = document.getElementById('gxC'), D = document.getElementById('gxD');
+  open(C, true); open(D, false);
+  document.getElementById('bReset').addEventListener('click', function () { S.yen = 8400; own = { medicine: 3, snuff: 1 }; open(C, true); open(D, false); });
 })();
 </script>
 </body>
