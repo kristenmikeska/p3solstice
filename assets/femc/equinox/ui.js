@@ -36,9 +36,9 @@
       mayoido: [null, 'The dealer trades Moonlit Feathers, Arcana Fragments and odd curios from the Well for Velvet Plumes, a few a week.']
     },
     add: [
-      ['eqx-photos', 'Photos', 'Time spent with someone leaves a picture here by itself: where you were, who was with you, and the date.', '.g-phone-ov .eqx-tab[data-eqx-app=photos].on'],
-      ['eqx-voice', 'Voicemail', 'Calls Solar missed leave a message here. Tap one to hear it. Keep up to ten with the star.', '.g-phone-ov .eqx-tab[data-eqx-app=voice].on'],
-      ['eqx-calls', 'Calls', 'Every call in and out, newest first. Calls you make from a contact card show up here too.', '.g-phone-ov .eqx-tab[data-eqx-app=calls].on'],
+      ['eqx-photos', 'The album', 'Time spent with someone leaves a picture in the album by itself: where you were, who was with you, and the date. It sits in People.', '.g-phone-ov .eqx-pa[data-app=photos]'],
+      ['eqx-voice', 'Voicemail', 'A call with a tape left a message. Tap it to hear it. Keep up to ten with the star.', '.g-phone-ov .eqx-pa[data-app=calls] .eqx-call-row.has-vm'],
+      ['eqx-calls', 'Calls', 'Every call in and out, newest first. Calls you make from a contact card show up here too.', '.g-phone-ov .eqx-pa[data-app=calls]'],
       ['eqx-thread', 'The Thread', 'Every bond Solar holds, braided into one rope. A bond becomes a strand at rank 7. Lost bonds stay in it.', '.g-fm-ov .eqx-thread'],
       ['eqx-calendar', 'The calendar', 'The arrows step through the year. A star marks a birthday of someone Solar knows, and Coming up lists the next two weeks.', '.g-fm-ov .g-cal .eqx-cal-nav'],
       ['eqx-ledger', 'The sign-out book', 'Each line is a save. Pick one to see the day it was signed, then Save or Load on the right page. Overwritten lines stay crossed out.', '.g-saves-ov.eqx-ledger:not(.out)']

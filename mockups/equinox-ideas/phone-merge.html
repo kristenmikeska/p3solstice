@@ -10,11 +10,16 @@
      free, plus the photo album), Calls (calls and voicemail in one log; a voicemail is a call row with a tape) and Jobs. The
      forecast is a thin strip under the status bar. Texts, people, jobs, photos, the voicemail and the calls are samples
      written for these pages (phone-kit.js), not story. Art used as itself: the open flip phone, the cut-paper glyphs, real
-     backgrounds and faces. -->
+     backgrounds and faces.
+     Dec 1 2026: Kat picked "Open tab only"; built into the game (equinox/phone.js "The dock", phone.css). Added here: the
+     bigger, wider phone (New view; the art stretched 1.14x sideways like the game until the wider phone art comes) and the
+     line under each name by rank, read from the game's own data/contact-titles.js (Rank slider, Romancing). Before = the old
+     phone as it was until Dec 1 (seven pill tabs, the art's own width). -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
 <link rel="stylesheet" href="phone-kit.css?v=2">
+<script src="../../assets/femc/equinox/data/contact-titles.js?v=1"></script>
 <style>
 .mg { position: relative; display: grid; grid-template-rows: auto auto auto minmax(0, 1fr) auto auto; height: 100%; }
 .mg-wx { display: flex; align-items: center; gap: .35em; width: 100%; height: 6.5cqh; padding: 0 .55em; background: var(--soft); border-bottom: 1px solid var(--line); font: 600 .72em/1 var(--body); text-align: left; }
@@ -65,6 +70,14 @@
 .mg-alb:hover { box-shadow: inset 0 0 0 2px var(--acc); }
 .pk-row .fdot { display: inline-block; margin-left: .3em; padding: .05em .35em; border-radius: 99px; background: var(--acc); color: var(--accink); font: 800 .62em/1.3 var(--body); vertical-align: .15em; }
 .pk-row .tape { display: inline-flex; align-items: center; gap: .25em; } .pk-row .tape .eqi { --eqi: 1.25em; }
+/* Dec 1: the wider phone (game: equinox/phone.css --ph-wide 1.14), text kept the same size so more fits */
+.wide .pk-phone { width: calc(var(--aw) * 1.14); left: calc(50% - var(--aw) * .57); }
+@media (min-width: 900px) { .wide .pk-phone { left: calc(62% - var(--aw) * .57); } }
+.wide .pk-scr > * { font-size: clamp(10px, 3.95cqw, 14px); }
+.pk-row small.rel { font-style: italic; }
+.pk-row .rheart { color: var(--acc); margin-left: .2em; }
+.ctrl input[type="range"] { width: min(260px, 60vw); accent-color: var(--red); }
+.ctrl .rkv { align-self: center; min-width: 3.2em; font: italic 900 18px/1 var(--loud); color: var(--bone); }
 </style>
 </head>
 <body>
@@ -72,18 +85,21 @@
   <a class="back" href="index.html#new">‹ All demos</a>
   <span class="kick">Equinox · demo 155 · UI</span>
   <h1>Fewer <span>apps</span></h1>
-  <p>Seven apps fold into four: Messages, People, Calls and Jobs, as icon tabs along the bottom. Who's free lives on top of People, voicemail inside Calls, the weather in one thin line.</p>
+  <p>Seven apps fold into four: Messages, People, Calls and Jobs, as icon tabs along the bottom. Who's free lives on top of People, voicemail inside Calls, the weather in one thin line. Now in the game, with a bigger, wider phone and names whose little line warms up as you rank up.</p>
 </header>
 <main class="wrap">
   <div class="frame" id="F"><i class="vig"></i><i class="grain"></i></div>
   <div class="ctrl" id="cL"><span class="lbl">Look</span>
     <button type="button" data-v="day" aria-pressed="true">Day</button><button type="button" data-v="dh" aria-pressed="false">Dark Hour</button></div>
+  <div class="ctrl" id="cR"><span class="lbl">Rank</span><input type="range" id="rk" min="1" max="15" value="3" aria-label="Rank with everyone in People"><b class="rkv" id="rkv">3</b></div>
+  <div class="ctrl" id="cRo"><span class="lbl">Romancing</span>
+    <button type="button" data-v="none" aria-pressed="false">Nobody</button><button type="button" data-v="haechan" aria-pressed="true">Haechan</button><button type="button" data-v="jungwon" aria-pressed="false">Jungwon</button><button type="button" data-v="minji" aria-pressed="false">Minji</button><button type="button" data-v="akihiko" aria-pressed="false">Akihiko</button><button type="button" data-v="shinjiro" aria-pressed="false">Shinjiro</button></div>
   <div class="ctrl" id="cT"><span class="lbl">Tab words</span>
-    <button type="button" data-v="active" aria-pressed="true">Open tab only</button><button type="button" data-v="all" aria-pressed="false">All, small</button><button type="button" data-v="none" aria-pressed="false">None</button></div>
+    <button type="button" data-v="active" aria-pressed="true">Open tab only (picked)</button><button type="button" data-v="all" aria-pressed="false">All, small</button><button type="button" data-v="none" aria-pressed="false">None</button></div>
   <div class="ctrl" id="cP"><span class="lbl">Photos</span>
     <button type="button" data-v="people" aria-pressed="true">Album inside People</button><button type="button" data-v="tab" aria-pressed="false">A fifth tab</button></div>
   <div class="ctrl" id="cB"><span class="lbl">Compare</span>
-    <button type="button" data-v="new" aria-pressed="true">New</button><button type="button" data-v="before" aria-pressed="false">Before (today)</button></div>
+    <button type="button" data-v="new" aria-pressed="true">New (in the game)</button><button type="button" data-v="before" aria-pressed="false">Before (the old phone)</button></div>
 </main>
 <section class="notes">
   <div>
@@ -93,12 +109,14 @@
       <li><b class="opt">2</b><strong>People = Contacts + Who's free + the album.</strong> A strip of faces on top says who's free today and where ("now" in red when you could go this minute); "This week ›" opens the full four-day list. Under it the album (photos from hangouts), then everyone you know, A to Z, with a red "free" tag on today's people. A contact card shows the photos you took together.</li>
       <li><b class="opt">3</b><strong>Calls = calls + voicemail.</strong> One log, newest first. A missed call that left a message is one row with the tape icon and its length; tap it to read the transcript. The Dark Hour's nameless 0:00 call and its message sit in the same log.</li>
       <li><b class="opt">4</b><strong>Weather in one line.</strong> Under the status bar: today's sky and the next change ("Rain Wed–Thu"). Tap for the five days.</li>
+      <li><b class="opt">5</b><strong>A bigger, wider phone.</strong> The screen is about a seventh wider and a little taller than before, so rows and texts breathe. On a phone-sized window it stays as it was. A drawn wider phone is on the art list; until then the painted phone is stretched to fit.</li>
+      <li><b class="opt">6</b><strong>The line under each name.</strong> It's how Solar has them saved, and it warms up as you rank up: "Classmate" at first, something only a friend would write later. While you're dating someone, they get their own lines (Haechan at MAX: "Love of my universe"). Move the Rank slider and pick who you're romancing to see them change in People.</li>
     </ul>
     <p><strong>Keys:</strong> ← → switch tabs, ↑ ↓ move, Enter opens, Esc / Backspace goes back. The painted d-pad and soft keys work too; the clock at the hinge jumps back to Messages. <strong>Before</strong> shows today's screen.</p>
   </div>
   <div>
     <h2>What it would take</h2>
-    <p class="art"><strong>Art:</strong> none needed (the cut-paper glyphs cover all four tabs). Optional: a fourth painted tile ("People") if the tabs should use Kat's painted style, but small tabs read better as glyphs.</p>
+    <p class="art"><strong>Art (section 66):</strong> a drawn wider phone, contact photos for the main people, an Equinox sticker sheet and photos people send in texts. The tabs use the cut-paper glyphs.</p>
     <p><strong>Code: medium.</strong> ui.js openPhone: tabsHtml becomes a bottom bar of four; peopleApp draws G.whoFree(1) as the strip above the met list and freeApp stays as "This week" (its Go now / goArea hand-off unchanged); equinox/phone.js's Calls list takes its voicemails in as rows (Voicemail keeps its own player and Keep), Photos becomes the album entry in People and a contact card's "Photos together". Messages, threads, Call / Message, jobsApp and every engine hook stay as they are. The forecast moves from the top of Messages into the strip. The epilogue phone keeps two tabs (Messages, People).</p>
     <p class="ask"><strong>Questions for Kat:</strong> Album inside People, or Photos as a fifth tab? Words on the open tab only, on all of them, or none? Should Who's free still exist as its own place somewhere (it's only "This week ›" here)?</p>
   </div>
@@ -112,6 +130,17 @@
   var TABS = { messages: 'Messages', people: 'People', calls: 'Calls', jobs: 'Jobs', photos: 'Photos' };
   var ICON = { messages: 'messages', people: 'contacts', calls: 'calls', jobs: 'jobs', photos: 'photos' };
   var tab = 'messages', stack = [], labels = 'active', photoTab = false, before = false, fc = false;
+  // Dec 1: the line under each name, from the game's data/contact-titles.js. The six romances have 15 ranks, the rest 10.
+  var T = window.FEMC_EQX_CONTACT_TITLES, R15 = { haechan: 1, jungwon: 1, minji: 1, akihiko: 1, shinjiro: 1, jihoon: 1 }, rank = 3, rom = 'haechan';
+  var maxOf = function (id) { return R15[id] ? 15 : 10; };
+  function applyRanks() {
+    D.contacts.forEach(function (id) {
+      var p = PK.person(id), mx = maxOf(id), r = Math.min(rank, mx);
+      p.rk = r; p.max = r >= mx;
+      if (T) p.rel = T.lineFor(id, r, { romance: rom === id && R15[id], max: p.max }) || p.rel;
+    });
+    document.getElementById('rkv').textContent = rank >= 15 ? 'MAX' : rank >= 10 ? rank + ' (MAX for most)' : String(rank);
+  }
   var tabs = function () { return photoTab ? ['messages', 'people', 'calls', 'jobs', 'photos'] : ['messages', 'people', 'calls', 'jobs']; };
 
   // Who's free today (the strip) and which people are free today (the tag in the list).
@@ -124,7 +153,7 @@
     var alb = photoTab ? '' : '<button type="button" class="mg-alb" data-open="album"><span class="st">' + D.photos.slice(0, 3).map(function (x) { return '<img alt="" src="' + PK.BG + x.bg + '.webp">'; }).join('') + '</span><span><b>Album</b><small>' + D.photos.length + ' photos · newest ' + D.photos[0].md + '</small></span><span style="color:var(--acc)">›</span></button>';
     var list = D.contacts.map(function (id) {
       var p = PK.person(id);
-      return '<button type="button" class="pk-row" data-open="card:' + id + '">' + PK.av(id) + '<span><b>' + PK.esc(p.name) + ' <em class="pk-rk">R' + p.rk + '</em>' + (freeToday[id] && !PK.dark ? '<i class="fdot">free</i>' : '') + '</b><small>' + PK.esc(p.rel) + '</small></span><span class="meta"></span></button>';
+      return '<button type="button" class="pk-row" data-open="card:' + id + '">' + PK.av(id) + '<span><b>' + PK.esc(p.name) + ' <em class="pk-rk">' + (p.max ? 'MAX' : 'R' + p.rk) + '</em>' + (rom === id ? '<span class="rheart" aria-label="romance">♥</span>' : '') + (freeToday[id] && !PK.dark ? '<i class="fdot">free</i>' : '') + '</b><small class="rel">' + PK.esc(p.rel) + '</small></span><span class="meta"></span></button>';
     }).join('');
     return '<div class="mg-h">Free today <button type="button" data-open="week">This week ›</button></div><div class="mg-strip">' + strip + '</div>' + alb +
       '<div class="mg-h">Everyone <small style="font:600 .8em var(--body);color:var(--mute);text-transform:none;letter-spacing:0">' + D.contacts.length + '</small></div><div class="pk-pad" style="padding-top:0">' + list + '</div>';
@@ -156,7 +185,8 @@
     if (k === 'vm') return { title: 'Voicemail', html: PK.R.vm(+v) };
   }
   function paint(dx) {
-    if (before) { scr.innerHTML = PK.before(); nowEl.textContent = 'Before: today’s screen'; return; }
+    F.classList.toggle('wide', !before);
+    if (before) { scr.innerHTML = PK.before(); nowEl.textContent = 'Before: the old phone'; return; }
     var w = PK.wxLine(), deep = stack.length > 0, V = deep ? sub(stack[stack.length - 1]) : { title: TABS[tab], html: rootHtml(tab) };
     var count = !deep && tab === 'messages' && PK.badge.messages() ? '<small>' + PK.badge.messages() + ' new</small>' : '';
     scr.innerHTML = '<div class="mg ' + (labels === 'all' ? 'lab-all' : labels === 'none' ? 'lab-none' : '') + '">' + PK.R.sb('') +
@@ -181,7 +211,7 @@
     if (b.dataset.open) { fc = false; stack.push(b.dataset.open); paint('8%'); }
   });
   PK.keys(F, function (k) {
-    if (before) { PK.toast(scr, 'Before: today’s phone. Press New to try four tabs.'); return; }
+    if (before) { PK.toast(scr, 'Before: the old phone. Press New to try four tabs.'); return; }
     var body = document.getElementById('pb'), L = tabs();
     if (k === 'home') return setTab('messages', '-8%');
     if (k === 'back') { if (fc) { fc = false; return paint(); } if (stack.length) { stack.pop(); paint('-8%'); } return; }
@@ -195,6 +225,13 @@
   group('cT', function (v) { labels = v; });
   group('cP', function (v) { photoTab = v === 'tab'; if (!photoTab && tab === 'photos') tab = 'people'; stack = []; });
   group('cB', function (v) { before = v === 'before'; });
+  group('cRo', function (v) { rom = v; applyRanks(); if (!before) { tab = 'people'; stack = []; } });
+  document.getElementById('rk').addEventListener('input', function (e) {
+    rank = +e.target.value; applyRanks();
+    if (!before && (tab !== 'people' || stack.length)) { tab = 'people'; stack = []; }
+    paint();
+  });
+  applyRanks();
   paint();
 })();
 </script>

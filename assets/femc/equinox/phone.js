@@ -1,8 +1,11 @@
 /* Persona 3: Equinox · the flip phone's own apps: Photos, Voicemail, Calls, and the 0:00 call (Nov 28 2026; demo 18
    "After midnight", mockups/equinox-ideas/bond-phone.html, Kat's picks). Loaded only by femc-equinox-game.html, after
    equinox/ui.js. Like ui.js / wrong.js it never forks the engine: ui.js openPhone draws the phone and its four tabs
-   (Messages, Who's free, Jobs, Contacts); this file adds three more buttons to that tab strip (a second row) and draws its
-   apps into the phone's body under the strip. Solstice never loads it, so its phone is unchanged. Look: equinox/phone.css.
+   (Messages, Who's free, Jobs, Contacts); since Dec 1 2026 (demo 155 "Fewer apps") those tabs are hidden and this file's
+   dock along the bottom presses them: Messages, People (Contacts + Free today + the album), Calls (calls + voicemail), Jobs
+   ("The dock" below). Its apps are drawn into the phone's body under the hidden strip. Contacts' line under each name comes
+   from data/contact-titles.js (by rank, romance lines while romanced). Solstice never loads it, so its phone is unchanged.
+   Look: equinox/phone.css (also the bigger, wider screen).
    - Leaving an app: an engine tab re-renders the body (and so removes the app); the tab the engine still thinks is open is
      handled here (the engine ignores a click on its own open tab), by uncovering what was under the app.
    - The phone's ‹ steps back out of an open photo / voicemail first (a capture listener ahead of the engine's own).
@@ -186,7 +189,7 @@
   }
   function callList() {
     const p = state(); if (!p) return [];
-    const out = Object.entries(p.vm.got).filter(([id]) => VBYID[id]).map(([id, d]) => { const v = VBYID[id]; return { kind: 'missed', d, slot: v.slot, at: v.at, id: v.from, name: v.name }; });
+    const out = Object.entries(p.vm.got).filter(([id]) => VBYID[id]).map(([id, d]) => { const v = VBYID[id]; return { kind: 'missed', d, slot: v.slot, at: v.at, id: v.from, name: v.name, vm: id }; });
     p.calls.forEach(c => out.push(c));
     return out.sort((a, b) => b.d - a.d || slotIx(b.slot || 'late') - slotIx(a.slot || 'late') || String(b.at).localeCompare(String(a.at)));
   }
@@ -199,19 +202,151 @@
     voice: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6.5" cy="13" r="3.5"/><circle cx="17.5" cy="13" r="3.5"/><path d="M6.5 16.5h11"/></svg>',
     calls: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>'
   };
-  const APPS = [['photos', 'Photos'], ['voice', 'Voicemail'], ['calls', 'Calls']];
-  const ICON_ART = { photos: 'photos', voice: 'voicemail', calls: 'calls' };
-  // Kat's icon over the drawn one: the SVG shows until the picture has loaded (and stays if it never does)
-  const iconHtml = k => `<span class="eqx-ic">${ICON[k]}<img src="${esc(`${base()}${ART}eq-app-${ICON_ART[k]}${dark() ? '-dark' : ''}.webp`)}" alt="" onload="this.parentNode.classList.add('art')" onerror="this.remove()"></span>`;
   const NAME = { photos: 'Photos', voice: 'Voicemail', calls: 'Calls' };
+  const TAPE = `<svg class="eqx-tape-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">${'<circle cx="6.5" cy="13" r="3.5"/><circle cx="17.5" cy="13" r="3.5"/><path d="M6.5 16.5h11"/>'}</svg>`;
 
-  function addTabs(ov, nav) {
-    if (nav.querySelector('.eqx-tab')) return;
-    const st = ov.__eqx || (ov.__eqx = {});
-    const n = unheard();
-    nav.classList.add('eqx-tabs');
-    nav.insertAdjacentHTML('beforeend', APPS.map(([k, t]) => `<button type="button" class="eqx-tab${st.app === k ? ' on' : ''}" data-eqx-app="${k}"${st.app === k ? ' aria-current="page"' : ''}>${iconHtml(k)}<span>${t}</span>${k === 'voice' && n ? `<em aria-label="${n} new">${n}</em>` : ''}</button>`).join(''));
+  /* ── The dock (Dec 1 2026; demo 155 "Fewer apps", Kat's pick "open tab only") ──
+     Four tabs along the bottom of the screen, icons only; the open one grows into a pill with its word. Messages, People and
+     Jobs press the engine's own (hidden) tab buttons, so every engine screen and hand-off works as before; Calls is this
+     file's app. People = the engine's Contacts with a "Free today" strip and the album on top ("This week ›" is the engine's
+     Who's free, its Go now unchanged; the album is the Photos app, ‹ back to People). Calls = calls and voicemail in one log.
+     Red counts: unread texts on Messages, voicemail not heard on Calls. Not in an epilogue world's phone ([data-world]). */
+  const DOCK = [['msgs', 'Messages', 'messages'], ['people', 'People', 'contacts'], ['calls', 'Calls', 'calls'], ['jobs', 'Jobs', 'jobs']];
+  const DOCK_SVG = {
+    messages: '<path d="M3 4.5h18v11.5H10l-5 4.5V16H3z"/>',
+    contacts: '<path d="M4 3h16v18H4z"/><circle cx="12" cy="9.5" r="2.8"/><path d="M7.5 17.5c.6-2.8 2.4-4.3 4.5-4.3s3.9 1.5 4.5 4.3"/>',
+    calls: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/>',
+    jobs: '<path d="M3 8.5h18v12H3zM9 8.5V5.5h6v3M3 13h18"/>'
+  };
+  const dockIcon = k => {
+    let h = ''; try { h = window.FemcEqxIcons ? window.FemcEqxIcons.html(k, 'eqx-dock-ic') : ''; } catch (e) {}
+    return h || `<i class="eqx-dock-ic eqx-dock-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${DOCK_SVG[k]}</svg></i>`;
+  };
+  const docked = ov => !!ov && ov.classList.contains('eqx-dock-on');
+  const engNav = ov => ov.querySelector('.g-ph-body > .g-ph-tabs');
+  function buildDock(ov) {
+    const ph = ov.querySelector('.g-phone'); if (!ph || ph.querySelector(':scope > .eqx-dock')) return;
+    ov.classList.add('eqx-dock-on');
+    const nav = document.createElement('nav');
+    nav.className = 'eqx-dock'; nav.setAttribute('aria-label', 'Phone apps');
+    nav.innerHTML = DOCK.map(([k, t, ic]) => `<button type="button" class="eqx-dock-b" data-dock="${k}" aria-label="${t}">${dockIcon(ic)}<span class="eqx-dock-w">${t}</span></button>`).join('');
+    ph.appendChild(nav);
+    nav.addEventListener('click', e => { const b = e.target.closest('[data-dock]'); if (b) dockGo(ov, b.dataset.dock); });
   }
+  // Which dock tab is lit: an app of ours, else the engine's open tab (Who's free counts as People), a card (People) or a thread.
+  function dockKey(ov) {
+    const st = ov.__eqx || {}, { title } = parts(ov);
+    if (st.app === 'calls' || st.app === 'voice') return 'calls';
+    if (st.app === 'photos') return 'people';
+    const on = engNav(ov)?.querySelector('[data-tab].on');
+    const k = on ? on.dataset.tab : title?.dataset.card ? 'people' : !engNav(ov) ? 'msgs' : st.lastEng || 'msgs';
+    return k === 'free' ? 'people' : k;
+  }
+  function paintDock(ov) {
+    const nav = ov.querySelector('.g-phone > .eqx-dock'); if (!nav) return;
+    const k = dockKey(ov);
+    let msgs = 0; try { msgs = G().unread() || 0; } catch (e) {}
+    const n = { msgs, calls: unheard() };
+    nav.querySelectorAll('[data-dock]').forEach(b => {
+      const me = b.dataset.dock === k, c = n[b.dataset.dock] || 0, em = b.querySelector('em');
+      b.classList.toggle('on', me);
+      if (me) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+      const name = DOCK.find(x => x[0] === b.dataset.dock)[1];
+      b.setAttribute('aria-label', c ? `${name}, ${c} new` : name);
+      if (c) { if (em) em.textContent = c; else b.insertAdjacentHTML('beforeend', `<em aria-hidden="true">${c}</em>`); } else if (em) em.remove();
+    });
+  }
+  // Out of a thread or a card to a list with the engine's tabs (its own ‹, which knows where each goes back to).
+  function toList(ov) {
+    const { back } = parts(ov);
+    for (let i = 0; i < 3 && !engNav(ov) && back && !back.hidden; i++) back.click();
+    return engNav(ov);
+  }
+  function dockGo(ov, k) {
+    const st = ov.__eqx || (ov.__eqx = {}), { body } = parts(ov);
+    const refocus = () => setTimeout(() => ov.querySelector(`.eqx-dock [data-dock="${k}"]`)?.focus({ preventScroll: true }), 40);
+    if (k === 'calls') {
+      if (st.app === 'calls' && st.open == null) { body.scrollTop = 0; return; }
+      G().sfx('femc-click');
+      if (st.app === 'calls') { st.open = null; render(ov); paintDock(ov); return refocus(); }
+      if (st.app) closeApp(ov, true);
+      if (!toList(ov)) return;
+      openApp(ov, 'calls'); paintDock(ov); return refocus();
+    }
+    if (st.app) {
+      G().sfx('femc-click');
+      if (st.eng === k) { closeApp(ov, true); paintDock(ov); return refocus(); }
+      closeApp(ov, false);
+    }
+    const nav = toList(ov); if (!nav) return;
+    const on = nav.querySelector('[data-tab].on');
+    if (on && on.dataset.tab === k) { body.scrollTop = 0; paintDock(ov); return; }
+    nav.querySelector(`[data-tab="${k}"]`)?.click(); // the engine draws it (and plays its click)
+    paintDock(ov); refocus();
+  }
+
+  // The little line under a contact's name: how Solar has them saved, by rank (data/contact-titles.js). Null = keep the arcana.
+  function relOf(id) {
+    const T = window.FEMC_EQX_CONTACT_TITLES, l = (G().LINKS || {})[id]; if (!T || !l) return null;
+    let p = {}, mx = false;
+    try { p = G().progress(id) || {}; mx = !!G().isMaxed(l); } catch (e) {}
+    if (p.reversed) return null;
+    return T.lineFor(id, p.rank || 0, { romance: p.route === 'romance', max: mx });
+  }
+  const slotShort = slot => (slot === 'evening' ? 'Evening' : slot === 'after' ? 'After school' : 'Daytime');
+  // People's top: who's free today (a strip of faces), This week ›, the album, then the engine's list under "Everyone".
+  function peopleTop(ov, nav) {
+    const { body } = parts(ov), dh = dark();
+    let today = null; try { today = (G().whoFree(1) || [])[0] || null; } catch (e) {}
+    const rows = today && !today.away ? today.rows.filter(r => !r.past) : [];
+    const chips = rows.map(r => {
+      const now = r.now && !r.spent && !dh, where = r.areaName || r.spot || '';
+      return `<button type="button" class="eqx-chip${now ? ' now' : ''}${r.spent ? ' done' : ''}" data-chip="${esc(r.link.id)}"><i>${avatar(r.link.id)}</i><b>${esc(r.link.short)}</b><small>${esc(r.spent ? 'Seen today' : `${now ? 'Now' : slotShort(r.slot)} · ${where}`)}</small></button>`;
+    }).join('');
+    const ph = (state()?.photos || []).slice(-3).reverse();
+    const n = state()?.photos.length || 0, last = ph[0] && info(ph[0].d);
+    const alb = `<button type="button" class="eqx-alb${dh ? ' dh' : ''}" data-alb><span class="st">${ph.map(x => x.bg ? `<img alt="" src="${esc(urlOf(x.bg))}" loading="lazy">` : '<img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">').join('')}</span><span><b>Album</b><small>${n ? `${n} photo${n === 1 ? '' : 's'}${last && !dh ? ` · newest ${esc(last.md)}` : ''}` : 'No pictures yet'}</small></span><span class="car" aria-hidden="true">›</span></button>`;
+    const count = body.querySelectorAll(':scope > .g-ph-ct').length;
+    const box = document.createElement('div');
+    box.className = 'eqx-ppl';
+    box.innerHTML = `<div class="eqx-ppl-h"><span>Free today</span><button type="button" data-week>This week ›</button></div>` +
+      (chips ? `<div class="eqx-strip">${chips}</div>` : `<p class="g-ph-empty">${today && today.away ? 'Away on a trip.' : 'Nobody you know is free today.'}</p>`) + alb +
+      `<div class="eqx-ppl-h"><span>Everyone <small>${count}</small></span></div>`;
+    nav.after(box);
+    if (!dh) rows.forEach(r => { if (r.spent) return; const b = body.querySelector(`:scope > .g-ph-ct[data-ct="${CSS.escape(r.link.id)}"] b`); if (b && !b.querySelector('.eqx-fdot')) b.insertAdjacentHTML('beforeend', '<i class="eqx-fdot">free</i>'); });
+    box.querySelector('[data-week]').addEventListener('click', () => engNav(ov)?.querySelector('[data-tab="free"]')?.click());
+    box.querySelectorAll('[data-chip]').forEach(b => b.addEventListener('click', () => {
+      const row = body.querySelector(`:scope > .g-ph-ct[data-ct="${CSS.escape(b.dataset.chip)}"]`);
+      if (row) row.click(); else engNav(ov)?.querySelector('[data-tab="free"]')?.click();
+    }));
+    box.querySelector('[data-alb]').addEventListener('click', () => { G().sfx('femc-click'); openApp(ov, 'photos', '.g-ph-back'); paintDock(ov); });
+  }
+  // After every engine draw: names, the new lines, People's top, This week's ‹, the weather folded to one line.
+  function dress(ov) {
+    const st = ov.__eqx || (ov.__eqx = {}), { body, title, back } = parts(ov); if (!body) return;
+    const nav = engNav(ov), on = nav && nav.querySelector('[data-tab].on'), eng = on ? on.dataset.tab : null;
+    if (eng && !st.app) st.lastEng = eng;
+    if (!st.app && !title.dataset.card) {
+      if (eng === 'people') { title.textContent = 'People'; if (!body.querySelector(':scope > .eqx-ppl')) peopleTop(ov, nav); }
+      else if (eng === 'free') { title.textContent = 'This week'; back.hidden = false; }
+    }
+    body.querySelectorAll(':scope > .g-ph-ct[data-ct]').forEach(b => {
+      const sm = b.querySelector(':scope > span > small:not(.g-ph-hint)'); if (!sm || sm.classList.contains('eqx-rel')) return;
+      const t = relOf(b.dataset.ct); if (!t) return;
+      sm.dataset.arcana = sm.textContent; sm.textContent = t; sm.classList.add('eqx-rel');
+    });
+    const card = body.querySelector(':scope > .g-ph-card:not(.g-epi-card-ct)');
+    const cid = card && card.querySelector('[data-msg]')?.dataset.msg;
+    if (card && cid && !card.querySelector('.eqx-ct-rel')) { const t = relOf(cid); if (t) card.querySelector('header h3')?.insertAdjacentHTML('afterend', `<p class="eqx-ct-rel">${esc(t)}</p>`); }
+    const wx = body.querySelector(':scope > .g-ph-wx:not(.eqx-wx-min)');
+    if (wx) {
+      wx.classList.add('eqx-wx-min'); wx.tabIndex = 0; wx.setAttribute('role', 'button'); wx.setAttribute('aria-expanded', 'false');
+      const flip = () => { const o = wx.classList.toggle('open'); wx.setAttribute('aria-expanded', String(o)); };
+      wx.addEventListener('click', flip);
+      wx.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); flip(); } });
+    }
+  }
+
   function parts(ov) {
     return { body: ov.querySelector('.g-ph-body'), title: ov.querySelector('.g-ph-top b'), back: ov.querySelector('.g-ph-back') };
   }
@@ -250,6 +385,7 @@
   }
   function render(ov) {
     const st = ov.__eqx, box = ov.querySelector('.g-ph-body > .eqx-pa'); if (!st || !box) return;
+    box.dataset.app = st.app;
     clearInterval(st.typing);
     const { back, title } = parts(ov);
     sync();
@@ -257,7 +393,7 @@
     if (st.app === 'photos') {
       const list = state().photos;
       if (st.open != null && list[st.open]) { back.hidden = false; title.textContent = 'Photo'; box.innerHTML = photoHtml(list[st.open], dh); return; }
-      back.hidden = true; title.textContent = 'Photos';
+      back.hidden = !docked(ov); title.textContent = docked(ov) ? 'Album' : 'Photos';
       if (!list.length) { box.innerHTML = clock + '<p class="g-ph-empty eqx-pa-empty">No pictures yet. Time with someone leaves one here.</p>'; return; }
       const months = [];
       list.forEach((ph, i) => { const m = info(ph.d)?.date.toLocaleString('en', { month: 'long' }) || ''; let g = months[months.length - 1]; if (!g || g.m !== m) months.push(g = { m, items: [] }); g.items.push([ph, i]); });
@@ -278,14 +414,27 @@
       box.querySelectorAll('[data-vm]').forEach(b => b.addEventListener('click', () => { G().sfx('femc-click'); st.open = b.dataset.vm; render(ov); ov.querySelector('.g-ph-body').scrollTop = 0; focusBack(ov); }));
       return;
     }
-    // calls
+    // calls (docked, Dec 1: voicemail lives here too; a call that left a message is one row with a tape)
+    const D = docked(ov), vms = D ? vmList() : [], VMS = Object.fromEntries(vms.map(v => [v.id, v]));
+    if (D && st.open != null) {
+      const m = VMS[st.open];
+      if (m) { back.hidden = false; title.textContent = m.ghost ? '— — —' : m.name; box.dataset.vm = m.id; box.innerHTML = vmHtml(m, state()); wireVm(ov, m); return; }
+      st.open = null;
+    }
+    delete box.dataset.vm;
     back.hidden = true; title.textContent = 'Calls';
-    const list = callList();
-    box.innerHTML = clock + `<p class="g-ph-lede">Who called, and when.</p>` + (list.length ? list.slice(0, 60).map(c => {
+    const list = callList(), p = state();
+    box.innerHTML = clock + `<p class="g-ph-lede">${D ? `Who called, and when. A tape means they left a message${p.vm.star.length ? ` (${p.vm.star.length} of ${STAR_MAX} kept)` : ''}.` : 'Who called, and when.'}</p>` + (list.length ? list.slice(0, 60).map(c => {
       const ghost = c.kind === 'ghost', what = ghost ? (c.ans ? 'Answered · —:—' : 'Missed') : c.kind === 'out' ? `Called · ${c.min} min` : 'Missed · left a message';
       const when = ghost ? `${dh ? '—:—' : dateLabel(c.d)} · 0:00` : `${dateLabel(c.d)} · ${c.at || ''}`;
+      const v = D ? (c.vm && VMS[c.vm]) || (ghost && !c.ans && VMS[`gh-${c.d}`]) || null : null;
+      if (v) {
+        const isNew = !p.vm.heard.includes(v.id), kept = p.vm.star.includes(v.id);
+        return `<button type="button" class="g-ph-row eqx-call-row has-vm missed${ghost ? ' ghost' : ''}${isNew ? ' unread' : ''}" data-vm="${esc(v.id)}"><i>${ghost ? '?' : avatar(c.id)}</i><span><b>${esc(ghost ? 'No caller ID' : c.name)}</b><small class="eqx-tape">${TAPE}Voicemail · ${vmLen(v)}${kept ? ' · ★' : ''}</small></span><em class="eqx-call-when">↙ ${esc(when)}</em></button>`;
+      }
       return `<div class="g-ph-row eqx-call-row${ghost ? ' ghost' : ''}${c.kind === 'missed' || (ghost && !c.ans) ? ' missed' : ''}"><i>${ghost ? '?' : avatar(c.id)}</i><span><b>${esc(ghost ? 'No caller ID' : c.name)}</b><small>${esc(what)}</small></span><em class="eqx-call-when">${c.kind === 'out' ? '↗' : '↙'} ${esc(when)}</em></div>`;
     }).join('') : '<p class="g-ph-empty eqx-pa-empty">No calls yet.</p>');
+    box.querySelectorAll('[data-vm]').forEach(b => b.addEventListener('click', () => { G().sfx('femc-click'); st.open = b.dataset.vm; render(ov); ov.querySelector('.g-ph-body').scrollTop = 0; focusBack(ov); }));
   }
   const focusBack = ov => setTimeout(() => ov.querySelector('.g-ph-back')?.focus({ preventScroll: true }), 30);
   function who(ph) {
@@ -352,7 +501,7 @@
   }
   function paintBadges(ov) {
     const n = unheard();
-    ov.querySelectorAll('.eqx-tab[data-eqx-app="voice"]').forEach(b => { b.querySelector('em')?.remove(); if (n) b.insertAdjacentHTML('beforeend', `<em aria-label="${n} new">${n}</em>`); });
+    void n; paintDock(ov);
     hudDot();
   }
 
@@ -366,19 +515,28 @@
       ov.querySelector('.g-panel')?.insertAdjacentHTML('beforeend', '<i class="eqx-ph-red" aria-hidden="true"></i>');
     }
     const body = ov.querySelector('.g-ph-body'); if (!body) return;
+    if (!ov.dataset.world) buildDock(ov); // an epilogue world's phone keeps its own two tabs
     const look = () => {
-      const nav = body.querySelector(':scope > .g-ph-tabs');
-      if (nav) addTabs(ov, nav);
       const st = ov.__eqx;
       if (st && st.app && !body.querySelector(':scope > .eqx-pa')) { st.app = null; st.open = null; ov.classList.remove('eqx-app-on'); clearInterval(st.typing); }
+      if (docked(ov)) { dress(ov); paintDock(ov); }
     };
     look();
     new MutationObserver(look).observe(body, { childList: true });
-    // Ahead of the engine: our tabs, the engine's own open tab while an app covers it, the ‹ out of a photo / voicemail.
+    // Ahead of the engine: the ‹ out of the album / This week, the engine's own open tab while an app covers it, the ‹ out of
+    // a photo / voicemail.
     ov.addEventListener('click', e => {
       const st = ov.__eqx || (ov.__eqx = {});
-      const mine = e.target.closest('[data-eqx-app]');
-      if (mine) { e.stopPropagation(); if (st.app === mine.dataset.eqxApp && st.open == null) return; G().sfx('femc-click'); openApp(ov, mine.dataset.eqxApp, `[data-eqx-app="${mine.dataset.eqxApp}"]`); return; }
+      if (docked(ov) && e.target.closest('.g-ph-back')) {
+        // the album's ‹ goes back to People; This week's ‹ (the engine hides it there) too
+        if (st.app === 'photos' && st.open == null) {
+          e.stopPropagation(); e.preventDefault(); G().sfx('femc-click'); closeApp(ov, true); paintDock(ov);
+          setTimeout(() => ov.querySelector('[data-alb]')?.focus({ preventScroll: true }), 30); return;
+        }
+        if (!st.app && !parts(ov).title.dataset.card && engNav(ov)?.querySelector('[data-tab].on')?.dataset.tab === 'free') {
+          e.stopPropagation(); e.preventDefault(); engNav(ov).querySelector('[data-tab="people"]')?.click(); return;
+        }
+      }
       if (!st.app) return;
       const tab = e.target.closest('.g-ph-tabs [data-tab]');
       if (tab) {
@@ -389,7 +547,7 @@
       if (e.target.closest('.g-ph-back') && st.open != null) {
         e.stopPropagation(); e.preventDefault();
         const was = st.open; st.open = null; render(ov);
-        setTimeout(() => { const b = ov.querySelector(st.app === 'photos' ? `[data-ph="${was}"]` : `[data-vm="${CSS.escape(String(was))}"]`); (b || ov.querySelector(`[data-eqx-app="${st.app}"]`))?.focus({ preventScroll: true }); }, 30);
+        setTimeout(() => { const b = ov.querySelector(st.app === 'photos' ? `[data-ph="${was}"]` : `[data-vm="${CSS.escape(String(was))}"]`); (b || ov.querySelector(`.eqx-dock [data-dock="${st.app === 'photos' ? 'people' : 'calls'}"]`))?.focus({ preventScroll: true }); }, 30);
       }
     }, true);
   }

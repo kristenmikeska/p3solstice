@@ -1,17 +1,92 @@
-/* Persona 3: Equinox · the flip phone's Photos, Voicemail and Calls, the Dark Hour screen and the 0:00 call (Nov 28 2026;
+/* Persona 3: Equinox · the flip phone's dock (Dec 1: Messages, People, Calls, Jobs), Photos, Voicemail and Calls, the Dark Hour screen and the 0:00 call (Nov 28 2026;
    equinox/phone.js documents the behaviour). Equinox page only, loaded after equinox/game.css. Blood red, oxblood, near-black,
    bone; no gold. Motion only outside html.eqx-still; no flicker under html.eqx-calm. */
 
-/* ── The second row of the tab strip: Photos · Voicemail · Calls ── */
-.g-phone-ov .g-ph-tabs.eqx-tabs { grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: 4px; }
-.g-phone-ov .g-ph-tabs.eqx-tabs > [data-tab] { grid-column: span 3; }
-.g-phone-ov .g-ph-tabs.eqx-tabs > .eqx-tab { grid-column: span 4; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-  padding-top: 5px; padding-bottom: 5px; border-style: dashed; font-size: 11px; }
-.g-phone-ov .g-ph-tabs .eqx-tab svg { flex: none; width: 13px; height: 13px; }
-.g-phone-ov .g-ph-tabs .eqx-tab span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.g-phone-ov .g-ph-tabs .eqx-tab.on { border-style: solid; }
-.g-phone-ov .g-ph-tabs .eqx-tab em { position: absolute; top: -6px; right: -3px; min-width: 15px; height: 15px; padding: 0 4px; border-radius: 8px;
-  background: #d7102c; color: #fff; font: 800 9.5px/15px -apple-system, sans-serif; font-style: normal; }
+/* ── A bigger, wider phone (Dec 1 2026, Kat's note on demo 155) ──
+   game.css draws the open flip phone (art/phone-open.webp) around a screen of fixed shape (.6897 wide per 1 tall). Here the
+   screen may be up to 1.14x wider than that, and the art is stretched sideways to match (a flip phone 14% wider still reads
+   as one; a drawn wider phone is on the art list, section 66: when it comes, swap the url and set --ph-wide to its own ratio).
+   Narrow windows: never narrower than the art's own shape, so phones look exactly as before. Taller: the screen now fills up
+   to (window - 24px) / 1.45 (was / 1.5732, max 600 → 660), and the block from the top of the phone to the bottom of the
+   screen is centred (the screen sits .1433 of its height lower than dead centre), so the whole top still shows. */
+.g-phone-ov { --ph-wide: 1.14;
+  --scr-h: min(660px, calc((100dvh - 24px) / 1.45), calc((100vw - 28px) / .6897));
+  --scr-w: min(calc(var(--scr-h) * .6897 * var(--ph-wide)), calc(100vw - 28px));
+  --art-h: calc(var(--scr-h) / .3294); --art-w: calc(var(--scr-w) / .3624); --ph-dy: calc(var(--scr-h) * .1433); }
+.g-phone-ov::before { top: calc(50% + var(--ph-dy) - var(--art-h) * (.0944 + .3294 / 2)); }
+.g-phone-ov .g-panel, .g-phone-ov[data-case] .g-panel { width: var(--scr-w); top: var(--ph-dy); }
+
+/* ── The dock: four tabs along the bottom, icons only, the open one a pill with its word (phone.js "The dock") ── */
+.g-phone-ov.eqx-dock-on .g-phone { grid-template-rows: auto auto minmax(0, 1fr) auto auto auto; }
+.g-phone-ov.eqx-dock-on .g-ph-body > .g-ph-tabs { display: none !important; } /* the engine's own tabs: kept (the dock presses them), not shown */
+.eqx-dock { grid-row: 6; display: flex; justify-content: space-around; align-items: center; gap: 2px; min-height: 52px; padding: 6px 8px 8px;
+  border-top: 2px solid #0a0304; background: #f7f2f2; }
+.eqx-dock-b { position: relative; display: inline-flex; align-items: center; gap: 6px; min-width: 0; padding: 6px 9px; border: 0; border-radius: 99px;
+  background: none; color: #0a0304; transition: background-color .2s, padding .2s; }
+.eqx-dock-b .eqx-dock-ic { --eqi: 26px; flex: none; }
+.eqx-dock-b .eqx-dock-svg { display: inline-grid; place-items: center; width: 26px; height: 26px; }
+.eqx-dock-b .eqx-dock-svg svg { width: 22px; height: 22px; }
+.eqx-dock-w { display: none; font: italic 900 13px/1 var(--cond, "Arial Narrow", sans-serif); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.eqx-dock-b.on { background: #0a0304; color: #f6efe9; padding-right: 13px; box-shadow: inset 0 -3px 0 #d7102c; }
+.eqx-dock-b.on .eqx-dock-w { display: inline; }
+.eqx-dock-b:is(:hover, :focus-visible):not(.on) { background: #ebdcde; outline: none; }
+.eqx-dock-b.on:focus-visible { outline: 2px solid #d7102c; outline-offset: 2px; }
+.eqx-dock-b em { position: absolute; top: -3px; left: 26px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #d7102c; color: #fff;
+  box-shadow: 0 0 0 2px #f7f2f2; font: 800 10px/17px -apple-system, sans-serif; font-style: normal; text-align: center; }
+html:not(.eqx-still) .eqx-dock-b.on .eqx-dock-w { animation: eqx-dock-in .18s ease-out; }
+@keyframes eqx-dock-in { from { opacity: 0; } }
+
+/* The weather folded to one line on Messages (tap for the five days) */
+.g-phone-ov .g-ph-wx.eqx-wx-min { position: relative; cursor: pointer; }
+.g-phone-ov .g-ph-wx.eqx-wx-min:not(.open) { grid-template-columns: minmax(0, 1fr) auto; align-items: center; margin-bottom: 4px; padding: 5px 28px 5px 12px; }
+.g-phone-ov .g-ph-wx.eqx-wx-min:not(.open) ol { display: block; }
+.g-phone-ov .g-ph-wx.eqx-wx-min:not(.open) li:not(.today), .g-phone-ov .g-ph-wx.eqx-wx-min:not(.open) > p:not(.g-ph-wx-h) { display: none; }
+.g-phone-ov .g-ph-wx.eqx-wx-min:not(.open) li.today { display: flex; align-items: center; gap: 6px; padding: 2px 4px; background: none; box-shadow: none; }
+.g-phone-ov .g-ph-wx.eqx-wx-min:not(.open) li.today > b { display: none; }
+.g-phone-ov .g-ph-wx.eqx-wx-min:not(.open) li.today svg { width: 20px; height: 20px; }
+.g-phone-ov .g-ph-wx.eqx-wx-min:not(.open) li.today .eqi-wx { --eqi: 20px; }
+.g-phone-ov .g-ph-wx.eqx-wx-min::after { content: "▾"; position: absolute; right: 10px; top: 50%; translate: 0 -50%; color: #ff9a9e; font-size: 12px; }
+.g-phone-ov .g-ph-wx.eqx-wx-min.open::after { content: "▴"; top: 14px; }
+.g-phone-ov .g-ph-wx.eqx-wx-min:focus-visible { outline: 2px solid #d7102c; outline-offset: 2px; }
+
+/* People: Free today, the album, then everyone */
+.eqx-ppl { display: grid; gap: 4px; }
+.eqx-ppl-h { display: flex; justify-content: space-between; align-items: baseline; margin: 4px 2px 0; color: #0a0304;
+  font: italic 900 15px/1.1 var(--cond, sans-serif); letter-spacing: .05em; text-transform: uppercase; }
+.eqx-ppl-h small { margin-left: 4px; color: #755d5f; font: 600 11.5px/1 -apple-system, sans-serif; letter-spacing: 0; }
+.eqx-ppl-h button { padding: 3px 4px; border: 0; border-radius: 4px; background: none; color: #a00d24; font: 700 12px/1 -apple-system, sans-serif; letter-spacing: 0; text-transform: none; }
+.eqx-ppl-h button:is(:hover, :focus-visible) { background: #f1e3e5; outline: none; }
+.eqx-strip { display: flex; gap: 6px; overflow-x: auto; padding: 4px 2px 6px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.eqx-chip { flex: none; display: grid; justify-items: center; gap: 2px; width: 76px; padding: 4px 2px; border: 0; border-radius: 10px; background: none; color: #0a0304;
+  text-align: center; scroll-snap-align: start; }
+.eqx-chip i { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; overflow: hidden; background: #d7102c; color: #fff;
+  box-shadow: 0 0 0 2px #f7f2f2, 0 0 0 3.5px #ebdcde; font: italic 900 20px/1 var(--cond, sans-serif); font-style: normal; }
+.eqx-chip i img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; transform: scale(1.6); transform-origin: 50% 12%; background: #3a0710; }
+.eqx-chip b { font-size: 12.5px; } .eqx-chip small { color: #755d5f; font-size: 10.5px; line-height: 1.15; }
+.eqx-chip.now i { box-shadow: 0 0 0 2px #f7f2f2, 0 0 0 3.5px #d7102c; } .eqx-chip.now small { color: #d7102c; font-weight: 700; }
+.eqx-chip.done { opacity: .55; }
+.eqx-chip:is(:hover, :focus-visible) { background: #f1e3e5; outline: none; }
+.eqx-alb { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; padding: 8px; border: 0; border-radius: 12px;
+  background: #f1e3e5; color: #0a0304; text-align: left; }
+.eqx-alb .st { position: relative; width: 74px; height: 44px; }
+.eqx-alb .st img { position: absolute; top: 0; width: 44px; height: 44px; object-fit: cover; border: 2px solid #f6efe9; border-radius: 4px; background: #1a0507;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .4); filter: sepia(.35) hue-rotate(-28deg) saturate(1.25); }
+.eqx-alb .st img:nth-child(2) { left: 15px; transform: rotate(5deg); } .eqx-alb .st img:nth-child(3) { left: 30px; transform: rotate(-4deg); }
+.eqx-alb.dh .st img { filter: grayscale(1) brightness(.07); }
+.eqx-alb b { display: block; font-size: 15px; } .eqx-alb small { color: #755d5f; font-size: 12px; }
+.eqx-alb .car { color: #d7102c; font-size: 20px; }
+.eqx-alb:is(:hover, :focus-visible) { box-shadow: inset 0 0 0 2px #d7102c; outline: none; }
+.g-ph-row b .eqx-fdot { display: inline-block; margin-left: 5px; padding: 1px 6px; border-radius: 99px; background: #d7102c; color: #fff;
+  font: 800 10px/1.4 -apple-system, sans-serif; font-style: normal; vertical-align: 1px; }
+/* the line under a name (data/contact-titles.js) */
+.g-ph-row small.eqx-rel { font-style: italic; }
+.g-ph-card .eqx-ct-rel { margin: -2px 0 4px; color: #ffb3b6; font: italic 600 13px/1.25 -apple-system, "Helvetica Neue", sans-serif; }
+
+/* Calls: a call that left a message carries the tape */
+.eqx-call-row.has-vm { cursor: pointer; }
+.eqx-call-row small.eqx-tape { display: flex; align-items: center; gap: 4px; }
+.eqx-tape-ic { flex: none; width: 15px; height: 15px; color: #d7102c; }
+.eqx-call-row.has-vm:is(:hover, :focus-visible) { background: #f1e3e5; outline: none; }
 
 /* While an app is up, the engine's own tab content (and its bar, compose and reply rows) wait underneath. */
 .g-phone-ov.eqx-app-on .g-ph-body > :not(.g-ph-tabs):not(.eqx-pa),
@@ -115,11 +190,6 @@ html:not(.eqx-still) .eqx-ring-ov.buzz .g-panel, html:not(.eqx-still) .eqx-ring-
 
 /* ── Kat's art (art batch 212; tools/equinox-ideas.py → art/phone/). Each piece sits over the drawn version; a missing file
    leaves the drawn one. ── */
-/* the tab icons: the SVG until the picture has loaded (phone.js iconHtml) */
-.g-phone-ov .g-ph-tabs .eqx-tab .eqx-ic { position: relative; flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; }
-.g-phone-ov .g-ph-tabs .eqx-tab .eqx-ic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; }
-.g-phone-ov .g-ph-tabs .eqx-tab .eqx-ic.art img { opacity: 1; }
-.g-phone-ov .g-ph-tabs .eqx-tab .eqx-ic.art svg { visibility: hidden; }
 /* the static (45F, three frames) over the 0:00 call and over a drawn Dark Hour photo */
 .eqx-static { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: url("art/phone/eq-phone-static-0.webp") center / 100% 100% no-repeat; mix-blend-mode: screen; }
 html:not(.eqx-still):not(.eqx-calm) .eqx-static { animation: eqx-static .36s steps(1) infinite; }
