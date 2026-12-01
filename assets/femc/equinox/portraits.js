@@ -11,15 +11,20 @@
       apart from the speaker, so the two faces never breathe together. Off under reduced motion, `html.eqx-still` (reduced
       motion or Performance, equinox/ui.js) and `html.g-perf`.
    2. Cut-ins. A scene line `{ s, f, t, cutin: 'surprised' | 'flustered' | 'angry' }` throws a full-width slanted bar across
-      the screen (red and black, the speaker's eyes and face close up inside), holds ~1.4 s and slides out. Picture: Kat's
+      the screen (red and black, the speaker's eyes and face close up inside), holds ~1.4 s and slides out. Kat, Nov 30: "do C
+      but put the bar behind their faces": the bar is a layer inside the scene (`.gs`, z 1) above the backdrop / CG / tint and
+      under the portraits (z 2), place tag and text box; the close-up sits in the half of the bar away from the speaker (Solar
+      stands right, so hers is on the left; everyone else's on the right), and the speaker's portrait pops (`.eqc-pop`, a
+      quick scale bump that briefly takes the breath's place; none when still). Picture: Kat's
       strip `art/cutins/<who>-<mood>.webp` when `EQX_CUTINS` (art/cutins/index.js) lists it, else the speaker's own scene
       portrait for the line's face (or the mood's), cropped to the eyes. Rare by design: only lines that carry the key (data,
       EQUINOX-TECH "Portrait moves"). How it hears the line without touching the shared scene.js: scene.js calls G.effect(line)
       on every live line before it shows it, through ui.js's bridge, which copies FemcGame.effect when ui.js loads; so this file
       loads after core.js and BEFORE game/ui.js and wraps FemcGame.effect (a cut-in line carries no effect, so the result is
       unchanged). Replays never call effect, so a Theater replay has no cut-ins. Skipping: a cut-in waits 140 ms and is dropped
-      if another line comes first. A click, Enter, Space or Escape while it's up only closes it (the overlay sits outside the
-      scene, keys are caught on window in the capture phase), so the dialogue never advances twice; the line types on under it.
+      if another line comes first. A click on the scene (not its Log / Auto / Skip buttons), Enter, Space or Escape while it's
+      up only closes it (both caught on window in the capture phase, before scene.js), so the dialogue never advances twice;
+      the line types on meanwhile.
       Still (`eqx-still`): it fades in and out instead of slamming; Reduce flashes (`eqx-calm`): no white flash, no shake.
    Loads on femc-equinox-game.html after game/scene.js, before game/ui.js; returns at once unless FEMC_GAME_CONFIG.id ===
    'equinox'. `?noportraits=1` turns both off. Debug: window.__eqxPortraits.cutin(who, mood[, face]) plays one now;
@@ -42,11 +47,13 @@
 .gs-portrait, .gs-solar { --eqb-f: 1; }
 @media ${WIDE} { .gs-portrait { --eqb-f: var(--flip, 1); } .gs-solar { --eqb-f: calc(-1 * var(--flip, 1)); } }
 @keyframes ${BREATH} { 0%, 100% { scale: var(--eqb-f) 1; } 50% { scale: calc(var(--eqb-f) * 1.002) 1.005; } }
+@keyframes eqcPopP { 0%, 100% { scale: var(--eqb-f) 1; } 35% { scale: calc(var(--eqb-f) * 1.045) 1.045; } }
 @media (prefers-reduced-motion: no-preference) {
-  :root:not(.eqx-still):not(.g-perf) :is(.gs-portrait, .gs-solar):not(.eqx-shiver):not(.eqn-bump) { animation: ${BREATH} ${P}ms ease-in-out infinite; }
+  :root:not(.eqx-still):not(.g-perf) :is(.gs-portrait, .gs-solar).eqc-pop { animation: eqcPopP .42s cubic-bezier(.2, 1.5, .4, 1); }
+  :root:not(.eqx-still):not(.g-perf) :is(.gs-portrait, .gs-solar):not(.eqx-shiver):not(.eqn-bump):not(.eqc-pop) { animation: ${BREATH} ${P}ms ease-in-out infinite; }
 }
-/* 2. the cut-in bar */
-.eqc { position: fixed; inset: 0; z-index: 2300; overflow: hidden; cursor: pointer; -webkit-tap-highlight-color: transparent;
+/* 2. the cut-in bar, behind the faces (Kat, Nov 30: "do C but put the bar behind their faces") */
+.eqc { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none;
   --red: #d7102c; --red2: #ff3346; --crim: #8f0b1f; --clot: #3a070e; --ink: #0a0304; --bone: #f6efe9;
   --bh: clamp(150px, 31vh, 340px); --tilt: -6deg; }
 .eqc .veil { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(10, 3, 4, .25), rgba(10, 3, 4, .7)); opacity: 0; transition: opacity .2s; }
@@ -57,18 +64,20 @@
   box-shadow: 0 calc(var(--bh) * -.035) 0 var(--red), 0 calc(var(--bh) * .035) 0 var(--red), 0 0 6vh rgba(215, 16, 44, .45); }
 .eqc .e1, .eqc .e2 { position: absolute; left: 0; right: 0; height: calc(var(--bh) * .07); background: var(--crim); }
 .eqc .e1 { top: calc(var(--bh) * -.24); right: 32%; } .eqc .e2 { bottom: calc(var(--bh) * -.24); left: 38%; background: var(--red); }
-.eqc .pic { position: absolute; left: 0; right: 0; top: -12vw; bottom: -12vw; transform: rotate(calc(-1 * var(--tilt))); }
+.eqc .pic { position: absolute; width: 50vw; top: -6vw; bottom: -6vw; transform: rotate(calc(-1 * var(--tilt))); overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
+.eqc.side-r .pic { left: calc(20vw + 48vw); } .eqc.side-l .pic { left: calc(20vw + 2vw); }
 .eqc .pic img { position: absolute; display: block; max-width: none; transition: translate 1.9s cubic-bezier(.2, .6, .4, 1); translate: 2.5vw 0; }
 .eqc.on .pic img { translate: -1vw 0; }
-.eqc .pic img.art { left: 50%; top: 50%; width: 100vw; height: calc(var(--bh) * 1.06); margin: calc(var(--bh) * -.53) 0 0 -50vw; object-fit: cover; object-position: 50% 42%; }
+.eqc .pic img.art { left: 0; top: 50%; width: 100%; height: calc(var(--bh) * 1.06); margin: calc(var(--bh) * -.53) 0 0 0; object-fit: cover; object-position: 50% 42%; }
 .eqc .bar::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  background: linear-gradient(90deg, var(--ink) 0 14%, rgba(58, 7, 14, .85) 22%, transparent 34% 66%, rgba(58, 7, 14, .85) 78%, var(--ink) 86%),
+  background: linear-gradient(90deg, rgba(58, 7, 14, .55), transparent 30% 70%, rgba(58, 7, 14, .55)),
     repeating-linear-gradient(-62deg, transparent 0 1.4vh, rgba(215, 16, 44, .16) 1.4vh 1.7vh); }
 .eqc .bar::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; background: var(--bone); mix-blend-mode: screen; }
 .eqc .lines { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .eqc .lines i { position: absolute; height: .45vh; background: var(--red2); opacity: .8; }
 .eqc[data-mood=surprised] .lines i { background: var(--bone); opacity: .55; }
-.eqc[data-mood=flustered] .bar::before { background: linear-gradient(90deg, var(--ink) 0 14%, rgba(143, 11, 31, .8) 24%, transparent 36% 64%, rgba(143, 11, 31, .8) 76%, var(--ink) 86%),
+.eqc[data-mood=flustered] .bar::before { background: linear-gradient(90deg, rgba(143, 11, 31, .5), transparent 30% 70%, rgba(143, 11, 31, .5)),
   repeating-linear-gradient(62deg, transparent 0 1vh, rgba(255, 51, 70, .2) 1vh 1.25vh); }
 .eqc[data-mood=angry] .bar { box-shadow: 0 calc(var(--bh) * -.05) 0 var(--red2), 0 calc(var(--bh) * .05) 0 var(--red2), 0 0 9vh rgba(215, 16, 44, .7); }
 .eqc[data-mood=angry] .pic img { filter: contrast(1.08) saturate(1.1); }
@@ -93,7 +102,7 @@
 .eqc.still .pic img, .eqc.still.on .pic img { transition: none; translate: none; }
 .eqc.still .lines { display: none; }
 @keyframes eqcFade { from { opacity: 0; } to { opacity: 1; } }
-@media (max-width: 700px), (max-aspect-ratio: 13/10) { .eqc { --bh: clamp(120px, 24vh, 260px); --tilt: -8deg; } }`;
+@media (max-width: 700px), (max-aspect-ratio: 13/10) { .eqc { --bh: clamp(120px, 24vh, 260px); --tilt: -8deg; } .eqc .pic { width: 58vw; } .eqc.side-r .pic { left: calc(20vw + 42vw); } }`;
   document.head.appendChild(css);
 
   // ── 1. Breathing ──
@@ -149,12 +158,21 @@
     c.el.classList.remove('on'); c.el.classList.add('out');
     setTimeout(() => c.el.remove(), now ? 0 : 320);
   }
+  // While a bar is up, a click anywhere on the scene (not its tools) only closes it: the bar sits behind the faces and the
+  // text box now, so the click is caught on window before the scene's own listener sees it.
+  W.addEventListener('click', e => {
+    if (!cur || !cur.el.isConnected) return;
+    const t = e.target; if (!t || !t.closest || !t.closest('.gs') || t.closest('.gs-tools, .gs-choices, .gs-log')) return;
+    e.preventDefault(); e.stopImmediatePropagation(); close();
+  }, true);
   function cutin(who, mood, face) {
     if (!who) return null;
+    const scene = document.querySelector('.gs');
+    if (!scene) return null;
     mood = MOODS[mood] ? mood : 'surprised';
     close(true);
     const el = document.createElement('div');
-    el.className = `eqc${still() ? ' still' : ''}${calm() ? ' calm' : ''}`;
+    el.className = `eqc side-${who === 'solar' ? 'l' : 'r'}${still() ? ' still' : ''}${calm() ? ' calm' : ''}`;
     el.dataset.mood = mood; el.dataset.who = who;
     el.setAttribute('aria-hidden', 'true');
     const lines = Array.from({ length: 5 }, (_, i) => `<i style="top:${12 + i * 18 + (i % 2) * 5}%;left:${(i * 37) % 80}%;width:${18 + (i * 13) % 22}%;--d:${0.04 + i * 0.03}s"></i>`).join('');
@@ -171,18 +189,25 @@
     }
     // A missing strip (listed but not on disk) falls back to the face.
     img.addEventListener('error', () => { if (img.className === 'art') { img.className = ''; const s = faceSrc(who, mood, face); if (s) { img.addEventListener('load', () => fitFace(img, pic, bar)); img.src = s; } } }, { once: true });
-    document.body.appendChild(el);
+    // Behind the faces: right after the backdrop layers (bg, CG, tint), before the portraits.
+    const tint = scene.querySelector('.gs-tint');
+    if (tint) tint.after(el); else scene.prepend(el);
     const c = { el, who, mood, t: 0 };
     c.keys = e => {
       if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) close(); }
     };
-    el.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); close(); });
-    el.addEventListener('pointerdown', e => e.stopPropagation());
     W.addEventListener('keydown', c.keys, true);
     cur = c;
     void el.offsetWidth;
     el.classList.add('on');
     c.t = setTimeout(() => close(), still() ? 1500 : 1700);
+    // The speaker pops a little as the bar lands (CSS keeps it off under reduced motion / eqx-still / Performance).
+    if (!still()) setTimeout(() => {
+      const p = scene.querySelector(who === 'solar' ? '.gs-solar' : '.gs-portrait');
+      if (!p || p.hidden) return;
+      p.classList.remove('eqc-pop'); void p.offsetWidth; p.classList.add('eqc-pop');
+      setTimeout(() => p.classList.remove('eqc-pop'), 460);
+    }, 200);
     return el;
   }
 
@@ -196,7 +221,7 @@
       if (pending) { clearTimeout(pending); pending = null; }
       if (!r && line && line.cutin && line.t !== undefined && line.s && line.s !== 'narration') {
         const at = lastLine;
-        pending = setTimeout(() => { pending = null; if (lastLine === at && document.querySelector('.gs')) cutin(line.s, line.cutin, line.f); }, 140);
+        pending = setTimeout(() => { pending = null; if (lastLine === at) cutin(line.s, line.cutin, line.f); }, 140);
       }
       return r;
     };

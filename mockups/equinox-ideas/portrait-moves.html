@@ -44,9 +44,13 @@
 .B .por:not(.on) { filter: brightness(.75); }
 .B .por img.next { transition: opacity .45s; }
 /* C cut-ins, Nov 30 rework (Kat: "a bar across the entire screen, the way it is in Persona 3 Reload", only at rare big
-   moments): B's breathing plus a slanted red-and-black bar across the whole frame, the speaker's eyes close up inside. */
+   moments; then "do C but put the bar behind their faces"): B's breathing plus a slanted red-and-black bar across the whole
+   frame BEHIND the faces, the close-up in the half away from the speaker, the speaker popping in front. As in the game. */
+.C .por { z-index: 2; }
+.C .por.pop { animation: pop .42s cubic-bezier(.2, 1.5, .4, 1); }
+@keyframes pop { 35% { scale: 1.045; } }
 .C .por:not(.on) { filter: brightness(.75); }
-.cut { position: absolute; inset: 0; z-index: 12; overflow: hidden; display: none; cursor: pointer; --bh: 30cqh; --tilt: -6deg; }
+.cut { position: absolute; inset: 0; z-index: 1; overflow: hidden; display: none; pointer-events: none; --bh: 30cqh; --tilt: -6deg; }
 .cut.on, .cut.out { display: block; }
 .cut .veil { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(10, 3, 4, .25), rgba(10, 3, 4, .7)); opacity: 0; transition: opacity .2s; }
 .cut.on .veil { opacity: 1; }
@@ -54,11 +58,13 @@
 .cut .bar { position: relative; height: var(--bh); overflow: hidden; background: #0a0304; box-shadow: 0 -1cqh 0 var(--red), 0 1cqh 0 var(--red), 0 0 6cqh rgba(215, 16, 44, .45); }
 .cut .e1, .cut .e2 { position: absolute; left: 0; right: 0; height: 2cqh; background: #8f0b1f; }
 .cut .e1 { top: -7cqh; right: 32%; } .cut .e2 { bottom: -7cqh; left: 38%; background: var(--red); }
-.cut .pic { position: absolute; left: 0; right: 0; top: -12cqw; bottom: -12cqw; transform: rotate(6deg); }
-.cut .pic img { position: absolute; left: 50%; top: calc(50% - 34cqh); height: 100cqh; translate: -48% 0; transition: translate 1.9s cubic-bezier(.2, .6, .4, 1); }
+.cut .pic { position: absolute; width: 50cqw; top: -6cqw; bottom: -6cqw; transform: rotate(6deg); overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
+.cut.side-r .pic { left: 68cqw; } .cut.side-l .pic { left: 22cqw; }
+.cut .pic img { position: absolute; left: 50%; top: calc(50% - 34cqh); height: 100cqh; max-width: none; translate: -48% 0; transition: translate 1.9s cubic-bezier(.2, .6, .4, 1); }
 .cut.on .pic img { translate: -52% 0; }
 .cut.flip .pic img { transform: scaleX(-1); }
-.cut .bar::before { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(90deg, #0a0304 0 14%, rgba(58, 7, 14, .85) 22%, transparent 34% 66%, rgba(58, 7, 14, .85) 78%, #0a0304 86%),
+.cut .bar::before { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(90deg, rgba(58, 7, 14, .55), transparent 30% 70%, rgba(58, 7, 14, .55)),
   repeating-linear-gradient(-62deg, transparent 0 1.4cqh, rgba(215, 16, 44, .16) 1.4cqh 1.7cqh); }
 .cut .bar::after { content: ""; position: absolute; inset: 0; z-index: 3; background: var(--bone); opacity: 0; mix-blend-mode: screen; }
 .cut.on .band { animation: cIn .3s cubic-bezier(.15, 1, .3, 1) both; }
@@ -69,7 +75,7 @@
 @keyframes cIn { from { clip-path: inset(0 0 0 100%); translate: 30cqw 0; } to { clip-path: inset(0 0 0 0); translate: 0 0; } }
 @keyframes cOut { from { clip-path: inset(0 0 0 0); translate: 0 0; } to { clip-path: inset(0 100% 0 0); translate: -30cqw 0; } }
 @keyframes cFlash { 0% { opacity: .75; } 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .cut.on .band, .cut.on .e1, .cut.on .e2, .cut.out .band, .cut.out .e1, .cut.out .e2, .cut.on .bar::after { animation: none; } .cut .pic img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .C .por.pop { animation: none; } .cut.on .band, .cut.on .e1, .cut.on .e2, .cut.out .band, .cut.out .e1, .cut.out .e2, .cut.on .bar::after { animation: none; } .cut .pic img { transition: none; } }
 /* D · Before (the game before Nov 30): scene.js place() stands them still; the face swaps at once; whoever isn't talking dims
    (solstice-scene.css .gs-portrait.dim / .gs-solar.dim: brightness .55) */
 .D .por { transition: none; }
@@ -120,7 +126,7 @@
     <ul>
       <li><b class="opt">A</b><strong>Lively.</strong> The speaker steps up a touch and lights up, the listener dims back. Each feeling has a move: surprised hops, sad sinks, flustered jitters, angry/serious leans in, happy bobs. Close to P5 and Reload.</li>
       <li><b class="opt">B</b><strong>Breathing, toned down (Nov 30).</strong> Very slight now: about half a percent, one slow breath every five seconds, the two faces half a breath apart; a new expression crossfades; the listener only dims a little. The same numbers are in the game.</li>
-      <li><b class="opt">C</b><strong>Breathing + the bar (Nov 30).</strong> B, plus Reload's cut-in: on a line marked as a big beat, a slanted red-and-black bar slams across the whole screen with the speaker's eyes close up, holds a moment and slides out. Click skips it. Here it uses their face; Kat's own strips replace it once made (art list section 60).</li>
+      <li><b class="opt">C</b><strong>Breathing + the bar (Nov 30).</strong> B, plus Reload's cut-in: on a line marked as a big beat, a slanted red-and-black bar slams across the whole screen behind the faces (Kat: "put the bar behind their faces"), the speaker's eyes close up in the half away from them while they pop in front; it holds a moment and slides out. Click skips it. Here it uses their face; Kat's own strips replace it once made (art list section 60).</li>
       <li><b class="opt">D</b><strong>Before (the game before Nov 30).</strong> The faces stand still where scene.js places them, a new expression swaps in at once, and whoever isn't talking dims. No breathing, no bar.</li>
       <li><b class="opt">E</b><strong>B, first demo.</strong> The breathing as first shown, before "toned down even more": a 4.2-second breath, 1.2% taller, so you can see how much quieter B is now.</li>
       <li><b class="opt">F</b><strong>C, first demo.</strong> The first cut-in idea: A's moves plus a slanted red close-up of the speaker across the top for a second, before it became the full-width bar.</li>
@@ -162,7 +168,7 @@
     closeCut(true);
     var c0 = document.getElementById('cut0'); c0.className = 'cut0';
     if (look === 'F' && l[3]) { c0.querySelector('img').src = '../../assets/femc/portraits/' + DIR[l[0]] + '/' + l[1] + '.webp'; void c0.offsetWidth; c0.className = 'cut0 on ' + (l[0] === 's' ? 'lft' : 'rgt'); }
-    if (look === 'C' && l[3]) { cut.querySelector('img').src = '../../assets/femc/portraits/' + DIR[l[0]] + '/' + l[1] + '.webp'; void cut.offsetWidth; cut.className = 'cut on' + (l[0] === 'h' ? ' flip' : ''); cutT = setTimeout(function () { closeCut(); }, 1700); }
+    if (look === 'C' && l[3]) { cut.querySelector('img').src = '../../assets/femc/portraits/' + DIR[l[0]] + '/' + l[1] + '.webp'; void cut.offsetWidth; cut.className = 'cut on side-' + (l[0] === 's' ? 'r' : 'l') + (l[0] === 'h' ? ' flip' : ''); cutT = setTimeout(function () { closeCut(); }, 1700); var sp = P[l[0]]; setTimeout(function () { sp.classList.remove('pop'); void sp.offsetWidth; sp.classList.add('pop'); }, 200); }
   }
   var cutT = 0;
   function closeCut(now) { clearTimeout(cutT); if (!/\bon\b/.test(cut.className)) { if (now) cut.className = 'cut'; return; } if (now) { cut.className = 'cut'; return; } cut.className = cut.className.replace(/\bon\b/, 'out'); cutT = setTimeout(function () { cut.className = 'cut'; }, 320); }
