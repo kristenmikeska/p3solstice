@@ -12,7 +12,14 @@
      a clock face behind it jumps its hour hand forward one hour, and it ends with "PHASE" over a big "II" stamped like a
      clock's hour. Inspired by, never copied from, the Persona games. Art used as itself: a Well Shadow boss
      (eqx-boss-sower, named by its own art), the Equinox clock face, a Well backdrop (bg/eq-well-7). Sample line and track
-     name only; no story. No audio. -->
+     name only; no story. No audio.
+     Nov 30 rework (Kat: "animation when the boss enters its next phase, like how it is in Persona 5 or 3"): D the cut-scene,
+     opens first. The action stops (HUD out), the camera pushes in and tilts at the boss, a flash, the boss shudders and grows into
+     its red-thread frame (eqx-boss-sower-pose-3) with a red aura while two ink silhouettes of it split off (one glitching),
+     letterbox bars with red edges, a slanted P5-style banner (red halftone slab, its name huge in bone with an ink outline, a
+     clock with its hand spinning, "Phase II · Sample Title"), its line typed into a jagged bone plate, then the bars leave and the
+     HUD re-stamps on the new state: darker, a hard red outline, a faint ink double behind it, new affinity tags. Reduced motion:
+     no push, shudder or doubles; the two big changes crossfade through ink. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
@@ -89,6 +96,83 @@
 .big { position: absolute; z-index: 20; left: 50%; top: 46%; transform: translate(-50%, -50%) rotate(-6deg); padding: 1cqh 3cqw; background: var(--red); color: var(--ink); font: italic 900 10cqh/1 var(--loud); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; opacity: 0; pointer-events: none; }
 .big.go { animation: big 1.5s var(--spring) forwards; }
 @keyframes big { 0% { opacity: 0; transform: translate(-50%, -50%) rotate(-6deg) scale(1.8); } 18%, 75% { opacity: 1; transform: translate(-50%, -50%) rotate(-6deg) scale(1); } 100% { opacity: 0; } }
+/* ── D: the cut-scene. Action stops, the camera pushes in and tilts at the boss, a flash, the boss shudders and grows, two ink
+   silhouettes of it split off with a red glow, letterbox bars, a slanted P5 banner with its name and new title, a line in a
+   jagged plate, then the bars leave and the HUD comes back on the boss's new state ── */
+.lk-D .stage { transition: transform 1.1s var(--swing); }
+.lk-D.cs .stage { transform: scale(1.5) rotate(-5deg) translate(-5cqw, 7cqh); }
+.lk-D.cs .bg { filter: brightness(.2) saturate(.5) contrast(1.25); }
+.plate { transition: transform .45s var(--swing), opacity .3s; }
+.lk-D.cs .plate { transform: translateY(-150%); opacity: 0; }
+.aura { position: absolute; z-index: 3; left: 62cqw; top: 46cqh; width: 90cqh; height: 90cqh; margin: -45cqh; border-radius: 50%; background: radial-gradient(circle, rgba(215, 16, 44, .7), rgba(143, 11, 31, .35) 40%, transparent 68%); opacity: 0; transition: opacity .6s, transform 1.2s var(--swing); pointer-events: none; }
+.lk-D.grow .aura { opacity: 1; transform: scale(1.15); }
+.p2.lk-D .aura { opacity: .45; transform: scale(.9); }
+.gh { position: absolute; z-index: 3; left: 62cqw; bottom: 6cqh; height: 74cqh; width: auto; transform: translateX(-50%); opacity: 0; pointer-events: none;
+  filter: brightness(0) drop-shadow(0 0 1.2cqh var(--red)) drop-shadow(0 0 3cqh var(--red)); }
+.lk-D.grow .gh.g1 { animation: gh1 1.4s var(--swing) forwards; }
+.lk-D.grow .gh.g2 { animation: gh2 1.4s var(--swing) forwards, glt .32s steps(1) infinite; }
+@keyframes gh1 { 0% { opacity: 0; translate: 0 0; scale: 1; } 30% { opacity: .85; } 100% { opacity: .55; translate: -9cqw -1cqh; scale: 1.1; } }
+@keyframes gh2 { 0% { opacity: 0; translate: 0 0; scale: 1; } 30% { opacity: .85; } 100% { opacity: .5; translate: 9cqw -2cqh; scale: 1.18; } }
+@keyframes glt { 0% { clip-path: inset(0 0 68% 0); } 25% { clip-path: inset(38% 0 30% 0); } 50% { clip-path: inset(0 0 0 0); } 75% { clip-path: inset(66% 0 0 0); } }
+.p2.lk-D .gh.g1 { opacity: .28; translate: -5cqw 0; scale: 1.06; animation: ghIdle 3.2s ease-in-out infinite; }
+@keyframes ghIdle { 50% { opacity: .12; translate: -6cqw -1cqh; } }
+.lk-D .boss { transition: filter .6s, scale .9s var(--tick); }
+.lk-D.shud .boss { animation: shud .09s steps(2) infinite; filter: drop-shadow(0 0 5cqh var(--red)) brightness(1.35) contrast(1.35); }
+@keyframes shud { 50% { translate: .9cqw -.5cqh; } }
+.lk-D.grow .boss { scale: 1.16; }
+/* the boss's new state: darker, a hard red outline, a red glow, a faint ink double behind it */
+.p2.lk-D .boss { animation: sway 3s ease-in-out infinite; filter: brightness(.68) contrast(1.25) drop-shadow(.35cqh 0 0 var(--red)) drop-shadow(-.35cqh 0 0 var(--red)) drop-shadow(0 .35cqh 0 var(--red)) drop-shadow(0 -.35cqh 0 var(--red)) drop-shadow(0 0 4cqh rgba(215, 16, 44, .7)); }
+.p2.lk-D .bg { filter: brightness(.28) saturate(.55) contrast(1.2); }
+.p2.lk-D .drain { opacity: .3; }
+.cb { position: absolute; left: 0; right: 0; z-index: 16; height: 0; background: #000; transition: height .5s var(--swing); }
+.cb.t { top: 0; box-shadow: 0 .4cqh 0 var(--red); } .cb.b { bottom: 0; box-shadow: 0 -.4cqh 0 var(--red); }
+.lk-D.bars .cb { height: 13cqh; }
+.ban { position: absolute; z-index: 18; left: -12cqw; right: -12cqw; top: 31cqh; height: 30cqh; transform: rotate(-7deg); opacity: 0; pointer-events: none; }
+.ban .slab { position: absolute; inset: 3cqh 0; background: radial-gradient(circle, rgba(10, 3, 4, .45) 28%, transparent 32%) 0 0 / 1.4cqh 1.4cqh, linear-gradient(100deg, var(--crim), var(--red) 40%, var(--red) 70%, var(--crim));
+  box-shadow: 0 -1.2cqh 0 var(--ink), 0 1.2cqh 0 var(--ink), 0 -1.8cqh 0 var(--bone), 0 1.8cqh 0 var(--bone); }
+.ban .gw { position: absolute; right: 16cqw; top: -6cqh; font: italic 900 42cqh/.8 Georgia, "Times New Roman", serif; color: transparent; -webkit-text-stroke: .35cqh rgba(10, 3, 4, .55); }
+.ban .clkb { position: absolute; left: 18cqw; top: 50%; width: 20cqh; height: 20cqh; margin-top: -10cqh; border-radius: 50%; background: url(../../assets/femc/equinox/art/clockface.webp) center / cover; box-shadow: 0 0 0 .7cqh var(--ink), 0 0 0 1.1cqh var(--bone); }
+.ban .clkb i { position: absolute; left: 50%; bottom: 50%; width: .9cqh; height: 8cqh; margin-left: -.45cqh; background: var(--red); transform-origin: 50% 100%; box-shadow: 0 0 0 .25cqh var(--ink); }
+.ban .nm2 { position: absolute; left: 34cqw; top: 3.6cqh; font: italic 900 16cqh/1 var(--loud); letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; color: var(--bone);
+  -webkit-text-stroke: 1.1cqh var(--ink); paint-order: stroke fill; text-shadow: 1.3cqh 1.3cqh 0 var(--ink); }
+.ban .ttl { position: absolute; left: 36cqw; bottom: 1.6cqh; padding: .7cqh 1.6cqw .6cqh; background: var(--ink); color: var(--bone); font: italic 800 3cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; white-space: nowrap; transform: skewX(-12deg); }
+.ban .ttl b { color: var(--red2); }
+.ban.go { opacity: 1; }
+.ban.go .slab { animation: slabW 2.3s var(--swing) forwards; }
+.ban.go .nm2 { animation: nmIn 2.3s var(--tick) forwards; }
+.ban.go .ttl { animation: ttlIn 2.3s var(--swing) forwards; }
+.ban.go .clkb, .ban.go .gw { animation: banFade 2.3s linear forwards; }
+.ban.go .clkb i { animation: clkSpin 1.2s var(--tick) .3s both; }
+@keyframes slabW { 0% { clip-path: inset(0 100% 0 0); } 14%, 86% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 0 0 100%); } }
+@keyframes nmIn { 0% { opacity: 0; transform: translateX(30cqw) scale(1.5); } 16% { opacity: 1; transform: translateX(-1cqw) scale(.96); } 22% { transform: translateX(0) scale(1); } 84% { opacity: 1; transform: translateX(-3cqw); } 100% { opacity: 0; transform: translateX(-30cqw); } }
+@keyframes ttlIn { 0%, 22% { opacity: 0; transform: skewX(-12deg) translateX(-10cqw); } 32% { opacity: 1; transform: skewX(-12deg) translateX(0); } 84% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes banFade { 0%, 10% { opacity: 0; } 20%, 84% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes clkSpin { 0% { transform: rotate(-60deg); } 100% { transform: rotate(360deg); } }
+.say2 { position: absolute; z-index: 18; left: 8cqw; bottom: 17cqh; max-width: 58cqw; padding: 2cqh 2.4cqw 2.2cqh; background: var(--bone); color: var(--ink); opacity: 0; transform: rotate(-2deg) scale(.6); transition: opacity .2s, transform .3s var(--tick); pointer-events: none;
+  clip-path: polygon(0 8%, 9% 0, 26% 6%, 44% 0, 62% 5%, 80% 0, 100% 6%, 97% 50%, 100% 92%, 82% 100%, 60% 94%, 38% 100%, 18% 95%, 2% 100%, 3% 52%); filter: drop-shadow(.8cqh .8cqh 0 var(--red)); }
+.say2.on { opacity: 1; transform: rotate(-2deg) scale(1); }
+.say2 .who { display: inline-block; margin-bottom: .8cqh; padding: .4cqh 1cqw; background: var(--ink); color: var(--red2); font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .16em; text-transform: uppercase; transform: skewX(-10deg); }
+.say2 p { margin: 0; min-height: 1.2em; font: 600 3.4cqh/1.25 var(--body); }
+.aff { display: none; gap: .6cqw; margin-top: 1cqh; flex-wrap: wrap; }
+.lk-D .aff { display: flex; }
+.aff span { padding: .4cqh .8cqw .3cqh; background: var(--blood); border: .2cqh solid var(--clot); font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; transform: skewX(-10deg); }
+.aff span b { margin-left: .5cqw; color: var(--red2); }
+.aff span.new { background: var(--red); color: var(--ink); border-color: var(--ink); animation: affNew .5s var(--tick) both; }
+.aff span.new b { color: var(--bone); }
+.aff span:nth-child(2).new { animation-delay: .12s; } .aff span:nth-child(3).new { animation-delay: .24s; }
+@keyframes affNew { 0% { opacity: 0; scale: 1.8; } 100% { opacity: 1; scale: 1; } }
+.xf { position: absolute; inset: 0; z-index: 35; background: var(--ink); opacity: 0; pointer-events: none; }
+@media (max-width: 720px) {
+  .lk-D.cs .stage { transform: scale(1.35) rotate(-4deg) translate(0, 6cqh); } .aura, .gh { left: 50cqw; } .gh { height: 46cqh; bottom: 14cqh; } .aura { top: 52cqh; width: 60cqh; height: 60cqh; margin: -30cqh; }
+  .ban { height: 20cqh; top: 36cqh; } .ban .nm2 { font-size: 8cqh; left: 24cqw; top: 3cqh; } .ban .ttl { left: 26cqw; font-size: 1.8cqh; } .ban .clkb { left: 12cqw; width: 11cqh; height: 11cqh; margin-top: -5.5cqh; } .ban .clkb i { height: 4.4cqh; } .ban .gw { font-size: 26cqh; }
+  .say2 { left: 5cqw; max-width: 90cqw; bottom: 15cqh; } .say2 p { font-size: 2.4cqh; } .lk-D.bars .cb { height: 10cqh; }
+}
+/* reduced motion: no push, shudder, doubles or travel; the banner and line just appear, and the two big changes crossfade (JS) */
+@media (prefers-reduced-motion: reduce) {
+  .lk-D.cs .stage { transform: none; } .lk-D.shud .boss { animation: none; } .lk-D .gh { display: none; } .lk-D.grow .boss { scale: 1; }
+  .ban.go .slab, .ban.go .nm2, .ban.go .ttl, .ban.go .clkb, .ban.go .gw, .ban.go .clkb i { animation: none !important; opacity: 1; clip-path: none; }
+  .ban.go .ttl { transform: skewX(-12deg); }
+}
 @media (max-width: 720px) {
   .boss { left: 50cqw; height: 46cqh; bottom: 14cqh; } .clk { left: 50cqw; top: 58cqh; width: 46cqh; height: 46cqh; margin: -23cqh; } .moon { left: 56cqw; top: 16cqh; width: 14cqh; height: 14cqh; }
   .plate { width: 90cqw; } .plate .nm { font-size: 3.4cqh; } .mus { top: 15cqh; } .stamp { width: 24cqh; height: 24cqh; margin: -12cqh; } .stamp b { font-size: 10cqh; } .lb.on { height: 12cqh; } .lb .say { font-size: 2cqh; } .big { font-size: 6cqh; }
@@ -107,28 +191,33 @@
   <a class="back" href="index.html#new">‹ All demos</a>
   <span class="kick">Equinox · demo 151 · battle</span>
   <h1>It <span>changes</span></h1>
-  <p>A boss drops under half its HP and turns into something worse. The moment the fight tells you the rules just changed.</p>
+  <p>A boss drops under half its HP and turns into something worse. The moment the fight tells you the rules just changed. D (new, opens first) is a real cut-scene, P5 / P3 style.</p>
 </header>
 <main class="wrap">
-  <div class="frame lk-C" id="F">
+  <div class="frame lk-D" id="F">
     <div class="stage" id="stage">
       <i class="bg"></i>
       <div class="moon" aria-hidden="true"><i class="ecl"></i></div>
       <div class="clk" aria-hidden="true"><i class="mh"></i><i class="hh" id="hh"></i></div>
-      <img class="boss" alt="" src="../../assets/femc/battle/art/shadows/eqx-boss-sower.webp">
+      <i class="aura" aria-hidden="true"></i>
+      <img class="gh g1" id="gh1" alt="" src="../../assets/femc/battle/art/shadows/eqx-boss-sower-pose-3.webp"><img class="gh g2" id="gh2" alt="" src="../../assets/femc/battle/art/shadows/eqx-boss-sower-pose-3.webp">
+      <img class="boss" id="boss" alt="" src="../../assets/femc/battle/art/shadows/eqx-boss-sower.webp">
     </div>
     <i class="drain"></i><i class="tint"></i>
     <span class="ghost" id="ghost">Phase 2</span>
-    <div class="plate" id="plate"><div class="nm" id="nm"></div><div class="hp"><i id="hp"></i></div></div>
+    <div class="plate" id="plate"><div class="nm" id="nm"></div><div class="hp"><i id="hp"></i></div><div class="aff" id="aff"></div></div>
     <div class="mus" id="mus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18 V5 L20 3 V16" stroke="currentColor" stroke-width="2.2" fill="none"/><circle cx="6.5" cy="18" r="2.8" fill="currentColor"/><circle cx="17.5" cy="16" r="2.8" fill="currentColor"/></svg><span><b>Sample Track II</b>Now playing</span></div>
     <div class="lb t" id="lbt"></div><div class="lb b" id="lbb"><span class="who">The Sower</span><span class="say">“Still here? Then I’ll stop being gentle.”</span></div>
     <div class="stamp" id="stamp"><small>Phase</small><b>II</b></div>
     <div class="big" id="big"></div>
-    <i class="flash" id="fl"></i>
+    <div class="cb t"></div><div class="cb b"></div>
+    <div class="ban" id="ban"><i class="slab"></i><span class="gw">II</span><span class="clkb"><i></i></span><span class="nm2">The Sower</span><span class="ttl">Phase <b>II</b> · Sample Title</span></div>
+    <div class="say2" id="say2"><span class="who">The Sower</span><p id="say2p"></p></div>
+    <i class="flash" id="fl"></i><i class="xf" id="xf"></i>
     <i class="vig"></i><i class="grain"></i>
   </div>
   <div class="ctrl" id="cL"><span class="lbl">Look</span>
-    <button type="button" data-v="A" aria-pressed="false">A · Re-stamp (P3R)</button><button type="button" data-v="B" aria-pressed="false">B · Letterbox (P5)</button><button type="button" data-v="C" aria-pressed="true">C · The hour turns (Equinox)</button></div>
+    <button type="button" data-v="A" aria-pressed="false">A · Re-stamp (P3R)</button><button type="button" data-v="B" aria-pressed="false">B · Letterbox (P5)</button><button type="button" data-v="C" aria-pressed="false">C · The hour turns (Equinox)</button><button type="button" data-v="D" aria-pressed="true">D · The cut-scene (P5 / P3)</button></div>
   <div class="ctrl"><span class="lbl">Fight</span>
     <button type="button" id="go">Bring it under half</button><button type="button" id="reset">Reset</button></div>
 </main>
@@ -139,33 +228,44 @@
       <li><b class="opt">A</b><strong>Re-stamp.</strong> A flash, the screen tints oxblood, "PHASE 2" sweeps across as a ghost word, the boss's name plate slams back in with a Phase 2 tag and a striped bar, and a new music tag slides in on the right.</li>
       <li><b class="opt">B</b><strong>Letterbox.</strong> Black bars close in, the camera pushes in on the boss and it says one line in the bottom bar; the bars open again on a red CHANGE! splash.</li>
       <li><b class="opt">C</b><strong>The hour turns.</strong> The red moon behind the fight is eclipsed to a ring of red light, the arena drains to black and red, a clock face rises behind the boss and its hour hand jumps forward one hour (XI to XII), the boss's name rewrites itself letter by letter, glitching, and "PHASE" over a big "II" is stamped in the middle like an hour on the dial. The plate keeps a small II after.</li>
+      <li><b class="opt">D</b><strong>The cut-scene (new, opens first).</strong> P5 / P3-style: the action stops and the HUD slides away, the camera pushes in and tilts at the boss, a flash, the boss shudders and grows into its red-thread frame with a red aura while two ink silhouettes of it split off (one glitching). Black bars with red edges slide in, a slanted red halftone banner slams its name across the screen with a clock spinning its hand and "Phase II" under it, then it speaks a line typed into a jagged bone plate. The bars leave and the HUD comes back on the new boss: darker, a hard red outline, a faint ink double hanging behind it, and the affinity row re-stamped with its new weaknesses and resistances.</li>
     </ul>
     <p>The line, track name and boss name are samples (the boss is the art's own name).</p>
   </div>
   <div>
     <h2>What it would take</h2>
-    <p><strong>Art:</strong> none needed (the clock face, a Well backdrop and the boss's own art). Optional: a phase-2 version of a boss's art (or a tinted pose), and a red moon painted into the Well backdrop that C can eclipse.</p>
-    <p><strong>Code: medium.</strong> engine.js already has <code>phases</code> on a boss (the Zenith's superboss reads them at the start of its turn); a phase change would send an event that battle.js plays like its big word, with the music swap through the existing track switch. Equinox's look would hang off that event in <code>assets/femc/equinox/battle-ui.js</code>. Reduced motion: no shake, push or glitch; the stamp fades in and out.</p>
-    <p class="ask"><strong>Questions for Kat:</strong> A, B or C? Should every boss get a second phase, or only the big ones? Should C's clock carry the boss's own hour (II, III…) so a three-phase boss ends on III?</p>
+    <p><strong>Art:</strong> none needed (the clock face, a Well backdrop and the boss's own art). Optional: a phase-2 version of a boss's art (or a tinted pose), and a red moon painted into the Well backdrop that C can eclipse. For D, what would make it great: a painted phase-2 sheet per boss (the same 3 x 2 pose sheet, transformed), and a close-up cut-in of its face / mask for the banner (transparent background); until then D uses the boss's own casting frame (pose 3) and drawn effects.</p>
+    <p><strong>Code: medium.</strong> engine.js already has <code>phases</code> on a boss (the Zenith's superboss reads them at the start of its turn); a phase change would send an event that battle.js plays like its big word, with the music swap through the existing track switch. Equinox's look would hang off that event in <code>assets/femc/equinox/battle-ui.js</code>. D needs the fight to pause while it plays (the phase event awaits the cut-scene before the boss's turn), a per-boss line, title and new affinity list in the boss's data, and the battle stage wrapped so it can be zoomed; Rush shortens it to the banner only. Reduced motion: no shake, push or glitch; the stamp fades in and out.</p>
+    <p class="ask"><strong>Questions for Kat:</strong> Is D the one, or D's cut-scene with C's clock-hour stamp at the end? Should every boss speak a line here (you'd write them), or only the big ones? Should the cut-scene play every time, or only the first time you see that boss change (shorter on a retry)? Earlier: A, B or C? Should every boss get a second phase, or only the big ones? Should C's clock carry the boss's own hour (II, III…) so a three-phase boss ends on III?</p>
   </div>
 </section>
 <script>
 (function () {
   var F = document.getElementById('F'), $ = function (id) { return document.getElementById(id); };
   var RM = matchMedia('(prefers-reduced-motion: reduce)');
-  var look = 'C', busy = false, timers = [], NAME1 = 'The Sower', NAME2 = 'THE SOWER';
+  var look = 'D', busy = false, timers = [], NAME1 = 'The Sower', NAME2 = 'THE SOWER';
   var GL = '#%&$@!?/\\<>[]{}=+*0123456789';
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
   function restart(el, c) { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); }
   function name(t, extra) { $('nm').innerHTML = '<span class="glitch" id="gn" data-t="' + t + '">' + t + '</span>' + (extra || ''); }
   function hp(w) { $('hp').style.width = w + '%'; }
+  var SH = '../../assets/femc/battle/art/shadows/', LINE = '“Enough. Now you see what I really am.”';
+  var AFF1 = [['Fire', 'Weak'], ['Ice', '—'], ['Dark', 'Null']], AFF2 = [['Fire', 'Resist'], ['Wind', 'Weak'], ['Dark', 'Drain']];
+  function aff(list, fresh) { $('aff').innerHTML = list.map(function (a) { return '<span' + (fresh ? ' class="new"' : '') + '>' + a[0] + '<b>' + a[1] + '</b></span>'; }).join(''); }
+  // reduced motion: an ink crossfade with the change made under it
+  function xfade(fn) { $('xf').animate([{ opacity: 0 }, { opacity: 1, offset: .45 }, { opacity: 1, offset: .55 }, { opacity: 0 }], { duration: 700 }); later(fn, 330); }
+  function type(t, done) {
+    var p = $('say2p'), i = 0; if (RM.matches) { p.textContent = t; done(); return; }
+    (function step() { p.textContent = t.slice(0, ++i); if (i < t.length) later(step, 34); else done(); })();
+  }
   function reset() {
     timers.forEach(clearTimeout); timers = []; busy = false;
     F.className = 'frame lk-' + look; $('stage').classList.remove('push');
     ['mus', 'lbt', 'lbb'].forEach(function (id) { $(id).classList.remove('on'); });
     ['stamp', 'big', 'ghost', 'plate'].forEach(function (id) { $(id).className = id === 'plate' ? 'plate' : id; });
     var h = $('hh'); h.classList.remove('jump'); h.style.rotate = '';
-    name(NAME1); hp(72); $('go').disabled = false;
+    $('ban').className = 'ban'; $('say2').classList.remove('on'); $('say2p').textContent = ''; $('boss').src = SH + 'eqx-boss-sower.webp';
+    name(NAME1); hp(72); aff(AFF1); $('go').disabled = false;
   }
   function rewrite(from, to, done) {
     var gn = $('gn'); gn.classList.add('on');
@@ -183,8 +283,29 @@
     if (busy) return; busy = true; $('go').disabled = true;
     hp(46);
     later(function () {
-      F.classList.add('p2');
-      if (look === 'A') {
+      if (look !== 'D') F.classList.add('p2');
+      if (look === 'D') {
+        var rm = RM.matches;
+        // 1. the action stops: HUD out, the camera pushes in and tilts at the boss
+        if (rm) xfade(function () { F.classList.add('cs', 'bars'); }); else F.classList.add('cs');
+        // 2. a flash, the boss shudders, grows, its red-thread frame comes up and two ink doubles split off it
+        later(function () { $('boss').src = SH + 'eqx-boss-sower-pose-3.webp'; F.classList.add('shud', 'grow'); $('fl').className = 'flash'; restart($('fl'), 'go'); }, rm ? 400 : 900);
+        later(function () { F.classList.add('bars'); }, rm ? 400 : 1250);
+        later(function () { F.classList.remove('shud'); }, rm ? 400 : 2100);
+        // 3. the banner: its name and new title
+        later(function () { $('ban').className = 'ban go'; }, rm ? 700 : 1650);
+        // 4. its line
+        later(function () { $('ban').className = 'ban'; $('say2').classList.add('on'); type(LINE, function () {}); }, rm ? 2700 : 3950);
+        // 5. bars leave, the HUD comes back on the new state
+        later(function () {
+          var fin = function () {
+            $('say2').classList.remove('on'); F.classList.remove('bars', 'cs', 'grow'); F.classList.add('p2');
+            name(NAME2, '<span class="ph">Phase II</span>'); aff(AFF2, true); restart($('plate'), 're');
+          };
+          if (rm) xfade(fin); else { fin(); $('fl').className = 'flash red'; restart($('fl'), 'go'); }
+        }, rm ? 4900 : 6300);
+        later(function () { busy = false; }, rm ? 5600 : 7000);
+      } else if (look === 'A') {
         restart($('fl'), 'go'); restart($('ghost'), 'go');
         later(function () { name(NAME2, '<span class="ph">Phase 2</span>'); restart($('plate'), 're'); }, 500);
         later(function () { $('mus').classList.add('on'); }, 1100);
