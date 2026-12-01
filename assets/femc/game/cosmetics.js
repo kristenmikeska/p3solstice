@@ -546,7 +546,10 @@ window.FemcCosmetics = (() => {
     (A.couples || []).forEach(c => { showtime[c] = art('assets/femc/game/art/couples/', `${c}-showtime.webp`); });
     (A.frames || []).forEach(t => { frames[t] = art('assets/femc/game/art/frames/', `${t}.webp`); });
     const bui = onIn('battleui'), evk = onIn('evoker');
-    if (bui) out.css += `:root{${varsCss(bui.pal)}}`;
+    // Equinox is always its own blood red (Kat, Nov 30: she liked the red Well hub and her blue battle theme hid it): its battles
+    // ignore the Battle theme cosmetics; Solstice unchanged.
+    const eqx = window.FEMC_GAME_CONFIG && window.FEMC_GAME_CONFIG.id === 'equinox';
+    if (bui && !eqx) out.css += `:root{${varsCss(bui.pal)}}`;
     if (evk) out.css += `.bt-evk-band .gun{filter:${evk.filter}}`;
     return out;
   }
