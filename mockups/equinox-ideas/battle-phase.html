@@ -19,7 +19,11 @@
      letterbox bars with red edges, a slanted P5-style banner (red halftone slab, its name huge in bone with an ink outline, a
      clock with its hand spinning, "Phase II · Sample Title"), its line typed into a jagged bone plate, then the bars leave and the
      HUD re-stamps on the new state: darker, a hard red outline, a faint ink double behind it, new affinity tags. Reduced motion:
-     no push, shudder or doubles; the two big changes crossfade through ink. -->
+     no push, shudder or doubles; the two big changes crossfade through ink.
+     Dec 1 (Kat): D's "Phase II · Sample Title" text is gone (no phase title anywhere in D, the HUD plate too). New order:
+     1. the action stops (HUD out, bars in) and the boss's NAME cuts in on the slanted banner; 2. the banner leaves and the
+     existing animation plays (push in, flash, shudder, grow, ink doubles); 3. the boss speaks one short line in the speech
+     plate (a generic, spoiler-free sample); 4. the bars leave and the HUD comes back on its new state. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
@@ -103,7 +107,7 @@
 .lk-D.cs .stage { transform: scale(1.5) rotate(-5deg) translate(-5cqw, 7cqh); }
 .lk-D.cs .bg { filter: brightness(.2) saturate(.5) contrast(1.25); }
 .plate { transition: transform .45s var(--swing), opacity .3s; }
-.lk-D.cs .plate { transform: translateY(-150%); opacity: 0; }
+.lk-D.cs .plate, .lk-D.hud .plate { transform: translateY(-150%); opacity: 0; }
 .aura { position: absolute; z-index: 3; left: 62cqw; top: 46cqh; width: 90cqh; height: 90cqh; margin: -45cqh; border-radius: 50%; background: radial-gradient(circle, rgba(215, 16, 44, .7), rgba(143, 11, 31, .35) 40%, transparent 68%); opacity: 0; transition: opacity .6s, transform 1.2s var(--swing); pointer-events: none; }
 .lk-D.grow .aura { opacity: 1; transform: scale(1.15); }
 .p2.lk-D .aura { opacity: .45; transform: scale(.9); }
@@ -211,7 +215,7 @@
     <div class="stamp" id="stamp"><small>Phase</small><b>II</b></div>
     <div class="big" id="big"></div>
     <div class="cb t"></div><div class="cb b"></div>
-    <div class="ban" id="ban"><i class="slab"></i><span class="gw">II</span><span class="clkb"><i></i></span><span class="nm2">The Sower</span><span class="ttl">Phase <b>II</b> · Sample Title</span></div>
+    <div class="ban" id="ban"><i class="slab"></i><span class="clkb"><i></i></span><span class="nm2">The Sower</span></div>
     <div class="say2" id="say2"><span class="who">The Sower</span><p id="say2p"></p></div>
     <i class="flash" id="fl"></i><i class="xf" id="xf"></i>
     <i class="vig"></i><i class="grain"></i>
@@ -228,9 +232,9 @@
       <li><b class="opt">A</b><strong>Re-stamp.</strong> A flash, the screen tints oxblood, "PHASE 2" sweeps across as a ghost word, the boss's name plate slams back in with a Phase 2 tag and a striped bar, and a new music tag slides in on the right.</li>
       <li><b class="opt">B</b><strong>Letterbox.</strong> Black bars close in, the camera pushes in on the boss and it says one line in the bottom bar; the bars open again on a red CHANGE! splash.</li>
       <li><b class="opt">C</b><strong>The hour turns.</strong> The red moon behind the fight is eclipsed to a ring of red light, the arena drains to black and red, a clock face rises behind the boss and its hour hand jumps forward one hour (XI to XII), the boss's name rewrites itself letter by letter, glitching, and "PHASE" over a big "II" is stamped in the middle like an hour on the dial. The plate keeps a small II after.</li>
-      <li><b class="opt">D</b><strong>The cut-scene (new, opens first).</strong> P5 / P3-style: the action stops and the HUD slides away, the camera pushes in and tilts at the boss, a flash, the boss shudders and grows into its red-thread frame with a red aura while two ink silhouettes of it split off (one glitching). Black bars with red edges slide in, a slanted red halftone banner slams its name across the screen with a clock spinning its hand and "Phase II" under it, then it speaks a line typed into a jagged bone plate. The bars leave and the HUD comes back on the new boss: darker, a hard red outline, a faint ink double hanging behind it, and the affinity row re-stamped with its new weaknesses and resistances.</li>
+      <li><b class="opt">D</b><strong>The cut-scene (opens first; changed Dec 1 from your notes).</strong> Persona-style, in three beats. First the name: the fight stops, the HUD slides away, black bars with red edges close in, and a slanted red halftone banner slams the boss's name across the screen with a clock spinning its hand. No phase title any more. Then the change: the banner leaves, the camera pushes in and tilts at the boss, a flash, and it shudders and grows into its red-thread frame with a red aura while two ink silhouettes split off it (one glitching). Then it speaks: one short line typed into a jagged bone plate ("You thought the clock would wait for you?", a sample). The bars leave and the HUD comes back on the new boss: darker, a hard red outline, a faint ink double behind it, and new weaknesses and resistances stamped in.</li>
     </ul>
-    <p>The line, track name and boss name are samples (the boss is the art's own name).</p>
+    <p>The lines, track name and boss name are samples (the boss is the art's own name). D's line is generic on purpose: no story in it.</p>
   </div>
   <div>
     <h2>What it would take</h2>
@@ -249,7 +253,7 @@
   function restart(el, c) { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); }
   function name(t, extra) { $('nm').innerHTML = '<span class="glitch" id="gn" data-t="' + t + '">' + t + '</span>' + (extra || ''); }
   function hp(w) { $('hp').style.width = w + '%'; }
-  var SH = '../../assets/femc/battle/art/shadows/', LINE = '“Enough. Now you see what I really am.”';
+  var SH = '../../assets/femc/battle/art/shadows/', LINE = '“You thought the clock would wait for you?”';
   var AFF1 = [['Fire', 'Weak'], ['Ice', '—'], ['Dark', 'Null']], AFF2 = [['Fire', 'Resist'], ['Wind', 'Weak'], ['Dark', 'Drain']];
   function aff(list, fresh) { $('aff').innerHTML = list.map(function (a) { return '<span' + (fresh ? ' class="new"' : '') + '>' + a[0] + '<b>' + a[1] + '</b></span>'; }).join(''); }
   // reduced motion: an ink crossfade with the change made under it
@@ -286,25 +290,29 @@
       if (look !== 'D') F.classList.add('p2');
       if (look === 'D') {
         var rm = RM.matches;
-        // 1. the action stops: HUD out, the camera pushes in and tilts at the boss
-        if (rm) xfade(function () { F.classList.add('cs', 'bars'); }); else F.classList.add('cs');
-        // 2. a flash, the boss shudders, grows, its red-thread frame comes up and two ink doubles split off it
-        later(function () { $('boss').src = SH + 'eqx-boss-sower-pose-3.webp'; F.classList.add('shud', 'grow'); $('fl').className = 'flash'; restart($('fl'), 'go'); }, rm ? 400 : 900);
-        later(function () { F.classList.add('bars'); }, rm ? 400 : 1250);
-        later(function () { F.classList.remove('shud'); }, rm ? 400 : 2100);
-        // 3. the banner: its name and new title
-        later(function () { $('ban').className = 'ban go'; }, rm ? 700 : 1650);
-        // 4. its line
-        later(function () { $('ban').className = 'ban'; $('say2').classList.add('on'); type(LINE, function () {}); }, rm ? 2700 : 3950);
-        // 5. bars leave, the HUD comes back on the new state
+        // Dec 1 order: name cut-in → the animation → the boss's line → back to the fight
+        // 1. the action stops: HUD out, bars in, and the boss's NAME cuts in on the slanted banner
+        if (rm) xfade(function () { F.classList.add('hud', 'bars'); }); else F.classList.add('hud', 'bars');
+        later(function () { $('ban').className = 'ban go'; }, rm ? 400 : 250);
+        // 2. the banner leaves; the camera pushes in and tilts, a flash, the boss shudders, grows into its red-thread frame, ink doubles split off
+        later(function () {
+          $('ban').className = 'ban';
+          var change = function () { F.classList.add('cs'); };
+          if (rm) xfade(function () { change(); $('boss').src = SH + 'eqx-boss-sower-pose-3.webp'; F.classList.add('grow'); }); else change();
+        }, rm ? 2400 : 2550);
+        if (!rm) later(function () { $('boss').src = SH + 'eqx-boss-sower-pose-3.webp'; F.classList.add('shud', 'grow'); $('fl').className = 'flash'; restart($('fl'), 'go'); }, 3350);
+        if (!rm) later(function () { F.classList.remove('shud'); }, 4550);
+        // 3. it speaks: one short line typed into the jagged speech plate
+        later(function () { $('say2').classList.add('on'); type(LINE, function () {}); }, rm ? 3400 : 4800);
+        // 4. bars leave, the HUD comes back on the new state (no phase title)
         later(function () {
           var fin = function () {
-            $('say2').classList.remove('on'); F.classList.remove('bars', 'cs', 'grow'); F.classList.add('p2');
-            name(NAME2, '<span class="ph">Phase II</span>'); aff(AFF2, true); restart($('plate'), 're');
+            $('say2').classList.remove('on'); F.classList.remove('bars', 'cs', 'grow', 'hud'); F.classList.add('p2');
+            name(NAME2); aff(AFF2, true); restart($('plate'), 're');
           };
           if (rm) xfade(fin); else { fin(); $('fl').className = 'flash red'; restart($('fl'), 'go'); }
-        }, rm ? 4900 : 6300);
-        later(function () { busy = false; }, rm ? 5600 : 7000);
+        }, rm ? 5600 : 7900);
+        later(function () { busy = false; }, rm ? 6300 : 8600);
       } else if (look === 'A') {
         restart($('fl'), 'go'); restart($('ghost'), 'go');
         later(function () { name(NAME2, '<span class="ph">Phase 2</span>'); restart($('plate'), 're'); }, 500);

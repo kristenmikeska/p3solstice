@@ -15,7 +15,11 @@
      ransom note, about one in three on a little ink, bone or red plate, slamming in one after another with a scale bounce and a
      small jolt of the scene), a red halftone starburst and a jagged CRITICAL slab on a crit, a jagged red WEAK speech bubble on a
      weakness, multi-hits stacking upward and jittering; A's crossed slash streaks behind a crit; C's ink: two drips off the
-     digits and a stain left on the screen, heals in bone (crimson outline) with petals, "miss" scrawled by hand. D supersedes B. -->
+     digits and a stain left on the screen, heals in bone (crimson outline) with petals, "miss" scrawled by hand. D supersedes B.
+     Dec 1 (Kat: the crit star covers the number): the player must always see the number. The crit starburst now sits BEHIND
+     the digits (z-order: slash and star under, number on top), smaller and at low opacity, nudged down-left; the CRITICAL slab
+     and WEAK bubble sit beside / above the digits and behind them, never over. Ink (drips + stain) only on crits, weaknesses
+     and about one plain hit in four (every fourth), and the stains still fade. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
@@ -91,9 +95,9 @@
 @keyframes C-mf { 0% { opacity: 0; clip-path: inset(0 100% 0 0); } 25% { opacity: 1; clip-path: inset(0 0 0 0); } 75% { opacity: 1; } 100% { opacity: 0; clip-path: inset(0 0 0 0); } }
 /* ── D: the mix. P5's numbers (chunky bone digits, thick ink outline, hard shadow, each digit tilted and offset like a ransom note,
    a few on little plates, slamming in one by one with a screen jolt), A's slash streak behind a crit, C's ink left behind ── */
-.D-n { transform: translate(-50%, -50%); animation: D-life 1.8s linear forwards; }
+.D-n { z-index: 5; transform: translate(-50%, -50%); animation: D-life 1.8s linear forwards; }
 @keyframes D-life { 0%, 78% { opacity: 1; translate: 0 0; } 100% { opacity: 0; translate: 0 -2.5cqh; } }
-.D-ds { position: relative; z-index: 2; display: flex; align-items: center; }
+.D-ds { position: relative; z-index: 3; display: flex; align-items: center; }
 .D-n .dg { position: relative; display: inline-block; margin: 0 -.35cqh; font: 800 12cqh/1 var(--loud); color: var(--bone); -webkit-text-stroke: 1.2cqh var(--ink); paint-order: stroke fill;
   text-shadow: .9cqh .9cqh 0 var(--ink); transform: translateY(var(--y)) rotate(var(--r)) scale(var(--s)); animation: D-slam .4s var(--tick) both; }
 .D-n .dg.pk, .D-n .dg.pr, .D-n .dg.pb { margin: 0 .25cqh; padding: .3cqh .9cqh .1cqh; -webkit-text-stroke: 0; text-shadow: none; font-size: 10.5cqh; }
@@ -109,20 +113,22 @@
 .D-n .dr { position: absolute; z-index: 1; top: 80%; width: .8cqh; height: 0; border-radius: 0 0 .5cqh .5cqh; background: linear-gradient(var(--red), var(--crim)); animation: C-drip 1.5s .35s cubic-bezier(.5, 0, .9, .6) forwards; }
 .D-n .dr::after { content: ""; position: absolute; left: -.25cqh; bottom: -.6cqh; width: 1.3cqh; height: 1.3cqh; border-radius: 50%; background: var(--crim); }
 /* jagged plates: CRITICAL (a red slab) and WEAK (a speech bubble with a tail), both outlined in ink */
-.D-tg { position: absolute; z-index: 3; display: grid; place-items: center; animation: D-tag .32s var(--tick) .1s both; }
+.D-tg { position: absolute; z-index: 1; display: grid; place-items: center; animation: D-tag .32s var(--tick) .1s both; }
 .D-tg svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .D-tg b { position: relative; font: italic 900 4.2cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; }
-.D-tg.wk { left: 58%; top: -9cqh; width: 22cqh; height: 11cqh; transform: rotate(9deg); } .D-tg.wk b { color: var(--bone); margin: -1.6cqh 0 0 .6cqh; }
-.D-tg.cr { left: -40%; top: -10cqh; width: 34cqh; height: 9cqh; transform: rotate(-9deg); } .D-tg.cr b { color: var(--bone); font-size: 4.8cqh; text-shadow: .4cqh .4cqh 0 var(--ink); }
+.D-tg.wk { left: 78%; top: -11.5cqh; width: 22cqh; height: 11cqh; transform: rotate(9deg); } .D-tg.wk b { color: var(--bone); margin: -1.6cqh 0 0 .6cqh; }
+.D-tg.cr { left: -42%; top: -12cqh; width: 34cqh; height: 9cqh; transform: rotate(-9deg); } .D-tg.cr b { color: var(--bone); font-size: 4.8cqh; text-shadow: .4cqh .4cqh 0 var(--ink); }
 @keyframes D-tag { 0% { opacity: 0; scale: 2; } 60% { opacity: 1; scale: .9; } 100% { opacity: 1; scale: 1; } }
-.D-star { position: absolute; z-index: 1; width: 42cqh; height: 42cqh; margin: -21cqh; animation: D-star 1.3s var(--tick) forwards; }
+.A-sl { z-index: 1; }
+/* Dec 1: the star is a glow BEHIND the number (low opacity, nudged down-left), never on top of it */
+.D-star { position: absolute; z-index: 2; width: 30cqh; height: 30cqh; margin: -11cqh 0 0 -21cqh; animation: D-star 1.3s var(--tick) forwards; }
 .D-star svg { width: 100%; height: 100%; overflow: visible; }
-@keyframes D-star { 0% { opacity: 0; transform: scale(.2) rotate(-40deg); } 25% { opacity: 1; transform: scale(1.1) rotate(4deg); } 40% { transform: scale(1) rotate(0); } 75% { opacity: 1; } 100% { opacity: 0; transform: scale(1.06) rotate(3deg); } }
+@keyframes D-star { 0% { opacity: 0; transform: scale(.2) rotate(-40deg); } 25% { opacity: .42; transform: scale(1.1) rotate(4deg); } 40% { transform: scale(1) rotate(0); } 75% { opacity: .36; } 100% { opacity: 0; transform: scale(1.06) rotate(3deg); } }
 .F-shk .bg, .F-shk .solar, .F-shk .hp { animation: D-shk .24s steps(3); }
 .F-shk2 .bg, .F-shk2 .solar, .F-shk2 .hp { animation: D-shk2 .36s steps(4); }
 @keyframes D-shk { 33% { translate: .5cqw -.3cqh; } 66% { translate: -.4cqw .3cqh; } }
 @keyframes D-shk2 { 25% { translate: 1cqw -.5cqh; } 50% { translate: -.9cqw .6cqh; } 75% { translate: .5cqw -.2cqh; } }
-@media (max-width: 720px) { .D-n .dg { font-size: 8cqh; } .D-n.crit .dg { font-size: 10cqh; } .D-n .dg.pk, .D-n .dg.pr, .D-n .dg.pb { font-size: 7cqh; } .D-tg b { font-size: 3cqh; } .D-tg.cr { left: -20%; } .D-star { width: 28cqh; height: 28cqh; margin: -14cqh; } }
+@media (max-width: 720px) { .D-n .dg { font-size: 8cqh; } .D-n.crit .dg { font-size: 10cqh; } .D-n .dg.pk, .D-n .dg.pr, .D-n .dg.pb { font-size: 7cqh; } .D-tg b { font-size: 3cqh; } .D-tg.cr { left: -20%; } .D-star { width: 20cqh; height: 20cqh; margin: -7cqh 0 0 -14cqh; } }
 @media (max-width: 720px) { .solar { height: 30cqh; } .foe { left: 62cqw; height: 32cqh; bottom: 30cqh; } .hp.foeh { left: 44cqw; width: 36cqw; bottom: 27cqh; } .hp.solh { width: 30cqw; } .A-n, .C-n b, .B-n b { font-size: 7cqh; } .A-n.crit, .C-n.crit b, .B-n.crit b { font-size: 9cqh; } }
 /* Reduced motion: every number simply fades in and out where it lands; no shake, no travel */
 @media (prefers-reduced-motion: reduce) {
@@ -166,7 +172,7 @@
       <li><b class="opt">A</b><strong>Slash pop.</strong> A bright slash crosses the Shadow and the number pops out of it in bold italic, bone with a red drop shadow; a critical is bigger and red with a CRITICAL tag, a weakness gets a slanted WEAK tag, a miss slides past in grey.</li>
       <li><b class="opt">B</b><strong>Comic burst.</strong> Chunky outlined numbers on a red halftone starburst, each tilted a little differently; CRITICAL! and WEAK! in a black call-out box, heals on a bone burst, MISS in a ragged white balloon.</li>
       <li><b class="opt">C</b><strong>Ink.</strong> The number bleeds in red, drips run off its bottom edge and it leaves a stain on the screen that takes a few seconds to fade (a long fight gets messy). A critical flashes the clock face behind its number. A heal rises in bone white with petals drifting up off Solar. A miss is "miss" scrawled by hand and underlined in red.</li>
-      <li><b class="opt">D</b><strong>The mix (new, opens first).</strong> What makes P5's numbers P5: big chunky bone digits with a thick ink outline and a hard ink shadow, every digit tilted, lifted and sized a little differently like ransom-note letters (about one in three on a small ink, bone or red plate), slamming in one after another with a bounce while the scene jolts. A crit adds A's crossed slash streaks, a red halftone starburst, bigger digits with a red-then-ink shadow and a jagged red CRITICAL slab; a weakness gets a jagged red WEAK speech bubble and a harder jolt; multi-hits stack upward and jitter. Then C's ink: two drips run off the digits and a stain stays on the screen for a few seconds; heals are bone with a crimson outline and petals off Solar (no jolt); a miss is "miss" scrawled by hand and underlined in red. D replaces B: B's burst-behind-every-number is what made it feel like a comic, not P5.</li>
+      <li><b class="opt">D</b><strong>The mix (new, opens first).</strong> What makes P5's numbers P5: big chunky bone digits with a thick ink outline and a hard ink shadow, every digit tilted, lifted and sized a little differently like ransom-note letters (about one in three on a small ink, bone or red plate), slamming in one after another with a bounce while the scene jolts. A crit adds A's crossed slash streaks, a red halftone starburst, bigger digits with a red-then-ink shadow and a jagged red CRITICAL slab; a weakness gets a jagged red WEAK speech bubble and a harder jolt; multi-hits stack upward and jitter. Then C's ink: two drips run off the digits and a stain stays on the screen for a few seconds; heals are bone with a crimson outline and petals off Solar (no jolt); a miss is "miss" scrawled by hand and underlined in red. D replaces B: B's burst-behind-every-number is what made it feel like a comic, not P5. <strong>Changed Dec 1 (your notes):</strong> you can always read the number now. The crit's star sits behind the digits, smaller and faint, off to one side; the CRITICAL and WEAK plates sit above and beside the number, tucked behind it. The ink only comes every so often: on a crit, on a weakness, and about one plain hit in four. The stains still fade.</li>
     </ul>
     <p>Multi-hit drops its numbers one after another in a little spread, then shows the total in the corner.</p>
   </div>
@@ -219,7 +225,7 @@
   var WEAKB = '<svg viewBox="0 0 120 60" preserveAspectRatio="none"><path d="M6 8 L24 3 L42 8 L60 1 L80 7 L100 2 L116 10 L110 24 L118 38 L98 42 L84 50 L70 43 L46 47 L30 44 L12 60 L18 44 L4 40 L12 26Z" fill="#d7102c" stroke="#0a0304" stroke-width="4.5" stroke-linejoin="round"/></svg>';
   var CRITB = '<svg viewBox="0 0 170 44" preserveAspectRatio="none"><path d="M4 6 L40 2 L44 8 L90 3 L96 0 L166 5 L160 20 L168 38 L120 40 L114 44 L60 40 L20 43 L2 36 L8 22Z" fill="#d7102c" stroke="#0a0304" stroke-width="4" stroke-linejoin="round"/><path d="M14 33 L150 30" stroke="#0a0304" stroke-width="2.4" opacity=".6"/></svg>';
   function jolt(big) { if (RM.matches) return; var c = big ? 'F-shk2' : 'F-shk'; F.classList.remove('F-shk', 'F-shk2'); void F.offsetWidth; F.classList.add(c); }
-  var multi = false;
+  var multi = false, hits = 0;
   /* one number: kind = hit | crit | weak | heal | miss; v = the value; dx/dy nudge for multi-hits */
   function one(kind, v, dx, dy) {
     var heal = kind === 'heal', p = spot(heal ? sol : foe, heal ? .45 : .5, heal ? .28 : .38), x = p.x + (dx || 0) * p.H, y = p.y + (dy || 0) * p.H;
@@ -234,11 +240,13 @@
       if (kind === 'miss') { add('n C-miss', '<b>miss</b><svg viewBox="0 0 120 20" preserveAspectRatio="none"><path d="M2 12 C20 4, 34 18, 52 9 S86 6, 100 12 S112 14, 118 8"/></svg>', x, y, 1900); return; }
       if (kind === 'crit') { add('A-sl', '', x, y, 500); add('A-sl x', '', x, y, 500); add('D-star', STAR, x, y, 1400); }
       var tg = kind === 'crit' ? '<span class="D-tg cr">' + CRITB + '<b>Critical</b></span>' : kind === 'weak' ? '<span class="D-tg wk">' + WEAKB + '<b>Weak</b></span>' : '', dd = '';
-      if (!heal) for (var k = 0; k < 2; k++) dd += '<i class="dr" style="left:' + (20 + k * 45 + rnd(-8, 8)) + '%;--len:' + rnd(3, 8) + 'cqh;animation-delay:' + (.35 + k * .15) + 's"></i>';
+      /* Dec 1: ink only every so often: crits, weaknesses and every fourth plain hit */
+      var ink = !heal && (kind !== 'hit' || (++hits % 4 === 0));
+      if (ink) for (var k = 0; k < 2; k++) dd += '<i class="dr" style="left:' + (20 + k * 45 + rnd(-8, 8)) + '%;--len:' + rnd(3, 8) + 'cqh;animation-delay:' + (.35 + k * .15) + 's"></i>';
       add('n D-n ' + kind + (multi ? ' jit' : ''), tg + '<span class="D-ds">' + digits((heal ? '+' : '') + v, kind) + dd + '</span>', x, y, 1900);
       if (heal) { petals(spot(sol, .45, .4)); return; }
       jolt(kind === 'crit' || kind === 'weak');
-      setTimeout(function () { stainAt(x, y, p.H); }, 350);
+      if (ink) setTimeout(function () { stainAt(x, y, p.H); }, 350);
     } else if (look === 'B') {
       var call = kind === 'crit' ? '<span class="call">CRITICAL!</span>' : kind === 'weak' ? '<span class="call">WEAK!</span>' : '';
       var n = add('n B-n ' + kind, '<i class="bu"></i>' + call + '<b>' + (kind === 'miss' ? 'MISS' : (heal ? '+' : '') + v) + '</b>', x, y, 1400);
