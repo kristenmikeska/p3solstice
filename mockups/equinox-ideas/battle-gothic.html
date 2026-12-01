@@ -1,0 +1,958 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Battle Screen, Equinox</title>
+<!-- DESIGN MOCKUP ONLY (Dec 1 2026). Demo 161, battle. Follow-up to demo 153 (battle-screen.html) after Kat's verdict: P5R's
+     energy with fewer things on screen, and much more Equinox (gothic: oxblood, near-black, bone; clock hands, red thread,
+     cracked glass, candle light, lace edges). Her picks: the command says PERSONA; the party are black-and-white cut-out heads;
+     the navigator talks only at big moments (a weakness found, all Shadows down) or when someone is in trouble (near death),
+     with a useful tip; the target mark is a heart pierced by a clock hand; the fighters are BIG; every command plays an
+     action like Persona 5: The Phantom X (Attack lunges, Persona = Evoker + glass, Guard braces, Item reaches into her coat,
+     Tactics turns to a teammate, Escape glances back).
+       A  "P5 energy, trimmed": the fan of ransom-note words round Solar over one turning clock burst; only the picked word
+          gets its plate, key and subtitle. Thick red outline on Solar.
+       B  "P5X plates, dressed up": stacked slanted plates with lace (scalloped) edges and oversized first letters; the picked
+          plate slides out red over a jagged pop. Candle rim light on Solar.
+       In the game: the REAL battle page (femc-battle.html, fetched and run in an iframe srcdoc) with this page standing in as
+          an Equinox parent (equinox/config.js loaded here, so femc-battle.html's own head script swaps in the Equinox
+          stylesheets, battle-ui.css / .js, recolor.js, well.js and the rest, exactly as inside femc-equinox-game.html). It runs
+          as practice mode; a shim inside the frame keeps every localStorage write in memory (Kat's practice save is never read
+          or written), silences audio and blocks links out. Shown 1440 px wide, scaled to the frame.
+     Art used as itself (the real art comes later): Solar's Equinox fighter frames (equinox/art/poses/solar-pose-0..5 and
+     solar-pose2-0..5), animated with CSS transforms and frame swaps; Equinox faces (portraits/<id>-equinox) through a
+     high-contrast black-and-white filter; Fuuka's / Chenle's Equinox faces; Haenim's Equinox form; two Well Shadows
+     (sx-twelve-oclock, sx-candle-mass with their pose frames); bg/eq-well-3. Sample names and numbers only; no story. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<!-- The game's own Equinox settings: the real battle page in the "In the game" view reads them from this page (its parent). -->
+<script src="../../assets/femc/equinox/config.js?v=32"></script>
+<style>
+.frame { outline: none; user-select: none; -webkit-user-select: none; --u: min(1cqh, .5625cqw); }
+.frame.tall { --u: .85cqw; }
+.frame:focus-visible { outline: 2px solid var(--red2); outline-offset: 2px; }
+.bgi { position: absolute; inset: -3%; width: 106%; height: 106%; object-fit: cover; filter: brightness(.3) saturate(.55) sepia(.25); }
+.wash { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(175deg, rgba(42, 5, 9, .6), rgba(10, 3, 4, .05) 50%, rgba(74, 10, 18, .55)); }
+/* candle / lantern light: two warm pools that flicker */
+.glow { position: absolute; z-index: 1; border-radius: 50%; pointer-events: none; mix-blend-mode: screen; animation: flick 3.1s linear infinite; }
+.glow.g1 { left: -14cqw; top: -24cqh; width: 58cqw; height: 78cqh; background: radial-gradient(closest-side, rgba(255, 205, 175, .17), rgba(215, 16, 44, .09) 55%, transparent); }
+.glow.g2 { right: -10cqw; bottom: -20cqh; width: 46cqw; height: 70cqh; background: radial-gradient(closest-side, rgba(255, 190, 160, .13), rgba(143, 11, 31, .1) 60%, transparent); animation-duration: 2.3s; animation-delay: -.7s; }
+@keyframes flick { 0% { opacity: 1; } 9% { opacity: .8; } 15% { opacity: .96; } 33% { opacity: .76; } 47% { opacity: 1; } 64% { opacity: .85; } 80% { opacity: .97; } 90% { opacity: .82; } }
+/* lace edges top and bottom, filigree corners */
+.lace { position: absolute; left: 0; right: 0; z-index: 30; height: calc(1.6 * var(--u)); pointer-events: none; opacity: .9;
+  background: radial-gradient(circle at 50% 0, var(--blood) 52%, transparent 56%) 0 0 / calc(2.4 * var(--u)) calc(1.6 * var(--u)) repeat-x; }
+.lace::after { content: ""; position: absolute; left: 0; right: 0; top: calc(.45 * var(--u)); height: 1px; background: repeating-linear-gradient(90deg, rgba(246, 239, 233, .28) 0 2px, transparent 2px calc(1.2 * var(--u))); }
+.lace.t { top: 0; } .lace.b { bottom: 0; transform: scaleY(-1); }
+.fil { position: absolute; z-index: 30; width: calc(9 * var(--u)); height: calc(9 * var(--u)); pointer-events: none; opacity: .75; }
+.fil svg { width: 100%; height: 100%; fill: none; stroke: var(--crim); stroke-width: 1.4; }
+.fil.tl { left: .6cqw; top: calc(1.4 * var(--u)); } .fil.tr { right: .6cqw; top: calc(1.4 * var(--u)); transform: scaleX(-1); }
+.fil.bl { left: .6cqw; bottom: calc(1.4 * var(--u)); transform: scaleY(-1); } .fil.br { right: .6cqw; bottom: calc(1.4 * var(--u)); transform: scale(-1); }
+
+/* ── The clock (A: the fan's burst; B: a great faint clock behind the Shadows) ── */
+.dial { position: absolute; z-index: 2; pointer-events: none; transform: translate(-50%, -50%); transition: opacity .4s; }
+.dial svg { width: 100%; height: 100%; overflow: visible; }
+.dial .rays { fill: var(--blood); opacity: .85; transform-origin: 0 0; animation: dspin 90s linear infinite; }
+.dial .face { fill: none; stroke: var(--crim); stroke-width: 1.4; }
+.dial .tk { stroke: var(--crim); stroke-width: 1.1; } .dial .tk.l { stroke: var(--red); stroke-width: 2.2; }
+.dial .hh, .dial .mh { stroke: var(--bone); stroke-linecap: round; transform-origin: 0 0; }
+.dial .hh { stroke-width: 3.4; transform: rotate(-60deg); opacity: .75; }
+.dial .mh { stroke-width: 2; stroke: var(--red2); animation: tick 60s steps(60) infinite; }
+.dial .hub { fill: var(--bone); }
+@keyframes dspin { to { transform: rotate(360deg); } }
+@keyframes tick { to { transform: rotate(360deg); } }
+.dial.rewind .mh { animation: rewind .9s cubic-bezier(.5, 0, .2, 1); } .dial.rewind .hh { transition: transform .9s; transform: rotate(-150deg); }
+@keyframes rewind { from { transform: rotate(0); } to { transform: rotate(-720deg); } }
+.va .dial { left: 66cqw; top: 50cqh; width: 74cqh; height: 74cqh; }
+.vb .dial { left: 30cqw; top: 30cqh; width: 82cqh; height: 82cqh; opacity: .38; }
+.vb .dial .rays { display: none; }
+.tall.va .dial { left: 66cqw; top: 70cqh; width: 72cqw; height: 72cqw; }
+.tall.vb .dial { left: 50cqw; top: 26cqh; width: 80cqw; height: 80cqw; }
+
+/* ── Camera (zooms in on a summon) ── */
+.cam { position: absolute; inset: 0; z-index: 3; transition: transform .45s var(--swing); transform-origin: 75% 25%; }
+.cam.zoom { transform: scale(1.12); }
+.frame.dim .bgi { filter: brightness(.14) saturate(.5); transition: filter .3s; }
+
+/* ── Shadows ── */
+.foe { position: absolute; left: var(--x); bottom: var(--b); height: var(--h); aspect-ratio: 1.08; transform: translateX(-50%); cursor: pointer; transition: opacity .6s, filter .4s; }
+.foe .im { position: absolute; inset: 0; animation: bob 3.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.foe img { width: 100%; height: 100%; object-fit: contain; filter: saturate(.8) drop-shadow(0 0 1.6cqh rgba(215, 16, 44, .35)); transition: transform .4s var(--spring); }
+.foe::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: -3%; height: 8%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .7), transparent); z-index: -1; }
+@keyframes bob { 50% { transform: translateY(-2.5%); } }
+.foe.hit img { animation: hit .42s; }
+@keyframes hit { 0% { filter: brightness(3) saturate(0); transform: translateX(0); } 25% { transform: translateX(-4%); } 50% { transform: translateX(3%); filter: brightness(1.4) sepia(1) saturate(6) hue-rotate(-20deg); } 75% { transform: translateX(-2%); } }
+.foe.down img { transform: rotate(-14deg) translateY(10%) scale(.94); filter: brightness(.55) saturate(.5) drop-shadow(0 0 1cqh rgba(215, 16, 44, .5)); }
+.foe.down .im { animation: none; }
+.foe.gone { opacity: 0; filter: blur(4px); pointer-events: none; }
+.va .foe.f0 { --x: 13cqw; --b: 34cqh; --h: 48cqh; } .va .foe.f1 { --x: 29cqw; --b: 24cqh; --h: 40cqh; --d: -1.4s; }
+.vb .foe.f0 { --x: 15cqw; --b: 36cqh; --h: 46cqh; } .vb .foe.f1 { --x: 35cqw; --b: 30cqh; --h: 38cqh; --d: -1.4s; }
+.tall .foe.f0 { --x: 27cqw; --b: 52cqh; --h: 29cqh; } .tall .foe.f1 { --x: 73cqw; --b: 50cqh; --h: 24cqh; }
+
+/* ── Solar, big ── */
+.hero { position: absolute; z-index: 5; right: var(--hr); bottom: var(--hb); height: var(--hh); aspect-ratio: 534 / 532; transform-origin: 50% 92%; transition: transform .34s var(--swing); }
+.hero .fl { position: absolute; inset: 0; transition: transform .18s ease-out; }
+.hero img { width: 100%; height: 100%; object-fit: contain; animation: breath 3.4s ease-in-out infinite; transform-origin: 50% 95%; }
+@keyframes breath { 50% { transform: scale(1.012, .992); } }
+.va .hero { --hr: -7cqw; --hb: -12cqh; --hh: 100cqh; }
+.vb .hero { --hr: 13cqw; --hb: -10cqh; --hh: 96cqh; }
+.tall .hero { --hr: -17cqw; --hb: -4cqh; --hh: 62cqh; }
+.va .hero img { filter: drop-shadow(.45cqh 0 0 var(--red)) drop-shadow(-.45cqh 0 0 var(--red)) drop-shadow(0 .45cqh 0 var(--red)) drop-shadow(0 -.45cqh 0 var(--red)) drop-shadow(1.2cqh 1.2cqh 0 rgba(10, 3, 4, .85)); }
+.vb .hero img { filter: drop-shadow(-.5cqh -.2cqh 0 rgba(246, 225, 210, .55)) drop-shadow(0 0 2.4cqh rgba(255, 190, 160, .22)); }
+.hero.wind { transform: translateX(3cqw) scale(.97); }
+.hero.lunge { transform: translateX(var(--lx, -30cqw)) scale(1.05); transition: transform .17s cubic-bezier(.75, 0, .9, .45); }
+.hero.brace { transform: translateY(1.4cqh) scale(.97); }
+.hero.dip { transform: translateY(2cqh) rotate(-2.5deg); }
+.hero.reach { transform: translateX(-1.5cqw); }
+.hero.recoil { transform: translateX(2.5cqw) rotate(2deg); transition-duration: .12s; }
+.hero.run { transform: translateX(4cqw); }
+.hero.evoke { transform: scale(1.03); }
+.hero.flip .fl { transform: scaleX(-1); }
+.hero.smear img { filter: blur(1px) drop-shadow(-3cqw 0 0 rgba(215, 16, 44, .35)) drop-shadow(-6cqw 0 0 rgba(215, 16, 44, .18)); }
+.persona { position: absolute; z-index: 4; height: 92cqh; aspect-ratio: 1022 / 1538; right: 20cqw; bottom: 2cqh; opacity: 0; transform: translateY(18%) scale(.9);
+  transition: opacity .35s, transform .6s var(--spring); filter: drop-shadow(0 0 3cqh rgba(215, 16, 44, .75)) brightness(.95) contrast(1.1); pointer-events: none; }
+.persona img { width: 100%; height: 100%; object-fit: contain; }
+.persona.on { opacity: .96; transform: none; }
+.vb .persona { right: 36cqw; }
+.tall .persona { height: 52cqh; right: 30cqw; bottom: 22cqh; }
+
+/* ── Commands ── */
+.cmds { position: absolute; inset: 0; z-index: 8; pointer-events: none; transition: opacity .25s, transform .3s var(--swing); }
+.frame.busy .cmds, .frame.tgt .cmds { opacity: 0; transform: translateX(-3cqw); }
+.frame.tgt .cmds { opacity: .25; }
+.frame.busy .cmds .cmd, .frame.tgt .cmds .cmd { pointer-events: none; }
+.cmd { position: absolute; left: var(--x); top: var(--y); pointer-events: auto; cursor: pointer; transform: rotate(var(--r)); transition: transform .22s var(--spring); }
+.cmd .w { position: relative; display: inline-block; font: italic 900 calc(4.6 * var(--u))/1 var(--loud); letter-spacing: .02em; color: var(--bone); white-space: nowrap; }
+.cmd .w i { display: inline-block; font-style: normal; transform: translateY(var(--y)) rotate(var(--r)); font-size: calc(var(--s) * 1em); padding: 0 .02em; }
+.cmd .w i.inv { background: var(--bone); color: var(--ink); padding: 0 .08em; }
+.cmd .k { display: none; place-items: center; width: calc(3.6 * var(--u)); height: calc(3.6 * var(--u)); border-radius: 50%; background: var(--bone); color: var(--ink); border: .25cqh solid var(--ink);
+  font: italic 900 calc(1.9 * var(--u))/1 var(--loud); box-shadow: .3cqh .3cqh 0 var(--ink); flex: none; }
+.cmd .s { display: none; font: italic 600 calc(1.6 * var(--u))/1 var(--body); letter-spacing: .08em; color: var(--bone); white-space: nowrap; }
+
+/* A: the trimmed fan */
+.va .cmd { display: flex; align-items: center; gap: calc(.8 * var(--u)); }
+.va .cmd .pl { position: relative; padding: calc(.5 * var(--u)) calc(1.4 * var(--u)) calc(.4 * var(--u)) calc(1.1 * var(--u)); }
+.va .cmd .pl::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(10, 3, 4, .82); clip-path: polygon(4% 0, 100% 6%, 96% 100%, 0 92%); transition: background .15s; }
+.va .cmd .w { text-shadow: .25cqh .25cqh 0 var(--ink); }
+.va .cmd.on { transform: rotate(var(--r)) translateX(-1.6cqw) scale(1.28); z-index: 2; }
+.va .cmd.on .pl::before { background: var(--red); inset: -10% -6% -40% -4%; clip-path: polygon(3% 8%, 100% 0, 95% 76%, 60% 82%, 58% 100%, 50% 83%, 0 88%); box-shadow: none; }
+.va .cmd.on .pl::after { content: ""; position: absolute; inset: -18% -10% -48% -8%; z-index: -2; background: var(--ink); clip-path: polygon(3% 8%, 100% 0, 95% 76%, 60% 82%, 58% 100%, 50% 83%, 0 88%); transform: translate(.5cqh, .5cqh); }
+.va .cmd.on .w { color: var(--ink); text-shadow: none; }
+.va .cmd.on .w i.inv { background: var(--ink); color: var(--bone); }
+.va .cmd.on .k { display: grid; animation: pop .3s var(--spring); }
+.va .cmd.on .s { display: block; position: absolute; left: calc(1.2 * var(--u)); top: 100%; margin-top: calc(.2 * var(--u)); font-size: calc(1.25 * var(--u)); color: var(--ink); }
+@keyframes pop { from { transform: scale(.2) rotate(-40deg); } }
+
+/* B: P5X plates with lace edges */
+.vb .cmd { width: var(--pw, 23cqw); height: calc(7.2 * var(--u)); transform: none; display: flex; align-items: center; gap: calc(1 * var(--u)); padding: 0 calc(1.4 * var(--u)) calc(.5 * var(--u)) calc(2 * var(--u));
+  transition: transform .22s var(--spring), left .22s var(--spring); }
+.vb .cmd::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgba(10, 3, 4, .94), rgba(42, 5, 9, .92));
+  clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%);
+  -webkit-mask: linear-gradient(#000, #000) top / 100% calc(100% - .6 * var(--u)) no-repeat, radial-gradient(circle calc(.62 * var(--u)) at 50% 0, #000 96%, transparent) bottom / calc(1.3 * var(--u)) calc(.62 * var(--u)) repeat-x;
+  mask: linear-gradient(#000, #000) top / 100% calc(100% - .6 * var(--u)) no-repeat, radial-gradient(circle calc(.62 * var(--u)) at 50% 0, #000 96%, transparent) bottom / calc(1.3 * var(--u)) calc(.62 * var(--u)) repeat-x; }
+.vb .cmd::after { content: ""; position: absolute; left: 5%; right: 4%; top: 14%; bottom: 26%; z-index: -1; border-top: 1px dotted rgba(246, 239, 233, .3); border-bottom: 1px dotted rgba(246, 239, 233, .3); pointer-events: none; }
+.vb .cmd .w { font-size: calc(3.6 * var(--u)); letter-spacing: .04em; }
+.vb .cmd .w i { transform: none; font-size: 1em; }
+.vb .cmd .w i.b { font-size: 2.1em; line-height: .7; vertical-align: -.12em; margin-right: .03em; color: var(--c, var(--bone)); text-shadow: .2cqh .2cqh 0 var(--ink); }
+.vb .cmd .w i.inv { background: none; color: inherit; padding: 0 .02em; }
+.vb .cmd .s { display: block; margin-left: auto; align-self: flex-end; margin-bottom: calc(1.4 * var(--u)); font-size: calc(1.3 * var(--u)); color: var(--ash); }
+.vb .cmd .k { display: grid; width: calc(3 * var(--u)); height: calc(3 * var(--u)); font-size: calc(1.6 * var(--u)); }
+.vb .cmd.on { transform: translateX(-2.6cqw) scale(1.05); z-index: 2; }
+.vb .cmd.on::before { background: linear-gradient(100deg, var(--red), var(--crim)); }
+.vb .cmd.on .w { color: var(--ink); } .vb .cmd.on .w i.b { color: var(--bone); text-shadow: .3cqh .3cqh 0 var(--ink); }
+.vb .cmd.on .s { color: var(--ink); }
+.vb .cmd .burst { position: absolute; z-index: -2; left: -3.5cqw; top: 50%; width: calc(11 * var(--u)); height: calc(11 * var(--u)); transform: translateY(-50%) scale(0); background: var(--bone);
+  clip-path: polygon(50% 0, 58% 30%, 85% 12%, 70% 40%, 100% 45%, 72% 58%, 92% 85%, 60% 70%, 52% 100%, 42% 72%, 12% 90%, 28% 60%, 0 52%, 28% 40%, 10% 14%, 40% 30%); transition: transform .2s var(--spring); }
+.vb .cmd.on .burst { transform: translateY(-50%) scale(1) rotate(-12deg); }
+.vb .cmd.punch { animation: punch .32s var(--spring); }
+@keyframes punch { 30% { transform: translateX(-4cqw) scale(1.12); } }
+.tall.vb .cmd { --pw: 48cqw; }
+
+/* ── Party heads (black and white) ── */
+.heads { position: absolute; z-index: 9; left: 2cqw; bottom: calc(3 * var(--u)); display: flex; gap: calc(.5 * var(--u)); pointer-events: none; transition: opacity .3s; }
+.tall .heads { top: calc(2.2 * var(--u)); bottom: auto; left: 3cqw; }
+.hd { position: relative; width: calc(10.5 * var(--u)); height: calc(13.5 * var(--u)); transition: transform .3s var(--spring); }
+.hd:nth-child(even) { transform: rotate(4deg) translateY(calc(.8 * var(--u))); } .hd:nth-child(odd) { transform: rotate(-3deg); }
+.hd .slab { position: absolute; left: 6%; right: 2%; top: 4%; bottom: 30%; background: var(--crim); clip-path: polygon(8% 0, 100% 6%, 92% 100%, 0 94%); }
+.hd.now .slab { background: var(--red); }
+.hd .face { position: absolute; left: 0; right: 0; top: 0; height: 72%; overflow: hidden; clip-path: polygon(10% 4%, 96% 0, 100% 90%, 4% 100%); }
+.hd .face img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; transform: scale(1.3); transform-origin: 50% 18%;
+  filter: grayscale(1) contrast(2.1) brightness(1.12) drop-shadow(0 0 0 var(--ink)); }
+.hd .hp { position: absolute; left: 2%; right: 0; bottom: 6%; font: italic 900 calc(3.6 * var(--u))/1 var(--loud); color: var(--bone); text-shadow: .25cqh .25cqh 0 var(--ink), -.15cqh -.15cqh 0 var(--ink); letter-spacing: .02em; }
+.hd .bar { position: absolute; left: 4%; right: 6%; bottom: 0; height: calc(.7 * var(--u)); background: rgba(10, 3, 4, .85); transform: skewX(-20deg); }
+.hd .bar i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--p, 100%); background: var(--bone); transition: width .5s; }
+.hd .sp { position: absolute; left: 10%; right: 10%; bottom: calc(-.6 * var(--u)); height: calc(.35 * var(--u)); background: rgba(10, 3, 4, .85); transform: skewX(-20deg); }
+.hd .sp i { position: absolute; inset: 0; width: var(--q, 100%); background: var(--ash); }
+.vb .hd .bar { height: 2px; background: rgba(246, 239, 233, .2); transform: none; }
+.vb .hd .bar i { background: var(--red); box-shadow: 0 0 6px var(--red); }
+.vb .hd .bar i::after { content: ""; position: absolute; right: -3px; top: -3px; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+.vb .hd .slab { background: var(--blood); } .vb .hd.now .slab { background: var(--crim); }
+.hd.now { transform: scale(1.14) rotate(-3deg) translateY(calc(-.6 * var(--u))); z-index: 2; }
+.hd.low .hp { color: var(--red2); animation: beat 1s ease-in-out infinite; }
+.hd.low .bar i { background: var(--red); }
+.hd .crack { position: absolute; inset: 0 0 28% 0; opacity: 0; pointer-events: none; }
+.hd.low .crack { opacity: 1; }
+.hd .crack svg { width: 100%; height: 100%; fill: none; stroke: var(--bone); stroke-width: 1.4; }
+.hd.pick { transform: scale(1.3) translateY(calc(-2 * var(--u))) rotate(2deg); z-index: 3; }
+.hd .tag { position: absolute; left: 50%; bottom: 102%; padding: calc(.5 * var(--u)) calc(.9 * var(--u)) calc(.4 * var(--u)); transform: translateX(-30%) rotate(-4deg) scale(0); transform-origin: 0 100%; background: var(--bone); color: var(--ink);
+  font: italic 800 calc(1.5 * var(--u))/1.1 var(--loud); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; transition: transform .25s var(--spring); }
+.tall .hd .tag { bottom: auto; top: 104%; transform-origin: 0 0; }
+.hd.pick .tag { transform: translateX(-30%) rotate(-4deg) scale(1); }
+.hd.heal .face img { animation: healflash .7s; }
+@keyframes healflash { 30% { filter: grayscale(1) contrast(1.4) brightness(2); } }
+@keyframes beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.12); } 30% { transform: scale(1); } 45% { transform: scale(1.07); } }
+
+/* ── Navigator: silent until it matters ── */
+.nav { position: absolute; z-index: 12; left: 2cqw; top: calc(3 * var(--u)); display: flex; align-items: flex-start; gap: calc(.6 * var(--u)); max-width: 46cqw; pointer-events: none;
+  opacity: 0; transform: translateX(-4cqw); transition: opacity .25s, transform .35s var(--spring); }
+.nav.on { opacity: 1; transform: none; }
+.tall .nav { top: calc(19 * var(--u)); max-width: 92cqw; }
+.nav .nf { position: relative; flex: none; width: calc(10 * var(--u)); height: calc(10 * var(--u)); background: var(--red); clip-path: polygon(6% 0, 100% 8%, 92% 100%, 0 90%); }
+.nav .nf img { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: cover; object-position: 50% 12%; filter: grayscale(1) contrast(2) brightness(1.1); clip-path: polygon(6% 0, 100% 8%, 92% 100%, 0 90%); }
+.nav .nb { position: relative; margin-top: calc(1 * var(--u)); padding: calc(1.2 * var(--u)) calc(2 * var(--u)) calc(1.3 * var(--u)) calc(2.2 * var(--u)); background: var(--bone); color: var(--ink);
+  clip-path: polygon(0 10%, 4% 0, 30% 6%, 62% 0, 100% 4%, 98% 50%, 100% 96%, 66% 100%, 34% 94%, 6% 100%, 2% 60%, -2% 40%); }
+.nav .nb b { display: block; font: italic 900 calc(1.5 * var(--u))/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--crim); }
+.nav .nb p { margin: calc(.4 * var(--u)) 0 0; font: 600 calc(2.2 * var(--u))/1.25 var(--body); }
+.nav.trouble .nb { background: var(--red); color: var(--bone); } .nav.trouble .nb b { color: var(--ink); }
+.nav.trouble .nf { background: var(--bone); animation: beat 1s ease-in-out infinite; }
+
+/* ── Target: a heart pierced by a clock hand, on a red thread ── */
+.thread { position: absolute; inset: 0; z-index: 7; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.thread path { fill: none; stroke: var(--red); stroke-width: 2.2; stroke-linecap: round; filter: drop-shadow(0 0 3px rgba(215, 16, 44, .8)); stroke-dasharray: 2000; stroke-dashoffset: 2000; opacity: 0; transition: opacity .2s; }
+.thread path.on { opacity: 1; animation: draw .45s ease-out forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.mark { position: absolute; z-index: 10; width: calc(22 * var(--u)); height: calc(22 * var(--u)); transform: translate(-50%, -50%) scale(.3); opacity: 0; pointer-events: none;
+  transition: left .28s var(--swing), top .28s var(--swing), transform .3s var(--spring), opacity .2s; }
+.mark.on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.mark svg { width: 100%; height: 100%; overflow: visible; }
+.mark .ring { transform-origin: 50px 50px; animation: dspin 12s linear infinite; }
+.mark .ring circle { fill: none; stroke: var(--red); stroke-width: 1.2; stroke-dasharray: 2 4.1; }
+.mark .heart { fill: var(--crim); stroke: var(--bone); stroke-width: 2.2; transform-origin: 50px 55px; animation: hb 1.1s ease-in-out infinite; }
+@keyframes hb { 0%, 100% { transform: scale(1); } 14% { transform: scale(1.1); } 28% { transform: scale(1); } 42% { transform: scale(1.06); } }
+.mark .hand { fill: var(--bone); stroke: var(--ink); stroke-width: 1.2; }
+.mark .drip { fill: var(--red); animation: drip 2.2s ease-in infinite; }
+@keyframes drip { 0%, 40% { transform: translateY(0) scaleY(.6); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateY(12px) scaleY(1.2); opacity: 0; } }
+.mark .tagn { position: absolute; left: 50%; top: 96%; transform: translateX(-50%) rotate(-3deg); white-space: nowrap; padding: calc(.6 * var(--u)) calc(1.6 * var(--u)) calc(.9 * var(--u)); background: var(--ink); color: var(--bone);
+  font: italic 900 calc(2.3 * var(--u))/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; border-bottom: 2px solid var(--red); }
+.mark .tagn small { font: italic 700 .62em/1 var(--loud); color: var(--red2); margin-left: .6em; }
+.mark .tagn .wk { display: block; margin-top: calc(.5 * var(--u)); font: 600 calc(1.35 * var(--u))/1 var(--body); letter-spacing: .1em; color: var(--ash); }
+.mark .tagn .wk em { font-style: normal; color: var(--red2); }
+.mark .sk { position: absolute; left: 50%; bottom: 96%; transform: translateX(-50%) rotate(-2deg); white-space: nowrap; padding: calc(.4 * var(--u)) calc(1.2 * var(--u)); background: var(--red); color: var(--ink);
+  font: italic 900 calc(1.8 * var(--u))/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; }
+
+/* ── Effects ── */
+.fx { position: absolute; inset: 0; z-index: 14; pointer-events: none; overflow: hidden; }
+.shard { position: absolute; width: calc(var(--sz) * var(--u)); height: calc(var(--sz) * var(--u)); background: linear-gradient(135deg, rgba(246, 239, 233, .95), rgba(246, 239, 233, .25) 60%, rgba(215, 16, 44, .5));
+  clip-path: polygon(var(--p1), var(--p2), var(--p3)); animation: shard .8s cubic-bezier(.15, .7, .3, 1) forwards; }
+@keyframes shard { from { transform: translate(-50%, -50%) rotate(0) scale(.4); opacity: 1; } to { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--rot)) scale(1); opacity: 0; } }
+.cracks { position: absolute; z-index: 15; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
+.cracks.on { animation: crk .9s ease-out forwards; }
+.cracks path { fill: none; stroke: var(--bone); stroke-width: 1.6; }
+@keyframes crk { 0% { opacity: 1; } 60% { opacity: .9; } 100% { opacity: 0; } }
+.flash { position: absolute; inset: 0; z-index: 16; background: var(--bone); opacity: 0; pointer-events: none; }
+.flash.on { animation: flash .32s ease-out; }
+.flash.red { background: var(--red); }
+@keyframes flash { from { opacity: .85; } to { opacity: 0; } }
+.slash { position: absolute; width: calc(30 * var(--u)); height: calc(30 * var(--u)); transform: translate(-50%, -50%) rotate(var(--a, -28deg)); pointer-events: none; }
+.slash svg { width: 100%; height: 100%; overflow: visible; }
+.slash path { fill: var(--red); stroke: var(--bone); stroke-width: 1.2; transform-origin: 50% 50%; animation: sl .38s ease-out forwards; }
+@keyframes sl { 0% { transform: scaleX(0); opacity: 1; } 45% { transform: scaleX(1.1); opacity: 1; } 100% { transform: scaleX(1.2); opacity: 0; } }
+.orb { position: absolute; width: calc(7 * var(--u)); height: calc(7 * var(--u)); border-radius: 50%; transform: translate(-50%, -50%);
+  background: radial-gradient(circle, var(--ink) 30%, var(--crim) 55%, transparent 72%); box-shadow: 0 0 3cqh var(--red); transition: left .32s ease-in, top .32s ease-in; }
+.burst { position: absolute; width: calc(26 * var(--u)); height: calc(26 * var(--u)); transform: translate(-50%, -50%); pointer-events: none; animation: bst .5s ease-out forwards;
+  background: radial-gradient(circle, var(--ink) 20%, var(--crim) 38%, transparent 62%); clip-path: polygon(50% 0, 58% 34%, 92% 16%, 68% 44%, 100% 52%, 66% 60%, 84% 92%, 54% 68%, 44% 100%, 38% 66%, 8% 86%, 30% 56%, 0 44%, 32% 38%, 14% 8%, 44% 32%); }
+@keyframes bst { from { transform: translate(-50%, -50%) scale(.2) rotate(0); opacity: 1; } to { transform: translate(-50%, -50%) scale(1.2) rotate(30deg); opacity: 0; } }
+.vial { position: absolute; width: calc(6 * var(--u)); height: calc(9 * var(--u)); transform: translate(-50%, -50%); animation: vial 1s var(--swing) forwards; filter: drop-shadow(0 0 1.6cqh rgba(255, 200, 170, .6)); }
+.vial svg { width: 100%; height: 100%; }
+@keyframes vial { 0% { transform: translate(-50%, -10%) scale(.4); opacity: 0; } 30% { transform: translate(-50%, -70%) scale(1); opacity: 1; } 75% { transform: translate(-50%, -110%) scale(1.05) rotate(8deg); opacity: 1; } 100% { transform: translate(-50%, -140%) scale(1.4); opacity: 0; } }
+.shield { position: absolute; width: calc(48 * var(--u)); height: calc(48 * var(--u)); transform: translate(-50%, -50%) scale(.6); opacity: 0; animation: shield 1.3s var(--spring) forwards; }
+.shield svg { width: 100%; height: 100%; overflow: visible; }
+.shield circle { fill: rgba(246, 239, 233, .05); stroke: var(--bone); }
+@keyframes shield { 20% { transform: translate(-50%, -50%) scale(1); opacity: .95; } 80% { transform: translate(-50%, -50%) scale(1.02); opacity: .8; } 100% { transform: translate(-50%, -50%) scale(1.15); opacity: 0; } }
+.num { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font: italic 900 calc(6.6 * var(--u))/1 var(--loud); color: var(--bone); text-shadow: .35cqh .35cqh 0 var(--red), .7cqh .7cqh 0 var(--ink);
+  animation: num 1.1s var(--spring) forwards; }
+.num i { display: inline-block; font-style: normal; transform: rotate(var(--r)); }
+.num i:nth-child(2n) { background: var(--bone); color: var(--ink); text-shadow: none; padding: 0 .05em; }
+.num.heal { font-size: calc(4 * var(--u)); color: var(--bone); text-shadow: .3cqh .3cqh 0 var(--crim); }
+.num.heal i { background: none !important; color: var(--bone) !important; }
+@keyframes num { 0% { transform: translate(-50%, -20%) scale(2.2); opacity: 0; } 18% { transform: translate(-50%, -50%) scale(1); opacity: 1; } 80% { opacity: 1; } 100% { transform: translate(-50%, -110%); opacity: 0; } }
+.shake { animation: shake .3s; }
+@keyframes shake { 20% { transform: translate(-.6cqw, .4cqh); } 40% { transform: translate(.5cqw, -.5cqh); } 60% { transform: translate(-.3cqw, .3cqh); } 80% { transform: translate(.2cqw, 0); } }
+
+/* Big-moment words */
+.stamp { position: absolute; z-index: 18; left: 50%; top: 40%; transform: translate(-50%, -50%) rotate(-7deg); pointer-events: none; opacity: 0; text-align: center; }
+.stamp.on { animation: slam .32s var(--tick) forwards; }
+.stamp.off { opacity: 1; animation: unslam .3s ease-in forwards; }
+@keyframes slam { from { transform: translate(-50%, -50%) rotate(-24deg) scale(2.4); opacity: 0; } to { transform: translate(-50%, -50%) rotate(-7deg) scale(1); opacity: 1; } }
+@keyframes unslam { to { transform: translate(-30%, -50%) rotate(-7deg) scale(1.05); opacity: 0; } }
+.stamp .sw { display: inline-block; padding: calc(.6 * var(--u)) calc(2.4 * var(--u)) calc(.4 * var(--u)); background: var(--red); color: var(--ink); font: italic 900 calc(11 * var(--u))/1 var(--loud); letter-spacing: .02em;
+  clip-path: polygon(2% 8%, 100% 0, 97% 92%, 0 100%); box-shadow: none; }
+.stamp .sw i { display: inline-block; font-style: normal; transform: rotate(var(--r)) translateY(var(--y)); font-size: calc(var(--s) * 1em); }
+.stamp .sw i.inv { background: var(--ink); color: var(--bone); padding: 0 .06em; }
+.stamp .sub { display: block; margin-top: calc(.6 * var(--u)); font: italic 800 calc(2.4 * var(--u))/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--bone); text-shadow: .25cqh .25cqh 0 var(--ink); }
+.stamp.bone .sw { background: var(--bone); }
+.stamp.ink .sw { background: var(--ink); color: var(--bone); border: 2px solid var(--red); }
+
+/* All-Out prompt: the party's heads on a band */
+.ao { position: absolute; z-index: 17; left: -2cqw; right: -2cqw; top: 50%; padding: calc(1.6 * var(--u)) 6cqw; transform: translateY(-50%) rotate(-4deg) scaleY(0); background: var(--ink);
+  border-top: 3px solid var(--red); border-bottom: 3px solid var(--red); display: flex; align-items: center; gap: 2cqw; transition: transform .3s var(--tick); }
+.ao.on { transform: translateY(-50%) rotate(-4deg) scaleY(1); }
+.ao .row { display: flex; gap: .6cqw; flex: none; }
+.ao .row span { width: calc(10 * var(--u)); height: calc(11 * var(--u)); overflow: hidden; clip-path: polygon(8% 0, 100% 6%, 92% 100%, 0 94%); background: var(--red); }
+.ao .row img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; transform: scale(1.3); transform-origin: 50% 18%; filter: grayscale(1) contrast(2.1) brightness(1.1); }
+.ao h3 { margin: 0; font: italic 900 calc(6.4 * var(--u))/.9 var(--loud); text-transform: uppercase; color: var(--bone); }
+.ao h3 span { color: var(--red); }
+.ao .yn { margin-left: auto; display: flex; gap: 1cqw; }
+.ao button { padding: calc(.9 * var(--u)) calc(2 * var(--u)); background: var(--bone); color: var(--ink); font: italic 900 calc(2.4 * var(--u))/1 var(--loud); letter-spacing: .12em; text-transform: uppercase;
+  clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
+.ao button + button { background: var(--clot); color: var(--bone); }
+.ao button:hover, .ao button:focus-visible { background: var(--red); color: var(--ink); }
+.tall .ao { flex-wrap: wrap; justify-content: center; }
+.tall .ao .yn { margin: 0; }
+.sweep { position: absolute; z-index: 16; left: 50%; top: 50%; width: 140cqw; height: 1.4cqh; transform-origin: 0 50%; background: linear-gradient(90deg, var(--bone), var(--red) 30%, transparent);
+  animation: sweep .9s cubic-bezier(.5, 0, .3, 1) forwards; }
+@keyframes sweep { from { transform: rotate(-90deg); opacity: 1; } 90% { opacity: 1; } to { transform: rotate(270deg); opacity: 0; } }
+
+/* Danger: the edge bleeds and beats */
+.edge { position: absolute; inset: 0; z-index: 13; pointer-events: none; opacity: 0; transition: opacity .4s; box-shadow: inset 0 0 9cqh rgba(215, 16, 44, .7), inset 0 0 2cqh rgba(215, 16, 44, .9); }
+.frame.low .edge { opacity: 1; animation: edgebeat 1.05s ease-in-out infinite; }
+@keyframes edgebeat { 0%, 100% { opacity: .55; } 15% { opacity: 1; } 30% { opacity: .6; } 45% { opacity: .9; } }
+
+.hint { position: absolute; z-index: 11; font: 600 calc(1.45 * var(--u))/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--ash); white-space: nowrap; pointer-events: none; }
+.hint b { color: var(--bone); font-weight: 600; }
+.va .hint { left: 36cqw; bottom: calc(2.8 * var(--u)); }
+.vb .hint { right: 2.4cqw; bottom: calc(2.8 * var(--u)); }
+.tall .hint { display: none; }
+.turn { position: absolute; z-index: 11; padding: calc(.5 * var(--u)) calc(1.4 * var(--u)) calc(.4 * var(--u)); background: var(--bone); color: var(--ink); font: italic 900 calc(1.7 * var(--u))/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; transform: rotate(-4deg); pointer-events: none; transition: opacity .25s; }
+.va .turn { left: 41cqw; top: 12cqh; }
+.vb .turn { left: 72cqw; top: 26cqh; }
+.tall .turn { left: 4cqw; top: 46cqh; }
+.frame.busy .turn, .frame.tgt .turn { opacity: 0; }
+
+/* ── In the game: the real battle page in an iframe, 1440 px wide, scaled to the frame ── */
+.realwrap { position: absolute; inset: 0; z-index: 50; overflow: hidden; background: #07030a; display: none; }
+.realwrap iframe.real { position: absolute; left: 0; top: 0; width: 1440px; border: 0; display: block; transform-origin: 0 0; }
+.realwrap .msg { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; text-align: center; font: 600 15px/1.5 var(--body); color: var(--ash); }
+.frame.real > .realwrap { display: block; }
+.frame.real > :not(.realwrap) { visibility: hidden; }
+.realnote { display: none; margin: 10px 0 0; font-size: 14px; line-height: 1.45; color: #d9c9c3; max-width: 80ch; }
+.realnote.on { display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+  .glow, .dial .rays, .dial .mh, .mark .ring, .mark .heart, .hero img, .foe .im { animation: none !important; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 161 · battle</span>
+  <h1>The battle screen, <span>Equinox</span></h1>
+  <p>Royal's energy with fewer things on screen, dressed in Equinox: clock hands, red thread, cracked glass, candle light and lace. Solar is big, the party are black-and-white heads, the navigator only talks when it matters, and every command plays its own little action. Click a command (or use the arrow keys and Enter).</p>
+</header>
+<main class="wrap">
+  <div class="frame va" id="F" tabindex="0" aria-label="Battle screen. Arrow keys choose a command, Enter picks, Esc goes back.">
+    <img class="bgi" src="../../assets/femc/bg/eq-well-3.webp" alt="">
+    <i class="wash"></i><i class="glow g1"></i><i class="glow g2"></i>
+    <div class="dial" id="dial"></div>
+    <div class="cam" id="cam">
+      <div class="foes" id="foes"></div>
+      <div class="persona" id="per"><img alt="" src="../../assets/femc/equinox/art/personas/haenim-equinox.webp"></div>
+      <div class="hero" id="hero"><div class="fl"><img id="heroImg" alt="Solar" src="../../assets/femc/equinox/art/poses/solar-pose-0.webp"></div></div>
+    </div>
+    <svg class="thread" id="thread" aria-hidden="true"><path id="thr" d=""/></svg>
+    <div class="mark" id="mark" aria-hidden="true"></div>
+    <div class="cmds" id="cmds" role="menu" aria-label="Commands"></div>
+    <div class="turn" id="turn">Solar's turn</div>
+    <div class="heads" id="heads"></div>
+    <div class="nav" id="nav" aria-live="polite"><div class="nf"><img id="navImg" alt="" src="../../assets/femc/portraits/fuuka-equinox/serious.webp"></div><div class="nb"><b id="navName">Fuuka</b><p id="navText"></p></div></div>
+    <div class="fx" id="fx"></div>
+    <svg class="cracks" id="cracks" aria-hidden="true"></svg>
+    <div class="stamp" id="stamp"></div>
+    <div class="ao" id="ao"><div class="row" id="aoRow"></div><h3>All-Out <span>Attack?</span></h3><div class="yn"><button type="button" id="aoYes">Go! (Enter)</button><button type="button" id="aoNo">Not yet (Esc)</button></div></div>
+    <i class="flash" id="flash"></i>
+    <i class="edge"></i>
+    <i class="lace t"></i><i class="lace b"></i>
+    <i class="fil tl"></i><i class="fil tr"></i><i class="fil bl"></i><i class="fil br"></i>
+    <div class="hint" id="hint"></div>
+    <div class="realwrap" data-real></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cV"><span class="lbl">Look</span>
+    <button type="button" data-v="a" aria-pressed="true">A · P5 energy, trimmed</button><button type="button" data-v="b" aria-pressed="false">B · P5X plates, dressed up</button><button type="button" data-v="x" aria-pressed="false">In the game (today)</button></div>
+  <p class="realnote" id="realNote">This is the real battle page, not a copy: the game's own code and Equinox's own styles, run here in practice mode with the sound off. Nothing is saved, and your practice save isn't touched. To see today's fight screen, press <strong>Go down the Well</strong> and walk into a Shadow.</p>
+  <div class="ctrl" id="cTry"><span class="lbl">Try</span>
+    <button type="button" id="bTarget">Aim (target mode)</button><button type="button" id="bWeak">Hit a weakness</button><button type="button" id="bAll">Knock them all down</button><button type="button" id="bLow">Solar near death</button><button type="button" id="bHeal">Heal everyone</button><button type="button" id="bReset">Start over</button><button type="button" id="bNav">Navigator: Fuuka</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <ul>
+      <li><b class="opt">A</b><strong>P5 energy, trimmed.</strong> Royal's fan of big ransom-note words curls round Solar over one turning clock. Only the word you're on gets its red plate, its key and a little line under it; the rest are just words. Solar has the thick red outline. No turn strip, no enemy bar, no extra icons.</li>
+      <li><b class="opt">B</b><strong>P5X plates, dressed up.</strong> Phantom X's stacked plates on the right, each with a lace (scalloped) bottom edge, a dotted filigree line and a huge first letter. The plate you're on slides out red over a jagged pop. A great faint clock hangs behind the Shadows, and Solar is lit from the side like by a candle. HP is a red thread with a knot at the end.</li>
+      <li><b class="opt">+</b><strong>In both.</strong> The command says PERSONA. The party are black-and-white cut-out heads. The navigator stays quiet until a weakness is found, every Shadow is down, or someone is close to falling, and then gives a useful tip. Aiming puts a heart pierced by a clock hand on the Shadow, tied to Solar by a red thread, with its name and the weaknesses she's found. Every command plays an action: Attack winds up and lunges, Persona is the Evoker (glass shatters, Haenim rises), Guard braces behind a lace shield, Item reaches into her coat and lifts a bottle, Tactics turns to a teammate, Escape glances back (the clock rewinds, but the Well won't let go). The fighter art is today's, swapped and moved in code until the real animations are drawn.</li>
+      <li><b class="opt">×</b><strong>In the game.</strong> Today's real battle page with Equinox's look, loaded live. It needs the local server running.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Art each look would need</h2>
+    <p class="art"><strong>Both looks</strong></p>
+    <ul class="artlist">
+      <li>Battle figures for every fighter, big and full-body, with a short action for each command: attack (wind-up and lunge), Persona (Evoker to the temple), guard (brace), item (reach into the coat, hold up a bottle), tactics (turn to a teammate), escape (glance back), plus hurt, kneeling near death and victory. Solar first, then the other mains.</li>
+      <li>A black-and-white cut-out head for each fighter and each navigator (high contrast, like Persona 5).</li>
+      <li>The target mark: a heart pierced by a clock hand, with a ring of clock ticks.</li>
+      <li>Cracked glass pieces for the Evoker shatter and the WEAK moment.</li>
+      <li>A lace shield for Guard and a little gothic bottle for Item.</li>
+      <li>Lace edges and filigree corners for the screen frame.</li>
+    </ul>
+    <p class="art"><strong>Look A only</strong></p>
+    <ul class="artlist">
+      <li>The six command words as ransom-note lettering, and the red plate behind the picked one.</li>
+      <li>The clock burst that turns behind the fan.</li>
+    </ul>
+    <p class="art"><strong>Look B only</strong></p>
+    <ul class="artlist">
+      <li>Gothic command plates with lace bottom edges (plain and picked), and the jagged pop behind the picked one.</li>
+      <li>A great old clock face for behind the Shadows.</li>
+      <li>The red-thread HP line with its knot.</li>
+    </ul>
+    <p class="ask"><strong>For Kat:</strong> A or B? And is the navigator quiet enough, or should she also speak at the start of each fight?</p>
+  </div>
+</section>
+<style>
+.notes ul.artlist li { padding: 10px 14px; font-size: 15px; }
+</style>
+<script>
+(function () {
+  'use strict';
+  var F = document.getElementById('F'), $ = function (id) { return document.getElementById(id); };
+  var RM = matchMedia('(prefers-reduced-motion: reduce)');
+  var POSE = '../../assets/femc/equinox/art/poses/solar-', PT = '../../assets/femc/portraits/', SH = '../../assets/femc/battle/art/shadows/';
+  // Solar's Equinox fighter frames (battle.js: pose-0..5 = idle, Evoker raised, weapon attack, spell, hurt, victory; sheet 2 = more stances)
+  var FR = { idle: 'pose-0', evoke: 'pose-1', atk: 'pose-2', spell: 'pose-3', hurt: 'pose-4', win: 'pose-5',
+    show: 'pose2-0', brace: 'pose2-1', crouch: 'pose2-2', kneel: 'pose2-3', hunch: 'pose2-4', lunge: 'pose2-5' };
+  Object.keys(FR).forEach(function (k) { var im = new Image(); im.src = POSE + FR[k] + '.webp'; });
+
+  var CMDS = [
+    { k: 'attack', w: 'Attack', s: 'Strike with her glaive', key: 'A', c: 'var(--red2)' },
+    { k: 'persona', w: 'Persona', s: 'Haenim · Eiha', key: 'P', c: 'var(--red)' },
+    { k: 'guard', w: 'Guard', s: 'Brace for the next hit', key: 'G', c: 'var(--ash)' },
+    { k: 'item', w: 'Item', s: 'Something from her coat', key: 'I', c: 'var(--bone)' },
+    { k: 'tactics', w: 'Tactics', s: 'Turn to a teammate', key: 'T', c: 'var(--bone)' },
+    { k: 'escape', w: 'Escape', s: 'Run for the rope', key: 'E', c: 'var(--ash)' }
+  ];
+  var POS = {
+    a: [[41, 19, -9], [36.5, 30.5, -5], [35, 42, -1], [36.5, 53.5, 3], [40, 65, 7], [45, 76, 11]],
+    at: [[4, 59, -6], [3, 65.5, -3], [3, 72, 0], [4, 78.5, 3], [6, 85, 6], [9, 91, 9]],
+    b: [[70, 36], [71.3, 45.5], [72.6, 55], [73.9, 64.5], [75.2, 74], [76.5, 83.5]],
+    bt: [[3, 58], [4.2, 64.6], [5.4, 71.2], [6.6, 77.8], [7.8, 84.4], [9, 91]]
+  };
+  var PARTY = [
+    { id: 'solar', n: 'Solar', face: 'solar-equinox/serious', mhp: 182, msp: 96 },
+    { id: 'haechan', n: 'Haechan', face: 'haechan-equinox/smirk', mhp: 204, msp: 70, tac: 'Knock them down' },
+    { id: 'jungwon', n: 'Jungwon', face: 'jungwon-equinox/serious', mhp: 190, msp: 84, tac: 'Heal and support' },
+    { id: 'minji', n: 'Minji', face: 'minji-equinox/neutral', mhp: 160, msp: 110, tac: 'Full assault' }
+  ];
+  var FOES = [
+    { id: 'twelve', n: "Twelve O'Clock", lv: 14, img: 'sx-twelve-oclock', weak: 'persona', wn: 'Dark' },
+    { id: 'candle', n: 'Candle Mass', lv: 12, img: 'sx-candle-mass', weak: 'attack', wn: 'Slash' }
+  ];
+  var NAVS = {
+    fuuka: { n: 'Fuuka', face: 'fuuka-equinox/' },
+    chenle: { n: 'Chenle', face: 'chenle-equinox/' }
+  };
+  var navId = 'fuuka';
+
+  var st, timers = [];
+  function later(fn, ms) { var t = setTimeout(fn, RM.matches ? Math.min(ms, Math.max(60, ms * .5)) : ms); timers.push(t); return t; }
+  function clearLater() { timers.forEach(clearTimeout); timers = []; }
+  function fresh() {
+    st = { v: st ? st.v : 'a', sel: 0, mode: 'menu', tgt: 0, pending: null, tac: 0, low: false, saidWeak: {}, saidLow: false,
+      hp: {}, sp: {}, foes: FOES.map(function () { return { hp: 100, down: false, known: false, gone: false }; }) };
+    PARTY.forEach(function (p) { st.hp[p.id] = p.mhp; st.sp[p.id] = p.msp; });
+  }
+
+  /* ── Building ── */
+  function ransom(w) {
+    var S = [1, .8, .94, 1.06, .86, .98, .82], R = [-5, 4, -3, 6, -2, 5, -4], Y = [0, -.06, .05, -.03, .07, -.05, .03];
+    return w.toUpperCase().split('').map(function (c, i) {
+      var b = i === 0, inv = !b && (i + w.length) % 4 === 2;
+      return '<i class="' + (b ? 'b' : '') + (inv ? ' inv' : '') + '" style="--s:' + (b ? 1.38 : S[i % 7]) + ';--r:' + R[(i + w.length) % 7] + 'deg;--y:' + Y[i % 7] + 'em">' + (c === ' ' ? '&nbsp;' : c) + '</i>';
+    }).join('');
+  }
+  function buildDial() {
+    var t = '', i, a, r1, r2, x1, y1, x2, y2, rays = '';
+    for (i = 0; i < 60; i++) {
+      a = i * 6 * Math.PI / 180; r1 = i % 5 ? 64 : 58; r2 = 70;
+      x1 = (Math.sin(a) * r1).toFixed(1); y1 = (-Math.cos(a) * r1).toFixed(1); x2 = (Math.sin(a) * r2).toFixed(1); y2 = (-Math.cos(a) * r2).toFixed(1);
+      t += '<line class="tk' + (i % 5 ? '' : ' l') + '" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"/>';
+    }
+    var pts = [];
+    for (i = 0; i < 48; i++) { a = i * 7.5 * Math.PI / 180; var r = i % 2 ? 74 : (i % 4 ? 100 : 118); pts.push((Math.sin(a) * r).toFixed(1) + ',' + (-Math.cos(a) * r).toFixed(1)); }
+    rays = '<polygon class="rays" points="' + pts.join(' ') + '"/>';
+    $('dial').innerHTML = '<svg viewBox="-100 -100 200 200" aria-hidden="true">' + rays + '<circle class="face" r="72"/><circle class="face" r="50" stroke-dasharray="1 5"/>' + t +
+      '<line class="hh" x1="0" y1="6" x2="0" y2="-36"/><line class="mh" x1="0" y1="10" x2="0" y2="-60"/><circle class="hub" r="4"/></svg>';
+    var fil = '<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M2 58V20C2 9 9 2 20 2h38"/><path d="M8 58V24c0-9 6-16 16-16h34"/><path d="M14 30c0-10 6-16 16-16 6 0 10 4 10 9s-4 8-8 8-6-3-6-6"/><circle cx="8" cy="8" r="3"/><path d="M2 40c6 0 10 4 10 10M40 2c0 6 4 10 10 10"/></svg>';
+    Array.prototype.forEach.call(F.querySelectorAll('.fil'), function (el) { el.innerHTML = fil; });
+  }
+  function buildFoes() {
+    $('foes').innerHTML = FOES.map(function (f, i) {
+      return '<div class="foe f' + i + '" data-i="' + i + '"><div class="im"><img alt="' + f.n + '" src="' + SH + f.img + '.webp"></div></div>';
+    }).join('');
+    Array.prototype.forEach.call($('foes').children, function (el) {
+      el.addEventListener('click', function () {
+        var i = +el.dataset.i;
+        if (st.mode === 'target') { st.tgt = i; paintTarget(); confirmTarget(); }
+        else if (st.mode === 'menu' && !st.foes[i].gone) { st.sel = 0; paintCmds(); startTarget('attack', i); }
+      });
+    });
+  }
+  function foeEl(i) { return $('foes').children[i]; }
+  function paintFoes() {
+    st.foes.forEach(function (f, i) {
+      var el = foeEl(i); el.classList.toggle('down', f.down); el.classList.toggle('gone', f.gone);
+      var img = el.querySelector('img'), want = SH + FOES[i].img + (f.down ? '-pose-4' : '') + '.webp';
+      if (img.getAttribute('src') !== want) img.src = want;
+    });
+  }
+  function buildCmds() {
+    var tall = F.classList.contains('tall'), P = POS[st.v + (tall ? 't' : '')];
+    $('cmds').innerHTML = CMDS.map(function (c, i) {
+      var p = P[i], style = '--x:' + p[0] + 'cqw;--y:' + p[1] + 'cqh;--r:' + (p[2] || 0) + 'deg;--c:' + c.c;
+      var inner = st.v === 'a'
+        ? '<span class="pl"><span class="w">' + ransom(c.w) + '</span><span class="s">' + c.s + '</span></span><span class="k">' + c.key + '</span>'
+        : '<i class="burst"></i><span class="w">' + ransom(c.w) + '</span><span class="s">' + c.s + '</span><span class="k">' + c.key + '</span>';
+      return '<div class="cmd" role="menuitem" data-i="' + i + '" style="' + style + '">' + inner + '</div>';
+    }).join('');
+    Array.prototype.forEach.call($('cmds').children, function (el) {
+      var i = +el.dataset.i;
+      el.addEventListener('mouseenter', function () { if (st.mode === 'menu' && st.sel !== i) { st.sel = i; paintCmds(); } });
+      el.addEventListener('click', function () { if (st.mode !== 'menu') return; st.sel = i; paintCmds(); pick(); });
+    });
+    paintCmds();
+  }
+  function paintCmds() {
+    Array.prototype.forEach.call($('cmds').children, function (el, i) { el.classList.toggle('on', i === st.sel); el.setAttribute('aria-current', i === st.sel ? 'true' : 'false'); });
+  }
+  var CRACK = '<svg viewBox="0 0 40 40" preserveAspectRatio="none"><path d="M22 2l-4 12 7 5-9 9 3 10M18 14l-10 3M25 19l11-4M16 28l-9 6"/></svg>';
+  function buildHeads() {
+    $('heads').innerHTML = PARTY.map(function (p, i) {
+      return '<div class="hd' + (i === 0 ? ' now' : '') + '" data-id="' + p.id + '"><i class="slab"></i><div class="face"><img alt="' + p.n + '" src="' + PT + p.face + '.webp"></div>' +
+        '<span class="crack">' + CRACK + '</span><span class="hp"></span><span class="bar"><i></i></span><span class="sp"><i></i></span><span class="tag"></span></div>';
+    }).join('');
+    $('aoRow').innerHTML = PARTY.map(function (p) { return '<span><img alt="" src="' + PT + p.face + '.webp"></span>'; }).join('');
+    paintHeads();
+  }
+  function headEl(id) { return $('heads').querySelector('[data-id="' + id + '"]'); }
+  function paintHeads() {
+    PARTY.forEach(function (p) {
+      var el = headEl(p.id), hp = st.hp[p.id];
+      el.querySelector('.hp').textContent = hp;
+      el.style.setProperty('--p', Math.round(hp / p.mhp * 100) + '%'); el.style.setProperty('--q', Math.round(st.sp[p.id] / p.msp * 100) + '%');
+      el.classList.toggle('low', hp / p.mhp < .2);
+    });
+    F.classList.toggle('low', st.low);
+  }
+  var HEART = '<svg viewBox="0 0 100 100"><g class="ring"><circle cx="50" cy="50" r="47"/></g>' +
+    '<g class="ticks"></g>' +
+    '<path class="heart" d="M50 84C24 66 14 50 18 36c4-13 20-17 32-4 12-13 28-9 32 4 4 14-6 30-32 48z"/>' +
+    '<path class="drip" d="M50 84c-2 4-3 6 0 9 3-3 2-5 0-9z"/>' +
+    '<g class="hand"><path d="M13 87l4.5-4.5 2 2L15 89z"/><circle cx="24" cy="76" r="4.6" fill="none" stroke="#f6efe9" stroke-width="2.4"/><path d="M27.2 72.8L78 22l2 2-50.8 50.8z"/><path d="M88 12L72 20l8 8z"/><path d="M74 26c-3-1-5 1-4 4" fill="none" stroke="#f6efe9" stroke-width="1.6"/></g></svg>';
+  function buildMark() {
+    $('mark').innerHTML = HEART + '<span class="sk" id="mSk"></span><div class="tagn" id="mTag"></div>';
+    var g = $('mark').querySelector('.ticks'), t = '';
+    for (var i = 0; i < 12; i++) { var a = i * 30 * Math.PI / 180; t += '<line x1="' + (50 + Math.sin(a) * 41).toFixed(1) + '" y1="' + (50 - Math.cos(a) * 41).toFixed(1) + '" x2="' + (50 + Math.sin(a) * (i % 3 ? 45 : 49)).toFixed(1) + '" y2="' + (50 - Math.cos(a) * (i % 3 ? 45 : 49)).toFixed(1) + '" stroke="#d7102c" stroke-width="' + (i % 3 ? 1.2 : 2.4) + '"/>'; }
+    g.innerHTML = t;
+  }
+
+  /* ── Geometry (frame pixels) ── */
+  function rel(el, fx, fy) {
+    var r = el.getBoundingClientRect(), f = F.getBoundingClientRect();
+    return { x: r.left - f.left + r.width * fx, y: r.top - f.top + r.height * fy, w: r.width, h: r.height };
+  }
+  function foePt(i) { return rel(foeEl(i), .5, .48); }
+  function heroPt(fx, fy) { return rel($('hero'), fx, fy); }
+  function handPt() { return st.v === 'b' || F.classList.contains('tall') ? heroPt(.3, .42) : heroPt(.32, .42); }
+
+  /* ── Hero ── */
+  function frame(k) { $('heroImg').src = POSE + FR[k] + '.webp'; }
+  function idleFrame() { frame(st.low ? 'kneel' : 'idle'); }
+  function heroCls(c) { $('hero').className = 'hero' + (c ? ' ' + c : ''); }
+
+  /* ── Effects ── */
+  function fxAdd(html, x, y, ms, cls) {
+    var d = document.createElement('div'); d.className = cls || ''; d.style.left = x + 'px'; d.style.top = y + 'px'; d.innerHTML = html || '';
+    $('fx').appendChild(d); later(function () { if (d.parentNode) d.parentNode.removeChild(d); }, ms || 1200); return d;
+  }
+  function flash(red) { var f = $('flash'); f.className = 'flash'; void f.offsetWidth; f.className = 'flash on' + (red ? ' red' : ''); }
+  function shake() { if (RM.matches) return; var c = $('cam'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); later(function () { c.classList.remove('shake'); }, 320); }
+  function num(n, x, y, heal) {
+    var s = (heal ? '+' : '') + n, h = s.split('').map(function (c, i) { return '<i style="--r:' + [-6, 5, -3, 7, -4][i % 5] + 'deg">' + c + '</i>'; }).join('');
+    fxAdd(h, x, y, 1150, 'num' + (heal ? ' heal' : ''));
+  }
+  function slash(x, y, a) { fxAdd('<svg viewBox="0 0 100 100"><path d="M2 54C30 40 70 38 98 46 70 46 34 50 2 54z"/></svg>', x, y, 450, 'slash').style.setProperty('--a', a + 'deg'); }
+  function burst(x, y) { fxAdd('', x, y, 520, 'burst'); }
+  function shards(x, y) {
+    if (RM.matches) return;
+    for (var i = 0; i < 18; i++) {
+      var a = Math.random() * Math.PI * 2, d = 80 + Math.random() * 220, sz = 2 + Math.random() * 5;
+      var p = function () { return Math.round(Math.random() * 100) + '% ' + Math.round(Math.random() * 100) + '%'; };
+      var el = fxAdd('', x, y, 900, 'shard');
+      el.style.cssText += ';--sz:' + sz.toFixed(1) + ';--dx:' + Math.round(Math.cos(a) * d) + 'px;--dy:' + Math.round(Math.sin(a) * d) + 'px;--rot:' + Math.round(Math.random() * 540 - 270) + 'deg;--p1:' + p() + ';--p2:' + p() + ';--p3:' + p();
+    }
+  }
+  function cracks(x, y) {
+    var W = F.clientWidth, H = F.clientHeight, c = $('cracks'), d = '';
+    c.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    for (var i = 0; i < 9; i++) {
+      var a = i / 9 * Math.PI * 2 + Math.random() * .4, px = x, py = y, seg = 'M' + x.toFixed(0) + ' ' + y.toFixed(0);
+      for (var j = 0; j < 4; j++) { var L = (30 + Math.random() * 60) * (W / 900); a += Math.random() * .5 - .25; px += Math.cos(a) * L; py += Math.sin(a) * L; seg += 'L' + px.toFixed(0) + ' ' + py.toFixed(0); }
+      d += seg;
+    }
+    c.innerHTML = '<path d="' + d + '"/><circle cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" r="' + (W / 90).toFixed(0) + '" fill="none" stroke="#f6efe9" stroke-width="1.4"/>';
+    c.classList.remove('on'); void c.getBoundingClientRect(); c.classList.add('on');
+  }
+  function stamp(word, sub, cls, ms) {
+    var s = $('stamp');
+    s.className = 'stamp' + (cls ? ' ' + cls : ''); s.innerHTML = '<span class="sw">' + ransom(word) + '</span>' + (sub ? '<span class="sub">' + sub + '</span>' : '');
+    void s.offsetWidth; s.classList.add('on');
+    later(function () { s.className = 'stamp off' + (cls ? ' ' + cls : ''); }, ms || 1000);
+  }
+
+  /* ── Navigator: only at big moments or when someone is in trouble ── */
+  var navT = null;
+  function nav(text, mood, trouble, ms) {
+    var n = NAVS[navId];
+    $('navImg').src = PT + n.face + (mood || 'serious') + '.webp'; $('navName').textContent = n.n; $('navText').textContent = text;
+    $('nav').className = 'nav on' + (trouble ? ' trouble' : '');
+    clearTimeout(navT); navT = setTimeout(function () { $('nav').className = 'nav' + (trouble ? ' trouble' : ''); }, ms || 4600);
+  }
+  function hush() { clearTimeout(navT); $('nav').className = 'nav'; }
+
+  /* ── Hints ── */
+  function hint() {
+    var h = st.mode === 'target' ? '<b>← →</b> choose · <b>Enter</b> confirm · <b>Esc</b> back'
+      : st.mode === 'ao' ? '<b>Enter</b> all-out · <b>Esc</b> not yet'
+      : st.mode === 'menu' ? '<b>↑ ↓</b> choose · <b>Enter</b> pick · or click' : '';
+    $('hint').innerHTML = h;
+    F.classList.toggle('busy', st.mode === 'busy' || st.mode === 'ao' || st.mode === 'over');
+    F.classList.toggle('tgt', st.mode === 'target');
+  }
+
+  /* ── Target mode ── */
+  function startTarget(kind, i) {
+    st.mode = 'target'; st.pending = kind;
+    if (i != null) st.tgt = i;
+    if (st.foes[st.tgt].gone) st.tgt = st.foes.findIndex(function (f) { return !f.gone; });
+    paintTarget(); hint();
+  }
+  function paintTarget() {
+    var m = $('mark'), path = $('thr');
+    if (st.mode !== 'target') { m.classList.remove('on'); path.classList.remove('on'); return; }
+    var p = foePt(st.tgt), f = FOES[st.tgt], s = st.foes[st.tgt];
+    m.style.left = p.x + 'px'; m.style.top = p.y + 'px'; m.classList.add('on');
+    $('mSk').textContent = st.pending === 'persona' ? 'Eiha · Dark' : st.pending === 'attack' ? 'Attack · Slash' : 'Look';
+    $('mTag').innerHTML = f.n + '<small>Lv ' + f.lv + '</small><span class="wk">Weak to: ' + (s.known ? '<em>' + f.wn + '</em>' : '? ? ?') + '</span>';
+    var h = handPt(), W = F.clientWidth, H = F.clientHeight, mx = (h.x + p.x) / 2, my = Math.max(h.y, p.y) + H * .08;
+    $('thread').setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    var d = 'M' + h.x.toFixed(0) + ' ' + h.y.toFixed(0) + 'Q' + mx.toFixed(0) + ' ' + my.toFixed(0) + ' ' + p.x.toFixed(0) + ' ' + p.y.toFixed(0);
+    if (path.getAttribute('d') !== d) { path.setAttribute('d', d); path.classList.remove('on'); void path.getBoundingClientRect(); path.classList.add('on'); }
+    frame(st.pending === 'persona' ? 'evoke' : st.pending === 'attack' ? 'atk' : st.low ? 'kneel' : 'idle');
+  }
+  function moveTarget(dir) {
+    var n = st.foes.length, i = st.tgt;
+    for (var k = 0; k < n; k++) { i = (i + dir + n) % n; if (!st.foes[i].gone) break; }
+    st.tgt = i; paintTarget();
+  }
+  function endTarget() { st.mode = 'menu'; $('mark').classList.remove('on'); $('thr').classList.remove('on'); idleFrame(); hint(); }
+  function confirmTarget() {
+    var kind = st.pending, i = st.tgt;
+    $('mark').classList.remove('on'); $('thr').classList.remove('on');
+    if (kind === 'look' || !kind) { endTarget(); return; }
+    act(kind, i);
+  }
+
+  /* ── Picking a command ── */
+  function pick() {
+    if (st.mode !== 'menu') return;
+    var c = CMDS[st.sel];
+    if (st.v === 'b') { var el = $('cmds').children[st.sel]; el.classList.remove('punch'); void el.offsetWidth; el.classList.add('punch'); }
+    if (c.k === 'attack' || c.k === 'persona') { startTarget(c.k); return; }
+    act(c.k);
+  }
+  function busy() { st.mode = 'busy'; hint(); }
+  function done() {
+    heroCls(''); idleFrame(); F.classList.remove('dim'); $('cam').classList.remove('zoom'); $('per').classList.remove('on');
+    Array.prototype.forEach.call($('heads').children, function (h) { h.classList.remove('pick'); });
+    if (st.foes.every(function (f) { return f.down || f.gone; }) && st.foes.some(function (f) { return !f.gone; })) { allDown(); return; }
+    st.mode = 'menu'; hint();
+  }
+
+  /* ── Actions (each one is the command's little animation) ── */
+  function hitFoe(i, dmg, kind) {
+    var f = st.foes[i], el = foeEl(i), p = foePt(i), weak = FOES[i].weak === kind && !f.down;
+    el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); later(function () { el.classList.remove('hit'); }, 450);
+    shake();
+    if (weak) dmg = Math.round(dmg * 1.6);
+    f.hp = Math.max(8, f.hp - Math.round(dmg / 4));
+    num(dmg, p.x, p.y - p.h * .2);
+    if (weak) {
+      var first = !f.known; f.known = true; f.down = true; paintFoes();
+      later(function () { cracks(p.x, p.y); flash(true); stamp('Weak', '1 more', '', 1100); }, 260);
+      if (first && !st.saidWeak[i]) {
+        st.saidWeak[i] = true;
+        var others = st.foes.some(function (o, j) { return j !== i && !o.down && !o.gone; });
+        later(function () {
+          nav(FOES[i].wn + ' is its weak point! It’s down, so you get one more move.' + (others ? ' Find the other one’s weakness too.' : ''), 'surprised');
+        }, 700);
+      }
+      return 1300;
+    }
+    return 600;
+  }
+  function act(kind, i) {
+    busy(); hush();
+    var h, p, back;
+    if (kind === 'attack') {
+      // wind-up (glaive drawn back), then the lunge across the field, slash, and back
+      p = foePt(i); h = heroPt(.55, .5);
+      heroCls('wind'); frame('atk');
+      later(function () {
+        frame('lunge'); $('hero').style.setProperty('--lx', RM.matches ? '0px' : Math.round(p.x - h.x + p.w * .45) + 'px'); heroCls('lunge smear');
+      }, 300);
+      later(function () {
+        slash(p.x, p.y, -24); later(function () { slash(p.x, p.y, 20); }, 90); flash();
+        back = hitFoe(i, 64 + Math.round(Math.random() * 18), 'attack');
+        heroCls('lunge');
+        later(function () { heroCls(''); frame('atk'); }, 260);
+        later(done, 260 + back);
+      }, 500);
+    } else if (kind === 'persona') {
+      // the Evoker: gun to the temple, the camera leans in, glass shatters, Haenim rises, Eiha flies
+      heroCls('evoke'); frame('evoke'); F.classList.add('dim'); $('cam').classList.add('zoom');
+      later(function () {
+        var t = heroPt(.42, .2); flash(); cracks(t.x, t.y); shards(t.x, t.y); stamp('Haenim', '', 'ink', 750);
+        $('per').classList.add('on');
+      }, 650);
+      later(function () { $('cam').classList.remove('zoom'); frame('spell'); heroCls('reach'); }, 1500);
+      later(function () {
+        var s = handPt(); p = foePt(i);
+        var o = fxAdd('', s.x, s.y, 600, 'orb');
+        requestAnimationFrame(function () { o.style.left = p.x + 'px'; o.style.top = p.y + 'px'; });
+      }, 1650);
+      later(function () { p = foePt(i); burst(p.x, p.y); back = hitFoe(i, 88 + Math.round(Math.random() * 14), 'persona'); later(done, back); }, 2000);
+    } else if (kind === 'guard') {
+      heroCls('brace'); frame('brace');
+      later(function () {
+        h = heroPt(.52, .52);
+        var sc = '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" stroke-width="1.6"/><circle cx="50" cy="50" r="38" stroke-width=".8" stroke-dasharray="1 3"/>';
+        for (var k = 0; k < 24; k++) { var a = k * 15 * Math.PI / 180; sc += '<circle cx="' + (50 + Math.sin(a) * 47).toFixed(1) + '" cy="' + (50 - Math.cos(a) * 47).toFixed(1) + '" r="3" stroke-width="1" fill="none"/>'; }
+        fxAdd(sc + '</svg>', h.x, h.y, 1350, 'shield');
+      }, 140);
+      later(function () { stamp('Guard', '', 'bone', 700); }, 260);
+      later(done, 1500);
+    } else if (kind === 'item') {
+      // reaches into her coat, then holds a bottle up; it heals the one in the most trouble
+      heroCls('dip'); frame('hunch');
+      later(function () { heroCls('reach'); frame('show'); }, 520);
+      later(function () {
+        var s = heroPt(.31, .36);
+        fxAdd('<svg viewBox="0 0 30 46"><path d="M11 2h8v5h-8z" fill="#4a0a12"/><path d="M12 7h6v7c6 2 10 8 10 15 0 9-6 15-13 15S2 38 2 29c0-7 4-13 10-15z" fill="rgba(246,239,233,.25)" stroke="#f6efe9" stroke-width="1.4"/><path d="M4 30c0 7 5 12 11 12s11-5 11-12c-4 2-8-2-11 0s-7 2-11 0z" fill="#d7102c"/><path d="M9 20c-2 2-3 5-3 8" stroke="#f6efe9" stroke-width="1.2" fill="none"/></svg>', s.x, s.y, 1050, 'vial');
+      }, 600);
+      later(function () {
+        var who = PARTY.slice().sort(function (a, b) { return st.hp[a.id] / a.mhp - st.hp[b.id] / b.mhp; })[0];
+        var gain = Math.min(who.mhp - st.hp[who.id], 120) || 60;
+        st.hp[who.id] = Math.min(who.mhp, st.hp[who.id] + gain);
+        if (who.id === 'solar' && st.hp.solar / who.mhp >= .2) st.low = false;
+        paintHeads(); var hd = headEl(who.id); hd.classList.add('heal'); later(function () { hd.classList.remove('heal'); }, 700);
+        var q = rel(hd, .5, .3); num(gain, q.x, q.y, true);
+      }, 1350);
+      later(done, 1900);
+    } else if (kind === 'tactics') {
+      // she turns to a teammate and calls the plan; their head steps forward with it
+      var mate = PARTY[1 + st.tac % 3]; st.tac++;
+      heroCls('reach'); frame('spell');
+      later(function () {
+        var hd = headEl(mate.id); hd.querySelector('.tag').textContent = mate.n + ': ' + mate.tac; hd.classList.add('pick');
+        var a = handPt(), b = rel(hd, .5, .4), W = F.clientWidth, H = F.clientHeight;
+        $('thread').setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        var path = $('thr'); path.setAttribute('d', 'M' + a.x.toFixed(0) + ' ' + a.y.toFixed(0) + 'Q' + ((a.x + b.x) / 2).toFixed(0) + ' ' + (Math.max(a.y, b.y) + H * .06).toFixed(0) + ' ' + b.x.toFixed(0) + ' ' + b.y.toFixed(0));
+        path.classList.remove('on'); void path.getBoundingClientRect(); path.classList.add('on');
+      }, 260);
+      later(function () { $('thr').classList.remove('on'); }, 1700);
+      later(done, 1900);
+    } else if (kind === 'escape') {
+      // a glance back over the rope, the clock tries to wind back, and the Well holds on
+      heroCls('flip'); frame('idle');
+      later(function () { heroCls('flip run'); frame('crouch'); $('dial').classList.add('rewind'); }, 480);
+      later(function () { stamp('No way out', 'the Well won’t let go', 'ink', 1000); shake(); }, 1050);
+      later(function () { $('dial').classList.remove('rewind'); heroCls(''); }, 1900);
+      later(done, 2150);
+    }
+  }
+
+  /* ── Big moments ── */
+  function allDown() {
+    st.mode = 'ao'; hint();
+    stamp('All down', '', 'bone', 900);
+    later(function () { nav('They’re all down! Now’s your chance: All-Out Attack!', 'happy'); $('ao').classList.add('on'); }, 700);
+  }
+  function allOut(go) {
+    $('ao').classList.remove('on');
+    if (!go) { st.mode = 'menu'; hint(); hush(); return; }
+    busy(); hush(); frame('lunge'); heroCls('wind');
+    var n = 0, live = st.foes.map(function (f, i) { return i; }).filter(function (i) { return !st.foes[i].gone; });
+    (function strike() {
+      if (n >= 7) return;
+      var i = live[n % live.length], p = foePt(i);
+      slash(p.x + (Math.random() - .5) * p.w * .4, p.y + (Math.random() - .5) * p.h * .3, Math.round(Math.random() * 140 - 70));
+      var el = foeEl(i); el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit');
+      if (n % 2) flash(true); shake(); n++; later(strike, 150);
+    })();
+    later(function () { var sw = fxAdd('', F.clientWidth / 2, F.clientHeight / 2, 950, 'sweep'); sw.style.left = '50%'; sw.style.top = '50%'; }, 1150);
+    later(function () { st.foes.forEach(function (f) { f.gone = true; }); paintFoes(); flash(); }, 1700);
+    later(function () { heroCls(''); frame('win'); st.mode = 'over'; hint(); stamp('Victory', 'the hands move again', '', 2600); }, 2000);
+  }
+
+  /* ── Try buttons ── */
+  function ready() { return st.mode === 'menu' || st.mode === 'target'; }
+  $('bTarget').addEventListener('click', function () { if (st.mode === 'menu') startTarget('look'); F.focus(); });
+  $('bWeak').addEventListener('click', function () {
+    if (!ready()) return;
+    if (st.mode === 'target') endTarget();
+    var i = st.foes.findIndex(function (f) { return !f.down && !f.gone; });
+    if (i < 0) { reset(); i = 0; }
+    st.tgt = i; act(FOES[i].weak, i); F.focus();
+  });
+  $('bAll').addEventListener('click', function () {
+    if (!ready()) return;
+    if (st.mode === 'target') endTarget();
+    if (st.foes.every(function (f) { return f.gone; })) reset();
+    st.foes.forEach(function (f) { f.down = true; f.known = true; }); paintFoes(); flash(true); shake();
+    allDown(); F.focus();
+  });
+  $('bLow').addEventListener('click', function () {
+    if (!ready()) return;
+    if (st.mode === 'target') endTarget();
+    busy(); hush();
+    var h = heroPt(.5, .35); frame('hurt'); heroCls('recoil'); flash(true); shake(); num(st.hp.solar - 11, h.x, h.y);
+    st.hp.solar = 11; st.low = true; paintHeads();
+    later(function () { heroCls(''); frame('kneel'); }, 420);
+    later(function () {
+      st.mode = 'menu'; hint();
+      nav('Solar, you’re nearly down! Use an Item to heal now, or Guard so the next hit lands soft.', 'surprised', true, 6000);
+    }, 700);
+    F.focus();
+  });
+  $('bHeal').addEventListener('click', function () {
+    if (!ready()) return;
+    PARTY.forEach(function (p) { st.hp[p.id] = p.mhp; st.sp[p.id] = p.msp; var hd = headEl(p.id); hd.classList.add('heal'); later(function () { hd.classList.remove('heal'); }, 700); });
+    st.low = false; paintHeads(); if (st.mode === 'menu') idleFrame(); hush(); F.focus();
+  });
+  $('bReset').addEventListener('click', function () { reset(); F.focus(); });
+  $('bNav').addEventListener('click', function () { navId = navId === 'fuuka' ? 'chenle' : 'fuuka'; this.textContent = 'Navigator: ' + NAVS[navId].n; $('navImg').src = PT + NAVS[navId].face + 'serious.webp'; });
+  $('aoYes').addEventListener('click', function () { if (st.mode === 'ao') allOut(true); });
+  $('aoNo').addEventListener('click', function () { if (st.mode === 'ao') allOut(false); });
+
+  /* ── Keys ── */
+  F.addEventListener('keydown', function (e) {
+    if (F.classList.contains('real')) return;
+    var k = e.key, used = true;
+    if (st.mode === 'menu') {
+      if (k === 'ArrowUp' || k === 'w' || k === 'W') { st.sel = (st.sel + CMDS.length - 1) % CMDS.length; paintCmds(); }
+      else if (k === 'ArrowDown' || k === 's' || k === 'S') { st.sel = (st.sel + 1) % CMDS.length; paintCmds(); }
+      else if (k === 'Enter' || k === ' ') pick();
+      else {
+        var j = CMDS.findIndex(function (c) { return c.key === k.toUpperCase(); });
+        if (j >= 0) { st.sel = j; paintCmds(); pick(); } else used = false;
+      }
+    } else if (st.mode === 'target') {
+      if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'a') moveTarget(-1);
+      else if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'd') moveTarget(1);
+      else if (k === 'Enter' || k === ' ') confirmTarget();
+      else if (k === 'Escape' || k === 'Backspace') endTarget();
+      else used = false;
+    } else if (st.mode === 'ao') {
+      if (k === 'Enter' || k === ' ') allOut(true); else if (k === 'Escape') allOut(false); else used = false;
+    } else if (st.mode === 'over' && (k === 'Enter' || k === ' ')) reset();
+    else used = false;
+    if (used) e.preventDefault();
+  });
+  F.addEventListener('click', function (e) { if (st.mode === 'over' && !e.target.closest('button')) reset(); });
+
+  /* ── Variant and layout ── */
+  function layout() {
+    var tall = F.clientWidth / F.clientHeight < 1.2;
+    if (tall !== F.classList.contains('tall')) { F.classList.toggle('tall', tall); buildCmds(); }
+    if (st.mode === 'target') paintTarget();
+    realFit();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#cV button'), function (b) {
+    b.addEventListener('click', function () {
+      var v = b.dataset.v;
+      Array.prototype.forEach.call(document.querySelectorAll('#cV button'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      var real = v === 'x';
+      F.classList.toggle('real', real); $('realNote').classList.toggle('on', real); $('cTry').style.display = real ? 'none' : '';
+      if (real) { realOpen(); return; }
+      F.classList.remove('va', 'vb'); F.classList.add('v' + v); st.v = v; buildCmds();
+      if (st.mode === 'target') paintTarget();
+      F.focus();
+    });
+  });
+
+  function reset() {
+    clearLater(); hush(); fresh();
+    var keepV = document.querySelector('#cV button[aria-pressed="true"]').dataset.v; st.v = keepV === 'x' ? (F.classList.contains('vb') ? 'b' : 'a') : keepV;
+    $('ao').classList.remove('on'); $('stamp').className = 'stamp'; $('fx').innerHTML = ''; $('mark').classList.remove('on'); $('thr').classList.remove('on');
+    F.classList.remove('dim', 'low'); $('cam').classList.remove('zoom'); $('per').classList.remove('on'); $('dial').classList.remove('rewind');
+    heroCls(''); buildFoes(); paintFoes(); buildHeads(); buildCmds(); idleFrame(); hint();
+  }
+
+  /* ── In the game: the real battle page (femc-battle.html), fetched and run in an iframe (srcdoc) with this page as its
+     Equinox parent (equinox/config.js above), so its own head script loads the Equinox stylesheets and scripts exactly as in
+     femc-equinox-game.html. It runs as practice mode. SHIM runs first inside the frame: localStorage writes stay in memory
+     (the practice save 'kg-femc-battle-proto' and every other battle key read as empty, so Kat's save is never read or
+     changed), audio is silenced and links out are blocked. ── */
+  var REAL_W = 1440, realFrame = null, realBusy = false;
+  function SHIM() {
+    try {
+      var mem = {}, SP = Storage.prototype, g = SP.getItem, s = SP.setItem, r = SP.removeItem, ls = window.localStorage;
+      SP.setItem = function (k, v) { if (this === ls) { mem[k] = String(v); return; } return s.call(this, k, v); };
+      SP.getItem = function (k) { if (this === ls) { if (Object.prototype.hasOwnProperty.call(mem, k)) return mem[k]; if (/^kg-femc-battle/.test(k)) return null; return g.call(this, k); } return g.call(this, k); };
+      SP.removeItem = function (k) { if (this === ls) { delete mem[k]; return; } return r.call(this, k); };
+    } catch (e) {}
+    try { var pl = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { this.muted = true; this.volume = 0; return pl.call(this); }; } catch (e) {}
+    try { window.AudioContext = undefined; window.webkitAudioContext = undefined; } catch (e) {}
+    document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href]'); if (a) e.preventDefault(); }, true);
+  }
+  function realFit() {
+    if (!realFrame) return;
+    var w = F.clientWidth, h = F.clientHeight, k = w / REAL_W;
+    realFrame.style.height = Math.round(h / k) + 'px'; realFrame.style.transform = 'scale(' + k + ')';
+  }
+  function realOpen() {
+    if (realFrame || realBusy) return;
+    var wrap = F.querySelector('[data-real]');
+    if (!window.FEMC_GAME_CONFIG || window.FEMC_GAME_CONFIG.id !== 'equinox') { wrap.innerHTML = '<p class="msg">Equinox’s settings (config.js) didn’t load, so the real page can’t be shown in its Equinox look.</p>'; return; }
+    realBusy = true; wrap.innerHTML = '<p class="msg">Loading the real battle page…</p>';
+    fetch('../../femc-battle.html', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (html) {
+      var head = '<base href="../../"><script>(' + SHIM.toString() + ')();<\/script>';
+      html = html.replace(/<head>/i, '<head>' + head);
+      realFrame = document.createElement('iframe');
+      realFrame.className = 'real'; realFrame.title = 'Today’s Equinox battle page (the game’s own code, practice mode)';
+      realFrame.srcdoc = html; wrap.innerHTML = ''; wrap.appendChild(realFrame); realFit(); realBusy = false;
+    }).catch(function () {
+      realBusy = false;
+      wrap.innerHTML = '<p class="msg">The real battle page couldn’t load here. Open this demo through the local server (http://localhost:8000/p3solstice/…) and try again.</p>';
+    });
+  }
+
+  if (window.ResizeObserver) new ResizeObserver(layout).observe(F); else window.addEventListener('resize', layout);
+  st = null; fresh(); buildDial(); buildMark(); buildFoes(); paintFoes(); buildHeads();
+  F.classList.toggle('tall', F.clientWidth / F.clientHeight < 1.2);
+  buildCmds(); hint();
+})();
+</script>
+</body>
+</html>
