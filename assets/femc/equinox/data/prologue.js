@@ -192,7 +192,7 @@ window.FEMC_GAME_PROLOGUE = {
     { n: "Everyone else was a coffin. They stood where people had been, on the pavements and at the bus stop and in the doorway of the konbini, upright and black, the way they always had in the hour. They'd only ever looked like furniture. In the red they looked wet. They shone. And every one of them, Hanni noticed, and wished she hadn't, was turned to face the same way: across the water, toward the island, toward the school, like a crowd at a door waiting for something to come out." },
     { n: "Hanni Pham woke sitting on the front steps of a dormitory she knew, with her best friend's hand in hers and snow on her shoulders that had fallen somewhere else. It melted while she watched it. Her dress was the one she'd worn to a party on the other side of an ocean, black, too thin for April, and her tights had a ladder up one shin that hadn't been there at eleven fifty-nine, and the air smelled of salt and old pennies instead of cold and champagne, and she knew exactly where she was." },
     { n: "Beside her, Hyein had both hands closed in her lap around nothing, so tight her knuckles had gone white, and was staring at them." },
-    { s: 'hyein', f: 'surprised', t: "...Hanni. Hanni, we're— this is the— why is it *red*? It was green. It was always green, why is it the wrong—" },
+    { s: 'hyein', f: 'surprised', t: "...Hanni. Hanni, we're— this is the— why is it *red*? It was green. It was always green, why is it the wrong—", cutin: 'surprised' },
     { s: 'hanni', f: 'serious', t: "I know. Don't let go of me." },
     { s: 'hyein', f: 'sad', t: "I'm not *holding* anything. That's the problem. I was holding her and now I'm holding— I'm holding *air*, Hanni—" },
     { ifFlag: 'eqx-from-runners-haechan', then: [

@@ -146,7 +146,7 @@
         ] },
         { t: "(Pick the camera up. Turn it round. Film her.)", notes: 3, then: [
           { n: "She picked the camera up off Minji's lap before Minji could stop her and turned it round and found the button by feel, the way she'd been shown, and pointed it at Minji, and the little red light came on." },
-          { s: 'minji', f: 'flustered', t: "No. No no no. Solar. That's illegal. That's against the one rule." },
+          { s: 'minji', f: 'flustered', t: "No. No no no. Solar. That's illegal. That's against the one rule.", cutin: 'flustered' },
           { s: 'solar', f: 'happy', t: "Can I?" },
           { s: 'minji', f: 'flustered', t: "...You can't ask me that. That's my line. You can't use my line on me." },
           { s: 'minji', f: 'flustered', t: "...Fine. Yes. You can. Ten seconds. Don't look at me like that through it, it's going to come out looking like a—" },

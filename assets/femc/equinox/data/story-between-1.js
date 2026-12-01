@@ -295,7 +295,7 @@
         { n: "And then she understood what Fuuka had been counting, and why Fuuka's face had been so calm." },
         { n: "Down the hall, on the floor across Hyein's doorway, Hanni was breathing. Solar could hear her; Juno could hear all of them, every sleeper in the house, faint and many, in and out. And the thing at the bottom of the dark was breathing with them. Not at its own pace. At theirs. In when the house breathed in. Out when the house breathed out. Slow, patient, exactly in time, the way a mother lies down beside a child who won't sleep and breathes slower and slower until the child is breathing with her." },
         { n: "She let go. The blue went out. She was in the study room with her hand flat on the desk and her heart going so hard she could feel it in her teeth, and Fuuka was looking at her." },
-        { s: 'solar', f: 'surprised', t: "...It's breathing with us." },
+        { s: 'solar', f: 'surprised', t: "...It's breathing with us.", cutin: 'surprised' },
         { s: 'fuuka', f: 'sad', t: "Since the twenty-ninth of April. Before that it was only breathing. I didn't want to be the only one who knew." }
       ] },
       { t: "Not tonight. Tell me what it sounds like instead.", then: [

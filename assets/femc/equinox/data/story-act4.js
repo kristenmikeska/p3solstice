@@ -694,7 +694,7 @@
       { n: "He held out his hand from the stage, not to pull her up, just held out. She took it and climbed up herself, and they sat on the edge of the stage in the dark gym with the song going and the folding chairs in their rows in front of them like an audience that had gone home, and at the gap in bar four he didn't fill it, and neither did she, and they let it go by." }
     ], [dating('jungwon', [
       { n: "Jungwon was in the dark gym afterward, stacking folding chairs. Alone. Fourteen to a stack, exactly. He'd volunteered. When she came in he didn't stop; she picked up a chair and handed it to him and he took it and stacked it, and they did forty chairs like that, in silence, and on the forty-first he put it down and turned round and kissed her, in the dark, against the stack, very carefully, the way he did everything, and then stood back and straightened his blazer." },
-      { s: 'jungwon', f: 'flustered', t: "...That was not on the agenda. I'm noting that it wasn't on the agenda." }
+      { s: 'jungwon', f: 'flustered', t: "...That was not on the agenda. I'm noting that it wasn't on the agenda.", cutin: 'flustered' }
     ], [dating('jihoon', [
       { n: "Jihoon was under the bleachers. Of course he was. He'd taken a can of something from the teachers' cooler and a festival pennant from 2-B and was sitting on the floor under the folded seats with his back against the wall, waiting, the way he waited for her anywhere there was a door that shouldn't have been open. He held up the pennant. ABSOLUTELY TERRIFYING!!" },
       { s: 'jihoon', f: 'happy', t: "For you. I stole it. I'm a menace to this school." },
@@ -1046,7 +1046,7 @@
     { cg: 'eqx-jiknyeo' },
     { join: 'hyein' },
     { n: "Hyein stared at her own hands." },
-    { s: 'hyein', f: 'surprised', t: "...I sewed it shut. I just sewed a lake shut. With my hands." },
+    { s: 'hyein', f: 'surprised', t: "...I sewed it shut. I just sewed a lake shut. With my hands.", cutin: 'surprised' },
     { cg: null },
     { place: 'The Well · The Tree', time: 'The Red Hour', bg: 'eq-well-7', music: 'tension' },
     { n: "The Tree woke up." },

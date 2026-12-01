@@ -1396,7 +1396,7 @@
       { cg: null },
       { ifFlag: 'eqx-hc-floor-okay', then: [
         { n: "He stood between her and the dryer with his back to her, the way she'd seen people stand in front of a car. He was shaking. In the red his hands were fists at his sides." },
-        { s: 'haechan', f: 'angry', t: "That wasn't me. You hear me? That wasn't me. You asked her. I didn't. I never asked her. *You don't get to be me.*" },
+        { s: 'haechan', f: 'angry', t: "That wasn't me. You hear me? That wasn't me. You asked her. I didn't. I never asked her. *You don't get to be me.*", cutin: 'angry' },
         { n: "The thing on the dryer tipped its hood at him, fondly, the way you'd look at a child stamping its foot. It didn't come apart. It didn't do anything. It hugged its knees and went back to humming, the loop, round and round, very contented, the way a guest is contented when the plate is set down in front of them." },
         { s: 'chenle', f: 'surprised', t: "Get out. Get out, get out, the floor's getting louder, it's not— it's *happy*, I don't like it, get out—" },
         { n: "He pulled her up by both arms. They went out of the door backward, the two of them, and he shut it behind them on the humming and held it shut with his whole weight while the yard light buzzed over their heads, and Solar stood on the cupped step in the mud and the snow with her hand over her own mouth, as if she could put the word back." }

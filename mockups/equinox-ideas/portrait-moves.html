@@ -35,21 +35,41 @@
 @keyframes lean { 40% { transform: scale(1.08) translateY(-1cqh); } }
 @keyframes bob { 40% { transform: scale(1.02) translateY(-2.5cqh) rotate(-1deg); } }
 /* B breathing */
-.B .por img { animation: breath 4.2s ease-in-out infinite; transform-origin: 50% 100%; }
-.B .por.r img { animation-name: breathR; animation-delay: -1.6s; }
-@keyframes breath { 50% { transform: scaleY(1.012) translateY(-.2cqh); } }
-@keyframes breathR { 0%, 100% { transform: scaleX(-1); } 50% { transform: scaleX(-1) scaleY(1.012) translateY(-.2cqh); } }
+/* Nov 30 (Kat: "toned down even more … VERY slight"): +0.5% tall, +0.2% wide, a 5.2 s breath, the two faces half a breath apart.
+   The same numbers as the game (assets/femc/equinox/portraits.js). */
+.B .por img { animation: breath 5.2s ease-in-out infinite; }
+.B .por.r img { animation-name: breathR; animation-delay: -2.6s; }
+@keyframes breath { 0%, 100% { scale: 1 1; } 50% { scale: 1.002 1.005; } }
+@keyframes breathR { 0%, 100% { scale: 1 1; } 50% { scale: 1.002 1.005; } }
 .B .por:not(.on) { filter: brightness(.75); }
 .B .por img.next { transition: opacity .45s; }
-/* C cut-ins */
-.C .por:not(.on) { filter: brightness(.5); }
-.cut { position: absolute; z-index: 8; top: 10cqh; width: 46cqw; height: 34cqh; overflow: hidden; background: var(--red); clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%); display: none; }
-.cut.on { display: block; animation: cut 1.4s var(--swing) forwards; }
-.cut.lft { left: 6cqw; } .cut.rgt { right: 6cqw; }
-.cut img { position: absolute; left: 50%; top: -10cqh; height: 80cqh; transform: translateX(-50%); }
-.cut.rgt img { transform: translateX(-50%) scaleX(-1); }
-.cut::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-60deg, transparent 0 1.6cqh, rgba(10, 3, 4, .25) 1.6cqh 1.9cqh); }
-@keyframes cut { 0% { transform: translateX(-60cqw); } 18%, 78% { transform: none; } 100% { transform: translateX(60cqw); opacity: 0; } }
+/* C cut-ins, Nov 30 rework (Kat: "a bar across the entire screen, the way it is in Persona 3 Reload", only at rare big
+   moments): B's breathing plus a slanted red-and-black bar across the whole frame, the speaker's eyes close up inside. */
+.C .por:not(.on) { filter: brightness(.75); }
+.cut { position: absolute; inset: 0; z-index: 12; overflow: hidden; display: none; cursor: pointer; --bh: 30cqh; --tilt: -6deg; }
+.cut.on, .cut.out { display: block; }
+.cut .veil { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(10, 3, 4, .25), rgba(10, 3, 4, .7)); opacity: 0; transition: opacity .2s; }
+.cut.on .veil { opacity: 1; }
+.cut .band { position: absolute; left: -20cqw; width: 140cqw; top: 50%; transform: translateY(-50%) rotate(var(--tilt)); }
+.cut .bar { position: relative; height: var(--bh); overflow: hidden; background: #0a0304; box-shadow: 0 -1cqh 0 var(--red), 0 1cqh 0 var(--red), 0 0 6cqh rgba(215, 16, 44, .45); }
+.cut .e1, .cut .e2 { position: absolute; left: 0; right: 0; height: 2cqh; background: #8f0b1f; }
+.cut .e1 { top: -7cqh; right: 32%; } .cut .e2 { bottom: -7cqh; left: 38%; background: var(--red); }
+.cut .pic { position: absolute; left: 0; right: 0; top: -12cqw; bottom: -12cqw; transform: rotate(6deg); }
+.cut .pic img { position: absolute; left: 50%; top: calc(50% - 34cqh); height: 100cqh; translate: -48% 0; transition: translate 1.9s cubic-bezier(.2, .6, .4, 1); }
+.cut.on .pic img { translate: -52% 0; }
+.cut.flip .pic img { transform: scaleX(-1); }
+.cut .bar::before { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(90deg, #0a0304 0 14%, rgba(58, 7, 14, .85) 22%, transparent 34% 66%, rgba(58, 7, 14, .85) 78%, #0a0304 86%),
+  repeating-linear-gradient(-62deg, transparent 0 1.4cqh, rgba(215, 16, 44, .16) 1.4cqh 1.7cqh); }
+.cut .bar::after { content: ""; position: absolute; inset: 0; z-index: 3; background: var(--bone); opacity: 0; mix-blend-mode: screen; }
+.cut.on .band { animation: cIn .3s cubic-bezier(.15, 1, .3, 1) both; }
+.cut.on .e1 { animation: cIn .34s .05s cubic-bezier(.15, 1, .3, 1) both; }
+.cut.on .e2 { animation: cIn .34s .09s cubic-bezier(.15, 1, .3, 1) both; }
+.cut.on .bar::after { animation: cFlash .28s ease-out .06s; }
+.cut.out .band, .cut.out .e1, .cut.out .e2 { animation: cOut .3s cubic-bezier(.6, 0, .9, .4) both; }
+@keyframes cIn { from { clip-path: inset(0 0 0 100%); translate: 30cqw 0; } to { clip-path: inset(0 0 0 0); translate: 0 0; } }
+@keyframes cOut { from { clip-path: inset(0 0 0 0); translate: 0 0; } to { clip-path: inset(0 100% 0 0); translate: -30cqw 0; } }
+@keyframes cFlash { 0% { opacity: .75; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cut.on .band, .cut.on .e1, .cut.on .e2, .cut.out .band, .cut.out .e1, .cut.out .e2, .cut.on .bar::after { animation: none; } .cut .pic img { transition: none; } }
 </style>
 </head>
 <body>
@@ -64,12 +84,12 @@
     <img class="bg" alt="" src="../../assets/femc/bg/eqx-iwatodaidorm-livingroom-night.webp">
     <div class="por l" id="pS"><img alt="Solar" src="../../assets/femc/portraits/solar-equinox/neutral.webp"></div>
     <div class="por r" id="pH"><img alt="Haechan" src="../../assets/femc/portraits/haechan-equinox/neutral.webp"></div>
-    <div class="cut" id="cut"><img alt=""></div>
+    <div class="cut" id="cut"><i class="veil"></i><div class="band"><i class="e1"></i><div class="bar"><div class="pic"><img alt=""></div></div><i class="e2"></i></div></div>
     <div class="box" id="box"></div>
     <i class="vig"></i><i class="grain"></i>
   </div>
   <div class="ctrl" id="cL"><span class="lbl">Look</span>
-    <button type="button" data-v="A" aria-pressed="true">A · Lively</button><button type="button" data-v="B" aria-pressed="false">B · Breathing</button><button type="button" data-v="C" aria-pressed="false">C · Cut-ins</button></div>
+    <button type="button" data-v="A" aria-pressed="true">A · Lively</button><button type="button" data-v="B" aria-pressed="false">B · Breathing</button><button type="button" data-v="C" aria-pressed="false">C · Breathing + bar</button></div>
   <div class="ctrl"><button type="button" id="next">Next line ›</button><button type="button" id="restart">Start over</button></div>
 </main>
 <section class="notes">
@@ -77,15 +97,15 @@
     <h2>What's here</h2>
     <ul>
       <li><b class="opt">A</b><strong>Lively.</strong> The speaker steps up a touch and lights up, the listener dims back. Each feeling has a move: surprised hops, sad sinks, flustered jitters, angry/serious leans in, happy bobs. Close to P5 and Reload.</li>
-      <li><b class="opt">B</b><strong>Breathing.</strong> Quieter: both faces breathe slowly, out of step; a new expression crossfades instead of snapping; the listener only dims a little. Suits Equinox's slower, eerier scenes.</li>
-      <li><b class="opt">C</b><strong>Cut-ins.</strong> A plus: a line marked as a big beat throws a slanted red close-up of the speaker's face across the top for a second. Rare, so it stays special.</li>
+      <li><b class="opt">B</b><strong>Breathing, toned down (Nov 30).</strong> Very slight now: about half a percent, one slow breath every five seconds, the two faces half a breath apart; a new expression crossfades; the listener only dims a little. The same numbers are in the game.</li>
+      <li><b class="opt">C</b><strong>Breathing + the bar (Nov 30).</strong> B, plus Reload's cut-in: on a line marked as a big beat, a slanted red-and-black bar slams across the whole screen with the speaker's eyes close up, holds a moment and slides out. Click skips it. Here it uses their face; Kat's own strips replace it once made (art list section 60).</li>
     </ul>
   </div>
   <div>
     <h2>What it would take</h2>
     <p><strong>Art:</strong> none. The moves use the faces that exist. Optional later: a few "big beat" close-up paintings for C (otherwise it crops the portrait, as here).</p>
     <p><strong>Code: small.</strong> Equinox only: a speaker class and an emotion class on the portraits scene.js already places; C reads a new optional <code>cut: true</code> on a line.</p>
-    <p class="ask"><strong>Questions for Kat:</strong> A, B or C (C includes A)? Or B in the Dark Hour and the Well, A in daylight?</p>
+    <p class="ask"><strong>Kat's pick (Nov 30):</strong> B toned down, plus the full-width bar for rare moments. Both are in the game now (assets/femc/equinox/portraits.js); compare B and C here.</p>
   </div>
 </section>
 <script>
@@ -106,7 +126,7 @@
   function face(w, e) {
     var p = P[w], cur = p.querySelector('img:not(.next)'), src = '../../assets/femc/portraits/' + DIR[w] + '/' + e + '.webp';
     if (cur.getAttribute('src') === src) return;
-    if (look === 'B') { var n = cur.cloneNode(); n.className = 'next'; n.src = src; p.appendChild(n); requestAnimationFrame(function () { n.style.opacity = 1; }); setTimeout(function () { cur.remove(); n.className = ''; n.style.opacity = ''; }, 460); }
+    if (look === 'B' || look === 'C') { var n = cur.cloneNode(); n.className = 'next'; n.src = src; p.appendChild(n); requestAnimationFrame(function () { n.style.opacity = 1; }); setTimeout(function () { cur.remove(); n.className = ''; n.style.opacity = ''; }, 460); }
     else cur.src = src;
   }
   function show() {
@@ -114,14 +134,16 @@
     Object.keys(P).forEach(function (k) { P[k].className = 'por ' + (k === 's' ? 'l' : 'r') + (k === l[0] ? ' on' : ''); });
     face(l[0], l[1]); void P[l[0]].offsetWidth; P[l[0]].classList.add('e-' + l[1]);
     box.innerHTML = '<b>' + NM[l[0]] + '</b><br>' + l[2] + '<small>' + (i + 1) + ' / ' + L.length + '</small>';
-    cut.className = 'cut';
-    if (look === 'C' && l[3]) { cut.querySelector('img').src = '../../assets/femc/portraits/' + DIR[l[0]] + '/' + l[1] + '.webp'; void cut.offsetWidth; cut.className = 'cut on ' + (l[0] === 's' ? 'lft' : 'rgt'); }
+    closeCut(true);
+    if (look === 'C' && l[3]) { cut.querySelector('img').src = '../../assets/femc/portraits/' + DIR[l[0]] + '/' + l[1] + '.webp'; void cut.offsetWidth; cut.className = 'cut on' + (l[0] === 'h' ? ' flip' : ''); cutT = setTimeout(function () { closeCut(); }, 1700); }
   }
-  function next() { if (i < L.length - 1) { i++; show(); } }
+  var cutT = 0;
+  function closeCut(now) { clearTimeout(cutT); if (!/\bon\b/.test(cut.className)) { if (now) cut.className = 'cut'; return; } if (now) { cut.className = 'cut'; return; } cut.className = cut.className.replace(/\bon\b/, 'out'); cutT = setTimeout(function () { cut.className = 'cut'; }, 320); }
+  function next() { if (/\bon\b/.test(cut.className)) { closeCut(); return; } if (i < L.length - 1) { i++; show(); } }
   function restart() { i = -1; face('s', 'neutral'); face('h', 'neutral'); next(); }
   F.addEventListener('click', next); F.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } });
   document.getElementById('next').onclick = next; document.getElementById('restart').onclick = restart;
-  document.getElementById('cL').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); look = b.dataset.v; F.className = 'frame ' + look + (look === 'C' ? ' A' : ''); restart(); });
+  document.getElementById('cL').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); look = b.dataset.v; F.className = 'frame ' + look + (look === 'C' ? ' B' : ''); restart(); });
   restart();
 })();
 </script>

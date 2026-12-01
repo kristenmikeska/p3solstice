@@ -598,7 +598,7 @@
     { s: 'jungwon', f: 'sad', t: "I stood there and counted the bottles four times. I don't know what I was hoping to find." },
     { n: "He held out the konbini bag. Inside were four cans of the hot coffee from the machine on the corner, still warm. Four. He'd counted the house, too, before he'd walked over: who'd be up." },
     { n: "Then the front door went, at the other end of the hall, and feet, fast, in slippers, and Park Jihoon came into the kitchen in a guesthouse sweatshirt with his hair flat on one side and his phone in his hand, and stopped." },
-    { s: 'jihoon', f: 'surprised', t: "You left without me. You *never* leave without me. I woke up and your shoes were gone and I thought— okay. Okay. It's a kitchen thing. It's a whole kitchen thing." },
+    { s: 'jihoon', f: 'surprised', t: "You left without me. You *never* leave without me. I woke up and your shoes were gone and I thought— okay. Okay. It's a kitchen thing. It's a whole kitchen thing.", cutin: 'surprised' },
     { n: "Jungwon and Haechan had both stopped talking. All at once, the moment he'd come through the door, mid-sentence, like a radio switched off. Jihoon looked from one to the other. He'd seen it. He'd have had to be blind not to see it." },
     { s: 'jihoon', f: 'neutral', t: "Wow. You both stopped. The second I walked in. That's so rude it's almost a compliment." },
     { s: 'jungwon', f: 'neutral', t: "You don't get up before eight." },

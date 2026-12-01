@@ -478,7 +478,7 @@
     { n: "Their clothes didn't match. That was what Solar saw first. One in a tracksuit with a lanyard round her neck, one in a pleated school skirt and a blazer, one in practice clothes with her hair in a knot, one in a winter coat, in June, open over a dress. As if they'd been picked up from four different rooms in the middle of four different evenings and set down on the same floor." },
     { n: "They didn't miss a count. Not one. They moved like a single animal with sixteen limbs, every head turning at once, every arm, and Solar, standing in the doorway with the mud drying on her jeans, felt her own body want to move with them, the way your foot wants to tap, and didn't let it." },
     { n: "Yunjin had stopped beside her. She was white to the lips." },
-    { s: 'yunjin', f: 'surprised', t: "...That's ours. That's the routine. From the studio. In Songdo. The one we did in February." },
+    { s: 'yunjin', f: 'surprised', t: "...That's ours. That's the routine. From the studio. In Songdo. The one we did in February.", cutin: 'surprised' },
     { s: 'yunjin', f: 'surprised', t: "That's *mine*. I made the bridge part up. On the floor of the studio. With a broken speaker." },
     { cg: null },
     { n: "The dance ended. All four of them, on the last count, at once, hit the same pose, chins up, one arm out, toward the doors. Toward the three of them. And held it, breathing hard. And then, slowly, one at a time, the way you wake from something, they let their arms down, and looked round them at the red, and the coffins, and the dead fountain, and each other." },

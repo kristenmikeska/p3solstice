@@ -166,7 +166,7 @@
     { s: 'haechan', f: 'surprised', t: "Kimjang. In the *dorm*. Abeonim, Mrs. Bang is going to feel this in her knees from three worlds off." },
     { s: 'haechan', f: 'neutral', t: "Seven Novembers I carried the salt for her. Seven. Up the steps from the gate, two bags at a time. I never once got to touch a cabbage. She said a man's hands bruise them." },
     { s: 'taesang-strangers', f: 'neutral', t: "She told me the same." },
-    { s: 'haechan', f: 'surprised', t: "She told *you*? Hoejangnim? She said it to *your* face?" },
+    { s: 'haechan', f: 'surprised', t: "She told *you*? Hoejangnim? She said it to *your* face?", cutin: 'surprised' },
     { s: 'taesang-strangers', f: 'neutral', t: "In nineteen ninety. I haven't been back in the courtyard since." },
     { n: "Haechan laughed, the real one, his head back against the cupboard, and her father almost did, and Solar knelt down on the newspaper beside the basin with a half cabbage across her knees and found, to her own surprise, that her hands knew where to start before she did." },
     { n: "The knife a hand's depth into the base, no further. Then the rest by hand, pulled apart, so the leaves tore along themselves instead of being cut. A dip in salt water. Then the coarse salt, a fistful, and the leaves lifted one at a time from the outside in, and the salt put between them, every one, more at the thick white end where the stem was, a pinch at the green. Not on top. Between." },
