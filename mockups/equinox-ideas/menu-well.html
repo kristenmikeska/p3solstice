@@ -8,7 +8,7 @@
      .bt-hub, renamed by equinox/battle/well.js D.dungeon). Same information as today: the date and "The Dark Hour", THE WELL /
      Tonight's descent, Enter at B6F, Teleport, Menu, Skills, the navigator line, Solar's card (Lv, Haenim, EXP, seven stats,
      skills, party, yen) and her figure, Return to the dorm / ? / Settings. Three new looks plus "Before" (today's layout, in red):
-     A the shaft you look down (floors as rings, commands on a rope), B a P5-style slanted splash with a torn calling card,
+     ("Before" became "In the game": Kat liked it, and since Nov 30 it is the real Equinox hub, equinox/hub.css.) A the shaft you look down (floors as rings, commands on a rope), B a P5-style slanted splash with a torn calling card,
      C a sign-out desk at the Well's mouth with a stopped clock. Art used as itself: Solar's Equinox menu figure (art/solar/
      arms-crossed), Equinox faces, Well backdrops (bg/eqx-well-shaft, bg/eqx-courtyard-well-night, bg/eq-well-1), the clock face.
      Sample numbers only. No audio. -->
@@ -29,7 +29,7 @@
 .frame.warp .tp { display: block; }
 .sk { display: inline-flex; gap: .4cqw; flex-wrap: wrap; }
 
-/* ── Before: today's hub (battle.js hoHub, red copy of solstice-battle.css) ── */
+/* ── In the game (was "Before"): the Equinox hub since Nov 30, assets/femc/equinox/hub.css ── */
 .x .bgi { filter: brightness(.22) saturate(.6); }
 .x .copy { position: absolute; z-index: 3; left: 4cqw; top: 9cqh; width: 33cqw; }
 .x .kick { font: italic 800 2cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--red2); }
@@ -190,12 +190,12 @@
   <a class="back" href="index.html?v=2#new">‹ All demos</a>
   <span class="kick">Equinox · demo 157 · menus</span>
   <h1>Tonight's <span>descent</span></h1>
-  <p>The Well's hub, the last screen before Solar goes down. Same buttons and the same card as today, in three new looks: a shaft you look down into, a P5-style calling card, and a sign-out desk at the Well's mouth. "Before" shows today's screen.</p>
+  <p>The Well's hub, the last screen before Solar goes down. Same buttons and the same card as today, in three new looks: a shaft you look down into, a P5-style calling card, and a sign-out desk at the Well's mouth. "In the game" is the hub Equinox has now.</p>
 </header>
 <main class="wrap">
   <div class="frame" id="F" data-look="a" tabindex="0" aria-label="The Well's hub. Arrow keys choose, Enter picks, Esc backs out.">
 
-    <!-- Before: today's hub -->
+    <!-- In the game (was "Before"): equinox/hub.css since Nov 30 -->
     <div class="look x" aria-hidden="true">
       <img class="bgi" src="../../assets/femc/bg/eq-well-1.webp" alt="">
       <div class="fig"><i class="band"></i><img src="../../assets/femc/equinox/art/solar/arms-crossed.webp" alt=""></div>
@@ -307,7 +307,7 @@
     <i class="vig"></i><i class="grain"></i>
   </div>
   <div class="ctrl" id="looks"><span class="lbl">Look</span>
-    <button type="button" data-l="a" aria-pressed="true">A · The shaft</button><button type="button" data-l="b" aria-pressed="false">B · Calling card</button><button type="button" data-l="c" aria-pressed="false">C · Sign-out desk</button><button type="button" data-l="x" aria-pressed="false">Before (today)</button></div>
+    <button type="button" data-l="a" aria-pressed="true">A · The shaft</button><button type="button" data-l="b" aria-pressed="false">B · Calling card</button><button type="button" data-l="c" aria-pressed="false">C · Sign-out desk</button><button type="button" data-l="x" aria-pressed="false">In the game</button></div>
   <div class="ctrl"><span class="lbl">Try</span><button type="button" id="go">Enter the Well</button><button type="button" id="warp">Teleport</button></div>
 </main>
 <section class="notes">
@@ -318,7 +318,7 @@
       <li><b class="opt">A</b><strong>The shaft.</strong> You look straight down the Well. Every block is a ring, smaller the deeper it goes; the ones you've reached are red, tonight's entry floor is lit, and anything deeper is unlabelled. The commands hang on a rope down the left. Enter zooms you down the shaft. Teleport lights the ring you'd land on.</li>
       <li><b class="opt">B</b><strong>Calling card.</strong> P5 Royal / P5X energy: a slanted red splash, Solar as a white-outlined cut-out, THE WELL in ransom-note letters, the commands as jagged black plates, and her stat card as a torn calling card pinned at an angle.</li>
       <li><b class="opt">C</b><strong>Sign-out desk.</strong> A ledger on a desk at the Well's mouth under a stopped clock. The left page is a sign-out sheet (who went down, where from, where they came back); tonight's row waits. The right page is Solar's card with her photo clipped on. Enter stamps SIGNED OUT on tonight's line. The ledger's old rows could be real: the save already knows each night's best floor.</li>
-      <li><b class="opt">×</b><strong>Before.</strong> Today's hub as Kat has it (in Equinox red, not the blue cosmetic).</li>
+      <li><b class="opt">×</b><strong>In the game.</strong> Kat liked this one and wanted it in her game. In the game since Nov 30; the old Solstice-style hub is gone in Equinox (assets/femc/equinox/hub.css on battle.js's own hub, Solar's Equinox figure unless she wears an outfit).</li>
     </ul>
   </div>
   <div>

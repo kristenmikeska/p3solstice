@@ -1,0 +1,132 @@
+/* Persona 3: Equinox · the Well's hub (Nov 30 2026, Kat: "I like it, I want it in my game"). The design is demo 157's view
+   "In the game" (mockups/equinox-ideas/menu-well.html, CSS "── Before: today's hub ──"), drawn on battle.js hoHub()'s own DOM
+   (.bt-hub.bt-hub-ho: .bt-hub-copy, .bt-hub-menu .bt-btn, .bt-solar from hubSolar(), .bt-hub-fig, .bt-top tools). Only CSS:
+   every class, data-go hook, key, pad and mouse path is battle.js's. Written in by femc-battle.html only inside an Equinox game,
+   so Solstice and practice never load it; equinox/battle-ui.js swaps in Solar's Equinox figure when she wears no outfit.
+   Sizes follow the demo's 16:9 stage (cqh / cqw of the hub screen itself), with px floors for small print; phones get a
+   single column in px. Replaces the Solstice P3 Reload-style hub (slanted plates, red offset shadows, rounded card) here. */
+html[data-game="equinox"] .bt-hub.bt-hub-ho {
+  --h-ink: #0a0304; --h-deep: #120406; --h-blood: #2a0509; --h-clot: #4a0a12; --h-crim: #8f0b1f; --h-red: #d7102c; --h-red2: #ff5a5f;
+  --h-bone: #f6efe9; --h-ash: #9a7f7c;
+  --h-loud: "Avenir Next Condensed", "Barlow Condensed", "Arial Narrow", sans-serif;
+  --h-body: "Avenir Next", "Barlow Semi Condensed", "Helvetica Neue", sans-serif;
+  container-type: size;
+  display: grid; grid-template-columns: minmax(0, 33cqw) minmax(0, 30cqw); grid-template-rows: auto; grid-template-areas: "copy card";
+  column-gap: 3cqw; row-gap: 0; align-items: start; align-content: start; justify-content: start;
+  padding: 9cqh 28cqw 4cqh 4cqw; overflow-x: hidden; overflow-y: auto;
+  background: var(--h-ink); color: var(--h-bone);
+}
+/* The Well behind, dimmed; a vignette and the thin red frame over it. */
+html[data-game="equinox"] .bt-hub.bt-hub-ho::before { inset: 0; background: url("../bg/eq-well-1.webp") center / cover no-repeat; filter: brightness(.22) saturate(.6); }
+html[data-game="equinox"] .bt-hub.bt-hub-ho::after { inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(10, 3, 4, .78)); box-shadow: inset 0 0 0 1px var(--h-crim); }
+
+/* ── The title ── */
+html[data-game="equinox"] .bt-hub-ho .bt-hub-copy { grid-area: copy; z-index: 3; min-width: 0; }
+html[data-game="equinox"] .bt-hub-ho .bt-kicker { margin: 0; color: var(--h-red2); font: italic 800 max(12px, 2cqh)/1 var(--h-loud); letter-spacing: .24em; text-transform: uppercase; }
+html[data-game="equinox"] .bt-hub-ho .bt-diff,
+html[data-game="equinox"] .bt-hub-ho .bt-diff.d-story,
+html[data-game="equinox"] .bt-hub-ho .bt-diff.d-hard { margin-left: .8cqw; padding: .3cqh .5cqw; background: var(--h-crim); color: var(--h-bone); font-style: normal; font-size: max(10px, 1.5cqh); letter-spacing: .24em; vertical-align: .1em; }
+html[data-game="equinox"] .bt-hub-ho h1 { margin: 1.4cqh 0 0; color: var(--h-bone); font: italic 900 10cqh/.85 var(--h-loud); letter-spacing: -.01em; text-transform: uppercase; transform: none; text-shadow: none; animation: eqh-in .45s cubic-bezier(.2, 1.2, .4, 1) both; }
+html[data-game="equinox"] .bt-hub-ho h1 small { display: block; margin-top: .8cqh; color: var(--h-ash); font: italic 700 max(13px, 2.6cqh)/1 var(--h-loud); letter-spacing: .12em; }
+
+/* ── The commands: flat oxblood rows with a red edge; the chosen one a bone plate ── */
+html[data-game="equinox"] .bt-hub-ho .bt-hub-menu { display: grid; justify-items: stretch; gap: 1cqh; margin-top: 3cqh; }
+html[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0; width: 100%; min-width: 0; margin: 0;
+  padding: 1.2cqh 1.2cqw 1cqh; border: 0; border-left: max(3px, .5cqh) solid var(--h-crim); border-radius: 0; background: rgba(42, 5, 9, .85); color: var(--h-bone); box-shadow: none; transform: none; text-align: left;
+  font: italic 900 max(17px, 2.8cqh)/1 var(--h-loud); letter-spacing: .08em; text-transform: uppercase; white-space: normal;
+  animation: eqh-in .4s cubic-bezier(.2, 1.2, .4, 1) both; transition: background .12s, color .12s; }
+html[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn > * { transform: none; }
+html[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn:nth-child(2) { animation-delay: .05s; } html[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn:nth-child(3) { animation-delay: .1s; }
+html[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn:nth-child(4) { animation-delay: .15s; } html[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn:nth-child(5) { animation-delay: .2s; }
+html[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn small { display: block; margin-top: .4cqh; color: var(--h-ash); font: 600 max(12px, 1.6cqh)/1.15 var(--h-body); letter-spacing: .04em; text-transform: none; }
+html[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn.pink { background: var(--h-red); color: var(--h-ink); box-shadow: none; }
+html[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn.pink small { color: var(--h-blood); }
+html[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn:is(:hover, :focus-visible, .on):not(:disabled) { background: var(--h-bone); color: var(--h-ink); box-shadow: none; outline: none; }
+html[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn:is(:hover, :focus-visible, .on):not(:disabled) small { color: var(--h-crim); }
+html[data-game="equinox"] .bt-hub-ho .bt-hub-hint { display: block; margin: 2cqh 0 0; color: var(--h-ash); font: 500 max(12px, 1.7cqh)/1.35 var(--h-body); letter-spacing: 0; text-transform: none; }
+
+/* ── Solar's card: a dark rectangle with a thin red border ── */
+html[data-game="equinox"] .bt-hub-ho .bt-solar { grid-area: card; z-index: 3; display: block; max-width: none; margin: 6cqh 0 0; align-self: start;
+  padding: 2cqh 1.6cqw; border: 1px solid var(--h-clot); border-radius: 0; background: rgba(18, 4, 6, .9); box-shadow: none; }
+html[data-game="equinox"] .bt-hub-ho .bt-solar h2 { margin: 0; color: var(--h-bone); font: italic 900 max(28px, 4.4cqh)/1 var(--h-loud); text-transform: uppercase; letter-spacing: 0; transform: none; text-shadow: none; }
+html[data-game="equinox"] .bt-hub-ho .bt-solar h2 small { margin-left: .8cqw; color: var(--h-red2); font-size: max(15px, 2.4cqh); letter-spacing: 0; text-shadow: none; }
+html[data-game="equinox"] .bt-hub-ho .bt-solar .persona { margin: .6cqh 0 1.2cqh; color: var(--h-ash); font: 600 max(13px, 1.8cqh)/1 var(--h-body); letter-spacing: 0; text-transform: none; }
+html[data-game="equinox"] .bt-hub-ho .bt-expbar { height: max(5px, .8cqh); margin: 0; border: 0; background: var(--h-blood); transform: none; }
+html[data-game="equinox"] .bt-hub-ho .bt-expbar i { background: var(--h-red); }
+html[data-game="equinox"] .bt-hub-ho .bt-explabel { display: flex; justify-content: space-between; margin-top: .5cqh; color: var(--h-ash); font: 600 max(11px, 1.5cqh)/1 var(--h-body); letter-spacing: 0; text-transform: none; }
+html[data-game="equinox"] .bt-hub-ho .bt-stats { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); justify-content: stretch; gap: .3cqw; margin: 1.6cqh 0; font: inherit; letter-spacing: 0; }
+html[data-game="equinox"] .bt-hub-ho .bt-stats > div { padding: .6cqh 0; background: var(--h-blood); text-align: center; }
+html[data-game="equinox"] .bt-hub-ho .bt-stats span { display: block; color: var(--h-ash); font: 600 max(10px, 1.3cqh)/1 var(--h-body); letter-spacing: 0; }
+html[data-game="equinox"] .bt-hub-ho .bt-stats b { display: block; color: var(--h-bone); font: italic 900 max(15px, 2.4cqh)/1.1 var(--h-loud); }
+html[data-game="equinox"] .bt-hub-ho .bt-solar .bt-chips { display: flex; flex-wrap: wrap; gap: .4cqw; max-height: none; overflow: visible; margin: 0; padding: 0; list-style: none; }
+html[data-game="equinox"] .bt-hub-ho .bt-chips li { display: inline-flex; padding: .5cqh .6cqw; background: var(--h-blood); color: var(--h-bone); font: 600 max(12px, 1.6cqh)/1 var(--h-body); letter-spacing: 0; transform: none; }
+html[data-game="equinox"] .bt-hub-ho .bt-chips li > * { transform: none; }
+html[data-game="equinox"] .bt-hub-ho .bt-chips li > :not(span) { display: none; } /* plain tags: no element icon */
+html[data-game="equinox"] .bt-hub-ho .bt-hub-party { display: grid; gap: .6cqh; margin: 1.6cqh 0 0; }
+html[data-game="equinox"] .bt-hub-ho .bt-hub-party span { display: flex; align-items: center; gap: .8cqw; padding: 0; background: none; transform: none; }
+html[data-game="equinox"] .bt-hub-ho .bt-hub-party span > * { transform: none; }
+html[data-game="equinox"] .bt-hub-ho .bt-hub-party .av { flex: none; width: max(30px, 4.6cqh); height: max(30px, 4.6cqh); border: 0; border-radius: 50%; background: var(--h-blood); }
+html[data-game="equinox"] .bt-hub-ho .bt-hub-party b { color: var(--h-bone); font: italic 800 max(14px, 2cqh)/1 var(--h-loud); letter-spacing: .06em; text-transform: uppercase; }
+html[data-game="equinox"] .bt-hub-ho .bt-hub-party b small { display: inline; margin: 0 0 0 .5cqw; color: var(--h-ash); font: 600 max(11px, 1.5cqh)/1 var(--h-body); letter-spacing: 0; text-transform: none; }
+html[data-game="equinox"] .bt-hub-ho .bt-hub-party em { color: var(--h-ash); font: 600 max(12px, 1.6cqh)/1.3 var(--h-body); }
+html[data-game="equinox"] .bt-hub-ho .bt-meta { margin: 1.4cqh 0 0; color: var(--h-ash); font: 600 max(12px, 1.6cqh)/1.3 var(--h-body); }
+html[data-game="equinox"] .bt-hub-ho .bt-meta .bt-yen { display: inline; padding: 0; background: none; color: var(--h-bone); font: inherit; font-weight: 700; letter-spacing: 0; transform: none; box-shadow: none; }
+html[data-game="equinox"] .bt-hub-ho .bt-meta .bt-yen > * { transform: none; }
+html[data-game="equinox"] .bt-hub-ho .bt-meta .bt-yen .bt-icon { display: none; } /* yen() already writes ¥ */
+
+/* ── Solar on a slanted dark-red panel at the right ── */
+html[data-game="equinox"] .bt-hub-ho .bt-hub-fig { position: absolute; z-index: 1; right: 2cqw; bottom: 0; top: auto; width: 26cqw; height: 92cqh; margin: 0; opacity: 1; pointer-events: none; }
+html[data-game="equinox"] .bt-hub-ho .bt-hub-fig .band { display: block; position: absolute; left: 10%; right: 0; top: 18%; bottom: 0; height: auto; background: linear-gradient(100deg, rgba(143, 11, 31, .3), rgba(143, 11, 31, .05)); box-shadow: 0 0 0 2px rgba(143, 11, 31, .4); transform: skewX(-8deg); }
+html[data-game="equinox"] .bt-hub-ho .bt-hub-fig img { position: absolute; left: 50%; bottom: 0; height: 100%; max-height: none; width: auto; max-width: none; transform: translateX(-50%); filter: none; }
+
+/* ── Return to the dorm, ?, Settings (and Music / SFX): thin outlined dark buttons ── */
+html[data-game="equinox"] .bt-hub-ho .bt-top { top: 2.6cqh; right: 2cqw; left: auto; }
+html[data-game="equinox"] .bt-hub-ho .bt-tools { gap: .8cqw; }
+html[data-game="equinox"] .bt-hub-ho .bt-tool { padding: .8cqh 1cqw .7cqh; border: 1px solid var(--h-clot); border-radius: 0; background: rgba(10, 3, 4, .8); color: var(--h-bone); box-shadow: none; transform: none;
+  font: italic 800 max(12px, 1.9cqh)/1 var(--h-loud); letter-spacing: .14em; text-transform: uppercase; }
+html[data-game="equinox"] .bt-hub-ho .bt-tool > * { transform: none; }
+html[data-game="equinox"] .bt-hub-ho .bt-tool:is(:hover, :focus-visible) { background: var(--h-bone); color: var(--h-ink); border-color: var(--h-bone); outline: none; }
+html[data-game="equinox"] .bt-hub-ho .bt-tool .bt-gear { display: none; } /* the word "Settings" stands alone, as in the design */
+
+@keyframes eqh-in { from { opacity: 0; transform: translateX(-12px); } }
+
+/* ── Phones and tall windows (battle.css's phone switch): one column, the figure faded behind the title ── */
+@media (max-width: 760px), (max-width: 1100px) and (max-aspect-ratio: 4/5) {
+  html[data-game="equinox"] .bt-hub.bt-hub-ho { container-type: normal; grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "card"; row-gap: 22px; padding: 58px 16px 40px; }
+  html[data-game="equinox"] .bt-hub-ho .bt-kicker { font-size: 12px; letter-spacing: .2em; }
+  html[data-game="equinox"] .bt-hub-ho .bt-diff { margin-left: 8px; padding: 2px 6px; font-size: 10px; }
+  html[data-game="equinox"] .bt-hub-ho h1 { margin-top: 10px; font-size: 56px; }
+  html[data-game="equinox"] .bt-hub-ho h1 small { margin-top: 6px; font-size: 15px; }
+  html[data-game="equinox"] .bt-hub-ho .bt-hub-menu { gap: 8px; margin-top: 20px; }
+  html[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn { padding: 10px 12px 9px; border-left-width: 4px; font-size: 19px; }
+  html[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn small { margin-top: 4px; font-size: 12.5px; }
+  html[data-game="equinox"] .bt-hub-ho .bt-hub-hint { margin-top: 14px; font-size: 13px; }
+  html[data-game="equinox"] .bt-hub-ho .bt-solar { margin: 0; padding: 16px 14px; }
+  html[data-game="equinox"] .bt-hub-ho .bt-solar h2 { font-size: 34px; }
+  html[data-game="equinox"] .bt-hub-ho .bt-solar h2 small { margin-left: 8px; font-size: 18px; }
+  html[data-game="equinox"] .bt-hub-ho .bt-solar .persona { margin: 5px 0 10px; font-size: 14px; }
+  html[data-game="equinox"] .bt-hub-ho .bt-expbar { height: 6px; }
+  html[data-game="equinox"] .bt-hub-ho .bt-explabel { margin-top: 5px; font-size: 12px; }
+  html[data-game="equinox"] .bt-hub-ho .bt-stats { gap: 3px; margin: 12px 0; }
+  html[data-game="equinox"] .bt-hub-ho .bt-stats > div { padding: 5px 0; }
+  html[data-game="equinox"] .bt-hub-ho .bt-stats span { font-size: 10px; }
+  html[data-game="equinox"] .bt-hub-ho .bt-stats b { font-size: 18px; }
+  html[data-game="equinox"] .bt-hub-ho .bt-solar .bt-chips { gap: 4px; }
+  html[data-game="equinox"] .bt-hub-ho .bt-chips li { padding: 4px 6px; font-size: 12.5px; }
+  html[data-game="equinox"] .bt-hub-ho .bt-hub-party { gap: 6px; margin-top: 12px; }
+  html[data-game="equinox"] .bt-hub-ho .bt-hub-party span { gap: 8px; }
+  html[data-game="equinox"] .bt-hub-ho .bt-hub-party .av { width: 32px; height: 32px; }
+  html[data-game="equinox"] .bt-hub-ho .bt-hub-party b { font-size: 15px; }
+  html[data-game="equinox"] .bt-hub-ho .bt-hub-party b small { margin-left: 6px; font-size: 12px; }
+  html[data-game="equinox"] .bt-hub-ho .bt-meta { margin-top: 12px; font-size: 12.5px; }
+  html[data-game="equinox"] .bt-hub-ho .bt-hub-fig { top: 34px; bottom: auto; right: -40px; width: 230px; height: 470px; opacity: .55; z-index: 0; }
+  html[data-game="equinox"] .bt-hub-ho .bt-hub-fig .band { display: none; }
+  html[data-game="equinox"] .bt-hub-ho .bt-top { top: 10px; right: 10px; left: 10px; }
+  html[data-game="equinox"] .bt-hub-ho .bt-tools { gap: 6px; }
+  html[data-game="equinox"] .bt-hub-ho .bt-tool { padding: 6px 9px; font-size: 12px; }
+  html[data-game="equinox"] .bt-hub-ho .bt-tool .bt-gear { display: inline-block; } /* "Settings" is hidden on phones: the gear stays */
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-game="equinox"] .bt-hub-ho h1, html[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn { animation: none; }
+}
+html.bt-perf[data-game="equinox"] .bt-hub-ho h1, html.bt-perf[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn { animation: none; }
