@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Level Up</title>
+<!-- DESIGN MOCKUP ONLY (Dec 1 2026). Demo 165, menus. After Kat's P5R level-up reference (a red WANTED poster of the hero, LV,
+     NEXT LEVEL, HP / SP, the Persona line, stat gains on a slanted white plate, a tilted yellow LEVEL UP!! badge, the TOTAL EXP
+     counter, Next). Equinox's take: a red-and-black gothic MISSING poster that is also a tarot card, Solar's Equinox portrait in
+     red duotone (CSS), a bone-and-red badge, the EXP counter ticking up. Next goes on to Haechan, to show it works for anyone.
+     "In the game" is today's real screen: Equinox has no level-up screen of its own; a level-up is a LEVEL UP! tag on the
+     results screen (battle/battle.js resultsScreen). That frame rebuilds it from resultsScreen's own markup on the Equinox
+     battle stylesheets, with the engine working out the numbers on a sample save (see REAL below). Sample numbers. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Anton&family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&family=Special+Elite&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.look { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; --u: min(1cqh, .625cqw); }
+.frame[data-look="p"] .look.p, .frame[data-look="x"] .look.x { opacity: 1; visibility: visible; transition: opacity .3s; }
+.frame:focus-visible { outline: 2px solid var(--red2); outline-offset: 3px; }
+.frame[data-look="x"] > .vig, .frame[data-look="x"] > .grain { display: none; }
+.realwrap { position: absolute; inset: 0; overflow: hidden; background: #07030a; }
+.realwrap iframe.real { position: absolute; left: 0; top: 0; width: 1440px; border: 0; display: block; transform-origin: 0 0; }
+.rig { position: absolute; inset: 0; }
+
+/* ── The Well behind, dimmed red, a black slab on the left ── */
+.bg { position: absolute; inset: -3%; width: 106%; height: 106%; max-width: none; object-fit: cover; filter: grayscale(1) contrast(1.3) brightness(.42); }
+.tint { position: absolute; inset: 0; background: #8f0b1f; mix-blend-mode: multiply; }
+.slab { position: absolute; left: 0; top: 0; bottom: 0; width: calc(50cqw - 6 * var(--u)); background: linear-gradient(90deg, rgba(10, 3, 4, .92), rgba(10, 3, 4, .75)); clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%); }
+.flash { position: absolute; inset: 0; z-index: 20; background: var(--red); opacity: 0; pointer-events: none; }
+
+/* ── The poster: MISSING, and a tarot card ── */
+.poster { position: absolute; z-index: 2; left: calc(50cqw - 10 * var(--u)); top: calc(50cqh - 50 * var(--u)); width: calc(54 * var(--u)); height: calc(100 * var(--u)); transform: rotate(5deg);
+  background: var(--crim); clip-path: polygon(0 1%, 8% 0, 22% 1.2%, 40% 0, 61% .8%, 79% 0, 100% 1%, 99% 22%, 100% 47%, 99.2% 73%, 100% 99%, 81% 100%, 60% 98.8%, 38% 100%, 19% 99%, 0 100%, .8% 76%, 0 52%, 1% 27%); }
+.poster .head { position: absolute; left: 0; right: 0; top: 0; height: calc(15 * var(--u)); background: var(--ink); display: grid; place-items: center; overflow: hidden; }
+.poster .head b { font: normal 400 calc(13 * var(--u))/1 UnifrakturMaguntia, "Old English Text MT", serif; color: var(--red); letter-spacing: .02em; transform: translateY(calc(1.2 * var(--u))); text-shadow: calc(.4 * var(--u)) calc(.4 * var(--u)) 0 var(--clot); }
+.poster .seen { position: absolute; left: calc(3 * var(--u)); right: calc(3 * var(--u)); top: calc(16 * var(--u)); display: flex; justify-content: space-between; font: 700 calc(1.5 * var(--u))/1 "Special Elite", "Courier New", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+.poster .pic { position: absolute; left: calc(2.5 * var(--u)); right: calc(2.5 * var(--u)); top: calc(19 * var(--u)); bottom: calc(14 * var(--u)); overflow: hidden; background: #1a0306; border: calc(.4 * var(--u)) solid var(--ink); }
+.poster .pic img { position: absolute; left: 50%; top: -4%; height: 112%; width: auto; max-width: none; transform: translateX(-50%); filter: grayscale(1) contrast(1.8) brightness(1.08); }
+.poster .pic .tone { position: absolute; inset: 0; background: #e01530; mix-blend-mode: multiply; }
+.poster .pic .dots { position: absolute; inset: 0; background: radial-gradient(circle, rgba(10, 3, 4, .9) 30%, transparent 34%) 0 0 / calc(1.2 * var(--u)) calc(1.2 * var(--u)); -webkit-mask: linear-gradient(160deg, transparent 50%, #000 85%); mask: linear-gradient(160deg, transparent 50%, #000 85%); }
+.poster .pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 60%, rgba(10, 3, 4, .85)); }
+.poster .card { position: absolute; left: 0; right: 0; bottom: 0; height: calc(13 * var(--u)); background: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(.6 * var(--u)); }
+.poster .card i { font: normal 400 calc(2.4 * var(--u))/1 Georgia, serif; color: var(--bone); letter-spacing: .3em; }
+.poster .card b { font: normal 400 calc(5 * var(--u))/1 UnifrakturMaguntia, serif; color: var(--red); letter-spacing: .04em; }
+.poster .card::before, .poster .card::after { content: ""; position: absolute; top: calc(1.5 * var(--u)); bottom: calc(1.5 * var(--u)); width: calc(5 * var(--u)); border: calc(.25 * var(--u)) solid var(--crim); }
+.poster .card::before { left: calc(3 * var(--u)); border-right: 0; } .poster .card::after { right: calc(3 * var(--u)); border-left: 0; }
+.thread { position: absolute; z-index: 3; left: calc(50cqw - 18 * var(--u)); top: calc(50cqh - 52 * var(--u)); width: calc(72 * var(--u)); height: calc(20 * var(--u)); pointer-events: none; overflow: visible; }
+
+/* ── The left column ── */
+.info { position: absolute; z-index: 4; left: calc(50cqw - 76 * var(--u)); top: calc(50cqh - 40 * var(--u)); width: calc(60 * var(--u)); }
+.ln { display: block; }
+.nm { font: 700 calc(2.6 * var(--u))/1 var(--body); letter-spacing: .12em; color: var(--bone); }
+.lv { display: flex; align-items: baseline; gap: calc(1.4 * var(--u)); margin-top: calc(1 * var(--u)); padding-left: calc(6 * var(--u)); }
+.lv small { font: italic 900 calc(3.6 * var(--u))/1 var(--loud); color: var(--red); }
+.lv b { font: italic 900 calc(10 * var(--u))/.85 var(--loud); color: var(--bone); text-shadow: calc(.6 * var(--u)) calc(.6 * var(--u)) 0 var(--crim); }
+.lv em { font: italic 800 calc(2.2 * var(--u))/1 var(--loud); letter-spacing: .08em; color: var(--ash); text-transform: uppercase; margin-left: calc(1 * var(--u)); }
+.lv em b { font-size: calc(4.4 * var(--u)); text-shadow: none; margin-left: .2em; }
+.hs { display: flex; gap: calc(3 * var(--u)); margin-top: calc(1 * var(--u)); padding-left: calc(14 * var(--u)); font: italic 900 calc(4.2 * var(--u))/1 var(--loud); }
+.hs small { font-size: .5em; color: var(--ash); margin-right: .3em; letter-spacing: .1em; }
+.hs i { font-style: inherit; color: var(--red2); font-size: .7em; }
+.per { display: flex; align-items: center; gap: calc(1.2 * var(--u)); margin-top: calc(2.2 * var(--u)); font: italic 800 calc(2.8 * var(--u))/1 var(--loud); }
+.per .ar { display: grid; place-items: center; min-width: calc(7 * var(--u)); height: calc(4.6 * var(--u)); padding: 0 calc(.8 * var(--u)); background: var(--bone); color: var(--ink); font: normal 400 calc(2.6 * var(--u))/1 Georgia, serif; clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%); }
+.per .an { color: var(--red2); text-transform: uppercase; letter-spacing: .1em; }
+.per .pn { font-size: calc(3.6 * var(--u)); }
+.gains { position: relative; margin: calc(2 * var(--u)) 0 0 calc(4 * var(--u)); width: calc(40 * var(--u)); padding: calc(1.6 * var(--u)) calc(3 * var(--u)) calc(1.6 * var(--u)) calc(4 * var(--u)); background: var(--bone); color: var(--ink);
+  transform: rotate(-3deg) skewX(-8deg); box-shadow: calc(.8 * var(--u)) calc(.8 * var(--u)) 0 var(--red), calc(-.6 * var(--u)) calc(-.6 * var(--u)) 0 var(--ink); transform-origin: 0 50%;
+  clip-path: polygon(0 4%, 30% 0, 100% 2%, 98% 96%, 60% 100%, 2% 98%); }
+.gains .row { display: grid; grid-template-columns: 1fr auto auto; gap: calc(1.4 * var(--u)); align-items: baseline; font: italic 900 calc(2.8 * var(--u))/1.35 var(--loud); }
+.gains .row span { text-transform: uppercase; letter-spacing: .06em; }
+.gains .row b { min-width: 2.2ch; text-align: right; font-variant-numeric: tabular-nums; }
+.gains .row i { font-style: inherit; color: var(--crim); min-width: 3ch; }
+.gains .learn { margin-top: calc(.6 * var(--u)); padding-top: calc(.6 * var(--u)); border-top: calc(.2 * var(--u)) solid var(--ink); font: 700 calc(1.9 * var(--u))/1.2 var(--body); }
+.gains .learn b { color: var(--crim); }
+
+/* ── LEVEL UP!! ── */
+.lvup { position: absolute; z-index: 6; left: calc(50cqw + 30 * var(--u)); top: calc(50cqh - 20 * var(--u)); transform: rotate(-16deg); padding: calc(1.4 * var(--u)) calc(2.4 * var(--u)) calc(1 * var(--u)); background: var(--bone);
+  border: calc(.6 * var(--u)) solid var(--ink); box-shadow: calc(1 * var(--u)) calc(1 * var(--u)) 0 var(--red), calc(1.8 * var(--u)) calc(1.8 * var(--u)) 0 var(--ink); clip-path: polygon(3% 0, 100% 4%, 96% 100%, 0 94%); text-align: center; }
+.lvup .l1, .lvup .l2 { display: block; font: normal 400 calc(8 * var(--u))/.9 Anton, Impact, sans-serif; color: var(--red); -webkit-text-stroke: calc(.35 * var(--u)) var(--ink); paint-order: stroke fill; letter-spacing: .02em; }
+.lvup .l2 { margin-left: calc(6 * var(--u)); font-size: calc(9.5 * var(--u)); }
+.lvup span span { display: inline-block; transform: translateY(var(--dy)) rotate(var(--rt)); }
+
+/* ── TOTAL EXP and Next ── */
+.tot { position: absolute; z-index: 5; left: calc(50cqw - 66 * var(--u)); top: calc(50cqh + 27 * var(--u)); display: flex; align-items: baseline; gap: calc(2 * var(--u)); transform: rotate(-3deg); white-space: nowrap; }
+.tot .k { font-size: calc(4.2 * var(--u)); }
+.tot .k .l { display: inline-block; padding: .04em .06em; margin-right: -.02em; transform: translateY(var(--dy)) rotate(var(--rt)); box-shadow: .06em .06em 0 var(--ink); }
+.tot .n { font: normal 400 calc(11 * var(--u))/1 "Abril Fatface", Didot, Georgia, serif; color: var(--red); text-shadow: calc(.6 * var(--u)) calc(.6 * var(--u)) 0 var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.tot .n u { text-decoration: none; color: var(--clot); }
+.f0 { font-family: Anton, Impact, sans-serif; } .f1 { font-family: "Abril Fatface", Didot, serif; } .f2 { font-family: "Special Elite", monospace; } .f3 { font-family: UnifrakturMaguntia, serif; }
+.k0 { background: var(--ink); color: var(--red2); } .k1 { background: var(--red); color: var(--ink); } .k2 { background: var(--bone); color: var(--crim); }
+.next { position: absolute; z-index: 7; right: 2.6cqw; bottom: 3cqh; display: flex; align-items: center; gap: calc(1 * var(--u)); padding: calc(1 * var(--u)) calc(2.4 * var(--u)) calc(1 * var(--u)) calc(1.4 * var(--u)); background: var(--ink); border: calc(.3 * var(--u)) solid var(--bone);
+  font: italic 900 calc(3.4 * var(--u))/1 var(--loud); text-transform: uppercase; letter-spacing: .08em; transform: skewX(-10deg); }
+.next i { display: grid; place-items: center; width: calc(3.6 * var(--u)); height: calc(3.6 * var(--u)); border-radius: 50%; background: var(--bone); color: var(--ink); font: normal 900 calc(1.8 * var(--u))/1 var(--body); font-style: normal; }
+.next:hover, .next:focus-visible { background: var(--red); color: var(--ink); }
+
+/* ── The entrance (replays for each person) ── */
+.go .flash { animation: flash .5s ease-out both; }
+@keyframes flash { 0% { opacity: .85; } 100% { opacity: 0; } }
+.go .poster { animation: poster .6s var(--spring) both; }
+@keyframes poster { from { transform: translate(calc(40 * var(--u)), calc(-14 * var(--u))) rotate(22deg) scale(1.15); opacity: 0; } }
+.go .thread path { stroke-dasharray: 120; animation: draw .7s .45s ease-out both; }
+@keyframes draw { from { stroke-dashoffset: 120; } }
+.go .ln { animation: slideL .4s var(--spring) both; animation-delay: calc(.2s + var(--i) * .07s); }
+@keyframes slideL { from { transform: translateX(calc(-14 * var(--u))); opacity: 0; } }
+.go .gains { animation: plate .45s .55s var(--spring) both; }
+@keyframes plate { from { transform: rotate(-3deg) skewX(-8deg) scaleX(0); } }
+.go .gains .row { animation: slideL .3s var(--spring) both; animation-delay: calc(.75s + var(--i) * .06s); }
+.go .lvup { animation: badge .5s .95s var(--spring) both; }
+@keyframes badge { 0% { transform: rotate(-40deg) scale(2.8); opacity: 0; } 60% { opacity: 1; } }
+.go .lvup span span { animation: bob .9s 1.5s ease-in-out infinite alternate; }
+@keyframes bob { to { transform: translateY(calc(var(--dy) * -1)) rotate(calc(var(--rt) * -1)); } }
+.go .rig { animation: shake .34s 1.12s steps(6) both; }
+@keyframes shake { 0%, 100% { transform: none; } 20% { transform: translate(calc(-.9 * var(--u)), calc(.6 * var(--u))); } 40% { transform: translate(calc(.8 * var(--u)), calc(-.5 * var(--u))); } 60% { transform: translate(calc(-.5 * var(--u)), calc(.3 * var(--u))); } 80% { transform: translate(calc(.3 * var(--u)), 0); } }
+.go .tot { animation: rise .45s .45s var(--spring) both; }
+@keyframes rise { from { transform: rotate(-3deg) translateY(calc(10 * var(--u))); opacity: 0; } }
+.go .next { animation: nxt .35s 1.9s ease-out both, pulse 1.2s 2.4s ease-in-out infinite alternate; }
+@keyframes nxt { from { opacity: 0; transform: skewX(-10deg) translateX(calc(6 * var(--u))); } }
+@keyframes pulse { to { box-shadow: 0 0 0 calc(.6 * var(--u)) var(--red); } }
+
+/* ── Phones: the poster on top, the numbers under it ── */
+@media (max-width: 720px) {
+  .look { --u: 1.05cqw; }
+  .slab { width: 62cqw; }
+  .poster { left: calc(42 * var(--u)); top: calc(3 * var(--u)); width: calc(48 * var(--u)); height: calc(88 * var(--u)); }
+  .thread { left: calc(34 * var(--u)); top: calc(1 * var(--u)); width: calc(64 * var(--u)); height: calc(18 * var(--u)); }
+  .info { left: calc(3 * var(--u)); top: calc(20 * var(--u)); width: calc(48 * var(--u)); }
+  .lv { padding-left: 0; } .hs { padding-left: calc(2 * var(--u)); flex-wrap: wrap; gap: calc(1 * var(--u)) calc(3 * var(--u)); }
+  .gains { margin-left: 0; width: calc(42 * var(--u)); }
+  .lvup { left: calc(50 * var(--u)); top: calc(70 * var(--u)); }
+  .tot { left: calc(3 * var(--u)); top: calc(96 * var(--u)); flex-direction: column; align-items: flex-start; gap: calc(.6 * var(--u)); }
+  .tot .n { font-size: calc(9 * var(--u)); }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 165 · menus</span>
+  <h1>Level <span>up</span></h1>
+  <p>Your P5R level-up screen, made Equinox's own: P5's WANTED poster becomes a red-and-black gothic MISSING poster that is also a tarot card, with LV, NEXT, HP and SP, the Persona, the stat gains, a tilted LEVEL UP!! badge and the EXP counter ticking up. Next goes on to Haechan.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" data-look="p" tabindex="0" aria-label="Level up. Enter or the Next button goes on.">
+    <div class="look x" aria-hidden="true"><div class="realwrap" data-real></div></div>
+    <div class="look p" aria-hidden="true" data-stage><div class="rig">
+      <img class="bg" src="../../assets/femc/bg/eq-well-3.webp" alt=""><i class="tint"></i><i class="slab"></i>
+      <div class="poster">
+        <div class="head"><b>Missing</b></div>
+        <div class="seen"><span>Last seen 00:00</span><span data-seen></span></div>
+        <div class="pic"><img data-face src="" alt=""><i class="tone"></i><i class="dots"></i></div>
+        <div class="card"><i data-num></i><b data-arc></b></div>
+      </div>
+      <svg class="thread" viewBox="0 0 72 20" preserveAspectRatio="none" aria-hidden="true"><path d="M-6 16 Q 10 2, 14 6 T 40 4 T 66 10 T 84 2" fill="none" stroke="#d7102c" stroke-width=".5"/><circle cx="14" cy="6" r="1.1" fill="#0a0304" stroke="#d7102c" stroke-width=".4"/><circle cx="62" cy="9" r="1.1" fill="#0a0304" stroke="#d7102c" stroke-width=".4"/></svg>
+      <div class="info">
+        <span class="ln nm" style="--i:0" data-name></span>
+        <span class="ln lv" style="--i:1"><small>LV</small><b data-lv></b><em>Next<b data-next></b></em></span>
+        <span class="ln hs" style="--i:2"><span><small>HP</small><b data-hp></b><i data-hpm></i></span><span><small>SP</small><b data-sp></b><i data-spm></i></span></span>
+        <span class="ln per" style="--i:3"><span class="ar" data-num2></span><span class="an" data-arc2></span><span class="pn" data-per></span></span>
+        <div class="gains" data-gains></div>
+      </div>
+      <div class="lvup" aria-label="Level up!"><span class="l1" data-l1></span><span class="l2" data-l2></span></div>
+      <div class="tot"><span class="k" data-totk></span><span class="n" data-tot>0</span></div>
+      <button type="button" class="next" data-next-btn><i>↵</i>Next</button>
+      <i class="flash"></i>
+    </div></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="who"><span class="lbl">Who</span><button type="button" data-w="0" aria-pressed="true">Solar</button><button type="button" data-w="1" aria-pressed="false">Haechan</button><button type="button" data-replay>Play again</button></div>
+  <div class="ctrl" id="looks"><span class="lbl">View</span><button type="button" data-l="p" aria-pressed="true">New look</button><button type="button" data-l="x" aria-pressed="false">In the game</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <p>The screen after a fight when someone levels up. It plays in: the poster swings in and pins to a red thread, the numbers slide in from the left, the gains plate snaps open, the LEVEL UP!! badge slams down with a shake, and the total EXP counts up. Next (or Enter, or a click on the picture) goes to the next person who levelled up: Solar, then Haechan.</p>
+    <ul>
+      <li><b class="opt">●</b><strong>New look.</strong> The poster is a MISSING notice and a tarot card at once: gothic letters on top, "last seen 00:00", the face in red and black, the arcana at the foot. Left: the name, LV and EXP to the next level, HP and SP (the new maximum in red), the arcana and Persona, and the stats that went up with their gains on a slanted bone plate (with any new skill). Haechan's poster shows his own face, arcana and Persona.</li>
+      <li><b class="opt">×</b><strong>In the game.</strong> Equinox has no level-up screen of its own today. A level-up is the small LEVEL UP! tag on that person's row of the results screen, with their gains under it (battle.js <code>resultsScreen</code>). This view rebuilds that screen from its own markup on Equinox's battle stylesheets (<code>equinox/css/battle-battle.css</code> and the rest that <code>femc-battle.html</code> swaps in), with Equinox's faces (<code>equinox/battle/faces.js</code>) and the engine's own numbers (<code>engine.js statsFor</code>, <code>skillsFor</code>, the same EXP sharing as <code>gainExp</code>) on a sample save where Solar and Haechan both level up. The fight's name is a sample. Solar's figure is her own HD peace pose, as the game shows when she wears no outfit.</li>
+    </ul>
+    <p>All numbers on the new look are samples. With the real code, the gains, HP / SP and the counter would come from the same <code>gainExp</code> rows the results screen uses.</p>
+  </div>
+  <div>
+    <h2>Art it would need</h2>
+    <ol>
+      <li>A level-up portrait for each fighter, drawn in red and black for the poster (the stand-ins are their face portraits with a filter). Solar and Haechan first, then Jungwon, Minji and the others.</li>
+      <li>The poster itself: an empty red-and-black gothic MISSING notice with a tarot-card foot, torn edges and pin holes (the portrait, name and arcana go on in code).</li>
+      <li>The LEVEL UP!! badge as word art, bone and red.</li>
+      <li>"TOTAL EXP" as cut-letter word art (the page builds it from letters until then).</li>
+    </ol>
+    <p><strong>Code: medium.</strong> A new screen in battle.js, shown after the fight for each person whose <code>gainExp</code> row has a level-up, before today's results screen (or instead of its LEVEL UP! tags). Next steps through them; Esc skips the rest.</p>
+    <p class="ask"><strong>Questions for Kat:</strong> 1. Show it for every party member who levels up, or only Solar (with the others' tags staying on the results)? 2. MISSING poster, or a plain tarot card? 3. Keep the results screen after it as it is?</p>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), S = F.querySelector('[data-stage]'), P = '../../assets/femc/portraits/';
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Sample numbers (the engine's own stat growth for Lv 11 → 12, engine.js statsFor, as the In the game view works out). Arcana and Personas from battle/data.js (Haenim: Fool; Dalnim: Universe).
+  var WHO = [
+    { name: 'Solar', face: 'solar-equinox/serious.webp', lv: 12, next: 640, hp: 128, hpm: 141, sp: 85, spm: 97, num: '0', arc: 'The Fool', arc2: 'Fool', per: 'Haenim', seen: 'Room 2-F',
+      gains: [['HP', 134, 141], ['SP', 92, 97], ['St', 13, 14], ['Ma', 16, 17], ['En', 11, 12], ['Ag', 14, 15], ['Lu', 14, 15]], exp: [3928, 4068] },
+    { name: 'Haechan', face: 'haechan-equinox/smirk.webp', lv: 12, next: 690, hp: 137, hpm: 149, sp: 71, spm: 80, num: '', arc: 'The Universe', arc2: 'Universe', per: 'Dalnim', seen: 'Class 3-F',
+      gains: [['HP', 141, 149], ['SP', 76, 80], ['St', 17, 18], ['Ma', 14, 15], ['En', 12, 13], ['Ag', 19, 20], ['Lu', 14, 15]], exp: [3870, 4010] }
+  ];
+  var who = 0, raf = 0;
+  function rng(s) { return function () { s = s + 0x6D2B79F5 | 0; var t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function letters(text, seed, kinds) {
+    var r = rng(seed), out = '';
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i]; if (ch === ' ') { out += '<span style="display:inline-block;width:.3em"></span>'; continue; }
+      var rt = ((r() - .5) * 14).toFixed(1), dy = ((r() - .5) * .14).toFixed(2);
+      out += kinds ? '<span class="l f' + Math.floor(r() * 4) + ' k' + Math.floor(r() * 3) + '" style="--rt:' + rt + 'deg;--dy:' + dy + 'em">' + ch + '</span>'
+        : '<span style="--rt:' + rt + 'deg;--dy:' + dy + 'em">' + ch + '</span>';
+    }
+    return out;
+  }
+  var fmt = function (n) { var s = String(Math.round(n)).padStart(7, '0'); return s.replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+  function setTot(n) { var s = fmt(n), lead = s.match(/^[0,]*/)[0]; F.querySelector('[data-tot]').innerHTML = '<u>' + lead + '</u>' + s.slice(lead.length); }
+  function q(sel) { return F.querySelector(sel); }
+  function paint() {
+    var w = WHO[who];
+    q('[data-face]').src = P + w.face;
+    q('[data-num]').textContent = w.num ? w.num : '·';
+    q('[data-arc]').textContent = w.arc;
+    q('[data-seen]').textContent = w.seen;
+    q('[data-name]').textContent = w.name;
+    q('[data-lv]').textContent = w.lv;
+    q('[data-next]').textContent = w.next;
+    q('[data-hp]').textContent = w.hp; q('[data-hpm]').textContent = '/' + w.hpm;
+    q('[data-sp]').textContent = w.sp; q('[data-spm]').textContent = '/' + w.spm;
+    q('[data-num2]').textContent = w.num || '✶';
+    q('[data-arc2]').textContent = w.arc2; q('[data-per]').textContent = w.per;
+    q('[data-gains]').innerHTML = w.gains.map(function (g, i) { return '<div class="row" style="--i:' + i + '"><span>' + g[0] + '</span><b data-from="' + g[1] + '" data-to="' + g[2] + '">' + g[1] + '</b><i>+' + (g[2] - g[1]) + '</i></div>'; }).join('');
+    q('[data-l1]').innerHTML = letters('LEVEL', 11 + who); q('[data-l2]').innerHTML = letters('UP!!', 23 + who);
+    q('[data-totk]').innerHTML = letters('TOTAL EXP', 5, true);
+    F.setAttribute('aria-label', w.name + ' levels up to ' + w.lv + '. Enter or the Next button goes on.');
+    document.querySelectorAll('#who [data-w]').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.w === who); });
+    play();
+  }
+  // The count: total EXP from before to after, and each gain ticking up, after the entrance.
+  function play() {
+    var w = WHO[who], gs = [].slice.call(F.querySelectorAll('.gains b[data-to]'));
+    S.classList.remove('go'); void S.offsetWidth; S.classList.add('go');
+    cancelAnimationFrame(raf);
+    if (reduce) { setTot(w.exp[1]); gs.forEach(function (b) { b.textContent = b.dataset.to; }); return; }
+    setTot(w.exp[0]);
+    var t0 = performance.now() + 600, dur = 1400;
+    (function tick(now) {
+      var k = Math.max(0, Math.min(1, (now - t0) / dur)), e = 1 - Math.pow(1 - k, 3);
+      setTot(w.exp[0] + (w.exp[1] - w.exp[0]) * e);
+      var kg = Math.max(0, Math.min(1, (now - t0 - 300) / 700));
+      gs.forEach(function (b) { b.textContent = Math.round(+b.dataset.from + (b.dataset.to - b.dataset.from) * kg); });
+      if (k < 1 || kg < 1) raf = requestAnimationFrame(tick);
+    })(performance.now());
+  }
+  function next() { who = (who + 1) % WHO.length; paint(); }
+  q('[data-next-btn]').addEventListener('click', function (e) { e.stopPropagation(); next(); });
+  F.addEventListener('click', function () { if (F.dataset.look === 'p') next(); });
+  F.addEventListener('keydown', function (e) {
+    if (F.dataset.look !== 'p') return;
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); next(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); who = (who + WHO.length - 1) % WHO.length; paint(); }
+  });
+  document.getElementById('who').addEventListener('click', function (e) {
+    if (e.target.closest('[data-replay]')) { if (F.dataset.look === 'p') play(); return; }
+    var b = e.target.closest('[data-w]'); if (!b) return; who = +b.dataset.w; paint();
+  });
+  document.getElementById('looks').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-l]'); if (!b) return; F.setAttribute('data-look', b.dataset.l);
+    if (b.dataset.l === 'x') realOpen(); else play();
+    this.querySelectorAll('[data-l]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+  });
+
+  /* ── "In the game": today's results screen, in an iframe at 1440 px wide (scaled to the frame), as demo 158 does for the menu.
+     The stylesheets are the ones femc-battle.html ends up with inside Equinox (its battle stylesheets swapped for the blood-red
+     equinox/css/battle-*.css, then equinox/battle.css, battle-ui.css, hub.css), on <html data-game="equinox"> and <body class="bt-page">
+     with <main id="bt-app">. equinox/config.js and portraits/index.js are handed to this page as the game page's would be, so
+     equinox/battle/faces.js swaps in the Equinox faces and their crops. REAL() builds the screen exactly as battle.js show() +
+     resultsScreen() write it, from gainExp's rows worked out by the engine (data.js, engine.js statsFor / skillsFor, save.js) on a
+     sample save. Nothing is saved, no fight is loaded. ── */
+  var REAL_CSS = ['equinox/css/battle-battle.css?v=4', 'equinox/css/battle-tartarus.css?v=4', 'equinox/css/battle-solstice-battle.css?v=4', 'equinox/battle.css?v=2', 'equinox/battle-ui.css?v=8', 'equinox/hub.css?v=1'];
+  var REAL_HEAD = ['equinox/config.js?v=32', 'portraits/index.js?v=172'];
+  var REAL_DATA = ['battle/data.js?v=45', 'battle/build.js?v=27', 'battle/shadows.js?v=3', 'battle/icons.js?v=12', 'battle/engine.js?v=25', 'battle/save.js?v=24', 'equinox/battle/faces.js?v=1'];
+  var REAL_W = 1440, realFrame = null;
+  function realSrc() {
+    var js = function (l) { return l.map(function (s) { return '<script src="assets/femc/' + s + '"><\/script>'; }).join(''); };
+    return '<!doctype html><html lang="en" data-game="equinox"><head><meta charset="utf-8"><base href="../../">' +
+      REAL_CSS.map(function (s) { return '<link rel="stylesheet" href="assets/femc/' + s + '">'; }).join('') + js(REAL_HEAD) +
+      '<script>try { parent.FEMC_GAME_CONFIG = window.FEMC_GAME_CONFIG; parent.FEMC_PORTRAITS = window.FEMC_PORTRAITS; } catch (e) {} window.FemcGame = { S: { slot: \'late\' }, settings: function () { return {}; } };<\/script>' + js(REAL_DATA) +
+      '</head><body class="bt-page"><main id="bt-app" aria-label="FEMC battle"></main><script>(' + REAL.toString() + ')();<\/script></body></html>';
+  }
+  function realFit() {
+    if (!realFrame) return;
+    var k = F.clientWidth / REAL_W;
+    realFrame.style.height = Math.round(F.clientHeight / k) + 'px'; realFrame.style.transform = 'scale(' + k + ')';
+  }
+  function realOpen() {
+    if (realFrame) return;
+    realFrame = document.createElement('iframe');
+    realFrame.className = 'real'; realFrame.title = 'Today’s Equinox results screen (the game’s own markup and stylesheets)';
+    realFrame.srcdoc = realSrc();
+    F.querySelector('[data-real]').appendChild(realFrame); realFit();
+  }
+  if (window.ResizeObserver) new ResizeObserver(realFit).observe(F); else window.addEventListener('resize', realFit);
+
+  function REAL() {
+    const W = window, D = W.FEMC_BATTLE_DATA, E = W.FemcBattleEngine, BS = W.FemcBattleSave, ICON = W.FemcIcons;
+    const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const yen = n => `¥${Math.round(n).toLocaleString('en-US')}`;
+    const need = lvl => D.progression.expToNext(lvl);
+    // battle.js portrait crops (focusOf / fvars / fimg) and pimg (no Wardrobe look: the plain portrait; faces.js swaps it to Equinox's).
+    const focusOf = (id, face) => { const f = D.faceFocus[id] || { x: 50, y: 40, s: 25, ar: 1.1 }, a = f.alt && f.alt[face]; return a ? Object.assign({}, f, a) : f; };
+    const fvars = (id, face) => { const f = focusOf(id, face); return `--fx:${f.x};--fy:${f.y};--fs:${(f.s / 100).toFixed(3)};--ar:${f.ar}`; };
+    const pimg = (id, face) => `${D.portraits}${id}/${face}.webp`;
+    const fimg = (id, face, alt = '', cls = '') => `<img class="fc${cls ? ' ' + cls : ''}" src="${pimg(id, face)}" alt="${esc(alt)}" style="${fvars(id, face)}" draggable="false">`;
+
+    /* The sample save: Solar and Haechan a few EXP short of Lv 12, Minji and Jungwon in the party, Akihiko and Yukari on the bench. */
+    const ON_HAND = ['solar', 'haechan', 'minji', 'jungwon', 'akihiko', 'yukari'];
+    let save = BS.fresh();
+    save.lvl = 11; save.party = ['haechan', 'minji', 'jungwon'];
+    save.mem = { haechan: { lvl: 11 }, minji: { lvl: 10 }, jungwon: { lvl: 11 }, akihiko: { lvl: 12 }, yukari: { lvl: 10 } };
+    save = BS.normalize(save);
+    save.exp = need(11) - 40; save.pts = 3;
+    Object.assign(save.mem.haechan, { exp: need(11) - 90 }); Object.assign(save.mem.minji, { exp: 60 }); Object.assign(save.mem.jungwon, { exp: 210 });
+    Object.assign(save.mem.akihiko, { exp: 30 }); Object.assign(save.mem.yukari, { exp: 90 });
+    const memberStats = (m, lvl) => E.statsFor(m.id, save, lvl);
+    /* battle.js gainExp (the bench share is data.js benchShare; no Dugout perk on this save). */
+    function gainExp(n) {
+      const share = D.progression.benchShare;
+      const rows = D.party.filter(m => ON_HAND.includes(m.id)).map(m => {
+        const inP = m.id === 'solar' || save.party.includes(m.id);
+        const rec = m.id === 'solar' ? save : save.mem[m.id];
+        const before = { lvl: rec.lvl, stats: memberStats(m, rec.lvl) };
+        const got = inP ? n : Math.round(n * share);
+        rec.exp += got;
+        let ups = 0;
+        while (rec.exp >= need(rec.lvl)) { rec.exp -= need(rec.lvl); rec.lvl++; ups++; if (m.id === 'solar') save.pts += D.progression.pointsPerLevel; }
+        return { m, inP, got, ups, before, after: memberStats(m, rec.lvl), lvl: rec.lvl, exp: rec.exp };
+      });
+      const ups = rows[0].ups;
+      return { rows, ups, any: rows.some(r => r.ups), pts: ups * D.progression.pointsPerLevel };
+    }
+    const mat = Object.keys(D.materials)[0];
+    const o = { title: 'B3F · The Well', rew: { exp: 140, yen: 186, drops: mat ? { [mat]: 1 } : {} }, back: 'Back to the map', notes: [] };
+    const g = gainExp(o.rew.exp), BR = true, run = null, first = true;
+
+    /* battle.js resultsScreen's markup, as written (story fights run with the bridge, so BR's buttons). */
+    const rows = g.rows.filter(r => r.inP).map((r, i) => {
+      const m = r.m, b = r.before.stats, a = r.after, pct = Math.round(r.exp / need(r.lvl) * 100);
+      const gains = r.ups ? ['hp', 'sp', 'st', 'ma', 'en', 'ag', 'lu'].filter(k => a[k] > b[k]).map(k => `<span>${k.toUpperCase()} <b>+${a[k] - b[k]}</b></span>`).join('') : '';
+      const learned = r.ups ? E.skillsFor(m.id, save, r.lvl).filter(x => !E.skillsFor(m.id, save, r.before.lvl).includes(x) && !((save.forgot || {})[m.id] || []).includes(E.rootOf(x))) : [];
+      const tired = run && run.tired && run.tired[m.id];
+      return `<div class="bt-res-row${tired ? ' tired' : ''}" style="animation-delay:${0.15 + i * 0.08}s"><div class="pic fcb">${fimg(m.id, tired ? m.faces.ko : m.faces.win)}</div>
+        <div><b>${esc(m.name)}<small>Lv ${r.lvl}</small></b>${r.ups ? '<span class="bt-lvup">LEVEL UP!</span>' : ''}${(o.nowTired || []).includes(m.id) ? '<span class="bt-tiredtag">TIRED</span>' : ''}
+        <div class="bt-expbar"><i style="width:${pct}%"></i></div>${gains ? `<div class="bt-gains">${gains}</div>` : ''}${learned.length ? `<div class="bt-gains learn">Learned ${learned.map(x => `<b>${esc(D.skills[x].name)}</b>`).join(', ')}</div>` : ''}</div></div>`;
+    }).join('') + (g.rows.some(r => !r.inP) ? `<div class="bt-bench"><small>Bench · +${g.rows.find(r => !r.inP).got} EXP</small>${g.rows.filter(r => !r.inP).map(r => `<span${r.ups ? ' class="up"' : ''}><i class="av fcb">${fimg(r.m.id, r.m.faces.idle)}</i>${esc(r.m.name)} <b>Lv ${r.lvl}${r.ups ? ' ↑' : ''}</b></span>`).join('')}</div>` : '');
+    const extra = [];
+    if (o.rew.yen) extra.push(`<span class="yen">${ICON.svg('yen')}+${yen(o.rew.yen)}</span>`);
+    Object.entries(o.rew.drops || {}).forEach(([k, n]) => extra.push(`<span class="drop">${ICON.of(k)}${esc(D.materials[k].name)}${n > 1 ? ` ×${n}` : ''}</span>`));
+    if (g.pts) extra.push(`<span class="pts">+${g.pts} Skill Points</span>`);
+    (o.notes || []).forEach(n => extra.push(`<span class="perk">${esc(n)}</span>`));
+    // The hero: Solar in her own look, her HD peace sign (battle.js winHd: cosmetics.js hdOwn, profile/solar-poses/).
+    const hero = `<div class="bt-res-heroW hd" aria-hidden="true"><img class="bt-res-hero hd" src="assets/femc/profile/solar-poses/peace.webp" alt="" draggable="false" data-mid="solar" onerror="this.parentNode.remove()"></div>`;
+    const html = `${hero}<div class="bt-res"><div>
+        <h1 class="bt-res-title"><small>${esc(o.title)}</small>RESULTS</h1>
+        <div class="bt-res-exp"><small>EXP</small>+${o.rew.exp}</div>
+        <div class="bt-res-extra" style="margin-top:18px">${extra.join('')}</div>
+        <div class="bt-res-btns">
+          <button type="button" class="bt-btn pink" data-go="next"><span>${esc(o.back || 'Continue')}</span></button>
+          <button type="button" class="bt-btn" data-go="tree"><span>${BR ? 'Skills' : 'Haenim’s Tree'}</span><small>${save.pts} SP</small></button>
+          ${BR ? '<button type="button" class="bt-btn" data-go="menu"><span>Menu</span><small>Party · Equipment</small></button>' : ''}
+        </div></div>
+      <div class="bt-res-list">${rows}</div></div>`;
+    // battle.js show()
+    const app = document.getElementById('bt-app');
+    app.innerHTML = `<div class="bt-screen bt-results" data-cls="bt-results" data-femc-quiet>${html}</div>`;
+    // battle.js buttonNav: Skills starts lit when Solar just earned points on the first showing.
+    const btns = [...app.querySelectorAll('.bt-btn:not(:disabled)')];
+    let at = save.pts > 0 && first && g.pts ? 1 : 0;
+    const lit = () => btns.forEach((b, j) => b.classList.toggle('on', j === at));
+    btns.forEach((b, j) => b.addEventListener('pointerenter', () => { at = j; lit(); }));
+    document.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowRight') at = (at + 1) % btns.length; else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') at = (at + btns.length - 1) % btns.length; else return; e.preventDefault(); lit(); });
+    lit();
+  }
+
+  paint();
+})();
+</script>
+</body>
+</html>

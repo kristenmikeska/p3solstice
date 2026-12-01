@@ -36,7 +36,7 @@
 .bgi { position: absolute; inset: -3%; width: 106%; height: 106%; object-fit: cover; filter: brightness(.3) saturate(.55) sepia(.25); }
 .wash { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(175deg, rgba(42, 5, 9, .6), rgba(10, 3, 4, .05) 50%, rgba(74, 10, 18, .55)); }
 /* candle / lantern light: two warm pools that flicker */
-.glow { position: absolute; z-index: 1; border-radius: 50%; pointer-events: none; mix-blend-mode: screen; animation: flick 3.1s linear infinite; }
+.glow { position: absolute; z-index: 4; border-radius: 50%; pointer-events: none; mix-blend-mode: screen; animation: flick 3.1s linear infinite; }
 .glow.g1 { left: -14cqw; top: -24cqh; width: 58cqw; height: 78cqh; background: radial-gradient(closest-side, rgba(255, 205, 175, .17), rgba(215, 16, 44, .09) 55%, transparent); }
 .glow.g2 { right: -10cqw; bottom: -20cqh; width: 46cqw; height: 70cqh; background: radial-gradient(closest-side, rgba(255, 190, 160, .13), rgba(143, 11, 31, .1) 60%, transparent); animation-duration: 2.3s; animation-delay: -.7s; }
 @keyframes flick { 0% { opacity: 1; } 9% { opacity: .8; } 15% { opacity: .96; } 33% { opacity: .76; } 47% { opacity: 1; } 64% { opacity: .85; } 80% { opacity: .97; } 90% { opacity: .82; } }
@@ -64,19 +64,23 @@
 @keyframes tick { to { transform: rotate(360deg); } }
 .dial.rewind .mh { animation: rewind .9s cubic-bezier(.5, 0, .2, 1); } .dial.rewind .hh { transition: transform .9s; transform: rotate(-150deg); }
 @keyframes rewind { from { transform: rotate(0); } to { transform: rotate(-720deg); } }
-.va .dial { left: 66cqw; top: 50cqh; width: 74cqh; height: 74cqh; }
+.va .dial { left: 76cqw; top: 54cqh; width: 72cqh; height: 72cqh; }
 .vb .dial { left: 30cqw; top: 30cqh; width: 82cqh; height: 82cqh; opacity: .38; }
 .vb .dial .rays { display: none; }
-.tall.va .dial { left: 66cqw; top: 70cqh; width: 72cqw; height: 72cqw; }
+.tall.va .dial { left: 80cqw; top: 76cqh; width: 66cqw; height: 66cqw; }
 .tall.vb .dial { left: 50cqw; top: 26cqh; width: 80cqw; height: 80cqw; }
 
-/* ── Camera (zooms in on a summon) ── */
-.cam { position: absolute; inset: 0; z-index: 3; transition: transform .45s var(--swing); transform-origin: 75% 25%; }
-.cam.zoom { transform: scale(1.12); }
+/* ── Camera: the whole stage (background, clock, Shadows, Solar) pushes in on Solar when a command is picked,
+   follows to the hit, and eases back out. JS sets the transform; the shake lives on .stage inside it. ── */
+.cam { position: absolute; inset: 0; z-index: 3; transform-origin: 0 0; transition: transform .45s cubic-bezier(.45, 0, .2, 1); }
+.stage { position: absolute; inset: 0; }
+.stage > .wash { z-index: 1; inset: -3%; }
+.foes { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.fxw { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
 .frame.dim .bgi { filter: brightness(.14) saturate(.5); transition: filter .3s; }
 
 /* ── Shadows ── */
-.foe { position: absolute; left: var(--x); bottom: var(--b); height: var(--h); aspect-ratio: 1.08; transform: translateX(-50%); cursor: pointer; transition: opacity .6s, filter .4s; }
+.foe { position: absolute; left: var(--x); bottom: var(--b); height: var(--h); aspect-ratio: 1.08; transform: translateX(-50%); cursor: pointer; pointer-events: auto; transition: opacity .6s, filter .4s; }
 .foe .im { position: absolute; inset: 0; animation: bob 3.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
 .foe img { width: 100%; height: 100%; object-fit: contain; filter: saturate(.8) drop-shadow(0 0 1.6cqh rgba(215, 16, 44, .35)); transition: transform .4s var(--spring); }
 .foe::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: -3%; height: 8%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .7), transparent); z-index: -1; }
@@ -86,18 +90,18 @@
 .foe.down img { transform: rotate(-14deg) translateY(10%) scale(.94); filter: brightness(.55) saturate(.5) drop-shadow(0 0 1cqh rgba(215, 16, 44, .5)); }
 .foe.down .im { animation: none; }
 .foe.gone { opacity: 0; filter: blur(4px); pointer-events: none; }
-.va .foe.f0 { --x: 13cqw; --b: 34cqh; --h: 48cqh; } .va .foe.f1 { --x: 29cqw; --b: 24cqh; --h: 40cqh; --d: -1.4s; }
-.vb .foe.f0 { --x: 15cqw; --b: 36cqh; --h: 46cqh; } .vb .foe.f1 { --x: 35cqw; --b: 30cqh; --h: 38cqh; --d: -1.4s; }
-.tall .foe.f0 { --x: 27cqw; --b: 52cqh; --h: 29cqh; } .tall .foe.f1 { --x: 73cqw; --b: 50cqh; --h: 24cqh; }
+.va .foe.f0 { --x: 14cqw; --b: 30cqh; --h: 55cqh; } .va .foe.f1 { --x: 29cqw; --b: 24cqh; --h: 45cqh; --d: -1.4s; }
+.vb .foe.f0 { --x: 14cqw; --b: 32cqh; --h: 53cqh; } .vb .foe.f1 { --x: 30cqw; --b: 24cqh; --h: 44cqh; --d: -1.4s; }
+.tall .foe.f0 { --x: 26cqw; --b: 55cqh; --h: 32cqh; } .tall .foe.f1 { --x: 73cqw; --b: 53cqh; --h: 27cqh; }
 
-/* ── Solar, big ── */
+/* ── Solar: about two-thirds of the frame at rest (the camera makes her big when she acts) ── */
 .hero { position: absolute; z-index: 5; right: var(--hr); bottom: var(--hb); height: var(--hh); aspect-ratio: 534 / 532; transform-origin: 50% 92%; transition: transform .34s var(--swing); }
 .hero .fl { position: absolute; inset: 0; transition: transform .18s ease-out; }
 .hero img { width: 100%; height: 100%; object-fit: contain; animation: breath 3.4s ease-in-out infinite; transform-origin: 50% 95%; }
 @keyframes breath { 50% { transform: scale(1.012, .992); } }
-.va .hero { --hr: -7cqw; --hb: -12cqh; --hh: 100cqh; }
-.vb .hero { --hr: 13cqw; --hb: -10cqh; --hh: 96cqh; }
-.tall .hero { --hr: -17cqw; --hb: -4cqh; --hh: 62cqh; }
+.va .hero { --hr: 6cqw; --hb: 3cqh; --hh: 64cqh; }
+.vb .hero { --hr: 24cqw; --hb: 3cqh; --hh: 63cqh; }
+.tall .hero { --hr: -5cqw; --hb: 1cqh; --hh: 56cqh; }
 .va .hero img { filter: drop-shadow(.45cqh 0 0 var(--red)) drop-shadow(-.45cqh 0 0 var(--red)) drop-shadow(0 .45cqh 0 var(--red)) drop-shadow(0 -.45cqh 0 var(--red)) drop-shadow(1.2cqh 1.2cqh 0 rgba(10, 3, 4, .85)); }
 .vb .hero img { filter: drop-shadow(-.5cqh -.2cqh 0 rgba(246, 225, 210, .55)) drop-shadow(0 0 2.4cqh rgba(255, 190, 160, .22)); }
 .hero.wind { transform: translateX(3cqw) scale(.97); }
@@ -110,19 +114,19 @@
 .hero.evoke { transform: scale(1.03); }
 .hero.flip .fl { transform: scaleX(-1); }
 .hero.smear img { filter: blur(1px) drop-shadow(-3cqw 0 0 rgba(215, 16, 44, .35)) drop-shadow(-6cqw 0 0 rgba(215, 16, 44, .18)); }
-.persona { position: absolute; z-index: 4; height: 92cqh; aspect-ratio: 1022 / 1538; right: 20cqw; bottom: 2cqh; opacity: 0; transform: translateY(18%) scale(.9);
+.persona { position: absolute; z-index: 4; height: 84cqh; aspect-ratio: 1022 / 1538; right: 14cqw; bottom: 5cqh; opacity: 0; transform: translateY(18%) scale(.9);
   transition: opacity .35s, transform .6s var(--spring); filter: drop-shadow(0 0 3cqh rgba(215, 16, 44, .75)) brightness(.95) contrast(1.1); pointer-events: none; }
 .persona img { width: 100%; height: 100%; object-fit: contain; }
 .persona.on { opacity: .96; transform: none; }
-.vb .persona { right: 36cqw; }
-.tall .persona { height: 52cqh; right: 30cqw; bottom: 22cqh; }
+.vb .persona { right: 31cqw; }
+.tall .persona { height: 50cqh; right: 22cqw; bottom: 20cqh; }
 
 /* ── Commands ── */
 .cmds { position: absolute; inset: 0; z-index: 8; pointer-events: none; transition: opacity .25s, transform .3s var(--swing); }
 .frame.busy .cmds, .frame.tgt .cmds { opacity: 0; transform: translateX(-3cqw); }
 .frame.tgt .cmds { opacity: .25; }
 .frame.busy .cmds .cmd, .frame.tgt .cmds .cmd { pointer-events: none; }
-.cmd { position: absolute; left: var(--x); top: var(--y); pointer-events: auto; cursor: pointer; transform: rotate(var(--r)); transition: transform .22s var(--spring); }
+.cmd { position: absolute; left: var(--x); top: var(--y); pointer-events: auto; cursor: pointer; transform: translateY(var(--dy, 0px)) rotate(var(--r)); transition: transform .22s var(--spring); }
 .cmd .w { position: relative; display: inline-block; font: italic 900 calc(4.6 * var(--u))/1 var(--loud); letter-spacing: .02em; color: var(--bone); white-space: nowrap; }
 .cmd .w i { display: inline-block; font-style: normal; transform: translateY(var(--y)) rotate(var(--r)); font-size: calc(var(--s) * 1em); padding: 0 .02em; }
 .cmd .w i.inv { background: var(--bone); color: var(--ink); padding: 0 .08em; }
@@ -132,20 +136,24 @@
 
 /* A: the trimmed fan */
 .va .cmd { display: flex; align-items: center; gap: calc(.8 * var(--u)); }
-.va .cmd .pl { position: relative; padding: calc(.5 * var(--u)) calc(1.4 * var(--u)) calc(.4 * var(--u)) calc(1.1 * var(--u)); }
+.va .cmd .pl { position: relative; display: block; padding: calc(.5 * var(--u)) calc(1.4 * var(--u)) calc(.4 * var(--u)) calc(1.1 * var(--u)); }
 .va .cmd .pl::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(10, 3, 4, .82); clip-path: polygon(4% 0, 100% 6%, 96% 100%, 0 92%); transition: background .15s; }
 .va .cmd .w { text-shadow: .25cqh .25cqh 0 var(--ink); }
-.va .cmd.on { transform: rotate(var(--r)) translateX(-1.6cqw) scale(1.28); z-index: 2; }
-.va .cmd.on .pl::before { background: var(--red); inset: -10% -6% -40% -4%; clip-path: polygon(3% 8%, 100% 0, 95% 76%, 60% 82%, 58% 100%, 50% 83%, 0 88%); box-shadow: none; }
-.va .cmd.on .pl::after { content: ""; position: absolute; inset: -18% -10% -48% -8%; z-index: -2; background: var(--ink); clip-path: polygon(3% 8%, 100% 0, 95% 76%, 60% 82%, 58% 100%, 50% 83%, 0 88%); transform: translate(.5cqh, .5cqh); }
+.va .cmd.on { transform: translateY(var(--dy, 0px)) rotate(var(--r)) translateX(-1.6cqw) scale(var(--ps, 1.28)); z-index: 2; }
+.tall.va .cmd.on { --ps: 1.15; }
+/* the picked plate holds its subtitle inside it (Dec 1 fix): the subtitle is in the flow, the plate covers it, the tail hangs below */
+.va .cmd.on .pl { padding-bottom: calc(1.1 * var(--u)); }
+.va .cmd.on .pl::before { background: var(--red); inset: -8% -6% -16% -4%; clip-path: polygon(3% 6%, 100% 0, 95% 86%, 60% 88%, 57% 100%, 51% 88%, 0 92%); box-shadow: none; }
+.va .cmd.on .pl::after { content: ""; position: absolute; inset: -12% -9% -20% -7%; z-index: -2; background: var(--ink); clip-path: polygon(3% 6%, 100% 0, 95% 86%, 60% 88%, 57% 100%, 51% 88%, 0 92%); transform: translate(.5cqh, .5cqh); }
 .va .cmd.on .w { color: var(--ink); text-shadow: none; }
 .va .cmd.on .w i.inv { background: var(--ink); color: var(--bone); }
 .va .cmd.on .k { display: grid; animation: pop .3s var(--spring); }
-.va .cmd.on .s { display: block; position: absolute; left: calc(1.2 * var(--u)); top: 100%; margin-top: calc(.2 * var(--u)); font-size: calc(1.25 * var(--u)); color: var(--ink); }
+.va .cmd.on .s { display: block; margin: calc(.45 * var(--u)) 0 0 calc(.1 * var(--u)); font-size: calc(1.25 * var(--u)); line-height: 1.1; color: var(--ink); }
+.tall.va .cmd .w { font-size: calc(4 * var(--u)); }
 @keyframes pop { from { transform: scale(.2) rotate(-40deg); } }
 
 /* B: P5X plates with lace edges */
-.vb .cmd { width: var(--pw, 23cqw); height: calc(7.2 * var(--u)); transform: none; display: flex; align-items: center; gap: calc(1 * var(--u)); padding: 0 calc(1.4 * var(--u)) calc(.5 * var(--u)) calc(2 * var(--u));
+.vb .cmd { width: var(--pw, 23cqw); height: calc(7.2 * var(--u)); display: flex; align-items: center; gap: calc(1 * var(--u)); padding: 0 calc(1.4 * var(--u)) calc(.5 * var(--u)) calc(2 * var(--u));
   transition: transform .22s var(--spring), left .22s var(--spring); }
 .vb .cmd::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgba(10, 3, 4, .94), rgba(42, 5, 9, .92));
   clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%);
@@ -158,7 +166,8 @@
 .vb .cmd .w i.inv { background: none; color: inherit; padding: 0 .02em; }
 .vb .cmd .s { display: block; margin-left: auto; align-self: flex-end; margin-bottom: calc(1.4 * var(--u)); font-size: calc(1.3 * var(--u)); color: var(--ash); }
 .vb .cmd .k { display: grid; width: calc(3 * var(--u)); height: calc(3 * var(--u)); font-size: calc(1.6 * var(--u)); }
-.vb .cmd.on { transform: translateX(-2.6cqw) scale(1.05); z-index: 2; }
+.vb .cmd { transform: translateY(var(--dy, 0px)); }
+.vb .cmd.on { transform: translateY(var(--dy, 0px)) translateX(-2.6cqw) scale(1.05); z-index: 2; }
 .vb .cmd.on::before { background: linear-gradient(100deg, var(--red), var(--crim)); }
 .vb .cmd.on .w { color: var(--ink); } .vb .cmd.on .w i.b { color: var(--bone); text-shadow: .3cqh .3cqh 0 var(--ink); }
 .vb .cmd.on .s { color: var(--ink); }
@@ -166,8 +175,10 @@
   clip-path: polygon(50% 0, 58% 30%, 85% 12%, 70% 40%, 100% 45%, 72% 58%, 92% 85%, 60% 70%, 52% 100%, 42% 72%, 12% 90%, 28% 60%, 0 52%, 28% 40%, 10% 14%, 40% 30%); transition: transform .2s var(--spring); }
 .vb .cmd.on .burst { transform: translateY(-50%) scale(1) rotate(-12deg); }
 .vb .cmd.punch { animation: punch .32s var(--spring); }
-@keyframes punch { 30% { transform: translateX(-4cqw) scale(1.12); } }
-.tall.vb .cmd { --pw: 48cqw; }
+@keyframes punch { 30% { transform: translateY(var(--dy, 0px)) translateX(-4cqw) scale(1.12); } }
+.tall.vb .cmd { --pw: 48cqw; height: calc(5.8 * var(--u)); }
+.tall.vb .cmd .w { font-size: calc(3.1 * var(--u)); }
+.tall.vb .cmd .s { margin-bottom: calc(1 * var(--u)); }
 
 /* ── Party heads (black and white) ── */
 .heads { position: absolute; z-index: 9; left: 2cqw; bottom: calc(3 * var(--u)); display: flex; gap: calc(.5 * var(--u)); pointer-events: none; transition: opacity .3s; }
@@ -325,9 +336,9 @@
 .vb .hint { right: 2.4cqw; bottom: calc(2.8 * var(--u)); }
 .tall .hint { display: none; }
 .turn { position: absolute; z-index: 11; padding: calc(.5 * var(--u)) calc(1.4 * var(--u)) calc(.4 * var(--u)); background: var(--bone); color: var(--ink); font: italic 900 calc(1.7 * var(--u))/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; transform: rotate(-4deg); pointer-events: none; transition: opacity .25s; }
-.va .turn { left: 41cqw; top: 12cqh; }
+.va .turn { left: 44cqw; top: 11cqh; }
 .vb .turn { left: 72cqw; top: 26cqh; }
-.tall .turn { left: 4cqw; top: 46cqh; }
+.tall .turn { left: 4cqw; top: 44.5cqh; }
 .frame.busy .turn, .frame.tgt .turn { opacity: 0; }
 
 /* ── In the game: the real battle page in an iframe, 1440 px wide, scaled to the frame ── */
@@ -341,6 +352,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .glow, .dial .rays, .dial .mh, .mark .ring, .mark .heart, .hero img, .foe .im { animation: none !important; }
+  /* no camera moves and no body moves: the action is just the frame swap */
+  .cam, .hero { transform: none !important; transition: none !important; }
 }
 </style>
 </head>
@@ -349,18 +362,21 @@
   <a class="back" href="index.html#new">‹ All demos</a>
   <span class="kick">Equinox · demo 161 · battle</span>
   <h1>The battle screen, <span>Equinox</span></h1>
-  <p>Royal's energy with fewer things on screen, dressed in Equinox: clock hands, red thread, cracked glass, candle light and lace. Solar is big, the party are black-and-white heads, the navigator only talks when it matters, and every command plays its own little action. Click a command (or use the arrow keys and Enter).</p>
+  <p>Royal's energy with fewer things on screen, dressed in Equinox: clock hands, red thread, cracked glass, candle light and lace. Solar gets big when she acts, the party are black-and-white heads, the navigator only talks when it matters, and every command plays its own little action. Click a command (or use the arrow keys and Enter).</p>
+  <p><strong>Changed Dec 1 (Kat's notes):</strong> Solar is smaller at rest so the Shadows have room; picking a command zooms the camera in on her action (and follows Attack and Persona to the hit), then eases back out; the picked button now holds its whole subtitle and the words below it step aside.</p>
 </header>
 <main class="wrap">
   <div class="frame va" id="F" tabindex="0" aria-label="Battle screen. Arrow keys choose a command, Enter picks, Esc goes back.">
-    <img class="bgi" src="../../assets/femc/bg/eq-well-3.webp" alt="">
-    <i class="wash"></i><i class="glow g1"></i><i class="glow g2"></i>
-    <div class="dial" id="dial"></div>
-    <div class="cam" id="cam">
+    <div class="cam" id="cam"><div class="stage" id="stage">
+      <img class="bgi" src="../../assets/femc/bg/eq-well-3.webp" alt="">
+      <i class="wash"></i>
+      <div class="dial" id="dial"></div>
       <div class="foes" id="foes"></div>
       <div class="persona" id="per"><img alt="" src="../../assets/femc/equinox/art/personas/haenim-equinox.webp"></div>
       <div class="hero" id="hero"><div class="fl"><img id="heroImg" alt="Solar" src="../../assets/femc/equinox/art/poses/solar-pose-0.webp"></div></div>
-    </div>
+      <div class="fxw" id="fxw"></div>
+    </div></div>
+    <i class="glow g1"></i><i class="glow g2"></i>
     <svg class="thread" id="thread" aria-hidden="true"><path id="thr" d=""/></svg>
     <div class="mark" id="mark" aria-hidden="true"></div>
     <div class="cmds" id="cmds" role="menu" aria-label="Commands"></div>
@@ -443,10 +459,10 @@
     { k: 'escape', w: 'Escape', s: 'Run for the rope', key: 'E', c: 'var(--ash)' }
   ];
   var POS = {
-    a: [[41, 19, -9], [36.5, 30.5, -5], [35, 42, -1], [36.5, 53.5, 3], [40, 65, 7], [45, 76, 11]],
-    at: [[4, 59, -6], [3, 65.5, -3], [3, 72, 0], [4, 78.5, 3], [6, 85, 6], [9, 91, 9]],
+    a: [[45, 19, -9], [40.5, 30.5, -5], [39, 42, -1], [40.5, 53.5, 3], [44, 65, 7], [49, 76, 11]],
+    at: [[4, 50, -6], [3, 57.2, -3], [3, 64.4, 0], [4, 71.6, 3], [6, 78.8, 6], [9, 86, 9]],
     b: [[70, 36], [71.3, 45.5], [72.6, 55], [73.9, 64.5], [75.2, 74], [76.5, 83.5]],
-    bt: [[3, 58], [4.2, 64.6], [5.4, 71.2], [6.6, 77.8], [7.8, 84.4], [9, 91]]
+    bt: [[3, 50], [4.2, 57.2], [5.4, 64.4], [6.6, 71.6], [7.8, 78.8], [9, 86]]
   };
   var PARTY = [
     { id: 'solar', n: 'Solar', face: 'solar-equinox/serious', mhp: 182, msp: 96 },
@@ -534,6 +550,30 @@
   }
   function paintCmds() {
     Array.prototype.forEach.call($('cmds').children, function (el, i) { el.classList.toggle('on', i === st.sel); el.setAttribute('aria-current', i === st.sel ? 'true' : 'false'); });
+    spaceCmds();
+  }
+  // Dec 1 fix: the picked plate is bigger (scaled, with its subtitle and tail), so the words before it step up and the
+  // words after it step down just enough that nothing overlaps; then the whole fan is kept inside the frame.
+  function spaceCmds() {
+    var els = Array.prototype.slice.call($('cmds').children), n = els.length;
+    if (!n || !F.clientHeight) return;
+    var tall = F.classList.contains('tall'), a = st.v === 'a', H = F.clientHeight;
+    var sc = a ? (tall ? 1.15 : 1.28) : 1.05, t0 = a ? -.12 : 0, t1 = a ? 1.24 : 1, gap = H * (tall ? .008 : .012);
+    var box = els.map(function (el, i) {
+      var h = el.offsetHeight, w = el.offsetWidth, r = Math.abs(parseFloat(el.style.getPropertyValue('--r')) || 0) * Math.PI / 180;
+      var on = i === st.sel, k = on ? sc : 1, lo = on ? t0 : 0, hi = on ? t1 : 1, c = el.offsetTop + h / 2, cs = Math.cos(r), sn = Math.sin(r);
+      return { a: c + k * ((lo - .5) * h * cs - w * sn / 2), b: c + k * ((hi - .5) * h * cs + w * sn / 2) };
+    });
+    var sel = st.sel, up = 0, down = 0;
+    if (sel > 0) up = Math.max(0, box[sel - 1].b + gap - box[sel].a);
+    if (sel < n - 1) down = Math.max(0, box[sel].b + gap - box[sel + 1].a);
+    var dy = els.map(function (el, i) { return i < sel ? -up : i > sel ? down : 0; });
+    var top = Infinity, bot = -Infinity;
+    box.forEach(function (b, i) { top = Math.min(top, b.a + dy[i]); bot = Math.max(bot, b.b + dy[i]); });
+    var minY = H * (a ? .05 : .06), maxY = H * (a ? .95 : .955), shift = 0;
+    if (bot > maxY) shift = maxY - bot;
+    if (top + shift < minY) shift = minY - top;
+    els.forEach(function (el, i) { el.style.setProperty('--dy', (dy[i] + shift).toFixed(1) + 'px'); });
   }
   var CRACK = '<svg viewBox="0 0 40 40" preserveAspectRatio="none"><path d="M22 2l-4 12 7 5-9 9 3 10M18 14l-10 3M25 19l11-4M16 28l-9 6"/></svg>';
   function buildHeads() {
@@ -574,6 +614,28 @@
   function foePt(i) { return rel(foeEl(i), .5, .48); }
   function heroPt(fx, fy) { return rel($('hero'), fx, fy); }
   function handPt() { return st.v === 'b' || F.classList.contains('tall') ? heroPt(.3, .42) : heroPt(.32, .42); }
+  // stage ("world") points: layout boxes inside the camera, so they don't move when the camera does
+  function heroW(fx, fy) { var e = $('hero'); return { x: e.offsetLeft + e.offsetWidth * fx, y: e.offsetTop + e.offsetHeight * fy }; }
+  function foeW(i) { var e = foeEl(i); return { x: e.offsetLeft, y: e.offsetTop + e.offsetHeight * .48, w: e.offsetWidth }; } // .foe is centred on its left
+  // a frame point -> the stage point under it right now (the camera's live, mid-move matrix)
+  function toW(p) {
+    var t = getComputedStyle($('cam')).transform;
+    if (!t || t === 'none' || !window.DOMMatrix) return { x: p.x, y: p.y };
+    var q = new DOMMatrix(t).inverse().transformPoint(new DOMPoint(p.x, p.y));
+    return { x: q.x, y: q.y };
+  }
+
+  /* ── Camera: push in on a stage point (it lands at qx, qy of the frame), scale s, tilt rot; never shows past the background ── */
+  function camTo(p, s, rot, ms, qx, qy) {
+    if (RM.matches) return;
+    var W = F.clientWidth, H = F.clientHeight, sl = Math.abs(rot) * Math.PI / 180 * .7 * Math.max(W, H);
+    var tx = (qx == null ? .5 : qx) * W - s * p.x, ty = (qy == null ? .5 : qy) * H - s * p.y;
+    function fit(v, L) { var lo = L + sl - 1.03 * s * L, hi = .03 * s * L - sl; return lo > hi ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, v)); }
+    tx = fit(tx, W); ty = fit(ty, H);
+    var c = $('cam'); c.style.transitionDuration = (ms || 450) + 'ms';
+    c.style.transform = 'translate(' + (tx + s * p.x).toFixed(1) + 'px,' + (ty + s * p.y).toFixed(1) + 'px) rotate(' + rot + 'deg) scale(' + s + ') translate(' + (-p.x).toFixed(1) + 'px,' + (-p.y).toFixed(1) + 'px)';
+  }
+  function camRest(ms) { var c = $('cam'); c.style.transitionDuration = (ms == null ? 500 : ms) + 'ms'; c.style.transform = ''; }
 
   /* ── Hero ── */
   function frame(k) { $('heroImg').src = POSE + FR[k] + '.webp'; }
@@ -581,18 +643,20 @@
   function heroCls(c) { $('hero').className = 'hero' + (c ? ' ' + c : ''); }
 
   /* ── Effects ── */
-  function fxAdd(html, x, y, ms, cls) {
+  // world = true: the effect lives on the stage (inside the camera) so it stays on its Shadow / on Solar while the camera moves
+  function fxAdd(html, x, y, ms, cls, world) {
+    if (world) { var w = toW({ x: x, y: y }); x = w.x; y = w.y; }
     var d = document.createElement('div'); d.className = cls || ''; d.style.left = x + 'px'; d.style.top = y + 'px'; d.innerHTML = html || '';
-    $('fx').appendChild(d); later(function () { if (d.parentNode) d.parentNode.removeChild(d); }, ms || 1200); return d;
+    $(world ? 'fxw' : 'fx').appendChild(d); later(function () { if (d.parentNode) d.parentNode.removeChild(d); }, ms || 1200); return d;
   }
   function flash(red) { var f = $('flash'); f.className = 'flash'; void f.offsetWidth; f.className = 'flash on' + (red ? ' red' : ''); }
-  function shake() { if (RM.matches) return; var c = $('cam'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); later(function () { c.classList.remove('shake'); }, 320); }
+  function shake() { if (RM.matches) return; var c = $('stage'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); later(function () { c.classList.remove('shake'); }, 320); }
   function num(n, x, y, heal) {
     var s = (heal ? '+' : '') + n, h = s.split('').map(function (c, i) { return '<i style="--r:' + [-6, 5, -3, 7, -4][i % 5] + 'deg">' + c + '</i>'; }).join('');
-    fxAdd(h, x, y, 1150, 'num' + (heal ? ' heal' : ''));
+    fxAdd(h, x, y, 1150, 'num' + (heal ? ' heal' : ''), !heal);
   }
-  function slash(x, y, a) { fxAdd('<svg viewBox="0 0 100 100"><path d="M2 54C30 40 70 38 98 46 70 46 34 50 2 54z"/></svg>', x, y, 450, 'slash').style.setProperty('--a', a + 'deg'); }
-  function burst(x, y) { fxAdd('', x, y, 520, 'burst'); }
+  function slash(x, y, a) { fxAdd('<svg viewBox="0 0 100 100"><path d="M2 54C30 40 70 38 98 46 70 46 34 50 2 54z"/></svg>', x, y, 450, 'slash', true).style.setProperty('--a', a + 'deg'); }
+  function burst(x, y) { fxAdd('', x, y, 520, 'burst', true); }
   function shards(x, y) {
     if (RM.matches) return;
     for (var i = 0; i < 18; i++) {
@@ -646,6 +710,7 @@
     if (i != null) st.tgt = i;
     if (st.foes[st.tgt].gone) st.tgt = st.foes.findIndex(function (f) { return !f.gone; });
     paintTarget(); hint();
+    later(function () { if (st.mode === 'target') paintTarget(); }, 500); // re-aim once the camera has finished easing back
   }
   function paintTarget() {
     var m = $('mark'), path = $('thr');
@@ -683,7 +748,7 @@
   }
   function busy() { st.mode = 'busy'; hint(); }
   function done() {
-    heroCls(''); idleFrame(); F.classList.remove('dim'); $('cam').classList.remove('zoom'); $('per').classList.remove('on');
+    heroCls(''); idleFrame(); F.classList.remove('dim'); camRest(450); $('per').classList.remove('on');
     Array.prototype.forEach.call($('heads').children, function (h) { h.classList.remove('pick'); });
     if (st.foes.every(function (f) { return f.down || f.gone; }) && st.foes.some(function (f) { return !f.gone; })) { allDown(); return; }
     st.mode = 'menu'; hint();
@@ -715,52 +780,63 @@
     busy(); hush();
     var h, p, back;
     if (kind === 'attack') {
-      // wind-up (glaive drawn back), then the lunge across the field, slash, and back
-      p = foePt(i); h = heroPt(.55, .5);
+      // the camera pushes in on Solar's wind-up, follows her lunge to the Shadow for the slash, then eases back out
+      var fw = foeW(i);
+      camTo(heroW(.5, .42), 1.5, -2, 420, .58, .5);
       heroCls('wind'); frame('atk');
       later(function () {
-        frame('lunge'); $('hero').style.setProperty('--lx', RM.matches ? '0px' : Math.round(p.x - h.x + p.w * .45) + 'px'); heroCls('lunge smear');
-      }, 300);
+        frame('lunge'); $('hero').style.setProperty('--lx', RM.matches ? '0px' : Math.round(fw.x - heroW(.55, .5).x + fw.w * .45) + 'px'); heroCls('lunge smear');
+        camTo({ x: fw.x + fw.w * .2, y: fw.y }, 1.32, 1.5, 300, .5, .5);
+      }, 480);
       later(function () {
+        p = foePt(i);
         slash(p.x, p.y, -24); later(function () { slash(p.x, p.y, 20); }, 90); flash();
         back = hitFoe(i, 64 + Math.round(Math.random() * 18), 'attack');
         heroCls('lunge');
-        later(function () { heroCls(''); frame('atk'); }, 260);
-        later(done, 260 + back);
-      }, 500);
+        later(function () { heroCls(''); frame('atk'); camRest(520); }, 300);
+        later(done, 300 + Math.max(back, 560));
+      }, 700);
     } else if (kind === 'persona') {
-      // the Evoker: gun to the temple, the camera leans in, glass shatters, Haenim rises, Eiha flies
-      heroCls('evoke'); frame('evoke'); F.classList.add('dim'); $('cam').classList.add('zoom');
+      // the Evoker: the camera pushes right in on her face, glass shatters, Haenim rises; then it follows Eiha to the Shadow
+      heroCls('evoke'); frame('evoke'); F.classList.add('dim');
+      camTo(heroW(.45, .3), 1.6, -2.5, 520, .56, .42);
       later(function () {
         var t = heroPt(.42, .2); flash(); cracks(t.x, t.y); shards(t.x, t.y); stamp('Haenim', '', 'ink', 750);
         $('per').classList.add('on');
       }, 650);
-      later(function () { $('cam').classList.remove('zoom'); frame('spell'); heroCls('reach'); }, 1500);
+      later(function () { frame('spell'); heroCls('reach'); var fw = foeW(i); camTo(fw, 1.3, 1.5, 480, .5, .5); }, 1500);
       later(function () {
-        var s = handPt(); p = foePt(i);
-        var o = fxAdd('', s.x, s.y, 600, 'orb');
-        requestAnimationFrame(function () { o.style.left = p.x + 'px'; o.style.top = p.y + 'px'; });
+        var o = fxAdd('', handPt().x, handPt().y, 600, 'orb', true);
+        requestAnimationFrame(function () { var q = toW(foePt(i)); o.style.left = q.x + 'px'; o.style.top = q.y + 'px'; });
       }, 1650);
-      later(function () { p = foePt(i); burst(p.x, p.y); back = hitFoe(i, 88 + Math.round(Math.random() * 14), 'persona'); later(done, back); }, 2000);
+      later(function () {
+        p = foePt(i); burst(p.x, p.y); back = hitFoe(i, 88 + Math.round(Math.random() * 14), 'persona');
+        later(function () { camRest(520); }, 350);
+        later(done, Math.max(back, 900));
+      }, 2000);
     } else if (kind === 'guard') {
+      camTo(heroW(.5, .45), 1.45, -1.5, 420, .55, .5);
       heroCls('brace'); frame('brace');
       later(function () {
         h = heroPt(.52, .52);
         var sc = '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" stroke-width="1.6"/><circle cx="50" cy="50" r="38" stroke-width=".8" stroke-dasharray="1 3"/>';
         for (var k = 0; k < 24; k++) { var a = k * 15 * Math.PI / 180; sc += '<circle cx="' + (50 + Math.sin(a) * 47).toFixed(1) + '" cy="' + (50 - Math.cos(a) * 47).toFixed(1) + '" r="3" stroke-width="1" fill="none"/>'; }
-        fxAdd(sc + '</svg>', h.x, h.y, 1350, 'shield');
+        fxAdd(sc + '</svg>', h.x, h.y, 1350, 'shield', true);
       }, 140);
       later(function () { stamp('Guard', '', 'bone', 700); }, 260);
-      later(done, 1500);
+      later(function () { camRest(500); }, 1050);
+      later(done, 1550);
     } else if (kind === 'item') {
       // reaches into her coat, then holds a bottle up; it heals the one in the most trouble
+      camTo(heroW(.42, .4), 1.5, -2, 450, .55, .5);
       heroCls('dip'); frame('hunch');
       later(function () { heroCls('reach'); frame('show'); }, 520);
       later(function () {
         var s = heroPt(.31, .36);
-        fxAdd('<svg viewBox="0 0 30 46"><path d="M11 2h8v5h-8z" fill="#4a0a12"/><path d="M12 7h6v7c6 2 10 8 10 15 0 9-6 15-13 15S2 38 2 29c0-7 4-13 10-15z" fill="rgba(246,239,233,.25)" stroke="#f6efe9" stroke-width="1.4"/><path d="M4 30c0 7 5 12 11 12s11-5 11-12c-4 2-8-2-11 0s-7 2-11 0z" fill="#d7102c"/><path d="M9 20c-2 2-3 5-3 8" stroke="#f6efe9" stroke-width="1.2" fill="none"/></svg>', s.x, s.y, 1050, 'vial');
+        fxAdd('<svg viewBox="0 0 30 46"><path d="M11 2h8v5h-8z" fill="#4a0a12"/><path d="M12 7h6v7c6 2 10 8 10 15 0 9-6 15-13 15S2 38 2 29c0-7 4-13 10-15z" fill="rgba(246,239,233,.25)" stroke="#f6efe9" stroke-width="1.4"/><path d="M4 30c0 7 5 12 11 12s11-5 11-12c-4 2-8-2-11 0s-7 2-11 0z" fill="#d7102c"/><path d="M9 20c-2 2-3 5-3 8" stroke="#f6efe9" stroke-width="1.2" fill="none"/></svg>', s.x, s.y, 1050, 'vial', true);
       }, 600);
       later(function () {
+        camRest(500);
         var who = PARTY.slice().sort(function (a, b) { return st.hp[a.id] / a.mhp - st.hp[b.id] / b.mhp; })[0];
         var gain = Math.min(who.mhp - st.hp[who.id], 120) || 60;
         st.hp[who.id] = Math.min(who.mhp, st.hp[who.id] + gain);
@@ -770,8 +846,9 @@
       }, 1350);
       later(done, 1900);
     } else if (kind === 'tactics') {
-      // she turns to a teammate and calls the plan; their head steps forward with it
+      // she turns to a teammate and calls the plan; their head steps forward with it (the thread is drawn once the camera has settled)
       var mate = PARTY[1 + st.tac % 3]; st.tac++;
+      camTo(heroW(.45, .4), 1.4, -1.5, 400, .58, .5);
       heroCls('reach'); frame('spell');
       later(function () {
         var hd = headEl(mate.id); hd.querySelector('.tag').textContent = mate.n + ': ' + mate.tac; hd.classList.add('pick');
@@ -779,15 +856,16 @@
         $('thread').setAttribute('viewBox', '0 0 ' + W + ' ' + H);
         var path = $('thr'); path.setAttribute('d', 'M' + a.x.toFixed(0) + ' ' + a.y.toFixed(0) + 'Q' + ((a.x + b.x) / 2).toFixed(0) + ' ' + (Math.max(a.y, b.y) + H * .06).toFixed(0) + ' ' + b.x.toFixed(0) + ' ' + b.y.toFixed(0));
         path.classList.remove('on'); void path.getBoundingClientRect(); path.classList.add('on');
-      }, 260);
-      later(function () { $('thr').classList.remove('on'); }, 1700);
-      later(done, 1900);
+      }, RM.matches ? 260 : 480);
+      later(function () { $('thr').classList.remove('on'); camRest(480); }, 1500);
+      later(done, 1950);
     } else if (kind === 'escape') {
-      // a glance back over the rope, the clock tries to wind back, and the Well holds on
+      // a glance back over the rope (the camera tilts the other way), the clock tries to wind back, and the Well holds on
+      camTo(heroW(.5, .45), 1.45, 2, 450, .52, .5);
       heroCls('flip'); frame('idle');
       later(function () { heroCls('flip run'); frame('crouch'); $('dial').classList.add('rewind'); }, 480);
       later(function () { stamp('No way out', 'the Well won’t let go', 'ink', 1000); shake(); }, 1050);
-      later(function () { $('dial').classList.remove('rewind'); heroCls(''); }, 1900);
+      later(function () { $('dial').classList.remove('rewind'); heroCls(''); camRest(500); }, 1500);
       later(done, 2150);
     }
   }
@@ -884,7 +962,7 @@
   /* ── Variant and layout ── */
   function layout() {
     var tall = F.clientWidth / F.clientHeight < 1.2;
-    if (tall !== F.classList.contains('tall')) { F.classList.toggle('tall', tall); buildCmds(); }
+    if (tall !== F.classList.contains('tall')) { F.classList.toggle('tall', tall); buildCmds(); } else spaceCmds();
     if (st.mode === 'target') paintTarget();
     realFit();
   }
@@ -904,8 +982,8 @@
   function reset() {
     clearLater(); hush(); fresh();
     var keepV = document.querySelector('#cV button[aria-pressed="true"]').dataset.v; st.v = keepV === 'x' ? (F.classList.contains('vb') ? 'b' : 'a') : keepV;
-    $('ao').classList.remove('on'); $('stamp').className = 'stamp'; $('fx').innerHTML = ''; $('mark').classList.remove('on'); $('thr').classList.remove('on');
-    F.classList.remove('dim', 'low'); $('cam').classList.remove('zoom'); $('per').classList.remove('on'); $('dial').classList.remove('rewind');
+    $('ao').classList.remove('on'); $('stamp').className = 'stamp'; $('fx').innerHTML = ''; $('fxw').innerHTML = ''; $('mark').classList.remove('on'); $('thr').classList.remove('on');
+    F.classList.remove('dim', 'low'); camRest(0); $('per').classList.remove('on'); $('dial').classList.remove('rewind');
     heroCls(''); buildFoes(); paintFoes(); buildHeads(); buildCmds(); idleFrame(); hint();
   }
 

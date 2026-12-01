@@ -1,0 +1,103 @@
+/* Persona 3: Equinox · Persona status (Dec 1 2026; Kat's pick A "P5R status" of demo 160, mockups/equinox-ideas/menu-personas.html).
+   The demo's look A copied onto menu.js personasTab's own markup as equinox/personas.js dresses it (`.g-pv.eqx-pp`). `.g-pv-main`
+   and `.g-pv-card` lose their boxes (display: contents) so each piece is placed on the page's own stage (a size container as
+   tall as the window allows, cqw / cqh like the demo's frame), with px floors for small print; phones get the demo's phone
+   layout. Loaded only by femc-equinox-game.html, after party.css. Every rule sits under `.g-fm-ov.is-page .g-fm-body` so it
+   outranks equinox/css/solstice-pages.css. */
+.g-fm-ov.is-page .g-fm-body .g-pv.eqx-pp {
+  --p-ink: #0a0304; --p-blood: #2a0509; --p-clot: #4a0a12; --p-crim: #8f0b1f; --p-red: #d7102c; --p-red2: #ff5a5f; --p-bone: #f6efe9; --p-ash: #9a7f7c;
+  --p-loud: "Avenir Next Condensed", "Barlow Condensed", "Arial Narrow", sans-serif;
+  --p-body: "Avenir Next", "Barlow Semi Condensed", "Helvetica Neue", sans-serif;
+  --p-spring: cubic-bezier(.2, 1.4, .4, 1); --p-tick: cubic-bezier(.3, 1.9, .45, 1);
+  position: relative; display: block; height: max(440px, 100%); margin: 0; padding: 0;
+  container-type: size; overflow: hidden; isolation: isolate; background: var(--p-ink); color: var(--p-bone);
+}
+.g-fm-ov.is-page .g-fm-body .eqx-pp :is(.g-pv-main, .g-pv-card) { display: contents; }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .eqx-pp-slab { position: absolute; z-index: 0; left: 30cqw; top: -20cqh; width: 48cqw; height: 150cqh; background: var(--p-red); transform: rotate(14deg); pointer-events: none; }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .eqx-pp-dots { position: absolute; z-index: 0; left: 36cqw; top: -20cqh; width: 30cqw; height: 150cqh; background: radial-gradient(circle, rgba(10, 3, 4, .55) 28%, transparent 30%) 0 0 / 1.6cqh 1.6cqh; transform: rotate(14deg); pointer-events: none; }
+
+/* The art */
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-pv-art { position: absolute; z-index: 2; left: 30cqw; top: 4cqh; width: 44cqw; height: 92cqh; margin: 0; animation: eqx-pp-r .45s var(--p-spring) both; pointer-events: none; }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-pv-art::before { content: none; }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-pv-art img { width: 100%; height: 100%; max-height: none; object-fit: contain; object-position: 50% 50%; filter: drop-shadow(1.6cqh 1.6cqh 0 var(--p-ink)); }
+@keyframes eqx-pp-r { from { opacity: 0; transform: translateX(6cqw); } }
+@keyframes eqx-pp-l { from { opacity: 0; transform: translateX(-4cqw); } }
+
+/* The arcana tag and the name, top left */
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-pv-card > .g-kicker { position: absolute; z-index: 3; left: 2.4cqw; top: 3cqh; max-width: 30cqw; margin: 0; padding: .4cqh 1cqw; background: var(--p-bone); color: var(--p-ink); font: italic 900 max(11px, 2cqh)/1.1 var(--p-loud); letter-spacing: .2em; text-transform: uppercase; transform: skewX(-12deg); animation: eqx-pp-l .35s var(--p-spring) both; }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-pv-card > h2 { position: absolute; z-index: 3; left: 2.4cqw; top: 8cqh; max-width: 40cqw; margin: 0; color: var(--p-bone); font: italic 900 10cqh/.85 var(--p-loud); letter-spacing: -.01em; text-transform: uppercase; text-shadow: .7cqh .7cqh 0 var(--p-crim); transform: none; animation: eqx-pp-l .35s var(--p-spring) both; }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-pv-card > h2 .ko { margin-left: .4cqw; color: var(--p-red2); font: 700 3cqh/1 var(--p-body); text-shadow: none; text-transform: none; }
+
+/* The stats as slanted bars */
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-pv-card > .g-pv-stats { position: absolute; z-index: 3; left: 2.4cqw; top: 30cqh; width: 28cqw; display: grid; gap: 1cqh; margin: 0; }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-pv-stats > span { display: grid; grid-template-columns: 3.4cqw 3.6cqw minmax(0, 1fr); align-items: center; gap: .6cqw; min-width: 0; padding: 0; background: none; border: 0; clip-path: none; transform: skewX(-14deg); }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-pv-stats small { color: var(--p-red2); font: italic 900 max(12px, 2.2cqh)/1 var(--p-loud); letter-spacing: 0; }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-pv-stats b { color: var(--p-bone); font: italic 900 max(14px, 2.8cqh)/1 var(--p-loud); text-align: right; }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-pv-stats i { display: block; height: max(8px, 1.6cqh); background: var(--p-blood); border: 1px solid var(--p-clot); }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-pv-stats i span { display: block; height: 100%; background: linear-gradient(90deg, var(--p-bone), #fff); transition: width .45s var(--p-spring); }
+
+/* Affinities as a slanted strip */
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-pv-card > .g-affs { position: absolute; z-index: 3; left: 2.4cqw; top: 62cqh; display: flex; flex-wrap: nowrap; gap: .3cqw; margin: 0; }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-aff { display: grid; justify-items: center; gap: .2cqh; width: max(26px, 3.3cqw); padding: .6cqh 0 .5cqh; background: var(--p-bone); color: var(--p-ink); clip-path: none; text-align: center; transform: skewX(-14deg); }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-aff > * { transform: skewX(14deg); }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-aff .bt-ico, .g-fm-ov.is-page .g-fm-body .eqx-pp .g-aff svg { width: max(14px, 2.4cqh); height: max(14px, 2.4cqh); color: var(--p-ink); }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-aff em { display: block; min-height: 1.5cqh; color: var(--p-ink); font: italic 900 max(10px, 1.5cqh)/1 var(--p-loud); text-transform: uppercase; }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-aff.normal em { visibility: hidden; }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-aff.weak { background: var(--p-red); }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-aff:is(.resist, .null, .drain, .repel) { background: var(--p-ink); color: var(--p-bone); outline: 1px solid var(--p-bone); }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-aff:is(.resist, .null, .drain, .repel) :is(em, .bt-ico, svg) { color: var(--p-bone); }
+
+/* The who-bar, bottom left: faces only (names stay for screen readers) */
+.g-fm-ov.is-page .g-fm-body .eqx-pp > .g-pv-who { position: absolute; z-index: 4; left: 2.4cqw; bottom: 3cqh; max-width: 27cqw; display: flex; flex-wrap: wrap-reverse; gap: .8cqh .5cqw; margin: 0; }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-who-mini { position: relative; display: block; width: max(34px, 6cqh); height: max(34px, 6cqh); padding: 0; overflow: hidden; border: .3cqh solid var(--p-clot); background: var(--p-blood); transform: skewX(-10deg); box-shadow: none; transition: transform .2s var(--p-tick), border-color .15s; }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-who-mini > * { transform: none; }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-who-mini i { display: block; width: 100%; height: 100%; border-radius: 0; clip-path: none; background: none; }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-who-mini i img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; transform: none; }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-who-mini b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-who-mini.on { border-color: var(--p-red); background: var(--p-blood); box-shadow: none; transform: skewX(-10deg) translateY(-.8cqh); }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-who-mini:is(:hover, :focus-visible) { outline: none; border-color: var(--p-bone); background: var(--p-blood); }
+
+/* The right column: skills as slanted plates, the chosen one's card, then blurb, forms and the Echo panel */
+.g-fm-ov.is-page .g-fm-body .eqx-pp .eqx-pp-side { position: absolute; z-index: 3; right: 2cqw; top: 3cqh; bottom: 2cqh; width: 26cqw; display: flex; flex-direction: column; gap: .8cqh; overflow-x: hidden; overflow-y: auto; padding: 0 .6cqw 1cqh 2cqw; scrollbar-width: thin; scrollbar-color: var(--p-ink) transparent; }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .eqx-pp-side > h3 { display: block; margin: 0 0 .4cqh; color: var(--p-bone); font: italic 900 max(13px, 2.4cqh)/1 var(--p-loud); letter-spacing: .24em; text-transform: uppercase; text-align: right; text-shadow: .3cqh .3cqh 0 var(--p-ink); }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .eqx-pp-side > h3::before { content: none; }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .eqx-pp-side > h3 small { color: var(--p-ink); font-size: inherit; letter-spacing: inherit; }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .eqx-pp-side .g-chips { display: grid; gap: .8cqh; margin: 0; padding: 0; }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-chips li.eqx-pp-sk { display: grid; grid-template-columns: max(16px, 2.6cqh) minmax(0, 1fr) auto; align-items: center; gap: .6cqw; padding: .9cqh 1cqw .8cqh; background: var(--p-ink); color: var(--p-bone); border: 1px solid var(--p-clot); border-left: 1px solid var(--p-clot); transform: skewX(-14deg); text-align: left; cursor: pointer; transition: transform .2s var(--p-tick); }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-chips li.eqx-pp-sk > * { transform: skewX(14deg); }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-chips li.eqx-pp-sk :is(.bt-ico, svg) { width: max(16px, 2.6cqh); height: max(16px, 2.6cqh); }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-chips li.eqx-pp-sk > span { grid-column: 2; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: italic 900 max(13px, 2.4cqh)/1 var(--p-loud); text-transform: uppercase; }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-chips li.eqx-pp-sk > em { grid-column: 3; color: var(--p-ash); font: 700 max(10px, 1.5cqh)/1 var(--p-body); font-style: normal; }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-chips li.eqx-pp-sk:is(.sel, :hover, :focus-visible) { outline: none; background: var(--p-bone); color: var(--p-ink); transform: skewX(-14deg) translateX(-1.6cqw); }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-chips li.eqx-pp-sk:is(.sel, :hover, :focus-visible) > em { color: var(--p-crim); }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-chips li.eqx-pp-sk.sel:focus-visible { box-shadow: inset 0 -3px 0 var(--p-red); }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-chips li.eqx-pp-sk.empty { opacity: .35; cursor: default; }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .g-chips li.eqx-pp-sk.empty:hover { background: var(--p-ink); color: var(--p-bone); transform: skewX(-14deg); }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .eqx-pp-desc { margin: .6cqh 0 0; padding: 1cqh 1cqw; background: var(--p-red); color: var(--p-ink); font: 600 max(12px, 1.6cqh)/1.3 var(--p-body); transform: skewX(-6deg); }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .eqx-pp-desc[hidden] { display: none; }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .eqx-pp-side > .g-note { margin: .6cqh 0 0; padding: .8cqh 1cqw; background: rgba(10, 3, 4, .82); color: var(--p-ash); font: italic 500 max(12px, 1.6cqh)/1.4 var(--p-body); }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .eqx-pp-side .g-forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8cqh .6cqw; }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .eqx-pp-side .g-form { width: auto; min-width: 0; background: rgba(10, 3, 4, .88); }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .eqx-pp-side .g-form.on { background: var(--p-bone); }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .eqx-pp-side .g-form img { width: 100%; height: max(60px, 10cqh); }
+.g-fm-ov.is-page .g-fm-body .eqx-pp .eqx-pp-side > :not(h3, .g-chips, .eqx-pp-desc, .g-note, .g-forms) { flex: none; max-width: 100%; }
+
+/* ── Phones: the demo's phone layout ── */
+@media (max-width: 720px) {
+  .g-fm-ov.is-page .g-fm-body .g-pv.eqx-pp { height: clamp(600px, calc(100dvh - 200px), 900px); }
+  .g-fm-ov.is-page .g-fm-body .eqx-pp .g-pv-art { left: 30cqw; width: 70cqw; height: 50cqh; }
+  .g-fm-ov.is-page .g-fm-body .eqx-pp .g-pv-card > h2 { font-size: 6cqh; max-width: 60cqw; top: 7cqh; }
+  .g-fm-ov.is-page .g-fm-body .eqx-pp .g-pv-card > .g-kicker { max-width: 70cqw; font-size: 11px; letter-spacing: .12em; }
+  .g-fm-ov.is-page .g-fm-body .eqx-pp .g-pv-card > .g-pv-stats { top: 20cqh; width: 46cqw; gap: .6cqh; }
+  .g-fm-ov.is-page .g-fm-body .eqx-pp .g-pv-stats > span { grid-template-columns: 8cqw 9cqw minmax(0, 1fr); }
+  .g-fm-ov.is-page .g-fm-body .eqx-pp .g-pv-card > .g-affs { top: 46cqh; left: 3cqw; right: 3cqw; flex-wrap: wrap; }
+  .g-fm-ov.is-page .g-fm-body .eqx-pp .g-aff { width: 8.4cqw; }
+  .g-fm-ov.is-page .g-fm-body .eqx-pp .eqx-pp-side { top: 54cqh; left: 3cqw; right: 3cqw; bottom: 10cqh; width: auto; padding-left: 4cqw; }
+  .g-fm-ov.is-page .g-fm-body .eqx-pp .eqx-pp-side > h3 { text-align: left; }
+  .g-fm-ov.is-page .g-fm-body .eqx-pp > .g-pv-who { left: 3cqw; right: 3cqw; bottom: 1cqh; max-width: none; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; padding-top: 1cqh; scrollbar-width: none; }
+  .g-fm-ov.is-page .g-fm-body .eqx-pp .g-who-mini { flex: none; width: 40px; height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .g-fm-ov.is-page .g-fm-body .eqx-pp :is(.g-pv-art, .g-pv-card > .g-kicker, .g-pv-card > h2) { animation: none; }
+  .g-fm-ov.is-page .g-fm-body .eqx-pp :is(.g-pv-stats i span, .g-who-mini, .g-chips li.eqx-pp-sk) { transition: none; }
+}

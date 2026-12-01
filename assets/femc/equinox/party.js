@@ -1,0 +1,97 @@
+/* Persona 3: Equinox · Party cards (Dec 1 2026; Kat's pick A "P5X cards" of demo 159, mockups/equinox-ideas/menu-party.html,
+   for the menu's Party page and its Equipment page as shown in A).
+   - Where: the menu's Party and Equipment pages (game/menu.js partyTab / equipTab, inside the page frame `.g-fm-ov.is-page`).
+     A MutationObserver sees each render of `.g-fm-body` and re-arranges what menu.js drew. Nothing is re-rendered and no
+     engine file is touched: menu.js's own buttons (with the listeners wireParty / wireEquip put on them) are moved, never
+     rebuilt, so every click, data-attribute (data-pm, data-tac, data-eq, data-slot, data-pick, data-refine, data-salvage),
+     toast, rule and key ([ ], ←→ on the tabs, Esc) stays menu.js's.
+   - Party: `.g-pm-grid` gets `.eqx-pa` and two boxes: `.eqx-pa-row` (the party: Solar first, then by slot; menu.js's
+     "In · N" tag or the battle save's order) as four tall slanted cards with an outlined slot number, and `.eqx-pa-bench`
+     (everyone else) as grey cards to the side. Open slots show as empty cards while someone waits on the bench. Each card's
+     Tactic button rides on it. A red splash sits behind (`i.eqx-pa-splash`).
+   - Equipment: `.g-eq` gets `.eqx-pe`, the chosen member's full figure (`.eqx-pe-fig`: equinox/art/poses/<id>-pose-0.webp,
+     falling back to their portrait) with their name huge over it, the who-bar as small faces under it, the gear as slanted
+     bars and the stats under them (equinox/party.css; the order is CSS only).
+   Styles: equinox/party.css. Loads on femc-equinox-game.html after game/menu.js; returns at once unless
+   FEMC_GAME_CONFIG.id === 'equinox'. `?noparty=1` turns it off. */
+(function () {
+  'use strict';
+  const W = window;
+  if (/[?&]noparty=1/.test((W.location && W.location.search) || '')) return;
+  const CFG = W.FEMC_GAME_CONFIG;
+  if (!CFG || CFG.id !== 'equinox') return;
+  const G = () => W.FemcGame;
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+
+  /* ── Party ── */
+  function slotOf(wrap) {
+    const pm = wrap.querySelector('.g-pm'); if (!pm) return 99;
+    if (pm.classList.contains('lead')) return 1;
+    const m = /(\d+)/.exec((wrap.querySelector('.g-pm-slot') || {}).textContent || '');
+    if (m) return +m[1];
+    try { const p = (G().S.battleSave || {}).party || [], i = p.indexOf(pm.dataset.pm); if (i >= 0) return i + 2; } catch (e) {}
+    return 50;
+  }
+  function party(grid) {
+    grid.dataset.eqxPa = '1';
+    const act = document.activeElement, keep = act && grid.contains(act) ? act : null;
+    const wraps = Array.from(grid.querySelectorAll(':scope > .g-pm-wrap'));
+    const isIn = w => { const pm = w.querySelector('.g-pm'); return !!pm && (pm.classList.contains('in') || pm.classList.contains('lead')); };
+    const row = wraps.filter(isIn).sort((a, b) => slotOf(a) - slotOf(b)), bench = wraps.filter(w => !isIn(w));
+    grid.classList.add('eqx-pa');
+    const splash = document.createElement('i'); splash.className = 'eqx-pa-splash'; splash.setAttribute('aria-hidden', 'true');
+    const R = document.createElement('div'); R.className = 'eqx-pa-row'; R.setAttribute('role', 'group'); R.setAttribute('aria-label', 'In the party');
+    const B = document.createElement('div'); B.className = 'eqx-pa-bench'; B.setAttribute('role', 'group'); B.setAttribute('aria-label', 'Bench');
+    B.innerHTML = '<h4>Bench</h4>';
+    row.forEach((w, i) => {
+      w.classList.add('eqx-pa-card');
+      const pm = w.querySelector('.g-pm'), no = document.createElement('span');
+      no.className = 'eqx-pa-no'; no.setAttribute('aria-hidden', 'true'); no.textContent = String(i + 1);
+      pm.insertBefore(no, pm.querySelector('.g-pm-info'));
+      R.appendChild(w);
+    });
+    if (bench.length) for (let i = row.length; i < 4; i++) R.insertAdjacentHTML('beforeend', `<div class="eqx-pa-open" aria-hidden="true"><span class="eqx-pa-no">${i + 1}</span><small>Open</small></div>`);
+    bench.forEach(w => { w.classList.add('eqx-pa-bc'); B.appendChild(w); });
+    grid.appendChild(splash); grid.appendChild(R);
+    if (bench.length) grid.appendChild(B); else grid.classList.add('no-bench');
+    if (keep && document.activeElement !== keep) try { keep.focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  /* ── Equipment ── */
+  function equip(eq) {
+    eq.dataset.eqxPe = '1';
+    eq.classList.add('eqx-pe');
+    const on = eq.querySelector('.g-pv-who .g-who-mini.on'), id = on ? on.dataset.eq : 'solar';
+    const name = ((eq.querySelector('.g-eq-head h2') || {}).firstChild || {}).textContent || (on ? on.title : '');
+    const g = G(), base = (g && g.base) || '';
+    let face = '';
+    try { face = (g.portrait && g.portrait(id, 'neutral')) || ''; } catch (e) {}
+    const fig = document.createElement('div');
+    fig.className = 'eqx-pe-fig'; fig.setAttribute('aria-hidden', 'true');
+    fig.innerHTML = `<img src="${esc(base)}assets/femc/equinox/art/poses/${esc(id)}-pose-0.webp" alt=""><span class="nm">${esc(name)}</span>`;
+    const img = fig.querySelector('img');
+    img.addEventListener('error', () => { if (face && !img.dataset.face) { img.dataset.face = '1'; img.classList.add('face'); img.src = face; } else img.remove(); });
+    const splash = document.createElement('i'); splash.className = 'eqx-pa-splash'; splash.setAttribute('aria-hidden', 'true');
+    eq.insertBefore(fig, eq.firstChild); eq.insertBefore(splash, fig);
+  }
+
+  function scan(root) {
+    if (!root || !root.querySelector) return;
+    const grid = root.querySelector('.g-fm-body .g-pm-grid:not([data-eqx-pa])') || (root.matches && root.matches('.g-fm-body') ? root.querySelector('.g-pm-grid:not([data-eqx-pa])') : null);
+    if (grid) party(grid);
+    const eq = root.querySelector('.g-fm-body .g-eq:not([data-eqx-pe])') || (root.matches && root.matches('.g-fm-body') ? root.querySelector('.g-eq:not([data-eqx-pe])') : null);
+    if (eq) equip(eq);
+  }
+  function watch() {
+    if (!document.body) return setTimeout(watch, 100);
+    new MutationObserver(list => {
+      for (const mu of list) {
+        const t = mu.target;
+        if (t.nodeType === 1 && t.classList.contains('g-fm-body')) scan(t);
+        else mu.addedNodes.forEach(n => { if (n.nodeType === 1 && n.querySelector && (n.classList.contains('g-fm-ov') || n.querySelector('.g-fm-body'))) scan(n); });
+      }
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+  watch();
+  W.__eqxParty = { rescan: () => scan(document) };
+})();
