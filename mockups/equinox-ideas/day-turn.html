@@ -140,6 +140,78 @@
 .sub.wx { left: 14%; top: 50%; margin-top: -5.5cqh; } .sub.mn { left: 50%; top: 68%; margin-left: -5.5cqh; }
 .dlabel { position: absolute; left: 0; right: 0; top: 103%; text-align: center; font: italic 900 3cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; }
 
+/* D · In the game (equinox/newday.js + newday.css) and E · Before (game/ui.js dateCard + Equinox's ui.js dial on it).
+   Built at the game's sizes (the card is full screen there; here 1cqh = 1vh). */
+.gd { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; background: rgba(8, 2, 2, .55); animation: gdIn .25s ease both; }
+.gd.eqnd { background: rgba(10, 3, 4, .58); }
+.gd.out { animation: gdFade .38s ease forwards; }
+@keyframes gdIn { from { opacity: 0; } } @keyframes gdFade { to { opacity: 0; } }
+.gd-fly { position: absolute; inset: 0; display: grid; place-items: center; }
+.gd-fly.shake { animation: shake .3s steps(3); } .gd-fly.impact { animation: impact .32s steps(4); }
+.gd-band { position: absolute; left: -20%; right: -20%; top: 50%; height: min(60cqh, 340px); background: #0a0304; transform: translateY(-50%) skewY(-6deg); box-shadow: 0 0 0 6px var(--red), 0 0 60px rgba(215, 16, 44, .5); animation: gdBand .55s cubic-bezier(.2, 1, .3, 1) both; }
+.gd-band.b2 { height: min(72cqh, 420px); background: var(--red); box-shadow: none; opacity: .9; z-index: -1; animation-delay: .05s; transform: translateY(-50%) skewY(-6deg) translateX(3%); }
+@keyframes gdBand { from { transform: translateY(-50%) skewY(-6deg) translateX(-110%); } }
+.gd-inner { position: relative; display: grid; justify-items: center; gap: 10px; padding: 0 16px; text-align: center; }
+.gd-month { margin: 0; color: var(--red2); font: italic 800 clamp(14px, 1.6cqw, 18px)/1 var(--loud); letter-spacing: .5em; animation: gdIn .5s .2s both; }
+.gd-roll { height: 1em; overflow: hidden; font-size: clamp(56px, min(14cqw, 20cqh), 170px); line-height: 1; }
+.gd-days { animation: gdRoll .9s .25s cubic-bezier(.6, 0, .3, 1.15) both; }
+@keyframes gdRoll { 0%, 25% { transform: translateY(0); } 100% { transform: translateY(-1em); } }
+.gd-days span { display: block; height: 1em; font: italic 900 1em/1 var(--loud); letter-spacing: -.03em; transform: skewX(-8deg); text-shadow: .05em .05em 0 var(--red); white-space: nowrap; }
+.gd-days small { margin-left: .15em; font-size: .28em; letter-spacing: .1em; text-transform: uppercase; color: #f6d0d2; text-shadow: none; }
+.gd-info { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 24px; animation: gdItem .45s .85s cubic-bezier(.2, 1.2, .4, 1) both; }
+@keyframes gdItem { from { opacity: 0; transform: translateX(-30px) skewX(-14deg); } }
+.gd-info span { display: flex; align-items: center; gap: 8px; padding: 6px 14px; background: rgba(255, 255, 255, .08); transform: skewX(-12deg); font: italic 900 16px/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; }
+.gd-info svg { width: 26px; height: 26px; }
+/* E: Equinox's 24-hour dial on the card, the hand turning from midnight to early morning */
+.gd-dial { width: clamp(84px, 10cqw, 130px); height: clamp(84px, 10cqw, 130px); margin-bottom: 4px; }
+.gd-dial svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(2px 3px 0 rgba(7, 2, 3, .85)); }
+.gd-dial .hand { transform-origin: 100px 100px; transform: rotate(var(--ang, 0deg)); transition: transform 1.6s cubic-bezier(.6, 0, .2, 1); }
+/* D: the game's New Date */
+.eqnd .gd-band { background: #0a0304; box-shadow: 0 0 0 6px #d7102c, 0 0 60px rgba(215, 16, 44, .45); }
+.eqnd .gd-band.b2 { background: #d7102c; box-shadow: none; }
+.eqnd .gd-roll { position: relative; overflow: visible; font-size: clamp(64px, min(17cqw, 24cqh), 210px); }
+.eqnd .gd-days { position: relative; animation: none; }
+.eqnd .gd-days > span { position: relative; }
+.eqnd .gd-days > span small { color: #ff5a5f; }
+.eqnd .gd-days > span.o { position: absolute; left: 0; right: 0; top: 0; }
+.eqnd .o.a { clip-path: polygon(0 0, 100% 0, 100% 38%, 0 58%); } .eqnd .o.b { clip-path: polygon(0 58%, 100% 38%, 100% 100%, 0 100%); }
+.eqnd.cut .o.a { animation: gdCutA .45s cubic-bezier(.6, 0, .2, 1) forwards; } .eqnd.cut .o.b { animation: gdCutB .45s cubic-bezier(.6, 0, .2, 1) forwards; }
+@keyframes gdCutA { 30% { transform: skewX(-8deg); } 100% { transform: translate(-30cqw, 4cqh) rotate(-8deg) skewX(-8deg); opacity: 0; } }
+@keyframes gdCutB { 30% { transform: skewX(-8deg); } 100% { transform: translate(30cqw, 6cqh) rotate(6deg) skewX(-8deg); opacity: 0; } }
+.eqnd .n { opacity: 0; } .eqnd .n.in { animation: punch .5s cubic-bezier(.2, 1.5, .4, 1) forwards; }
+.eqnd .dd { position: relative; display: inline-block; font-weight: inherit; }
+.eqnd .dd.stabbed { animation: split .5s cubic-bezier(.2, 1.4, .4, 1) both; }
+.frame.dhn .eqnd .dd { color: #ffd9dc; }
+.eqnd .gd-slash { position: absolute; z-index: 2; left: 8%; right: 8%; top: 50%; height: .045em; background: #f6efe9; transform: rotate(-8deg) scaleX(0); transform-origin: 0 50%; }
+.eqnd .gd-slash.go { animation: slash .22s ease-out forwards; }
+.eqnd .gd-info { animation: none; } .eqnd .gd-info > span { opacity: 0; background: rgba(246, 239, 233, .1); }
+.eqnd.chips .gd-info > span { animation: chip .45s cubic-bezier(.2, 1.4, .4, 1) forwards; } .eqnd.chips .gd-info > span:nth-child(2) { animation-delay: .16s; }
+.eqnd .gd-info > span.fm { background: #d7102c; color: #0a0304; }
+.eqnd .gd-strip { position: absolute; z-index: 1; left: 0; top: 16cqh; display: flex; gap: 1cqw; white-space: nowrap; animation: gdStrip 1s linear forwards; }
+.eqnd .gd-strip i { display: grid; place-items: center; width: max(64px, 9cqw); height: 9cqh; background: rgba(246, 239, 233, .12); color: #9a7f7c; font: italic 900 4cqh/1 var(--loud); transform: skewX(-12deg); }
+@keyframes gdStrip { from { transform: translateX(100cqw); } to { transform: translateX(calc(-100% - 10cqw)); } }
+.eqnd .gkn { position: absolute; z-index: 6; transform-origin: 50% 100%; }
+.eqnd .gkn svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(.8cqh 1cqh 0 rgba(10, 3, 4, .55)); }
+.eqnd .gkn.in svg { clip-path: polygon(-400% -400%, 500% -400%, 500% 88%, -400% 88%); }
+.eqnd .gkn .thr { fill: none; stroke: #d7102c; stroke-width: 1.6; stroke-linecap: round; }
+.eqnd .gkn.quiver { animation: quiver .5s ease-out; }
+.eqnd .gcrack { position: absolute; z-index: 5; overflow: visible; }
+.eqnd .gcrack path { fill: none; stroke: #0a0304; stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 60; stroke-dashoffset: 60; animation: crk .22s ease-out forwards; }
+.eqnd .gcrack path.r { stroke: #d7102c; stroke-width: .7; } .eqnd .gcrack.quiet path { animation: none; stroke-dashoffset: 0; }
+.eqnd .gdrip { position: absolute; z-index: 4; border-radius: 0 0 1cqh 1cqh; background: linear-gradient(#ff1f3d, #8f0b1f); transform-origin: 50% 0; transform: scaleY(0); animation: drip 1.6s cubic-bezier(.5, 0, .4, 1) forwards; }
+.eqnd .gspark { position: absolute; z-index: 7; background: #f6efe9; transform-origin: 0 50%; animation: spk .35s ease-out forwards; }
+.eqnd .gdl { position: absolute; z-index: 4; opacity: 0; animation: dial .9s ease-out forwards; }
+.eqnd .gdl i { position: absolute; left: 50%; top: 0; width: 4px; height: 7.6%; margin-left: -2px; background: #ff1f3d; transform-origin: 50% var(--r); box-shadow: 0 0 8px #d7102c; }
+.eqnd .gdl i.drop { animation: tickdrop .9s .25s cubic-bezier(.5, 0, .9, .4) forwards; }
+.eqnd .gtaut { position: absolute; z-index: 5; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+.eqnd .gtaut path { fill: none; stroke: #d7102c; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; filter: drop-shadow(0 0 3px rgba(215, 16, 44, .8));
+  animation: taut .3s .08s ease-out forwards, gtug .4s .55s ease-in forwards; }
+@keyframes gtug { to { stroke-width: 1.2; opacity: .45; } }
+.eqnd.still .o, .eqnd.still .gd-slash, .eqnd.still .gd-strip { display: none; }
+.eqnd.still .n { opacity: 1; transform: skewX(-8deg); animation: none; } .eqnd.still .gd-info > span { opacity: 1; transform: skewX(-12deg); animation: none; }
+.hud.gpulse { animation: gHud .6s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes gHud { 0% { filter: drop-shadow(0 0 0 #d7102c) drop-shadow(0 0 14px #d7102c) brightness(1.6); transform: skewX(-10deg) scale(1.08); } 100% { filter: none; } }
+
 .go { position: absolute; z-index: 35; right: 2.4cqw; bottom: 3cqh; padding: 1.2cqh 2cqw; background: var(--red); color: var(--ink); font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase;
   clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
 .go:disabled { opacity: .4; }
@@ -166,7 +238,7 @@
     <i class="vig"></i><i class="grain"></i>
   </div>
   <div class="ctrl" id="cL"><span class="lbl">Look</span>
-    <button type="button" data-v="A" aria-pressed="true">A · Pages</button><button type="button" data-v="B" aria-pressed="false">B · Slam</button><button type="button" data-v="C" aria-pressed="false">C · The clock</button><button type="button" data-v="K" aria-pressed="false">B + the knife</button></div>
+    <button type="button" data-v="A" aria-pressed="true">A · Pages</button><button type="button" data-v="B" aria-pressed="false">B · Slam</button><button type="button" data-v="C" aria-pressed="false">C · The clock</button><button type="button" data-v="K" aria-pressed="false">B + the knife</button><button type="button" data-v="D" aria-pressed="false">D · In the game</button><button type="button" data-v="E" aria-pressed="false">E · Before</button></div>
   <div class="ctrl" id="cK"><span class="lbl">Knife</span>
     <button type="button" data-v="tanto" aria-pressed="true">Tanto + red thread</button><button type="button" data-v="hand" aria-pressed="false">The clock's hand</button><button type="button" data-v="kitchen" aria-pressed="false">Kitchen knife</button></div>
   <div class="ctrl" id="cN"><span class="lbl">Tonight</span>
@@ -183,6 +255,7 @@
       <li><b class="opt">B</b><strong>Slam.</strong> P5 energy: a white slash cuts yesterday in two, the new date punches in with a shake, chips snap in. A skip sends the passed days zipping by on a strip.</li>
       <li><b class="opt">C</b><strong>The clock.</strong> Equinox's own clockface: the red hand sweeps the night, a watch-style date wheel rolls, weather and moon sit in little sub-dials. A skip spins the hand once per day.</li>
     </ul>
+    <p><b class="opt">D</b> <strong>In the game:</strong> what Equinox plays every morning now (B + the knife, the tanto with the red thread, game timings: the knife flies in 300 ms, the red dial flashes with a falling tick, the thread snaps taut to the HUD clock, cracks, sparks, one drip or three after a Dark Hour night, then the card flies into the HUD date box, which flashes). <b class="opt">E</b> <strong>Before:</strong> the engine's plain card (red band, yesterday rolls up, chips, the little 24-hour dial turning to morning) that simply fades out. D and E start at the card, without this page's midnight clock, like the game.</p>
     <p><strong>Dark Hour night:</strong> the clock ticks 23:59:57, 58, 59... and freezes at 0:00. Seconds stop, the room goes red and the numbers shiver, "The Dark Hour" slams on. When it lets go, the red drains and the card plays. A full moon gets a red chip and a red number.</p>
   </div>
   <div>
@@ -322,16 +395,111 @@
     return p.then(function () { lab.textContent = WD[to.getDay()] + ' · ' + wxOf(to) + (moonK(to) === 4 ? ' · Full moon' : ''); return wait(1300); });
   }
 
+  /* D · In the game / E · Before: the real card, built at the game's sizes inside the frame */
+  function md2(d) { return (d.getMonth() + 1) + '/' + d.getDate(); }
+  function cardHtml(from, to, game) {
+    var k = moonK(to);
+    return '<div class="gd-band"></div><div class="gd-band b2"></div><div class="gd-inner">' + (game ? '' : dialHtml()) +
+      '<p class="gd-month">' + (game && skip > 1 ? skip + ' DAYS LATER' : MON[to.getMonth()] + ' 2010') + '</p>' +
+      '<div class="gd-roll"><div class="gd-days">' + (game
+        ? '<span class="o a" aria-hidden="true">' + md2(from) + '<small>' + WD[from.getDay()] + '</small></span><span class="o b" aria-hidden="true">' + md2(from) + '<small>' + WD[from.getDay()] + '</small></span>' +
+          '<span class="n">' + (to.getMonth() + 1) + '/<b class="dd">' + to.getDate() + '</b><small>' + WD[to.getDay()] + '</small></span>'
+        : '<span>' + md2(from) + '<small>' + WD[from.getDay()] + '</small></span><span>' + md2(to) + '<small>' + WD[to.getDay()] + '</small></span>') +
+      '</div>' + (game ? '<i class="gd-slash"></i>' : '') + '</div>' +
+      '<div class="gd-info"><span>' + wxSvg(wxOf(to)) + '<b>' + wxOf(to) + '</b></span><span' + (game && k === 4 ? ' class="fm"' : '') + '>' + moonSvg(k) + '<b>' + MN[k] + '</b></span></div></div>';
+  }
+  function dialHtml() {
+    var s = '<i class="gd-dial"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#120406"/><path d="M100 4A96 96 0 0 0 100 196Z" fill="#f6efe9"/>';
+    for (var k = 0; k < 24; k++) { var a = k * 15 * Math.PI / 180, r1 = k % 6 ? 87 : 78;
+      s += '<line x1="' + (100 + r1 * Math.sin(a)).toFixed(1) + '" y1="' + (100 - r1 * Math.cos(a)).toFixed(1) + '" x2="' + (100 + 94 * Math.sin(a)).toFixed(1) + '" y2="' + (100 - 94 * Math.cos(a)).toFixed(1) + '" stroke="#d7102c" stroke-width="' + (k % 6 ? 1.4 : 3) + '" opacity="' + (k % 6 ? .55 : 1) + '"/>'; }
+    s += '<circle cx="100" cy="100" r="96" fill="none" stroke="#d7102c" stroke-width="4"/>' +
+      '<g font-style="italic" font-weight="900" font-size="15" text-anchor="middle" dominant-baseline="central" font-family="Barlow Condensed, sans-serif"><text x="100" y="62" fill="#d7102c">18</text><text x="138" y="100" fill="#f6efe9">24</text><text x="100" y="138" fill="#d7102c">06</text><text x="62" y="100" fill="#120406">12</text></g>' +
+      '<g class="hand"><polygon points="96,104 100,18 104,104" fill="#d7102c"/></g><line x1="100" y1="114" x2="100" y2="12" stroke="#ff5a5f" stroke-width="2"/><circle cx="100" cy="100" r="6" fill="#120406" stroke="#d7102c" stroke-width="4"/></svg></i>';
+    return s;
+  }
+  function playOld(from, to) {
+    stage.innerHTML = '<div class="gd">' + cardHtml(from, to, false) + '</div>';
+    var card = stage.firstChild, d = card.querySelector('.gd-dial');
+    d.style.setProperty('--ang', '90deg'); void d.offsetWidth;   // midnight (angOf(24))
+    setTimeout(function () { d.style.setProperty('--ang', '202.5deg'); }, 40); // round to early morning (7:30)
+    return wait(2300).then(function () { card.classList.add('out'); return wait(380); });
+  }
+  var TANTO = KN.tanto;
+  function playGame(from, to) {
+    stage.innerHTML = '<div class="gd eqnd"><div class="gd-fly">' + cardHtml(from, to, true) + '</div></div>';
+    var card = stage.firstChild, fly = card.firstChild, inner = fly.querySelector('.gd-inner'), neu = fly.querySelector('.n'), st = RM.matches, geo = null, landed = false;
+    if (skip > 1) { var list = ''; for (var d = Math.max(1, skip - 14); d < skip; d++) list += '<i>' + md2(add(from, d)) + '</i>';
+      var strip = document.createElement('div'); strip.className = 'gd-strip'; strip.innerHTML = list; fly.insertBefore(strip, inner); }
+    var dh = night === 'dh'; F.classList.toggle('dhn', dh);
+    function geometry() { var fr = fly.getBoundingClientRect(), dd = neu.querySelector('.dd'), nr = neu.getBoundingClientRect(), r = dd.getBoundingClientRect();
+      return { fr: fr, H: Math.max(40, nr.height || 100), tx: r.left - fr.left + r.width * .5, ty: r.top - fr.top + r.height * .42 }; }
+    function corner(fr) { var r = hud.getBoundingClientRect(); return { x: r.left - fr.left + r.width / 2, y: r.top - fr.top + r.height / 2 }; }
+    function jolt(el, c) { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); }
+    function cracks(tx, ty, H, quiet) {
+      var C = H * .92, cr = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); cr.setAttribute('class', 'gcrack' + (quiet ? ' quiet' : '')); cr.setAttribute('viewBox', '-50 -50 100 100');
+      cr.innerHTML = [[-38, -20], [-30, 22], [34, -26], [40, 14], [-6, 40], [10, -44], [-44, 2]].map(function (p, k) {
+        var mx = p[0] * .5 + (k % 2 ? 6 : -6), my = p[1] * .5 + (k % 2 ? -5 : 5); return '<path' + (k % 3 === 0 ? ' class="r"' : '') + ' d="M0 0 L' + mx + ' ' + my + ' L' + p[0] + ' ' + p[1] + '" style="animation-delay:' + (k * 25) + 'ms"/>'; }).join('');
+      cr.style.cssText = 'left:' + tx + 'px;top:' + ty + 'px;width:' + C + 'px;height:' + C + 'px;margin:' + (-C / 2) + 'px 0 0 ' + (-C / 2) + 'px'; return cr;
+    }
+    function stab(quiet) {
+      var g = geo, tx = g.tx, ty = g.ty, H = g.H, fr = g.fr, LEAN = -30;
+      var kh = Math.min(F.clientHeight * .62, H * 2.5), kw = kh * 13 / 60, kn = document.createElement('div');
+      kn.className = 'gkn'; kn.innerHTML = TANTO; kn.style.cssText = 'width:' + kw + 'px;height:' + kh + 'px;left:' + (tx - kw / 2) + 'px;top:' + (ty + kh * .083 - kh) + 'px';
+      fly.appendChild(kn);
+      var tipY = ty + kh * .083, rad = LEAN * Math.PI / 180, hilt = { x: tx + kh * .97 * Math.sin(rad), y: tipY - kh * .97 * Math.cos(rad) };
+      if (quiet) { kn.style.transform = 'rotate(' + LEAN + 'deg)'; kn.classList.add('in'); fly.appendChild(cracks(tx, ty, H, true)); return; }
+      var fling = kn.animate([{ transform: 'translate(64cqw, -76cqh) rotate(-300deg)' }, { transform: 'translate(0, 0) rotate(' + LEAN + 'deg)' }], { duration: 300, easing: 'cubic-bezier(.55, 0, .8, .2)', fill: 'forwards' });
+      var hit = false;
+      function impact() {
+        if (hit || !card.isConnected) return; hit = true;
+        kn.classList.add('in', 'quiver'); neu.querySelector('.dd').classList.add('stabbed'); jolt(fly, 'impact');
+        var D = H * 1.42, dl = document.createElement('div'), t, ticks = '';
+        dl.className = 'gdl'; dl.style.cssText = 'left:' + tx + 'px;top:' + ty + 'px;width:' + D + 'px;height:' + D + 'px;margin:' + (-D / 2) + 'px 0 0 ' + (-D / 2) + 'px;--r:' + (D / 2) + 'px';
+        for (t = 0; t < 12; t++) ticks += '<i' + (t === 2 ? ' class="drop"' : '') + ' style="transform:rotate(' + (t * 30) + 'deg)"></i>';
+        dl.innerHTML = ticks; fly.appendChild(dl);
+        var c = corner(fr), svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('class', 'gtaut'); svg.setAttribute('viewBox', '0 0 ' + fr.width + ' ' + fr.height);
+        svg.innerHTML = '<path pathLength="100" d="M' + hilt.x.toFixed(1) + ' ' + hilt.y.toFixed(1) + ' Q ' + ((hilt.x + c.x) / 2).toFixed(1) + ' ' + (Math.min(hilt.y, c.y) - 30).toFixed(1) + ' ' + c.x.toFixed(1) + ' ' + c.y.toFixed(1) + '"/>';
+        fly.appendChild(svg); fly.appendChild(cracks(tx, ty, H, false));
+        for (var k = 0; k < 7; k++) { var sp = document.createElement('i'), a = -Math.PI * (.15 + Math.random() * .7); sp.className = 'gspark';
+          sp.style.cssText = 'left:' + tx + 'px;top:' + ty + 'px;width:' + (H * .04) + 'px;height:' + Math.max(2, H * .01) + 'px;transform:rotate(' + (a * 180 / Math.PI) + 'deg);--dx:' + (Math.cos(a) * H * .25) + 'px;--dy:' + (Math.sin(a) * H * .25) + 'px';
+          fly.appendChild(sp); }
+        var u = H / 24;
+        (dh ? [[0, 16], [-1.6, 9], [1.4, 22]] : [[0, 7]]).forEach(function (d, k) { var dr = document.createElement('i'); dr.className = 'gdrip';
+          dr.style.cssText = 'left:' + (tx + d[0] * u) + 'px;top:' + (ty + u) + 'px;width:' + Math.max(3, .9 * u) + 'px;height:' + (d[1] * u) + 'px;animation-delay:' + (120 + k * 180) + 'ms'; fly.appendChild(dr); });
+      }
+      fling.finished.then(impact).catch(function () {});
+      setTimeout(function () { try { fling.finish(); } catch (e) {} impact(); }, 360);
+    }
+    function land(ms) {
+      if (landed) return; landed = true;
+      var fr = fly.getBoundingClientRect(), nr = neu.getBoundingClientRect(), cx = nr.left - fr.left + nr.width / 2, cy = nr.top - fr.top + nr.height / 2, c = corner(fr);
+      fly.classList.remove('shake', 'impact'); fly.style.transformOrigin = cx + 'px ' + cy + 'px';
+      fly.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(' + (c.x - cx) + 'px, ' + (c.y - cy) + 'px) scale(.16)', opacity: 0 }], { duration: ms, easing: 'cubic-bezier(.6, 0, .2, 1)', fill: 'forwards' });
+      setTimeout(function () { card.style.background = 'transparent'; }, ms - 80);
+    }
+    if (st) { card.classList.add('still', 'chips'); return wait(30).then(function () { geo = geometry(); stab(true); return wait(1500); }).then(function () { card.classList.add('out'); return wait(380); }); }
+    var T = skip > 1 ? 260 : 0, slash = fly.querySelector('.gd-slash');
+    return wait(380 + T).then(function () { slash.classList.add('go'); return wait(160); })
+      .then(function () { card.classList.add('cut'); return wait(260); })
+      .then(function () { geo = geometry(); neu.classList.add('in'); return wait(200); })
+      .then(function () { jolt(fly, 'shake'); card.classList.add('chips'); return wait(80); })
+      .then(function () { stab(false); return wait(870); })
+      .then(function () { land(450); return wait(450); });
+  }
+
   function play() {
     run++; go.disabled = true; stage.className = 'stage'; stage.innerHTML = ''; F.classList.remove('morning', 'dh');
     var from = day, to = add(day, skip);
     paintHud(from, night === 'dh' ? 'Dark Hour' : 'Late Night');
-    midnight().then(function () { return ({ A: playA, B: playB, C: playC, K: playK })[look](from, to); })
-      .then(function () { stage.classList.add('land'); return wait(520); })
-      .then(function () { stage.innerHTML = ''; paintHud(to, 'Early Morning'); hud.classList.remove('pulse'); void hud.offsetWidth; hud.classList.add('pulse'); day = to; go.disabled = false; go.textContent = 'Sleep again ›'; })
+    var real = look === 'D' || look === 'E';
+    (real ? wait(500).then(function () { F.classList.add('morning'); return wait(300); }) : midnight())
+      .then(function () { return ({ A: playA, B: playB, C: playC, K: playK, D: playGame, E: playOld })[look](from, to); })
+      .then(function () { if (real) return; stage.classList.add('land'); return wait(520); })
+      .then(function () { stage.innerHTML = ''; paintHud(to, 'Early Morning'); var pc = look === 'D' ? 'gpulse' : 'pulse'; hud.classList.remove('pulse', 'gpulse'); void hud.offsetWidth; if (look !== 'E') hud.classList.add(pc); day = to; go.disabled = false; go.textContent = 'Sleep again ›'; })
       .catch(function () {});
   }
-  function reset() { run++; stage.innerHTML = ''; stage.className = 'stage'; slab.classList.remove('on'); clk.classList.add('off'); F.classList.remove('morning', 'dh'); paintHud(day, 'Late Night'); go.disabled = false; go.textContent = 'Sleep ›'; }
+  function reset() { run++; F.classList.remove('dhn'); stage.innerHTML = ''; stage.className = 'stage'; slab.classList.remove('on'); clk.classList.add('off'); F.classList.remove('morning', 'dh'); paintHud(day, 'Late Night'); go.disabled = false; go.textContent = 'Sleep ›'; }
   function group(id, set) { var g = document.getElementById(id); g.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); set(b.dataset.v); reset(); }); }
   group('cL', function (v) { look = v; }); group('cK', function (v) { knife = v; look = 'K'; document.querySelectorAll('#cL button').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.v === 'K'); }); }); group('cN', function (v) { night = v; }); group('cS', function (v) { skip = +v; });
   go.addEventListener('click', play);

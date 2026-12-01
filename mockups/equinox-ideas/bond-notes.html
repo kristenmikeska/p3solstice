@@ -82,6 +82,36 @@
 .C .ash { position: absolute; width: .5cqh; height: .5cqh; background: var(--ash); border-radius: 50%; opacity: 0; animation: ash 1.6s ease-in var(--d) both; }
 @keyframes ash { 0% { opacity: .9; translate: 0 0; } 100% { opacity: 0; translate: var(--x) 14cqh; } }
 
+/* D · In the game (equinox/notes.js, Kat's pick A): A's notes from the head, the plate slides in at top centre every time */
+.D .n { animation: aUp 1.9s cubic-bezier(.2, .9, .3, 1) var(--d) both; }
+.D .ring { position: absolute; width: 9cqh; height: 9cqh; margin: -4.5cqh 0 0 -4.5cqh; border: .35cqh solid var(--red2); border-radius: 50%; opacity: 0; animation: ring .7s ease-out var(--d) both; }
+.D .sp { position: absolute; width: .8cqh; height: .8cqh; background: var(--bone); transform: rotate(45deg); opacity: 0; animation: sp .8s ease-out var(--d) both; }
+.por.gbump { animation: gbump .5s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes gbump { 30% { transform: translateY(-1.2cqh); } }
+.gplus { position: absolute; z-index: 25; font: italic 900 4.4cqh/1 var(--loud); color: var(--bone); text-shadow: .3cqh .3cqh 0 var(--crim); white-space: nowrap; opacity: 0; pointer-events: none;
+  animation: plus 1.4s cubic-bezier(.2, 1.4, .4, 1) var(--d) forwards; }
+.gplate { position: absolute; z-index: 24; left: 50%; top: 9cqh; margin-left: -16cqh; display: flex; align-items: center; gap: 1.4cqh; padding: 1.2cqh 2.2cqh 1.2cqh 1.6cqh; background: rgba(10, 3, 4, .9);
+  border: .2cqh solid var(--clot); border-left: .5cqh solid var(--red); clip-path: polygon(0 0, 100% 0, 95% 100%, 0 100%); color: var(--bone);
+  opacity: 0; transform: translateX(-4cqh); transition: opacity .3s, transform .45s cubic-bezier(.2, 1.4, .4, 1); pointer-events: none; }
+.gplate.on { opacity: 1; transform: none; }
+.gplate .num { min-width: 4.4cqh; text-align: center; font: italic 900 4.8cqh/1 var(--loud); color: var(--red); }
+.gplate .num { padding: .5cqh .6cqh .8cqh; background: #f6efe9; color: #d7102c; clip-path: polygon(0 8%, 96% 0, 100% 88%, 4% 100%); box-shadow: inset 0 -.5cqh 0 #d7102c; } /* icons.css: the bone arcana chip */
+.gplate .nm { font: italic 800 2.4cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; }
+.gplate .nm small { display: block; margin-top: .5cqh; font: 600 1.4cqh/1 var(--body); letter-spacing: .14em; color: var(--ash); }
+.gplate .nm small b { color: var(--red2); font-weight: 700; }
+.gplate .pips { flex-wrap: wrap; gap: .7cqh; margin-top: .9cqh; max-width: 30cqh; }
+.gplate .pips i { width: 1.5cqh; height: 1.5cqh; }
+.gplate.full { border-color: var(--red); box-shadow: 0 0 2.4cqh rgba(215, 16, 44, .55); }
+.frame.D .plate, .frame.E .plate, .frame.E .plus { display: none; }
+.frame.still .fx.D .n, .frame.still .gplus { animation: eqnFade 1.6s ease both !important; }
+@keyframes eqnFade { 0%, 100% { opacity: 0; } 20%, 70% { opacity: 1; } }
+.frame.still .fx.D .ring, .frame.still .fx.D .sp { display: none; }
+
+/* E · Before (the engine's plain .gs-notes): ♪ glyphs at one fixed spot (right 18vw, top 26vh), no head, no plate */
+.gsn { position: absolute; right: 18cqw; top: 26cqh; z-index: 6; display: flex; gap: 6px; pointer-events: none; }
+.gsn i { font-style: normal; font-size: 46px; color: #d7102c; text-shadow: 3px 3px 0 #fff; animation: gsNote 1.4s cubic-bezier(.2, 1.4, .4, 1) var(--d) both; }
+@keyframes gsNote { 0% { opacity: 0; transform: translateY(30px) scale(.5); } 25% { opacity: 1; transform: translateY(0) scale(1.1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-40px); } }
+
 .frame.still .fx * { animation-duration: .01s !important; }
 .frame.still .fx .n { animation: none !important; opacity: 1; transform: translate(-50%, -50%) !important; transition: opacity .6s .9s; }
 .frame.still .fx.fade .n { opacity: 0; }
@@ -104,10 +134,11 @@
     <div class="ch" id="ch"></div>
     <div class="box"><b>Haechan</b><p id="line">You've been staring at that vending machine for five minutes. It's not going to blink first, Sol.</p></div>
     <span class="plus" id="plus"></span>
+    <div class="gplate" id="gplate"></div>
     <i class="vig"></i><i class="grain"></i>
   </div>
   <div class="ctrl" id="cStyle"><span class="lbl">Look</span>
-    <button type="button" data-s="A" aria-pressed="true">A · Reload</button><button type="button" data-s="B">B · Calling card</button><button type="button" data-s="C">C · Red thread</button>
+    <button type="button" data-s="A" aria-pressed="true">A · Reload</button><button type="button" data-s="B">B · Calling card</button><button type="button" data-s="C">C · Red thread</button><button type="button" data-s="D">D · In the game</button><button type="button" data-s="E">E · Before</button>
   </div>
   <div class="ctrl"><span class="lbl">Fire</span>
     <button type="button" data-n="1">♪ 1</button><button type="button" data-n="2">♪♪ 2</button><button type="button" data-n="3">♪♪♪ 3</button><button type="button" id="bReset">Reset meter</button>
@@ -121,7 +152,8 @@
       <li><b class="opt">B</b><strong>Calling card.</strong> Louder: each note slams in on a jagged red burst with a slash across it, tilted, then they tear off together. Feels like a hit landing.</li>
       <li><b class="opt">C</b><strong>Red thread.</strong> Equinox's own: a red thread draws up out of them and the notes hang off it like charms, swing, then fall away to ash. Pretty with something wrong under it.</li>
     </ul>
-    <p>All three: the person bounces a little on the first note, a +♪ count flies up, and their link plate slides in with the meter filling pip by pip (a rank-up would hand over to the rank card here). Reduced motion: the notes just fade in and out.</p>
+    <p><b class="opt">D</b> <strong>In the game:</strong> what Equinox plays now (A, with the link plate sliding in at top centre every time, its pips filling, "Rank up" when the meter fills). <b class="opt">E</b> <strong>Before:</strong> the old plain ♪ glyphs popping at one fixed spot on the right, no head, no plate.</p>
+    <p>A, B and C: the person bounces a little on the first note, a +♪ count flies up, and their link plate slides in with the meter filling pip by pip (a rank-up would hand over to the rank card here). Reduced motion: the notes just fade in and out.</p>
   </div>
   <div>
     <h2>What it would take</h2>
@@ -154,7 +186,7 @@
   function el(tag, cls, css, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (css) e.style.cssText = css; if (html) e.innerHTML = html; fx.appendChild(e); return e; }
   function note(n, i, fillc) { return (n === 1 || i % 2 ? ONE : NOTE).replace(/FILL/g, fillc); }
 
-  function fire(n) {
+  function fireDemo(n) {
     fx.innerHTML = ''; fx.className = 'fx'; var h = head(), still = RMQ.matches;
     F.classList.toggle('still', still);
     por.classList.remove('bump'); void por.offsetWidth; por.classList.add('bump');
@@ -195,6 +227,39 @@
     plateT = setTimeout(function () { plate.classList.remove('on'); }, 3600);
     setTimeout(function () { fx.innerHTML = ''; }, 3400);
   }
+  // D · In the game (equinox/notes.js) and E · Before (scene.js notes(), .gs-notes)
+  var gplate = document.getElementById('gplate'), gT = 0;
+  function fireGame(n) {
+    fx.innerHTML = ''; fx.className = 'fx D'; var h = head(), still = RMQ.matches; F.classList.toggle('still', still);
+    var spread = n === 1 ? [0] : n === 2 ? [-1, 1] : [-1.5, 0, 1.5], y = h.y + 2;
+    for (var i = 0; i < n; i++) {
+      var d = (i * 0.22) + 's', x = h.x + spread[i] * 5.5 * F.clientHeight / F.clientWidth;
+      if (!still) { el('i', 'ring', 'left:' + x + 'cqw;top:' + y + 'cqh;--d:' + d);
+        for (var s = 0; s < 4; s++) el('i', 'sp', 'left:' + x + 'cqw;top:' + y + 'cqh;--d:' + d + ';--x:' + ((Math.random() - .5) * 10).toFixed(1) + 'cqh;--y:' + (-Math.random() * 8 - 2).toFixed(1) + 'cqh'); }
+      var a = el('div', '', 'position:absolute;left:' + x + 'cqw;top:' + (y - 4) + 'cqh', note(n, i, i === 1 ? '#f6efe9' : '#ff5a5f'));
+      a.firstChild.style.cssText = '--d:' + d + ';--r0:' + (-20 + i * 14) + 'deg;--r1:' + (10 - i * 8) + 'deg;--sx:' + (i % 2 ? -2 : 2) + 'cqh';
+    }
+    var p = el('span', 'gplus', 'left:' + (h.x + 16 * F.clientHeight / F.clientWidth) + 'cqw;top:' + (y + 2) + 'cqh;--d:' + (n * 0.22 + 0.15) + 's');
+    p.textContent = '+' + n + ' ♪';
+    if (!still) { por.classList.remove('gbump'); void por.offsetWidth; por.classList.add('gbump'); }
+    var before = fill, after = Math.min(REQ, fill + n), full = after >= REQ;
+    gplate.innerHTML = '<span class="num">∞</span><div class="nm">Haechan<small>Universe · Rank ' + rank + (full ? ' · <b>Rank up</b>' : '') + '</small><div class="pips">' +
+      Array.apply(null, Array(REQ)).map(function (_, i) { return '<i class="' + (i < before ? 'f' : '') + '"></i>'; }).join('') + '</div></div>';
+    gplate.classList.remove('full', 'on'); void gplate.offsetWidth; gplate.classList.add('on');
+    var gp = gplate.querySelectorAll('.pips i');
+    for (var j = before; j < after; j++) (function (j) { setTimeout(function () { gp[j].className = 'f pop'; if (j === after - 1 && full) gplate.classList.add('full'); }, 650 + (j - before) * 240); })(j);
+    fill = after;
+    if (full) setTimeout(function () { rank += 1; document.getElementById('rk').textContent = rank; fill = 0; pips(); }, 3400);
+    clearTimeout(gT); gT = setTimeout(function () { gplate.classList.remove('on'); }, 3400);
+    setTimeout(function () { fx.innerHTML = ''; }, 2600);
+  }
+  function fireOld(n) {
+    fx.innerHTML = ''; fx.className = 'fx E'; F.classList.remove('still');
+    var b = el('div', 'gsn', '', Array.apply(null, Array(n)).map(function (_, i) { return '<i style="--d:' + (i * 0.12) + 's">♪</i>'; }).join(''));
+    fill = Math.min(REQ, fill + n); if (fill >= REQ) { rank += 1; fill = 0; } document.getElementById('rk').textContent = rank; pips();
+    setTimeout(function () { b.remove(); }, 1700);
+  }
+  function fire(n) { if (style === 'D') return fireGame(n); if (style === 'E') return fireOld(n); return fireDemo(n); }
   fx.className = 'fx';
   function setStyle(s) { style = s; F.className = 'frame ' + s; [].forEach.call(document.querySelectorAll('[data-s]'), function (b) { b.setAttribute('aria-pressed', b.dataset.s === s ? 'true' : 'false'); }); }
   document.getElementById('cStyle').addEventListener('click', function (e) { var b = e.target.closest('[data-s]'); if (b) setStyle(b.dataset.s); });
@@ -220,7 +285,7 @@
     if (o[1]) fire(o[1]);
     t += 1; setTimeout(show, 3800);
   });
-  F.addEventListener('keydown', function (e) { if (/^[123]$/.test(e.key)) fire(+e.key); else if (/^[abc]$/i.test(e.key)) setStyle(e.key.toUpperCase()); });
+  F.addEventListener('keydown', function (e) { if (/^[123]$/.test(e.key)) fire(+e.key); else if (/^[abcde]$/i.test(e.key)) setStyle(e.key.toUpperCase()); });
   show();
 })();
 </script>

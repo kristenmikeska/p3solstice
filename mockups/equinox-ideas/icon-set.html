@@ -116,6 +116,29 @@
   box-shadow: inset 0 0 0 1.5px var(--bone), inset 0 0 0 3px var(--blood); font-size: 9px; letter-spacing: .04em; }
 .C .chip i { font: 900 18px/1 Georgia, serif; color: var(--red2); }
 .sheet.dayb .B .chip { border-color: var(--ink); }
+
+/* D · In the game (equinox/icons.js + icons.css): cut paper as built, scrap shape and tilt fixed per icon name, phone tabs on oxblood tiles
+   beside Kat's three painted tiles, a lift and tilt only on hover / the selected entry */
+.D .ic::before { content: ""; position: absolute; inset: 6%; z-index: 0; background: var(--red); clip-path: polygon(8% 14%, 40% 2%, 92% 9%, 100% 52%, 88% 94%, 46% 100%, 4% 86%, 0 40%);
+  transform: rotate(var(--tw, -6deg)); transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); }
+.D .ic.v1::before { --tw: 7deg; clip-path: polygon(0 10%, 58% 0, 100% 22%, 94% 80%, 60% 100%, 10% 92%, 4% 50%); }
+.D .ic.v2::before { --tw: -2deg; clip-path: polygon(4% 4%, 70% 0, 100% 30%, 96% 96%, 30% 100%, 0 70%); }
+.D .ic svg { z-index: 1; filter: drop-shadow(calc(var(--sz, 48px) * .045) calc(var(--sz, 48px) * .06) 0 var(--ink)); transform: rotate(-3deg); transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); }
+.D .ic .s { fill: var(--bone); stroke: var(--ink); stroke-width: 1.3; stroke-linejoin: round; paint-order: stroke; }
+.D .ic .l { stroke: var(--bone); stroke-width: 2.4; } .D .ic .k, .D .ic .r { fill: var(--ink); } .D .ic .rl { stroke: var(--ink); stroke-width: 2.2; }
+.D .ic.tile::before { inset: 0; border-radius: 24%; clip-path: none; transform: none; background: radial-gradient(circle at 50% 38%, #6e0817, #3a0710 68%, #1b0507);
+  box-shadow: inset 0 0 0 1.5px #c9a2a5, inset 0 0 0 2.5px #3a0710, 0 1px 2px rgba(10, 3, 4, .55); }
+.D .ic.tile svg { width: 70%; height: 70%; transform: none; }
+.D :is(button:hover, button:focus-visible, button.on) > .ic:not(.tile)::before, .D .ic.pop:not(.tile)::before { transform: rotate(calc(var(--tw, -6deg) + 10deg)) scale(1.08); }
+.D :is(button:hover, button:focus-visible, button.on) > .ic:not(.tile) svg, .D .ic.pop:not(.tile) svg { transform: rotate(3deg) scale(1.08) translateY(-4%); }
+.D :is(button:hover, button:focus-visible) > .ic.tile::before { box-shadow: inset 0 0 0 1.5px var(--bone), inset 0 0 0 2.5px #3a0710, 0 1px 2px rgba(10, 3, 4, .55); }
+.D .chip { background: var(--bone); color: var(--ink); clip-path: polygon(0 8%, 96% 0, 100% 88%, 4% 100%); box-shadow: inset 0 -4px 0 var(--red); font-weight: 800; }
+.D .chip i { color: var(--red); }
+/* Kat's painted tiles and E's old pictures */
+.ic.pic img, .ic.pic svg { width: 100%; height: 100%; object-fit: contain; transform: none; filter: none; }
+.E .chip { padding: 0; color: var(--bone); } .E .chip i { display: none; } .sheet.dayb .E .chip { color: var(--ink); }
+.E .ic.none { display: none; }
+@media (prefers-reduced-motion: reduce) { .D .ic::before, .D .ic svg { transition: none !important; } .D button > .ic:not(.tile)::before { transform: rotate(var(--tw, -6deg)) !important; } .D button > .ic:not(.tile) svg { transform: rotate(-3deg) !important; } }
 @media (prefers-reduced-motion: reduce) { .ic.pop svg, .ic.pop::before, .ic.pop::after { transform: none !important; animation: none !important; } }
 </style>
 </head>
@@ -143,7 +166,7 @@
     <i class="vig"></i><i class="grain"></i>
   </div>
   <div class="ctrl" id="cStyle"><span class="lbl">Look</span>
-    <button type="button" data-s="A" aria-pressed="true">A · Cut paper</button><button type="button" data-s="B">B · Thin line, red slash</button><button type="button" data-s="C">C · Painted tarot</button>
+    <button type="button" data-s="A" aria-pressed="true">A · Cut paper</button><button type="button" data-s="B">B · Thin line, red slash</button><button type="button" data-s="C">C · Painted tarot</button><button type="button" data-s="D">D · In the game</button><button type="button" data-s="E">E · Before</button>
   </div>
   <div class="ctrl" id="cSheet"><span class="lbl">Sheet</span>
     <button type="button" data-k="big" aria-pressed="false">Big icons</button><button type="button" data-k="dayb" aria-pressed="false">On bone (day screens)</button>
@@ -158,6 +181,7 @@
       <li><b class="opt">B</b><strong>Thin line, red slash.</strong> Quiet and modern: bone hairlines with red accents and one red slash through each icon that cuts all the way across when picked. Best for small places (the HUD, the phone) and the colder Equinox mood.</li>
       <li><b class="opt">C</b><strong>Painted tarot.</strong> Each icon is a little arched card, the shapes shaded like paint with rough edges, flipping when picked. The most Equinox, and the one that turns most naturally into a painted sheet.</li>
     </ul>
+    <p><b class="opt">D</b> <strong>In the game:</strong> the cut paper set as Equinox draws it now (its own glyphs, each icon's scrap shape and tilt fixed by its name, the phone's first four tabs on small oxblood tiles beside your three painted tiles, a lift and tilt only on hover or the picked entry, bone arcana chips). <b class="opt">E</b> <strong>Before:</strong> what the game drew until today: your pink Solstice menu stickers, words only for the phone's first four tabs and the stats, Solstice's yellow and blue weather, the battle stickers; places and arcana were text.</p>
     <p>Seven families, 67 icons, all drawn in code from one set of shapes, so a look is one switch. The arcana chips (the link plates' tags) follow the same three looks. "Now" shows what the game draws there today; a dashed box means it's text only today.</p>
   </div>
   <div>
@@ -236,7 +260,89 @@
     clear: 'Clear', cloudy: 'Cloudy', drizzle: 'Drizzle', rain: 'Rain', storm: 'Storm', snow: 'Snow', fog: 'Fog', darkhour: 'Dark Hour',
     medicine: 'Medicine', drink: 'Drink', flower: 'Flowers', plush: 'Plush', cake: 'Cake', book: 'Book', ring: 'Ring', letter: 'Letter', keepsake: 'Keepsake',
     school: 'Gekkoukan', dorm: 'The dorm', station: 'Station', shrine: 'Shrine', street: 'Shopping street', beach: 'Beach', arcade: 'Arcade', cafe: 'Café', well: 'The Well' };
-  var ICO = function (k) { return '<span class="ic" data-ic="' + k + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + G[k] + '</svg></span>'; };
+  // The game's own glyphs (equinox/icons.js, copied as they are)
+  var GD = {
+    // Menu (demo 114)
+    party: C(8, 7.5, 3) + C(16, 7.5, 3) + P('M2 20c0-4.5 2.7-7.5 6-7.5s6 3 6 7.5z') + P('M10 20c0-4.5 2.7-7.5 6-7.5s6 3 6 7.5z') + P('M10.5 20l1.5-3 1.5 3', 'rl'),
+    personas: P('M3.5 5.5c3.5-2.5 13.5-2.5 17 0 0 8.5-4 14-8.5 14S3.5 14 3.5 5.5z') + P('M7 10l3.5 1-3 1.6z', 'k') + P('M17 10l-3.5 1 3 1.6z', 'k') + P('M12 13v4', 'rl'),
+    skills: P('M13.5 2L5 14h6l-2 8 10-13h-6l2-7z') + P('M18 3l2-1M20 6h2', 'rl'),
+    equip: P('M19.5 2.5h2v2L10 16l-2-2z') + P('M5.5 13.5l5 5', 'l') + P('M7 17l-4 4', 'rl'),
+    items: P('M10 2.5h4v4.2c3 1.2 5 3.8 5 7a7 7 0 0 1-14 0c0-3.2 2-5.8 5-7z') + P('M5.4 14.2h13.2a6.6 6.6 0 0 1-13.2 0z', 'r'),
+    wardrobe: P('M12 8a2.3 2.3 0 1 1 2.3-2.3', 'l') + P('M12 8v1.5L2.5 16.5h19L12 9.5', 'l') + P('M7 16.5v4h10v-4', 'rl'),
+    links: P('M5 12a5 5 0 0 1 9-3', 'l') + P('M14 9a5 5 0 1 1 0 6', 'rl') + P('M10 15a5 5 0 1 1 0-6', 'l') + P('M19 12a5 5 0 0 1-9 3', 'rl'),
+    status: P('M12 2.5l9.5 7-3.6 11H6.1l-3.6-11z') + P('M12 7l5 3.8-1.9 5.8H8.9L7 10.8z', 'r'),
+    records: P('M5 3h11l3 3v15H5z') + P('M8 9h8M8 13h8M8 17h5', 'rl'),
+    calendar: P('M3.5 5.5h17v15h-17z') + P('M3.5 5.5h17v4h-17z', 'r') + P('M8 3v4M16 3v4', 'l') + P('M14.5 17a3 3 0 1 1 0-5 3.6 3.6 0 0 0 0 5z', 'k'),
+    // Menu: the rest of the tabs, drawn in the same hand
+    cards: P('M3.5 6l8.6-2.3 3.9 14.6-8.6 2.3z') + P('M10.5 3.5h9.5v16h-9.5z') + P('M15.25 8.5l2.2 3-2.2 3-2.2-3z', 'r'),
+    collection: C(12, 12, 8.5) + P('M3.5 12a8.5 8.5 0 0 1 17 0z', 'r') + P('M3.5 12h17', 'rl') + C(12, 12, 2.2) + P('M12 3.5V1.5', 'l'),
+    bonds: P('M12 10.5c-2.6-4.8-8.5-4.8-8.5-.3s5.9 5.1 8.5.3z') + P('M12 10.5c2.6-4.8 8.5-4.8 8.5-.3s-5.9 5.1-8.5.3z') + P('M10.8 12l-2.8 9M13.2 12l2.8 9', 'l') + C(12, 10.5, 2.1, 'r'),
+    album: P('M4 2.5h16v19H4z') + P('M6.5 5h11v10.5h-11z', 'k') + P('M7.5 15.5l3.4-4.4 2.6 2.8 1.8-1.8 2.2 3.4z') + P('M8 18.8h6', 'rl'),
+    theater: P('M2.5 3h19v2.8h-19z') + P('M3.5 5.8c0 6 1.8 10.4 5.2 15H3.5z') + P('M20.5 5.8c0 6-1.8 10.4-5.2 15h5.2z') + P('M10 20.8h4M12 9v6', 'rl'),
+    index: C(10.5, 10.5, 6.8) + C(10.5, 10.5, 3.8, 'k') + P('M15.6 15.6l5.4 5.4', 'l') + P('M9 9.2a2 2 0 0 1 2-1.4', 'l'),
+    tips: P('M12 2.5a6.5 6.5 0 0 1 4 11.6V17H8v-2.9A6.5 6.5 0 0 1 12 2.5z') + P('M9 19.6h6M10.2 22h3.6', 'l') + P('M12 7.5v5M10 9.5l2 2 2-2', 'rl'),
+    compendium: P('M4 3h13.5l2.5 2.5V21H6.5L4 18.5z') + P('M8 8.5c2.2-1.5 5.8-1.5 8 0 0 4.6-1.8 7.2-4 7.2S8 13.1 8 8.5z', 'k') + P('M4 18.5h15', 'rl'),
+    // Phone apps (demo 114)
+    messages: P('M3 4.5h18v11.5H10l-5 4.5V16H3z') + P('M7 9h10M7 12.5h6', 'rl'),
+    free: C(9, 7.5, 3.4) + P('M2.5 20.5c0-5 2.9-8 6.5-8s6.5 3 6.5 8z') + P('M15.5 13l2.5 2.5 4-5', 'rl'),
+    jobs: P('M3 8.5h18v12H3z') + P('M9 8.5V5.5h6v3', 'l') + P('M3 13h18', 'rl'),
+    contacts: P('M4 3h16v18H4z') + C(12, 9.5, 2.8, 'k') + P('M7.5 17.5c.6-2.8 2.4-4.3 4.5-4.3s3.9 1.5 4.5 4.3z', 'k') + P('M2 7h3M2 12h3M2 17h3', 'rl'),
+    photos: P('M4 2.5h16v19H4z') + P('M6.5 5h11v10.5h-11z', 'k') + P('M14 13.5a3.5 3.5 0 1 1 0-7 4.4 4.4 0 0 0 0 7z'),
+    voicemail: C(6.8, 12.5, 3.6, 'l') + C(17.2, 12.5, 3.6, 'l') + P('M6.8 16.1h10.4', 'l'),
+    calls: P('M6.3 2.8l3.9 1 1 4-2.2 2c1.1 2.2 2.9 4 5.1 5.1l2-2.2 4 1 1 3.9c-1 2.1-3 3.2-5.2 3.2C9 20.8 3.2 15 3.2 8c0-2.2 1.1-4.2 3.1-5.2z') + P('M15 3a6 6 0 0 1 6 6', 'rl'),
+    // Social stats (demo 114)
+    knowledge: P('M2.5 5.5c3.3-1.2 6.5-1 9.5 1.2 3-2.2 6.2-2.4 9.5-1.2v13.5c-3.3-1.2-6.5-1-9.5 1.2-3-2.2-6.2-2.4-9.5-1.2z') + P('M12 6.7v13.5', 'rl'),
+    courage: P('M12 1.8c1.2 4 6.5 6.4 6.5 12.4a6.5 6.5 0 0 1-13 0c0-3 1.6-5.3 3.4-6.6.2 2 1 3.2 2.2 3.6-.4-4 0-6.8.9-9.4z') + P('M12 21a3 3 0 0 1-3-3c0-2 1.5-3.2 3-5 1.5 1.8 3 3 3 5a3 3 0 0 1-3 3z', 'r'),
+    proficiency: P('M2.5 4.5h11.5v6H2.5z') + P('M10.5 10.5l9 10', 'l') + P('M14 7.5h4l2-2', 'rl'),
+    charm: P('M12 1.5c1 6.3 4.2 9.5 10.5 10.5-6.3 1-9.5 4.2-10.5 10.5C11 16.2 7.8 13 1.5 12 7.8 11 11 7.8 12 1.5z') + C(12, 12, 1.8, 'r'),
+    kindness: P('M12 20.5S2.5 14.5 2.5 8.6A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 9.5 2.2c0 5.9-9.5 11.9-9.5 11.9z') + P('M7 9.5a2.4 2.4 0 0 1 2.2-1.6', 'rl'),
+    // Weather (demo 114; heavy = heavy snow, ui.js's sixth level)
+    clear: C(12, 12, 4.6) + P('M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1', 'rl'),
+    cloudy: CLOUD(0) + P('M15 6.5a4 4 0 0 1 6 3.5', 'l'),
+    drizzle: CLOUD(4) + P('M9.5 17.5l-.6 2M14.5 17.5l-.6 2', 'rl'),
+    rain: CLOUD(4) + P('M8 17l-1.2 3.5M12 17l-1.2 3.5M16 17l-1.2 3.5', 'rl'),
+    storm: CLOUD(4) + P('M12.5 13.5l-3 5h3l-1 4.5 4.2-6.5h-3l1-3z', 'r'),
+    snow: CLOUD(4) + C(8, 18.5, 1.3, 'r') + C(12, 20.5, 1.3, 'r') + C(16, 18.5, 1.3, 'r'),
+    heavy: CLOUD(5) + C(7, 16.5, 1.3, 'r') + C(12, 16.5, 1.3, 'r') + C(17, 16.5, 1.3, 'r') + C(9.5, 20.5, 1.3, 'r') + C(14.5, 20.5, 1.3, 'r') + C(4.8, 20.3, 1, 'r'),
+    fog: CLOUD(6) + P('M3.5 15.5h17M5.5 19h13M8 22.2h8', 'rl'),
+    darkhour: P('M15 2.5a9.5 9.5 0 1 0 6.5 14A7.5 7.5 0 0 1 15 2.5z') + P('M7 20v2M10.5 21v1.5M4.5 17.5v2', 'l'),
+    // Items and gifts (demo 114; music, game, sports added for the gift kinds)
+    medicine: P('M4.8 15.2l6.4-6.4a3.8 3.8 0 0 1 5.4 5.4l-6.4 6.4a3.8 3.8 0 0 1-5.4-5.4z') + P('M8 12l3.2-3.2a3.8 3.8 0 0 1 5.4 5.4L13.4 17.4z', 'r'),
+    drink: P('M7 4.5h10l-.8 16H7.8z') + P('M7.3 9.5h9.4v5H7.3z', 'r') + P('M10 4.5V2.5h4', 'l'),
+    flower: C(12, 6.5, 3.2) + C(17.2, 10.3, 3.2) + C(15.2, 16.3, 3.2) + C(8.8, 16.3, 3.2) + C(6.8, 10.3, 3.2) + C(12, 11.8, 2.4, 'r'),
+    plush: C(6.5, 6, 2.6) + C(17.5, 6, 2.6) + C(12, 11, 6.5) + P('M8 18h8v3.5H8z') + C(9.6, 10.2, .9, 'k') + C(14.4, 10.2, .9, 'k') + P('M11 13.2c.6.6 1.4.6 2 0', 'rl'),
+    cake: P('M2.5 17.5L20 9.5v9.5H2.5z') + P('M2.5 17.5L20 9.5v3L2.5 20z', 'r') + P('M17 9.5V5.5', 'l') + P('M17 5.5c-1-1 0-2.5 0-3 .6.8 1 2 0 3z', 'r'),
+    book: P('M5 2.5h13v19H5z') + P('M13 2.5v7.5l-2-1.8-2 1.8V2.5', 'k') + P('M8 14h7M8 17h5', 'rl'),
+    ring: C(12, 14.5, 6.2, 'l') + P('M12 2l3.2 3.8L12 9.2 8.8 5.8z'),
+    letter: P('M2.5 5.5h19v13h-19z') + P('M2.5 5.5l9.5 7.5 9.5-7.5', 'rl') + C(12, 13.6, 1.8, 'r'),
+    keepsake: P('M7 3h10v18l-5-3.5L7 21z') + P('M12 7.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z', 'r'),
+    music: C(6.5, 18.5, 2.8) + C(17.5, 16.5, 2.8) + P('M9.3 18.5V5.5L20.3 3v13.5', 'l') + P('M9.3 9l11-2.5', 'rl'),
+    game: P('M3.5 7.5h17A2 2 0 0 1 22.5 9.5v5a3.5 3.5 0 0 1-3.5 3.5H5a3.5 3.5 0 0 1-3.5-3.5v-5a2 2 0 0 1 2-2z') + P('M5.5 12.8h4.4M7.7 10.6V15', 'rl') + C(15.8, 11.4, 1.2, 'k') + C(18.2, 13.9, 1.2, 'k'),
+    sports: C(12, 12, 8.8) + P('M5.2 6.6c3 2 4.2 6.6 2.4 11.8M18.8 6.6c-3 2-4.2 6.6-2.4 11.8', 'rl'),
+    // Places (demo 114; hospital and house added for the map's other pins)
+    school: P('M2.5 21V10.5l9.5-6 9.5 6V21z') + C(12, 10.5, 2.2, 'k') + P('M10 21v-5h4v5', 'k') + P('M12 4.5V1.5', 'rl'),
+    dorm: P('M3.5 21V11l8.5-6.5L20.5 11v10z') + P('M7 13h3v3H7zM14 13h3v3h-3z', 'k'),
+    station: P('M6 2.5h12a2 2 0 0 1 2 2v11a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-11a2 2 0 0 1 2-2z') + P('M6.5 5.5h11v5h-11z', 'k') + C(8, 14.5, 1.1, 'r') + C(16, 14.5, 1.1, 'r') + P('M7 18.5L4.5 22M17 18.5l2.5 3.5', 'l'),
+    shrine: P('M1.5 4.5h21l-1 2.5h-19z') + P('M4 9.5h16v2H4z') + P('M6.5 7v14.5M17.5 7v14.5', 'rl'),
+    street: P('M2.5 4h19l1 5h-21z') + P('M3.5 9h17v12h-17z') + P('M9.5 21v-7h5v7', 'k') + P('M2.5 9l2.5-5M8 9l1.5-5M14.5 4L16 9M19 4l2.5 5', 'rl'),
+    beach: P('M6.5 12.5a5.5 5.5 0 0 1 11 0z') + P('M12 12.5V7', 'rl') + P('M2 15.5c2.5-1.5 4.5 1.5 7 0s4.5 1.5 7 0 4.5 1.5 6 0M2 19.5c2.5-1.5 4.5 1.5 7 0s4.5 1.5 7 0 4.5 1.5 6 0', 'l'),
+    arcade: P('M4 15h16v6H4z') + P('M12 15V8.5', 'l') + C(12, 6, 3.2) + C(17, 18, 1, 'k'),
+    cafe: P('M3.5 9h12.5v4.5a6.25 6.25 0 0 1-12.5 0z') + P('M16 10.5h1.8a2.6 2.6 0 0 1 0 5.2H16', 'l') + P('M7.5 6c-1-1 1-2 0-3.5M11.5 6c-1-1 1-2 0-3.5', 'l'),
+    well: P('M3 11.5v9h18v-9') + '<ellipse class="s" cx="12" cy="11.5" rx="9" ry="3.2"/><ellipse class="r" cx="12" cy="11.5" rx="6.4" ry="1.9"/>' + P('M4 11V3.5h16V11M2.5 3.5h19', 'l'),
+    hospital: P('M3.5 21V6.5h17V21z') + P('M10 8.5h4v3h3v4h-3v3h-4v-3H7v-4h3z', 'k') + P('M2 6.5h20', 'rl'),
+    house: P('M1.5 10.5L12 4l10.5 6.5-1.5 1H3z') + P('M5 11.5h14V21H5z') + P('M10 21v-5h4v5', 'k') + P('M7 14h2M15 14h2', 'rl')
+  };
+  var LOOK = 'A', KAT_TILES = { photos: 1, voicemail: 1, calls: 1 }, PHONE4 = { messages: 1, free: 1, jobs: 1, contacts: 1 };
+  var variant = function (k) { var h = 0; for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) >>> 0; return h % 3; };
+  var ICO = function (k) {
+    if (LOOK === 'D') {
+      if (KAT_TILES[k]) return '<span class="ic pic" data-ic="' + k + '">' + NOW[k] + '</span>';
+      if (!GD[k]) return '';
+      return '<span class="ic v' + variant(k) + (PHONE4[k] ? ' tile' : '') + '" data-ic="' + k + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + GD[k] + '</svg></span>';
+    }
+    if (LOOK === 'E') return NOW[k] ? '<span class="ic pic" data-ic="' + k + '">' + NOW[k] + '</span>' : '<span class="ic none"></span>';
+    return '<span class="ic" data-ic="' + k + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + G[k] + '</svg></span>';
+  };
 
   // Today's icons (paths into the repo; Solstice weather copied from game/ui.js ICON)
   var A = '../../assets/femc/', img = function (p) { return '<img src="' + A + p + '" alt="">'; };
@@ -270,25 +376,30 @@
     ['XI', 'Strength'], ['XII', 'Hanged'], ['XIII', 'Death'], ['XIV', 'Temperance'], ['XV', 'Devil'], ['XVI', 'Tower'], ['XVII', 'Star'], ['XVIII', 'Moon'], ['XIX', 'Sun'], ['XX', 'Judgement'], ['∞', 'Universe']];
 
   var cats = document.getElementById('cats');
+  function renderCats() {
   cats.innerHTML = CATS.map(function (c) {
     return '<div class="cat"><h2>' + c[0] + (c[3] ? '<span class="tag gpt">Could be a painted sheet</span>' : '<span class="tag">Keep in code</span>') + '</h2><p class="why">' + c[2] + '</p>' +
       '<div class="row"><span class="lbl">Now</span><div class="icons">' + c[1].map(function (k) { return '<div class="cell">' + (NOW[k] ? '<span class="now">' + NOW[k] + '</span>' : '<span class="none">text</span>') + '</div>'; }).join('') + '</div></div>' +
       '<div class="row"><span class="lbl">New</span><div class="icons">' + c[1].map(function (k) { return '<button type="button" class="cell" data-k="' + k + '">' + ICO(k) + NAMES[k] + '</button>'; }).join('') + '</div></div></div>';
   }).join('') + '<div class="cat"><h2>Link arcana chips<span class="tag gpt">Optional: 22 painted cards</span></h2><p class="why">Today: the arcana is a word on the link plate. A chip would sit on the link plate, the Links list and the rank card.</p><div class="chips">' +
     ARC.map(function (a) { return '<span class="chip"><i>' + a[0] + '</i>' + a[1] + '</span>'; }).join('') + '</div></div>';
+  }
 
   // The screen
   var MENU = ['party', 'personas', 'skills', 'equip', 'items', 'wardrobe', 'links', 'status', 'records'];
   var DESC = { party: "Who's with Solar, their levels and their Personas.", personas: 'Her Personas, their skills and the compendium.', skills: 'Every skill the party knows.', equip: 'Weapons, armour, accessories and cards.',
     items: 'Medicine, gifts, keepsakes and odd curios from the Well.', wardrobe: "What Solar's wearing.", links: 'Every bond, its arcana and its rank.', status: 'The five social stats and the calendar.', records: 'Journal, album, theater and index.' };
-  var menu = document.getElementById('menu');
-  menu.innerHTML = MENU.map(function (k, i) { return '<button type="button" data-k="' + k + '"' + (i ? '' : ' class="on"') + '>' + ICO(k) + '<span class="w">' + NAMES[k] + '</span></button>'; }).join('');
-  document.getElementById('apps').innerHTML = ['messages', 'free', 'jobs', 'contacts', 'photos', 'voicemail', 'calls'].map(function (k) { return '<button type="button" data-k="' + k + '">' + ICO(k) + NAMES[k] + '</button>'; }).join('');
+  var menu = document.getElementById('menu'), sky = document.getElementById('sky'), wxs = ['clear', 'cloudy', 'rain', 'storm', 'snow', 'fog'], wi = 2;
   var RK = { knowledge: 6, courage: 4, proficiency: 3, charm: 7, kindness: 5 };
-  document.getElementById('stats').innerHTML = ['knowledge', 'courage', 'proficiency', 'charm', 'kindness'].map(function (k) { return '<li><button type="button" data-k="' + k + '">' + ICO(k) + '<span>' + NAMES[k] + '<small>Rank ' + RK[k] + '</small></span></button></li>'; }).join('');
-  var sky = document.getElementById('sky'), wxs = ['clear', 'cloudy', 'rain', 'storm', 'snow', 'fog'], wi = 2;
   function paintSky() { sky.innerHTML = '<small>Thu</small>5/14 ' + ICO(wxs[wi]); }
+  function renderScreen() {
+  var onK = (menu.querySelector('.on') || {}).dataset; onK = onK ? onK.k : 'party';
+  menu.innerHTML = MENU.map(function (k, i) { return '<button type="button" data-k="' + k + '"' + (k === onK ? ' class="on"' : '') + '>' + ICO(k) + '<span class="w">' + NAMES[k] + '</span></button>'; }).join('');
+  document.getElementById('apps').innerHTML = ['messages', 'free', 'jobs', 'contacts', 'photos', 'voicemail', 'calls'].map(function (k) { return '<button type="button" data-k="' + k + '">' + ICO(k) + NAMES[k] + '</button>'; }).join('');
+  document.getElementById('stats').innerHTML = ['knowledge', 'courage', 'proficiency', 'charm', 'kindness'].map(function (k) { return '<li><button type="button" data-k="' + k + '">' + ICO(k) + '<span>' + NAMES[k] + '<small>Rank ' + RK[k] + '</small></span></button></li>'; }).join('');
   paintSky();
+  }
+  renderCats(); renderScreen();
 
   var F = document.getElementById('F'), cap = document.getElementById('cap');
   function pop(el) { var ic = el.querySelector('.ic'); if (!ic) return; ic.classList.remove('pop'); void ic.offsetWidth; ic.classList.add('pop'); setTimeout(function () { ic.classList.remove('pop'); }, 700); }
@@ -304,14 +415,14 @@
   menu.addEventListener('mouseover', function (e) { var b = e.target.closest('[data-k]'); if (b && !b.classList.contains('on')) { [].forEach.call(menu.children, function (x) { x.classList.toggle('on', x === b); }); say(b.dataset.k, 'Menu'); } });
   cats.addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (b) pop(b); });
 
-  function setStyle(s) { F.className = 'frame ' + s; cats.className = s; [].forEach.call(document.querySelectorAll('[data-s]'), function (b) { b.setAttribute('aria-pressed', b.dataset.s === s ? 'true' : 'false'); }); }
+  function setStyle(s) { var was = LOOK; LOOK = s; F.className = 'frame ' + s; cats.className = s; if (/[DE]/.test(s + was)) { renderCats(); renderScreen(); } [].forEach.call(document.querySelectorAll('[data-s]'), function (b) { b.setAttribute('aria-pressed', b.dataset.s === s ? 'true' : 'false'); }); }
   document.getElementById('cStyle').addEventListener('click', function (e) { var b = e.target.closest('[data-s]'); if (b) setStyle(b.dataset.s); });
   var sheet = document.getElementById('sheet');
   document.getElementById('cSheet').addEventListener('click', function (e) {
     var b = e.target.closest('[data-k]'); if (!b) return; var on = b.getAttribute('aria-pressed') !== 'true';
     b.setAttribute('aria-pressed', on ? 'true' : 'false'); sheet.classList.toggle(b.dataset.k, on);
   });
-  document.addEventListener('keydown', function (e) { if (/^[abc]$/i.test(e.key) && !e.metaKey && !e.ctrlKey) setStyle(e.key.toUpperCase()); });
+  document.addEventListener('keydown', function (e) { if (/^[abcde]$/i.test(e.key) && !e.metaKey && !e.ctrlKey) setStyle(e.key.toUpperCase()); });
 })();
 </script>
 </body>

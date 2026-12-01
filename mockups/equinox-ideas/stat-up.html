@@ -132,6 +132,84 @@
 .ruC .name span { display: inline-block; opacity: 0; animation: letter .3s var(--spring) forwards; }
 @keyframes letter { from { opacity: 0; transform: translateY(-3cqh) scale(1.6); } to { opacity: 1; transform: none; } }
 .ruC .was { position: absolute; left: 0; right: 0; bottom: 4.6cqh; text-align: center; font: italic 800 2cqh/1 var(--loud); letter-spacing: .3em; color: var(--ash); text-transform: uppercase; animation: fade .4s 1.6s both; }
+/* D · In the game (equinox/statup.js): the chip under the HUD and the rank-up cut-in with Solar's stand-in faces */
+.gtoasts { position: absolute; z-index: 35; top: 76px; right: 14px; display: grid; gap: 8px; justify-items: end; width: min(360px, calc(100% - 28px)); pointer-events: none; }
+.sg { display: flex; align-items: center; gap: 10px; padding: 7px 16px 7px 11px; background: #0a0304; border: 2px solid #d7102c; color: #f6efe9; box-shadow: 6px 6px 0 rgba(215, 16, 44, .45); transform: skewX(-10deg);
+  animation: sgIn .4s cubic-bezier(.2, 1.4, .4, 1) both; }
+.sg > * { transform: skewX(10deg); }
+.sg .gly { font-size: 26px; color: #ff5a5f; }
+.sg b, .sg em { font: italic 900 19px/1 var(--loud); letter-spacing: .06em; text-transform: uppercase; } .sg em { color: #ff5a5f; letter-spacing: 0; white-space: nowrap; }
+.sg .bar { position: relative; width: 74px; height: 7px; flex: none; overflow: hidden; background: #2a0509; }
+.sg .bar i { position: absolute; inset: 0; background: #f6efe9; transform-origin: 0 50%; transition: transform .7s .35s cubic-bezier(.6, 0, .2, 1); }
+.sg .bar.full i { background: #ff5a5f; }
+.sg.out, .ot.out { transition: opacity .35s ease-in, transform .35s ease-in; opacity: 0; transform: translateY(-14px) skewX(-10deg); }
+@keyframes sgIn { from { opacity: 0; transform: translateX(60px) skewX(-10deg); } }
+.ruD .band { position: absolute; left: -10%; right: -10%; top: 18cqh; height: 64cqh; background: var(--red); transform: skewY(-8deg); animation: band .4s var(--swing) both; }
+.ruD .band.k { top: 24cqh; height: 52cqh; background: var(--ink); animation-delay: .06s; }
+.ruD .dim { background: rgba(10, 3, 4, .72); }
+.ruD .gfig { position: absolute; z-index: 2; left: 1cqw; bottom: 0; height: min(88cqh, 50.7cqw); aspect-ratio: 899 / 992; filter: drop-shadow(1.2cqw 0 0 var(--red)); transform-origin: 50% 100%; animation: facein .5s .15s var(--spring) both; }
+.ruD .gfig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; transition: opacity .18s ease; }
+.ruD .gfig img + img { opacity: 0; } .ruD .gfig.swap img:first-child { opacity: 0; } .ruD .gfig.swap img + img { opacity: 1; }
+.ruD .gfig.knowledge { animation: facein .5s .15s var(--spring) both, kno 1.4s .7s ease-in-out both; }
+.ruD .gfig.courage { animation: facein .5s .15s var(--spring) both, cou .9s .65s cubic-bezier(.2, 1.6, .4, 1) both; }
+.ruD .gfig.proficiency { animation: facein .5s .15s var(--spring) both, pro 1.2s .7s steps(6) both; }
+.ruD .gfig.charm { animation: facein .5s .15s var(--spring) both, cha 1.4s .65s cubic-bezier(.3, 1.4, .5, 1) both; }
+.ruD .gfig.kindness { animation: facein .5s .15s var(--spring) both, kin 2s .7s ease-in-out both; }
+.ruD .pfx { position: absolute; z-index: 3; left: 6cqw; top: 14cqh; width: 32cqw; height: 70cqh; pointer-events: none; }
+.ruD .pfx i { position: absolute; color: var(--red2); opacity: 0; animation: pfx 1.6s ease-out var(--d) both; }
+.ruD .pfx svg { width: 100%; height: 100%; } .ruD .pfx svg * { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ruD .txt { position: absolute; z-index: 4; left: 46cqw; right: 3cqw; top: 27cqh; } .ruD .txt p { margin: 0; }
+.ruD .k { font: italic 800 clamp(13px, 2.4cqh, 20px)/1 var(--loud); letter-spacing: .4em; color: var(--red2); text-transform: uppercase; animation: fade .3s .3s both; }
+.ruD .nm { display: flex; align-items: center; gap: .14em; margin-top: 1cqh !important; font: italic 900 clamp(38px, 11cqh, 120px)/.9 var(--loud); text-transform: uppercase; letter-spacing: -.01em;
+  transform: skewX(-8deg); transform-origin: 0 50%; animation: slam .45s .35s cubic-bezier(.2, 1.5, .4, 1) both; }
+.ruD .nm .gly { font-size: .82em; color: var(--red2); }
+.ruD .up { display: inline-block; margin-top: 1.6cqh !important; padding: .6cqh 1.6cqw; background: var(--bone); color: var(--ink); font: italic 900 clamp(20px, 4.4cqh, 42px)/1 var(--loud); letter-spacing: .08em; text-transform: uppercase;
+  clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%); animation: stamp .35s .75s cubic-bezier(.2, 1.6, .4, 1) both; }
+.ruD .rk { margin-top: 2cqh !important; font: italic 800 clamp(17px, 3.4cqh, 32px)/1.2 var(--loud); letter-spacing: .06em; animation: fade .4s 1.05s both; }
+.ruD .rk s { color: var(--ash); text-decoration-color: var(--red); } .ruD .rk span { color: var(--red); margin: 0 .3em; } .ruD .rk b { color: var(--red2); font-size: 1.3em; }
+.ruD .pips { align-items: center; margin-top: 1.8cqh !important; }
+.ruD .pips i { width: clamp(12px, 2.6cqh, 24px); height: clamp(12px, 2.6cqh, 24px); margin-right: .4cqw; border-width: 3px; }
+.ruD .pips small { font-size: clamp(12px, 2cqh, 18px); line-height: 1; text-transform: uppercase; }
+.ruD .ghint { position: absolute; z-index: 5; right: 2cqw; bottom: 2.4cqh; margin: 0; font: 600 12px/1 var(--body); letter-spacing: .3em; color: var(--ash); text-transform: uppercase; animation: fade .4s 1.2s both; }
+.ru.ruD ~ .hint, .ru.ruE ~ .hint { display: none !important; }
+/* E · Before (game/ui.js): the plain toast in the stat's own Solstice colour, and the statCard with the spinning sun */
+.ot { max-width: 100%; padding: 9px 16px; background: rgba(10, 3, 4, .96); border: 2px solid var(--c, #ff5a5f); box-shadow: 5px 5px 0 rgba(215, 16, 44, .45); font: italic 800 15px/1.25 var(--loud); letter-spacing: .03em;
+  transform: skewX(-8deg); animation: otIn .35s cubic-bezier(.2, 1.3, .4, 1) both; }
+@keyframes otIn { from { opacity: 0; transform: translateX(40px) skewX(-8deg); } }
+.ruE { display: none; } .ru.on.ruE { display: grid; place-items: center; background: rgba(10, 3, 3, .72); animation: fade .25s ease both; cursor: pointer; }
+.ruE .eb { position: absolute; left: -20%; right: -20%; top: 50%; height: min(52cqh, 330px); background: #0a0304; box-shadow: 0 0 0 5px var(--c), 0 0 70px color-mix(in srgb, var(--c) 50%, transparent); transform: translateY(-50%) skewY(-7deg); animation: ebIn .5s cubic-bezier(.2, 1, .3, 1) both; }
+.ruE .eb.b2 { z-index: -1; height: min(62cqh, 400px); background: #d7102c; box-shadow: none; opacity: .85; transform: translateY(-50%) skewY(-7deg) translateX(3%); animation-delay: .06s; }
+@keyframes ebIn { from { transform: translateY(-50%) skewY(-7deg) translateX(-110%); } }
+.ruE .ein { position: relative; display: flex; align-items: center; gap: clamp(14px, 4cqw, 48px); padding: 0 20px; max-width: 100%; }
+.ruE .sunbox { position: relative; flex: none; width: clamp(110px, 22cqw, 200px); aspect-ratio: 1; }
+.ruE .sunbox .sun { width: 100%; height: 100%; animation: esun .9s .15s cubic-bezier(.2, 1.4, .4, 1) both; filter: drop-shadow(0 0 18px rgba(255, 211, 107, .55)); }
+.ruE .sun .rays { animation: turn 9s linear infinite; transform-origin: 0 0; } .ruE .sun .rays path { fill: #ffd36b; }
+.ruE .sun .core { fill: #ffe9a8; stroke: #d7102c; stroke-width: 4; } .ruE .sun .ring2 { fill: none; stroke: #ffb347; stroke-width: 3; }
+.ruE .burst { position: absolute; inset: 10%; border-radius: 50%; border: 4px solid #ffd36b; opacity: 0; animation: eburst .8s .55s ease-out both; }
+@keyframes esun { from { opacity: 0; transform: scale(.2) rotate(-160deg); } }
+@keyframes eburst { 0% { opacity: .9; transform: scale(.6); } 100% { opacity: 0; transform: scale(1.9); } }
+.ruE .et p { margin: 0; }
+.ruE .ek { color: var(--red2); font: italic 800 13px/1.2 var(--loud); letter-spacing: .3em; text-transform: uppercase; }
+.ruE .en { color: var(--c); font: italic 900 clamp(40px, 8cqw, 86px)/.9 var(--loud); letter-spacing: -.01em; text-transform: uppercase; transform: skewX(-8deg); text-shadow: .05em .05em 0 #000; animation: eslam .55s .2s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes eslam { from { opacity: 0; transform: skewX(-8deg) scale(1.6); } }
+.ruE .eu { display: inline-block; margin: 6px 0 10px !important; padding: 4px 16px; background: #fff; color: #0a0304; font: italic 900 clamp(20px, 3.4cqw, 34px)/1 var(--loud); letter-spacing: .08em; text-transform: uppercase;
+  transform: skewX(-12deg) rotate(-3deg); box-shadow: 5px 5px 0 #d7102c; animation: epop .45s .55s cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes epop { from { opacity: 0; transform: skewX(-12deg) rotate(-3deg) scale(1.8); } }
+.ruE .er { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; font: italic 900 clamp(18px, 3cqw, 28px)/1.1 var(--loud); animation: eitem .45s .8s cubic-bezier(.2, 1.2, .4, 1) both; }
+@keyframes eitem { from { opacity: 0; transform: translateX(-30px) skewX(-14deg); } }
+.ruE .er s { color: #c9a2a5; font-size: .7em; text-decoration-color: #d7102c; } .ruE .er span { color: #d7102c; font-size: .7em; } .ruE .er b { color: #fff; text-shadow: .06em .06em 0 #d7102c; }
+.ruE .ep { display: flex; gap: 6px; margin-top: 10px !important; font-size: clamp(18px, 2.6cqw, 26px); align-items: center; }
+.ruE .ep .sun { width: 1em; height: 1em; } .ruE .ep .sun:not(.on) .rays path { fill: #4a0a12; } .ruE .ep .sun:not(.on) .core { fill: #2a0509; stroke: #4a0a12; } .ruE .ep .sun:not(.on) .ring2 { stroke: #4a0a12; }
+.ruE .ep .sun .rays { animation: none; } .ruE .ep .sun.new { animation: epop2 .5s 1s cubic-bezier(.2, 1.8, .4, 1) both; }
+@keyframes epop2 { from { opacity: 0; transform: scale(1.8); } }
+.ruE .ep small { margin-left: 6px; font: italic 800 .6em/1 var(--loud); letter-spacing: .1em; color: #c9a2a5; }
+.ruE .eh { position: absolute; bottom: 7cqh; left: 0; right: 0; margin: 0; color: #f6d0d2; font: italic 800 12px/1 var(--loud); letter-spacing: .3em; text-align: center; text-transform: uppercase; opacity: 0; }
+.ru.ruE.on .eh { animation: ehIn .4s 1.2s ease both; } @keyframes ehIn { from { opacity: 0; } to { opacity: 1; } }
+.ru.out { animation: ruOut .3s ease forwards; } @keyframes ruOut { to { opacity: 0; } }
+@media (max-width: 560px) { .ruE .ein { flex-direction: column; text-align: center; } .ruE .er, .ruE .ep { justify-content: center; } .ruE .eb { height: min(70cqh, 460px); } .ruE .eb.b2 { height: min(78cqh, 520px); } }
+@media (prefers-reduced-motion: reduce) { .ruD *, .ruE * { animation: none !important; } .ruE .eh { opacity: 1; } }
+@media (max-width: 720px) { .ruD .gfig { height: min(58cqh, 104cqw); left: -6cqw; opacity: .5; } .ruD .txt { left: 6cqw; right: 5cqw; top: 20cqh; } .ruD .nm { font-size: clamp(30px, min(8cqh, 12.5cqw), 70px); } .ruD .dim { background: rgba(10, 3, 4, .86); } }
+
 .qa { position: absolute; z-index: 6; right: 3cqw; top: 22cqh; display: flex; flex-direction: column; align-items: flex-end; gap: 1.2cqh; }
 .qa button { padding: 1.2cqh 2cqw 1cqh 1.6cqw; font: italic 800 2.8cqh/1 var(--loud); letter-spacing: .04em; background: rgba(18, 4, 6, .92); border: .2cqh solid var(--clot); color: var(--bone);
   clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%); cursor: pointer; opacity: 0; transform: translateX(3cqw); animation: askIn .35s var(--spring) forwards; }
@@ -160,13 +238,14 @@
     <div class="qa" id="ask"></div>
     <div class="streak" id="streak">Answer the teacher · <b>3 good answers</b> in one stat = rank up</div>
     <div class="toasts" id="toasts"></div>
+    <div class="gtoasts" id="gtoasts"></div>
     <div class="radar" id="radar"></div>
     <div class="ru" id="ru"></div>
     <span class="hint">Click to go on</span>
     <i class="vig"></i><i class="grain"></i>
   </div>
   <div class="ctrl" id="cL"><span class="lbl">Look</span>
-    <button type="button" data-v="A" aria-pressed="true">A · Cut-in</button><button type="button" data-v="B" aria-pressed="false">B · Her notes</button><button type="button" data-v="C" aria-pressed="false">C · The clock</button></div>
+    <button type="button" data-v="A" aria-pressed="true">A · Cut-in</button><button type="button" data-v="B" aria-pressed="false">B · Her notes</button><button type="button" data-v="C" aria-pressed="false">C · The clock</button><button type="button" data-v="D" aria-pressed="false">D · In the game</button><button type="button" data-v="E" aria-pressed="false">E · Before</button></div>
   <div class="ctrl" id="cS"><span class="lbl">Stat</span></div>
   <div class="ctrl"><span class="lbl">Fire</span>
     <button type="button" id="small">+ Small gain</button><button type="button" id="two">+ Two stats at once</button><button type="button" id="big">Rank up!</button></div>
@@ -179,6 +258,7 @@
       <li><b class="opt">B</b><strong>Her notes.</strong> Small: the glyph spins out of the text box and floats up like the bond notes. Big: a lined page from Solar's notebook slaps down with all five stats; the one that grew gets a red seal stamped and its new rank written in and underlined. Calmer, more personal.</li>
       <li><b class="opt">C</b><strong>The clock.</strong> Small: the five-stat pentagon fades in at the corner and its point grows with a ping. Big: Equinox's clock ring, one tick lit per rank (15 around the dial), the new tick flares red, the rank name drops in letter by letter.</li>
     </ul>
+    <p><b class="opt">D</b> <strong>In the game:</strong> what Equinox plays now (A, Kat's pick): the chip under the HUD with "+n" and the bar filling, and the cut-in with Solar's stand-in faces (two expressions, the second when her move lands; her six-frame art replaces them once it's cut), rank names and "Rank n / 15" pips. <b class="opt">E</b> <strong>Before:</strong> the engine's plain toast ("Charm ▲▲", in the stat's old Solstice colour) and its rank-up card with the spinning sun and sun pips, exactly as the game had them.</p>
     <p>Two stats at once stack (A), float side by side (B) or grow two points of the pentagon together (C). Rank names are the game's own (Charm 3 is "Magnetic").</p>
   </div>
   <div>
@@ -213,7 +293,8 @@
   ORDER.forEach(function (id) { cs.insertAdjacentHTML('beforeend', '<button type="button" data-v="' + id + '" aria-pressed="' + (id === stat) + '">' + gly(id) + ' ' + ST[id].n + '</button>'); });
 
   function small(id, k) {
-    var gain = .15 + Math.random() * .1; pts[id] = Math.min(.98, pts[id] + gain);
+    var gain = .15 + Math.random() * .1, p0 = pts[id]; pts[id] = Math.min(.98, pts[id] + gain);
+    if (look === 'D' || look === 'E') { gameToast(id, k, gain, p0, pts[id], false); return; }
     if (look === 'A') {
       var el = document.createElement('div'); el.className = 'tA'; el.style.animationDelay = (k * .15) + 's, ' + (2.4 + k * .15) + 's';
       el.innerHTML = gly(id) + '<b>' + ST[id].n + '</b><em>+' + Math.round(gain * 10) + '</em><span class="bar"><i style="transform:scaleX(' + (pts[id] - gain) + ')"></i></span>';
@@ -252,10 +333,49 @@
     var h = ''; for (var i = 0; i < 7; i++) h += '<i style="left:' + (20 + Math.random() * 60) + '%;top:' + (25 + Math.random() * 40) + '%;width:' + (3 + Math.random() * 3) + 'cqh;height:' + (3 + Math.random() * 3) + 'cqh;--d:' + (.6 + i * .12) + 's;--r:' + (Math.random() * 80 - 40) + 'deg;--x:' + (Math.random() * 14 - 7) + 'cqw;--y:' + (-12 - Math.random() * 14) + 'cqh"><svg viewBox="0 0 24 24">' + PFX[id] + '</svg></i>';
     return '<div class="pfx">' + h + '</div>';
   }
+
+  /* D · In the game (equinox/statup.js) and E · Before (game/ui.js flushToasts + statCard) */
+  var gt = document.getElementById('gtoasts'), OLDC = { knowledge: '#7fb6ff', courage: '#ffd36b', proficiency: '#7dffc0', charm: '#ff8cc0', kindness: '#c9a0ff' };
+  var FACES = { knowledge: ['serious', 'happy'], courage: ['neutral', 'serious'], proficiency: ['serious', 'happy'], charm: ['surprised', 'happy'], kindness: ['neutral', 'happy'] };
+  function gameToast(id, k, gain, p0, p1, up) {
+    var n = Math.max(1, Math.round(gain * 10)), el = document.createElement('div');
+    if (look === 'D') {
+      el.className = 'sg'; el.innerHTML = gly(id) + '<b>' + ST[id].n + '</b><em>+' + n + '</em><span class="bar' + (up ? ' full' : '') + '"><i style="transform:scaleX(' + p0.toFixed(3) + ')"></i></span>';
+      setTimeout(function () { el.querySelector('.bar i').style.transform = 'scaleX(' + (up ? 1 : p1).toFixed(3) + ')'; }, 40 + k * 160);
+    } else { el.className = 'ot'; el.style.setProperty('--c', OLDC[id]); el.textContent = ST[id].n + ' ' + '▲'.repeat(Math.min(3, Math.ceil(n / 2))); }
+    setTimeout(function () { gt.appendChild(el); }, k * 160);
+    setTimeout(function () { el.classList.add('out'); }, 2600 + k * 160); setTimeout(function () { el.remove(); }, 3200 + k * 160);
+  }
+  var SUNE = function (cls) { var r = ''; for (var k = 0; k < 12; k++) r += '<path d="' + (k % 2 ? 'M-4.5 -27 L0 -44 L4.5 -27Z' : 'M-6 -27 L0 -49 L6 -27Z') + '" transform="rotate(' + (k * 30) + ')"/>';
+    return '<svg class="sun ' + (cls || '') + '" viewBox="-50 -50 100 100" aria-hidden="true"><g class="rays">' + r + '</g><circle class="core" r="22"/><circle class="ring2" r="15"/></svg>'; };
+  var ruT = 0;
+  function gameBig(id, from, to) {
+    var d = ST[id], hint = matchMedia('(hover: none)').matches ? 'Tap to continue' : 'Click to continue', pips = '';
+    ru.style.removeProperty('--c');
+    if (look === 'D') {
+      for (var j = 1; j <= 5; j++) pips += '<i class="' + (j < from + 1 ? 'on' : j === to ? 'new' : '') + '"></i>';
+      ru.className = 'ru on ruD';
+      ru.innerHTML = '<i class="dim"></i><i class="band"></i><i class="band k"></i><div class="gfig ' + id + (RM.matches ? ' swap' : '') + '">' +
+        FACES[id].map(function (f) { return '<img alt="" src="../../assets/femc/portraits/solar-equinox/' + f + '.webp">'; }).join('') + '</div>' + (RM.matches ? '' : pfx(id)) +
+        '<div class="txt"><p class="k">Social stat</p><p class="nm">' + gly(id) + '<span>' + d.n + '</span></p><p class="up">Rank up!</p>' +
+        '<p class="rk"><s>' + d.r[from - 1] + '</s><span>▸</span><b>' + d.r[to - 1] + '</b></p><p class="pips">' + pips + '<small>Rank ' + to + ' / 15</small></p></div><p class="ghint">' + hint + '</p>';
+      if (!RM.matches) { var fg = ru.querySelector('.gfig'); setTimeout(function () { fg.classList.add('swap'); }, 900);
+        setTimeout(function () { ru.animate([{ transform: 'translate(.5cqw,0)' }, { transform: 'translate(-.5cqw,.3cqh)' }, { transform: 'none' }], { duration: 240 }); }, 380); }
+    } else {
+      for (var i = 1; i <= 5; i++) pips += SUNE(i <= to ? (i > from ? 'on new' : 'on') : '');
+      ru.className = 'ru on ruE'; ru.style.setProperty('--c', OLDC[id]);
+      ru.innerHTML = '<div class="eb"></div><div class="eb b2"></div><div class="ein"><div class="sunbox"><i class="burst"></i>' + SUNE('big') + '</div><div class="et"><p class="ek">Social stat</p><p class="en">' + d.n + '</p><p class="eu">Rank up!</p>' +
+        '<p class="er"><s>' + d.r[from - 1] + '</s><span>▸</span><b>' + d.r[to - 1] + '</b></p><p class="ep">' + pips + '<small>Rank ' + to + ' / 15</small></p></div></div><p class="eh">' + hint + '</p>';
+    }
+    clearTimeout(ruT); ruT = setTimeout(closeRu, RM.matches ? 2600 : 4800);
+  }
+  function closeRu() { clearTimeout(ruT); if (!ru.classList.contains('on')) return; if (!/ruD|ruE/.test(ru.className)) { ru.className = 'ru'; ru.innerHTML = ''; return; }
+    ru.classList.add('out'); setTimeout(function () { ru.className = 'ru'; ru.innerHTML = ''; ru.style.removeProperty('--c'); }, 320); }
   function pipsHtml(to) { var s = ''; for (var i = 1; i <= 5; i++) s += '<i class="' + (i < to ? 'on' : i === to ? 'new' : '') + '"></i>'; return '<div class="pips">' + s + '<small>Rank ' + to + ' / 15</small></div>'; }
   function big(id) {
     var from = rank[id], to = Math.min(5, from + 1); if (to === from) { rank[id] = 1; return big(id); }
     rank[id] = to; pts[id] = .1;
+    if (look === 'D' || look === 'E') return gameBig(id, from, to);
     var d = ST[id], face = '../../assets/femc/portraits/solar-equinox/' + (id === 'courage' ? 'serious' : 'happy') + '.webp';
     ru.className = 'ru on ru' + look;
     if (look === 'A') ru.innerHTML = '<i class="dim"></i><i class="slashbg"></i><i class="slashbg k"></i><img class="fig ' + id + '" alt="" src="' + POSE[id] + '">' + pfx(id) +
@@ -271,13 +391,13 @@
     }
     if (look === 'A' && !RM.matches) setTimeout(function () { F.animate([{ transform: 'translate(.5cqw,0)' }, { transform: 'translate(-.5cqw,.3cqh)' }, { transform: 'none' }], { duration: 240 }); }, 380);
   }
-  ru.addEventListener('click', function () { ru.className = 'ru'; ru.innerHTML = ''; });
+  ru.addEventListener('click', closeRu);
   F.addEventListener('keydown', function (e) { if (ru.classList.contains('on') && (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape')) { e.preventDefault(); ru.click(); } });
   document.getElementById('small').onclick = function () { small(stat, 0); };
   document.getElementById('two').onclick = function () { var o = ORDER[(ORDER.indexOf(stat) + 2) % 5]; if (look === 'C') { pts[stat] = Math.min(.98, pts[stat] + .2); pts[o] = Math.min(.98, pts[o] + .2); drawRadar([stat, o]); } else { small(stat, 0); small(o, 1); } };
   document.getElementById('big').onclick = function () { big(stat); F.focus({ preventScroll: true }); };
   function group(id, set) { var g = document.getElementById(id); g.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); set(b.dataset.v); }); }
-  group('cL', function (v) { look = v; ru.click(); }); group('cS', function (v) { stat = v; });
+  group('cL', function (v) { look = v; clearTimeout(ruT); ru.className = 'ru'; ru.innerHTML = ''; ru.style.removeProperty('--c'); }); group('cS', function (v) { stat = v; });
 
   // The classroom, playable: answer the teacher; a good answer is a small gain, the third in one stat is the rank-up.
   var lineEl = document.getElementById('line'), ask = document.getElementById('ask'), streakEl = document.getElementById('streak'), count = {}, qi = 0;
