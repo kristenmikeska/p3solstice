@@ -178,6 +178,7 @@
     const list = Array.isArray(set) ? set : set && Array.isArray(set.faces) ? set.faces : null;
     if (!list || !list.length) return null;
     const f = list.includes(face) ? face : list.includes('neutral') ? 'neutral' : list[0];
+    if (set && set.dir) return ((G() && G().base) || '') + `${set.dir}${f}.webp`; // a clerk who already has portraits (Bookworms: Mitsuko)
     return ((G() && G().base) || '') + `assets/femc/equinox/art/clerks/${key}-${f}.webp`;
   }
   const rowName = b => {

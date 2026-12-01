@@ -5,4 +5,8 @@
    Shops: aohige (the pharmacist), bebluev (the clerk), mayoido (the dealer), books (Bookworms; the gift shelf g-shelf uses
    the same faces). Faces used: neutral on arrival, thanks after a buy, happy after a sale or trade and on the way out; a
    missing face falls back to neutral, then to the first listed. */
-window.EQX_CLERKS = {};
+/* Dec 1 2026 (Kat): Bookworms already has its owners' portraits (Mitsuko and Bunkichi, used in the Bookworms job), so 63D was
+   dropped and the counter shows Mitsuko's face from portraits/mitsuko/ (`dir`; only neutral exists, so every face falls back to it). */
+window.EQX_CLERKS = {
+  books: { dir: 'assets/femc/portraits/mitsuko/', faces: ['neutral'] }
+};
