@@ -120,4 +120,14 @@
 /* The round 24-hour dial beside the date box is hidden here (Nov 30: Kat left it to Claude; the demo she picked hid it and the
    ribbon already tells the part of the day). The dial elsewhere (Go Out slot chips, heads) is unchanged. */
 .g-hud-day.eqh > .eqx-dial.hud { display: none; }
-.g-hud-day.eqh.eqx-has-dial > .eqh-strip, .g-hud-day.eqh.eqx-has-dial > .eqh-mtip { grid-column: auto; }
+/* Kat, Nov 30 (110% screen size): with the dial gone its grid column must go too, or the ribbon and moon line drift right of the
+   date into the empty column. One column, everything right-aligned under the date. */
+.g-hud-day.eqh.eqx-has-dial { grid-template-columns: auto; column-gap: 0; }
+.g-hud-day.eqh.eqx-has-dial > .eqh-strip, .g-hud-day.eqh.eqx-has-dial > .eqh-mtip { grid-column: 1; justify-self: end; }
+/* "Early Morning" was cut off in its slot: wider slots, a touch smaller type. */
+.g-hud-day.eqh { --eqh-sw: 340px; --w: 128px; }
+.eqh-strip .rail span { font-size: 12px; letter-spacing: .08em; }
+/* Nothing pokes above the top edge (the moon behind the date, the phone's count badge). */
+.g-hud:has(.g-hud-day.eqh) { padding-top: max(18px, 2.2vh); }
+.g-hud .eqh .g-sky .g-moon.eqh-moon { top: -10px; }
+.g-hud.dark .eqh .g-sky .g-moon.eqh-moon { top: -18px; }
