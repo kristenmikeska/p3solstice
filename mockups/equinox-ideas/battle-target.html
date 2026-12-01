@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Take Aim</title>
+<!-- DESIGN MOCKUP ONLY (Nov 30 2026). Demo 149, battle. Picking a target and seeing what Solar knows about it (the
+     Analysis). Three Shadows in the Well; arrow keys (or a click) move the aim, "Discover a weakness" fills in one more
+     affinity on the one aimed at. Looks: A a P3 Reload-style slanted reticle and name plate with the affinity row (? until
+     found); B a P5-style crosshair lock-on with the target's weakness icons bursting beside it; C Equinox's own: a red
+     thread pulls from Solar to the target and knots on it, and the analysis opens as a torn Compendium page beside the
+     Shadow, its affinities stamped round a clock like hours (a blank hour until found). Inspired by, never copied from,
+     the Persona games. Art used as itself: Solar's battle pose, three Well Shadows (sx-coffin-moth, sx-red-ink-crow,
+     sx-twelve-oclock), a Well backdrop (bg/eq-well-4). Sample names and numbers only. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.bg { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eq-well-4.webp) center / cover; filter: brightness(.38) saturate(.7); }
+.solar { position: absolute; z-index: 5; left: 1cqw; bottom: 2cqh; height: 54cqh; width: auto; filter: drop-shadow(0 0 1.5cqh rgba(10, 3, 4, .9)); pointer-events: none; }
+.foe { position: absolute; z-index: 4; bottom: 18cqh; height: 36cqh; transform: translateX(-50%); transition: filter .3s, opacity .3s; }
+.foe img { height: 100%; width: auto; filter: drop-shadow(0 0 2cqh rgba(215, 16, 44, .35)); }
+.foe.f0 { left: 44cqw; } .foe.f1 { left: 64cqw; } .foe.f2 { left: 85cqw; }
+.frame .foe:not(.on) { filter: brightness(.42) saturate(.6); }
+.ov { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
+.ov > div { display: none; position: absolute; inset: 0; }
+.lk-A .oA, .lk-B .oB, .lk-C .oC { display: block; }
+.bar { position: absolute; z-index: 30; left: 3cqw; top: 2.4cqh; right: 3cqw; padding: .9cqh 1.2cqw; background: rgba(10, 3, 4, .86); border-left: .4cqw solid var(--red); font: 500 2.1cqh/1.3 var(--body); }
+.bar kbd { padding: 0 .4em; border: 1px solid var(--crim); font: inherit; color: var(--red2); }
+
+/* ── A: slanted reticle + name plate ── */
+.ret { position: absolute; left: var(--cx); top: var(--cy); width: var(--s); height: var(--s); transform: translate(-50%, -50%); transition: left .22s var(--swing), top .22s var(--swing), width .22s, height .22s; }
+.ret .sq { position: absolute; inset: 14%; border: .5cqh solid var(--red); transform: rotate(45deg) skew(-8deg, -8deg); box-shadow: 0 0 2cqh rgba(215, 16, 44, .6); }
+.ret .sp { position: absolute; inset: 0; border-radius: 50%; border: .3cqh dashed rgba(246, 239, 233, .7); animation: spin 6s linear infinite; }
+.ret .tri { position: absolute; left: 50%; top: -6cqh; width: 4cqh; height: 3.2cqh; margin-left: -2cqh; background: var(--bone); clip-path: polygon(0 0, 100% 0, 50% 100%); animation: bob .8s ease-in-out infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes bob { 50% { transform: translateY(1cqh); } }
+.plA { position: absolute; right: 3cqw; bottom: 4cqh; width: 52cqw; padding: 1.4cqh 2cqw 1.6cqh 3cqw; background: rgba(10, 3, 4, .94); border-right: .6cqw solid var(--red);
+  clip-path: polygon(4% 0, 100% 0, 100% 100%, 0 100%); }
+.plA.go { animation: plA .32s var(--spring); }
+@keyframes plA { from { transform: translateX(8cqw); opacity: 0; } }
+.plA .nm { font: italic 900 4.6cqh/1 var(--loud); letter-spacing: .04em; text-transform: uppercase; }
+.plA .nm small { margin-left: 1cqw; font: italic 800 2.2cqh/1 var(--loud); letter-spacing: .14em; color: var(--red2); }
+.plA .row { display: grid; grid-template-columns: repeat(9, 1fr); gap: .3cqw; margin-top: 1.2cqh; }
+.plA .c { transform: skewX(-12deg); background: var(--deep); border-top: .3cqh solid var(--clot); text-align: center; padding: .5cqh 0 .6cqh; }
+.plA .c b { display: block; font: italic 800 1.6cqh/1 var(--loud); letter-spacing: .1em; color: var(--ash); text-transform: uppercase; }
+.plA .c span { display: block; margin-top: .5cqh; font: italic 900 2.4cqh/1 var(--loud); text-transform: uppercase; }
+.plA .c.u span { color: var(--ash); opacity: .6; }
+.plA .c.wk { background: var(--red); border-top-color: var(--bone); } .plA .c.wk b, .plA .c.wk span { color: var(--ink); }
+.plA .c.nu span, .plA .c.rp span, .plA .c.dr span { color: var(--red2); }
+.plA .c.new { animation: flip .45s var(--spring); }
+@keyframes flip { from { transform: skewX(-12deg) rotateY(90deg); } }
+
+/* ── B: crosshair lock-on ── */
+.xh { position: absolute; left: var(--cx); top: var(--cy); width: var(--s); height: var(--s); transform: translate(-50%, -50%); }
+.xh.go { animation: lock .38s var(--tick); }
+@keyframes lock { from { transform: translate(-50%, -50%) scale(2.3) rotate(80deg); opacity: 0; } }
+.xh svg { width: 100%; height: 100%; overflow: visible; }
+.xh svg * { fill: none; stroke: var(--red); vector-effect: non-scaling-stroke; }
+.xh .c1 { stroke-width: 4; } .xh .c2 { stroke: var(--bone); stroke-width: 2; stroke-dasharray: 6 8; }
+.xh .tk { stroke-width: 5; stroke-linecap: square; }
+.xh .lk { position: absolute; left: 50%; bottom: -3.6cqh; transform: translateX(-50%) rotate(-4deg); padding: .3cqh 1cqw; background: var(--ink); color: var(--bone); font: 800 2cqh/1 var(--loud); letter-spacing: .2em; white-space: nowrap; border: .25cqh solid var(--bone); }
+.tagB { position: absolute; left: var(--cx); top: calc(var(--cy) - var(--s) / 2 - 7cqh); transform: translateX(-50%) rotate(-5deg); padding: .6cqh 1.4cqw; background: var(--bone); color: var(--ink);
+  font: 800 3.2cqh/1 var(--loud); letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; box-shadow: .6cqh .6cqh 0 var(--red); }
+.tagB.go { animation: slap .3s var(--tick); }
+@keyframes slap { from { transform: translateX(-50%) rotate(-25deg) scale(1.6); opacity: 0; } }
+.wks { position: absolute; left: calc(var(--cx) + var(--s) / 2 + 1cqw); top: calc(var(--cy) - var(--s) / 2); display: flex; flex-direction: column; gap: .6cqh; align-items: flex-start; }
+.wks.flip { left: auto; right: calc(100% - var(--cx) + var(--s) / 2 + 1cqw); align-items: flex-end; }
+.wks .ic { position: relative; width: 8.5cqh; height: 8.5cqh; display: grid; place-items: center; background: var(--red); color: var(--ink); font: 800 2.2cqh/1 var(--loud); text-transform: uppercase; letter-spacing: .04em;
+  clip-path: polygon(50% 0, 61% 26%, 90% 10%, 76% 39%, 100% 50%, 76% 61%, 90% 90%, 61% 74%, 50% 100%, 39% 74%, 10% 90%, 24% 61%, 0 50%, 24% 39%, 10% 10%, 39% 26%); }
+.wks .ic:nth-child(even) { transform: rotate(10deg); } .wks .ic:nth-child(odd) { transform: rotate(-8deg); }
+.wks .ic.new { animation: burst .45s var(--tick); }
+@keyframes burst { from { transform: scale(0) rotate(-90deg); } }
+.wks .unk { padding: .4cqh .8cqw; background: var(--ink); border: .2cqh solid var(--bone); font: 800 1.9cqh/1 var(--loud); letter-spacing: .12em; color: var(--bone); white-space: nowrap; }
+
+/* ── C: the red thread and the Compendium page ── */
+.oC svg.thr { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.thr .th { fill: none; stroke: var(--red); stroke-linecap: round; filter: drop-shadow(0 0 4px rgba(215, 16, 44, .8)); }
+.thr .knot { fill: none; stroke: var(--red2); stroke-linecap: round; opacity: 0; transition: opacity .3s .5s; }
+.thr.tied .knot { opacity: 1; }
+.page { position: absolute; top: 9cqh; width: 25cqw; height: 62cqh; padding: 2.4cqh 1.6cqw 1.6cqh; color: var(--ink);
+  background: radial-gradient(circle at 80% 85%, rgba(143, 11, 31, .18), transparent 30%), radial-gradient(circle at 15% 20%, rgba(110, 8, 23, .12), transparent 24%), linear-gradient(#f6efe9, #e9ddd3);
+  clip-path: polygon(0 3%, 6% 0, 13% 2.5%, 22% .5%, 30% 3%, 41% 1%, 52% 3.5%, 60% .5%, 71% 2.5%, 80% 0, 90% 3%, 100% 1%, 99% 30%, 100% 55%, 98.5% 80%, 100% 100%, 85% 98%, 66% 100%, 48% 97.5%, 30% 100%, 12% 98%, 0 100%, 1.5% 70%, 0 40%);
+  transform: rotate(var(--tilt, -2deg)); transition: left .3s var(--swing), opacity .25s; box-shadow: 0 0 4cqh rgba(0, 0, 0, .6); }
+.page.go { animation: tear .4s var(--spring); }
+@keyframes tear { from { transform: rotate(-9deg) translateY(-4cqh); opacity: 0; } }
+.page::after { content: ""; position: absolute; inset: 0; background: var(--grain); opacity: .14; mix-blend-mode: multiply; pointer-events: none; }
+.page .kk { font: 700 1.5cqh/1 var(--body); letter-spacing: .24em; text-transform: uppercase; color: var(--crim); }
+.page .nm { margin-top: .5cqh; font: 700 4.4cqh/1 "Caveat", cursive; color: var(--ink); }
+.page .lv { font: 600 1.6cqh/1.2 var(--body); color: #5a3a37; }
+.dial { position: relative; width: 86%; aspect-ratio: 1; margin: 1.4cqh auto 0; border-radius: 50%; border: .35cqh solid var(--ink); box-shadow: inset 0 0 0 .7cqh var(--bone), inset 0 0 0 .9cqh var(--crim); }
+.dial .hand { position: absolute; left: 50%; bottom: 50%; width: .5cqh; height: 30%; margin-left: -.25cqh; background: var(--red); transform-origin: 50% 100%; transition: rotate .5s var(--tick); }
+.dial .pin { position: absolute; left: 50%; top: 50%; width: 1.4cqh; height: 1.4cqh; margin: -.7cqh; border-radius: 50%; background: var(--ink); }
+.hr { position: absolute; width: 5.6cqh; height: 5.6cqh; margin: -2.8cqh; border-radius: 50%; display: grid; place-items: center; text-align: center; transform: rotate(var(--r, 0deg)); }
+.hr b { display: block; font: 800 1.3cqh/1 var(--loud); letter-spacing: .06em; text-transform: uppercase; }
+.hr span { display: block; font: italic 900 1.7cqh/1 var(--loud); text-transform: uppercase; }
+.hr.u { border: .2cqh dashed rgba(10, 3, 4, .35); color: rgba(10, 3, 4, .3); }
+.hr.u span { font: 700 1.6cqh/1 Georgia, "Times New Roman", serif; font-style: italic; }
+.hr.k { border: .35cqh solid var(--clot); color: var(--clot); mix-blend-mode: multiply; }
+.hr.k.no { border-color: #8c7774; color: #6f5c59; }
+.hr.k.wk { background: var(--red); border-color: var(--crim); color: var(--bone); mix-blend-mode: normal; }
+.hr.k.st { background: var(--ink); border-color: var(--ink); color: var(--bone); mix-blend-mode: normal; }
+.hr.new { animation: stamp .45s var(--tick); }
+@keyframes stamp { 0% { transform: rotate(var(--r)) scale(2); opacity: 0; } 60% { transform: rotate(var(--r)) scale(.92); opacity: 1; } }
+.page .ft { margin-top: 1.2cqh; font: 700 2.6cqh/1.1 "Caveat", cursive; color: var(--crim); }
+@media (max-width: 720px) {
+  .solar { height: 30cqh; } .foe { bottom: 34cqh; height: 17cqh; } .foe.f0 { left: 26cqw; } .foe.f1 { left: 52cqw; } .foe.f2 { left: 79cqw; }
+  .bar { font-size: 1.6cqh; }
+  .plA { width: 90cqw; left: 5cqw; right: auto; bottom: 3cqh; } .plA .nm { font-size: 3cqh; } .plA .c span { font-size: 1.8cqh; } .plA .c b { font-size: 1.2cqh; }
+  .page { top: auto; bottom: 2cqh; height: 31cqh; width: 60cqw; padding: 1.4cqh 3cqw; } .page .nm { font-size: 2.8cqh; } .dial { width: 19cqh; margin-top: .6cqh; }
+  .hr { width: 3.4cqh; height: 3.4cqh; margin: -1.7cqh; } .hr b { font-size: .9cqh; } .hr span { font-size: 1.1cqh; } .page .ft { font-size: 1.8cqh; }
+  .wks .ic { width: 5.5cqh; height: 5.5cqh; font-size: 1.5cqh; } .tagB { font-size: 2.2cqh; }
+}
+@media (prefers-reduced-motion: reduce) { .ret .sp, .ret .tri { animation: none !important; } .frame .page, .frame .ret { transition: opacity .25s !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 149 · battle</span>
+  <h1>Take <span>aim</span></h1>
+  <p>Picking a Shadow and seeing what Solar knows about it. Move the aim with the arrow keys, then find a weakness and watch it fill in.</p>
+</header>
+<main class="wrap">
+  <div class="frame lk-C" id="F">
+    <i class="bg"></i>
+    <img class="solar" id="sol" alt="" src="../../assets/femc/battle/art/poses/solar-pose-0.webp">
+    <div id="foes"></div>
+    <div class="ov" aria-hidden="true">
+      <div class="oA"><div class="ret" id="ret"><i class="sp"></i><i class="sq"></i><i class="tri"></i></div><div class="plA" id="plA"></div></div>
+      <div class="oB"><div class="xh" id="xh"><svg viewBox="0 0 100 100"><circle class="c1" cx="50" cy="50" r="40"/><circle class="c2" cx="50" cy="50" r="30"/><path class="tk" d="M50 0 V18 M50 82 V100 M0 50 H18 M82 50 H100"/></svg><span class="lk">LOCK ON</span></div><div class="tagB" id="tagB"></div><div class="wks" id="wks"></div></div>
+      <div class="oC"><svg class="thr" id="thr"><path class="th" id="th"/><path class="knot" id="knot"/></svg><div class="page" id="pg"></div></div>
+    </div>
+    <div class="bar" id="log"></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cL"><span class="lbl">Look</span>
+    <button type="button" data-v="A" aria-pressed="false">A · Reticle (P3R)</button><button type="button" data-v="B" aria-pressed="false">B · Lock-on (P5)</button><button type="button" data-v="C" aria-pressed="true">C · Red thread (Equinox)</button></div>
+  <div class="ctrl"><span class="lbl">Aim</span>
+    <button type="button" id="prev">‹ Previous</button><button type="button" id="next">Next ›</button><button type="button" id="disc">Discover a weakness</button><button type="button" id="forget">Forget everything</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <ul>
+      <li><b class="opt">A</b><strong>Reticle.</strong> A slanted diamond and a turning ring settle on the Shadow, a bone arrow bobs over its head, and a slanted name plate slides in with the affinity row: nine boxes, "?" until found, a found weakness flips over in red.</li>
+      <li><b class="opt">B</b><strong>Lock-on.</strong> A crosshair spins in and snaps onto the Shadow with LOCK ON, its name slapped on a bone tag, and every weakness Solar has found bursts out beside it as a red star; the rest is a small "? ×n".</li>
+      <li><b class="opt">C</b><strong>Red thread.</strong> Solar's red thread pulls tight from her hand to the target and ties a knot on it. The analysis is a torn Compendium page beside the Shadow: its affinities sit where a clock's hours would be, stamped in ink as she finds them, a blank hour until then; the hand points at the last one found.</li>
+    </ul>
+    <p>Same data in all three: twelve slots on the clock (the nine elements plus Almighty, Charm and Fear); the plate and lock-on show the nine elements only.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none (drawn shapes; the game's own Shadows and Solar's pose). Optional: a paper-scrap texture for C's page and a set of small element stamps in Equinox's icon style.</p>
+    <p><strong>Code: medium.</strong> battle.js <code>pickTarget</code> already moves the aim and knows the target; the look draws over it. The affinities come from what <code>analyzePanel</code> reads (the save's <code>known</code>), so nothing new is stored. Equinox's version would live in <code>assets/femc/equinox/battle-ui.js</code> like the command dial (it only watches the screen).</p>
+    <p class="ask"><strong>Questions for Kat:</strong> A, B or C? Should C's clock hold twelve slots (with Charm and Fear) or only the nine elements with three empty hours? And should the thread stay tied to a Shadow after you've hit it, so you can see who Solar last aimed at?</p>
+  </div>
+</section>
+<script>
+(function () {
+  var S = '../../assets/femc/battle/art/shadows/';
+  var AFF = ['Sl', 'St', 'Pi', 'Fi', 'Ic', 'El', 'Wi', 'Li', 'Da', 'Al', 'Ch', 'Fe'];
+  var AFN = ['Slash', 'Strike', 'Pierce', 'Fire', 'Ice', 'Elec', 'Wind', 'Light', 'Dark', 'Almighty', 'Charm', 'Fear'];
+  var ROM = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+  var VAL = { '': '—', wk: 'Wk', rs: 'Str', nu: 'Nul', rp: 'Rpl', dr: 'Drn' };
+  var FOES = [
+    { img: 'sx-coffin-moth', n: 'Coffin Moth', lv: 23, no: 41, a: ['', '', 'wk', 'wk', '', 'rs', 'nu', '', 'rs', '', '', 'wk'] },
+    { img: 'sx-red-ink-crow', n: 'Red Ink Crow', lv: 24, no: 44, a: ['', 'wk', '', 'rs', 'wk', '', 'dr', '', 'nu', '', 'rs', ''] },
+    { img: 'sx-twelve-oclock', n: 'Twelve O’Clock', lv: 26, no: 47, a: ['rs', 'rs', 'rs', '', '', 'wk', '', 'wk', 'rp', '', 'nu', 'nu'] }
+  ];
+  var F = document.getElementById('F'), $ = function (id) { return document.getElementById(id); };
+  var look = 'C', cur = 0, known, last = -1, fresh = -1;
+  function reset() { known = FOES.map(function () { var k = []; for (var i = 0; i < 12; i++) k.push(i === 9); return k; }); known[0][0] = known[0][1] = true; last = -1; fresh = -1; }
+  $('foes').innerHTML = FOES.map(function (f, i) { return '<button type="button" class="foe f' + i + '" data-f="' + i + '" aria-label="Aim at ' + f.n + '"><img alt="" src="' + S + f.img + '.webp"></button>'; }).join('');
+  function log() { $('log').innerHTML = 'Aiming at <b>' + FOES[cur].n + '</b>. <kbd>←</kbd> <kbd>→</kbd> to switch targets; “Discover a weakness” fills in what Solar learns.'; }
+  function restart(el, c) { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); }
+  function geo() {
+    var fr = F.getBoundingClientRect(), im = F.querySelector('.foe.f' + cur + ' img').getBoundingClientRect(), so = $('sol').getBoundingClientRect();
+    return { W: fr.width, H: fr.height, cx: im.left - fr.left + im.width / 2, cy: im.top - fr.top + im.height * .48, s: Math.min(im.width, im.height) * .8,
+      hx: so.left - fr.left + so.width * .26, hy: so.top - fr.top + so.height * .3 };
+  }
+  function place(el, g) { el.style.setProperty('--cx', g.cx + 'px'); el.style.setProperty('--cy', g.cy + 'px'); el.style.setProperty('--s', g.s + 'px'); }
+  function drawA(g, moved) {
+    place($('ret'), g);
+    var f = FOES[cur], k = known[cur], row = '';
+    for (var i = 0; i < 9; i++) {
+      var v = f.a[i]; row += '<div class="c ' + (k[i] ? (v || 'no') : 'u') + (i === fresh ? ' new' : '') + '"><b>' + AFF[i] + '</b><span>' + (k[i] ? VAL[v] : '?') + '</span></div>';
+    }
+    $('plA').innerHTML = '<div class="nm">' + f.n + '<small>Lv ' + f.lv + '</small></div><div class="row">' + row + '</div>';
+    if (moved) restart($('plA'), 'go');
+  }
+  function drawB(g, moved) {
+    place($('xh'), g); place($('tagB'), g); place($('wks'), g);
+    $('wks').classList.toggle('flip', cur === 2);
+    var f = FOES[cur], k = known[cur], h = '', unk = 0;
+    for (var i = 0; i < 9; i++) { if (!k[i]) unk++; else if (f.a[i] === 'wk') h += '<span class="ic' + (i === fresh ? ' new' : '') + '">' + AFF[i] + '</span>'; }
+    $('wks').innerHTML = h + (unk ? '<span class="unk">? ×' + unk + '</span>' : '');
+    $('tagB').textContent = f.n;
+    if (moved) { restart($('xh'), 'go'); restart($('tagB'), 'go'); }
+  }
+  function drawC(g, moved) {
+    var th = $('th'), kn = $('knot'), svg = $('thr');
+    svg.setAttribute('viewBox', '0 0 ' + g.W + ' ' + g.H);
+    var mx = (g.hx + g.cx) / 2, my = Math.min(g.hy, g.cy) - g.H * .12;
+    th.setAttribute('d', 'M' + g.hx + ' ' + g.hy + ' Q' + mx + ' ' + my + ' ' + g.cx + ' ' + g.cy);
+    th.setAttribute('stroke-width', Math.max(1.5, g.H * .005));
+    var r = g.H * .018, x = g.cx, y = g.cy;
+    kn.setAttribute('d', 'M' + (x - r) + ' ' + y + ' a' + r + ' ' + r + ' 0 1 1 ' + (r * 1.6) + ' ' + (r * .6) + ' a' + (r * .8) + ' ' + (r * .8) + ' 0 1 1 ' + (-r * 1.2) + ' ' + (-r * .9) +
+      ' M' + (x + r * .4) + ' ' + (y + r * .6) + ' q' + (r * .6) + ' ' + (r * 2) + ' ' + (r * .2) + ' ' + (r * 3.4) + ' M' + (x - r * .2) + ' ' + (y + r * .7) + ' q' + (-r * .9) + ' ' + (r * 1.6) + ' ' + (-r * .4) + ' ' + (r * 2.8));
+    kn.setAttribute('stroke-width', Math.max(1.2, g.H * .004));
+    if (moved) {
+      var len = th.getTotalLength(); th.style.transition = 'none'; th.style.strokeDasharray = len; th.style.strokeDashoffset = len; svg.classList.remove('tied');
+      void th.getBoundingClientRect(); th.style.transition = 'stroke-dashoffset .45s cubic-bezier(.6,0,.2,1)'; th.style.strokeDashoffset = 0; svg.classList.add('tied');
+    }
+    var f = FOES[cur], k = known[cur], pg = $('pg'), hrs = '', wk = [];
+    for (var i = 0; i < 12; i++) {
+      var a = (i + 1) * 30 * Math.PI / 180, px = 50 + 39 * Math.sin(a), py = 50 - 39 * Math.cos(a), v = f.a[i], rr = ((i * 37) % 17) - 8;
+      if (k[i] && v === 'wk') wk.push(AFN[i]);
+      hrs += '<span class="hr ' + (k[i] ? 'k ' + (v === 'wk' ? 'wk' : v === 'nu' || v === 'rp' || v === 'dr' ? 'st' : v === 'rs' ? 'rs' : 'no') : 'u') + (i === fresh ? ' new' : '') + '" style="left:' + px.toFixed(1) + '%;top:' + py.toFixed(1) + '%;--r:' + rr + 'deg">' +
+        (k[i] ? '<span><b>' + AFF[i] + '</b>' + VAL[v] + '</span>' : '<span>' + ROM[i] + '</span>') + '</span>';
+    }
+    var hand = last >= 0 ? (last + 1) * 30 : 0;
+    pg.innerHTML = '<div class="kk">Compendium · No. ' + f.no + '</div><div class="nm">' + f.n + '</div><div class="lv">Shadow · Lv ' + f.lv + '</div>' +
+      '<div class="dial">' + hrs + '<i class="hand" style="rotate:' + hand + 'deg"></i><i class="pin"></i></div>' +
+      '<div class="ft">' + (wk.length ? 'weak to ' + wk.join(', ').toLowerCase() : 'weak to … ?') + '</div>';
+    var pw = pg.offsetWidth, left = cur < 2 ? g.cx + g.s * .55 : g.cx - g.s * .55 - pw;
+    if (g.W < g.H) left = g.W - pw - g.W * .04;
+    pg.style.left = Math.max(g.W * .02, Math.min(g.W - pw - g.W * .02, left)) + 'px';
+    pg.style.setProperty('--tilt', (cur === 1 ? 2 : -2) + 'deg');
+    if (moved) restart(pg, 'go');
+  }
+  function draw(moved) {
+    F.querySelectorAll('.foe').forEach(function (b) { b.classList.toggle('on', +b.dataset.f === cur); });
+    var g = geo();
+    if (look === 'A') drawA(g, moved); else if (look === 'B') drawB(g, moved); else drawC(g, moved);
+    log(); fresh = -1;
+  }
+  function aim(i) { cur = (i + 3) % 3; draw(true); }
+  function discover() {
+    var f = FOES[cur], k = known[cur], max = look === 'C' ? 12 : 9, pick = -1, i;
+    for (i = 0; i < max; i++) if (!k[i] && f.a[i] === 'wk') { pick = i; break; }
+    if (pick < 0) for (i = 0; i < max; i++) if (!k[i]) { pick = i; break; }
+    if (pick < 0) { $('log').innerHTML = 'Solar knows everything about <b>' + f.n + '</b> already.'; return; }
+    k[pick] = true; last = pick; fresh = pick; draw(false);
+    $('log').innerHTML = (f.a[pick] === 'wk' ? 'Found it: <b>' + f.n + '</b> is weak to ' + AFN[pick] + '.' : 'Learned: ' + AFN[pick] + ' → ' + VAL[f.a[pick]] + '.') + ' <kbd>←</kbd> <kbd>→</kbd> to switch.';
+  }
+  $('foes').addEventListener('click', function (e) { var b = e.target.closest('.foe'); if (b) aim(+b.dataset.f); });
+  $('prev').addEventListener('click', function () { aim(cur - 1); });
+  $('next').addEventListener('click', function () { aim(cur + 1); });
+  $('disc').addEventListener('click', discover);
+  $('forget').addEventListener('click', function () { reset(); draw(true); });
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); aim(cur - 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); aim(cur + 1); }
+  });
+  $('cL').addEventListener('click', function (e) {
+    var t = e.target.closest('[data-v]'); if (!t) return; look = t.dataset.v;
+    this.querySelectorAll('[data-v]').forEach(function (x) { x.setAttribute('aria-pressed', x === t); });
+    F.className = 'frame lk-' + look; draw(true);
+  });
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { draw(false); }, 120); });
+  reset();
+  var imgs = F.querySelectorAll('img'), left = imgs.length;
+  function ready() { if (--left <= 0) draw(true); }
+  imgs.forEach(function (im) { if (im.complete) ready(); else { im.addEventListener('load', ready); im.addEventListener('error', ready); } });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Summon</title>
+<!-- DESIGN MOCKUP ONLY (Nov 30 2026). Demo 145, battle. Calling a Persona: the beat between "Persona!" and the skill landing.
+     Three looks: A a P3 Reload-style Evoker shot (glass bursts from the temple, the Persona rises behind, its name in a slanted
+     band); B a P5-style mask tear (the mask rips off, a red fire burst, the Persona lands over the fighter, its name in cut-out
+     letters); C Equinox's own: the Evoker shot stops a pocket watch, its glass face shatters and the Persona comes out of the
+     hole, tarot cards whirl round it and its name types onto a torn paper strip. Inspired by those games, never their art or logos.
+     Art used as itself: Solar's, Haechan's and Hyein's fighter frames (poses/<who>-pose-0/1), Haenim (Equinox form), Dalnim,
+     Jiknyeo (equinox/art/personas), the clock face, a Worn Shadow, a Well backdrop (bg/eq-well-3). No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.bg { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eq-well-3.webp) center / cover; filter: brightness(.32) saturate(.7); transition: filter .5s; }
+.frame.on .bg { filter: brightness(.22) saturate(.5); }
+.look-b.on .bg { filter: brightness(.3) sepia(.9) hue-rotate(-30deg) saturate(2.4); }
+.foe { position: absolute; z-index: 3; right: 5cqw; bottom: 16cqh; height: 44cqh; width: auto; filter: drop-shadow(0 0 2cqh rgba(215, 16, 44, .4)); transition: transform .3s; }
+.frame.on .foe { transform: scale(.94); filter: brightness(.6) drop-shadow(0 0 2cqh rgba(215, 16, 44, .4)); }
+/* fighter and Persona */
+.fw { position: absolute; z-index: 6; left: 4cqw; bottom: 0; height: 80cqh; aspect-ratio: 546 / 522; }
+.fw .fig { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 1.4cqh rgba(0, 0, 0, .8)); }
+.fw .head { position: absolute; left: 41%; top: 13%; width: 0; height: 0; }
+.per { position: absolute; z-index: 4; left: 2cqw; bottom: 2cqh; height: 98cqh; width: auto; opacity: 0; pointer-events: none; transform: translateY(18cqh) scale(.92); }
+.per.up { animation: rise 1s var(--spring) forwards; }
+@keyframes rise { 0% { opacity: 0; transform: translateY(18cqh) scale(.92); filter: brightness(3) blur(1cqh); } 60% { opacity: 1; filter: brightness(1.4) blur(0); } 100% { opacity: .96; transform: none; filter: drop-shadow(0 0 3cqh rgba(215, 16, 44, .7)); } }
+/* B: over the fighter */
+.look-b .per { z-index: 8; left: 10cqw; height: 92cqh; }
+.look-b .per.up { animation: land .7s var(--tick) forwards; }
+@keyframes land { 0% { opacity: 0; transform: scale(1.35) rotate(-4deg); filter: brightness(2.6); } 100% { opacity: .97; transform: none; filter: drop-shadow(0 0 3cqh rgba(255, 90, 95, .7)); } }
+/* C: out of the watch */
+.look-c .per { left: 52cqw; translate: -50% 0; bottom: 0; height: 96cqh; clip-path: circle(0 at 50% 34%); transform: none; }
+.look-c .per.up { animation: hole 1.2s var(--swing) forwards; }
+@keyframes hole { 0% { opacity: 1; clip-path: circle(0 at 50% 34%); } 25% { clip-path: circle(14% at 50% 34%); } 100% { opacity: .97; clip-path: circle(120% at 50% 34%); } }
+
+.flash { position: absolute; inset: 0; z-index: 30; pointer-events: none; opacity: 0; background: var(--bone); }
+.flash.go { animation: flash .45s ease-out; }
+.look-c .flash { background: var(--red); mix-blend-mode: screen; }
+@keyframes flash { 0% { opacity: .9; } 100% { opacity: 0; } }
+.shake { animation: shake .35s steps(4); }
+@keyframes shake { 25% { transform: translate(-.8cqw, .4cqh); } 50% { transform: translate(.7cqw, -.5cqh); } 75% { transform: translate(-.4cqw, .3cqh); } }
+/* glass shards (A from the temple, C from the watch) */
+.shard { position: absolute; z-index: 9; width: var(--w, 3cqh); height: var(--h, 4cqh); margin: -2cqh 0 0 -1.5cqh; pointer-events: none;
+  background: linear-gradient(135deg, rgba(246, 239, 233, .95), rgba(246, 239, 233, .25) 60%, rgba(215, 16, 44, .6));
+  clip-path: polygon(50% 0, 100% 70%, 20% 100%); animation: fly .9s cubic-bezier(.2, .7, .3, 1) forwards; }
+@keyframes fly { 0% { transform: translate(0, 0) rotate(0); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); opacity: 0; } }
+/* A: the slanted band */
+.band { position: absolute; z-index: 20; left: -10cqw; right: -10cqw; top: 58cqh; height: 15cqh; display: flex; align-items: center; justify-content: flex-end; gap: 2cqw; padding-right: 16cqw;
+  background: linear-gradient(90deg, transparent, var(--crim) 20%, var(--red) 70%, var(--red2)); transform: rotate(-7deg) translateX(110%); opacity: 0; pointer-events: none; }
+.band.go { animation: band 2.6s var(--swing) forwards; }
+@keyframes band { 0% { transform: rotate(-7deg) translateX(110%); opacity: 1; } 18%, 80% { transform: rotate(-7deg) translateX(0); opacity: 1; } 100% { transform: rotate(-7deg) translateX(-110%); opacity: 1; } }
+.band b { font: italic 900 11cqh/1 var(--loud); letter-spacing: .04em; text-transform: uppercase; color: var(--bone); text-shadow: .6cqh .6cqh 0 var(--ink); }
+.band small { font: italic 800 2.4cqh/1.1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--ink); text-align: right; }
+/* B: the mask and the fire */
+.mask { position: absolute; z-index: 9; left: 0; top: 0; width: 9cqh; height: 4cqh; margin: 0 0 0 -4.5cqh; display: none; }
+.mask i { position: absolute; top: 0; width: 50%; height: 100%; background: var(--bone); border: .3cqh solid var(--ink); }
+.mask i:first-child { left: 0; border-radius: 60% 10% 30% 60%; } .mask i:last-child { right: 0; border-radius: 10% 60% 60% 30%; }
+.mask i::after { content: ""; position: absolute; top: 30%; width: 40%; height: 35%; background: var(--ink); border-radius: 50%; }
+.mask i:first-child::after { left: 30%; } .mask i:last-child::after { right: 30%; }
+.look-b .mask { display: block; }
+.mask.tear i:first-child { animation: tearL .7s cubic-bezier(.3, .6, .3, 1) forwards; } .mask.tear i:last-child { animation: tearR .7s cubic-bezier(.3, .6, .3, 1) forwards; }
+@keyframes tearL { to { transform: translate(-14cqh, 10cqh) rotate(-80deg); opacity: 0; } }
+@keyframes tearR { to { transform: translate(12cqh, -8cqh) rotate(70deg); opacity: 0; } }
+.fire { position: absolute; z-index: 7; left: 22cqw; bottom: 0; width: 0; height: 0; pointer-events: none; }
+.fire i { position: absolute; bottom: 0; width: var(--fw); height: var(--fh); margin-left: calc(var(--fw) / -2); left: var(--fx); transform-origin: 50% 100%; opacity: 0;
+  border-radius: 50% 50% 45% 45% / 70% 70% 30% 30%; background: radial-gradient(ellipse at 50% 85%, var(--bone) 0, var(--red2) 18%, var(--red) 45%, rgba(143, 11, 31, 0) 72%); mix-blend-mode: screen; }
+.fire.go i { animation: flame 1.6s ease-out var(--fd) forwards; }
+@keyframes flame { 0% { opacity: 0; transform: scaleY(.1) scaleX(.6); } 20% { opacity: 1; transform: scaleY(1.1) scaleX(1); } 60% { opacity: .9; transform: scaleY(.9) skewX(4deg); } 100% { opacity: 0; transform: scaleY(1.3) scaleX(.7) translateY(-6cqh); } }
+.ransom { position: absolute; z-index: 21; right: 4cqw; top: 9cqh; display: flex; gap: .4cqw; pointer-events: none; }
+.ransom span { display: inline-block; padding: .6cqh .7cqw; font: italic 900 9cqh/1 var(--loud); text-transform: uppercase; opacity: 0; transform: scale(2) rotate(var(--rr)); }
+.ransom span:nth-child(3n+1) { background: var(--bone); color: var(--ink); } .ransom span:nth-child(3n+2) { background: var(--ink); color: var(--bone); border: .3cqh solid var(--bone); } .ransom span:nth-child(3n) { background: var(--red); color: var(--ink); font-family: var(--body); font-style: normal; }
+.ransom.go span { animation: slam .25s var(--tick) var(--d) forwards; }
+@keyframes slam { to { opacity: 1; transform: rotate(var(--rr)); } }
+.ransom small { position: absolute; right: 0; top: 100%; margin-top: 1cqh; font: italic 800 2.4cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--red2); opacity: 0; transition: opacity .3s .5s; }
+.ransom.go small { opacity: 1; }
+/* C: the pocket watch, the cards, the paper strip */
+.watch { position: absolute; z-index: 12; left: 52cqw; top: 24cqh; width: 26cqh; height: 26cqh; margin-left: -13cqh; opacity: 0; transform: scale(.2); pointer-events: none; }
+.watch .face { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 .8cqh var(--crim), 0 0 4cqh rgba(215, 16, 44, .6); }
+.watch .face img { width: 100%; height: 100%; }
+.watch .crown { position: absolute; left: 50%; top: -3cqh; width: 3cqh; height: 3cqh; margin-left: -1.5cqh; border-radius: 40%; background: var(--crim); border: .4cqh solid var(--ink); }
+.watch .hand { position: absolute; left: 50%; top: 50%; width: .7cqh; height: 10cqh; margin: -10cqh 0 0 -.35cqh; background: var(--red); transform-origin: 50% 100%; transform: rotate(0); }
+.watch .hand.m { height: 7cqh; margin-top: -7cqh; background: var(--ink); width: 1cqh; margin-left: -.5cqh; }
+.watch .crack { position: absolute; inset: 0; opacity: 0; }
+.watch.in { animation: drop .5s var(--spring) forwards; }
+@keyframes drop { to { opacity: 1; transform: scale(1); } }
+.watch.in .hand:not(.m) { animation: spin .25s linear infinite; }
+.watch.stop .hand:not(.m) { animation: none; transform: rotate(-30deg); }
+.watch.crack .crack { opacity: 1; }
+.watch.burst { animation: none; opacity: 0; transition: opacity .15s; transform: scale(1.1); }
+@keyframes spin { to { transform: rotate(360deg); } }
+.cards { position: absolute; z-index: 11; left: 52cqw; top: 9cqh; width: 32cqh; height: 70cqh; margin-left: -16cqh; pointer-events: none; opacity: 0; }
+.cards.go { opacity: 1; animation: orbit 2.4s linear forwards; }
+.cards i { position: absolute; left: 50%; top: 40%; width: 6cqh; height: 10cqh; margin: -5cqh 0 0 -3cqh; background: var(--bone); border: .4cqh solid var(--ink); box-shadow: inset 0 0 0 .4cqh var(--crim);
+  transform: rotate(var(--a)) translateY(-26cqh) rotate(calc(var(--a) * -1)); }
+.cards i::after { content: attr(data-n); position: absolute; inset: 0; display: grid; place-items: center; font: italic 900 2.6cqh/1 var(--loud); color: var(--crim); }
+.cards.go i { animation: cardOut 2.4s var(--swing) forwards; }
+@keyframes orbit { from { transform: rotate(0); } to { transform: rotate(300deg); } }
+@keyframes cardOut { 0% { opacity: 0; transform: rotate(var(--a)) translateY(-4cqh) rotate(calc(var(--a) * -1)); } 20% { opacity: 1; } 70% { opacity: 1; transform: rotate(var(--a)) translateY(-26cqh) rotate(calc(var(--a) * -1)); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(-60cqh) rotate(calc(var(--a) * -1)); } }
+.strip { position: absolute; z-index: 22; left: 52cqw; bottom: 10cqh; padding: 1.4cqh 3cqw 1.6cqh 2.4cqw; background: var(--bone); color: var(--ink); transform: rotate(-3deg) scaleX(0); transform-origin: 0 50%;
+  clip-path: polygon(0 8%, 6% 0, 14% 6%, 25% 1%, 37% 7%, 50% 0, 63% 5%, 76% 0, 88% 6%, 100% 2%, 98% 50%, 100% 96%, 86% 100%, 72% 93%, 58% 100%, 44% 94%, 30% 100%, 16% 94%, 4% 100%, 1% 52%);
+  pointer-events: none; }
+.strip.go { animation: tear .35s var(--tick) forwards; }
+@keyframes tear { to { transform: rotate(-3deg) scaleX(1); } }
+.strip b { display: block; min-width: 1ch; font: 700 7cqh/1 "Courier New", Courier, monospace; letter-spacing: .08em; text-transform: uppercase; }
+.strip b::after { content: "_"; color: var(--red); animation: blink .6s steps(1) infinite; }
+.strip small { display: block; margin-top: .6cqh; font: 600 2.2cqh/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--crim); }
+@keyframes blink { 50% { opacity: 0; } }
+.look-a .watch, .look-a .cards, .look-a .strip, .look-b .watch, .look-b .cards, .look-b .strip, .look-a .ransom, .look-c .ransom, .look-b .band, .look-c .band { display: none; }
+/* the caption line */
+.say { position: absolute; z-index: 24; left: 3cqw; top: 3cqh; padding: .9cqh 1.2cqw; background: rgba(10, 3, 4, .88); border-left: .4cqw solid var(--red); font: 500 2.1cqh/1.3 var(--body); max-width: 50cqw; }
+.go-btn { position: absolute; z-index: 24; right: 3cqw; top: 3cqh; padding: 1cqh 1.6cqw .9cqh; background: var(--red); color: var(--ink); font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .16em; text-transform: uppercase; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
+@media (max-width: 720px) {
+  .fw { height: 52cqh; left: -6cqw; } .per { height: 70cqh; } .look-b .per { left: 4cqw; height: 66cqh; } .look-c .per { left: 50cqw; height: 66cqh; }
+  .foe { height: 26cqh; bottom: 30cqh; }
+  .band b { font-size: 6cqh; } .band { top: 52cqh; height: 10cqh; padding-right: 12cqw; }
+  .ransom span { font-size: 5cqh; } .watch { left: 50cqw; top: 46cqh; width: 18cqh; height: 18cqh; margin-left: -9cqh; }
+  .watch .hand { height: 7cqh; margin-top: -7cqh; } .watch .hand.m { height: 5cqh; margin-top: -5cqh; }
+  .cards { left: 50cqw; top: 36cqh; height: 50cqh; } .cards i { transform: rotate(var(--a)) translateY(-18cqh) rotate(calc(var(--a) * -1)); }
+  .strip { left: 8cqw; bottom: 6cqh; } .strip b { font-size: 4.4cqh; } .say { font-size: 1.7cqh; max-width: 60cqw; }
+}
+@media (prefers-reduced-motion: reduce) { .shard, .cards, .fire { display: none !important; } .shake { animation: none; } .band.go { animation: none; transform: rotate(-7deg); opacity: 1; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 145 · battle</span>
+  <h1>Sum<span>mon</span></h1>
+  <p>The moment a Persona is called. Three ways to play it: the P3 Reload Evoker shot, the P5 mask tear, and Equinox's own, where the shot stops a pocket watch and the Persona climbs out through its broken glass.</p>
+</header>
+<main class="wrap">
+  <div class="frame look-c" id="F">
+    <i class="bg"></i>
+    <img class="foe" src="../../assets/femc/battle/art/shadows/eqx-worn-mask.webp" alt="">
+    <img class="per" id="per" alt="">
+    <div class="fw" id="fw"><img class="fig" id="fig" alt=""><span class="head" id="head"><span class="mask" id="mask"><i></i><i></i></span></span></div>
+    <div class="fire" id="fire"></div>
+    <div class="watch" id="watch"><span class="crown"></span><span class="face"><img src="../../assets/femc/equinox/art/clockface.webp" alt=""></span><i class="hand m" style="transform: rotate(100deg)"></i><i class="hand"></i>
+      <svg class="crack" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 50 L30 18 L24 6 M50 50 L78 30 L94 26 M50 50 L60 84 L58 98 M50 50 L14 60 L2 66 M30 18 L40 12 M78 30 L74 14 M60 84 L74 90" stroke="#0a0304" stroke-width="1.6" fill="none"/></svg></div>
+    <div class="cards" id="cards"></div>
+    <div class="band" id="band"><small id="bandSub"></small><b id="bandName"></b></div>
+    <div class="ransom" id="ransom"></div>
+    <div class="strip" id="strip"><b id="type"></b><small id="stripSub"></small></div>
+    <div class="say" id="say"></div>
+    <button type="button" class="go-btn" id="go">Persona!</button>
+    <i class="flash" id="flash"></i>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cL"><span class="lbl">Look</span>
+    <button type="button" data-l="a" aria-pressed="false">A · Evoker glass</button><button type="button" data-l="b" aria-pressed="false">B · Mask tear</button><button type="button" data-l="c" aria-pressed="true">C · Stopped watch</button></div>
+  <div class="ctrl" id="cW"><span class="lbl">Who calls</span>
+    <button type="button" data-w="solar" aria-pressed="true">Solar</button><button type="button" data-w="haechan" aria-pressed="false">Haechan</button><button type="button" data-w="hyein" aria-pressed="false">A friend (Hyein)</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <ul>
+      <li><b class="opt">A</b><strong>Evoker glass.</strong> P3 Reload's beat: Evoker to the temple, a bone flash, glass bursts from the head, the Persona rises up behind, and its name rides in on a slanted red band and slides off the other way.</li>
+      <li><b class="opt">B</b><strong>Mask tear.</strong> P5's beat: a mask rips off in two halves, red fire bursts up from the floor (no blue flame), the Persona lands over the fighter and its name slams in as cut-out letters.</li>
+      <li><b class="opt">C</b><strong>Stopped watch.</strong> Equinox's own: the shot drops a pocket watch in the air, its hand spins, stops dead, the glass cracks and bursts, and the Persona comes out through the hole while tarot cards whirl round it. The name types onto a torn strip of paper.</li>
+    </ul>
+    <p>Pick who calls: Solar (Haenim, Equinox form), Haechan (Dalnim) or a friend (Hyein, Jiknyeo). The button replays it.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none (the Personas, fighter frames and clock face are in the game). Optional: a pocket-watch case drawn around the clock face (brass gone dark, red enamel, transparent background).</p>
+    <p><strong>Code: medium.</strong> Today the Evoker close-up plays in `assets/femc/battle/battle.js evoker()`; Equinox would swap that beat through `assets/femc/equinox/battle-ui.js` for the watch sequence (the Persona art already comes from `D.personas` / config `art`). A setting "Summon: full / short / off" so Rush and repeat casts skip it; reduced motion keeps a crossfade and the paper strip.</p>
+    <p class="ask"><strong>Questions for Kat:</strong> A, B or C? Every cast, or only the first cast of a fight and Theurgy? Should the paper strip say the skill name too, or only the Persona's?</p>
+  </div>
+</section>
+<script>
+(function () {
+  var PO = '../../assets/femc/battle/art/poses/', PA = '../../assets/femc/equinox/art/personas/';
+  var WHO = {
+    solar: { n: 'Solar', per: 'haenim-equinox', name: 'Haenim', ko: '해님', sub: 'Solar’s Persona' },
+    haechan: { n: 'Haechan', per: 'dalnim', name: 'Dalnim', ko: '달님', sub: 'Haechan’s Persona' },
+    hyein: { n: 'Hyein', per: 'jiknyeo', name: 'Jiknyeo', ko: '직녀', sub: 'Lovers · Hyein’s Persona' }
+  };
+  var look = 'c', who = 'solar', timers = [];
+  var $ = function (id) { return document.getElementById(id); }, F = $('F');
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function later(ms, fn) { timers.push(setTimeout(fn, calm ? Math.min(ms, ms * .5) : ms)); }
+  function restart(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+  function say(t) { $('say').textContent = t; }
+  function reset() {
+    timers.forEach(clearTimeout); timers = [];
+    var w = WHO[who];
+    F.className = 'frame look-' + look;
+    $('fig').src = PO + who + '-pose-0.webp';
+    $('per').src = PA + w.per + '.webp'; $('per').className = 'per';
+    ['band', 'ransom', 'strip', 'cards', 'fire', 'flash'].forEach(function (id) { $(id).classList.remove('go'); });
+    $('watch').className = 'watch'; $('mask').className = 'mask'; $('type').textContent = '';
+    F.querySelectorAll('.shard').forEach(function (s) { s.remove(); });
+    say(w.n + ' is up. Press Persona!');
+  }
+  function shards(x, y, n, spread) {
+    if (calm) return;
+    var r = F.getBoundingClientRect(), u = r.height / 100;
+    for (var i = 0; i < n; i++) {
+      var s = document.createElement('i'), a = Math.random() * Math.PI * 2, d = (spread * (.5 + Math.random())) * u;
+      s.className = 'shard';
+      s.style.left = x + 'px'; s.style.top = y + 'px';
+      s.style.setProperty('--dx', Math.cos(a) * d + 'px'); s.style.setProperty('--dy', Math.sin(a) * d + 'px');
+      s.style.setProperty('--r', (Math.random() * 540 - 270) + 'deg');
+      s.style.setProperty('--w', (1.6 + Math.random() * 3) + 'cqh'); s.style.setProperty('--h', (2 + Math.random() * 4) + 'cqh');
+      F.appendChild(s);
+    }
+    setTimeout(function () { F.querySelectorAll('.shard').forEach(function (s) { s.remove(); }); }, 1100);
+  }
+  function point(el) { var r = F.getBoundingClientRect(), b = el.getBoundingClientRect(); return [b.left + b.width / 2 - r.left, b.top + b.height / 2 - r.top]; }
+  function summon() {
+    reset();
+    var w = WHO[who];
+    F.classList.add('on');
+    if (look === 'a') {
+      $('fig').src = PO + who + '-pose-1.webp'; say(w.n + ' raises the Evoker…');
+      later(550, function () { restart($('flash'), 'go'); restart(F, 'shake'); var p = point($('head')); shards(p[0], p[1], 16, 34); say('“Persona!”'); });
+      later(750, function () { $('per').classList.add('up'); });
+      later(1150, function () { $('bandName').textContent = w.name; $('bandSub').innerHTML = w.ko + '<br>' + w.sub; restart($('band'), 'go'); });
+      later(3800, function () { say(w.name + ' answers. (Press again to replay.)'); });
+    } else if (look === 'b') {
+      say('The mask won’t come off on its own…');
+      later(500, function () { $('mask').classList.add('tear'); say('“Come, ' + w.name + '!”'); });
+      later(650, function () {
+        var f = $('fire'); f.innerHTML = '';
+        for (var i = 0; i < 9; i++) f.innerHTML += '<i style="--fx:' + (i * 4 - 16) + 'cqw;--fw:' + (10 + Math.random() * 10) + 'cqw;--fh:' + (50 + Math.random() * 40) + 'cqh;--fd:' + (Math.random() * .25).toFixed(2) + 's"></i>';
+        restart(f, 'go'); restart($('flash'), 'go'); restart(F, 'shake');
+      });
+      later(950, function () { $('per').classList.add('up'); });
+      later(1250, function () {
+        var t = w.name.toUpperCase().split('');
+        $('ransom').innerHTML = t.map(function (c, i) { return '<span style="--rr:' + (Math.random() * 16 - 8).toFixed(1) + 'deg;--d:' + (i * .07) + 's">' + c + '</span>'; }).join('') + '<small>' + w.sub + '</small>';
+        restart($('ransom'), 'go');
+      });
+      later(3600, function () { say(w.name + ' answers. (Press again to replay.)'); });
+    } else {
+      $('fig').src = PO + who + '-pose-1.webp'; say(w.n + ' raises the Evoker…');
+      later(500, function () { restart($('flash'), 'go'); $('watch').classList.add('in'); say('The shot. Time catches on something.'); });
+      later(1300, function () { $('watch').classList.add('stop'); restart(F, 'shake'); say('Tick.'); });
+      later(1800, function () { $('watch').classList.add('crack'); });
+      later(2200, function () {
+        var p = point($('watch')); $('watch').classList.add('burst'); shards(p[0], p[1], 22, 40); restart($('flash'), 'go');
+        $('per').classList.add('up');
+        $('cards').innerHTML = ['0', 'I', 'VI', 'XII', 'XIII', 'XVIII', 'XIX', 'XXI'].map(function (n, i) { return '<i data-n="' + n + '" style="--a:' + (i * 45) + 'deg"></i>'; }).join('');
+        restart($('cards'), 'go');
+      });
+      later(2900, function () {
+        $('stripSub').textContent = w.ko + ' · ' + w.sub; restart($('strip'), 'go');
+        var s = w.name.toUpperCase(), i = 0;
+        (function type() { $('type').textContent = s.slice(0, ++i); if (i < s.length) timers.push(setTimeout(type, 110)); })();
+      });
+      later(4400, function () { say(w.name + ' is out. (Press again to replay.)'); });
+    }
+  }
+  function pick(box, attr, fn) {
+    $(box).addEventListener('click', function (e) {
+      var t = e.target.closest('[' + attr + ']'); if (!t) return;
+      this.querySelectorAll('[' + attr + ']').forEach(function (x) { x.setAttribute('aria-pressed', x === t); });
+      fn(t.getAttribute(attr));
+    });
+  }
+  pick('cL', 'data-l', function (v) { look = v; summon(); });
+  pick('cW', 'data-w', function (v) { who = v; summon(); });
+  $('go').addEventListener('click', summon);
+  reset();
+})();
+</script>
+</body>
+</html>

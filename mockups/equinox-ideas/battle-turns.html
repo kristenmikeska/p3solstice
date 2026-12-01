@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Whose Turn</title>
+<!-- DESIGN MOCKUP ONLY (Nov 30 2026). Demo 142, battle. The turn order: who acts next, and what a "1 MORE" does to it. Today
+     battle.js draws the order as a row of small heads (paintOrder) from engine.js nextTurn. Three looks: A portraits sliding
+     along a slanted strip (P3 Reload-inspired), B cut-out heads in a jittery queue (P5-inspired), C Equinox's own: a clock dial
+     with every fighter and Shadow as a mark round the rim; the red hand moves to whoever acts and, on a 1 MORE, rewinds a whole
+     turn of the clock and lands on the same one again. Inspired by, never copied from, the Persona screens. Art used as itself:
+     a Well backdrop (bg/eq-well-5), Equinox faces (Solar, Haechan, Jungwon, Minji), three Worn Shadows, the Equinox clock face.
+     Sample order only. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.bg { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eq-well-5.webp) center / cover; filter: brightness(.32) saturate(.7); }
+.foes { position: absolute; z-index: 3; right: 3cqw; top: 22cqh; width: 52cqw; height: 44cqh; display: flex; justify-content: space-around; align-items: flex-end; }
+.foe { position: relative; display: flex; flex-direction: column; align-items: center; }
+.foe img { height: 32cqh; width: auto; filter: drop-shadow(0 0 1.6cqh rgba(215, 16, 44, .35)) brightness(.8); transition: transform .35s var(--spring), filter .3s; }
+.foe.act img { transform: translateY(-1.6cqh) scale(1.06); filter: drop-shadow(0 0 3cqh var(--red)) brightness(1.1); }
+.foe b { margin-top: .4cqh; font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; }
+.foe.down img { transform: rotate(-14deg) translateY(3cqh); filter: brightness(.45); }
+.foe.down::after, .pm.down::after { content: "Down"; position: absolute; top: 40%; left: 50%; transform: translateX(-50%) rotate(-8deg); padding: .4cqh 1cqw; background: var(--red); color: var(--ink); font: italic 900 2.4cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; }
+.party { position: absolute; z-index: 6; left: 3cqw; right: 3cqw; bottom: 3cqh; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2cqw; }
+.pm { position: relative; display: flex; align-items: center; gap: .8cqw; padding: .8cqh .8cqw; background: rgba(10, 3, 4, .9); border-bottom: .5cqh solid var(--clot); transition: transform .3s var(--spring), border-color .2s; }
+.pm img { width: 9cqh; height: 9cqh; object-fit: cover; object-position: 50% 12%; }
+.pm b { font: italic 900 2.4cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; }
+.pm.act { transform: translateY(-1.6cqh); border-bottom-color: var(--red); background: rgba(42, 5, 9, .95); }
+.pm.down::after { top: -1.4cqh; }
+.log { position: absolute; z-index: 9; left: 3cqw; bottom: 18cqh; max-width: 50cqw; padding: .9cqh 1.2cqw; background: rgba(10, 3, 4, .86); border-left: .4cqw solid var(--red); font: 500 2.1cqh/1.3 var(--body); }
+.rnd { position: absolute; z-index: 9; right: 3cqw; top: 2.4cqh; padding: .6cqh 1.2cqw; background: var(--red); color: var(--ink); font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .16em; text-transform: uppercase; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
+.big { position: absolute; z-index: 20; left: 50%; top: 42%; transform: translate(-50%, -50%) rotate(-7deg); font: italic 900 13cqh/.9 var(--loud); text-transform: uppercase; color: var(--bone); text-shadow: 1cqh 1cqh 0 var(--crim); opacity: 0; pointer-events: none; white-space: nowrap; }
+.big.go { animation: big 1s var(--spring); }
+@keyframes big { 0% { opacity: 0; transform: translate(-50%, -50%) rotate(-7deg) scale(1.8); } 20%, 70% { opacity: 1; transform: translate(-50%, -50%) rotate(-7deg) scale(1); } 100% { opacity: 0; } }
+
+/* the queue: one node per upcoming turn, keyed by turn number, placed by --k */
+.q { position: absolute; z-index: 8; inset: 0; pointer-events: none; }
+.t { position: absolute; transition: left .45s var(--swing), top .45s var(--swing), transform .45s var(--spring), opacity .35s; }
+.t img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.t.p img { object-position: 50% 14%; } .t.s img { object-position: 50% 8%; }
+.t .nm { position: absolute; left: 0; right: 0; bottom: 0; font: italic 900 1.6cqh/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; text-align: center; padding: .3cqh 0; }
+.t .om { position: absolute; display: none; white-space: nowrap; font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .08em; padding: .3cqh .6cqw; }
+.t.again .om { display: block; }
+.t.out { opacity: 0; }
+/* A: slanted strip */
+.lA .t { top: 3cqh; left: calc(14cqw + var(--k) * 8.4cqw); width: 7.4cqw; height: 11cqh; clip-path: polygon(14% 0, 100% 0, 86% 100%, 0 100%); background: var(--ink); border-bottom: .5cqh solid var(--clot); }
+.lA .t.s { border-bottom-color: var(--red); }
+.lA .t .nm { background: rgba(10, 3, 4, .8); }
+.lA .t.s .nm { color: var(--red2); }
+.lA .t[data-k="0"] { left: 3cqw; top: 2cqh; width: 10cqw; height: 15cqh; background: var(--bone); }
+.lA .t[data-k="0"] .nm { background: var(--bone); color: var(--ink); }
+.lA .t.out { left: -12cqw; }
+.lA .t.again { animation: againA .5s var(--spring); }
+@keyframes againA { 0% { transform: translateX(-6cqw); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.lA .t .om { left: 0; bottom: -3cqh; background: var(--red); color: var(--ink); }
+.lA .slash { position: absolute; z-index: 7; left: 0; top: 1cqh; width: 82cqw; height: 18cqh; background: linear-gradient(100deg, rgba(143, 11, 31, .75), rgba(42, 5, 9, .3) 70%, transparent); clip-path: polygon(0 0, 100% 20%, 96% 80%, 0 100%); }
+/* B: cut-out heads */
+.lB .t { top: calc(3cqh + var(--j) * 1.4cqh); left: calc(15cqw + var(--k) * 8.6cqw); width: 9cqh; height: 9cqh; transform: rotate(calc(var(--j) * 7deg - 3deg)); filter: drop-shadow(.4cqh 0 0 var(--bone)) drop-shadow(-.4cqh 0 0 var(--bone)) drop-shadow(0 .4cqh 0 var(--bone)) drop-shadow(0 -.4cqh 0 var(--bone)) drop-shadow(.8cqh .8cqh 0 var(--ink)); }
+.lB .t img { border-radius: 46% 54% 40% 60% / 52% 44% 56% 48%; background: var(--ink); }
+.lB .t .nm { bottom: -2.4cqh; background: var(--ink); color: var(--bone); transform: rotate(-4deg); }
+.lB .t.s .nm { background: var(--red); color: var(--ink); }
+.lB .t[data-k="0"] { left: 3cqw; top: 2cqh; width: 15cqh; height: 15cqh; transform: rotate(-6deg); }
+.lB .t[data-k="0"]::before { content: ""; position: absolute; inset: -22%; background: var(--red); clip-path: polygon(50% 0, 61% 30%, 96% 18%, 74% 46%, 100% 64%, 66% 66%, 72% 100%, 50% 76%, 26% 98%, 32% 66%, 0 70%, 24% 46%, 4% 16%, 38% 30%); z-index: -1; }
+.lB .t.out { transform: rotate(-40deg) scale(.4); top: -10cqh; }
+.lB .t.again { animation: againB .55s var(--tick); }
+@keyframes againB { 0% { transform: rotate(30deg) scale(.4); } 100% { transform: rotate(-6deg); } }
+.lB .t .om { left: 70%; top: -1cqh; background: var(--bone); color: var(--red); border: .3cqh solid var(--ink); transform: rotate(10deg); }
+.lB .slash, .lC .slash { display: none; }
+/* C hides the queue, shows the dial */
+.lC .q { display: none; }
+.dial { position: absolute; z-index: 8; left: 22cqw; top: 40cqh; width: 54cqh; aspect-ratio: 1; transform: translate(-50%, -50%); display: none; }
+.lC .dial { display: block; }
+.dial .face { position: absolute; inset: 0; background: url(../../assets/femc/equinox/art/clockface.webp) center / contain no-repeat; filter: brightness(.38) sepia(1) hue-rotate(-30deg) saturate(2.4); }
+.dial .hand { position: absolute; left: 50%; top: 50%; width: 1.4cqh; height: 38%; margin-left: -.7cqh; transform-origin: 50% 100%; translate: 0 -100%; background: var(--red); clip-path: polygon(50% 0, 100% 16%, 70% 100%, 30% 100%, 0 16%); filter: drop-shadow(0 0 1.4cqh var(--red)); transition: transform .55s var(--tick); }
+.dial .hand.rew { transition: transform .7s var(--swing); }
+.dial .pin { position: absolute; left: 50%; top: 50%; width: 3cqh; height: 3cqh; margin: -1.5cqh; border-radius: 50%; background: var(--ink); border: .5cqh solid var(--red); }
+.mk { position: absolute; width: 9cqh; height: 9cqh; transform: translate(-50%, -50%); border-radius: 50%; overflow: hidden; border: .4cqh solid var(--ash); background: var(--ink); transition: transform .3s var(--spring), border-color .2s, filter .2s; }
+.mk img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+.mk.s { border-color: var(--crim); border-radius: 12%; }
+.mk.act { transform: translate(-50%, -50%) scale(1.3); border-color: var(--red2); box-shadow: 0 0 2cqh var(--red); z-index: 2; }
+.mk.down { filter: grayscale(1) brightness(.5); }
+.mk.down::after { content: ""; position: absolute; inset: 0; background: linear-gradient(45deg, transparent 45%, var(--red) 45% 55%, transparent 55%); }
+.dial .stamp { position: absolute; left: 50%; top: 66%; transform: translate(-50%, -50%) rotate(-8deg); padding: .5cqh 1cqw; border: .4cqh solid var(--red); color: var(--red2); font: italic 900 3.4cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; opacity: 0; white-space: nowrap; }
+.dial .stamp.go { animation: stamp 1.2s var(--tick); }
+@keyframes stamp { 0% { opacity: 0; transform: translate(-50%, -50%) rotate(-8deg) scale(2); } 20%, 75% { opacity: 1; transform: translate(-50%, -50%) rotate(-8deg); } 100% { opacity: 0; } }
+.lC .foes { width: 46cqw; }
+@media (max-width: 720px) {
+  .foes { top: 30cqh; width: 94cqw; height: 26cqh; } .foe img { height: 16cqh; } .foe b { font-size: 1.5cqh; }
+  .party { grid-template-columns: 1fr 1fr; } .pm img { width: 6cqh; height: 6cqh; } .pm b { font-size: 1.7cqh; }
+  .log { bottom: 22cqh; max-width: 94cqw; font-size: 1.7cqh; }
+  .lA .t { left: calc(22cqw + var(--k) * 11cqw); width: 10cqw; height: 8cqh; } .lA .t[data-k="0"] { width: 17cqw; height: 11cqh; }
+  .lB .t { left: calc(22cqw + var(--k) * 11cqw); width: 6cqh; height: 6cqh; } .lB .t[data-k="0"] { width: 10cqh; height: 10cqh; }
+  .t .nm { font-size: 1.2cqh; }
+  .dial { left: 50cqw; top: 16cqh; width: 40cqh; transform: translate(-50%, 0); } .mk { width: 6cqh; height: 6cqh; }
+  .lC .foes { width: 94cqw; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 142 · battle</span>
+  <h1>Whose <span>turn</span></h1>
+  <p>The turn order, three ways. Step through a round, and hit a weakness to see the "1 MORE" extra turn: the same fighter goes again before the order moves on.</p>
+</header>
+<main class="wrap">
+  <div class="frame lA" id="F">
+    <i class="bg"></i>
+    <div class="foes" id="foes"></div>
+    <div class="party" id="party"></div>
+    <i class="slash"></i>
+    <div class="q" id="q"></div>
+    <div class="dial" id="dial"><i class="face"></i><div id="marks"></div><i class="hand" id="hand"></i><i class="pin"></i><span class="stamp" id="stamp">1 More</span></div>
+    <div class="log" id="log"></div>
+    <div class="rnd" id="rnd"></div>
+    <div class="big" id="big"></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cL"><span class="lbl">Look</span>
+    <button type="button" data-v="A" aria-pressed="true">A · Sliding strip</button><button type="button" data-v="B" aria-pressed="false">B · Cut-out heads</button><button type="button" data-v="C" aria-pressed="false">C · The dial</button></div>
+  <div class="ctrl"><span class="lbl">Try</span>
+    <button type="button" id="next">Next turn</button><button type="button" id="weak">Hit a weakness (1 more)</button><button type="button" id="again">Restart</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <ul>
+      <li><b class="opt">A</b><strong>Sliding strip.</strong> Persona 3 Reload-inspired: slanted portrait cards along the top on a blood-red band; whoever acts sits big and bone-backed at the front, and the rest slide up one place each turn. Shadows have a red edge and red names. A 1 MORE slips the front card out and back in with a red tag.</li>
+      <li><b class="opt">B</b><strong>Cut-out heads.</strong> Persona 5-inspired: heads cut out like stickers with a bone outline, tilted and bobbing in a queue; the one acting gets a red burst behind it. A 1 MORE spins the head back in with a bone tag.</li>
+      <li><b class="opt">C</b><strong>The dial.</strong> Equinox's own: the stopped clock with every fighter and Shadow as a mark round the rim (in turn order, clockwise). The red hand ticks to whoever acts; a 1 MORE rewinds the hand a whole turn of the clock and it lands on the same mark again, "1 More" stamped under it. A downed mark is crossed out until it gets back up.</li>
+    </ul>
+    <p>A weakness hit downs a Shadow; on its next turn it only gets back up. On a Shadow's turn, "Hit a weakness" means it found one of ours: that fighter is down and the Shadow goes again.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none (Equinox faces and Shadow art, cropped). Optional: small square turn-order heads for each Shadow, if the cropped full bodies read badly.</p>
+    <p><strong>Code: small.</strong> battle.js already draws the order (`paintOrder`) from engine.js's turn queue (`nextTurn`); Equinox's battle-ui.js would restyle it, keyed per turn so heads slide instead of being redrawn, and play the rewind on the engine's `onemore` event. C needs the order's length to place the marks (it changes as Shadows fall: the marks close up).</p>
+    <p class="ask"><strong>Questions for Kat:</strong> A, B or C? Should the order show a whole round ahead or only the next few? And for C, should a Shadow's 1 MORE rewind the hand too (scarier), or only ours?</p>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), $ = function (id) { return document.getElementById(id); };
+  var RM = matchMedia('(prefers-reduced-motion: reduce)');
+  var P = '../../assets/femc/portraits/', S = '../../assets/femc/battle/art/shadows/';
+  var WHO = {
+    solar: { n: 'Solar', s: 0, img: P + 'solar-equinox/serious.webp' },
+    haechan: { n: 'Haechan', s: 0, img: P + 'haechan-equinox/serious.webp' },
+    jungwon: { n: 'Jungwon', s: 0, img: P + 'jungwon-equinox/serious.webp' },
+    minji: { n: 'Minji', s: 0, img: P + 'minji-equinox/serious.webp' },
+    mask: { n: 'Worn Mask', s: 1, img: S + 'eqx-worn-mask.webp' },
+    uniform: { n: 'Worn Uniform', s: 1, img: S + 'eqx-worn-uniform.webp' },
+    glove: { n: 'Worn Glove', s: 1, img: S + 'eqx-worn-glove.webp' }
+  };
+  var ORDER = ['solar', 'mask', 'haechan', 'uniform', 'jungwon', 'glove', 'minji'], N = ORDER.length, SHOW = 7;
+  var t, down, ang, look = 'A';
+  function cur() { return ORDER[t % N]; }
+  function log(x) { $('log').innerHTML = x; }
+  function big(x) { var b = $('big'); b.textContent = x; b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); }
+  function scene() {
+    var c = cur();
+    $('foes').innerHTML = ['mask', 'uniform', 'glove'].map(function (id) { return '<div class="foe' + (c === id ? ' act' : '') + (down[id] ? ' down' : '') + '"><img src="' + WHO[id].img + '" alt=""><b>' + WHO[id].n + '</b></div>'; }).join('');
+    $('party').innerHTML = ['solar', 'haechan', 'jungwon', 'minji'].map(function (id) { return '<div class="pm' + (c === id ? ' act' : '') + (down[id] ? ' down' : '') + '"><img src="' + WHO[id].img + '" alt=""><b>' + WHO[id].n + '</b></div>'; }).join('');
+    $('rnd').textContent = 'Round ' + (Math.floor(t / N) + 1);
+  }
+  // the queue: nodes keyed by turn number so they slide
+  function queue(again) {
+    var q = $('q'), keep = {};
+    for (var k = 0; k < SHOW; k++) {
+      var s = t + k, id = ORDER[s % N], el = q.querySelector('[data-s="' + s + '"]');
+      if (!el) {
+        el = document.createElement('div'); el.dataset.s = s; el.className = 't ' + (WHO[id].s ? 's' : 'p');
+        el.innerHTML = '<img alt="" src="' + WHO[id].img + '"><span class="nm">' + WHO[id].n + '</span><span class="om">1 More</span>';
+        el.style.setProperty('--k', SHOW); el.dataset.k = SHOW; el.style.opacity = 0; q.appendChild(el); void el.offsetWidth; el.style.opacity = '';
+      }
+      el.style.setProperty('--k', k); el.dataset.k = k; el.style.setProperty('--j', s % 2);
+      el.classList.toggle('again', !!again && k === 0);
+      if (again && k === 0) { el.classList.remove('again'); void el.offsetWidth; el.classList.add('again'); }
+      keep[s] = 1;
+    }
+    [].forEach.call(q.querySelectorAll('.t'), function (el) {
+      if (keep[el.dataset.s] || el.classList.contains('out')) return;
+      el.classList.add('out'); setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 500);
+    });
+  }
+  function marks() {
+    $('marks').innerHTML = ORDER.map(function (id, i) {
+      var a = i * 360 / N * Math.PI / 180;
+      return '<span class="mk ' + (WHO[id].s ? 's' : 'p') + (cur() === id ? ' act' : '') + (down[id] ? ' down' : '') + '" style="left:' + (50 + 50 * Math.sin(a)).toFixed(2) + '%;top:' + (50 - 50 * Math.cos(a)).toFixed(2) + '%"><img alt="" src="' + WHO[id].img + '"></span>';
+    }).join('');
+  }
+  function hand(rew) { var h = $('hand'); h.classList.toggle('rew', !!rew); h.style.transform = 'rotate(' + ang + 'deg)'; }
+  function paint(again) { scene(); queue(again); marks(); }
+  function start() {
+    t = 0; down = {}; ang = 0; $('q').innerHTML = ''; paint(); hand();
+    log('Round 1. ' + WHO[cur()].n + ' acts first. Press Next turn, or Hit a weakness.');
+  }
+  function next() {
+    t++; ang += 360 / N; var c = cur();
+    if (down[c]) { delete down[c]; paint(); hand(); log(WHO[c].n + ' gets back up. That uses ' + (WHO[c].s ? 'its' : 'their') + ' turn.'); return; }
+    paint(); hand();
+    log((t % N === 0 ? 'Round ' + (Math.floor(t / N) + 1) + '. ' : '') + WHO[c].n + (WHO[c].s ? ' moves.' : '\'s turn.'));
+  }
+  function weak() {
+    var c = cur();
+    if (down[c]) { log(WHO[c].n + ' is getting up this turn. Press Next turn.'); return; }
+    var pool = WHO[c].s ? ['solar', 'haechan', 'jungwon', 'minji'] : ['mask', 'uniform', 'glove'];
+    var open = pool.filter(function (id) { return !down[id]; });
+    if (!open.length) { log(WHO[c].s ? 'Everyone on our side is already down.' : 'Every Shadow is down: All-Out time (that\'s demo 144). Press Next turn to carry on.'); return; }
+    var tgt = open[(t * 3) % open.length]; down[tgt] = 1;
+    big('1 More!');
+    var st = $('stamp'); st.classList.remove('go'); void st.offsetWidth; st.classList.add('go');
+    ang -= 360; paint(true); hand(true);
+    log(WHO[c].s
+      ? WHO[c].n + ' hits ' + WHO[tgt].n + '\'s weakness. ' + WHO[tgt].n + ' is down, and it goes again.'
+      : WHO[c].n + ' hits the ' + WHO[tgt].n + '\'s weakness. Down! ' + WHO[c].n + ' gets one more turn: the order waits.');
+  }
+  $('next').addEventListener('click', next);
+  $('weak').addEventListener('click', weak);
+  $('again').addEventListener('click', start);
+  var g = $('cL');
+  g.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    look = b.dataset.v; F.className = 'frame l' + look;
+  });
+  start();
+})();
+</script>
+</body>
+</html>

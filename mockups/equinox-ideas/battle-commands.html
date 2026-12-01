@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Command Menu</title>
+<!-- DESIGN MOCKUP ONLY (Nov 30 2026). Demo 141, battle. The command menu: how Solar picks what to do on her turn (Attack, Skill,
+     Guard, Item, Tactics, Rush). Today battle.js draws a list (commandMenu / listMenu) and Equinox's battle-ui.js turns a dial
+     ring behind it. Three looks: A a slanted list with the selection slash (P3 Reload-inspired), B key-caps clustered round the
+     fighter (P5-inspired), C Equinox's own: the commands sit on the hours of a stopped clock and the red hand swings to the one
+     you pick; Skill opens an outer ring with SP cost ticks. Arrow keys + Enter + Esc work. Inspired by, never copied from, the
+     Persona menus. Art used as itself: a Well backdrop (bg/eq-well-4), Solar's battle frames (poses/solar-*), Solar's Equinox
+     face, two Worn Shadows, the Equinox clock face. Sample skills and numbers only. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.frame:focus-visible { outline: 2px solid var(--red2); outline-offset: 3px; }
+.bg { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eq-well-4.webp) center / cover; filter: brightness(.32) saturate(.7); }
+.foes { position: absolute; z-index: 3; right: 5cqw; top: 16cqh; display: flex; gap: 2cqw; align-items: flex-end; }
+.foes img { height: 38cqh; width: auto; filter: drop-shadow(0 0 2cqh rgba(215, 16, 44, .45)); transition: transform .3s var(--spring); }
+.foes img + img { height: 30cqh; }
+.foes img.hurt { animation: hurt .35s steps(3); }
+@keyframes hurt { 33% { transform: translateX(1cqw); filter: brightness(2) drop-shadow(0 0 2cqh var(--red)); } 66% { transform: translateX(-.6cqw); } }
+.sol { position: absolute; z-index: 4; left: 26cqw; bottom: 6cqh; height: 52cqh; aspect-ratio: 546 / 522; background: center bottom / contain no-repeat; filter: drop-shadow(0 0 1.4cqh rgba(10, 3, 4, .9)); }
+.log { position: absolute; z-index: 9; left: 3cqw; right: 3cqw; top: 2.4cqh; padding: .9cqh 1.2cqw; background: rgba(10, 3, 4, .86); border-left: .4cqw solid var(--red); font: 500 2.2cqh/1.3 var(--body); min-height: 4.6cqh; }
+.sp { position: absolute; z-index: 9; right: 3cqw; bottom: 3cqh; padding: .6cqh 1cqw; background: rgba(10, 3, 4, .86); font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .1em; }
+.sp b { color: var(--red2); }
+.num { position: absolute; z-index: 12; right: 20cqw; top: 26cqh; font: italic 900 8cqh/1 var(--loud); color: var(--bone); text-shadow: .5cqh .5cqh 0 var(--crim); opacity: 0; pointer-events: none; }
+.num.go { animation: num .9s var(--spring); }
+@keyframes num { 0% { opacity: 0; transform: translateY(3cqh) scale(1.6); } 25%, 70% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-3cqh); } }
+.big { position: absolute; z-index: 20; left: 50%; top: 44%; transform: translate(-50%, -50%) rotate(-7deg); font: italic 900 13cqh/.9 var(--loud); text-transform: uppercase; color: var(--bone); text-shadow: 1cqh 1cqh 0 var(--crim); opacity: 0; pointer-events: none; white-space: nowrap; }
+.big.go { animation: big 1s var(--spring); }
+@keyframes big { 0% { opacity: 0; transform: translate(-50%, -50%) rotate(-7deg) scale(1.8); } 20%, 70% { opacity: 1; transform: translate(-50%, -50%) rotate(-7deg) scale(1); } 100% { opacity: 0; transform: translate(-40%, -50%) rotate(-7deg); } }
+.menu { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
+.menu button { pointer-events: auto; }
+.menu .desc { position: absolute; left: 3cqw; bottom: 3cqh; max-width: 40cqw; padding: .7cqh 1cqw; background: rgba(10, 3, 4, .88); font: 500 2cqh/1.3 var(--body); color: #e4d6d0; }
+.menu .desc b { color: var(--red2); font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; margin-right: .6cqw; }
+.ticks { display: inline-flex; gap: .25cqh; vertical-align: middle; margin-left: .6cqw; }
+.ticks i { width: .45cqh; height: 1.8cqh; background: var(--red); transform: skewX(-14deg); }
+.no .ticks i { background: var(--clot); }
+
+/* ── A: slanted list ── */
+.mA .band { position: absolute; left: -10cqw; top: 14cqh; width: 52cqw; height: 72cqh; background: linear-gradient(100deg, rgba(143, 11, 31, .82), rgba(42, 5, 9, .5) 70%, transparent); clip-path: polygon(0 8%, 100% 0, 78% 100%, 0 100%); }
+.mA .face { position: absolute; left: 2cqw; top: 12cqh; width: 15cqh; height: 15cqh; object-fit: cover; object-position: 50% 14%; clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); border-bottom: .5cqh solid var(--red); background: var(--ink); }
+.mA ol { position: absolute; margin: 0; padding: 0; list-style: none; transform: rotate(-8deg); transform-origin: 0 0; }
+.mA .root { left: 5cqw; top: 33cqh; transition: opacity .2s, transform .3s var(--spring); }
+.mA.sub .root { opacity: .35; transform: rotate(-8deg) translateX(-3cqw); }
+.mA li { margin: .2cqh 0; }
+.mA .root li:nth-child(n) button { margin-left: calc(var(--i) * 1.4cqw); }
+.mA .pick { font: italic 900 6.4cqh/1 var(--loud); text-transform: uppercase; letter-spacing: .02em; color: var(--bone); transition: transform .2s var(--tick), color .15s; }
+.mA .pick.on { transform: translateX(1.4cqw) scale(1.08); }
+.mA .pick:not(.on) > b { opacity: .78; }
+.mA .skills { left: 25cqw; top: 30cqh; opacity: 0; transform: rotate(-8deg) translateX(4cqw); transition: opacity .2s, transform .3s var(--spring); }
+.mA.sub .skills { opacity: 1; transform: rotate(-8deg); }
+.mA .skills .pick { font-size: 4.6cqh; }
+.mA .skills .pick small { font: 700 2cqh/1 var(--body); margin-left: .8cqw; position: relative; z-index: 2; color: var(--ash); }
+.mA .skills .pick.on small { color: var(--clot); }
+
+/* ── B: key-caps round the fighter ── */
+.cap { position: absolute; width: 11cqh; height: 11cqh; margin: -5.5cqh; display: grid; place-items: center; transform: rotate(var(--r)); transition: transform .25s var(--tick); }
+.cap::before { content: ""; position: absolute; inset: 0; background: var(--ink); border: .5cqh solid var(--bone); box-shadow: .7cqh .7cqh 0 var(--crim); clip-path: polygon(6% 2%, 96% 0, 100% 92%, 2% 100%); }
+.cap i { position: relative; font: italic 900 5.6cqh/1 var(--loud); font-style: normal; color: var(--bone); }
+.cap b { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) rotate(calc(var(--r) * -1 - 4deg)); margin-top: .6cqh; padding: .3cqh .8cqw; background: var(--ink); color: var(--bone); font: italic 900 2.4cqh/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.cap.on { transform: rotate(calc(var(--r) - 6deg)) scale(1.28); z-index: 2; }
+.cap.on::before { background: var(--red); border-color: var(--ink); box-shadow: .9cqh .9cqh 0 var(--bone); }
+.cap.on i { color: var(--ink); }
+.cap.on b { background: var(--bone); color: var(--ink); }
+.mB.sub .cap { transform: rotate(var(--r)) scale(.7); opacity: .4; }
+.mB .slist { position: absolute; left: 4cqw; top: 18cqh; display: flex; flex-direction: column; gap: .8cqh; opacity: 0; transform: translateX(4cqw); transition: opacity .2s, transform .25s var(--spring); }
+.mB.sub .slist { opacity: 1; transform: none; }
+.mB .slist button { padding: .8cqh 1.6cqw .7cqh; background: var(--ink); border: .4cqh solid var(--bone); font: italic 900 3.6cqh/1 var(--loud); text-transform: uppercase; letter-spacing: .04em; transform: rotate(-3deg); transition: transform .2s var(--tick); }
+.mB .slist button:nth-child(even) { transform: rotate(2deg) translateX(1.4cqw); }
+.mB .slist button.on { background: var(--red); color: var(--ink); border-color: var(--ink); transform: rotate(-6deg) scale(1.12) translateX(2cqw); box-shadow: .7cqh .7cqh 0 var(--bone); }
+.mB .slist small { font: 700 1.9cqh/1 var(--body); margin-left: .8cqw; }
+
+/* ── C: the stopped clock ── */
+.dial { --d: min(60cqh, 50cqw); position: absolute; left: 29cqw; top: 54cqh; width: var(--d); aspect-ratio: 1; transform: translate(-50%, -50%); }
+.dial .face { position: absolute; inset: 0; border-radius: 50%; background: url(../../assets/femc/equinox/art/clockface.webp) center / contain no-repeat; filter: brightness(.42) sepia(1) hue-rotate(-30deg) saturate(2.4); opacity: .85; }
+.dial .rim { position: absolute; inset: -14%; border-radius: 50%; border: .35cqh dashed rgba(215, 16, 44, .35); opacity: 0; transform: scale(.9); transition: opacity .25s, transform .35s var(--spring); }
+.mC.sub .rim { opacity: 1; transform: none; }
+.dial .hand { position: absolute; left: 50%; top: 50%; width: 1.4cqh; height: 40%; margin-left: -.7cqh; transform-origin: 50% 100%; translate: 0 -100%; background: var(--red); clip-path: polygon(50% 0, 100% 16%, 70% 100%, 30% 100%, 0 16%); filter: drop-shadow(0 0 1.4cqh var(--red)); transition: transform .45s var(--tick); }
+.dial .min { position: absolute; left: 50%; top: 50%; width: .6cqh; height: 62%; margin-left: -.3cqh; transform-origin: 50% 100%; translate: 0 -100%; background: var(--bone); opacity: 0; transition: transform .4s var(--tick), opacity .2s; }
+.mC.sub .min { opacity: .9; }
+.dial .pin { position: absolute; left: 50%; top: 50%; width: 3cqh; height: 3cqh; margin: -1.5cqh; border-radius: 50%; background: var(--ink); border: .5cqh solid var(--red); }
+.hr { position: absolute; transform: translate(-50%, -50%); padding: .5cqh 1cqw .4cqh; font: italic 900 3.4cqh/1 var(--loud); text-transform: uppercase; letter-spacing: .06em; color: var(--ash); background: rgba(10, 3, 4, .78); transition: color .15s, background .15s, transform .25s var(--tick); white-space: nowrap; }
+.hr.on { color: var(--ink); background: var(--bone); transform: translate(-50%, -50%) scale(1.18); box-shadow: -.6cqh .6cqh 0 var(--red); }
+.sk { position: absolute; transform: translate(-50%, -50%); padding: .5cqh .8cqw; font: italic 900 2.8cqh/1 var(--loud); text-transform: uppercase; background: rgba(10, 3, 4, .85); border: .25cqh solid var(--clot); opacity: 0; pointer-events: none; transition: opacity .25s, transform .3s var(--spring); white-space: nowrap; }
+.mC.sub .sk { opacity: 1; pointer-events: auto; }
+.sk.on { border-color: var(--red); background: var(--red); color: var(--ink); transform: translate(-50%, -50%) scale(1.12); }
+.sk.on .ticks i { background: var(--ink); }
+.mC .sp-ring { position: absolute; inset: -6%; border-radius: 50%; }
+.mC .sp-ring i { position: absolute; left: 50%; top: 0; width: .35cqh; height: 2cqh; margin-left: -.17cqh; background: var(--bone); transform-origin: 50% calc(var(--d) * .56); opacity: .8; }
+.mC .sp-ring i.gone { background: var(--blood); opacity: .5; }
+.mC .sp-ring i.cost { background: var(--red2); animation: blink .6s steps(2) infinite; }
+@keyframes blink { 50% { opacity: .2; } }
+.lC .sol { left: 50cqw; height: 44cqh; }
+@media (max-width: 720px) {
+  .foes { top: 12cqh; right: 3cqw; } .foes img { height: 20cqh; } .foes img + img { height: 16cqh; }
+  .sol { left: auto; right: 4cqw; height: 26cqh; bottom: 18cqh; }
+  .mA .pick { font-size: 4.4cqh; } .mA .skills { left: 40cqw; top: 46cqh; } .mA .skills .pick { font-size: 3cqh; }
+  .cap { width: 8cqh; height: 8cqh; margin: -4cqh; } .cap i { font-size: 4cqh; } .cap b { font-size: 1.7cqh; }
+  .mB .slist { left: 4cqw; top: 22cqh; } .mB .slist button { font-size: 2.4cqh; }
+  .dial { --d: 66cqw; left: 50cqw; top: 50cqh; } .hr { font-size: 2.2cqh; } .sk { font-size: 1.8cqh; }
+  .menu .desc { max-width: 70cqw; font-size: 1.6cqh; } .log { font-size: 1.7cqh; }
+}
+@media (prefers-reduced-motion: reduce) { .mC .sp-ring i.cost { animation: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 141 · battle</span>
+  <h1>The command <span>menu</span></h1>
+  <p>How Solar picks what to do on her turn. Three ways to draw the same six commands. Use the arrow keys and Enter (Esc goes back), or the mouse.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" tabindex="0" aria-label="Battle command menu (arrow keys to move, Enter to pick, Esc to go back)">
+    <i class="bg"></i>
+    <div class="foes"><img id="foe" src="../../assets/femc/battle/art/shadows/eqx-worn-mask.webp" alt=""><img src="../../assets/femc/battle/art/shadows/eqx-worn-glove.webp" alt=""></div>
+    <i class="sol" id="sol"></i>
+    <div class="menu" id="M"></div>
+    <div class="log" id="log"></div>
+    <div class="sp" id="sp"></div>
+    <div class="num" id="num"></div>
+    <div class="big" id="big"></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cL"><span class="lbl">Look</span>
+    <button type="button" data-v="A" aria-pressed="true">A · Slanted list</button><button type="button" data-v="B" aria-pressed="false">B · Key-caps</button><button type="button" data-v="C" aria-pressed="false">C · The stopped clock</button></div>
+  <div class="ctrl"><span class="lbl">Try</span>
+    <button type="button" id="back">Back (Esc)</button><button type="button" id="refill">Refill SP</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <ul>
+      <li><b class="opt">A</b><strong>Slanted list.</strong> Persona 3 Reload-inspired: the six commands in a tilted stack over a blood-red band, Solar's face above; the pick gets the jagged bone bar with the red slash behind it. Skill slides a second list out to the right with SP costs.</li>
+      <li><b class="opt">B</b><strong>Key-caps.</strong> Persona 5-inspired: each command is a tilted key round Solar (A, S, G, I, T, R), black with a bone edge; the pick turns red and jumps. Skill shrinks the keys and fans out a ransom-note list.</li>
+      <li><b class="opt">C</b><strong>The stopped clock.</strong> Equinox's own: the commands sit on the hours of the clock (XII, II, IV, VI, VIII, X) and the red hour hand swings to the one you're on. Skill opens an outer ring: a bone minute hand picks the skill, each skill shows its SP as ticks, and Solar's SP runs round the rim, the ticks it would cost blinking.</li>
+    </ul>
+    <p>Whatever the look, the picked command's name slams across the screen (as the Equinox dial does today).</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none (the clock face, Solar's face and frames are already in the game). Optional: six small command icons in Equinox's icon style for B's key-caps (blood red on bone, transparent background).</p>
+    <p><strong>Code: small to medium.</strong> Equinox only. battle-ui.js already watches battle.js's command list (`commandMenu` → `listMenu`) and turns a dial behind it; A or C would restyle those same rows (mouse, keys and controller keep working because the rows stay real buttons), and C's skill ring would read `skillMenu`'s rows and Solar's SP. B needs the rows laid out round the fighter: medium.</p>
+    <p class="ask"><strong>Questions for Kat:</strong> A, B or C? For C, should the hand also point at the skill's element on the outer ring (fire at one spot, ice at another), so the clock learns her skills? And should the menu remember the last command (it does today)?</p>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), M = document.getElementById('M'), $ = function (id) { return document.getElementById(id); };
+  var RM = matchMedia('(prefers-reduced-motion: reduce)');
+  var PO = '../../assets/femc/battle/art/poses/';
+  var CMDS = [
+    { v: 'attack', n: 'Attack', k: 'A', d: 'Swing the naginata at one Shadow.' },
+    { v: 'skill', n: 'Skill', k: 'S', d: 'Use her Persona. Costs SP.' },
+    { v: 'guard', n: 'Guard', k: 'G', d: 'Halve the next hit. No weakness can down her.' },
+    { v: 'item', n: 'Item', k: 'I', d: 'Open the bag.' },
+    { v: 'tactics', n: 'Tactics', k: 'T', d: 'Orders for the others.' },
+    { v: 'rush', n: 'Rush', k: 'R', d: 'Everyone attacks on their own until you press a key.' }
+  ];
+  var SKILLS = [
+    { n: 'Agi', sp: 3, d: 'Light fire on one Shadow.' },
+    { n: 'Bufula', sp: 8, d: 'Medium ice on one Shadow.' },
+    { n: 'Dia', sp: 3, d: 'Heal one ally a little.' },
+    { n: 'Tarunda', sp: 6, d: 'Lower one Shadow\'s attack.' },
+    { n: 'Mudo', sp: 5, d: 'Darkness. Might end it outright.' }
+  ];
+  var MAXSP = 48, sp = 34, look = 'A', sel = 0, ssel = 0, mode = 'root', busy = false;
+  // B: positions round Solar (cqw/cqh), and tilt
+  var CAPS = [[62, 44, -6], [55, 20, 8], [18, 44, -10], [22, 76, 6], [27, 20, -4], [58, 76, 10]];
+  function pose(n) { $('sol').style.backgroundImage = 'url(' + PO + 'solar-' + n + '.webp)'; }
+  function log(t) { $('log').innerHTML = t; }
+  function paintSP() { $('sp').innerHTML = 'SP <b>' + sp + '</b> / ' + MAXSP; }
+  function ticks(n) { var s = '<span class="ticks">'; for (var i = 0; i < n; i++) s += '<i></i>'; return s + '</span>'; }
+  function polar(deg, r) { var a = deg * Math.PI / 180; return 'left:' + (50 + r * Math.sin(a)).toFixed(2) + '%;top:' + (50 - r * Math.cos(a)).toFixed(2) + '%'; }
+  var SKA = [10, 35, 60, 85, 110]; // outer ring angles for the skills, round II o'clock (Skill)
+
+  function build() {
+    var h = '';
+    if (look === 'A') {
+      h = '<i class="band"></i><img class="face" alt="" src="../../assets/femc/portraits/solar-equinox/serious.webp"><ol class="root">' +
+        CMDS.map(function (c, i) { return '<li><button type="button" class="pick" data-c="' + i + '" style="--i:' + i + '"><b>' + c.n + '</b></button></li>'; }).join('') + '</ol>' +
+        '<ol class="skills">' + SKILLS.map(function (s, i) { return '<li><button type="button" class="pick" data-s="' + i + '"><b>' + s.n + '</b><small>' + s.sp + ' SP</small></button></li>'; }).join('') + '</ol>';
+    } else if (look === 'B') {
+      h = CMDS.map(function (c, i) { var p = CAPS[i]; return '<button type="button" class="cap" data-c="' + i + '" style="left:' + p[0] + 'cqw;top:' + p[1] + 'cqh;--r:' + p[2] + 'deg"><i>' + c.k + '</i><b>' + c.n + '</b></button>'; }).join('') +
+        '<div class="slist">' + SKILLS.map(function (s, i) { return '<button type="button" data-s="' + i + '">' + s.n + '<small>' + s.sp + ' SP</small></button>'; }).join('') + '</div>';
+    } else {
+      var rim = '';
+      for (var t = 0; t < MAXSP; t++) rim += '<i style="transform:rotate(' + (t * 360 / MAXSP) + 'deg)"></i>';
+      h = '<div class="dial"><i class="face"></i><i class="rim"></i><div class="sp-ring" id="ring">' + rim + '</div>' +
+        CMDS.map(function (c, i) { return '<button type="button" class="hr" data-c="' + i + '" style="' + polar(i * 60, 58) + '">' + c.n + '</button>'; }).join('') +
+        SKILLS.map(function (s, i) { return '<button type="button" class="sk" data-s="' + i + '" style="' + polar(SKA[i], 80) + '">' + s.n + ticks(s.sp) + '</button>'; }).join('') +
+        '<i class="hand" id="hand"></i><i class="min" id="min"></i><i class="pin"></i></div>';
+    }
+    M.className = 'menu m' + look;
+    F.className = 'frame l' + look;
+    M.innerHTML = h + '<div class="desc" id="desc"></div>';
+    sync();
+  }
+  function sync() {
+    M.classList.toggle('sub', mode === 'skill');
+    [].forEach.call(M.querySelectorAll('[data-c]'), function (b) { var on = +b.dataset.c === sel; b.classList.toggle('on', on); b.setAttribute('aria-current', on ? 'true' : 'false'); b.tabIndex = -1; });
+    [].forEach.call(M.querySelectorAll('[data-s]'), function (b) { var i = +b.dataset.s, on = mode === 'skill' && i === ssel; b.classList.toggle('on', on); b.classList.toggle('no', SKILLS[i].sp > sp); b.tabIndex = -1; });
+    if (look === 'C') {
+      $('hand').style.transform = 'rotate(' + (sel * 60) + 'deg)';
+      $('min').style.transform = 'rotate(' + (mode === 'skill' ? SKA[ssel] : 60) + 'deg)';
+      var cost = mode === 'skill' ? SKILLS[ssel].sp : 0;
+      [].forEach.call($('ring').children, function (x, i) { x.className = i >= sp ? 'gone' : i >= sp - cost ? 'cost' : ''; });
+    }
+    var d = mode === 'skill' ? SKILLS[ssel] : CMDS[sel];
+    $('desc').innerHTML = '<b>' + d.n + '</b>' + d.d + (mode === 'skill' ? ' (' + d.sp + ' SP)' : '');
+    paintSP();
+  }
+  function big(t) { var b = $('big'); b.textContent = t; b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); }
+  function dmg(n) { var x = $('num'); x.textContent = n; x.classList.remove('go'); void x.offsetWidth; x.classList.add('go');
+    var f = $('foe'); f.classList.remove('hurt'); void f.offsetWidth; f.classList.add('hurt'); }
+  function act(p, word, line, n) {
+    busy = true; pose(p); big(word); log(line); if (n) setTimeout(function () { dmg(n); }, 260);
+    setTimeout(function () { pose('pose-0'); busy = false; mode = 'root'; sync(); log('Solar\'s turn. What will she do?'); }, RM.matches ? 700 : 1200);
+  }
+  function pick() {
+    if (busy) return;
+    if (mode === 'skill') {
+      var s = SKILLS[ssel];
+      if (s.sp > sp) { log('Not enough SP for ' + s.n + ' (' + s.sp + ' SP, she has ' + sp + ').'); return; }
+      sp -= s.sp; sync();
+      act(s.n === 'Dia' ? 'pose-1' : 'pose2-0', s.n, 'Solar: ' + s.n + '. ' + s.d + ' (−' + s.sp + ' SP)', s.n === 'Dia' || s.n === 'Tarunda' ? 0 : s.n === 'Mudo' ? 'Miss' : 20 + s.sp * 4);
+      return;
+    }
+    var c = CMDS[sel].v;
+    if (c === 'skill') { mode = 'skill'; sync(); log('Skill: which one? (Esc to go back)'); return; }
+    if (c === 'attack') act('pose-2', 'Attack', 'Solar attacks the Worn Mask.', 31);
+    else if (c === 'guard') act('pose2-1', 'Guard', 'Solar guards until her next turn.', 0);
+    else if (c === 'item') log('Item: the bag would open here (Medicine ×3, Snuff Soul ×1, sample).');
+    else if (c === 'tactics') log('Tactics: orders for Haechan, Jungwon and Minji would open here.');
+    else act('pose2-5', 'Rush', 'Rush: the whole party fights on its own. Press any key to stop.', 0);
+  }
+  function move(d) {
+    if (busy) return;
+    if (mode === 'skill') ssel = (ssel + d + SKILLS.length) % SKILLS.length; else sel = (sel + d + CMDS.length) % CMDS.length;
+    sync();
+  }
+  function back() { if (mode === 'skill' && !busy) { mode = 'root'; sync(); log('Back to the commands.'); } }
+  F.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowDown' || k === 'ArrowRight') { e.preventDefault(); move(1); }
+    else if (k === 'ArrowUp' || k === 'ArrowLeft') { e.preventDefault(); move(-1); }
+    else if (k === 'Enter' || k === ' ') { e.preventDefault(); pick(); }
+    else if (k === 'Escape' || k === 'Backspace') { e.preventDefault(); back(); }
+  });
+  M.addEventListener('mouseover', function (e) {
+    if (busy) return;
+    var c = e.target.closest('[data-c]'), s = e.target.closest('[data-s]');
+    if (c && mode === 'root' && +c.dataset.c !== sel) { sel = +c.dataset.c; sync(); }
+    if (s && mode === 'skill' && +s.dataset.s !== ssel) { ssel = +s.dataset.s; sync(); }
+  });
+  M.addEventListener('click', function (e) {
+    var c = e.target.closest('[data-c]'), s = e.target.closest('[data-s]');
+    F.focus({ preventScroll: true });
+    if (c) { if (mode === 'skill') { mode = 'root'; } sel = +c.dataset.c; sync(); pick(); }
+    else if (s && mode === 'skill') { ssel = +s.dataset.s; sync(); pick(); }
+  });
+  $('back').addEventListener('click', back);
+  $('refill').addEventListener('click', function () { sp = MAXSP; sync(); log('SP refilled.'); });
+  var g = $('cL');
+  g.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    look = b.dataset.v; mode = 'root'; build(); F.focus({ preventScroll: true });
+  });
+  pose('pose-0'); build(); log('Solar\'s turn. What will she do? (Click the scene, then arrow keys + Enter.)');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Damage Numbers</title>
+<!-- DESIGN MOCKUP ONLY (Nov 30 2026). Demo 150, battle. Damage, heal and miss numbers and the hit effect under them.
+     Buttons: Hit, Critical, Weak, Heal, Miss, Multi-hit. Looks: A P3 Reload-style bold italic numbers popping out of a
+     slash; B P5-style chunky comic numbers on a burst; C Equinox's own: numbers bleed like ink, drip and leave a stain on
+     the screen that fades; a critical flashes the clock face behind its number; heals rise as bone-white petals; MISS is a
+     hand-written scrawl. Inspired by, never copied from, the Persona games. Art used as itself: Solar's battle pose, a Well
+     Shadow (sx-candle-mass), the Equinox clock face, a Well backdrop (bg/eq-well-5). Sample numbers only. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.bg { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eq-well-5.webp) center / cover; filter: brightness(.36) saturate(.7); }
+.solar { position: absolute; z-index: 5; left: 3cqw; bottom: 2cqh; height: 52cqh; width: auto; filter: drop-shadow(0 0 1.5cqh rgba(10, 3, 4, .9)); }
+.foe { position: absolute; z-index: 4; left: 64cqw; bottom: 14cqh; height: 54cqh; width: auto; transform: translateX(-50%); filter: drop-shadow(0 0 2.4cqh rgba(215, 16, 44, .4)); }
+.foe.ouch { animation: ouch .32s steps(4); }
+@keyframes ouch { 25% { translate: -1.2cqw 0; filter: brightness(2.2) drop-shadow(0 0 2cqh var(--red)); } 50% { translate: 1cqw 0; } 75% { translate: -.5cqw 0; } }
+.foe.dodge { animation: dodge .45s var(--swing); }
+@keyframes dodge { 40% { translate: 4cqw -1cqh; } }
+.solar.glow { animation: glow 1s ease-out; }
+@keyframes glow { 30% { filter: drop-shadow(0 0 3cqh rgba(246, 239, 233, .9)) brightness(1.15); } }
+.hp { position: absolute; z-index: 6; height: 1cqh; background: var(--blood); }
+.hp i { display: block; height: 100%; background: var(--red); transition: width .35s; }
+.hp.foeh { left: 54cqw; width: 20cqw; bottom: 10cqh; } .hp.solh { left: 6cqw; width: 18cqw; bottom: 3cqh; } .hp.solh i { background: var(--bone); }
+.fx { position: absolute; inset: 0; z-index: 20; pointer-events: none; overflow: hidden; }
+.n { position: absolute; left: 0; top: 0; white-space: nowrap; }
+.tot { position: absolute; z-index: 22; right: 3cqw; top: 3cqh; padding: .8cqh 1.4cqw; background: rgba(10, 3, 4, .88); border-left: .4cqw solid var(--red); font: italic 900 3cqh/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; opacity: 0; transition: opacity .3s; }
+.tot.on { opacity: 1; }
+
+/* ── A: bold italic, out of a slash ── */
+.A-n { font: italic 900 11cqh/1 var(--loud); color: var(--bone); -webkit-text-stroke: .3cqh var(--ink); paint-order: stroke fill; text-shadow: .6cqh .6cqh 0 var(--red); transform: translate(-50%, -50%); animation: A-pop 1.25s var(--spring) forwards; }
+.A-n.crit { font-size: 15cqh; color: var(--red2); text-shadow: .7cqh .7cqh 0 var(--ink); }
+.A-n.heal { color: var(--bone); text-shadow: 0 0 2cqh rgba(246, 239, 233, .8); }
+.A-n.miss { font-size: 7cqh; color: var(--ash); text-shadow: none; animation: A-miss 1s ease-out forwards; }
+.A-n .tag { position: absolute; left: 10%; top: -3.6cqh; padding: .3cqh 1cqw; background: var(--red); color: var(--ink); font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .16em; -webkit-text-stroke: 0; text-shadow: none; transform: skewX(-14deg); }
+.A-n .tag.b { background: var(--bone); }
+@keyframes A-pop { 0% { opacity: 0; transform: translate(-50%, -30%) scale(.4); } 14% { opacity: 1; transform: translate(-50%, -50%) scale(1.18); } 26% { transform: translate(-50%, -50%) scale(1); } 75% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -95%) scale(1); } }
+@keyframes A-miss { 0% { opacity: 0; transform: translate(-80%, -50%) skewX(-20deg); } 20% { opacity: 1; transform: translate(-50%, -50%) skewX(-12deg); } 75% { opacity: 1; } 100% { opacity: 0; transform: translate(-20%, -50%) skewX(-12deg); } }
+.A-sl { position: absolute; width: 40cqh; height: 1.2cqh; margin: -.6cqh 0 0 -20cqh; background: linear-gradient(90deg, transparent, var(--bone) 40%, var(--red2) 70%, transparent); transform: rotate(-32deg) scaleX(0); animation: A-sl .4s ease-out forwards; box-shadow: 0 0 2cqh var(--red); }
+.A-sl.x { transform: rotate(28deg) scaleX(0); animation-name: A-sl2; }
+@keyframes A-sl { 40% { transform: rotate(-32deg) scaleX(1); opacity: 1; } 100% { transform: rotate(-32deg) scaleX(1.2) scaleY(.2); opacity: 0; } }
+@keyframes A-sl2 { 40% { transform: rotate(28deg) scaleX(1); opacity: 1; } 100% { transform: rotate(28deg) scaleX(1.2) scaleY(.2); opacity: 0; } }
+
+/* ── B: chunky comic numbers on a burst ── */
+.B-n { transform: translate(-50%, -50%) rotate(var(--rot)); animation: B-pop 1.3s var(--tick) forwards; }
+.B-n .bu { position: absolute; left: 50%; top: 50%; width: 22cqh; height: 22cqh; margin: -11cqh; background: radial-gradient(circle, rgba(10, 3, 4, .55) 22%, transparent 24%) 0 0 / 1.6cqh 1.6cqh, var(--red);
+  clip-path: polygon(50% 0, 58% 22%, 79% 6%, 74% 30%, 98% 26%, 82% 45%, 100% 62%, 76% 64%, 86% 88%, 62% 76%, 52% 100%, 42% 78%, 18% 92%, 24% 68%, 0 64%, 18% 48%, 3% 26%, 27% 30%, 22% 6%, 42% 22%); }
+.B-n b { position: relative; display: block; font: 800 10cqh/1 var(--loud); color: var(--bone); -webkit-text-stroke: .8cqh var(--ink); paint-order: stroke fill; letter-spacing: .02em; }
+.B-n.crit .bu { width: 32cqh; height: 32cqh; margin: -16cqh; } .B-n.crit b { font-size: 14cqh; }
+.B-n.heal .bu { background: radial-gradient(circle, rgba(143, 11, 31, .2) 22%, transparent 24%) 0 0 / 1.6cqh 1.6cqh, var(--bone); } .B-n.heal b { color: var(--ink); -webkit-text-stroke: .5cqh var(--bone); }
+.B-n.miss .bu { background: var(--bone); clip-path: polygon(0 20%, 15% 0, 40% 12%, 62% 0, 85% 10%, 100% 30%, 92% 60%, 100% 85%, 72% 92%, 50% 100%, 28% 90%, 5% 100%, 10% 70%); width: 24cqh; height: 14cqh; margin: -7cqh -12cqh; }
+.B-n.miss b { font-size: 7cqh; color: var(--ink); -webkit-text-stroke: 0; }
+.B-n .call { position: absolute; left: 50%; top: -6cqh; transform: translateX(-50%) rotate(-6deg); padding: .4cqh 1.2cqw; background: var(--ink); color: var(--bone); border: .3cqh solid var(--bone); font: 800 3cqh/1 var(--loud); letter-spacing: .1em; white-space: nowrap; }
+@keyframes B-pop { 0% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--rot)) scale(2.2); } 12% { opacity: 1; transform: translate(-50%, -50%) rotate(var(--rot)) scale(.9); } 20% { transform: translate(-50%, -50%) rotate(var(--rot)) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--rot)) scale(1.06); } }
+
+/* ── C: ink that drips and stains ── */
+.C-n { transform: translate(-50%, -50%); animation: C-in 2s ease-out forwards; }
+.C-n b { position: relative; display: block; font: italic 900 11cqh/1 var(--loud); color: var(--red); text-shadow: 0 0 .4cqh var(--crim), .3cqh .5cqh 0 var(--blood); filter: url(#bleed); }
+.C-n.crit b { font-size: 14cqh; color: var(--red2); }
+.C-n .dr { position: absolute; top: 78%; width: .7cqh; height: 0; border-radius: 0 0 .5cqh .5cqh; background: linear-gradient(var(--red), var(--crim)); animation: C-drip 1.6s cubic-bezier(.5, 0, .9, .6) forwards; }
+.C-n .dr::after { content: ""; position: absolute; left: -.25cqh; bottom: -.6cqh; width: 1.2cqh; height: 1.2cqh; border-radius: 50%; background: var(--crim); }
+.C-n .wk { position: absolute; right: -6cqh; top: -2cqh; font: 700 3.6cqh/1 "Caveat", cursive; color: var(--bone); transform: rotate(-12deg); }
+@keyframes C-in { 0% { opacity: 0; transform: translate(-50%, -50%) scale(1.3); filter: blur(4px); } 10% { opacity: 1; transform: translate(-50%, -50%) scale(1); filter: blur(0); } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -42%); } }
+@keyframes C-drip { to { height: var(--len); } }
+.stain { position: absolute; z-index: 15; width: var(--w); height: calc(var(--w) * .7); margin: calc(var(--w) * -.35) 0 0 calc(var(--w) * -.5); background: radial-gradient(ellipse at 45% 50%, rgba(143, 11, 31, .55), rgba(110, 8, 23, .3) 55%, transparent 70%);
+  border-radius: 48% 52% 40% 60% / 55% 45% 60% 40%; mix-blend-mode: multiply; pointer-events: none; animation: stain 7s ease-in forwards; }
+@keyframes stain { 0% { opacity: 0; transform: scale(.4); } 8% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.08); } }
+.C-clk { position: absolute; width: 34cqh; height: 34cqh; margin: -17cqh; border-radius: 50%; background: url(../../assets/femc/equinox/art/clockface.webp) center / cover; animation: C-clk .9s ease-out forwards; }
+.C-clk::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--red); mix-blend-mode: multiply; opacity: .55; }
+@keyframes C-clk { 0% { opacity: 0; transform: scale(.6) rotate(-20deg); filter: brightness(3); } 15% { opacity: .95; transform: scale(1.05); filter: brightness(1.6); } 100% { opacity: 0; transform: scale(1.25) rotate(6deg); filter: brightness(1); } }
+.C-heal b { font: italic 900 9cqh/1 var(--loud); color: var(--bone); text-shadow: 0 0 2cqh rgba(246, 239, 233, .6); }
+.C-heal { transform: translate(-50%, -50%); animation: C-rise 2.2s ease-out forwards; }
+@keyframes C-rise { 0% { opacity: 0; transform: translate(-50%, -30%); } 15% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -110%); } }
+.pet { position: absolute; width: 2.2cqh; height: 1.3cqh; background: var(--bone); border-radius: 0 100% 0 100%; box-shadow: inset -.3cqh -.2cqh 0 rgba(154, 127, 124, .5); opacity: 0; animation: pet var(--d, 2.4s) ease-out var(--dl, 0s) forwards; }
+@keyframes pet { 0% { opacity: 0; transform: translate(0, 0) rotate(0); } 15% { opacity: .95; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rr)); } }
+.C-miss { transform: translate(-50%, -50%) rotate(-9deg); animation: C-mf 1.8s ease-out forwards; }
+.C-miss b { display: block; font: 700 9cqh/1 "Caveat", cursive; color: var(--bone); opacity: .92; }
+.C-miss svg { position: absolute; left: -10%; bottom: -1.4cqh; width: 120%; height: 3cqh; overflow: visible; }
+.C-miss path { fill: none; stroke: var(--red); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 400; stroke-dashoffset: 400; animation: scrawl .5s .25s ease-out forwards; }
+@keyframes scrawl { to { stroke-dashoffset: 0; } }
+@keyframes C-mf { 0% { opacity: 0; clip-path: inset(0 100% 0 0); } 25% { opacity: 1; clip-path: inset(0 0 0 0); } 75% { opacity: 1; } 100% { opacity: 0; clip-path: inset(0 0 0 0); } }
+@media (max-width: 720px) { .solar { height: 30cqh; } .foe { left: 62cqw; height: 32cqh; bottom: 30cqh; } .hp.foeh { left: 44cqw; width: 36cqw; bottom: 27cqh; } .hp.solh { width: 30cqw; } .A-n, .C-n b, .B-n b { font-size: 7cqh; } .A-n.crit, .C-n.crit b, .B-n.crit b { font-size: 9cqh; } }
+/* Reduced motion: every number simply fades in and out where it lands; no shake, no travel */
+@media (prefers-reduced-motion: reduce) {
+  .frame .fx .n, .frame .fx .stain { animation: rmF 1.6s linear forwards !important; }
+  .frame .fx .A-sl, .frame .fx .pet, .frame .fx .C-clk { display: none; }
+  .frame .foe.ouch, .frame .foe.dodge, .frame .solar.glow { animation: none !important; }
+  .C-n b { filter: none; }
+}
+@keyframes rmF { 0% { opacity: 0; } 15% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 150 · battle</span>
+  <h1>Damage <span>numbers</span></h1>
+  <p>What a hit, a critical, a weakness, a heal and a miss look like when the number lands. Three looks; press the buttons under the screen.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F">
+    <i class="bg"></i>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="bleed"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter></svg>
+    <img class="solar" id="sol" alt="" src="../../assets/femc/battle/art/poses/solar-pose-0.webp">
+    <img class="foe" id="foe" alt="" src="../../assets/femc/battle/art/shadows/sx-candle-mass.webp">
+    <div class="hp foeh"><i id="fh" style="width:100%"></i></div>
+    <div class="hp solh"><i id="sh" style="width:62%"></i></div>
+    <div class="fx" id="fx"></div>
+    <div class="tot" id="tot"></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cL"><span class="lbl">Look</span>
+    <button type="button" data-v="A" aria-pressed="false">A · Slash pop (P3R)</button><button type="button" data-v="B" aria-pressed="false">B · Comic burst (P5)</button><button type="button" data-v="C" aria-pressed="true">C · Ink (Equinox)</button></div>
+  <div class="ctrl" id="cK"><span class="lbl">Try</span>
+    <button type="button" data-k="hit">Hit</button><button type="button" data-k="crit">Critical</button><button type="button" data-k="weak">Weak</button><button type="button" data-k="heal">Heal</button><button type="button" data-k="miss">Miss</button><button type="button" data-k="multi">Multi-hit</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <ul>
+      <li><b class="opt">A</b><strong>Slash pop.</strong> A bright slash crosses the Shadow and the number pops out of it in bold italic, bone with a red drop shadow; a critical is bigger and red with a CRITICAL tag, a weakness gets a slanted WEAK tag, a miss slides past in grey.</li>
+      <li><b class="opt">B</b><strong>Comic burst.</strong> Chunky outlined numbers on a red halftone starburst, each tilted a little differently; CRITICAL! and WEAK! in a black call-out box, heals on a bone burst, MISS in a ragged white balloon.</li>
+      <li><b class="opt">C</b><strong>Ink.</strong> The number bleeds in red, drips run off its bottom edge and it leaves a stain on the screen that takes a few seconds to fade (a long fight gets messy). A critical flashes the clock face behind its number. A heal rises in bone white with petals drifting up off Solar. A miss is "miss" scrawled by hand and underlined in red.</li>
+    </ul>
+    <p>Multi-hit drops its numbers one after another in a little spread, then shows the total in the corner.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none (all drawn; the Equinox clock face for C's critical). Optional: a sheet of ink drips and splatters, red on a transparent background, to replace C's drawn drips and stains.</p>
+    <p><strong>Code: small.</strong> Every number already goes through battle.js <code>popup()</code> with its kind (crit, weak, heal, miss), so a look is CSS plus a class on the popup; C's stains and petals are extra elements it adds and removes. Equinox's look would be switched on from <code>assets/femc/equinox/battle-ui.js</code>. Reduced motion: the number fades in and out where it lands; no drips, petals or shake. Performance: no stains.</p>
+    <p class="ask"><strong>Questions for Kat:</strong> A, B or C? In C, should the stains stay for the whole fight (they fade now), and should Solar's own hits drip while enemy hits on the party don't, so you can tell them apart?</p>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), fx = document.getElementById('fx'), foe = document.getElementById('foe'), sol = document.getElementById('sol'), tot = document.getElementById('tot');
+  var look = 'C', fhp = 100, shp = 62, stains = [], tt;
+  var RM = matchMedia('(prefers-reduced-motion: reduce)');
+  function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function spot(el, fx0, fy0) { var fr = F.getBoundingClientRect(), r = el.getBoundingClientRect(); return { x: r.left - fr.left + r.width * fx0, y: r.top - fr.top + r.height * fy0, H: fr.height }; }
+  function add(cls, html, x, y, life) {
+    var n = document.createElement('div'); n.className = cls; n.innerHTML = html || ''; n.style.left = x + 'px'; n.style.top = y + 'px';
+    fx.appendChild(n); setTimeout(function () { n.remove(); }, life || 2200); return n;
+  }
+  function react(kind) {
+    var el = kind === 'heal' ? sol : foe, c = kind === 'heal' ? 'glow' : kind === 'miss' ? 'dodge' : 'ouch';
+    el.classList.remove(c); void el.offsetWidth; el.classList.add(c);
+  }
+  function bars() { document.getElementById('fh').style.width = fhp + '%'; document.getElementById('sh').style.width = shp + '%'; }
+  function stainAt(x, y, H) {
+    if (RM.matches) return;
+    var s = add('stain', '', x + rnd(-20, 20), y + H * .05, 7000); s.style.setProperty('--w', (H * (.12 + Math.random() * .08)) + 'px');
+    stains.push(s); if (stains.length > 12) stains.shift().remove();
+  }
+  function petals(p) {
+    var h = ''; for (var i = 0; i < 12; i++) {
+      h += '<i class="pet" style="left:' + (p.x + rnd(-60, 60) * p.H / 600) + 'px;top:' + (p.y + rnd(0, 140) * p.H / 600) + 'px;--dx:' + rnd(-40, 40) * p.H / 600 + 'px;--dy:' + (-rnd(120, 260) * p.H / 600) + 'px;--rr:' + rnd(-200, 200) + 'deg;--d:' + (1.8 + Math.random()) + 's;--dl:' + (Math.random() * .5).toFixed(2) + 's"></i>';
+    }
+    var w = document.createElement('div'); w.innerHTML = h; while (w.firstChild) { (function (c) { fx.appendChild(c); setTimeout(function () { c.remove(); }, 3200); })(w.firstChild); }
+  }
+  /* one number: kind = hit | crit | weak | heal | miss; v = the value; dx/dy nudge for multi-hits */
+  function one(kind, v, dx, dy) {
+    var heal = kind === 'heal', p = spot(heal ? sol : foe, heal ? .45 : .5, heal ? .28 : .38), x = p.x + (dx || 0) * p.H, y = p.y + (dy || 0) * p.H;
+    react(kind);
+    if (heal) shp = Math.min(100, shp + Math.round(v / 6)); else if (kind !== 'miss') fhp = Math.max(4, fhp - Math.round(v / 14));
+    bars();
+    if (look === 'A') {
+      if (kind !== 'heal' && kind !== 'miss') { add('A-sl', '', x, y, 500); if (kind === 'crit') add('A-sl x', '', x, y, 500); }
+      var tag = kind === 'crit' ? '<span class="tag b">Critical</span>' : kind === 'weak' ? '<span class="tag">Weak</span>' : '';
+      add('n A-n ' + kind, tag + (kind === 'miss' ? 'MISS' : (heal ? '+' : '') + v), x, y, 1400);
+    } else if (look === 'B') {
+      var call = kind === 'crit' ? '<span class="call">CRITICAL!</span>' : kind === 'weak' ? '<span class="call">WEAK!</span>' : '';
+      var n = add('n B-n ' + kind, '<i class="bu"></i>' + call + '<b>' + (kind === 'miss' ? 'MISS' : (heal ? '+' : '') + v) + '</b>', x, y, 1400);
+      n.style.setProperty('--rot', rnd(-12, 12) + 'deg');
+    } else {
+      if (kind === 'miss') { add('n C-miss', '<b>miss</b><svg viewBox="0 0 120 20" preserveAspectRatio="none"><path d="M2 12 C20 4, 34 18, 52 9 S86 6, 100 12 S112 14, 118 8"/></svg>', x, y, 1900); return; }
+      if (heal) { add('n C-heal', '<b>+' + v + '</b>', x, y, 2300); petals(spot(sol, .45, .4)); return; }
+      if (kind === 'crit') add('n C-clk', '', x, y, 950);
+      var dr = '', c = String(v).length;
+      for (var i = 0; i < 3; i++) dr += '<i class="dr" style="left:' + (15 + i * 30 + rnd(-6, 6)) + '%;--len:' + rnd(3, 9) + 'cqh;animation-delay:' + (.1 + i * .12) + 's"></i>';
+      add('n C-n ' + kind, '<b>' + v + dr + '</b>' + (kind === 'weak' ? '<span class="wk">weak.</span>' : ''), x, y, 2100);
+      setTimeout(function () { stainAt(x, y, p.H); }, 350);
+    }
+  }
+  function go(kind) {
+    clearTimeout(tt); tot.classList.remove('on');
+    if (kind === 'hit') one('hit', rnd(38, 72));
+    else if (kind === 'crit') one('crit', rnd(118, 172));
+    else if (kind === 'weak') one('weak', rnd(88, 128));
+    else if (kind === 'heal') one('heal', rnd(80, 140));
+    else if (kind === 'miss') one('miss', 0);
+    else {
+      var sum = 0, pos = [[-.06, -.05], [.05, -.1], [-.02, .04], [.07, .02], [0, -.14]];
+      pos.forEach(function (q, i) { var v = rnd(18, 31); sum += v; setTimeout(function () { one('hit', v, q[0], q[1]); }, i * 180); });
+      tt = setTimeout(function () { tot.textContent = '5 hits · ' + sum; tot.classList.add('on'); tt = setTimeout(function () { tot.classList.remove('on'); }, 1800); }, 5 * 180 + 300);
+    }
+    if (fhp <= 8) setTimeout(function () { fhp = 100; bars(); }, 1500);
+  }
+  document.getElementById('cK').addEventListener('click', function (e) { var t = e.target.closest('[data-k]'); if (t) go(t.dataset.k); });
+  document.getElementById('cL').addEventListener('click', function (e) {
+    var t = e.target.closest('[data-v]'); if (!t) return; look = t.dataset.v;
+    this.querySelectorAll('[data-v]').forEach(function (x) { x.setAttribute('aria-pressed', x === t); });
+    fx.innerHTML = ''; stains = [];
+  });
+})();
+</script>
+</body>
+</html>

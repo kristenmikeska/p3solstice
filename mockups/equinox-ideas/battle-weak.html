@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Weak Hit</title>
+<!-- DESIGN MOCKUP ONLY (Nov 30 2026). Demo 143, battle. What a hit says: the Weak / Critical / Resist / Null / Drain / Miss
+     popups, and the Down state they leave behind. Today battle.js `popup()` floats a word and a number over the target, and a
+     downed Shadow tips over. Three looks: A bold slanted words with the selection slash (P3 Reload-inspired), B a comic burst
+     (P5-inspired), C Equinox's own: the word cracks into the screen like glass, numbers drip, and red thread pins a downed
+     Shadow to the floor. Inspired by, never copied from, the Persona screens. Art used as itself: a Well backdrop (bg/eq-well-6),
+     the Worn Uniform, Solar's battle frames. Sample numbers only. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.stage { position: absolute; inset: 0; }
+.bg { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eq-well-6.webp) center / cover; filter: brightness(.34) saturate(.7); }
+.floor { position: absolute; left: 0; right: 0; bottom: 0; height: 22cqh; background: linear-gradient(transparent, rgba(10, 3, 4, .85)); }
+.sol { position: absolute; z-index: 4; left: 6cqw; bottom: 5cqh; height: 50cqh; aspect-ratio: 546 / 522; background: center bottom / contain no-repeat; transition: transform .25s var(--spring); }
+.sol.lunge { transform: translateX(6cqw); }
+.foe { position: absolute; z-index: 3; left: 58cqw; bottom: 12cqh; width: 26cqw; height: 66cqh; transform: translateX(-50%); }
+.foe img { position: absolute; left: 50%; bottom: 0; height: 100%; width: auto; max-width: none; transform: translateX(-50%); transform-origin: 50% 100%; filter: drop-shadow(0 0 2cqh rgba(215, 16, 44, .45)); transition: transform .45s var(--spring), filter .3s; }
+.foe.hurt img { animation: hurt .35s steps(3); }
+@keyframes hurt { 33% { margin-left: 1.2cqw; filter: brightness(2.4) drop-shadow(0 0 2cqh var(--red)); } 66% { margin-left: -.8cqw; } }
+.foe.heal img { filter: drop-shadow(0 0 4cqh var(--red2)) brightness(1.25); }
+.hpb { position: absolute; z-index: 5; left: 58cqw; bottom: 8cqh; width: 18cqw; transform: translateX(-50%); height: 1cqh; background: var(--blood); }
+.hpb i { display: block; height: 100%; background: var(--red); transition: width .4s; }
+.hpb b { position: absolute; left: 0; top: -3cqh; font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; }
+.log { position: absolute; z-index: 9; left: 3cqw; right: 3cqw; top: 2.4cqh; padding: .9cqh 1.2cqw; background: rgba(10, 3, 4, .86); border-left: .4cqw solid var(--red); font: 500 2.1cqh/1.3 var(--body); }
+.fx { position: absolute; inset: 0; z-index: 20; pointer-events: none; }
+.flash { position: absolute; inset: 0; z-index: 25; background: var(--bone); opacity: 0; pointer-events: none; }
+.flash.go { animation: flash .35s ease-out; } .flash.red { background: var(--red); }
+@keyframes flash { 0% { opacity: .85; } 100% { opacity: 0; } }
+.om { position: absolute; z-index: 22; right: 3cqw; bottom: 6cqh; padding: 1cqh 2cqw; font: italic 900 6cqh/1 var(--loud); text-transform: uppercase; background: var(--red); color: var(--ink); clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); opacity: 0; transform: translateX(6cqw); transition: opacity .2s, transform .35s var(--spring); }
+.om.on { opacity: 1; transform: none; }
+.lB .om { background: var(--bone); color: var(--red); border: .5cqh solid var(--ink); clip-path: none; transform: rotate(-6deg) translateX(6cqw); }
+.lB .om.on { transform: rotate(-6deg); }
+.lC .om { background: none; color: var(--red2); border: .4cqh solid var(--red); clip-path: none; border-radius: 50% / 40%; padding: 1.4cqh 2.4cqw; }
+
+/* ── A: slanted word + slash ── */
+.wA { position: absolute; left: 50cqw; top: 22cqh; transform: rotate(-9deg); animation: inA 1.5s var(--spring) forwards; }
+.wA .pick { font: italic 900 10cqh/1 var(--loud); text-transform: uppercase; letter-spacing: .02em; }
+.wA.sm .pick { font-size: 7cqh; }
+.wA .n { display: block; margin: .4cqh 0 0 6cqw; font: italic 900 9cqh/1 var(--loud); color: var(--bone); -webkit-text-stroke: .35cqh var(--crim); paint-order: stroke; text-shadow: .7cqh .7cqh 0 var(--ink); }
+.wA.crit .n { font-size: 13cqh; color: var(--red2); -webkit-text-stroke-color: var(--ink); }
+@keyframes inA { 0% { opacity: 0; transform: rotate(-9deg) translateX(-14cqw) skewX(-20deg); } 14% { opacity: 1; transform: rotate(-9deg) skewX(0); } 78% { opacity: 1; transform: rotate(-9deg) translateX(1cqw); } 100% { opacity: 0; transform: rotate(-9deg) translateX(8cqw); } }
+.lA .foe.down img { transform: translateX(-50%) rotate(-16deg) translateY(4cqh); filter: brightness(.5); }
+.downA { position: absolute; z-index: 6; left: 58cqw; top: 46cqh; transform: translateX(-50%) rotate(-8deg); }
+.downA .pick { font: italic 900 5cqh/1 var(--loud); text-transform: uppercase; letter-spacing: .2em; }
+
+/* ── B: comic burst ── */
+.wB { position: absolute; left: 62cqw; top: 26cqh; width: 40cqh; height: 30cqh; transform: translate(-50%, -50%) rotate(-8deg); animation: inB 1.5s var(--tick) forwards; }
+.wB svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.wB .w { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%) rotate(4deg); font: italic 900 8cqh/1 var(--loud); text-transform: uppercase; color: var(--bone); -webkit-text-stroke: .9cqh var(--ink); paint-order: stroke; white-space: nowrap; }
+.wB .n { position: absolute; right: -8cqh; bottom: -6cqh; font: italic 900 8cqh/1 var(--loud); color: var(--ink); -webkit-text-stroke: .5cqh var(--bone); paint-order: stroke; transform: rotate(12deg); }
+.wB.sm { width: 30cqh; height: 22cqh; } .wB.sm .w { font-size: 5.6cqh; }
+@keyframes inB { 0% { opacity: 0; transform: translate(-50%, -50%) rotate(-30deg) scale(.2); } 14% { opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(1.1); } 22%, 80% { opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(1); } 100% { opacity: 0; transform: translate(-50%, -50%) rotate(-8deg) scale(1.3); } }
+.lB .foe.down img { transform: translateX(-50%) rotate(78deg) translateY(-4cqh); transform-origin: 50% 100%; filter: brightness(.6); }
+.dizzy { position: absolute; z-index: 6; left: 66cqw; top: 66cqh; width: 16cqw; height: 6cqh; transform: translateX(-50%); }
+.dizzy i { position: absolute; inset: 0; border: .5cqh solid var(--bone); border-radius: 50%; border-left-color: var(--red); border-right-color: transparent; animation: spin 1s linear infinite; }
+.dizzy i + i { inset: 20% 12%; animation-duration: .7s; animation-direction: reverse; border-color: var(--red); border-bottom-color: transparent; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.dizzy b { position: absolute; left: 50%; top: -5cqh; transform: translateX(-50%) rotate(6deg); padding: .4cqh 1cqw; background: var(--ink); border: .4cqh solid var(--bone); font: italic 900 3.4cqh/1 var(--loud); text-transform: uppercase; letter-spacing: .1em; color: var(--red2); }
+
+/* ── C: glass, drip, thread ── */
+.cr { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cr path { fill: none; stroke: var(--bone); stroke-width: .28; stroke-linejoin: bevel; stroke-dasharray: 160; stroke-dashoffset: 160; animation: crack .28s ease-out forwards; }
+.cr path.r { stroke: var(--red2); stroke-width: .16; }
+.cr polygon { fill: rgba(246, 239, 233, .08); stroke: rgba(246, 239, 233, .5); stroke-width: .1; animation: shard 1.6s ease-in forwards; transform-box: fill-box; transform-origin: center; }
+@keyframes crack { to { stroke-dashoffset: 0; } }
+@keyframes shard { 0%, 55% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(30px) rotate(25deg); } }
+.cr.fade { animation: crfade 1.7s ease-in forwards; }
+@keyframes crfade { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+.wC { position: absolute; left: 60cqw; top: 26cqh; transform: translate(-50%, -50%); font: italic 900 11cqh/1 var(--loud); text-transform: uppercase; letter-spacing: .04em; color: var(--bone); animation: inC 1.7s ease-out forwards; white-space: nowrap; }
+.wC span { display: block; }
+.wC .a { clip-path: polygon(0 0, 100% 0, 100% 38%, 0 62%); }
+.wC .b { position: absolute; inset: 0; clip-path: polygon(0 62%, 100% 38%, 100% 100%, 0 100%); transform: translate(1.2cqh, .6cqh); color: var(--red2); }
+.wC.sm { font-size: 7cqh; }
+@keyframes inC { 0% { opacity: 0; transform: translate(-50%, -50%) scale(1.5); filter: blur(4px); } 8% { opacity: 1; transform: translate(-50%, -50%); filter: none; } 80% { opacity: 1; } 100% { opacity: 0; } }
+.nC { position: absolute; left: 70cqw; top: 38cqh; font: italic 900 8cqh/1 var(--loud); color: var(--red); text-shadow: 0 0 1.4cqh rgba(215, 16, 44, .5); animation: nC 1.8s ease-in forwards; }
+.nC i { position: absolute; top: 85%; width: .7cqh; background: var(--red); border-radius: 0 0 .4cqh .4cqh; height: 0; animation: drip 1.4s .25s ease-in forwards; }
+.nC.up { color: var(--red2); animation: nUp 1.8s ease-out forwards; } .nC.up i { display: none; }
+@keyframes drip { to { height: var(--h); } }
+@keyframes nC { 0%, 75% { opacity: 1; } 100% { opacity: 0; transform: translateY(2cqh); } }
+@keyframes nUp { 0% { opacity: 0; transform: translateY(4cqh); } 20%, 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(-8cqh); } }
+.lC .foe.down img { transform: translateX(-50%) scaleY(.82) translateY(2cqh) rotate(-4deg); filter: brightness(.55) drop-shadow(0 0 2cqh var(--red)); }
+.thread { position: absolute; z-index: 6; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.thread path { fill: none; stroke: var(--red); stroke-width: .35; stroke-dasharray: 120; stroke-dashoffset: 120; animation: crack .5s ease-out forwards; filter: drop-shadow(0 0 .4px var(--red2)); }
+.thread circle { fill: var(--bone); stroke: var(--crim); stroke-width: .2; opacity: 0; animation: pinIn .2s ease-out forwards; }
+@keyframes pinIn { to { opacity: 1; } }
+.lC .foe.down + .hpb b::after { content: " · pinned"; color: var(--red2); }
+.shake { animation: shake .3s steps(4); }
+@keyframes shake { 25% { transform: translate(.8cqw, -.4cqh); } 50% { transform: translate(-.8cqw, .3cqh); } 75% { transform: translate(.4cqw, .4cqh); } }
+@media (max-width: 720px) {
+  .sol { left: 2cqw; height: 26cqh; bottom: 6cqh; } .foe { left: 62cqw; width: 60cqw; height: 46cqh; } .hpb { left: 62cqw; width: 40cqw; }
+  .wA { left: 20cqw; } .wB { left: 50cqw; } .wC { left: 50cqw; font-size: 8cqh; } .nC { left: 64cqw; }
+  .downA, .dizzy { left: 62cqw; } .dizzy { width: 36cqw; } .log { font-size: 1.7cqh; } .om { font-size: 4cqh; }
+}
+@media (prefers-reduced-motion: reduce) { .dizzy i { animation: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 143 · battle</span>
+  <h1>Weak<span>!</span></h1>
+  <p>What a hit says when it lands: weakness, critical, resist, null, drain or miss, and the Down state a weakness or critical leaves behind. Three looks; press a result to see it.</p>
+</header>
+<main class="wrap">
+  <div class="frame lA" id="F">
+    <div class="stage" id="stage">
+      <i class="bg"></i><i class="floor"></i>
+      <i class="sol" id="sol"></i>
+      <div class="foe" id="foe"><img alt="" src="../../assets/femc/battle/art/shadows/eqx-worn-uniform.webp"></div>
+      <div class="hpb"><b>Worn Uniform</b><i id="hp" style="width:100%"></i></div>
+      <div id="downfx"></div>
+    </div>
+    <div class="log" id="log"></div>
+    <div class="fx" id="fx"></div>
+    <div class="om" id="om">1 More!</div>
+    <i class="flash" id="fl"></i>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cL"><span class="lbl">Look</span>
+    <button type="button" data-v="A" aria-pressed="true">A · Slanted slash</button><button type="button" data-v="B" aria-pressed="false">B · Comic burst</button><button type="button" data-v="C" aria-pressed="false">C · Cracked glass</button></div>
+  <div class="ctrl" id="cR"><span class="lbl">Result</span>
+    <button type="button" data-r="weak">Weak!</button><button type="button" data-r="crit">Critical!</button><button type="button" data-r="resist">Resist</button><button type="button" data-r="null">Null</button><button type="button" data-r="drain">Drain</button><button type="button" data-r="miss">Miss</button>
+    <button type="button" id="up">Stand it up</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <ul>
+      <li><b class="opt">A</b><strong>Slanted slash.</strong> Persona 3 Reload-inspired: the word in heavy italics on the jagged bone bar with the red slash behind, sliding in fast and off to the right; the number under it in bone with an oxblood edge. Down: the Shadow tips over with a slanted "Down" bar.</li>
+      <li><b class="opt">B</b><strong>Comic burst.</strong> Persona 5-inspired: a jagged red burst with halftone dots and an ink outline, the word in fat outlined letters, the number stuck on the corner. Down: the Shadow falls flat with spinning rings over it.</li>
+      <li><b class="opt">C</b><strong>Cracked glass.</strong> Equinox's own: the hit cracks the screen like glass from the point of impact and the word splits along the crack; the number bleeds and drips. Resist barely cracks, Null doesn't crack at all, Drain's number rises back into the Shadow. Down: red thread is stitched over the Shadow and pinned to the floor until it gets up.</li>
+    </ul>
+    <p>Weak and Critical also show "1 More!" and knock the Shadow down; hitting it again while it's down doesn't down it twice.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none (the cracks, bursts and thread are drawn). Optional: a cracked-glass texture in red and bone for C, and a "1 MORE" word-art piece (already on FEMC-BATTLE-ART for Solstice; Equinox would want its own).</p>
+    <p><strong>Code: small to medium.</strong> Every result already arrives in battle.js's hit handler (`e.aff` weak / resist / null / drain, `e.crit`, `e.downed`) and goes to `popup()`; Equinox's battle-ui.js would draw its own popup from the same call and add the down thread on the enemy card's down class. C's cracks are SVG over the battle frame (gone in Performance; no shake in Reduce flashes).</p>
+    <p class="ask"><strong>Questions for Kat:</strong> A, B or C? Should Equinox's thread pin our downed fighters too, or only Shadows? Should a crit crack harder than a weakness, or the same?</p>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), $ = function (id) { return document.getElementById(id); };
+  var RM = matchMedia('(prefers-reduced-motion: reduce)');
+  var PO = '../../assets/femc/battle/art/poses/';
+  var look = 'A', hp = 100, down = false, busy = 0, seed = 7;
+  var R = {
+    weak: { w: 'Weak', n: 64, line: 'Solar\'s Agi hits the Worn Uniform\'s weakness.' },
+    crit: { w: 'Critical', n: 92, line: 'A critical hit from Solar\'s naginata.' },
+    resist: { w: 'Resist', n: 12, sm: 1, line: 'Bufu: the Worn Uniform resists ice.' },
+    'null': { w: 'Null', n: 0, sm: 1, line: 'Zio: the Worn Uniform shrugs it off. No damage.' },
+    drain: { w: 'Drain', n: 30, sm: 1, line: 'Garu: the Worn Uniform drinks it in and heals.' },
+    miss: { w: 'Miss', n: 0, sm: 1, line: 'Solar\'s swing goes wide.' }
+  };
+  function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+  function pose(n) { $('sol').style.backgroundImage = 'url(' + PO + 'solar-' + n + '.webp)'; }
+  function log(t) { $('log').innerHTML = t; }
+  function flash(red) { var f = $('fl'); f.className = 'flash' + (red ? ' red' : ''); void f.offsetWidth; f.classList.add('go'); }
+  function shake() { if (RM.matches) return; var s = $('stage'); s.classList.remove('shake'); void s.offsetWidth; s.classList.add('shake'); }
+  function paintDown() {
+    $('foe').classList.toggle('down', down);
+    var d = $('downfx');
+    if (!down) { d.innerHTML = ''; return; }
+    if (look === 'A') d.innerHTML = '<div class="downA"><span class="pick on"><b>Down</b></span></div>';
+    else if (look === 'B') d.innerHTML = '<div class="dizzy"><i></i><i></i><b>Down!</b></div>';
+    else d.innerHTML = thread();
+  }
+  // C: red thread over the Shadow, pinned to the floor at both sides (viewBox in % of the frame)
+  function thread() {
+    var mob = matchMedia('(max-width: 720px)').matches, cx = mob ? 62 : 58, w = mob ? 22 : 11, top = mob ? 58 : 48, floor = 88;
+    var pins = [[cx - w * 1.4, floor], [cx - w * .5, floor + 2], [cx + w * .6, floor + 2], [cx + w * 1.5, floor]];
+    var tops = [[cx - w * .3, top], [cx + w * .4, top + 6], [cx - w * .5, top + 14], [cx + w * .2, top + 3]];
+    var h = '<svg class="thread" viewBox="0 0 100 100" preserveAspectRatio="none">';
+    pins.forEach(function (p, i) { var q = tops[i], o = tops[(i + 1) % 4];
+      h += '<path style="animation-delay:' + (i * .12) + 's" d="M' + p[0] + ' ' + p[1] + ' Q' + q[0] + ' ' + (q[1] - 4) + ' ' + o[0] + ' ' + o[1] + ' T' + pins[(i + 2) % 4][0] + ' ' + pins[(i + 2) % 4][1] + '"/>'; });
+    pins.forEach(function (p, i) { h += '<circle style="animation-delay:' + (.45 + i * .1) + 's" cx="' + p[0] + '" cy="' + p[1] + '" r=".9"/>'; });
+    return h + '</svg>';
+  }
+  function burst(n) { var s = ''; for (var i = 0; i < n * 2; i++) { var a = i / (n * 2) * Math.PI * 2, r = i % 2 ? 30 : 50 - (i % 4) * 4; s += (50 + Math.cos(a) * r).toFixed(1) + ',' + (50 + Math.sin(a) * r * .8).toFixed(1) + ' '; } return s; }
+  function cracks(cx, cy, k) {
+    var h = '<svg class="cr' + (k ? ' fade' : '') + '" viewBox="0 0 100 100" preserveAspectRatio="none">', n = k ? 4 : 11;
+    for (var i = 0; i < n; i++) {
+      var a = i / n * Math.PI * 2 + rnd() * .5, x = cx, y = cy, d = 'M' + x + ' ' + y, len = k ? 6 + rnd() * 6 : 24 + rnd() * 40;
+      for (var s = 0; s < 5; s++) { x += Math.cos(a + (rnd() - .5) * .6) * len / 5; y += Math.sin(a + (rnd() - .5) * .6) * len / 5 * 1.6; d += ' L' + x.toFixed(1) + ' ' + y.toFixed(1); }
+      h += '<path class="' + (i % 3 ? '' : 'r') + '" style="animation-delay:' + (i * .015) + 's" d="' + d + '"/>';
+    }
+    if (!k) for (var j = 0; j < 7; j++) { var sx = cx + (rnd() - .5) * 30, sy = cy + (rnd() - .5) * 40; h += '<polygon style="animation-delay:' + (j * .05) + 's" points="' + sx + ',' + sy + ' ' + (sx + 3 + rnd() * 4) + ',' + (sy + 1) + ' ' + (sx + 1) + ',' + (sy + 5 + rnd() * 4) + '"/>'; }
+    if (!k) h += '<path d="M' + (cx - 30) + ' ' + (cy + 12) + ' Q' + cx + ' ' + (cy - 4) + ' ' + (cx + 34) + ' ' + (cy - 14) + '"/>';
+    return h + '</svg>';
+  }
+  function popup(r, key) {
+    var fx = $('fx'), n = r.n ? (key === 'drain' ? '+' + r.n : r.n) : '', h = '';
+    if (look === 'A') {
+      h = '<div class="wA ' + (r.sm ? 'sm ' : '') + (key === 'crit' ? 'crit' : '') + '"><span class="pick on"><b>' + r.w + (r.sm ? '' : '!') + '</b></span>' + (n !== '' ? '<span class="n">' + n + '</span>' : '') + '</div>';
+    } else if (look === 'B') {
+      var fill = key === 'weak' || key === 'crit' ? 'var(--red)' : key === 'drain' ? 'var(--crim)' : 'var(--ink)';
+      h = '<div class="wB' + (r.sm ? ' sm' : '') + '"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs><pattern id="ht" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="rgba(10,3,4,.35)"/></pattern></defs>' +
+        '<polygon points="' + burst(r.sm ? 9 : 13) + '" style="fill:' + fill + '" stroke="#0a0304" stroke-width="3" stroke-linejoin="round"/><polygon points="' + burst(r.sm ? 9 : 13) + '" fill="url(#ht)"/>' +
+        '<polygon points="' + burst(r.sm ? 9 : 13) + '" fill="none" stroke="#f6efe9" stroke-width="1.2" transform="translate(50 50) scale(.82) translate(-50 -50)"/></svg>' +
+        '<span class="w">' + r.w + (r.sm ? '' : '!') + '</span>' + (n !== '' ? '<span class="n">' + n + '</span>' : '') + '</div>';
+    } else {
+      var mob = matchMedia('(max-width: 720px)').matches, cx = mob ? 52 : 60, cy = 30;
+      if (key !== 'null' && key !== 'miss') h += cracks(cx, cy, key === 'resist' || key === 'drain');
+      h += '<div class="wC' + (r.sm ? ' sm' : '') + '"><span class="a">' + r.w + '</span><span class="b" aria-hidden="true">' + r.w + '</span></div>';
+      if (n !== '') {
+        var drips = '', digits = String(n).length;
+        for (var i = 0; i < digits; i++) drips += '<i style="left:' + (18 + i * (70 / digits)) + '%;--h:' + (3 + rnd() * 7).toFixed(1) + 'cqh;animation-delay:' + (.25 + rnd() * .4).toFixed(2) + 's"></i>';
+        h += '<div class="nC' + (key === 'drain' ? ' up' : '') + '">' + n + drips + '</div>';
+      }
+    }
+    fx.innerHTML = h;
+  }
+  function hit(key) {
+    var r = R[key], me = ++busy;
+    $('om').classList.remove('on');
+    pose(key === 'crit' || key === 'miss' ? 'pose-2' : 'pose2-0'); $('sol').classList.toggle('lunge', key === 'crit' || key === 'miss');
+    setTimeout(function () {
+      if (me !== busy) return;
+      popup(r, key);
+      var foe = $('foe');
+      foe.classList.remove('hurt', 'heal'); void foe.offsetWidth;
+      if (key === 'drain') { foe.classList.add('heal'); hp = Math.min(100, hp + 20); }
+      else if (r.n) { foe.classList.add('hurt'); hp = Math.max(8, hp - Math.round(r.n / 4)); }
+      $('hp').style.width = hp + '%';
+      var line = r.line;
+      if (key === 'weak' || key === 'crit') {
+        shake(); if (key === 'crit') flash(false); else if (look === 'C') flash(true);
+        if (!down) { down = true; line += ' Down! Solar gets one more turn.'; setTimeout(function () { if (me === busy) $('om').classList.add('on'); }, 500); }
+        else line += ' It\'s already down, so no extra turn this time.';
+        setTimeout(function () { if (me === busy) paintDown(); }, look === 'C' ? 450 : 250);
+      }
+      log(line);
+    }, 220);
+    setTimeout(function () { if (me !== busy) return; pose('pose-0'); $('sol').classList.remove('lunge'); }, 900);
+    setTimeout(function () { if (me !== busy) return; $('fx').innerHTML = ''; $('om').classList.remove('on'); }, 2100);
+  }
+  function stand() { busy++; down = false; hp = 100; $('hp').style.width = '100%'; $('fx').innerHTML = ''; $('om').classList.remove('on'); paintDown(); pose('pose-0'); log('The Worn Uniform stands up again. Pick a result.'); }
+  $('cR').addEventListener('click', function (e) { var b = e.target.closest('[data-r]'); if (b) hit(b.dataset.r); });
+  $('up').addEventListener('click', stand);
+  var g = $('cL');
+  g.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    look = b.dataset.v; F.className = 'frame l' + look; $('fx').innerHTML = ''; paintDown();
+  });
+  pose('pose-0'); log('Pick a result below. Weak and Critical knock the Shadow down.');
+})();
+</script>
+</body>
+</html>

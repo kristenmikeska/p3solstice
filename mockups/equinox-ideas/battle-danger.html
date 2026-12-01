@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Close Call</title>
+<!-- DESIGN MOCKUP ONLY (Nov 30 2026). Demo 147, battle. What the screen does when the party is low and when someone is about to
+     fall. Three looks: A a P3 Reload-style red pulse at the screen edge and a warning tag on the member's panel; B P5-style
+     cracked glass over the screen and heartbeat bars; C Equinox's own: the screen's edges bleed, the stopped clock ticks once per
+     heartbeat, the picture drains toward the Dark Hour's red, and at the last hit point Solar's face cuts in and holds her breath
+     (everything stops for a beat). Inspired by those games, never their art. Art used as itself: Solar's fighter frames
+     (poses/solar-pose-0 / -4), her Equinox faces, Haechan's, Jungwon's and Minji's faces, the clock face, the Well's Stalker,
+     a Well backdrop (bg/eq-well-6). No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.bg { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eq-well-6.webp) center / cover; filter: brightness(.36) saturate(.7); transition: filter 1.2s; }
+.foe { position: absolute; z-index: 3; right: 8cqw; bottom: 22cqh; height: 54cqh; width: auto; filter: drop-shadow(0 0 2cqh rgba(215, 16, 44, .4)); transition: transform .6s; }
+.st-crit .foe { transform: translateX(-4cqw) scale(1.08); }
+.fig { position: absolute; z-index: 5; left: 3cqw; bottom: 10cqh; height: 70cqh; width: auto; filter: drop-shadow(0 0 1.4cqh rgba(0, 0, 0, .8)); }
+.log { position: absolute; z-index: 25; left: 3cqw; top: 3cqh; max-width: 56cqw; padding: .9cqh 1.2cqw; background: rgba(10, 3, 4, .88); border-left: .4cqw solid var(--red); font: 500 2.1cqh/1.3 var(--body); }
+/* the party strip */
+.party { position: absolute; z-index: 12; left: 3cqw; right: 3cqw; bottom: 2.4cqh; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2cqw; }
+.pm { position: relative; display: grid; grid-template-columns: 7cqh 1fr; gap: .2cqh .8cqw; align-items: center; padding: .7cqh .8cqw; background: rgba(10, 3, 4, .9); border-bottom: .4cqh solid var(--clot); transition: border-color .3s, background .3s; }
+.pm .face { grid-row: span 2; width: 7cqh; height: 7cqh; overflow: hidden; position: relative; background: var(--blood); }
+.pm .face img { position: absolute; width: 170%; max-width: none; left: -35%; top: -30%; }
+.pm b { font: italic 900 2.1cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; }
+.pm .hp { display: flex; align-items: center; gap: .6cqw; font: 700 1.9cqh/1 var(--body); color: var(--ash); }
+.pm .hp i { flex: 1; height: .8cqh; background: var(--blood); } .pm .hp i span { display: block; height: 100%; background: var(--red2); transition: width .6s var(--swing); }
+.pm.low { border-bottom-color: var(--red); } .pm.low .hp { color: var(--red2); }
+.pm.crit { background: rgba(90, 6, 18, .92); }
+.tag { position: absolute; left: .6cqw; top: -2.8cqh; padding: .4cqh .7cqw; font: italic 900 1.9cqh/1 var(--loud); letter-spacing: .18em; text-transform: uppercase; display: none; }
+
+/* ── A: red pulse at the edge, a warning tag ── */
+.edgeA { position: absolute; inset: 0; z-index: 20; pointer-events: none; opacity: 0; box-shadow: inset 0 0 6cqh 1cqh rgba(215, 16, 44, .8); transition: opacity .4s; }
+.look-a.st-low .edgeA, .look-a.st-crit .edgeA { opacity: .55; }
+.look-a.st-crit .edgeA { box-shadow: inset 0 0 9cqh 2.4cqh rgba(215, 16, 44, .9); }
+.look-a.beat .edgeA { animation: pulseA var(--beatms, 1000ms) ease-out; }
+@keyframes pulseA { 0% { opacity: 1; } 100% { opacity: .45; } }
+.look-a .pm.low .tag { display: block; background: var(--red); color: var(--ink); clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
+.look-a .pm.crit .tag { background: var(--bone); }
+.look-a.beat .pm.low .tag { animation: tagA var(--beatms, 1000ms) ease-out; }
+@keyframes tagA { 0% { transform: scale(1.15); } 100% { transform: none; } }
+
+/* ── B: cracked glass, heartbeat bars ── */
+.glass { position: absolute; inset: 0; z-index: 21; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity .2s; }
+.glass path { fill: none; stroke: rgba(246, 239, 233, .85); stroke-width: 2; stroke-linecap: round; filter: drop-shadow(0 0 3px rgba(215, 16, 44, .9)); }
+.glass .c2 { opacity: 0; transition: opacity .2s; }
+.look-b.st-low .glass, .look-b.st-crit .glass { opacity: 1; }
+.look-b.st-crit .glass .c2 { opacity: 1; }
+.look-b.st-low .bg, .look-b.st-crit .bg { filter: brightness(.3) saturate(.5) contrast(1.2); }
+.beats { position: absolute; z-index: 22; right: 3cqw; top: 3cqh; display: none; align-items: center; gap: .5cqw; padding: 1cqh 1.2cqw; background: var(--ink); transform: rotate(-3deg); border: .3cqh solid var(--bone); }
+.look-b.st-low .beats, .look-b.st-crit .beats { display: flex; }
+.beats b { margin-right: .6cqw; font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; color: var(--red2); }
+.beats i { width: 1cqw; height: 6cqh; background: var(--red); transform-origin: 50% 100%; transform: scaleY(.15); }
+.look-b.beat .beats i { animation: barB var(--beatms, 1000ms) ease-out var(--d); }
+@keyframes barB { 0% { transform: scaleY(.15); } 12% { transform: scaleY(var(--h)); } 30% { transform: scaleY(.3); } 42% { transform: scaleY(calc(var(--h) * .6)); } 70%, 100% { transform: scaleY(.15); } }
+.look-b .pm.low .tag { display: block; background: var(--ink); color: var(--red2); border: .25cqh solid var(--bone); transform: rotate(-5deg); }
+
+/* ── C: Equinox: bleeding edges, the stopped clock, draining to red ── */
+.drain { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: var(--crim); mix-blend-mode: multiply; opacity: 0; transition: opacity 1.6s; }
+.look-c.st-low .drain { opacity: .45; } .look-c.st-crit .drain { opacity: .75; }
+.look-c.st-low .bg { filter: brightness(.3) sepia(.7) hue-rotate(-30deg) saturate(1.8); }
+.look-c.st-crit .bg { filter: brightness(.22) sepia(1) hue-rotate(-35deg) saturate(3); }
+.look-c.st-low .foe, .look-c.st-crit .foe { filter: brightness(.25) drop-shadow(0 0 2cqh rgba(215, 16, 44, .9)); }
+.bleed { position: absolute; inset: 0; z-index: 20; pointer-events: none; opacity: 0; transition: opacity 1s; }
+.look-c.st-low .bleed, .look-c.st-crit .bleed { opacity: 1; }
+.bleed .rim { position: absolute; inset: 0; box-shadow: inset 0 0 5cqh 1.4cqh rgba(110, 8, 23, .95); transition: box-shadow 1s; }
+.look-c.st-crit .bleed .rim { box-shadow: inset 0 0 12cqh 4cqh rgba(110, 8, 23, .98); }
+.look-c.beat .bleed .rim { animation: throb var(--beatms, 1000ms) ease-out; }
+@keyframes throb { 0% { filter: brightness(1.9); } 100% { filter: none; } }
+.bleed svg { position: absolute; left: 0; top: 0; width: 100%; height: 34cqh; }
+.bleed svg path { fill: #6e0817; transform-origin: 50% 0; transform: scaleY(.25); transition: transform 2.4s cubic-bezier(.3, 0, .2, 1); }
+.look-c.st-low .bleed svg path { transform: scaleY(.6); } .look-c.st-crit .bleed svg path { transform: scaleY(1); }
+.bleed svg.bot { top: auto; bottom: 0; transform: scaleY(-1); height: 16cqh; }
+.clock { position: absolute; z-index: 22; right: 3cqw; top: 3cqh; width: 15cqh; height: 15cqh; opacity: 0; transition: opacity .6s; }
+.look-c.st-low .clock, .look-c.st-crit .clock { opacity: 1; }
+.clock img { width: 100%; height: 100%; border-radius: 50%; box-shadow: 0 0 0 .6cqh var(--crim), 0 0 3cqh rgba(215, 16, 44, .8); filter: sepia(.5) hue-rotate(-30deg) saturate(1.6) brightness(.85); }
+.clock .h { position: absolute; left: 50%; top: 50%; width: .6cqh; height: 6cqh; margin: -6cqh 0 0 -.3cqh; background: var(--red); transform-origin: 50% 100%; transition: transform .14s var(--tick); }
+.clock .h.hr { height: 4cqh; margin-top: -4cqh; width: .9cqh; margin-left: -.45cqh; background: var(--ink); }
+.look-c .pm.low { border-bottom-color: var(--red); box-shadow: inset 0 -2cqh 2cqh -1cqh rgba(215, 16, 44, .5); }
+.look-c .pm.crit .tag { display: block; color: var(--red2); font-style: normal; font-family: var(--body); font-weight: 600; letter-spacing: .3em; }
+/* the held breath */
+.cut { position: absolute; z-index: 30; left: -5cqw; right: -5cqw; top: 30cqh; height: 26cqh; overflow: hidden; pointer-events: none; transform: rotate(-4deg) scaleY(0); background: var(--ink);
+  box-shadow: 0 -.6cqh 0 var(--red), 0 .6cqh 0 var(--red); }
+.cut img { position: absolute; left: 38%; width: 30cqw; top: -18cqh; filter: contrast(1.1); }
+.cut .words { position: absolute; right: 12cqw; top: 50%; transform: translateY(-50%); text-align: right; }
+.cut .words b { display: block; font: italic 900 6cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; color: var(--bone); }
+.cut .words small { display: block; margin-top: .8cqh; font: 600 2.2cqh/1 var(--body); letter-spacing: .3em; text-transform: uppercase; color: var(--red2); }
+.cut .shade { position: absolute; inset: 0; background: linear-gradient(90deg, var(--ink) 30%, transparent 45%, transparent 62%, var(--ink) 75%); }
+.cut.go { animation: cutIn 2.4s var(--swing) forwards; }
+@keyframes cutIn { 0% { transform: rotate(-4deg) scaleY(0); } 10%, 82% { transform: rotate(-4deg) scaleY(1); } 100% { transform: rotate(-4deg) scaleY(0); } }
+.cut.go img { animation: breath 2.4s ease-in-out forwards; }
+@keyframes breath { 0% { transform: scale(1.04); } 15% { transform: scale(1.08) translateY(-.6cqh); } 82% { transform: scale(1.09) translateY(-.6cqh); } 100% { transform: scale(1.04); } }
+.frame.held .grain, .frame.held .vig { animation-play-state: paused; }
+.frame.held .fig, .frame.held .foe, .frame.held .bg { filter: grayscale(.5) brightness(.25); }
+
+@media (max-width: 720px) {
+  .fig { height: 44cqh; bottom: 24cqh; left: -4cqw; } .foe { height: 30cqh; bottom: 30cqh; right: 2cqw; }
+  .party { grid-template-columns: 1fr 1fr; gap: 3.4cqh 2cqw; } .pm { grid-template-columns: 5cqh 1fr; } .pm .face { width: 5cqh; height: 5cqh; } .pm b { font-size: 1.6cqh; } .pm .hp { font-size: 1.4cqh; }
+  .log { font-size: 1.7cqh; max-width: 62cqw; } .clock { width: 9cqh; height: 9cqh; } .clock .h { height: 3.6cqh; margin-top: -3.6cqh; } .clock .h.hr { height: 2.4cqh; margin-top: -2.4cqh; }
+  .beats { top: 12cqh; } .cut img { width: 54cqw; left: 26%; top: -8cqh; } .cut .words { right: 4cqw; } .cut .words b { font-size: 3.6cqh; }
+}
+@media (prefers-reduced-motion: reduce) { .cut.go, .cut.go img { animation: none; } .cut.go { transform: rotate(-4deg) scaleY(1); } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 147 · battle</span>
+  <h1>Close <span>call</span></h1>
+  <p>What the screen does when the party is running low, and when someone is one hit from falling. The P3 Reload red pulse, the P5 cracked glass, and Equinox's own: the edges bleed, the stopped clock ticks with her heartbeat, and at the last hit point Solar holds her breath.</p>
+</header>
+<main class="wrap">
+  <div class="frame look-c st-ok" id="F">
+    <i class="bg"></i>
+    <i class="drain"></i>
+    <img class="foe" src="../../assets/femc/battle/art/shadows/eqx-stalker.webp" alt="">
+    <img class="fig" id="fig" src="../../assets/femc/battle/art/poses/solar-pose-0.webp" alt="">
+    <div class="log" id="log"></div>
+    <div class="party" id="party"></div>
+    <i class="edgeA"></i>
+    <svg class="glass" viewBox="0 0 160 90" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 6 L14 14 L22 30 L19 44 M14 14 L34 12 L48 4 M22 30 L36 34 M0 22 L10 26 L14 40"/>
+      <path d="M160 82 L144 72 L132 74 L120 66 M144 72 L146 56 L156 48 M132 74 L128 90"/>
+      <g class="c2"><path d="M80 40 L62 22 L58 6 M80 40 L104 26 L118 30 M80 40 L96 60 L92 84 M80 40 L58 56 L40 58 M80 40 L74 70 M62 22 L50 26 M104 26 L106 12 M96 60 L112 66 M58 56 L56 70"/>
+        <path d="M75 37 L85 37 L86 44 L77 45Z" style="stroke-width:1.2"/></g>
+    </svg>
+    <div class="beats" id="beats"><b>Pulse</b></div>
+    <div class="bleed" aria-hidden="true">
+      <i class="rim"></i>
+      <svg viewBox="0 0 160 30" preserveAspectRatio="none"><path d="M0 0 H160 V5 Q156 7 154 18 Q152 7 146 6 Q140 7 138 10 Q136 6 128 5 Q121 7 119 24 Q117 7 110 6 Q100 4 96 8 Q93 5 86 6 Q80 8 78 14 Q76 7 70 5 Q62 4 58 6 Q54 8 52 28 Q50 8 44 6 Q36 4 32 9 Q30 5 22 6 Q16 8 14 16 Q12 7 6 5 Q2 4 0 6Z"/></svg>
+      <svg class="bot" viewBox="0 0 160 30" preserveAspectRatio="none"><path d="M0 0 H160 V4 Q150 6 146 12 Q142 5 120 5 Q104 6 100 14 Q96 5 70 5 Q46 6 42 11 Q38 5 18 5 Q8 6 0 4Z"/></svg>
+    </div>
+    <div class="clock" id="clock"><img src="../../assets/femc/equinox/art/clockface.webp" alt=""><i class="h hr" style="transform: rotate(-60deg)"></i><i class="h" id="hand"></i></div>
+    <div class="cut" id="cut"><img src="../../assets/femc/portraits/solar-equinox/serious.webp" alt=""><i class="shade"></i><div class="words"><b>Not yet.</b><small>1 HP · hold on</small></div></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cL"><span class="lbl">Look</span>
+    <button type="button" data-l="a" aria-pressed="false">A · Red pulse</button><button type="button" data-l="b" aria-pressed="false">B · Cracked glass</button><button type="button" data-l="c" aria-pressed="true">C · Bleeding edges</button></div>
+  <div class="ctrl" id="cS"><span class="lbl">Moment</span>
+    <button type="button" data-s="low">Low HP</button><button type="button" data-s="crit">Critical</button><button type="button" data-s="ok">Recover</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <ul>
+      <li><b class="opt">A</b><strong>Red pulse.</strong> P3 Reload-style: the screen's edge glows red in time with a heartbeat and a "Danger" tag sits on the member's panel; critical makes both stronger and faster.</li>
+      <li><b class="opt">B</b><strong>Cracked glass.</strong> P5-style: cracks run in from the corners when the party is low, a big break across the middle at critical, and a strip of heartbeat bars jumps with every beat.</li>
+      <li><b class="opt">C</b><strong>Bleeding edges.</strong> Equinox's own: the top and bottom of the screen bleed down and up, the Well drains toward the Dark Hour's red, and the stopped clock in the corner ticks once per heartbeat (faster at critical). At the last hit point Solar's face cuts in and she holds her breath: the clock, the heartbeat and the grain all stop for a moment.</li>
+    </ul>
+    <p>Low HP: Solar and Haechan under a third. Critical: Solar at 1 HP. Recover clears it.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none (Solar's frames and faces, the clock face). Optional: a red blood-edge overlay painted for the screen's top and bottom (transparent background, drips of different lengths), and a cracked-glass overlay for B.</p>
+    <p><strong>Code: small.</strong> `assets/femc/battle/battle.js` already knows each member's HP after every hit; a class on the battle screen (`low` / `crit`) drives it all in CSS, plus a little heartbeat timer. Equinox's version lives in `assets/femc/equinox/battle-ui.js`; the held breath plays once a fight, the first time Solar reaches 1 HP (an Endure, a survived hit). Reduced motion: no pulses, the red stays still; Reduce flashes: no throb.</p>
+    <p class="ask"><strong>Questions for Kat:</strong> A, B or C? Only for Solar (her falling ends the fight), or for anyone in the party? Should the held breath also happen for Haechan or the others at 1 HP, with their own face?</p>
+  </div>
+</section>
+<script>
+(function () {
+  var P = '../../assets/femc/portraits/';
+  var PARTY = [{ id: 'solar', n: 'Solar', max: 284 }, { id: 'haechan', n: 'Haechan', max: 251 }, { id: 'jungwon', n: 'Jungwon', max: 238 }, { id: 'minji', n: 'Minji', max: 226 }];
+  var HP = { ok: [284, 251, 212, 226], low: [71, 58, 164, 139], crit: [1, 44, 92, 101] };
+  var look = 'c', state = 'ok', beatT = null, holdT = null, tick = 0, held = false;
+  var $ = function (id) { return document.getElementById(id); }, F = $('F');
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function log(t) { $('log').innerHTML = t; }
+  (function bars() { var h = ''; [.5, .9, .6, 1, .4, .8, .55, .95, .45].forEach(function (x, i) { h += '<i style="--h:' + x + ';--d:' + (i * 30) + 'ms"></i>'; }); $('beats').innerHTML += h; })();
+  function paint() {
+    $('party').innerHTML = PARTY.map(function (p, i) {
+      var hp = HP[state][i], f = hp / p.max, cls = f <= .34 ? (hp <= 1 ? ' low crit' : ' low') : '';
+      var tag = hp <= 1 ? (look === 'c' ? '1 HP' : 'Critical') : 'Danger';
+      return '<div class="pm' + cls + '"><span class="tag">' + tag + '</span><span class="face"><img src="' + P + p.id + '-equinox/' + (cls ? 'surprised' : 'serious') + '.webp" alt=""></span><b>' + p.n + '</b>' +
+        '<span class="hp">' + hp + '<i><span style="width:' + (f * 100) + '%"></span></i></span></div>';
+    }).join('');
+    F.className = 'frame look-' + look + ' st-' + state + (held ? ' held' : '');
+    $('fig').src = '../../assets/femc/battle/art/poses/solar-pose-' + (state === 'ok' ? 0 : 4) + '.webp';
+  }
+  function period() { return state === 'crit' ? 640 : 1000; }
+  function beat() {
+    clearTimeout(beatT);
+    if (state === 'ok') return;
+    if (!held) {
+      F.style.setProperty('--beatms', period() + 'ms');
+      F.classList.remove('beat'); void F.offsetWidth; F.classList.add('beat');
+      tick++; $('hand').style.transform = 'rotate(' + (tick * 6) + 'deg)';
+    }
+    beatT = setTimeout(beat, period());
+  }
+  function hold() {
+    if (look !== 'c') return;
+    held = true; F.classList.add('held');
+    var c = $('cut'); c.classList.remove('go'); void c.offsetWidth; c.classList.add('go');
+    clearTimeout(holdT);
+    holdT = setTimeout(function () { held = false; F.classList.remove('held'); c.classList.remove('go'); log('She breathes out. 1 HP. The clock starts again, faster.'); }, 2400);
+  }
+  function set(s) {
+    var was = state; state = s; held = false; clearTimeout(holdT); $('cut').classList.remove('go');
+    paint();
+    if (s === 'ok') { log(was === 'ok' ? 'Everyone’s fine. Push the party low.' : 'Diarahan. Everyone’s back on their feet; the colour comes back.'); clearTimeout(beatT); return; }
+    if (s === 'low') log('The party is low. Solar and Haechan are under a third.' + (look === 'c' ? ' The clock that never moves ticks once with each heartbeat.' : ''));
+    if (s === 'crit') { log(look === 'c' ? 'One hit point.' : 'Solar is at 1 HP. One more hit and the fight is over.'); hold(); }
+    beat();
+  }
+  $('cL').addEventListener('click', function (e) {
+    var t = e.target.closest('[data-l]'); if (!t) return; look = t.dataset.l;
+    this.querySelectorAll('[data-l]').forEach(function (x) { x.setAttribute('aria-pressed', x === t); });
+    paint(); if (state === 'crit') hold();
+  });
+  $('cS').addEventListener('click', function (e) { var t = e.target.closest('[data-s]'); if (t) set(t.dataset.s); });
+  paint(); log('Everyone’s fine. Push the party low.');
+})();
+</script>
+</body>
+</html>

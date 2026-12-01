@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>It Changes</title>
+<!-- DESIGN MOCKUP ONLY (Nov 30 2026). Demo 151, battle. A boss changing phase when its HP drops under half.
+     "Bring it under half" knocks the bar down and plays the change; "Reset" puts it back. Looks: A P3 Reload-style: the
+     screen tints, the boss's name plate re-stamps with "Phase 2" and a new music tag slides in; B P5-style: a cinematic
+     letterbox, the camera pushes in, the boss's line in the black bar; C Equinox's own: the red moon behind the fight is
+     eclipsed, the arena's colour drains to black and red, the boss's name rewrites itself letter by letter (glitching),
+     a clock face behind it jumps its hour hand forward one hour, and it ends with "PHASE" over a big "II" stamped like a
+     clock's hour. Inspired by, never copied from, the Persona games. Art used as itself: a Well Shadow boss
+     (eqx-boss-sower, named by its own art), the Equinox clock face, a Well backdrop (bg/eq-well-7). Sample line and track
+     name only; no story. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.stage { position: absolute; inset: 0; transform-origin: 62% 50%; transition: transform 1.2s var(--swing), filter 1.4s; }
+.bg { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eq-well-7.webp) center / cover; filter: brightness(.4) saturate(.75); transition: filter 1.6s; }
+.moon { position: absolute; z-index: 1; left: 48cqw; top: 6cqh; width: 22cqh; height: 22cqh; border-radius: 50%; background: radial-gradient(circle at 40% 38%, #ff7b72, var(--red) 55%, var(--crim)); box-shadow: 0 0 6cqh rgba(215, 16, 44, .7); transition: box-shadow 1.2s; display: none; }
+.moon .ecl { position: absolute; inset: -1%; border-radius: 50%; background: var(--ink); transform: translate(-120%, -30%); transition: transform 1.3s var(--swing); }
+.lk-C .moon { display: block; }
+.clk { position: absolute; z-index: 2; left: 62cqw; top: 48cqh; width: 64cqh; height: 64cqh; margin: -32cqh; border-radius: 50%; background: url(../../assets/femc/equinox/art/clockface.webp) center / cover; opacity: 0; transition: opacity .8s; }
+.clk::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--red); mix-blend-mode: multiply; opacity: .5; }
+.clk .hh, .clk .mh { position: absolute; left: 50%; bottom: 50%; z-index: 1; transform-origin: 50% 100%; background: var(--ink); border-radius: .3cqh; }
+.clk .hh { width: 1.6cqh; height: 22%; margin-left: -.8cqh; rotate: 330deg; }
+.clk .mh { width: .9cqh; height: 34%; margin-left: -.45cqh; }
+.clk .hh.jump { rotate: 360deg; transition: rotate .35s cubic-bezier(.3, 2.2, .45, 1); }
+.boss { position: absolute; z-index: 4; left: 62cqw; bottom: 6cqh; height: 74cqh; width: auto; transform: translateX(-50%); filter: drop-shadow(0 0 2cqh rgba(215, 16, 44, .35)); transition: filter 1s; }
+.p2 .boss { filter: drop-shadow(0 0 4cqh var(--red)) brightness(.9) contrast(1.15); animation: sway 3s ease-in-out infinite; }
+@keyframes sway { 50% { translate: 0 -1cqh; } }
+.plate { position: absolute; z-index: 10; left: 3cqw; top: 3cqh; width: 44cqw; padding: 1.2cqh 1.4cqw 1.4cqh; background: rgba(10, 3, 4, .9); border-left: .5cqw solid var(--red); }
+.plate .nm { position: relative; font: italic 900 5cqh/1 var(--loud); letter-spacing: .06em; white-space: nowrap; }
+.plate .nm .ph { text-transform: uppercase; }
+.p2 .glitch { color: var(--red2); }
+.plate .nm .ph { display: inline-block; margin-left: 1cqw; padding: .3cqh .8cqw; background: var(--red); color: var(--ink); font-size: 2.4cqh; letter-spacing: .14em; vertical-align: middle; transform: skewX(-12deg); }
+.plate .nm .rn { display: inline-grid; place-items: center; margin-left: 1cqw; width: 4.6cqh; height: 4.6cqh; border-radius: 50%; background: var(--bone); color: var(--ink); box-shadow: 0 0 0 .3cqh var(--red); font: italic 900 2.6cqh/1 Georgia, "Times New Roman", serif; vertical-align: middle; }
+.plate .hp { margin-top: 1cqh; height: 1.4cqh; background: var(--blood); position: relative; }
+.plate .hp i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--red); transition: width .7s var(--swing); }
+.plate .hp::after { content: ""; position: absolute; left: 50%; top: -.5cqh; bottom: -.5cqh; width: .3cqh; background: var(--bone); opacity: .7; }
+.p2 .plate .hp i { background: repeating-linear-gradient(-45deg, var(--red) 0 1cqh, var(--crim) 1cqh 2cqh); }
+.plate.re { animation: restamp .5s var(--tick); }
+@keyframes restamp { 0% { transform: translateX(-60cqw) skewX(-10deg); } 60% { transform: translateX(1.5cqw) skewX(-4deg); } }
+/* A */
+.tint { position: absolute; inset: 0; z-index: 8; background: radial-gradient(ellipse at 60% 50%, rgba(215, 16, 44, .12), rgba(143, 11, 31, .55)); mix-blend-mode: multiply; opacity: 0; transition: opacity 1s; pointer-events: none; }
+.p2.lk-A .tint { opacity: 1; }
+.flash { position: absolute; inset: 0; z-index: 30; background: var(--bone); opacity: 0; pointer-events: none; }
+.flash.go { animation: flash .5s ease-out; } .flash.red { background: var(--red); }
+@keyframes flash { 0% { opacity: .9; } 100% { opacity: 0; } }
+.ghost { position: absolute; z-index: 9; left: -2cqw; top: 36cqh; font: italic 900 24cqh/.8 var(--loud); text-transform: uppercase; color: transparent; -webkit-text-stroke: .3cqh rgba(215, 16, 44, .55); white-space: nowrap; opacity: 0; pointer-events: none; }
+.ghost.go { animation: ghost 1.6s var(--swing) forwards; }
+@keyframes ghost { 0% { opacity: 0; transform: translateX(30cqw); } 25% { opacity: 1; transform: translateX(0); } 100% { opacity: .35; transform: translateX(-8cqw); } }
+.mus { position: absolute; z-index: 12; right: 0; top: 4cqh; display: flex; align-items: center; gap: 1cqw; padding: 1cqh 3cqw 1cqh 2cqw; background: var(--bone); color: var(--ink); clip-path: polygon(6% 0, 100% 0, 100% 100%, 0 100%);
+  font: 600 1.9cqh/1.2 var(--body); transform: translateX(105%); transition: transform .5s var(--spring); }
+.mus b { display: block; font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .06em; text-transform: uppercase; }
+.mus svg { width: 3.6cqh; height: 3.6cqh; flex: none; }
+.mus.on { transform: none; }
+/* B */
+.lb { position: absolute; left: 0; right: 0; z-index: 14; height: 0; background: #000; transition: height .5s var(--swing); }
+.lb.t { top: 0; } .lb.b { bottom: 0; display: flex; align-items: center; justify-content: center; gap: 1.4cqw; }
+.lb.on { height: 15cqh; }
+.lb .who { padding: .5cqh 1cqw; background: var(--red); color: var(--ink); font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; transform: skewX(-10deg); opacity: 0; transition: opacity .3s .4s; }
+.lb .say { font: 500 3cqh/1.2 var(--body); color: var(--bone); opacity: 0; transition: opacity .3s .6s; }
+.lb.on .who, .lb.on .say { opacity: 1; }
+.push { transform: scale(1.14); }
+/* C */
+.drain { position: absolute; inset: 0; z-index: 7; background: var(--red); mix-blend-mode: multiply; opacity: 0; transition: opacity 1.6s; pointer-events: none; }
+.p2.lk-C .bg { filter: grayscale(1) brightness(.32) contrast(1.4); }
+.p2.lk-C .drain { opacity: .62; }
+.p2.lk-C .moon .ecl { transform: translate(6%, -2%); }
+.p2.lk-C .moon { box-shadow: 0 0 1cqh .6cqh var(--red2), 0 0 8cqh 2cqh rgba(215, 16, 44, .8); }
+.lk-C.show .clk { opacity: .7; }
+.glitch { position: relative; display: inline-block; }
+.glitch.on { color: var(--red2); }
+.glitch.on::before, .glitch.on::after { content: attr(data-t); position: absolute; left: 0; top: 0; pointer-events: none; }
+.glitch.on::before { color: var(--bone); clip-path: inset(0 0 55% 0); transform: translate(.5cqw, -.2cqh); opacity: .7; animation: gl1 .25s steps(2) infinite; }
+.glitch.on::after { color: var(--crim); clip-path: inset(60% 0 0 0); transform: translate(-.6cqw, .2cqh); animation: gl1 .3s steps(2) infinite reverse; }
+@keyframes gl1 { 50% { transform: translate(-.4cqw, .1cqh); } }
+.stamp { position: absolute; z-index: 20; left: 50%; top: 50%; width: 34cqh; height: 34cqh; margin: -17cqh; border-radius: 50%; display: grid; place-items: center; align-content: center; background: var(--bone); color: var(--ink);
+  box-shadow: 0 0 0 1cqh var(--ink), 0 0 0 1.4cqh var(--red), 0 0 0 2.6cqh var(--ink), 0 0 8cqh 3cqh rgba(215, 16, 44, .6); opacity: 0; pointer-events: none; }
+.stamp small { font: italic 800 3cqh/1 var(--loud); letter-spacing: .5em; text-transform: uppercase; color: var(--crim); margin-right: -.5em; }
+.stamp b { font: italic 900 15cqh/.9 Georgia, "Times New Roman", serif; letter-spacing: -.04em; }
+.stamp.go { animation: stampIn 2.1s var(--tick) forwards; }
+@keyframes stampIn { 0% { opacity: 0; transform: scale(2.4) rotate(-30deg); } 16% { opacity: 1; transform: scale(.94) rotate(-6deg); } 24% { transform: scale(1) rotate(-6deg); } 80% { opacity: 1; transform: scale(1) rotate(-6deg); } 100% { opacity: 0; transform: scale(.9) rotate(-6deg); } }
+.shake { animation: shake .4s steps(5); }
+@keyframes shake { 20% { translate: 1cqw 0; } 40% { translate: -1cqw .5cqh; } 60% { translate: .6cqw -.4cqh; } 80% { translate: -.4cqw 0; } }
+.big { position: absolute; z-index: 20; left: 50%; top: 46%; transform: translate(-50%, -50%) rotate(-6deg); padding: 1cqh 3cqw; background: var(--red); color: var(--ink); font: italic 900 10cqh/1 var(--loud); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; opacity: 0; pointer-events: none; }
+.big.go { animation: big 1.5s var(--spring) forwards; }
+@keyframes big { 0% { opacity: 0; transform: translate(-50%, -50%) rotate(-6deg) scale(1.8); } 18%, 75% { opacity: 1; transform: translate(-50%, -50%) rotate(-6deg) scale(1); } 100% { opacity: 0; } }
+@media (max-width: 720px) {
+  .boss { left: 50cqw; height: 46cqh; bottom: 14cqh; } .clk { left: 50cqw; top: 58cqh; width: 46cqh; height: 46cqh; margin: -23cqh; } .moon { left: 56cqw; top: 16cqh; width: 14cqh; height: 14cqh; }
+  .plate { width: 90cqw; } .plate .nm { font-size: 3.4cqh; } .mus { top: 15cqh; } .stamp { width: 24cqh; height: 24cqh; margin: -12cqh; } .stamp b { font-size: 10cqh; } .lb.on { height: 12cqh; } .lb .say { font-size: 2cqh; } .big { font-size: 6cqh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .frame .stamp.go, .frame .big.go, .frame .ghost.go { animation: rmF 2s linear forwards !important; }
+  .frame .shake, .p2 .boss { animation: none !important; }
+  .push { transform: none; }
+  .glitch.on::before, .glitch.on::after { display: none; }
+}
+@keyframes rmF { 0% { opacity: 0; } 15% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 151 · battle</span>
+  <h1>It <span>changes</span></h1>
+  <p>A boss drops under half its HP and turns into something worse. The moment the fight tells you the rules just changed.</p>
+</header>
+<main class="wrap">
+  <div class="frame lk-C" id="F">
+    <div class="stage" id="stage">
+      <i class="bg"></i>
+      <div class="moon" aria-hidden="true"><i class="ecl"></i></div>
+      <div class="clk" aria-hidden="true"><i class="mh"></i><i class="hh" id="hh"></i></div>
+      <img class="boss" alt="" src="../../assets/femc/battle/art/shadows/eqx-boss-sower.webp">
+    </div>
+    <i class="drain"></i><i class="tint"></i>
+    <span class="ghost" id="ghost">Phase 2</span>
+    <div class="plate" id="plate"><div class="nm" id="nm"></div><div class="hp"><i id="hp"></i></div></div>
+    <div class="mus" id="mus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18 V5 L20 3 V16" stroke="currentColor" stroke-width="2.2" fill="none"/><circle cx="6.5" cy="18" r="2.8" fill="currentColor"/><circle cx="17.5" cy="16" r="2.8" fill="currentColor"/></svg><span><b>Sample Track II</b>Now playing</span></div>
+    <div class="lb t" id="lbt"></div><div class="lb b" id="lbb"><span class="who">The Sower</span><span class="say">“Still here? Then I’ll stop being gentle.”</span></div>
+    <div class="stamp" id="stamp"><small>Phase</small><b>II</b></div>
+    <div class="big" id="big"></div>
+    <i class="flash" id="fl"></i>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cL"><span class="lbl">Look</span>
+    <button type="button" data-v="A" aria-pressed="false">A · Re-stamp (P3R)</button><button type="button" data-v="B" aria-pressed="false">B · Letterbox (P5)</button><button type="button" data-v="C" aria-pressed="true">C · The hour turns (Equinox)</button></div>
+  <div class="ctrl"><span class="lbl">Fight</span>
+    <button type="button" id="go">Bring it under half</button><button type="button" id="reset">Reset</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <ul>
+      <li><b class="opt">A</b><strong>Re-stamp.</strong> A flash, the screen tints oxblood, "PHASE 2" sweeps across as a ghost word, the boss's name plate slams back in with a Phase 2 tag and a striped bar, and a new music tag slides in on the right.</li>
+      <li><b class="opt">B</b><strong>Letterbox.</strong> Black bars close in, the camera pushes in on the boss and it says one line in the bottom bar; the bars open again on a red CHANGE! splash.</li>
+      <li><b class="opt">C</b><strong>The hour turns.</strong> The red moon behind the fight is eclipsed to a ring of red light, the arena drains to black and red, a clock face rises behind the boss and its hour hand jumps forward one hour (XI to XII), the boss's name rewrites itself letter by letter, glitching, and "PHASE" over a big "II" is stamped in the middle like an hour on the dial. The plate keeps a small II after.</li>
+    </ul>
+    <p>The line, track name and boss name are samples (the boss is the art's own name).</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none needed (the clock face, a Well backdrop and the boss's own art). Optional: a phase-2 version of a boss's art (or a tinted pose), and a red moon painted into the Well backdrop that C can eclipse.</p>
+    <p><strong>Code: medium.</strong> engine.js already has <code>phases</code> on a boss (the Zenith's superboss reads them at the start of its turn); a phase change would send an event that battle.js plays like its big word, with the music swap through the existing track switch. Equinox's look would hang off that event in <code>assets/femc/equinox/battle-ui.js</code>. Reduced motion: no shake, push or glitch; the stamp fades in and out.</p>
+    <p class="ask"><strong>Questions for Kat:</strong> A, B or C? Should every boss get a second phase, or only the big ones? Should C's clock carry the boss's own hour (II, III…) so a three-phase boss ends on III?</p>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), $ = function (id) { return document.getElementById(id); };
+  var RM = matchMedia('(prefers-reduced-motion: reduce)');
+  var look = 'C', busy = false, timers = [], NAME1 = 'The Sower', NAME2 = 'THE SOWER';
+  var GL = '#%&$@!?/\\<>[]{}=+*0123456789';
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function restart(el, c) { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); }
+  function name(t, extra) { $('nm').innerHTML = '<span class="glitch" id="gn" data-t="' + t + '">' + t + '</span>' + (extra || ''); }
+  function hp(w) { $('hp').style.width = w + '%'; }
+  function reset() {
+    timers.forEach(clearTimeout); timers = []; busy = false;
+    F.className = 'frame lk-' + look; $('stage').classList.remove('push');
+    ['mus', 'lbt', 'lbb'].forEach(function (id) { $(id).classList.remove('on'); });
+    ['stamp', 'big', 'ghost', 'plate'].forEach(function (id) { $(id).className = id === 'plate' ? 'plate' : id; });
+    var h = $('hh'); h.classList.remove('jump'); h.style.rotate = '';
+    name(NAME1); hp(72); $('go').disabled = false;
+  }
+  function rewrite(from, to, done) {
+    var gn = $('gn'); gn.classList.add('on');
+    var n = Math.max(from.length, to.length), i = 0;
+    if (RM.matches) { gn.textContent = to; gn.dataset.t = to; done(); return; }
+    (function step() {
+      var s = '';
+      for (var j = 0; j < n; j++) s += j < i ? (to[j] || '') : j === i ? GL[Math.floor(Math.random() * GL.length)] : (from[j] || '');
+      gn.textContent = s; gn.dataset.t = s;
+      if (Math.random() < .7) i++;
+      if (i <= n) later(step, 70); else { gn.textContent = to; gn.dataset.t = to; done(); }
+    })();
+  }
+  function play() {
+    if (busy) return; busy = true; $('go').disabled = true;
+    hp(46);
+    later(function () {
+      F.classList.add('p2');
+      if (look === 'A') {
+        restart($('fl'), 'go'); restart($('ghost'), 'go');
+        later(function () { name(NAME2, '<span class="ph">Phase 2</span>'); restart($('plate'), 're'); }, 500);
+        later(function () { $('mus').classList.add('on'); }, 1100);
+        later(function () { busy = false; }, 1800);
+      } else if (look === 'B') {
+        $('lbt').classList.add('on'); $('lbb').classList.add('on'); $('stage').classList.add('push');
+        later(function () { $('lbt').classList.remove('on'); $('lbb').classList.remove('on'); $('stage').classList.remove('push'); }, 3000);
+        later(function () { $('big').textContent = 'Change!'; restart($('big'), 'go'); $('fl').className = 'flash red'; restart($('fl'), 'go'); name(NAME2, '<span class="ph">Phase 2</span>'); }, 3400);
+        later(function () { busy = false; }, 4600);
+      } else {
+        F.classList.add('show');
+        later(function () { var h = $('hh'); h.classList.add('jump'); if (!RM.matches) restart(F, 'shake'); }, 1300);
+        later(function () { rewrite(NAME1, NAME2, function () {
+          later(function () { $('fl').className = 'flash red'; restart($('fl'), 'go'); restart($('stamp'), 'go'); }, 200);
+          later(function () { F.classList.remove('show'); $('gn').classList.remove('on'); name(NAME2, '<span class="rn">II</span>'); busy = false; }, 2400);
+        }); }, 1700);
+      }
+    }, 750);
+  }
+  $('go').addEventListener('click', play);
+  $('reset').addEventListener('click', reset);
+  $('cL').addEventListener('click', function (e) {
+    var t = e.target.closest('[data-v]'); if (!t) return; look = t.dataset.v;
+    this.querySelectorAll('[data-v]').forEach(function (x) { x.setAttribute('aria-pressed', x === t); });
+    reset();
+  });
+  reset();
+})();
+</script>
+</body>
+</html>
