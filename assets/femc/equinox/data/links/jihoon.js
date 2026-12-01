@@ -120,7 +120,7 @@
         ] }
       ] },
       { n: "He drove. She stood beside him and watched the claw swing out over the pile, shivering on its wire, and settle, and drop, and close round the white dog's head with every appearance of commitment, and lift it two inches, and let it go, with the gentle regret of a claw that had never meant it." },
-      { s: 'jihoon', f: 'serious', t: "See? *See?* It touched him. It had him. That machine has a cruel heart." },
+      { s: 'jihoon', f: 'serious', t: "See? {^*See?*^} It touched him. It had him. That machine has a cruel heart." },
       { s: 'jihoon', f: 'neutral', t: "Okay. Okay. Your turn. You've got the luck. You were born with the luck. I've watched you win things at festivals since we were four. It's disgusting." },
       { n: "He didn't move away from the joystick when she took it. He moved behind her. She felt it before she understood it: the warmth of him at her back, his chest an inch from her shoulders, his hand coming down over hers on the stick, his chin by her ear. The glass in front of them gave it all back to her, dim, overlaid on the pile of plush: the two of them in the reflection, standing like that, his face beside hers, watching her, not the claw." },
       { s: 'jihoon', f: 'neutral', t: "Left. Little more. Little more. Stop. No, that's a lie, keep going. There." },
@@ -1034,7 +1034,7 @@
       ] },
       { ifCount: { of: ['eqx-jihoon-roof', 'eqx-jihoon-booth-kiss', 'eqx-jihoon-canal-kiss', 'eqx-jihoon-dark-kiss', 'eqx-jihoon-room'], min: 1 }, then: [
         { n: "He kissed her on the steps. Not the way he did in arcades and booths, like he was getting away with something. Slowly, and cold, his mouth cold and then not, his hand coming up to the side of her face and staying there while the lanterns hummed over them, and when she shivered he unzipped his jacket without stopping and pulled her hands inside it, flat against his ribs through his shirt, where he was warm, where his heart was going much faster than the rest of him was letting on." },
-        { s: 'jihoon', f: 'flustered', t: "...Your hands are like ice. That's assault. I'm reporting you to the shrine." },
+        { s: 'jihoon', f: 'flustered', t: "...Your hands are {~like ice~}. That's assault. I'm reporting you to the shrine." },
         { n: "He didn't let go of them. He held them there against his ribs inside his jacket with his own hands over the outside, and Nana Two looked up at the two of them from the zip with his stitched face that had never done anything wrong in his life." }
       ], else: [
         { n: "He took her hand off her knee and put it in his jacket pocket with his, the empty pocket or the other one, and held it there, and didn't say anything about it, which for Park Jihoon was a speech." }

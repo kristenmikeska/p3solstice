@@ -221,7 +221,7 @@
       { n: "Then the red came." },
       { n: "It came the way it always came, up out of everything at once, but here it came up out of the water first, as if the harbor had been full of it all along and only now let it show. The lamps died. The gulls on the posts didn't fall; they stopped, mid-shift, wings half-open, and stayed there like gulls on a postcard. The moon came up over the island huge and swollen and the color of meat, and the water stopped." },
       { n: "It didn't slow. It stopped. Halfway down the mud, all along the harbor, the edge of the retreating tide simply stood still, and kept standing, a sharp straight line of water as high as a step, with its face toward them, smooth as glass. No ripple. No sound. The whole of the harbor held in one breath, and the red moon lying in it, perfectly, not even trembling." },
-      { s: 'yunjin', f: 'serious', t: "...See. See. I'm not crazy. Tell me you see it." },
+      { s: 'yunjin', f: 'serious', t: "{~...See. See.~} I'm not crazy. Tell me you see it." },
       { s: 'solar', f: 'serious', t: "I see it." },
       { n: "They went down the slipway. Yunjin went first and Solar didn't stop her, and then didn't let go, and they went down together, step by step, in the red, onto the wet concrete at the bottom where the mud began, until they were standing a few meters from the edge of it. From the wall of water. Close enough to see into it." },
       { n: "It wasn't showing the harbor." },

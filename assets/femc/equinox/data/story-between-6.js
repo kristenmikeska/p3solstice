@@ -285,7 +285,7 @@
     { s: 'solar', f: 'neutral', t: "I wasn't going to." },
     { s: 'haechan', f: 'neutral', t: "I know. I'm saying it for me. If anybody says it out loud I'm going to go down that street after her in a borrowed suit and do something really, really stupid at a funeral. So don't." },
     { n: "His hands were shaking. He put them between his knees. She put one of hers on top of both of his and pressed, the way you'd press on a cut." },
-    { s: 'haechan', f: 'neutral', t: "...*Now you know how it ends.* You heard that. Tell me you heard that, so I'm not crazy." },
+    { s: 'haechan', f: 'neutral', t: "...{%*Now you know how it ends.*%} You heard that. Tell me you heard that, so I'm not crazy." },
     { s: 'solar', f: 'neutral', t: "I heard it." },
     { s: 'haechan', f: 'sad', t: "Yeah. Okay. Okay. Then I'm not crazy." },
     { n: "He didn't sound like that helped. They sat on the step till the lanterns went out, and then a little longer, and walked home the long way, by the station, so as not to go anywhere near the river." }

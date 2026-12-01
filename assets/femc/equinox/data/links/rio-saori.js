@@ -784,7 +784,7 @@
       { n: "The beach below Seaside Park in November was the color of a pencil drawing. Gray sand, gray water, gray sky with the light coming through it in one pale patch over the bay like a thumbprint, and the wind straight off the sea, so cold it made your teeth ache. The lifeguard chair stood empty at the top of the sand with its ladder chained. A long ragged tide line ran the whole length of the beach, weed and broken shells and a single child's sandal, and past it the water came in low and flat and tired and went out again." },
       { n: "There was nobody. A man with a metal detector at the far end, very small. A vending machine on the sea wall still selling cold drinks, humming, lit." },
       { n: "Rio took her shoes off. She took her socks off and stuffed them in her shoes and rolled her tracksuit to the knee and walked straight down the sand into the sea, ankle-deep, and stood there, and screamed. Not words. Just a scream, at the bay, long and furious and delighted, and then turned round with her face bright red and her arms out." },
-      { s: 'rio', f: 'happy', t: "IT'S SO COLD. IT'S SO COLD. I CAN'T FEEL MY LIFE." },
+      { s: 'rio', f: 'happy', t: "{~IT'S SO COLD. IT'S SO COLD.~} I CAN'T FEEL MY LIFE." },
       { s: 'saori', f: 'happy', t: "Writing it down. *Rio went in. Screamed.* With the time." },
       { n: "Saori didn't go in. She found a stick of driftwood and walked up above the tide line, where the sand was dry and pale, and wrote in it in big careful letters, the way she wrote on the board at the library, three names in a row." },
       { n: "*RIO. SOLAR. SAORI.*" },

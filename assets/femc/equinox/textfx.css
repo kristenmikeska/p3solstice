@@ -1,0 +1,37 @@
+/* Persona 3: Equinox · text effects in the dialogue box (Kat, Nov 30 2026: demo 124, "A · Subtle", "that would bring so much
+   life to the game"). game/scene.js sayFx builds a marked line's letters as .gs-ch inside .gs-fx.gs-fx-<mark> (words as
+   .gs-w) and adds .in as each is typed. Marks in the data: {~shake~} {.whisper.} {!red!} {_slow_} {%glitch%} {^LOUD^}, and
+   {|} = a held pause. Kept small: moves of a few hundredths of an em, readable at a glance. Reduced motion and html.eqx-still:
+   colour and size only, nothing moves. */
+.gs-fx .gs-w { display: inline-block; white-space: nowrap; }
+.gs-fx .gs-ch { display: inline-block; white-space: pre; }
+
+/* shake: fear, cold, laughing too hard */
+.gs-fx-shake .gs-ch.in { animation: eqx-tx-shake .12s steps(2) infinite; animation-delay: calc(var(--i, 0) * -17ms); }
+@keyframes eqx-tx-shake { 0% { transform: translate(.05em, -.035em); } 100% { transform: translate(-.05em, .04em); } }
+.gs-fx-shake .gs-ch:nth-child(2n).in { animation-direction: reverse; }
+
+/* whisper: small, grey, fades in */
+.gs-fx-whisper { font-size: .84em; color: #b9a8a6; letter-spacing: .03em; }
+.gs-fx-whisper .gs-ch.in { animation: eqx-tx-fade .6s ease-out both; }
+@keyframes eqx-tx-fade { from { opacity: 0; } }
+
+/* red: glows and breathes */
+.gs-fx-red { color: #ff5a5f; }
+.gs-fx-red .gs-ch.in { text-shadow: 0 0 .35em rgba(215, 16, 44, .85); animation: eqx-tx-pulse 1.8s ease-in-out infinite; }
+@keyframes eqx-tx-pulse { 50% { text-shadow: 0 0 .1em rgba(215, 16, 44, .5); } }
+
+/* slow: typed with weight (the timing is scene.js's); a touch heavier */
+.gs-fx-slow { font-weight: 700; letter-spacing: .02em; }
+
+/* glitch: now and then a letter jumps and flashes red */
+.gs-fx-glitch .gs-ch.in { animation: eqx-tx-glitch 2.4s steps(1) infinite; animation-delay: calc(var(--gk, 0) * -2.4s); }
+@keyframes eqx-tx-glitch { 0%, 88% { transform: none; color: inherit; } 90% { transform: translateX(.08em); color: #ff5a5f; } 94% { transform: translateX(-.06em); color: inherit; } 97% { transform: none; } }
+
+/* loud: a word slams in big */
+.gs-fx-loud { font-style: italic; font-weight: 900; font-size: 1.32em; line-height: 1; text-transform: uppercase; letter-spacing: .01em; }
+.gs-fx-loud .gs-ch.in { animation: eqx-tx-pop .28s cubic-bezier(.2, 1.5, .4, 1) both; }
+@keyframes eqx-tx-pop { from { transform: scale(1.9); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) { .gs-fx .gs-ch.in { animation: none !important; } }
+html.eqx-still .gs-fx .gs-ch.in { animation: none !important; }

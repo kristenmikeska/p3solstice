@@ -88,7 +88,16 @@ window.FemcScene = (() => {
       if (s.em) { const e = document.createElement('em'); e.textContent = piece; el.append(e); } else el.append(piece);
     }
   }
-  const plain = text => String(text).replace(/\*([^*]+)\*/g, '$1');
+  // Text effects (Kat, Nov 30, demo 124 "A · Subtle"): marks a writer can put in a line, used sparingly. {~shake~}, {.whisper.},
+  // {!red!}, {_slow_}, {%glitch%}, {^LOUD^}, and {|} = a held pause. A line with none of them types exactly as before (the
+  // old path below); a marked line builds every letter once (hidden) and reveals them one by one (sayFx), so the moves never
+  // restart. The looks live in CSS (.gs-fx-*; Equinox's in equinox/textfx.css; a page without it shows plain words).
+  // Reduced motion / skip / text speed 0: all at once, colour and size only.
+  const FX_RE = /\{([~.!_%^])([^{}]*?)\1\}|\{\|\}/g;
+  const FX_K = { '~': 'shake', '.': 'whisper', '!': 'red', '_': 'slow', '%': 'glitch', '^': 'loud' };
+  const hasFx = text => /\{([~.!_%^])[^{}]*?\1\}|\{\|\}/.test(String(text));
+  const stripFx = text => String(text).replace(FX_RE, (m, k, t) => k ? t : '');
+  const plain = text => stripFx(String(text)).replace(/\*([^*]+)\*/g, '$1');
 
   /* ── Music for scenes and screens ──
      set(mood): the P3 track for a mood (places.js `music`). A mood is a file (it loops) or a pool: a pool rotates (the
@@ -343,7 +352,51 @@ window.FemcScene = (() => {
       const apply = () => { img.style.setProperty('--ps', G.scale(who)); img.style.setProperty('--pd', (window.FEMC_PORTRAIT_DROP || {})[String(who).toLowerCase()] || 0); place(img, src); if (src) { img.src = src; img.hidden = false; } else img.hidden = true; img.alt = G.name(who); img.classList.remove('swap', 'dim'); };
       if (swap && !reduced.matches) { img.classList.add('swap'); setTimeout(apply, 180); } else apply();
     }
+    // A marked line (hasFx): every letter is a span made once; typing adds .in. Pauses hold; slow letters take 5x, whispers 1.6x.
+    function sayFx(text, done) {
+      el.classList.remove('ready');
+      textEl.replaceChildren();
+      const q = [];
+      let last = 0;
+      const put = (str, fx, host) => segments(str).forEach(sg => {
+        let h = host;
+        if (sg.em) { const e = document.createElement('em'); h.append(e); h = e; }
+        let word = null; // inside a mark, each word is one unbreakable box (its letters are inline-blocks that move)
+        for (const c of sg.t) {
+          const sp = document.createElement('span'); sp.className = 'gs-ch'; sp.textContent = c; sp.style.opacity = '0';
+          if (fx === 'glitch') sp.style.setProperty('--gk', (q.length * 37) % 100 / 100);
+          if (fx && c !== ' ') { if (!word) { word = document.createElement('span'); word.className = 'gs-w'; h.append(word); } word.append(sp); }
+          else { word = null; h.append(sp); }
+          q.push({ el: sp, c, fx });
+        }
+      });
+      const src = G.sub(text);
+      src.replace(FX_RE, (m, k, t, at) => {
+        if (at > last) put(src.slice(last, at), '', textEl);
+        if (k) { const w = document.createElement('span'); w.className = `gs-fx gs-fx-${FX_K[k]}`; textEl.append(w); put(t, FX_K[k], w); }
+        else q.push({ pause: true });
+        last = at + m.length; return m;
+      });
+      if (last < src.length) put(src.slice(last), '', textEl);
+      const show = sp => { sp.style.opacity = ''; sp.classList.add('in'); };
+      const finish = () => { clearTimeout(typing); typing = null; q.forEach(x => x.el && show(x.el)); el.classList.add('ready'); waiting = done; };
+      const speed = G.textDelay();
+      if (reduced.matches || skipping || speed <= 0) return finish();
+      let i = 0, n = 0;
+      const step = () => {
+        const x = q[i++];
+        if (!x) return finish();
+        if (x.pause) { typing = setTimeout(step, Math.max(420, speed * 18)); return; }
+        show(x.el);
+        if (++n % 3 === 1 && x.c !== ' ') G.sfx('femc-text');
+        const k = x.fx === 'slow' ? 5 : x.fx === 'whisper' ? 1.6 : 1;
+        typing = setTimeout(step, ('.!?'.includes(x.c) ? speed * 6 : speed) * k);
+      };
+      typing = setTimeout(step, 30);
+      waiting = () => finish();
+    }
     function say(text, done) {
+      if (hasFx(text)) return sayFx(text, done);
       const segs = segments(G.sub(text)); const full = segs.reduce((n, s) => n + s.t.length, 0); let i = 0;
       el.classList.remove('ready');
       const finish = () => { clearTimeout(typing); typing = null; paintText(textEl, segs, full); el.classList.add('ready'); waiting = done; };

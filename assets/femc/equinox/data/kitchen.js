@@ -195,7 +195,7 @@
         { choose: [
           { t: "(Turn the tap off and dry her hands in a towel, gently.)", notes: 1, then: [
             { n: "She let Solar do it. Her hands were raw and shaking and the red was still in every line of them, and Solar held them in the towel and didn't look at the red, only at her." },
-            { s: 'yunjin', f: 'neutral', t: "...Okay. Okay. I'll stop. I'll stop for tonight." }
+            { s: 'yunjin', f: 'neutral', t: "...Okay.{|} Okay.{|} I'll stop. I'll stop for tonight." }
           ] },
           { t: "Then leave it. Let it be there. I'll hold them anyway.", then: [
             { n: "Yunjin looked at her for a long time. Then she held both red hands out, palms up, and Solar took them, grit and all, and held them until the clock stopped." }

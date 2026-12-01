@@ -439,7 +439,7 @@
       ] },
       { place: 'Paulownia Mall · Karaoke', time: 'Night', bg: 'paulownia-karaoke', music: 'joy', soft: true },
       { n: "They crawled out. Sunoo's knees had carpet marks on them. Jaemin's hair was full of static. He stood in the middle of the booth and looked at the table for ten, and the screen, and the remote with its yellow sticky note still on it from August, *NO UNTITLED SONGS*, and picked the remote up." },
-      { s: 'jaemin', f: 'neutral', t: "Okay. I'm going to do something. Nobody laugh." },
+      { s: 'jaemin', f: 'neutral', t: "Okay.{|} I'm going to do something.{|} Nobody laugh." },
       { n: "He scrolled. Not fast, not the way he usually scrolled, for the funniest thing, the thing that would get the room. Slowly. He went past all of the funny ones. He went past the ballad from July. He stopped on a song she didn't know, something old, a man and a guitar, and the title came up on the screen, and he stood there with the microphone in one hand and the remote in the other, and didn't pitch it." },
       { s: 'jaemin', f: 'neutral', t: "...This is the one I actually like. Not for anybody. I've never put it on at a party. It'd kill a party. It's my car song. When I drive home for break. It's very boring." },
       { n: "He sang it. Not well. Not badly. Not funny at all. He sang it the way people sing alone in a car, quietly, looking at nothing, slightly flat on the high note, and Sunoo sat on the table in his socks among the lunch boxes with his chin on his knees and listened without singing along, which on Sunoo was the loudest sound Solar had ever heard him make." },

@@ -867,7 +867,7 @@
       { s: 'chenle', f: 'surprised', t: "...Uh. Okay. The floor just went quiet on our map. Like, quiet quiet. Fuuka's crying a bit. Good crying. I think. Sakura. What did you do." },
       { s: 'sakura', f: 'neutral', t: "Nothing. I described it." },
       { n: "She stopped the tape. Her hand was shaking. She looked at it, at her own hand shaking round the dictaphone, the way she'd look at a tell on somebody else." },
-      { s: 'sakura', f: 'neutral', t: "...New tendency. Shaking hands. Add it to the sheet." },
+      { s: 'sakura', f: 'neutral', t: "...New tendency. {~Shaking hands.~} Add it to the sheet." },
       { n: "Yunjin put an arm round her from one side. Solar put an arm round her from the other. And they stood in the booth like that, three of them in a row at the long window, over the empty house, and none of them said anything, and after a while Sakura laughed, once, wet." },
       { s: 'sakura', f: 'neutral', t: "We look like a panel. Three casters at the desk before the final. All we need's matching jackets." },
       { s: 'yunjin', f: 'neutral', t: "We've had matching jackets. Somewhere. I keep seeing them. Don't ask me where." },

@@ -228,7 +228,7 @@
       { n: "They took the long way back, down the dorm's own street toward the river, because Elizabeth wanted to see *a lot of doors in a row, like a library*. The street was quiet in the late afternoon. Tidy houses behind low walls, gates and steps and front doors in a row, a cat on a wall, someone's washing out." },
       { n: "At the third house from the bottom Elizabeth stopped." },
       { n: "It was nothing. An ordinary house. A little gray two-storey with a wooden door painted dark green, a mat, a plant in a pot going yellow at the edges. The curtains were drawn, upstairs and down, in the middle of the afternoon." },
-      { s: 'elizabeth', f: 'serious', t: "This one's been knocked on." },
+      { s: 'elizabeth', f: 'serious', t: "{.This one's been knocked on..}" },
       { s: 'solar', f: 'surprised', t: "...How do you know?" },
       { s: 'elizabeth', f: 'serious', t: "Doors keep it. I told you. In the wood." },
       { s: 'elizabeth', f: 'serious', t: "Somebody stood here a long time. Very still. Being very polite. Knocking, and waiting, and knocking. Twice, and waiting, and twice. Not to get in. Just to be heard knocking." },
@@ -772,7 +772,7 @@
         { t: "Elizabeth. The mothers. Their pages.", notes: 3, flag: 'eqx-eliz-pages-open', then: [
           { n: "Elizabeth stood up. Slowly. She opened the book, there, in the wind, on the bridge, holding the pages down with the flat of her hand so they wouldn't go, and turned to three pages she didn't have to look for: a woman with a tortoiseshell clip in her hair, a woman with a ring on her right hand, a woman with a laugh you could see even in a photograph." },
           { n: "The threads were still there. Gold, running off the bottom of each page and away, south, down toward the water, toward the city, toward something. And taut. Tight as fishing line. Trembling." },
-          { s: 'elizabeth', f: 'serious', t: "Their pages haven't closed. They're open. Something's still writing on them." },
+          { s: 'elizabeth', f: 'serious', t: "Their pages haven't closed. They're open. {%Something's still writing on them.%}" },
           { s: 'elizabeth', f: 'serious', t: "...That's all I know. I won't say more than I know. I said more than I knew to someone once, and I—" },
           { n: "She stopped. She closed the book on the three pages, gently, so the threads lay along the edge and didn't catch, and held it shut with both arms." },
           { s: 'elizabeth', f: 'neutral', t: "They're open. Tell their families that, if you think it will help. I don't know if it will. I've never known what helps." }

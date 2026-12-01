@@ -476,7 +476,7 @@
       { n: "She lifted her left hand to tuck a strand of hair behind her ear, a gesture she'd taken from Hyein sometime in May and never given back, and as her fingers closed there was a sound." },
       { n: "Very small. Under the wind, under the faint refrigerator hum she always made, under the monorail crossing the bay. A dry little whisper. Like a page being turned in another room." },
       { n: "Solar knew it. It took her a second, and then she knew it the way you know a song from its first two notes, and the skin on her arms went tight all the way up. The old hand. The hand that had held the rail on the twenty-seventh of July, last year, that was in a drawer in a building on the other side of the bay in a year that wasn't this one; it had made that sound every time it closed, and she'd never once noticed it until it was gone." },
-      { s: 'aigis', f: 'neutral', t: "You heard it." },
+      { s: 'aigis', f: 'neutral', t: "{.You heard it..}" },
       { s: 'aigis', f: 'neutral', t: "It began on the ninth of June. The left wrist. When I close the hand. It is not the old hand; the old hand is in a drawer. This one has learned the old one's sound. I do not know how. I did not teach it." },
       { s: 'aigis', f: 'neutral', t: "I believe it is wear. Nobody has looked inside me since March. The Group has a laboratory here. It has the building and the doors and the coffee machine. It does not have my files. Mitsuru-san asked. My files were in the other year too." },
       // CG: eqx-aigis-wrist — on a damp dormitory rooftop at dusk, a girl holding a straight-backed blonde girl's left hand cupped against her own ear like a shell, both of them very still, one red tomato among green ones on a stake behind them.

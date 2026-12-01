@@ -398,7 +398,7 @@
         { n: "She sat down. The mud took her, cold, through her jeans, and she leaned her back against the leg of the low table and let her head go back, and the orange light of the rice cooker was on her face, and it was quiet. It was so quiet." },
         { n: "The walls of the sea shivered, both of them, all the way up, a long slow ripple going through the black glass like a shiver going down a back, and every pale shape hanging in the water swelled at once, together, and held it, and something in Solar's chest went out of her, into the mud, warm, and didn't come back." },
         { n: "Haechan had her by the arm before she knew he'd moved. Not asking. Lifting. He'd said he'd never ask her for anything, and he didn't. He just pulled her up out of the mud the way he'd pulled her up out of the bottom of the Well, by the wrist, and held on, and his face was white." },
-        { s: 'haechan', f: 'serious', t: "...Nope. No. Up. You can be mad at me after." }
+        { s: 'haechan', f: 'serious', t: "...Nope.{|} No. Up. You can be mad at me after." }
       ] },
       { t: "(Stay on your feet.)", tally: { 'asks.solar.tide': 'no' }, then: [
         { n: "She stayed on her feet. It took everything. Her knees wanted to go. Her whole body wanted to go, the way a body wants to lie down in snow, and she locked them, and stood in the mud with her fists shut and the tide table pressing square against her chest through her jacket." },

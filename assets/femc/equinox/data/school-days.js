@@ -260,7 +260,7 @@
     { s: 'cherry', f: 'neutral', t: "You came in here with your left wing lower than your right. It's been lower since homeroom. I saw you in the corridor and I've been suffering. Up." },
     { n: "Solar got up on the counter. The girls along the wall watched with enormous interest; one of them, the tall one, whispered something to the next one, and Solar caught the word *exchange* and then the word *pin*. Cherry tipped Solar's chin up with one cold finger." },
     { n: "Up close she smelled of butter and flour and something sharp and green, like the soap at the back of a bakery. She'd been at Wild-Duck until ten the night before; Solar knew because Jihoon had said so at the guesthouse on Sunday, in the tone of a boy who'd been sent to fetch her and been made to fold boxes. Under the concealer there was a faint bruise of tiredness on each side of her nose. She'd done her own eyes perfectly." },
-    { s: 'cherry', f: 'neutral', t: "Shut them." },
+    { s: 'cherry', f: 'neutral', t: "{.Shut them..}" },
     { n: "Solar shut them. The pencil was cold, and then it wasn't. Cherry worked slowly on the left side, the low one, rubbing a line away with the side of her little finger and starting again." },
     { s: 'cherry', f: 'neutral', t: "They keep asking me where I'm from. Not the teachers. The girls. They ask where I'm from, and I say Seoul, and then they ask which school, and I say Hanlim, and they nod like they know it. And they don't know it. Nobody here's ever heard of it. And then they don't ask anything else." },
     { s: 'cherry', f: 'neutral', t: "Like *Hanlim* is a whole answer. Like I'm a whole answer." },

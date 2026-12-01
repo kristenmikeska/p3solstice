@@ -505,7 +505,7 @@
     { s: 'yunjin', f: 'serious', t: "...I keep waiting for it to be green. Every night. Like it'll remember." },
     { n: "Nobody let go." },
     { n: "Hyein's hand was shaking in hers, a little. Yunjin's wasn't shaking at all; it was very warm, and very hard, the grip of someone holding a rope over a drop. Hanni had her eyes shut." },
-    { s: 'hyein', f: 'sad', t: "...It's so quiet." },
+    { s: 'hyein', f: 'sad', t: "{....It's so quiet..}" },
     { s: 'yunjin', f: 'neutral', t: "It's always quiet. That's its whole thing." },
     { n: "They sat in it. It went on. The red hummed, very low, the way the green always had, only lower, a note under the note, the sound of a building that's alive and doesn't want you to know, and somewhere under it something else, slower, that could have been the bay and could have been breathing. Solar listened to it, and to the three of them breathing, and to her own heart, and counted, because she always counted, and was up to two hundred and something when she heard it." },
     { n: "Far off. Down in the town, somewhere toward the river, so far it might have been nothing. A knock." },
