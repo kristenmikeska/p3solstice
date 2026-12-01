@@ -272,7 +272,15 @@ window.FemcScene = (() => {
     let titleGo = null, titleTimer = null;
     // The link whose route/bond the lines read (asLink switches it, e.g. a link's Christmas scene inside the story event).
     let curLink = opts.resume?.vis?.link || opts.link;
+    /* The scene log (the Log button, □ on a pad). Each entry keeps `name` and `text` (the plain list draws only those) plus
+       what an add-on's look needs (Nov 30 2026, Equinox's log.js): `kind` 'line' | 'narration' | 'choice' | 'break' | 'text',
+       `s` / `f` the speaker id and face, `p` their portrait then (G.portrait), `me` Solar's; a choice has `picked`, `others`
+       (the shown options she passed over), `notes` (the option's ♪) and `replay`; Solar's spoken line right after it, when it
+       says the picked words, has `echo: true`. Choice entries are never drawn by the plain list. window.FemcSceneLog =
+       { render(entries, el, info) } draws the log instead (default off; Solstice never sets it). */
     const log = [];
+    let chose = null;
+    const logPush = e => { if (chose && e.kind === 'line' && e.s === 'solar') e.echo = true; chose = null; log.push(e); };
 
     // The glitching date (vis.dateGlitch): the box flickers between dates from other lives and nothing at all, never the real one.
     // Reduced motion: a still ??/??.
@@ -465,7 +473,11 @@ window.FemcScene = (() => {
           G.sfx('femc-click');
           if (replay) { if (o.flag) overFlags(o.flag); } // for show: nothing reaches the save
           else { G.applyChoice(o, curLink, opts.event); notes(o.notes || 0); }
-          const spoken = echoed(o) ? null : o.say || (o.t.trim().startsWith('(') ? null : o.t);
+          const ech = echoed(o), spoken = ech ? null : o.say || (o.t.trim().startsWith('(') ? null : o.t);
+          const picked = plain(G.sub(o.t));
+          logPush({ name: 'Solar', text: picked, kind: 'choice', s: 'solar', me: true, picked, notes: o.notes || 0, replay,
+            others: list.filter(x => x !== o && x.t).map(x => plain(G.sub(x.t))) });
+          chose = spoken || ech ? log[log.length - 1] : null;
           queue.unshift(...(spoken ? [{ s: 'solar', t: spoken }] : []), ...(o.christmas ? G.christmasLines(o.christmas) : []), ...(o.then || []));
           next();
         };
@@ -604,7 +616,7 @@ window.FemcScene = (() => {
         if (line.date) { if (replay) vis.date = mdLabel(line.date); else { G.setDate(line.date); vis.date = null; } }
         paintVis();
       };
-      log.push({ name: '', text: '—' });
+      logPush({ name: '', text: '—', kind: 'break', place: line.place || '', time: line.time || '' });
       if (line.soft || reduced.matches || skipping) { apply(); return next(); }
       el.classList.add('gs-break');
       setTimeout(apply, 260);
@@ -669,7 +681,7 @@ window.FemcScene = (() => {
           lastFrom = gp && gp.notice ? null : m.from;
           thread.appendChild(p);
           thread.scrollTop = thread.scrollHeight;
-          log.push({ name: me ? 'Solar' : G.name(m.from), text: `[text] ${text}` });
+          logPush({ name: me ? 'Solar' : G.name(m.from), text: `[text] ${text}`, kind: 'text', s: m.from, me, body: text });
           if (G.phoneSfx) G.phoneSfx(me ? 'whoosh' : 'pop'); else G.sfx('femc-text');
           waiting = reveal;
           if (skipping) setTimeout(() => { if (waiting === reveal) advanceClick(); }, 40);
@@ -724,7 +736,7 @@ window.FemcScene = (() => {
         // The Theater doesn't refight: a line where the fight was.
         const t = `— ${line.battle.title || 'A fight in the Dark Hour'} —`;
         nameEl.textContent = ''; textEl.classList.add('narration'); img.classList.add('dim'); showMe(null);
-        log.push({ name: '', text: t });
+        logPush({ name: '', text: t, kind: 'narration' });
         return say(t, next);
       }
       waiting = null; skipping = false;
@@ -781,7 +793,7 @@ window.FemcScene = (() => {
       else if (G.effect(line)) return next();
       if (line.n !== undefined) {
         nameEl.textContent = ''; textEl.classList.add('narration'); img.classList.add('dim'); sil.hidden = true; if (currentFace?.startsWith('sil/')) currentFace = null;
-        log.push({ name: '', text: plain(G.sub(line.n)) });
+        logPush({ name: '', text: plain(G.sub(line.n)), kind: 'narration' });
         showMe(null);
         if (postReady(line.img)) {
           postCard = document.createElement('div');
@@ -801,7 +813,8 @@ window.FemcScene = (() => {
           if (!vis.cg) showPortrait(line.s, line.f);
           showMe(null);
         }
-        log.push({ name: nameEl.textContent, text: plain(G.sub(line.t)) });
+        logPush({ name: nameEl.textContent, text: plain(G.sub(line.t)), kind: 'line', s: line.s, f: line.f || '', me: line.s === 'solar',
+          p: G.silhouette(line.s) ? null : G.portrait(line.s, line.f || 'neutral') || null, sil: !!G.silhouette(line.s) });
         return say(line.t, next);
       }
       next();
@@ -869,9 +882,12 @@ window.FemcScene = (() => {
     const logBox = $('.gs-log');
     $('[data-t="log"]').addEventListener('click', e => {
       e.stopPropagation();
-      logBox.querySelector('.gs-log-inner').replaceChildren(...log.map(l => { const p = document.createElement('p'); if (l.name) { const b = document.createElement('b'); b.textContent = l.name; p.append(b); } else p.className = 'n'; p.append(l.text); return p; }));
+      const inner = logBox.querySelector('.gs-log-inner'), R = window.FemcSceneLog;
+      let drawn = false;
+      if (R && typeof R.render === 'function') { try { R.render(log.slice(), inner, { place: vis.place, time: vis.time, replay, logBox }); drawn = true; } catch (err) { console.warn('scene log', err); } }
+      if (!drawn) inner.replaceChildren(...log.filter(l => l.kind !== 'choice').map(l => { const p = document.createElement('p'); if (l.name) { const b = document.createElement('b'); b.textContent = l.name; p.append(b); } else p.className = 'n'; p.append(l.text); return p; }));
       logBox.hidden = false;
-      const inner = logBox.querySelector('.gs-log-inner'); inner.scrollTop = inner.scrollHeight;
+      inner.scrollTop = inner.scrollHeight;
     });
     $('[data-t="log-close"]').addEventListener('click', e => { e.stopPropagation(); logBox.hidden = true; });
 

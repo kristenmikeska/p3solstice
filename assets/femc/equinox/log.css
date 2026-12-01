@@ -1,0 +1,78 @@
+/* Persona 3: Equinox · What was said: the scene log as a transcript (Nov 30 2026; Kat's pick A of demo 133,
+   mockups/equinox-ideas/log.html). Drawn by equinox/log.js into scene.js's `.gs-log` (class `eqx-log` added there);
+   Solstice never loads this. Blood red / oxblood / near-black / bone only. */
+.gs-log.eqx-log { --red: #d7102c; --red2: #ff5a5f; --crim: #8f0b1f; --clot: #4a0a12; --blood: #2a0509; --bone: #f6efe9; --ash: #9a7f7c; --ink: #0a0304;
+  --loud: "Avenir Next Condensed", "Barlow Condensed", "Arial Narrow", sans-serif; --body: "Avenir Next", "Barlow Semi Condensed", "Helvetica Neue", sans-serif;
+  grid-template-rows: auto minmax(0, 1fr) auto; gap: 10px; padding: max(22px, 4vh) max(16px, 5vw) 20px;
+  background: radial-gradient(120% 90% at 80% 0%, rgba(74, 10, 18, .55), transparent 60%), rgba(7, 2, 3, .96); color: var(--bone); }
+.eqx-log .eql-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; max-width: 980px; width: 100%; margin: 0 auto; }
+.eqx-log .eql-title small { display: block; font: italic 800 13px/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--red2); }
+.eqx-log .eql-title b { display: block; margin-top: 4px; font: italic 900 clamp(28px, 6vh, 54px)/.9 var(--loud); text-transform: uppercase; color: var(--bone); text-shadow: 4px 4px 0 var(--clot); }
+.eqx-log .eql-title span { display: block; margin-top: 6px; font: 600 12px/1 var(--body); letter-spacing: .1em; color: var(--ash); }
+.eqx-log .eql-title span:empty { display: none; }
+.eqx-log .eql-flt { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.eqx-log .eql-flt button { padding: 7px 12px 6px; border: 2px solid var(--clot); background: var(--blood); color: var(--bone); font: italic 800 13px/1 var(--loud); letter-spacing: .12em; text-transform: uppercase;
+  clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); cursor: pointer; }
+.eqx-log .eql-flt button:hover, .eqx-log .eql-flt button:focus-visible { border-color: var(--red); outline: none; }
+.eqx-log .eql-flt button[aria-pressed="true"] { background: var(--bone); color: var(--ink); border-color: var(--bone); }
+.eqx-log > button[data-t="log-close"] { background: var(--red); color: var(--ink); transform: none; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); padding: 10px 26px 9px; letter-spacing: .14em; }
+.eqx-log > button[data-t="log-close"]:hover, .eqx-log > button[data-t="log-close"]:focus-visible { background: var(--bone); outline: none; }
+
+.eqx-log .gs-log-inner.eql-scroll { max-width: 980px; padding: 14px 6px 40px 0; scrollbar-width: thin; scrollbar-color: var(--crim) transparent;
+  -webkit-mask: linear-gradient(transparent, #000 4%, #000 92%, transparent); mask: linear-gradient(transparent, #000 4%, #000 92%, transparent); }
+.eqx-log .eql-empty { color: var(--ash); font-style: italic; text-align: center; }
+
+/* One line: the face in a slanted frame, then the plate. Solar's (eql-me) run right to left. */
+.eqx-log .eql-ln { position: relative; display: flex; gap: 14px; align-items: flex-start; margin: 0 0 14px; opacity: 0; transform: translateX(18px); transition: opacity .3s, transform .4s cubic-bezier(.2, 1.4, .4, 1); }
+.eqx-log.eql-on .eql-ln { opacity: 1; transform: none; transition-delay: var(--d, 0ms); }
+.eqx-log.eql-still .eql-ln { transition: none; opacity: 1; transform: none; }
+.eqx-log .eql-ln.hide { display: none; }
+.eqx-log .eql-fc { flex: none; width: 64px; height: 64px; overflow: hidden; background: var(--blood); clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); box-shadow: inset 0 0 0 3px var(--crim); }
+.eqx-log .eql-fc img { display: block; width: 100%; height: 165%; object-fit: cover; object-position: 50% 4%; }
+.eqx-log .eql-fc.none { background: linear-gradient(135deg, var(--blood), var(--ink)); }
+.eqx-log .eql-tx { min-width: 0; max-width: 72%; padding: 10px 16px 12px; background: rgba(18, 4, 6, .92); border-left: 4px solid var(--clot); clip-path: polygon(0 0, 100% 0, 98.5% 100%, 0 100%); }
+.eqx-log .eql-tx b { display: block; margin-bottom: 4px; font: italic 900 14px/1 var(--loud); letter-spacing: .18em; text-transform: uppercase; color: var(--red2); }
+.eqx-log .eql-tx b i { margin-left: 8px; padding: 2px 5px 1px; font: italic 800 10px/1 var(--loud); letter-spacing: .14em; background: var(--clot); color: var(--bone); vertical-align: 1px; }
+.eqx-log .eql-tx p { margin: 0; font: 500 16px/1.45 var(--body); color: #e9dcd6; overflow-wrap: anywhere; }
+.eqx-log .eql-me { flex-direction: row-reverse; text-align: right; }
+.eqx-log .eql-me .eql-tx { border-left: 0; border-right: 4px solid var(--red); clip-path: polygon(1.5% 0, 100% 0, 100% 100%, 0 100%); }
+
+/* Narration: plain italic, no plate, lined up with the text. */
+.eqx-log .eql-nar .eql-fc { visibility: hidden; }
+.eqx-log .eql-nar .eql-tx { background: transparent; border: 0; clip-path: none; padding-left: 0; max-width: 80%; }
+.eqx-log .eql-nar .eql-tx p { font-style: italic; color: var(--ash); }
+
+/* A scene break: a thin red rule with the place. */
+.eqx-log .eql-brk { align-items: center; gap: 10px; margin: 18px 0; }
+.eqx-log .eql-brk::before, .eqx-log .eql-brk::after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, transparent, var(--crim), transparent); }
+.eqx-log .eql-brk span { font: italic 800 12px/1 var(--loud); letter-spacing: .28em; text-transform: uppercase; color: var(--red); }
+.eqx-log .eql-brk span:empty { display: none; }
+
+/* Her answer: a bone plate, a red slash through it, the ♪ it earned; the options she passed over crossed out underneath. */
+.eqx-log .eql-ch .eql-tx { position: relative; background: var(--bone); }
+.eqx-log .eql-ch .eql-tx b { color: var(--crim); }
+.eqx-log .eql-ch .eql-tx p { color: var(--ink); font-weight: 600; }
+.eqx-log .eql-ch .eql-tx::before { content: ""; position: absolute; left: -6%; right: -6%; top: 42%; height: 8px; background: var(--red); transform: rotate(-4deg); mix-blend-mode: multiply; opacity: .55; pointer-events: none; }
+.eqx-log .eql-gain { display: inline-block; margin-left: 8px; padding: 3px 6px 2px; font: italic 900 14px/1 var(--loud); letter-spacing: .06em; background: var(--red); color: var(--ink); vertical-align: 1px; }
+.eqx-log .eql-alt { display: block; margin-top: 6px; font: 600 13px/1.35 var(--body); letter-spacing: .03em; color: #6d4a46; }
+.eqx-log .eql-alt s { display: inline-block; margin-left: 10px; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+
+/* The newest line. */
+.eqx-log .eql-ln.now:not(.eql-ch) .eql-tx p { color: var(--bone); }
+.eqx-log .eql-ln.now::after { content: "Now"; position: absolute; right: 0; top: -6px; font: italic 900 12px/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--red); }
+.eqx-log .eql-ln.eql-me.now::after { top: auto; bottom: -16px; }
+.eqx-log .eql-brk.now::after { content: ""; position: static; }
+
+@media (max-width: 640px) {
+  .gs-log.eqx-log { padding: 16px 12px 14px; }
+  .eqx-log .eql-head { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .eqx-log .eql-flt { justify-content: flex-start; }
+  .eqx-log .eql-flt button { font-size: 12px; padding: 6px 9px 5px; }
+  .eqx-log .eql-ln { gap: 9px; }
+  .eqx-log .eql-fc { width: 44px; height: 44px; }
+  .eqx-log .eql-tx { max-width: calc(100% - 54px); padding: 8px 11px 10px; }
+  .eqx-log .eql-nar .eql-tx { max-width: calc(100% - 54px); }
+  .eqx-log .eql-tx p { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .eqx-log .eql-ln { transition: none; opacity: 1; transform: none; } }
+html.eqx-still .eqx-log .eql-ln { transition: none; opacity: 1; transform: none; }

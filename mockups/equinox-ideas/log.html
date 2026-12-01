@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
+<link rel="stylesheet" href="../../assets/femc/equinox/log.css?v=2">
 <style>
 .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.55) saturate(.8); transition: filter .4s; }
 .por { position: absolute; z-index: 4; bottom: 0; height: 72cqh; transition: opacity .3s; }
@@ -85,6 +86,21 @@
 .B .ln.now::after { content: none; }
 .B .ln .alt { color: #5a3a37; }
 
+/* C · In the game / D · Before: the game's own .gs-log (base rules copied from equinox/css/game.css); C adds equinox/log.css */
+.frame .gs-log { position: absolute; inset: 0; z-index: 20; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 12px; padding: 70px max(16px, 8vw) 24px; background: rgba(7, 2, 3, .95); --pink: #d7102c; --pink-2: #ff5a5f; --cond: "Avenir Next Condensed", "Arial Narrow", "Helvetica Neue", sans-serif; }
+.frame .gs-log[hidden] { display: none; }
+.frame .gs-log-inner { overflow-y: auto; max-width: 760px; width: 100%; margin: 0 auto; }
+.frame .gs-log p { margin: 0 0 14px; font-size: 16px; line-height: 1.55; }
+.frame .gs-log p b { display: block; color: var(--pink-2); font: italic 900 14px/1.3 var(--cond); letter-spacing: .08em; text-transform: uppercase; }
+.frame .gs-log p.n { font-style: italic; color: #ebc7cb; }
+.frame .gs-log > button { justify-self: center; padding: 9px 20px; border: 0; background: var(--pink); color: #fff; font: italic 900 14px/1 var(--cond); letter-spacing: .08em; text-transform: uppercase; transform: skewX(-14deg); }
+.frame .gs-log.eqx-log p { margin: 0; font-size: inherit; line-height: inherit; }
+.frame .gs-log.eqx-log p b, .frame .gs-log.eqx-log .eql-tx b { display: block; }
+.frame.C .log, .frame.D .log { display: none; }
+.frame.logon2 .bg { filter: brightness(.18) saturate(.4) blur(.4cqh); }
+.frame.logon2 .por, .frame.logon2 .box { opacity: .12; }
+.frame.logon2 .tools { opacity: 0; pointer-events: none; }
+
 @media (max-width: 720px) {
   .lhead b { font-size: 5cqh; } .lflt { top: auto; bottom: 3cqh; flex-direction: row; } .scroll { left: 3cqw; top: 18cqh; bottom: 10cqh; }
   .A .ln .tx { max-width: 80%; } .B .ln { width: 100%; } .B .ln.me { margin-left: 0; } .B .scroll::before { left: 1cqw; } .B .ln:not(.me) { flex-direction: row; text-align: left; padding: 0 0 0 3cqw; }
@@ -106,6 +122,7 @@
     <img class="por r" id="pR" alt="" src="../../assets/femc/portraits/yukari-equinox/neutral.webp">
     <div class="tools"><button type="button" id="bLog">Log</button><button type="button" id="bNext">Next ▸</button></div>
     <div class="box" id="box"><b id="who">Haechan</b><p id="say"></p></div>
+    <div class="gs-log" id="gsLog" hidden><div class="gs-log-inner" id="gsIn"></div><button type="button" data-t="log-close" id="gsClose">Close log</button></div>
     <div class="log" id="log" role="dialog" aria-label="Scene log">
       <div class="lhead"><small>Log</small><b>Lounge</b><span>Thu 5/14 · Evening</span></div>
       <div class="lflt" id="flt"><button type="button" data-f="all" aria-pressed="true">Everything</button><button type="button" data-f="ch">Your answers</button><button type="button" data-f="talk">Only talk</button></div>
@@ -115,7 +132,7 @@
     <i class="vig"></i><i class="grain"></i>
   </div>
   <div class="ctrl" id="cStyle"><span class="lbl">Look</span>
-    <button type="button" data-s="A" aria-pressed="true">A · Transcript</button><button type="button" data-s="B">B · Red thread</button>
+    <button type="button" data-s="A" aria-pressed="true">A · Transcript</button><button type="button" data-s="B">B · Red thread</button><button type="button" data-s="C">C · In the game</button><button type="button" data-s="D">D · Before</button>
   </div>
 </main>
 <section class="notes">
@@ -124,6 +141,10 @@
     <ul>
       <li><b class="opt">A</b><strong>Transcript.</strong> Each line on an angular plate with the speaker's face in a slanted frame, Solar's on the right. Your answers are bone plates with a red slash through them and a "+♪♪" tag; the answers you didn't pick sit crossed out underneath. Narration is plain italic between.</li>
       <li><b class="opt">B</b><strong>Red thread.</strong> One red thread runs down the middle, everyone else's lines hung off the left like paper tags, Solar's off the right; each of your answers ties a red knot on the thread. Narration sits on the thread in black. The thread draws down as you scroll.</li>
+    </ul>
+    <ul>
+      <li><b class="opt">C</b><strong>In the game (Nov 30).</strong> Look A as equinox/log.js and log.css draw it now: this page loads the game's own files and hands them the scene's log entries (scene.js now keeps the speaker, face, portrait, your answer, the ones you passed over and its ♪ with each line). The game's sizes are in pixels, so it reads smaller here than in a full window. A scene break shows as a thin red rule with the place.</li>
+      <li><b class="opt">D</b><strong>Before (the log this morning).</strong> scene.js's plain list: a name and the line, narration in italics, your answers only as the words Solar said (a "(…)" answer not at all). Solstice keeps this list.</li>
     </ul>
     <p>Both: filters for everything, only your answers (handy for "what did I say to him last time?") or only talk; the newest line is marked Now and the log opens scrolled to it; lines slide in one after another when it opens. Reduced motion: no slide.</p>
   </div>
@@ -134,6 +155,9 @@
     <p class="ask"><strong>Questions for you:</strong> A or B? Show the answers you didn't pick, or only the one you chose? Should the ♪ count show in the log, or stay a surprise you only see in the moment?</p>
   </div>
 </section>
+<script>window.FEMC_GAME_CONFIG = { id: 'equinox' };</script>
+<script src="../../assets/femc/portraits/place.js?v=27"></script>
+<script src="../../assets/femc/equinox/log.js?v=2"></script>
 <script>
 (function () {
   'use strict';
@@ -179,21 +203,49 @@
   var mode = 'all';
   function filter() { [].forEach.call($('scroll').children, function (n) { n.classList.toggle('hide', mode === 'ch' ? !n.classList.contains('ch') : mode === 'talk' ? n.classList.contains('nar') : false); }); }
   function thread() { var s = $('scroll'); s.style.setProperty('--th', (s.scrollTop + s.clientHeight) + 'px'); }
-  function open() { build(); F.classList.add('logon'); $('log').classList.add('on'); var s = $('scroll'); s.scrollTop = s.scrollHeight; thread(); $('bClose').focus({ preventScroll: true }); }
-  function close() { F.classList.remove('logon'); $('log').classList.remove('on'); F.focus({ preventScroll: true }); }
+  // C / D: the game's own log box. C hands the entries to equinox/log.js (window.__eqxLog.render); D draws scene.js's list.
+  function entries() {
+    var out = [];
+    for (var i = 0; i <= at; i++) {
+      var L = LINES[i];
+      if (!L[0]) { out.push({ name: '', text: L[2], kind: 'narration' }); continue; }
+      if (L[1] === 'ch') {
+        out.push({ name: 'Solar', text: L[2], kind: 'choice', s: 'solar', me: true, picked: L[2], notes: L[3], others: L[4], replay: false });
+        if (L[2].charAt(0) !== '(') out.push({ name: 'Solar', text: L[2], kind: 'line', s: 'solar', f: '', me: true, p: face('solar'), echo: true });
+        continue;
+      }
+      out.push({ name: NAME[L[0]], text: L[2], kind: 'line', s: L[0], f: L[1], me: L[0] === 'solar', p: face(L[0], L[1]) });
+    }
+    return out;
+  }
+  function open2() {
+    var box = $('gsLog'), inner = $('gsIn'), list = entries();
+    box.className = 'gs-log';
+    if (style === 'C') window.__eqxLog.render(list, inner, { place: 'Lounge', time: 'Evening', replay: false, logBox: box });
+    else inner.replaceChildren.apply(inner, list.filter(function (l) { return l.kind !== 'choice'; }).map(function (l) { var p = document.createElement('p'); if (l.name) { var b = document.createElement('b'); b.textContent = l.name; p.append(b); } else p.className = 'n'; p.append(l.text); return p; }));
+    if (style === 'D') { var h = box.querySelector('.eql-head'); if (h) h.remove(); }
+    box.hidden = false; inner.scrollTop = inner.scrollHeight; F.classList.add('logon2'); $('gsClose').focus({ preventScroll: true });
+  }
+  function close2() { $('gsLog').hidden = true; F.classList.remove('logon2'); F.focus({ preventScroll: true }); }
+  function isOpen() { return style === 'C' || style === 'D' ? !$('gsLog').hidden : $('log').classList.contains('on'); }
+  function open() { if (style === 'C' || style === 'D') return open2(); build(); F.classList.add('logon'); $('log').classList.add('on'); var s = $('scroll'); s.scrollTop = s.scrollHeight; thread(); $('bClose').focus({ preventScroll: true }); }
+  function close() { if (style === 'C' || style === 'D') return close2(); F.classList.remove('logon'); $('log').classList.remove('on'); F.focus({ preventScroll: true }); }
   function next() { if (at < LINES.length - 1) { at++; show(); } }
   $('bLog').addEventListener('click', function (e) { e.stopPropagation(); open(); });
   $('bNext').addEventListener('click', function (e) { e.stopPropagation(); next(); });
   $('bClose').addEventListener('click', close);
+  $('gsClose').addEventListener('click', function (e) { e.stopPropagation(); close2(); });
+  $('gsLog').addEventListener('keydown', function (e) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); $('gsIn').scrollTop += e.key === 'ArrowDown' ? 60 : -60; } });
   $('scroll').addEventListener('scroll', thread);
   $('flt').addEventListener('click', function (e) { var b = e.target.closest('[data-f]'); if (!b) return; mode = b.dataset.f; [].forEach.call(this.children, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); filter(); thread(); });
-  F.addEventListener('click', function (e) { if (!$('log').classList.contains('on') && !e.target.closest('button')) next(); });
+  F.addEventListener('click', function (e) { if (!isOpen() && !e.target.closest('button, .gs-log')) next(); });
   F.addEventListener('keydown', function (e) {
-    if (e.key === 'l' || e.key === 'L') { e.preventDefault(); $('log').classList.contains('on') ? close() : open(); }
-    else if (e.key === 'Escape' && $('log').classList.contains('on')) { e.preventDefault(); close(); }
-    else if ((e.key === 'Enter' || e.key === ' ') && !$('log').classList.contains('on')) { e.preventDefault(); next(); }
+    if (e.key === 'l' || e.key === 'L') { e.preventDefault(); isOpen() ? close() : open(); }
+    else if (e.key === 'Escape' && isOpen()) { e.preventDefault(); close(); }
+    else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && isOpen() && (style === 'C' || style === 'D')) { e.preventDefault(); $('gsIn').scrollTop += e.key === 'ArrowDown' ? 60 : -60; }
+    else if ((e.key === 'Enter' || e.key === ' ') && !isOpen() && !e.target.closest('button')) { e.preventDefault(); next(); }
   });
-  $('cStyle').addEventListener('click', function (e) { var b = e.target.closest('[data-s]'); if (!b) return; style = b.dataset.s; F.className = 'frame ' + style + ($('log').classList.contains('on') ? ' logon' : '');
+  $('cStyle').addEventListener('click', function (e) { var b = e.target.closest('[data-s]'); if (!b) return; var was = isOpen(); if (was) close(); style = b.dataset.s; F.className = 'frame ' + style; if (was) open();
     [].forEach.call(document.querySelectorAll('[data-s]'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); thread(); });
   show(); open();
 })();
