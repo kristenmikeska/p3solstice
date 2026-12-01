@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phone Home Screen</title>
+<!-- DESIGN MOCKUP ONLY (Nov 30 2026). Demo 154, UI. The flip phone's apps on a home screen. Today (ui.js openPhone +
+     equinox/phone.js) every screen carries seven pill buttons in two rows, icon + word, words cut short, with the forecast card
+     and "Read all" on top of Messages. Here the phone opens on a home screen: the time, the date and one weather line at the
+     top (tap for the five days), eight icons with a short label under each and a badge for what's new, the newest unread text
+     as one line at the bottom. An app fills the screen with a slim title bar and ‹; the clock at the hinge (or the right soft
+     key) is Home. Texts, people, jobs, photos, the voicemail and the calls are samples written for these pages (phone-kit.js),
+     not story. Art used as itself: the open flip phone, the cut-paper glyphs, Kat's three painted tiles, real backgrounds. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<link rel="stylesheet" href="phone-kit.css?v=2">
+<style>
+/* home */
+.hm { position: relative; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto; height: 100%; color: #f6efe9; background: #0a0304; }
+.hm-wall { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.42) sepia(.45) hue-rotate(-30deg) saturate(1.4); }
+.hm::before { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(rgba(10, 3, 4, .25), rgba(10, 3, 4, .05) 40%, rgba(10, 3, 4, .7)); }
+.dh .hm { background: #160203; } .dh .hm-wall { filter: grayscale(1) brightness(.1); } .dh .hm::before { background: radial-gradient(circle at 50% 30%, rgba(255, 51, 67, .18), transparent 60%); }
+.hm > :not(.hm-wall) { position: relative; z-index: 1; }
+.hm .pk-sb { background: transparent; }
+.hm-lock { padding: 2.5cqh .7em .5cqh; }
+.hm-time { display: block; font: italic 900 17cqw/.85 var(--loud); letter-spacing: -.01em; text-shadow: .05em .05em 0 rgba(143, 11, 31, .8); }
+.dh .hm-time { color: #ff3343; text-shadow: 0 0 2cqh rgba(255, 51, 67, .6); }
+.hm-date { display: block; margin-top: .25em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 700 .8em/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: #e4d6d0; }
+.hm-wx { display: inline-flex; max-width: 100%; white-space: nowrap; align-items: center; gap: .35em; margin-top: .55em; padding: .2em .65em .2em .25em; border-radius: 99px; background: rgba(10, 3, 4, .6);
+  box-shadow: inset 0 0 0 1px rgba(246, 239, 233, .25); font: 600 .78em/1 var(--body); }
+.hm-wx .eqi { --eqi: 1.7em; } .hm-wx small { color: #c9a9a5; } .hm-wx b { font-weight: 700; }
+.hm-wx.sel, .hm-wx:hover { box-shadow: inset 0 0 0 2px #ff5a5f; background: rgba(10, 3, 4, .8); }
+.hm-fc { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; margin-top: .45em; padding: .3em; border-radius: .5em; background: rgba(10, 3, 4, .72); }
+.hm-fc[hidden] { display: none; }
+.hm-fc span { display: grid; justify-items: center; gap: 1px; font-size: .62em; } .hm-fc .eqi { --eqi: 2.2em; } .hm-fc span:first-child { color: #ff5a5f; }
+.hm-fc p { grid-column: 1 / -1; margin: .2em 0 0; text-align: center; font-size: .6em; color: #c9a9a5; }
+.hm-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.6cqh .15em; padding: 1.5cqh .35em 1cqh; align-content: center; overflow: hidden; }
+.hm.fc .hm-peek { display: none; }
+.hm-app { grid-column: span 2; position: relative; display: grid; justify-items: center; gap: .3em; padding: .35em 0 .3em; border-radius: .6em; }
+.hm-app:nth-child(7) { grid-column: 2 / span 2; }
+.hm-app .eqi, .hm-app .pk-tile { --eqi: 12cqw; width: 12cqw; height: 12cqw; }
+.hm-app > span { font: 600 .66em/1 var(--body); letter-spacing: .02em; text-shadow: 0 1px 2px #000, 0 0 4px #000; white-space: nowrap; }
+.hm-app em { position: absolute; top: .1em; left: calc(50% + 4.5cqw); min-width: 1.45em; height: 1.45em; padding: 0 .3em; border-radius: 99px; background: #d7102c; color: #f6efe9;
+  box-shadow: 0 0 0 2px #0a0304; font: 800 .68em/1.45em var(--body); font-style: normal; text-align: center; }
+.hm-app em.dot { min-width: 0; width: .8em; height: .8em; padding: 0; }
+.hm-app:hover, .hm-app.sel { background: rgba(215, 16, 44, .3); box-shadow: inset 0 0 0 2px #ff5a5f; }
+.hm-app:hover .eqi::before, .hm-app.sel .eqi::before { box-shadow: inset 0 0 0 1.5px #f6efe9, inset 0 0 0 2.5px #3a0710; }
+.hm-peek { display: flex; gap: .45em; align-items: center; margin: 0 .5em 1.2cqh; padding: .4em .55em; border-left: 3px solid #d7102c; background: rgba(10, 3, 4, .72); font-size: .74em; text-align: left; }
+.hm-peek b { flex: none; } .hm-peek span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #e4d6d0; }
+.hm-peek.sel, .hm-peek:hover { box-shadow: inset 0 0 0 2px #ff5a5f; }
+/* soft-key labels: the two painted keys under the screen */
+.hm-soft { display: flex; justify-content: space-between; height: 7cqh; align-items: center; padding: 0 .7em; background: var(--bar); color: var(--barink);
+  font: italic 800 .78em/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; }
+.hm .hm-soft { background: rgba(10, 3, 4, .85); }
+.hm-soft b { font-weight: inherit; opacity: .9; }
+/* an app */
+.ap { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto; height: 100%; animation: ap-in .24s var(--swing); transform-origin: var(--ox, 50%) var(--oy, 60%); }
+@keyframes ap-in { from { transform: scale(.86); opacity: 0; } }
+.ap.back { animation: ap-back .2s var(--swing); } @keyframes ap-back { from { transform: translateX(-8%); opacity: .3; } }
+.ap.fwd { animation: ap-fwd .2s var(--swing); } @keyframes ap-fwd { from { transform: translateX(8%); opacity: .3; } }
+.ap-bar { display: grid; grid-template-columns: 2.1em minmax(0, 1fr) 2.1em; align-items: center; height: 9.5cqh; padding: 0 .25em; border-bottom: 2px solid var(--ink); }
+.ap-bar button { display: grid; place-items: center; height: 100%; color: var(--acc) !important; font: 700 1.6em/1 var(--body); }
+.ap-bar h2 { margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: center; font: italic 900 1.15em/1 var(--loud); letter-spacing: .05em; text-transform: uppercase; }
+.ap-bar .eqi { --eqi: 1.6em; justify-self: center; }
+.hm-home { position: absolute; z-index: 5; }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 154 · UI</span>
+  <h1>Home <span>screen</span></h1>
+  <p>Seven buttons on every screen is too much. Open the phone on a home screen instead: the time and the weather in one line, eight icons, one tap into an app, the clock at the hinge to come back.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F"><i class="vig"></i><i class="grain"></i></div>
+  <div class="ctrl" id="cL"><span class="lbl">Look</span>
+    <button type="button" data-v="day" aria-pressed="true">Day</button><button type="button" data-v="dh" aria-pressed="false">Dark Hour</button></div>
+  <div class="ctrl" id="cI"><span class="lbl">Icons</span>
+    <button type="button" data-v="paper" aria-pressed="true">All cut paper</button><button type="button" data-v="painted" aria-pressed="false">Kat’s painted three + cut paper</button></div>
+  <div class="ctrl" id="cB"><span class="lbl">Compare</span>
+    <button type="button" data-v="new" aria-pressed="true">New</button><button type="button" data-v="before" aria-pressed="false">Before (today)</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <ul>
+      <li><b class="opt">1</b><strong>The home screen.</strong> The phone opens here, not inside Messages. The big time and date, then one weather line ("Cloudy 21° · Rain from Wed"); tap it and the five days drop open under it. Below, eight icons in a calm grid with one short word each: Messages, Who's free, Jobs, Contacts, Photos, Calls, Voicemail, Weather. A red number for unread texts and missed calls, a dot for a new voicemail. At the bottom, the newest unread text as one line; tap it to go straight to that thread.</li>
+      <li><b class="opt">2</b><strong>An app fills the screen.</strong> A slim title bar (‹, the app's name, its icon) and nothing else on top: no tab rows, no forecast card, no "Read all". Threads, contact cards, photos and voicemails open one level deeper with the same ‹.</li>
+      <li><b class="opt">3</b><strong>Home is the clock.</strong> The painted clock at the hinge is the Home button (so is H, or the right soft key). The left soft key is Back. The soft keys' labels sit at the bottom of the screen like a real flip phone, so you always know what they do.</li>
+      <li><b class="opt">4</b><strong>Wallpaper.</strong> The home screen sits on a photo. Open any picture in Photos and "Set as wallpaper": it's yours (the Dark Hour blacks it out and turns the clock red).</li>
+    </ul>
+    <p><strong>Keys:</strong> arrows move the selection (on the grid, up from the top row reaches the weather line), Enter opens, Esc / Backspace goes back, H goes home. The painted d-pad, soft keys and clock work too. <strong>Before</strong> shows today's screen for comparison.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p class="art"><strong>Art:</strong> optional. A matching painted tile for the five apps that only have the cut-paper glyph (Messages, Who's free, Jobs, Contacts, Weather) and their -dark versions, so all eight match Kat's three, or keep all eight cut paper (one consistent style today). Optional: a default wallpaper.</p>
+    <p><strong>Code: medium.</strong> ui.js openPhone keeps every app it has (msgs / free / jobs / people, the thread, the card, Go now, Call / Message, the epilogue's Contacts and SUgram) and gains a home view before them: its tab strip (tabsHtml / wireTabs) becomes the grid, and the title bar's ‹ goes home from an app's first screen. equinox/phone.js's three apps join the grid instead of the second row. openPhone(thread) and the banners still open straight into a thread. The forecast moves out of Messages into the home line (G.wx data unchanged). The clock at the hinge is a button over game.css's phone art.</p>
+    <p class="ask"><strong>Questions for Kat:</strong> Eight icons with Weather as its own app, or seven and weather only in the top line? All cut paper, or paint five more tiles to match yours? Should the phone always open on Home, or reopen the last app you used?</p>
+  </div>
+</section>
+<script src="phone-kit.js?v=2"></script>
+<script>
+(function () {
+  var F = document.getElementById('F');
+  var M = PK.mount(F, { side: '<h3>Try it</h3><p><kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd> move · <kbd>Enter</kbd> open · <kbd>Esc</kbd> back · <kbd>H</kbd> home</p><p>Or press the painted keys: the d-pad, the soft keys under the screen, the clock at the hinge.</p><p class="now" id="now">Home</p>' });
+  var scr = M.scr, nowEl = document.getElementById('now');
+  var APPS = [['messages', 'Messages'], ['free', 'Who’s free'], ['jobs', 'Jobs'], ['contacts', 'Contacts'], ['photos', 'Photos'], ['calls', 'Calls'], ['voicemail', 'Voicemail'], ['weather', 'Weather']];
+  var TITLE = {}; APPS.forEach(function (a) { TITLE[a[0]] = a[1]; });
+  var stack = ['home'], gi = 0, fcOpen = false, painted = false, before = false, lastApp = null;
+
+  function view(route) {
+    var p = route.split(':'), k = p[0], v = p[1], R = PK.R;
+    if (k === 'app') return { title: TITLE[v], icon: v, html: ({ messages: R.threads, free: function () { return R.free(); }, jobs: R.jobs, contacts: R.contacts, photos: R.photos, voicemail: R.voice, calls: R.calls, weather: R.weather })[v]() };
+    if (k === 'thread') { var t = PK.D.threads.filter(function (x) { return x.id === v; })[0]; return { title: (t && t.name) || PK.person(v).name, html: R.thread(v), foot: R.reply() }; }
+    if (k === 'card') return { title: PK.person(v).name, html: R.card(v) };
+    if (k === 'photo') return { title: PK.dark ? 'Photo' : PK.D.photos[+v].place, html: R.photo(+v, { wall: true }) };
+    if (k === 'vm') return { title: 'Voicemail', html: R.vm(+v) };
+  }
+  function badgeHtml(k) {
+    var n = PK.badge[k](); if (!n) return '';
+    return k === 'voicemail' ? '<em class="dot" aria-label="new"></em>' : '<em>' + n + '</em>';
+  }
+  function home() {
+    var c = PK.clock(), w = PK.wxLine(), un = PK.D.threads.filter(function (t) { return t.unread; })[0];
+    var wall = PK.wall || 'eqx-iwatodaidorm-roof-evening';
+    scr.innerHTML = '<div class="hm' + (fcOpen && !PK.dark ? ' fc' : '') + '"><img class="hm-wall" alt="" src="' + PK.BG + wall + '.webp">' + PK.R.sb('') +
+      '<div class="hm-lock"><span class="hm-time">' + PK.esc(c.time) + '</span><span class="hm-date">' + (PK.dark ? 'The Dark Hour' : PK.esc(c.day + ' ' + c.md + ' · ' + c.slot)) + '</span>' +
+      '<button type="button" class="hm-wx" data-gi="-1" aria-expanded="' + fcOpen + '">' + PK.icon(w.k) + '<b>' + PK.esc(w.t) + '</b>' + (w.next ? '<small>· ' + PK.esc(w.next) + ' ' + (fcOpen ? '▴' : '▾') + '</small>' : '') + '</button>' +
+      '<div class="hm-fc"' + (fcOpen && !PK.dark ? '' : ' hidden') + '>' + PK.D.wx.map(function (x, i) { return '<span>' + (i ? x.d : 'Today') + PK.icon(x.k) + x.hi + '°</span>'; }).join('') + '<p>' + PK.esc(PK.D.wxNote) + '</p></div></div>' +
+      '<nav class="hm-grid" aria-label="Apps">' + APPS.map(function (a, i) { return '<button type="button" class="hm-app" data-gi="' + i + '" data-app="' + a[0] + '">' + PK.tile(a[0], painted) + '<span>' + a[1] + '</span>' + badgeHtml(a[0]) + '</button>'; }).join('') + '</nav>' +
+      (un ? '<button type="button" class="hm-peek" data-gi="8" data-thread="' + un.id + '"><b>' + PK.esc(PK.person(un.id).name) + '</b><span>' + PK.esc(un.msgs[un.msgs.length - 1][1]) + '</span></button>' : '<span></span>') +
+      '<div class="hm-soft"><b></b><b>Open</b></div></div>';
+    mark(); nowEl.textContent = 'Home';
+  }
+  function mark() { scr.querySelectorAll('[data-gi]').forEach(function (b) { b.classList.toggle('sel', +b.dataset.gi === gi); }); }
+  function paint(dir) {
+    if (before) { scr.innerHTML = PK.before(); nowEl.textContent = 'Before: today’s screen'; return; }
+    var r = stack[stack.length - 1];
+    if (r === 'home') return home();
+    var V = view(r);
+    scr.innerHTML = '<div class="ap ' + (dir || '') + '"><div>' + PK.R.sb('') + '</div><div class="ap-bar"><button type="button" data-back aria-label="Back">‹</button><h2>' + PK.esc(V.title) + '</h2>' + (V.icon ? PK.icon(V.icon) : '<i></i>') + '</div>' +
+      '<div class="pk-body" id="apb">' + V.html + '</div>' + (V.foot || '<i></i>') + '<div class="hm-soft"><b>‹ Back</b><b>Home</b></div></div>';
+    nowEl.textContent = stack.slice(1).map(function (x) { var p = x.split(':'); return p[0] === 'app' ? TITLE[p[1]] : p[0] === 'thread' || p[0] === 'card' ? PK.person(p[1]).name : p[0] === 'vm' ? 'Voicemail' : 'Photo'; }).join(' › ');
+    if (r.indexOf('vm:') === 0) setTimeout(function () { PK.act('play:' + r.slice(3), scr, function () {}); }, 250);
+  }
+  function open(route, from) {
+    stack.push(route);
+    if (route.indexOf('app:') === 0 && from) { var b = from.getBoundingClientRect(), s = scr.getBoundingClientRect(); scr.style.setProperty('--ox', (b.left + b.width / 2 - s.left) + 'px'); scr.style.setProperty('--oy', (b.top + b.height / 2 - s.top) + 'px'); }
+    paint(route.indexOf('app:') === 0 ? '' : 'fwd');
+  }
+  function back() { if (stack.length > 1) { stack.pop(); paint('back'); } }
+  function goHome() { if (stack.length > 1) { lastApp = stack[1]; stack = ['home']; paint(); } }
+
+  scr.addEventListener('click', function (e) {
+    if (before) return;
+    var b = e.target.closest('[data-back], [data-app], [data-thread], .hm-wx, [data-act], [data-open]'); if (!b) return;
+    if (b.hasAttribute('data-back')) return back();
+    if (b.classList.contains('hm-wx')) { gi = -1; if (!PK.dark) { fcOpen = !fcOpen; home(); } return; }
+    if (b.dataset.app) { gi = +b.dataset.gi; return open('app:' + b.dataset.app, b); }
+    if (b.dataset.thread) { stack = ['home', 'app:messages']; return open('thread:' + b.dataset.thread); }
+    var a = e.target.closest('[data-act]');
+    if (a && PK.act(a.dataset.act, scr, function () { paint(); })) return;
+    if (b.dataset.open) open(b.dataset.open);
+  });
+  PK.keys(F, function (k) {
+    if (before) { PK.toast(scr, 'Before: today’s phone. Press New to try the home screen.'); return; }
+    if (k === 'home' || k === 'soft') { if (stack.length > 1) goHome(); else if (k === 'soft') key('ok'); return; }
+    key(k);
+  });
+  function key(k) {
+    var r = stack[stack.length - 1];
+    if (r === 'home') {
+      if (k === 'ok') { var s = scr.querySelector('[data-gi="' + gi + '"]'); if (s) s.click(); return; }
+      if (k === 'back') return;
+      if (gi === -1) { if (k === 'down') gi = 0; }
+      else if (gi === 8) { if (k === 'up') gi = 6; }
+      else {
+        var row = Math.floor(gi / 3), col = gi % 3;
+        if (k === 'left') gi = Math.max(0, gi - 1);
+        if (k === 'right') gi = Math.min(7, gi + 1);
+        if (k === 'up') gi = row === 0 ? -1 : gi - 3;
+        if (k === 'down') gi = row === 2 ? (scr.querySelector('[data-gi="8"]') ? 8 : gi) : Math.min(7, gi + 3);
+        if (row === 1 && k === 'down' && col === 2) gi = 7;
+      }
+      return mark();
+    }
+    var body = document.getElementById('apb');
+    if (k === 'back' || k === 'left') return back();
+    if (k === 'up' || k === 'down') { if (body) PK.sel(body, k === 'up' ? -1 : 1); return; }
+    if (k === 'ok') { var p = body && PK.picked(body); if (p) p.click(); else if (body) PK.sel(body, 1); }
+  }
+  function group(id, set) { var g = document.getElementById(id); g.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); set(b.dataset.v); paint(); }); }
+  group('cL', function (v) { PK.setDark(F, v === 'dh'); if (v === 'dh') fcOpen = false; });
+  group('cI', function (v) { painted = v === 'painted'; });
+  group('cB', function (v) { before = v === 'before'; });
+  paint();
+})();
+</script>
+</body>
+</html>

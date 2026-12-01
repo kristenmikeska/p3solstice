@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phone Dial</title>
+<!-- DESIGN MOCKUP ONLY (Nov 30 2026). Demo 156, UI. The clock at the flip phone's hinge becomes the app switcher. Today
+     (ui.js openPhone + equinox/phone.js) seven pill buttons in two rows sit on top of every screen. Here there are no tabs at
+     all: the screen shows one app at a time with its name big and a row of dots, and the painted clock's hand points at it.
+     Turn the clock (‹ › on the hinge, ← →, drag it round, or scroll on it) to step through the apps; press it (or H) and a
+     ring of the eight icons opens around it to jump anywhere. Texts, people, jobs, photos, the voicemail and the calls are
+     samples written for these pages (phone-kit.js), not story. Art used as itself: the open flip phone (its clock face is
+     covered by a drawn one so the hand can move), the cut-paper glyphs, real backgrounds and faces. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<link rel="stylesheet" href="phone-kit.css?v=2">
+<style>
+.dl { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; height: 100%; }
+.dl .pk-sb .eqi { --eqi: 1.5em; vertical-align: -.35em; }
+.dl-hd { position: relative; padding: 1.4cqh .4em 1cqh; border-bottom: 2px solid var(--ink); text-align: center; overflow: hidden; }
+.dl-hd h2 { margin: 0; font: italic 900 2.05em/1 var(--loud); letter-spacing: -.005em; text-transform: uppercase; white-space: nowrap; text-shadow: .05em .05em 0 var(--line); }
+.dl-hd h2.r { animation: dl-r .26s var(--swing); } .dl-hd h2.l { animation: dl-l .26s var(--swing); }
+@keyframes dl-r { from { transform: translateX(40%) skewX(-12deg); opacity: 0; } } @keyframes dl-l { from { transform: translateX(-40%) skewX(12deg); opacity: 0; } }
+.dl-hd .nb { position: absolute; top: 2.3cqh; max-width: 24%; padding: .25em .2em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--mute) !important; font: 600 .6em/1 var(--body); }
+.dl-hd .nb.l { left: .25em; } .dl-hd .nb.r { right: .25em; } .dl-hd .nb:hover { color: var(--acc) !important; }
+.dl-dots { display: flex; justify-content: center; align-items: center; gap: .38em; margin-top: .5em; }
+.dl-dots i { width: .42em; height: .42em; border-radius: 50%; background: var(--line); transition: width .2s; }
+.dl-dots i.new { background: var(--acc); }
+.dl-dots i.on { width: 1.3em; border-radius: 99px; background: var(--ink); }
+.dl-hd.deep { display: grid; grid-template-columns: 2em minmax(0, 1fr) 2em; align-items: center; padding: .9cqh .3em .7cqh; }
+.dl-hd.deep h2 { font-size: 1.2em; overflow: hidden; text-overflow: ellipsis; }
+.dl-hd.deep button.bk { color: var(--acc) !important; font: 700 1.6em/1 var(--body); }
+.dl-hd.deep .dl-dots { grid-column: 1 / -1; margin-top: .2em; }
+.dl-hd.prev h2 { opacity: .55; }
+.pane { animation: pane-in .22s var(--swing); } @keyframes pane-in { from { opacity: 0; transform: translateX(var(--dx, 0)); } }
+
+/* the dial: a drawn face over the painted clock (centre .5016 / .4831 of the art), the hand pointing at the open app */
+.dl-face { position: absolute; z-index: 6; left: calc(50.16% - var(--aw) * .036); top: calc(48.31% - var(--aw) * .036); width: calc(var(--aw) * .072); aspect-ratio: 1;
+  border-radius: 50%; touch-action: none; cursor: grab; }
+.dl-face:active { cursor: grabbing; }
+.dl-face svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.dl-face .disc { fill: #f6efe9; stroke: #2a0509; stroke-width: 1.2; }
+.dl-face .tk { stroke: #4a0a12; stroke-width: 1.6; stroke-linecap: round; }
+.dl-face .tk.new { stroke: #d7102c; stroke-width: 2.6; }
+.dl-face .tk.on { stroke: #0a0304; stroke-width: 3; }
+.dl-face .hand { transform-origin: 20px 20px; transition: transform .32s var(--tick); }
+.dl-face .hand line { stroke: #d7102c; stroke-width: 2.4; stroke-linecap: round; }
+.dl-face .hub { fill: #0a0304; }
+.dl-face:hover .disc, .dl-face:focus-visible .disc, .dl-face.open .disc { stroke: #d7102c; stroke-width: 2.2; }
+.dl-face.tick svg { animation: tick .18s var(--tick); } @keyframes tick { 40% { transform: rotate(var(--kick, 6deg)); } }
+.dh .dl-face .disc { fill: #2a0509; stroke: #ff3343; } .dh .dl-face .tk { stroke: #8f0b1f; } .dh .dl-face .tk.on { stroke: #f6efe9; } .dh .dl-face .hand line { stroke: #f6efe9; } .dh .dl-face .hub { fill: #ff3343; }
+.dl-turn { position: absolute; z-index: 6; top: calc(48.31% - var(--aw) * .026); width: calc(var(--aw) * .052); aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%;
+  background: rgba(10, 3, 4, .7); box-shadow: 0 0 0 1.5px #c9a2a5; color: #f6efe9 !important; font: 700 calc(var(--aw) * .03)/1 var(--body); }
+.dl-turn.l { left: calc(40.6% - var(--aw) * .026); } .dl-turn.r { left: calc(59.7% - var(--aw) * .026); }
+.dl-turn:hover, .dl-turn.hit { background: #d7102c; box-shadow: 0 0 0 1.5px #f6efe9; }
+/* the ring */
+.dl-ring { position: absolute; z-index: 7; left: 50.16%; top: 48.31%; width: 0; height: 0; pointer-events: none; }
+.dl-ring::before { content: ""; position: absolute; left: calc(var(--aw) * -.235); top: calc(var(--aw) * -.235); width: calc(var(--aw) * .47); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, rgba(10, 3, 4, .55) 20%, rgba(10, 3, 4, .92) 58%, rgba(10, 3, 4, 0) 71%); opacity: 0; transform: scale(.6); transition: opacity .2s, transform .25s var(--spring); }
+.dl-ring.open { pointer-events: auto; } .dl-ring.open::before { opacity: 1; transform: none; }
+.dl-ring button { position: absolute; left: calc(var(--aw) * -.04); top: calc(var(--aw) * -.04); width: calc(var(--aw) * .08); display: grid; justify-items: center; gap: 2px;
+  transform: rotate(var(--a)) translateY(0) rotate(calc(-1 * var(--a))) scale(.3); opacity: 0; transition: transform .26s var(--spring), opacity .18s; transition-delay: calc(var(--i) * 18ms); }
+.dl-ring.open button { transform: rotate(var(--a)) translateY(calc(var(--aw) * -.155)) rotate(calc(-1 * var(--a))); opacity: 1; }
+.dl-ring .eqi { --eqi: calc(var(--aw) * .068); }
+.dl-ring button span { padding: 1px 4px; background: rgba(10, 3, 4, .85); color: #f6efe9; font: 700 calc(var(--aw) * .016)/1.2 var(--body); white-space: nowrap; }
+.dl-ring button em { position: absolute; top: -2px; right: 6%; width: 9px; height: 9px; border-radius: 50%; background: #d7102c; box-shadow: 0 0 0 2px #0a0304; }
+.dl-ring button.on .eqi::before, .dl-ring button:hover .eqi::before { box-shadow: inset 0 0 0 2px #f6efe9; background: #d7102c; }
+.dl-ring button.on span { background: #f6efe9; color: #0a0304; }
+@media (max-width: 520px) { .dl-ring button span { display: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 156 · UI</span>
+  <h1>The <span>dial</span></h1>
+  <p>No tabs at all. The clock at the phone's hinge picks the app: turn it to step through them, press it for a ring of all eight. Its hand always points at the one you're in.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F"><i class="vig"></i><i class="grain"></i></div>
+  <div class="ctrl" id="cL"><span class="lbl">Look</span>
+    <button type="button" data-v="day" aria-pressed="true">Day</button><button type="button" data-v="dh" aria-pressed="false">Dark Hour</button></div>
+  <div class="ctrl" id="cB"><span class="lbl">Compare</span>
+    <button type="button" data-v="new" aria-pressed="true">New</button><button type="button" data-v="before" aria-pressed="false">Before (today)</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <ul>
+      <li><b class="opt">1</b><strong>One app, one big name.</strong> The top of the screen is just the app's name in big slanted letters, the apps either side in small grey (tap one to go there), and a row of eight dots: the open one long and black, a red dot where something is new. Everything under it is that app. No pills, no second row.</li>
+      <li><b class="opt">2</b><strong>Turn the clock.</strong> The painted clock at the hinge gets a moving hand. ‹ and › on the hinge, ← → on the keyboard or the d-pad, dragging round the face or scrolling on it turns it one app a click: the hand swings to the next mark and the name slides in. Eight marks for Messages, Who's free, Jobs, Contacts, Photos, Voicemail, Calls and Weather; the marks with something new are red.</li>
+      <li><b class="opt">3</b><strong>Press the clock.</strong> A ring of the eight icons opens around it (with words on wider screens). Tap one, or ← → and Enter, to jump straight there; Esc closes it.</li>
+      <li><b class="opt">4</b><strong>The Dark Hour.</strong> The face turns red, the hand bone, the status bar reads 0:00; the screen goes red and black like today's Dark Hour phone.</li>
+    </ul>
+    <p><strong>Keys:</strong> ← → turn, ↑ ↓ move, Enter opens, Esc / Backspace goes back, H (or the clock) opens the ring. The painted d-pad and soft keys work too. <strong>Before</strong> shows today's screen.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p class="art"><strong>Art:</strong> optional (1): the hinge clock painted with no hands and eight small marks round the face (a clean dial for the drawn hand to sit on). The mockup draws a bone face over Kat's painted one.</p>
+    <p><strong>Code: medium.</strong> ui.js openPhone keeps every app and hook (msgs / free / jobs / people, thread, card, Go now, Call / Message, openPhone(thread)); its tab strip (tabsHtml) becomes the name header + dots, and wireTabs' clicks become dial steps. equinox/phone.js's Photos / Voicemail / Calls join the same order. The dial is a small layer over game.css's phone art at the hinge (its position is already measured there), with pointer drag, wheel and the keys; reduced motion: the hand jumps, no slides. The forecast becomes its own stop on the dial, today's sky stays in the status bar.</p>
+    <p class="ask"><strong>Questions for Kat:</strong> Is eight stops too many to turn through (Messages first, then the most used)? Should Weather be a stop, or only the little sky in the status bar? Should the ring show the icons only, or icons and words always?</p>
+  </div>
+</section>
+<script src="phone-kit.js?v=2"></script>
+<script>
+(function () {
+  var F = document.getElementById('F'), D = PK.D;
+  var APPS = [['messages', 'Messages'], ['free', 'Who’s free'], ['jobs', 'Jobs'], ['contacts', 'Contacts'], ['photos', 'Photos'], ['voicemail', 'Voicemail'], ['calls', 'Calls'], ['weather', 'Weather']];
+  var N = APPS.length, STEP = 360 / N;
+  var ticks = APPS.map(function (a, i) { var r = i * STEP * Math.PI / 180; return '<line class="tk" data-tk="' + i + '" x1="' + (20 + Math.sin(r) * 13) + '" y1="' + (20 - Math.cos(r) * 13) + '" x2="' + (20 + Math.sin(r) * 17) + '" y2="' + (20 - Math.cos(r) * 17) + '"/>'; }).join('');
+  var extra = '<button type="button" class="dl-turn l" data-turn="-1" aria-label="Turn the dial back">‹</button><button type="button" class="dl-turn r" data-turn="1" aria-label="Turn the dial on">›</button>' +
+    '<div class="dl-face" id="face" role="slider" tabindex="0" aria-label="App dial" aria-valuemin="1" aria-valuemax="' + N + '"><svg viewBox="0 0 40 40" aria-hidden="true"><circle class="disc" cx="20" cy="20" r="19"/>' + ticks + '<g class="hand" id="hand"><line x1="20" y1="22" x2="20" y2="6"/></g><circle class="hub" cx="20" cy="20" r="2.4"/></svg></div>' +
+    '<div class="dl-ring" id="ring" aria-hidden="true">' + APPS.map(function (a, i) { return '<button type="button" data-ring="' + i + '" style="--a:' + (i * STEP) + 'deg;--i:' + i + '" tabindex="-1">' + PK.icon(a[0], 'tile') + '<span>' + a[1] + '</span></button>'; }).join('') + '</div>';
+  var M = PK.mount(F, { phoneExtra: extra, side: '<h3>Try it</h3><p><kbd>←</kbd><kbd>→</kbd> turn the dial · <kbd>↑</kbd><kbd>↓</kbd> move · <kbd>Enter</kbd> open · <kbd>Esc</kbd> back · <kbd>H</kbd> the ring</p><p>Or drag the clock at the hinge round, scroll on it, or tap ‹ › beside it. Press it for all eight.</p><p class="now" id="now">Messages</p>' });
+  var scr = M.scr, nowEl = document.getElementById('now'), face = document.getElementById('face'), hand = document.getElementById('hand'), ring = document.getElementById('ring');
+  F.querySelector('.pk-key[data-key="home"]').hidden = true; // the drawn face takes the clock's place
+  var cur = 0, ang = 0, stack = [], before = false, ringOn = false, ringAt = 0;
+
+  function isNew(k) { return !!PK.badge[k](); }
+  function root(k) { var R = PK.R; return ({ messages: R.threads, free: function () { return R.free(); }, jobs: R.jobs, contacts: R.contacts, photos: R.photos, voicemail: R.voice, calls: R.calls, weather: R.weather })[k](); }
+  function sub(r) {
+    var p = r.split(':'), k = p[0], v = p[1];
+    if (k === 'thread') { var t = D.threads.filter(function (x) { return x.id === v; })[0]; return { title: (t && t.name) || PK.person(v).name, html: PK.R.thread(v), foot: PK.R.reply() }; }
+    if (k === 'card') return { title: PK.person(v).name, html: PK.R.card(v) };
+    if (k === 'photo') return { title: PK.dark ? 'Photo' : D.photos[+v].place, html: PK.R.photo(+v) };
+    if (k === 'vm') return { title: 'Voicemail', html: PK.R.vm(+v) };
+  }
+  function dots() { return '<div class="dl-dots" aria-hidden="true">' + APPS.map(function (a, i) { return '<i class="' + (i === cur ? 'on' : isNew(a[0]) ? 'new' : '') + '"></i>'; }).join('') + '</div>'; }
+  function paintFace() {
+    hand.style.transform = 'rotate(' + ang + 'deg)';
+    face.querySelectorAll('[data-tk]').forEach(function (t) { var i = +t.dataset.tk; t.setAttribute('class', 'tk' + (i === cur ? ' on' : isNew(APPS[i][0]) ? ' new' : '')); });
+    face.setAttribute('aria-valuenow', cur + 1); face.setAttribute('aria-valuetext', APPS[cur][1]);
+    ring.querySelectorAll('[data-ring]').forEach(function (b) { var i = +b.dataset.ring; b.classList.toggle('on', i === (ringOn ? ringAt : cur)); var e = b.querySelector('em'); if (isNew(APPS[i][0]) && !e) b.insertAdjacentHTML('beforeend', '<em></em>'); else if (!isNew(APPS[i][0]) && e) e.remove(); });
+  }
+  function paint(dir) {
+    if (before) { scr.innerHTML = PK.before(); nowEl.textContent = 'Before: today’s screen'; paintFace(); return; }
+    var k = APPS[cur][0], deep = stack.length > 0, V = deep ? sub(stack[stack.length - 1]) : { title: APPS[cur][1], html: root(k) };
+    var w = PK.wxLine(), show = ringOn ? ringAt : cur;
+    var hd = deep ? '<div class="dl-hd deep"><button type="button" class="bk" data-back aria-label="Back">‹</button><h2>' + PK.esc(V.title) + '</h2><span></span>' + dots() + '</div>'
+      : '<div class="dl-hd' + (ringOn && ringAt !== cur ? ' prev' : '') + '"><button type="button" class="nb l" data-turn="-1">‹ ' + PK.esc(APPS[(cur + N - 1) % N][1]) + '</button><h2 class="' + (dir > 0 ? 'r' : dir < 0 ? 'l' : '') + '">' + PK.esc(APPS[show][1]) + '</h2><button type="button" class="nb r" data-turn="1">' + PK.esc(APPS[(cur + 1) % N][1]) + ' ›</button>' + dots() + '</div>';
+    scr.innerHTML = '<div class="dl">' + PK.R.sb('') + hd + '<div class="pk-body pane" id="pb" style="--dx:' + (dir > 0 ? '10%' : dir < 0 ? '-10%' : '0') + '">' + V.html + '</div>' + (V.foot || '<i></i>') + '</div>';
+    var mid = scr.querySelector('.pk-sb > span:nth-child(2)'); if (mid) mid.innerHTML = PK.icon(w.k) + ' ' + PK.esc(PK.dark ? '' : D.wx[0].hi + '°');
+    nowEl.textContent = [APPS[cur][1]].concat(stack.map(function (r) { return sub(r).title; })).join(' › ');
+    paintFace();
+    var top = stack[stack.length - 1] || '';
+    if (top.indexOf('vm:') === 0) setTimeout(function () { PK.act('play:' + top.slice(3), scr, function () {}); }, 250);
+  }
+  function kick(d) { face.style.setProperty('--kick', (d > 0 ? 8 : -8) + 'deg'); face.classList.remove('tick'); void face.offsetWidth; face.classList.add('tick'); }
+  function turn(d) {
+    if (before) return;
+    if (ringOn) { ringAt = (ringAt + d + N) % N; ang += d * STEP; paint(0); return; }
+    cur = (cur + d + N) % N; ang += d * STEP; stack = []; kick(d); paint(d);
+  }
+  function jump(i) {
+    var base = ringOn ? ringAt : cur, a = ((i - base + N) % N), d = ((i - cur + N) % N); if (a > N / 2) a -= N; if (d > N / 2) d -= N;
+    ang += a * STEP; cur = i; stack = []; closeRing(true); kick(d || 1); paint(d >= 0 ? 1 : -1);
+  }
+  function openRing() { if (before) return; ringOn = true; ringAt = cur; ring.classList.add('open'); face.classList.add('open'); ring.setAttribute('aria-hidden', 'false'); ring.querySelectorAll('button').forEach(function (b) { b.tabIndex = 0; }); paintFace(); }
+  function closeRing(keep) {
+    if (!ringOn) return; ringOn = false; ring.classList.remove('open'); face.classList.remove('open'); ring.setAttribute('aria-hidden', 'true'); ring.querySelectorAll('button').forEach(function (b) { b.tabIndex = -1; });
+    if (!keep) { var d = ((ringAt - cur + N) % N); if (d > N / 2) d -= N; ang -= d * STEP; paint(0); }
+  }
+
+  // The face: a tap opens the ring, a drag round it turns, the wheel turns.
+  var drag = null;
+  var angleAt = function (e) { var r = face.getBoundingClientRect(); return Math.atan2(e.clientX - (r.left + r.width / 2), -(e.clientY - (r.top + r.height / 2))) * 180 / Math.PI; };
+  face.addEventListener('pointerdown', function (e) { drag = { a: angleAt(e), acc: 0, moved: false }; face.setPointerCapture(e.pointerId); });
+  face.addEventListener('pointermove', function (e) {
+    if (!drag) return; var a = angleAt(e), d = a - drag.a; if (d > 180) d -= 360; if (d < -180) d += 360; drag.a = a; drag.acc += d;
+    if (Math.abs(drag.acc) > 6) drag.moved = true;
+    while (Math.abs(drag.acc) >= STEP * .8) { var s = drag.acc > 0 ? 1 : -1; drag.acc -= s * STEP; if (ringOn) closeRing(); turn(s); }
+  });
+  face.addEventListener('pointerup', function () { if (drag && !drag.moved) (ringOn ? closeRing() : openRing()); drag = null; });
+  face.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); ringOn ? closeRing() : openRing(); } });
+  var wheelT = 0;
+  face.addEventListener('wheel', function (e) { e.preventDefault(); var t = Date.now(); if (t - wheelT < 160) return; wheelT = t; turn((e.deltaY || e.deltaX) > 0 ? 1 : -1); }, { passive: false });
+  F.querySelectorAll('.dl-turn').forEach(function (b) { b.addEventListener('click', function () { turn(+b.dataset.turn); }); });
+  ring.addEventListener('click', function (e) { var b = e.target.closest('[data-ring]'); if (b) jump(+b.dataset.ring); });
+  ring.addEventListener('pointerover', function (e) { var b = e.target.closest('[data-ring]'); if (b && ringOn && e.pointerType === 'mouse') { var i = +b.dataset.ring; if (i !== ringAt) { var d = ((i - ringAt + N) % N); if (d > N / 2) d -= N; ang += d * STEP; ringAt = i; paint(0); } } });
+
+  scr.addEventListener('click', function (e) {
+    if (before) return;
+    if (ringOn) closeRing();
+    var b = e.target.closest('[data-turn], [data-back], [data-act], [data-open]'); if (!b) return;
+    if (b.dataset.turn) return turn(+b.dataset.turn);
+    if (b.hasAttribute('data-back')) { stack.pop(); return paint(-1); }
+    var a = e.target.closest('[data-act]');
+    if (a && PK.act(a.dataset.act, scr, function () { paint(0); })) return;
+    if (b.dataset.open) { stack.push(b.dataset.open); paint(1); }
+  });
+  PK.keys(F, function (k) {
+    if (before) { PK.toast(scr, 'Before: today’s phone. Press New to try the dial.'); return; }
+    var body = document.getElementById('pb');
+    if (k === 'home' || k === 'soft') return ringOn ? closeRing() : openRing();
+    if (ringOn) {
+      if (k === 'left' || k === 'up') return turn(-1);
+      if (k === 'right' || k === 'down') return turn(1);
+      if (k === 'ok') return jump(ringAt);
+      if (k === 'back') return closeRing();
+    }
+    if (k === 'left' || k === 'right') return turn(k === 'left' ? -1 : 1);
+    if (k === 'back') { if (stack.length) { stack.pop(); paint(-1); } return; }
+    if (k === 'up' || k === 'down') return PK.sel(body, k === 'up' ? -1 : 1);
+    if (k === 'ok') { var p = PK.picked(body); if (p) p.click(); else PK.sel(body, 1); }
+  });
+  function group(id, set) { var g = document.getElementById(id); g.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); set(b.dataset.v); paint(0); }); }
+  group('cL', function (v) { PK.setDark(F, v === 'dh'); });
+  group('cB', function (v) { before = v === 'before'; closeRing(true); });
+  paint(0);
+})();
+</script>
+</body>
+</html>
