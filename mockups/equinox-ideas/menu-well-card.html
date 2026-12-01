@@ -12,6 +12,9 @@
      descent, Enter at B26F (The First Hill · open up to B60F), Teleport (2 block starts reached), Menu, Skills, Fuuka's line,
      Solar's card (Lv, Persona, EXP, seven stats, skills, party, yen · best floor · full moons) and her figure, Return to the dorm /
      ? / Settings / Music / SFX. Three takes: A pinned with red thread, B the stopped clock, C the gothic window.
+     Dec 1, Kat's notes on A (only A changed; B and C untouched): the top line moved down so it isn't cut off, Solar lower so her
+     head clears THE WELL, the thread from the pin to the chosen button removed (the pin stays; the chosen plate has a red edge),
+     the party one row per member (face, name, Lv, HP and SP bars with numbers). Art prompts: EQUINOX-ART-TODO 68.
      "In the game": the real hub, built inside an iframe that loads Equinox's own battle stylesheets and equinox/hub.css in the
      order femc-battle.html writes them, with hoHub()'s own markup and battle.js buttonNav's keys (REAL_HUB below).
      Art used as itself: Solar's Equinox figure (art/solar/arms-crossed), Equinox faces, the clock face, the Well shaft backdrop.
@@ -66,8 +69,8 @@
 .a .crack { left: 0; top: 0; width: 70cqw; height: 100cqh; z-index: 1; }
 .a .crack path { stroke: var(--ink); stroke-width: 1.6; opacity: .55; }
 .a .crack path.hl { stroke: var(--bone); stroke-width: .8; opacity: .35; }
-.a .fig { position: absolute; z-index: 2; left: 13cqw; bottom: -6cqh; height: 102cqh; transform: rotate(-3deg); }
-.a .title { position: absolute; z-index: 4; left: 2.4cqw; top: 3.4cqh; transform: rotate(-6deg); transform-origin: 0 0; }
+.a .fig { position: absolute; z-index: 2; left: 13cqw; bottom: -24cqh; height: 92cqh; transform: rotate(-3deg); } /* Dec 1: lower, head clear of the title */
+.a .title { position: absolute; z-index: 4; left: 2.4cqw; top: 8.5cqh; transform: rotate(-4deg); transform-origin: 0 0; } /* Dec 1: room for the top line */
 .a .title .k { display: inline-block; padding: .6cqh 1cqw; background: var(--ink); color: var(--bone); font: italic 900 2cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; }
 .a .title .k em { margin-left: .8cqw; padding: .2cqh .5cqw; background: var(--crim); font-style: normal; font-size: 1.5cqh; }
 .a .ransom { display: flex; gap: .3cqw; margin-top: 1cqh; }
@@ -80,8 +83,8 @@
 .a .plate { position: relative; min-width: 21cqw; padding: 1.1cqh 2cqw 1cqh 2cqw; background: var(--ink); color: var(--bone); font: italic 900 4.2cqh/1 var(--loud); letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; text-align: right;
   clip-path: polygon(2% 6%, 100% 0, 98% 94%, 0 100%); transition: transform .2s var(--tick); }
 .a .plate small { display: block; margin-top: .4cqh; font: 600 1.55cqh/1 var(--body); letter-spacing: .04em; text-transform: none; color: var(--ash); }
-.a .plate.on { background: var(--bone); color: var(--red); transform: scale(1.08) translateX(-1cqw); } .a .plate.on small { color: var(--ink); }
-.a .cc { right: 3cqw; top: 11cqh; width: 27cqw; background: rgba(18, 4, 6, .95); border: 1px solid var(--clot); box-shadow: 1.2cqh 1.2cqh 0 rgba(0, 0, 0, .55); transform: rotate(2deg); }
+.a .plate.on { background: var(--bone); color: var(--red); transform: scale(1.08) translateX(-1cqw); box-shadow: inset 1.1cqh 0 0 var(--red); } .a .plate.on small { color: var(--ink); }
+.a .cc { right: 3cqw; top: 10cqh; width: 27cqw; background: rgba(18, 4, 6, .95); border: 1px solid var(--clot); box-shadow: 1.2cqh 1.2cqh 0 rgba(0, 0, 0, .55); transform: rotate(2deg); }
 .a .cc::before { content: ""; position: absolute; left: 50%; top: -1.3cqh; z-index: 2; width: 2.6cqh; height: 2.6cqh; margin-left: -1.3cqh; border-radius: 50%; background: radial-gradient(circle at 35% 35%, var(--red2), var(--crim) 70%); box-shadow: 0 .3cqh .6cqh rgba(0, 0, 0, .7); }
 .a .cc-head { padding: 1.4cqh 1.6cqw 1cqh; background: var(--bone); color: var(--ink); }
 .a .cc-head b { color: var(--ink); } .a .cc-clock { color: var(--crim); }
@@ -90,9 +93,20 @@
 .a .cc .exp { background: var(--blood); } .a .cc .exp i { background: var(--red); }
 .a .cc .st div, .a .cc .sk span { background: var(--blood); } .a .cc .meta b { color: var(--bone); }
 .a .cc .pty img { border-radius: 50%; background: var(--blood); }
-.a .thread { position: absolute; inset: 0; z-index: 7; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
-.a .thread path { fill: none; stroke: var(--red); stroke-width: 2.2; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .8)); transition: d .3s var(--swing); }
-.a .thread circle { fill: var(--red2); }
+/* Dec 1: A's party, one row per member (face, name and Lv, then HP and SP bars with numbers) */
+.a .cc .pty.rows { grid-template-columns: 1fr; gap: .8cqh; margin-top: 1.4cqh; }
+.a .cc .pm { display: grid; grid-template-columns: 4.4cqh 10.5cqh minmax(0, 1fr); align-items: center; gap: 0 .8cqw; padding: .5cqh .7cqw; background: rgba(42, 5, 9, .55); border-left: .3cqh solid var(--crim); }
+.a .cc .pm img { width: 4.4cqh; height: 4.4cqh; }
+.a .cc .pm .nm { min-width: 0; }
+.a .cc .pm .nm b { display: block; font: italic 800 1.9cqh/1 var(--loud); text-transform: uppercase; letter-spacing: .04em; color: var(--bone); white-space: nowrap; }
+.a .cc .pm .nm small { margin-top: .35cqh; }
+.a .cc .bars { display: grid; gap: .45cqh; min-width: 0; }
+.a .cc .bar { display: grid; grid-template-columns: 2.4cqh minmax(0, 1fr) 6.6cqh; align-items: center; gap: .5cqw; }
+.a .cc .bar b { font: 700 1.2cqh/1 var(--body); letter-spacing: .08em; color: var(--ash); }
+.a .cc .bar i { display: block; height: .7cqh; background: var(--ink); }
+.a .cc .bar i u { display: block; height: 100%; background: var(--red); }
+.a .cc .bar.sp i u { background: var(--bone); opacity: .8; }
+.a .cc .bar em { font: 600 1.35cqh/1 var(--body); font-style: normal; font-variant-numeric: tabular-nums; text-align: right; color: var(--bone); white-space: nowrap; }
 .a .navl { right: 3cqw; bottom: 4cqh; width: 27cqw; padding: .9cqh 1cqw; background: var(--ink); border-left: .5cqh solid var(--red); color: var(--bone); }
 
 /* ── B: the stopped clock ── */
@@ -183,8 +197,12 @@
 
 @media (max-width: 720px) {
   .a .fig, .b .fig { height: 70cqh; left: -6cqw; } .a .splash { width: 90cqw; }
-  .a .title { top: 2cqh; } .a .ransom i { font-size: 5cqh; }
-  .a .plates { right: auto; left: 30cqw; top: 22cqh; transform: rotate(-4deg); } .a .plate { font-size: 3cqh; min-width: 44cqw; }
+  .a .title { top: 6cqh; transform: rotate(-3deg); } .a .ransom i { font-size: 5cqh; } .a .sub { font-size: 1.9cqh; }
+  .a .fig { bottom: -10cqh; }
+  .a .plates { right: auto; left: 30cqw; top: 22cqh; gap: 1.2cqh; transform: rotate(-4deg); } .a .plate { font-size: 2.5cqh; min-width: 44cqw; padding: .9cqh 2cqw .8cqh; } .a .plate small { font-size: 1.25cqh; }
+  .frame .a .cc { left: 3cqw; width: auto; bottom: 2cqh; } .a .cc h3 { font-size: 3.6cqh; } .a .cc .st { margin: 1cqh 0; }
+  .a .cc .pm { grid-template-columns: 3.8cqh 10cqh minmax(0, 1fr); padding: .3cqh .7cqw; } .a .cc .pm img { width: 3.8cqh; height: 3.8cqh; }
+  .a .cc .bars { grid-template-columns: 1fr 1fr; gap: 0 2cqw; }
   .a .cc, .b .cc, .c .cc { top: auto; bottom: 3cqh; right: 3cqw; width: 70cqw; transform: none; } .a .navl, .b .navl, .c .navl { display: none; }
   .a .cc .sk, .b .cc .sk, .c .cc .sk { display: none; }
   .b .clock, .b .crack { width: 50cqh; height: 50cqh; } .b .hand, .b .pivot { left: calc(3cqw + 25cqh); top: 34cqh; } .b .hand.h { height: 13cqh; margin-top: -13cqh; } .b .hand.m { height: 20cqh; margin-top: -20cqh; }
@@ -192,7 +210,6 @@
   .c .arch, .c .crack { left: 40cqw; width: 58cqw; height: 54cqh; } .c .fig { left: 44cqw; height: 54cqh; bottom: auto; top: 8cqh; } .c .rope { left: 69cqw; }
   .c .knots { top: 24cqh; width: 40cqw; }
 }
-@media (prefers-reduced-motion: reduce) { .a .thread path { transition: none; } }
 </style>
 </head>
 <body>
@@ -218,7 +235,6 @@
         <span class="sub">Tonight’s descent</span></div>
       <div class="plates" data-cmds></div>
       <div class="cc" data-card></div>
-      <svg class="thread" aria-hidden="true"><path d="M0 0"/><circle r="4"/></svg>
       <p class="navl" data-navl></p>
       <div class="tools" data-tools></div>
     </div>
@@ -270,7 +286,7 @@
     <h2>What's here</h2>
     <p>The same screen as the game's hub, with the same buttons and facts: the date, the Dark Hour and difficulty, THE WELL and "Tonight's descent", Enter at B26F, Teleport, Menu, Skills, Fuuka's line, Solar's card and her figure, and Return to the dorm / ? / Settings / Music / SFX. Click the frame, then use ↑↓ (or hover) to choose and Enter to pick. Esc opens Settings, M opens the menu, as in the game.</p>
     <ul>
-      <li><b class="opt">A</b><strong>Red thread.</strong> Closest to 157's B: the red splash (now cracked like glass), Solar as a cut-out, THE WELL in ransom letters, and cleaner black plates. The card is a plain dark rectangle like the hub's, with a bone CALLING CARD strip on top and a stopped clock at 00:00. It hangs from a red pin, and a red thread runs from the pin to the button you're on.</li>
+      <li><b class="opt">A</b><strong>Red thread.</strong> Closest to 157's B: the red splash (now cracked like glass), Solar as a cut-out, THE WELL in ransom letters, and cleaner black plates. The card is a plain dark rectangle like the hub's, with a bone CALLING CARD strip on top and a stopped clock at 00:00. It hangs from a red pin. <em>Changed Dec 1 (Kat's notes):</em> the top line has room now, Solar stands lower so her head is clear of THE WELL, the thread to the button is gone (the chosen plate turns bone with a red edge), and the party is one row each: face, name, level, HP and SP bars with numbers. The red dots behind are a stand-in for a painted backdrop (art list 68).</li>
       <li><b class="opt">B</b><strong>Stopped clock.</strong> A huge cracked clock stopped at midnight behind Solar. The commands are hours (XII, I, II, III), and the clock's red hand swings to the one you choose. THE WELL in a gothic letter. The card is a white P5 calling card: a clean rectangle with one cut corner, tied with red thread, with the hub's boxed stats in black.</li>
       <li><b class="opt">C</b><strong>Gothic window.</strong> Solar in front of a tall church window with red glass, one pane cracked, and the red rope going down past her. The commands hang on a red thread with knots; the chosen one gets the bone bar. The card is dark with a thin double frame, red corners and a wax seal with a clock in it, and "Calling Card" written in the gothic letter.</li>
       <li><b class="opt">×</b><strong>In the game.</strong> The real hub Equinox has now (equinox/hub.css on battle.js's own hub), loaded with the game's own stylesheets. Same keys: arrows, hover, Enter, Esc.</li>
@@ -279,7 +295,7 @@
   <div>
     <h2>What it would take</h2>
     <p><strong>Art:</strong> none. Solar's menu figure, the faces, the clock face and the Well's shaft backdrop are used as they are. Optional: a painted gothic window for C, and a cracked-glass texture to replace the drawn cracks.</p>
-    <p><strong>Code: small.</strong> It's CSS on the same hub (battle.js <code>hoHub()</code>, <code>hubSolar()</code>), like hub.css today. Two small extras: the card's header line ("Tonight" and the clock) and, for A, the thread drawn from the pin to the chosen button (or B's clock hand). The gothic letter in B and C is a web font (Pirata One) the game would load. Keys, pad and mouse stay the hub's own.</p>
+    <p><strong>Code: small.</strong> It's CSS on the same hub (battle.js <code>hoHub()</code>, <code>hubSolar()</code>), like hub.css today. Two small extras: the card's header line ("Tonight" and the clock) and, for A, the party's HP and SP bars (or B's clock hand). The gothic letter in B and C is a web font (Pirata One) the game would load. Keys, pad and mouse stay the hub's own.</p>
     <p class="ask"><strong>Questions for Kat:</strong> 1. A, B or C, or a mix (say A's thread with C's card)? 2. Dark card (A, C) or white card (B)? 3. Gothic letter for THE WELL, or keep the ransom letters? 4. Teleport opens the Well from above (demo 163): happy with that?</p>
   </div>
 </section>
@@ -289,6 +305,8 @@
   var STATS = [['HP', 142], ['SP', 88], ['ST', 9], ['MA', 12], ['EN', 8], ['AG', 10], ['LU', 9]];
   var SK = ['Agi', 'Daybreak', 'Dia', 'Golden Rope'];
   var PTY = [['haechan', 'Haechan', 11], ['minji', 'Minji', 10], ['jungwon', 'Jungwon', 11]];
+  // Sample HP / SP for A's party rows (hp, hp max, sp, sp max), same order as PTY.
+  var PTY_HPSP = [[118, 134, 52, 71], [121, 121, 80, 96], [96, 140, 44, 58]];
   var CMDS = [['Enter at B26F', 'The First Hill · open up to B60F'], ['Teleport', '2 block starts reached'], ['Menu', 'Party 4/4 · Personas · Equipment · Items'], ['Skills', 'Haenim · 3 SP']];
   var ROMAN = ['XII', 'I', 'II', 'III'];
   var NAVL = 'Fuuka is navigating. Go as deep as you like, then leave at an access point.';
@@ -317,8 +335,14 @@
       '<div class="exp"><i></i></div><div class="expl"><span>EXP 338 / 520</span><span>3 skill pts</span></div>' +
       '<div class="st">' + STATS.map(function (s) { return '<div><span>' + s[0] + '</span><b>' + s[1] + '</b></div>'; }).join('') + '</div>' +
       '<div class="sk">' + SK.map(function (s) { return '<span>' + s + '</span>'; }).join('') + '</div>' +
-      '<div class="pty">' + PTY.map(function (p) { return '<span><img src="' + P + p[0] + '-equinox/serious.webp" alt=""><span>' + p[1] + '<small>Lv ' + p[2] + '</small></span></span>'; }).join('') + '</div>' +
+      (c === 'a' ? ptyRows() : '<div class="pty">' + PTY.map(function (p) { return '<span><img src="' + P + p[0] + '-equinox/serious.webp" alt=""><span>' + p[1] + '<small>Lv ' + p[2] + '</small></span></span>'; }).join('') + '</div>') +
       '<p class="meta"><b>¥12,480</b> · best B31F · 2 full moons cleared</p></div>';
+  }
+  // A (Dec 1): one row per party member, stacked: face, name and Lv, then HP and SP bars with numbers.
+  function ptyRows() {
+    var bar = function (k, v, m) { return '<div class="bar ' + k + '"><b>' + k.toUpperCase() + '</b><i><u style="width:' + Math.round(v / m * 100) + '%"></u></i><em>' + v + '/' + m + '</em></div>'; };
+    return '<div class="pty rows">' + PTY.map(function (p, i) { var h = PTY_HPSP[i];
+      return '<div class="pm"><img src="' + P + p[0] + '-equinox/serious.webp" alt=""><div class="nm"><b>' + p[1] + '</b><small>Lv ' + p[2] + '</small></div><div class="bars">' + bar('hp', h[0], h[1]) + bar('sp', h[2], h[3]) + '</div></div>'; }).join('') + '</div>';
   }
   function cmdHtml(c, i) {
     var t = CMDS[i][0], s = CMDS[i][1];
@@ -339,22 +363,10 @@
     crack(F.querySelector('[data-crack="c"]'), 225, 300, 6, 120, 11);
   }
   var btns = function () { return [].slice.call(F.querySelectorAll('.look.' + look + ' [data-c]')); };
-  // A: the thread from the card's pin to the chosen plate (frame pixels).
-  function thread() {
-    if (look !== 'a') return;
-    var L = F.querySelector('.look.a'), svg = L.querySelector('.thread'), cc = L.querySelector('.cc'), b = L.querySelector('.plate.on');
-    if (!b) return;
-    var fr = F.getBoundingClientRect(), c = cc.getBoundingClientRect(), r = b.getBoundingClientRect();
-    var x1 = c.left + c.width / 2 - fr.left, y1 = c.top - fr.top + 2, x2 = r.right - fr.left - 4, y2 = r.top + r.height / 2 - fr.top;
-    var mx = (x1 + x2) / 2, my = Math.max(y1, y2) + Math.abs(x1 - x2) * .18;
-    svg.querySelector('path').setAttribute('d', 'M' + x1 + ' ' + y1 + 'Q' + mx + ' ' + my + ' ' + x2 + ' ' + y2);
-    var dot = svg.querySelector('circle'); dot.setAttribute('cx', x2); dot.setAttribute('cy', y2);
-  }
   // buttonNav's show(): the chosen one is `.on` and has focus (once the frame has been used, so the page never jumps on load).
   function paint() {
     btns().forEach(function (b, j) { b.classList.toggle('on', j === sel); b.tabIndex = j === sel ? 0 : -1; if (j === sel && keyed && F.contains(document.activeElement)) b.focus({ preventScroll: true }); });
     var m = document.getElementById('minute'); if (m) m.style.transform = 'rotate(' + (sel * 30) + 'deg)';
-    thread();
   }
   function toast(t) { var el = document.getElementById('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { el.classList.remove('on'); }, 1900); }
   function act(i) { sel = i; paint(); toast(MSG[i]); }
@@ -378,7 +390,6 @@
   document.getElementById('looks').addEventListener('click', function (e) { var b = e.target.closest('[data-l]'); if (b) setLook(b.dataset.l); });
   document.getElementById('go').addEventListener('click', function () { if (look === 'x') realSend({ go: 'run' }); else act(0); });
   document.getElementById('warp').addEventListener('click', function () { if (look === 'x') realSend({ go: 'warp' }); else { act(1); F.focus({ preventScroll: true }); } });
-  window.addEventListener('resize', thread);
 
   /* ── "In the game": the real hub. An iframe (srcdoc, at the repo root like femc-battle.html) with <html data-game="equinox">
      and the stylesheets femc-battle.html uses inside Equinox, in its order: the blood-red battle copies (equinox/css/battle-*.css),
@@ -408,7 +419,7 @@
   }
   function realSend(m) { if (realFrame && realFrame.contentWindow) realFrame.contentWindow.postMessage(m, '*'); }
   window.addEventListener('message', function (e) { if (realFrame && e.source === realFrame.contentWindow && e.data && e.data.eqb === 'toast') toast(e.data.t); });
-  if (window.ResizeObserver) new ResizeObserver(function () { realFit(); thread(); }).observe(F); else window.addEventListener('resize', realFit);
+  if (window.ResizeObserver) new ResizeObserver(function () { realFit(); }).observe(F); else window.addEventListener('resize', realFit);
 
   function REAL_HUB() {
     var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
