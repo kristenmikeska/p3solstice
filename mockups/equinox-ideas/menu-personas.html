@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Personas</title>
+<!-- DESIGN MOCKUP ONLY (Nov 30 2026). Demo 160, menus. The menu's Personas and Skills pages (game/menu.js personasTab, kitHtml;
+     Equinox's red copy in equinox/css/solstice-pages.css): the who-bar, the Persona's art, arcana and name (with its Korean name),
+     seven stats, affinities, the skill slots with each skill's cost and description, the blurb and Solar's forms. Three new looks
+     plus "Before" (today's layout): A a P5R-style Persona status screen (big art, slanted stat bars and skill list), B a
+     Compendium page torn from a book (engraved art, margin notes, a red thread bookmark), C a mirror the Persona stands behind
+     (fogged glass you wipe with the pointer, weaknesses as cracks). Art used as itself: Equinox Persona art (Haenim, Dalnim in
+     equinox/art/personas), Theia, Hyeonmu and Polydeuces (battle/art/personas), Equinox faces, a Well backdrop. Sample numbers.
+     No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.frame:focus-visible { outline: 2px solid var(--red2); outline-offset: 3px; }
+.stage { position: absolute; inset: 0; }
+.toast { position: absolute; z-index: 30; left: 50%; bottom: 2.4cqh; transform: translate(-50%, 2cqh); padding: 1cqh 2cqw .9cqh; background: var(--bone); color: var(--ink); font: italic 800 2cqh/1.2 var(--loud); letter-spacing: .08em; text-transform: uppercase; opacity: 0; transition: opacity .25s, transform .25s var(--spring); max-width: 80cqw; text-align: center; pointer-events: none; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+.who { position: absolute; z-index: 20; display: flex; gap: .5cqw; }
+.who button { width: 6cqh; height: 6cqh; overflow: hidden; border: .3cqh solid var(--clot); background: var(--blood); transition: transform .2s var(--tick), border-color .15s; }
+.who button img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; }
+.who button.on { border-color: var(--red); transform: translateY(-.6cqh) scale(1.08); }
+.tabs { position: absolute; z-index: 20; right: 2cqw; top: 2.4cqh; display: flex; gap: .5cqw; }
+.tabs button { padding: .8cqh 1.2cqw .7cqh; background: rgba(10, 3, 4, .85); border: 1px solid var(--clot); font: italic 900 2cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; }
+.tabs button.on { background: var(--red); color: var(--ink); border-color: var(--red); }
+.el { display: inline-block; width: 1.1em; height: 1.1em; vertical-align: -.15em; }
+@keyframes inR { from { opacity: 0; transform: translateX(6cqw); } }
+@keyframes inL { from { opacity: 0; transform: translateX(-4cqw); } }
+
+/* ── Before ── */
+.x .bgi { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.2) saturate(.5); }
+.x .who { left: 2.4cqw; top: 2.4cqh; }
+.x .art { position: absolute; left: 3cqw; top: 11cqh; bottom: 3cqh; width: 36cqw; display: grid; place-items: center; background: radial-gradient(circle, rgba(143, 11, 31, .35), transparent 65%); }
+.x .art img { max-height: 100%; max-width: 100%; object-fit: contain; }
+.x .card { position: absolute; left: 42cqw; right: 3cqw; top: 11cqh; bottom: 3cqh; padding: 2cqh 1.8cqw; background: rgba(18, 4, 6, .92); border: 1px solid var(--clot); overflow: hidden; }
+.x .k { font: italic 800 1.6cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--red2); }
+.x h2 { margin: .6cqh 0 1.2cqh; font: italic 900 5.4cqh/1 var(--loud); text-transform: uppercase; } .x h2 span { font-size: 3cqh; color: var(--ash); margin-left: .6cqw; }
+.x .stats { display: flex; gap: .5cqw; } .x .stats span { flex: 1; padding: .6cqh 0; background: var(--blood); text-align: center; font: 600 1.3cqh/1 var(--body); color: var(--ash); } .x .stats b { display: block; font: italic 900 2.4cqh/1.1 var(--loud); color: var(--bone); }
+.x .affs { display: flex; flex-wrap: wrap; gap: .4cqw; margin: 1.2cqh 0; } .x .affs span { padding: .5cqh .6cqw; border: 1px solid var(--clot); font: 600 1.4cqh/1 var(--body); } .x .affs span.wk { background: var(--red); color: var(--ink); border-color: var(--red); } .x .affs span.rs { background: var(--bone); color: var(--ink); }
+.x h3 { margin: 1.4cqh 0 .6cqh; font: italic 900 2.4cqh/1 var(--loud); text-transform: uppercase; letter-spacing: .1em; } .x h3 small { color: var(--ash); font-size: 1.6cqh; margin-left: .5cqw; }
+.x .sk { display: flex; flex-wrap: wrap; gap: .5cqw; } .x .sk button { padding: .6cqh .8cqw; background: var(--blood); font: 600 1.6cqh/1 var(--body); } .x .sk button.sel { background: var(--bone); color: var(--ink); } .x .sk button.empty { opacity: .35; }
+.x .note { margin: 1.2cqh 0 0; font: 500 1.6cqh/1.35 var(--body); color: #d9c9c3; }
+.x .forms { display: flex; gap: .6cqw; } .x .forms span { padding: .6cqh .8cqw; border: 1px solid var(--clot); font: italic 800 1.6cqh/1 var(--loud); text-transform: uppercase; } .x .forms span.on { background: var(--red); color: var(--ink); } .x .forms span.lock { opacity: .4; }
+
+/* ── A: P5R status ── */
+.a { background: var(--ink); overflow: hidden; }
+.a .slab { position: absolute; left: 30cqw; top: -20cqh; width: 48cqw; height: 150cqh; background: var(--red); transform: rotate(14deg); }
+.a .slab2 { position: absolute; left: 36cqw; top: -20cqh; width: 30cqw; height: 150cqh; background: radial-gradient(circle, rgba(10, 3, 4, .55) 28%, transparent 30%) 0 0 / 1.6cqh 1.6cqh; transform: rotate(14deg); }
+.a .art { position: absolute; z-index: 2; left: 30cqw; top: 4cqh; width: 44cqw; height: 92cqh; animation: inR .45s var(--spring); }
+.a .art img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(1.6cqh 1.6cqh 0 var(--ink)); }
+.a .who { left: 2.4cqw; bottom: 3cqh; }
+.a .who button { transform: skewX(-10deg); } .a .who button.on { transform: skewX(-10deg) translateY(-.8cqh); }
+.a .head { position: absolute; z-index: 3; left: 2.4cqw; top: 3cqh; animation: inL .35s var(--spring); }
+.a .head .arc { display: inline-block; padding: .4cqh 1cqw; background: var(--bone); color: var(--ink); font: italic 900 2cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; transform: skewX(-12deg); }
+.a .head h2 { margin: .6cqh 0 0; font: italic 900 10cqh/.85 var(--loud); text-transform: uppercase; letter-spacing: -.01em; text-shadow: .7cqh .7cqh 0 var(--crim); }
+.a .head .ko { font: 700 3cqh/1 var(--body); color: var(--red2); margin-left: .4cqw; }
+.a .head .user { display: block; margin-top: .6cqh; font: italic 800 2cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; color: var(--ash); }
+.a .bars { position: absolute; z-index: 3; left: 2.4cqw; top: 30cqh; width: 28cqw; display: grid; gap: 1cqh; }
+.a .sb { display: grid; grid-template-columns: 3.4cqw 3.6cqw 1fr; align-items: center; gap: .6cqw; transform: skewX(-14deg); }
+.a .sb small { font: italic 900 2.2cqh/1 var(--loud); color: var(--red2); } .a .sb b { font: italic 900 2.8cqh/1 var(--loud); text-align: right; }
+.a .sb i { height: 1.6cqh; background: #2a0509; border: 1px solid #4a0a12; } .a .sb i span { display: block; height: 100%; background: linear-gradient(90deg, var(--bone), #fff); transition: width .45s var(--spring); }
+.a .skills { position: absolute; z-index: 3; right: 2cqw; top: 11cqh; width: 26cqw; display: grid; gap: .8cqh; }
+.a .skills h3 { margin: 0 0 .4cqh; font: italic 900 2.4cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; text-align: right; } .a .skills h3 small { color: var(--red2); }
+.a .skb { display: grid; grid-template-columns: 2.6cqh 1fr auto; align-items: center; gap: .6cqw; padding: .9cqh 1cqw .8cqh; background: var(--ink); border: 1px solid var(--clot); transform: skewX(-14deg); text-align: left; transition: transform .2s var(--tick); }
+.a .skb > * { transform: skewX(14deg); }
+.a .skb b { font: italic 900 2.4cqh/1 var(--loud); text-transform: uppercase; } .a .skb em { font: 700 1.5cqh/1 var(--body); font-style: normal; color: var(--ash); }
+.a .skb.sel { background: var(--bone); color: var(--ink); transform: skewX(-14deg) translateX(-1.6cqw); } .a .skb.sel em { color: var(--crim); }
+.a .skb.empty { opacity: .35; }
+.a .desc { margin-top: .6cqh; padding: 1cqh 1cqw; background: var(--red); color: var(--ink); font: 600 1.6cqh/1.3 var(--body); transform: skewX(-6deg); }
+.a .affs { position: absolute; z-index: 3; left: 2.4cqw; top: 62cqh; display: flex; gap: .3cqw; }
+.a .af { width: 3.3cqw; padding: .6cqh 0 .5cqh; background: var(--bone); color: var(--ink); text-align: center; transform: skewX(-14deg); }
+.a .af .el { width: 2.4cqh; height: 2.4cqh; } .a .af b { display: block; font: italic 900 1.5cqh/1 var(--loud); text-transform: uppercase; color: var(--ink); min-height: 1.5cqh; }
+.a .af.wk { background: var(--red); } .a .af.rs { background: var(--ink); color: var(--bone); outline: 1px solid var(--bone); } .a .af.rs b { color: var(--bone); }
+
+/* ── B: Compendium page ── */
+.b { background: #0a0304; }
+.b .bgi { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.15) saturate(.4); }
+.b .page { position: absolute; z-index: 2; left: 50%; top: 4cqh; width: 92cqh; height: 92cqh; transform: translateX(-50%) rotate(-1.5deg); padding: 5cqh 4cqh 4cqh 5cqh; color: #2a0509; font-family: "Cormorant Garamond", Georgia, serif;
+  background: radial-gradient(ellipse at 30% 20%, #f4ebe2, #e4d4c4 70%, #cdb8a6); box-shadow: 0 2cqh 5cqh rgba(0, 0, 0, .9);
+  clip-path: polygon(0 1%, 4% 0, 9% .8%, 15% 0, 22% .6%, 30% 0, 41% .9%, 50% .2%, 62% 1%, 71% 0, 80% .7%, 89% 0, 96% .8%, 100% 0, 100% 100%, 0 100%, .8% 92%, 0 85%, 1% 77%, .2% 66%, 1% 55%, 0 44%, .9% 33%, .1% 22%, 1% 11%);
+  transform-origin: 0 50%; }
+.b .page.turn { animation: turn .5s var(--swing); }
+@keyframes turn { 0% { transform: translateX(-50%) rotate(-1.5deg) perspective(200cqh) rotateY(0); } 45% { transform: translateX(-50%) rotate(-1.5deg) perspective(200cqh) rotateY(-80deg); opacity: .4; } 100% { transform: translateX(-50%) rotate(-1.5deg) perspective(200cqh) rotateY(0); } }
+.b .no { font: italic 600 2.2cqh/1 "Cormorant Garamond", serif; color: #8f0b1f; letter-spacing: .1em; }
+.b h2 { margin: .4cqh 0 0; font: 700 italic 7cqh/1 "Cormorant Garamond", serif; } .b h2 span { font-size: 3.6cqh; margin-left: 1cqh; color: #8f0b1f; font-style: normal; }
+.b .sub { font: 500 italic 2.2cqh/1.2 "Cormorant Garamond", serif; border-bottom: 1px solid rgba(143, 11, 31, .5); padding-bottom: 1cqh; }
+.b .plate { position: absolute; right: 4cqh; top: 4cqh; width: 40cqh; height: 52cqh; border: .4cqh double #8f0b1f; padding: 1cqh; background: rgba(255, 250, 244, .45); }
+.b .plate img { width: 100%; height: 100%; object-fit: contain; filter: grayscale(1) contrast(1.5) brightness(.95) sepia(1) hue-rotate(-35deg) saturate(2.4); mix-blend-mode: multiply; }
+.b .plate small { position: absolute; left: 0; right: 0; bottom: -3cqh; text-align: center; font: italic 500 1.7cqh/1 "Cormorant Garamond", serif; }
+.b .col { width: 42cqh; margin-top: 1.6cqh; }
+.b table { width: 100%; border-collapse: collapse; font: 600 2cqh/1.25 "Cormorant Garamond", serif; }
+.b td { padding: .2cqh 0; border-bottom: 1px dotted rgba(143, 11, 31, .4); } .b td:last-child { text-align: right; font-weight: 700; }
+.b .aff { display: grid; grid-template-columns: repeat(9, 1fr); margin-top: 1.4cqh; text-align: center; font: 600 1.5cqh/1.2 "Cormorant Garamond", serif; border: 1px solid rgba(143, 11, 31, .5); }
+.b .aff span { padding: .4cqh 0; border-right: 1px solid rgba(143, 11, 31, .3); } .b .aff span:last-child { border: 0; }
+.b .aff b { display: block; font-size: 1.7cqh; } .b .aff .wk b { color: #d7102c; } .b .aff .wk { background: rgba(215, 16, 44, .12); }
+.b .skl { position: absolute; left: 5cqh; right: 4cqh; bottom: 4cqh; top: 61cqh; }
+.b .skl h3 { margin: 0 0 .6cqh; font: 700 italic 2.6cqh/1 "Cormorant Garamond", serif; color: #8f0b1f; }
+.b .skl ol { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 4cqh; }
+.b .skl li button { display: block; width: 100%; padding: .3cqh .4cqh; font: 600 2.1cqh/1.25 "Cormorant Garamond", serif; text-align: left; }
+.b .skl li button small { font-style: italic; font-weight: 500; color: #6e0817; margin-left: .6cqh; }
+.b .skl li button.sel { background: rgba(215, 16, 44, .16); box-shadow: inset .4cqh 0 0 #d7102c; }
+.b .skl .desc { margin-top: .8cqh; font: italic 500 1.9cqh/1.3 "Cormorant Garamond", serif; }
+.b .scrawl { position: absolute; font-family: "Bradley Hand", "Segoe Print", cursive; color: #b00c25; transform: rotate(var(--r)); font-size: 2.1cqh; line-height: 1.1; max-width: 24cqh; }
+.b .thread { position: absolute; z-index: 3; left: calc(50% + 30cqh); top: 0; width: .7cqh; height: 26cqh; background: linear-gradient(#ff5a5f, #8f0b1f); box-shadow: 0 0 1cqh rgba(215, 16, 44, .6); }
+.b .thread::after { content: ""; position: absolute; left: -1cqh; bottom: -1.4cqh; border: 1.35cqh solid transparent; border-top-color: #8f0b1f; border-bottom: 0; }
+.b .who { left: 2.4cqw; top: 50%; transform: translateY(-50%); flex-direction: column; }
+.b .who button { border-radius: 50%; }
+
+/* ── C: the mirror ── */
+.c { background: radial-gradient(ellipse at 50% 40%, #2a0509, #0a0304 70%); }
+.c .mirror { position: absolute; z-index: 2; left: 50%; top: 3cqh; width: 58cqh; height: 82cqh; transform: translateX(-50%); border-radius: 50% / 42%; padding: 2.4cqh;
+  background: conic-gradient(from 20deg, #4a0a12, #8f0b1f, #2a0509, #6e0817, #4a0a12, #8f0b1f, #2a0509, #4a0a12); box-shadow: 0 0 0 .6cqh #120406, 0 0 0 .9cqh #6e0817, 0 2cqh 6cqh rgba(0, 0, 0, .9); }
+.c .glass { position: relative; width: 100%; height: 100%; border-radius: 50% / 42%; overflow: hidden; background: radial-gradient(ellipse at 40% 30%, #3a1418, #120406 75%); cursor: crosshair; }
+.c .glass img { position: absolute; left: 6%; top: 4%; width: 88%; height: 92%; object-fit: contain; }
+.c .glass .sharp { filter: drop-shadow(0 0 3cqh rgba(215, 16, 44, .6)); }
+.c .glass .fog { filter: blur(1.6cqh) brightness(.45) saturate(.4); -webkit-mask-image: radial-gradient(circle var(--mr, 13cqh) at var(--mx, 50%) var(--my, 40%), transparent 60%, #000 100%); mask-image: radial-gradient(circle var(--mr, 13cqh) at var(--mx, 50%) var(--my, 40%), transparent 60%, #000 100%); }
+.c .glass .breath { position: absolute; inset: 0; background: rgba(246, 239, 233, .1); -webkit-mask-image: radial-gradient(circle var(--mr, 13cqh) at var(--mx, 50%) var(--my, 40%), transparent 60%, #000 100%); mask-image: radial-gradient(circle var(--mr, 13cqh) at var(--mx, 50%) var(--my, 40%), transparent 60%, #000 100%); pointer-events: none; }
+.c .glass .me { position: absolute; left: 50%; bottom: -4%; width: 50%; transform: translateX(-50%) scaleX(-1); opacity: .16; filter: grayscale(1); pointer-events: none; }
+.c .cracks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.c .cracks path { fill: none; stroke: rgba(246, 239, 233, .75); stroke-width: .5; stroke-dasharray: 120; stroke-dashoffset: 120; animation: crack .6s .3s ease-out forwards; }
+@keyframes crack { to { stroke-dashoffset: 0; } }
+.c .etch { position: absolute; z-index: 3; pointer-events: none; font: italic 800 1.6cqh/1.3 var(--loud); letter-spacing: .14em; text-transform: uppercase; color: rgba(246, 239, 233, .55); text-shadow: 0 0 .6cqh rgba(0, 0, 0, .8); }
+.c .etch.wk { color: var(--red2); }
+.c .plaque { position: absolute; z-index: 3; left: 50%; bottom: 2cqh; transform: translateX(-50%); padding: .8cqh 2.4cqw; background: linear-gradient(#2a0509, #120406); border: .3cqh solid #6e0817; text-align: center; white-space: nowrap; }
+.c .plaque b { font: italic 900 3.4cqh/1 var(--loud); text-transform: uppercase; letter-spacing: .1em; } .c .plaque span { margin-left: .6cqw; color: var(--red2); font: 700 2cqh/1 var(--body); }
+.c .plaque small { display: block; font: 600 1.4cqh/1.2 var(--body); color: var(--ash); letter-spacing: .1em; }
+.c .side { position: absolute; z-index: 3; top: 8cqh; width: 26cqw; }
+.c .side.l { left: 2.4cqw; } .c .side.r { right: 2.4cqw; }
+.c .side h3 { margin: 0 0 .8cqh; font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--red2); }
+.c .st { display: grid; grid-template-columns: 1fr 1fr; gap: .6cqh 1cqw; }
+.c .st span { display: flex; justify-content: space-between; padding: .6cqh .8cqw; border-bottom: 1px solid #4a0a12; font: 600 1.6cqh/1 var(--body); color: var(--ash); } .c .st b { font: italic 900 2.4cqh/1 var(--loud); color: var(--bone); }
+.c .skb { display: block; width: 100%; padding: .8cqh .8cqw; border-bottom: 1px solid #4a0a12; text-align: left; font: italic 800 2.2cqh/1 var(--loud); text-transform: uppercase; letter-spacing: .04em; }
+.c .skb em { float: right; font: 600 1.4cqh/1.5 var(--body); font-style: normal; color: var(--ash); text-transform: none; }
+.c .skb.sel { color: var(--red2); box-shadow: inset .4cqh 0 0 var(--red); padding-left: 1.4cqw; } .c .skb.empty { opacity: .3; }
+.c .desc { margin-top: 1cqh; font: 500 1.6cqh/1.35 var(--body); color: #d9c9c3; }
+.c .blurb { margin-top: 2cqh; font: italic 500 1.6cqh/1.4 var(--body); color: var(--ash); }
+.c .who { left: 2.4cqw; bottom: 3cqh; }
+.c .who button { border-radius: 50%; }
+
+@media (max-width: 720px) {
+  .x .art { width: 92cqw; height: 34cqh; bottom: auto; } .x .card { left: 3cqw; top: 47cqh; }
+  .a .art { left: 30cqw; width: 70cqw; height: 50cqh; } .a .bars { top: 26cqh; width: 46cqw; } .a .skills { top: 58cqh; left: 3cqw; right: 3cqw; width: auto; } .a .affs { top: 52cqh; } .a .af { width: 9cqw; } .a .head h2 { font-size: 6cqh; } .a .who { top: auto; bottom: 1cqh; }
+  .b .page { width: 94cqw; left: 3cqw; transform: rotate(-1deg); padding: 3cqh 3cqw; } .b .plate { width: 36cqw; height: 30cqh; } .b .col { width: 52cqw; } .b .skl { top: 64cqh; } .b .skl ol { columns: 1; } .b .scrawl, .b .thread { display: none; } .b .who { top: auto; bottom: 1cqh; transform: none; flex-direction: row; }
+  .c .mirror { width: 70cqw; height: 50cqh; } .c .side.l { top: 56cqh; width: 44cqw; } .c .side.r { top: 56cqh; width: 46cqw; } .c .plaque { bottom: auto; top: 50cqh; } .c .etch { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .b .page.turn { animation: none; } .c .cracks path { animation: none; stroke-dashoffset: 0; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 160 · menus</span>
+  <h1><span>Personas</span></h1>
+  <p>The menu's Personas and Skills pages: the Persona's art, its arcana and name, the seven stats, what it's weak to, and the skills it holds. A P5R-style status screen, a page torn from a Compendium, and a mirror the Persona stands behind. "Before" is today's page.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" tabindex="0" aria-label="Personas. Left and right change whose Persona, up and down choose a skill, Enter reads it.">
+    <div class="stage" id="stage"></div>
+    <div class="tabs"><button type="button" class="on" id="tabP">Personas</button><button type="button" id="tabS">Skills</button></div>
+    <div class="toast" id="toast"></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="looks"><span class="lbl">Look</span>
+    <button type="button" data-l="a" aria-pressed="true">A · P5R status</button><button type="button" data-l="b" aria-pressed="false">B · Compendium page</button><button type="button" data-l="c" aria-pressed="false">C · The mirror</button><button type="button" data-l="x" aria-pressed="false">Before (today)</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <p>Everything the Personas page shows today (menu.js <code>personasTab</code>): the who-bar, the art, arcana, name and Korean name, the seven stats, affinities, the skills (with their slots, as on the Skills page's list), the blurb and Solar's forms. Click the frame: ←→ change whose Persona, ↑↓ choose a skill, Enter reads it. The Skills tab here only points at the skill list; Haenim's sun stays its own screen.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>P5R status.</strong> A red slab with a dot screen behind the big art, the name huge in the corner, stats as slanted bars that refill when you switch, affinities as a slanted strip (red for a weakness), and the skill slots as slanted plates whose description sits on a red card.</li>
+      <li><b class="opt">B</b><strong>Compendium page.</strong> A page torn out of an old book: the Persona printed as a red engraving in a double-ruled plate, stats and affinities in a ledger table, the skills in two columns, a red thread bookmark and Solar's notes scribbled in the margin. Switching turns the page.</li>
+      <li><b class="opt">C</b><strong>The mirror.</strong> The Persona stands behind fogged glass. Move the pointer over the mirror to wipe a clear patch. Its weakness cracks the glass and is written beside the crack. Stats and skills sit either side, and a plaque underneath carries the name. Solar's reflection shows faintly in front.</li>
+      <li><b class="opt">×</b><strong>Before.</strong> Today's page in Equinox red: the who-bar, the art on the left and the card on the right.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none to try them (the Persona art that's already in the game). The Equinox Persona art (Haenim, Dalnim, Âu Cơ, Bari, Jiknyeo) suits all three; Theia, Hyeonmu and Polydeuces would want Equinox redraws for a matching set. Optional: nine element icons in Equinox's style (A's strip), an aged paper texture (B), an ornate mirror frame with a transparent oval (C).</p>
+    <p><strong>Code: medium.</strong> menu.js <code>personasTab()</code> / <code>wirePersonas()</code> build and wire the page; the Equinox skin would swap the markup through a config hook and style it in <code>equinox/css/solstice-pages.css</code>. Forms, the Echo panel (<code>FemcEchoUI.personaHtml</code>) and the skill list's Equip / Swap need a spot in each look (A: under the skill plates; B: a second page; C: the plaque). C's wipe is a CSS mask that follows the pointer; on a pad the stick would move it.</p>
+    <p class="ask"><strong>Questions for Kat:</strong> 1. Which look? 2. For B, should the margin notes be Solar's own lines per Persona (to be written), or left off? 3. For C, should the fog come back after a while, or stay wiped? 4. Should the Compendium page look also become the real Compendium?</p>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), ST = document.getElementById('stage');
+  var EP = '../../assets/femc/equinox/art/personas/', BP = '../../assets/femc/battle/art/personas/', P = '../../assets/femc/portraits/';
+  var ELS = [['slash', 'Sl'], ['strike', 'St'], ['pierce', 'Pi'], ['fire', 'Fi'], ['ice', 'Ic'], ['elec', 'El'], ['wind', 'Wi'], ['light', 'Li'], ['dark', 'Dk']];
+  var ICON = {
+    slash: 'M4 20 L20 4', strike: 'M7 7 H17 V17 H7Z', pierce: 'M4 12 H18 M14 8 L19 12 L14 16', fire: 'M12 3 C16 8 18 11 18 15 A6 6 0 0 1 6 15 C6 11 9 9 12 3Z',
+    ice: 'M12 3 V21 M4 7.5 L20 16.5 M20 7.5 L4 16.5', elec: 'M13 2 L6 13 H11 L10 22 L18 10 H13Z', wind: 'M3 9 H15 A3 3 0 1 0 12 6 M3 14 H18 A3 3 0 1 1 15 17',
+    light: 'M12 4 L14 10 L20 12 L14 14 L12 20 L10 14 L4 12 L10 10Z', dark: 'M15 4 A8 8 0 1 0 20 15 A6.5 6.5 0 0 1 15 4Z'
+  };
+  function el(k) { var fill = /fire|elec|light|dark/.test(k); return '<svg class="el" viewBox="0 0 24 24"><path d="' + ICON[k] + '" fill="' + (fill ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
+  var SK = {
+    agi: ['Agi', 'fire', '4 SP', 'Light fire damage to one foe.'], daybreak: ['Daybreak', 'light', '8 SP', 'A dawn-colored flare. Medium light damage to one foe.'],
+    dia: ['Dia', 'light', '3 SP', 'Restores a little HP to one ally.'], golden_rope: ['Golden Rope', 'strike', '9 HP', 'Medium strike damage; may Bind the foe for a turn.'],
+    zio: ['Zio', 'elec', '4 SP', 'Light elec damage to one foe; may Shock.'], cleave: ['Cleave', 'slash', '6 HP', 'Light slash damage to one foe.'],
+    rakunda: ['Rakunda', 'dark', '6 SP', 'Lowers one foe’s defence for three turns.'], waning_moon: ['Waning Moon', 'dark', '8 SP', 'Dalnim’s crescent blade. Medium dark damage to one foe; may cause Fear.'],
+    hama: ['Hama', 'light', '6 SP', 'Light-element instant kill on one foe (low odds).'], tarunda: ['Tarunda', 'dark', '6 SP', 'Lowers one foe’s attack for three turns.'],
+    twin_shot: ['Twin Shot', 'pierce', '7 HP', 'Two quick shots. Light pierce damage to one foe, twice.'], clear_sight: ['Clear Sight', 'light', '8 SP', 'Theia looses an arrow of light at what she sees. Medium light damage to one foe.'],
+    bufu: ['Bufu', 'ice', '4 SP', 'Light ice damage to one foe; may Freeze.'], rakukaja: ['Rakukaja', 'light', '6 SP', 'Raises one ally’s defence for three turns.'],
+    serpent_coil: ['Serpent Coil', 'ice', '9 SP', 'The serpent wraps and the tortoise holds. Medium ice damage; may Bind it for a turn.'],
+    sonic_punch: ['Sonic Punch', 'strike', '8 HP', 'Medium strike damage to one foe.']
+  };
+  var PS = [
+    { u: 'solar', un: 'Solar', n: 'Haenim', ko: '해님', arc: 'Fool', no: '0', art: EP + 'haenim.webp', lv: 11, st: [142, 88, 9, 12, 8, 10, 9], aff: { light: 'rs', dark: 'wk' }, sk: ['agi', 'daybreak', 'dia', 'golden_rope'], blurb: 'Lady Sun. A girl who hides by shining.', note: 'weak to dark. keep Dia ready.', forms: true },
+    { u: 'haechan', un: 'Haechan', n: 'Dalnim', ko: '달님', arc: 'Universe', no: 'XXI', art: EP + 'dalnim.webp', lv: 11, st: [124, 52, 12, 9, 8, 13, 9], aff: { dark: 'rs', elec: 'rs', light: 'wk' }, sk: ['zio', 'cleave', 'rakunda', 'waning_moon'], blurb: 'Lord Moon. He keeps the sky she leaves.', note: 'he won’t say it but light hurts him.' },
+    { u: 'minji', un: 'Minji', n: 'Theia', ko: '', arc: 'Moon', no: 'XVIII', art: BP + 'theia.webp', lv: 10, st: [102, 98, 7, 12, 7, 10, 11], aff: { light: 'rs', dark: 'wk' }, sk: ['hama', 'dia', 'tarunda', 'twin_shot', 'clear_sight'], blurb: 'The titaness of sight and shining light, the one who sees.', note: 'sees things before Fuuka does?' },
+    { u: 'jungwon', un: 'Jungwon', n: 'Hyeonmu', ko: '현무', arc: 'Hierophant', no: 'V', art: BP + 'hyeonmu.webp', lv: 11, st: [112, 88, 9, 12, 8, 12, 8], aff: { ice: 'rs', fire: 'wk' }, sk: ['bufu', 'rakunda', 'rakukaja', 'serpent_coil'], blurb: 'The Black Tortoise of the North: winter, ice and a guardian that doesn’t move.', note: 'fire. keep him out of fire rooms.' },
+    { u: 'akihiko', un: 'Akihiko', n: 'Polydeuces', ko: '', arc: 'Emperor', no: 'IV', art: BP + 'polydeuces.webp', lv: 12, st: [148, 66, 14, 8, 10, 13, 7], aff: { elec: 'rs', ice: 'wk' }, sk: ['zio', 'sonic_punch', 'tarunda'], blurb: 'The boxer twin. All fists and lightning.', note: 'ice. he says it doesn’t matter.' }
+  ];
+  var look = 'a', cur = 0, sk = 0, tt, prev = -1;
+  var SN = ['HP', 'SP', 'St', 'Ma', 'En', 'Ag', 'Lu'], MAX = [160, 110, 20, 20, 20, 20, 20];
+  function face(u) { return P + u + '-equinox/neutral.webp'; }
+  function whoBar() { return '<div class="who">' + PS.map(function (p, i) { return '<button type="button" data-p="' + i + '" class="' + (i === cur ? 'on' : '') + '" title="' + p.un + '"><img src="' + face(p.u) + '" alt=""></button>'; }).join('') + '</div>'; }
+  function slots(p) { var a = []; for (var i = 0; i < 8; i++) a.push(p.sk[i] || null); return a; }
+  function affTxt(v) { return v === 'wk' ? 'Wk' : v === 'rs' ? 'Rs' : '–'; }
+  var R = {
+    x: function (p) {
+      return '<img class="bgi" src="../../assets/femc/bg/eq-well-4.webp" alt="">' + whoBar().replace('class="who"', 'class="who"') + '<div class="art"><img src="' + p.art + '" alt=""></div><div class="card"><div class="k">' + p.arc + ' · ' + p.un + ' · in the party</div><h2>' + p.n + (p.ko ? '<span>' + p.ko + '</span>' : '') + '</h2>' +
+        '<div class="stats">' + p.st.map(function (v, i) { return '<span>' + SN[i] + '<b>' + v + '</b></span>'; }).join('') + '</div>' +
+        '<div class="affs">' + ELS.map(function (e) { var v = p.aff[e[0]]; return '<span class="' + (v || '') + '">' + e[1] + ' ' + affTxt(v) + '</span>'; }).join('') + '</div>' +
+        '<h3>Skills<small>' + p.sk.length + ' / 8</small></h3><div class="sk">' + slots(p).map(function (s, i) { return s ? '<button type="button" data-s="' + i + '" class="' + (i === sk ? 'sel' : '') + '">' + SK[s][0] + '</button>' : '<button type="button" class="empty" tabindex="-1">—</button>'; }).join('') + '</div>' +
+        '<p class="note">' + p.blurb + '</p>' + (p.forms ? '<h3>Forms</h3><div class="forms"><span class="on">Haenim</span><span class="lock">Not yet</span><span class="lock">Not yet</span><span class="lock">Not yet</span></div>' : '') + '</div>';
+    },
+    a: function (p) {
+      var s = SK[p.sk[sk]];
+      return '<i class="slab"></i><i class="slab2"></i><div class="art"><img src="' + p.art + '" alt=""></div>' +
+        '<div class="head"><span class="arc">' + p.no + ' · ' + p.arc + '</span><h2>' + p.n + (p.ko ? '<span class="ko">' + p.ko + '</span>' : '') + '</h2><span class="user">' + p.un + ' · Lv ' + p.lv + '</span></div>' +
+        '<div class="bars">' + p.st.map(function (v, i) { return '<div class="sb"><small>' + SN[i] + '</small><b>' + v + '</b><i><span style="width:' + (prev === cur ? Math.round(v / MAX[i] * 100) : 0) + '%" data-w="' + Math.round(v / MAX[i] * 100) + '"></span></i></div>'; }).join('') + '</div>' +
+        '<div class="affs">' + ELS.map(function (e) { var v = p.aff[e[0]]; return '<span class="af ' + (v || '') + '">' + el(e[0]) + '<b>' + (v ? affTxt(v) : '') + '</b></span>'; }).join('') + '</div>' +
+        '<div class="skills"><h3>Skills <small>' + p.sk.length + ' / 8</small></h3>' + slots(p).map(function (k, i) { return k ? '<button type="button" class="skb' + (i === sk ? ' sel' : '') + '" data-s="' + i + '">' + el(SK[k][1]) + '<b>' + SK[k][0] + '</b><em>' + SK[k][2] + '</em></button>' : (i < p.sk.length + 2 ? '<span class="skb empty"><span></span><b>—</b><em></em></span>' : ''); }).join('') +
+        '<div class="desc">' + s[3] + '</div></div>' + whoBar();
+    },
+    b: function (p) {
+      var s = SK[p.sk[sk]];
+      return '<img class="bgi" src="../../assets/femc/bg/eq-well-6.webp" alt="">' + '<i class="thread"></i><div class="page' + (prev !== cur && prev !== -1 ? ' turn' : '') + '">' +
+        '<div class="no">No. ' + ('00' + (cur + 1)).slice(-3) + ' · ' + p.no + ' · The ' + p.arc + '</div><h2>' + p.n + (p.ko ? '<span>' + p.ko + '</span>' : '') + '</h2><div class="sub">Persona of ' + p.un + ', at level ' + p.lv + '.</div>' +
+        '<div class="plate"><img src="' + p.art + '" alt=""><small>Pl. ' + (cur + 1) + ' · ' + p.n + '</small></div>' +
+        '<div class="col"><table>' + p.st.map(function (v, i) { return '<tr><td>' + ['Health', 'Spirit', 'Strength', 'Magic', 'Endurance', 'Agility', 'Luck'][i] + '</td><td>' + v + '</td></tr>'; }).join('') + '</table>' +
+        '<div class="aff">' + ELS.map(function (e) { var v = p.aff[e[0]]; return '<span class="' + (v || '') + '">' + e[1] + '<b>' + affTxt(v) + '</b></span>'; }).join('') + '</div></div>' +
+        '<div class="skl"><h3>Arts known (' + p.sk.length + ' of 8)</h3><ol>' + p.sk.map(function (k, i) { return '<li><button type="button" class="' + (i === sk ? 'sel' : '') + '" data-s="' + i + '">' + (i + 1) + '. ' + SK[k][0] + '<small>' + SK[k][1] + ', ' + SK[k][2] + '</small></button></li>'; }).join('') + '</ol><div class="desc">' + s[3] + '</div></div>' +
+        '<span class="scrawl" style="left:45cqh;top:56cqh;--r:-4deg">' + p.note + '</span>' +
+        '<span class="scrawl" style="left:5cqh;top:57cqh;--r:2deg">' + p.blurb.split('.')[0] + '…</span></div>' + whoBar();
+    },
+    c: function (p) {
+      var s = SK[p.sk[sk]], wk = Object.keys(p.aff).filter(function (k) { return p.aff[k] === 'wk'; })[0];
+      var CR = ['M62 18 L54 30 L58 38 L49 52 M54 30 L66 34 L72 30 M58 38 L64 46', 'M30 70 L40 60 L38 52 L46 44 M40 60 L30 56 M38 52 L28 48'][cur % 2];
+      return '<div class="mirror"><div class="glass" data-glass><img class="me" src="' + P + 'solar-equinox/neutral.webp" alt=""><img class="sharp" src="' + p.art + '" alt=""><img class="fog" src="' + p.art + '" alt=""><i class="breath"></i>' +
+        '<svg class="cracks" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="' + CR + '"/></svg></div></div>' +
+        '<span class="etch wk" style="left:' + (cur % 2 ? 36 : 61) + 'cqw;top:' + (cur % 2 ? 62 : 14) + 'cqh">Weak · ' + wk + '</span>' +
+        Object.keys(p.aff).filter(function (k) { return p.aff[k] === 'rs'; }).map(function (k, i) { return '<span class="etch" style="left:' + (36 + i * 18) + 'cqw;top:76cqh">Resists · ' + k + '</span>'; }).join('') +
+        '<div class="side l"><h3>' + p.un + ' · Lv ' + p.lv + '</h3><div class="st">' + p.st.map(function (v, i) { return '<span>' + SN[i] + '<b>' + v + '</b></span>'; }).join('') + '</div><p class="blurb">' + p.blurb + '</p></div>' +
+        '<div class="side r"><h3>Skills · ' + p.sk.length + ' / 8</h3>' + slots(p).map(function (k, i) { return k ? '<button type="button" class="skb' + (i === sk ? ' sel' : '') + '" data-s="' + i + '">' + SK[k][0] + '<em>' + SK[k][2] + '</em></button>' : (i < p.sk.length + 2 ? '<span class="skb empty">—</span>' : ''); }).join('') + '<p class="desc">' + s[3] + '</p></div>' +
+        '<div class="plaque"><b>' + p.n + '</b>' + (p.ko ? '<span>' + p.ko + '</span>' : '') + '<small>' + p.no + ' · The ' + p.arc + '</small></div>' + whoBar();
+    }
+  };
+  function paint() {
+    var p = PS[cur]; if (sk >= p.sk.length) sk = 0;
+    ST.className = 'stage ' + look; ST.innerHTML = R[look](p);
+    if (look === 'a' && prev !== cur) requestAnimationFrame(function () { requestAnimationFrame(function () { ST.querySelectorAll('.sb i span').forEach(function (s) { s.style.width = s.dataset.w + '%'; }); }); });
+    if (look === 'c') wipe();
+    prev = cur;
+  }
+  function wipe() {
+    var g = ST.querySelector('[data-glass]'); if (!g) return;
+    var r = 6, t0 = null;
+    function step(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 700); g.style.setProperty('--mr', (13 + Math.sin(k * Math.PI) * 18) + 'cqh'); if (k < 1) requestAnimationFrame(step); }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) g.style.setProperty('--mr', r * 2 + 'cqh'); else requestAnimationFrame(step);
+  }
+  function toast(t) { var el2 = document.getElementById('toast'); el2.textContent = t; el2.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { el2.classList.remove('on'); }, 2200); }
+  function read(i) { sk = i; paint(); var s = SK[PS[cur].sk[i]]; toast(s[0] + ' · ' + s[2] + ' · ' + s[3]); }
+  ST.addEventListener('click', function (e) {
+    var p = e.target.closest('[data-p]'), s = e.target.closest('[data-s]');
+    if (p) { cur = +p.dataset.p; sk = 0; paint(); } else if (s) read(+s.dataset.s);
+  });
+  ST.addEventListener('pointermove', function (e) {
+    var g = e.target.closest('[data-glass]'); if (!g) return;
+    var r = g.getBoundingClientRect(); g.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%'); g.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+  });
+  F.addEventListener('keydown', function (e) {
+    var k = e.key, n = PS[cur].sk.length;
+    if (k === 'ArrowRight' || k === 'ArrowLeft') { e.preventDefault(); cur = (cur + (k === 'ArrowRight' ? 1 : -1) + PS.length) % PS.length; sk = 0; paint(); }
+    else if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); sk = (sk + (k === 'ArrowDown' ? 1 : -1) + n) % n; prev = cur; paint(); }
+    else if (k === 'Enter' || k === ' ') { e.preventDefault(); read(sk); }
+  });
+  document.getElementById('tabS').addEventListener('click', function () { toast('Skills: Haenim’s sun and the party’s trees stay their own screen; the list here is the skill slots'); });
+  document.getElementById('tabP').addEventListener('click', function () { F.focus({ preventScroll: true }); });
+  document.getElementById('looks').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-l]'); if (!b) return; look = b.dataset.l; prev = -1;
+    this.querySelectorAll('[data-l]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); paint();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>

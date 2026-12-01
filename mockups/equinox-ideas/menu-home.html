@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Menu</title>
+<!-- DESIGN MOCKUP ONLY (Nov 30 2026). Demo 158, menus. The field menu's home screen (game/menu.js homeHtml, .g-fmh; Equinox's red
+     copy in equinox/css/solstice-menu.css): the nine groups (Party, Personas, Skills, Equipment, Items, Wardrobe, Links, Status,
+     Records) with their extra pages, Solar's figure (config.js homeFig), the date box, the wallet, the Boutique plate, the party's
+     HP / SP and the tip line. Three new looks plus "Before" (today's layout): A P5R-style big tilted words with a cut-out and red
+     splatter, B a tarot spread (each entry a card in a fan), C a stopped clock whose hours are the entries. Evening / Dark Hour
+     switch swaps the backdrop (art/menu-day, art/menu-dark). Art used as itself: Solar's menu figure, Equinox faces, the menu
+     tab icons (game/art/icons), the clock face. Sample numbers only. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.look { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s .35s; }
+.frame[data-look="a"] .look.a, .frame[data-look="b"] .look.b, .frame[data-look="c"] .look.c, .frame[data-look="x"] .look.x { opacity: 1; visibility: visible; transition: opacity .35s; }
+.frame:focus-visible { outline: 2px solid var(--red2); outline-offset: 3px; }
+.bgi { position: absolute; inset: -2%; width: 104%; height: 104%; object-fit: cover; transition: opacity .4s; }
+.bgi.night { opacity: 0; } .frame.dark .bgi.night { opacity: 1; } .frame.dark .bgi.day { opacity: 0; }
+.toast { position: absolute; z-index: 30; left: 50%; bottom: 3cqh; transform: translate(-50%, 2cqh); padding: 1cqh 2cqw .9cqh; background: var(--bone); color: var(--ink); font: italic 800 2.4cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; opacity: 0; transition: opacity .25s, transform .25s var(--spring); white-space: nowrap; pointer-events: none; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+.ico { width: 100%; height: 100%; object-fit: contain; }
+.dn { display: none; } .frame.dark .dn { display: inline; } .frame.dark .dy { display: none; }
+
+/* ── Before: today's menu screen ── */
+.x .bgi { filter: brightness(.5) saturate(.8); }
+.x .ghost { position: absolute; font: italic 900 30cqh/.8 var(--loud); text-transform: uppercase; color: rgba(246, 239, 233, .06); white-space: nowrap; pointer-events: none; }
+.x .ghost.side { left: -22cqh; top: 50%; transform: translateY(-50%) rotate(-90deg); font-size: 22cqh; }
+.x .ghost.back { right: -2cqw; bottom: -4cqh; color: transparent; -webkit-text-stroke: .2cqh rgba(215, 16, 44, .3); transform: rotate(-7deg); }
+.x .fig { position: absolute; left: 6cqw; bottom: -4cqh; height: 100cqh; }
+.x .wallet { position: absolute; left: 2.4cqw; top: 4cqh; padding: .7cqh 2cqw .7cqh 1cqw; background: var(--bone); color: var(--ink); clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%); }
+.x .wallet b { font: italic 900 3cqh/1 var(--loud); } .x .wallet small { display: block; font: 600 1.3cqh/1 var(--body); color: var(--crim); }
+.x .bq { position: absolute; left: 2.4cqw; top: 12cqh; padding: .6cqh 1cqw; background: var(--red); color: var(--ink); font: italic 800 1.6cqh/1.1 var(--loud); letter-spacing: .1em; text-transform: uppercase; }
+.x .list { position: absolute; left: 38cqw; top: 50%; margin: 0; padding: 0; list-style: none; transform: translateY(-50%) rotate(-7deg); transform-origin: 0 50%; }
+.x .list li { margin-left: var(--x); }
+.x .list .pick { font: italic 900 6.2cqh/1.04 var(--loud); text-transform: uppercase; letter-spacing: .01em; }
+.x .list .also { margin-left: 1cqw; font: 600 1.5cqh/1 var(--body); letter-spacing: .04em; color: var(--ash); text-transform: none; }
+.x .date { position: absolute; right: 2.4cqw; top: 5cqh; text-align: right; }
+.x .date .dg { font: italic 900 2cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--red2); }
+.x .date .d { font: italic 900 8cqh/.9 var(--loud); } .x .date .d span { font-size: 3cqh; margin-left: .6cqw; color: var(--red2); }
+.x .date .tod { font: 600 1.7cqh/1 var(--body); color: var(--ash); }
+.x .pty { position: absolute; right: 2.4cqw; top: 50%; transform: translateY(-40%); width: 19cqw; display: grid; gap: 1cqh; }
+.x .pm { display: grid; grid-template-columns: 6cqh 1fr; gap: 0 .8cqw; padding: .6cqh .6cqw; background: rgba(10, 3, 4, .8); border-left: .4cqh solid var(--crim); }
+.x .pm.lead { border-color: var(--red); }
+.x .pm img { grid-row: span 3; width: 6cqh; height: 6cqh; object-fit: cover; object-position: 50% 12%; }
+.x .pm b { font: italic 900 2cqh/1 var(--loud); text-transform: uppercase; } .x .pm b small { margin-left: .5cqw; font-size: 1.4cqh; color: var(--ash); }
+.x .g { display: flex; align-items: center; gap: .4cqw; font: 600 1.2cqh/1 var(--body); color: var(--ash); } .x .g i { flex: 1; height: .6cqh; background: var(--blood); } .x .g i span { display: block; height: 100%; background: var(--red2); } .x .g.sp i span { background: var(--bone); }
+.x .guide { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 2cqw; padding: 1.4cqh 2.4cqw; background: rgba(10, 3, 4, .85); }
+.x .guide p { flex: 1; margin: 0; font: 500 1.8cqh/1.2 var(--body); } .x .guide span { font: italic 800 1.6cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; color: var(--ash); }
+
+/* ── A: P5R tilted words ── */
+.a { background: var(--ink); }
+.a .bgi { filter: brightness(.25) saturate(.4) contrast(1.2); mix-blend-mode: luminosity; }
+.a .splat { position: absolute; inset: 0; width: 100%; height: 100%; }
+.a .fig { position: absolute; z-index: 2; left: 2cqw; bottom: -10cqh; height: 112cqh; transform: rotate(4deg); filter: drop-shadow(.5cqh 0 0 var(--bone)) drop-shadow(-.5cqh 0 0 var(--bone)) drop-shadow(0 -.5cqh 0 var(--bone)) drop-shadow(-2cqh 1.4cqh 0 var(--red)); transition: transform .4s var(--spring); }
+.a .words { position: absolute; z-index: 4; left: 33cqw; top: 6cqh; width: 46cqw; height: 88cqh; }
+.a .w { position: absolute; left: var(--l); top: var(--t); font: normal 900 var(--s)/1 var(--loud); font-style: italic; text-transform: uppercase; letter-spacing: -.01em; color: var(--bone); transform: rotate(var(--r)); transform-origin: 0 50%; white-space: nowrap;
+  text-shadow: .4cqh .4cqh 0 var(--ink); transition: transform .2s var(--tick), color .15s; }
+.a .w:nth-child(even) { color: var(--ink); -webkit-text-stroke: .25cqh var(--bone); text-shadow: none; }
+.a .w::before { content: ""; position: absolute; z-index: -1; left: -1.2cqw; right: -1.6cqw; top: 8%; bottom: 2%; background: var(--red); clip-path: polygon(0 18%, 100% 0, 96% 88%, 3% 100%); transform: scaleX(0); transform-origin: 0 50%; transition: transform .18s var(--tick); }
+.a .w::after { content: ""; position: absolute; z-index: -2; left: -2cqw; right: -3cqw; top: -10%; bottom: -14%; background: var(--ink); clip-path: polygon(4% 0, 100% 14%, 92% 100%, 0 84%); transform: scaleX(0); transform-origin: 0 50%; transition: transform .22s var(--tick) .03s; }
+.a .w.on { color: var(--ink); -webkit-text-stroke: 0; text-shadow: none; transform: rotate(calc(var(--r) - 3deg)) scale(1.35); z-index: 3; }
+.a .w.on::before, .a .w.on::after { transform: scaleX(1); }
+.a .date { position: absolute; z-index: 5; right: 2cqw; top: 3cqh; text-align: right; transform: rotate(-6deg); }
+.a .date .d { font: italic 900 13cqh/.8 var(--loud); color: var(--bone); text-shadow: .8cqh .8cqh 0 var(--red); }
+.a .date .wd { display: inline-block; margin-top: .6cqh; padding: .4cqh 1cqw; background: var(--red); color: var(--ink); font: italic 900 3cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; }
+.a .date .tod { display: block; margin-top: .6cqh; font: italic 800 2cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--ash); }
+.a .pty { position: absolute; z-index: 5; right: 2cqw; bottom: 11cqh; display: grid; gap: .8cqh; width: 17cqw; }
+.a .pm { display: grid; grid-template-columns: 5.6cqh 1fr; gap: 0 .6cqw; align-items: center; padding: .4cqh .6cqw; background: var(--bone); color: var(--ink); transform: skewX(-10deg); }
+.a .pm:nth-child(odd) { margin-left: 1.4cqw; } .a .pm img { grid-row: span 2; width: 5.6cqh; height: 5.6cqh; object-fit: cover; object-position: 50% 12%; background: var(--ink); }
+.a .pm b { font: italic 900 1.9cqh/1 var(--loud); text-transform: uppercase; } .a .pm b small { color: var(--red); margin-left: .4cqw; }
+.a .g { display: flex; gap: .3cqw; } .a .g i { flex: 1; height: .7cqh; background: #d9c9c3; } .a .g i span { display: block; height: 100%; background: var(--red); } .a .g i + i span { background: var(--ink); }
+.a .wallet { position: absolute; z-index: 5; left: 2cqw; top: 3cqh; padding: .8cqh 1.6cqw; background: var(--ink); border: .3cqh solid var(--bone); transform: rotate(-4deg); font: italic 900 3.4cqh/1 var(--loud); }
+.a .wallet small { display: block; font: 700 1.3cqh/1 var(--body); color: var(--red2); letter-spacing: .1em; text-transform: uppercase; }
+.a .bq { position: absolute; z-index: 5; left: 3cqw; top: 12cqh; padding: .5cqh 1cqw; background: var(--red); color: var(--ink); font: italic 900 1.8cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; transform: rotate(-4deg); }
+.a .tip { position: absolute; z-index: 5; left: 30cqw; right: 22cqw; bottom: 2.4cqh; padding: 1cqh 1.4cqw; background: var(--ink); border-left: .6cqh solid var(--red); transform: skewX(-10deg); font: 600 1.8cqh/1.25 var(--body); }
+.a .tip b { display: block; font: italic 900 1.4cqh/1 var(--loud); letter-spacing: .2em; color: var(--red2); text-transform: uppercase; margin-bottom: .3cqh; }
+
+/* ── B: tarot spread ── */
+.b .bgi { filter: brightness(.3) saturate(.5); }
+.b .fig { position: absolute; z-index: 1; left: 50%; top: 2cqh; height: 70cqh; transform: translateX(-50%); opacity: .5; filter: brightness(.6) drop-shadow(0 0 3cqh rgba(215, 16, 44, .5)); }
+.b .cloth { position: absolute; left: 0; right: 0; bottom: 0; height: 50cqh; background: radial-gradient(ellipse 70% 100% at 50% 100%, rgba(74, 10, 18, .85), transparent 70%); }
+.b .fan { position: absolute; z-index: 3; left: 50%; bottom: -36cqh; width: 0; height: 0; }
+.b .card { position: absolute; left: -7cqw; bottom: 0; width: 14cqw; height: 40cqh; transform-origin: 50% 160%; transform: translateY(-34cqh) rotate(var(--a)); transition: transform .35s var(--spring), filter .2s;
+  background: var(--ink); border: .35cqh solid var(--crim); border-radius: .8cqh; box-shadow: 0 1cqh 3cqh rgba(0, 0, 0, .7); filter: brightness(.7); display: flex; flex-direction: column; align-items: center; padding: 1.4cqh .8cqw; text-align: center; }
+.b .card::before { content: ""; position: absolute; inset: .7cqh; border: 1px solid rgba(246, 239, 233, .25); border-radius: .4cqh; pointer-events: none; }
+.b .card .n { font: italic 900 2.4cqh/1 var(--loud); color: var(--red2); letter-spacing: .1em; }
+.b .card .art { flex: 1; width: 80%; margin: 1cqh 0; display: grid; place-items: center; background: radial-gradient(circle, rgba(215, 16, 44, .35), transparent 65%); }
+.b .card .art img, .b .card .art svg { width: 70%; height: auto; }
+.b .card b { font: italic 900 2.6cqh/1 var(--loud); text-transform: uppercase; letter-spacing: .04em; }
+.b .card small { margin-top: .4cqh; font: 600 1.3cqh/1.1 var(--body); color: var(--ash); }
+.b .card.on { transform: translateY(-46cqh) rotate(calc(var(--a) * .35)) scale(1.18); filter: none; border-color: var(--red); z-index: 5; box-shadow: 0 0 4cqh rgba(215, 16, 44, .55), 0 1cqh 3cqh rgba(0, 0, 0, .7); }
+.b .read { position: absolute; z-index: 4; left: 3cqw; top: 5cqh; width: 30cqw; }
+.b .read .k { font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--red2); }
+.b .read h3 { margin: .8cqh 0 0; font: italic 900 7cqh/.9 var(--loud); text-transform: uppercase; }
+.b .read .also { margin-top: .8cqh; font: 600 1.6cqh/1.2 var(--body); color: var(--ash); }
+.b .read p { margin: 1.2cqh 0 0; font: 500 1.8cqh/1.35 var(--body); }
+.b .side { position: absolute; z-index: 4; right: 3cqw; top: 5cqh; width: 20cqw; text-align: right; }
+.b .side .d { font: italic 900 6cqh/.9 var(--loud); } .b .side .d span { font-size: 2.4cqh; color: var(--red2); margin-left: .4cqw; }
+.b .side .tod { font: 600 1.6cqh/1.2 var(--body); color: var(--ash); }
+.b .side .wal { margin-top: 1cqh; font: italic 900 2.8cqh/1 var(--loud); } .b .side .bq { display: inline-block; margin-top: .6cqh; padding: .4cqh .8cqw; border: 1px solid var(--red); color: var(--red2); font: italic 800 1.5cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; }
+.b .pty { display: flex; justify-content: flex-end; gap: .6cqw; margin-top: 1.6cqh; }
+.b .pty span { width: 4.4cqw; text-align: center; font: 600 1.2cqh/1 var(--body); color: var(--ash); }
+.b .pty img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 12%; border: 1px solid var(--crim); margin-bottom: .3cqh; }
+.b .pty i { display: block; height: .5cqh; background: var(--blood); margin-top: .2cqh; } .b .pty i u { display: block; height: 100%; background: var(--red2); text-decoration: none; }
+
+/* ── C: the stopped clock ── */
+.c .bgi { filter: brightness(.28) saturate(.4) sepia(.4) hue-rotate(-20deg); }
+.c .fig { position: absolute; z-index: 2; left: 1cqw; bottom: -4cqh; height: 98cqh; filter: brightness(.9) drop-shadow(0 0 2cqh rgba(0, 0, 0, .9)); }
+.c .dial { position: absolute; z-index: 3; left: 52cqw; top: 50%; width: 72cqh; height: 72cqh; transform: translate(-50%, -50%); }
+.c .face { position: absolute; inset: 9%; border-radius: 50%; background: url(../../assets/femc/equinox/art/clockface.webp) center / cover; filter: brightness(.65) contrast(1.1); box-shadow: 0 0 0 .8cqh #1a0507, 0 0 0 1.1cqh var(--crim), 0 0 6cqh rgba(215, 16, 44, .35); }
+.c .hand { position: absolute; left: 50%; top: 50%; width: 1cqh; height: 26cqh; margin-left: -.5cqh; background: linear-gradient(var(--red2), var(--crim)); transform-origin: 50% 100%; translate: 0 -100%; transform: rotate(var(--deg, 0deg)); transition: transform .5s var(--tick); box-shadow: 0 0 1.6cqh var(--red); clip-path: polygon(50% 0, 100% 12%, 70% 100%, 30% 100%, 0 12%); }
+.c .hand.min { width: .5cqh; margin-left: -.25cqh; height: 22cqh; transform: rotate(0deg); background: var(--bone); box-shadow: none; transition: none; }
+.frame.dark .c .hand.min { background: var(--red); }
+.c .pin { position: absolute; left: 50%; top: 50%; width: 3cqh; height: 3cqh; margin: -1.5cqh; border-radius: 50%; background: var(--ink); border: .5cqh solid var(--red); }
+.c .hr { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(var(--deg)) translateY(-40cqh) rotate(calc(var(--deg) * -1)); text-align: center; white-space: nowrap; }
+.c .hr b { display: block; padding: .5cqh .8cqw .4cqh; font: italic 900 3cqh/1 var(--loud); text-transform: uppercase; letter-spacing: .04em; color: var(--bone); background: rgba(10, 3, 4, .75); transition: background .15s, color .15s, transform .2s var(--tick); }
+.c .hr small { display: block; margin-top: .3cqh; font: 600 1.2cqh/1 var(--body); color: var(--ash); }
+.c .hr .no { display: block; font: italic 800 1.3cqh/1 var(--loud); letter-spacing: .2em; color: var(--red2); margin-bottom: .2cqh; }
+.c .hr.on b { background: var(--red); color: var(--ink); transform: scale(1.18); }
+.c .center { position: absolute; z-index: 4; left: 52cqw; top: 50%; transform: translate(-50%, 7cqh); text-align: center; pointer-events: none; }
+.c .center .d { font: italic 900 4.4cqh/1 var(--loud); text-shadow: 0 0 1cqh var(--ink); } .c .center small { display: block; font: italic 800 1.5cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--red2); }
+.c .info { position: absolute; z-index: 4; right: 2.4cqw; top: 6cqh; width: 18cqw; }
+.c .info .k { font: italic 800 1.6cqh/1 var(--loud); letter-spacing: .3em; color: var(--red2); text-transform: uppercase; }
+.c .info h3 { margin: .6cqh 0 0; font: italic 900 4.6cqh/.95 var(--loud); text-transform: uppercase; }
+.c .info p { margin: .8cqh 0 0; font: 500 1.6cqh/1.3 var(--body); color: #e4d6d0; }
+.c .info .wal { margin-top: 2cqh; padding-top: 1cqh; border-top: 1px solid var(--clot); font: italic 900 2.8cqh/1 var(--loud); } .c .info .wal small { display: block; font: 600 1.3cqh/1.2 var(--body); color: var(--ash); }
+.c .pty { position: absolute; z-index: 4; right: 2.4cqw; bottom: 4cqh; width: 18cqw; display: grid; gap: .6cqh; }
+.c .pm { display: flex; align-items: center; gap: .6cqw; font: italic 800 1.6cqh/1 var(--loud); text-transform: uppercase; }
+.c .pm img { width: 4.6cqh; height: 4.6cqh; border-radius: 50%; object-fit: cover; object-position: 50% 12%; border: .25cqh solid var(--crim); }
+.c .pm i { flex: 1; height: .5cqh; background: var(--blood); } .c .pm i u { display: block; height: 100%; background: var(--red2); }
+
+@media (max-width: 720px) {
+  .x .list { left: 30cqw; } .x .list .pick { font-size: 4.6cqh; } .x .pty { display: none; } .x .fig { left: -14cqw; }
+  .a .words { left: 26cqw; width: 70cqw; } .a .pty { display: none; } .a .fig { left: -16cqw; } .a .tip { left: 4cqw; right: 4cqw; }
+  .b .card { width: 20cqw; left: -10cqw; } .b .read { width: 70cqw; } .b .side { display: none; }
+  .c .dial { left: 50%; width: 82cqw; height: 82cqw; } .c .center { left: 50%; } .c .hr { transform: translate(-50%, -50%) rotate(var(--deg)) translateY(-36cqw) rotate(calc(var(--deg) * -1)); } .c .hr b { font-size: 2.2cqh; } .c .hr small { display: none; }
+  .c .info { width: 50cqw; top: 3cqh; } .c .pty, .c .fig { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 158 · menus</span>
+  <h1>The <span>menu</span></h1>
+  <p>The menu screen you open in the field: Party, Personas, Skills, Equipment, Items, Wardrobe, Links, Status and Records, with Solar, the date, the wallet and the party. Three looks of its own (P5R words, a tarot spread, a stopped clock) and "Before", today's.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" data-look="a" tabindex="0" aria-label="The menu screen. Arrow keys choose, Enter opens, Esc closes.">
+
+    <!-- Before -->
+    <div class="look x" aria-hidden="true">
+      <img class="bgi day" src="../../assets/femc/equinox/art/menu-day.webp" alt=""><img class="bgi night" src="../../assets/femc/equinox/art/menu-dark.webp" alt="">
+      <div class="ghost side"><span class="dy">Evening</span><span class="dn">Dark Hour</span></div><div class="ghost back"><span class="dy">Equinox</span><span class="dn">00:00</span></div>
+      <img class="fig" src="../../assets/femc/equinox/art/solar/arms-crossed.webp" alt="">
+      <div class="wallet"><b>¥12,480</b><small>current wallet</small></div>
+      <div class="bq">Boutique · 2 banners</div>
+      <ul class="list" data-list></ul>
+      <div class="date"><div class="dg"><span class="dy">Day off</span><span class="dn">Dark Hour</span></div><div class="d">5/30<span>Sun</span></div><div class="tod"><span class="dy">Evening</span><span class="dn">Late night</span> · Waxing moon</div></div>
+      <div class="pty" data-pty></div>
+      <div class="guide"><p data-tip></p><span>↑↓ Choose · ↵ Open · Esc Close</span></div>
+    </div>
+
+    <!-- A: P5R words -->
+    <div class="look a" aria-hidden="true">
+      <img class="bgi day" src="../../assets/femc/equinox/art/menu-day.webp" alt=""><img class="bgi night" src="../../assets/femc/equinox/art/menu-dark.webp" alt="">
+      <svg class="splat" viewBox="0 0 160 90" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-5 70 L30 8 L52 -4 L44 30 L70 20 L46 60 L64 96 L-5 96Z" fill="#d7102c"/>
+        <path d="M18 92 L40 50 L58 64 L50 96Z" fill="#0a0304" opacity=".7"/>
+        <circle cx="60" cy="14" r="2.2" fill="#d7102c"/><circle cx="66" cy="22" r="1.1" fill="#d7102c"/><circle cx="56" cy="6" r=".8" fill="#d7102c"/>
+        <path d="M120 0 L160 0 L160 26 L138 18Z" fill="#8f0b1f" opacity=".8"/>
+        <circle cx="134" cy="30" r="1.4" fill="#d7102c"/><circle cx="128" cy="24" r=".7" fill="#d7102c"/>
+      </svg>
+      <img class="fig" src="../../assets/femc/equinox/art/solar/arms-crossed.webp" alt="">
+      <div class="wallet">¥12,480<small>Wallet</small></div>
+      <div class="bq">Boutique ▸</div>
+      <div class="words" data-words></div>
+      <div class="date"><div class="d">5/30</div><span class="wd">Sun</span><span class="tod"><span class="dy">Evening · Day off</span><span class="dn">The Dark Hour</span></span></div>
+      <div class="pty" data-pty></div>
+      <div class="tip"><b>Command</b><span data-tip></span></div>
+    </div>
+
+    <!-- B: tarot spread -->
+    <div class="look b" aria-hidden="true">
+      <img class="bgi day" src="../../assets/femc/equinox/art/menu-day.webp" alt=""><img class="bgi night" src="../../assets/femc/equinox/art/menu-dark.webp" alt="">
+      <img class="fig" src="../../assets/femc/equinox/art/solar/arms-crossed.webp" alt="">
+      <i class="cloth"></i>
+      <div class="read"><div class="k" data-arc></div><h3 data-name></h3><div class="also" data-also></div><p data-tip></p></div>
+      <div class="side"><div class="d">5/30<span>Sun</span></div><div class="tod"><span class="dy">Evening · Day off</span><span class="dn">The Dark Hour</span></div><div class="wal">¥12,480</div><span class="bq">Boutique</span>
+        <div class="pty" data-pty></div></div>
+      <div class="fan" data-fan></div>
+    </div>
+
+    <!-- C: the stopped clock -->
+    <div class="look c" aria-hidden="true">
+      <img class="bgi day" src="../../assets/femc/equinox/art/menu-day.webp" alt=""><img class="bgi night" src="../../assets/femc/equinox/art/menu-dark.webp" alt="">
+      <img class="fig" src="../../assets/femc/equinox/art/solar/arms-crossed.webp" alt="">
+      <div class="dial" data-dial><i class="face"></i><i class="hand min"></i><i class="hand" data-hand></i><i class="pin"></i></div>
+      <div class="center"><div class="d">5/30 Sun</div><small><span class="dy">Evening</span><span class="dn">Stopped · 00:00</span></small></div>
+      <div class="info"><div class="k" data-hour></div><h3 data-name></h3><p data-tip></p><div class="wal">¥12,480<small>Wallet · Boutique: 2 banners</small></div></div>
+      <div class="pty" data-pty></div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="looks"><span class="lbl">Look</span>
+    <button type="button" data-l="a" aria-pressed="true">A · P5R words</button><button type="button" data-l="b" aria-pressed="false">B · Tarot spread</button><button type="button" data-l="c" aria-pressed="false">C · Stopped clock</button><button type="button" data-l="x" aria-pressed="false">Before (today)</button></div>
+  <div class="ctrl" id="time"><span class="lbl">When</span><button type="button" data-t="day" aria-pressed="true">Evening</button><button type="button" data-t="dark" aria-pressed="false">Dark Hour</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <p>Everything today's menu screen holds (menu.js <code>homeHtml</code>): the nine groups and the pages inside each, the tip line, Solar's figure, the date box with the time of day, the wallet, the Boutique plate and the party's HP / SP. Click the frame, then ↑↓ (or ←→) to choose, Enter to open, Esc to close. The When buttons swap the evening and Dark Hour backdrops.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>P5R words.</strong> Each entry is a big tilted word at its own size and angle, scattered rather than stacked. The chosen one grows and gets a red slab and a black shadow behind it. Solar stands as a white-outlined cut-out in a red splatter, the date is huge in the corner, and the party sits on bone tags.</li>
+      <li><b class="opt">B</b><strong>Tarot spread.</strong> The nine entries are cards fanned along the bottom, each with a numeral, an arcana title and its tab icon. The chosen card lifts out of the fan and the top left reads it out: arcana, name, the pages inside, the tip. Solar hangs faint behind the spread.</li>
+      <li><b class="opt">C</b><strong>Stopped clock.</strong> The entries sit round the clock face like hours. The red hand swings to the one you choose, while the minute hand stays on twelve. In the Dark Hour the minute hand turns red and the centre reads "Stopped · 00:00".</li>
+      <li><b class="opt">×</b><strong>Before.</strong> Today's screen in Equinox red: the slanted list, ghost words, date box, party stack and guide line.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none to try any of them (Solar's menu figure, the tab icons, the clock face, the menu backdrops). Optional for B: nine tarot card faces in Equinox's style (one per entry, blood red and black on bone, transparent background) and a card back; a Wardrobe tab icon (there isn't one yet). Optional for A: a paint-splatter overlay.</p>
+    <p><strong>Code: medium.</strong> Only the home screen changes. menu.js <code>homeHtml()</code> builds it and <code>homeSelect()</code> moves the selection. An Equinox skin would be a second <code>homeHtml</code> chosen by <code>FEMC_GAME_CONFIG</code> (the same way <code>homeFig</code> and the backdrops already are), with its CSS in <code>equinox/css/solstice-menu.css</code>. The groups, keys, pad, hover fix (<code>hoverRow</code>) and the tips stay as they are. B and C put the entries in a ring or fan, so ←→ also move and the pointer picks by angle.</p>
+    <p class="ask"><strong>Questions for Kat:</strong> 1. Which look? 2. For the tarot spread, should each entry keep the arcana titles shown here or have its own Equinox names? 3. Should the menu look change in the Dark Hour (the stopped clock going red) or stay the same all day? 4. Keep the party's HP / SP on this screen, or leave them to the Party page?</p>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), P = '../../assets/femc/portraits/', I = '../../assets/femc/game/art/icons/';
+  var HANGER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6a2 2 0 1 1 2 2c-1 .5-2 1-2 2l9 6v2H3v-2l9-6" fill="none" stroke="#f6efe9" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  // [id, name, other pages, tip, icon, arcana, numeral]
+  var E = [
+    ['party', 'Party', '', 'Who fights beside Solar tonight, and their tactics.', 'party', 'The Chariot', 'VII'],
+    ['personas', 'Personas', '', 'Haenim and the party’s Personas: stats, affinities and forms.', 'personas', 'The Magician', 'I'],
+    ['skills', 'Skills', '', 'Haenim’s sun and the party’s trees. 3 skill points to spend.', 'skills', 'The Star', 'XVII'],
+    ['equip', 'Equipment', 'Cards', 'Weapons, armour, accessories, and the cards slotted in them.', 'equip', 'Strength', 'VIII'],
+    ['items', 'Items', 'Collection', 'Medicine, keys and the things the Well gives up.', 'items', 'Wheel of Fortune', 'X'],
+    ['wardrobe', 'Wardrobe', '', 'Outfits, weapons and themes. The Boutique is in here too.', '', 'The Empress', 'III'],
+    ['links', 'Links', 'Bonds', 'Everyone Solar is close to, and what each bond gives.', 'links', 'The Lovers', 'VI'],
+    ['status', 'Status', 'Calendar', 'Solar’s five social stats and the days ahead.', 'status', 'The Sun', 'XIX'],
+    ['journal', 'Records', 'Journal · Album · Theater · Index · Tips · Compendium', 'Everything Solar has seen and kept so far.', 'journal', 'The Hermit', 'IX']
+  ];
+  var PTY = [['solar', 'Solar', 11, 92, 70], ['haechan', 'Haechan', 11, 80, 64], ['minji', 'Minji', 10, 100, 45], ['jungwon', 'Jungwon', 11, 66, 90]];
+  var A_POS = [[2, 0, -8, 9], [30, 9, -5, 7], [6, 19, -10, 8.4], [36, 29, -6, 7.2], [0, 40, -9, 7.6], [30, 50, -4, 8.8], [4, 61, -8, 7], [40, 70, -6, 7.4], [10, 80, -9, 8]];
+  var sel = 0, tt;
+  function icon(e) { return e[4] ? '<img src="' + I + e[4] + '.webp" alt="" onerror="this.remove()">' : HANGER; }
+  function fill() {
+    F.querySelectorAll('[data-list]').forEach(function (ul) {
+      ul.innerHTML = E.map(function (e, i) { return '<li style="--x:' + [0, 2, 3.2, 3.6, 3.2, 2, .4, -1.6, -4][i] + 'cqw"><span class="pick" data-e="' + i + '"><b>' + e[1] + '</b></span>' + (e[2] ? '<span class="also">' + e[2] + '</span>' : '') + '</li>'; }).join('');
+    });
+    F.querySelector('[data-words]').innerHTML = E.map(function (e, i) {
+      var p = A_POS[i]; return '<button type="button" class="w" data-e="' + i + '" style="--l:' + p[0] + 'cqw;--t:' + p[1] + 'cqh;--r:' + p[2] + 'deg;--s:' + p[3] + 'cqh">' + e[1] + '</button>';
+    }).join('');
+    var n = E.length;
+    F.querySelector('[data-fan]').innerHTML = E.map(function (e, i) {
+      var a = (i - (n - 1) / 2) * 9;
+      return '<button type="button" class="card" data-e="' + i + '" style="--a:' + a + 'deg"><span class="n">' + e[6] + '</span><span class="art">' + icon(e) + '</span><b>' + e[1] + '</b><small>' + e[5] + '</small></button>';
+    }).join('');
+    var dial = F.querySelector('[data-dial]');
+    E.forEach(function (e, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'hr'; b.dataset.e = i;
+      b.style.setProperty('--deg', (i * 40) + 'deg');
+      b.innerHTML = '<span class="no">' + (i === 0 ? 'XII' : ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'][i]) + '</span><b>' + e[1] + '</b>' + (e[2] ? '<small>' + e[2].split(' · ')[0] + (e[2].indexOf('·') > 0 ? ' …' : '') + '</small>' : '');
+      dial.appendChild(b);
+    });
+    F.querySelectorAll('[data-pty]').forEach(function (el) {
+      var lk = el.closest('.look');
+      el.innerHTML = PTY.map(function (p) {
+        var face = '<img src="' + P + p[0] + '-equinox/neutral.webp" alt="">';
+        if (lk.classList.contains('x')) return '<div class="pm' + (p[0] === 'solar' ? ' lead' : '') + '">' + face + '<b>' + p[1] + '<small>Lv ' + p[2] + '</small></b><span class="g"><small>HP</small><i><span style="width:' + p[3] + '%"></span></i></span><span class="g sp"><small>SP</small><i><span style="width:' + p[4] + '%"></span></i></span></div>';
+        if (lk.classList.contains('a')) return '<div class="pm">' + face + '<b>' + p[1] + '<small>' + p[2] + '</small></b><span class="g"><i><span style="width:' + p[3] + '%"></span></i><i><span style="width:' + p[4] + '%"></span></i></span></div>';
+        if (lk.classList.contains('b')) return '<span>' + face + p[1] + '<i><u style="width:' + p[3] + '%"></u></i></span>';
+        return '<div class="pm">' + face + p[1] + '<i><u style="width:' + p[3] + '%"></u></i></div>';
+      }).join('');
+    });
+  }
+  function paint() {
+    var e = E[sel];
+    F.querySelectorAll('[data-e]').forEach(function (b) { var on = +b.dataset.e === sel; b.classList.toggle('on', on); });
+    F.querySelectorAll('[data-tip]').forEach(function (t) { t.textContent = e[3]; });
+    F.querySelectorAll('[data-name]').forEach(function (t) { t.textContent = e[1]; });
+    F.querySelector('[data-also]').textContent = e[2] ? 'Also inside: ' + e[2] : 'One page';
+    F.querySelector('[data-arc]').textContent = e[6] + ' · ' + e[5];
+    F.querySelector('[data-hour]').textContent = 'Hour ' + (sel === 0 ? 'XII' : sel);
+    F.querySelector('[data-hand]').style.setProperty('--deg', (sel * 40) + 'deg');
+  }
+  function toast(t) { var el = document.getElementById('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { el.classList.remove('on'); }, 1600); }
+  function open(i) {
+    sel = i; paint();
+    var go = { party: ' (demo 159)', equip: ' (demo 159)', personas: ' (demo 160)', skills: ' (demo 160)' }[E[i][0]] || '';
+    toast(E[i][1] + ' opens' + go);
+  }
+  F.addEventListener('click', function (e) { var b = e.target.closest('[data-e]'); if (b) open(+b.dataset.e); });
+  F.addEventListener('pointermove', function (e) { var b = e.target.closest('[data-e]'); if (b && e.pointerType !== 'touch' && +b.dataset.e !== sel) { sel = +b.dataset.e; paint(); } });
+  F.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowDown' || k === 'ArrowRight') { e.preventDefault(); sel = (sel + 1) % E.length; paint(); }
+    else if (k === 'ArrowUp' || k === 'ArrowLeft') { e.preventDefault(); sel = (sel + E.length - 1) % E.length; paint(); }
+    else if (k === 'Enter' || k === ' ') { e.preventDefault(); open(sel); }
+    else if (k === 'Escape') toast('The menu closes');
+  });
+  document.getElementById('looks').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-l]'); if (!b) return; F.setAttribute('data-look', b.dataset.l);
+    this.querySelectorAll('[data-l]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+  });
+  document.getElementById('time').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-t]'); if (!b) return; F.classList.toggle('dark', b.dataset.t === 'dark');
+    this.querySelectorAll('[data-t]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+  });
+  fill(); paint();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Party</title>
+<!-- DESIGN MOCKUP ONLY (Nov 30 2026). Demo 159, menus. The menu's Party and Equipment pages (game/menu.js partyTab / equipTab,
+     .g-pm cards; Equinox's red copy in equinox/css/solstice-pages.css): who's in the party and in which slot, the bench, swapping,
+     each member's level, Persona and arcana, HP / SP, role, tactic, and their weapon, armour and accessory. Three new looks plus
+     "Before" (today's layout): A P5X-style character cards in a row with big portraits, B tarot cards (gear as three minor-arcana
+     cards), C the red-thread line-up (members hung on a thread like photos, gear on paper tags). Art used as itself: Equinox
+     faces (portraits/<id>-equinox), Equinox fighter frames (equinox/art/poses), a Well backdrop. Sample numbers and gear only.
+     No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.frame:focus-visible { outline: 2px solid var(--red2); outline-offset: 3px; }
+.bgi { position: absolute; inset: -2%; width: 104%; height: 104%; object-fit: cover; filter: brightness(.22) saturate(.5); }
+.stage { position: absolute; inset: 0; }
+.toast { position: absolute; z-index: 30; left: 50%; bottom: 2.4cqh; transform: translate(-50%, 2cqh); padding: 1cqh 2cqw .9cqh; background: var(--bone); color: var(--ink); font: italic 800 2.2cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; opacity: 0; transition: opacity .25s, transform .25s var(--spring); white-space: nowrap; pointer-events: none; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+.tabs { position: absolute; z-index: 20; left: 2.4cqw; top: 2.4cqh; display: flex; gap: .6cqw; }
+.tabs button { padding: .9cqh 1.4cqw .8cqh; background: rgba(10, 3, 4, .85); border: 1px solid var(--clot); font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%); }
+.tabs button.on { background: var(--red); color: var(--ink); border-color: var(--red); }
+.tabs .k { align-self: center; margin-left: .6cqw; font: 600 1.4cqh/1 var(--body); color: var(--ash); }
+.hint { position: absolute; z-index: 20; right: 2.4cqw; top: 3cqh; font: 600 1.5cqh/1 var(--body); color: var(--ash); text-align: right; max-width: 40cqw; }
+.bar { height: .7cqh; background: var(--blood); } .bar i { display: block; height: 100%; background: var(--red2); transition: width .4s; } .bar.sp i { background: var(--bone); }
+.armed { animation: armed .7s ease-in-out infinite alternate; }
+@keyframes armed { to { filter: drop-shadow(0 0 2cqh var(--red)) brightness(1.15); } }
+
+/* ── Before ── */
+.x .grid { position: absolute; left: 3cqw; right: 3cqw; top: 13cqh; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6cqh 1.4cqw; }
+.x .note { position: absolute; left: 3cqw; right: 3cqw; top: 8.6cqh; font: 500 1.6cqh/1.2 var(--body); color: var(--ash); }
+.x .pm { position: relative; display: grid; grid-template-columns: 9cqh 1fr; gap: .3cqh 1cqw; padding: 1cqh 1cqw; background: rgba(18, 4, 6, .9); border-left: .5cqh solid var(--clot); text-align: left; }
+.x .pm.in { border-color: var(--red); } .x .pm.sel { background: var(--bone); color: var(--ink); } .x .pm.sel .per, .x .pm.sel .role { color: var(--crim); }
+.x .pm img { grid-row: span 5; width: 9cqh; height: 12cqh; object-fit: cover; object-position: 50% 10%; }
+.x .pm b { font: italic 900 2.6cqh/1 var(--loud); text-transform: uppercase; } .x .pm b small { margin-left: .5cqw; font-size: 1.6cqh; color: var(--red2); }
+.x .per, .x .role { font: 600 1.4cqh/1.1 var(--body); color: var(--ash); }
+.x .tag { position: absolute; right: .8cqw; top: .8cqh; padding: .3cqh .5cqw; background: var(--crim); font: italic 800 1.4cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; color: var(--bone); }
+.x .pm.in .tag { background: var(--red); color: var(--ink); }
+.x .tac { font: italic 800 1.4cqh/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; color: var(--red2); }
+.x .eq { position: absolute; left: 3cqw; right: 3cqw; top: 10cqh; bottom: 4cqh; display: grid; grid-template-columns: 24cqw 1fr; gap: 2cqw; }
+.x .who { display: grid; gap: .8cqh; align-content: start; }
+.x .who button { display: flex; align-items: center; gap: .8cqw; padding: .6cqh .8cqw; background: rgba(18, 4, 6, .9); font: italic 900 2.2cqh/1 var(--loud); text-transform: uppercase; }
+.x .who button.on { background: var(--red); color: var(--ink); }
+.x .who img { width: 5cqh; height: 5cqh; object-fit: cover; object-position: 50% 10%; }
+.x .slots { display: grid; gap: 1cqh; align-content: start; }
+.x .slot { display: grid; grid-template-columns: 14cqw 1fr auto; align-items: center; gap: 1cqw; padding: 1.4cqh 1.2cqw; background: rgba(18, 4, 6, .9); border-left: .5cqh solid var(--crim); text-align: left; }
+.x .slot.sel { background: var(--bone); color: var(--ink); }
+.x .slot small { font: italic 800 1.5cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--red2); }
+.x .slot b { font: italic 900 2.8cqh/1 var(--loud); } .x .slot em { font: 600 1.6cqh/1 var(--body); font-style: normal; color: var(--ash); }
+.x .stats { display: flex; gap: 1.4cqw; margin-top: 1cqh; padding: 1.2cqh 1.2cqw; background: rgba(18, 4, 6, .9); font: 600 1.5cqh/1 var(--body); color: var(--ash); } .x .stats b { display: block; font: italic 900 2.6cqh/1.1 var(--loud); color: var(--bone); }
+
+/* ── A: P5X character cards ── */
+.a .splash { position: absolute; left: -10cqw; right: 30cqw; top: 58cqh; height: 70cqh; background: var(--crim); transform: rotate(-7deg); opacity: .55; }
+.a .row { position: absolute; left: 3cqw; top: 11cqh; bottom: 6cqh; display: flex; gap: 1.2cqw; }
+.a .cd { position: relative; width: 15.5cqw; height: 100%; text-align: left; transform: skewX(-6deg); background: var(--ink); border: .3cqh solid var(--clot); overflow: hidden; transition: transform .25s var(--spring), border-color .2s; }
+.a .cd .pic { position: absolute; inset: 0; transform: skewX(6deg) scale(1.15); }
+.a .cd .pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; filter: saturate(.85); }
+.a .cd::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(10, 3, 4, .96) 74%); }
+.a .cd .no { position: absolute; z-index: 2; left: .8cqw; top: .6cqh; font: italic 900 7cqh/.9 var(--loud); color: transparent; -webkit-text-stroke: .25cqh var(--bone); transform: skewX(6deg); }
+.a .cd .info { position: absolute; z-index: 2; left: 1cqw; right: 1cqw; bottom: 1.6cqh; transform: skewX(6deg); }
+.a .cd b { display: block; font: italic 900 3.6cqh/1 var(--loud); text-transform: uppercase; letter-spacing: .02em; }
+.a .cd .lv { position: absolute; right: 0; top: -.2cqh; padding: .4cqh .5cqw; background: var(--red); color: var(--ink); font: italic 900 1.9cqh/1 var(--loud); }
+.a .cd .per { display: block; margin: .4cqh 0 1cqh; font: 600 1.4cqh/1.1 var(--body); color: var(--ash); }
+.a .cd .bar { margin-top: .5cqh; transform: skewX(-20deg); } .a .cd .nums { display: flex; justify-content: space-between; font: 700 1.3cqh/1.4 var(--body); color: var(--ash); }
+.a .cd .tac { display: inline-block; margin-top: .8cqh; padding: .3cqh .5cqw; border: 1px solid var(--crim); font: italic 800 1.3cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; color: var(--red2); }
+.a .cd.sel { border-color: var(--bone); transform: skewX(-6deg) translateY(-1.6cqh); }
+.a .cd.sel::before { content: ""; position: absolute; z-index: 3; left: 0; right: 0; top: 0; height: .8cqh; background: var(--red); }
+.a .cd.lead .no { -webkit-text-stroke-color: var(--red2); }
+.a .bench { position: absolute; right: 3cqw; top: 11cqh; width: 18cqw; display: grid; gap: 1.2cqh; }
+.a .bench h4 { margin: 0; font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--ash); }
+.a .bc { position: relative; display: grid; grid-template-columns: 9cqh 1fr; gap: 0 .8cqw; align-items: center; height: 12cqh; padding-right: .8cqw; background: var(--ink); border: .3cqh solid var(--clot); transform: skewX(-6deg); text-align: left; overflow: hidden; }
+.a .bc img { width: 9cqh; height: 12cqh; object-fit: cover; object-position: 50% 8%; filter: grayscale(.6) brightness(.7); }
+.a .bc b { font: italic 900 2.6cqh/1 var(--loud); text-transform: uppercase; } .a .bc small { display: block; font: 600 1.3cqh/1.2 var(--body); color: var(--ash); }
+.a .bc.sel { border-color: var(--bone); } .a .bc.sel img { filter: none; }
+.a .eqv { position: absolute; left: 3cqw; right: 3cqw; top: 10cqh; bottom: 5cqh; }
+.a .eqv .big { position: absolute; left: 0; top: 0; bottom: 0; width: 30cqw; }
+.a .eqv .big img { position: absolute; left: 0; bottom: 0; height: 100%; width: 100%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(1.4cqh 1.4cqh 0 var(--crim)); }
+.a .eqv .nm { position: absolute; left: 0; top: 0; font: italic 900 9cqh/.85 var(--loud); text-transform: uppercase; color: var(--bone); text-shadow: .6cqh .6cqh 0 var(--red); }
+.a .eqv .who { position: absolute; left: 0; bottom: 0; display: flex; gap: .4cqw; z-index: 2; }
+.a .eqv .who button { width: 6.4cqh; height: 6.4cqh; overflow: hidden; border: .3cqh solid var(--clot); transform: skewX(-8deg); }
+.a .eqv .who button.on { border-color: var(--red); } .a .eqv .who img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; }
+.a .gear { position: absolute; left: 33cqw; right: 0; top: 4cqh; display: grid; gap: 1.6cqh; }
+.a .gs { position: relative; display: grid; grid-template-columns: 12cqw 1fr auto; align-items: center; padding: 1.6cqh 2cqw 1.4cqh 1.4cqw; background: var(--ink); border-left: .8cqh solid var(--crim); transform: skewX(-12deg); text-align: left; transition: transform .2s var(--tick); }
+.a .gs > * { transform: skewX(12deg); }
+.a .gs small { font: italic 800 1.6cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--red2); }
+.a .gs b { font: italic 900 3.6cqh/1 var(--loud); text-transform: uppercase; } .a .gs em { font: italic 900 2.6cqh/1 var(--loud); font-style: normal; color: var(--ash); }
+.a .gs.sel { background: var(--bone); color: var(--ink); border-color: var(--red); transform: skewX(-12deg) translateX(-1.4cqw) scale(1.03); } .a .gs.sel em { color: var(--crim); }
+.a .gstats { display: grid; grid-template-columns: repeat(7, 1fr); gap: .4cqw; margin-top: 1cqh; }
+.a .gstats span { padding: .8cqh 0; background: rgba(10, 3, 4, .85); text-align: center; font: 700 1.3cqh/1 var(--body); color: var(--ash); transform: skewX(-12deg); } .a .gstats b { display: block; font: italic 900 2.6cqh/1.1 var(--loud); color: var(--bone); }
+
+/* ── B: tarot ── */
+.b .cloth { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 70% at 50% 60%, rgba(74, 10, 18, .7), transparent 75%); }
+.b .spread { position: absolute; left: 3cqw; right: 3cqw; top: 12cqh; height: 56cqh; display: flex; justify-content: center; gap: 1.6cqw; }
+.b .tc { position: relative; width: 17cqw; height: 100%; padding: 1.2cqh .8cqw; background: #120406; border: .35cqh solid var(--crim); border-radius: 1cqh; display: flex; flex-direction: column; align-items: center; text-align: center; transition: transform .3s var(--spring), border-color .2s; box-shadow: 0 1cqh 3cqh rgba(0, 0, 0, .7); }
+.b .tc::before { content: ""; position: absolute; inset: .8cqh; border: 1px solid rgba(246, 239, 233, .2); border-radius: .5cqh; pointer-events: none; }
+.b .tc .n { font: italic 900 2.4cqh/1 var(--loud); color: var(--red2); letter-spacing: .12em; }
+.b .tc .art { flex: 1; width: 100%; min-height: 0; margin: .6cqh 0; background: radial-gradient(circle at 50% 60%, rgba(215, 16, 44, .4), transparent 62%); }
+.b .tc .art img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.b .tc b { font: italic 900 2.8cqh/1 var(--loud); text-transform: uppercase; } .b .tc .arc { font: 600 1.4cqh/1.2 var(--body); color: var(--ash); margin: .3cqh 0 .6cqh; }
+.b .tc .bar { width: 80%; margin-top: .4cqh; }
+.b .tc.sel { transform: translateY(-2.4cqh) scale(1.05); border-color: var(--red); box-shadow: 0 0 4cqh rgba(215, 16, 44, .5); }
+.b .tc.lead::after { content: "Leader"; position: absolute; top: -1.4cqh; left: 50%; transform: translateX(-50%); padding: .3cqh .6cqw; background: var(--red); color: var(--ink); font: italic 900 1.4cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; }
+.b .benchrow { position: absolute; left: 0; right: 0; bottom: 5cqh; display: flex; justify-content: center; gap: 1.4cqw; }
+.b .bt { display: flex; align-items: center; gap: .8cqw; height: 14cqh; padding: 0 1.4cqw 0 .6cqw; background: #120406; border: .3cqh solid #3a0a10; border-radius: .8cqh; transform: rotate(var(--r)); text-align: left; transition: transform .3s var(--spring); }
+.b .bt img { height: 12cqh; width: 7cqh; object-fit: cover; object-position: 50% 8%; filter: grayscale(.7) brightness(.6); border-radius: .4cqh; }
+.b .bt b { font: italic 900 2.4cqh/1 var(--loud); text-transform: uppercase; } .b .bt small { display: block; font: 600 1.3cqh/1.2 var(--body); color: var(--ash); }
+.b .bt.sel { border-color: var(--red); transform: rotate(0) translateY(-1cqh); } .b .bt.sel img { filter: none; }
+.b .benchlbl { position: absolute; left: 50%; bottom: 20.5cqh; transform: translateX(-50%); font: italic 800 1.6cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--ash); }
+.b .eqv { position: absolute; left: 3cqw; right: 3cqw; top: 11cqh; bottom: 5cqh; display: flex; justify-content: center; align-items: flex-end; gap: 2cqw; }
+.b .eqv .tc { width: 22cqw; height: 74cqh; flex: none; }
+.b .minor { position: relative; width: 15cqw; height: 46cqh; padding: 1.4cqh .8cqw; background: #f0e5dc; color: var(--ink); border-radius: 1cqh; display: flex; flex-direction: column; align-items: center; text-align: center; transform: rotate(var(--r)); transition: transform .3s var(--spring); box-shadow: 0 1cqh 3cqh rgba(0, 0, 0, .7); }
+.b .minor::before { content: ""; position: absolute; inset: .8cqh; border: 1px solid var(--crim); border-radius: .5cqh; pointer-events: none; }
+.b .minor .suit { font: italic 800 1.5cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--crim); }
+.b .minor svg { width: 60%; flex: 1; }
+.b .minor b { font: italic 900 2.6cqh/1 var(--loud); text-transform: uppercase; } .b .minor em { margin-top: .4cqh; font: 700 1.5cqh/1 var(--body); font-style: normal; color: var(--crim); }
+.b .minor.sel { transform: rotate(0) translateY(-3cqh) scale(1.06); box-shadow: 0 0 0 .4cqh var(--red), 0 1cqh 3cqh rgba(0, 0, 0, .7); }
+.b .eqv .who { position: absolute; left: 0; top: 0; display: grid; gap: .6cqh; }
+.b .eqv .who button { display: flex; align-items: center; gap: .6cqw; padding: .4cqh .6cqw; border: 1px solid var(--clot); font: italic 900 1.8cqh/1 var(--loud); text-transform: uppercase; background: rgba(10, 3, 4, .8); }
+.b .eqv .who button.on { background: var(--red); color: var(--ink); } .b .eqv .who img { width: 4cqh; height: 4cqh; object-fit: cover; object-position: 50% 8%; border-radius: 50%; }
+
+/* ── C: red thread ── */
+.c .bgi { filter: brightness(.18) saturate(.3) sepia(.5) hue-rotate(-25deg); }
+.c .wall { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(246, 239, 233, .015) 0 2px, transparent 2px 9cqw); }
+.c svg.thread { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.c svg.thread path { fill: none; stroke: #c4102a; stroke-width: 2.5px; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 .4px #ff5a5f); }
+.c .ph { position: absolute; left: var(--x); top: var(--y); width: var(--w); padding: .8cqh .6cqw 1.2cqh; background: #f2e8e0; color: var(--ink); transform: translateX(-50%) rotate(var(--r)); transform-origin: 50% -2cqh; text-align: center; transition: left .5s var(--swing), top .5s var(--swing), transform .3s var(--spring); box-shadow: .6cqh 1cqh 2cqh rgba(0, 0, 0, .7); }
+.c .ph::before { content: ""; position: absolute; left: 50%; top: -2.4cqh; width: 1.2cqw; height: 3.4cqh; margin-left: -.6cqw; background: linear-gradient(#5a1418, #2a0509); border-radius: .3cqh; }
+.c .ph img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 10%; background: #2a0509; filter: sepia(.25) contrast(1.05); }
+.c .ph b { display: block; margin-top: .6cqh; font-family: "Bradley Hand", "Segoe Print", cursive; font-size: 2.6cqh; line-height: 1; }
+.c .ph small { display: block; font: 700 1.3cqh/1.2 var(--body); color: var(--crim); }
+.c .ph .bar { margin-top: .5cqh; background: rgba(143, 11, 31, .2); } .c .ph .bar i { background: var(--red); } .c .ph .bar.sp i { background: var(--ink); }
+.c .ph.bench img { filter: grayscale(.8) brightness(.8); }
+.c .ph.sel { transform: translateX(-50%) rotate(0) scale(1.08); z-index: 3; box-shadow: 0 0 0 .4cqh var(--red), .6cqh 1cqh 2cqh rgba(0, 0, 0, .7); }
+.c .ph .tagt { position: absolute; right: -1cqw; top: 1.2cqh; padding: .3cqh .5cqw; background: var(--red); color: var(--bone); font: italic 900 1.3cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; transform: rotate(8deg); }
+.c .lbl2 { position: absolute; font: italic 800 1.6cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--red2); }
+.c .gtag { position: absolute; left: var(--x); top: var(--y); width: 15cqw; padding: 1cqh 1cqw 1cqh 2.4cqw; background: #e8dccf; color: var(--ink); transform: rotate(var(--r)); transform-origin: 0 50%; text-align: left; clip-path: polygon(1.6cqw 0, 100% 0, 100% 100%, 1.6cqw 100%, 0 50%); transition: transform .3s var(--spring); }
+.c .gtag::before { content: ""; position: absolute; left: 1cqw; top: 50%; width: 1cqh; height: 1cqh; margin-top: -.5cqh; border-radius: 50%; background: var(--ink); }
+.c .gtag small { font: italic 800 1.3cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--crim); }
+.c .gtag b { display: block; font-family: "Bradley Hand", "Segoe Print", cursive; font-size: 2.2cqh; line-height: 1.1; }
+.c .gtag em { font: 700 1.3cqh/1 var(--body); font-style: normal; color: var(--crim); }
+.c .gtag.sel { transform: rotate(0) scale(1.08); box-shadow: 0 0 0 .3cqh var(--red); }
+
+@media (max-width: 720px) {
+  .x .grid { grid-template-columns: 1fr 1fr; } .x .pm img { width: 7cqh; height: 9cqh; } .x .eq { grid-template-columns: 1fr; } .x .who { grid-template-columns: repeat(4, 1fr); } .x .who button span { display: none; }
+  .a .row { right: 3cqw; top: 9cqh; bottom: 30cqh; gap: .6cqw; } .a .cd { width: auto; flex: 1; } .a .cd b { font-size: 2.2cqh; } .a .cd .per, .a .cd .tac { display: none; } .a .bench { top: auto; bottom: 4cqh; left: 3cqw; width: auto; grid-template-columns: 1fr 1fr; } .a .bench h4 { display: none; }
+  .a .eqv .big { width: 40cqw; height: 40cqh; } .a .gear { left: 0; top: 44cqh; } .a .eqv .nm { font-size: 5cqh; }
+  .b .spread { gap: .6cqw; height: 50cqh; } .b .tc { width: 23cqw; } .b .tc b { font-size: 1.8cqh; } .b .tc .arc { display: none; } .b .eqv .tc { display: none; } .b .minor { width: 30cqw; height: 40cqh; } .b .bt img { width: 5cqh; height: 8cqh; } .b .bt { height: 10cqh; }
+  .c .ph { --w: 20cqw !important; } .c .gtag { width: 40cqw; }
+}
+@media (prefers-reduced-motion: reduce) { .armed { animation: none; outline: .4cqh solid var(--red); } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 159 · menus</span>
+  <h1>The <span>party</span></h1>
+  <p>The menu's Party and Equipment pages: who goes down with Solar, who waits on the bench, and what each of them is carrying. Three looks (P5X cards, tarot cards, the red-thread line-up) and "Before", today's.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" tabindex="0" aria-label="Party and Equipment. Arrow keys move, Enter picks, Q and E switch pages, Esc cancels.">
+    <img class="bgi" src="../../assets/femc/bg/eq-well-3.webp" alt="">
+    <div class="stage" id="stage"></div>
+    <div class="tabs" id="tabs"><button type="button" data-v="party" class="on">Party</button><button type="button" data-v="equip">Equipment</button><span class="k">Q / E</span></div>
+    <div class="hint" id="hint"></div>
+    <div class="toast" id="toast"></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="looks"><span class="lbl">Look</span>
+    <button type="button" data-l="a" aria-pressed="true">A · P5X cards</button><button type="button" data-l="b" aria-pressed="false">B · Tarot</button><button type="button" data-l="c" aria-pressed="false">C · Red thread</button><button type="button" data-l="x" aria-pressed="false">Before (today)</button></div>
+  <div class="ctrl"><span class="lbl">Try</span><button type="button" id="swap">Swap Minji for Akihiko</button><button type="button" id="reset">Reset</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <p>The two pages Kat opens most before a night in the Well (menu.js <code>partyTab</code> and the Equipment page): the four in the party with their slot, the bench, each member's level, Persona and arcana, HP / SP, role and tactic, then each member's weapon, armour and accessory with their stats. Click the frame: ←→ move, Enter on a party member then a bench member swaps them, Q / E switch pages, and on Equipment ↑↓ pick a slot and Enter tries the next piece of gear.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>P5X cards.</strong> The party as four tall slanted character cards with big portraits, outlined slot numbers and slanted HP / SP bars, the bench to the side in grey. Equipment shows the chosen member's full figure on a red shadow with the gear as slanted bars and the stats under them.</li>
+      <li><b class="opt">B</b><strong>Tarot.</strong> Each member is a major-arcana card (their Persona's arcana and numeral) with their fighter figure on it; the bench lies tilted below. Equipment lays three minor-arcana cards beside the member's card: Swords for the weapon, Pentacles for armour, Cups for the accessory.</li>
+      <li><b class="opt">C</b><strong>Red thread.</strong> The party hangs on a red thread like photos pinned to a wall, the bench on a slack thread below. A swap trades the two photos' places on the thread. On Equipment, each member's gear hangs under their photo on paper tags.</li>
+      <li><b class="opt">×</b><strong>Before.</strong> Today's two pages in Equinox red: the card grid with slot tags and tactics, and the who-list with three slots.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none to try them (Equinox faces and fighter frames). For A at its best: waist-up "party card" portraits for each fighter (Equinox style, transparent background, one per fighter; their HD menu poses would also work for anyone who has a set). Optional for B: card frames and three suit icons; for C a cork or plaster wall backdrop.</p>
+    <p><strong>Code: medium.</strong> menu.js <code>partyTab()</code> / <code>wireParty()</code> and the Equipment page build the markup; the rules (who can swap, required members, locked party, tactics, the gear lists and Refine / Forge) stay as they are. An Equinox skin swaps the markup through a config hook (as <code>linkFig</code> and <code>homeFig</code> already do) and its CSS lives in <code>equinox/css/solstice-pages.css</code>. The tactic button, Refine / Forge / Salvage and the card slots need a place in each look (a panel under the chosen card).</p>
+    <p class="ask"><strong>Questions for Kat:</strong> 1. Which look for Party, and the same one for Equipment? 2. Should the bench be visible all the time or behind a button? 3. For the tarot look, should each card show the Persona's arcana or a card of the character's own? 4. Want a quick "swap" from the Well's hub (demo 157) straight into this page?</p>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), ST = document.getElementById('stage'), P = '../../assets/femc/portraits/', PO = '../../assets/femc/equinox/art/poses/';
+  var M = {
+    solar: { n: 'Solar', lv: 11, per: 'Haenim', arc: 'Fool', no: '0', hp: [131, 142], sp: [62, 88], role: 'Fire · Light · Leader', tac: 'Always Direct', st: [9, 12, 8, 10, 9], gear: ['Tomoe Naginata', 'Chain Vest', 'Garnet Ring'] },
+    haechan: { n: 'Haechan', lv: 11, per: 'Dalnim', arc: 'Universe', no: 'XXI', hp: [118, 124], sp: [40, 52], role: 'Elec · Slash', tac: 'Act Freely', st: [12, 9, 8, 13, 9], gear: ['Tantō', 'Chain Vest', 'Silver Ring'] },
+    minji: { n: 'Minji', lv: 10, per: 'Theia', arc: 'Moon', no: 'XVIII', hp: [102, 102], sp: [44, 98], role: 'Light · Healer', tac: 'Heal / Support', st: [7, 12, 7, 10, 11], gear: ['Short Bow', 'Gekkoukan Uniform', 'Prayer Beads'] },
+    jungwon: { n: 'Jungwon', lv: 11, per: 'Hyeonmu', arc: 'Hierophant', no: 'V', hp: [74, 112], sp: [80, 88], role: 'Ice · Precision · Debuffs', tac: 'Direct Command', st: [9, 12, 8, 12, 8], gear: ['Épée', 'Chain Vest', 'None'] },
+    akihiko: { n: 'Akihiko', lv: 12, per: 'Polydeuces', arc: 'Emperor', no: 'IV', hp: [148, 148], sp: [66, 66], role: 'Elec · Strike', tac: 'Full Assault', st: [14, 8, 10, 13, 7], gear: ['Brass Knuckles', 'Chain Vest', 'Power Band'] },
+    yukari: { n: 'Yukari', lv: 10, per: 'Io', arc: 'Lovers', no: 'VI', hp: [96, 96], sp: [90, 90], role: 'Wind · Healer', tac: 'Heal / Support', st: [7, 12, 7, 11, 9], gear: ['Short Bow', 'Gekkoukan Uniform', 'Hair Clip'] }
+  };
+  var ALT = [['Steel Naginata', 'Kikkō Naginata', 'Tomoe Naginata'], ['Gekkoukan Uniform', 'Riot Vest', 'Chain Vest'], ['Garnet Ring', 'Power Band', 'Prayer Beads', 'None']];
+  var SLOT = ['Weapon', 'Armour', 'Accessory'], VAL = [['Atk 64', 'Atk 88', 'Atk 76'], ['Def 4', 'Def 17', 'Def 10'], ['St +2', 'St +3', 'Ma +3', '—']];
+  var START = ['solar', 'haechan', 'minji', 'jungwon', 'akihiko', 'yukari'];
+  var order, look = 'a', view = 'party', sel = 1, armed = null, who = 0, slot = 0, tt;
+  function face(id, f) { return P + id + '-equinox/' + (f || 'neutral') + '.webp'; }
+  function pct(a) { return Math.round(a[0] / a[1] * 100); }
+  function bars(m) { return '<span class="bar"><i style="width:' + pct(m.hp) + '%"></i></span><span class="bar sp"><i style="width:' + pct(m.sp) + '%"></i></span>'; }
+  function gv(m, s) { var g = m.gear[s], i = ALT[s].indexOf(g); return i >= 0 ? VAL[s][i] : ['Atk 70', 'Def 10', '—'][s]; }
+  function cls(i) { return (i === sel ? ' sel' : '') + (i === armed ? ' armed' : '') + (i === 0 ? ' lead' : ''); }
+  function tag(i) { return i === 0 ? 'Leader' : i < 4 ? 'In · ' + (i + 1) : 'Bench'; }
+  var SUIT = [
+    '<svg viewBox="0 0 40 60"><path d="M20 4 L24 40 L20 46 L16 40Z M10 40 H30 M20 46 V56" stroke="#8f0b1f" stroke-width="2.4" fill="#d7102c"/></svg>',
+    '<svg viewBox="0 0 40 60"><circle cx="20" cy="30" r="14" fill="none" stroke="#8f0b1f" stroke-width="2.4"/><path d="M20 18 L23.5 27 H33 L25.5 32.5 L28.5 42 L20 36 L11.5 42 L14.5 32.5 L7 27 H16.5Z" fill="#d7102c"/></svg>',
+    '<svg viewBox="0 0 40 60"><path d="M8 12 H32 Q32 34 20 36 Q8 34 8 12Z M20 36 V50 M12 52 H28" stroke="#8f0b1f" stroke-width="2.4" fill="#d7102c"/></svg>'
+  ];
+
+  var R = {
+    x: function () {
+      if (view === 'party') return '<p class="note">Pick up to three to fight beside Solar. The bench still earns 50% of the EXP. Tactics: Direct lets you choose; the others act on their own.</p><div class="grid">' + order.map(function (id, i) {
+        var m = M[id]; return '<button type="button" class="pm' + (i < 4 ? ' in' : '') + cls(i) + '" data-i="' + i + '"><img src="' + face(id) + '" alt=""><b>' + m.n + '<small>Lv ' + m.lv + '</small></b><span class="per">' + m.per + ' · ' + m.arc + '</span>' + bars(m) + '<span class="role">' + m.role + '</span><span class="tac">Tactic · ' + m.tac + '</span><em class="tag">' + tag(i) + '</em></button>';
+      }).join('') + '</div>';
+      var m = M[order[who]];
+      return '<div class="eq"><div class="who">' + order.slice(0, 4).map(function (id, i) { return '<button type="button" data-w="' + i + '" class="' + (i === who ? 'on' : '') + '"><img src="' + face(id) + '" alt=""><span>' + M[id].n + '</span></button>'; }).join('') + '</div><div><div class="slots">' +
+        SLOT.map(function (s, i) { return '<button type="button" class="slot' + (i === slot ? ' sel' : '') + '" data-s="' + i + '"><small>' + s + '</small><b>' + m.gear[i] + '</b><em>' + gv(m, i) + '</em></button>'; }).join('') + '</div>' + statRow(m, 'stats') + '</div></div>';
+    },
+    a: function () {
+      if (view === 'party') return '<i class="splash"></i><div class="row">' + order.slice(0, 4).map(function (id, i) {
+        var m = M[id]; return '<button type="button" class="cd' + cls(i) + '" data-i="' + i + '"><span class="pic"><img src="' + face(id, i === sel ? 'serious' : 'neutral') + '" alt=""></span><span class="no">' + (i + 1) + '</span><span class="info"><span class="lv">Lv ' + m.lv + '</span><b>' + m.n + '</b><span class="per">' + m.per + ' · ' + m.arc + '<br>' + m.role + '</span>' + '<span class="nums"><span>HP ' + m.hp[0] + '</span><span>SP ' + m.sp[0] + '</span></span>' + bars(m) + '<span class="tac">' + m.tac + '</span></span></button>';
+      }).join('') + '</div><div class="bench"><h4>Bench</h4>' + order.slice(4).map(function (id, j) {
+        var i = j + 4, m = M[id]; return '<button type="button" class="bc' + cls(i) + '" data-i="' + i + '"><img src="' + face(id) + '" alt=""><span><b>' + m.n + '</b><small>Lv ' + m.lv + ' · ' + m.per + '<br>' + m.role + '</small></span></button>';
+      }).join('') + '</div>';
+      var id = order[who], m = M[id];
+      return '<i class="splash"></i><div class="eqv"><div class="big"><img src="' + PO + id + '-pose-0.webp" alt=""><span class="nm">' + m.n + '</span><div class="who">' + order.slice(0, 4).map(function (o, i) { return '<button type="button" data-w="' + i + '" class="' + (i === who ? 'on' : '') + '"><img src="' + face(o) + '" alt=""></button>'; }).join('') + '</div></div><div class="gear">' +
+        SLOT.map(function (s, i) { return '<button type="button" class="gs' + (i === slot ? ' sel' : '') + '" data-s="' + i + '"><small>' + s + '</small><b>' + m.gear[i] + '</b><em>' + gv(m, i) + '</em></button>'; }).join('') + statRow(m, 'gstats') + '</div></div>';
+    },
+    b: function () {
+      if (view === 'party') return '<i class="cloth"></i><div class="spread">' + order.slice(0, 4).map(function (id, i) { return tcard(id, i); }).join('') + '</div><span class="benchlbl">Bench</span><div class="benchrow">' + order.slice(4).map(function (id, j) {
+        var i = j + 4, m = M[id]; return '<button type="button" class="bt' + cls(i) + '" data-i="' + i + '" style="--r:' + (j ? 4 : -4) + 'deg"><img src="' + face(id) + '" alt=""><span><b>' + m.n + '</b><small>' + m.no + ' · ' + m.arc + ' · Lv ' + m.lv + '</small></span></button>';
+      }).join('') + '</div>';
+      var id = order[who], m = M[id];
+      return '<i class="cloth"></i><div class="eqv"><div class="who">' + order.slice(0, 4).map(function (o, i) { return '<button type="button" data-w="' + i + '" class="' + (i === who ? 'on' : '') + '"><img src="' + face(o) + '" alt="">' + M[o].n + '</button>'; }).join('') + '</div>' + tcard(id, -1) +
+        SLOT.map(function (s, i) { return '<button type="button" class="minor' + (i === slot ? ' sel' : '') + '" data-s="' + i + '" style="--r:' + [-5, 2, 6][i] + 'deg"><span class="suit">' + ['Swords', 'Pentacles', 'Cups'][i] + ' · ' + s + '</span>' + SUIT[i] + '<b>' + m.gear[i] + '</b><em>' + gv(m, i) + '</em></button>'; }).join('') + '</div>';
+    },
+    c: function () {
+      var X = [14, 33, 52, 71], html = '<i class="wall"></i><svg class="thread" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 8 Q 50 22 100 8"/>' + (view === 'party' ? '<path d="M58 60 Q 76 74 100 62"/>' : '') + '</svg>';
+      if (view === 'party') {
+        html += '<span class="lbl2" style="left:60cqw;top:56cqh">Bench</span>';
+        order.forEach(function (id, i) {
+          var m = M[id], b = i >= 4, x = b ? [70, 88][i - 4] : X[i], y = b ? 68 : [14, 17, 17, 14][i];
+          html += '<button type="button" class="ph' + (b ? ' bench' : '') + cls(i) + '" data-i="' + i + '" style="--x:' + x + 'cqw;--y:' + y + 'cqh;--w:' + (b ? 11 : 15) + 'cqw;--r:' + [-4, 3, -2, 5, -3, 4][i] + 'deg"><img src="' + face(id, i === sel ? 'happy' : 'neutral') + '" alt=""><b>' + m.n + '</b><small>Lv ' + m.lv + ' · ' + m.per + '</small>' + (b ? '' : bars(m)) + (i === 0 ? '<span class="tagt">Leader</span>' : '') + '</button>';
+        });
+      } else {
+        order.slice(0, 4).forEach(function (id, i) {
+          var m = M[id], x = X[i];
+          html += '<button type="button" class="ph' + (i === who ? ' sel' : '') + '" data-w="' + i + '" style="--x:' + x + 'cqw;--y:' + [14, 17, 17, 14][i] + 'cqh;--w:11cqw;--r:' + [-4, 3, -2, 5][i] + 'deg"><img src="' + face(id) + '" alt=""><b>' + m.n + '</b></button>';
+          if (i === who) SLOT.forEach(function (s, k) {
+            html += '<button type="button" class="gtag' + (k === slot ? ' sel' : '') + '" data-s="' + k + '" style="--x:' + (x - 6) + 'cqw;--y:' + (52 + k * 12) + 'cqh;--r:' + [-3, 2, -1][k] + 'deg"><small>' + s + '</small><b>' + m.gear[k] + '</b><em>' + gv(m, k) + '</em></button>';
+          });
+        });
+        html += '<svg class="thread" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M' + X[who] + ' 46 L' + (X[who] - 5) + ' 92"/></svg>';
+      }
+      return html;
+    }
+  };
+  function statRow(m, c) { return '<div class="' + c + '">' + [['HP', m.hp[1]], ['SP', m.sp[1]], ['St', m.st[0]], ['Ma', m.st[1]], ['En', m.st[2]], ['Ag', m.st[3]], ['Lu', m.st[4]]].map(function (s) { return '<span>' + s[0] + '<b>' + s[1] + '</b></span>'; }).join('') + '</div>'; }
+  function tcard(id, i) {
+    var m = M[id]; return '<button type="button" class="tc' + (i >= 0 ? cls(i) : ' sel') + '" ' + (i >= 0 ? 'data-i="' + i + '"' : '') + '><span class="n">' + m.no + '</span><span class="art"><img src="' + PO + id + '-pose-0.webp" alt=""></span><b>' + m.n + '</b><span class="arc">' + m.arc + ' · ' + m.per + ' · Lv ' + m.lv + '</span>' + bars(m) + '</button>';
+  }
+  function paint() {
+    ST.className = 'stage ' + look; ST.innerHTML = R[look]();
+    document.querySelectorAll('#tabs [data-v]').forEach(function (b) { b.classList.toggle('on', b.dataset.v === view); });
+    document.getElementById('hint').textContent = view === 'party' ? (armed !== null ? 'Swap ' + M[order[armed]].n + ' with… (Esc to cancel)' : '←→ choose · Enter to swap') : '←→ member · ↑↓ slot · Enter: next piece';
+  }
+  function toast(t) { var el = document.getElementById('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { el.classList.remove('on'); }, 1700); }
+  function pick(i) {
+    sel = i;
+    if (armed === null) { if (i === 0) toast('Solar leads. She always goes down.'); else armed = i; paint(); return; }
+    if (armed === i) { armed = null; paint(); return; }
+    var a = order[armed], b = order[i];
+    order[armed] = b; order[i] = a;
+    toast(((armed < 4) !== (i < 4)) ? M[(armed < 4 ? b : a)].n + ' joins the party · ' + M[(armed < 4 ? a : b)].n + ' to the bench' : M[a].n + ' and ' + M[b].n + ' switch places');
+    armed = null; paint();
+  }
+  function cycle(s) {
+    slot = s; var m = M[order[who]], list = ALT[s], i = list.indexOf(m.gear[s]);
+    var old = gv(m, s); m.gear[s] = list[(i + 1) % list.length]; paint();
+    toast(m.n + ': ' + m.gear[s] + ' (' + old + ' → ' + gv(m, s) + ')');
+  }
+  function reset() { order = START.slice(); sel = 1; armed = null; who = 0; slot = 0; }
+  ST.addEventListener('click', function (e) {
+    var i = e.target.closest('[data-i]'), w = e.target.closest('[data-w]'), s = e.target.closest('[data-s]');
+    if (s) { cycle(+s.dataset.s); return; }
+    if (w) { who = +w.dataset.w; paint(); return; }
+    if (i) pick(+i.dataset.i);
+  });
+  F.addEventListener('keydown', function (e) {
+    var k = e.key, n = view === 'party' ? order.length : 4;
+    if (k === 'q' || k === 'e' || k === 'Q' || k === 'E') { view = view === 'party' ? 'equip' : 'party'; armed = null; paint(); return; }
+    if (k === 'ArrowRight' || k === 'ArrowLeft') {
+      e.preventDefault(); var d = k === 'ArrowRight' ? 1 : -1;
+      if (view === 'party') sel = (sel + d + n) % n; else who = (who + d + 4) % 4;
+      paint();
+    } else if (k === 'ArrowDown' || k === 'ArrowUp') {
+      e.preventDefault(); var d2 = k === 'ArrowDown' ? 1 : -1;
+      if (view === 'equip') slot = (slot + d2 + 3) % 3; else sel = (sel + (sel < 4 ? 4 : -4) + n) % n;
+      paint();
+    } else if (k === 'Enter' || k === ' ') { e.preventDefault(); if (view === 'party') pick(sel); else cycle(slot); }
+    else if (k === 'Escape' && armed !== null) { armed = null; paint(); }
+  });
+  document.getElementById('tabs').addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (!b) return; view = b.dataset.v; armed = null; paint(); });
+  document.getElementById('looks').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-l]'); if (!b) return; look = b.dataset.l;
+    this.querySelectorAll('[data-l]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); paint();
+  });
+  document.getElementById('swap').addEventListener('click', function () { view = 'party'; var a = order.indexOf('minji'), b = order.indexOf('akihiko'); armed = a; pick(b); });
+  document.getElementById('reset').addEventListener('click', function () { reset(); paint(); });
+  reset(); paint();
+})();
+</script>
+</body>
+</html>

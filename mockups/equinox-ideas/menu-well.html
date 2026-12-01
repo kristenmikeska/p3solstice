@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tonight's Descent</title>
+<!-- DESIGN MOCKUP ONLY (Nov 30 2026). Demo 157, menus. The Well's hub: the screen before going down (battle.js hoHub, class
+     .bt-hub, renamed by equinox/battle/well.js D.dungeon). Same information as today: the date and "The Dark Hour", THE WELL /
+     Tonight's descent, Enter at B6F, Teleport, Menu, Skills, the navigator line, Solar's card (Lv, Haenim, EXP, seven stats,
+     skills, party, yen) and her figure, Return to the dorm / ? / Settings. Three new looks plus "Before" (today's layout, in red):
+     A the shaft you look down (floors as rings, commands on a rope), B a P5-style slanted splash with a torn calling card,
+     C a sign-out desk at the Well's mouth with a stopped clock. Art used as itself: Solar's Equinox menu figure (art/solar/
+     arms-crossed), Equinox faces, Well backdrops (bg/eqx-well-shaft, bg/eqx-courtyard-well-night, bg/eq-well-1), the clock face.
+     Sample numbers only. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.look { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s .35s; }
+.frame[data-look="a"] .look.a, .frame[data-look="b"] .look.b, .frame[data-look="c"] .look.c, .frame[data-look="x"] .look.x { opacity: 1; visibility: visible; transition: opacity .35s; }
+.frame:focus-visible { outline: 2px solid var(--red2); outline-offset: 3px; }
+.bgi { position: absolute; inset: -2%; width: 104%; height: 104%; object-fit: cover; }
+.toast { position: absolute; z-index: 30; left: 50%; bottom: 3cqh; transform: translate(-50%, 2cqh); padding: 1cqh 2cqw .9cqh; background: var(--bone); color: var(--ink); font: italic 800 2.4cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; opacity: 0; transition: opacity .25s, transform .25s var(--spring); white-space: nowrap; pointer-events: none;
+  clip-path: polygon(2% 0, 100% 0, 98% 100%, 0 100%); }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+.tools { position: absolute; z-index: 20; top: 2.6cqh; right: 2cqw; display: flex; gap: .8cqw; font: italic 800 1.9cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; }
+.tools span { padding: .8cqh 1cqw .7cqh; background: rgba(10, 3, 4, .8); border: 1px solid var(--clot); }
+.tp { display: none; }
+.frame.warp .tp { display: block; }
+.sk { display: inline-flex; gap: .4cqw; flex-wrap: wrap; }
+
+/* ── Before: today's hub (battle.js hoHub, red copy of solstice-battle.css) ── */
+.x .bgi { filter: brightness(.22) saturate(.6); }
+.x .copy { position: absolute; z-index: 3; left: 4cqw; top: 9cqh; width: 33cqw; }
+.x .kick { font: italic 800 2cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--red2); }
+.x .kick em { margin-left: .8cqw; padding: .3cqh .5cqw; font-style: normal; background: var(--crim); color: var(--bone); font-size: 1.5cqh; }
+.x h2 { margin: 1.4cqh 0 0; font: italic 900 10cqh/.85 var(--loud); text-transform: uppercase; letter-spacing: -.01em; }
+.x h2 small { display: block; margin-top: .8cqh; font: italic 700 2.6cqh/1 var(--loud); letter-spacing: .12em; color: var(--ash); }
+.x .btns { margin-top: 3cqh; display: grid; gap: 1cqh; }
+.x .bt { display: block; width: 100%; padding: 1.2cqh 1.2cqw 1cqh; background: rgba(42, 5, 9, .85); border-left: .5cqh solid var(--crim); font: italic 900 2.8cqh/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; }
+.x .bt small { display: block; margin-top: .4cqh; font: 600 1.6cqh/1 var(--body); letter-spacing: .04em; text-transform: none; color: var(--ash); }
+.x .bt.pink { background: var(--red); color: var(--ink); } .x .bt.pink small { color: var(--blood); }
+.x .bt.on { background: var(--bone); color: var(--ink); } .x .bt.on small { color: var(--crim); }
+.x .tp { margin: -.4cqh 0 0 2cqw; }
+.x .tp .bt { font-size: 2.2cqh; padding: .8cqh 1cqw .7cqh; }
+.x .hint { margin-top: 2cqh; font: 500 1.7cqh/1.35 var(--body); color: var(--ash); }
+.x .fig { position: absolute; right: 2cqw; bottom: 0; height: 92cqh; width: 26cqw; }
+.x .fig .band { position: absolute; left: 10%; right: 0; top: 18%; bottom: 0; background: linear-gradient(100deg, rgba(143, 11, 31, .3), rgba(143, 11, 31, .05)); box-shadow: 0 0 0 2px rgba(143, 11, 31, .4); transform: skewX(-8deg); }
+.x .fig img { position: relative; height: 100%; width: auto; margin: 0 auto; }
+.x .card { position: absolute; z-index: 3; left: 40cqw; top: 15cqh; width: 30cqw; padding: 2cqh 1.6cqw; background: rgba(18, 4, 6, .9); border: 1px solid var(--clot); }
+.x .card h3 { margin: 0; font: italic 900 4.4cqh/1 var(--loud); text-transform: uppercase; } .x .card h3 small { margin-left: .8cqw; font-size: 2.4cqh; color: var(--red2); }
+.x .per { margin: .6cqh 0 1.2cqh; font: 600 1.8cqh/1 var(--body); color: var(--ash); }
+.x .exp { height: .8cqh; background: var(--blood); } .x .exp i { display: block; width: 65%; height: 100%; background: var(--red); }
+.x .expl { display: flex; justify-content: space-between; margin-top: .5cqh; font: 600 1.5cqh/1 var(--body); color: var(--ash); }
+.x .stats { display: grid; grid-template-columns: repeat(7, 1fr); gap: .3cqw; margin: 1.6cqh 0; }
+.x .stats div { padding: .6cqh 0; background: var(--blood); text-align: center; } .x .stats span { display: block; font: 600 1.3cqh/1 var(--body); color: var(--ash); } .x .stats b { font: italic 900 2.4cqh/1.1 var(--loud); }
+.x .sk span { padding: .5cqh .6cqw; background: var(--blood); font: 600 1.6cqh/1 var(--body); }
+.x .pty { display: grid; gap: .6cqh; margin-top: 1.6cqh; }
+.x .pty span { display: flex; align-items: center; gap: .8cqw; font: italic 800 2cqh/1 var(--loud); text-transform: uppercase; letter-spacing: .06em; }
+.x .pty img { width: 4.6cqh; height: 4.6cqh; object-fit: cover; object-position: 50% 12%; border-radius: 50%; background: var(--blood); }
+.x .pty small { margin-left: .5cqw; font: 600 1.5cqh/1 var(--body); color: var(--ash); text-transform: none; }
+.x .meta { margin-top: 1.4cqh; font: 600 1.6cqh/1.3 var(--body); color: var(--ash); } .x .meta b { color: var(--bone); }
+
+/* ── A: the shaft ── */
+.a .bgi { filter: brightness(.3) saturate(.5); }
+.a .mouth { position: absolute; z-index: 3; left: 3.5cqw; top: 6cqh; }
+.a .mouth .k { font: italic 800 1.9cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--red2); }
+.a .mouth h2 { margin: 1cqh 0 0; font: italic 900 8.6cqh/.85 var(--loud); letter-spacing: .02em; text-transform: uppercase; }
+.a .mouth p { margin: .8cqh 0 0; font: 600 1.8cqh/1.3 var(--body); color: var(--ash); max-width: 26cqw; }
+.a .rope { position: absolute; z-index: 4; left: 8cqw; top: 33cqh; bottom: 0; width: 26cqw; }
+.a .rope::before { content: ""; position: absolute; left: 0; top: -40cqh; bottom: 0; width: .55cqh; background: repeating-linear-gradient(170deg, #5a1a1e 0 .5cqh, #2a0509 .5cqh 1cqh); box-shadow: 0 0 1cqh rgba(0, 0, 0, .8); }
+.a .tag { position: absolute; left: -.6cqh; display: flex; align-items: center; gap: 1cqw; transform-origin: 0 50%; transition: transform .35s var(--spring); }
+.a .tag::before { content: ""; width: 1.8cqh; height: 1.8cqh; border-radius: 50%; background: #4a1418; box-shadow: inset 0 0 0 .3cqh #2a0509; flex: none; }
+.a .tag b { display: block; padding: 1cqh 1.4cqw .9cqh 1cqw; background: rgba(18, 4, 6, .92); border: 1px solid var(--clot); font: italic 900 2.8cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%); white-space: nowrap; }
+.a .tag small { display: block; margin-top: .3cqh; font: 600 1.4cqh/1 var(--body); letter-spacing: .02em; text-transform: none; color: var(--ash); }
+.a .tag.on { transform: rotate(-4deg) translateX(.8cqw); } .a .tag.on b { background: var(--red); border-color: var(--red); color: var(--ink); } .a .tag.on small { color: var(--blood); }
+.a .tag.on::before { background: var(--red); box-shadow: 0 0 1.4cqh var(--red); }
+.a .tp { position: absolute; left: 19cqw; top: 9cqh; z-index: 2; }
+.frame.warp .a .tp { display: block; }
+.a .tp .tag { position: relative; margin-bottom: .8cqh; }
+.a .tp .tag b { font-size: 2.1cqh; }
+.a .navl { position: absolute; z-index: 4; left: 3.5cqw; bottom: 3cqh; font: 500 1.6cqh/1.3 var(--body); color: var(--ash); max-width: 30cqw; }
+.a .shaft { position: absolute; z-index: 2; left: 34cqw; top: 0; width: 36cqw; height: 100cqh; transition: transform 1.4s cubic-bezier(.6, 0, .3, 1); transform-origin: 50% 30%; }
+.a .shaft svg { width: 100%; height: 100%; overflow: visible; }
+.a .ring { fill: none; stroke: #4a1418; stroke-width: 1.4; }
+.a .ring.reached { stroke: #8f0b1f; }
+.a .ring.lit { stroke: #ff5a5f; stroke-width: 2.6; filter: url(#glow); animation: ringp 2.4s ease-in-out infinite; }
+@keyframes ringp { 50% { stroke-width: 1.6; } }
+.a .rl { font: italic 800 11px/1 "Barlow Condensed", sans-serif; letter-spacing: .14em; fill: #9a7f7c; text-transform: uppercase; }
+.a .rl.lit { fill: #f6efe9; font-size: 14px; } .a .rl.dim { fill: #4a1418; }
+.frame.dive .a .shaft { transform: scale(3.2) translateY(14cqh); }
+.a .fig { position: absolute; z-index: 1; right: 1cqw; bottom: -2cqh; height: 74cqh; opacity: .9; filter: brightness(.8) drop-shadow(0 0 2cqh rgba(0, 0, 0, .9)); }
+.a .card { position: absolute; z-index: 5; right: 3cqw; top: 9cqh; width: 25cqw; padding: 1.6cqh 1.2cqw; background: rgba(10, 3, 4, .88); border-top: .4cqh solid var(--red); }
+.a .card h3 { margin: 0; font: italic 900 3.6cqh/1 var(--loud); text-transform: uppercase; } .a .card h3 small { float: right; font-size: 2.4cqh; color: var(--red2); }
+.a .card .per { margin: .4cqh 0 .9cqh; font: 600 1.6cqh/1 var(--body); color: var(--ash); }
+.a .exp { height: .5cqh; background: var(--blood); } .a .exp i { display: block; width: 65%; height: 100%; background: var(--red2); }
+.a .st { display: grid; grid-template-columns: repeat(7, 1fr); margin: 1cqh 0; font: 600 1.25cqh/1.2 var(--body); color: var(--ash); text-align: center; } .a .st b { display: block; font: italic 900 2.2cqh/1 var(--loud); color: var(--bone); }
+.a .sk span { padding: .4cqh .5cqw; border: 1px solid var(--clot); font: 600 1.4cqh/1 var(--body); }
+.a .pty { display: flex; gap: .6cqw; margin-top: 1.2cqh; align-items: center; }
+.a .pty img { width: 5cqh; height: 5cqh; object-fit: cover; object-position: 50% 12%; border: 1px solid var(--crim); }
+.a .pty em { margin-left: auto; font: italic 800 2cqh/1 var(--loud); font-style: normal; }
+
+/* ── B: P5 splash + calling card ── */
+.b { background: var(--ink); }
+.b .dots { position: absolute; inset: 0; background: radial-gradient(circle, rgba(215, 16, 44, .5) 26%, transparent 28%) 0 0 / 1.6cqh 1.6cqh; opacity: .35; }
+.b .splash { position: absolute; left: -6cqw; top: -10cqh; width: 74cqw; height: 130cqh; background: var(--red); clip-path: polygon(22% 0, 78% 0, 100% 28%, 64% 46%, 88% 100%, 8% 100%, 26% 58%, 0 40%); transform: rotate(-8deg); }
+.b .splash2 { position: absolute; left: 18cqw; top: 20cqh; width: 40cqw; height: 80cqh; background: var(--ink); clip-path: polygon(30% 0, 100% 10%, 70% 100%, 0 80%); opacity: .55; }
+.b .fig { position: absolute; z-index: 2; left: 16cqw; bottom: -6cqh; height: 104cqh; filter: drop-shadow(.5cqh 0 0 var(--bone)) drop-shadow(-.5cqh 0 0 var(--bone)) drop-shadow(0 -.5cqh 0 var(--bone)) drop-shadow(1.6cqh 1.6cqh 0 var(--ink)); transform: rotate(-3deg); }
+.b .title { position: absolute; z-index: 4; left: 2cqw; top: 3cqh; transform: rotate(-8deg); transform-origin: 0 0; }
+.b .title .k { display: inline-block; padding: .6cqh 1cqw; background: var(--ink); color: var(--bone); font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; }
+.b .ransom { display: flex; gap: .3cqw; margin-top: 1cqh; }
+.b .ransom i { display: inline-block; padding: .4cqh .6cqw .2cqh; font: normal 900 8cqh/.9 var(--loud); font-style: normal; text-transform: uppercase; }
+.b .ransom i:nth-child(odd) { background: var(--bone); color: var(--ink); transform: rotate(-4deg); }
+.b .ransom i:nth-child(even) { background: var(--ink); color: var(--red); transform: rotate(5deg) translateY(.8cqh); border: .3cqh solid var(--bone); }
+.b .ransom i.sp { background: none !important; border: 0 !important; width: 1.4cqw; }
+.b .sub { margin: 1.4cqh 0 0 1cqw; display: inline-block; padding: .5cqh 1cqw; background: var(--bone); color: var(--ink); font: italic 900 2.4cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; transform: skewX(-12deg); }
+.b .plates { position: absolute; z-index: 5; right: 30cqw; top: 22cqh; display: grid; gap: 1.6cqh; transform: rotate(-8deg); justify-items: end; }
+.b .plate { position: relative; padding: 1.2cqh 2.4cqw 1cqh 2cqw; background: var(--ink); color: var(--bone); font: italic 900 4.6cqh/1 var(--loud); letter-spacing: .02em; text-transform: uppercase; white-space: nowrap;
+  clip-path: polygon(3% 8%, 40% 0, 100% 6%, 96% 92%, 58% 100%, 0 90%); transition: transform .2s var(--tick); text-align: right; }
+.b .plate small { display: block; font: 700 1.5cqh/1 var(--body); letter-spacing: .08em; color: var(--ash); }
+.b .plate.on { background: var(--bone); color: var(--red); transform: scale(1.12) translateX(-1cqw) rotate(-3deg); } .b .plate.on small { color: var(--ink); }
+.b .plate.on::after { content: ""; position: absolute; right: -.2cqw; top: 50%; width: 1.6cqh; height: 1.6cqh; background: var(--red); transform: translateY(-50%) rotate(45deg); }
+.b .tp { justify-self: end; } .b .tp .plate { font-size: 2.8cqh; margin-top: .6cqh; }
+.b .cc { position: absolute; z-index: 6; right: 2.5cqw; top: 15cqh; width: 26cqw; padding: 3cqh 1.6cqw 2cqh; background: var(--bone); color: var(--ink); transform: rotate(4deg);
+  clip-path: polygon(0 4%, 6% 0, 13% 3%, 21% 0, 30% 2.5%, 39% 0, 47% 3%, 58% .5%, 66% 3%, 75% 0, 84% 2.5%, 92% 0, 100% 3%, 100% 100%, 0 100%); box-shadow: 0 0 0 1px var(--ink); }
+.b .cc::before { content: "Calling card"; position: absolute; left: 1.6cqw; top: 1cqh; font: italic 800 1.4cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--red); }
+.b .cc h3 { margin: 0; font: italic 900 4.8cqh/.9 var(--loud); text-transform: uppercase; } .b .cc h3 small { display: inline-block; margin-left: .8cqw; padding: .3cqh .5cqw; background: var(--red); color: var(--bone); font-size: 2.2cqh; transform: skewX(-10deg); }
+.b .cc .per { margin: .6cqh 0 1cqh; font: 700 1.7cqh/1 var(--body); }
+.b .exp { height: .9cqh; background: var(--ink); transform: skewX(-20deg); } .b .exp i { display: block; width: 65%; height: 100%; background: var(--red); }
+.b .st { display: grid; grid-template-columns: repeat(7, 1fr); gap: .2cqw; margin: 1.2cqh 0; }
+.b .st div { padding: .4cqh 0; background: var(--ink); color: var(--bone); text-align: center; font: 700 1.2cqh/1.1 var(--body); transform: skewX(-8deg); } .b .st b { display: block; font: italic 900 2.2cqh/1 var(--loud); color: var(--red2); }
+.b .sk span { padding: .4cqh .6cqw; background: var(--ink); color: var(--bone); font: 700 1.4cqh/1 var(--body); transform: skewX(-8deg); }
+.b .pty { display: flex; gap: .8cqw; margin-top: 1.4cqh; align-items: flex-end; }
+.b .pty span { text-align: center; font: italic 800 1.4cqh/1 var(--loud); text-transform: uppercase; }
+.b .pty img { width: 6cqh; height: 6cqh; object-fit: cover; object-position: 50% 12%; border: .3cqh solid var(--ink); background: var(--red); transform: rotate(-4deg); margin-bottom: .3cqh; }
+.b .pty em { margin-left: auto; font: italic 900 2.6cqh/1 var(--loud); font-style: normal; color: var(--red); }
+.b .navl { position: absolute; z-index: 6; right: 2.5cqw; bottom: 9cqh; width: 26cqw; padding: .8cqh 1cqw; background: var(--ink); border-left: .5cqh solid var(--red); font: 600 1.6cqh/1.3 var(--body); }
+
+/* ── C: the sign-out desk ── */
+.c .bgi { filter: brightness(.35) saturate(.5) sepia(.3) hue-rotate(-20deg); }
+.c .lamp { position: absolute; inset: 0; background: radial-gradient(ellipse 50% 60% at 50% 70%, rgba(255, 90, 95, .16), transparent 70%); pointer-events: none; z-index: 2; }
+.c .clock { position: absolute; z-index: 1; left: 4cqw; top: 4cqh; width: 22cqh; height: 22cqh; border-radius: 50%; background: url(../../assets/femc/equinox/art/clockface.webp) center / cover; filter: brightness(.7); box-shadow: 0 0 0 .6cqh #1a0507, 0 0 4cqh rgba(0, 0, 0, .9); }
+.c .clock::before, .c .clock::after { content: ""; position: absolute; left: 50%; bottom: 50%; width: .7cqh; margin-left: -.35cqh; background: var(--red); transform-origin: 50% 100%; box-shadow: 0 0 1cqh var(--red); }
+.c .clock::before { height: 7cqh; } .c .clock::after { height: 9.5cqh; width: .45cqh; margin-left: -.22cqh; }
+.c .clock + .cap { position: absolute; z-index: 1; left: 4cqw; top: 27.5cqh; width: 22cqh; text-align: center; font: italic 800 1.6cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--red2); }
+.c .sign { position: absolute; z-index: 1; right: 4cqw; top: 4cqh; padding: 1.2cqh 1.6cqw; background: #1a0507; border: .3cqh solid #4a1418; text-align: center; transform: rotate(2deg); }
+.c .sign b { display: block; font: italic 900 4cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; color: var(--bone); }
+.c .sign small { font: 600 1.6cqh/1 var(--body); color: var(--ash); }
+.c .desk { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 30cqh; background: linear-gradient(#1c0608, #0a0304); border-top: .4cqh solid #3a0a10; }
+.c .book { position: absolute; z-index: 3; left: 12cqw; right: 12cqw; bottom: 5cqh; height: 66cqh; display: grid; grid-template-columns: 1fr 1fr; transform: perspective(160cqh) rotateX(14deg); transform-origin: 50% 100%;
+  filter: drop-shadow(0 2cqh 3cqh rgba(0, 0, 0, .8)); }
+.c .pg { position: relative; padding: 3cqh 2.4cqw 2cqh; background: #efe4da; color: #2a0509; background-image: repeating-linear-gradient(transparent 0 4.6cqh, rgba(143, 11, 31, .18) 4.6cqh calc(4.6cqh + 1px)); }
+.c .pg.l { border-radius: .6cqh 0 0 .6cqh; box-shadow: inset -2cqw 0 2cqw -1cqw rgba(42, 5, 9, .35); }
+.c .pg.r { border-radius: 0 .6cqh .6cqh 0; box-shadow: inset 2cqw 0 2cqw -1cqw rgba(42, 5, 9, .35); }
+.c .pg h3 { margin: 0 0 1.2cqh; font: italic 900 3cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; color: var(--crim); }
+.c table { width: 100%; border-collapse: collapse; font: 600 1.6cqh/1 var(--body); }
+.c th { text-align: left; font: italic 800 1.4cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; color: var(--crim); padding-bottom: 1cqh; }
+.c td { height: 4.6cqh; vertical-align: bottom; padding-bottom: .6cqh; font-family: "Bradley Hand", "Segoe Print", cursive; font-size: 1.9cqh; }
+.c tr.today td { color: var(--ink); font-weight: 700; }
+.c tr.today { position: relative; }
+.c .stamp { position: absolute; left: 30%; top: 58%; padding: .6cqh 1.4cqw; border: .5cqh solid var(--red); color: var(--red); font: italic 900 3.6cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; transform: rotate(-12deg) scale(2.4); opacity: 0; pointer-events: none; mix-blend-mode: multiply; }
+.frame.dive .c .stamp { opacity: .9; transform: rotate(-12deg) scale(1); transition: transform .25s cubic-bezier(.5, 0, .7, 1.4), opacity .1s; }
+.c .id { display: grid; grid-template-columns: 10cqh 1fr; gap: 1.2cqw; align-items: start; }
+.c .id img { width: 10cqh; height: 12cqh; object-fit: cover; object-position: 50% 10%; background: #d9c9c3; border: .5cqh solid #fff8f2; box-shadow: .3cqh .4cqh 0 rgba(42, 5, 9, .3); transform: rotate(-3deg); }
+.c .id b { display: block; font: italic 900 3.6cqh/1 var(--loud); text-transform: uppercase; } .c .id b small { font-size: 2.2cqh; color: var(--crim); margin-left: .5cqw; }
+.c .id p { margin: .4cqh 0 0; font: 600 1.5cqh/1.2 var(--body); }
+.c .exp { height: .6cqh; margin-top: .8cqh; background: rgba(143, 11, 31, .2); } .c .exp i { display: block; width: 65%; height: 100%; background: var(--crim); }
+.c .st { display: grid; grid-template-columns: repeat(7, 1fr); margin: 1.6cqh 0 .8cqh; text-align: center; font: 700 1.2cqh/1.2 var(--body); color: var(--crim); }
+.c .st b { display: block; font-family: "Bradley Hand", "Segoe Print", cursive; font-size: 2.1cqh; color: var(--ink); }
+.c .sk span { padding: .3cqh .5cqw; border: 1px solid rgba(143, 11, 31, .5); font: 600 1.4cqh/1 var(--body); }
+.c .yen { margin-top: 1.2cqh; font: 600 1.5cqh/1.2 var(--body); color: var(--crim); } .c .yen b { color: var(--ink); }
+.c .tabs { position: absolute; z-index: 4; right: 5.2cqw; bottom: 12cqh; display: grid; gap: .8cqh; transform: perspective(160cqh) rotateX(14deg); }
+.c .tab { display: block; width: 14cqw; padding: 1.2cqh 1cqw 1cqh 1.2cqw; background: #2a0509; color: var(--bone); border-left: .5cqh solid var(--crim); font: italic 900 2.4cqh/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; transition: transform .2s var(--spring); }
+.c .tab small { display: block; margin-top: .3cqh; font: 600 1.3cqh/1.1 var(--body); text-transform: none; letter-spacing: 0; color: var(--ash); }
+.c .tab.on { background: var(--red); color: var(--ink); transform: translateX(-1.4cqw); } .c .tab.on small { color: var(--blood); }
+.c .tp .tab { width: 12cqw; font-size: 1.9cqh; margin-left: 2cqw; }
+.c .navl { position: absolute; z-index: 4; left: 12cqw; bottom: 1cqh; font: 500 1.5cqh/1.2 var(--body); color: var(--ash); }
+
+@media (max-width: 720px) {
+  .x .copy { width: 60cqw; } .x .card { left: 4cqw; top: auto; bottom: 3cqh; width: 60cqw; } .x .fig { height: 60cqh; } .x h2 { font-size: 7cqh; }
+  .a .shaft { left: 22cqw; width: 70cqw; } .a .card { width: 52cqw; top: auto; bottom: 3cqh; } .a .rope { width: 40cqw; } .a .fig { display: none; } .a .mouth p { max-width: 50cqw; }
+  .b .plates { right: 4cqw; top: 30cqh; } .b .cc { width: 56cqw; top: auto; bottom: 4cqh; right: 4cqw; } .b .navl { display: none; } .b .plate { font-size: 3.4cqh; }
+  .c .book { left: 3cqw; right: 3cqw; grid-template-columns: 1fr; height: 70cqh; } .c .pg.l { display: none; } .c .tabs { right: 4cqw; bottom: 36cqh; } .c .tab { width: 30cqw; }
+}
+@media (prefers-reduced-motion: reduce) { .a .shaft { transition: opacity .3s; } .frame.dive .a .shaft { transform: none; opacity: .3; } .a .ring.lit { animation: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 157 · menus</span>
+  <h1>Tonight's <span>descent</span></h1>
+  <p>The Well's hub, the last screen before Solar goes down. Same buttons and the same card as today, in three new looks: a shaft you look down into, a P5-style calling card, and a sign-out desk at the Well's mouth. "Before" shows today's screen.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" data-look="a" tabindex="0" aria-label="The Well's hub. Arrow keys choose, Enter picks, Esc backs out.">
+
+    <!-- Before: today's hub -->
+    <div class="look x" aria-hidden="true">
+      <img class="bgi" src="../../assets/femc/bg/eq-well-1.webp" alt="">
+      <div class="fig"><i class="band"></i><img src="../../assets/femc/equinox/art/solar/arms-crossed.webp" alt=""></div>
+      <div class="copy">
+        <div class="kick">5/30 Sun · The Dark Hour<em>Normal</em></div>
+        <h2>The Well<small>Tonight’s descent</small></h2>
+        <div class="btns">
+          <button type="button" class="bt pink" data-c="0"><span data-entry-t>Enter at B6F</span><small><span data-entry-s>The Doorstep</span> · open down to B9F</small></button>
+          <button type="button" class="bt" data-c="1">Teleport<small>Blocks you’ve reached</small></button>
+          <div class="tp"><button type="button" class="bt" data-t="0">B1F · The Mouth</button><button type="button" class="bt" data-t="1">B6F · The Doorstep</button></div>
+          <button type="button" class="bt" data-c="2">Menu<small>Party 4/4 · Personas · Equipment · Items</small></button>
+          <button type="button" class="bt" data-c="3">Skills<small>Haenim · 3 SP</small></button>
+        </div>
+        <p class="hint">Fuuka is navigating. Go as deep as you like, then leave at an access point.</p>
+      </div>
+      <div class="card">
+        <h3>Solar<small>Lv 11</small></h3>
+        <p class="per">Persona · Haenim · 해님</p>
+        <div class="exp"><i></i></div><div class="expl"><span>EXP 338 / 520</span><span>3 skill pts</span></div>
+        <div class="stats" data-stats></div>
+        <div class="sk" data-sk></div>
+        <div class="pty" data-pty></div>
+        <p class="meta"><b>¥12,480</b> · best B9F · 0 full moons cleared</p>
+      </div>
+      <div class="tools"><span>‹ Return to the dorm</span><span>?</span><span>Settings</span></div>
+    </div>
+
+    <!-- A: the shaft -->
+    <div class="look a" aria-hidden="true">
+      <img class="bgi" src="../../assets/femc/bg/eqx-well-shaft.webp" alt="">
+      <img class="fig" src="../../assets/femc/equinox/art/solar/arms-crossed.webp" alt="">
+      <div class="shaft"><svg viewBox="0 0 400 1000" preserveAspectRatio="xMidYMin meet" id="shaftsvg"><defs><filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg></div>
+      <div class="mouth"><div class="k">5/30 Sun · The Dark Hour · Normal</div><h2>The Well</h2><p>Tonight’s descent. Ring by ring; the lit one is where you’ll start.</p></div>
+      <div class="rope">
+        <button type="button" class="tag" data-c="0" style="top:0"><span><b><span data-entry-t>Enter at B6F</span><small><span data-entry-s>The Doorstep</span> · open down to B9F</small></b></span></button>
+        <button type="button" class="tag" data-c="1" style="top:11cqh"><span><b>Teleport<small>Blocks you’ve reached</small></b></span></button>
+        <div class="tp"><button type="button" class="tag" data-t="0"><span><b>B1F · The Mouth</b></span></button><button type="button" class="tag" data-t="1"><span><b>B6F · The Doorstep</b></span></button></div>
+        <button type="button" class="tag" data-c="2" style="top:22cqh"><span><b>Menu<small>Party 4/4 · Personas · Equipment · Items</small></b></span></button>
+        <button type="button" class="tag" data-c="3" style="top:33cqh"><span><b>Skills<small>Haenim · 3 SP</small></b></span></button>
+      </div>
+      <p class="navl">Fuuka is navigating. Leave at an access point.</p>
+      <div class="card">
+        <h3>Solar<small>Lv 11</small></h3><p class="per">Haenim · 해님 · Fool</p>
+        <div class="exp"><i></i></div>
+        <div class="st" data-stats></div>
+        <div class="sk" data-sk></div>
+        <div class="pty" data-pty><em>¥12,480</em></div>
+      </div>
+      <div class="tools"><span>‹ Dorm</span><span>?</span><span>Settings</span></div>
+    </div>
+
+    <!-- B: P5 splash + calling card -->
+    <div class="look b" aria-hidden="true">
+      <i class="dots"></i><i class="splash"></i><i class="splash2"></i>
+      <img class="fig" src="../../assets/femc/equinox/art/solar/arms-crossed.webp" alt="">
+      <div class="title"><span class="k">5/30 Sun · The Dark Hour</span>
+        <div class="ransom"><i>T</i><i>h</i><i>e</i><i class="sp"></i><i>W</i><i>e</i><i>l</i><i>l</i></div>
+        <span class="sub">Tonight’s descent</span></div>
+      <div class="plates">
+        <button type="button" class="plate" data-c="0"><span data-entry-t>Enter at B6F</span><small><span data-entry-s>The Doorstep</span> · down to B9F</small></button>
+        <button type="button" class="plate" data-c="1">Teleport</button>
+        <div class="tp"><button type="button" class="plate" data-t="0">B1F The Mouth</button><button type="button" class="plate" data-t="1">B6F The Doorstep</button></div>
+        <button type="button" class="plate" data-c="2">Menu</button>
+        <button type="button" class="plate" data-c="3">Skills<small>3 SP</small></button>
+      </div>
+      <div class="cc">
+        <h3>Solar<small>Lv 11</small></h3><p class="per">Persona · Haenim · 해님</p>
+        <div class="exp"><i></i></div>
+        <div class="st" data-stats></div>
+        <div class="sk" data-sk></div>
+        <div class="pty" data-pty><em>¥12,480</em></div>
+      </div>
+      <p class="navl">Fuuka’s navigating. Go as deep as you like.</p>
+      <div class="tools"><span>‹ Dorm</span><span>?</span><span>Settings</span></div>
+    </div>
+
+    <!-- C: the sign-out desk -->
+    <div class="look c" aria-hidden="true">
+      <img class="bgi" src="../../assets/femc/bg/eqx-courtyard-well-night.webp" alt="">
+      <i class="clock"></i><span class="cap">00:00 · stopped</span>
+      <div class="sign"><b>The Well</b><small>Tonight’s descent · sign out here</small></div>
+      <i class="desk"></i>
+      <div class="book">
+        <div class="pg l"><h3>Sign-out sheet</h3>
+          <table><thead><tr><th>Date</th><th>Party</th><th>Out</th><th>Back</th></tr></thead>
+            <tbody><tr><td>5/26</td><td>S · H · M</td><td>B1F</td><td>B4F</td></tr><tr><td>5/28</td><td>S · H · M · J</td><td>B1F</td><td>B6F</td></tr><tr><td>5/29</td><td>S · H · J</td><td>B6F</td><td>B9F</td></tr>
+            <tr class="today"><td>5/30</td><td>S · H · M · J</td><td data-entry-f>B6F</td><td>—</td></tr></tbody></table>
+          <span class="stamp">Signed out</span>
+        </div>
+        <div class="pg r"><h3>Tonight</h3>
+          <div class="id"><img src="../../assets/femc/portraits/solar-equinox/serious.webp" alt=""><div><b>Solar<small>Lv 11</small></b><p>Persona · Haenim · 해님</p><div class="exp"><i></i></div><p>EXP 338 / 520 · 3 skill pts</p></div></div>
+          <div class="st" data-stats></div>
+          <div class="sk" data-sk></div>
+          <p class="yen">Wallet <b>¥12,480</b> · best B9F</p>
+        </div>
+      </div>
+      <div class="tabs">
+        <button type="button" class="tab" data-c="0"><span data-entry-t>Enter at B6F</span><small>Sign out and go down</small></button>
+        <button type="button" class="tab" data-c="1">Teleport<small>Blocks you’ve reached</small></button>
+        <div class="tp"><button type="button" class="tab" data-t="0">B1F The Mouth</button><button type="button" class="tab" data-t="1">B6F The Doorstep</button></div>
+        <button type="button" class="tab" data-c="2">Menu<small>Party · Personas · Gear · Items</small></button>
+        <button type="button" class="tab" data-c="3">Skills<small>Haenim · 3 SP</small></button>
+      </div>
+      <p class="navl">Fuuka is navigating. Sign back in at an access point.</p>
+      <div class="tools"><span>‹ Dorm</span><span>?</span><span>Settings</span></div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="looks"><span class="lbl">Look</span>
+    <button type="button" data-l="a" aria-pressed="true">A · The shaft</button><button type="button" data-l="b" aria-pressed="false">B · Calling card</button><button type="button" data-l="c" aria-pressed="false">C · Sign-out desk</button><button type="button" data-l="x" aria-pressed="false">Before (today)</button></div>
+  <div class="ctrl"><span class="lbl">Try</span><button type="button" id="go">Enter the Well</button><button type="button" id="warp">Teleport</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <p>The same screen as today (battle.js <code>hoHub</code>): date and the Dark Hour, THE WELL and "Tonight's descent", Enter at B6F, Teleport, Menu, Skills, the navigator line, Solar's card with level, Haenim, EXP, seven stats, skills, party and yen, her figure and the Dorm / ? / Settings tools. Click the frame, then ↑↓ to choose, Enter to pick, Esc to back out of Teleport.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>The shaft.</strong> You look straight down the Well. Every block is a ring, smaller the deeper it goes; the ones you've reached are red, tonight's entry floor is lit, and anything deeper is unlabelled. The commands hang on a rope down the left. Enter zooms you down the shaft. Teleport lights the ring you'd land on.</li>
+      <li><b class="opt">B</b><strong>Calling card.</strong> P5 Royal / P5X energy: a slanted red splash, Solar as a white-outlined cut-out, THE WELL in ransom-note letters, the commands as jagged black plates, and her stat card as a torn calling card pinned at an angle.</li>
+      <li><b class="opt">C</b><strong>Sign-out desk.</strong> A ledger on a desk at the Well's mouth under a stopped clock. The left page is a sign-out sheet (who went down, where from, where they came back); tonight's row waits. The right page is Solar's card with her photo clipped on. Enter stamps SIGNED OUT on tonight's line. The ledger's old rows could be real: the save already knows each night's best floor.</li>
+      <li><b class="opt">×</b><strong>Before.</strong> Today's hub as Kat has it (in Equinox red, not the blue cosmetic).</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art:</strong> none for A and B (Solar's menu figure, faces, the Well's backdrops, the clock face). Optional for C: one painted "sign-out desk at the mouth of the Well" backdrop (night, a ledger, a lamp, a stopped wall clock; transparent ledger page over it), and a SIGNED OUT rubber-stamp texture.</p>
+    <p><strong>Code: small to medium.</strong> It's a reskin of one screen: battle.js <code>hoHub()</code> builds the markup (<code>.bt-hub-copy</code>, <code>.bt-hub-menu</code>, <code>hubSolar()</code>, <code>.bt-hub-fig</code>). Equinox would wrap it in its own class from <code>equinox/battle-ui.js</code> (it already patches the battle page) and restyle in <code>equinox/battle-ui.css</code>; A needs a small ring drawing from <code>D.blocks</code> / <code>D.floors</code> (well.js already names them), C reads the night's log from the battle save. Keys, pad and mouse stay the hub's own.</p>
+    <p class="ask"><strong>Questions for Kat:</strong> 1. Which look (or which mix: A's rope with B's card)? 2. Should the shaft show the names of blocks you haven't reached, or stay blank until you get there? 3. For C, do you want the sign-out sheet to keep a real history of your nights? 4. Keep Solar's full figure on the hub, or let the art (shaft, desk) take that space?</p>
+  </div>
+</section>
+<script>
+(function () {
+  var F = document.getElementById('F'), P = '../../assets/femc/portraits/';
+  var STATS = [['HP', 142], ['SP', 88], ['ST', 9], ['MA', 12], ['EN', 8], ['AG', 10], ['LU', 9]];
+  var SK = ['Agi', 'Daybreak', 'Dia', 'Golden Rope'];
+  var PTY = [['haechan', 'Haechan', 11], ['minji', 'Minji', 10], ['jungwon', 'Jungwon', 11]];
+  var WARPS = [['B1F', 'The Mouth'], ['B6F', 'The Doorstep']];
+  var MSG = ['Down you go', 'Teleport: pick a block', 'The menu opens (demo 158)', 'Haenim’s tree opens · 3 SP'];
+  var look = 'a', sel = 0, warp = false, tsel = 1, entry = 1, tt;
+
+  function fill() {
+    F.querySelectorAll('[data-stats]').forEach(function (el) {
+      el.innerHTML = STATS.map(function (s) { return '<div><span>' + s[0] + '</span><b>' + s[1] + '</b></div>'; }).join('');
+    });
+    F.querySelectorAll('[data-sk]').forEach(function (el) { el.innerHTML = SK.map(function (s) { return '<span>' + s + '</span>'; }).join(''); });
+    F.querySelectorAll('[data-pty]').forEach(function (el) {
+      var keep = el.innerHTML;
+      el.innerHTML = PTY.map(function (p) { return '<span><img src="' + P + p[0] + '-equinox/neutral.webp" alt="">' + p[1] + '<small>Lv ' + p[2] + '</small></span>'; }).join('') + keep;
+    });
+    // A: the rings
+    var svg = document.getElementById('shaftsvg'), ns = 'http://www.w3.org/2000/svg';
+    var RINGS = [['B1F', 'The Mouth', 'reached'], ['B6F', 'The Doorstep', 'reached'], ['B9F', 'Best so far', 'reached'], ['B26F', '', ''], ['B61F', '', ''], ['B96F', '', ''], ['', '', ''], ['', '', '']];
+    var y = 150, rx = 180;
+    RINGS.forEach(function (r, i) {
+      var e = document.createElementNS(ns, 'ellipse');
+      e.setAttribute('cx', 200); e.setAttribute('cy', y); e.setAttribute('rx', rx); e.setAttribute('ry', rx * .26);
+      e.setAttribute('class', 'ring ' + r[2]); e.setAttribute('data-ring', i); svg.appendChild(e);
+      if (r[0]) {
+        var t = document.createElementNS(ns, 'text'); t.setAttribute('x', 200 + rx + 8); t.setAttribute('y', y + 4);
+        t.setAttribute('class', 'rl' + (r[2] ? '' : ' dim')); t.setAttribute('data-rl', i);
+        t.textContent = r[0] + (r[1] ? ' · ' + r[1] : ''); svg.appendChild(t);
+      }
+      y += 26 + rx * .55; rx *= .74;
+    });
+  }
+  function paint() {
+    F.querySelectorAll('[data-c]').forEach(function (b) { b.classList.toggle('on', !warp && +b.dataset.c === sel); });
+    F.querySelectorAll('[data-t]').forEach(function (b) { b.classList.toggle('on', warp && +b.dataset.t === tsel); });
+    F.classList.toggle('warp', warp);
+    var lit = warp ? tsel : entry;
+    F.querySelectorAll('[data-ring]').forEach(function (r) { r.classList.toggle('lit', +r.dataset.ring === lit); });
+    F.querySelectorAll('[data-rl]').forEach(function (r) { r.classList.toggle('lit', +r.dataset.rl === lit); });
+    F.querySelectorAll('[data-entry-t]').forEach(function (e) { e.textContent = 'Enter at ' + WARPS[entry][0]; });
+    F.querySelectorAll('[data-entry-s]').forEach(function (e) { e.textContent = WARPS[entry][1]; });
+    F.querySelectorAll('[data-entry-f]').forEach(function (e) { e.textContent = WARPS[entry][0]; });
+  }
+  function toast(t) { var el = document.getElementById('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { el.classList.remove('on'); }, 1800); }
+  function act(i) {
+    sel = i;
+    if (i === 0) {
+      F.classList.add('dive'); toast(MSG[0] + ': ' + WARPS[entry][0] + ', ' + WARPS[entry][1]);
+      setTimeout(function () { F.classList.remove('dive'); }, 2200);
+    } else if (i === 1) { warp = true; tsel = entry; toast(MSG[1]); }
+    else toast(MSG[i]);
+    paint();
+  }
+  function pickWarp(i) { entry = i; warp = false; sel = 0; toast('Starting at ' + WARPS[i][0] + ' · ' + WARPS[i][1]); paint(); }
+  F.addEventListener('click', function (e) {
+    var c = e.target.closest('[data-c]'), t = e.target.closest('[data-t]');
+    if (t) { pickWarp(+t.dataset.t); return; }
+    if (c) act(+c.dataset.c);
+  });
+  F.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowDown' || k === 'ArrowUp' || k === 'ArrowLeft' || k === 'ArrowRight') {
+      e.preventDefault(); var d = (k === 'ArrowDown' || k === 'ArrowRight') ? 1 : -1;
+      if (warp) tsel = (tsel + d + WARPS.length) % WARPS.length; else sel = (sel + d + 4) % 4;
+      paint();
+    } else if (k === 'Enter' || k === ' ') {
+      e.preventDefault(); if (warp) pickWarp(tsel); else act(sel);
+    } else if (k === 'Escape' && warp) { warp = false; paint(); }
+  });
+  document.getElementById('looks').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-l]'); if (!b) return; look = b.dataset.l; F.setAttribute('data-look', look);
+    this.querySelectorAll('[data-l]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+  });
+  document.getElementById('go').addEventListener('click', function () { act(0); });
+  document.getElementById('warp').addEventListener('click', function () { act(1); F.focus({ preventScroll: true }); });
+  fill(); paint();
+})();
+</script>
+</body>
+</html>
