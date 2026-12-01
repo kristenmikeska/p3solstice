@@ -139,7 +139,7 @@
 
 /* Nov 26 audit: the Persona evolution screen (battle.css .bt-evx) still had its purple backdrop and gold rays / glow;
    pink and black like the rest (Kat's palette rule, Oct 31). */
-.bt-evx { background: radial-gradient(circle at 50% 45%, #3c0d12, #05060c 70%); }
+.bt-evx { background: radial-gradient(circle at 50% 45%, #3c0d12, #0c0506 70%); }
 .bt-evx-rays { background: repeating-conic-gradient(rgba(255, 90, 95, .12) 0 3deg, transparent 3deg 14deg); }
 .bt-evx-glow { background: radial-gradient(circle, rgba(255, 255, 255, .9), rgba(215, 16, 44, .4) 35%, transparent 70%); }
 .bt-evx-new { filter: drop-shadow(0 0 40px rgba(215, 16, 44, .55)); }

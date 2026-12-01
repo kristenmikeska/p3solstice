@@ -197,7 +197,7 @@
   D.floors.splice(0, D.floors.length, ...floors);
 
   /* ── The full moons (the ones not written yet carry date ids; the story batch that writes one keeps its id) ── */
-  const op = (id, name, arcana, place, n, group, lvl) => ({ id, name, arcana, place, arena: n ? `${BG}eq-well-${n}.webp` : `${BG}eqx-darkhour-iwatodai-street.webp`, group, lvl, brief: '' });
+  const op = (id, name, arcana, place, n, group, lvl) => ({ id, name, arcana, place, well: n, arena: n ? `${BG}eq-well-${n}.webp` : `${BG}eqx-darkhour-iwatodai-street.webp`, group, lvl, brief: '' });
   D.ops.splice(0, 0,
     op('eqx-knock', 'The Knock', 'Full Moon · April', 'Iwatodai', 0, ['magician@9', 'hand@8', 'hand@8'], 9),
     op('eqx-first-hill', 'The First Hill', 'Full Moon · May', 'The Well', 3, ['flash_shadow@14', 'maiden@11', 'maiden@11'], 14),

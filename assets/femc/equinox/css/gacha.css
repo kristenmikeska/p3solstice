@@ -14,7 +14,7 @@
 .g-ga-pity b { color: var(--gold); font-size: 16px; }
 .g-ga-own { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 6px 0; font: italic 700 14px/1.2 var(--cond); }
 .g-ga-own b { color: var(--gold); font-size: 17px; }
-.g-ga-credit { color: #8fd0ff; }
+.g-ga-credit { color: #ff4f61; }
 .g-ga-btns { flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
 .g-ga-btns s { opacity: .6; font-size: .8em; }
 .g-ga-yen { margin-left: auto; color: var(--gold); font: italic 900 20px/1 var(--cond); }
@@ -29,7 +29,7 @@
 .g-ga-what p { margin: 4px 0 0; font-size: 14px; color: var(--pink-3); }
 .g-ga-dup { color: var(--gold) !important; }
 .g-ga-done { color: var(--green) !important; font-weight: 700; }
-.g-ga-cardart { display: grid; place-items: center; width: 58px; height: 84px; border: 2px solid var(--rc); border-radius: 6px; background: linear-gradient(160deg, #2a1648, #0b1c3d); color: var(--rc); font-size: 30px; box-shadow: 0 0 18px color-mix(in srgb, var(--rc) 55%, transparent); }
+.g-ga-cardart { display: grid; place-items: center; width: 58px; height: 84px; border: 2px solid var(--rc); border-radius: 6px; background: linear-gradient(160deg, #2a1648, #3e0a0f); color: var(--rc); font-size: 30px; box-shadow: 0 0 18px color-mix(in srgb, var(--rc) 55%, transparent); }
 /* A Revelation card prize: its real face, with the rarity's glow. */
 .g-ga-art .g-ga-revcard { width: 76px; filter: drop-shadow(0 0 14px color-mix(in srgb, var(--rc) 55%, transparent)) drop-shadow(3px 3px 0 rgba(5, 2, 8, .6)); }
 @keyframes g-ga-prize { from { opacity: 0; transform: translateY(16px) scale(.94); } }
@@ -73,18 +73,18 @@
 @keyframes g-cap-glow { 50% { box-shadow: 6px 6px 0 var(--night), 0 0 50px var(--gold); } }
 
 /* ── The Velvet Room ── */
-.g-vel-ov .g-panel { border-color: #6ab0ff; box-shadow: 10px 10px 0 rgba(75, 155, 255, .4); background: linear-gradient(180deg, rgba(8, 18, 48, .86), rgba(8, 12, 30, .98) 45%), var(--pic, none) center top / cover no-repeat, #0b1230; }
-.g-vel-ov .g-panel h2 { text-shadow: .06em .06em 0 #2b5fd0; }
-.g-vel-ov .g-shop-top img { border-color: #6ab0ff; background: #12224d; }
-.g-vel-ov .g-shop-say { color: #cfe3ff; }
+.g-vel-ov .g-panel { border-color: #ff3045; box-shadow: 10px 10px 0 rgba(255, 22, 45, .4); background: linear-gradient(180deg, rgba(49, 7, 11, .86), rgba(31, 7, 10, .98) 45%), var(--pic, none) center top / cover no-repeat, #310a0e; }
+.g-vel-ov .g-panel h2 { text-shadow: .06em .06em 0 #b2212f; }
+.g-vel-ov .g-shop-top img { border-color: #ff3045; background: #4e1117; }
+.g-vel-ov .g-shop-say { color: #ffcfd4; }
 .g-vel-table { min-height: 0; }
 .g-vel-hand { display: flex; justify-content: center; gap: 14px; margin: 10px 0 4px; perspective: 800px; }
 .g-vel-card { position: relative; width: 96px; height: 140px; padding: 0; border: 0; background: none; animation: g-vel-deal .45s calc(var(--i) * .12s) cubic-bezier(.2, 1.3, .4, 1) both; transition: transform .2s, opacity .3s; }
 .g-vel-card .in { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.3, 1.2, .4, 1); }
-.g-vel-card .back, .g-vel-card .face { position: absolute; inset: 0; display: grid; place-items: center; border: 3px solid #cfe3ff; border-radius: 8px; backface-visibility: hidden; }
-.g-vel-card .back { background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .06) 0 6px, transparent 6px 12px), linear-gradient(160deg, #2b5fd0, #0b1c3d); box-shadow: 4px 4px 0 rgba(0, 0, 0, .5); }
-.g-vel-card .back i { width: 44px; height: 44px; background: #cfe3ff; clip-path: polygon(50% 50%, 8% 12%, 2% 42%, 30% 52%, 6% 80%, 34% 88%, 50% 56%, 66% 88%, 94% 80%, 70% 52%, 98% 42%, 92% 12%); opacity: .85; }
-.g-vel-card .face { transform: rotateY(180deg); background: linear-gradient(160deg, #13235a, #050b20); }
+.g-vel-card .back, .g-vel-card .face { position: absolute; inset: 0; display: grid; place-items: center; border: 3px solid #ffcfd4; border-radius: 8px; backface-visibility: hidden; }
+.g-vel-card .back { background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .06) 0 6px, transparent 6px 12px), linear-gradient(160deg, #b2212f, #3e0a0f); box-shadow: 4px 4px 0 rgba(0, 0, 0, .5); }
+.g-vel-card .back i { width: 44px; height: 44px; background: #ffcfd4; clip-path: polygon(50% 50%, 8% 12%, 2% 42%, 30% 52%, 6% 80%, 34% 88%, 50% 56%, 66% 88%, 94% 80%, 70% 52%, 98% 42%, 92% 12%); opacity: .85; }
+.g-vel-card .face { transform: rotateY(180deg); background: linear-gradient(160deg, #5c1119, #210407); }
 .g-vel-card:is(:hover, :focus-visible):not(.other) { transform: translateY(-8px); outline: none; }
 .g-vel-card:focus-visible .back { border-color: var(--gold); }
 .g-vel-card.chosen { transform: translateY(-14px) scale(1.06); }
@@ -99,8 +99,8 @@
 
 /* ── Keychains (the machine's prize and Menu → Collection) ── */
 .g-key { position: relative; display: inline-block; width: 64px; height: 88px; --c: var(--pink); }
-.g-key-ring { position: absolute; left: 50%; top: 0; width: 18px; height: 18px; margin-left: -9px; border: 3px solid #d6dbe6; border-radius: 50%; box-shadow: 1px 1px 0 var(--night); }
-.g-key-chain { position: absolute; left: 50%; top: 17px; width: 4px; height: 12px; margin-left: -2px; background: repeating-linear-gradient(180deg, #d6dbe6 0 3px, transparent 3px 5px); }
+.g-key-ring { position: absolute; left: 50%; top: 0; width: 18px; height: 18px; margin-left: -9px; border: 3px solid #e6d6d7; border-radius: 50%; box-shadow: 1px 1px 0 var(--night); }
+.g-key-chain { position: absolute; left: 50%; top: 17px; width: 4px; height: 12px; margin-left: -2px; background: repeating-linear-gradient(180deg, #e6d6d7 0 3px, transparent 3px 5px); }
 .g-key-face { position: absolute; left: 4px; top: 28px; display: grid; place-items: center; width: 56px; height: 56px; border: 4px solid var(--c); border-radius: 50%; background: radial-gradient(circle at 35% 25%, rgba(255, 255, 255, .7), transparent 40%), color-mix(in srgb, var(--c) 30%, #fff); overflow: hidden; box-shadow: 3px 3px 0 var(--night), inset 0 0 0 2px rgba(255, 255, 255, .6); }
 .g-key-face img { width: 150%; height: 150%; object-fit: cover; object-position: 50% 6%; transform: translateY(18%); }
 .g-key-face img.chibi { width: 150%; height: 118%; max-width: none; object-fit: contain; object-position: 50% 80%; transform: none; }
@@ -419,33 +419,33 @@
 /* ── Elizabeth's Requests and the Plume Exchange (requests.js, 2026-10-29) ── */
 .g-rq-ov .g-panel, .g-px-ov .g-panel { width: min(760px, 100%); }
 .g-rq-list { display: grid; gap: 10px; margin: 4px 0 14px; padding: 0; list-style: none; }
-.g-rq-card { display: grid; gap: 5px; padding: 10px 12px; background: rgba(8, 12, 30, .86); border: 2px solid rgba(106, 176, 255, .35); border-left-width: 4px; }
-.g-rq-card.taken { border-color: #6ab0ff; box-shadow: 5px 5px 0 rgba(43, 95, 208, .45); }
+.g-rq-card { display: grid; gap: 5px; padding: 10px 12px; background: rgba(31, 7, 10, .86); border: 2px solid rgba(255, 48, 69, .35); border-left-width: 4px; }
+.g-rq-card.taken { border-color: #ff3045; box-shadow: 5px 5px 0 rgba(178, 33, 47, .45); }
 .g-rq-card.ready { border-color: var(--gold); box-shadow: 5px 5px 0 rgba(255, 211, 107, .4); }
 .g-rq-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0; }
 .g-rq-top b { font: italic 900 19px/1.1 var(--cond); letter-spacing: .02em; }
-.g-rq-no { color: #8fd0ff; font: italic 800 12px/1.2 var(--cond); letter-spacing: .18em; text-transform: uppercase; }
-.g-rq-ask { margin: 0; color: #cfe3ff; font-size: 14.5px; font-style: italic; }
+.g-rq-no { color: #ff4f61; font: italic 800 12px/1.2 var(--cond); letter-spacing: .18em; text-transform: uppercase; }
+.g-rq-ask { margin: 0; color: #ffcfd4; font-size: 14.5px; font-style: italic; }
 .g-rq-prog { color: var(--muted); font-size: 13px; }
 .g-rq-card.ready .g-rq-prog { color: var(--gold); font-weight: 700; }
-.g-rq-card .g-ec-meter i { background: #6ab0ff; }
+.g-rq-card .g-ec-meter i { background: #ff3045; }
 .g-rq-card.ready .g-ec-meter i { background: var(--gold); }
 .g-rq-pay { margin: 0; font-size: 13.5px; color: var(--pink-3); }
 .g-rq-pay b { color: var(--gold); font-weight: 700; }
 .g-rq-btns { margin-top: 4px; gap: 10px; }
 .g-rq-done { margin: 8px 0 0; color: var(--muted); font-size: 13.5px; }
-.g-rq-done summary { cursor: pointer; font: italic 800 14px/1.3 var(--cond); letter-spacing: .06em; color: #cfe3ff; }
+.g-rq-done summary { cursor: pointer; font: italic 800 14px/1.3 var(--cond); letter-spacing: .06em; color: #ffcfd4; }
 .g-rq-done ul { margin: 6px 0 0; padding: 0; list-style: none; columns: 2 220px; }
 .g-rq-done li { break-inside: avoid; padding: 2px 0; }
 .g-px-rows { display: grid; gap: 6px; margin: 4px 0 12px; padding: 0; list-style: none; }
-.g-px-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 7px 10px; background: rgba(8, 12, 30, .82); border-left: 3px solid #6ab0ff; }
+.g-px-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 7px 10px; background: rgba(31, 7, 10, .82); border-left: 3px solid #ff3045; }
 .g-px-what { display: grid; gap: 2px; min-width: 0; }
 .g-px-what b { font: italic 800 15px/1.15 var(--cond); letter-spacing: .02em; }
 .g-px-what small { color: var(--muted); font-size: 12.5px; }
 .g-px-step { display: inline-flex; align-items: center; gap: 10px; }
 .g-px-step .g-btn { min-width: 40px; justify-content: center; }
 .g-px-step output { min-width: 2ch; text-align: center; color: var(--gold); font: italic 900 18px/1 var(--cond); font-variant-numeric: tabular-nums; }
-.g-px-confirm { padding: 12px; background: rgba(8, 12, 30, .88); border: 2px solid var(--gold); box-shadow: 5px 5px 0 rgba(255, 211, 107, .35); }
+.g-px-confirm { padding: 12px; background: rgba(31, 7, 10, .88); border: 2px solid var(--gold); box-shadow: 5px 5px 0 rgba(255, 211, 107, .35); }
 .g-px-confirm > p { margin: 0 0 6px; }
 .g-px-list { max-height: 38vh; overflow-y: auto; margin: 0 0 8px; padding: 0 0 0 18px; columns: 2 230px; font-size: 14px; }
 .g-px-list li { break-inside: avoid; padding: 1px 0; }
@@ -461,7 +461,7 @@
 .g-rq-card.weekly.done .g-ec-meter i { background: #9c7bff; }
 .g-rq-week b { color: var(--gold); }
 .g-pb-ladder { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 6px; margin: 4px 0 12px; padding: 0; list-style: none; }
-.g-pb-ladder li { display: grid; gap: 2px; padding: 6px 9px; background: rgba(8, 12, 30, .82); border-left: 3px solid rgba(106, 176, 255, .35); }
+.g-pb-ladder li { display: grid; gap: 2px; padding: 6px 9px; background: rgba(31, 7, 10, .82); border-left: 3px solid rgba(255, 48, 69, .35); }
 .g-pb-ladder small { color: var(--muted); font: italic 800 11.5px/1.2 var(--cond); letter-spacing: .14em; text-transform: uppercase; }
 .g-pb-ladder b { font: italic 900 17px/1.1 var(--cond); font-variant-numeric: tabular-nums; }
 .g-pb-ladder s { color: var(--muted); font-size: 12px; }

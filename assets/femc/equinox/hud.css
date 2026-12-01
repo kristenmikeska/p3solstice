@@ -116,3 +116,8 @@
   .g-hud .eqh .g-when .g-slot { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
   .g-hud .eqh .g-sky .g-moon.eqh-moon, .g-hud.dark .eqh .g-sky .g-moon.eqh-moon { position: static; width: 30px; height: 30px; }
 }
+
+/* The round 24-hour dial beside the date box is hidden here (Nov 30: Kat left it to Claude; the demo she picked hid it and the
+   ribbon already tells the part of the day). The dial elsewhere (Go Out slot chips, heads) is unchanged. */
+.g-hud-day.eqh > .eqx-dial.hud { display: none; }
+.g-hud-day.eqh.eqx-has-dial > .eqh-strip, .g-hud-day.eqh.eqx-has-dial > .eqh-mtip { grid-column: auto; }

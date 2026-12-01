@@ -5,8 +5,8 @@
    face centre 17% in from the left, Solar's 17% in from the right, both standing on the bottom edge (portraits/place.js). */
 .gs { --deep: #0a0304; --indigo: #2a0509; --violet: #4a0a12; --gold: #d7102c; --gold-2: #ff5a5f; --paper: #f6efe9;
   --shell: linear-gradient(100deg, rgba(10, 3, 4, .94), rgba(42, 5, 9, .9) 70%, rgba(74, 10, 18, .86)); }
-.gs.gs-velvet { --deep: #050b26; --indigo: #1b3a8a; --violet: #2f5bd8; --gold: #8fb0ff; --gold-2: #c7d6ff;
-  --shell: linear-gradient(100deg, rgba(29, 10, 12, .95), rgba(27, 58, 138, .9)); }
+.gs.gs-velvet { --deep: #270408; --indigo: #8d1824; --violet: #be1f2f; --gold: #ff4f61; --gold-2: #ffc7cd;
+  --shell: linear-gradient(100deg, rgba(29, 10, 12, .95), rgba(141, 24, 36, .9)); }
 
 /* The place tag, the tools and the replay tag */
 .gs-place { background: var(--paper); color: var(--deep); box-shadow: 5px 5px 0 var(--gold); }

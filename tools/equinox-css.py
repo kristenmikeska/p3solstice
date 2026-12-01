@@ -5,8 +5,8 @@ black; Solstice stays pink and black).
 Reads every stylesheet femc-equinox-game.html uses from assets/femc/game/ (and the battle page's three from assets/femc/battle/,
 as battle-*.css, swapped in by femc-battle.html when the fight belongs to Equinox) and writes a copy to assets/femc/equinox/css/
 with each pink / magenta / plum colour (hue 285-345 degrees, any lightness: the pinks, the pink-blacks, the paper tints)
-turned to the same lightness on the red side (hue 354, a little more saturated). Gold, green, blue and the rarity colours
-are left alone. Relative url(...) paths are rewritten so they still point at assets/femc/game/.
+turned to the same lightness on the red side (hue 354, a little more saturated), and the UI's true blues too (BLUE_SKIP below
+keeps element, ailment, rarity, weather and cosmetic blues). Gold, green and the rarity colours are left alone. Relative url(...) paths are rewritten so they still point at assets/femc/game/.
 
 Run after any change to Solstice's game CSS, then bump the ?v= of the copies in femc-equinox-game.html:
     python3 tools/equinox-css.py
@@ -37,6 +37,16 @@ BATTLE_EXACT = {'7dffc0': 'f3d6a4', '47e6a0': '8f0b1f', '0c6a40': '6e3a10', '1d6
                 'e6d0ff': 'f6d0d2', 'a98bff': 'c9a2a5', 'c07bff': 'c9a2a5'}
 
 
+# Blue UI → red (Kat, Nov 30: "any blue-ish UI in the game should be set to reddish to match the identity of Equinox"; the
+# Velvet Room's text box was still Solstice's blue). True blues only (hue 190-250, so the violets that mark traces, Super
+# Rare and poison keep their meaning). Rules whose selector names an element, ailment, rarity, weather, cosmetic, the
+# controller's buttons or a Shadow's own glow keep their blue, so they still read at a glance.
+BLUE_FROM, BLUE_TO = 190 / 360, 250 / 360
+BLUE_SKIP = re.compile(r'freeze|\bice\b|-ice\b|poison|data-ail|bt-pop|r-SEC|r-HID|r-SR|r-R\b|data-r=|\.sr\b|\.sec\b|\.hid\b|'
+                       r'wx-|g-wx|data-case|data-titletheme|bt-padbar|g-aff|\.kit\b|shield|lantern|bt-sti|bt-enemy|li\.enemy|'
+                       r't-assist|g-good|g-cap|g-col-hidden|g-skey|superboss')
+BLUE = False  # set per rule
+
 GREEN = False  # set per rule: inside Dark Hour rules the Dark Hour's green turns red too (Kat, Nov 15: Equinox's Dark Hour is red)
 DH_SEL = re.compile(r'g-dh|gs-tint|darkhour|dark-hour|\.dh\b|g-hud\.dark|is-dark')
 
@@ -52,6 +62,9 @@ def shift(r, g, b):
     h, l, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
     if GREEN and s >= 0.08 and 75 / 360 <= h <= 185 / 360:
         r2, g2, b2 = colorsys.hls_to_rgb(RED, l * 0.78, min(1.0, s * 1.1))
+        return round(r2 * 255), round(g2 * 255), round(b2 * 255)
+    if BLUE and s >= 0.12 and BLUE_FROM <= h < BLUE_TO:
+        r2, g2, b2 = colorsys.hls_to_rgb(RED, l * 0.84 if 0.35 < l < 0.85 else l, min(1.0, s * 1.05))
         return round(r2 * 255), round(g2 * 255), round(b2 * 255)
     if s < 0.08 or not (HUE_FROM <= h <= HUE_TO):
         return None
@@ -95,10 +108,11 @@ def colours(css):
 
 
 def rule_sub(m):
-    global GREEN
+    global GREEN, BLUE
     GREEN = bool(DH_SEL.search(m.group(1)))
+    BLUE = not BLUE_SKIP.search(m.group(1))
     out = m.group(1) + '{' + colours(m.group(2)) + '}'
-    GREEN = False
+    GREEN = BLUE = False
     return out
 
 

@@ -22,8 +22,8 @@
    Settings: reduced motion (prefers-reduced-motion / FX.reduced()) = the finished card fades in, holds, fades out (nothing moves,
    no flash, no shake); Performance (.bt-perf) = no shake, no blur; Reduce flashes (.bt-calm) = no red flash. No audio (the plain
    card it replaces has none either).
-   Not built (open with Kat): the navigator's cut-in line and the one-line epithet under the name (both new writing; who
-   navigates the card is her question 2), which ops bleed, a smaller card for block guardians.
+   The navigator's line (Kat, Nov 30): see NAV_LINES. Kat said no to a mood line under the name and, for now, to a card for
+   block guardians.
 
    Hook (battle.js intro(), default-off): `window.FemcMoonCard.on(spec)` true → `await FemcMoonCard.run({ BT, spec, speed,
    reduced, perf, calm, mark })` instead of the plain card. Unset: unchanged.
@@ -41,8 +41,31 @@
 
   const ART = 'assets/femc/equinox/art/fullmoon/';
   const FM = () => W.EQX_FULLMOON || { moon: null, ops: {} };
-  // Ops whose name bleeds in instead of slamming (Kat: "bleed for the worst ones"; she picks which). Op ids, e.g. 'eqx-1122'.
-  const BLEED = new Set([]);
+  // Ops whose name bleeds in instead of slamming (Kat: "bleed for the worst ones"; Nov 30 she left the pick to Claude: the
+  // three deepest moons, December's Red Moon, February's Rotten Rope and the Last Night).
+  const BLEED = new Set(['eqx-1221', 'eqx-0218', 'eqx-0305']);
+  // The navigator's one line (Kat, Nov 30: "whoever is navigating that night. But also, sometimes the navigator lines are
+  // annoying"): one short line, only on the full card (never on a retry's short card), no voice, no box to dismiss, gone with
+  // the card. Chenle from the Third Hill down (op.well >= 5, the Well's fifth backdrop = the Third Hill block, where battle.js
+  // nav2 hands him the map) once he has started (api.navi2); else Fuuka (api.navi: Mitsuru before Fuuka joins, who gets none).
+  const NAV_LINES = {
+    'eqx-knock': { fuuka: 'It’s right outside. It knocked, and now it’s waiting for someone to answer.' },
+    'eqx-first-hill': { fuuka: 'It’s bigger than anything on my readings. Please stay close to each other.' },
+    'eqx-second-hill': { fuuka: 'It pulls like a tide. If your feet start to slide, tell me right away.' },
+    'eqx-third-hill': { fuuka: 'There’s so much static down there. I can still hear you. Keep talking.', chenle: 'Third Hill. It’s loud down here. Good. Loud means I hear it coming.' },
+    'eqx-1023': { fuuka: 'It’s standing at the top of the hill like it’s been waiting for you.', chenle: 'It’s standing up there like it owns the hill. Let’s take it off it.' },
+    'eqx-1122': { fuuka: 'Something is hanging in the branches. It isn’t moving. Please be careful.', chenle: 'Something’s hanging in the branches. It isn’t moving. That’s worse.' },
+    'eqx-1221': { fuuka: 'Even the moon is red tonight. Please don’t look at it for too long.', chenle: 'The moon’s red down here too. Don’t look at it too long.' },
+    'eqx-0120': { fuuka: 'It’s holding on to something. A lot of somethings. Don’t let it hold on to you.', chenle: 'It keeps things. I can hear them in there. Don’t let it keep you.' },
+    'eqx-0218': { fuuka: 'The rope is fraying on my readings. Don’t trust anything you’re standing on.', chenle: 'The rope’s rotten. Don’t trust anything you’re standing on.' },
+    'eqx-0305': { fuuka: 'This is the last night. I’m right here, all the way down.', chenle: 'This is it. I’m not going anywhere. Neither are you, okay?' }
+  };
+  function navSay(api, op) {
+    const L = NAV_LINES[op.id]; if (!L) return null;
+    const n2 = api.navi2, deep = (op.well || 0) >= 5 || ((api.spec && api.spec.gameFloor) || 0) >= ((n2 && n2.from) || 1e9);
+    const who = n2 && deep && L[n2.id] ? n2 : api.navi && L[api.navi.id] ? api.navi : !api.navi && L.fuuka ? { id: 'fuuka', name: 'Fuuka' } : null;
+    return who ? { id: who.id, name: who.name, t: L[who.id] } : null;
+  }
   const played = new Set();
   let live = null, last = null;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -72,6 +95,7 @@
     const splash = fm.ops && fm.ops[op.id] ? ART + fm.ops[op.id] : null;
     const name = String(op.name);
     const style = W.__eqxMoonStyle === 'bleed' || W.__eqxMoonStyle === 'slam' ? W.__eqxMoonStyle : BLEED.has(op.id) ? 'bleed' : 'slam';
+    const nav = short ? null : navSay(api, op);
     const bleedMs = style === 'bleed' ? 1400 + name.replace(/\s/g, '').length * 90 + 900 : 0;
 
     const el = document.createElement('div');
@@ -87,6 +111,7 @@
       ${splash ? `<div class="mc-splash"><img src="${splash}" alt="" draggable="false"></div>` : ''}
       <svg class="mc-crack" viewBox="0 0 100 56.25" preserveAspectRatio="none" aria-hidden="true"><path d="M31 40 l-4 -6 l-3 -2 l-5 -7 M31 40 l6 -3 l4 -8 l7 -5 M31 40 l-2 7 l-6 4 l-3 6 M31 40 l8 4 l5 9 M27 34 l-5 2 M37 37 l3 4"/></svg>
       <div class="mc-name"><h2>${letters(name.toUpperCase())}</h2></div>
+      ${nav ? `<div class="mc-nav" data-nav="${esc(nav.id)}"><b>${esc(nav.name)}</b><span>${esc(nav.t)}</span></div>` : ''}
       <i class="mc-flash"></i><i class="mc-vig"></i><span class="mc-hint">Tap to skip</span>`;
     const img = el.querySelector('.mc-splash img');
     if (img) img.addEventListener('error', () => { const s = el.querySelector('.mc-splash'); if (s) s.remove(); el.classList.add('nosplash'); });
@@ -111,7 +136,7 @@
       el.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); if (api.mark) api.mark('moon-card-skip'); finish(true); });
       W.addEventListener('keydown', onKey, true);
       live = { op: op.id, step: 0, short, splash: !!splash, reduced, finish };
-      last = { op: op.id, name, style, splash: !!splash, short, reduced };
+      last = { op: op.id, name, style, splash: !!splash, short, reduced, nav: nav && nav.id };
       void el.offsetWidth;
       if (reduced) {
         step(5);

@@ -4499,7 +4499,9 @@
       await sleep(2200);
     } else if (floor.boss && floor.op && window.FemcMoonCard && window.FemcMoonCard.on(floor)) {
       // Equinox's full-moon card (equinox/battle/moon-card.js, idea 20) in place of the plain card below. Unset (Solstice): unchanged.
-      try { await window.FemcMoonCard.run({ BT, spec: floor, speed: speed(), reduced: !FX || FX.reduced(), perf: perf(), calm: !!ST().calm, mark }); } catch (e) {}
+      // navi / navi2: who is navigating tonight (the moon card's one line); navi2 only once that navigator has started (its own on(HO)).
+      const n2 = D.navigator2 && (!D.navigator2.on || D.navigator2.on(HO)) ? D.navigator2 : null;
+      try { await window.FemcMoonCard.run({ BT, spec: floor, speed: speed(), reduced: !FX || FX.reduced(), perf: perf(), calm: !!ST().calm, mark, navi: NAVI, navi2: n2 }); } catch (e) {}
       return;
     } else if (floor.boss) {
       el.className = 'bt-moon';
