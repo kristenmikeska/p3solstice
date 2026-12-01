@@ -7,7 +7,7 @@
 <!-- DESIGN MOCKUP ONLY (Nov 30 2026). Demo 158, menus. The field menu's home screen (game/menu.js homeHtml, .g-fmh; Equinox's red
      copy in equinox/css/solstice-menu.css): the nine groups (Party, Personas, Skills, Equipment, Items, Wardrobe, Links, Status,
      Records) with their extra pages, Solar's figure (config.js homeFig), the date box, the wallet, the Boutique plate, the party's
-     HP / SP and the tip line. Three new looks plus "Before" (today's layout): A P5R-style big tilted words with a cut-out and red
+     HP / SP and the tip line. Three new looks plus "Before" (today's screen, the game's own: see REAL below): A P5R-style big tilted words with a cut-out and red
      splatter, B a tarot spread (each entry a card in a fan), C a stopped clock whose hours are the entries. Evening / Dark Hour
      switch swaps the backdrop (art/menu-day, art/menu-dark). Art used as itself: Solar's menu figure, Equinox faces, the menu
      tab icons (game/art/icons), the clock face. Sample numbers only. No audio. -->
@@ -25,31 +25,10 @@
 .ico { width: 100%; height: 100%; object-fit: contain; }
 .dn { display: none; } .frame.dark .dn { display: inline; } .frame.dark .dy { display: none; }
 
-/* ── Before: today's menu screen ── */
-.x .bgi { filter: brightness(.5) saturate(.8); }
-.x .ghost { position: absolute; font: italic 900 30cqh/.8 var(--loud); text-transform: uppercase; color: rgba(246, 239, 233, .06); white-space: nowrap; pointer-events: none; }
-.x .ghost.side { left: -22cqh; top: 50%; transform: translateY(-50%) rotate(-90deg); font-size: 22cqh; }
-.x .ghost.back { right: -2cqw; bottom: -4cqh; color: transparent; -webkit-text-stroke: .2cqh rgba(215, 16, 44, .3); transform: rotate(-7deg); }
-.x .fig { position: absolute; left: 6cqw; bottom: -4cqh; height: 100cqh; }
-.x .wallet { position: absolute; left: 2.4cqw; top: 4cqh; padding: .7cqh 2cqw .7cqh 1cqw; background: var(--bone); color: var(--ink); clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%); }
-.x .wallet b { font: italic 900 3cqh/1 var(--loud); } .x .wallet small { display: block; font: 600 1.3cqh/1 var(--body); color: var(--crim); }
-.x .bq { position: absolute; left: 2.4cqw; top: 12cqh; padding: .6cqh 1cqw; background: var(--red); color: var(--ink); font: italic 800 1.6cqh/1.1 var(--loud); letter-spacing: .1em; text-transform: uppercase; }
-.x .list { position: absolute; left: 38cqw; top: 50%; margin: 0; padding: 0; list-style: none; transform: translateY(-50%) rotate(-7deg); transform-origin: 0 50%; }
-.x .list li { margin-left: var(--x); }
-.x .list .pick { font: italic 900 6.2cqh/1.04 var(--loud); text-transform: uppercase; letter-spacing: .01em; }
-.x .list .also { margin-left: 1cqw; font: 600 1.5cqh/1 var(--body); letter-spacing: .04em; color: var(--ash); text-transform: none; }
-.x .date { position: absolute; right: 2.4cqw; top: 5cqh; text-align: right; }
-.x .date .dg { font: italic 900 2cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--red2); }
-.x .date .d { font: italic 900 8cqh/.9 var(--loud); } .x .date .d span { font-size: 3cqh; margin-left: .6cqw; color: var(--red2); }
-.x .date .tod { font: 600 1.7cqh/1 var(--body); color: var(--ash); }
-.x .pty { position: absolute; right: 2.4cqw; top: 50%; transform: translateY(-40%); width: 19cqw; display: grid; gap: 1cqh; }
-.x .pm { display: grid; grid-template-columns: 6cqh 1fr; gap: 0 .8cqw; padding: .6cqh .6cqw; background: rgba(10, 3, 4, .8); border-left: .4cqh solid var(--crim); }
-.x .pm.lead { border-color: var(--red); }
-.x .pm img { grid-row: span 3; width: 6cqh; height: 6cqh; object-fit: cover; object-position: 50% 12%; }
-.x .pm b { font: italic 900 2cqh/1 var(--loud); text-transform: uppercase; } .x .pm b small { margin-left: .5cqw; font-size: 1.4cqh; color: var(--ash); }
-.x .g { display: flex; align-items: center; gap: .4cqw; font: 600 1.2cqh/1 var(--body); color: var(--ash); } .x .g i { flex: 1; height: .6cqh; background: var(--blood); } .x .g i span { display: block; height: 100%; background: var(--red2); } .x .g.sp i span { background: var(--bone); }
-.x .guide { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 2cqw; padding: 1.4cqh 2.4cqw; background: rgba(10, 3, 4, .85); }
-.x .guide p { flex: 1; margin: 0; font: 500 1.8cqh/1.2 var(--body); } .x .guide span { font: italic 800 1.6cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; color: var(--ash); }
+/* ── Before: the game's own menu screen in an iframe (REAL in the script), 1440 px wide and scaled to the frame ── */
+.realwrap { position: absolute; inset: 0; overflow: hidden; background: #07030a; }
+.realwrap iframe.real { position: absolute; left: 0; top: 0; width: 1440px; border: 0; display: block; transform-origin: 0 0; }
+.frame[data-look="x"] > .vig, .frame[data-look="x"] > .grain { display: none; }
 
 /* ── A: P5R tilted words ── */
 .a { background: var(--ink); }
@@ -134,7 +113,6 @@
 .c .pm i { flex: 1; height: .5cqh; background: var(--blood); } .c .pm i u { display: block; height: 100%; background: var(--red2); }
 
 @media (max-width: 720px) {
-  .x .list { left: 30cqw; } .x .list .pick { font-size: 4.6cqh; } .x .pty { display: none; } .x .fig { left: -14cqw; }
   .a .words { left: 26cqw; width: 70cqw; } .a .pty { display: none; } .a .fig { left: -16cqw; } .a .tip { left: 4cqw; right: 4cqw; }
   .b .card { width: 20cqw; left: -10cqw; } .b .read { width: 70cqw; } .b .side { display: none; }
   .c .dial { left: 50%; width: 82cqw; height: 82cqw; } .c .center { left: 50%; } .c .hr { transform: translate(-50%, -50%) rotate(var(--deg)) translateY(-36cqw) rotate(calc(var(--deg) * -1)); } .c .hr b { font-size: 2.2cqh; } .c .hr small { display: none; }
@@ -152,18 +130,8 @@
 <main class="wrap">
   <div class="frame" id="F" data-look="a" tabindex="0" aria-label="The menu screen. Arrow keys choose, Enter opens, Esc closes.">
 
-    <!-- Before -->
-    <div class="look x" aria-hidden="true">
-      <img class="bgi day" src="../../assets/femc/equinox/art/menu-day.webp" alt=""><img class="bgi night" src="../../assets/femc/equinox/art/menu-dark.webp" alt="">
-      <div class="ghost side"><span class="dy">Evening</span><span class="dn">Dark Hour</span></div><div class="ghost back"><span class="dy">Equinox</span><span class="dn">00:00</span></div>
-      <img class="fig" src="../../assets/femc/equinox/art/solar/arms-crossed.webp" alt="">
-      <div class="wallet"><b>¥12,480</b><small>current wallet</small></div>
-      <div class="bq">Boutique · 2 banners</div>
-      <ul class="list" data-list></ul>
-      <div class="date"><div class="dg"><span class="dy">Day off</span><span class="dn">Dark Hour</span></div><div class="d">5/30<span>Sun</span></div><div class="tod"><span class="dy">Evening</span><span class="dn">Late night</span> · Waxing moon</div></div>
-      <div class="pty" data-pty></div>
-      <div class="guide"><p data-tip></p><span>↑↓ Choose · ↵ Open · Esc Close</span></div>
-    </div>
+    <!-- Before: today's screen, built by REAL inside the iframe -->
+    <div class="look x" aria-hidden="true"><div class="realwrap" data-real></div></div>
 
     <!-- A: P5R words -->
     <div class="look a" aria-hidden="true">
@@ -220,7 +188,7 @@
       <li><b class="opt">A</b><strong>P5R words.</strong> Each entry is a big tilted word at its own size and angle, scattered rather than stacked. The chosen one grows and gets a red slab and a black shadow behind it. Solar stands as a white-outlined cut-out in a red splatter, the date is huge in the corner, and the party sits on bone tags.</li>
       <li><b class="opt">B</b><strong>Tarot spread.</strong> The nine entries are cards fanned along the bottom, each with a numeral, an arcana title and its tab icon. The chosen card lifts out of the fan and the top left reads it out: arcana, name, the pages inside, the tip. Solar hangs faint behind the spread.</li>
       <li><b class="opt">C</b><strong>Stopped clock.</strong> The entries sit round the clock face like hours. The red hand swings to the one you choose, while the minute hand stays on twelve. In the Dark Hour the minute hand turns red and the centre reads "Stopped · 00:00".</li>
-      <li><b class="opt">×</b><strong>Before.</strong> Today's screen in Equinox red: the slanted list, ghost words, date box, party stack and guide line.</li>
+      <li><b class="opt">×</b><strong>Before.</strong> The real screen, not a redraw: the game's own menu markup (menu.js <code>open()</code>, <code>homeHtml</code>, <code>homeParty</code>) on Equinox's own stylesheets, linked in the game page's order (<code>equinox/css/game.css</code>, <code>solstice-ui.css</code>, <code>solstice-menu.css</code>, <code>solstice-pages.css</code>, <code>solstice-pages2.css</code>, <code>solstice-links.css</code> and the rest, then <code>equinox/game.css</code> for the <code>art/menu-day</code> / <code>menu-dark</code> backdrops, <code>equinox/ui.css</code>, <code>icons.css</code>, <code>statweb.css</code>), with <code>equinox/config.js</code> (<code>homeFig</code>, the "Equinox" ghost word), <code>recolor.js</code>, and <code>equinox/ui.js</code> + <code>icons.js</code> running on it (the 24-hour dial in the date box, the chosen word's red echo and sinking ghost word, grain and vignette, the cut-paper icons). Party levels and HP / SP come from the battle engine (<code>battle/data.js</code>, <code>engine.js</code>, <code>save.js</code>) on a sample save. Shown at 1440 px wide, scaled to the frame. Hover, ↑↓ and Enter work as in the game; Evening / Dark Hour switches the slot.</li>
     </ul>
   </div>
   <div>
@@ -251,9 +219,6 @@
   var sel = 0, tt;
   function icon(e) { return e[4] ? '<img src="' + I + e[4] + '.webp" alt="" onerror="this.remove()">' : HANGER; }
   function fill() {
-    F.querySelectorAll('[data-list]').forEach(function (ul) {
-      ul.innerHTML = E.map(function (e, i) { return '<li style="--x:' + [0, 2, 3.2, 3.6, 3.2, 2, .4, -1.6, -4][i] + 'cqw"><span class="pick" data-e="' + i + '"><b>' + e[1] + '</b></span>' + (e[2] ? '<span class="also">' + e[2] + '</span>' : '') + '</li>'; }).join('');
-    });
     F.querySelector('[data-words]').innerHTML = E.map(function (e, i) {
       var p = A_POS[i]; return '<button type="button" class="w" data-e="' + i + '" style="--l:' + p[0] + 'cqw;--t:' + p[1] + 'cqh;--r:' + p[2] + 'deg;--s:' + p[3] + 'cqh">' + e[1] + '</button>';
     }).join('');
@@ -273,7 +238,6 @@
       var lk = el.closest('.look');
       el.innerHTML = PTY.map(function (p) {
         var face = '<img src="' + P + p[0] + '-equinox/neutral.webp" alt="">';
-        if (lk.classList.contains('x')) return '<div class="pm' + (p[0] === 'solar' ? ' lead' : '') + '">' + face + '<b>' + p[1] + '<small>Lv ' + p[2] + '</small></b><span class="g"><small>HP</small><i><span style="width:' + p[3] + '%"></span></i></span><span class="g sp"><small>SP</small><i><span style="width:' + p[4] + '%"></span></i></span></div>';
         if (lk.classList.contains('a')) return '<div class="pm">' + face + '<b>' + p[1] + '<small>' + p[2] + '</small></b><span class="g"><i><span style="width:' + p[3] + '%"></span></i><i><span style="width:' + p[4] + '%"></span></i></span></div>';
         if (lk.classList.contains('b')) return '<span>' + face + p[1] + '<i><u style="width:' + p[3] + '%"></u></i></span>';
         return '<div class="pm">' + face + p[1] + '<i><u style="width:' + p[3] + '%"></u></i></div>';
@@ -289,6 +253,7 @@
     F.querySelector('[data-arc]').textContent = e[6] + ' · ' + e[5];
     F.querySelector('[data-hour]').textContent = 'Hour ' + (sel === 0 ? 'XII' : sel);
     F.querySelector('[data-hand]').style.setProperty('--deg', (sel * 40) + 'deg');
+    realSend({ eq: 'sel', i: sel });
   }
   function toast(t) { var el = document.getElementById('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { el.classList.remove('on'); }, 1600); }
   function open(i) {
@@ -307,12 +272,495 @@
   });
   document.getElementById('looks').addEventListener('click', function (e) {
     var b = e.target.closest('[data-l]'); if (!b) return; F.setAttribute('data-look', b.dataset.l);
+    if (b.dataset.l === 'x') realOpen({ sel: sel, dark: F.classList.contains('dark') });
     this.querySelectorAll('[data-l]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
   });
   document.getElementById('time').addEventListener('click', function (e) {
     var b = e.target.closest('[data-t]'); if (!b) return; F.classList.toggle('dark', b.dataset.t === 'dark');
+    realSend({ eq: 'dark', dark: b.dataset.t === 'dark' });
     this.querySelectorAll('[data-t]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
   });
+  // The game page's stylesheets, in its order (p3equinox/femc-equinox-game.html), and the scripts the menu reads.
+  var REAL_CSS = ['equinox/css/game.css?v=7', 'equinox/css/gacha.css?v=5', 'equinox/css/booth.css?v=4', 'equinox/css/echoes.css?v=5', 'equinox/css/solstice-ui.css?v=4',
+    'equinox/css/solstice-menu.css?v=5', 'equinox/css/solstice-hud.css?v=4', 'equinox/css/solstice-links.css?v=4', 'equinox/css/solstice-pages.css?v=4',
+    'equinox/css/solstice-pages2.css?v=4', 'equinox/css/solstice-index.css?v=4', 'equinox/css/solstice-goout.css?v=8', 'equinox/css/solstice-scene.css?v=5',
+    'equinox/css/solstice-life.css?v=4', 'equinox/css/gifts.css?v=4', 'equinox/css/fitting.css?v=4', 'equinox/css/boutique.css?v=5', 'equinox/game.css?v=18',
+    'equinox/ui.css?v=9', 'equinox/log.css?v=2', 'equinox/rankup.css?v=4', 'equinox/phone.css?v=2', 'equinox/ledger.css?v=1', 'equinox/battle/fusion-rite.css?v=2',
+    'equinox/icons.css?v=1', 'equinox/hud.css?v=3', 'equinox/newday.css?v=1', 'equinox/textfx.css?v=1', 'equinox/statweb.css?v=1'];
+  var REAL_HEAD = ['equinox/config.js?v=32', 'equinox/recolor.js?v=1'];
+  var REAL_DATA = ['battle/data.js?v=45', 'battle/build.js?v=27', 'battle/shadows.js?v=3', 'battle/icons.js?v=12', 'battle/engine.js?v=25', 'battle/save.js?v=24', 'battle/sun.js?v=5'];
+  var REAL_TAIL = ['equinox/ui.js?v=5', 'equinox/icons.js?v=1'];
+  var REAL_W = 1440, realFrame = null, realOnMsg = function () {};
+  function realSrc(boot) {
+    var js = function (l) { return l.map(function (s) { return '<script src="assets/femc/' + s + '"><\/script>'; }).join(''); };
+    // <base> puts the iframe at the repo root, as the game page's own <base href="../p3solstice/"> does.
+    return '<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="../../">' + js(REAL_HEAD) +
+      REAL_CSS.map(function (s) { return '<link rel="stylesheet" href="assets/femc/' + s + '">'; }).join('') +
+      '<script>window.FemcGame = { S: { slot: ' + JSON.stringify(boot.dark ? 'late' : 'evening') + ' }, settings: function () { return {}; } };<\/script>' + js(REAL_DATA) +
+      '</head><body class="g-page"><div id="g-app"></div><script>(' + REAL.toString() + ')(' + JSON.stringify(boot) + ');<\/script>' + js(REAL_TAIL) + '</body></html>';
+  }
+  // The game screen at 1440 px wide (the height follows the frame), scaled down to the frame.
+  function realFit() {
+    if (!realFrame) return;
+    var w = F.clientWidth, h = F.clientHeight, k = w / REAL_W;
+    realFrame.style.height = Math.round(h / k) + 'px'; realFrame.style.transform = 'scale(' + k + ')';
+  }
+  function realOpen(boot) {
+    if (realFrame) return false;
+    realFrame = document.createElement('iframe');
+    realFrame.className = 'real'; realFrame.title = 'Today’s Equinox menu (the game’s own markup and stylesheets)';
+    realFrame.srcdoc = realSrc(boot);
+    F.querySelector('[data-real]').appendChild(realFrame); realFit();
+    return true;
+  }
+  function realSend(m) { if (realFrame && realFrame.contentWindow) realFrame.contentWindow.postMessage(m, '*'); }
+  window.addEventListener('message', function (e) { if (realFrame && e.source === realFrame.contentWindow && e.data && e.data.eqb) realOnMsg(e.data); });
+  if (window.ResizeObserver) new ResizeObserver(realFit).observe(F); else window.addEventListener('resize', realFit);
+  realOnMsg = function (m) {
+    if (m.eqb === 'toast') toast(m.t);
+    else if (m.eqb === 'sel') { sel = m.i; paint(); }
+    else if (m.eqb === 'open') open(m.i);
+  };
+
+  /* ── "Before (today)": the game's real field menu, inside an iframe (srcdoc) that loads Equinox's own stylesheets (the list and
+     order of p3equinox/femc-equinox-game.html), equinox/config.js, recolor.js, the battle data and rules (battle/data.js,
+     shadows.js, icons.js, engine.js, save.js, build.js, sun.js) and Equinox's menu layers (equinox/ui.js: the dial, echo, ghost
+     word and grain; equinox/icons.js: the cut-paper icons). REAL() runs inside the iframe and builds the same markup as
+     game/menu.js (open(), homeHtml, homeParty, pageFrame, paintSub, partyTab, equipTab, refineHtml, personasTab, skillsTab,
+     haenimView, partyView, libraryView, kitHtml) from a sample battle save (Solar Lv 11, Haechan / Minji / Jungwon in the
+     party), so every number, skill and node is the engine's own. The game itself is never loaded and nothing is saved. ── */
+  function REAL(B) {
+    const W = window, D = W.FEMC_BATTLE_DATA, E = W.FemcBattleEngine, BS = W.FemcBattleSave, BLD = W.FemcBuild, CFG = W.FEMC_GAME_CONFIG || {};
+    const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const yen = n => `¥${Math.round(n || 0).toLocaleString('en-US')}`;
+    const AFF = { normal: '–', weak: 'Wk', resist: 'Rs', null: 'Nu', drain: 'Dr', repel: 'Rp' };
+    const TABS = [['party', 'Party'], ['personas', 'Personas'], ['skills', 'Skills'], ['equip', 'Equipment'], ['cards', 'Cards'], ['items', 'Items'], ['collection', 'Collection'], ['wardrobe', 'Wardrobe'], ['links', 'Links'], ['bonds', 'Bonds'], ['status', 'Status'], ['calendar', 'Calendar'], ['journal', 'Journal'], ['album', 'Album'], ['theater', 'Theater'], ['index', 'Index'], ['tips', 'Tips'], ['compendium', 'Compendium']];
+    const GROUPS = [['party', 'Party', ['party']], ['personas', 'Personas', ['personas']], ['skills', 'Skills', ['skills']], ['equip', 'Equipment', ['equip', 'cards']],
+      ['items', 'Items', ['items', 'collection']], ['wardrobe', 'Wardrobe', ['wardrobe']], ['links', 'Links', ['links', 'bonds']], ['status', 'Status', ['status', 'calendar']],
+      ['journal', 'Records', ['journal', 'album', 'theater', 'index', 'tips', 'compendium']]];
+    const groupOf = k => GROUPS.find(g => g[2].includes(k)) || GROUPS[0];
+    const TAB_ICONS = new Set(['party', 'personas', 'skills', 'cards', 'equip', 'items', 'collection', 'status', 'links', 'bonds', 'journal', 'album', 'theater', 'calendar', 'compendium']);
+    const tabIco = k => (TAB_ICONS.has(k) ? `<img class="g-tab-ico" src="assets/femc/game/art/icons/${k}.webp?v=1" alt="" onerror="this.remove()">` : '');
+    const HOME_TIP = { party: 'Check on everyone’s condition', personas: 'The Personas you carry', skills: 'Grow Haenim’s sun', cards: 'Your Revelation cards',
+      equip: 'Weapons, armor and accessories', items: 'Use or look over your items', collection: 'Everything you’ve gathered', wardrobe: 'Change your look',
+      status: 'Social stats at a glance', links: 'Look in on your bonds', bonds: 'What your bonds have taught you', journal: 'Requests and memory fragments',
+      album: 'The memories you’ve kept', theater: 'Watch a scene again', calendar: 'The days ahead', tips: 'Every tip you’ve seen', index: 'People, places and words you’ve come across', compendium: 'Every Persona registered · opens in a new tab' };
+    const GROUP_TIP = { equip: 'Weapons, armor, accessories and cards', items: 'Your bag and everything you’ve gathered', wardrobe: 'Change your look · the Boutique has new ones',
+      links: 'Your bonds and what they’ve taught you', status: 'Social stats and the days ahead', journal: 'Requests, memories, replays, the Index and tips' };
+    const homeTip = k => GROUP_TIP[k] || HOME_TIP[k] || '';
+    const PAGE_GHOST = { party: 'Team', personas: 'Persona', skills: 'Skill', cards: 'Arcana', equip: 'Gear', items: 'Items', collection: 'Collect', wardrobe: 'Style',
+      status: 'Status', bonds: 'Bonds', journal: 'Memory', album: 'Album', theater: 'Theater', calendar: 'Days', tips: 'Tips', index: 'Index' };
+    // Sample day and wallet: Sunday 5/30/2010 (a day off), evening; the Dark Hour switch is the late slot.
+    const DAY = { md: '5/30', day: 'Sun', type: 'off' }, WALLET = 12480, BANNERS = '2 banners';
+    // Sample links (equinox/data/links.js arcana; Haechan and Jungwon go to rank 15).
+    const LINKS = { haechan: { arcana: 'Universe', rank: 4, max: 15 }, minji: { arcana: 'Moon', rank: 3, max: 10 }, jungwon: { arcana: 'Hierophant', rank: 3, max: 15 } };
+    const ON_HAND = ['solar', 'haechan', 'minji', 'jungwon', 'akihiko', 'yukari'];
+
+    /* The sample battle save, through the engine's own rules (save.js fresh / normalize, engine.js treeBuy / ptreeBuy). */
+    let b = BS.fresh();
+    b.lvl = 11; b.pts = (11 - D.progression.startLevel) * D.progression.pointsPerLevel; b.yen = WALLET;
+    b.party = ['haechan', 'minji', 'jungwon']; b.tactics = { haechan: 'free', minji: 'heal' };
+    b.mem = { haechan: { lvl: 11 }, minji: { lvl: 10 }, jungwon: { lvl: 11 }, akihiko: { lvl: 12 }, yukari: { lvl: 10 } };
+    b = BS.normalize(b);
+    b.ranks = Object.assign(b.ranks || {}, { haechan: 4, minji: 3, jungwon: 3 });
+    const frags = () => E.fragSet(b, []);
+    for (let k = 0; k < 60 && b.pts > 3; k++) {
+      const n = E.treeNodes().find(x => E.treeState(b, x.id, frags()) === 'avail' && x.cost <= b.pts - 3);
+      if (!n || !E.treeBuy(b, n.id, frags()).ok) break;
+    }
+    ['haechan', 'minji', 'jungwon'].forEach(mid => {
+      for (let k = 0; k < 20; k++) {
+        const r = LINKS[mid].rank, n = E.ptreeNodes(mid).find(x => E.ptreeState(b, mid, x.id, r) === 'avail' && x.cost <= E.ptreePts(b, mid) - 1);
+        if (!n || !E.ptreeBuy(b, mid, n.id, r).ok) break;
+        if (E.kitFor(mid, b).pending.length) { E.forgetSkill(b, mid, E.kitFor(mid, b).pending[0]); break; }
+      }
+    });
+
+    const S = { slot: B.dark ? 'late' : 'evening', yen: WALLET };
+    const member = id => D.party.find(m => m.id === id);
+    const roster = () => D.party.filter(m => ON_HAND.includes(m.id));
+    const inParty = id => id === 'solar' || (b.party || []).includes(id);
+    const lvOf = id => E.lvlOf(b, id);
+    const unit = id => { try { return E.buildUnit(id, b, {}); } catch (e) { return null; } };
+    const personaOf = id => D.personas[E.personaId(id, b)];
+    const kitOf = id => E.kitFor(id, b);
+    const rankOf = id => (LINKS[id] || {}).rank || 0;
+    const elIcon = el => (W.FemcBattleArt ? W.FemcBattleArt.icon(el) : '');
+    const skIcon = id => { const sk = D.skills[id] || {}; return sk.icon && W.FemcIcons ? W.FemcIcons.svg(sk.icon, null, 'bt-ico sk') : (elIcon(sk.el) || (W.FemcSun ? W.FemcSun.glyph({ fx: { learn: id } }, 'own') : '')); };
+    const skillChips = ids => `<ul class="g-chips">${ids.map(id => { const s = D.skills[id]; return s ? `<li title="${esc(s.desc || '')}">${s.icon && W.FemcIcons ? W.FemcIcons.svg(s.icon, null, 'bt-ico sk') : elIcon(s.el)}<span>${esc(s.name)}</span></li>` : ''; }).join('')}</ul>`;
+    const face = (id, f = 'neutral') => `<img src="assets/femc/portraits/${(CFG.faces || {})[id] || id}/${f}.webp" alt="" onerror="this.onerror=null;this.src=this.src.replace(/[^/]+\\.webp$/,'neutral.webp')">`;
+    const bars = (id, u) => `<span class="g-pm-bars"><span class="g-bar hp"><small>HP</small><i style="--w:100%"></i><b>${u.maxHp}</b></span><span class="g-bar sp"><small>SP</small><i style="--w:100%"></i><b>${u.maxSp}</b></span></span>`;
+    const tacticOf = id => (id === 'solar' ? 'direct' : ((b.tactics || {})[id] || 'direct'));
+    const affChips = aff => `<div class="g-affs">${D.affinityOrder.map(x => { const a = aff[x] || 'normal'; return `<span class="g-aff ${a}" title="${esc(D.elements[x].name)}: ${a}">${elIcon(x)}<em>${AFF[a]}</em></span>`; }).join('')}</div>`;
+    const toast = t => { try { parent.postMessage({ eqb: 'toast', t }, '*'); } catch (e) {} };
+    let tab = B.tab || 'party', view = B.tab ? 'page' : 'home', homeSel = B.sel || 0;
+    const sel = { persona: null, equip: null, slot: null, sk: 'solar', skmode: 'sun', hn: null, pn: null, velvet: null, forget: null, armed: null, lib: null, libSlot: null, pick: null, libf: 'all' };
+
+    /* ── The menu screen (menu.js homeHtml / homeParty, with config.js homeFig and title.ghost) ── */
+    const stagger = i => Math.round(Math.sin(i * 1.15) * 22 + i * 4);
+    const homeList = () => GROUPS.map(([k, n, subs]) => [k, n, subs]);
+    function homeParty() {
+      const ids = ['solar', ...(b.party || [])];
+      return `<h3>Party <span>·</span> ${ids.length}</h3>` + ids.map(id => {
+        const m = member(id), u = unit(id); if (!m) return '';
+        const g = (k, v, max) => `<span class="g-fmh-gauge ${k}"><small>${k.toUpperCase()}</small><i style="--v:${Math.round(v / max * 100)}%"></i><em>${v}</em></span>`;
+        return `<div class="g-fmh-pm${id === 'solar' ? ' lead' : ''}"><i class="g-fmh-face">${face(id, m.faces?.idle || 'serious')}</i><span class="g-fmh-pmi">
+          <b>${esc(m.name)}<small>Lv ${lvOf(id)}</small></b>${u ? g('hp', u.maxHp, u.maxHp) + g('sp', u.maxSp, u.maxSp) : ''}</span></div>`;
+      }).join('');
+    }
+    function homeHtml(enter) {
+      const dark = S.slot === 'late', when = dark ? 'Late Night' : 'Evening', list = homeList();
+      const items = list.map(([k, n, subs], x) => {
+        const also = subs.filter(t => t !== k).map(t => (TABS.find(([y]) => y === t) || [])[1]).filter(Boolean);
+        const inner = `<i class="g-fmh-slash" aria-hidden="true"></i><i class="g-fmh-bar" aria-hidden="true"></i><span>${esc(n)}</span>${also.length ? `<em class="g-fmh-also">${esc(also.join(' · '))}</em>` : ''}`;
+        return `<li role="none" style="--i:${x};--x:${stagger(x)}px"${x === homeSel ? ' class="sel"' : ''}><button type="button" class="g-fmh-it" role="menuitem" data-home="${k}" tabindex="${x === homeSel ? 0 : -1}" aria-describedby="g-fmh-g1">${inner}</button></li>`;
+      }).join('');
+      const f = Object.assign({ ar: .306, ht: .01, hf: .14, hx: .47 }, CFG.homeFig || {});
+      return `<div class="g-fmh${dark ? ' dark' : ''}${enter ? ' enter' : ''}">
+        <div class="g-fmh-bg" aria-hidden="true"></div><div class="g-fmh-rays" aria-hidden="true"></div>
+        <div class="g-fmh-ghost side" aria-hidden="true">${esc(dark ? 'Dark Hour' : when)}</div><div class="g-fmh-ghost back" aria-hidden="true">${dark ? '00:00' : esc((CFG.title || {}).ghost || 'Solstice')}</div>
+        <div class="g-fmh-art" aria-hidden="true"><div class="g-fmh-fig"><img src="${f.src}" alt="" style="--ar:${f.ar};--ht:${f.ht};--hf:${f.hf};--hx:${f.hx}"></div></div>
+        <div class="g-fmh-wallet"><b>${yen(S.yen)}</b><small>current wallet</small></div><button type="button" class="g-fmh-bq" data-home-boutique><small>Boutique</small><b>${esc(BANNERS)}</b><span>New looks · Velvet Plumes</span></button>
+        <h2 class="g-fmh-h" id="g-fmh-h">Menu</h2>
+        <ul class="g-fmh-list" role="menu" aria-labelledby="g-fmh-h">${items}</ul>
+        <div class="g-fmh-date"><div class="dg" aria-hidden="true">${esc(dark ? 'Dark Hour' : 'Day Off')}</div>
+          <div class="row"><div class="d">${esc(DAY.md)}<span class="wd">${esc(DAY.day)}</span></div></div><div class="tod">${esc(when)}</div></div>
+        <div class="g-fmh-party" role="group" aria-label="Party">${homeParty()}</div>
+        <div class="g-fmh-guide"><p class="g1" id="g-fmh-g1">${esc(homeTip(list[homeSel][0]))}</p><span class="g2">Command</span>
+          <div class="g-fmh-keys"><span><kbd>↑↓</kbd>Choose</span><button type="button" data-home-go><kbd>↵</kbd>Open</button><button type="button" data-close><kbd>Esc</kbd>Close</button></div></div>
+      </div>`;
+    }
+
+    /* ── The pages (menu.js partyTab, equipTab + refineHtml, personasTab, skillsTab) ── */
+    function partyTab() {
+      const card = m => {
+        const u = unit(m.id), p = personaOf(m.id), on = inParty(m.id), slot = m.id === 'solar' ? 1 : (b.party.indexOf(m.id) + 2), tac = D.tactics[tacticOf(m.id)];
+        const tag = m.id === 'solar' ? 'Leader' : on ? `In · ${slot}` : 'Bench';
+        return `<div class="g-pm-wrap"><button type="button" class="g-pm${on ? ' in' : ''}${m.id === 'solar' ? ' lead' : ''}" data-pm="${m.id}" aria-pressed="${on}" style="--c:${m.color || '#ff4f9e'}">
+          <i class="g-pm-pic">${face(m.id, m.faces?.idle || 'serious')}</i>
+          <span class="g-pm-info"><b>${esc(m.name)}<small>Lv ${lvOf(m.id)}</small></b><span class="g-pm-per">${esc(p?.name || '')}${p?.arcana ? ` · ${esc(p.arcana)}` : ''}</span>
+            ${u ? bars(m.id, u) : ''}
+            <span class="g-pm-role">${esc(m.role || '')}</span></span>
+          <em class="g-pm-slot">${tag}</em></button>
+          ${m.id === 'solar' ? '<span class="g-pm-tac lead">Always Direct</span>' : `<button type="button" class="g-pm-tac" data-tac="${m.id}" title="${esc(tac?.desc || '')}">Tactic · <b>${esc(tac?.name || 'Direct Command')}</b></button>`}</div>`;
+      };
+      const head = `Pick up to three to fight beside Solar. The bench still earns ${Math.round(D.progression.benchShare * 100)}% of the EXP. Fuuka navigates.`;
+      return `<p class="g-note">${head} Tactics: Direct lets you choose; the others act on their own.</p>
+        <div class="g-pm-grid">${roster().map(card).join('')}</div>`;
+    }
+    const yenNow = () => S.yen;
+    const costHtml = c => Object.entries(c).map(([k, n]) => k === 'yen' ? `<span class="${yenNow() >= n ? '' : 'short'}">¥${n.toLocaleString('en-US')}</span>` : `<span class="${(b.mats[k] || 0) >= n ? '' : 'short'}">${esc(D.materials[k].name)} ×${n} <small>(${b.mats[k] || 0})</small></span>`).join('');
+    function refineHtml(wid) {
+      const g = D.gear[wid], X = BLD;
+      if (!X || !X.refineWays || !g || !(g.tier > 0)) return salvageHtml();
+      const r = X.wrefOf(b, wid), nx = r + 1, sp = X.dupes(b, wid), fg = X.forged(nx);
+      const ways = X.refineWays(b, wid).filter(w => w.way !== 'dupe' || sp > 0);
+      const step = Math.round((fg ? X.WREF.forgeBonus : X.WREF.bonus) * 100);
+      const head = `<p><b>${r >= X.WREF.refined ? 'Forge' : 'Refine'} · ${esc(g.name)} ${r ? `+${r}` : ''}${X.forged(r) ? ' <em class="g-forged">Forged</em>' : ''}</b><small>${ways.length ? `+${nx}${fg ? ' (forged)' : ''}: ATK ${X.weaponAtk(b, wid)} → ${X.weaponAtkAt(wid, nx)}${g.bonus ? `, its bonus +${step}%` : ''}${sp || fg ? ` · spare copies: ${sp}` : ''}` : `Fully forged (+${X.WREF.max}).`}</small></p>`;
+      const label = w => (w.way === 'forge' ? `Forge to +${nx}` : w.way === 'dupe' ? `+${nx} with a spare copy` : `Refine to +${nx}`);
+      const row = w => `<div class="g-refine-way"><div class="g-cost">${w.copies ? `<span class="${sp >= w.copies ? '' : 'short'}">Spare ${esc(g.name)} ×${w.copies} <small>(${sp})</small></span>` : ''}${costHtml(w.cost)}</div><button type="button" class="g-btn small pink" data-refine="${esc(wid)}" data-way="${w.way}"${X.canWay(b, wid, w, yenNow()) ? '' : ' disabled'}>${label(w)}</button></div>`;
+      return `<div class="g-refine${X.forged(r) ? ' forged' : ''}">${head}${ways.map(row).join('')}</div>${salvageHtml()}`;
+    }
+    function salvageHtml() {
+      const list = BLD && BLD.salvageList ? BLD.salvageList(b) : [];
+      if (!list.length) return '';
+      return `<details class="g-salvage"><summary>Salvage spare weapons <small>(${list.length})</small></summary>
+        <p class="g-note small">A spare copy breaks down into Tarot Dust (more for a higher tier, a rare one or a refined one). The last copy of a weapon always stays. Spare copies also pay for refining and forging.</p>
+        <ul>${list.map(id => `<li><button type="button" class="g-btn small" data-salvage="${esc(id)}">${esc(D.gear[id].name)} <small>×${BLD.dupes(b, id)} spare · Tarot Dust ×${BLD.salvageDust(b, id)}</small></button></li>`).join('')}</ul></details>`;
+    }
+    function equipTab() {
+      const list = roster(), id = sel.equip && list.some(m => m.id === sel.equip) ? sel.equip : 'solar';
+      sel.equip = id;
+      const m = member(id), eq = BS.eqOf(b, id), u = unit(id), SL = [['weapon', 'Weapon'], ['armor', 'Armor'], ['acc', 'Accessory']], open = sel.slot;
+      const icon = x => (W.FemcIcons ? W.FemcIcons.of(x) : '');
+      const cands = open ? BS.candidates(b, id, open) : [];
+      return `<div class="g-eq">
+        <div class="g-pv-who">${list.map(x => `<button type="button" class="g-who-mini${x.id === id ? ' on' : ''}" data-eq="${x.id}" title="${esc(x.name)}"><i>${face(x.id, x.faces?.idle || 'serious')}</i><b>${esc(x.name)}<small>Lv ${lvOf(x.id)}</small></b></button>`).join('')}</div>
+        <div class="g-eq-main">
+          <div class="g-eq-head"><h2>${esc(m.name)}<small>${esc(personaOf(id)?.name || '')}</small></h2>${u ? `<p class="g-pv-stats">${[['HP', u.maxHp], ['SP', u.maxSp], ['ATK', u.atk], ['DEF', u.def], ['St', u.st], ['Ma', u.ma], ['En', u.en], ['Ag', u.ag], ['Lu', u.lu]].map(([k, v]) => `<span><small>${k}</small><b>${Math.round(v)}</b></span>`).join('')}</p>` : ''}</div>
+          <div class="g-eq-slots">${SL.map(([k, label]) => { const g = D.gear[eq[k]], rf = g && BLD ? BLD.wrefOf(b, eq[k]) : 0; return `<button type="button" class="g-eq-slot${open === k ? ' open' : ''}${g && g.art ? ' art' : ''}" data-slot="${k}"><small>${label}</small>${g && g.art ? `<img class="g-eq-art${g.artWide ? ' wide' : ''}" src="${g.art}" alt="">` : `<i>${g ? icon(eq[k]) : ''}</i>`}<b>${g ? esc(g.name) + (rf ? ` +${rf}` : '') : '—'}<span>${g ? esc(BS.gearLine(eq[k], b)) : 'Nothing equipped'}</span>${g && g.look ? `<span class="look">${esc(g.look)}</span>` : ''}</b></button>`; }).join('')}</div>
+          ${refineHtml(eq.weapon)}
+          ${open ? `<ul class="g-eq-list">${cands.map(x => { const g = x && D.gear[x]; return `<li><button type="button" class="g-eq-item${x === eq[open] ? ' cur' : ''}${g && g.art ? ' art' : ''}" data-pick="${x || ''}">${g && g.art ? `<img class="g-eq-art sm${g.artWide ? ' wide' : ''}" src="${g.art}" alt="">` : `<i>${g ? icon(x) : ''}</i>`}<b>${g ? esc(g.name) : 'Remove'}<span>${g ? esc(BS.gearLine(x, b)) : 'Take it off'}</span></b><em>${x === eq[open] ? 'E' : g && g.tier ? `×${BS.spare(b, x)}` : ''}</em></button></li>`; }).join('') || '<li class="g-note">Nothing that fits. Shops are on the Strip and at the Mall.</li>'}</ul>` : '<p class="g-note small">Pick a slot to change it. Gear bought in town goes here.</p>'}
+        </div></div>`;
+    }
+    function personasTab() {
+      const list = roster(), id = sel.persona && list.some(m => m.id === sel.persona) ? sel.persona : 'solar';
+      const m = member(id), p = personaOf(id), u = unit(id), kit = kitOf(id), skills = kit.slots.concat(kit.sig ? [kit.sig] : []);
+      const forms = ['haenim'].concat(E.formsList());
+      const formsHtml = id === 'solar' ? `<h3>Forms</h3><div class="g-forms">${forms.map(f => { const fp = D.personas[f], ok = E.formUnlocked(b, f), on = (b.form || 'haenim') === f; return `<button type="button" class="g-form${ok ? '' : ' lock'}${on ? ' on' : ''}" data-form="${f}"${ok ? '' : ' disabled'} style="--c:${fp.color || '#ff4f9e'}"><img src="${fp.art}" alt=""><b>${esc(fp.name)}</b><small>${ok ? esc(fp.theme || 'Base form') : 'Not yet'}</small>${on ? '<i>In use</i>' : ''}</button>`; }).join('')}</div>` : '';
+      return `<div class="g-pv">
+        <div class="g-pv-who">${list.map(x => `<button type="button" class="g-who-mini${x.id === id ? ' on' : ''}" data-pv="${x.id}" title="${esc(x.name)}"><i>${face(x.id, x.faces?.idle || 'serious')}</i><b>${esc(x.name)}</b></button>`).join('')}</div>
+        <div class="g-pv-main"><div class="g-pv-art"><img src="${p.art}" alt="${esc(p.name)}"></div>
+          <div class="g-pv-card"><p class="g-kicker">${esc(p.arcana || '')} · ${esc(m.name)}${inParty(id) ? ' · in the party' : ''}</p><h2>${esc(p.name)}${p.ko ? ` <span class="ko">${esc(p.ko)}</span>` : ''}</h2>
+            ${u ? `<p class="g-pv-stats">${[['HP', u.maxHp], ['SP', u.maxSp], ['St', u.st], ['Ma', u.ma], ['En', u.en], ['Ag', u.ag], ['Lu', u.lu]].map(([k, v]) => `<span><small>${k}</small><b>${v}</b></span>`).join('')}</p>` : ''}
+            ${affChips(u ? u.aff : p.aff || {})}
+            <h3>Skills <small>${kit.slots.length} / ${D.skillSlots}</small></h3>${skillChips(skills)}${kit.pending.length ? '<p class="g-note">A new skill is waiting: choose one to forget on the Skills tab.</p>' : ''}
+            ${p.blurb ? `<p class="g-note">${esc(p.blurb)}</p>` : ''}${formsHtml}</div></div></div>`;
+    }
+    const skMembers = () => roster().filter(m => m.id === 'solar' || D.ptrees[m.id]);
+    const hState = id => E.treeState(b, id, frags());
+    const fee = (who, spent) => { const f = D.progression.respecFee; return Math.max(f.min, Math.round(spent * (who === 'solar' ? f.solar : f.party))); };
+    function orbitRings(mid) {
+      const L = lvOf(mid), rank = rankOf(mid);
+      return D.ptreeRings.map((g, i) => ({ ring: i + 1, open: L >= g.lvl && rank >= (g.rank || 0),
+        label: i === 0 ? '' : [g.lvl > 1 && !(i > 3) ? `Lv ${g.lvl}` : '', g.rank ? `Rank ${g.rank}` : ''].filter(Boolean).join(' · ') }));
+    }
+    function kitHtml(id) {
+      const k = kitOf(id), N = D.skillSlots;
+      const rows = Array.from({ length: N }, (_, i) => { const s = k.slots[i], sk = s && D.skills[s]; return `<li${sk ? ` title="${esc(sk.desc || '')}"` : ' class="empty"'}><em>${i + 1}</em>${sk ? `${skIcon(s)}<span>${esc(sk.name)}</span>` : '<span>—</span>'}</li>`; }).join('');
+      const more = id === 'solar' ? `<button type="button" class="g-btn small" data-skmode="list">Skill list · ${k.library.length} known${k.fresh.length ? ` · ${k.fresh.length} new` : ''}</button>` : '';
+      return `<h3>Skills <small>${k.slots.length} / ${N}</small></h3><ol class="g-sk-kit">${rows}${k.sig ? `<li class="sig" title="${esc(D.skills[k.sig].desc || '')}"><em>★</em>${skIcon(k.sig)}<span>${esc(D.skills[k.sig].name)}</span></li>` : ''}</ol>${more}`;
+    }
+    function velvetHtml(who) {
+      const solar = who === 'solar', spent = solar ? E.treeSpent(b) : E.ptreeSpent(b, who), cost = fee(who, spent), name = solar ? 'Haenim' : member(who).name;
+      return `<div class="g-sk-velvet" role="group" aria-label="The Velvet Room"><p class="g-kicker">The Velvet Room</p><h2>Rewrite the ${solar ? 'sun' : 'tree'}?</h2>
+        <p>“The threads can be unpicked and woven again,” Elizabeth says, turning a page. ${esc(name)}’s ${spent} spent point${spent === 1 ? '' : 's'} come back to be spent anew${solar ? '; forms that have awakened stay awake, and every skill she knows stays in her list until she learns it again' : ''}. The fee is <b>${yen(cost)}</b>.</p>
+        <div class="g-row"><button type="button" class="g-btn pink" data-velvet-ok${S.yen < cost || !spent ? ' disabled' : ''}>${!spent ? 'Nothing to rewrite' : S.yen < cost ? `Not enough yen (${yen(S.yen)})` : `Pay ${yen(cost)} · respec`}</button><button type="button" class="g-btn" data-velvet-no>Not now</button></div></div>`;
+    }
+    const rayOf = n => (n.center ? { id: 'center', name: 'Unveiled', world: 'The crown', color: '#fff2b0' } : (W.FemcSun && W.FemcSun.groupOf(n.id)) || D.tree.find(g => g.nodes.some(x => x.id === n.id)) || {});
+    const sunGlyph = (n, s) => { const id = n.fx && n.fx.learn, sk = id && D.skills[id]; return s !== 'hidden' && sk && sk.icon && W.FemcIcons ? W.FemcIcons.svg(sk.icon, null, '') : W.FemcSun.glyph(n, s); };
+    function solarTop() {
+      const k = kitOf('solar'), list = sel.skmode === 'list';
+      return `<div class="g-sk-top"><p><b>Haenim</b> · Lv ${b.lvl} · <span class="g-sk-pts">${b.pts} skill point${b.pts === 1 ? '' : 's'}</span><small>from levels, full moons and memory fragments</small></p>
+          <button type="button" class="g-btn small" data-velvet="solar">Velvet Room · Respec</button></div>
+        <div class="g-sk-mode" role="tablist"><button type="button" role="tab" class="g-chip${list ? '' : ' on'}" data-skmode="sun" aria-selected="${!list}">The Sun</button><button type="button" role="tab" class="g-chip${list ? ' on' : ''}" data-skmode="list" aria-selected="${list}">Skill list <em>${k.library.length}</em>${k.fresh.length ? '<i class="g-new">NEW</i>' : ''}</button></div>`;
+    }
+    function haenimView() {
+      const fr = frags(), all = E.treeNodes();
+      if (sel.skmode === 'list') return solarTop() + libraryView();
+      if (!all.some(n => n.id === sel.hn)) sel.hn = (all.find(n => hState(n.id) === 'avail') || all[0]).id;
+      const n = E.treeNode(sel.hn), st = hState(n.id), why = E.treeWhy(b, n.id, fr), afford = b.pts >= n.cost, ray = rayOf(n);
+      const between = n.between ? n.between.map(r => (D.tree.find(g => g.id === r) || {}).name).join(' × ') : '';
+      const rk = n.rad ? E.radOf(b, n.rad) : 0, rayName = id => (D.tree.find(g => g.id === id) || {}).name || '';
+      const btn = n.rad ? (st === 'own' ? `Radiance ${rk}/${D.radiance.max}` : st === 'sealed' ? 'Sealed' : afford ? `Buy · ${n.cost} SP · ${rk}/${D.radiance.max}` : `Need ${n.cost} SP`)
+        : st === 'own' ? 'Unlocked' : st !== 'avail' ? (st === 'taken' ? 'Not chosen' : st === 'hidden' ? 'A memory first' : st === 'sealed' ? 'Sealed' : 'Locked') : afford ? `Unlock · ${n.cost} SP` : `Need ${n.cost} SP`;
+      const rays = D.tree.filter(g => g.ray).map(g => `<button type="button" class="g-chip${ray.id === g.id ? ' on' : ''}" data-ray="${g.id}" style="--c:${g.color}">${esc(g.name)}<small>${esc(g.world)}</small></button>`).join('')
+        + `<button type="button" class="g-chip${ray.eclipse || ray.radiance ? ' on' : ''}" data-ray="eclipse" style="--c:#ff4f9e">Eclipse<small>New Game+</small></button>`
+        + `<button type="button" class="g-chip${ray.epi ? ' on' : ''}" data-ray="epilogues" style="--c:#ffc0d8">Epilogues<small>after each world</small></button>`;
+      const kicker = [ray.hybrid ? `Hybrid · ${between}` : ray.eclipse ? (n.seg ? `Eclipse · ${rayName(n.seg)}${n.solstice ? ' · Solstice' : ''}` : 'Eclipse · the crown') : ray.radiance ? `Radiance · ${rayName(n.rad)} · repeatable`
+        : ray.epi ? `${ray.name} · epilogue branch · ${between}` : `${ray.name}${ray.world ? ' · ' + ray.world : ''}`, n.choice ? 'choose one' : '', n.memory ? 'memory' : '', n.keystone && !n.solstice ? 'keystone' : ''].filter(Boolean).join(' · ');
+      return `${solarTop()}<div class="g-sun-rays" role="toolbar" aria-label="Rays">${rays}</div>
+        <div class="g-sk-main g-sun-main"><div class="g-sunvp sun-vp" aria-label="Haenim’s sun">${W.FemcSun.html({ state: hState, sel: sel.hn, glyph: sunGlyph, base: 'g-sn', badge: n0 => (n0.rad ? `${E.radOf(b, n0.rad)}/${D.radiance.max}` : null) })}</div>
+          <aside class="g-sk-detail" style="--c:${ray.color || 'var(--pink)'}"><p class="g-kicker">${esc(kicker)}</p>
+            <h3 class="g-sk-name">${esc(st === 'hidden' ? '? ? ?' : n.name)}</h3><p>${st === 'hidden' ? 'Something from another life is still hiding here.' : esc(n.desc)}</p>
+            ${why ? `<p class="g-sk-why">${esc(why)}</p>` : ''}
+            <button type="button" class="g-btn pink" data-sk-buy${st !== 'avail' || !afford ? ' disabled' : ''}>${btn}</button>
+            ${kitHtml('solar')}</aside></div>`;
+    }
+    const LIB_F = [['all', 'All'], ['attack', 'Physical'], ['magic', 'Magic'], ['heal', 'Healing'], ['support', 'Support']];
+    const libKind = id => { const s = D.skills[id] || {}; if (['dmg', 'insta'].includes(s.type)) return E.PHYS.has(s.el) ? 'attack' : 'magic'; if (['heal', 'revive', 'cure', 'ward'].includes(s.type)) return 'heal'; return 'support'; };
+    const costTxt = s => (s.cost ? (s.cost.sp ? `${s.cost.sp} SP` : `${s.cost.hp}% HP`) : '');
+    function libraryView() {
+      const k = kitOf('solar'), N = D.skillSlots, f = sel.libf || 'all', eqd = id => k.slots.indexOf(id);
+      if (sel.lib && !k.library.includes(sel.lib)) sel.lib = null;
+      if (!sel.lib) sel.lib = k.slots[0] || k.library[0] || null;
+      const slots = Array.from({ length: N }, (_, i) => { const s = k.slots[i], sk = s && D.skills[s]; return `<li><button type="button" class="g-lib-slot${sel.libSlot === i ? ' on' : ''}${s && s === sel.lib ? ' cur' : ''}" data-slot="${i}" aria-label="Slot ${i + 1}: ${esc(sk ? sk.name : 'empty')}"><em>${i + 1}</em>${sk ? `${skIcon(s)}<span>${esc(sk.name)}</span>` : '<span class="empty">Empty</span>'}</button></li>`; }).join('');
+      const sig = k.sig ? `<li><span class="g-lib-slot sig"><em>★</em>${skIcon(k.sig)}<span>${esc(D.skills[k.sig].name)}</span><small>form signature</small></span></li>` : '';
+      const rows = k.library.filter(id => f === 'all' || libKind(id) === f).map(id => { const s = D.skills[id], i = eqd(id); return `<li><button type="button" class="g-lib-sk${id === sel.lib ? ' on' : ''}${i >= 0 ? ' eq' : ''}" data-lib="${id}">${skIcon(id)}<b>${esc(s.name)}${k.fresh.includes(id) ? ' <i class="g-new">NEW</i>' : ''}</b><small>${esc(costTxt(s))}</small>${i >= 0 ? `<em>Slot ${i + 1}</em>` : ''}</button></li>`; }).join('') || '<li class="g-note">Nothing of this kind yet.</li>';
+      const s = sel.lib && D.skills[sel.lib], at = sel.lib ? eqd(sel.lib) : -1;
+      const action = !s ? '' : at >= 0 ? `<button type="button" class="g-btn" data-lib-remove>Take out of slot ${at + 1}</button>`
+        : sel.libSlot != null ? `<button type="button" class="g-btn pink" data-lib-equip>Put in slot ${sel.libSlot + 1}</button>`
+        : k.slots.length < N ? '<button type="button" class="g-btn pink" data-lib-equip>Equip</button>' : '<button type="button" class="g-btn pink" data-lib-equip>Swap in…</button>';
+      const hint = sel.libSlot != null ? `<p class="g-sk-why">Slot ${sel.libSlot + 1} picked: choose a skill for it.</p>` : '';
+      return `<div class="g-lib">
+        <section class="g-lib-slots"><h3>In her slots <small>${k.slots.length} / ${N}</small></h3><ol>${slots}${sig}</ol><p class="g-note">Swap freely outside a fight. In battle she uses these eight.</p></section>
+        <section class="g-lib-all"><h3>Every skill she knows <small>${k.library.length}</small></h3><div class="g-lib-f" role="tablist">${LIB_F.map(([fid, nm]) => `<button type="button" class="g-chip${f === fid ? ' on' : ''}" data-libf="${fid}">${nm}</button>`).join('')}</div><ul>${rows}</ul></section>
+        <aside class="g-sk-detail g-lib-detail">${s ? `<p class="g-kicker">${esc(LIB_F.find(x => x[0] === libKind(sel.lib))[1])}${costTxt(s) ? ' · ' + esc(costTxt(s)) : ''}</p><h3 class="g-sk-name">${skIcon(sel.lib)} ${esc(s.name)}</h3><p>${esc(s.desc || '')}</p>${hint}${action}` : '<p class="g-note">She doesn’t know any skills yet.</p>'}</aside></div>`;
+    }
+    function partyView(mid) {
+      const m = member(mid), t = D.ptrees[mid], rank = rankOf(mid), list = E.ptreeNodes(mid), pts = E.ptreePts(b, mid), spec = W.FemcSun.orbit(mid);
+      const stOf = id => E.ptreeState(b, mid, id, rank);
+      if (!list.some(n => n.id === sel.pn)) sel.pn = (list.find(n => stOf(n.id) === 'avail') || list[0]).id;
+      const n = list.find(x => x.id === sel.pn), st = stOf(n.id), why = E.ptreeWhy(b, mid, n.id, rank), link = LINKS[mid];
+      const grp = n.crown ? { name: 'Crown', note: 'the capstone' } : n.crown2 ? { name: 'Second crown', note: 'New Game+' } : n.duet ? { name: 'Duet', note: `with ${member(n.partner).name}` }
+        : n.rad ? { name: 'Radiance', note: `${(t.builds.find(x => x.id === n.rad) || {}).name} · repeatable` } : n.ray === 'core' ? { name: 'Core', note: '' } : n.ray === 'solar' ? { name: 'Solar ray', note: 'makes her shine' } : t.builds.find(x => x.id === n.ray);
+      const gate = D.ptreeRings[n.ring - 1] || {}, need = n.rank || (n.crown ? 10 : gate.rank || 0);
+      const maxed = rank >= 10, from = D.skills[t.max.from], to = D.skills[t.max.to];
+      const rk = n.rad ? E.pradOf(b, mid, n.rad) : 0, RM = D.radiance.max;
+      const btn = n.rad ? (st === 'own' ? `Radiance ${rk}/${RM}` : st === 'sealed' ? 'Sealed' : pts >= n.cost ? `Buy · ${n.cost} pts · ${rk}/${RM}` : `Need ${n.cost}`)
+        : st === 'own' ? 'Unlocked' : st !== 'avail' ? (st === 'rank' ? (n.duet ? 'Both at MAX' : `Link rank ${need}`) : st === 'lvl' ? `Lv ${gate.lvl}` : st === 'sealed' ? 'Sealed' : 'Locked') : pts >= n.cost ? `Unlock · ${n.cost} pt${n.cost === 1 ? '' : 's'}` : `Need ${n.cost}`;
+      const chips = t.builds.map(x => `<button type="button" class="g-chip${n.ray === x.id ? ' on' : ''}" data-pray="${x.id}" style="--c:${m.color}">${esc(x.name)}<small>${esc(x.note || '')}</small></button>`).join('')
+        + `<button type="button" class="g-chip${n.ray === 'solar' ? ' on' : ''}" data-pray="solar" style="--c:#ffd36b">Solar ray<small>for her</small></button>`;
+      const kicker = [grp.name + (grp.note ? ' · ' + grp.note : ''), n.crown ? 'link rank 10' : n.crown2 || n.duet || n.rad ? '' : `ring ${n.ring}` + (gate.lvl > 1 ? ` · Lv ${gate.lvl}` : '') + (need ? ` · rank ${need}` : '')].filter(Boolean).join(' · ');
+      return `<div class="g-sk-top"><p><b>${esc(m.name)}</b> · Lv ${lvOf(mid)} · ${link ? `${esc(link.arcana || '')} · rank ${rank}` : 'no link yet'} · <span class="g-sk-pts">${pts} point${pts === 1 ? '' : 's'}</span><small>from levels</small></p>
+          <button type="button" class="g-btn small" data-velvet="${mid}">Velvet Room · Respec</button></div>
+        <div class="g-sun-rays" role="toolbar" aria-label="Builds">${chips}</div>
+        <div class="g-sk-main g-sun-main"><div class="g-sunvp g-orbit sun-vp" aria-label="${esc(m.name)}’s orbit" style="--c:${m.color}">${W.FemcSun.html({ spec, state: stOf, sel: sel.pn, glyph: sunGlyph, base: 'g-sn', rings: orbitRings(mid), badge: n0 => (n0.rad ? `${E.pradOf(b, mid, n0.rad)}/${D.radiance.max}` : null) })}</div>
+          <aside class="g-sk-detail" style="--c:${n.ray === 'solar' ? '#ffd36b' : m.color}"><p class="g-kicker">${esc(kicker)}</p>
+            <h3 class="g-sk-name">${esc(n.name)}</h3><p>${esc(n.desc)}</p>${why ? `<p class="g-sk-why">${esc(why)}</p>` : ''}
+            <button type="button" class="g-btn pink" data-pt-buy${st !== 'avail' || pts < n.cost ? ' disabled' : ''}>${btn}</button>
+            <p class="g-pt-maxline g-pt-max${maxed ? ' done' : ''}"><small>${link && link.max > 10 ? 'Rank 10' : 'MAX'}</small> ${maxed ? '✓ ' : ''}<b>${esc(from ? from.name : t.max.from)}</b> evolves into <b>${esc(to.name)}</b>.</p>
+            ${kitHtml(mid)}</aside></div>`;
+    }
+    function skillsTab() {
+      const list = skMembers();
+      if (!list.some(m => m.id === sel.sk)) sel.sk = 'solar';
+      const who = `<div class="g-pv-who g-sk-who">${list.map(x => { const p = x.id === 'solar' ? b.pts : E.ptreePts(b, x.id), wait = kitOf(x.id).pending.length; return `<button type="button" class="g-who-mini${x.id === sel.sk ? ' on' : ''}" data-sk="${x.id}" title="${esc(x.name)}"><i>${face(x.id, x.faces?.idle || 'serious')}</i><b>${esc(x.name)}<small>${wait ? 'New skill!' : `${p} pt${p === 1 ? '' : 's'}`}</small></b></button>`; }).join('')}</div>`;
+      const over = sel.velvet ? velvetHtml(sel.velvet) : '';
+      return `<div class="g-sk${over ? ' has-over' : ''}${sel.sk === 'solar' && !over ? ' solar' : ''}">${who}${over || (sel.sk === 'solar' ? haenimView() : partyView(sel.sk))}</div>`;
+    }
+
+    /* ── The overlay (menu.js open) and the page frame (pageFrame, paintSub, render) ── */
+    function pageSub() {
+      const n = roster().length, inP = ['solar', ...(b.party || [])].length;
+      if (tab === 'party') return `Team · ${inP} fighting · ${n} on hand`;
+      if (tab === 'personas' || tab === 'equip' || tab === 'skills') return `${{ personas: 'Personas', equip: 'Equipment', skills: 'Skills' }[tab]} · ${n} member${n === 1 ? '' : 's'}`;
+      return HOME_TIP[tab] || '';
+    }
+    let ov = null;
+    function shell() {
+      const dark = S.slot === 'late', when = dark ? 'Late Night' : 'Evening';
+      document.querySelectorAll('body > .g-fm-ov').forEach(x => x.remove());
+      ov = document.createElement('div');
+      ov.className = `g-overlay g-fm-ov${view === 'home' ? ' is-home' : ' is-page'}${dark && view !== 'home' ? ' is-dark' : ''}`;
+      ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Menu');
+      ov.innerHTML = `<div class="g-panel"><div class="g-fm"><div class="g-pg-bg" aria-hidden="true"></div><div class="g-pg-ghost" aria-hidden="true"><span></span></div>
+        <div class="g-fm-head"><div class="g-pg-title"><p class="g-kicker">${esc(DAY.md)} ${esc(DAY.day)} · ${esc(when)}</p><h2 class="g-pg-h">Menu</h2><p class="g-pg-sub"></p></div><span class="g-yen">${yen(S.yen)}</span><button type="button" class="g-btn small" data-fm-back>Back</button></div>
+        <div class="g-fm-navs"><nav class="g-tabs g-fm-tabs g-fm-groups" role="tablist" aria-label="Menu">${homeList().map(([k, n]) => `<button type="button" role="tab" class="g-fm-grp" data-tab="${k}" data-grp="${k}">${tabIco(k)}${n}</button>`).join('')}</nav>
+        <nav class="g-tabs g-fm-tabs g-fm-sub" role="tablist" aria-label="In this section" hidden></nav></div>
+        <div class="g-fm-body" tabindex="-1"></div>
+        <p class="g-hint g-fm-hint">[ ] or ←→ on the tabs · Esc back</p>
+        <div class="g-pg-foot"><p class="g1"></p><div class="g-fmh-keys"><span><kbd>[ ]</kbd>Switch</span><span><kbd>↑↓</kbd>Choose</span><span><kbd>↵</kbd>Open</span><button type="button" data-pg-esc><kbd>Esc</kbd>Back</button></div></div></div></div>`;
+      document.body.appendChild(ov);
+      ov.addEventListener('click', onClick);
+      if (view === 'home') paintHome(true); else render();
+    }
+    function paintHome(enter) {
+      const wrap = document.createElement('div'); wrap.innerHTML = homeHtml(enter);
+      const h = wrap.firstElementChild, old = ov.querySelector('.g-fmh');
+      old ? old.replaceWith(h) : ov.querySelector('.g-fm').prepend(h);
+      h.querySelectorAll('[data-home]').forEach((bt, x) => {
+        let last = '';
+        bt.parentElement.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const at = `${e.clientX},${e.clientY}`; if (at === last) return; last = at; if (x !== homeSel) { homeSelect(x, true); tell(); } });
+        bt.parentElement.addEventListener('click', e => { if (e.target === bt.parentElement) bt.click(); });
+      });
+    }
+    function homeSelect(n, focus) {
+      const its = [...ov.querySelectorAll('[data-home]')]; if (!its.length) return;
+      homeSel = (n + its.length) % its.length;
+      its.forEach((bt, x) => { bt.parentElement.classList.toggle('sel', x === homeSel); bt.tabIndex = x === homeSel ? 0 : -1; });
+      const g1 = ov.querySelector('#g-fmh-g1'); if (g1) g1.textContent = homeTip(its[homeSel].dataset.home);
+      if (focus) its[homeSel].focus({ preventScroll: true });
+    }
+    const tell = () => { try { parent.postMessage({ eqb: 'sel', i: homeSel }, '*'); } catch (e) {} };
+    function paintSub() {
+      const nav = ov.querySelector('.g-fm-sub'), g = groupOf(tab), subs = g[2];
+      if (nav.dataset.grp === g[0]) return;
+      nav.dataset.grp = g[0]; nav.hidden = subs.length < 2;
+      nav.innerHTML = subs.length < 2 ? '' : subs.map(k => `<button type="button" role="tab" data-tab="${k}">${tabIco(k)}${(TABS.find(([y]) => y === k) || [])[1]}</button>`).join('');
+    }
+    const BUILD = { party: partyTab, equip: equipTab, personas: personasTab, skills: skillsTab };
+    function render(focus) {
+      const body = ov.querySelector('.g-fm-body'), label = (TABS.find(([k]) => k === tab) || [])[1] || 'Menu';
+      const h = ov.querySelector('.g-pg-h'); h.textContent = label; h.style.setProperty('--len', label.length); h.dataset.t = label;
+      ov.querySelector('.g-pg-sub').textContent = pageSub();
+      ov.querySelector('.g-pg-ghost span').textContent = PAGE_GHOST[tab] || label;
+      ov.querySelector('.g-pg-foot .g1').textContent = HOME_TIP[tab] || '';
+      const top = body.scrollTop;
+      body.innerHTML = BUILD[tab] ? BUILD[tab]() : '';
+      body.scrollTop = top;
+      paintSub();
+      ov.querySelectorAll('[data-tab]').forEach(bt => { bt.classList.toggle('on', bt.dataset.tab === tab); bt.setAttribute('aria-selected', bt.dataset.tab === tab); });
+      ov.querySelectorAll('[data-grp]').forEach(bt => bt.classList.toggle('in', bt.dataset.grp === groupOf(tab)[0]));
+      const vp = body.querySelector('.g-sunvp');
+      if (vp && W.FemcSun) { const orbit = sel.sk !== 'solar' ? W.FemcSun.orbit(sel.sk) : null; W.FemcSun.mount(vp, orbit ? sel.pn : sel.hn, orbit || undefined); }
+      if (focus) body.querySelector(focus)?.focus({ preventScroll: true });
+    }
+    function pickTab(k) {
+      if (!BUILD[k]) { toast(`${(TABS.find(([y]) => y === k) || [])[1] || k}: not part of this demo`); return; }
+      tab = k; sel.slot = null; sel.velvet = null; render();
+      try { parent.postMessage({ eqb: 'tab', tab: k }, '*'); } catch (e) {}
+    }
+    function onClick(e) {
+      const t = e.target.closest('button, summary'); if (!t) return;
+      const d = t.dataset;
+      if (d.home) { try { parent.postMessage({ eqb: 'open', i: homeSel }, '*'); } catch (x) {} return; }
+      if ('homeGo' in d) { ov.querySelectorAll('[data-home]')[homeSel]?.click(); return; }
+      if ('homeBoutique' in d) { toast('The Wardrobe opens on the Boutique'); return; }
+      if ('close' in d || 'pgEsc' in d || 'fmBack' in d) { toast(view === 'home' ? 'The menu closes' : 'Back to the menu screen'); return; }
+      if (d.tab) { pickTab(d.tab); return; }
+      // Party (wireParty)
+      if (d.pm) {
+        const id = d.pm; if (id === 'solar') return;
+        const at = b.party.indexOf(id);
+        if (at >= 0) b.party.splice(at, 1); else if (b.party.length >= 3) { toast('The party is full. Bench someone first.'); return; } else b.party.push(id);
+        render(`[data-pm="${id}"]`); return;
+      }
+      if (d.tac) { const id = d.tac, order = Object.keys(D.tactics); b.tactics = b.tactics || {}; b.tactics[id] = order[(order.indexOf(tacticOf(id)) + 1) % order.length]; if (b.tactics[id] === 'direct') delete b.tactics[id]; render(`[data-tac="${id}"]`); return; }
+      // Equipment (wireEquip)
+      if (d.eq) { sel.equip = d.eq; sel.slot = null; render(); return; }
+      if (tab === 'equip' && d.slot) { sel.slot = sel.slot === d.slot ? null : d.slot; render(`[data-slot="${d.slot}"]`); return; }
+      if ('pick' in d) { BS.equip(b, sel.equip || 'solar', sel.slot, d.pick || null); sel.slot = null; render(); return; }
+      if (d.refine) { const r = BLD.refineWeapon(b, d.refine, { yenNow: yenNow(), payYen: n => { S.yen = Math.max(0, S.yen - n); }, way: d.way || null }); toast(r.ok ? `${D.gear[d.refine].name} is now +${r.lvl}` : r.why); render(); return; }
+      if (d.salvage) { toast('Salvage: press again to break it down'); return; }
+      // Personas (wirePersonas)
+      if (d.pv) { sel.persona = d.pv; render(); return; }
+      if (d.form) { if (!E.formUnlocked(b, d.form)) return; b.form = d.form; render(); return; }
+      // Skills (wireSkills)
+      if (d.sk) { sel.sk = d.sk; sel.velvet = null; render(`[data-sk="${sel.sk}"]`); return; }
+      if (d.skmode) { sel.skmode = d.skmode; sel.libSlot = null; render(`[data-skmode="${sel.skmode}"]`); return; }
+      if (d.pray) { const mid = sel.sk, ns = E.ptreeNodes(mid).filter(x => x.ray === d.pray); sel.pn = (ns.find(x => E.ptreeState(b, mid, x.id, rankOf(mid)) === 'avail') || ns[0]).id; render(`[data-hn="${sel.pn}"]`); return; }
+      if (d.ray) { const id = d.ray, ns = id === 'epilogues' ? D.tree.filter(x => x.epi).flatMap(x => x.nodes) : (D.tree.find(x => x.id === id) || { nodes: [] }).nodes; if (ns.length) sel.hn = (ns.find(x => hState(x.id) === 'avail') || ns[0]).id; render(`[data-hn="${sel.hn}"]`); return; }
+      if (d.hn) {
+        if (sel.sk === 'solar') { if (sel.hn === d.hn) buy(); else { sel.hn = d.hn; render(`[data-hn="${d.hn}"]`); } }
+        else if (sel.pn === d.hn) buy(); else { sel.pn = d.hn; render(`[data-hn="${d.hn}"]`); }
+        return;
+      }
+      if ('skBuy' in d || 'ptBuy' in d) { buy(); return; }
+      if (d.libf) { sel.libf = d.libf; render(`[data-libf="${sel.libf}"]`); return; }
+      if (tab === 'skills' && d.slot) { const i = +d.slot, k = kitOf('solar'); sel.libSlot = sel.libSlot === i ? null : i; if (k.slots[i]) sel.lib = k.slots[i]; render(`[data-slot="${i}"]`); return; }
+      if (d.lib) { if (sel.libSlot != null) { const r = E.equipSkill(b, d.lib, sel.libSlot); if (!r.ok) toast(r.why); sel.libSlot = null; } sel.lib = d.lib; render(`[data-lib="${d.lib}"]`); return; }
+      if ('libEquip' in d) { const r = E.equipSkill(b, sel.lib, sel.libSlot); if (!r.ok) toast(r.why); sel.libSlot = null; render(); return; }
+      if ('libRemove' in d) { E.unequipSkill(b, sel.lib); sel.libSlot = null; render(); return; }
+      if (d.velvet) { sel.velvet = d.velvet; render('[data-velvet-no]'); return; }
+      if ('velvetNo' in d) { sel.velvet = null; render(); return; }
+      if ('velvetOk' in d) { const who = sel.velvet, spent = who === 'solar' ? E.treeSpent(b) : E.ptreeSpent(b, who), cost = fee(who, spent); if (!spent || S.yen < cost) return; S.yen -= cost; if (who === 'solar') E.treeRespec(b); else E.ptreeRespec(b, who); sel.velvet = null; toast(`The Velvet Room rewrote ${who === 'solar' ? 'Haenim’s sun' : member(who).name + '’s tree'}: ${spent} points back`); shell(); }
+    }
+    function buy() {
+      if (sel.sk === 'solar') {
+        if (hState(sel.hn) === 'own') return;
+        const r = E.treeBuy(b, sel.hn, frags()); if (!r.ok) { toast(r.why); return; }
+        const n = E.treeNode(sel.hn); toast(r.form ? `${n.name}: ${D.personas[r.form].name} has awakened` : r.learned && r.learned.length ? `Haenim learned ${D.skills[r.learned[0]].name}` : `${n.name} unlocked`);
+      } else {
+        const mid = sel.sk; if (E.ptreeState(b, mid, sel.pn, rankOf(mid)) === 'own') return;
+        const r = E.ptreeBuy(b, mid, sel.pn, rankOf(mid)); if (!r.ok) { toast(r.why); return; }
+        if (kitOf(mid).pending.length) E.forgetSkill(b, mid, kitOf(mid).pending[0]);
+        toast(r.learned && r.learned.length ? `${member(mid).name} learned ${D.skills[r.learned[0]].name}` : `${member(mid).name}: unlocked`);
+      }
+      render(`[data-hn="${sel.sk === 'solar' ? sel.hn : sel.pn}"]`);
+    }
+    // Keys: the menu screen's (↑↓ Home End, Enter presses the entry) and a page's ([ ] / ←→ on the tabs).
+    function key(k) {
+      if (view === 'home') {
+        if (k === 'ArrowDown' || k === 'ArrowRight') { homeSelect(homeSel + 1, true); tell(); return true; }
+        if (k === 'ArrowUp' || k === 'ArrowLeft') { homeSelect(homeSel - 1, true); tell(); return true; }
+        if (k === 'Home' || k === 'End') { homeSelect(k === 'Home' ? 0 : GROUPS.length - 1, true); tell(); return true; }
+        if (k === 'Enter') { ov.querySelectorAll('[data-home]')[homeSel]?.click(); return true; }
+        if (k === 'Escape') { toast('The menu closes'); return true; }
+        return false;
+      }
+      if (k === '[' || k === ']') { const ks = (B.tabs || [tab]), i = ks.indexOf(tab); pickTab(ks[(i + (k === '[' ? -1 : 1) + ks.length) % ks.length]); return true; }
+      if (k === 'Escape') { if (sel.velvet) { sel.velvet = null; render(); } else toast('Back to the menu screen'); return true; }
+      return false;
+    }
+    document.addEventListener('keydown', e => {
+      if (e.target.closest && e.target.closest('.g-sunvp') && e.key.indexOf('Arrow') === 0) {
+        const orbit = sel.sk !== 'solar' ? W.FemcSun.orbit(sel.sk) : null, was = orbit ? sel.pn : sel.hn, to = W.FemcSun.move(was, e.key, orbit || undefined);
+        if (to !== was) { e.preventDefault(); if (orbit) sel.pn = to; else sel.hn = to; render(`[data-hn="${to}"]`); }
+        return;
+      }
+      if (key(e.key)) e.preventDefault();
+    });
+    W.addEventListener('message', e => {
+      const m = e.data || {}; if (e.source !== parent || !m.eq) return;
+      if (m.eq === 'dark') { S.slot = m.dark ? 'late' : 'evening'; W.FemcGame.S.slot = S.slot; shell(); }
+      else if (m.eq === 'sel' && view === 'home') homeSelect(m.i, false);
+      else if (m.eq === 'tab' && m.tab !== tab && BUILD[m.tab]) { tab = m.tab; sel.slot = null; render(); }
+      else if (m.eq === 'key') key(m.key);
+    });
+    shell();
+  }
+
   fill(); paint();
 })();
 </script>
