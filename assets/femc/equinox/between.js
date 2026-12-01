@@ -13,7 +13,7 @@
        autosave moves to a new part of the day (day or time-of-day changed), at most once every 8 seconds, and waits while a
        scene, rank-up, date card, fight or the save screen is up (dropped after 30 s). A pen signs a line of ink, "Signed" is
        stamped, bottom right; it never takes clicks or focus.
-   - femc-equinox.html (the title, equinox/title.js; load after title.js): while Continue is the chosen entry, a page torn out
+   - femc-equinox.html: TURNED OFF (Kat, Nov 30: too busy); the title page no longer loads this file. Was: while Continue is the chosen entry, a page torn out
      of the sign-out book sits above the menu: the autosave's date, where she left off (the sign-out book's rule, ledger.js
      where()), the time of day and 24-hour time, play time and level, when it was signed, and the last party she took down
      the Well (the battle save's party). Read straight from localStorage 'kg-femc-equinox' (the title page has no engine);
@@ -26,6 +26,8 @@
   if (/[?&]nobetween=1/.test((window.location && window.location.search) || '')) return;
   const W = window, CFG = W.FEMC_GAME_CONFIG;
   const TITLE = !CFG && document.querySelector('.eq-stage.f-title');
+  // Kat, Nov 30: no Continue card on the title ("it makes the screen too busy"); its code below is kept but never runs.
+  if (TITLE) return;
   if (!TITLE && (!CFG || CFG.id !== 'equinox')) return;
   const G = () => W.FemcGame;
   const reduced = W.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
