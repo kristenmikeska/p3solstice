@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Loading Run Mix</title>
+<!-- DESIGN MOCKUP ONLY (Nov 30 2026). Demo 140: Kat liked both halves of demo 125 (loading.html): "I love the tips with the
+     clock but also her running across the bar is so cute". Four ways to put Solar's run and the clock-and-tips together.
+     Art used as itself: both loading stills and Solar's Well run / walk frames. The tips are samples. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.72); }
+.word { position: absolute; z-index: 5; right: 3cqw; top: 3cqh; font: italic 900 5cqh/1 var(--loud); text-transform: uppercase; letter-spacing: .06em; text-shadow: .3cqh .3cqh 0 var(--crim); }
+.word i { font-style: normal; animation: dot 1.2s steps(1) infinite; } .word i:nth-child(2) { animation-delay: .2s; } .word i:nth-child(3) { animation-delay: .4s; }
+@keyframes dot { 50% { opacity: 0; } }
+.done { position: absolute; z-index: 9; left: 50%; top: 46%; transform: translate(-50%, -50%) skewX(-10deg); padding: 1.2cqh 3cqw; background: var(--bone); color: var(--ink); font: italic 900 5cqh/1 var(--loud); text-transform: uppercase; display: none; }
+.done.on { display: block; animation: pop .35s cubic-bezier(.2, 1.5, .4, 1); }
+@keyframes pop { from { transform: translate(-50%, -50%) skewX(-10deg) scale(1.8); opacity: 0; } }
+
+/* shared pieces */
+.track { position: absolute; z-index: 5; height: 1cqh; background: rgba(10, 3, 4, .75); transform: skewX(-20deg); }
+.track .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--red); }
+.runner { position: absolute; z-index: 7; width: 14cqh; height: 17.5cqh; margin-left: -7cqh; background: 50% 100% / contain no-repeat; filter: drop-shadow(0 .5cqh .4cqh rgba(0, 0, 0, .7)); }
+.dust { position: absolute; z-index: 6; width: 2cqh; height: 2cqh; border-radius: 50%; background: rgba(246, 239, 233, .4); animation: dust .6s ease-out forwards; }
+@keyframes dust { to { transform: translate(-3cqw, -2cqh) scale(2); opacity: 0; } }
+.clock { position: absolute; z-index: 6; border-radius: 50%; background: rgba(10, 3, 4, .85); border: .5cqh solid var(--bone); }
+.clock .face { position: absolute; inset: 0; border-radius: 50%; background: repeating-conic-gradient(from -1deg, var(--bone) 0 2deg, transparent 2deg 30deg); mask: radial-gradient(circle, transparent 78%, #000 79% 90%, transparent 91%); -webkit-mask: radial-gradient(circle, transparent 78%, #000 79% 90%, transparent 91%); opacity: .7; }
+.clock .arc { position: absolute; inset: -18%; border-radius: 50%; background: conic-gradient(var(--red) var(--p, 0%), transparent var(--p, 0%)); mask: radial-gradient(circle, transparent 62%, #000 63%); -webkit-mask: radial-gradient(circle, transparent 62%, #000 63%); }
+.clock .hand { position: absolute; left: 50%; top: 50%; width: 5%; height: 40%; margin-left: -2.5%; background: var(--red2); transform-origin: 50% 100%; translate: 0 -100%; transition: rotate .12s cubic-bezier(.3, 1.8, .5, 1); }
+.clock .pin { position: absolute; left: 50%; top: 50%; width: 12%; height: 12%; margin: -6%; border-radius: 50%; background: var(--red); }
+.tip { position: absolute; z-index: 6; padding: 1.3cqh 1.8cqw; background: rgba(10, 3, 4, .88); border-left: .5cqh solid var(--red); font: 500 2.3cqh/1.4 var(--body); transition: opacity .3s, transform .3s; }
+.tip b { display: block; font: italic 900 1.7cqh/1 var(--loud); letter-spacing: .3em; color: var(--red2); text-transform: uppercase; margin-bottom: .4cqh; }
+.tip.swap { opacity: 0; transform: translateY(1cqh); }
+
+/* A · race the clock: the clock is the finish line at the end of her bar */
+.A .track { left: 4cqw; right: 17cqw; bottom: 6cqh; }
+.A .clock { right: 3cqw; bottom: 1.5cqh; width: 13cqh; height: 13cqh; }
+.A .tip { left: 4cqw; max-width: 46cqw; top: 16cqh; }
+
+/* B · the clock treadmill: she runs on top of the clock and the dial turns under her feet */
+.B .clock { left: 5cqw; bottom: -7cqh; width: 34cqh; height: 34cqh; }
+.B .clock .spin { position: absolute; inset: 0; border-radius: 50%; }
+.B .runner { bottom: 26.4cqh; left: calc(5cqw + 17cqh); }
+.B .tip { left: calc(5cqw + 40cqh); right: 4cqw; bottom: 8cqh; }
+.B .tip .bar { display: block; height: .5cqh; margin-top: 1cqh; background: rgba(246, 239, 233, .15); }
+.B .tip .bar i { display: block; height: 100%; width: var(--p, 0%); background: var(--red); }
+
+/* C · signposts: posts along her road; each one she passes flips up a tip; a small clock in the corner keeps time */
+.C .track { left: 4cqw; right: 4cqw; bottom: 6cqh; }
+.C .post { position: absolute; z-index: 5; bottom: 6.6cqh; width: .5cqh; height: 7cqh; margin-left: -.25cqh; background: var(--bone); }
+.C .post::before { content: ""; position: absolute; left: -.9cqh; top: -.6cqh; width: 2.3cqh; height: 2.3cqh; background: var(--red); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.C .post.lit::before { background: var(--bone); }
+.C .tip { bottom: 15cqh; max-width: 34cqw; transform-origin: 0 100%; }
+.C .tip.swap { transform: rotateX(80deg); opacity: 0; }
+.C .tip::after { content: ""; position: absolute; left: 1cqw; bottom: -1.4cqh; border: .7cqh solid transparent; border-top-color: var(--red); border-left-color: var(--red); }
+.C .clock { right: 3cqw; top: 11cqh; width: 9cqh; height: 9cqh; }
+
+/* D · tip in tow: she pulls the tip behind her on a red thread, like a banner; the clock ticks where she started */
+.D .track { left: 4cqw; right: 4cqw; bottom: 6cqh; }
+.D .clock { left: 3cqw; top: 11cqh; width: 11cqh; height: 11cqh; }
+.D .tow { position: absolute; z-index: 6; bottom: 13cqh; height: 0; }
+.D .tow svg { position: absolute; right: 0; bottom: -1cqh; width: 9cqw; height: 6cqh; overflow: visible; }
+.D .tip { position: absolute; right: 8cqw; bottom: -2cqh; width: 30cqw; transform: skewX(-6deg) rotate(-2deg); border-left: 0; border-right: .5cqh solid var(--red); animation: flap .7s ease-in-out infinite alternate; transform-origin: 100% 50%; }
+.D .tip.swap { opacity: 0; transform: skewX(-6deg) rotateY(80deg); }
+@keyframes flap { to { transform: skewX(-6deg) rotate(1.5deg) translateY(-.4cqh); } }
+
+@media (prefers-reduced-motion: reduce) { .D .tip { animation: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 140 · animation</span>
+  <h1>Loading run <span>mix</span></h1>
+  <p>Demo 125's two halves together: Solar running across the bar, and the clock with tips. Four ways to put them on one screen.</p>
+</header>
+<main class="wrap">
+  <div class="frame A" id="F">
+    <img class="bg" alt="" id="bg" src="../../assets/femc/equinox/art/loading-between.webp">
+    <div class="word">Now loading<i>.</i><i>.</i><i>.</i></div>
+    <div id="stage"></div>
+    <span class="done" id="done">Ready</span>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cL"><span class="lbl">Look</span>
+    <button type="button" data-v="A" aria-pressed="true">A · Race the clock</button><button type="button" data-v="B" aria-pressed="false">B · Clock treadmill</button><button type="button" data-v="C" aria-pressed="false">C · Signposts</button><button type="button" data-v="D" aria-pressed="false">D · Tip in tow</button></div>
+  <div class="ctrl" id="cS"><span class="lbl">Still</span>
+    <button type="button" data-v="loading-between" aria-pressed="true">Between</button><button type="button" data-v="loading-well" aria-pressed="false">The Well</button>
+    <button type="button" id="again" style="margin-left:12px">Load again</button></div>
+  <div class="ctrl" id="cR"><span class="lbl">Runner</span>
+    <button type="button" data-v="solar" aria-pressed="true">Solar</button><button type="button" data-v="friend" aria-pressed="false">Sometimes a friend</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <ul>
+      <li><b class="opt">A</b><strong>Race the clock.</strong> The clock is the finish line at the end of her bar. She runs toward it, its red arc fills as she goes and the hand ticks each second; the tips change above.</li>
+      <li><b class="opt">B</b><strong>Clock treadmill.</strong> She runs in place on top of a big clock, and the dial turns under her feet like a wheel; the tips sit beside her with a thin progress line.</li>
+      <li><b class="opt">C</b><strong>Signposts.</strong> Little posts stand along her road. Each one she passes flips up a new tip, and a small clock in the corner keeps time.</li>
+      <li><b class="opt">D</b><strong>Tip in tow.</strong> She pulls the tip behind her on a red thread like a little banner; it flips over to the next tip as she runs. The clock ticks where she started.</li>
+    </ul>
+    <p>If the load stalls, she slows to a walk and the clock keeps ticking, so it never looks frozen.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art: none needed.</strong> Solar's Well run and walk frames are already in the game, and so are the party's (Haechan, Jungwon, Minji, Yunjin, Hanni, Hyein, Jihoon and S.E.E.S.), so "Sometimes a friend" works today: about one load in four, someone from the party runs instead. Optional: a cuter chibi run sheet just for the loading screen.</p>
+    <p><strong>Code: small.</strong> It replaces the walk and tarot tip on the fight loading screen that's in the game now (the one before the Well, full moons and story fights). Tips are the game's own, as now.</p>
+    <p class="ask"><strong>Questions for Kat:</strong> Which one (or a mix)? Keep the slow walk for the Well's own loads (it's creepier down there) and the run for everything else, or the run everywhere?</p>
+  </div>
+</section>
+<script>
+(function () {
+  var stage = document.getElementById('stage'), bg = document.getElementById('bg'), done = document.getElementById('done'), F = document.getElementById('F');
+  var RM = matchMedia('(prefers-reduced-motion: reduce)'), look = 'A', raf, run = 0, timers = [];
+  var WD = '../../assets/femc/equinox/art/walk/', W = WD + 'solar-', who = 'solar';
+  var FRIENDS = ['haechan', 'jungwon', 'minji', 'yunjin', 'hanni', 'hyein', 'jihoon', 'akihiko', 'yukari', 'junpei', 'mitsuru', 'aigis', 'shinjiro'];
+  var TIPS = ['Shadows that see you first get the first move. Keep to the dark side of the hall.', 'Tired? One night of rest clears it. The Well will still be there.', 'Kindness 15 heals the party a little after every fight in the Well.', 'A friend who\'s free shows on the phone\'s Who\'s free app.', 'Gifts go further when you know what they like. Check their contact card.'];
+  var CLOCK = '<div class="clock" id="ck"><i class="arc"></i><i class="spin" id="sp"><i class="face"></i></i><i class="hand" id="hd"></i><b class="pin"></b></div>';
+  function tipHtml(i, extra) { return '<b>Tip</b><span>' + TIPS[i % TIPS.length] + '</span>' + (extra || ''); }
+  function swapTip(tp, i) { tp.classList.add('swap'); timers.push(setTimeout(function () { tp.querySelector('span').textContent = TIPS[i % TIPS.length]; tp.classList.remove('swap'); }, 300)); }
+  function prog(k) { return k < .45 ? k : k < .62 ? .45 + (k - .45) * .25 : .4925 + (k - .62) * (1 - .4925) / .38; } // a stall in the middle
+  function go() {
+    cancelAnimationFrame(raf); timers.forEach(clearTimeout); timers = []; var r = ++run; done.classList.remove('on');
+    F.className = 'frame ' + look;
+    W = WD + (who === 'friend' ? FRIENDS[Math.floor(Math.random() * FRIENDS.length)] : 'solar') + '-';
+    var t0 = performance.now(), dur = RM.matches ? 300 : 6200, ti = 0, lastTip = t0, lastDust = 0;
+    var html = '';
+    if (look === 'A') html = '<div class="track"><i class="fill" id="fill"></i></div>' + CLOCK + '<div class="tip" id="tp">' + tipHtml(0) + '</div><i class="runner" id="rn"></i>';
+    if (look === 'B') html = CLOCK + '<i class="runner" id="rn"></i><div class="tip" id="tp">' + tipHtml(0, '<i class="bar"><i id="bar"></i></i>') + '</div>';
+    if (look === 'C') html = '<div class="track"><i class="fill" id="fill"></i></div>' + [20, 42, 64, 86].map(function (x, i) { return '<i class="post" data-x="' + x + '" style="left:' + (4 + x * .92) + 'cqw"></i>'; }).join('') + CLOCK + '<div class="tip swap" id="tp">' + tipHtml(0) + '</div><i class="runner" id="rn"></i>';
+    if (look === 'D') html = '<div class="track"><i class="fill" id="fill"></i></div>' + CLOCK + '<div class="tow" id="tow"><svg viewBox="0 0 90 60" preserveAspectRatio="none"><path d="M90 52 C 60 40, 30 58, 0 30" fill="none" stroke="#d7102c" stroke-width="2"/></svg><div class="tip" id="tp">' + tipHtml(0) + '</div></div><i class="runner" id="rn"></i>';
+    stage.innerHTML = html;
+    var $ = function (id) { return document.getElementById(id); };
+    var fill = $('fill'), rn = $('rn'), ck = $('ck'), hd = $('hd'), sp = $('sp'), tp = $('tp'), bar = $('bar'), tow = $('tow');
+    var posts = [].slice.call(stage.querySelectorAll('.post')), passed = -1;
+    (function step(t) {
+      if (r !== run) return;
+      var k = Math.min(1, (t - t0) / dur), p = prog(k), slow = k > .45 && k < .62;
+      var frame = 'url(' + W + (slow ? 'walk-' : 'run-') + (Math.floor(t / (slow ? 130 : 80)) % 6) + '.webp)';
+      rn.style.backgroundImage = frame;
+      ck.style.setProperty('--p', p * 100 + '%');
+      hd.style.rotate = Math.floor((t - t0) / 1000) * 30 + 'deg';
+      if (fill) fill.style.width = p * 100 + '%';
+      var x;
+      if (look === 'A') { x = 4 + p * 77; rn.style.left = x + 'cqw'; rn.style.bottom = '6.6cqh'; }
+      if (look === 'C' || look === 'D') { x = 4 + p * 92; rn.style.left = x + 'cqw'; rn.style.bottom = '6.6cqh'; }
+      if (look === 'B') { sp.style.rotate = -(t - t0) / (slow ? 40 : 14) + 'deg'; bar.style.setProperty('--p', p * 100 + '%'); }
+      if (look === 'D') tow.style.left = (x - 3) + 'cqw';
+      if ((look === 'A' || look === 'C' || look === 'D') && !slow && t - lastDust > 260 && !RM.matches) {
+        lastDust = t; var d = document.createElement('i'); d.className = 'dust'; d.style.left = (x - 2) + 'cqw'; d.style.bottom = '6.6cqh'; stage.appendChild(d); setTimeout(function () { d.remove(); }, 600);
+      }
+      if (look === 'C') {
+        posts.forEach(function (po, i) { if (i > passed && p * 100 >= +po.dataset.x) { passed = i; po.classList.add('lit'); tp.style.left = (4 + (+po.dataset.x) * .92 - 1) + 'cqw'; if (i === 0) { tp.classList.remove('swap'); } else swapTip(tp, i); } });
+      } else if (t - lastTip > 2600) { lastTip = t; ti += 1; swapTip(tp, ti); }
+      if (k < 1) raf = requestAnimationFrame(step); else done.classList.add('on');
+    })(t0);
+  }
+  function group(id, set) { var g = document.getElementById(id); g.addEventListener('click', function (e) { var b = e.target.closest('button[data-v]'); if (!b) return; g.querySelectorAll('button[data-v]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); set(b.dataset.v); go(); }); }
+  group('cL', function (v) { look = v; }); group('cS', function (v) { bg.src = '../../assets/femc/equinox/art/' + v + '.webp'; });
+  group('cR', function (v) { who = v; });
+  document.getElementById('again').onclick = go;
+  go();
+})();
+</script>
+</body>
+</html>
