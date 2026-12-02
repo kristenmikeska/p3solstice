@@ -253,6 +253,19 @@
 .p3 .sink.art .wave { display: block; filter: url(#hairwave); -webkit-mask: var(--hairm) 0 0 / 100% 100% no-repeat; mask: var(--hairm) 0 0 / 100% 100% no-repeat; }
 .p3 .sink.art .still { -webkit-mask: linear-gradient(#000, #000), var(--hairm) 0 0 / 100% 100% no-repeat; -webkit-mask-composite: xor; mask: linear-gradient(#000, #000), var(--hairm) 0 0 / 100% 100% no-repeat; mask-composite: exclude; }
 .p3 .sink { --hairm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='2.5'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath d='M-5 -5H37L34 12L30 30L27 55L20 76L-5 80Z'/%3E%3Cpath d='M63 -5H105V74H86L78 52L73 34L67 16Z'/%3E%3Cpath d='M37 -5H63L62 5H38Z'/%3E%3C/g%3E%3C/svg%3E"); }
+/* Dec 2 (Kat: blend her into the water like P3R). P3R paints its hero in the water's own colours (white, cyan, the sea's blue in
+   the shadows) and lets the far side of her dissolve into the sea. Same here in the Well's red: an SVG tone map (#sinktone)
+   turns her darks into the water's oxblood, her middles red and her lights bone, so her dark lines melt into the water; a soft
+   mask fades her body out toward the upper right; and the light from the surface ripples across her. Off: her own colours. */
+.p3 .sinkwrap { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.frame.blend .p3 .sinkwrap { -webkit-mask: linear-gradient(118deg, #000 34%, rgba(0, 0, 0, .55) 52%, transparent 72%); mask: linear-gradient(118deg, #000 34%, rgba(0, 0, 0, .55) 52%, transparent 72%); }
+.frame.blend .p3 .sink .rot { filter: url(#sinktone); }
+.p3 .sinkwrap::after { content: ""; position: absolute; inset: 0; z-index: 6; opacity: 0; pointer-events: none; transition: opacity .4s;
+  background: radial-gradient(ellipse 60% 40% at 30% 0%, rgba(246, 230, 226, .22), transparent 70%), repeating-linear-gradient(104deg, transparent 0 6cqw, rgba(246, 230, 226, .07) 6cqw 7.5cqw, transparent 7.5cqw 13cqw);
+  mix-blend-mode: screen; animation: rays 9s ease-in-out infinite alternate; }
+.frame.blend .p3 .sinkwrap::after { opacity: 1; }
+@keyframes rays { to { background-position: 0 0, 6cqw 0; } }
+@media (prefers-reduced-motion: reduce) { .p3 .sinkwrap::after { animation: none; } }
 /* Kat's eight drawn frames (Dec 2): one shows at a time, cross-fading; they replace the code-made hair sway and blink */
 .p3 .sink.art.frames img.fr { opacity: 0; transition: none; } /* (more specific than .p3 .sink.art img, which set every frame to 1) */
 .p3 .sink.art.frames img.fr.prev { opacity: 1; z-index: 1; }   /* slow dissolves, underwater: the last frame stays solid underneath... */
@@ -312,7 +325,7 @@
       <div data-splash></div>
       <div class="bubs" data-bubs></div>
       <div class="vmenu" aria-hidden="true">MENU</div>
-      <div class="sink at" style="--x:var(--sx);--y:var(--sy)" data-sink><div class="bob"><div class="rot"><i class="glow"></i><img class="still" alt=""><img class="wave" alt=""><img class="blink" alt=""><i class="tint"></i></div></div></div>
+      <div class="sinkwrap"><div class="sink at" style="--x:var(--sx);--y:var(--sy)" data-sink><div class="bob"><div class="rot"><i class="glow"></i><img class="still" alt=""><img class="wave" alt=""><img class="blink" alt=""><i class="tint"></i></div></div></div></div>
       <div class="shard3" data-shards></div>
       <div class="plist" data-plist></div>
       <div class="wal"><b>¥12,480</b><small>current wallet</small></div>
@@ -328,9 +341,15 @@
     <button type="button" data-l="p3" aria-pressed="true">P3 (picked)</button><button type="button" data-l="p5" aria-pressed="false" hidden>P5</button><button type="button" data-l="x" aria-pressed="false">In the game</button></div>
   <div class="ctrl" id="time"><span class="lbl">When</span><button type="button" data-t="day" aria-pressed="true">Evening</button><button type="button" data-t="dark" aria-pressed="false">Dark Hour</button>
     <span class="lbl" style="margin-left:12px">Menu</span><button type="button" data-oc="1">Close / open</button><button type="button" data-again="1">Play again</button>
+    <span class="lbl" style="margin-left:12px">Blend</span><button type="button" id="blend" aria-pressed="true">Into the water</button>
     <span class="lbl" style="margin-left:12px" hidden>P5 panel</span><button type="button" data-pat="pattern" aria-pressed="true">1</button><button type="button" data-pat="pattern-2" aria-pressed="false">2</button><button type="button" data-pat="gothic" aria-pressed="false">3 (drawn)</button></div>
 </main>
 <!-- Dec 2: the water sway for Solar's hair (P3): slow noise that drifts, bending the hair a little -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="sinktone" color-interpolation-filters="sRGB">
+  <!-- her brightness, then a gradient map: dark = the Well's water (oxblood), middle = blood red, light = bone -->
+  <feColorMatrix type="matrix" values=".3 .59 .11 0 0  .3 .59 .11 0 0  .3 .59 .11 0 0  0 0 0 1 0"/>
+  <feComponentTransfer><feFuncR type="table" tableValues=".16 .38 .72 .89 .97"/><feFuncG type="table" tableValues=".02 .03 .09 .62 .92"/><feFuncB type="table" tableValues=".035 .07 .15 .6 .9"/></feComponentTransfer>
+</filter></svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hairwave" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
   <feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="2" seed="7" result="n"><animate attributeName="baseFrequency" dur="7s" values="0.004 0.009;0.0052 0.0115;0.004 0.009" repeatCount="indefinite"/></feTurbulence>
   <feOffset in="n" result="m"><animate attributeName="dy" dur="5s" values="0;30;0" repeatCount="indefinite"/><animate attributeName="dx" dur="6.5s" values="0;-24;0" repeatCount="indefinite"/></feOffset>
@@ -1160,6 +1179,9 @@
     shell();
   }
 
+  // Dec 2: Blend (her into the water, P3R style) on by default; the button compares it with her own colours
+  F.classList.add('blend');
+  document.getElementById('blend').addEventListener('click', function () { var on = F.classList.toggle('blend'); this.setAttribute('aria-pressed', on); this.textContent = on ? 'Into the water' : 'Her own colours'; });
   fill(); paint(); play();
 })();
 </script>
