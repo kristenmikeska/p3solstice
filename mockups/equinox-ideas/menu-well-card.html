@@ -234,6 +234,29 @@
   .c .arch, .c .crack { left: 40cqw; width: 58cqw; height: 54cqh; } .c .fig { left: 44cqw; height: 54cqh; bottom: auto; top: 8cqh; } .c .rope { left: 69cqw; }
   .c .knots { top: 24cqh; width: 40cqw; }
 }
+
+/* Dec 2: Kat's layout editor for A (like the Boutique's): move, resize, turn and layer every piece. Each piece gets the
+   individual translate / rotate / scale properties (they stack before its own transform), in cqw / cqh so it holds on any size. */
+.a .cc::before { translate: var(--pin-x, 0) var(--pin-y, 0); rotate: var(--pin-r, 0deg); scale: var(--pin-s, 1); }
+.frame.editing .look.a [data-pc] { cursor: grab; }
+.frame.editing .look.a .pc-on { outline: .3cqh dashed var(--bone); outline-offset: .3cqh; }
+.frame.editing .look.a .cc.pc-pin::before { outline: .3cqh dashed var(--bone); outline-offset: .3cqh; }
+.frame.editing.dragging .look.a [data-pc] { cursor: grabbing; }
+.ed { display: none; margin: 12px 0 0; padding: 14px 16px; background: var(--deep); border: 1px solid var(--clot); }
+.ed.on { display: block; }
+.ed .ed-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.ed .ed-list button, .ed .ed-btns button { padding: 7px 11px 6px; background: var(--ink); border: 1px solid var(--clot); color: var(--bone); font: italic 800 13px/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+.ed .ed-list button[aria-pressed="true"], .ed .ed-btns button:hover, .ed .ed-list button:hover { background: var(--red); color: var(--ink); border-color: var(--red); }
+.ed .ed-sl { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px 18px; margin-bottom: 12px; }
+.ed label { display: grid; grid-template-columns: 82px 1fr 54px; align-items: center; gap: 8px; font: 600 13px/1 var(--body); color: var(--ash); }
+.ed input[type=range] { width: 100%; accent-color: #d7102c; }
+.ed output { font: 600 13px/1 var(--body); color: var(--bone); text-align: right; font-variant-numeric: tabular-nums; }
+.ed .ed-btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.ed .ed-tip { margin: 10px 0 0; font: 500 13px/1.45 var(--body); color: var(--ash); }
+.ed .ed-tip b { color: var(--bone); }
+.ed .ed-msg { margin-left: 6px; font: 600 13px/1 var(--body); color: var(--bone); }
+.ed textarea { display: none; width: 100%; height: 90px; margin-top: 10px; background: var(--ink); color: var(--bone); border: 1px solid var(--clot); font: 12px/1.4 ui-monospace, monospace; }
+.ed textarea.on { display: block; }
 </style>
 </head>
 <body>
@@ -305,6 +328,14 @@
   <div class="ctrl" id="looks"><span class="lbl">Take</span>
     <button type="button" data-l="a" aria-pressed="true">A · Red thread</button><button type="button" data-l="b" aria-pressed="false">B · Stopped clock</button><button type="button" data-l="c" aria-pressed="false">C · Gothic window</button><button type="button" data-l="x" aria-pressed="false">In the game</button></div>
   <div class="ctrl"><span class="lbl">Try</span><button type="button" id="go">Enter the Well</button><button type="button" id="warp">Teleport</button></div>
+  <div class="ctrl"><span class="lbl">Fix it</span><button type="button" id="edit" aria-pressed="false">Edit layout (A)</button></div>
+  <div class="ed" id="ed" aria-label="Layout editor">
+    <div class="ed-list" id="edList"></div>
+    <div class="ed-sl" id="edSl"></div>
+    <div class="ed-btns"><button type="button" data-ed="back">Send back</button><button type="button" data-ed="front">Bring forward</button><button type="button" data-ed="undo">Undo</button><button type="button" data-ed="reset">Reset piece</button><button type="button" data-ed="resetall">Reset all</button><button type="button" data-ed="copy">Copy for Claude</button><span class="ed-msg" id="edMsg"></span></div>
+    <textarea id="edOut" readonly></textarea>
+    <p class="ed-tip"><b>Click</b> a piece on the screen (or its name above), then <b>drag</b> to move it. <b>Scroll</b> to resize, <b>Shift + scroll</b> to turn. Keys: <b>arrows</b> nudge (hold Shift for bigger steps), <b>+ / −</b> size, <b>[ / ]</b> turn, <b>Cmd+Z</b> undo, <b>Esc</b> lets go. The pin and the backdrop's cracks are easiest to pick from the list. Your changes save in this browser by themselves; when you're happy, press <b>Copy for Claude</b> and paste it to me.</p>
+  </div>
 </main>
 <section class="notes">
   <div>
@@ -518,6 +549,160 @@
   }
 
   fill(); paint();
+})();
+</script>
+<script>
+/* Dec 2: Kat's layout editor for take A ("like the banner art for Solstice"). Each piece: { x, y } offset in cqw / cqh,
+   s size, r turn in degrees, z layer. LAYOUT is the one Kat sent (baked in); her browser's saved copy wins while she edits.
+   Copy for Claude gives the JSON to paste back here. */
+(function () {
+  var LAYOUT = {};
+  var KEY = 'kg-eqx-hub162-layout';
+  var F = document.getElementById('F'), A = F.querySelector('.look.a'), ED = document.getElementById('ed');
+  var PIECES = [
+    ['top', 'Top line', '.title .k'], ['word', 'THE WELL', '.title .htitle, .title .ransom'], ['sub', 'Tonight’s descent', '.title .sub'],
+    ['title', 'Whole title', '.title'], ['plates', 'Commands', '.plates'], ['card', 'Card', '.cc'], ['pin', 'Pin', null],
+    ['solar', 'Solar', '.fig'], ['navl', 'Fuuka line', '.navl'], ['tools', 'Help / Settings', '.tools'],
+    ['cracks', 'Cracks', '.hart .hcr'], ['backdrop', 'Backdrop', '.hart']
+  ];
+  var CLICK_ORDER = ['top', 'word', 'sub', 'plates', 'navl', 'tools', 'card', 'solar', 'cracks', 'backdrop'];
+  var el = {}, base = {}, L = {}, cur = null, on = false, undo = [];
+  PIECES.forEach(function (p) {
+    if (!p[2]) return;
+    var n = null; p[2].split(', ').some(function (q) { n = A.querySelector(q); return n; }); if (!n) return; // first that exists (your THE WELL before the drawn letters)
+    el[p[0]] = n; n.setAttribute('data-pc', p[0]);
+    base[p[0]] = parseInt(getComputedStyle(n).zIndex, 10); if (isNaN(base[p[0]])) base[p[0]] = 0;
+  });
+  if (el.card) el.pin = el.card;
+  var get = function (id) { return L[id] || (L[id] = { x: 0, y: 0, s: 1, r: 0 }); };
+  var r2 = function (v) { return Math.round(v * 100) / 100; };
+  function paintPiece(id) {
+    var n = el[id], v = L[id]; if (!n) return;
+    if (id === 'pin') {
+      ['x', 'y', 'r', 's'].forEach(function (k) { n.style.removeProperty('--pin-' + k); });
+      if (v) { n.style.setProperty('--pin-x', v.x + 'cqw'); n.style.setProperty('--pin-y', v.y + 'cqh'); n.style.setProperty('--pin-r', v.r + 'deg'); n.style.setProperty('--pin-s', v.s); }
+      return;
+    }
+    n.style.translate = v && (v.x || v.y) ? v.x + 'cqw ' + v.y + 'cqh' : '';
+    n.style.rotate = v && v.r ? v.r + 'deg' : '';
+    n.style.scale = v && v.s !== 1 ? String(v.s) : '';
+    n.style.zIndex = v && v.z != null ? v.z : '';
+  }
+  function paintAll() { Object.keys(el).forEach(paintPiece); }
+  function clean() { // drop untouched pieces so the JSON stays short
+    var out = {};
+    Object.keys(L).forEach(function (id) { var v = L[id]; if (v.x || v.y || v.r || v.s !== 1 || v.z != null) { out[id] = { x: r2(v.x), y: r2(v.y), s: r2(v.s * 100) / 100 === v.s ? v.s : Math.round(v.s * 1000) / 1000, r: r2(v.r) }; if (v.z != null) out[id].z = v.z; } });
+    return out;
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(clean())); } catch (e) {} }
+  function load() {
+    var saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+    var src = saved && Object.keys(saved).length ? saved : LAYOUT;
+    L = JSON.parse(JSON.stringify(src || {}));
+    Object.keys(L).forEach(function (id) { var v = L[id]; v.x = v.x || 0; v.y = v.y || 0; v.r = v.r || 0; v.s = v.s == null ? 1 : v.s; });
+  }
+  var snapT = 0;
+  function snap(force) { var t = Date.now(); if (!force && t - snapT < 500) { snapT = t; return; } snapT = t; undo.push(JSON.stringify(L)); if (undo.length > 80) undo.shift(); }
+  function changed(id) { paintPiece(id); save(); readout(); }
+
+  /* The panel: the piece list, sliders, buttons */
+  var list = document.getElementById('edList'), sl = document.getElementById('edSl'), msg = document.getElementById('edMsg'), out = document.getElementById('edOut');
+  list.innerHTML = PIECES.filter(function (p) { return el[p[0]]; }).map(function (p) { return '<button type="button" data-pk="' + p[0] + '" aria-pressed="false">' + p[1] + '</button>'; }).join('');
+  var SL = [['x', 'Left / right', -60, 60, .1, 'cqw'], ['y', 'Up / down', -60, 60, .1, 'cqh'], ['s', 'Size', .2, 3, .01, '×'], ['r', 'Turn', -180, 180, .5, '°']];
+  sl.innerHTML = SL.map(function (q) { return '<label>' + q[1] + '<input type="range" data-k="' + q[0] + '" min="' + q[2] + '" max="' + q[3] + '" step="' + q[4] + '"><output data-o="' + q[0] + '"></output></label>'; }).join('');
+  function readout() {
+    var v = cur ? get(cur) : { x: 0, y: 0, s: 1, r: 0 };
+    SL.forEach(function (q) {
+      var inp = sl.querySelector('[data-k="' + q[0] + '"]'); inp.disabled = !cur; inp.value = v[q[0]];
+      sl.querySelector('[data-o="' + q[0] + '"]').textContent = q[0] === 's' ? Math.round(v.s * 100) + '%' : r2(v[q[0]]) + (q[0] === 'r' ? '°' : '');
+    });
+  }
+  sl.addEventListener('pointerdown', function () { snap(true); });
+  sl.addEventListener('input', function (e) { var k = e.target.dataset.k; if (!cur || !k) return; get(cur)[k] = +e.target.value; changed(cur); });
+  function pick(id) {
+    cur = id;
+    A.querySelectorAll('.pc-on').forEach(function (n) { n.classList.remove('pc-on'); });
+    if (el.card) el.card.classList.remove('pc-pin');
+    if (id === 'pin') el.card.classList.add('pc-pin'); else if (id && el[id]) el[id].classList.add('pc-on');
+    list.querySelectorAll('[data-pk]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.pk === id); });
+    readout();
+  }
+  list.addEventListener('click', function (e) { var b = e.target.closest('[data-pk]'); if (b) pick(b.dataset.pk); });
+  function say(t) { msg.textContent = t; clearTimeout(say.t); say.t = setTimeout(function () { msg.textContent = ''; }, 2600); }
+  ED.querySelector('.ed-btns').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-ed]'); if (!b) return; var k = b.dataset.ed;
+    if (k === 'undo') { doUndo(); return; }
+    if (k === 'copy') {
+      var txt = '162 layout: ' + JSON.stringify(clean());
+      out.value = txt; out.classList.add('on');
+      var done = function () { say('Copied. Paste it to me in chat.'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () { out.select(); say('Press Cmd+C to copy the text below.'); });
+      else { out.select(); say('Press Cmd+C to copy the text below.'); }
+      return;
+    }
+    if (k === 'resetall') { if (!confirm('Put every piece back where it started?')) return; snap(true); L = {}; paintAll(); save(); readout(); say('All back to the start.'); return; }
+    if (!cur) { say('Pick a piece first.'); return; }
+    snap(true);
+    if (k === 'reset') { delete L[cur]; paintPiece(cur); save(); readout(); return; }
+    if (cur === 'pin') { say('The pin rides on the card: move the card behind it.'); return; }
+    var v = get(cur), z = v.z != null ? v.z : base[cur];
+    v.z = z + (k === 'front' ? 1 : -1); changed(cur); say('Layer ' + v.z);
+  });
+  function doUndo() { if (!undo.length) { say('Nothing to undo.'); return; } L = JSON.parse(undo.pop()); paintAll(); save(); readout(); }
+
+  /* On the screen: click picks, drag moves, scroll resizes, Shift + scroll turns */
+  function hit(t) { for (var i = 0; i < CLICK_ORDER.length; i++) { var n = el[CLICK_ORDER[i]]; if (n && (n === t || n.contains(t))) return CLICK_ORDER[i]; } return null; }
+  var drag = null;
+  F.addEventListener('pointerdown', function (e) {
+    if (!on) return;
+    var id = hit(e.target); if (!id) return;
+    e.preventDefault(); e.stopPropagation();
+    if (cur !== 'pin' || id !== 'card') pick(id);
+    snap(true);
+    var v = get(cur); drag = { x: e.clientX, y: e.clientY, vx: v.x, vy: v.y, w: F.clientWidth, h: F.clientHeight };
+    F.classList.add('dragging'); try { F.setPointerCapture(e.pointerId); } catch (er) {}
+  }, true);
+  F.addEventListener('pointermove', function (e) {
+    if (!drag || !cur) return; var v = get(cur);
+    v.x = r2(drag.vx + (e.clientX - drag.x) / drag.w * 100); v.y = r2(drag.vy + (e.clientY - drag.y) / drag.h * 100); changed(cur);
+  });
+  var endDrag = function () { drag = null; F.classList.remove('dragging'); };
+  F.addEventListener('pointerup', endDrag); F.addEventListener('pointercancel', endDrag);
+  ['click', 'pointerover'].forEach(function (t) { F.addEventListener(t, function (e) { if (on) { e.stopPropagation(); if (t === 'click') e.preventDefault(); } }, true); });
+  F.addEventListener('wheel', function (e) {
+    if (!on || !cur) return; e.preventDefault(); snap();
+    var v = get(cur), d = e.deltaY || e.deltaX;
+    if (e.shiftKey || e.altKey) v.r = r2(v.r + (d > 0 ? 1 : -1)); else v.s = Math.max(.1, Math.round(v.s * (d > 0 ? .97 : 1.03) * 1000) / 1000);
+    changed(cur);
+  }, { passive: false });
+  document.addEventListener('keydown', function (e) {
+    if (!on) return;
+    if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName) && e.target.type !== 'range') return;
+    if ((e.metaKey || e.ctrlKey) && (e.key === 'z' || e.key === 'Z')) { e.preventDefault(); doUndo(); return; }
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); pick(null); return; }
+    if (!cur) return;
+    var v = get(cur), st = e.shiftKey ? 2 : .2, hit2 = true;
+    switch (e.key) {
+      case 'ArrowLeft': v.x = r2(v.x - st); break; case 'ArrowRight': v.x = r2(v.x + st); break;
+      case 'ArrowUp': v.y = r2(v.y - st); break; case 'ArrowDown': v.y = r2(v.y + st); break;
+      case '+': case '=': v.s = Math.round(v.s * 1.02 * 1000) / 1000; break; case '-': case '_': v.s = Math.round(v.s / 1.02 * 1000) / 1000; break;
+      case '[': v.r = r2(v.r - (e.shiftKey ? 5 : .5)); break; case ']': v.r = r2(v.r + (e.shiftKey ? 5 : .5)); break;
+      case '{': v.r = r2(v.r - 5); break; case '}': v.r = r2(v.r + 5); break;
+      default: hit2 = false;
+    }
+    if (hit2) { e.preventDefault(); e.stopPropagation(); snap(); changed(cur); }
+  }, true);
+
+  var btn = document.getElementById('edit');
+  btn.addEventListener('click', function () {
+    on = !on; btn.setAttribute('aria-pressed', on); ED.classList.toggle('on', on); F.classList.toggle('editing', on);
+    if (on) { var a = document.querySelector('#looks [data-l="a"]'); if (F.getAttribute('data-look') !== 'a' && a) a.click(); F.focus({ preventScroll: true }); }
+    else pick(null);
+    btn.textContent = on ? 'Done editing' : 'Edit layout (A)';
+  });
+  load(); paintAll(); readout();
+  window.__hub162 = { layout: function () { return clean(); } };
 })();
 </script>
 </body>
