@@ -266,6 +266,15 @@
 .frame.blend .p3 .sinkwrap::after { opacity: 1; }
 @keyframes rays { to { background-position: 0 0, 6cqw 0; } }
 @media (prefers-reduced-motion: reduce) { .p3 .sinkwrap::after { animation: none; } }
+/* Dec 2 (Kat: the words were see-through, touching, and the hover was a messy white box). Solid bone words with a soft dark
+   shadow so they read on the water; the chosen one turns ink black on a blood-red blade (P3R's red slash, no white box) with a
+   thin bone edge underneath, grows a little and slides right; the blade wipes in from the left. */
+.pw { color: #efe3de; text-shadow: 0 calc(.25 * var(--u)) calc(.7 * var(--u)) rgba(20, 2, 5, .85), 0 0 calc(.2 * var(--u)) rgba(20, 2, 5, .6); letter-spacing: .01em;
+  transition: transform .22s cubic-bezier(.2, .8, .3, 1), color .15s; }
+.pw::before { inset: -.02em -.45em -.04em -.22em; background: var(--red); clip-path: polygon(2.5% 4%, 100% 0, 97% 100%, 0 96%); transform: scaleX(0); transition: transform .22s cubic-bezier(.2, .8, .3, 1), opacity .1s; }
+.pw::after { inset: auto -.6em -.13em -.1em; height: .09em; background: var(--bone); clip-path: polygon(0 0, 100% 0, 98% 100%, 1% 100%); transform: scaleX(0); transition: transform .26s .04s cubic-bezier(.2, .8, .3, 1), opacity .1s; }
+.pw.on { color: #140306; text-shadow: none; transform: translateY(-50%) rotate(-9deg) translateX(.18em) scale(1.16); }
+.pw.on::before, .pw.on::after { opacity: 1; transform: none; }
 /* Kat's eight drawn frames (Dec 2): one shows at a time, cross-fading; they replace the code-made hair sway and blink */
 .p3 .sink.art.frames img.fr { opacity: 0; transition: none; } /* (more specific than .p3 .sink.art img, which set every frame to 1) */
 .p3 .sink.art.frames img.fr.prev { opacity: 1; z-index: 1; }   /* slow dissolves, underwater: the last frame stays solid underneath... */
@@ -412,14 +421,14 @@
       col: [-36, -22, 5.4, 3.2], st: [2, 6, -1, -4, 3, -6, 0, 4, -3], menu: [-40, 29.5, 8.5], tip: [-36, 42.5], yen: [-86, 38],
       tags: { quote: [33, -46, 3.4, -4], team: [52, -31.5, 2.4, 3], main: [40, -24, 3.6, -3], date: [64, -8, 5.4, -6] },
       slash: ['M44 -30 L8 22 L36 20', 'M50 -36 L14 18'],
-      sink: [-27, -38, 205, 194], sinkF: [-21, -38, 215, 194], v: [-92, 50], list: [2, -30, 7, 8.6], zig: [0, 9, 3.6, -1.8, 7.2, 1.8, 5.4, -3.6, 3.6] // Dec 2: zoomed in like Kat's P3R cap
+      sink: [-27, -38, 205, 194], sinkF: [-21, -38, 215, 194], v: [-92, 50], list: [0, -34, 8.4, 6.8], zig: [0, 9, 3.6, -1.8, 7.2, 1.8, 5.4, -3.6, 3.6] // Dec 2: zoomed in like Kat's P3R cap
     },
     tall: {
       glove: [-62, -64, 60], eye: [16, -48], fh: 120, sil: [-14, -78, 70], pa: 4, pb: 36, bd: [30, -2],
       col: [-33, -38, 5.9, 3.3], st: [2, 6, -1, -4, 3, -6, 0, 4, -3], menu: [-52, 16, 9], tip: [-50, 30], yen: [-62, 72],
       tags: { quote: [4, 40, 4, -4], team: [30, 52, 2.8, 3], main: [8, 59, 4, -3], date: [40, 66, 6, -6] },
       slash: ['M44 -78 L10 -36 L38 -38', 'M50 -84 L16 -40'],
-      sink: [-22, -60, 190, 194], sinkF: [-6, -48, 190, 194], v: [-62, 56], list: [-14, -30, 8, 7.6], zig: [0, 8, 3, -1.5, 6, 1.5, 4.5, -3, 3]
+      sink: [-22, -60, 190, 194], sinkF: [-6, -48, 190, 194], v: [-62, 56], list: [-20, -36, 8.6, 6.6], zig: [0, 8, 3, -1.5, 6, 1.5, 4.5, -3, 3]
     }
   };
 
@@ -616,7 +625,9 @@
     set('sx', SK[0]); set('sy', SK[1]); set('sh', SK[2]); set('sr', SK[3] + 'deg'); set('vx', L.v[0]); set('vs', L.v[1]);
     var li = L.list;
     F.querySelectorAll('.pw').forEach(function (w, i) {
-      w.style.setProperty('--x', (li[0] + L.zig[i]).toFixed(2)); w.style.setProperty('--y', (li[1] + i * li[2]).toFixed(2)); w.style.setProperty('--ps', li[3]);
+      // Dec 2 (Kat: sizes, spacing and placement felt random): one size, even steps, and every word's left edge on one straight
+      // line tilted with the words (-9°), so the column reads as a clean slanted stack instead of a zigzag.
+      w.style.setProperty('--x', (li[0] + i * li[2] * .156).toFixed(2)); w.style.setProperty('--y', (li[1] + i * li[2] * .988).toFixed(2)); w.style.setProperty('--ps', li[3]);
     });
   }
   function paint() {
