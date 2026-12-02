@@ -350,6 +350,7 @@
   <div class="ctrl" id="looks"><span class="lbl">Take</span>
     <button type="button" data-l="a" aria-pressed="true">A · Red thread</button><button type="button" data-l="b" aria-pressed="false">B · Stopped clock</button><button type="button" data-l="c" aria-pressed="false">C · Gothic window</button><button type="button" data-l="x" aria-pressed="false">In the game</button></div>
   <div class="ctrl"><span class="lbl">Try</span><button type="button" id="go">Enter the Well</button><button type="button" id="warp">Teleport</button></div>
+  <div class="ctrl" id="tries"><span class="lbl">Layouts</span><button type="button" data-try="0" aria-pressed="true">Yours</button><button type="button" data-try="1" aria-pressed="false">1 · Lower, Fuuka under</button><button type="button" data-try="2" aria-pressed="false">2 · Solar right</button><button type="button" data-try="3" aria-pressed="false">3 · Mirrored</button><button type="button" data-try="4" aria-pressed="false">4 · Close-up</button></div>
   <div class="ctrl"><span class="lbl">Fix it</span><button type="button" id="edit" aria-pressed="false">Edit layout (A)</button></div>
   <div class="ed" id="ed" aria-label="Layout editor">
     <div class="ed-list" id="edList"></div>
@@ -727,6 +728,19 @@
     btn.textContent = on ? 'Done editing' : 'Edit layout (A)';
   });
   load(); paintAll(); readout();
+  /* Dec 2: layouts to try (Kat: "a few versions... like moving her to the right"). Each starts from hers and moves a few pieces. */
+  var mix = function (o) { var b = JSON.parse(JSON.stringify(LAYOUT)); Object.keys(o).forEach(function (k) { b[k] = Object.assign({ x: 0, y: 0, s: 1, r: 0 }, b[k] || {}, o[k]); }); return b; };
+  var TRIES = [LAYOUT,
+    mix({ plates: { y: 7.5 }, navl: { x: -34.6, y: -3.2, r: -3 } }),
+    mix({ solar: { x: 58 }, card: { x: -66, y: 16, s: .9 }, navl: { x: -66, y: 3 } }),
+    mix({ solar: { x: 58 }, title: { x: 61, y: 3 }, card: { x: -66, y: 2 }, navl: { x: -66 }, plates: { y: 4 } }),
+    mix({ solar: { x: -2, y: 47, s: 2.3 }, plates: { x: 4, y: 6.5 }, navl: { x: -30.6, y: -4.2, r: -3 } })];
+  document.getElementById('tries').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-try]'); if (!b) return;
+    snap(true); L = JSON.parse(JSON.stringify(TRIES[+b.dataset.try])); paintAll(); save(); readout();
+    document.querySelectorAll('#tries [data-try]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    var a = document.querySelector('#looks [data-l="a"]'); if (F.getAttribute('data-look') !== 'a' && a) a.click();
+  });
   window.__hub162 = { layout: function () { return clean(); } };
 })();
 </script>
