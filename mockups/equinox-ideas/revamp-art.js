@@ -12,7 +12,7 @@
    The fighter: box is any positioned element whose HEIGHT is the figure's head-to-heel height and whose bottom edge is the
    ground. The figure's own canvas is placed so its ground line sits on the box's bottom and its centre line on the box's
    centre, so every frame of every sheet lines up. opts.face 'left' (default) or 'right' turns the figure to look that way
-   (Haechan and Jungwon are drawn facing right, the rest facing left; Minji's sheets are mixed and treated as left).
+   (DRAWN below says which way each was drawn; the dash frames of Aigis, Mitsuru and Junpei turn the other way, DASH_FLIP).
    Player: .idle() breathing loop · .pose(sheet, n) one frame · .act(name) a named frame (guard, item, tactics, pass, hurt,
    low, kneel, down, win, dash, dodge, evoke, shatter, strike, lunge, windup) · .play(sheet, ms, then) all six frames, then
    'idle' (default), 'hold' or a function · .seq([[sheet, n], ...], ms, then) · .face(dir) · .stop(). Reduced motion: no loop.
@@ -29,7 +29,11 @@
   var R = window.EQX_REVAMP || null;
   var BASE = '../../assets/femc/equinox/battle/art/revamp/';
   var RM = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-  var DRAWN = { solar: 'left', hanni: 'left', yunjin: 'left', hyein: 'left', minji: 'left', haechan: 'right', jungwon: 'right' };
+  // Which way each fighter was drawn (checked by eye on idle-0 / attack-0..3, Dec 2; the game's equinox/battle/gothic.js uses the
+  // same map). DASH_FLIP: Aigis's, Mitsuru's and Junpei's dash frames (moves-0 / 1) were drawn the other way; Kat agreed they flip.
+  var DRAWN = { solar: 'left', hanni: 'left', yunjin: 'left', hyein: 'left', jihoon: 'left', akihiko: 'left', mitsuru: 'left', junpei: 'left', shinjiro: 'left',
+    haechan: 'right', jungwon: 'right', minji: 'right', yukari: 'right', aigis: 'right' };
+  var DASH_FLIP = { aigis: 1, mitsuru: 1, junpei: 1 };
   var ELS = { sl: 'sl', slash: 'sl', st: 'st', strike: 'st', pi: 'pi', pierce: 'pi', fi: 'fi', fire: 'fi', ic: 'ic', ice: 'ic', bu: 'ic', bufu: 'ic',
     el: 'el', elec: 'el', electric: 'el', zio: 'el', wi: 'wi', wind: 'wi', garu: 'wi', li: 'li', light: 'li', bless: 'li', da: 'da', dark: 'da', curse: 'da',
     al: 'al', almighty: 'al', heal: 'heal', healing: 'heal', sup: 'sup', support: 'sup', agi: 'fi', eiha: 'da', kouha: 'li' };
@@ -69,8 +73,9 @@
     im.style.cssText = 'position:absolute;left:50%;max-width:none;width:auto;pointer-events:none;height:' + (ch / d.fig * 100).toFixed(2) + '%;bottom:' +
       (-(ch - d.baseline) / d.fig * 100).toFixed(2) + '%;transform-origin:' + p + '% 50%;';
     var T = null, n = 0, dir = opts.face || 'left';
-    function flip() { im.style.transform = 'translateX(-' + p + '%)' + (DRAWN[w] !== dir ? ' scaleX(-1)' : ''); }
-    function show(s, k) { if (!d.sheets[s]) { s = 'idle'; k = 0; } var u = frame(w, s, k); if (im.getAttribute('src') !== u) im.src = u; }
+    var dash = false;
+    function flip() { var m = (DRAWN[w] || 'left') !== dir; if (dash && DASH_FLIP[w]) m = !m; im.style.transform = 'translateX(-' + p + '%)' + (m ? ' scaleX(-1)' : ''); }
+    function show(s, k) { if (!d.sheets[s]) { s = 'idle'; k = 0; } var dz = s === 'moves' && k <= 1; if (dz !== dash) { dash = dz; flip(); } var u = frame(w, s, k); if (im.getAttribute('src') !== u) im.src = u; }
     function stop() { if (T) { clearInterval(T); clearTimeout(T); T = null; } }
     var P = {
       who: w, img: im, info: d,
@@ -124,6 +129,6 @@
   if (R && R.fx) Object.keys(R.fx).forEach(function (nm) { for (var n = 0; n < (R.fx[nm].n || 0); n++) { var im = new Image(); im.src = fx(nm, n); kept.push(im); } });
 
   window.EQXArt = { ok: !!R, base: BASE, ui: ui, hasUI: hasUI, uiImg: uiImg, head: head, hasHead: hasHead, headImg: headImg, el: el, word: word,
-    info: info, has: has, frame: frame, preload: preload, fighter: fighter, acts: ACTS, drawn: DRAWN,
+    info: info, has: has, frame: frame, preload: preload, fighter: fighter, acts: ACTS, drawn: DRAWN, dashFlip: DASH_FLIP,
     hasPass: hasPass, pass: pass, hasFx: hasFx, fx: fx, fxPlay: fxPlay };
 })();

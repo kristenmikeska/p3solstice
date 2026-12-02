@@ -1,0 +1,319 @@
+/* Persona 3: Equinox · the gothic battle screen (Dec 2 2026; demo 161 look A, Kat's art). Written in by femc-battle.html only inside an
+   Equinox game; every rule is scoped to .bt-battle.gx, the class equinox/battle/gothic.js puts on the battle screen (so the hub,
+   the map and every other screen, Solstice and practice are untouched). .gx-wide = a landscape screen (battle.js's phone() is
+   false): the fan, the heads, the fighters behind and the Shadows on the left. Phones keep battle.js's layout with the words,
+   the gothic colours and the big fighter where the field fighter stands. Sizes use --u = min(1vh, .5625vw), the demo's unit.
+   Art: art/revamp/ (EQX_REVAMP). Motion: html.bt-perf (Performance), html.bt-calm (Reduce flashes), reduced motion. */
+.bt-battle.gx { --u: min(1vh, .5625vw); --gx-ink: #0a0304; --gx-deep: #120406; --gx-blood: #2a0509; --gx-clot: #4a0a12; --gx-crim: #8f0b1f; --gx-red: #d7102c; --gx-red2: #ff5a5f;
+  --gx-bone: #f6efe9; --gx-ash: #9a7f7c; --gx-spring: cubic-bezier(.2, 1.4, .4, 1); --gx-swing: cubic-bezier(.6, -.3, .3, 1.3); --gx-tick: cubic-bezier(.3, 1.9, .45, 1);
+  --gx-loud: "Avenir Next Condensed", "Barlow Condensed", "Arial Narrow", sans-serif; --gx-body: "Avenir Next", "Barlow Semi Condensed", "Helvetica Neue", sans-serif; }
+/* today's Equilux pieces that 161 replaces: the command dial, the face rings, the pick slam */
+.bt-battle.gx .eqx-cdial, .bt-battle.gx .eqx-rings, .bt-battle.gx .eqx-slam { display: none !important; }
+
+/* ── The stage: the big fighters (gothic.js), over the Shadows' layer ── */
+.gx .gx-stage { position: absolute; inset: 0; z-index: 6; pointer-events: none; --fx: 80vw; --fb: 3vh; --fnf: 56vh; }
+.gx .gx-figs { position: absolute; inset: 0; }
+.gx .gx-f { --x: var(--fx); --b: var(--fb); --nf: var(--fnf); --H: calc(var(--nf) * var(--ht, 1) * var(--nk, 1));
+  position: absolute; z-index: 1; height: var(--H); aspect-ratio: var(--asp, 1); left: clamp(0px, calc(var(--x) - var(--H) * var(--asp, 1) * var(--cxr, .5)), calc(100vw - var(--H) * var(--asp, 1))); bottom: calc(var(--b) - var(--nf) * var(--ht, 1) * var(--dn, 0));
+  transition: left .45s var(--gx-spring), bottom .45s var(--gx-spring), height .45s var(--gx-spring), filter .35s, opacity .35s, translate .3s cubic-bezier(.3, 0, .2, 1);
+  filter: brightness(.5) saturate(.8) drop-shadow(0 0 1.2vh rgba(10, 3, 4, .8)); }
+.gx .gx-fl { position: absolute; inset: 0; }
+.gx .gx-f.mir .gx-fl { transform: scaleX(-1); }
+.gx .gx-f img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; max-width: none; }
+.gx .gx-f[data-slot="front"] { z-index: 5; filter: drop-shadow(.4vh 0 0 var(--gx-red)) drop-shadow(-.4vh 0 0 var(--gx-red)) drop-shadow(0 .4vh 0 var(--gx-red)) drop-shadow(0 -.4vh 0 var(--gx-red)) drop-shadow(1.1vh 1.1vh 0 rgba(10, 3, 4, .85)); }
+:root.bt-perf .gx .gx-f[data-slot="front"] { filter: drop-shadow(0 0 .5vh var(--gx-red)); }
+/* behind the front (Dec 2, the lead's check: Solar was hidden behind Akihiko, Junpei not seen): one to the left between the fan and
+   the front, one low on the right, one high on the right above it, each partly overlapped at most and kept inside the frame */
+.gx.gx-wide .gx-f[data-slot="m0"] { --x: 65vw; --b: 20vh; --nf: 30vh; z-index: 3; }
+.gx.gx-wide .gx-f[data-slot="m1"] { --x: 95vw; --b: 10vh; --nf: 34vh; z-index: 4; }
+.gx.gx-wide .gx-f[data-slot="m2"] { --x: 91vw; --b: 40vh; --nf: 24vh; z-index: 2; }
+.gx:not(.gx-wide) .gx-f:not([data-slot="front"]) { display: none; }
+.gx .gx-f.ko { filter: grayscale(.85) brightness(.32); }
+.gx .gx-f.pick, .gx .gx-f.win { filter: brightness(.95) saturate(1) drop-shadow(0 0 1.6vh rgba(215, 16, 44, .55)); }
+.gx .gx-f.pick { translate: 0 -1vh; }
+.gx .gx-f.lunge { translate: var(--lx, -30vw) 0; transition-duration: .45s, .45s, .45s, .35s, .35s, .17s; transition-timing-function: ease, ease, ease, ease, ease, cubic-bezier(.75, 0, .9, .45); }
+.gx .gx-f.recoil { translate: 2.5vw 0; transition-duration: .45s, .45s, .45s, .35s, .35s, .12s; }
+/* no big art (Koromaru, Ken, guests) or an outfit worn: the old pose frame, sized by battle.js's own scale */
+.gx .gx-f.legacy { aspect-ratio: auto; height: calc(var(--nf) * var(--pz, 1)); width: calc(var(--nf) * var(--pz, 1)); left: calc(var(--x) - var(--nf) * var(--pz, 1) / 2); bottom: var(--b); }
+.gx .gx-f.legacy[data-slot="front"] { opacity: 0; }
+/* battle.js's own field fighter: kept for its rects (the Evoker glass, the hand charge), shown only for a legacy front */
+.gx.gx-wide .bt-field > .bt-fighter { position: absolute; flex: none; left: calc(80vw - 28vh); bottom: -17vh; width: 56vh; max-width: none; }
+.gx.gx-wide .bt-field > .bt-fighter img { height: 56vh; }
+.gx:not(.gx-legacy) .bt-field > .bt-fighter { opacity: 0; }
+
+/* the turning burst (64C) behind the front fighter, the clock's two hands over its black middle (161 look A) */
+.gx .gx-dial { position: absolute; z-index: 0; left: var(--fx); top: 54vh; width: 72vh; height: 72vh; translate: -50% -50%; pointer-events: none; }
+.gx:not(.gx-wide) .gx-dial { top: auto; bottom: calc(var(--fb) + var(--fnf) * .45); width: calc(var(--fnf) * 1.1); height: calc(var(--fnf) * 1.1); translate: -50% 50%; }
+.gx .gx-dial::before { content: ""; position: absolute; inset: -8%; background: var(--burst, none) center / contain no-repeat; opacity: .9; animation: gx-spin 120s linear infinite; }
+.gx .gx-dial svg { position: relative; width: 100%; height: 100%; overflow: visible; transform: scale(.62); }
+.gx .gx-dial .hh, .gx .gx-dial .mh { stroke: var(--gx-bone); stroke-linecap: round; transform-origin: 0 0; }
+.gx .gx-dial .hh { stroke-width: 3.4; transform: rotate(-60deg); opacity: .75; }
+.gx .gx-dial .mh { stroke-width: 2; stroke: var(--gx-red2); animation: gx-tickh 60s steps(60) infinite; }
+.gx .gx-dial .hub { fill: var(--gx-bone); }
+@keyframes gx-tickh { to { transform: rotate(360deg); } }
+
+/* the Shadows on the left (wide screens) */
+.gx.gx-wide .bt-field { right: 61vw; top: 8vh; bottom: 20vh; padding: 0 1vw 1vh 2vw; gap: 1vw; } /* 0 to 39vw: gothic.js fitFoes scales the row (--ek) to fit */
+.gx.gx-wide .bt-field > .bt-enemy { flex: 0 0 auto; }
+.gx .bt-enemy.targeted::before { display: none; }
+
+/* ── The target: the heart pierced by a clock hand in its turning ring (65A4), on a red thread ── */
+.gx .gx-mark { position: absolute; z-index: 2; left: 50%; top: 45%; width: calc(22 * var(--u)); height: calc(22 * var(--u)); translate: -50% -50%; pointer-events: none; animation: gx-markin .3s var(--gx-spring) both; }
+.gx .gx-mark .ring { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; animation: gx-spin 12s linear infinite; }
+.gx .gx-mark .heart { position: absolute; left: 21%; top: 26%; width: 58%; height: auto; transform-origin: 50% 55%; animation: gx-hb 1.1s ease-in-out infinite; filter: drop-shadow(.3vh .4vh 0 rgba(10, 3, 4, .7)); }
+@keyframes gx-markin { from { scale: .3; opacity: 0; } }
+@keyframes gx-spin { to { rotate: 360deg; } }
+@keyframes gx-hb { 0%, 100% { transform: scale(1); } 14% { transform: scale(1.1); } 28% { transform: scale(1); } 42% { transform: scale(1.06); } }
+.gx .gx-thread { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: 7; }
+.gx .gx-thread path { fill: none; stroke: var(--gx-red); stroke-width: 2.2; stroke-linecap: round; filter: drop-shadow(0 0 3px rgba(215, 16, 44, .8)); stroke-dasharray: 3000; stroke-dashoffset: 3000; opacity: 0; transition: opacity .2s; }
+.gx .gx-thread path.on { opacity: 1; animation: gx-draw .45s ease-out forwards; }
+@keyframes gx-draw { to { stroke-dashoffset: 0; } }
+/* the name bar: black, a red underline, the weaknesses she's found with Kat's element icons */
+.gx .bt-plate { bottom: auto; top: calc(45% + 11.5 * var(--u)); z-index: 4; padding: calc(.6 * var(--u)) calc(1.6 * var(--u)) calc(.8 * var(--u)); background: var(--gx-ink); border: 0; border-bottom: 2px solid var(--gx-red); transform: translateX(-50%) rotate(-3deg); box-shadow: .5vh .5vh 0 rgba(10, 3, 4, .6); }
+.gx .bt-plate > * { transform: none; }
+.gx .bt-plate b { font: italic 900 calc(2.3 * var(--u))/1 var(--gx-loud); letter-spacing: .08em; text-transform: uppercase; color: var(--gx-bone); }
+.gx .bt-plate b small { color: var(--gx-red2); font-size: .62em; }
+.gx .bt-plate .bt-aff { width: calc(3 * var(--u)); color: var(--gx-ash); }
+.gx .bt-plate .gx-el { display: block; width: calc(2.4 * var(--u)); height: auto; filter: grayscale(1) brightness(.75); }
+.gx .bt-plate .bt-aff:has(.gx-el) .bt-ico { display: none; }
+.gx .bt-plate .bt-aff.weak .gx-el, .gx .bt-plate .bt-aff.cur .gx-el { filter: none; }
+.gx .bt-plate .bt-aff.weak em { background: var(--gx-red); color: var(--gx-ink); }
+.gx .bt-plate .bt-aff.unk .gx-el { opacity: .4; }
+/* DOWN (64Q) */
+.gx .bt-tag.down { width: calc(10 * var(--u)); height: calc(5 * var(--u)); padding: 0; font-size: 0; background: url(art/revamp/ui/down.webp) center / contain no-repeat; box-shadow: none; transform: rotate(-6deg); animation: gx-pop .3s var(--gx-spring) both; }
+.gx .bt-tag:not(.down) { background: var(--gx-ink); box-shadow: 3px 3px 0 var(--gx-crim); }
+@keyframes gx-pop { from { transform: scale(.2) rotate(-40deg); } }
+
+/* ── Party: the black-and-white heads in Kat's clock frames (65A2), HP and SP in the frame's slots ── */
+.gx.gx-wide .bt-party { left: 1.6vw; right: auto; bottom: calc(2.2 * var(--u)); gap: calc(1.4 * var(--u)); align-items: flex-end; }
+.gx.gx-wide .bt-card.gx-card { flex: none; width: calc(14 * var(--u)); max-width: none; min-width: 0; height: auto; aspect-ratio: 835 / 741; padding: 0; background: none; box-shadow: none; transform: none; overflow: visible; transition: transform .3s var(--gx-spring), filter .3s; }
+.gx.gx-wide .bt-card.gx-card:nth-child(even) { transform: translateY(calc(.6 * var(--u))); }
+.gx.gx-wide .bt-card.gx-card > * { transform: none; }
+.gx.gx-wide .bt-card.gx-card .bt-tframe { display: none; }
+.gx.gx-wide .gx-card .gx-frm { position: absolute; left: 0; top: 0; width: 100%; height: auto; transition: opacity .2s; pointer-events: none; }
+.gx.gx-wide .gx-card .gx-frm.on { left: -.96%; top: .13%; width: 103%; opacity: 0; }
+.gx.gx-wide .gx-card.active .gx-frm.on { opacity: 1; } .gx.gx-wide .gx-card.active .gx-frm.off { opacity: 0; }
+.gx.gx-wide .gx-card .gx-head { position: absolute; z-index: 1; left: -2%; top: -36%; width: 52%; height: auto; pointer-events: none; filter: drop-shadow(.3vh .3vh 0 rgba(10, 3, 4, .7)); transition: filter .3s; }
+.gx.gx-wide .gx-card.gx-has-head .face { display: none; }
+.gx.gx-wide .gx-card:not(.gx-has-head) .face { left: 3%; top: -30%; bottom: auto; width: 44%; height: 76%; z-index: 1; background: none; box-shadow: none; }
+.gx .gx-card .face img { filter: grayscale(1) contrast(2.1) brightness(1.12); }
+.gx.gx-wide .gx-card .nm { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.gx.gx-wide .gx-card .bt-bar { position: absolute; inset: 0; margin: 0; display: block; z-index: 2; pointer-events: none; }
+.gx.gx-wide .gx-card .bt-bar > span:first-child { display: none; }
+.gx.gx-wide .gx-card .bt-bar .track { position: absolute; left: 9.2%; width: 75.8%; height: 3.2%; transform: skewX(-28deg); background: transparent; }
+.gx.gx-wide .gx-card .bt-bar.hp .track { top: 82.2%; } .gx.gx-wide .gx-card .bt-bar.sp .track { top: 89.5%; }
+.gx.gx-wide .gx-card .bt-bar.hp .track i.f { background: var(--gx-bone); } .gx.gx-wide .gx-card .bt-bar.sp .track i.f { background: #b9a9a2; }
+.gx.gx-wide .gx-card .bt-bar.hp.low .track i.f { background: var(--gx-red2); }
+.gx.gx-wide .gx-card .bt-bar .track i.g { background: var(--gx-red); opacity: .8; }
+.gx.gx-wide .gx-card .bt-bar.hp b { position: absolute; top: 46%; right: 14%; min-width: 0; font: italic 900 calc(3.6 * var(--u))/1 var(--gx-loud); letter-spacing: .02em; color: var(--gx-bone); text-shadow: .25vh .25vh 0 var(--gx-ink), -.15vh -.15vh 0 var(--gx-ink); }
+.gx.gx-wide .gx-card .bt-bar.hp.low b { color: var(--gx-red2); animation: gx-beat 1s ease-in-out infinite; }
+.gx.gx-wide .gx-card .bt-bar.sp b { display: none; }
+.gx.gx-wide .gx-card .bt-th { left: 9.2%; right: auto; width: 75.8%; top: 95.5%; bottom: auto; height: 2px; background: rgba(246, 239, 233, .1); transform: skewX(-28deg); }
+.gx.gx-wide .gx-card .bt-th i { background: linear-gradient(90deg, var(--gx-crim), var(--gx-red2)); }
+.gx.gx-wide .gx-card .bt-th.full { height: 3px; box-shadow: 0 0 8px var(--gx-red); }
+.gx.gx-wide .gx-card .st { top: 12%; right: 6%; z-index: 3; }
+.gx.gx-wide .gx-card .st i { font-size: calc(1.2 * var(--u)); box-shadow: 2px 2px 0 var(--gx-crim); }
+.gx .gx-card .gx-dz { position: absolute; z-index: 3; left: 34%; top: -40%; width: 64%; height: auto; transform: rotate(-6deg) scale(0); transform-origin: 30% 100%; transition: transform .25s var(--gx-spring); pointer-events: none; visibility: hidden; }
+.gx:not(.gx-wide) .gx-card .gx-frm, .gx:not(.gx-wide) .gx-card .gx-head, .gx:not(.gx-wide) .gx-card .gx-dz { display: none; }
+.gx.gx-wide .gx-card.danger:not(.dead) .gx-dz { visibility: visible; transform: rotate(-6deg) scale(1); animation: gx-beat 1s ease-in-out infinite; }
+.gx.gx-wide .bt-card.gx-card.active { transform: translateY(calc(-1 * var(--u))) scale(1.08); z-index: 2; background: none; box-shadow: none; }
+.gx.gx-wide .bt-card.gx-card.targeted { transform: translateY(calc(-2.4 * var(--u))) scale(1.18); z-index: 3; box-shadow: none; filter: drop-shadow(0 0 1.2vh rgba(215, 16, 44, .8)); }
+.gx.gx-wide .gx-card.gx-heal .gx-head { animation: gx-headflash .7s; }
+@keyframes gx-headflash { 30% { filter: brightness(2) drop-shadow(0 0 1vh rgba(246, 239, 233, .9)); } }
+@keyframes gx-beat { 0%, 100% { scale: 1; } 15% { scale: 1.12; } 30% { scale: 1; } 45% { scale: 1.07; } }
+
+/* ── Commands: Kat's ransom-note words (64A), fanned round the front fighter; the picked one on her red plate (65A1) ── */
+.gx .bt-mi.gx-mi > span { animation: none !important; }
+.gx .bt-mi.gx-mi > span:not(.r):not(.gx-rn) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.gx .bt-mi.gx-mi .bt-ico { display: none; }
+.gx .gx-w { display: block; height: calc(5.4 * var(--u)); width: auto; max-width: none; pointer-events: none; }
+.gx .gx-rn { display: inline-block; font: italic 900 calc(4.4 * var(--u))/1 var(--gx-loud); letter-spacing: .02em; color: var(--gx-bone); white-space: nowrap; text-shadow: .25vh .25vh 0 var(--gx-ink); }
+.gx .gx-rn i { display: inline-block; font-style: normal; transform: translateY(var(--y)) rotate(var(--r)); font-size: calc(var(--s) * 1em); padding: 0 .02em; }
+.gx .gx-rn i.inv { background: var(--gx-bone); color: var(--gx-ink); padding: 0 .08em; text-shadow: none; }
+.gx.gx-wide .bt-cmd.gx-root { left: 0; right: 0; top: 0; bottom: 0; width: auto; min-width: 0; pointer-events: none; }
+.gx.gx-wide .bt-cmd.gx-root .bt-cmd-body { position: absolute; inset: 0; }
+.gx.gx-wide .bt-cmd.gx-root .bt-menu.root { position: absolute; inset: 0; display: block; }
+.gx.gx-wide .bt-cmd.gx-root .bt-menu.root > li { position: absolute; left: var(--x, 40vw); top: var(--y, 40vh); height: var(--h, auto); width: max-content; margin: 0; rotate: var(--r, 0deg); transform-origin: 0 30%; pointer-events: auto; cursor: pointer;
+  transition: top .22s var(--gx-spring), left .22s var(--gx-spring); }
+.gx.gx-wide .bt-cmd.gx-root .bt-menu.root > li > .bt-mi { pointer-events: none; }
+.gx.gx-wide .bt-cmd.gx-root .bt-menu.root > li::after { display: none; }
+.gx .bt-mi.gx-mi { position: relative; isolation: isolate; display: flex; align-items: center; gap: calc(.8 * var(--u)); width: auto; min-height: 0; padding: calc(.3 * var(--u)) calc(1.6 * var(--u)) calc(.3 * var(--u)) calc(1.2 * var(--u));
+  background: none; box-shadow: none; clip-path: none; transform: none; transition: scale .22s var(--gx-spring), translate .22s var(--gx-spring), filter .2s; }
+.gx .bt-mi.gx-mi > * { transform: none; }
+.gx .bt-mi.gx-mi::after, .gx .bt-menu.root > li::after { display: none; }
+.gx .bt-mi.gx-mi.sel { background: none; clip-path: none; box-shadow: none; transform: none; }
+.gx.gx-wide .bt-mi.gx-mi { transform-origin: 0 50%; }
+.gx.gx-wide .bt-mi.gx-mi.sel { scale: 1.28; } /* grows to the right only: never back over the Shadows */
+.gx .bt-mi.gx-mi.sel::before { content: ""; position: absolute; z-index: -1; inset: -16% -12% -18% -14%; background: url(art/revamp/ui/cmd2-plate-on.webp) center / 100% 100% no-repeat; animation: gx-pop .25s var(--gx-spring) both; }
+.gx .bt-mi.gx-mi.sel .gx-w { filter: drop-shadow(.25vh .25vh 0 var(--gx-ink)); }
+.gx .bt-mi.gx-mi.off { filter: grayscale(1) brightness(.55); }
+.gx .bt-mi.gx-mi .r { margin-left: 0; padding: calc(.3 * var(--u)) calc(.8 * var(--u)); background: var(--gx-ink); color: var(--gx-bone); font: italic 800 calc(1.4 * var(--u))/1 var(--gx-loud); letter-spacing: .1em; text-transform: uppercase; border-left: 2px solid var(--gx-red); }
+.gx .bt-mi.gx-mi .r .why, .gx .bt-mi.gx-mi .r .mk { font-style: normal; color: var(--gx-red2); }
+.gx .bt-mi.gx-mi.theurgy .gx-rn, .gx .bt-mi.gx-mi.shift .gx-rn { color: var(--gx-red2); }
+.gx.gx-wide .bt-cmd.gx-root .bt-desc { position: absolute; width: 1px; height: 1px; min-height: 0; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.gx.gx-wide .bt-cmd.gx-root .bt-hint, .gx.gx-wide .bt-cmd.gx-root .bt-back { display: none; }
+/* the picked word's short line, under its plate (gothic.js SHORT) */
+.gx .gx-line { display: none; }
+.gx.gx-wide .bt-menu.root > li.gx-on > .gx-line { display: block; position: absolute; left: calc(2.4 * var(--u)); top: calc(7.6 * var(--u)); width: max-content; max-width: 22vw; padding: calc(.35 * var(--u)) calc(1 * var(--u)) calc(.3 * var(--u));
+  background: var(--gx-ink); color: var(--gx-bone); border-left: 3px solid var(--gx-red); font: 600 calc(1.35 * var(--u))/1.15 var(--gx-body); letter-spacing: .06em; pointer-events: none; animation: gx-linein .2s ease-out both; }
+@keyframes gx-linein { from { opacity: 0; translate: -.6vw 0; } }
+/* the Who plate: Kat removed the turn tag (Dec 1); only "1 MORE!", Rush and a tactic's name still show, on the bone plate (64U) */
+.gx .bt-who { display: none; }
+.gx .bt-cmd:not([hidden]) .bt-who:has(.tag .om) { display: block; position: absolute; z-index: 4; height: auto; margin: 0; }
+.gx.gx-wide .bt-cmd.gx-root .bt-who { left: 44vw; top: 4.5vh; }
+.gx .bt-who:has(.tag .om) img, .gx .bt-who:has(.tag .om) .tag b { display: none; }
+.gx .bt-who:has(.tag .om) .tag { position: static; }
+.gx .bt-who .tag .om { padding: calc(.9 * var(--u)) calc(2.8 * var(--u)) calc(1.3 * var(--u)) calc(1.8 * var(--u)); background: url(art/revamp/ui/plate-name.webp) center / 100% 100% no-repeat; color: var(--gx-ink); transform: none;
+  font: italic 900 calc(1.8 * var(--u))/1 var(--gx-loud); letter-spacing: .2em; animation: none; }
+.gx.gx-wide .bt-cmd.gx-sub .bt-who { position: absolute; bottom: 100%; left: 0; }
+/* the lists (Persona skills, items, targets, tactics, analyze, bond): a gothic panel at the right; rows on slanted black bars,
+   the chosen row on Kat's red plate */
+.gx.gx-wide .bt-cmd.gx-sub { left: 40.5vw; right: auto; bottom: 5vh; width: min(21vw, 360px); min-width: 260px; padding: calc(1.6 * var(--u)) calc(1.8 * var(--u)) calc(1.2 * var(--u)); }
+.gx .bt-cmd.gx-sub::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(160deg, rgba(10, 3, 4, .95), rgba(42, 5, 9, .93)); border-left: 3px solid var(--gx-red); clip-path: polygon(2% 0, 100% 0, 98% 100%, 0 100%); }
+.gx .bt-cmd[hidden].gx-sub::before { display: none; }
+.gx .bt-cmd.gx-sub .bt-mi { background: rgba(10, 3, 4, .88); box-shadow: none; border-left: 3px solid var(--gx-crim); transform: skewX(-10deg); font-family: var(--gx-loud); color: var(--gx-bone); }
+.gx .bt-cmd.gx-sub .bt-mi > * { transform: skewX(10deg); }
+.gx .bt-cmd.gx-sub .bt-mi.sel { clip-path: none; background: url(art/revamp/ui/cmd2-plate-on.webp) center / 100% 100% no-repeat; color: var(--gx-bone); border-left-color: var(--gx-bone); box-shadow: none; transform: skewX(-10deg) translateX(-.8vw); text-shadow: .2vh .2vh 0 var(--gx-ink); }
+.gx .bt-cmd.gx-sub .bt-mi.sel .r, .gx .bt-cmd.gx-sub .bt-mi.sel .bt-ico { color: var(--gx-bone); }
+.gx .bt-cmd.gx-sub .bt-mi.sel::after { display: none; }
+.gx .bt-cmd.gx-sub .bt-menu li:has(> .bt-mi.sel)::after { display: none; }
+.gx .bt-cmd.gx-sub .bt-mi .r { color: var(--gx-ash); }
+.gx .bt-cmd.gx-sub .bt-mi.off { color: rgba(246, 239, 233, .35); }
+.gx .bt-cmd.gx-sub .bt-desc { background: var(--gx-ink); border-left: 3px solid var(--gx-red); color: var(--gx-bone); font-family: var(--gx-body); }
+.gx .bt-cmd.gx-sub .bt-desc b { color: var(--gx-red2); }
+.gx .bt-cmd.gx-sub .bt-mtitle { color: var(--gx-red2); letter-spacing: .24em; }
+.gx .bt-cmd.gx-sub .bt-back { background: var(--gx-clot); }
+.gx .bt-cmd.gx-sub .bt-back:is(:hover, :focus-visible) { background: var(--gx-bone); color: var(--gx-ink); }
+/* phones: battle.js's grid of commands, Kat's words in it */
+.gx:not(.gx-wide) .bt-cmd .gx-w { height: 26px; }
+.gx:not(.gx-wide) .bt-cmd .gx-rn { font-size: 20px; }
+.gx:not(.gx-wide) .bt-menu.root .bt-mi.gx-mi { background: rgba(10, 3, 4, .85); }
+.gx:not(.gx-wide) .bt-menu.root .bt-mi.gx-mi.sel::before { inset: -6% -4%; }
+
+/* ── The navigator: silent until it matters (gothic.js quiet()), her face in black and white, Kat's jagged bubble (64D) ── */
+.gx .bt-nav { align-items: flex-start; }
+.gx.gx-wide .bt-nav { top: 11vh; left: 128px; right: auto; max-width: min(44vw, 640px); }
+.eqx-clocked.gx.gx-wide .bt-nav { left: calc(48px + var(--ck-d, 150px)); }
+.gx .bt-nav .pic { width: calc(10 * var(--u)); height: calc(10 * var(--u)); min-width: 56px; min-height: 56px; border: 0; border-radius: 0; background: var(--gx-red); box-shadow: none; clip-path: polygon(6% 0, 100% 8%, 92% 100%, 0 90%); }
+.gx .bt-nav .pic img { filter: grayscale(1) contrast(2) brightness(1.1); }
+.gx .bt-nav p { margin: calc(1 * var(--u)) 0 0 calc(.6 * var(--u)); min-width: min(26vw, 380px); padding: calc(3 * var(--u)) calc(5 * var(--u)) calc(3.4 * var(--u)) calc(4.6 * var(--u)); background: url(art/revamp/ui/bubble.webp) center / 100% 100% no-repeat;
+  border: 0; border-radius: 0; color: var(--gx-ink); font: 600 max(14px, calc(2 * var(--u)))/1.25 var(--gx-body); }
+.gx .bt-nav p b { color: var(--gx-crim); font: italic 900 max(11px, calc(1.4 * var(--u)))/1 var(--gx-loud); letter-spacing: .2em; }
+.gx .bt-nav.gx-trouble p b { color: var(--gx-red); }
+.gx .bt-nav.gx-trouble .pic { background: var(--gx-bone); animation: gx-beat 1s ease-in-out infinite; }
+
+/* ── The log at the top (the fan and the heads hold the bottom) ── */
+.gx.gx-wide .bt-log { top: calc(74px + 8vh); bottom: auto; background: rgba(10, 3, 4, .9); border-bottom: 2px solid var(--gx-red); font-family: var(--gx-loud); }
+.gx .bt-banner { background: var(--gx-ink); border-color: var(--gx-bone); box-shadow: 6px 6px 0 var(--gx-red); font-family: var(--gx-loud); }
+
+/* ── Damage numbers: slanted letters every other one inverted; Kat's pops (65D) BEHIND them, never over ── */
+.gx .bt-pop { z-index: 2; }
+.gx .bt-pop .n { font: italic 900 calc(6.6 * var(--u))/1 var(--gx-loud); letter-spacing: 0; color: var(--gx-bone); -webkit-text-stroke: 0; text-shadow: .35vh .35vh 0 var(--gx-red), .7vh .7vh 0 var(--gx-ink); }
+.gx .bt-pop .n i { display: inline-block; font-style: normal; transform: rotate(var(--r)); }
+.gx .bt-pop .n i:nth-child(2n) { background: var(--gx-bone); color: var(--gx-ink); text-shadow: none; padding: 0 .05em; }
+.gx .bt-pop.big .n { font-size: calc(8 * var(--u)); } .gx .bt-pop.crit .n { font-size: calc(7.6 * var(--u)); color: var(--gx-bone); }
+.gx .bt-pop.party .n { font-size: calc(4.6 * var(--u)); }
+.gx .bt-pop.heal .n, .gx .bt-pop.sp .n { font-size: calc(4.2 * var(--u)); color: var(--gx-bone); text-shadow: .3vh .3vh 0 var(--gx-crim); }
+.gx .bt-pop.heal .n i, .gx .bt-pop.sp .n i { background: none !important; color: inherit !important; }
+.gx .bt-pop .l { background: var(--gx-ink); color: var(--gx-bone); box-shadow: .4vh .4vh 0 var(--gx-crim); font-family: var(--gx-loud); }
+.gx .bt-pop .l.weak { background: var(--gx-red); color: var(--gx-ink); box-shadow: .4vh .4vh 0 var(--gx-ink); }
+.gx .bt-pop .l.crit { background: var(--gx-bone); color: var(--gx-red); box-shadow: .4vh .4vh 0 var(--gx-ink); }
+.gx .gx-pop { position: absolute; z-index: 0; pointer-events: none; width: auto; max-width: none; }
+.gx .gx-ink { position: absolute; z-index: 0; width: calc(18 * var(--u)); height: auto; translate: -50% -50%; opacity: 0; pointer-events: none; animation: gx-ink 1.7s ease-out forwards; }
+@keyframes gx-ink { 10% { opacity: .85; scale: 1; } 70% { opacity: .7; } to { opacity: 0; scale: 1.06; } }
+.gx .gx-shield { position: absolute; width: calc(46 * var(--u)); height: calc(46 * var(--u)); transform: translate(-50%, -50%) scale(.6); opacity: 0; animation: gx-shield 1.3s var(--gx-spring) forwards; }
+.gx .gx-shield svg { width: 100%; height: 100%; overflow: visible; }
+.gx .gx-shield circle { fill: rgba(246, 239, 233, .05); stroke: var(--gx-bone); }
+@keyframes gx-shield { 20% { transform: translate(-50%, -50%) scale(1); opacity: .95; } 80% { transform: translate(-50%, -50%) scale(1.02); opacity: .8; } 100% { transform: translate(-50%, -50%) scale(1.15); opacity: 0; } }
+.gx .gx-vial { position: absolute; width: calc(6 * var(--u)); height: calc(9 * var(--u)); transform: translate(-50%, -50%); animation: gx-vial 1s var(--gx-swing) forwards; filter: drop-shadow(0 0 1.6vh rgba(255, 200, 170, .6)); }
+.gx .gx-vial svg { width: 100%; height: 100%; }
+@keyframes gx-vial { 0% { transform: translate(-50%, -10%) scale(.4); opacity: 0; } 30% { transform: translate(-50%, -70%) scale(1); opacity: 1; } 75% { transform: translate(-50%, -110%) scale(1.05) rotate(8deg); opacity: 1; } 100% { transform: translate(-50%, -140%) scale(1.4); opacity: 0; } }
+
+/* ── Big words: 1 MORE (64O) and CRITICAL as Kat's art; the rest as ransom letters on the red plate ── */
+.gx .gx-word .bt-big { font-family: var(--gx-loud); }
+.gx .gx-word .bt-big:not(.gx-art) { padding: calc(.6 * var(--u)) calc(2.4 * var(--u)) calc(.4 * var(--u)); background: var(--gx-red); color: var(--gx-ink); text-shadow: none; clip-path: polygon(2% 8%, 100% 0, 97% 92%, 0 100%); transform: translate(-50%, -50%) rotate(-7deg); font-size: calc(11 * var(--u)); }
+.gx .gx-word .bt-big:not(.gx-art) .gx-rn { font-size: 1em; color: var(--gx-ink); text-shadow: none; }
+.gx .gx-word .bt-big:not(.gx-art) .gx-rn i.inv { background: var(--gx-ink); color: var(--gx-bone); }
+.gx .gx-word .bt-big:not(.gx-art) small { color: var(--gx-bone); font-size: calc(2.2 * var(--u)); letter-spacing: .3em; }
+.gx .gx-word .bt-big.gx-art { text-shadow: none; transform: translate(-50%, -50%); }
+.gx .gx-word .bt-big.gx-art .gx-wd { display: block; width: 44vw; height: auto; max-width: none; }
+.gx .gx-word.has-om .bt-big.gx-art .gx-wd { width: 30vw; }
+.gx .gx-word .bt-big.gx-art small { font-size: calc(2.2 * var(--u)); color: var(--gx-bone); text-shadow: .25vh .25vh 0 var(--gx-ink); }
+.gx .gx-word.gx-shift .bt-band, .gx .gx-word.gx-shift .bt-om { display: none; }
+.gx .gx-word.gx-shift .bt-big { font-size: 0; top: 80%; text-shadow: none; padding: 0; background: none; clip-path: none; }
+.gx .gx-word.gx-shift .bt-big small { display: inline-block; padding: calc(.8 * var(--u)) calc(2.2 * var(--u)); font-size: calc(2.2 * var(--u)); color: var(--gx-ink); background: var(--gx-bone); letter-spacing: .14em; }
+.gx .gx-stamp { position: absolute; z-index: 39; left: 50%; top: 42%; transform: translate(-50%, -50%) rotate(-7deg); pointer-events: none; text-align: center; animation: gx-slam .32s var(--gx-tick) both; }
+.gx .gx-stamp.off { animation: gx-unslam .3s ease-in forwards; }
+.gx .gx-stamp .sa { position: relative; display: inline-block; transform: rotate(7deg); }
+.gx .gx-stamp img { display: block; width: 54vw; height: auto; max-width: none; }
+.gx .gx-stamp.critical { top: 30%; left: 62%; } .gx .gx-stamp.critical img { width: 26vw; }
+.gx .gx-stamp b { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -58%) rotate(-6deg); font: italic 900 calc(7.4 * var(--u))/1 var(--gx-loud); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; color: var(--gx-ink); }
+@keyframes gx-slam { from { transform: translate(-50%, -50%) rotate(-24deg) scale(2.4); opacity: 0; } to { transform: translate(-50%, -50%) rotate(-7deg) scale(1); opacity: 1; } }
+@keyframes gx-unslam { from { transform: translate(-50%, -50%) rotate(-7deg) scale(1); opacity: 1; } to { transform: translate(-30%, -50%) rotate(-7deg) scale(1.05); opacity: 0; } }
+/* the fight's start: the turn-change slash (64T) and Fight! (64R) over today's floor line */
+.gx .bt-intro.gx-intro i { display: none; }
+.gx .bt-intro.gx-intro b { top: 66%; font-size: calc(2.6 * var(--u)); letter-spacing: .3em; color: var(--gx-bone); text-shadow: .25vh .25vh 0 var(--gx-ink); }
+.gx .bt-intro.gx-intro b small { color: var(--gx-red2); }
+.gx .gx-start { position: absolute; left: 50%; top: 44%; z-index: 3; transform: translate(-50%, -50%); animation: gx-slam .32s var(--gx-tick) .22s both; }
+.gx .gx-start img { display: block; width: 54vw; height: auto; max-width: none; transform: rotate(7deg); }
+.gx .gx-start b { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -58%); font: italic 900 calc(7.4 * var(--u))/1 var(--gx-loud); color: var(--gx-bone); text-shadow: .3vh .3vh 0 var(--gx-red); text-transform: uppercase; letter-spacing: .04em; }
+.gx .gx-wipe { position: absolute; z-index: 51; left: 0; top: 34vh; width: 130vw; pointer-events: none; animation: gx-wipe .75s cubic-bezier(.6, 0, .3, 1) forwards; }
+.gx .gx-wipe img { display: block; width: 100%; height: auto; max-width: none; }
+@keyframes gx-wipe { from { transform: translateX(-105%); } to { transform: translateX(80%); opacity: .2; } }
+
+/* ── Pass it on (65C): Kat's hand pictures over a dark burst, PASS! over the slap ── */
+.gx .gx-hand { position: absolute; inset: 0; z-index: 46; pointer-events: none; transition: opacity .25s; }
+.gx .gx-hand.out { opacity: 0; }
+.gx .gx-hand .dim { position: absolute; inset: 0; background: repeating-conic-gradient(from 0deg at 50% 50%, transparent 0 3.1deg, rgba(246, 239, 233, .09) 3.1deg 4deg), radial-gradient(circle at 50% 50%, rgba(143, 11, 31, .55), rgba(10, 3, 4, .94) 66%); }
+.gx .gx-hand.hit .dim { background: repeating-conic-gradient(from 0deg at 50% 50%, transparent 0 3.1deg, rgba(10, 3, 4, .35) 3.1deg 4deg), var(--gx-crim); }
+.gx .gx-hand .pic { position: absolute; left: 50%; top: 52%; width: min(92%, calc(105 * var(--u))); height: auto; max-width: none; filter: drop-shadow(1vh 1vh 0 rgba(10, 3, 4, .85));
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.gx .gx-hand .wd { position: absolute; left: 50%; top: 3%; height: calc(13 * var(--u)); width: auto; max-width: none; transform: translateX(-50%) rotate(-6deg); opacity: 0; }
+.gx .gx-hand.word .wd { opacity: 1; }
+.gx .gx-hand .nm { position: absolute; left: 50%; bottom: 10%; padding: 1vh 2vw 1.1vh; background: var(--gx-bone); color: var(--gx-ink); white-space: nowrap; transform: translateX(-50%) rotate(-2deg); font: italic 900 calc(3.4 * var(--u))/1 var(--gx-loud); letter-spacing: .06em; text-transform: uppercase; opacity: 0; transition: opacity .3s; }
+.gx .gx-hand.tagged .nm { opacity: 1; }
+
+/* ── All-Out: Kat's jagged shout plate (64S) with the party's heads; the All-Out itself is today's ── */
+.gx .bt-prompt.gx-ao .bt-prompt-inner { width: min(66vw, 112vh); aspect-ratio: 1578 / 833; padding: 0 6vw; gap: calc(1.4 * var(--u)); align-content: center; background: url(art/revamp/ui/allout.webp) center / contain no-repeat; rotate: -3deg; animation: gx-aoin .3s var(--gx-tick) both; }
+@keyframes gx-aoin { from { scale: .2; opacity: 0; } }
+.gx .bt-prompt.gx-ao h2 { color: var(--gx-ink); text-shadow: none; font: italic 900 calc(6.4 * var(--u))/.9 var(--gx-loud); text-transform: uppercase; }
+.gx .bt-prompt.gx-ao h2 small { color: var(--gx-red); font-size: .3em; }
+.gx .bt-prompt.gx-ao .bt-faces { gap: .6vw; }
+.gx .bt-prompt.gx-ao .bt-faces > div { border: 0; background: none; box-shadow: none; transform: none; }
+.gx .bt-prompt.gx-ao .bt-faces > .gx-aoh { width: calc(10 * var(--u)); height: calc(10 * var(--u)); overflow: visible; }
+.gx .bt-prompt.gx-ao .bt-faces > .gx-aoh img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(.3vh .3vh 0 rgba(10, 3, 4, .6)); }
+.gx .bt-prompt.gx-ao .bt-faces > div:not(.gx-aoh) img { filter: grayscale(1) contrast(2.1) brightness(1.1); }
+.gx .bt-prompt.gx-ao .bt-btn { background: var(--gx-bone); color: var(--gx-ink); box-shadow: none; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); font-family: var(--gx-loud); }
+.gx .bt-prompt.gx-ao .bt-btn + .bt-btn { background: var(--gx-clot); color: var(--gx-bone); }
+.gx .bt-prompt.gx-ao .bt-btn.on, .gx .bt-prompt.gx-ao .bt-btn:is(:hover, :focus-visible) { background: var(--gx-red); color: var(--gx-ink); }
+
+/* ── The frame: danger bleeding at the edge, lace top and bottom, Kat's corners (65A3) ── */
+.gx .gx-edge { position: absolute; inset: 0; z-index: 19; pointer-events: none; opacity: 0; transition: opacity .4s; box-shadow: inset 0 0 9vh rgba(215, 16, 44, .7), inset 0 0 2vh rgba(215, 16, 44, .9); }
+.gx.gx-low .gx-edge { opacity: 1; animation: gx-edgebeat 1.05s ease-in-out infinite; }
+@keyframes gx-edgebeat { 0%, 100% { opacity: .55; } 15% { opacity: 1; } 30% { opacity: .6; } 45% { opacity: .9; } }
+.gx .gx-lace { position: absolute; left: 0; right: 0; z-index: 29; height: calc(1.6 * var(--u)); pointer-events: none; opacity: .9;
+  background: radial-gradient(circle at 50% 0, var(--gx-blood) 52%, transparent 56%) 0 0 / calc(2.4 * var(--u)) calc(1.6 * var(--u)) repeat-x; }
+.gx .gx-lace.t { top: 0; } .gx .gx-lace.b { bottom: 0; transform: scaleY(-1); }
+.gx .gx-corner { position: absolute; z-index: 7; width: calc(16 * var(--u)); height: calc(16 * var(--u)); opacity: .5; pointer-events: none; background: center / contain no-repeat; }
+.gx .gx-corner.tl { left: 0; top: 0; } .gx .gx-corner.tr { right: 0; top: 0; } .gx .gx-corner.bl { left: 0; bottom: 0; } .gx .gx-corner.br { right: 0; bottom: 0; }
+.gx:not(.gx-wide) .gx-corner { width: 70px; height: 70px; opacity: .35; }
+/* the boss phase cut-scene hides the HUD: the fighters stay, the frame bits go with it */
+.bt-battle.gx.eqx-ph-hud :is(.gx-thread, .gx-edge) { opacity: 0 !important; }
+
+/* ── Motion settings ── */
+:root.bt-calm .gx .gx-stamp.critical, :root.bt-calm .gx .gx-hand.hit .dim { display: none; }
+:root.bt-calm .gx .gx-edge { animation: none; opacity: .7; }
+:root.bt-perf .gx .gx-dial::before { animation: none; }
+:root.bt-perf .gx :is(.gx-dial .mh, .gx-mark .ring, .gx-mark .heart, .gx-edge, .gx-card .gx-dz, .gx-card .bt-bar b, .bt-nav .pic) { animation: none !important; }
+:root.bt-perf .gx .gx-wipe, :root.bt-perf .gx .gx-ink { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .gx .gx-dial::before { animation: none; }
+  .gx :is(.gx-dial .mh, .gx-mark, .gx-mark .ring, .gx-mark .heart, .gx-edge, .gx-card .gx-dz, .gx-card .bt-bar b, .bt-nav .pic, .gx-stamp, .gx-start, .gx-wipe, .gx-shield, .gx-vial, .gx-ink, .bt-prompt-inner, .bt-tag.down) { animation: none !important; }
+  .gx .bt-mi.gx-mi.sel::before { animation: none !important; }
+  .gx .gx-wipe { display: none; }
+  .gx .gx-f, .gx .bt-mi.gx-mi, .gx.gx-wide .bt-cmd.gx-root .bt-menu.root > li, .gx.gx-wide .bt-card.gx-card { transition: none !important; }
+  .gx .gx-f.lunge, .gx .gx-f.recoil, .gx .gx-f.pick { translate: none; }
+}
+
+/* Fuuka's first-fight tips (battle.js .bt-tip, fixed top left) go top right in these fights, clear of the Clock and the navigator */
+body:has(.bt-battle.gx) > .bt-tip { left: auto; right: 18px; top: 70px; }

@@ -356,6 +356,12 @@
   let rushOn = false, curSpec = null, menuAbort = null, blog = [], lastTgt = {}, focusId = null, listIdx = 0;
   // A frozen or paused beat waits and resumes; it must not drop its timer, or unfreeze() would leave the cut-in hung.
   const sleep = ms => new Promise(r => setTimeout(function go() { if (frozen || paused) { setTimeout(go, 120); return; } r(); }, ms / speed()));
+  /* Equinox's battle look (equinox/battle/gothic.js, demo 161; EQUINOX-TECH.md "The gothic battle screen"): window.FemcGothic =
+     { on(kind, o), quiet(navKey) }. It is told about the moments it dresses (build, active, menu, cmd, use, cast, hit, miss, guard,
+     item, escape, shift, heal, word, prompt, intro, allout, win); only the attack's wind-up is waited on, and never for long. quiet()
+     true hushes a routine navigator line. Unset (Solstice, practice): these do nothing. */
+  const GX = (k, o) => { const g = window.FemcGothic; if (!g || !g.on || !BT) return null; try { return g.on(k, o || {}) || null; } catch (x) { return null; } };
+  const gxWait = (k, o, cap = 700) => { const p = GX(k, o); return p && p.then ? Promise.race([p.catch(() => {}), sleep(cap)]) : null; };
 
   /* ── Stills and clips: decode before showing (kept in a cache so the decoded image stays warm) ── */
   const stillCache = new Map();
@@ -2307,6 +2313,7 @@
     });
     syncAll();
     sizeField();
+    GX('build', { floor, api: gxApi() });
   }
   // The hit flash's mask lives in a CSS variable, which resolves against battle.css, not the page: give it an absolute URL.
   const absUrl = u => { try { return new URL(u, document.baseURI).href; } catch (e) { return u; } };
@@ -2577,6 +2584,7 @@
     if (!u || u.side === 'party') { if (BT.fighter.dataset.id !== (u?.id || '')) endFieldEvoke(); BT.fighter.dataset.id = u?.id || ''; }
     paintFighter();
     paintOrder();
+    GX('active', { u });
   }
   function paintFighter() {
     const box = BT.fighter, u = B.U(box.dataset.id);
@@ -2618,6 +2626,7 @@
     if (!u) return;
     BT.fighter.dataset.id = u.id;
     paintFighter();
+    GX('win', { u });
     const box = BT.fighter;
     if (!box._shadowPoses) return;
     box.classList.add('won');
@@ -2638,6 +2647,7 @@
     const [l0, who] = navPick(key), line = l0 || NAV_LOCAL[key], nw = l0 ? who : NAVI;
     if (!line || !BT) return;
     if (curSpec && curSpec.rules && curSpec.rules.noNav) return;
+    { const g = window.FemcGothic; if (g && g.quiet) { try { if (g.quiet(key)) return; } catch (x) {} } } // Equinox: routine lines hushed
     if (once && navSaid.has(key)) return;
     navSaid.add(key);
     const text = String(pickOne(line[0])).replace(/\{(\w+)\}/g, (_, k) => (vars[k] != null ? vars[k] : ''));
@@ -2732,14 +2742,14 @@
     // N: the look's own effect sheet (look-<who>) in its place when it has one (marks fx-look-<who> / fx-theme-<id>).
     const src = B.U(e.src), sh = src && src.side === 'party' && D.skills[e.skill] && !e.theurgy ? fxSheetOf(src.mid) : null;
     if (sh) { fxPlay(sh, e.tgt, { small: true, delay: 0.07 + Math.max(0, t - 120) / 1000 }); mark('fx-' + sh); }
-    if (e.crit && !e.insta && FX && FX.hasArt && FX.hasArt('crit')) fxPlay('crit', e.tgt, { delay: Math.max(0, t - 140) / 1000 });
+    if (e.crit && !e.insta && FX && FX.hasArt && FX.hasArt('crit') && !GX('nofx', { kind: 'crit' })) fxPlay('crit', e.tgt, { delay: Math.max(0, t - 140) / 1000 }); // Equinox: Kat's crit pop instead
     return t;
   }
   function fxHitKind(e) {
     // heavy (5G): a -ma / -dyne / all-foe damage skill tries the element's <kind>-heavy sheet (fx.js artFor: crit, then heavy, then plain).
     const sk0 = D.skills[e.skill], heavy = !!(sk0 && sk0.type === 'dmg' && (sk0.target === 'all' || /dyne$/.test(e.skill)));
     // by (5G): a party member's own sheet for this element (<kind>-<mid>, fx.js artFor tries it first).
-    const src = B.U(e.src), el = e.el, o = { crit: e.crit, heavy, by: (src && src.side === 'party' && src.mid) || undefined, color: (D.elements[el] || {}).color };
+    const src = B.U(e.src), el = e.el, o = { crit: e.crit && !GX('nofx', { kind: 'crit' }), heavy, by: (src && src.side === 'party' && src.mid) || undefined, color: (D.elements[el] || {}).color };
     if (e.skill === 'golden_rope') { const c = BT.cards.get(e.src), R = BT.root.getBoundingClientRect(); if (c) { const r = c.getBoundingClientRect(); o.from = { x: r.left + r.width * 0.4 - R.left, y: r.top - R.top }; } return fxPlay('rope', e.tgt, o); }
     if (e.insta) return fxPlay(el === 'light' ? 'light' : 'dark', e.tgt, Object.assign(o, { holy: el === 'light', insta: true })); // insta: Hama / Mudo sheets (fx.js artFor)
     if (e.theurgy) { const look = (B.U(e.src) && member(B.U(e.src).mid).theurgy.look) || el; return fxPlay(look === 'sun' ? 'light' : (D.elements[look] ? look : 'almighty'), e.tgt, Object.assign(o, { holy: look === 'sun' })); }
@@ -3615,6 +3625,7 @@
     w.className = `bt-onemore${strip ? ' has-om' : ''}`;
     w.innerHTML = `${strip || (band ? `<div class="bt-band fcb">${fimg(band[0], band[1])}</div>` : '')}<div class="bt-big${gold ? ' gold' : ''}">${text}${sub ? `<small>${esc(sub)}</small>` : ''}</div>`;
     w.querySelectorAll('.bt-band, .bt-band img, .bt-big, .bt-om, .bt-om-eyes, .bt-om-frame, .bt-om-v2, .bt-om-flash, .bt-om-glint').forEach(x => { x.style.animationDuration = `${ms / speed()}ms`; });
+    GX('word', { el: w, text, ms });
     BT.cut.appendChild(w);
     await sleep(ms * 0.85);
     setTimeout(() => w.remove(), 300);
@@ -3661,6 +3672,13 @@
       reduced: !FX || FX.reduced(), calm: !!ST().calm, shake: ST().shake !== false, short: rushActive() || (testSpeed || save.speed || 1) >= 3, cps: typeCps(),
       sfx, mark, getCtl: () => ctl, setCtl: c => { ctl = c; } };
   }
+  /* What Equinox's battle look (FemcGothic, the GX hook above) may read. Live getters, so settings changed mid-fight apply. */
+  function gxApi() {
+    return { B, BT, member, sfx, mark, sleep, anchor, hasField, wornPose, loveRank, fieldPose, phone,
+      poseScale: mid => FIGHTER_POSES[mid] || 1,
+      speed: () => speed(), reduced: () => !FX || FX.reduced(), perf: () => perf(), calm: () => !!ST().calm, shake: () => ST().shake !== false,
+      rush: () => rushActive(), cutins: () => save.cutins || 'first' };
+  }
   /* Kat, Nov 1: the "1 MORE!" eye strip also plays on a critical hit. A party member's crit that already earns a One More
      (or All Down) keeps that banner; one that doesn't (the foe was already Down, a follow-up's crit) gets the strip with
      CRITICAL! after its last hit in the action. Once per member per batch; never for All-Out hits. */
@@ -3698,9 +3716,9 @@
           paintCard(u);
           const fp = posedFighter(u), act0 = E.PHYS.has(e.el) ? 'attack' : 'cast', sk = D.skills[e.skill];
           const act = act0 === 'cast' && sk && SUPPORT_TYPES.has(sk.type) && has2(u.mid) ? 'support' : act0; // sheet 2's support pose
-          if (e.summon && !e.charmed) { if (fp) { holdPose(fp, 'evoke'); mark('fighter-evoke'); } await summonCut(u, e.name); if (fp) { animateShadow(fp, act, SPELL_HOLD); mark('fighter-' + act); if (act !== 'attack') await castCharge(u, fp, e, act === 'support'); } banner(e.name, { el: e.el, sub: u.persona }); const sg = D.skills[e.skill]; if (sg && sg.fx && sg.type !== 'dmg' && SIG_FX.has(sg.fx)) e.tgts.forEach(id => fxPlay(sg.fx, id)); }
+          if (e.summon && !e.charmed) { GX('use', { u, e, kind: 'persona', act }); if (fp) { holdPose(fp, 'evoke'); mark('fighter-evoke'); } await summonCut(u, e.name); GX('cast', { u, e, act }); if (fp) { animateShadow(fp, act, SPELL_HOLD); mark('fighter-' + act); if (act !== 'attack') await castCharge(u, fp, e, act === 'support'); } banner(e.name, { el: e.el, sub: u.persona }); const sg = D.skills[e.skill]; if (sg && sg.fx && sg.type !== 'dmg' && SIG_FX.has(sg.fx)) e.tgts.forEach(id => fxPlay(sg.fx, id)); }
           else if (e.charmed) { banner(e.name, { el: 'charm', sub: `${u.name} · Charmed` }); await sleep(300); }
-          else { const c = BT.cards.get(u.id); c.classList.remove('hit'); banner('Attack', { el: e.el, sub: u.name }); if (fp) { animateShadow(fp, 'attack', 700); mark('fighter-attack'); } await sleep(260); }
+          else { const c = BT.cards.get(u.id); c.classList.remove('hit'); banner('Attack', { el: e.el, sub: u.name }); if (fp) { animateShadow(fp, 'attack', 700); mark('fighter-attack'); } await Promise.all([sleep(260), gxWait('use', { u, e, kind: 'attack' })]); }
           log(`${u.name}: ${e.name}`, 'pu');
         }
         if (D.ailments[e.el]) sfx('ail');
@@ -3727,11 +3745,13 @@
         const el = onEnemy ? BT.enemies.get(e.tgt) : BT.cards.get(e.tgt);
         if (el && onEnemy && e.aff === 'weak' && e.amount > 0) {
           // Weakness: a yellow ring bursts off the Shadow (or Kat's weak sheet) and the moment holds for a beat (hit-stop).
-          if (FX && FX.hasArt && FX.hasArt('weak')) fxPlay('weak', e.tgt);
+          if (GX('nofx', { kind: 'weak' })) { /* Equinox: Kat's weakness pop beside the number instead */ }
+          else if (FX && FX.hasArt && FX.hasArt('weak')) fxPlay('weak', e.tgt);
           else { el.insertAdjacentHTML('beforeend', '<i class="bt-wburst" aria-hidden="true"></i>'); const wb = el.lastElementChild; setTimeout(() => wb.remove(), 700); }
           el.classList.add('hitstop'); await sleep(85); el.classList.remove('hitstop');
         }
         if (el && e.amount > 0 && e.aff !== 'drain') { el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); if (onEnemy) animateShadow(el, 'hurt', 360); else { const fp = posedFighter(t); if (fp && !e.killed) { animateShadow(fp, 'hurt', 420); mark('fighter-hurt'); } } setTimeout(() => el.classList.remove('hit'), 420); }
+        GX('hit', { e, t, src, onEnemy, at: anchor(e.tgt) });
         const label = e.keen ? 'CRITICAL ×3.5!' : e.crit ? 'CRITICAL!' : (AFF_WORD[e.aff] || '');
         const lcls = e.crit ? 'crit' : e.aff;
         if (e.warded) { popup(e.tgt, { label: 'WARD', lcls: 'buff' }); mark('warded'); }
@@ -3761,7 +3781,7 @@
         blogAdd(`${U(e.tgt).name}: ${e.hidden ? 'can’t be seen' : e.immune ? 'immune' : e.ail && e.has ? 'no effect' : 'miss'}`, 'miss');
         if (e.hidden) { popup(e.tgt, { label: 'CAN’T SEE IT', lcls: 'miss' }); nav('hidden', {}, { once: true }); sfx('miss'); mark('hidden-miss'); await sleep(420); break; }
         popup(e.tgt, { label: e.immune ? 'IMMUNE' : e.ail ? (e.has ? 'NO EFFECT' : 'MISS') : 'MISS', lcls: 'miss' }); sfx('miss'); if (e.insta) mark('insta-miss');
-        { const t = U(e.tgt), fp = t && t.side === 'party' && !e.ail && !e.immune ? posedFighter(t) : null; if (fp && has2(t.mid)) { animateShadow(fp, 'dodge', 420); mark('fighter-dodge'); } }
+        { const t = U(e.tgt), fp = t && t.side === 'party' && !e.ail && !e.immune ? posedFighter(t) : null; if (fp && has2(t.mid)) { animateShadow(fp, 'dodge', 420); mark('fighter-dodge'); } if (t && t.side === 'party' && !e.ail && !e.immune) GX('miss', { t }); }
         await sleep(420); break;
       case 'thReady': {
         // The gauge just filled: a gold sweep and a chime on the card (once), Fuuka's line the first time in a battle.
@@ -3842,6 +3862,7 @@
         if (e.amount > 0) { popup(e.tgt, { n: e.amount, cls: 'heal' + (t.side === 'party' ? ' party' : '') }); if (!(next && next.t === 'heal' && next.tgt === e.tgt)) fxPlay('heal', e.tgt); }
         if (e.sp) popup(e.tgt, { n: `+${e.sp} SP`, cls: 'sp' });
         if (t.side === 'party') paintCard(t, { hp: e.hp, sp: e.spNow != null ? e.spNow : undefined, dead: false }); else paintEnemy(t, { hp: e.hp });
+        if (t.side === 'party' && e.amount > 0) GX('heal', { t });
         sfx('heal');
         await sleep(next && next.t === 'heal' ? 160 : 420);
         break;
@@ -3917,6 +3938,7 @@
       case 'shift': {
         const a = U(e.src), b = U(e.tgt);
         sfx('summon');
+        { const w = gxWait('shift', { a, b }, 1500); if (w) await w; } // Equinox: the pass-it-on hands (null elsewhere)
         // Sheet 2: the fighter taking the baton dashes onto the field.
         if (FIGHTER_POSES[b.mid] && has2(b.mid) && !b.dead) { BT.fighter.dataset.id = b.id; paintFighter(); const fp = posedFighter(b); if (fp) { animateShadow(fp, 'dash', 900); mark('fighter-dash'); } }
         await bigWord('SHIFT', { sub: `${a.name} → ${b.name} · ×${e.boost} power`, gold: true, band: [b.mid, member(b.mid).faces.idle], ms: 900 });
@@ -3926,9 +3948,9 @@
         mark('shift');
         break;
       }
-      case 'guard': { const u = U(e.src); log(`${u.name} guards.`); paintCard(u); { const fp = posedFighter(u); if (fp && has2(u.mid)) { releasePose(fp); mark('fighter-guard'); } } popup(e.src, { label: 'GUARD', lcls: 'buff' }); sfx('guard'); await sleep(360); break; }
-      case 'item': { const u = U(e.src); banner(e.name, { el: 'item', sub: u.name }); log(`${u.name} used ${e.name}.`); await sleep(420); break; }
-      case 'escape': if (e.ok) { blogAdd('Escaped!', 'sys'); sfx('escape'); nav('escape'); await bigWord('ESCAPED', { ms: 800 }); } else { nav('escapeFail'); log('Couldn’t escape!'); await sleep(500); } break;
+      case 'guard': { const u = U(e.src); GX('guard', { u }); log(`${u.name} guards.`); paintCard(u); { const fp = posedFighter(u); if (fp && has2(u.mid)) { releasePose(fp); mark('fighter-guard'); } } popup(e.src, { label: 'GUARD', lcls: 'buff' }); sfx('guard'); await sleep(360); break; }
+      case 'item': { const u = U(e.src); GX('item', { u, e }); banner(e.name, { el: 'item', sub: u.name }); log(`${u.name} used ${e.name}.`); await sleep(420); break; }
+      case 'escape': GX('escape', { ok: !!e.ok }); if (e.ok) { blogAdd('Escaped!', 'sys'); sfx('escape'); nav('escape'); await bigWord('ESCAPED', { ms: 800 }); } else { nav('escapeFail'); log('Couldn’t escape!'); await sleep(500); } break;
       case 'telegraph': { const u = U(e.src); paintEnemy(u); BT.enemies.get(u.id).classList.add('charging'); nav(e.charge ? 'charge' : 'telegraph'); log(e.charge ? `${u.name} is powering up…` : `${u.name} is gathering moonlight…`); sfx('summon'); await sleep(900); mark('telegraph'); break; }
       case 'veil': {
         const u = U(e.tgt);
@@ -3973,6 +3995,7 @@
   }
   async function allOutSequence(e) {
     const actor = B.U(e.src);
+    GX('allout', { u: actor });
     // Sheet 2: the one who starts it dashes in first (a short beat; reduced motion / Performance: the held frame).
     { const fp = posedFighter(actor); if (fp && has2(actor.mid)) { mark('fighter-dash'); await animateShadow(fp, 'dash', 380); } }
     await stills([finishArt(actor.mid)], 600);
@@ -4255,12 +4278,14 @@
     let last = ST().remember ? cur.root : null;
     for (;;) {
       showWho(u, B.S.oneMore ? '1 MORE!' : '');
+      GX('menu', { u });
       mark('command');
       const items = rootItems(u);
       if (items.some(x => x.v === 'shift')) tip('shift');
       const c = await listMenu({ items, cls: 'root', start: startAt(items, last) });
       if (c === RUSH) return RUSH;
       last = c;
+      GX('cmd', { u, c });
       if (c !== 'theurgy' && c !== 'shift' && c !== 'duo') cur.root = c;
       if (c === 'theurgy') return { type: 'theurgy' };
       if (c === 'duo') return { type: 'duo' };
@@ -4442,6 +4467,7 @@
         <h2><small>They’re all down</small>ALL-OUT ATTACK?</h2>
         <div class="row"><button type="button" class="bt-btn pink on" data-v="1"><span>Go!</span></button><button type="button" class="bt-btn" data-v="0"><span>Not yet</span></button></div></div>`;
       BT.root.appendChild(p);
+      GX('prompt', { el: p, parts });
       const btns = [...p.querySelectorAll('[data-v]')];
       let i = 0;
       const paint = () => btns.forEach((b, j) => b.classList.toggle('on', j === i));
@@ -4537,6 +4563,7 @@
       el.innerHTML = `<i style="--d:0s"></i><i style="--d:.07s"></i><i style="--d:.14s"></i><b>${esc(floor.label)} · ${esc(floor.block.toUpperCase())}<small>Shadows ahead</small></b>`;
       el.querySelectorAll('i, b').forEach(x => { x.style.animationDuration = `${1300 / speed()}ms`; });
       BT.root.appendChild(el);
+      GX('intro', { el, floor });
       sfx('escape');
       await sleep(1100);
     }
