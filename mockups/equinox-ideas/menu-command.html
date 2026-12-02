@@ -254,8 +254,8 @@
 .p3 .sink.art .still { -webkit-mask: linear-gradient(#000, #000), var(--hairm) 0 0 / 100% 100% no-repeat; -webkit-mask-composite: xor; mask: linear-gradient(#000, #000), var(--hairm) 0 0 / 100% 100% no-repeat; mask-composite: exclude; }
 .p3 .sink { --hairm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='2.5'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath d='M-5 -5H37L34 12L30 30L27 55L20 76L-5 80Z'/%3E%3Cpath d='M63 -5H105V74H86L78 52L73 34L67 16Z'/%3E%3Cpath d='M37 -5H63L62 5H38Z'/%3E%3C/g%3E%3C/svg%3E"); }
 /* Kat's eight drawn frames (Dec 2): one shows at a time, cross-fading; they replace the code-made hair sway and blink */
-.p3 .sink .fr { opacity: 0; transition: opacity .12s linear; }
-.p3 .sink .fr.on { opacity: 1; }
+.p3 .sink.art.frames img.fr { opacity: 0; transition: opacity .12s linear; } /* (more specific than .p3 .sink.art img, which set every frame to 1) */
+.p3 .sink.art.frames img.fr.on { opacity: 1; }
 .p3 .sink.frames .still, .p3 .sink.frames .wave, .p3 .sink.frames .blink { display: none !important; }
 /* 67U: the blink. The closed-eyes picture sits over the open one, shown only round her eyes, flicking on for a moment
    (a single blink, then a double one, on a 7 s loop). */
