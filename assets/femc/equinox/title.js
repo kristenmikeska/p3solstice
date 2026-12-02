@@ -2,7 +2,7 @@
    The Equilux title from the approved mockup (mockups/equinox-ui/equilux.html, screen A): a 12-hour clock whose hand ticks
    once a second and splits the bone day from the red-black night; any pointer movement, touch or key brings the night over
    the whole screen (dusk) until six seconds of rest.
-   Menu: Continue (once an Equinox save exists) · New Game · Import from Solstice · Back to Solstice.
+   Menu: Continue (once an Equinox save exists) · New Game · Import from Solstice · The Story So Far (the recap) · Back to Solstice.
      New Game   → a fresh start (nothing carried over).
      Import     → FemcEquinoxImport.slots() (Solstice's autosave and slots, read only); a finished year can be picked; its
                   preview is FemcEquinoxImport.read(key) (looks, leftover Velvet Plumes, album, finished epilogues).
@@ -106,6 +106,7 @@
     { id: 'continue', label: 'Continue', hide: function () { return !hasSave(); } },
     { id: 'new', label: 'New Game' },
     { id: 'import', label: 'Import from Solstice' },
+    { id: 'story', label: 'The Story So Far' },   // Dec 1 2026: the recap pages (../p3equinox/femc-equinox-story.html)
     { id: 'back', label: 'Back to Solstice' }
   ];
   function paintMenu(focusId) {
@@ -133,6 +134,7 @@
     if (go === 'new') openNew();
     else if (go === 'import') openImport();
     else if (go === 'continue') leave(GAME + '?go=continue');
+    else if (go === 'story') leave('../p3equinox/femc-equinox-story.html');
     else if (go === 'back') leave('femc-game.html');
   });
 
