@@ -304,7 +304,11 @@
 .frame[data-list="dial"] .pw.on { transform: translate(-100%, -50%) rotate(var(--pr, 0deg)) translateX(-.18em) scale(1.12); }
 .frame[data-list="dial"] .pw .rn { display: inline-block; order: 2; position: relative; z-index: 2; margin-left: .35em; font: 700 .42em/1 Georgia, "Times New Roman", serif; font-style: normal; letter-spacing: .08em; color: var(--red); vertical-align: .55em; }
 .frame[data-list="dial"] .pw.on .rn { color: #140306; }
+.p3 .lwrap { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
 .p3 .ldeco { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+.frame.editing .p3 .ldeco > *, .frame.editing .p3 .ldeco .knot { pointer-events: auto; }
+.frame.editing .p3 .ldeco.pc-on > * { outline: .25cqh dashed var(--bone); outline-offset: .2cqh; }
+.frame.editing .p3 .lwrap.pc-on .pw, .frame.editing .p3 .lwrap.pc-on .ldeco > * { outline: .25cqh dashed var(--bone); outline-offset: .2cqh; }
 .p3 .ldeco > * { position: absolute; display: none; }
 /* depth gauge: a bone rule with ticks, a red notch at the chosen depth */
 .frame[data-list="drum"] .ldeco .gauge { display: block; left: calc(50cqw + var(--lgx) * var(--u)); top: calc(50cqh + (var(--lgy) - 40) * var(--u)); width: calc(1.6 * var(--u)); height: calc(80 * var(--u));
@@ -323,6 +327,7 @@
 /* red thread: one thread down into the water, a knot for each entry; the chosen one gets the slipping red knot */
 .frame[data-list="thread"] .ldeco .thread { display: block; left: calc(50cqw + var(--ltx) * var(--u)); top: 0; width: calc(.32 * var(--u)); height: calc(50cqh + var(--ltb) * var(--u)); margin-left: calc(-.16 * var(--u)); background: linear-gradient(#d7102c, #d7102c 85%, rgba(215, 16, 44, 0)); box-shadow: 0 0 calc(.8 * var(--u)) rgba(215, 16, 44, .55); transform-origin: 50% 0; animation: tsway 7s ease-in-out infinite; }
 @keyframes tsway { 50% { rotate: .5deg; } }
+.frame[data-list="thread"] .ldeco [data-knots] { display: block; inset: 0; }
 .frame[data-list="thread"] .ldeco .knot { display: block; left: calc(50cqw + var(--ltx) * var(--u)); top: calc(50cqh + var(--ky) * var(--u)); width: calc(1.1 * var(--u)); height: calc(1.1 * var(--u)); margin: calc(-.55 * var(--u)) 0 0 calc(-.55 * var(--u)); border-radius: 50%; background: #8f0b1f; box-shadow: 0 0 0 calc(.2 * var(--u)) rgba(246, 239, 233, .5); }
 .frame[data-list="thread"] .ldeco .bead { display: block; left: calc(50cqw + var(--ltx) * var(--u)); top: calc(50cqh + var(--lby) * var(--u)); width: calc(2.4 * var(--u)); height: calc(2.4 * var(--u)); margin: calc(-1.2 * var(--u)) 0 0 calc(-1.2 * var(--u)); border-radius: 50%; background: var(--red); box-shadow: 0 0 0 calc(.35 * var(--u)) #140306, 0 0 calc(1.6 * var(--u)) rgba(215, 16, 44, .9); transition: top .45s cubic-bezier(.3, 1.3, .5, 1); }
 .frame[data-list="thread"] .ldeco .tie { display: block; left: calc(50cqw + var(--ltx) * var(--u)); top: calc(50cqh + var(--lby) * var(--u)); width: calc(4 * var(--u)); height: calc(.3 * var(--u)); margin-top: calc(-.15 * var(--u)); background: var(--red); transition: top .45s cubic-bezier(.3, 1.3, .5, 1); }
@@ -391,8 +396,10 @@
       <div class="vmenu" aria-hidden="true">MENU</div>
       <div class="sinkwrap"><div class="sink at" style="--x:var(--sx);--y:var(--sy)" data-sink><div class="bob"><div class="rot"><i class="glow"></i><img class="still" alt=""><img class="wave" alt=""><img class="blink" alt=""><i class="tint"></i></div></div></div></div>
       <div class="shard3" data-shards></div>
+      <div class="lwrap">
       <div class="ldeco" data-ldeco><i class="gauge"></i><i class="notch"></i><b class="depth" data-depth></b><i class="rim"></i><i class="rim2"></i><i class="hand"></i><i class="pivot"></i><i class="thread"></i><span data-knots></span><i class="tie"></i><i class="bead"></i></div>
       <div class="plist" data-plist></div>
+      </div>
       <div class="wal"><b>¥12,480</b><small>current wallet</small></div>
       <div class="tip3"><b data-tip3></b><small>Command</small><span class="k3"><span><i>Enter</i>Confirm</span><span><i>Esc</i>Close</span></span></div>
       <span class="stand" style="left:1.5cqw;bottom:1.5cqh" data-stand3>Stand-ins: Solar sinking, the splash</span>
@@ -416,7 +423,7 @@
     <div class="ed-sl" id="edSl"></div>
     <div class="ed-btns"><button type="button" data-ed="back">Send back</button><button type="button" data-ed="front">Bring forward</button><button type="button" data-ed="undo">Undo</button><button type="button" data-ed="reset">Reset piece</button><button type="button" data-ed="resetall">Reset all</button><button type="button" data-ed="copy">Copy for Claude</button><span class="ed-msg" id="edMsg"></span></div>
     <textarea id="edOut" readonly></textarea>
-    <p class="ed-tip"><b>Click</b> a piece on the screen (or its name above), then <b>drag</b> to move it. <b>Scroll</b> to resize, <b>Shift + scroll</b> to turn. Keys: <b>arrows</b> nudge (hold Shift for bigger steps), <b>+ / −</b> size, <b>[ / ]</b> turn, <b>Cmd+Z</b> undo, <b>Esc</b> lets go. Clicking a word picks just that word; <b>All the words</b> (in the list) moves the whole menu at once. The shards are easiest to pick from the list. Your changes save in this browser by themselves; when you're happy, press <b>Copy for Claude</b> and paste it to me.</p>
+    <p class="ed-tip"><b>Click</b> a piece on the screen (or its name above), then <b>drag</b> to move it. <b>Scroll</b> to resize, <b>Shift + scroll</b> to turn. Keys: <b>arrows</b> nudge (hold Shift for bigger steps), <b>+ / −</b> size, <b>[ / ]</b> turn, <b>Cmd+Z</b> undo, <b>Esc</b> lets go. Clicking a word picks just that word; <b>All the words</b> moves the words together, <b>Clock / gauge / thread</b> moves the drawing, and <b>Whole list</b> moves and resizes both at once. Each list style (Slant, Depth gauge, Clock face, Red thread) keeps its own layout, so switch styles above and edit each one. The shards are easiest to pick from the list. Your changes save in this browser by themselves; when you're happy, press <b>Copy for Claude</b> and paste it to me.</p>
   </div>
 </main>
 <!-- Dec 2: the water sway for Solar's hair (P3): slow noise that drifts, bending the hair a little -->
@@ -1326,18 +1333,19 @@
    degrees, z layer, saved separately for the wide screen and the phone shape. LAYOUT is the one Kat sent (baked in); her browser's
    saved copy wins while she edits. Copy for Claude gives the JSON to paste back here. */
 (function () {
-  var LAYOUT = { wide: {}, tall: {} };
+  var LAYOUT = {};
   var KEY = 'kg-eqx-menu164-layout';
   var F = document.getElementById('F'), A = F.querySelector('.look.p3'), ED = document.getElementById('ed');
   var words = function () { return [].slice.call(A.querySelectorAll('.pw')); };
-  var PIECES = [['words', 'All the words', '.plist'], ['vmenu', 'MENU', '.vmenu'], ['solar', 'Solar', '.sink'], ['wallet', 'Wallet', '.wal'], ['tip', 'Tip and keys', '.tip3'], ['shards', 'Shards', '.shard3']];
+  var PIECES = [['whole', 'Whole list (words + clock / gauge / thread)', '.lwrap'], ['words', 'All the words', '.plist'], ['deco', 'Clock / gauge / thread', '.ldeco'], ['vmenu', 'MENU', '.vmenu'], ['solar', 'Solar', '.sink'], ['wallet', 'Wallet', '.wal'], ['tip', 'Tip and keys', '.tip3'], ['shards', 'Shards', '.shard3']];
   words().forEach(function (w, i) { PIECES.push(['w' + i, w.getAttribute('aria-label'), '.pw[data-e="' + i + '"]']); });
   var NAME = {}; PIECES.forEach(function (p) { NAME[p[0]] = p; });
   var node = function (id) { return NAME[id] ? A.querySelector(NAME[id][2]) : null; };
-  var CLICK_ORDER = PIECES.filter(function (p) { return /^w\d/.test(p[0]); }).map(function (p) { return p[0]; }).concat(['wallet', 'tip', 'vmenu', 'solar']);
-  var base = {}, D = { wide: {}, tall: {} }, cur = null, on = false, undo = [];
-  var shape = function () { return F.clientWidth >= F.clientHeight ? 'wide' : 'tall'; };
-  var L = function () { return D[shape()]; };
+  var CLICK_ORDER = PIECES.filter(function (p) { return /^w\d/.test(p[0]); }).map(function (p) { return p[0]; }).concat(['wallet', 'tip', 'deco', 'vmenu', 'solar']);
+  var base = {}, D = {}, cur = null, on = false, undo = [];
+  // one layout per screen shape AND per list style: wide, wide-dial, tall-drum...
+  var shape = function () { return (F.clientWidth >= F.clientHeight ? 'wide' : 'tall') + (F.dataset.list ? '-' + F.dataset.list : ''); };
+  var L = function () { var k = shape(); return D[k] || (D[k] = {}); };
   var get = function (id) { var l = L(); return l[id] || (l[id] = { x: 0, y: 0, s: 1, r: 0 }); };
   var r2 = function (v) { return Math.round(v * 100) / 100; };
   var uPx = function () { return Math.min(F.clientHeight / 100, .75 * F.clientWidth / 100); };
@@ -1356,13 +1364,13 @@
     Object.keys(l).forEach(function (id) { var v = l[id]; if (v.x || v.y || v.r || v.s !== 1 || v.z != null) { out[id] = { x: r2(v.x), y: r2(v.y), s: Math.round(v.s * 1000) / 1000, r: r2(v.r) }; if (v.z != null) out[id].z = v.z; } });
     return out;
   }
-  function clean() { var o = {}; ['wide', 'tall'].forEach(function (k) { var c = clean1(D[k]); if (Object.keys(c).length) o[k] = c; }); return o; }
+  function clean() { var o = {}; Object.keys(D).forEach(function (k) { var c = clean1(D[k]); if (Object.keys(c).length) o[k] = c; }); return o; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(clean())); } catch (e) {} }
   function load() {
     var saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
     var src = saved && Object.keys(saved).length ? saved : LAYOUT;
-    D = { wide: JSON.parse(JSON.stringify((src && src.wide) || {})), tall: JSON.parse(JSON.stringify((src && src.tall) || {})) };
-    ['wide', 'tall'].forEach(function (k) { Object.keys(D[k]).forEach(function (id) { var v = D[k][id]; v.x = v.x || 0; v.y = v.y || 0; v.r = v.r || 0; v.s = v.s == null ? 1 : v.s; }); });
+    D = JSON.parse(JSON.stringify(src || {}));
+    Object.keys(D).forEach(function (k) { Object.keys(D[k]).forEach(function (id) { var v = D[k][id]; v.x = v.x || 0; v.y = v.y || 0; v.r = v.r || 0; v.s = v.s == null ? 1 : v.s; }); });
   }
   var snapT = 0;
   function snap(force) { var t = Date.now(); if (!force && t - snapT < 500) { snapT = t; return; } snapT = t; undo.push(JSON.stringify(D)); if (undo.length > 80) undo.shift(); }
@@ -1401,7 +1409,7 @@
       else { out.select(); say('Press Cmd+C to copy the text below.'); }
       return;
     }
-    if (k === 'resetall') { if (!confirm('Put every piece back where it started?')) return; snap(true); D[shape()] = {}; paintAll(); save(); readout(); say('All back to the start.'); return; }
+    if (k === 'resetall') { if (!confirm('Put every piece back where it started (for this list style)?')) return; snap(true); D[shape()] = {}; paintAll(); save(); readout(); say('All back to the start.'); return; }
     if (!cur) { say('Pick a piece first.'); return; }
     snap(true);
     if (k === 'reset') { delete L()[cur]; paintPiece(cur); save(); readout(); return; }
@@ -1421,7 +1429,7 @@
     if (!on || !A.contains(e.target) && e.target !== F) return;
     var id = hit(e.clientX, e.clientY); if (!id) return;
     e.preventDefault(); e.stopPropagation();
-    if (!(cur === 'words' && /^w\d/.test(id))) pick(id); // with All the words picked, grabbing any word drags the whole list
+    if (!(cur === 'words' && /^w\d/.test(id)) && !(cur === 'whole' && (/^w\d/.test(id) || id === 'deco'))) pick(id); // with All the words (or Whole list) picked, grabbing any part drags it all
     snap(true);
     var v = get(cur); drag = { x: e.clientX, y: e.clientY, vx: v.x, vy: v.y, u: uPx() };
     F.classList.add('dragging'); try { F.setPointerCapture(e.pointerId); } catch (er) {}
@@ -1467,7 +1475,7 @@
     btn.textContent = on ? 'Done editing' : 'Edit layout';
   });
   load(); paintAll(); readout();
-  window.__ed164 = { paint: paintAll, layout: function () { return clean(); } };
+  window.__ed164 = { paint: function () { paintAll(); readout(); }, layout: function () { return clean(); } };
 })();
 </script>
 </body>
