@@ -245,6 +245,10 @@
 .a .plate .pt b { display: block; font: italic 900 3.5cqh/1 var(--loud); letter-spacing: .02em; white-space: nowrap; }
 .a .plate .pt small { display: block; margin-top: .45cqh; font: 600 1.65cqh/1.1 var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .a .plate.on .pt { margin-left: 9%; }
+/* Dec 2 (Kat): the grey line only shows on the chosen bar; the others are just the word, centred in the bar */
+.a .plate .pt small { max-height: 0; margin-top: 0; opacity: 0; transform: translateX(-1.5cqw); transition: max-height .2s ease-out, margin-top .2s ease-out, opacity .18s .05s, transform .22s .05s cubic-bezier(.2, .8, .3, 1); }
+.a .plate.on .pt small { max-height: 2.4cqh; margin-top: .45cqh; opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .a .plate .pt small { transition: none; } }
 /* Dec 2: Kat's layout editor for A (like the Boutique's): move, resize, turn and layer every piece. Each piece gets the
    individual translate / rotate / scale properties (they stack before its own transform), in cqw / cqh so it holds on any size. */
 .a .cc::before { translate: var(--pin-x, 0) var(--pin-y, 0); rotate: var(--pin-r, 0deg); scale: var(--pin-s, 1); }
@@ -566,7 +570,7 @@
    s size, r turn in degrees, z layer. LAYOUT is the one Kat sent (baked in); her browser's saved copy wins while she edits.
    Copy for Claude gives the JSON to paste back here. */
 (function () {
-  var LAYOUT = {};
+  var LAYOUT = {"solar":{"x":-2.72,"y":32.22,"s":1.806,"r":0},"plates":{"x":-0.62,"y":-0.97,"s":1,"r":0},"top":{"x":1.75,"y":-1.43,"s":1.151,"r":0},"word":{"x":2.88,"y":0.37,"s":1.372,"r":0},"sub":{"x":-2.41,"y":1.77,"s":1,"r":0}}; // Kat, Dec 2
   var KEY = 'kg-eqx-hub162-layout';
   var F = document.getElementById('F'), A = F.querySelector('.look.a'), ED = document.getElementById('ed');
   var PIECES = [
