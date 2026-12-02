@@ -254,8 +254,8 @@
 .a .plate .pt b { font-size: 4.6cqh; }
 .a .plate .pt { rotate: -4.5deg; } /* the dark band climbs 4.5° across the (now taller) bar: the words follow it */
 .a .plate .pt small { font-size: 1.85cqh; }
-.a .plate.on .pt small { max-height: 2.8cqh; margin-top: .6cqh; }
-.a .plate .pt { transition: margin-bottom .2s ease-out; } .a .plate.on .pt { margin-bottom: 1.4cqh; } /* lifts the word and its grey line off the bar's bottom edge */
+.a .plate.on .pt small { max-height: 2.8cqh; margin-top: -.1cqh; }
+.a .plate .pt { transition: margin-bottom .2s ease-out; } .a .plate.on .pt { margin-bottom: .5cqh; } /* lifts the word and its grey line off the bar's bottom edge */
 .a .plates { gap: 0; } .a .plate + .plate { margin-top: -3cqh; } .a .plate.on { transform: translateX(-1.2cqw) scale(1.02); } /* no big grow, so the chosen bar doesn't climb onto its neighbours */ /* the bar art is a third see-through edge: pull the bars together so the dark bands sit close */
 /* Dec 2: Kat's layout editor for A (like the Boutique's): move, resize, turn and layer every piece. Each piece gets the
    individual translate / rotate / scale properties (they stack before its own transform), in cqw / cqh so it holds on any size. */
@@ -583,17 +583,17 @@
   var F = document.getElementById('F'), A = F.querySelector('.look.a'), ED = document.getElementById('ed');
   var PIECES = [
     ['top', 'Top line', '.title .k'], ['word', 'THE WELL', '.title .htitle, .title .ransom'], ['sub', 'Tonight’s descent', '.title .sub'],
-    ['title', 'Whole title', '.title'], ['plates', 'Commands', '.plates'], ['words', 'Words on the bars', '.plates .pt'], ['card', 'Card', '.cc'], ['pin', 'Pin', null],
+    ['title', 'Whole title', '.title'], ['plates', 'Commands', '.plates'], ['words', 'Words on the bars', '.plates .pt'], ['greys', 'Grey lines', '.plates .pt small'], ['card', 'Card', '.cc'], ['pin', 'Pin', null],
     ['solar', 'Solar', '.fig'], ['navl', 'Fuuka line', '.navl'], ['tools', 'Help / Settings', '.tools'],
     ['cracks', 'Cracks', '.hart .hcr'], ['backdrop', 'Backdrop', '.hart']
   ];
-  var CLICK_ORDER = ['top', 'word', 'sub', 'words', 'plates', 'navl', 'tools', 'card', 'solar', 'cracks', 'backdrop'];
+  var CLICK_ORDER = ['top', 'word', 'sub', 'greys', 'words', 'plates', 'navl', 'tools', 'card', 'solar', 'cracks', 'backdrop'];
   var el = {}, all = {}, base = {}, L = {}, cur = null, on = false, undo = [];
   PIECES.forEach(function (p) {
     if (!p[2]) return;
     var n = null; p[2].split(', ').some(function (q) { n = A.querySelector(q); return n; }); if (!n) return; // first that exists (your THE WELL before the drawn letters)
     el[p[0]] = n; n.setAttribute('data-pc', p[0]);
-    if (p[0] === 'words') { all.words = [].slice.call(A.querySelectorAll(p[2])); all.words.forEach(function (w) { w.setAttribute('data-pc', 'words'); }); }
+    if (p[0] === 'words' || p[0] === 'greys') { all[p[0]] = [].slice.call(A.querySelectorAll(p[2])); all[p[0]].forEach(function (w) { w.setAttribute('data-pc', p[0]); }); }
     base[p[0]] = parseInt(getComputedStyle(n).zIndex, 10); if (isNaN(base[p[0]])) base[p[0]] = 0;
   });
   if (el.card) el.pin = el.card;
