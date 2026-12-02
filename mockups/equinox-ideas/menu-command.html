@@ -254,8 +254,9 @@
 .p3 .sink.art .still { -webkit-mask: linear-gradient(#000, #000), var(--hairm) 0 0 / 100% 100% no-repeat; -webkit-mask-composite: xor; mask: linear-gradient(#000, #000), var(--hairm) 0 0 / 100% 100% no-repeat; mask-composite: exclude; }
 .p3 .sink { --hairm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='2.5'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath d='M-5 -5H37L34 12L30 30L27 55L20 76L-5 80Z'/%3E%3Cpath d='M63 -5H105V74H86L78 52L73 34L67 16Z'/%3E%3Cpath d='M37 -5H63L62 5H38Z'/%3E%3C/g%3E%3C/svg%3E"); }
 /* Kat's eight drawn frames (Dec 2): one shows at a time, cross-fading; they replace the code-made hair sway and blink */
-.p3 .sink.art.frames img.fr { opacity: 0; transition: opacity .12s linear; } /* (more specific than .p3 .sink.art img, which set every frame to 1) */
-.p3 .sink.art.frames img.fr.on { opacity: 1; }
+.p3 .sink.art.frames img.fr { opacity: 0; transition: none; } /* (more specific than .p3 .sink.art img, which set every frame to 1) */
+.p3 .sink.art.frames img.fr.prev { opacity: 1; z-index: 1; }   /* slow dissolves, underwater: the last frame stays solid underneath... */
+.p3 .sink.art.frames img.fr.on { opacity: 1; z-index: 2; transition: opacity 1s ease-in-out; }   /* ...while the next fades in over it */
 .p3 .sink.frames .still, .p3 .sink.frames .wave, .p3 .sink.frames .blink { display: none !important; }
 /* 67U: the blink. The closed-eyes picture sits over the open one, shown only round her eyes, flicking on for a moment
    (a single blink, then a double one, on a 7 s loop). */
@@ -613,16 +614,17 @@
     if (reduce || look === 'x') return;
     F.classList.add('play'); clearTimeout(playT); playT = setTimeout(function () { F.classList.remove('play'); }, 2200);
   }
-  /* Kat's eight frames (Dec 2): they loop in her order, 1 to 8 and round again, the whole time the menu is open (her hair
-     floating, her eyes closing and opening), each one cross-fading into the next. */
-  var frT;
+  /* Kat's eight frames (Dec 2): they loop the whole time the menu is open, slowly, each one dissolving into the next (1 s fades,
+     about 1.3 s a frame) so she drifts like she's underwater. Ordered so her eyes move smoothly (her files 1-8 are 0-7 here):
+     open, open, half, half, nearly shut, shut, shut, nearly shut, and back to open: a slow, sleepy close and open. */
+  var frT, ORDER = [4, 6, 7, 3, 1, 0, 2, 5];
   function frames() {
     var fr = F.querySelectorAll('.p3 .sink .fr'); if (!fr.length) return;
     clearTimeout(frT);
-    var show = function (k) { fr.forEach(function (im, j) { im.classList.toggle('on', j === k); }); };
+    var cur = -1, show = function (k) { fr.forEach(function (im, j) { im.classList.toggle('prev', j === cur && j !== k); im.classList.toggle('on', j === k); }); cur = k; };
     if (reduce) { show(4); return; }
     var k = 0;
-    (function step() { show(k); k = (k + 1) % fr.length; frT = setTimeout(step, 300); })();
+    (function step() { show(ORDER[k]); k = (k + 1) % ORDER.length; frT = setTimeout(step, 1300); })();
   }
   function endClose() { clearTimeout(closeT); F.classList.remove('closing'); tearAnims.forEach(function (a) { a.cancel(); }); tearAnims = []; }
   function openMenu() { if (!F.classList.contains('shut')) return; endClose(); F.classList.remove('shut'); play(); }
