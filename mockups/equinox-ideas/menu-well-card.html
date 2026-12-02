@@ -235,6 +235,16 @@
   .c .knots { top: 24cqh; width: 40cqw; }
 }
 
+/* Dec 2 (Kat: "the text doesn't fit in the bars"): each plate keeps the bar art's own shape (1898 x 385, no stretching) and
+   the words sit inside the bar, centred and tilted to its slant. The on plate's art is wider (2043 x 365), drawn at full width. */
+.a .plates { transform: rotate(-3deg); gap: .4cqh; }
+.a .plate, .a .plate.on { display: grid; place-items: center; width: 34cqw; min-width: 0; aspect-ratio: 1898 / 385; padding: 0; text-align: center;
+  background-size: 100% 100%; background-position: center; }
+.a .plate.on { background-size: 100% auto; }
+.a .plate .pt { display: block; max-width: 74%; margin: 0 0 0 4%; rotate: -3.2deg; }
+.a .plate .pt b { display: block; font: italic 900 3.5cqh/1 var(--loud); letter-spacing: .02em; white-space: nowrap; }
+.a .plate .pt small { display: block; margin-top: .45cqh; font: 600 1.65cqh/1.1 var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.a .plate.on .pt { margin-left: 9%; }
 /* Dec 2: Kat's layout editor for A (like the Boutique's): move, resize, turn and layer every piece. Each piece gets the
    individual translate / rotate / scale properties (they stack before its own transform), in cqw / cqh so it holds on any size. */
 .a .cc::before { translate: var(--pin-x, 0) var(--pin-y, 0); rotate: var(--pin-r, 0deg); scale: var(--pin-s, 1); }
@@ -402,7 +412,7 @@
   }
   function cmdHtml(c, i) {
     var t = CMDS[i][0], s = CMDS[i][1];
-    if (c === 'a') return '<button type="button" class="plate" data-c="' + i + '" tabindex="-1">' + t + '<small>' + s + '</small></button>';
+    if (c === 'a') return '<button type="button" class="plate" data-c="' + i + '" tabindex="-1"><span class="pt"><b>' + t + '</b><small>' + s + '</small></span></button>';
     if (c === 'b') return '<button type="button" class="hr" data-c="' + i + '" tabindex="-1"><i>' + ROMAN[i] + '</i><span><b>' + t + '</b><small>' + s + '</small></span></button>';
     return '<button type="button" class="kn" data-c="' + i + '" tabindex="-1"><i></i><b>' + t + '</b><small>' + s + '</small></button>';
   }
@@ -561,16 +571,17 @@
   var F = document.getElementById('F'), A = F.querySelector('.look.a'), ED = document.getElementById('ed');
   var PIECES = [
     ['top', 'Top line', '.title .k'], ['word', 'THE WELL', '.title .htitle, .title .ransom'], ['sub', 'Tonight’s descent', '.title .sub'],
-    ['title', 'Whole title', '.title'], ['plates', 'Commands', '.plates'], ['card', 'Card', '.cc'], ['pin', 'Pin', null],
+    ['title', 'Whole title', '.title'], ['plates', 'Commands', '.plates'], ['words', 'Words on the bars', '.plates .pt'], ['card', 'Card', '.cc'], ['pin', 'Pin', null],
     ['solar', 'Solar', '.fig'], ['navl', 'Fuuka line', '.navl'], ['tools', 'Help / Settings', '.tools'],
     ['cracks', 'Cracks', '.hart .hcr'], ['backdrop', 'Backdrop', '.hart']
   ];
-  var CLICK_ORDER = ['top', 'word', 'sub', 'plates', 'navl', 'tools', 'card', 'solar', 'cracks', 'backdrop'];
-  var el = {}, base = {}, L = {}, cur = null, on = false, undo = [];
+  var CLICK_ORDER = ['top', 'word', 'sub', 'words', 'plates', 'navl', 'tools', 'card', 'solar', 'cracks', 'backdrop'];
+  var el = {}, all = {}, base = {}, L = {}, cur = null, on = false, undo = [];
   PIECES.forEach(function (p) {
     if (!p[2]) return;
     var n = null; p[2].split(', ').some(function (q) { n = A.querySelector(q); return n; }); if (!n) return; // first that exists (your THE WELL before the drawn letters)
     el[p[0]] = n; n.setAttribute('data-pc', p[0]);
+    if (p[0] === 'words') { all.words = [].slice.call(A.querySelectorAll(p[2])); all.words.forEach(function (w) { w.setAttribute('data-pc', 'words'); }); }
     base[p[0]] = parseInt(getComputedStyle(n).zIndex, 10); if (isNaN(base[p[0]])) base[p[0]] = 0;
   });
   if (el.card) el.pin = el.card;
@@ -583,10 +594,12 @@
       if (v) { n.style.setProperty('--pin-x', v.x + 'cqw'); n.style.setProperty('--pin-y', v.y + 'cqh'); n.style.setProperty('--pin-r', v.r + 'deg'); n.style.setProperty('--pin-s', v.s); }
       return;
     }
-    n.style.translate = v && (v.x || v.y) ? v.x + 'cqw ' + v.y + 'cqh' : '';
-    n.style.rotate = v && v.r ? v.r + 'deg' : '';
-    n.style.scale = v && v.s !== 1 ? String(v.s) : '';
-    n.style.zIndex = v && v.z != null ? v.z : '';
+    (all[id] || [n]).forEach(function (n) {
+      n.style.translate = v && (v.x || v.y) ? v.x + 'cqw ' + v.y + 'cqh' : '';
+      if (id === 'words') n.style.rotate = 'calc(-3.2deg + ' + (v ? v.r : 0) + 'deg)'; else n.style.rotate = v && v.r ? v.r + 'deg' : '';
+      n.style.scale = v && v.s !== 1 ? String(v.s) : '';
+      n.style.zIndex = v && v.z != null ? v.z : '';
+    });
   }
   function paintAll() { Object.keys(el).forEach(paintPiece); }
   function clean() { // drop untouched pieces so the JSON stays short
@@ -623,7 +636,7 @@
     cur = id;
     A.querySelectorAll('.pc-on').forEach(function (n) { n.classList.remove('pc-on'); });
     if (el.card) el.card.classList.remove('pc-pin');
-    if (id === 'pin') el.card.classList.add('pc-pin'); else if (id && el[id]) el[id].classList.add('pc-on');
+    if (id === 'pin') el.card.classList.add('pc-pin'); else if (id && el[id]) (all[id] || [el[id]]).forEach(function (n) { n.classList.add('pc-on'); });
     list.querySelectorAll('[data-pk]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.pk === id); });
     readout();
   }
@@ -651,7 +664,7 @@
   function doUndo() { if (!undo.length) { say('Nothing to undo.'); return; } L = JSON.parse(undo.pop()); paintAll(); save(); readout(); }
 
   /* On the screen: click picks, drag moves, scroll resizes, Shift + scroll turns */
-  function hit(t) { for (var i = 0; i < CLICK_ORDER.length; i++) { var n = el[CLICK_ORDER[i]]; if (n && (n === t || n.contains(t))) return CLICK_ORDER[i]; } return null; }
+  function hit(t) { for (var i = 0; i < CLICK_ORDER.length; i++) { var ns = all[CLICK_ORDER[i]] || [el[CLICK_ORDER[i]]]; if (ns.some(function (n) { return n && (n === t || n.contains(t)); })) return CLICK_ORDER[i]; } return null; }
   var drag = null;
   F.addEventListener('pointerdown', function (e) {
     if (!on) return;

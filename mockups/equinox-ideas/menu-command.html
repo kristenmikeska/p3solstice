@@ -172,7 +172,7 @@
   animation: rise var(--bd) var(--bl) linear infinite; }
 @keyframes rise { 0% { transform: translate(0, 0); opacity: 0; } 8% { opacity: 1; } 50% { transform: translate(calc(var(--bw) * var(--u)), -60cqh); } 100% { transform: translate(0, -118cqh); opacity: .2; } }
 /* the vertical MENU down the left edge */
-.p3 .vmenu { position: absolute; z-index: 4; left: calc(50cqw + var(--vx) * var(--u)); top: 50%; writing-mode: vertical-rl; transform: translateY(-50%) rotate(180deg);
+.p3 .vmenu { position: absolute; z-index: 6; left: calc(50cqw + var(--vx) * var(--u)); top: 50%; writing-mode: vertical-rl; transform: translateY(-50%) rotate(180deg);
   font: 400 calc(var(--vs) * var(--u))/.8 Anton, Impact, sans-serif; letter-spacing: -.02em; color: var(--ink); text-shadow: calc(-.9 * var(--u)) calc(.9 * var(--u)) 0 #4a3537; pointer-events: none; white-space: nowrap; }
 /* Solar sinking, upside down (stand-in: her black-and-white portrait recoloured bone and red) */
 .p3 .sink { z-index: 5; width: calc(var(--sh) * var(--sa) * var(--u)); height: calc(var(--sh) * var(--u)); margin-left: calc(var(--sh) * var(--sa) * -.5 * var(--u)); margin-top: calc(var(--sh) * -.5 * var(--u)); pointer-events: none; }
@@ -246,6 +246,21 @@
 .p3 .sink.art img { filter: none; opacity: 1; } .p3 .sink.art .tint { display: none; }
 @media (prefers-reduced-motion: reduce) { .p3 .bubs i, .p3 .deep .caus, .p3 .sink .bob, .w.on .in { animation: none; } }
 [data-pat] { display: none !important; }
+
+/* Dec 2 (Kat's P3R cap): her hair sways in the water. Two copies of the picture: the still one with the hair masked out, and a
+   wavy one (SVG filter #hairwave) showing only the hair (both sides and the ponytail; the face never moves). */
+.p3 .sink .wave { display: none; }
+.p3 .sink.art .wave { display: block; filter: url(#hairwave); -webkit-mask: var(--hairm) 0 0 / 100% 100% no-repeat; mask: var(--hairm) 0 0 / 100% 100% no-repeat; }
+.p3 .sink.art .still { -webkit-mask: linear-gradient(#000, #000), var(--hairm) 0 0 / 100% 100% no-repeat; -webkit-mask-composite: xor; mask: linear-gradient(#000, #000), var(--hairm) 0 0 / 100% 100% no-repeat; mask-composite: exclude; }
+.p3 .sink { --hairm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='2.5'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath d='M-5 -5H37L34 12L30 30L27 55L20 76L-5 80Z'/%3E%3Cpath d='M63 -5H105V74H86L78 52L73 34L67 16Z'/%3E%3Cpath d='M37 -5H63L62 5H38Z'/%3E%3C/g%3E%3C/svg%3E"); }
+/* red shards drifting round her, like the P3R menu's */
+.p3 .shard3 { position: absolute; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; }
+.p3 .shard3 i { position: absolute; left: var(--x); top: var(--y); width: calc(var(--s) * var(--u)); height: calc(var(--s) * 1.5 * var(--u)); background: var(--c); opacity: var(--o);
+  clip-path: polygon(50% 0, 100% 58%, 34% 100%, 0 38%); transform: rotate(var(--r0)); animation: shd var(--d) var(--l) ease-in-out infinite alternate; }
+@keyframes shd { to { transform: translate(calc(var(--dx) * var(--u)), calc(var(--dy) * var(--u))) rotate(var(--r1)); } }
+.frame.play .p3 .shard3 { animation: fadeIn .5s .8s both; }
+.frame.closing .p3 .shard3 { opacity: 0; transition: opacity .2s; }
+@media (prefers-reduced-motion: reduce) { .p3 .sink.art .wave { display: none; } .p3 .sink.art .still { -webkit-mask: none; mask: none; } .p3 .shard3 i { animation: none; } }
 </style>
 </head>
 <body>
@@ -286,7 +301,8 @@
       <div data-splash></div>
       <div class="bubs" data-bubs></div>
       <div class="vmenu" aria-hidden="true">MENU</div>
-      <div class="sink at" style="--x:var(--sx);--y:var(--sy)" data-sink><div class="bob"><div class="rot"><i class="glow"></i><img alt=""><i class="tint"></i></div></div></div>
+      <div class="sink at" style="--x:var(--sx);--y:var(--sy)" data-sink><div class="bob"><div class="rot"><i class="glow"></i><img class="still" alt=""><img class="wave" alt=""><i class="tint"></i></div></div></div>
+      <div class="shard3" data-shards></div>
       <div class="plist" data-plist></div>
       <div class="wal"><b>¥12,480</b><small>current wallet</small></div>
       <div class="tip3"><b data-tip3></b><small>Command</small><span class="k3"><span><i>Enter</i>Confirm</span><span><i>Esc</i>Close</span></span></div>
@@ -303,6 +319,11 @@
     <span class="lbl" style="margin-left:12px">Menu</span><button type="button" data-oc="1">Close / open</button><button type="button" data-again="1">Play again</button>
     <span class="lbl" style="margin-left:12px" hidden>P5 panel</span><button type="button" data-pat="pattern" aria-pressed="true">1</button><button type="button" data-pat="pattern-2" aria-pressed="false">2</button><button type="button" data-pat="gothic" aria-pressed="false">3 (drawn)</button></div>
 </main>
+<!-- Dec 2: the water sway for Solar's hair (P3): slow noise that drifts, bending the hair a little -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hairwave" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="2" seed="7" result="n"><animate attributeName="baseFrequency" dur="7s" values="0.004 0.009;0.0052 0.0115;0.004 0.009" repeatCount="indefinite"/></feTurbulence>
+  <feOffset in="n" result="m"><animate attributeName="dy" dur="5s" values="0;30;0" repeatCount="indefinite"/><animate attributeName="dx" dur="6.5s" values="0;-24;0" repeatCount="indefinite"/></feOffset>
+  <feDisplacementMap in="SourceGraphic" in2="m" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <section class="notes">
   <div>
     <h2>What's here</h2>
@@ -360,14 +381,14 @@
       col: [-36, -22, 5.4, 3.2], st: [2, 6, -1, -4, 3, -6, 0, 4, -3], menu: [-40, 29.5, 8.5], tip: [-36, 42.5], yen: [-86, 38],
       tags: { quote: [33, -46, 3.4, -4], team: [52, -31.5, 2.4, 3], main: [40, -24, 3.6, -3], date: [64, -8, 5.4, -6] },
       slash: ['M44 -30 L8 22 L36 20', 'M50 -36 L14 18'],
-      sink: [-48, -4, 112, 166], v: [-96, 40], list: [3, -26, 6.6, 6.2], zig: [0, 5, 2, -1, 4, 1, 3, -2, 2]
+      sink: [-27, -38, 205, 194], v: [-92, 50], list: [2, -30, 7, 8.6], zig: [0, 9, 3.6, -1.8, 7.2, 1.8, 5.4, -3.6, 3.6] // Dec 2: zoomed in like Kat's P3R cap
     },
     tall: {
       glove: [-62, -64, 60], eye: [16, -48], fh: 120, sil: [-14, -78, 70], pa: 4, pb: 36, bd: [30, -2],
       col: [-33, -38, 5.9, 3.3], st: [2, 6, -1, -4, 3, -6, 0, 4, -3], menu: [-52, 16, 9], tip: [-50, 30], yen: [-62, 72],
       tags: { quote: [4, 40, 4, -4], team: [30, 52, 2.8, 3], main: [8, 59, 4, -3], date: [40, 66, 6, -6] },
       slash: ['M44 -78 L10 -36 L38 -38', 'M50 -84 L16 -40'],
-      sink: [-36, -44, 100, 166], v: [-80, 52], list: [-14, -24, 7.4, 6.8], zig: [0, 5, 2, -1, 4, 1, 3, -2, 2]
+      sink: [-22, -60, 190, 194], v: [-62, 56], list: [-14, -30, 8, 7.6], zig: [0, 8, 3, -1.5, 6, 1.5, 4.5, -3, 3]
     }
   };
 
@@ -517,11 +538,16 @@
     if (AM['menu-underwater']) { var dp = F.querySelector('.p3 .deep'); dp.classList.add('art'); dp.querySelector('img').src = AP + 'menu-underwater.webp' + AV; }
     if (AM['menu-vword']) { var vm = F.querySelector('.p3 .vmenu'); vm.classList.add('art'); vm.innerHTML = '<img alt="" src="' + AP + 'menu-vword.webp' + AV + '">'; }
     var sk = AM['menu-sink'];
-    if (sk) { sink.classList.add('art'); sink.querySelector('img').src = AP + 'menu-sink.webp' + AV; sink.style.setProperty('--sa', (sk[0] / sk[1]).toFixed(4)); }
+    if (sk) { sink.classList.add('art'); sink.querySelectorAll('img').forEach(function (im) { im.src = AP + 'menu-sink.webp' + AV; }); sink.style.setProperty('--sa', (sk[0] / sk[1]).toFixed(4)); }
     else miss.unshift('Solar sinking');
     var st3 = F.querySelector('[data-stand3]');
     if (miss.length) st3.textContent = 'Stand-ins: ' + miss.join(', '); else st3.remove();
     F.querySelector('[data-bubs]').innerHTML = bubsHtml();
+    // red and bone shards drifting round Solar (seeded, same every visit)
+    var sr = rng(4242), sh = '';
+    for (var q = 0; q < 16; q++) sh += '<i style="--x:' + (4 + sr() * 50).toFixed(1) + '%;--y:' + (6 + sr() * 88).toFixed(1) + '%;--s:' + (1.6 + sr() * 2.8).toFixed(2) + ';--c:' + ['#d7102c', '#8f0b1f', '#f6efe9', '#d7102c'][q % 4] +
+      ';--o:' + (.45 + sr() * .45).toFixed(2) + ';--r0:' + Math.round(sr() * 360) + 'deg;--r1:' + Math.round(sr() * 360) + 'deg;--dx:' + (sr() * 6 - 3).toFixed(1) + ';--dy:' + (-2 - sr() * 5).toFixed(1) + ';--d:' + (4 + sr() * 5).toFixed(1) + 's;--l:-' + (sr() * 5).toFixed(1) + 's"></i>';
+    F.querySelector('[data-shards]').innerHTML = sh;
     F.querySelector('[data-plist]').innerHTML = E.map(function (e, i) {
       return '<button type="button" class="pw" data-e="' + i + '" style="--i:' + i + '" aria-label="' + e[1] + '"><b>' + e[1] + '</b></button>';
     }).join('');
