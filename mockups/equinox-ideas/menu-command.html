@@ -643,7 +643,14 @@
     var cur = -1, show = function (k) { fr.forEach(function (im, j) { im.classList.toggle('prev', j === cur && j !== k); im.classList.toggle('on', j === k); }); cur = k; };
     if (reduce) { show(4); return; }
     var k = 0;
-    (function step() { show(ORDER[k]); k = (k + 1) % ORDER.length; frT = setTimeout(step, 1300); })();
+    // Dec 2 (Kat: blink a tad faster): the eyes-open frames keep their slow 1.3 s; the blink's frames (nearly shut, shut, shut,
+    // nearly shut) are quicker, 0.55 s each with 0.45 s fades, so the blink reads as a blink and the drift stays underwater.
+    var BL = [1, 0, 2, 5];
+    (function step() {
+      var f = ORDER[k], b = BL.indexOf(f) >= 0;
+      fr[f].style.transitionDuration = b ? '.45s' : '';
+      show(f); k = (k + 1) % ORDER.length; frT = setTimeout(step, b ? 550 : 1300);
+    })();
   }
   function endClose() { clearTimeout(closeT); F.classList.remove('closing'); tearAnims.forEach(function (a) { a.cancel(); }); tearAnims = []; }
   function openMenu() { if (!F.classList.contains('shut')) return; endClose(); F.classList.remove('shut'); play(); }
