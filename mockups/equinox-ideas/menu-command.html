@@ -341,7 +341,7 @@
     <button type="button" data-l="p3" aria-pressed="true">P3 (picked)</button><button type="button" data-l="p5" aria-pressed="false" hidden>P5</button><button type="button" data-l="x" aria-pressed="false">In the game</button></div>
   <div class="ctrl" id="time"><span class="lbl">When</span><button type="button" data-t="day" aria-pressed="true">Evening</button><button type="button" data-t="dark" aria-pressed="false">Dark Hour</button>
     <span class="lbl" style="margin-left:12px">Menu</span><button type="button" data-oc="1">Close / open</button><button type="button" data-again="1">Play again</button>
-    <span class="lbl" style="margin-left:12px">MENU</span><button type="button" id="vred" aria-pressed="true">Red</button>
+    <span class="lbl" style="margin-left:12px" hidden>MENU</span><button type="button" id="vred" aria-pressed="true" hidden>Red</button><!-- Dec 2: Kat picked the red MENU; the dark one stays cut but unused -->
     <span class="lbl" style="margin-left:12px">Blend</span><button type="button" id="blend" aria-pressed="true">Into the water</button>
     <span class="lbl" style="margin-left:12px" hidden>P5 panel</span><button type="button" data-pat="pattern" aria-pressed="true">1</button><button type="button" data-pat="pattern-2" aria-pressed="false">2</button><button type="button" data-pat="gothic" aria-pressed="false">3 (drawn)</button></div>
 </main>
@@ -1195,7 +1195,7 @@
   vred.addEventListener('click', function () { setV(vred.textContent !== 'Red'); });
   document.getElementById('blend').addEventListener('click', function () { var on = F.classList.toggle('blend'); this.setAttribute('aria-pressed', on); this.textContent = on ? 'Into the water' : 'Her own colours'; });
   fill(); paint(); play();
-  if (AM['menu-vword-red']) setV(true); else vred.hidden = true; // after fill(), which puts the MENU picture in
+  if (AM['menu-vword-red']) setV(true); // after fill(), which puts the MENU picture in
 })();
 </script>
 </body>
