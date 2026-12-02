@@ -223,7 +223,7 @@
 @keyframes drain { to { translate: 0 110cqh; } }
 .frame.closing .p3 .wal, .frame.closing .p3 .tip3 { opacity: 0; transition: opacity .2s; }
 .frame.shut .p3 .rig > :not(.world):not(.hint) { opacity: 0; visibility: hidden; pointer-events: none; }
-.p3 .plist { position: absolute; inset: 0; z-index: 6; pointer-events: none; } .p3 .plist .pw { pointer-events: auto; }
+.p3 .plist { position: absolute; inset: 0; z-index: 6; pointer-events: none; transform-origin: calc(50cqw + var(--lox, 0) * var(--u)) calc(50cqh + var(--loy, 0) * var(--u)); } .p3 .plist .pw { pointer-events: auto; }
 
 /* shared: closed hint, toast */
 .hint { position: absolute; z-index: 9; left: 4cqw; top: 50%; transform: translateY(-50%); opacity: 0; pointer-events: none; transition: opacity .3s; }
@@ -294,6 +294,28 @@
 .frame.play .p3 .shard3 { animation: fadeIn .5s .8s both; }
 .frame.closing .p3 .shard3 { opacity: 0; transition: opacity .2s; }
 @media (prefers-reduced-motion: reduce) { .p3 .sink.art .wave { display: none; } .p3 .sink.art .still { -webkit-mask: none; mask: none; } .p3 .shard3 i { animation: none; } }
+/* Dec 2: Kat's layout editor (like 162's): click a piece, drag, scroll to resize */
+.frame.editing .p3 .vmenu, .frame.editing .p3 .sink, .frame.editing .p3 .wal, .frame.editing .p3 .tip3 { pointer-events: auto; }
+.frame.editing .p3 [data-pc] { cursor: grab; }
+.frame.editing.dragging .p3 [data-pc] { cursor: grabbing; }
+.frame.editing .p3 .pc-on { outline: .3cqh dashed var(--bone); outline-offset: .3cqh; }
+.frame.editing .p3 .plist.pc-on { outline: none; } .frame.editing .p3 .plist.pc-on .pw { outline: .25cqh dashed var(--bone); outline-offset: .2cqh; }
+.ed { display: none; margin: 12px 0 0; padding: 14px 16px; background: var(--deep); border: 1px solid var(--clot); }
+.ed.on { display: block; }
+.ed .ed-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.ed .ed-list button, .ed .ed-btns button { padding: 7px 11px 6px; background: var(--ink); border: 1px solid var(--clot); color: var(--bone); font: italic 800 13px/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+.ed .ed-list button[aria-pressed="true"], .ed .ed-btns button:hover, .ed .ed-list button:hover { background: var(--red); color: var(--ink); border-color: var(--red); }
+.ed .ed-list .gap { width: 100%; height: 0; }
+.ed .ed-sl { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px 18px; margin-bottom: 12px; }
+.ed label { display: grid; grid-template-columns: 82px 1fr 54px; align-items: center; gap: 8px; font: 600 13px/1 var(--body); color: var(--ash); }
+.ed input[type=range] { width: 100%; accent-color: #d7102c; }
+.ed output { font: 600 13px/1 var(--body); color: var(--bone); text-align: right; font-variant-numeric: tabular-nums; }
+.ed .ed-btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.ed .ed-tip { margin: 10px 0 0; font: 500 13px/1.45 var(--body); color: var(--ash); }
+.ed .ed-tip b { color: var(--bone); }
+.ed .ed-msg { margin-left: 6px; font: 600 13px/1 var(--body); color: var(--bone); }
+.ed textarea { display: none; width: 100%; height: 90px; margin-top: 10px; background: var(--ink); color: var(--bone); border: 1px solid var(--clot); font: 12px/1.4 ui-monospace, monospace; }
+.ed textarea.on { display: block; }
 </style>
 </head>
 <body>
@@ -353,6 +375,14 @@
     <span class="lbl" style="margin-left:12px" hidden>MENU</span><button type="button" id="vred" aria-pressed="true" hidden>Red</button><!-- Dec 2: Kat picked the red MENU; the dark one stays cut but unused -->
     <span class="lbl" style="margin-left:12px">Blend</span><button type="button" id="blend" aria-pressed="true">Into the water</button>
     <span class="lbl" style="margin-left:12px" hidden>P5 panel</span><button type="button" data-pat="pattern" aria-pressed="true">1</button><button type="button" data-pat="pattern-2" aria-pressed="false">2</button><button type="button" data-pat="gothic" aria-pressed="false">3 (drawn)</button></div>
+  <div class="ctrl"><span class="lbl">Fix it</span><button type="button" id="edit" aria-pressed="false">Edit layout</button></div>
+  <div class="ed" id="ed" aria-label="Layout editor">
+    <div class="ed-list" id="edList"></div>
+    <div class="ed-sl" id="edSl"></div>
+    <div class="ed-btns"><button type="button" data-ed="back">Send back</button><button type="button" data-ed="front">Bring forward</button><button type="button" data-ed="undo">Undo</button><button type="button" data-ed="reset">Reset piece</button><button type="button" data-ed="resetall">Reset all</button><button type="button" data-ed="copy">Copy for Claude</button><span class="ed-msg" id="edMsg"></span></div>
+    <textarea id="edOut" readonly></textarea>
+    <p class="ed-tip"><b>Click</b> a piece on the screen (or its name above), then <b>drag</b> to move it. <b>Scroll</b> to resize, <b>Shift + scroll</b> to turn. Keys: <b>arrows</b> nudge (hold Shift for bigger steps), <b>+ / −</b> size, <b>[ / ]</b> turn, <b>Cmd+Z</b> undo, <b>Esc</b> lets go. Clicking a word picks just that word; <b>All the words</b> (in the list) moves the whole menu at once. The shards are easiest to pick from the list. Your changes save in this browser by themselves; when you're happy, press <b>Copy for Claude</b> and paste it to me.</p>
+  </div>
 </main>
 <!-- Dec 2: the water sway for Solar's hair (P3): slow noise that drifts, bending the hair a little -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="sinktone" color-interpolation-filters="sRGB">
@@ -629,6 +659,8 @@
       // line tilted with the words (-9°), so the column reads as a clean slanted stack instead of a zigzag.
       w.style.setProperty('--x', (li[0] + i * li[2] * .156).toFixed(2)); w.style.setProperty('--y', (li[1] + i * li[2] * .988).toFixed(2)); w.style.setProperty('--ps', li[3]);
     });
+    F.style.setProperty('--lox', li[0]); F.style.setProperty('--loy', li[1]);
+    if (window.__ed164) window.__ed164.paint(); // Kat's own layout on top
   }
   function paint() {
     var e = E[sel];
@@ -1207,6 +1239,155 @@
   document.getElementById('blend').addEventListener('click', function () { var on = F.classList.toggle('blend'); this.setAttribute('aria-pressed', on); this.textContent = on ? 'Into the water' : 'Her own colours'; });
   fill(); paint(); play();
   if (AM['menu-vword-red']) setV(true); // after fill(), which puts the MENU picture in
+})();
+</script>
+<script>
+/* Dec 2: Kat's layout editor for P3 (like 162's). Each piece: { x, y } offset in u (the frame's design unit), s size, r turn in
+   degrees, z layer, saved separately for the wide screen and the phone shape. LAYOUT is the one Kat sent (baked in); her browser's
+   saved copy wins while she edits. Copy for Claude gives the JSON to paste back here. */
+(function () {
+  var LAYOUT = { wide: {}, tall: {} };
+  var KEY = 'kg-eqx-menu164-layout';
+  var F = document.getElementById('F'), A = F.querySelector('.look.p3'), ED = document.getElementById('ed');
+  var words = function () { return [].slice.call(A.querySelectorAll('.pw')); };
+  var PIECES = [['words', 'All the words', '.plist'], ['vmenu', 'MENU', '.vmenu'], ['solar', 'Solar', '.sink'], ['wallet', 'Wallet', '.wal'], ['tip', 'Tip and keys', '.tip3'], ['shards', 'Shards', '.shard3']];
+  words().forEach(function (w, i) { PIECES.push(['w' + i, w.getAttribute('aria-label'), '.pw[data-e="' + i + '"]']); });
+  var NAME = {}; PIECES.forEach(function (p) { NAME[p[0]] = p; });
+  var node = function (id) { return NAME[id] ? A.querySelector(NAME[id][2]) : null; };
+  var CLICK_ORDER = PIECES.filter(function (p) { return /^w\d/.test(p[0]); }).map(function (p) { return p[0]; }).concat(['wallet', 'tip', 'vmenu', 'solar']);
+  var base = {}, D = { wide: {}, tall: {} }, cur = null, on = false, undo = [];
+  var shape = function () { return F.clientWidth >= F.clientHeight ? 'wide' : 'tall'; };
+  var L = function () { return D[shape()]; };
+  var get = function (id) { var l = L(); return l[id] || (l[id] = { x: 0, y: 0, s: 1, r: 0 }); };
+  var r2 = function (v) { return Math.round(v * 100) / 100; };
+  var uPx = function () { return Math.min(F.clientHeight / 100, .75 * F.clientWidth / 100); };
+  function baseZ(id, n) { if (base[id] == null) { var z = parseInt(getComputedStyle(n).zIndex, 10); base[id] = isNaN(z) ? 0 : z; } return base[id]; }
+  function paintPiece(id) {
+    var n = node(id); if (!n) return; var v = L()[id];
+    n.setAttribute('data-pc', id); baseZ(id, n);
+    n.style.translate = v && (v.x || v.y) ? 'calc(' + v.x + ' * var(--u)) calc(' + v.y + ' * var(--u))' : '';
+    n.style.rotate = v && v.r ? v.r + 'deg' : '';
+    n.style.scale = v && v.s !== 1 ? String(v.s) : '';
+    n.style.zIndex = v && v.z != null ? v.z : '';
+  }
+  function paintAll() { PIECES.forEach(function (p) { paintPiece(p[0]); }); if (cur) mark(cur); }
+  function clean1(l) {
+    var out = {};
+    Object.keys(l).forEach(function (id) { var v = l[id]; if (v.x || v.y || v.r || v.s !== 1 || v.z != null) { out[id] = { x: r2(v.x), y: r2(v.y), s: Math.round(v.s * 1000) / 1000, r: r2(v.r) }; if (v.z != null) out[id].z = v.z; } });
+    return out;
+  }
+  function clean() { var o = {}; ['wide', 'tall'].forEach(function (k) { var c = clean1(D[k]); if (Object.keys(c).length) o[k] = c; }); return o; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(clean())); } catch (e) {} }
+  function load() {
+    var saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+    var src = saved && Object.keys(saved).length ? saved : LAYOUT;
+    D = { wide: JSON.parse(JSON.stringify((src && src.wide) || {})), tall: JSON.parse(JSON.stringify((src && src.tall) || {})) };
+    ['wide', 'tall'].forEach(function (k) { Object.keys(D[k]).forEach(function (id) { var v = D[k][id]; v.x = v.x || 0; v.y = v.y || 0; v.r = v.r || 0; v.s = v.s == null ? 1 : v.s; }); });
+  }
+  var snapT = 0;
+  function snap(force) { var t = Date.now(); if (!force && t - snapT < 500) { snapT = t; return; } snapT = t; undo.push(JSON.stringify(D)); if (undo.length > 80) undo.shift(); }
+  function changed(id) { paintPiece(id); save(); readout(); }
+
+  /* The panel */
+  var list = document.getElementById('edList'), sl = document.getElementById('edSl'), msg = document.getElementById('edMsg'), out = document.getElementById('edOut');
+  list.innerHTML = PIECES.map(function (p, i) { return (p[0] === 'w0' ? '<span class="gap"></span>' : '') + '<button type="button" data-pk="' + p[0] + '" aria-pressed="false">' + p[1] + '</button>'; }).join('');
+  var SL = [['x', 'Left / right', -120, 120, .1], ['y', 'Up / down', -120, 120, .1], ['s', 'Size', .2, 3, .01], ['r', 'Turn', -180, 180, .5]];
+  sl.innerHTML = SL.map(function (q) { return '<label>' + q[1] + '<input type="range" data-k="' + q[0] + '" min="' + q[2] + '" max="' + q[3] + '" step="' + q[4] + '"><output data-o="' + q[0] + '"></output></label>'; }).join('');
+  function readout() {
+    var v = cur ? get(cur) : { x: 0, y: 0, s: 1, r: 0 };
+    SL.forEach(function (q) {
+      var inp = sl.querySelector('[data-k="' + q[0] + '"]'); inp.disabled = !cur; inp.value = v[q[0]];
+      sl.querySelector('[data-o="' + q[0] + '"]').textContent = q[0] === 's' ? Math.round(v.s * 100) + '%' : r2(v[q[0]]) + (q[0] === 'r' ? '°' : '');
+    });
+  }
+  sl.addEventListener('pointerdown', function () { snap(true); });
+  sl.addEventListener('input', function (e) { var k = e.target.dataset.k; if (!cur || !k) return; get(cur)[k] = +e.target.value; changed(cur); });
+  function mark(id) { A.querySelectorAll('.pc-on').forEach(function (n) { n.classList.remove('pc-on'); }); var n = id && node(id); if (n) n.classList.add('pc-on'); }
+  function pick(id) {
+    cur = id; mark(id);
+    list.querySelectorAll('[data-pk]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.pk === id); });
+    readout();
+  }
+  list.addEventListener('click', function (e) { var b = e.target.closest('[data-pk]'); if (b) pick(b.dataset.pk); });
+  function say(t) { msg.textContent = t; clearTimeout(say.t); say.t = setTimeout(function () { msg.textContent = ''; }, 2600); }
+  ED.querySelector('.ed-btns').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-ed]'); if (!b) return; var k = b.dataset.ed;
+    if (k === 'undo') { doUndo(); return; }
+    if (k === 'copy') {
+      var txt = '164 layout: ' + JSON.stringify(clean());
+      out.value = txt; out.classList.add('on');
+      var done = function () { say('Copied. Paste it to me in chat.'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () { out.select(); say('Press Cmd+C to copy the text below.'); });
+      else { out.select(); say('Press Cmd+C to copy the text below.'); }
+      return;
+    }
+    if (k === 'resetall') { if (!confirm('Put every piece back where it started?')) return; snap(true); D[shape()] = {}; paintAll(); save(); readout(); say('All back to the start.'); return; }
+    if (!cur) { say('Pick a piece first.'); return; }
+    snap(true);
+    if (k === 'reset') { delete L()[cur]; paintPiece(cur); save(); readout(); return; }
+    var v = get(cur), z = v.z != null ? v.z : base[cur] || 0;
+    v.z = z + (k === 'front' ? 1 : -1); changed(cur); say('Layer ' + v.z);
+  });
+  function doUndo() { if (!undo.length) { say('Nothing to undo.'); return; } D = JSON.parse(undo.pop()); paintAll(); save(); readout(); }
+
+  /* On the screen: click picks, drag moves, scroll resizes, Shift + scroll turns */
+  function hit(x, y) {
+    var stack = document.elementsFromPoint(x, y);
+    for (var i = 0; i < CLICK_ORDER.length; i++) { var n = node(CLICK_ORDER[i]); if (n && stack.some(function (t) { return n === t || n.contains(t); })) return CLICK_ORDER[i]; }
+    return null;
+  }
+  var drag = null;
+  F.addEventListener('pointerdown', function (e) {
+    if (!on || !A.contains(e.target) && e.target !== F) return;
+    var id = hit(e.clientX, e.clientY); if (!id) return;
+    e.preventDefault(); e.stopPropagation();
+    if (!(cur === 'words' && /^w\d/.test(id))) pick(id); // with All the words picked, grabbing any word drags the whole list
+    snap(true);
+    var v = get(cur); drag = { x: e.clientX, y: e.clientY, vx: v.x, vy: v.y, u: uPx() };
+    F.classList.add('dragging'); try { F.setPointerCapture(e.pointerId); } catch (er) {}
+  }, true);
+  F.addEventListener('pointermove', function (e) {
+    if (!drag || !cur) return; var v = get(cur);
+    v.x = r2(drag.vx + (e.clientX - drag.x) / drag.u); v.y = r2(drag.vy + (e.clientY - drag.y) / drag.u); changed(cur);
+  });
+  var endDrag = function () { drag = null; F.classList.remove('dragging'); };
+  F.addEventListener('pointerup', endDrag); F.addEventListener('pointercancel', endDrag);
+  ['click', 'pointerover', 'mouseover', 'pointerenter'].forEach(function (t) { F.addEventListener(t, function (e) { if (on) { e.stopPropagation(); if (t === 'click') e.preventDefault(); } }, true); });
+  F.addEventListener('wheel', function (e) {
+    if (!on || !cur) return; e.preventDefault(); snap();
+    var v = get(cur), d = e.deltaY || e.deltaX;
+    if (e.shiftKey || e.altKey) v.r = r2(v.r + (d > 0 ? 1 : -1)); else v.s = Math.max(.1, Math.round(v.s * (d > 0 ? .97 : 1.03) * 1000) / 1000);
+    changed(cur);
+  }, { passive: false });
+  document.addEventListener('keydown', function (e) {
+    if (!on) return;
+    if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName) && e.target.type !== 'range') return;
+    if ((e.metaKey || e.ctrlKey) && (e.key === 'z' || e.key === 'Z')) { e.preventDefault(); doUndo(); return; }
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); pick(null); return; }
+    if (e.key === 'Enter' && F.contains(e.target)) { e.preventDefault(); e.stopPropagation(); return; } // don't open entries while editing
+    if (!cur) return;
+    var v = get(cur), st = e.shiftKey ? 2 : .2, hit2 = true;
+    switch (e.key) {
+      case 'ArrowLeft': v.x = r2(v.x - st); break; case 'ArrowRight': v.x = r2(v.x + st); break;
+      case 'ArrowUp': v.y = r2(v.y - st); break; case 'ArrowDown': v.y = r2(v.y + st); break;
+      case '+': case '=': v.s = Math.round(v.s * 1.02 * 1000) / 1000; break; case '-': case '_': v.s = Math.round(v.s / 1.02 * 1000) / 1000; break;
+      case '[': v.r = r2(v.r - (e.shiftKey ? 5 : .5)); break; case ']': v.r = r2(v.r + (e.shiftKey ? 5 : .5)); break;
+      case '{': v.r = r2(v.r - 5); break; case '}': v.r = r2(v.r + 5); break;
+      default: hit2 = false;
+    }
+    if (hit2) { e.preventDefault(); e.stopPropagation(); snap(); changed(cur); }
+  }, true);
+
+  var btn = document.getElementById('edit');
+  btn.addEventListener('click', function () {
+    on = !on; btn.setAttribute('aria-pressed', on); ED.classList.toggle('on', on); F.classList.toggle('editing', on);
+    if (on) { var a = document.querySelector('#looks [data-l="p3"]'); if (F.getAttribute('data-look') !== 'p3' && a) a.click(); F.focus({ preventScroll: true }); }
+    else pick(null);
+    btn.textContent = on ? 'Done editing' : 'Edit layout';
+  });
+  load(); paintAll(); readout();
+  window.__ed164 = { paint: paintAll, layout: function () { return clean(); } };
 })();
 </script>
 </body>
