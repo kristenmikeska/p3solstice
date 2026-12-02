@@ -2,19 +2,25 @@
    equinox/phone.js documents the behaviour). Equinox page only, loaded after equinox/game.css. Blood red, oxblood, near-black,
    bone; no gold. Motion only outside html.eqx-still; no flicker under html.eqx-calm. */
 
-/* ── A bigger, wider phone (Dec 1 2026, Kat's note on demo 155) ──
-   game.css draws the open flip phone (art/phone-open.webp) around a screen of fixed shape (.6897 wide per 1 tall). Here the
-   screen may be up to 1.14x wider than that, and the art is stretched sideways to match (a flip phone 14% wider still reads
-   as one; a drawn wider phone is on the art list, section 66: when it comes, swap the url and set --ph-wide to its own ratio).
-   Narrow windows: never narrower than the art's own shape, so phones look exactly as before. Taller: the screen now fills up
-   to (window - 24px) / 1.45 (was / 1.5732, max 600 → 660), and the block from the top of the phone to the bottom of the
-   screen is centred (the screen sits .1433 of its height lower than dead centre), so the whole top still shows. */
-.g-phone-ov { --ph-wide: 1.14;
-  --scr-h: min(660px, calc((100dvh - 24px) / 1.45), calc((100vw - 28px) / .6897));
-  --scr-w: min(calc(var(--scr-h) * .6897 * var(--ph-wide)), calc(100vw - 28px));
-  --art-h: calc(var(--scr-h) / .3294); --art-w: calc(var(--scr-w) / .3624); --ph-dy: calc(var(--scr-h) * .1433); }
-.g-phone-ov::before { top: calc(50% + var(--ph-dy) - var(--art-h) * (.0944 + .3294 / 2)); }
+/* ── A bigger, wider phone (Dec 1 2026, Kat's note on demo 155; Kat's drawn wider phone the same night, EQUINOX-ART-TODO 66A) ──
+   game.css draws the old open flip phone around a screen .6897 wide per 1 tall. Here the drawn wider phone
+   (art/phone-open-wide.webp, 796 x 1534, tools/equinox-phone66.py) replaces it: its screen is x .3329 y .0945 w .5791 h .3292
+   of the art, .9129 wide per 1 tall, and the panel sits exactly on it. Narrow windows: the screen may get narrower down to
+   .79 wide per 1 tall (the art squeezed sideways with it, never more than ~13%); below that the screen gets shorter. Taller:
+   the screen fills up to (window - 24px) / 1.45 (max 660), and the block from the top of the phone to the bottom of the screen
+   is centred (the screen sits .1435 of its height lower than dead centre: the art reaches .2871 of a screen above it). */
+.g-phone-ov { --ph-r: .9129;
+  --scr-h: min(660px, calc((100dvh - 24px) / 1.45), calc((100vw - 28px) / .79));
+  --scr-w: min(calc(var(--scr-h) * var(--ph-r)), calc(100vw - 28px));
+  --art-h: calc(var(--scr-h) / .3292); --art-w: calc(var(--scr-w) / .5791); --ph-dy: calc(var(--scr-h) * .1435); }
+.g-phone-ov::before { left: calc(50% - var(--art-w) * (.3329 + .5791 / 2)); top: calc(50% + var(--ph-dy) - var(--art-h) * (.0945 + .3292 / 2));
+  background-image: url("art/phone-open-wide.webp?v=1"); }
 .g-phone-ov .g-panel, .g-phone-ov[data-case] .g-panel { width: var(--scr-w); top: var(--ph-dy); }
+/* the closed phone, wider to match (66B), on the HUD's Phone button and the new-message banners */
+.g-hud .g-menu [data-ui="phone"]::before, .g-banner:not(.g-news)::before { background-image: url("art/phone-closed-wide.webp?v=1"); }
+/* contact photos (66C, phone.js "Contact photos"): the face crop fills the circle as it is; the card shows the whole photo */
+.g-ph-row i img.eqx-cp, .eqx-chip i img.eqx-cp, .eqx-vm-av img.eqx-cp, .g-bn-pic img.eqx-cp { object-position: 50% 50%; transform: none; }
+.g-ph-card header img.eqx-cp { object-position: 50% 35%; }
 
 /* ── The dock: four tabs along the bottom, icons only, the open one a pill with its word (phone.js "The dock") ── */
 .g-phone-ov.eqx-dock-on .g-phone { grid-template-rows: auto auto minmax(0, 1fr) auto auto auto; }

@@ -126,6 +126,16 @@
 .frame.shut .hint { opacity: 1; transition-delay: .35s; }
 .toast { position: absolute; z-index: 30; left: 50%; bottom: 3cqh; transform: translate(-50%, 2cqh) rotate(-3deg); padding: 1cqh 2cqw .9cqh; background: var(--red); color: var(--ink); font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; opacity: 0; transition: opacity .25s, transform .25s var(--spring); white-space: nowrap; pointer-events: none; box-shadow: .5cqh .5cqh 0 var(--ink); }
 .toast.on { opacity: 1; transform: translate(-50%, 0) rotate(-3deg); }
+/* ── Kat's art (EQUINOX-ART-TODO 67, art/menu/: tools/equinox-menu-art.py). Without it the drawn stand-ins above stay. ── */
+.panel img.pat { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 72% 40%; }
+.facew.art img { object-fit: contain; filter: drop-shadow(calc(1 * var(--u)) calc(1 * var(--u)) 0 var(--ink)); }
+.facew.art .dots { display: none; }
+.frame:not(.shut) .prop.glove.art { transform: rotate(-2deg); }
+.prop.glove img { width: 100%; height: 100%; max-width: none; object-fit: contain; display: block; }
+.w .wart { display: block; width: calc(var(--ww) * .02 * var(--u)); height: auto; max-width: none; transition: filter .16s; }
+.w.on .wart { filter: drop-shadow(calc(.5 * var(--u)) calc(.5 * var(--u)) 0 var(--red)) drop-shadow(calc(.3 * var(--u)) calc(.3 * var(--u)) 0 var(--ink)); }
+.w.art::before { top: 18%; bottom: 10%; }
+.big .wart { display: block; width: calc(var(--ww) * .034 * var(--u)); height: auto; max-width: none; }
 .notes ol { margin: 0 0 12px; padding-left: 22px; } .notes ol li { margin: 0 0 6px; padding: 0; background: none; border: 0; }
 </style>
 </head>
@@ -135,7 +145,7 @@
   <span class="kick">Equinox · demo 164 · menus</span>
   <h1>The menu, <span>P5 style</span></h1>
   <p>Your P5R pause menu, made Equinox's own: Solar in stark black and white behind a giant clock face (or a gloved hand), a red splash, the nine entries cut from ransom-note letters, the chosen one red and shaking. Esc throws the menu off the screen; Enter slams it back.</p>
-  <p class="nowart"><strong>Now with your art:</strong> the party along the bottom are your black-and-white head plates. Solar's menu portrait, the clock, the glove and the words are still drawn here.</p>
+  <p class="nowart"><strong>Now with your art:</strong> Solar's black-and-white portrait, the clock face (take A), the gloved hand (take B), the clock-hand backdrop (both of your takes: switch with Backdrop below), all nine entry words and the big MENU, and the party's head plates along the bottom. The red hour hand, the thread to the chosen word, the date plates and the wallet are still drawn here.</p>
 </header>
 <main class="wrap">
   <div class="frame" id="F" data-look="a" tabindex="0" aria-label="The menu. Arrow keys choose, Enter opens, Esc closes the menu.">
@@ -160,7 +170,8 @@
   <div class="ctrl" id="looks"><span class="lbl">Take</span>
     <button type="button" data-l="a" aria-pressed="true">A · The clock face</button><button type="button" data-l="b" aria-pressed="false">B · The gloved hand</button><button type="button" data-l="x" aria-pressed="false">In the game</button></div>
   <div class="ctrl" id="time"><span class="lbl">When</span><button type="button" data-t="day" aria-pressed="true">Evening</button><button type="button" data-t="dark" aria-pressed="false">Dark Hour</button>
-    <span class="lbl" style="margin-left:12px">Menu</span><button type="button" data-oc="1">Close / open</button></div>
+    <span class="lbl" style="margin-left:12px">Menu</span><button type="button" data-oc="1">Close / open</button>
+    <span class="lbl" style="margin-left:12px">Backdrop</span><button type="button" data-pat="pattern" aria-pressed="true">1</button><button type="button" data-pat="pattern-2" aria-pressed="false">2</button></div>
 </main>
 <section class="notes">
   <div>
@@ -171,26 +182,28 @@
       <li><b class="opt">B</b><strong>The gloved hand.</strong> Closer to P5: a huge white glove with a red splash on the palm and red thread wound round one finger. The entries run down the fingers, and the thread pulls tight to the one you pick.</li>
       <li><b class="opt">×</b><strong>In the game.</strong> Today's real menu screen, not a redraw: the same frame as demo 158's Before, the game's own menu code and stylesheets on a sample save.</li>
     </ul>
-    <p>Both takes: Solar's Equinox portrait turned black and white with the browser (a stand-in until the real menu portrait is drawn), the world dimmed red on the left, a big ransom-note MENU, the date top right, the wallet bottom left and the party's black-and-white heads with HP (red) and SP (bone) bottom right. The menu slams in with a shake and flies off when closed.</p>
+    <p>Both takes: your black-and-white Solar behind (in place of P5's hero face), your clock-hand backdrop where P5 has stars, your ransom-note words, the world dimmed red on the left, a big ransom-note MENU, the date top right, the wallet bottom left and the party's black-and-white heads with HP (red) and SP (bone) bottom right. The menu slams in with a shake and flies off when closed.</p>
   </div>
   <div>
     <h2>Art it would need</h2>
     <ol>
-      <li>Solar's black-and-white menu portrait: big, chest up, stark ink, made for this screen (the stand-in is her face portrait with a filter).</li>
-      <li>The giant clock face for take A: bone white, cracked, with a blood splash, no hands (the hands move in code).</li>
-      <li>The gloved hand for take B: a huge white glove, palm out, red splash and red thread round a finger.</li>
-      <li>The background pattern: black and bone clock hands fanning out, with red thread (in place of P5's stars).</li>
-      <li>The nine entry words as ransom-note word art, plus a big MENU word (the page builds them from letters until then).</li>
-      <li>The date plates for the top right corner (optional; they're drawn in code now).</li>
+      <li><b>In:</b> Solar's black-and-white portrait, the clock face, the gloved hand, the clock-hand backdrop (two takes) and all ten words (art list 67A-67F).</li>
+      <li>The date plates for the top right corner (art list 67K, still to make; drawn in code for now).</li>
       <li>The party's black-and-white heads: already planned in art list 64 (64P1 to 64P16), so nothing new.</li>
     </ol>
     <p><strong>Code: medium.</strong> Like demo 158, only menu.js's home screen changes: a second <code>homeHtml</code> for Equinox, the same groups, keys and tips. The open and close are a class on the overlay.</p>
-    <p class="ask"><strong>Questions for Kat:</strong> 1. Clock face or gloved hand? 2. Keep the word art built from letters (it can shuffle a little each time) or have them drawn? 3. Should the Dark Hour turn the whole panel red?</p>
+    <p class="ask"><strong>Questions for Kat:</strong> 1. Clock face or gloved hand? 2. Your drawn words are in: keep them as they are, or turn the chosen one red like P5 (it lights up with a red shadow here)? 3. Should the Dark Hour turn the whole panel red? 4. Backdrop 1 or 2?</p>
   </div>
 </section>
+<script src="../../assets/femc/equinox/art/menu/index.js?v=1"></script>
 <script>
 (function () {
   var F = document.getElementById('F'), P = '../../assets/femc/portraits/';
+  // Kat's art (EQUINOX-ART-TODO 67), cut by tools/equinox-menu-art.py; anything not listed keeps its drawn stand-in.
+  var ART = window.EQX_MENU_ART || { menu: {}, levelup: {}, geo: {} }, AM = ART.menu, GEO = ART.geo || {};
+  var AP = '../../assets/femc/equinox/art/menu/', AV = '?v=' + (ART.v || 1), pat = 'pattern';
+  var WART = { party: 'party', personas: 'personas', skills: 'skills', equip: 'equipment', items: 'items', wardrobe: 'wardrobe', links: 'links', status: 'status', journal: 'records' };
+  function wordArt(name) { var d = AM['word-' + name]; return d ? '<img class="wart" src="' + AP + 'word-' + name + '.webp' + AV + '" alt="" style="--ww:' + d[0] + '">' : ''; }
   // menu.js GROUPS order and its home tips (HOME_TIP / GROUP_TIP).
   var E = [
     ['party', 'Party', 'Check on everyone’s condition'], ['personas', 'Personas', 'The Personas you carry'], ['skills', 'Skills', 'Grow Haenim’s sun'],
@@ -225,6 +238,7 @@
 
   var SVGNS = 'http://www.w3.org/2000/svg';
   function panelSvg() {
+    if (AM[pat]) return '<img class="pat" src="' + AP + pat + '.webp' + AV + '" alt="">';
     var s = '<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="pdots" width="1.6" height="1.6" patternUnits="userSpaceOnUse"><circle cx=".8" cy=".8" r=".42" fill="#f6efe9"/></pattern></defs>';
     var cx = 74, cy = 40;
     for (var k = 0; k < 22; k++) {
@@ -239,7 +253,15 @@
     return s + '</svg>';
   }
   function clockSvg() {
-    var s = '<svg viewBox="-100 -100 200 200" aria-hidden="true"><defs><pattern id="cdots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r=".9" fill="#0a0304"/></pattern></defs>' +
+    var s = '<svg viewBox="-100 -100 200 200" aria-hidden="true">', c = AM.clock, g = GEO.clock;
+    if (c && g) {
+      // Kat's clock face: its rim's outer edge on r 99, its pin on the centre (the hour hand below turns round it)
+      var k = 99 / g[2];
+      s += '<image href="' + AP + 'clock.webp' + AV + '" x="' + (-g[0] * k).toFixed(2) + '" y="' + (-g[1] * k).toFixed(2) + '" width="' + (c[0] * k).toFixed(2) + '" height="' + (c[1] * k).toFixed(2) + '"/>';
+      s += '<g class="hh" data-hh><polygon points="-3.4,12 -4.6,-40 0,-56 4.6,-40 3.4,12" fill="#d7102c" stroke="#0a0304" stroke-width="2"/><polygon points="0,-56 6,-46 0,-38 -6,-46" fill="#0a0304"/></g>';
+      return s + '<circle r="5" fill="#0a0304"/><circle r="2.2" fill="#d7102c"/></svg>';
+    }
+    s += '<defs><pattern id="cdots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r=".9" fill="#0a0304"/></pattern></defs>' +
       '<circle r="99" fill="#0a0304"/><circle r="93" fill="#f6efe9"/><circle r="86" fill="none" stroke="#0a0304" stroke-width="1.2"/>' +
       '<path d="M20 30 A 60 60 0 0 0 80 -10 L 93 0 A 93 93 0 0 1 10 93Z" fill="url(#cdots)" opacity=".5"/>';
     for (var t = 0; t < 60; t++) { var hr = t % 5 === 0; s += '<line x1="0" y1="-86" x2="0" y2="' + (hr ? -76 : -81) + '" stroke="#0a0304" stroke-width="' + (hr ? 2.4 : .9) + '" transform="rotate(' + t * 6 + ')"/>'; }
@@ -276,9 +298,14 @@
   function fill() {
     F.querySelector('[data-panel]').innerHTML = panelSvg();
     F.querySelector('[data-clock]').innerHTML = clockSvg();
-    F.querySelector('[data-glove]').innerHTML = gloveSvg();
-    F.querySelector('[data-words]').innerHTML = E.map(function (e, i) { return '<button type="button" class="w" data-e="' + i + '" style="--i:' + i + '" aria-label="' + e[1] + '"><span class="in">' + ransom(e[1], i + 1) + '</span></button>'; }).join('');
-    F.querySelector('[data-menu]').innerHTML = ransom('MENU', 77);
+    var gl = F.querySelector('[data-glove]');
+    if (AM.glove) { gl.classList.add('art'); gl.innerHTML = '<img src="' + AP + 'glove.webp' + AV + '" alt="">'; } else gl.innerHTML = gloveSvg();
+    if (AM['solar-bw']) {
+      var fw = F.querySelector('.facew'); fw.classList.add('art'); fw.style.aspectRatio = AM['solar-bw'][0] + ' / ' + AM['solar-bw'][1];
+      fw.querySelector('img').src = AP + 'solar-bw.webp' + AV;
+    }
+    F.querySelector('[data-words]').innerHTML = E.map(function (e, i) { var a = wordArt(WART[e[0]]); return '<button type="button" class="w' + (a ? ' art' : '') + '" data-e="' + i + '" style="--i:' + i + '" aria-label="' + e[1] + '"><span class="in">' + (a || ransom(e[1], i + 1)) + '</span></button>'; }).join('');
+    F.querySelector('[data-menu]').innerHTML = wordArt('menu') || ransom('MENU', 77);
     F.querySelector('[data-pty]').innerHTML = PTY.map(function (p) {
       return '<div class="pm"><div class="hd art"><img src="../../assets/femc/equinox/battle/art/revamp/heads/' + p[0] + '.webp" alt="" onerror="this.onerror=null;this.parentNode.className=\'hd\';this.src=\'' + P + p[0] + '-equinox/serious.webp\'"></div><div class="g"><i><u style="width:' + p[1] + '%"></u></i><i><u style="width:' + p[2] + '%"></u></i></div></div>';
     }).join('');
@@ -297,6 +324,10 @@
     F.querySelector('[data-hh]').style.setProperty('--deg', deg.toFixed(1) + 'deg');
     // B: the red thread runs from the finger to the chosen word
     var q = POS.b[sel], th = F.querySelector('[data-thread]'), x0 = -3, y0 = -25, x1 = q[0] - 2, y1 = q[1];
+    if (AM.glove && GEO.glove) {   // from the thread round Kat's glove's ring finger (the glove box: -64..28 x -56..54, art contained)
+      var gw = Math.min(92, 110 * AM.glove[0] / AM.glove[1]), gh = gw * AM.glove[1] / AM.glove[0];
+      x0 = +(-64 + (92 - gw) / 2 + GEO.glove[0] * gw).toFixed(1); y0 = +(-56 + (110 - gh) / 2 + GEO.glove[1] * gh).toFixed(1);
+    }
     th.setAttribute('d', 'M' + x0 + ' ' + y0 + ' Q ' + ((x0 + x1) / 2 + 4) + ' ' + (Math.max(y0, y1) + 6) + ' ' + x1 + ' ' + y1);
     F.querySelector('[data-pin]').setAttribute('cx', x1); F.querySelector('[data-pin]').setAttribute('cy', y1);
     th.classList.add('redraw'); void th.getBoundingClientRect(); th.classList.remove('redraw');
@@ -333,6 +364,8 @@
     this.querySelectorAll('[data-l]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
   });
   document.getElementById('time').addEventListener('click', function (e) {
+    var pb = e.target.closest('[data-pat]');
+    if (pb) { pat = pb.dataset.pat; F.querySelector('[data-panel]').innerHTML = panelSvg(); this.querySelectorAll('[data-pat]').forEach(function (x) { x.setAttribute('aria-pressed', x === pb); }); return; }
     if (e.target.closest('[data-oc]')) { if (F.classList.contains('shut')) openMenu(); else closeMenu(); F.focus({ preventScroll: true }); return; }
     var b = e.target.closest('[data-t]'); if (!b) return; var dark = b.dataset.t === 'dark'; F.classList.toggle('dark', dark);
     F.querySelector('.date .dy').hidden = dark; F.querySelector('.date .dn').hidden = !dark;

@@ -1,5 +1,7 @@
 /* Persona 3: Equinox · the flip phone's texts (femc-equinox-game.html; loads before core.js). Solstice's texts stay in
    assets/femc/game/data/texts.js and are never loaded here.
+   Sent photos (Dec 1 2026, EQUINOX-ART-TODO 66P): a message's img: 'tp-equinox-<name>' (textphotos.js; art/texts/equinox/)
+   makes it a photo bubble, the text its caption. Here: eq-0422-jihoon (crane), eqa-haechan-r4's 'sing it to me' reply (recorder).
    Format: core.js "Phone" block (dated `texts`, `ambient` windows, `groups`, `threads`, `handles`). Gates used: date / slot,
    `events` (story events that have played), `flag` / `noFlag` (story flags, including dead.<id>), `rank` ({ link: n }).
    Dead characters never text after their death: every text where someone who can die writes, or is spoken of as alive,
@@ -140,7 +142,7 @@
         { t: 'what did aigis put', link: 'fuuka-chenle', notes: 2, then: [{ from: 'fuuka', t: "'Seawater, in quantity.'" }, { from: 'fuuka', t: "I don't think she was joking." }] }
       ] },
       { id: 'eq-0422-jihoon', thread: 'jihoon', date: '4/22', msgs: [
-        { from: 'jihoon', t: 'the claw machine at game panic is rigged in a way i respect' },
+        { from: 'jihoon', t: 'the claw machine at game panic is rigged in a way i respect', img: 'tp-equinox-crane' },
         { from: 'jihoon', t: 'come lose money with me' }
       ], reply: [
         { t: 'on my way', link: 'jihoon', notes: 2, then: [{ from: 'jihoon', t: "bring coins. i've spent all mine on dignity" }] },
@@ -1184,7 +1186,7 @@
       ], reply: [{ t: 'your room or mine', link: 'haechan', notes: 2, then: [{ from: 'haechan', t: "lounge. we're not giving junpei material" }] }, { t: 'roof', link: 'haechan', notes: 2, then: [{ from: 'haechan', t: 'roof' }] }] },
       { id: 'eqa-haechan-r4', from: '6/20', to: '7/31', thread: 'haechan', rank: { haechan: 4 }, msgs: [
         { from: 'haechan', t: 'wrote something' }, { from: 'haechan', t: "it's bad. don't ask. ask" }
-      ], reply: [{ t: "what's it about", link: 'haechan', notes: 3, then: [{ from: 'haechan', t: "a girl who climbs out of a well. it's fiction. it's extremely fiction" }] }, { t: 'sing it to me', link: 'haechan', notes: 3, then: [{ from: 'haechan', t: 'tonight. if you stay up' }] }] },
+      ], reply: [{ t: "what's it about", link: 'haechan', notes: 3, then: [{ from: 'haechan', t: "a girl who climbs out of a well. it's fiction. it's extremely fiction" }] }, { t: 'sing it to me', link: 'haechan', notes: 3, then: [{ from: 'haechan', t: 'tonight. if you stay up', img: 'tp-equinox-recorder' }] }] },
       { id: 'eqa-haechan-r8', from: '10/27', to: '12/15', thread: 'haechan', rank: { haechan: 8 }, msgs: [
         { from: 'haechan', t: 'i keep forgetting which language i dream in here' }, { from: 'haechan', t: "last night it was yours. whichever one that is" }
       ], reply: [{ t: 'all of them', link: 'haechan', notes: 3, then: [{ from: 'haechan', t: "yeah. that tracks" }] }, { t: 'what did i say', link: 'haechan', notes: 3, then: [{ from: 'haechan', t: "my name. three ways. don't laugh" }] }] },

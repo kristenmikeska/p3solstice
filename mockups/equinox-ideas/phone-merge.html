@@ -14,7 +14,11 @@
      Dec 1 2026: Kat picked "Open tab only"; built into the game (equinox/phone.js "The dock", phone.css). Added here: the
      bigger, wider phone (New view; the art stretched 1.14x sideways like the game until the wider phone art comes) and the
      line under each name by rank, read from the game's own data/contact-titles.js (Rank slider, Romancing). Before = the old
-     phone as it was until Dec 1 (seven pill tabs, the art's own width). -->
+     phone as it was until Dec 1 (seven pill tabs, the art's own width).
+     Dec 1 night: Kat's section 66 art (tools/equinox-phone66.py): the drawn wider phone (New view: its own screen and painted
+     keys, measured on the art), contact photos in every circle (face crops) and on the card (the whole photo), photos people
+     send (art/texts/equinox), the five sticker packs and the emoji (sent in threads, a tray on the reply bar, emoji as
+     reactions). The sample threads below are mood samples for this page, not story. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
@@ -70,10 +74,41 @@
 .mg-alb:hover { box-shadow: inset 0 0 0 2px var(--acc); }
 .pk-row .fdot { display: inline-block; margin-left: .3em; padding: .05em .35em; border-radius: 99px; background: var(--acc); color: var(--accink); font: 800 .62em/1.3 var(--body); vertical-align: .15em; }
 .pk-row .tape { display: inline-flex; align-items: center; gap: .25em; } .pk-row .tape .eqi { --eqi: 1.25em; }
-/* Dec 1: the wider phone (game: equinox/phone.css --ph-wide 1.14), text kept the same size so more fits */
-.wide .pk-phone { width: calc(var(--aw) * 1.14); left: calc(50% - var(--aw) * .57); }
-@media (min-width: 900px) { .wide .pk-phone { left: calc(62% - var(--aw) * .57); } }
-.wide .pk-scr > * { font-size: clamp(10px, 3.95cqw, 14px); }
+/* Dec 1: Kat's drawn wider phone (game: equinox/phone.css; art 796 x 1534, screen x .3329 y .0945 w .5791 h .3292, .913 wide
+   per 1 tall), text kept the same size so more fits; the painted keys measured on the new art */
+.pk-frame.wide { --sh: min(clamp(300px, 44vh, 400px), calc((100vw - 40px) / .95)); --ah: calc(var(--sh) / .3292); }
+.wide .pk-phone { width: calc(var(--ah) * .5189); left: calc(50% - var(--ah) * .5189 * .6265); }
+@media (min-width: 900px) { .wide .pk-phone { left: calc(62% - var(--ah) * .5189 * .6265); } }
+.wide .pk-scr { left: 33.29%; top: 9.45%; width: 57.91%; height: 32.92%; }
+.wide .pk-scr > * { font-size: clamp(10px, 3.45cqw, 14px); }
+.wide .pk-key[data-key="home"] { left: 57%; top: 45.9%; width: 11.3%; height: 5.9%; }
+.wide .pk-key[data-key="up"] { left: 58.9%; top: 54.2%; width: 7.5%; height: 3.3%; }
+.wide .pk-key[data-key="down"] { left: 58.9%; top: 63.2%; width: 7.5%; height: 3.3%; }
+.wide .pk-key[data-key="left"] { left: 51.3%; top: 58.1%; width: 5.5%; height: 4.5%; }
+.wide .pk-key[data-key="right"] { left: 68.7%; top: 58.1%; width: 5.5%; height: 4.5%; }
+.wide .pk-key[data-key="ok"] { left: 58.7%; top: 58.1%; width: 8%; height: 4.5%; }
+.wide .pk-key[data-key="back"] { left: 33.1%; top: 62.7%; width: 17%; height: 4%; }
+.wide .pk-key[data-key="soft"] { left: 75.4%; top: 62.7%; width: 17%; height: 4%; }
+/* Kat's art (section 66): contact photos, sent photos, stickers, emoji */
+.pk-av img.cp { transform: none; object-position: 50% 50%; }
+.pk-card header .pk-av img.cp { object-position: 50% 35%; }
+.pk-b.ph img.tp { aspect-ratio: 1; } .pk-frame:not(.dh) .pk-b.ph img.tp { filter: none; }
+.pk-b.stk { padding: 0; background: none !important; }
+.pk-b.stk img { display: block; width: 7.2em; height: auto; filter: drop-shadow(0 2px 3px rgba(10, 3, 4, .25)); }
+.pk-b.stk time { text-align: right; }
+.pk-b.rx { position: relative; margin-bottom: .7em; }
+.pk-b .re { position: absolute; right: -.35em; bottom: -.85em; width: 1.9em; height: 1.9em; padding: .15em; border-radius: 50%; background: var(--bg); box-shadow: 0 1px 3px rgba(0, 0, 0, .3); }
+.pk-b.me .re { right: auto; left: -.35em; }
+.pk-reply button.st { flex: none; width: 2.2em; border-radius: 50%; background: var(--soft); }
+.pk-reply button.st img { width: 1.5em; height: 1.5em; vertical-align: middle; }
+.pk-reply button.st[aria-expanded="true"] { box-shadow: inset 0 0 0 2px var(--acc); }
+.mg-tray { max-height: 38cqh; overflow-y: auto; padding: .2em .45em .45em; border-top: 1px solid var(--line); background: var(--bg); }
+.mg-tray h3 { margin: .35em 0 .15em; font: italic 900 .72em/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+.mg-tray div { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .2em; }
+.mg-tray div.em { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.mg-tray button { padding: .15em; border-radius: .4em; } .mg-tray button:hover, .mg-tray button:focus-visible { background: var(--soft); }
+.mg-tray img { display: block; width: 100%; height: auto; }
+.dh .pk-b.stk img, .dh .mg-tray img { filter: brightness(.55) sepia(.4) hue-rotate(-30deg); }
 .pk-row small.rel { font-style: italic; }
 .pk-row .rheart { color: var(--acc); margin-left: .2em; }
 .ctrl input[type="range"] { width: min(260px, 60vw); accent-color: var(--red); }
@@ -86,6 +121,7 @@
   <span class="kick">Equinox · demo 155 · UI</span>
   <h1>Fewer <span>apps</span></h1>
   <p>Seven apps fold into four: Messages, People, Calls and Jobs, as icon tabs along the bottom. Who's free lives on top of People, voicemail inside Calls, the weather in one thin line. Now in the game, with a bigger, wider phone and names whose little line warms up as you rank up.</p>
+  <p><strong>Now with your art:</strong> the wider flip phone you drew, everyone's photo in their circle (the whole photo on their card), the photos people send, all five sticker packs and the emoji. Open a thread and tap the little laughing face to send one of Solar's stickers or an emoji.</p>
 </header>
 <main class="wrap">
   <div class="frame" id="F"><i class="vig"></i><i class="grain"></i></div>
@@ -109,14 +145,15 @@
       <li><b class="opt">2</b><strong>People = Contacts + Who's free + the album.</strong> A strip of faces on top says who's free today and where ("now" in red when you could go this minute); "This week ›" opens the full four-day list. Under it the album (photos from hangouts), then everyone you know, A to Z, with a red "free" tag on today's people. A contact card shows the photos you took together.</li>
       <li><b class="opt">3</b><strong>Calls = calls + voicemail.</strong> One log, newest first. A missed call that left a message is one row with the tape icon and its length; tap it to read the transcript. The Dark Hour's nameless 0:00 call and its message sit in the same log.</li>
       <li><b class="opt">4</b><strong>Weather in one line.</strong> Under the status bar: today's sky and the next change ("Rain Wed–Thu"). Tap for the five days.</li>
-      <li><b class="opt">5</b><strong>A bigger, wider phone.</strong> The screen is about a seventh wider and a little taller than before, so rows and texts breathe. On a phone-sized window it stays as it was. A drawn wider phone is on the art list; until then the painted phone is stretched to fit.</li>
+      <li><b class="opt">5</b><strong>A bigger, wider phone.</strong> The screen is about a third wider and a little taller than before, so rows and texts breathe. It's your drawn wider phone now, in the game too. On a phone-sized window the screen gets a little narrower and shorter so the whole phone still fits.</li>
+      <li><b class="opt">7</b><strong>Now with your art.</strong> Your wider phone (its keys still press), the contact photos (cut round each face for the little circles, the whole photo on a contact card), the photos people send (Jihoon's crane, Haechan's recorder, Jungwon's baduk board, Minji's sea wall, Yunjin's gulls, Hyein's mannequin, Hanni's stamp card, Shinjiro's roof garden, Akihiko's stopwatch), the sticker packs and the emoji (as stickers and as little reactions on a text).</li>
       <li><b class="opt">6</b><strong>The line under each name.</strong> It's how Solar has them saved, and it warms up as you rank up: "Classmate" at first, something only a friend would write later. While you're dating someone, they get their own lines (Haechan at MAX: "Love of my universe"). Move the Rank slider and pick who you're romancing to see them change in People.</li>
     </ul>
     <p><strong>Keys:</strong> ← → switch tabs, ↑ ↓ move, Enter opens, Esc / Backspace goes back. The painted d-pad and soft keys work too; the clock at the hinge jumps back to Messages. <strong>Before</strong> shows today's screen.</p>
   </div>
   <div>
     <h2>What it would take</h2>
-    <p class="art"><strong>Art (section 66):</strong> a drawn wider phone, contact photos for the main people, an Equinox sticker sheet and photos people send in texts. The tabs use the cut-paper glyphs.</p>
+    <p class="art"><strong>Art (section 66):</strong> in: the wider phone (open and closed), 13 contact photos, five sticker packs, the emoji and nine sent photos. Still to come: the last sent photos (Koromaru, the house dinner and the everyday ones). The tabs use the cut-paper glyphs.</p>
     <p><strong>Code: medium.</strong> ui.js openPhone: tabsHtml becomes a bottom bar of four; peopleApp draws G.whoFree(1) as the strip above the met list and freeApp stays as "This week" (its Go now / goArea hand-off unchanged); equinox/phone.js's Calls list takes its voicemails in as rows (Voicemail keeps its own player and Keep), Photos becomes the album entry in People and a contact card's "Photos together". Messages, threads, Call / Message, jobsApp and every engine hook stay as they are. The forecast moves from the top of Messages into the strip. The epilogue phone keeps two tabs (Messages, People).</p>
     <p class="ask"><strong>Questions for Kat:</strong> Album inside People, or Photos as a fifth tab? Words on the open tab only, on all of them, or none? Should Who's free still exist as its own place somewhere (it's only "This week ›" here)?</p>
   </div>
@@ -141,6 +178,71 @@
     });
     document.getElementById('rkv').textContent = rank >= 15 ? 'MAX' : rank >= 10 ? rank + ' (MAX for most)' : String(rank);
   }
+  /* ── Kat's section 66 art (New view only; Before keeps the old phone exactly) ── */
+  var AS = '../../assets/femc/', CPIDS = ['haechan', 'jungwon', 'minji', 'jihoon', 'yunjin', 'hanni', 'hyein', 'akihiko', 'shinjiro', 'yukari', 'junpei', 'aigis', 'mitsuru'];
+  var NM = { jihoon: 'Jihoon', hyein: 'Hyein', hanni: 'Hanni' };
+  var cp = function (id, big) { return CPIDS.indexOf(id) < 0 ? '' : AS + 'equinox/art/phone/contacts/' + id + (big ? '' : '-face') + '.webp'; };
+  var tpSrc = function (n) { return AS + 'game/art/texts/equinox/' + n + '.webp'; };
+  var stkSrc = function (id) { return AS + 'game/art/stickers/' + id + '.webp'; };
+  var nameOf = function (id) { return NM[id] || PK.person(id).name; };
+  var avOf = function (id, cls) { var u = cp(id); return u ? '<i class="pk-av' + (cls ? ' ' + cls : '') + '"><img class="cp" alt="" src="' + u + '"></i>' : PK.av(id, cls); };
+  var T0 = D.threads, T1 = JSON.parse(JSON.stringify(T0)), th1 = function (id) { return T1.filter(function (t) { return t.id === id; })[0]; };
+  th1('haechan').msgs.unshift(['them', { tp: 'recorder', t: 'laundry room acoustics are unreal. tonight. if you stay up' }, '12:58']);
+  th1('haechan').msgs.push(['them', { stk: 'eqhaechan-4' }, '4:05']);
+  th1('yunjin').msgs.splice(2, 0, ['them', { tp: 'gulls', t: 'gulls are back on the rail. they’re mad at me', re: 'eqemoji-7' }, '2:46']);
+  th1('shinjiro').msgs.unshift(['them', { tp: 'tomatoes' }, '1:20']);
+  T1.splice(1, 0, { id: 'jihoon', name: 'Jihoon', unread: 2, at: '3:12 PM', msgs: [['them', { tp: 'crane', t: 'the claw machine at game panic is rigged in a way i respect', re: 'eqemoji-7' }, '3:10'], ['them', { stk: 'eqjihoon-2' }, '3:11'], ['me', { stk: 'eqsolar-3' }, '3:12']] });
+  T1.splice(3, 0, { id: 'akihiko', unread: 1, at: '7:41 AM', msgs: [['them', { tp: 'stopwatch', t: 'Ran the pier twice. New best.' }, '7:40'], ['me', { stk: 'eqemoji-10' }, '7:41']] });
+  T1.splice(5, 0, { id: 'jungwon', unread: 0, at: 'Mon', msgs: [['them', { tp: 'baduk', t: 'Midnight. Black is winning. I am also black.' }, '0:04'], ['me', 'go to sleep', '0:06'], ['them', { stk: 'eqjungwon-1' }, '0:06']] },
+    { id: 'minji', unread: 0, at: 'Mon', msgs: [['them', { tp: 'seawall', t: 'the light did the thing again' }, '6:31'], ['me', { stk: 'eqsolar-8' }, '6:40'], ['them', { stk: 'eqminji-9' }, '6:41']] },
+    { id: 'hyein', name: 'Hyein', unread: 0, at: 'Sun', msgs: [['them', { tp: 'mannequin', t: 'review: no. two stars for the hat', re: 'eqemoji-7' }, '4:15'], ['them', 'hanni says three', '4:16']] },
+    { id: 'hanni', name: 'Hanni', unread: 0, at: 'Sun', msgs: [['them', { tp: 'stampcard', t: 'one more stamp and the next one’s free. come' }, '5:02'], ['me', { stk: 'eqemoji-6' }, '5:03']] });
+  var curTh = null, tray = false;
+  function bub(t, m, i) {
+    var me = m[0] === 'me', x = m[1], who = t.group && !me ? '<small>' + PK.esc(nameOf(m[0])) + '</small>' : '';
+    var re = x && x.re ? '<img class="re" alt="" src="' + stkSrc(x.re) + '">' : '';
+    if (x && x.stk) return '<div class="pk-b stk' + (me ? ' me' : '') + '">' + who + '<img alt="Sticker" src="' + stkSrc(x.stk) + '"><time>' + PK.esc(m[2]) + '</time></div>';
+    if (x && x.tp) return '<div class="pk-b ph' + (me ? ' me' : '') + (re ? ' rx' : '') + '">' + who + '<img class="tp" alt="" src="' + tpSrc(x.tp) + '">' + (x.t ? '<span>' + PK.esc(x.t) + '</span>' : '') + re + '</div>';
+    if (x && x.img) return '<div class="pk-b ph">' + who + '<img alt="" src="' + PK.BG + x.img + '.webp"><span>' + PK.esc(x.t) + '</span></div>';
+    return '<div class="pk-b' + (me ? ' me' : '') + '">' + who + PK.esc(x) + '<time>' + PK.esc(m[2]) + '</time></div>';
+  }
+  var lineOf = function (x) { return typeof x === 'string' ? x : x.stk ? 'Sticker' : x.tp ? (x.t || 'Photo') : (x.t || 'Sent a photo'); };
+  var R0 = { thread: PK.R.thread, threads: PK.R.threads, reply: PK.R.reply };
+  PK.R.threads = function () {
+    if (before) return R0.threads();
+    return '<div class="pk-pad">' + T1.map(function (t) {
+      var last = t.msgs[t.msgs.length - 1], who = t.group ? (last[0] === 'me' ? 'You' : nameOf(last[0])) + ': ' : last[0] === 'me' ? 'You: ' : '';
+      return '<button type="button" class="pk-row' + (t.unread ? ' unread' : '') + '" data-open="thread:' + t.id + '">' + avOf(t.id, t.group ? 'sq' : '') + '<span><b>' + PK.esc(t.name || nameOf(t.id)) + '</b><small>' + PK.esc(who + lineOf(last[1])) + '</small></span><span class="meta">' + PK.esc(t.at) + (t.unread ? '<span class="pk-badge">' + t.unread + '</span>' : '') + '</span></button>';
+    }).join('') + '</div>';
+  };
+  PK.R.thread = function (id) {
+    if (before) return R0.thread(id);
+    var t = th1(id); if (!t) return ''; t.unread = 0; curTh = id;
+    return '<div class="pk-msgs"><span class="day">' + PK.esc(t.at === 'Mon' ? 'Monday' : t.at === 'Sun' ? 'Sunday' : 'Today') + '</span>' + t.msgs.map(function (m, i) { return bub(t, m, i); }).join('') + '</div>';
+  };
+  var SOLAR = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (n) { return 'eqsolar-' + n; }), EMO = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (n) { return 'eqemoji-' + n; });
+  PK.R.reply = function () {
+    if (before) return R0.reply();
+    var pick = function (l) { return l.map(function (id) { return '<button type="button" data-send="' + id + '" aria-label="Send ' + (id.indexOf('emoji') > 0 ? 'an emoji' : 'a sticker') + '"><img alt="" src="' + stkSrc(id) + '"></button>'; }).join(''); };
+    return '<div>' + (tray ? '<div class="mg-tray"><h3>Solar</h3><div>' + pick(SOLAR) + '</div><h3>Emoji</h3><div class="em">' + pick(EMO) + '</div></div>' : '') +
+      '<div class="pk-reply"><span>Reply…</span><button type="button" class="st" data-tray aria-expanded="' + tray + '" aria-label="Stickers and emoji"><img alt="" src="' + stkSrc('eqemoji-7') + '"></button></div></div>';
+  };
+  // Kat's photo in every circle the kit draws (People, Free today, Calls, Voicemail) and the whole photo on a contact card
+  function photosIn(root) {
+    root.querySelectorAll('.pk-av img:not(.cp)').forEach(function (im) {
+      var m = /portraits\/([a-z]+)-equinox\//.exec(im.getAttribute('src') || ''), big = !!im.closest('.pk-card header'), u = m && cp(m[1], big);
+      if (u) { im.classList.add('cp'); im.src = u; }
+    });
+  }
+  scr.addEventListener('click', function (e) {
+    if (before) return;
+    var b = e.target.closest('[data-tray], [data-send]'); if (!b) return;
+    e.stopPropagation();
+    if (b.hasAttribute('data-tray')) { tray = !tray; paint(); return; }
+    var t = curTh && th1(curTh); if (!t) return;
+    t.msgs.push(['me', { stk: b.dataset.send }, '4:13']); tray = false; paint();
+    var pb = document.getElementById('pb'); if (pb) pb.scrollTop = pb.scrollHeight;
+  }, true);
   var tabs = function () { return photoTab ? ['messages', 'people', 'calls', 'jobs', 'photos'] : ['messages', 'people', 'calls', 'jobs']; };
 
   // Who's free today (the strip) and which people are free today (the tag in the list).
@@ -184,9 +286,13 @@
     if (k === 'photo') return { title: PK.dark ? 'Photo' : D.photos[+v].place, html: PK.R.photo(+v) };
     if (k === 'vm') return { title: 'Voicemail', html: PK.R.vm(+v) };
   }
+  var ART = M.phone.querySelector('.pk-art'), ART0 = ART.getAttribute('src'), ART1 = '../../assets/femc/equinox/art/phone-open-wide.webp';
   function paint(dx) {
     F.classList.toggle('wide', !before);
+    D.threads = before ? T0 : T1;
+    if (ART.getAttribute('src') !== (before ? ART0 : ART1)) ART.src = before ? ART0 : ART1;
     if (before) { scr.innerHTML = PK.before(); nowEl.textContent = 'Before: the old phone'; return; }
+    var top0 = stack[stack.length - 1] || ''; if (top0.indexOf('thread:') !== 0) { tray = false; curTh = null; }
     var w = PK.wxLine(), deep = stack.length > 0, V = deep ? sub(stack[stack.length - 1]) : { title: TABS[tab], html: rootHtml(tab) };
     var count = !deep && tab === 'messages' && PK.badge.messages() ? '<small>' + PK.badge.messages() + ' new</small>' : '';
     scr.innerHTML = '<div class="mg ' + (labels === 'all' ? 'lab-all' : labels === 'none' ? 'lab-none' : '') + '">' + PK.R.sb('') +
@@ -196,6 +302,7 @@
       '<div class="pk-body pane" id="pb" style="--dx:' + (dx || 0) + '">' + V.html + '</div>' + (V.foot || '<i></i>') +
       '<nav class="mg-tabs" aria-label="Phone apps">' + tabs().map(function (t) { return '<button type="button" class="mg-tab' + (t === tab ? ' on' : '') + '" data-tab="' + t + '" aria-label="' + TABS[t] + '"' + (t === tab ? ' aria-current="page"' : '') + '>' + PK.icon(ICON[t]) + '<span>' + TABS[t] + '</span>' + badge(t) + '</button>'; }).join('') + '</nav></div>';
     nowEl.textContent = [TABS[tab]].concat(stack.map(function (r) { var s = sub(r); return s.title; })).join(' › ');
+    photosIn(scr);
     var top = stack[stack.length - 1] || '';
     if (top.indexOf('vm:') === 0) setTimeout(function () { PK.act('play:' + top.slice(3), scr, function () {}); }, 250);
   }

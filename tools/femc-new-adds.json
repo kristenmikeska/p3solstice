@@ -69651,6 +69651,1191 @@
     "assets/femc/equinox/battle/art/revamp/fighters/aigis/hurt-5.webp": "a18a9f6792768652b9ed564e1f295dbd2ce4041bdf2aa87fae4e5be674269b0b"
    },
    "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-phone-open-wide.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "3fb06ddc50570ec0934a724b3323e19fb38442683ba9fe0a647882bd77f394cd",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/phone-open-wide.webp",
+   "outputs": {
+    "assets/femc/equinox/art/phone-open-wide.webp": "fa6f68630b6fd30b84c13d87e8488b11cfdc908cb1300f75ba8d0e5baa859b12"
+   },
+   "placement": "Equinox art 66A; tools/equinox-phone66.py; phone.css (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-phone-closed-wide.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "0cb0efb16adc6ebe62be1935059834ad429d25bf09fa98791ce05e9a19ffc7e5",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/phone-closed-wide.webp",
+   "outputs": {
+    "assets/femc/equinox/art/phone-closed-wide.webp": "a67dee909ed2bbf8ab5d5b1eb5ac93dde2afa4a5c58878e56855500b01eb2d24"
+   },
+   "placement": "Equinox art 66B; tools/equinox-phone66.py; phone.css (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-contact-haechan.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "330e61c17152d4ec3d9ab4b71500911bad240532e6db56cd2161ca0e4ceb52da",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/phone/contacts/haechan-face.webp",
+   "outputs": {
+    "assets/femc/equinox/art/phone/contacts/haechan-face.webp": "621826782dcea3a7b5d5c27855850c0e3237bf054b0585b89869767a3ec17654",
+    "assets/femc/equinox/art/phone/contacts/haechan.webp": "925d0a41e752a270e48c3dd50c28ee073563fc5d49fb2dbf43fae9b24737046e"
+   },
+   "placement": "Equinox art 66C; tools/equinox-phone66.py; phone.js contact photos (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-contact-jungwon.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "bb4a8250b7f84e6a12376132471497f8880fb0a728dd0bbe8789443a6a0e2e6a",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/phone/contacts/jungwon-face.webp",
+   "outputs": {
+    "assets/femc/equinox/art/phone/contacts/jungwon-face.webp": "a688e517bd1126633165614a022eb6c0f41c737961ed1c8fbe02f17d07b69b20",
+    "assets/femc/equinox/art/phone/contacts/jungwon.webp": "32a5a7963672a623a3d04eea342a3f4e3b05ee4536b04a09f6843db46a4f1a2c"
+   },
+   "placement": "Equinox art 66C; tools/equinox-phone66.py; phone.js contact photos (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-contact-minji.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "45a8cb825c3adb00ebee36dfb75ed1d77fed28ffcf98e21be3751fc317be68ea",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/phone/contacts/minji-face.webp",
+   "outputs": {
+    "assets/femc/equinox/art/phone/contacts/minji-face.webp": "60b98fd425efe23f08a960a46a519a71a21dbedccfe77dc40ac0ace82ad69af0",
+    "assets/femc/equinox/art/phone/contacts/minji.webp": "db2051e82973bd6649526fe52ab4b862ad4108d1e4e5a2aeecf240250c347374"
+   },
+   "placement": "Equinox art 66C; tools/equinox-phone66.py; phone.js contact photos (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-contact-jihoon.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "265dad7f46c3e3e5a1fb5bfb4c869376c1cd7c448aa660687de640dd6f0b3760",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/phone/contacts/jihoon-face.webp",
+   "outputs": {
+    "assets/femc/equinox/art/phone/contacts/jihoon-face.webp": "d860897b93da69777357acd2b828492e67164a358de2d66ed48734a4edebdee9",
+    "assets/femc/equinox/art/phone/contacts/jihoon.webp": "9588a9ba8f69f1cde71e9f9774b9c69bd16b7bd0d9edd173ad62730c50f16222"
+   },
+   "placement": "Equinox art 66C; tools/equinox-phone66.py; phone.js contact photos (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-contact-yunjin.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "a2e70273b2b93984506b5c7d366a87a50215f177cde34de274c99c08cb62eb21",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/phone/contacts/yunjin-face.webp",
+   "outputs": {
+    "assets/femc/equinox/art/phone/contacts/yunjin-face.webp": "c27d19dfb7487f01fe98605df0ee9285aa39c1a5b27c8ee448d042b0a6e94d3c",
+    "assets/femc/equinox/art/phone/contacts/yunjin.webp": "55764be163ba180c36e30e0397dbcc02b4c5b84e53e75d64aa6e5160fa46454c"
+   },
+   "placement": "Equinox art 66C; tools/equinox-phone66.py; phone.js contact photos (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-contact-hanni.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "c2878ba00a032a98b0b636c2672d35ed4e3c4501b9aa4ca471d406780c27ed76",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/phone/contacts/hanni-face.webp",
+   "outputs": {
+    "assets/femc/equinox/art/phone/contacts/hanni-face.webp": "150a7c3570eabad0b2885bb2bcfd8693d6b136f82091649ed41b81c294a8dddd",
+    "assets/femc/equinox/art/phone/contacts/hanni.webp": "1ee2ef91f8920a49ce0161c273d89626a4147b4b1e14538d7bb2f9163f145cc1"
+   },
+   "placement": "Equinox art 66C; tools/equinox-phone66.py; phone.js contact photos (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-contact-hyein.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "eb27f46f1eed2cd5dc3f80975fcfdc4da3b4b2e71ab4a751ef94acbcbc9ed1ea",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/phone/contacts/hyein-face.webp",
+   "outputs": {
+    "assets/femc/equinox/art/phone/contacts/hyein-face.webp": "a7610fd7bbb4395c888af0738a0d3bcc54c6f9b418d9dfd35173e3ace5a0dbf2",
+    "assets/femc/equinox/art/phone/contacts/hyein.webp": "464fff8d908915fffda23cc1f4ae64bee5e2231414966b6bcf6aac7db2785f94"
+   },
+   "placement": "Equinox art 66C; tools/equinox-phone66.py; phone.js contact photos (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-contact-akihiko.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "e2ac71072d516d6bc58b739e7134db15e8e8f43b58aaca7eccc27d0986aa0270",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/phone/contacts/akihiko-face.webp",
+   "outputs": {
+    "assets/femc/equinox/art/phone/contacts/akihiko-face.webp": "ea6ed0bb6b0c3a87d117c4a5858a5f68f414318c8e88f3c250cb3233da285d59",
+    "assets/femc/equinox/art/phone/contacts/akihiko.webp": "b8a6b79af7e1af107d1e0bdbc9f4dab4fd645b25a38e8d866e3a499025b441ec"
+   },
+   "placement": "Equinox art 66C; tools/equinox-phone66.py; phone.js contact photos (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-contact-shinjiro.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "b454ecf7c258412e1292ba200407f5b23cfa3ad38e0e033f51528eefa71f28ce",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/phone/contacts/shinjiro-face.webp",
+   "outputs": {
+    "assets/femc/equinox/art/phone/contacts/shinjiro-face.webp": "f1ce8b4e0260de4545c37d90da428c877c5be9084766b2da949cc42ea7662a2a",
+    "assets/femc/equinox/art/phone/contacts/shinjiro.webp": "4a13bc2c4b169d4fd8da160b408835e0096aa1abdda5f3e8bbff30163d35a6c5"
+   },
+   "placement": "Equinox art 66C; tools/equinox-phone66.py; phone.js contact photos (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-contact-yukari.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "7fc3ab46bb815548a172b3cd8cbb2d32ca24501eb0ea82eb2752e09271e03a31",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/phone/contacts/yukari-face.webp",
+   "outputs": {
+    "assets/femc/equinox/art/phone/contacts/yukari-face.webp": "23d357f8d2dd7d4705942f398a766e87fcd0db686224efdd97059bec5b07e99a",
+    "assets/femc/equinox/art/phone/contacts/yukari.webp": "11add71b7dd00a84efb6c28e0c81db9048859802a6b962eef145252d5f84f2c7"
+   },
+   "placement": "Equinox art 66C; tools/equinox-phone66.py; phone.js contact photos (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-contact-junpei.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "14dee4cf226c17d8761707a5218538b91cb3555d05dab74d810aed3b84841a52",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/phone/contacts/junpei-face.webp",
+   "outputs": {
+    "assets/femc/equinox/art/phone/contacts/junpei-face.webp": "e4b6ff360fee0d263c7aa81869bc6f2162d1449aed263a62e331a75b5725835d",
+    "assets/femc/equinox/art/phone/contacts/junpei.webp": "87c2e1f7feb59da9ccb0c6975682ee03c8f6762c08d37b64e54d5d5ddf2ebefc"
+   },
+   "placement": "Equinox art 66C; tools/equinox-phone66.py; phone.js contact photos (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-contact-aigis.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "96b86b1349de129d2c4bea212716e0e9d6b235e464ee1fb3fd1f9a2661b01302",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/phone/contacts/aigis-face.webp",
+   "outputs": {
+    "assets/femc/equinox/art/phone/contacts/aigis-face.webp": "1c6685fa38c95e06d17cc74c653fa34d8ddb9b69092da037d9e0103a43808e85",
+    "assets/femc/equinox/art/phone/contacts/aigis.webp": "5e84cbfd9120bfb2cc744b9d021a2847ea847198e51abc00fd4065aa78b141c1"
+   },
+   "placement": "Equinox art 66C; tools/equinox-phone66.py; phone.js contact photos (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-contact-mitsuru.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "839a6609ebff129ac9bff9d55ce9b9e6007e005e2332b25173cef9b6ef41b817",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/phone/contacts/mitsuru-face.webp",
+   "outputs": {
+    "assets/femc/equinox/art/phone/contacts/mitsuru-face.webp": "feed7ad6c20ebf41ca2f740ec24779bae77e1651735eeda75eed946ce7dcf628",
+    "assets/femc/equinox/art/phone/contacts/mitsuru.webp": "b89c8b6ac27457d3a7077c3be4d63c000448633f32ff08be15edfd1b10d9420f"
+   },
+   "placement": "Equinox art 66C; tools/equinox-phone66.py; phone.js contact photos (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-stickers-solar.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "19b085edc465edaf370dc850d7d4404f06dae4607a4a85cabe498470842fc8ab",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/stickers/eqsolar-1.webp",
+   "outputs": {
+    "assets/femc/game/art/stickers/eqsolar-1.webp": "cfc5044547256024f43fc3e75fe3452ebfa605fef49f1cf35824d9a07658dbad",
+    "assets/femc/game/art/stickers/eqsolar-2.webp": "99d80e321c929af3c1a0ad4b1683fbd955d9950238213db6737722eef95b4620",
+    "assets/femc/game/art/stickers/eqsolar-3.webp": "4d147d619396040e18c65189dfb9ee5f1525b1e7943eab88012e7c5248432e4f",
+    "assets/femc/game/art/stickers/eqsolar-4.webp": "7d3806e8c2608f8be04176a7568dd0b8371aad31dbe1c02ffa3feff75f68ecd4",
+    "assets/femc/game/art/stickers/eqsolar-5.webp": "aef7230bd997b9e9e2e8ca21bbeb8664300133a6c461adc30bd42c853fc32930",
+    "assets/femc/game/art/stickers/eqsolar-6.webp": "1a463b723fbb5746b5dd6576da30935a0d9b4a19ad7010a1aca4655714523502",
+    "assets/femc/game/art/stickers/eqsolar-7.webp": "727fb0b48129ce2367657398ad2276de4d66296989ba311d3b7e610288173eaf",
+    "assets/femc/game/art/stickers/eqsolar-8.webp": "45a7404c99ac9f596258095f5ae50f26316f7aef194cb50ea32c041acf6fcf69",
+    "assets/femc/game/art/stickers/eqsolar-9.webp": "3f6de7723c0f62201b60a2448913b4716e7da0ede7ce1089c8abf978d4f446a1"
+   },
+   "placement": "Equinox art 66S; tools/equinox-phone66.py; FEMC_STICKERS eqsolar (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-stickers-haechan.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "c0b345f8121b3cddec41a75bef0feaa3f7828e7dfe3bbf1971ce242cff85c408",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/stickers/eqhaechan-1.webp",
+   "outputs": {
+    "assets/femc/game/art/stickers/eqhaechan-1.webp": "912fa3bf552ab83247aa18d80d05302ba94501d79c131f680381940063dadd44",
+    "assets/femc/game/art/stickers/eqhaechan-2.webp": "40a0a329096d8a170a40b09e6c07937b81273ddc937ee8a6cab2c0f40e783060",
+    "assets/femc/game/art/stickers/eqhaechan-3.webp": "414661e510056701eca0fc39a77ca48cf32c019d3ac8886e2ef71a509cade8a8",
+    "assets/femc/game/art/stickers/eqhaechan-4.webp": "52bb7d624ed3b187912d95a54c8bac17edbaa7c93ae13a3df8a456b80e55a735",
+    "assets/femc/game/art/stickers/eqhaechan-5.webp": "fcd8cfddd78c835b516a41fb3ab655cde17d41c7e2bd4ffb8091871ab0da39e4",
+    "assets/femc/game/art/stickers/eqhaechan-6.webp": "622184e1f48c5a1b6264d2bfa4ad7e9d248ef4b388a828465b611f82d93c6350",
+    "assets/femc/game/art/stickers/eqhaechan-7.webp": "d162cc94906ffa7951f827aab0d38dc0442c7dae26009cd4ea30684a60b31116",
+    "assets/femc/game/art/stickers/eqhaechan-8.webp": "8d3ef81e6648ae7a737fe41653db8429260da618d438f7d824a171c7ffd42046",
+    "assets/femc/game/art/stickers/eqhaechan-9.webp": "b96d46cdbb894765c690df78fb191f0f46f4f2413341caded91112c004c8ae04"
+   },
+   "placement": "Equinox art 66S; tools/equinox-phone66.py; FEMC_STICKERS eqhaechan (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-stickers-jungwon.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "da317b7247682651c6ccbd00500bd08a52bf5844184291073697a89a9269fdfa",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/stickers/eqjungwon-1.webp",
+   "outputs": {
+    "assets/femc/game/art/stickers/eqjungwon-1.webp": "4691c12f064baca358ab3b959968352bdfc817648b220d8dff4f0f21c3817f6e",
+    "assets/femc/game/art/stickers/eqjungwon-2.webp": "16ff94425412a421bb387b9273372ae446cccc67b286a22711a84829e6dc9f94",
+    "assets/femc/game/art/stickers/eqjungwon-3.webp": "594fddc719642557d7858df8ee28a441a2655f909cc8be5c1247b6f00081fd49",
+    "assets/femc/game/art/stickers/eqjungwon-4.webp": "1e580fb92f24886490fb43bd5f4c80f785581a210c9cdd3788051b2fcbbf3791",
+    "assets/femc/game/art/stickers/eqjungwon-5.webp": "3960bba71124763ad52334293f604832dd982d61d7b9070bdfcfd8f570c2eb40",
+    "assets/femc/game/art/stickers/eqjungwon-6.webp": "e3af5717a11e8d5e962e51ca9156d3ad4cfe4123309c6c8700c8c7bdbdd3737d",
+    "assets/femc/game/art/stickers/eqjungwon-7.webp": "f7a44ef7669a80a9f2495d56896b2565908e80716c657e43b91c19e5285eb377",
+    "assets/femc/game/art/stickers/eqjungwon-8.webp": "3e89560b2d913b34f130cc96acaaa8ad15b353e335079ff164ba648f8f59a5b8",
+    "assets/femc/game/art/stickers/eqjungwon-9.webp": "2229cb7be2d494754b947808230f7290cc3fbd4e58ccbf1514a9bd78c9aec952"
+   },
+   "placement": "Equinox art 66S; tools/equinox-phone66.py; FEMC_STICKERS eqjungwon (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-stickers-minji.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "2e063bebc834475e725b3b83de74d3418818805d961484f8df9efc0b89e2778a",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/stickers/eqminji-1.webp",
+   "outputs": {
+    "assets/femc/game/art/stickers/eqminji-1.webp": "11f188c068aaf0a495a00f616aa3b64bc9ff65fcbcd16ac5bf8196c57e238ed0",
+    "assets/femc/game/art/stickers/eqminji-2.webp": "098a319ddb8146103491a86a0f325df19e9db540088843cefe4eb8656cdffc7d",
+    "assets/femc/game/art/stickers/eqminji-3.webp": "ef6ec0fc7f6621d6b082fe225fb81647ccff3afedf83e7f32b9dc9c6e39b8b6e",
+    "assets/femc/game/art/stickers/eqminji-4.webp": "dab341133261801970dd3b984393d78454c5ae8e7f52c5e67470cf4fc1b5ce20",
+    "assets/femc/game/art/stickers/eqminji-5.webp": "b13fbbf658b2df7b80ac4f4c9639e8646dd0bc3fa2f11472e7d7cee76fdf210e",
+    "assets/femc/game/art/stickers/eqminji-6.webp": "17335da2204e925afb74894a3b1cc3867092fad13de10693761e7aa527a334b1",
+    "assets/femc/game/art/stickers/eqminji-7.webp": "2e5b99dccd7be3a40fb184ca52c86e223be38c5d64badcb20606502d3cb17e21",
+    "assets/femc/game/art/stickers/eqminji-8.webp": "60e18ad03f8f26cc68b55b8d78ab4203fff1005c38689cdd9d0d84bf5eef206b",
+    "assets/femc/game/art/stickers/eqminji-9.webp": "88ee102f08be23276acc24c81fc4fe0370bd8119880bb337a067a559484d94d2"
+   },
+   "placement": "Equinox art 66S; tools/equinox-phone66.py; FEMC_STICKERS eqminji (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-stickers-jihoon.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "fa6b38befad65efca69822d3bdce890ba35772eb7272138e5f32d2c04ad339b9",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/stickers/eqjihoon-1.webp",
+   "outputs": {
+    "assets/femc/game/art/stickers/eqjihoon-1.webp": "88e62ee1805076f4b02245f02a78df1189af92a6a04710eca0f31a42770cada0",
+    "assets/femc/game/art/stickers/eqjihoon-2.webp": "74a05860109cae71c78686b7c1dbd8ae754e315ff6876c72204af39cb247dd37",
+    "assets/femc/game/art/stickers/eqjihoon-3.webp": "3f40819f8d8885c44035c76ea7daefe5cb12d765c79b58205222cfbe7eaf2639",
+    "assets/femc/game/art/stickers/eqjihoon-4.webp": "c6dbd9b9876f6bf8f49f52f221df591876e18f494c11e3b77e9eac93572baf9c",
+    "assets/femc/game/art/stickers/eqjihoon-5.webp": "e40291eb28b5492fb8be6468f30d5190156c09139710a954634ede5134fd63ba",
+    "assets/femc/game/art/stickers/eqjihoon-6.webp": "32ba190517407dad79a4d3e21a48658bc1714505cd6f69e68ccaa4322ab812b3",
+    "assets/femc/game/art/stickers/eqjihoon-7.webp": "06d7ed0b68d37335062afbe5064fba37e8a5baa6fed2fe2d61bafd8361c93d47",
+    "assets/femc/game/art/stickers/eqjihoon-8.webp": "a15a1250b858ab2b85343cf70fd2172a0ff99be055bfea591728b397de0450c4",
+    "assets/femc/game/art/stickers/eqjihoon-9.webp": "57287581a26f6111d6000538714336aa2a225954af29804d6b701d7c4229b9d5"
+   },
+   "placement": "Equinox art 66S; tools/equinox-phone66.py; FEMC_STICKERS eqjihoon (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-emoji.png",
+   "size": [
+    1448,
+    1086
+   ],
+   "sha256": "bbd7c8cea3a53800bd6f1c1d8594923aed6673a58c7cadccab616a3afa2786ec",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/stickers/eqemoji-1.webp",
+   "outputs": {
+    "assets/femc/game/art/stickers/eqemoji-1.webp": "6076d1daf6ebc53f97e80c56cf04755a0471b9c2b64b2bf42a58bf07cebfce84",
+    "assets/femc/game/art/stickers/eqemoji-10.webp": "31a21903cf8c26a2f3246833e5106c6481f4dca5dac9ecbbc070209cee3de5aa",
+    "assets/femc/game/art/stickers/eqemoji-11.webp": "b08d8acd48d9ccd0727f6b27a9664624399c38ff88af5787a1f320c36e67faf9",
+    "assets/femc/game/art/stickers/eqemoji-12.webp": "ddd4cfcab6897ec43c443b02d78635c83b6a6e7fd6e96c2f5a1bf2b544843db0",
+    "assets/femc/game/art/stickers/eqemoji-2.webp": "99d70104a991011a193ddbf4f1f7aed0eb8f876962979820af3e6ec584de39ac",
+    "assets/femc/game/art/stickers/eqemoji-3.webp": "e6da3e46e35e2803b0b9c305d335e0da33b48f75317d10b7b2c1ce038f8b7e63",
+    "assets/femc/game/art/stickers/eqemoji-4.webp": "114dfb91d08f0ab88c4ef35ee00de51b6498ec1bd6aaf1c1eead1c49c973fafd",
+    "assets/femc/game/art/stickers/eqemoji-5.webp": "f05bd8889d402ee841083affb3512aaf2dfa27cc1c375fd146b58180e5e91848",
+    "assets/femc/game/art/stickers/eqemoji-6.webp": "8cb92f506f1f0fa13943232ebbd29f5342038ee43111311ade6a56ebad2cdc5f",
+    "assets/femc/game/art/stickers/eqemoji-7.webp": "990ce6f6b9e403050b013493072b08de646bbeb94ddda1d4a28989f08428229d",
+    "assets/femc/game/art/stickers/eqemoji-8.webp": "71b99a9d2b1067c99479ff5c73c877f24edfa71334bf73a668f28a89ca004e1c",
+    "assets/femc/game/art/stickers/eqemoji-9.webp": "83c4da07120be3c264a1de073a81cd4891f019e4ba3ef45c6625e72ac2e81fdb"
+   },
+   "placement": "Equinox art 66S6; tools/equinox-phone66.py; FEMC_STICKERS eqemoji (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eqx-tp-crane.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "23fcb004c7f222f2d9e251307ce8ee55fc0c507562fbd573b99b5bd34c030715",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/texts/equinox/crane.webp",
+   "outputs": {
+    "assets/femc/game/art/texts/equinox/crane.webp": "65394990be98a132289b2cd77e2d5726b2fd1ada42a40a9a8a0f3c190060a863"
+   },
+   "placement": "Equinox art 66P; femc-text-photos.py tp-equinox-crane (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eqx-tp-recorder.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "2defc02876ed287dd1f97723ad613170ee8288db0831e68c9201c66a2f4fc79d",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/texts/equinox/recorder.webp",
+   "outputs": {
+    "assets/femc/game/art/texts/equinox/recorder.webp": "0e82b2b533048e9c9bcfc30f8f4202ef2bca9a9f149114853a1fc5c1d72e8b47"
+   },
+   "placement": "Equinox art 66P; femc-text-photos.py tp-equinox-recorder (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eqx-tp-baduk.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "85916efe44c2b1d24cd82d4e7ab3563915ec0a44466fd364675d53f483089c27",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/texts/equinox/baduk.webp",
+   "outputs": {
+    "assets/femc/game/art/texts/equinox/baduk.webp": "0ff1e31d4c32bbe472d5c814cbe111079213997bb072782d34d918e42a03f94c"
+   },
+   "placement": "Equinox art 66P; femc-text-photos.py tp-equinox-baduk (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eqx-tp-seawall.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "145ab8a0ecfb5f2edcd208ee0e872efa3e00d8695d2deef810b3962f9a71ea13",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/texts/equinox/seawall.webp",
+   "outputs": {
+    "assets/femc/game/art/texts/equinox/seawall.webp": "56bf87f119c6415fc1116c5c339bdbebf7c3d4f9900c2d9f0f9a92bb2a3e4563"
+   },
+   "placement": "Equinox art 66P; femc-text-photos.py tp-equinox-seawall (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eqx-tp-gulls.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "5d36d3c9988b6356c222944309d6b47d791324906f031db4432fba2ed0bc2a50",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/texts/equinox/gulls.webp",
+   "outputs": {
+    "assets/femc/game/art/texts/equinox/gulls.webp": "326e9a8aaafb2e73e9de046a4719ceb299ef7c1dbc05ea3890f1f05260834cf7"
+   },
+   "placement": "Equinox art 66P; femc-text-photos.py tp-equinox-gulls (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eqx-tp-mannequin.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "f2ac5ced22e02fb10dffc37ed82344a012a8a1bf4c573e1b781dfcc2fc0774a5",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/texts/equinox/mannequin.webp",
+   "outputs": {
+    "assets/femc/game/art/texts/equinox/mannequin.webp": "3c23dcbed691b74bd253bd292509ab847e9147f4b6f0954657b37ccdb64cdfc5"
+   },
+   "placement": "Equinox art 66P; femc-text-photos.py tp-equinox-mannequin (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eqx-tp-stampcard.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "43ee4e91d74c8462be9e6e48958569e42eba1f016166af154a7a2db6f3fb58b7",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/texts/equinox/stampcard.webp",
+   "outputs": {
+    "assets/femc/game/art/texts/equinox/stampcard.webp": "d6519d18e5baa2691dc44ef97d8e9c7eceec2bc1b58255191c2dbefae9b35703"
+   },
+   "placement": "Equinox art 66P; femc-text-photos.py tp-equinox-stampcard (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eqx-tp-tomatoes.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "eb095b904a604aed8760b2ba2412609d5d6e3debad487b2e79652e7d2d53f868",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/texts/equinox/tomatoes.webp",
+   "outputs": {
+    "assets/femc/game/art/texts/equinox/tomatoes.webp": "9c21c0da79064edd9897f7930f66c31386c62de82bc78b9b1cfe9d2d7e95646b"
+   },
+   "placement": "Equinox art 66P; femc-text-photos.py tp-equinox-tomatoes (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eqx-tp-stopwatch.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "16537e545bbc40304ee21290be6ee3422a6291883dfe265cf2ef7ee65cfbff56",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/texts/equinox/stopwatch.webp",
+   "outputs": {
+    "assets/femc/game/art/texts/equinox/stopwatch.webp": "89f538974ed015d1fdbbeab00d02a6a00bb307d1ec36857dc4d7c2bc392df3fb"
+   },
+   "placement": "Equinox art 66P; femc-text-photos.py tp-equinox-stopwatch (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-menu-solar-bw.png",
+   "size": [
+    1190,
+    1322
+   ],
+   "sha256": "eb324b3dba0c025009601e1f76331137245547cf0592f071a5635fb84e75b059",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/menu/solar-bw.webp",
+   "outputs": {
+    "assets/femc/equinox/art/menu/solar-bw.webp": "45af809b5d76453f4830a77bc1fc77c0b61c9d6b7a21a68e8c1475e756fd682e"
+   },
+   "placement": "Equinox art 67A; tools/equinox-menu-art.py; demo 164 (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-menu-clock.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "4783a1371d4b3298e457ec1d27f1fd0bf7917739d82cae3c051c3c6c3019cc56",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/menu/clock.webp",
+   "outputs": {
+    "assets/femc/equinox/art/menu/clock.webp": "528ea3e36ae63df209a8011e31d8b330b3371a1abd7e54ba03bb492a1427ac28"
+   },
+   "placement": "Equinox art 67; tools/equinox-menu-art.py; demo 164 (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-menu-glove.png",
+   "size": [
+    1145,
+    1374
+   ],
+   "sha256": "212f5dbcfd5d4080d541fdfd5456ee776ea9c7614e2629da39a5fd46ff176fae",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/menu/glove.webp",
+   "outputs": {
+    "assets/femc/equinox/art/menu/glove.webp": "2b36b4b37e713afbbaff7489ec0adda7c2dfd4efa64461831c23bc4b21087836"
+   },
+   "placement": "Equinox art 67; tools/equinox-menu-art.py; demo 164 (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-menu-pattern.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "9ba5be60ab9deeba8d8ab3764dc4fee85662b1b5ce914c29cb8de222ea28921e",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/menu/pattern.webp",
+   "outputs": {
+    "assets/femc/equinox/art/menu/pattern.webp": "135fa7ff100546a4124ce85d15eaaf5993022bede921c7a3cda12f1cc615d132"
+   },
+   "placement": "Equinox art 67; tools/equinox-menu-art.py; demo 164 (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-menu-pattern-2.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "76d0805c6d9ccc8edfeff75176e50407dfcbfd1b64e7a7583f506a1f3d25b887",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/menu/pattern-2.webp",
+   "outputs": {
+    "assets/femc/equinox/art/menu/pattern-2.webp": "d5d69a61b6c17e1ddb20fd503512bddfd25b4bccb20b82c5aa450c343387d9ea"
+   },
+   "placement": "Equinox art 67; tools/equinox-menu-art.py; demo 164 (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-menu-words-1.png",
+   "size": [
+    1153,
+    1364
+   ],
+   "sha256": "f516fa1e2a645367f9e40e1d59bb3e7cd0447817455648b5b7b727e102436b67",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/menu/word-party.webp",
+   "outputs": {
+    "assets/femc/equinox/art/menu/word-party.webp": "b2821f042b529701223da9d96dbb56b9d6169fe7d110f2f7b2cf17f7285d25f8",
+    "assets/femc/equinox/art/menu/word-personas.webp": "15d730e9629f17f90abed1a48ac29720b21d3f55d71b763916434988913bcf55",
+    "assets/femc/equinox/art/menu/word-skills.webp": "e63932441ddce4087c67753b55d4654a51d5b00b583d969c4bdf097dd4910cd3",
+    "assets/femc/equinox/art/menu/word-equipment.webp": "df148810993006d255fd36817da834d41ba4da20323b40239724f21216d8f8d9",
+    "assets/femc/equinox/art/menu/word-items.webp": "249f83e3f6f959f1e120149922557a4cb4aae90a867cb2b1bd44e80b7de5c25e"
+   },
+   "placement": "Equinox art 67E; tools/equinox-menu-art.py; demo 164 (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-menu-words-2.png",
+   "size": [
+    1161,
+    1355
+   ],
+   "sha256": "db7e83afac025d376ab81661952f3b19ee4924dc430b89e97625de9188dea3fd",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/menu/word-wardrobe.webp",
+   "outputs": {
+    "assets/femc/equinox/art/menu/word-wardrobe.webp": "45a07a4d9c116227e485a0d8952a9af0be56762ea23fca30cae51689996d8aa7",
+    "assets/femc/equinox/art/menu/word-links.webp": "a12cb9f54710d15c230839dc12cba4df5ad7a60892a4543cd05fe6318d6b78a3",
+    "assets/femc/equinox/art/menu/word-status.webp": "949091dd815e11831eb3bfd5c1d08f54e544d1454404b61558bd158dd5366017",
+    "assets/femc/equinox/art/menu/word-records.webp": "dc5558fa31098585b328fbe226ee4f6d0abb02cbec591efea2c891c88330dde4",
+    "assets/femc/equinox/art/menu/word-menu.webp": "5f7a2ec598c0f86ffd69e0ec074aabc3ea903ed4df0fdcf6e4b7e14ed8fff35e"
+   },
+   "placement": "Equinox art 67F; tools/equinox-menu-art.py; demo 164 (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-lvup-poster.png",
+   "size": [
+    887,
+    1774
+   ],
+   "sha256": "7e10c5726eb76f40ffd29f0801c49e72eeacc186ec5533054c9d65e7ea632495",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/levelup/poster.webp",
+   "outputs": {
+    "assets/femc/equinox/art/levelup/poster.webp": "1787128355eb3cd3e51f42e0b6df779c0a201d197652ddce0b929bfcaeaf8f02"
+   },
+   "placement": "Equinox art 67; tools/equinox-menu-art.py; demo 165 (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-lvup-badge.png",
+   "size": [
+    1448,
+    1086
+   ],
+   "sha256": "cd7d8affafa70ac05da4b6423993f78a5e604b263132fe2fcfb804d796435991",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/levelup/badge.webp",
+   "outputs": {
+    "assets/femc/equinox/art/levelup/badge.webp": "8ad8d0c202fd04f189dd494f2f9d03a75c8c0ad45eae8fce7d1f82f2004626a2"
+   },
+   "placement": "Equinox art 67; tools/equinox-menu-art.py; demo 165 (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-lvup-total.png",
+   "size": [
+    2172,
+    724
+   ],
+   "sha256": "a3e17be1f03da9a23d9756807080761f47aec51dac49b94172d64dbc714cdd94",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/levelup/total.webp",
+   "outputs": {
+    "assets/femc/equinox/art/levelup/total.webp": "e427a433849a347f89e6dee60de554e7902189a932c0300f4a7f51c2ff327cf9"
+   },
+   "placement": "Equinox art 67; tools/equinox-menu-art.py; demo 165 (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-lvup-solar.png",
+   "size": [
+    1086,
+    1448
+   ],
+   "sha256": "da5bee2c56ba6734550e9c7fea7083d22692d7de86a4a57b425a1363ea44d9b2",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/levelup/solar.webp",
+   "outputs": {
+    "assets/femc/equinox/art/levelup/solar.webp": "30410a77803d7b46eb751ecaa6efe1d1370daa6087ccf2b2278bbdd5088fe6ac"
+   },
+   "placement": "Equinox art 67; tools/equinox-menu-art.py; demo 165 (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-lvup-haechan.png",
+   "size": [
+    1086,
+    1448
+   ],
+   "sha256": "1d3fd6c68e365cd152f1b0300a2d188c1cc99b3eecf73e6e3514259c8994268b",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/levelup/haechan.webp",
+   "outputs": {
+    "assets/femc/equinox/art/levelup/haechan.webp": "98efaf051d0cca3f458d1571370eae3da7678f325d479c8a249cf9870e33219c"
+   },
+   "placement": "Equinox art 67; tools/equinox-menu-art.py; demo 165 (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-phase-banner.png",
+   "size": [
+    2172,
+    724
+   ],
+   "sha256": "57d66792b16be4d21377300b4adcd448f0da98a522a321a7e80d31e4a5656097",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/phase/banner.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/phase/banner.webp": "0fe75b346c57961df6f02c014801c5eb9fffb1be6474cc2a2965e68b970f9edb",
+    "assets/femc/equinox/battle/art/revamp/phase/sub.webp": "38e189cad2da97a6d4dc091ac3892b743ba0ad88419e89c9b8dec7c9382ebdc4"
+   },
+   "placement": "Equinox art 65E1; tools/equinox-phase.py; demo 151 (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-phase-crack.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "f0a5a581ce116fb945762d1a101ca8cf58da4eb975ccf4de11e353b2c77bc227",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/phase/crack.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/phase/crack.webp": "0fd64b65f13b65a3d16538f42ea375b1018c3137e4f6f57bec559559c5f13be9"
+   },
+   "placement": "Equinox art 65E2; tools/equinox-phase.py; demo 151 (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-phase-shards.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "08874136d7ced83f47cf5941a45a61d1ce288a1239a13a9f05e1365c83a07002",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/phase/shard-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/phase/shard-0.webp": "dbd3b463691b711b7f1955decfa6e5482968183019482dc87fe4a42081b08826",
+    "assets/femc/equinox/battle/art/revamp/phase/shard-1.webp": "cb725fe8db05de0a7e3dcaa4e9df208ec4898f7c39dfb3ffd8562a473424cac0",
+    "assets/femc/equinox/battle/art/revamp/phase/shard-2.webp": "69e30fdd80d456f2e7909bb280fb010a6d1d2d2983878c700401413fed0b3162",
+    "assets/femc/equinox/battle/art/revamp/phase/shard-3.webp": "9579eb4ee15f818acc00ffc9fff3eda392face596804ea19500b319e0edf7512",
+    "assets/femc/equinox/battle/art/revamp/phase/shard-4.webp": "2180ef3431ad5f472e729c49d7e2d0fd17751fa9980f24c857d3426b9b2f5c80",
+    "assets/femc/equinox/battle/art/revamp/phase/shard-5.webp": "55dfce1f2370ea60f62473f4eed7f7df86d23d2a09de61063da7e647c294795e"
+   },
+   "placement": "Equinox art 65E3; tools/equinox-phase.py; demo 151 (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eqx-boss-knock-p2.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "ec8323b7b836a0eec5f1389f48830c32f568ba2574478e1eaff918104b12ac53",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-boss-knock-p2-pose-0.webp",
+   "outputs": {
+    "assets/femc/battle/art/shadows/eqx-boss-knock-p2-pose-0.webp": "1b160d09ce3fc819e0f7511520651361308625f3da025267c0c197bfc320dfd4",
+    "assets/femc/battle/art/shadows/eqx-boss-knock-p2-pose-1.webp": "0295600f57124422fb516f5b5c3c77420b2836b61fc2b1a728a95f748e6cabcc",
+    "assets/femc/battle/art/shadows/eqx-boss-knock-p2-pose-2.webp": "a01680929722f349999a25d1db1a452417b552631bd7b8d9bdff275a01a726dd",
+    "assets/femc/battle/art/shadows/eqx-boss-knock-p2-pose-3.webp": "fa10e8961890e26ba5d953326c102a6c9400869509b782fc6a4d9d9fcac388f9",
+    "assets/femc/battle/art/shadows/eqx-boss-knock-p2-pose-4.webp": "031285eb65038bbacfbe0b42a41958c88ba23963d38aef03aecddb4f54e0d8cb",
+    "assets/femc/battle/art/shadows/eqx-boss-knock-p2-pose-5.webp": "78236b68544f943d7b597a699d591da810abb42f9070bb93520768e202a5702e",
+    "assets/femc/battle/art/shadows/eqx-boss-knock-p2.webp": "1b160d09ce3fc819e0f7511520651361308625f3da025267c0c197bfc320dfd4"
+   },
+   "placement": "Equinox art 65F; femc-shadow-poses.py; shadows/index.js (demo 151 only, phases not in the game) (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eqx-boss-first-hill-p2.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "49f362643361d3dd4820fbbda19d92a6587468c5eba972f5873f275a358b1f95",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-boss-first-hill-p2-pose-0.webp",
+   "outputs": {
+    "assets/femc/battle/art/shadows/eqx-boss-first-hill-p2-pose-0.webp": "0da2e8e6883a8fc5f998e2a7bde9779f92d3111b7a4c4f257dad79d2047d7b74",
+    "assets/femc/battle/art/shadows/eqx-boss-first-hill-p2-pose-1.webp": "35cf52f6439ac381dc8adb63a66cedfd4e699314d6c3958c5a6a9566a2226e19",
+    "assets/femc/battle/art/shadows/eqx-boss-first-hill-p2-pose-2.webp": "fb0c5cf7fecb2f77c6a137d0e35318faf9152097b1f5abebe401360be72c9105",
+    "assets/femc/battle/art/shadows/eqx-boss-first-hill-p2-pose-3.webp": "203f12082c49dab45589e003bba96f6dcb47919af53d0c29f282b928848e05d5",
+    "assets/femc/battle/art/shadows/eqx-boss-first-hill-p2-pose-4.webp": "af7bd64210ac90107990f7ca36383101495c3e5ee447706b444f68bd37b957da",
+    "assets/femc/battle/art/shadows/eqx-boss-first-hill-p2-pose-5.webp": "81c99750a1d103660beff9546ab9209cddeba86803356027089c26a1b7d93723",
+    "assets/femc/battle/art/shadows/eqx-boss-first-hill-p2.webp": "0da2e8e6883a8fc5f998e2a7bde9779f92d3111b7a4c4f257dad79d2047d7b74"
+   },
+   "placement": "Equinox art 65F; femc-shadow-poses.py; shadows/index.js (demo 151 only, phases not in the game) (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eqx-boss-second-hill-p2.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "e6fa1a1f67375f17f6ce4598ce2c8f8e937078f7daf504f9e1bb0603327769af",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-boss-second-hill-p2-pose-0.webp",
+   "outputs": {
+    "assets/femc/battle/art/shadows/eqx-boss-second-hill-p2-pose-0.webp": "fc81dab9d7469d7d82ae5d724d23f9115e47b2e721f97baa09fae41558df10dd",
+    "assets/femc/battle/art/shadows/eqx-boss-second-hill-p2-pose-1.webp": "39127d923aac622ec986ae694ad11a4f7ff5736b2869cf92fc79606110661a5f",
+    "assets/femc/battle/art/shadows/eqx-boss-second-hill-p2-pose-2.webp": "af3a89a9d071144e98df5d7a4b014da560658edc101f3de34ddabbf485690c65",
+    "assets/femc/battle/art/shadows/eqx-boss-second-hill-p2-pose-3.webp": "da65ed73b434f1229fcf7bca23d340d85b2e7fe58d47aaf649840722bddba1bd",
+    "assets/femc/battle/art/shadows/eqx-boss-second-hill-p2-pose-4.webp": "633dcf357227cfc054847eb87bb4e10850c8164968e52a62d9320b0548ff1b1f",
+    "assets/femc/battle/art/shadows/eqx-boss-second-hill-p2-pose-5.webp": "72932e0db86a5fe2e35fdd517974c4e7cdb9d3b52489a2fcc8ef4006896bf467",
+    "assets/femc/battle/art/shadows/eqx-boss-second-hill-p2.webp": "fc81dab9d7469d7d82ae5d724d23f9115e47b2e721f97baa09fae41558df10dd"
+   },
+   "placement": "Equinox art 65F; femc-shadow-poses.py; shadows/index.js (demo 151 only, phases not in the game) (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eqx-boss-third-hill-p2.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "9ac229feac856b532bff97c2931897b714a7f7d7c8ccc72ed77e67e79aefa967",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-boss-third-hill-p2-pose-0.webp",
+   "outputs": {
+    "assets/femc/battle/art/shadows/eqx-boss-third-hill-p2-pose-0.webp": "f03001da9058252681e4fc23ef61cb076b787484ad4ba0459f67040d1ede4138",
+    "assets/femc/battle/art/shadows/eqx-boss-third-hill-p2-pose-1.webp": "485266852a04077ede0c4dd94886acf3bd57c964d77b3917ec67199a4e181c7a",
+    "assets/femc/battle/art/shadows/eqx-boss-third-hill-p2-pose-2.webp": "a539e6f4aeaec98b28aaeb4560cd448cc4b76f288572c5ca76222afe24c3f519",
+    "assets/femc/battle/art/shadows/eqx-boss-third-hill-p2-pose-3.webp": "2a44e3eb87b71d4c650405f52971e1a447279e5105a980a440d651775902ecaf",
+    "assets/femc/battle/art/shadows/eqx-boss-third-hill-p2-pose-4.webp": "9e6c5cf744f3e1c1f0fdad0adaef64dc481fe30fc1806aa57192110bfabdc49f",
+    "assets/femc/battle/art/shadows/eqx-boss-third-hill-p2-pose-5.webp": "dbf6ccf203e289a20eba4eb99557b0d158d7d2efc5ffbaf053aaca5215e85d2d",
+    "assets/femc/battle/art/shadows/eqx-boss-third-hill-p2.webp": "f03001da9058252681e4fc23ef61cb076b787484ad4ba0459f67040d1ede4138"
+   },
+   "placement": "Equinox art 65F; femc-shadow-poses.py; shadows/index.js (demo 151 only, phases not in the game) (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eqx-boss-long-table-p2.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "d1d30f23a933dad457874d792d88883d2743274b293ade460a70f93e134b235a",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-boss-long-table-p2-pose-0.webp",
+   "outputs": {
+    "assets/femc/battle/art/shadows/eqx-boss-long-table-p2-pose-0.webp": "b16f27e92abd8a479abd37bd9995152c098608380a5438a48a39e77172a82e21",
+    "assets/femc/battle/art/shadows/eqx-boss-long-table-p2-pose-1.webp": "1ad56e0904fa3ce1fe12d8e21dbe1d1f3c7fa11379d204fcc049bd365161480a",
+    "assets/femc/battle/art/shadows/eqx-boss-long-table-p2-pose-2.webp": "e7c81072caf49957157ba8cbef32e68222f9418a870eade4b8a536d6536f5e77",
+    "assets/femc/battle/art/shadows/eqx-boss-long-table-p2-pose-3.webp": "246055c45ca9c4533156f7d0ac7fefee7aa3e7b9cc9d686a43bdc233a77afac1",
+    "assets/femc/battle/art/shadows/eqx-boss-long-table-p2-pose-4.webp": "1d2ad40ea4aa9873ec8c61f55b2ad5377ea6bb99ef20a3c22b76a5ddced160cf",
+    "assets/femc/battle/art/shadows/eqx-boss-long-table-p2-pose-5.webp": "161d2e13bab61d874e0002cf1e38b70588391ce1fa5758ff299e4740b48ae65a",
+    "assets/femc/battle/art/shadows/eqx-boss-long-table-p2.webp": "b16f27e92abd8a479abd37bd9995152c098608380a5438a48a39e77172a82e21"
+   },
+   "placement": "Equinox art 65F; femc-shadow-poses.py; shadows/index.js (demo 151 only, phases not in the game) (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eqx-boss-equinox-p2.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "b3e3c498fccfde1ee0b83490b7968abcc43ba93b9a8a4aa9605141f871bea915",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-boss-equinox-p2-pose-0.webp",
+   "outputs": {
+    "assets/femc/battle/art/shadows/eqx-boss-equinox-p2-pose-0.webp": "3890f2453c5a620024330ccb0b47ca125994cc9e6e46417dc1049198aa4d704f",
+    "assets/femc/battle/art/shadows/eqx-boss-equinox-p2-pose-1.webp": "acb03e9fde2981e98300809bc4ada35a33d5557ff43dc43032b135ca89e3537e",
+    "assets/femc/battle/art/shadows/eqx-boss-equinox-p2-pose-2.webp": "47b4010bf53437558a86e606c2e0adf5e572d82429f3be8f8413cd7baedfd071",
+    "assets/femc/battle/art/shadows/eqx-boss-equinox-p2-pose-3.webp": "58cf9f94fb3e1ea7bdbcd6bceb997fe81afb5b36def69e72c9a3ecc3d8e1d59a",
+    "assets/femc/battle/art/shadows/eqx-boss-equinox-p2-pose-4.webp": "8f7005faf9dfde1cde1c5aa6b5f85368b3060b6109ecbfc6b92b37b03b1db9bb",
+    "assets/femc/battle/art/shadows/eqx-boss-equinox-p2-pose-5.webp": "40976ecd91958eb0f1922d76955abd50ad1f975e305b97747f2b97431c989ae8",
+    "assets/femc/battle/art/shadows/eqx-boss-equinox-p2.webp": "3890f2453c5a620024330ccb0b47ca125994cc9e6e46417dc1049198aa4d704f"
+   },
+   "placement": "Equinox art 65F; femc-shadow-poses.py; shadows/index.js (demo 151 only, phases not in the game) (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eqx-boss-hill-p2.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "b600822df2b5a50ddbafc6a4715c671308502d391532b496fd0e73f6cea9c1b6",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-boss-hill-p2-pose-0.webp",
+   "outputs": {
+    "assets/femc/battle/art/shadows/eqx-boss-hill-p2-pose-0.webp": "6ecdcd6a9235283880930923169f79de1203306bd191a62b605e2747bef31916",
+    "assets/femc/battle/art/shadows/eqx-boss-hill-p2-pose-1.webp": "0e5c47e4ccdd68090237d9310143e21d5117aa545979124207cde15cd20d6bcd",
+    "assets/femc/battle/art/shadows/eqx-boss-hill-p2-pose-2.webp": "9481539a3eb60c491797ba4f35cd8e69a59fac31d19781ab988b35aff25f03e2",
+    "assets/femc/battle/art/shadows/eqx-boss-hill-p2-pose-3.webp": "f67805f0f0c836172ea060b1610c894840595098252783c4d2e06f62d26641fa",
+    "assets/femc/battle/art/shadows/eqx-boss-hill-p2-pose-4.webp": "42b0b6d39528143a0ae4e7c799a09544ff2ef60ca8189b5436ae0066054faa0a",
+    "assets/femc/battle/art/shadows/eqx-boss-hill-p2-pose-5.webp": "a33f4495bee970c6b22f82021b65e7e71815498ef64e22f0d09f6886e6f6e368",
+    "assets/femc/battle/art/shadows/eqx-boss-hill-p2.webp": "6ecdcd6a9235283880930923169f79de1203306bd191a62b605e2747bef31916"
+   },
+   "placement": "Equinox art 65F; femc-shadow-poses.py; shadows/index.js (demo 151 only, phases not in the game) (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eqx-boss-tree-p2.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "1b13c6e9ee8e2e0c60cf7afcfd74161db7411c6b990aa682b9f52a007b959355",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-boss-tree-p2-pose-0.webp",
+   "outputs": {
+    "assets/femc/battle/art/shadows/eqx-boss-tree-p2-pose-0.webp": "1e604865544fdd8bff970f66eb8e7034010ab10378b757457f668b4fee638079",
+    "assets/femc/battle/art/shadows/eqx-boss-tree-p2-pose-1.webp": "ab69b7fd5bfb70625ba57ee247ed01a98c5f2cb55e215c9a242953d31458baa5",
+    "assets/femc/battle/art/shadows/eqx-boss-tree-p2-pose-2.webp": "15f096fe69342e9b792344000d3f92a96b6291b50c6ca2186925c4dbd4b647e8",
+    "assets/femc/battle/art/shadows/eqx-boss-tree-p2-pose-3.webp": "0dfe97d96c70143b154a393321133617a2e01230d42407c3d3dc6fe9777eda25",
+    "assets/femc/battle/art/shadows/eqx-boss-tree-p2-pose-4.webp": "ce21c44d1126e87f76c9961ca31d05116bbc0bd42c5e0ce3b214965a73bc16db",
+    "assets/femc/battle/art/shadows/eqx-boss-tree-p2-pose-5.webp": "e6c9e1864d58b772b47f3e35328a52675edb6702e74cd526a3b703d63288a111",
+    "assets/femc/battle/art/shadows/eqx-boss-tree-p2.webp": "1e604865544fdd8bff970f66eb8e7034010ab10378b757457f668b4fee638079"
+   },
+   "placement": "Equinox art 65F; femc-shadow-poses.py; shadows/index.js (demo 151 only, phases not in the game) (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eqx-boss-red-moon-p2.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "7ec5cc85f7c857565abf1651e3b038f8fcbb740b10ad76a98cd8e6e4d15fe282",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-boss-red-moon-p2-pose-0.webp",
+   "outputs": {
+    "assets/femc/battle/art/shadows/eqx-boss-red-moon-p2-pose-0.webp": "446ebb9fa287b4487068495c3939c46d9eb8e69af3f44cffcb93acabf932b364",
+    "assets/femc/battle/art/shadows/eqx-boss-red-moon-p2-pose-1.webp": "74409f115d490646809d30857486e2e10df1ae55c5a3e8cd7d0307e2d8239278",
+    "assets/femc/battle/art/shadows/eqx-boss-red-moon-p2-pose-2.webp": "acb9aca706ee62954bb2d5b7d50046e19b69b345ff689be6c706a6f9e5aaa649",
+    "assets/femc/battle/art/shadows/eqx-boss-red-moon-p2-pose-3.webp": "8539e224b92dd28e9895612e6cbca775f02b5ee05c6ab285f2576c7b769c4296",
+    "assets/femc/battle/art/shadows/eqx-boss-red-moon-p2-pose-4.webp": "d80f574cc8f1ff077aac99ccf41b3519d108719bc403089cd8576135ca580ad6",
+    "assets/femc/battle/art/shadows/eqx-boss-red-moon-p2-pose-5.webp": "2329536f60f6161c3f54e4e0af7065629fd3399bd429675a9af758f52a4efa41",
+    "assets/femc/battle/art/shadows/eqx-boss-red-moon-p2.webp": "446ebb9fa287b4487068495c3939c46d9eb8e69af3f44cffcb93acabf932b364"
+   },
+   "placement": "Equinox art 65F; femc-shadow-poses.py; shadows/index.js (demo 151 only, phases not in the game) (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eqx-boss-sower-p2.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "513d22f355f3feb468275395f1c14bf309018436467d7c24732e6687061e333d",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-boss-sower-p2-pose-0.webp",
+   "outputs": {
+    "assets/femc/battle/art/shadows/eqx-boss-sower-p2-pose-0.webp": "5be9de3d89111d17eed15ad99af23827a017a1cce86c924f833bf77e0926ea56",
+    "assets/femc/battle/art/shadows/eqx-boss-sower-p2-pose-1.webp": "35ea5b727e3be9f7851c21c60f2e22b50f8f97043a83a3b932019f8f54c544e2",
+    "assets/femc/battle/art/shadows/eqx-boss-sower-p2-pose-2.webp": "21e26d5ace036c996bf7895798a19c67bb75eec84923b5526a7284946bcf36a7",
+    "assets/femc/battle/art/shadows/eqx-boss-sower-p2-pose-3.webp": "44de11c0ed4424fe7cb87fb86dce28ce6d3f960013cb682879f17daa4eea9e01",
+    "assets/femc/battle/art/shadows/eqx-boss-sower-p2-pose-4.webp": "2875df194fa73b2f40a426c13d5f56771c19fdb5a72c43e84b6873668b9fdd8e",
+    "assets/femc/battle/art/shadows/eqx-boss-sower-p2-pose-5.webp": "f7c572e0fcc1e3d9170cb2a4a9e52ead5ede07e39ebe956228938379beda2f33",
+    "assets/femc/battle/art/shadows/eqx-boss-sower-p2.webp": "5be9de3d89111d17eed15ad99af23827a017a1cce86c924f833bf77e0926ea56"
+   },
+   "placement": "Equinox art 65F; femc-shadow-poses.py; shadows/index.js (demo 151 only, phases not in the game) (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eqx-boss-rotten-rope-p2.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "a5fca3264f3685a0fdbfe54706122d312ad44ab9d21890a6beb40b72f9e5af7a",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/eqx-boss-rotten-rope-p2-pose-0.webp",
+   "outputs": {
+    "assets/femc/battle/art/shadows/eqx-boss-rotten-rope-p2-pose-0.webp": "251a2ef902bda2f95856f74e2bf4606da3fc221bb19c335164130fedf08117d1",
+    "assets/femc/battle/art/shadows/eqx-boss-rotten-rope-p2-pose-1.webp": "5adccb8e6bafe973b35799142750fe8bdabcebf8b9ef260e77c335a981898f72",
+    "assets/femc/battle/art/shadows/eqx-boss-rotten-rope-p2-pose-2.webp": "3db6570ddea1a096636984aaae71bfda7409f26a2aed9fbe531622d3f54bf191",
+    "assets/femc/battle/art/shadows/eqx-boss-rotten-rope-p2-pose-3.webp": "9ea901d81ffc2d21fd52a8d85f8b65ce9dd9073daf9b1f1b8b39d3a91a02f5b3",
+    "assets/femc/battle/art/shadows/eqx-boss-rotten-rope-p2-pose-4.webp": "a40766840435c694f062496639339c9177e743071f439c5f489044171274a9b5",
+    "assets/femc/battle/art/shadows/eqx-boss-rotten-rope-p2-pose-5.webp": "a30a31da02c518f4495401db28d6afd38548b294edb4d08c61f22783834ccab8",
+    "assets/femc/battle/art/shadows/eqx-boss-rotten-rope-p2.webp": "251a2ef902bda2f95856f74e2bf4606da3fc221bb19c335164130fedf08117d1"
+   },
+   "placement": "Equinox art 65F; femc-shadow-poses.py; shadows/index.js (demo 151 only, phases not in the game) (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/climb-horangi-p2.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "6ac05061309c4fb5a8a154bf1dc60a53c204586d57c8aa132b9ee5b902d39732",
+   "status": "integrated",
+   "destination": "assets/femc/battle/art/shadows/climb-horangi-p2-pose-0.webp",
+   "outputs": {
+    "assets/femc/battle/art/shadows/climb-horangi-p2-pose-0.webp": "c8ce0faed1cdcfeeff7f180be5bf3268218598c1ee7ab39f07a4159e0ee635ae",
+    "assets/femc/battle/art/shadows/climb-horangi-p2-pose-1.webp": "48ae3ba533b7b7b1f2126b551852aeced343ecf092e6d4f8c7e424f91b81a474",
+    "assets/femc/battle/art/shadows/climb-horangi-p2-pose-2.webp": "f08476e2fc98eeaa453ea21c94040c4a516489affe347498d08d48e0bf53e654",
+    "assets/femc/battle/art/shadows/climb-horangi-p2-pose-3.webp": "9c38378973bc10ceae3aed858f4a46f0cc96b6ea2f88a55f86d73f411686d193",
+    "assets/femc/battle/art/shadows/climb-horangi-p2-pose-4.webp": "9355f25bd220a3a9695afb6316001d717a21e944ccf03272d981feb64da2add3",
+    "assets/femc/battle/art/shadows/climb-horangi-p2-pose-5.webp": "71ad40e1a788cff38352b71031ade29ad9f16fcdc2202fd922a7b50975eae00a",
+    "assets/femc/battle/art/shadows/climb-horangi-p2.webp": "c8ce0faed1cdcfeeff7f180be5bf3268218598c1ee7ab39f07a4159e0ee635ae"
+   },
+   "placement": "Equinox art 65F12; femc-shadow-poses.py; shadows/index.js (demo 151 only) (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-phase-face-knock.png",
+   "size": [
+    1774,
+    887
+   ],
+   "sha256": "b29c673eb87ee4a97d7ea968e3d2eab7fcfd19d75c2fb2c4bd3e5087f5e41b75",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/phase/faces/knock.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/phase/faces/knock.webp": "9cf9a4521b10c3323f15e1372c52596b9443f48c422f492d91ecf6ea86be3a65"
+   },
+   "placement": "Equinox art 65G; tools/equinox-phase.py; demo 151 (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-phase-face-first-hill.png",
+   "size": [
+    1774,
+    887
+   ],
+   "sha256": "8afee0f4e14e393119d0966cdd84a74c7f4ee09316970be4413a453ca5402ea4",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/phase/faces/first-hill.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/phase/faces/first-hill.webp": "161ac37c7e8a479e81a428ac935940a87f6e634e4afa7fdf7e3f6e116c061489"
+   },
+   "placement": "Equinox art 65G; tools/equinox-phase.py; demo 151 (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-phase-face-second-hill.png",
+   "size": [
+    1774,
+    887
+   ],
+   "sha256": "13d51a9d8fc492c9c2d32d605bdd93b18af0573b202283460f4293719f6b8deb",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/phase/faces/second-hill.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/phase/faces/second-hill.webp": "dddabc03937d2a7f33518789fc66451e056f4f612c0344d9cd2666737841aa95"
+   },
+   "placement": "Equinox art 65G; tools/equinox-phase.py; demo 151 (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-phase-face-third-hill.png",
+   "size": [
+    1774,
+    887
+   ],
+   "sha256": "cc022c0db5c4661ee0da77460db014802fe88db2ec842afa4efcb1e8b747a6c0",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/phase/faces/third-hill.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/phase/faces/third-hill.webp": "8f406dcae5a352aec1d60702cd030c449943ca97bddb2db9c832d9666f2327dc"
+   },
+   "placement": "Equinox art 65G; tools/equinox-phase.py; demo 151 (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-phase-face-long-table.png",
+   "size": [
+    1774,
+    887
+   ],
+   "sha256": "75a086a3de6fb42dcec1183b5a9aed1a2c3e1a26b07ef962e3e25d7b12981f80",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/phase/faces/long-table.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/phase/faces/long-table.webp": "f406a5da5fe96d3ce5fb4b8529c316b31fe65be2cca62aa27ca45bbfe66ee533"
+   },
+   "placement": "Equinox art 65G; tools/equinox-phase.py; demo 151 (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-phase-face-equinox.png",
+   "size": [
+    1774,
+    887
+   ],
+   "sha256": "4e37a6f625e3cb1b263283a8b4c69d4c4c0a12382761d2d8976e8a3bcd260b0d",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/phase/faces/equinox.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/phase/faces/equinox.webp": "85b2704ba411d630f13376069f04d15efbddc95e46e690cb362c821570046257"
+   },
+   "placement": "Equinox art 65G; tools/equinox-phase.py; demo 151 (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-phase-face-hill.png",
+   "size": [
+    1774,
+    887
+   ],
+   "sha256": "61d8ad77fb852eb9a34c4c6987876dcf3fd6479678b45a077a652801cd593ef6",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/phase/faces/hill.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/phase/faces/hill.webp": "92613dc44d520e54927731b81e45fcf83d0e5efb9a185a97850d74f3caa3b428"
+   },
+   "placement": "Equinox art 65G; tools/equinox-phase.py; demo 151 (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-phase-face-tree.png",
+   "size": [
+    1774,
+    887
+   ],
+   "sha256": "67e28a2e503ded1568c05d0a9809f40bc33211376d4de689df4f471ac5df587a",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/phase/faces/tree.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/phase/faces/tree.webp": "68af8cf08d800ac1f59583afc1b78275df18fcce40b56ebf3045783f3015a898"
+   },
+   "placement": "Equinox art 65G; tools/equinox-phase.py; demo 151 (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-phase-face-red-moon.png",
+   "size": [
+    1774,
+    887
+   ],
+   "sha256": "9abd52250b797560590efe7017a13df9d233aa1cc2a96a05ac29eaa49cc2e6eb",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/phase/faces/red-moon.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/phase/faces/red-moon.webp": "d0afdc03530920b694508692bb2cc28597391d90043e0425e48e820936eb16cb"
+   },
+   "placement": "Equinox art 65G; tools/equinox-phase.py; demo 151 (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-phase-face-sower.png",
+   "size": [
+    1774,
+    887
+   ],
+   "sha256": "d6504056a5abc68c66fc462240823bd3664a26256ef4b4d86b124444533f104a",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/phase/faces/sower.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/phase/faces/sower.webp": "1e1223940c24be6f65d9367f09fe37e5718e6f84c8fd1e0439f503d2f062ed86"
+   },
+   "placement": "Equinox art 65G; tools/equinox-phase.py; demo 151 (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-phase-face-rotten-rope.png",
+   "size": [
+    1774,
+    887
+   ],
+   "sha256": "ec7f846ac2100576302f881eae1a0d646f3d2267c8f6afcad367e4377c34f89b",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/phase/faces/rotten-rope.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/phase/faces/rotten-rope.webp": "e4d706b2efa1c894ce6c188a8005058932b8736e516eb3d7c0befbb2b1697639"
+   },
+   "placement": "Equinox art 65G; tools/equinox-phase.py; demo 151 (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 216,
+   "source": "Equinox/eq-phase-face-horangi.png",
+   "size": [
+    1774,
+    887
+   ],
+   "sha256": "25fb6a295cf85c94b16fad7635a1646982897268a2dd7ed18021dc4e1cc76c00",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/phase/faces/horangi.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/phase/faces/horangi.webp": "e08085288b537a37136eb4a72f97d5f236fa81c0be04e23e5838e4c35f888eaa"
+   },
+   "placement": "Equinox art 65G; tools/equinox-phase.py; demo 151 (batch 216, Dec 1 2026)"
   }
  ],
  "batch1Validation": {

@@ -32,6 +32,8 @@
      missed call and a nameless voicemail (data `ghost`) that is listed only while the clock isn't counting and can't be
      kept. Never on the first nights, never two within RING_GAP days, once before 4/20 at the latest, then ~RING_CHANCE a
      night (seeded by the run and the day, so a reload gives the same answer).
+   Art (Dec 1 2026, section 66): contact photos ("Contact photos" below), the sticker packs (listed just below), the wider
+     flip phone (phone.css). Sent photos are ordinary text photos (img: 'tp-equinox-<name>' in data/texts.js, rank-texts.js).
    Save: S.eqxPhone = { v: 1, photos: [{ k, d, slot, id, bg, p }], vm: { got: { id: day }, heard: [id], star: [id] },
      calls: [{ d, slot, at, kind: 'out' | 'ghost', id, name, min, ans }], ring: { last, n, a, g }, ghosts: [{ id, d, v }] }.
      Missing or broken parts are rebuilt (old saves). The engine saves the whole state; this calls G.saveQuiet() after it
@@ -41,6 +43,10 @@
   if (window.FemcEqxPhone) return;
   const CFG = window.FEMC_GAME_CONFIG || {};
   if (CFG.id !== 'equinox') return;
+  // Equinox's sticker packs and emoji (Dec 1 2026, EQUINOX-ART-TODO 66S1-S6; tools/equinox-phone66.py → game/art/stickers/
+  // eq<who>-<n>.webp, the folder ui.js stickerSrc reads). Listed here, so only Equinox draws them: a text's
+  // `sticker: 'eqhaechan-4'` (or a reply option's) shows the picture, `t` its fallback. No Equinox text uses one yet.
+  Object.assign((window.FEMC_STICKERS = window.FEMC_STICKERS || {}), { eqsolar: 9, eqhaechan: 9, eqjungwon: 9, eqminji: 9, eqjihoon: 9, eqemoji: 12 });
   const VM = window.FEMC_EQX_VOICEMAIL || { list: [], answer: [], ghost: [] };
   const G = () => window.FemcGame;
   const UI = () => window.FemcGameUI;
@@ -194,7 +200,44 @@
     return out.sort((a, b) => b.d - a.d || slotIx(b.slot || 'late') - slotIx(a.slot || 'late') || String(b.at).localeCompare(String(a.at)));
   }
   const vmLen = v => { const n = Math.max(4, Math.min(59, Math.round(String(v.t || '').length / 12))); return `0:${String(n).padStart(2, '0')}`; };
-  const avatar = id => { const f = id && face(id); return f ? `<img src="${esc(f)}" alt="">` : '?'; };
+  /* ── Contact photos (Dec 1 2026, EQUINOX-ART-TODO 66C1-C13; tools/equinox-phone66.py) ──
+     Kat's candid photo of each main contact: art/phone/contacts/<id>.webp (512 square, the contact card) and <id>-face.webp
+     (256, cropped round the face: every little circle). Used for the ids in PHOTOS only; a file that fails to load puts back
+     what was there (the portrait crop or the initial). Where: this file's own rows (Free today, Calls, Voicemail), and after
+     every engine draw (dress → cpDress) the engine's Messages, People and This week rows and the contact card's picture;
+     new-message banners (cpBanner, the portrait's folder names the person). Never in an epilogue world's phone. */
+  const PHOTOS = ['haechan', 'jungwon', 'minji', 'jihoon', 'yunjin', 'hanni', 'hyein', 'akihiko', 'shinjiro', 'yukari', 'junpei', 'aigis', 'mitsuru'];
+  const PHOTO_V = 1;
+  const cpUrl = (id, big) => (PHOTOS.includes(id) ? `${base()}${ART}contacts/${id}${big ? '' : '-face'}.webp?v=${PHOTO_V}` : '');
+  // swap what's inside a little circle (<i>) for the face photo; on a load error the old contents come back
+  function cpInto(i, id) {
+    const u = cpUrl(id); if (!i || !u || i.dataset.cp === id) return;
+    const old = i.innerHTML, im = new Image();
+    im.alt = ''; im.className = 'eqx-cp';
+    im.addEventListener('error', () => { if (im.isConnected) { i.innerHTML = old; } }, { once: true });
+    im.src = u; i.dataset.cp = id; i.replaceChildren(im);
+  }
+  function cpDress(ov) {
+    const { body } = parts(ov); if (!body || ov.dataset.world) return;
+    body.querySelectorAll('.g-ph-row[data-th], .g-ph-row[data-ct], .g-ph-row[data-fr]').forEach(r => cpInto(r.querySelector(':scope > i'), r.dataset.th || r.dataset.ct || r.dataset.fr));
+    const card = body.querySelector(':scope > .g-ph-card:not(.g-epi-card-ct)'), id = card && card.querySelector('[data-msg]')?.dataset.msg;
+    const pic = card && card.querySelector('header > img'), u = id && cpUrl(id, true);
+    if (pic && u && !pic.classList.contains('eqx-cp')) {
+      const old = pic.getAttribute('src');
+      pic.addEventListener('error', () => { pic.classList.remove('eqx-cp'); if (old) pic.src = old; }, { once: true });
+      pic.classList.add('eqx-cp'); pic.src = u;
+    }
+  }
+  // a new-message banner: its picture is the sender's portrait crop (ui.js avatarHtml); the folder says who
+  function cpBanner(el) {
+    const i = el.querySelector?.('.g-bn-pic'), im = i && i.querySelector(':scope > img:not(.g-grp-pic)'); if (!im) return;
+    const m = /portraits\/([a-z]+)(?:-equinox)?\//.exec(im.getAttribute('src') || ''); if (m) cpInto(i, m[1]);
+  }
+  const avatar = id => {
+    const c = id && cpUrl(id), f = id && face(id);
+    if (c) return `<img class="eqx-cp" src="${esc(c)}" alt="" data-fb="${esc(f || '')}" onerror="this.onerror=null;this.classList.remove('eqx-cp');if(this.dataset.fb)this.src=this.dataset.fb;else this.remove()">`;
+    return f ? `<img src="${esc(f)}" alt="">` : '?';
+  };
 
   /* ── The apps ── */
   const ICON = {
@@ -338,6 +381,7 @@
     const card = body.querySelector(':scope > .g-ph-card:not(.g-epi-card-ct)');
     const cid = card && card.querySelector('[data-msg]')?.dataset.msg;
     if (card && cid && !card.querySelector('.eqx-ct-rel')) { const t = relOf(cid); if (t) card.querySelector('header h3')?.insertAdjacentHTML('afterend', `<p class="eqx-ct-rel">${esc(t)}</p>`); }
+    cpDress(ov);
     const wx = body.querySelector(':scope > .g-ph-wx:not(.eqx-wx-min)');
     if (wx) {
       wx.classList.add('eqx-wx-min'); wx.tabIndex = 0; wx.setAttribute('role', 'button'); wx.setAttribute('aria-expanded', 'false');
@@ -673,6 +717,8 @@
     };
     document.querySelectorAll('body > .gs, body > .g-phone-ov').forEach(each);
     new MutationObserver(recs => recs.forEach(r => r.addedNodes.forEach(each))).observe(document.body, { childList: true });
+    const bn = document.querySelector('body > .g-banners'); // contact photos on new-message banners
+    if (bn) new MutationObserver(recs => recs.forEach(r => r.addedNodes.forEach(n => { if (n.nodeType === 1 && n.classList.contains('g-banner') && !n.classList.contains('g-news')) cpBanner(n); }))).observe(bn, { childList: true });
   }
   window.FemcEqxPhone = { state, sync, vmList, callList, unheard };
   window.__eqxRing = () => ring();

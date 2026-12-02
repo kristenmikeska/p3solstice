@@ -190,6 +190,41 @@ window.FEMC_SHADOW_ART = {
   "small": false,
   "w": 600
  },
+ "climb-horangi-p2": {
+  "h": 532,
+  "poses": {
+   "frames": [
+    "climb-horangi-p2-pose-0",
+    "climb-horangi-p2-pose-1",
+    "climb-horangi-p2-pose-2",
+    "climb-horangi-p2-pose-3",
+    "climb-horangi-p2-pose-4",
+    "climb-horangi-p2-pose-5"
+   ],
+   "scale": 1.064,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 550
+ },
  "climb-landslide": {
   "h": 544,
   "poses": {
@@ -455,6 +490,41 @@ window.FEMC_SHADOW_ART = {
   "small": false,
   "w": 534
  },
+ "eqx-boss-equinox-p2": {
+  "h": 542,
+  "poses": {
+   "frames": [
+    "eqx-boss-equinox-p2-pose-0",
+    "eqx-boss-equinox-p2-pose-1",
+    "eqx-boss-equinox-p2-pose-2",
+    "eqx-boss-equinox-p2-pose-3",
+    "eqx-boss-equinox-p2-pose-4",
+    "eqx-boss-equinox-p2-pose-5"
+   ],
+   "scale": 1.0994,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 614
+ },
  "eqx-boss-first-hill": {
   "h": 526,
   "poses": {
@@ -489,6 +559,41 @@ window.FEMC_SHADOW_ART = {
   },
   "small": false,
   "w": 576
+ },
+ "eqx-boss-first-hill-p2": {
+  "h": 538,
+  "poses": {
+   "frames": [
+    "eqx-boss-first-hill-p2-pose-0",
+    "eqx-boss-first-hill-p2-pose-1",
+    "eqx-boss-first-hill-p2-pose-2",
+    "eqx-boss-first-hill-p2-pose-3",
+    "eqx-boss-first-hill-p2-pose-4",
+    "eqx-boss-first-hill-p2-pose-5"
+   ],
+   "scale": 1.0528,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 596
  },
  "eqx-boss-hill": {
   "h": 414,
@@ -525,6 +630,41 @@ window.FEMC_SHADOW_ART = {
   "small": false,
   "w": 484
  },
+ "eqx-boss-hill-p2": {
+  "h": 510,
+  "poses": {
+   "frames": [
+    "eqx-boss-hill-p2-pose-0",
+    "eqx-boss-hill-p2-pose-1",
+    "eqx-boss-hill-p2-pose-2",
+    "eqx-boss-hill-p2-pose-3",
+    "eqx-boss-hill-p2-pose-4",
+    "eqx-boss-hill-p2-pose-5"
+   ],
+   "scale": 1.2814,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 562
+ },
  "eqx-boss-knock": {
   "h": 528,
   "poses": {
@@ -559,6 +699,41 @@ window.FEMC_SHADOW_ART = {
   },
   "small": false,
   "w": 532
+ },
+ "eqx-boss-knock-p2": {
+  "h": 534,
+  "poses": {
+   "frames": [
+    "eqx-boss-knock-p2-pose-0",
+    "eqx-boss-knock-p2-pose-1",
+    "eqx-boss-knock-p2-pose-2",
+    "eqx-boss-knock-p2-pose-3",
+    "eqx-boss-knock-p2-pose-4",
+    "eqx-boss-knock-p2-pose-5"
+   ],
+   "scale": 1.0553,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 592
  },
  "eqx-boss-long-table": {
   "h": 438,
@@ -595,6 +770,41 @@ window.FEMC_SHADOW_ART = {
   "small": false,
   "w": 476
  },
+ "eqx-boss-long-table-p2": {
+  "h": 512,
+  "poses": {
+   "frames": [
+    "eqx-boss-long-table-p2-pose-0",
+    "eqx-boss-long-table-p2-pose-1",
+    "eqx-boss-long-table-p2-pose-2",
+    "eqx-boss-long-table-p2-pose-3",
+    "eqx-boss-long-table-p2-pose-4",
+    "eqx-boss-long-table-p2-pose-5"
+   ],
+   "scale": 1.0847,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 568
+ },
  "eqx-boss-red-moon": {
   "h": 512,
   "poses": {
@@ -630,6 +840,41 @@ window.FEMC_SHADOW_ART = {
   "small": false,
   "w": 546
  },
+ "eqx-boss-red-moon-p2": {
+  "h": 538,
+  "poses": {
+   "frames": [
+    "eqx-boss-red-moon-p2-pose-0",
+    "eqx-boss-red-moon-p2-pose-1",
+    "eqx-boss-red-moon-p2-pose-2",
+    "eqx-boss-red-moon-p2-pose-3",
+    "eqx-boss-red-moon-p2-pose-4",
+    "eqx-boss-red-moon-p2-pose-5"
+   ],
+   "scale": 1.0847,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 572
+ },
  "eqx-boss-rotten-rope": {
   "h": 546,
   "poses": {
@@ -642,6 +887,41 @@ window.FEMC_SHADOW_ART = {
     "eqx-boss-rotten-rope-pose-5"
    ],
    "scale": 1.0876,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 608
+ },
+ "eqx-boss-rotten-rope-p2": {
+  "h": 550,
+  "poses": {
+   "frames": [
+    "eqx-boss-rotten-rope-p2-pose-0",
+    "eqx-boss-rotten-rope-p2-pose-1",
+    "eqx-boss-rotten-rope-p2-pose-2",
+    "eqx-boss-rotten-rope-p2-pose-3",
+    "eqx-boss-rotten-rope-p2-pose-4",
+    "eqx-boss-rotten-rope-p2-pose-5"
+   ],
+   "scale": 1.0476,
    "states": {
     "attack": [
      1,
@@ -700,6 +980,41 @@ window.FEMC_SHADOW_ART = {
   "small": false,
   "w": 554
  },
+ "eqx-boss-second-hill-p2": {
+  "h": 538,
+  "poses": {
+   "frames": [
+    "eqx-boss-second-hill-p2-pose-0",
+    "eqx-boss-second-hill-p2-pose-1",
+    "eqx-boss-second-hill-p2-pose-2",
+    "eqx-boss-second-hill-p2-pose-3",
+    "eqx-boss-second-hill-p2-pose-4",
+    "eqx-boss-second-hill-p2-pose-5"
+   ],
+   "scale": 1.0508,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 582
+ },
  "eqx-boss-sower": {
   "h": 538,
   "poses": {
@@ -734,6 +1049,41 @@ window.FEMC_SHADOW_ART = {
   },
   "small": false,
   "w": 616
+ },
+ "eqx-boss-sower-p2": {
+  "h": 530,
+  "poses": {
+   "frames": [
+    "eqx-boss-sower-p2-pose-0",
+    "eqx-boss-sower-p2-pose-1",
+    "eqx-boss-sower-p2-pose-2",
+    "eqx-boss-sower-p2-pose-3",
+    "eqx-boss-sower-p2-pose-4",
+    "eqx-boss-sower-p2-pose-5"
+   ],
+   "scale": 1.0751,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 614
  },
  "eqx-boss-third-hill": {
   "h": 500,
@@ -770,6 +1120,41 @@ window.FEMC_SHADOW_ART = {
   "small": false,
   "w": 606
  },
+ "eqx-boss-third-hill-p2": {
+  "h": 514,
+  "poses": {
+   "frames": [
+    "eqx-boss-third-hill-p2-pose-0",
+    "eqx-boss-third-hill-p2-pose-1",
+    "eqx-boss-third-hill-p2-pose-2",
+    "eqx-boss-third-hill-p2-pose-3",
+    "eqx-boss-third-hill-p2-pose-4",
+    "eqx-boss-third-hill-p2-pose-5"
+   ],
+   "scale": 1.0913,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 620
+ },
  "eqx-boss-tree": {
   "h": 508,
   "poses": {
@@ -804,6 +1189,41 @@ window.FEMC_SHADOW_ART = {
   },
   "small": false,
   "w": 520
+ },
+ "eqx-boss-tree-p2": {
+  "h": 528,
+  "poses": {
+   "frames": [
+    "eqx-boss-tree-p2-pose-0",
+    "eqx-boss-tree-p2-pose-1",
+    "eqx-boss-tree-p2-pose-2",
+    "eqx-boss-tree-p2-pose-3",
+    "eqx-boss-tree-p2-pose-4",
+    "eqx-boss-tree-p2-pose-5"
+   ],
+   "scale": 1.0624,
+   "states": {
+    "attack": [
+     1,
+     2
+    ],
+    "cast": [
+     1,
+     3
+    ],
+    "defeat": [
+     5
+    ],
+    "down": [
+     5
+    ],
+    "hurt": [
+     4
+    ]
+   }
+  },
+  "small": false,
+  "w": 610
  },
  "eqx-guard-front-row": {
   "h": 530,

@@ -23,13 +23,22 @@
      Dec 1 (Kat): D's "Phase II · Sample Title" text is gone (no phase title anywhere in D, the HUD plate too). New order:
      1. the action stops (HUD out, bars in) and the boss's NAME cuts in on the slanted banner; 2. the banner leaves and the
      existing animation plays (push in, flash, shudder, grow, ink doubles); 3. the boss speaks one short line in the speech
-     plate (a generic, spoiler-free sample); 4. the bars leave and the HUD comes back on its new state. -->
+     plate (a generic, spoiler-free sample); 4. the bars leave and the HUD comes back on its new state.
+     Dec 1, Kat's phase art (EQUINOX-ART-TODO 65E / 65F / 65G): D now uses it when ../../assets/femc/equinox/battle/art/revamp/phase/
+     index.js (window.EQX_PHASE, cut by tools/equinox-phase.py) loads: the name banner (banner.webp, the name written on its black
+     band) with the small plate under it (sub.webp, the month), the boss's close-up face sliding in behind it (faces/<boss>.webp),
+     the red slash and crack over the whole screen (crack.webp), six glass shards falling off it (shard-0..5), and the boss swapping
+     from its phase-1 sheet (battle/art/shadows/<p1>) to its next-phase sheet (<p1>-p2, cut by tools/femc-shadow-poses.py): the
+     casting frame as it grows, the p2 idle frame after. A Boss row picks any month's boss (A, B and C follow it with the boss's
+     phase-1 art and name). Without the index, D falls back to the drawn banner. Nothing here is in the game. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
 <!-- Dec 1: Kat's battle revamp art (EQUINOX-ART-TODO 64 / 65) and the demos' shared loader for it (revamp-art.js) -->
-<script src="../../assets/femc/equinox/battle/art/revamp/index.js?v=2"></script>
+<script src="../../assets/femc/equinox/battle/art/revamp/index.js?v=3"></script>
 <script src="revamp-art.js?v=1"></script>
+<!-- Dec 1: Kat's phase change art (65E / 65G; 65F's sheets are battle/art/shadows/<p1>-p2) -->
+<script src="../../assets/femc/equinox/battle/art/revamp/phase/index.js?v=1"></script>
 <style>
 .stage { position: absolute; inset: 0; transform-origin: 62% 50%; transition: transform 1.2s var(--swing), filter 1.4s; }
 .bg { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eq-well-7.webp) center / cover; filter: brightness(.4) saturate(.75); transition: filter 1.6s; }
@@ -191,6 +200,40 @@
   .glitch.on::before, .glitch.on::after { display: none; }
 }
 @keyframes rmF { 0% { opacity: 0; } 15% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
+/* Dec 1: Kat's phase art (65E / 65G) in D. The banner art carries its own clock, thread and lace, so the drawn slab, clock
+   and ghost numeral go; the name sits on its black band (tilted like the band), the month on the small plate under it. */
+.art .ban { left: 2cqw; right: auto; top: 36cqh; width: 86cqw; height: auto; aspect-ratio: 1600 / 422; transform: none; }
+.art .ban .slab, .art .ban .clkb, .art .ban .gw { display: none; }
+.ban .bart { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+.art .ban .bart { display: block; }
+.art .ban .nm2 { left: 25%; top: 50%; width: 58%; font-size: 6.2cqw; text-align: center; -webkit-text-stroke: .6cqw var(--ink); text-shadow: .6cqw .6cqw 0 var(--red); translate: 0 -50%; rotate: -6.7deg; overflow: visible; }
+.ban .sub { position: absolute; left: 20%; top: 96%; width: 46%; aspect-ratio: 1200 / 228; display: none; }
+.art .ban .sub { display: block; }
+.ban .sub img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ban .sub b { position: absolute; left: 12%; right: 14%; top: 50%; translate: 0 -55%; rotate: -6.7deg; text-align: center; color: var(--ink); font: italic 900 2.3cqw/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; white-space: nowrap; }
+.art .ban.go .bart { animation: slabW 2.3s var(--swing) forwards; }
+.art .ban.go .sub { animation: ttlIn 2.3s var(--swing) forwards; }
+.face { position: absolute; z-index: 17; right: 3cqw; top: 8cqh; width: 60cqw; height: auto; opacity: 0; pointer-events: none; filter: drop-shadow(0 0 3cqh rgba(215, 16, 44, .45));
+  -webkit-mask: linear-gradient(to bottom, #000 72%, transparent); mask: linear-gradient(to bottom, #000 72%, transparent); }
+.face.go { animation: faceIn 2.3s var(--swing) forwards; }
+@keyframes faceIn { 0% { opacity: 0; transform: translateX(12cqw) scale(1.15); } 14% { opacity: 1; transform: translateX(0) scale(1.02); } 84% { opacity: 1; transform: translateX(-2cqw) scale(1); } 100% { opacity: 0; transform: translateX(-10cqw) scale(1); } }
+.crack { position: absolute; inset: 0; z-index: 19; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; }
+.crack.go { opacity: 1; animation: crackIn .22s steps(4) both; }
+@keyframes crackIn { 0% { clip-path: polygon(0 100%, 0 100%, 0 100%); } 100% { clip-path: polygon(0 -60%, 0 100%, 160% 100%); } }
+.crack.out { opacity: 0; transition: opacity .8s .2s; }
+.shard { position: absolute; z-index: 21; left: 0; top: 0; height: auto; pointer-events: none; opacity: 0; }
+/* the boss's next-phase sheet is the change itself, so its new state is only outlined, not darkened */
+.art.p2.lk-D .boss { filter: brightness(.92) contrast(1.08) drop-shadow(.3cqh 0 0 var(--red)) drop-shadow(-.3cqh 0 0 var(--red)) drop-shadow(0 0 4cqh rgba(215, 16, 44, .6)); }
+.bossrow button { font-size: 13px; padding: 8px 10px 7px; }
+.bossrow button small { display: block; margin-top: 3px; font: 500 11px/1 var(--body); letter-spacing: 0; text-transform: none; opacity: .75; }
+@media (max-width: 720px) {
+  .art .ban { left: -4cqw; width: 108cqw; top: 40cqh; } .art .ban .nm2 { font-size: 7cqw; } .ban .sub b { font-size: 3cqw; }
+  .face { width: 100cqw; right: 0; top: 10cqh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .art .ban.go .bart, .art .ban.go .sub, .face.go { animation: none !important; opacity: 1; clip-path: none; }
+  .crack.go { animation: none; } .shard { display: none; }
+}
 /* Dec 1: Kat's element icons (64N) on D's affinity tags */
 .aff span img.eli { display: inline-block; height: 2.6cqh; width: auto; margin: -.5cqh .5cqw -.6cqh 0; vertical-align: middle; transform: skewX(10deg); }
 </style>
@@ -201,7 +244,7 @@
   <span class="kick">Equinox · demo 151 · battle</span>
   <h1>It <span>changes</span></h1>
   <p>A boss drops under half its HP and turns into something worse. The moment the fight tells you the rules just changed. D (new, opens first) is a real cut-scene, P5 / P3 style.</p>
-  <p class="nowart"><strong>Now with your art:</strong> D's affinity tags under the boss's name show your element icons. Everything else is still drawn: the phase-change art (65E, 65F) isn't made yet.</p>
+  <p class="nowart"><strong>Now with your art:</strong> in D, the boss's name cuts in on your slanted banner with the month on the little plate under it, and its close-up face slides in behind. Then your red slash cracks the screen, the glass shards fall away, and the boss turns into its next form from your new pose sheet. Pick any month's boss below to try them all. The affinity tags show your element icons.</p>
 </header>
 <main class="wrap">
   <div class="frame lk-D" id="F">
@@ -217,12 +260,15 @@
     <span class="ghost" id="ghost">Phase 2</span>
     <div class="plate" id="plate"><div class="nm" id="nm"></div><div class="hp"><i id="hp"></i></div><div class="aff" id="aff"></div></div>
     <div class="mus" id="mus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18 V5 L20 3 V16" stroke="currentColor" stroke-width="2.2" fill="none"/><circle cx="6.5" cy="18" r="2.8" fill="currentColor"/><circle cx="17.5" cy="16" r="2.8" fill="currentColor"/></svg><span><b>Sample Track II</b>Now playing</span></div>
-    <div class="lb t" id="lbt"></div><div class="lb b" id="lbb"><span class="who">The Sower</span><span class="say">“Still here? Then I’ll stop being gentle.”</span></div>
+    <div class="lb t" id="lbt"></div><div class="lb b" id="lbb"><span class="who" id="lbw">The Sower</span><span class="say">“Still here? Then I’ll stop being gentle.”</span></div>
     <div class="stamp" id="stamp"><small>Phase</small><b>II</b></div>
     <div class="big" id="big"></div>
     <div class="cb t"></div><div class="cb b"></div>
-    <div class="ban" id="ban"><i class="slab"></i><span class="clkb"><i></i></span><span class="nm2">The Sower</span></div>
-    <div class="say2" id="say2"><span class="who">The Sower</span><p id="say2p"></p></div>
+    <img class="face" id="face" alt="" src="data:,">
+    <div class="ban" id="ban"><i class="slab"></i><img class="bart" alt="" src="../../assets/femc/equinox/battle/art/revamp/phase/banner.webp"><span class="clkb"><i></i></span><span class="nm2" id="nm2">The Sower</span><span class="sub"><img alt="" src="../../assets/femc/equinox/battle/art/revamp/phase/sub.webp"><b id="subt"></b></span></div>
+    <img class="crack" id="crack" alt="" src="../../assets/femc/equinox/battle/art/revamp/phase/crack.webp">
+    <div id="shards" aria-hidden="true"></div>
+    <div class="say2" id="say2"><span class="who" id="say2w">The Sower</span><p id="say2p"></p></div>
     <i class="flash" id="fl"></i><i class="xf" id="xf"></i>
     <i class="vig"></i><i class="grain"></i>
   </div>
@@ -230,6 +276,7 @@
     <button type="button" data-v="A" aria-pressed="false">A · Re-stamp (P3R)</button><button type="button" data-v="B" aria-pressed="false">B · Letterbox (P5)</button><button type="button" data-v="C" aria-pressed="false">C · The hour turns (Equinox)</button><button type="button" data-v="D" aria-pressed="true">D · The cut-scene (P5 / P3)</button></div>
   <div class="ctrl"><span class="lbl">Fight</span>
     <button type="button" id="go">Bring it under half</button><button type="button" id="reset">Reset</button></div>
+  <div class="ctrl bossrow" id="cB"><span class="lbl">Boss</span></div>
 </main>
 <section class="notes">
   <div>
@@ -254,6 +301,9 @@
   var F = document.getElementById('F'), $ = function (id) { return document.getElementById(id); };
   var RM = matchMedia('(prefers-reduced-motion: reduce)');
   var look = 'D', busy = false, timers = [], NAME1 = 'The Sower', NAME2 = 'THE SOWER';
+  // Dec 1: Kat's phase art (EQX_PHASE, tools/equinox-phase.py) and the picked boss: p1 = its shadows slug, p2 = its next-phase sheet
+  var PH = window.EQX_PHASE || null, PHB = '../../assets/femc/equinox/battle/art/revamp/phase/';
+  var BOSS = { name: 'The Sower', month: 'January', p1: 'eqx-boss-sower', p2: null }, BKEY = 'sower';
   var GL = '#%&$@!?/\\<>[]{}=+*0123456789';
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
   function restart(el, c) { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); }
@@ -277,7 +327,9 @@
     ['mus', 'lbt', 'lbb'].forEach(function (id) { $(id).classList.remove('on'); });
     ['stamp', 'big', 'ghost', 'plate'].forEach(function (id) { $(id).className = id === 'plate' ? 'plate' : id; });
     var h = $('hh'); h.classList.remove('jump'); h.style.rotate = '';
-    $('ban').className = 'ban'; $('say2').classList.remove('on'); $('say2p').textContent = ''; $('boss').src = SH + 'eqx-boss-sower.webp';
+    $('ban').className = 'ban'; $('say2').classList.remove('on'); $('say2p').textContent = ''; $('boss').src = SH + BOSS.p1 + '.webp';
+    $('face').className = 'face'; $('crack').className = 'crack'; $('shards').innerHTML = '';
+    if (PH) F.classList.add('art');
     name(NAME1); hp(72); aff(AFF1); $('go').disabled = false;
   }
   function rewrite(from, to, done) {
@@ -302,14 +354,17 @@
         // Dec 1 order: name cut-in → the animation → the boss's line → back to the fight
         // 1. the action stops: HUD out, bars in, and the boss's NAME cuts in on the slanted banner
         if (rm) xfade(function () { F.classList.add('hud', 'bars'); }); else F.classList.add('hud', 'bars');
-        later(function () { $('ban').className = 'ban go'; }, rm ? 400 : 250);
+        later(function () { $('ban').className = 'ban go'; if (PH && PH.faces[BKEY]) $('face').className = 'face go'; }, rm ? 400 : 250);
         // 2. the banner leaves; the camera pushes in and tilts, a flash, the boss shudders, grows into its red-thread frame, ink doubles split off
         later(function () {
-          $('ban').className = 'ban';
+          $('ban').className = 'ban'; $('face').className = 'face';
           var change = function () { F.classList.add('cs'); };
-          if (rm) xfade(function () { change(); $('boss').src = SH + 'eqx-boss-sower-pose-3.webp'; F.classList.add('grow'); }); else change();
+          if (rm) xfade(function () { change(); $('boss').src = castSrc(); F.classList.add('grow'); }); else change();
         }, rm ? 2400 : 2550);
-        if (!rm) later(function () { $('boss').src = SH + 'eqx-boss-sower-pose-3.webp'; F.classList.add('shud', 'grow'); $('fl').className = 'flash'; restart($('fl'), 'go'); }, 3350);
+        // Dec 1: Kat's red slash cracks the screen just before the boss turns; the glass falls away as it does
+        if (PH) later(function () { $('crack').className = 'crack go'; if (!rm) restart(F, 'shake'); }, rm ? 2900 : 3050);
+        if (!rm) later(function () { $('boss').src = castSrc(); F.classList.add('shud', 'grow'); $('fl').className = 'flash'; restart($('fl'), 'go'); if (PH) { shards(); $('crack').className = 'crack go out'; } }, 3350);
+        if (rm && PH) later(function () { $('crack').className = 'crack go out'; }, 3600);
         if (!rm) later(function () { F.classList.remove('shud'); }, 4550);
         // 3. it speaks: one short line typed into the jagged speech plate
         later(function () { $('say2').classList.add('on'); type(LINE, function () {}); }, rm ? 3400 : 4800);
@@ -318,6 +373,7 @@
           var fin = function () {
             $('say2').classList.remove('on'); F.classList.remove('bars', 'cs', 'grow', 'hud'); F.classList.add('p2');
             name(NAME2); aff(AFF2, true); restart($('plate'), 're');
+            if (BOSS.p2) $('boss').src = SH + BOSS.p2 + '.webp';
           };
           if (rm) xfade(fin); else { fin(); $('fl').className = 'flash red'; restart($('fl'), 'go'); }
         }, rm ? 5600 : 7900);
@@ -342,6 +398,47 @@
       }
     }, 750);
   }
+  // the boss's casting frame for the change: its next-phase sheet's (pose 3) when Kat's p2 sheet is cut, else its own
+  function castSrc() { return SH + (BOSS.p2 || BOSS.p1) + '-pose-3.webp'; }
+  // six shards (65E3) thrown off the slash: each falls and spins on its own
+  function shards() {
+    var box = $('shards'); box.innerHTML = '';
+    (PH.shards || []).forEach(function (wh, i) {
+      var im = document.createElement('img'); im.className = 'shard'; im.alt = ''; im.src = PHB + 'shard-' + i + '.webp';
+      im.style.width = (wh[0] / 400 * 13).toFixed(1) + 'cqh'; box.appendChild(im);
+      var x = 14 + i * 13 + (i % 2 ? 3 : -2), y = 78 - x * .62, dx = (i % 2 ? 1 : -1) * (4 + i * 1.5), r = (i % 2 ? 1 : -1) * (160 + i * 50);
+      im.animate([{ opacity: 1, transform: 'translate(' + x + 'cqw,' + y + 'cqh) rotate(0deg) scale(.6)' },
+        { opacity: 1, transform: 'translate(' + (x + dx * .3) + 'cqw,' + (y - 6) + 'cqh) rotate(' + r * .2 + 'deg) scale(1)', offset: .18 },
+        { opacity: 0, transform: 'translate(' + (x + dx) + 'cqw,112cqh) rotate(' + r + 'deg) scale(1)' }],
+        { duration: 1300 + i * 120, delay: i * 50, easing: 'cubic-bezier(.45,0,.8,.6)', fill: 'forwards' });
+    });
+  }
+  function pickBoss(k) {
+    var b = PH && PH.bosses[k]; if (!b) return;
+    BKEY = k; BOSS = b; NAME1 = b.name; NAME2 = b.name.toUpperCase();
+    $('nm2').textContent = b.name; $('subt').textContent = b.month; $('say2w').textContent = b.name; $('lbw').textContent = b.name;
+    $('face').src = PH.faces[k] ? PHB + 'faces/' + k + '.webp' : 'data:,';
+    $('gh1').src = $('gh2').src = castSrc();
+    [].forEach.call($('cB').querySelectorAll('[data-b]'), function (x) { x.setAttribute('aria-pressed', x.dataset.b === k); });
+    reset(); fitName();
+  }
+  // a long name ("The Tree by the Well") shrinks to fit the banner's band
+  function fitName() {
+    var n = $('nm2'); n.style.fontSize = '';
+    if (!PH || !n.offsetWidth) return;
+    var fs = parseFloat(getComputedStyle(n).fontSize);
+    n.style.whiteSpace = 'nowrap'; n.style.width = 'auto';
+    var room = $('ban').offsetWidth * .58;
+    if (n.scrollWidth > room) n.style.fontSize = (fs * room / n.scrollWidth).toFixed(1) + 'px';
+    n.style.width = '';
+  }
+  if (PH) {
+    $('cB').insertAdjacentHTML('beforeend', Object.keys(PH.bosses).map(function (k) {
+      var b = PH.bosses[k]; return '<button type="button" data-b="' + k + '" aria-pressed="false">' + b.month + '<small>' + b.name + '</small></button>';
+    }).join(''));
+    $('cB').addEventListener('click', function (e) { var t = e.target.closest('[data-b]'); if (t) pickBoss(t.dataset.b); });
+    addEventListener('resize', fitName);
+  } else $('cB').style.display = 'none';
   $('go').addEventListener('click', play);
   $('reset').addEventListener('click', reset);
   $('cL').addEventListener('click', function (e) {
@@ -349,7 +446,7 @@
     this.querySelectorAll('[data-v]').forEach(function (x) { x.setAttribute('aria-pressed', x === t); });
     reset();
   });
-  reset();
+  if (PH) pickBoss('knock'); else reset();
 })();
 </script>
 </body>

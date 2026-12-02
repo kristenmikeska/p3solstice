@@ -117,6 +117,21 @@
 @keyframes nxt { from { opacity: 0; transform: skewX(-10deg) translateX(calc(6 * var(--u))); } }
 @keyframes pulse { to { box-shadow: 0 0 0 calc(.6 * var(--u)) var(--red); } }
 
+/* ── Kat's art (EQUINOX-ART-TODO 67G-67J, art/levelup/: tools/equinox-menu-art.py). The window and foot boxes come from the
+   manifest's geo (measured on the poster), set inline by the script. Without the art the drawn stand-ins above stay. ── */
+.poster.art { width: auto; background: none; clip-path: none; transform: none; }
+.poster.art > .pbg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; display: block; }
+.poster.art .head, .poster.art .seen { display: none; }
+.poster.art .pic { right: auto; bottom: auto; border: 0; background: none; }
+.poster.art .card { right: auto; bottom: auto; height: auto; flex-direction: row; gap: calc(1.4 * var(--u)); background: none; }
+.poster.art .card::before, .poster.art .card::after { display: none; }
+.poster.art .card b { font-size: calc(4 * var(--u)); }
+.poster .pic.pa img { left: 0; top: 0; width: 100%; height: 100%; transform: none; object-fit: cover; object-position: 50% 0; filter: none; }
+.poster .pic.pa .tone, .poster .pic.pa .dots, .poster .pic.pa::after { display: none; }
+.lvup.art { padding: 0; background: none; border: 0; box-shadow: none; clip-path: none; transform: none; }
+.lvup.art img { display: block; width: calc(42 * var(--u)); height: auto; max-width: none; }
+.tot .k img { display: block; width: calc(28 * var(--u)); height: auto; max-width: none; }
+
 /* ── Phones: the poster on top, the numbers under it ── */
 @media (max-width: 720px) {
   .look { --u: 1.05cqw; }
@@ -138,6 +153,7 @@
   <span class="kick">Equinox · demo 165 · menus</span>
   <h1>Level <span>up</span></h1>
   <p>Your P5R level-up screen, made Equinox's own: P5's WANTED poster becomes a red-and-black gothic MISSING poster that is also a tarot card, with LV, NEXT, HP and SP, the Persona, the stat gains, a tilted LEVEL UP!! badge and the EXP counter ticking up. Next goes on to Haechan.</p>
+  <p class="nowart"><strong>Now with your art:</strong> the MISSING poster, the LEVEL UP!! badge, the TOTAL EXP words, and Solar's and Haechan's red level-up portraits. The name, LV, HP and SP, the gains plate, the arcana on the poster's foot and the counter are drawn here; Jungwon's and Minji's portraits (67J3, 67J4) are still to come.</p>
 </header>
 <main class="wrap">
   <div class="frame" id="F" data-look="p" tabindex="0" aria-label="Level up. Enter or the Next button goes on.">
@@ -181,24 +197,41 @@
   <div>
     <h2>Art it would need</h2>
     <ol>
-      <li>A level-up portrait for each fighter, drawn in red and black for the poster (the stand-ins are their face portraits with a filter). Solar and Haechan first, then Jungwon, Minji and the others.</li>
-      <li>The poster itself: an empty red-and-black gothic MISSING notice with a tarot-card foot, torn edges and pin holes (the portrait, name and arcana go on in code).</li>
-      <li>The LEVEL UP!! badge as word art, bone and red.</li>
-      <li>"TOTAL EXP" as cut-letter word art (the page builds it from letters until then).</li>
+      <li><b>In:</b> the poster, the badge, TOTAL EXP, and Solar's and Haechan's portraits (art list 67G-67J2).</li>
+      <li>Jungwon's and Minji's portraits (67J3, 67J4), then the others in the same red and black.</li>
     </ol>
     <p><strong>Code: medium.</strong> A new screen in battle.js, shown after the fight for each person whose <code>gainExp</code> row has a level-up, before today's results screen (or instead of its LEVEL UP! tags). Next steps through them; Esc skips the rest.</p>
     <p class="ask"><strong>Questions for Kat:</strong> 1. Show it for every party member who levels up, or only Solar (with the others' tags staying on the results)? 2. MISSING poster, or a plain tarot card? 3. Keep the results screen after it as it is?</p>
   </div>
 </section>
+<script src="../../assets/femc/equinox/art/menu/index.js?v=1"></script>
 <script>
 (function () {
   var F = document.getElementById('F'), S = F.querySelector('[data-stage]'), P = '../../assets/femc/portraits/';
+  // Kat's art (EQUINOX-ART-TODO 67G-67J), cut by tools/equinox-menu-art.py; anything not listed keeps its drawn stand-in.
+  var ART = window.EQX_MENU_ART || { levelup: {}, geo: {} }, AL = ART.levelup || {}, PG = (ART.geo || {}).poster;
+  var AP = '../../assets/femc/equinox/art/levelup/', AV = '?v=' + (ART.v || 1);
+  function box(el, r, inset) {   // a tilted box from the manifest [cx, cy, w, h, deg] (fractions of the poster)
+    var k = AL.poster[0] / AL.poster[1], w = r[2] - inset * 2, h = r[3] - inset * 2 * k;   // inset: a fraction of the poster's width, both ways
+    el.style.left = ((r[0] - w / 2) * 100).toFixed(2) + '%'; el.style.top = ((r[1] - h / 2) * 100).toFixed(2) + '%';
+    el.style.width = (w * 100).toFixed(2) + '%'; el.style.height = (h * 100).toFixed(2) + '%'; el.style.transform = 'rotate(' + r[4] + 'deg)';
+  }
+  (function dress() {
+    var po = F.querySelector('.poster');
+    if (AL.poster && PG && PG.win) {
+      po.classList.add('art'); po.style.aspectRatio = AL.poster[0] + ' / ' + AL.poster[1];
+      po.insertAdjacentHTML('afterbegin', '<img class="pbg" src="' + AP + 'poster.webp' + AV + '" alt="">');
+      box(po.querySelector('.pic'), PG.win, .012);
+      if (PG.foot) box(po.querySelector('.card'), PG.foot, .01);
+    }
+    if (AL.badge) { var lb = F.querySelector('.lvup'); lb.classList.add('art'); lb.innerHTML = '<img src="' + AP + 'badge.webp' + AV + '" alt="">'; }
+  })();
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Sample numbers (the engine's own stat growth for Lv 11 → 12, engine.js statsFor, as the In the game view works out). Arcana and Personas from battle/data.js (Haenim: Fool; Dalnim: Universe).
   var WHO = [
-    { name: 'Solar', face: 'solar-equinox/serious.webp', lv: 12, next: 640, hp: 128, hpm: 141, sp: 85, spm: 97, num: '0', arc: 'The Fool', arc2: 'Fool', per: 'Haenim', seen: 'Room 2-F',
+    { name: 'Solar', art: 'solar', face: 'solar-equinox/serious.webp', lv: 12, next: 640, hp: 128, hpm: 141, sp: 85, spm: 97, num: '0', arc: 'The Fool', arc2: 'Fool', per: 'Haenim', seen: 'Room 2-F',
       gains: [['HP', 134, 141], ['SP', 92, 97], ['St', 13, 14], ['Ma', 16, 17], ['En', 11, 12], ['Ag', 14, 15], ['Lu', 14, 15]], exp: [3928, 4068] },
-    { name: 'Haechan', face: 'haechan-equinox/smirk.webp', lv: 12, next: 690, hp: 137, hpm: 149, sp: 71, spm: 80, num: '', arc: 'The Universe', arc2: 'Universe', per: 'Dalnim', seen: 'Class 3-F',
+    { name: 'Haechan', art: 'haechan', face: 'haechan-equinox/smirk.webp', lv: 12, next: 690, hp: 137, hpm: 149, sp: 71, spm: 80, num: '', arc: 'The Universe', arc2: 'Universe', per: 'Dalnim', seen: 'Class 3-F',
       gains: [['HP', 141, 149], ['SP', 76, 80], ['St', 17, 18], ['Ma', 14, 15], ['En', 12, 13], ['Ag', 19, 20], ['Lu', 14, 15]], exp: [3870, 4010] }
   ];
   var who = 0, raf = 0;
@@ -218,7 +251,8 @@
   function q(sel) { return F.querySelector(sel); }
   function paint() {
     var w = WHO[who];
-    q('[data-face]').src = P + w.face;
+    var pa = !!(w.art && AL[w.art]);
+    q('[data-face]').src = pa ? AP + w.art + '.webp' + AV : P + w.face; q('.poster .pic').classList.toggle('pa', pa);
     q('[data-num]').textContent = w.num ? w.num : '·';
     q('[data-arc]').textContent = w.arc;
     q('[data-seen]').textContent = w.seen;
@@ -230,8 +264,8 @@
     q('[data-num2]').textContent = w.num || '✶';
     q('[data-arc2]').textContent = w.arc2; q('[data-per]').textContent = w.per;
     q('[data-gains]').innerHTML = w.gains.map(function (g, i) { return '<div class="row" style="--i:' + i + '"><span>' + g[0] + '</span><b data-from="' + g[1] + '" data-to="' + g[2] + '">' + g[1] + '</b><i>+' + (g[2] - g[1]) + '</i></div>'; }).join('');
-    q('[data-l1]').innerHTML = letters('LEVEL', 11 + who); q('[data-l2]').innerHTML = letters('UP!!', 23 + who);
-    q('[data-totk]').innerHTML = letters('TOTAL EXP', 5, true);
+    if (!AL.badge) { q('[data-l1]').innerHTML = letters('LEVEL', 11 + who); q('[data-l2]').innerHTML = letters('UP!!', 23 + who); }
+    q('[data-totk]').innerHTML = AL.total ? '<img src="' + AP + 'total.webp' + AV + '" alt="Total EXP">' : letters('TOTAL EXP', 5, true);
     F.setAttribute('aria-label', w.name + ' levels up to ' + w.lv + '. Enter or the Next button goes on.');
     document.querySelectorAll('#who [data-w]').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.w === who); });
     play();

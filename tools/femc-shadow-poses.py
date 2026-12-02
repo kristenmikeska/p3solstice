@@ -424,6 +424,12 @@ for _n in ('worn-mask worn-glove worn-audience worn-net worn-uniform worn-pilgri
   'boss-knock boss-first-hill boss-second-hill boss-third-hill boss-long-table boss-equinox boss-hill boss-tree boss-red-moon '
   'boss-sower boss-rotten-rope').split():
  ALPHA_GRIDS[f'eqx-{_n}.png']={'slug':'eqx-'+_n,'static':None,'cols':3,'rows':2,'opaque':250/255,'states':BOSS_STATES}
+# The bosses' next-phase forms (EQUINOX-ART-TODO 65F1-12, Dec 1 2026): <phase-1 source>-p2.png -> <phase-1 slug>-p2, same 3x2
+# BOSS_STATES sheets, saved loose at the top of Equinox/ (find() looks there; sources not moved). New ids only; demo 151 uses them,
+# nothing in the game does yet (deeper phases not approved).
+for _n in ('eqx-boss-knock eqx-boss-first-hill eqx-boss-second-hill eqx-boss-third-hill eqx-boss-long-table eqx-boss-equinox '
+  'eqx-boss-hill eqx-boss-tree eqx-boss-red-moon eqx-boss-sower eqx-boss-rotten-rope climb-horangi').split():
+ ALPHA_GRIDS[f'{_n}-p2.png']={'slug':_n+'-p2','static':None,'cols':3,'rows':2,'opaque':250/255,'states':BOSS_STATES}
 # Equinox's reflection Shadows (EQUINOX-ART-TODO 34 / 35, manifest batch 184, Nov 23 2026): eq-reflection-<fighter id>.png ->
 # eqx-reflection-<id>, eq-returned-<id>.png -> eqx-returned-<id>, same 3x2 BOSS_STATES sheets, kept in Equinox/equinox portraits:sheets/ (Kat, Nov 24).
 # Drawn mirror-reversed on purpose: never flip them in code. Wired in equinox/battle/well.js "Reflection rooms".

@@ -18,7 +18,9 @@
    hold before it (jungwon 9, yunjin 9, cherry 9); noFlag eqx-fathers-moved (and dead.mark) on mark 3. Mothers don't write while they're
    gone (9/23 → 11/23): the parents' ranks 3 and 5 are fathers and sons only. Mitsuru 9 has delay 2 (her Thursday).
    Group and duo links write in their own link thread, as living.js does; the parents in their family threads.
-   [INVENTED — confirm]: the texts' contents (small facts named in the lead's report). No new flags. */
+   [INVENTED — confirm]: the texts' contents (small facts named in the lead's report). No new flags.
+   Sent photos (Dec 1 2026, EQUINOX-ART-TODO 66P): a message's img: 'tp-equinox-<name>' (textphotos.js; art/texts/equinox/)
+   makes it a photo bubble, the text its caption. Here: akihiko 3 (stopwatch), shinjiro 5 (tomatoes), yunjin 3 (gulls). */
 (() => {
   const X = (window.FEMC_GAME_LINK_EXTRAS ||= {});
   const ar = (id, n, t) => { const x = (X[id] ||= {}); x.afterRank = { ...(x.afterRank || {}), [n]: t }; };
@@ -28,7 +30,7 @@
   /* ── Fork A: the dorm (Akihiko, Shinjiro, Mitsuru, Yukari, Aigis, Junpei, Ken & Koromaru, Fuuka & Chenle) ── */
 
   // akihiko 3: the pier in the rain; his hand closed on her wrist; "I'm informing you of the existence of Friday"
-  ar('akihiko', 3, { slot: 'evening', msgs: [M('akihiko', 'Ran it again this morning. Still raining. 67:40.'), M('akihiko', "My hand's been fine all day. I keep checking. Friday still exists, for the record.")],
+  ar('akihiko', 3, { slot: 'evening', msgs: [{ ...M('akihiko', 'Ran it again this morning. Still raining. 67:40.'), img: 'tp-equinox-stopwatch' }, M('akihiko', "My hand's been fine all day. I keep checking. Friday still exists, for the record.")],
     reply: [R('akihiko', "i'll bring the towel. you bring the hand", 3, [M('akihiko', 'Deal. Both of them, technically.')]),
       R('akihiko', 'stop checking your hand, aki', 2, [M('akihiko', "Can't. It's a habit now. Like the stopwatch.")])] });
   // akihiko 5: the summer storm, the saucer on the bollard, Haechan with towels, the strips on his wall
@@ -49,7 +51,7 @@
     reply: [R('shinjiro', 'deal. i count, you cook', 3, [M('shinjiro', 'and you eat. that part’s not optional')]),
       R('shinjiro', 'can junpei count', 2, [M('shinjiro', 'junpei counts to eleven and starts betting on it. no')])] });
   // shinjiro 5: the roof garden; tomatoes he planted the week he got out; the lent hand in the red
-  ar('shinjiro', 5, { slot: 'early', msgs: [M('shinjiro', 'watered the tomatoes. left hand. took twice as long'), M('shinjiro', "first one's going red. don't tell junpei")],
+  ar('shinjiro', 5, { slot: 'early', msgs: [{ ...M('shinjiro', 'watered the tomatoes. left hand. took twice as long'), img: 'tp-equinox-tomatoes' }, M('shinjiro', "first one's going red. don't tell junpei")],
     reply: [R('shinjiro', 'save it for august', 3, [M('shinjiro', "that's the plan. be around"), M('shinjiro', '...in august. for the tomato')]),
       R('shinjiro', 'use the left hand. keep the other one yours', 3, [M('shinjiro', "yeah. i got it. don't make it a thing")])] });
   // shinjiro 7: the pink therapy ball, one catch in thirty, the seed glass on the sill
@@ -304,7 +306,7 @@
   /* ── fork C: Yunjin, Jungwon, the Trio, Appa & Eomma, Jihoon, Cherry, the Hate Club, Mom & Dad Kim ── */
 
   // yunjin 3: the two tide tables, the two times on her hand; works with any answer to her ask
-  ar('yunjin', 3, { slot: 'early', msgs: [M('yunjin', 'up'), M('yunjin', "it's low there now. i worked it out. all mud, boats on their sides"), M('yunjin', "here's high. gulls are back on the rail. they're mad at me")],
+  ar('yunjin', 3, { slot: 'early', msgs: [M('yunjin', 'up'), M('yunjin', "it's low there now. i worked it out. all mud, boats on their sides"), { ...M('yunjin', "here's high. gulls are back on the rail. they're mad at me"), img: 'tp-equinox-gulls' }],
     reply: [R('yunjin', 'what time is it here', 2, [M('yunjin', "don't. i'm guessing. i'm guessing 6:10"), M('yunjin', "...it's 5:52. ugh. close")]),
       R('yunjin', 'save me a can of the bad coffee', 3, [M('yunjin', 'two cans. always two. one opened, one not'), M('yunjin', 'you know the rules')])] });
   // yunjin 5: the end of the pier, the fisherman's upside-down saucer, the sea in the daytime (any ticket choice)
