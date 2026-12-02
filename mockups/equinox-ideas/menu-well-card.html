@@ -254,7 +254,8 @@
 .a .plate .pt b { font-size: 4.6cqh; }
 .a .plate .pt { rotate: -4.5deg; } /* the dark band climbs 4.5° across the (now taller) bar: the words follow it */
 .a .plate .pt small { font-size: 1.85cqh; }
-.a .plate.on .pt small { max-height: 2.8cqh; margin-top: .9cqh; }
+.a .plate.on .pt small { max-height: 2.8cqh; margin-top: .6cqh; }
+.a .plate .pt { transition: margin-bottom .2s ease-out; } .a .plate.on .pt { margin-bottom: 1.4cqh; } /* lifts the word and its grey line off the bar's bottom edge */
 .a .plates { gap: 0; } .a .plate + .plate { margin-top: -3cqh; } .a .plate.on { transform: translateX(-1.2cqw) scale(1.02); } /* no big grow, so the chosen bar doesn't climb onto its neighbours */ /* the bar art is a third see-through edge: pull the bars together so the dark bands sit close */
 /* Dec 2: Kat's layout editor for A (like the Boutique's): move, resize, turn and layer every piece. Each piece gets the
    individual translate / rotate / scale properties (they stack before its own transform), in cqw / cqh so it holds on any size. */
