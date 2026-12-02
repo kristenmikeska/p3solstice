@@ -249,6 +249,11 @@
 .a .plate .pt small { max-height: 0; margin-top: 0; opacity: 0; transform: translateX(-1.5cqw); transition: max-height .2s ease-out, margin-top .2s ease-out, opacity .18s .05s, transform .22s .05s cubic-bezier(.2, .8, .3, 1); }
 .a .plate.on .pt small { max-height: 2.4cqh; margin-top: .45cqh; opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .a .plate .pt small { transition: none; } }
+/* Dec 2 (Kat: bigger words, room for the grey line): bars a bit taller, words bigger, the grey line with air under the word */
+.a .plate, .a .plate.on { aspect-ratio: 1898 / 480; background-size: 100% 100%; }
+.a .plate .pt b { font-size: 4.6cqh; }
+.a .plate .pt small { font-size: 1.85cqh; }
+.a .plate.on .pt small { max-height: 2.8cqh; margin-top: .9cqh; }
 /* Dec 2: Kat's layout editor for A (like the Boutique's): move, resize, turn and layer every piece. Each piece gets the
    individual translate / rotate / scale properties (they stack before its own transform), in cqw / cqh so it holds on any size. */
 .a .cc::before { translate: var(--pin-x, 0) var(--pin-y, 0); rotate: var(--pin-r, 0deg); scale: var(--pin-s, 1); }
