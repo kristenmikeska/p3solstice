@@ -16,7 +16,14 @@
    Player: .idle() breathing loop · .pose(sheet, n) one frame · .act(name) a named frame (guard, item, tactics, pass, hurt,
    low, kneel, down, win, dash, dodge, evoke, shatter, strike, lunge, windup) · .play(sheet, ms, then) all six frames, then
    'idle' (default), 'hold' or a function · .seq([[sheet, n], ...], ms, then) · .face(dir) · .stop(). Reduced motion: no loop.
-   Sizes come only from the manifest's ratios (canvas, baseline, cx, fig), so a re-cut at another pixel size changes nothing on screen. */
+   Sizes come only from the manifest's ratios (canvas, baseline, cx, fig), so a re-cut at another pixel size changes nothing on screen.
+   Dec 1 (late): Pass it on (65C) and the damage pops (65D):
+     EQXArt.hasPass(who) / pass(who, n)   the hand pictures (who = slap haechan jungwon akihiko jihoon minji shinjiro), frames 0-5
+     EQXArt.hasFx(name) / fx(name, n)     crit, weak, hit (six frames each, cut on one box) and ink (six separate stains)
+     EQXArt.fxPlay(parent, name, o)       plays crit / weak / hit once as an <img> in parent: o.x / o.y (px) where the anchor goes,
+                                          o.h its height (any CSS length), o.ax / o.ay the anchor in the picture (0-1, default the
+                                          cell's centre; crit: the dark middle), o.ms per frame (70), o.z, o.cls. Reduced motion:
+                                          one still frame. Returns the <img> (removed when done). */
 (function () {
   'use strict';
   var R = window.EQX_REVAMP || null;
@@ -93,6 +100,30 @@
     return P;
   }
 
+  function hasPass(w) { return !!(R && R.pass && R.pass[w]); }
+  function pass(w, n) { return BASE + 'pass/' + w + '-' + n + '.webp' + FV; }
+  function hasFx(nm) { return !!(R && R.fx && R.fx[nm]); }
+  function fx(nm, n) { return BASE + 'fx/' + nm + '-' + n + '.webp' + FV; }
+  function fxPlay(parent, nm, o) {
+    var d = R && R.fx && R.fx[nm]; if (!parent || !d || !d.size) return null;
+    o = o || {};
+    var hole = d.hole && d.hole[2], ax = o.ax != null ? o.ax : hole ? hole[0] : d.c[0], ay = o.ay != null ? o.ay : hole ? hole[1] : d.c[1];
+    var im = document.createElement('img'); im.alt = ''; im.className = o.cls || 'xa-fx';
+    im.style.cssText = 'position:absolute;pointer-events:none;max-width:none;width:auto;left:' + o.x + 'px;top:' + o.y + 'px;height:' + (o.h || '20cqh') +
+      ';transform:translate(' + (-ax * 100).toFixed(1) + '%,' + (-ay * 100).toFixed(1) + '%)' + (o.flip ? ' scaleX(-1)' : '') + ';z-index:' + (o.z == null ? 1 : o.z) + ';';
+    parent.appendChild(im);
+    var n = 0, ms = o.ms || 70, T;
+    if (RM.matches) { im.src = fx(nm, o.still == null ? 2 : o.still); T = setTimeout(function () { im.remove(); }, 600); return im; }
+    (function step() {
+      if (n >= d.n) { im.remove(); return; }
+      im.src = fx(nm, n++); T = setTimeout(step, ms);
+    })();
+    return im;
+  }
+  // warm the browser's cache for the pops (they play fast)
+  if (R && R.fx) Object.keys(R.fx).forEach(function (nm) { for (var n = 0; n < (R.fx[nm].n || 0); n++) { var im = new Image(); im.src = fx(nm, n); kept.push(im); } });
+
   window.EQXArt = { ok: !!R, base: BASE, ui: ui, hasUI: hasUI, uiImg: uiImg, head: head, hasHead: hasHead, headImg: headImg, el: el, word: word,
-    info: info, has: has, frame: frame, preload: preload, fighter: fighter, acts: ACTS, drawn: DRAWN };
+    info: info, has: has, frame: frame, preload: preload, fighter: fighter, acts: ACTS, drawn: DRAWN,
+    hasPass: hasPass, pass: pass, hasFx: hasFx, fx: fx, fxPlay: fxPlay };
 })();

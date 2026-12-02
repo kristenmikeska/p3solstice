@@ -22,8 +22,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
 <!-- Dec 1: Kat's battle revamp art (EQUINOX-ART-TODO 64 / 65) and the demos' shared loader for it (revamp-art.js) -->
-<script src="../../assets/femc/equinox/battle/art/revamp/index.js?v=2"></script>
-<script src="revamp-art.js?v=1"></script>
+<script src="../../assets/femc/equinox/battle/art/revamp/index.js?v=3"></script>
+<script src="revamp-art.js?v=2"></script>
 <style>
 .bg { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eq-well-7.webp) center / cover; filter: brightness(.34) saturate(.7); }
 .foe { position: absolute; z-index: 3; left: 50%; top: 12cqh; height: 52cqh; width: auto; translate: -50% 0; filter: drop-shadow(0 0 2cqh rgba(215, 16, 44, .4)); transition: transform .4s var(--spring), filter .3s; }
@@ -179,6 +179,27 @@
   .slap.go *, .strip.go, .strip.go b, .thread.go .cutin, .thread.go .dim, .thread.go .clock { animation: none !important; opacity: 1; transform: none; }
   .look-b .strip.go { transform: rotate(-5deg); }
 }
+/* Dec 1 (late): F, Kat's own hands (65C0-C6): the six-frame sheet plays over a dark burst; PASS! (her word piece) over the slap */
+.hands { position: absolute; inset: 0; z-index: 31; pointer-events: none; display: none; }
+.hands.go { display: block; }
+.hands.out { opacity: 0; transition: opacity .3s; }
+.hands .dim { position: absolute; inset: 0; background: repeating-conic-gradient(from 0deg at 50% 50%, transparent 0 3.1deg, rgba(246, 239, 233, .1) 3.1deg 4deg), radial-gradient(circle at 50% 50%, rgba(143, 11, 31, .6), rgba(10, 3, 4, .94) 66%); opacity: 0; animation: hIn .25s ease-out forwards; }
+.hands.cute .dim { background: radial-gradient(circle at 50% 50%, rgba(143, 11, 31, .45), rgba(10, 3, 4, .93) 64%); }
+.hands.hit .dim { background: repeating-conic-gradient(from 0deg at 50% 50%, transparent 0 3.1deg, rgba(10, 3, 4, .35) 3.1deg 4deg), var(--crim); }
+@keyframes hIn { to { opacity: 1; } }
+.hands .band { position: absolute; left: -10%; right: -10%; top: 50%; height: 44cqh; margin-top: -22cqh; background: var(--ink); transform: rotate(-4deg); opacity: .6; }
+.hands .pic { position: absolute; left: 50%; top: 50%; width: min(92cqw, 105cqh); height: auto; max-width: none; transform: translate(-50%, -50%); filter: drop-shadow(1cqh 1cqh 0 rgba(10, 3, 4, .85)); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.hands .pic.flip { transform: translate(-50%, -50%) scaleX(-1); }
+.hands.hit { animation: jolt .32s steps(4); }
+.hands .wd { position: absolute; left: 50%; top: 3cqh; height: 13cqh; width: auto; transform: translateX(-50%) rotate(-6deg); opacity: 0; }
+.hands.word .wd { animation: hWd .35s var(--tick) forwards; }
+@keyframes hWd { 0% { opacity: 0; transform: translateX(-50%) rotate(-20deg) scale(.3); } 60% { opacity: 1; transform: translateX(-50%) rotate(-3deg) scale(1.15); } 100% { opacity: 1; transform: translateX(-50%) rotate(-6deg) scale(1); } }
+.hands .nm { position: absolute; left: 50%; bottom: 13cqh; padding: 1cqh 2.2cqw 1.1cqh; background: var(--bone); color: var(--ink); white-space: nowrap; text-align: center; transform: translateX(-50%) rotate(-2deg); opacity: 0; transition: opacity .3s;
+  clip-path: polygon(0 10%, 10% 0, 24% 8%, 40% 0, 58% 6%, 74% 0, 90% 8%, 100% 2%, 98% 90%, 86% 100%, 70% 94%, 52% 100%, 34% 94%, 16% 100%, 2% 92%); }
+.hands .nm small { display: block; font: 600 1.8cqh/1 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--crim); }
+.hands .nm b { display: block; margin-top: .5cqh; font: italic 900 3.4cqh/1 var(--loud); letter-spacing: .04em; text-transform: uppercase; }
+.hands.tagged .nm { opacity: 1; }
+@media (max-width: 720px) { .hands .pic { width: 100cqw; } .hands .wd { height: 9cqh; top: 16cqh; } .hands .nm b { font-size: 2.4cqh; } }
 /* Dec 1: Kat's black-and-white heads (64P) in the party row */
 .pm .face img.hd { left: 4%; top: 6%; width: 92%; height: 100%; object-fit: contain; object-position: 50% 100%; }
 </style>
@@ -189,10 +210,10 @@
   <span class="kick">Equinox · demo 148 · battle</span>
   <h1>Pass it <span>on</span></h1>
   <p>Hit a weakness, then hand the extra turn to someone else: they act now, a little stronger, and can pass it on again. The P5 hand-slap, the P3 Reload "1 More" strip, Equinox's own red thread, and now the fighters themselves: D, a real high-five, and E, a softer hand-hold when the pass goes to someone Solar is romancing.</p>
-  <p class="nowart"><strong>Now with your art:</strong> in D and E, Solar, Haechan, Jungwon and Minji run in on their new dash frames and meet on their new "Pass it on" frames (hand up for the slap), and the party row shows your black-and-white heads. The slap and hand-hold pictures themselves (65C) aren't made yet, so the burst, hearts, bow and face cut-ins are still drawn. Solar's pass frame faces the front, so her hand meets theirs a little stiffly.</p>
+  <p class="nowart"><strong>Now with your art:</strong> the new look F plays your hand pictures (65C). A pass between friends is your hand slap, with PASS! over it. A pass between Solar and someone she's romancing is that romance's own sweet one, both ways: when they pass back to Solar the picture is flipped, so her hand comes from the other side. "See each one" plays all seven on their own. Also in D and E, Solar, Haechan, Jungwon and Minji run in on their new dash frames and meet on their new "Pass it on" frames (hand up for the slap), and the party row shows your black-and-white heads. The slap and hand-hold pictures themselves (65C) aren't made yet, so the burst, hearts, bow and face cut-ins are still drawn. Solar's pass frame faces the front, so her hand meets theirs a little stiffly.</p>
 </header>
 <main class="wrap">
-  <div class="frame look-e" id="F">
+  <div class="frame look-f" id="F">
     <i class="bg"></i>
     <img class="foe" id="foe" src="../../assets/femc/battle/art/shadows/eqx-worn-glove.webp" alt="">
     <div class="log" id="log"></div>
@@ -206,6 +227,7 @@
       <div class="clock"><img src="../../assets/femc/equinox/art/clockface.webp" alt=""><i class="hr" style="transform: rotate(-90deg)"></i><i id="cHand"></i></div>
       <svg class="line" id="line" viewBox="0 0 160 90" preserveAspectRatio="none"><path id="rope"/><circle id="knotA" r=".9"/><circle id="knotB" r=".9"/></svg>
       <div class="tag" id="cTag"><b id="cTagB"></b><small id="cTagS"></small></div></div>
+    <div class="hands" id="hands"><i class="dim"></i><i class="band"></i><img class="pic" id="hPic" alt=""><img class="wd" id="hWd" alt="Pass!"><div class="nm"><small id="hS"></small><b id="hB"></b></div></div>
     <div class="duo" id="duo"><i class="dim"></i><i class="glow"></i><i class="ring"></i>
       <div class="ftr" id="gL"><img alt=""></div><div class="ftr" id="gR"><img alt=""></div>
       <div class="bang"><svg viewBox="0 0 100 100"><path d="M50 -4 L59 26 L88 6 L75 37 L106 42 L77 57 L96 90 L62 72 L53 106 L42 73 L8 93 L24 61 L-6 50 L24 40 L6 8 L39 27Z" fill="#d7102c" stroke="#0a0304" stroke-width="3" transform="rotate(14 50 50)"/><path d="M50 4 L58 30 L84 12 L72 40 L98 46 L72 58 L88 86 L60 70 L52 98 L42 70 L14 88 L28 60 L2 52 L28 42 L12 14 L40 30Z" fill="#f6efe9" stroke="#0a0304" stroke-width="3.4" stroke-linejoin="round"/></svg><b>Pass!</b></div>
@@ -218,15 +240,17 @@
     <i class="vig"></i><i class="grain"></i>
   </div>
   <div class="ctrl" id="cLk"><span class="lbl">Look</span>
-    <button type="button" data-l="a" aria-pressed="false">A · Hand slap</button><button type="button" data-l="b" aria-pressed="false">B · 1 More strip</button><button type="button" data-l="c" aria-pressed="false">C · Red thread</button><button type="button" data-l="d" aria-pressed="false">D · The slap</button><button type="button" data-l="e" aria-pressed="true">E · The cute one</button></div>
+    <button type="button" data-l="a" aria-pressed="false">A · Hand slap</button><button type="button" data-l="b" aria-pressed="false">B · 1 More strip</button><button type="button" data-l="c" aria-pressed="false">C · Red thread</button><button type="button" data-l="d" aria-pressed="false">D · The slap</button><button type="button" data-l="e" aria-pressed="false">E · The cute one</button><button type="button" data-l="f" aria-pressed="true">F · Your hands</button></div>
   <div class="ctrl" id="cP"><span class="lbl">Pass to</span>
-    <button type="button" data-p="1">Haechan</button><button type="button" data-p="2">Jungwon</button><button type="button" data-p="3">Minji</button>
+    <button type="button" data-p="0">Back to Solar</button><button type="button" data-p="1">Haechan</button><button type="button" data-p="2">Jungwon</button><button type="button" data-p="3">Minji</button>
     <button type="button" data-p="again">Pass again</button><button type="button" data-p="reset">New turn</button></div>
   <div class="ctrl" id="cT"><span class="lbl">From Solar</span>
     <button type="button" data-t="friend">Pass to a friend</button><button type="button" data-t="love">Pass to a romance</button></div>
   <div class="ctrl" id="cR"><span class="lbl">Solar's romancing</span>
     <button type="button" data-r="1" aria-pressed="true">Haechan</button><button type="button" data-r="2" aria-pressed="true">Jungwon</button><button type="button" data-r="3" aria-pressed="false">Minji</button></div>
-  <div class="ctrl" id="cW"><span class="lbl">Slap word (D)</span>
+  <div class="ctrl" id="cH"><span class="lbl">See each one (F)</span>
+    <button type="button" data-h="slap">The slap</button><button type="button" data-h="haechan">Haechan</button><button type="button" data-h="jungwon">Jungwon</button><button type="button" data-h="akihiko">Akihiko</button><button type="button" data-h="jihoon">Jihoon</button><button type="button" data-h="minji">Minji</button><button type="button" data-h="shinjiro">Shinjiro</button><button type="button" data-h="flip" aria-pressed="false">Passing back to Solar</button></div>
+  <div class="ctrl" id="cW"><span class="lbl">Slap word (D, F)</span>
     <button type="button" data-w="1" aria-pressed="true">PASS!</button><button type="button" data-w="0" aria-pressed="false">No word</button></div>
 </main>
 <section class="notes">
@@ -237,7 +261,8 @@
       <li><b class="opt">B</b><strong>1 More strip.</strong> P3 Reload-style: a black strip with red edges wipes across with the next member's eyes and "1 More", their name underneath.</li>
       <li><b class="opt">C</b><strong>Red thread.</strong> Equinox's own: the two faces cut in on torn paper either side, a red thread runs from one hand to the other, slack at first, then pulls taut with a little snap. The stopped clock above ticks forward one hour per pass, and a paper tag says the boost.</li>
       <li><b class="opt">D</b><strong>The slap (new).</strong> The two fighters' own battle frames run in from either side (their dash frame), switch to an open-hand reach and meet in a high-five on a P5-style starburst: a flash, a shock ring, a jolt, halftone and speed lines. Freeze-frame: the screen cuts to flat red, the fighters get bone outlines and a hard ink shadow, "Haechan takes it" slams in. Then the giver hops back and the receiver dashes up at the Shadow. "Slap word" switches PASS! on the burst on or off.</li>
-      <li><b class="opt">E</b><strong>The cute one (new, opens first).</strong> D for everyone, except a pass from Solar to someone she's romancing (the ♥ cards; set them under "Solar's romancing"): they reach out slowly instead of running, hands meet and hold with a little squeeze, a red-thread bow ties round them, red and bone hearts float up, both faces pop in blushing (Equinox flustered / blushing faces) and a paper tag teases ("That was not a high-five."). The gesture name cycles pinky hook / finger lace / quick squeeze. "From Solar" buttons start a fresh turn and pass to a friend or a romance.</li>
+      <li><b class="opt">F</b><strong>Your hands (Dec 1, opens first).</strong> Your own pictures. A pass between friends plays the hand slap: hands swing in, palms meet on the red burst, PASS! slams in above, the screen jolts, and the hands spring apart. A pass between Solar and someone she's romancing plays that romance's sweet one instead (Haechan laces his fingers through hers, Jungwon's pinky promise, Akihiko's glove bump, Jihoon's finger heart, Minji's palms, Shinjiro's knuckle tap), slower, with a little tag. It plays both ways: "Back to Solar" passes the turn back to her, and the picture flips so her hand comes in from the right. "See each one" plays any of the seven on its own.</li>
+      <li><b class="opt">E</b><strong>The cute one.</strong> D for everyone, except a pass from Solar to someone she's romancing (the ♥ cards; set them under "Solar's romancing"): they reach out slowly instead of running, hands meet and hold with a little squeeze, a red-thread bow ties round them, red and bone hearts float up, both faces pop in blushing (Equinox flustered / blushing faces) and a paper tag teases ("That was not a high-five."). The gesture name cycles pinky hook / finger lace / quick squeeze. "From Solar" buttons start a fresh turn and pass to a friend or a romance.</li>
     </ul>
     <p>Solar starts with the turn (she has just hit a weakness). Pass to anyone; "Pass again" hands it to the next person who hasn't had it. Each pass makes the next action stronger (sample numbers: +50%, +100%, +150%). Everyone gets it once per chain.</p>
   </div>
@@ -252,8 +277,8 @@
 (function () {
   var P = '../../assets/femc/portraits/';
   var PARTY = [{ id: 'solar', n: 'Solar', sk: 'Agi' }, { id: 'haechan', n: 'Haechan', sk: 'Zio' }, { id: 'jungwon', n: 'Jungwon', sk: 'Bufu' }, { id: 'minji', n: 'Minji', sk: 'Garu' }];
-  var BOOST = ['', '+50%', '+100%', '+150%'];
-  var look = 'e', holder = 0, used = [true, false, false, false], chain = 0, busy = false, raf = 0, timers = [];
+  var BOOST = ['', '+50%', '+100%', '+150%', '+200%'];
+  var look = 'f', holder = 0, used = [false, false, false, false], chain = 0, busy = false, raf = 0, timers = [];
   var $ = function (id) { return document.getElementById(id); }, F = $('F');
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function face(i, f) { return P + PARTY[i].id + '-equinox/' + (f || 'serious') + '.webp'; }
@@ -349,21 +374,51 @@
     $('fcR').src = P + b + '-equinox/' + (BLUSH[b] || 'flustered') + '.webp'; $('fcRn').textContent = PARTY[to].n;
     $('ctS').textContent = GEST[gi % GEST.length] + ' · Boost ' + bst; $('ctB').textContent = TEASE[Math.floor(Math.random() * TEASE.length)]; gi++;
   }
+  /* F: Kat's hand pictures (65C, revamp/pass/<who>-0..5). Frames are cut on one box, so they swap in place. flip = the pass goes
+     back to Solar (her hand comes from the right). Slap: quick in, a held hit with the jolt and PASS!, quick out. The sweet ones
+     are slower and hold on the squeeze. */
+  var HS = XA.ok && window.EQX_REVAMP && EQX_REVAMP.pass || {}, hT = [];
+  var HMS = { slap: [110, 110, 330, 260, 150, 200], cute: [300, 260, 360, 900, 340, 320] };
+  var HNAME = { haechan: 'Fingers laced', jungwon: 'Pinky promise', akihiko: 'One-two glove bump', jihoon: 'A finger heart', minji: 'Palms together', shinjiro: 'Knuckle tap, then holding on' };
+  function hasHands(w) { return !!(XA.hasPass && XA.hasPass(w)); }
+  function hsrc(w, n) { return XA.pass(w, n); }
+  function clearHands() { hT.forEach(clearTimeout); hT = []; $('hands').className = 'hands'; }
+  Object.keys(HS).forEach(function (w) { for (var n = 0; n < 6; n++) { var im = new Image(); im.src = hsrc(w, n); } });
+  function hands(w, flip, top, sub, done) {
+    clearHands();
+    var H = $('hands'), pic = $('hPic'), cute = w !== 'slap', ms = HMS[cute ? 'cute' : 'slap'].map(function (m) { return calm ? Math.max(260, m) : m; });
+    $('hWd').src = XA.ui('word-pass'); H.className = 'hands go' + (cute ? ' cute' : '');
+    pic.className = 'pic'; var cy = EQX_REVAMP.pass[w].c[1]; // the cell's centre line sits on the screen's middle, so every pair meets at one height
+    pic.style.transform = 'translate(-50%, ' + (-cy * 100).toFixed(1) + '%)' + (flip ? ' scaleX(-1)' : '');
+    $('hS').textContent = cute ? (HNAME[w] || '') + (sub ? ' · ' + sub : '') : (sub || ''); $('hB').textContent = cute ? TEASE[Math.floor(Math.random() * TEASE.length)] : top;
+    var t = 0;
+    ms.forEach(function (m, n) {
+      hT.push(setTimeout(function () {
+        pic.src = hsrc(w, n);
+        if (!cute && n === 2) { if (!calm) H.classList.add('hit'); if (word && XA.hasUI('word-pass')) H.classList.add('word'); H.classList.add('tagged'); }
+        if (!cute && n === 4) H.classList.remove('hit');
+        if (cute && n === 3) H.classList.add('tagged');
+      }, t));
+      t += m;
+    });
+    hT.push(setTimeout(function () { H.classList.add('out'); }, t + 120));
+    hT.push(setTimeout(function () { clearHands(); if (done) done(); }, t + 450));
+  }
   function log(t) { $('log').innerHTML = t; }
   function paint() {
     $('party').innerHTML = PARTY.map(function (p, i) {
       var s = i === holder ? (chain ? 'Has the turn · ' + BOOST[chain] : 'Has the turn') : used[i] ? 'Passed' : 'Ready';
-      return '<div class="pm' + (i === holder ? ' hold' : used[i] ? ' used' : '') + (look === 'e' && love[i] ? ' love' : '') + '"><span class="face">' + (XA.ok && XA.hasHead(p.id) ? '<img class="hd" src="' + XA.head(p.id) + '" alt="">' : '<img src="' + face(i) + '" alt="">') + '</span><b>' + p.n + '</b><small>' + s + '</small></div>';
+      return '<div class="pm' + (i === holder ? ' hold' : used[i] ? ' used' : '') + ((look === 'e' || look === 'f') && love[i] ? ' love' : '') + '"><span class="face">' + (XA.ok && XA.hasHead(p.id) ? '<img class="hd" src="' + XA.head(p.id) + '" alt="">' : '<img src="' + face(i) + '" alt="">') + '</span><b>' + p.n + '</b><small>' + s + '</small></div>';
     }).join('');
     $('boost').textContent = 'Boost ' + BOOST[chain]; $('boost').classList.toggle('on', chain > 0);
-    $('cP').querySelectorAll('[data-p]').forEach(function (b) { var k = b.dataset.p; if (/\d/.test(k)) b.disabled = used[+k]; });
+    $('cP').querySelectorAll('[data-p]').forEach(function (b) { var k = b.dataset.p; if (/\d/.test(k)) b.disabled = used[+k] || +k === holder; });
   }
   function reset() {
     timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf); busy = false;
-    holder = 0; used = [true, false, false, false]; chain = 0;
-    ['slap', 'strip', 'thread'].forEach(function (id) { $(id).classList.remove('go'); }); clearDuo();
+    holder = 0; used = [false, false, false, false]; chain = 0;
+    ['slap', 'strip', 'thread'].forEach(function (id) { $(id).classList.remove('go'); }); clearDuo(); clearHands();
     $('foe').classList.add('down'); paint();
-    log('Solar’s Agi hits its weakness. Down! 1 More. Keep it, or pass it on.');
+    log('Solar’s Agi hits its weakness. Down! 1 More. Keep it, or pass it on.' + (look === 'f' ? ' (Pass to a romance, then “Back to Solar”, to see both ways.)' : ''));
   }
   function restart(el) { el.classList.remove('go'); void el.offsetWidth; el.classList.add('go'); }
   // C: the thread from the left cut-in's hand to the right one's, drawn, then pulled taut
@@ -384,10 +439,15 @@
   }
   function pass(to) {
     if (busy) return;
+    if (to === holder) return;
     if (used[to]) { log(PARTY[to].n + ' has already had it this chain.'); return; }
     busy = true;
     var from = holder, wait = calm ? 900 : 1700;
-    if (look === 'd' || look === 'e') {
+    if (look === 'f' && hasHands('slap')) {
+      wait = 1e9; // F: Kat's hands. A romance pair (Solar and someone she's romancing, either way) gets that romance's own one
+      var rom = from === 0 && love[to] ? PARTY[to].id : to === 0 && love[from] ? PARTY[from].id : '';
+      hands(rom && hasHands(rom) ? rom : 'slap', to === 0, PARTY[to].n + ' takes it', 'Boost ' + BOOST[chain + 1], function () { finish(); });
+    } else if (look === 'd' || look === 'e') {
       wait = 1e9; // the duo calls back when it's off screen
       duo(from, to, look === 'e' && from === 0 && love[to], function () { finish(); });
     } else if (look === 'a') {
@@ -413,7 +473,7 @@
       busy = false; ['slap', 'strip', 'thread'].forEach(function (id) { $(id).classList.remove('go'); });
       var f = $('foe'); f.classList.remove('hit'); void f.offsetWidth; f.classList.add('hit');
       paint();
-      var left = used.indexOf(false) >= 0;
+      var left = used.some(function (u, i) { return !u && i !== holder; });
       log(PARTY[from].n + ' passes to ' + PARTY[to].n + '. ' + PARTY[to].n + '’s ' + PARTY[to].sk + ' lands ' + BOOST[chain] + ' harder.' + (left ? ' Pass again, or let them finish it.' : ' Everyone’s had it: the chain ends here.'));
     }
     if (wait < 1e9) timers.push(setTimeout(finish, wait));
@@ -428,11 +488,18 @@
     var t = e.target.closest('[data-t]'); if (!t) return; var want = t.dataset.t === 'love', n = -1;
     for (var i = 1; i < PARTY.length; i++) if (love[i] === want) { n = i; break; }
     if (n < 0) { log(want ? 'Solar isn’t romancing anyone in this party. Pick someone under “Solar’s romancing”.' : 'Everyone here is a romance. Untick someone under “Solar’s romancing”.'); return; }
-    if (look !== 'd' && look !== 'e') $('cLk').querySelector('[data-l="e"]').click(); else reset();
+    if (look !== 'd' && look !== 'e' && look !== 'f') $('cLk').querySelector('[data-l="f"]').click(); else reset();
     pass(n);
   });
   $('cR').addEventListener('click', function (e) {
     var t = e.target.closest('[data-r]'); if (!t) return; var i = +t.dataset.r; love[i] = !love[i]; t.setAttribute('aria-pressed', love[i]); paint();
+  });
+  var hflip = false;
+  $('cH').addEventListener('click', function (e) {
+    var t = e.target.closest('[data-h]'); if (!t) return; var w = t.dataset.h;
+    if (w === 'flip') { hflip = !hflip; t.setAttribute('aria-pressed', hflip); return; }
+    if (busy || !hasHands(w)) return;
+    busy = true; hands(w, hflip, 'Pass!', w === 'slap' ? 'Any two fighters' : (hflip ? 'Back to Solar' : 'From Solar'), function () { busy = false; });
   });
   $('cW').addEventListener('click', function (e) {
     var t = e.target.closest('[data-w]'); if (!t) return; word = t.dataset.w === '1';
@@ -442,7 +509,7 @@
   $('cP').addEventListener('click', function (e) {
     var t = e.target.closest('[data-p]'); if (!t) return; var k = t.dataset.p;
     if (k === 'reset') { reset(); return; }
-    if (k === 'again') { var n = used.indexOf(false); if (n < 0) { log('Everyone’s had a turn. Press New turn.'); return; } pass(n); return; }
+    if (k === 'again') { var n = -1; used.forEach(function (u, i) { if (n < 0 && !u && i !== holder && i) n = i; }); if (n < 0 && !used[0] && holder) n = 0; if (n < 0) { log('Everyone’s had a turn. Press New turn.'); return; } pass(n); return; }
     pass(+k);
   });
   reset();

@@ -4,17 +4,26 @@ black-and-white head plates trimmed, and the big fighters' 3 x 2 sheets cut into
 moved, renamed or rewritten): the eq-bui-*, eq-bui2-* and eq-big-* PNGs in ~/Documents/UniverseHub-Images/Femc Mode Images/
 Equinox/ (the top first, then its subfolders: equinox-walk.py's src_files). Re-run any time; a missing source is skipped.
 
-  python3 tools/equinox-battle-ui.py [ui] [heads] [fighters] [WHO ...] [--preview DIR]
-        default: all three; naming fighters (solar haechan ...) re-cuts only them (the index keeps the others);
+  python3 tools/equinox-battle-ui.py [ui] [heads] [fighters] [pass] [fx] [WHO ...] [--preview DIR]
+        default: all five; naming fighters (solar haechan ...) re-cuts only them (the index keeps the others);
         --preview writes contact sheets of every piece and frame into DIR (frames over a red ground line)
 
 OUT  assets/femc/equinox/battle/art/revamp/
        ui/<piece>.webp          one file per piece, trimmed to its ink (+6 px), WebP q92 alpha (names in UI below)
        heads/<who>.webp         64P1-64P16, trimmed the same way
        fighters/<who>/<sheet>-<n>.webp   n = 0..5 (reading order), sheet = idle attack persona commands hurt moves
+       pass/<who>-<n>.webp      65C0-C6 (who = slap haechan jungwon akihiko jihoon minji shinjiro), n = 0..5: the 3 x 2 sheet cut
+                                on its equal cells (the arms run to the cell edges, so blobs can't be used), every frame cropped
+                                to the SAME box (the union of the six cells' ink), so frames swap without moving; Real-ESRGAN 4x
+                                upscale, saved at RES x the sheet's pixels (shown large)
+       fx/<name>-<n>.webp       65D1 crit, 65D2 weak, 65D4 hit: cut like pass (same box for all six), the sheet's own pixels (small);
+                                65D3 ink: six separate stains, each trimmed to its own ink
        index.js                 window.EQX_REVAMP = { ui: {piece: [w, h]}, heads: {who: [w, h]}, fighters: {who: {canvas: [W, H],
                                   baseline: y (px from the top: the ground line), cx: the centre line x, fig: idle frame 0's
-                                  head-to-heel px, sheets: {sheet: 6}, scale: {sheet: the size it was drawn at vs idle}}} }
+                                  head-to-heel px, sheets: {sheet: 6}, scale: {sheet: the size it was drawn at vs idle}}},
+                                  pass: {who: {size: [w, h], n: 6, res, c: [x, y] the cell's centre in the frame (0-1)}},
+                                  fx: {crit / weak / hit: {size, n, c, (crit) hole: [[x, y, r], ...] the plain dark middle per
+                                  frame as fractions of the frame (r of its width)}, ink: {n, sizes: [[w, h], ...]}}, v: REV }
 HOW  - haze: anything more than 6 px from alpha > 128 is cleared (as equinox-statup.py clean(): ChatGPT leaves a faint alpha
        1-20 glow over the whole canvas); the art's near-opaque alpha (249-254) is snapped to 255 so nothing is see-through.
      - pieces: the ink (alpha > 40, after the haze) is split into connected blobs; the big blobs are grouped into the sheet's
@@ -71,6 +80,7 @@ UI = {
     'eq-bui2-cmd-plates.png': (('rows', 3), ['cmd2-plate', 'cmd2-plate-on', 'cmd2-plate-off']),   # 65A1
     'eq-bui2-head-frame-v1.png': (('cols', 2), ['head-frame-v1', 'head-frame-on-v1']),            # 65A2 (first try)
     'eq-bui2-head-frame-v2.png': (('cols', 2), ['head-frame-v2', 'head-frame-on-v2']),            # 65A2 (second try)
+    'eq-bui2-head-frame.png': (('cols', 2), ['head-frame', 'head-frame-on']),                     # 65A2 (Kat's final, Dec 1)
     'eq-bui2-corners.png': (('grid', 2, 2), ['corner-tl', 'corner-tr', 'corner-bl', 'corner-br']),  # 65A3
     'eq-bui2-target.png': (('cols', 3), ['target-heart', 'target-heart-beat', 'target-ring']),    # 65A4
 }
@@ -415,6 +425,122 @@ def cut_fighters(index, pv, only=None):
     index['fighters'] = got
 
 
+# ── Pass it on (65C) and the damage effects (65D) ───────────────────────────────────
+PASS = ['slap', 'haechan', 'jungwon', 'akihiko', 'jihoon', 'minji', 'shinjiro']                  # 65C0-C6: eq-pass-<who>.png
+FX = {'crit': 'anim', 'weak': 'anim', 'ink': 'decal', 'hit': 'anim'}                               # 65D1-D4: eq-fx-<name>.png
+# the frames' version: EQXArt adds ?v= to every fighter frame (a re-cut keeps the file names); bump it on any re-cut
+REV = 3
+
+
+def grid_cells(a):
+    """the six equal cells of a 3 x 2 sheet: (x0, y0, x1, y1) in reading order"""
+    H, W = a.shape[:2]
+    return [(round(c * W / 3), round(r * H / 2), round((c + 1) * W / 3), round((r + 1) * H / 2)) for r in range(2) for c in range(3)]
+
+
+def cut_anim(p, a, outdir, stem, up=None, edges=('t', 'b', 'l', 'r'), blob=False):
+    """the six cells cropped to ONE box (the union of their ink, + PAD) so the frames register; from the 4x upscale at RES x
+    when up is given. blob=True (the damage pops, whose splashes and spikes reach past their cell): each blob of ink belongs to
+    the cell holding its centre, and the shared box may reach past the cell (a blob is never cut). Returns ([w, h], [cx, cy] the
+    cell centre in the frame, box in cell coords, cells)."""
+    cells = grid_cells(a); ink = a[..., 3] > 40
+    if blob:
+        H, W = a.shape[:2]; lab, bl = blobs(a, thr=40, join=2); own = np.zeros(lab.max() + 1, int) - 1
+        for i, area, cy, cx, box in bl: own[i] = min(int(cy // (H / 2)), 1) * 3 + min(int(cx // (W / 3)), 2)
+        cellof = np.where(lab > 0, own[lab], -1)
+        P = max(W // 3, H // 2)                       # pad the sheet so a box reaching past it stays in range
+        a = np.pad(a, ((P, P), (P, P), (0, 0))); cellof = np.pad(cellof, P, constant_values=-1); ink = a[..., 3] > 40
+        cells = [(x0 + P, y0 + P, x1 + P, y1 + P) for x0, y0, x1, y1 in cells]
+        edges = ()
+    u = None
+    for k, (x0, y0, x1, y1) in enumerate(cells):
+        if blob:
+            m = cellof == k; ys, xs = np.nonzero(m & ink); ys = ys - y0; xs = xs - x0
+            if len(xs) and (xs.min() < 0 or ys.min() < 0 or xs.max() >= x1 - x0 or ys.max() >= y1 - y0):
+                problems.append(f'{p.name}: frame {k + 1} reaches past its cell (kept whole: its splash / spikes cross the line)')
+        else:
+            ys, xs = np.nonzero(ink[y0:y1, x0:x1])
+        if not len(xs): problems.append(f'{p.name}: cell {k + 1} is empty'); continue
+        b = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
+        u = b if u is None else (min(u[0], b[0]), min(u[1], b[1]), max(u[2], b[2]), max(u[3], b[3]))
+        # ink on a cell's edge: for fx nothing should touch; for pass the arms run in from the left / right edges by design
+        m = ink[y0:y1, x0:x1] & (a[y0:y1, x0:x1, 3] > 128)
+        side = {'t': m[0].sum(), 'b': m[-1].sum(), 'l': m[:, 0].sum(), 'r': m[:, -1].sum()}
+        hit = [e for e in edges if side[e] > 2]
+        if hit: problems.append(f'{p.name}: cell {k + 1} runs into its {"/".join({"t": "top", "b": "bottom", "l": "left", "r": "right"}[e] for e in hit)} edge (cut off there)')
+    cw, ch = cells[0][2] - cells[0][0], cells[0][3] - cells[0][1]
+    if blob: bx0, by0, bx1, by1 = u[0] - PAD, u[1] - PAD, u[2] + PAD, u[3] + PAD
+    else: bx0, by0, bx1, by1 = max(u[0] - PAD, 0), max(u[1] - PAD, 0), min(u[2] + PAD, cw), min(u[3] + PAD, ch)
+    size = None
+    for k, (x0, y0, x1, y1) in enumerate(cells):
+        X0, Y0, X1, Y1 = x0 + bx0, y0 + by0, x0 + bx1, y0 + by1
+        if not blob: X1, Y1 = min(X1, x1), min(Y1, y1)
+        if up is None:
+            c = a[Y0:Y1, X0:X1].copy()
+            if blob: c[cellof[Y0:Y1, X0:X1] != k, 3] = 0
+        else:
+            m4 = nd.binary_dilation(np.kron(a[Y0:Y1, X0:X1, 3] > 0, np.ones((4, 4), bool)), iterations=3)
+            c = up[Y0 * 4:Y1 * 4, X0 * 4:X1 * 4].copy(); c[~m4, 3] = 0
+            c = np.array(Image.fromarray(c).resize(((X1 - X0) * RES, (Y1 - Y0) * RES), Image.LANCZOS))
+        c[c[..., 3] <= 8, 3] = 0
+        save(c, outdir / f'{stem}-{k}.webp'); size = [c.shape[1], c.shape[0]]
+    cen = [round((cw / 2 - bx0) / (bx1 - bx0), 4), round((ch / 2 - by0) / (by1 - by0), 4)]
+    return size, cen, (bx0, by0, bx1, by1), cells
+
+
+def cut_pass(index, pv):
+    got = {}
+    for who in PASS:
+        p = ew.src_one(f'eq-pass-{who}.png')
+        if not p: continue
+        a, frac = load(p)
+        up = upscaled(p, a)
+        size, cen, box, _ = cut_anim(p, a, OUT / 'pass', who, up=up, edges=('t', 'b'))
+        got[who] = {'size': size, 'n': 6, 'res': RES, 'c': cen}
+        print(f'  {p.name}: six frames {size[0]} x {size[1]} (haze {frac * 100:.1f}%)')
+    index['pass'] = got
+    if pv: contact([(f'{w}-{n}', OUT / 'pass' / f'{w}-{n}.webp') for w in got for n in range(6)], pv / 'revamp-pass.png', 200)
+
+
+def dark_hole(c):
+    """the crit pop's plain dark middle: the biggest near-black opaque blob, as (cx, cy, r) fractions of the frame"""
+    rgb = c[..., :3].astype(int); m = (c[..., 3] > 200) & (rgb.max(2) < 60)
+    lab, n = nd.label(m)
+    if not n: return None
+    sizes = nd.sum(m, lab, range(1, n + 1)); k = 1 + int(np.argmax(sizes))
+    ys, xs = np.nonzero(lab == k); H, W = m.shape
+    r = np.sqrt(len(xs) / np.pi)
+    return [round(xs.mean() / W, 4), round(ys.mean() / H, 4), round(r / W, 4)]
+
+
+def cut_fx(index, pv):
+    got = {}
+    for name, kind in FX.items():
+        p = ew.src_one(f'eq-fx-{name}.png')
+        if not p: continue
+        a, frac = load(p)
+        if kind == 'anim':
+            size, cen, box, cells = cut_anim(p, a, OUT / 'fx', name, blob=True)
+            got[name] = {'size': size, 'n': 6, 'c': cen}
+            if name == 'crit':
+                got[name]['hole'] = [dark_hole(np.asarray(Image.open(OUT / 'fx' / f'crit-{k}.webp').convert('RGBA'))) for k in range(6)]
+            if name == 'weak':
+                # the number sits on the splash's quiet right side: how much ink is right of each cell's centre
+                fr = [np.asarray(Image.open(OUT / 'fx' / f'weak-{k}.webp'))[..., 3] > 40 for k in range(6)]
+                cxp = int(cen[0] * size[0])
+                rs = [f[:, cxp:].sum() / max(1, f.sum()) for f in fr]
+                if max(rs) > .3: problems.append(f'{p.name}: up to {max(rs) * 100:.0f}% of a frame\'s ink sits right of its cell\'s centre (the number goes there)')
+        else:
+            ms = groups(a, ('grid', 3, 2)); sizes = []
+            for k, m in enumerate(ms):
+                c, b = trim(a, m); save(c, OUT / 'fx' / f'{name}-{k}.webp'); sizes.append([c.shape[1], c.shape[0]])
+                if touches_edge(a, m): problems.append(f'{p.name}: stain {k + 1} runs into the edge of the picture')
+            got[name] = {'n': 6, 'sizes': sizes}
+        print(f'  {p.name}: {kind} (haze {frac * 100:.1f}%)')
+    index['fx'] = got
+    if pv: contact([(f'{w}-{n}', OUT / 'fx' / f'{w}-{n}.webp') for w in got for n in range(6)], pv / 'revamp-fx.png', 200)
+
+
 def contact(items, path, th, ground=None):
     if not items: return
     ims = [(n, Image.open(p).convert('RGBA')) for n, p in items]
@@ -441,12 +567,15 @@ def main():
     if '--preview' in a: i = a.index('--preview'); pv = Path(a[i + 1]); del a[i:i + 2]; pv.mkdir(parents=True, exist_ok=True)
     only = [x for x in a if x in FIGHTERS]; a = [x for x in a if x not in FIGHTERS]
     if only and 'fighters' not in a: a.append('fighters')
-    what = a or ['ui', 'heads', 'fighters']
+    what = a or ['ui', 'heads', 'fighters', 'pass', 'fx']
     idx_path = OUT / 'index.js'
     index = ew.read_js(idx_path, 'EQX_REVAMP') if idx_path.exists() else {}
     if 'ui' in what: print('UI'); cut_ui(index, pv)
     if 'heads' in what: print('Heads'); cut_heads(index, pv)
     if 'fighters' in what: print('Fighters'); cut_fighters(index, pv, only or None)
+    if 'pass' in what: print('Pass it on'); cut_pass(index, pv)
+    if 'fx' in what: print('Damage effects'); cut_fx(index, pv)
+    index['v'] = REV
     OUT.mkdir(parents=True, exist_ok=True)
     idx_path.write_text('// Equinox battle revamp art (EQUINOX-ART-TODO 64 / 65), written by tools/equinox-battle-ui.py: do not edit by hand.\n'
                         '// ui / heads: [w, h] of each trimmed piece; fighters: one canvas per fighter for every sheet, the ground line\n'

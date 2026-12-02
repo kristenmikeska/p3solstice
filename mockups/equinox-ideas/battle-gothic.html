@@ -30,7 +30,9 @@
 <!-- The game's own Equinox settings: the real battle page in the "In the game" view reads them from this page (its parent). -->
 <script src="../../assets/femc/equinox/config.js?v=32"></script>
 <!-- Kat's battle revamp art (EQUINOX-ART-TODO 64 / 65), cut by tools/equinox-battle-ui.py: sizes, canvases, ground lines. -->
-<script src="../../assets/femc/equinox/battle/art/revamp/index.js?v=2"></script>
+<script src="../../assets/femc/equinox/battle/art/revamp/index.js?v=3"></script>
+<!-- the demos' shared loader for that art (EQXArt): here for the hit spark, the crit / weak pops and the hand pictures -->
+<script src="revamp-art.js?v=2"></script>
 <style>
 .frame { outline: none; user-select: none; -webkit-user-select: none; --u: min(1cqh, .5625cqw); }
 .frame.tall { --u: .85cqw; }
@@ -344,6 +346,18 @@
 .frame.busy .turn, .frame.tgt .turn { opacity: 0; }
 
 /* ── In the game: the real battle page in an iframe, 1440 px wide, scaled to the frame ── */
+/* Dec 1 (late): Pass it on with Kat's hand pictures (65C): the six frames over a dark burst, PASS! (her word) over the slap */
+.handx { position: absolute; inset: 0; z-index: 24; pointer-events: none; display: none; }
+.handx.go { display: block; }
+.handx.out { opacity: 0; transition: opacity .3s; }
+.handx .dim { position: absolute; inset: 0; background: repeating-conic-gradient(from 0deg at 50% 50%, transparent 0 3.1deg, rgba(246, 239, 233, .09) 3.1deg 4deg), radial-gradient(circle at 50% 50%, rgba(143, 11, 31, .55), rgba(10, 3, 4, .94) 66%); }
+.handx.hit .dim { background: repeating-conic-gradient(from 0deg at 50% 50%, transparent 0 3.1deg, rgba(10, 3, 4, .35) 3.1deg 4deg), var(--crim); }
+.handx .pic { position: absolute; left: 50%; top: 52%; width: min(92%, calc(105 * var(--u))); height: auto; max-width: none; transform: translate(-50%, -50%); filter: drop-shadow(1cqh 1cqh 0 rgba(10, 3, 4, .85)); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.handx .pic.flip { transform: translate(-50%, -50%) scaleX(-1); }
+.handx .wd { position: absolute; left: 50%; top: 3%; height: calc(13 * var(--u)); width: auto; transform: translateX(-50%) rotate(-6deg); opacity: 0; }
+.handx.word .wd { opacity: 1; }
+.handx .nm { position: absolute; left: 50%; bottom: 10%; padding: 1cqh 2cqw 1.1cqh; background: var(--bone); color: var(--ink); white-space: nowrap; transform: translateX(-50%) rotate(-2deg); font: italic 900 calc(3.4 * var(--u))/1 var(--loud); letter-spacing: .06em; text-transform: uppercase; opacity: 0; transition: opacity .3s; }
+.handx.tagged .nm { opacity: 1; }
 .realwrap { position: absolute; inset: 0; z-index: 50; overflow: hidden; background: #07030a; display: none; }
 .realwrap iframe.real { position: absolute; left: 0; top: 0; width: 1440px; border: 0; display: block; transform-origin: 0 0; }
 .realwrap .msg { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; text-align: center; font: 600 15px/1.5 var(--body); color: var(--ash); }
@@ -413,6 +427,15 @@
 .va.nu .hd.heal .head { animation: headflash .7s; }
 @keyframes headflash { 30% { filter: brightness(2) drop-shadow(0 0 1cqh rgba(246, 239, 233, .9)); } }
 .tall.va.nu .hd { width: calc(11 * var(--u)); }
+/* Dec 1 (late): Kat's final head frame (65A2, head-frame / head-frame-on), the default; her two earlier tries keep the rules
+   above (the button swaps to them: .hf-v1 / .hf-v2). Measured off the cut: the acting frame's plate sits 8 px right and 1 px
+   down of the waiting one's (its red thread runs past the plate), and the HP / SP slots are slanted at about 28 degrees. */
+.va.nu .heads:not(.hf-v1):not(.hf-v2) .hd { aspect-ratio: 835 / 741; }
+.va.nu .heads:not(.hf-v1):not(.hf-v2) .hd .frm.on { left: -.96%; top: .13%; width: 103%; }
+.va.nu .heads:not(.hf-v1):not(.hf-v2) .hd .head { left: -2%; top: -36%; width: 52%; }
+.va.nu .heads:not(.hf-v1):not(.hf-v2) .hd .hp { top: 46%; right: 14%; }
+.va.nu .heads:not(.hf-v1):not(.hf-v2) .hd .bar, .va.nu .heads:not(.hf-v1):not(.hf-v2) .hd .sp { left: 9.2%; width: 75.8%; height: 3.2%; transform: skewX(-28deg); }
+.va.nu .heads:not(.hf-v1):not(.hf-v2) .hd .bar { top: 82.2%; } .va.nu .heads:not(.hf-v1):not(.hf-v2) .hd .sp { top: 89.5%; }
 .tall.va.nu .heads { top: calc(6 * var(--u)); }
 /* the target: the heart pierced by a clock hand inside its turning ring of ticks (65A4) */
 .va.nu .mark .ring2 { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transform-origin: 50% 50%; animation: dspin 12s linear infinite; }
@@ -488,6 +511,7 @@
     <div class="fx" id="fx"></div>
     <svg class="cracks" id="cracks" aria-hidden="true"></svg>
     <div class="stamp" id="stamp"></div>
+    <div class="handx" id="handx"><i class="dim"></i><img class="pic" id="hxPic" alt=""><img class="wd" id="hxWd" alt="Pass!"><div class="nm" id="hxNm"></div></div>
     <div class="ao" id="ao"><div class="row" id="aoRow"></div><h3>All-Out <span>Attack?</span></h3><div class="yn"><button type="button" id="aoYes">Go! (Enter)</button><button type="button" id="aoNo">Not yet (Esc)</button></div></div>
     <i class="flash" id="flash"></i>
     <i class="edge"></i>
@@ -501,8 +525,8 @@
     <button type="button" data-v="a" aria-pressed="true">A · P5 energy, trimmed</button><button type="button" data-v="b" aria-pressed="false">B · P5X plates, dressed up</button><button type="button" data-v="x" aria-pressed="false">In the game (today)</button></div>
   <p class="realnote" id="realNote">This is the real battle page, not a copy: the game's own code and Equinox's own styles, run here in practice mode with the sound off. Nothing is saved, and your practice save isn't touched. To see today's fight screen, press <strong>Go down the Well</strong> and walk into a Shadow.</p>
   <div class="ctrl" id="cTry"><span class="lbl">Try</span>
-    <button type="button" id="bTarget">Aim (target mode)</button><button type="button" id="bWeak">Hit a weakness</button><button type="button" id="bAll">Knock them all down</button><button type="button" id="bLow">Solar near death</button><button type="button" id="bHeal">Heal everyone</button><button type="button" id="bReset">Start over</button><button type="button" id="bNav">Navigator: Fuuka</button><button type="button" id="bFrame">Head frames: first try</button></div>
-  <p class="artnote" id="artNote"><strong>Your new art (look A):</strong> Solar's big fighter (breathing, Attack, Persona, Guard, Item, Tactics, hurt, near death and victory), Haechan and Jungwon standing behind her, the command words and the red plate, the black-and-white heads in their clock frames (both tries: the button above swaps them), the turning burst, the four corners, the heart-and-clock target, the speech bubble, 1 MORE, DOWN and DANGER, the element icons on the target, the Fight! and Victory banners, the turn-change slash, the All-Out plate and the turn tag. Still drawn in code until their art comes: the Escape word, the slashes, glass, shield, bottle and other effects, the lace edges, and Fuuka's and Chenle's faces.</p>
+    <button type="button" id="bTarget">Aim (target mode)</button><button type="button" id="bWeak">Hit a weakness</button><button type="button" id="bAll">Knock them all down</button><button type="button" id="bLow">Solar near death</button><button type="button" id="bHeal">Heal everyone</button><button type="button" id="bReset">Start over</button><button type="button" id="bNav">Navigator: Fuuka</button><button type="button" id="bCrit">Land a critical</button><button type="button" id="bPass">Pass it on: Haechan</button><button type="button" id="bFrame">Head frames: your final one</button></div>
+  <p class="artnote" id="artNote"><strong>Your new art (look A):</strong> Solar's big fighter (breathing, Attack, Persona, Guard, Item, Tactics, hurt, near death and victory), Haechan and Jungwon standing behind her, the command words and the red plate, the black-and-white heads in their clock frames, the turning burst, the four corners, the heart-and-clock target, the speech bubble, 1 MORE, DOWN and DANGER, the element icons on the target, the Fight! and Victory banners, the turn-change slash, the All-Out plate and the turn tag. <strong>New (Dec 1, late):</strong> your final head frame is now the default (the button still shows your two earlier tries); every hit flashes your hit spark; "Land a critical" bursts your cracked clock behind the number and "Hit a weakness" throws your red splash beside it (both behind the number, so it always reads); and "Pass it on" plays your hand pictures, the slap or a sweet one (Haechan, Minji, Jungwon, and Haechan passing back to Solar, flipped). This demo has no Pass command yet, so the button plays it on its own. Still drawn in code until their art comes: the Escape word, the slashes, glass, shield, bottle and other effects, the lace edges, and Fuuka's and Chenle's faces.</p>
 </main>
 <section class="notes">
   <div>
@@ -562,8 +586,11 @@
   // the old pose names -> Solar's new frames (65B1a-f)
   var FRA = { idle: 'idle-0', evoke: 'persona-1', atk: 'attack-1', spell: 'persona-4', hurt: 'hurt-1', win: 'moves-4', show: 'commands-3',
     brace: 'commands-0', crouch: 'moves-1', kneel: 'hurt-3', hunch: 'commands-2', lunge: 'attack-2' };
-  var HFV = 'v1', keep = [];
-  function fsrc(who, f) { return RV + 'fighters/' + who + '/' + f + '.webp'; }
+  // head frames: '' = Kat's final one (65A2, eq-bui2-head-frame.png), 'v1' / 'v2' = her two earlier tries (the button swaps them)
+  var HFV = '', keep = [];
+  function hfs(on) { return RV + 'ui/head-frame' + (on ? '-on' : '') + (HFV && REV && REV.ui && REV.ui['head-frame-' + HFV] ? '-' + HFV : '') + '.webp'; }
+  // a re-cut keeps the file names: the manifest's version skips the browser's old copies
+  function fsrc(who, f) { return RV + 'fighters/' + who + '/' + f + '.webp' + (REV && REV.v ? '?v=' + REV.v : ''); }
   function nu() { return !!SOL && st && st.v === 'a'; }
   if (SOL) {
     Object.keys(SOL.sheets).forEach(function (k) { for (var n = 0; n < SOL.sheets[k]; n++) { var im = new Image(); im.src = fsrc('solar', k + '-' + n); keep.push(im); } });
@@ -739,8 +766,8 @@
   function buildHeads() {
     if (nu()) {
       $('heads').innerHTML = PARTY.map(function (p, i) {
-        return '<div class="hd' + (i === 0 ? ' now' : '') + '" data-id="' + p.id + '"><img class="frm off" alt="" src="' + RV + 'ui/head-frame-' + HFV + '.webp">' +
-          '<img class="frm on" alt="" src="' + RV + 'ui/head-frame-on-' + HFV + '.webp"><img class="head" alt="' + p.n + '" src="' + RV + 'heads/' + p.id + '.webp">' +
+        return '<div class="hd' + (i === 0 ? ' now' : '') + '" data-id="' + p.id + '"><img class="frm off" alt="" src="' + hfs(false) + '">' +
+          '<img class="frm on" alt="" src="' + hfs(true) + '"><img class="head" alt="' + p.n + '" src="' + RV + 'heads/' + p.id + '.webp">' +
           '<span class="crack"></span><span class="hp"></span><span class="bar"><i></i></span><span class="sp"><i></i></span><img class="dz" alt="Danger" src="' + RV + 'ui/danger.webp"><span class="tag"></span></div>';
       }).join('');
       $('aoRow').innerHTML = PARTY.map(function (p) { return '<span><img alt="" src="' + RV + 'heads/' + p.id + '.webp"></span>'; }).join('');
@@ -841,8 +868,22 @@
   }
   function flash(red) { var f = $('flash'); f.className = 'flash'; void f.offsetWidth; f.className = 'flash on' + (red ? ' red' : ''); }
   function shake() { if (RM.matches) return; var c = $('stage'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); later(function () { c.classList.remove('shake'); }, 320); }
-  function num(n, x, y, heal) {
+  // Dec 1 (late): Kat's damage pops (65D) on the stage, BEHIND the number (z-index -1 in the stage's effects layer): the crit's
+  // cracked clock with its plain dark middle under the number, the weakness splash off to its left, the hit spark on the Shadow
+  var XA = window.EQXArt || { ok: false };
+  // sizes in --u (the frame's unit): the crit pop so its plain dark middle is a little wider than a 3-digit number; the weakness
+  // splash anchored at WEAK_AX across its picture (where its quiet right side starts), put just left of the number
+  var CRIT_H = 25, WEAK_H = 24, WEAK_AX = .62;
+  function U() { return Math.min(F.clientHeight / 100, F.clientWidth * .005625); }
+  function pop(name, x, y, o) {
+    if (!nu() || !XA.hasFx || !XA.hasFx(name)) return;
+    var w = toW({ x: x, y: y }); o = o || {}; o.x = w.x; o.y = w.y; o.z = -1; XA.fxPlay($('fxw'), name, o);
+  }
+  function spark(x, y) { pop('hit', x + (Math.random() - .5) * 20, y + (Math.random() - .5) * 20, { h: 'calc(26 * var(--u))', ms: 55 }); }
+  function num(n, x, y, heal, kind) {
     var s = (heal ? '+' : '') + n, h = s.split('').map(function (c, i) { return '<i style="--r:' + [-6, 5, -3, 7, -4][i % 5] + 'deg">' + c + '</i>'; }).join('');
+    if (kind === 'crit') pop('crit', x, y, { h: 'calc(' + CRIT_H + ' * var(--u))', ms: 85 });
+    if (kind === 'weak') pop('weak', x - s.length * 2 * U(), y, { h: 'calc(' + WEAK_H + ' * var(--u))', ax: WEAK_AX, ms: 85 });
     fxAdd(h, x, y, 1150, 'num' + (heal ? ' heal' : ''), !heal);
   }
   function slash(x, y, a) { fxAdd('<svg viewBox="0 0 100 100"><path d="M2 54C30 40 70 38 98 46 70 46 34 50 2 54z"/></svg>', x, y, 450, 'slash', true).style.setProperty('--a', a + 'deg'); }
@@ -950,9 +991,12 @@
     var f = st.foes[i], el = foeEl(i), p = foePt(i), weak = FOES[i].weak === kind && !f.down;
     el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); later(function () { el.classList.remove('hit'); }, 450);
     shake();
-    if (weak) dmg = Math.round(dmg * 1.6);
+    var crit = !!st.crit && !weak; st.crit = false;
+    if (weak) dmg = Math.round(dmg * 1.6); else if (crit) dmg = Math.round(dmg * 1.5);
     f.hp = Math.max(8, f.hp - Math.round(dmg / 4));
-    num(dmg, p.x, p.y - p.h * .2);
+    spark(p.x, p.y);
+    num(dmg, p.x, p.y - p.h * .2, false, weak ? 'weak' : crit ? 'crit' : '');
+    if (crit && nu()) later(function () { stampArt('critical', '', '', 800); }, 200);
     if (weak) {
       var first = !f.known; f.known = true; f.down = true; paintFoes();
       later(function () { cracks(p.x, p.y); flash(true); if (nu()) stampArt('onemore', '', '', 1100); else stamp('Weak', '1 more', '', 1100); }, 260);
@@ -1131,8 +1175,39 @@
   });
   $('bReset').addEventListener('click', function () { reset(); F.focus(); });
   $('bNav').addEventListener('click', function () { navId = navId === 'fuuka' ? 'chenle' : 'fuuka'; this.textContent = 'Navigator: ' + NAVS[navId].n; $('navImg').src = PT + NAVS[navId].face + 'serious.webp'; });
+  // Pass it on (65C): this demo has no Pass command, so the button plays the hand-off by itself, a different pair each press
+  var PASSES = [{ w: 'haechan', to: 'Haechan', t: 'Haechan takes it' }, { w: 'slap', to: 'Jungwon', t: 'Jungwon takes it' },
+    { w: 'haechan', to: 'Solar', t: 'Back to Solar', flip: 1 }, { w: 'minji', to: 'Minji', t: 'Minji takes it' }, { w: 'jungwon', to: 'Jungwon', t: 'Jungwon takes it' }], pi = 0;
+  $('bPass').addEventListener('click', function () {
+    if (!ready() || !XA.hasPass || !XA.hasPass('slap')) return;
+    if (st.mode === 'target') endTarget();
+    busy(); hush();
+    var P = PASSES[pi % PASSES.length], H = $('handx'), pic = $('hxPic'), cute = P.w !== 'slap', t = 0;
+    var ms = cute ? [300, 260, 360, 900, 340, 320] : [110, 110, 330, 260, 150, 200];
+    pi++; var nx = PASSES[pi % PASSES.length]; this.textContent = 'Pass it on: ' + (nx.flip ? 'back to Solar' : nx.to);
+    if (nu()) A('commands-5');
+    H.className = 'handx go'; pic.className = 'pic'; pic.style.transform = 'translate(-50%, ' + (-REV.pass[P.w].c[1] * 100).toFixed(1) + '%)' + (P.flip ? ' scaleX(-1)' : ''); $('hxWd').src = RV + 'ui/word-pass.webp'; $('hxNm').textContent = P.t;
+    ms.forEach(function (m, n) {
+      later(function () {
+        pic.src = XA.pass(P.w, n);
+        if (!cute && n === 2) { H.classList.add('hit', 'word', 'tagged'); shake(); }
+        if (!cute && n === 4) H.classList.remove('hit');
+        if (cute && n === 3) H.classList.add('tagged');
+      }, t); t += m;
+    });
+    later(function () { H.classList.add('out'); }, t + 100);
+    later(function () { H.className = 'handx'; done(); F.focus(); }, t + 420);
+  });
+  $('bCrit').addEventListener('click', function () {
+    if (!ready()) return;
+    if (st.mode === 'target') endTarget();
+    var i = st.foes.findIndex(function (f) { return !f.gone; });
+    if (i < 0) { reset(); i = 0; }
+    st.tgt = i; st.crit = true; act(FOES[i].weak === 'attack' ? 'persona' : 'attack', i); F.focus();
+  });
   $('bFrame').addEventListener('click', function () {
-    HFV = HFV === 'v1' ? 'v2' : 'v1'; this.textContent = 'Head frames: ' + (HFV === 'v1' ? 'first' : 'second') + ' try';
+    HFV = HFV === '' ? 'v1' : HFV === 'v1' ? 'v2' : ''; this.textContent = 'Head frames: ' + (HFV === 'v1' ? 'first try' : HFV === 'v2' ? 'second try' : 'your final one');
+    $('heads').className = 'heads' + (HFV ? ' hf-' + HFV : '');
     if (nu()) buildHeads(); F.focus();
   });
   $('aoYes').addEventListener('click', function () { if (st.mode === 'ao') allOut(true); });
@@ -1180,7 +1255,7 @@
       if (real) { realOpen(); return; }
       F.classList.remove('va', 'vb'); F.classList.add('v' + v); st.v = v;
       applyArt(); buildMark(); buildHeads(); heroCls(''); if (st.mode === 'menu') idleFrame(); buildCmds();
-      $('bFrame').style.display = $('artNote').style.display = SOL && v === 'a' ? '' : 'none';
+      $('bFrame').style.display = $('artNote').style.display = $('bPass').style.display = SOL && v === 'a' ? '' : 'none';
       if (st.mode === 'target') paintTarget();
       F.focus();
     });
@@ -1236,7 +1311,7 @@
 
   if (window.ResizeObserver) new ResizeObserver(layout).observe(F); else window.addEventListener('resize', layout);
   st = null; fresh(); applyArt(); buildDial(); buildMark(); buildFoes(); paintFoes(); buildHeads(); idleFrame();
-  if (!SOL) { $('bFrame').style.display = 'none'; $('artNote').style.display = 'none'; }
+  if (!SOL) { $('bFrame').style.display = $('bPass').style.display = 'none'; $('artNote').style.display = 'none'; }
   F.classList.toggle('tall', F.clientWidth / F.clientHeight < 1.2);
   buildCmds(); hint(); intro();
 })();

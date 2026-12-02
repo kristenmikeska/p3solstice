@@ -24,8 +24,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
 <!-- Dec 1: Kat's battle revamp art (EQUINOX-ART-TODO 64 / 65) and the demos' shared loader for it (revamp-art.js) -->
-<script src="../../assets/femc/equinox/battle/art/revamp/index.js?v=2"></script>
-<script src="revamp-art.js?v=1"></script>
+<script src="../../assets/femc/equinox/battle/art/revamp/index.js?v=3"></script>
+<script src="revamp-art.js?v=2"></script>
 <style>
 .bg { position: absolute; inset: -2%; background: url(../../assets/femc/bg/eq-well-5.webp) center / cover; filter: brightness(.36) saturate(.7); }
 .solar { position: absolute; z-index: 5; left: 3cqw; bottom: 2cqh; height: 52cqh; width: auto; filter: drop-shadow(0 0 1.5cqh rgba(10, 3, 4, .9)); }
@@ -144,6 +144,10 @@
 @keyframes rmF { 0% { opacity: 0; } 15% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
 /* Dec 1: Kat's revamp art: Solar's big fighter (65B) and, in D, her CRITICAL and WEAK tags (64Q) beside and behind the digits */
 .solbox { width: 30cqw; height: 50cqh; pointer-events: none; }
+/* Dec 1 (late): Kat's damage pops (65D), all BEHIND the digits (z-index under .D-n's 5): the crit's cracked clock with the number
+   on its plain dark middle, the weakness splash blooming off to the left, the hit spark on the Shadow, and now and then a stain */
+.ink-art { position: absolute; z-index: 1; width: auto; max-width: none; pointer-events: none; transform: translate(-50%, -50%) rotate(var(--r)); animation: inkA 6.5s ease-in forwards; }
+@keyframes inkA { 0% { opacity: 0; scale: .5; } 5% { opacity: .92; scale: 1.06; } 10% { scale: 1; } 70% { opacity: .8; } 100% { opacity: 0; } }
 .D-tg.art { width: auto; height: auto; }
 .D-tg.art img { display: block; width: auto; height: 9cqh; filter: drop-shadow(.4cqh .4cqh 0 var(--ink)); }
 .D-tg.wk.art { left: 74%; top: -10cqh; } .D-tg.cr.art { left: -46%; top: -11cqh; }
@@ -156,7 +160,7 @@
   <span class="kick">Equinox · demo 150 · battle</span>
   <h1>Damage <span>numbers</span></h1>
   <p>What a hit, a critical, a weakness, a heal and a miss look like when the number lands. Four looks; D (new) mixes P5's numbers with A's slash and C's ink. Press the buttons under the screen.</p>
-  <p class="nowart"><strong>Now with your art:</strong> Solar is your new big fighter in every look, and in D a critical or a weakness shows your CRITICAL and WEAK tags beside the number (behind it, so the number always reads). The digits, the starburst, the slash and the ink are still drawn: the damage pops (65D) aren't made yet.</p>
+  <p class="nowart"><strong>Now with your art:</strong> Solar is your new big fighter in every look. In D, every hit flashes your hit spark on the Shadow. A critical bursts your cracked clock behind the number, sized so the number sits on its plain dark middle. A weakness throws your red splash off to the left, so the number sits on its quiet right side. Your CRITICAL and WEAK tags sit beside the number. Now and then (a critical, a weakness, or every fourth hit) one of your six ink stains lands off to the side, never on the number, and fades. Everything sits behind the number, so it always reads. The digits and the slash are still drawn.</p>
 </header>
 <main class="wrap">
   <div class="frame" id="F">
@@ -203,6 +207,7 @@
     XA.fighter(bx, 'solar', { face: 'right', alt: 'Solar' });
   }
   function dtag(n, cls, word, drawn) { return XA.ok && XA.hasUI(n) ? '<span class="D-tg ' + cls + ' art">' + XA.uiImg(n, '', word) + '</span>' : '<span class="D-tg ' + cls + '">' + drawn + '<b>' + word + '</b></span>'; }
+  var WEAK_AX = .62; // where the splash's quiet right side starts in its frame (measured off Kat's 65D2)
   var look = 'D', fhp = 100, shp = 62, stains = [], tt;
   var RM = matchMedia('(prefers-reduced-motion: reduce)');
   function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
@@ -216,8 +221,16 @@
     el.classList.remove(c); void el.offsetWidth; el.classList.add(c);
   }
   function bars() { document.getElementById('fh').style.width = fhp + '%'; document.getElementById('sh').style.width = shp + '%'; }
-  function stainAt(x, y, H) {
+  function stainAt(x, y, H, w) {
     if (RM.matches) return;
+    if (look === 'D' && XA.hasFx && XA.hasFx('ink')) { // Kat's stains (65D3): one of six, off to the side, never on the number
+      var side = Math.random() < .5 ? -1 : 1, dx = ((w || H * .2) / 2 + H * (.1 + Math.random() * .08)) * side;
+      var g = document.createElement('img'); g.className = 'ink-art'; g.alt = ''; g.src = XA.fx('ink', rnd(0, 5));
+      g.style.left = (x + dx) + 'px'; g.style.top = (y + H * (Math.random() * .16 - .02)) + 'px'; g.style.height = (13 + Math.random() * 7).toFixed(1) + 'cqh'; g.style.setProperty('--r', rnd(-30, 30) + 'deg');
+      fx.appendChild(g); setTimeout(function () { g.remove(); }, 6600);
+      stains.push(g); if (stains.length > 8) stains.shift().remove();
+      return;
+    }
     var s = add('stain', '', x + rnd(-20, 20), y + H * .05, 7000); s.style.setProperty('--w', (H * (.12 + Math.random() * .08)) + 'px');
     stains.push(s); if (stains.length > 12) stains.shift().remove();
   }
@@ -255,7 +268,19 @@
       add('n A-n ' + kind, tag + (kind === 'miss' ? 'MISS' : (heal ? '+' : '') + v), x, y, 1400);
     } else if (look === 'D') {
       if (kind === 'miss') { add('n C-miss', '<b>miss</b><svg viewBox="0 0 120 20" preserveAspectRatio="none"><path d="M2 12 C20 4, 34 18, 52 9 S86 6, 100 12 S112 14, 118 8"/></svg>', x, y, 1900); return; }
-      if (kind === 'crit') { add('A-sl', '', x, y, 500); add('A-sl x', '', x, y, 500); add('D-star', STAR, x, y, 1400); }
+      // the number's rough width in cqh (D's digits are about .6em wide), to size the pops round it
+      var nW = String(v).length * (kind === 'crit' ? 16 : 12) * .62 + 4;
+      if (!heal && XA.hasFx && XA.hasFx('hit')) XA.fxPlay(fx, 'hit', { x: x + rnd(-4, 4) * p.H / 100, y: y + p.H * .05, h: (kind === 'hit' ? 30 : 38) + 'cqh', ms: 55, z: 1 });
+      if (kind === 'crit') {
+        add('A-sl', '', x, y, 500); add('A-sl x', '', x, y, 500);
+        var cr = window.EQX_REVAMP && EQX_REVAMP.fx && EQX_REVAMP.fx.crit;
+        if (cr && cr.hole && cr.hole[2]) { // size it so the plain dark middle is a little wider than the number
+          var asp = cr.size[0] / cr.size[1], hh = Math.min(78, nW * 1.08 / (2 * cr.hole[2][2] * asp));
+          XA.fxPlay(fx, 'crit', { x: x, y: y, h: hh.toFixed(1) + 'cqh', ms: 80, z: 2 });
+        } else add('D-star', STAR, x, y, 1400);
+      }
+      if (kind === 'weak' && XA.hasFx && XA.hasFx('weak')) // the splash blooms off to the left; the number sits on its quiet right
+        XA.fxPlay(fx, 'weak', { x: x - nW * .45 * p.H / 100, y: y, h: '44cqh', ax: WEAK_AX, ms: 85, z: 2 });
       var tg = kind === 'crit' ? dtag('critical', 'cr', 'Critical', CRITB) : kind === 'weak' ? dtag('weak', 'wk', 'Weak', WEAKB) : '', dd = '';
       /* Dec 1: ink only every so often: crits, weaknesses and every fourth plain hit */
       var ink = !heal && (kind !== 'hit' || (++hits % 4 === 0));
@@ -263,7 +288,7 @@
       add('n D-n ' + kind + (multi ? ' jit' : ''), tg + '<span class="D-ds">' + digits((heal ? '+' : '') + v, kind) + dd + '</span>', x, y, 1900);
       if (heal) { petals(spot(sol, .45, .4)); return; }
       jolt(kind === 'crit' || kind === 'weak');
-      if (ink) setTimeout(function () { stainAt(x, y, p.H); }, 350);
+      if (ink) setTimeout(function () { stainAt(x, y, p.H, nW * p.H / 100); }, 350);
     } else if (look === 'B') {
       var call = kind === 'crit' ? '<span class="call">CRITICAL!</span>' : kind === 'weak' ? '<span class="call">WEAK!</span>' : '';
       var n = add('n B-n ' + kind, '<i class="bu"></i>' + call + '<b>' + (kind === 'miss' ? 'MISS' : (heal ? '+' : '') + v) + '</b>', x, y, 1400);
