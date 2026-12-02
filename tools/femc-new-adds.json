@@ -72165,6 +72165,81 @@
     "assets/femc/equinox/art/umbrella/minji-gust-5.webp": "0d758d5ba7f2044ac180e1c61f0c4759b2a1915f48e76de3f0ebb035c994dbe7"
    },
    "placement": "Equinox art 49D6, One umbrella pair sheet (umbrella-walk.html partner picker); tools/equinox-umbrella.py"
+  },
+  {
+   "batch": 219,
+   "source": "Equinox/eq-menu-sink-open.png",
+   "size": [
+    1122,
+    1402
+   ],
+   "sha256": "f649e8dbb7b3a0dbf6cb5e3372fc734d835ededeac4811a42c3d5a069cf6d935",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/menu/menu-sink-open.webp",
+   "outputs": {
+    "assets/femc/equinox/art/menu/menu-sink-open.webp": "4de5d67361aa2ec47a409f27ed39aca20782741580aefc116f1ccdb63b30c169"
+   },
+   "placement": "Equinox art 67U, Solar eyes open, the P3 menu blink (demo 164 menu-command.html); tools/equinox-menu-art.py"
+  },
+  {
+   "batch": 219,
+   "source": "Equinox/eq-partycard-akihiko.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "b4a3a958c95d8afd2cb9038839cd6883e38f864fe19b7a542a6e1a216256cdae",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/partycard/akihiko.webp",
+   "outputs": {
+    "assets/femc/equinox/art/partycard/akihiko.webp": "1ffd61394c8b1ecb2c6c6b326940028a051e52bb3b02d133a2593dcd1e783255"
+   },
+   "placement": "Equinox art 70I, party card (demo 159 menu-party.html); tools/equinox-menu-art.py"
+  },
+  {
+   "batch": 219,
+   "source": "Equinox/eq-partycard-mitsuru.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "4e61ab22bf02a0d68991a8121936f4bf7eaff244288f8492d504837e4a1c22bf",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/partycard/mitsuru.webp",
+   "outputs": {
+    "assets/femc/equinox/art/partycard/mitsuru.webp": "facbaaaa799c262225d26b46ecc54b8a9d9154c131e380805037c6ac7712a46c"
+   },
+   "placement": "Equinox art 70J, party card (demo 159 menu-party.html); tools/equinox-menu-art.py"
+  },
+  {
+   "batch": 219,
+   "source": "Equinox/eq-partycard-yukari.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "ac070a52b637ad575fb0fda2d89a936e7879bca60e8951ea56abac1a6a254666",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/partycard/yukari.webp",
+   "outputs": {
+    "assets/femc/equinox/art/partycard/yukari.webp": "33c5cff3151a82e6e13f200deb82742715037c0dc5ea494414acf925154e02a1"
+   },
+   "placement": "Equinox art 70K, party card (demo 159 menu-party.html); tools/equinox-menu-art.py"
+  },
+  {
+   "batch": 219,
+   "source": "Equinox/eq-partycard-hyein-1.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "8b132b8f1d8c4f2c7041a7f7d0633617d26ffd38c6ae573679f69194015bafff",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/partycard/hyein-1.webp",
+   "outputs": {
+    "assets/femc/equinox/art/partycard/hyein-1.webp": "6b0e7e03ae82f6eabd22237502f164f20b4cee3d55a531b8be01b7d699cff510"
+   },
+   "placement": "Equinox art 70H, party card (demo 159 menu-party.html); tools/equinox-menu-art.py"
   }
  ],
  "batch1Validation": {

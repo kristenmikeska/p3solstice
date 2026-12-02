@@ -68,6 +68,7 @@ PIECES = {
     'eq-lvup-minji.png': ('levelup', 'one', ['minji'], False),            # 67J4
     'eq-menu-date-plate.png': ('menu', ('rows', 2), ['date-plate', 'date-plate-time'], False),  # 67K
     'eq-menu-sink.png': ('menu', 'one', ['menu-sink'], True),             # 67Q (drawn upright; the page turns it over)
+    'eq-menu-sink-open.png': ('menu', 'one', ['menu-sink-open'], True),  # 67U (the same picture, eyes open: the blink's rest frame)
     'eq-menu-vword.png': ('menu', 'one', ['menu-vword'], False),          # 67T
     'eq-hub-card.png': ('hub', 'one', ['card'], False),                   # 68B
     'eq-hub-pin.png': ('hub', 'one', ['pin'], False),                     # 68C
@@ -78,7 +79,7 @@ PIECES = {
 PANELS = {'eq-menu-underwater.png': ('menu', 'menu-underwater'), 'eq-hub-backdrop.png': ('hub', 'backdrop')}   # 67S, 68A
 OVERLAYS = {'eq-hub-cracks.png': ('hub', 'cracks')}                                                           # 68F
 ANIMS = {'eq-menu-splash.png': ('menu', 'menu-splash')}                                                       # 67R (3 x 2)
-PARTY = ['solar', 'haechan-1', 'haechan-2', 'jungwon', 'minji', 'jihoon-1', 'jihoon-2', 'hanni', 'yunjin', 'hyein', 'akihiko',
+PARTY = ['solar', 'haechan-1', 'haechan-2', 'jungwon', 'minji', 'jihoon-1', 'jihoon-2', 'hanni', 'yunjin', 'hyein', 'hyein-1', 'akihiko',
          'mitsuru', 'yukari', 'junpei', 'aigis', 'shinjiro', 'koromaru', 'ken', 'haechan', 'jihoon']          # 70: eq-partycard-<name>.png
 PC_RES = 0.75
 PATTERNS = {'eq-menu-pattern.png': 'pattern', 'eq-menu-pattern-2.png': 'pattern-2'}   # 67D (two takes)
