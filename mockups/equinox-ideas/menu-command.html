@@ -231,6 +231,7 @@
 .toast.on { opacity: 1; transform: translate(-50%, 0) rotate(-3deg); }
 .notes ol { margin: 0 0 12px; padding-left: 22px; } .notes ol li { margin: 0 0 6px; padding: 0; background: none; border: 0; }
 @media (prefers-reduced-motion: reduce) { .p3 .bubs i, .p3 .deep .caus, .p3 .sink .bob, .w.on .in { animation: none; } }
+[data-pat] { display: none !important; }
 </style>
 </head>
 <body>
@@ -242,7 +243,7 @@
   <p class="nowart"><strong>Your art in it:</strong> Solar's black-and-white portrait, the glove, the clock-hand backdrop (two takes, plus a drawn third), all nine entry words and the big MENU, the Well shaft picture. <strong>Drawn here for now</strong> (marked on screen): Solar from behind, the red slash, the tags, Solar sinking (her portrait turned upside down and recoloured, so her eyes are open for now), the red splash and the bubbles. The new prompts are in the art list below.</p>
 </header>
 <main class="wrap">
-  <div class="frame" id="F" data-look="p5" tabindex="0" aria-label="The menu. Arrow keys choose, Enter opens, Esc closes the menu.">
+  <div class="frame" id="F" data-look="p3" tabindex="0" aria-label="The menu. Arrow keys choose, Enter opens, Esc closes the menu.">
     <div class="look x" aria-hidden="true"><div class="realwrap" data-real></div></div>
 
     <div class="look p5" aria-hidden="true"><div class="rig">
@@ -283,10 +284,10 @@
     <i class="vig"></i><i class="grain"></i>
   </div>
   <div class="ctrl" id="looks"><span class="lbl">Show</span>
-    <button type="button" data-l="p5" aria-pressed="true">P5</button><button type="button" data-l="p3" aria-pressed="false">P3</button><button type="button" data-l="x" aria-pressed="false">In the game</button></div>
+    <button type="button" data-l="p3" aria-pressed="true">P3 (picked)</button><button type="button" data-l="p5" aria-pressed="false" hidden>P5</button><button type="button" data-l="x" aria-pressed="false">In the game</button></div>
   <div class="ctrl" id="time"><span class="lbl">When</span><button type="button" data-t="day" aria-pressed="true">Evening</button><button type="button" data-t="dark" aria-pressed="false">Dark Hour</button>
     <span class="lbl" style="margin-left:12px">Menu</span><button type="button" data-oc="1">Close / open</button><button type="button" data-again="1">Play again</button>
-    <span class="lbl" style="margin-left:12px">P5 panel</span><button type="button" data-pat="pattern" aria-pressed="true">1</button><button type="button" data-pat="pattern-2" aria-pressed="false">2</button><button type="button" data-pat="gothic" aria-pressed="false">3 (drawn)</button></div>
+    <span class="lbl" style="margin-left:12px" hidden>P5 panel</span><button type="button" data-pat="pattern" aria-pressed="true">1</button><button type="button" data-pat="pattern-2" aria-pressed="false">2</button><button type="button" data-pat="gothic" aria-pressed="false">3 (drawn)</button></div>
 </main>
 <section class="notes">
   <div>
@@ -329,7 +330,7 @@
     ['wardrobe', 'Wardrobe', 'Change your look · the Boutique has new ones'], ['links', 'Links', 'Your bonds and what they’ve taught you'],
     ['status', 'Status', 'Social stats and the days ahead'], ['journal', 'Records', 'Requests, memories, replays, the Index and tips']
   ];
-  var sel = 0, tt, look = 'p5';
+  var sel = 0, tt, look = 'p3';
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* Layouts in design units (u) from the frame's centre. wide = 16:9 (178 x 100 u), tall = the phone's 3:4 (133 x 178 u).
