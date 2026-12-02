@@ -172,7 +172,7 @@
   animation: rise var(--bd) var(--bl) linear infinite; }
 @keyframes rise { 0% { transform: translate(0, 0); opacity: 0; } 8% { opacity: 1; } 50% { transform: translate(calc(var(--bw) * var(--u)), -60cqh); } 100% { transform: translate(0, -118cqh); opacity: .2; } }
 /* the vertical MENU down the left edge */
-.p3 .vmenu { position: absolute; z-index: 6; left: calc(50cqw + var(--vx) * var(--u)); top: 50%; writing-mode: vertical-rl; transform: translateY(-50%) rotate(180deg);
+.p3 .vmenu { position: absolute; z-index: 4; /* Dec 2 (Kat): the giant MENU sits behind Solar (she's z 5) */ left: calc(50cqw + var(--vx) * var(--u)); top: 50%; writing-mode: vertical-rl; transform: translateY(-50%) rotate(180deg);
   font: 400 calc(var(--vs) * var(--u))/.8 Anton, Impact, sans-serif; letter-spacing: -.02em; color: var(--ink); text-shadow: calc(-.9 * var(--u)) calc(.9 * var(--u)) 0 #4a3537; pointer-events: none; white-space: nowrap; }
 /* Solar sinking, upside down (stand-in: her black-and-white portrait recoloured bone and red) */
 .p3 .sink { z-index: 5; width: calc(var(--sh) * var(--sa) * var(--u)); height: calc(var(--sh) * var(--u)); margin-left: calc(var(--sh) * var(--sa) * -.5 * var(--u)); margin-top: calc(var(--sh) * -.5 * var(--u)); pointer-events: none; }
@@ -223,7 +223,7 @@
 @keyframes drain { to { translate: 0 110cqh; } }
 .frame.closing .p3 .wal, .frame.closing .p3 .tip3 { opacity: 0; transition: opacity .2s; }
 .frame.shut .p3 .rig > :not(.world):not(.hint) { opacity: 0; visibility: hidden; pointer-events: none; }
-.p3 .plist { position: absolute; inset: 0; z-index: 4; pointer-events: none; } /* Dec 2 (Kat): the list sits behind Solar (she's z 5) */ .p3 .plist .pw { pointer-events: auto; }
+.p3 .plist { position: absolute; inset: 0; z-index: 6; pointer-events: none; } .p3 .plist .pw { pointer-events: auto; }
 
 /* shared: closed hint, toast */
 .hint { position: absolute; z-index: 9; left: 4cqw; top: 50%; transform: translateY(-50%); opacity: 0; pointer-events: none; transition: opacity .3s; }
@@ -254,7 +254,7 @@
 .p3 .sink.art .still { -webkit-mask: linear-gradient(#000, #000), var(--hairm) 0 0 / 100% 100% no-repeat; -webkit-mask-composite: xor; mask: linear-gradient(#000, #000), var(--hairm) 0 0 / 100% 100% no-repeat; mask-composite: exclude; }
 .p3 .sink { --hairm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='2.5'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath d='M-5 -5H37L34 12L30 30L27 55L20 76L-5 80Z'/%3E%3Cpath d='M63 -5H105V74H86L78 52L73 34L67 16Z'/%3E%3Cpath d='M37 -5H63L62 5H38Z'/%3E%3C/g%3E%3C/svg%3E"); }
 /* Kat's eight drawn frames (Dec 2): one shows at a time, cross-fading; they replace the code-made hair sway and blink */
-.p3 .sink .fr { opacity: 0; transition: opacity .16s linear; }
+.p3 .sink .fr { opacity: 0; transition: opacity .12s linear; }
 .p3 .sink .fr.on { opacity: 1; }
 .p3 .sink.frames .still, .p3 .sink.frames .wave, .p3 .sink.frames .blink { display: none !important; }
 /* 67U: the blink. The closed-eyes picture sits over the open one, shown only round her eyes, flicking on for a moment
@@ -391,14 +391,14 @@
       col: [-36, -22, 5.4, 3.2], st: [2, 6, -1, -4, 3, -6, 0, 4, -3], menu: [-40, 29.5, 8.5], tip: [-36, 42.5], yen: [-86, 38],
       tags: { quote: [33, -46, 3.4, -4], team: [52, -31.5, 2.4, 3], main: [40, -24, 3.6, -3], date: [64, -8, 5.4, -6] },
       slash: ['M44 -30 L8 22 L36 20', 'M50 -36 L14 18'],
-      sink: [-27, -38, 205, 194], sinkF: [-21, -38, 215, 194], v: [-92, 50], list: [33, -30, 7, 8.6], zig: [0, 9, 3.6, -1.8, 7.2, 1.8, 5.4, -3.6, 3.6] // Dec 2: zoomed in like Kat's P3R cap
+      sink: [-27, -38, 205, 194], sinkF: [-21, -38, 215, 194], v: [-92, 50], list: [2, -30, 7, 8.6], zig: [0, 9, 3.6, -1.8, 7.2, 1.8, 5.4, -3.6, 3.6] // Dec 2: zoomed in like Kat's P3R cap
     },
     tall: {
       glove: [-62, -64, 60], eye: [16, -48], fh: 120, sil: [-14, -78, 70], pa: 4, pb: 36, bd: [30, -2],
       col: [-33, -38, 5.9, 3.3], st: [2, 6, -1, -4, 3, -6, 0, 4, -3], menu: [-52, 16, 9], tip: [-50, 30], yen: [-62, 72],
       tags: { quote: [4, 40, 4, -4], team: [30, 52, 2.8, 3], main: [8, 59, 4, -3], date: [40, 66, 6, -6] },
       slash: ['M44 -78 L10 -36 L38 -38', 'M50 -84 L16 -40'],
-      sink: [-22, -60, 190, 194], sinkF: [-6, -48, 190, 194], v: [-62, 56], list: [25, 20, 6, 6.8], zig: [0, 8, 3, -1.5, 6, 1.5, 4.5, -3, 3]
+      sink: [-22, -60, 190, 194], sinkF: [-6, -48, 190, 194], v: [-62, 56], list: [-14, -30, 8, 7.6], zig: [0, 8, 3, -1.5, 6, 1.5, 4.5, -3, 3]
     }
   };
 
@@ -613,21 +613,16 @@
     if (reduce || look === 'x') return;
     F.classList.add('play'); clearTimeout(playT); playT = setTimeout(function () { F.classList.remove('play'); }, 2200);
   }
-  /* Kat's eight frames (Dec 2), 0-based: 0 closed, 1 fluttering, 2 closed, 3 half open, 4 open, 5 nearly shut, 6 open, 7 half open.
-     On opening they play in her order once (she wakes as she sinks), then she drifts on the open and half-open ones, her hair
-     moving with every frame, and blinks now and then (nearly shut, shut, nearly shut). Each frame cross-fades into the next. */
-  var frT, frI = 0, IDLE = [4, 6, 7, 3, 7, 6], BLINK = [5, 2, 1];
+  /* Kat's eight frames (Dec 2): they loop in her order, 1 to 8 and round again, the whole time the menu is open (her hair
+     floating, her eyes closing and opening), each one cross-fading into the next. */
+  var frT;
   function frames() {
     var fr = F.querySelectorAll('.p3 .sink .fr'); if (!fr.length) return;
     clearTimeout(frT);
     var show = function (k) { fr.forEach(function (im, j) { im.classList.toggle('on', j === k); }); };
     if (reduce) { show(4); return; }
-    var q = [0, 1, 2, 3, 4, 5, 6, 7], n = 0;
-    (function step() {
-      if (!q.length) { q = IDLE.slice(); if (++n % 2 === 0) q = q.slice(0, 3).concat(BLINK, q.slice(3)); }
-      var k = q.shift(); show(k);
-      frT = setTimeout(step, BLINK.indexOf(k) >= 0 && n ? 110 : 520);
-    })();
+    var k = 0;
+    (function step() { show(k); k = (k + 1) % fr.length; frT = setTimeout(step, 300); })();
   }
   function endClose() { clearTimeout(closeT); F.classList.remove('closing'); tearAnims.forEach(function (a) { a.cancel(); }); tearAnims = []; }
   function openMenu() { if (!F.classList.contains('shut')) return; endClose(); F.classList.remove('shut'); play(); }
