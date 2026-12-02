@@ -70,6 +70,7 @@ PIECES = {
     'eq-menu-sink.png': ('menu', 'one', ['menu-sink'], True),             # 67Q (drawn upright; the page turns it over)
     'eq-menu-sink-open.png': ('menu', 'one', ['menu-sink-open'], True),  # 67U (the same picture, eyes open: the blink's rest frame)
     'eq-menu-vword.png': ('menu', 'one', ['menu-vword'], False),          # 67T
+    'menu-red.png': ('menu', 'one', ['menu-vword-red'], False),           # Dec 2: Kat's red take on the vertical MENU (to compare)
     'eq-hub-card.png': ('hub', 'one', ['card'], False),                   # 68B
     'eq-hub-pin.png': ('hub', 'one', ['pin'], False),                     # 68C
     'eq-hub-solar.png': ('hub', 'one', ['solar'], False),                 # 68D

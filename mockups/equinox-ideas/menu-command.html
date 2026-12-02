@@ -341,6 +341,7 @@
     <button type="button" data-l="p3" aria-pressed="true">P3 (picked)</button><button type="button" data-l="p5" aria-pressed="false" hidden>P5</button><button type="button" data-l="x" aria-pressed="false">In the game</button></div>
   <div class="ctrl" id="time"><span class="lbl">When</span><button type="button" data-t="day" aria-pressed="true">Evening</button><button type="button" data-t="dark" aria-pressed="false">Dark Hour</button>
     <span class="lbl" style="margin-left:12px">Menu</span><button type="button" data-oc="1">Close / open</button><button type="button" data-again="1">Play again</button>
+    <span class="lbl" style="margin-left:12px">MENU</span><button type="button" id="vred" aria-pressed="true">Red</button>
     <span class="lbl" style="margin-left:12px">Blend</span><button type="button" id="blend" aria-pressed="true">Into the water</button>
     <span class="lbl" style="margin-left:12px" hidden>P5 panel</span><button type="button" data-pat="pattern" aria-pressed="true">1</button><button type="button" data-pat="pattern-2" aria-pressed="false">2</button><button type="button" data-pat="gothic" aria-pressed="false">3 (drawn)</button></div>
 </main>
@@ -377,7 +378,7 @@
     <p class="ask"><strong>Questions for Kat:</strong> 1. P5 or P3 (or one for the field, one for the Dark Hour)? 2. Is the P5 opening the right speed? 3. In P5, keep panel 1, 2, or ask for the busier 67O? 4. The tag line "Hold on. / Don't let go": keep, or something else?</p>
   </div>
 </section>
-<script src="../../assets/femc/equinox/art/menu/index.js?v=4"></script>
+<script src="../../assets/femc/equinox/art/menu/index.js?v=5"></script>
 <script>
 (function () {
   var F = document.getElementById('F'), P = '../../assets/femc/portraits/';
@@ -1188,8 +1189,13 @@
 
   // Dec 2: Blend (her into the water, P3R style) on by default; the button compares it with her own colours
   F.classList.add('blend');
+  // Dec 2: Kat's red MENU (menu-red.png) to compare with the dark one; red shows first when it's cut
+  var vred = document.getElementById('vred'), vimg = function () { return F.querySelector('.p3 .vmenu img'); };
+  function setV(red) { var im = vimg(); if (!im) return; im.src = AP + (red ? 'menu-vword-red' : 'menu-vword') + '.webp' + AV; vred.setAttribute('aria-pressed', red); vred.textContent = red ? 'Red' : 'Dark'; }
+  vred.addEventListener('click', function () { setV(vred.textContent !== 'Red'); });
   document.getElementById('blend').addEventListener('click', function () { var on = F.classList.toggle('blend'); this.setAttribute('aria-pressed', on); this.textContent = on ? 'Into the water' : 'Her own colours'; });
   fill(); paint(); play();
+  if (AM['menu-vword-red']) setV(true); else vred.hidden = true; // after fill(), which puts the MENU picture in
 })();
 </script>
 </body>
