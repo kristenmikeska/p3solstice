@@ -252,8 +252,10 @@
 /* Dec 2 (Kat: bigger words, room for the grey line): bars a bit taller, words bigger, the grey line with air under the word */
 .a .plate, .a .plate.on { aspect-ratio: 1898 / 480; background-size: 100% 100%; }
 .a .plate .pt b { font-size: 4.6cqh; }
+.a .plate .pt { rotate: -4.5deg; } /* the dark band climbs 4.5° across the (now taller) bar: the words follow it */
 .a .plate .pt small { font-size: 1.85cqh; }
 .a .plate.on .pt small { max-height: 2.8cqh; margin-top: .9cqh; }
+.a .plates { gap: 0; } .a .plate + .plate { margin-top: -3cqh; } .a .plate.on { transform: translateX(-1.2cqw) scale(1.02); } /* no big grow, so the chosen bar doesn't climb onto its neighbours */ /* the bar art is a third see-through edge: pull the bars together so the dark bands sit close */
 /* Dec 2: Kat's layout editor for A (like the Boutique's): move, resize, turn and layer every piece. Each piece gets the
    individual translate / rotate / scale properties (they stack before its own transform), in cqw / cqh so it holds on any size. */
 .a .cc::before { translate: var(--pin-x, 0) var(--pin-y, 0); rotate: var(--pin-r, 0deg); scale: var(--pin-s, 1); }
@@ -575,7 +577,7 @@
    s size, r turn in degrees, z layer. LAYOUT is the one Kat sent (baked in); her browser's saved copy wins while she edits.
    Copy for Claude gives the JSON to paste back here. */
 (function () {
-  var LAYOUT = {"solar":{"x":-2.72,"y":32.22,"s":1.806,"r":0},"plates":{"x":-0.62,"y":-0.97,"s":1,"r":0},"top":{"x":1.75,"y":-1.43,"s":1.151,"r":0},"word":{"x":2.88,"y":0.37,"s":1.372,"r":0},"sub":{"x":-2.41,"y":1.77,"s":1,"r":0}}; // Kat, Dec 2
+  var LAYOUT = {"solar":{"x":-2.72,"y":32.22,"s":1.806,"r":0},"plates":{"x":-0.62,"y":-0.97,"s":0.839,"r":0},"top":{"x":1.75,"y":-1.43,"s":1.151,"r":0},"word":{"x":2.88,"y":0.37,"s":1.372,"r":0},"sub":{"x":-2.41,"y":1.77,"s":1,"r":0},"words":{"x":0,"y":0,"s":1.02,"r":0}}; // Kat, Dec 2
   var KEY = 'kg-eqx-hub162-layout';
   var F = document.getElementById('F'), A = F.querySelector('.look.a'), ED = document.getElementById('ed');
   var PIECES = [
@@ -605,7 +607,7 @@
     }
     (all[id] || [n]).forEach(function (n) {
       n.style.translate = v && (v.x || v.y) ? v.x + 'cqw ' + v.y + 'cqh' : '';
-      if (id === 'words') n.style.rotate = 'calc(-3.2deg + ' + (v ? v.r : 0) + 'deg)'; else n.style.rotate = v && v.r ? v.r + 'deg' : '';
+      if (id === 'words') n.style.rotate = 'calc(-4.5deg + ' + (v ? v.r : 0) + 'deg)'; else n.style.rotate = v && v.r ? v.r + 'deg' : '';
       n.style.scale = v && v.s !== 1 ? String(v.s) : '';
       n.style.zIndex = v && v.z != null ? v.z : '';
     });
