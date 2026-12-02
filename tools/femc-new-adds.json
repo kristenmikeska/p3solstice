@@ -68097,14 +68097,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/haechan/attack-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/haechan/attack-0.webp": "7ef90e3a689f99da92935dbd44a31300e783867f734e630295f2d34f24053948",
-    "assets/femc/equinox/battle/art/revamp/fighters/haechan/attack-1.webp": "710fee3bca7989500fd7c4583c6d255e114591be87c1e6a9df3663992d35b1c9",
-    "assets/femc/equinox/battle/art/revamp/fighters/haechan/attack-2.webp": "1be6cb727bfae2a671f00959bdd8926983fbbfd92b6ee9193e1380b97ee9807c",
-    "assets/femc/equinox/battle/art/revamp/fighters/haechan/attack-3.webp": "fce7d976caeb61ffbcfd73f106c140db6147726263bbe7a2b8f98a08cfc4495c",
-    "assets/femc/equinox/battle/art/revamp/fighters/haechan/attack-4.webp": "b6dd4290bf9eee0e95b031a5d92163216c2478caad0d38879d91ca41f1da6981",
-    "assets/femc/equinox/battle/art/revamp/fighters/haechan/attack-5.webp": "d02ac80a56d41d22807a44ed216780262ec6b6db270bbb6a400c4215a72730bc"
+    "assets/femc/equinox/battle/art/revamp/fighters/haechan/attack-0.webp": "2918e43384af58738bc4e2e08c77bccfac4e5c71ad3c9f6fd67a8d2ceb3e8c71",
+    "assets/femc/equinox/battle/art/revamp/fighters/haechan/attack-1.webp": "c9492152d38ebc5c3bf1f8c6ea8706a7274f024c24fc2ec01705a626d071f7d0",
+    "assets/femc/equinox/battle/art/revamp/fighters/haechan/attack-2.webp": "66f62c0431ec1c057ad0aab130de7f7fb7b4458f6cc8a8a96edd506a9b619d7f",
+    "assets/femc/equinox/battle/art/revamp/fighters/haechan/attack-3.webp": "0c57d6c0ba06fc20c71d800f994096c51045295aca9e77e1ed8f28c7f0a3a9c2",
+    "assets/femc/equinox/battle/art/revamp/fighters/haechan/attack-4.webp": "4f199e314c62bba2a48886cf587616e22b47480d787280b90f142d45251055fc",
+    "assets/femc/equinox/battle/art/revamp/fighters/haechan/attack-5.webp": "a027e54848f518f0b6ef94dac4e19c09bf10351591477e2bfdd5f852812e93e5"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68117,14 +68117,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/haechan/commands-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/haechan/commands-0.webp": "f6d2f16489b87e87ce874cec5673d1a81adfbea3ec2c44e5db41b564511a140e",
-    "assets/femc/equinox/battle/art/revamp/fighters/haechan/commands-1.webp": "e4ade40601cc1aeae6933dcd9e52d2110a2689c8e28eedf9feab58192d1163a0",
-    "assets/femc/equinox/battle/art/revamp/fighters/haechan/commands-2.webp": "87c8072e87a63dac01a2b5a243e126ad2af6adc51ba058e0d3be5a872d4e5109",
-    "assets/femc/equinox/battle/art/revamp/fighters/haechan/commands-3.webp": "65ebe6a40a8c176f2e9e3ffb28f2663fbb95d7a93412f52b5935e1f7b13592a4",
-    "assets/femc/equinox/battle/art/revamp/fighters/haechan/commands-4.webp": "7da4063cdf490e7ae984d04692fce888e71f5c8fbc0a7c836a2d36fe6cafe70a",
-    "assets/femc/equinox/battle/art/revamp/fighters/haechan/commands-5.webp": "e0004f1ed3e4764070d0d61d3af7737a5ee3b09693237593108ae2d25c34647b"
+    "assets/femc/equinox/battle/art/revamp/fighters/haechan/commands-0.webp": "179039e9754807ca6c75e68ce5cace0025a3556a57904f1b6bf1f4dc609ca1f9",
+    "assets/femc/equinox/battle/art/revamp/fighters/haechan/commands-1.webp": "2d78ef93cebd530fd3023e36bee8bf0f057a8c93560721ab0240007e97f08fe5",
+    "assets/femc/equinox/battle/art/revamp/fighters/haechan/commands-2.webp": "9f39f0fb01f16f4c41b6bb8b19581f9ba2b5c72ca1d9a8b202505e293519f41c",
+    "assets/femc/equinox/battle/art/revamp/fighters/haechan/commands-3.webp": "27a3bfe373a4dfb5d28cbb3b95c7d1d5ca4f8dd25ce7182e0b3589207fe70b64",
+    "assets/femc/equinox/battle/art/revamp/fighters/haechan/commands-4.webp": "68a96ed5b802859931d83a0ee6cff6081866673cc6c67a14aadf9a41dd6206a6",
+    "assets/femc/equinox/battle/art/revamp/fighters/haechan/commands-5.webp": "0ee321fa4cd6285191953b1c86a783c85f078eeb6aabe79cba6406ad344b16ae"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68137,14 +68137,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/haechan/hurt-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/haechan/hurt-0.webp": "e6e8cb24641c1e5f6495c61f74441fe2f1189de31f6c979b457720baf0599268",
-    "assets/femc/equinox/battle/art/revamp/fighters/haechan/hurt-1.webp": "2ac0bc1ab2ffd4435b02ff4b8e1f750e33512bae7c3e1d3cff8444c9aceb315d",
-    "assets/femc/equinox/battle/art/revamp/fighters/haechan/hurt-2.webp": "e555ef44a79aa61424a8afcd4a2bfdb427a7327c85c5625b19ddeda57569b83f",
-    "assets/femc/equinox/battle/art/revamp/fighters/haechan/hurt-3.webp": "95f0fa9543158c2a1d7317ff0ef225b0a869761afa43bb76c191693110461ee4",
-    "assets/femc/equinox/battle/art/revamp/fighters/haechan/hurt-4.webp": "a93f5d08b1256f3a71fed0914348e2ff6e9bb11187a1ae2a139ffa3c9d84b4cb",
-    "assets/femc/equinox/battle/art/revamp/fighters/haechan/hurt-5.webp": "c1b1e1fd5f68de7b0d317852445d47c5b3b8c98db42b6589adfc89caa7b1313b"
+    "assets/femc/equinox/battle/art/revamp/fighters/haechan/hurt-0.webp": "357a65c654783e3c0531bc636110609905048779ed5b8e5f7c6872d7ba2913f5",
+    "assets/femc/equinox/battle/art/revamp/fighters/haechan/hurt-1.webp": "dfadd5dfca9f1d9871c6e7d04e036867dc073a1360a14a961848e63f5bae0c9e",
+    "assets/femc/equinox/battle/art/revamp/fighters/haechan/hurt-2.webp": "906078b4f11b564400b246528fbac281eba49a54d2ed13d2658c618dcbfdf67a",
+    "assets/femc/equinox/battle/art/revamp/fighters/haechan/hurt-3.webp": "792e16ecc3d35a0e532bd61508e66c925b1ab07c6a11f3c200f2e540c75a35b5",
+    "assets/femc/equinox/battle/art/revamp/fighters/haechan/hurt-4.webp": "0f41fc5d0d20bd2e9dfd85cf5621fcfeb4c4942b012c39dc2513f621f8d9a06d",
+    "assets/femc/equinox/battle/art/revamp/fighters/haechan/hurt-5.webp": "5d0fa340c627473da742dfd448515bdc1b2db34e86bbc2365a17ef0afa188e20"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68157,14 +68157,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/haechan/idle-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/haechan/idle-0.webp": "73dbb5f5e633ac21ecc5249e020d9d2d619838d5f03bd05d9765b66fa99a9ad8",
-    "assets/femc/equinox/battle/art/revamp/fighters/haechan/idle-1.webp": "a50a8811f1cf256f7c693e5293e19b2b79c1ac3135cf2da56efbffb91b39a98b",
-    "assets/femc/equinox/battle/art/revamp/fighters/haechan/idle-2.webp": "9ddaf51ca54cde105678fa5ca64b092b30f794a99f3768bd1fe207f3401e6508",
-    "assets/femc/equinox/battle/art/revamp/fighters/haechan/idle-3.webp": "ba4260861f2c2e40088d0bebfc8907de8c379c5decc80369fbc1e9812a0dffa0",
-    "assets/femc/equinox/battle/art/revamp/fighters/haechan/idle-4.webp": "09a5a31b824783a3b5390163f12f49fca7824653ced82c1eceb6c9ce91feba75",
-    "assets/femc/equinox/battle/art/revamp/fighters/haechan/idle-5.webp": "9499a45d7f8aa34ed439d3494c4e9545d7423deb413dd9a4b2b1ba7297020c2c"
+    "assets/femc/equinox/battle/art/revamp/fighters/haechan/idle-0.webp": "08ecde237843e04c012bd8c064c3e409ba72ff40b0d1b6aedcd3f35626f906e7",
+    "assets/femc/equinox/battle/art/revamp/fighters/haechan/idle-1.webp": "5c37f14840b3dedb74639c6d7bbb9667621516ed9f527d37fe4a47e6390cc599",
+    "assets/femc/equinox/battle/art/revamp/fighters/haechan/idle-2.webp": "62e6c34900e1d961afdb3f48653a81fed0a362cdad515df6e6251945bffa8b3c",
+    "assets/femc/equinox/battle/art/revamp/fighters/haechan/idle-3.webp": "abd466370f49e053c1475a4bea2e30c2a43c68d119191f5434e71362fe472eba",
+    "assets/femc/equinox/battle/art/revamp/fighters/haechan/idle-4.webp": "f1f56b52375a165ed3d86c733757a2073a35021ff8c4fe08ae51fbcc727e984a",
+    "assets/femc/equinox/battle/art/revamp/fighters/haechan/idle-5.webp": "528657a82792eb480461e51fe21bf76f86ea610fe2d32c6bd1f7925c7bc32d91"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68177,14 +68177,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/haechan/moves-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/haechan/moves-0.webp": "4b63bc7265699d8f595b913c99b56549dc77ded38d3faeb35cbf3d6468aa5b90",
-    "assets/femc/equinox/battle/art/revamp/fighters/haechan/moves-1.webp": "c2e03c72c45bc1037953ca60134c918e076f91a5e5584ce657916ce8227e139d",
-    "assets/femc/equinox/battle/art/revamp/fighters/haechan/moves-2.webp": "6e835baa8f629e96da429211be5e51b9fcb81825602f59a48ea382225dc16aa5",
-    "assets/femc/equinox/battle/art/revamp/fighters/haechan/moves-3.webp": "400b1aed37ba0a7841b57843bde14be47ecf31d36f584c29767beeb914f68f4b",
-    "assets/femc/equinox/battle/art/revamp/fighters/haechan/moves-4.webp": "1cf24d0dbc913b4af4874e35ce4921e49e4b2303d2772d0bda57ccda35c4d5a8",
-    "assets/femc/equinox/battle/art/revamp/fighters/haechan/moves-5.webp": "f8b88596b7aa5cc0f4a8e2ee4f233609757059a37570586ff0bdd286631693fe"
+    "assets/femc/equinox/battle/art/revamp/fighters/haechan/moves-0.webp": "bbea2ab33e9bfb8281c21d5b0e1066b9a8036c0657bcd7d7797b3634001f4068",
+    "assets/femc/equinox/battle/art/revamp/fighters/haechan/moves-1.webp": "9f39db520d0e8f15d8a99e7649a237ec6be9c617ee779206956dbd9a309663d6",
+    "assets/femc/equinox/battle/art/revamp/fighters/haechan/moves-2.webp": "87ba62baa0afcfd8de29b2a0c1d18b50a893db5805ebf876141b0ff81ff1abc5",
+    "assets/femc/equinox/battle/art/revamp/fighters/haechan/moves-3.webp": "da86586481d316bf47811ddddbd13bdab268daa47fae25b4851599ce6884dbbd",
+    "assets/femc/equinox/battle/art/revamp/fighters/haechan/moves-4.webp": "2eb73f779fb24f3bc6cf9d5e5969163ed3fb6de201237ca396d7b89c0c2afb0a",
+    "assets/femc/equinox/battle/art/revamp/fighters/haechan/moves-5.webp": "32fbc1c2d2a5cb5d3962bd6ed807df821fd91bb3feb0d581b0c5593d4e2357fa"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68197,14 +68197,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/haechan/persona-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/haechan/persona-0.webp": "61deaf8d1b6b6e88a409393ecb759c36306dd4ca2237b1b440d4201ea9cb90a5",
-    "assets/femc/equinox/battle/art/revamp/fighters/haechan/persona-1.webp": "12078fa6e257d05b921eb9c508df626bbf380027ee370d45c9df43bb4c1841f6",
-    "assets/femc/equinox/battle/art/revamp/fighters/haechan/persona-2.webp": "31d55543e4413c249f7a22916208bae8c0d502edf3c86d527e03ae5463f83043",
-    "assets/femc/equinox/battle/art/revamp/fighters/haechan/persona-3.webp": "c559faba89a7c9ecfc9e1de125766678c08cbfc136cd2454068c3dd707e73c51",
-    "assets/femc/equinox/battle/art/revamp/fighters/haechan/persona-4.webp": "f1fc58798b63e2d056ed934431281b1e35db3b4d87e349f2fe122b6ee7857ce8",
-    "assets/femc/equinox/battle/art/revamp/fighters/haechan/persona-5.webp": "eb4c75fedb1f5185647ee1697797893024473e89800738ab7ba2a7731f4743fa"
+    "assets/femc/equinox/battle/art/revamp/fighters/haechan/persona-0.webp": "f0aeb6a7cab63eb217c23ec06cb9ece901e72c70b77bbb8128957d31db5891e6",
+    "assets/femc/equinox/battle/art/revamp/fighters/haechan/persona-1.webp": "9bb43fdf07f0f4235d5baedfa667ae0064a1c4b90d848e6290eae5005bd715ed",
+    "assets/femc/equinox/battle/art/revamp/fighters/haechan/persona-2.webp": "775ca2177df978007ea2cd7861bb5a12918ed367456e0b50eb95a2d2d0309c87",
+    "assets/femc/equinox/battle/art/revamp/fighters/haechan/persona-3.webp": "6d197eabd61744681d450074f9510670bffd52329742a6cd5c1a4f74c96c71b1",
+    "assets/femc/equinox/battle/art/revamp/fighters/haechan/persona-4.webp": "a126236769dfc5fc2d9e9d328b49afffb93ebed86fd0643b583fe454fdb841e7",
+    "assets/femc/equinox/battle/art/revamp/fighters/haechan/persona-5.webp": "76b1241f8bf41dd5b11cf5c9396a0d0d64c4d17f6caed0d37821c92377c89c41"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68217,14 +68217,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/hanni/attack-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/hanni/attack-0.webp": "b0cadcf6c051e78146a394010a5ccb38900cf3cfc6a7f000b7ca56c154d5ddf4",
-    "assets/femc/equinox/battle/art/revamp/fighters/hanni/attack-1.webp": "fe30009474ab721933113cde2c8e4451b0b90940f21d58a1fb8bbb57f2a9c36c",
-    "assets/femc/equinox/battle/art/revamp/fighters/hanni/attack-2.webp": "5aff5989745c5ce0cd1842f603e3781d4de90dbb1b3daac7a432c8dcf7eb4d99",
-    "assets/femc/equinox/battle/art/revamp/fighters/hanni/attack-3.webp": "73f0040f3cba2d5bf4d90ffe77cdeb16265391359aeccd364d0e70a8852d1a00",
-    "assets/femc/equinox/battle/art/revamp/fighters/hanni/attack-4.webp": "4cf8763aebf16cc75d2247543f4a5c5ba93bb86e7e2efaf2adb2063d0c8e4ec1",
-    "assets/femc/equinox/battle/art/revamp/fighters/hanni/attack-5.webp": "be8e190ec7248397a321232d47d591482c0de5f04ea8163fb0b31b8a313e6475"
+    "assets/femc/equinox/battle/art/revamp/fighters/hanni/attack-0.webp": "19923bac2b28c84937ea3dfad74f3e5a4086e36295a17b6d52efa697ed3ac03d",
+    "assets/femc/equinox/battle/art/revamp/fighters/hanni/attack-1.webp": "c4bdac3643085e710e94a7722039f1bb9f1aa76d029087f096d8b7d2200270d5",
+    "assets/femc/equinox/battle/art/revamp/fighters/hanni/attack-2.webp": "f8b92d54a55c8910e4c3ab058a2ede3c8b77a89538b1e3f7057f99d875e11f35",
+    "assets/femc/equinox/battle/art/revamp/fighters/hanni/attack-3.webp": "80587e5194eb5b8c73809c0474f6bddfd0c6fd73eb8a6e299307c02e4d481308",
+    "assets/femc/equinox/battle/art/revamp/fighters/hanni/attack-4.webp": "a74933e69eef65d7dbf836edecaa70718b7e0414d0ac6a39cb28678e8aea4544",
+    "assets/femc/equinox/battle/art/revamp/fighters/hanni/attack-5.webp": "59ffb6124ac57d08c7b285c9b6573eea9e1ffbe26f177364391a15c55529ae43"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68237,14 +68237,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/hanni/commands-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/hanni/commands-0.webp": "f5745f9f064eb69bcead3184df321b577d7271e7f5fd98962adf5f3023706a26",
-    "assets/femc/equinox/battle/art/revamp/fighters/hanni/commands-1.webp": "2c80aff167bcd6ec412342008ca495f7b838caa54f7e979a338fc24d5709b022",
-    "assets/femc/equinox/battle/art/revamp/fighters/hanni/commands-2.webp": "f112ae2b0a5bd0d55066a884685bae8aad7234e02b2648399e73249e1aa0b05c",
-    "assets/femc/equinox/battle/art/revamp/fighters/hanni/commands-3.webp": "fdc6f80c4af32c4aed3cc2baa222f4ae794c25d84db82e03a26ca778c7d4b682",
-    "assets/femc/equinox/battle/art/revamp/fighters/hanni/commands-4.webp": "92febdf2aa8a22f420faf8fe5ba971292269bd74eecd30d3b04fe427e86fa1a3",
-    "assets/femc/equinox/battle/art/revamp/fighters/hanni/commands-5.webp": "8e971eae56bb1a392dfa0b773ef375073382410424ce8058b5e525454bc0b471"
+    "assets/femc/equinox/battle/art/revamp/fighters/hanni/commands-0.webp": "a5511825be5d8d18c35b599eb639bf08bd4361f6a30bc20bdff9a329f0f712a2",
+    "assets/femc/equinox/battle/art/revamp/fighters/hanni/commands-1.webp": "6067fd562a0a1e0050b8d0253d5f57c35232c5303910f0def55ccb96c039c154",
+    "assets/femc/equinox/battle/art/revamp/fighters/hanni/commands-2.webp": "e1635d2d38bc89104a53c941197fa64db9d843ad2aad0f00450aa9a05e009986",
+    "assets/femc/equinox/battle/art/revamp/fighters/hanni/commands-3.webp": "3ffe2f29b388efa4d2e033b8bdb7d955c547466646864c65939be2bcf7b89839",
+    "assets/femc/equinox/battle/art/revamp/fighters/hanni/commands-4.webp": "6d00565aa393cfbe22a71d9a715d85fd58f0096da0164ba03348b8d561ca0892",
+    "assets/femc/equinox/battle/art/revamp/fighters/hanni/commands-5.webp": "82f1e2715231cee7020497ad0d3d8184861f583b7fd628221e98a864a8ab9366"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68257,14 +68257,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/hanni/hurt-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/hanni/hurt-0.webp": "a81fb7f6e596f4433502eb8a7d59465a86237ffb65bddf0b2dfab3a25f9c85c3",
-    "assets/femc/equinox/battle/art/revamp/fighters/hanni/hurt-1.webp": "f0f5c583a2b534a17ddbe8fa075e6b4093d4a101778c49c97dd3c0782c76a12c",
-    "assets/femc/equinox/battle/art/revamp/fighters/hanni/hurt-2.webp": "cc61d5aca830c4d40690a0ef3f4a63754977fbf4a32a7ee8c7a5b513682adc85",
-    "assets/femc/equinox/battle/art/revamp/fighters/hanni/hurt-3.webp": "6f73fa77e820caa3f7a8f0dfad7a5dc45a2ca730f144c57d95f19cbeed64452c",
-    "assets/femc/equinox/battle/art/revamp/fighters/hanni/hurt-4.webp": "1d90cc34a10e53fe56a0f67025d215e1ca72619d2a21ed5f1d7269032a16b2fb",
-    "assets/femc/equinox/battle/art/revamp/fighters/hanni/hurt-5.webp": "ae6140172f92c46284bd6609add9bd66cd11fbcd1d714e2c9c43b99aa5bc3e5d"
+    "assets/femc/equinox/battle/art/revamp/fighters/hanni/hurt-0.webp": "65ae85a82bdaae3c327639b1374e8ca1cc62c12a2a27b29c4c17f6067566f77a",
+    "assets/femc/equinox/battle/art/revamp/fighters/hanni/hurt-1.webp": "27bd923f9388197ada615086c769540f5b2d34aeb44ffb06c45fe5cd3844fe67",
+    "assets/femc/equinox/battle/art/revamp/fighters/hanni/hurt-2.webp": "f70156d1fe228e14910492dd9c1bf055a54dfa458cc6b3f3e9d18b1e731189ec",
+    "assets/femc/equinox/battle/art/revamp/fighters/hanni/hurt-3.webp": "90804d01bbedea9b3b764edc51005926e4f3f349e9cdebfc6d1f0847f19606cf",
+    "assets/femc/equinox/battle/art/revamp/fighters/hanni/hurt-4.webp": "8f581d71e3644dc9b95b549e63dbcd43867ef491a32152230fe414b5f7871364",
+    "assets/femc/equinox/battle/art/revamp/fighters/hanni/hurt-5.webp": "6f93f282c7667d20de1e854b15dd3db922620bb71e9963330c0d9e5a0631dc54"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68277,14 +68277,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/hanni/idle-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/hanni/idle-0.webp": "cc40f9fcbec6d01d291e8c3f687781b4c018932b7f86de3b6b0c04c5fcff2fab",
-    "assets/femc/equinox/battle/art/revamp/fighters/hanni/idle-1.webp": "c7101c9b84385bcb77d12afb9115b2bde9c9931d91ecfc8c49ab22062c7e3130",
-    "assets/femc/equinox/battle/art/revamp/fighters/hanni/idle-2.webp": "50ca380e078b3beee5b63a49933c1740708806dc995ed68a7081c90ef4ac9ed3",
-    "assets/femc/equinox/battle/art/revamp/fighters/hanni/idle-3.webp": "fd4a90db94fc914ab422a8305eded2c96134f2c565245146c550c10e36764bd8",
-    "assets/femc/equinox/battle/art/revamp/fighters/hanni/idle-4.webp": "8b9f71643361becc5abb92c39505cc7be7457568ffb77e98532e93325b0168ab",
-    "assets/femc/equinox/battle/art/revamp/fighters/hanni/idle-5.webp": "0285237340c3c511245752d138e2c2fef1bed53a2cfa83b104411550c831cb00"
+    "assets/femc/equinox/battle/art/revamp/fighters/hanni/idle-0.webp": "02df88f364136fdd5e363ce3a2c9ac752673bb795eff34948cd076875f22c8d4",
+    "assets/femc/equinox/battle/art/revamp/fighters/hanni/idle-1.webp": "46e629e4be059d20c8dbd8a34c913c3cdce28677b6aeb6329a4dd71288a30538",
+    "assets/femc/equinox/battle/art/revamp/fighters/hanni/idle-2.webp": "5fc410baaa9463b3afe6b5abcf940bd0e511262d011ca6586f79007bf6c7a316",
+    "assets/femc/equinox/battle/art/revamp/fighters/hanni/idle-3.webp": "2a613dddb61edbf253a6c6653cae8af5034dd652b6016be0c05c98128be06323",
+    "assets/femc/equinox/battle/art/revamp/fighters/hanni/idle-4.webp": "9b6e2d28a75adf5408c457e7e5e1ae82c8e02478d8653f4f3ad13aafa0b95b45",
+    "assets/femc/equinox/battle/art/revamp/fighters/hanni/idle-5.webp": "9c0e9429a8101ea0d59c75667ef3b4a9b2a6c10e98abc2f09ac4ace4bf3c3f2b"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68297,14 +68297,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/hanni/moves-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/hanni/moves-0.webp": "51c8847fc9b514962488d5b316a3094187f95895a8d1bfabf01af05a8d415a8c",
-    "assets/femc/equinox/battle/art/revamp/fighters/hanni/moves-1.webp": "7c1a85e89d28fe798f751e006610b455c1e6268ea5568354f5877587c0f74f01",
-    "assets/femc/equinox/battle/art/revamp/fighters/hanni/moves-2.webp": "0f6a414df99cfe92c54b0f7612b13195f28ad89caaaffc480321ca0468d3c8b0",
-    "assets/femc/equinox/battle/art/revamp/fighters/hanni/moves-3.webp": "f6a272308bec0bde6e6fd205dc947629778de940bdfab20ac6ae1f1f929c6c43",
-    "assets/femc/equinox/battle/art/revamp/fighters/hanni/moves-4.webp": "5e68b7d3f5507df829a21bb586c9814d08d7ec69a0783d6eaf81f61ed10547cc",
-    "assets/femc/equinox/battle/art/revamp/fighters/hanni/moves-5.webp": "f38f5066bf9f55d72b8fdea6d5cb716741c3b7561dbf3f978db68b72d10ab351"
+    "assets/femc/equinox/battle/art/revamp/fighters/hanni/moves-0.webp": "ddde66e371f51cabd06958ce211d58713adece4fdc6da87371d3b6b69ac1380e",
+    "assets/femc/equinox/battle/art/revamp/fighters/hanni/moves-1.webp": "5b828415fa8a2a6b8e641ee97ed89c90e6a8605769fb59eaf7e87243b2dd9857",
+    "assets/femc/equinox/battle/art/revamp/fighters/hanni/moves-2.webp": "7cab56cd552796bb7c0f61c0d3ccd6a541018e6a211ba573349d19bbf530da96",
+    "assets/femc/equinox/battle/art/revamp/fighters/hanni/moves-3.webp": "f81d54acf816d4e1eda7145caf10fc9a3255bff9a500aa1acbbaf3387af620c0",
+    "assets/femc/equinox/battle/art/revamp/fighters/hanni/moves-4.webp": "897c33699cc74794218dd6d6eeb6d4ea2f8d5f610d21655bcdaa0ddb140cda1d",
+    "assets/femc/equinox/battle/art/revamp/fighters/hanni/moves-5.webp": "80bbb9f36c356479fa42e6f8893c4f09435a173f1d224021af931bb0726479a4"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68317,14 +68317,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/hanni/persona-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/hanni/persona-0.webp": "6b79dd2c1960c2475cf0cbf279e956245aec4c5c40471eb59d0460db3a9e8bb7",
-    "assets/femc/equinox/battle/art/revamp/fighters/hanni/persona-1.webp": "573e228b3509b7c22b2b784ebc0a962a9443ad348ed79bd03f6d0b610a492e40",
-    "assets/femc/equinox/battle/art/revamp/fighters/hanni/persona-2.webp": "1a49a7696befc4d9dc8908ba511dc8706a62f6d5b817a7208e4886de1d75bab2",
-    "assets/femc/equinox/battle/art/revamp/fighters/hanni/persona-3.webp": "addad1b2803e8cedfc44e4aae9cba912f812cadcc9d71591903e8a32e6aa6ae3",
-    "assets/femc/equinox/battle/art/revamp/fighters/hanni/persona-4.webp": "d6612ab91070f421bf81fe37ae1308cc5dbda748ec195db6cb79d57a129a6755",
-    "assets/femc/equinox/battle/art/revamp/fighters/hanni/persona-5.webp": "cd3be4e70097f621c8e35f33d6632b66b7a6203042a27d35ec68262258470f7f"
+    "assets/femc/equinox/battle/art/revamp/fighters/hanni/persona-0.webp": "c1ef5e05822af3dd7b9d4d2a5bcaaa70f550ca0a3b281bb177dd469d6052ac75",
+    "assets/femc/equinox/battle/art/revamp/fighters/hanni/persona-1.webp": "dd21bdae971e29f97191f7b8a1aff0c3157e6ed8451dfe565a78658e21a5dcba",
+    "assets/femc/equinox/battle/art/revamp/fighters/hanni/persona-2.webp": "deedadd0fe47f5f7d123bf539bceb6a2a2a1b8964fa9c090dec7ff625075b8da",
+    "assets/femc/equinox/battle/art/revamp/fighters/hanni/persona-3.webp": "d24096c195968b33378d6cb6d4cc483584d188dcbaffb13e5ffa93ca177646f7",
+    "assets/femc/equinox/battle/art/revamp/fighters/hanni/persona-4.webp": "d31b2cbdb0de9fab2069b550463cbb5b0974233665e8be8f94bdc14ab6f174dc",
+    "assets/femc/equinox/battle/art/revamp/fighters/hanni/persona-5.webp": "fb3f3178f92392c6ad46cb91ca4b81da72e71dd01678a6dd7be5836cb478d24e"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68337,14 +68337,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/hyein/attack-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/hyein/attack-0.webp": "2baf80281d0034e3236f8e8c496f33e6540ecc16a4aedbb4aa280ade28a021e0",
-    "assets/femc/equinox/battle/art/revamp/fighters/hyein/attack-1.webp": "ebbb46d32d2ad6d20592b5fb84f4563f434f40e530cd20d522c2a70108142fc2",
-    "assets/femc/equinox/battle/art/revamp/fighters/hyein/attack-2.webp": "a290887a8e555c7b31befae80cb65634f2253758dcfedf9fface8c3dc49f8bd5",
-    "assets/femc/equinox/battle/art/revamp/fighters/hyein/attack-3.webp": "e2441d854ac54c59699bf1f6da8907717bb4ae94a1be0c55453b9836afb585a3",
-    "assets/femc/equinox/battle/art/revamp/fighters/hyein/attack-4.webp": "b258b0d85a3324d164872e6d1dfac7a8a6e61efa440f22d5e9af52061b85fb28",
-    "assets/femc/equinox/battle/art/revamp/fighters/hyein/attack-5.webp": "5ca2a96ab1a6fe337415c0b6caabfb2b24177377f8075ec451bcc0c244950eea"
+    "assets/femc/equinox/battle/art/revamp/fighters/hyein/attack-0.webp": "c0e47e762e0b66d749b0022ced2411c461c8644e6f7c3312da8bc6ae99a77045",
+    "assets/femc/equinox/battle/art/revamp/fighters/hyein/attack-1.webp": "bb9eb457b85de4b8d060d7e1b93d9ae122c88fe0e5a4543240e81e503bbc100e",
+    "assets/femc/equinox/battle/art/revamp/fighters/hyein/attack-2.webp": "fbfd2a61395725c3cccc04b6e056840bb82bd5a01b3a1c9f5cd41caa2004aa98",
+    "assets/femc/equinox/battle/art/revamp/fighters/hyein/attack-3.webp": "7d897ff8589607ff19aa0c7e8d8f289a449444cc35a37f15075e57f1d6196405",
+    "assets/femc/equinox/battle/art/revamp/fighters/hyein/attack-4.webp": "4ff2cd1d87fa7a5570e8743c195566931b45b6a2a332e7b80480b5bd00282eac",
+    "assets/femc/equinox/battle/art/revamp/fighters/hyein/attack-5.webp": "bd28794e46f419f315f99300a61586e324ffbe05936592669417d46448c82e72"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68357,14 +68357,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/hyein/commands-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/hyein/commands-0.webp": "30319f7b2021d540be73b651e49f87d711bfdae01de9002ade3763a45fbf449a",
-    "assets/femc/equinox/battle/art/revamp/fighters/hyein/commands-1.webp": "8d5a636dbf2c095ca4b55bd467704ea88f6d89f376f4010b3d6153392cc7cb51",
-    "assets/femc/equinox/battle/art/revamp/fighters/hyein/commands-2.webp": "e0816d7978f0352b5086719b66b6021d9d70512bc9691a6a6d03b3a054b4f305",
-    "assets/femc/equinox/battle/art/revamp/fighters/hyein/commands-3.webp": "c110a20571564eb7ccbcbb2708bb1f8768d63313b4915c5f7746442889a1e361",
-    "assets/femc/equinox/battle/art/revamp/fighters/hyein/commands-4.webp": "befc5115f17e853437a5e5ddfdcb9dff49c94255e816473bc730d14a11f25330",
-    "assets/femc/equinox/battle/art/revamp/fighters/hyein/commands-5.webp": "2e903d4be07cdb8d9147f08312853744b1296c1eed7367bdee75b4b3c86db649"
+    "assets/femc/equinox/battle/art/revamp/fighters/hyein/commands-0.webp": "59fc654f8781189d28f57bee98d184dd852be6d90e23fba1c844c2ecd71ad353",
+    "assets/femc/equinox/battle/art/revamp/fighters/hyein/commands-1.webp": "df267df3abe465bbcb20510d8d6c6a81a9fb91652721bf3106edaa82964ec1be",
+    "assets/femc/equinox/battle/art/revamp/fighters/hyein/commands-2.webp": "27a94a7c6594c38ef0d31c9b7ee1047cd1e29c32959bcbf216e69d5d291b4c20",
+    "assets/femc/equinox/battle/art/revamp/fighters/hyein/commands-3.webp": "6589b61a077bf226b85a9edb7b120a97dd2cd093236bce3aa21e9f718fa4e81c",
+    "assets/femc/equinox/battle/art/revamp/fighters/hyein/commands-4.webp": "6324cfe2824cc6a420557e17b0658e0dc0d1198e644b242ba6e95fcea07f0e77",
+    "assets/femc/equinox/battle/art/revamp/fighters/hyein/commands-5.webp": "12400111b5dec4048a12c79b4d8662c2a17382ce44d6eb5beeee6bf5f534beb9"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68377,14 +68377,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/hyein/hurt-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/hyein/hurt-0.webp": "680cc198673f1824a794828089873316e1354912e594f8dd18d3484b7da78c70",
-    "assets/femc/equinox/battle/art/revamp/fighters/hyein/hurt-1.webp": "af7a4057e3c35ec924e4cf6fca63e7be417fb194af6f9b1b02dfa0616ad04f3a",
-    "assets/femc/equinox/battle/art/revamp/fighters/hyein/hurt-2.webp": "a8cb2d28e493a381310e83dc93e08a32f4b5ca7a86a69985323e1efac0323718",
-    "assets/femc/equinox/battle/art/revamp/fighters/hyein/hurt-3.webp": "31e7e397e244f91238e4f31cc280f82c9d288c6632e07d9a98a43288e475d66a",
-    "assets/femc/equinox/battle/art/revamp/fighters/hyein/hurt-4.webp": "d0fc138ec4b0967a9f2e9d2ea23645e08f33fa132637f9f2e3f28ac10de3ba71",
-    "assets/femc/equinox/battle/art/revamp/fighters/hyein/hurt-5.webp": "e0a644cc1b7e01aeb61c65d1bacd6f805a51781dbb5c5fddca174835607cf246"
+    "assets/femc/equinox/battle/art/revamp/fighters/hyein/hurt-0.webp": "f54cbfa9a41514244332b7a4ce1591126103754403145617c565a29adfcc4dc5",
+    "assets/femc/equinox/battle/art/revamp/fighters/hyein/hurt-1.webp": "da4cf3bffc883e1c0c3f7b370f508fae2f4139451483d4039ffb9bc6c06502e6",
+    "assets/femc/equinox/battle/art/revamp/fighters/hyein/hurt-2.webp": "06a12f6aa3ff58938b61de6c820952a1b7df820abe0eda0d94051de8bfaf76d3",
+    "assets/femc/equinox/battle/art/revamp/fighters/hyein/hurt-3.webp": "48c32d1fbae31c2d3ff527f18736b16fe4005c79cb2ff2686010a4ade120d958",
+    "assets/femc/equinox/battle/art/revamp/fighters/hyein/hurt-4.webp": "c3eebc974b6beec2a0bd77c3fe0b594372328ac8e93b64fc2908818eeb59b5db",
+    "assets/femc/equinox/battle/art/revamp/fighters/hyein/hurt-5.webp": "f955488ea664e40d2be528da1a4009326a9440a2e3eedae7394f0494c232c2e1"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68397,14 +68397,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/hyein/idle-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/hyein/idle-0.webp": "7e9e8c7d028625989649c31d59c83f8e7f0acae94960173bd41bd771bd946d95",
-    "assets/femc/equinox/battle/art/revamp/fighters/hyein/idle-1.webp": "95f272e99cf8bb6fe443acdd9ed515513805379df7695c801b8a728c69175708",
-    "assets/femc/equinox/battle/art/revamp/fighters/hyein/idle-2.webp": "38a7553e52060d78391377c7f3b46a38cb9346a11619d10e014d026be67348b4",
-    "assets/femc/equinox/battle/art/revamp/fighters/hyein/idle-3.webp": "a068cfa0845ead4ae27ff83ccd3cc795a5896c8abdba88e48e8cc0d120e2fc3b",
-    "assets/femc/equinox/battle/art/revamp/fighters/hyein/idle-4.webp": "155f189628a4623444ea27b5b687dab486af00442eecb1d90dc30a5fcd7b72c9",
-    "assets/femc/equinox/battle/art/revamp/fighters/hyein/idle-5.webp": "9d02326e396c168157260127e676194e4f150ff0c43c4532f5d4aa01910c70bf"
+    "assets/femc/equinox/battle/art/revamp/fighters/hyein/idle-0.webp": "a985af8d14e32ea77abe7db3427cbee5f8a74ddc1dbaba67221ae4f354593f5f",
+    "assets/femc/equinox/battle/art/revamp/fighters/hyein/idle-1.webp": "2ce12a92413066ee585ebb9436fbd01b3e77267d4d1bfe4f1020a88f48cdd4a6",
+    "assets/femc/equinox/battle/art/revamp/fighters/hyein/idle-2.webp": "8f711953683b63d668d94c7a19bdb5a15fc7fe7b4b771e2835d8188de43a7c5c",
+    "assets/femc/equinox/battle/art/revamp/fighters/hyein/idle-3.webp": "787f6d63d5eaf4b90acf9d47838e3019165b1897a71d6aa603b2b76ec23ac81f",
+    "assets/femc/equinox/battle/art/revamp/fighters/hyein/idle-4.webp": "1b875c726c1f12ce1a1d51af1527234bcbccb6ef20e860fc122aa7bfca4e5ee1",
+    "assets/femc/equinox/battle/art/revamp/fighters/hyein/idle-5.webp": "423d226d994c1feb69eeef6da5a27669edb7ebadf52ab35e1ad4f6bb7f4a43f9"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68417,14 +68417,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/hyein/moves-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/hyein/moves-0.webp": "a960ef6a166c6e665ceb98234dfae7b21d73a4aec206ceaf1e1dbb5daa7f72b1",
-    "assets/femc/equinox/battle/art/revamp/fighters/hyein/moves-1.webp": "1ff3f9c5741387b0e74fc88c2c3dcd03a99fada53412d2f6ccdc00df6ee28aba",
-    "assets/femc/equinox/battle/art/revamp/fighters/hyein/moves-2.webp": "97c977ad14c537f7559ebe2c531cbcb8df45c3f6807ae135ffc27733bd45c3e3",
-    "assets/femc/equinox/battle/art/revamp/fighters/hyein/moves-3.webp": "929733c1c732c878a304e65dacf959fa335fc2eb6658e24d709e6fb4f6443cf2",
-    "assets/femc/equinox/battle/art/revamp/fighters/hyein/moves-4.webp": "baf62e0f597cb28fa6693f8516b5626977bcf4ccb981404f32f1dfabbf624e67",
-    "assets/femc/equinox/battle/art/revamp/fighters/hyein/moves-5.webp": "84f50384705cf34d8882b68000c2aef3ccf14b67518e9b9f43e1a486f167c599"
+    "assets/femc/equinox/battle/art/revamp/fighters/hyein/moves-0.webp": "5368c60f1186411a732eea47fe5fae544b7e827b31bd875a972d91439533e228",
+    "assets/femc/equinox/battle/art/revamp/fighters/hyein/moves-1.webp": "cef18a5cada786be8b349547edffe16f2ed48482daeacd13f371c39a448faa43",
+    "assets/femc/equinox/battle/art/revamp/fighters/hyein/moves-2.webp": "55e7790399b75bf30f6f65d2cb986230119b33cbcb4897cad640163fac4009f2",
+    "assets/femc/equinox/battle/art/revamp/fighters/hyein/moves-3.webp": "539bc1367e53283b85d826b8b4f63e4c91c45471f4c10f9f72c2fd91a5a7ee3e",
+    "assets/femc/equinox/battle/art/revamp/fighters/hyein/moves-4.webp": "3f82167768280ce567829d3b8c05396087bc15f1c4d162ac64f4323d83b6472b",
+    "assets/femc/equinox/battle/art/revamp/fighters/hyein/moves-5.webp": "8cd10ffbd213d6f40728077efebe52673ff3dfbe00c8b8aceb2f8866713fd012"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68437,14 +68437,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/hyein/persona-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/hyein/persona-0.webp": "17097927eb055f0b02295ec7c019fb3ed0a84d03fb01cc569ff4fc21c546520e",
-    "assets/femc/equinox/battle/art/revamp/fighters/hyein/persona-1.webp": "ad5c5a53cd65d2dd9bbb76574f8e8c7edd45c085e1c4d89d17cdc4c4b845a730",
-    "assets/femc/equinox/battle/art/revamp/fighters/hyein/persona-2.webp": "005018b1b26bcbe8a522f445f491eea056e05c37e13474bc757d3233876a576f",
-    "assets/femc/equinox/battle/art/revamp/fighters/hyein/persona-3.webp": "26858472a293c982b00fadc1c37afb006a6294498cdf724751d78699e121ae5e",
-    "assets/femc/equinox/battle/art/revamp/fighters/hyein/persona-4.webp": "1215efd8fda968137ca4fcd9d75b4a5a387e7663ed0959b88d0c81e74d46c482",
-    "assets/femc/equinox/battle/art/revamp/fighters/hyein/persona-5.webp": "0e804193c51dd9c89cccb527da66410e13647f254e1d947f752ea26840f5e78a"
+    "assets/femc/equinox/battle/art/revamp/fighters/hyein/persona-0.webp": "504800b1e7c4af22db811cf2f815f011306cf5b9863e05fab9ff95a4e3a6a4fd",
+    "assets/femc/equinox/battle/art/revamp/fighters/hyein/persona-1.webp": "2c7341b45541f504e2e7da225986d2f6feddd9bdd8475699c16e795b2a760c88",
+    "assets/femc/equinox/battle/art/revamp/fighters/hyein/persona-2.webp": "1753a85dd444aed7cb2e7eb6c4aa0f802d332ef2c8ac984dc8e22de6204bcdba",
+    "assets/femc/equinox/battle/art/revamp/fighters/hyein/persona-3.webp": "409d2c5c13908d172619596d1a8d1b02eb1af41f3f9353caffcfb9990dc22c3f",
+    "assets/femc/equinox/battle/art/revamp/fighters/hyein/persona-4.webp": "ebf02fc4ab478ba8982851a205a7529eca84031c9b6519c5d2c932e8d9ec0e9a",
+    "assets/femc/equinox/battle/art/revamp/fighters/hyein/persona-5.webp": "92b7cf84b03fe30508c58c0ce5d9f9cf237e00f020184e7186557d0f47f5c460"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68457,14 +68457,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/jungwon/attack-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/attack-0.webp": "c565c93293f8e4a10bcc4504e533b65c48bc29d5caa5d2d01a56b922043d9b4c",
-    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/attack-1.webp": "156852c1bbc3b9c6f04e3105c3cd33202612185cc94d7b41b95a2ffaff3f387a",
-    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/attack-2.webp": "a0110986148c2b7464294715898555543c8fb81e16ba8ba4afec253f7db3e1ab",
-    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/attack-3.webp": "30028e50385f182b5c5e97a672bce49ffb8a5a4e1ac42ba171f24e3ba440afbd",
-    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/attack-4.webp": "bae20f474428bc089a610ebdb4075a6cb99e83a52c37ceef06563f3361b6b10d",
-    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/attack-5.webp": "6e39ba81b7cdd78ca7f8aab60162fa4356b301a7bb14f8764d2d0404c4360032"
+    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/attack-0.webp": "012eadac25f0c24a4a84589828ae1e2b9a78c98ac675ab7c26556292cb04a93e",
+    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/attack-1.webp": "c7c88774e4184fc8083cbb226086be6866a0680e76c08659be0f716d59a9743d",
+    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/attack-2.webp": "770d4a8e681c04271b449a0d3b3eac405191c87553191a3e0223f6d6fdf18ed0",
+    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/attack-3.webp": "33c90747f2abf1a305a33f69b7786234c3fd311f12739547fe88cc9a97d06b95",
+    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/attack-4.webp": "44934a0e06c9b8e4d9e926043ee82a306b681af6b5aa28ab013d2c7da8a71438",
+    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/attack-5.webp": "0c31a8a10e3e77acc6c6d7bfc268e7ab9837d2a45892280b67c91fc1eb3a354e"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68477,14 +68477,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/jungwon/commands-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/commands-0.webp": "467f23d6a15d7446544c8cebee3ba01eeae89f314245a72b4a9e7b7a5effbb96",
-    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/commands-1.webp": "daccd61d80d914d50dd5e330da868a0647e1a3049a092859be20bf1c12cffe5d",
-    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/commands-2.webp": "b952df6b31d6e703a6041a32d0e6b49acabf299458ef6433b50a73309d6f2579",
-    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/commands-3.webp": "f6e670eaae56446efd07d42769bc209f28652fd0ffb1a94322ddea62e78786af",
-    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/commands-4.webp": "7e37e7b6c203af15b8f9683a93c71c3305fda6ea37075d054beed735a129807b",
-    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/commands-5.webp": "e1d07e336d4af31b595a5a817a37404701e3b6e614d92c6de9f42d9a1523ab5d"
+    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/commands-0.webp": "b63d2efdacc4ae7f94717a19b76946b773485fe8bcfadc67682124af14906252",
+    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/commands-1.webp": "95961cc432dfe07bdaaeb0045fcea1cff44422c72f35434bccfb96a0e572770b",
+    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/commands-2.webp": "79e43924d744f2921a32188fe3ab854f5076771701fbd0c03daa7ea971cc22fb",
+    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/commands-3.webp": "49d6d0752b1a634f991830b3f1673bb8f0e2722add6c56c4ac1ce464ed4f74f2",
+    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/commands-4.webp": "21cf735efe3694de4cd8d563158d21b12b7fa072d247b509f70332071f912fe1",
+    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/commands-5.webp": "ee6c9d6930cb8f6af978dec943181bf845a0df0d3364172b5b65cc39bb4953ac"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68497,14 +68497,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/jungwon/hurt-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/hurt-0.webp": "4bf5ecd0f68b51517bf208b2461fcd1c754ab7ce49c4fbfc968c13e11e21e251",
-    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/hurt-1.webp": "4871ba9210bbbc9d1ffe3e56d176c4ab374c3f53f333615f6804e34bf29fbde3",
-    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/hurt-2.webp": "9d3ffd64969e12a240f7ffa39552f8511e31aa4e94d5ec376700fb4d16cc2ac7",
-    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/hurt-3.webp": "88fe5428536175dee07f8d25b5cd6538e5fa5df9089b765965ed103a30c0a273",
-    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/hurt-4.webp": "551204f0bcbc16aef6cfe66fbadefdd6c1ee8a1aa699eef3319d7eb42cb7eb18",
-    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/hurt-5.webp": "83da8a2962c82f08dec9b76009d21a9cf49f15b7ef77e54cff7037c1b7ff0ef1"
+    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/hurt-0.webp": "466f2bf122beebf2f2ddcb456ff9e8f04f6784dd355d7de6e25a1c4bba572d1c",
+    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/hurt-1.webp": "9275176213448d3dcb4c868d7ba9994f084591cbd70239daff975bffffbb43eb",
+    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/hurt-2.webp": "dfefbb8d67e2042d578dff5a5d83ff120ff64c09a9637581e1cd8973c33cb21c",
+    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/hurt-3.webp": "ce27cc0ef726ad632e37ed8bca53beaa7c9a9451dc9f21dfac5bfed5eec64b91",
+    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/hurt-4.webp": "4666f387b9102bb758b9a25ddbe4e34cd9c64a09879a83da435c29fcdc19ebe4",
+    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/hurt-5.webp": "bf3d8195f61b82af73eee30a5100d6cb79aee689babcbd90b4cfa3ca8edf56af"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68517,14 +68517,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/jungwon/idle-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/idle-0.webp": "796117042167e8061d3f6be41f6f7614fb93220518b4802ae0f4b93551b35d77",
-    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/idle-1.webp": "885f60a1942e346ebd993d661503f2965309a0b33e65f23192d5aa11a565d0f4",
-    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/idle-2.webp": "aeb694ae1b9f6c0994f33b2ef10cc5120ff4d51856e3451d5bb11c94cd0c92d9",
-    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/idle-3.webp": "9fd5cab661fca6099aedd1ac279b2cd14f848adc63f3097a6d383dbd18945878",
-    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/idle-4.webp": "33def526114219778797d55bc997d0e155e100ec85f109e582b6ff39ffeea65e",
-    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/idle-5.webp": "e170014598eac2691401547785f37803d4015f5076bbea40ce033f368bddea3e"
+    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/idle-0.webp": "ec405d286f805d4ee8977c254e2114821bfc7337a273528f8f2ffbda04599362",
+    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/idle-1.webp": "80c4b3f6943a26765f880445d94bc01875ca6b581739a6ead0dabdb2068d22d4",
+    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/idle-2.webp": "971a39563123dbfdb8b0550620219457fca845a1408ad0b3b95ce805caebea02",
+    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/idle-3.webp": "846364a076c3185f124605f06969c8a894505d07023bf65eba831935ebc80033",
+    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/idle-4.webp": "c65c430fb9a4f5fe864547e15cd90fbf16832e13d1e2e8bd5612a55eec16c782",
+    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/idle-5.webp": "6b03827fc5c08714a42913b5c38389bf0dd1771bfb7227b750804990ecca8b94"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68537,14 +68537,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/jungwon/moves-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/moves-0.webp": "87805212deb1475ffd7208c38ebe99987fce19395d7d40530015a0be052b1c02",
-    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/moves-1.webp": "9a109ca28fc42c34bb83f5eadbb1aaf6601b40f0a2b778be478e73609844c484",
-    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/moves-2.webp": "b7d1e930471d515aa1b8992120c4abd720d6c96d04b9b8d2a5f41483ef1a41b6",
-    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/moves-3.webp": "44e0a0d92857c0c90cacfb1db4513437efd753413e2c056d255efe96dd0cb1dd",
-    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/moves-4.webp": "2e8dd11efd7cf58b665a19c0cf0b21a4774eb3649a7145eed295f50c484d9796",
-    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/moves-5.webp": "c7795900992a4caba1e0f7478d2ce09e061a78000bd5fe42f6857e388d7f150a"
+    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/moves-0.webp": "a7ff087e6a5964672e2b89ed5f1c01840883cd94ad1661b7dd0de44adf89fd96",
+    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/moves-1.webp": "a7e3cdd8d0cfca1d93c1642f2c652195eeb454f8e52537d0b917349e358b3a41",
+    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/moves-2.webp": "909eaa97fdaa38fe259036bf82368dd5290545ce5fa6681ee257c7c34763524d",
+    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/moves-3.webp": "862c81c9c52540713a616e9ee47c731844b1df2207ba6a839f54d74549b2024d",
+    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/moves-4.webp": "ef3383493af09073a3cac9bef345d7782010a6fa5d7261e2c2d5c02f83be7263",
+    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/moves-5.webp": "8bac56275574b7def2eb740595be63e2fc9602657b5e43e1e5736d08b9f3eb7c"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68557,14 +68557,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/jungwon/persona-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/persona-0.webp": "ed284803ab94ab642c7119ee3504e9eaaeaeda67e7a000e427e7d7db6d736c60",
-    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/persona-1.webp": "fd67aa5e69bb48237ef37bf28b7f9c1b13e877bd65a935f26ab0cc41f8aa5c83",
-    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/persona-2.webp": "92c194bb22ae858668e7646220d54fde93fcc7f6a69d6f0887836681cdf61f27",
-    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/persona-3.webp": "72edeebfde2407257b4714dd4ff40f67fbc09a73039a898cf86755da98542417",
-    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/persona-4.webp": "9a160a98f809808e2c581e5eeff44f1cb8eb1127246cf241b8a07adb4bd29c19",
-    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/persona-5.webp": "f867831901aa26dff23f11cadf9f9c5aeb4079eb462887201951f82b884c7319"
+    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/persona-0.webp": "b483aa291e1949f0dcde919b4c95d1274f09206c2cb2e7b237e06f4d4040c1df",
+    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/persona-1.webp": "bb746a94e03cb5bae6fe5592402c1263c03dca55354c214aaa30447989d8f77c",
+    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/persona-2.webp": "80dce43ccc6e40c044b865b7809f44dd20e545afdb49c6af4c18b616033c3f43",
+    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/persona-3.webp": "fef90f72b2d95c21062d1919a3924a2799f748aa917b80a3e8a80364a71fab0f",
+    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/persona-4.webp": "42a33c1772c4dd33896e49b96af91e492471f92c278ddd28d44a5a1c09779aff",
+    "assets/femc/equinox/battle/art/revamp/fighters/jungwon/persona-5.webp": "78414e8760c568d20b6295f5fc59c2adc06713192a235a736c3b7d286207155c"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68577,14 +68577,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/minji/attack-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/minji/attack-0.webp": "b4728ae5e58dbe31cf8ff93257c2da50ad2c0fa0ae6678e87ae832e212d5e6a3",
-    "assets/femc/equinox/battle/art/revamp/fighters/minji/attack-1.webp": "21c0cc94e92d385bc9727f2a69389d23aeb6311d9e8b0af45524a7b94ce2dc19",
-    "assets/femc/equinox/battle/art/revamp/fighters/minji/attack-2.webp": "a9c1f492c028dcfb596e53946e95d9aa46162bf188e5164333b488f393347a8a",
-    "assets/femc/equinox/battle/art/revamp/fighters/minji/attack-3.webp": "942a7b9d8244760506510b69773e0cb5b934d5af430bb8c805669d069a0ba3b2",
-    "assets/femc/equinox/battle/art/revamp/fighters/minji/attack-4.webp": "f6ae3b3f52d88b3d98e4b3ce58b25b9d0c53b0a86cbc8d8fbcb6bd80d2c58b57",
-    "assets/femc/equinox/battle/art/revamp/fighters/minji/attack-5.webp": "bf4fcb41c5a8adb66d6000135ec714f43172c0128548eb8dfb487cba592a6892"
+    "assets/femc/equinox/battle/art/revamp/fighters/minji/attack-0.webp": "0b20c759f9881c65d2e41351ff4bf9fde3d3349c3695e7130cffda0be01e6688",
+    "assets/femc/equinox/battle/art/revamp/fighters/minji/attack-1.webp": "2bb11a95281cdd9e055fc6d54383c298581f407c79a0e035436f065957b1fdc8",
+    "assets/femc/equinox/battle/art/revamp/fighters/minji/attack-2.webp": "0062f3b300ea57aa14128962c5f6a54c8e49bb6a5cbe108ff0b8692ad7439bc5",
+    "assets/femc/equinox/battle/art/revamp/fighters/minji/attack-3.webp": "2be7d49620cf07ea48fa1a62496df419a5c816147c91d9d6f334d9559b42b326",
+    "assets/femc/equinox/battle/art/revamp/fighters/minji/attack-4.webp": "edce2153a92ece2b470cad335d3415431de08f68ec5d1d1d0eb736faf59dddb8",
+    "assets/femc/equinox/battle/art/revamp/fighters/minji/attack-5.webp": "8aa8bb045262df8874c16019940a729479a76d0da2b1cad890353c46689798de"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68597,14 +68597,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/minji/commands-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/minji/commands-0.webp": "b55feffd487a1d553efcba51583627f2e189f0aad3a10f482db2937c8129da1d",
-    "assets/femc/equinox/battle/art/revamp/fighters/minji/commands-1.webp": "60b5ebf29cc952241184d960a87df16f96840c988a791a62fcf227e280ad8408",
-    "assets/femc/equinox/battle/art/revamp/fighters/minji/commands-2.webp": "4622544bf0018d1e64adfdd1b188e342165a83e7172581baa7e7448c7f315536",
-    "assets/femc/equinox/battle/art/revamp/fighters/minji/commands-3.webp": "c5ddd1cdc5f9d4c45296865c7209a3f9c1fabde7a309e1cf985ba00770755ddb",
-    "assets/femc/equinox/battle/art/revamp/fighters/minji/commands-4.webp": "d1aabd4be0aab6129b094cf15ac73c5bad201ca4ec98b1ac35bdfb73659f5672",
-    "assets/femc/equinox/battle/art/revamp/fighters/minji/commands-5.webp": "ccc2afedd6531d546ecb8978db8a647e4f400847bdff54edcc79a8b6f78f4258"
+    "assets/femc/equinox/battle/art/revamp/fighters/minji/commands-0.webp": "728d9ad66aa57fa9a01d6a54f6a25263563b710a501fd5b4ae6d99ade0060236",
+    "assets/femc/equinox/battle/art/revamp/fighters/minji/commands-1.webp": "4f306c4cbf32c9ba930133a4e09bf1a8fdb7eb328d22c037b3a4a91b63d07530",
+    "assets/femc/equinox/battle/art/revamp/fighters/minji/commands-2.webp": "5f82107ad0ac3d19ba6afecf7434406fd41b8eec1aee4cb2e756c1a152085161",
+    "assets/femc/equinox/battle/art/revamp/fighters/minji/commands-3.webp": "220bc5578f3b62177d7d0ed7d96a2984ae4cb143dca0fc805dbf0304c5b444ef",
+    "assets/femc/equinox/battle/art/revamp/fighters/minji/commands-4.webp": "7d6ccefd75ba288ddad306303fd298cd0bc7fe5a732be8c7ceb0920b1974e330",
+    "assets/femc/equinox/battle/art/revamp/fighters/minji/commands-5.webp": "6d515a493e76a10cbec2034a60029f0f519bf4721f71750864e9ce5371224707"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68617,14 +68617,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/minji/hurt-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/minji/hurt-0.webp": "2e0196115c3fcdaea6c958545095cddbad9ebf2c885a341023fc74395be7066b",
-    "assets/femc/equinox/battle/art/revamp/fighters/minji/hurt-1.webp": "f6c1629f8df9fe4a22f011ee76cd390343d1a89ed09f8ab8c1b734f3e0b34d0b",
-    "assets/femc/equinox/battle/art/revamp/fighters/minji/hurt-2.webp": "d8e3c1e9012b54c9d3a957c75be4465103de45cbcf9870252d8e59c9550f5875",
-    "assets/femc/equinox/battle/art/revamp/fighters/minji/hurt-3.webp": "78843ec222d1d8315e508d27e9b2f051c639baae20ca60ae4ddfeda75c4ba919",
-    "assets/femc/equinox/battle/art/revamp/fighters/minji/hurt-4.webp": "6cd2441aa6e110d56616ddebb1aaeb835498412fdbe38c557e31e36da9306d48",
-    "assets/femc/equinox/battle/art/revamp/fighters/minji/hurt-5.webp": "9be191d74b80dac4f347f12044f06dd5bb5dfe9cc26cca24e36bdc6808b7a376"
+    "assets/femc/equinox/battle/art/revamp/fighters/minji/hurt-0.webp": "3841f38457e58848df760f1e414aa238850990088eb58213e32189ed8a97e014",
+    "assets/femc/equinox/battle/art/revamp/fighters/minji/hurt-1.webp": "5cf4ee5b9a953c201a022baaa07745818c9c1c07da2d38d97d176f0113e0ed8d",
+    "assets/femc/equinox/battle/art/revamp/fighters/minji/hurt-2.webp": "41297be26c79863f356d28c9c07297214bac33280985b8fe70387d4c667bea89",
+    "assets/femc/equinox/battle/art/revamp/fighters/minji/hurt-3.webp": "1b61c263f0eb8ba8678e0d5af9ff658d34269413617c88f1d4b20e81ce0a62a9",
+    "assets/femc/equinox/battle/art/revamp/fighters/minji/hurt-4.webp": "75c757a4233bf9f46e5ee20447120b4e9474c454ada1c1cdf905e0b4b9ea6612",
+    "assets/femc/equinox/battle/art/revamp/fighters/minji/hurt-5.webp": "a2300e452bf33dde8de944ff013d98cb8d7be39dcaf22b554add466ef2638da8"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68637,14 +68637,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/minji/idle-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/minji/idle-0.webp": "91f1f7a210b2855c47119783fe3a0a0336514b311c31a6f41858b260136f32e0",
-    "assets/femc/equinox/battle/art/revamp/fighters/minji/idle-1.webp": "285b12c5e31f59fb79b9c9fdc71676d41b363ff96422393331781bec946c2789",
-    "assets/femc/equinox/battle/art/revamp/fighters/minji/idle-2.webp": "928ebe59845a01d60416de312583bd36946604ffe22bbe573de5630bc72f396d",
-    "assets/femc/equinox/battle/art/revamp/fighters/minji/idle-3.webp": "2cd12f7c60683dd8c7c65c340d28e6b7a6ca40c3be2f285d19d6dbc6e38c09b3",
-    "assets/femc/equinox/battle/art/revamp/fighters/minji/idle-4.webp": "93938f75ad9d0d08de8d3dc5e7dbeffcd0bfb4706b9674a456278686486a144e",
-    "assets/femc/equinox/battle/art/revamp/fighters/minji/idle-5.webp": "7bfba72e632f1682b40d4e483f77ee6809a7b4ce06ffe173ddaa55c0a3802eea"
+    "assets/femc/equinox/battle/art/revamp/fighters/minji/idle-0.webp": "c6b92d6780e91a127366c6e1cc77bdbf1336f9eadebaad6824a238c437dd95f2",
+    "assets/femc/equinox/battle/art/revamp/fighters/minji/idle-1.webp": "84a96bc73ce20053f118ea947e2c0f4aa53588e4c590dcfd322b3d4494ad317f",
+    "assets/femc/equinox/battle/art/revamp/fighters/minji/idle-2.webp": "69a3b675b915179bb7132641ce1bac68ff8798f6b6b235969ffca89267722dd9",
+    "assets/femc/equinox/battle/art/revamp/fighters/minji/idle-3.webp": "0509d13be926a93389c49eaabf09559d8fb8aaea810b6cf10cb3ed6a3d1787f7",
+    "assets/femc/equinox/battle/art/revamp/fighters/minji/idle-4.webp": "4a018fc1aff2d904c3de93727a8f02243a66761c54bab7f7923f5f1705b04747",
+    "assets/femc/equinox/battle/art/revamp/fighters/minji/idle-5.webp": "cb67cb00edfb47101d0ad3970166df2ccba91179fd8ed802742e5c28dd97cdb6"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68657,14 +68657,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/minji/moves-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/minji/moves-0.webp": "ee5cd8851d7c357f85e2dc73bfd13522f368b57daa641d90a73d223a1c633705",
-    "assets/femc/equinox/battle/art/revamp/fighters/minji/moves-1.webp": "b834d8d622e1cfb63a57951631b2fa091c38db133f6b8d08b4e7d5ee5a58604a",
-    "assets/femc/equinox/battle/art/revamp/fighters/minji/moves-2.webp": "9d9ca0be4e131832719552a25ac2336fb654aa3eb8a2cbea3bbe22bead16787b",
-    "assets/femc/equinox/battle/art/revamp/fighters/minji/moves-3.webp": "13fce390b082b18b81e4fce7fdd9a7213c601d7f9aece100f157fe6c869ecc8c",
-    "assets/femc/equinox/battle/art/revamp/fighters/minji/moves-4.webp": "36a21efdf931618d3424cec8ae84e77d18f6052c52ef05ec2a33954c057836f2",
-    "assets/femc/equinox/battle/art/revamp/fighters/minji/moves-5.webp": "7641c969f7e10fde619bc71b633641a9c4468464224d8c5019955f7cde44ee9f"
+    "assets/femc/equinox/battle/art/revamp/fighters/minji/moves-0.webp": "6e6631e3b67110364b45f317c3e399cccffba1988300d3c377624d55b5a094bf",
+    "assets/femc/equinox/battle/art/revamp/fighters/minji/moves-1.webp": "7b9dc183fa4cd2bbf9981cc566ab84a8542e1df65e4ac8546ec5579fbd0a75e9",
+    "assets/femc/equinox/battle/art/revamp/fighters/minji/moves-2.webp": "6feef5e157b160e9c70e74d69db7008eb3aa7248a7278904cf7c21ef5e88312d",
+    "assets/femc/equinox/battle/art/revamp/fighters/minji/moves-3.webp": "88505b1af91add48b1085eb2d91f171548d79ad83b309ce98ae4b09b6b851e73",
+    "assets/femc/equinox/battle/art/revamp/fighters/minji/moves-4.webp": "c2289141d1eb891c2bc1c668c233b839ffffc75550459e16402e3fa22795789c",
+    "assets/femc/equinox/battle/art/revamp/fighters/minji/moves-5.webp": "b017b24035e64170c47627f1b5f5fd9bd0bed26df9af1b70e64947393b24b172"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68677,14 +68677,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/minji/persona-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/minji/persona-0.webp": "6abefba2b349562da4f90bebe22d1070777cde871ddaf7cabac2e12fe76e093b",
-    "assets/femc/equinox/battle/art/revamp/fighters/minji/persona-1.webp": "d3606fa562fd00627a86166800c9410dba0a6a6b67e1a5eb2a789cefde89eb74",
-    "assets/femc/equinox/battle/art/revamp/fighters/minji/persona-2.webp": "19fe01f49dc8d50b65f8b8bb81035d3e8a8644a90bb5918ad35cbc16af29a48d",
-    "assets/femc/equinox/battle/art/revamp/fighters/minji/persona-3.webp": "936a8ec06c78b81293ae101970c6380acce843086d58a87e5193a8ebbf1832cb",
-    "assets/femc/equinox/battle/art/revamp/fighters/minji/persona-4.webp": "0e9f72dda064f2485ead5b54684147d3bf89bc5caae1dbe96b71352d3a926d9f",
-    "assets/femc/equinox/battle/art/revamp/fighters/minji/persona-5.webp": "861b962bbd792c1b691b66c98c8e08b4f6712dc1ce9e50b57e8357bd8ad63537"
+    "assets/femc/equinox/battle/art/revamp/fighters/minji/persona-0.webp": "1f9faafab124f2c5c181222cde669167a1682a67fec65432e19b526a6a4b0418",
+    "assets/femc/equinox/battle/art/revamp/fighters/minji/persona-1.webp": "c15ce162b8eba3f02ec21e7af91eba5bd09d107f62a8bf14a0711e7bad7e4693",
+    "assets/femc/equinox/battle/art/revamp/fighters/minji/persona-2.webp": "4f645e98a212467d8a8825702129f4251f508e3eb4974065da1e380cef41058d",
+    "assets/femc/equinox/battle/art/revamp/fighters/minji/persona-3.webp": "fc5e635ed1ce3ae5150dfa04f04860c0a79be4bf4c1abe6d95fbf00b1dc981cc",
+    "assets/femc/equinox/battle/art/revamp/fighters/minji/persona-4.webp": "5ae23e831d3813147b51f9263872194cef2a6784c66fe26e4aabbe4e9127090a",
+    "assets/femc/equinox/battle/art/revamp/fighters/minji/persona-5.webp": "68e4083422adccb8576d1cd70f47e3a012ae1631224270079ef1dd80db420b5c"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68697,14 +68697,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/solar/attack-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/solar/attack-0.webp": "f9152f343346390cc0b5075714269ca7d2bd21651b116dc55ea1ebd1e0c54671",
-    "assets/femc/equinox/battle/art/revamp/fighters/solar/attack-1.webp": "2e011245f6e3ea32684370b9bff1f48ba036a9d7674bbe136675cbba0c2ec221",
-    "assets/femc/equinox/battle/art/revamp/fighters/solar/attack-2.webp": "4731934110016f25ee35dbcc9b94c9e9f9a864a7636d14bc157138c09d37b799",
-    "assets/femc/equinox/battle/art/revamp/fighters/solar/attack-3.webp": "87ae76594b7e0ea565808a87da037940aed4ce7f188e1e8d64e24f3f6f251e9d",
-    "assets/femc/equinox/battle/art/revamp/fighters/solar/attack-4.webp": "cbb3ec0b39086f5698ebd80310112381fcaf23113edfb8b0a76394c1e1e6a4dd",
-    "assets/femc/equinox/battle/art/revamp/fighters/solar/attack-5.webp": "90ddccb95392345c3842fbabe040d78c5262a0c8a896119e4acd358f0cb00ff5"
+    "assets/femc/equinox/battle/art/revamp/fighters/solar/attack-0.webp": "ecb24946a92bcb29f947fe86c9bdbee2d4c70d81b74e4e0caa777006d150049d",
+    "assets/femc/equinox/battle/art/revamp/fighters/solar/attack-1.webp": "fd7f592ce451c9c0b61acd7a712da0a0c75dda70c95f4011c97c1f26c421f52c",
+    "assets/femc/equinox/battle/art/revamp/fighters/solar/attack-2.webp": "ed9d7c1a9c3e0417621dc82898b2653a004a24db563d07787b913e81ec55587a",
+    "assets/femc/equinox/battle/art/revamp/fighters/solar/attack-3.webp": "fc9d1ddf8fe72bb0b556a76e3ef041efcd792c3016acc13d8a93995d0b9f6792",
+    "assets/femc/equinox/battle/art/revamp/fighters/solar/attack-4.webp": "85b7fff172c6e8035dfb23deb946dfae4e034301e92e014f0cd4cab021ae02b8",
+    "assets/femc/equinox/battle/art/revamp/fighters/solar/attack-5.webp": "9151591af9e69719ca0ba0f422787c1f5e307390b8aecf7b58c2b56f1ded8e9f"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68717,14 +68717,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/solar/commands-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/solar/commands-0.webp": "6905bb7889c8341c3b127cc495677eae30e0bdd513685ffb669d1954fbae867c",
-    "assets/femc/equinox/battle/art/revamp/fighters/solar/commands-1.webp": "d5a35512d0eeb7602fcef5434246b89b9b518b31074793b9bcd12a71f8aace90",
-    "assets/femc/equinox/battle/art/revamp/fighters/solar/commands-2.webp": "1efae266b88788147294874c7ef735fe775e4500168fc1573733df82506ee67d",
-    "assets/femc/equinox/battle/art/revamp/fighters/solar/commands-3.webp": "fa07152a238febfac7eb9f883ee0dec027cb008d3925fd3fd6f75926b03ce130",
-    "assets/femc/equinox/battle/art/revamp/fighters/solar/commands-4.webp": "75aa21ffee4c21266205c0a630ef74a08504d513744d22f42bcab7e5108cbd66",
-    "assets/femc/equinox/battle/art/revamp/fighters/solar/commands-5.webp": "7d84c14f2f3d73bec0ec05c196627acae24a05b95ba59b161b5ed64ede31edcf"
+    "assets/femc/equinox/battle/art/revamp/fighters/solar/commands-0.webp": "35760a47a6767fdc847217051a81c443a752636a51b994a3aef2e9fc1e31a044",
+    "assets/femc/equinox/battle/art/revamp/fighters/solar/commands-1.webp": "9cd2b4371940cc8ddedcf54f314100bdc639589032dd88577e6b4f24c3b80c42",
+    "assets/femc/equinox/battle/art/revamp/fighters/solar/commands-2.webp": "e3042e9ee90b6222b4673af83f64c6279b2592d4c053cde704fb6d2342ddd786",
+    "assets/femc/equinox/battle/art/revamp/fighters/solar/commands-3.webp": "122a0a9bae97d4901f58adffa5370f57ce5f83abc9a594bfcfbfbc533462e075",
+    "assets/femc/equinox/battle/art/revamp/fighters/solar/commands-4.webp": "4b1442d3fc8bdd8dbcafbab88d37f10a85ebb28ac03491bab6bce897bfcc63d7",
+    "assets/femc/equinox/battle/art/revamp/fighters/solar/commands-5.webp": "ad2784155fe579f264bc22fd9b6d68a064eadb58db5f6947ecb5b2a6dd2eaf59"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68737,14 +68737,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/solar/hurt-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/solar/hurt-0.webp": "7ae15479ae11950d11bf6e875637bb14cc7f66c842ea6f1c6b527ca1b0046c1d",
-    "assets/femc/equinox/battle/art/revamp/fighters/solar/hurt-1.webp": "1d7c87da74db075da71ebaea2a48dd77352ac6a570361c588f4f12b740729cfa",
-    "assets/femc/equinox/battle/art/revamp/fighters/solar/hurt-2.webp": "221280c90987379c77ee55055608d5ba5169f93ecfb327f34e7921bec94f5070",
-    "assets/femc/equinox/battle/art/revamp/fighters/solar/hurt-3.webp": "620ac848ab88a10a0e85d57661d8bd7fb80b1a5f70ca8c93cad3358c95c3f2c9",
-    "assets/femc/equinox/battle/art/revamp/fighters/solar/hurt-4.webp": "c925be844403c373fa9232d96560ec681ea53f95cdc87163aaeb916dbec78dc5",
-    "assets/femc/equinox/battle/art/revamp/fighters/solar/hurt-5.webp": "75e50d585f443f0e63ddf2e6a059e223d955ef5da9e0105200f23e924cf7823a"
+    "assets/femc/equinox/battle/art/revamp/fighters/solar/hurt-0.webp": "a629b21a37606c77cc7da2d8b74f61cacb8c6ccd54e4084e3550662ce3b4a074",
+    "assets/femc/equinox/battle/art/revamp/fighters/solar/hurt-1.webp": "e0796e9b864fbbb24ad7b2d19bdaea994448430e234b91e824d6908cbd331a67",
+    "assets/femc/equinox/battle/art/revamp/fighters/solar/hurt-2.webp": "18ff1b1c76bcdbac064d65029b34bb931fdc58fec1214ade63140aa4021efae5",
+    "assets/femc/equinox/battle/art/revamp/fighters/solar/hurt-3.webp": "1420e061e6a5f4decb1751f2f9412fd98720e7131a243f100959a1bb8bd85139",
+    "assets/femc/equinox/battle/art/revamp/fighters/solar/hurt-4.webp": "94b77f41c3478ecff876261aa990e82359b9da08253ddb5973803c69c45a3403",
+    "assets/femc/equinox/battle/art/revamp/fighters/solar/hurt-5.webp": "e00c348dd47849c448e28ffc189bb073596a0cd1519a237e1d48d5f86c67f428"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68757,14 +68757,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/solar/idle-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/solar/idle-0.webp": "0980bbc17f1f3b95a37b42a1097f6eab7ac82c37f6a54894f6a0996afdd66b38",
-    "assets/femc/equinox/battle/art/revamp/fighters/solar/idle-1.webp": "1a2f0aaa09ca1decd8a468f3a06aa095ce6bedd0a223b1a462ed8ebe82da21eb",
-    "assets/femc/equinox/battle/art/revamp/fighters/solar/idle-2.webp": "f67b95f3979750eeb9615f74222ac59646089e5733e406dd28394886497ca310",
-    "assets/femc/equinox/battle/art/revamp/fighters/solar/idle-3.webp": "725ef64619176e3de4dbae253f30aaf55ca855dd648f398f262d8b047ffd50ed",
-    "assets/femc/equinox/battle/art/revamp/fighters/solar/idle-4.webp": "04a676a138de4dc55f5ae8eff0a3e7c9d347a6ce98e5a033c2f19f951cb9cb3c",
-    "assets/femc/equinox/battle/art/revamp/fighters/solar/idle-5.webp": "c8fa5ca736ab3f44110c432faeff5b3c62501156c84f4c1853dfad9ca0156d39"
+    "assets/femc/equinox/battle/art/revamp/fighters/solar/idle-0.webp": "c4d6018823a4bcc53c25b470ed74093122d216ddc5ce141544d64b035572cddf",
+    "assets/femc/equinox/battle/art/revamp/fighters/solar/idle-1.webp": "f78eeb6d8849dac75fc3f82f8d5e4fbcf72d925539837c6689ad5893e326a571",
+    "assets/femc/equinox/battle/art/revamp/fighters/solar/idle-2.webp": "010a9a6dfaa7efc363a8c1e7afe83127cc2203ace0e6d5a710818cf7babea202",
+    "assets/femc/equinox/battle/art/revamp/fighters/solar/idle-3.webp": "6da8c93f551652ac7bc683ce7c64b413089212a4840b8e792d47949c717c7d94",
+    "assets/femc/equinox/battle/art/revamp/fighters/solar/idle-4.webp": "193f562bdfa30609395b7d39a9ca3f24155c643d37b14856d8308da357fd5b82",
+    "assets/femc/equinox/battle/art/revamp/fighters/solar/idle-5.webp": "f8b4aa757001651428aeec6c7a493f0e20e38d6eca5709def8a34ba2f010c22e"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68777,14 +68777,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/solar/moves-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/solar/moves-0.webp": "23e1e1da3e1bfa8f4f2ab4de411a45fa806d6d6acebbd72391f88f9ed2feab2c",
-    "assets/femc/equinox/battle/art/revamp/fighters/solar/moves-1.webp": "14aed0d1f5fe9d151b01e741eaee60237f98445013c58ba78ad9e1570ed28dd5",
-    "assets/femc/equinox/battle/art/revamp/fighters/solar/moves-2.webp": "4398c0e6e2ad180e90d853449aa0592c05d4467ef483879c8bebbd4d92ce6b6a",
-    "assets/femc/equinox/battle/art/revamp/fighters/solar/moves-3.webp": "8cf32ee5140376e4800fd7b76ff16f92e264379b8db184cb226ef2022fd714eb",
-    "assets/femc/equinox/battle/art/revamp/fighters/solar/moves-4.webp": "ddd567570818cc832072af5f76b8c0bbf05925881ee3c55ea6b541aecf86d785",
-    "assets/femc/equinox/battle/art/revamp/fighters/solar/moves-5.webp": "e0589d8744ae15b9a5488992a04a404569dca6186a3b67f87b163f87e1c48bc9"
+    "assets/femc/equinox/battle/art/revamp/fighters/solar/moves-0.webp": "4a96d2312f0f5ba3eccde6e5cb1a4a9a299df1265db2faf2da24ef772ad1eb72",
+    "assets/femc/equinox/battle/art/revamp/fighters/solar/moves-1.webp": "13d193dd59fc4e1674eefbfa234e68cb412a1c7161395ef339c42a58ddf4f132",
+    "assets/femc/equinox/battle/art/revamp/fighters/solar/moves-2.webp": "c992f826837acf4cc02b336016cf5855c51d59746b9d49508a03bd68ba3cfa8d",
+    "assets/femc/equinox/battle/art/revamp/fighters/solar/moves-3.webp": "ce38c450e72d26da9aa7e9e62c38d9c64f0e0d4e9c82cfa1bf56d1abfb6fec7d",
+    "assets/femc/equinox/battle/art/revamp/fighters/solar/moves-4.webp": "5b9788a492fc8f5189fb17acf0dda32da606c1d4281d7ba8fdb66a151802a132",
+    "assets/femc/equinox/battle/art/revamp/fighters/solar/moves-5.webp": "569db43d94e74d3b0a8b0780ea9d29a0c57afe711bfbce14d1788d17f3f8f708"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68797,14 +68797,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/solar/persona-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/solar/persona-0.webp": "5aeb8ba55467ce607112ebbc4f5703bea9a2a08dc00ff142f8c32dd2592e18e8",
-    "assets/femc/equinox/battle/art/revamp/fighters/solar/persona-1.webp": "1ee2c32b0413256cd84080ad5fb9eaf243cacfd463629592710eb6ea5d3cf852",
-    "assets/femc/equinox/battle/art/revamp/fighters/solar/persona-2.webp": "65d83966929e66750d421b8aae3204b2ef716d0a457e818334d0d1d3b9d55809",
-    "assets/femc/equinox/battle/art/revamp/fighters/solar/persona-3.webp": "6395c2c57d7c5e2f8f902980ab3898da2bed6c68d7860f47b330fd80aa6de7b3",
-    "assets/femc/equinox/battle/art/revamp/fighters/solar/persona-4.webp": "89e5485e2f2cc4b00e2bb29dd625ab02b35d81d04c08b4a5d4834ebed00d5144",
-    "assets/femc/equinox/battle/art/revamp/fighters/solar/persona-5.webp": "667245d86ea681c0371e0309219a2eddf31a990b0c70804aaa64e6c8c3c88a31"
+    "assets/femc/equinox/battle/art/revamp/fighters/solar/persona-0.webp": "063564119d0210a7d87e35cfc26695778dce253f0c172224fbdaf3e956433073",
+    "assets/femc/equinox/battle/art/revamp/fighters/solar/persona-1.webp": "2c4ac0ee6ce42ff42c86d3c0aa41b2b8562d7a3cf364dae5b45b4cc659ce7e7a",
+    "assets/femc/equinox/battle/art/revamp/fighters/solar/persona-2.webp": "703ffcaf3b7d98de13ba5a53a26837f43d14915e79a84b52cfb86e911b860fe3",
+    "assets/femc/equinox/battle/art/revamp/fighters/solar/persona-3.webp": "bf49e3365e4e065e65e1f8e36716b5e4d25c4bcaa11bb36879ddefd0f470078b",
+    "assets/femc/equinox/battle/art/revamp/fighters/solar/persona-4.webp": "bd51e108dab1ac70a48ba296a40bce3267498d3e21c61af1bb36d9c8026319fa",
+    "assets/femc/equinox/battle/art/revamp/fighters/solar/persona-5.webp": "6d780f66641c18761bbb8a84fafb1ade9d033ecdd602de0d7bab7f3e43176530"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68817,14 +68817,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/yunjin/attack-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/attack-0.webp": "0c9cd6a3f2a7e31fa86eb2b8fe65d21000588faf53297950524fb73b30dbea05",
-    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/attack-1.webp": "641629406320c5fb029207fff8c0b9ff58ce04c8d2e7de7a1a367ae6e855bb4b",
-    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/attack-2.webp": "9acb4098a45b543eece4df77f67924f044c6088a339d2aa4a8e07b6a1342f599",
-    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/attack-3.webp": "a308de4fbfb9eb33db243bed96778460826be1a4fa9f0f933814ccf62e52569f",
-    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/attack-4.webp": "b510c8ab4cffbde7b502ac5ddae5d8418535cebfe47ca185efe7048e9cdec66a",
-    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/attack-5.webp": "a3bfad22f3a325e56642925f41a9d0b74902288a1665d40c80586dcc38a8351d"
+    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/attack-0.webp": "98543e264eae69ba421fa4deb01f5b44cc2aa8fcebd607e6e0138818c055658f",
+    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/attack-1.webp": "fb2a4d0a76daca00ac7835be7b21d2f0fe36305b462251951914767d875d5e8b",
+    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/attack-2.webp": "94b4a848b208eb00e6c456ac52e8dc5f0817d8496d28dbae4d96526a48c0fdb8",
+    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/attack-3.webp": "dedd676515a92607f695c0ebafd59428e0408620c5d84206ebafe0b1d8774877",
+    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/attack-4.webp": "45f9522ead8914d98e892d8fce61b06d04d62a9937a9612fcc55c3374c6882a8",
+    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/attack-5.webp": "92b48ffd508c295548b5265931bd5dd7abb5347ff07c413dddeddaa4f4a4e00c"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68837,14 +68837,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/yunjin/hurt-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/hurt-0.webp": "e7bf6279c806ab5b27372d22e23dcaa969793ba1f03ae1d281b5903fd036496f",
-    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/hurt-1.webp": "e722417a494fb68bc1cf7d55561c056a105a2f5a1bdbb64296f29a832180d5f6",
-    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/hurt-2.webp": "3833a6a5adad532c5b0513cf2815e81132684570ba7d8cba251431539a82dd3f",
-    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/hurt-3.webp": "2f7527240878322c21f756ab3bd3a8c24d96a324c3d45d9637d6a7de9270d02c",
-    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/hurt-4.webp": "5a350b6de233804cf5ee0fac697e01437b94c1a691851a17158d637cb0105c59",
-    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/hurt-5.webp": "5a6054efb3d118d60c3ed6ef231afe889deea0f2ad5fbd2b0cb121c32e6964d5"
+    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/hurt-0.webp": "18fb80348f6b674e3ef4f47f86c32d588d4851a24c7e99f12ac50ca7ea8125fd",
+    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/hurt-1.webp": "8219aee777c4fe9649df8d7f8b3bd042e3f12b569e1d07e092675065638bffbb",
+    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/hurt-2.webp": "4e2ad59b6c2443bdf99312d3e8d2e8f41018125c6a3ef1f3ab52acbc41dde1c8",
+    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/hurt-3.webp": "82a9f5a4a37ae5ad0c596589d7faecdf9f5446fe47b177d3a3341f8f933542b2",
+    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/hurt-4.webp": "3aa46acb5b675df82bdf2420be561ac16cba13ca2d6d3afa56615aa68ff4bcde",
+    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/hurt-5.webp": "96c10a3888502e8224c3a226789e751dbe0cd2bd2c0269f752ab7f8b7a1f1bd1"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68857,14 +68857,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/yunjin/idle-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/idle-0.webp": "2a05437551e9a99f0e025f68a81571e9d8ecaa26deead010da2914da61667c4f",
-    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/idle-1.webp": "cf8d671018e9540dc600f521dde2fc2464d68591e73c8d6c4cb6ac0b11fd5121",
-    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/idle-2.webp": "44ed0e900a228e13788076d1114d55af6f6264c9e2baa26aed6698b9299668b6",
-    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/idle-3.webp": "31f4ca71d60aa68902ad1f71adaf187914b517b5e21d0eb8d97f1a637bba246b",
-    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/idle-4.webp": "b84770f35eff1ed0079b6a8e6abef14208efdcf32a8692f8137a6f9e86991727",
-    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/idle-5.webp": "03da0604c9ece6c57e4414fc97052fba9e785e229e0b8fbc298f724812a6fefb"
+    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/idle-0.webp": "af045afacb97eb0ab4a942790625adb34ab8f5e58581328f199ccc9f9c017cf9",
+    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/idle-1.webp": "eb9cf19c920c708c71395a19e7738ca522d57bbe3069a25d390709594d82a46a",
+    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/idle-2.webp": "0aaa01520ad84774eb18f86952f535b3695f09c688dd77d3cc28410ef780254f",
+    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/idle-3.webp": "a7352185a20e02b88a2114177e104153f33340e87b0fcddaaa882c3cde9b156a",
+    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/idle-4.webp": "81107afcf677a16f5a459d2034372fdb1617b22f4346f6d3d62c0386124e9585",
+    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/idle-5.webp": "c16f55869a9dc6789fdeb1b83879ee66d9df0f22fbe00cee1d5b9a71be1b3376"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68877,14 +68877,14 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/yunjin/moves-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/moves-0.webp": "4e593bb99da91a56ae5699dc1719fc023dbc2c600ed7874d6d3b4e396e9ebd01",
-    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/moves-1.webp": "8666ac8c1d2657dd34b36254a8d360aa2fb58ff05cbed1b3289ffab35c1041c7",
-    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/moves-2.webp": "bd383b122e4119243d862504dcdd0974f296d96df38116071a8cdfbb8488e9cd",
-    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/moves-3.webp": "f0f5a470af461dcea154516a9ff0099f8aae1db4a05c7bfb8dab3cd359a9c84b",
-    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/moves-4.webp": "cc58114b6aed885fbbfef80291da13178fccd95a503094578021c559c742e55f",
-    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/moves-5.webp": "86b8c4ec0b1944b87ba5e327a2c76fc769ee996685f606fab38ba520c65b3d28"
+    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/moves-0.webp": "514168bfbc953596ffba09b7fba40984a2fd73f49be0363018fd8e2c4bd7aec1",
+    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/moves-1.webp": "27fa935f06f2b7076d6deb629ee39dedbf269c72f28613bbe6d2a89e0463dcdc",
+    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/moves-2.webp": "9013ffaa8106a65e8ac22e658f716444feb7b0b505fb119bb4c1b68dfc2abf0d",
+    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/moves-3.webp": "c7346c1ec9aae429798b3f19f0d55e9dadf8dfce858b58aae1cfc9455a4b7eca",
+    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/moves-4.webp": "aad0f697fbd29b1fba656188faab6cd92b37afe0a59087719ed4db7de5223903",
+    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/moves-5.webp": "16f9bb74f332da4067fc673d957166c1b8d86f4e2f33ef482bfbb60802c51e9f"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
   },
   {
    "batch": 215,
@@ -68897,14 +68897,740 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/battle/art/revamp/fighters/yunjin/persona-0.webp",
    "outputs": {
-    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/persona-0.webp": "5a6efb5d4d3a9d5ef59f272e4e22b67d3ee1596aa1479f7e1033c8ee31383c8e",
-    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/persona-1.webp": "2f878d4a1bc277dde03a359282330361e020667b599797eb22bafeee4bc65f2b",
-    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/persona-2.webp": "6e640eb16ab0a4f1c9b5e1ad530e2f641bc3fd4dc65272aeb9c2bd6a45b689d8",
-    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/persona-3.webp": "14a61bb0294dc9938abf8ee336052cb73e21ae97426e053917ba0c2cb49aac48",
-    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/persona-4.webp": "87498d35d8ada0b3081703bbcd0bdece59dcf56eaf83275ef3b4a31b51978a28",
-    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/persona-5.webp": "1697071247813fde2ce92e8a4b5bf4ae419fd18de3c389861e785c64a7ae505b"
+    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/persona-0.webp": "fcf313ae9de23f52d6c9ba0191f20c5cc753e8f54ac87c1f0924cf076a34f821",
+    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/persona-1.webp": "52b5c1572cd1e730a1ce939c6a4cd689732d8c138ed5898bfab4766f21da2f47",
+    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/persona-2.webp": "fd5d8d34e6246b8332086afe8f86f276657830a1206c9aebe5a888cbcb449b5e",
+    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/persona-3.webp": "a52acd81616ef553d82d0a9ec78ac3cc842dab2484d32b75988e514e72cb166a",
+    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/persona-4.webp": "6ff7076c78780077be3640c353bc8fb0d867c4913834876faa7ac9e78dbe5522",
+    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/persona-5.webp": "f2cc815cc9324a13ec5205c4c19c329eccbd3481824f594834204a340d4d975e"
    },
-   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters; demo 161 only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-big-aigis-attack.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "b09e2fe2ee33c48d1c855ae5be7df67a8dbbeab45f23283caae818122cf117c4",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/fighters/aigis/attack-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/fighters/aigis/attack-0.webp": "3409b12fdcfafa5408aa6c32528a67d408efbf5673f95cf614bb166641b588a8",
+    "assets/femc/equinox/battle/art/revamp/fighters/aigis/attack-1.webp": "307fe24c4e576de7de7f5a87585a2634a4b50dead9634287c9536b1307d17ffc",
+    "assets/femc/equinox/battle/art/revamp/fighters/aigis/attack-2.webp": "45faab082bde18996be90ef89fffe35b5d5cd2387aae44321a6ebb7117f43adc",
+    "assets/femc/equinox/battle/art/revamp/fighters/aigis/attack-3.webp": "a24d9a17c56d2fa8975d58f3c101b88160a622a809e904e68523fb40eeed4d47",
+    "assets/femc/equinox/battle/art/revamp/fighters/aigis/attack-4.webp": "b307140dca7cf0e387011bad30458505c3d7de31674ab1910f9b2e17da5c5da1",
+    "assets/femc/equinox/battle/art/revamp/fighters/aigis/attack-5.webp": "53e0cbd8bd0960ce2e4cbae3ab005d9c77f62b6e4289c905049a9d6407288e45"
+   },
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-big-aigis-commands.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "1130297c0d84d43a53a55cedd504214b4aac0619d9e5346bcbedc7b1f74816e6",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/fighters/aigis/commands-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/fighters/aigis/commands-0.webp": "fb91efd21beae67b3ea2484ef53db96e8f87b0bda4bfd2a222a55a6508cab544",
+    "assets/femc/equinox/battle/art/revamp/fighters/aigis/commands-1.webp": "4d452bf6c17ddba30cb1ad839d3751cc7801be58612770a0b629a3bb4da866ce",
+    "assets/femc/equinox/battle/art/revamp/fighters/aigis/commands-2.webp": "647dcaf07679ba19fbcc08dc1b628806632df3ed4f2b85e1f0fef0f417275ad6",
+    "assets/femc/equinox/battle/art/revamp/fighters/aigis/commands-3.webp": "dcf34359dc4a2e9763606defc4a31eec6c5c9236c5754c4d4e8fc13bc94800f8",
+    "assets/femc/equinox/battle/art/revamp/fighters/aigis/commands-4.webp": "5d5f7b5e55ae7155087c852da5df001083e395c543c89eaa9de5724752444201",
+    "assets/femc/equinox/battle/art/revamp/fighters/aigis/commands-5.webp": "a412cfdb8128654837e9ae2c0bbf9a9dc9e3c51b3d5e95594f989be21de61320"
+   },
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-big-aigis-idle.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "8d5acb771d47cb7bb61c63ac27f56d31cad865eeb117ebc330223967d0c9ef50",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/fighters/aigis/idle-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/fighters/aigis/idle-0.webp": "f9a511b81e1fa3c4947d7ee262bf2fb488e0a72a7131fe9291df8f14a4ae0219",
+    "assets/femc/equinox/battle/art/revamp/fighters/aigis/idle-1.webp": "227defd46e9a1c37b1551b5e93243a7fefe419c34669ecc42e248d2bce2aa4e6",
+    "assets/femc/equinox/battle/art/revamp/fighters/aigis/idle-2.webp": "4250d53ac2e2b89febc9633a5d42520e338eacc553ad1be18cd941e03d431526",
+    "assets/femc/equinox/battle/art/revamp/fighters/aigis/idle-3.webp": "827cf8c28e19342d552e0914f7dcd41f0455a585d161d6416c9c74ca5cc85ccd",
+    "assets/femc/equinox/battle/art/revamp/fighters/aigis/idle-4.webp": "280a5703ded462f36d624681cc25a8d30339559cd59cb0ff88cd715bb760de8f",
+    "assets/femc/equinox/battle/art/revamp/fighters/aigis/idle-5.webp": "cde392b5bd2e1e2ffeba21c5b3691a7ad5e19e317fd854f64a5e8dc47b72228c"
+   },
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-big-aigis-persona.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "0a097d6f27dd1d02032ca8783f288a7060ccd7f447ab28966c914db82b6024bb",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/fighters/aigis/persona-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/fighters/aigis/persona-0.webp": "222655918aedb23f539979b87e0e84ae2fbe359e23dab2d958ed2070504f9a25",
+    "assets/femc/equinox/battle/art/revamp/fighters/aigis/persona-1.webp": "93793e1172e4b5d81654b1ed82359425cc6e6e0a510a611664060ec0baa43491",
+    "assets/femc/equinox/battle/art/revamp/fighters/aigis/persona-2.webp": "232f6f7f4696f68c0b969252e081690a5dee73b30add07ba597873a2df975746",
+    "assets/femc/equinox/battle/art/revamp/fighters/aigis/persona-3.webp": "fd6be2dc5377ea1112825e313b38bed77db396fbd85328df4bf1efd04246b14d",
+    "assets/femc/equinox/battle/art/revamp/fighters/aigis/persona-4.webp": "8c01b7b9cb61b9b01d5211dd24c76a02f7edf5ea4f114d0da409b41ac3fe820a",
+    "assets/femc/equinox/battle/art/revamp/fighters/aigis/persona-5.webp": "fb280f99f8ae8da4cd6fe964e558ed4ddf93f7859e94fd8122fb932cfbd8f146"
+   },
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-big-akihiko-attack.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "2f9df62b88c1f0118e909eaf0c7d41be42f8c64e64cef366013e1abdeac6ccd2",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/fighters/akihiko/attack-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/fighters/akihiko/attack-0.webp": "ac878c182af10dfcc63dd5372468928c9165dfe22e0260809d9ca24f814f4750",
+    "assets/femc/equinox/battle/art/revamp/fighters/akihiko/attack-1.webp": "4d1d8db17b95f437a420dddb37cea64bf43e5878683b29f0b29105ae17086a9b",
+    "assets/femc/equinox/battle/art/revamp/fighters/akihiko/attack-2.webp": "c1b04bfd6d6962f9217c656679e84a82f46cb00c5e08f29de908a997a9222676",
+    "assets/femc/equinox/battle/art/revamp/fighters/akihiko/attack-3.webp": "b015d2acad56bca8d8a7876fe36f8d6371a2547e349706af10e3a02c24729b88",
+    "assets/femc/equinox/battle/art/revamp/fighters/akihiko/attack-4.webp": "05210130a814f8fb390ae00cca9ad178ce360b0161d44dccf8c9a79b36f9a372",
+    "assets/femc/equinox/battle/art/revamp/fighters/akihiko/attack-5.webp": "51f9703e2a5f5c6a5f309cd9e1005639802bb7570288938a492ea8b5610e9be4"
+   },
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-big-akihiko-commands.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "f74c80949396fceb9c7265a2e0aa95d88a465be0d791dfbde0207392dfe68084",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/fighters/akihiko/commands-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/fighters/akihiko/commands-0.webp": "6172e445783e382400170d5d4e760170668f9513c43174d2575ba10c4a00d297",
+    "assets/femc/equinox/battle/art/revamp/fighters/akihiko/commands-1.webp": "b7fdd0014a67c187865c26d3c005709c898a43da86e63cc9ffff7b3782819fc3",
+    "assets/femc/equinox/battle/art/revamp/fighters/akihiko/commands-2.webp": "030d000257ba4c035dc3c062560eeb43f08bf1243c0329d1020371949fcd9c89",
+    "assets/femc/equinox/battle/art/revamp/fighters/akihiko/commands-3.webp": "4181feeb789ab12d4e85096c25136b77ba7a1b086f21ebec914a179ea74959eb",
+    "assets/femc/equinox/battle/art/revamp/fighters/akihiko/commands-4.webp": "2a13f2db923437f056d634a2196ff9f52d4d60e0414e8ff4e982ce450037b03c",
+    "assets/femc/equinox/battle/art/revamp/fighters/akihiko/commands-5.webp": "db82b56126c1814ae23e2657a81cdd60f23a5280d7d0efc02b3cae935922d73a"
+   },
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-big-akihiko-hurt.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "05067defd9ef28c0038f714047a06fbee8e5fecb1a35667aa04b2c01588390e0",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/fighters/akihiko/hurt-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/fighters/akihiko/hurt-0.webp": "d0d231c38895ea0d0c38c9e700f98e6a8085861ed00b8d14bd27677dec7f5474",
+    "assets/femc/equinox/battle/art/revamp/fighters/akihiko/hurt-1.webp": "3c495e8792dc9adaca5d6e042f663f59ede99b516a6bdd96b73bb72f6a158483",
+    "assets/femc/equinox/battle/art/revamp/fighters/akihiko/hurt-2.webp": "0ec5713472ea90f938ec2630d419e50302e47dfb69ed1f564670a0f7166c1ef4",
+    "assets/femc/equinox/battle/art/revamp/fighters/akihiko/hurt-3.webp": "300b48e60be84c93f697fc73aadac5ad39eb770ccbfbd86f6dfca33411a96d18",
+    "assets/femc/equinox/battle/art/revamp/fighters/akihiko/hurt-4.webp": "bf3c856d1090282a96d4d278841c82828160e2174decd95c72bc648bcfd1240e",
+    "assets/femc/equinox/battle/art/revamp/fighters/akihiko/hurt-5.webp": "e2400f7538d669b934315dd1826b89bee00e24339adbd04f7a000f304544e342"
+   },
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-big-akihiko-idle.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "d7d5a422fe858bd98dbc5c08ec986b29408a6d651c30c5b1289d167e6f13e93b",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/fighters/akihiko/idle-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/fighters/akihiko/idle-0.webp": "324a7c03dbc16f592315737bb3726cbeb53e9ab34be44516d7a308f86a2bd5e5",
+    "assets/femc/equinox/battle/art/revamp/fighters/akihiko/idle-1.webp": "cc84bab55d9371e7bf8bf56c947df357f868bb238c2d26185a67d04756241f19",
+    "assets/femc/equinox/battle/art/revamp/fighters/akihiko/idle-2.webp": "afa9084b4ff55fbc5388e70da5333d3b00daf6d1718fa5fea0e57f40e24b607f",
+    "assets/femc/equinox/battle/art/revamp/fighters/akihiko/idle-3.webp": "5d85c145d314fb2ec6eabc4aab7cba0cf4cf35c5d0f16f442863f09c7d8aa857",
+    "assets/femc/equinox/battle/art/revamp/fighters/akihiko/idle-4.webp": "6b8a5fa909f4a637106934ee8e725fc35f0f01052e96845f5db286f54c86ca0c",
+    "assets/femc/equinox/battle/art/revamp/fighters/akihiko/idle-5.webp": "5f40ef1daa575555edb883aed72e4745e0b19a400ff82e20a473e9529a92f6cd"
+   },
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-big-akihiko-moves.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "b6ee008b97e4dd1de069facab704c197a0c8b9b9d30353efe1de607832c3edfa",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/fighters/akihiko/moves-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/fighters/akihiko/moves-0.webp": "3dada07a7033e0e9982c1e8aa33ae0bb84978441fd09045b0be0d57d14d6610b",
+    "assets/femc/equinox/battle/art/revamp/fighters/akihiko/moves-1.webp": "1265941e26d6e3c085d020af027eff1b36bf129438a032fd751f502f5ab64f9e",
+    "assets/femc/equinox/battle/art/revamp/fighters/akihiko/moves-2.webp": "7958afece80ea2e9051d61d4a631ca0edd33f8b71cbef8be49460d15aecb866d",
+    "assets/femc/equinox/battle/art/revamp/fighters/akihiko/moves-3.webp": "4c21f809f66a1f9e97e8ff2f40fb599c1b6219befc1e50823a757b54c0e42bd7",
+    "assets/femc/equinox/battle/art/revamp/fighters/akihiko/moves-4.webp": "afedcee173acb0192d27deb24f8e5cc80c9ecedc0132175ba551949774a32cda",
+    "assets/femc/equinox/battle/art/revamp/fighters/akihiko/moves-5.webp": "cbf6965badca057ce4542bae5843f367f32ac66fed124afa57575c8365d352b3"
+   },
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-big-akihiko-persona.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "6c49f156947eb64d4da81dce2a7fc18501bd557a80fe5d826549c0dfce564076",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/fighters/akihiko/persona-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/fighters/akihiko/persona-0.webp": "cc1a7433baa7d735462368d3e6610c2e7aca8caeba7f6da281f8d531bdb35cac",
+    "assets/femc/equinox/battle/art/revamp/fighters/akihiko/persona-1.webp": "a7d0b6c2d8299aef9ef9f6baba8c816e98cbd3a32acb88b5685cc8a82913ab01",
+    "assets/femc/equinox/battle/art/revamp/fighters/akihiko/persona-2.webp": "52cf8c767b13194031a92d2df01618487549a1d41c54a8054332dbb8012426f7",
+    "assets/femc/equinox/battle/art/revamp/fighters/akihiko/persona-3.webp": "58f629f9ca82808be850aef94f3cceb38cace8f86aa391de21857457edc5c648",
+    "assets/femc/equinox/battle/art/revamp/fighters/akihiko/persona-4.webp": "3306edcf48a8f377c9c8c388d180d4323c68711b8732ed8ae1606bb377c76a9e",
+    "assets/femc/equinox/battle/art/revamp/fighters/akihiko/persona-5.webp": "52c6427b3991a73b59af10a81b79c663196ae0a8b9665d66cf704176a9255c11"
+   },
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-big-jihoon-attack.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "a0cf77363921c94f6cce16c7168e73eded692adf824c9193d3bfbcd86c004f75",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/fighters/jihoon/attack-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/fighters/jihoon/attack-0.webp": "ac91e0ee5398b2d56b2812be2b6eb32faca3a096b04e9107a60ef0dab7613ccc",
+    "assets/femc/equinox/battle/art/revamp/fighters/jihoon/attack-1.webp": "a25f624cdee1cc419fbde88cb5b08ac11b753b54de7599f952658680ac7362df",
+    "assets/femc/equinox/battle/art/revamp/fighters/jihoon/attack-2.webp": "4dd5ea6734c61328906c76ea6017d8cafc2d0842ebe700168da08a7318f26d7f",
+    "assets/femc/equinox/battle/art/revamp/fighters/jihoon/attack-3.webp": "bab15e6f9b866bf9bbcaa4b4372f39d3aeab3e8a2dd7015fb6fae06eabe40720",
+    "assets/femc/equinox/battle/art/revamp/fighters/jihoon/attack-4.webp": "6c41a2005aa91f3494f1bc15623f75eb084d5525fa51c96526b988c75b93a721",
+    "assets/femc/equinox/battle/art/revamp/fighters/jihoon/attack-5.webp": "4779329b90efef09343b258880fd4d3f01ee432af65e9c93c023a0899747270d"
+   },
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-big-jihoon-commands.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "0eda7e9ea8959c603dccef392e7a8cb62ecbb1a7f6d01a48d649939ea4c68986",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/fighters/jihoon/commands-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/fighters/jihoon/commands-0.webp": "bb618d37e859dcd4730bda7eee1f3f3f7bd042a42fcc164d8d13978cd152971d",
+    "assets/femc/equinox/battle/art/revamp/fighters/jihoon/commands-1.webp": "ca801fdf422116d76b1ebb86c95ad8bc13fad7b7ec771cc84bfec958ec5b94eb",
+    "assets/femc/equinox/battle/art/revamp/fighters/jihoon/commands-2.webp": "f594d78070817b194af1ea592d2ad44e9a85eed18c83cc5ea0eb081092933854",
+    "assets/femc/equinox/battle/art/revamp/fighters/jihoon/commands-3.webp": "1f87094b204da46335bb0309fee07e3161fed84fa9d113c838fa86566a64452d",
+    "assets/femc/equinox/battle/art/revamp/fighters/jihoon/commands-4.webp": "dcc429abeac37433412ee166a859c1a22ac5cbbd19559f1a35136d2551120eb5",
+    "assets/femc/equinox/battle/art/revamp/fighters/jihoon/commands-5.webp": "a85737cf06faf77e646e3d047e0a7987e3403ee4690b9de5d592ac742203a09f"
+   },
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-big-jihoon-hurt.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "ad147fb5c30316defa704a61c7a89a29dfe9fa91efae752466ca3551f2bbefcb",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/fighters/jihoon/hurt-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/fighters/jihoon/hurt-0.webp": "06ccb01af965f66dd2da84aba5bfaf83c380492a0a143ecc72dbbc1c9aeba519",
+    "assets/femc/equinox/battle/art/revamp/fighters/jihoon/hurt-1.webp": "10b2140490a0bcd4b66e3e778490b971cd4241466107bfadce837d34ebc31b99",
+    "assets/femc/equinox/battle/art/revamp/fighters/jihoon/hurt-2.webp": "7464c618c70adee777cdaa64fbc77d3b3a11a0afd7df5987f7606b9add3a9ac4",
+    "assets/femc/equinox/battle/art/revamp/fighters/jihoon/hurt-3.webp": "051168515ec8bed8c587b0432b68f7e823a2935f5f4aab168a912e8b4c3ebf38",
+    "assets/femc/equinox/battle/art/revamp/fighters/jihoon/hurt-4.webp": "0e3480d9662e304bcd1e6a543ae04742e9824e0405eb4236fce59e6e24144505",
+    "assets/femc/equinox/battle/art/revamp/fighters/jihoon/hurt-5.webp": "bcda303455c617585f7a3611a2625099f225f6d0d1360275e591781e4d5f79b2"
+   },
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-big-jihoon-idle.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "98331841df6475350458380bbf021e64c1ad2a0f6406321999a7063764c25fc7",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/fighters/jihoon/idle-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/fighters/jihoon/idle-0.webp": "e3ac614b2b22279fa0aeed02423829b4e5f0790269940fa451c757ed2f622d0e",
+    "assets/femc/equinox/battle/art/revamp/fighters/jihoon/idle-1.webp": "088e6da4e69304d2b0da23670022147048e568994d62cef16ef04819c5b9b9c7",
+    "assets/femc/equinox/battle/art/revamp/fighters/jihoon/idle-2.webp": "5dfd254f9e6552244a55445785cd6cb7f71a9f2b7e77651d3331e2c549c1d0d0",
+    "assets/femc/equinox/battle/art/revamp/fighters/jihoon/idle-3.webp": "4baa3624ae3f17ca24508e7520e97712119cc91b51f345edfd80ab6d0d6a5b47",
+    "assets/femc/equinox/battle/art/revamp/fighters/jihoon/idle-4.webp": "772274ba5ef1bca8b2e64678a4efbd750517abd192701fba1691a0697c6e647b",
+    "assets/femc/equinox/battle/art/revamp/fighters/jihoon/idle-5.webp": "bd0d874de3995133b38258a07e1b697c599d18803df9073e9556c323869fe914"
+   },
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-big-jihoon-moves.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "f2bcb7db78de44fbea0b76eaf2f86c00b292247a4462c1f99f358da0d427ea37",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/fighters/jihoon/moves-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/fighters/jihoon/moves-0.webp": "922e77a9af54c2ab27243a55b37e7dcaa8186d1baf46d53e1970aef8351a8133",
+    "assets/femc/equinox/battle/art/revamp/fighters/jihoon/moves-1.webp": "1e13f35a760895998ee8a984dbf3afc55f169237688388dd89553e191f0f75b8",
+    "assets/femc/equinox/battle/art/revamp/fighters/jihoon/moves-2.webp": "d11eadacf3aa50896c85026a0cf73b86c232b4952db5c00888fd99082212640d",
+    "assets/femc/equinox/battle/art/revamp/fighters/jihoon/moves-3.webp": "432a9969e857e513a694ac27bcf03184ac16f7939ebb27b6e45a161334cba12c",
+    "assets/femc/equinox/battle/art/revamp/fighters/jihoon/moves-4.webp": "fc184f481cb5371f46c273f2ab7686803a1a803eb870b67c36463c9368e0597f",
+    "assets/femc/equinox/battle/art/revamp/fighters/jihoon/moves-5.webp": "353c28773d9918c101c7c31ba602b15d2c22192ca8b09399c646c842efaf9639"
+   },
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-big-jihoon-persona.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "e33652e1444c5f589da31652e5fce0d266a15738dd5ca25464f2019a0959240b",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/fighters/jihoon/persona-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/fighters/jihoon/persona-0.webp": "7c9df6122613da99303b7603c7b3befa343f183d0e42c971dc86eb2a6842fd3b",
+    "assets/femc/equinox/battle/art/revamp/fighters/jihoon/persona-1.webp": "9554c57a0bf90e7cc8309813fca4fcd5aff74e3da4c5a34aa18f8881dc6e4f52",
+    "assets/femc/equinox/battle/art/revamp/fighters/jihoon/persona-2.webp": "fa58d184bbd13fd014a1135a4efaf773ca086ac40327d698438a3a211983492f",
+    "assets/femc/equinox/battle/art/revamp/fighters/jihoon/persona-3.webp": "74f7c601929fcd1123cbb2bc8d71f5ed3414a10e695f9bd0d9abf7c0c83ab591",
+    "assets/femc/equinox/battle/art/revamp/fighters/jihoon/persona-4.webp": "10e8566a73d1e21da74db9f2efd08d24a18b15ca786c1f8ae80254b141cd3979",
+    "assets/femc/equinox/battle/art/revamp/fighters/jihoon/persona-5.webp": "7b486e9a09ea277943d787c2fd16057237c368175e614404dea54116fdc57585"
+   },
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-big-junpei-attack.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "72f867b6576d7b47bc87692f32a0a1f81b4b3c4d1bfcde338396765f7cdca6a3",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/fighters/junpei/attack-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/fighters/junpei/attack-0.webp": "91efd13aa6aff4521470cc61f21597a27b56a0596f021853c92273d40ee0adae",
+    "assets/femc/equinox/battle/art/revamp/fighters/junpei/attack-1.webp": "dca785aa79b26ee7040f900151b2d7ca0e3367935cad2569c0231805df901771",
+    "assets/femc/equinox/battle/art/revamp/fighters/junpei/attack-2.webp": "58e01d7c1e373454220c1424db7d0aeca71c3a1fabbeac3883f580bc829191c9",
+    "assets/femc/equinox/battle/art/revamp/fighters/junpei/attack-3.webp": "152b0e071460517e5da480a695ee14072db4114aea0fd6a2a653e1068f96527d",
+    "assets/femc/equinox/battle/art/revamp/fighters/junpei/attack-4.webp": "b7225a46c4c8426febfc070e4dfa4f6cfb7e50c40b8296400aebd3a295f155d2",
+    "assets/femc/equinox/battle/art/revamp/fighters/junpei/attack-5.webp": "c60298798ff9a4e2b94257039062a78b551a28edf5930afb7d957fadba68a9a7"
+   },
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-big-junpei-commands.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "eec8ad77a5f90dcdd8a47c3bfaf3ee33785bff09baea99b54567e1d95f187351",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/fighters/junpei/commands-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/fighters/junpei/commands-0.webp": "5fc9d9c77fccf48e9d39f1d336fd26a1f245801081570f52942a95ec0056ff7b",
+    "assets/femc/equinox/battle/art/revamp/fighters/junpei/commands-1.webp": "e9f722df9ba110ba4901fa5fec9f302113166cbde858ee2f23e1572a272a079c",
+    "assets/femc/equinox/battle/art/revamp/fighters/junpei/commands-2.webp": "d19c1a9f4c694fc1913018c897777230fcb2c3fdcb6b86c7dff171193e8b6e5f",
+    "assets/femc/equinox/battle/art/revamp/fighters/junpei/commands-3.webp": "ba519853cce00141046fa64e5335784e788c4bdd5f824f495bd712bdd6ebe70b",
+    "assets/femc/equinox/battle/art/revamp/fighters/junpei/commands-4.webp": "5080b8c87c938bdf03913cdebb2bd2101cf8ce3cad6ebbe125a49e09a6aa7d95",
+    "assets/femc/equinox/battle/art/revamp/fighters/junpei/commands-5.webp": "6e60dcc8ae72e034c0c8b77b9875db8800d3d3351eed21a97ef3c3eea19f6cb4"
+   },
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-big-junpei-hurt.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "5a7fae29ef9e65642cb8deabdeffb28e03b176654b182e1acc6856b24a507b3f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/fighters/junpei/hurt-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/fighters/junpei/hurt-0.webp": "de9f9bc8a1efb8ae3d077bd992b609abeb9315d2a6163de739d205398f463872",
+    "assets/femc/equinox/battle/art/revamp/fighters/junpei/hurt-1.webp": "446bd36ab7e528693d8b03a133db3583079325ee035f8dc5a5e847f37251ff6b",
+    "assets/femc/equinox/battle/art/revamp/fighters/junpei/hurt-2.webp": "c32efca57c82bc68e6ed6d0eb77b7e006d4aec44df6173845da10553439762ef",
+    "assets/femc/equinox/battle/art/revamp/fighters/junpei/hurt-3.webp": "4f525bcb14c1779f54bb5ab21e870a9637e2d518224234e9b6b71949ca460ba8",
+    "assets/femc/equinox/battle/art/revamp/fighters/junpei/hurt-4.webp": "17760465e6cc907be17745b131ce0afa907d077c315fdac57bbda5c7c8de5046",
+    "assets/femc/equinox/battle/art/revamp/fighters/junpei/hurt-5.webp": "95590ed59c0691f04f27dfb1e55d57068425df315da69e36b3a2acdb2d1159de"
+   },
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-big-junpei-idle.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "34f4d558975da6cd413c9c5ae5ee74b18b645bd07b63a70c663e8b0e3601fc46",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/fighters/junpei/idle-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/fighters/junpei/idle-0.webp": "affa3165dbd54f1b8b7348866e43de64cd3eb493257dc2f38b04761b472c7de2",
+    "assets/femc/equinox/battle/art/revamp/fighters/junpei/idle-1.webp": "26b375725bbe058311e9e01b14639548eacb77b0bcb1bdc465b5dc5ea9a31eb2",
+    "assets/femc/equinox/battle/art/revamp/fighters/junpei/idle-2.webp": "35dc5b85f868dcf247f29dfaf939a91d64325fa3a76ff7dc02b6d4cb0aad2254",
+    "assets/femc/equinox/battle/art/revamp/fighters/junpei/idle-3.webp": "249c8599f8b14ab24bad295e8675875e741f590704893d0a05a3953c6c6ced22",
+    "assets/femc/equinox/battle/art/revamp/fighters/junpei/idle-4.webp": "d2c46504c2bab5edd704447f1a57c9f7b1de130d6ff37fbbbf9479098e70c4eb",
+    "assets/femc/equinox/battle/art/revamp/fighters/junpei/idle-5.webp": "44714a7ef926902027b87173c870110c0222527f8c594679c9283221b070b964"
+   },
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-big-junpei-moves.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "1b38273da00e0b42188df76ae73258c00e9df8d0b6cb02e963b43b19af4f12d5",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/fighters/junpei/moves-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/fighters/junpei/moves-0.webp": "ff18b56a6666df665d43aba419b017ffc903934ea5a22376ad154a27f9b8e916",
+    "assets/femc/equinox/battle/art/revamp/fighters/junpei/moves-1.webp": "005d87997a8bc44bd3a8304b249a1eca35fb818e950b0cbf32886bd080300303",
+    "assets/femc/equinox/battle/art/revamp/fighters/junpei/moves-2.webp": "49255ebb43606cd8218d8c864ed282072b2ee5f0404030bd19a3ddfba21b4b69",
+    "assets/femc/equinox/battle/art/revamp/fighters/junpei/moves-3.webp": "f4a7eb5373e460f974eaea784472de4b99974081c3075d56a2b47d9b15ed162c",
+    "assets/femc/equinox/battle/art/revamp/fighters/junpei/moves-4.webp": "94d4d8c56381f184c0e27e5a132c6351cde41a45da6b197ff24c5824bfe632f3",
+    "assets/femc/equinox/battle/art/revamp/fighters/junpei/moves-5.webp": "1d6f1e9edbab2583efbd2931ee80b168b50d2b841a3775f8c552e7095f409666"
+   },
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-big-mitsuru-attack.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "a2db2e8b9a0b9473230272acfae447a00cca32db03db54d7c0e5b03fa3ccf3fe",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/fighters/mitsuru/attack-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/fighters/mitsuru/attack-0.webp": "28ee15193d9e97a60bb46ff72c764cba12886a8d8e2b9a1dffdd005c4c260149",
+    "assets/femc/equinox/battle/art/revamp/fighters/mitsuru/attack-1.webp": "dca9ea29e31a36d5bdecd3580ef63fa1e3038ea33b0fb8cec1fe8f2b93bf9df7",
+    "assets/femc/equinox/battle/art/revamp/fighters/mitsuru/attack-2.webp": "6b94f8cf5e2f9eb9b5f0668cbb0e06ddd4eaba83257292dd0f782fc7df4ffa94",
+    "assets/femc/equinox/battle/art/revamp/fighters/mitsuru/attack-3.webp": "23d710fa47532f748ed64cec195eafd52d43dda28cc54d9a20ef2ea459532897",
+    "assets/femc/equinox/battle/art/revamp/fighters/mitsuru/attack-4.webp": "26a737498768bb7bf65be6d210e110bba95198d6eafe163257d30d0efa3e4a5e",
+    "assets/femc/equinox/battle/art/revamp/fighters/mitsuru/attack-5.webp": "0877a241fb7fa84b6dcaa164b133d927fffe26108ee59822b88e89bc91a35d40"
+   },
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-big-mitsuru-commands.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "6b2806ca349cf2eca7fce1a8ff6760c06a7d88fec766dd1279cee3ec2f408684",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/fighters/mitsuru/commands-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/fighters/mitsuru/commands-0.webp": "4f23bb2edbbed69a1b4bc08b2abdec589ef5e6114897b62134d33c830e9d22b4",
+    "assets/femc/equinox/battle/art/revamp/fighters/mitsuru/commands-1.webp": "2064b1abf38383faedfe22247a5e1e3708f06f94f61a4c4cb2f6c56326fe16fc",
+    "assets/femc/equinox/battle/art/revamp/fighters/mitsuru/commands-2.webp": "7e388244cf3e873a466bc73953f0baacf53510593b66ffe9cbccf5f28a5c58dc",
+    "assets/femc/equinox/battle/art/revamp/fighters/mitsuru/commands-3.webp": "3f6919846a5092bd0017698c83bda277f5c5663f740e689d59c862e3f1b460bb",
+    "assets/femc/equinox/battle/art/revamp/fighters/mitsuru/commands-4.webp": "32152952b4418fd6f9be5fb6dc0c665e5d5f27e592dbedcf076749dd226b0967",
+    "assets/femc/equinox/battle/art/revamp/fighters/mitsuru/commands-5.webp": "a04c3e6a7639c0b2e6aa718cd5f867cba33fdba0e6664732913f24bfd929fd8f"
+   },
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-big-mitsuru-hurt.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "66a51e021844bbb9cf90dad19dfecf329891bd54f923fecc55e1b8ce73d385dc",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/fighters/mitsuru/hurt-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/fighters/mitsuru/hurt-0.webp": "1244d89887dd8b652b7db0565f298f547ca2236141fbfc8d5151394e82edef22",
+    "assets/femc/equinox/battle/art/revamp/fighters/mitsuru/hurt-1.webp": "ee6c1348b17f055628d89888fdf016f26e293a194dbca88785e209a610b46fea",
+    "assets/femc/equinox/battle/art/revamp/fighters/mitsuru/hurt-2.webp": "fc4aa5d0c0ab4502b58952f388c8050c7dd9ec307101b30668ccf43a2349fbef",
+    "assets/femc/equinox/battle/art/revamp/fighters/mitsuru/hurt-3.webp": "44f11585a10d061fc6503a413dbe7fab0d148e6929abe6d2feb590c80dbe7893",
+    "assets/femc/equinox/battle/art/revamp/fighters/mitsuru/hurt-4.webp": "c9afdb7d4ebafedbf43cd3279088b43f179f48a88b5cbd792703c75b7c7d3680",
+    "assets/femc/equinox/battle/art/revamp/fighters/mitsuru/hurt-5.webp": "4cc729eb670ba5cfc93d39550b2c43033bd51dde66e99f52910681fd00c28d7c"
+   },
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-big-mitsuru-idle.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "0b04b05162ab1ab9bfd45b45e9ac09549bf6bc1bbf62c3085155494746007efb",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/fighters/mitsuru/idle-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/fighters/mitsuru/idle-0.webp": "d83014c6daa07d96b087e516e08271073cb10e8e98faa0fc2f7b52bde911a3ff",
+    "assets/femc/equinox/battle/art/revamp/fighters/mitsuru/idle-1.webp": "04535c49167864d49843e59bcc85d9b8c6aa38b56c0c64a124e021f26715df5a",
+    "assets/femc/equinox/battle/art/revamp/fighters/mitsuru/idle-2.webp": "665cb124133dfe722ab49688a98430730d6afb98ed3a7b68e9590e7169cb17ca",
+    "assets/femc/equinox/battle/art/revamp/fighters/mitsuru/idle-3.webp": "b3562948f3cf7fb8d0fe62a5b2577be729c09b5ecbbb1c5d09dbee4e136d3fba",
+    "assets/femc/equinox/battle/art/revamp/fighters/mitsuru/idle-4.webp": "d2f95b24e784ea5f9f03065ab03b452a186d520bf2cf85d890c5fee855e10ee0",
+    "assets/femc/equinox/battle/art/revamp/fighters/mitsuru/idle-5.webp": "b5ac48e0759bf27a7b02fa1d36c248c1dc68c76d9ed5006f493fb905e3136a3d"
+   },
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-big-mitsuru-persona.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "8af34a99e1ea8666e468ca7635fad3bc22d02caa84d8f47cf7e5c3fa576566f0",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/fighters/mitsuru/persona-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/fighters/mitsuru/persona-0.webp": "521301b2fe469b6983de3ee0b7ec10edd39f9a62d6a3808e7804744d1ac0ebd5",
+    "assets/femc/equinox/battle/art/revamp/fighters/mitsuru/persona-1.webp": "3c26be5103f966797f95a9e5aebfea6e303c8528520cc90d60352f7c2a0773c2",
+    "assets/femc/equinox/battle/art/revamp/fighters/mitsuru/persona-2.webp": "2cddd69bfa6322e4354f58c8b089c1563099bdfe1d78d2530a9592f6ccac04e3",
+    "assets/femc/equinox/battle/art/revamp/fighters/mitsuru/persona-3.webp": "86ec2c859b906f6519b6ec69adf57573eee37acd4674e671425745b1f2f72403",
+    "assets/femc/equinox/battle/art/revamp/fighters/mitsuru/persona-4.webp": "37da0feee30b90d6116652bbb6beda8a39000cc9bdcc78b47cb48cee3cae4c18",
+    "assets/femc/equinox/battle/art/revamp/fighters/mitsuru/persona-5.webp": "52766113de70ba3370dbdd835f4ed89b6ddc856228607a31fefecf7b5a9fb468"
+   },
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-big-shinjiro-attack.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "f3c203ecb65cc3eeb9888f57e938a59662a31e55459ca5712c6b11de232a4c34",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/fighters/shinjiro/attack-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/fighters/shinjiro/attack-0.webp": "09fa5cdce496f0c1646e43f713705a4a6eaa0eb213ba9caf5209df7f01544d2f",
+    "assets/femc/equinox/battle/art/revamp/fighters/shinjiro/attack-1.webp": "44f37fffdeda822040b7817429c0d96ee2a9b05ccaf000a09b04b1f266d68195",
+    "assets/femc/equinox/battle/art/revamp/fighters/shinjiro/attack-2.webp": "48d242d9a49b965f5d6c28e320db6ea7c21ecaa615a232db429752f7950cf710",
+    "assets/femc/equinox/battle/art/revamp/fighters/shinjiro/attack-3.webp": "da708bf39b00deffe63b0cf7fac1229d7304979c3b56db825e07c99d1ac64f31",
+    "assets/femc/equinox/battle/art/revamp/fighters/shinjiro/attack-4.webp": "e69e84c52c22292a51369defb0dfffef75f8906f711efe0ba8caa5ada7549a91",
+    "assets/femc/equinox/battle/art/revamp/fighters/shinjiro/attack-5.webp": "62b4f268d4c5da52475209ad3393d7d096a50e4fa34add6bcf1a2edb5acb0d3e"
+   },
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-big-shinjiro-idle.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "4decad95b10baec8ac9a3e6b630c2f91daab1733225ee94f6a80f4bda78cd0f0",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/fighters/shinjiro/idle-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/fighters/shinjiro/idle-0.webp": "7c8f125b27692a120ddc676095af7b65ca4638d05a60e59d522de8cbbb2a1cf4",
+    "assets/femc/equinox/battle/art/revamp/fighters/shinjiro/idle-1.webp": "9f8e028e8204c66b51de4c2c8e69ecf9bd7f5f936b5bec90e76753a223610173",
+    "assets/femc/equinox/battle/art/revamp/fighters/shinjiro/idle-2.webp": "78596b92b8ca5be2a054c583edb9102163a1bc56d0d2e67801e792eb5616635a",
+    "assets/femc/equinox/battle/art/revamp/fighters/shinjiro/idle-3.webp": "479a8acb6be666fb9acc9da2aec49af5906b6afc7497bfc9563d93cd2ceae83b",
+    "assets/femc/equinox/battle/art/revamp/fighters/shinjiro/idle-4.webp": "bc1b64227ea25421b0fc4a639a6013f56030ad62f5a4248260eb0485b86ad94d",
+    "assets/femc/equinox/battle/art/revamp/fighters/shinjiro/idle-5.webp": "bf723c39e7b7d94f30d7a192f82bafb481c0e0d18abcfae4d63cca3c68c5762f"
+   },
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-big-yukari-attack.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "a1684bbc683486fdde4ac03f220fbad297b9b192a7eafa6054685218fab6dd34",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/fighters/yukari/attack-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/fighters/yukari/attack-0.webp": "8fbc385ca5c42ac1dbff41346f64dcd7cee297b1ad83a92ec00d404d51a3abb8",
+    "assets/femc/equinox/battle/art/revamp/fighters/yukari/attack-1.webp": "f34723c195b104577209bff3a9011a6ff7a3f826ea04582442c7d2f943f12b99",
+    "assets/femc/equinox/battle/art/revamp/fighters/yukari/attack-2.webp": "39a79e483d25d0cbfa2b1d8e688ecb2ca0f5413e1dfb192e3777699396894c80",
+    "assets/femc/equinox/battle/art/revamp/fighters/yukari/attack-3.webp": "3994adbc5d8f479365ed3d45fe775903a43244ff5d1c7cfb70eb9304c95fc1cb",
+    "assets/femc/equinox/battle/art/revamp/fighters/yukari/attack-4.webp": "7909f365929234f809378feeb2ea5c3019da4b934e0f06fc9d428012580879ba",
+    "assets/femc/equinox/battle/art/revamp/fighters/yukari/attack-5.webp": "cd7d19aa829c7df79286e56d452036fc362f749a78b32e9e010d4283fe28f5d1"
+   },
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-big-yukari-commands.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "3d7222e7d6ef81c8cebe7b3bb5065b5e5d1a56f647278cc33e8b724ad7ebab55",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/fighters/yukari/commands-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/fighters/yukari/commands-0.webp": "57f00c40f97ec94a379f25339a3804047e46d4190c6047f3367a9de920cbbe63",
+    "assets/femc/equinox/battle/art/revamp/fighters/yukari/commands-1.webp": "2f9fceb0e21d06a565e9c4f04cab188dc37a61715b708773813b72b096ff5db2",
+    "assets/femc/equinox/battle/art/revamp/fighters/yukari/commands-2.webp": "b1b0a29692c1fc9e348cf04e0667d3d0e143a519816f08d85b0c77fa437a690e",
+    "assets/femc/equinox/battle/art/revamp/fighters/yukari/commands-3.webp": "8d3d09f20ae738baea91b15f37f4d8f03eeb2f2f09def9a0749dc84c441dadaa",
+    "assets/femc/equinox/battle/art/revamp/fighters/yukari/commands-4.webp": "4014bf9456d4fc44a1d062beead163a8478b7cf3f4f6c771a97303f78d944e29",
+    "assets/femc/equinox/battle/art/revamp/fighters/yukari/commands-5.webp": "b5c96905e9f34664230b32d43e06f3a32298a580f238bfa88e20911eb59e62fd"
+   },
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-big-yukari-hurt.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "aecad69bee4236dd357f5f76fbbe836ae406c2f4d2c0d08c06510e20876bf13a",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/fighters/yukari/hurt-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/fighters/yukari/hurt-0.webp": "d9ca5fe7ed4b86c1b310628d13b56faf9bea48dfeef57da95268d4cfa90564ab",
+    "assets/femc/equinox/battle/art/revamp/fighters/yukari/hurt-1.webp": "936910acf36bafabdecf136f35e4b1bf15b0779340b5089f618fdd7b8dda1a2f",
+    "assets/femc/equinox/battle/art/revamp/fighters/yukari/hurt-2.webp": "d2bc80ecd00bb9b7320192b28a9699b70b78ce9214b90144b84d833f7334712c",
+    "assets/femc/equinox/battle/art/revamp/fighters/yukari/hurt-3.webp": "073802569ea6f4a56d06acd83a222c8e8813632ca29d531cae211a415738f53a",
+    "assets/femc/equinox/battle/art/revamp/fighters/yukari/hurt-4.webp": "41becd384a5c725ac4d8f63c7ac2e512606e48978600474d58645493a38817bc",
+    "assets/femc/equinox/battle/art/revamp/fighters/yukari/hurt-5.webp": "e7361d74899d1f00298427a3850ae5b62dbd13d70612c4053947034f064236db"
+   },
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-big-yukari-idle.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "aebbcf4c60a51965116c7a0060f251d2293c04ff9f12aaef315a4b1bbbca228a",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/fighters/yukari/idle-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/fighters/yukari/idle-0.webp": "caba683aa2ba22f94f5b79abfe16cd91869817df8923d5b201095f38645e67fb",
+    "assets/femc/equinox/battle/art/revamp/fighters/yukari/idle-1.webp": "47325ae3197c2613d22f561a7077e15e336c702fef2b59721035041613e7df15",
+    "assets/femc/equinox/battle/art/revamp/fighters/yukari/idle-2.webp": "60dad755e33e95b2f0c505541decc7559089c1ed3fb16ddf851c54a88a1acd25",
+    "assets/femc/equinox/battle/art/revamp/fighters/yukari/idle-3.webp": "c8ce3c5bbc167520814cf137d729dfdc31f525a4b2e5dd16ea0d86f6bd22bfc9",
+    "assets/femc/equinox/battle/art/revamp/fighters/yukari/idle-4.webp": "9c48b66a50c0ff47d04de4a9473673503334f5e548fac9009fa2181a574838cb",
+    "assets/femc/equinox/battle/art/revamp/fighters/yukari/idle-5.webp": "fb2f55bbad557f30ee596521eaf1345c0ea77f4171a0ec41b3be0bc032ec2793"
+   },
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-big-yukari-moves.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "6d41033df65e1b2f5df5cf54c4fabb5b299dbbbfc12230ed83b1dc461ff44fb1",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/fighters/yukari/moves-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/fighters/yukari/moves-0.webp": "171427324ec6ed1e0f360082056894f965e97fd04c648ce3f2f638050be74261",
+    "assets/femc/equinox/battle/art/revamp/fighters/yukari/moves-1.webp": "c953779df921371ea75a56d859989ceb235757e251ef9fa3e813411ec3ec43ef",
+    "assets/femc/equinox/battle/art/revamp/fighters/yukari/moves-2.webp": "3b2ed16514273e754d9395306314a745445ce0ec60359ff487d4f815aa66ed5f",
+    "assets/femc/equinox/battle/art/revamp/fighters/yukari/moves-3.webp": "de0a59054bf4193269f195affa4a375dba3aaebaaf30132107ba51585e1e7401",
+    "assets/femc/equinox/battle/art/revamp/fighters/yukari/moves-4.webp": "c32a78c079bd10b706f5c6e0f470201fbd543b7fe444b59e96f121d961fa486b",
+    "assets/femc/equinox/battle/art/revamp/fighters/yukari/moves-5.webp": "a07dbbdc0b7cd2a517c7872d7687e3d794d04667129f35699fb65b218ae72def"
+   },
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-big-yukari-persona.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "f89f4419d904c2291df19d6526bd950f2fd3447f01eb13f4897550120e0f8ee9",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/fighters/yukari/persona-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/fighters/yukari/persona-0.webp": "f3b448dd3eb5e2dc02e31655d3d86941b7056a4d104e1877a680c97f179f4d7f",
+    "assets/femc/equinox/battle/art/revamp/fighters/yukari/persona-1.webp": "6588e9abfd9110663a001c060077cd98b31d07473ff4a325daf93c600fe8cc70",
+    "assets/femc/equinox/battle/art/revamp/fighters/yukari/persona-2.webp": "d545f0bc5f90380dcb8f65120e09af2da86aec51dfc8fcdde608f501ccb0d4f3",
+    "assets/femc/equinox/battle/art/revamp/fighters/yukari/persona-3.webp": "91e2af52955cdc4623a10331a08e6fd71a9414e4d6990ecf2a1546d96a928195",
+    "assets/femc/equinox/battle/art/revamp/fighters/yukari/persona-4.webp": "42800145664fe8527e631014c5403eb690e86b4758c8066d5d8e452910a5ec64",
+    "assets/femc/equinox/battle/art/revamp/fighters/yukari/persona-5.webp": "4096fe169e6b9fab1fd2cec8630a5261fdf9b7ac6ea855add6a3957ec1f8760e"
+   },
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-big-yunjin-commands-1.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "5a255fb3961d42465d84489f4d8908af906b3c312207b1d033d5ba0438cd1bd2",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/battle/art/revamp/fighters/yunjin/commands-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/commands-0.webp": "5d617e9043ca615f51d99bbaf5e59c90613b1ec6f0ad010c7c2080df20b655b2",
+    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/commands-1.webp": "23e2b39818e2d34685297b39f67aac8577c8e9d4cac852b36d5bd5515c7f8394",
+    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/commands-2.webp": "1951c78067caa23ae774251fe4df49b548019897fc7e9ddfc1928f49f8be2dd9",
+    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/commands-3.webp": "ad7fe775aacf06d3850d1c7759a7031c441b3c995f11c4c08ca222091de048f0",
+    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/commands-4.webp": "407abc5f084f0d54a6986dfdb603a6f0b4e0682e57aa30fc5e84bed0daf2aa73",
+    "assets/femc/equinox/battle/art/revamp/fighters/yunjin/commands-5.webp": "c8e33009a536f2be6f67e3069295f1c1c50f241f56ce8365466712f328eef08f"
+   },
+   "placement": "Equinox art 65B; tools/equinox-battle-ui.py fighters (Real-ESRGAN 4x, RES 2); demos only, battle not rebuilt yet (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-big-yunjin-commands-2.png",
+   "size": [
+    1931,
+    814
+   ],
+   "sha256": "59a58c76342f7548cf93c1eafd9ff79357ea6a40e0c52d62b759eb2f02600dd5",
+   "status": "unused-try",
+   "destination": null,
+   "outputs": {},
+   "placement": "Equinox art 65B; a try Kat made, not used (the -1 try is the full sheet) (batch 215, Dec 1 2026)"
+  },
+  {
+   "batch": 215,
+   "source": "Equinox/eq-big-yunjin-commands-3.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "e988fe6d7233915307bf5e87cb43380800f158bda00a4efff775bdff565ef4af",
+   "status": "unused-try",
+   "destination": null,
+   "outputs": {},
+   "placement": "Equinox art 65B; a try Kat made, not used (the -1 try is the full sheet) (batch 215, Dec 1 2026)"
   }
  ],
  "batch1Validation": {
