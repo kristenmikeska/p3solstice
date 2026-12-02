@@ -1,0 +1,945 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>All-Out, Equinox</title>
+<!-- DESIGN MOCKUP ONLY (Dec 2 2026). Demo 166, battle. Kat: "could you make some Equinox All-Out Attack demos that fit with this
+     style we're going for?" The style is demo 161 (battle-gothic.html, look A with her new battle art): the same Well, camera,
+     big fighters, heads in clock frames, the All-Out plate, ransom-note lettering and Kat's fx. Replaces demo 144's looks (Kat
+     didn't like them), so none of 144's ideas (dust cloud, splash card with silhouettes, red thread and scissors) come back.
+       A  "The red cloud": an ink-and-blood brawl cloud drawn in code (near-black, oxblood, bone), the party's big attack frames
+          punching out of it in turn with Kat's hit sparks and ink stains, then a black-and-red finish splash: the finisher frozen
+          mid-strike against a red slash with their real finish line in ransom-note letters.
+       B  "The clock strikes": the party dashes past as silhouettes (their dash frames), the screen becomes Kat's clock face
+          (equinox/art/clockface.webp) with the downed Shadows pinned under its glass; every tick of the minute hand is one
+          fighter's strike; at midnight it freezes, tolls, and the Shadows shatter like glass.
+       C  "The baton finisher": P5-style, the camera whips from fighter to fighter (Kat's pass hands between them), each landing
+          one big strike, then a full-screen cut-in built from the finisher's big frame, black-and-white head and lettering.
+       D  "The finish card (mock)": a short red-cloud brawl, then how a future Equinox finish card would sit: the game's wipe,
+          the card full screen, the line set by the game in the left third. The fighter's big frame stands in for the art.
+          Hanni, Yunjin and Hyein already have real Equinox cards: D shows those as they are (the line is in their art).
+       Before / In the game: Equinox's All-Out today, copied from the game: its real stylesheet (assets/femc/equinox/css/
+          battle-battle.css, loaded in a frame), battle.js allOutSequence's markup and timing (cloud sheet stepped every 170 ms,
+          three 500 ms beats, then the finish card for 1500 ms), Kat's real Solstice cloud sheet (art/fx/allout-cloud.webp) and
+          finish cards (art/finish/<id>.webp). Only the field behind it is a stand-in (the Well backdrop and two downed Shadows).
+     Art used as itself: Kat's revamp art (EQX_REVAMP: fighters, heads, fx, pass hands, ui pieces) through revamp-art.js (EQXArt),
+     her clock face, two Well Shadows (sx-twelve-oclock, sx-candle-mass and their -pose-4 down frames), bg/eq-well-3.
+     Finish lines are the real ones (battle/data.js lines.finish; equinox/battle/fighters.js for Hanni, Yunjin, Hyein).
+     Sample numbers only; no story. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<script src="../../assets/femc/equinox/battle/art/revamp/index.js?v=3"></script>
+<script src="revamp-art.js?v=2"></script>
+<style>
+.frame { outline: none; user-select: none; -webkit-user-select: none; --u: min(1cqh, .5625cqw); cursor: default; }
+.frame:focus-visible { outline: 2px solid var(--red2); outline-offset: 2px; }
+.bgi { position: absolute; inset: -3%; width: 106%; height: 106%; object-fit: cover; filter: brightness(.3) saturate(.55) sepia(.25); transition: filter .4s; }
+.frame.inkdim .bgi { filter: brightness(.12) saturate(.4); }
+.wash { position: absolute; inset: -3%; z-index: 1; pointer-events: none; background: linear-gradient(175deg, rgba(42, 5, 9, .6), rgba(10, 3, 4, .05) 50%, rgba(74, 10, 18, .55)); }
+.glow { position: absolute; z-index: 4; border-radius: 50%; pointer-events: none; mix-blend-mode: screen; animation: flick 3.1s linear infinite; }
+.glow.g1 { left: -14cqw; top: -24cqh; width: 58cqw; height: 78cqh; background: radial-gradient(closest-side, rgba(255, 205, 175, .17), rgba(215, 16, 44, .09) 55%, transparent); }
+.glow.g2 { right: -10cqw; bottom: -20cqh; width: 46cqw; height: 70cqh; background: radial-gradient(closest-side, rgba(255, 190, 160, .13), rgba(143, 11, 31, .1) 60%, transparent); animation-duration: 2.3s; animation-delay: -.7s; }
+@keyframes flick { 0% { opacity: 1; } 9% { opacity: .8; } 15% { opacity: .96; } 33% { opacity: .76; } 47% { opacity: 1; } 64% { opacity: .85; } 80% { opacity: .97; } 90% { opacity: .82; } }
+.lace { position: absolute; left: 0; right: 0; z-index: 30; height: calc(1.6 * var(--u)); pointer-events: none; opacity: .9;
+  background: radial-gradient(circle at 50% 0, var(--blood) 52%, transparent 56%) 0 0 / calc(2.4 * var(--u)) calc(1.6 * var(--u)) repeat-x; }
+.lace.t { top: 0; } .lace.b { bottom: 0; transform: scaleY(-1); }
+.fil { position: absolute; z-index: 30; width: calc(16 * var(--u)); height: calc(16 * var(--u)); pointer-events: none; opacity: .5; background: center / contain no-repeat; }
+.fil.tl { left: 0; top: 0; background-image: url(../../assets/femc/equinox/battle/art/revamp/ui/corner-tl.webp); }
+.fil.tr { right: 0; top: 0; background-image: url(../../assets/femc/equinox/battle/art/revamp/ui/corner-tr.webp); }
+.fil.bl { left: 0; bottom: 0; background-image: url(../../assets/femc/equinox/battle/art/revamp/ui/corner-bl.webp); }
+.fil.br { right: 0; bottom: 0; background-image: url(../../assets/femc/equinox/battle/art/revamp/ui/corner-br.webp); }
+
+/* ── Camera (as 161): the stage pushes in, the shake lives on .stage ── */
+.cam { position: absolute; inset: 0; z-index: 3; transform-origin: 0 0; transition: transform .45s cubic-bezier(.45, 0, .2, 1); }
+.stage { position: absolute; inset: 0; }
+.foes { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.fxw { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+
+/* ── Shadows (161) ── */
+.foe { position: absolute; left: var(--x); bottom: var(--b); height: var(--h); aspect-ratio: 1.08; transform: translateX(-50%); transition: opacity .5s, filter .4s; }
+.foe .im { position: absolute; inset: 0; animation: bob 3.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.foe img { width: 100%; height: 100%; object-fit: contain; filter: saturate(.8) drop-shadow(0 0 1.6cqh rgba(215, 16, 44, .35)); transition: transform .4s var(--spring); }
+.foe::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: -3%; height: 8%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .7), transparent); z-index: -1; }
+@keyframes bob { 50% { transform: translateY(-2.5%); } }
+.foe.hit img { animation: hit .42s; }
+@keyframes hit { 0% { filter: brightness(3) saturate(0); transform: translateX(0); } 25% { transform: translateX(-4%); } 50% { transform: translateX(3%); filter: brightness(1.4) sepia(1) saturate(6) hue-rotate(-20deg); } 75% { transform: translateX(-2%); } }
+.foe.down img { transform: rotate(-14deg) translateY(10%) scale(.94); filter: brightness(.55) saturate(.5) drop-shadow(0 0 1cqh rgba(215, 16, 44, .5)); }
+.foe.down .im { animation: none; }
+.foe.gone { opacity: 0; filter: blur(4px); }
+.foe .dn { display: none; position: absolute; left: 50%; top: 0; width: 48%; height: auto; transform: translateX(-50%) rotate(-6deg); z-index: 2; }
+.foe.down .dn { display: block; animation: pop .3s var(--spring); }
+.foe.f0 { --x: 14cqw; --b: 30cqh; --h: 55cqh; } .foe.f1 { --x: 29cqw; --b: 24cqh; --h: 45cqh; --d: -1.4s; }
+.tall .foe.f0 { --x: 26cqw; --b: 55cqh; --h: 32cqh; } .tall .foe.f1 { --x: 73cqw; --b: 53cqh; --h: 27cqh; }
+@keyframes pop { from { transform: translateX(-50%) scale(.2) rotate(-40deg); } }
+
+/* ── Big fighters (Kat's 65B sheets): each on its own canvas, the idle figure --nf tall, the ground line on --b ── */
+.fg { position: absolute; bottom: var(--b); height: calc(var(--nf) * var(--nk)); aspect-ratio: var(--asp); left: calc(var(--x) - var(--nf) * var(--nk) * var(--asp) / 2); pointer-events: none; transform-origin: 50% var(--gy, 95%); }
+.fg img { width: 100%; height: 100%; object-fit: contain; max-width: none; }
+.fg img.fl { transform: scaleX(-1); }
+.figs .fg { transition: transform .17s cubic-bezier(.75, 0, .9, .45), filter .3s; }
+.figs .mate { z-index: 3; filter: brightness(.5) saturate(.8) drop-shadow(0 0 1.2cqh rgba(10, 3, 4, .8)); }
+.figs .mate.win { filter: brightness(.95) saturate(1); }
+.figs .hero { z-index: 5; }
+.figs .hero img { filter: drop-shadow(.45cqh 0 0 var(--red)) drop-shadow(-.45cqh 0 0 var(--red)) drop-shadow(0 .45cqh 0 var(--red)) drop-shadow(0 -.45cqh 0 var(--red)) drop-shadow(1.2cqh 1.2cqh 0 rgba(10, 3, 4, .85)); }
+.figs .hero.lunge { transform: translateX(var(--lx, -30cqw)) scale(1.05); }
+.figs .hero.lunge img { filter: blur(1px) drop-shadow(3cqw 0 0 rgba(215, 16, 44, .35)) drop-shadow(6cqw 0 0 rgba(215, 16, 44, .18)); }
+.tall .figs .mate { display: none; }
+
+/* ── Party heads in Kat's clock frames (161's final frame) ── */
+.heads { position: absolute; z-index: 9; left: 1.6cqw; bottom: calc(2.2 * var(--u)); display: flex; gap: calc(1.4 * var(--u)); align-items: flex-end; pointer-events: none; transition: opacity .3s; }
+.frame.show .heads, .frame.show .hint { opacity: 0; }
+.tall .heads { top: calc(6 * var(--u)); bottom: auto; }
+.hd { position: relative; width: calc(14 * var(--u)); aspect-ratio: 835 / 741; transition: transform .3s var(--spring); }
+.tall .hd { width: calc(11 * var(--u)); }
+.hd:nth-child(even) { transform: translateY(calc(.6 * var(--u))); }
+.hd .frm { position: absolute; left: 0; top: 0; width: 100%; height: auto; transition: opacity .2s; }
+.hd .frm.on { opacity: 0; left: -.96%; top: .13%; width: 103%; }
+.hd.now .frm.on { opacity: 1; } .hd.now .frm.off { opacity: 0; }
+.hd .head { position: absolute; left: -2%; top: -36%; width: 52%; height: auto; filter: drop-shadow(.3cqh .3cqh 0 rgba(10, 3, 4, .7)); }
+.hd .hp { position: absolute; top: 46%; right: 14%; font: italic 900 calc(3.6 * var(--u))/1 var(--loud); color: var(--bone); text-shadow: .25cqh .25cqh 0 var(--ink), -.15cqh -.15cqh 0 var(--ink); }
+.hd .bar, .hd .sp { position: absolute; left: 9.2%; width: 75.8%; height: 3.2%; transform: skewX(-28deg); }
+.hd .bar { top: 82.2%; } .hd .sp { top: 89.5%; }
+.hd .bar i, .hd .sp i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--p, 100%); background: var(--bone); }
+.hd .sp i { width: var(--q, 100%); background: #b9a9a2; }
+.hd.now { transform: translateY(calc(-1 * var(--u))) scale(1.08); z-index: 2; }
+
+/* ── Effects (161) ── */
+.fx { position: absolute; inset: 0; z-index: 14; pointer-events: none; overflow: hidden; }
+.shard { position: absolute; width: calc(var(--sz) * var(--u)); height: calc(var(--sz) * var(--u)); background: linear-gradient(135deg, rgba(246, 239, 233, .95), rgba(246, 239, 233, .25) 60%, rgba(215, 16, 44, .5));
+  clip-path: polygon(var(--p1), var(--p2), var(--p3)); animation: shard .8s cubic-bezier(.15, .7, .3, 1) forwards; }
+@keyframes shard { from { transform: translate(-50%, -50%) rotate(0) scale(.4); opacity: 1; } to { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--rot)) scale(1); opacity: 0; } }
+.cracks { position: absolute; z-index: 15; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
+.cracks.on { animation: crk 1.2s ease-out forwards; }
+.cracks path { fill: none; stroke: var(--bone); stroke-width: 1.6; }
+@keyframes crk { 0% { opacity: 1; } 60% { opacity: .9; } 100% { opacity: 0; } }
+.flash { position: absolute; inset: 0; z-index: 16; background: var(--bone); opacity: 0; pointer-events: none; }
+.flash.on { animation: flash .32s ease-out; }
+.flash.red { background: var(--red); }
+@keyframes flash { from { opacity: .85; } to { opacity: 0; } }
+.slash { position: absolute; width: calc(30 * var(--u)); height: calc(30 * var(--u)); transform: translate(-50%, -50%) rotate(var(--a, -28deg)); pointer-events: none; z-index: 2; }
+.slash svg { width: 100%; height: 100%; overflow: visible; }
+.slash path { fill: var(--red); stroke: var(--bone); stroke-width: 1.2; transform-origin: 50% 50%; animation: sl .38s ease-out forwards; }
+@keyframes sl { 0% { transform: scaleX(0); opacity: 1; } 45% { transform: scaleX(1.1); opacity: 1; } 100% { transform: scaleX(1.2); opacity: 0; } }
+.shake { animation: shake .3s; }
+@keyframes shake { 20% { transform: translate(-.6cqw, .4cqh); } 40% { transform: translate(.5cqw, -.5cqh); } 60% { transform: translate(-.3cqw, .3cqh); } 80% { transform: translate(.2cqw, 0); } }
+
+/* Big-moment words: ransom stamps and Kat's word art (161) */
+.stamp { position: absolute; z-index: 18; left: 50%; top: 40%; transform: translate(-50%, -50%) rotate(-7deg); pointer-events: none; opacity: 0; text-align: center; }
+.stamp.on { animation: slam .32s var(--tick) forwards; }
+.stamp.off { opacity: 1; animation: unslam .3s ease-in forwards; }
+@keyframes slam { from { transform: translate(-50%, -50%) rotate(-24deg) scale(2.4); opacity: 0; } to { transform: translate(-50%, -50%) rotate(-7deg) scale(1); opacity: 1; } }
+@keyframes unslam { to { transform: translate(-30%, -50%) rotate(-7deg) scale(1.05); opacity: 0; } }
+.stamp .sw { display: inline-block; padding: calc(.6 * var(--u)) calc(2.4 * var(--u)) calc(.4 * var(--u)); background: var(--red); color: var(--ink); font: italic 900 calc(11 * var(--u))/1 var(--loud); clip-path: polygon(2% 8%, 100% 0, 97% 92%, 0 100%); }
+.stamp .sw i { display: inline-block; font-style: normal; transform: rotate(var(--r)) translateY(var(--y)); font-size: calc(var(--s) * 1em); }
+.stamp .sw i.inv { background: var(--ink); color: var(--bone); padding: 0 .06em; }
+.stamp .sub { display: block; margin-top: calc(.6 * var(--u)); font: italic 800 calc(2.4 * var(--u))/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--bone); text-shadow: .25cqh .25cqh 0 var(--ink); }
+.stamp.bone .sw { background: var(--bone); }
+.stamp.art .sa { position: relative; display: inline-block; }
+.stamp.art img { display: block; width: 54cqw; height: auto; }
+.stamp.onemore img { width: 44cqw; }
+.stamp.start .sa, .stamp.victory .sa { transform: rotate(7deg); }
+.stamp.art b { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -58%) rotate(-6deg); font: italic 900 calc(7.4 * var(--u))/1 var(--loud); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.stamp.start b { color: var(--bone); text-shadow: .3cqh .3cqh 0 var(--red); } .stamp.victory b { color: var(--ink); }
+.wipe2 { position: absolute; left: 0; width: 130cqw; animation: wipe2 .75s cubic-bezier(.6, 0, .3, 1) forwards; }
+.wipe2 img { display: block; width: 100%; height: auto; }
+@keyframes wipe2 { from { transform: translateX(-105%); } to { transform: translateX(80%); opacity: .2; } }
+
+/* The All-Out plate (161: Kat's jagged shout plate, 64S, with the party's heads) */
+.ao { position: absolute; z-index: 17; left: 50%; top: 50%; width: min(66cqw, 112cqh); aspect-ratio: 1578 / 833; padding: 0 6cqw; display: flex; flex-direction: column; justify-content: center; gap: calc(1.4 * var(--u));
+  background: url(../../assets/femc/equinox/battle/art/revamp/ui/allout.webp) center / contain no-repeat; transform: translate(-50%, -50%) rotate(-3deg) scale(0); transition: transform .3s var(--tick); }
+.ao.on { transform: translate(-50%, -50%) rotate(-3deg) scale(1); }
+.ao .row { display: flex; gap: .6cqw; }
+.ao .row span { width: calc(10 * var(--u)); height: calc(10 * var(--u)); }
+.ao .row img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(.3cqh .3cqh 0 rgba(10, 3, 4, .6)); }
+.ao h3 { margin: 0; font: italic 900 calc(6.4 * var(--u))/.9 var(--loud); text-transform: uppercase; color: var(--ink); }
+.ao h3 span { color: var(--red); }
+.ao .yn { display: flex; gap: 1cqw; }
+.ao button { padding: calc(.9 * var(--u)) calc(2 * var(--u)); background: var(--bone); color: var(--ink); font: italic 900 calc(2.4 * var(--u))/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
+.ao button + button { background: var(--clot); color: var(--bone); }
+.ao button:hover, .ao button:focus-visible { background: var(--red); color: var(--ink); }
+
+.hint { position: absolute; z-index: 11; left: 36cqw; bottom: calc(2.8 * var(--u)); font: 600 calc(1.45 * var(--u))/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--ash); white-space: nowrap; pointer-events: none; transition: opacity .3s; }
+.hint b { color: var(--bone); font-weight: 600; }
+.tall .hint { display: none; }
+
+/* Ransom-note lettering: every letter cut out on its own scrap (bone, near-black or blood red), some in a gothic serif */
+.rn .rw { display: inline-block; white-space: nowrap; margin-right: .22em; }
+.rn i { display: inline-block; font-style: normal; padding: .04em .09em .02em; margin: 0 .015em; transform: rotate(var(--r)); font-size: calc(var(--s) * 1em); line-height: 1; box-shadow: .06em .06em 0 rgba(10, 3, 4, .75); }
+.rn i.b { background: var(--bone); color: var(--ink); } .rn i.i { background: var(--ink); color: var(--bone); } .rn i.r { background: var(--red); color: var(--ink); }
+.rn i.g { font-family: "Iowan Old Style", Georgia, "Times New Roman", serif; font-weight: 700; font-style: italic; }
+
+/* ── The look's own layer (z 12: above the stage, under the pops, flash, plate and stamps) ── */
+.cut { position: absolute; inset: 0; z-index: 12; pointer-events: none; }
+
+/* A: the red cloud */
+.rc { position: absolute; left: 24cqw; top: 52cqh; width: 60cqw; height: 70cqh; transform: translate(-50%, -50%) scale(.2); opacity: 0; transition: transform .32s var(--spring), opacity .2s; }
+.tall .rc { left: 50cqw; top: 46cqh; width: 96cqw; height: 50cqh; }
+.rc.on { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+.rc.boom { transform: translate(-50%, -50%) scale(1.7); opacity: 0; transition: transform .35s ease-out, opacity .35s; }
+.rc svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; animation: rcj .3s steps(2) infinite; }
+@keyframes rcj { 50% { transform: translate(.3cqw, -.25cqh) scale(1.01); } }
+.rc .b { transform-box: fill-box; transform-origin: center; animation: rcb .44s ease-in-out infinite alternate; }
+@keyframes rcb { to { transform: scale(1.13); } }
+.rc .ol { fill: var(--crim); } .rc .sh { fill: var(--clot); } .rc .bk { fill: var(--ink); } .rc .hl { fill: #1b0507; }
+.rc .sp { fill: var(--bone); opacity: .75; } .rc .dr { fill: var(--red); }
+.rcf, .rcs { position: absolute; inset: 0; }
+.rcf img { position: absolute; transform: translate(-50%, -50%) rotate(var(--r)) scale(1); animation: splat .18s var(--spring); max-width: none; }
+@keyframes splat { from { transform: translate(-50%, -50%) rotate(var(--r)) scale(.2); } }
+.pk { animation: pk .62s cubic-bezier(.3, 1.3, .5, 1) forwards; }
+.pk img { filter: drop-shadow(0 0 .25cqh var(--bone)) drop-shadow(.6cqh .6cqh 0 var(--red)); }
+@keyframes pk { 0% { transform: translate(var(--ix), var(--iy)) scale(.45); opacity: 0; } 18% { transform: none; opacity: 1; } 72% { transform: translate(calc(var(--ix) * -.12), calc(var(--iy) * -.12)); opacity: 1; } 100% { transform: translate(var(--ix), var(--iy)) scale(.5); opacity: 0; } }
+.wd { position: absolute; z-index: 3; transform: translate(-50%, -50%) rotate(var(--r)); font: italic 900 calc(4.4 * var(--u))/1 var(--loud); animation: wd .6s var(--tick) forwards; white-space: nowrap; }
+@keyframes wd { 0% { transform: translate(-50%, -50%) rotate(var(--r)) scale(2.2); opacity: 0; } 20% { transform: translate(-50%, -50%) rotate(var(--r)) scale(1); opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
+/* A's finish splash */
+.spA { position: absolute; inset: 0; overflow: hidden; opacity: 0; transition: opacity .25s; }
+.spA.on { opacity: 1; } .spA.out { opacity: 0; transition: opacity .3s; }
+.spA .bgk, .fc .bgk { position: absolute; inset: 0; background: radial-gradient(ellipse at 66% 40%, var(--blood), var(--ink) 70%); }
+.spA .bgk::after, .fc .bgk::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-58deg, rgba(246, 239, 233, .05) 0 2px, transparent 2px 24px); }
+.rs { position: absolute; inset: 0; width: 100%; height: 100%; clip-path: inset(0 100% 0 0); animation: rsin .3s ease-out forwards; }
+.rs .s1 { fill: var(--red); } .rs .s2 { fill: var(--crim); } .rs .s3 { fill: var(--bone); opacity: .9; }
+@keyframes rsin { to { clip-path: inset(0 0 0 0); } }
+.spl { position: absolute; inset: 0; }
+.spl img { position: absolute; transform: translate(-50%, -50%) rotate(var(--r)); max-width: none; opacity: .95; }
+.frz { animation: frz .42s cubic-bezier(.2, 1.3, .4, 1) both; }
+.frz img { filter: drop-shadow(.5cqh 0 0 var(--bone)) drop-shadow(-.5cqh 0 0 var(--bone)) drop-shadow(0 .5cqh 0 var(--bone)) drop-shadow(0 -.5cqh 0 var(--bone)) drop-shadow(1.6cqh 1.6cqh 0 var(--red)) contrast(1.12); }
+@keyframes frz { from { transform: translateX(24cqw) scale(1.12); opacity: 0; } 60% { opacity: 1; } }
+.spA .ln, .ci .cl { position: absolute; left: 4cqw; top: 13cqh; max-width: 46cqw; font: italic 900 calc(7.4 * var(--u))/1.2 var(--loud); text-transform: uppercase; transform: rotate(-6deg); animation: lnin .4s .22s var(--tick) both; }
+@keyframes lnin { from { transform: rotate(-16deg) scale(2); opacity: 0; } }
+.spA .nmt, .ci .cn { position: absolute; left: 6cqw; padding: calc(.7 * var(--u)) calc(1.8 * var(--u)) calc(.6 * var(--u)); background: var(--ink); color: var(--bone); border-left: .5cqh solid var(--red);
+  font: italic 900 calc(2.4 * var(--u))/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; transform: rotate(-4deg); animation: lnin .3s .45s var(--tick) both; }
+.spA .nmt { top: 62cqh; }
+
+/* B: the clock strikes */
+.dsh .fg { animation: dash .56s cubic-bezier(.5, 0, .8, .6) both; }
+.dsh .fg img { filter: brightness(0) drop-shadow(.5cqh 0 0 var(--red)) drop-shadow(-.2cqh 0 0 var(--crim)); }
+.dsh .fg.t1 { opacity: .4; } .dsh .fg.t2 { opacity: .16; }
+@keyframes dash { from { transform: translateX(0) skewX(-8deg); } to { transform: translateX(-170cqw) skewX(-8deg); } }
+.ck { position: absolute; inset: 0; opacity: 0; transition: opacity .3s; }
+.ck.on { opacity: 1; } .ck.out { opacity: 0; transition: opacity .35s .2s; }
+.ck .ckbg { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(74, 10, 18, .85), rgba(10, 3, 4, .96) 62%); }
+.dl { position: absolute; left: 50%; top: 50%; height: 90cqh; aspect-ratio: 1; transform: translate(-50%, -50%) scale(1.5) rotate(-25deg); opacity: 0; transition: transform .5s var(--spring), opacity .25s; }
+.tall .dl { height: auto; width: 94cqw; }
+.ck.on .dl { transform: translate(-50%, -50%); opacity: 1; }
+.ck.fall .dl { transform: translate(-50%, 30%) rotate(14deg) scale(.9); opacity: 0; transition: transform .5s cubic-bezier(.6, 0, .9, .5), opacity .45s; }
+.dl .face { position: absolute; inset: 0; width: 100%; height: 100%; filter: sepia(.35) brightness(.86) drop-shadow(0 0 3cqh rgba(215, 16, 44, .5)); }
+.ck.still .dl .face { filter: grayscale(.6) brightness(.7); }
+.dl .tr img { position: absolute; height: 25%; width: auto; max-width: none; transform: translate(-50%, -50%) rotate(var(--r)); filter: brightness(.22) sepia(1) saturate(4) hue-rotate(-30deg) drop-shadow(0 0 .8cqh rgba(215, 16, 44, .7)); }
+.dl .tr img.hit { animation: thit .3s; }
+@keyframes thit { 40% { filter: brightness(1.2) saturate(0); transform: translate(-48%, -50%) rotate(var(--r)); } }
+.dl svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.dl .cr path { fill: none; stroke: var(--ink); stroke-width: .7; }
+.dl .cr path.big { stroke-width: 1.1; }
+.dl .hn g { transition: transform .16s var(--tick); }
+.dl .hn .h1 { fill: var(--ink); } .dl .hn .h2 { fill: var(--ink); } .dl .hn .tip { fill: var(--red); } .dl .hn .hub { fill: var(--red); stroke: var(--ink); stroke-width: 1.5; }
+.cks { animation: cks .36s cubic-bezier(.2, 1.2, .4, 1) forwards; }
+.cks img { filter: drop-shadow(0 0 .3cqh var(--bone)) drop-shadow(.7cqh .7cqh 0 var(--ink)); }
+@keyframes cks { 0% { transform: translate(var(--ox), var(--oy)); opacity: 0; } 25% { transform: none; opacity: 1; } 75% { opacity: 1; } 100% { transform: translate(calc(var(--ox) * -.3), calc(var(--oy) * -.3)); opacity: 0; } }
+.gp { position: absolute; background: center / contain no-repeat; clip-path: polygon(var(--p1), var(--p2), var(--p3), var(--p4)); filter: brightness(.3) sepia(1) saturate(4) hue-rotate(-30deg); animation: gp 1s cubic-bezier(.15, .7, .3, 1) forwards; }
+@keyframes gp { to { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); opacity: 0; } }
+.ckl { position: absolute; left: 50%; bottom: 6cqh; display: flex; align-items: center; gap: 1.4cqw; padding: calc(1 * var(--u)) calc(2.6 * var(--u)) calc(1 * var(--u)) calc(1.2 * var(--u)); background: var(--bone); color: var(--ink);
+  transform: translateX(-50%) rotate(-3deg) scale(0); transition: transform .3s var(--tick); clip-path: polygon(0 8%, 100% 0, 98% 92%, 2% 100%); white-space: nowrap; }
+.ckl.on { transform: translateX(-50%) rotate(-3deg) scale(1); }
+.ckl img { height: calc(10 * var(--u)); width: auto; }
+.ckl .tm { font: italic 900 calc(5 * var(--u))/1 var(--loud); color: var(--red); }
+.ckl .rn { font: italic 900 calc(3.8 * var(--u))/1.15 var(--loud); text-transform: uppercase; }
+
+/* C: the baton finisher */
+.bt3 { position: absolute; inset: 0; opacity: 0; transition: opacity .15s; overflow: hidden; }
+.bt3.on { opacity: 1; }
+.bt3 .sp { position: absolute; inset: -20%; background: repeating-conic-gradient(from 0deg at 34% 46%, transparent 0 3deg, rgba(246, 239, 233, .07) 3deg 4deg), radial-gradient(circle at 34% 46%, var(--crim), var(--ink) 62%); }
+.bt3 .bu { position: absolute; left: 34cqw; top: 46cqh; width: 64cqh; height: auto; max-width: none; transform: translate(-50%, -50%); opacity: .55; animation: spin 14s linear infinite; }
+@keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+.pn { position: absolute; inset: 0; animation: whin .2s cubic-bezier(.2, .9, .3, 1) both; }
+.pn.out { animation: whout .2s cubic-bezier(.7, 0, .9, .4) forwards; }
+@keyframes whin { from { transform: translateX(70cqw) skewX(-14deg); filter: blur(6px); opacity: .4; } }
+@keyframes whout { to { transform: translateX(-80cqw) skewX(14deg); filter: blur(6px); opacity: 0; } }
+.pn .fg img { filter: drop-shadow(.45cqh 0 0 var(--bone)) drop-shadow(-.45cqh 0 0 var(--bone)) drop-shadow(0 -.45cqh 0 var(--bone)) drop-shadow(1.4cqh 1.4cqh 0 var(--ink)); }
+.pn .tg { position: absolute; right: 3cqw; top: 7cqh; display: flex; align-items: center; gap: 1cqw; padding: calc(.6 * var(--u)) calc(2 * var(--u)) calc(.6 * var(--u)) calc(.8 * var(--u)); background: var(--bone); color: var(--ink);
+  transform: rotate(4deg); clip-path: polygon(3% 0, 100% 6%, 97% 100%, 0 92%); font: italic 900 calc(3.4 * var(--u))/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; }
+.pn .tg img { height: calc(8 * var(--u)); width: auto; }
+.handx { position: absolute; inset: 0; z-index: 20; pointer-events: none; display: none; }
+.handx.go { display: block; }
+.handx .dim { position: absolute; inset: 0; background: repeating-conic-gradient(from 0deg at 50% 50%, transparent 0 3.1deg, rgba(10, 3, 4, .35) 3.1deg 4deg), var(--crim); }
+.handx .pic { position: absolute; left: 50%; top: 52%; width: min(92%, calc(105 * var(--u))); height: auto; max-width: none; filter: drop-shadow(1cqh 1cqh 0 rgba(10, 3, 4, .85)); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.handx .wd2 { position: absolute; left: 50%; top: 3%; height: calc(13 * var(--u)); width: auto; transform: translateX(-50%) rotate(-6deg); }
+.handx .nm { position: absolute; left: 50%; bottom: 10%; padding: 1cqh 2cqw 1.1cqh; background: var(--bone); color: var(--ink); white-space: nowrap; transform: translateX(-50%) rotate(-2deg); font: italic 900 calc(3.4 * var(--u))/1 var(--loud); letter-spacing: .06em; text-transform: uppercase; }
+/* C's final cut-in */
+.ci { position: absolute; inset: 0; overflow: hidden; background: var(--ink); }
+.ci.out { opacity: 0; transition: opacity .3s; }
+.ci .cb1 { position: absolute; left: -10cqw; right: -10cqw; top: 30cqh; height: 44cqh; background: var(--red); transform: rotate(-12deg) scaleX(0); transform-origin: 0 50%; animation: cbin .3s cubic-bezier(.2, 1, .3, 1) forwards; }
+.ci .cb2 { position: absolute; left: -10cqw; right: -10cqw; top: 27cqh; height: 3cqh; background: var(--bone); transform: rotate(-12deg) scaleX(0); transform-origin: 100% 50%; animation: cbin .3s .08s cubic-bezier(.2, 1, .3, 1) forwards; }
+@keyframes cbin { to { transform: rotate(-12deg) scaleX(1); } }
+.ci .ch { position: absolute; left: -2cqw; top: -4cqh; width: 40cqw; height: 72cqh; background: var(--bone); clip-path: polygon(0 0, 100% 0, 78% 100%, 0 100%); animation: chin .32s .1s cubic-bezier(.2, 1, .3, 1) both; overflow: hidden; }
+.ci .ch img { position: absolute; left: 50%; top: 56%; height: 92%; width: auto; max-width: none; transform: translate(-56%, -50%) rotate(-4deg); }
+@keyframes chin { from { transform: translateX(-45cqw); } }
+.ci .ch::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-58deg, rgba(10, 3, 4, .07) 0 2px, transparent 2px 16px); }
+.ci .cf .fg img { filter: drop-shadow(.6cqh 0 0 var(--ink)) drop-shadow(-.6cqh 0 0 var(--ink)) drop-shadow(0 -.6cqh 0 var(--ink)) drop-shadow(1.4cqh 1.4cqh 0 var(--bone)); }
+.ci .cl { left: auto; right: 3cqw; top: auto; bottom: 16cqh; max-width: 54cqw; text-align: right; transform: rotate(-5deg); }
+.ci .cn { left: auto; right: 6cqw; bottom: 7cqh; }
+
+/* D: the finish card (mock): the game's wipe and full-screen card, the line in the left third */
+.fc { position: absolute; inset: 0; overflow: hidden; background: #0b0404; }
+.fc.out { opacity: 0; transition: opacity .3s; }
+.fc .cardA { position: absolute; inset: 0; animation: cardin .42s cubic-bezier(.2, 1, .3, 1) both; }
+@keyframes cardin { 0%, 35% { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); transform: scale(1.06); } 100% { clip-path: polygon(0 0, 130% 0, 100% 100%, -30% 100%); transform: scale(1); } }
+.fc .cardA img.real { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.fc .wp { position: absolute; top: -20%; bottom: -20%; left: 0; z-index: 3; width: 60cqw; background: var(--red); transform: skewX(-18deg) translateX(-130cqw); animation: cwipe .52s cubic-bezier(.7, 0, .3, 1) both; }
+.fc .wp.w2 { width: 18cqw; background: var(--bone); animation-delay: 70ms; }
+@keyframes cwipe { from { transform: skewX(-18deg) translateX(-130cqw); } to { transform: skewX(-18deg) translateX(160cqw); } }
+.fc .guide { position: absolute; z-index: 2; border: 1px dashed rgba(246, 239, 233, .55); }
+.fc .guide span { position: absolute; left: 0; top: 0; padding: .4cqh .8cqw; background: rgba(10, 3, 4, .8); font: 600 calc(1.4 * var(--u))/1.2 var(--body); letter-spacing: .08em; color: var(--bone); }
+.fc .g1 { left: 36cqw; top: 3cqh; right: 2cqw; bottom: 3cqh; } .fc .g2 { left: 3cqw; top: 46cqh; width: 36cqw; bottom: 8cqh; border-color: rgba(215, 16, 44, .8); }
+.fc .fl { position: absolute; z-index: 2; left: 4cqw; top: 54cqh; max-width: 36cqw; font: italic 900 calc(6.4 * var(--u))/1.2 var(--loud); text-transform: uppercase; transform: rotate(-6deg); animation: lnin .35s .35s var(--tick) both; }
+.fc .tagx { position: absolute; z-index: 4; right: 2cqw; top: 2cqh; margin: 0; padding: .6cqh 1.2cqw; background: var(--red); color: var(--ink); font: italic 900 calc(1.8 * var(--u))/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; }
+.fc .who .fg, .spA .who .fg { z-index: 1; }
+
+/* ── Before / In the game: the game's own All-Out in a frame (1440 px wide, scaled) ── */
+.realwrap { position: absolute; inset: 0; z-index: 50; overflow: hidden; background: #07030a; display: none; }
+.realwrap iframe { position: absolute; left: 0; top: 0; width: 1440px; border: 0; display: block; transform-origin: 0 0; }
+.frame.real > .realwrap { display: block; }
+.frame.real > :not(.realwrap) { visibility: hidden; }
+.realnote { display: none; margin: 10px 0 0; font-size: 14px; line-height: 1.45; color: #d9c9c3; max-width: 84ch; }
+.realnote.on { display: block; }
+.ctrl button.sm { font-size: 13px; padding: 7px 10px 6px; }
+.ctrl button.fin[aria-pressed="true"] { background: var(--bone); color: var(--ink); border-color: var(--bone); }
+.notes ul.artlist li { padding: 10px 14px; font-size: 15px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .glow, .foe .im, .rc svg, .rc .b, .bt3 .bu { animation: none !important; }
+  .cam, .figs .fg { transform: none !important; transition: none !important; }
+  .pk, .cks, .dsh .fg, .pn, .pn.out { animation: none !important; }
+  .dsh { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 166 · battle</span>
+  <h1>All-Out, <span>Equinox</span></h1>
+  <p>The All-Out Attack in the battle screen you're building (demo 161, look A): the same Well, the same big fighters and heads, the same All-Out plate. Every Shadow goes down, the plate asks, you say Go, and the party finishes it, four ways. Press Enter or click the screen to knock them down, then Enter for Go (Esc for Not yet).</p>
+  <p>Pick who's in the party and who lands the last hit under the screen. This takes over from demo 144's All-Out looks.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" tabindex="0" aria-label="All-Out Attack demo. Enter knocks the Shadows down, then Enter goes All-Out and Esc says not yet.">
+    <div class="cam" id="cam"><div class="stage" id="stage">
+      <img class="bgi" src="../../assets/femc/bg/eq-well-3.webp" alt="">
+      <i class="wash"></i>
+      <div class="foes" id="foes"></div>
+      <div class="figs" id="figs"></div>
+      <div class="fxw" id="fxw"></div>
+    </div></div>
+    <i class="glow g1"></i><i class="glow g2"></i>
+    <div class="heads" id="heads"></div>
+    <div class="cut" id="cut"></div>
+    <div class="fx" id="fx"></div>
+    <svg class="cracks" id="cracks" aria-hidden="true"></svg>
+    <i class="flash" id="flash"></i>
+    <div class="ao" id="ao"><div class="row" id="aoRow"></div><h3>All-Out <span>Attack?</span></h3><div class="yn"><button type="button" id="aoYes">Go! (Enter)</button><button type="button" id="aoNo">Not yet (Esc)</button></div></div>
+    <div class="stamp" id="stamp"></div>
+    <div class="handx" id="handx"><i class="dim"></i><img class="pic" id="hxPic" alt=""><img class="wd2" id="hxWd" alt="Pass!" src="../../assets/femc/equinox/battle/art/revamp/ui/word-pass.webp"><div class="nm" id="hxNm"></div></div>
+    <i class="lace t"></i><i class="lace b"></i>
+    <i class="fil tl"></i><i class="fil tr"></i><i class="fil bl"></i><i class="fil br"></i>
+    <div class="hint" id="hint"></div>
+    <div class="realwrap" id="realwrap"></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="cV"><span class="lbl">Look</span>
+    <button type="button" data-v="a" aria-pressed="true">A · The red cloud</button><button type="button" data-v="b" aria-pressed="false">B · The clock strikes</button><button type="button" data-v="c" aria-pressed="false">C · The baton finisher</button><button type="button" data-v="d" aria-pressed="false">D · Finish card (mock)</button><button type="button" data-v="x" aria-pressed="false">Before (in the game today)</button></div>
+  <div class="ctrl" id="cP"><span class="lbl">Party</span></div>
+  <div class="ctrl" id="cW"><span class="lbl">Last hit</span></div>
+  <div class="ctrl"><span class="lbl">Try</span><button type="button" id="bAgain">Start over</button><button type="button" id="bGo">Skip to the plate</button></div>
+  <p class="realnote" id="realNote">This is Equinox's All-Out today, copied from the game, not drawn again: the game's own stylesheet (equinox/css/battle-battle.css), the cloud, brawl, words and stars exactly as battle.js builds them, the same timing, your cloud sheet and the finish card for whoever lands the last hit. The cloud sheet and most finish cards are Solstice's pink ones; Hanni's, Yunjin's and Hyein's cards are already Equinox's. Left out: the screen shake and flash, and the damage numbers after. The field behind it (the Well and two downed Shadows) is a stand-in. <strong>Party</strong> and <strong>Last hit</strong> work here too.</p>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <ul>
+      <li><b class="opt">A</b><strong>The red cloud.</strong> A cloud of ink and blood boils up over the downed Shadows, and the party's big fighters punch out of it one after another with your hit sparks and ink stains flying. It bursts, and the last hitter freezes mid-strike on a black screen torn by a red slash, their finish line in cut-out letters.</li>
+      <li><b class="opt">B</b><strong>The clock strikes.</strong> The party dashes past as black silhouettes, and the screen turns into your clock face with the Shadows pinned under its glass. Every tick of the minute hand is one fighter's strike. At midnight everything stops, the clock tolls, the glass cracks and the Shadows shatter.</li>
+      <li><b class="opt">C</b><strong>The baton finisher.</strong> Like Persona 5: the camera whips from fighter to fighter, each lands one big strike, and your pass hands slap the turn along (the sweet ones when Solar passes to a romance). Then a full-screen cut-in: the last hitter's head and big figure on red and black, their line across the bottom.</li>
+      <li><b class="opt">D</b><strong>The finish card (mock).</strong> A short red-cloud brawl, then the card wipes in full screen the way the game does it now. The card here is a stand-in made from the fighter's big frame: the real cards need new art. The line goes in the left third, set by the game, so one card picture works for any line. Hanni, Yunjin and Hyein already have Equinox cards, so D shows theirs as they are.</li>
+      <li><b class="opt">×</b><strong>Before.</strong> What Equinox does today: the pink-outlined dust cloud and Solstice's pink finish cards (Hanni, Yunjin and Hyein excepted).</li>
+      <li><b class="opt">+</b><strong>In all of them.</strong> Not yet (Esc) closes the plate and the Shadows stay down, as in the game. The finish lines are the real ones from the game's data. Everyone stands in Equinox red, near-black and bone; no pink anywhere.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Art this would need</h2>
+    <p class="art"><strong>Already made (used here):</strong> every big fighter's attack, dash and victory frames, the heads, hit sparks, crit and weak pops, ink stains, pass hands, the All-Out plate, DOWN, 1 MORE, the Fight and Victory banners, the turn-change slash, the burst, the corners and the clock face.</p>
+    <ul class="artlist">
+      <li><strong>69A</strong> · The brawl cloud: a looping 3 x 2 sheet of a boiling ink-and-blood cloud (near-black, oxblood, bone), to replace the pink-outlined dust cloud. A draws it in code until then.</li>
+      <li><strong>69B</strong> · The finish slash: one big blood-red brush slash with ink spatter, behind the frozen fighter in A and the cards in D.</li>
+      <li><strong>69C</strong> · Midnight glass: a 3 x 2 sheet of the clock's glass cracking and bursting, for B's toll.</li>
+      <li><strong>69D1-69D12</strong> · Equinox finish cards for Solar, Haechan, Jungwon, Minji, Jihoon, Akihiko, Mitsuru, Yukari, Junpei, Aigis, Shinjiro and Koromaru (16:9, red, near-black and bone, no words in the picture: the game writes the line on the left).</li>
+    </ul>
+    <p class="art">15 pictures in all (art list 69). Hanni, Yunjin and Hyein's cards are done.</p>
+    <p class="ask"><strong>For Kat:</strong> which look, A, B or C (or a mix: B's clock with A's splash, say)? And should the finish line be in the card art, like Hanni's, or set by the game like D?</p>
+  </div>
+</section>
+<script>
+(function () {
+  'use strict';
+  var F = document.getElementById('F'), $ = function (id) { return document.getElementById(id); };
+  var RM = matchMedia('(prefers-reduced-motion: reduce)');
+  var REV = window.EQX_REVAMP || null, RV = '../../assets/femc/equinox/battle/art/revamp/', FIG = REV && REV.fighters || {}, XA = window.EQXArt || { ok: false };
+  var SH = '../../assets/femc/battle/art/shadows/', CLOCK = '../../assets/femc/equinox/art/clockface.webp';
+  // the way each sheet is drawn facing (checked by eye on the attack frames): these face right, the rest face left
+  var DR = { haechan: 1, jungwon: 1, minji: 1, yukari: 1, aigis: 1 };
+  var NM = { solar: 'Solar', haechan: 'Haechan', jungwon: 'Jungwon', minji: 'Minji', jihoon: 'Jihoon', yunjin: 'Yunjin', hanni: 'Hanni', hyein: 'Hyein',
+    akihiko: 'Akihiko', mitsuru: 'Mitsuru', yukari: 'Yukari', junpei: 'Junpei', aigis: 'Aigis', shinjiro: 'Shinjiro' };
+  // the real finish lines (battle/data.js lines.finish; Hanni, Yunjin, Hyein: equinox/battle/fighters.js)
+  var LINE = { solar: 'Rise and shine.', haechan: 'Told you.', jungwon: 'Thank you for your patience.', minji: 'Cut. Print.', jihoon: 'Light of your DISGUSTING life!',
+    yunjin: 'Nobody stays down here.', hanni: 'And that’s that.', hyein: 'Sewn shut.', akihiko: 'That’s how it’s done!', mitsuru: 'Execution!',
+    yukari: 'Hmph. Serves you right!', junpei: 'Clutch hitter, baby!', aigis: 'Hostiles eliminated.', shinjiro: 'Heh. Not bad.' };
+  var REAL_CARD = { hanni: 1, yunjin: 1, hyein: 1 }; // Kat's Equinox finish cards already in the game (the line is in the art)
+  var FOES = [{ n: "Twelve O'Clock", img: 'sx-twelve-oclock' }, { n: 'Candle Mass', img: 'sx-candle-mass' }];
+  function has(w) { return !!(FIG[w] && FIG[w].sheets && FIG[w].sheets.idle); }
+  var POOL = ['haechan', 'jungwon', 'minji', 'jihoon', 'yunjin', 'hanni', 'hyein', 'akihiko', 'mitsuru', 'yukari', 'junpei', 'aigis', 'shinjiro'].filter(has);
+  var picks = ['haechan', 'jungwon', 'minji'].filter(has), fin = 'solar', look = 'a';
+  function party() { return ['solar'].concat(picks); }
+  function fsrc(w, f) { return RV + 'fighters/' + w + '/' + f + '.webp' + (REV && REV.v ? '?v=' + REV.v : ''); }
+  var keep = [];
+  function preload(w) { if (!has(w)) return; ['idle', 'attack', 'moves'].forEach(function (s) { for (var n = 0; n < 6; n++) { var im = new Image(); im.src = fsrc(w, s + '-' + n); keep.push(im); } }); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  var timers = [], mode = 'ready';
+  function later(fn, ms) { var t = setTimeout(fn, RM.matches ? Math.min(ms, Math.max(60, ms * .6)) : ms); timers.push(t); return t; }
+  function clearLater() { timers.forEach(clearTimeout); timers = []; }
+
+  /* ── Lettering ── */
+  function ransom(w) { // 161's word stamp
+    var S = [1, .8, .94, 1.06, .86, .98, .82], R = [-5, 4, -3, 6, -2, 5, -4], Y = [0, -.06, .05, -.03, .07, -.05, .03];
+    return w.toUpperCase().split('').map(function (c, i) {
+      var inv = i && (i + w.length) % 4 === 2;
+      return '<i class="' + (inv ? 'inv' : '') + '" style="--s:' + (i ? S[i % 7] : 1.38) + ';--r:' + R[(i + w.length) % 7] + 'deg;--y:' + Y[i % 7] + 'em">' + (c === ' ' ? '&nbsp;' : esc(c)) + '</i>';
+    }).join('');
+  }
+  function rn(t) { // a line in cut-out letters
+    var P = ['b', 'i', 'r', 'b', 'i', 'b', 'r', 'i'], R = [-6, 4, -3, 7, -2, 5, -5, 3], S = [1, .86, 1.08, .92, 1.12, .95, .88, 1.04];
+    return '<span class="rn">' + t.split(' ').map(function (w, wi) {
+      return '<span class="rw">' + w.split('').map(function (c, i) {
+        var k = (i * 3 + wi * 5 + c.charCodeAt(0)) % 8;
+        return '<i class="' + P[k] + ((i + wi) % 3 === 1 ? ' g' : '') + '" style="--r:' + R[(k + i) % 8] + 'deg;--s:' + S[(i + wi) % 8] + '">' + esc(c) + '</i>';
+      }).join('') + '</span>';
+    }).join('') + '</span>';
+  }
+
+  /* ── Big fighters ── */
+  function fg(w, f, o) {
+    var d = FIG[w], el = document.createElement('div');
+    var b = o.b - o.nf * (d.canvas[1] - d.baseline) / d.fig; // the ground line, not the canvas edge, sits on --b
+    el.className = 'fg' + (o.cls ? ' ' + o.cls : '');
+    el.style.cssText = '--x:' + o.x + 'cqw;--b:' + b.toFixed(2) + 'cqh;--nf:' + o.nf + 'cqh;--nk:' + (d.canvas[1] / d.fig).toFixed(4) + ';--asp:' + (d.canvas[0] / d.canvas[1]).toFixed(4) + ';--gy:' + (d.baseline / d.canvas[1] * 100).toFixed(1) + '%';
+    var flip = (o.face || 'left') === 'left' ? !!DR[w] : !DR[w];
+    el.innerHTML = '<img alt="' + esc(NM[w] || w) + '" src="' + fsrc(w, f) + '"' + (flip ? ' class="fl"' : '') + '>';
+    el.dataset.w = w;
+    return el;
+  }
+  function setF(el, f) { if (!el) return; var im = el.querySelector('img'), s = fsrc(el.dataset.w, f); if (im.getAttribute('src') !== s) im.src = s; }
+  function seqF(el, list, ms) { list.forEach(function (f, i) { if (i) later(function () { setF(el, f); }, i * ms); else setF(el, f); }); }
+
+  // the stage: Solar big at the front, the next two standing behind (161's spots); idle breathing on a shared tick
+  var ST = {}, tickT = null;
+  function buildStage() {
+    var box = $('figs'), p = party(); box.innerHTML = ''; ST = {};
+    [{ w: p[2], x: 58, b: 15, nf: 33, cls: 'mate', n: 4 }, { w: p[1], x: 90, b: 9, nf: 40, cls: 'mate', n: 2 }, { w: 'solar', x: F.classList.contains('tall') ? 66 : 74, b: F.classList.contains('tall') ? 1 : 3, nf: F.classList.contains('tall') ? 44 : 56, cls: 'hero', n: 0 }]
+      .forEach(function (s) { if (!s.w || !has(s.w)) return; var el = fg(s.w, 'idle-' + s.n, { x: s.x, b: s.b, nf: s.nf, face: 'left', cls: s.cls }); box.appendChild(el); ST[s.w] = { el: el, n: s.n, hold: false }; });
+    if (!tickT && !RM.matches) tickT = setInterval(function () {
+      Object.keys(ST).forEach(function (w) { var s = ST[w]; if (s.hold) return; s.n = (s.n + 1) % 6; setF(s.el, 'idle-' + s.n); });
+    }, 340);
+  }
+  function hold(w, on) { if (ST[w]) ST[w].hold = on; }
+
+  /* ── Shadows (161) ── */
+  var foes = [];
+  function buildFoes() {
+    foes = FOES.map(function () { return { down: false, gone: false }; });
+    $('foes').innerHTML = FOES.map(function (f, i) {
+      return '<div class="foe f' + i + '"><div class="im"><img alt="' + esc(f.n) + '" src="' + SH + f.img + '.webp"></div><img class="dn" alt="Down" src="' + RV + 'ui/down.webp"></div>';
+    }).join('');
+  }
+  function foeEl(i) { return $('foes').children[i]; }
+  function paintFoes() {
+    foes.forEach(function (f, i) {
+      var el = foeEl(i); el.classList.toggle('down', f.down); el.classList.toggle('gone', f.gone);
+      var img = el.querySelector('.im img'), want = SH + FOES[i].img + (f.down ? '-pose-4' : '') + '.webp';
+      if (img.getAttribute('src') !== want) img.src = want;
+    });
+  }
+
+  /* ── Heads in their clock frames (161) ── */
+  function buildHeads() {
+    var hp = { solar: 182, haechan: 204, jungwon: 190, minji: 160 };
+    $('heads').innerHTML = party().map(function (w, i) {
+      return '<div class="hd' + (i === 0 ? ' now' : '') + '" style="--p:' + (78 + i * 5) + '%;--q:' + (60 + i * 9) + '%"><img class="frm off" alt="" src="' + RV + 'ui/head-frame.webp"><img class="frm on" alt="" src="' + RV + 'ui/head-frame-on.webp">' +
+        '<img class="head" alt="' + esc(NM[w]) + '" src="' + RV + 'heads/' + w + '.webp"><span class="hp">' + (hp[w] || 170 + i * 7) + '</span><span class="bar"><i></i></span><span class="sp"><i></i></span></div>';
+    }).join('');
+    $('aoRow').innerHTML = party().map(function (w) { return '<span><img alt="" src="' + RV + 'heads/' + w + '.webp"></span>'; }).join('');
+  }
+
+  /* ── Geometry ── */
+  function rel(el, fx, fy) { var r = el.getBoundingClientRect(), f = F.getBoundingClientRect(); return { x: r.left - f.left + r.width * fx, y: r.top - f.top + r.height * fy, w: r.width, h: r.height }; }
+  function foePt(i) { return rel(foeEl(i), .5, .48); }
+  function toW(p) {
+    var t = getComputedStyle($('cam')).transform;
+    if (!t || t === 'none' || !window.DOMMatrix) return { x: p.x, y: p.y };
+    var q = new DOMMatrix(t).inverse().transformPoint(new DOMPoint(p.x, p.y)); return { x: q.x, y: q.y };
+  }
+  function cq(x, y) { return { x: F.clientWidth * x / 100, y: F.clientHeight * y / 100 }; }
+  function camTo(p, s, rot, ms, qx, qy) {
+    if (RM.matches) return;
+    var W = F.clientWidth, H = F.clientHeight, sl = Math.abs(rot) * Math.PI / 180 * .7 * Math.max(W, H);
+    var tx = (qx == null ? .5 : qx) * W - s * p.x, ty = (qy == null ? .5 : qy) * H - s * p.y;
+    function fit(v, L) { var lo = L + sl - 1.03 * s * L, hi = .03 * s * L - sl; return lo > hi ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, v)); }
+    tx = fit(tx, W); ty = fit(ty, H);
+    var c = $('cam'); c.style.transitionDuration = (ms || 450) + 'ms';
+    c.style.transform = 'translate(' + (tx + s * p.x).toFixed(1) + 'px,' + (ty + s * p.y).toFixed(1) + 'px) rotate(' + rot + 'deg) scale(' + s + ') translate(' + (-p.x).toFixed(1) + 'px,' + (-p.y).toFixed(1) + 'px)';
+  }
+  function camRest(ms) { var c = $('cam'); c.style.transitionDuration = (ms == null ? 500 : ms) + 'ms'; c.style.transform = ''; }
+
+  /* ── Effects (161) ── */
+  function fxAdd(html, x, y, ms, cls, world) {
+    if (world) { var w = toW({ x: x, y: y }); x = w.x; y = w.y; }
+    var d = document.createElement('div'); d.className = cls || ''; d.style.left = x + 'px'; d.style.top = y + 'px'; d.innerHTML = html || '';
+    $(world ? 'fxw' : 'fx').appendChild(d); later(function () { if (d.parentNode) d.parentNode.removeChild(d); }, ms || 1200); return d;
+  }
+  function flash(red) { var f = $('flash'); f.className = 'flash'; void f.offsetWidth; f.className = 'flash on' + (red ? ' red' : ''); }
+  function shake() { if (RM.matches) return; var c = $('stage'), k = $('cut'); [c, k].forEach(function (e) { e.classList.remove('shake'); void e.offsetWidth; e.classList.add('shake'); }); later(function () { c.classList.remove('shake'); k.classList.remove('shake'); }, 320); }
+  function popF(name, x, y, h, o) { if (!XA.hasFx || !XA.hasFx(name)) return; o = o || {}; o.x = x; o.y = y; o.h = 'calc(' + h + ' * var(--u))'; o.ms = o.ms || 60; o.z = o.z == null ? 3 : o.z; XA.fxPlay($('fx'), name, o); }
+  function slash(x, y, a, world) { fxAdd('<svg viewBox="0 0 100 100"><path d="M2 54C30 40 70 38 98 46 70 46 34 50 2 54z"/></svg>', x, y, 450, 'slash', world).style.setProperty('--a', a + 'deg'); }
+  function shards(x, y, n) {
+    if (RM.matches) return;
+    for (var i = 0; i < (n || 18); i++) {
+      var a = Math.random() * Math.PI * 2, d = 80 + Math.random() * 240, sz = 2 + Math.random() * 6;
+      var p = function () { return Math.round(Math.random() * 100) + '% ' + Math.round(Math.random() * 100) + '%'; };
+      var el = fxAdd('', x, y, 900, 'shard');
+      el.style.cssText += ';--sz:' + sz.toFixed(1) + ';--dx:' + Math.round(Math.cos(a) * d) + 'px;--dy:' + Math.round(Math.sin(a) * d) + 'px;--rot:' + Math.round(Math.random() * 540 - 270) + 'deg;--p1:' + p() + ';--p2:' + p() + ';--p3:' + p();
+    }
+  }
+  function cracks(x, y, n) {
+    var W = F.clientWidth, H = F.clientHeight, c = $('cracks'), d = '';
+    c.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    for (var i = 0; i < (n || 9); i++) {
+      var a = i / (n || 9) * Math.PI * 2 + Math.random() * .4, px = x, py = y, seg = 'M' + x.toFixed(0) + ' ' + y.toFixed(0);
+      for (var j = 0; j < 5; j++) { var L = (34 + Math.random() * 70) * (W / 900); a += Math.random() * .5 - .25; px += Math.cos(a) * L; py += Math.sin(a) * L; seg += 'L' + px.toFixed(0) + ' ' + py.toFixed(0); }
+      d += seg;
+    }
+    c.innerHTML = '<path d="' + d + '"/><circle cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" r="' + (W / 90).toFixed(0) + '" fill="none" stroke="#f6efe9" stroke-width="1.4"/>';
+    c.classList.remove('on'); void c.getBoundingClientRect(); c.classList.add('on');
+  }
+  function stamp(word, sub, cls, ms) {
+    var s = $('stamp'); s.className = 'stamp' + (cls ? ' ' + cls : ''); s.innerHTML = '<span class="sw">' + ransom(word) + '</span>' + (sub ? '<span class="sub">' + esc(sub) + '</span>' : '');
+    void s.offsetWidth; s.classList.add('on'); later(function () { s.className = 'stamp off' + (cls ? ' ' + cls : ''); }, ms || 1000);
+  }
+  function stampArt(img, text, sub, ms) {
+    var s = $('stamp'); s.className = 'stamp art ' + img;
+    s.innerHTML = '<span class="sa"><img alt="' + esc(text || img) + '" src="' + RV + 'ui/' + img + '.webp">' + (text ? '<b>' + esc(text) + '</b>' : '') + '</span>' + (sub ? '<span class="sub">' + esc(sub) + '</span>' : '');
+    void s.offsetWidth; s.classList.add('on'); later(function () { s.className = 'stamp off art ' + img; }, ms || 1000);
+  }
+  function hint() {
+    $('hint').innerHTML = mode === 'ready' ? '<b>Enter</b> or click · knock them all down' : mode === 'ao' ? '<b>Enter</b> all-out · <b>Esc</b> not yet'
+      : mode === 'held' ? 'They stay down · <b>Enter</b> ask again' : mode === 'over' ? '<b>Enter</b> or click · again' : '';
+  }
+
+  /* ── The fight up to the plate ── */
+  function reset() {
+    clearLater(); camRest(0); mode = 'ready';
+    $('cut').innerHTML = ''; $('fx').innerHTML = ''; $('fxw').innerHTML = ''; $('stamp').className = 'stamp'; $('ao').classList.remove('on'); $('handx').className = 'handx';
+    F.classList.remove('inkdim', 'show');
+    buildFoes(); paintFoes(); buildStage(); buildHeads(); hint();
+    var w = fxAdd('<img alt="" src="' + RV + 'ui/wipe.webp">', 0, F.clientHeight * .34, 800, 'wipe2'); w.style.left = '0';
+    later(function () { stampArt('start', 'Fight!', '', 900); }, 260);
+  }
+  function knock() {
+    if (mode !== 'ready') return;
+    mode = 'busy'; hint();
+    var H = ST.solar && ST.solar.el; hold('solar', true);
+    var hx = H.offsetLeft + H.offsetWidth / 2, f1 = foeEl(1);
+    camTo({ x: hx, y: H.offsetTop + H.offsetHeight * .5 }, 1.45, -2, 420, .58, .5);
+    seqF(H, ['attack-0', 'attack-1'], 170);
+    later(function () {
+      setF(H, 'attack-2'); H.style.setProperty('--lx', RM.matches ? '0px' : Math.round(f1.offsetLeft + f1.offsetWidth * .5 - hx) + 'px'); H.classList.add('lunge');
+      camTo({ x: f1.offsetLeft, y: f1.offsetTop + f1.offsetHeight * .5 }, 1.25, 1.5, 300, .5, .5);
+    }, 440);
+    later(function () {
+      setF(H, 'attack-3');
+      [1, 0].forEach(function (i, k) {
+        later(function () {
+          var p = foePt(i); slash(p.x, p.y, k ? 22 : -26, true); popF('hit', p.x, p.y, 26);
+          var el = foeEl(i); el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit');
+          foes[i].down = true; paintFoes(); shake(); flash(k === 1);
+        }, k * 170);
+      });
+    }, 720);
+    later(function () { setF(H, 'attack-4'); H.classList.remove('lunge'); camRest(520); }, 1150);
+    later(function () { setF(H, 'attack-5'); }, 1380);
+    later(function () { hold('solar', false); allDown(); }, 1700);
+  }
+  function allDown() {
+    mode = 'busy'; hint();
+    stamp('All down', '', 'bone', 900);
+    later(function () { $('ao').classList.add('on'); mode = 'ao'; hint(); }, 760);
+  }
+  function answer(go) {
+    if (mode !== 'ao') return;
+    $('ao').classList.remove('on');
+    if (!go) { mode = 'held'; hint(); stampArt('onemore', '', '', 900); return; }
+    mode = 'busy'; hint(); camRest(300); F.classList.add('show');
+    ({ a: lookA, b: lookB, c: lookC, d: lookD })[look](finale);
+  }
+  function finale() {
+    $('cut').innerHTML = ''; F.classList.remove('inkdim', 'show');
+    foes.forEach(function (f) { f.gone = true; }); paintFoes(); flash();
+    Object.keys(ST).forEach(function (w) { hold(w, true); var s = ST[w]; seqF(s.el, ['moves-2', 'moves-3', 'moves-4'], 220); if (s.el.classList.contains('mate')) s.el.classList.add('win'); });
+    stampArt('victory', 'Victory', 'the hands move again', 2600);
+    later(function () { mode = 'over'; hint(); }, 900);
+  }
+  // the order they strike in: Solar starts (she called it), the finisher hits last
+  function order() { var p = party().filter(function (w) { return w !== fin; }); return p.concat([fin]); }
+
+  /* ── A: the red cloud ── */
+  var CLOUD = null;
+  function cloudSVG() {
+    if (CLOUD) return CLOUD;
+    var B = [], i, a, sp = '', dr = '';
+    for (i = 0; i < 11; i++) { a = i / 11 * Math.PI * 2; B.push([Math.cos(a) * 72, Math.sin(a) * 46, 26 + (i * 7) % 11]); }
+    B.push([-30, -6, 40], [16, 4, 44], [44, -10, 30], [-6, 24, 30], [-56, 18, 24]);
+    function L(cls, dx, dy, dr2) { return '<g class="' + cls + '">' + B.map(function (b, k) { return '<circle class="b" style="animation-delay:' + (-k * .11).toFixed(2) + 's" cx="' + (b[0] + dx).toFixed(1) + '" cy="' + (b[1] + dy).toFixed(1) + '" r="' + (b[2] + dr2) + '"/>'; }).join('') + '</g>'; }
+    for (i = 0; i < 26; i++) { a = i * 2.39; var r = 14 + (i * 13) % 52; sp += '<circle cx="' + (Math.cos(a) * r * 1.3).toFixed(1) + '" cy="' + (Math.sin(a) * r * .8).toFixed(1) + '" r="' + (.8 + (i % 4) * .5) + '"/>'; }
+    [[-40, 52, 9], [-8, 60, 14], [30, 54, 8], [58, 40, 6]].forEach(function (d) { dr += '<path d="M' + (d[0] - 3) + ' ' + (d[1] - 6) + 'q3 ' + d[2] + ' 3 ' + d[2] + 'q0 4 3 0q0 0 0-' + d[2] + 'z"/>'; });
+    CLOUD = '<svg viewBox="-120 -79 240 158" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + L('ol', 5, 6, 3) + L('sh', 0, 0, 3) + L('bk', 0, 0, 0) + L('hl', -5, -6, -9) +
+      '<g class="dr">' + dr + '</g><g class="sp">' + sp + '</g></svg>';
+    return CLOUD;
+  }
+  var SPOTS = [[8, 38, 'right'], [41, 36, 'left'], [10, 70, 'right'], [39, 71, 'left'], [22, 26, 'right'], [28, 79, 'left']];
+  var WORDS = ['RIP', 'SNAP', 'CRACK', 'THUD', 'TOLL', 'TEAR'];
+  function lookA(done, short) {
+    var L = $('cut'); F.classList.add('inkdim');
+    L.innerHTML = '<div class="rc" id="rc">' + cloudSVG() + '</div><div class="rcf" id="rcf"></div><div class="rcs" id="rcs"></div>';
+    var cl = $('rc'); void cl.offsetWidth; cl.classList.add('on'); shake(); flash(true);
+    var who = order(), N = short ? 6 : 11, t = 360, tall = F.classList.contains('tall');
+    function punch(k) {
+      var w = who[k % who.length], s = SPOTS[k % SPOTS.length], c = tall ? [50, 46] : [24, 52], nf = tall ? 22 : 30;
+      var sx = tall ? 50 + (s[0] - 24) * 1.6 : s[0], sy = tall ? 46 + (s[1] - 52) * .7 : s[1];
+      var el = fg(w, 'attack-1', { x: sx, b: 100 - sy - nf / 2, nf: nf, face: s[2], cls: 'pk' });
+      el.style.setProperty('--ix', ((c[0] - sx) * .5).toFixed(1) + 'cqw'); el.style.setProperty('--iy', ((c[1] - sy) * .5).toFixed(1) + 'cqh');
+      $('rcs').appendChild(el);
+      later(function () { setF(el, 'attack-2'); }, 90);
+      later(function () {
+        setF(el, 'attack-3');
+        var p = cq(sx + (c[0] - sx) * .4, sy + (c[1] - sy) * .4);
+        popF(k % 4 === 3 ? 'crit' : 'hit', p.x, p.y, k % 4 === 3 ? 22 : 18);
+        if (XA.hasFx && XA.hasFx('ink')) {
+          var im = document.createElement('img'); im.alt = ''; im.src = XA.fx('ink', k % 6);
+          im.style.cssText = 'left:' + (p.x + (Math.random() - .5) * 60).toFixed(0) + 'px;top:' + (p.y + (Math.random() - .5) * 50).toFixed(0) + 'px;height:calc(' + (8 + (k % 3) * 3) + ' * var(--u));--r:' + Math.round(Math.random() * 360) + 'deg';
+          $('rcf').appendChild(im);
+        }
+        if (k % 3 === 1) { var d = document.createElement('div'); d.className = 'wd'; d.style.left = p.x + 'px'; d.style.top = (p.y - 40) + 'px'; d.style.setProperty('--r', (k % 2 ? 8 : -9) + 'deg'); d.innerHTML = rn(WORDS[(k / 3 | 0) % WORDS.length]); $('rcs').appendChild(d); later(function () { d.remove(); }, 620); }
+        shake(); if (k % 3 === 2) flash(true);
+      }, 200);
+      later(function () { setF(el, 'attack-4'); }, 330);
+      later(function () { el.remove(); }, 640);
+    }
+    for (var k = 0; k < N; k++) { (function (k) { later(function () { punch(k); }, t); })(k); t += k < 4 ? 250 : 190; }
+    later(function () {
+      cl.classList.add('boom'); flash(true); shake();
+      if (short) { later(function () { L.innerHTML = ''; done(); }, 260); return; }
+      later(function () { splashA(done); }, 240);
+    }, t + 300);
+  }
+  var SLASH = '<svg class="rs" viewBox="0 0 160 90" preserveAspectRatio="none" aria-hidden="true"><path class="s2" d="M-12 96C34 74 92 42 176 -2L178 10C96 52 40 84 -6 104Z"/><path class="s1" d="M-14 84C30 66 88 36 174 2L172 22C92 54 34 80 -10 98Z"/>' +
+    '<path class="s3" d="M20 76C60 58 104 36 150 16L151 18C106 39 62 61 21 79Z"/></svg>';
+  function inkSplats(box, n) {
+    if (!XA.hasFx || !XA.hasFx('ink')) return;
+    for (var i = 0; i < n; i++) { var im = document.createElement('img'); im.alt = ''; im.src = XA.fx('ink', i % 6); im.style.cssText = 'left:' + (8 + (i * 37) % 86) + '%;top:' + (12 + (i * 53) % 76) + '%;height:calc(' + (7 + (i % 4) * 4) + ' * var(--u));--r:' + (i * 67 % 360) + 'deg'; box.appendChild(im); }
+  }
+  function splashA(done) {
+    var L = $('cut');
+    L.innerHTML = '<div class="spA" id="spA"><i class="bgk"></i>' + SLASH + '<div class="spl" id="spl"></div><div class="who" id="spWho"></div><div class="ln">' + rn(LINE[fin] || '') + '</div><div class="nmt">' + esc(NM[fin]) + '</div></div>';
+    inkSplats($('spl'), 7);
+    $('spWho').appendChild(fg(fin, 'attack-3', { x: 64, b: -16, nf: 104, face: 'left', cls: 'frz' }));
+    var sp = $('spA'); void sp.offsetWidth; sp.classList.add('on'); flash(true);
+    foes.forEach(function (f) { f.gone = true; }); paintFoes();
+    later(function () { sp.classList.add('out'); }, 2000);
+    later(done, 2300);
+  }
+
+  /* ── B: the clock strikes ── */
+  function lookB(done) {
+    var L = $('cut'), who = order();
+    L.innerHTML = '<div class="dsh" id="dsh"></div>';
+    who.forEach(function (w, i) { [0, 1, 2].forEach(function (t) { var el = fg(w, 'moves-0', { x: 128, b: [4, 18, 9, 24][i % 4], nf: 46, face: 'left', cls: 't' + t }); el.style.animationDelay = (i * 95 + t * 40) + 'ms'; $('dsh').appendChild(el); }); });
+    later(shake, 240); later(shake, 480);
+    later(function () { clock(L, who, done); }, RM.matches ? 60 : 860);
+  }
+  function clock(L, who, done) {
+    var tr = FOES.map(function (f, i) { return '<img alt="" style="left:' + [31, 67][i] + '%;top:' + [53, 57][i] + '%;--r:' + [-14, 10][i] + 'deg" src="' + SH + f.img + '-pose-4.webp">'; }).join('');
+    L.innerHTML = '<div class="ck" id="ck"><i class="ckbg"></i><div class="dl" id="dl"><img class="face" alt="" src="' + CLOCK + '"><div class="tr" id="tr">' + tr + '</div>' +
+      '<svg class="cr" id="cr" viewBox="-100 -100 200 200" aria-hidden="true"></svg>' +
+      '<svg class="hn" viewBox="-100 -100 200 200" aria-hidden="true"><g id="hh"><path class="h1" d="M-3.4 10L-1.4 -40 0 -47 1.4 -40 3.4 10Z"/></g><g id="mh"><path class="h2" d="M-2.2 14L-.8 -64 0 -72 .8 -64 2.2 14Z"/><circle class="tip" cy="-58" r="3.2"/><circle class="tip" cy="9" r="4"/></g><circle class="hub" r="4.5"/></svg>' +
+      '</div><div class="ckl" id="ckl"></div></div>';
+    var ck = $('ck'); void ck.offsetWidth; ck.classList.add('on'); flash();
+    var mh = 0, hh = -30, T = 520;
+    function hands() { $('mh').style.transform = 'rotate(' + mh + 'deg)'; $('hh').style.transform = 'rotate(' + hh + 'deg)'; }
+    hands();
+    function strike(k) {
+      mh += 30; hh += 2.5; hands();
+      var w = who[k % who.length], a = mh * Math.PI / 180, dl = $('dl'), D = dl.getBoundingClientRect(), Fr = F.getBoundingClientRect();
+      var cx = (D.left - Fr.left + D.width / 2) / F.clientWidth * 100, cy = (D.top - Fr.top + D.height / 2) / F.clientHeight * 100;
+      var rx = D.width * .34 / F.clientWidth * 100, ry = D.height * .34 / F.clientHeight * 100;
+      var x = cx + Math.sin(a) * rx, y = cy - Math.cos(a) * ry, nf = F.classList.contains('tall') ? 24 : 40;
+      var el = fg(w, 'attack-3', { x: x, b: 100 - y - nf * .55, nf: nf, face: x > cx ? 'left' : 'right', cls: 'cks' });
+      el.style.setProperty('--ox', (Math.sin(a) * 8).toFixed(1) + 'cqw'); el.style.setProperty('--oy', (-Math.cos(a) * 8).toFixed(1) + 'cqh');
+      L.appendChild(el); later(function () { el.remove(); }, 380);
+      var tgt = $('tr').children[k % 2], p = rel(tgt, .5, .5);
+      tgt.classList.remove('hit'); void tgt.offsetWidth; tgt.classList.add('hit');
+      slash(p.x, p.y, (k * 47) % 140 - 70); popF(k % 3 === 2 ? 'crit' : 'hit', p.x, p.y, 18, { ms: 45 });
+      // a crack in the glass from where it landed
+      var cr = $('cr'), sx = ([-38, 34][k % 2]) + (Math.random() - .5) * 10, sy = ([6, 14][k % 2]) + (Math.random() - .5) * 10, d = 'M' + sx.toFixed(0) + ' ' + sy.toFixed(0), ang = Math.random() * 6.28;
+      for (var j = 0; j < 4; j++) { ang += Math.random() * .8 - .4; sx += Math.cos(ang) * (8 + Math.random() * 10); sy += Math.sin(ang) * (8 + Math.random() * 10); d += 'L' + sx.toFixed(0) + ' ' + sy.toFixed(0); }
+      cr.insertAdjacentHTML('beforeend', '<path d="' + d + '"/>');
+      shake(); if (k % 4 === 3) flash(true);
+    }
+    for (var k = 0; k < 12; k++) { (function (k) { later(function () { strike(k); }, T); })(k); T += k < 4 ? 230 : k < 8 ? 175 : 130; }
+    // midnight: everything stops, then it tolls and the glass gives
+    later(function () { ck.classList.add('still'); }, T + 60);
+    later(function () {
+      ck.classList.remove('still'); flash(); shake();
+      var D = rel($('dl'), .5, .5); cracks(D.x, D.y, 12); shards(D.x, D.y, 26);
+      var cr = $('cr'), big = '';
+      for (var i = 0; i < 12; i++) { var a = i / 12 * 6.28 + .2, r = 0, x = 0, y = 0, d = 'M0 0'; while (r < 92) { r += 10 + Math.random() * 12; a += Math.random() * .4 - .2; x = Math.cos(a) * r; y = Math.sin(a) * r; d += 'L' + x.toFixed(0) + ' ' + y.toFixed(0); } big += '<path class="big" d="' + d + '"/>'; }
+      cr.insertAdjacentHTML('beforeend', big);
+      Array.prototype.forEach.call($('tr').children, function (im) { glass(im); im.style.visibility = 'hidden'; });
+      foes.forEach(function (f) { f.gone = true; }); paintFoes();
+      $('ckl').innerHTML = '<img alt="' + esc(NM[fin]) + '" src="' + RV + 'heads/' + fin + '.webp"><span class="tm">0:00</span>' + rn(LINE[fin] || '');
+      $('ckl').classList.add('on');
+    }, T + 440);
+    later(function () { ck.classList.add('fall'); $('ckl').classList.remove('on'); }, T + 2300);
+    later(done, T + 2750);
+  }
+  function glass(im) { // the pinned Shadow breaks into pieces of its own picture
+    var r = rel(im, 0, 0), src = im.getAttribute('src');
+    for (var i = 0; i < 9; i++) {
+      var d = document.createElement('div'); d.className = 'gp';
+      var cx = 10 + (i % 3) * 33, cy = 10 + (i / 3 | 0) * 33, j = function (v) { return Math.max(0, Math.min(100, v + Math.round(Math.random() * 26 - 6))); };
+      d.style.cssText = 'left:' + r.x + 'px;top:' + r.y + 'px;width:' + r.w + 'px;height:' + r.h + 'px;background-image:url(' + src + ');--p1:' + j(cx) + '% ' + j(cy) + '%;--p2:' + j(cx + 33) + '% ' + j(cy) + '%;--p3:' + j(cx + 33) + '% ' + j(cy + 33) + '%;--p4:' + j(cx) + '% ' + j(cy + 33) + '%;' +
+        '--dx:' + Math.round((cx - 50) * 4 + Math.random() * 60 - 30) + 'px;--dy:' + Math.round((cy - 50) * 3 + 120 + Math.random() * 80) + 'px;--rot:' + Math.round(Math.random() * 120 - 60) + 'deg';
+      if (RM.matches) d.style.animation = 'none';
+      $('fx').appendChild(d); later(function () { d.remove(); }, 1100);
+    }
+  }
+
+  /* ── C: the baton finisher ── */
+  var SWEET = { haechan: 1, jungwon: 1, akihiko: 1, jihoon: 1, minji: 1, shinjiro: 1 };
+  function passHands(from, to, ms) {
+    var P = { w: 'slap', flip: false };
+    if (from === 'solar' && SWEET[to] && XA.hasPass && XA.hasPass(to)) P.w = to;
+    else if (to === 'solar' && SWEET[from] && XA.hasPass && XA.hasPass(from)) { P.w = from; P.flip = true; }
+    if (!XA.hasPass || !XA.hasPass(P.w)) return 0;
+    var H = $('handx'), pic = $('hxPic'), step = P.w === 'slap' ? 70 : 110;
+    H.className = 'handx go'; pic.style.transform = 'translate(-50%, ' + (-REV.pass[P.w].c[1] * 100).toFixed(1) + '%)' + (P.flip ? ' scaleX(-1)' : '');
+    $('hxNm').textContent = NM[to] + ' takes it';
+    for (var n = 0; n < 6; n++) { (function (n) { later(function () { pic.src = XA.pass(P.w, n); if (n === 2) shake(); }, n * step); })(n); }
+    later(function () { H.className = 'handx'; }, 6 * step + 60);
+    return 6 * step + 60;
+  }
+  function lookC(done) {
+    var L = $('cut'), who = order(), tall = F.classList.contains('tall');
+    L.innerHTML = '<div class="bt3" id="bt3"><i class="sp"></i>' + (XA.hasUI && XA.hasUI('burst') ? '<img class="bu" alt="" src="' + RV + 'ui/burst.webp">' : '') + '</div>';
+    var W = $('bt3'); void W.offsetWidth; W.classList.add('on');
+    var t = 120, cur = null;
+    function panel(w) {
+      if (cur) { var old = cur; old.classList.add('out'); later(function () { old.remove(); }, 220); }
+      var pn = document.createElement('div'); pn.className = 'pn';
+      pn.appendChild(fg(w, 'attack-1', { x: tall ? 54 : 60, b: tall ? -10 : -34, nf: tall ? 70 : 124, face: 'left' }));
+      pn.insertAdjacentHTML('beforeend', '<div class="tg"><img alt="" src="' + RV + 'heads/' + w + '.webp">' + esc(NM[w]) + '</div>');
+      W.appendChild(pn); cur = pn; camWhip();
+      later(function () { setF(pn.firstChild, 'attack-2'); }, 130);
+      later(function () {
+        setF(pn.firstChild, 'attack-3'); var p = cq(34, 46);
+        slash(p.x, p.y, -24); later(function () { slash(p.x, p.y, 26); }, 70);
+        popF('hit', p.x, p.y, 30); popF('crit', p.x + 30, p.y - 20, 26, { ms: 55 }); flash(); shake();
+      }, 260);
+      later(function () { setF(pn.firstChild, 'attack-4'); }, 470);
+    }
+    function camWhip() { if (RM.matches) return; W.classList.remove('shake'); void W.offsetWidth; W.classList.add('shake'); }
+    who.forEach(function (w, i) {
+      later(function () { panel(w); }, t);
+      t += 760;
+      if (i < who.length - 1) { (function (a, b) { later(function () { passHands(a, b); }, t); })(w, who[i + 1]); t += (SWEET[who[i + 1]] && w === 'solar') || (who[i + 1] === 'solar' && SWEET[w]) ? 760 : 480; }
+    });
+    later(function () { cutIn(L, done); }, t + 80);
+  }
+  function cutIn(L, done) {
+    L.innerHTML = '<div class="ci" id="ci"><i class="cb1"></i><i class="cb2"></i><div class="cf" id="cf"></div><div class="ch"><img alt="" src="' + RV + 'heads/' + fin + '.webp"></div><div class="cl">' + rn(LINE[fin] || '') + '</div><div class="cn">' + esc(NM[fin]) + '</div></div>';
+    $('cf').appendChild(fg(fin, 'attack-3', { x: 66, b: -12, nf: 100, face: 'left', cls: 'frz' }));
+    flash(true); shake();
+    later(function () { $('ci').classList.add('out'); }, 1900);
+    later(function () {
+      L.innerHTML = '';
+      foes.forEach(function (f, i) { var p = foePt(i); slash(p.x, p.y, i ? 24 : -24); popF('crit', p.x, p.y, 26); });
+      flash(true); shake();
+    }, 2200);
+    later(done, 2500);
+  }
+
+  /* ── D: the finish card (mock) ── */
+  function lookD(done) { lookA(function () { card(done); }, true); }
+  function card(done) {
+    var L = $('cut'), real = REAL_CARD[fin];
+    L.innerHTML = '<div class="fc" id="fc"><div class="cardA">' + (real ? '<img class="real" alt="' + esc(NM[fin]) + ': All-Out finish" src="../../assets/femc/battle/art/finish/' + fin + '.webp?v=61">'
+      : '<i class="bgk"></i>' + SLASH + '<div class="spl" id="fcSpl"></div><div class="who" id="fcWho"></div>') + '</div>' +
+      (real ? '' : '<div class="guide g1"><span>The card: Kat’s picture goes here (stand-in: the big fighter frame)</span></div><div class="guide g2"><span>The line: the game writes it here</span></div><div class="fl">' + rn(LINE[fin] || '') + '</div>') +
+      '<i class="wp"></i><i class="wp w2"></i><p class="tagx">' + (real ? 'Kat’s real Equinox card' : 'Stand-in: the real card needs new art') + '</p></div>';
+    if (!real) { $('fcWho').appendChild(fg(fin, 'attack-3', { x: 66, b: -16, nf: 104, face: 'left', cls: 'frz' })); inkSplats($('fcSpl'), 5); }
+    flash();
+    foes.forEach(function (f) { f.gone = true; }); paintFoes();
+    later(function () { $('fc').classList.add('out'); }, 2300);
+    later(done, 2600);
+  }
+
+  /* ── Controls ── */
+  function pressed(box, attr, val) { Array.prototype.forEach.call(document.querySelectorAll('#' + box + ' button[' + attr + ']'), function (b) { b.setAttribute('aria-pressed', b.getAttribute(attr) === val ? 'true' : 'false'); }); }
+  function buildPicker() {
+    $('cP').innerHTML = '<span class="lbl">Party</span><button type="button" class="sm" aria-pressed="true" disabled>Solar</button>' + POOL.map(function (w) { return '<button type="button" class="sm" data-p="' + w + '" aria-pressed="' + (picks.indexOf(w) >= 0) + '">' + NM[w] + '</button>'; }).join('');
+    $('cW').innerHTML = '<span class="lbl">Last hit</span>' + party().map(function (w) { return '<button type="button" class="sm fin" data-f="' + w + '" aria-pressed="' + (w === fin) + '">' + NM[w] + '</button>'; }).join('');
+  }
+  $('cP').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-p]'); if (!b) return; var w = b.dataset.p;
+    if (picks.indexOf(w) >= 0) return;
+    var out = picks.shift(); picks.push(w); preload(w);
+    if (fin === out) fin = 'solar';
+    buildPicker(); if (look === 'x') realOpen(); else reset(); F.focus();
+  });
+  $('cW').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-f]'); if (!b) return; fin = b.dataset.f; buildPicker();
+    if (look === 'x') realOpen(); else if (mode !== 'busy') { if (mode === 'over') reset(); } F.focus();
+  });
+  $('cV').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-v]'); if (!b) return; look = b.dataset.v; pressed('cV', 'data-v', look);
+    var real = look === 'x'; F.classList.toggle('real', real); $('realNote').classList.toggle('on', real);
+    if (real) realOpen(); else reset();
+    F.focus();
+  });
+  $('bAgain').addEventListener('click', function () { if (look === 'x') realOpen(); else reset(); F.focus(); });
+  $('bGo').addEventListener('click', function () {
+    if (look === 'x') return;
+    if (mode !== 'ready' && mode !== 'held' && mode !== 'over') return;
+    if (mode === 'over') reset();
+    clearLater(); camRest(0); $('stamp').className = 'stamp';
+    foes.forEach(function (f) { f.down = true; }); paintFoes(); flash(true); allDown(); F.focus();
+  });
+  $('aoYes').addEventListener('click', function (e) { e.stopPropagation(); answer(true); });
+  $('aoNo').addEventListener('click', function (e) { e.stopPropagation(); answer(false); });
+  function advance() {
+    if (mode === 'ready') knock();
+    else if (mode === 'ao') answer(true);
+    else if (mode === 'held') { mode = 'ao'; $('ao').classList.add('on'); hint(); }
+    else if (mode === 'over') reset();
+  }
+  F.addEventListener('keydown', function (e) {
+    if (look === 'x') return;
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); advance(); }
+    else if (e.key === 'Escape' && mode === 'ao') { e.preventDefault(); answer(false); }
+  });
+  F.addEventListener('click', function (e) { if (look === 'x' || e.target.closest('button')) return; if (mode === 'ready' || mode === 'over' || mode === 'held') advance(); });
+
+  /* ── Before: Equinox's All-Out today. The game's own stylesheet in a frame and battle.js allOutSequence's markup,
+     copied as it is (the theme burst is left out: it only plays for a worn outfit). BEFORE runs inside the frame. ── */
+  function BEFORE(P) {
+    var ART_V = 61;
+    var CHIBI = { solar: 5, akihiko: 5, yukari: 5, junpei: 5, mitsuru: 5, aigis: 5, koromaru: 5, shinjiro: 5, haechan: 7, jungwon: 5, jihoon: 5, minji: 5 };
+    var POSES = { hanni: 1, yunjin: 1.03, hyein: 1.01 }; // FIGHTER_POSES (equinox/battle/fighters.js fighterArt.poses): only these three brawl without chibi art
+    var SEARCH = { haechan: 1, jungwon: 1, jihoon: 1, minji: 1, hanni: 1, yunjin: 1, hyein: 1 }; // finishArt: searchers' cards carry ?v=ART_V
+    function brawlFrames(mid) {
+      return CHIBI[mid] ? Array.from({ length: CHIBI[mid] }, function (_, i) { return 'assets/femc/battle/art/chibi/' + mid + '-' + i + '.webp?v=' + ART_V; })
+        : POSES[mid] ? [2, 3].map(function (i) { return 'assets/femc/battle/art/poses/' + mid + '-pose-' + i + '.webp?v=' + ART_V; }) : null;
+    }
+    function finishArt(mid) { return 'assets/femc/battle/art/finish/' + mid + '.webp' + (SEARCH[mid] ? '?v=' + ART_V : ''); }
+    var ICON = '<svg class="bt-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.2 6.3L21 5l-3.4 5.6L23 14l-6.6.7L17 21l-5-4.2L7 21l.6-6.3L1 14l5.4-3.4L3 5l6.8 2.3z" fill="currentColor"/></svg>';
+    var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+    function softBg(src, im) {
+      try {
+        var c = document.createElement('canvas'), w = 48, h = Math.max(1, Math.round(48 * im.naturalHeight / im.naturalWidth)); c.width = w; c.height = h;
+        var g = c.getContext('2d'); g.filter = 'blur(1.5px)'; g.drawImage(im, 0, 0, w, h); g.filter = 'none'; g.fillStyle = 'rgba(8,2,6,.45)'; g.fillRect(0, 0, w, h);
+        return c.toDataURL('image/png');
+      } catch (e) { return src; }
+    }
+    async function run() {
+      var card = finishArt(P.actor), cim = new Image(); cim.src = card;
+      await Promise.race([new Promise(function (r) { cim.onload = cim.onerror = r; }), sleep(600)]);
+      var parts = P.parts;
+      var puffs = Array.from({ length: 12 }, function (_, i) {
+        var ring = i < 9, ang = (i / 9) * Math.PI * 2, s = ring ? 30 + (i * 7) % 12 : 46;
+        var x = ring ? 50 + Math.cos(ang) * 30 : 36 + (i - 9) * 14, y = ring ? 52 + Math.sin(ang) * 26 : 50;
+        return '<i style="left:' + (x - s / 2) + '%;top:' + (y - s * 0.6) + '%;width:' + s + '%;aspect-ratio:1;animation-delay:' + (-i * 0.17) + 's"></i>';
+      }).join('');
+      var sils = parts.map(function (mid, i) {
+        var fs = brawlFrames(mid), ch = !!CHIBI[mid];
+        return fs ? [0, 1].map(function (k) { var j = (i + k * 2) % 4, f = (i * 2 + k * 3) % fs.length; return '<img class="sil pose' + (ch ? ' chibi' : '') + ((i + k) % 2 ? ' flip' : '') + '" src="' + fs[f] + '" data-mid="' + mid + '" data-f="' + f + '" alt="" style="--pz:' + (ch ? 1 : POSES[mid]) + ';' + (ch ? '--x' : 'left') + ':' + [6, 66, 28, 80][j] + '%;top:' + [4, 0, 46, 40][j] + '%;animation-delay:' + (i * 0.19 + k * 0.5).toFixed(2) + 's">'; }).join('') : '';
+      }).join('');
+      var words = ['BAM!', 'POW!', 'WHAM!', 'SMASH!'].map(function (w, i) { return '<b style="left:' + [2, 70, 18, 66][i] + '%;top:' + [10, 6, 74, 70][i] + '%;animation-delay:' + (0.1 + i * 0.22) + 's">' + w + '</b>'; }).join('');
+      var stars = [0, 1, 2, 3, 4, 5].map(function (i) { return '<span class="star" style="left:' + [14, 84, 48, 0, 94, 40][i] + '%;top:' + [78, 30, -6, 44, 74, 92][i] + '%;animation-delay:' + (-i * 0.15) + 's">' + ICON + '</span>'; }).join('');
+      var a = (window.FEMC_FX_ART || {})['allout-cloud'], cloudArt = a ? 'assets/femc/battle/art/fx/allout-cloud.webp?v=' + (a.v || 1) : null;
+      var cloud = cloudArt ? '<div class="cloud art" style="background-image:url(\'' + new URL(cloudArt, document.baseURI).href + '\')" data-f="0"></div>' : '<div class="cloud ol">' + puffs + '</div><div class="cloud">' + puffs + '</div>';
+      var wrap = document.createElement('div'); wrap.className = 'bt-allout';
+      wrap.innerHTML = '<div class="bt-speedlines"></div><div class="bt-dust">' + cloud + sils + words + stars + '</div>';
+      var dust = wrap.querySelector('.bt-dust'); dust.style.left = '50%'; dust.style.top = '58%';
+      document.getElementById('cut').appendChild(wrap);
+      var cloudEl = wrap.querySelector('.cloud.art');
+      var flick = reduced ? 0 : setInterval(function () {
+        wrap.querySelectorAll('.sil.pose').forEach(function (im) { var fs = brawlFrames(im.dataset.mid), f = (+im.dataset.f + 1) % fs.length; im.dataset.f = f; im.src = fs[f]; });
+        if (cloudEl) { var f = (+cloudEl.dataset.f + 1) % 6; cloudEl.dataset.f = f; cloudEl.style.backgroundPosition = (f % 3) * 50 + '% ' + Math.floor(f / 3) * 100 + '%'; }
+      }, 170);
+      await sleep(1500);
+      clearInterval(flick); wrap.innerHTML = '';
+      var fin = document.createElement('div'); fin.className = 'bt-finish card'; fin.style.setProperty('--spd', 1);
+      fin.innerHTML = '<div class="bk" style="background-image:url(\'' + (cim.naturalWidth ? softBg(card, cim) : card) + '\')"></div><i class="wipe"></i><i class="wipe w2"></i><img src="' + card + '" alt="All-Out Attack finish">';
+      wrap.appendChild(fin);
+      await sleep(1500);
+      wrap.remove();
+      document.getElementById('again').hidden = false;
+    }
+    document.getElementById('again').addEventListener('click', function () { this.hidden = true; run(); });
+    run();
+  }
+  var REAL_W = 1440, realFrame = null;
+  function realFit() {
+    if (!realFrame) return;
+    var w = F.clientWidth, h = F.clientHeight, k = w / REAL_W;
+    realFrame.style.height = Math.round(h / k) + 'px'; realFrame.style.transform = 'scale(' + k + ')';
+  }
+  function realOpen() {
+    clearLater();
+    var wrap = $('realwrap'), P = { parts: party(), actor: fin };
+    var field = '<div class="fld"></div>' + FOES.map(function (f, i) { return '<img class="sx" alt="" style="left:' + [22, 38][i] + '%;bottom:' + [26, 22][i] + '%;height:' + [44, 36][i] + '%" src="assets/femc/battle/art/shadows/' + f.img + '-pose-4.webp">'; }).join('');
+    var html = '<!doctype html><html><head><meta charset="utf-8"><base href="../../">' +
+      '<link rel="stylesheet" href="assets/femc/equinox/css/battle-battle.css?v=4"><script src="assets/femc/battle/art/fx/index.js?v=0fd62826"><\/script>' +
+      '<style>html,body{margin:0;height:100%;overflow:hidden;background:#07030a}.fld{position:absolute;inset:0;background:url(assets/femc/bg/eq-well-3.webp) center/cover;filter:brightness(.42) saturate(.7)}' +
+      '.sx{position:absolute;width:auto;transform:rotate(-14deg);filter:brightness(.55) saturate(.5)}#again{position:absolute;right:24px;bottom:24px;z-index:60;padding:12px 20px;background:#d7102c;color:#0a0304;border:0;font:italic 900 22px/1 "Avenir Next Condensed","Arial Narrow",sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}' +
+      '.stand{position:absolute;left:20px;top:18px;z-index:60;padding:6px 10px;background:rgba(10,3,4,.8);color:#c9a2a5;font:600 14px/1.3 "Avenir Next",sans-serif;letter-spacing:.06em}</style></head>' +
+      '<body class="bt-page">' + field + '<p class="stand">Stand-in field · the All-Out on top is the game’s own</p><div class="bt-cut" id="cut"></div><button type="button" id="again" hidden>Play again</button>' +
+      '<script>(' + BEFORE.toString() + ')(' + JSON.stringify(P) + ');<\/script></body></html>';
+    wrap.innerHTML = ''; realFrame = document.createElement('iframe'); realFrame.title = 'Equinox’s All-Out today (the game’s own stylesheet and markup)';
+    realFrame.srcdoc = html; wrap.appendChild(realFrame); realFit();
+  }
+
+  /* ── Layout ── */
+  function layout() {
+    var tall = F.clientWidth / F.clientHeight < 1.2;
+    if (tall !== F.classList.contains('tall')) { F.classList.toggle('tall', tall); if (mode === 'ready' || mode === 'over') buildStage(); }
+    realFit();
+  }
+  if (window.ResizeObserver) new ResizeObserver(layout).observe(F); else window.addEventListener('resize', layout);
+  F.classList.toggle('tall', F.clientWidth / F.clientHeight < 1.2);
+  party().forEach(preload);
+  buildPicker();
+  if (!has('solar')) { $('hint').textContent = 'The battle art’s index didn’t load.'; return; }
+  reset();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+/* Persona 3: Equinox · a boss's phase change cut-scene (Dec 2 2026; Kat approved demo 151 `mockups/equinox-ideas/battle-phase.html`,
+   look D "Now with your art"). Copied from the demo's D, scoped: the overlay is .eqx-ph (fixed over the battle page, a size
+   container so the demo's cqw / cqh work), the battle screen itself gets .eqx-ph-* classes (the HUD out, the camera push), and the
+   boss's own .bt-enemy gets the shudder / grow and carries the aura and the two ink doubles. equinox/battle/phase.js drives it. */
+.eqx-ph { position: fixed; inset: 0; z-index: 60; pointer-events: none; container-type: size; overflow: hidden;
+  --ink: #0a0304; --deep: #120406; --blood: #2a0509; --clot: #4a0a12; --crim: #8f0b1f; --red: #d7102c; --red2: #ff5a5f; --bone: #f6efe9; --ash: #9a7f7c;
+  --loud: "Avenir Next Condensed", "Barlow Condensed", "Arial Narrow", sans-serif; --body: "Avenir Next", "Barlow Semi Condensed", "Helvetica Neue", sans-serif;
+  --tick: cubic-bezier(.3, 1.9, .45, 1); --spring: cubic-bezier(.2, 1.4, .4, 1); --swing: cubic-bezier(.6, 0, .2, 1); color: var(--bone); }
+.eqx-ph img { display: block; max-width: none; }
+
+/* ── The battle screen under it: the HUD slides away, the camera pushes in and tilts at the boss ── */
+.bt-battle.eqx-ph-on { transition: transform 1.1s cubic-bezier(.6, 0, .2, 1); }
+.bt-battle.eqx-ph-on :is(.bt-top, .bt-party, .bt-cmd, .bt-log, .bt-nav, .bt-barks, .bt-rushtag, .bt-ehp, .bt-tags, .eqx-cdial, .eqx-rings, .eqx-depth, .eqx-clock) { transition: opacity .3s, translate .45s cubic-bezier(.6, 0, .2, 1); }
+.bt-battle.eqx-ph-hud :is(.bt-top, .bt-party, .bt-cmd, .bt-log, .bt-nav, .bt-barks, .bt-rushtag, .bt-ehp, .bt-tags, .eqx-cdial, .eqx-rings, .eqx-depth, .eqx-clock) { opacity: 0 !important; }
+.bt-battle.eqx-ph-hud :is(.bt-top) { translate: 0 -150%; }
+.bt-battle.eqx-ph-hud :is(.bt-party) { translate: 0 150%; }
+.bt-battle.eqx-ph-cs { transform: scale(1.4) rotate(-4deg); }
+.bt-battle.eqx-ph-on .bt-bg { transition: filter 1.4s; }
+.bt-battle.eqx-ph-cs .bt-bg { filter: brightness(.45) saturate(.5) contrast(1.25); }
+
+/* the boss: the aura and two ink doubles behind it, the shudder and the grow */
+.bt-enemy.eqx-ph-boss .sh-pic { position: relative; isolation: isolate; }
+.bt-enemy.eqx-ph-boss .sh-pic > img { transition: filter .6s, scale .9s cubic-bezier(.3, 1.9, .45, 1); transform-origin: 50% 100%; }
+.eqx-ph-aura { position: absolute; z-index: -1; left: 50%; top: 50%; width: 170%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(215, 16, 44, .7), rgba(143, 11, 31, .35) 40%, transparent 68%); opacity: 0; transition: opacity .6s, scale 1.2s cubic-bezier(.6, 0, .2, 1); }
+.eqx-ph-gh { position: absolute; z-index: -1; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; opacity: 0; pointer-events: none;
+  filter: brightness(0) drop-shadow(0 0 1.2vh #d7102c) drop-shadow(0 0 3vh #d7102c); }
+.bt-enemy.eqx-ph-grow .eqx-ph-aura { opacity: 1; scale: 1.15; }
+.bt-enemy.eqx-ph-grow .eqx-ph-gh.g1 { animation: eqxph-gh1 1.4s cubic-bezier(.6, 0, .2, 1) forwards; }
+.bt-enemy.eqx-ph-grow .eqx-ph-gh.g2 { animation: eqxph-gh2 1.4s cubic-bezier(.6, 0, .2, 1) forwards, eqxph-glt .32s steps(1) infinite; }
+@keyframes eqxph-gh1 { 0% { opacity: 0; translate: 0 0; scale: 1; } 30% { opacity: .85; } 100% { opacity: .55; translate: -45% -2%; scale: 1.1; } }
+@keyframes eqxph-gh2 { 0% { opacity: 0; translate: 0 0; scale: 1; } 30% { opacity: .85; } 100% { opacity: .5; translate: 45% -4%; scale: 1.18; } }
+@keyframes eqxph-glt { 0% { clip-path: inset(0 0 68% 0); } 25% { clip-path: inset(38% 0 30% 0); } 50% { clip-path: inset(0 0 0 0); } 75% { clip-path: inset(66% 0 0 0); } }
+.bt-enemy.eqx-ph-shud .sh-pic > img { animation: eqxph-shud .09s steps(2) infinite; filter: drop-shadow(0 0 5vh #d7102c) brightness(1.35) contrast(1.35); }
+@keyframes eqxph-shud { 50% { translate: 1.4vw -.8vh; } }
+.bt-enemy.eqx-ph-grow .sh-pic > img { scale: 1.16; }
+/* its next form, after: only outlined (the p2 sheet is the change itself), as the demo's art version */
+.bt-enemy.eqx-ph-p2 .sh-pic > img { filter: brightness(.92) contrast(1.08) drop-shadow(.3vh 0 0 #d7102c) drop-shadow(-.3vh 0 0 #d7102c) drop-shadow(0 0 4vh rgba(215, 16, 44, .6)); }
+.bt-perf .bt-enemy.eqx-ph-p2 .sh-pic > img { filter: drop-shadow(.3vh 0 0 #d7102c) drop-shadow(-.3vh 0 0 #d7102c); }
+
+/* ── The overlay: bars, banner (name + month), face, crack, shards, the line, flash ── */
+.eqx-ph .cb { position: absolute; left: 0; right: 0; z-index: 16; height: 0; background: #000; transition: height .5s var(--swing); }
+.eqx-ph .cb.t { top: 0; box-shadow: 0 .4cqh 0 var(--red); } .eqx-ph .cb.b { bottom: 0; box-shadow: 0 -.4cqh 0 var(--red); }
+.eqx-ph.bars .cb { height: 13cqh; }
+.eqx-ph .ban { position: absolute; z-index: 18; left: 2cqw; top: 36cqh; width: 86cqw; aspect-ratio: 1600 / 422; opacity: 0; pointer-events: none; }
+.eqx-ph .ban .bart { position: absolute; inset: 0; width: 100%; height: 100%; }
+.eqx-ph .ban .nm2 { position: absolute; left: 25%; top: 50%; width: 58%; font: italic 900 6.2cqw/1 var(--loud); letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; text-align: center; color: var(--bone);
+  -webkit-text-stroke: .6cqw var(--ink); paint-order: stroke fill; text-shadow: .6cqw .6cqw 0 var(--red); translate: 0 -50%; rotate: -6.7deg; overflow: visible; }
+.eqx-ph .ban .sub { position: absolute; left: 20%; top: 96%; width: 46%; aspect-ratio: 1200 / 228; }
+.eqx-ph .ban .sub img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.eqx-ph .ban .sub b { position: absolute; left: 12%; right: 14%; top: 50%; translate: 0 -55%; rotate: -6.7deg; text-align: center; color: var(--ink); font: italic 900 2.3cqw/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; white-space: nowrap; }
+.eqx-ph .ban.go { opacity: 1; }
+.eqx-ph .ban.go .bart { animation: eqxph-slabW 2.3s var(--swing) forwards; }
+.eqx-ph .ban.go .nm2 { animation: eqxph-nmIn 2.3s var(--tick) forwards; }
+.eqx-ph .ban.go .sub { animation: eqxph-ttlIn 2.3s var(--swing) forwards; }
+@keyframes eqxph-slabW { 0% { clip-path: inset(0 100% 0 0); } 14%, 86% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 0 0 100%); } }
+@keyframes eqxph-nmIn { 0% { opacity: 0; transform: translateX(30cqw) scale(1.5); } 16% { opacity: 1; transform: translateX(-1cqw) scale(.96); } 22% { transform: translateX(0) scale(1); } 84% { opacity: 1; transform: translateX(-3cqw); } 100% { opacity: 0; transform: translateX(-30cqw); } }
+@keyframes eqxph-ttlIn { 0%, 22% { opacity: 0; transform: translateX(-10cqw); } 32% { opacity: 1; transform: translateX(0); } 84% { opacity: 1; } 100% { opacity: 0; } }
+.eqx-ph .face { position: absolute; z-index: 17; right: 3cqw; top: 8cqh; width: 60cqw; height: auto; opacity: 0; pointer-events: none; filter: drop-shadow(0 0 3cqh rgba(215, 16, 44, .45));
+  -webkit-mask: linear-gradient(to bottom, #000 72%, transparent); mask: linear-gradient(to bottom, #000 72%, transparent); }
+.eqx-ph .face.go { animation: eqxph-faceIn 2.3s var(--swing) forwards; }
+@keyframes eqxph-faceIn { 0% { opacity: 0; transform: translateX(12cqw) scale(1.15); } 14% { opacity: 1; transform: translateX(0) scale(1.02); } 84% { opacity: 1; transform: translateX(-2cqw) scale(1); } 100% { opacity: 0; transform: translateX(-10cqw) scale(1); } }
+.eqx-ph .crack { position: absolute; inset: 0; z-index: 19; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; }
+.eqx-ph .crack.go { opacity: 1; animation: eqxph-crackIn .22s steps(4) both; }
+@keyframes eqxph-crackIn { 0% { clip-path: polygon(0 100%, 0 100%, 0 100%); } 100% { clip-path: polygon(0 -60%, 0 100%, 160% 100%); } }
+.eqx-ph .crack.out { opacity: 0; transition: opacity .8s .2s; }
+.eqx-ph .shard { position: absolute; z-index: 21; left: 0; top: 0; height: auto; pointer-events: none; opacity: 0; }
+.eqx-ph .say2 { position: absolute; z-index: 18; left: 8cqw; bottom: 17cqh; max-width: 58cqw; padding: 2cqh 2.4cqw 2.2cqh; background: var(--bone); color: var(--ink); opacity: 0; transform: rotate(-2deg) scale(.6); transition: opacity .2s, transform .3s var(--tick); pointer-events: none;
+  clip-path: polygon(0 8%, 9% 0, 26% 6%, 44% 0, 62% 5%, 80% 0, 100% 6%, 97% 50%, 100% 92%, 82% 100%, 60% 94%, 38% 100%, 18% 95%, 2% 100%, 3% 52%); filter: drop-shadow(.8cqh .8cqh 0 var(--red)); }
+.eqx-ph .say2.on { opacity: 1; transform: rotate(-2deg) scale(1); }
+.eqx-ph .say2 .who { display: inline-block; margin-bottom: .8cqh; padding: .4cqh 1cqw; background: var(--ink); color: var(--red2); font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .16em; text-transform: uppercase; transform: skewX(-10deg); }
+.eqx-ph .say2 p { margin: 0; min-height: 1.2em; font: 600 3.4cqh/1.25 var(--body); }
+.eqx-ph .flash { position: absolute; inset: 0; z-index: 30; background: var(--bone); opacity: 0; pointer-events: none; }
+.eqx-ph .flash.go { animation: eqxph-flash .5s ease-out; } .eqx-ph .flash.red { background: var(--red); }
+@keyframes eqxph-flash { 0% { opacity: .9; } 100% { opacity: 0; } }
+.eqx-ph .xf { position: absolute; inset: 0; z-index: 35; background: var(--ink); opacity: 0; pointer-events: none; }
+.eqx-ph.shake { animation: eqxph-shake .4s steps(5); }
+@keyframes eqxph-shake { 20% { translate: 1cqw 0; } 40% { translate: -1cqw .5cqh; } 60% { translate: .6cqw -.4cqh; } 80% { translate: -.4cqw 0; } }
+.eqx-ph.calm .flash { display: none; }
+
+@media (max-width: 720px) {
+  .bt-battle.eqx-ph-cs { transform: scale(1.3) rotate(-4deg); }
+  .eqx-ph .ban { left: -4cqw; width: 108cqw; top: 40cqh; } .eqx-ph .ban .nm2 { font-size: 7cqw; } .eqx-ph .ban .sub b { font-size: 3cqw; }
+  .eqx-ph .face { width: 100cqw; right: 0; top: 10cqh; }
+  .eqx-ph .say2 { left: 5cqw; max-width: 90cqw; bottom: 15cqh; } .eqx-ph .say2 p { font-size: 2.4cqh; } .eqx-ph.bars .cb { height: 10cqh; }
+}
+/* reduced motion (the .rm class, from the page's own check): no push, shudder, doubles or travel; the banner, face and line just
+   appear, the crack just shows, no shards; the two big changes crossfade through ink (phase.js) */
+.bt-battle.eqx-ph-rm.eqx-ph-cs { transform: none; }
+.bt-battle.eqx-ph-rm, .bt-battle.eqx-ph-rm * { transition-duration: 0s !important; }
+.bt-battle.eqx-ph-rm .bt-enemy.eqx-ph-shud .sh-pic > img { animation: none; }
+.bt-battle.eqx-ph-rm .bt-enemy.eqx-ph-grow .sh-pic > img { scale: 1; }
+.bt-battle.eqx-ph-rm .eqx-ph-gh { display: none; }
+.eqx-ph.rm .ban.go .bart, .eqx-ph.rm .ban.go .nm2, .eqx-ph.rm .ban.go .sub, .eqx-ph.rm .face.go { animation: none !important; opacity: 1; clip-path: none; }
+.eqx-ph.rm .crack.go { animation: none; } .eqx-ph.rm .shard { display: none; } .eqx-ph.rm.shake { animation: none; }
+.eqx-ph.rm .cb { transition: none; }

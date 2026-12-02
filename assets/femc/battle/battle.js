@@ -3639,6 +3639,27 @@
     evs = withCritStrips(evs);
     for (let i = 0; i < evs.length; i++) await playOne(evs[i], evs[i + 1]);
     syncAll();
+    // A boss's phase change cut-scene (Equinox: equinox/battle/phase.js sets window.FemcPhase = { check(api) → Promise }; it plays
+    // when an Equinox monthly boss with next-phase art first drops to half HP, then swaps its art). Unset (Solstice): nothing.
+    if (window.FemcPhase && B && BT && screen === 'battle') { try { await window.FemcPhase.check(phaseApi()); } catch (x) { ctl = null; } }
+  }
+  function phaseApi() {
+    const reskin = (u, slug) => {
+      const el = BT && BT.enemies.get(u.id), art = (window.FEMC_SHADOW_ART || {})[slug], d = foeDef(u) || {};
+      if (!el || !art) return false;
+      const img = el.querySelector('.sh-pic img'); if (!img) return false;
+      el.style.setProperty('--w', `${Math.round((d.h || 220) * (art.poses?.scale || 1) * art.w / art.h)}px`);
+      img.width = art.w; img.height = art.h;
+      el._shadowPoses = art.poses || null; el._shadowToken = (el._shadowToken || 0) + 1; el._shadowAction = false;
+      if (art.poses) restShadow(el); else { img.src = sart(slug); el.querySelector('.flash')?.style.setProperty('--src', `url('${absUrl(sart(slug))}')`); }
+      return true;
+    };
+    const preload = slug => { const a = (window.FEMC_SHADOW_ART || {})[slug]; (a && a.poses ? a.poses.frames : [slug]).forEach(s => { if (!shadowFrames.has(s)) { const im = new Image(); im.src = sart(s); shadowFrames.set(s, im); } }); };
+    const frame = (u, n) => { const el = BT && BT.enemies.get(u.id); if (!el || !el._shadowPoses) return; el._shadowToken = (el._shadowToken || 0) + 1; el._shadowAction = true; setShadowFrame(el, n); };
+    const release = u => releasePose(BT && BT.enemies.get(u.id));
+    return { B, BT, spec: curSpec, foeDef, enemyEl: u => BT.enemies.get(u.id), reskin, preload, frame, release, sart, hideMenu,
+      reduced: !FX || FX.reduced(), calm: !!ST().calm, shake: ST().shake !== false, short: rushActive() || (testSpeed || save.speed || 1) >= 3, cps: typeCps(),
+      sfx, mark, getCtl: () => ctl, setCtl: c => { ctl = c; } };
   }
   /* Kat, Nov 1: the "1 MORE!" eye strip also plays on a critical hit. A party member's crit that already earns a One More
      (or All Down) keeps that banner; one that doesn't (the foe was already Down, a follow-up's crit) gets the strip with
@@ -4591,6 +4612,12 @@
     const g = gainExp(o.rew.exp);
     persist();
     if (g.any) mark('levelup');
+    // Equinox's level-up screens (equinox/battle/levelup.js sets window.FemcLevelUp = { on(g) → bool, run(api) → Promise }: one
+    // poster per member who levelled up, before the results). Unset (Solstice, practice): nothing changes.
+    const LU = window.FemcLevelUp;
+    if (g.any && LU) { try { if (LU.on(g)) { screen = 'levelup'; root.classList.remove('bt-in-battle'); music.play('floor');
+      await LU.run({ g, save, D, E, need, pimg, show, bg: (BT && BT.bg) || '', reduced: !FX || FX.reduced(), calm: !!ST().calm, sfx, mark,
+        unit: mid => (B ? B.party().find(p => p.mid === mid) : null), setCtl: c => { ctl = c; } }); } } catch (x) { ctl = null; } }
     let first = true;
     for (;;) {
       const go = await resultsScreen(o, g, first);

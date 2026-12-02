@@ -1,0 +1,141 @@
+/* Persona 3: Equinox · the level-up poster (Dec 2 2026; Kat approved demo 165 `mockups/equinox-ideas/level-up.html`, "New look").
+   Copied from the demo's New look, every selector scoped to .eqx-lv (the battle page's own classes must not collide). Loaded only on
+   femc-battle.html's Equinox line; equinox/battle/levelup.js draws the screen. The demo's eqi.css tokens are set on .eqx-lv. */
+.eqx-lv { position: absolute; inset: 0; overflow: hidden; container-type: size; isolation: isolate; cursor: pointer; user-select: none; -webkit-user-select: none;
+  --ink: #0a0304; --deep: #120406; --blood: #2a0509; --clot: #4a0a12; --crim: #8f0b1f; --red: #d7102c; --red2: #ff5a5f; --bone: #f6efe9; --ash: #9a7f7c;
+  --loud: "Avenir Next Condensed", "Barlow Condensed", "Arial Narrow", sans-serif; --body: "Avenir Next", "Barlow Semi Condensed", "Helvetica Neue", sans-serif;
+  --spring: cubic-bezier(.2, 1.4, .4, 1);
+  background: var(--ink); color: var(--bone); font-family: var(--body); -webkit-font-smoothing: antialiased; }
+.eqx-lv img { display: block; max-width: 100%; }
+.eqx-lv button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-align: inherit; }
+.eqx-lv .look { position: absolute; inset: 0; --u: min(1cqh, .625cqw); }
+.eqx-lv .rig { position: absolute; inset: 0; }
+
+/* ── The fight's backdrop behind, dimmed red, a black slab on the left ── */
+.eqx-lv .bg { position: absolute; inset: -3%; width: 106%; height: 106%; max-width: none; object-fit: cover; filter: grayscale(1) contrast(1.3) brightness(.42); }
+.eqx-lv .tint { position: absolute; inset: 0; background: #8f0b1f; mix-blend-mode: multiply; }
+.eqx-lv .slab { position: absolute; left: 0; top: 0; bottom: 0; width: calc(50cqw - 6 * var(--u)); background: linear-gradient(90deg, rgba(10, 3, 4, .92), rgba(10, 3, 4, .75)); clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%); }
+.eqx-lv .flash { position: absolute; inset: 0; z-index: 20; background: var(--red); opacity: 0; pointer-events: none; }
+
+/* ── The poster: MISSING, and a tarot card ── */
+.eqx-lv .poster { position: absolute; z-index: 2; left: calc(50cqw - 10 * var(--u)); top: calc(50cqh - 50 * var(--u)); width: calc(54 * var(--u)); height: calc(100 * var(--u)); transform: rotate(5deg);
+  background: var(--crim); clip-path: polygon(0 1%, 8% 0, 22% 1.2%, 40% 0, 61% .8%, 79% 0, 100% 1%, 99% 22%, 100% 47%, 99.2% 73%, 100% 99%, 81% 100%, 60% 98.8%, 38% 100%, 19% 99%, 0 100%, .8% 76%, 0 52%, 1% 27%); }
+.eqx-lv .poster .head { position: absolute; left: 0; right: 0; top: 0; height: calc(15 * var(--u)); background: var(--ink); display: grid; place-items: center; overflow: hidden; }
+.eqx-lv .poster .head b { font: normal 400 calc(13 * var(--u))/1 UnifrakturMaguntia, "Old English Text MT", serif; color: var(--red); letter-spacing: .02em; transform: translateY(calc(1.2 * var(--u))); text-shadow: calc(.4 * var(--u)) calc(.4 * var(--u)) 0 var(--clot); }
+.eqx-lv .poster .seen { position: absolute; left: calc(3 * var(--u)); right: calc(3 * var(--u)); top: calc(16 * var(--u)); display: flex; justify-content: space-between; font: 700 calc(1.5 * var(--u))/1 "Special Elite", "Courier New", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+.eqx-lv .poster .pic { position: absolute; left: calc(2.5 * var(--u)); right: calc(2.5 * var(--u)); top: calc(19 * var(--u)); bottom: calc(14 * var(--u)); overflow: hidden; background: #1a0306; border: calc(.4 * var(--u)) solid var(--ink); }
+.eqx-lv .poster .pic img { position: absolute; left: 50%; top: -4%; height: 112%; width: auto; max-width: none; transform: translateX(-50%); filter: grayscale(1) contrast(1.8) brightness(1.08); }
+.eqx-lv .poster .pic .tone { position: absolute; inset: 0; background: #e01530; mix-blend-mode: multiply; }
+.eqx-lv .poster .pic .dots { position: absolute; inset: 0; background: radial-gradient(circle, rgba(10, 3, 4, .9) 30%, transparent 34%) 0 0 / calc(1.2 * var(--u)) calc(1.2 * var(--u)); -webkit-mask: linear-gradient(160deg, transparent 50%, #000 85%); mask: linear-gradient(160deg, transparent 50%, #000 85%); }
+.eqx-lv .poster .pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 60%, rgba(10, 3, 4, .85)); }
+.eqx-lv .poster .card { position: absolute; left: 0; right: 0; bottom: 0; height: calc(13 * var(--u)); background: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(.6 * var(--u)); }
+.eqx-lv .poster .card i { font: normal 400 calc(2.4 * var(--u))/1 Georgia, serif; color: var(--bone); letter-spacing: .3em; }
+.eqx-lv .poster .card b { font: normal 400 calc(5 * var(--u))/1 UnifrakturMaguntia, "Old English Text MT", serif; color: var(--red); letter-spacing: .04em; white-space: nowrap; }
+.eqx-lv .poster .card::before, .eqx-lv .poster .card::after { content: ""; position: absolute; top: calc(1.5 * var(--u)); bottom: calc(1.5 * var(--u)); width: calc(5 * var(--u)); border: calc(.25 * var(--u)) solid var(--crim); }
+.eqx-lv .poster .card::before { left: calc(3 * var(--u)); border-right: 0; } .eqx-lv .poster .card::after { right: calc(3 * var(--u)); border-left: 0; }
+.eqx-lv .thread { position: absolute; z-index: 3; left: calc(50cqw - 18 * var(--u)); top: calc(50cqh - 52 * var(--u)); width: calc(72 * var(--u)); height: calc(20 * var(--u)); pointer-events: none; overflow: visible; }
+
+/* ── The left column ── */
+.eqx-lv .info { position: absolute; z-index: 4; left: calc(50cqw - 76 * var(--u)); top: calc(50cqh - 40 * var(--u)); width: calc(60 * var(--u)); }
+.eqx-lv .ln { display: block; }
+.eqx-lv .nm { font: 700 calc(2.6 * var(--u))/1 var(--body); letter-spacing: .12em; color: var(--bone); text-transform: uppercase; }
+.eqx-lv .lv { display: flex; align-items: baseline; gap: calc(1.4 * var(--u)); margin-top: calc(1 * var(--u)); padding-left: calc(6 * var(--u)); }
+.eqx-lv .lv small { font: italic 900 calc(3.6 * var(--u))/1 var(--loud); color: var(--red); }
+.eqx-lv .lv b { font: italic 900 calc(10 * var(--u))/.85 var(--loud); color: var(--bone); text-shadow: calc(.6 * var(--u)) calc(.6 * var(--u)) 0 var(--crim); }
+.eqx-lv .lv em { font: italic 800 calc(2.2 * var(--u))/1 var(--loud); letter-spacing: .08em; color: var(--ash); text-transform: uppercase; margin-left: calc(1 * var(--u)); }
+.eqx-lv .lv em b { font-size: calc(4.4 * var(--u)); text-shadow: none; margin-left: .2em; }
+.eqx-lv .hs { display: flex; gap: calc(3 * var(--u)); margin-top: calc(1 * var(--u)); padding-left: calc(14 * var(--u)); font: italic 900 calc(4.2 * var(--u))/1 var(--loud); }
+.eqx-lv .hs small { font-size: .5em; color: var(--ash); margin-right: .3em; letter-spacing: .1em; }
+.eqx-lv .hs i { font-style: inherit; color: var(--red2); font-size: .7em; }
+.eqx-lv .per { display: flex; align-items: center; gap: calc(1.2 * var(--u)); margin-top: calc(2.2 * var(--u)); font: italic 800 calc(2.8 * var(--u))/1 var(--loud); }
+.eqx-lv .per .ar { display: grid; place-items: center; min-width: calc(7 * var(--u)); height: calc(4.6 * var(--u)); padding: 0 calc(.8 * var(--u)); background: var(--bone); color: var(--ink); font: normal 400 calc(2.6 * var(--u))/1 Georgia, serif; clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%); }
+.eqx-lv .per .an { color: var(--red2); text-transform: uppercase; letter-spacing: .1em; }
+.eqx-lv .per .pn { font-size: calc(3.6 * var(--u)); }
+.eqx-lv .gains { position: relative; margin: calc(2 * var(--u)) 0 0 calc(4 * var(--u)); width: calc(40 * var(--u)); padding: calc(1.6 * var(--u)) calc(3 * var(--u)) calc(1.6 * var(--u)) calc(4 * var(--u)); background: var(--bone); color: var(--ink);
+  transform: rotate(-3deg) skewX(-8deg); box-shadow: calc(.8 * var(--u)) calc(.8 * var(--u)) 0 var(--red), calc(-.6 * var(--u)) calc(-.6 * var(--u)) 0 var(--ink); transform-origin: 0 50%;
+  clip-path: polygon(0 4%, 30% 0, 100% 2%, 98% 96%, 60% 100%, 2% 98%); }
+.eqx-lv .gains .row { display: grid; grid-template-columns: 1fr auto auto; gap: calc(1.4 * var(--u)); align-items: baseline; font: italic 900 calc(2.8 * var(--u))/1.35 var(--loud); }
+.eqx-lv .gains .row span { text-transform: uppercase; letter-spacing: .06em; }
+.eqx-lv .gains .row b { min-width: 2.2ch; text-align: right; font-variant-numeric: tabular-nums; }
+.eqx-lv .gains .row i { font-style: inherit; color: var(--crim); min-width: 3ch; }
+.eqx-lv .gains .learn { margin-top: calc(.6 * var(--u)); padding-top: calc(.6 * var(--u)); border-top: calc(.2 * var(--u)) solid var(--ink); font: 700 calc(1.9 * var(--u))/1.2 var(--body); }
+.eqx-lv .gains .learn b { color: var(--crim); }
+
+/* ── LEVEL UP!! ── */
+.eqx-lv .lvup { position: absolute; z-index: 6; left: calc(50cqw + 30 * var(--u)); top: calc(50cqh - 20 * var(--u)); transform: rotate(-16deg); padding: calc(1.4 * var(--u)) calc(2.4 * var(--u)) calc(1 * var(--u)); background: var(--bone);
+  border: calc(.6 * var(--u)) solid var(--ink); box-shadow: calc(1 * var(--u)) calc(1 * var(--u)) 0 var(--red), calc(1.8 * var(--u)) calc(1.8 * var(--u)) 0 var(--ink); clip-path: polygon(3% 0, 100% 4%, 96% 100%, 0 94%); text-align: center; }
+.eqx-lv .lvup .l1, .eqx-lv .lvup .l2 { display: block; font: normal 400 calc(8 * var(--u))/.9 Anton, Impact, sans-serif; color: var(--red); -webkit-text-stroke: calc(.35 * var(--u)) var(--ink); paint-order: stroke fill; letter-spacing: .02em; }
+.eqx-lv .lvup .l2 { margin-left: calc(6 * var(--u)); font-size: calc(9.5 * var(--u)); }
+.eqx-lv .lvup span span { display: inline-block; transform: translateY(var(--dy)) rotate(var(--rt)); }
+
+/* ── TOTAL EXP and Next ── */
+.eqx-lv .tot { position: absolute; z-index: 5; left: calc(50cqw - 66 * var(--u)); top: calc(50cqh + 27 * var(--u)); display: flex; align-items: baseline; gap: calc(2 * var(--u)); transform: rotate(-3deg); white-space: nowrap; }
+.eqx-lv .tot .k { font-size: calc(4.2 * var(--u)); }
+.eqx-lv .tot .k .l { display: inline-block; padding: .04em .06em; margin-right: -.02em; transform: translateY(var(--dy)) rotate(var(--rt)); box-shadow: .06em .06em 0 var(--ink); }
+.eqx-lv .tot .n { font: normal 400 calc(11 * var(--u))/1 "Abril Fatface", Didot, "Bodoni 72", Georgia, serif; color: var(--red); text-shadow: calc(.6 * var(--u)) calc(.6 * var(--u)) 0 var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.eqx-lv .tot .n u { text-decoration: none; color: var(--clot); }
+.eqx-lv .f0 { font-family: Anton, Impact, sans-serif; } .eqx-lv .f1 { font-family: "Abril Fatface", Didot, serif; } .eqx-lv .f2 { font-family: "Special Elite", monospace; } .eqx-lv .f3 { font-family: UnifrakturMaguntia, serif; }
+.eqx-lv .k0 { background: var(--ink); color: var(--red2); } .eqx-lv .k1 { background: var(--red); color: var(--ink); } .eqx-lv .k2 { background: var(--bone); color: var(--crim); }
+.eqx-lv .next { position: absolute; z-index: 7; right: 2.6cqw; bottom: 3cqh; display: flex; align-items: center; gap: calc(1 * var(--u)); padding: calc(1 * var(--u)) calc(2.4 * var(--u)) calc(1 * var(--u)) calc(1.4 * var(--u)); background: var(--ink); border: calc(.3 * var(--u)) solid var(--bone);
+  font: italic 900 calc(3.4 * var(--u))/1 var(--loud); text-transform: uppercase; letter-spacing: .08em; transform: skewX(-10deg); }
+.eqx-lv .next i { display: grid; place-items: center; width: calc(3.6 * var(--u)); height: calc(3.6 * var(--u)); border-radius: 50%; background: var(--bone); color: var(--ink); font: normal 900 calc(1.8 * var(--u))/1 var(--body); font-style: normal; }
+.eqx-lv .next:hover, .eqx-lv .next:focus-visible, .eqx-lv .next.on { background: var(--red); color: var(--ink); outline: none; }
+
+/* ── The entrance (replays for each person) ── */
+.eqx-lv .go .flash { animation: eqxlv-flash .5s ease-out both; }
+@keyframes eqxlv-flash { 0% { opacity: .85; } 100% { opacity: 0; } }
+.eqx-lv .go .poster { animation: eqxlv-poster .6s var(--spring) both; }
+@keyframes eqxlv-poster { from { transform: translate(calc(40 * var(--u)), calc(-14 * var(--u))) rotate(22deg) scale(1.15); opacity: 0; } }
+.eqx-lv .go .thread path { stroke-dasharray: 120; animation: eqxlv-draw .7s .45s ease-out both; }
+@keyframes eqxlv-draw { from { stroke-dashoffset: 120; } }
+.eqx-lv .go .ln { animation: eqxlv-slideL .4s var(--spring) both; animation-delay: calc(.2s + var(--i) * .07s); }
+@keyframes eqxlv-slideL { from { transform: translateX(calc(-14 * var(--u))); opacity: 0; } }
+.eqx-lv .go .gains { animation: eqxlv-plate .45s .55s var(--spring) both; }
+@keyframes eqxlv-plate { from { transform: rotate(-3deg) skewX(-8deg) scaleX(0); } }
+.eqx-lv .go .gains .row { animation: eqxlv-slideL .3s var(--spring) both; animation-delay: calc(.75s + var(--i) * .06s); }
+.eqx-lv .go .lvup { animation: eqxlv-badge .5s .95s var(--spring) both; }
+@keyframes eqxlv-badge { 0% { transform: rotate(-40deg) scale(2.8); opacity: 0; } 60% { opacity: 1; } }
+.eqx-lv .go .lvup span span { animation: eqxlv-bob .9s 1.5s ease-in-out infinite alternate; }
+@keyframes eqxlv-bob { to { transform: translateY(calc(var(--dy) * -1)) rotate(calc(var(--rt) * -1)); } }
+.eqx-lv .go .rig { animation: eqxlv-shake .34s 1.12s steps(6) both; }
+@keyframes eqxlv-shake { 0%, 100% { transform: none; } 20% { transform: translate(calc(-.9 * var(--u)), calc(.6 * var(--u))); } 40% { transform: translate(calc(.8 * var(--u)), calc(-.5 * var(--u))); } 60% { transform: translate(calc(-.5 * var(--u)), calc(.3 * var(--u))); } 80% { transform: translate(calc(.3 * var(--u)), 0); } }
+.eqx-lv .go .tot { animation: eqxlv-rise .45s .45s var(--spring) both; }
+@keyframes eqxlv-rise { from { transform: rotate(-3deg) translateY(calc(10 * var(--u))); opacity: 0; } }
+.eqx-lv .go .next { animation: eqxlv-nxt .35s 1.9s ease-out both, eqxlv-pulse 1.2s 2.4s ease-in-out infinite alternate; }
+@keyframes eqxlv-nxt { from { opacity: 0; transform: skewX(-10deg) translateX(calc(6 * var(--u))); } }
+@keyframes eqxlv-pulse { to { box-shadow: 0 0 0 calc(.6 * var(--u)) var(--red); } }
+/* Reduce flashes (the game's setting): no red flash, no shake */
+.eqx-lv.calm .flash { display: none; } .eqx-lv.calm .go .rig { animation: none; }
+
+/* ── Kat's art (EQUINOX-ART-TODO 67G-67J, art/levelup/: tools/equinox-menu-art.py). The window and foot boxes come from the
+   manifest's geo (measured on the poster), set inline by the script. Without the art the drawn stand-ins above stay. ── */
+.eqx-lv .poster.art { width: auto; background: none; clip-path: none; transform: none; }
+.eqx-lv .poster.art > .pbg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; display: block; }
+.eqx-lv .poster.art .head, .eqx-lv .poster.art .seen { display: none; }
+.eqx-lv .poster.art .pic { right: auto; bottom: auto; border: 0; background: none; }
+.eqx-lv .poster.art .card { right: auto; bottom: auto; height: auto; flex-direction: row; gap: calc(1.4 * var(--u)); background: none; }
+.eqx-lv .poster.art .card::before, .eqx-lv .poster.art .card::after { display: none; }
+.eqx-lv .poster.art .card b { font-size: calc(4 * var(--u)); }
+.eqx-lv .poster .pic.pa img { left: 0; top: 0; width: 100%; height: 100%; transform: none; object-fit: cover; object-position: 50% 0; filter: none; }
+.eqx-lv .poster .pic.pa .tone, .eqx-lv .poster .pic.pa .dots, .eqx-lv .poster .pic.pa::after { display: none; }
+.eqx-lv .lvup.art { padding: 0; background: none; border: 0; box-shadow: none; clip-path: none; transform: none; }
+.eqx-lv .lvup.art img { display: block; width: calc(42 * var(--u)); height: auto; max-width: none; }
+.eqx-lv .tot .k img { display: block; width: calc(28 * var(--u)); height: auto; max-width: none; }
+
+/* ── Phones: the poster on top, the numbers under it ── */
+@media (max-width: 720px) {
+  .eqx-lv .look { --u: 1.05cqw; }
+  .eqx-lv .slab { width: 62cqw; }
+  .eqx-lv .poster { left: calc(42 * var(--u)); top: calc(3 * var(--u)); width: calc(48 * var(--u)); height: calc(88 * var(--u)); }
+  .eqx-lv .thread { left: calc(34 * var(--u)); top: calc(1 * var(--u)); width: calc(64 * var(--u)); height: calc(18 * var(--u)); }
+  .eqx-lv .info { left: calc(3 * var(--u)); top: calc(20 * var(--u)); width: calc(48 * var(--u)); }
+  .eqx-lv .lv { padding-left: 0; } .eqx-lv .hs { padding-left: calc(2 * var(--u)); flex-wrap: wrap; gap: calc(1 * var(--u)) calc(3 * var(--u)); }
+  .eqx-lv .gains { margin-left: 0; width: calc(42 * var(--u)); }
+  .eqx-lv .lvup { left: calc(50 * var(--u)); top: calc(70 * var(--u)); }
+  .eqx-lv .tot { left: calc(3 * var(--u)); top: calc(96 * var(--u)); flex-direction: column; align-items: flex-start; gap: calc(.6 * var(--u)); }
+  .eqx-lv .tot .n { font-size: calc(9 * var(--u)); }
+}
+/* Reduced motion: everything in place at once (the counter shows its end; levelup.js) */
+@media (prefers-reduced-motion: reduce) {
+  .eqx-lv .go *, .eqx-lv .go .rig { animation: none !important; }
+}
