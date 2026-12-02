@@ -278,11 +278,32 @@ def contact(folder, names, path, cell=260):
     sheet.save(path)
 
 
+def sink_frames(index):
+    """Kat's eight-frame sinking animation (Dec 2): eq-menu-sink-1..8.png, or the loose 1.png..8.png she saved in Equinox/.
+    All eight share one canvas, so they're trimmed together (union box) and saved as art/menu/sink-0..7.webp."""
+    srcs = []
+    for k in range(1, 9):
+        p = ew.src_one(f'eq-menu-sink-{k}.png') or ew.src_one(f'{k}.png')
+        if not p: return
+        srcs.append(p)
+    arrs = [np.asarray(Image.open(p).convert('RGBA')).copy() for p in srcs]
+    if len({a.shape for a in arrs}) != 1: problems.append('sink frames: not all the same size (not cut)'); return
+    U = None
+    for a in arrs:
+        ys, xs = np.nonzero(a[..., 3] > 8); b = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
+        U = b if U is None else (min(U[0], b[0]), min(U[1], b[1]), max(U[2], b[2]), max(U[3], b[3]))
+    for i, a in enumerate(arrs):
+        c = a[U[1]:U[3], U[0]:U[2]].copy(); c[c[..., 3] <= 8, 3] = 0
+        bui.save(c, OUT['menu'] / f'sink-{i}.webp'); index['menu'][f'sink-{i}'] = [int(c.shape[1]), int(c.shape[0])]
+    print(f'  sink-0..7.webp: {U[2] - U[0]} x {U[3] - U[1]} from {srcs[0].parent.name}/{srcs[0].name}..{srcs[-1].name}')
+
+
 def main():
     a = sys.argv[1:]; pv = None
     if '--preview' in a: i = a.index('--preview'); pv = Path(a[i + 1]); pv.mkdir(parents=True, exist_ok=True)
     index = {'menu': {}, 'levelup': {}, 'hub': {}, 'anim': {}, 'partycard': {}}
     cut(index)
+    sink_frames(index)
     party_cards(index)
     h = hashlib.sha256()
     for folder in ('menu', 'levelup', 'hub'):

@@ -253,6 +253,10 @@
 .p3 .sink.art .wave { display: block; filter: url(#hairwave); -webkit-mask: var(--hairm) 0 0 / 100% 100% no-repeat; mask: var(--hairm) 0 0 / 100% 100% no-repeat; }
 .p3 .sink.art .still { -webkit-mask: linear-gradient(#000, #000), var(--hairm) 0 0 / 100% 100% no-repeat; -webkit-mask-composite: xor; mask: linear-gradient(#000, #000), var(--hairm) 0 0 / 100% 100% no-repeat; mask-composite: exclude; }
 .p3 .sink { --hairm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='2.5'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath d='M-5 -5H37L34 12L30 30L27 55L20 76L-5 80Z'/%3E%3Cpath d='M63 -5H105V74H86L78 52L73 34L67 16Z'/%3E%3Cpath d='M37 -5H63L62 5H38Z'/%3E%3C/g%3E%3C/svg%3E"); }
+/* Kat's eight drawn frames (Dec 2): one shows at a time, cross-fading; they replace the code-made hair sway and blink */
+.p3 .sink .fr { opacity: 0; transition: opacity .16s linear; }
+.p3 .sink .fr.on { opacity: 1; }
+.p3 .sink.frames .still, .p3 .sink.frames .wave, .p3 .sink.frames .blink { display: none !important; }
 /* 67U: the blink. The closed-eyes picture sits over the open one, shown only round her eyes, flicking on for a moment
    (a single blink, then a double one, on a 7 s loop). */
 .p3 .sink .blink { display: none; opacity: 0; -webkit-mask: radial-gradient(ellipse 15% 5% at 53% 23.5%, #000 60%, transparent 100%); mask: radial-gradient(ellipse 15% 5% at 53% 23.5%, #000 60%, transparent 100%); }
@@ -353,7 +357,7 @@
     <p class="ask"><strong>Questions for Kat:</strong> 1. P5 or P3 (or one for the field, one for the Dark Hour)? 2. Is the P5 opening the right speed? 3. In P5, keep panel 1, 2, or ask for the busier 67O? 4. The tag line "Hold on. / Don't let go": keep, or something else?</p>
   </div>
 </section>
-<script src="../../assets/femc/equinox/art/menu/index.js?v=3"></script>
+<script src="../../assets/femc/equinox/art/menu/index.js?v=4"></script>
 <script>
 (function () {
   var F = document.getElementById('F'), P = '../../assets/femc/portraits/';
@@ -387,14 +391,14 @@
       col: [-36, -22, 5.4, 3.2], st: [2, 6, -1, -4, 3, -6, 0, 4, -3], menu: [-40, 29.5, 8.5], tip: [-36, 42.5], yen: [-86, 38],
       tags: { quote: [33, -46, 3.4, -4], team: [52, -31.5, 2.4, 3], main: [40, -24, 3.6, -3], date: [64, -8, 5.4, -6] },
       slash: ['M44 -30 L8 22 L36 20', 'M50 -36 L14 18'],
-      sink: [-27, -38, 205, 194], v: [-92, 50], list: [2, -30, 7, 8.6], zig: [0, 9, 3.6, -1.8, 7.2, 1.8, 5.4, -3.6, 3.6] // Dec 2: zoomed in like Kat's P3R cap
+      sink: [-27, -38, 205, 194], sinkF: [-21, -38, 215, 194], v: [-92, 50], list: [2, -30, 7, 8.6], zig: [0, 9, 3.6, -1.8, 7.2, 1.8, 5.4, -3.6, 3.6] // Dec 2: zoomed in like Kat's P3R cap
     },
     tall: {
       glove: [-62, -64, 60], eye: [16, -48], fh: 120, sil: [-14, -78, 70], pa: 4, pb: 36, bd: [30, -2],
       col: [-33, -38, 5.9, 3.3], st: [2, 6, -1, -4, 3, -6, 0, 4, -3], menu: [-52, 16, 9], tip: [-50, 30], yen: [-62, 72],
       tags: { quote: [4, 40, 4, -4], team: [30, 52, 2.8, 3], main: [8, 59, 4, -3], date: [40, 66, 6, -6] },
       slash: ['M44 -78 L10 -36 L38 -38', 'M50 -84 L16 -40'],
-      sink: [-22, -60, 190, 194], v: [-62, 56], list: [-14, -30, 8, 7.6], zig: [0, 8, 3, -1.5, 6, 1.5, 4.5, -3, 3]
+      sink: [-22, -60, 190, 194], sinkF: [-18, -60, 200, 194], v: [-62, 56], list: [-14, -30, 8, 7.6], zig: [0, 8, 3, -1.5, 6, 1.5, 4.5, -3, 3]
     }
   };
 
@@ -544,7 +548,11 @@
     if (AM['menu-underwater']) { var dp = F.querySelector('.p3 .deep'); dp.classList.add('art'); dp.querySelector('img').src = AP + 'menu-underwater.webp' + AV; }
     if (AM['menu-vword']) { var vm = F.querySelector('.p3 .vmenu'); vm.classList.add('art'); vm.innerHTML = '<img alt="" src="' + AP + 'menu-vword.webp' + AV + '">'; }
     var sk = AM['menu-sink'];
-    if (sk) { sink.classList.add('art'); // 67U: with the eyes-open picture, she rests eyes open and the closed one flicks in over her eyes for a blink
+    if (AM['sink-0']) { // Dec 2: Kat's eight drawn frames (her hair floating, her eyes opening, a blink) replace the code-made sway and blink
+      sink.classList.add('art', 'frames'); var fh = '';
+      for (var k = 0; k < 8; k++) fh += '<img class="fr" alt="" src="' + AP + 'sink-' + k + '.webp' + AV + '">';
+      sink.querySelector('.rot').insertAdjacentHTML('beforeend', fh); sink.style.setProperty('--sa', (AM['sink-0'][0] / AM['sink-0'][1]).toFixed(4));
+    } else if (sk) { sink.classList.add('art'); // 67U: with the eyes-open picture, she rests eyes open and the closed one flicks in over her eyes for a blink
     var open = AM['menu-sink-open'] ? 'menu-sink-open' : 'menu-sink';
     sink.querySelector('.still').src = sink.querySelector('.wave').src = AP + open + '.webp' + AV;
     if (open !== 'menu-sink') { sink.querySelector('.blink').src = AP + 'menu-sink.webp' + AV; sink.classList.add('blinks'); } sink.style.setProperty('--sa', (sk[0] / sk[1]).toFixed(4)); }
@@ -583,7 +591,8 @@
       w.style.setProperty('--r', ROT[i] + 'deg'); w.style.setProperty('--wh', sz[1].toFixed(2));
     });
     // P3
-    set('sx', L.sink[0]); set('sy', L.sink[1]); set('sh', L.sink[2]); set('sr', L.sink[3] + 'deg'); set('vx', L.v[0]); set('vs', L.v[1]);
+    var SK = AM['sink-0'] && L.sinkF ? L.sinkF : L.sink;
+    set('sx', SK[0]); set('sy', SK[1]); set('sh', SK[2]); set('sr', SK[3] + 'deg'); set('vx', L.v[0]); set('vs', L.v[1]);
     var li = L.list;
     F.querySelectorAll('.pw').forEach(function (w, i) {
       w.style.setProperty('--x', (li[0] + L.zig[i]).toFixed(2)); w.style.setProperty('--y', (li[1] + i * li[2]).toFixed(2)); w.style.setProperty('--ps', li[3]);
@@ -599,9 +608,26 @@
   function toast(t) { var el = document.getElementById('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { el.classList.remove('on'); }, 1600); }
   var playT, closeT;
   function play() {
+    frames(); // her frames start (or, with reduced motion, show the open-eyed one) before anything else
     F.classList.remove('play'); void F.offsetWidth;
     if (reduce || look === 'x') return;
     F.classList.add('play'); clearTimeout(playT); playT = setTimeout(function () { F.classList.remove('play'); }, 2200);
+  }
+  /* Kat's eight frames (Dec 2), 0-based: 0 closed, 1 fluttering, 2 closed, 3 half open, 4 open, 5 nearly shut, 6 open, 7 half open.
+     On opening they play in her order once (she wakes as she sinks), then she drifts on the open and half-open ones, her hair
+     moving with every frame, and blinks now and then (nearly shut, shut, nearly shut). Each frame cross-fades into the next. */
+  var frT, frI = 0, IDLE = [4, 6, 7, 3, 7, 6], BLINK = [5, 2, 1];
+  function frames() {
+    var fr = F.querySelectorAll('.p3 .sink .fr'); if (!fr.length) return;
+    clearTimeout(frT);
+    var show = function (k) { fr.forEach(function (im, j) { im.classList.toggle('on', j === k); }); };
+    if (reduce) { show(4); return; }
+    var q = [0, 1, 2, 3, 4, 5, 6, 7], n = 0;
+    (function step() {
+      if (!q.length) { q = IDLE.slice(); if (++n % 2 === 0) q = q.slice(0, 3).concat(BLINK, q.slice(3)); }
+      var k = q.shift(); show(k);
+      frT = setTimeout(step, BLINK.indexOf(k) >= 0 && n ? 110 : 520);
+    })();
   }
   function endClose() { clearTimeout(closeT); F.classList.remove('closing'); tearAnims.forEach(function (a) { a.cancel(); }); tearAnims = []; }
   function openMenu() { if (!F.classList.contains('shut')) return; endClose(); F.classList.remove('shut'); play(); }

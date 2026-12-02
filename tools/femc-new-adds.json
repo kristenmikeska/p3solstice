@@ -72240,6 +72240,126 @@
     "assets/femc/equinox/art/partycard/hyein-1.webp": "6b0e7e03ae82f6eabd22237502f164f20b4cee3d55a531b8be01b7d699cff510"
    },
    "placement": "Equinox art 70H, party card (demo 159 menu-party.html); tools/equinox-menu-art.py"
+  },
+  {
+   "batch": 220,
+   "source": "Equinox/1.png",
+   "size": [
+    1045,
+    1506
+   ],
+   "sha256": "5a6054a992fd040df9906d79e3ac25da8a00e46ab2aef0522a76afb384b140bb",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/menu/sink-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/menu/sink-0.webp": "2491961c26b8c63ab458395df3c18a1243d90c6448e25d776d340651a722af59"
+   },
+   "placement": "P3 menu sinking animation frame 1 of 8 (demo 164 menu-command.html, replaces the code-made hair sway and blink); tools/equinox-menu-art.py sink_frames"
+  },
+  {
+   "batch": 220,
+   "source": "Equinox/2.png",
+   "size": [
+    1045,
+    1506
+   ],
+   "sha256": "a1bbc7495d5e2607a11f5fbb7e3b9e061e9c356d6c8b415b0165edd7a1598e8b",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/menu/sink-1.webp",
+   "outputs": {
+    "assets/femc/equinox/art/menu/sink-1.webp": "57a6daaed705bb0a9301023bfcded869c6588ceeff5abe0ee40e84ee9d4671c5"
+   },
+   "placement": "P3 menu sinking animation frame 2 of 8 (demo 164 menu-command.html, replaces the code-made hair sway and blink); tools/equinox-menu-art.py sink_frames"
+  },
+  {
+   "batch": 220,
+   "source": "Equinox/3.png",
+   "size": [
+    1045,
+    1506
+   ],
+   "sha256": "21c763df5e17c2f87856f92b11445dc41ee0e55c29b1cb87e9d482b23b59e883",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/menu/sink-2.webp",
+   "outputs": {
+    "assets/femc/equinox/art/menu/sink-2.webp": "eff945cc0f8c17fa7ca431806c7408865dbebd3d3f48714275d458c963439da7"
+   },
+   "placement": "P3 menu sinking animation frame 3 of 8 (demo 164 menu-command.html, replaces the code-made hair sway and blink); tools/equinox-menu-art.py sink_frames"
+  },
+  {
+   "batch": 220,
+   "source": "Equinox/4.png",
+   "size": [
+    1045,
+    1506
+   ],
+   "sha256": "a83dfe2a51cf0a925437cd02d9f1c061c155a9ea71dc32432950a2771adf1987",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/menu/sink-3.webp",
+   "outputs": {
+    "assets/femc/equinox/art/menu/sink-3.webp": "cf02764cbe27d4ba6a013c90862fd21b9e099be0baa66fc3988d377490c86bcc"
+   },
+   "placement": "P3 menu sinking animation frame 4 of 8 (demo 164 menu-command.html, replaces the code-made hair sway and blink); tools/equinox-menu-art.py sink_frames"
+  },
+  {
+   "batch": 220,
+   "source": "Equinox/5.png",
+   "size": [
+    1045,
+    1506
+   ],
+   "sha256": "f4b9461edd0dd37a1554f7a0d5f84d39c49b282030fc30e9a6c23de225d21dd1",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/menu/sink-4.webp",
+   "outputs": {
+    "assets/femc/equinox/art/menu/sink-4.webp": "84fafb2b88cb39bb13cf821cbd35cded3b4ff28a5428d336030eed93b5cfde8f"
+   },
+   "placement": "P3 menu sinking animation frame 5 of 8 (demo 164 menu-command.html, replaces the code-made hair sway and blink); tools/equinox-menu-art.py sink_frames"
+  },
+  {
+   "batch": 220,
+   "source": "Equinox/6.png",
+   "size": [
+    1045,
+    1506
+   ],
+   "sha256": "04cb2a3581c39e2665cf75ad3a1e7cd645ee3367d472cd33a245f725cdcdac9b",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/menu/sink-5.webp",
+   "outputs": {
+    "assets/femc/equinox/art/menu/sink-5.webp": "ca8faa0f2d45f0872643f102e92d45401ea480419ce06e6d35cf0a2247f5cf0b"
+   },
+   "placement": "P3 menu sinking animation frame 6 of 8 (demo 164 menu-command.html, replaces the code-made hair sway and blink); tools/equinox-menu-art.py sink_frames"
+  },
+  {
+   "batch": 220,
+   "source": "Equinox/7.png",
+   "size": [
+    1045,
+    1506
+   ],
+   "sha256": "efb49e2c008f19564ca899aaf4df82d584537c93818012e80920e8a1aef2809d",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/menu/sink-6.webp",
+   "outputs": {
+    "assets/femc/equinox/art/menu/sink-6.webp": "abab6666fd77fb5f0c91353fa71810133d3078cd64e51cbc539e24672fbc9a61"
+   },
+   "placement": "P3 menu sinking animation frame 7 of 8 (demo 164 menu-command.html, replaces the code-made hair sway and blink); tools/equinox-menu-art.py sink_frames"
+  },
+  {
+   "batch": 220,
+   "source": "Equinox/8.png",
+   "size": [
+    1045,
+    1506
+   ],
+   "sha256": "ea81435a923b48bcf6f7153ba424937e1b480643a972c30c0abd622ceb4c4ee4",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/menu/sink-7.webp",
+   "outputs": {
+    "assets/femc/equinox/art/menu/sink-7.webp": "a8958e3ad9f324144bc11463bed0ef30f27fa95db31cca57ab1d7ddb88ce72ff"
+   },
+   "placement": "P3 menu sinking animation frame 8 of 8 (demo 164 menu-command.html, replaces the code-made hair sway and blink); tools/equinox-menu-art.py sink_frames"
   }
  ],
  "batch1Validation": {
