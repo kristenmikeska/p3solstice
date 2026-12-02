@@ -294,6 +294,39 @@
 .frame.play .p3 .shard3 { animation: fadeIn .5s .8s both; }
 .frame.closing .p3 .shard3 { opacity: 0; transition: opacity .2s; }
 @media (prefers-reduced-motion: reduce) { .p3 .sink.art .wave { display: none; } .p3 .sink.art .still { -webkit-mask: none; mask: none; } .p3 .shard3 i { animation: none; } }
+/* Dec 2: list styles to try (Kat: the list feels random; it needn't copy P3). Positions come from listPlace(). */
+.frame[data-list] .pw { transform: translateY(-50%) rotate(var(--pr, 0deg)) scale(var(--k, 1)); transform-origin: 0 50%; opacity: var(--o, 1); filter: blur(calc(var(--bl, 0) * var(--u)));
+  transition: left .5s cubic-bezier(.3, .8, .3, 1), top .5s cubic-bezier(.3, .8, .3, 1), transform .3s cubic-bezier(.2, .8, .3, 1), opacity .4s, filter .4s, color .15s; }
+.frame[data-list] .pw.on { transform: translateY(-50%) rotate(var(--pr, 0deg)) translateX(.18em) scale(calc(var(--k, 1) * 1.12)); opacity: 1; filter: none; }
+.frame[data-list="drum"] .pw.on { transform: translateY(-50%) rotate(var(--pr, 0deg)) scale(var(--k, 1)); }
+.pw .rn { display: none; }
+.frame[data-list="dial"] .pw { display: inline-flex; align-items: baseline; transform-origin: 100% 50%; transform: translate(-100%, -50%) rotate(var(--pr, 0deg)); }
+.frame[data-list="dial"] .pw.on { transform: translate(-100%, -50%) rotate(var(--pr, 0deg)) translateX(-.18em) scale(1.12); }
+.frame[data-list="dial"] .pw .rn { display: inline-block; order: 2; position: relative; z-index: 2; margin-left: .35em; font: 700 .42em/1 Georgia, "Times New Roman", serif; font-style: normal; letter-spacing: .08em; color: var(--red); vertical-align: .55em; }
+.frame[data-list="dial"] .pw.on .rn { color: #140306; }
+.p3 .ldeco { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+.p3 .ldeco > * { position: absolute; display: none; }
+/* depth gauge: a bone rule with ticks, a red notch at the chosen depth */
+.frame[data-list="drum"] .ldeco .gauge { display: block; left: calc(50cqw + var(--lgx) * var(--u)); top: calc(50cqh + (var(--lgy) - 40) * var(--u)); width: calc(1.6 * var(--u)); height: calc(80 * var(--u));
+  border-right: calc(.22 * var(--u)) solid rgba(246, 239, 233, .55); background: repeating-linear-gradient(to bottom, rgba(246, 239, 233, .5) 0 calc(.18 * var(--u)), transparent calc(.18 * var(--u)) calc(4 * var(--u)));
+  -webkit-mask: linear-gradient(transparent, #000 25%, #000 75%, transparent); mask: linear-gradient(transparent, #000 25%, #000 75%, transparent); }
+.frame[data-list="drum"] .ldeco .notch { display: block; left: calc(50cqw + (var(--lgx) - 1.2) * var(--u)); top: calc(50cqh + var(--lgy) * var(--u)); width: calc(5 * var(--u)); height: calc(.5 * var(--u)); margin-top: calc(-.25 * var(--u)); background: var(--red); box-shadow: 0 0 calc(1.2 * var(--u)) rgba(215, 16, 44, .8); }
+.frame[data-list="drum"] .ldeco .depth { display: block; left: calc(50cqw + (var(--lgx) - 1.5) * var(--u)); top: calc(50cqh + (var(--lgy) + 1.4) * var(--u)); transform: translateX(-100%); font: italic 700 calc(1.5 * var(--u))/1 "Barlow Condensed", var(--loud); letter-spacing: .14em; color: rgba(246, 239, 233, .7); white-space: nowrap; }
+/* clock face: the rim, its ticks and the red hand turning to the chosen hour */
+.frame[data-list="dial"] .ldeco .rim { display: block; left: calc(50cqw + (var(--lcx) - var(--lcr)) * var(--u)); top: calc(50cqh + (var(--lcy) - var(--lcr)) * var(--u)); width: calc(var(--lcr) * 2 * var(--u)); aspect-ratio: 1; border-radius: 50%;
+  border: calc(.25 * var(--u)) solid rgba(246, 239, 233, .5); box-shadow: inset 0 0 0 calc(1.4 * var(--u)) rgba(20, 2, 5, .35), inset 0 0 0 calc(1.6 * var(--u)) rgba(246, 239, 233, .25);
+  background: repeating-conic-gradient(from 0deg, rgba(246, 239, 233, .45) 0 .6deg, transparent .6deg 6deg); -webkit-mask: radial-gradient(closest-side, transparent 93%, #000 94%); mask: radial-gradient(closest-side, transparent 93%, #000 94%); }
+.frame[data-list="dial"] .ldeco .rim2 { display: block; left: calc(50cqw + (var(--lcx) - var(--lcr)) * var(--u)); top: calc(50cqh + (var(--lcy) - var(--lcr)) * var(--u)); width: calc(var(--lcr) * 2 * var(--u)); aspect-ratio: 1; border-radius: 50%; border: calc(.12 * var(--u)) solid rgba(246, 239, 233, .3); transform: scale(.88); }
+.frame[data-list="dial"] .ldeco .hand { display: block; left: calc(50cqw + (var(--lcx) - var(--lcr) + 1) * var(--u)); top: calc(50cqh + var(--lcy) * var(--u)); width: calc((var(--lcr) - 1) * var(--u)); height: calc(.55 * var(--u)); margin-top: calc(-.275 * var(--u));
+  transform-origin: 100% 50%; rotate: var(--lha, 0deg); transition: rotate .6s cubic-bezier(.3, 1.4, .5, 1); background: linear-gradient(90deg, #ff5a5f, var(--red) 12%, #8f0b1f); clip-path: polygon(0 50%, 5% 0, 100% 25%, 100% 75%, 5% 100%); filter: drop-shadow(0 0 calc(.8 * var(--u)) rgba(215, 16, 44, .7)); }
+.frame[data-list="dial"] .ldeco .pivot { display: block; left: calc(50cqw + var(--lcx) * var(--u)); top: calc(50cqh + var(--lcy) * var(--u)); width: calc(2.4 * var(--u)); height: calc(2.4 * var(--u)); margin: calc(-1.2 * var(--u)) 0 0 calc(-1.2 * var(--u)); border-radius: 50%; background: var(--red); box-shadow: 0 0 0 calc(.4 * var(--u)) #140306, 0 0 0 calc(.6 * var(--u)) rgba(246, 239, 233, .5); }
+/* red thread: one thread down into the water, a knot for each entry; the chosen one gets the slipping red knot */
+.frame[data-list="thread"] .ldeco .thread { display: block; left: calc(50cqw + var(--ltx) * var(--u)); top: 0; width: calc(.32 * var(--u)); height: calc(50cqh + var(--ltb) * var(--u)); margin-left: calc(-.16 * var(--u)); background: linear-gradient(#d7102c, #d7102c 85%, rgba(215, 16, 44, 0)); box-shadow: 0 0 calc(.8 * var(--u)) rgba(215, 16, 44, .55); transform-origin: 50% 0; animation: tsway 7s ease-in-out infinite; }
+@keyframes tsway { 50% { rotate: .5deg; } }
+.frame[data-list="thread"] .ldeco .knot { display: block; left: calc(50cqw + var(--ltx) * var(--u)); top: calc(50cqh + var(--ky) * var(--u)); width: calc(1.1 * var(--u)); height: calc(1.1 * var(--u)); margin: calc(-.55 * var(--u)) 0 0 calc(-.55 * var(--u)); border-radius: 50%; background: #8f0b1f; box-shadow: 0 0 0 calc(.2 * var(--u)) rgba(246, 239, 233, .5); }
+.frame[data-list="thread"] .ldeco .bead { display: block; left: calc(50cqw + var(--ltx) * var(--u)); top: calc(50cqh + var(--lby) * var(--u)); width: calc(2.4 * var(--u)); height: calc(2.4 * var(--u)); margin: calc(-1.2 * var(--u)) 0 0 calc(-1.2 * var(--u)); border-radius: 50%; background: var(--red); box-shadow: 0 0 0 calc(.35 * var(--u)) #140306, 0 0 calc(1.6 * var(--u)) rgba(215, 16, 44, .9); transition: top .45s cubic-bezier(.3, 1.3, .5, 1); }
+.frame[data-list="thread"] .ldeco .tie { display: block; left: calc(50cqw + var(--ltx) * var(--u)); top: calc(50cqh + var(--lby) * var(--u)); width: calc(4 * var(--u)); height: calc(.3 * var(--u)); margin-top: calc(-.15 * var(--u)); background: var(--red); transition: top .45s cubic-bezier(.3, 1.3, .5, 1); }
+@media (prefers-reduced-motion: reduce) { .frame[data-list] .pw, .p3 .ldeco > * { transition: none; animation: none; } }
 /* Dec 2: Kat's layout editor (like 162's): click a piece, drag, scroll to resize */
 .frame.editing .p3 .vmenu, .frame.editing .p3 .sink, .frame.editing .p3 .wal, .frame.editing .p3 .tip3 { pointer-events: auto; }
 .frame.editing .p3 [data-pc] { cursor: grab; }
@@ -358,6 +391,7 @@
       <div class="vmenu" aria-hidden="true">MENU</div>
       <div class="sinkwrap"><div class="sink at" style="--x:var(--sx);--y:var(--sy)" data-sink><div class="bob"><div class="rot"><i class="glow"></i><img class="still" alt=""><img class="wave" alt=""><img class="blink" alt=""><i class="tint"></i></div></div></div></div>
       <div class="shard3" data-shards></div>
+      <div class="ldeco" data-ldeco><i class="gauge"></i><i class="notch"></i><b class="depth" data-depth></b><i class="rim"></i><i class="rim2"></i><i class="hand"></i><i class="pivot"></i><i class="thread"></i><span data-knots></span><i class="tie"></i><i class="bead"></i></div>
       <div class="plist" data-plist></div>
       <div class="wal"><b>¥12,480</b><small>current wallet</small></div>
       <div class="tip3"><b data-tip3></b><small>Command</small><span class="k3"><span><i>Enter</i>Confirm</span><span><i>Esc</i>Close</span></span></div>
@@ -375,6 +409,7 @@
     <span class="lbl" style="margin-left:12px" hidden>MENU</span><button type="button" id="vred" aria-pressed="true" hidden>Red</button><!-- Dec 2: Kat picked the red MENU; the dark one stays cut but unused -->
     <span class="lbl" style="margin-left:12px">Blend</span><button type="button" id="blend" aria-pressed="true">Into the water</button>
     <span class="lbl" style="margin-left:12px" hidden>P5 panel</span><button type="button" data-pat="pattern" aria-pressed="true">1</button><button type="button" data-pat="pattern-2" aria-pressed="false">2</button><button type="button" data-pat="gothic" aria-pressed="false">3 (drawn)</button></div>
+  <div class="ctrl" id="lists"><span class="lbl">List</span><button type="button" data-ls="" aria-pressed="true">Slant (now)</button><button type="button" data-ls="drum" aria-pressed="false">Depth gauge</button><button type="button" data-ls="dial" aria-pressed="false">Clock face</button><button type="button" data-ls="thread" aria-pressed="false">Red thread</button></div>
   <div class="ctrl"><span class="lbl">Fix it</span><button type="button" id="edit" aria-pressed="false">Edit layout</button></div>
   <div class="ed" id="ed" aria-label="Layout editor">
     <div class="ed-list" id="edList"></div>
@@ -626,11 +661,40 @@
       ';--o:' + (.45 + sr() * .45).toFixed(2) + ';--r0:' + Math.round(sr() * 360) + 'deg;--r1:' + Math.round(sr() * 360) + 'deg;--dx:' + (sr() * 6 - 3).toFixed(1) + ';--dy:' + (-2 - sr() * 5).toFixed(1) + ';--d:' + (4 + sr() * 5).toFixed(1) + 's;--l:-' + (sr() * 5).toFixed(1) + 's"></i>';
     F.querySelector('[data-shards]').innerHTML = sh;
     F.querySelector('[data-plist]').innerHTML = E.map(function (e, i) {
-      return '<button type="button" class="pw" data-e="' + i + '" style="--i:' + i + '" aria-label="' + e[1] + '"><b>' + e[1] + '</b></button>';
+      return '<button type="button" class="pw" data-e="' + i + '" style="--i:' + i + '" aria-label="' + e[1] + '"><i class="rn">' + ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'][i] + '</i><b>' + e[1] + '</b></button>';
     }).join('');
     place();
   }
 
+  /* Dec 2: the three list styles to try. All in u from the frame's centre, wide and tall. */
+  var LST = {
+    wide: { drum: [24, 2, 7.4], dial: [72, 2, 40, 6], thread: [6, -37, 8.4, 6.4] },
+    tall: { drum: [-10, 22, 7], dial: [48, 14, 40, 5.8], thread: [-22, -42, 8.6, 6.2] }
+  };
+  var ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
+  function listPlace() {
+    var m = F.dataset.list; if (!m) return;
+    var S = (F.clientWidth >= F.clientHeight ? LST.wide : LST.tall)[m], ws = F.querySelectorAll('.p3 .pw'), n = ws.length;
+    var put = function (w, x, y, ps, k, o, bl, pr) { w.style.setProperty('--x', x.toFixed(2)); w.style.setProperty('--y', y.toFixed(2)); w.style.setProperty('--ps', ps); w.style.setProperty('--k', k); w.style.setProperty('--o', o); w.style.setProperty('--bl', bl); w.style.setProperty('--pr', pr + 'deg'); };
+    if (m === 'drum') { // the chosen entry sits at the red notch; the rest roll away above and below, smaller, dimmer, blurred, deeper
+      var DY = [0, 10.5, 19.5, 27, 33], DX = [0, 1.4, 4, 7.6, 12], K = [1.3, .9, .76, .64, .54], O = [1, .78, .52, .32, .14], BL = [0, .04, .14, .28, .45];
+      ws.forEach(function (w, i) { var d = ((i - sel) % n + n + Math.floor(n / 2)) % n - Math.floor(n / 2), a = Math.min(4, Math.abs(d)), sg = d < 0 ? -1 : 1;
+        put(w, S[0] - DX[a], S[1] + sg * DY[a], S[2], K[a], O[a], BL[a], 0); });
+      F.style.setProperty('--lgx', S[0] - 7); F.style.setProperty('--lgy', S[1]);
+      F.querySelector('[data-depth]').textContent = 'B' + (sel + 1) + 'F';
+    } else if (m === 'dial') { // nine hours on the left of a sunken clock; the hand swings to the chosen one
+      var cx = S[0], cy = S[1], R = S[2], span = 104, th;
+      F.style.setProperty('--lcx', cx); F.style.setProperty('--lcy', cy); F.style.setProperty('--lcr', R);
+      ws.forEach(function (w, i) { th = (-span / 2 + span * i / (n - 1)) * Math.PI / 180;
+        put(w, cx - (R + 2.5) * Math.cos(th), cy + (R + 2.5) * Math.sin(th), S[3], 1, .9, 0, -th * 180 / Math.PI * .6); });
+      F.style.setProperty('--lha', (-(-span / 2 + span * sel / (n - 1))).toFixed(1) + 'deg');
+    } else if (m === 'thread') { // hung on one red thread, deeper ones a little smaller and dimmer
+      var kn = '';
+      ws.forEach(function (w, i) { var y = S[1] + i * S[2]; put(w, S[0] + 3.2, y, S[3], (1 - i * .025).toFixed(3), (1 - i * .055).toFixed(3), 0, i % 2 ? .8 : -.8); kn += '<i class="knot" style="--ky:' + y.toFixed(2) + '"></i>'; });
+      var kk = F.querySelector('[data-knots]'); if (kk.childElementCount !== n) kk.innerHTML = kn; else kk.querySelectorAll('.knot').forEach(function (k, i) { k.style.setProperty('--ky', (S[1] + i * S[2]).toFixed(2)); });
+      F.style.setProperty('--ltx', S[0]); F.style.setProperty('--ltb', S[1] + (n - 1) * S[2] + 6); F.style.setProperty('--lby', (S[1] + sel * S[2]).toFixed(2));
+    }
+  }
   // Puts everything where the layout for this frame's shape says (wide or tall).
   function place() {
     var L = F.clientWidth >= F.clientHeight ? LAY.wide : LAY.tall, set = function (k, v) { F.style.setProperty('--' + k, typeof v === 'number' ? +v.toFixed(2) : v); };
@@ -660,6 +724,7 @@
       w.style.setProperty('--x', (li[0] + i * li[2] * .156).toFixed(2)); w.style.setProperty('--y', (li[1] + i * li[2] * .988).toFixed(2)); w.style.setProperty('--ps', li[3]);
     });
     F.style.setProperty('--lox', li[0]); F.style.setProperty('--loy', li[1]);
+    listPlace();
     if (window.__ed164) window.__ed164.paint(); // Kat's own layout on top
   }
   function paint() {
@@ -667,6 +732,7 @@
     F.querySelectorAll('[data-e]').forEach(function (b) { b.classList.toggle('on', +b.dataset.e === sel); b.tabIndex = -1; });
     F.querySelector('[data-tip5]').textContent = e[2];
     F.querySelector('[data-tip3]').textContent = e[2];
+    if (F.dataset.list) listPlace();
     realSend({ eq: 'sel', i: sel });
   }
   function toast(t) { var el = document.getElementById('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { el.classList.remove('on'); }, 1600); }
@@ -713,9 +779,23 @@
   F.addEventListener('click', function (e) {
     if (look === 'x') return;
     if (F.classList.contains('shut')) { openMenu(); return; }
-    var b = e.target.closest('[data-e]'); if (b) open(+b.dataset.e);
+    var b = e.target.closest('[data-e]'); if (!b) return;
+    if (F.dataset.list === 'drum' && +b.dataset.e !== sel) { sel = +b.dataset.e; paint(); return; } // first click rolls it to the notch
+    open(+b.dataset.e);
   });
-  F.addEventListener('pointermove', function (e) { if (look === 'x' || F.classList.contains('shut')) return; var b = e.target.closest('[data-e]'); if (b && e.pointerType !== 'touch' && +b.dataset.e !== sel) { sel = +b.dataset.e; paint(); } });
+  var wheelT = 0;
+  F.addEventListener('wheel', function (e) {
+    if (F.dataset.list !== 'drum' || look !== 'p3' || F.classList.contains('shut') || F.classList.contains('editing')) return;
+    e.preventDefault(); var t = Date.now(); if (t - wheelT < 140) return; wheelT = t;
+    sel = (sel + (e.deltaY > 0 ? 1 : E.length - 1)) % E.length; paint();
+  }, { passive: false });
+  document.getElementById('lists').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-ls]'); if (!b) return;
+    if (b.dataset.ls) F.dataset.list = b.dataset.ls; else delete F.dataset.list;
+    document.querySelectorAll('#lists [data-ls]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    place(); if (!b.dataset.ls) F.querySelectorAll('.pw').forEach(function (w) { ['--k', '--o', '--bl', '--pr'].forEach(function (k) { w.style.removeProperty(k); }); });
+  });
+  F.addEventListener('pointermove', function (e) { if (look === 'x' || F.classList.contains('shut') || F.dataset.list === 'drum') return; var b = e.target.closest('[data-e]'); if (b && e.pointerType !== 'touch' && +b.dataset.e !== sel) { sel = +b.dataset.e; paint(); } });
   F.addEventListener('keydown', function (e) {
     var k = e.key, shut = F.classList.contains('shut');
     if (shut && look !== 'x') { if (k === 'Enter' || k === ' ') { e.preventDefault(); openMenu(); } return; }
