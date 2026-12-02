@@ -71714,6 +71714,457 @@
     "assets/femc/equinox/art/umbrella/jungwon-stand-4.webp": "e964c97790136a20ef3ea08f2fede1c6fab426ea2866569883d322cd7e3cf41d",
     "assets/femc/equinox/art/umbrella/jungwon-stand-5.webp": "0a5d3fc36a025e1c9669081f4f0cb82686c318f968643c657a2d5b9edf45cdce"
    }
+  },
+  {
+   "batch": 218,
+   "source": "Equinox/equinox battle/eq-allout-cloud.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "764cff6427216cfb14615b146efec81a318777d05184916d26a1450bd6ed70fb",
+   "status": "demo",
+   "destination": "assets/femc/equinox/battle/art/revamp/allout/cloud-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/allout/cloud-0.webp": "65c7287dc977a43234568c755ab54b4f7072034df2ceecf5d554d7a0e6df42c2",
+    "assets/femc/equinox/battle/art/revamp/allout/cloud-1.webp": "29382fb2b935082c1cd2e0fad5ddd924f8a9e1ad4c5f39cf085dbf55f119acf6",
+    "assets/femc/equinox/battle/art/revamp/allout/cloud-2.webp": "c27496425765aedf556c5757421390d416d4802f0d97497d2ca35a31bed007c2",
+    "assets/femc/equinox/battle/art/revamp/allout/cloud-3.webp": "5c49635e827fc9b122030141bc15f0da0ed6cd3cae202d96ab4ba39d8d11cbaa",
+    "assets/femc/equinox/battle/art/revamp/allout/cloud-4.webp": "8b774d19619e231f9cea5a768d1505dfe90211520d6a85b7d2c287abb35092be",
+    "assets/femc/equinox/battle/art/revamp/allout/cloud-5.webp": "857b6acfe65248c262627efdc7eaad7b752b7812ce7e23a3468d0ba25702e631"
+   },
+   "placement": "Equinox art 69A, All-Out brawl cloud (demo 166 A / D); tools/equinox-battle-ui.py allout"
+  },
+  {
+   "batch": 218,
+   "source": "Equinox/equinox battle/eq-allout-slash.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "84e349ebc53376e348e22dced309fab0ae6e8097a971c5a798c8c4eacaec91af",
+   "status": "demo",
+   "destination": "assets/femc/equinox/battle/art/revamp/allout/slash.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/allout/slash.webp": "762f3cf27902014977bf03cd988dffd02d250f1975c749af64d2961736b512bd"
+   },
+   "placement": "Equinox art 69B, All-Out finish slash (demo 166 A / D); tools/equinox-battle-ui.py allout"
+  },
+  {
+   "batch": 218,
+   "source": "Equinox/equinox battle/eq-allout-glass.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "4d8cd61e493889c96e93b818f3c366897d7e5f39b6d9023d5d00e3ae4837ce14",
+   "status": "demo",
+   "destination": "assets/femc/equinox/battle/art/revamp/allout/glass-0.webp",
+   "outputs": {
+    "assets/femc/equinox/battle/art/revamp/allout/glass-0.webp": "ff8036722ea5fd61ac6fa3aa850bf2a41a22d2dd7c34275a3b780c4356559481",
+    "assets/femc/equinox/battle/art/revamp/allout/glass-1.webp": "fea853bce2b390e496925ae4116a9ab81afd4138e666971ebc70cc132518ff0b",
+    "assets/femc/equinox/battle/art/revamp/allout/glass-2.webp": "379e6daabc355e11331911983c49bcdbc202c959a1d0c5de41693a0fe2a3838b",
+    "assets/femc/equinox/battle/art/revamp/allout/glass-3.webp": "d35344915e089427d9dcfb6c56550c9f37c672bc0f192395289ecbfb893cac43",
+    "assets/femc/equinox/battle/art/revamp/allout/glass-4.webp": "512f2756b57f618e1e878e0062b77fa34cfc618eba9fc0958d1cbbb79471443c",
+    "assets/femc/equinox/battle/art/revamp/allout/glass-5.webp": "afb0d0fea36b1c620320cc331f4665afc0f985b9d3d21135348f846ffc5fdbaa"
+   },
+   "placement": "Equinox art 69C, midnight glass (demo 166 B); tools/equinox-battle-ui.py allout"
+  },
+  {
+   "batch": 218,
+   "source": "Equinox/eq-hub-backdrop.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "11d640b73c70fc14943d10c2a7925da205853e2b4aeb60c1f09fc6bb5bbbc1b5",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/hub/backdrop.webp",
+   "outputs": {
+    "assets/femc/equinox/art/hub/backdrop.webp": "70e37616b10d6606c8344b38cd788befdb4857a748c24f484e8c0b3cb8922b4e"
+   },
+   "placement": "Equinox art 68A, Well hub backdrop (demo 162 A); tools/equinox-menu-art.py"
+  },
+  {
+   "batch": 218,
+   "source": "Equinox/eq-hub-card.png",
+   "size": [
+    1064,
+    1478
+   ],
+   "sha256": "c9e874d4a14c8e8b6d4a5cad6b373985d8414f3f47015b458e407d1ad2d78587",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/hub/card.webp",
+   "outputs": {
+    "assets/femc/equinox/art/hub/card.webp": "21126ca3528734baa35cae9fdf95e61d1f72134ef3c0ecf5b94730c0eb294953"
+   },
+   "placement": "Equinox art 68B, Well hub card (demo 162 A); tools/equinox-menu-art.py"
+  },
+  {
+   "batch": 218,
+   "source": "Equinox/eq-hub-pin.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "196ae2961a48c9756fd3526793e2b3a8cc927fde90c815ee891658d949d01100",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/hub/pin.webp",
+   "outputs": {
+    "assets/femc/equinox/art/hub/pin.webp": "b59ae8735313f16ff2f3d72825f9e5da85ab7e46aa0239627e0b1e818cf1a02c"
+   },
+   "placement": "Equinox art 68C, Well hub pin (demo 162 A); tools/equinox-menu-art.py"
+  },
+  {
+   "batch": 218,
+   "source": "Equinox/eq-hub-solar.png",
+   "size": [
+    793,
+    1983
+   ],
+   "sha256": "0ab4ccfcc690888f757f5a19eb28967507014170555d0bc685ab38f93c5f6599",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/hub/solar.webp",
+   "outputs": {
+    "assets/femc/equinox/art/hub/solar.webp": "f86fe5ba72d5e1ce0dede4b57812a39fc6532af7a2a7438065f03c03cf1eaf70"
+   },
+   "placement": "Equinox art 68D, Well hub Solar (demo 162 A); tools/equinox-menu-art.py"
+  },
+  {
+   "batch": 218,
+   "source": "Equinox/eq-hub-title.png",
+   "size": [
+    2172,
+    724
+   ],
+   "sha256": "51a346de94d53d12c2c0edd4029c91aa6e3a94445a3f3bcf79bcf4bedbbc211b",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/hub/title.webp",
+   "outputs": {
+    "assets/femc/equinox/art/hub/title.webp": "8df975b49db0215387e5295b36b7b71fac4510959cb2d1e996ff54831f483983"
+   },
+   "placement": "Equinox art 68E, THE WELL letters (demo 162 A); tools/equinox-menu-art.py"
+  },
+  {
+   "batch": 218,
+   "source": "Equinox/eq-hub-cracks.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "75152df3067194ec11a8b08cef77f713404829e8079902a9bb0396c94f23085d",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/hub/cracks.webp",
+   "outputs": {
+    "assets/femc/equinox/art/hub/cracks.webp": "b5fcb772c9550d67c945a75dacd1de4262c711f1df9187567f01bb53f9a760e7"
+   },
+   "placement": "Equinox art 68F, Well hub cracked glass (demo 162 A); tools/equinox-menu-art.py"
+  },
+  {
+   "batch": 218,
+   "source": "Equinox/eq-menu-splash.png",
+   "size": [
+    1774,
+    887
+   ],
+   "sha256": "1b1c9e1230c521eaf65aed410f8b9b61293c2ded6a7585f49f5cd1fa961fa4ae",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/menu/menu-splash-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/menu/menu-splash-0.webp": "04619b0d1c88c74606191a5dd2dda63d6a7b01fff388566b73be5ce004f5fc94",
+    "assets/femc/equinox/art/menu/menu-splash-1.webp": "69d9ccce07fc53c363f1cb937a660e7596cad9853ab008b07e4358778f91704f",
+    "assets/femc/equinox/art/menu/menu-splash-2.webp": "9eaafce36a773910140a22b3f53347dcd87bf259c1e3f0f83c49a510521f872a",
+    "assets/femc/equinox/art/menu/menu-splash-3.webp": "2a4345a608e3da62782facf786b912c187c165d0db3e672b7fe71f7fbc0ddcad",
+    "assets/femc/equinox/art/menu/menu-splash-4.webp": "986f8b70e2387f8d50d0efae35b3b3fb7fff44895914690c74eb165e3f1314da",
+    "assets/femc/equinox/art/menu/menu-splash-5.webp": "a7a7566cf29117840596c6d5e347a42b986a0fd8dc452496d853825db733b2dd"
+   },
+   "placement": "Equinox art 67R, P3 menu splash (demo 164); tools/equinox-menu-art.py"
+  },
+  {
+   "batch": 218,
+   "source": "Equinox/eq-menu-underwater.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "ff6af04af034e02647c425b20ca2b514f1b3e19b748720fd60e0894ef3bdd733",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/menu/menu-underwater.webp",
+   "outputs": {
+    "assets/femc/equinox/art/menu/menu-underwater.webp": "efc9d41b064583543cf073212ca3a7b5f1fac8e1e12086355cc9acae672f1f06"
+   },
+   "placement": "Equinox art 67S, P3 menu backdrop (demo 164); tools/equinox-menu-art.py"
+  },
+  {
+   "batch": 218,
+   "source": "Equinox/eq-menu-vword.png",
+   "size": [
+    724,
+    2172
+   ],
+   "sha256": "dbcfb11e8cb99de69bdcdfc97dd5e90fe1720a7a32a5bea06380c55b6abd19ff",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/menu/menu-vword.webp",
+   "outputs": {
+    "assets/femc/equinox/art/menu/menu-vword.webp": "9b4c442a713e6a562f3309cc78dfc0f9fdc0dad6e076d9d653edcd92b09202ca"
+   },
+   "placement": "Equinox art 67T, P3 vertical MENU (demo 164); tools/equinox-menu-art.py"
+  },
+  {
+   "batch": 218,
+   "source": "Equinox/eq-menu-sink.png",
+   "size": [
+    1122,
+    1402
+   ],
+   "sha256": "261766aedf3cd8c4d3a8606965d7c3dda1a723a11b5c99e3423d6378d14eb770",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/menu/menu-sink.webp",
+   "outputs": {
+    "assets/femc/equinox/art/menu/menu-sink.webp": "851b262680f5e4c75469f7ef05dfd4f016d5ab2665963c9b367f0271854f7c5d"
+   },
+   "placement": "Equinox art 67Q, P3 menu Solar sinking (drawn upright; demo 164 turns it over; 67Q left on the list for Kat to confirm); tools/equinox-menu-art.py"
+  },
+  {
+   "batch": 218,
+   "source": "Equinox/eq-menu-back.png",
+   "size": [
+    1122,
+    1402
+   ],
+   "sha256": "563a0a338d15bfc65d7fe7c058ee7f6e1801f9f23725358fc1327820173f586e",
+   "status": "received",
+   "destination": null,
+   "outputs": {},
+   "placement": "Equinox art: P5 menu piece (67L-67P dropped Dec 2, P3 picked): received, not cut"
+  },
+  {
+   "batch": 218,
+   "source": "Equinox/eq-menu-slash.png",
+   "size": [
+    1774,
+    887
+   ],
+   "sha256": "0592a4826114137e015547ee7955e4e97a62097f86588affa860fbceedb4a806",
+   "status": "received",
+   "destination": null,
+   "outputs": {},
+   "placement": "Equinox art: P5 menu piece (67N, dropped Dec 2, P3 picked): received, not cut"
+  },
+  {
+   "batch": 218,
+   "source": "Equinox/eq-partycard-solar.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "70bcc22b3a6d5a99c722650ffb2d657038690f0dd764232e4636fcc1171015f4",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/partycard/solar.webp",
+   "outputs": {
+    "assets/femc/equinox/art/partycard/solar.webp": "b497083b473e4a42e19c934f99208ec1eb301a297b59c7c5500b4611e96fafb3"
+   },
+   "placement": "Equinox art 70A, party card (demo 159 A); tools/equinox-menu-art.py (lined up on the face, shared canvas)"
+  },
+  {
+   "batch": 218,
+   "source": "Equinox/eq-partycard-haechan-1.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "de508462f3f034399b1eb87ebb81217a78a4fa80e992c895727974f804e4ed5f",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/partycard/haechan-1.webp",
+   "outputs": {
+    "assets/femc/equinox/art/partycard/haechan-1.webp": "688ea0386a15c2a69fde78ae7ae25e99c87f02ef87a419dbe1166f34a4e28661"
+   },
+   "placement": "Equinox art 70B take 1, party card (demo 159 A); tools/equinox-menu-art.py (lined up on the face, shared canvas)"
+  },
+  {
+   "batch": 218,
+   "source": "Equinox/eq-partycard-haechan-2.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "04f878d47ba3fe806da79bfadf661cbcef08a7f9e2a46e7f03a98da9f21a6b33",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/partycard/haechan-2.webp",
+   "outputs": {
+    "assets/femc/equinox/art/partycard/haechan-2.webp": "b3215406a3c2116fe2e97abef1d251c14f4081f884b3b55f0c04f0d62f54c926"
+   },
+   "placement": "Equinox art 70B take 2, party card (demo 159 A); tools/equinox-menu-art.py (lined up on the face, shared canvas)"
+  },
+  {
+   "batch": 218,
+   "source": "Equinox/eq-partycard-jungwon.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "a1b66a72d62e48beb76c6d70611f42d2e5aaa0765a17c54cdafef9463d93fd76",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/partycard/jungwon.webp",
+   "outputs": {
+    "assets/femc/equinox/art/partycard/jungwon.webp": "975f71ebcf897dd5ec89fc84dbd843b1baccb68107c30393d35db72387fdb838"
+   },
+   "placement": "Equinox art 70C, party card (demo 159 A); tools/equinox-menu-art.py (lined up on the face, shared canvas)"
+  },
+  {
+   "batch": 218,
+   "source": "Equinox/eq-partycard-minji.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "19fef865f363a461b41962cb47cd07adea325bf642dce2ed426940a61dbb340b",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/partycard/minji.webp",
+   "outputs": {
+    "assets/femc/equinox/art/partycard/minji.webp": "89bf9a7627c4289673b4c65235a3b220c9fc21fa3391827f4c40e1f998a7bfd0"
+   },
+   "placement": "Equinox art 70D, party card (demo 159 A); tools/equinox-menu-art.py (lined up on the face, shared canvas)"
+  },
+  {
+   "batch": 218,
+   "source": "Equinox/eq-partycard-jihoon-1.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "9b58e72caecb722dfdea10774bf3c94fbfab921b8819fd8d46304dbf32993de4",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/partycard/jihoon-1.webp",
+   "outputs": {
+    "assets/femc/equinox/art/partycard/jihoon-1.webp": "fb3e28747dd77ed8fd9f7bde5c97ae8bc9c18ba89edbbde6d19d5d125bbfe39f"
+   },
+   "placement": "Equinox art 70E take 1, party card (demo 159 A); tools/equinox-menu-art.py (lined up on the face, shared canvas)"
+  },
+  {
+   "batch": 218,
+   "source": "Equinox/eq-partycard-jihoon-2.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "38d36c5a5a3129a3c0009af67e838d804aa2560ece65485887ab198e0339ced8",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/partycard/jihoon-2.webp",
+   "outputs": {
+    "assets/femc/equinox/art/partycard/jihoon-2.webp": "9bebe950c16b960de58a04ee7d5eeae88e2ca8345922e0635c36f03feab15b14"
+   },
+   "placement": "Equinox art 70E take 2, party card (demo 159 A); tools/equinox-menu-art.py (lined up on the face, shared canvas)"
+  },
+  {
+   "batch": 218,
+   "source": "Equinox/eq-partycard-hanni.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "8dfb9d10a7b19ed28362a0078fa6e2f1119cda6258c41bc4a98cad4b3c4d9dae",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/partycard/hanni.webp",
+   "outputs": {
+    "assets/femc/equinox/art/partycard/hanni.webp": "6e72b88ded100e531bb258ae879c2e15d6ac25a53793d2d07f0073b32bddd27c"
+   },
+   "placement": "Equinox art 70F, party card (demo 159 A); tools/equinox-menu-art.py (lined up on the face, shared canvas)"
+  },
+  {
+   "batch": 218,
+   "source": "Equinox/eq-partycard-yunjin.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "566a3a652fb7821c7d6a28c41a2cd368788f76c6d3c7ebac64deb6f71a274210",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/partycard/yunjin.webp",
+   "outputs": {
+    "assets/femc/equinox/art/partycard/yunjin.webp": "9ea94eeb9c90db1408f6a67a476f1279db7e62ee4406091430159e4627f09f0e"
+   },
+   "placement": "Equinox art 70G, party card (demo 159 A); tools/equinox-menu-art.py (lined up on the face, shared canvas)"
+  },
+  {
+   "batch": 218,
+   "source": "Equinox/eq-umb-jungwon-gust.png",
+   "size": [
+    1609,
+    977
+   ],
+   "sha256": "81382968fdfe15b2d4200aa423254dcf4a07b09f31460ab95b335f5a20b7fe34",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/umbrella/jungwon-gust-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/jungwon-gust-0.webp": "eddddc5532c0216341f770c6cad43928bc3d9254098c08e73640fdeb71a1084e",
+    "assets/femc/equinox/art/umbrella/jungwon-gust-1.webp": "677a5e43e6dc607cd241d99f47e017ed51568d8ed00838354fe6f3cefd27238e",
+    "assets/femc/equinox/art/umbrella/jungwon-gust-2.webp": "caa0f7fefb50bcd0682dbac484e2190cc80b1983ce8dabd75ac88809af446d14",
+    "assets/femc/equinox/art/umbrella/jungwon-gust-3.webp": "adc80677cb85ec686672fbf11c939f9e39e8ddf42f550d1cb5b7607e4be9fb06",
+    "assets/femc/equinox/art/umbrella/jungwon-gust-4.webp": "37b18a005589ad8ab27b38ca6df9dfa2ff77cb34e4fca2516fac4e2f180e4090",
+    "assets/femc/equinox/art/umbrella/jungwon-gust-5.webp": "e385288dedc26340e012a0143416f9b9f8bb90c8a3e77d17839adc7ab1c0cba6"
+   },
+   "placement": "Equinox art 49C6, One umbrella pair sheet (umbrella-walk.html partner picker); tools/equinox-umbrella.py"
+  },
+  {
+   "batch": 218,
+   "source": "Equinox/eq-umb-jungwon-splash.png",
+   "size": [
+    1609,
+    977
+   ],
+   "sha256": "304e791ed8d805af6fbd88da6b90ab26439f5344063f954a9dabe3263fb3a506",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/umbrella/jungwon-splash-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/jungwon-splash-0.webp": "7daafad72a404fc909da570ec8969366002f171568a2b62a737107cba149b2fc",
+    "assets/femc/equinox/art/umbrella/jungwon-splash-1.webp": "867ad2597f0febee757fd256a0aa387a31c627eb5f28980eed75242b1e3d0594",
+    "assets/femc/equinox/art/umbrella/jungwon-splash-2.webp": "09516e6565fef3b4edace67ee728b7dd2b8099567f0b0bdd9c746bf9d175f60e",
+    "assets/femc/equinox/art/umbrella/jungwon-splash-3.webp": "a39f4ca1f68c73a7c95e940402d3ac4990d3b7a8f670c6233c7ac02518f88b58",
+    "assets/femc/equinox/art/umbrella/jungwon-splash-4.webp": "5ac47c34739c662e69f00ddb10026ae1353e47566b253312770a6e8ea76480d2",
+    "assets/femc/equinox/art/umbrella/jungwon-splash-5.webp": "b1bc0f72c5c1ec156f077d85260d705a1fe65f600065ccc2e40df2c4306627be"
+   },
+   "placement": "Equinox art 49C7, One umbrella pair sheet (umbrella-walk.html partner picker); tools/equinox-umbrella.py"
+  },
+  {
+   "batch": 218,
+   "source": "Equinox/eq-umb-minji-stand.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "fbef3249614f8eaa0fd75bf52adb7a56b58865ff6d690812ae154f1ff4b9e44c",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/umbrella/minji-stand-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/minji-stand-0.webp": "4d2050d33a261a0f2173399be514649129fc9d166db657f7de9a31a4c252cea9",
+    "assets/femc/equinox/art/umbrella/minji-stand-1.webp": "a33912486a4dbf5bb809764a87ab2dcc6ab0abc2df033db43829c9cf81d5ca10",
+    "assets/femc/equinox/art/umbrella/minji-stand-2.webp": "4a3bd5fb45039981e39ccfda3271bb6c4511a7c1806fcc731e7881da1a3ff1a4",
+    "assets/femc/equinox/art/umbrella/minji-stand-3.webp": "843ed003c023eea045c97fcd5dc97e117c4f6069f116ce45010440b728f9d3b7",
+    "assets/femc/equinox/art/umbrella/minji-stand-4.webp": "d5822ab4aa5f9f16b1b262cd23716547786d4f6e791224f6497ca58092458363",
+    "assets/femc/equinox/art/umbrella/minji-stand-5.webp": "f94a2ae80fd9b6e86537cfe01ebae9ef95774c0744b69080a16ea1fae14b9ded"
+   },
+   "placement": "Equinox art 49D5, One umbrella pair sheet (umbrella-walk.html partner picker); tools/equinox-umbrella.py"
+  },
+  {
+   "batch": 218,
+   "source": "Equinox/eq-umb-minji-gust.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "8a7bc776df54bf97176d7fb5fa3c49cec4a0bdd9483f68ef093c921e552b8e6a",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/umbrella/minji-gust-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/minji-gust-0.webp": "1d644406311989bc54ebf3e4dc74288278974885be8a68e78306a85266e6ad0f",
+    "assets/femc/equinox/art/umbrella/minji-gust-1.webp": "9a56fd8becf82ba7a594901041fcb31753d789989adf620f8ee0ba7e97d92628",
+    "assets/femc/equinox/art/umbrella/minji-gust-2.webp": "4c90ab96ac4635d60e71b775e611a94826549c5573c9a1ec66371eaa90de1cd1",
+    "assets/femc/equinox/art/umbrella/minji-gust-3.webp": "47e61391f86c5f639327d6cc314b700ef537e9a6b38647228d015f551a816d05",
+    "assets/femc/equinox/art/umbrella/minji-gust-4.webp": "4c23adcdfddb0eb75e32fc59145e9289709820559faa2b420b87978fb1b77d32",
+    "assets/femc/equinox/art/umbrella/minji-gust-5.webp": "0d758d5ba7f2044ac180e1c61f0c4759b2a1915f48e76de3f0ebb035c994dbe7"
+   },
+   "placement": "Equinox art 49D6, One umbrella pair sheet (umbrella-walk.html partner picker); tools/equinox-umbrella.py"
   }
  ],
  "batch1Validation": {

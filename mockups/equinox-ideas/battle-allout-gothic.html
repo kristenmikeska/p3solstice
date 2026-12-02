@@ -8,12 +8,13 @@
      style we're going for?" The style is demo 161 (battle-gothic.html, look A with her new battle art): the same Well, camera,
      big fighters, heads in clock frames, the All-Out plate, ransom-note lettering and Kat's fx. Replaces demo 144's looks (Kat
      didn't like them), so none of 144's ideas (dust cloud, splash card with silhouettes, red thread and scissors) come back.
-       A  "The red cloud": an ink-and-blood brawl cloud drawn in code (near-black, oxblood, bone), the party's big attack frames
+       A  "The red cloud": Kat's ink-and-blood brawl cloud (69A, a six-frame loop; the code-drawn cloud stays as the fallback), the party's big attack frames
           punching out of it in turn with Kat's hit sparks and ink stains, then a black-and-red finish splash: the finisher frozen
-          mid-strike against a red slash with their real finish line in ransom-note letters.
+          mid-strike against Kat's red slash (69B; a drawn slash is the fallback) with their real finish line in ransom-note letters.
        B  "The clock strikes": the party dashes past as silhouettes (their dash frames), the screen becomes Kat's clock face
           (equinox/art/clockface.webp) with the downed Shadows pinned under its glass; every tick of the minute hand is one
-          fighter's strike; at midnight it freezes, tolls, and the Shadows shatter like glass.
+          fighter's strike; Kat's clock glass (69C, six frames) cracks as the strikes land; at midnight it freezes, tolls, the
+          glass bursts and the Shadows shatter like glass. (Dec 2, art batch 218: 69A-C in; allout/ in EQX_REVAMP.)
        C  "The baton finisher": P5-style, the camera whips from fighter to fighter (Kat's pass hands between them), each landing
           one big strike, then a full-screen cut-in built from the finisher's big frame, black-and-white head and lettering.
        D  "The finish card (mock)": a short red-cloud brawl, then how a future Equinox finish card would sit: the game's wipe,
@@ -30,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
-<script src="../../assets/femc/equinox/battle/art/revamp/index.js?v=3"></script>
+<script src="../../assets/femc/equinox/battle/art/revamp/index.js?v=4"></script>
 <script src="revamp-art.js?v=3"></script>
 <style>
 .frame { outline: none; user-select: none; -webkit-user-select: none; --u: min(1cqh, .5625cqw); cursor: default; }
@@ -184,6 +185,11 @@
 @keyframes rcb { to { transform: scale(1.13); } }
 .rc .ol { fill: var(--crim); } .rc .sh { fill: var(--clot); } .rc .bk { fill: var(--ink); } .rc .hl { fill: #1b0507; }
 .rc .sp { fill: var(--bone); opacity: .75; } .rc .dr { fill: var(--red); }
+/* Kat's brawl cloud (69A): six frames stacked, each shown for 1/6 of a .72 s loop */
+.rc .rca { position: absolute; inset: 0; animation: rcj .3s steps(2) infinite; }
+.rc .rca img { position: absolute; left: 50%; top: 50%; height: 100%; width: auto; max-width: none; transform: translate(-50%, -50%); opacity: 0; animation: rcF .72s step-end infinite; animation-delay: calc(var(--k) * .12s - .72s); }
+@keyframes rcF { 0% { opacity: 1; } 16.67% { opacity: 0; } 100% { opacity: 0; } }
+img.rs { object-fit: cover; }
 .rcf, .rcs { position: absolute; inset: 0; }
 .rcf img { position: absolute; transform: translate(-50%, -50%) rotate(var(--r)) scale(1); animation: splat .18s var(--spring); max-width: none; }
 @keyframes splat { from { transform: translate(-50%, -50%) rotate(var(--r)) scale(.2); } }
@@ -230,6 +236,9 @@
 @keyframes thit { 40% { filter: brightness(1.2) saturate(0); transform: translate(-48%, -50%) rotate(var(--r)); } }
 .dl svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .dl .cr path { fill: none; stroke: var(--ink); stroke-width: .7; }
+/* Kat's midnight glass (69C) over the clock: one frame shown at a time; the drawn cracks step aside */
+.dl .gls { position: absolute; inset: 0; pointer-events: none; } .dl .gls img { position: absolute; max-width: none; opacity: 0; }
+.dl.art .cr { display: none; }
 .dl .cr path.big { stroke-width: 1.1; }
 .dl .hn g { transition: transform .16s var(--tick); }
 .dl .hn .h1 { fill: var(--ink); } .dl .hn .h2 { fill: var(--ink); } .dl .hn .tip { fill: var(--red); } .dl .hn .hub { fill: var(--red); stroke: var(--ink); stroke-width: 1.5; }
@@ -321,6 +330,7 @@
   <h1>All-Out, <span>Equinox</span></h1>
   <p>The All-Out Attack in the battle screen you're building (demo 161, look A): the same Well, the same big fighters and heads, the same All-Out plate. Every Shadow goes down, the plate asks, you say Go, and the party finishes it, four ways. Press Enter or click the screen to knock them down, then Enter for Go (Esc for Not yet).</p>
   <p>Pick who's in the party and who lands the last hit under the screen. This takes over from demo 144's All-Out looks.</p>
+  <p class="nowart"><strong>Now with your art (Dec 2):</strong> A's brawl cloud is your boiling ink-and-blood cloud, and your big red slash tears behind the finisher in A and behind the card in D. In B, your clock glass sits over the clock, cracks a little more as the strikes land, and bursts at midnight.</p>
 </header>
 <main class="wrap">
   <div class="frame" id="F" tabindex="0" aria-label="All-Out Attack demo. Enter knocks the Shadows down, then Enter goes All-Out and Esc says not yet.">
@@ -369,12 +379,10 @@
     <h2>Art this would need</h2>
     <p class="art"><strong>Already made (used here):</strong> every big fighter's attack, dash and victory frames, the heads, hit sparks, crit and weak pops, ink stains, pass hands, the All-Out plate, DOWN, 1 MORE, the Fight and Victory banners, the turn-change slash, the burst, the corners and the clock face.</p>
     <ul class="artlist">
-      <li><strong>69A</strong> · The brawl cloud: a looping 3 x 2 sheet of a boiling ink-and-blood cloud (near-black, oxblood, bone), to replace the pink-outlined dust cloud. A draws it in code until then.</li>
-      <li><strong>69B</strong> · The finish slash: one big blood-red brush slash with ink spatter, behind the frozen fighter in A and the cards in D.</li>
-      <li><strong>69C</strong> · Midnight glass: a 3 x 2 sheet of the clock's glass cracking and bursting, for B's toll.</li>
+      <li><strong>69A, 69B, 69C</strong> · In (Dec 2): the brawl cloud, the finish slash and the midnight glass are all here now.</li>
       <li><strong>69D1-69D12</strong> · Equinox finish cards for Solar, Haechan, Jungwon, Minji, Jihoon, Akihiko, Mitsuru, Yukari, Junpei, Aigis, Shinjiro and Koromaru (16:9, red, near-black and bone, no words in the picture: the game writes the line on the left).</li>
     </ul>
-    <p class="art">15 pictures in all (art list 69). Hanni, Yunjin and Hyein's cards are done.</p>
+    <p class="art">12 pictures left (art list 69), all finish cards. Hanni, Yunjin and Hyein's cards are done.</p>
     <p class="ask"><strong>For Kat:</strong> which look, A, B or C (or a mix: B's clock with A's splash, say)? And should the finish line be in the card art, like Hanni's, or set by the game like D?</p>
   </div>
 </section>
@@ -385,6 +393,8 @@
   var RM = matchMedia('(prefers-reduced-motion: reduce)');
   var REV = window.EQX_REVAMP || null, RV = '../../assets/femc/equinox/battle/art/revamp/', FIG = REV && REV.fighters || {}, XA = window.EQXArt || { ok: false };
   var SH = '../../assets/femc/battle/art/shadows/', CLOCK = '../../assets/femc/equinox/art/clockface.webp';
+  // Kat's All-Out art (69A cloud, 69B slash, 69C glass; art batch 218), cut by tools/equinox-battle-ui.py allout
+  var AO = REV && REV.allout || {}, AOP = RV + 'allout/', AOV = '?v=218';
   // the way each sheet is drawn facing (checked by eye on the attack frames): these face right, the rest face left
   var DR = { haechan: 1, jungwon: 1, minji: 1, yukari: 1, aigis: 1 };
   var NM = { solar: 'Solar', haechan: 'Haechan', jungwon: 'Jungwon', minji: 'Minji', jihoon: 'Jihoon', yunjin: 'Yunjin', hanni: 'Hanni', hyein: 'Hyein',
@@ -613,11 +623,16 @@
       '<g class="dr">' + dr + '</g><g class="sp">' + sp + '</g></svg>';
     return CLOUD;
   }
+  function cloudArt() {
+    if (!AO.cloud) return cloudSVG();
+    var h = ''; for (var k = 0; k < 6; k++) h += '<img alt="" style="--k:' + k + '" src="' + AOP + 'cloud-' + k + '.webp' + AOV + '">';
+    return '<div class="rca">' + h + '</div>';
+  }
   var SPOTS = [[8, 38, 'right'], [41, 36, 'left'], [10, 70, 'right'], [39, 71, 'left'], [22, 26, 'right'], [28, 79, 'left']];
   var WORDS = ['RIP', 'SNAP', 'CRACK', 'THUD', 'TOLL', 'TEAR'];
   function lookA(done, short) {
     var L = $('cut'); F.classList.add('inkdim');
-    L.innerHTML = '<div class="rc" id="rc">' + cloudSVG() + '</div><div class="rcf" id="rcf"></div><div class="rcs" id="rcs"></div>';
+    L.innerHTML = '<div class="rc" id="rc">' + cloudArt() + '</div><div class="rcf" id="rcf"></div><div class="rcs" id="rcs"></div>';
     var cl = $('rc'); void cl.offsetWidth; cl.classList.add('on'); shake(); flash(true);
     var who = order(), N = short ? 6 : 11, t = 360, tall = F.classList.contains('tall');
     function punch(k) {
@@ -649,7 +664,7 @@
       later(function () { splashA(done); }, 240);
     }, t + 300);
   }
-  var SLASH = '<svg class="rs" viewBox="0 0 160 90" preserveAspectRatio="none" aria-hidden="true"><path class="s2" d="M-12 96C34 74 92 42 176 -2L178 10C96 52 40 84 -6 104Z"/><path class="s1" d="M-14 84C30 66 88 36 174 2L172 22C92 54 34 80 -10 98Z"/>' +
+  var SLASH = AO.slash ? '<img class="rs" alt="" src="' + AOP + 'slash.webp' + AOV + '">' : '<svg class="rs" viewBox="0 0 160 90" preserveAspectRatio="none" aria-hidden="true"><path class="s2" d="M-12 96C34 74 92 42 176 -2L178 10C96 52 40 84 -6 104Z"/><path class="s1" d="M-14 84C30 66 88 36 174 2L172 22C92 54 34 80 -10 98Z"/>' +
     '<path class="s3" d="M20 76C60 58 104 36 150 16L151 18C106 39 62 61 21 79Z"/></svg>';
   function inkSplats(box, n) {
     if (!XA.hasFx || !XA.hasFx('ink')) return;
@@ -676,12 +691,13 @@
   }
   function clock(L, who, done) {
     var tr = FOES.map(function (f, i) { return '<img alt="" style="left:' + [31, 67][i] + '%;top:' + [53, 57][i] + '%;--r:' + [-14, 10][i] + 'deg" src="' + SH + f.img + '-pose-4.webp">'; }).join('');
-    L.innerHTML = '<div class="ck" id="ck"><i class="ckbg"></i><div class="dl" id="dl"><img class="face" alt="" src="' + CLOCK + '"><div class="tr" id="tr">' + tr + '</div>' +
+    L.innerHTML = '<div class="ck" id="ck"><i class="ckbg"></i><div class="dl' + (AO.glass ? ' art' : '') + '" id="dl"><img class="face" alt="" src="' + CLOCK + '"><div class="tr" id="tr">' + tr + '</div>' + glassHtml() +
       '<svg class="cr" id="cr" viewBox="-100 -100 200 200" aria-hidden="true"></svg>' +
       '<svg class="hn" viewBox="-100 -100 200 200" aria-hidden="true"><g id="hh"><path class="h1" d="M-3.4 10L-1.4 -40 0 -47 1.4 -40 3.4 10Z"/></g><g id="mh"><path class="h2" d="M-2.2 14L-.8 -64 0 -72 .8 -64 2.2 14Z"/><circle class="tip" cy="-58" r="3.2"/><circle class="tip" cy="9" r="4"/></g><circle class="hub" r="4.5"/></svg>' +
       '</div><div class="ckl" id="ckl"></div></div>';
     var ck = $('ck'); void ck.offsetWidth; ck.classList.add('on'); flash();
     var mh = 0, hh = -30, T = 520;
+    glassF(0);
     function hands() { $('mh').style.transform = 'rotate(' + mh + 'deg)'; $('hh').style.transform = 'rotate(' + hh + 'deg)'; }
     hands();
     function strike(k) {
@@ -701,6 +717,7 @@
       for (var j = 0; j < 4; j++) { ang += Math.random() * .8 - .4; sx += Math.cos(ang) * (8 + Math.random() * 10); sy += Math.sin(ang) * (8 + Math.random() * 10); d += 'L' + sx.toFixed(0) + ' ' + sy.toFixed(0); }
       cr.insertAdjacentHTML('beforeend', '<path d="' + d + '"/>');
       shake(); if (k % 4 === 3) flash(true);
+      if (k === 4) glassF(1); if (k === 8) glassF(2);
     }
     for (var k = 0; k < 12; k++) { (function (k) { later(function () { strike(k); }, T); })(k); T += k < 4 ? 230 : k < 8 ? 175 : 130; }
     // midnight: everything stops, then it tolls and the glass gives
@@ -708,6 +725,7 @@
     later(function () {
       ck.classList.remove('still'); flash(); shake();
       var D = rel($('dl'), .5, .5); cracks(D.x, D.y, 12); shards(D.x, D.y, 26);
+      glassF(3); later(function () { glassF(4); }, 110); later(function () { glassF(5); }, 230); later(function () { glassF(-1); }, 380);
       var cr = $('cr'), big = '';
       for (var i = 0; i < 12; i++) { var a = i / 12 * 6.28 + .2, r = 0, x = 0, y = 0, d = 'M0 0'; while (r < 92) { r += 10 + Math.random() * 12; a += Math.random() * .4 - .2; x = Math.cos(a) * r; y = Math.sin(a) * r; d += 'L' + x.toFixed(0) + ' ' + y.toFixed(0); } big += '<path class="big" d="' + d + '"/>'; }
       cr.insertAdjacentHTML('beforeend', big);
@@ -719,6 +737,14 @@
     later(function () { ck.classList.add('fall'); $('ckl').classList.remove('on'); }, T + 2300);
     later(done, T + 2750);
   }
+  // Kat's clock glass: its round rim (ring, measured by the cutter) sized to 92% of the dial, one frame shown at a time
+  function glassHtml() {
+    var g = AO.glass; if (!g) return '';
+    var w = .92 / (2 * g.ring[2]) * 100, hw = w * g.size[1] / g.size[0], h = '';
+    for (var k = 0; k < 6; k++) h += '<img alt="" src="' + AOP + 'glass-' + k + '.webp' + AOV + '" style="width:' + w.toFixed(2) + '%;left:' + (50 - g.ring[0] * w).toFixed(2) + '%;top:' + (50 - g.ring[1] * hw).toFixed(2) + '%">';
+    return '<div class="gls" id="gls">' + h + '</div>';
+  }
+  function glassF(n) { var g = $('gls'); if (g) Array.prototype.forEach.call(g.children, function (im, i) { im.style.opacity = i === n ? 1 : 0; }); }
   function glass(im) { // the pinned Shadow breaks into pieces of its own picture
     var r = rel(im, 0, 0), src = im.getAttribute('src');
     for (var i = 0; i < 9; i++) {

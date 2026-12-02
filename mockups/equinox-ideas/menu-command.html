@@ -18,6 +18,9 @@
        recoloured bone and red, rotated); a huge vertical MENU in near-black block letters down the left edge; the entries in a
        slanted, translucent italic list, the chosen one big on a bone-and-blood-red blade; wallet box top left; tip and keys
        bottom right. Esc drains the water: everything drops away.
+       Dec 2 (art batch 218): P3 wears Kat's art where it's cut (EQX_MENU_ART): the splash sheet (anim['menu-splash'], 67R) in place of
+       the drawn splash, the Well under water (menu-underwater, 67S) in place of the tinted shaft, the vertical MENU (menu-vword, 67T)
+       and Solar sinking (menu-sink, 67Q: drawn upright, turned over here as the game will). Each falls back to its stand-in.
      Both share one selection, keys and clicks. Two layouts in design units (u = min(1cqh, .75cqw)): wide (16:9, 178 x 100 u)
      and tall (the phone's 3:4, 133 x 178 u). "In the game" is today's real menu screen: the same iframe as demo 158's Before
      (menu-home.html REAL), copied as is from the earlier version of this page. Sample numbers only. No audio. -->
@@ -230,6 +233,17 @@
 .toast { position: absolute; z-index: 30; left: 50%; bottom: 3cqh; transform: translate(-50%, 2cqh) rotate(-3deg); padding: 1cqh 2cqw .9cqh; background: var(--red); color: var(--ink); font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; opacity: 0; transition: opacity .25s, transform .25s var(--spring); white-space: nowrap; pointer-events: none; box-shadow: .5cqh .5cqh 0 var(--ink); }
 .toast.on { opacity: 1; transform: translate(-50%, 0) rotate(-3deg); }
 .notes ol { margin: 0 0 12px; padding-left: 22px; } .notes ol li { margin: 0 0 6px; padding: 0; background: none; border: 0; }
+/* Dec 2: Kat's P3 art. The splash plays its six frames once (each covers the frame, anchored on the bottom middle); the water
+   backdrop is already red; the sinking figure is already bone-and-red line art, drawn upright (the turn does the flip). */
+.p3 .splart img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 100%; opacity: 0; }
+.frame.play .p3 .splart img { animation: splF .17s calc(var(--k) * .15s) forwards; }
+@keyframes splF { 0%, 92% { opacity: 1; } 100% { opacity: 0; } }
+.p3 .deep.art img { filter: none; } .p3 .deep.art::after { display: none; } .p3 .deep.art .caus { opacity: .14; }
+.p3 .vmenu.art { writing-mode: horizontal-tb; transform: translateY(-50%); text-shadow: none; }
+.p3 .vmenu.art img { display: block; height: calc(var(--vs) * 2.25 * var(--u)); width: auto; max-width: none; }
+.frame.play .p3 .vmenu.art { animation-name: vInA; }
+@keyframes vInA { from { opacity: 0; transform: translateY(-30%); } }
+.p3 .sink.art img { filter: none; opacity: 1; } .p3 .sink.art .tint { display: none; }
 @media (prefers-reduced-motion: reduce) { .p3 .bubs i, .p3 .deep .caus, .p3 .sink .bob, .w.on .in { animation: none; } }
 [data-pat] { display: none !important; }
 </style>
@@ -240,7 +254,7 @@
   <span class="kick">Equinox · demo 164 · menus</span>
   <h1>The menu, <span>P5 or P3</span></h1>
   <p>Your pause menu two ways, frame by frame from your caps, made Equinox's own. <strong>P5:</strong> the world turns blood red, a clock-hand panel sweeps in with ransom tags, Solar's black shape turns away from you, then her hand slaps at the camera, goes black, and lands as the bone glove huge on the left with her face right behind it. The entries stack right on the glove, each word on its own black plate so it reads. Esc tears the screen away. <strong>P3:</strong> a splash of the Well's red water wipes up over the world and you're under it. Solar sinks in upside down, eyes closed, a huge MENU down the left, the list slanting across the water, the chosen one on a bone-and-red blade. Esc drains it all away.</p>
-  <p class="nowart"><strong>Your art in it:</strong> Solar's black-and-white portrait, the glove, the clock-hand backdrop (two takes, plus a drawn third), all nine entry words and the big MENU, the Well shaft picture. <strong>Drawn here for now</strong> (marked on screen): Solar from behind, the red slash, the tags, Solar sinking (her portrait turned upside down and recoloured, so her eyes are open for now), the red splash and the bubbles. The new prompts are in the art list below.</p>
+  <p class="nowart"><strong>Your art in it (P3, Dec 2):</strong> your red water splash wipes up over the world, then it's your Well under water behind everything, your big MENU down the left, and Solar sinking, eyes closed, in your bone-and-red line art (drawn upright, turned over here the way the game will). The bubbles are still drawn here.</p>
 </header>
 <main class="wrap">
   <div class="frame" id="F" data-look="p3" tabindex="0" aria-label="The menu. Arrow keys choose, Enter opens, Esc closes the menu.">
@@ -276,7 +290,7 @@
       <div class="plist" data-plist></div>
       <div class="wal"><b>¥12,480</b><small>current wallet</small></div>
       <div class="tip3"><b data-tip3></b><small>Command</small><span class="k3"><span><i>Enter</i>Confirm</span><span><i>Esc</i>Close</span></span></div>
-      <span class="stand" style="left:1.5cqw;bottom:1.5cqh">Stand-ins: Solar sinking, the splash</span>
+      <span class="stand" style="left:1.5cqw;bottom:1.5cqh" data-stand3>Stand-ins: Solar sinking, the splash</span>
       <div class="hint"><b>Menu closed</b><span>Enter or click to open</span></div>
     </div></div>
 
@@ -305,14 +319,14 @@
     <ol>
       <li><b>In:</b> Solar's black-and-white portrait, the glove, the clock-hand backdrop (two takes), all ten words (art list 67A, 67C to 67F). The Well shaft for P3's water (already in the game). The clock face (67B) isn't used.</li>
       <li><b>P5, new:</b> Solar from behind, black, over her shoulder (67L, replaces the old slap sheet); the held shot, the glove huge with her face close behind it (67M, replaces the old held pose); the red brush slash (67N); a busier gothic pattern panel (67O, optional: panel 3 shows the idea); the ransom label tags (67P, optional). The black slap needs no art: it's your glove, blacked out.</li>
-      <li><b>P3, new:</b> Solar sinking upside down, eyes closed, in bone-and-red line art (67Q); the red water splash, a 3 x 2 sheet (67R); the Well under water, as a backdrop (67S); the vertical MENU letters (67T, optional: the page sets them well enough).</li>
+      <li><b>P3, in (Dec 2):</b> Solar sinking, eyes closed, in bone-and-red line art (67Q, drawn upright and turned over here); the red water splash (67R); the Well under water (67S); the vertical MENU (67T).</li>
       <li>The date plates (67K) aren't used by either look now.</li>
     </ol>
     <p><strong>Code: medium.</strong> Like demo 158, only menu.js's home screen changes: a second <code>homeHtml</code> for Equinox with one of these looks, the same groups, keys and tips. Opening plays the sequence, then the list.</p>
     <p class="ask"><strong>Questions for Kat:</strong> 1. P5 or P3 (or one for the field, one for the Dark Hour)? 2. Is the P5 opening the right speed? 3. In P5, keep panel 1, 2, or ask for the busier 67O? 4. The tag line "Hold on. / Don't let go": keep, or something else?</p>
   </div>
 </section>
-<script src="../../assets/femc/equinox/art/menu/index.js?v=1"></script>
+<script src="../../assets/femc/equinox/art/menu/index.js?v=2"></script>
 <script>
 (function () {
   var F = document.getElementById('F'), P = '../../assets/femc/portraits/';
@@ -494,8 +508,19 @@
       '<div class="tag dk at" data-tag="main" style="--ti:2"><span class="row">' + ransom('MENU: MAIN', 34, true) + '</span><span class="sm">select a command</span></div>' +
       '<div class="tag pl at" data-tag="date" style="--ti:3"><span class="row">' + ransom('5/30', 35, true) + '</span><span class="tp"><span class="dy">Sun · <i>evening</i></span><span class="dn" hidden>The <i>Dark Hour</i></span></span></div>';
     F.querySelector('[data-yen5]').innerHTML = '<i>¥</i><b>' + ransom('12,480', 51, true) + '</b>';
-    // P3
-    F.querySelector('[data-splash]').innerHTML = splashSvg();
+    // P3 (Dec 2: Kat's art where it's cut; the drawn stand-ins otherwise)
+    var AN = ART.anim || {}, miss = [];
+    if (AN['menu-splash']) {
+      var sp = ''; for (var k = 0; k < 6; k++) sp += '<img alt="" style="--k:' + k + '" src="' + AP + 'menu-splash-' + k + '.webp' + AV + '">';
+      F.querySelector('[data-splash]').innerHTML = '<div class="spl splart">' + sp + '</div>';
+    } else { F.querySelector('[data-splash]').innerHTML = splashSvg(); miss.push('the splash'); }
+    if (AM['menu-underwater']) { var dp = F.querySelector('.p3 .deep'); dp.classList.add('art'); dp.querySelector('img').src = AP + 'menu-underwater.webp' + AV; }
+    if (AM['menu-vword']) { var vm = F.querySelector('.p3 .vmenu'); vm.classList.add('art'); vm.innerHTML = '<img alt="" src="' + AP + 'menu-vword.webp' + AV + '">'; }
+    var sk = AM['menu-sink'];
+    if (sk) { sink.classList.add('art'); sink.querySelector('img').src = AP + 'menu-sink.webp' + AV; sink.style.setProperty('--sa', (sk[0] / sk[1]).toFixed(4)); }
+    else miss.unshift('Solar sinking');
+    var st3 = F.querySelector('[data-stand3]');
+    if (miss.length) st3.textContent = 'Stand-ins: ' + miss.join(', '); else st3.remove();
     F.querySelector('[data-bubs]').innerHTML = bubsHtml();
     F.querySelector('[data-plist]').innerHTML = E.map(function (e, i) {
       return '<button type="button" class="pw" data-e="' + i + '" style="--i:' + i + '" aria-label="' + e[1] + '"><b>' + e[1] + '</b></button>';

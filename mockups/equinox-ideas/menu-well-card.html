@@ -15,6 +15,10 @@
      Dec 1, Kat's notes on A (only A changed; B and C untouched): the top line moved down so it isn't cut off, Solar lower so her
      head clears THE WELL, the thread from the pin to the chosen button removed (the pin stays; the chosen plate has a red edge),
      the party one row per member (face, name, Lv, HP and SP bars with numbers). Art prompts: EQUINOX-ART-TODO 68.
+     Dec 2 (art batch 218): A wears Kat's 68 art when it's cut (EQX_MENU_ART.hub, tools/equinox-menu-art.py): the painted backdrop in
+     place of the red dots and splash, her cracked-glass overlay laid on the backdrop's own struck point (geo.cracks / backdrop),
+     Solar's hub figure, THE WELL as cut-out letters, the card (its bone strip and pin hole measured: geo.card) and the red pin.
+     Each piece falls back to the drawn one if it isn't there.
      "In the game": the real hub, built inside an iframe that loads Equinox's own battle stylesheets and equinox/hub.css in the
      order femc-battle.html writes them, with hoHub()'s own markup and battle.js buttonNav's keys (REAL_HUB below).
      Art used as itself: Solar's Equinox figure (art/solar/arms-crossed), Equinox faces, the clock face, the Well shaft backdrop.
@@ -22,6 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&family=Pirata+One&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
+<script src="../../assets/femc/equinox/art/menu/index.js?v=2"></script>
 <style>
 .look { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s .35s; }
 .frame[data-look="a"] .look.a, .frame[data-look="b"] .look.b, .frame[data-look="c"] .look.c, .frame[data-look="x"] .look.x { opacity: 1; visibility: visible; transition: opacity .35s; }
@@ -110,6 +115,20 @@
 .a .cc .bar i u { display: block; height: 100%; background: var(--red); }
 .a .cc .bar.sp i u { background: var(--bone); opacity: .8; }
 .a .cc .bar em { font: 600 1.35cqh/1 var(--body); font-style: normal; font-variant-numeric: tabular-nums; text-align: right; color: var(--bone); white-space: nowrap; }
+/* Dec 2: Kat's hub art (68). The backdrop and cracks share one 16:9 box that covers the frame, so the cracks stay on the
+   backdrop's struck point on any screen shape. */
+.a .hart { position: absolute; left: 50%; top: 50%; width: max(100cqw, 177.7cqh); aspect-ratio: 1672 / 941; transform: translate(-50%, -50%); }
+.a .hart img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-width: none; }
+.a .hart .hcr { left: var(--crx); top: var(--cry); opacity: .85; }
+.a.art .dots, .a.art .splash, .a.art .splash2, .a.art .crack { display: none; }
+.a.art-title .ransom { display: none; }
+.a .htitle { display: block; height: 10.5cqh; width: auto; max-width: none; margin-top: 1cqh; filter: drop-shadow(.6cqh .6cqh 0 rgba(10, 3, 4, .5)); }
+.a.art-solar .fig { height: 82cqh; left: 12cqw; bottom: -14cqh; transform: none; } /* her whole figure; head well under the title */
+.a.art-card .cc { height: 64cqh; background: url(../../assets/femc/equinox/art/hub/card.webp) 0 0 / 100% 100% no-repeat; border: 0; box-shadow: none; }
+.a.art-card .cc-head { height: calc(var(--csh) * 64cqh); margin-top: calc(var(--cst) * 64cqh); padding: 0 2.2cqw; background: none; }
+.a.art-card .cc-body { padding: 1.4cqh 1.9cqw 1.8cqh; }
+.a.art-pin .cc::before { width: 4.6cqh; height: 6cqh; margin-left: -2.3cqh; left: calc(var(--chx) * 100%); top: calc(var(--chy) * 64cqh - 5.7cqh); border-radius: 0; box-shadow: none;
+  background: url(../../assets/femc/equinox/art/hub/pin.webp) 50% 100% / contain no-repeat; filter: drop-shadow(.4cqh .5cqh .3cqh rgba(0, 0, 0, .6)); }
 .a .navl { right: 3cqw; bottom: 4cqh; width: 27cqw; padding: .9cqh 1cqw; background: var(--ink); border-left: .5cqh solid var(--red); color: var(--bone); }
 
 /* ── B: the stopped clock ── */
@@ -208,6 +227,8 @@
   .a .cc .bars { grid-template-columns: 1fr 1fr; gap: 0 2cqw; }
   .a .cc, .b .cc, .c .cc { top: auto; bottom: 3cqh; right: 3cqw; width: 70cqw; transform: none; } .a .navl, .b .navl, .c .navl { display: none; }
   .a .cc .sk, .b .cc .sk, .c .cc .sk { display: none; }
+  .a.art-solar .fig { height: 70cqh; left: -6cqw; bottom: -10cqh; } .a .htitle { height: 7cqh; }
+  .a.art-card .cc { height: auto; } .a.art-card .cc-head { height: 4.6cqh; margin-top: .6cqh; } .a.art-pin .cc::before { top: -4cqh; }
   .b .clock, .b .crack { width: 50cqh; height: 50cqh; } .b .hand, .b .pivot { left: calc(3cqw + 25cqh); top: 34cqh; } .b .hand.h { height: 13cqh; margin-top: -13cqh; } .b .hand.m { height: 20cqh; margin-top: -20cqh; }
   .b .hours { left: auto; right: 3cqw; top: 14cqh; } .b .hr { width: 52cqw; } .b .hr:nth-child(n) { margin-left: 0; }
   .c .arch, .c .crack { left: 40cqw; width: 58cqw; height: 54cqh; } .c .fig { left: 44cqw; height: 54cqh; bottom: auto; top: 8cqh; } .c .rope { left: 69cqw; }
@@ -221,7 +242,7 @@
   <span class="kick">Equinox · demo 162 · menus</span>
   <h1>The calling card, <span>again</span></h1>
   <p>The Well's hub as a calling card, the screen you land on before you go down. Three takes on demo 157's B, each with a card that has no "calling card" words on it, a clean shape, and the hub's boxed stats. "In the game" is the hub Equinox has now.</p>
-  <p class="nowart"><strong>Now with your art:</strong> in A, the four commands sit on your black command plates (red when chosen). The splash, cracks and card are still drawn here.</p>
+  <p class="nowart"><strong>Now with your art:</strong> A wears your whole hub set now (Dec 2): the painted backdrop instead of the red dots, your cracked glass over it, Solar standing below THE WELL in your cut-out letters, the card and the red pin, and your black command plates (red when chosen).</p>
 </header>
 <main class="wrap">
   <div class="frame" id="F" data-look="a" tabindex="0" aria-label="The Well's hub. Arrow keys choose, Enter picks, Esc opens Settings.">
@@ -290,7 +311,7 @@
     <h2>What's here</h2>
     <p>The same screen as the game's hub, with the same buttons and facts: the date, the Dark Hour and difficulty, THE WELL and "Tonight's descent", Enter at B26F, Teleport, Menu, Skills, Fuuka's line, Solar's card and her figure, and Return to the dorm / ? / Settings / Music / SFX. Click the frame, then use ↑↓ (or hover) to choose and Enter to pick. Esc opens Settings, M opens the menu, as in the game.</p>
     <ul>
-      <li><b class="opt">A</b><strong>Red thread.</strong> Closest to 157's B: the red splash (now cracked like glass), Solar as a cut-out, THE WELL in ransom letters, and cleaner black plates. The card is a plain dark rectangle like the hub's, with a bone CALLING CARD strip on top and a stopped clock at 00:00. It hangs from a red pin. <em>Changed Dec 1 (Kat's notes):</em> the top line has room now, Solar stands lower so her head is clear of THE WELL, the thread to the button is gone (the chosen plate turns bone with a red edge), and the party is one row each: face, name, level, HP and SP bars with numbers. The red dots behind are a stand-in for a painted backdrop (art list 68).</li>
+      <li><b class="opt">A</b><strong>Red thread.</strong> Closest to 157's B: the red splash (now cracked like glass), Solar as a cut-out, THE WELL in ransom letters, and cleaner black plates. The card is a plain dark rectangle like the hub's, with a bone CALLING CARD strip on top and a stopped clock at 00:00. It hangs from a red pin. <em>Changed Dec 1 (Kat's notes):</em> the top line has room now, Solar stands lower so her head is clear of THE WELL, the thread to the button is gone (the chosen plate turns bone with a red edge), and the party is one row each: face, name, level, HP and SP bars with numbers. <em>Dec 2:</em> now in your art: the backdrop, the cracks, Solar, the title, the card and the pin.</li>
       <li><b class="opt">B</b><strong>Stopped clock.</strong> A huge cracked clock stopped at midnight behind Solar. The commands are hours (XII, I, II, III), and the clock's red hand swings to the one you choose. THE WELL in a gothic letter. The card is a white P5 calling card: a clean rectangle with one cut corner, tied with red thread, with the hub's boxed stats in black.</li>
       <li><b class="opt">C</b><strong>Gothic window.</strong> Solar in front of a tall church window with red glass, one pane cracked, and the red rope going down past her. The commands hang on a red thread with knots; the chosen one gets the bone bar. The card is dark with a thin double frame, red corners and a wax seal with a clock in it, and "Calling Card" written in the gothic letter.</li>
       <li><b class="opt">×</b><strong>In the game.</strong> The real hub Equinox has now (equinox/hub.css on battle.js's own hub), loaded with the game's own stylesheets. Same keys: arrows, hover, Enter, Esc.</li>
@@ -298,7 +319,7 @@
   </div>
   <div>
     <h2>What it would take</h2>
-    <p><strong>Art:</strong> none. Solar's menu figure, the faces, the clock face and the Well's shaft backdrop are used as they are. Optional: a painted gothic window for C, and a cracked-glass texture to replace the drawn cracks.</p>
+    <p><strong>Art:</strong> A's six pictures are in (art list 68, Dec 2). B and C use Solar's menu figure, the faces, the clock face and the Well's shaft backdrop as they are. Optional: a painted gothic window for C.</p>
     <p><strong>Code: small.</strong> It's CSS on the same hub (battle.js <code>hoHub()</code>, <code>hubSolar()</code>), like hub.css today. Two small extras: the card's header line ("Tonight" and the clock) and, for A, the party's HP and SP bars (or B's clock hand). The gothic letter in B and C is a web font (Pirata One) the game would load. Keys, pad and mouse stay the hub's own.</p>
     <p class="ask"><strong>Questions for Kat:</strong> 1. A, B or C, or a mix (say A's thread with C's card)? 2. Dark card (A, C) or white card (B)? 3. Gothic letter for THE WELL, or keep the ransom letters? 4. Teleport opens the Well from above (demo 163): happy with that?</p>
   </div>
@@ -362,9 +383,25 @@
       L.querySelector('[data-navl]').textContent = NAVL;
       L.querySelector('[data-tools]').innerHTML = '<span>‹ Return to the dorm</span><span>?</span><span>Settings</span><span>♪</span><span>SFX</span>';
     });
+    hubArt();
     crack(F.querySelector('[data-crack="a"]'), 250, 240, 9, 260, 7);
     crack(F.querySelector('[data-crack="b"]'), 285, 120, 8, 230, 3);
     crack(F.querySelector('[data-crack="c"]'), 225, 300, 6, 120, 11);
+  }
+  // Dec 2: Kat's hub art (68) in A, piece by piece; anything not cut keeps its drawn stand-in.
+  function hubArt() {
+    var M = window.EQX_MENU_ART || {}, H = M.hub || {}, G = M.geo || {}, A = F.querySelector('.look.a'), HP = '../../assets/femc/equinox/art/hub/', V = '?v=' + (M.v || 1);
+    if (H.backdrop) {
+      var d = G.backdrop && G.cracks && H.cracks ? [G.backdrop[0] - G.cracks[0], G.backdrop[1] - G.cracks[1]] : [0, 0];
+      A.insertAdjacentHTML('afterbegin', '<div class="hart" style="--crx:' + (d[0] * 100).toFixed(2) + '%;--cry:' + (d[1] * 100).toFixed(2) + '%"><img alt="" src="' + HP + 'backdrop.webp' + V + '">' +
+        (H.cracks ? '<img class="hcr" alt="" src="' + HP + 'cracks.webp' + V + '">' : '') + '</div>');
+      A.classList.add('art');
+    }
+    if (H.title) { A.querySelector('.ransom').insertAdjacentHTML('afterend', '<img class="htitle" alt="The Well" src="' + HP + 'title.webp' + V + '">'); A.classList.add('art-title'); }
+    if (H.solar) { A.querySelector('.fig').src = HP + 'solar.webp' + V; A.classList.add('art-solar'); }
+    var c = G.card;
+    if (H.card && c && c.strip) { A.style.setProperty('--cst', c.strip[0]); A.style.setProperty('--csh', c.strip[1] - c.strip[0]); A.classList.add('art-card'); }
+    if (H.pin && H.card && c && c.hole) { A.style.setProperty('--chx', c.hole[0]); A.style.setProperty('--chy', c.hole[1]); A.classList.add('art-pin'); }
   }
   var btns = function () { return [].slice.call(F.querySelectorAll('.look.' + look + ' [data-c]')); };
   // buttonNav's show(): the chosen one is `.on` and has focus (once the frame has been used, so the page never jumps on load).

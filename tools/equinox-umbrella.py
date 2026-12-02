@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Equinox's "One umbrella" walk home in the rain (EQUINOX-ART-TODO 49, art batch 208, Nov 29 2026): the cutter.
-Kat's sources are ONLY read (never moved, renamed or rewritten): the loose eq-umb-*.png files at the top of
-~/Documents/UniverseHub-Images/Femc Mode Images/Equinox/. Built on tools/equinox-walk.py (imported: its grid cuts at the
+Kat's sources are ONLY read (never moved, renamed or rewritten): the eq-umb-*.png files in
+~/Documents/UniverseHub-Images/Femc Mode Images/Equinox/ (the top first, then its subfolders; old* skipped: ew.src_files, Dec 2).
+Built on tools/equinox-walk.py (imported: its grid cuts at the
 emptiest lines, body measure, place / compose on one canvas, preview, read_js, sha).
 
   python3 tools/equinox-umbrella.py                cut everything found (re-run any time; a missing sheet is skipped)
@@ -47,7 +48,10 @@ WALK = ROOT / 'assets/femc/equinox/art/walk'
 ALIAS = {'eq-umb-street-far': ['eq-umb-street-far', 'eq-umb-street-fa']}   # Kat's file name (Nov 29), read as -far
 FARS = ['street', 'riverside', 'shops']
 PEOPLE_AIR = {'run': [2, 5]}                     # Solar's run: both feet off the ground in cells 3 and 6
-PIN_FIX = {}                                     # (who, kind): scale vs the Well walk by hand, where the hairpin measure is off
+# (who, kind): scale vs the Well walk by hand, where the hairpin measure is off. The gusts (batch 218, Dec 2): every cell is a
+# deep lunge, so hairpin-to-feet comes out short and the pair was blown up ~8-20% past their walk A; set from walk A's scale x
+# (walk A's hairpin disc / the gust's: Jungwon 14.5 / 16.5 px, Minji 14 / 14.5 px), checked on the size previews.
+PIN_FIX = {('jungwon', 'gust'): 1.132, ('minji', 'gust'): 1.122}
 FX_SIZE = {'car': ('w', 900), 'puddles': ('w', 90), 'drips': ('h', 60)}   # walk px: car length ~1.9 x Solar; crown ~1.5 shoes
 PROP_REF = {'umbrella': 'walk-a', 'closing': 'walk-a', 'clear': 'walk-a', 'broken': 'walk-a', 'jacket-haechan': 'walk-c'}
 PAD = ew.PAD
@@ -55,8 +59,8 @@ PAD = ew.PAD
 
 def src(stem):
     for s in ALIAS.get(stem, [stem]):
-        p = SRC / f'{s}.png'
-        if p.exists(): return p
+        p = ew.src_one(f'{s}.png')   # top of Equinox/ first, then its subfolders (Kat files them away; old* skipped)
+        if p: return p
     return None
 
 
@@ -168,7 +172,7 @@ def well_ref():
 
 def people_sources():
     got = {}
-    for p in sorted(SRC.glob('eq-umb-*.png')):
+    for p in ew.src_files('eq-umb-*.png'):
         m = re.match(r'eq-umb-(solar|haechan|jungwon|minji|jihoon|hanni|hyein|yunjin)-([a-z-]+)$', p.stem)
         if m: got.setdefault(m.group(1), {})[m.group(2)] = p
     return got
@@ -265,7 +269,7 @@ def roof_width(who, kind):
 
 def cut_props_fx(idx, pv):
     props = idx.setdefault('props', {}); fx = idx.setdefault('fx', {})
-    for p in sorted(SRC.glob('eq-umb-prop-*.png')):
+    for p in ew.src_files('eq-umb-prop-*.png'):
         name = p.stem[len('eq-umb-prop-'):]
         ims, cx, cy, empty = as_drawn(p)
         for i, im in enumerate(ims): save(im, OUT / f'prop-{name}-{i}.webp')
@@ -276,7 +280,7 @@ def cut_props_fx(idx, pv):
         if empty: props[name]['empty'] = empty
         print(f'prop {name}: {ims[0].width}x{ims[0].height} c=({cx},{cy}) sc {sc} (cell-0 width {cw} vs the {ref} roof)')
         if pv: strip(Path(pv) / f'prop-{name}.png', ims, cx, cy, f'prop {name} sc {sc}')
-    for p in sorted(SRC.glob('eq-umb-fx-*.png')):
+    for p in ew.src_files('eq-umb-fx-*.png'):
         m = re.match(r'eq-umb-fx-([a-z]+)(?:-version(\d+))?$', p.stem)
         if not m: continue
         name, ver = m.group(1), m.group(2)

@@ -4,8 +4,8 @@ black-and-white head plates trimmed, and the big fighters' 3 x 2 sheets cut into
 moved, renamed or rewritten): the eq-bui-*, eq-bui2-* and eq-big-* PNGs in ~/Documents/UniverseHub-Images/Femc Mode Images/
 Equinox/ (the top first, then its subfolders: equinox-walk.py's src_files). Re-run any time; a missing source is skipped.
 
-  python3 tools/equinox-battle-ui.py [ui] [heads] [fighters] [pass] [fx] [WHO ...] [--preview DIR]
-        default: all five; naming fighters (solar haechan ...) re-cuts only them (the index keeps the others);
+  python3 tools/equinox-battle-ui.py [ui] [heads] [fighters] [pass] [fx] [allout] [WHO ...] [--preview DIR]
+        default: all six; naming fighters (solar haechan ...) re-cuts only them (the index keeps the others);
         --preview writes contact sheets of every piece and frame into DIR (frames over a red ground line)
 
 OUT  assets/femc/equinox/battle/art/revamp/
@@ -18,6 +18,11 @@ OUT  assets/femc/equinox/battle/art/revamp/
                                 upscale, saved at RES x the sheet's pixels (shown large)
        fx/<name>-<n>.webp       65D1 crit, 65D2 weak, 65D4 hit: cut like pass (same box for all six), the sheet's own pixels (small);
                                 65D3 ink: six separate stains, each trimmed to its own ink
+       allout/cloud-<n>.webp    69A brawl cloud (a 3 x 2 loop): cut like pass (one shared box), the sheet's own pixels
+       allout/glass-<n>.webp    69C midnight glass (3 x 2): the same; index.allout.glass.ring = [cx, cy, r] of frame 0's round
+                                glass as fractions of the frame (r of its width), so the page can lay it over the clock
+       allout/slash.webp        69B finish slash: kept on its whole 16:9 canvas (it runs corner to corner as drawn), haze cleared
+                                (art batch 218, Dec 2: index.allout = {cloud: {size, n, c}, glass: {size, n, c, ring}, slash: [w, h]})
        index.js                 window.EQX_REVAMP = { ui: {piece: [w, h]}, heads: {who: [w, h]}, fighters: {who: {canvas: [W, H],
                                   baseline: y (px from the top: the ground line), cx: the centre line x, fig: idle frame 0's
                                   head-to-heel px, sheets: {sheet: 6}, scale: {sheet: the size it was drawn at vs idle}}},
@@ -541,6 +546,30 @@ def cut_fx(index, pv):
     if pv: contact([(f'{w}-{n}', OUT / 'fx' / f'{w}-{n}.webp') for w in got for n in range(6)], pv / 'revamp-fx.png', 200)
 
 
+def cut_allout(index, pv):
+    """69A-C (art batch 218): the All-Out's brawl cloud, midnight glass and finish slash"""
+    got = {}
+    for name in ('cloud', 'glass'):
+        p = ew.src_one(f'eq-allout-{name}.png')
+        if not p: continue
+        a, frac = load(p)
+        size, cen, box, cells = cut_anim(p, a, OUT / 'allout', name)
+        got[name] = {'size': size, 'n': 6, 'c': cen}
+        if name == 'glass':
+            # frame 0 is the whole round glass: its ink box is the ring
+            g = np.asarray(Image.open(OUT / 'allout' / 'glass-0.webp'))[..., 3] > 40; ys, xs = np.nonzero(g); H, W = g.shape
+            r = ((xs.max() - xs.min()) + (ys.max() - ys.min())) / 4
+            got[name]['ring'] = [round((xs.max() + xs.min()) / 2 / W, 4), round((ys.max() + ys.min()) / 2 / H, 4), round(r / W, 4)]
+        print(f'  {p.name}: six frames {size[0]} x {size[1]} (haze {frac * 100:.1f}%)')
+    p = ew.src_one('eq-allout-slash.png')
+    if p:
+        a, frac = load(p); a[a[..., 3] <= 8, 3] = 0
+        save(a, OUT / 'allout' / 'slash.webp'); got['slash'] = [a.shape[1], a.shape[0]]
+        print(f'  {p.name}: whole canvas {a.shape[1]} x {a.shape[0]} (haze {frac * 100:.1f}%)')
+    index['allout'] = got
+    if pv: contact([(f'{w}-{n}', OUT / 'allout' / f'{w}-{n}.webp') for w in ('cloud', 'glass') if w in got for n in range(6)], pv / 'revamp-allout.png', 200)
+
+
 def contact(items, path, th, ground=None):
     if not items: return
     ims = [(n, Image.open(p).convert('RGBA')) for n, p in items]
@@ -567,7 +596,7 @@ def main():
     if '--preview' in a: i = a.index('--preview'); pv = Path(a[i + 1]); del a[i:i + 2]; pv.mkdir(parents=True, exist_ok=True)
     only = [x for x in a if x in FIGHTERS]; a = [x for x in a if x not in FIGHTERS]
     if only and 'fighters' not in a: a.append('fighters')
-    what = a or ['ui', 'heads', 'fighters', 'pass', 'fx']
+    what = a or ['ui', 'heads', 'fighters', 'pass', 'fx', 'allout']
     idx_path = OUT / 'index.js'
     index = ew.read_js(idx_path, 'EQX_REVAMP') if idx_path.exists() else {}
     if 'ui' in what: print('UI'); cut_ui(index, pv)
@@ -575,6 +604,7 @@ def main():
     if 'fighters' in what: print('Fighters'); cut_fighters(index, pv, only or None)
     if 'pass' in what: print('Pass it on'); cut_pass(index, pv)
     if 'fx' in what: print('Damage effects'); cut_fx(index, pv)
+    if 'allout' in what: print('All-Out'); cut_allout(index, pv)
     index['v'] = REV
     OUT.mkdir(parents=True, exist_ok=True)
     idx_path.write_text('// Equinox battle revamp art (EQUINOX-ART-TODO 64 / 65), written by tools/equinox-battle-ui.py: do not edit by hand.\n'
