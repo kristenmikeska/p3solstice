@@ -71212,6 +71212,508 @@
     "assets/femc/equinox/battle/art/revamp/fx/hit-5.webp": "c3420f73f2813dc2a607de4f01d3d6e1d54fc93181633db7666280de465c52de"
    },
    "placement": "Equinox art 65D; equinox-battle-ui.py fx; demos 150, 161 (batch 216, Dec 1 2026)"
+  },
+  {
+   "batch": 217,
+   "source": "Equinox/eq-sit-lantern-aigis.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "2f5ad8a79ac2190ad7a84759854cbb8b637e1e16f731972f24950ff743767c6a",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/saferoom/sit/aigis-lantern.webp",
+   "outputs": {
+    "assets/femc/equinox/art/saferoom/sit/aigis-lantern.webp": "948f5bee9b5c2b29e049be0b099c52500ee8bfd8123f0b47dfec59643c334ce6"
+   }
+  },
+  {
+   "batch": 217,
+   "source": "Equinox/eq-sit-lantern-koromaru.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "94163e4737e0e15cdd7bf6e2e03c7ca09363a8a91012e734c9f06eac854e772c",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/saferoom/sit/koromaru-lantern.webp",
+   "outputs": {
+    "assets/femc/equinox/art/saferoom/sit/koromaru-lantern.webp": "0ec44bdac958b11f59f98a4e78dd6dd28561c1faf41ca69bc3fb1e9783988f1d"
+   }
+  },
+  {
+   "batch": 217,
+   "source": "Equinox/eq-sit-lantern-shinjiro.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "cde940bb36c7f94b2dbe126f0f6ec7a76cd25b46f8fc30c7b82a7ffd82fb76ec",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/saferoom/sit/shinjiro-lantern.webp",
+   "outputs": {
+    "assets/femc/equinox/art/saferoom/sit/shinjiro-lantern.webp": "fa9c717bd8a785a088aebe286a8010696b5def0326a43a6d5bdaedee3e44665e"
+   }
+  },
+  {
+   "batch": 217,
+   "source": "Equinox/eq-sit-wall-aigis.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "dd8511cf2ad525cdca3ff87c6f26181fae3a5ae72a45f09b20f4c4c6e91586bd",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/saferoom/sit/aigis-wall.webp",
+   "outputs": {
+    "assets/femc/equinox/art/saferoom/sit/aigis-wall.webp": "38f9238119502f619d1d166e58dedd99d8311c260ff393ef5ac0ee584a3ef2f8"
+   }
+  },
+  {
+   "batch": 217,
+   "source": "Equinox/eq-sit-wall-koromaru.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "a1b9c07fd49daff7e185f08f9fb2e81ca21ddf493b005044084aba665786ec7e",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/saferoom/sit/koromaru-wall.webp",
+   "outputs": {
+    "assets/femc/equinox/art/saferoom/sit/koromaru-wall.webp": "63ec02dfed49ab245bd79d7e76dd33f8ba3bb2411508a805be65b8a3918ab691"
+   }
+  },
+  {
+   "batch": 217,
+   "source": "Equinox/eq-sit-wall-shinjiro.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "ef93380ab9e3fb4e4c36d15ccba16d39af1e27e9c0d77dcff611faa2f95fb229",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/saferoom/sit/shinjiro-wall.webp",
+   "outputs": {
+    "assets/femc/equinox/art/saferoom/sit/shinjiro-wall.webp": "db269348c7dbb97ef53562b21a3c12c9c9cba00d232eebda2b6a93ba6e676375"
+   }
+  },
+  {
+   "batch": 217,
+   "source": "Equinox/eq-turn-jihoon.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "446692dae1401b2fe3cb3194fa18f02a34d6ab0efbc4d576730b519d9fe114ab",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/jihoon-turn-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/walk/jihoon-turn-0.webp": "18ecb3512a794f2ff721d5ff5d35cd69bea033919183fadd316a5ea3b03a0013",
+    "assets/femc/equinox/art/walk/jihoon-turn-1.webp": "f64125abb4beb284631ee6ad8c0f4937a5ef3bfb1475c4ef2112afa28ef748eb",
+    "assets/femc/equinox/art/walk/jihoon-turn-2.webp": "12df3ff433359cacbb509447e72eecf132e42babcad5ef4c4705b79e31fec51a",
+    "assets/femc/equinox/art/walk/jihoon-turn-3.webp": "bdb048084d63cd8a04d01911416b61d05efd6be7197d52ee444ce634d187c1f5",
+    "assets/femc/equinox/art/walk/jihoon-turn-4.webp": "34fffe994bcf1005d9cc964520b600947596e1de6a130b9e15c36d40772a54d1",
+    "assets/femc/equinox/art/walk/jihoon-turn-5.webp": "2d1f5ada95ed694da79e28da238836afeec62dfb6607e9b2ef584b91ae120697"
+   }
+  },
+  {
+   "batch": 217,
+   "source": "Equinox/eq-startle-jihoon.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "85a68ebc45b6c5a83a4b44daf7be59f543dda6ef7414167eda6da603b056a1ef",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/jihoon-startle-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/walk/jihoon-startle-0.webp": "465eea44d81d03ad7c8cf82030b5b4048a2189e6cba34604cf2f03126cd23486",
+    "assets/femc/equinox/art/walk/jihoon-startle-1.webp": "84a62a58781f661333a71c78a6fa9227770f426a2412f97765cea493ef88ec3a",
+    "assets/femc/equinox/art/walk/jihoon-startle-2.webp": "7708dce64534ac470ed88be7015709cadb2ce41a247c2f3a86eec854e296b451",
+    "assets/femc/equinox/art/walk/jihoon-startle-3.webp": "1ac7e35fe52407c24496538016547f23273c26b216c7992443e86d62a7cc3193",
+    "assets/femc/equinox/art/walk/jihoon-startle-4.webp": "5eed7d07a6cebacfb4778819457b0be07216c3c34e37f0d618e4a487758e6032",
+    "assets/femc/equinox/art/walk/jihoon-startle-5.webp": "74251faf3ff0482e5bf178fc40b4d04772dddd3cd7c4bebc1542958467033b12"
+   }
+  },
+  {
+   "batch": 217,
+   "source": "Equinox/eq-phone-minji.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "b2466d14ed771910b3b48fc47476e7ccb78ce8ebf95e61a507fb3e8590df5fe9",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/minji-phone-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/walk/minji-phone-0.webp": "b1b4a1c121d85e097a34b75778bfd47d047d623f09692e44dd69dade093f3061",
+    "assets/femc/equinox/art/walk/minji-phone-1.webp": "44baed2937c6d0fb9f3a4450c6bc51c06c9d7de34a4cb41ada86b2d9c5a386c0",
+    "assets/femc/equinox/art/walk/minji-phone-2.webp": "7b807fb086e2ce9c660a07bdaa9e7684362ee5e96373a220d3e0a42da6d52128",
+    "assets/femc/equinox/art/walk/minji-phone-3.webp": "be681948fb84a3273035a603c11d0743a57b7daaf07563d6b6a08365fbc492f5",
+    "assets/femc/equinox/art/walk/minji-phone-4.webp": "715e9e07351fa1f0900cc92e24f62608ad5a34fba7c7a4bb8a2413e211eab2b7",
+    "assets/femc/equinox/art/walk/minji-phone-5.webp": "c23fc3540a78f1f18d59ccfabc2ae0f58849ecde51a69ab539fad864c8b8a59e"
+   }
+  },
+  {
+   "batch": 217,
+   "source": "Equinox/eq-phone-yunjin.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "aaf129f90e36fca7e77794551abfa88a78a7f2dc066547d533f8a22793e73c37",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/yunjin-phone-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/walk/yunjin-phone-0.webp": "d96468e12996d4610b6638ad6e3094feeb4434ff33523b2f303d6512bfdf5b5e",
+    "assets/femc/equinox/art/walk/yunjin-phone-1.webp": "0849b3b30c51fdf19bf2b3018d726b45bd8029d78c1ae49c3b9ead43ac219e4b",
+    "assets/femc/equinox/art/walk/yunjin-phone-2.webp": "5228eff6e6eea4cdf36cfa1cab2723b668e47d9ad207cd742739e764693f9401",
+    "assets/femc/equinox/art/walk/yunjin-phone-3.webp": "2c1ea1f9c152a131ade16f304197abeb04f8ce683ac21539d9d1b2c94ce74ce1",
+    "assets/femc/equinox/art/walk/yunjin-phone-4.webp": "8c8c203bbf9c251d251be8fa1933b84ffaf84259ea102008a088a3e068bdee4f",
+    "assets/femc/equinox/art/walk/yunjin-phone-5.webp": "67217ed4d9e42f1f394ba1ce7a051c37dd8ba2924290e340176b346b1d0853da"
+   }
+  },
+  {
+   "batch": 217,
+   "source": "Equinox/eq-phone-hyein.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "7043415a67b70d3ec6324729ecdd9062a8bc26155869a96b9d8874036c83d94d",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/hyein-phone-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/walk/hyein-phone-0.webp": "8fb72ee75d94fb21da470b6c4cac50c96a8d5758fbc3b8d019a9f7ade2c5e157",
+    "assets/femc/equinox/art/walk/hyein-phone-1.webp": "e384a4de30a917878e01786d597abae60b38ff3cb4b3bc57275b8bce3d86550a",
+    "assets/femc/equinox/art/walk/hyein-phone-2.webp": "0efa9555d5f508499964bbd773b72f0905a6029a72ad220940226d452427aa3f",
+    "assets/femc/equinox/art/walk/hyein-phone-3.webp": "847997edd38751aacabd150779a6d67a04cff8280799cce8f53efa82415066b1",
+    "assets/femc/equinox/art/walk/hyein-phone-4.webp": "47a0d817a2eb5e904a08c02f677abec78c5e717a24fc81e0ae00ceba09da95f9",
+    "assets/femc/equinox/art/walk/hyein-phone-5.webp": "9fbfbc8bb882d729ecf9cdb56d03b16c5f7eca8934470eb5121a6556a0d209cf"
+   }
+  },
+  {
+   "batch": 217,
+   "source": "Equinox/eq-phone-jihoon.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "8519b4f789bda98c58c3ca911c222ff7bd3a8c9bda1bccbff3b19887931518db",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/jihoon-phone-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/walk/jihoon-phone-0.webp": "8946000441b4bae6b160429bafe77fa9ddb069d1c005ff83455101759f4ca7b3",
+    "assets/femc/equinox/art/walk/jihoon-phone-1.webp": "4d238f8fcbf95532b7e3548421c5cc4aaeda0d4ffafec8c6e32143d507a3fd9c",
+    "assets/femc/equinox/art/walk/jihoon-phone-2.webp": "d20ba0de22b918a045ed3217a584403e72bb834dcf488fc1777dc8f47d34c18e",
+    "assets/femc/equinox/art/walk/jihoon-phone-3.webp": "f3b4b88e0793e78412c182722aefd6eece2f54e04c660e0c5e316ae715ff9b8e",
+    "assets/femc/equinox/art/walk/jihoon-phone-4.webp": "b505cd8c9f3a026686b3d269800b83547a52cd3fe25dc743fd9c0bd8b2689ac2",
+    "assets/femc/equinox/art/walk/jihoon-phone-5.webp": "cf7f4e831b0b49e6ba2ce58499548ce49cfbed8d2827d18bb2d61fb6596d0dae"
+   }
+  },
+  {
+   "batch": 217,
+   "source": "Equinox/eq-phone-hanni.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "dde87abb38e4aa060bdc72ab659022a24be72956d54f55a2a51b2244bc942144",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/hanni-phone-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/walk/hanni-phone-0.webp": "6fb33ffc82edf198b665f87efe0675fa1b9daba8f9fe2410d9240675a4348500",
+    "assets/femc/equinox/art/walk/hanni-phone-1.webp": "1fe43ddbc3c322768f7910e23b6076a9177876a66cce5372b7a472778884c12c",
+    "assets/femc/equinox/art/walk/hanni-phone-2.webp": "3fdb3afcbe2275090e3f7ccfded9088216abc7eb2cf6eb1974e36486f6e9c75f",
+    "assets/femc/equinox/art/walk/hanni-phone-3.webp": "6834955db91e190a8d1301ea92c25cd9a3281243453caf3984957ccafd678ba1",
+    "assets/femc/equinox/art/walk/hanni-phone-4.webp": "9e92c67beaa53619d49840503587947d7b48f6ab49696df5e15218b520da683b",
+    "assets/femc/equinox/art/walk/hanni-phone-5.webp": "00f20198bdecd7eba483c27435d84c66ef2269235b734c8e4ae4c49b4631dd96"
+   }
+  },
+  {
+   "batch": 217,
+   "source": "Equinox/eq-umb-jungwon-walk-a.png",
+   "size": [
+    1610,
+    977
+   ],
+   "sha256": "d4173f4bda19aab77d8d72b4bc60007290c8c11278342f9a6cd2922f59af17ae",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/umbrella/jungwon-walk-a-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/jungwon-walk-a-0.webp": "51a8ecf402b8b87226dc4ea4d6d079209469561ecb89ce28ba489869e0dba941",
+    "assets/femc/equinox/art/umbrella/jungwon-walk-a-1.webp": "d2f7871f01aba69ce4a8da2dfe1a6cb8f9c7d5ef8540646ca1f225861b648d7b",
+    "assets/femc/equinox/art/umbrella/jungwon-walk-a-2.webp": "e31f425f1e337af8c93cdf2de50e600f2d9c886480e0f117c4a2ef87a6aa3d19",
+    "assets/femc/equinox/art/umbrella/jungwon-walk-a-3.webp": "72645e5eccbf13ee1f79f24ab1a91f4bf2fc6ce7a1b720a763f9fc3c509048bb",
+    "assets/femc/equinox/art/umbrella/jungwon-walk-a-4.webp": "260d624831fb3d37e912a29f46b044177a50492b6f6439bb838b38c4a7c8524a",
+    "assets/femc/equinox/art/umbrella/jungwon-walk-a-5.webp": "e1bf683b61d0199a43c686b70c552fbc82a6f95f0df88b8868afa07667779c5f"
+   }
+  },
+  {
+   "batch": 217,
+   "source": "Equinox/eq-umb-minji-walk-a.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "be42a14ce11e59f8e86f254865889e9e7cc5ca19a412c15796e5ebbeebb200ac",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/umbrella/minji-walk-a-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/minji-walk-a-0.webp": "0448c4320d89294d9390421a4bb049e8e50d6a18858c7b59941c55547bdf1c71",
+    "assets/femc/equinox/art/umbrella/minji-walk-a-1.webp": "31c55ac9d9218111ea59f6f12611dcce45248dfee9ecbaf0b9e19167ee934a03",
+    "assets/femc/equinox/art/umbrella/minji-walk-a-2.webp": "53eae0acb936727fcee2f6ad8fe970b76dacb8ce585964936e3cdffeeaf2226a",
+    "assets/femc/equinox/art/umbrella/minji-walk-a-3.webp": "ed816b881a512857f51f8d188f73f3f2a4f5952f4a53ba10bf839925d71fd069",
+    "assets/femc/equinox/art/umbrella/minji-walk-a-4.webp": "83084db1656599fed4daadd718bdb138e557e3c8e1b8bcaba07b96813ade5fc0",
+    "assets/femc/equinox/art/umbrella/minji-walk-a-5.webp": "ff1565c34fad991d9d7cb0df0e3a09a38f4b3c324cd8d0318d8b8f6cddad1209"
+   }
+  },
+  {
+   "batch": 217,
+   "source": "Equinox/eq-umb-minji-walk-close.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "8e8ccbcfc40cbd793add2de0973c89bd06ed4a2898eacfdfa8a1bf1070a5c541",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/umbrella/minji-walk-close-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/minji-walk-close-0.webp": "9175fd4fabd7b217fcda63a316c041f2521bbccadc1bfef12f1703f3f517a99d",
+    "assets/femc/equinox/art/umbrella/minji-walk-close-1.webp": "0597d4e5fc3c0460332d79d3a489acb2fa2ff1c8bebf39e252ee8680eb35131a",
+    "assets/femc/equinox/art/umbrella/minji-walk-close-2.webp": "d8e2b6e9b3504e334a8a6ab8489702a7bdbf92b07778c0ef0ea0f297bcad2a20",
+    "assets/femc/equinox/art/umbrella/minji-walk-close-3.webp": "fa929fe1f3bd3de20f56c22bfb7c274cb8f311f1635fea70026b0d3819c06041",
+    "assets/femc/equinox/art/umbrella/minji-walk-close-4.webp": "484fce79493aef18a32c26da4e4780945466b1e17971e1d144f1a065c53c2029",
+    "assets/femc/equinox/art/umbrella/minji-walk-close-5.webp": "bc85a5b1dcb56cf998696f4c265fbac84dd987611527cc28b2dbbb5706a1bf48"
+   }
+  },
+  {
+   "batch": 217,
+   "source": "Equinox/eq-umb-hyein-walk-a.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "370b76c0fa3a783434f2f69f6a3785997fb8a262dc4ec05b75def06ecf2a891d",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/umbrella/hyein-walk-a-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/hyein-walk-a-0.webp": "dcc491fd19161f4dca4f969576ea9e7dee4a1a6d6f68b7ef772a54abb0e258f6",
+    "assets/femc/equinox/art/umbrella/hyein-walk-a-1.webp": "c0012a9167029ce00421ec0888330982c33dc73b1f2c3890747c5af783d4c70c",
+    "assets/femc/equinox/art/umbrella/hyein-walk-a-2.webp": "f7e4e3fd579635775cab32ffdecf58cb68789dc0d201b78820cb489c4d52c38e",
+    "assets/femc/equinox/art/umbrella/hyein-walk-a-3.webp": "84ae398d08276a3aa98747bef280131c7489d5fe4bd452478c41f80392f5d44d",
+    "assets/femc/equinox/art/umbrella/hyein-walk-a-4.webp": "107b535a8941d41719e58ae7ce4d806687e74f673074fa3dc5328a0f4170bb3f",
+    "assets/femc/equinox/art/umbrella/hyein-walk-a-5.webp": "d61a47676dac29ca25fb74e56f675c85453309e9358a50609e49933caa51b845"
+   }
+  },
+  {
+   "batch": 217,
+   "source": "Equinox/eq-umb-jihoon-walk-a.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "e8f7f08d7e1527ddf13c3a0adb75e87aa54999d61c0c2b04c78a32ab8a40a142",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/umbrella/jihoon-walk-a-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/jihoon-walk-a-0.webp": "37040b4ed398568f24beb04ca092fa143fd83c2923714766cdc4d68f76d23073",
+    "assets/femc/equinox/art/umbrella/jihoon-walk-a-1.webp": "584dd26f2eba78568c17325efc91573d13bc9583e953dec7680128f2ba1c4451",
+    "assets/femc/equinox/art/umbrella/jihoon-walk-a-2.webp": "30abd9d33085ec26d734b5a79c456b73073c3f9b61b558c7cb1238788bf52169",
+    "assets/femc/equinox/art/umbrella/jihoon-walk-a-3.webp": "001f6b9aed1cb77eea56272a0c40cffe497ac60557e8ee67689f004f6090599f",
+    "assets/femc/equinox/art/umbrella/jihoon-walk-a-4.webp": "e860471d3bde924caabfbb9ec4ebbc73728378ab01b6fc9782c98b7bed4d6018",
+    "assets/femc/equinox/art/umbrella/jihoon-walk-a-5.webp": "bab6dcfba001976e1ab2a79a9bfa811ff93030d26b088695d84fec78f9c3583c"
+   }
+  },
+  {
+   "batch": 217,
+   "source": "Equinox/eq-umb-hanni-walk-a.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "b95e48defd8261ee9c84dfc1047af4df81179442f5a2cd0ffe93a1ddacc714e6",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/umbrella/hanni-walk-a-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/hanni-walk-a-0.webp": "cc203d21f53505dc967768939a8c4e120416fbdfb8c8bb8899c3be59dc56542f",
+    "assets/femc/equinox/art/umbrella/hanni-walk-a-1.webp": "70f3e7f1ace7035ffd83278910d8a927f2ffc127e15070ca036e2d4ebbdaa1d6",
+    "assets/femc/equinox/art/umbrella/hanni-walk-a-2.webp": "6e91162a35b1fa3e52ed0eceb70e894e33870632687e8b4426ca351d1c1f0dff",
+    "assets/femc/equinox/art/umbrella/hanni-walk-a-3.webp": "d139103f96636943f02585a45d5502536d96fa108d623250b9b32c67f2d5b6f8",
+    "assets/femc/equinox/art/umbrella/hanni-walk-a-4.webp": "d0bd903b6d0c5cc5b6198e0a086345f092da8afea8685710fe4fa935f3b78633",
+    "assets/femc/equinox/art/umbrella/hanni-walk-a-5.webp": "73c768c2ef0fbdddef98b234e41299a6c570737af0a048167aca1d465793af64"
+   }
+  },
+  {
+   "batch": 217,
+   "source": "Equinox/eq-umb-jungwon-walk-close.png",
+   "size": [
+    1609,
+    977
+   ],
+   "sha256": "7eca1d46151581bef5cfbfc7ddd2c8bc400a9d626eb4ae4593f327017442a4fc",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/umbrella/jungwon-walk-close-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/jungwon-walk-close-0.webp": "74fca115ede89d92d58e818ce4facaf21b6d1a8f3894b91ecce7ba6fbbe3ebfd",
+    "assets/femc/equinox/art/umbrella/jungwon-walk-close-1.webp": "492c41d80a83622966ab7a20ec48165f323563730c68d5b67840b30cbfc22704",
+    "assets/femc/equinox/art/umbrella/jungwon-walk-close-2.webp": "07157161c680795aba386c991832234d9830d1a36c8eaa04044d8c58ecf310db",
+    "assets/femc/equinox/art/umbrella/jungwon-walk-close-3.webp": "997821febdbe7e5fc4deff8c97a174147a968c57e1e0086522bc37eb517af709",
+    "assets/femc/equinox/art/umbrella/jungwon-walk-close-4.webp": "2fdf71aaea203fea2387bc60cfc8511bbde01622eeb0e0fce946dd24c0a89fa2",
+    "assets/femc/equinox/art/umbrella/jungwon-walk-close-5.webp": "00c3b7098e2f6ecc5f7ad58bdd596d2546b39565b456099a4eefecbb4fbfc8c8"
+   }
+  },
+  {
+   "batch": 217,
+   "source": "Equinox/eq-umb-minji-walk-b.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "5fed5a674b14bf757e2058ad4b2b189b2252c4f9d1a75c845277faf36136e59c",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/umbrella/minji-walk-b-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/minji-walk-b-0.webp": "921ddd2044bca9d48c5500fefaf89511ac99df8f85deac2a62e8d44ae90265e5",
+    "assets/femc/equinox/art/umbrella/minji-walk-b-1.webp": "27e180a2a51da3f6dc1eac7752fbcac5612542872bf2a4453e352f4bc4b20b17",
+    "assets/femc/equinox/art/umbrella/minji-walk-b-2.webp": "9f9e9c8e6ce4d4aaadf61378e7748923ab591e67000f83925789e77d0b097dba",
+    "assets/femc/equinox/art/umbrella/minji-walk-b-3.webp": "285c5ff74fddcff34091438eb72c6be2e31e9fa8b9bdca2203437d43a2cad3a5",
+    "assets/femc/equinox/art/umbrella/minji-walk-b-4.webp": "4a6dcd2f8daec4bd9969b24f66c47a96b25cb4bd35a4a02373f969feadac91bb",
+    "assets/femc/equinox/art/umbrella/minji-walk-b-5.webp": "086a6f0817dd61f44d16ea4c62d6a5d0a07f7095eff1506e915d7768cb2c8cd1"
+   }
+  },
+  {
+   "batch": 217,
+   "source": "Equinox/eq-umb-hyein-walk-b.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "90ddbd033dff4af26c38656124f69eeee0af5aa2e56e615bfe0f3ecfbdeaf421",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/umbrella/hyein-walk-b-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/hyein-walk-b-0.webp": "99c7563806f7e3a1e0fbeb33a97f4194e4ca3cfbfa3caf40f035ca7fb9752d40",
+    "assets/femc/equinox/art/umbrella/hyein-walk-b-1.webp": "044544ccc872dc0616b4ae6b87fa89761330103f22d24d47abf21f20a405b393",
+    "assets/femc/equinox/art/umbrella/hyein-walk-b-2.webp": "d73729ef1e454c1a74eec136799bf67dd969006a664ff3adae52901d24b4060f",
+    "assets/femc/equinox/art/umbrella/hyein-walk-b-3.webp": "e1068c2f23db90c560b63627b9db794724a2e0bab4c32dc464027a3872fce1f7",
+    "assets/femc/equinox/art/umbrella/hyein-walk-b-4.webp": "cb7721992229e65edaea4c81ee35f0079ed3a6a24c555c46a840ad046511bb62",
+    "assets/femc/equinox/art/umbrella/hyein-walk-b-5.webp": "372b818a25ae907a2afb3666e4fe2d5b0f65881c633b80557ec33995d3746dfe"
+   }
+  },
+  {
+   "batch": 217,
+   "source": "Equinox/eq-umb-jungwon-walk-b.png",
+   "size": [
+    1609,
+    977
+   ],
+   "sha256": "411a127880011435b905a0bbed83c04cf7ad9c7e3f70e29dc831d9ae00d59d25",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/umbrella/jungwon-walk-b-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/jungwon-walk-b-0.webp": "2105e9e4a74bb2c51a67ca69ff6e5bfe8038a009db2ba74d7760e5fe192fb787",
+    "assets/femc/equinox/art/umbrella/jungwon-walk-b-1.webp": "a5193cb10addc80388f6d068a3c70a2de37fc28259f1e42eaaa0f64a329c443b",
+    "assets/femc/equinox/art/umbrella/jungwon-walk-b-2.webp": "4fb1a5695cc387cb90129c0c9179eb7829f2adc62545889e78857b1bbf646268",
+    "assets/femc/equinox/art/umbrella/jungwon-walk-b-3.webp": "35c635810b6e3598080f648562847368f8812e6b8ae4123409f61b6fecdee7e4",
+    "assets/femc/equinox/art/umbrella/jungwon-walk-b-4.webp": "c01f330e296511c163893b8045aeb8efc3c761be4acf89e9a29432f2b2dd8fca",
+    "assets/femc/equinox/art/umbrella/jungwon-walk-b-5.webp": "8c5f24703a4ca7918e5d548561908357045641c5c0d025e16f2813cdba3e7e6f"
+   }
+  },
+  {
+   "batch": 217,
+   "source": "Equinox/eq-umb-minji-walk-c.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "124007274888f5f52952bbb8824ecf93fab317fe88e94fdc363ada2a5c40fca8",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/umbrella/minji-walk-c-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/minji-walk-c-0.webp": "3649490a5bc210bad191fa7e24dcea659764c8ee9aca6a53966627204895d859",
+    "assets/femc/equinox/art/umbrella/minji-walk-c-1.webp": "19219b5cf5f40c7aeaa1f695bcb6e4b1a59da99a6e054e94e04d3e6db099087c",
+    "assets/femc/equinox/art/umbrella/minji-walk-c-2.webp": "2e44166b5a482a6c57513fc49cacf2bdf5c57e33255a0ecfbf8eb4ea1c65bc7e",
+    "assets/femc/equinox/art/umbrella/minji-walk-c-3.webp": "c09ebea228c8abdad1fc486f8bb0cab4b71355be2b8ab168c3c67fb44704747d",
+    "assets/femc/equinox/art/umbrella/minji-walk-c-4.webp": "23d2227f66bfc562a86c3d968d073691c219c54a9c40d44488b90351813b338e",
+    "assets/femc/equinox/art/umbrella/minji-walk-c-5.webp": "debce1aca0885b206f6518f39e3b84b1383a785444c89d9c7f5d791a1e81b307"
+   }
+  },
+  {
+   "batch": 217,
+   "source": "Equinox/eq-umb-hanni-walk-b.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "066aa511fde0a46eb3e3ea6d4c679b69ae223a96affaad0fae585b1400f6495a",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/umbrella/hanni-walk-b-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/hanni-walk-b-0.webp": "b1c75535a0dd036ebfa34daa6afb9a99fdf00534fa819f092477d92af3a027d6",
+    "assets/femc/equinox/art/umbrella/hanni-walk-b-1.webp": "bfb5afca0d4a452069bc38c845a1ef7b019538f6bbe793a89ada0971bb24e2e7",
+    "assets/femc/equinox/art/umbrella/hanni-walk-b-2.webp": "4919e2899edccb55b8c5a3d6abf056c6e76ff6013b272e446acec6add29ea874",
+    "assets/femc/equinox/art/umbrella/hanni-walk-b-3.webp": "c3de1cbcf3f6f7b3b304fc2aad62f94f65edfd03628f9882ecbc102f88454e3b",
+    "assets/femc/equinox/art/umbrella/hanni-walk-b-4.webp": "0cf579e510834655383aa17f032f077e334d3a0fab9c24fa6a6092d4c8bc945a",
+    "assets/femc/equinox/art/umbrella/hanni-walk-b-5.webp": "4105e341075656fbceb9c723cee59d0d4aa89ae75b2548ae5f01f687275a7ffa"
+   }
+  },
+  {
+   "batch": 217,
+   "source": "Equinox/eq-umb-jihoon-walk-close.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "973f5dad473d9d42b5455734381cfd0634618d45f8e21becf05cecf8fc250762",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/umbrella/jihoon-walk-close-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/jihoon-walk-close-0.webp": "6f20dc49562cea32e88f078e6aa8ecc0621a5cea1a67ff7407bc367835baa0bf",
+    "assets/femc/equinox/art/umbrella/jihoon-walk-close-1.webp": "287304ce55a6073ed3e022e592c65603ebaa164da39057252b7b8f86ea157baa",
+    "assets/femc/equinox/art/umbrella/jihoon-walk-close-2.webp": "d574eb941fa19e429392886c8ef977b7154b1075465dcaadaacfd03262875f52",
+    "assets/femc/equinox/art/umbrella/jihoon-walk-close-3.webp": "712a0c43118632dd08449008e13827c9153bc0e979a3d51fe668bffb6c47ccd8",
+    "assets/femc/equinox/art/umbrella/jihoon-walk-close-4.webp": "f6dda1ff063f455a0e1f6334c7f27e817392002ffd21f45f2580e46fae518075",
+    "assets/femc/equinox/art/umbrella/jihoon-walk-close-5.webp": "d4779a25ce4d3b8320e4a48d482cfac947a794f266d37cefbc5d7ee8963a8b9b"
+   }
+  },
+  {
+   "batch": 217,
+   "source": "Equinox/eq-umb-jungwon-walk-c.png",
+   "size": [
+    1609,
+    977
+   ],
+   "sha256": "d609da7d56d5a0da1327b09951f3b9a3b47542e51113122c341cd10563376fe5",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/umbrella/jungwon-walk-c-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/jungwon-walk-c-0.webp": "3295bced1e69c0a17d558ff2a42d5f575b945cf35b606b72f4cb42d2295bc3c8",
+    "assets/femc/equinox/art/umbrella/jungwon-walk-c-1.webp": "f5406b8cce7c35857929313505e1ce4e1b497085e61fc3f8859da88476595bbb",
+    "assets/femc/equinox/art/umbrella/jungwon-walk-c-2.webp": "31a3d0e1a5201bfb3076273a2497c4a02d95e058f25fcfd50e0386649f161b24",
+    "assets/femc/equinox/art/umbrella/jungwon-walk-c-3.webp": "43d69bb7b4235b4d6e3da6ef30b7fb172e7318324b7f737383c89dd8e17a4413",
+    "assets/femc/equinox/art/umbrella/jungwon-walk-c-4.webp": "aed56f8899e8b82f653f9601f24df3f64ea268d9424604afab8baed95ccf64cc",
+    "assets/femc/equinox/art/umbrella/jungwon-walk-c-5.webp": "14a3cd425ef7227d8f49fde7487394798206e4c90f5590d1208d9575f429b992"
+   }
+  },
+  {
+   "batch": 217,
+   "source": "Equinox/eq-umb-jungwon-stand.png",
+   "size": [
+    1609,
+    977
+   ],
+   "sha256": "fd3a059ca5447bb25ed7dd832c1d30d6740cae5888b9583bcfc1b28e38b435db",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/umbrella/jungwon-stand-0.webp",
+   "outputs": {
+    "assets/femc/equinox/art/umbrella/jungwon-stand-0.webp": "ec72ae4eeaec28a9210090f1f44b65ba233ca56b6e26edd93b2382d56f47ca54",
+    "assets/femc/equinox/art/umbrella/jungwon-stand-1.webp": "2adab7312d4adc241ba7a26c716145fb3f01fa51ba5755cfb14fa69cbb8ab860",
+    "assets/femc/equinox/art/umbrella/jungwon-stand-2.webp": "96d02016936cecd14ccab87dd59ef5d952473cf77fc94a2d8428383c54b91c32",
+    "assets/femc/equinox/art/umbrella/jungwon-stand-3.webp": "65aaba52eaf403c4f34c92c62f0fe7040791daab96e7565d19604911566877ef",
+    "assets/femc/equinox/art/umbrella/jungwon-stand-4.webp": "e964c97790136a20ef3ea08f2fede1c6fab426ea2866569883d322cd7e3cf41d",
+    "assets/femc/equinox/art/umbrella/jungwon-stand-5.webp": "0a5d3fc36a025e1c9669081f4f0cb82686c318f968643c657a2d5b9edf45cdce"
+   }
   }
  ],
  "batch1Validation": {

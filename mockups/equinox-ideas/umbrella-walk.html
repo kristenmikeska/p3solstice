@@ -94,7 +94,7 @@
     <button type="button" id="bOpen">Open the umbrella</button><button type="button" id="bPhone">Check phone</button>
     <button type="button" id="bGust">Gust</button><button type="button" id="bNext">Next</button><button type="button" id="bReset">Start over</button></div>
   <div class="ctrl" id="cWho"><span class="lbl">Who</span>
-    <button type="button" data-who="pair" aria-pressed="true">With Haechan</button><button type="button" data-who="alone" aria-pressed="false">Solar alone</button></div>
+    <button type="button" data-who="pair" data-p="haechan" aria-pressed="true">With Haechan</button><button type="button" data-who="pair" data-p="jungwon" aria-pressed="false">Jungwon</button><button type="button" data-who="pair" data-p="minji" aria-pressed="false">Minji</button><button type="button" data-who="pair" data-p="jihoon" aria-pressed="false">Jihoon</button><button type="button" data-who="pair" data-p="hanni" aria-pressed="false">Hanni</button><button type="button" data-who="pair" data-p="hyein" aria-pressed="false">Hyein</button><button type="button" data-who="alone" aria-pressed="false">Solar alone</button></div>
   <div class="ctrl" id="cHold"><span class="lbl">Who holds it</span>
     <button type="button" data-hold="A" aria-pressed="true">A · He does</button><button type="button" data-hold="B" aria-pressed="false">B · You do</button><button type="button" data-hold="C" aria-pressed="false">C · His jacket</button></div>
   <div class="ctrl" id="cFar"><span class="lbl">Street</span>
@@ -126,7 +126,7 @@
     <p class="art">Files: assets/femc/equinox/art/umbrella/ (cut by tools/equinox-umbrella.py; index.js = window.EQX_UMBRELLA). People are cut at the Well walk's scale and drawn like walk.js: ground line 82% down, Solar 38% of the stage height.</p>
   </div>
 </section>
-<script src="../../assets/femc/equinox/art/umbrella/index.js?v=1"></script>
+<script src="../../assets/femc/equinox/art/umbrella/index.js?v=2"></script>
 <script>
 (function () {
   'use strict';
@@ -204,15 +204,18 @@
     var f = ch.querySelector('button'); if (f) setTimeout(function () { f.focus(); }, 50);
   }
 
+  /* ── Who walks with her (Dec 2: the new pairs; anything a partner has no sheet for falls back to their walk A) ── */
+  var P = 'haechan', PN = { haechan: 'Haechan', jungwon: 'Jungwon', minji: 'Minji', jihoon: 'Jihoon', hanni: 'Hanni', hyein: 'Hyein' };
+  function sayH(t, ms) { if (P === 'haechan') say('Haechan', t, ms); }
   /* ── Which sheet and cell is showing ── */
   function walkKind() {
     if (S.mode === 'alone') return S.umb ? ['solar', 'solar-walk'] : ['solar', 'solar-run'];
-    if (S.hold === 'B') return ['haechan', 'walk-b'];
-    if (S.hold === 'C') return ['haechan', 'walk-c'];
-    return ['haechan', S.close ? 'walk-close' : 'walk-a'];
+    if (S.hold === 'B') return [P, 'walk-b'];
+    if (S.hold === 'C') return [P, 'walk-c'];
+    return [P, S.close ? 'walk-close' : 'walk-a'];
   }
   // sheets are stored per who: haechan's kinds are walk-a ..., Solar's are run / open / walk / wait
-  function sheet(who, kind) { var p = U.people[who]; return p && p[kind.replace(/^solar-/, '')]; }
+  function sheet(who, kind) { var p = U.people[who], k = kind.replace(/^solar-/, ''); return p && (p[k] || (who !== 'solar' && (p['walk-a'] || p['walk-close']))); }
   function current() {
     if (S.act) return [S.act.who, S.act.kind, S.act.cells[Math.min(S.act.i, S.act.cells.length - 1)]];
     var wk = walkKind();
@@ -224,9 +227,9 @@
       if (S.sWet > 0.5) return ['solar', 'solar-wait', 4 + idle];
       return ['solar', 'solar-wait', idle];
     }
-    if (S.hold === 'B') return ['haechan', 'walk-b', 2];
-    if (S.hold === 'C') return ['haechan', 'walk-c', 2];
-    return ['haechan', 'stand', S.close ? 3 : idle];
+    if (S.hold === 'B') return [P, 'walk-b', 2];
+    if (S.hold === 'C') return [P, 'walk-c', 2];
+    return [P, 'stand', S.close ? 3 : idle];
   }
   function play(who, kind, cells, fps, then, hold) {
     S.act = { who: who, kind: kind, cells: cells, i: 0, dt: 1 / (RM() ? Math.min(fps, 2) : fps), acc: 0, then: then, hold: !!hold };
@@ -432,21 +435,21 @@
   function gust() {
     S.gusted = true; S.wind = 1.6;
     if (S.mode === 'alone') { if (S.umb) say('', '(The wind shoves the umbrella back; she hangs on.)', 2200); return; }
-    if (S.hold === 'C') { play('haechan', 'gust', [5, 5, 5, 5], 2.2, function () { say('Haechan', 'It’s a sail now. We’re sailing.', 2400); }); return; }
-    if (S.hold === 'B') { play('haechan', 'gust', [3, 3, 4, 4], 2.4, function () { say('Haechan', 'Got it. Got you. Keep walking.', 2400); }); return; }
-    play('haechan', 'gust', [0, 0, 1, 1, 2, 2], 3, function () { S.hWet = Math.max(S.hWet, .3); });
+    if (S.hold === 'C') { play(P, 'gust', [5, 5, 5, 5], 2.2, function () { sayH('It’s a sail now. We’re sailing.', 2400); }); return; }
+    if (S.hold === 'B') { play(P, 'gust', [3, 3, 4, 4], 2.4, function () { sayH('Got it. Got you. Keep walking.', 2400); }); return; }
+    play(P, 'gust', [0, 0, 1, 1, 2, 2], 3, function () { S.hWet = Math.max(S.hWet, .3); });
   }
   function carBeat() {
     S.carred = true; S.beat = 'car'; S.auto = false; paint();
     S.car = { stage: 'glare', t: 0, x: S.cam - VH * 1.2, hit: false, onGlare: null, onHit: null, v: pickV() };
-    if (S.mode === 'pair') play('haechan', 'splash', [0], 1, null, true);
+    if (S.mode === 'pair') play(P, 'splash', [0], 1, null, true);
     S.car.onGlare = function () {
       if (S.mode === 'alone') { drive(function () { if (!S.umb) S.sWet = 1; else S.sWet = Math.max(S.sWet, .6); play('solar', 'solar-wait', [4, 5, 5], 1.2, end); }); return; }
       say('', 'Headlights, behind you, and the puddle by the kerb.');
       choices([
-        ['(Let him take the street side.)', function () { hideLine(); play('haechan', 'splash', [1], 1, null, true); drive(function () { S.hWet = 1; play('haechan', 'splash', [2, 2, 5, 5], 1, function () { say('Haechan', 'You’re welcome. Don’t look at my sleeve.', 2600); end(); }); }); }],
-        ['(Freeze.)', function () { hideLine(); drive(function () { S.hWet = 1; S.sWet = 1; play('haechan', 'splash', [3, 3, 5, 5], 1, function () { say('Haechan', 'We failed so hard. Same time tomorrow?', 2600); end(); }); }); }],
-        ['(Step out in front of him.)', function () { hideLine(); play('haechan', 'splash', [4], 1, null, true); drive(function () { S.sWet = 1; play('haechan', 'splash', [4, 4, 5, 5], 1, function () { say('Haechan', 'You did not just do that.', 2600); end(); }); }); }]
+        ['(Let him take the street side.)', function () { hideLine(); play(P, 'splash', [1], 1, null, true); drive(function () { S.hWet = 1; play(P, 'splash', [2, 2, 5, 5], 1, function () { sayH('You’re welcome. Don’t look at my sleeve.', 2600); end(); }); }); }],
+        ['(Freeze.)', function () { hideLine(); drive(function () { S.hWet = 1; S.sWet = 1; play(P, 'splash', [3, 3, 5, 5], 1, function () { sayH('We failed so hard. Same time tomorrow?', 2600); end(); }); }); }],
+        ['(Step out in front of him.)', function () { hideLine(); play(P, 'splash', [4], 1, null, true); drive(function () { S.sWet = 1; play(P, 'splash', [4, 4, 5, 5], 1, function () { sayH('You did not just do that.', 2600); end(); }); }); }]
       ]);
     };
     function drive(after) { S.car.stage = 'drive'; S.car.t = 0; S.car.x = S.cam - VH * 1.2; S.car.onHit = after; }
@@ -471,15 +474,15 @@
     if (S.beat !== 'door' || S.mode !== 'pair') return;
     S.door++;
     if (S.door > 5) { finish(); return; }
-    play('haechan', 'door', [S.door], 1, null, true);
-    var l = DOOR[S.door]; say(l[0], l[1]);
+    play(P, 'door', [S.door], 1, null, true);
+    var l = DOOR[S.door]; if (P === 'haechan') say(l[0], l[1]);
     paint();
   }
   function finish() {
     S.ended = true; S.act = S.act || null; hideLine();
     var h = S.hWet > .5, s = S.sWet > .5, t;
     if (S.mode === 'alone') t = s ? 'Solar got home soaked through.' : 'Solar got home dry, under her own umbrella.';
-    else t = h && s ? 'Both of you got soaked.' : h ? 'Haechan took the rain. Solar stayed dry.' : s ? 'Solar took the wave. Haechan stayed dry.' : 'Nobody got wet.';
+    else t = h && s ? 'Both of you got soaked.' : h ? PN[P] + ' took the rain. Solar stayed dry.' : s ? 'Solar took the wave. ' + PN[P] + ' stayed dry.' : 'Nobody got wet.';
     document.getElementById('eh').textContent = 'Home';
     document.getElementById('ep').textContent = t + ' (In the game, who got wet echoes later: a text that night or a line in a later scene.)';
     setTimeout(function () { document.getElementById('end').classList.add('on'); document.getElementById('again').focus(); }, RM() ? 0 : 900);
@@ -491,11 +494,11 @@
     if (!S.started) { S.started = true; F.classList.add('playing'); }
     S.auto = false; S.keys = {};
     var pair = S.mode === 'pair';
-    if (name === 'closer' && pair && S.hold === 'A' && !S.close) { play('haechan', 'stand', [3, 3], 1.5, function () { S.close = true; say('Haechan', 'Oh. Okay. Yeah, that works.', 2400); paint(); }); }
-    if (name === 'talk' && pair && S.hold === 'A') { play('haechan', 'stand', [2, 2, 2], 1, null); say('Haechan', 'You’re walking like the rain owes you money.', 2600); }
-    if (name === 'face' && pair && S.hold === 'A') play('haechan', 'stand', [4], 1, null, true);
+    if (name === 'closer' && pair && S.hold === 'A' && !S.close) { play(P, 'stand', [3, 3], 1.5, function () { S.close = true; sayH('Oh. Okay. Yeah, that works.', 2400); paint(); }); }
+    if (name === 'talk' && pair && S.hold === 'A') { play(P, 'stand', [2, 2, 2], 1, null); sayH('You’re walking like the rain owes you money.', 2600); }
+    if (name === 'face' && pair && S.hold === 'A') play(P, 'stand', [4], 1, null, true);
     if (name === 'catch') {
-      if (pair && S.hold === 'A') { play('haechan', 'stand', [5, 5, 5], 1, null); say('', '(He flicks rain at her. She flinches, laughing.)', 2400); }
+      if (pair && S.hold === 'A') { play(P, 'stand', [5, 5, 5], 1, null); say('', '(He flicks rain at her. She flinches, laughing.)', 2400); }
       else if (!pair && !S.umb) play('solar', 'solar-wait', [2, 2, 2], 1, null);
     }
     if (name === 'phone' && !pair && !S.umb) play('solar', 'solar-wait', [3, 3, 3], 1, null);
@@ -516,15 +519,17 @@
     document.getElementById('bCloser').hidden = document.getElementById('bTalk').hidden = document.getElementById('bFace').hidden = !pair;
     document.getElementById('bOpen').hidden = document.getElementById('bPhone').hidden = pair;
     document.getElementById('bFace').textContent = 'Face him';
-    document.querySelector('#who').firstChild.nodeValue = pair ? 'With Haechan' : 'Solar alone';
+    document.querySelector('#who').firstChild.nodeValue = pair ? 'With ' + PN[P] : 'Solar alone';
     document.getElementById('held').textContent = pair ? ({ A: 'A · He holds it', B: 'B · You hold it', C: 'C · His jacket' })[S.hold] + (S.close ? ' · close' : '') : (S.umb ? 'Her umbrella' : 'No umbrella');
     var h = S.hWet > .5, s = S.sWet > .5;
     document.querySelector('#wet').firstChild.nodeValue = (h || s) ? 'Wet' : 'Dry';
-    document.getElementById('wet2').textContent = pair ? (h && s ? 'Both of you' : h ? 'Haechan' : s ? 'Solar' : 'Both of you') : 'Solar';
+    document.getElementById('wet2').textContent = pair ? (h && s ? 'Both of you' : h ? PN[P] : s ? 'Solar' : 'Both of you') : 'Solar';
     [['cWho', 'who', S.mode], ['cHold', 'hold', S.hold], ['cFar', 'far', S.far], ['cFx', 'fxv', S.fxv], ['cFx', 'hour', S.dark ? 'dark' : 'eve']].forEach(function (g) {
       document.querySelectorAll('#' + g[0] + ' [data-' + g[1] + ']').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset[g[1]] === g[2] ? 'true' : 'false'); });
     });
+    whoPressed();
   }
+  function whoPressed() { document.querySelectorAll('#cWho [data-who]').forEach(function (b) { b.setAttribute('aria-pressed', (b.dataset.who === S.mode && (!b.dataset.p || b.dataset.p === P)) ? 'true' : 'false'); }); }
   function hold(id, dir) {
     var b = document.getElementById(id);
     b.addEventListener('pointerdown', function (e) { if (b.disabled) return; e.preventDefault(); S.auto = false; S.keys[dir] = true; b.setPointerCapture(e.pointerId); });
@@ -538,7 +543,7 @@
   document.getElementById('bNext').addEventListener('click', nextDoor);
   document.getElementById('bReset').addEventListener('click', function () { fresh(); F.focus(); });
   document.getElementById('again').addEventListener('click', function () { fresh(); F.focus(); });
-  document.querySelectorAll('#cWho [data-who]').forEach(function (b) { b.addEventListener('click', function () { S.mode = b.dataset.who; fresh(); }); });
+  document.querySelectorAll('#cWho [data-who]').forEach(function (b) { b.addEventListener('click', function () { S.mode = b.dataset.who; if (b.dataset.p) P = b.dataset.p; fresh(); }); });
   document.querySelectorAll('#cHold [data-hold]').forEach(function (b) { b.addEventListener('click', function () { if (S.beat) return; S.hold = b.dataset.hold; S.close = false; S.act = null; paint(); }); });
   document.querySelectorAll('#cFar [data-far]').forEach(function (b) { b.addEventListener('click', function () { S.far = b.dataset.far; paint(); }); });
   document.querySelectorAll('#cFx [data-fxv]').forEach(function (b) { b.addEventListener('click', function () { S.fxv = b.dataset.fxv; paint(); gallery(); }); });
@@ -602,7 +607,7 @@
 
   /* ── Go ── */
   fit(); fresh(); seedRain(); gallery();
-  say('Haechan', 'One umbrella. Try to keep up.', 3200);
+  sayH('One umbrella. Try to keep up.', 3200);
   requestAnimationFrame(function (t) { last = t; requestAnimationFrame(frame); });
   RMQ.addEventListener && RMQ.addEventListener('change', seedRain);
 })();

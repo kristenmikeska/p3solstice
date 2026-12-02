@@ -12,6 +12,9 @@ window.EQX_SAFEROOM_INDEX = {
     "mitsuru": {"lantern": {"w": 1254, "h": 1254, "gy": 1237, "top": 74, "ax": 546, "v": "f9bfbc39"}, "wall": {"w": 1254, "h": 1254, "gy": 1223, "top": 94, "ax": 502, "v": "36b68797"}},
     "yukari": {"lantern": {"w": 1254, "h": 1254, "gy": 1215, "top": 77, "ax": 635, "v": "36a204c3"}, "wall": {"w": 1254, "h": 1254, "gy": 1103, "top": 209, "ax": 620, "v": "1edefb84"}},
     "junpei": {"lantern": {"w": 1254, "h": 1254, "gy": 1204, "top": 134, "ax": 411, "v": "e0b8262f"}, "wall": {"w": 1254, "h": 1254, "gy": 1201, "top": 110, "ax": 328, "v": "04acf4a8"}},
+    "aigis": {"lantern": {"w": 1254, "h": 1254, "gy": 1238, "top": 15, "ax": 643, "v": "2f5ad8a7"}, "wall": {"w": 1254, "h": 1254, "gy": 1205, "top": 120, "ax": 623, "v": "dd8511cf"}},
+    "koromaru": {"lantern": {"w": 1254, "h": 1254, "gy": 1124, "top": 154, "ax": 568, "v": "94163e47"}, "wall": {"w": 1254, "h": 1254, "gy": 1195, "top": 84, "ax": 608, "v": "a1b9c07f"}},
+    "shinjiro": {"lantern": {"w": 1254, "h": 1254, "gy": 1231, "top": 93, "ax": 677, "v": "cde940bb"}, "wall": {"w": 1254, "h": 1254, "gy": 1241, "top": 100, "ax": 639, "v": "ef93380a"}},
     "jungwon": {"lantern": {"w": 1254, "h": 1254, "gy": 1229, "top": 78, "ax": 587, "v": "d255be07"}, "wall": {"w": 1254, "h": 1254, "gy": 1220, "top": 73, "ax": 618, "v": "385fc761"}},
     "jihoon": {"lantern": {"w": 1254, "h": 1254, "gy": 1226, "top": 98, "ax": 536, "v": "30582e46"}, "wall": {"w": 1254, "h": 1254, "gy": 1250, "top": 69, "ax": 451, "v": "02d2f76f"}},
     "minji": {"lantern": {"w": 1254, "h": 1254, "gy": 1232, "top": 101, "ax": 620, "v": "a4b031f8"}, "wall": {"w": 1254, "h": 1254, "gy": 1236, "top": 106, "ax": 604, "v": "70845c87"}},
@@ -20,9 +23,6 @@ window.EQX_SAFEROOM_INDEX = {
     "hanni": {"lantern": {"w": 1254, "h": 1254, "gy": 1237, "top": 29, "ax": 539, "v": "15cf9908"}, "wall": {"w": 1254, "h": 1254, "gy": 1243, "top": 77, "ax": 589, "v": "d0772b1d"}}
   },
   "watch": {
-    "aigis": {"w": 242, "h": 464, "gy": 456, "top": 8, "ax": 137, "src": "assets/femc/equinox/art/walk/aigis-idle-0.webp"},
-    "ken": {"w": 504, "h": 500, "gy": 492, "top": 82, "ax": 262, "src": "assets/femc/equinox/art/poses/ken-pose-0.webp"},
-    "koromaru": {"w": 429, "h": 337, "gy": 328, "top": 13, "ax": 213, "src": "assets/femc/equinox/art/walk/koromaru-walk-0.webp"},
-    "shinjiro": {"w": 417, "h": 496, "gy": 486, "top": 6, "ax": 228, "src": "assets/femc/equinox/art/walk/shinjiro-idle-0.webp"}
+    "ken": {"w": 504, "h": 500, "gy": 492, "top": 82, "ax": 262, "src": "assets/femc/equinox/art/poses/ken-pose-0.webp"}
   }
 };
