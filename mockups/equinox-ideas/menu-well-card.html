@@ -357,7 +357,7 @@
     <div class="ed-sl" id="edSl"></div>
     <div class="ed-btns"><button type="button" data-ed="back">Send back</button><button type="button" data-ed="front">Bring forward</button><button type="button" data-ed="undo">Undo</button><button type="button" data-ed="reset">Reset piece</button><button type="button" data-ed="resetall">Reset all</button><button type="button" data-ed="copy">Copy for Claude</button><span class="ed-msg" id="edMsg"></span></div>
     <textarea id="edOut" readonly></textarea>
-    <p class="ed-tip"><b>Click</b> a piece on the screen (or its name above), then <b>drag</b> to move it. <b>Scroll</b> to resize, <b>Shift + scroll</b> to turn. Keys: <b>arrows</b> nudge (hold Shift for bigger steps), <b>+ / −</b> size, <b>[ / ]</b> turn, <b>Cmd+Z</b> undo, <b>Esc</b> lets go. The pin and the backdrop's cracks are easiest to pick from the list. Your changes save in this browser by themselves; when you're happy, press <b>Copy for Claude</b> and paste it to me.</p>
+    <p class="ed-tip"><b>Click</b> a piece on the screen (or its name above), then <b>drag</b> to move it. <b>Scroll</b> to resize, <b>Shift + scroll</b> to turn. Keys: <b>arrows</b> nudge (hold Shift for bigger steps), <b>+ / −</b> size, <b>[ / ]</b> turn, <b>Cmd+Z</b> undo, <b>Esc</b> lets go. <b>Shift + click</b> picks more than one piece (they move, size and turn together); <b>Cmd + G</b> groups them so they stay together, <b>Cmd + Shift + G</b> ungroups. The pin and the backdrop's cracks are easiest to pick from the list. Your changes save in this browser by themselves; when you're happy, press <b>Copy for Claude</b> and paste it to me.</p>
   </div>
 </main>
 <section class="notes">
@@ -629,7 +629,57 @@
   }
   var snapT = 0;
   function snap(force) { var t = Date.now(); if (!force && t - snapT < 500) { snapT = t; return; } snapT = t; undo.push(JSON.stringify(L)); if (undo.length > 80) undo.shift(); }
-  function changed(id) { paintPiece(id); save(); readout(); }
+  /* Dec 2 (Kat, like Canva): Shift + click picks several pieces, Cmd + G groups them, Cmd + Shift + G ungroups.
+     Whatever you do to the one you grabbed, the rest of the selection does too: moves add up, size and turn go round the group's middle. */
+  var many = [], last = null;
+  var GROUPS = []; var GR = GROUPS.slice(); function groups() { return GR; } function setGroups(g) { GR = g; }
+  var copy = function (v) { return JSON.parse(JSON.stringify(v)); };
+  function nodesOf(id) { return id === 'pin' ? [] : (all[id] || (el[id] ? [el[id]] : [])); }
+  function toU(px, py) { return [px / F.clientWidth * 100, py / F.clientHeight * 100]; }
+  function members() { return many.length ? many : (cur ? [cur] : []); }
+  function grpOf(id) { var g = groups(); for (var i = 0; i < g.length; i++) if (g[i].indexOf(id) >= 0) return g[i]; return null; }
+  function ctr(id) { var ns = nodesOf(id), l = 1e9, t = 1e9, r = -1e9, b = -1e9; ns.forEach(function (n) { var q = n.getBoundingClientRect(); l = Math.min(l, q.left); t = Math.min(t, q.top); r = Math.max(r, q.right); b = Math.max(b, q.bottom); }); return ns.length ? [(l + r) / 2, (t + b) / 2] : [0, 0]; }
+  function changed(id) {
+    paintPiece(id);
+    var ms = members();
+    if (id === cur && ms.length > 1 && last) {
+      var v = get(cur), dx = v.x - last.x, dy = v.y - last.y, f = v.s / (last.s || 1), dr = v.r - last.r;
+      if (Math.abs(f - 1) > 1e-6 || dr) {
+        var cs = ms.map(ctr), c = [0, 0]; cs.forEach(function (q) { c[0] += q[0] / cs.length; c[1] += q[1] / cs.length; });
+        var a = dr * Math.PI / 180;
+        ms.forEach(function (m, i) {
+          var w = get(m); if (m !== cur) { w.s = Math.round(w.s * f * 1000) / 1000; w.r = r2(w.r + dr); }
+          var px = cs[i][0] - c[0], py = cs[i][1] - c[1], nx = (px * Math.cos(a) - py * Math.sin(a)) * f, ny = (px * Math.sin(a) + py * Math.cos(a)) * f, d = toU(nx - px, ny - py);
+          w.x = r2(w.x + d[0]); w.y = r2(w.y + d[1]); paintPiece(m);
+        });
+      }
+      if (dx || dy) ms.forEach(function (m) { if (m !== cur) { var w = get(m); w.x = r2(w.x + dx); w.y = r2(w.y + dy); paintPiece(m); } });
+    }
+    last = cur ? copy(get(cur)) : null;
+    save(); readout();
+  }
+  function saveG() { try { localStorage.setItem(KEY + '-groups', JSON.stringify(GR)); } catch (e) {} }
+  function markMany() {
+    if (!many.length) return;
+    many.forEach(function (m) { nodesOf(m).forEach(function (n) { n.classList.add('pc-on'); }); });
+    if (typeof list !== 'undefined') list.querySelectorAll('[data-pk]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.pk === cur || many.indexOf(b.dataset.pk) >= 0); });
+  }
+  function setCur(id) { cur = id; last = copy(get(id)); markMany(); readout(); }
+  function addMany(id) {
+    if (!id || id === 'pin') return;
+    if (!many.length && cur && cur !== 'pin') many = (grpOf(cur) || [cur]).slice();
+    var i = many.indexOf(id);
+    if (i >= 0 && many.length > 1) { (grpOf(id) || [id]).forEach(function (m) { var j = many.indexOf(m); if (j >= 0) many.splice(j, 1); }); nodesOf(id).forEach(function (n) { n.classList.remove('pc-on'); }); if (many.indexOf(cur) < 0) cur = many[0] || null; }
+    else if (i < 0) { (grpOf(id) || [id]).forEach(function (m) { if (many.indexOf(m) < 0) many.push(m); }); cur = id; }
+    last = cur ? copy(get(cur)) : null; markMany(); readout();
+  }
+  function group() {
+    var ms = members(); if (ms.length < 2) { say('Shift + click two or more pieces first.'); return; }
+    var g = groups().map(function (x) { return x.filter(function (m) { return ms.indexOf(m) < 0; }); }).filter(function (x) { return x.length > 1; });
+    g.push(ms.slice()); setGroups(g); saveG(); say('Grouped ' + ms.length + ' pieces. Cmd + Shift + G ungroups.');
+  }
+  function ungroup() { var g0 = cur && grpOf(cur); if (!g0) { say('That piece isn’t in a group.'); return; } setGroups(groups().filter(function (x) { return x !== g0; })); saveG(); say('Ungrouped.'); }
+  try { var gs = JSON.parse(localStorage.getItem(KEY + '-groups') || 'null'); if (gs) GR = gs; } catch (e) {}
 
   /* The panel: the piece list, sliders, buttons */
   var list = document.getElementById('edList'), sl = document.getElementById('edSl'), msg = document.getElementById('edMsg'), out = document.getElementById('edOut');
@@ -646,6 +696,10 @@
   sl.addEventListener('pointerdown', function () { snap(true); });
   sl.addEventListener('input', function (e) { var k = e.target.dataset.k; if (!cur || !k) return; get(cur)[k] = +e.target.value; changed(cur); });
   function pick(id) {
+    if (!(typeof list === 'undefined')) list.querySelectorAll('[data-pk]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    many = id && grpOf(id) ? grpOf(id).slice() : []; pick0(id); last = id ? copy(get(id)) : null; markMany();
+  }
+  function pick0(id) {
     cur = id;
     A.querySelectorAll('.pc-on').forEach(function (n) { n.classList.remove('pc-on'); });
     if (el.card) el.card.classList.remove('pc-pin');
@@ -653,13 +707,13 @@
     list.querySelectorAll('[data-pk]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.pk === id); });
     readout();
   }
-  list.addEventListener('click', function (e) { var b = e.target.closest('[data-pk]'); if (b) pick(b.dataset.pk); });
+  list.addEventListener('click', function (e) { var b = e.target.closest('[data-pk]'); if (!b) return; if (e.shiftKey) addMany(b.dataset.pk); else pick(b.dataset.pk); });
   function say(t) { msg.textContent = t; clearTimeout(say.t); say.t = setTimeout(function () { msg.textContent = ''; }, 2600); }
   ED.querySelector('.ed-btns').addEventListener('click', function (e) {
     var b = e.target.closest('[data-ed]'); if (!b) return; var k = b.dataset.ed;
     if (k === 'undo') { doUndo(); return; }
     if (k === 'copy') {
-      var txt = '162 layout: ' + JSON.stringify(clean());
+      var txt = '162 layout: ' + JSON.stringify(clean()) + (GR.length ? ' groups: ' + JSON.stringify(GR) : '');
       out.value = txt; out.classList.add('on');
       var done = function () { say('Copied. Paste it to me in chat.'); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () { out.select(); say('Press Cmd+C to copy the text below.'); });
@@ -669,12 +723,13 @@
     if (k === 'resetall') { if (!confirm('Put every piece back where it started?')) return; snap(true); L = {}; paintAll(); save(); readout(); say('All back to the start.'); return; }
     if (!cur) { say('Pick a piece first.'); return; }
     snap(true);
-    if (k === 'reset') { delete L[cur]; paintPiece(cur); save(); readout(); return; }
+    if (k === 'reset') { members().forEach(function (m) { delete L[m]; paintPiece(m); }); last = copy(get(cur)); save(); readout(); return; }
     if (cur === 'pin') { say('The pin rides on the card: move the card behind it.'); return; }
+    if (members().length > 1) { members().forEach(function (m) { var w = get(m), zz = w.z != null ? w.z : base[m] || 0; w.z = zz + (k === 'front' ? 1 : -1); paintPiece(m); }); save(); say('Moved ' + members().length + ' pieces a layer ' + (k === 'front' ? 'forward' : 'back')); return; }
     var v = get(cur), z = v.z != null ? v.z : base[cur];
     v.z = z + (k === 'front' ? 1 : -1); changed(cur); say('Layer ' + v.z);
   });
-  function doUndo() { if (!undo.length) { say('Nothing to undo.'); return; } L = JSON.parse(undo.pop()); paintAll(); save(); readout(); }
+  function doUndo() { if (!undo.length) { say('Nothing to undo.'); return; } L = JSON.parse(undo.pop()); paintAll(); save(); readout();  last = cur ? copy(get(cur)) : null; }
 
   /* On the screen: click picks, drag moves, scroll resizes, Shift + scroll turns */
   function hit(t) { for (var i = 0; i < CLICK_ORDER.length; i++) { var ns = all[CLICK_ORDER[i]] || [el[CLICK_ORDER[i]]]; if (ns.some(function (n) { return n && (n === t || n.contains(t)); })) return CLICK_ORDER[i]; } return null; }
@@ -683,7 +738,7 @@
     if (!on) return;
     var id = hit(e.target); if (!id) return;
     e.preventDefault(); e.stopPropagation();
-    if (cur !== 'pin' || id !== 'card') pick(id);
+    if (e.shiftKey) addMany(id); else if (many.indexOf(id) >= 0) setCur(id); else if (cur !== 'pin' || id !== 'card') pick(id);
     snap(true);
     var v = get(cur); drag = { x: e.clientX, y: e.clientY, vx: v.x, vy: v.y, w: F.clientWidth, h: F.clientHeight };
     F.classList.add('dragging'); try { F.setPointerCapture(e.pointerId); } catch (er) {}
@@ -704,6 +759,7 @@
   document.addEventListener('keydown', function (e) {
     if (!on) return;
     if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName) && e.target.type !== 'range') return;
+    if ((e.metaKey || e.ctrlKey) && (e.key === 'g' || e.key === 'G')) { e.preventDefault(); e.stopPropagation(); if (e.shiftKey) ungroup(); else group(); return; }
     if ((e.metaKey || e.ctrlKey) && (e.key === 'z' || e.key === 'Z')) { e.preventDefault(); doUndo(); return; }
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); pick(null); return; }
