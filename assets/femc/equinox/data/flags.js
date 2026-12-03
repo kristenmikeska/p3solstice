@@ -306,7 +306,12 @@ window.FEMC_GAME_FLAGS = {
     // The jobs after dark (data/jobs-eerie-a.js / -b.js; only those files read them): Solar's pick in each job's arc.
     'jb.bw-called', 'jb.bw-shut', 'jb.tu-towel', 'jb.tu-stared', 'jb.fl-gave', 'jb.fl-asked', 'jb.kb-asked', 'jb.ch-told',
     'jb.ch-played', 'jb.hg-served', 'jb.hg-unplugged', 'jb.am-held', 'jb.am-called', 'jb.rs-listened', 'jb.rs-locked',
-    'jb.fm-scarf', 'jb.yb-blind', 'jb.yb-wiped'],
+    'jb.fm-scarf', 'jb.yb-blind', 'jb.yb-wiped',
+    // Trips (equinox/trips.js, Dec 2; only the trips read them): the rare roll per trip, once a playthrough, and the flags
+    // scene.js's minigame line sets when a trip's slot closes.
+    'trip.school.eerie', 'trip.beach.eerie', 'trip.onsen.eerie', 'trip.snow.eerie', 'trip.camp.eerie', 'trip.lanterns.eerie',
+    'trip.sports.eerie', 'trip.bells.eerie', 'trip.mg-played', 'trip.mg-won', 'trip.mg-lost', 'trip.mg-grade-S', 'trip.mg-grade-A',
+    'trip.mg-grade-B', 'trip.mg-grade-C', 'trip.mg-good'],
   // The ending's name (Act V: data/endings.js; the flag the 3/5 finale or 12/24 set).
   endingName: f => f['eqx-end-bad'] ? 'it’s only me' : f['eqx-end-equinox'] ? 'sun and moon' : f['eqx-end-R'] ? 'the long way round'
     : f['eqx-end-S'] ? 'before the tide' : f['eqx-end-H'] ? 'a life nobody arranged' : 'here, again'

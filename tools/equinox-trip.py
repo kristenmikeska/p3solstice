@@ -6,6 +6,7 @@ Built on tools/equinox-walk.py (imported: grid cuts at the emptiest lines, body 
 tools/equinox-umbrella.py (imported: pins() finds Solar's clock-face hairpin, trim_far, seam_score).
 
   python3 tools/equinox-trip.py [TRIP ...]        convert / cut everything found for these trips (default: all in TRIPS)
+  add  --index-only                              only refresh index.js's bg / cg lists (Dec 2: trips.js reads them)
   add  --people                                  only the side-on layers and the people (skip the backgrounds and CGs)
   add  --preview DIR                              contact sheets: every people sheet over a red ground line, each beside
                                                   Solar's Well walk at walk scale; far layers rolled half a width (seam in the
@@ -154,6 +155,15 @@ def flat(trip, srcs, rep):
         rep.append(f'{"cg" if dest.parent == CG else "bg"} {stem}: {im.width}x{im.height} -> {dest.relative_to(ROOT)}')
 
 
+def flat_lists(trip, t):
+    """Dec 2 2026: the trip's cut backgrounds and CGs (slugs after eqx-trip-<trip>-), read off assets/femc/bg and cg, so
+    equinox/trips.js knows which pictures exist and keeps a placeholder for the rest (no 404s)."""
+    for key, folder in (('bg', BG), ('cg', CG)):
+        got = sorted(p.stem[len(f'eqx-trip-{trip}-'):] for p in folder.glob(f'eqx-trip-{trip}-*.webp'))
+        if got: t[key] = got
+        else: t.pop(key, None)
+
+
 # ── side-on layers ───────────────────────────────────────────────────────────
 def layers(trip, srcs, idx, pv, rep):
     lay = idx.setdefault('layers', {})
@@ -264,9 +274,43 @@ def props(trip, srcs, idx, pv, rep):
             sh.save(Path(pv) / f'{trip}-props-{name}.png')
 
 
+HEADER = ('/* Persona 3: Equinox · trips and special events (EQUINOX-ART-TODO 56; art batches 210-211, Nov 29-30): what is cut. Written\n'
+      '   by tools/equinox-trip.py, never by hand. Files: assets/femc/equinox/art/trips/<trip>/*.webp (backgrounds and CGs go to\n'
+      '   the usual bg/ and cg/ folders and are not listed here).\n'
+      '   window.EQX_TRIPS = {\n'
+      '     fig, solarHt        walk px: Solar\'s Well walk fig (493, counts her naginata tip) and her head-to-heel (~470). People\n'
+      '                         are cut in walk px, so draw them at k = (Solar\'s height on stage) / fig, like walk.js\n'
+      '     <trip>: {\n'
+      '       layers: { <place>: { far: { w, h, v }   opaque, tiles left-right (Well: x.25 parallax; a corridor\n'
+      '                            wall right behind her: x1, as the school demo)\n'
+      '                            floor: { w, h, top, v } }   the strip, cropped to its topmost drawing; row `top` = the walking\n'
+      '                            surface (on the ground line)\n'
+      '       people: { <who>: { <slug>: { n, w, h, gy, ax, f, v } } }   <who>-<slug>-0..n-1, one canvas per sheet: the lowest\n'
+      '                         row (feet, or knees / seat when kneeling or sitting) on gy, the body centre on ax; f = the scale\n'
+      '                         used. Facing right: mirror for left.\n'
+      '       props: { <name>: { n, v, c: [[w, h, ox, oy, cw, ch], ...] } }   <name>-0..n-1, each cell trimmed: the picture w x h\n'
+      '                         sat at ox, oy inside its grid cell cw x ch (like EQX_WALK_FX); native size = walk px. fx-* are\n'
+      '                         effects (anchor them on the cell), ui-places the planner icons, the rest props\n'
+      '       ui: { <name>: { w, h, v } }   single pictures <name>.webp: ui-card (opaque title-card art), ui-blindfold\n'
+      '                         (a see-through full-screen overlay)\n'
+      '       bg, cg: [slug, ...]   (Dec 2) the backgrounds / CGs cut as assets/femc/bg|cg/eqx-trip-<trip>-<slug>.webp:\n'
+      '                         equinox/trips.js shows a placeholder for any picture not listed (--index-only refreshes these)\n'
+      '       A key ending -v1 / -v2 (people slugs, props) is one of two versions of the same sheet: pick one at random\n'
+      '       each play (Kat, Nov 29).\n'
+      '     }\n'
+      '   }   v = the source\'s hash (cache version). */\n')
+
+
 def main():
     global SOLAR_PIN
     a = sys.argv[1:]; pv = None
+    if '--index-only' in a:   # Dec 2 2026: only refresh the bg / cg lists in index.js (nothing is cut or converted)
+        idx_path = OUT / 'index.js'; IDX = ew.read_js(idx_path, 'EQX_TRIPS') if idx_path.exists() else {}
+        for trip in TRIPS:
+            t = IDX.get(trip, {}); flat_lists(trip, t)
+            if t: IDX[trip] = t
+        idx_path.write_text(HEADER + 'window.EQX_TRIPS = ' + json.dumps(IDX, indent=1, sort_keys=True, default=int) + ';\n')
+        print('wrote', idx_path); return
     if '--preview' in a: i = a.index('--preview'); pv = a[i + 1]; del a[i:i + 2]; Path(pv).mkdir(parents=True, exist_ok=True)
     only_people = '--people' in a
     if only_people: a.remove('--people')
@@ -284,32 +328,11 @@ def main():
         rep = []; t = IDX.setdefault(trip, {})
         (None if only_people else flat(trip, srcs, rep)); layers(trip, srcs, t, pv, rep); people(trip, srcs, t, pv, walk_idx, rep)
         (None if only_people else props(trip, srcs, t, pv, rep))
+        flat_lists(trip, t)
         for k in ('layers', 'people', 'props', 'ui'):
             if not t.get(k): t.pop(k, None)
         print(f'── {trip} ({len(srcs)} sources)\n' + '\n'.join(rep))
-    js = ('/* Persona 3: Equinox · trips and special events (EQUINOX-ART-TODO 56; art batches 210-211, Nov 29-30): what is cut. Written\n'
-          '   by tools/equinox-trip.py, never by hand. Files: assets/femc/equinox/art/trips/<trip>/*.webp (backgrounds and CGs go to\n'
-          '   the usual bg/ and cg/ folders and are not listed here).\n'
-          '   window.EQX_TRIPS = {\n'
-          '     fig, solarHt        walk px: Solar\'s Well walk fig (493, counts her naginata tip) and her head-to-heel (~470). People\n'
-          '                         are cut in walk px, so draw them at k = (Solar\'s height on stage) / fig, like walk.js\n'
-          '     <trip>: {\n'
-          '       layers: { <place>: { far: { w, h, v }   opaque, tiles left-right (Well: x.25 parallax; a corridor\n'
-          '                            wall right behind her: x1, as the school demo)\n'
-          '                            floor: { w, h, top, v } }   the strip, cropped to its topmost drawing; row `top` = the walking\n'
-          '                            surface (on the ground line)\n'
-          '       people: { <who>: { <slug>: { n, w, h, gy, ax, f, v } } }   <who>-<slug>-0..n-1, one canvas per sheet: the lowest\n'
-          '                         row (feet, or knees / seat when kneeling or sitting) on gy, the body centre on ax; f = the scale\n'
-          '                         used. Facing right: mirror for left.\n'
-          '       props: { <name>: { n, v, c: [[w, h, ox, oy, cw, ch], ...] } }   <name>-0..n-1, each cell trimmed: the picture w x h\n'
-          '                         sat at ox, oy inside its grid cell cw x ch (like EQX_WALK_FX); native size = walk px. fx-* are\n'
-          '                         effects (anchor them on the cell), ui-places the planner icons, the rest props\n'
-          '       ui: { <name>: { w, h, v } }   single pictures <name>.webp: ui-card (opaque title-card art), ui-blindfold\n'
-          '                         (a see-through full-screen overlay)\n'
-          '       A key ending -v1 / -v2 (people slugs, props) is one of two versions of the same sheet: pick one at random\n'
-          '       each play (Kat, Nov 29).\n'
-          '     }\n'
-          '   }   v = the source\'s hash (cache version). */\n')
+    js = HEADER
     if CLEANED: print('backgrounds cleaned:\n  ' + '\n  '.join(CLEANED))
     idx_path.write_text(js + 'window.EQX_TRIPS = ' + json.dumps(IDX, indent=1, sort_keys=True, default=int) + ';\n')
     print('wrote', idx_path)

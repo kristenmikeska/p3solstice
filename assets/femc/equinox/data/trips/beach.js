@@ -1,0 +1,388 @@
+/* Persona 3: Equinox · the beach (demo 103, mockups/equinox-ideas/trip-beach.html, ported Dec 2 2026; the engine is
+   equinox/trips.js, whose header documents the data shape). Date (lead, Dec 2): Tue 8/3, a day trip down the coast, farther
+   than Port Island (Port Island's beach was Golden Week; Chaewon's birthday is there 8/1); afternoon and evening, home before
+   the late night. Who comes: the dorm and the friends Solar has met, each if around (trips.js `around`), Haechan with them.
+   Declinable: the morning's invitation has "(Stay home this time.)", which gives the day back (the calendar drops the trip).
+   The day:   8/3  early    depart (title card, the invitation)
+                   after    arrive + plan (the planner: midday, afternoon) + volley + melon
+                   evening  dusk (the last sparkler, the rare footprints, the night train home)
+                   late     the plain bedtime (nothing of the trip)
+   Ported as the demo plays, with: the date and place words (8/3, "down the coast"), the morning slot now "Midday", pick
+   lists filtered by who came, the watermelon liar (Kat, Dec 2: seeded random from who came, weighted to Junpei; a fresh roll
+   each playthrough, so the rare voice can come back in NG+ too), ♪ (planner picks +1, the volleyball partner +1 on a win, the
+   honest shouter +1 on a split, the sparkler pick +2 and +1 more when dating them).
+   Art in use (EQX_TRIPS.beach): every background (prints and ankledeep for the rare), every sheet (walk, idle, volley, melon),
+   the beach kit, volleyball, watermelon, sparkler, splash and prints effects, the blindfold, title card and badges; CGs
+   beachhouse-cg, pier-cg, volleyball, watermelon, dusk-haechan, dusk-jungwon, dusk-minji. Placeholders until cut:
+     dusk-friends (Hanni, Yunjin)  -> the two of them crouched with their sparklers (the demo's sheets)
+     ankledeep-cg (rare)           -> the ankle-deep background, as the demo
+   Junpei and Akihiko (the other side of the net) stay the demo's drawn stand-ins: S.E.E.S. have no beach sheets.
+   New lines (not in the demo) are marked NEW. */
+(function () {
+  'use strict';
+  const D = window.EQX_TRIP_DATA = window.EQX_TRIP_DATA || {};
+
+  const PLAN = { title: 'The beach · <span>day plan</span>', sub: 'Summer break · 8/3', slots: [
+    { k: 'Midday', q: 'The sand’s already hot.', places: [
+      { n: 'The water', s: 'swim out to the buoys', bg: 'eqx-trip-beach-morning', ic: 0, who: ['haechan', 'minji', 'akihiko', 'junpei'], lines: {
+        haechan: 'He swims out past the buoys and dares her to follow. She does. He pretends to drown, badly, and she lets him.',
+        minji: 'Minji races her to the buoy and back. Then again. Then again. Minji does not lose three times in a row.',
+        akihiko: 'Akihiko times their laps with his waterproof watch and gives her notes. Very good notes.',
+        junpei: 'Junpei loses his sunglasses in the first wave and spends the morning looking for them.', _: '' } },
+      { n: 'The shallows', s: 'rock pools, crabs, the tide going out', bg: 'eqx-trip-beach-pools', ic: 1, who: ['fuuka', 'hanni', 'ken', 'koromaru'], lines: {
+        fuuka: 'Fuuka names every creature in the pools and then apologises to each one for the shadow she casts.',
+        hanni: 'Hanni finds a crab, names it, and makes Solar swear to visit it again before they leave.',
+        ken: 'Ken finds a starfish and holds it so carefully it’s like he’s holding someone’s hand.',
+        koromaru: 'Koromaru digs a hole the size of Koromaru and sits in it, very pleased, for an hour.', _: '' } },
+      { n: 'The beach house', s: 'shade, shaved ice, a fan', bg: 'eqx-trip-beach-beachhouse', ic: 2, cg: { n: 'eqx-trip-beach-beachhouse-cg', who: ['hyein', 'yunjin', 'jihoon'] }, who: ['hyein', 'yunjin', 'jihoon'], m: 'happy', lines: {
+        hyein: 'Hyein orders shaved ice in a flavour that isn’t on the menu, and somehow gets it.',
+        yunjin: 'Yunjin finds the beach house karaoke machine. The beach house regrets having one.',
+        jihoon: 'Jihoon reads in the shade, and every time she looks over he’s on the same page.', _: '' } }] },
+    { k: 'Afternoon', q: 'The hottest part of the day.', places: [
+      { n: 'Sandcastle', s: 'the big one, with a moat', bg: 'eqx-trip-beach-afternoon', ic: 3, who: ['jungwon', 'aigis', 'yukari'], lines: {
+        jungwon: 'Jungwon draws plans in the sand first. Real plans. The castle has a council chamber.',
+        aigis: 'Aigis builds the walls perfectly straight and then, very gently, lets the tide take them.',
+        yukari: 'Yukari’s tower is taller than Solar’s and she wants that written down somewhere.', _: '' } },
+      { n: 'The pier', s: 'jumping off the end', bg: 'eqx-trip-beach-pier', ic: 4, cg: { n: 'eqx-trip-beach-pier-cg', who: ['haechan', 'junpei', 'hanni'] }, who: ['haechan', 'junpei', 'hanni'], lines: {
+        haechan: 'He jumps first and yells up that it’s warm. It is not warm. She jumps anyway, holding his hand.',
+        junpei: 'Junpei does a cannonball, then a worse cannonball, then a cannonball that the lifeguard whistles at.',
+        hanni: 'Hanni counts to three and jumps on two, dragging Solar with her, both of them screaming.', _: '' } },
+      { n: 'Under the umbrella', s: 'sunscreen, cards, a nap', bg: 'eqx-trip-beach-afternoon', ic: 5, who: ['mitsuru', 'minji', 'fuuka'], m: 'neutral', lines: {
+        mitsuru: 'Mitsuru plays cards like she’s negotiating a merger. She wins. She looks almost guilty about it.',
+        minji: 'Minji falls asleep on Solar’s shoulder and wakes up with a sunburn in the exact shape of the shoulder.',
+        fuuka: 'Fuuka reads aloud from a paperback, and Solar falls asleep somewhere in chapter two.', _: '' } }] }] };
+
+  /* ── 1 · the day ── */
+  function depart(T, done) {
+    const F = T.F, s = T.st;
+    T.setBg(F, 'eqx-trip-beach-morning', 'brightness(.8)');
+    T.card(F, { k: 'Equinox · 8/3 · summer break', t: 'The <span>beach</span>', p: 'The whole dorm, plus everyone they could fit on the train.', art: T.uiSrc('ui-card') }, () => {
+      let stay = false;
+      T.scene(F, [{ t: 'The group chat has been going since seven: the beach down the coast, the whole dorm, the noon train, bring a towel. Is Solar coming?' /* NEW */,
+        pick: [{ t: '(Grab a towel and go.)' }, { t: '(Stay home this time.)', fn: () => { stay = true; } }] }], () => {
+        if (stay) { s.declined = true; T.save(); return done({ declined: true }); }
+        done();
+      });
+    }, 2600);
+  }
+  function eachSlot(T, d) {
+    const c = d.place.cg;
+    if (c && d.who && c.who.indexOf(d.who) >= 0 && T.cg(c.n) === 'cg') { const w = T.F.querySelector('.walkers'); if (w) w.remove(); }
+    else { T.cg(null); T.walkIn(d); }
+  }
+  function plan(T, done) {
+    const F = T.F;
+    T.setBg(F, 'eqx-trip-beach-morning', 'brightness(.8)');
+    const cfg = { title: PLAN.title, sub: PLAN.sub, each: d => eachSlot(T, d),
+      slots: PLAN.slots.map(sl => Object.assign({}, sl, { places: sl.places.map(p => Object.assign({}, p, { who: p.who.filter(T.came), icon: T.icon(p.ic) })) })) };
+    T.scene(F, [{ bg: 'eqx-trip-beach-morning', k: 'Midday<small>Down the coast</small>', t: '(Solar kicks off her sandals at the top of the steps.) The sea is flat as a plate and the sand is already hot. We have the whole afternoon.' }], () => {
+      T.planner(F, cfg, () => { T.cg(null); const w = F.querySelector('.walkers'); if (w) w.remove(); done(); });
+    });
+  }
+
+  /* ── 2 · volleyball ── */
+  function volley(T, done) {
+    const F = T.F, s = T.st;
+    T.setBg(F, 'eqx-trip-beach-court', 'brightness(.8)');
+    const list = T.only(['haechan', 'hanni', 'minji', 'jungwon'], ['yunjin', 'hyein', 'yukari', 'fuuka']);
+    s.picks.partner = list[0];
+    const pick = list.map(w => ({ t: T.name(w), fn: () => { s.picks.partner = w; } }));
+    T.scene(F, [{ who: 'junpei', m: 'happy', t: 'Two on two! Me and Senpai versus you and— who’s your partner? Pick fast, the sand’s burning my feet.', stand: { id: 'junpei', m: 'happy' }, pick }, { stand: null }], () => {
+      T.card(F, { k: 'First to five', t: 'Beach <span>volleyball</span>', p: 'Click or Space as the red ring closes on the dashed one: once to receive, once to spike.' }, () => playVB(T, done), 2600);
+    });
+  }
+  function playVB(T, done) {
+    const F = T.F, g = T.now(), V = T.dyn(F, 'vb'), partner = T.st.picks.partner;
+    let me = 0, them = 0, pend = null, over = false;
+    V.innerHTML = '<i class="ln"></i><i class="net"></i>';
+    function player(x, y, id, cls) { const p = T.el('div', `vp ${cls || ''}`, '<i class="bd"></i><i class="hd"></i>', V); p.style.left = `${x}%`; p.style.top = `${y}%`; p.querySelector('.hd').style.backgroundImage = `url(${T.face(id, 'happy')})`; return p; }
+    const aS = T.actor(V, 'solar', 'volley', 24, 84), aP = T.actor(V, partner, 'volley', 38, 79);
+    const pS = aS ? aS.el : player(24, 66, 'solar', 'me'), pP = aP ? aP.el : player(38, 60, partner);
+    const pA = player(64, 60, 'junpei', 'sub'), pB = player(78, 66, 'akihiko', 'sub');
+    function hop(p) { p.classList.remove('jump'); void p.offsetWidth; p.classList.add('jump'); }
+    const VBP = T.prop('volleyball'), bc = VBP ? T.cellEl(V, VBP, 0, 50, 50, { mid: true, cls: 'vball' }) : null;
+    const ball = bc ? bc.el : T.el('i', 'ball', null, V), sh = T.el('i', 'shadow', null, V);
+    if (bc && !T.RM.matches) T.loop((dt, t) => { if (!V.isConnected) return false; bc.set(Math.floor(t / 70) % 6); });
+    const hud = T.dyn(F, 'hud', `<span class="t">Beach volleyball<small>Solar &amp; ${T.name(partner)} vs Junpei &amp; Akihiko</small></span><span class="s"><b data-vs>0 – 0</b></span>`);
+    const sc = () => { hud.querySelector('[data-vs]').textContent = `${me} – ${them}`; };
+    function arc(a, b, h, dur, cb) {
+      const t0 = performance.now();
+      T.loop(() => {
+        const k = Math.min(1, (performance.now() - t0) / (T.RM.matches ? Math.min(dur, 300) : dur));
+        const x = a[0] + (b[0] - a[0]) * k, y = a[1] + (b[1] - a[1]) * k - h * 4 * k * (1 - k);
+        ball.style.left = `${x}%`; ball.style.top = `${y}%`; sh.style.left = `${x}%`; sh.style.top = `${a[1] + (b[1] - a[1]) * k + 14}%`;
+        if (k >= 1) { if (cb) cb(); return false; }
+      });
+    }
+    const sand = (x, y) => T.burst(V, 'fx-splash', 0, 2, x, y);
+    function judge(x, y, t, c) { const j = T.el('span', `judge ${c || ''}`, t, V); j.style.left = `${x}%`; j.style.top = `${y}%`; setTimeout(() => j.remove(), 800); }
+    function ringAt(x, y, dur, cb) {
+      const r = T.el('div', 'ring', '<i class="tg"></i><i class="sh"></i>', V); r.style.left = `${x}%`; r.style.top = `${y}%`;
+      const s = r.querySelector('.sh'), t0 = performance.now(), Dd = dur;
+      pend = () => { const k = (performance.now() - t0) / Dd, e = Math.abs(1 - k); fin(e < 0.09 ? 'perfect' : e < 0.22 ? 'good' : 'miss'); };
+      function fin(res) { if (!pend) return; pend = null; r.remove(); judge(x, y - 8, res === 'perfect' ? 'Perfect!' : res === 'good' ? 'Good' : 'Miss', res === 'perfect' ? 'p' : res === 'miss' ? 'm' : ''); cb(res); }
+      T.loop(() => {
+        if (!pend) return false;
+        const k = (performance.now() - t0) / Dd; s.style.transform = `scale(${Math.max(0.4, 3 - 2 * k)})`;
+        if (k > 1.25) { fin('miss'); return false; }
+      });
+    }
+    const press = () => { if (T.alive(g) && pend && !over) pend(); };
+    V.addEventListener('pointerdown', press);
+    T.onKey(e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); press(); } });
+    T.skippable(() => { over = true; pend = null; end(true); });
+    function point(mine) {
+      if (over) return;
+      if (mine) me++; else them++; sc();
+      T.toast(F, mine ? 'Point · Solar' : 'Point · Junpei', !mine);
+      if (me >= 5 || them >= 5) { over = true; T.later(900, () => end()); return; }
+      T.later(1100, serve);
+    }
+    function serve() { if (over) return; if (aS) aS.show(0); if (aP) aP.show(0); hop(pB); arc([78, 50], [24, 58], 40, 1100); ringAt(24, 58, 1100, receive); }
+    function receive(res) {
+      if (res === 'miss') { if (aS) { aS.show(5); sand(28, 84); } arc([24, 58], [18, 82], 6, 380, () => { sand(18, 84); point(false); }); return; }
+      if (aS) aS.pose(1, 450);
+      arc([24, 58], [38, 46], 26, 650, () => { if (aP) aP.pose(2, 700); else hop(pP); arc([38, 46], [44, 40], 30, 800); ringAt(44, 40, 800, spike); });
+      pS.style.left = '40%';
+    }
+    function spike(res) {
+      if (aS) { aS.show(3); T.later(140, () => aS.pose(4, 520)); } else hop(pS);
+      T.later(700, () => { pS.style.left = '24%'; });
+      if (res === 'miss') { arc([44, 40], [46, 80], 3, 400, () => { sand(46, 84); point(false); }); return; }
+      if (res === 'perfect') { T.fx(F, 'shake'); const lx = 72 + Math.random() * 12; arc([44, 40], [lx, 84], -4, 300, () => { sand(lx, 86); point(true); }); return; }
+      arc([44, 40], [64, 62], 4, 420, () => {
+        if (Math.random() < 0.25) { judge(64, 52, 'Out of reach!', 'p'); point(true); return; }
+        hop(pA); arc([64, 62], [24, 58], 34, 1000); ringAt(24, 58, 1000, receive);
+      });
+    }
+    sc(); T.later(500, serve);
+    function end(skipped) {
+      T.skippable(null);
+      const win = !skipped && me > them;
+      if (win) T.bond(partner, 1);
+      V.remove();
+      const say = { haechan: win ? 'Told you. Best team on the beach. Second best is whoever’s second, I don’t care.' : 'We let them win. That was strategy. Don’t look at me like that.',
+        hanni: win ? 'WE’RE CHAMPIONS. Of this beach. Of this one afternoon. Forever.' : 'Rematch. After lunch. I’m not even mad. I’m a little mad.',
+        minji: win ? 'Good spikes. You hit like you’re angry at it.' : 'Next time I take the front.',
+        jungwon: win ? 'I want it noted I didn’t fall over once.' : 'I fell over four times. I counted. Don’t tell the council.' }[partner];
+      const L = [T.cgLine('eqx-trip-beach-volleyball'),
+        { t: win ? '(Solar lands on her back in the sand and stays there, laughing.) Five! That’s five! Somebody write it down!' : '(Solar lies face down in the sand where the last ball beat her.) I’m staying here. Bury me. Tell the tide I tried.' },
+        T.cgLine(null)];
+      if (say) L.push({ stand: { id: partner, m: win ? 'happy' : 'sad' }, who: partner, m: win ? 'happy' : 'sad', t: say });
+      L.push({ stand: { id: 'akihiko', m: win ? 'competitive' : 'happy' }, who: 'akihiko', m: win ? 'competitive' : 'happy', t: win ? 'Good match. We go again tomorrow at six. Bring water.' : 'Not bad. Your timing’s getting there.' }, { stand: null });
+      T.scene(F, L, () => { hud.remove(); done({ won: win, grade: win ? 'A' : 'B', score: [me, them] }); });
+    }
+  }
+
+  /* ── 3 · the watermelon split ── */
+  // the shouters: Hanni always right, the liar always "forward", Haechan hot and cold, Minji once and exact. The liar (Kat,
+  // Dec 2) is a seeded pick from who came, weighted to Junpei; whoever it is takes the liar's spot, and Junpei, if he isn't the
+  // liar, takes the role it left (or sits this one out).
+  const ROLES = [{ id: 'hanni', at: [6, 30], honest: 1 }, { id: 'junpei', at: [62, 18], liar: 1 }, { id: 'haechan', at: [70, 56], hot: 1 }, { id: 'minji', at: [8, 64], once: 1 }];
+  function seeded(str) { let h = 7; for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % 1000003; const v = Math.sin(h) * 10000; return v - Math.floor(v); }
+  function voicesFor(T) {
+    const s = T.st;
+    const pool = ['junpei', 'hanni', 'haechan', 'minji', 'yunjin', 'hyein', 'jungwon', 'jihoon', 'yukari', 'akihiko'].filter(T.came);
+    if (!s.picks.liar) {
+      const wt = pool.map(id => (id === 'junpei' ? 4 : 1)), tot = wt.reduce((a, b) => a + b, 0);
+      let r = seeded(`${window.FemcGame.S.runId || ''}|melon`) * tot, liar = pool[0] || 'junpei';
+      for (let i = 0; i < pool.length; i++) { r -= wt[i]; if (r < 0) { liar = pool[i]; break; } }
+      s.picks.liar = liar;
+    }
+    const liar = s.picks.liar;
+    let v = ROLES.map(r => Object.assign({}, r));
+    if (liar !== 'junpei') {
+      const own = v.find(r => r.id === liar), jp = v.find(r => r.liar);
+      if (own) own.id = 'junpei'; jp.id = liar;
+    }
+    v = v.filter(r => T.came(r.id));
+    if (!v.some(r => r.honest)) { const sub = T.only(['yukari', 'hyein', 'fuuka'], [])[0]; if (sub) v.unshift({ id: sub, at: [6, 30], honest: 1 }); }
+    return v;
+  }
+  function melon(T, done) {
+    const F = T.F, lead = T.only(['yukari', 'hanni'], ['hyein'])[0] || 'yukari';
+    T.card(F, { k: 'Late afternoon', t: 'Watermelon <span>split</span>', p: 'Blindfolded, spun three times, a stick in her hands.' }, () => {
+      T.setBg(F, 'eqx-trip-beach-afternoon', 'brightness(.85)');
+      T.scene(F, [
+        { who: lead, m: 'happy', t: 'Okay! Blindfold on. Spin her— one, two, three— ', stand: { id: lead, m: 'happy' } },
+        { stand: null, t: '(Solar holds still while the red cloth goes over her eyes and somebody puts a stick in her hands.) Okay. Okay. The sand is spinning. Which way is the sea?' }], () => playWM(T, done));
+    }, 1600);
+  }
+  function playWM(T, done) {
+    const F = T.F, g = T.now(), eer = T.eer, W = T.dyn(F, 'wm'), VOICES = voicesFor(T);
+    let x = 0, y = 0, swings = 3, steps = 0, fin = false, seaCalls = 0; const said = {};
+    const mx = (Math.random() < 0.5 ? -1 : 1) * (2 + Math.floor(Math.random() * 2)), my = 3 + Math.floor(Math.random() * 2);
+    const BF = T.uiSrc('ui-blindfold');
+    W.innerHTML = `<i class="cloth"></i>${BF ? `<i class="bf" style="background-image:url(${BF})"></i>` : ''}<i class="water"></i><i class="melon"></i><i class="solar"></i><i class="stick"></i><span class="steps">Blindfolded · 0 steps · 3 swings</span>`;
+    if (BF) W.classList.add('bfon');
+    const bar = T.dyn(F, 'mbar', '<button type="button" class="fb k" data-d="l">←</button><button type="button" class="fb k" data-d="u">↑</button><button type="button" class="fb k" data-d="d">↓</button><button type="button" class="fb k" data-d="r">→</button><button type="button" class="fb" data-d="s">Swing!</button>');
+    const hud = T.dyn(F, 'hud', '<span class="t">Watermelon split<small>Arrows to step · Enter to swing · listen</small></span><span class="s"><b data-sw>3</b><small>swings</small></span>');
+    const WMP = T.prop('watermelon'); let mel = null, me = null, SX = 50, SY = 80;
+    function voice(v, txt) {
+      const n = T.el('div', `voice${v ? '' : ' sea'}`, `${v ? `<i style="background-image:url(${T.face(v.id, 'happy')})"></i>` : '<i></i>'}<span>${txt}</span>`, W);
+      const at = v ? v.at : [38, 4]; n.style.left = `${at[0]}%`; n.style.top = `${at[1]}%`; setTimeout(() => n.remove(), 1800);
+    }
+    function hint() {
+      const dx = mx - x, dy = my - y, d = Math.hypot(dx, dy);
+      const dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'Left!' : 'Right!') : (dy > 0 ? 'Forward!' : 'Back, back!');
+      const pool = VOICES.filter(v => !(v.once && said.once));
+      if (!pool.length) return;
+      const a = pool[Math.floor(Math.random() * pool.length)], b = pool[Math.floor(Math.random() * pool.length)];
+      [a, b].filter((v, i, arr) => arr.indexOf(v) === i).forEach((v, k) => {
+        T.later(k * 380, () => {
+          if (v.honest) voice(v, d < 1 ? 'STOP! Swing!!' : dir);
+          else if (v.liar) voice(v, 'Forward! Trust me!');
+          else if (v.hot) voice(v, d < 1 ? 'You’re on fire. Swing.' : d < 2.2 ? 'Warmer…' : d < 3.5 ? 'Lukewarm. Like your jokes.' : 'Freezing. Arctic. Turn around.');
+          else if (v.once) { said.once = 1; voice(v, `${Math.abs(dx) ? `${Math.abs(dx)}${dx < 0 ? ' left' : ' right'}, ` : ''}${dy > 0 ? `${dy} forward.` : 'stop.'}`); }
+        });
+      });
+      if (eer && steps >= 2) { seaCalls++; T.later(900, () => { voice(null, seaCalls > 2 ? 'Keep going. Nearly.' : 'Here. Forward. Here.'); F.classList.toggle('eer', seaCalls > 1); }); }
+    }
+    const upd = () => { W.querySelector('.steps').textContent = `Blindfolded · ${steps} steps · ${swings} swings`; hud.querySelector('[data-sw]').textContent = swings; };
+    function step(d) {
+      if (fin || !T.alive(g)) return;
+      if (d === 's') return swing();
+      x += d === 'l' ? -1 : d === 'r' ? 1 : 0; y += d === 'u' ? 1 : d === 'd' ? -1 : 0; steps++; upd();
+      T.fx(F, 'shake');
+      if (eer && y >= 6) return sea();
+      hint();
+    }
+    function reveal(cl) {
+      W.classList.add('off'); T.setBg(F, 'eqx-trip-beach-afternoon', 'brightness(.85)');
+      SX = 50 + x * 8; SY = 80 - y * 9; const MX = 50 + mx * 8, MY = 80 - my * 9;
+      const KIT = T.prop('beachkit');
+      if (KIT) { T.cellEl(W, KIT, 0, 88, 44, { own: true, cls: 'kit' }); T.cellEl(W, KIT, 1, 79, 47, { own: true, cls: 'kit', s: 0.8 }); }
+      [['hanni', 9, 70, 4, false], ['minji', 17, 97, 0, false], ['haechan', 90, 80, 0, true]].filter(f => T.came(f[0])).forEach(f => T.actor(W, f[0], 'idle', f[1], f[2], { i: f[3], left: f[4], cls: 'crowd' }));
+      if (WMP) { W.querySelector('.melon').style.display = 'none'; mel = T.cellEl(W, WMP, 0, MX, MY + 3, { own: true, cls: 'mel' }); }
+      else { const m = W.querySelector('.melon'); m.style.left = `${MX}%`; m.style.top = `${MY}%`; }
+      me = T.actor(W, 'solar', 'melon', SX, SY + 6, { i: cl || 0, left: MX < SX - 2, cls: 'me' });
+      if (me) W.querySelector('.solar').style.display = 'none';
+      else { W.querySelector('.solar').style.left = `${SX}%`; W.querySelector('.solar').style.top = `${SY}%`; }
+      return W.querySelector('.melon');
+    }
+    function swing() {
+      const st = W.querySelector('.stick'); st.classList.add('sw'); setTimeout(() => st.classList.remove('sw'), 260);
+      swings--; upd(); const d = Math.hypot(mx - x, my - y);
+      if (d < 1) {
+        fin = true; T.skippable(null); T.fx(F, 'flash'); T.fx(F, 'shake'); const m = reveal(3);
+        if (mel) { mel.set(1 + Math.floor(Math.random() * 3)); mel.el.classList.add('split'); } else m.classList.add('split');
+        T.toast(F, 'Split!'); T.later(1500, () => finish(true)); return;
+      }
+      T.toast(F, d < 2 ? 'Thwack! Sand!' : 'Whiff!', true);
+      if (swings <= 0) { fin = true; T.skippable(null); reveal(0); if (me) T.later(400, () => T.burst(W, 'fx-splash', 0, 2, SX + 4, SY + 6)); T.later(1500, () => finish(false)); }
+    }
+    function sea() {
+      fin = true; T.skippable(null); F.classList.add('eer');
+      T.later(400, () => {
+        reveal(0); W.querySelector('.water').style.height = '60%'; T.fx(F, 'redflash');
+        if (me) { me.el.style.top = '52%'; T.burst(W, 'fx-splash', 3, 5, SX, 53); }
+        T.later(900, () => { W.classList.add('gone'); T.cg('eqx-trip-beach-ankledeep-cg', 'eqx-trip-beach-ankledeep'); });
+        const a = T.only(['haechan'], ['jungwon', 'yukari'])[0] || 'yukari', b = T.only(['hanni'], ['hyein', 'fuuka'])[0] || 'fuuka';
+        T.scene(F, [
+          { t: '(The blindfold slips. Solar looks down.) Cold. I’m up to my ankles in the sea. The water keeps pulling the sand out from under my heels, gently, like a hand pulling a sleeve.', red: true },
+          { t: '(Far up the beach, small, the others are shouting her name.) The watermelon is still on its towel, right where they put it. I walked straight past it.' },
+          T.cgLine(null),
+          { who: a, m: 'serious', stand: { id: a, m: 'serious' }, t: 'Solar! Who were you listening to? Nobody said forward. Nobody was saying anything.' },
+          { who: b, m: 'surprised', stand: { id: b, m: 'surprised' }, t: 'You just… kept walking. Straight in. Like someone was calling you.' },
+          { stand: null, t: `(Solar sits with the others, her back to the sea, while ${T.name(a)} cuts the watermelon with a knife.) Nobody wants to play again. That’s fine. I don’t either.` }],
+          () => { hud.remove(); bar.remove(); done({ won: false, grade: 'C', sea: true }); });
+      });
+    }
+    function finish(won) {
+      const honest = (VOICES.find(v => v.honest) || {}).id, liar = (VOICES.find(v => v.liar) || {}).id;
+      if (won && honest) T.bond(honest, 1);
+      const caller = T.only(['minji'], ['hanni', 'hyein']).filter(id => id !== liar)[0];
+      const L = won ? [T.cgLine('eqx-trip-beach-watermelon')].concat(
+        honest ? [{ who: honest, m: 'happy', t: 'SHE DID IT. I was the one who told her! Everyone saw!' }] : [],
+        liar ? [{ who: liar, m: 'flustered', t: 'I was also… helping.' }] : [],
+        liar && caller ? [{ who: caller, m: 'neutral', t: 'You said forward eleven times. She was facing the car park.' }] : [],
+        [T.cgLine(null), () => { if (mel) { mel.el.classList.remove('split'); mel.set(4); } },
+          { t: '(Solar takes the first slice off the plate.) Winner eats first. That’s the rule. I just made it.' },
+          () => { if (mel) mel.set(5); }]) : [
+        { who: T.came('haechan') ? 'haechan' : 'junpei', m: T.came('haechan') ? 'smirk' : 'happy', stand: { id: T.came('haechan') ? 'haechan' : 'junpei', m: 'happy' }, t: 'In your defence, the sand looked a lot like a watermelon.' },
+        { who: 'yukari', m: 'happy', stand: { id: 'yukari', m: 'happy' }, t: 'My turn! Spin me harder than her!' }, { stand: null }];
+      T.scene(F, L, () => { hud.remove(); bar.remove(); done({ won, grade: won ? 'A' : 'B' }); });
+    }
+    bar.addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) { e.stopPropagation(); step(b.dataset.d); } });
+    T.onKey(e => { const m = { ArrowLeft: 'l', ArrowRight: 'r', ArrowUp: 'u', ArrowDown: 'd', Enter: 's', ' ': 's' }[e.key]; if (m && !fin) { e.preventDefault(); step(m); } });
+    T.skippable(() => { if (fin) return; fin = true; reveal(0); T.later(600, () => finish(false)); });
+    T.later(600, () => { if (VOICES[0]) voice(VOICES[0], 'Okay go! Forward-ish!'); });
+  }
+
+  /* ── 4 · dusk ── */
+  const DUSK = {
+    haechan: [{ who: 'haechan', m: 'neutral', t: 'Whoever’s goes out first has to say something true.' },
+      { t: '(Solar holds hers perfectly still and watches him instead of it.) His drops first. He doesn’t look like he minds.' },
+      { who: 'haechan', m: 'blushing', t: 'True thing. I didn’t look at the sea once today. That’s it. That’s the true thing.' }],
+    jungwon: [{ who: 'jungwon', m: 'happy', t: 'You have to hold it perfectly still or the ball drops. That’s the whole trick.' },
+      { t: 'He holds his so still he forgets to breathe. Hers drops first. He looks so sorry about it she laughs until it hurts.' }],
+    hanni: [{ who: 'hanni', m: 'happy', t: 'Make a wish when it drops! That’s the rule! I made it up just now, it’s still a rule!' },
+      { t: 'Hanni’s wish is out loud and it’s about all of them, and it is, Solar thinks, a very good wish.' }],
+    minji: [{ who: 'minji', m: 'neutral', t: 'We used to do these on the roof. At home.' }, { t: 'She doesn’t say which home. Solar doesn’t ask. They light a second pair from the ends of the first.' }],
+    yunjin: [{ who: 'yunjin', m: 'happy', t: 'Okay, okay, write your name in the air, fast, I’ll take the photo—' },
+      { t: 'The photo is two blurred red names, and they’re both spelled wrong, and Yunjin says it’s the best one she’s taken all year.' }]
+  };
+  // the dusk CG per pick: the romances their own, friends the group one (Kat's art list 56B-CG1..5)
+  const DUSK_CG = { haechan: 'dusk-haechan', jungwon: 'dusk-jungwon', minji: 'dusk-minji', hanni: 'dusk-friends', yunjin: 'dusk-friends' };
+  // where the sparkler's tip sits on each melon sheet's crouched cell (6), in that sheet's canvas px (measured on the cut, Nov 30)
+  const TIP = { haechan: [218, 201], hanni: [214, 237], hyein: [262, 330], jungwon: [252, 330], minji: [320, 240], solar: [331, 214], yunjin: [340, 291] };
+  const FXA = [0.46, 0.62];
+  function sparkle(T, w) {
+    const F = T.F, S = T.dyn(F, 'spk'), GY = T.PHONE.matches ? 62 : 66, h = T.PHONE.matches ? 30 : 40;
+    const a = T.actor(S, 'solar', 'melon', T.PHONE.matches ? 36 : 42, GY, { i: 5, h }), b = T.actor(S, w, 'melon', T.PHONE.matches ? 66 : 58, GY, { i: 5, h, left: true });
+    const FX = T.prop('fx-sparkler'); if (!FX) return;
+    const buds = [a, b].filter(Boolean).map((o, j) => {
+      const tp = TIP[o.who] || [o.s.e.ax + 60, o.s.e.gy - 150], k = h / T.FIG, dx = (tp[0] - o.s.e.ax) * k * (o.el.classList.contains('l') ? -1 : 1), dy = (tp[1] - o.s.e.gy) * k;
+      const c = T.cellEl(S, FX, 0, `calc(${o.el.style.left} + ${dx}cqh)`, `calc(${o.el.style.top} + ${dy}cqh)`, { h, fa: FXA, cls: 'spark' });
+      return { c, off: j * 0.9 };
+    });
+    const LIFE = [[0, 0.7], [1, 0.8], [2, 0.6], [3, 0.5], [2, 0.3], [3, 1.2], [4, 1.4], [5, 0.6]], TOT = LIFE.reduce((s, l) => s + l[1], 0);
+    if (T.RM.matches) { buds.forEach(o => o.c.set(3)); return; }
+    T.loop((dt, t) => {
+      if (!S.isConnected) return false;
+      buds.forEach(o => { let u = ((t / 1000) + o.off) % (TOT + 0.5), j = 0; while (j < LIFE.length && u > LIFE[j][1]) { u -= LIFE[j][1]; j++; } o.c.el.style.opacity = j >= LIFE.length ? 0 : 1; if (j < LIFE.length) o.c.set(LIFE[j][0]); });
+    });
+  }
+  // the rare footprints (fx-prints, one of Kat's two versions) over her footprints background: up out of the sea to the towels, and back
+  function prints(T) {
+    const F = T.F, P = T.prop('fx-prints'), Dd = T.dyn(F, 'prn'), KIT = T.prop('beachkit');
+    if (KIT) T.cellEl(Dd, KIT, 2, 30, 93, { own: true, cls: 'kit' });
+    if (!P) { const f = T.dyn(F, 'feet'); setTimeout(() => f.classList.add('on'), 50); return; }
+    const path = [], N = 7; for (let i = 0; i < N; i++) { const u = i / (N - 1); path.push([92 - u * 56, 72 + u * 18]); }
+    path.forEach((pt, i) => T.later(600 + i * 520, () => { const c = T.cellEl(Dd, P, 0, pt[0], pt[1], { left: true, s: 0.7 }); T.later(1800, () => c.set(1)); T.later(4200, () => c.set(2)); }));
+    path.slice().reverse().forEach((pt, i) => T.later(600 + N * 520 + 900 + i * 520, () => { const c = T.cellEl(Dd, P, 3, pt[0] + 3, pt[1] + 3, { left: true, s: 0.7 }); T.later(2000, () => c.set(4)); }));
+    T.later(600 + N * 1040 + 1200, () => T.cellEl(Dd, P, 5, 95, 70, { left: true, s: 0.7 }));
+  }
+  function dusk(T, done) {
+    const F = T.F, s = T.st;
+    T.setBg(F, 'eqx-trip-beach-dusk');
+    T.card(F, { k: 'Evening', t: 'The last <span>sparkler</span>', p: 'The sun goes into the sea. Somebody finds a pack of sparklers in the beach house.' }, () => {
+      const unsparkle = () => F.querySelectorAll('.spk').forEach(n => n.remove());
+      const list = T.only(['haechan', 'jungwon', 'hanni', 'minji', 'yunjin'], ['hyein', 'yukari']);
+      const pick = list.filter(w => DUSK[w]).map(w => {
+        const open = () => { if (T.cg(`eqx-trip-beach-${DUSK_CG[w]}`) === 'cg') return; if (T.sheet(w, 'melon')) sparkle(T, w); else T.F.appendChild(Object.assign(document.createElement('img'), { className: 'dyn stand', alt: '', src: T.face(w, 'happy') })); };
+        return { t: T.name(w), fn: () => { s.picks.dusk = w; T.bond(w, 2); if (T.dating(w)) T.bond(w, 1); T.save(); }, go: [open].concat(DUSK[w], [unsparkle, () => F.querySelectorAll('.stand').forEach(n => n.remove()), T.cgLine(null)]) };
+      });
+      let L = [{ k: 'Dusk · 8/3', t: 'One sparkler left in the packet. No, two. That’s one each. (Solar holds them up.) Who wants the other one?', pick }, { stand: null }];
+      if (!pick.length) L = [{ k: 'Dusk · 8/3', t: 'One sparkler left in the packet. Solar lights it herself and writes her name on the dark until it goes out.' /* NEW */ }];
+      if (T.eer) {
+        const f = T.only(['fuuka'], ['yukari', 'mitsuru'])[0] || 'yukari';
+        L = L.concat([() => { F.classList.add('eer'); T.setBg(F, 'eqx-trip-beach-prints'); prints(T); },
+          { t: '(Solar looks down the beach.) Footprints. Coming up out of the sea, to our towels. Bare feet, small, still wet.', red: true },
+          { t: '(She watches them stop at her towel, and turn, and go back down into the water.) Nobody came up the beach. We were all here the whole time.' },
+          { who: f, m: 'serious', stand: { id: f, m: 'serious' }, t: 'Let’s… go in now. It’s getting dark. Let’s all go in together.' }, { stand: null },
+          () => { F.classList.remove('eer'); F.querySelectorAll('.prn, .feet').forEach(n => n.remove()); }]);
+      }
+      L.push({ bg: 'eqx-trip-beach-night', t: '(Solar shakes out her sandals on the night train platform.) Sand in everything. Somebody’s asleep on somebody already. Best day of the summer.' });
+      T.scene(F, L, () => T.card(F, { k: 'Trip complete', t: 'Back to <span>Iwatodai</span>', p: 'The last train in, the dorm lights still on.' /* NEW */ }, () => done(), 3200));
+    }, 1800);
+  }
+
+  D.beach = {
+    id: 'beach', title: 'The beach', place: 'Down the coast', music: 'trip', bg: 'eqx-trip-beach-morning', rest: 'idle',
+    cal: { from: '8/3', to: '8/3', place: 'The beach', slots: ['early', 'after', 'evening', 'late'], note: 'A day at the beach down the coast.' },
+    cast: ['yukari', 'junpei', 'akihiko', 'mitsuru', 'fuuka', 'aigis', 'ken', 'koromaru', 'shinjiro', 'haechan', 'jungwon', 'minji', 'hanni', 'hyein', 'yunjin', 'jihoon'],
+    days: { '8/3': { early: 'depart', after: ['plan', 'volley', 'melon'], evening: 'dusk' } },
+    parts: { depart: Object.assign(depart, { noBegin: true }), plan, volley, melon, dusk }
+  };
+})();

@@ -17,12 +17,35 @@
                          effects (anchor them on the cell), ui-places the planner icons, the rest props
        ui: { <name>: { w, h, v } }   single pictures <name>.webp: ui-card (opaque title-card art), ui-blindfold
                          (a see-through full-screen overlay)
+       bg, cg: [slug, ...]   (Dec 2) the backgrounds / CGs cut as assets/femc/bg|cg/eqx-trip-<trip>-<slug>.webp:
+                         equinox/trips.js shows a placeholder for any picture not listed (--index-only refreshes these)
        A key ending -v1 / -v2 (people slugs, props) is one of two versions of the same sheet: pick one at random
        each play (Kat, Nov 29).
      }
    }   v = the source's hash (cache version). */
 window.EQX_TRIPS = {
  "beach": {
+  "bg": [
+   "afternoon",
+   "ankledeep",
+   "beachhouse",
+   "court",
+   "dusk",
+   "morning",
+   "night",
+   "pier",
+   "pools",
+   "prints"
+  ],
+  "cg": [
+   "beachhouse-cg",
+   "dusk-haechan",
+   "dusk-jungwon",
+   "dusk-minji",
+   "pier-cg",
+   "volleyball",
+   "watermelon"
+  ],
   "people": {
    "haechan": {
     "idle": {
@@ -895,6 +918,28 @@ window.EQX_TRIPS = {
  },
  "fig": 493,
  "onsen": {
+  "bg": [
+   "bath-corridor",
+   "bath-corridor-red",
+   "bath-outside",
+   "footbath",
+   "frontdesk",
+   "gameroom",
+   "garden",
+   "genkan",
+   "genkan-red",
+   "gorge",
+   "hut",
+   "inn-day",
+   "inn-night",
+   "lanternpath",
+   "room",
+   "street"
+  ],
+  "cg": [
+   "hut-haechan",
+   "hut-jungwon"
+  ],
   "people": {
    "haechan": {
     "inn": {
@@ -1122,6 +1167,34 @@ window.EQX_TRIPS = {
   }
  },
  "school": {
+  "bg": [
+   "arcade",
+   "bamboo",
+   "corridor",
+   "corridor-red",
+   "gates",
+   "inn-lobby",
+   "inn-outside",
+   "kimono",
+   "kiyomizu",
+   "lanes",
+   "lanes-evening",
+   "river-dusk",
+   "rockgarden",
+   "room-night",
+   "room-seventh",
+   "train",
+   "vending",
+   "vending-red"
+  ],
+  "cg": [
+   "caught",
+   "class-photo",
+   "pillowfight",
+   "train-cards",
+   "vending-haechan",
+   "vending-jungwon"
+  ],
   "layers": {
    "corridor": {
     "far": {
