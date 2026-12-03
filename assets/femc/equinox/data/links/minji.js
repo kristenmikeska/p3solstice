@@ -1356,7 +1356,7 @@
       { s: 'minji', f: 'neutral', t: "And it's not loaded. That's the other thing. The man said the back leaks. You have to load it somewhere properly dark or the first few frames come out orange. I've been carrying it around empty for three days because I'm scared I'll ruin the roll in the first second and February will be orange." },
       { s: 'minji', f: 'neutral', t: "...Come back to the guesthouse. I need somewhere with no windows and somebody with hands that work." },
 
-      { place: 'Kirijo Guesthouse · Linen Cupboard', time: 'Evening', bg: 'kirijo-guesthouse-night', music: 'night', soft: true },
+      { place: 'Kirijo Guesthouse · Linen Cupboard', time: 'Evening', bg: 'eqx-guesthouse-linen-cupboard', music: 'night', soft: true },
       // BG: eqx-guesthouse-linen-cupboard — a narrow linen cupboard under a guesthouse staircase at night, shelves of folded white sheets and towels up to the sloping ceiling, a bare bulb on a pull cord switched off, a thin line of hallway light under the door.
       { n: "The only properly dark place in the Kirijo guesthouse was the linen cupboard under the stairs, which Minji knew because she'd checked every room in the building for it on the first night in April, the way you check a new house for exits. It was narrow and deep and stacked to its sloping ceiling with sheets, and it smelled of starch and cold cotton and, faintly, of the rice from the kitchen on the other side of the wall." },
       { n: "They got in. Minji pulled the door shut. The line of hallway light under it was the only thing left in the world, and then Minji put a folded towel along the bottom of the door with her foot, and it wasn't." },
@@ -1433,6 +1433,7 @@
     { after: '2/8', title: '12: thirty-seven', place: 'Paulownia Mall · Ground Floor', time: 'After School', music: 'mystery', scene: [
       { bg: 'paulownia-mall' },
       // BG: paulownia-photo-counter (as danielle.js rank 4) — a small one-hour photo shop on a mall's ground floor, a counter with paper envelopes and a rack of disposable cameras, a print machine humming behind it, warm fluorescent light, a bench outside under a potted ficus.
+      { bg: 'eqx-paulownia-photo-counter' },
       { n: "She'd thought the roll would last the month. It lasted six days. She said so on the monorail, ashamed and thrilled, the way you'd confess to eating a whole cake: once she couldn't check, everything was worth it, and she'd walked round Iwatodai for six days with the camera on its cracked strap round her neck winding it on and on with her careful thumb until the lever wouldn't go any further, and then she'd sat on the guesthouse stairs and rewound it, slowly, feeling the film go back into its can like a breath going out." },
       { n: "The one-hour photo shop sat between the flower shop and the place that sold phone straps, with its humming machine and its rack of disposable cameras by the door, yellow and black. The man behind the counter had the cardigan and the magnifying glass on its cord, and he looked at Minji over the top of it the way you'd look at a regular, and wrote *KIM* on a paper envelope in very neat katakana, and said *one hour*." },
       { n: "When they came back he had the envelope ready on the counter, and the negatives in a long sleeve beside it, and he tapped the sleeve with one finger before he gave it to her." },

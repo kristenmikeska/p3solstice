@@ -72360,6 +72360,204 @@
     "assets/femc/equinox/art/menu/sink-7.webp": "a8958e3ad9f324144bc11463bed0ef30f27fa95db31cca57ab1d7ddb88ce72ff"
    },
    "placement": "P3 menu sinking animation frame 8 of 8 (demo 164 menu-command.html, replaces the code-made hair sway and blink); tools/equinox-menu-art.py sink_frames"
+  },
+  {
+   "batch": 221,
+   "source": "Equinox/eqx-jihoon-last-strip.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "d776d780e48f863e85bf5cf4e6775a4471bd789d1248879f50e130531abce53a",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-jihoon-last-strip.webp",
+   "placement": "Equinox CG (its { cg } line was already in the link file) · art batch 221 (Dec 2)"
+  },
+  {
+   "batch": 221,
+   "source": "Equinox/eqx-jihoon-red-light.png",
+   "size": [
+    1671,
+    941
+   ],
+   "sha256": "fd65ba84eb15f09633b63bfa3634924c697b241d1b6f09c22ca949bcb552639c",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-jihoon-red-light.webp",
+   "placement": "Equinox CG (its { cg } line was already in the link file) · art batch 221 (Dec 2)"
+  },
+  {
+   "batch": 221,
+   "source": "Equinox/eqx-jihoon-the-phone.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "391f7d4c907195c1cda0951d16e7df832e3eef9b7604a68dc26ffa1e1aac63fa",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-jihoon-the-phone.webp",
+   "placement": "Equinox CG (its { cg } line was already in the link file) · art batch 221 (Dec 2)"
+  },
+  {
+   "batch": 221,
+   "source": "Equinox/eqx-jihoon-turned-shelf.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "42f87594d8bd29d8e2c61114ae3e88d35b4ec5209c01e055f374aec3746b60d0",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-jihoon-turned-shelf.webp",
+   "placement": "Equinox CG (its { cg } line was already in the link file) · art batch 221 (Dec 2)"
+  },
+  {
+   "batch": 221,
+   "source": "Equinox/eqx-shinjiro-two-chairs.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "a034706ebe748f2d3beaa81bb86fbfc295c086ee3027ebed854b038e2146facc",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-shinjiro-two-chairs.webp",
+   "placement": "Equinox CG (its { cg } line was already in the link file) · art batch 221 (Dec 2)"
+  },
+  {
+   "batch": 221,
+   "source": "Equinox/eqx-tempered.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "0b69ff9488fdd5596433695d3405e066c32fb5fb66956c630d9e992fe02ff416",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-tempered.webp",
+   "placement": "Equinox CG (its { cg } line was already in the link file) · art batch 221 (Dec 2)"
+  },
+  {
+   "batch": 221,
+   "source": "Equinox/eqx-thirty-seven.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "a6adee33de09f3673390c7ee0f6e3f50af832e21d38fe1c9a3f2b20ffd7e032c",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-thirty-seven.webp",
+   "placement": "Equinox CG (its { cg } line was already in the link file) · art batch 221 (Dec 2)"
+  },
+  {
+   "batch": 221,
+   "source": "Equinox/eqx-guesthouse-linen-cupboard.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "e5c248083cc390d3bc8b71986794b5a3ee42b095de8ec0d610e1a8579b25b578",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-guesthouse-linen-cupboard.webp",
+   "placement": "Equinox background, wired in the link files · art batch 221 (Dec 2)"
+  },
+  {
+   "batch": 221,
+   "source": "Equinox/eqx-paulownia-photo-counter.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "e64642676a433bdf5629a5341b4f454c48608f583d9833dd9b9e83872120d8f7",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-paulownia-photo-counter.webp",
+   "placement": "Equinox background, wired in the link files · art batch 221 (Dec 2)"
+  },
+  {
+   "batch": 221,
+   "source": "Equinox/eq-partycard-aigis.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "bc4315332e6e88e9c1f8563ca238a46b6308feaab9233d25d067a7f21fee7ed0",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/partycard/aigis.webp",
+   "outputs": {
+    "assets/femc/equinox/art/partycard/aigis.webp": "5aad0157e8ac72a6723fe7cc40198df4f7f6e9bbd57a90111a1c26decb7d1b96"
+   },
+   "placement": "Equinox art 70, party card (demo 159 menu-party.html); tools/equinox-menu-art.py · art batch 221 (Dec 2)"
+  },
+  {
+   "batch": 221,
+   "source": "Equinox/eq-partycard-junpei.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "99894482ff83f0f1e5333626b60cabf511c0bfc23c04245630fc9df7d2575401",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/partycard/junpei.webp",
+   "outputs": {
+    "assets/femc/equinox/art/partycard/junpei.webp": "f96367b761cf8b4e88e1f7210a74f563a8823d4f312d610e1a2738bdc20e783a"
+   },
+   "placement": "Equinox art 70, party card (demo 159 menu-party.html); tools/equinox-menu-art.py · art batch 221 (Dec 2)"
+  },
+  {
+   "batch": 221,
+   "source": "Equinox/eq-partycard-shinjiro.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "6cfe3f193e7684e5ac78dc07c0bf3673a8554413ef7fe3ccc88005f2db18be25",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/partycard/shinjiro.webp",
+   "outputs": {
+    "assets/femc/equinox/art/partycard/shinjiro.webp": "33b898fa9de6f0df24107f8c89cdf809915f6d926e3002191632a1a7b41e967d"
+   },
+   "placement": "Equinox art 70, party card (demo 159 menu-party.html); tools/equinox-menu-art.py · art batch 221 (Dec 2)"
+  },
+  {
+   "batch": 221,
+   "source": "Equinox/eq-partycard-koromaru.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "sha256": "cfb8484ad2276031ba52b5e2adaf18301ead106e60830b2ad20d7fa7b364183c",
+   "status": "demo",
+   "destination": "assets/femc/equinox/art/partycard/koromaru.webp",
+   "outputs": {
+    "assets/femc/equinox/art/partycard/koromaru.webp": "7ea906c1a10dcb4b8e9dfdb9d72af7aefe203351179674bccf84026d37cc0e38"
+   },
+   "placement": "Equinox art 70, party card (demo 159 menu-party.html); tools/equinox-menu-art.py (face hand-set: FACE_SET) · art batch 221 (Dec 2)"
+  },
+  {
+   "batch": 221,
+   "source": "Equinox/eq-lvup-jungwon.png",
+   "size": [
+    1086,
+    1448
+   ],
+   "sha256": "28c05cce430b6ff197b33715db0005ab466052168ce51fd0113b3e42a88a740d",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/levelup/jungwon.webp",
+   "outputs": {
+    "assets/femc/equinox/art/levelup/jungwon.webp": "7ab571b3c744e94d7b3d0ecf5035bad21e22bf2245c542f6ed0b6305358b3a90"
+   },
+   "placement": "Equinox art 67J, level-up portrait (in game: equinox/battle/levelup.js); tools/equinox-menu-art.py · art batch 221 (Dec 2)"
+  },
+  {
+   "batch": 221,
+   "source": "Equinox/eq-lvup-minji.png",
+   "size": [
+    1086,
+    1448
+   ],
+   "sha256": "18e90b6de879338c99ed354d58580154d0ce1f0f9b7b5b79dc778ff7041dd4f1",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/levelup/minji.webp",
+   "outputs": {
+    "assets/femc/equinox/art/levelup/minji.webp": "595461a242df85710b2c81eb0504484c9d583d6940a97c243828e6460e71ce53"
+   },
+   "placement": "Equinox art 67J, level-up portrait (in game: equinox/battle/levelup.js); tools/equinox-menu-art.py · art batch 221 (Dec 2)"
   }
  ],
  "batch1Validation": {

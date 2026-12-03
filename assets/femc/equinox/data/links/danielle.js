@@ -550,6 +550,7 @@
 
       { place: 'Paulownia Mall · Ground Floor', time: 'After School', bg: 'paulownia-mall', music: 'tender', soft: true },
       // BG: paulownia-photo-counter — a small one-hour photo shop on a mall's ground floor, a counter with paper envelopes and a rack of disposable cameras, a print machine humming behind it, warm fluorescent light, a bench outside under a potted ficus.
+      { bg: 'eqx-paulownia-photo-counter' },
       { n: "The photo shop was between the flower shop and a place that sold phone straps, a narrow little room with a counter and a humming machine behind it and a rack of disposable cameras by the door in a row, yellow and black, like a row of bees. The man at the counter had a cardigan and a magnifying glass on a cord and the air of somebody who had been developing other people's holidays for thirty years and had never once been surprised. He took the camera from Danielle and wrote her name on a paper envelope in very neat katakana and said *one hour*." },
       { n: "They sat on the bench outside under a potted ficus and waited. Danielle bought coffees from the machine by the escalator, hot cans, and handed one over without looking." },
       { s: 'danielle', f: 'neutral', t: "A hundred and twenty. Machine coffee's cheaper. I passed the savings on to you. Your tab is now eight hundred and twenty. I rounded nothing. I'm in a very precise mood." },

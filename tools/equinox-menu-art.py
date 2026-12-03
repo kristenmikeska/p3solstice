@@ -83,6 +83,7 @@ ANIMS = {'eq-menu-splash.png': ('menu', 'menu-splash')}                         
 PARTY = ['solar', 'haechan-1', 'haechan-2', 'jungwon', 'minji', 'jihoon-1', 'jihoon-2', 'hanni', 'yunjin', 'hyein', 'hyein-1', 'akihiko',
          'mitsuru', 'yukari', 'junpei', 'aigis', 'shinjiro', 'koromaru', 'ken', 'haechan', 'jihoon']          # 70: eq-partycard-<name>.png
 PC_RES = 0.75
+FACE_SET = {'koromaru': (470, 425, 240)}   # Dec 2: Koromaru's head (dog: Vision finds no face), measured on eq-partycard-koromaru.png
 PATTERNS = {'eq-menu-pattern.png': 'pattern', 'eq-menu-pattern-2.png': 'pattern-2'}   # 67D (two takes)
 problems = bui.problems
 
@@ -150,6 +151,8 @@ def party_cards(index):
     face = {}
     for n, line in zip(got, out):
         f = line.split()
+        if (f[-1] == 'NOFACE' or len(f) < 7) and n in FACE_SET:   # the face finder only knows people: hand-set (source px)
+            W, H = Image.open(got[n]).size; cx, cy, w = FACE_SET[n]; face[n] = (W, H, cx, cy, w); continue
         if f[-1] == 'NOFACE' or len(f) < 7: problems.append(f'{got[n].name}: no face found (not cut)'); continue
         W, H, x, y, w, h = map(float, f[-6:]); face[n] = (W, H, x + w / 2, y + h / 2, w)
     SW, SH, scx, scy, sw = face['solar']
