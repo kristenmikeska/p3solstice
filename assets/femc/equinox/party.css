@@ -185,7 +185,9 @@
    cutter's box. Behind it, the member's Persona as a black shadow edged in red, rising on hover / focus with a slow glow (demo 159). */
 .g-fm-ov.is-page .g-fm-body .eqx-pa .eqx-pa-card .g-pm-pic.eqx-pa-pc { z-index: 1; background: none; transform: skewX(6deg); }
 .g-fm-ov.is-page .g-fm-body .eqx-pa .eqx-pa-card > .g-pm { background: var(--p-ink); }
-.g-fm-ov.is-page .g-fm-body .eqx-pa .eqx-pa-fr { position: absolute; top: 0; left: 50%; height: 100%; aspect-ratio: 2 / 3; transform: translateX(-50%); }
+/* Dec 2 (Kat: too small in the game): an older `.g-pm-pic > span` rule squeezed this frame to the card's width; this one wins,
+   so it is a true 2:3 at the card's full height, as in the demo (wider than the card, centred, the sides cropped) */
+.g-fm-ov.is-page .g-fm-body .eqx-pa .eqx-pa-card .g-pm-pic > .eqx-pa-fr { position: absolute; display: block; top: 0; left: 50%; width: auto; height: 100%; aspect-ratio: 2 / 3; transform: translateX(-50%); font: inherit; }
 .g-fm-ov.is-page .g-fm-body .eqx-pa .eqx-pa-card .g-pm-pic.eqx-pa-pc img { position: absolute; width: auto; height: auto; max-width: none; object-fit: fill; filter: none; }
 .g-fm-ov.is-page .g-fm-body .eqx-pa .eqx-pa-psh { position: absolute; z-index: 0; left: -30%; right: -30%; top: -6%; height: 88%; opacity: 0; transform: skewX(6deg) translateY(8%) scale(.86); transition: opacity .45s ease-out, transform .9s cubic-bezier(.2, .9, .3, 1.15); pointer-events: none; }
 .g-fm-ov.is-page .g-fm-body .eqx-pa .eqx-pa-psh img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: contain; object-position: 50% 15%; filter: brightness(0) drop-shadow(0 0 .9cqh rgba(215, 16, 44, .95)) drop-shadow(0 0 2.4cqh rgba(143, 11, 31, .8)); opacity: .9; }
