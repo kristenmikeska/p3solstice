@@ -143,11 +143,28 @@
 .g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.play .eqx-mh-shards { animation: eqxMhFade .5s .8s both; }
 .g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.play .g-fmh-list li { animation: eqxMhPwIn .3s calc(.95s + var(--i) * 40ms) ease-out both; }
 @keyframes eqxMhPwIn { from { opacity: 0; translate: calc(-6 * var(--u)) calc(2 * var(--u)); } }
-/* ── the close: the water drains and everything drops away ── */
-.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.closing :is(.eqx-mh-deep, .eqx-mh-sink, .eqx-mh-vmenu, .eqx-mh-bubs), .g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.closing .g-fmh-list { animation: eqxMhDrain .72s cubic-bezier(.55, 0, .9, .4) both; }
-.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.closing .eqx-mh-sink { animation-delay: .05s; } .g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.closing .g-fmh-list { animation-delay: 0s; animation-duration: .5s; }
-@keyframes eqxMhDrain { to { translate: 0 110cqh; } }
-.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.closing :is(.g-fmh-wallet, .g-fmh-guide, .g-fmh-bq, .eqx-mh-shards) { opacity: 0; transition: opacity .2s; }
+/* ── the close (Dec 2, Kat: "an exit animation the way it enters with the water splash"): surfacing, the opening in reverse.
+   0-.45 s the list, MENU and the corners rise and fade, Solar is pulled up toward the light, the bubbles rush up;
+   .3-.85 s the red water closes up to the surface; .55-1.1 s the splash plays backwards, falling back as the world returns.
+   menuhome.js presses menu.js's own Close at 1.12 s. ── */
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.closing .g-fmh-list li { animation: eqxMhOutUp .42s calc((8 - var(--i)) * 22ms) cubic-bezier(.5, 0, .9, .5) both; }
+@keyframes eqxMhOutUp { to { opacity: 0; translate: calc(4 * var(--u)) calc(-8 * var(--u)); } }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.closing :is(.g-fmh-wallet, .g-fmh-guide, .g-fmh-bq, .eqx-mh-shards, .eqx-mh-deco) { animation: eqxMhFadeOut .3s ease-in both; }
+@keyframes eqxMhFadeOut { to { opacity: 0; } }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.closing .eqx-mh-vmenu { animation: eqxMhVOut .45s .05s cubic-bezier(.5, 0, .9, .5) both; }
+@keyframes eqxMhVOut { to { opacity: 0; transform: translateY(-80%); } }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.closing .eqx-mh-sink { animation: eqxMhSurface .75s .05s cubic-bezier(.55, 0, .85, .35) both; }
+@keyframes eqxMhSurface { 0% { transform: none; } 25% { transform: translate(calc(.6 * var(--u)), calc(2 * var(--u))) rotate(-2deg); } 100% { opacity: 0; transform: translate(calc(5 * var(--u)), calc(-46 * var(--u))) rotate(-12deg) scale(1.06); } }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.closing .eqx-mh-bubs { animation: eqxMhFadeOut .4s .55s both; }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.closing .eqx-mh-deep { animation: eqxMhDOut .58s .3s cubic-bezier(.6, 0, .85, .4) both; }
+@keyframes eqxMhDOut { 0% { clip-path: circle(150% at 50% 0%); } 100% { clip-path: circle(0% at 50% 0%); } }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.closing .eqx-mh-spl { animation: eqxMhSplBack .6s .52s both; }
+@keyframes eqxMhSplBack { 0%, 75% { opacity: 1; } 100% { opacity: 0; } }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.closing .eqx-mh-spl img { animation: eqxMhSplF .11s calc(.52s + (5 - var(--k)) * .09s) forwards; }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.closing .eqx-mh-spl img:first-child { animation: eqxMhSplLast .2s 1s both; }
+@keyframes eqxMhSplLast { 0% { opacity: 1; } 100% { opacity: 0; } }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.closing .eqx-mh-world { animation: eqxMhWorldBack .5s .55s ease-out both; }
+@keyframes eqxMhWorldBack { from { filter: brightness(.55) saturate(.6); } }
 
 /* reduced motion, or the game's Performance setting (html.eqx-still, which menuhome.js reads as .still): nothing loops or moves */
 .g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.still .eqx-mh-bubs i, .g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.still .eqx-mh-deep .caus, .g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.still .eqx-mh-sink .bob, .g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.still .eqx-mh-sinkwrap::after, .g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.still .eqx-mh-shards i { animation: none; }

@@ -13,7 +13,7 @@
      the chosen hour (li.sel, watched). Wide screens use Kat's layout from the demo's editor (LAYOUT["wide-dial"]: per-word,
      clock, Solar, tip and wallet offsets); tall (phone) screens use the demo's tall defaults.
    - Motion: the opening (`.play`, 2.2 s) only when menu.js marks the paint as an entry (`.g-fmh.enter`), not when a page goes
-     back to the list. Closing from the list (Esc or the Close key) drains the water first (0.72 s), then presses menu.js's own
+     back to the list. Closing from the list (Esc or the Close key) surfaces (the splash in reverse, 1.12 s), then presses menu.js's own
      [data-close]. Reduced motion or the game's Performance setting (html.eqx-still): no opening, no drain, Solar on one frame,
      nothing loops.
    Styles: equinox/menuhome.css. Loads on femc-equinox-game.html after game/menu.js and art/menu/index.js; returns at once unless
@@ -146,14 +146,14 @@
     })();
   }
 
-  /* ── Closing from the list: the water drains, then menu.js's own Close ── */
+  /* ── Closing from the list: she surfaces and the splash falls back (menuhome.css), then menu.js's own Close ── */
   function closeVia(h) {
     const btn = h.querySelector('.g-fmh-guide [data-close]');
     if (!btn || h.classList.contains('closing')) return;
     const go = () => { h._mhPass = true; try { btn.click(); } finally { h._mhPass = false; } };
     if (still()) return go();
     h.classList.remove('play'); h.classList.add('closing');
-    setTimeout(go, 740);
+    setTimeout(go, 1120); // Dec 2: the surfacing exit (menuhome.css) runs 1.12 s
   }
   const topOv = () => Array.from(document.querySelectorAll('.g-overlay:not(.out)')).pop();
   addEventListener('keydown', e => {
