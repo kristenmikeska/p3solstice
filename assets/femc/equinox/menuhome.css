@@ -1,0 +1,158 @@
+/* Persona 3: Equinox · The P3 menu home (Dec 2 2026; Kat's pick of demo 164, mockups/equinox-ideas/menu-command.html, "P3 (picked)",
+   the Clock face list, her wide layout). Dresses menu.js's home screen (.g-fmh) once equinox/menuhome.js has marked it .eqx-mh;
+   the rules are the demo's, renamed (.p3 .deep → .eqx-mh-deep, .pw → menu.js's li / button, .wal → .g-fmh-wallet,
+   .tip3 → .g-fmh-guide, .frame.play / .closing → .eqx-mh.play / .closing). The selectors on menu.js's own nodes are long on
+   purpose: they must beat solstice-menu.css, ui.css and icons.css. u = min(1cqh, .75cqw) of the home screen (a size container),
+   every place measured in u from its centre. Loaded last on femc-equinox-game.html; Solstice never loads it. */
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh { --u: min(1cqh, .75cqw); --mh-ink: #0a0304; --mh-blood: #2a0509; --mh-crim: #8f0b1f; --mh-red: #d7102c; --mh-bone: #f6efe9;
+  --mh-loud: "Barlow Condensed", "Avenir Next Condensed", "Arial Narrow", sans-serif; --mh-body: "Avenir Next", "Barlow Semi Condensed", "Helvetica Neue", sans-serif;
+  --mh-swing: cubic-bezier(.6, 0, .2, 1);
+  container-type: size; background: var(--mh-ink); color: var(--mh-bone); }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh::before, .g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh::after { display: none !important; }
+/* menu.js's other pieces (backdrop, ghost words, Solar standing, date box, party stack, ui.js's ghost and ripples) step aside */
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh > :not(.eqx-mh-stage):not(.g-fmh-list):not(.g-fmh-wallet):not(.g-fmh-guide):not(.g-fmh-bq):not(.g-fmh-h) { display: none !important; }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.closing { pointer-events: none; }
+
+/* the field, then the Well's water over it */
+.eqx-mh-stage { position: absolute; inset: 0; pointer-events: none; }
+.eqx-mh-stage > * { position: absolute; pointer-events: none; }
+.eqx-mh-world { inset: -3%; background: #070203 center / cover no-repeat; filter: brightness(.8) saturate(.85); }
+.eqx-mh-deep { inset: 0; z-index: 2; overflow: hidden; background: var(--mh-blood); clip-path: circle(150% at 50% 100%); }
+.eqx-mh-deep img { position: absolute; inset: -4%; width: 108%; height: 108%; max-width: none; object-fit: cover; }
+.eqx-mh-deep:not(.art)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #e2333f 0%, #8f0b1f 34%, #3a0610 72%, #1a0306 100%); mix-blend-mode: multiply; }
+.eqx-mh-deep .caus { position: absolute; z-index: 1; inset: 0 -20% 50% -20%; opacity: .32; mix-blend-mode: screen;
+  background: repeating-linear-gradient(97deg, rgba(246, 239, 233, .55) 0 calc(.5 * var(--u)), transparent calc(.5 * var(--u)) calc(4 * var(--u))),
+              repeating-linear-gradient(81deg, rgba(246, 239, 233, .4) 0 calc(.35 * var(--u)), transparent calc(.35 * var(--u)) calc(6 * var(--u)));
+  -webkit-mask: linear-gradient(#000, transparent); mask: linear-gradient(#000, transparent); animation: eqxMhCaus 9s linear infinite; }
+.eqx-mh-deep.art .caus { opacity: .14; }
+@keyframes eqxMhCaus { to { transform: translateX(calc(12 * var(--u))); } }
+.eqx-mh-deep .surf { position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: calc(1.2 * var(--u)); background: linear-gradient(rgba(246, 239, 233, .55), transparent); }
+/* the splash (Kat's six frames, once) and the bubbles */
+.eqx-mh-spl { inset: 0; z-index: 3; opacity: 0; }
+.eqx-mh-spl img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 100%; opacity: 0; }
+.eqx-mh-bubs { inset: 0; z-index: 4; overflow: hidden; }
+.eqx-mh-bubs i { position: absolute; left: var(--bx); bottom: -6%; width: calc(var(--bs) * var(--u)); height: calc(var(--bs) * var(--u)); border-radius: 50%;
+  border: calc(.22 * var(--u)) solid rgba(246, 239, 233, .5); background: radial-gradient(circle at 32% 30%, rgba(246, 239, 233, .45) 0 18%, transparent 24%);
+  animation: eqxMhRise var(--bd) var(--bl) linear infinite; }
+@keyframes eqxMhRise { 0% { transform: translate(0, 0); opacity: 0; } 8% { opacity: 1; } 50% { transform: translate(calc(var(--bw) * var(--u)), -60cqh); } 100% { transform: translate(0, -118cqh); opacity: .2; } }
+/* the red vertical MENU, behind her */
+.eqx-mh-vmenu { z-index: 4; left: calc(50cqw + var(--vx) * var(--u)); top: 50%; transform: translateY(-50%); }
+.eqx-mh-vmenu img { display: block; height: calc(var(--vs) * 2.25 * var(--u)); width: auto; max-width: none; }
+.eqx-mh-vmenu.txt { writing-mode: vertical-rl; transform: translateY(-50%) rotate(180deg); font: 400 calc(var(--vs) * var(--u))/.8 Anton, Impact, sans-serif; color: var(--mh-crim); white-space: nowrap; }
+/* Solar sinking, upside down, painted in the water's colours and fading into it (the demo's "Into the water") */
+/* The fade is the demo's 118° mask (black 34%, .55 at 52%, clear at 72%), with its stops set in u from the screen's centre so it
+   falls on her the same way on any shape (the demo's frame was always 16:9 or 3:4; a phone is taller): stop = (the gradient
+   line's length here − its length in the demo's frame) / 2 + where the demo's stop sat, in u. */
+.eqx-mh-sinkwrap { inset: 0; z-index: 5; --mk: calc((88.295cqw + 46.947cqh - var(--mL) * var(--u)) / 2);
+  -webkit-mask: linear-gradient(118deg, #000 calc(var(--mk) + var(--m0) * var(--u)), rgba(0, 0, 0, .55) calc(var(--mk) + var(--m1) * var(--u)), transparent calc(var(--mk) + var(--m2) * var(--u)));
+  mask: linear-gradient(118deg, #000 calc(var(--mk) + var(--m0) * var(--u)), rgba(0, 0, 0, .55) calc(var(--mk) + var(--m1) * var(--u)), transparent calc(var(--mk) + var(--m2) * var(--u))); }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh { --mL: 204.1; --m0: 69.39; --m1: 106.13; --m2: 146.95; }   /* the demo's 178 x 100 u frame */
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh[data-mh-shape="tall"] { --mL: 201; --m0: 68.34; --m1: 104.52; --m2: 144.72; }   /* its 133 x 178 u phone frame */
+.eqx-mh-sinkwrap::after { content: ""; position: absolute; inset: 0; z-index: 6; pointer-events: none;
+  background: radial-gradient(ellipse 60% 40% at 30% 0%, rgba(246, 230, 226, .22), transparent 70%), repeating-linear-gradient(104deg, transparent 0 6cqw, rgba(246, 230, 226, .07) 6cqw 7.5cqw, transparent 7.5cqw 13cqw);
+  mix-blend-mode: screen; animation: eqxMhRays 9s ease-in-out infinite alternate; }
+@keyframes eqxMhRays { to { background-position: 0 0, 6cqw 0; } }
+.eqx-mh-sink { position: absolute; z-index: 5; left: calc(50% + var(--sx) * var(--u)); top: calc(50% + var(--sy) * var(--u)); width: calc(var(--sh) * var(--sa) * var(--u)); height: calc(var(--sh) * var(--u));
+  margin-left: calc(var(--sh) * var(--sa) * -.5 * var(--u)); margin-top: calc(var(--sh) * -.5 * var(--u)); pointer-events: none; }
+.eqx-mh-sink .bob { position: absolute; inset: 0; animation: eqxMhBob 6s ease-in-out infinite; }
+@keyframes eqxMhBob { 50% { transform: translate(calc(.6 * var(--u)), calc(1.4 * var(--u))) rotate(1.2deg); } }
+.eqx-mh-sink .rot { position: absolute; inset: 0; transform: rotate(var(--sr)); filter: url(#eqxMhTone); }
+.eqx-mh-sink .glow { position: absolute; inset: -6%; background: radial-gradient(closest-side, rgba(246, 239, 233, .16), transparent); }
+.eqx-mh-sink img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: contain; }
+/* Kat's eight frames: one at a time, the last one solid underneath while the next fades in over it */
+.eqx-mh-sink img.fr { opacity: 0; transition: none; }
+.eqx-mh-sink img.fr.prev { opacity: 1; z-index: 1; }
+.eqx-mh-sink img.fr.on { opacity: 1; z-index: 2; transition: opacity 1s ease-in-out; }
+/* red shards drifting round her */
+.eqx-mh-shards { inset: 0; z-index: 5; overflow: hidden; }
+.eqx-mh-shards i { position: absolute; left: var(--x); top: var(--y); width: calc(var(--s) * var(--u)); height: calc(var(--s) * 1.5 * var(--u)); background: var(--c); opacity: var(--o);
+  clip-path: polygon(50% 0, 100% 58%, 34% 100%, 0 38%); transform: rotate(var(--r0)); animation: eqxMhShd var(--d) var(--l) ease-in-out infinite alternate; }
+@keyframes eqxMhShd { to { transform: translate(calc(var(--dx) * var(--u)), calc(var(--dy) * var(--u))) rotate(var(--r1)); } }
+/* the sunken clock: rim, ticks, the red hand turning to the chosen hour */
+.eqx-mh-deco { inset: 0; z-index: 6; }
+.eqx-mh-deco > i { position: absolute; display: block; }
+.eqx-mh-deco .rim { left: calc(50cqw + (var(--lcx) - var(--lcr)) * var(--u)); top: calc(50cqh + (var(--lcy) - var(--lcr)) * var(--u)); width: calc(var(--lcr) * 2 * var(--u)); aspect-ratio: 1; border-radius: 50%;
+  border: calc(.25 * var(--u)) solid rgba(246, 239, 233, .5); box-shadow: inset 0 0 0 calc(1.4 * var(--u)) rgba(20, 2, 5, .35), inset 0 0 0 calc(1.6 * var(--u)) rgba(246, 239, 233, .25);
+  background: repeating-conic-gradient(from 0deg, rgba(246, 239, 233, .45) 0 .6deg, transparent .6deg 6deg); -webkit-mask: radial-gradient(closest-side, transparent 93%, #000 94%); mask: radial-gradient(closest-side, transparent 93%, #000 94%); }
+.eqx-mh-deco .rim2 { left: calc(50cqw + (var(--lcx) - var(--lcr)) * var(--u)); top: calc(50cqh + (var(--lcy) - var(--lcr)) * var(--u)); width: calc(var(--lcr) * 2 * var(--u)); aspect-ratio: 1; border-radius: 50%; border: calc(.12 * var(--u)) solid rgba(246, 239, 233, .3); transform: scale(.88); }
+.eqx-mh-deco .hand { left: calc(50cqw + (var(--lcx) - var(--lcr) + 1) * var(--u)); top: calc(50cqh + var(--lcy) * var(--u)); width: calc((var(--lcr) - 1) * var(--u)); height: calc(.55 * var(--u)); margin-top: calc(-.275 * var(--u));
+  transform-origin: 100% 50%; rotate: var(--lha, 0deg); transition: rotate .6s cubic-bezier(.3, 1.4, .5, 1); background: linear-gradient(90deg, #ff5a5f, var(--mh-red) 12%, #8f0b1f); clip-path: polygon(0 50%, 5% 0, 100% 25%, 100% 75%, 5% 100%); filter: drop-shadow(0 0 calc(.8 * var(--u)) rgba(215, 16, 44, .7)); }
+.eqx-mh-deco .pivot { left: calc(50cqw + var(--lcx) * var(--u)); top: calc(50cqh + var(--lcy) * var(--u)); width: calc(2.4 * var(--u)); height: calc(2.4 * var(--u)); margin: calc(-1.2 * var(--u)) 0 0 calc(-1.2 * var(--u)); border-radius: 50%; background: var(--mh-red); box-shadow: 0 0 0 calc(.4 * var(--u)) #140306, 0 0 0 calc(.6 * var(--u)) rgba(246, 239, 233, .5); }
+
+/* ── menu.js's list, as the clock's hours: each li sits at its hour (the untransformed hit area hoverRow listens on), the
+   button inside does the choosing (right-aligned, Roman numeral after the word) ── */
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh .g-fmh-list { position: absolute; inset: 0; left: 0; top: 0; right: 0; bottom: 0; z-index: 6; margin: 0; padding: 0; translate: none; transform: none; pointer-events: none; animation: none; }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh .g-fmh-list li { position: absolute; z-index: 1; left: calc(50cqw + var(--x) * var(--u)); top: calc(50cqh + var(--y) * var(--u)); margin: 0; padding: 0; pointer-events: auto;
+  font: italic 800 calc(var(--ps) * var(--u))/.92 var(--mh-loud); white-space: nowrap; transform-origin: 100% 50%; transform: translate(-100%, -50%) rotate(var(--pr, 0deg));
+  transition: left .5s cubic-bezier(.3, .8, .3, 1), top .5s cubic-bezier(.3, .8, .3, 1); animation: none; opacity: 1; }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh .g-fmh-list li.sel { z-index: 2; }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh .g-fmh-list li .g-fmh-it { position: relative; display: inline-flex; align-items: baseline; margin: 0; padding: 0 .12em; border: 0; background: none; font: inherit; text-transform: uppercase; letter-spacing: .01em;
+  color: #efe3de; text-shadow: 0 calc(.25 * var(--u)) calc(.7 * var(--u)) rgba(20, 2, 5, .85), 0 0 calc(.2 * var(--u)) rgba(20, 2, 5, .6); opacity: .95; text-decoration: none;
+  transform-origin: 100% 50%; transform: none; transition: transform .3s cubic-bezier(.2, .8, .3, 1), color .15s, opacity .4s; animation: none; }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh .g-fmh-list li.sel .g-fmh-it { transform: translateX(-.18em) scale(1.12); color: #140306; text-shadow: none; opacity: 1; }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh .g-fmh-list li .g-fmh-it > span { position: relative; z-index: 2; display: inline; animation: none; transform: none; }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh .g-fmh-list li .g-fmh-it > span::before, .g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh .g-fmh-list li .g-fmh-it :is(.g-fmh-slash, .g-fmh-bar, .g-fmh-also, .eqi) { display: none !important; }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh .g-fmh-list li .g-fmh-it:focus-visible > span { text-decoration: underline .06em; text-underline-offset: .12em; }
+/* the chosen one: ink on a blood-red blade with a thin bone underline, both wiping in from the left */
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh .g-fmh-list li .g-fmh-it::before, .g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh .g-fmh-list li .g-fmh-it::after { content: ""; position: absolute; z-index: 1; opacity: 0; transform-origin: 0 50%; pointer-events: none; box-shadow: none; animation: none; }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh .g-fmh-list li .g-fmh-it::before { inset: -.02em -.45em -.04em -.22em; background: var(--mh-red); clip-path: polygon(2.5% 4%, 100% 0, 97% 100%, 0 96%); transform: scaleX(0); transition: transform .22s cubic-bezier(.2, .8, .3, 1), opacity .1s; }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh .g-fmh-list li .g-fmh-it::after { inset: auto -.6em -.13em -.1em; height: .09em; background: var(--mh-bone); clip-path: polygon(0 0, 100% 0, 98% 100%, 1% 100%); transform: scaleX(0); transition: transform .26s .04s cubic-bezier(.2, .8, .3, 1), opacity .1s; }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh .g-fmh-list li.sel .g-fmh-it::before, .g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh .g-fmh-list li.sel .g-fmh-it::after { opacity: 1; transform: none; }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh .g-fmh-list li .eqx-mh-rn { display: inline-block; order: 2; position: relative; z-index: 2; margin-left: .35em; font: 700 .42em/1 Georgia, "Times New Roman", serif; font-style: normal; letter-spacing: .08em; color: var(--mh-red); }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh .g-fmh-list li.sel .eqx-mh-rn { color: #140306; }
+
+/* the wallet, top left */
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh .g-fmh-wallet { position: absolute; z-index: 7; left: 3cqw; top: 4cqh; right: auto; bottom: auto; margin: 0; padding: calc(.7 * var(--u)) calc(1.4 * var(--u)) calc(.6 * var(--u)); min-width: calc(17 * var(--u));
+  background: var(--mh-bone); color: var(--mh-ink); border: calc(.2 * var(--u)) solid var(--mh-ink); box-shadow: calc(.5 * var(--u)) calc(.5 * var(--u)) 0 var(--mh-crim); clip-path: none; transform: none; text-shadow: none; animation: none; }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh .g-fmh-wallet::before, .g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh .g-fmh-wallet::after { display: none; }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh .g-fmh-wallet b { display: block; font: 600 calc(3.1 * var(--u))/1 Georgia, "Times New Roman", serif; letter-spacing: -.02em; color: var(--mh-ink); }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh .g-fmh-wallet small { display: block; margin-top: calc(.3 * var(--u)); font: italic 700 calc(1.3 * var(--u))/1 var(--mh-body); color: var(--mh-crim); }
+/* the Boutique plate (menu.js's, not in the demo): a small tag under the wallet, in the same bone and ink */
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh .g-fmh-bq { position: absolute; z-index: 7; left: 3cqw; top: calc(4cqh + 9.5 * var(--u)); right: auto; bottom: auto; max-width: 30cqw; margin: 0; padding: calc(.5 * var(--u)) calc(1.2 * var(--u));
+  background: var(--mh-ink); color: var(--mh-bone); border: calc(.15 * var(--u)) solid var(--mh-bone); box-shadow: calc(.4 * var(--u)) calc(.4 * var(--u)) 0 var(--mh-crim); clip-path: none; text-align: left; animation: none; }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh .g-fmh-bq small { color: var(--mh-red); font-size: max(9px, calc(1 * var(--u))); }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh .g-fmh-bq b { font: italic 800 max(13px, calc(1.9 * var(--u)))/1 var(--mh-loud); color: var(--mh-bone); }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh .g-fmh-bq span { display: none; }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh .g-fmh-bq:is(:hover, :focus-visible) { background: var(--mh-red); color: var(--mh-ink); }
+/* the tip line and keys, bottom right (menu.js's .g1 is the chosen entry's own tip) */
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh .g-fmh-guide { position: absolute; z-index: 7; right: 2.4cqw; bottom: 3cqh; left: auto; top: auto; margin: 0; padding: 0; text-align: right; color: var(--mh-bone); text-shadow: none; animation: none; }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh .g-fmh-guide::before, .g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh .g-fmh-guide::after { display: none; }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh .g-fmh-guide .g1 { display: block; margin: 0; padding: 0; border: 0; font: italic 700 calc(2.9 * var(--u))/1 var(--mh-loud); color: var(--mh-bone); text-shadow: 0 0 calc(.6 * var(--u)) rgba(26, 3, 6, .8); animation: none; }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh .g-fmh-guide .g2 { display: block; margin: calc(.3 * var(--u)) 0 calc(1 * var(--u)) auto; width: calc(24 * var(--u)); padding: 0 0 0 calc(1 * var(--u)); border: 0; border-bottom: calc(.18 * var(--u)) solid var(--mh-bone);
+  text-align: left; font: 700 calc(1.2 * var(--u))/1.2 var(--mh-body); letter-spacing: .08em; text-transform: none; color: var(--mh-bone); }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh .g-fmh-guide .g-fmh-keys { display: inline-flex; justify-content: flex-end; gap: calc(1.2 * var(--u)); font: italic 700 calc(2 * var(--u))/1 var(--mh-loud); color: var(--mh-bone); }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh .g-fmh-guide .g-fmh-keys > span { display: none; }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh .g-fmh-guide .g-fmh-keys > * { display: inline-flex; align-items: center; gap: .35em; padding: 0; border: 0; background: none; color: inherit; font: inherit; }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh .g-fmh-guide .g-fmh-keys kbd { display: grid; place-items: center; min-width: 1.4em; height: 1.4em; margin: 0; padding: 0 .25em; border: 0; border-radius: 1em; background: var(--mh-bone); color: var(--mh-ink); font: normal 800 .62em/1 var(--mh-body); box-shadow: none; }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh .g-fmh-guide .g-fmh-keys button:is(:hover, :focus-visible) { color: #ff5a5f; outline: none; }
+
+/* ── the opening (the demo's P3 caps 1-6, about 1.5 s): only when the menu opens, not when a page goes back to the list ── */
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.play .eqx-mh-spl { animation: eqxMhSplOn 1.15s both; }
+@keyframes eqxMhSplOn { 0% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.play .eqx-mh-spl img { animation: eqxMhSplF .17s calc(var(--k) * .15s) forwards; }
+@keyframes eqxMhSplF { 0%, 92% { opacity: 1; } 100% { opacity: 0; } }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.play .eqx-mh-deep { animation: eqxMhDIn .78s .1s both; }
+@keyframes eqxMhDIn { 0% { clip-path: circle(0% at 50% 100%); } 100% { clip-path: circle(150% at 50% 100%); } }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.play .eqx-mh-sink { animation: eqxMhSinkIn 1.05s .5s cubic-bezier(.25, .7, .3, 1) both; }
+@keyframes eqxMhSinkIn { from { opacity: 0; transform: translate(calc(-4 * var(--u)), calc(-34 * var(--u))) rotate(10deg); } 30% { opacity: 1; } }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.play .eqx-mh-vmenu { animation: eqxMhVIn .5s .55s var(--mh-swing) both; }
+@keyframes eqxMhVIn { from { opacity: 0; transform: translateY(-30%); } }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.play .eqx-mh-vmenu.txt { animation: none; }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.play .g-fmh-wallet, .g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.play .g-fmh-guide, .g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.play .g-fmh-bq { animation: eqxMhFade .35s .7s both; }
+@keyframes eqxMhFade { from { opacity: 0; } }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.play .eqx-mh-shards { animation: eqxMhFade .5s .8s both; }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.play .g-fmh-list li { animation: eqxMhPwIn .3s calc(.95s + var(--i) * 40ms) ease-out both; }
+@keyframes eqxMhPwIn { from { opacity: 0; translate: calc(-6 * var(--u)) calc(2 * var(--u)); } }
+/* ── the close: the water drains and everything drops away ── */
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.closing :is(.eqx-mh-deep, .eqx-mh-sink, .eqx-mh-vmenu, .eqx-mh-bubs), .g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.closing .g-fmh-list { animation: eqxMhDrain .72s cubic-bezier(.55, 0, .9, .4) both; }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.closing .eqx-mh-sink { animation-delay: .05s; } .g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.closing .g-fmh-list { animation-delay: 0s; animation-duration: .5s; }
+@keyframes eqxMhDrain { to { translate: 0 110cqh; } }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.closing :is(.g-fmh-wallet, .g-fmh-guide, .g-fmh-bq, .eqx-mh-shards) { opacity: 0; transition: opacity .2s; }
+
+/* reduced motion, or the game's Performance setting (html.eqx-still, which menuhome.js reads as .still): nothing loops or moves */
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.still .eqx-mh-bubs i, .g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.still .eqx-mh-deep .caus, .g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.still .eqx-mh-sink .bob, .g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.still .eqx-mh-sinkwrap::after, .g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.still .eqx-mh-shards i { animation: none; }
+.g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.still .eqx-mh-deco .hand, .g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.still .g-fmh-list li, .g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.still .g-fmh-list li .g-fmh-it, .g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.still .g-fmh-list li .g-fmh-it::before, .g-overlay.g-fm-ov .g-fmh.eqx-mh.eqx-mh.still .g-fmh-list li .g-fmh-it::after { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .eqx-mh-bubs i, .eqx-mh-deep .caus, .eqx-mh-sink .bob, .eqx-mh-sinkwrap::after, .eqx-mh-shards i { animation: none; }
+  .eqx-mh-deco .hand { transition: none; }
+}
