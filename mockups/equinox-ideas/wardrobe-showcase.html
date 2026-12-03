@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Equinox Wardrobe</title>
+<!-- DESIGN MOCKUP ONLY (Dec 2 2026). Demo 167, looks. Kat's ask: a Wardrobe for Equinox of its own, higher quality, one outfit
+     at a time as a feature (not a grid of tiles), and Solstice and Equinox on separate systems now that Solar's model differs.
+     One look fills the screen: its HD poses turn on their own, its name and one line, and everything it comes with (poses, battle
+     body, entrance, One More, finish, Theurgy, sparkle, scene faces), each opening big. A slim rail of looks; Try it on plays the
+     look through a fight; Wear puts it on. Take A: a mirror in the fitting room (eqx-boutique-fitting-room). Take B: a gallery,
+     one exhibit at a time on a plinth with a museum card.
+     STAND-INS: the outfits are Solstice looks (game/art/skins/<id>/: hd/, solar-pose-0..5, entrance, onemore, finish, theurgy,
+     fx, portraits) drawn on Solstice's Solar; Equinox's own would be drawn on her Equinox model. "Her own clothes" is Equinox's
+     real art (equinox/art/solar, equinox/art/poses, game/art/entrance|onemore/solar). The pose lists and pose versions come from
+     the game's own game/art/ready.js.
+     "In the game" is today's Solstice Wardrobe for real: an iframe that loads the game's own stylesheets (femc-game.html's list
+     and order) and its own ready.js, gacha.js, looks-art.js, bq-layout.js, cosmetics.js, fitting.js and tryon.js, on a stand-in
+     FemcGame with a sample save (October 20, a few looks owned, Vampire Ball worn). cosmetics.js html() and wire() draw and run
+     the page inside the menu's page frame (menu.js open() markup). Nothing is saved: the frame's localStorage only reads. No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Special+Elite&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.look { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; --u: min(1cqh, .5625cqw); }
+.frame[data-look="n"] .look.n, .frame[data-look="x"] .look.x { opacity: 1; visibility: visible; transition: opacity .3s; }
+.frame[data-look="x"] > .vig, .frame[data-look="x"] > .grain { display: none; }
+.realwrap { position: absolute; inset: 0; overflow: hidden; background: #07030a; }
+.realwrap iframe.real { position: absolute; left: 0; top: 0; width: 1440px; border: 0; display: block; transform-origin: 0 0; }
+.gothic { font-family: UnifrakturMaguntia, "Old English Text MT", serif; font-weight: 400; }
+.serif { font-family: "Cormorant Garamond", Georgia, serif; }
+
+/* ── Shared: the room behind ── */
+.bgA, .bgB { position: absolute; inset: 0; transition: opacity .4s; }
+.bgA img { position: absolute; inset: -2%; width: 104%; height: 104%; max-width: none; object-fit: cover; filter: grayscale(.55) contrast(1.15) brightness(.42); }
+.bgA::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 50%, rgba(143, 11, 31, .25), rgba(10, 3, 4, .85) 70%), linear-gradient(90deg, rgba(10, 3, 4, .2), rgba(10, 3, 4, .78) 55%); }
+.bgB { background: linear-gradient(180deg, #1c0508 0 76%, #0d0304 76% 77%, #160406 77%); }
+.bgB::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 76%; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .018) 0 2px, transparent 2px 9cqw), radial-gradient(ellipse at 50% 30%, rgba(143, 11, 31, .35), transparent 65%); }
+.bgB::after { content: ""; position: absolute; left: 0; right: 0; top: 64%; height: 12%; border-top: calc(.3 * var(--u)) solid var(--clot); background: repeating-linear-gradient(90deg, #120305 0 calc(14 * var(--u)), #0c0203 calc(14 * var(--u)) calc(14.3 * var(--u))); }
+.frame[data-take="a"] .bgB, .frame[data-take="b"] .bgA { opacity: 0; }
+.cone { position: absolute; left: 50%; top: -6%; width: calc(70 * var(--u)); height: 100%; transform: translateX(-50%); background: radial-gradient(ellipse 45% 100% at 50% 0, rgba(246, 239, 233, .16), transparent 80%);
+  clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%); pointer-events: none; transition: opacity .4s; }
+.frame[data-take="a"] .cone { opacity: 0; }
+.cone.flick { animation: flick .5s steps(5); }
+@keyframes flick { 20% { opacity: .2; } 40% { opacity: 1; } 60% { opacity: .4; } }
+
+/* ── The look itself (.stand): two layers that cross-fade as her poses turn ── */
+.stand { position: absolute; z-index: 3; }
+.stand .pz { position: absolute; left: 50%; bottom: 0; height: 100%; width: auto; max-width: none; transform: translateX(-50%); opacity: 0; transition: opacity .55s, transform .55s var(--spring); filter: drop-shadow(0 calc(1 * var(--u)) calc(2 * var(--u)) rgba(0, 0, 0, .6)); }
+.stand .pz.on { opacity: 1; }
+.stand .pz.from { transform: translateX(-50%) translateY(calc(1.5 * var(--u))) scale(.98); }
+.stand .veil { position: absolute; inset: -4% -10%; z-index: 2; opacity: 0; transition: opacity .3s; pointer-events: none;
+  background: repeating-linear-gradient(90deg, rgba(143, 11, 31, .55) 0 calc(.6 * var(--u)), rgba(42, 5, 9, .75) calc(.6 * var(--u)) calc(2.2 * var(--u))); }
+.stand.not .veil { opacity: .82; }
+.stand .lock { position: absolute; z-index: 3; left: 50%; top: 44%; transform: translate(-50%, -50%); padding: calc(1 * var(--u)) calc(2 * var(--u)); background: var(--ink); border: 1px solid var(--crim);
+  font: italic 800 calc(2.2 * var(--u))/1.2 var(--loud); letter-spacing: .12em; text-transform: uppercase; color: var(--bone); white-space: nowrap; text-align: center; display: none; }
+.stand .lock small { display: block; font: 500 calc(1.7 * var(--u))/1.3 var(--body); letter-spacing: .04em; text-transform: none; color: var(--ash); }
+.stand.not .lock { display: block; }
+.stand .fxs { position: absolute; z-index: 4; left: 50%; top: 30%; width: calc(30 * var(--u)); height: calc(30 * var(--u)); transform: translate(-50%, -50%); background-size: 300% 200%; background-repeat: no-repeat; opacity: 0; pointer-events: none; mix-blend-mode: screen; }
+.stand .fxs.on { opacity: 1; }
+
+/* ── Take A: the mirror ── */
+.mirror { position: absolute; z-index: 2; left: calc(2cqw + 17 * var(--u)); top: calc(8 * var(--u)); width: calc(52 * var(--u)); height: calc(86 * var(--u)); transition: opacity .35s; }
+.mirror .glass { position: absolute; inset: calc(2.4 * var(--u)); border-radius: 50% 50% calc(1 * var(--u)) calc(1 * var(--u)) / 26% 26% calc(1 * var(--u)) calc(1 * var(--u)); overflow: hidden;
+  background: radial-gradient(ellipse at 50% 40%, #2a0a0e, #0b0304 75%); box-shadow: inset 0 0 calc(6 * var(--u)) rgba(0, 0, 0, .9); }
+.mirror .rim { position: absolute; inset: 0; border-radius: 50% 50% calc(1.6 * var(--u)) calc(1.6 * var(--u)) / 28% 28% calc(1.6 * var(--u)) calc(1.6 * var(--u)); border: calc(1.2 * var(--u)) solid #1a0507;
+  box-shadow: 0 0 0 calc(.4 * var(--u)) var(--crim), inset 0 0 0 calc(.4 * var(--u)) var(--clot), 0 calc(2 * var(--u)) calc(5 * var(--u)) rgba(0, 0, 0, .8); pointer-events: none; }
+.mirror .hands { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; opacity: .14; mix-blend-mode: screen; transform: scaleX(-1); pointer-events: none; z-index: 5; }
+.mirror .fog { position: absolute; inset: 0; z-index: 6; background: radial-gradient(ellipse at 50% 50%, rgba(246, 239, 233, .55), rgba(246, 239, 233, .1) 70%); opacity: 0; pointer-events: none; }
+.mirror.wipe .fog { animation: fog .7s ease-out; }
+@keyframes fog { 0% { opacity: 0; } 35% { opacity: .85; } 100% { opacity: 0; } }
+.mirror .clock { position: absolute; z-index: 7; left: 50%; top: calc(-6 * var(--u)); width: calc(13 * var(--u)); height: calc(13 * var(--u)); transform: translateX(-50%); border-radius: 50%; overflow: hidden;
+  box-shadow: 0 0 0 calc(.5 * var(--u)) var(--ink), 0 0 0 calc(.8 * var(--u)) var(--crim); }
+.mirror .clock img { width: 100%; height: 100%; filter: sepia(.2) contrast(1.1); }
+.mirror .clock i { position: absolute; left: 50%; bottom: 50%; width: calc(.35 * var(--u)); height: 40%; margin-left: calc(-.175 * var(--u)); background: var(--red); transform-origin: 50% 100%; transform: rotate(var(--h, 0deg)); transition: transform .6s var(--tick); }
+.mirror .clock i + i { height: 28%; width: calc(.5 * var(--u)); background: var(--ink); transform: rotate(calc(var(--h, 0deg) / 12 - 60deg)); }
+.frame[data-take="a"] .stand { left: calc(2cqw + 17 * var(--u)); top: calc(12 * var(--u)); width: calc(52 * var(--u)); height: calc(80 * var(--u)); clip-path: inset(0 calc(2.4 * var(--u)) 0 calc(2.4 * var(--u)) round 0 0 calc(1 * var(--u)) calc(1 * var(--u))); }
+.frame[data-take="b"] .mirror { opacity: 0; pointer-events: none; }
+
+/* ── Take B: the exhibit (plinth, glass case, a museum card) ── */
+.case { position: absolute; z-index: 2; left: 50%; bottom: calc(10 * var(--u)); width: calc(46 * var(--u)); height: calc(84 * var(--u)); transform: translateX(-50%); transition: opacity .35s; pointer-events: none; }
+.case .plinth { position: absolute; left: 6%; right: 6%; bottom: 0; height: calc(10 * var(--u)); background: linear-gradient(180deg, #2a0a0e, #0e0304); border-top: calc(.4 * var(--u)) solid var(--bone);
+  clip-path: polygon(0 0, 100% 0, 96% 100%, 4% 100%); }
+.case .plinth b { position: absolute; left: 0; right: 0; top: 34%; text-align: center; font: 700 calc(1.8 * var(--u))/1 "Special Elite", monospace; letter-spacing: .3em; color: var(--ash); }
+.case .glass { position: absolute; left: 4%; right: 4%; top: 0; bottom: calc(10 * var(--u)); border: 1px solid rgba(246, 239, 233, .28); border-bottom: 0;
+  background: linear-gradient(115deg, rgba(246, 239, 233, .07) 0 12%, transparent 12% 40%, rgba(246, 239, 233, .04) 40% 46%, transparent 46%); }
+.case .glass::before { content: ""; position: absolute; left: -1px; right: -1px; top: calc(-2 * var(--u)); height: calc(2 * var(--u)); background: #120405; border: 1px solid rgba(246, 239, 233, .28); }
+.frame[data-take="b"] .stand { left: 50%; bottom: calc(20 * var(--u)); width: calc(44 * var(--u)); height: calc(70 * var(--u)); transform: translateX(-50%); }
+.frame[data-take="a"] .case { opacity: 0; }
+.room { position: absolute; inset: 0; z-index: 2; transition: transform .45s var(--swing), opacity .45s; }
+.room.out-l { transform: translateX(-30cqw); opacity: 0; transition-duration: .28s; }
+.room.out-r { transform: translateX(30cqw); opacity: 0; transition-duration: .28s; }
+.room.snap { transition: none; }
+.arrow { position: absolute; z-index: 9; top: 44%; width: calc(7 * var(--u)); height: calc(10 * var(--u)); display: grid; place-items: center; font: 400 calc(7 * var(--u))/1 "Cormorant Garamond", serif; color: var(--bone); opacity: .7; }
+.arrow:hover { opacity: 1; color: var(--red2); }
+.arrow.l { left: calc(50% - 30 * var(--u)); } .arrow.r { left: calc(50% + 23 * var(--u)); }
+.frame[data-take="a"] .arrow { display: none; }
+
+/* ── The words (.info): Take A floats them right of the mirror; Take B sets them on a bone museum card ── */
+.info { position: absolute; z-index: 6; }
+.info .kick { display: block; font: italic 800 calc(2 * var(--u))/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--red2); }
+.info h2 { margin: calc(.8 * var(--u)) 0 0; font: 400 calc(9 * var(--u))/.95 UnifrakturMaguntia, serif; color: var(--bone); text-shadow: calc(.5 * var(--u)) calc(.5 * var(--u)) 0 var(--crim); }
+.info .from { display: block; margin-top: calc(1.2 * var(--u)); font: 600 calc(1.9 * var(--u))/1.2 var(--body); letter-spacing: .08em; color: var(--ash); }
+.info p { margin: calc(1.4 * var(--u)) 0 0; max-width: 46ch; font: italic 500 calc(2.6 * var(--u))/1.3 "Cormorant Garamond", Georgia, serif; color: #eadbd4; }
+.info .state { display: inline-block; margin-top: calc(1.4 * var(--u)); padding: calc(.5 * var(--u)) calc(1.2 * var(--u)); font: italic 800 calc(1.8 * var(--u))/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; background: var(--red); color: var(--ink); }
+.info .state.off { background: none; border: 1px solid var(--crim); color: var(--ash); }
+.frame[data-take="a"] .info { left: calc(2cqw + 78 * var(--u)); right: 3cqw; top: calc(7 * var(--u)); }
+.frame[data-take="b"] .info { right: 3cqw; top: calc(12 * var(--u)); width: calc(42 * var(--u)); padding: calc(2.4 * var(--u)) calc(2.6 * var(--u)) calc(2.6 * var(--u)); background: var(--bone); color: var(--ink);
+  box-shadow: calc(.8 * var(--u)) calc(.8 * var(--u)) 0 var(--crim); transform: rotate(.6deg); }
+.frame[data-take="b"] .info h2 { font-size: calc(6.4 * var(--u)); color: var(--ink); text-shadow: none; }
+.frame[data-take="b"] .info .kick { color: var(--crim); font-family: "Special Elite", monospace; font-style: normal; font-weight: 700; letter-spacing: .2em; }
+.frame[data-take="b"] .info .from { color: #6d5551; }
+.frame[data-take="b"] .info p { color: #2a1416; font-size: calc(2.3 * var(--u)); }
+.frame[data-take="b"] .info .state.off { color: #6d5551; }
+.frame[data-take="b"] .info::after { content: ""; position: absolute; left: 50%; top: calc(-3 * var(--u)); width: calc(1.6 * var(--u)); height: calc(1.6 * var(--u)); margin-left: calc(-.8 * var(--u)); border-radius: 50%; background: var(--crim); box-shadow: 0 0 0 calc(.3 * var(--u)) var(--ink); }
+
+/* ── What it comes with (.extras): Take A a grid of tiles; Take B framed pieces hung on the wall ── */
+.extras { position: absolute; z-index: 6; display: grid; }
+.ex { position: relative; display: flex; flex-direction: column; overflow: hidden; text-align: left; transition: transform .15s var(--spring); }
+.ex .th { position: relative; display: block; overflow: hidden; background: #160406; }
+.ex .th img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ex .th .sp { position: absolute; inset: 0; background-size: 300% 200%; background-repeat: no-repeat; background-color: #000; animation: spt 1.2s steps(1) infinite; }
+@keyframes spt { 0% { background-position: 0 0; } 16.7% { background-position: 50% 0; } 33.3% { background-position: 100% 0; } 50% { background-position: 0 100%; } 66.7% { background-position: 50% 100%; } 83.3% { background-position: 100% 100%; } }
+.ex b { display: block; font: italic 800 calc(1.9 * var(--u))/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; }
+.ex small { display: block; font: 500 calc(1.5 * var(--u))/1.2 var(--body); color: var(--ash); }
+.ex.no { opacity: .38; cursor: default; }
+.ex.no .th::after { content: "not yet"; position: absolute; inset: 0; display: grid; place-items: center; font: italic 800 calc(1.6 * var(--u))/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--ash); }
+.ex:not(.no):hover, .ex:not(.no):focus-visible { transform: translateY(calc(-.5 * var(--u))); }
+.frame[data-take="a"] .extras { left: calc(2cqw + 78 * var(--u)); right: 3cqw; top: calc(47 * var(--u)); grid-template-columns: repeat(4, 1fr); gap: calc(1.2 * var(--u)); }
+.frame[data-take="a"] .ex { background: rgba(18, 4, 6, .86); border: 1px solid var(--clot); padding: calc(.6 * var(--u)) calc(.6 * var(--u)) calc(.9 * var(--u)); gap: calc(.5 * var(--u)); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.4 * var(--u)), calc(100% - 1.4 * var(--u)) 100%, 0 100%); }
+.frame[data-take="a"] .ex .th { height: calc(8.4 * var(--u)); }
+.frame[data-take="a"] .ex:not(.no):hover { border-color: var(--red); }
+.frame[data-take="b"] .extras { left: 3cqw; top: calc(8 * var(--u)); width: calc(44 * var(--u)); grid-template-columns: 1fr 1fr; gap: calc(2.2 * var(--u)) calc(2 * var(--u)); }
+.frame[data-take="b"] .ex { padding: calc(.9 * var(--u)); background: #0b0203; border: calc(.5 * var(--u)) solid #2a0a0e; box-shadow: inset 0 0 0 calc(.3 * var(--u)) var(--crim), 0 calc(1 * var(--u)) calc(2 * var(--u)) rgba(0, 0, 0, .6); gap: calc(.5 * var(--u)); }
+.frame[data-take="b"] .ex:nth-child(odd) { transform: rotate(-1deg); } .frame[data-take="b"] .ex:nth-child(even) { transform: rotate(.8deg) translateY(calc(1 * var(--u))); }
+.frame[data-take="b"] .ex .th { height: calc(9 * var(--u)); border: calc(.4 * var(--u)) solid var(--bone); }
+.frame[data-take="b"] .ex b { color: var(--bone); font-size: calc(1.7 * var(--u)); }
+.frame[data-take="b"] .ex small { display: none; }
+
+/* ── The actions ── */
+.acts { position: absolute; z-index: 7; display: flex; gap: calc(1.2 * var(--u)); flex-wrap: wrap; }
+.acts button { display: flex; align-items: center; gap: calc(.8 * var(--u)); padding: calc(1 * var(--u)) calc(2 * var(--u)) calc(1 * var(--u)) calc(1.2 * var(--u)); background: var(--ink); border: calc(.25 * var(--u)) solid var(--bone);
+  font: italic 900 calc(2.4 * var(--u))/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; color: var(--bone); transform: skewX(-8deg); }
+.acts button kbd { display: grid; place-items: center; min-width: calc(3 * var(--u)); height: calc(3 * var(--u)); padding: 0 calc(.4 * var(--u)); background: var(--bone); color: var(--ink); font: 800 calc(1.5 * var(--u))/1 var(--body); }
+.acts button:hover, .acts button:focus-visible { background: var(--red); color: var(--ink); }
+.acts button[disabled] { opacity: .4; cursor: default; background: var(--ink); color: var(--bone); }
+.frame[data-take="a"] .acts { left: calc(2cqw + 78 * var(--u)); bottom: calc(6 * var(--u)); }
+.frame[data-take="b"] .acts { right: 3cqw; bottom: calc(12 * var(--u)); justify-content: flex-end; width: calc(46 * var(--u)); }
+
+/* ── The rail: Take A a red thread down the left with cameos hung on it; Take B the catalogue along the bottom ── */
+.rail { position: absolute; z-index: 8; display: flex; }
+.rail .thr { position: absolute; background: var(--red); pointer-events: none; }
+.ri { position: relative; flex: none; display: grid; place-items: center; }
+.ri .cam { position: relative; display: block; overflow: hidden; background: #1a0507; }
+.ri .cam img { position: absolute; max-width: none; }
+.ri.not .cam img { filter: brightness(.25) sepia(1) hue-rotate(-30deg) saturate(3); }
+.ri .wear { position: absolute; display: none; font: italic 900 calc(1.2 * var(--u))/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; padding: calc(.3 * var(--u)) calc(.5 * var(--u)); background: var(--red); color: var(--ink); white-space: nowrap; }
+.ri.worn .wear { display: block; }
+.ri .no { font: 400 calc(1.6 * var(--u))/1 "Cormorant Garamond", serif; color: var(--ash); }
+.frame[data-take="a"] .rail { left: calc(2cqw + 1 * var(--u)); top: calc(4 * var(--u)); bottom: calc(4 * var(--u)); width: calc(11 * var(--u)); flex-direction: column; justify-content: space-between; }
+.frame[data-take="a"] .rail .thr { left: 50%; top: 0; bottom: 0; width: calc(.3 * var(--u)); margin-left: calc(-.15 * var(--u)); }
+.frame[data-take="a"] .ri .cam { width: calc(8 * var(--u)); height: calc(8 * var(--u)); border-radius: 50%; box-shadow: 0 0 0 calc(.35 * var(--u)) var(--ink), 0 0 0 calc(.65 * var(--u)) var(--clot); transition: transform .2s var(--spring), box-shadow .2s; }
+.frame[data-take="a"] .ri.sel .cam { transform: scale(1.32); box-shadow: 0 0 0 calc(.35 * var(--u)) var(--ink), 0 0 0 calc(.7 * var(--u)) var(--red); }
+.frame[data-take="a"] .ri .wear { left: 78%; top: 0; transform: rotate(-8deg); }
+.frame[data-take="a"] .ri .no { display: none; }
+.frame[data-take="b"] .rail { left: 3cqw; right: 3cqw; bottom: calc(1.4 * var(--u)); height: calc(7 * var(--u)); justify-content: center; gap: calc(1.4 * var(--u)); align-items: center; }
+.frame[data-take="b"] .rail .thr { left: 0; right: 0; top: 50%; height: 1px; background: var(--clot); }
+.frame[data-take="b"] .ri { grid-auto-flow: column; gap: calc(.6 * var(--u)); padding: calc(.5 * var(--u)) calc(1 * var(--u)) calc(.5 * var(--u)) calc(.5 * var(--u)); background: var(--ink); border: 1px solid var(--clot); }
+.frame[data-take="b"] .ri .cam { width: calc(5 * var(--u)); height: calc(5 * var(--u)); }
+.frame[data-take="b"] .ri.sel { border-color: var(--bone); background: var(--crim); }
+.frame[data-take="b"] .ri.sel .no { color: var(--bone); }
+.frame[data-take="b"] .ri .wear { left: 50%; top: calc(-1.8 * var(--u)); transform: translateX(-50%); }
+
+/* ── Overlays: Try it on, a piece shown big, the toast ── */
+.ov { position: absolute; inset: 0; z-index: 30; display: none; background: rgba(10, 3, 4, .94); }
+.ov.on { display: block; animation: ovin .25s ease-out; }
+@keyframes ovin { from { opacity: 0; } }
+.ov .x { position: absolute; z-index: 5; right: calc(2 * var(--u)); top: calc(2 * var(--u)); width: calc(5 * var(--u)); height: calc(5 * var(--u)); display: grid; place-items: center; border: 1px solid var(--bone); font: 400 calc(3 * var(--u))/1 var(--body); }
+.ov .x:hover { background: var(--red); color: var(--ink); }
+.ov .cap { position: absolute; z-index: 5; left: calc(3 * var(--u)); bottom: calc(3 * var(--u)); font: italic 900 calc(3.4 * var(--u))/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; color: var(--bone); text-shadow: calc(.3 * var(--u)) calc(.3 * var(--u)) 0 var(--crim); }
+.ov .cap small { display: block; margin-top: calc(.6 * var(--u)); font: 600 calc(1.7 * var(--u))/1 var(--body); letter-spacing: .14em; color: var(--ash); text-shadow: none; }
+.ov .hint { position: absolute; z-index: 5; right: calc(3 * var(--u)); bottom: calc(3 * var(--u)); font: 600 calc(1.6 * var(--u))/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--ash); }
+/* Try it on */
+.try .card16 { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.try .card16.on { opacity: 1; animation: slam .5s var(--spring); }
+@keyframes slam { from { transform: scale(1.25) rotate(-2deg); opacity: 0; filter: brightness(3); } }
+.try .arena { position: absolute; inset: 0; background: url("../../assets/femc/bg/eq-well-3.webp") center / cover; filter: grayscale(.4) brightness(.5); }
+.try .arena::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 70%, transparent 30%, rgba(10, 3, 4, .9)); }
+.try .fr { position: absolute; left: 50%; bottom: 6%; height: 74%; width: auto; max-width: none; transform: translateX(-50%); opacity: 0; }
+.try .fr.on { opacity: 1; }
+.try .fr.hit { animation: hit .35s steps(4); }
+@keyframes hit { 25% { transform: translateX(-46%); } 50% { transform: translateX(-53%); } 75% { transform: translateX(-48%); } }
+.try .slash { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(160deg, transparent 47%, var(--bone) 49%, var(--red) 50.5%, transparent 53%); }
+.try .slash.on { animation: slash .4s ease-out; }
+@keyframes slash { 0% { opacity: 0; clip-path: inset(0 100% 0 0); } 30% { opacity: 1; } 100% { opacity: 0; clip-path: inset(0 0 0 0); } }
+.try .om { position: absolute; left: 0; right: 0; top: 34%; height: 20%; overflow: hidden; opacity: 0; }
+.try .om img { width: 100%; height: 100%; object-fit: cover; }
+.try .om.on { opacity: 1; animation: om .9s var(--swing); }
+@keyframes om { 0% { transform: translateX(100%); } 22%, 78% { transform: none; } 100% { transform: translateX(-100%); } }
+.try .burst { position: absolute; left: 50%; top: 42%; width: calc(46 * var(--u)); height: calc(46 * var(--u)); transform: translate(-50%, -50%); background-size: 300% 200%; background-repeat: no-repeat; mix-blend-mode: screen; opacity: 0; }
+.try .burst.on { opacity: 1; }
+.try .end { position: absolute; z-index: 6; right: calc(3 * var(--u)); bottom: calc(3 * var(--u)); display: none; gap: calc(1 * var(--u)); }
+.try.done .end { display: flex; } .try.done .hint { display: none; }
+/* A piece, big */
+.big .in { position: absolute; left: 5%; right: 5%; top: 9%; bottom: 14%; display: grid; place-items: center; }
+.big .in > img { max-width: 100%; max-height: 100%; width: auto; height: auto; box-shadow: 0 0 0 calc(.5 * var(--u)) var(--bone), 0 0 0 calc(.9 * var(--u)) var(--crim); }
+.big .sheet { display: grid; gap: calc(1 * var(--u)); width: 100%; height: 100%; }
+.big .sheet figure { margin: 0; position: relative; background: #160406; border: 1px solid var(--clot); overflow: hidden; display: flex; flex-direction: column; }
+.big .sheet figure img { flex: 1; min-height: 0; width: 100%; object-fit: contain; }
+.big .sheet figcaption { padding: calc(.5 * var(--u)); font: italic 800 calc(1.5 * var(--u))/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; color: var(--ash); text-align: center; }
+.big .fxbig { width: calc(60 * var(--u)); height: calc(60 * var(--u)); background-size: 300% 200%; background-repeat: no-repeat; }
+.toast { position: absolute; z-index: 35; left: 50%; top: calc(3 * var(--u)); transform: translate(-50%, -150%); padding: calc(1 * var(--u)) calc(2.4 * var(--u)); background: var(--bone); color: var(--ink); font: 700 calc(2 * var(--u))/1.2 var(--body);
+  box-shadow: calc(.5 * var(--u)) calc(.5 * var(--u)) 0 var(--red); transition: transform .3s var(--spring); max-width: 90%; text-align: center; }
+.toast:not(.on) { visibility: hidden; transition: transform .3s, visibility 0s .3s; }
+.toast.on { transform: translate(-50%, 0); }
+.wipe-red { position: absolute; inset: 0; z-index: 25; background: var(--red); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
+.wipe-red.on { animation: wr .5s var(--swing); }
+@keyframes wr { 0% { transform: scaleX(0); transform-origin: 0 50%; } 49% { transform: scaleX(1); transform-origin: 0 50%; } 51% { transform: scaleX(1); transform-origin: 100% 50%; } 100% { transform: scaleX(0); transform-origin: 100% 50%; } }
+
+/* ── Phones (3:4): the look on top, the words beside it, what it comes with under it, the rail along the bottom ── */
+@media (max-width: 720px) {
+  .look { --u: 1cqw; }
+  .frame[data-take="a"] .mirror { left: calc(3 * var(--u)); top: calc(8 * var(--u)); width: calc(46 * var(--u)); height: calc(72 * var(--u)); }
+  .frame[data-take="a"] .stand { left: calc(3 * var(--u)); top: calc(11 * var(--u)); width: calc(46 * var(--u)); height: calc(67 * var(--u)); }
+  .mirror .clock { width: calc(11 * var(--u)); height: calc(11 * var(--u)); top: calc(-5 * var(--u)); }
+  .frame[data-take="a"] .info { left: calc(52 * var(--u)); right: calc(3 * var(--u)); top: calc(6 * var(--u)); }
+  .info h2 { font-size: calc(7.4 * var(--u)); }
+  .info p { font-size: calc(3.4 * var(--u)); }
+  .info .kick { font-size: calc(2.4 * var(--u)); } .info .from { font-size: calc(2.6 * var(--u)); } .info .state { font-size: calc(2.4 * var(--u)); }
+  .frame[data-take="a"] .extras { left: calc(3 * var(--u)); right: calc(3 * var(--u)); top: calc(84 * var(--u)); gap: calc(1.4 * var(--u)); }
+  .frame[data-take="a"] .ex .th { height: calc(8 * var(--u)); }
+  .ex b { font-size: calc(2.4 * var(--u)); } .ex small { display: none; }
+  .frame[data-take="a"] .acts { left: calc(52 * var(--u)); right: calc(3 * var(--u)); bottom: auto; top: calc(62 * var(--u)); }
+  .acts button { font-size: calc(3 * var(--u)); padding: calc(1.2 * var(--u)) calc(2 * var(--u)) calc(1.2 * var(--u)) calc(1.2 * var(--u)); }
+  .acts button kbd { display: none; }
+  .frame[data-take="a"] .rail { left: calc(3 * var(--u)); right: calc(3 * var(--u)); top: auto; bottom: calc(4 * var(--u)); width: auto; height: calc(13 * var(--u)); flex-direction: row; align-items: center; }
+  .frame[data-take="a"] .rail .thr { left: 0; right: 0; top: 50%; bottom: auto; width: auto; height: calc(.4 * var(--u)); margin: 0; }
+  .frame[data-take="a"] .ri .cam { width: calc(9 * var(--u)); height: calc(9 * var(--u)); }
+  .ri .wear { font-size: calc(1.8 * var(--u)); }
+  .frame[data-take="b"] .case { bottom: calc(66 * var(--u)); width: calc(48 * var(--u)); height: calc(62 * var(--u)); }
+  .frame[data-take="b"] .stand { bottom: calc(76 * var(--u)); width: calc(44 * var(--u)); height: calc(50 * var(--u)); }
+  .case .plinth { height: calc(10 * var(--u)); } .case .plinth b { font-size: calc(2.4 * var(--u)); } .case .glass { bottom: calc(10 * var(--u)); }
+  .bgB { background: linear-gradient(180deg, #1c0508 0 52%, #0d0304 52% 53%, #160406 53%); }
+  .bgB::before { height: 52%; } .bgB::after { top: 40%; }
+  .frame[data-take="b"] .info { left: calc(4 * var(--u)); right: calc(4 * var(--u)); top: calc(72 * var(--u)); width: auto; padding: calc(2.4 * var(--u)) calc(3 * var(--u)); }
+  .frame[data-take="b"] .info h2 { font-size: calc(6.4 * var(--u)); }
+  .frame[data-take="b"] .info p { font-size: calc(3.2 * var(--u)); }
+  .frame[data-take="b"] .extras { left: calc(4 * var(--u)); right: calc(4 * var(--u)); top: calc(103 * var(--u)); width: auto; grid-template-columns: repeat(4, 1fr); gap: calc(1.6 * var(--u)); }
+  .frame[data-take="b"] .ex .th { height: calc(7 * var(--u)); }
+  .frame[data-take="b"] .ex b { font-size: calc(2.2 * var(--u)); }
+  .frame[data-take="b"] .acts { right: calc(4 * var(--u)); bottom: auto; top: calc(58 * var(--u)); width: calc(40 * var(--u)); flex-direction: column; align-items: stretch; }
+  .frame[data-take="b"] .rail { left: calc(2 * var(--u)); right: calc(2 * var(--u)); bottom: calc(2 * var(--u)); height: calc(9 * var(--u)); gap: calc(1 * var(--u)); }
+  .frame[data-take="b"] .ri { padding: calc(.5 * var(--u)); } .frame[data-take="b"] .ri .no { display: none; }
+  .frame[data-take="b"] .ri .cam { width: calc(7 * var(--u)); height: calc(7 * var(--u)); }
+  .arrow { top: calc(20 * var(--u)); } .arrow.l { left: calc(4 * var(--u)); } .arrow.r { left: auto; right: calc(4 * var(--u)); }
+  .ov .cap { font-size: calc(5 * var(--u)); } .ov .hint { display: none; }
+  .try .card16 { object-fit: contain; }
+  .try .om { top: 40%; height: 12%; }
+  .big .sheet { grid-template-columns: repeat(3, 1fr) !important; overflow: auto; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 167 · looks</span>
+  <h1>The Equinox <span>Wardrobe</span></h1>
+  <p>One outfit at a time, as a feature, not a tile in a grid. Her poses turn on their own; its name, one line, and everything it comes with, each one opening big. A slim rail of looks, Try it on, Wear. Take A is a mirror in the fitting room; Take B is a gallery, one exhibit at a time.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" data-look="n" data-take="a" tabindex="0" aria-label="The Wardrobe. Left and right change the look, Enter wears it, T tries it on, P strikes a pose.">
+    <div class="look x" aria-hidden="true"><div class="realwrap" data-real></div></div>
+    <div class="look n" data-stage>
+      <div class="bgA"><img src="../../assets/femc/bg/eqx-boutique-fitting-room.webp" alt=""></div>
+      <div class="bgB"></div>
+      <i class="cone"></i>
+      <div class="room" data-room>
+        <div class="mirror" data-mirror><div class="glass"></div><img class="hands" src="../../assets/femc/equinox/art/well/reflection-glass.webp" alt=""><i class="fog"></i><span class="rim"></span>
+          <span class="clock" aria-hidden="true"><img src="../../assets/femc/equinox/art/clockface.webp" alt=""><i></i><i></i></span></div>
+        <div class="case" aria-hidden="true"><div class="glass"></div><div class="plinth"><b data-plq></b></div></div>
+        <div class="stand" data-stand><img class="pz" alt=""><img class="pz" alt=""><i class="veil"></i><span class="lock" data-lock></span><i class="fxs" data-fxs></i></div>
+        <div class="info" data-info aria-live="polite"></div>
+        <div class="extras" data-extras></div>
+      </div>
+      <div class="acts">
+        <button type="button" data-wear><kbd>↵</kbd><span>Wear</span></button>
+        <button type="button" data-try><kbd>T</kbd>Try it on</button>
+        <button type="button" data-pose><kbd>P</kbd>Strike a pose</button>
+      </div>
+      <button type="button" class="arrow l" data-prev aria-label="The look before">‹</button>
+      <button type="button" class="arrow r" data-next aria-label="The next look">›</button>
+      <nav class="rail" data-rail aria-label="Looks"><i class="thr"></i></nav>
+      <div class="ov try" data-tryov role="dialog" aria-label="Try it on">
+        <div class="arena"></div>
+        <img class="fr" alt=""><img class="fr" alt=""><i class="burst" data-burst></i><i class="slash"></i>
+        <img class="card16" data-c16 alt="">
+        <div class="om" data-om><img alt=""></div>
+        <span class="cap" data-tcap></span>
+        <span class="hint">Click or Enter: skip · Esc: close</span>
+        <div class="end"><span class="acts" style="position:static"><button type="button" data-again>Again</button><button type="button" data-tdone>Done</button></span></div>
+        <button type="button" class="x" data-x aria-label="Close">×</button>
+      </div>
+      <div class="ov big" data-bigov role="dialog" aria-label="A closer look"><div class="in" data-bigin></div><span class="cap" data-bcap></span><span class="hint">← → the next piece · Esc: close</span><button type="button" class="x" data-x aria-label="Close">×</button></div>
+      <i class="wipe-red" data-wr></i>
+      <div class="toast" data-toast role="status"></div>
+    </div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="takes"><span class="lbl">Take</span><button type="button" data-t="a" aria-pressed="true">A · The mirror</button><button type="button" data-t="b" aria-pressed="false">B · The exhibit</button></div>
+  <div class="ctrl" id="looks"><span class="lbl">View</span><button type="button" data-l="n" aria-pressed="true">New look</button><button type="button" data-l="x" aria-pressed="false">In the game</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <p>The Wardrobe as a dressing room for one outfit at a time. The look fills the screen and her HD poses turn every few seconds on their own (Strike a pose, or P, skips ahead). Next to her: the look's name, the wish it came from, one line, and a row of everything it comes with. Click any of those to see it big: all her poses, her six battle moves, the entrance card, the One More strip, the All-Out finish, the Theurgy cut-in, the sparkle she gives off when you put it on, and her six scene faces.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>The mirror.</strong> The fitting room from Equinox's backgrounds, with a tall arched mirror. A small clock sits on top and its hand moves on with every pose. Changing looks fogs the glass and clears it on the new one. The rail is a red thread down the left with her face hung on it for each look.</li>
+      <li><b class="opt">B</b><strong>The exhibit.</strong> A dark gallery. One look at a time stands in a glass case on a plinth under a spotlight, with a museum card pinned to the wall: exhibit number, name, where it came from, one line. Its pieces hang on the wall as framed pictures. ‹ › (or the arrow keys, or a swipe) walk to the next case and the room slides past. The rail is a catalogue along the bottom.</li>
+      <li><b class="opt">▶</b><strong>Try it on</strong> (T) plays the look through a short fight: entrance card, ready, Evoker, attack, spell with its sparkle, the One More strip, the finish card, the victory pose. It works on looks you don't own yet, as today. <strong>Wear</strong> (Enter) puts it on.</li>
+      <li><b class="opt">×</b><strong>In the game</strong> is today's Solstice Wardrobe, run for real from the game's own files on a sample save (October, a handful of looks, Vampire Ball on). Its Boutique tab works too.</li>
+    </ul>
+    <p>The outfits here are stand-ins: Solstice looks drawn on Solstice's Solar. "Her own clothes" is Equinox's real art. The last look, Black Rose, isn't owned, to show how a look you don't have yet would read (behind a red gauze, with where to get it).</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art: large, but on purpose.</strong> Every Equinox outfit drawn on her Equinox model, as a full set: 18 HD poses, two battle pose sheets, an entrance card, a One More strip, a finish card, a Theurgy cut-in, a sparkle sheet and six faces. That's about the same as one Solstice look with everything, so the change is fewer looks, each one finished. Two or three a month would be plenty. Take A needs nothing new (fitting room background is in); Take B could use a gallery wall background and a plinth if you want them painted.</p>
+    <p><strong>Code: medium.</strong> A new Equinox-only Wardrobe page (its own file, loaded only by the Equinox game), reading its own list of looks. Solstice's Wardrobe, fitting room and Boutique stay exactly as they are. Battle, the home screen and scenes keep using the worn look the same way they do now.</p>
+    <p class="ask"><strong>Questions for Kat:</strong> 1. Mirror or exhibit? 2. Should Equinox show the party's outfits here too (a tab per person), or Solar only to start? 3. Solstice outfits you imported: keep them wearable in Equinox (on the old model), show them in a separate "From Solstice" shelf, or leave them behind? 4. Is the full set (18 poses and every battle piece) the bar for every Equinox look, or can some be smaller "everyday" looks?</p>
+  </div>
+</section>
+<script src="../../assets/femc/game/art/ready.js?v=56"></script>
+<script>
+(function () {
+  var F = document.getElementById('F'), ST = F.querySelector('[data-stage]');
+  var AR = (window.FEMC_ART_READY || {}).skins || {};
+  var SKD = '../../assets/femc/game/art/skins/', GA = '../../assets/femc/game/art/', EQ = '../../assets/femc/equinox/art/', PT = '../../assets/femc/portraits/';
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+  var BATTLE = ['Ready', 'Evoker', 'Attack', 'Spell', 'Hurt', 'Victory'];
+  // The looks. Names and lines from cosmetics.js ITEMS; "from" is the Equinox wish it would come from (sample).
+  var LOOKS = [
+    { id: 'own', name: 'Her own clothes', from: 'Always hers', line: 'The school uniform, the way she wears it. Nothing to prove.', own: true,
+      hd: ['cheer', 'hair', 'lookback', 'tease', 'peace', 'heart', 'shy', 'wave', 'thinking', 'stretch', 'phone', 'study'], fig: [0.469, 0.001, 0.14, 0.549], face: 'peace' },
+    { id: 'sk-chapel-vampire', name: 'Vampire Ball', from: 'The Vampire Ball wish · October', line: 'Red velvet, a high-collared cape and a streak of red. She was invited.', own: true },
+    { id: 'sk-chapel-veil', name: 'Cathedral Veil', from: 'Midnight Chapel wish · November', line: 'A black lace gown and a veil long enough to need its own corridor.', own: true },
+    { id: 'sk-arcana-lovers', name: 'The Lovers', from: 'Tarot wish · January', line: 'A red-and-black corset dress, a heart locket and a rose she picked herself.', own: true },
+    { id: 'sk-arcana-moon', name: 'The Moon', from: 'Tarot wish · January', line: 'Silk, a silver veil and every phase of the moon at her throat.', own: true },
+    { id: 'sk-collab-wednesday', name: 'Wednesday', from: 'Ghoul School wish · October', line: 'A black dance dress, a white collar and two braids. She will not be smiling.', own: true },
+    { id: 'sk-emo', name: 'Emo Night', from: 'Thread Box · trade 30 Red Thread', line: 'All black: a pleated skirt, striped sleeves, a chain belt and platform boots.', own: true },
+    { id: 'sk-chapel-rose', name: 'Black Rose', from: 'The Vampire Ball wish · October', line: 'Black lace, a tiny top hat and ringlet pigtails. Sweet, until it isn’t.', own: false }
+  ];
+  var ORDER = ['arms-crossed', 'hair', 'lookback', 'tease', 'peace', 'heart', 'shy', 'wave', 'thinking', 'evoker', 'cheer', 'jump', 'phone', 'stretch', 'study', 'sewing', 'ramen', 'watering'];
+  LOOKS.forEach(function (L) {
+    if (L.id === 'own') return;
+    var a = AR[L.id] || {};
+    L.hd = ORDER.filter(function (p) { return (a.hd || []).indexOf(p) >= 0; }); if (!L.hd.length) L.hd = ['arms-crossed'];
+    L.hdv = a.hdv || 1; L.fx = a.fx || null; L.fig = a.hdfig || [0.6, 0.01, 0.139, 0.5]; L.face = 'arms-crossed';
+    L.has = { entrance: !!(a.entrance || []).length, onemore: !!(a.onemore || []).length, finish: !!(a.finish || []).length, theurgy: !!(a.theurgy || []).length, faces: !!(a.portraits || {}).solar };
+  });
+  var V = function (L) { return L.hdv ? '?v=' + L.hdv : ''; };
+  function hdSrc(L, p) { return L.id === 'own' ? EQ + 'solar/' + p + '.webp' : SKD + L.id + '/hd/' + p + '.webp' + V(L); }
+  function frameSrc(L, i) { return L.id === 'own' ? EQ + 'poses/solar-pose-' + i + '.webp' : SKD + L.id + '/solar-pose-' + i + '.webp'; }
+  function pieceSrc(L, k) {
+    if (L.id === 'own') return { entrance: GA + 'entrance/solar.webp', onemore: GA + 'onemore/solar.webp' }[k] || null;
+    return L.has[k] ? SKD + L.id + '/solar-' + k + '.webp' : null;
+  }
+  function fxSrc(L) { return L.fx ? SKD + L.id + '/fx.webp?v=' + L.fx : null; }
+  function faceSrc(L, f) { return L.id === 'own' ? PT + 'solar-equinox/' + f + '.webp' : SKD + L.id + '/portraits/solar/' + f + '.webp'; }
+  // What a look comes with: [key, label, small line, thumbnail, have]
+  function extras(L) {
+    return [
+      ['poses', 'Poses', L.hd.length + ' at home', hdSrc(L, L.hd[Math.min(4, L.hd.length - 1)]), true],
+      ['battle', 'Battle', '6 moves', frameSrc(L, 2), true],
+      ['entrance', 'Entrance', 'Battle start', pieceSrc(L, 'entrance'), !!pieceSrc(L, 'entrance')],
+      ['onemore', 'One More', 'Eye strip', pieceSrc(L, 'onemore'), !!pieceSrc(L, 'onemore')],
+      ['finish', 'Finish', 'All-Out card', pieceSrc(L, 'finish'), !!pieceSrc(L, 'finish')],
+      ['theurgy', 'Theurgy', 'Cut-in', pieceSrc(L, 'theurgy'), !!pieceSrc(L, 'theurgy')],
+      ['fx', 'Sparkle', 'When she puts it on', fxSrc(L), !!fxSrc(L)],
+      ['faces', 'Faces', '6 in scenes', faceSrc(L, 'happy'), L.id === 'own' || L.has.faces]
+    ];
+  }
+  // A face crop of an HD pose for the rail: fig = [aspect, head top, head height, head x] (ready.js hdfig / fig.json).
+  function camHtml(L) {
+    var f = L.fig, X = 64 / f[2], w = X * f[0];
+    return '<img src="' + hdSrc(L, L.face) + '" alt="" style="height:' + X.toFixed(1) + '%;width:' + w.toFixed(1) + '%;left:' + (50 - f[3] * w).toFixed(1) + '%;top:' + (16 - f[1] * X).toFixed(1) + '%">';
+  }
+
+  var at = 1, worn = 'sk-chapel-vampire', pi = 0, layer = 0, poseT = 0, take = 'a';
+  function q(s) { return ST.querySelector(s); }
+  var stand = q('[data-stand]'), pz = stand.querySelectorAll('.pz'), mirror = q('[data-mirror]'), room = q('[data-room]');
+
+  /* ── The rail ── */
+  (function rail() {
+    var r = q('[data-rail]');
+    r.insertAdjacentHTML('beforeend', LOOKS.map(function (L, i) {
+      return '<button type="button" class="ri" data-i="' + i + '" aria-label="' + L.name + (L.own ? '' : ' (not yours yet)') + '"><span class="cam">' + camHtml(L) + '</span><span class="no">' + ROMAN[i] + '</span><span class="wear">On</span></button>';
+    }).join(''));
+    r.querySelectorAll('.ri').forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.i); }); });
+  })();
+  function paintRail() {
+    q('[data-rail]').querySelectorAll('.ri').forEach(function (b) {
+      var L = LOOKS[+b.dataset.i];
+      b.classList.toggle('sel', +b.dataset.i === at); b.classList.toggle('worn', L.id === worn); b.classList.toggle('not', !L.own);
+      b.setAttribute('aria-current', +b.dataset.i === at ? 'true' : 'false');
+    });
+  }
+
+  /* ── One look ── */
+  function paint() {
+    var L = LOOKS[at];
+    q('[data-info]').innerHTML = '<span class="kick">' + (take === 'b' ? 'Exhibit ' + ROMAN[at] : 'No. ' + ROMAN[at] + ' · ' + (L.own ? 'yours' : 'not yours yet')) + '</span>' +
+      '<h2>' + L.name + '</h2><span class="from">' + L.from + '</span><p>' + L.line + '</p>' +
+      (L.id === worn ? '<span class="state">Wearing it</span>' : L.own ? '<span class="state off">In your closet</span>' : '<span class="state off">In the wish this month</span>');
+    q('[data-plq]').textContent = ROMAN[at] + ' · ' + L.name.toUpperCase();
+    q('[data-extras]').innerHTML = extras(L).map(function (x, i) {
+      var th = !x[4] ? '' : x[0] === 'fx' ? '<span class="sp" style="background-image:url(\'' + x[3] + '\')"></span>' : '<img src="' + x[3] + '" alt="" loading="lazy">';
+      return '<button type="button" class="ex' + (x[4] ? '' : ' no') + '" data-ex="' + x[0] + '"' + (x[4] ? '' : ' disabled') + '><span class="th">' + th + '</span><b>' + x[1] + '</b><small>' + x[2] + '</small></button>';
+    }).join('');
+    q('[data-extras]').querySelectorAll('[data-ex]').forEach(function (b) { b.addEventListener('click', function () { openBig(b.dataset.ex); }); });
+    stand.classList.toggle('not', !L.own);
+    q('[data-lock]').innerHTML = 'Not yours yet<small>' + L.from + '</small>';
+    var wb = q('[data-wear]'); wb.disabled = !L.own || L.id === worn; wb.querySelector('span').textContent = L.id === worn ? 'Wearing' : 'Wear';
+    pi = 0; showPose(true);
+    paintRail();
+    F.setAttribute('aria-label', L.name + '. ' + L.line + ' Left and right change the look, Enter wears it, T tries it on, P strikes a pose.');
+  }
+  function showPose(first) {
+    var L = LOOKS[at], p = L.hd[pi % L.hd.length], cur = pz[layer], nx = pz[1 - layer];
+    nx.classList.add('from'); nx.classList.remove('on');
+    nx.onload = function () { nx.onload = null; requestAnimationFrame(function () { nx.classList.remove('from'); nx.classList.add('on'); cur.classList.remove('on'); }); };
+    nx.src = hdSrc(L, p);
+    if (nx.complete && nx.naturalWidth) nx.onload();
+    layer = 1 - layer;
+    mirror.querySelector('.clock').style.setProperty('--h', (pi * 30) + 'deg');
+    clearTimeout(poseT); if (!reduce) poseT = setTimeout(function () { pi++; showPose(); }, 3000);
+    // a new look puts its sparkle on once
+    if (first) sparkle(stand.querySelector('[data-fxs]'), fxSrc(L), 1);
+  }
+  var spT = 0;
+  function sparkle(el, src, loops, done) {
+    clearInterval(spT); el.classList.remove('on');
+    if (!src || reduce) { done && done(); return; }
+    el.style.backgroundImage = 'url("' + src + '")'; el.classList.add('on');
+    var n = 0, total = 6 * (loops || 1);
+    spT = setInterval(function () {
+      var k = n % 6; el.style.backgroundPosition = (k % 3) * 50 + '% ' + (k < 3 ? 0 : 100) + '%';
+      if (++n > total) { clearInterval(spT); el.classList.remove('on'); done && done(); }
+    }, 90);
+  }
+  function go(i, dir) {
+    i = (i + LOOKS.length) % LOOKS.length; if (i === at) return;
+    dir = dir || (i > at ? 1 : -1); at = i;
+    if (take === 'b' && !reduce) {
+      room.classList.add(dir > 0 ? 'out-l' : 'out-r');
+      setTimeout(function () {
+        room.classList.add('snap'); room.classList.remove('out-l', 'out-r'); room.classList.add(dir > 0 ? 'out-r' : 'out-l'); paint();
+        void room.offsetWidth; room.classList.remove('snap', 'out-l', 'out-r');
+        var c = q('.cone'); c.classList.remove('flick'); void c.offsetWidth; c.classList.add('flick');
+      }, 280);
+    } else {
+      mirror.classList.remove('wipe'); void mirror.offsetWidth; mirror.classList.add('wipe');
+      setTimeout(paint, reduce ? 0 : 220);
+    }
+  }
+  var toastT = 0;
+  function toast(t) { var el = q('[data-toast]'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { el.classList.remove('on'); }, 2600); }
+  function wear() {
+    var L = LOOKS[at]; if (!L.own || L.id === worn) return;
+    worn = L.id; paint(); sparkle(stand.querySelector('[data-fxs]'), fxSrc(L), 2);
+    var w = q('[data-wr]'); w.classList.remove('on'); void w.offsetWidth; if (!reduce) w.classList.add('on');
+    toast('Solar is wearing ' + L.name + '. At home, in scenes and in the next fight.');
+  }
+  function pose() { pi++; showPose(); }
+
+  /* ── A piece, big ── */
+  var bigK = null;
+  function openBig(k) {
+    var L = LOOKS[at], ex = extras(L).filter(function (x) { return x[4]; }), x = ex.find(function (e) { return e[0] === k; }); if (!x) return;
+    bigK = k; var inn = q('[data-bigin]'), h = '';
+    if (k === 'poses') h = '<div class="sheet" style="grid-template-columns:repeat(' + Math.min(9, Math.ceil(L.hd.length / 2)) + ',1fr)">' + L.hd.map(function (p) { return '<figure><img src="' + hdSrc(L, p) + '" alt="" loading="lazy"><figcaption>' + p.replace('-', ' ') + '</figcaption></figure>'; }).join('') + '</div>';
+    else if (k === 'battle') h = '<div class="sheet" style="grid-template-columns:repeat(6,1fr)">' + BATTLE.map(function (n, i) { return '<figure><img src="' + frameSrc(L, i) + '" alt=""><figcaption>' + n + '</figcaption></figure>'; }).join('') + '</div>';
+    else if (k === 'faces') h = '<div class="sheet" style="grid-template-columns:repeat(6,1fr)">' + ['neutral', 'happy', 'serious', 'surprised', 'flustered', 'sad'].map(function (f) { return '<figure><img src="' + faceSrc(L, f) + '" alt=""><figcaption>' + f + '</figcaption></figure>'; }).join('') + '</div>';
+    else if (k === 'fx') h = '<span class="fxbig" data-fxbig></span>';
+    else h = '<img src="' + x[3] + '" alt="">';
+    inn.innerHTML = h;
+    q('[data-bcap]').innerHTML = x[1] + '<small>' + L.name + ' · ' + x[2] + '</small>';
+    q('[data-bigov]').classList.add('on');
+    if (k === 'fx') { var fb = inn.querySelector('[data-fxbig]'); fb.style.backgroundImage = 'url("' + x[3] + '")'; var n = 0; clearInterval(spT); spT = setInterval(function () { var s = n++ % 6; fb.style.backgroundPosition = (s % 3) * 50 + '% ' + (s < 3 ? 0 : 100) + '%'; }, 110); }
+    q('[data-bigov] .x').focus({ preventScroll: true });
+  }
+  function closeBig() { if (!bigK) return false; bigK = null; clearInterval(spT); q('[data-bigov]').classList.remove('on'); F.focus({ preventScroll: true }); return true; }
+  function stepBig(d) { var ex = extras(LOOKS[at]).filter(function (x) { return x[4]; }).map(function (x) { return x[0]; }), i = ex.indexOf(bigK); openBig(ex[(i + d + ex.length) % ex.length]); }
+
+  /* ── Try it on: entrance → ready → Evoker → attack → spell (sparkle) → One More → finish → victory ── */
+  var tr = { on: false, timers: [] }, TO = q('[data-tryov]'), fr = TO.querySelectorAll('.fr'), frL = 0;
+  function tFrame(L, i, hit) {
+    var a = fr[frL], b = fr[1 - frL]; b.src = frameSrc(L, i); b.classList.add('on'); a.classList.remove('on'); frL = 1 - frL;
+    b.classList.remove('hit'); if (hit) { void b.offsetWidth; b.classList.add('hit'); }
+  }
+  function cap(t, s) { q('[data-tcap]').innerHTML = t + (s ? '<small>' + s + '</small>' : ''); }
+  function tryOn() {
+    var L = LOOKS[at]; tr.timers.forEach(clearTimeout); tr.timers = []; tr.on = true;
+    TO.classList.remove('done'); TO.classList.add('on'); fr.forEach(function (f) { f.classList.remove('on'); });
+    var c16 = q('[data-c16]'), om = q('[data-om]'), ent = pieceSrc(L, 'entrance'), fin = pieceSrc(L, 'finish'), one = pieceSrc(L, 'onemore');
+    var beats = [];
+    if (ent) beats.push([1300, function () { c16.src = ent; c16.classList.remove('on'); void c16.offsetWidth; c16.classList.add('on'); cap('Entrance', L.name); }]);
+    beats.push([700, function () { c16.classList.remove('on'); tFrame(L, 0); cap('Ready'); }]);
+    beats.push([650, function () { tFrame(L, 1); cap('Evoker'); }]);
+    beats.push([700, function () { tFrame(L, 2, true); var s = TO.querySelector('.slash'); s.classList.remove('on'); void s.offsetWidth; s.classList.add('on'); cap('Attack'); }]);
+    beats.push([900, function () { tFrame(L, 3); sparkle(q('[data-burst]'), fxSrc(L), 1); cap('Spell', fxSrc(L) ? 'with her sparkle' : ''); }]);
+    if (one) beats.push([1000, function () { om.querySelector('img').src = one; om.classList.remove('on'); void om.offsetWidth; om.classList.add('on'); cap('1 More!'); }]);
+    if (fin) beats.push([1300, function () { om.classList.remove('on'); c16.src = fin; c16.classList.remove('on'); void c16.offsetWidth; c16.classList.add('on'); cap('All-Out finish'); }]);
+    beats.push([0, function () { c16.classList.remove('on'); om.classList.remove('on'); tFrame(L, 5); cap('Victory', L.name); TO.classList.add('done'); tr.on = false; TO.querySelector('[data-tdone]').focus({ preventScroll: true }); }]);
+    tr.beats = beats;
+    if (reduce) { beats[beats.length - 1][1](); return; }
+    var t = 0; beats.forEach(function (b) { tr.timers.push(setTimeout(b[1], t)); t += b[0]; });
+  }
+  function trySkip() { if (!tr.on) return; tr.timers.forEach(clearTimeout); tr.timers = []; tr.beats[tr.beats.length - 1][1](); }
+  function tryClose() { if (!TO.classList.contains('on')) return false; tr.timers.forEach(clearTimeout); tr.on = false; clearInterval(spT); TO.classList.remove('on', 'done'); q('[data-c16]').classList.remove('on'); q('[data-om]').classList.remove('on'); q('[data-try]').focus({ preventScroll: true }); return true; }
+  TO.addEventListener('click', function (e) { if (e.target.closest('[data-x], [data-tdone]')) return tryClose(); if (e.target.closest('[data-again]')) return tryOn(); trySkip(); });
+  q('[data-bigov]').addEventListener('click', function (e) { if (e.target.closest('[data-x]') || e.target === e.currentTarget) closeBig(); });
+
+  /* ── Controls ── */
+  q('[data-wear]').addEventListener('click', wear);
+  q('[data-try]').addEventListener('click', tryOn);
+  q('[data-pose]').addEventListener('click', pose);
+  q('[data-prev]').addEventListener('click', function () { go(at - 1, -1); });
+  q('[data-next]').addEventListener('click', function () { go(at + 1, 1); });
+  var sx = null;
+  stand.addEventListener('pointerdown', function (e) { sx = e.clientX; });
+  stand.addEventListener('pointerup', function (e) { if (sx == null) return; var d = e.clientX - sx; sx = null; if (Math.abs(d) > 40) go(at + (d < 0 ? 1 : -1), d < 0 ? 1 : -1); else pose(); });
+  stand.style.cursor = 'pointer'; stand.style.touchAction = 'pan-y';
+  document.addEventListener('keydown', function (e) {
+    if (F.dataset.look !== 'n' || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target.closest && e.target.closest('input, select, textarea')) return;
+    var k = e.key, inFrame = F.contains(document.activeElement) || document.activeElement === document.body;
+    if (!inFrame) return;
+    if (TO.classList.contains('on')) {
+      if (k === 'Escape') { e.preventDefault(); tryClose(); } else if ((k === 'Enter' || k === ' ') && tr.on) { e.preventDefault(); trySkip(); }
+      return;
+    }
+    if (bigK) {
+      if (k === 'Escape') { e.preventDefault(); closeBig(); } else if (k === 'ArrowRight') { e.preventDefault(); stepBig(1); } else if (k === 'ArrowLeft') { e.preventDefault(); stepBig(-1); }
+      return;
+    }
+    if (k === 'ArrowRight' || (take === 'a' && k === 'ArrowDown')) { e.preventDefault(); go(at + 1, 1); }
+    else if (k === 'ArrowLeft' || (take === 'a' && k === 'ArrowUp')) { e.preventDefault(); go(at - 1, -1); }
+    else if (k === 'Enter' && document.activeElement === F) { e.preventDefault(); wear(); }
+    else if (k === 't' || k === 'T') { e.preventDefault(); tryOn(); }
+    else if (k === 'p' || k === 'P') { e.preventDefault(); pose(); }
+  });
+  document.querySelectorAll('#takes [data-t]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      take = b.dataset.t; F.dataset.take = take;
+      document.querySelectorAll('#takes [data-t]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      if (F.dataset.look !== 'n') setLook('n'); paint();
+    });
+  });
+  function setLook(l) {
+    F.dataset.look = l;
+    document.querySelectorAll('#looks [data-l]').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.l === l); });
+    ST.setAttribute('aria-hidden', l !== 'n'); F.querySelector('.look.x').setAttribute('aria-hidden', l !== 'x');
+    if (l === 'x') { clearTimeout(poseT); realOpen({ view: 'wardrobe' }); } else showPose();
+  }
+  document.querySelectorAll('#looks [data-l]').forEach(function (b) { b.addEventListener('click', function () { setLook(b.dataset.l); }); });
+  paint();
+
+  /* ── "In the game": today's Solstice Wardrobe, from the game's own files (see the note at the top). REAL() runs inside the
+     iframe after the scripts: it builds menu.js open()'s page frame on the Wardrobe tab and lets cosmetics.js html() / wire()
+     draw and run the page, as menu.js render() does. BOOT() runs first: a read-only localStorage and the stand-in FemcGame. ── */
+  var REAL_CSS = ['game.css?v=41', 'epilogue.css?v=18', 'scrapbook.css?v=4', 'gacha.css?v=24', 'booth.css?v=4', 'trials.css?v=1', 'echoes.css?v=6', 'solstice-ui.css?v=8', 'solstice-menu.css?v=8',
+    'solstice-hud.css?v=3', 'solstice-links.css?v=3', 'solstice-pages.css?v=11', 'solstice-pages2.css?v=7', 'solstice-index.css?v=1', 'solstice-goout.css?v=5', 'solstice-scene.css?v=8',
+    'solstice-life.css?v=5', 'gifts.css?v=2', 'fitting.css?v=5', 'boutique.css?v=10', 'episim.css?v=2'];
+  var REAL_JS = ['portraits/index.js?v=172', 'game/art/ready.js?v=56', 'game/gacha.js?v=17', 'battle/looks-art.js?v=1', 'game/data/boutique-layout.js?v=2', 'game/bq-layout.js?v=5',
+    'game/cosmetics.js?v=64', 'game/fitting.js?v=6', 'game/tryon.js?v=5'];
+  function BOOT() {
+    var real = window.localStorage;
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, value: { getItem: function (k) { try { return real.getItem(k); } catch (e) { return null; } }, setItem: function () {}, removeItem: function () {}, clear: function () {}, key: function () { return null; }, length: 0 } }); } catch (e) {}
+    var MET = ['haechan', 'jungwon', 'jihoon', 'minji', 'akihiko', 'yukari', 'junpei', 'mitsuru', 'aigis', 'shinjiro', 'ken', 'koromaru', 'fuuka'];
+    var LINKS = {}; MET.forEach(function (id) { LINKS[id] = { id: id, short: id.charAt(0).toUpperCase() + id.slice(1) }; });
+    var OWN = ['sk-chapel-vampire', 'sk-chapel-veil', 'sk-arcana-lovers', 'sk-arcana-moon', 'sk-collab-wednesday', 'sk-emo', 'sk-haechan-collab-wolf', 'evk-rose', 'evk-midnight', 'tt-darkhour'];
+    var got = {}; OWN.forEach(function (id, i) { got[id] = 150 + i * 5; });
+    window.FemcGame = { id: 'solstice', base: document.baseURI, // the repo root, absolute, as core.js's base D: { cal: { year: 2009 }, battle: { items: {} } }, LINKS: LINKS,
+      S: { day: 197, slot: 'evening', yen: 12480, inventory: {}, gacha: { plumes: 46, cos: { own: OWN, on: { 'skin:solar': 'sk-chapel-vampire' }, portraits: true, pOff: [], pulls: 52, pity: { sr: 4, ur: 23 }, guar: false, last: null, got: got, bsel: '' } } },
+      sfx: function () {}, save: function () {}, settings: function () { return {}; }, onChange: function () {}, toast: function () {},
+      isMet: function (id) { return MET.indexOf(id) >= 0; }, name: function (id) { return (LINKS[id] || { short: id }).short; },
+      dateOf: function (d) { return new Date(2009, 3, 6 + d); }, portrait: function () { return null; }, background: function () { return ''; }, ensureBattleSave: function () { return {}; }, perkOn: function () { return null; } };
+    // ui.js overlay(), as the game has it (the Wardrobe's viewer opens through it).
+    window.FemcGameUI = { overlay: function (html, cls, onClose) {
+      var el = document.createElement('div'); el.className = 'g-overlay ' + (cls || ''); el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+      el.innerHTML = '<div class="g-panel">' + html + '</div>'; document.body.appendChild(el);
+      var close = function () { if (el.classList.contains('out')) return; el.classList.add('out'); setTimeout(function () { el.remove(); }, 220); onClose && onClose(); };
+      el.addEventListener('click', function (e) { if (e.target === el) close(); if (e.target.closest('[data-close]')) close(); });
+      return { el: el, close: close };
+    } };
+  }
+  function REAL(B) {
+    var C = window.FemcCosmetics; if (!C) return;
+    var GROUPS = [['party', 'Party'], ['personas', 'Personas'], ['skills', 'Skills'], ['equip', 'Equipment'], ['items', 'Items'], ['wardrobe', 'Wardrobe'], ['links', 'Links'], ['status', 'Status'], ['journal', 'Records']];
+    var ICONS = ['party', 'personas', 'skills', 'cards', 'equip', 'items', 'collection', 'status', 'links', 'bonds', 'journal', 'album', 'theater', 'calendar', 'compendium'];
+    var ico = function (k) { return ICONS.indexOf(k) >= 0 ? '<img class="g-tab-ico" src="assets/femc/game/art/icons/' + k + '.webp?v=1" alt="" onerror="this.remove()">' : ''; };
+    var el = document.createElement('div');
+    el.className = 'g-overlay g-fm-ov is-page'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Menu');
+    el.innerHTML = '<div class="g-panel"><div class="g-fm"><div class="g-pg-bg" aria-hidden="true"></div><div class="g-pg-ghost" aria-hidden="true"><span>Style</span></div>' +
+      '<div class="g-fm-head"><div class="g-pg-title"><p class="g-kicker">10/20 Tue · Evening</p><h2 class="g-pg-h" style="--len:8">Wardrobe</h2><p class="g-pg-sub">Change your look</p></div><span class="g-yen">¥12,480</span><button type="button" class="g-btn small" data-close>Close</button></div>' +
+      '<div class="g-fm-navs"><nav class="g-tabs g-fm-tabs g-fm-groups" role="tablist" aria-label="Menu">' + GROUPS.map(function (g) { var on = g[0] === 'wardrobe'; return '<button type="button" role="tab" class="g-fm-grp' + (on ? ' on in' : '') + '" data-tab="' + g[0] + '" data-grp="' + g[0] + '" aria-selected="' + on + '">' + ico(g[0]) + g[1] + '</button>'; }).join('') + '</nav>' +
+      '<nav class="g-tabs g-fm-tabs g-fm-sub" role="tablist" aria-label="In this section" hidden></nav></div>' +
+      '<div class="g-fm-body" tabindex="-1"></div><p class="g-hint g-fm-hint">[ ] or ←→ on the tabs · Esc close</p>' +
+      '<div class="g-pg-foot"><p class="g1">Change your look</p><div class="g-fmh-keys"><span><kbd>[ ]</kbd>Switch</span><span><kbd>↑↓</kbd>Choose</span><span><kbd>↵</kbd>Open</span><button type="button" data-pg-esc><kbd>Esc</kbd>Close</button></div></div></div></div>';
+    document.body.appendChild(el);
+    var body = el.querySelector('.g-fm-body');
+    function render(focus) {
+      var top = body.scrollTop; body.innerHTML = C.html(); body.scrollTop = top; C.wire(body, render);
+      if (focus) { var f = body.querySelector(focus); if (f) f.focus({ preventScroll: true }); }
+    }
+    render();
+    if (B.view === 'banner') { var b = body.querySelector('[data-wd-view="banner"]'); if (b) b.click(); }
+  }
+  var REAL_W = 1440, realFrame = null;
+  function realSrc(boot) {
+    // Full URLs (the repo root): a srcdoc's preload scanner can fetch before <base> applies.
+    var ROOT = new URL('../../', location.href).href;
+    return '<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="' + ROOT + '"><script>(' + BOOT.toString() + ')();<\/script>' +
+      REAL_CSS.map(function (s) { return '<link rel="stylesheet" href="' + ROOT + 'assets/femc/game/' + s + '">'; }).join('') +
+      REAL_JS.map(function (s) { return '<script src="' + ROOT + 'assets/femc/' + s + '"><\/script>'; }).join('') +
+      '</head><body class="g-page"><div id="g-app" aria-label="Persona 3: Solstice"></div><script>(' + REAL.toString() + ')(' + JSON.stringify(boot) + ');<\/script></body></html>';
+  }
+  function realFit() {
+    if (!realFrame) return;
+    var w = F.clientWidth, h = F.clientHeight, k = w / REAL_W;
+    realFrame.style.height = Math.round(h / k) + 'px'; realFrame.style.transform = 'scale(' + k + ')';
+  }
+  function realOpen(boot) {
+    if (realFrame) return;
+    realFrame = document.createElement('iframe');
+    realFrame.className = 'real'; realFrame.title = 'Today’s Solstice Wardrobe (the game’s own files and stylesheets)';
+    realFrame.srcdoc = realSrc(boot);
+    F.querySelector('[data-real]').appendChild(realFrame); realFit();
+  }
+  if (window.ResizeObserver) new ResizeObserver(realFit).observe(F); else window.addEventListener('resize', realFit);
+})();
+</script>
+</body>
+</html>

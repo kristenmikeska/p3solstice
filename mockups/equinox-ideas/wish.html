@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Equinox Wish</title>
+<!-- DESIGN MOCKUP ONLY (Dec 2 2026). Demo 168, looks. Kat's ask: Equinox's own gacha, to go with its own Wardrobe (demo 167):
+     fewer, better banners. Each wish is one or two showcase looks with a reveal; the pool under them is small keepsakes that go
+     with the look (an Evoker finish, a wallpaper, a title, menu colours) and Red Thread. Outfits only ever come as the top prize,
+     and the top prize is always the wish's own look (no 50/50). Rates, a clock-ring pity counter, duplicates → Red Thread, and the
+     Thread Box (trade Thread for a look from a past wish). Two takes on the pull: A turn the clock (wind the hand; it stops on an
+     hour, and a showcase is the hand striking twelve), B the Well (pull a red thread and a card rises out of the red water; a
+     showcase's thread snaps).
+     STAND-INS: the looks are Solstice outfits (game/art/skins/<id>/hd/, poses from the game's own ready.js) drawn on Solstice's
+     Solar; Equinox's would be drawn on her Equinox model. Currency names (Hours, Red Thread) are suggestions. Sample numbers.
+     "In the game" is today's Solstice Boutique for real: the same iframe as demo 167 (the game's own stylesheets, ready.js,
+     gacha.js, looks-art.js, bq-layout.js, cosmetics.js, fitting.js, tryon.js on a stand-in FemcGame with a sample save on
+     October 20, 46 plumes), opened on the Boutique tab. Its pulls work and nothing is saved (localStorage only reads). No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Special+Elite&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<style>
+.look { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; --u: min(1cqh, .5625cqw); }
+.frame[data-look="n"] .look.n, .frame[data-look="x"] .look.x { opacity: 1; visibility: visible; transition: opacity .3s; }
+.frame[data-look="x"] > .vig, .frame[data-look="x"] > .grain { display: none; }
+.realwrap { position: absolute; inset: 0; overflow: hidden; background: #07030a; }
+.realwrap iframe.real { position: absolute; left: 0; top: 0; width: 1440px; border: 0; display: block; transform-origin: 0 0; }
+
+/* ── The banner screen ── */
+.bg { position: absolute; inset: -2%; width: 104%; height: 104%; max-width: none; object-fit: cover; filter: grayscale(.5) contrast(1.2) brightness(.32); }
+.tint { position: absolute; inset: 0; background: radial-gradient(ellipse at 62% 45%, rgba(143, 11, 31, .45), rgba(10, 3, 4, .9) 72%); }
+.ghost { position: absolute; left: 20cqw; top: calc(4 * var(--u)); font: 400 calc(30 * var(--u))/.8 UnifrakturMaguntia, serif; color: var(--crim); opacity: .16; white-space: nowrap; pointer-events: none; }
+.tabs { position: absolute; z-index: 6; left: 2.4cqw; top: calc(5 * var(--u)); display: flex; flex-direction: column; gap: calc(1.4 * var(--u)); width: calc(30 * var(--u)); }
+.tab { position: relative; display: grid; grid-template-columns: calc(9 * var(--u)) 1fr; gap: calc(1.2 * var(--u)); align-items: center; padding: calc(.8 * var(--u)); background: rgba(10, 3, 4, .8); border: 1px solid var(--clot);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 1.6 * var(--u)) 100%, 0 100%); }
+.tab .fc { position: relative; width: calc(9 * var(--u)); height: calc(9 * var(--u)); overflow: hidden; background: #1a0507; }
+.tab .fc img { position: absolute; max-width: none; }
+.tab b { display: block; font: 400 calc(2.7 * var(--u))/1 UnifrakturMaguntia, serif; color: var(--bone); }
+.tab small { display: block; margin-top: calc(.6 * var(--u)); font: 600 calc(1.5 * var(--u))/1.2 var(--body); letter-spacing: .08em; color: var(--ash); }
+.tab.on { background: var(--crim); border-color: var(--red); }
+.tab.on small { color: var(--bone); }
+.tab:hover:not(.on) { border-color: var(--red); }
+.tabs .note { font: 500 calc(1.5 * var(--u))/1.35 var(--body); color: var(--ash); padding: 0 calc(.4 * var(--u)); }
+.cast { position: absolute; z-index: 3; right: 21cqw; bottom: 0; height: calc(96 * var(--u)); width: calc(70 * var(--u)); }
+.cast img { position: absolute; bottom: 0; height: 100%; width: auto; max-width: none; transition: opacity .5s, transform .5s var(--spring), filter .5s; }
+.cast img.main { left: 50%; transform: translateX(-50%); z-index: 2; filter: drop-shadow(0 0 calc(2 * var(--u)) rgba(0, 0, 0, .7)); }
+.cast img.alt { left: 62%; height: 86%; z-index: 1; filter: brightness(.35) sepia(1) hue-rotate(-30deg) saturate(2.5); opacity: .85; }
+.cast.rv-in img { animation: sil 1.3s var(--swing) both; }
+@keyframes sil { 0% { filter: brightness(0); opacity: 0; transform: translateX(-50%) translateY(calc(3 * var(--u))); } 45% { filter: brightness(0) drop-shadow(0 0 calc(1.2 * var(--u)) var(--red)); opacity: 1; } 100% { } }
+.cast.rv-in img.alt { animation-name: silside; }
+@keyframes silside { 0% { opacity: 0; } 50% { opacity: 0; } }
+.curtain { position: absolute; z-index: 9; inset: 0; background: var(--ink); transform: translateY(-100%); pointer-events: none; }
+.curtain.on { animation: curt .9s var(--swing); }
+@keyframes curt { 0% { transform: translateY(-100%); } 40%, 55% { transform: none; } 100% { transform: translateY(100%); } }
+.curtain i { position: absolute; left: 50%; top: 50%; width: calc(.4 * var(--u)); height: calc(18 * var(--u)); margin-left: calc(-.2 * var(--u)); background: var(--red); transform-origin: 50% 0; animation: tickh .9s linear; }
+@keyframes tickh { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+.title { position: absolute; z-index: 5; left: calc(2.4cqw + 34 * var(--u)); top: calc(6 * var(--u)); width: calc(64 * var(--u)); }
+.title .k { display: block; font: italic 800 calc(1.9 * var(--u))/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--red2); }
+.title h2 { margin: calc(.8 * var(--u)) 0 0; font: 400 calc(8.4 * var(--u))/.92 UnifrakturMaguntia, serif; color: var(--bone); text-shadow: calc(.5 * var(--u)) calc(.5 * var(--u)) 0 var(--crim); }
+.title h2 span { display: inline-block; }
+.reveal-t .title h2 span { animation: let .5s var(--spring) both; animation-delay: calc(.55s + var(--i) * .035s); }
+@keyframes let { from { transform: translateY(calc(-3 * var(--u))) rotate(-12deg); opacity: 0; } }
+.title p { margin: calc(1.2 * var(--u)) 0 0; font: italic 500 calc(2.4 * var(--u))/1.3 "Cormorant Garamond", serif; color: #eadbd4; max-width: 42ch; }
+.title .ends { display: inline-block; margin-top: calc(1.2 * var(--u)); padding: calc(.5 * var(--u)) calc(1.2 * var(--u)); border: 1px solid var(--crim); font: 600 calc(1.6 * var(--u))/1 var(--body); letter-spacing: .12em; color: var(--ash); }
+.feat { margin-top: calc(1.6 * var(--u)); display: flex; flex-wrap: wrap; gap: calc(.8 * var(--u)); }
+.feat button { padding: calc(.7 * var(--u)) calc(1.4 * var(--u)); background: var(--ink); border: 1px solid var(--clot); font: italic 800 calc(1.9 * var(--u))/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; }
+.feat button[aria-pressed="true"] { background: var(--bone); color: var(--ink); border-color: var(--bone); }
+.feat .lbl { align-self: center; font: 600 calc(1.5 * var(--u))/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--ash); }
+.with { margin-top: calc(1.4 * var(--u)); font: 600 calc(1.6 * var(--u))/1.4 var(--body); letter-spacing: .04em; color: var(--ash); max-width: 52ch; }
+.with b { color: var(--bone); }
+
+/* ── Right: the pity ring, the wallet and the wish buttons ── */
+.side { position: absolute; z-index: 6; right: 2.4cqw; bottom: calc(5 * var(--u)); width: calc(36 * var(--u)); display: flex; flex-direction: column; align-items: stretch; gap: calc(1.2 * var(--u)); }
+.ring { position: relative; align-self: center; width: calc(22 * var(--u)); height: calc(22 * var(--u)); }
+.ring svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.ring .c { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.ring .c b { font: italic 900 calc(6 * var(--u))/1 var(--loud); color: var(--bone); }
+.ring .c small { display: block; max-width: calc(13 * var(--u)); font: 600 calc(1.3 * var(--u))/1.2 var(--body); letter-spacing: .08em; color: var(--ash); text-transform: uppercase; }
+.pityl { font: 500 calc(1.6 * var(--u))/1.35 var(--body); color: #e4d6d0; text-align: center; }
+.pityl b { color: var(--red2); }
+.wallet { display: flex; justify-content: space-between; padding: calc(.7 * var(--u)) calc(1.2 * var(--u)); background: rgba(10, 3, 4, .85); border: 1px solid var(--clot); font: italic 800 calc(1.9 * var(--u))/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; }
+.wallet b { color: var(--red2); font-size: 1.2em; }
+.wbtn { display: flex; gap: calc(1 * var(--u)); }
+.wbtn button { flex: 1; padding: calc(1.2 * var(--u)) calc(1 * var(--u)); background: var(--bone); color: var(--ink); font: italic 900 calc(2.8 * var(--u))/1 var(--loud); letter-spacing: .04em; text-transform: uppercase; transform: skewX(-8deg);
+  box-shadow: calc(.6 * var(--u)) calc(.6 * var(--u)) 0 var(--crim); text-align: center; }
+.wbtn button small { display: block; margin-top: calc(.4 * var(--u)); font: 700 calc(1.4 * var(--u))/1 var(--body); letter-spacing: .08em; color: var(--crim); }
+.wbtn button:hover, .wbtn button:focus-visible { background: var(--red); }
+.wbtn button:hover small { color: var(--ink); }
+.wbtn button[disabled] { opacity: .45; cursor: default; background: var(--bone); }
+.rules-b { align-self: flex-end; font: 600 calc(1.6 * var(--u))/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--ash); text-decoration: underline; text-underline-offset: .3em; }
+.rules-b:hover { color: var(--bone); }
+
+/* ── Overlays ── */
+.ov { position: absolute; inset: 0; z-index: 30; display: none; background: rgba(10, 3, 4, .96); }
+.ov.on { display: block; animation: ovin .25s ease-out; }
+@keyframes ovin { from { opacity: 0; } }
+.ov .x { position: absolute; z-index: 9; right: calc(2 * var(--u)); top: calc(2 * var(--u)); width: calc(5 * var(--u)); height: calc(5 * var(--u)); display: grid; place-items: center; border: 1px solid var(--bone); font: 400 calc(3 * var(--u))/1 var(--body); }
+.ov .x:hover { background: var(--red); color: var(--ink); }
+.ov .hint { position: absolute; z-index: 8; left: 0; right: 0; bottom: calc(3 * var(--u)); text-align: center; font: italic 800 calc(2.2 * var(--u))/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--bone); }
+.ov .hint small { display: block; margin-top: calc(.8 * var(--u)); font: 600 calc(1.4 * var(--u))/1 var(--body); color: var(--ash); letter-spacing: .14em; }
+.ov .skip { position: absolute; z-index: 9; right: calc(9 * var(--u)); top: calc(2 * var(--u)); height: calc(5 * var(--u)); padding: 0 calc(1.6 * var(--u)); border: 1px solid var(--ash); font: italic 800 calc(1.8 * var(--u))/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; color: var(--ash); }
+.ov .skip:hover { color: var(--bone); border-color: var(--bone); }
+/* Rates & rules */
+.rules .in { position: absolute; left: 50%; top: 50%; width: min(92%, calc(110 * var(--u))); max-height: 88%; overflow: auto; transform: translate(-50%, -50%); padding: calc(3 * var(--u)); background: var(--deep); border: 1px solid var(--crim); }
+.rules h3 { margin: 0 0 calc(1.4 * var(--u)); font: 400 calc(4.4 * var(--u))/1 UnifrakturMaguntia, serif; color: var(--bone); }
+.rules table { width: 100%; border-collapse: collapse; font: 500 calc(1.8 * var(--u))/1.35 var(--body); }
+.rules th, .rules td { text-align: left; padding: calc(.7 * var(--u)) calc(1 * var(--u)); border-bottom: 1px solid var(--blood); vertical-align: top; }
+.rules th { font: italic 800 calc(1.6 * var(--u))/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; color: var(--red2); }
+.rules td b { color: var(--bone); } .rules td { color: #e4d6d0; }
+.rules ul { margin: calc(1.6 * var(--u)) 0 0; padding-left: calc(2.4 * var(--u)); font: 500 calc(1.8 * var(--u))/1.45 var(--body); color: #e4d6d0; }
+.rules li { margin-bottom: calc(.6 * var(--u)); }
+
+/* The pull stage (both takes) */
+.pull .pbg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(.5) brightness(.28) contrast(1.2); }
+.pull .flash { position: absolute; inset: 0; z-index: 7; background: var(--red); opacity: 0; pointer-events: none; }
+.pull .flash.on { animation: fl .7s ease-out; }
+@keyframes fl { 0% { opacity: .9; } 100% { opacity: 0; } }
+.pull .shake { animation: shk .5s steps(6); }
+@keyframes shk { 20% { transform: translate(calc(-.8 * var(--u)), calc(.5 * var(--u))); } 40% { transform: translate(calc(.8 * var(--u)), calc(-.4 * var(--u))); } 60% { transform: translate(calc(-.5 * var(--u)), calc(.3 * var(--u))); } 80% { transform: translate(calc(.3 * var(--u)), 0); } }
+.stagewrap { position: absolute; inset: 0; }
+.take { position: absolute; inset: 0; display: none; }
+.pull[data-take="a"] .take.a, .pull[data-take="b"] .take.b { display: block; }
+.take { transition: opacity .3s; } .pull.rv .take { opacity: .22; }
+/* A: the clock */
+.clk { position: absolute; left: 50%; top: 46%; width: calc(64 * var(--u)); height: calc(64 * var(--u)); transform: translate(-50%, -50%); border-radius: 50%; touch-action: none; cursor: grab; }
+.clk > img { width: 100%; height: 100%; border-radius: 50%; box-shadow: 0 0 0 calc(.8 * var(--u)) var(--ink), 0 0 calc(6 * var(--u)) rgba(143, 11, 31, .6); filter: sepia(.15) contrast(1.05); }
+.clk .hand { position: absolute; left: 50%; bottom: 50%; transform-origin: 50% 100%; border-radius: calc(.4 * var(--u)) calc(.4 * var(--u)) 0 0; }
+.clk .hm { width: calc(1 * var(--u)); height: 41%; margin-left: calc(-.5 * var(--u)); background: var(--red); box-shadow: 0 0 calc(1 * var(--u)) rgba(215, 16, 44, .7); }
+.clk .hh { width: calc(1.6 * var(--u)); height: 27%; margin-left: calc(-.8 * var(--u)); background: var(--ink); }
+.clk .pin { position: absolute; left: 50%; top: 50%; width: calc(3.4 * var(--u)); height: calc(3.4 * var(--u)); transform: translate(-50%, -50%); border-radius: 50%; background: var(--ink); border: calc(.5 * var(--u)) solid var(--red); }
+.clk .wind { position: absolute; inset: calc(-2.6 * var(--u)); width: calc(100% + 5.2 * var(--u)); height: calc(100% + 5.2 * var(--u)); pointer-events: none; transform: rotate(-90deg); overflow: visible; }
+.clk .marks { position: absolute; inset: 0; pointer-events: none; }
+.clk .marks i { position: absolute; left: 50%; top: 50%; width: calc(2.2 * var(--u)); height: calc(2.2 * var(--u)); margin: calc(-1.1 * var(--u)); border-radius: 50%; transform: rotate(var(--a)) translateY(calc(-35 * var(--u))) rotate(calc(var(--a) * -1)); border: calc(.35 * var(--u)) solid var(--ink); animation: mk .3s var(--spring) both; }
+@keyframes mk { from { transform: rotate(var(--a)) translateY(calc(-35 * var(--u))) scale(2.4); opacity: 0; } }
+.mk-T { background: var(--bone); } .mk-K { background: var(--red); } .mk-S { background: var(--ink); box-shadow: 0 0 0 calc(.35 * var(--u)) var(--red2), 0 0 calc(2 * var(--u)) var(--red); }
+.clk .glow { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; opacity: 0; }
+.clk.t-K .glow { opacity: 1; box-shadow: 0 0 0 calc(1 * var(--u)) var(--red), 0 0 calc(8 * var(--u)) var(--red); animation: pulse .8s ease-in-out infinite alternate; }
+.clk.t-S .glow { opacity: 1; box-shadow: 0 0 0 calc(1.4 * var(--u)) var(--ink), 0 0 calc(14 * var(--u)) calc(2 * var(--u)) var(--red); }
+@keyframes pulse { to { box-shadow: 0 0 0 calc(.4 * var(--u)) var(--red), 0 0 calc(3 * var(--u)) var(--red); } }
+.clk .crack { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
+.clk.t-S.struck .crack { opacity: 1; transition: opacity .1s; }
+.clk .crack path { stroke-dasharray: 100; stroke-dashoffset: 100; }
+.clk.t-S.struck .crack path { animation: drawc .5s ease-out forwards; }
+@keyframes drawc { to { stroke-dashoffset: 0; } }
+.rings { position: absolute; left: 50%; top: 46%; width: 0; height: 0; pointer-events: none; }
+.rings i { position: absolute; left: 0; top: 0; width: calc(60 * var(--u)); height: calc(60 * var(--u)); margin: calc(-30 * var(--u)); border-radius: 50%; border: calc(.5 * var(--u)) solid var(--red); opacity: 0; }
+.rings.on i { animation: ring 1.4s ease-out both; } .rings.on i:nth-child(2) { animation-delay: .35s; } .rings.on i:nth-child(3) { animation-delay: .7s; }
+@keyframes ring { 0% { transform: scale(.9); opacity: .9; } 100% { transform: scale(2.4); opacity: 0; } }
+/* B: the Well */
+.water { position: absolute; left: 0; right: 0; bottom: 0; height: 34%; background: linear-gradient(180deg, rgba(143, 11, 31, .85), rgba(42, 5, 9, .98) 60%); overflow: hidden; }
+.water::before { content: ""; position: absolute; left: -10%; right: -10%; top: calc(-1.5 * var(--u)); height: calc(4 * var(--u)); background: radial-gradient(ellipse at 50% 100%, rgba(255, 90, 95, .35), transparent 70%); animation: lap 3s ease-in-out infinite alternate; }
+@keyframes lap { to { transform: translateX(4%); } }
+.water i { position: absolute; left: var(--x); top: calc(2 * var(--u)); width: calc(10 * var(--u)); height: calc(2.4 * var(--u)); margin-left: calc(-5 * var(--u)); border-radius: 50%; border: calc(.3 * var(--u)) solid rgba(255, 90, 95, .6); opacity: 0; }
+.water i.on { animation: rip 1s ease-out; }
+@keyframes rip { 0% { transform: scale(.3); opacity: 1; } 100% { transform: scale(3); opacity: 0; } }
+.threads { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.take.b .water { z-index: 2; }
+.thrd { position: absolute; top: 0; height: 100%; width: 0; left: var(--x); }
+.thrd .ln { position: absolute; left: calc(-.2 * var(--u)); top: 0; width: calc(.4 * var(--u)); height: var(--len); background: #5a4442; transition: height .2s linear, background .3s; }
+.thrd.t-K .ln { background: var(--red); }
+.thrd.t-T .ln { background: var(--bone); } .thrd.t-S .ln { background: #2a0509; box-shadow: 0 0 calc(1 * var(--u)) var(--red); }
+.thrd .cd { position: absolute; left: calc(-6.5 * var(--u)); top: var(--len); width: calc(13 * var(--u)); height: calc(20 * var(--u)); border-radius: calc(.8 * var(--u)); background: #120405; border: calc(.4 * var(--u)) solid var(--bone);
+  box-shadow: inset 0 0 0 calc(.6 * var(--u)) var(--ink), inset 0 0 0 calc(.9 * var(--u)) var(--crim); transition: top .2s linear; display: grid; place-items: center; overflow: hidden; }
+.thrd .cd::before { content: ""; width: 60%; aspect-ratio: 1; border-radius: 50%; border: calc(.3 * var(--u)) solid var(--crim); background: radial-gradient(circle, var(--crim) 0 8%, transparent 9%); }
+.thrd.snap .ln { height: calc(var(--len) * .35) !important; transition: height .15s ease-out; }
+.thrd.snap .cd { animation: hang .6s var(--spring); }
+@keyframes hang { 0% { transform: rotate(-10deg); } 50% { transform: rotate(7deg); } 100% { transform: none; } }
+.thrd.sub .cd { opacity: .25; }
+.pullhint { position: absolute; left: 50%; top: 10%; transform: translateX(-50%); font: italic 800 calc(2 * var(--u))/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--ash); }
+.meter { position: absolute; left: 50%; bottom: calc(9 * var(--u)); width: calc(40 * var(--u)); height: calc(.8 * var(--u)); margin-left: calc(-20 * var(--u)); background: var(--blood); z-index: 8; }
+.meter i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--p, 0%); background: var(--red); }
+
+/* The reveal: cards */
+.reveal { position: absolute; inset: 0; z-index: 6; display: none; }
+.reveal.on { display: block; }
+.big1 { position: absolute; left: 50%; top: 47%; width: calc(34 * var(--u)); height: calc(56 * var(--u)); transform: translate(-50%, -50%); perspective: 1200px; }
+.card { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .6s var(--swing); }
+.card.flip { transform: rotateY(180deg); }
+.card .back, .card .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: calc(1 * var(--u)); overflow: hidden; }
+.card .back { background: #120405; border: calc(.5 * var(--u)) solid var(--bone); box-shadow: inset 0 0 0 calc(.8 * var(--u)) var(--ink), inset 0 0 0 calc(1.2 * var(--u)) var(--crim); display: grid; place-items: center; }
+.card .back::before { content: ""; width: 55%; aspect-ratio: 1; border-radius: 50%; background: url("../../assets/femc/equinox/art/clockface.webp") center / cover; opacity: .55; filter: sepia(.4); }
+.card .face { transform: rotateY(180deg); background: linear-gradient(180deg, #2a0509, #0a0304); border: calc(.5 * var(--u)) solid var(--bone); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; }
+.card.r-K .face { border-color: var(--red); }
+.card.r-S .face { border-color: var(--bone); box-shadow: inset 0 0 0 calc(.8 * var(--u)) var(--red); background: radial-gradient(ellipse at 50% 40%, var(--crim), #0a0304 70%); }
+.card .face .art { position: absolute; left: 0; right: 0; top: 6%; bottom: 26%; display: grid; place-items: center; }
+.card .face .art img { max-width: 92%; max-height: 100%; object-fit: contain; }
+.card .face .art .full { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.card .face .tx { position: relative; z-index: 2; width: 100%; padding: calc(1 * var(--u)) calc(.8 * var(--u)) calc(1.4 * var(--u)); background: linear-gradient(transparent, rgba(10, 3, 4, .92) 30%); }
+.card .face .tx b { display: block; font: 400 calc(2.8 * var(--u))/1 UnifrakturMaguntia, serif; color: var(--bone); }
+.card .face .tx small { display: block; margin-top: calc(.5 * var(--u)); font: italic 800 calc(1.4 * var(--u))/1 var(--loud); letter-spacing: .16em; text-transform: uppercase; color: var(--ash); }
+.card .tag { position: absolute; z-index: 3; top: calc(1 * var(--u)); right: calc(1 * var(--u)); padding: calc(.4 * var(--u)) calc(.8 * var(--u)); font: italic 900 calc(1.4 * var(--u))/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; background: var(--red); color: var(--ink); }
+.card .tag.dup { background: var(--bone); }
+.spool { width: 52%; aspect-ratio: 1; border-radius: 50%; background: repeating-radial-gradient(circle, var(--red) 0 calc(.5 * var(--u)), var(--crim) calc(.5 * var(--u)) calc(1 * var(--u))); box-shadow: 0 0 0 calc(.8 * var(--u)) #3a0a10, 0 0 0 calc(1.4 * var(--u)) var(--bone); }
+.sw { width: 70%; aspect-ratio: 1; display: grid; grid-template-columns: 1fr 1fr; border: calc(.4 * var(--u)) solid var(--bone); }
+.ttl { padding: calc(1 * var(--u)) calc(1.6 * var(--u)); border: calc(.3 * var(--u)) solid var(--bone); background: var(--ink); font: 400 calc(2.6 * var(--u))/1 UnifrakturMaguntia, serif; color: var(--red2); transform: rotate(-4deg); }
+.spread { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); display: grid; grid-template-columns: repeat(5, calc(15 * var(--u))); grid-auto-rows: calc(24 * var(--u)); gap: calc(1.6 * var(--u)); perspective: 1200px; }
+.spread .card .face .tx b { font-size: calc(1.8 * var(--u)); }
+.spread .card .face .tx small { font-size: calc(1.1 * var(--u)); }
+.spread .card .tag { font-size: calc(1.1 * var(--u)); }
+.spread .card { animation: deal .35s var(--spring) both; animation-delay: calc(var(--i) * .06s); }
+@keyframes deal { from { transform: translateY(calc(30 * var(--u))) rotate(-8deg); opacity: 0; } }
+.spread .card.flip { animation: none; }
+/* the showcase, full screen */
+.show { position: absolute; inset: 0; z-index: 7; display: none; overflow: hidden; background: radial-gradient(ellipse at 60% 50%, var(--crim), #0a0304 70%); }
+.show.on { display: block; }
+.show .rays { position: absolute; left: 60%; top: 50%; width: 220cqw; height: 220cqw; margin: -110cqw; background: repeating-conic-gradient(rgba(10, 3, 4, .55) 0 6deg, transparent 6deg 14deg); animation: spin 30s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.show img { position: absolute; left: 60%; bottom: 0; height: 98%; width: auto; max-width: none; transform: translateX(-50%); animation: slamin .7s var(--spring) both; filter: drop-shadow(0 0 calc(2 * var(--u)) rgba(0, 0, 0, .8)); }
+@keyframes slamin { 0% { transform: translateX(-50%) scale(1.4); filter: brightness(0); opacity: 0; } 40% { filter: brightness(0) drop-shadow(0 0 calc(2 * var(--u)) var(--red)); opacity: 1; } 100% { } }
+.show .nm { position: absolute; left: 4cqw; top: 22%; width: 40cqw; }
+.show .nm i { display: block; font: italic 800 calc(2 * var(--u))/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--bone); animation: up .4s .5s both; }
+.show .nm b { display: block; margin-top: calc(1 * var(--u)); font: 400 calc(10 * var(--u))/.9 UnifrakturMaguntia, serif; color: var(--bone); text-shadow: calc(.6 * var(--u)) calc(.6 * var(--u)) 0 var(--ink); animation: up .5s .6s var(--spring) both; }
+.show .nm p { margin: calc(1.4 * var(--u)) 0 0; font: italic 500 calc(2.4 * var(--u))/1.3 "Cormorant Garamond", serif; color: var(--bone); animation: up .4s .8s both; }
+.show .nm .tag { display: inline-block; margin-top: calc(1.6 * var(--u)); padding: calc(.6 * var(--u)) calc(1.4 * var(--u)); background: var(--bone); color: var(--ink); font: italic 900 calc(2.2 * var(--u))/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; animation: up .4s 1s both; }
+@keyframes up { from { transform: translateY(calc(3 * var(--u))); opacity: 0; } }
+.after { position: absolute; z-index: 9; left: 0; right: 0; bottom: calc(3 * var(--u)); display: none; justify-content: center; gap: calc(1.4 * var(--u)); }
+.after.on { display: flex; }
+.after button { padding: calc(1 * var(--u)) calc(2.4 * var(--u)); background: var(--ink); border: calc(.25 * var(--u)) solid var(--bone); font: italic 900 calc(2.4 * var(--u))/1 var(--loud); letter-spacing: .08em; text-transform: uppercase; transform: skewX(-8deg); }
+.after button:hover, .after button:focus-visible { background: var(--red); color: var(--ink); }
+.sumline { position: absolute; z-index: 9; left: 0; right: 0; top: calc(4 * var(--u)); text-align: center; font: 600 calc(1.8 * var(--u))/1.3 var(--body); color: var(--ash); display: none; }
+.sumline.on { display: block; }
+.sumline b { color: var(--red2); }
+.toast { position: absolute; z-index: 40; left: 50%; top: calc(3 * var(--u)); transform: translate(-50%, -160%); padding: calc(1 * var(--u)) calc(2.4 * var(--u)); background: var(--bone); color: var(--ink); font: 700 calc(1.9 * var(--u))/1.2 var(--body); box-shadow: calc(.5 * var(--u)) calc(.5 * var(--u)) 0 var(--red); transition: transform .3s var(--spring); max-width: 90%; text-align: center; }
+.toast:not(.on) { visibility: hidden; transition: transform .3s, visibility 0s .3s; }
+.toast.on { transform: translate(-50%, 0); }
+
+/* ── Phones (3:4) ── */
+@media (max-width: 720px) {
+  .look { --u: 1cqw; }
+  .ghost { left: 2cqw; top: calc(20 * var(--u)); font-size: calc(24 * var(--u)); }
+  .tabs { left: calc(3 * var(--u)); right: calc(3 * var(--u)); top: calc(3 * var(--u)); width: auto; flex-direction: row; }
+  .tab { flex: 1; grid-template-columns: calc(9 * var(--u)) 1fr; }
+  .tab b { font-size: calc(3.4 * var(--u)); } .tab small { font-size: calc(2.2 * var(--u)); }
+  .tabs .note { display: none; }
+  .cast { right: auto; left: calc(40 * var(--u)); bottom: calc(46 * var(--u)); height: calc(62 * var(--u)); width: calc(56 * var(--u)); }
+  .title { left: calc(3 * var(--u)); top: calc(18 * var(--u)); width: calc(52 * var(--u)); }
+  .title h2 { font-size: calc(8 * var(--u)); } .title p { font-size: calc(3.2 * var(--u)); } .title .k { font-size: calc(2.4 * var(--u)); } .title .ends { font-size: calc(2.2 * var(--u)); }
+  .feat button { font-size: calc(2.6 * var(--u)); } .feat .lbl { font-size: calc(2.2 * var(--u)); }
+  .with { display: none; }
+  .side { left: calc(3 * var(--u)); right: calc(3 * var(--u)); bottom: calc(3 * var(--u)); width: auto; display: grid; grid-template-columns: calc(26 * var(--u)) 1fr; gap: calc(1.4 * var(--u)) calc(3 * var(--u)); align-items: center; }
+  .ring { grid-row: span 4; width: calc(26 * var(--u)); height: calc(26 * var(--u)); }
+  .ring .c b { font-size: calc(7 * var(--u)); } .ring .c small { font-size: calc(1.8 * var(--u)); }
+  .pityl { font-size: calc(2.4 * var(--u)); text-align: left; }
+  .wallet { font-size: calc(2.6 * var(--u)); }
+  .wbtn button { font-size: calc(3.4 * var(--u)); } .wbtn button small { font-size: calc(2 * var(--u)); }
+  .rules-b { font-size: calc(2.4 * var(--u)); }
+  .clk { width: calc(84 * var(--u)); height: calc(84 * var(--u)); top: 44%; }
+  .clk .marks i { transform: rotate(var(--a)) translateY(calc(-46 * var(--u))) rotate(calc(var(--a) * -1)); }
+  .rings i { width: calc(80 * var(--u)); height: calc(80 * var(--u)); margin: calc(-40 * var(--u)); }
+  .big1 { width: calc(52 * var(--u)); height: calc(84 * var(--u)); }
+  .spread { grid-template-columns: repeat(4, calc(20 * var(--u))); grid-auto-rows: calc(30 * var(--u)); gap: calc(1.6 * var(--u)); top: 48%; }
+  .show img { left: 62%; height: 70%; }
+  .show .nm { top: auto; bottom: 14%; left: 4cqw; width: 70cqw; }
+  .show .nm b { font-size: calc(11 * var(--u)); }
+  .ov .hint { font-size: calc(3 * var(--u)); }
+  .rules table, .rules ul { font-size: calc(2.8 * var(--u)); }
+  .rules th { font-size: calc(2.4 * var(--u)); }
+  .rules h3 { font-size: calc(6 * var(--u)); }
+  .meter { width: calc(60 * var(--u)); margin-left: calc(-30 * var(--u)); }
+  .thrd .cd { width: calc(16 * var(--u)); height: calc(24 * var(--u)); left: calc(-8 * var(--u)); }
+  .threads.many .thrd .cd { width: calc(8 * var(--u)); height: calc(12 * var(--u)); left: calc(-4 * var(--u)); }
+  .after button { font-size: calc(3.4 * var(--u)); }
+  .sumline { font-size: calc(2.6 * var(--u)); }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=2#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 168 · looks</span>
+  <h1>The Equinox <span>Wish</span></h1>
+  <p>Fewer, better banners. Each wish is one or two showcase looks, revealed when you open it. Outfits only come as the top prize, and the top prize is always that wish's own look. Two ways to pull: A turn the clock until it strikes, B pull a red thread out of the Well.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" data-look="n" tabindex="0" aria-label="The Equinox Wish. 1 wishes once, 0 wishes ten times, R shows the rates.">
+    <div class="look x" aria-hidden="true"><div class="realwrap" data-real></div></div>
+    <div class="look n" data-stage>
+      <img class="bg" data-bg src="../../assets/femc/bg/eqx-velvetroom.webp" alt=""><i class="tint"></i>
+      <b class="ghost" data-ghost aria-hidden="true"></b>
+      <div class="cast" data-cast aria-hidden="true"><img class="alt" alt=""><img class="main" alt=""></div>
+      <nav class="tabs" data-tabs aria-label="Wishes"></nav>
+      <div class="title" data-title aria-live="polite"></div>
+      <div class="side">
+        <div class="ring" data-ring></div>
+        <p class="pityl" data-pityl></p>
+        <div class="wallet"><span>Hours <b data-hours></b></span><span>Red Thread <b data-thread></b></span></div>
+        <div class="wbtn"><button type="button" data-w1>Wish ×1<small>1 Hour</small></button><button type="button" data-w10>Wish ×10<small>10 Hours</small></button></div>
+        <button type="button" class="rules-b" data-rulesb>Rates &amp; rules</button>
+      </div>
+      <i class="curtain" data-curt><i></i></i>
+
+      <div class="ov rules" data-rulesov role="dialog" aria-label="Rates and rules"><div class="in" data-rulesin></div><button type="button" class="x" data-x aria-label="Close">×</button></div>
+
+      <div class="ov pull" data-pull data-take="a" role="dialog" aria-label="A wish">
+        <img class="pbg" data-pbg src="" alt="">
+        <div class="stagewrap" data-sw>
+          <div class="take a">
+            <div class="clk" data-clk>
+              <img src="../../assets/femc/equinox/art/clockface.webp" alt="">
+              <svg class="wind" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="none" stroke="#2a0509" stroke-width="1.2"/><circle data-windarc cx="50" cy="50" r="49" fill="none" stroke="#d7102c" stroke-width="1.2" stroke-dasharray="307.9" stroke-dashoffset="307.9"/></svg>
+              <i class="glow"></i>
+              <svg class="crack" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#0a0304" stroke-width=".7"><path d="M50 50 L58 36 L55 26 L63 12 L61 2" pathLength="100"/><path d="M50 50 L36 58 L28 55 L16 66 L4 64" pathLength="100"/><path d="M50 50 L54 66 L47 78 L52 96" pathLength="100"/><path d="M50 50 L70 54 L82 46 L97 52" pathLength="100"/></g></svg>
+              <div class="marks" data-marks></div>
+              <i class="hand hh" data-hh></i><i class="hand hm" data-hm></i><i class="pin"></i>
+            </div>
+            <div class="rings" data-rings><i></i><i></i><i></i></div>
+          </div>
+          <div class="take b">
+            <div class="water" data-water></div>
+            <div class="threads" data-threads></div>
+            <span class="pullhint" data-pullhint></span>
+          </div>
+          <div class="meter" data-meter><i></i></div>
+          <div class="reveal" data-rev></div>
+        </div>
+        <div class="show" data-show></div>
+        <span class="sumline" data-sum></span>
+        <span class="hint" data-hint></span>
+        <div class="after" data-after><button type="button" data-again></button><button type="button" data-done>Done</button></div>
+        <button type="button" class="skip" data-skip>Skip</button>
+        <button type="button" class="x" data-x aria-label="Close">×</button>
+        <i class="flash" data-flash></i>
+      </div>
+      <div class="toast" data-toast role="status"></div>
+    </div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="takes"><span class="lbl">The pull</span><button type="button" data-t="a" aria-pressed="true">A · Turn the clock</button><button type="button" data-t="b" aria-pressed="false">B · The Well's red thread</button></div>
+  <div class="ctrl" id="demo"><span class="lbl">Demo only</span><button type="button" data-force="" aria-pressed="true">Fair odds</button><button type="button" data-force="K" aria-pressed="false">Next: a keepsake</button><button type="button" data-force="S" aria-pressed="false">Next: the showcase</button><button type="button" data-refill>+20 Hours</button></div>
+  <div class="ctrl" id="looks"><span class="lbl">View</span><button type="button" data-l="n" aria-pressed="true">New look</button><button type="button" data-l="x" aria-pressed="false">In the game</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <p>The wish screen. Two wishes are open (pick one on the left; each opens with a reveal: the screen goes black, a clock hand sweeps, and the look comes up out of the dark). Each wish has one showcase look, or two with a choice of which one you're wishing for. Under it: where it came from, what the look comes with, and when the wish ends. On the right, the pity counter is a clock ring: one tick per wish, 40 ticks to a sure showcase. Below it, your Hours (the wish currency, earned in the Well and on full moons), your Red Thread, and Wish ×1 / ×10.</p>
+    <ul>
+      <li><b class="opt">A</b><strong>Turn the clock.</strong> A big clock face. Press and hold (or drag round the face, or hold Space) to wind the red hand; when the ring is full it lets go and spins. It stops on an hour. Bone light = Red Thread, a red pulse = a keepsake. A showcase is the hand creeping to 11:59, a pause, then striking twelve: the face cracks, three rings go out and the look slams in. On ×10 the hand goes round ten times and leaves a mark on the rim for each prize.</li>
+      <li><b class="opt">B</b><strong>The Well's red thread.</strong> The Well's red water at the bottom of the screen and a thread (or ten) hanging into it. Hold to pull: a card rises, dripping. The thread tells you before the card does: bone thread for Red Thread, red for a keepsake, and for a showcase the thread goes black and snaps, leaving the card swinging.</li>
+      <li><b class="opt">↺</b>Both end the same way: one card turns (or ten dealt and turned), the showcase gets the whole screen, and a repeat says what it turned into. Skip (or S) jumps to the results; Esc closes.</li>
+      <li><b class="opt">×</b><strong>In the game</strong> is today's Solstice Boutique, run from the game's own files on a sample save (October, 46 plumes; its pulls work and nothing is saved).</li>
+    </ul>
+    <p>The "Demo only" buttons are for trying the reveals: make the next wish a keepsake or the showcase, or top up Hours.</p>
+  </div>
+  <div>
+    <h2>What it would take</h2>
+    <p><strong>Art: small to medium.</strong> The looks themselves are the Wardrobe's (demo 167). For the wish: one banner picture per wish (or none: the look's HD pose is the banner, as here), a card back and three card fronts (Red Thread, keepsake, showcase), and for each wish three or four keepsakes (an Evoker finish and a title are code only; a wallpaper is a background you already have). Optional: the Well's water as a painted strip for Take B.</p>
+    <p><strong>Code: medium.</strong> A new Equinox-only file for the wish (its own save fields: Hours, Red Thread, pity, owned), the pull animation and the Thread Box. Solstice's Boutique, Velvet Plumes and pity stay exactly as they are. If you want, leftover Velvet Plumes from Solstice could turn into Hours once at the start of Equinox.</p>
+    <p class="ask"><strong>Questions for Kat:</strong> 1. Clock or thread? 2. Two wishes open at a time, or just one a month? 3. Names: "Hours" and "Red Thread", or something else? 4. Should the pair wish let you choose which look the guarantee goes to (as here), or give either? 5. Keep pity shared between wishes (as Solstice does), or per wish? 6. Should a wish ever come back later, or is the Thread Box the only way to get a past look?</p>
+  </div>
+</section>
+<script src="../../assets/femc/game/art/ready.js?v=56"></script>
+<script>
+(function () {
+  var F = document.getElementById('F'), ST = F.querySelector('[data-stage]');
+  function q(s) { return ST.querySelector(s); }
+  var AR = (window.FEMC_ART_READY || {}).skins || {}, SKD = '../../assets/femc/game/art/skins/', BG = '../../assets/femc/bg/';
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var EVK = '../../assets/femc/battle/art/summon/evoker-prop.webp';
+  // Rates: Showcase 2.5% (from the 30th wish +6% a wish; sure by the 40th), Keepsake 17.5% (one at least every 10), Red Thread the rest.
+  var R = { S: .025, K: .175, soft: 30, hard: 40, kEvery: 10, dupS: 15, dupK: 3, boxS: 30, boxK: 5 };
+  function look(id, name, line) { var a = AR[id] || {}; return { id: id, name: name, line: line, hd: a.hd || ['arms-crossed'], v: a.hdv || 1, fig: a.hdfig || [0.6, 0.01, 0.139, 0.5] }; }
+  function hd(L, p) { return SKD + L.id + '/hd/' + p + '.webp?v=' + L.v; }
+  var BANS = [
+    { id: 'ball', name: 'The Vampire Ball', kind: 'One look', ends: 'Until October 31 · 11 days left', bg: BG + 'eqx-velvetroom.webp', ghost: 'Ball',
+      line: 'One night only. Red velvet, a high collar and an invitation nobody remembers sending.',
+      looks: [look('sk-chapel-vampire', 'Vampire Ball', 'Red velvet, a high-collared cape and a streak of red. She was invited.')],
+      keep: [['evk', 'Blood Evoker', 'Evoker finish'], ['wp', 'The Ballroom', 'Wallpaper', BG + 'eqx-kirijo-chapel.webp'], ['tt', 'Uninvited', 'Title'], ['ui', 'Velvet & Bone', 'Menu colours']] },
+    { id: 'chapel', name: 'Midnight Chapel', kind: 'Two looks', ends: 'Until November 14 · 25 days left', bg: BG + 'eqx-kirijo-chapel.webp', ghost: 'Chapel',
+      line: 'Two dresses for the same dark chapel. Choose which one you’re wishing for; the other can still come later.',
+      looks: [look('sk-chapel-veil', 'Cathedral Veil', 'A black lace gown and a veil long enough to need its own corridor.'), look('sk-chapel-rose', 'Black Rose', 'Black lace, a tiny top hat and ringlet pigtails. Sweet, until it isn’t.')],
+      keep: [['evk', 'Candle Evoker', 'Evoker finish'], ['wp', 'The Nave', 'Wallpaper', BG + 'eqx-kirijo-chapel.webp'], ['tt', 'Vespers', 'Title'], ['ui', 'Lace & Ash', 'Menu colours']] }
+  ];
+  var S = { ban: 0, target: { chapel: 0 }, hours: 24, thread: 6, pity: 27, kp: 6, own: {}, force: '', take: 'a' };
+  var bn = function () { return BANS[S.ban]; };
+  var tgt = function (b) { b = b || bn(); return b.looks[b.id === 'chapel' ? S.target.chapel : 0]; };
+  function faceImg(L) { var f = L.fig, X = 64 / f[2], w = X * f[0]; return '<img src="' + hd(L, 'arms-crossed') + '" alt="" style="height:' + X.toFixed(1) + '%;width:' + w.toFixed(1) + '%;left:' + (50 - f[3] * w).toFixed(1) + '%;top:' + (16 - f[1] * X).toFixed(1) + '%">'; }
+
+  /* ── The banner screen ── */
+  function paintTabs() {
+    q('[data-tabs]').innerHTML = BANS.map(function (b, i) {
+      return '<button type="button" class="tab' + (i === S.ban ? ' on' : '') + '" data-ban="' + i + '" aria-pressed="' + (i === S.ban) + '"><span class="fc">' + faceImg(b.looks[0]) + '</span><span><b>' + b.name + '</b><small>' + b.kind + ' · ' + b.ends.split(' · ')[1] + '</small></span></button>';
+    }).join('') + '<p class="note">Two wishes at a time, each for a few weeks. A look you missed comes back only through the Thread Box.</p>';
+    q('[data-tabs]').querySelectorAll('[data-ban]').forEach(function (b) { b.addEventListener('click', function () { pickBan(+b.dataset.ban); }); });
+  }
+  function letters(t) { var i = 0; return t.split('').map(function (c) { return c === ' ' ? ' ' : '<span style="--i:' + (i++) + '">' + c + '</span>'; }).join(''); }
+  var poseT = 0, poseI = 0;
+  function paintBanner(rev) {
+    var b = bn(), L = tgt(), other = b.looks.filter(function (x) { return x !== L; })[0];
+    q('[data-bg]').src = b.bg; q('[data-ghost]').textContent = b.ghost;
+    var tl = q('[data-title]');
+    tl.innerHTML = '<span class="k">' + b.kind + ' · a wish</span><h2>' + letters(b.name) + '</h2><p>' + b.line + '</p>' +
+      (b.looks.length > 1 ? '<div class="feat"><span class="lbl">Wishing for</span>' + b.looks.map(function (x, i) { return '<button type="button" data-tgt="' + i + '" aria-pressed="' + (x === L) + '">' + x.name + (S.own[x.id] ? ' ✓' : '') + '</button>'; }).join('') + '</div>' : '') +
+      '<p class="with"><b>' + L.name + '</b> comes with ' + L.hd.length + ' poses, her battle body, an entrance, One More, a finish, a Theurgy cut-in, a sparkle and six faces.' + (S.own[L.id] ? ' <b>You have it.</b>' : '') + '</p>' +
+      '<span class="ends">' + b.ends.split(' · ')[0] + '</span>';
+    tl.querySelectorAll('[data-tgt]').forEach(function (x) { x.addEventListener('click', function () { S.target.chapel = +x.dataset.tgt; paintBanner(false); toast('The guarantee goes to ' + tgt().name + ' now.'); }); });
+    var c = q('[data-cast]'), m = c.querySelector('.main'), s = c.querySelector('.alt');
+    poseI = 0; m.src = hd(L, L.hd[0]);
+    if (other) { s.src = hd(other, 'arms-crossed'); s.style.display = ''; } else s.style.display = 'none';
+    clearInterval(poseT);
+    if (!reduce) poseT = setInterval(function () { poseI = (poseI + 1) % L.hd.length; m.src = hd(L, L.hd[poseI]); }, 3200);
+    if (rev && !reduce) {
+      c.classList.remove('rv-in'); ST.classList.remove('reveal-t'); void c.offsetWidth; c.classList.add('rv-in'); ST.classList.add('reveal-t');
+      var cu = q('[data-curt]'); cu.classList.remove('on'); void cu.offsetWidth; cu.classList.add('on');
+    }
+    paintSide();
+  }
+  function paintSide() {
+    var left = R.hard - S.pity, kl = R.kEvery - S.kp, n = R.hard, r = 46, out = '';
+    for (var i = 0; i < n; i++) {
+      var a = i / n * Math.PI * 2 - Math.PI / 2, a2 = a + Math.PI * 2 / n * .62;
+      var on = i < S.pity, soft = i >= R.soft;
+      out += '<path d="M' + (50 + r * Math.cos(a)).toFixed(2) + ' ' + (50 + r * Math.sin(a)).toFixed(2) + ' A' + r + ' ' + r + ' 0 0 1 ' + (50 + r * Math.cos(a2)).toFixed(2) + ' ' + (50 + r * Math.sin(a2)).toFixed(2) + '" stroke="' + (on ? (soft ? '#ff5a5f' : '#d7102c') : '#2a0509') + '" stroke-width="' + (soft ? 7 : 5) + '" fill="none"/>';
+    }
+    q('[data-ring]').innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true">' + out + '<circle cx="50" cy="50" r="38" fill="rgba(10,3,4,.9)" stroke="#4a0a12"/></svg><span class="c"><b>' + left + '</b><small>wishes to a sure ' + tgt().name + '</small></span>';
+    q('[data-ring]').setAttribute('aria-label', S.pity + ' wishes since the last showcase; sure within ' + left);
+    q('[data-pityl]').innerHTML = S.pity >= R.soft ? 'The clock is <b>close to midnight</b>: the showcase gets likelier every wish now.' : 'A keepsake or better within <b>' + kl + '</b>. The count carries between wishes.';
+    q('[data-hours]').textContent = S.hours; q('[data-thread]').textContent = S.thread;
+    q('[data-w1]').disabled = S.hours < 1; q('[data-w10]').disabled = S.hours < 10;
+  }
+  function pickBan(i) { if (i === S.ban) return; S.ban = i; paintTabs(); paintBanner(true); }
+  var toastT = 0;
+  function toast(t) { var el = q('[data-toast]'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { el.classList.remove('on'); }, 2400); }
+
+  /* ── Rates & rules ── */
+  function openRules() {
+    var b = bn(), L = tgt();
+    q('[data-rulesin]').innerHTML = '<h3>Rates &amp; rules</h3><table><tr><th>Prize</th><th>Chance</th><th>What it is</th></tr>' +
+      '<tr><td><b>Showcase</b></td><td>2.5%</td><td><b>' + L.name + '</b>, the whole look. Always this wish’s own look: no losing a coin flip to something else.</td></tr>' +
+      '<tr><td><b>Keepsake</b></td><td>17.5%</td><td>' + b.keep.map(function (k) { return k[1] + ' (' + k[2].toLowerCase() + ')'; }).join(', ') + '.</td></tr>' +
+      '<tr><td><b>Red Thread</b></td><td>80%</td><td>1 to 3 Red Thread.</td></tr></table>' +
+      '<ul><li><b>Pity:</b> from the ' + R.soft + 'th wish without a showcase, the chance climbs every wish; the ' + R.hard + 'th is always the showcase. A keepsake or better at least every ' + R.kEvery + ' wishes, so a ×10 always has one. The count is shared between wishes.</li>' +
+      '<li><b>Repeats:</b> a showcase you already have turns into ' + R.dupS + ' Red Thread; a keepsake into ' + R.dupK + '.</li>' +
+      '<li><b>The Thread Box:</b> ' + R.boxS + ' Red Thread buys any look from a wish that has ended; ' + R.boxK + ' buys a keepsake. Nothing is gone forever.</li>' +
+      '<li><b>Hours:</b> 1 a wish. Earned by playing: a night in the Well, a full moon, Compendium pages. Never real money.</li></ul>';
+    q('[data-rulesov]').classList.add('on'); q('[data-rulesov] .x').focus({ preventScroll: true });
+  }
+  function closeRules() { if (!q('[data-rulesov]').classList.contains('on')) return false; q('[data-rulesov]').classList.remove('on'); q('[data-rulesb]').focus({ preventScroll: true }); return true; }
+  q('[data-rulesov]').addEventListener('click', function (e) { if (e.target.closest('[data-x]') || e.target === e.currentTarget) closeRules(); });
+
+  /* ── Rolling ── */
+  function roll(force) {
+    var b = bn(); S.pity++; S.kp++;
+    var pS = R.S + (S.pity > R.soft ? (S.pity - R.soft) * .06 : 0), x = Math.random(), t;
+    if (force) t = force; else if (S.pity >= R.hard || x < pS) t = 'S'; else if (S.kp >= R.kEvery || x < pS + R.K) t = 'K'; else t = 'T';
+    var p = { t: t };
+    if (t === 'S') { S.pity = 0; S.kp = 0; var L = tgt(); p.look = L; p.name = L.name; p.dup = !!S.own[L.id]; if (p.dup) S.thread += R.dupS; S.own[L.id] = 1; }
+    else if (t === 'K') { S.kp = 0; var k = b.keep[Math.floor(Math.random() * b.keep.length)]; p.k = k; p.name = k[1]; p.dup = !!S.own[b.id + k[0]]; if (p.dup) S.thread += R.dupK; S.own[b.id + k[0]] = 1; }
+    else { p.n = 1 + Math.floor(Math.random() * 3); p.name = 'Red Thread ×' + p.n; S.thread += p.n; }
+    return p;
+  }
+  function wish(n) {
+    if (S.hours < n || pull.on) return;
+    S.hours -= n;
+    var f = S.force, list = [];
+    var at = f ? (n > 1 ? 6 : 0) : -1;
+    for (var i = 0; i < n; i++) list.push(roll(i === at ? f : ''));
+    if (f) setForce('');
+    paintSide(); paintBanner(false);
+    play(list);
+  }
+
+  /* ── The pull ── */
+  var P = q('[data-pull]'), pull = { on: false, list: null, prog: 0, held: false, raf: 0, timers: [], stage: 'idle' };
+  function T(fn, ms) { pull.timers.push(setTimeout(fn, ms)); }
+  function art(p) {
+    if (p.t === 'S') return '<img class="full" src="' + hd(p.look, 'peace') + '" alt="" style="object-fit:contain">';
+    if (p.t === 'T') return '<span class="spool"></span>';
+    var k = p.k;
+    if (k[0] === 'evk') return '<img src="' + EVK + '" alt="" style="filter:grayscale(1) sepia(1) hue-rotate(-40deg) saturate(5) brightness(.75)">';
+    if (k[0] === 'wp') return '<img class="full" src="' + k[3] + '" alt="" style="filter:grayscale(.4) brightness(.6) sepia(.3) hue-rotate(-20deg)">';
+    if (k[0] === 'tt') return '<span class="ttl">' + k[1] + '</span>';
+    return '<span class="sw"><i style="background:#8f0b1f"></i><i style="background:#f6efe9"></i><i style="background:#0a0304"></i><i style="background:#4a0a12"></i></span>';
+  }
+  function cardHtml(p, i) {
+    var tag = p.t === 'S' ? (p.dup ? '<span class="tag dup">+' + R.dupS + ' Thread</span>' : '<span class="tag">New!</span>') : p.t === 'K' ? (p.dup ? '<span class="tag dup">+' + R.dupK + ' Thread</span>' : '<span class="tag">New</span>') : '';
+    var kind = p.t === 'S' ? 'Showcase' : p.t === 'K' ? p.k[2] : 'For the Thread Box';
+    return '<div class="card r-' + p.t + '" style="--i:' + (i || 0) + '"><div class="back"></div><div class="face"><span class="art">' + art(p) + '</span><span class="tx"><b>' + p.name + '</b><small>' + kind + '</small></span>' + tag + '</div></div>';
+  }
+  function best(list) { return list.some(function (p) { return p.t === 'S'; }) ? 'S' : list.some(function (p) { return p.t === 'K'; }) ? 'K' : 'T'; }
+  function hint(t, s) { q('[data-hint]').innerHTML = t ? t + (s ? '<small>' + s + '</small>' : '') : ''; }
+  function flash() { var f = q('[data-flash]'); f.classList.remove('on'); void f.offsetWidth; if (!reduce) f.classList.add('on'); }
+  function shake() { var w = q('[data-sw]'); w.classList.remove('shake'); void w.offsetWidth; if (!reduce) w.classList.add('shake'); }
+  function play(list) {
+    pull.timers.forEach(clearTimeout); pull.timers = []; cancelAnimationFrame(pull.raf);
+    pull.on = true; pull.list = list; pull.prog = 0; pull.held = false; pull.stage = 'wind';
+    P.dataset.take = S.take; P.classList.remove('rv'); P.classList.add('on');
+    q('[data-pbg]').src = S.take === 'a' ? BG + 'eqx-velvetroom.webp' : BG + 'eq-well-3.webp';
+    q('[data-rev]').classList.remove('on'); q('[data-rev]').innerHTML = ''; q('[data-show]').classList.remove('on'); q('[data-after]').classList.remove('on'); q('[data-sum]').classList.remove('on');
+    q('[data-meter]').style.display = ''; setProg(0);
+    var clk = q('[data-clk]'); clk.className = 'clk'; q('[data-marks]').innerHTML = ''; q('[data-rings]').classList.remove('on');
+    setHands(0, 0);
+    if (S.take === 'b') buildThreads(list);
+    hint(S.take === 'a' ? 'Press and hold to turn the clock' : 'Press and hold to pull' + (list.length > 1 ? ' the threads' : ' the thread'), 'or drag, or hold Space · S skips');
+    P.querySelector('[data-skip]').style.display = '';
+    F.focus({ preventScroll: true });
+    if (reduce) { pull.prog = 1; release(); }
+  }
+  function setProg(k) {
+    q('[data-meter]').style.setProperty('--p', (k * 100).toFixed(1) + '%');
+    var arc = q('[data-windarc]'); if (arc) arc.setAttribute('stroke-dashoffset', (307.9 * (1 - k)).toFixed(1));
+    if (S.take === 'a' && pull.stage === 'wind') setHands(k * 360, k * 30);
+    if (S.take === 'b' && pull.stage === 'wind') liftThreads(k);
+  }
+  function setHands(m, h) { q('[data-hm]').style.transform = 'rotate(' + m + 'deg)'; q('[data-hh]').style.transform = 'rotate(' + h + 'deg)'; }
+  // Holding: the wind fills over ~1.1 s; let go early and it slips back.
+  var last = 0;
+  function tick(now) {
+    var dt = Math.min(64, now - (last || now)); last = now;
+    if (pull.stage !== 'wind') return;
+    pull.prog = Math.max(0, Math.min(1, pull.prog + (pull.held ? dt / 1100 : -dt / 1600)));
+    setProg(pull.prog);
+    if (pull.prog >= 1) return release();
+    if (pull.held || pull.prog > 0) pull.raf = requestAnimationFrame(tick); else last = 0;
+  }
+  function hold(on) {
+    if (!pull.on || pull.stage !== 'wind') return;
+    pull.held = on; if (on) { last = 0; cancelAnimationFrame(pull.raf); pull.raf = requestAnimationFrame(tick); }
+  }
+  // Dragging round the clock face winds it too (the angle moved, clockwise).
+  var dragA = null;
+  function angleAt(e) { var r = q('[data-clk]').getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)); }
+  q('[data-sw]').addEventListener('pointerdown', function (e) { if (pull.stage !== 'wind') return; e.preventDefault(); hold(true); dragA = S.take === 'a' ? angleAt(e) : null; });
+  q('[data-sw]').addEventListener('pointermove', function (e) {
+    if (dragA == null || pull.stage !== 'wind') return;
+    var a = angleAt(e), d = a - dragA; if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; dragA = a;
+    if (d > 0) pull.prog = Math.min(1, pull.prog + d / (Math.PI * 2) * .9);
+  });
+  window.addEventListener('pointerup', function () { dragA = null; hold(false); });
+
+  /* Let go: A spins the hand to its hour(s); B lifts the cards out. Then the reveal. */
+  function release() {
+    pull.stage = 'spin'; pull.held = false; cancelAnimationFrame(pull.raf); hint('');
+    q('[data-meter]').style.display = 'none';
+    var list = pull.list, b = best(list);
+    if (reduce) return reveal();
+    if (S.take === 'a') {
+      var clk = q('[data-clk]'), hm = q('[data-hm]'), hh = q('[data-hh]');
+      if (list.length > 1) {
+        list.forEach(function (p, i) {
+          T(function () {
+            var hr = p.t === 'S' ? 0 : 1 + Math.floor(Math.random() * 11), deg = 360 * (i + 2) + hr * 30;
+            hm.style.transition = 'transform .28s linear'; hm.style.transform = 'rotate(' + deg + 'deg)'; hh.style.transition = 'transform .28s linear'; hh.style.transform = 'rotate(' + (deg / 12) + 'deg)';
+            q('[data-marks]').insertAdjacentHTML('beforeend', '<i class="mk-' + p.t + '" style="--a:' + (hr * 30 + (i % 3) * 7 - 7) + 'deg"></i>');
+            if (p.t !== 'T') { clk.classList.add('t-' + (p.t === 'S' ? 'S' : (clk.classList.contains('t-S') ? 'S' : 'K'))); }
+            if (p.t === 'S') { clk.classList.add('struck'); q('[data-rings]').classList.add('on'); flash(); shake(); }
+          }, i * 300);
+        });
+        T(function () { hm.style.transition = hh.style.transition = ''; reveal(); }, list.length * 300 + (b === 'S' ? 1200 : 500));
+      } else {
+        var p = list[0], hr = p.t === 'S' ? 12 : 1 + Math.floor(Math.random() * 11), end = 360 * 3 + (p.t === 'S' ? 359 * 1 : hr * 30);
+        hm.style.transition = 'transform 1.6s cubic-bezier(.15,.7,.25,1)'; hm.style.transform = 'rotate(' + (p.t === 'S' ? 360 * 3 - 6 : end) + 'deg)';
+        hh.style.transition = 'transform 1.6s cubic-bezier(.15,.7,.25,1)'; hh.style.transform = 'rotate(' + ((p.t === 'S' ? 359 : hr * 30)) + 'deg)';
+        if (p.t === 'S') {
+          T(function () { hint('11:59'); }, 1500);
+          T(function () { hm.style.transition = 'transform .12s cubic-bezier(.3,1.9,.45,1)'; hm.style.transform = 'rotate(' + (360 * 3) + 'deg)'; hh.style.transition = hm.style.transition; hh.style.transform = 'rotate(360deg)'; hint('');
+            clk.classList.add('t-S', 'struck'); q('[data-rings]').classList.add('on'); flash(); shake(); }, 2500);
+          T(function () { hm.style.transition = hh.style.transition = ''; reveal(); }, 3700);
+        } else {
+          T(function () { if (p.t === 'K') clk.classList.add('t-K'); }, 1500);
+          T(function () { hm.style.transition = hh.style.transition = ''; reveal(); }, p.t === 'K' ? 2400 : 1900);
+        }
+      }
+    } else {
+      var th = q('[data-threads]').querySelectorAll('.thrd'), water = q('[data-water]');
+      th.forEach(function (el, i) {
+        T(function () {
+          var p = list[i]; el.classList.remove('sub'); el.classList.add('t-' + p.t);
+          el.style.setProperty('--len', list.length > 1 ? '18%' : '22%');
+          var r = water.children[i]; if (r) { r.classList.remove('on'); void r.offsetWidth; r.classList.add('on'); }
+          if (p.t === 'S') T(function () { el.classList.add('snap'); flash(); shake(); }, 450);
+        }, i * (list.length > 1 ? 160 : 0));
+      });
+      T(reveal, (list.length > 1 ? list.length * 160 : 0) + (b === 'S' ? 1300 : b === 'K' ? 900 : 700));
+    }
+  }
+  function buildThreads(list) {
+    var n = list.length, h = '', w = '';
+    list.forEach(function (p, i) {
+      var x = n > 1 ? 10 + i * (80 / (n - 1)) : 50;
+      h += '<div class="thrd sub" style="--x:' + x + '%;--len:' + (n > 1 ? 68 + (i % 2) * 4 : 70) + '%"><i class="ln"></i><span class="cd"></span></div>';
+      w += '<i style="--x:' + x + '%"></i>';
+    });
+    q('[data-threads]').innerHTML = h; q('[data-threads]').classList.toggle('many', n > 1); q('[data-water]').innerHTML = w;
+    // the threads hint their colour while still deep: none yet (it shows as they come up)
+  }
+  function liftThreads(k) {
+    var n = pull.list.length;
+    q('[data-threads]').querySelectorAll('.thrd').forEach(function (el, i) {
+      var base = n > 1 ? 68 + (i % 2) * 4 : 70; el.style.setProperty('--len', (base - k * (base - 40)).toFixed(1) + '%');
+      if (k > .55) el.classList.add('t-' + pull.list[i].t);
+    });
+    var r = q('[data-water]').children; for (var i = 0; i < r.length; i++) if (Math.random() < .04) { r[i].classList.remove('on'); void r[i].offsetWidth; r[i].classList.add('on'); }
+  }
+  function reveal() {
+    pull.stage = 'reveal'; P.classList.add('rv'); var list = pull.list, rv = q('[data-rev]');
+    P.querySelector('[data-skip]').style.display = list.length > 1 ? '' : 'none';
+    if (list.length === 1) {
+      rv.innerHTML = '<div class="big1">' + cardHtml(list[0]) + '</div>'; rv.classList.add('on');
+      var c = rv.querySelector('.card');
+      T(function () { c.classList.add('flip'); if (list[0].t !== 'T') flash(); }, reduce ? 0 : 350);
+      T(function () { if (list[0].t === 'S') showcase(list[0], done); else done(); }, reduce ? 0 : 1100);
+    } else {
+      rv.innerHTML = '<div class="spread">' + list.map(cardHtml).join('') + '</div>'; rv.classList.add('on');
+      var cs = rv.querySelectorAll('.card'), i = 0;
+      (function next() {
+        if (pull.stage !== 'reveal') return;
+        if (i >= cs.length) return done();
+        var p = list[i], c = cs[i]; i++;
+        c.classList.add('flip');
+        if (p.t === 'S') { flash(); T(function () { showcase(p, function () { T(next, 200); }); }, 650); }
+        else T(next, reduce ? 0 : p.t === 'K' ? 420 : 200);
+      })();
+    }
+  }
+  function showcase(p, then) {
+    var sh = q('[data-show]'); pull.stage = 'show';
+    sh.innerHTML = '<i class="rays"></i><img src="' + hd(p.look, 'peace') + '" alt=""><div class="nm"><i>' + bn().name + ' · showcase</i><b>' + p.name + '</b><p>' + p.look.line + '</p><span class="tag">' + (p.dup ? 'Already yours · +' + R.dupS + ' Red Thread' : 'New look · in your Wardrobe') + '</span></div>';
+    sh.classList.add('on'); flash();
+    var go = function () { if (pull.stage !== 'show') return; sh.classList.remove('on'); pull.stage = 'reveal'; then(); };
+    pull.showGo = go;
+    hint('Click or Enter to go on');
+    if (pull.list.length === 1) { pull.showGo = null; hint(''); then(); }
+  }
+  function done() {
+    pull.stage = 'done'; pull.showGo = null;
+    var list = pull.list, n = list.length, th = list.reduce(function (s, p) { return s + (p.t === 'T' ? p.n : p.dup ? (p.t === 'S' ? R.dupS : R.dupK) : 0); }, 0);
+    hint(''); P.querySelector('[data-skip]').style.display = 'none';
+    var a = q('[data-after]'); a.classList.add('on');
+    var ag = a.querySelector('[data-again]'); ag.textContent = 'Wish ×' + n + ' again'; ag.disabled = S.hours < n;
+    var sm = q('[data-sum]'); sm.innerHTML = 'Red Thread <b>+' + th + '</b> · Hours left <b>' + S.hours + '</b> · ' + (R.hard - S.pity) + ' to a sure showcase'; sm.classList.add('on');
+    (ag.disabled ? a.querySelector('[data-done]') : ag).focus({ preventScroll: true });
+  }
+  function skip() {
+    if (!pull.on) return;
+    if (pull.stage === 'wind') { pull.prog = 1; setProg(1); return release(); }
+    pull.timers.forEach(clearTimeout); pull.timers = [];
+    q('[data-show]').classList.remove('on');
+    var rv = q('[data-rev]'), list = pull.list;
+    P.classList.add('rv');
+    if (!rv.classList.contains('on')) { rv.innerHTML = list.length > 1 ? '<div class="spread">' + list.map(cardHtml).join('') + '</div>' : '<div class="big1">' + cardHtml(list[0]) + '</div>'; rv.classList.add('on'); }
+    rv.querySelectorAll('.card').forEach(function (c) { c.classList.add('flip'); });
+    var s = list.filter(function (p) { return p.t === 'S'; })[0];
+    if (s && pull.stage !== 'show' && list.length === 1) { showcase(s, done); return; }
+    done();
+  }
+  function closePull() {
+    if (!pull.on) return false;
+    pull.timers.forEach(clearTimeout); pull.timers = []; cancelAnimationFrame(pull.raf);
+    pull.on = false; pull.stage = 'idle'; P.classList.remove('on'); paintBanner(false); q('[data-w1]').focus({ preventScroll: true }); return true;
+  }
+  P.addEventListener('click', function (e) {
+    if (e.target.closest('[data-x], [data-done]')) return closePull();
+    if (e.target.closest('[data-skip]')) return skip();
+    if (e.target.closest('[data-again]')) { var n = pull.list.length; pull.on = false; return wish(n); }
+    if (pull.stage === 'show' && pull.showGo) pull.showGo();
+  });
+
+  /* ── Keys ── */
+  var spaceDown = false;
+  document.addEventListener('keydown', function (e) {
+    if (F.dataset.look !== 'n' || e.metaKey || e.ctrlKey || e.altKey) return;
+    var inFrame = F.contains(document.activeElement) || document.activeElement === document.body; if (!inFrame) return;
+    var k = e.key;
+    if (pull.on) {
+      if (k === 'Escape') { e.preventDefault(); if (pull.stage === 'done' || pull.stage === 'wind') closePull(); else skip(); }
+      else if ((k === ' ' || k === 'Enter') && pull.stage === 'wind') { e.preventDefault(); if (!spaceDown) { spaceDown = true; hold(true); } }
+      else if ((k === ' ' || k === 'Enter') && pull.stage === 'show' && pull.showGo) { e.preventDefault(); pull.showGo(); }
+      else if (k === 's' || k === 'S') { e.preventDefault(); skip(); }
+      return;
+    }
+    if (q('[data-rulesov]').classList.contains('on')) { if (k === 'Escape') { e.preventDefault(); closeRules(); } return; }
+    if (k === '1') { e.preventDefault(); wish(1); }
+    else if (k === '0') { e.preventDefault(); wish(10); }
+    else if (k === 'r' || k === 'R') { e.preventDefault(); openRules(); }
+    else if ((k === 'ArrowDown' || k === 'ArrowUp') && document.activeElement === F) { e.preventDefault(); pickBan((S.ban + 1) % BANS.length); }
+  });
+  document.addEventListener('keyup', function (e) { if ((e.key === ' ' || e.key === 'Enter') && spaceDown) { spaceDown = false; hold(false); } });
+
+  /* ── Controls ── */
+  q('[data-w1]').addEventListener('click', function () { wish(1); });
+  q('[data-w10]').addEventListener('click', function () { wish(10); });
+  q('[data-rulesb]').addEventListener('click', openRules);
+  function setForce(f) { S.force = f; document.querySelectorAll('#demo [data-force]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.force === f); }); }
+  document.querySelectorAll('#demo [data-force]').forEach(function (b) { b.addEventListener('click', function () { setForce(b.dataset.force); }); });
+  document.querySelector('#demo [data-refill]').addEventListener('click', function () { S.hours += 20; paintSide(); toast('+20 Hours (demo).'); });
+  document.querySelectorAll('#takes [data-t]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      S.take = b.dataset.t; document.querySelectorAll('#takes [data-t]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      if (F.dataset.look !== 'n') setLook('n');
+      toast(S.take === 'a' ? 'Take A: wishes turn the clock.' : 'Take B: wishes pull a thread from the Well.');
+    });
+  });
+  function setLook(l) {
+    F.dataset.look = l;
+    document.querySelectorAll('#looks [data-l]').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.l === l); });
+    ST.setAttribute('aria-hidden', l !== 'n'); F.querySelector('.look.x').setAttribute('aria-hidden', l !== 'x');
+    if (l === 'x') { closePull(); realOpen({ view: 'banner' }); }
+  }
+  document.querySelectorAll('#looks [data-l]').forEach(function (b) { b.addEventListener('click', function () { setLook(b.dataset.l); }); });
+  paintTabs(); paintBanner(true);
+
+  /* ── "In the game": today's Solstice Boutique, from the game's own files (the same frame as demo 167, wardrobe-showcase.html,
+     opened on its Boutique tab). BOOT() runs first in the iframe: a read-only localStorage and the stand-in FemcGame with a sample
+     save; REAL() builds menu.js open()'s page frame on the Wardrobe tab, lets cosmetics.js html() / wire() draw it, and presses its
+     own [data-wd-view=banner], as menu.js openBoutique() does. ── */
+  var REAL_CSS = ['game.css?v=41', 'epilogue.css?v=18', 'scrapbook.css?v=4', 'gacha.css?v=24', 'booth.css?v=4', 'trials.css?v=1', 'echoes.css?v=6', 'solstice-ui.css?v=8', 'solstice-menu.css?v=8',
+    'solstice-hud.css?v=3', 'solstice-links.css?v=3', 'solstice-pages.css?v=11', 'solstice-pages2.css?v=7', 'solstice-index.css?v=1', 'solstice-goout.css?v=5', 'solstice-scene.css?v=8',
+    'solstice-life.css?v=5', 'gifts.css?v=2', 'fitting.css?v=5', 'boutique.css?v=10', 'episim.css?v=2'];
+  var REAL_JS = ['portraits/index.js?v=172', 'game/art/ready.js?v=56', 'game/gacha.js?v=17', 'battle/looks-art.js?v=1', 'game/data/boutique-layout.js?v=2', 'game/bq-layout.js?v=5',
+    'game/cosmetics.js?v=64', 'game/fitting.js?v=6', 'game/tryon.js?v=5'];
+  function BOOT() {
+    var real = window.localStorage;
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, value: { getItem: function (k) { try { return real.getItem(k); } catch (e) { return null; } }, setItem: function () {}, removeItem: function () {}, clear: function () {}, key: function () { return null; }, length: 0 } }); } catch (e) {}
+    var MET = ['haechan', 'jungwon', 'jihoon', 'minji', 'akihiko', 'yukari', 'junpei', 'mitsuru', 'aigis', 'shinjiro', 'ken', 'koromaru', 'fuuka'];
+    var LINKS = {}; MET.forEach(function (id) { LINKS[id] = { id: id, short: id.charAt(0).toUpperCase() + id.slice(1) }; });
+    var OWN = ['sk-chapel-vampire', 'sk-chapel-veil', 'sk-arcana-lovers', 'sk-arcana-moon', 'sk-collab-wednesday', 'sk-emo', 'sk-haechan-collab-wolf', 'evk-rose', 'evk-midnight', 'tt-darkhour'];
+    var got = {}; OWN.forEach(function (id, i) { got[id] = 150 + i * 5; });
+    window.FemcGame = { id: 'solstice', base: document.baseURI, // the repo root, absolute, as core.js's base D: { cal: { year: 2009 }, battle: { items: {} } }, LINKS: LINKS,
+      S: { day: 197, slot: 'evening', yen: 12480, inventory: {}, gacha: { plumes: 46, cos: { own: OWN, on: { 'skin:solar': 'sk-chapel-vampire' }, portraits: true, pOff: [], pulls: 52, pity: { sr: 4, ur: 23 }, guar: false, last: null, got: got, bsel: '' } } },
+      sfx: function () {}, save: function () {}, settings: function () { return {}; }, onChange: function () {}, toast: function () {},
+      isMet: function (id) { return MET.indexOf(id) >= 0; }, name: function (id) { return (LINKS[id] || { short: id }).short; },
+      dateOf: function (d) { return new Date(2009, 3, 6 + d); }, portrait: function () { return null; }, background: function () { return ''; }, ensureBattleSave: function () { return {}; }, perkOn: function () { return null; } };
+    window.FemcGameUI = { overlay: function (html, cls, onClose) {
+      var el = document.createElement('div'); el.className = 'g-overlay ' + (cls || ''); el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+      el.innerHTML = '<div class="g-panel">' + html + '</div>'; document.body.appendChild(el);
+      var close = function () { if (el.classList.contains('out')) return; el.classList.add('out'); setTimeout(function () { el.remove(); }, 220); onClose && onClose(); };
+      el.addEventListener('click', function (e) { if (e.target === el) close(); if (e.target.closest('[data-close]')) close(); });
+      return { el: el, close: close };
+    } };
+  }
+  function REAL(B) {
+    var C = window.FemcCosmetics; if (!C) return;
+    var GROUPS = [['party', 'Party'], ['personas', 'Personas'], ['skills', 'Skills'], ['equip', 'Equipment'], ['items', 'Items'], ['wardrobe', 'Wardrobe'], ['links', 'Links'], ['status', 'Status'], ['journal', 'Records']];
+    var ICONS = ['party', 'personas', 'skills', 'cards', 'equip', 'items', 'collection', 'status', 'links', 'bonds', 'journal', 'album', 'theater', 'calendar', 'compendium'];
+    var ico = function (k) { return ICONS.indexOf(k) >= 0 ? '<img class="g-tab-ico" src="assets/femc/game/art/icons/' + k + '.webp?v=1" alt="" onerror="this.remove()">' : ''; };
+    var el = document.createElement('div');
+    el.className = 'g-overlay g-fm-ov is-page'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Menu');
+    el.innerHTML = '<div class="g-panel"><div class="g-fm"><div class="g-pg-bg" aria-hidden="true"></div><div class="g-pg-ghost" aria-hidden="true"><span>Style</span></div>' +
+      '<div class="g-fm-head"><div class="g-pg-title"><p class="g-kicker">10/20 Tue · Evening</p><h2 class="g-pg-h" style="--len:8">Wardrobe</h2><p class="g-pg-sub">Change your look</p></div><span class="g-yen">¥12,480</span><button type="button" class="g-btn small" data-close>Close</button></div>' +
+      '<div class="g-fm-navs"><nav class="g-tabs g-fm-tabs g-fm-groups" role="tablist" aria-label="Menu">' + GROUPS.map(function (g) { var on = g[0] === 'wardrobe'; return '<button type="button" role="tab" class="g-fm-grp' + (on ? ' on in' : '') + '" data-tab="' + g[0] + '" data-grp="' + g[0] + '" aria-selected="' + on + '">' + ico(g[0]) + g[1] + '</button>'; }).join('') + '</nav>' +
+      '<nav class="g-tabs g-fm-tabs g-fm-sub" role="tablist" aria-label="In this section" hidden></nav></div>' +
+      '<div class="g-fm-body" tabindex="-1"></div><p class="g-hint g-fm-hint">[ ] or ←→ on the tabs · Esc close</p>' +
+      '<div class="g-pg-foot"><p class="g1">Change your look</p><div class="g-fmh-keys"><span><kbd>[ ]</kbd>Switch</span><span><kbd>↑↓</kbd>Choose</span><span><kbd>↵</kbd>Open</span><button type="button" data-pg-esc><kbd>Esc</kbd>Close</button></div></div></div></div>';
+    document.body.appendChild(el);
+    var body = el.querySelector('.g-fm-body');
+    function render(focus) {
+      var top = body.scrollTop; body.innerHTML = C.html(); body.scrollTop = top; C.wire(body, render);
+      if (focus) { var f = body.querySelector(focus); if (f) f.focus({ preventScroll: true }); }
+    }
+    render();
+    if (B.view === 'banner') { var b = body.querySelector('[data-wd-view="banner"]'); if (b) b.click(); }
+  }
+  var REAL_W = 1440, realFrame = null;
+  function realSrc(boot) {
+    // Full URLs (the repo root): a srcdoc's preload scanner can fetch before <base> applies.
+    var ROOT = new URL('../../', location.href).href;
+    return '<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="' + ROOT + '"><script>(' + BOOT.toString() + ')();<\/script>' +
+      REAL_CSS.map(function (s) { return '<link rel="stylesheet" href="' + ROOT + 'assets/femc/game/' + s + '">'; }).join('') +
+      REAL_JS.map(function (s) { return '<script src="' + ROOT + 'assets/femc/' + s + '"><\/script>'; }).join('') +
+      '</head><body class="g-page"><div id="g-app" aria-label="Persona 3: Solstice"></div><script>(' + REAL.toString() + ')(' + JSON.stringify(boot) + ');<\/script></body></html>';
+  }
+  function realFit() {
+    if (!realFrame) return;
+    var w = F.clientWidth, h = F.clientHeight, k = w / REAL_W;
+    realFrame.style.height = Math.round(h / k) + 'px'; realFrame.style.transform = 'scale(' + k + ')';
+  }
+  function realOpen(boot) {
+    if (realFrame) return;
+    realFrame = document.createElement('iframe');
+    realFrame.className = 'real'; realFrame.title = 'Today’s Solstice Boutique (the game’s own files and stylesheets)';
+    realFrame.srcdoc = realSrc(boot);
+    F.querySelector('[data-real]').appendChild(realFrame); realFit();
+  }
+  if (window.ResizeObserver) new ResizeObserver(realFit).observe(F); else window.addEventListener('resize', realFit);
+})();
+</script>
+</body>
+</html>
