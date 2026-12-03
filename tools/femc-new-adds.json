@@ -72558,6 +72558,426 @@
     "assets/femc/equinox/art/levelup/minji.webp": "595461a242df85710b2c81eb0504484c9d583d6940a97c243828e6460e71ce53"
    },
    "placement": "Equinox art 67J, level-up portrait (in game: equinox/battle/levelup.js); tools/equinox-menu-art.py · art batch 221 (Dec 2)"
+  },
+  {
+   "batch": 222,
+   "source": "Equinox/eq-trip-onsen-jungwon-walk.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "158cb0e5d674bac0baefe375535c47d253d3496b20b653d3c5412a48c722de1c",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/onsen/jungwon-walk-0.webp",
+   "placement": "Equinox trips (art 56), tools/equinox-trip.py · art batch 222 (Dec 2)"
+  },
+  {
+   "batch": 222,
+   "source": "Equinox/eqx-trip-onsen-genkan-red.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "afe2d16d1bce3455d75de7da16f2a135995788948b9c830f2d767a12b56e7406",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-onsen-genkan-red.webp",
+   "placement": "Equinox trips (art 56), tools/equinox-trip.py · art batch 222 (Dec 2)"
+  },
+  {
+   "batch": 222,
+   "source": "Equinox/eq-trip-onsen-minji-walk.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "39c062b3995cc9ad8b3ac3ce0342c0317604b89edb655b04f0d0c8470fe5e59d",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/onsen/minji-walk-0.webp",
+   "placement": "Equinox trips (art 56), tools/equinox-trip.py · art batch 222 (Dec 2)"
+  },
+  {
+   "batch": 222,
+   "source": "Equinox/eq-trip-onsen-minji-pong.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "60492cb44b26d5a6df1728d268e46256856eb4d0dc89fb5be68cf5fbe18e1b0e",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/onsen/minji-pong-0.webp",
+   "placement": "Equinox trips (art 56), tools/equinox-trip.py · art batch 222 (Dec 2)"
+  },
+  {
+   "batch": 222,
+   "source": "Equinox/eq-trip-onsen-jungwon-pong.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "9b20ea7b06b150bda75c0de400355b201788b10cef783eb67f7b7f2b660a9484",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/onsen/jungwon-pong-0.webp",
+   "placement": "Equinox trips (art 56), tools/equinox-trip.py · art batch 222 (Dec 2)"
+  },
+  {
+   "batch": 222,
+   "source": "Equinox/eq-trip-onsen-solar-inn.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "87de4102425039b5ff2fee11192047885b8b62f76b560c9df2c68c77e93b9295",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/onsen/solar-inn-0.webp",
+   "placement": "Equinox trips (art 56), tools/equinox-trip.py · art batch 222 (Dec 2)"
+  },
+  {
+   "batch": 222,
+   "source": "Equinox/eq-trip-onsen-haechan-walk.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "567936a7eb6a6c8bf5df19603cd4edd8ccf5e74822de8c9b74086602ea14067d",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/onsen/haechan-walk-0.webp",
+   "placement": "Equinox trips (art 56), tools/equinox-trip.py · art batch 222 (Dec 2)"
+  },
+  {
+   "batch": 222,
+   "source": "Equinox/eq-trip-onsen-haechan-pong.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "8338993c8ae14dee1d5ffc5e4ffcca5069426f709b2edda74f170afc85c8e114",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/onsen/haechan-pong-0.webp",
+   "placement": "Equinox trips (art 56), tools/equinox-trip.py · art batch 222 (Dec 2)"
+  },
+  {
+   "batch": 222,
+   "source": "Equinox/eq-trip-onsen-yunjin-pong.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "0c2df7d062ec3b93ebfa66b30d24f411520903c1b23ec3224fd8a992f12cac36",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/onsen/yunjin-pong-0.webp",
+   "placement": "Equinox trips (art 56), tools/equinox-trip.py · art batch 222 (Dec 2)"
+  },
+  {
+   "batch": 222,
+   "source": "Equinox/eq-trip-onsen-jungwon-inn.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "5dd9d8fe1f3abaceeac7533db0c94ecb1b355166a9841a28ce3a563e2e93bb3f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/onsen/jungwon-inn-0.webp",
+   "placement": "Equinox trips (art 56), tools/equinox-trip.py · art batch 222 (Dec 2)"
+  },
+  {
+   "batch": 222,
+   "source": "Equinox/eq-trip-onsen-yunjin-walk.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "84304a74519a41bcd3764142dc2ddbfdc48665ae6633420107152a0940a20dfc",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/onsen/yunjin-walk-0.webp",
+   "placement": "Equinox trips (art 56), tools/equinox-trip.py · art batch 222 (Dec 2)"
+  },
+  {
+   "batch": 222,
+   "source": "Equinox/eq-trip-onsen-jihoon-inn.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "d4757f33eb4a33a2e4c1c502eccf39afddd05aa2c3f4d84aa2c43e9e91a5dafd",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/onsen/jihoon-inn-0.webp",
+   "placement": "Equinox trips (art 56), tools/equinox-trip.py · art batch 222 (Dec 2)"
+  },
+  {
+   "batch": 222,
+   "source": "Equinox/eq-trip-onsen-hyein-pong.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "da0c709436d5a443ce6ffb9637858476d74f9fedad77fe4a2a1a553004f4e95b",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/onsen/hyein-pong-0.webp",
+   "placement": "Equinox trips (art 56), tools/equinox-trip.py · art batch 222 (Dec 2)"
+  },
+  {
+   "batch": 222,
+   "source": "Equinox/eqx-trip-beach-dusk-jungwon.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "7c716e4675fdd32d6f012cbd4f748bdffdcb91d2ae07591b87ae30ec84ebe745",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-trip-beach-dusk-jungwon.webp",
+   "placement": "Equinox trips (art 56), tools/equinox-trip.py · art batch 222 (Dec 2)"
+  },
+  {
+   "batch": 222,
+   "source": "Equinox/eq-trip-onsen-hyein-walk.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "89b8116263f61538f5fc2da3d2182c34ce07c1f26771ceb5a8c0bc9ddad07cb6",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/onsen/hyein-walk-0.webp",
+   "placement": "Equinox trips (art 56), tools/equinox-trip.py · art batch 222 (Dec 2)"
+  },
+  {
+   "batch": 222,
+   "source": "Equinox/eq-trip-onsen-haechan-inn.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "462eeac4e52e4dd8d24577313c61fb7aa7a3e0b783f818c8f8f3604a21e12a3f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/onsen/haechan-inn-0.webp",
+   "placement": "Equinox trips (art 56), tools/equinox-trip.py · art batch 222 (Dec 2)"
+  },
+  {
+   "batch": 222,
+   "source": "Equinox/eqx-trip-school-lanes-evening.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "1add302a50a0a38682933e613307b0940096a4f75c1fa30b08e39fdecdb39561",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-school-lanes-evening.webp",
+   "placement": "Equinox trips (art 56), tools/equinox-trip.py · art batch 222 (Dec 2)"
+  },
+  {
+   "batch": 222,
+   "source": "Equinox/eq-trip-onsen-minji-inn.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "6c597ea1120b7ace1f569605e96f3bbe4c814b1d62dba86ac33f29b233280298",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/onsen/minji-inn-0.webp",
+   "placement": "Equinox trips (art 56), tools/equinox-trip.py · art batch 222 (Dec 2)"
+  },
+  {
+   "batch": 222,
+   "source": "Equinox/eqx-trip-beach-dusk-minji.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "5fe7ee2d9e96b1c9791f5be292bcfbb873fcc7eff93ba6872a0b408fd33057db",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-trip-beach-dusk-minji.webp",
+   "placement": "Equinox trips (art 56), tools/equinox-trip.py · art batch 222 (Dec 2)"
+  },
+  {
+   "batch": 222,
+   "source": "Equinox/eqx-trip-school-room-seventh.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "f2b30a7002b74749cca4540ef40a7b0ab11ef366fd5114fbdc241703361b2c54",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-school-room-seventh.webp",
+   "placement": "Equinox trips (art 56), tools/equinox-trip.py · art batch 222 (Dec 2)"
+  },
+  {
+   "batch": 222,
+   "source": "Equinox/eqx-trip-beach-prints.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "747b31b8e2429536e0cc26ee6390d0e6b8105ce169ce60c21a389341b7cd13d0",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-beach-prints.webp",
+   "placement": "Equinox trips (art 56), tools/equinox-trip.py · art batch 222 (Dec 2)"
+  },
+  {
+   "batch": 222,
+   "source": "Equinox/eq-trip-onsen-hyein-inn.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "d1266a6e1c3ec9682085dbddf7329ef2c5ebb5d0b14eaf732416c5c86bc95bc7",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/onsen/hyein-inn-0.webp",
+   "placement": "Equinox trips (art 56), tools/equinox-trip.py · art batch 222 (Dec 2)"
+  },
+  {
+   "batch": 222,
+   "source": "Equinox/eq-trip-onsen-hanni-inn.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "4df7865c71916c2734502ae8e2fa0a1a0ff3d80d7054bbb137b39a60b469dad7",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/onsen/hanni-inn-0.webp",
+   "placement": "Equinox trips (art 56), tools/equinox-trip.py · art batch 222 (Dec 2)"
+  },
+  {
+   "batch": 222,
+   "source": "Equinox/eq-trip-school-fx-redlight.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "21ad05b520eaf809d4c592d7dda587e6d18db7086599a4deab326a0696fd6ba3",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/school/fx-redlight-0.webp",
+   "placement": "Equinox trips (art 56), tools/equinox-trip.py · art batch 222 (Dec 2)"
+  },
+  {
+   "batch": 222,
+   "source": "Equinox/eqx-trip-school-corridor-red.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "939840797bce8ce6305203b5dd87ded7b4ec7a913b77e17fc6733833d1e589c1",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-school-corridor-red.webp",
+   "placement": "Equinox trips (art 56), tools/equinox-trip.py · art batch 222 (Dec 2)"
+  },
+  {
+   "batch": 222,
+   "source": "Equinox/eq-trip-onsen-hanni-walk.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "4d0e6e3c621011ee6c4191597494103944fafdd38e903723a59eea9087039e3a",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/onsen/hanni-walk-0.webp",
+   "placement": "Equinox trips (art 56), tools/equinox-trip.py · art batch 222 (Dec 2)"
+  },
+  {
+   "batch": 222,
+   "source": "Equinox/eq-trip-onsen-solar-walk.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "ffe0432ef90935f1d314135b0d2c966a464a4bf83b372e097aee8f1cc3e4c55b",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/onsen/solar-walk-0.webp",
+   "placement": "Equinox trips (art 56), tools/equinox-trip.py · art batch 222 (Dec 2)"
+  },
+  {
+   "batch": 222,
+   "source": "Equinox/eqx-trip-onsen-bath-corridor-red.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "2dd5c6b4beea79884868d0f5ca8184c74922cd788410260a6a6d90f91073e5e1",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-onsen-bath-corridor-red.webp",
+   "placement": "Equinox trips (art 56), tools/equinox-trip.py · art batch 222 (Dec 2)"
+  },
+  {
+   "batch": 222,
+   "source": "Equinox/eqx-trip-school-vending-jungwon.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "a3a04d216c0e78f6f4aa942b55f1a81512f797c89d0733cdf56f8fe1bd977fb1",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-trip-school-vending-jungwon.webp",
+   "placement": "Equinox trips (art 56), tools/equinox-trip.py · art batch 222 (Dec 2)"
+  },
+  {
+   "batch": 222,
+   "source": "Equinox/eq-trip-onsen-jihoon-pong.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "6f56736fa93b5ebe11b0e5bde0ff90cfd288eb1b9606c3a54d17bd0aee2fb1ec",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/onsen/jihoon-pong-0.webp",
+   "placement": "Equinox trips (art 56), tools/equinox-trip.py · art batch 222 (Dec 2)"
+  },
+  {
+   "batch": 222,
+   "source": "Equinox/eqx-trip-onsen-hut-jungwon.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "87b06eaa3709fce49304044016c51e895b30b2732fa9621a6c91d909eb32d8ba",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-trip-onsen-hut-jungwon.webp",
+   "placement": "Equinox trips (art 56), tools/equinox-trip.py · art batch 222 (Dec 2)"
+  },
+  {
+   "batch": 222,
+   "source": "Equinox/eq-trip-onsen-jihoon-walk.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "a86525400247480c43aac21628bec6f15f594cbf8923f6a6c10c2e3ffad1264f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/onsen/jihoon-walk-0.webp",
+   "placement": "Equinox trips (art 56), tools/equinox-trip.py · art batch 222 (Dec 2)"
+  },
+  {
+   "batch": 222,
+   "source": "Equinox/eqx-trip-school-vending-red.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "44900a5cbc8e93ed4cb539b112c8b6a95b3c083b15faf06dfb860692af181014",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-trip-school-vending-red.webp",
+   "placement": "Equinox trips (art 56), tools/equinox-trip.py · art batch 222 (Dec 2)"
+  },
+  {
+   "batch": 222,
+   "source": "Equinox/eq-trip-onsen-hanni-pong.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "b780eddbace12da3030e374beb1ab87d3ca5e7988b2fd8ca8c8c4ea5d0646ef0",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/onsen/hanni-pong-0.webp",
+   "placement": "Equinox trips (art 56), tools/equinox-trip.py · art batch 222 (Dec 2)"
+  },
+  {
+   "batch": 222,
+   "source": "Equinox/eq-trip-onsen-solar-pong.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "17154d48da53a18ff1966f335aad31564594f947c943688e63416ba5504a2f4d",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/onsen/solar-pong-0.webp",
+   "placement": "Equinox trips (art 56), tools/equinox-trip.py · art batch 222 (Dec 2)"
   }
  ],
  "batch1Validation": {

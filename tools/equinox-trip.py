@@ -74,7 +74,7 @@ STAND = {'night': [0, 1, 5], 'pillow': [1, 2], 'sneak': [4, 5],
          'idle': [0, 1], 'melon': [4], 'volley': [2]}
 HEADTOP = {'volley'}                   # measured to the head's top above the torso (hands and ball above the head)
 ew.AIR['trip-volley'] = [3, 4]         # the spike: in the air
-SCALE_FIX = {}
+SCALE_FIX = {('onsen', 'solar', 'walk'): 1.004}   # Dec 2: her hairpin is hidden on this sheet; matched to her school-trip walk's head-to-heel (x0.996)
 CLEANED = []                           # sheets whose background wasn't truly transparent (printed at the end)
 SOLAR_PIN = None                       # set in main: Solar's Well walk hairpin-to-feet (walk px)
 
