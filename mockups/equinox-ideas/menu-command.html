@@ -365,7 +365,7 @@
   <p class="nowart"><strong>Your art in it (P3, Dec 2):</strong> your red water splash wipes up over the world, then it's your Well under water behind everything, your big MENU down the left, and Solar sinking, eyes closed, in your bone-and-red line art (drawn upright, turned over here the way the game will). The bubbles are still drawn here.</p>
 </header>
 <main class="wrap">
-  <div class="frame" id="F" data-look="p3" tabindex="0" aria-label="The menu. Arrow keys choose, Enter opens, Esc closes the menu.">
+  <div class="frame" id="F" data-look="p3" data-list="dial" tabindex="0" aria-label="The menu. Arrow keys choose, Enter opens, Esc closes the menu.">
     <div class="look x" aria-hidden="true"><div class="realwrap" data-real></div></div>
 
     <div class="look p5" aria-hidden="true"><div class="rig">
@@ -416,7 +416,7 @@
     <span class="lbl" style="margin-left:12px" hidden>MENU</span><button type="button" id="vred" aria-pressed="true" hidden>Red</button><!-- Dec 2: Kat picked the red MENU; the dark one stays cut but unused -->
     <span class="lbl" style="margin-left:12px">Blend</span><button type="button" id="blend" aria-pressed="true">Into the water</button>
     <span class="lbl" style="margin-left:12px" hidden>P5 panel</span><button type="button" data-pat="pattern" aria-pressed="true">1</button><button type="button" data-pat="pattern-2" aria-pressed="false">2</button><button type="button" data-pat="gothic" aria-pressed="false">3 (drawn)</button></div>
-  <div class="ctrl" id="lists"><span class="lbl">List</span><button type="button" data-ls="" aria-pressed="true">Slant (now)</button><button type="button" data-ls="drum" aria-pressed="false">Depth gauge</button><button type="button" data-ls="dial" aria-pressed="false">Clock face</button><button type="button" data-ls="thread" aria-pressed="false">Red thread</button></div>
+  <div class="ctrl" id="lists"><span class="lbl">List</span><button type="button" data-ls="dial" aria-pressed="true">Clock face (picked)</button><button type="button" data-ls="" aria-pressed="false">Slant</button><button type="button" data-ls="drum" aria-pressed="false">Depth gauge</button><button type="button" data-ls="thread" aria-pressed="false">Red thread</button></div>
   <div class="ctrl"><span class="lbl">Fix it</span><button type="button" id="edit" aria-pressed="false">Edit layout</button></div>
   <div class="ed" id="ed" aria-label="Layout editor">
     <div class="ed-list" id="edList"></div>
@@ -1335,7 +1335,7 @@
    degrees, z layer, saved separately for the wide screen and the phone shape. LAYOUT is the one Kat sent (baked in); her browser's
    saved copy wins while she edits. Copy for Claude gives the JSON to paste back here. */
 (function () {
-  var LAYOUT = {};
+  var LAYOUT = {"wide-dial":{"tip":{"x":4.71,"y":2.07,"s":0.906,"r":0},"deco":{"x":14.8,"y":-5.09,"s":1.082,"r":0},"w0":{"x":20.51,"y":-8.66,"s":1.061,"r":0},"w1":{"x":20.9,"y":-8.98,"s":1.082,"r":0},"w2":{"x":20.59,"y":-7.96,"s":1.082,"r":0},"w3":{"x":20.29,"y":-7.37,"s":1.082,"r":0},"w4":{"x":18.03,"y":-6.73,"s":1.082,"r":0},"w5":{"x":18.95,"y":-5.78,"s":1.082,"r":0},"w6":{"x":18.54,"y":-4.61,"s":1.082,"r":0},"w7":{"x":20.52,"y":-4.05,"s":1.082,"r":0},"w8":{"x":21.04,"y":-2.94,"s":1.061,"r":0},"solar":{"x":-1.03,"y":-1.32,"s":1.04,"r":0},"wallet":{"x":0,"y":0,"s":1.02,"r":0}}}; // Kat, Dec 2 (her clock face)
   var KEY = 'kg-eqx-menu164-layout';
   var F = document.getElementById('F'), A = F.querySelector('.look.p3'), ED = document.getElementById('ed');
   var words = function () { return [].slice.call(A.querySelectorAll('.pw')); };
