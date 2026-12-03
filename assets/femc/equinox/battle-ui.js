@@ -8,8 +8,7 @@
    - The depth gauge (the dungeon only, never in the field): a shaft filling oxblood to the current floor's depth, the Well's
      blocks marked down it, B<n>F and metres, read off the floor label (B<n>F) and FEMC_BATTLE_DATA's blocks.
    - A pick slams the command's name across the screen.
-   - The Well's hub (Nov 30, hub.css): Solar's Equinox figure on the hub when she wears no outfit (battle.js hubFig falls back
-     to her Solstice HD poses there); a worn outfit's figure is left as battle.js picked it.
+   - The Well's hub's figure moved to equinox/hub.js (Dec 2, demo 162's take A).
    Motion follows battle.js's own switches: .bt-perf (Performance), .bt-calm (Reduce flashes) and reduced motion. */
 (function () {
   'use strict';
@@ -101,23 +100,11 @@
     if (mi && !mi.disabled && !mi.classList.contains('off')) slam(mi.querySelector('span')?.textContent.trim());
   }, true);
 
-  /* ── The hub's figure: her Equinox look unless an outfit is worn (battle.js hubFig's own test: cosmetics battle().pose.solar) ── */
-  const EQX_FIG = 'assets/femc/equinox/art/solar/arms-crossed.webp?v=1';
-  function hubFig() {
-    const img = document.querySelector('#bt-app .bt-hub-ho .bt-hub-fig img');
-    if (!img || img.dataset.eqx) return;
-    img.dataset.eqx = '1';
-    let worn = false;
-    try { const L = window.parent.FemcCosmetics.battle(); worn = !!(L && L.pose && L.pose.solar); } catch (e) {}
-    if (!worn) img.src = EQX_FIG;
-  }
-
   /* ── Watch the screen ── */
   let q = false;
   function paint() {
     q = false;
     const scr = document.querySelector('#bt-app > .bt-screen'); if (!scr) return;
-    hubFig();
     depth(scr);
     const cmd = scr.querySelector('.bt-cmd'); if (cmd) dial(cmd);
     scr.querySelectorAll('.bt-party .bt-card').forEach(rings);
@@ -125,7 +112,6 @@
   function start() {
     const app = document.getElementById('bt-app'); if (!app) return;
     new MutationObserver(recs => {
-      hubFig(); // at once, before the frame paints, so the Solstice figure never shows
       // our own additions never retrigger a paint
       if (recs.every(r => r.target.closest?.('.eqx-depth, .eqx-cdial, .eqx-rings, .eqx-slam') || [...r.addedNodes].every(n => n.nodeType === 1 && /\beqx-/.test(n.className)) && r.type === 'childList' && !r.removedNodes.length)) return;
       if (!q) { q = true; setTimeout(paint, 40); }

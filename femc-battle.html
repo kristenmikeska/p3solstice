@@ -15,10 +15,10 @@
   <link rel="stylesheet" href="assets/femc/battle/solstice-battle.css?v=8">
   <!-- Inside a Persona 3: Equinox game (the parent page sets FEMC_GAME_CONFIG.id 'equinox'): the battle stylesheets become their
        blood-red copies (tools/equinox-css.py) and equinox/battle.css turns the Dark Hour red; equinox/battle-ui.css / .js add
-       Equilux's battle look (command dial, HP / SP rings, the Well's depth gauge); equinox/hub.css restyles the Well's hub (demo 157). Solstice and practice: untouched. -->
+       Equilux's battle look (command dial, HP / SP rings, the Well's depth gauge); equinox/hub.css + hub.js draw the Well's hub (demo 162, take A). Solstice and practice: untouched. -->
   <script>try { if (window.parent !== window && (window.parent.FEMC_GAME_CONFIG || {}).id === 'equinox') {
     document.querySelectorAll('link[rel=stylesheet][href^="assets/femc/battle/"]').forEach(l => { l.href = l.getAttribute('href').replace(/^assets\/femc\/battle\/([a-z-]+\.css)\?v=\d+/, 'assets/femc/equinox/css/battle-$1?v=4'); });
-    document.write('<link rel="stylesheet" href="assets/femc/equinox/battle.css?v=2"><link rel="stylesheet" href="assets/femc/equinox/battle-ui.css?v=8"><link rel="stylesheet" href="assets/femc/equinox/hub.css?v=1"><script src="assets/femc/equinox/recolor.js?v=1"><\/script><script src="assets/femc/equinox/battle-ui.js?v=2"><\/script>'); document.documentElement.dataset.game = 'equinox';
+    document.write('<link rel="stylesheet" href="assets/femc/equinox/battle.css?v=2"><link rel="stylesheet" href="assets/femc/equinox/battle-ui.css?v=8"><link rel="stylesheet" href="assets/femc/equinox/hub.css?v=4"><script src="assets/femc/equinox/recolor.js?v=1"><\/script><script src="assets/femc/equinox/hub.js?v=2"><\/script><script src="assets/femc/equinox/battle-ui.js?v=3"><\/script>'); document.documentElement.dataset.game = 'equinox';
   } } catch (e) {}</script>
 </head>
 <body class="bt-page">
@@ -47,7 +47,7 @@
   <script src="assets/femc/battle/fx.js?v=14"></script>
   <script src="assets/femc/battle/looks-art.js?v=1"></script>
   <script src="assets/femc/battle/trials-battle.js?v=1"></script>
-  <script src="assets/femc/battle/battle.js?v=142"></script>
+  <script src="assets/femc/battle/battle.js?v=143"></script>
   <script src="assets/femc/battle/pad.js?v=4"></script>
 </body>
 </html>

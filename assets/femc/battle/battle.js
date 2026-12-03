@@ -5982,7 +5982,9 @@
     openSettings: k => openSettings(k), openHelp: t => openHelp(t), openLog, toggleRush, exportCode, parseCode, diff,
     screen: () => screen, marks, freeze() { frozen = true; if (FX) FX.pause(); }, unfreeze() { frozen = false; if (FX) FX.resume(); },
     awakening: () => awakening(app.firstElementChild || app),
-    get handoff() { return HO; }, get hs() { return HS; }, hoFinish: (o, x) => hoFinish(o, x), tt: f => ttCtx(f || D.floors[0]), climb: id => startRun(id || null), hub: () => hub(), get mapLine() { return mapLine; }, // tests
+    get handoff() { return HO; }, get hs() { return HS; },
+    // Read only: the party as the next fight would build it (tonight's carried HP / SP, else full), Solar first (equinox/hub.js's card).
+    partyNow: () => buildParty(run && run.carry).map(u => ({ mid: u.mid, hp: Math.max(0, u.hp), maxHp: u.maxHp, sp: Math.max(0, u.sp), maxSp: u.maxSp })), hoFinish: (o, x) => hoFinish(o, x), tt: f => ttCtx(f || D.floors[0]), climb: id => startRun(id || null), hub: () => hub(), get mapLine() { return mapLine; }, // tests
     reloadSave() { save = loadSave(); practiceEpis(); }, settingsChanged, get embedded() { return !!BR; },
     get looks() { return LOOKS; }, handAt: mid => handAt(BT && BT.fighter, mid || (BT && BT.fighter && BT.fighter.dataset.id && B.U(BT.fighter.dataset.id)?.mid)), // tests: the worn looks, the cast hand point
     poses2: mid => ({ has: has2(mid), frames: posedFrames(mid), states: statesOf(mid), hand2: hand2Of(mid) }), // tests: sheet 2 for a fighter (D)

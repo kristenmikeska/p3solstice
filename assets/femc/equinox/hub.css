@@ -1,132 +1,203 @@
-/* Persona 3: Equinox · the Well's hub (Nov 30 2026, Kat: "I like it, I want it in my game"). The design is demo 157's view
-   "In the game" (mockups/equinox-ideas/menu-well.html, CSS "── Before: today's hub ──"), drawn on battle.js hoHub()'s own DOM
-   (.bt-hub.bt-hub-ho: .bt-hub-copy, .bt-hub-menu .bt-btn, .bt-solar from hubSolar(), .bt-hub-fig, .bt-top tools). Only CSS:
-   every class, data-go hook, key, pad and mouse path is battle.js's. Written in by femc-battle.html only inside an Equinox game,
-   so Solstice and practice never load it; equinox/battle-ui.js swaps in Solar's Equinox figure when she wears no outfit.
-   Sizes follow the demo's 16:9 stage (cqh / cqw of the hub screen itself), with px floors for small print; phones get a
-   single column in px. Replaces the Solstice P3 Reload-style hub (slanted plates, red offset shadows, rounded card) here. */
+/* Persona 3: Equinox · the Well's hub, take A "Red thread" of demo 162 (mockups/equinox-ideas/menu-well-card.html), Kat's pick of
+   Dec 2 2026 with her final layout. Replaces the Nov 30 hub (demo 157's look). Drawn on battle.js hoHub()'s own DOM
+   (.bt-hub.bt-hub-ho: .bt-hub-copy with the kicker, h1, .bt-hub-menu .bt-btn and the hint; .bt-hub-fig; .bt-solar from hubSolar();
+   .bt-top tools) plus the few pieces equinox/hub.js adds (.eqh-hart, .eqh-title, .eqh-word, .eqh-pt, .eqh-head, .eqh-bars,
+   .eqh-vig, .eqh-grain; header there). Every class, data-go hook, key, pad and mouse path is battle.js's. Written in by
+   femc-battle.html only inside an Equinox game, so Solstice and practice never load it.
+   Wide screens: the hub is the demo's 16:9 stage (centred, the size container for cqw / cqh) and the demo's CSS is copied as is:
+   take A's rules, the Dec 2 plate rules, Kat's art (68), and her baked layout ({ x cqw, y cqh, s, r } as the individual
+   translate / rotate / scale properties, exactly as the demo's editor applies them). The backdrop, vignette and grain bleed past
+   the stage to the window's edges.
+   Phones and tall windows (battle.css's switch): Kat laid out wide only, so her layout is not applied there; the demo's own phone
+   rules (Solar left, plates right of her, the card along the bottom, the skills and Fuuka's line hidden), sized for a tall screen. */
+html[data-game="equinox"] #bt-app:has(> .bt-hub-ho) { background: #0a0304; }
 html[data-game="equinox"] .bt-hub.bt-hub-ho {
-  --h-ink: #0a0304; --h-deep: #120406; --h-blood: #2a0509; --h-clot: #4a0a12; --h-crim: #8f0b1f; --h-red: #d7102c; --h-red2: #ff5a5f;
-  --h-bone: #f6efe9; --h-ash: #9a7f7c;
-  --h-loud: "Avenir Next Condensed", "Barlow Condensed", "Arial Narrow", sans-serif;
-  --h-body: "Avenir Next", "Barlow Semi Condensed", "Helvetica Neue", sans-serif;
-  container-type: size;
-  display: grid; grid-template-columns: minmax(0, 33cqw) minmax(0, 30cqw); grid-template-rows: auto; grid-template-areas: "copy card";
-  column-gap: 3cqw; row-gap: 0; align-items: start; align-content: start; justify-content: start;
-  padding: 9cqh 28cqw 4cqh 4cqw; overflow-x: hidden; overflow-y: auto;
-  background: var(--h-ink); color: var(--h-bone);
+  --ink: #0a0304; --deep: #120406; --blood: #2a0509; --clot: #4a0a12; --crim: #8f0b1f; --red: #d7102c; --red2: #ff5a5f;
+  --bone: #f6efe9; --ash: #9a7f7c;
+  --loud: "Avenir Next Condensed", "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Avenir Next", "Barlow Semi Condensed", "Helvetica Neue", sans-serif;
+  --tick: cubic-bezier(.3, 1.9, .45, 1);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  inset: 0; margin: auto; width: min(100%, 177.78vh); height: min(100%, 56.25vw);
+  display: block; padding: 0; gap: 0; overflow: visible; container-type: size; isolation: isolate;
+  background: var(--ink); color: var(--bone);
 }
-/* The Well behind, dimmed; a vignette and the thin red frame over it. */
-html[data-game="equinox"] .bt-hub.bt-hub-ho::before { inset: 0; background: url("../bg/eq-well-1.webp") center / cover no-repeat; filter: brightness(.22) saturate(.6); }
-html[data-game="equinox"] .bt-hub.bt-hub-ho::after { inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(10, 3, 4, .78)); box-shadow: inset 0 0 0 1px var(--h-crim); }
+html[data-game="equinox"] .bt-hub-ho::before, html[data-game="equinox"] .bt-hub-ho::after { display: none; }
+html[data-game="equinox"] .bt-hub-ho .bt-hub-copy { display: contents; }
 
-/* ── The title ── */
-html[data-game="equinox"] .bt-hub-ho .bt-hub-copy { grid-area: copy; z-index: 3; min-width: 0; }
-html[data-game="equinox"] .bt-hub-ho .bt-kicker { margin: 0; color: var(--h-red2); font: italic 800 max(12px, 2cqh)/1 var(--h-loud); letter-spacing: .24em; text-transform: uppercase; }
+/* ── Kat's backdrop and cracks (one 16:9 box covering the window) ── */
+html[data-game="equinox"] .bt-hub-ho .eqh-hart { position: absolute; z-index: 0; left: 50%; top: 50%; width: max(100vw, 177.7vh); height: auto; aspect-ratio: 1672 / 941; transform: translate(-50%, -50%); pointer-events: none; }
+html[data-game="equinox"] .bt-hub-ho .eqh-hart img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-width: none; }
+html[data-game="equinox"] .bt-hub-ho .eqh-hart .hcr { left: var(--crx); top: var(--cry); opacity: .85; }
+html[data-game="equinox"] .bt-hub-ho .eqh-vig { position: absolute; z-index: 39; left: 50%; top: 50%; width: 100vw; height: 100vh; transform: translate(-50%, -50%); pointer-events: none;
+  background: radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(10, 3, 4, .78)); animation: eqh-breathe 7s ease-in-out infinite; }
+html[data-game="equinox"] .bt-hub-ho .eqh-grain { position: absolute; z-index: 40; left: 50%; top: 50%; width: 140vw; height: 140vh; margin: -70vh 0 0 -70vw; pointer-events: none; opacity: .09; background: var(--grain); animation: eqh-grain .5s steps(4) infinite; }
+@keyframes eqh-grain { 25% { transform: translate(-3%, 2%); } 50% { transform: translate(2%, -3%); } 75% { transform: translate(-2%, -1%); } }
+@keyframes eqh-breathe { 50% { opacity: .65; } }
+@keyframes eqh-fade { from { opacity: 0; } }
+
+/* ── Solar (Kat's hub figure, cut out with a bone edge) ── */
+html[data-game="equinox"] .bt-hub-ho .bt-hub-fig { display: contents; }
+html[data-game="equinox"] .bt-hub-ho .bt-hub-fig .band { display: none; }
+html[data-game="equinox"] .bt-hub-ho .bt-hub-fig img { position: absolute; z-index: 2; left: 12cqw; top: auto; bottom: -14cqh; height: 82cqh; width: auto; max-width: none; max-height: none; margin: 0; opacity: 1; transform: none; animation: eqh-fade .5s both;
+  filter: drop-shadow(.45cqh 0 0 var(--bone)) drop-shadow(-.45cqh 0 0 var(--bone)) drop-shadow(0 -.45cqh 0 var(--bone)) drop-shadow(1.4cqh 1.4cqh 0 var(--ink)); }
+
+/* ── The title: the top line, THE WELL in her cut-out letters, Tonight's descent ── */
+html[data-game="equinox"] .bt-hub-ho .eqh-title { position: absolute; z-index: 4; left: 2.4cqw; top: 8.5cqh; transform: rotate(-4deg); transform-origin: 0 0; }
+html[data-game="equinox"] .bt-hub-ho .bt-kicker { display: inline-block; margin: 0; padding: .6cqh 1cqw; background: var(--ink); color: var(--bone); font: italic 900 2cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; }
+html[data-game="equinox"] .bt-hub-ho .bt-kicker::before { content: none; } /* battle.css's "Tonight · ": the card says Tonight now, as in the demo */
 html[data-game="equinox"] .bt-hub-ho .bt-diff,
 html[data-game="equinox"] .bt-hub-ho .bt-diff.d-story,
-html[data-game="equinox"] .bt-hub-ho .bt-diff.d-hard { margin-left: .8cqw; padding: .3cqh .5cqw; background: var(--h-crim); color: var(--h-bone); font-style: normal; font-size: max(10px, 1.5cqh); letter-spacing: .24em; vertical-align: .1em; }
-html[data-game="equinox"] .bt-hub-ho h1 { margin: 1.4cqh 0 0; color: var(--h-bone); font: italic 900 10cqh/.85 var(--h-loud); letter-spacing: -.01em; text-transform: uppercase; transform: none; text-shadow: none; animation: eqh-in .45s cubic-bezier(.2, 1.2, .4, 1) both; }
-html[data-game="equinox"] .bt-hub-ho h1 small { display: block; margin-top: .8cqh; color: var(--h-ash); font: italic 700 max(13px, 2.6cqh)/1 var(--h-loud); letter-spacing: .12em; }
+html[data-game="equinox"] .bt-hub-ho .bt-diff.d-hard { display: inline; margin-left: .8cqw; padding: .2cqh .5cqw; background: var(--crim); color: var(--bone); font-style: normal; font-size: 1.5cqh; letter-spacing: inherit; vertical-align: baseline; }
+html[data-game="equinox"] .bt-hub-ho h1 { display: block; margin: 0; color: var(--bone); font: italic 900 9cqh/.9 var(--loud); letter-spacing: 0; text-transform: uppercase; transform: none; text-shadow: none; animation: eqh-fade .4s both; }
+html[data-game="equinox"] .bt-hub-ho .eqh-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+html[data-game="equinox"] .bt-hub-ho .eqh-word { display: block; height: 10.5cqh; width: auto; max-width: none; margin-top: 1cqh; filter: drop-shadow(.6cqh .6cqh 0 rgba(10, 3, 4, .5)); }
+html[data-game="equinox"] .bt-hub-ho h1 small { display: inline-block; margin: 1.4cqh 0 0 1cqw; padding: .5cqh 1cqw; background: var(--bone); color: var(--ink); font: italic 900 2.4cqh/1 var(--loud); letter-spacing: .12em; text-transform: uppercase; transform: skewX(-12deg); }
 
-/* ── The commands: flat oxblood rows with a red edge; the chosen one a bone plate ── */
-html[data-game="equinox"] .bt-hub-ho .bt-hub-menu { display: grid; justify-items: stretch; gap: 1cqh; margin-top: 3cqh; }
-html[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0; width: 100%; min-width: 0; margin: 0;
-  padding: 1.2cqh 1.2cqw 1cqh; border: 0; border-left: max(3px, .5cqh) solid var(--h-crim); border-radius: 0; background: rgba(42, 5, 9, .85); color: var(--h-bone); box-shadow: none; transform: none; text-align: left;
-  font: italic 900 max(17px, 2.8cqh)/1 var(--h-loud); letter-spacing: .08em; text-transform: uppercase; white-space: normal;
-  animation: eqh-in .4s cubic-bezier(.2, 1.2, .4, 1) both; transition: background .12s, color .12s; }
+/* ── The command plates (Kat's 64B art; the chosen one red), Dec 2 rules ── */
+html[data-game="equinox"] .bt-hub-ho .bt-hub-menu { position: absolute; z-index: 5; right: 33cqw; top: 27cqh; display: grid; justify-items: end; gap: 0; margin: 0; transform: rotate(-3deg); }
+html[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn { position: relative; display: grid; place-items: center; place-content: center; gap: 0; width: 34cqw; min-width: 0; aspect-ratio: 1898 / 480; height: auto; margin: 0; padding: 0;
+  border: 0; border-radius: 0; box-shadow: none; transform: none; text-align: center; color: var(--bone); white-space: nowrap; outline: none;
+  font: italic 900 4.2cqh/1 var(--loud); letter-spacing: .02em; text-transform: uppercase;
+  background: url("battle/art/revamp/ui/cmd-plate.webp") center / 100% 100% no-repeat, transparent; transition: transform .2s var(--tick); animation: eqh-fade .35s both; }
+html[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn + .bt-btn { margin-top: -3cqh; }
+html[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn.on:not(:disabled) { background: url("battle/art/revamp/ui/cmd-plate-on.webp") center / 100% 100% no-repeat, transparent; color: var(--bone); box-shadow: none; transform: translateX(-1.2cqw) scale(1.02); }
+html[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn:is(:hover, :focus-visible):not(.on) { background: url("battle/art/revamp/ui/cmd-plate.webp") center / 100% 100% no-repeat, transparent; color: var(--bone); box-shadow: none; }
 html[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn > * { transform: none; }
-html[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn:nth-child(2) { animation-delay: .05s; } html[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn:nth-child(3) { animation-delay: .1s; }
-html[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn:nth-child(4) { animation-delay: .15s; } html[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn:nth-child(5) { animation-delay: .2s; }
-html[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn small { display: block; margin-top: .4cqh; color: var(--h-ash); font: 600 max(12px, 1.6cqh)/1.15 var(--h-body); letter-spacing: .04em; text-transform: none; }
-html[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn.pink { background: var(--h-red); color: var(--h-ink); box-shadow: none; }
-html[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn.pink small { color: var(--h-blood); }
-html[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn:is(:hover, :focus-visible, .on):not(:disabled) { background: var(--h-bone); color: var(--h-ink); box-shadow: none; outline: none; }
-html[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn:is(:hover, :focus-visible, .on):not(:disabled) small { color: var(--h-crim); }
-html[data-game="equinox"] .bt-hub-ho .bt-hub-hint { display: block; margin: 2cqh 0 0; color: var(--h-ash); font: 500 max(12px, 1.7cqh)/1.35 var(--h-body); letter-spacing: 0; text-transform: none; }
+html[data-game="equinox"] .bt-hub-ho .eqh-pt { display: block; max-width: 74%; margin: 0 0 0 4%; font-style: inherit; rotate: -4.5deg; transition: margin-bottom .2s ease-out; }
+html[data-game="equinox"] .bt-hub-ho .bt-btn.on .eqh-pt { margin-left: 9%; margin-bottom: .5cqh; }
+html[data-game="equinox"] .bt-hub-ho .eqh-pt > span { display: block; font: italic 900 4.6cqh/1 var(--loud); letter-spacing: .02em; white-space: nowrap; transform: none; }
+html[data-game="equinox"] .bt-hub-ho .eqh-pt > small { display: block; max-height: 0; margin-top: 0; overflow: hidden; opacity: 0; transform: translateX(-1.5cqw); color: var(--ash);
+  font: 600 1.85cqh/1.1 var(--body); letter-spacing: .04em; text-transform: none; white-space: nowrap; text-overflow: ellipsis;
+  transition: max-height .2s ease-out, margin-top .2s ease-out, opacity .18s .05s, transform .22s .05s cubic-bezier(.2, .8, .3, 1); }
+html[data-game="equinox"] .bt-hub-ho .bt-btn.on .eqh-pt > small { max-height: 2.8cqh; margin-top: -.1cqh; opacity: 1; transform: none; color: var(--bone); }
+/* Fuuka's line */
+html[data-game="equinox"] .bt-hub-ho .bt-hub-hint { position: absolute; z-index: 6; right: 3cqw; bottom: 4cqh; width: 27cqw; margin: 0; padding: .9cqh 1cqw; background: var(--ink); border-left: .5cqh solid var(--red); color: var(--bone);
+  font: 600 1.6cqh/1.35 var(--body); letter-spacing: 0; text-transform: none; }
 
-/* ── Solar's card: a dark rectangle with a thin red border ── */
-html[data-game="equinox"] .bt-hub-ho .bt-solar { grid-area: card; z-index: 3; display: block; max-width: none; margin: 6cqh 0 0; align-self: start;
-  padding: 2cqh 1.6cqw; border: 1px solid var(--h-clot); border-radius: 0; background: rgba(18, 4, 6, .9); box-shadow: none; }
-html[data-game="equinox"] .bt-hub-ho .bt-solar h2 { margin: 0; color: var(--h-bone); font: italic 900 max(28px, 4.4cqh)/1 var(--h-loud); text-transform: uppercase; letter-spacing: 0; transform: none; text-shadow: none; }
-html[data-game="equinox"] .bt-hub-ho .bt-solar h2 small { margin-left: .8cqw; color: var(--h-red2); font-size: max(15px, 2.4cqh); letter-spacing: 0; text-shadow: none; }
-html[data-game="equinox"] .bt-hub-ho .bt-solar .persona { margin: .6cqh 0 1.2cqh; color: var(--h-ash); font: 600 max(13px, 1.8cqh)/1 var(--h-body); letter-spacing: 0; text-transform: none; }
-html[data-game="equinox"] .bt-hub-ho .bt-expbar { height: max(5px, .8cqh); margin: 0; border: 0; background: var(--h-blood); transform: none; }
-html[data-game="equinox"] .bt-hub-ho .bt-expbar i { background: var(--h-red); }
-html[data-game="equinox"] .bt-hub-ho .bt-explabel { display: flex; justify-content: space-between; margin-top: .5cqh; color: var(--h-ash); font: 600 max(11px, 1.5cqh)/1 var(--h-body); letter-spacing: 0; text-transform: none; }
+/* ── The card: Kat's dark calling card, the stopped clock, the red pin ── */
+html[data-game="equinox"] .bt-hub-ho .bt-solar { position: absolute; z-index: 6; right: 3cqw; top: 10cqh; width: 27cqw; height: 64cqh; display: block; max-width: none; margin: 0; padding: 0;
+  border: 0; border-radius: 0; background: var(--eqh-card-bg, rgba(18, 4, 6, .95)); box-shadow: none; transform: rotate(2deg); animation: eqh-fade .45s .05s both; }
+html[data-game="equinox"] .bt-hub-ho:not(.eqh-card) .bt-solar { height: auto; border: 1px solid var(--clot); box-shadow: 1.2cqh 1.2cqh 0 rgba(0, 0, 0, .55); }
+html[data-game="equinox"] .bt-hub-ho .bt-solar::before { content: ""; position: absolute; z-index: 2; left: calc(var(--chx, .5) * 100%); top: calc(var(--chy, 0) * 64cqh - 5.7cqh); width: 4.6cqh; height: 6cqh; margin-left: -2.3cqh;
+  background: var(--eqh-pin-bg, radial-gradient(circle at 35% 35%, var(--red2), var(--crim) 45%, transparent 47%) 50% 100% / 4.6cqh 4.6cqh no-repeat); filter: drop-shadow(.4cqh .5cqh .3cqh rgba(0, 0, 0, .6)); }
+html[data-game="equinox"] .bt-hub-ho .eqh-head { display: flex; align-items: center; justify-content: space-between; gap: 1cqw; height: calc(var(--csh, .106) * 64cqh); margin-top: calc(var(--cst, .017) * 64cqh); padding: 0 2.2cqw; color: var(--ink); }
+html[data-game="equinox"] .bt-hub-ho:not(.eqh-card) .eqh-head { height: auto; margin: 0; padding: 1.4cqh 1.6cqw 1cqh; background: var(--bone); }
+html[data-game="equinox"] .bt-hub-ho .eqh-head b { color: var(--ink); font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .26em; text-transform: uppercase; }
+html[data-game="equinox"] .bt-hub-ho .eqh-clock { display: inline-flex; align-items: center; gap: .5cqw; color: var(--crim); font: 700 1.6cqh/1 var(--body); letter-spacing: .12em; }
+html[data-game="equinox"] .bt-hub-ho .eqh-clock i { position: relative; width: 2.4cqh; height: 2.4cqh; border-radius: 50%; border: .25cqh solid currentColor; }
+html[data-game="equinox"] .bt-hub-ho .eqh-clock i::before, html[data-game="equinox"] .bt-hub-ho .eqh-clock i::after { content: ""; position: absolute; left: 50%; bottom: 50%; width: .25cqh; margin-left: -.125cqh; background: currentColor; transform-origin: 50% 100%; }
+html[data-game="equinox"] .bt-hub-ho .eqh-clock i::before { height: .7cqh; } html[data-game="equinox"] .bt-hub-ho .eqh-clock i::after { height: 1cqh; transform: rotate(-4deg); }
+html[data-game="equinox"] .bt-hub-ho .bt-solar > div { display: block; padding: 1.4cqh 1.9cqw 1.8cqh; }
+html[data-game="equinox"] .bt-hub-ho .bt-solar h2 { margin: 0; color: var(--bone); font: italic 900 4.4cqh/1 var(--loud); letter-spacing: 0; text-transform: uppercase; transform: none; text-shadow: none; }
+html[data-game="equinox"] .bt-hub-ho .bt-solar h2 small { margin-left: .8cqw; color: var(--red2); font-size: 2.4cqh; letter-spacing: 0; text-shadow: none; }
+html[data-game="equinox"] .bt-hub-ho .bt-solar .persona { margin: .6cqh 0 1.2cqh; color: var(--ash); font: 600 1.8cqh/1 var(--body); letter-spacing: 0; text-transform: none; }
+html[data-game="equinox"] .bt-hub-ho .bt-expbar { height: .8cqh; margin: 0; border: 0; background: var(--blood); transform: none; }
+html[data-game="equinox"] .bt-hub-ho .bt-expbar i { background: var(--red); }
+html[data-game="equinox"] .bt-hub-ho .bt-explabel { display: flex; justify-content: space-between; margin-top: .5cqh; color: var(--ash); font: 600 1.5cqh/1 var(--body); letter-spacing: 0; text-transform: none; }
 html[data-game="equinox"] .bt-hub-ho .bt-stats { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); justify-content: stretch; gap: .3cqw; margin: 1.6cqh 0; font: inherit; letter-spacing: 0; }
-html[data-game="equinox"] .bt-hub-ho .bt-stats > div { padding: .6cqh 0; background: var(--h-blood); text-align: center; }
-html[data-game="equinox"] .bt-hub-ho .bt-stats span { display: block; color: var(--h-ash); font: 600 max(10px, 1.3cqh)/1 var(--h-body); letter-spacing: 0; }
-html[data-game="equinox"] .bt-hub-ho .bt-stats b { display: block; color: var(--h-bone); font: italic 900 max(15px, 2.4cqh)/1.1 var(--h-loud); }
-html[data-game="equinox"] .bt-hub-ho .bt-solar .bt-chips { display: flex; flex-wrap: wrap; gap: .4cqw; max-height: none; overflow: visible; margin: 0; padding: 0; list-style: none; }
-html[data-game="equinox"] .bt-hub-ho .bt-chips li { display: inline-flex; padding: .5cqh .6cqw; background: var(--h-blood); color: var(--h-bone); font: 600 max(12px, 1.6cqh)/1 var(--h-body); letter-spacing: 0; transform: none; }
+html[data-game="equinox"] .bt-hub-ho .bt-stats > div { padding: .6cqh 0; background: var(--blood); text-align: center; }
+html[data-game="equinox"] .bt-hub-ho .bt-stats span { display: block; color: var(--ash); font: 600 1.3cqh/1 var(--body); letter-spacing: 0; }
+html[data-game="equinox"] .bt-hub-ho .bt-stats b { display: block; color: var(--bone); font: italic 900 2.4cqh/1.1 var(--loud); }
+/* skills: plain tags, two rows at most so the card's art holds them (real kits run to eight) */
+html[data-game="equinox"] .bt-hub-ho .bt-solar .bt-chips { display: flex; flex-wrap: wrap; gap: .4cqw; max-height: 5.4cqh; overflow: hidden; margin: 0; padding: 0; list-style: none; }
+html[data-game="equinox"] .bt-hub-ho .bt-chips li { display: inline-flex; padding: .5cqh .6cqw; background: var(--blood); color: var(--bone); font: 600 1.6cqh/1 var(--body); letter-spacing: 0; text-transform: none; transform: none; }
 html[data-game="equinox"] .bt-hub-ho .bt-chips li > * { transform: none; }
-html[data-game="equinox"] .bt-hub-ho .bt-chips li > :not(span) { display: none; } /* plain tags: no element icon */
-html[data-game="equinox"] .bt-hub-ho .bt-hub-party { display: grid; gap: .6cqh; margin: 1.6cqh 0 0; }
-html[data-game="equinox"] .bt-hub-ho .bt-hub-party span { display: flex; align-items: center; gap: .8cqw; padding: 0; background: none; transform: none; }
-html[data-game="equinox"] .bt-hub-ho .bt-hub-party span > * { transform: none; }
-html[data-game="equinox"] .bt-hub-ho .bt-hub-party .av { flex: none; width: max(30px, 4.6cqh); height: max(30px, 4.6cqh); border: 0; border-radius: 50%; background: var(--h-blood); }
-html[data-game="equinox"] .bt-hub-ho .bt-hub-party b { color: var(--h-bone); font: italic 800 max(14px, 2cqh)/1 var(--h-loud); letter-spacing: .06em; text-transform: uppercase; }
-html[data-game="equinox"] .bt-hub-ho .bt-hub-party b small { display: inline; margin: 0 0 0 .5cqw; color: var(--h-ash); font: 600 max(11px, 1.5cqh)/1 var(--h-body); letter-spacing: 0; text-transform: none; }
-html[data-game="equinox"] .bt-hub-ho .bt-hub-party em { color: var(--h-ash); font: 600 max(12px, 1.6cqh)/1.3 var(--h-body); }
-html[data-game="equinox"] .bt-hub-ho .bt-meta { margin: 1.4cqh 0 0; color: var(--h-ash); font: 600 max(12px, 1.6cqh)/1.3 var(--h-body); }
-html[data-game="equinox"] .bt-hub-ho .bt-meta .bt-yen { display: inline; padding: 0; background: none; color: var(--h-bone); font: inherit; font-weight: 700; letter-spacing: 0; transform: none; box-shadow: none; }
+html[data-game="equinox"] .bt-hub-ho .bt-chips li > :not(span) { display: none; }
+/* the party, one row each: face, name and Lv, HP and SP bars with numbers */
+html[data-game="equinox"] .bt-hub-ho .bt-hub-party { display: grid; grid-template-columns: 1fr; gap: .8cqh; margin: 1.4cqh 0 0; }
+html[data-game="equinox"] .bt-hub-ho .bt-hub-party > span { display: grid; grid-template-columns: 4.4cqh 10.5cqh minmax(0, 1fr); align-items: center; gap: 0 .8cqw; min-width: 0; padding: .5cqh .7cqw;
+  background: rgba(42, 5, 9, .55); border-left: .3cqh solid var(--crim); transform: none; }
+html[data-game="equinox"] .bt-hub-ho .bt-hub-party > span > * { transform: none; }
+html[data-game="equinox"] .bt-hub-ho .bt-hub-party .av { width: 4.4cqh; height: 4.4cqh; border: 0; border-radius: 50%; background: var(--blood); overflow: hidden; }
+html[data-game="equinox"] .bt-hub-ho .bt-hub-party > span > b { display: block; min-width: 0; color: var(--bone); font: italic 800 1.9cqh/1 var(--loud); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html[data-game="equinox"] .bt-hub-ho .bt-hub-party > span > b small { display: block; margin: .35cqh 0 0; color: var(--ash); font: 600 1.3cqh/1 var(--body); letter-spacing: 0; text-transform: none; overflow: hidden; text-overflow: ellipsis; }
+html[data-game="equinox"] .bt-hub-ho .bt-hub-party em { color: var(--ash); font: 600 1.6cqh/1.3 var(--body); }
+html[data-game="equinox"] .bt-hub-ho .eqh-bars { display: grid; gap: .45cqh; min-width: 0; }
+html[data-game="equinox"] .bt-hub-ho .eqh-bar { display: grid; grid-template-columns: 2.4cqh minmax(0, 1fr) 6.6cqh; align-items: center; gap: .5cqw; }
+html[data-game="equinox"] .bt-hub-ho .eqh-bar b { color: var(--ash); font: 700 1.2cqh/1 var(--body); letter-spacing: .08em; }
+html[data-game="equinox"] .bt-hub-ho .eqh-bar i { display: block; height: .7cqh; background: var(--ink); }
+html[data-game="equinox"] .bt-hub-ho .eqh-bar i u { display: block; height: 100%; background: var(--red); }
+html[data-game="equinox"] .bt-hub-ho .eqh-bar.sp i u { background: var(--bone); opacity: .8; }
+html[data-game="equinox"] .bt-hub-ho .eqh-bar em { color: var(--bone); font: 600 1.35cqh/1 var(--body); font-style: normal; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+html[data-game="equinox"] .bt-hub-ho .bt-meta { margin: 1.4cqh 0 0; color: var(--ash); font: 600 1.6cqh/1.3 var(--body); }
+html[data-game="equinox"] .bt-hub-ho .bt-meta .bt-yen { display: inline; padding: 0; background: none; color: var(--bone); font: inherit; font-weight: 700; letter-spacing: 0; transform: none; box-shadow: none; }
 html[data-game="equinox"] .bt-hub-ho .bt-meta .bt-yen > * { transform: none; }
 html[data-game="equinox"] .bt-hub-ho .bt-meta .bt-yen .bt-icon { display: none; } /* yen() already writes ¥ */
 
-/* ── Solar on a slanted dark-red panel at the right ── */
-html[data-game="equinox"] .bt-hub-ho .bt-hub-fig { position: absolute; z-index: 1; right: 2cqw; bottom: 0; top: auto; width: 26cqw; height: 92cqh; margin: 0; opacity: 1; pointer-events: none; }
-html[data-game="equinox"] .bt-hub-ho .bt-hub-fig .band { display: block; position: absolute; left: 10%; right: 0; top: 18%; bottom: 0; height: auto; background: linear-gradient(100deg, rgba(143, 11, 31, .3), rgba(143, 11, 31, .05)); box-shadow: 0 0 0 2px rgba(143, 11, 31, .4); transform: skewX(-8deg); }
-html[data-game="equinox"] .bt-hub-ho .bt-hub-fig img { position: absolute; left: 50%; bottom: 0; height: 100%; max-height: none; width: auto; max-width: none; transform: translateX(-50%); filter: none; }
-
-/* ── Return to the dorm, ?, Settings (and Music / SFX): thin outlined dark buttons ── */
-html[data-game="equinox"] .bt-hub-ho .bt-top { top: 2.6cqh; right: 2cqw; left: auto; }
-html[data-game="equinox"] .bt-hub-ho .bt-tools { gap: .8cqw; }
-html[data-game="equinox"] .bt-hub-ho .bt-tool { padding: .8cqh 1cqw .7cqh; border: 1px solid var(--h-clot); border-radius: 0; background: rgba(10, 3, 4, .8); color: var(--h-bone); box-shadow: none; transform: none;
-  font: italic 800 max(12px, 1.9cqh)/1 var(--h-loud); letter-spacing: .14em; text-transform: uppercase; }
+/* ── Return to the dorm, ?, Settings, ♪, SFX ── */
+html[data-game="equinox"] .bt-hub-ho .bt-top { position: absolute; z-index: 20; top: 2.6cqh; right: 2cqw; left: auto; }
+html[data-game="equinox"] .bt-hub-ho .bt-tools { display: flex; gap: .7cqw; margin-left: .7cqw !important; }
+html[data-game="equinox"] .bt-hub-ho .bt-tool { padding: .8cqh 1cqw .7cqh; border: 1px solid var(--clot); border-radius: 0; background: rgba(10, 3, 4, .85); color: var(--bone); box-shadow: none; transform: none;
+  font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; }
 html[data-game="equinox"] .bt-hub-ho .bt-tool > * { transform: none; }
-html[data-game="equinox"] .bt-hub-ho .bt-tool:is(:hover, :focus-visible) { background: var(--h-bone); color: var(--h-ink); border-color: var(--h-bone); outline: none; }
-html[data-game="equinox"] .bt-hub-ho .bt-tool .bt-gear { display: none; } /* the word "Settings" stands alone, as in the design */
+html[data-game="equinox"] .bt-hub-ho .bt-tool:is(:hover, :focus-visible) { background: var(--bone); color: var(--ink); border-color: var(--bone); outline: none; }
+html[data-game="equinox"] .bt-hub-ho .bt-tool .bt-gear, html[data-game="equinox"] .bt-hub-ho .bt-tool[data-tool="music"] em { display: none; } /* the demo's "Settings" and "♪" */
 
-@keyframes eqh-in { from { opacity: 0; transform: translateX(-12px); } }
+/* ── Kat's final layout (Dec 2), the demo's baked LAYOUT: x cqw, y cqh, s size, r degrees ── */
+html[data-game="equinox"] .bt-hub-ho .bt-hub-fig img { translate: 31.07cqw 32.81cqh; scale: 2.246; }
+html[data-game="equinox"] .bt-hub-ho .bt-hub-menu { translate: -33.08cqw 7.32cqh; scale: .873; }
+html[data-game="equinox"] .bt-hub-ho .bt-kicker { translate: 2.79cqw -2.03cqh; rotate: 1deg; scale: 1.197; }
+html[data-game="equinox"] .bt-hub-ho .eqh-word { translate: 5.2cqw 1.18cqh; scale: 1.576; }
+html[data-game="equinox"] .bt-hub-ho.eqh-noword h1 { translate: 5.2cqw 1.18cqh; }
+html[data-game="equinox"] .bt-hub-ho h1 small { translate: 18.12cqw 3.71cqh; }
+html[data-game="equinox"] .bt-hub-ho .eqh-pt { scale: 1.02; }
+html[data-game="equinox"] .bt-hub-ho .bt-solar { translate: 1.03cqw 3.09cqh; rotate: -2.5deg; }
+html[data-game="equinox"] .bt-hub-ho .bt-hub-hint { translate: -67.78cqw 2.88cqh; scale: 1.061; }
 
-/* ── Phones and tall windows (battle.css's phone switch): one column, the figure faded behind the title ── */
+/* ── Phones and tall windows (battle.css's phone switch): the demo's phone rules, no layout offsets ── */
 @media (max-width: 760px), (max-width: 1100px) and (max-aspect-ratio: 4/5) {
-  html[data-game="equinox"] .bt-hub.bt-hub-ho { container-type: normal; grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "card"; row-gap: 22px; padding: 58px 16px 40px; }
-  html[data-game="equinox"] .bt-hub-ho .bt-kicker { font-size: 12px; letter-spacing: .2em; }
-  html[data-game="equinox"] .bt-hub-ho .bt-diff { margin-left: 8px; padding: 2px 6px; font-size: 10px; }
-  html[data-game="equinox"] .bt-hub-ho h1 { margin-top: 10px; font-size: 56px; }
-  html[data-game="equinox"] .bt-hub-ho h1 small { margin-top: 6px; font-size: 15px; }
-  html[data-game="equinox"] .bt-hub-ho .bt-hub-menu { gap: 8px; margin-top: 20px; }
-  html[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn { padding: 10px 12px 9px; border-left-width: 4px; font-size: 19px; }
-  html[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn small { margin-top: 4px; font-size: 12.5px; }
-  html[data-game="equinox"] .bt-hub-ho .bt-hub-hint { margin-top: 14px; font-size: 13px; }
-  html[data-game="equinox"] .bt-hub-ho .bt-solar { margin: 0; padding: 16px 14px; }
-  html[data-game="equinox"] .bt-hub-ho .bt-solar h2 { font-size: 34px; }
-  html[data-game="equinox"] .bt-hub-ho .bt-solar h2 small { margin-left: 8px; font-size: 18px; }
-  html[data-game="equinox"] .bt-hub-ho .bt-solar .persona { margin: 5px 0 10px; font-size: 14px; }
-  html[data-game="equinox"] .bt-hub-ho .bt-expbar { height: 6px; }
-  html[data-game="equinox"] .bt-hub-ho .bt-explabel { margin-top: 5px; font-size: 12px; }
-  html[data-game="equinox"] .bt-hub-ho .bt-stats { gap: 3px; margin: 12px 0; }
-  html[data-game="equinox"] .bt-hub-ho .bt-stats > div { padding: 5px 0; }
-  html[data-game="equinox"] .bt-hub-ho .bt-stats span { font-size: 10px; }
-  html[data-game="equinox"] .bt-hub-ho .bt-stats b { font-size: 18px; }
-  html[data-game="equinox"] .bt-hub-ho .bt-solar .bt-chips { gap: 4px; }
-  html[data-game="equinox"] .bt-hub-ho .bt-chips li { padding: 4px 6px; font-size: 12.5px; }
-  html[data-game="equinox"] .bt-hub-ho .bt-hub-party { gap: 6px; margin-top: 12px; }
-  html[data-game="equinox"] .bt-hub-ho .bt-hub-party span { gap: 8px; }
-  html[data-game="equinox"] .bt-hub-ho .bt-hub-party .av { width: 32px; height: 32px; }
-  html[data-game="equinox"] .bt-hub-ho .bt-hub-party b { font-size: 15px; }
-  html[data-game="equinox"] .bt-hub-ho .bt-hub-party b small { margin-left: 6px; font-size: 12px; }
-  html[data-game="equinox"] .bt-hub-ho .bt-meta { margin-top: 12px; font-size: 12.5px; }
-  html[data-game="equinox"] .bt-hub-ho .bt-hub-fig { top: 34px; bottom: auto; right: -40px; width: 230px; height: 470px; opacity: .55; z-index: 0; }
-  html[data-game="equinox"] .bt-hub-ho .bt-hub-fig .band { display: none; }
-  html[data-game="equinox"] .bt-hub-ho .bt-top { top: 10px; right: 10px; left: 10px; }
-  html[data-game="equinox"] .bt-hub-ho .bt-tools { gap: 6px; }
+  html[data-game="equinox"] .bt-hub.bt-hub-ho { width: 100%; height: 100%; overflow: hidden; }
+  html[data-game="equinox"] .bt-hub-ho :is(.bt-hub-menu, .bt-kicker, .eqh-word, h1, h1 small, .bt-hub-hint) { translate: none; rotate: none; scale: none; }
+  html[data-game="equinox"] .bt-hub-ho .eqh-pt, html[data-game="equinox"] .bt-hub-ho.eqh-noword h1 { scale: none; translate: none; }
+  html[data-game="equinox"] .bt-hub-ho .bt-hub-fig img { translate: none; scale: none; left: -6cqw; bottom: auto; top: 12cqh; height: 52cqh; }
+  html[data-game="equinox"] .bt-hub-ho .eqh-title { left: 4cqw; top: max(52px, 7cqh); transform: rotate(-3deg); }
+  html[data-game="equinox"] .bt-hub-ho .bt-kicker { font-size: max(11px, 3.2cqw); padding: .5cqh 2cqw; }
+  html[data-game="equinox"] .bt-hub-ho .bt-diff { font-size: max(9px, 2.6cqw); }
+  html[data-game="equinox"] .bt-hub-ho .eqh-word { height: min(7cqh, 15cqw); }
+  html[data-game="equinox"] .bt-hub-ho.eqh-noword h1 { font-size: min(7cqh, 14cqw); }
+  html[data-game="equinox"] .bt-hub-ho h1 small { font-size: max(12px, 3.4cqw); margin-top: 1cqh; }
+  html[data-game="equinox"] .bt-hub-ho .bt-hub-menu { right: auto; left: 30cqw; top: 24cqh; transform: rotate(-3deg); }
+  html[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn { width: 68cqw; }
+  html[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn + .bt-btn { margin-top: -2.6cqw; }
+  html[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn.on:not(:disabled) { transform: translateX(-2cqw) scale(1.02); }
+  html[data-game="equinox"] .bt-hub-ho .eqh-pt > span { font-size: 6.4cqw; }
+  html[data-game="equinox"] .bt-hub-ho .eqh-pt > small { font-size: max(11px, 3cqw); }
+  html[data-game="equinox"] .bt-hub-ho .bt-btn.on .eqh-pt > small { max-height: 4cqw; }
+  html[data-game="equinox"] .bt-hub-ho .bt-btn.on .eqh-pt { margin-bottom: .6cqw; }
+  html[data-game="equinox"] .bt-hub-ho .bt-hub-hint { display: none; }
+  html[data-game="equinox"] .bt-hub-ho .bt-solar { top: auto; bottom: 2cqh; left: 3cqw; right: 3cqw; width: auto; height: auto; transform: none; translate: none; rotate: none; padding-bottom: 1cqh; }
+  html[data-game="equinox"] .bt-hub-ho .bt-solar::before { top: -4.4cqw; width: 7cqw; height: 9cqw; margin-left: -3.5cqw; }
+  html[data-game="equinox"] .bt-hub-ho .eqh-head { height: max(26px, 7cqw); margin-top: 1.2cqw; padding: 0 4cqw; }
+  html[data-game="equinox"] .bt-hub-ho .eqh-head b { font-size: max(13px, 3.8cqw); }
+  html[data-game="equinox"] .bt-hub-ho .eqh-clock { font-size: max(10px, 2.8cqw); gap: 1cqw; }
+  html[data-game="equinox"] .bt-hub-ho .eqh-clock i { width: 4cqw; height: 4cqw; border-width: .5cqw; }
+  html[data-game="equinox"] .bt-hub-ho .bt-solar > div { padding: 1.2cqh 4cqw .6cqh; }
+  html[data-game="equinox"] .bt-hub-ho .bt-solar h2 { font-size: 7cqw; } html[data-game="equinox"] .bt-hub-ho .bt-solar h2 small { margin-left: 2cqw; font-size: 4cqw; }
+  html[data-game="equinox"] .bt-hub-ho .bt-solar .persona { margin: .5cqh 0 .8cqh; font-size: max(11px, 3.2cqw); }
+  html[data-game="equinox"] .bt-hub-ho .bt-expbar { height: max(4px, 1.2cqw); }
+  html[data-game="equinox"] .bt-hub-ho .bt-explabel { font-size: max(10px, 2.8cqw); }
+  html[data-game="equinox"] .bt-hub-ho .bt-stats { gap: .8cqw; margin: 1cqh 0; }
+  html[data-game="equinox"] .bt-hub-ho .bt-stats span { font-size: max(9px, 2.4cqw); } html[data-game="equinox"] .bt-hub-ho .bt-stats b { font-size: 4.4cqw; }
+  html[data-game="equinox"] .bt-hub-ho .bt-solar .bt-chips { display: none; }
+  html[data-game="equinox"] .bt-hub-ho .bt-hub-party { gap: .6cqh; margin-top: .8cqh; }
+  html[data-game="equinox"] .bt-hub-ho .bt-hub-party > span { grid-template-columns: 8cqw 20cqw minmax(0, 1fr); gap: 0 2cqw; padding: .3cqh 1.4cqw; border-left-width: .6cqw; }
+  html[data-game="equinox"] .bt-hub-ho .bt-hub-party .av { width: 8cqw; height: 8cqw; }
+  html[data-game="equinox"] .bt-hub-ho .bt-hub-party > span > b { font-size: 3.6cqw; } html[data-game="equinox"] .bt-hub-ho .bt-hub-party > span > b small { font-size: max(10px, 2.6cqw); }
+  html[data-game="equinox"] .bt-hub-ho .eqh-bars { grid-template-columns: 1fr 1fr; gap: 0 3cqw; }
+  html[data-game="equinox"] .bt-hub-ho .eqh-bar { grid-template-columns: 4.4cqw minmax(0, 1fr); gap: .3cqh 1cqw; }
+  html[data-game="equinox"] .bt-hub-ho .eqh-bar b { font-size: max(9px, 2.2cqw); }
+  html[data-game="equinox"] .bt-hub-ho .eqh-bar i { height: max(4px, 1.2cqw); }
+  html[data-game="equinox"] .bt-hub-ho .eqh-bar em { grid-column: 1 / -1; text-align: left; font-size: max(10px, 2.6cqw); }
+  html[data-game="equinox"] .bt-hub-ho .bt-meta { margin-top: .8cqh; font-size: max(11px, 3cqw); }
+  html[data-game="equinox"] .bt-hub-ho .bt-top { top: 10px; right: 10px; left: 10px; justify-content: flex-end; }
+  html[data-game="equinox"] .bt-hub-ho .bt-tools { gap: 6px; margin-left: 6px !important; }
   html[data-game="equinox"] .bt-hub-ho .bt-tool { padding: 6px 9px; font-size: 12px; }
-  html[data-game="equinox"] .bt-hub-ho .bt-tool .bt-gear { display: inline-block; } /* "Settings" is hidden on phones: the gear stays */
+  html[data-game="equinox"] .bt-hub-ho .bt-tool .bt-gear { display: inline-block; } /* "Settings" is hidden on phones (battle.css): the gear stays */
 }
 @media (prefers-reduced-motion: reduce) {
-  html[data-game="equinox"] .bt-hub-ho h1, html[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn { animation: none; }
+  html[data-game="equinox"] .bt-hub-ho .eqh-vig, html[data-game="equinox"] .bt-hub-ho .eqh-grain, html[data-game="equinox"] .bt-hub-ho .bt-hub-fig img, html[data-game="equinox"] .bt-hub-ho h1,
+  html[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn, html[data-game="equinox"] .bt-hub-ho .bt-solar { animation: none; }
+  html[data-game="equinox"] .bt-hub-ho .eqh-pt, html[data-game="equinox"] .bt-hub-ho .eqh-pt > small { transition: none; }
 }
-html.bt-perf[data-game="equinox"] .bt-hub-ho h1, html.bt-perf[data-game="equinox"] .bt-hub-ho .bt-hub-menu .bt-btn { animation: none; }
+html.bt-perf[data-game="equinox"] .bt-hub-ho :is(.eqh-vig, .eqh-grain, .bt-hub-fig img, h1, .bt-hub-menu .bt-btn, .bt-solar) { animation: none; }
