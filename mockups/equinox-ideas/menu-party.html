@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
-<script src="../../assets/femc/equinox/art/menu/index.js?v=7"></script>
+<script src="../../assets/femc/equinox/art/menu/index.js?v=8"></script>
 <!-- Dec 1: Kat's battle revamp art (EQUINOX-ART-TODO 64 / 65) and the demos' shared loader for it (revamp-art.js) -->
 <script src="../../assets/femc/equinox/battle/art/revamp/index.js?v=3"></script>
 <script src="revamp-art.js?v=3"></script>
@@ -236,8 +236,12 @@
   function cardPic(id, i) {
     var k = pcKey(id);
     if (!k) return '<span class="pic"><img src="' + face(id, i === sel ? 'serious' : 'neutral') + '" alt=""></span>';
-    var b = PC.box;
-    return '<span class="pic pc"><span class="fr"><img src="../../assets/femc/equinox/art/partycard/' + k + '.webp?v=' + (MA.v || 1) + '" alt="" style="left:' + (b[0] * 100).toFixed(2) + '%;top:' + (b[1] * 100).toFixed(2) + '%;width:' + ((b[2] - b[0]) * 100).toFixed(2) + '%"></span></span>';
+    var b = PC.box, fade = '';
+    // Dec 2 (Kat: legs cut off): a card drawn smaller than Solar's ends above the card's bottom; fade it out softly before its
+    // picture's cut edge instead of a hard line (PC.bot = where each picture ends, as a fraction of the shared canvas)
+    var e = PC.bot && PC.bot[k], L = k === 'koromaru' ? .015 : .07; // Koromaru's paws are whole: only soften the very edge
+    if (e && b[1] + e * (b[3] - b[1]) < .995) fade = ';-webkit-mask:linear-gradient(#000 ' + ((e - L) * 100).toFixed(1) + '%,transparent ' + ((e - .005) * 100).toFixed(1) + '%);mask:linear-gradient(#000 ' + ((e - L) * 100).toFixed(1) + '%,transparent ' + ((e - .005) * 100).toFixed(1) + '%)';
+    return '<span class="pic pc"><span class="fr"><img src="../../assets/femc/equinox/art/partycard/' + k + '.webp?v=' + (MA.v || 1) + '" alt="" style="left:' + (b[0] * 100).toFixed(2) + '%;top:' + (b[1] * 100).toFixed(2) + '%;width:' + ((b[2] - b[0]) * 100).toFixed(2) + '%' + fade + '"></span></span>';
   }
   function pct(a) { return Math.round(a[0] / a[1] * 100); }
   function bars(m) { return '<span class="bar"><i style="width:' + pct(m.hp) + '%"></i></span><span class="bar sp"><i style="width:' + pct(m.sp) + '%"></i></span>'; }

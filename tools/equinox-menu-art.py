@@ -169,16 +169,17 @@ def party_cards(index):
     x0, y0 = int(np.floor(U[0])) - 8, int(np.floor(U[1])) - 8; x1, y1 = int(np.ceil(U[2])) + 8, int(np.ceil(U[3])) + 8
     CW, CH = round((x1 - x0) * PC_RES), round((y1 - y0) * PC_RES)
     OUT['partycard'].mkdir(parents=True, exist_ok=True)
-    cards = {}
+    cards, bot = {}, {}
     for n, (a, k, ox, oy) in placed.items():
         im = Image.fromarray(a); r = k * PC_RES
         im = im.resize((round(a.shape[1] * r), round(a.shape[0] * r)), Image.LANCZOS)
         cv = Image.new('RGBA', (CW, CH), (0, 0, 0, 0)); cv.alpha_composite(im, (round((ox - x0) * PC_RES), round((oy - y0) * PC_RES)))
         c = np.asarray(cv).copy(); c[c[..., 3] <= 8, 3] = 0
         bui.save(c, OUT['partycard'] / f'{n}.webp'); cards[n] = round(k, 3)
+        ys = np.nonzero(c[..., 3] > 20)[0]; bot[n] = round(float(ys.max() + 1) / CH, 4)   # where the source's picture ends (its cut edge, for the fade)
         print(f'  partycard/{n}.webp: x{k:.3f} on the shared {CW} x {CH} canvas')
     index['partycard'] = {'canvas': [CW, CH], 'box': [round(x0 / SW, 4), round(y0 / SH, 4), round(x1 / SW, 4), round(y1 / SH, 4)],
-                          'face': [round(scx / SW, 4), round(scy / SH, 4), round(sw / SW, 4)], 'cards': cards}
+                          'face': [round(scx / SW, 4), round(scy / SH, 4), round(sw / SW, 4)], 'cards': cards, 'bot': bot}
 
 
 def rect(mask):
