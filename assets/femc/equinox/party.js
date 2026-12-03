@@ -23,6 +23,29 @@
   const G = () => W.FemcGame;
   const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 
+  /* ── Kat's card art (Dec 2): equinox/art/partycard/<id>.webp, every card lined up on its face in Solar's 2:3 frame on one
+     shared canvas (tools/equinox-menu-art.py, EQX_MENU_ART.partycard: box = the canvas in frame fractions, bot = where each
+     picture ends, so a figure drawn smaller than Solar's fades out above its cut edge instead of stopping in a hard line).
+     A member without a card keeps menu.js's portrait. Behind each card, their Persona as a red-edged shadow that rises on
+     hover / focus (Kat, demo 159). ── */
+  const TAKE = { haechan: 1, jihoon: 1, hyein: 1 };
+  const PSH = { solar: 'equinox/art/personas/haenim-equinox', haechan: 'equinox/art/personas/dalnim', hanni: 'equinox/art/personas/au-co',
+    yunjin: 'equinox/art/personas/bari', hyein: 'equinox/art/personas/jiknyeo', minji: 'battle/art/personas/theia', jungwon: 'battle/art/personas/hyeonmu',
+    jihoon: 'battle/art/personas/dokkaebi', akihiko: 'battle/art/personas/polydeuces', yukari: 'battle/art/personas/io', mitsuru: 'battle/art/personas/penthesilea',
+    junpei: 'battle/art/personas/hermes', aigis: 'battle/art/personas/palladion', shinjiro: 'battle/art/personas/castor', koromaru: 'battle/art/personas/cerberus', ken: 'battle/art/personas/nemesis' };
+  function dress(pm) {
+    const id = pm.dataset.pm, g = G(), base = (g && g.base) || '', A = W.EQX_MENU_ART || {}, PC = A.partycard;
+    if (PSH[id] && !pm.querySelector('.eqx-pa-psh')) pm.insertAdjacentHTML('afterbegin', `<span class="eqx-pa-psh" aria-hidden="true"><img src="${esc(base)}assets/femc/${PSH[id]}.webp" alt=""></span>`);
+    if (!PC || !PC.cards) return;
+    const t = id + '-' + (TAKE[id] || 1), k = PC.cards[t] ? t : PC.cards[id] ? id : null, pic = pm.querySelector('.g-pm-pic');
+    if (!k || !pic) return;
+    const b = PC.box, e = PC.bot && PC.bot[k], L = k === 'koromaru' ? .015 : .07;
+    let fade = '';
+    if (e && b[1] + e * (b[3] - b[1]) < .995) { const m = `linear-gradient(#000 ${((e - L) * 100).toFixed(1)}%,transparent ${((e - .005) * 100).toFixed(1)}%)`; fade = `;-webkit-mask:${m};mask:${m}`; }
+    pic.classList.add('eqx-pa-pc');
+    pic.innerHTML = `<span class="eqx-pa-fr"><img src="${esc(base)}assets/femc/equinox/art/partycard/${esc(k)}.webp?v=${esc(A.v || 1)}" alt="" style="left:${(b[0] * 100).toFixed(2)}%;top:${(b[1] * 100).toFixed(2)}%;width:${((b[2] - b[0]) * 100).toFixed(2)}%${fade}"></span>`;
+  }
+
   /* ── Party ── */
   function slotOf(wrap) {
     const pm = wrap.querySelector('.g-pm'); if (!pm) return 99;
@@ -48,6 +71,7 @@
       const pm = w.querySelector('.g-pm'), no = document.createElement('span');
       no.className = 'eqx-pa-no'; no.setAttribute('aria-hidden', 'true'); no.textContent = String(i + 1);
       pm.insertBefore(no, pm.querySelector('.g-pm-info'));
+      dress(pm);
       R.appendChild(w);
     });
     if (bench.length) for (let i = row.length; i < 4; i++) R.insertAdjacentHTML('beforeend', `<div class="eqx-pa-open" aria-hidden="true"><span class="eqx-pa-no">${i + 1}</span><small>Open</small></div>`);

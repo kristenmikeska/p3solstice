@@ -180,3 +180,19 @@
 }
 /* Dec 1: the stage fills the page body (works under the Screen size zoom); the party page has the note line above it. */
 @media (min-width: 721px) { .g-fm-ov.is-page .g-fm-body > .g-note + .eqx-pa { height: max(440px, calc(100% - 34px)); } }
+
+/* Dec 2: Kat's card art (party.js dress()): Solar's 2:3 frame at full card height, centred; the shared canvas placed in it by the
+   cutter's box. Behind it, the member's Persona as a black shadow edged in red, rising on hover / focus with a slow glow (demo 159). */
+.g-fm-ov.is-page .g-fm-body .eqx-pa .eqx-pa-card .g-pm-pic.eqx-pa-pc { z-index: 1; background: none; transform: skewX(6deg); }
+.g-fm-ov.is-page .g-fm-body .eqx-pa .eqx-pa-card > .g-pm { background: var(--p-ink); }
+.g-fm-ov.is-page .g-fm-body .eqx-pa .eqx-pa-fr { position: absolute; top: 0; left: 50%; height: 100%; aspect-ratio: 2 / 3; transform: translateX(-50%); }
+.g-fm-ov.is-page .g-fm-body .eqx-pa .eqx-pa-card .g-pm-pic.eqx-pa-pc img { position: absolute; width: auto; height: auto; max-width: none; object-fit: fill; filter: none; }
+.g-fm-ov.is-page .g-fm-body .eqx-pa .eqx-pa-psh { position: absolute; z-index: 0; left: -30%; right: -30%; top: -6%; height: 88%; opacity: 0; transform: skewX(6deg) translateY(8%) scale(.86); transition: opacity .45s ease-out, transform .9s cubic-bezier(.2, .9, .3, 1.15); pointer-events: none; }
+.g-fm-ov.is-page .g-fm-body .eqx-pa .eqx-pa-psh img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: contain; object-position: 50% 15%; filter: brightness(0) drop-shadow(0 0 .9cqh rgba(215, 16, 44, .95)) drop-shadow(0 0 2.4cqh rgba(143, 11, 31, .8)); opacity: .9; }
+.g-fm-ov.is-page .g-fm-body .eqx-pa .eqx-pa-card > .g-pm:is(:hover, :focus-visible, :focus) { border-color: var(--p-red); animation: eqxPaGlow 2.6s ease-in-out infinite; }
+.g-fm-ov.is-page .g-fm-body .eqx-pa .eqx-pa-card > .g-pm:is(:hover, :focus-visible, :focus) .eqx-pa-psh { opacity: 1; transform: skewX(6deg) translateY(0) scale(1); }
+.g-fm-ov.is-page .g-fm-body .eqx-pa .eqx-pa-card > .g-pm:is(:hover, :focus-visible, :focus) .eqx-pa-psh img { animation: eqxPaSway 5s ease-in-out .9s infinite; }
+.g-fm-ov.is-page .g-fm-body .eqx-pa .eqx-pa-card > .g-pm:is(:hover, :focus-visible, :focus) .eqx-pa-pc img { filter: drop-shadow(0 0 .7cqh rgba(215, 16, 44, .55)); }
+@keyframes eqxPaGlow { 0%, 100% { box-shadow: 0 0 1.4cqh rgba(215, 16, 44, .35), inset 0 0 2cqh rgba(215, 16, 44, .2); } 50% { box-shadow: 0 0 3cqh rgba(215, 16, 44, .6), inset 0 0 3.5cqh rgba(215, 16, 44, .35); } }
+@keyframes eqxPaSway { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -1.6%; rotate: -.8deg; } }
+@media (prefers-reduced-motion: reduce) { .g-fm-ov.is-page .g-fm-body .eqx-pa .eqx-pa-card > .g-pm, .g-fm-ov.is-page .g-fm-body .eqx-pa .eqx-pa-psh img { animation: none !important; } .g-fm-ov.is-page .g-fm-body .eqx-pa .eqx-pa-psh { transition: opacity .3s; } }
