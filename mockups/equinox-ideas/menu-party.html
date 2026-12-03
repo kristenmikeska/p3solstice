@@ -62,6 +62,17 @@
 .a .cd .tac { display: inline-block; margin-top: .8cqh; padding: .3cqh .5cqw; border: 1px solid var(--crim); font: italic 800 1.3cqh/1 var(--loud); letter-spacing: .1em; text-transform: uppercase; color: var(--red2); }
 .a .cd.sel { border-color: var(--bone); transform: skewX(-6deg) translateY(-1.6cqh); }
 .a .cd.sel::before { content: ""; position: absolute; z-index: 3; left: 0; right: 0; top: 0; height: .8cqh; background: var(--red); }
+/* Dec 2 (Kat): click a card and their Persona rises behind them like a shadow, with a slow red glow; click off and it sinks away */
+.a .cd .psh { position: absolute; z-index: 0; left: -30%; right: -30%; top: -6%; height: 88%; opacity: 0; transform: skewX(6deg) translateY(8%) scale(.86); transition: opacity .45s ease-out, transform .9s cubic-bezier(.2, .9, .3, 1.15); pointer-events: none; }
+.a .cd .psh img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: contain; object-position: 50% 15%; filter: brightness(0) drop-shadow(0 0 .9cqh rgba(215, 16, 44, .95)) drop-shadow(0 0 2.4cqh rgba(143, 11, 31, .8)); opacity: .9; }
+.a .cd .pic { z-index: 1; }
+.a .cd.lit { border-color: var(--red); animation: litGlow 2.6s ease-in-out infinite; }
+.a .cd.lit .psh { opacity: 1; transform: skewX(6deg) translateY(0) scale(1); }
+.a .cd.lit .psh img { animation: pshSway 5s ease-in-out .9s infinite; }
+.a .cd.lit .pic.pc img { filter: drop-shadow(0 0 .7cqh rgba(215, 16, 44, .55)); }
+@keyframes litGlow { 0%, 100% { box-shadow: 0 0 1.4cqh rgba(215, 16, 44, .35), inset 0 0 2cqh rgba(215, 16, 44, .2); } 50% { box-shadow: 0 0 3cqh rgba(215, 16, 44, .6), inset 0 0 3.5cqh rgba(215, 16, 44, .35); } }
+@keyframes pshSway { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -1.6%; rotate: -.8deg; } }
+@media (prefers-reduced-motion: reduce) { .a .cd.lit, .a .cd.lit .psh img { animation: none; } .a .cd .psh { transition: opacity .3s; } }
 .a .cd.lead .no { -webkit-text-stroke-color: var(--red2); }
 .a .bench { position: absolute; right: 3cqw; top: 11cqh; width: 18cqw; display: grid; gap: 1.2cqh; }
 .a .bench h4 { margin: 0; font: italic 900 2.2cqh/1 var(--loud); letter-spacing: .3em; text-transform: uppercase; color: var(--ash); }
@@ -217,7 +228,7 @@
   var ALT = [['Steel Naginata', 'Kikkō Naginata', 'Tomoe Naginata'], ['Gekkoukan Uniform', 'Riot Vest', 'Chain Vest'], ['Garnet Ring', 'Power Band', 'Prayer Beads', 'None']];
   var SLOT = ['Weapon', 'Armour', 'Accessory'], VAL = [['Atk 64', 'Atk 88', 'Atk 76'], ['Def 4', 'Def 17', 'Def 10'], ['St +2', 'St +3', 'Ma +3', '—']];
   var START = ['solar', 'haechan', 'minji', 'jungwon', 'akihiko', 'yukari'];
-  var order, look = 'a', view = 'party', sel = 1, armed = null, who = 0, slot = 0, tt;
+  var order, look = 'a', view = 'party', sel = 1, armed = null, lit = null, who = 0, slot = 0, tt;
   function face(id, f) { return P + id + '-equinox/' + (f || 'neutral') + '.webp'; }
   // Kat's party cards (70): the shared canvas placed in Solar's 2:3 frame by the cutter's box; a member without one keeps the face
   var MA = window.EQX_MENU_ART || {}, PC = MA.partycard || null, TAKE = { haechan: 1, jihoon: 1 };
@@ -231,7 +242,12 @@
   function pct(a) { return Math.round(a[0] / a[1] * 100); }
   function bars(m) { return '<span class="bar"><i style="width:' + pct(m.hp) + '%"></i></span><span class="bar sp"><i style="width:' + pct(m.sp) + '%"></i></span>'; }
   function gv(m, s) { var g = m.gear[s], i = ALT[s].indexOf(g); return i >= 0 ? VAL[s][i] : ['Atk 70', 'Def 10', '—'][s]; }
-  function cls(i) { return (i === sel ? ' sel' : '') + (i === armed ? ' armed' : '') + (i === 0 ? ' lead' : ''); }
+  function cls(i) { return (i === sel ? ' sel' : '') + (i === armed ? ' armed' : '') + (i === lit ? ' lit' : '') + (i === 0 ? ' lead' : ''); }
+  // Dec 2: each member's Persona for the shadow (Equinox redesigns where drawn, else the Persona's own battle art)
+  var PSH = { solar: 'equinox/art/personas/haenim-equinox', haechan: 'equinox/art/personas/dalnim', hanni: 'equinox/art/personas/au-co', yunjin: 'equinox/art/personas/bari', hyein: 'equinox/art/personas/jiknyeo',
+    minji: 'battle/art/personas/theia', jungwon: 'battle/art/personas/hyeonmu', jihoon: 'battle/art/personas/dokkaebi', akihiko: 'battle/art/personas/polydeuces', yukari: 'battle/art/personas/io',
+    mitsuru: 'battle/art/personas/penthesilea', junpei: 'battle/art/personas/hermes', aigis: 'battle/art/personas/palladion', shinjiro: 'battle/art/personas/castor', koromaru: 'battle/art/personas/cerberus' };
+  function psh(id) { return PSH[id] ? '<span class="psh" aria-hidden="true"><img src="../../assets/femc/' + PSH[id] + '.webp" alt=""></span>' : ''; }
   function tag(i) { return i === 0 ? 'Leader' : i < 4 ? 'In · ' + (i + 1) : 'Bench'; }
   var SUIT = [
     '<svg viewBox="0 0 40 60"><path d="M20 4 L24 40 L20 46 L16 40Z M10 40 H30 M20 46 V56" stroke="#8f0b1f" stroke-width="2.4" fill="#d7102c"/></svg>',
@@ -242,7 +258,7 @@
   var R = {
     a: function () {
       if (view === 'party') return '<i class="splash"></i><div class="row">' + order.slice(0, 4).map(function (id, i) {
-        var m = M[id]; return '<button type="button" class="cd' + cls(i) + '" data-i="' + i + '">' + cardPic(id, i) + '<span class="no">' + (i + 1) + '</span><span class="info"><span class="lv">Lv ' + m.lv + '</span><b>' + m.n + '</b><span class="per">' + m.per + ' · ' + m.arc + '<br>' + m.role + '</span>' + '<span class="nums"><span>HP ' + m.hp[0] + '</span><span>SP ' + m.sp[0] + '</span></span>' + bars(m) + '<span class="tac">' + m.tac + '</span></span></button>';
+        var m = M[id]; return '<button type="button" class="cd' + cls(i) + '" data-i="' + i + '">' + psh(id) + cardPic(id, i) + '<span class="no">' + (i + 1) + '</span><span class="info"><span class="lv">Lv ' + m.lv + '</span><b>' + m.n + '</b><span class="per">' + m.per + ' · ' + m.arc + '<br>' + m.role + '</span>' + '<span class="nums"><span>HP ' + m.hp[0] + '</span><span>SP ' + m.sp[0] + '</span></span>' + bars(m) + '<span class="tac">' + m.tac + '</span></span></button>';
       }).join('') + '</div><div class="bench"><h4>Bench</h4>' + order.slice(4).map(function (id, j) {
         var i = j + 4, m = M[id]; return '<button type="button" class="bc' + cls(i) + '" data-i="' + i + '"><img src="' + face(id) + '" alt=""><span><b>' + m.n + '</b><small>Lv ' + m.lv + ' · ' + m.per + '<br>' + m.role + '</small></span></button>';
       }).join('') + '</div>';
@@ -292,25 +308,26 @@
   }
   function toast(t) { var el = document.getElementById('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { el.classList.remove('on'); }, 1700); }
   function pick(i) {
-    sel = i;
+    sel = i; lit = i < 4 ? i : null;
     if (armed === null) { if (i === 0) toast('Solar leads. She always goes down.'); else armed = i; paint(); return; }
-    if (armed === i) { armed = null; paint(); return; }
+    if (armed === i) { armed = null; lit = null; paint(); return; }
     var a = order[armed], b = order[i];
     order[armed] = b; order[i] = a;
     toast(((armed < 4) !== (i < 4)) ? M[(armed < 4 ? b : a)].n + ' joins the party · ' + M[(armed < 4 ? a : b)].n + ' to the bench' : M[a].n + ' and ' + M[b].n + ' switch places');
-    armed = null; paint();
+    armed = null; lit = null; paint();
   }
   function cycle(s) {
     slot = s; var m = M[order[who]], list = ALT[s], i = list.indexOf(m.gear[s]);
     var old = gv(m, s); m.gear[s] = list[(i + 1) % list.length]; paint();
     toast(m.n + ': ' + m.gear[s] + ' (' + old + ' → ' + gv(m, s) + ')');
   }
-  function reset() { order = START.slice(); sel = 1; armed = null; who = 0; slot = 0; }
+  function reset() { order = START.slice(); sel = 1; armed = null; lit = null; who = 0; slot = 0; }
   ST.addEventListener('click', function (e) {
     var i = e.target.closest('[data-i]'), w = e.target.closest('[data-w]'), s = e.target.closest('[data-s]');
     if (s) { cycle(+s.dataset.s); return; }
     if (w) { who = +w.dataset.w; paint(); return; }
     if (i) pick(+i.dataset.i);
+    else if (lit !== null || armed !== null) { lit = null; armed = null; paint(); } // click off: the Persona sinks away
   });
   F.addEventListener('keydown', function (e) {
     var k = e.key, n = view === 'party' ? order.length : 4;
@@ -325,7 +342,7 @@
       if (view === 'equip') slot = (slot + d2 + 3) % 3; else sel = (sel + (sel < 4 ? 4 : -4) + n) % n;
       paint();
     } else if (k === 'Enter' || k === ' ') { e.preventDefault(); if (view === 'party') pick(sel); else cycle(slot); }
-    else if (k === 'Escape' && armed !== null) { armed = null; paint(); }
+    else if (k === 'Escape' && (armed !== null || lit !== null)) { armed = null; lit = null; paint(); }
   });
   document.getElementById('tabs').addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (!b) return; view = b.dataset.v; armed = null; paint(); });
   document.getElementById('looks').addEventListener('click', function (e) {
