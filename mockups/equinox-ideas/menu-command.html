@@ -675,8 +675,8 @@
 
   /* Dec 2: the three list styles to try. All in u from the frame's centre, wide and tall. */
   var LST = {
-    wide: { drum: [24, 2, 7.4], dial: [72, 2, 40, 6], thread: [6, -37, 8.4, 6.4] },
-    tall: { drum: [-10, 22, 7], dial: [48, 14, 40, 5.8], thread: [-22, -42, 8.6, 6.2] }
+    wide: { drum: [24, 2, 7.4], dial: [60, 2, 38, 7.4], thread: [6, -37, 8.4, 6.4] },
+    tall: { drum: [-10, 22, 7], dial: [40, 14, 36, 6.8], thread: [-22, -42, 8.6, 6.2] }
   };
   var ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
   function listPlace() {
@@ -690,10 +690,10 @@
       F.style.setProperty('--lgx', S[0] - 7); F.style.setProperty('--lgy', S[1]);
       F.querySelector('[data-depth]').textContent = 'B' + (sel + 1) + 'F';
     } else if (m === 'dial') { // nine hours on the left of a sunken clock; the hand swings to the chosen one
-      var cx = S[0], cy = S[1], R = S[2], span = 104, th;
+      var cx = S[0], cy = S[1], R = S[2], span = 90, th;
       F.style.setProperty('--lcx', cx); F.style.setProperty('--lcy', cy); F.style.setProperty('--lcr', R);
       ws.forEach(function (w, i) { th = (-span / 2 + span * i / (n - 1)) * Math.PI / 180;
-        put(w, cx - (R + 2.5) * Math.cos(th), cy + (R + 2.5) * Math.sin(th), S[3], 1, .9, 0, -th * 180 / Math.PI * .6); });
+        put(w, cx - (R + 2) * Math.cos(th), cy + (R + 2) * Math.sin(th), S[3], 1, .95, 0, -th * 180 / Math.PI * .6); });
       F.style.setProperty('--lha', (-(-span / 2 + span * sel / (n - 1))).toFixed(1) + 'deg');
     } else if (m === 'thread') { // hung on one red thread, deeper ones a little smaller and dimmer
       var kn = '';
