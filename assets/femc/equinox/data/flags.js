@@ -311,7 +311,10 @@ window.FEMC_GAME_FLAGS = {
     // scene.js's minigame line sets when a trip's slot closes.
     'trip.school.eerie', 'trip.beach.eerie', 'trip.onsen.eerie', 'trip.snow.eerie', 'trip.camp.eerie', 'trip.lanterns.eerie',
     'trip.sports.eerie', 'trip.bells.eerie', 'trip.mg-played', 'trip.mg-won', 'trip.mg-lost', 'trip.mg-grade-S', 'trip.mg-grade-A',
-    'trip.mg-grade-B', 'trip.mg-grade-C', 'trip.mg-good'],
+    'trip.mg-grade-B', 'trip.mg-grade-C', 'trip.mg-good',
+    // The album (equinox/album.js, Dec 4; only that file reads them): a photo that has gone wrong holds its painted version's
+    // number (1 / 2 / 3, not true); '.seen' once its slow change has been watched.
+    'album.eqx-breakfast', 'album.eqx-breakfast.seen', 'album.eqx-lounge-full', 'album.eqx-lounge-full.seen'],
   // The ending's name (Act V: data/endings.js; the flag the 3/5 finale or 12/24 set).
   endingName: f => f['eqx-end-bad'] ? 'it’s only me' : f['eqx-end-equinox'] ? 'sun and moon' : f['eqx-end-R'] ? 'the long way round'
     : f['eqx-end-S'] ? 'before the tide' : f['eqx-end-H'] ? 'a life nobody arranged' : 'here, again'

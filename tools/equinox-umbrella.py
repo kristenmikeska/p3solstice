@@ -52,6 +52,10 @@ PEOPLE_AIR = {'run': [2, 5]}                     # Solar's run: both feet off th
 # deep lunge, so hairpin-to-feet comes out short and the pair was blown up ~8-20% past their walk A; set from walk A's scale x
 # (walk A's hairpin disc / the gust's: Jungwon 14.5 / 16.5 px, Minji 14 / 14.5 px), checked on the size previews.
 PIN_FIX = {('jungwon', 'gust'): 1.132, ('minji', 'gust'): 1.122}
+# Sheets whose second row Kat's art drew bigger than the first (art batch 224, Dec 4): the hairpin-to-feet of row 2 is
+# 8-14% longer though both rows stand straight, so the pair grew between frames 2 and 3. Row 2's cells are resized so their
+# median hairpin-to-feet matches row 1's before the sheet is scaled (row 1 matches the pair's walk A).
+ROW_EVEN = {('jungwon', 'door'), ('minji', 'door'), ('jihoon', 'splash')}
 FX_SIZE = {'car': ('w', 900), 'puddles': ('w', 90), 'drips': ('h', 60)}   # walk px: car length ~1.9 x Solar; crown ~1.5 shoes
 PROP_REF = {'umbrella': 'walk-a', 'closing': 'walk-a', 'clear': 'walk-a', 'broken': 'walk-a', 'jacket-haechan': 'walk-c'}
 PAD = ew.PAD
@@ -186,6 +190,14 @@ def cut_people(idx, pv, ref):
         for kind, p in kinds.items():
             im = Image.open(p).convert('RGBA')
             frames = [(c, o, r, ew.body(c, 40)) for c, o, r in ew.grid(im)]
+            if (who, kind) in ROW_EVEN:
+                pd = {}
+                for c, o, r, m in frames:
+                    if (ps := pins(c)): pd.setdefault(r, []).append(m['feet'] - ps[0][0])
+                k = float(np.median(pd[0]) / np.median(pd[1]))
+                frames = [(c, o, r, m) if r == 0 else (c2 := c.resize((round(c.width * k), round(c.height * k)), Image.LANCZOS), o, r, ew.body(c2, 40))
+                          for c, o, r, m in frames]
+                print(f'{who} {kind}: row 2 x{k:.3f} (row-even)')
             air = set(PEOPLE_AIR.get(kind, []))
             pv_ = [(m['feet'] - ps[0][0]) for i, (c, o, r, m) in enumerate(frames) if i not in air and (ps := pins(c))]
             if (who, kind) in PIN_FIX: f, how = PIN_FIX[(who, kind)], 'fix'

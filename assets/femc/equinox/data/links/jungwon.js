@@ -1577,8 +1577,10 @@
       { s: 'jungwon', f: 'neutral', t: "That's where I'll be. Whichever door. Near. I'm not asking you to close it. I'm telling you where it is." },
       { choose: [
         { t: "(Leave it. A hand's width. Let him have the distance he chose.)", notes: 3, then: [
-          { n: "She left it. She put her own hand on the parapet, a hand's width from his, and they stood like that with the town below them, near, the most exact distance in the world, and she understood for the first time that it wasn't a wall. It was a place. He'd been standing in it for her for two lives and calling it nothing." }
-          // CG: eqx-jw-near (44AW): the guesthouse roof on a late-February evening, Jungwon and Solar at the low parapet, their hands on the concrete a hand's width apart, two cans of coffee, the town lights below.
+          // CG: eqx-jw-near (44AW, in, art batch 224, Dec 4): the guesthouse roof on a late-February evening, Jungwon and Solar at the low parapet, their hands on the concrete a hand's width apart, two cans of coffee, the town lights below.
+          { cg: 'eqx-jw-near' },
+          { n: "She left it. She put her own hand on the parapet, a hand's width from his, and they stood like that with the town below them, near, the most exact distance in the world, and she understood for the first time that it wasn't a wall. It was a place. He'd been standing in it for her for two lives and calling it nothing." },
+          { cg: null }
         ] },
         { t: "(Close it.)", notes: 3, then: [
           { n: "She closed it. She put her hand on his, on the cold concrete, and he looked down at it, and then up at her, and his face went the third way, the one she'd only ever seen on this roof." },

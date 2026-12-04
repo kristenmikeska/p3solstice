@@ -73731,6 +73731,339 @@
    "destination": "",
    "outputs": [],
    "placement": "NOT cut: the file is a second drawing of her inn sheet (coffee milk, slippers, snow lantern), not a siege sheet; tools/equinox-trip.py SKIP"
+  },
+  {
+   "batch": 224,
+   "source": "Equinox/eqx-mark-audience.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "97acdf6db5b731693c8a58dd2a2e37af481e9639719d55430726f449f062399d",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-mark-audience.webp",
+   "outputs": [
+    "assets/femc/cg/eqx-mark-audience.webp"
+   ],
+   "placement": "Equinox art 44AN: links/mark.js rank 6 '6: the audience': on with Chenle's texts about the piano, off after Solar thinks about it (EQUINOX-TECH.md \"Art batch 224\"; Dec 4 2026)"
+  },
+  {
+   "batch": 224,
+   "source": "Equinox/eqx-hand-on-seam.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "1d01a283205787ab3a877016050dfdedc89140f9e22abdaf56f4a2cb5cebb972",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-hand-on-seam.webp",
+   "outputs": [
+    "assets/femc/cg/eqx-hand-on-seam.webp"
+   ],
+   "placement": "Equinox art 44AO: links/parents-runners.js rank 6, the hand-on-her-back branch: on at \"There it is\", off at the branch end (EQUINOX-TECH.md \"Art batch 224\"; Dec 4 2026)"
+  },
+  {
+   "batch": 224,
+   "source": "Equinox/eqx-jw-near.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "377068c884face394163f712cb58e264fa2c45a8c2e1bf826d772b305d12e54b",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-jw-near.webp",
+   "outputs": [
+    "assets/femc/cg/eqx-jw-near.webp"
+   ],
+   "placement": "Equinox art 44AW: links/jungwon.js rank 14 '14: near', the leave-it branch (a hand's width) (EQUINOX-TECH.md \"Art batch 224\"; Dec 4 2026)"
+  },
+  {
+   "batch": 224,
+   "source": "Equinox/eqx-bday-akihiko.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "ab8708a988bad0a4d13fc17657951dd5b98d35f189fe975cc674e28a156c6972",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-bday-akihiko.webp",
+   "outputs": [
+    "assets/femc/cg/eqx-bday-akihiko.webp"
+   ],
+   "placement": "Equinox art 42H: birthday.js Akihiko's late scene on the roof: on at the uncounted watch, off before the jacket (EQUINOX-TECH.md \"Art batch 224\"; Dec 4 2026)"
+  },
+  {
+   "batch": 224,
+   "source": "Equinox/eqx-bday-jihoon.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "259c08021f0ac0694ae2c1f19a8438913c4fd8ea856214bc72270bd9a4023097",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-bday-jihoon.webp",
+   "outputs": [
+    "assets/femc/cg/eqx-bday-jihoon.webp"
+   ],
+   "placement": "Equinox art 42I: birthday.js Jihoon's late scene on the back step: on at \"That's lighting\", off before the rain falls (EQUINOX-TECH.md \"Art batch 224\"; Dec 4 2026)"
+  },
+  {
+   "batch": 224,
+   "source": "Equinox/eqx-bday-minji.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "5124a1b3afa75881c9e52f0e03294e1e5183aec554d13bf2bc72832be6608a7b",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-bday-minji.webp",
+   "outputs": [
+    "assets/femc/cg/eqx-bday-minji.webp"
+   ],
+   "placement": "Equinox art 42J: birthday.js Minji's late scene on the roof: on as the red comes down, off before the choice (EQUINOX-TECH.md \"Art batch 224\"; Dec 4 2026)"
+  },
+  {
+   "batch": 224,
+   "source": "Equinox/eqx-three-mirrors.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "ad6f993721fd7bc040b2463d55737bcab4007f34b71520019efe305b1a5f6a1c",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-three-mirrors.webp",
+   "outputs": [
+    "assets/femc/cg/eqx-three-mirrors.webp"
+   ],
+   "placement": "Equinox art 41L: story-between-1.js boutique scene (three mothers): on through the try-ons, off before \"in the jeans\" (EQUINOX-TECH.md \"Art batch 224\"; Dec 4 2026)"
+  },
+  {
+   "batch": 224,
+   "source": "Equinox/eqx-in-between.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "77abcc75fd6d8ec622ede81e1e7b296fa5180e8c49c12699ceaa6e0df2263b2c",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-in-between.webp",
+   "outputs": [
+    "assets/femc/cg/eqx-in-between.webp"
+   ],
+   "placement": "Equinox art 39Q: links/minji.js rank 13 (already wired; was missing art) (EQUINOX-TECH.md \"Art batch 224\"; Dec 4 2026)"
+  },
+  {
+   "batch": 224,
+   "source": "Equinox/eqx-ninety-seconds.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "53bcf897c6849fc11f8e47a574552fca2b41c6c37a830989c35fcf60844171b5",
+   "status": "integrated",
+   "destination": "assets/femc/cg/eqx-ninety-seconds.webp",
+   "outputs": [
+    "assets/femc/cg/eqx-ninety-seconds.webp"
+   ],
+   "placement": "Equinox art 39R: links/minji.js rank 15 (already wired; was missing art) (EQUINOX-TECH.md \"Art batch 224\"; Dec 4 2026)"
+  },
+  {
+   "batch": 224,
+   "source": "Equinox/eqx-dorm-ken-room-redhour.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "65da2bbf03a3ed6dbe979f3d12c4ef31c4da2c3e8ed148386215cb05e69f96fa",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-dorm-ken-room-redhour.webp",
+   "outputs": [
+    "assets/femc/bg/eqx-dorm-ken-room-redhour.webp"
+   ],
+   "placement": "Equinox art 41M: story-between-4.js eqx-bt4-window place line (was iwatodaidorm-hallway); places-extra weather none (EQUINOX-TECH.md \"Art batch 224\"; Dec 4 2026)"
+  },
+  {
+   "batch": 224,
+   "source": "Equinox/eqx-guesthouse-darkroom.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "dc5b1648dcde159984eedfff4610f6734fd3d9dce4c3209d0171f3de71d88199",
+   "status": "integrated",
+   "destination": "assets/femc/bg/eqx-guesthouse-darkroom.webp",
+   "outputs": [
+    "assets/femc/bg/eqx-guesthouse-darkroom.webp"
+   ],
+   "placement": "Equinox art 39P: links/minji.js rank 13 darkroom place line (was kirijo-guesthouse-night); places-extra weather sealed (EQUINOX-TECH.md \"Art batch 224\"; Dec 4 2026)"
+  },
+  {
+   "batch": 224,
+   "source": "Equinox/eq-umb-jihoon-walk-b.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "039ed2d049ceaf75573159db871a10c4165fb7129fb22c6a6a376484a3ed0325",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/jihoon-walk-b-0..5.webp",
+   "outputs": [
+    "assets/femc/equinox/art/umbrella/jihoon-walk-b-0.webp",
+    "assets/femc/equinox/art/umbrella/jihoon-walk-b-1.webp",
+    "assets/femc/equinox/art/umbrella/jihoon-walk-b-2.webp",
+    "assets/femc/equinox/art/umbrella/jihoon-walk-b-3.webp",
+    "assets/femc/equinox/art/umbrella/jihoon-walk-b-4.webp",
+    "assets/femc/equinox/art/umbrella/jihoon-walk-b-5.webp",
+    "assets/femc/equinox/art/umbrella/index.js"
+   ],
+   "placement": "Equinox art 49E3: One umbrella pair sheet, cut by tools/equinox-umbrella.py; shown in the umbrella-walk demo (not in the game yet) (EQUINOX-TECH.md \"Art batch 224\"; Dec 4 2026)"
+  },
+  {
+   "batch": 224,
+   "source": "Equinox/eq-umb-jihoon-walk-c.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "b77bee6da748d170f955976a8666ae73cd4783aa9920946afadd62574497422e",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/jihoon-walk-c-0..5.webp",
+   "outputs": [
+    "assets/femc/equinox/art/umbrella/jihoon-walk-c-0.webp",
+    "assets/femc/equinox/art/umbrella/jihoon-walk-c-1.webp",
+    "assets/femc/equinox/art/umbrella/jihoon-walk-c-2.webp",
+    "assets/femc/equinox/art/umbrella/jihoon-walk-c-3.webp",
+    "assets/femc/equinox/art/umbrella/jihoon-walk-c-4.webp",
+    "assets/femc/equinox/art/umbrella/jihoon-walk-c-5.webp",
+    "assets/femc/equinox/art/umbrella/index.js"
+   ],
+   "placement": "Equinox art 49E4: One umbrella pair sheet, cut by tools/equinox-umbrella.py; shown in the umbrella-walk demo (not in the game yet) (EQUINOX-TECH.md \"Art batch 224\"; Dec 4 2026)"
+  },
+  {
+   "batch": 224,
+   "source": "Equinox/eq-umb-jihoon-stand.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "633fd61490aad3416118e5e62b441bcff06e3831aa0f17e29f358e3418941671",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/jihoon-stand-0..5.webp",
+   "outputs": [
+    "assets/femc/equinox/art/umbrella/jihoon-stand-0.webp",
+    "assets/femc/equinox/art/umbrella/jihoon-stand-1.webp",
+    "assets/femc/equinox/art/umbrella/jihoon-stand-2.webp",
+    "assets/femc/equinox/art/umbrella/jihoon-stand-3.webp",
+    "assets/femc/equinox/art/umbrella/jihoon-stand-4.webp",
+    "assets/femc/equinox/art/umbrella/jihoon-stand-5.webp",
+    "assets/femc/equinox/art/umbrella/index.js"
+   ],
+   "placement": "Equinox art 49E5: One umbrella pair sheet, cut by tools/equinox-umbrella.py; shown in the umbrella-walk demo (not in the game yet) (EQUINOX-TECH.md \"Art batch 224\"; Dec 4 2026)"
+  },
+  {
+   "batch": 224,
+   "source": "Equinox/eq-umb-jihoon-gust.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "12ab258559bd9e3da3eddd55af1742ed0d548bf57f1b7290e9172fd8e89603fa",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/jihoon-gust-0..5.webp",
+   "outputs": [
+    "assets/femc/equinox/art/umbrella/jihoon-gust-0.webp",
+    "assets/femc/equinox/art/umbrella/jihoon-gust-1.webp",
+    "assets/femc/equinox/art/umbrella/jihoon-gust-2.webp",
+    "assets/femc/equinox/art/umbrella/jihoon-gust-3.webp",
+    "assets/femc/equinox/art/umbrella/jihoon-gust-4.webp",
+    "assets/femc/equinox/art/umbrella/jihoon-gust-5.webp",
+    "assets/femc/equinox/art/umbrella/index.js"
+   ],
+   "placement": "Equinox art 49E6: One umbrella pair sheet, cut by tools/equinox-umbrella.py; shown in the umbrella-walk demo (not in the game yet) (EQUINOX-TECH.md \"Art batch 224\"; Dec 4 2026)"
+  },
+  {
+   "batch": 224,
+   "source": "Equinox/eq-umb-jihoon-splash.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "5e0f7c4152643712dfb5dfe9ae8e37af597426b317673db2a6507794252db844",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/jihoon-splash-0..5.webp",
+   "outputs": [
+    "assets/femc/equinox/art/umbrella/jihoon-splash-0.webp",
+    "assets/femc/equinox/art/umbrella/jihoon-splash-1.webp",
+    "assets/femc/equinox/art/umbrella/jihoon-splash-2.webp",
+    "assets/femc/equinox/art/umbrella/jihoon-splash-3.webp",
+    "assets/femc/equinox/art/umbrella/jihoon-splash-4.webp",
+    "assets/femc/equinox/art/umbrella/jihoon-splash-5.webp",
+    "assets/femc/equinox/art/umbrella/index.js"
+   ],
+   "placement": "Equinox art 49E7: One umbrella pair sheet, cut by tools/equinox-umbrella.py; shown in the umbrella-walk demo (not in the game yet) (EQUINOX-TECH.md \"Art batch 224\"; Dec 4 2026)"
+  },
+  {
+   "batch": 224,
+   "source": "Equinox/eq-umb-minji-splash.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "3b02bf5ae0aec156637dfcabfe2b3124b0c24cbaa79cef9fe349c4f2680d7c7e",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/minji-splash-0..5.webp",
+   "outputs": [
+    "assets/femc/equinox/art/umbrella/minji-splash-0.webp",
+    "assets/femc/equinox/art/umbrella/minji-splash-1.webp",
+    "assets/femc/equinox/art/umbrella/minji-splash-2.webp",
+    "assets/femc/equinox/art/umbrella/minji-splash-3.webp",
+    "assets/femc/equinox/art/umbrella/minji-splash-4.webp",
+    "assets/femc/equinox/art/umbrella/minji-splash-5.webp",
+    "assets/femc/equinox/art/umbrella/index.js"
+   ],
+   "placement": "Equinox art 49D7: One umbrella pair sheet, cut by tools/equinox-umbrella.py; shown in the umbrella-walk demo (not in the game yet) (EQUINOX-TECH.md \"Art batch 224\"; Dec 4 2026)"
+  },
+  {
+   "batch": 224,
+   "source": "Equinox/eq-umb-minji-door.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "25ad0aab1c20c5414dc0b980c5aed3889357443abfda7b0bc21a378369a59e3b",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/minji-door-0..5.webp",
+   "outputs": [
+    "assets/femc/equinox/art/umbrella/minji-door-0.webp",
+    "assets/femc/equinox/art/umbrella/minji-door-1.webp",
+    "assets/femc/equinox/art/umbrella/minji-door-2.webp",
+    "assets/femc/equinox/art/umbrella/minji-door-3.webp",
+    "assets/femc/equinox/art/umbrella/minji-door-4.webp",
+    "assets/femc/equinox/art/umbrella/minji-door-5.webp",
+    "assets/femc/equinox/art/umbrella/index.js"
+   ],
+   "placement": "Equinox art 49D8: One umbrella pair sheet, cut by tools/equinox-umbrella.py; shown in the umbrella-walk demo (not in the game yet) (EQUINOX-TECH.md \"Art batch 224\"; Dec 4 2026)"
+  },
+  {
+   "batch": 224,
+   "source": "Equinox/eq-umb-jungwon-door.png",
+   "size": [
+    1619,
+    971
+   ],
+   "sha256": "96c26a928ba5accf361a00b3a020aaec4faec7c1c8f4aca16619fde602cd3176",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/umbrella/jungwon-door-0..5.webp",
+   "outputs": [
+    "assets/femc/equinox/art/umbrella/jungwon-door-0.webp",
+    "assets/femc/equinox/art/umbrella/jungwon-door-1.webp",
+    "assets/femc/equinox/art/umbrella/jungwon-door-2.webp",
+    "assets/femc/equinox/art/umbrella/jungwon-door-3.webp",
+    "assets/femc/equinox/art/umbrella/jungwon-door-4.webp",
+    "assets/femc/equinox/art/umbrella/jungwon-door-5.webp",
+    "assets/femc/equinox/art/umbrella/index.js"
+   ],
+   "placement": "Equinox art 49C8: One umbrella pair sheet, cut by tools/equinox-umbrella.py; shown in the umbrella-walk demo (not in the game yet) (EQUINOX-TECH.md \"Art batch 224\"; Dec 4 2026)"
   }
  ],
  "batch1Validation": {
@@ -75420,5 +75753,15 @@
    "jsc on every JS touched; tools/femc-check-scenes.py OK"
   ],
   "notes": "eq-trip-snow-yunjin-siege.png is a second drawing of Yunjin's inn sheet, not the siege: not cut (equinox-trip.py SKIP); 56D-YUN3 put back on the art list. The six wrong photos are prepared only (album not built)."
+ },
+ "batch224Validation": {
+  "date": "2026-12-04",
+  "sources": 19,
+  "checks": [
+   "contact sheets of every CG/background and umbrella sheet beside each pair's first walk",
+   "umbrella ROW_EVEN: bottom rows of Jungwon door, Minji door, Jihoon splash shrunk 8-14% to match the top row",
+   "jsc on every JS touched; tools/femc-check-scenes.py OK"
+  ],
+  "notes": "Album (eqx-*-wrong) built the same day: assets/femc/equinox/album.js; breakfast wrong-2 held behind ALLOW_KOROMARU_SMILE=false."
  }
 }

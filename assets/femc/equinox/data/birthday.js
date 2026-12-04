@@ -54,8 +54,9 @@
    for the hour; Akihiko and Minji on the roof; Jihoon on the back step; Shinjiro in the kitchen).
    Art: the two backgrounds are in (art batch 202, Nov 28: eqx-dorm-livingroom-birthday, eqx-dorm-back-step-rain; were stand-ins
    iwatodaidorm-livingroom-birthday / iwatodaidorm-front-night); CGs in (art batch 203, Nov 28): eqx-bday-surprise, eqx-bday-oka-box,
-   eqx-bday-haechan, eqx-bday-jungwon ({ cg } / { cg: null } pairs at their comments); still wanted (comments at the lines):
-   // CG: eqx-bday-haechan-friend, eqx-bday-akihiko, eqx-bday-jihoon, eqx-bday-minji, eqx-bday-shinjiro. */
+   eqx-bday-haechan, eqx-bday-jungwon ({ cg } / { cg: null } pairs at their comments); in (art batch 224, Dec 4, same pairs):
+   eqx-bday-akihiko, eqx-bday-jihoon, eqx-bday-minji; still wanted (comments at the lines):
+   // CG: eqx-bday-haechan-friend, eqx-bday-shinjiro. */
 {
   // Who she's closest to in romance terms (story-act3.js's lists and helper): the romance route, or a kiss flag this year.
   const KISS = {
@@ -245,11 +246,13 @@
     { n: "He didn't take it out." },
     { n: "The red came down over the town like a lid. The river went still and black and then the color of a bitten lip, and every lit window went out at once, and the thin rain stopped where it was and hung over the roof in a fine red haze, like breath on cold glass, and Akihiko Sanada, who had timed every Dark Hour since April to the second and written every one of them on a strip of white tape, stood at the rail with her wrapped hand in both of his and did not start the watch." },
     { flag: 'eqx-bday-aki-uncounted' },
-    // CG: eqx-bday-akihiko — the dorm roof in the red hour, fine rain hanging still in the air like a red mist, a silver-haired young man at the rail holding a girl's red-wrapped hand in both of his, a stopwatch's yellow edge just visible in his jacket pocket, unstarted.
+    // CG: eqx-bday-akihiko (in, art batch 224, Dec 4) — the dorm roof in the red hour, fine rain hanging still in the air like a red mist, a silver-haired young man at the rail holding a girl's red-wrapped hand in both of his, a stopwatch's yellow edge just visible in his jacket pocket, unstarted.
+    { cg: 'eqx-bday-akihiko' },
     { s: 'solar', f: 'surprised', t: "Aki. The watch." },
     { s: 'akihiko', f: 'neutral', t: "I know." },
     { s: 'akihiko', f: 'serious', t: "It's two nights before the moon and it's going to be longer than last night and I don't want to know by how much. Not tonight. Tonight I want to not know something with you." },
     { n: "Then he kissed her. Not the way he did things, all at once and flat out, the way he ran. Slowly, as if for once he had the whole hour and meant to use the whole of it. Her back against the wet rail and the hung rain all round them, and his hand at the back of her head so the metal wouldn't be cold against it, and her wrapped hand caught against his chest where she could feel his heart going, fast, very fast, and she thought of the night he'd checked her pulse and said he wasn't saying why, and nearly laughed into his mouth, and he felt her nearly laugh, and did, a little, and kissed her again." },
+    { cg: null },
     { n: "His jacket ended up round her shoulders. His mouth on her neck, his breath warm in the cold red air, the low sound he made when her free hand slid under his shirt and flattened on his back, and then, a long time later, his forehead against hers and both of them breathing like they'd run the bridge." },
     { choose: [
       { t: "How long was that?", then: [
@@ -294,10 +297,12 @@
     { n: "At midnight the bulb went out, and the red came down, and the string of rain coming off the tin in front of them stopped in the air, a whole curtain of drops hung there a foot from their faces, red, still, like beads on a wire, and the yard behind it went the color of a held breath." },
     { n: "Jihoon put a finger out, very slowly, and didn't touch one. He took the finger back. He looked at her instead, in the red, and his face did something she'd only seen it do in the dark." },
     { s: 'jihoon', f: 'neutral', t: "Okay. *That's* lighting." },
-    // CG: eqx-bday-jihoon — a narrow back step under a tin overhang in the red hour, a curtain of rain hanging motionless in front of a boy in a hood and a girl, her face in his hands, a photo booth strip on the step beside them.
+    // CG: eqx-bday-jihoon (in, art batch 224, Dec 4) — a narrow back step under a tin overhang in the red hour, a curtain of rain hanging motionless in front of a boy in a hood and a girl, her face in his hands, a photo booth strip on the step beside them.
+    { cg: 'eqx-bday-jihoon' },
     { n: "He kissed her with his hands on either side of her face, the way you'd hold something you'd won from a machine on the fiftieth go and still didn't believe was yours, and she pulled him in by the front of his hoodie, and the step was too narrow for anything and they managed anyway, her knee over his, his back against the door, his mouth on her jaw, her neck, the little hitch in his breath when her cold hand went under his hood to the warm back of his neck. He laughed once against her throat, low, as if somebody had told him a joke he wasn't allowed to repeat. She didn't ask what it was. She knew. It was them." },
     { flag: 'eqx-bday-jihoon-step' },
     { n: "Later, with the hour still hanging, he said into her hair that he knew exactly where everybody was, that was his whole problem, he always knew, and right now Jungwon was asleep at the guesthouse with his alarm set for six, and he hated that he knew it, and he wasn't going to stop knowing it, and he wasn't going to stop being here either, and he didn't know what that made him. She didn't tell him. He didn't want her to. He wanted her to stay exactly where she was, and he didn't say that either, and she felt him not say it." },
+    { cg: null },
     { n: "When the rain fell, all of it at once, the hour landing on the yard like applause, he was over the back wall in two moves, hood up, and on the far side he said *happy birthday* through the bricks, too loud, and then *shh*, to himself, and went." }
   ];
 
@@ -320,9 +325,11 @@
     { s: 'minji', f: 'flustered', t: "Don't. Don't say anything. It's an hour. It's one hour. It's your birthday. I'm keeping this one in my head." },
     { s: 'minji', f: 'flustered', t: "If I'm bad at it you have to tell me what it looked like after. That's the deal." },
     { n: "The red came down. The rain stopped in the air over the roof and hung there, fine as mist, every drop held in the red like a breath on glass, and the town went dark, and Minji, with nothing in front of her face for the first time since April, looked at her. Just looked. The way she looked at the little screen when she was deciding which frame was the one." },
-    // CG: eqx-bday-minji — the dorm roof in the red hour, fine rain hanging still in the air, a girl with a capped silver camera hanging against her chest holding another girl's face in both hands, both of them very close, the dead town red behind them.
+    // CG: eqx-bday-minji (in, art batch 224, Dec 4) — the dorm roof in the red hour, fine rain hanging still in the air, a girl with a capped silver camera hanging against her chest holding another girl's face in both hands, both of them very close, the dead town red behind them.
+    { cg: 'eqx-bday-minji' },
     { n: "She put her hands on Solar's face. Cold from the camera, from the rail, and she said *hold still* the way she always said it, and Solar held still, and Minji kissed her, carefully, then not carefully, as if she were trying to get every frame of it with nothing to get it with. Her fingers slid into Solar's hair. Solar's hands found her waist under the jacket, warm through her shirt, and pulled her in, and Minji made a small breathless sound and laughed against her mouth and said *that's illegal*, and didn't stop." },
     { n: "They ended up on the wet gravel against the stairwell wall in Minji's jacket, Minji's head on her shoulder, the hung rain over them, red, and Minji talking very low about what she'd have shot if she'd been shooting: the drop by Solar's ear that caught the red, the shape their breath made, Solar's hand on her knee, which she said would have been a close-up, the whole frame, nothing else in it." },
+    { cg: null },
     { choose: [
       { t: "It looked like that. Exactly like that.", then: [
         { s: 'minji', f: 'happy', t: "...Okay. Then I got it. I got it without the camera. That's so stupid. I'm so happy." }

@@ -53,7 +53,7 @@
    New flags (Nov 26; nothing outside this file reads them): eqx-minji-film, eqx-minji-frame1-her | -you | -both,
    eqx-minji-37-burned | -37-mitsuru | -37-kept, eqx-minji-between-kept | -between-given, eqx-minji-scout-her | -scout-hers,
    eqx-minji-roll-solar | -roll-minji | -roll-left. No tallies.
-   New art (comments in place): BG eqx-guesthouse-linen-cupboard, eqx-guesthouse-darkroom (stand-in kirijo-guesthouse-night);
+   New art (comments in place): BG eqx-guesthouse-linen-cupboard, eqx-guesthouse-darkroom (in, art batch 224);
    BG paulownia-photo-counter reused from danielle.js; CG eqx-thirty-seven, eqx-in-between, eqx-ninety-seconds.
    [INVENTED] (Nov 26): the one-hour photo man (danielle.js) sells Minji a secondhand film camera for ¥3,000 with three rolls
    (colour, black-and-white, colour; the last colour film he has); the linen cupboard under the guesthouse stairs is the
@@ -1553,8 +1553,8 @@
         ] }
       ] },
 
-      { place: 'Kirijo Guesthouse · Darkroom', time: 'Night', bg: 'kirijo-guesthouse-night', music: 'night', soft: true },
-      // BG: eqx-guesthouse-darkroom — a tiny old tiled bathroom in a company guesthouse made into a darkroom, black bin bags taped over the window, three developing trays in a deep tub, a washing line of pegged black-and-white prints over it, an old enlarger on a board across the sink, everything lit deep red by one safelight.
+      { place: 'Kirijo Guesthouse · Darkroom', time: 'Night', bg: 'eqx-guesthouse-darkroom', music: 'night', soft: true },
+      // BG: eqx-guesthouse-darkroom (in, art batch 224, Dec 4) — a tiny old tiled bathroom in a company guesthouse made into a darkroom, black bin bags taped over the window, three developing trays in a deep tub, a washing line of pegged black-and-white prints over it, an old enlarger on a board across the sink, everything lit deep red by one safelight.
       { n: "There was a bathroom on the guesthouse's ground floor that nobody used, at the back past the kitchen, old and tiled and freezing, with a deep square tub you'd have to climb into and a window that looked onto the bins. Minji had taped three black bin bags over the window, edge to edge, and laid a board across the sink for the enlarger, and set three trays in the bottom of the tub, and strung the washing line from the shower rail to a hook on the door, and then she'd turned off the light and turned on the safelight, and the whole room went red." },
       { n: "Solar stopped in the doorway." },
       { n: "It was the color. Not a bulb's red, not a sign's. The deep clotted red of midnight, the color the town had gone every night since April at twelve; the color of the coffins' streets and the Well and the field and the moon in December. Her body knew it before she did. Her shoulders went up. The back of her neck went cold. Her hand went to the doorframe and held on." },
@@ -1574,7 +1574,7 @@
       { n: "She went in with the tongs so fast the chemical slopped over the side of the tray onto the white enamel, and took the print by its corner, and pulled it out, mid-change, dripping, and slapped it into the stop bath and held it under with the tongs and her whole careful hand, as if it might get up. The sour smell went up between them. The red light didn't flicker. It didn't have to. It was a red she'd picked." },
       { n: "She held it there for a count of thirty, her lips moving. Then she lifted it out into the fixer, slowly, and rocked it, and they looked." },
       { n: "It was pale. Underdeveloped, gray and soft, a ghost of a print. Solar on the stairs. Her own mouth, nearly; and not. Half of it hers and half of it the other one's, caught in the middle of going, the smile stopped halfway up her face like a door stopped halfway open. The eyes caught between half shut and opening. Neither of them. Both. Not her, and not the kept girl, and not not-there. Something in between." },
-      // CG: eqx-in-between — a tiny tiled bathroom darkroom lit deep red by a safelight, a girl kneeling at a bathtub lifting a pale half-developed black-and-white photo of another girl's face out of a tray with tongs, a line of pegged prints dripping over the tub, the second girl kneeling beside her, both staring at the print.
+      // CG: eqx-in-between (in, art batch 224, Dec 4) — a tiny tiled bathroom darkroom lit deep red by a safelight, a girl kneeling at a bathtub lifting a pale half-developed black-and-white photo of another girl's face out of a tray with tongs, a line of pegged prints dripping over the tub, the second girl kneeling beside her, both staring at the print.
       { cg: 'eqx-in-between' },
       { s: 'minji', f: 'sad', t: "...There. That's it. That's the one." },
       { s: 'minji', f: 'serious', t: "The in-between. Frame fourteen thousand two hundred and five and two-oh-six. You, and then not you. I looked for this for three hours in April. I said there isn't one. I checked. I said there's just the cut." },
@@ -1715,7 +1715,7 @@
       { n: "Solar sat. And it did it." },
       { n: "The sun came in under the edge of the world sideways off the bay and caught on every small wave at once, all of them, the whole sea from the wall to the bridge, and the water went from blue to hammered metal in a breath, shivering, held, like something that had been waiting all year to be told it could stop and had been told it didn't have to." },
       { n: "Minji didn't lift the camera. Solar watched her not lift it. Her careful hands stayed flat on top of it the whole time, and her face, in the light off the water, was lit from underneath like somebody leaning over something bright; and she watched it, all of it, the whole ninety seconds, with nothing between her and it at all." },
-      // CG: eqx-ninety-seconds — two girls sitting on a sea wall in late-winter sun, the whole bay in front of them turned to shimmering hammered metal by low sideways light, one girl with an old film camera hanging unlifted on her chest and both hands resting flat on it, watching the water, her face lit from below.
+      // CG: eqx-ninety-seconds (in, art batch 224, Dec 4) — two girls sitting on a sea wall in late-winter sun, the whole bay in front of them turned to shimmering hammered metal by low sideways light, one girl with an old film camera hanging unlifted on her chest and both hands resting flat on it, watching the water, her face lit from below.
       { cg: 'eqx-ninety-seconds' },
       { n: "It finished. The sea went back to being blue. Minji breathed out." },
       { s: 'minji', f: 'neutral', t: "...I got it." },

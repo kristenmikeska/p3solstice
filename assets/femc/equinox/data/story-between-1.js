@@ -14,7 +14,7 @@
    Hour figures follow the acts: 60:33 (4/29) creeping to 61:04 (5/27), a little over a second a night (60:46 5/11, 60:48 5/13, 60:53 5/18, 60:56 5/20); 66:31 (9/10) to 67:12 (9/22).
    Speakers: the parents by their couple-link member ids (as story-act3.js); the three Kirijo men, the bathhouse attendant and the
    new night manager speak in narration only.
-   Art: `// BG:` / `// CG:` comments mark what's wanted; art batch 205 (Nov 29) brought in every one but eqx-three-mirrors. */
+   Art: `// BG:` / `// CG:` comments mark what's wanted; art batch 205 (Nov 29) brought in every one but eqx-three-mirrors (in, art batch 224, Dec 4). */
 {
   // Nov 27 (continuity pass): romance lines play on the romance route OR once she has kissed him this year (the same
   // kiss flags story-act3.js reads), since the links' route choices come months after these dates.
@@ -596,8 +596,10 @@
     { s: 'solji-runners', f: 'neutral', t: "She can be pretty and warm." },
     { s: 'kim-mom', f: 'neutral', t: "She can be *warm*. Pretty is her own business." },
     { n: "Solar tried them all on. She had to; there was no world in which she didn't. She went into the little fitting room behind the curtain three times and came out three times and stood in front of the three-panel mirror, and three mothers sat on the little velvet bench behind her in a row and looked at her, and in the mirror she could see all of them at once, herself from three sides and them behind her, three faces in three panels, one in each." },
+    // CG: eqx-three-mirrors (in, art batch 224, Dec 4; on through the yukata, off before the jeans) — Solar in a dark rabbit-print yukata in front of a tall three-panel fitting-room mirror, three women seated on a velvet bench behind her reflected one in each panel, each looking at her differently.
+    { cg: 'eqx-three-mirrors' },
     { n: "In the blue dress Solji's face did something soft and pleased and a bit sad, the face of a woman seeing a photo she'd always meant to take. In the yukata, Miseon stood up from the bench without meaning to, and came behind her, and retied the obi, which was perfectly tied already, with small quick hands, not looking at Solar's face in the mirror at all, only at the knot. And in the jeans and the gray sweater, Mrs. Kim looked at her for a long time with her mouth pressed flat and then said, roughly, *there she is*, and looked at her handbag." },
-    // CG: eqx-three-mirrors — Solar in a dark rabbit-print yukata in front of a tall three-panel fitting-room mirror, three women seated on a velvet bench behind her reflected one in each panel, each looking at her differently.
+    { cg: null },
     { n: "She stood in the jeans in front of the mirror with all three of them in it, one in each panel behind her, and for one breath she was so happy it hurt, low in her stomach, like hunger." },
     { n: "Then it went wrong, very slightly, the way things here did." },
     { n: "It was only a second. Less. She was looking at the three of them in the glass, and they were looking at her, and then, in the mirror, all three of them weren't. All three, at once, had turned their heads, very slightly, toward the shop's door, the way you turn when someone says your name across a room. In the mirror. Only in the mirror." },

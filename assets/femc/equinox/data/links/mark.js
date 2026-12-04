@@ -953,8 +953,10 @@
         { from: 'chenle', t: "its marks isnt it" }
       ], contact: 'chenle' },
       { flag: 'eqx-floor-mark' },
-      // CG: eqx-mark-audience — the bottom of a deep well in falling snow lit deep red, an old upright piano with painted seagulls at the end of an aisle, rows and rows of open, empty black coffins turned to face it like a recital audience, its bench pushed far back from the keys.
+      // CG: eqx-mark-audience (in, art batch 224, Dec 4) — the bottom of a deep well in falling snow lit deep red, an old upright piano with painted seagulls at the end of an aisle, rows and rows of open, empty black coffins turned to face it like a recital audience, its bench pushed far back from the keys.
+      { cg: 'eqx-mark-audience' },
       { n: "She sat on the couch in the red with the phone in her lap and its screen the color of something left out too long, and thought about a piano at the bottom of the Well in the snow, with an audience that had come a long way and sat down and was waiting, very politely, with the lids of their seats open, for the one person who could finish the song to come and do it. Because it would be rude not to. Because they'd asked so nicely." },
+      { cg: null },
       { n: "She thought about Mark on the guesthouse stairs in the red with Jungwon holding his sleeve. Not going. For the first time in his life, somebody asking him so nicely, and him sitting still." },
       { choose: [
         { t: "(Text him: Stay on the stairs till it's over.)", notes: 3, flag: 'eqx-mark-floor-stairs', then: [

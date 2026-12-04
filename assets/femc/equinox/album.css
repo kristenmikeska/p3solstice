@@ -1,0 +1,37 @@
+/* Persona 3: Equinox · the album: photos that develop wrong (Dec 4 2026). Behaviour and rules: equinox/album.js.
+   Loaded only by femc-equinox-game.html. Equinox palette only (near-black, oxblood, blood red, bone). */
+
+/* An album tile, the first time it's shown changed: the painted version sits exactly over the original (same frame) and
+   fades in slowly. It follows the tile's own hover zoom (game.css .g-al-tile img). */
+.g-al-tile img.eqx-alw { z-index: 0; opacity: 0; pointer-events: none; transition: opacity 7s 1.2s ease-in, transform .45s cubic-bezier(.2, .8, .2, 1); }
+.g-al-tile img.eqx-alw.on { opacity: 1; }
+
+/* The viewer: the overlay picture is placed on the engine's picture by album.js (left / top / width / height) and carries
+   the same zoom-in classes, so both move together. */
+.g-av-stage .eqx-alw-v { position: absolute; margin: 0; max-width: none; max-height: none; object-fit: contain; box-shadow: none !important;
+  opacity: 0; pointer-events: none; user-select: none; -webkit-user-drag: none; transition: opacity 7s ease-in; }
+.g-av-stage .eqx-alw-v.in { animation: g-av-zoom 1.5s cubic-bezier(.16, .84, .24, 1) both; }
+.g-av-stage .eqx-alw-v.in.from-r { animation-name: g-av-zoom-r; }
+.g-av-stage .eqx-alw-v.in.from-l { animation-name: g-av-zoom-l; }
+.g-av.eqx-alw-on .eqx-alw-v { opacity: 1; }
+.g-av .eqx-alw-v.now { transition: opacity 1.2s ease; }
+/* "As it was": the original comes back while it's pressed on. */
+.g-av.eqx-alw-on.eqx-was .eqx-alw-v { opacity: 0; transition: opacity 1.2s ease; }
+
+/* The caption's one quiet line and the button. */
+.g-av-cap .eqx-alw-note { display: block; margin-top: 6px; color: var(--eq-red2, #ff5a5f); font: italic 600 14px/1.35 var(--body, inherit);
+  opacity: 0; animation: eqx-alw-in 1.6s .2s ease forwards; }
+.g-av-cap .eqx-alw-was { display: inline-block; margin-top: 8px; padding: 3px 12px 2px 9px; border: 0; background: var(--eq-bone, #f6efe9); color: var(--eq-deep, #120406);
+  font: italic 900 12px/1.3 var(--cond, inherit); letter-spacing: .08em; text-transform: uppercase; cursor: pointer;
+  clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%); opacity: 0; animation: eqx-alw-in 1s .9s ease forwards; }
+.g-av-cap .eqx-alw-was:is(:hover, :focus-visible) { outline: none; background: var(--eq-red, #d7102c); color: var(--eq-bone, #f6efe9); }
+.g-av-cap .eqx-alw-was[aria-pressed="true"] { background: var(--eq-crim, #8f0b1f); color: var(--eq-bone, #f6efe9); }
+@keyframes eqx-alw-in { to { opacity: 1; } }
+
+/* Reduced motion / the Performance setting: album.js shows the changed picture at once; nothing fades here either. */
+:root.eqx-still :is(.g-al-tile img.eqx-alw, .g-av-stage .eqx-alw-v, .g-av-cap .eqx-alw-note, .g-av-cap .eqx-alw-was) { transition: none !important; animation: none !important; }
+:root.eqx-still .g-av-cap :is(.eqx-alw-note, .eqx-alw-was) { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .g-al-tile img.eqx-alw, .g-av-stage .eqx-alw-v, .g-av-cap .eqx-alw-note, .g-av-cap .eqx-alw-was { transition: none !important; animation: none !important; }
+  .g-av-cap :is(.eqx-alw-note, .eqx-alw-was) { opacity: 1; }
+}

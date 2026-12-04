@@ -27,8 +27,8 @@
    empty seat on the rail, the rail warm; Mrs. Oka waving up at the dorm roof from the corner at the bottom of its street before anyone looked; Minji's video
    letters home with a hum under them and two knocks at the end; a white-lit second-floor window at Gekkoukan in the red with
    Hanlim's five-minute chime. No new speakers; Nozomi stays narration only.
-   Art: the station steps in the rain and both CGs are in (art batch 205, Nov 29). Still wanted: // BG: dorm-ken-room-redhour
-   (stand-in iwatodaidorm-hallway; comment at the line). */
+   Art: the station steps in the rain and both CGs are in (art batch 205, Nov 29); Ken's room in the red hour
+   (eqx-dorm-ken-room-redhour, was the stand-in iwatodaidorm-hallway) in art batch 224 (Dec 4). */
 {
   // Nov 27 (continuity pass): romance lines play on the romance route OR once she has kissed him this year (the same
   // kiss flags story-act3.js reads), since the links' route choices come months after these dates.
@@ -58,8 +58,8 @@
     { n: "Then, upstairs, Koromaru whined." },
     { n: "Not a bark. Koromaru didn't bark in the red; he'd learned that in April with the rest of them. A low thin sound, through a closed door, pitched so high it was nearly a whistle, the sound a dog makes when it wants to be let in somewhere and knows it isn't allowed. It went on, and on, and didn't stop for breath." },
     { s: 'shinjiro', f: 'serious', t: "...That's Ken's door." },
-    { place: 'Iwatodai Dorm · Ken\'s Room', time: 'The Dark Hour', bg: 'iwatodaidorm-hallway', music: 'eerie' },
-    // BG: dorm-ken-room-redhour — a small, tidy boy's dorm room at midnight lit red through a half-open window, a desk with a Featherman figure and folded homework, a narrow bed with the covers thrown back, rain hanging motionless in the air outside the glass like beads on threads.
+    { place: 'Iwatodai Dorm · Ken\'s Room', time: 'The Dark Hour', bg: 'eqx-dorm-ken-room-redhour', music: 'eerie' },
+    // BG: eqx-dorm-ken-room-redhour (in, art batch 224, Dec 4) — a small, tidy boy's dorm room at midnight lit red through a half-open window, a desk with a Featherman figure and folded homework, a narrow bed with the covers thrown back, rain hanging motionless in the air outside the glass like beads on threads.
     { dark: true },
     { n: "Koromaru was outside it, in the hall, on his belly, with his nose to the gap under the door and his whole body trembling. He'd left the front door. He never left the front door; he'd lain across the bottom of it every night since April, and before that, the whole of last year, across Ken's feet. And Ken's door was closed against him, which Ken had never once done, and the dog was on the wrong side of it, and when Shinjiro put his hand on the handle Koromaru stood up and pressed himself against the backs of Shinjiro's legs so hard he nearly knocked him over." },
     { n: "Shinjiro opened the door. Nobody had knocked. It wasn't that kind of door." },

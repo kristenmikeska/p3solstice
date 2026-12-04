@@ -189,4 +189,11 @@
   /* Art batch 214 (Nov 30, section 55): Bookworms' back room (jobs-eerie-a.js jb-bw-2, and its red twin in jb-bw-4) has no
      window: no weather in it. */
   add('sealed', 'eqx-bookworms-backroom');
+  /* Art batch 224 (Dec 4): Minji's darkroom (minji.js rank 13) has its one window taped over with bin bags: no weather in it.
+     Ken's room in the red hour (story-between-4.js eqx-bt4-window) is the Dark Hour, painted red: no town weather. The CGs
+     that sit off-centre on narrow screens: */
+  add('sealed', 'eqx-guesthouse-darkroom');
+  add('none', 'eqx-dorm-ken-room-redhour');
+  Object.assign(P.cgFocus, { 'eqx-hand-on-seam': '70% 45%', 'eqx-in-between': '68% 45%', 'eqx-bday-jihoon': '40% 45%',
+    'eqx-three-mirrors': '42% 45%' });
 })();

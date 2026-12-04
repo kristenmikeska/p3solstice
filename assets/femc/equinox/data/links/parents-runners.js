@@ -938,8 +938,10 @@
           { n: "Her mother went rigid. All of her, at once, away from the hand, and a sound came out of her through her teeth, high and thin. Solar didn't move. She didn't press and she didn't lift. She kept her hand exactly where it was, flat and still and warm, and breathed, and waited, the way you wait with your hand on a horse." },
           { n: "One breath. Two. On the third her mother's shoulders came down. A little. Then a little more. Her eyes were shut." },
           { s: 'solji-runners', f: 'sad', t: "...There. There it is. It's you. It's just you." },
-          // CG: eqx-hand-on-seam — a young woman's hand laid flat on the back of her mother's bright yellow wool coat on the rim of a gold-lit mall fountain at Christmas, the mother's eyes shut, poinsettias along the rim, a man in a gray coat out of focus at a shop window behind them.
-          { n: "Solar kept it there until her mother said she could take it away. It was a long time. Over at the shoe shop, her father had his forehead against the glass." }
+          // CG: eqx-hand-on-seam (in, art batch 224, Dec 4) — a young woman's hand laid flat on the back of her mother's bright yellow wool coat on the rim of a gold-lit mall fountain at Christmas, the mother's eyes shut, poinsettias along the rim, a man in a gray coat out of focus at a shop window behind them.
+          { cg: 'eqx-hand-on-seam' },
+          { n: "Solar kept it there until her mother said she could take it away. It was a long time. Over at the shoe shop, her father had his forehead against the glass." },
+          { cg: null }
         ] },
         { t: "(Take her hand instead. Hold that.)", notes: 2, flag: 'eqx-solji-back-hand', then: [
           { n: "She took her mother's hand, the left one, with the rings on it, and held it on the stone between them. Her mother looked down at the two hands for a long time." },
