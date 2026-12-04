@@ -14,13 +14,14 @@
    the snow-hut pick +2 and +1 more when dating them). The yukata as an earned Wardrobe outfit is for the wardrobe revamp
    (Kat, Dec 2): not built here. The guest book is one rare beat only (Kat, Dec 2).
    Art in use: every inn background (bath-corridor, genkan-red for the rare, the lantern path, the hut, the front desk…), the walk
-   sheets, CGs hut-haechan and hut-jungwon. Placeholders until cut (the real file replaces each by itself, trips.js "Art"):
-     hut-minji / hut-friends     -> no CG (the demo's standing portrait)
-     pingpong, coffeemilk        -> no CG (the drawn table and the line)
-     slippers, soaked (rare)     -> no CG (the drawn rack and slippers)
-     guestbook (rare)            -> the drawn guest-book page (UI1 not cut yet either)
-     fx-wetprints (rare)         -> the demo's drawn steaming prints
-     the paddles / slippers props, the title card, the planner badges -> the demo's drawn pieces / none
+   sheets, CGs hut-haechan, hut-jungwon and (art batch 223b, Dec 4) hut-minji, hut-jihoon, coffeemilk, slippers, soaked and
+   guestbook; the title card and the planner badges; the paddles and ball (pong: her red paddle, the opponent's black one on
+   their face, the ball squashed on a smash), everyone's slippers in the rack (slippers cells in OWN's order; MORE people keep
+   the drawn pair) and Solar's soaked pair on the rare night (innkit cell 6), the wet prints (fx-wetprints cells 1-2 per step),
+   snow lanterns lit along the lantern path (fx-snowlantern, flickering cells 3-4), the guest-book page behind the names (ui-
+   guestbook). Jihoon is a snow-hut pick now (Dec 4, NEW lines). Placeholders until cut (trips.js "Art"):
+     hut-friends                 -> no CG (the demo's standing portrait)
+     pingpong                    -> no CG (the drawn table)
    The pong / inn sheets aren't used yet (the demo has no slot for them). New lines (not in the demo) are marked NEW. */
 (function () {
   'use strict';
@@ -107,6 +108,9 @@
     Tt.innerHTML = '<i class="tb"></i><i class="nt"></i><i class="op"></i><i class="bsh"></i><i class="ball"></i><i class="pad"></i>';
     Tt.querySelector('.op').style.backgroundImage = `url(${T.face(foe, 'happy')})`;
     const ball = Tt.querySelector('.ball'), bsh = Tt.querySelector('.bsh'), pad = Tt.querySelector('.pad'), op = Tt.querySelector('.op');
+    // Kat's paddles and ball (56C-P1, art batch 223b): 0 her red paddle, 2 the opponent's black one, 3 the ball, 4 the ball squashed
+    const PP = T.prop('pong'), pp = i => `url(${T.propSrc(PP, i)})`;
+    if (PP) { Tt.classList.add('art'); pad.style.backgroundImage = pp(0); ball.style.backgroundImage = pp(3); op.style.setProperty('--opp', pp(2)); }
     const hud = T.dyn(F, 'hud', `<span class="t">Table tennis<small>Solar vs ${T.name(foe)} · click as it arrives to smash</small></span><span class="s"><b data-ps>0 – 0</b></span>`);
     const b = { x: 0, y: 0, vy: 0.55 * fo.sp, tx: 0, sx: 0, live: false, smash: false };
     const sc = () => { hud.querySelector('[data-ps]').textContent = `${me} – ${them}`; };
@@ -132,7 +136,7 @@
         if (b.vy > 0 && b.y >= 1) {
           if (Math.abs(b.x - px) < 0.34) {
             const sm = t - smashAt < 0.22; b.sx = b.x; b.tx = Math.random() * 1.6 - 0.8; b.smash = sm;
-            b.vy = -Math.abs(b.vy) * (sm ? 1.45 : 1.04); if (sm) { T.fx(F, 'flash'); T.toast(F, 'Smash!', true); }
+            b.vy = -Math.abs(b.vy) * (sm ? 1.45 : 1.04); if (sm) { T.fx(F, 'flash'); T.toast(F, 'Smash!', true); if (PP) { ball.style.backgroundImage = pp(4); T.later(220, () => { ball.style.backgroundImage = pp(3); }); } }
           } else if (b.y > 1.15) point(false, `${T.name(foe)}’s point`);
         } else if (b.vy < 0 && b.y <= 0) {
           op.style.left = `${50 + b.x * 22}%`;
@@ -181,7 +185,10 @@
     for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
     let moves = 0, open = [], got = 0, lock = false, over = false;
     const R = T.dyn(F, 'rack six');
-    R.innerHTML = list.map((o, k) => `<button type="button" class="cub" data-k="${k}"><span class="in"><span class="fr">${k + 1}</span><span class="bk"><i class="sl" style="--c:${o[1]}" data-m="${o[2]}"></i><small class="tag">RM ${1 + own.indexOf(o) % 6}</small></span></span></button>`).join('');
+    // Kat's slippers (56C-P2, art batch 223b): one pair per cell in OWN's order; anyone else (MORE) keeps the drawn pair
+    const SP = T.prop('slippers'), KIT = T.prop('innkit');
+    const slip = o => { const j = OWN.indexOf(o); return SP && j >= 0 && j < SP.e.n ? ` art" style="--c:${o[1]};--img:url(${T.propSrc(SP, j)})` : `" style="--c:${o[1]}`; };
+    R.innerHTML = list.map((o, k) => `<button type="button" class="cub" data-k="${k}"><span class="in"><span class="fr">${k + 1}</span><span class="bk"><i class="sl${slip(o)}" data-m="${o[2]}"></i><small class="tag">RM ${1 + own.indexOf(o) % 6}</small></span></span></button>`).join('');
     const hud = T.dyn(F, 'hud', `<span class="t">The slipper rack<small>Match the pairs · ${own.length} pairs</small></span><span class="s"><b data-mv>0</b><small>flips</small></span>`);
     R.querySelector('.cub').focus({ preventScroll: true });
     T.onKey(e => {
@@ -211,7 +218,7 @@
     // the rare, staged (Kat, Nov 29): the light dies to red, wet bare footprints come up the corridor from the outdoor bath,
     // stop at the rack, and Solar's own cubby turns over by itself
     function prints() {
-      const P = T.dyn(F, 'prints'), mine = [...R.querySelectorAll('.cub')].filter(c => list[+c.dataset.k][0] === 'solar');
+      const P = T.dyn(F, 'prints'), WP = T.prop('fx-wetprints'), mine = [...R.querySelectorAll('.cub')].filter(c => list[+c.dataset.k][0] === 'solar');
       const rr = R.getBoundingClientRect(), fr = F.getBoundingClientRect(), c0 = (mine[0] || R).getBoundingClientRect();
       const tx = (c0.left - fr.left + c0.width / 2) / fr.width * 100, ty = Math.min(94, (rr.bottom - fr.top) / fr.height * 100 + 4);
       T.toast(F, `${own.length === 6 ? 'Six' : own.length} pairs. All home.`, true);
@@ -220,13 +227,18 @@
       for (let k = 0; k < N; k++) {
         T.later(2600 + k * 620, () => {
           const e = k / (N - 1), x = -2 + (tx + 2) * e + (k % 2 ? 1.6 : -1.6), y = 96 - (96 - ty) * e;
+          if (WP) {   // Kat's steaming prints (56C-FX2): left / right foot, then drying (cells 3-5 are pairs: only the fading steam is used)
+            const c = T.cellEl(P, WP, k % 2, x, y, { mid: true, s: 0.8 });
+            if (!T.RM.matches) { c.el.querySelector('img').style.animation = 'eqt-fpin .4s ease-out'; }
+            return;
+          }
           const f = T.el('i', 'fp', null, P); f.style.left = `${x}%`; f.style.top = `${y}%`;
           f.style.transform = `rotate(${70 - e * 70}deg)${k % 2 ? ' scaleX(-1)' : ''}`;
         });
       }
       const at = 2600 + N * 620 + 1400;
       T.later(at, () => mine.forEach(c => { c.classList.add('self'); c.classList.remove('got'); }));
-      T.later(at + 1600, () => { mine.forEach(c => { c.classList.add('got'); c.querySelector('.sl').classList.add('wet'); }); T.fx(F, 'shake'); });
+      T.later(at + 1600, () => { mine.forEach(c => { c.classList.add('got'); const sl = c.querySelector('.sl'); sl.classList.add('wet'); if (KIT && sl.classList.contains('art')) sl.style.setProperty('--img', `url(${T.propSrc(KIT, 5)})`); }); T.fx(F, 'shake'); });
       T.later(at + 3400, () => end(true));
     }
     function end(rare, skipped) {
@@ -256,16 +268,28 @@
       { stand: null, t: 'They sit until the candle is half gone, talking about who made it, and who sat in it, and whether in a hundred years someone will sit where they’re sitting.' }],
     minji: [{ who: 'minji', m: 'neutral', t: 'Don’t talk. Just for a minute.' }, 'cg', { stand: null, t: 'They don’t talk. Snow falls off the river trees in soft heaps. It’s the best minute of the trip.' }],
     hanni: [{ who: 'hanni', m: 'happy', t: 'We’re in a snow house! Solar, we LIVE here now. This is our house. I’m putting up a picture.' }, 'cg', { stand: null, t: 'She draws a picture on the wall with her finger. It’s both of them. It’s very bad. Solar loves it.' }],
-    akihiko: [{ who: 'akihiko', m: 'neutral', t: 'It’s warmer in here than outside. Physics. Insulation.' }, 'cg', { stand: null, t: 'He explains insulation for a while, and she lets him, because his voice is warm too.' }]
+    akihiko: [{ who: 'akihiko', m: 'neutral', t: 'It’s warmer in here than outside. Physics. Insulation.' }, 'cg', { stand: null, t: 'He explains insulation for a while, and she lets him, because his voice is warm too.' }],
+    // NEW (Dec 4): Jihoon's snow hut, for Kat's CG hut-jihoon (56C-CG4)
+    jihoon: [{ who: 'jihoon', m: 'neutral', t: 'I brought a flask. Barley tea. I didn’t know if you’d come, so I brought two cups anyway.' }, 'cg',
+      { stand: null, t: 'He pours. The steam goes up past the candle. He puts his coat round her shoulders as well as his own, as if that were simply how coats work.' }]
   };
-  const HUT_CG = { haechan: 'hut-haechan', jungwon: 'hut-jungwon', minji: 'hut-minji', hanni: 'hut-friends', akihiko: 'hut-friends' };
+  const HUT_CG = { haechan: 'hut-haechan', jungwon: 'hut-jungwon', minji: 'hut-minji', jihoon: 'hut-jihoon', hanni: 'hut-friends', akihiko: 'hut-friends' };
+  // Kat's snow lantern (56C-FX1, art batch 223b): a few along the path's foot, lit one by one, then flickering (cells 2 / 3)
+  function lightLanterns(T) {
+    const SL = T.prop('fx-snowlantern'); if (!SL) return;
+    const box = T.dyn(T.F, 'slan'), xs = T.PHONE.matches ? [16, 84] : [9, 24, 76, 91];
+    const cs = xs.map((x, j) => { const c = T.cellEl(box, SL, 0, x, 95 - (j % 2) * 3, { h: T.PHONE.matches ? 22 : 28 }); T.later(500 + j * 450, () => c.set(1)); T.later(900 + j * 450, () => { c.lit = 1; c.set(2); }); return c; });
+    if (T.RM.matches) return;
+    let t = 0;
+    T.loop(dt => { if (!box.isConnected) return false; t += dt; cs.forEach((c, j) => { if (c.lit) c.set(Math.sin(t * 5 + j * 1.7) > 0.55 ? 3 : 2); }); });
+  }
   function lanterns(T, done) {
     const F = T.F, s = T.st;
-    T.setBg(F, 'eqx-trip-onsen-lanternpath'); snow(T);
+    T.setBg(F, 'eqx-trip-onsen-lanternpath'); snow(T); lightLanterns(T);
     T.card(F, { k: 'Day 2 · night', t: 'Snow <span>lanterns</span>', p: 'The river path is lit with candles in little houses of snow.' }, () => {
-      const list = T.only(['haechan', 'jungwon', 'minji', 'hanni', 'akihiko'], ['yukari', 'hyein', 'yunjin']).filter(w => HUT[w]);
+      const list = T.only(['haechan', 'jungwon', 'minji', 'jihoon', 'hanni', 'akihiko'], ['yukari', 'hyein', 'yunjin']).filter(w => HUT[w]);
       const pick = list.map(w => ({ t: T.name(w), fn: () => { s.picks.hut = w; T.bond(w, 2); if (T.dating(w)) T.bond(w, 1); T.save(); },
-        go: [{ bg: 'eqx-trip-onsen-hut', stand: { id: w, m: 'happy' } }].concat(HUT[w].map(l => l === 'cg' ? T.cgLine(`eqx-trip-onsen-${HUT_CG[w]}`) : l), [T.cgLine(null)]) }));
+        go: [() => F.querySelectorAll('.slan').forEach(n => n.remove()), { bg: 'eqx-trip-onsen-hut', stand: { id: w, m: 'happy' } }].concat(HUT[w].map(l => l === 'cg' ? T.cgLine(`eqx-trip-onsen-${HUT_CG[w]}`) : l), [T.cgLine(null)]) }));
       const L = pick.length ? [{ k: 'Day 2 · 8 p.m.', t: 'Hundreds of little snow huts along the river, a candle in each. There’s room for two inside. Who does she sit with?', pick }, { stand: null }]
         : [{ k: 'Day 2 · 8 p.m.', t: 'Hundreds of little snow huts along the river, a candle in each. Solar sits in one by herself and watches the candle until it’s half gone.' /* NEW */ }];
       T.scene(F, L, () => done());
@@ -283,7 +307,8 @@
     let L = [
       { bg: 'eqx-trip-onsen-frontdesk', k: 'Day 3 · check-out', t: 'At the front desk, the old woman turns the guest book round. Everyone signs. Solar signs last.' },
       () => {
-        const bk = T.dyn(F, 'book');
+        const bk = T.dyn(F, 'book'), GB = T.uiSrc('ui-guestbook');
+        if (GB) { bk.classList.add('art'); bk.style.backgroundImage = `url(${GB})`; }   // Kat's page (56C-UI1); the names written in as before
         const rows = [[host, `party of ${n}`], [host === 'Yukari Takeba' ? 'Junpei Iori' : 'Yukari Takeba', ''], ...(T.came('haechan') ? [['Haechan', '“the good room pls”']] : [])];
         if (eer) rows.push(['<span>Solar</span>', '1/5/2010 · room 1']);
         bk.innerHTML = rows.map((r, k) => `<p class="${eer && k === rows.length - 1 ? 'me ghost' : ''}"><span>${r[0]}</span><small>${r[1]}</small></p>`).join('') + '<p class="me new"><span>Solar</span><small>1/6/2011</small></p>';

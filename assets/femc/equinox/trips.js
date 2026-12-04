@@ -1,7 +1,8 @@
 /* Persona 3: Equinox · trips and special events (Dec 2 2026; Kat's approved demos 102-109, mockups/equinox-ideas/trip-*.html;
    EQUINOX-ART-WIRING 56, EQUINOX-TECH "Trips: school, beach, inn"). Built now: the school trip (102), the beach (103) and the
-   hot-spring inn (104), from their demos. The other five (ski, camp, lanterns, sports, bells) wait for their art: each is one
-   more data file (assets/femc/equinox/data/trips/<trip>.js) and nothing here changes.
+   hot-spring inn (104), from their demos; Dec 4: the ski weekend (105, data/trips/ski.js; the only change here was scrollSrc /
+   layerSrc for its downhill run and snowball field). The other four (camp, lanterns, sports, bells) wait for their art: each is one more data file
+   (assets/femc/equinox/data/trips/<trip>.js).
 
    Loads only on femc-equinox-game.html, after the data files and core.js, before game/ui.js (its first run() must see the
    trip days). No engine file changed:
@@ -338,6 +339,10 @@
     function prop(b) { const kk = pick(PR, `prop/${b}`, b); return kk ? { k: kk, e: PR[kk] } : null; }
     function propSrc(p, i) { return `${ART}${p.k}-${i}.webp?v=${p.e.v}`; }
     function uiSrc(n) { return UI[n] ? `${ART}${n}.webp?v=${UI[n].v}` : null; }
+    // (Dec 4) a tall picture that scrolls top to bottom (EQX_TRIPS.<trip>.scroll: the ski weekend's downhill run), or null
+    // (Dec 4) a side-on layer (EQX_TRIPS.<trip>.layers.<place>.far | floor: the ski weekend's snowball field), or null
+    function layerSrc(pl, kind) { const e = ((TX.layers || {})[pl] || {})[kind]; return e ? Object.assign({ src: `${ART}${pl}-${kind}.webp?v=${e.v}` }, e) : null; }
+    function scrollSrc(n) { const e = (TX.scroll || {})[n]; return e ? { src: `${ART}${n}.webp?v=${e.v}`, w: e.w, h: e.h } : null; }
     function icon(i) { const p = prop('ui-places'); return p ? propSrc(p, i) : null; }
     function H() { return PHONE.matches ? 21 : 30; }
     function pos(e, x, y) { e.style.left = typeof x === 'number' ? `${x}%` : x; e.style.top = typeof y === 'number' ? `${y}%` : y; }
@@ -424,7 +429,7 @@
     function flag(id) { g.effect({ flag: { [id]: true } }); }
 
     return { F, T, st: s, RM, PHONE, NAMES, name, face, bg, later, loop, alive, now, el, dyn, clear, onKey,
-      setBg, fx, toast, scene, card, planner, sheet, frame, prop, propSrc, uiSrc, icon, H, pos, actor, cellEl, propEl, burst, placeSprite,
+      setBg, fx, toast, scene, card, planner, sheet, frame, prop, propSrc, uiSrc, scrollSrc, layerSrc, icon, H, pos, actor, cellEl, propEl, burst, placeSprite,
       cg, cgLine, walkIn, bond, came, only, dating, skippable, music, flag, FIG, md: g.mdOf(g.S.day), save: () => g.save(),
       get eer() { return !!s.eer; }, get who() { return (s.who || []).slice(); } };
   }

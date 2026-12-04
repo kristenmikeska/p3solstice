@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Photographs That Develop Wrong</title>
 <!-- DESIGN MOCKUP ONLY (Nov 23 2026). Idea 5: Equinox's memory cards / album as water-stained instant photos that develop, then
-     go subtly wrong some time later. Uses one CG Kat has already seen (cg/eqx-breakfast.webp, the first week). All effects are CSS. -->
+     go subtly wrong some time later. Dec 4 2026 (art batch 223a): Kat's painted wrong versions are in (cg/eqx-breakfast-wrong-1..3,
+     cg/eqx-lounge-full-wrong-1..3, same frame as the originals), so the photo now cross-fades from the real CG to one of them.
+     The old CSS effects (bloom / mirrored strip / drawn figure / stopped clock) are gone; the game has no album hook yet. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="eqi.css?v=1">
@@ -32,7 +34,11 @@
 .water { position: absolute; inset: 0; z-index: 5; pointer-events: none; mix-blend-mode: multiply;
   background: radial-gradient(circle at 88% 92%, transparent 16%, rgba(120, 50, 30, .3) 17%, transparent 19%, transparent 24%, rgba(120, 50, 30, .22) 25%, transparent 27%),
     radial-gradient(ellipse at 6% 8%, rgba(110, 40, 30, .35), transparent 26%), linear-gradient(transparent 86%, rgba(110, 40, 30, .25) 88%, transparent 92%); }
-/* WRONG 1: a red bloom creeps in from the corner and drains the colour */
+/* the painted wrong version, laid exactly over the original (same 1672 x 941 frame) and faded in slowly */
+.pic img.wrong { position: absolute; inset: 0; opacity: 0; filter: none; transition: opacity 7s ease-in; }
+.photo.w-on .pic img.wrong { opacity: 1; }
+.photo.w-on .stamp { color: var(--red); text-shadow: 0 0 .6cqw var(--red); }
+/* (unused since Dec 4: the old code-only stand-ins) WRONG 1: a red bloom creeps in from the corner and drains the colour */
 .bloom { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; mix-blend-mode: multiply;
   background: radial-gradient(circle at 100% 100%, #8f0b1f 0%, rgba(143, 11, 31, .7) 30%, transparent 70%); transform-origin: 100% 100%; transform: scale(.2); transition: transform 6s ease-out, opacity 3s; }
 .w-bloom .bloom { opacity: 1; transform: scale(1.6); }
@@ -64,7 +70,7 @@
   .cardb { width: 70cqw; } .cardb.a { left: 8cqw; top: 10cqh; } .cardb.b { left: 18cqw; top: 14cqh; }
   .side { left: 6cqw; right: 6cqw; width: auto; top: auto; bottom: 4cqh; } .side h2 { font-size: 4.6cqh; } .side p { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .pic img, .bloom, .slice, .extra, .extra::after, .stamp { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .pic img, .pic img.wrong, .bloom, .slice, .extra, .extra::after, .stamp { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -79,18 +85,16 @@
     <div class="cardb a"></div><div class="cardb b"></div>
     <div class="photo" id="photo">
       <div class="pic">
-        <img src="../../assets/femc/cg/eqx-breakfast.webp" alt="A crowded breakfast table">
-        <div class="slice"><img src="../../assets/femc/cg/eqx-breakfast.webp" alt=""></div>
-        <div class="extra"></div>
-        <div class="bloom"></div>
+        <img id="orig" src="../../assets/femc/cg/eqx-breakfast.webp" alt="A crowded breakfast table">
+        <img id="wrongImg" class="wrong" src="../../assets/femc/cg/eqx-breakfast-wrong-1.webp" alt="">
         <div class="water"></div>
       </div>
       <span class="stamp" id="stamp">'10 4 8 07:12</span>
-      <span class="cap">breakfast for too many</span>
+      <span class="cap" id="cap">breakfast for too many</span>
     </div>
     <div class="side">
       <span class="k">Album · memory</span>
-      <h2>First week</h2>
+      <h2 id="when">First week</h2>
       <span class="state" id="state">Developing…</span>
       <p id="sideNote">Fresh from the camera. Give it a moment.</p>
     </div>
@@ -98,11 +102,13 @@
   </div>
   <div class="ctrl">
     <button type="button" id="again">▶ Develop again</button>
-    <span class="lbl" style="margin-left:12px">What goes wrong</span>
-    <button type="button" data-w="extra" aria-pressed="true">Someone extra</button>
-    <button type="button" data-w="mirror" aria-pressed="false">A mirrored strip</button>
-    <button type="button" data-w="bloom" aria-pressed="false">Red bloom</button>
-    <button type="button" data-w="clock" aria-pressed="false">Stopped clock</button>
+    <span class="lbl" style="margin-left:12px">Photo</span>
+    <button type="button" data-p="eqx-breakfast" aria-pressed="true">Breakfast</button>
+    <button type="button" data-p="eqx-lounge-full" aria-pressed="false">The lounge</button>
+    <span class="lbl" style="margin-left:12px">Which wrong</span>
+    <button type="button" data-w="1" aria-pressed="true">1</button>
+    <button type="button" data-w="2" aria-pressed="false">2</button>
+    <button type="button" data-w="3" aria-pressed="false">3</button>
   </div>
 </main>
 <section class="notes">
@@ -111,13 +117,13 @@
     <p>Kat's "photographs that develop wrong", shown on a real card. A new memory arrives blank and pale, then develops over a few seconds into the picture, with a water stain and a date stamp. Some time later (a day, a week, a full moon), when you open the album again, that photo has quietly changed. Solstice's cards stay clean; Equinox's are always a little damp.</p>
     <h2>How it would play</h2>
     <p>Changes would be rare and never explained by the album itself, so you notice them yourself. A changed photo could get a tiny mark in the album list, and the Theater or the Index could say "this photo looked different before" with the original still viewable.</p>
-    <p class="art">Art: the four effects here are CSS over an existing CG, so this demo works today. <strong>Kat: eerie versions of the photos will come as new art</strong>, added to the art list: a second, subtly wrong painting of each chosen photo. The code effects can stay as extra touches on top.</p>
+    <p class="art">Art: <strong>Kat's painted wrong versions are in</strong> (three for the first-week breakfast, three for the full lounge). The photo develops as the real picture, then slowly fades into one of hers. They line up exactly with the originals. The game doesn't have an album that changes photos yet, so this page is the only place they show for now.</p>
   </div>
   <div>
     <h2>Kat's picks</h2>
     <ul>
       <li><b class="opt">✓</b><strong>Loved it</strong> ("such a cool touch").</li>
-      <li><b class="opt">B</b><strong>Painted eerie versions</strong> of the photos, as new art on the art list ("doable"). This page keeps the code-only effects as the stand-in until they exist.</li>
+      <li><b class="opt">B</b><strong>Painted eerie versions</strong> of the photos ("doable"). Done Dec 4: six paintings, shown here.</li>
       <li><b class="opt">?</b><strong>Still open:</strong> which photos change, and when (a few chosen by the story's writers, or after full moons?), and should they ever change back?</li>
     </ul>
   </div>
@@ -125,28 +131,41 @@
 <script>
 (function () {
   var photo = document.getElementById('photo'), state = document.getElementById('state'), note = document.getElementById('sideNote'), stamp = document.getElementById('stamp');
-  var wrong = 'extra', timers = [];
-  var NOTES = { extra: 'Was there always someone in the doorway?', mirror: 'One strip of it doesn’t line up any more.', bloom: 'The stain is spreading. It wasn’t that colour.', clock: 'The time on it says midnight now.' };
+  var orig = document.getElementById('orig'), wimg = document.getElementById('wrongImg'), cap = document.getElementById('cap'), when = document.getElementById('when');
+  var CG = '../../assets/femc/cg/';
+  var PH = {
+    'eqx-breakfast': { cap: 'breakfast for too many', when: 'First week', alt: 'A crowded breakfast table', stamp: '’10 4 8 07:12', late: '’10 4 8 00:00',
+      notes: ['Was there always someone at the window?', 'He’s looking right at you now.', 'There’s a hand on the table. Nobody put it there.'] },
+    'eqx-lounge-full': { cap: 'everyone, 2 a.m.', when: 'The first night', alt: 'A crowded dorm lounge at night', stamp: '’10 4 7 02:04', late: '’10 4 7 00:00',
+      notes: ['Her face didn’t used to blur like that.', 'Were they all looking at the camera?', 'Something’s different. Look closely.'] }
+  };
+  var pic = 'eqx-breakfast', wrong = 1, timers = [];
   function clear() { timers.forEach(clearTimeout); timers = []; }
   function run() {
     clear();
-    photo.className = 'photo'; state.className = 'state'; state.textContent = 'Developing…'; note.textContent = 'Fresh from the camera. Give it a moment.'; stamp.textContent = '’10 4 8 07:12';
+    var P = PH[pic];
+    orig.src = CG + pic + '.webp'; orig.alt = P.alt; wimg.src = CG + pic + '-wrong-' + wrong + '.webp';
+    cap.textContent = P.cap; when.textContent = P.when;
+    photo.className = 'photo'; state.className = 'state'; state.textContent = 'Developing…'; note.textContent = 'Fresh from the camera. Give it a moment.'; stamp.textContent = P.stamp;
     void photo.offsetWidth;
     timers.push(setTimeout(function () { photo.classList.add('dev'); }, 300));
     timers.push(setTimeout(function () { state.textContent = 'Developed'; note.textContent = 'Kept in the album.'; }, 5200));
     timers.push(setTimeout(function () {
-      photo.classList.add('w-' + wrong); state.textContent = 'Something’s different'; state.classList.add('wrong'); note.textContent = NOTES[wrong];
-      if (wrong === 'clock') stamp.textContent = '’10 4 8 00:00';
+      photo.classList.add('w-on'); stamp.textContent = P.late;
+      timers.push(setTimeout(function () { state.textContent = 'Something’s different'; state.classList.add('wrong'); note.textContent = P.notes[wrong - 1]; }, 5000));
     }, 8200));
   }
-  document.getElementById('again').addEventListener('click', run);
-  [].forEach.call(document.querySelectorAll('[data-w]'), function (b) {
-    b.addEventListener('click', function () {
-      wrong = b.dataset.w;
-      [].forEach.call(document.querySelectorAll('[data-w]'), function (c) { c.setAttribute('aria-pressed', c === b); });
-      run();
+  function pick(sel, key) {
+    [].forEach.call(document.querySelectorAll(sel), function (b) {
+      b.addEventListener('click', function () {
+        if (key === 'p') pic = b.dataset.p; else wrong = +b.dataset.w;
+        [].forEach.call(document.querySelectorAll(sel), function (c) { c.setAttribute('aria-pressed', c === b); });
+        run();
+      });
     });
-  });
+  }
+  document.getElementById('again').addEventListener('click', run);
+  pick('[data-p]', 'p'); pick('[data-w]', 'w');
   var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { run(); io.disconnect(); } }, { threshold: .4 });
   io.observe(document.getElementById('F'));
 })();

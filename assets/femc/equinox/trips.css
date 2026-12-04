@@ -383,6 +383,90 @@ html.eqx-still .eqt .grain, html.eqx-still .eqt .vig { animation: none; }
 .eqt.t-onsen .book { width: 88cqw; }
 .eqt.t-onsen .ttn .tb { width: 96cqw; }
 }
+/* ── onsen + snow, Dec 4 (art batch 223b): the sheet / prop / title-card / badge rules the beach has, which the inn lacked
+   (its planner walk-in drew unpositioned), then Kat's inn props, and the ski weekend (mockups/equinox-ideas/trip-snow.html) ── */
+.eqt.t-onsen .walkers, .eqt.t-snow .walkers { position: absolute; inset: 0; z-index: 19; pointer-events: none; }
+.eqt.t-onsen .act, .eqt.t-onsen .prp, .eqt.t-snow .act, .eqt.t-snow .prp { position: absolute; z-index: 11; width: 0; height: 0; pointer-events: none; }
+.eqt.t-onsen .act img, .eqt.t-onsen .prp img, .eqt.t-snow .act img, .eqt.t-snow .prp img { position: absolute; max-width: none; }
+.eqt.t-onsen .act img, .eqt.t-snow .act img { filter: brightness(.88) sepia(.12); }
+.eqt.t-onsen .act.l, .eqt.t-onsen .prp.l, .eqt.t-snow .act.l, .eqt.t-snow .prp.l { transform: scaleX(-1); }
+.eqt.t-onsen .walkers .act::after, .eqt.t-snow .walkers .act::after { content: ""; position: absolute; left: -5cqh; width: 10cqh; height: 1.6cqh; top: -.8cqh; border-radius: 50%; background: rgba(5, 1, 2, .45); filter: blur(.6cqh); }
+.eqt.t-onsen .tcard.art, .eqt.t-snow .tcard.art { background-size: cover; background-position: center; place-content: center start; text-align: left; padding: 0 0 0 7cqw; }
+.eqt.t-onsen .tcard.art::before, .eqt.t-snow .tcard.art::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(10, 3, 4, .72), rgba(10, 3, 4, .2) 62%, transparent); }
+.eqt.t-onsen .tcard.art p, .eqt.t-snow .tcard.art p { margin: 0; max-width: 46cqw; }
+.eqt.t-onsen .tcard.art .bar, .eqt.t-snow .tcard.art .bar { margin: 1.6cqh 0 0; }
+.eqt.t-onsen .plan .pl .ic, .eqt.t-snow .plan .pl .ic { position: absolute; left: .8cqw; top: .8cqh; width: 7cqh; height: 7cqh; background: center / contain no-repeat; filter: drop-shadow(0 .3cqh .6cqh #000); }
+/* the inn: Kat's paddles and ball, slippers, the soaked pair, the snow lanterns, the guest-book page */
+.eqt.t-onsen .ttn.art .pad { border: 0; border-radius: 0; box-shadow: none; background: center / contain no-repeat; }
+.eqt.t-onsen .ttn.art .pad::after { display: none; }
+.eqt.t-onsen .ttn.art .ball { border-radius: 0; box-shadow: none; width: 4cqh; height: 4cqh; margin: -2cqh; background: center / contain no-repeat; }
+.eqt.t-onsen .ttn.art .op::after { border: 0; border-radius: 0; width: 6cqh; height: 6cqh; background: var(--opp) center / contain no-repeat; }
+.eqt.t-onsen .sl.art { width: 86%; height: 86%; border-radius: 0; box-shadow: none; background: var(--img) center / contain no-repeat; }
+.eqt.t-onsen .sl.art::after { display: none; }
+.eqt.t-onsen .sl.art.wet { background: var(--img) center / contain no-repeat; box-shadow: none; }
+.eqt.t-onsen .slan { position: absolute; inset: 0; z-index: 9; pointer-events: none; }
+.eqt.t-onsen .prints .prp img { filter: drop-shadow(0 0 1cqh rgba(215, 16, 44, .45)); }
+/* the page (1064 x 1425) has a ruled line every ~4.6% of its height, the first ~9.7% down: one name per line */
+.eqt.t-onsen .book.art { --ph: min(84cqh, 125cqw); width: auto; height: var(--ph); aspect-ratio: 1064 / 1425; padding: calc(var(--ph) * .052) calc(var(--ph) * .055) 0 calc(var(--ph) * .08); background: center / 100% 100% no-repeat; box-shadow: none; filter: drop-shadow(0 2cqh 4cqh rgba(0, 0, 0, .7)); }
+.eqt.t-onsen .book.art p { height: calc(var(--ph) * .046); font-size: calc(var(--ph) * .033); }
+.eqt.t-onsen .book.art p small { font-size: calc(var(--ph) * .017); }
+/* the ski weekend */
+.eqt.t-snow .cgl { position: absolute; inset: 0; z-index: 12; background: center / cover no-repeat; opacity: 0; transition: opacity .8s; pointer-events: none; }
+.eqt.t-snow .cgl.on { opacity: 1; }
+.eqt.t-snow .snow { position: absolute; inset: 0; z-index: 8; pointer-events: none; overflow: hidden; }
+.eqt.t-snow .snow i { position: absolute; top: -4%; width: .6cqh; height: .6cqh; border-radius: 50%; background: var(--bone); opacity: .7; animation: eqt-snowf linear infinite; }
+.eqt.t-snow .dh { position: absolute; inset: 0; z-index: 10; overflow: hidden; background: linear-gradient(#e9dfd9, #cfc2bc); cursor: none; }
+.eqt.t-snow .dh.art { background: 0 0 / 100% auto repeat-y; }
+.eqt.t-snow .dh .tree { position: absolute; width: 7cqh; height: 11cqh; margin: -11cqh -3.5cqh 0; background: #2a0709; clip-path: polygon(50% 0, 100% 80%, 60% 80%, 60% 100%, 40% 100%, 40% 80%, 0 80%); }
+.eqt.t-snow .dh .flag { position: absolute; width: .5cqw; height: 8cqh; margin-top: -8cqh; background: #3a1a10; }
+.eqt.t-snow .dh .flag::after { content: ""; position: absolute; left: .5cqw; top: 0; width: 3cqh; height: 2.4cqh; background: var(--red); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.eqt.t-snow .dh .flag.done::after { background: var(--ash); }
+.eqt.t-snow .dh .who { position: absolute; width: 2.4cqw; height: 10cqh; margin: -10cqh -1.2cqw 0; border-radius: 40% 40% 10% 10% / 20% 20% 5% 5%; background: var(--crim); opacity: .9; }
+.eqt.t-snow .dh .who::before { content: ""; position: absolute; left: 50%; top: -3.4cqh; width: 3.2cqh; height: 3.2cqh; margin-left: -1.6cqh; border-radius: 50%; background: #1a0507; }
+.eqt.t-snow .dh .me { position: absolute; z-index: 3; top: 74%; width: 3.4cqw; height: 9cqh; margin-left: -1.7cqw; transition: transform .08s; }
+.eqt.t-snow .dh .me i { position: absolute; left: 50%; top: 0; width: 2.4cqw; height: 7cqh; margin-left: -1.2cqw; border-radius: 40% 40% 12% 12%; background: #1a0507; border: .3cqh solid var(--bone); }
+.eqt.t-snow .dh .me i::before { content: ""; position: absolute; left: 50%; top: -3.4cqh; width: 3.2cqh; height: 3.2cqh; margin-left: -1.6cqh; border-radius: 50%; background: var(--red); border: .3cqh solid var(--bone); }
+.eqt.t-snow .dh .me b { position: absolute; left: -.6cqw; right: -.6cqw; bottom: 0; height: .8cqh; background: var(--red2); border-radius: 1cqh; }
+.eqt.t-snow .dh .me.fall { animation: eqt-fall .6s var(--spring); }
+@keyframes eqt-fall { 50% { transform: rotate(90deg) translateY(-3cqh); } }
+.eqt.t-snow .dh .trail { position: absolute; z-index: 1; width: .4cqw; height: .4cqw; border-radius: 50%; background: rgba(42, 5, 9, .18); }
+.eqt.t-snow .dh .fog { position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0; transition: opacity 2.5s; background: radial-gradient(ellipse at 50% 75%, rgba(233, 223, 217, .1) 0 14%, rgba(233, 223, 217, .96) 32%); }
+.eqt.t-snow .dh.white .fog { opacity: 1; }
+.eqt.t-snow .dh.white .fog::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 75%, transparent 25%, rgba(143, 11, 31, .18)); }
+.eqt.t-snow .sb { position: absolute; inset: 0; z-index: 10; cursor: crosshair; touch-action: none; }
+.eqt.t-snow .sb .far { position: absolute; inset: 0 0 22% 0; display: none; background: 0 100% / auto 100% repeat-x; }
+.eqt.t-snow .sb.art .far { display: block; }
+.eqt.t-snow .sb .field { position: absolute; left: 0; right: 0; bottom: 0; height: 26%; background: linear-gradient(#efe6e0, #cfc2bc); }
+.eqt.t-snow .sb.art .field { height: 30%; background: 0 0 / auto 100% repeat-x; background-color: transparent; }
+.eqt.t-snow .sb .wall { position: absolute; bottom: 22%; height: 13cqh; width: 18cqw; border-radius: 3cqh 3cqh 0 0; background: linear-gradient(#f3ebe6, #d5c8c2); box-shadow: inset 0 -2cqh 0 rgba(0, 0, 0, .08); z-index: 3; }
+.eqt.t-snow .sb .wall.l { left: 6cqw; } .eqt.t-snow .sb .wall.r { right: 5cqw; width: 26cqw; }
+.eqt.t-snow .sb .hd { position: absolute; z-index: 2; width: 10cqh; height: 10cqh; margin: -5cqh; border-radius: 50%; border: .35cqh solid var(--crim); background: 50% 14% / 165% no-repeat var(--deep); transition: transform .2s var(--tick); }
+.eqt.t-snow .sb .hd.down { transform: translateY(9cqh); }
+.eqt.t-snow .sb .hd.hit { border-color: var(--bone); background-color: var(--bone); }
+.eqt.t-snow .sb .me { left: 13cqw; top: 60%; border-color: var(--bone); } .eqt.t-snow .sb .mate { left: 21cqw; top: 61%; }
+.eqt.t-snow .sb .me.down { transform: translateY(8cqh); }
+.eqt.t-snow .sb .ball { position: absolute; z-index: 5; width: 3cqh; height: 3cqh; margin: -1.5cqh; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #e2d7d1); box-shadow: 0 .4cqh 1cqh rgba(0, 0, 0, .3); pointer-events: none; }
+.eqt.t-snow .sb .ball.in { background: radial-gradient(circle at 35% 30%, #fff, #d8c9c2); }
+.eqt.t-snow .sb .aim { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.eqt.t-snow .sb .aim i { position: absolute; width: 1cqh; height: 1cqh; margin: -.5cqh; border-radius: 50%; background: var(--red2); opacity: .8; }
+.eqt.t-snow .sb .wind { position: absolute; z-index: 6; left: 50%; top: 14cqh; transform: translateX(-50%); font: italic 900 2.6cqh/1 var(--loud); letter-spacing: .16em; text-transform: uppercase; color: var(--ink); background: var(--bone); padding: .8cqh 1.6cqw; clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%); }
+.eqt.t-snow .sb .puff { position: absolute; z-index: 6; width: 8cqh; height: 8cqh; margin: -4cqh; border-radius: 50%; background: radial-gradient(#fff, rgba(255, 255, 255, 0) 70%); pointer-events: none; animation: eqt-puff .5s ease-out forwards; }
+@keyframes eqt-puff { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
+.eqt.t-snow .sb .ref { position: absolute; z-index: 2; left: 46%; bottom: 20%; width: 9cqh; height: 9cqh; border-radius: 50%; border: .3cqh solid var(--bone); background: 50% 14% / 165% no-repeat var(--deep); }
+.eqt.t-snow .sb .ref::after { content: "REF"; position: absolute; left: 50%; bottom: -3cqh; transform: translateX(-50%); font: italic 900 1.8cqh/1 var(--loud); letter-spacing: .2em; color: var(--ink); }
+.eqt.t-snow .lift { position: absolute; inset: 0; z-index: 9; pointer-events: none; }
+.eqt.t-snow .lift .cable { position: absolute; left: -10%; right: -10%; top: 30%; height: .3cqh; background: #050102; transform: rotate(-16deg); transform-origin: 0 0; }
+.eqt.t-snow .lift .chair { position: absolute; width: 6cqw; height: 9cqh; }
+.eqt.t-snow .lift .chair i { position: absolute; left: 50%; top: 0; width: .3cqw; height: 5cqh; background: #050102; }
+.eqt.t-snow .lift .chair b { position: absolute; left: 0; right: 0; bottom: 0; height: 3cqh; border-bottom: .6cqh solid #050102; border-left: .4cqw solid #050102; }
+.eqt.t-snow .lift .chair em { position: absolute; left: 40%; bottom: 3cqh; width: 2cqw; height: 5cqh; border-radius: 40% 40% 10% 10%; background: #050102; }
+.eqt.t-snow .lift .chair em::before { content: ""; position: absolute; left: 50%; top: -2.4cqh; width: 2.4cqh; height: 2.4cqh; margin-left: -1.2cqh; border-radius: 50%; background: #050102; }
+@media (max-width: 720px) {
+.eqt.t-onsen .tcard.art, .eqt.t-snow .tcard.art { background-position: 72% 50%; padding-left: 5cqw; }
+.eqt.t-onsen .tcard.art p, .eqt.t-snow .tcard.art p { max-width: 74cqw; }
+.eqt.t-onsen .plan .pl .ic, .eqt.t-snow .plan .pl .ic { width: 5cqh; height: 5cqh; }
+.eqt.t-snow .sb .wall { width: 24cqw; } .eqt.t-snow .sb .wall.r { width: 34cqw; } .eqt.t-snow .sb .me { left: 14cqw; } .eqt.t-snow .sb .mate { left: 26cqw; } .eqt.t-snow .dh .me { width: 6cqw; }
+}
 /* the HUD leaves room for the Skip button */
 .eqt .hud { right: 14cqw; }
 /* Kat's own red pictures (genkan-red…) are already red: no filter on top */

@@ -13,7 +13,8 @@
    honest shouter +1 on a split, the sparkler pick +2 and +1 more when dating them).
    Art in use (EQX_TRIPS.beach): every background (prints and ankledeep for the rare), every sheet (walk, idle, volley, melon),
    the beach kit, volleyball, watermelon, sparkler, splash and prints effects, the blindfold, title card and badges; CGs
-   beachhouse-cg, pier-cg, volleyball, watermelon, dusk-haechan, dusk-jungwon, dusk-minji. Placeholders until cut:
+   beachhouse-cg, pier-cg, volleyball, watermelon, dusk-haechan, dusk-jungwon, dusk-minji, dusk-jihoon (art batch 223b, Dec 4:
+   Jihoon is a sparkler pick now, with NEW lines). Placeholders until cut:
      dusk-friends (Hanni, Yunjin)  -> the two of them crouched with their sparklers (the demo's sheets)
      ankledeep-cg (rare)           -> the ankle-deep background, as the demo
    Junpei and Akihiko (the other side of the net) stay the demo's drawn stand-ins: S.E.E.S. have no beach sheets.
@@ -320,10 +321,13 @@
       { t: 'Hanni’s wish is out loud and it’s about all of them, and it is, Solar thinks, a very good wish.' }],
     minji: [{ who: 'minji', m: 'neutral', t: 'We used to do these on the roof. At home.' }, { t: 'She doesn’t say which home. Solar doesn’t ask. They light a second pair from the ends of the first.' }],
     yunjin: [{ who: 'yunjin', m: 'happy', t: 'Okay, okay, write your name in the air, fast, I’ll take the photo—' },
-      { t: 'The photo is two blurred red names, and they’re both spelled wrong, and Yunjin says it’s the best one she’s taken all year.' }]
+      { t: 'The photo is two blurred red names, and they’re both spelled wrong, and Yunjin says it’s the best one she’s taken all year.' }],
+    // NEW (Dec 4): Jihoon's sparkler, for Kat's CG dusk-jihoon (56B-CG4)
+    jihoon: [{ who: 'jihoon', m: 'neutral', t: 'I’m bad at these. Mine always go out first.' },
+      { t: '(Solar cups her hand round his.) It burns all the way down to the wire this time. He watches her, not it, and only says “Huh,” very quietly.' }]
   };
   // the dusk CG per pick: the romances their own, friends the group one (Kat's art list 56B-CG1..5)
-  const DUSK_CG = { haechan: 'dusk-haechan', jungwon: 'dusk-jungwon', minji: 'dusk-minji', hanni: 'dusk-friends', yunjin: 'dusk-friends' };
+  const DUSK_CG = { haechan: 'dusk-haechan', jungwon: 'dusk-jungwon', minji: 'dusk-minji', jihoon: 'dusk-jihoon', hanni: 'dusk-friends', yunjin: 'dusk-friends' };
   // where the sparkler's tip sits on each melon sheet's crouched cell (6), in that sheet's canvas px (measured on the cut, Nov 30)
   const TIP = { haechan: [218, 201], hanni: [214, 237], hyein: [262, 330], jungwon: [252, 330], minji: [320, 240], solar: [331, 214], yunjin: [340, 291] };
   const FXA = [0.46, 0.62];
@@ -358,7 +362,7 @@
     T.setBg(F, 'eqx-trip-beach-dusk');
     T.card(F, { k: 'Evening', t: 'The last <span>sparkler</span>', p: 'The sun goes into the sea. Somebody finds a pack of sparklers in the beach house.' }, () => {
       const unsparkle = () => F.querySelectorAll('.spk').forEach(n => n.remove());
-      const list = T.only(['haechan', 'jungwon', 'hanni', 'minji', 'yunjin'], ['hyein', 'yukari']);
+      const list = T.only(['haechan', 'jungwon', 'hanni', 'minji', 'yunjin', 'jihoon'], ['hyein', 'yukari']);
       const pick = list.filter(w => DUSK[w]).map(w => {
         const open = () => { if (T.cg(`eqx-trip-beach-${DUSK_CG[w]}`) === 'cg') return; if (T.sheet(w, 'melon')) sparkle(T, w); else T.F.appendChild(Object.assign(document.createElement('img'), { className: 'dyn stand', alt: '', src: T.face(w, 'happy') })); };
         return { t: T.name(w), fn: () => { s.picks.dusk = w; T.bond(w, 2); if (T.dating(w)) T.bond(w, 1); T.save(); }, go: [open].concat(DUSK[w], [unsparkle, () => F.querySelectorAll('.stand').forEach(n => n.remove()), T.cgLine(null)]) };

@@ -72978,6 +72978,759 @@
    "status": "integrated",
    "destination": "assets/femc/equinox/art/trips/onsen/solar-pong-0.webp",
    "placement": "Equinox trips (art 56), tools/equinox-trip.py · art batch 222 (Dec 2)"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eq-idle-koromaru.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "2333b4bbb11b575de537e31ad0e31e68680f71a5d4352192323f36662b3515b5",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/koromaru-idle-0..5.webp",
+   "outputs": [
+    "assets/femc/equinox/art/walk/koromaru-idle-0.webp",
+    "assets/femc/equinox/art/walk/koromaru-idle-1.webp",
+    "assets/femc/equinox/art/walk/koromaru-idle-2.webp",
+    "assets/femc/equinox/art/walk/koromaru-idle-3.webp",
+    "assets/femc/equinox/art/walk/koromaru-idle-4.webp",
+    "assets/femc/equinox/art/walk/koromaru-idle-5.webp",
+    "assets/femc/equinox/art/walk/index.js"
+   ],
+   "placement": "Equinox art 38 (koromaru: idle); walk.js picks it via frameOf, never a rescuer/helper (EQUINOX-TECH.md \"Art batch 223a\"; Dec 4 2026)"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eq-jump-koromaru.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "06a07a82f59688b1fc08faa54390fb6ef6d9ef3942b76200d52610a7b008aa97",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/koromaru-jump-0..5.webp",
+   "outputs": [
+    "assets/femc/equinox/art/walk/koromaru-jump-0.webp",
+    "assets/femc/equinox/art/walk/koromaru-jump-1.webp",
+    "assets/femc/equinox/art/walk/koromaru-jump-2.webp",
+    "assets/femc/equinox/art/walk/koromaru-jump-3.webp",
+    "assets/femc/equinox/art/walk/koromaru-jump-4.webp",
+    "assets/femc/equinox/art/walk/koromaru-jump-5.webp",
+    "assets/femc/equinox/art/walk/index.js"
+   ],
+   "placement": "Equinox art 38 (koromaru: jump); walk.js picks it via frameOf, never a rescuer/helper (EQUINOX-TECH.md \"Art batch 223a\"; Dec 4 2026)"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eq-run-koromaru.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "b776c1f90860d841ff39728da736800a77ec655f77ca018558c21480e9ba18ab",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/koromaru-run-0..5.webp",
+   "outputs": [
+    "assets/femc/equinox/art/walk/koromaru-run-0.webp",
+    "assets/femc/equinox/art/walk/koromaru-run-1.webp",
+    "assets/femc/equinox/art/walk/koromaru-run-2.webp",
+    "assets/femc/equinox/art/walk/koromaru-run-3.webp",
+    "assets/femc/equinox/art/walk/koromaru-run-4.webp",
+    "assets/femc/equinox/art/walk/koromaru-run-5.webp",
+    "assets/femc/equinox/art/walk/index.js"
+   ],
+   "placement": "Equinox art 38 (koromaru: run); walk.js picks it via frameOf, never a rescuer/helper (EQUINOX-TECH.md \"Art batch 223a\"; Dec 4 2026)"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eq-ladder-koromaru.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "44b9162cead740415c68f21cdd354061cbf6b9f93af63e3d55717047a853c3dc",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/koromaru-climb-0..5.webp",
+   "outputs": [
+    "assets/femc/equinox/art/walk/koromaru-climb-0.webp",
+    "assets/femc/equinox/art/walk/koromaru-climb-1.webp",
+    "assets/femc/equinox/art/walk/koromaru-climb-2.webp",
+    "assets/femc/equinox/art/walk/koromaru-climb-3.webp",
+    "assets/femc/equinox/art/walk/koromaru-climb-4.webp",
+    "assets/femc/equinox/art/walk/koromaru-climb-5.webp",
+    "assets/femc/equinox/art/walk/index.js"
+   ],
+   "placement": "Equinox art 38 (koromaru: climb); walk.js picks it via frameOf, never a rescuer/helper (EQUINOX-TECH.md \"Art batch 223a\"; Dec 4 2026)"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eq-stairs-koromaru.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "f783f15d0a075f7f009052d707c27633ac0ea4d9ba62ea5dc1340f0987f37cbe",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/koromaru-stairs-0..5.webp",
+   "outputs": [
+    "assets/femc/equinox/art/walk/koromaru-stairs-0.webp",
+    "assets/femc/equinox/art/walk/koromaru-stairs-1.webp",
+    "assets/femc/equinox/art/walk/koromaru-stairs-2.webp",
+    "assets/femc/equinox/art/walk/koromaru-stairs-3.webp",
+    "assets/femc/equinox/art/walk/koromaru-stairs-4.webp",
+    "assets/femc/equinox/art/walk/koromaru-stairs-5.webp",
+    "assets/femc/equinox/art/walk/index.js"
+   ],
+   "placement": "Equinox art 38 (koromaru: stairs); walk.js picks it via frameOf, never a rescuer/helper (EQUINOX-TECH.md \"Art batch 223a\"; Dec 4 2026)"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eq-drop-koromaru.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "1453f6f6269f6eb6328238a2a669d58e0f7fb80b6826f6f44d488d00f973e787",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/koromaru-drop-0..5.webp",
+   "outputs": [
+    "assets/femc/equinox/art/walk/koromaru-drop-0.webp",
+    "assets/femc/equinox/art/walk/koromaru-drop-1.webp",
+    "assets/femc/equinox/art/walk/koromaru-drop-2.webp",
+    "assets/femc/equinox/art/walk/koromaru-drop-3.webp",
+    "assets/femc/equinox/art/walk/koromaru-drop-4.webp",
+    "assets/femc/equinox/art/walk/koromaru-drop-5.webp",
+    "assets/femc/equinox/art/walk/index.js"
+   ],
+   "placement": "Equinox art 38 (koromaru: drop); walk.js picks it via frameOf, never a rescuer/helper (EQUINOX-TECH.md \"Art batch 223a\"; Dec 4 2026)"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eq-sneak-koromaru.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "9f3f353a183a3fe712c0c19af0af77fb2ffd12b42de5d7abbb04e01fdf96ec0d",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/koromaru-sneak-0..5.webp",
+   "outputs": [
+    "assets/femc/equinox/art/walk/koromaru-sneak-0.webp",
+    "assets/femc/equinox/art/walk/koromaru-sneak-1.webp",
+    "assets/femc/equinox/art/walk/koromaru-sneak-2.webp",
+    "assets/femc/equinox/art/walk/koromaru-sneak-3.webp",
+    "assets/femc/equinox/art/walk/koromaru-sneak-4.webp",
+    "assets/femc/equinox/art/walk/koromaru-sneak-5.webp",
+    "assets/femc/equinox/art/walk/index.js"
+   ],
+   "placement": "Equinox art 38 (koromaru: sneak); walk.js picks it via frameOf, never a rescuer/helper (EQUINOX-TECH.md \"Art batch 223a\"; Dec 4 2026)"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eq-hurt-koromaru.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "f506b05113b9c2ba7abffdcdd52fc9df53a78edd77404dc8f8bfbb176bca30be",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/koromaru-hurt-0..5.webp",
+   "outputs": [
+    "assets/femc/equinox/art/walk/koromaru-hurt-0.webp",
+    "assets/femc/equinox/art/walk/koromaru-hurt-1.webp",
+    "assets/femc/equinox/art/walk/koromaru-hurt-2.webp",
+    "assets/femc/equinox/art/walk/koromaru-hurt-3.webp",
+    "assets/femc/equinox/art/walk/koromaru-hurt-4.webp",
+    "assets/femc/equinox/art/walk/koromaru-hurt-5.webp",
+    "assets/femc/equinox/art/walk/index.js"
+   ],
+   "placement": "Equinox art 38 (koromaru: hurt); walk.js picks it via frameOf, never a rescuer/helper (EQUINOX-TECH.md \"Art batch 223a\"; Dec 4 2026)"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eq-scared-koromaru.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "756072018d2ae8a0f8dbaaa8fdaa379e4e554c0dce8ea21868a4d54ae8030a72",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/koromaru-scared-0..5.webp",
+   "outputs": [
+    "assets/femc/equinox/art/walk/koromaru-scared-0.webp",
+    "assets/femc/equinox/art/walk/koromaru-scared-1.webp",
+    "assets/femc/equinox/art/walk/koromaru-scared-2.webp",
+    "assets/femc/equinox/art/walk/koromaru-scared-3.webp",
+    "assets/femc/equinox/art/walk/koromaru-scared-4.webp",
+    "assets/femc/equinox/art/walk/koromaru-scared-5.webp",
+    "assets/femc/equinox/art/walk/index.js"
+   ],
+   "placement": "Equinox art 38 (koromaru: scared); walk.js picks it via frameOf, never a rescuer/helper (EQUINOX-TECH.md \"Art batch 223a\"; Dec 4 2026)"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eq-act-koromaru.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "sha256": "6a28d48f9b16d946835a722056670316544d0b1063d2a931b6ba46acac1fa0b2",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/walk/koromaru-act-0..5.webp",
+   "outputs": [
+    "assets/femc/equinox/art/walk/koromaru-act-0.webp",
+    "assets/femc/equinox/art/walk/koromaru-act-1.webp",
+    "assets/femc/equinox/art/walk/koromaru-act-2.webp",
+    "assets/femc/equinox/art/walk/koromaru-act-3.webp",
+    "assets/femc/equinox/art/walk/koromaru-act-4.webp",
+    "assets/femc/equinox/art/walk/koromaru-act-5.webp",
+    "assets/femc/equinox/art/walk/index.js"
+   ],
+   "placement": "Equinox art 38 (koromaru: act); walk.js picks it via frameOf, never a rescuer/helper (EQUINOX-TECH.md \"Art batch 223a\"; Dec 4 2026)"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eqx-breakfast-wrong-1.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "eaf4aca214ae7e0bdb407bee743cf06a17681ec7055bc14f93302b65d5dcca5a",
+   "status": "prepared (feature not built; demo only)",
+   "destination": "assets/femc/cg/eqx-breakfast-wrong-1.webp",
+   "outputs": [
+    "assets/femc/cg/eqx-breakfast-wrong-1.webp"
+   ],
+   "placement": "Equinox art 37 (photos that develop wrong); cut only: the album feature is not built; shown in mockups/equinox-ideas/album.html (EQUINOX-TECH.md \"Art batch 223a\"; Dec 4 2026)"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eqx-breakfast-wrong-2.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "6eef32cda1a6d5ad39435938abd5679626967810a0b6dd1f965f3d749fd3f90c",
+   "status": "prepared (feature not built; demo only)",
+   "destination": "assets/femc/cg/eqx-breakfast-wrong-2.webp",
+   "outputs": [
+    "assets/femc/cg/eqx-breakfast-wrong-2.webp"
+   ],
+   "placement": "Equinox art 37 (photos that develop wrong); cut only: the album feature is not built; shown in mockups/equinox-ideas/album.html (EQUINOX-TECH.md \"Art batch 223a\"; Dec 4 2026)"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eqx-breakfast-wrong-3.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "fd07e17db1de73ab9ceff55d1194afa3f88e610ec6e630db2b4c26e3827d836f",
+   "status": "prepared (feature not built; demo only)",
+   "destination": "assets/femc/cg/eqx-breakfast-wrong-3.webp",
+   "outputs": [
+    "assets/femc/cg/eqx-breakfast-wrong-3.webp"
+   ],
+   "placement": "Equinox art 37 (photos that develop wrong); cut only: the album feature is not built; shown in mockups/equinox-ideas/album.html (EQUINOX-TECH.md \"Art batch 223a\"; Dec 4 2026)"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eqx-lounge-full-wrong-1.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "f17d8f3cfed700eb6d63fce4605769bd29d58210f92d952fc5a320c323f3fae7",
+   "status": "prepared (feature not built; demo only)",
+   "destination": "assets/femc/cg/eqx-lounge-full-wrong-1.webp",
+   "outputs": [
+    "assets/femc/cg/eqx-lounge-full-wrong-1.webp"
+   ],
+   "placement": "Equinox art 37 (photos that develop wrong); cut only: the album feature is not built; shown in mockups/equinox-ideas/album.html (EQUINOX-TECH.md \"Art batch 223a\"; Dec 4 2026)"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eqx-lounge-full-wrong-2.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "eb8bc223fc74ef97a6c6be8faf2664800a2a77a68322e96b6fb7d0f4e7f53b5f",
+   "status": "prepared (feature not built; demo only)",
+   "destination": "assets/femc/cg/eqx-lounge-full-wrong-2.webp",
+   "outputs": [
+    "assets/femc/cg/eqx-lounge-full-wrong-2.webp"
+   ],
+   "placement": "Equinox art 37 (photos that develop wrong); cut only: the album feature is not built; shown in mockups/equinox-ideas/album.html (EQUINOX-TECH.md \"Art batch 223a\"; Dec 4 2026)"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eqx-lounge-full-wrong-3.png",
+   "size": [
+    1672,
+    941
+   ],
+   "sha256": "a70b1ae6301f1a1e28a147fa0681e29ec918c0a0eedcf9df0754d066a9c8de23",
+   "status": "prepared (feature not built; demo only)",
+   "destination": "assets/femc/cg/eqx-lounge-full-wrong-3.webp",
+   "outputs": [
+    "assets/femc/cg/eqx-lounge-full-wrong-3.webp"
+   ],
+   "placement": "Equinox art 37 (photos that develop wrong); cut only: the album feature is not built; shown in mockups/equinox-ideas/album.html (EQUINOX-TECH.md \"Art batch 223a\"; Dec 4 2026)"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eqx-trip-school-vending-minji.png",
+   "size": 2367374,
+   "sha256": "f6484b3a7f6d5e1eadce8e093217969bda61b19713772f97ab9e2a4c8fc38221",
+   "status": "converted and wired",
+   "destination": "assets/femc/cg/",
+   "outputs": [
+    "assets/femc/cg/eqx-trip-school-vending-minji.webp"
+   ],
+   "placement": "school 1 a.m. CG when Solar picks Minji (school.js NIGHT_CG)"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eqx-trip-school-vending-jihoon.png",
+   "size": 2178564,
+   "sha256": "d9192dadf2195fcc695ffe2186ba8157c1cc5c87a3166642df372247ffec2f2d",
+   "status": "converted and wired",
+   "destination": "assets/femc/cg/",
+   "outputs": [
+    "assets/femc/cg/eqx-trip-school-vending-jihoon.webp"
+   ],
+   "placement": "school 1 a.m. CG when Solar picks Jihoon (school.js NIGHT_CG)"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eqx-trip-school-can.png",
+   "size": 1702364,
+   "sha256": "f841288e1883459efb2de78054f5a50a982b492df7bb40e208be6878b0bc032c",
+   "status": "converted and wired",
+   "destination": "assets/femc/cg/",
+   "outputs": [
+    "assets/femc/cg/eqx-trip-school-can.webp"
+   ],
+   "placement": "school rare 1 a.m.: the warm can CG (replaces vending-red + the can prop)"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eqx-trip-beach-dusk-jihoon.png",
+   "size": 2704854,
+   "sha256": "65141be61a5351a5f7c26dc1a9db6798165f6b178e7d988f72a38b5cc3327dbb",
+   "status": "converted and wired",
+   "destination": "assets/femc/cg/",
+   "outputs": [
+    "assets/femc/cg/eqx-trip-beach-dusk-jihoon.webp"
+   ],
+   "placement": "beach dusk sparkler CG; Jihoon is a new sparkler pick (beach.js DUSK / DUSK_CG, NEW lines)"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eqx-trip-onsen-coffeemilk.png",
+   "size": 2573086,
+   "sha256": "62e3583232f3e58ff952af90bd18281296eb8ee0d6d8f8d9a8047a9a3f2bc7e0",
+   "status": "converted and wired",
+   "destination": "assets/femc/cg/",
+   "outputs": [
+    "assets/femc/cg/eqx-trip-onsen-coffeemilk.webp"
+   ],
+   "placement": "inn after table tennis (onsen.js pong end, cgLine)"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eqx-trip-onsen-guestbook.png",
+   "size": 2370847,
+   "sha256": "180c4e9716740037217243ef2bfa26338b14b956943607c128b2e7d3d58cd411",
+   "status": "converted and wired",
+   "destination": "assets/femc/cg/",
+   "outputs": [
+    "assets/femc/cg/eqx-trip-onsen-guestbook.webp"
+   ],
+   "placement": "inn rare check-out guest book CG"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eqx-trip-onsen-hut-jihoon.png",
+   "size": 2385458,
+   "sha256": "ce494f058e908d9c9fc4772214accfc0479618f051fc446c195e42189c07a702",
+   "status": "converted and wired",
+   "destination": "assets/femc/cg/",
+   "outputs": [
+    "assets/femc/cg/eqx-trip-onsen-hut-jihoon.webp"
+   ],
+   "placement": "inn snow hut CG; Jihoon is a new hut pick (onsen.js HUT / HUT_CG, NEW lines)"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eqx-trip-onsen-hut-minji.png",
+   "size": 2518936,
+   "sha256": "70afe0ef3654eaab73578db6f37b66dc837e9f394af87e205ff2e527e5aca5a4",
+   "status": "converted and wired",
+   "destination": "assets/femc/cg/",
+   "outputs": [
+    "assets/femc/cg/eqx-trip-onsen-hut-minji.webp"
+   ],
+   "placement": "inn snow hut CG when Solar picks Minji"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eqx-trip-onsen-slippers.png",
+   "size": 2550883,
+   "sha256": "e9bba86a5d33ba179ed4464f0d7194cee7d6228b453c6b83b5ab4cb8e1e7c4ad",
+   "status": "converted and wired",
+   "destination": "assets/femc/cg/",
+   "outputs": [
+    "assets/femc/cg/eqx-trip-onsen-slippers.webp"
+   ],
+   "placement": "inn slipper rack end CG"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eqx-trip-onsen-soaked.png",
+   "size": 2137888,
+   "sha256": "f9510c51343c23115d403458d8d9b58bd3c870f3b26b11aeb151488b909093a9",
+   "status": "converted and wired",
+   "destination": "assets/femc/cg/",
+   "outputs": [
+    "assets/femc/cg/eqx-trip-onsen-soaked.webp"
+   ],
+   "placement": "inn rare slippers CG"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eq-trip-onsen-yunjin-inn.png",
+   "size": 1628892,
+   "sha256": "5acdec76f122a451bc6fd6a9e9bb7c284de6b8d5546c3dc89fa05005f6753476",
+   "status": "cut, not used yet",
+   "destination": "assets/femc/equinox/art/trips/onsen/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/onsen/yunjin-inn-0.webp",
+    "assets/femc/equinox/art/trips/onsen/yunjin-inn-1.webp",
+    "assets/femc/equinox/art/trips/onsen/yunjin-inn-2.webp",
+    "assets/femc/equinox/art/trips/onsen/yunjin-inn-3.webp",
+    "assets/femc/equinox/art/trips/onsen/yunjin-inn-4.webp",
+    "assets/femc/equinox/art/trips/onsen/yunjin-inn-5.webp"
+   ],
+   "placement": "cut only: no slot uses the inn sheets yet (as the other seven)"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eq-trip-onsen-pong.png",
+   "size": 1023350,
+   "sha256": "3b13f65efb4797bb01afb3284953c77852f04de879f71cc1da031da32f199d97",
+   "status": "converted and wired",
+   "destination": "assets/femc/equinox/art/trips/onsen/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/onsen/pong-0.webp",
+    "assets/femc/equinox/art/trips/onsen/pong-1.webp",
+    "assets/femc/equinox/art/trips/onsen/pong-2.webp",
+    "assets/femc/equinox/art/trips/onsen/pong-3.webp",
+    "assets/femc/equinox/art/trips/onsen/pong-4.webp",
+    "assets/femc/equinox/art/trips/onsen/pong-5.webp"
+   ],
+   "placement": "table tennis paddles and ball (onsen.js playPong)"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eq-trip-onsen-slippers.png",
+   "size": 1541329,
+   "sha256": "cce66665cf401973d4e7581a713dc0a56e6779ab5c50ed532e1a573bab65ce16",
+   "status": "converted and wired",
+   "destination": "assets/femc/equinox/art/trips/onsen/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/onsen/slippers-0.webp",
+    "assets/femc/equinox/art/trips/onsen/slippers-1.webp",
+    "assets/femc/equinox/art/trips/onsen/slippers-2.webp",
+    "assets/femc/equinox/art/trips/onsen/slippers-3.webp",
+    "assets/femc/equinox/art/trips/onsen/slippers-4.webp",
+    "assets/femc/equinox/art/trips/onsen/slippers-5.webp"
+   ],
+   "placement": "slipper rack, one pair per cubby (onsen.js playRack)"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eq-trip-onsen-innkit.png",
+   "size": 1786025,
+   "sha256": "153e02fa2374f2c8cb326defb288aa8700b7d099ae24ff3d0acd5939d78c553b",
+   "status": "converted and wired",
+   "destination": "assets/femc/equinox/art/trips/onsen/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/onsen/innkit-0.webp",
+    "assets/femc/equinox/art/trips/onsen/innkit-1.webp",
+    "assets/femc/equinox/art/trips/onsen/innkit-2.webp",
+    "assets/femc/equinox/art/trips/onsen/innkit-3.webp",
+    "assets/femc/equinox/art/trips/onsen/innkit-4.webp",
+    "assets/femc/equinox/art/trips/onsen/innkit-5.webp"
+   ],
+   "placement": "rare night: Solar's soaked slippers in her cubby (cell 6); other cells unused"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eq-trip-onsen-fx-snowlantern.png",
+   "size": 1480916,
+   "sha256": "479f211893d67a86441e7069fb96e4c420366bd74d71deaaccf236f577437922",
+   "status": "converted and wired",
+   "destination": "assets/femc/equinox/art/trips/onsen/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/onsen/fx-snowlantern-0.webp",
+    "assets/femc/equinox/art/trips/onsen/fx-snowlantern-1.webp",
+    "assets/femc/equinox/art/trips/onsen/fx-snowlantern-2.webp",
+    "assets/femc/equinox/art/trips/onsen/fx-snowlantern-3.webp",
+    "assets/femc/equinox/art/trips/onsen/fx-snowlantern-4.webp",
+    "assets/femc/equinox/art/trips/onsen/fx-snowlantern-5.webp"
+   ],
+   "placement": "snow lanterns along the lantern path (onsen.js lightLanterns)"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eq-trip-onsen-fx-wetprints.png",
+   "size": 1377887,
+   "sha256": "c2b1303c92d0bb8522b5d0c5f5fd60e910987b405f52664afebc627fd9f296a1",
+   "status": "converted and wired",
+   "destination": "assets/femc/equinox/art/trips/onsen/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/onsen/fx-wetprints-0.webp",
+    "assets/femc/equinox/art/trips/onsen/fx-wetprints-1.webp",
+    "assets/femc/equinox/art/trips/onsen/fx-wetprints-2.webp",
+    "assets/femc/equinox/art/trips/onsen/fx-wetprints-3.webp",
+    "assets/femc/equinox/art/trips/onsen/fx-wetprints-4.webp",
+    "assets/femc/equinox/art/trips/onsen/fx-wetprints-5.webp"
+   ],
+   "placement": "rare night footprints up the corridor (onsen.js prints)"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eq-trip-onsen-ui-guestbook.png",
+   "size": 3154162,
+   "sha256": "7f92216b9eccb991bb62f9c29241632f5171a6556a35f4462c78ec684aae7175",
+   "status": "converted and wired",
+   "destination": "assets/femc/equinox/art/trips/onsen/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/onsen/ui-guestbook.webp"
+   ],
+   "placement": "check-out guest book page behind the names (onsen.js checkout)"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eq-trip-onsen-ui-card.png",
+   "size": 2277260,
+   "sha256": "61bb2b13016fba83b823702355ccae93664f0ba6dc7323ec752b6b1fa627b848",
+   "status": "converted and wired",
+   "destination": "assets/femc/equinox/art/trips/onsen/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/onsen/ui-card.webp"
+   ],
+   "placement": "inn title card art (onsen.js depart)"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eq-trip-onsen-ui-places.png",
+   "size": 1412757,
+   "sha256": "f54cbb6d499b90f4fdf6a925dee2be9dd250de145956521f1ddf1856e51021a7",
+   "status": "converted and wired",
+   "destination": "assets/femc/equinox/art/trips/onsen/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/onsen/ui-places-0.webp",
+    "assets/femc/equinox/art/trips/onsen/ui-places-1.webp",
+    "assets/femc/equinox/art/trips/onsen/ui-places-2.webp",
+    "assets/femc/equinox/art/trips/onsen/ui-places-3.webp",
+    "assets/femc/equinox/art/trips/onsen/ui-places-4.webp",
+    "assets/femc/equinox/art/trips/onsen/ui-places-5.webp"
+   ],
+   "placement": "inn planner badges (onsen.js PLAN ic)"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eqx-trip-snow-lodge-day.png",
+   "size": 3226075,
+   "sha256": "7694b01041dff72b6516016f6315ef4ce9b2acf57ac2f34ffbb0fb7673b18829",
+   "status": "converted and wired",
+   "destination": "assets/femc/bg/",
+   "outputs": [
+    "assets/femc/bg/eqx-trip-snow-lodge-day.webp"
+   ],
+   "placement": "ski: arrival, the planner, the siege, the bus"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eqx-trip-snow-lodge-night.png",
+   "size": 2782764,
+   "sha256": "6fa26d2275b46bdd456148902730ee6ec5dfffab090512e2d2f47fdb5af1a547",
+   "status": "converted and wired",
+   "destination": "assets/femc/bg/",
+   "outputs": [
+    "assets/femc/bg/eqx-trip-snow-lodge-night.webp"
+   ],
+   "placement": "ski: the night"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eqx-trip-snow-slope.png",
+   "size": 3137538,
+   "sha256": "8ac80cd77eac646c4f129d055f46e7370d142e1650e3022d9145da17d4f3bdfb",
+   "status": "converted and wired",
+   "destination": "assets/femc/bg/",
+   "outputs": [
+    "assets/femc/bg/eqx-trip-snow-slope.webp"
+   ],
+   "placement": "ski: downhill title / backdrop (and stands in for whiteout)"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eqx-trip-snow-bunny.png",
+   "size": 2819701,
+   "sha256": "dac3565bc4834ba0d5fb0160044d3f592ab44d18773d93980753af999856645a",
+   "status": "converted and wired",
+   "destination": "assets/femc/bg/",
+   "outputs": [
+    "assets/femc/bg/eqx-trip-snow-bunny.webp"
+   ],
+   "placement": "ski planner: Ski lesson"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eqx-trip-snow-lift.png",
+   "size": 2599173,
+   "sha256": "61c85c61fae22d658fa2229eba3c04e0fc8c3547a584700ef36b3b57500972da",
+   "status": "converted and wired",
+   "destination": "assets/femc/bg/",
+   "outputs": [
+    "assets/femc/bg/eqx-trip-snow-lift.webp"
+   ],
+   "placement": "ski planner: The top lift"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eqx-trip-snow-lift-night.png",
+   "size": 1934233,
+   "sha256": "b4849668df3f41a265e15c4d092c54de22fc3dcb061d90436a2ca70222bc845b",
+   "status": "converted and wired",
+   "destination": "assets/femc/bg/",
+   "outputs": [
+    "assets/femc/bg/eqx-trip-snow-lift-night.webp"
+   ],
+   "placement": "ski rare 2 a.m. chairlift"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eqx-trip-snow-cafe.png",
+   "size": 3094270,
+   "sha256": "82de6ef480310ec9b711e7fb84dd20137f0053d889cc144d57255910fe8d08a2",
+   "status": "converted and wired",
+   "destination": "assets/femc/bg/",
+   "outputs": [
+    "assets/femc/bg/eqx-trip-snow-cafe.webp"
+   ],
+   "placement": "ski planner: Lodge café"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eqx-trip-snow-snowmen.png",
+   "size": 2836254,
+   "sha256": "e672fcaf29c67fba6dca8b037c3ff7ffe622fedca9a63996e346b3fea09aee8f",
+   "status": "converted and wired",
+   "destination": "assets/femc/bg/",
+   "outputs": [
+    "assets/femc/bg/eqx-trip-snow-snowmen.webp"
+   ],
+   "placement": "ski planner: Snowman contest"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eqx-trip-snow-fireplace.png",
+   "size": 2625162,
+   "sha256": "aac7fa6e2e2838c8b4a42cfd4ccfab0aa5b6d853f49b672c77aa35d38cb28644",
+   "status": "converted and wired",
+   "destination": "assets/femc/bg/",
+   "outputs": [
+    "assets/femc/bg/eqx-trip-snow-fireplace.webp"
+   ],
+   "placement": "ski: the fire at 11 p.m."
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eqx-trip-snow-fort-far.png",
+   "size": 2399800,
+   "sha256": "49d14835a4dcb813bc98a1639d72aa6fcadd6050934b47c443c9bdcab6dd7938",
+   "status": "converted and wired",
+   "destination": "assets/femc/equinox/art/trips/snow/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/snow/fort-far.webp"
+   ],
+   "placement": "ski snowball siege far layer"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eqx-trip-snow-fort-floor.png",
+   "size": 1444944,
+   "sha256": "efef6f6cb547d6266827ffd38a67181efd044038d2896c3ed4375bb09679dfae",
+   "status": "converted and wired",
+   "destination": "assets/femc/equinox/art/trips/snow/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/snow/fort-floor.webp"
+   ],
+   "placement": "ski snowball siege ground strip"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eqx-trip-snow-run.png",
+   "size": 2442609,
+   "sha256": "0db31d7bfbb774c014ad1a5a9e2aa98aa7ac0e3ae7b24e8b20d134319f0a0644",
+   "status": "converted and wired",
+   "destination": "assets/femc/equinox/art/trips/snow/",
+   "outputs": [
+    "assets/femc/equinox/art/trips/snow/run.webp"
+   ],
+   "placement": "ski downhill scrolling run"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eqx-trip-snow-fire-haechan.png",
+   "size": 2545323,
+   "sha256": "4bdd0cb8673d61e56d9c171bbf892be2d42c741332591eb51a77c3233765167f",
+   "status": "converted and wired",
+   "destination": "assets/femc/cg/",
+   "outputs": [
+    "assets/femc/cg/eqx-trip-snow-fire-haechan.webp"
+   ],
+   "placement": "ski fire CG (Haechan pick)"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eqx-trip-snow-fire-jungwon.png",
+   "size": 2803687,
+   "sha256": "56baa81112be8bf8a610ed923e4b15bfa98c7f3e4b985ff49eed60cfc497f338",
+   "status": "converted and wired",
+   "destination": "assets/femc/cg/",
+   "outputs": [
+    "assets/femc/cg/eqx-trip-snow-fire-jungwon.webp"
+   ],
+   "placement": "ski fire CG (Jungwon pick)"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eqx-trip-snow-fire-minji.png",
+   "size": 2651679,
+   "sha256": "80c6eda5a136ff964f4be4d6b1d0a60c9ee472fcd891cdb01f3f65e5064af7f6",
+   "status": "converted and wired",
+   "destination": "assets/femc/cg/",
+   "outputs": [
+    "assets/femc/cg/eqx-trip-snow-fire-minji.webp"
+   ],
+   "placement": "ski fire CG (Minji pick; NEW lines)"
+  },
+  {
+   "batch": 223,
+   "source": "Equinox/eq-trip-snow-yunjin-siege.png",
+   "size": 1606406,
+   "sha256": "b16bae1258607a0b3d5d99f2d23c40f2ed191b43200d4911f389a35a59785af2",
+   "status": "skipped: misnamed (not a siege sheet)",
+   "destination": "",
+   "outputs": [],
+   "placement": "NOT cut: the file is a second drawing of her inn sheet (coffee milk, slippers, snow lantern), not a siege sheet; tools/equinox-trip.py SKIP"
   }
  ],
  "batch1Validation": {
@@ -74657,5 +75410,15 @@
    "jsc checkSyntax on every JS file touched and the stat-up demo's script; tools/femc-check-scenes.py OK"
   ],
   "notes": "Sources only read. Text photos (3: seen strip / school / shrine) recorded by tools/femc-text-photos.py under this batch."
+ },
+ "batch223Validation": {
+  "date": "2026-12-04",
+  "sources": 51,
+  "checks": [
+   "contact sheets of every cut (Koromaru beside his walk on one ground line; trip props, Yunjin, snow)",
+   "Koromaru climb/act scaled by body area (SCALE_FIX)",
+   "jsc on every JS touched; tools/femc-check-scenes.py OK"
+  ],
+  "notes": "eq-trip-snow-yunjin-siege.png is a second drawing of Yunjin's inn sheet, not the siege: not cut (equinox-trip.py SKIP); 56D-YUN3 put back on the art list. The six wrong photos are prepared only (album not built)."
  }
 }

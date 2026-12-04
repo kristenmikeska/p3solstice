@@ -21,8 +21,8 @@
    map for that one pick. pad.js hook: a ctl with `prompts` gives the pad bar its own list.
    When: a Well floor (floor.blockId, not a hidden floor) whose block has its layers in EQX_WELL_LAYERS (far, floor, prop, open)
    and Solar's walk in EQX_WALK_INDEX. Today (Nov 28): blocks 1-7. The Field (block 8) keeps the map until its open sheet is in.
-   Who walks: Solar and the party in battle order (up to three) that have a walk sheet; a fighter with no walk art (Ken,
-   Koromaru) stays off-screen. The follower: its walk (creep), fading with the meter; with its `appear` / `vanish` sheets
+   Who walks: Solar and the party in battle order (up to three) that have a walk sheet; a fighter with no walk art (Ken)
+   stays off-screen. Koromaru has every kind since art batch 223a (Dec 4 2026) but is never a rescuer or a helper (FULL, startTrip). The follower: its walk (creep), fading with the meter; with its `appear` / `vanish` sheets
    (art batch 189) it gathers when it shows and comes apart when Solar faces it (fades instead under reduced motion);
    `close`, `reach` and `peek` play in the grabs and peeks ("The follower's grabs and peeks", Nov 27). A kind someone lacks falls back (run / sneak / scared / stairs → walk, jump → walk with
    the arc, act / hurt / light / signal → idle → walk frame 0). Solar's signal 5 (hiding) is not used (not approved).
@@ -356,7 +356,8 @@
      back edge of the screen and it looks round it; it ducks back if Solar turns to it, or after a few seconds.
      romance = the game save's link route (practice mode: always friend). Hooks: window.__eqxGrab(kind) starts one now,
      __eqxPeek() a peek; state() lists grab / peek. */
-  const FULL = id => has(id, 'run') && has(id, 'act') && has(id, 'hurt');
+  // never Koromaru (art batch 223a: he has run / act / hurt now): a dog doesn't shove it off or give her a hand
+  const FULL = id => id !== 'koromaru' && has(id, 'run') && has(id, 'act') && has(id, 'hurt');
   const NAMES = { solar: 'Solar', aigis: 'Aigis', akihiko: 'Akihiko', haechan: 'Haechan', hanni: 'Hanni', hyein: 'Hyein', jihoon: 'Jihoon',
     jungwon: 'Jungwon', junpei: 'Junpei', minji: 'Minji', mitsuru: 'Mitsuru', shinjiro: 'Shinjiro', yukari: 'Yukari', yunjin: 'Yunjin' };
   function gameS() { try { const G = W.parent !== W ? W.parent.FemcGame : W.FemcGame; return (G && G.S) || null; } catch (e) { return null; } }
@@ -588,7 +589,7 @@
     const vs = S.F.filter(m => m.id !== 'koromaru' && has(m.id, 'hurt') && !m.gc && m.st === 'walk');
     if (!vs.length) return false;
     const v = vs[Math.floor(Math.random() * vs.length)];
-    const hs = S.F.filter(m => m !== v && has(m.id, 'act') && !m.gc).sort((a, b) => Math.abs(a.x - v.x) - Math.abs(b.x - v.x));
+    const hs = S.F.filter(m => m !== v && m.id !== 'koromaru' && has(m.id, 'act') && !m.gc).sort((a, b) => Math.abs(a.x - v.x) - Math.abs(b.x - v.x));
     const h = hs[0] || null;
     v.gc = true; v.moving = false; if (h) h.gc = true;
     play(v, 'hurt', [1, 2, 3], 0.55, () => play(v, 'hurt', [3], 99)); dust(v.x, GY, 6); cue('—!', v.x, GY - SH * 1.1, 'close');

@@ -17,10 +17,10 @@
    read wrong (noted in EQUINOX-TECH).
    Art in use (EQX_TRIPS.school): every background, the walk / night / pillow / sneak sheets, pillows, futons, cans, souvenirs,
    the flashlight, the title card and the planner badges, CGs train-cards, class-photo, pillowfight, caught, vending-haechan,
-   vending-jungwon. Placeholders until cut (the real file replaces each by itself, see trips.js "Art"):
-     vending-minji / vending-jihoon / vending-friends  -> no CG (whoever she picked stays on their sheet, as the demo)
+   vending-jungwon and (art batch 223b, Dec 4) vending-minji, vending-jihoon and the rare can. Placeholders until cut (the real
+   file replaces each by itself, see trips.js "Art"):
+     vending-friends                                    -> no CG (whoever she picked stays on their sheet, as the demo)
      count (the teacher counts seven)                   -> the rare room background, room-seventh
-     can (the warm can)                                 -> the rare vending corner, vending-red, with the warm can prop
      kimono-cg                                          -> the walk-in, as the demo
    The red light behind Solar in the corridor stays drawn in code (as the demo), and the corridor-red background shows on the
    rare ending lines. New lines (not in the demo): the three short "lights out" / home lines marked NEW below. */

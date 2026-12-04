@@ -1,4 +1,4 @@
-/* Persona 3: Equinox · trips and special events (EQUINOX-ART-TODO 56; art batches 210-211, Nov 29-30): what is cut. Written
+/* Persona 3: Equinox · trips and special events (EQUINOX-ART-TODO 56; art batches 210-211, Nov 29-30; 223b, Dec 4): what is cut. Written
    by tools/equinox-trip.py, never by hand. Files: assets/femc/equinox/art/trips/<trip>/*.webp (backgrounds and CGs go to
    the usual bg/ and cg/ folders and are not listed here).
    window.EQX_TRIPS = {
@@ -16,7 +16,9 @@
                          sat at ox, oy inside its grid cell cw x ch (like EQX_WALK_FX); native size = walk px. fx-* are
                          effects (anchor them on the cell), ui-places the planner icons, the rest props
        ui: { <name>: { w, h, v } }   single pictures <name>.webp: ui-card (opaque title-card art), ui-blindfold
-                         (a see-through full-screen overlay)
+                         (a see-through full-screen overlay), ui-guestbook (a transparent page, trimmed)
+       scroll: { <slug>: { w, h, v, seam } }   (Dec 4) tall pictures that scroll top to bottom, <slug>.webp (the ski
+                         weekend's downhill run); seam = how far the top and bottom rows differ (0 = a perfect repeat)
        bg, cg: [slug, ...]   (Dec 2) the backgrounds / CGs cut as assets/femc/bg|cg/eqx-trip-<trip>-<slug>.webp:
                          equinox/trips.js shows a placeholder for any picture not listed (--index-only refreshes these)
        A key ending -v1 / -v2 (people slugs, props) is one of two versions of the same sheet: pick one at random
@@ -40,6 +42,7 @@ window.EQX_TRIPS = {
   "cg": [
    "beachhouse-cg",
    "dusk-haechan",
+   "dusk-jihoon",
    "dusk-jungwon",
    "dusk-minji",
    "pier-cg",
@@ -937,8 +940,14 @@ window.EQX_TRIPS = {
    "street"
   ],
   "cg": [
+   "coffeemilk",
+   "guestbook",
    "hut-haechan",
-   "hut-jungwon"
+   "hut-jihoon",
+   "hut-jungwon",
+   "hut-minji",
+   "slippers",
+   "soaked"
   ],
   "people": {
    "haechan": {
@@ -1145,6 +1154,15 @@ window.EQX_TRIPS = {
     }
    },
    "yunjin": {
+    "inn": {
+     "ax": 136,
+     "f": 1.013,
+     "gy": 476,
+     "h": 483,
+     "n": 6,
+     "v": "5acdec76",
+     "w": 414
+    },
     "pong": {
      "ax": 355,
      "f": 1.164,
@@ -1163,6 +1181,344 @@ window.EQX_TRIPS = {
      "v": "84304a74",
      "w": 277
     }
+   }
+  },
+  "props": {
+   "fx-snowlantern": {
+    "c": [
+     [
+      317,
+      227,
+      106,
+      167,
+      517,
+      537
+     ],
+     [
+      317,
+      228,
+      93,
+      167,
+      504,
+      537
+     ],
+     [
+      317,
+      228,
+      94,
+      166,
+      515,
+      537
+     ],
+     [
+      317,
+      228,
+      106,
+      143,
+      516,
+      487
+     ],
+     [
+      317,
+      229,
+      94,
+      142,
+      505,
+      487
+     ],
+     [
+      317,
+      229,
+      94,
+      142,
+      515,
+      487
+     ]
+    ],
+    "n": 6,
+    "v": "479f2118"
+   },
+   "fx-wetprints": {
+    "c": [
+     [
+      347,
+      200,
+      78,
+      149,
+      510,
+      520
+     ],
+     [
+      345,
+      168,
+      84,
+      183,
+      502,
+      520
+     ],
+     [
+      380,
+      235,
+      74,
+      133,
+      524,
+      520
+     ],
+     [
+      379,
+      209,
+      62,
+      151,
+      507,
+      504
+     ],
+     [
+      379,
+      112,
+      67,
+      248,
+      513,
+      504
+     ],
+     [
+      380,
+      110,
+      66,
+      248,
+      516,
+      504
+     ]
+    ],
+    "n": 6,
+    "v": "c2b1303c"
+   },
+   "innkit": {
+    "c": [
+     [
+      157,
+      331,
+      197,
+      119,
+      457,
+      512
+     ],
+     [
+      387,
+      300,
+      105,
+      146,
+      560,
+      512
+     ],
+     [
+      360,
+      307,
+      69,
+      139,
+      519,
+      512
+     ],
+     [
+      402,
+      383,
+      46,
+      63,
+      511,
+      512
+     ],
+     [
+      359,
+      324,
+      63,
+      89,
+      487,
+      512
+     ],
+     [
+      402,
+      344,
+      65,
+      86,
+      538,
+      512
+     ]
+    ],
+    "n": 6,
+    "v": "153e02fa"
+   },
+   "pong": {
+    "c": [
+     [
+      140,
+      223,
+      193,
+      160,
+      524,
+      527
+     ],
+     [
+      33,
+      228,
+      228,
+      154,
+      485,
+      527
+     ],
+     [
+      142,
+      225,
+      189,
+      159,
+      527,
+      527
+     ],
+     [
+      36,
+      35,
+      246,
+      224,
+      512,
+      497
+     ],
+     [
+      47,
+      31,
+      233,
+      226,
+      475,
+      497
+     ],
+     [
+      222,
+      189,
+      166,
+      144,
+      549,
+      497
+     ]
+    ],
+    "n": 6,
+    "v": "3b13f65e"
+   },
+   "slippers": {
+    "c": [
+     [
+      328,
+      345,
+      97,
+      95,
+      514,
+      524
+     ],
+     [
+      331,
+      345,
+      88,
+      95,
+      506,
+      524
+     ],
+     [
+      331,
+      346,
+      89,
+      95,
+      516,
+      524
+     ],
+     [
+      334,
+      350,
+      95,
+      84,
+      514,
+      500
+     ],
+     [
+      336,
+      351,
+      87,
+      84,
+      508,
+      500
+     ],
+     [
+      336,
+      351,
+      84,
+      84,
+      514,
+      500
+     ]
+    ],
+    "n": 6,
+    "v": "cce66665"
+   },
+   "ui-places": {
+    "c": [
+     [
+      479,
+      484,
+      15,
+      11,
+      509,
+      510
+     ],
+     [
+      481,
+      485,
+      15,
+      11,
+      511,
+      510
+     ],
+     [
+      480,
+      485,
+      16,
+      11,
+      516,
+      510
+     ],
+     [
+      479,
+      484,
+      15,
+      14,
+      509,
+      514
+     ],
+     [
+      480,
+      485,
+      15,
+      14,
+      510,
+      514
+     ],
+     [
+      482,
+      484,
+      16,
+      14,
+      517,
+      514
+     ]
+    ],
+    "n": 6,
+    "v": "f54cbb6d"
+   }
+  },
+  "ui": {
+   "ui-card": {
+    "h": 941,
+    "v": "61bb2b13",
+    "w": 1672
+   },
+   "ui-guestbook": {
+    "h": 1425,
+    "v": "7f92216b",
+    "w": 1064
    }
   }
  },
@@ -1188,12 +1544,15 @@ window.EQX_TRIPS = {
    "vending-red"
   ],
   "cg": [
+   "can",
    "caught",
    "class-photo",
    "pillowfight",
    "train-cards",
    "vending-haechan",
-   "vending-jungwon"
+   "vending-jihoon",
+   "vending-jungwon",
+   "vending-minji"
   ],
   "layers": {
    "corridor": {
@@ -1955,6 +2314,47 @@ window.EQX_TRIPS = {
     "h": 941,
     "v": "1bcd476b",
     "w": 1672
+   }
+  }
+ },
+ "snow": {
+  "bg": [
+   "bunny",
+   "cafe",
+   "fireplace",
+   "lift",
+   "lift-night",
+   "lodge-day",
+   "lodge-night",
+   "slope",
+   "snowmen"
+  ],
+  "cg": [
+   "fire-haechan",
+   "fire-jungwon",
+   "fire-minji"
+  ],
+  "layers": {
+   "fort": {
+    "far": {
+     "h": 822,
+     "v": "49d14835",
+     "w": 1914
+    },
+    "floor": {
+     "h": 253,
+     "top": 3,
+     "v": "efef6f6c",
+     "w": 1536
+    }
+   }
+  },
+  "scroll": {
+   "run": {
+    "h": 1879,
+    "seam": 15.9,
+    "v": "0db31d7b",
+    "w": 837
    }
   }
  },

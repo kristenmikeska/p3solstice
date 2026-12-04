@@ -38,6 +38,10 @@ OUT
     both are kept, as <slug>-v1 and <slug>-v2. qx-trip-* (a missing leading e in Kat's file name) is read as eqx-trip-*.
     A sheet that isn't truly transparent (a faint haze or fill) is cleaned in our copy first (clean(): only what's within 6 px
     of alpha > 128 is kept); the run lists which ones needed it.
+  art batch 223b (Dec 4): the ski weekend's CGs (CGS['snow']); tall scrolling pictures (SCROLL: the downhill `run`, 9:21) ->
+    trips/<trip>/<slug>.webp RGB q86 + index `scroll`; the siege sheet stands on its wind-up / throw cells; a sheet whose
+    person has no walk in this trip yet scales to their Well walk fig (what a trip walk is cut to); ui-guestbook is one
+    transparent picture (clean_fx, trimmed).
   index: assets/femc/equinox/art/trips/index.js, window.EQX_TRIPS (its header documents the fields). Other trips' entries
   are kept as they are when only some trips are run.
 """
@@ -64,18 +68,30 @@ CGS = {'school': ['class-photo', 'train-cards', 'pillowfight', 'caught', 'vendin
                   'vending-jihoon', 'vending-friends', 'count', 'can'],
        'beach': ['dusk-haechan', 'dusk-jungwon', 'dusk-minji', 'dusk-jihoon', 'dusk-friends', 'volleyball', 'watermelon'],
        'onsen': ['hut-haechan', 'hut-jungwon', 'hut-minji', 'hut-jihoon', 'hut-friends', 'pingpong', 'coffeemilk', 'slippers',
-                 'soaked', 'guestbook']}
+                 'soaked', 'guestbook'],
+       # art batch 223b (Dec 4): the ski weekend (56D-CG1..11)
+       'snow': ['fire-haechan', 'fire-jungwon', 'fire-minji', 'fire-jihoon', 'fire-friends', 'fire-mitsuru', 'siege', 'lesson',
+                'liftride', 'figure', 'liftnight']}
+# tall pictures that scroll top to bottom (art batch 223b: the ski weekend's downhill run, 56D-BG14), not 16:9 backgrounds:
+# -> trips/<trip>/<slug>.webp (RGB q86, native), index `scroll.<slug> = { w, h, v, seam }` (seam: the top / bottom rows' match)
+SCROLL = {'snow': ['run']}
 PEOPLE = {'solar', 'haechan', 'jungwon', 'minji', 'jihoon', 'hanni', 'hyein', 'yunjin'}
-SINGLE = {'ui-card', 'ui-blindfold'}   # one picture, not a 3 x 2 sheet
+SINGLE = {'ui-card', 'ui-blindfold', 'ui-guestbook'}   # one picture, not a 3 x 2 sheet
 KEEP_ALPHA = {'ui-blindfold'}           # see-through on purpose: never cleaned
+CUT_ALPHA = {'ui-guestbook'}            # art batch 223b: one transparent picture (the inn's guest-book page): clean_fx, trimmed
 # standing cells per sheet slug (for the scale; walk = every cell): night idle in / out and the can; pillow the wind-up and the
 # throw (the ready crouch, the duck and the hit are low); sneak pressed flat to the doorway and caught in the light
 STAND = {'night': [0, 1, 5], 'pillow': [1, 2], 'sneak': [4, 5],
          # the beach (art batch 211): idle breathing in / out; melon the still sparkler (cell 5); volley the set (see HEADTOP)
-         'idle': [0, 1], 'melon': [4], 'volley': [2]}
+         'idle': [0, 1], 'melon': [4], 'volley': [2],
+         # the ski weekend (art batch 223b): siege the wind-up and the throw (scoop, pack, duck and hit are low)
+         'siege': [2, 3]}
 HEADTOP = {'volley'}                   # measured to the head's top above the torso (hands and ball above the head)
 ew.AIR['trip-volley'] = [3, 4]         # the spike: in the air
 SCALE_FIX = {('onsen', 'solar', 'walk'): 1.004}   # Dec 2: her hairpin is hidden on this sheet; matched to her school-trip walk's head-to-heel (x0.996)
+# sheets that aren't what their name says (left uncut; listed so a re-run doesn't cut them): art batch 223b, Kat's
+# eq-trip-snow-yunjin-siege.png is a second drawing of her inn sheet (coffee milk, slippers, snow lantern), not the siege
+SKIP = {('snow', 'yunjin', 'siege')}
 CLEANED = []                           # sheets whose background wasn't truly transparent (printed at the end)
 SOLAR_PIN = None                       # set in main: Solar's Well walk hairpin-to-feet (walk px)
 
@@ -145,11 +161,18 @@ def sources(trip):
 
 
 # ── backgrounds and CGs ──────────────────────────────────────────────────────
-def flat(trip, srcs, rep):
+def flat(trip, srcs, rep, idx_scroll):
     for stem, p in sorted(srcs.items()):
         if not stem.startswith(f'eqx-trip-{trip}-'): continue
         slug = stem[len(f'eqx-trip-{trip}-'):]
         if slug.endswith('-far') or slug.endswith('-floor'): continue
+        if slug in SCROLL.get(trip, []):
+            im = Image.open(p).convert('RGB'); a = np.asarray(im).astype(float)
+            seam = round(float(np.abs(a[0] - a[-1]).mean()), 1)   # 0 = the top and bottom rows match exactly
+            save(im, OUT / trip / f'{slug}.webp', 86)
+            idx_scroll[slug] = {'w': im.width, 'h': im.height, 'v': ew.sha([p]), 'seam': seam}
+            rep.append(f'scroll {slug}: {im.width}x{im.height}, top/bottom row difference {seam} (of 255)')
+            continue
         dest = (CG if slug in CGS.get(trip, []) or slug.endswith('-cg') else BG) / f'{stem}.webp'
         im = Image.open(p).convert('RGB'); save(im, dest, 86)
         rep.append(f'{"cg" if dest.parent == CG else "bg"} {stem}: {im.width}x{im.height} -> {dest.relative_to(ROOT)}')
@@ -197,7 +220,8 @@ def people(trip, srcs, idx, pv, walk_idx, rep):
     sheets = {}
     for stem, p in srcs.items():
         m = re.match(rf'eq-trip-{trip}-([a-z]+)-([a-z0-9-]+)$', stem)
-        if m and m.group(1) in PEOPLE: sheets.setdefault(m.group(1), {})[vslug(m.group(2))] = p
+        if m and m.group(1) in PEOPLE and (trip, m.group(1), vslug(m.group(2))) not in SKIP: sheets.setdefault(m.group(1), {})[vslug(m.group(2))] = p
+        elif m and m.group(1) in PEOPLE: print('SKIP', p.name, '(SKIP: not the sheet its name says)')
     well2 = Image.open(WALK / 'solar-walk-2.webp').convert('RGBA'); wgy = walk_idx['solar']['walk']['gy']
     for who in sorted(sheets):
         kinds = sheets[who]; entry = ppl.setdefault(who, {})
@@ -221,7 +245,8 @@ def people(trip, srcs, idx, pv, walk_idx, rep):
             elif slug == 'walk':
                 ht = max(m['ht'] for *_, m in frames); f, how = walk_idx[who]['walk']['fig'] / ht, f'ht {ht} vs Well fig {walk_idx[who]["walk"]["fig"]}'
             else:
-                if not ref_ht: print('no trip walk yet for', who, '(skipping', slug + ')'); continue
+                if not ref_ht:   # art batch 223b: Yunjin's ski siege came before her ski walk: a trip walk is cut to her Well walk's fig
+                    ref_ht = walk_idx[who]['walk']['fig']; print(f'no {trip} walk for {who}: {slug} scaled to the Well walk fig {ref_ht}')
                 st = float(np.median([frames[i][3]['ht'] for i in stand])); f, how = ref_ht / st, f'stand {st:.0f} vs trip walk {ref_ht:.0f}'
             anchors = ew.place(frames, 'trip-volley' if base == 'volley' else '', f)
             ims, w, h, ax, gy = ew.compose(frames, anchors, f)
@@ -243,7 +268,12 @@ def props(trip, srcs, idx, pv, rep):
         if not m or m.group(1).split('-')[0] in PEOPLE: continue
         name = vslug(m.group(1)); src = Image.open(p)
         if name in SINGLE:
-            if src.mode == 'RGBA' and name in KEEP_ALPHA:
+            if name in CUT_ALPHA:
+                raw = src.convert('RGBA'); im, haze = clean_fx(raw)
+                if haze > 0.001: CLEANED.append(f'{p.name}: {haze:.1%} of its pixels had stray alpha ({vis(raw, im):.0%} of that visible; cleared in our copy)')
+                b = ew.trim_box(im); im = im.crop(b) if b else im; save(im, OUT / trip / f'{name}.webp')
+                note = f'transparent, trimmed to {im.width}x{im.height}'
+            elif src.mode == 'RGBA' and name in KEEP_ALPHA:
                 im = src.convert('RGBA'); save(im, OUT / trip / f'{name}.webp')
                 a = np.asarray(im.getchannel('A')); note = f'see-through overlay, alpha {int(np.median(a))} (median), kept as drawn'
             else:
@@ -274,7 +304,7 @@ def props(trip, srcs, idx, pv, rep):
             sh.save(Path(pv) / f'{trip}-props-{name}.png')
 
 
-HEADER = ('/* Persona 3: Equinox · trips and special events (EQUINOX-ART-TODO 56; art batches 210-211, Nov 29-30): what is cut. Written\n'
+HEADER = ('/* Persona 3: Equinox · trips and special events (EQUINOX-ART-TODO 56; art batches 210-211, Nov 29-30; 223b, Dec 4): what is cut. Written\n'
       '   by tools/equinox-trip.py, never by hand. Files: assets/femc/equinox/art/trips/<trip>/*.webp (backgrounds and CGs go to\n'
       '   the usual bg/ and cg/ folders and are not listed here).\n'
       '   window.EQX_TRIPS = {\n'
@@ -292,7 +322,9 @@ HEADER = ('/* Persona 3: Equinox · trips and special events (EQUINOX-ART-TODO 5
       '                         sat at ox, oy inside its grid cell cw x ch (like EQX_WALK_FX); native size = walk px. fx-* are\n'
       '                         effects (anchor them on the cell), ui-places the planner icons, the rest props\n'
       '       ui: { <name>: { w, h, v } }   single pictures <name>.webp: ui-card (opaque title-card art), ui-blindfold\n'
-      '                         (a see-through full-screen overlay)\n'
+      '                         (a see-through full-screen overlay), ui-guestbook (a transparent page, trimmed)\n'
+      '       scroll: { <slug>: { w, h, v, seam } }   (Dec 4) tall pictures that scroll top to bottom, <slug>.webp (the ski\n'
+      '                         weekend\'s downhill run); seam = how far the top and bottom rows differ (0 = a perfect repeat)\n'
       '       bg, cg: [slug, ...]   (Dec 2) the backgrounds / CGs cut as assets/femc/bg|cg/eqx-trip-<trip>-<slug>.webp:\n'
       '                         equinox/trips.js shows a placeholder for any picture not listed (--index-only refreshes these)\n'
       '       A key ending -v1 / -v2 (people slugs, props) is one of two versions of the same sheet: pick one at random\n'
@@ -326,10 +358,10 @@ def main():
         if not srcs: continue
         (OUT / trip).mkdir(parents=True, exist_ok=True)
         rep = []; t = IDX.setdefault(trip, {})
-        (None if only_people else flat(trip, srcs, rep)); layers(trip, srcs, t, pv, rep); people(trip, srcs, t, pv, walk_idx, rep)
+        (None if only_people else flat(trip, srcs, rep, t.setdefault('scroll', {}))); layers(trip, srcs, t, pv, rep); people(trip, srcs, t, pv, walk_idx, rep)
         (None if only_people else props(trip, srcs, t, pv, rep))
         flat_lists(trip, t)
-        for k in ('layers', 'people', 'props', 'ui'):
+        for k in ('layers', 'people', 'props', 'ui', 'scroll'):
             if not t.get(k): t.pop(k, None)
         print(f'── {trip} ({len(srcs)} sources)\n' + '\n'.join(rep))
     js = HEADER

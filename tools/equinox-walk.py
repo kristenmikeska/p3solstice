@@ -74,6 +74,9 @@ STAND = {'idle': [0, 1], 'scared': [0, 5], 'act': [3, 4, 5], 'light': [0, 1, 2],
 AIR = {'jump': [2, 3, 4], 'run': [2, 5], 'drop': [1, 2]}                          # frames drawn with the feet off the ground
 HIPS = {'stairs', 'climb'}                                                         # aligned on the hips, not the feet
 SCALE_FIX = {('solar', 'scared'): 1.0}      # (id, kind): scale vs the walk, by hand, where the measured one looks wrong on the contact sheet
+# Koromaru (art batch 223a, Dec 4 2026): a dog's "standing height" isn't comparable in a leap up the ladder (tall diagonal
+# frames: 0.73, drawn ~20% small) or sitting (act 3 / 5: head up, 0.86); both set from body area (sqrt of median area vs the walk)
+SCALE_FIX.update({('koromaru', 'climb'): 0.92, ('koromaru', 'act'): 0.94})
 AS_DRAWN = {'dread'}   # the follower's legs fade into smoke: no feet to find, so its cells keep their drawn heights
 S_FIX = {'jungwon': 1.03, 'dread': 1.5, 'koromaru': 0.37, 'wander-harvester': 1.4, 'wander-windfall': 0.55}   # Koromaru: about 14% of the stage to Solar's 38% (art wiring 38). s not measurable: Jungwon's frames are separate big pictures; the follower's spec
 # the follower's one-shot sheets (Nov 26): wisps that are nearly empty (appear / vanish), an arm that reaches (would drag the
