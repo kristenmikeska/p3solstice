@@ -444,13 +444,15 @@
       const a = get(src);
       a.muted = !musicOn();
       if (cur && cur !== a) { const old = cur; fade(old, 0, 450, () => old.pause()); }
+      // Any other screen track still running (one that lost its place in `cur`) fades out too: only one track at a time.
+      Object.values(pool).forEach(x => { if (x !== a && x !== cur && !x.paused) fade(x, 0, 450, () => x.pause()); });
       if (cur === a && !a.paused && !restart) return;
       cur = a;
       if (restart) { try { a.currentTime = 0; } catch (e) {} }
       a.volume = 0;
       const p = a.play();
       const ok = () => { pending = false; if (cur !== a) { a.pause(); return; } if (world && cur === a) { a.pause(); return; } fade(a, VOL(), 700); }; // replaced while it was starting: stop it (two songs at once otherwise) // a world song took over meanwhile: wait under it
-      if (p && p.then) p.then(ok).catch(() => { pending = true; }); else ok();
+      if (p && p.then) p.then(ok).catch(() => { if (cur === a) pending = true; }); else ok(); // only the current track's refusal waits for a click (a replaced track's AbortError used to leave a stale flag)
     }
     function stop() { if (world) endWorld(300); if (cur) { const old = cur; fade(old, 0, 400, () => old.pause()); cur = null; } }
     function startWorld(name) {
@@ -473,7 +475,7 @@
       cur.muted = !musicOn();
       if (cur.paused) { const c = cur, p = c.play(); if (p && p.then) p.then(() => { if (cur !== c || world) { c.pause(); return; } fade(c, VOL(), ms); }).catch(() => {}); } else fade(cur, VOL(), ms);
     }
-    const retry = () => { if (pending && key) { const k = key; key = null; cur = null; play(k); } };
+    const retry = () => { if (!pending || !key) return; pending = false; if (cur && !cur.paused) return; const k = key, old = cur; key = null; cur = null; if (old) old.pause(); play(k); }; // never drop a track that is playing (it went on unheard-of under the next one: two songs in the Well)
     addEventListener('pointerdown', retry, true);
     addEventListener('keydown', retry, true);
     // refresh(): after the Music toggle or the volume slider changed.
