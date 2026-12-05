@@ -240,7 +240,15 @@
     if (!live(n)) {
       api.sfx('back');
       if (n.id === S.map.pos) say(n.type === 'start' ? 'This is where we came down. The rooms are ahead.' : 'We just came out of there.', 'neutral');
-      else say(propOf(n) === 'stairs' ? 'The way down won’t open from here. We have to get through the rooms next to it first.' : 'That one won’t open from this side. Try a door with light under it.', 'serious');
+      else {
+        // point at the nearest door that does open (a dead end, e.g. a cracked-wall room, only opens back the way we came)
+        const xs = api.opts.map(o => S.lay.spots[o.id]).filter(v => v != null), px = S.P.x;
+        const near = xs.length ? xs.reduce((a, b) => Math.abs(b - px) < Math.abs(a - px) ? b : a) : null;
+        const back = api.opts.length && api.opts.every(o => o.id === S.map.prev || (S.map.nodes.find(m => m.id === o.id) || {}).visited);
+        const way = near == null ? '' : near < px ? ' It’s back to the left' : ' It’s off to the right';
+        const hint = back ? ` This room’s a dead end: the only way on is back out the way we came.${way ? way + '.' : ''}` : (way ? `${way}.` : '');
+        say((propOf(n) === 'stairs' ? 'The way down won’t open from here. We have to get through the rooms next to it first.' : 'That one won’t open from this side. Try a door with light under it.') + hint, 'serious');
+      }
       return;
     }
     S.phase = 'going'; clearKeys();
