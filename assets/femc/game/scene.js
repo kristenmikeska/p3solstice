@@ -145,7 +145,7 @@ window.FemcScene = (() => {
     // Start (or resume) an element and fade it up to to(); if autoplay is blocked, try again on the first click or key.
     function begin(a, to, ms) {
       clearInterval(a._fade);
-      const go = () => a.play().then(() => { if (a === cur && world) { a.pause(); return; } fade(a, to(), ms); }); // a world song took over meanwhile
+      const go = () => a.play().then(() => { if (a !== cur && a !== world?.a) { a.pause(); release(a); return; } if (a === cur && world) { a.pause(); return; } fade(a, to(), ms); }); // replaced while it was starting: stop it (two songs at once otherwise) // a world song took over meanwhile
       go().catch(() => {
         const retry = () => { removeEventListener('pointerdown', retry, true); removeEventListener('keydown', retry, true); if (a === cur || a === world?.a) go().catch(() => {}); };
         addEventListener('pointerdown', retry, true); addEventListener('keydown', retry, true);

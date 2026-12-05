@@ -449,7 +449,7 @@
       if (restart) { try { a.currentTime = 0; } catch (e) {} }
       a.volume = 0;
       const p = a.play();
-      const ok = () => { pending = false; if (world && cur === a) { a.pause(); return; } fade(a, VOL(), 700); }; // a world song took over meanwhile: wait under it
+      const ok = () => { pending = false; if (cur !== a) { a.pause(); return; } if (world && cur === a) { a.pause(); return; } fade(a, VOL(), 700); }; // replaced while it was starting: stop it (two songs at once otherwise) // a world song took over meanwhile: wait under it
       if (p && p.then) p.then(ok).catch(() => { pending = true; }); else ok();
     }
     function stop() { if (world) endWorld(300); if (cur) { const old = cur; fade(old, 0, 400, () => old.pause()); cur = null; } }
@@ -463,7 +463,7 @@
       a.addEventListener('ended', () => { if (world === w) endWorld(1800); });
       if (cur && !cur.paused) { const c = cur; fade(c, 0, 1000, () => { if (world) c.pause(); }); }
       const p = a.play();
-      if (p && p.then) p.then(() => fade(a, VOL() * SOFT, 2200)).catch(() => {});
+      if (p && p.then) p.then(() => { if (world !== w) { a.pause(); return; } fade(a, VOL() * SOFT, 2200); }).catch(() => {});
     }
     function endWorld(ms = 1800) {
       if (!world) return;
@@ -471,7 +471,7 @@
       fade(a, 0, ms, () => a.pause());
       if (!cur) return;
       cur.muted = !musicOn();
-      if (cur.paused) { const c = cur, p = c.play(); if (p && p.then) p.then(() => fade(c, VOL(), ms)).catch(() => {}); } else fade(cur, VOL(), ms);
+      if (cur.paused) { const c = cur, p = c.play(); if (p && p.then) p.then(() => { if (cur !== c || world) { c.pause(); return; } fade(c, VOL(), ms); }).catch(() => {}); } else fade(cur, VOL(), ms);
     }
     const retry = () => { if (pending && key) { const k = key; key = null; cur = null; play(k); } };
     addEventListener('pointerdown', retry, true);
