@@ -29,11 +29,13 @@
    rock as the trees; the bent and the flat flag unused), the figure in red (clear, snowier, then fading as she passes), forts (the dorm's low wall
    chipped at 2 hits taken and half fallen at 4, the guesthouse's tall wall, the snowball pile, the snowman by the referee),
    fx-snowball (the balls spin, then burst), fx-spray (a turn's spray; the whiteout's gusts round her under the fog).
+   Art batch 226 (Dec 4): the title card behind the opening card (ui-card), the planner badges (ui-places: ski lesson, top
+   lift, café, sledding hill, snowman contest; the sixth, the fireplace, has no tile) and Yunjin's redone siege sheet (her
+   face circle is gone). Nothing in this file changed for them: depart's `T.uiSrc('ui-card')`, the planner's `T.icon(p.ic)`
+   and the siege's `T.actor(…, 'siege')` already asked for them.
    Still stand-ins (the real file replaces each by itself, trips.js "Art"):
      fire-friends (Hyein's pick)          -> no CG (the standing portrait, as the demo)
-     Yunjin's siege sheet (her redo)      -> her face circle (the old file is a wrong drawing: SKIP in the tool)
      anyone with no ski sheet (S.E.E.S., Koromaru the referee) -> the face circles
-     the title card, the planner badges   -> none
    Not used: the ski sheet's jump (no bumps on the run), the other sheets' ski sheets, skikit cells 1-5 (skis, poles, sled,
    tray, goggles).
    New lines (not in the demo) are marked NEW. */
@@ -301,8 +303,8 @@
     if (FLOOR) { S.classList.add('art'); const fl = S.querySelector('.field'); fl.style.backgroundImage = `url(${FLOOR.src})`; fl.style.setProperty('--top', (FLOOR.top / FLOOR.h).toFixed(3)); }
     if (sd.ref) S.querySelector('.ref').style.backgroundImage = `url(${T.face('koromaru', 'happy')})`; else S.querySelector('.ref').remove();
     const aim = S.querySelector('.aim');
-    // art batch 225a: Kat's siege sheets (scoop, pack, wind-up, throw, duck, hit) for whoever has one; anyone without (Yunjin
-    // until her redo, S.E.E.S.) keeps the demo's face circle. The forts (a neat low wall, a taller one with a lookout gap, the
+    // art batch 225a: Kat's siege sheets (scoop, pack, wind-up, throw, duck, hit) for whoever has one (Yunjin's since art
+    // batch 226); anyone without (S.E.E.S.) keeps the demo's face circle. The forts (a neat low wall, a taller one with a lookout gap, the
     // low one chipped, then half fallen; a pile of snowballs; the snowman with the red scarf) stand in front of them, the
     // snowballs (fx-snowball: flying, then bursting) over everything. Feet on the forts' line (78%).
     const SB_H = T.H(), GY = '78%', FT = T.prop('forts'), FB = T.prop('fx-snowball');

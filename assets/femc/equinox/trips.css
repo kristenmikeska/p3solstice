@@ -484,3 +484,93 @@ html.eqx-still .eqt .grain, html.eqx-still .eqt .vig { animation: none; }
 .eqt .hud { right: 14cqw; }
 /* Kat's own red pictures (genkan-red…) are already red: no filter on top */
 .eqt.redart.eer .bgl, .eqt.redart.dimmed .bgl { filter: brightness(.85) !important; }
+/* ── lake camp (art batch 226, Dec 4; from mockups/equinox-ideas/trip-camp.html; data/trips/camp.js) ── */
+.eqt.t-camp .cgl { position: absolute; inset: 0; z-index: 12; background: center / cover no-repeat; opacity: 0; transition: opacity .8s; pointer-events: none; }
+.eqt.t-camp .cgl.on { opacity: 1; }
+.eqt.t-camp .walkers { position: absolute; inset: 0; z-index: 19; pointer-events: none; }
+.eqt.t-camp .act, .eqt.t-camp .prp { position: absolute; z-index: 11; width: 0; height: 0; pointer-events: none; }
+.eqt.t-camp .act img, .eqt.t-camp .prp img { position: absolute; max-width: none; }
+.eqt.t-camp .act img { filter: brightness(.88) sepia(.12); }
+.eqt.t-camp .act.l, .eqt.t-camp .prp.l { transform: scaleX(-1); }
+.eqt.t-camp .walkers .act::after { content: ""; position: absolute; left: -5cqh; width: 10cqh; height: 1.6cqh; top: -.8cqh; border-radius: 50%; background: rgba(5, 1, 2, .45); filter: blur(.6cqh); }
+.eqt.t-camp .tcard.art { background-size: cover; background-position: center; place-content: center start; text-align: left; padding: 0 0 0 7cqw; }
+.eqt.t-camp .tcard.art::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(10, 3, 4, .72), rgba(10, 3, 4, .2) 62%, transparent); }
+.eqt.t-camp .plan .pl .ic { position: absolute; left: .8cqw; top: .8cqh; width: 7cqh; height: 7cqh; background: center / contain no-repeat; filter: drop-shadow(0 .3cqh .6cqh #000); }
+/* camp curry: the demo's drawn pot, fire and logs; Kat's pot (prp.apot) replaces the drawn pot and stew when cut, her
+   ingredient pictures sit in the called buttons, the cooks (act) stand either side of the fire */
+.eqt.t-camp .cu { position: absolute; inset: 0; z-index: 10; cursor: pointer; touch-action: none; }
+.eqt.t-camp .cu .pot { position: absolute; left: 50%; top: 40%; width: 34cqh; height: 22cqh; margin-left: -17cqh; border-radius: 0 0 46% 46% / 0 0 60% 60%; background: linear-gradient(#2a2224, #0b0809); border-top: 1.2cqh solid #3d3436; }
+.eqt.t-camp .cu .pot::before { content: ""; position: absolute; left: 6%; right: 6%; top: -1.2cqh; height: 4cqh; border-radius: 50%; background: radial-gradient(ellipse, #8a4a1a, #5a2a0a); }
+.eqt.t-camp .cu .stew { position: absolute; left: 50%; top: 37%; width: 28cqh; height: 3cqh; margin-left: -14cqh; border-radius: 50%; background: #9a5a1a; animation: eqt-simmer 1.2s ease-in-out infinite; opacity: .9; }
+@keyframes eqt-simmer { 50% { transform: scaleY(1.3); } }
+.eqt.t-camp .cu.art .pot, .eqt.t-camp .cu.art .stew { display: none; }
+.eqt.t-camp .cu .prp.apot { z-index: 2; }
+.eqt.t-camp .cu .fire { position: absolute; z-index: 1; left: 50%; top: 64%; width: 30cqh; height: 20cqh; margin-left: -15cqh; }
+.eqt.t-camp .cu .fire i { position: absolute; bottom: 0; width: 7cqh; height: calc(var(--h, .5) * 18cqh); border-radius: 50% 50% 30% 30% / 70% 70% 30% 30%; background: linear-gradient(#ffd0a8, #ff5a5f 40%, #8f0b1f);
+  transform-origin: 50% 100%; animation: eqt-flick .25s ease-in-out infinite alternate; transition: height .2s; filter: blur(.2cqh); mix-blend-mode: screen; }
+.eqt.t-camp .cu .fire i:nth-child(1) { left: 2cqh; animation-delay: -.1s; } .eqt.t-camp .cu .fire i:nth-child(2) { left: 8cqh; } .eqt.t-camp .cu .fire i:nth-child(3) { left: 14cqh; animation-delay: -.15s; } .eqt.t-camp .cu .fire i:nth-child(4) { left: 20cqh; animation-delay: -.05s; }
+@keyframes eqt-flick { to { transform: scale(.85, 1.1) skewX(4deg); } }
+.eqt.t-camp .cu .logs { position: absolute; left: 50%; top: 83%; width: 30cqh; height: 4cqh; margin-left: -15cqh; background: repeating-linear-gradient(90deg, #3a1a10 0 6cqh, #2a1008 6cqh 7cqh); border-radius: 2cqh; }
+.eqt.t-camp .cu .act { z-index: 3; }
+.eqt.t-camp .cu .heat { position: absolute; right: 8cqw; top: 22%; width: 3.6cqw; height: 56%; background: #120305; border: .3cqh solid var(--clot); }
+.eqt.t-camp .cu .heat .band { position: absolute; left: -.6cqw; right: -.6cqw; border: .3cqh dashed var(--bone); }
+.eqt.t-camp .cu .heat .lv { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(0deg, var(--crim), var(--red2)); transition: height .08s; }
+.eqt.t-camp .cu .heat::after { content: "Heat"; position: absolute; left: 50%; top: 102%; transform: translateX(-50%); font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--ash); padding-top: .6cqh; }
+.eqt.t-camp .cu .done { position: absolute; left: 8cqw; top: 22%; width: 3.6cqw; height: 56%; background: #120305; border: .3cqh solid var(--clot); }
+.eqt.t-camp .cu .done i { position: absolute; left: 0; right: 0; bottom: 0; background: var(--bone); }
+.eqt.t-camp .cu .done::after { content: "Cooked"; position: absolute; left: 50%; top: 102%; transform: translateX(-50%); font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .2em; text-transform: uppercase; color: var(--ash); padding-top: .6cqh; }
+.eqt.t-camp .cu .ing { position: absolute; z-index: 4; padding: 1.2cqh 1.8cqw 1cqh; border: 0; background: var(--bone); color: var(--ink); font: italic 900 3cqh/1 var(--loud); text-transform: uppercase; letter-spacing: .06em;
+  clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%); animation: eqt-ing .35s var(--tick); cursor: pointer; }
+.eqt.t-camp .cu .ing small { display: block; margin-top: .3cqh; font: 600 1.5cqh/1 var(--body); letter-spacing: .08em; color: var(--crim); text-transform: none; }
+.eqt.t-camp .cu .ing img { display: block; height: 9cqh; width: auto; margin: 0 auto .6cqh; }
+@keyframes eqt-ing { from { transform: scale(.4) rotate(-10deg); opacity: 0; } }
+.eqt.t-camp .cu .smoke { position: absolute; z-index: 3; left: 50%; top: 30%; width: 20cqh; height: 20cqh; margin-left: -10cqh; border-radius: 50%; background: radial-gradient(rgba(40, 30, 30, .8), transparent 70%); pointer-events: none; animation: eqt-smoke 1.2s ease-out forwards; }
+@keyframes eqt-smoke { to { transform: translateY(-20cqh) scale(2); opacity: 0; } }
+/* the dark path: the demo's drawn trees and ground, Kat's far layer (.far, scrolls with the walk) and floor strip (.ground)
+   when cut; Solar and her partner on their dark sheets (act), else the demo's drawn pair (.ppl) */
+.eqt.t-camp .pa { position: absolute; inset: 0; z-index: 10; cursor: none; touch-action: none; overflow: hidden; }
+.eqt.t-camp .pa .ground { position: absolute; left: 0; right: 0; top: 74%; bottom: 0; background: #0d0304; }
+.eqt.t-camp .pa.floor-art .ground { background-color: transparent; }
+.eqt.t-camp .pa .trees { position: absolute; left: 0; top: 0; height: 74%; width: 400%; background: repeating-linear-gradient(90deg, transparent 0 6cqw, #050102 6cqw 8cqw, transparent 8cqw 13cqw, #0a0203 13cqw 16cqw, transparent 16cqw 24cqw); }
+.eqt.t-camp .pa.far-art .trees { width: auto; right: 0; height: 76%; background: 0 100% / auto 100% repeat-x; }
+.eqt.t-camp .pa .ppl { position: absolute; z-index: 3; bottom: 26%; width: 0; }
+.eqt.t-camp .pa .ppl i { position: absolute; bottom: 0; width: 2.6cqw; height: 15cqh; border-radius: 45% 45% 10% 10% / 20% 20% 5% 5%; background: #1a0507; border: .3cqh solid var(--bone); }
+.eqt.t-camp .pa .ppl i::before { content: ""; position: absolute; left: 50%; top: -4.6cqh; width: 4.2cqh; height: 4.2cqh; transform: translateX(-50%); border-radius: 50%; background: #1a0507; border: inherit; }
+.eqt.t-camp .pa .ppl i.b { left: -4cqw; border-color: var(--ash); }
+.eqt.t-camp .pa .ppl.walk i { animation: eqt-pbob .4s ease-in-out infinite; } .eqt.t-camp .pa .ppl.walk i.b { animation-delay: -.2s; }
+@keyframes eqt-pbob { 50% { transform: translateY(-.8cqh); } }
+.eqt.t-camp .pa .ppl.art i:not(.hand) { display: none; }
+.eqt.t-camp .pa .act { z-index: 3; }
+.eqt.t-camp .pa .hand { position: absolute; left: -2cqw; bottom: 6cqh; width: 2cqw; height: .5cqh; background: var(--red2); opacity: 0; transition: opacity .2s; }
+.eqt.t-camp .pa.held .hand { opacity: 1; }
+.eqt.t-camp .pa .sc { position: absolute; z-index: 2; bottom: 26%; width: 7cqw; height: 22cqh; transform: translateX(-50%) translateY(8cqh) scale(.8); opacity: 0; transition: transform .25s var(--tick), opacity .2s; }
+.eqt.t-camp .pa .sc.pop { transform: translateX(-50%); opacity: 1; }
+.eqt.t-camp .pa .sc .sheet { position: absolute; inset: 0; border-radius: 50% 50% 8% 8% / 30% 30% 6% 6%; background: #d9cfc9; }
+.eqt.t-camp .pa .sc .sheet::before, .eqt.t-camp .pa .sc .sheet::after { content: ""; position: absolute; top: 22%; width: 1.2cqw; height: 2.4cqh; border-radius: 50%; background: #050102; } .eqt.t-camp .pa .sc .sheet::before { left: 28%; } .eqt.t-camp .pa .sc .sheet::after { right: 28%; }
+.eqt.t-camp .pa .sc .fc { position: absolute; left: 50%; top: -1cqh; width: 9cqh; height: 9cqh; margin-left: -4.5cqh; border-radius: 50%; border: .3cqh solid var(--bone); background: 50% 14% / 165% no-repeat var(--deep); opacity: 0; transition: opacity .2s; }
+.eqt.t-camp .pa .sc.lit .fc { opacity: 1; }
+.eqt.t-camp .pa .sc.dangle .sheet { left: 40%; right: 40%; top: -30cqh; bottom: 60%; border-radius: 0; background: #b9a8a2; }
+.eqt.t-camp .pa .shrine { position: absolute; z-index: 2; bottom: 26%; width: 14cqw; height: 26cqh; transform: translateX(-50%); }
+.eqt.t-camp .pa .shrine::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3cqh; background: var(--crim); }
+.eqt.t-camp .pa .shrine::after { content: ""; position: absolute; left: 10%; right: 10%; top: 3cqh; bottom: 0; border-left: 1.2cqw solid var(--crim); border-right: 1.2cqw solid var(--crim); }
+.eqt.t-camp .pa .lake { position: absolute; z-index: 1; left: 0; right: 0; top: 30%; height: 12%; background: linear-gradient(#050102, #1a0507 40%, #0a0203); opacity: 0; transition: opacity 1.4s; }
+.eqt.t-camp .pa .lake.on { opacity: 1; }
+.eqt.t-camp .pa .far { position: absolute; z-index: 7; top: 33%; width: 1.2cqh; height: 1.2cqh; margin: -.6cqh; border-radius: 50%; background: #ffe2c8; opacity: 0; transition: opacity .25s;
+  box-shadow: 0 0 2.4cqh 1cqh rgba(255, 200, 160, .45), 0 0 6cqh 2.4cqh rgba(215, 16, 44, .3); }
+.eqt.t-camp .pa .far.on { opacity: 1; }
+.eqt.t-camp .pa .far.stare { box-shadow: 0 0 3cqh 1.6cqh rgba(255, 90, 95, .6), 0 0 10cqh 4cqh rgba(215, 16, 44, .45); }
+.eqt.t-camp .pa .far i { position: absolute; left: 50%; top: 50%; width: 0; height: 0; border-left: 3cqw solid transparent; border-right: 3cqw solid transparent; border-top: 26cqh solid rgba(255, 210, 180, .07);
+  transform-origin: 50% 0; transform: translateX(-50%) rotate(var(--fa, 0deg)); filter: blur(.4cqh); }
+.eqt.t-camp .pa .far.stare i { border-top-color: rgba(255, 90, 95, .12); }
+.eqt.t-camp .pa .glint { position: absolute; z-index: 7; top: 41%; width: 1cqh; height: 6cqh; margin-left: -.5cqh; background: linear-gradient(rgba(255, 220, 200, .35), transparent); filter: blur(.3cqh); opacity: 0; transition: opacity .25s; }
+.eqt.t-camp .pa .far.on + .glint { opacity: 1; }
+.eqt.t-camp .pa .dark { position: absolute; inset: 0; z-index: 6; pointer-events: none;
+  background: radial-gradient(ellipse 15cqw 24cqh at var(--lx, 60%) var(--ly, 60%), rgba(10, 3, 4, 0) 0, rgba(10, 3, 4, .6) 60%, rgba(5, 1, 2, .97) 100%); }
+.eqt.t-camp .pa .calm { position: absolute; z-index: 8; left: 2.4cqw; bottom: 3cqh; width: 26cqw; height: 1.6cqh; background: #120305; border: .2cqh solid var(--clot); }
+.eqt.t-camp .pa .calm i { position: absolute; inset: 0; right: auto; width: 100%; background: linear-gradient(90deg, var(--crim), var(--bone)); transition: width .15s; }
+.eqt.t-camp .pa .calm::after { content: "Nerve"; position: absolute; left: 0; top: -2.6cqh; font: italic 800 1.8cqh/1 var(--loud); letter-spacing: .24em; text-transform: uppercase; color: var(--ash); }
+@media (max-width: 720px) {
+.eqt.t-camp .tcard.art { background-position: 72% 50%; padding-left: 5cqw; }
+.eqt.t-camp .plan .pl .ic { width: 5cqh; height: 5cqh; }
+.eqt.t-camp .pa .ppl i { width: 4cqw; height: 10cqh; } .eqt.t-camp .pa .sc { width: 12cqw; height: 16cqh; } .eqt.t-camp .cu .heat, .eqt.t-camp .cu .done { width: 6cqw; } .eqt.t-camp .pa .calm { width: 44cqw; bottom: 16cqh; }
+}

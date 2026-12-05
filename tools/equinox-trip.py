@@ -42,6 +42,9 @@ OUT
     trips/<trip>/<slug>.webp RGB q86 + index `scroll`; the siege sheet stands on its wind-up / throw cells; a sheet whose
     person has no walk in this trip yet scales to their Well walk fig (what a trip walk is cut to); ui-guestbook is one
     transparent picture (clean_fx, trimmed).
+  art batch 226 (Dec 4): lake camp (camp walk / curry / dark sheets, STAND 'curry' and 'dark'; SCALE_FIX for three dark
+    sheets; the path's far layer and floor strip as layers.path; props pot, ingredients); Yunjin's redone ski siege sheet is
+    out of SKIP.
   index: assets/femc/equinox/art/trips/index.js, window.EQX_TRIPS (its header documents the fields). Other trips' entries
   are kept as they are when only some trips are run.
 """
@@ -87,15 +90,25 @@ STAND = {'night': [0, 1, 5], 'pillow': [1, 2], 'sneak': [4, 5],
          # the ski weekend (art batch 223b): siege the wind-up and the throw (scoop, pack, duck and hit are low)
          'siege': [2, 3],
          # art batch 225a (Dec 4): ski the last cell (stopped hard, standing up straight; the others crouch, jump or fall)
-         'ski': [5]}
+         'ski': [5],
+         # art batch 226 (Dec 4): lake camp. curry: stirring and tasting (cells 3-4, standing straight; the fanning crouches,
+         # the cheer lifts the ladle over the head, the smoke recoil bends); dark: the shaky laugh (cell 6, knees together but
+         # upright; the creep hunches, the startle leans back)
+         'curry': [2, 3], 'dark': [5]}
 # measured to the head's top above the torso (hands and ball above the head). art batch 225a: the siege's wind-up holds the
 # snowball above the head, and on the ski weekend's walk the skis on the shoulder reach above the head (so (trip, slug) too)
 HEADTOP = {'volley', 'siege', ('snow', 'walk')}
 ew.AIR['trip-volley'] = [3, 4]         # the spike: in the air
 SCALE_FIX = {('onsen', 'solar', 'walk'): 1.004}   # Dec 2: her hairpin is hidden on this sheet; matched to her school-trip walk's head-to-heel (x0.996)
-# sheets that aren't what their name says (left uncut; listed so a re-run doesn't cut them): art batch 223b, Kat's
-# eq-trip-snow-yunjin-siege.png is a second drawing of her inn sheet (coffee milk, slippers, snow lantern), not the siege
-SKIP = {('snow', 'yunjin', 'siege')}
+# art batch 226 (Dec 4): Hyein's and Yunjin's camp dark sheets measured 5.5% / 3.6% bigger than their curry sheets (the
+# shaky-laugh cell bends the knees more than the others'); set to their curry scale (head size matched on a heads sheet)
+SCALE_FIX[('camp', 'hyein', 'dark')] = 0.884
+SCALE_FIX[('camp', 'yunjin', 'dark')] = 1.006
+SCALE_FIX[('camp', 'solar', 'dark')] = 0.987   # her hairpin shows on one standing cell only (the bent-knee laugh): her curry scale
+# sheets that aren't what their name says (left uncut; listed so a re-run doesn't cut them). Art batch 223b put Kat's first
+# eq-trip-snow-yunjin-siege.png here (a second drawing of her inn sheet); art batch 226 (Dec 4): her redo is the real siege
+# sheet (scoop, pack, wind-up, throw, duck, hit), so it's cut again
+SKIP = set()
 CLEANED = []                           # sheets whose background wasn't truly transparent (printed at the end)
 SOLAR_PIN = None                       # set in main: Solar's Well walk hairpin-to-feet (walk px)
 

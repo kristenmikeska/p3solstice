@@ -314,7 +314,14 @@ window.FEMC_GAME_FLAGS = {
     'trip.mg-grade-B', 'trip.mg-grade-C', 'trip.mg-good',
     // The album (equinox/album.js, Dec 4; only that file reads them): a photo that has gone wrong holds its painted version's
     // number (1 / 2 / 3, not true); '.seen' once its slow change has been watched.
-    'album.eqx-breakfast', 'album.eqx-breakfast.seen', 'album.eqx-lounge-full', 'album.eqx-lounge-full.seen'],
+    'album.eqx-breakfast', 'album.eqx-breakfast.seen', 'album.eqx-lounge-full', 'album.eqx-lounge-full.seen',
+    // One umbrella (equinox/umbrella.js, Dec 4; nothing else reads them yet): the last walk home in the rain with each of the
+    // seven. '.last' = 'dry' | 'his' (the partner got wet) | 'yours' | 'both', '.v' = 'A' | 'B' | 'C', '.walks' / '.close' = counts
+    // ('.close' = stepped in closer; romances only).
+    'umb.haechan.last', 'umb.haechan.v', 'umb.haechan.walks', 'umb.haechan.close', 'umb.jungwon.last', 'umb.jungwon.v',
+    'umb.jungwon.walks', 'umb.jungwon.close', 'umb.minji.last', 'umb.minji.v', 'umb.minji.walks', 'umb.minji.close',
+    'umb.jihoon.last', 'umb.jihoon.v', 'umb.jihoon.walks', 'umb.jihoon.close', 'umb.hanni.last', 'umb.hanni.v', 'umb.hanni.walks',
+    'umb.hyein.last', 'umb.hyein.v', 'umb.hyein.walks', 'umb.yunjin.last', 'umb.yunjin.v', 'umb.yunjin.walks'],
   // The ending's name (Act V: data/endings.js; the flag the 3/5 finale or 12/24 set).
   endingName: f => f['eqx-end-bad'] ? 'it’s only me' : f['eqx-end-equinox'] ? 'sun and moon' : f['eqx-end-R'] ? 'the long way round'
     : f['eqx-end-S'] ? 'before the tide' : f['eqx-end-H'] ? 'a life nobody arranged' : 'here, again'

@@ -36,6 +36,11 @@
     wn_fruit: worn('pot', 'Worn Windfall', 'Something soft that fell from very high up. It hums to itself, a tune nobody taught it.'),
     wn_harvester: worn('tower', 'Worn Harvester', 'A tall, patient figure in a field of red. It never hurries. It never has to.')
   });
+  // Lake camp's leftover curry (art batch 226, Dec 4; Kat: the curry grade is a small buff for the next Well night): the
+  // life sim's data/trips/camp.js packs one or two (grade B / A) into that night's request.kits, and battle.js adds them as
+  // night-only items, like Shinjiro's leftovers. Only defined here, so Solstice never sees it.
+  if (D.items && !D.items.eqx_camp_curry) D.items.eqx_camp_curry = { name: 'Camp Curry', type: 'heal', target: 'allies', hp: 0.2, price: 0, tier: 99, icon: 'medicine', use: 'both', night: true,
+    desc: 'From the lake camp, in a box that still smells of smoke. Heals the whole party 20%. Only good tonight.' };
   // Block guardians: tartarus.js's guard() rules (a third bigger, the red glow, a Guardian Crest), from an existing Shadow.
   const S = (lvl, k = {}) => ({ lvl, hp: Math.round((26 + lvl * 13.5) * (k.hp || 1)), st: +(4 + lvl * 0.95 * (k.st || 1)).toFixed(1), ma: +(4 + lvl * 0.95 * (k.ma || 1)).toFixed(1),
     en: +(3 + lvl * 0.7 * (k.en || 1)).toFixed(1), ag: +(4 + lvl * 0.8 * (k.ag || 1)).toFixed(1), lu: +(3 + lvl * 0.5 * (k.lu || 1)).toFixed(1) });

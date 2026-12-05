@@ -75338,6 +75338,704 @@
     "assets/femc/equinox/art/grudge/scar-holes.webp"
    ],
    "placement": "in game: grudge.js dress() lays the decal over a scarred Worn with no scarred sheet (and the Marked copies), masked to its picture, in place of the CSS scar"
+  },
+  {
+   "batch": 225,
+   "source": "eqx-umb-text-haechan.png",
+   "sourceNow": "~/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-umb-text-haechan.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "368b6add23b38511492a0999999ef928b2762796dd08e2d1775c2489b02eabaf",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/texts/equinox/umb-haechan.webp",
+   "conversion": "EXIF rotation, longest side at most 1080, WebP q82",
+   "placement": "text photo slot tp-equinox-umb-haechan (FEMC-TEXT-PHOTOS.md): a photo bubble in the epilogue phone / scene phone, its banner thumbnail",
+   "tool": "python3 tools/femc-text-photos.py tp-equinox-umb-haechan <source>",
+   "outputs": {
+    "assets/femc/game/art/texts/equinox/umb-haechan.webp": "c9875defa2e97a1200ee1caff4cec191dd72e870695fdccee1f6635a7ea0e8c3"
+   }
+  },
+  {
+   "batch": 225,
+   "source": "eqx-umb-text-jungwon.png",
+   "sourceNow": "~/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-umb-text-jungwon.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "7245459a8d750859b0627b3854294d1f99c373423daa07ad82e38b4c42f2fbcc",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/texts/equinox/umb-jungwon.webp",
+   "conversion": "EXIF rotation, longest side at most 1080, WebP q82",
+   "placement": "text photo slot tp-equinox-umb-jungwon (FEMC-TEXT-PHOTOS.md): a photo bubble in the epilogue phone / scene phone, its banner thumbnail",
+   "tool": "python3 tools/femc-text-photos.py tp-equinox-umb-jungwon <source>",
+   "outputs": {
+    "assets/femc/game/art/texts/equinox/umb-jungwon.webp": "7490dfdde81dbb0cf00dd94af56b7a70a8132f017baeddcbb4a60b8447b2aa49"
+   }
+  },
+  {
+   "batch": 225,
+   "source": "eqx-umb-text-minji.png",
+   "sourceNow": "~/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-umb-text-minji.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "03dc8709afd6979dafe7ec6b9c5398c894fd909420f834edcb235734e0424949",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/texts/equinox/umb-minji.webp",
+   "conversion": "EXIF rotation, longest side at most 1080, WebP q82",
+   "placement": "text photo slot tp-equinox-umb-minji (FEMC-TEXT-PHOTOS.md): a photo bubble in the epilogue phone / scene phone, its banner thumbnail",
+   "tool": "python3 tools/femc-text-photos.py tp-equinox-umb-minji <source>",
+   "outputs": {
+    "assets/femc/game/art/texts/equinox/umb-minji.webp": "e9852fc9287a999584d147556399d33e041e78efd7112cabda448ca29d1589dd"
+   }
+  },
+  {
+   "batch": 225,
+   "source": "eqx-umb-text-jihoon.png",
+   "sourceNow": "~/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-umb-text-jihoon.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "e940bbc31cd9333d75eb67a42fe6bc6c813e00444acba8affdd101124c7d9a16",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/texts/equinox/umb-jihoon.webp",
+   "conversion": "EXIF rotation, longest side at most 1080, WebP q82",
+   "placement": "text photo slot tp-equinox-umb-jihoon (FEMC-TEXT-PHOTOS.md): a photo bubble in the epilogue phone / scene phone, its banner thumbnail",
+   "tool": "python3 tools/femc-text-photos.py tp-equinox-umb-jihoon <source>",
+   "outputs": {
+    "assets/femc/game/art/texts/equinox/umb-jihoon.webp": "9a04c577b87f332522561316dc0c08fb6d797f8dac336b738ccf03d1e4f50e09"
+   }
+  },
+  {
+   "batch": 225,
+   "source": "eqx-umb-text-hanni.png",
+   "sourceNow": "~/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-umb-text-hanni.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "3b6ae18d7582ef64592a1c290a7f7c140f66c7d4f0b4ccda7eccd984801b6d2d",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/texts/equinox/umb-hanni.webp",
+   "conversion": "EXIF rotation, longest side at most 1080, WebP q82",
+   "placement": "text photo slot tp-equinox-umb-hanni (FEMC-TEXT-PHOTOS.md): a photo bubble in the epilogue phone / scene phone, its banner thumbnail",
+   "tool": "python3 tools/femc-text-photos.py tp-equinox-umb-hanni <source>",
+   "outputs": {
+    "assets/femc/game/art/texts/equinox/umb-hanni.webp": "4b5e8127acafda7fdd15cc6f57312610f6950ed52eb0483fb7f76fb2510ac701"
+   }
+  },
+  {
+   "batch": 225,
+   "source": "eqx-umb-text-hyein.png",
+   "sourceNow": "~/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-umb-text-hyein.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "75df1e8e26960562fbe4accfae74b903b26ddb8419eca6a6a541e65842a8e4ac",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/texts/equinox/umb-hyein.webp",
+   "conversion": "EXIF rotation, longest side at most 1080, WebP q82",
+   "placement": "text photo slot tp-equinox-umb-hyein (FEMC-TEXT-PHOTOS.md): a photo bubble in the epilogue phone / scene phone, its banner thumbnail",
+   "tool": "python3 tools/femc-text-photos.py tp-equinox-umb-hyein <source>",
+   "outputs": {
+    "assets/femc/game/art/texts/equinox/umb-hyein.webp": "43d82e978622bdef395bd221c59103ba77dbed03aef73703692f69f8c4949ec2"
+   }
+  },
+  {
+   "batch": 225,
+   "source": "eqx-umb-text-yunjin.png",
+   "sourceNow": "~/Documents/UniverseHub-Images/Femc Mode Images/Equinox/eqx-umb-text-yunjin.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "sha256": "b62e64947e0c17aec5029427559a8a504ce9ef28f2114de1af1e1037f2868ab3",
+   "status": "integrated",
+   "destination": "assets/femc/game/art/texts/equinox/umb-yunjin.webp",
+   "conversion": "EXIF rotation, longest side at most 1080, WebP q82",
+   "placement": "text photo slot tp-equinox-umb-yunjin (FEMC-TEXT-PHOTOS.md): a photo bubble in the epilogue phone / scene phone, its banner thumbnail",
+   "tool": "python3 tools/femc-text-photos.py tp-equinox-umb-yunjin <source>",
+   "outputs": {
+    "assets/femc/game/art/texts/equinox/umb-yunjin.webp": "3cb2445b1c6481852d696f1eae3f94311b201f6add548505304893c0d253df2b"
+   }
+  },
+  {
+   "batch": 226,
+   "source": "Femc Mode Images/Equinox/eq-trip-snow-ui-card.png",
+   "size": 1964164,
+   "sha256": "db75e058bb3ad66af0653bd44143fea55b0d834272f503ceb399d3dcac935efe",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/snow",
+   "outputs": [
+    "assets/femc/equinox/art/trips/snow/ui-card.webp"
+   ],
+   "placement": "ski.js depart: the opening title card (T.uiSrc ui-card)"
+  },
+  {
+   "batch": 226,
+   "source": "Femc Mode Images/Equinox/eq-trip-snow-ui-places.png",
+   "size": 1431626,
+   "sha256": "89bdaf50000e744fc7ab0f380c307cf5131901b791e9c80dcd9807395be7def9",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/snow",
+   "outputs": [
+    "assets/femc/equinox/art/trips/snow/ui-places-0.webp",
+    "assets/femc/equinox/art/trips/snow/ui-places-1.webp",
+    "assets/femc/equinox/art/trips/snow/ui-places-2.webp",
+    "assets/femc/equinox/art/trips/snow/ui-places-3.webp",
+    "assets/femc/equinox/art/trips/snow/ui-places-4.webp",
+    "assets/femc/equinox/art/trips/snow/ui-places-5.webp"
+   ],
+   "placement": "ski.js plan: planner badges (T.icon 0-4; cell 6 fireplace unused)"
+  },
+  {
+   "batch": 226,
+   "source": "Femc Mode Images/Equinox/eq-trip-snow-yunjin-siege.png",
+   "size": 1706519,
+   "sha256": "14aca208bf37ac8dc18ba97613ee2448442361061c12105e65be596fb85b707b",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/snow",
+   "outputs": [
+    "assets/femc/equinox/art/trips/snow/yunjin-siege-0.webp",
+    "assets/femc/equinox/art/trips/snow/yunjin-siege-1.webp",
+    "assets/femc/equinox/art/trips/snow/yunjin-siege-2.webp",
+    "assets/femc/equinox/art/trips/snow/yunjin-siege-3.webp",
+    "assets/femc/equinox/art/trips/snow/yunjin-siege-4.webp",
+    "assets/femc/equinox/art/trips/snow/yunjin-siege-5.webp"
+   ],
+   "placement": "ski.js siege: Yunjin as Solar's partner (actor siege); removed from equinox-trip.py SKIP"
+  },
+  {
+   "batch": 226,
+   "source": "Femc Mode Images/Equinox/eq-trip-camp-haechan-curry.png",
+   "size": 1648917,
+   "sha256": "d68abe97267b09af745820b3727394d4e0c0ad53586b4e2c62ffcf3abd398e58",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/camp",
+   "outputs": [
+    "assets/femc/equinox/art/trips/camp/haechan-curry-0.webp",
+    "assets/femc/equinox/art/trips/camp/haechan-curry-1.webp",
+    "assets/femc/equinox/art/trips/camp/haechan-curry-2.webp",
+    "assets/femc/equinox/art/trips/camp/haechan-curry-3.webp",
+    "assets/femc/equinox/art/trips/camp/haechan-curry-4.webp",
+    "assets/femc/equinox/art/trips/camp/haechan-curry-5.webp"
+   ],
+   "placement": "camp.js playCurry: Solar / one helper at the fire"
+  },
+  {
+   "batch": 226,
+   "source": "Femc Mode Images/Equinox/eq-trip-camp-haechan-dark.png",
+   "size": 1725598,
+   "sha256": "6d606975b31c7b658ed83b8e086063cf1a61efbfaf005aa90fd64d511e077e2a",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/camp",
+   "outputs": [
+    "assets/femc/equinox/art/trips/camp/haechan-dark-0.webp",
+    "assets/femc/equinox/art/trips/camp/haechan-dark-1.webp",
+    "assets/femc/equinox/art/trips/camp/haechan-dark-2.webp",
+    "assets/femc/equinox/art/trips/camp/haechan-dark-3.webp",
+    "assets/femc/equinox/art/trips/camp/haechan-dark-4.webp",
+    "assets/femc/equinox/art/trips/camp/haechan-dark-5.webp"
+   ],
+   "placement": "camp.js playPath: Solar / her partner on the path"
+  },
+  {
+   "batch": 226,
+   "source": "Femc Mode Images/Equinox/eq-trip-camp-haechan-walk.png",
+   "size": 1800855,
+   "sha256": "c9be97e05ffdc2234d55a805d1c8c21f58db65e2efc5c743993064d6c44f7aeb",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/camp",
+   "outputs": [
+    "assets/femc/equinox/art/trips/camp/haechan-walk-0.webp",
+    "assets/femc/equinox/art/trips/camp/haechan-walk-1.webp",
+    "assets/femc/equinox/art/trips/camp/haechan-walk-2.webp",
+    "assets/femc/equinox/art/trips/camp/haechan-walk-3.webp",
+    "assets/femc/equinox/art/trips/camp/haechan-walk-4.webp",
+    "assets/femc/equinox/art/trips/camp/haechan-walk-5.webp"
+   ],
+   "placement": "camp.js: planner walk-in, arrival, the walk home"
+  },
+  {
+   "batch": 226,
+   "source": "Femc Mode Images/Equinox/eq-trip-camp-hanni-curry.png",
+   "size": 1696051,
+   "sha256": "983ed14e9158e8fb079c5220a9f37f2c0511a10568012dbcee5ea13cce663952",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/camp",
+   "outputs": [
+    "assets/femc/equinox/art/trips/camp/hanni-curry-0.webp",
+    "assets/femc/equinox/art/trips/camp/hanni-curry-1.webp",
+    "assets/femc/equinox/art/trips/camp/hanni-curry-2.webp",
+    "assets/femc/equinox/art/trips/camp/hanni-curry-3.webp",
+    "assets/femc/equinox/art/trips/camp/hanni-curry-4.webp",
+    "assets/femc/equinox/art/trips/camp/hanni-curry-5.webp"
+   ],
+   "placement": "camp.js playCurry: Solar / one helper at the fire"
+  },
+  {
+   "batch": 226,
+   "source": "Femc Mode Images/Equinox/eq-trip-camp-hanni-dark.png",
+   "size": 1743578,
+   "sha256": "3630b4f9de9ea402504806f20a67c874ff590fd7c5804151cfc118eaeae8e1b1",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/camp",
+   "outputs": [
+    "assets/femc/equinox/art/trips/camp/hanni-dark-0.webp",
+    "assets/femc/equinox/art/trips/camp/hanni-dark-1.webp",
+    "assets/femc/equinox/art/trips/camp/hanni-dark-2.webp",
+    "assets/femc/equinox/art/trips/camp/hanni-dark-3.webp",
+    "assets/femc/equinox/art/trips/camp/hanni-dark-4.webp",
+    "assets/femc/equinox/art/trips/camp/hanni-dark-5.webp"
+   ],
+   "placement": "camp.js playPath: Solar / her partner on the path"
+  },
+  {
+   "batch": 226,
+   "source": "Femc Mode Images/Equinox/eq-trip-camp-hanni-walk.png",
+   "size": 1788519,
+   "sha256": "7be88830496f34c438513f9824a2533cae6d5c8a757df9dab57060c80737289f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/camp",
+   "outputs": [
+    "assets/femc/equinox/art/trips/camp/hanni-walk-0.webp",
+    "assets/femc/equinox/art/trips/camp/hanni-walk-1.webp",
+    "assets/femc/equinox/art/trips/camp/hanni-walk-2.webp",
+    "assets/femc/equinox/art/trips/camp/hanni-walk-3.webp",
+    "assets/femc/equinox/art/trips/camp/hanni-walk-4.webp",
+    "assets/femc/equinox/art/trips/camp/hanni-walk-5.webp"
+   ],
+   "placement": "camp.js: planner walk-in, arrival, the walk home"
+  },
+  {
+   "batch": 226,
+   "source": "Femc Mode Images/Equinox/eq-trip-camp-hyein-curry.png",
+   "size": 1633429,
+   "sha256": "8d69163d3ab8e1f3f7db2208f12b90ebdef99b8439ea531242ecdf681498f12a",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/camp",
+   "outputs": [
+    "assets/femc/equinox/art/trips/camp/hyein-curry-0.webp",
+    "assets/femc/equinox/art/trips/camp/hyein-curry-1.webp",
+    "assets/femc/equinox/art/trips/camp/hyein-curry-2.webp",
+    "assets/femc/equinox/art/trips/camp/hyein-curry-3.webp",
+    "assets/femc/equinox/art/trips/camp/hyein-curry-4.webp",
+    "assets/femc/equinox/art/trips/camp/hyein-curry-5.webp"
+   ],
+   "placement": "camp.js playCurry: Solar / one helper at the fire"
+  },
+  {
+   "batch": 226,
+   "source": "Femc Mode Images/Equinox/eq-trip-camp-hyein-dark.png",
+   "size": 1663552,
+   "sha256": "40dda98a4a72f84265fd4f8b57f90bce24809d6168800f7996325c464d94d28d",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/camp",
+   "outputs": [
+    "assets/femc/equinox/art/trips/camp/hyein-dark-0.webp",
+    "assets/femc/equinox/art/trips/camp/hyein-dark-1.webp",
+    "assets/femc/equinox/art/trips/camp/hyein-dark-2.webp",
+    "assets/femc/equinox/art/trips/camp/hyein-dark-3.webp",
+    "assets/femc/equinox/art/trips/camp/hyein-dark-4.webp",
+    "assets/femc/equinox/art/trips/camp/hyein-dark-5.webp"
+   ],
+   "placement": "camp.js playPath: Solar / her partner on the path"
+  },
+  {
+   "batch": 226,
+   "source": "Femc Mode Images/Equinox/eq-trip-camp-hyein-walk.png",
+   "size": 1868534,
+   "sha256": "31d9fdcc302bba4314ec6d58c75c906afed9aa6e33b22494edf195c430b06815",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/camp",
+   "outputs": [
+    "assets/femc/equinox/art/trips/camp/hyein-walk-0.webp",
+    "assets/femc/equinox/art/trips/camp/hyein-walk-1.webp",
+    "assets/femc/equinox/art/trips/camp/hyein-walk-2.webp",
+    "assets/femc/equinox/art/trips/camp/hyein-walk-3.webp",
+    "assets/femc/equinox/art/trips/camp/hyein-walk-4.webp",
+    "assets/femc/equinox/art/trips/camp/hyein-walk-5.webp"
+   ],
+   "placement": "camp.js: planner walk-in, arrival, the walk home"
+  },
+  {
+   "batch": 226,
+   "source": "Femc Mode Images/Equinox/eq-trip-camp-ingredients.png",
+   "size": 1342228,
+   "sha256": "abd6a5e4aaac3974af4bff7470723a4bfad45dc5e8b574165eed83c64beb728c",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/camp",
+   "outputs": [
+    "assets/femc/equinox/art/trips/camp/ingredients-0.webp",
+    "assets/femc/equinox/art/trips/camp/ingredients-1.webp",
+    "assets/femc/equinox/art/trips/camp/ingredients-2.webp",
+    "assets/femc/equinox/art/trips/camp/ingredients-3.webp",
+    "assets/femc/equinox/art/trips/camp/ingredients-4.webp",
+    "assets/femc/equinox/art/trips/camp/ingredients-5.webp"
+   ],
+   "placement": "camp.js playCurry: picture in each called ingredient button"
+  },
+  {
+   "batch": 226,
+   "source": "Femc Mode Images/Equinox/eq-trip-camp-jihoon-curry.png",
+   "size": 1688643,
+   "sha256": "0eab436aea2629322889ca1016f70256bc7464869eecc730168c15761312a133",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/camp",
+   "outputs": [
+    "assets/femc/equinox/art/trips/camp/jihoon-curry-0.webp",
+    "assets/femc/equinox/art/trips/camp/jihoon-curry-1.webp",
+    "assets/femc/equinox/art/trips/camp/jihoon-curry-2.webp",
+    "assets/femc/equinox/art/trips/camp/jihoon-curry-3.webp",
+    "assets/femc/equinox/art/trips/camp/jihoon-curry-4.webp",
+    "assets/femc/equinox/art/trips/camp/jihoon-curry-5.webp"
+   ],
+   "placement": "camp.js playCurry: Solar / one helper at the fire"
+  },
+  {
+   "batch": 226,
+   "source": "Femc Mode Images/Equinox/eq-trip-camp-jihoon-dark.png",
+   "size": 1755442,
+   "sha256": "084b1ec38dfb3b7dccf324dad4cad74c99f3107a2f0a3d181a83c97391f9d1ca",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/camp",
+   "outputs": [
+    "assets/femc/equinox/art/trips/camp/jihoon-dark-0.webp",
+    "assets/femc/equinox/art/trips/camp/jihoon-dark-1.webp",
+    "assets/femc/equinox/art/trips/camp/jihoon-dark-2.webp",
+    "assets/femc/equinox/art/trips/camp/jihoon-dark-3.webp",
+    "assets/femc/equinox/art/trips/camp/jihoon-dark-4.webp",
+    "assets/femc/equinox/art/trips/camp/jihoon-dark-5.webp"
+   ],
+   "placement": "camp.js playPath: Solar / her partner on the path"
+  },
+  {
+   "batch": 226,
+   "source": "Femc Mode Images/Equinox/eq-trip-camp-jihoon-walk.png",
+   "size": 1953410,
+   "sha256": "52143b4f8c9d66fa60ec26d28619449aa9c9f8604830e0a8ddeefc60aa650ef4",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/camp",
+   "outputs": [
+    "assets/femc/equinox/art/trips/camp/jihoon-walk-0.webp",
+    "assets/femc/equinox/art/trips/camp/jihoon-walk-1.webp",
+    "assets/femc/equinox/art/trips/camp/jihoon-walk-2.webp",
+    "assets/femc/equinox/art/trips/camp/jihoon-walk-3.webp",
+    "assets/femc/equinox/art/trips/camp/jihoon-walk-4.webp",
+    "assets/femc/equinox/art/trips/camp/jihoon-walk-5.webp"
+   ],
+   "placement": "camp.js: planner walk-in, arrival, the walk home"
+  },
+  {
+   "batch": 226,
+   "source": "Femc Mode Images/Equinox/eq-trip-camp-jungwon-curry.png",
+   "size": 1566656,
+   "sha256": "fc9eb261a468d2d693be698b911b742c13d07421ecb09b13625c1d8c342fda15",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/camp",
+   "outputs": [
+    "assets/femc/equinox/art/trips/camp/jungwon-curry-0.webp",
+    "assets/femc/equinox/art/trips/camp/jungwon-curry-1.webp",
+    "assets/femc/equinox/art/trips/camp/jungwon-curry-2.webp",
+    "assets/femc/equinox/art/trips/camp/jungwon-curry-3.webp",
+    "assets/femc/equinox/art/trips/camp/jungwon-curry-4.webp",
+    "assets/femc/equinox/art/trips/camp/jungwon-curry-5.webp"
+   ],
+   "placement": "camp.js playCurry: Solar / one helper at the fire"
+  },
+  {
+   "batch": 226,
+   "source": "Femc Mode Images/Equinox/eq-trip-camp-jungwon-dark.png",
+   "size": 1627551,
+   "sha256": "fde53900f4a1cff1d9d1fba1b1095193720eb5bd2c216bb911601d2518c7a047",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/camp",
+   "outputs": [
+    "assets/femc/equinox/art/trips/camp/jungwon-dark-0.webp",
+    "assets/femc/equinox/art/trips/camp/jungwon-dark-1.webp",
+    "assets/femc/equinox/art/trips/camp/jungwon-dark-2.webp",
+    "assets/femc/equinox/art/trips/camp/jungwon-dark-3.webp",
+    "assets/femc/equinox/art/trips/camp/jungwon-dark-4.webp",
+    "assets/femc/equinox/art/trips/camp/jungwon-dark-5.webp"
+   ],
+   "placement": "camp.js playPath: Solar / her partner on the path"
+  },
+  {
+   "batch": 226,
+   "source": "Femc Mode Images/Equinox/eq-trip-camp-jungwon-walk.png",
+   "size": 1773663,
+   "sha256": "606e36aff354c9cf108ff1aae36db948ece448fd445ecce4077e1e5bf17a0a46",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/camp",
+   "outputs": [
+    "assets/femc/equinox/art/trips/camp/jungwon-walk-0.webp",
+    "assets/femc/equinox/art/trips/camp/jungwon-walk-1.webp",
+    "assets/femc/equinox/art/trips/camp/jungwon-walk-2.webp",
+    "assets/femc/equinox/art/trips/camp/jungwon-walk-3.webp",
+    "assets/femc/equinox/art/trips/camp/jungwon-walk-4.webp",
+    "assets/femc/equinox/art/trips/camp/jungwon-walk-5.webp"
+   ],
+   "placement": "camp.js: planner walk-in, arrival, the walk home"
+  },
+  {
+   "batch": 226,
+   "source": "Femc Mode Images/Equinox/eq-trip-camp-minji-curry.png",
+   "size": 1662650,
+   "sha256": "1fc102e98bc34dbb632ae8d3d16ec791d90f662784b0ef495ad6f93478655aec",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/camp",
+   "outputs": [
+    "assets/femc/equinox/art/trips/camp/minji-curry-0.webp",
+    "assets/femc/equinox/art/trips/camp/minji-curry-1.webp",
+    "assets/femc/equinox/art/trips/camp/minji-curry-2.webp",
+    "assets/femc/equinox/art/trips/camp/minji-curry-3.webp",
+    "assets/femc/equinox/art/trips/camp/minji-curry-4.webp",
+    "assets/femc/equinox/art/trips/camp/minji-curry-5.webp"
+   ],
+   "placement": "camp.js playCurry: Solar / one helper at the fire"
+  },
+  {
+   "batch": 226,
+   "source": "Femc Mode Images/Equinox/eq-trip-camp-minji-dark.png",
+   "size": 1804904,
+   "sha256": "d13c281f4634fa96321b2403849447a17774c70cf56c17e5a38b03dce73c6be9",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/camp",
+   "outputs": [
+    "assets/femc/equinox/art/trips/camp/minji-dark-0.webp",
+    "assets/femc/equinox/art/trips/camp/minji-dark-1.webp",
+    "assets/femc/equinox/art/trips/camp/minji-dark-2.webp",
+    "assets/femc/equinox/art/trips/camp/minji-dark-3.webp",
+    "assets/femc/equinox/art/trips/camp/minji-dark-4.webp",
+    "assets/femc/equinox/art/trips/camp/minji-dark-5.webp"
+   ],
+   "placement": "camp.js playPath: Solar / her partner on the path"
+  },
+  {
+   "batch": 226,
+   "source": "Femc Mode Images/Equinox/eq-trip-camp-minji-walk.png",
+   "size": 1889028,
+   "sha256": "7584c0c028edff59094ab4594d24717a69f042c557332bdad0bb629ad1d61be3",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/camp",
+   "outputs": [
+    "assets/femc/equinox/art/trips/camp/minji-walk-0.webp",
+    "assets/femc/equinox/art/trips/camp/minji-walk-1.webp",
+    "assets/femc/equinox/art/trips/camp/minji-walk-2.webp",
+    "assets/femc/equinox/art/trips/camp/minji-walk-3.webp",
+    "assets/femc/equinox/art/trips/camp/minji-walk-4.webp",
+    "assets/femc/equinox/art/trips/camp/minji-walk-5.webp"
+   ],
+   "placement": "camp.js: planner walk-in, arrival, the walk home"
+  },
+  {
+   "batch": 226,
+   "source": "Femc Mode Images/Equinox/eq-trip-camp-pot.png",
+   "size": 1615275,
+   "sha256": "33fec2bab3c1f0b8540e621c64b4e3342d6d99fe4a08c6c31616b8342e62b4ae",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/camp",
+   "outputs": [
+    "assets/femc/equinox/art/trips/camp/pot-0.webp",
+    "assets/femc/equinox/art/trips/camp/pot-1.webp",
+    "assets/femc/equinox/art/trips/camp/pot-2.webp",
+    "assets/femc/equinox/art/trips/camp/pot-3.webp",
+    "assets/femc/equinox/art/trips/camp/pot-4.webp",
+    "assets/femc/equinox/art/trips/camp/pot-5.webp"
+   ],
+   "placement": "camp.js playCurry: the pot over the fire, stage per cooking state"
+  },
+  {
+   "batch": 226,
+   "source": "Femc Mode Images/Equinox/eq-trip-camp-solar-curry.png",
+   "size": 1728656,
+   "sha256": "6907b8ca85f0db53d71ce9d9daa7d19ea19b30e556a54d09fa17725d81d9f746",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/camp",
+   "outputs": [
+    "assets/femc/equinox/art/trips/camp/solar-curry-0.webp",
+    "assets/femc/equinox/art/trips/camp/solar-curry-1.webp",
+    "assets/femc/equinox/art/trips/camp/solar-curry-2.webp",
+    "assets/femc/equinox/art/trips/camp/solar-curry-3.webp",
+    "assets/femc/equinox/art/trips/camp/solar-curry-4.webp",
+    "assets/femc/equinox/art/trips/camp/solar-curry-5.webp"
+   ],
+   "placement": "camp.js playCurry: Solar / one helper at the fire"
+  },
+  {
+   "batch": 226,
+   "source": "Femc Mode Images/Equinox/eq-trip-camp-solar-dark.png",
+   "size": 1769042,
+   "sha256": "908ccf65df7d744371395f96ed014b32cd39f07dc220a5bf1b1fcb59c01614d1",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/camp",
+   "outputs": [
+    "assets/femc/equinox/art/trips/camp/solar-dark-0.webp",
+    "assets/femc/equinox/art/trips/camp/solar-dark-1.webp",
+    "assets/femc/equinox/art/trips/camp/solar-dark-2.webp",
+    "assets/femc/equinox/art/trips/camp/solar-dark-3.webp",
+    "assets/femc/equinox/art/trips/camp/solar-dark-4.webp",
+    "assets/femc/equinox/art/trips/camp/solar-dark-5.webp"
+   ],
+   "placement": "camp.js playPath: Solar / her partner on the path"
+  },
+  {
+   "batch": 226,
+   "source": "Femc Mode Images/Equinox/eq-trip-camp-solar-walk.png",
+   "size": 1867021,
+   "sha256": "d423910cb1cb9ea646228fd2c018931c3d1a251486b33708a8c1b667744fb598",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/camp",
+   "outputs": [
+    "assets/femc/equinox/art/trips/camp/solar-walk-0.webp",
+    "assets/femc/equinox/art/trips/camp/solar-walk-1.webp",
+    "assets/femc/equinox/art/trips/camp/solar-walk-2.webp",
+    "assets/femc/equinox/art/trips/camp/solar-walk-3.webp",
+    "assets/femc/equinox/art/trips/camp/solar-walk-4.webp",
+    "assets/femc/equinox/art/trips/camp/solar-walk-5.webp"
+   ],
+   "placement": "camp.js: planner walk-in, arrival, the walk home"
+  },
+  {
+   "batch": 226,
+   "source": "Femc Mode Images/Equinox/eq-trip-camp-yunjin-curry.png",
+   "size": 1665385,
+   "sha256": "cc24f4499ef973c4400d6b3d2909d273ae90d65bd5972c4aa371aa5110723951",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/camp",
+   "outputs": [
+    "assets/femc/equinox/art/trips/camp/yunjin-curry-0.webp",
+    "assets/femc/equinox/art/trips/camp/yunjin-curry-1.webp",
+    "assets/femc/equinox/art/trips/camp/yunjin-curry-2.webp",
+    "assets/femc/equinox/art/trips/camp/yunjin-curry-3.webp",
+    "assets/femc/equinox/art/trips/camp/yunjin-curry-4.webp",
+    "assets/femc/equinox/art/trips/camp/yunjin-curry-5.webp"
+   ],
+   "placement": "camp.js playCurry: Solar / one helper at the fire"
+  },
+  {
+   "batch": 226,
+   "source": "Femc Mode Images/Equinox/eq-trip-camp-yunjin-dark.png",
+   "size": 1760904,
+   "sha256": "6947611e1c85312ed8ea707a4c60e136e1c33e9908b78b82bc71ff2bca45d10b",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/camp",
+   "outputs": [
+    "assets/femc/equinox/art/trips/camp/yunjin-dark-0.webp",
+    "assets/femc/equinox/art/trips/camp/yunjin-dark-1.webp",
+    "assets/femc/equinox/art/trips/camp/yunjin-dark-2.webp",
+    "assets/femc/equinox/art/trips/camp/yunjin-dark-3.webp",
+    "assets/femc/equinox/art/trips/camp/yunjin-dark-4.webp",
+    "assets/femc/equinox/art/trips/camp/yunjin-dark-5.webp"
+   ],
+   "placement": "camp.js playPath: Solar / her partner on the path"
+  },
+  {
+   "batch": 226,
+   "source": "Femc Mode Images/Equinox/eq-trip-camp-yunjin-walk.png",
+   "size": 1800604,
+   "sha256": "155d9c8f912ebe117ab0eb3304d5b98e6679037476fe0d801a3aa99f09fbb83f",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/camp",
+   "outputs": [
+    "assets/femc/equinox/art/trips/camp/yunjin-walk-0.webp",
+    "assets/femc/equinox/art/trips/camp/yunjin-walk-1.webp",
+    "assets/femc/equinox/art/trips/camp/yunjin-walk-2.webp",
+    "assets/femc/equinox/art/trips/camp/yunjin-walk-3.webp",
+    "assets/femc/equinox/art/trips/camp/yunjin-walk-4.webp",
+    "assets/femc/equinox/art/trips/camp/yunjin-walk-5.webp"
+   ],
+   "placement": "camp.js: planner walk-in, arrival, the walk home"
+  },
+  {
+   "batch": 226,
+   "source": "Femc Mode Images/Equinox/eqx-trip-camp-campsite.png",
+   "size": 2977580,
+   "sha256": "8191f19010c4194a53829b4547f2ff7dbc7dd441c577e95d2b7246217972402f",
+   "status": "integrated",
+   "destination": "assets/femc/bg",
+   "outputs": [
+    "assets/femc/bg/eqx-trip-camp-campsite.webp"
+   ],
+   "placement": "camp.js planner \"The campsite\"; stand-in for campsite-dusk / campfire / morning (dimmed)"
+  },
+  {
+   "batch": 226,
+   "source": "Femc Mode Images/Equinox/eqx-trip-camp-lake.png",
+   "size": 2757500,
+   "sha256": "1c9b687a24739c79cce44b9a7a84c0da440fe714d3834912b05e8a4411c2873c",
+   "status": "integrated",
+   "destination": "assets/femc/bg",
+   "outputs": [
+    "assets/femc/bg/eqx-trip-camp-lake.webp"
+   ],
+   "placement": "camp.js: depart arrival, planner \"The lake\", home; stand-in for dock / lake-light / cliff (dimmed)"
+  },
+  {
+   "batch": 226,
+   "source": "Femc Mode Images/Equinox/eqx-trip-camp-path-far.png",
+   "size": 2391801,
+   "sha256": "7438f1f1d75e3607f6dc53c434a13ec847970c8414781779ad05d08279131b96",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/camp",
+   "outputs": [
+    "assets/femc/equinox/art/trips/camp/path-far.webp"
+   ],
+   "placement": "camp.js playPath: scrolling far layer (layers.path.far, x0.4 parallax)"
+  },
+  {
+   "batch": 226,
+   "source": "Femc Mode Images/Equinox/eqx-trip-camp-path-floor.png",
+   "size": 1441391,
+   "sha256": "4b47ab076c44f2ab3bec27892f99301a8b9c07ace241ffa098227af2d242caac",
+   "status": "integrated",
+   "destination": "assets/femc/equinox/art/trips/camp",
+   "outputs": [
+    "assets/femc/equinox/art/trips/camp/path-floor.webp"
+   ],
+   "placement": "camp.js playPath: path strip on the 74% ground line (layers.path.floor)"
+  },
+  {
+   "batch": 226,
+   "source": "Femc Mode Images/Equinox/eqx-trip-camp-path.png",
+   "size": 2312990,
+   "sha256": "58228384e6b56e95bb3f3d9b1a81cfdf4f1a21a0e185da698e47c02a6849be49",
+   "status": "integrated",
+   "destination": "assets/femc/bg",
+   "outputs": [
+    "assets/femc/bg/eqx-trip-camp-path.webp"
+   ],
+   "placement": "camp.js courage: partner pick backdrop"
+  },
+  {
+   "batch": 226,
+   "source": "Femc Mode Images/Equinox/eqx-trip-camp-shrine.png",
+   "size": 2273792,
+   "sha256": "12a867fda9ffcea26442382ab07c2353803d79d2629d461aba33e6288a55f642",
+   "status": "integrated",
+   "destination": "assets/femc/bg",
+   "outputs": [
+    "assets/femc/bg/eqx-trip-camp-shrine.webp"
+   ],
+   "placement": "camp.js courage end: the shrine at the top"
+  },
+  {
+   "batch": 226,
+   "source": "Femc Mode Images/Equinox/eqx-trip-camp-woods.png",
+   "size": 3074490,
+   "sha256": "d0b56e32bd905219f5227aabcb47ee2ad4ae8ec31c172d79c40230e3f29ea6ea",
+   "status": "integrated",
+   "destination": "assets/femc/bg",
+   "outputs": [
+    "assets/femc/bg/eqx-trip-camp-woods.webp"
+   ],
+   "placement": "camp.js planner \"The woods\""
   }
  ],
  "batch1Validation": {
@@ -77047,5 +77745,15 @@
    "jsc on every JS touched; tools/femc-check-scenes.py OK"
   ],
   "notes": "Yunjin's snow siege still the wrong drawing (SKIP). Umbrella art demo-only (walk not built; only the 13 CGs left). eq-fm-red-moon.webp briefly emptied by an accidental equinox-ideas.py run and restored from git."
+ },
+ "batch226Validation": {
+  "date": "2026-12-04",
+  "sources": 36,
+  "checks": [
+   "contact sheets of the camp sheets beside each person's school/ski walks; SCALE_FIX for Hyein/Yunjin/Solar dark sheets",
+   "Yunjin's redone snow siege checked by eye (real siege sheet; SKIP emptied)",
+   "jsc on every JS touched, jsc mock of every camp part; tools/femc-check-scenes.py OK"
+  ],
+  "notes": "Lake camp (camp.js) built with stand-ins; the umbrella walk (umbrella.js) built the same day."
  }
 }
