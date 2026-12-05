@@ -1,7 +1,8 @@
 /* Persona 3: Equinox · trips and special events (Dec 2 2026; Kat's approved demos 102-109, mockups/equinox-ideas/trip-*.html;
    EQUINOX-ART-WIRING 56, EQUINOX-TECH "Trips: school, beach, inn"). Built now: the school trip (102), the beach (103) and the
    hot-spring inn (104), from their demos; Dec 4: the ski weekend (105, data/trips/ski.js; the only change here was scrollSrc /
-   layerSrc for its downhill run and snowball field). The other four (camp, lanterns, sports, bells) wait for their art: each is one more data file
+   layerSrc for its downhill run and snowball field); Dec 4: lake camp (106, data/trips/camp.js, art batches 226-227). The other three
+   (lanterns, sports, bells) wait for their art: each is one more data file
    (assets/femc/equinox/data/trips/<trip>.js).
 
    Loads only on femc-equinox-game.html, after the data files and core.js, before game/ui.js (its first run() must see the

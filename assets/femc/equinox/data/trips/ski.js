@@ -33,8 +33,8 @@
    lift, café, sledding hill, snowman contest; the sixth, the fireplace, has no tile) and Yunjin's redone siege sheet (her
    face circle is gone). Nothing in this file changed for them: depart's `T.uiSrc('ui-card')`, the planner's `T.icon(p.ic)`
    and the siege's `T.actor(…, 'siege')` already asked for them.
+   Art batch 227 (Dec 5): fire-friends, the group CG for Hyein's fire pick (FIRE_CG; nothing else changed).
    Still stand-ins (the real file replaces each by itself, trips.js "Art"):
-     fire-friends (Hyein's pick)          -> no CG (the standing portrait, as the demo)
      anyone with no ski sheet (S.E.E.S., Koromaru the referee) -> the face circles
    Not used: the ski sheet's jump (no bumps on the run), the other sheets' ski sheets, skikit cells 1-5 (skis, poles, sled,
    tray, goggles).

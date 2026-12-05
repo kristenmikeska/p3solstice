@@ -20,8 +20,8 @@
    the drawn pair) and Solar's soaked pair on the rare night (innkit cell 6), the wet prints (fx-wetprints cells 1-2 per step),
    snow lanterns lit along the lantern path (fx-snowlantern, flickering cells 3-4), the guest-book page behind the names (ui-
    guestbook). Jihoon is a snow-hut pick now (Dec 4, NEW lines). Art batch 225a (Dec 4): hut-friends, for Hanni (Kat's picture
-   is Hanni, Solar and Hyein, so Akihiko's hut keeps his standing portrait). Placeholders until cut (trips.js "Art"):
-     pingpong                    -> no CG (the drawn table)
+   is Hanni, Solar and Hyein, so Akihiko's hut keeps his standing portrait). Art batch 227 (Dec 5): pingpong, the CG after the
+   match (the drawn table stays for the game itself). Nothing is a placeholder now.
    The pong / inn sheets aren't used yet (the demo has no slot for them). New lines (not in the demo) are marked NEW. */
 (function () {
   'use strict';

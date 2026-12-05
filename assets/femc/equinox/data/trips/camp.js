@@ -24,15 +24,16 @@
    'tartarus' (the Well) handoff gets request.kits.eqx_camp_curry = n, which battle.js already adds as night-only items
    (Shinjiro's leftovers' path); the item itself is defined in equinox/battle/well.js (Camp Curry: heals the party 20%,
    only good that night). Once used, never again this playthrough; NG+ cooks again.
-   Art in use (EQX_TRIPS.camp, art batch 226): backgrounds lake, woods, campsite, path, shrine; the path's far layer and
+   Art in use (EQX_TRIPS.camp, art batch 226): backgrounds lake, woods, campsite, path, shrine (and, art batch 227, Dec 5:
+   campsite-dusk, campfire, lake-light, cliff, dock, morning, no longer dimmed stand-ins; the dock CGs dock-haechan,
+   dock-jungwon, dock-minji, dock-jihoon); the path's far layer and
    floor strip (layers.path) behind the walk; everyone's walk (the planner's walk-in, Solar's arrival), curry (Solar and one
    helper at the fire: fanning while she holds, stirring, tasting when an ingredient goes in, recoiling from the smoke, the
    ladle up on an A or B) and dark sheets (Solar and her partner creep while she holds, jump at a scare, laugh it off when
    the light finds it); props pot (empty → vegetables → simmering → bubbling when too hot → perfect → catching) and
    ingredients (in each called button).
-   Still stand-ins (the real file replaces each by itself, trips.js "Art"; `ph` below, or the demo's drawn piece):
-     campsite-dusk, campfire, morning -> campsite (dimmed)      dock, lake-light, cliff -> lake (dimmed)
-     every CG (dock-*, path-*, curry, sheet, campfire-cg, farlight, koromaru): none (camp.js only shows one once cut)
+   Still stand-ins (the real file replaces each by itself, trips.js "Art"; or the demo's drawn piece):
+     the other CGs (dock-friends, path-*, curry, sheet, campfire-cg, farlight, koromaru): none (camp.js only shows one once cut)
      the title card, the planner badges, campkit, scares (Junpei's sheet), fx-fire, fx-farlight, fx-flashlight -> the
      demo's drawn pieces (the drawn sheet, flames, the far light and the light hole)
      anyone with no camp sheet (S.E.E.S., Koromaru) -> the drawn figure on the path, nobody at the fire
@@ -44,11 +45,8 @@
   // has no list at all, so camp.js asks first (no 404 before the CGs come)
   const has = (k, slug) => ((((window.EQX_TRIPS || {}).camp || {})[k]) || []).includes(slug);
   const cgIf = (T, slug) => () => { if (has('cg', slug)) T.cg(`eqx-trip-camp-${slug}`); };
-  // a stand-in background is dimmed to the time of day it stands in for
-  const DIM = { 'eqx-trip-camp-campsite-dusk': 'brightness(.55) sepia(.3)', 'eqx-trip-camp-campfire': 'brightness(.32) saturate(.7)', 'eqx-trip-camp-morning': 'brightness(.85) saturate(.7)',
-    'eqx-trip-camp-dock': 'brightness(.3) saturate(.6)', 'eqx-trip-camp-lake-light': 'brightness(.25) saturate(.5)', 'eqx-trip-camp-cliff': 'brightness(.7) saturate(.5)' };
-  const bgOf = n => ({ bg: n, filter: has('bg', n.replace('eqx-trip-camp-', '')) ? null : DIM[n] || null });
-  const setBg = (T, n, f) => { const b = bgOf(n); T.setBg(T.F, n, f || b.filter); };
+  // art batch 227 (Dec 5): every camp background is cut, so the dimmed stand-ins (DIM, `ph`) are gone; f = a scene's own filter
+  const setBg = (T, n, f) => { T.setBg(T.F, n, f || null); };
 
   const PLAN = { title: 'Lake camp · <span>the afternoon</span>', sub: '8/18 · summer break', slots: [
     { k: 'Day 1 · Afternoon', q: 'Tents up. A few hours until dinner.', places: [
@@ -324,7 +322,7 @@
         L = L.concat([() => { F.classList.add('eer'); if (P.isConnected) P.remove(); setBg(T, 'eqx-trip-camp-lake-light'); }, cgIf(T, 'farlight')]);
         if (m) L.push({ stand: { id: m, m: 'serious' }, who: m, m: 'serious', t: 'That was somebody camping over there, right? Another group. Messing with us.' });
         else L.push({ t: 'Somebody camping over there, she tells herself. Another group. Messing with her.' /* NEW */ });
-        L.push(() => T.cg(null), { stand: null, bg: 'eqx-trip-camp-campfire', filter: bgOf('eqx-trip-camp-campfire').filter, t: mapper ? `Back at camp, ${T.name(mapper)} unfolds the trail map by the fire. ${mapper === 'fuuka' ? 'She' : mapper === 'jungwon' ? 'He' : 'She'} looks at it for a long time.` : 'Back at camp, Solar unfolds the trail map by the fire. She looks at it for a long time.' /* NEW when not Fuuka */, red: true });
+        L.push(() => T.cg(null), { stand: null, bg: 'eqx-trip-camp-campfire', t: mapper ? `Back at camp, ${T.name(mapper)} unfolds the trail map by the fire. ${mapper === 'fuuka' ? 'She' : mapper === 'jungwon' ? 'He' : 'She'} looks at it for a long time.` : 'Back at camp, Solar unfolds the trail map by the fire. She looks at it for a long time.' /* NEW when not Fuuka */, red: true });
         if (mapper) L.push({ stand: { id: mapper, m: 'serious' }, who: mapper, m: 'serious', t: 'There isn’t a shore on that side. It’s a cliff. It goes straight down into the water.' });
         else L.push({ t: 'There isn’t a shore on that side. It’s a cliff, straight down into the water.' /* NEW */ });
         if (T.came('koromaru')) L.push({ stand: null }, cgIf(T, 'koromaru'), { t: 'Koromaru stands at the edge of the lake all night, facing the far side, and won’t come into the tent.' }, () => T.cg(null));
@@ -344,7 +342,8 @@
     fuuka: [{ who: 'fuuka', m: 'neutral', t: 'It’s strange. The light we see left them before we were born.' }, 'cg', { t: 'She says it gently, and they lie there with their feet over the water, being very small together.' }],
     aigis: [{ who: 'aigis', m: 'neutral', t: 'I am counting them. I am at two thousand. I will tell you if I finish.' }, 'cg', { t: 'She doesn’t finish. Neither of them minds.' }]
   };
-  // the dock CG per pick: the romances their own, friends the group one (EQUINOX-ART-TODO 56E-CG1..5; none cut yet)
+  // the dock CG per pick: the romances their own, friends the group one (EQUINOX-ART-TODO 56E-CG1..5; art batch 227 cut CG1-4,
+  // dock-friends is still to come: cgIf shows nothing for it until it's listed)
   const DOCK_CG = { haechan: 'dock-haechan', jungwon: 'dock-jungwon', minji: 'dock-minji', jihoon: 'dock-jihoon', hanni: 'dock-friends', fuuka: 'dock-friends', aigis: 'dock-friends' };
   function dock(T, done) {
     const F = T.F, s = T.st;
@@ -381,9 +380,6 @@
     id: 'camp', title: 'Lake camp', place: 'The lake', music: 'trip', bg: 'eqx-trip-camp-lake',
     cal: { from: '8/18', to: '8/19', place: 'Lake camp', slots: ['early', 'after', 'evening', 'late'], note: 'Two days in tents by a lake in the mountains.' },
     cast: ['yukari', 'junpei', 'akihiko', 'mitsuru', 'fuuka', 'aigis', 'ken', 'koromaru', 'shinjiro', 'haechan', 'jungwon', 'minji', 'hanni', 'hyein', 'yunjin', 'jihoon'],
-    // missing pictures stand in for each other until cut (trips.js realBg; camp.js dims them: DIM)
-    ph: { 'eqx-trip-camp-campsite-dusk': 'eqx-trip-camp-campsite', 'eqx-trip-camp-campfire': 'eqx-trip-camp-campsite', 'eqx-trip-camp-morning': 'eqx-trip-camp-campsite',
-      'eqx-trip-camp-dock': 'eqx-trip-camp-lake', 'eqx-trip-camp-lake-light': 'eqx-trip-camp-lake', 'eqx-trip-camp-cliff': 'eqx-trip-camp-lake' },
     days: {
       '8/18': { early: 'depart', after: 'plan', evening: 'curry', late: ['courage', 'dock'] },
       '8/19': { early: 'morning', after: 'home' }

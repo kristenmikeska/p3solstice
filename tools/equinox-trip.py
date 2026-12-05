@@ -45,6 +45,8 @@ OUT
   art batch 226 (Dec 4): lake camp (camp walk / curry / dark sheets, STAND 'curry' and 'dark'; SCALE_FIX for three dark
     sheets; the path's far layer and floor strip as layers.path; props pot, ingredients); Yunjin's redone ski siege sheet is
     out of SKIP.
+  art batch 227 (Dec 5): lake camp's six remaining backgrounds and the dock CGs (CGS['camp']), the ski weekend's fire-friends,
+    the inn's pingpong. Converted with the flat() settings (RGB q86 method 6, native) and --index-only.
   index: assets/femc/equinox/art/trips/index.js, window.EQX_TRIPS (its header documents the fields). Other trips' entries
   are kept as they are when only some trips are run.
 """
@@ -74,7 +76,10 @@ CGS = {'school': ['class-photo', 'train-cards', 'pillowfight', 'caught', 'vendin
                  'soaked', 'guestbook'],
        # art batch 223b (Dec 4): the ski weekend (56D-CG1..11)
        'snow': ['fire-haechan', 'fire-jungwon', 'fire-minji', 'fire-jihoon', 'fire-friends', 'fire-mitsuru', 'siege', 'lesson',
-                'liftride', 'figure', 'liftnight']}
+                'liftride', 'figure', 'liftnight'],
+       # art batch 227 (Dec 5): lake camp (56E-CG1..15; the campfire CG is campfire-cg, the background is campfire)
+       'camp': ['dock-haechan', 'dock-jungwon', 'dock-minji', 'dock-jihoon', 'dock-friends', 'path-haechan', 'path-jungwon',
+                'path-minji', 'path-jihoon', 'path-friends', 'curry', 'sheet', 'farlight', 'koromaru']}
 # tall pictures that scroll top to bottom (art batch 223b: the ski weekend's downhill run, 56D-BG14), not 16:9 backgrounds:
 # -> trips/<trip>/<slug>.webp (RGB q86, native), index `scroll.<slug> = { w, h, v, seam }` (seam: the top / bottom rows' match)
 SCROLL = {'snow': ['run']}

@@ -923,11 +923,23 @@ window.EQX_TRIPS = {
  },
  "camp": {
   "bg": [
+   "campfire",
    "campsite",
+   "campsite-dusk",
+   "cliff",
+   "dock",
    "lake",
+   "lake-light",
+   "morning",
    "path",
    "shrine",
    "woods"
+  ],
+  "cg": [
+   "dock-haechan",
+   "dock-jihoon",
+   "dock-jungwon",
+   "dock-minji"
   ],
   "layers": {
    "path": {
@@ -1317,6 +1329,7 @@ window.EQX_TRIPS = {
    "hut-jihoon",
    "hut-jungwon",
    "hut-minji",
+   "pingpong",
    "slippers",
    "soaked"
   ],
@@ -2706,6 +2719,7 @@ window.EQX_TRIPS = {
   ],
   "cg": [
    "figure",
+   "fire-friends",
    "fire-haechan",
    "fire-jihoon",
    "fire-jungwon",
