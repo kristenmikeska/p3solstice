@@ -214,7 +214,9 @@
     max: { from: 'bufula', to: 'bufudyne', name: 'Bufudyne' } };
 
   /* ── battle.js's fighter tables (read once there; see its "Equinox's own fighters" line) ── */
-  D.fighterArt = { poses: { hanni: 1, yunjin: 1.03, hyein: 1.01 }, poses2: ['hanni', 'yunjin', 'hyein'], finish: ['hanni', 'yunjin', 'hyein'] };
+  D.fighterArt = { poses: { hanni: 1, yunjin: 1.03, hyein: 1.01 }, poses2: ['hanni', 'yunjin', 'hyein'], finish: ['hanni', 'yunjin', 'hyein'],
+    // own: Equinox's own fighters, whose art (drawn for Equinox) sits in the shared Solstice folders; battle.js solArt never hides it.
+    own: ['hanni', 'yunjin', 'hyein'] };
 
   /* ── Equinox battle bodies (art batch 18, Nov 23 2026; EQUINOX-ART-TODO 27) ──
      Kat's Equinox pose sheets for the returning fighters, both sheets cut by tools/equinox-poses.py into equinox/art/poses/

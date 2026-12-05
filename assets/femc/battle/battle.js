@@ -102,6 +102,50 @@
   const SHADOW_DIR = 'assets/femc/battle/art/shadows/';
   /* Battle art version: bump when the Shadow / Persona art in assets/femc/battle/art/ is regenerated, so browsers refetch it. */
   const ART_V = 61;
+  /* Equinox shows no Solstice battle pictures (Kat, Dec 5 2026: "remove the finish cards and any Solstice battle art until the
+     Equinox versions are made"; EQUINOX-TECH.md "No Solstice battle art"). solArt(src) is true, only inside an Equinox game, for
+     a fighter picture drawn for Solstice: pose / chibi / finish / Theurgy / bond / Evoker / awakening art under
+     assets/femc/battle/art/, Solar's Solstice HD poses (profile/solar-poses: the win screen's hero) and the One More strips, entrance cards, Showtimes and outfit art under assets/femc/game/art/. It
+     stays false for anything Equinox-made: an equinox/ path, an eq- / eqx- name or folder, or one of Equinox's own fighters
+     (D.fighterArt.own: Hanni, Yunjin, Hyein, whose art was drawn for Equinox but cut into the shared folders). Shadows, Personas,
+     icons, items, gear and effect sheets are not fighter pictures and always show. Each caller falls back as if the fighter had
+     no such art; finish cards are off entirely (finishArt null). A fighter whose body would be Solstice art has no figure on the
+     field (FIGHTER_POSES / FIELD_POSES dropped below). Solstice and practice: always false, nothing changes.
+     Debug: ?solsticeart=1 (on femc-equinox-game.html or the battle frame) shows them all again. */
+  const EQX_NOART = document.documentElement.dataset.game === 'equinox' && !(() => { try { return [location.search, window.parent.location.search].some(q => /[?&]solsticeart=1\b/.test(q)); } catch (e) { return params.get('solsticeart') === '1'; } })(); // the switch works on the game page's URL too
+  const EQX_OWN = new Set((D.fighterArt && D.fighterArt.own) || []);
+  /* The Wardrobe's battle art (cosmetics.js battle()) minus Solstice pictures: strips, entrance cards, Theurgy / Evoker close-ups,
+     Showtimes, effect sheets and finish cards; a look whose pose sheet is Solstice art is dropped whole (Equinox already wears
+     no Solstice outfit: cosmetics.js offHere). */
+  const scrubLooks = L => {
+    if (!L || !EQX_NOART) return L;
+    ['onemore', 'onemore2', 'entrance', 'theurgy', 'evoker', 'showtime', 'fx'].forEach(k => { const o = L[k]; if (o) Object.keys(o).forEach(w => { if (solArt(o[w])) delete o[w]; }); });
+    if (L.finish) Object.keys(L.finish).forEach(w => { delete L.finish[w]; });
+    Object.keys(L.pose || {}).forEach(w => { if (solArt(`${L.pose[w]}${w}-pose-0.webp`)) ['pose', 'pose2', 'pose2b', 'look', 'clean', 'hand', 'theme', 'name', 'couple', 'face', 'hd', 'fx', 'theurgy', 'evoker', 'onemore', 'onemore2', 'entrance'].forEach(k => { if (L[k]) delete L[k][w]; }); });
+    if (L.onemore2) Object.keys(L.onemore2).forEach(w => { if (!L.onemore || !L.onemore[w]) delete L.onemore2[w]; });
+    return L;
+  };
+  /* A Theurgy or bond presentation minus its Solstice pictures (still, strike sheet, panels, layers, clip): what's left plays
+     as for a fighter without that art (theurgyCut / bondCut fall back to the drawn cut-in from the Persona and the face). */
+  const scrubTh = T => {
+    if (!EQX_NOART || !T) return T;
+    const bad = x => solArt(x && typeof x === 'object' ? x.src : x), o = Object.assign({}, T);
+    if (bad(o.img)) o.img = null;
+    if (o.sheet && (o.sheet.frames || []).some(bad)) o.sheet = null;
+    if (Array.isArray(o.sequence) && o.sequence.some(bad)) o.sequence = null;
+    if (o.layers && ['bg', 'persona', 'char'].some(k => bad(o.layers[k]))) o.layers = null;
+    if (o.video && (!o.img || bad((D.clips[o.video] || {}).src))) o.video = null;
+    return o;
+  };
+  const SOL_ART = /assets\/femc\/(?:battle\/art\/(?:poses|chibi|finish|theurgy|summon)|game\/art\/(?:onemore|entrance|couples|skins)|profile\/solar-poses)\//;
+  const solArt = src => {
+    if (!EQX_NOART || typeof src !== 'string') return false;
+    const m = SOL_ART.exec(src);
+    if (!m || /equinox\//.test(src)) return false;
+    const rest = src.slice(m.index + m[0].length).split(/[?#]/)[0], base = rest.split('/').pop();
+    if (/(^|\/)eqx?-/.test(rest)) return false;
+    return !EQX_OWN.has(base.split(/[-.]/)[0]);
+  };
   /* Status art (tools/femc-icons.py): sticker icons for the ailments and the buff / debuff arrows, and the Tartarus map's room
      glyphs. A status chip shows its icon in place of the old name or ATK / DEF / AGI text (the name stays in its title). */
   const ICON_DIR = 'assets/femc/battle/art/icons/';
@@ -126,7 +170,7 @@
   // without one would use their portrait. Searchers' cards carry ART_V (the S.E.E.S. ones are older and unchanged).
   const FINISH_CARDS = new Set(['haechan', 'jungwon', 'jihoon', 'minji']);
   // G (Nov 1 2026): the All-Out finisher's worn look has its own finish card (cosmetics.js battle().finish) -> that card.
-  const finishArt = mid => (LOOKS && LOOKS.finish && LOOKS.finish[mid]) || ((member(mid) || {}).searcher ? (FINISH_CARDS.has(mid) ? `${FINISH_DIR}${mid}.webp?v=${ART_V}` : pimg(mid, 'serious')) : FINISH_DIR + mid + '.webp');
+  const finishArt = mid => EQX_NOART ? null : (LOOKS && LOOKS.finish && LOOKS.finish[mid]) || ((member(mid) || {}).searcher ? (FINISH_CARDS.has(mid) ? `${FINISH_DIR}${mid}.webp?v=${ART_V}` : pimg(mid, 'serious')) : FINISH_DIR + mid + '.webp'); // Equinox: no finish card at all (solArt above)
   // Full-body weapon stances belong on the battlefield, separate from face crops and finish cards.
   const FIELD_POSES = new Set(['solar', 'akihiko', 'junpei', 'yukari', 'aigis', 'mitsuru', 'shinjiro', 'koromaru']);
   /* Fighter pose sheets (Kat's <name>-posesheet.png, cut by tools/femc-shadow-poses.py into poses/<mid>-pose-0..5.webp:
@@ -143,7 +187,7 @@
   /* Wardrobe looks from the life sim (game/cosmetics.js battle(), read once per frame): an outfit's pose folder per member
      (same six frames and canvas as the member's own sheet) and CSS for the battle theme and Evoker tint. Practice: none. */
   // The Wardrobe's looks, read fresh each time (the Wardrobe can change in the Dark Hour menu; Kat, 2026-10-27).
-  const readLooks = () => { try { return window.parent !== window && window.parent.FemcCosmetics ? window.parent.FemcCosmetics.battle() : null; } catch (e) { return null; } };
+  const readLooks = () => { try { return scrubLooks(window.parent !== window && window.parent.FemcCosmetics ? window.parent.FemcCosmetics.battle() : null); } catch (e) { return null; } };
   let LOOKS = readLooks();
   /* An alternate sheet 2 (Alpha Phi has two, Nov 1 2026; cosmetics.js battle().pose2b): a coin flip each fight (every
      applyLooks: page load = a story fight, and each Tartarus fight) picks it; heads keeps sheet 2 V1, Kat's default.
@@ -200,7 +244,7 @@
     const p2 = alt2On(mid) ? 'pose2b' : 'pose2';
     return [0, 1, 2, 3, 4, 5].map(i => `${dir}${mid}-pose-${i}.webp?v=${ART_V}`).concat(has2(mid) ? [0, 1, 2, 3, 4, 5].map(i => `${dir}${mid}-${p2}-${i}.webp?v=${ART_V}`) : []);
   };
-  const fieldPose = mid => (FIGHTER_POSES[mid] ? posedFrames(mid)[0] : `assets/femc/battle/art/poses/${mid}.webp?v=${ART_V}`);
+  const fieldPose = mid => { const s = FIGHTER_POSES[mid] ? posedFrames(mid)[0] : `assets/femc/battle/art/poses/${mid}.webp?v=${ART_V}`; return solArt(s) ? '' : s; };
   const hasField = mid => FIELD_POSES.has(mid) || !!FIGHTER_POSES[mid];
   /* Chibi brawl sheets (Kat's <name>-chibi-alloutattack.png, cut by tools/femc-chibi.py into chibi/<mid>-<i>.webp, one
      shared canvas and scale): the number is how many action frames the All-Out cloud cycles (each sheet's last frame is a
@@ -212,15 +256,25 @@
      (FIGHTER_HAND, the pose-3 cast hand), for Equinox's own battle bodies of existing fighters. */
   { const FA = D.fighterArt || {}; Object.assign(POSE_DIR, FA.dir || {}); Object.assign(FIGHTER_HAND, FA.hand || {}); Object.assign(FIGHTER_POSES, FA.poses || {}); (FA.poses2 || []).forEach(m => FIGHTER_POSES2.add(m)); Object.assign(FIGHTER_HAND2, FA.hand2 || {});
     (FA.finish || []).forEach(m => FINISH_CARDS.add(m)); (FA.clean || []).forEach(m => FIGHTER_CLEAN.add(m)); Object.assign(FIGHTER_SHIFT, FA.shift || {}); Object.assign(CHIBI, FA.chibi || {}); }
+  /* Equinox (solArt above): a fighter whose own body would be Solstice art has no figure on the field (no pose sheet, no stance;
+     their HUD card, turn-order face and actions are unchanged); Solstice chibi brawl sheets give way to the Equinox body's attack
+     frames (or the portrait silhouette); no finish cards. */
+  if (EQX_NOART) {
+    Object.keys(FIGHTER_POSES).forEach(m => { if (solArt(`${POSE_DIR[m] || 'assets/femc/battle/art/poses/'}${m}-pose-0.webp`)) { delete FIGHTER_POSES[m]; FIGHTER_POSES2.delete(m); } });
+    [...FIELD_POSES].forEach(m => { if (!FIGHTER_POSES[m] && solArt(`assets/femc/battle/art/poses/${m}.webp`)) FIELD_POSES.delete(m); });
+    Object.keys(CHIBI).forEach(m => { if (solArt(`assets/femc/battle/art/chibi/${m}-0.webp`)) delete CHIBI[m]; });
+    FINISH_CARDS.clear();
+  }
   const BRAWL = [2, 3];
   const brawlFrames = mid => (CHIBI[mid] ? Array.from({ length: CHIBI[mid] }, (_, i) => `assets/femc/battle/art/chibi/${mid}-${i}.webp?v=${ART_V}`)
     : FIGHTER_POSES[mid] ? BRAWL.map(i => posedFrames(mid)[i]) : null);
   const AWAKEN = ['solar-01-resolve', 'solar-02-focus', 'solar-03-awakening', 'solar-04-manifestation', 'solar-05-command', 'solar-06-summoned'];
   /* The Evoker for members without their own Evoker art: Kat's prop (batch 37, tools/femc-evoker-prop.py), drawn like the SVG
      below (grip left, barrel to the right, pointing into the face beside it). The SVG stays as the fallback if the art fails. */
-  const EVOKER_ART = `${SUMMON_DIR}evoker-prop.webp?v=${ART_V}`;
+  const EVOKER_PROP = `${SUMMON_DIR}evoker-prop.webp?v=${ART_V}`;
   /* A stylized Evoker (the fallback). */
   const EVOKER_SVG = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 110"><defs><linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f9ff"/><stop offset=".35" stop-color="#c9d0dc"/><stop offset=".7" stop-color="#8a93a6"/><stop offset="1" stop-color="#4b5263"/></linearGradient><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a404e"/><stop offset="1" stop-color="#14171f"/></linearGradient></defs><path d="M214 30H70l-10 5v22h34l6 7h20l7-7h87z" fill="url(#m)" stroke="#12151c" stroke-width="3" stroke-linejoin="round"/><path d="M214 30v27" stroke="#12151c" stroke-width="5"/><path d="M78 36h126" stroke="#fff" stroke-opacity=".85" stroke-width="2"/><path d="M84 44h120M84 50h120" stroke="#5a6274" stroke-width="1.2"/><path d="M62 57h32l-16 48H38z" fill="url(#g)" stroke="#0b0d12" stroke-width="3" stroke-linejoin="round"/><path d="M50 70h30M46 80h30M42 90h30" stroke="#5a6274" stroke-width="1.5"/><path d="M98 57q-2 18 16 18h6" fill="none" stroke="#12151c" stroke-width="4"/><path d="M104 60l4 10" stroke="#12151c" stroke-width="3"/><rect x="150" y="40" width="40" height="4" rx="1" fill="#ff4f9e"/></svg>`);
+  const EVOKER_ART = solArt(EVOKER_PROP) ? EVOKER_SVG : EVOKER_PROP; // Equinox: the drawn Evoker in place of Solstice's prop art
   // The epilogue's half-present fights set everyone's tactic for the fight (rules.tactic: Act Freely, or Direct in the contact round).
   const tacticOf = u => (u.mid === 'solar' ? 'direct' : ((screen === 'battle' && curSpec && curSpec.rules && curSpec.rules.tactic) || save.tactics[u.mid] || 'direct'));
   /* The navigator: Fuuka, or Mitsuru before Fuuka joins (handoff request.navigator). Mitsuru has no 'happy' face. */
@@ -376,17 +430,17 @@
   }
   /* Wait (at most maxWait ms) for these images to be decoded. maxWait 0 just starts the work. */
   function stills(srcs, maxWait = 1500) {
-    const all = Promise.all(srcs.filter(Boolean).map(s => still(s).p));
+    const all = Promise.all(srcs.filter(s => s && !solArt(s)).map(s => still(s).p));
     return maxWait ? Promise.race([all, new Promise(r => setTimeout(r, maxWait))]) : Promise.resolve();
   }
   // The current presentation of each fighter's Theurgy (their Persona form's art, if it has its own); thArt is with theurgyCut.
-  const theurgyStills = () => (B ? B.party() : []).flatMap(p => thArt(lookTheurgy(B.theurgyDef(p), p.mid)));
+  const theurgyStills = () => (B ? B.party() : []).flatMap(p => thArt(scrubTh(lookTheurgy(B.theurgyDef(p), p.mid))));
   /* Video clips (data.clips): a <video> loaded ahead of time. ready() resolves true once it can play through,
      false on error or after maxWait. The small file is used on phones, low-end devices and in Performance mode. */
   const clipCache = new Map();
   function prepClip(key) {
     const c = D.clips[key];
-    if (!c || perf() || (FX && FX.reduced())) return null;
+    if (!c || solArt(c.src) || perf() || (FX && FX.reduced())) return null;
     let e = clipCache.get(key);
     if (e) return e;
     const v = document.createElement('video');
@@ -2292,7 +2346,7 @@
     // Fighter pose frames and chibi brawl frames go in the pose controller's cache (it only shows a frame once it has loaded).
     B.party().filter(p => FIGHTER_POSES[p.mid] || CHIBI[p.mid]).forEach(p => [...(FIGHTER_POSES[p.mid] ? posedFrames(p.mid) : []), ...(brawlFrames(p.mid) || [])].forEach(src => { if (!shadowFrames.has(src)) { const im = new Image(); im.src = src; shadowFrames.set(src, im); } }));
     // Bond cut-ins: both portraits (and any bond art) decoded ahead.
-    stills((B.S.bondArts || []).filter(a => B.party().some(p => p.mid === a.partner)).flatMap(a => [pimg(a.partner, a.face || member(a.partner).faces.win), ...thArt(a)]).concat([pimg('solar', 'happy')]), 0);
+    stills((B.S.bondArts || []).filter(a => B.party().some(p => p.mid === a.partner)).flatMap(a => [pimg(a.partner, a.face || member(a.partner).faces.win), ...thArt(scrubTh(a))]).concat([pimg('solar', 'happy')]), 0);
     B.foes().forEach(u => addEnemy(u));
     B.party().forEach(u => {
       const m = member(u.mid);
@@ -2822,8 +2876,8 @@
     if (u.mid === 'solar' && !(save.feats && save.feats.summon)) { save.feats = Object.assign(save.feats || {}, { summon: 1 }); try { if (window.parent !== window && window.parent.FemcStamps) window.parent.FemcStamps.award('p3s-persona'); } catch (err) {} }
     if (u.mid === 'solar' && !save.awakened) {
       save.awakened = true; persist();
-      await awakening(BT.root, sleep);
-      return;
+      // Equinox: her awakening stills are Solstice art, so the summon just plays as any other (solArt).
+      if (!solArt(`${SUMMON_DIR}${AWAKEN[0]}.webp`)) { await awakening(BT.root, sleep); return; }
     }
     const mode = rushActive() ? 'off' : (save.cutins || 'first');
     // A posed fighter on the field (2026-10-21, Kat): the Evoker frame holds in view first, the glass breaks beside
@@ -2869,7 +2923,7 @@
      field, frames not decoded yet, reduced motion), and the caller does the plain flash. */
   let evokeTok = 0;
   // An outfit from the Wardrobe has its own Evoker pose (pose sheet frame 1), so the default Evoker sheet only plays without one (Kat, 2026-10-27).
-  const evokeFrames = mid => { if (LOOKS && LOOKS.pose && LOOKS.pose[mid]) return null; const f = ((member(mid) || {}).evoker || {}).frames; return f && f.length >= 3 ? f : null; };
+  const evokeFrames = mid => { if (LOOKS && LOOKS.pose && LOOKS.pose[mid]) return null; const f = ((member(mid) || {}).evoker || {}).frames; return f && f.length >= 3 && !f.some(solArt) ? f : null; };
   function endFieldEvoke() {
     evokeTok++;
     const box = BT && BT.fighter;
@@ -2950,6 +3004,7 @@
     const lookPose = worn && !lookShot && (solar || ev0.shot) ? posedFrames(u.mid)[1] : null;
     const ev = worn ? {} : ev0; // a default close-up's framing and muzzle point don't apply to the look's picture
     let shotSrc = lookShot || (worn ? null : solar ? SUMMON_DIR + 'solar-evoker.webp' : ev.shot || null);
+    if (solArt(shotSrc)) shotSrc = null; // Equinox: the band (face + Evoker) in place of a Solstice close-up
     await stills((shotSrc ? [shotSrc, per.art] : [per.art, pimg(u.mid, m.faces.idle), EVOKER_ART]).concat(lookPose ? [lookPose] : [], evokeFrames(u.mid) || []), 900);
     const lp = lookPose && lookPoseBox(lookPose); // null (not decoded / unreadable): the band with the outfit face
     const wrap = document.createElement('div');
@@ -3234,7 +3289,7 @@
   async function theurgyCut(e) {
     // Equinox's duo Theurgy (default off: only an event with e.duo, which only Equinox's D.duo makes, and its cut-in from equinox/battle/duo.js).
     if (e.duo && window.FemcDuoCut) { hideMenu(); mark('theurgy'); mark('theurgy-duo'); const a = B.U(e.src), b = B.party().find(p => p.mid === e.duo); log(`${a.name}${b ? ' & ' + b.name : ''}: Duo Theurgy · ${e.name}!`, 'say'); blogAdd(`${a.name}${b ? ' & ' + b.name : ''}: Duo Theurgy · ${e.name}!`, 'pf'); await window.FemcDuoCut(e, { root: BT.root, cut: BT.cut, calm: !!ST().calm, reduced: !FX || FX.reduced(), style: rushActive() || save.cutins === 'off' ? 'short' : 'full', speed: speed(), sfx, shake, mark }); mark('theurgy-done'); return; }
-    e = lookTheurgy(e, B.U(e.src).mid);
+    e = scrubTh(lookTheurgy(e, B.U(e.src).mid));
     const u = B.U(e.src), m = member(u.mid), per = D.personas[u.personaId] || D.personas[m.persona];
     if (e.lookArt) mark('theurgy-look');
     hideMenu();
@@ -3488,6 +3543,7 @@
   // A couple set worn by both halves of a bond (design J): the set id, or null (practice, Outfit effects Off, no match).
   const coupleSet = (L, P) => { if (!skinFxOn() || !LOOKS.couple || !L || !P) return null; const a = LOOKS.couple[L.mid]; return a && a === LOOKS.couple[P.mid] && FIGHTER_POSES[L.mid] && FIGHTER_POSES[P.mid] ? a : null; };
   async function bondCut(e) {
+    e = scrubTh(e);
     const L = B.U(e.solar), P = B.U(e.partner), mp = member(P.mid), ms = member('solar');
     hideMenu();
     mark('bond'); mark('bond-' + e.id); if (e.love) mark('bond-love');
@@ -4049,12 +4105,14 @@
     fin.className = 'bt-finish card';
     fin.style.setProperty('--spd', speed());
     const card = finishArt(actor.mid);
+    if (!card) { wrap.remove(); mark('allout-nofinish'); } else { // Equinox: no finish card, the hits land straight after the cloud
     fin.innerHTML = `<div class="bk" style="background-image:url('${softBg(card)}')"></div><i class="wipe"></i><i class="wipe w2"></i><img src="${card}" alt="${esc(actor.name)}: All-Out Attack finish">`;
     wrap.appendChild(fin);
     flash();
     mark('allout-finish');
     await sleep(1500);
     wrap.remove();
+    }
     blogAdd(`All-Out Attack! ${e.hits.map(h => `${B.U(h.tgt).name} −${h.amount}${h.killed ? ' (defeated)' : ''}`).join(', ')}`, 'pf');
     e.hits.forEach((h, i) => setTimeout(() => {
       const t = B.U(h.tgt);
@@ -4671,7 +4729,8 @@
   function winHd(mid, worn) {
     const H = worn ? LOOKS.hd && LOOKS.hd[mid] : mid === 'solar' ? (LOOKS && LOOKS.hdOwn) || OWN_HD : null;
     const p = H && ['peace', 'cheer', 'jump', 'victory'].find(k => (H.have || []).includes(k));
-    return p ? `${H.dir}${p}.webp?v=${H.v || ART_V}` : null;
+    const src = p ? `${H.dir}${p}.webp?v=${H.v || ART_V}` : null;
+    return solArt(src) ? null : src; // Equinox: never Solstice's own HD set (Equinox's comes as LOOKS.hdOwn)
   }
   /* The couple win screen (FEMC-ART-TODO 27, Kat's yes of Nov 4): Solar and a partner who both fought, each in their half of the
      same couple set (cosmetics.js `couple`), both halves with an HD pose set: they stand side by side behind the rows, a new
@@ -4950,7 +5009,7 @@
             ${ev && !evolved ? `<div class="bt-evo"><img src="${ev.art}" alt=""><p><b>Evolves into ${esc(ev.name)} ${esc(evoWhen)}</b>${esc(ev.blurb || '')}</p></div>` : ''}
             ${evolved ? `<div class="bt-evo done"><img src="${base.art}" alt=""><p><b>Evolved from ${esc(base.name)}</b>${p.bonus ? Object.entries(p.bonus).map(([k, v]) => `${k.toUpperCase()} +${v}`).join(' · ') : ''}</p></div>` : ''}
             ${formsHtml}
-            <div class="bt-res-btns"><button type="button" class="bt-btn" data-act="prev"><span>‹ Prev</span></button><button type="button" class="bt-btn pink" data-act="next"><span>Next ›</span></button>${id === 'haenim' ? '<button type="button" class="bt-btn" data-act="awaken"><span>Replay awakening</span></button>' : ''}${evolved ? '<button type="button" class="bt-btn" data-act="evo"><span>Replay evolution</span></button>' : ''}</div>
+            <div class="bt-res-btns"><button type="button" class="bt-btn" data-act="prev"><span>‹ Prev</span></button><button type="button" class="bt-btn pink" data-act="next"><span>Next ›</span></button>${id === 'haenim' && !solArt(`${SUMMON_DIR}${AWAKEN[0]}.webp`) ? '<button type="button" class="bt-btn" data-act="awaken"><span>Replay awakening</span></button>' : ''}${evolved ? '<button type="button" class="bt-btn" data-act="evo"><span>Replay evolution</span></button>' : ''}</div>
           </div></div>`, 'bt-tree bt-personas');
       el.querySelector('[data-act="back"]').addEventListener('click', close);
       el.querySelector('[data-act="prev"]').addEventListener('click', () => step(-1));
