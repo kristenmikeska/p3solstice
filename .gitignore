@@ -12,3 +12,6 @@ DO-NOT-OPEN-*
 tools/.femc-facebox
 tools/__pycache__/
 portrait-review/
+
+# Private notes, plans, prompts and drafts (local only, never published)
+*.md
