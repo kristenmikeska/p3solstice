@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Cracked Mirror</title>
+<!-- DESIGN MOCKUP ONLY (Dec 5 2026). Demo 171, skill trees (my own pick for the third look). The tree as a tall black-framed
+     mirror between two candles, already struck once: the impact is the centre (a party member's crown, where the orbit puts it;
+     Lady Sun for Solar), every skill is a shard of glass and every path is a crack. Bought cracks catch the candlelight and glow
+     red; each shard bought clears the glass round it, so the person's own reflection (their Equinox portrait, toned bone and red)
+     shows a little more with every unlock. Unlocking runs the crack out to the new shard, shakes the glass and makes the candles
+     flare; the light follows the pointer like a held candle. Positions are the game's own (sun.js layout) stretched to the oval;
+     Solar's late-game shards (Eclipse, Radiance, the epilogue branches) sit dark under the rim, Unveiled at the top of the glass.
+     Names, costs, states and the rules are the engine's own (skilltree-kit.js) on a sample save. "In the game" is today's real
+     page (skilltree-kit.js REAL). No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<link rel="stylesheet" href="skilltree.css?v=1">
+<script src="../../assets/femc/equinox/config.js?v=33"></script>
+<script src="../../assets/femc/battle/data.js?v=45"></script>
+<script src="../../assets/femc/battle/build.js?v=27"></script>
+<script src="../../assets/femc/equinox/battle/fighters.js?v=9"></script>
+<script src="../../assets/femc/battle/shadows.js?v=3"></script>
+<script src="../../assets/femc/battle/icons.js?v=12"></script>
+<script src="../../assets/femc/battle/engine.js?v=25"></script>
+<script src="../../assets/femc/battle/save.js?v=24"></script>
+<script src="../../assets/femc/battle/sun.js?v=5"></script>
+<script src="skilltree-kit.js?v=2"></script>
+<style>
+.new { background: radial-gradient(ellipse at 33% 60%, #200709 0%, #0b0304 55%, #050102 100%); }
+.stage { position: absolute; left: 0; top: 0; bottom: 0; width: 66cqw; }
+.stage svg { width: 100%; height: 100%; display: block; }
+.skp { background: linear-gradient(180deg, rgba(12, 3, 4, .95), rgba(7, 2, 3, .95)); border: 1px solid #2a0509; box-shadow: inset 0 0 0 4px #070203, inset 0 0 0 5px #4a0a12; }
+.skp .skp-top b { font-family: UnifrakturMaguntia, "Old English Text MT", serif; font-style: normal; text-transform: none; font-size: 4.2cqh; letter-spacing: 0; }
+.skp .skp-n h3 { font-family: UnifrakturMaguntia, "Old English Text MT", serif; font-style: normal; text-transform: none; font-size: 3.8cqh; letter-spacing: 0; color: #f6efe9; }
+#mir .shake { animation: shake .45s ease-out; }
+@keyframes shake { 15% { transform: translate(6px, -3px); } 35% { transform: translate(-5px, 4px); } 55% { transform: translate(3px, -2px); } 75% { transform: translate(-2px, 1px); } }
+#mir .ck { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+#mir .ck.off { stroke: #f6efe9; stroke-opacity: .13; stroke-width: 1.6; }
+#mir .ck.half { stroke: #ff9a9e; stroke-opacity: .35; stroke-width: 1.8; }
+#mir .ck.own { stroke: #f6efe9; stroke-width: 2.6; filter: url(#redglow); }
+#mir .ck.dim { opacity: .12; }
+#mir .ck.run { animation: run .7s ease-out forwards; }
+@keyframes run { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: 0; } }
+#mir .sh { cursor: pointer; outline: none; transition: opacity .2s; }
+#mir .sh .gls { fill: url(#darkglass); stroke: #f6efe9; stroke-opacity: .22; stroke-width: 1.5; transition: fill .3s; }
+#mir .sh.own .gls { fill: url(#litglass); stroke: #d7102c; stroke-opacity: 1; stroke-width: 2.5; }
+#mir .sh.avail .gls { stroke: #ff5a5f; stroke-opacity: 1; stroke-width: 2.5; animation: ready 1.8s ease-in-out infinite; }
+#mir .sh.avail.poor .gls { stroke: #9a7f7c; animation: none; }
+#mir .sh.taken .gls { stroke-dasharray: 4 4; }
+#mir .sh.sealed .gls { fill: #050102; stroke-opacity: .08; }
+#mir .sh.dim { opacity: .2; }
+#mir .sh:hover .gls, #mir .sh:focus-visible .gls { stroke: #f6efe9; stroke-opacity: 1; }
+@keyframes ready { 50% { stroke-opacity: .35; } }
+#mir .sh .gl { color: #f6efe9; opacity: .3; } #mir .sh .gl path, #mir .sh .gl text { fill: currentColor; }
+#mir .sh.own .gl { color: #6e0817; opacity: 1; } #mir .sh.avail .gl { opacity: .9; }
+#mir .flash { fill: #fff; transform-box: fill-box; transform-origin: center; animation: flash .6s ease-out forwards; pointer-events: none; }
+@keyframes flash { from { opacity: .95; transform: scale(.6); } to { opacity: 0; transform: scale(2.6); } }
+#mir .ring { fill: none; stroke: #f6efe9; stroke-width: 2; stroke-dasharray: 6 5; animation: spin 6s linear infinite; transform-box: fill-box; transform-origin: center; pointer-events: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+#mir .rv { transition: r .8s var(--swing); }
+#mir .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flick 1.3s ease-in-out infinite alternate; }
+#mir .flame.b { animation-duration: 1.7s; animation-delay: -.6s; }
+@keyframes flick { 0% { transform: scale(1, 1) skewX(0); } 40% { transform: scale(.92, 1.08) skewX(3deg); } 70% { transform: scale(1.05, .94) skewX(-2deg); } 100% { transform: scale(.97, 1.04) skewX(1deg); } }
+#mir .halo { animation: halo 2.3s ease-in-out infinite alternate; }
+@keyframes halo { to { opacity: .75; } }
+#mir.flare .flame { animation: flare .7s ease-out; } #mir.flare .halo { animation: flareh .7s ease-out; }
+@keyframes flare { 30% { transform: scale(1.5, 1.9); } }
+@keyframes flareh { 30% { opacity: 1; transform: scale(1.4); } }
+#mir .halo { transform-box: fill-box; transform-origin: center; }
+#mir .rim-n { font: 400 54px/1 UnifrakturMaguntia, serif; fill: #f6efe9; opacity: .9; text-anchor: middle; }
+#mir .bl { font: italic 800 26px/1 var(--loud); letter-spacing: .16em; text-transform: uppercase; fill: #c9a2a5; text-anchor: middle; opacity: .7; pointer-events: none; }
+#mir .bl.on { fill: #ff5a5f; opacity: 1; }
+.seen { position: absolute; z-index: 14; left: 0; width: 66cqw; bottom: 3cqh; text-align: center; pointer-events: none; font: 400 3.2cqh/1 UnifrakturMaguntia, serif; color: #f6efe9; opacity: 0; transition: opacity .6s; text-shadow: 0 0 2cqh #d7102c; }
+.seen.on { opacity: 1; }
+@media (max-width: 720px) { .stage { width: 100%; bottom: 41cqh; } .seen { width: 100%; bottom: 43cqh; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=3#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 171 · skill trees</span>
+  <h1>The cracked <span>mirror</span></h1>
+  <p>Each tree is a tall black mirror between two candles, already cracked once. Every skill is a shard of glass and every path is a crack. Buy a skill and the crack runs out to it and catches the light. Each shard you buy clears a little more of the glass, until their reflection looks back at you.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" data-look="new" tabindex="-1" aria-label="The cracked mirror skill tree">
+    <div class="look new">
+      <div class="stage"><svg id="mir" viewBox="-790 -690 1580 1380" role="group" aria-label="Skill tree"></svg></div>
+      <div class="seen" id="seen"></div>
+      <div class="who" id="who"></div>
+      <div class="skp" id="P"></div>
+      <div class="tip" id="T"></div>
+    </div>
+    <div class="look x" aria-hidden="true"><div class="realwrap" data-real><div class="wait">Opening today's page…</div></div></div>
+    <div class="toast" id="toast"></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="looks"><span class="lbl">Show</span><button type="button" data-l="new" aria-pressed="true">The cracked mirror</button><button type="button" data-l="x" aria-pressed="false">In the game</button></div>
+  <div class="ctrl" id="when"><span class="lbl">Sample save</span><button type="button" data-w="late" aria-pressed="true">Later in the year (Lv 50, rank 10)</button><button type="button" data-w="early" aria-pressed="false">Early (Lv 11, like the game view today)</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <p>Pick Solar, Haechan or Hanni. Move the mouse over the glass and the light follows it like a candle in your hand. Hover a shard to read it. Click it to see it on the right, then click again (or press Unlock) to buy it. Click a build on the right to light up its crack.</p>
+    <ul>
+      <li><b class="opt">✧</b><strong>Struck once.</strong> The middle of the glass is where it was hit. For a friend that's their crown. For Solar it's Lady Sun. The core shards sit round it, and each build runs out as its own crack.</li>
+      <li><b class="opt">✧</b><strong>Their reflection.</strong> Each shard you've bought clears the glass round it, so you slowly see them looking back. A fresh tree is almost black. A full one shows their face.</li>
+      <li><b class="opt">✧</b><strong>Unlocking.</strong> The crack runs out to the new shard, the glass shudders, the shard flashes and both candles flare. No sound.</li>
+      <li><b class="opt">✧</b><strong>Solar's late shards.</strong> Eclipse, Radiance and the epilogue branches sit dark under the frame's edge, and Unveiled waits at the top of the glass.</li>
+      <li><b class="opt">×</b><strong>In the game.</strong> Today's real Skills page with the same sample save.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Good to know</h2>
+    <p>Every name, cost and rule is the game's own, and every shard is where the game already puts that skill, just stretched to fit the oval. Nothing is saved, and buying here doesn't change the "In the game" view.</p>
+    <p>The late extras on a friend's tree (Radiance, the second crown, the duets) are left off this demo.</p>
+    <p><strong>Art: none needed.</strong> The frame, candles and cracks are drawn and the reflection is their Equinox portrait. A painted mirror frame could replace the drawn one later.</p>
+    <p class="ask"><strong>Question for Kat:</strong> Should the reflection be their portrait, or a darker, twisted version of them (a Shadow self) that turns into them as the tree fills?</p>
+  </div>
+</section>
+<script>
+(function () {
+  'use strict';
+  var F = document.getElementById('F'), SV = document.getElementById('mir'), P = document.getElementById('P'), T = document.getElementById('T'), esc = SKT.esc;
+  var boot = { tab: 'skills', sk: 'solar', late: true }, smp = SKT.sample(boot), who = 'solar', c, sel = null, path = null, pos = {};
+  var RX = 400, RY = 540, WHO = ['solar', 'haechan', 'hanni'];
+  var realV = SKT.real(document.querySelector('[data-real]'), boot);
+  function toast(t) { var el = document.getElementById('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove('on'); }, 1900); }
+  SKT.onToast = toast;
+  // a seeded random per id, so the glass breaks the same way every time
+  function rnd(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return function () { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 10000) / 10000; }; }
+
+  /* The real layout stretched to the oval; Solar's late shards under the rim, Unveiled at the top. */
+  function layout() {
+    pos = {};
+    var inner = c.nodes.filter(function (n) { return !n.late && !n.n.center; }), far = 1;
+    inner.forEach(function (n) { if (!n.n.crown) far = Math.max(far, Math.hypot(n.x, n.y)); });
+    var kx = RX * .88 / far, ky = RY * .86 / far;
+    c.nodes.forEach(function (n) {
+      var r = rnd(n.id);
+      if (n.n.center) { pos[n.id] = { x: 0, y: -RY * .9, s: 30 }; return; }
+      if (n.late) { var a = Math.atan2(n.y, n.x), q = .955 + r() * .03; pos[n.id] = { x: Math.cos(a) * RX * q, y: Math.sin(a) * RY * q, s: 10 }; return; }
+      pos[n.id] = { x: n.x * kx, y: n.y * ky, s: n.n.crown ? 32 : c.solar ? (n.kind === 'key' ? 22 : 17) : (n.kind === 'key' ? 30 : 23) };
+    });
+  }
+  function shard(id, s) { var r = rnd(id + 's'), k = 5 + Math.floor(r() * 2), pts = []; for (var i = 0; i < k; i++) { var a = (i + r() * .6) / k * Math.PI * 2, d = s * (.7 + r() * .5); pts.push((Math.cos(a) * d).toFixed(1) + ',' + (Math.sin(a) * d).toFixed(1)); } return pts.join(' '); }
+  // a jagged crack from a to b
+  function crack(k, a, b) {
+    var r = rnd(k), dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, d = 'M' + a.x.toFixed(1) + ' ' + a.y.toFixed(1), len = 0, px = a.x, py = a.y;
+    for (var i = 1; i < 4; i++) { var t = i / 4, o = (r() - .5) * L * .16, x = a.x + dx * t + nx * o, y = a.y + dy * t + ny * o; d += ' L' + x.toFixed(1) + ' ' + y.toFixed(1); len += Math.hypot(x - px, y - py); px = x; py = y; }
+    len += Math.hypot(b.x - px, b.y - py);
+    return { d: d + ' L' + b.x.toFixed(1) + ' ' + b.y.toFixed(1), len: Math.ceil(len) };
+  }
+  function edgesOf() {
+    var out = [];
+    c.nodes.forEach(function (n) {
+      var fr = n.from.slice();
+      if (!c.solar && n.ray === 'core') fr = [c.nodes.find(function (x) { return x.n.crown; }).id]; // the core breaks out of the impact
+      fr.forEach(function (f) { if (pos[f]) out.push({ k: f + '>' + n.id, a: f, b: n.id }); });
+    });
+    return out;
+  }
+  function draw() {
+    var h = [], e = SKT.esc;
+    h.push('<defs><clipPath id="glass"><ellipse rx="' + RX + '" ry="' + RY + '"/></clipPath>' +
+      '<radialGradient id="glassg" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#1e0709"/><stop offset=".7" stop-color="#0a0304"/><stop offset="1" stop-color="#030101"/></radialGradient>' +
+      '<radialGradient id="darkglass" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#2a0509"/><stop offset="1" stop-color="#070203"/></radialGradient>' +
+      '<linearGradient id="litglass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6efe9"/><stop offset=".55" stop-color="#ff9a9e"/><stop offset="1" stop-color="#d7102c"/></linearGradient>' +
+      '<radialGradient id="hold" r="50%"><stop offset="0" stop-color="#ffb08a" stop-opacity=".22"/><stop offset="1" stop-color="#ffb08a" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="cglow" r="50%"><stop offset="0" stop-color="#ff7a3a" stop-opacity=".55"/><stop offset=".4" stop-color="#d7102c" stop-opacity=".18"/><stop offset="1" stop-color="#d7102c" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="fl" cx="50%" cy="70%" r="60%"><stop offset="0" stop-color="#fff4e0"/><stop offset=".45" stop-color="#ffb35c"/><stop offset="1" stop-color="#d7102c" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="soft" r="50%"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>' +
+      '<filter id="redglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feFlood flood-color="#d7102c"/><feComposite in2="b" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
+      '<filter id="tone" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".3 .59 .11 0 0 .3 .59 .11 0 0 .3 .59 .11 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues=".08 .62 .96"/><feFuncG type="table" tableValues=".02 .1 .9"/><feFuncB type="table" tableValues=".03 .12 .86"/></feComponentTransfer></filter>' +
+      '<mask id="clear"><rect x="-800" y="-800" width="1600" height="1600" fill="#000"/><g id="clearG"></g></mask></defs>');
+    // the candles' light on the wall
+    h.push('<circle class="halo" cx="-600" cy="330" r="330" fill="url(#cglow)"/><circle class="halo" cx="600" cy="330" r="330" fill="url(#cglow)" style="animation-delay:-1s"/>');
+    h.push('<g id="glassG"><g clip-path="url(#glass)"><ellipse rx="' + RX + '" ry="' + RY + '" fill="url(#glassg)"/>');
+    var img = '<image href="' + SKT.face(who, 'neutral') + '" x="-470" y="-560" width="940" height="1100" preserveAspectRatio="xMidYMin slice" filter="url(#tone)"';
+    h.push(img + ' opacity=".07"/>', img + ' opacity=".8" mask="url(#clear)"/>');
+    // the old impact: rings of fine cracks round the centre
+    var ir = rnd(who + 'impact'), ring = function (R, n) { var d = ''; for (var i = 0; i <= n; i++) { var a = i / n * Math.PI * 2, rr = R * (.8 + ir() * .4); d += (i ? ' L' : 'M') + (Math.cos(a) * rr).toFixed(1) + ' ' + (Math.sin(a) * rr * 1.2).toFixed(1); } return d; };
+    h.push('<path class="ck off" d="' + ring(c.solar ? 46 : 70, 9) + '"/><path class="ck off" d="' + ring(c.solar ? 120 : 150, 13) + '" stroke-dasharray="40 30"/>');
+    h.push('<circle id="hold" r="230" fill="url(#hold)" cx="0" cy="0"/>');
+    edgesOf().forEach(function (E) { var k = crack(E.k, pos[E.a], pos[E.b]); h.push('<path class="ck off" data-ck="' + E.k + '" d="' + k.d + '" style="--len:' + k.len + ';stroke-dasharray:' + k.len + '"/>'); });
+    c.builds.forEach(function (g) {
+      var ns = c.nodes.filter(function (n) { return n.ray === g.id && !n.late; }), fz = ns[ns.length - 1]; if (!fz) return;
+      var p = pos[fz.id], d = Math.hypot(p.x, p.y) || 1, x = p.x / d * Math.min(d + 46, RX * .95), y = p.y / d * Math.min(Math.hypot(p.x, p.y) + 46, RY * .95);
+      h.push('<text class="bl" data-bl="' + g.id + '" x="' + x.toFixed(0) + '" y="' + (y + 8).toFixed(0) + '">' + e(g.name) + '</text>');
+    });
+    c.nodes.forEach(function (n) {
+      var p = pos[n.id], s = p.s;
+      h.push('<g class="sh" data-id="' + n.id + '" tabindex="0" role="button" aria-label="' + e(n.name) + '" transform="translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')"><polygon class="gls" points="' + shard(n.id, s) + '"/>' +
+        (s > 12 ? '<g class="gl" transform="scale(' + (s / 26) + ') translate(-12 -12)"></g>' : '') + '</g>');
+    });
+    h.push('<g id="selG"></g></g>');
+    // glass sheen
+    h.push('<path d="M-300 -420 Q-120 -520 80 -500" fill="none" stroke="#f6efe9" stroke-opacity=".06" stroke-width="30"/></g>');
+    // the frame: black, scalloped, a gold hairline, a crest with XII
+    var sc = '';
+    for (var i = 0; i < 44; i++) { var a = i / 44 * Math.PI * 2, x = Math.cos(a) * (RX + 58), y = Math.sin(a) * (RY + 58); sc += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (i % 2 ? 13 : 19) + '" fill="#050102" stroke="#2a0509" stroke-width="2"/>'; }
+    h.push(sc + '<ellipse rx="' + (RX + 30) + '" ry="' + (RY + 30) + '" fill="none" stroke="#050102" stroke-width="64"/><ellipse rx="' + (RX + 30) + '" ry="' + (RY + 30) + '" fill="none" stroke="#2a0509" stroke-width="2" stroke-dasharray="2 10"/>' +
+      '<ellipse rx="' + (RX + 3) + '" ry="' + (RY + 3) + '" fill="none" stroke="#8a6a3a" stroke-width="2"/><ellipse rx="' + (RX + 60) + '" ry="' + (RY + 60) + '" fill="none" stroke="#4a0a12" stroke-width="3"/>');
+    h.push('<g transform="translate(0 ' + (-RY - 70) + ')"><path d="M-120 30 Q-80 -40 0 -54 Q80 -40 120 30 Q60 4 0 8 Q-60 4 -120 30z" fill="#050102" stroke="#4a0a12" stroke-width="3"/><text class="rim-n" y="-4">' + (c.solar ? 'Haenim' : e(c.member.name.split(' ')[0])) + '</text></g>');
+    h.push('<g transform="translate(0 ' + (RY + 66) + ')"><path d="M-70 -20 Q0 40 70 -20 Q30 6 0 4 Q-30 6 -70 -20z" fill="#050102" stroke="#4a0a12" stroke-width="3"/></g>');
+    // two candles
+    [-600, 600].forEach(function (x, j) {
+      h.push('<g transform="translate(' + x + ' 470)"><rect x="-34" y="-150" width="68" height="250" rx="6" fill="#e9ded3"/><rect x="-34" y="-150" width="68" height="250" rx="6" fill="#3a0710" opacity=".25"/>' +
+        '<path d="M-34 -140 q10 30 4 60 q-2 14 6 20 l0 -90z" fill="#f6efe9" opacity=".8"/><path d="M14 -150 q8 26 2 50 q-3 12 4 16 l0 -66z" fill="#c9a2a5"/>' +
+        '<line y1="-150" y2="-172" stroke="#1b0507" stroke-width="4"/><ellipse class="flame' + (j ? ' b' : '') + '" cy="-205" rx="20" ry="44" fill="url(#fl)"/><rect x="-70" y="96" width="140" height="22" rx="4" fill="#070203" stroke="#4a0a12" stroke-width="2"/></g>');
+    });
+    SV.innerHTML = h.join('');
+  }
+  function paint() {
+    var cl = [], seen = 0, tot = 0;
+    c.nodes.forEach(function (n) {
+      var st = c.state(n.id), g = SV.querySelector('[data-id="' + n.id + '"]');
+      g.setAttribute('class', 'sh ' + st + (st === 'avail' && c.pts() < n.cost ? ' poor' : '') + (path && n.ray !== path ? ' dim' : ''));
+      var gl = g.querySelector('.gl'); if (gl) gl.innerHTML = SKT.gpath(n, st);
+      if (!n.late) { tot++; if (st === 'own') { seen++; var p = pos[n.id]; cl.push('<circle class="rv" data-rv="' + n.id + '" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + (c.solar ? 82 : 96) + '" fill="url(#soft)"/>'); } }
+    });
+    var cg = document.getElementById('clearG'), was = {};
+    cg.querySelectorAll('[data-rv]').forEach(function (x) { was[x.getAttribute('data-rv')] = 1; });
+    cg.innerHTML = cl.join('');
+    cg.querySelectorAll('[data-rv]').forEach(function (x) { if (!was[x.getAttribute('data-rv')] && Object.keys(was).length) { var r = x.getAttribute('r'); x.setAttribute('r', 0); requestAnimationFrame(function () { requestAnimationFrame(function () { x.setAttribute('r', r); x.style.r = r + 'px'; }); }); } });
+    edgesOf().forEach(function (E) {
+      var a = c.state(E.a) === 'own', b = c.state(E.b) === 'own', el = SV.querySelector('[data-ck="' + E.k + '"]'), nb = c.byId[E.b];
+      el.classList.toggle('own', a && b); el.classList.toggle('half', a && !b); el.classList.toggle('off', !a);
+      el.classList.toggle('dim', !!(path && nb.ray !== path));
+    });
+    SV.querySelectorAll('.bl').forEach(function (t) { t.classList.toggle('on', t.getAttribute('data-bl') === path); });
+    var sg = document.getElementById('selG');
+    sg.innerHTML = sel && pos[sel] ? '<circle class="ring" cx="' + pos[sel].x + '" cy="' + pos[sel].y + '" r="' + (pos[sel].s + 12) + '"/>' : '';
+    P.innerHTML = SKT.panel(c, sel, path);
+    var sn = document.getElementById('seen'), f = tot ? seen / tot : 0;
+    sn.textContent = f >= 1 ? 'The glass shows ' + (c.solar ? 'her' : c.member.name.split(' ')[0]) + ' whole.' : f >= .5 ? 'Someone is looking back.' : '';
+    sn.classList.toggle('on', f >= .5);
+  }
+  function buy() {
+    if (!sel) return;
+    var n = c.byId[sel], r = c.buy(sel);
+    if (!r.ok) { toast(r.why || 'Not yet'); return; }
+    toast(n.n.crown && c.max ? 'MAX · ' + c.max.from + ' evolves into ' + c.max.to : r.msg);
+    paint();
+    // the crack runs out to the new shard; the glass shudders; the candles flare
+    edgesOf().forEach(function (E) { if (E.b === sel && c.state(E.a) === 'own') { var el = SV.querySelector('[data-ck="' + E.k + '"]'); el.classList.remove('run'); void el.getBBox(); el.classList.add('run'); } });
+    var p = pos[sel]; document.getElementById('selG').insertAdjacentHTML('beforeend', '<polygon class="flash" transform="translate(' + p.x + ' ' + p.y + ')" points="' + shard(sel, p.s * 1.2) + '"/>');
+    var gg = document.getElementById('glassG'); gg.classList.remove('shake'); void gg.getBBox(); gg.classList.add('shake');
+    SV.classList.remove('flare'); void SV.getBBox(); SV.classList.add('flare'); setTimeout(function () { SV.classList.remove('flare'); }, 800);
+  }
+  function load(w) {
+    who = w; c = SKT.ctx(w, smp); path = null;
+    var first = c.nodes.find(function (n) { return c.state(n.id) === 'avail' && c.pts() >= n.cost; }) || c.nodes.find(function (n) { return c.state(n.id) === 'avail'; }) || c.nodes[0];
+    sel = first.id; layout(); draw(); paint();
+    document.getElementById('who').innerHTML = WHO.map(function (id) { var nm = id === 'solar' ? 'Solar' : (SKT.ctx(id, smp).member.name || id); return '<button type="button" data-who="' + id + '" aria-pressed="' + (id === who) + '"><img src="' + SKT.face(id, 'neutral') + '" alt="">' + esc(nm.split(' ')[0]) + '</button>'; }).join('');
+    realV.send({ eq: 'sk', sk: who });
+  }
+
+  SV.addEventListener('click', function (e) { var g = e.target.closest('.sh'); if (!g) return; var id = g.getAttribute('data-id'); if (id === sel) buy(); else { sel = id; paint(); } });
+  SV.addEventListener('keydown', function (e) { if (e.key !== 'Enter' && e.key !== ' ') return; var g = e.target.closest('.sh'); if (!g) return; e.preventDefault(); g.dispatchEvent(new MouseEvent('click', { bubbles: true })); });
+  SV.addEventListener('pointermove', function (e) {
+    var pt = SV.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; var m = SV.getScreenCTM(); if (m) { var q = pt.matrixTransform(m.inverse()), hd = document.getElementById('hold'); hd.setAttribute('cx', q.x.toFixed(0)); hd.setAttribute('cy', q.y.toFixed(0)); }
+    var g = e.target.closest('.sh'); if (!g) { T.classList.remove('on'); return; }
+    var n = c.byId[g.getAttribute('data-id')], st = c.state(n.id), fr = F.getBoundingClientRect();
+    T.innerHTML = '<b>' + esc(st === 'hidden' ? '? ? ?' : n.name) + '</b>' + n.cost + ' point' + (n.cost === 1 ? '' : 's') + '<small>' + esc(SKT.stateWord(c, n)) + '</small>';
+    T.style.left = (e.clientX - fr.left) + 'px'; T.style.top = (e.clientY - fr.top - 12) + 'px'; T.classList.add('on');
+  });
+  SV.addEventListener('pointerleave', function () { T.classList.remove('on'); });
+  P.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.hasAttribute('data-buy')) { buy(); return; }
+    var p = b.getAttribute('data-path'); if (p) { path = path === p ? null : p; paint(); }
+  });
+  document.getElementById('who').addEventListener('click', function (e) { var b = e.target.closest('[data-who]'); if (b && b.dataset.who !== who) load(b.dataset.who); });
+  document.getElementById('looks').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-l]'); if (!b) return;
+    F.dataset.look = b.dataset.l; this.querySelectorAll('[data-l]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    if (b.dataset.l === 'x') { boot.sk = who; realV.open(boot); }
+  });
+  document.getElementById('when').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-w]'); if (!b) return;
+    boot.late = b.dataset.w === 'late'; smp = SKT.sample(boot);
+    this.querySelectorAll('[data-w]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    realV.send({ eq: 'resample', boot: boot }); load(who);
+  });
+  load('solar');
+})();
+</script>
+</body>
+</html>

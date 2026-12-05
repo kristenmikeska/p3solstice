@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Clock Face</title>
+<!-- DESIGN MOCKUP ONLY (Dec 5 2026). Demo 169, skill trees. Kat asked for an Equinox revamp of the skill trees. Today the Skills
+     page draws Haenim's sun and the party's orbits with sun.js, the same as Solstice, only turned red by recolor.js.
+     This look: the tree as a great clock dial. Every node sits where sun.js puts it (FemcSun.pos / orbit), scaled onto the dial;
+     the rays and builds point at the hours they already face (Solar: III, V, VII, IX, XI, I; a party member's builds VIII, VI, IV,
+     their Solar ray XII); each path is a clock hand that fills as its nodes are bought; the minute hand is the whole tree's
+     progress and ticks forward on every unlock; the crown (Unveiled for Solar) sits on XII, and buying it (or "Strike midnight")
+     makes both hands strike twelve with the MAX line. Solar's late-game nodes (Eclipse, Radiance, the epilogue branches) sit in the
+     black bezel among the minute marks. Names, costs, states and the unlock rules are the engine's own (skilltree-kit.js) on a
+     sample save. "In the game" is today's real page (skilltree-kit.js REAL). No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<link rel="stylesheet" href="skilltree.css?v=1">
+<!-- the game's own data and rules (and sun.js for its layout only) -->
+<script src="../../assets/femc/equinox/config.js?v=33"></script>
+<script src="../../assets/femc/battle/data.js?v=45"></script>
+<script src="../../assets/femc/battle/build.js?v=27"></script>
+<script src="../../assets/femc/equinox/battle/fighters.js?v=9"></script>
+<script src="../../assets/femc/battle/shadows.js?v=3"></script>
+<script src="../../assets/femc/battle/icons.js?v=12"></script>
+<script src="../../assets/femc/battle/engine.js?v=25"></script>
+<script src="../../assets/femc/battle/save.js?v=24"></script>
+<script src="../../assets/femc/battle/sun.js?v=5"></script>
+<script src="skilltree-kit.js?v=2"></script>
+<style>
+.new { background: radial-gradient(ellipse at 34% 50%, #1b0507 0%, var(--ink) 62%); }
+.stage { position: absolute; left: 0; top: 0; bottom: 0; width: 66cqw; display: grid; place-items: center; }
+.stage svg { height: 97cqh; width: 97cqh; max-width: 66cqw; overflow: visible; }
+.skp { background: linear-gradient(180deg, rgba(18, 4, 6, .94), rgba(10, 3, 4, .94)); border: 1px solid var(--blood); border-top: 1px solid #8a6a3a; }
+
+/* the dial */
+#dial .num { font: italic 400 78px/1 "Abril Fatface", Georgia, serif; fill: var(--bone); opacity: .82; text-anchor: middle; dominant-baseline: central; transition: fill .2s, opacity .2s; }
+#dial .num.lit { fill: var(--red2); opacity: 1; }
+#dial .num.xii { opacity: .2; font-size: 120px; }
+#dial .tk { stroke: var(--bone); stroke-width: 4; opacity: .55; } #dial .tk.h { stroke-width: 10; opacity: .9; }
+#dial.flash .tk { stroke: var(--red2); opacity: 1; transition: stroke .1s; }
+#dial .lane { fill: #1e0609; stroke: #3a0710; stroke-width: 2; }
+#dial .fill { fill: url(#fillg); transform-box: view-box; transform-origin: 0 0; transition: transform .55s var(--tick); }
+#dial .lane-n { font: italic 800 40px/1 var(--loud); letter-spacing: .14em; text-transform: uppercase; fill: var(--ash); text-anchor: middle; dominant-baseline: central; }
+#dial .lane-n.on { fill: var(--red2); }
+#dial .ed { stroke: #4a0a12; stroke-width: 3; opacity: .7; } #dial .ed.own { stroke: var(--red); stroke-width: 5; opacity: 1; }
+#dial .ed.dim, #dial .nd.dim { opacity: .18; }
+#dial .nd { cursor: pointer; outline: none; transition: opacity .2s; }
+#dial .nd circle.b { fill: #120406; stroke: #4a0a12; stroke-width: 3; transition: fill .2s, stroke .2s; }
+#dial .nd .gl { color: #4a0a12; } #dial .nd .gl path, #dial .nd .gl text { fill: currentColor; stroke: currentColor; stroke-width: 0; }
+#dial .nd.own circle.b { fill: var(--bone); stroke: var(--red); stroke-width: 6; } #dial .nd.own .gl { color: var(--crim); }
+#dial .nd.avail circle.b { fill: var(--blood); stroke: var(--bone); stroke-width: 4; animation: ready 1.6s ease-in-out infinite; } #dial .nd.avail .gl { color: var(--bone); }
+#dial .nd.avail.poor circle.b { stroke: var(--ash); animation: none; }
+#dial .nd.taken circle.b { fill: #0a0304; stroke-dasharray: 6 6; }
+#dial .nd.sealed circle.b { fill: #070203; stroke: #2a0509; } #dial .nd.sealed .gl { color: #2a0509; }
+#dial .nd:hover circle.b, #dial .nd:focus-visible circle.b { stroke: var(--red2); }
+@keyframes ready { 50% { stroke: var(--red2); } }
+#dial .ring { fill: none; stroke: var(--bone); stroke-width: 3; stroke-dasharray: 10 8; animation: spin 6s linear infinite; transform-box: fill-box; transform-origin: center; pointer-events: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+#dial .pulse { fill: none; stroke: var(--red2); stroke-width: 6; transform-box: fill-box; transform-origin: center; animation: pulse .8s ease-out forwards; pointer-events: none; }
+@keyframes pulse { from { transform: scale(.6); opacity: 1; } to { transform: scale(3.2); opacity: 0; } }
+#dial .hand { opacity: .92; transform-box: view-box; transform-origin: 0 0; transition: transform .6s var(--tick); pointer-events: none; }
+#dial .hand.slow { transition: transform 1.6s var(--swing); }
+#dial .sec { animation: sec 60s steps(60) infinite; transform-box: view-box; transform-origin: 0 0; pointer-events: none; }
+@keyframes sec { to { transform: rotate(360deg); } }
+#dial .win { font: italic 900 40px/1 var(--loud); fill: var(--bone); text-anchor: middle; dominant-baseline: central; letter-spacing: .08em; }
+#dial .win-s { font: 700 17px/1 var(--body); fill: var(--ash); text-anchor: middle; letter-spacing: .3em; }
+#dial .crack { fill: none; stroke: var(--bone); stroke-width: 2; opacity: .35; }
+.midnight { position: absolute; z-index: 15; left: 0; width: 66cqw; top: 0; bottom: 0; display: grid; place-items: center; pointer-events: none; opacity: 0; }
+.midnight.on { animation: mid 3.4s ease-out forwards; }
+.midnight div { text-align: center; padding: 2cqh 2.4cqw; background: rgba(10, 3, 4, .86); border-top: 2px solid var(--red); border-bottom: 2px solid var(--red); }
+.midnight b { display: block; font: italic 400 9cqh/1 "Abril Fatface", Georgia, serif; color: var(--red2); letter-spacing: .04em; }
+.midnight span { display: block; margin-top: 1cqh; font: italic 800 2.4cqh/1.2 var(--loud); letter-spacing: .14em; text-transform: uppercase; }
+@keyframes mid { 0%, 30% { opacity: 0; transform: scale(1.06); } 42% { opacity: 1; transform: none; } 85% { opacity: 1; } 100% { opacity: 0; } }
+.frame.strike .new { animation: redflash 1.2s .9s ease-out; }
+@keyframes redflash { 0% { box-shadow: inset 0 0 0 0 var(--red); } 20% { box-shadow: inset 0 0 18cqh 2cqh rgba(215, 16, 44, .55); } 100% { box-shadow: inset 0 0 0 0 transparent; } }
+@media (max-width: 720px) {
+  .stage { width: 100%; bottom: 41cqh; } .stage svg { height: 57cqh; width: 57cqh; max-width: 96cqw; }
+  .midnight { width: 100%; bottom: 41cqh; } .midnight b { font-size: 6cqh; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=3#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 169 · skill trees</span>
+  <h1>The clock <span>face</span></h1>
+  <p>Every tree as a great clock. The core sits round the centre. Each build is a hand that points at its hour and fills up as you buy its skills. The minute hand is the whole tree, and it ticks forward every time you unlock something. The crown sits on twelve. Buy it and both hands strike midnight.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" data-look="new" tabindex="-1" aria-label="The clock face skill tree">
+    <div class="look new">
+      <div class="stage"><svg id="dial" viewBox="-1000 -1000 2000 2000" role="group" aria-label="Skill tree"></svg></div>
+      <div class="midnight" id="mid"><div><b>XII</b><span id="midT"></span></div></div>
+      <div class="who" id="who"></div>
+      <div class="skp" id="P"></div>
+      <div class="tip" id="T"></div>
+    </div>
+    <div class="look x" aria-hidden="true"><div class="realwrap" data-real><div class="wait">Opening today's page…</div></div></div>
+    <div class="toast" id="toast"></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="looks"><span class="lbl">Show</span><button type="button" data-l="new" aria-pressed="true">The clock face</button><button type="button" data-l="x" aria-pressed="false">In the game</button></div>
+  <div class="ctrl" id="when"><span class="lbl">Sample save</span><button type="button" data-w="late" aria-pressed="true">Later in the year (Lv 50, rank 10)</button><button type="button" data-w="early" aria-pressed="false">Early (Lv 11, like the game view today)</button>
+    <span class="lbl" style="margin-left:12px">Try</span><button type="button" id="strike">Strike midnight</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <p>Pick Solar, Haechan or Hanni at the top. Hover a skill to see its name, cost and whether you can take it. Click it to read it on the right, then click it again (or press Unlock) to buy it. Click a build on the right to light its path and swing the hour hand to it.</p>
+    <ul>
+      <li><b class="opt">◷</b><strong>The real trees.</strong> Every skill is where the game already puts it, just laid on a clock. Solar's six rays already point at III, V, VII, IX, XI and I. A party member's three builds point at VIII, VI and IV, and their Solar ray points straight up at twelve.</li>
+      <li><b class="opt">◷</b><strong>Hands that fill.</strong> Each build is a long clock hand. Buy its skills and the hand fills with red from the middle out, one tick at a time. The thin minute hand counts the whole tree, and a red second hand keeps ticking, with no sound.</li>
+      <li><b class="opt">XII</b><strong>Midnight.</strong> The crown (Unveiled, for Solar) sits on twelve. Buying it, or pressing Strike midnight, sends both hands to twelve. The numbers light up red one by one and the MAX line shows.</li>
+      <li><b class="opt">◷</b><strong>The bezel.</strong> Solar's late skills (Eclipse, Radiance and the epilogue branches) sit small in the black rim among the minute marks, sealed until New Game+.</li>
+      <li><b class="opt">×</b><strong>In the game.</strong> Today's real Skills page: the sun and the orbits as Solstice draws them, turned red. It uses the same sample save, so the same skills are bought.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Good to know</h2>
+    <p>The names, costs and rules come straight from the game, so what you can or can't buy here is what the game would let you buy. Nothing is saved. Unlocking here doesn't change the "In the game" view.</p>
+    <p>The late extras on a party member's tree (Radiance, the second crown and the duets) are left off this demo. They'd sit in the rim like Solar's.</p>
+    <p><strong>Art: none needed.</strong> The dial is drawn. Your clock face picture could sit under it later if you'd like.</p>
+    <p class="ask"><strong>Questions for Kat:</strong> 1. Clock, red thread (170) or mirror (171)? 2. Should the second hand tick all the time, or only when you unlock something?</p>
+  </div>
+</section>
+<script>
+(function () {
+  'use strict';
+  var F = document.getElementById('F'), SV = document.getElementById('dial'), P = document.getElementById('P'), T = document.getElementById('T'), esc = SKT.esc;
+  var boot = { tab: 'skills', sk: 'solar', late: true }, smp = SKT.sample(boot), who = 'solar', c, sel = null, path = null, pos = {}, hourAt = 0, lastMin = 0;
+  var WHO = ['solar', 'haechan', 'hanni'], NUM = ['XII', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
+  var realV = SKT.real(document.querySelector('[data-real]'), boot);
+  var NS = 'http://www.w3.org/2000/svg';
+  function toast(t) { var el = document.getElementById('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove('on'); }, 1900); }
+  SKT.onToast = toast;
+  // sun.js angle (0 = III, clockwise) → clock angle (0 = XII)
+  var clockA = function (a) { return ((a + 90) % 360 + 360) % 360; };
+  var polar = function (deg, r) { var t = (deg - 90) * Math.PI / 180; return { x: Math.cos(t) * r, y: Math.sin(t) * r }; };
+
+  /* Where each node goes on the dial: its real angle, its distance scaled to the face; the crown on XII; Solar's late nodes in the bezel. */
+  function layout() {
+    pos = {};
+    var inner = c.nodes.filter(function (n) { return !n.late && !n.n.center && !n.n.crown; }), far = 1, lates = c.nodes.filter(function (n) { return n.late; });
+    inner.forEach(function (n) { far = Math.max(far, Math.hypot(n.x, n.y)); });
+    var k = 690 / far, lr = lates.map(function (n) { return Math.hypot(n.x, n.y); }), lo = Math.min.apply(null, lr.concat([0])), hi = Math.max.apply(null, lr.concat([1]));
+    c.nodes.forEach(function (n) {
+      if (n.n.center || n.n.crown) { pos[n.id] = { x: 0, y: -800, r: 46 }; return; }
+      if (n.late) { var a = Math.atan2(n.y, n.x), r = 918 + (Math.hypot(n.x, n.y) - lo) / Math.max(1, hi - lo) * 58; pos[n.id] = { x: Math.cos(a) * r, y: Math.sin(a) * r, r: 13 }; return; }
+      pos[n.id] = { x: n.x * k, y: n.y * k, r: c.solar ? (n.kind === 'key' ? 30 : 24) : (n.kind === 'key' ? 40 : 32) };
+    });
+    // the hands: one per build / ray, out to its farthest node
+    c.lanes = c.builds.map(function (g) {
+      var ns = c.nodes.filter(function (n) { return n.ray === g.id && !n.late; }), r = 0;
+      ns.forEach(function (n) { r = Math.max(r, Math.hypot(pos[n.id].x, pos[n.id].y)); });
+      return { id: g.id, name: g.name, a: clockA(g.angle), r: r + 30, ns: ns };
+    });
+  }
+  function laneShape(r) { return 'M0 0 L-26 -40 L-14 ' + (-r * .82) + ' L0 ' + (-r) + ' L14 ' + (-r * .82) + ' L26 -40 Z'; }
+  function draw() {
+    var h = [];
+    h.push('<defs><radialGradient id="faceg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#1b0507"/><stop offset=".72" stop-color="#0d0304"/><stop offset="1" stop-color="#2a0509"/></radialGradient>' +
+      '<linearGradient id="fillg" x1="0" y1="0" x2="0" y2="-1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#8f0b1f"/><stop offset="1" stop-color="#ff5a5f"/></linearGradient></defs>');
+    h.push('<circle r="995" fill="#070203" stroke="#2a0509" stroke-width="6"/><circle r="905" fill="url(#faceg)"/><circle r="905" fill="none" stroke="#d7102c" stroke-width="7"/>');
+    for (var i = 60; i < 900; i += 22) h.push('<circle r="' + i + '" fill="none" stroke="#f6efe9" stroke-opacity=".035" stroke-width="1.5"/>');
+    for (var m = 0; m < 60; m++) { var p0 = polar(m * 6, m % 5 ? 960 : 935), p1 = polar(m * 6, 990); h.push('<line class="tk' + (m % 5 ? '' : ' h') + '" x1="' + p0.x + '" y1="' + p0.y + '" x2="' + p1.x + '" y2="' + p1.y + '"/>'); }
+    // a hairline crack low on the face, like Kat's clock
+    h.push('<path class="crack" d="M-180 890 L-150 820 L-170 780 L-120 720 M-150 820 L-100 800 M60 900 L80 830 L50 790 L90 730 L70 690 M80 830 L130 815"/>');
+    NUM.forEach(function (t, j) { var p = polar(j * 30, 800); h.push('<text class="num' + (j === 0 ? ' xii' : '') + '" data-num="' + j + '" x="' + p.x + '" y="' + p.y + '">' + t + '</text>'); });
+    // hands of the builds (lanes) and their fill
+    c.lanes.forEach(function (L) {
+      var lp = polar(L.a, Math.min(L.r + 52, 690));
+      h.push('<g transform="rotate(' + L.a + ')"><path class="lane" d="' + laneShape(L.r) + '"/><path class="fill" data-fill="' + L.id + '" d="' + laneShape(L.r) + '" style="transform:scaleY(0)"/></g>');
+      h.push('<text class="lane-n" data-lane="' + L.id + '" x="' + lp.x + '" y="' + lp.y + '" transform="rotate(' + (L.a > 90 && L.a < 270 ? L.a - 180 : L.a) + ' ' + lp.x + ' ' + lp.y + ')">' + esc(L.name) + '</text>');
+    });
+    // the points window, under the nodes
+    h.push('<g transform="translate(0 170)"><rect x="-92" y="-38" width="184" height="76" fill="#0a0304" stroke="#8f0b1f" stroke-width="4"/><text class="win" id="winT" y="-4"></text><text class="win-s" y="27">POINTS</text></g>');
+    // edges, then nodes
+    c.nodes.forEach(function (n) { n.from.forEach(function (f) { if (!pos[f]) return; h.push('<line class="ed" data-e="' + f + '>' + n.id + '" x1="' + pos[f].x + '" y1="' + pos[f].y + '" x2="' + pos[n.id].x + '" y2="' + pos[n.id].y + '"/>'); }); });
+    c.nodes.forEach(function (n) {
+      var p = pos[n.id], s = p.r / 13;
+      h.push('<g class="nd" data-id="' + n.id + '" tabindex="0" role="button" aria-label="' + esc(n.name) + '" transform="translate(' + p.x + ' ' + p.y + ')"><circle class="b" r="' + p.r + '"/>' +
+        '<g class="gl" transform="scale(' + (s * .9) + ') translate(-12 -12)"></g></g>');
+    });
+    // the big hands on top (they let clicks through); Solar's Lady Sun is her own hub, so no cap over her
+    h.push('<g class="hand" id="hourH"><path d="' + (c.solar ? 'M-16 -40 L-14 -300 L0 -420 L14 -300 L16 -40 Z' : 'M-22 60 L-16 -300 L0 -420 L16 -300 L22 60 Z') + '" fill="#f6efe9" stroke="#0a0304" stroke-width="6"/><circle cy="-330" r="20" fill="#0a0304" stroke="#f6efe9" stroke-width="5"/></g>');
+    h.push('<g class="hand" id="minH"><path d="' + (c.solar ? 'M-7 -40 L-6 -600 L0 -660 L6 -600 L7 -40 Z' : 'M-9 90 L-7 -600 L0 -660 L7 -600 L9 90 Z') + '" fill="#d7102c" stroke="#0a0304" stroke-width="4"/></g>');
+    h.push('<g class="sec"><line y1="' + (c.solar ? -40 : 120) + '" y2="-720" stroke="#ff5a5f" stroke-width="3"/><circle cy="-560" r="11" fill="none" stroke="#ff5a5f" stroke-width="3"/></g>');
+    h.push(c.solar ? '<circle r="9" fill="#b8955a" pointer-events="none"/>' : '<circle r="44" fill="#0a0304" stroke="#f6efe9" stroke-width="6"/><circle r="12" fill="#b8955a"/>');
+    h.push('<g id="selG"></g>');
+    SV.innerHTML = h.join('');
+  }
+  function paint() {
+    var own = 0, tot = 0;
+    c.nodes.forEach(function (n) {
+      var st = c.state(n.id), g = SV.querySelector('[data-id="' + n.id + '"]');
+      g.setAttribute('class', 'nd ' + st + (st === 'avail' && c.pts() < n.cost ? ' poor' : '') + (path && n.ray !== path ? ' dim' : ''));
+      g.querySelector('.gl').innerHTML = SKT.gpath(n, st);
+      if (!n.late && !n.n.center && !n.n.crown) { tot++; if (st === 'own') own++; }
+    });
+    SV.querySelectorAll('.ed').forEach(function (e) {
+      var ab = e.getAttribute('data-e').split('>'), on = c.state(ab[0]) === 'own' && c.state(ab[1]) === 'own', nb = c.byId[ab[1]];
+      e.setAttribute('class', 'ed' + (on ? ' own' : '') + (path && nb && nb.ray !== path ? ' dim' : ''));
+    });
+    c.lanes.forEach(function (L) {
+      var o = L.ns.filter(function (n) { return c.state(n.id) === 'own'; }).length, f = L.ns.length ? o / L.ns.length : 0;
+      SV.querySelector('[data-fill="' + L.id + '"]').style.transform = 'scaleY(' + f + ')';
+      SV.querySelector('[data-lane="' + L.id + '"]').setAttribute('class', 'lane-n' + (path === L.id ? ' on' : ''));
+    });
+    // the minute hand: the whole tree's share, always turning forward
+    var want = tot ? own / tot * 360 : 0;
+    lastMin = want; document.getElementById('minH').style.transform = 'rotate(' + want + 'deg)';
+    document.getElementById('winT').textContent = c.pts();
+    // selection ring
+    var sg = document.getElementById('selG');
+    sg.innerHTML = sel && pos[sel] ? '<circle class="ring" cx="' + pos[sel].x + '" cy="' + pos[sel].y + '" r="' + (pos[sel].r + 14) + '"/>' : '';
+    P.innerHTML = SKT.panel(c, sel, path);
+  }
+  // The hour hand points at the chosen build (or the chosen node's), always turning clockwise.
+  function pointHour(a) {
+    var d = ((a - hourAt) % 360 + 360) % 360; hourAt += d;
+    document.getElementById('hourH').style.transform = 'rotate(' + hourAt + 'deg)';
+  }
+  function laneOf(id) { var n = c.byId[id]; return n && c.lanes.find(function (L) { return L.id === n.ray; }); }
+  function select(id) {
+    sel = id; var L = laneOf(id); if (L) pointHour(L.a); else if (id && pos[id]) pointHour(((Math.atan2(pos[id].y, pos[id].x) * 180 / Math.PI) + 90 + 360) % 360);
+    paint();
+  }
+  function buy() {
+    if (!sel) return;
+    var n = c.byId[sel], r = c.buy(sel);
+    if (!r.ok) { toast(r.why || 'Not yet'); return; }
+    toast(r.msg);
+    var p = pos[sel]; SV.insertAdjacentHTML('beforeend', '<circle class="pulse" cx="' + p.x + '" cy="' + p.y + '" r="' + p.r + '"/>');
+    setTimeout(function () { var q = SV.querySelector('.pulse'); if (q) q.remove(); }, 900);
+    SV.classList.add('flash'); setTimeout(function () { SV.classList.remove('flash'); }, 140);
+    paint();
+    if (n.n.center || n.n.crown) strike();
+  }
+  // Midnight: both hands to XII, the numbers light one by one, the MAX line.
+  function strike() {
+    var hh = document.getElementById('hourH'), mh = document.getElementById('minH');
+    hh.classList.add('slow'); mh.classList.add('slow');
+    hourAt = Math.ceil((hourAt + 1) / 360) * 360; hh.style.transform = 'rotate(' + hourAt + 'deg)'; mh.style.transform = 'rotate(360deg)';
+    F.classList.remove('strike'); void F.offsetWidth; F.classList.add('strike');
+    var nums = SV.querySelectorAll('.num');
+    nums.forEach(function (t, j) { setTimeout(function () { t.classList.add('lit'); }, 700 + j * 90); });
+    document.getElementById('midT').textContent = c.solar ? 'Unveiled · the sun you can look at' : c.max ? 'MAX · ' + c.max.from + ' evolves into ' + c.max.to : 'Midnight';
+    var md = document.getElementById('mid'); md.classList.remove('on'); void md.offsetWidth; md.classList.add('on');
+    setTimeout(function () {
+      nums.forEach(function (t) { t.classList.remove('lit'); });
+      mh.style.transform = 'rotate(' + (360 + lastMin) + 'deg)';
+      setTimeout(function () { hh.classList.remove('slow'); mh.classList.remove('slow'); mh.style.transition = 'none'; mh.style.transform = 'rotate(' + lastMin + 'deg)'; void mh.offsetWidth; mh.style.transition = ''; }, 1700);
+    }, 3200);
+  }
+  function load(w) {
+    who = w; c = SKT.ctx(w, smp); path = null;
+    var first = c.nodes.find(function (n) { return c.state(n.id) === 'avail' && c.pts() >= n.cost; }) || c.nodes.find(function (n) { return c.state(n.id) === 'avail'; }) || c.nodes[0];
+    sel = first.id; layout(); draw(); hourAt = 0;
+    var L = laneOf(sel); if (L) pointHour(L.a);
+    paint();
+    document.getElementById('who').innerHTML = WHO.map(function (id) { var nm = id === 'solar' ? 'Solar' : (SKT.ctx(id, smp).member.name || id); return '<button type="button" data-who="' + id + '" aria-pressed="' + (id === who) + '"><img src="' + SKT.face(id, 'neutral') + '" alt="">' + esc(nm.split(' ')[0]) + '</button>'; }).join('');
+    realV.send({ eq: 'sk', sk: who });
+  }
+
+  // pointer and keys on the dial
+  SV.addEventListener('click', function (e) { var g = e.target.closest('.nd'); if (!g) return; var id = g.getAttribute('data-id'); if (id === sel) buy(); else select(id); });
+  SV.addEventListener('keydown', function (e) { if (e.key !== 'Enter' && e.key !== ' ') return; var g = e.target.closest('.nd'); if (!g) return; e.preventDefault(); g.dispatchEvent(new MouseEvent('click', { bubbles: true })); });
+  SV.addEventListener('pointermove', function (e) {
+    var g = e.target.closest('.nd'); if (!g) { T.classList.remove('on'); return; }
+    var n = c.byId[g.getAttribute('data-id')], st = c.state(n.id), fr = F.getBoundingClientRect();
+    T.innerHTML = '<b>' + esc(st === 'hidden' ? '? ? ?' : n.name) + '</b>' + n.cost + ' point' + (n.cost === 1 ? '' : 's') + '<small>' + esc(SKT.stateWord(c, n)) + '</small>';
+    T.style.left = (e.clientX - fr.left) + 'px'; T.style.top = (e.clientY - fr.top - 12) + 'px'; T.classList.add('on');
+  });
+  SV.addEventListener('pointerleave', function () { T.classList.remove('on'); });
+  P.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.hasAttribute('data-buy')) { buy(); return; }
+    var p = b.getAttribute('data-path');
+    if (p) { path = path === p ? null : p; var L = c.lanes.find(function (x) { return x.id === p; }); if (path && L) pointHour(L.a); paint(); }
+  });
+  document.getElementById('who').addEventListener('click', function (e) { var b = e.target.closest('[data-who]'); if (b && b.dataset.who !== who) load(b.dataset.who); });
+  document.getElementById('looks').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-l]'); if (!b) return;
+    F.dataset.look = b.dataset.l; this.querySelectorAll('[data-l]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    if (b.dataset.l === 'x') { boot.sk = who; realV.open(boot); var w = document.querySelector('.realwrap .wait'); if (w) setTimeout(function () { w.remove(); }, 1500); }
+  });
+  document.getElementById('when').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-w]'); if (!b) return;
+    boot.late = b.dataset.w === 'late'; smp = SKT.sample(boot);
+    this.querySelectorAll('[data-w]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    realV.send({ eq: 'resample', boot: boot }); load(who);
+  });
+  document.getElementById('strike').addEventListener('click', strike);
+  load('solar');
+})();
+</script>
+</body>
+</html>

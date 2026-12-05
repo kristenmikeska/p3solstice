@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Red Thread Board</title>
+<!-- DESIGN MOCKUP ONLY (Dec 5 2026). Demo 170, skill trees. The party's trees tied together on one board: a dark corkboard edged
+     in black lace, each member (Haechan, Jungwon, Hanni) a pinned photo with their crown as a wax seal, every skill a pushpin and
+     every path a red thread from pin to pin. A member's orbit is the game's own layout (sun.js FemcSun.orbit), turned so their
+     Solar ray points at Solar's photo in the middle; the thread off the end of each Solar ray is tied to her. A thread hangs slack
+     until both its pins are bought, then pulls taut (a spring, no sound). Click a photo or a name to look closer at that member.
+     Names, costs, states and the rules are the engine's own (skilltree-kit.js) on one sample save. "In the game" is today's real
+     page (skilltree-kit.js REAL). No audio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eqi.css?v=1">
+<link rel="stylesheet" href="skilltree.css?v=1">
+<script src="../../assets/femc/equinox/config.js?v=33"></script>
+<script src="../../assets/femc/battle/data.js?v=45"></script>
+<script src="../../assets/femc/battle/build.js?v=27"></script>
+<script src="../../assets/femc/equinox/battle/fighters.js?v=9"></script>
+<script src="../../assets/femc/battle/shadows.js?v=3"></script>
+<script src="../../assets/femc/battle/icons.js?v=12"></script>
+<script src="../../assets/femc/battle/engine.js?v=25"></script>
+<script src="../../assets/femc/battle/save.js?v=24"></script>
+<script src="../../assets/femc/battle/sun.js?v=5"></script>
+<script src="skilltree-kit.js?v=2"></script>
+<style>
+.new { background: #120705; }
+.stage { position: absolute; left: 0; top: 0; bottom: 0; width: 66cqw; overflow: hidden; }
+.stage svg { width: 100%; height: 100%; display: block; }
+#board .cam { transition: transform .7s var(--swing); }
+#board .mem { transition: opacity .4s; } #board .mem.far { opacity: .42; }
+#board .th { fill: none; stroke-linecap: round; }
+#board .th.slack { stroke: #5a1a1a; stroke-width: 2; opacity: .75; }
+#board .th.half { stroke: #8f0b1f; stroke-width: 2.4; }
+#board .th.taut { stroke: #d7102c; stroke-width: 3.2; filter: url(#tglow); }
+#board .th.dim { opacity: .15; }
+#board .pin { cursor: pointer; outline: none; }
+#board .pin .hd { fill: #2a0509; stroke: #0a0304; stroke-width: 2; transition: fill .2s; }
+#board .pin .hi { fill: #f6efe9; opacity: .18; }
+#board .pin.own .hd { fill: #d7102c; } #board .pin.own .hi { opacity: .7; }
+#board .pin.avail .hd { fill: #f6efe9; animation: ready 1.6s ease-in-out infinite; } #board .pin.avail .hi { opacity: .9; }
+#board .pin.avail.poor .hd { fill: #9a7f7c; animation: none; }
+#board .pin.taken .hd { fill: #120406; stroke: #4a0a12; stroke-dasharray: 3 3; }
+#board .pin.dim { opacity: .2; }
+#board .pin:hover .hd, #board .pin:focus-visible .hd { stroke: #ff5a5f; stroke-width: 3; }
+@keyframes ready { 50% { fill: #ff9a9e; } }
+#board .pin .gl { color: #0a0304; } #board .pin .gl path, #board .pin .gl text { fill: currentColor; } #board .pin.own .gl { color: #f6efe9; }
+#board .pop { transform-box: fill-box; transform-origin: center; animation: pop .5s var(--spring); }
+@keyframes pop { from { transform: scale(1.9); } }
+#board .ring { fill: none; stroke: #f6efe9; stroke-width: 2; stroke-dasharray: 5 4; animation: spin 5s linear infinite; transform-box: fill-box; transform-origin: center; pointer-events: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+#board .card { cursor: pointer; }
+#board .card .pap { fill: #e9ded3; }
+#board .card text { font: 400 15px/1 "Special Elite", "American Typewriter", monospace; fill: #1b0507; text-anchor: middle; }
+#board .card .ph { filter: url(#tone); }
+#board .seal circle { transition: fill .3s; }
+#board .tag rect { fill: #e9ded3; stroke: #8f0b1f; stroke-width: 1; }
+#board .tag text { font: 400 13px/1 "Special Elite", monospace; fill: #1b0507; }
+#board .tag .c { fill: #8f0b1f; }
+#board .lbl { font: italic 800 15px/1 var(--loud); letter-spacing: .16em; text-transform: uppercase; fill: #c9a2a5; opacity: .8; text-anchor: middle; }
+#board .lbl.on { fill: #ff5a5f; opacity: 1; }
+.skp { background: #e9ded3; color: #1b0507; border: 0; box-shadow: .6cqh .6cqh 0 #000; transform: rotate(.6deg); right: 2.2cqw; top: 3cqh; bottom: 3cqh;
+  background-image: repeating-linear-gradient(transparent 0 3.1cqh, rgba(143, 11, 31, .12) 3.1cqh 3.2cqh); }
+.skp::before { content: ""; position: absolute; top: -1.2cqh; left: 50%; width: 2.6cqh; height: 2.6cqh; margin-left: -1.3cqh; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ff9a9e, #d7102c 45%, #6e0817); box-shadow: .3cqh .4cqh .4cqh rgba(0,0,0,.6); }
+.skp .skp-top b, .skp .skp-n h3 { color: #1b0507; } .skp .skp-top small, .skp .skp-why, .skp .skp-m { color: #5a3a36; } .skp .skp-top em, .skp .skp-k { color: #a00d24; }
+.skp .skp-d { color: #2a1512; font-family: "Special Elite", "American Typewriter", monospace; font-size: 1.6cqh; }
+.skp .skp-b { background: rgba(143, 11, 31, .08); border-left-color: #c9a2a5; } .skp .skp-b small { color: #7a5a56; } .skp .skp-b em { color: #1b0507; }
+.skp .skp-b .pips i { background: #c9a2a5; } .skp .skp-b .pips i.on { background: #d7102c; box-shadow: none; }
+.skp .skp-b:hover, .skp .skp-b.on { background: rgba(215, 16, 44, .18); border-left-color: #d7102c; }
+.skp .skp-n { border-top-color: #c9a2a5; } .skp .skp-m b, .skp .skp-m .st { color: #1b0507; } .skp .skp-m .st.own { color: #a00d24; }
+.skp .skp-buy:disabled { background: #d4c4ba; color: #7a5a56; }
+.skp .skp-max { border-color: #a00d24; color: #2a1512; } .skp .skp-max small { color: #a00d24; }
+.skp .skp-top img { border-color: #1b0507; }
+.who button.all img { display: none; } .who button.all { padding-left: .9cqw; }
+@media (max-width: 720px) { .stage { width: 100%; bottom: 41cqh; } .skp { transform: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html?v=3#new">‹ All demos</a>
+  <span class="kick">Equinox · demo 170 · skill trees</span>
+  <h1>Red <span>thread</span></h1>
+  <p>The whole party's trees on one dark board edged in black lace. Each friend is a pinned photo. Every skill is a pushpin, and every path is a red thread running pin to pin. Each Solar ray runs to Solar's photo in the middle and ties on. Buy a skill and its thread pulls tight.</p>
+</header>
+<main class="wrap">
+  <div class="frame" id="F" data-look="new" tabindex="-1" aria-label="The red thread board">
+    <div class="look new">
+      <div class="stage"><svg id="board" viewBox="-70 -80 1196 1060" role="group" aria-label="The party's skill trees"></svg></div>
+      <div class="who" id="who"></div>
+      <div class="skp" id="P"></div>
+      <div class="tip" id="T"></div>
+    </div>
+    <div class="look x" aria-hidden="true"><div class="realwrap" data-real><div class="wait">Opening today's page…</div></div></div>
+    <div class="toast" id="toast"></div>
+    <i class="vig"></i><i class="grain"></i>
+  </div>
+  <div class="ctrl" id="looks"><span class="lbl">Show</span><button type="button" data-l="new" aria-pressed="true">Red thread</button><button type="button" data-l="x" aria-pressed="false">In the game</button></div>
+  <div class="ctrl" id="when"><span class="lbl">Sample save</span><button type="button" data-w="late" aria-pressed="true">Later in the year (Lv 50, rank 10)</button><button type="button" data-w="early" aria-pressed="false">Early (Lv 11, like the game view today)</button></div>
+</main>
+<section class="notes">
+  <div>
+    <h2>What's here</h2>
+    <p>Click a photo, or a name at the top, to lean in on that friend. Hover a pin to read its tag. Click a pin to see it on the note card, then click it again (or press Unlock) to buy it. Click a build on the card to light its thread.</p>
+    <ul>
+      <li><b class="opt">✦</b><strong>One board, everyone.</strong> Haechan, Jungwon and Hanni are pinned round Solar. Their four core skills sit just under their photo. Their three builds run outward as threads. Their crown is the wax seal on the photo.</li>
+      <li><b class="opt">✦</b><strong>Tied to her.</strong> Each Solar ray runs inward and its last thread ties onto Solar's photo. The more of it you buy, the tighter that thread pulls.</li>
+      <li><b class="opt">✦</b><strong>Slack and taut.</strong> A thread you haven't paid for hangs loose and dark. Once both its pins are bought it snaps tight and glows red.</li>
+      <li><b class="opt">×</b><strong>In the game.</strong> Today's real Skills page for the friend you're looking at, with the same sample save.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Good to know</h2>
+    <p>Every name, cost and rule comes from the game, and the pins sit in each tree's real shape, just turned to face Solar. Nothing is saved, and buying here doesn't change the "In the game" view.</p>
+    <p>Solar's own sun isn't on this board: she's the middle that everything ties to. Her sun would keep its own page (169 or 171). The late extras (Radiance, second crowns, duets) are left off.</p>
+    <p><strong>Art: none needed.</strong> The photos are their Equinox portraits. A real corkboard or lace texture could replace the drawn ones later.</p>
+    <p class="ask"><strong>Question for Kat:</strong> Should the board show the whole party at once (busier), or only the three in tonight's party?</p>
+  </div>
+</section>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="tone" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".3 .59 .11 0 0 .3 .59 .11 0 0 .3 .59 .11 0 0 0 0 0 1 0"/>
+    <feComponentTransfer><feFuncR type="table" tableValues=".1 .5 .93"/><feFuncG type="table" tableValues=".03 .2 .88"/><feFuncB type="table" tableValues=".04 .2 .84"/></feComponentTransfer></filter>
+</svg>
+<script>
+(function () {
+  'use strict';
+  var F = document.getElementById('F'), SV = document.getElementById('board'), P = document.getElementById('P'), T = document.getElementById('T'), esc = SKT.esc;
+  var boot = { tab: 'skills', sk: 'haechan', late: true }, smp, C = {}, who = 'haechan', sel = null, path = null, pos = {}, sag = {}, focus = null;
+  var MEM = [{ id: 'haechan', x: 225, y: 250, rot: -4 }, { id: 'hanni', x: 831, y: 250, rot: 3 }, { id: 'jungwon', x: 528, y: 700, rot: -2 }], SOL = { x: 528, y: 420 };
+  var realV = SKT.real(document.querySelector('[data-real]'), boot);
+  function toast(t) { var el = document.getElementById('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove('on'); }, 1900); }
+  SKT.onToast = toast;
+  var key = function (m, id) { return m + ':' + id; };
+
+  /* Each member's orbit, turned so the Solar ray points at Solar's photo; radii eased so the core clears the photo. */
+  function layout() {
+    pos = {};
+    MEM.forEach(function (M) {
+      var c = C[M.id], phi = Math.atan2(SOL.y - M.y, SOL.x - M.x), th = phi - 1.5 * Math.PI;
+      c.nodes.forEach(function (n) {
+        if (n.n.crown) { pos[key(M.id, n.id)] = { x: M.x + 40, y: M.y + 52, crown: true }; return; }
+        var r = Math.hypot(n.x, n.y), a = Math.atan2(n.y, n.x) + th, rr = 64 + r * .4;
+        pos[key(M.id, n.id)] = { x: M.x + Math.cos(a) * rr, y: M.y + Math.sin(a) * rr };
+      });
+    });
+  }
+  // a thread from a to b hanging by s (0 = taut)
+  function thread(a, b, s) { var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2 + s; return 'M' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) + ' Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + b.x.toFixed(1) + ' ' + b.y.toFixed(1); }
+  function slackOf(a, b) { return Math.min(70, Math.hypot(b.x - a.x, b.y - a.y) * .3); }
+  // the threads of one member: [from, to, ids]
+  function edges(M) {
+    var c = C[M.id], out = [], card = { x: M.x, y: M.y };
+    c.nodes.forEach(function (n) {
+      if (n.n.crown) return;
+      if (n.ray === 'core') out.push({ k: M.id + ':card>' + n.id, a: card, b: pos[key(M.id, n.id)], from: null, to: n.id, ray: 'core' });
+      n.from.forEach(function (f) { if (pos[key(M.id, f)]) out.push({ k: M.id + ':' + f + '>' + n.id, a: pos[key(M.id, f)], b: pos[key(M.id, n.id)], from: f, to: n.id, ray: n.ray }); });
+    });
+    // the tie to Solar: off the farthest Solar-ray pin bought (or the photo)
+    var sr = c.nodes.filter(function (n) { return n.ray === 'solar'; }), lastOwn = null;
+    sr.forEach(function (n) { if (c.state(n.id) === 'own') lastOwn = n; });
+    var end = sr[sr.length - 1], ang = Math.atan2(M.y - SOL.y, M.x - SOL.x);
+    out.push({ k: M.id + ':tie', a: pos[key(M.id, end.id)], b: { x: SOL.x + Math.cos(ang) * 70, y: SOL.y + Math.sin(ang) * 86 }, tie: true, ray: 'solar', from: end.id, to: null, got: sr.filter(function (n) { return c.state(n.id) === 'own'; }).length, of: sr.length });
+    return out;
+  }
+  function stOf(e, c) {
+    if (e.tie) return e.got === e.of ? 'taut' : e.got ? 'half' : 'slack';
+    var a = e.from ? c.state(e.from) === 'own' : true, b = c.state(e.to) === 'own';
+    return a && b ? 'taut' : a ? 'half' : 'slack';
+  }
+  function lace(y, flip) {
+    var h = '<g transform="translate(0 ' + y + ')' + (flip ? ' scale(1 -1)' : '') + '"><rect x="-70" width="1196" height="34" fill="#050102"/>';
+    for (var x = -70; x < 1126; x += 44) {
+      h += '<path d="M' + x + ' 34 q22 30 44 0" fill="#050102"/><circle cx="' + (x + 22) + '" cy="40" r="5" fill="#120705"/><circle cx="' + (x + 22) + '" cy="16" r="7" fill="none" stroke="#2a0509" stroke-width="2"/>' +
+        '<circle cx="' + (x + 22) + '" cy="16" r="2.5" fill="#2a0509"/><path d="M' + (x + 4) + ' 26 l8 -8 M' + (x + 40) + ' 26 l-8 -8" stroke="#2a0509" stroke-width="1.5"/>';
+    }
+    return h + '</g>';
+  }
+  function card(M, c) {
+    var crown = c.nodes.find(function (n) { return n.n.crown; }), cs = c.state(crown.id), pk = key(M.id, crown.id);
+    return '<g class="card" data-card="' + M.id + '" transform="translate(' + M.x + ' ' + M.y + ') rotate(' + M.rot + ')">' +
+      '<rect x="-62" y="-74" width="124" height="150" fill="#000" opacity=".45" transform="translate(5 6)"/><rect class="pap" x="-62" y="-74" width="124" height="150"/>' +
+      '<image class="ph" href="' + SKT.face(M.id, 'neutral') + '" x="-54" y="-66" width="108" height="108" preserveAspectRatio="xMidYMin slice"/>' +
+      '<text y="62">' + esc((c.member.name || M.id).split(' ')[0]) + '</text>' +
+      '<circle cx="0" cy="-76" r="9" fill="#d7102c" stroke="#0a0304" stroke-width="2"/><circle cx="-3" cy="-79" r="3" fill="#f6efe9" opacity=".7"/></g>' +
+      '<g class="pin seal ' + cs + '" data-pin="' + pk + '" tabindex="0" role="button" aria-label="' + esc(crown.name) + '" transform="translate(' + pos[pk].x + ' ' + pos[pk].y + ')">' +
+      '<circle r="19" fill="' + (cs === 'own' ? '#a00d24' : '#2a0509') + '" stroke="' + (cs === 'own' ? '#6e0817' : '#4a0a12') + '" stroke-width="4" stroke-dasharray="' + (cs === 'own' ? '0' : '4 3') + '"/>' +
+      '<g class="gl" style="color:' + (cs === 'own' ? '#f6efe9' : '#6e0817') + '" transform="scale(1.1) translate(-12 -12)">' + SKT.gpath(crown, cs) + '</g></g>';
+  }
+  function draw() {
+    var h = ['<defs><filter id="cork"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .07  0 0 0 0 .05  0 0 0 .55 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>' +
+      '<filter id="tglow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
+      '<radialGradient id="candle" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#3a1208" stop-opacity=".9"/><stop offset="1" stop-color="#050102" stop-opacity="0"/></radialGradient></defs>'];
+    h.push('<rect x="-70" y="-80" width="1196" height="1060" fill="#160806"/><rect x="-70" y="-80" width="1196" height="1060" fill="#fff" filter="url(#cork)"/><rect x="-70" y="-80" width="1196" height="1060" fill="url(#candle)"/>');
+    h.push('<g class="cam" id="cam">');
+    MEM.forEach(function (M) {
+      var c = C[M.id];
+      h.push('<g class="mem" data-mem="' + M.id + '">');
+      edges(M).forEach(function (e) { var st = stOf(e, c); sag[e.k] = st === 'taut' ? 0 : slackOf(e.a, e.b) * (st === 'half' ? .55 : 1); h.push('<path class="th ' + st + '" data-th="' + e.k + '" data-ray="' + e.ray + '" d="' + thread(e.a, e.b, sag[e.k]) + '"/>'); });
+      c.builds.forEach(function (g) {
+        var ns = c.nodes.filter(function (n) { return n.ray === g.id; }), far = ns[ns.length - 1], p = pos[key(M.id, far.id)], dx = p.x - M.x, dy = p.y - M.y, d = Math.hypot(dx, dy) || 1;
+        h.push('<text class="lbl" data-lbl="' + M.id + ':' + g.id + '" x="' + (p.x + dx / d * 28).toFixed(0) + '" y="' + (p.y + dy / d * 28 + 5).toFixed(0) + '">' + esc(g.id === 'solar' ? '' : g.name) + '</text>');
+      });
+      c.nodes.forEach(function (n) {
+        if (n.n.crown) return;
+        var p = pos[key(M.id, n.id)], big = n.kind === 'skill' || n.kind === 'key';
+        h.push('<g class="pin" data-pin="' + key(M.id, n.id) + '" tabindex="0" role="button" aria-label="' + esc(n.name) + '" transform="translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')">' +
+          '<circle r="' + (big ? 12 : 9) + '" fill="#000" opacity=".5" transform="translate(3 4)"/><circle class="hd" r="' + (big ? 12 : 9) + '"/><circle class="hi" cx="-4" cy="-4" r="3.5"/>' +
+          '<g class="gl" transform="scale(' + (big ? .62 : .52) + ') translate(-12 -12)">' + (big ? SKT.gpath(n, c.state(n.id)) : '') + '</g></g>');
+      });
+      h.push(card(M, c), '</g>');
+    });
+    // Solar in the middle
+    h.push('<g class="card" data-card="all" transform="translate(' + SOL.x + ' ' + SOL.y + ') rotate(1.5)"><rect x="-70" y="-84" width="140" height="170" fill="#000" opacity=".5" transform="translate(6 7)"/><rect class="pap" x="-70" y="-84" width="140" height="170"/>' +
+      '<image class="ph" href="' + SKT.face('solar', 'neutral') + '" x="-62" y="-76" width="124" height="124" preserveAspectRatio="xMidYMin slice"/><text y="70">Solar</text>' +
+      '<circle cx="0" cy="-86" r="10" fill="#d7102c" stroke="#0a0304" stroke-width="2"/><circle cx="-3" cy="-89" r="3.2" fill="#f6efe9" opacity=".7"/></g>');
+    h.push('<g id="selG"></g><g id="tagG"></g></g>');
+    h.push(lace(-80), lace(980, true));
+    SV.innerHTML = h.join('');
+  }
+  function paint() {
+    MEM.forEach(function (M) {
+      var c = C[M.id], g = SV.querySelector('[data-mem="' + M.id + '"]');
+      g.setAttribute('class', 'mem' + (focus && focus !== M.id ? ' far' : ''));
+      c.nodes.forEach(function (n) {
+        var el = SV.querySelector('[data-pin="' + key(M.id, n.id) + '"]'); if (!el) return;
+        var st = c.state(n.id), dim = path && M.id === who && n.ray !== path && !n.n.crown;
+        if (n.n.crown) { el.remove(); return; }
+        el.setAttribute('class', 'pin ' + st + (st === 'avail' && c.pts() < n.cost ? ' poor' : '') + (dim ? ' dim' : ''));
+      });
+      var cardEl = SV.querySelector('[data-card="' + M.id + '"]'); cardEl.insertAdjacentHTML('afterend', card(M, c).replace(/^[\s\S]*?<\/g>(?=<g class="pin seal)/, ''));
+      g.querySelectorAll('.th').forEach(function (t) { t.classList.toggle('dim', !!(path && M.id === who && t.getAttribute('data-ray') !== path)); });
+      g.querySelectorAll('.lbl').forEach(function (t) { t.classList.toggle('on', M.id === who && t.getAttribute('data-lbl') === M.id + ':' + path); });
+    });
+    var sg = document.getElementById('selG'), tg = document.getElementById('tagG');
+    if (sel && pos[sel]) {
+      var p = pos[sel], mid = sel.split(':')[0], n = C[mid].byId[sel.slice(mid.length + 1)], st = C[mid].state(n.id);
+      sg.innerHTML = '<circle class="ring" cx="' + p.x + '" cy="' + p.y + '" r="' + (p.crown ? 27 : 20) + '"/>';
+      var w = Math.max(90, n.name.length * 7.6 + 24), tx = p.x + 16, ty = p.y + 18;
+      if (tx + w > 1110) tx = p.x - 16 - w;
+      tg.innerHTML = '<g class="tag"><path d="M' + p.x + ' ' + p.y + ' L' + (tx + (tx > p.x ? 6 : w - 6)) + ' ' + (ty + 6) + '" stroke="#c9a2a5" stroke-width="1"/><g transform="rotate(-2 ' + tx + ' ' + ty + ')"><rect x="' + tx + '" y="' + ty + '" width="' + w + '" height="36"/>' +
+        '<text x="' + (tx + 10) + '" y="' + (ty + 15) + '">' + esc(st === 'hidden' ? '? ? ?' : n.name) + '</text><text class="c" x="' + (tx + 10) + '" y="' + (ty + 30) + '">' + n.cost + ' pt · ' + esc(SKT.stateWord(C[mid], n)) + '</text></g></g>';
+    } else { sg.innerHTML = ''; tg.innerHTML = ''; }
+    P.innerHTML = SKT.panel(C[who], sel && sel.indexOf(who + ':') === 0 ? sel.slice(who.length + 1) : null, path);
+    document.getElementById('who').innerHTML = MEM.map(function (M) { return '<button type="button" data-who="' + M.id + '" aria-pressed="' + (M.id === who && !!focus) + '"><img src="' + SKT.face(M.id, 'neutral') + '" alt="">' + esc((C[M.id].member.name || M.id).split(' ')[0]) + '</button>'; }).join('') +
+      '<button type="button" class="all" data-who="all" aria-pressed="' + !focus + '">Whole board</button>';
+  }
+  // the camera: lean in on a member, or the whole board
+  function look(m) {
+    focus = m && m !== 'all' ? m : null; if (focus) { who = focus; path = null; }
+    if (!sel || sel.indexOf(who + ':') !== 0) { var c = C[who], f = c.nodes.find(function (n) { return c.state(n.id) === 'avail' && c.pts() >= n.cost; }) || c.nodes.find(function (n) { return c.state(n.id) === 'avail'; }) || c.nodes[0]; sel = key(who, f.id); }
+    var cam = document.getElementById('cam'), M = MEM.find(function (x) { return x.id === focus; });
+    cam.style.transform = M ? 'translate(' + (528 - M.x * 1.4) + 'px,' + (450 - M.y * 1.4) + 'px) scale(1.4)' : '';
+    realV.send({ eq: 'sk', sk: who });
+    paint();
+  }
+  // a thread pulling taut: a little spring on its sag
+  function pull(k, a, b, from, to) {
+    var t0 = performance.now(), el = SV.querySelector('[data-th="' + k + '"]'); if (!el) return;
+    (function step(t) {
+      var u = Math.min(1, (t - t0) / 650), s = from + (to - from) * (1 - Math.cos(u * Math.PI * 2.5) * Math.exp(-u * 5));
+      el.setAttribute('d', thread(a, b, u >= 1 ? to : s)); if (u < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  function buy() {
+    if (!sel) return;
+    var mid = sel.split(':')[0], c = C[mid], id = sel.slice(mid.length + 1), r = c.buy(id);
+    if (!r.ok) { toast(r.why || 'Not yet'); return; }
+    toast(r.msg);
+    var M = MEM.find(function (x) { return x.id === mid; }), es = edges(M);
+    es.forEach(function (e) {
+      var st = stOf(e, c), was = sag[e.k], now = st === 'taut' ? 0 : slackOf(e.a, e.b) * (st === 'half' ? .55 : 1), el = SV.querySelector('[data-th="' + e.k + '"]');
+      if (!el) return; el.setAttribute('class', 'th ' + st);
+      if (was !== now) { pull(e.k, e.a, e.b, was, now); sag[e.k] = now; }
+      if (e.tie) el.setAttribute('d', thread(e.a, e.b, sag[e.k]));
+    });
+    paint();
+    var pe = SV.querySelector('[data-pin="' + sel + '"] .hd'); if (pe) pe.classList.add('pop');
+  }
+  function select(k) { sel = k; var mid = k.split(':')[0]; if (mid !== who) { who = mid; path = null; realV.send({ eq: 'sk', sk: who }); } paint(); }
+  function load() {
+    smp = SKT.sample(boot); C = {};
+    MEM.forEach(function (M) { C[M.id] = SKT.ctx(M.id, smp); });
+    layout(); draw();
+    var c = C[who], first = c.nodes.find(function (n) { return c.state(n.id) === 'avail' && c.pts() >= n.cost; }) || c.nodes.find(function (n) { return c.state(n.id) === 'avail'; }) || c.nodes[0];
+    sel = key(who, first.id); paint();
+  }
+
+  SV.addEventListener('click', function (e) {
+    var p = e.target.closest('.pin'), cd = e.target.closest('.card');
+    if (p) { var k = p.getAttribute('data-pin'); if (k === sel) buy(); else select(k); return; }
+    if (cd) look(cd.getAttribute('data-card') === focus ? 'all' : cd.getAttribute('data-card'));
+  });
+  SV.addEventListener('keydown', function (e) { if (e.key !== 'Enter' && e.key !== ' ') return; var g = e.target.closest('.pin'); if (!g) return; e.preventDefault(); g.dispatchEvent(new MouseEvent('click', { bubbles: true })); });
+  SV.addEventListener('pointermove', function (e) {
+    var g = e.target.closest('.pin'); if (!g) { T.classList.remove('on'); return; }
+    var k = g.getAttribute('data-pin'), mid = k.split(':')[0], c = C[mid], n = c.byId[k.slice(mid.length + 1)], st = c.state(n.id), fr = F.getBoundingClientRect();
+    T.innerHTML = '<b>' + esc(st === 'hidden' ? '? ? ?' : n.name) + '</b>' + esc(c.member.name.split(' ')[0]) + ' · ' + n.cost + ' point' + (n.cost === 1 ? '' : 's') + '<small>' + esc(SKT.stateWord(c, n)) + '</small>';
+    T.style.left = (e.clientX - fr.left) + 'px'; T.style.top = (e.clientY - fr.top - 14) + 'px'; T.classList.add('on');
+  });
+  SV.addEventListener('pointerleave', function () { T.classList.remove('on'); });
+  P.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.hasAttribute('data-buy')) { buy(); return; }
+    var p = b.getAttribute('data-path'); if (p) { path = path === p ? null : p; paint(); }
+  });
+  document.getElementById('who').addEventListener('click', function (e) { var b = e.target.closest('[data-who]'); if (b) look(b.dataset.who); });
+  document.getElementById('looks').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-l]'); if (!b) return;
+    F.dataset.look = b.dataset.l; this.querySelectorAll('[data-l]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    if (b.dataset.l === 'x') { boot.sk = who; realV.open(boot); }
+  });
+  document.getElementById('when').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-w]'); if (!b) return;
+    boot.late = b.dataset.w === 'late'; this.querySelectorAll('[data-w]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    realV.send({ eq: 'resample', boot: boot }); load(); look(focus || 'all');
+  });
+  load();
+})();
+</script>
+</body>
+</html>
