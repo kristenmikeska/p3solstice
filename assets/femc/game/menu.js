@@ -57,6 +57,13 @@ window.FemcMenu = (() => {
   const GROUPS = [['party', 'Party', ['party']], ['personas', 'Personas', ['personas']], ['skills', 'Skills', ['skills']], ['equip', 'Equipment', ['equip', 'cards']],
     ['items', 'Items', ['items', 'collection']], ['wardrobe', 'Wardrobe', ['wardrobe']], ['links', 'Links', ['links', 'bonds']], ['status', 'Status', ['status', 'calendar']],
     ['journal', 'Records', ['journal', 'album', 'theater', 'index', 'tips', 'compendium']]]; // index: the Index (index.js, Nov 11 2026)
+  // Tabs another game leaves out (FEMC_GAME_CONFIG.hideTabs; Equinox, Kat, Dec 5 2026: no Solstice Wardrobe or Boutique there
+  // until Equinox has its own). A hidden tab can't be opened, and a group left empty goes too. Unset (Solstice): nothing changes.
+  const HIDE_TABS = new Set((window.FEMC_GAME_CONFIG || {}).hideTabs || []);
+  if (HIDE_TABS.size) {
+    for (let i = TABS.length; i--;) if (HIDE_TABS.has(TABS[i][0])) TABS.splice(i, 1);
+    for (let i = GROUPS.length; i--;) { GROUPS[i][2] = GROUPS[i][2].filter(k => !HIDE_TABS.has(k)); if (!GROUPS[i][2].length) GROUPS.splice(i, 1); else GROUPS[i][0] = GROUPS[i][2][0]; }
+  }
   const groupOf = k => GROUPS.find(g => g[2].includes(k)) || GROUPS[0];
   const BLD = () => window.FemcBuild || null;
   // Kat's tab icons (batch 43, art/icons/<tab>.webp) sit before each label; a tab without one (or a file that fails) is text only.
@@ -1404,7 +1411,7 @@ window.FemcMenu = (() => {
   // The Boutique's plate on the menu screen (Kat: "move the skin banner somewhere less hidden"): the banners running now.
   function boutiqueHtml() {
     const C = window.FemcCosmetics; let bs = [];
-    try { bs = C && !S().epi ? C.banners() : []; } catch (e) { bs = []; }
+    try { bs = C && !S().epi && !HIDE_TABS.has('wardrobe') ? C.banners() : []; } catch (e) { bs = []; }
     if (!bs.length) return '';
     const name = bs.length > 1 ? `${bs.length} banners` : bs[0].name;
     return `<button type="button" class="g-fmh-bq" data-home-boutique><small>Boutique</small><b>${esc(name)}</b><span>New looks · Velvet Plumes</span></button>`;

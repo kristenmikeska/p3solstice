@@ -357,8 +357,15 @@ window.FemcCosmetics = (() => {
   }
   const owns = id => cs().own.includes(id);
   const slotOf = x => (x.who ? `${x.kind}:${x.who}` : x.kind);
+  /* Persona 3: Equinox wears no Solstice look (Kat, Dec 5 2026: a Solstice outfit showed up in a Well fight at the wrong size).
+     Until Equinox has its own Wardrobe, a Solstice item equipped in the save (carried by import.js or worn before) counts as
+     not worn there: fights, scenes, the menu and the evening screen all show each fighter's own Equinox look. The save is never
+     changed, so the same items are still on in Solstice. Equinox's own items (ids `eqx-…`, e.g. the House Gods Title) wear as
+     usual. Solstice: nothing changes. */
+  const EQX = (window.FEMC_GAME_CONFIG || {}).id === 'equinox';
+  const offHere = x => EQX && !!x && !/^eqx-/.test(x.id);
   // The equipped item in a slot, only while it's still usable.
-  const onIn = slot => { const x = byId(cs().on[slot]); return x && ready(x) && owns(x.id) ? x : null; };
+  const onIn = slot => { const x = byId(cs().on[slot]); return x && !offHere(x) && ready(x) && owns(x.id) ? x : null; };
   function grantItem(id) { const x = byId(id); if (!x) return null; const s = cs(); if (!s.own.includes(id)) { s.own.push(id); if (s.got[id] == null) s.got[id] = S().day; } return x; }
   function equip(id) {
     const x = byId(id); if (!x || !owns(id) || !ready(x)) return false;
@@ -540,6 +547,9 @@ window.FemcCosmetics = (() => {
     });
     const own = A.own || {};
     if ((own.hd || []).length) out.hdOwn = { dir: `${G.base}assets/femc/profile/solar-poses/`, have: own.hd.slice(), v: own.hdv || 1 }; // her own look's HD poses
+    // Equinox: her own look is Equinox's (FEMC_GAME_CONFIG.homePoses, the evening screen's set), never Solstice's uniform.
+    const HP = EQX && (window.FEMC_GAME_CONFIG || {}).homePoses;
+    if (HP && (HP.poses || []).length) out.hdOwn = { dir: `${G.base}${HP.dir}`, have: HP.poses.slice(), v: HP.v || 1 };
     (own.onemore || []).forEach(w => { if (!pose[w]) onemore[w] = art('assets/femc/game/art/onemore/', `${w}.webp`); });
     (own.onemore2 || []).forEach(w => { if (!pose[w]) { onemore2[w] = art('assets/femc/game/art/onemore/', `${w}-v2.webp`); if ((own.eyes2 || {})[w]) omEyes[w] = own.eyes2[w].slice(0, 4); } });
     (own.entrance || []).forEach(w => { if (!pose[w]) entrance[w] = art('assets/femc/game/art/entrance/', `${w}.webp`); });

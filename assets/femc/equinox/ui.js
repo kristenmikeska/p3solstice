@@ -33,7 +33,8 @@
     edit: {
       tartarus: ['The Well', 'Choose who goes down with you. Access points save your progress, and you can come up to rest whenever you need.'],
       cards: [null, 'Every fighter has six card slots. Cards come from the Well and Shuffle Time; Tarot Dust levels them up.'],
-      mayoido: [null, 'The dealer trades Moonlit Feathers, Arcana Fragments and odd curios from the Well for Velvet Plumes, a few a week.']
+      mayoido: [null, 'The dealer trades Moonlit Feathers, Arcana Fragments and odd curios from the Well for Velvet Plumes, a few a week.'],
+      wardrobe: null, boutique: null // no Solstice Wardrobe or Boutique in Equinox (Kat, Dec 5 2026)
     },
     add: [
       ['eqx-photos', 'The album', 'Time spent with someone leaves a picture in the album by itself: where you were, who was with you, and the date. It sits in People.', '.g-phone-ov .eqx-pa[data-app=photos]'],
